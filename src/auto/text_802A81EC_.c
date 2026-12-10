@@ -41,7 +41,7 @@ extern f32 sFrameDelta;
 extern f32 sLastGameTime;
 extern f32 sDefaultFrameDelta;
 
-s32 fn_802A8A34(void* ptr);
+s32 getRecordArrayCount(void* ptr);
 s32 fn_802A8A3C(s32 *arg0, s32 arg1);
 void fn_802A8978(void);
 void fn_802A81EC(void);
@@ -329,14 +329,14 @@ void fn_802A8978(void) {
     for (objectIndex = 0, objectOffset = 0; objectIndex < ((s32 *)&gModelGroupRegistry)[1]; objectOffset += 4, objectIndex++) {
         object = *(u8 **)((u32)gModelGroupRegistry[0] + objectOffset);
         fn_802A8A4C((s32)object, (s32)(object + 0x60));
-        for (childIndex = 0; childIndex < fn_802A8A34((void *)(object + 0x6c)); childIndex++) {
+        for (childIndex = 0; childIndex < getRecordArrayCount((void *)(object + 0x6c)); childIndex++) {
             fn_802A8A4C(fn_802A8A3C((s32 *)(object + 0x6c), childIndex), (s32)object);
         }
     }
 }
 
 /* Return the element count (field at +4) of the array descriptor whose base pointer is at arrayDesc. */
-s32 fn_802A8A34(void* arrayDesc) {
+s32 getRecordArrayCount(void* arrayDesc) {
     return ((s32*)arrayDesc)[1];
 }
 
