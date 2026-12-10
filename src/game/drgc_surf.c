@@ -912,33 +912,25 @@ void fn_802D5838(void *arg0)
   }
 }
 #pragma pop
-void drDrawSurfLayout20(void *surface) {
-    struct DrawData {
-        u8 pad0[0x20];
-        void *array0;
-        void *array1;
-        void *array2;
-        u32 size;
-        void *list;
-        u32 pad34;
-        f32 rot0;
-        f32 rot1;
-    };
-    register struct DrawData *data = (struct DrawData *)surface;
-    register void *array = data->array0;
+void drDrawSurfLayout20(struct SurfDraw *surface) {
+    /* Draw a layout-20 surface: bind its 12-byte position, 2-byte color0 and 4-byte
+     * tex0 vertex arrays, load two rotation matrices built from rot0/rot1 as immediate
+     * position matrices 3 and 6, run the prebuilt display list, then flag that a surface
+     * matrix is active. */
+    register struct SurfDraw *data = surface;
+    register void *array = data->positions;
     f32 matrix[3][4];
 
-    /* Set up vertex arrays and two rotated position matrices, draw the display list, then mark draw state active. */
-    GXSetArray(9, array, 0xC);
-    GXSetArray(0xB, data->array1, 2);
-    GXSetArray(0xD, data->array2, 4);
+    GXSetArray(GX_VA_POS, array, 0xC);
+    GXSetArray(GX_VA_CLR0, data->normals, 2);
+    GXSetArray(GX_VA_TEX0, data->colors, 4);
 
     PSMTXRotTrig(lbl_804C5650, matrix, data->rot0, lbl_80565008, lbl_80565008);
     GXLoadPosMtxImm(matrix, 3);
     PSMTXRotTrig(lbl_804C5650, matrix, data->rot1, lbl_80565008, lbl_80565008);
     GXLoadPosMtxImm(matrix, 6);
 
-    GXCallDisplayList(data->list, data->size);
+    GXCallDisplayList(data->displayList, data->listSize);
     sSurfaceMtxActive = 1;
 }
 
