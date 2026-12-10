@@ -5294,7 +5294,8 @@ extern "C" void fn_802208EC(void *widget) {
 }
 
 extern "C" void updateMenuSelectionTween(void *menu, s32 frameNow) {
-    struct MenuWidget {
+    /* Dispatch interface of the menu object; the 29th virtual (slot +0x78) returns the widget's duration. */
+    struct MenuDispatch {
         virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
         virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
         virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11();
@@ -5310,7 +5311,7 @@ extern "C" void updateMenuSelectionTween(void *menu, s32 frameNow) {
     register s32 frame = frameNow;
     register s32 startFrame = *(s32 *)((u8 *)menu + 4);
     register s32 startIndex = *(s32 *)((u8 *)menu + 0x250);
-    s32 span = ((MenuWidget *)menu)->getDuration() - 10;
+    s32 span = ((MenuDispatch *)menu)->getDuration() - 10;
     register s32 targetIndex = *(volatile s32 *)((u8 *)menu + 0x254);
     register s32 elapsed = frame - startFrame - 5;
     register s32 delta = targetIndex - startIndex;
