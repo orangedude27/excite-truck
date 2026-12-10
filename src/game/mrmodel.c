@@ -1662,10 +1662,11 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
 }
 
 #pragma push
-#pragma processor gekko
-#pragma scheduling 603
+#pragma processor 750
+#pragma scheduling reset
+#pragma opt_propagation on
 #pragma opt_lifetimes on
-void fn_802C74D8(int arg0, void *arg1, int arg2) {
+void fn_802C74D8(int arg0, const float *arg1, int arg2) {
     struct LocalResult {
         unsigned char status;
         unsigned char padding[3];
@@ -1676,14 +1677,14 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
     void *node;
     float *rot;
     float *out;
-    float *input;
+    const float *input;
     int a2 = arg2;
-    void *a1 = arg1;
+    const float *a1 = arg1;
     void *inst = MRModel_GetInstance(arg0);
     rot = (float *)((char *)*(void * volatile *)((char *)inst + 4) + 0x20);
     out = local.vector;
-    node = *(void **)((char *)inst + 4); entry=(void *)node;
-    input = (float *)a1;
+    entry = *(void **)((char *)inst + 4);
+    input = a1;
     if (out == rot) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
@@ -1723,7 +1724,7 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
     {
         float tx = out[0] + input[9];
         float ty = out[1] + input[10];
-        float tz = input[11] + out[2];
+        float tz = out[2] + input[11];
         out[0] = tx;
         out[1] = ty;
         out[2] = tz;
@@ -1732,14 +1733,14 @@ void fn_802C74D8(int arg0, void *arg1, int arg2) {
         if ((u8)gModelBatchActive != 0) {
             int i_a1;
             node = fn_802C5EFC(a2);
-            a1 = (void *)fn_802D0514(a1);
+            a1 = (const float *)fn_802D0514((void *)a1);
             for (i_a1 = 0; i_a1 < *(int *)entry; i_a1++) {
                 char *item = *(char **)((char *)entry + 4) + i_a1 * 0x10;
                 ((void (*)(void *, void *, int, int, int))fn_802C53C4)(item, node, (int)a1, -1, local.status);
             }
         } else {
             int i;
-            DrawList_beginMode2Draw(a2, a1);
+            DrawList_beginMode2Draw(a2, (void *)a1);
             fn_802DB2BC(local.status);
             for (i = 0; i < *(int *)entry; i++) {
                 char *item = *(char **)((char *)entry + 4) + i * 0x10;
