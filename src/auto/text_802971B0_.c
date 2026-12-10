@@ -81,7 +81,7 @@ __declspec(section ".sdata") extern char lbl_8055CA30[];
 }
 
 #pragma dont_inline on
-extern "C" void *createSeqNodeElement(void *node) {
+/* Build the handler for an efx-seq value-file node: query the node's "name" property, dispatch to the matching factory (FlipBookElem via gFlipBookFactoryPair), or panic with the unrecognized type. */ extern "C" void *createSeqNodeElement(void *node) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
