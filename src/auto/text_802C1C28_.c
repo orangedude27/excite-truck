@@ -272,10 +272,8 @@ void fn_802C217C(void) {
 }
 #pragma dont_inline reset
 void* fn_802C21B8(void) {
-#define roadOpacityTexHandle gRoadOpacityTexHandle
     /* RealName: GetRoadOpacityTexHandle - return the current road-opacity texture handle. */
-    return roadOpacityTexHandle;
-#undef roadOpacityTexHandle
+    return gRoadOpacityTexHandle;
 }
 
 void fn_802C21C0(void) {
