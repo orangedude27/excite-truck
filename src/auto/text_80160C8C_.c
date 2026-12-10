@@ -184,7 +184,7 @@ extern void LoadIntOptionValue(s32, s32, s32 *);
 extern void buildContestEntries(void);
 extern s32 sTutorialLevelName;
 extern s32 lbl_8055A0B4;
-extern s32 lbl_8055A0B8;
+extern s32 sTutorialLevelValue;
 extern s32 lbl_8055A0C0;
 extern u8 lbl_8055E2DC;
 
@@ -411,7 +411,7 @@ void* fn_80160C8C(void* arg0, s32 arg1) {
  * challenge active the base is -1, so every level is unlocked.  The challenge
  * level-select menu uses this as its highest selectable entry. */
 s32 fn_80160CE4(void) {
-#define challenge_step_max lbl_8055A0B8
+#define challenge_step_max sTutorialLevelValue
 #define challenge_step_base lbl_8055A0C0
     return challenge_step_max - challenge_step_base;
 #undef challenge_step_max
@@ -747,10 +747,10 @@ void initContestEntryList(void) {
     s32 identSlot;
     void *entry;
     identSlot = getCurrentIdentSlot();
-    lbl_8055A0B8 = 1;
-    LoadIntOptionValue(identSlot + 0xC, sTutorialLevelName, &lbl_8055A0B8);
+    sTutorialLevelValue = 1;
+    LoadIntOptionValue(identSlot + 0xC, sTutorialLevelName, &sTutorialLevelValue);
     lbl_8055E2DC = 0;
-    lbl_8055A0B4 = lbl_8055A0B8;
+    lbl_8055A0B4 = sTutorialLevelValue;
     lbl_8055E2DD = 0;
     buildContestEntries();
     if (*(s32 *)(sItemRegistry + 4) > 1) {
@@ -788,7 +788,7 @@ void clearContestEntries(void) {
     register s32 index;
     void *item;
 
-    setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, lbl_8055A0B8);
+    setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, sTutorialLevelValue);
     itemCount = (s32 *)((u8 *)sItemRegistry + 4);
     index = 0;
     itemOffset = 0;
@@ -904,7 +904,7 @@ extern "C" void teardownUiResources(void) {
 #pragma scheduling on
 #pragma cplusplus reset
 extern s32 sTutorialLevelName;
-extern s32 lbl_8055A0B8;
+extern s32 sTutorialLevelValue;
 #pragma cplusplus on
 extern "C" void fn_801619A8(void) {
     // Select entry by index from the global list, call its virtual update (vfunc6), then clear active flag.
@@ -1599,10 +1599,10 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
         *(f32 *)(mgr+0x8C)+=lbl_80561858;
         if (mgr[0x90]) {
             if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==fn_80160CE4()) {
-                s32 old=lbl_8055A0B8;
+                s32 old=sTutorialLevelValue;
                 lbl_8055E2DC=1;
                 lbl_8055A0B4=old;
-                lbl_8055A0B8=old+1;
+                sTutorialLevelValue=old+1;
             } else lbl_8055E2DC=0;
             lbl_8055E304=0;
             if (*(s32 *)(sItemRegistry+4)>0) fn_80176734();
@@ -2028,10 +2028,10 @@ done:
         *(f32 *)(mgr + 0x8C) += lbl_80561858;
         if (mgr[0x90]) {
             if (((State_80162BA8 *)mgr)->f10() && lbl_8055E304 == fn_80160CE4()) {
-                s32 stepCount = lbl_8055A0B8;
+                s32 stepCount = sTutorialLevelValue;
                 lbl_8055E2DC = 1;
                 lbl_8055A0B4 = stepCount;
-                lbl_8055A0B8 = stepCount + 1;
+                sTutorialLevelValue = stepCount + 1;
             } else lbl_8055E2DC = 0;
             lbl_8055E304 = 0;
             if (*(s32 *)(sItemRegistry + 4) > 0) fn_80176734();
@@ -2490,10 +2490,10 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         *(f32 *)(mgr+0x8C)+=lbl_80561858;
         if (mgr[0x90]) {
             if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==fn_80160CE4()) {
-                s32 prevStep=lbl_8055A0B8;
+                s32 prevStep=sTutorialLevelValue;
                 lbl_8055E2DC=1;
                 lbl_8055A0B4=prevStep;
-                lbl_8055A0B8=prevStep+1;
+                sTutorialLevelValue=prevStep+1;
             } else lbl_8055E2DC=0;
             lbl_8055E304=0;
             if (*(s32 *)(sItemRegistry+4)>0) fn_80176734();
@@ -3259,7 +3259,7 @@ extern s32 lbl_8055E4D0;
  * step"; the challenge screens advance it with challenge_step_min =
  * challenge_step_max++ (GateChallenge_update and friends). */
 #define challenge_step_min lbl_8055A0B4
-#define challenge_step_max lbl_8055A0B8
+#define challenge_step_max sTutorialLevelValue
 /* The car table: one pointer per vehicle of the race (each carries its FourCC
  * tag at +0x10), and how many entries are in use. */
 #define car_table lbl_804348E8
