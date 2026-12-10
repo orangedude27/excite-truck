@@ -968,7 +968,7 @@ s32 evtHdlSplat(s32 payload) {
 
 __declspec(section ".sdata") extern char lbl_8055C8BC[];
 #pragma cplusplus on
-extern "C" void fn_8028BC18(void);
+extern "C" void sparkElementCtor(void);
 /* Build one of the two spark emitters initEffectResources creates: take the
  * 0xDC-byte emitter object the caller allocated, carve a pool of `count`
  * sparks from the heap under the "sparks" tag, run the element constructor
@@ -981,7 +981,7 @@ void *createSparkSystem(void *emitter, s32 count, f32 life) {
     #define sparkPoolTag    lbl_8055C8BC /* "sparks", the heap tag of the pool */
     #define MemAllocPool    operatorNewArray  /* "new[]" heap allocation */
     #define ArrayConstruct  constructNewArray  /* runtime: construct `count` elements */
-    #define SparkCtor       fn_8028BC18  /* per-spark constructor, does nothing */
+    #define SparkCtor       sparkElementCtor  /* per-spark constructor, does nothing */
     #define TextureRegister RegisterTextureByName
     #define Log2            fn_8002F208
     struct SparkSystem *sys = (struct SparkSystem *)emitter;
@@ -1005,7 +1005,7 @@ void *createSparkSystem(void *emitter, s32 count, f32 life) {
     #undef Log2
 }
 #pragma cplusplus off
-void fn_8028BC18(void) {
+void sparkElementCtor(void) {
     /* Per-element constructor used by createSparkSystem when it builds a spark pool;
      * sparks need no per-object construction, so this does nothing. */
 }
