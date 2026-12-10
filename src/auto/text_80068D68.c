@@ -2725,7 +2725,7 @@ void WUDiDownloadPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
  * 0x13 patch commands (0xD bytes each) from the patch data table, tracking
  * progress in the sent/total counters, and reinitializes the BT stack when the
  * last chunk is done or the controller reports an error. */
-void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
+/* Sends the next chunk of WUD patch commands (VSC 0xFC4F); reinitializes the BT stack when the last chunk is done or the controller reports an error. */ void WUDiInstallPatchCallback(tBTM_VSC_CMPL *p_vsc_cmpl) {
     #define PatchSentCount   wudPatchSentCount
     #define PatchTotalCount  wudPatchTotalCount
     #define PatchData        wudPatchData
