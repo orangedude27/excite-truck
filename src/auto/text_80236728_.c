@@ -104,7 +104,7 @@ void fn_80236774(void) {
 #undef sUiAnimeStarted
 }
 
-extern char *fn_80237C40(void);
+extern char *constructUiAnimeNode(void);
 #pragma scheduling priority
 /* Append a fresh AnimeSetStack node to the uiAnime queue: link it at the tail, snapshot the pending animation managers and force-active/mode flags into it, then reset those pending globals for the next node. */ void appendUiAnimeNode(void) {
 #define sUiAnimeHead        lbl_8055F0BC
@@ -122,11 +122,11 @@ extern char *fn_80237C40(void);
      * tail, snapshot the pending animation managers and flags into it, then
      * reset those pending globals for the next node. */
     if (sUiAnimeHead == 0) {
-        newNode = fn_80237C40();
+        newNode = constructUiAnimeNode();
         sUiAnimeHead = newNode;
         sUiAnimeTail = newNode;
     } else {
-        newNode = fn_80237C40();
+        newNode = constructUiAnimeNode();
         *(char **)(sUiAnimeTail + 0x24) = newNode;
         sUiAnimeTail = *(char **)(sUiAnimeTail + 0x24);
     }
@@ -846,7 +846,7 @@ void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
 extern int stricmp(const char *, const char *);
 extern char lbl_8034094C[];
 extern void *operatorNew(int, char *);
-char *fn_80237C40(void) {
+char *constructUiAnimeNode(void) {
     /* Allocate and initialize a 0x34-byte AnimeSetStack node. */
     char *node = operatorNew(0x34, lbl_8034094C);
     int *field24;
