@@ -2,7 +2,7 @@ extern void *lbl_80560078;
 extern void *memcpy(void *, const void *, unsigned long);
 extern char lbl_80560060;
 extern char lbl_8052E658[0x610];
-extern int lbl_80560090;
+extern int spuChannelSlots;
 extern char lbl_805600D0;
 extern char lbl_805600D1;
 extern float lbl_805651C4;
@@ -330,7 +330,7 @@ void fn_802E9EB8(void) {
         int i;
         ((long (*)(char *, ...))Abend_Log)(strings + 0x1A0);
         for (i = 0; i < 2; i++)
-            spuChannelStartLoop((&lbl_80560090)[i]);
+            spuChannelStartLoop((&spuChannelSlots)[i]);
         lbl_805600D2 = 0;
     }
 
@@ -373,7 +373,7 @@ void fn_802E9EB8(void) {
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x208);
             song = songId[0];
             for (i = 0; i < 2; i++) {
-                spuChannelStop((&lbl_80560090)[i]);
+                spuChannelStop((&spuChannelSlots)[i]);
                 songId[i] = song;
                 lbl_805600D2 = 1;
             }
@@ -381,7 +381,7 @@ void fn_802E9EB8(void) {
             {
                 float scale = lbl_805651B8;
                 for (i = 0; i < 2; i++)
-                    spuSetVoiceRate((&lbl_80560090)[i], (float)lbl_8055D264 / scale);
+                    spuSetVoiceRate((&spuChannelSlots)[i], (float)lbl_8055D264 / scale);
             }
         }
     }
@@ -408,8 +408,8 @@ void fn_802E9EB8(void) {
                 int en = 0;
                 if ((unsigned char)lbl_805600D0 != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
                 vol = en ? lbl_8055D270 * f : lbl_805651C4;
-                spuSetVoiceVolume((&lbl_80560090)[i], vol);
-                spuSetVoiceSurroundPan((&lbl_80560090)[i], lbl_805651D0);
+                spuSetVoiceVolume((&spuChannelSlots)[i], vol);
+                spuSetVoiceSurroundPan((&spuChannelSlots)[i], lbl_805651D0);
             }
         }
     }
@@ -1138,7 +1138,7 @@ void initMp3Music(void)
   {
     *((volatile int *) (((char *) (&lbl_805600B0)) + off)) = 0;
     *((volatile int *) (((char *) (&spuStreamSlots)) + off)) = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, fn_802EB7D4, i);
-    *((volatile int *) (((char *) (&lbl_80560090)) + off)) = spuChannelAllocate();
+    *((volatile int *) (((char *) (&spuChannelSlots)) + off)) = spuChannelAllocate();
     if (i == 0)
     {
       f = lbl_805651CC;
@@ -1147,7 +1147,7 @@ void initMp3Music(void)
     {
       f = lbl_805651C0;
     }
-    spuSetVoicePan(*((volatile int *) (((char *) (&lbl_80560090)) + off)), f);
+    spuSetVoicePan(*((volatile int *) (((char *) (&spuChannelSlots)) + off)), f);
     i++;
     off += 4;
   }
@@ -1156,9 +1156,9 @@ void initMp3Music(void)
   off = 0;
   do
   {
-    spuSetVoiceVolume(*((volatile int *) (((char *) (&lbl_80560090)) + off)), lbl_805651C4);
-    spuSetVoiceRate(*((volatile int *) (((char *) (&lbl_80560090)) + off)), lbl_805651C4);
-    spuChannelStartLoop(*((volatile int *) (((char *) (&lbl_80560090)) + off)));
+    spuSetVoiceVolume(*((volatile int *) (((char *) (&spuChannelSlots)) + off)), lbl_805651C4);
+    spuSetVoiceRate(*((volatile int *) (((char *) (&spuChannelSlots)) + off)), lbl_805651C4);
+    spuChannelStartLoop(*((volatile int *) (((char *) (&spuChannelSlots)) + off)));
     i++;
     off += 4;
   }
@@ -1192,7 +1192,7 @@ extern void freeNewArrayBlock(int);
     int *slotHandle;
     int *slotState;
     int i;
-    slotHandle = &lbl_80560090;
+    slotHandle = &spuChannelSlots;
     slotState = &spuStreamSlots;
     i = 0;
     do {
@@ -1272,7 +1272,7 @@ void fn_802EC158(void) {
 
     lbl_805600D0 = 0;
     lbl_805600D1 = 0;
-    handle = &lbl_80560090;
+    handle = &spuChannelSlots;
     index = 0;
     do {
         spuSetVoiceRate(*handle, lbl_805651C4);
