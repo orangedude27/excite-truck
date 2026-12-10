@@ -234,7 +234,7 @@ u8 VFiPFENT_CalcCheckSum(struct PF_DIR_ENT* p_ent) {
 }
 
 void VFiPFENT_LoadShortNameFromBuf(struct PF_DIR_ENT* p_ent, const u8* buf) {
-    VFiPFPATH_getShortName_TMP(p_ent->short_name, buf, buf[11]);
+    getShortNameTmpCall(p_ent->short_name, buf, buf[11]);
     if (p_ent->short_name[0] == 5) {
         p_ent->short_name[0] = -27;
     }
