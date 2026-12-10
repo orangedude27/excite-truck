@@ -9259,9 +9259,9 @@ extern "C" void *fn_802284BC(void *obj, s32 shouldFree) {
 // Draw the current frame of the SWF animation this UI element owns (state handle at +0x244).
 extern "C" void fn_8022854C(void *obj){fn_8023976C(*(s32*)((u8*)obj+0x244));}
 
-extern "C" void fn_802396BC(s32);
+extern "C" void advanceAnimationFrame(s32);
 // Advance the SWF animation this UI element owns (state handle at +0x244) to its next frame.
-extern "C" void fn_80228554(void *obj){fn_802396BC(*(s32*)((u8*)obj+0x244));}
+extern "C" void fn_80228554(void *obj){advanceAnimationFrame(*(s32*)((u8*)obj+0x244));}
 
 extern "C" void *fn_8022855C(void *obj, void *config, s32 value244, s32 value248)
 {

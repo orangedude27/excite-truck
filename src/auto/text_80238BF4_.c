@@ -160,17 +160,6 @@ void initAnimState(void *state) {
 #pragma peephole on
 void loadSwfData(void *arg0, s32 arg1)
 {
-  typedef struct SwfFrameEntry {
-    u16 shapeIndex;
-    u16 colorIndex;
-    f32 m[6];
-  } SwfFrameEntry;
-  typedef struct SwfFrame {
-    u16 numEntries;
-    u16 pad;
-    void *unk4;
-    SwfFrameEntry *entries;
-  } SwfFrame;
   s32 unused;
   u32 version;
   u8 valid;
@@ -258,29 +247,24 @@ void loadSwfData(void *arg0, s32 arg1)
         }
 
       }
-      for (i = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 4))); i++)
+      for (offset = 0, i = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 4))); i++, offset += 0xC)
       {
-        SwfFrame *entry = &(*((SwfFrame **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24)))[i];
-        u8 *ep = (u8 *)entry;
-        temp2 = ep[0]; ep[0] = ep[1]; ep[1] = temp2;
-        for (j = 0; j < entry->numEntries; j++)
+        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset;
+        s32 subOffset;
+        SWAP16_AT(entry, 0);
+        for (j = 0, subOffset = 0; j < (*((u16 *) entry)); j++, subOffset += 0x1C)
         {
-          u8 *sub = (u8 *)&entry->entries[j];
-          temp2 = sub[0]; sub[0] = sub[1]; sub[1] = temp2;
-          temp2 = sub[2]; sub[2] = sub[3]; sub[3] = temp2;
-          temp2 = sub[4]; sub[4] = sub[7]; sub[7] = temp2;
-          temp2 = sub[5]; sub[5] = sub[6]; sub[6] = temp2;
-          temp2 = sub[8]; sub[8] = sub[0xB]; sub[0xB] = temp2;
-          temp2 = sub[9]; sub[9] = sub[0xA]; sub[0xA] = temp2;
-          temp2 = sub[0xC]; sub[0xC] = sub[0xF]; sub[0xF] = temp2;
-          temp2 = sub[0xD]; sub[0xD] = sub[0xE]; sub[0xE] = temp2;
-          temp2 = sub[0x10]; sub[0x10] = sub[0x13]; sub[0x13] = temp2;
-          temp2 = sub[0x11]; sub[0x11] = sub[0x12]; sub[0x12] = temp2;
-          temp2 = sub[0x14]; sub[0x14] = sub[0x17]; sub[0x17] = temp2;
-          temp2 = sub[0x15]; sub[0x15] = sub[0x16]; sub[0x16] = temp2;
-          temp2 = sub[0x18]; sub[0x18] = sub[0x1B]; sub[0x1B] = temp2;
-          temp2 = sub[0x19]; sub[0x19] = sub[0x1A]; sub[0x1A] = temp2;
+          u8 *sub = (*((u8 **) (entry + 8))) + subOffset;
+          SWAP16_AT(sub, 0);
+          SWAP16_AT(sub, 2);
+          SWAP32_AT(sub, 4);
+          SWAP32_AT(sub, 8);
+          SWAP32_AT(sub, 0xC);
+          SWAP32_AT(sub, 0x10);
+          SWAP32_AT(sub, 0x14);
+          SWAP32_AT(sub, 0x18);
         }
+
       }
 
     }
@@ -303,7 +287,7 @@ s32 fn_8023967C(s32 object, s32 deleteFlag) {
 }
 
 /* Advances a frame index on a timed object when its rate timer elapses, clamping or wrapping within min/max bounds. */
-void fn_802396BC(void *state) {
+void advanceAnimationFrame(void *state) {
     s32 now;
     u32 nextFrame;
     u32 maxFrame;
