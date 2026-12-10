@@ -2735,6 +2735,26 @@ struct MathVec2_FFEC {
         }
         return best;
     }
+    static s32 FindLongestLoop(const MathVec2_FFEC *pts, float bestLen) {
+        s32 best = 2;
+        for (s32 i = 0; i < 2; i++) {
+            float d = MathVec2_FFEC(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
+            if (d > bestLen) {
+                bestLen = d;
+                best = i;
+            }
+        }
+        return best;
+    }
+    static MathVec2_FFEC MakeMid(const MathVec2_FFEC *pts, s32 best) {
+        return MathVec2_FFEC(
+            LerpF(pts[best].x, pts[(best + 1) % 3].x, 0.5f),
+            LerpF(pts[best].y, pts[(best + 1) % 3].y, 0.5f)
+        );
+    }
+    static s32 PassIdx(s32 best) {
+        return best;
+    }
     static void CalcMidDir(const MathVec2_FFEC *pts, s32 best, MathVec2_FFEC &pos, MathVec2_FFEC &dir) {
         MathVec2_FFEC copy;
         copy = MathVec2_FFEC(
@@ -2817,17 +2837,7 @@ extern "C" s32 fn_8016FFEC(void *arg0, void *arg1, s32 arg2)
         i++;
       }
       while (i < 3);
-      best = 2;
-      bestLen = MathVec2_FFEC(pts[2].x - pts[0].x, pts[2].y - pts[0].y).LengthSq();
-      for (i = 0; i < 2; i++)
-      {
-        float d = MathVec2_FFEC(pts[i].x - pts[i + 1].x, pts[i].y - pts[i + 1].y).LengthSq();
-        if (d > bestLen)
-        {
-          bestLen = d;
-          best = i;
-        }
-      }
+      best = MathVec2_FFEC::FindLongest(pts);
       {
         s32 i1 = (best + 1) % 3;
         copy = MathVec2_FFEC(
