@@ -1194,8 +1194,8 @@ void cbForCancelSync(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma dont_inline fn_800356F4
-void fn_800356F4(s32 error, s32 param1, s32 param2) {
+#pragma dont_inline logErrorInfo
+void logErrorInfo(s32 error, s32 param1, s32 param2) {
     u8 *info;
     s32 interrupts;
     u32 tick;
@@ -1549,7 +1549,7 @@ static inline void HandleErrorCategory(u32 kind, u32 error) {
         StartMotorAlarm();
     } else if (kind == 0) {
         if (error - 0x00050000 == 0x3000) {
-            fn_800356F4(0x10, 0, 0);
+            logErrorInfo(0x10, 0, 0);
             DVDLowRawReadAsync(0, 0, (void *)__DVDHandleMotorError);
         } else {
             fn_8003A1A0(0x1234567, fn_80035C64);
@@ -1624,7 +1624,7 @@ void fn_80035E6C(u32 arg0) {
     if (status == 2) { fn_8003A1A0(taskType, (void (*)(void))fn_80035DA8); return; }
     if (status == 3) {
         if ((u32)((taskType & 0x00FFFFFF) - 0x00030000) == 0x1100) {
-            fn_800356F4(2, *(u32 *)((char *)executing_8055D8C8 + 0x10), 0);
+            logErrorInfo(2, *(u32 *)((char *)executing_8055D8C8 + 0x10), 0);
             DVDLowSeekAsync(*(u32 *)((char *)executing_8055D8C8 + 0x10), (void *)__DVDHandleError);
             return;
         }
@@ -1946,7 +1946,7 @@ void __DVDHandleCommandStatus(u32 status) {
         return;
     }
 
-    fn_800356F4(0x27, 0, 0);
+    logErrorInfo(0x27, 0, 0);
     fn_8003B218(fn_80035E6C);
 }
 #pragma pop
@@ -2077,7 +2077,7 @@ void fn_80036D24(u32 arg0) {
         return;
     }
 
-    fn_800356F4(0x27, 0, 0);
+    logErrorInfo(0x27, 0, 0);
     fn_8003B218(fn_80035E6C);
 }
 
@@ -2118,7 +2118,7 @@ void handleDvdPartitionStatus(u32 errorCode) {
         OSRestoreInterrupts(savedInterrupts);
         DVDLowReadAsync(lbl_80376A80, 0x20, 0x108, (s32)onDiscHeaderReadComplete);
     } else {
-        fn_800356F4(0x27, 0, 0);
+        logErrorInfo(0x27, 0, 0);
         fn_8003B218(fn_80035E6C);
     }
 }
@@ -2168,7 +2168,7 @@ void handleDvdPartitionStatusReset(u32 status) {
             __DVDStateBusy((void *)executing_8055D8C8);
         }
     } else {
-        fn_800356F4(0x27, 0, 0);
+        logErrorInfo(0x27, 0, 0);
         fn_8003B218(fn_80035E6C);
     }
 }
@@ -2278,10 +2278,10 @@ void handleDvdPartitionStatusReset(u32 status) {
         rawLength = *((u32 *) (lbl_80376A80 + 4));
         discOffset = rawLength >> layoutShift;
         readLength = (shiftedLength + 0x1F) & (~0x1F);
-        ((void (*)(s32, s32, s32, u32, u32)) fn_800356F4)(1, (unsigned long long) discOffset, readLength, layoutShift, rawLength);
+        ((void (*)(s32, s32, s32, u32, u32)) logErrorInfo)(1, (unsigned long long) discOffset, readLength, layoutShift, rawLength);
         DVDLowReadAsync(*((void **) (((u8 *) bootInfo_8055D8C0) + 0x38)), (((*((u32 *) (lbl_80376A80 + 8))) << ((~(*((volatile u32 *) (&__DVDLayoutFormat)))) & 2)) + 0x1F) & (~0x1F), (*((u32 *) (lbl_80376A80 + 4))) >> (*((volatile u32 *) (&__DVDLayoutFormat))), (s32) onBootDataReadComplete);
     } else {
-        fn_800356F4(0x27, 0, 0);
+        logErrorInfo(0x27, 0, 0);
         fn_8003B218(fn_80035E6C);
     }
 }
@@ -2395,7 +2395,7 @@ void fn_800379A8(u32 status) {
         alarmTicks = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 100;
         ((void (*)(void *, u32, u32, u32, void (*)(void)))OSSetAlarm)(&lbl_8037B580, 0x10624DD3, 0, alarmTicks, DVDInitErrorPath);
     } else {
-        fn_800356F4(0x27, 0, 0);
+        logErrorInfo(0x27, 0, 0);
         fn_8003B218(fn_80035E6C);
     }
 }
@@ -2466,7 +2466,7 @@ void __DVDRecordStatusEvent(u32 status_code) {
         return;
     }
 
-    fn_800356F4(0x27, 0, 0);
+    logErrorInfo(0x27, 0, 0);
     fn_8003B218(fn_80035E6C);
 }
 #pragma pop
@@ -2513,7 +2513,7 @@ void fn_80037DBC(u32 status) {
         lbl_8055D860 = 0;
         fn_8003684C();
     } else {
-        fn_800356F4(0x27, 0, 0);
+        logErrorInfo(0x27, 0, 0);
         fn_8003B218(fn_80035E6C);
     }
 }
@@ -3070,7 +3070,7 @@ void fn_80038870(u32 arg0) {
                     __DVDStateReady();
                 }
             } else {
-                fn_800356F4(0x27, 0, 0);
+                logErrorInfo(0x27, 0, 0);
                 fn_8003B218(fn_80035E6C);
             }
         }
