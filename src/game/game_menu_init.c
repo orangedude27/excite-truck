@@ -107,7 +107,7 @@ extern void fn_801AED58(void);
 extern void fn_801E3C04(void);
 extern void releaseWhiteTextureAndSphereModel(void);
 extern void fn_80245118(void);
-extern void fn_80245124(void);
+extern void shutdownNandSaveInterface(void);
 extern void InitMenuVideoMode(int);
 extern void fn_802C2B18(void);
 extern void fn_8027DAF4(void);
@@ -416,7 +416,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownArtSetRecords();
     resetProgressStateBlock();
     shutdownLocaleData();
-    fn_80245124();
+    shutdownNandSaveInterface();
     fn_80230114();
     fn_802063D8();
     fn_802C2B18();

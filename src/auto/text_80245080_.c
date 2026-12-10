@@ -63,7 +63,7 @@ void fn_80245118(void) {
     setNandSaveInterface((s32)&gNandSaveInterfaceObj);
 }
 
-void fn_80245124(void) {
+void shutdownNandSaveInterface(void) {
     /* Uninstall the active save interface (NULL clears it). */
     setNandSaveInterface(0);
 }
