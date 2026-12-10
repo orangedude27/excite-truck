@@ -968,7 +968,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 /* The speed warning of fn_80016214 only runs while no lap or reset
                  * warning is on screen. */
                 s32 warning = 0;
-                if ((gSession->hudMask & (HUD_LAPWARN | HUD_RESETWARN)) && fn_800151DC(overlay) != 0) {
+                if ((gSession->hudMask & (HUD_WRONGWAY | HUD_RESETWARN)) && fn_800151DC(overlay) != 0) {
                     warning = 1;
                 }
                 if (getRacePhase() == 1 && warning == 0) {
