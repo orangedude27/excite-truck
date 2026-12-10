@@ -20,7 +20,7 @@ extern f32 lbl_80562578;
 extern f32 sCurrentGameTime;
 extern f32 sEffectActiveWindow;
 extern f32 lbl_80562590;
-extern f32 lbl_80562594;
+extern f32 sEffectSelectDelay;
 extern f32 lbl_80562598;
 extern f32 lbl_80562588;
 extern void fn_8017B164(void);
@@ -269,7 +269,7 @@ void fn_801B0174(void *this_) {
     }
     activeFlag = *(u8 *)((u8 *)this_ + 0x1F8);
     shouldSelect = 0;
-    if (activeFlag != 0 && threshold >= lbl_80562594 + *(f32 *)((u8 *)this_ + 0x1EC)) {
+    if (activeFlag != 0 && threshold >= sEffectSelectDelay + *(f32 *)((u8 *)this_ + 0x1EC)) {
         shouldSelect = 1;
     }
     if (shouldSelect) {
