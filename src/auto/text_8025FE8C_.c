@@ -869,28 +869,31 @@ struct SelectorWidget {
 }
 #pragma push
 #pragma cplusplus on
-/* If active, lock, invoke two virtual getters on the current manager object, pass results to handler, then unlock/clear state. */
+/* Input 0x121 on the challenge-difficulty selector: while the selector is open,
+   lock the UI, hide window group 30, read the selected item's data node (its
+   value and the event-slot param through its virtual getters), open the event's
+   record-details window, then show the group again and unlock. */
 extern "C" s32 selectorOpenItemDetails(void) {
-    struct Manager {
+    struct SelectorItemData {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void v3(); virtual void v4(); virtual void v5();
         virtual s32 getParam(u8 *self);
         virtual s32 getValue();
     };
-    s32 value = 0;
-    u32 *managerBase;
-    Manager *manager;
-    s32 param;
+    s32 itemValue = 0;
+    u32 *selectorBase;
+    SelectorItemData *itemData;
+    s32 slotParam;
     if (lbl_8055F3EB != 0) {
         lbl_8055F3EA = 1;
         hideActiveWindowGroup(30);
-        managerBase = (u32 *)lbl_8055F420;
-        manager = *(Manager **)(managerBase + managerBase[0] + 0x18);
-        value = manager->getValue();
-        managerBase = (u32 *)lbl_8055F420;
-        manager = *(Manager **)(managerBase + managerBase[0] + 0x18);
-        param = manager->getParam((u8 *)managerBase);
-        ((s32 (*)(s32, s32))fn_8025C204)(param, value);
+        selectorBase = (u32 *)lbl_8055F420;
+        itemData = *(SelectorItemData **)(selectorBase + selectorBase[0] + 0x18);
+        itemValue = itemData->getValue();
+        selectorBase = (u32 *)lbl_8055F420;
+        itemData = *(SelectorItemData **)(selectorBase + selectorBase[0] + 0x18);
+        slotParam = itemData->getParam((u8 *)selectorBase);
+        ((s32 (*)(s32, s32))fn_8025C204)(slotParam, itemValue);
         showActiveWindowGroup(30);
         updateUiAnimationClock(0);
         lbl_8055F3EA = 0;
