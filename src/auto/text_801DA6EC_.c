@@ -367,7 +367,7 @@ extern float lbl_80562B58, lbl_80562B5C;
 extern unsigned char lbl_8055E980;
 extern char lbl_8055ADB4;
 extern char lbl_80339318[];
-extern void fn_801DA0EC(int, float);
+extern void advancePathCursor(int, float);
 extern int fn_801DA294(int, void *, float *, float *);
 extern void setNodeTransformAndVectors(int, void *, float *, float *);
 extern float fn_801EA0E8(float, float);
@@ -397,7 +397,7 @@ extern int fn_801DA688(int);
         if (slot[0x18] == 0 && slot[0x10] == 0)
             continue;
         if (slot[0x18] != 0)
-            fn_801DA0EC(*(int *)(slot + 0x28), step * *(float *)(slot + 0x1C));
+            advancePathCursor(*(int *)(slot + 0x28), step * *(float *)(slot + 0x1C));
         if (fn_801DA294(*(int *)(slot + 0x28), transform, &first.x, &second.x) != 0) {
             first.x *= extent;
             first.y *= extent;

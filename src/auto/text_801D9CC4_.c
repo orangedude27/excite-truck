@@ -27,7 +27,7 @@ void *fn_801D9CC4(void *arg0)
   u32 off;
   volatile u8 *e;
   volatile u8 *r;
-  u32 t;
+  u8 t;
   base = (volatile u8 *) getResourceData(arg0, 0x50507468, &type, 0, 0, &flag);
   if (base == 0)
   {
@@ -43,11 +43,11 @@ void *fn_801D9CC4(void *arg0)
   {
     SWAP4T(base, 0, t);
     e = base + 4;
-    for (i = 0; i < *((s32 *) base); i++, e += 0x18)
+    for (i = 0; i < *((s32 *) base); e += 0x18, i++)
     {
       SWAP4T(e, 0x10, t);
       SWAP4T(e, 0x14, t);
-      *((u32 *) (e + 0x14)) = (*((u32 *) (e + 0x14))) + ((u32) base);
+      *((u32 *) (e + 0x14)) = (u32) (base + (*((u32 *) (e + 0x14))));
       for (j = 0, off = 0; j < (*((s32 *) (e + 0x10))); j++, off += 0x20)
       {
         r = ((volatile u8 *) (*((u32 *) (e + 0x14)))) + off;
@@ -163,7 +163,7 @@ int findNamedTableEntry(void *lookup, const char *name, int unused) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_801DA0EC(void *arg0, float farg0) {
+void advancePathCursor(void *arg0, float farg0) {
     struct S { int pad0; void *obj; int idx; float cur; };
     volatile struct S *vs = (volatile struct S *)arg0;
     float zero;
