@@ -1642,26 +1642,26 @@ extern "C" void updateSessionCarInfo(void) {
 }
 #pragma cplusplus reset
 /* Ensures the object at lbl_8034EEB8+0x5C is in state 3 with an associated value, sets its mode (p[4]) from arg0 (0..2), then dispatches and updates. */
-void updateSelectionOverlay(s32 mode) {
-    s32 *obj;
-    s32 value;
+/* Per-frame selection-menu overlay: activates the HUD overlay object at lbl_8034EEB8+0x5C (state 3, recording its start tick), stores the selected mode (0..2), then draws and flushes it. */ void updateSelectionOverlay(s32 mode) {
+    s32 *overlay;
+    s32 startTick;
     fn_80005C20();
-    obj = (s32 *)*(u32 *)((u8 *)lbl_8034EEB8 + 0x5C);
-    if (obj[2] != 3) {
-        obj[2] = 3;
+    overlay = (s32 *)*(u32 *)((u8 *)lbl_8034EEB8 + 0x5C);
+    if (overlay[2] != 3) {
+        overlay[2] = 3;
         if (fn_80009C84() != 0) {
-            value = lbl_8055D348;
+            startTick = lbl_8055D348;
         } else {
-            value = KERNEL_GetTimeMs();
+            startTick = KERNEL_GetTimeMs();
         }
-        obj[3] = value;
+        overlay[3] = startTick;
     }
     switch (mode) {
-    case 0: obj[4] = 0; break;
-    case 1: obj[4] = 1; break;
-    case 2: obj[4] = 2; break;
+    case 0: overlay[4] = 0; break;
+    case 1: overlay[4] = 1; break;
+    case 2: overlay[4] = 2; break;
     }
-    fn_800066B4(obj);
+    fn_800066B4(overlay);
     flushQueuedDrawing();
 }
 
