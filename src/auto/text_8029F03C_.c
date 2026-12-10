@@ -783,26 +783,27 @@ check:
   extern char gTrackEffectNamePrefix[];
   extern int strncmp(const char *, const char *, unsigned int);
   #pragma cplusplus on
-      class Dummy_8029FEF8 {
-  public:
-      virtual const char *d0();
-      virtual void *f1(int);
-  };
+          /* Scene object: virtual slot at vtable+0x8 returns its name, slot+0xC its i'th child (NULL past the end). */
+    class SceneObject {
+public:
+    virtual const char *name();
+    virtual void *child(int);
+};
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Initialize track-effect entries by scanning scene objects for children named "trkeffect*". */
+/* Scan every scene object's children and register each one whose name starts with "trkeffect" as a track-effect entry. */
 extern "C" void registerTrackEffectObjects(void) {
-    Dummy_8029FEF8 *sceneObj;
+    SceneObject *sceneObj;
     int objIndex = 0;
     int childIndex;
-    Dummy_8029FEF8 *childObj;
+    SceneObject *childObj;
 
-    while ((sceneObj = (Dummy_8029FEF8 *)getSceneObjectByIndex(objIndex)) != 0) {
+    while ((sceneObj = (SceneObject *)getSceneObjectByIndex(objIndex)) != 0) {
         childIndex = 0;
-        while (sceneObj->f1(childIndex) != 0) {
-            childObj = (Dummy_8029FEF8 *)sceneObj->f1(childIndex);
-            if (strncmp(childObj->d0(), gTrackEffectNamePrefix, 9) == 0) {
+        while (sceneObj->child(childIndex) != 0) {
+            childObj = (SceneObject *)sceneObj->child(childIndex);
+            if (strncmp(childObj->name(), gTrackEffectNamePrefix, 9) == 0) {
                 registerTrackEffect(childObj);
             }
             childIndex++;
