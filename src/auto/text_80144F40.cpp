@@ -384,11 +384,11 @@ extern "C" void fn_80145438(void *outEntry, void *propertySource) {
 extern "C" s32 fn_801454E8(void *propertySource, const char *propertyName) {
     /* Parse a "#rrggbb" hex color property and return it, or -1 if missing/invalid. */
     class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual const char *f3(const char *); };
-    extern int lbl_80559DF8;
+    extern int fmtColorHex;
     extern int sscanf(const char *, const char *, ...);
     s32 value;
     const char *text = ((V *)propertySource)->f3(propertyName);
-    if (sscanf(text, (const char *)&lbl_80559DF8, &value) != 1)
+    if (sscanf(text, (const char *)&fmtColorHex, &value) != 1)
         value = -1;
     return value;
 }
