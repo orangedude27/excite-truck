@@ -914,7 +914,7 @@ extern "C" void Sound3D_zoneUpdate(void *self, void *list, int count) {
 extern "C" void *initSoundBase(void *, int, int);
 #define initSoundBase() initSoundBase(arg0, arg1, arg2)
 extern "C" void *SoundMgr_playSoundStub(int, int, int, float);
-extern "C" void fn_802085EC(int, void *);
+extern "C" void SoundMgr_registerSoundStub(int, void *);
 extern float lbl_80563220;
 extern char lbl_8033BDA8;
 __declspec(section ".rodata") extern char lbl_8033BDA8;
@@ -939,7 +939,7 @@ extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4)
     soundHandle = (ObjIface80207218 *)SoundMgr_playSoundStub(lbl_8055ED80, arg1, arg2, value);
     *(ObjIface80207218 **)((char *)arg0 + 0xC) = soundHandle;
     if (soundHandle != 0)
-        fn_802085EC(lbl_8055ED80, arg0);
+        SoundMgr_registerSoundStub(lbl_8055ED80, arg0);
     soundHandle = *(ObjIface80207218 **)((char *)arg0 + 0xC);
     if (soundHandle != 0)
         value = soundHandle->get();
