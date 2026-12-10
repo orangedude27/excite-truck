@@ -1633,7 +1633,7 @@ void requestScreenshot(char *arg0, int arg1)
   extern int gTileGridWidth;
   extern int gTileGridHeight;
   extern signed char tileCaptureActive;
-  extern unsigned char lbl_804C9830[];
+  extern unsigned char tileCaptureFilename[];
   extern int gXfbBlock[];
   extern char lbl_8034C0EC[];
   extern char lbl_8034C108[];
@@ -1649,7 +1649,7 @@ void requestScreenshot(char *arg0, int arg1)
     return;
   }
   tileCaptureActive = 1;
-  dst = lbl_804C9830;
+  dst = tileCaptureFilename;
   count = 0x100;
   goto copy;
   dec:
@@ -1692,7 +1692,7 @@ extern int lbl_8055FDC4;
 extern float lbl_80564F80;
 extern char gxMessageStrings[];
 extern int gXfbBlock[];
-extern unsigned char lbl_804C9830[];
+extern unsigned char tileCaptureFilename[];
 void writeCaptureHeader(int, short, short);
 void fn_802D09E4(void);
 int KERNEL_GetTimeMs(void);
@@ -1789,16 +1789,16 @@ void fn_802D09E8(void) {
     if (temp_r0 > 2) {
         lbl_8055FDC0 = 0;
         if (tileCaptureIndex == 0) {
-            int r = FileOpenSecondary(lbl_804C9830);
+            int r = FileOpenSecondary(tileCaptureFilename);
             lbl_8055D10C = r;
             if (r == -1) {
-                Abend_Log(base + 0x428, lbl_804C9830);
+                Abend_Log(base + 0x428, tileCaptureFilename);
                 tileCaptureActive = 0;
                 tileCaptureIndex = -1;
                 return;
             }
             lbl_8055FDC4 = KERNEL_GetTimeMs();
-            Abend_Log(base + 0x43C, lbl_804C9830);
+            Abend_Log(base + 0x43C, tileCaptureFilename);
             if (gTileGridMode == 0) {
                 ((void (*)(int, int, int))writeCaptureHeader)(lbl_8055D10C,
                     gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
@@ -1821,7 +1821,7 @@ void fn_802D09E8(void) {
             val = KERNEL_GetTimeMs();
             cvt.w[0] = 0x43300000;
             cvt.w[1] = (unsigned int)(val - lbl_8055FDC4) ^ 0x80000000U;
-            Abend_Log(base + 0x468, lbl_804C9830, lbl_8055FDC4,
+            Abend_Log(base + 0x468, tileCaptureFilename, lbl_8055FDC4,
                         lbl_80564F80 * (cvt.d - lbl_80564FB0));
         }
     }
