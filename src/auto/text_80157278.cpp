@@ -2417,7 +2417,7 @@ extern "C" s32 fn_8015A814(void) {
 
 #pragma scheduling invalid_target
 /* Reset a bonus tracker: zero every 0x38-byte entry record (three counters and a value), clear the header fields, run v31, then clear two trailing fields. */
-extern "C" void fn_8015A81C(Unk801577F0* arg0) {
+extern "C" void resetCarThrowBonusTracker(Unk801577F0* arg0) {
     f32 entryValue = 0.0f;
     s32 entryIndex = 0;
     s32 entryOffset = 0;
