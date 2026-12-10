@@ -1392,7 +1392,7 @@ void AXOutNewFrame(u32 baseCycles) {
 /* Initialize/tick the audio/DSP path: capture start time on first entry,
  * transition state (reset + AXOutNewFrame or assert DSP task), and
  * advance the AI DMA buffer ring when enabled. */
-void fn_80031ED4(void) {
+void AXOutAiCallback(void) {
     u64 time;
     if ((s32)AXOutDspState == 0) {
         time = OSGetTime();
@@ -1441,7 +1441,7 @@ void fn_80031F9C(void) {
      * __AXDSPTask + 0x2C, between __AXDSPInitCallback_80031F90 and
      * __AXDSPDoneCallback, and the DSP interrupt runs it when the audio task
      * resumes on the DSP.  Names this build lost: AXOutDspState is
-     * __AXOutDspReady, AXOutFrameTimeHi/7C the time stamp fn_80031ED4
+     * __AXOutDspReady, AXOutFrameTimeHi/7C the time stamp AXOutAiCallback
      * (__AXOutAiCallback) takes when it asserts the task, and
      * AXOutNewFrame() is __AXOutNewFrame(). */
 #define __AXOutDspReady       AXOutDspState
@@ -1602,7 +1602,7 @@ void fn_800320E8(s32 arg0) {
     DCFlushRange(base + 0x40, 0x5A0);
 
     fn_80032004();
-    fn_8003010C((u32)fn_80031ED4);
+    fn_8003010C((u32)AXOutAiCallback);
 
     ring = base + 0x40;
     buffers[0] = ring;
