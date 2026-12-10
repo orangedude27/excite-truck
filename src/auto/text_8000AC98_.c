@@ -321,20 +321,20 @@ extern void fn_801E7DEC(int);
 extern char lbl_802FBEC8[];
 #pragma scheduling invalid_target
 /* Initialize subsystems and register per-slot callbacks/handlers during startup. */
-void shutdownGameSession(int arg0) {
-    int *entry;
-    int i;
+/* Shutdown counterpart of fn_8000AF1C: saves each player's last_race_cam setting back to its option slot, tears down audio/UI/manager subsystems, unregisters the HUD-reset hook and ends the race. */ void shutdownGameSession(int sceneData) {
+    int *record;
+    int slot;
 
     fn_80127954();
     fn_80128684();
     fn_80265D78();
-    entry = sPlayerRecords;
-    i = 0;
+    record = sPlayerRecords;
+    slot = 0;
     do {
-        setIntOption(i + 0xC, (int)lbl_802FBEC8, *entry);
-        i++;
-        entry += 2;
-    } while (i < 4);
+        setIntOption(slot + 0xC, (int)lbl_802FBEC8, *record);
+        slot++;
+        record += 2;
+    } while (slot < 4);
     fn_802B87A0();
     destroyTrackMusicResource();
     fn_8020D1C8();
@@ -345,7 +345,7 @@ void shutdownGameSession(int arg0) {
     fn_801CB8C0();
     fn_80238920();
     fn_801E8820(fn_8000AEC4);
-    fn_801E7DEC(arg0);
+    fn_801E7DEC(sceneData);
 }
 
 extern void restartPhysicsPostRace(int);
