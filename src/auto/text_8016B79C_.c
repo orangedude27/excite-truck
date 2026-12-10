@@ -63,7 +63,7 @@ extern s32 gRingChallengeMaster;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 isChallengeTaskActive(void);
-extern s32 fn_801B8514(void);
+extern s32 isArenaEventActive(void);
 extern u8 *getLocalizedText(const char *);
 extern s32 fn_801609C4(s32);
 int operatorNewArray(int, int);
@@ -3417,7 +3417,7 @@ void fn_80170E98(void *source, void *buffer, s32 bufferSize) {
 /* Return whether the global scene flag is set and the object is active but not in its disabled state. */
 s32 fn_80170F1C(void *obj) {
     s32 result = 0;
-    if (fn_801B8514() != 0 && *((u8 *)obj + 0x79) != 0 && *((u8 *)obj + 0x9C) == 0) {
+    if (isArenaEventActive() != 0 && *((u8 *)obj + 0x79) != 0 && *((u8 *)obj + 0x9C) == 0) {
         result = 1;
     }
     return result;

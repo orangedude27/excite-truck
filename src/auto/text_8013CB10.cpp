@@ -407,7 +407,7 @@ extern "C" char lbl_80559D58[7];
 extern "C" char lbl_80559D60[7];
 
 extern "C" void drawZoneHudPlayer(void *, int);
-extern "C" s32 fn_801B8514(void);
+extern "C" s32 isArenaEventActive(void);
   extern "C" u8 *getRegisteredObject(s32);
   extern "C" u32 fn_8013D148(u8 *, f32);
   extern "C" void *fn_802C6C34(s32);
@@ -4670,14 +4670,14 @@ extern "C" u32 fn_8014435C(void) { return 1; }
 extern "C" s32 fn_80144364(void) { return 0; }
 
 extern "C" s32 fn_8014436C(TObj20 *arg0, s32 arg1) {
-    /* Return 1 if the global flag from fn_801B8514 is set and the object's v20 callback returns 0. */
+    /* Return 1 if the global flag from isArenaEventActive is set and the object's v20 callback returns 0. */
     s32 result = 0;
-    if (fn_801B8514() != 0 && arg0->v20(arg1) == 0)
+    if (isArenaEventActive() != 0 && arg0->v20(arg1) == 0)
         result = 1;
     return result;
 }
 
-extern "C" s32 fn_801B8514(void);
+extern "C" s32 isArenaEventActive(void);
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_801443E0(void) { return 0; }
 
