@@ -603,7 +603,7 @@ skip:
     }
 }
 
-extern "C" void fn_80206A5C(void* arg0) {
+extern "C" void Sound3D_flushMixValues(void* arg0) {
     /* Sound3D::flushMixValues -- vtable slot +0x10, the one every sound class
      * of this unit shares: hand each queued mix value whose dirty flag is set
      * to the VoiceSnd being played and clear the flag.  These three are the
@@ -628,7 +628,7 @@ extern "C" void fn_80206A5C(void* arg0) {
 
 /* Sound module: empty entry point, the first of three adjacent no-op stubs
  * (with fn_80206B0C and Sound3D_unusedHook) between the Sound3D mix-value flush
- * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix.  Calling it does
+ * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix.  Calling it does
  * nothing and no decompiled code or sound vtable references it. */
 extern "C" void fn_80206B08(void) {
 	return;
@@ -637,7 +637,7 @@ extern "C" void fn_80206B08(void) {
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  It is one of three adjacent no-op stubs (with
  * fn_80206B08 and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
- * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
+ * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
  * calls them and none of this module's sound vtables (lbl_8033BD78,
  * soundVtable, sound3DVtable, soundBaseVtable -- four slots each) points at them,
  * so they are hooks the original source left without a body. */
@@ -648,7 +648,7 @@ extern "C" void fn_80206B0C(void) {
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  Third of the three adjacent no-op stubs
  * (fn_80206B08, fn_80206B0C, this one) between the Sound3D mix-value flush
- * fn_80206A5C and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
+ * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
  * none of this module's sound vtables (lbl_8033BD78, soundVtable,
  * sound3DVtable, soundBaseVtable) has a slot for them. */
 extern "C" void Sound3D_unusedHook(void) {
@@ -661,7 +661,7 @@ extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
     /* Base-class Sound3D::update (vtable soundBaseVtable slot +0x0C): flush this
      * pass's queued mix values -- volume, rate and the effect-send flags -- to
      * the VoiceSnd being played and clear their dirty flags, then chain on to
-     * the mix-value flush every sound class shares (slot +0x10, fn_80206A5C). */
+     * the mix-value flush every sound class shares (slot +0x10, Sound3D_flushMixValues). */
     struct MixFlush { virtual void f0(); virtual void f1(); virtual void flushMixValues(int, int); };
     Sound3D *self = (Sound3D *)arg0;
     if (self->volumeDirty) { /* 0x4D: hand `volume` to the sound */
