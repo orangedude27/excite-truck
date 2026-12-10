@@ -15,7 +15,7 @@ extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern char s_floatEpsilon[];
 extern float lbl_8055E630;
-extern float lbl_8056255C;
+extern float raceTimeMinimum;
   extern float lbl_80562558;
   extern float defaultRaceTime;
 extern float lbl_80562570;
@@ -201,7 +201,7 @@ int getCompetitorPlacingState(void *entry) {
 }
 #pragma scheduling on
 extern int lbl_8055E62C;
-extern float lbl_8056255C;
+extern float raceTimeMinimum;
 extern double lbl_80562568;
 /* Mark a race-result flags word as "took part" (0x1); when extra is nonzero also set 0x4. */
 void markRaceResultTookPart(unsigned short *flags, int extra) {
@@ -219,7 +219,7 @@ void markRaceResultTookPart(unsigned short *flags, int extra) {
     count = *(short *)((char *)record + 0x18);
     if (count > 0) {
         time = *(float *)record;
-        if (time > lbl_8056255C) {
+        if (time > raceTimeMinimum) {
             speed = (lbl_8055E630 * (float)count) / time;
             *(float *)((char *)record + 4) = speed;
             *(float *)((char *)record + 4) =
@@ -278,7 +278,7 @@ extern float lbl_8055E630;
 extern float lbl_80562558;
 extern int lbl_8055E62C;
 extern double lbl_80562568;
-extern float lbl_8056255C;
+extern float raceTimeMinimum;
 extern void markRaceResultTookPart(unsigned short *, int);
 extern void computeRaceResultSpeed(void *);
 extern int getRealCarRecordCount(void);
@@ -344,9 +344,9 @@ int fn_801AEB58(const void *a, const void *b) {
     scoreA = fn_801AF9EC(*(const int *)a, 0);
     scoreB = fn_801AF9EC(idB, 0);
     adjustedB = scoreB;
-    if (scoreA < lbl_8056255C)
+    if (scoreA < raceTimeMinimum)
         scoreA = lbl_80562570;
-    if (scoreB < lbl_8056255C)
+    if (scoreB < raceTimeMinimum)
         adjustedB = lbl_80562570;
     return fn_801AEA64(scoreA, adjustedB);
 }
@@ -664,7 +664,7 @@ void createRaceResultTables(Src *arg0)
     for (i = 0; i < n; i++)
     {
       *(fp++) = defaultRaceTime;
-      *(fp++) = lbl_8056255C;
+      *(fp++) = raceTimeMinimum;
     }
 
   }
