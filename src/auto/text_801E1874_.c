@@ -304,40 +304,27 @@ void fn_801E1E64(void) {
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_801E1EA4(void *arg0) {
-    void *var_r6;
+    char *var_r6 = (char *)arg0 + 4;
     int var_r7;
-    float c1;
-    float c3;
-    float c2;
-    c3 = lbl_80562CD0;
-    c1 = lbl_80562CD4;
-    c2 = lbl_80562CCC;
-    var_r6 = (char *)arg0 + 4;
-    var_r7 = 0;
-    goto check;
-loop:
-    switch (*(int *)&lbl_804874B8) {
-    case 2:
-        *(float *)((char *)var_r6 + 0xD4) = c2 * *(float *)((char *)&lbl_804874B8 + 4);
-        *(float *)((char *)var_r6 + 0xD8) = c3 * *(float *)((char *)&lbl_804874B8 + 4);
-        *(float *)((char *)var_r6 + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
-        break;
-    case 3:
-        *(float *)((char *)var_r6 + 0xD4) = 0.0f;
-        *(float *)((char *)var_r6 + 0xD8) = c1 * *(float *)((char *)&lbl_804874B8 + 4);
-        *(float *)((char *)var_r6 + 0xDC) = 0.0f;
-        break;
-    default:
-        *(float *)((char *)var_r6 + 0xD4) = 0.0f;
-        *(float *)((char *)var_r6 + 0xD8) = 0.0f;
-        *(float *)((char *)var_r6 + 0xDC) = 0.0f;
-        break;
+    for (var_r7 = 0; var_r7 < *(int *)((char *)arg0 + 0x394); var_r6 += 0xE0, var_r7++) {
+        switch (*(int *)&lbl_804874B8) {
+        case 2:
+            *(float *)(var_r6 + 0xD4) = 0.25f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(var_r6 + 0xD8) = 0.1f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(var_r6 + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
+            break;
+        case 3:
+            *(float *)(var_r6 + 0xD4) = 0.0f;
+            *(float *)(var_r6 + 0xD8) = 0.15f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(var_r6 + 0xDC) = 0.0f;
+            break;
+        default:
+            *(float *)(var_r6 + 0xD4) = 0.0f;
+            *(float *)(var_r6 + 0xD8) = 0.0f;
+            *(float *)(var_r6 + 0xDC) = 0.0f;
+            break;
+        }
     }
-    var_r6 = (char *)var_r6 + 0xE0;
-    var_r7 += 1;
-check:
-    if (var_r7 < *(int *)((char *)arg0 + 0x394))
-        goto loop;
 }
 #pragma pop
 int *getWeatherState(void) {
