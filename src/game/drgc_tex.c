@@ -141,6 +141,7 @@ typedef struct DrTlutObj {
  * and 0xC bytes apart, matching GXInitTexObj()/GXInitTlutObj(). */
 #define DRTEX_SLOT_COUNT 0x1C2 /* number of DrTexRecord slots in sDrTexRecordPool */
 #define DRTEX_SLOT_STRIDE 0xF4 /* byte stride between consecutive slots */
+#define DRTEX_RECENT_BIND_AGE 0xFFFFFF00U /* (unsigned)(gGxPrevDrawSyncCount - lastBoundFrame) >= this means the record was bound within the last 256 draw syncs */
 
 typedef struct DrTexRecord {
     char name[0x20];          /* at 0x00: texture name, copied by the creator */
