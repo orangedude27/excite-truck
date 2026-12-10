@@ -20,6 +20,7 @@ extern "C" f32 lbl_80561750, lbl_80561754, lbl_8056177C, lbl_80561788, lbl_80561
 // The bonus trackers' two shared multipliers, used from the first reset below.
 #define BONUS_FULL  lbl_80561750 // .sdata2: 1.0f, the multiplier an event starts at
 #define BONUS_NONE  lbl_80561754 // .sdata2: 0.0f
+#define BONUS_DOUBLE lbl_80561758 // .sdata2: 2.0f, the doubled-record multiplier
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
  // Constants of the drift test, shared with updateDriftSound.
  #define DRIFT_EPSILON     s_floatEpsilon[0] // .sdata: 2^-23, the "is zero" tolerance
