@@ -661,14 +661,13 @@ void fn_8017AD08(void *dst, void *src) {
             *(int *)((unsigned char *)obj + 0x34) = zero;
             *(float *)((unsigned char *)obj + 0x30) = 0.2f +
                 (float)((double (*)(float))mslSqrt)(x * x + y * y + z * z);
-            appendMeasuredChild(dst, obj);
-            return;
         }
+        appendMeasuredChild(dst, obj);
         break;
     default:
+        Abend_Log(lbl_80331C04);
         break;
     }
-    Abend_Log(lbl_80331C04);
 }
 
 extern void PSVECCrossProduct(float *, float *, float *);
