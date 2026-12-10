@@ -2119,11 +2119,11 @@ extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void*, int);
 extern "C" int fn_8029BFF8(void*);
 extern int sBffaceTexName;
 extern int sBfedgeTexName;
-extern const char lbl_8034951C[];
+extern const char sBackfirePanicText[];
 extern const char lbl_80349550[];
 extern double lbl_805645F8;
 extern int sBffaceTexName, sBfedgeTexName;
-extern const char lbl_8034951C[], lbl_80349550[];
+extern const char sBackfirePanicText[], lbl_80349550[];
 #pragma dont_inline on
 /* Initializes backfire texture handles, validates size/shift params, and caches derived constants. */
 extern "C" void initBackfireTextures(void* arg0) {
@@ -2131,7 +2131,7 @@ extern "C" void initBackfireTextures(void* arg0) {
     *(int*)(p + 0x1E4) = RegisterTextureByName(sBffaceTexName, 0); /* "bfface.tex" */
     *(int*)(p + 0x1E8) = RegisterTextureByName(sBfedgeTexName, 0); /* "bfedge.tex" */
     if (integerSquareRoot(p + 0x1EC, 0x10) == 0 || singleBitIndex(p + 0x1F0, *(int*)(p + 0x1EC)) == 0) {
-        Abend_Panic(lbl_8034951C); /* "fire: numerical error with backfire textures" */
+        Abend_Panic(sBackfirePanicText); /* "fire: numerical error with backfire textures" */
     }
     int v = *(int*)(p + 0x1F0);
     *(float*)(p + 0x1F8) = lbl_80564590 / (float)*(int*)(p + 0x1EC);
