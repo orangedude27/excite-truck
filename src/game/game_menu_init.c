@@ -97,7 +97,7 @@ extern void fn_80127434(void);
 extern void fn_801303A8(void);
 extern void shutdownLocaleData(void);
 extern void optionsInit(void);
-extern void fn_80133144(void);
+extern void shutdownOptionsTable(void);
 extern void buildLeagueTables(void);
 extern void shutdownLeagueTables(void);
 extern void fn_80141454(void);
@@ -420,7 +420,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownUIRenderer();
     shutdownMusicManager();
     shutdownDrawAndTextureState();
-    fn_80133144();
+    shutdownOptionsTable();
     ReleaseInitTableResources();
     fn_8000D878();
 }

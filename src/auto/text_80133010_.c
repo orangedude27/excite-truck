@@ -85,7 +85,7 @@ typedef struct OptionTable {
 //                  copied back over the table after the card's data is loaded
 //   stagedEntryCount - how many of those entries there are (optionsInit zeroes it)
 //   reloadCallbackSlots - 8 {name, call-back} slots (fn_8013365C adds one,
-//                  releaseCallbackSlot clears one, fn_80133144 complains about the ones
+//                  releaseCallbackSlot clears one, shutdownOptionsTable complains about the ones
 //                  still set at shutdown); each call-back is run after the
 //                  options have been reloaded so its module reads them again
 
@@ -164,7 +164,7 @@ void fn_801330E8(int section) {
     }
 }
 
-void fn_80133144(void) {
+void shutdownOptionsTable(void) {
     /* Shut down the options table: warn about any of the 8 reload-callback
      * slots in reloadCallbackSlots ({name, callback}) that were never removed
      * ("opt: callback %s (%x) was never removed", lbl_8032B8D0), then free and
