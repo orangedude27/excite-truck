@@ -770,8 +770,9 @@ typedef struct RaceSession {
 #define HUD_DAMAGE    0x0010 /* off-screen marker for this player's damage */
 #define HUD_INCIDENTS 0x0020 /* markers for the four arena incidents */
 #define HUD_LAPINFO   0x0040 /* the lap-info line (updateLapInfoHudDisplay) */
-#define HUD_LAPWARN   0x0200 /* lap warning (fn_800151DC) */
-#define HUD_RESETWARN 0x0400 /* "wrong way" / reset warning (fn_800151DC) */
+#define HUD_WRONGWAY  0x0200 /* "wrong_way" warning text (drawHudWarnings) */
+#define HUD_RESETWARN 0x0400 /* "reset" warning text (drawHudWarnings) */
+#define HUD_LAPWARN   HUD_WRONGWAY /* temporary alias; use site updated next */
 #define HUD_TRACKMAP  0x1000 /* this player's mark on the track map */
 #define HUD_STANDINGS 0x2000 /* the standings list (drawRaceStandings) */
 #define HUD_COUNTS    0x4000 /* the two counters drawn over the map */
