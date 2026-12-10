@@ -268,31 +268,31 @@ extern int gTreeClassCount;
    classes.  The class has no trees yet (-1) and wobbles until fn_802C1550 reads
    the object's parameters, and its eight "efx_event_id%d" effect events are
    looked up here - the object answers -1 for the ones its model does not have. */
-extern "C" int addTreeClass(void *modelObject) {
+/* Adds one TreeClass entry (gTreeClasses slot) for a level tree model object, marks it wobbling, looks up its eight "efx_event_id%d" event ids, and returns the class index. */ extern "C" int addTreeClass(void *modelObject) {
     char paramName[0x20];
-    int index;
-    int *entry;
-    u32 i;
-    int next;
-    index = gTreeClassCount;
-    entry = (int *)((char *)&gTreeClasses + index * 0x60);
-    entry[0] = -1;                      /* TreeClass::firstTree */
-    next = index + 1;
-    gTreeClassCount = next;
-    *((u8 *)entry + 0x28) = 1;          /* TreeClass::wobbles */
-    entry[0x30 / 4] = (int)modelObject; /* TreeClass::modelObject */
-    i = 0;
+    int classIndex;
+    int *newClass;
+    u32 eventIdIndex;
+    int nextClassCount;
+    classIndex = gTreeClassCount;
+    newClass = (int *)((char *)&gTreeClasses + classIndex * 0x60);
+    newClass[0] = -1;                      /* TreeClass::firstTree */
+    nextClassCount = classIndex + 1;
+    gTreeClassCount = nextClassCount;
+    *((u8 *)newClass + 0x28) = 1;          /* TreeClass::wobbles */
+    newClass[0x30 / 4] = (int)modelObject; /* TreeClass::modelObject */
+    eventIdIndex = 0;
     do {
         if (modelObject != NULL) {
-            boundedSprintf(paramName, 0x20, efxEventIdFormat, i + 1); /* "efx_event_id%d" */
-            entry[0x40 / 4] = ((LevelObject *)modelObject)->getInt(paramName, -1);
+            boundedSprintf(paramName, 0x20, efxEventIdFormat, eventIdIndex + 1); /* "efx_event_id%d" */
+            newClass[0x40 / 4] = ((LevelObject *)modelObject)->getInt(paramName, -1);
         } else {
-            entry[0x40 / 4] = -1;
+            newClass[0x40 / 4] = -1;
         }
-        i++;
-        entry++;
-    } while (i < 8);
-    return index;
+        eventIdIndex++;
+        newClass++;
+    } while (eventIdIndex < 8);
+    return classIndex;
 }
 #pragma cplusplus off
 int fn_802C1500(int tree, int classIndex) {
