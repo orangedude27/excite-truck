@@ -15,7 +15,7 @@ void releaseFontBlock(void *);
 void fn_80128668(void *);
 int getCurrentIdentSlot(void);
 int getIdentSlotName(int);
-int fn_8000DB8C(int);
+int isIdentSlotActive(int);
 int fn_8000DBAC(int);
 void boundedSprintf(void *, int, const char *, ...);
 extern char lbl_80498A00[];
@@ -92,7 +92,7 @@ void refreshIdentSlotDisplay(void) {
     do {
         boundedSprintf(nameBuf, 0x12, lbl_8055C018, getIdentSlotName(slot));
         if (fn_8000DBAC(slot) == 0 && slot == getCurrentIdentSlot()) {
-            if (fn_8000DB8C(slot) != 0)
+            if (isIdentSlotActive(slot) != 0)
                 *stateBuf = stateActive;
             else
                 *stateBuf = stateAvailable;
