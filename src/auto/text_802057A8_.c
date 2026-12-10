@@ -16,7 +16,7 @@ extern void fn_802059C0(void);
 extern int fn_801B8570(void);
 extern void GetPlayerCarIndex(int);
 #pragma inline no fn_80205964
-extern void fn_802C8CBC(int);
+extern void DrawList_beginProjection(int);
 extern void beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
@@ -47,9 +47,9 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
     ((void (*)(int, int, float, float, float, float, float))fn_802C8E00)(
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
-/* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to fn_802C8CBC/DBC/E48/D74. */
+/* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to DrawList_beginProjection/DBC/E48/D74. */
 /* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
-    fn_802C8CBC(-1);
+    DrawList_beginProjection(-1);
     beginDrawListPass(0x20);
     drawSplitScreenVertex(-1, 0, lbl_80563194, lbl_805631A8, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631A8, lbl_805631A8, lbl_805631A8);
@@ -189,7 +189,7 @@ void fn_802059C0(void)
     temp_f14 = temp_f15 + (f2 * (k1 - temp_f15));
     if (((unsigned char) c4) != 0)
     {
-      fn_802C8CBC(-1);
+      DrawList_beginProjection(-1);
       beginDrawListPass(6);
       col = c24 & 0xFFFFFF; col2 = c23 & 0xFFFFFF;
       drawSplitScreenVertex(col, 0, f18, temp_f14, lbl_805631A8, lbl_805631A8);
@@ -222,7 +222,7 @@ void fn_802059C0(void)
     }
     if (lbl_8055ED6C != (-2))
     {
-      ((void (*)(int)) fn_802C8CBC)(0);
+      ((void (*)(int)) DrawList_beginProjection)(0);
       beginDrawListPass(4);
       drawSplitScreenVertex(-1, 0, temp_f16, temp_f14, lbl_805631B8, lbl_805631A8);
       drawSplitScreenVertex(-1, 0, lbl_805631A8, temp_f14, lbl_805631B8, lbl_805631B8);
@@ -254,7 +254,7 @@ void fn_80205D5C(void)
   float f31;
   int i;
   float temp;
-  fn_802C8CBC(-1);
+  DrawList_beginProjection(-1);
   beginDrawListPass(0x10);
   f3 = 0.01f * ((float) sScreenWidth);
   f3 *= 0.5f;
