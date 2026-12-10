@@ -50,7 +50,7 @@ extern s32 lbl_8055E3C0;
 void fn_8013A208(void);
 extern s32 lbl_8055E3CC;
 extern u32 lbl_8055E3F8;
-extern s32 lbl_8055E3E0;
+extern s32 sPhysicsDebugStream;
 extern s32 sPhysicsState;
 extern u8 sPostRacePhysicsPending;
 extern char lbl_80331604[];
@@ -224,7 +224,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055A3A0 = lbl_80561B1C;
   lbl_8055E3CC = zero;
   lbl_8055E3DC = MemStream_create(0x10000);
-  lbl_8055E3E0 = MemStreamPtr_create();
+  sPhysicsDebugStream = MemStreamPtr_create();
   MemStreamPtr_rewind();
   fn_8017EBE0();
   fn_801AE5A8();
@@ -241,7 +241,7 @@ void fn_801765B8(void) {
     fn_801B6614();
     fn_801AE5AC();
     fn_8017EC30();
-    MemStreamPtr_destroy(lbl_8055E3E0);
+    MemStreamPtr_destroy(sPhysicsDebugStream);
     MemStream_destroy(lbl_8055E3DC);
     fn_801E1D2C();
     lbl_8055E3BC = 0;
@@ -258,8 +258,8 @@ void stepPhysicsState(void) {
 /* Initialize physics: seal the init stream with a sentinel and log how much of it was used, pump the state machine until it leaves the init state (abort after 10 ticks), then enter state 3, arm the fade-in and notify listeners. */ void initPhysicsModule(void) {
     s32 ticks;
     sPhysicsState = 1;
-    MemStreamPtr_writeWord(lbl_8055E3E0, -1);
-    Abend_Log(sPhysicsDebugStrings, MemStreamPtr_tell(lbl_8055E3E0), 0x10000);
+    MemStreamPtr_writeWord(sPhysicsDebugStream, -1);
+    Abend_Log(sPhysicsDebugStrings, MemStreamPtr_tell(sPhysicsDebugStream), 0x10000);
     ticks = 0;
     goto loop_test;
 loop_body:
@@ -399,8 +399,8 @@ void startDspIfIdle(void) {
 void fn_80176948(void *chunk, s32 *outOffset) {
     s32 offset = lbl_8055E3CC;
     *outOffset = offset;
-    MemStreamPtr_writeWord(lbl_8055E3E0, offset);
-    MemStreamPtr_write(lbl_8055E3E0, chunk, *(s32 *)((char *)chunk + 4));
+    MemStreamPtr_writeWord(sPhysicsDebugStream, offset);
+    MemStreamPtr_write(sPhysicsDebugStream, chunk, *(s32 *)((char *)chunk + 4));
     lbl_8055E3CC += fn_80179658(*(s32 *)chunk);
 }
 
