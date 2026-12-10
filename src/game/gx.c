@@ -3393,7 +3393,7 @@ typedef struct {
 
 #pragma dont_inline reset
 /* Release every depth query in the pool: mark all 64 unused/invisible and empty the pending queue. */
-/* Clear the depth-query pool: mark all 64 queries unused and invisible, and reset the pending-query count. */ void clearZQueryPool(void) {
+void clearZQueryPool(void) {
     ZQueryPool *pool = (ZQueryPool *)gZQueryPool;
     int queryIndex;
     for (queryIndex = 0; queryIndex < 64; queryIndex++) {
