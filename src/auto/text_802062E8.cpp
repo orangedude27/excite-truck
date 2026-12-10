@@ -915,7 +915,7 @@ extern "C" void *initSoundBase(void *, int, int);
 #define initSoundBase() initSoundBase(arg0, arg1, arg2)
 extern "C" void *SoundMgr_playSoundStub(int, int, int, float);
 extern "C" void SoundMgr_registerSoundStub(int, void *);
-extern float lbl_80563220;
+extern float sound3DDefaultRadius;
 extern char lbl_8033BDA8;
 __declspec(section ".rodata") extern char lbl_8033BDA8;
 #pragma scheduling invalid_target
@@ -929,7 +929,7 @@ extern "C" void *initSound3D(void *arg0, int arg1, int arg2, int arg3, int arg4)
     initSoundBase();
     value = *(volatile float *)&lbl_805631FC;
     vtable = &lbl_8033BDA8;
-    defaultRadius = *(volatile float *)&lbl_80563220;
+    defaultRadius = *(volatile float *)&sound3DDefaultRadius;
     *(volatile void **)arg0 = vtable;
     *(float *)((char *)arg0 + 0x68) = value;
     *(float *)((char *)arg0 + 0x6C) = defaultRadius;
