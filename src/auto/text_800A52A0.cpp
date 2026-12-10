@@ -3091,27 +3091,27 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   return 0;
 }
 
-extern "C" s32 vfFlushCachePageList(void *volume, void *pageList) {
+/* Walks the circular cache-page list from its head, flushing every page that still carries the in-use flag until it loops back; returns the first flush error, or 0 when the list or volume flags say there is nothing to flush. */ extern "C" s32 vfFlushCachePageList(void *volume, void *pageList) {
     /* Flush all in-use pages in a circular cache-page list, returning the first flush error. */
-    void *head = pageList;
-    void *node = pageList;
+    void *listHead = pageList;
+    void *pageNode = pageList;
     u16 flags = *(u16 *)pageList;
     s32 result = 0;
-    s32 cfg;
+    s32 volumeFlags;
     if ((flags & 1) == 0)
         return 0;
-    cfg = *(s32 *)((u8 *)volume + 0x1624);
-    if ((cfg & 1) || ((cfg & 4) && (flags & 4)))
+    volumeFlags = *(s32 *)((u8 *)volume + 0x1624);
+    if ((volumeFlags & 1) || ((volumeFlags & 4) && (flags & 4)))
         return 0;
     do {
-        s32 t;
-        if ((*(u16 *)node & 1) == 0)
+        s32 flushError;
+        if ((*(u16 *)pageNode & 1) == 0)
             break;
-        t = flushDirtyBlock(volume, node);
-        if (t != 0 && result == 0)
-            result = t;
-        node = *(void **)((u8 *)node + 0x20);
-    } while (node != head);
+        flushError = flushDirtyBlock(volume, pageNode);
+        if (flushError != 0 && result == 0)
+            result = flushError;
+        pageNode = *(void **)((u8 *)pageNode + 0x20);
+    } while (pageNode != listHead);
     return result;
 }
 
