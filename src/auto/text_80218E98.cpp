@@ -3375,31 +3375,36 @@ extern "C" void fn_8021D61C(void *self) {
         *(u8 *)((u8 *)self + 0x234) = 1;
 }
 
-extern "C" void *constructMemoryCardResource(void *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4,
-                             s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    /* Initialize a MemoryCard::Resource object, configure it, and return it. */
+/* Game::MemoryCard::Resource constructor: initializes the object as a choice-list widget
+ * (option strings at +0x2B8, selected index at +0x254), installs memoryCardResourceVTable,
+ * allocates a UI text style from the layout descriptor's style words (bit-cast floats) and
+ * keeps the handle at +0x2C4 (released by the destructor) and as the widget's style at
+ * +0x250, then recomputes the widget bounds. */
+extern "C" void *constructMemoryCardResource(void *resource, s32 left, s32 top, s32 selectedIndexPtr,
+                                             u8 *optionStrings, s32 styleData, s32 format,
+                                             s32 styleValue1, s32 styleValue2) {
     s32 zero = 0;
     s32 handle;
 
     ((void *(*)(void *, s32, s32, s32, u8 *, s32, s32, s32, s32))initChoiceListWidget)(
-        self, arg1, arg2, arg3, arg4, 8, 0, 0, zero);
-    *(void **)self = memoryCardResourceVTable;
+        resource, left, top, selectedIndexPtr, optionStrings, 8, 0, 0, zero);
+    *(void **)resource = memoryCardResourceVTable;
     {
         s32 config[22] = {};
-        config[0] = arg5;
-        config[2] = arg6;
-        config[3] = arg7;
-        config[4] = arg7;
-        config[5] = arg8;
-        config[10] = arg7;
-        config[11] = arg7;
-        config[12] = arg8;
+        config[0] = styleData;
+        config[2] = format;
+        config[3] = styleValue1;
+        config[4] = styleValue1;
+        config[5] = styleValue2;
+        config[10] = styleValue1;
+        config[11] = styleValue1;
+        config[12] = styleValue2;
         handle = UIStyle_allocate(config);
     }
-    *(s32 *)((u8 *)self + 0x2C4) = handle;
-    *(s32 *)((u8 *)self + 0x250) = handle;
-    updateWidgetBounds(self);
-    return self;
+    *(s32 *)((u8 *)resource + 0x2C4) = handle;
+    *(s32 *)((u8 *)resource + 0x250) = handle;
+    updateWidgetBounds(resource);
+    return resource;
 }
 
 extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDelete) {
