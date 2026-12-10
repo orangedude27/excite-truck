@@ -549,7 +549,7 @@ extern "C" f32 getCurrentGameTime(void) {
 }
 
 /* Return 1 if the object's virtual name equals the given name, 0 otherwise. */
-extern "C" s32 fn_8013CB44(const char *name, TObj10 *obj) {
+extern "C" s32 elementHasName(const char *name, TObj10 *obj) {
     return strcmp((const char *)obj->v10(), name) == 0;
 }
 
@@ -1029,7 +1029,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
         int used = 0;
         while (element->child(j) != 0) {
             TPathElement *node = (TPathElement *)element->child(j);
-            if (fn_8013CB44(&lbl_80559D38, (TObj10 *)node)) {
+            if (elementHasName(&lbl_80559D38, (TObj10 *)node)) {
                 fn_8013E054(&group->nodes[used], node, scale);
                 used++;
             }
@@ -1093,7 +1093,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
     int groupIndex = 0;
     while (document->child(index) != 0) {
         TPathElement *element = (TPathElement *)document->child(index);
-        if (fn_8013CB44(base + 0x1a8, (TObj10 *)element)) {
+        if (elementHasName(base + 0x1a8, (TObj10 *)element)) {
             PathGroup *previous = groupIndex > 0 ? data->groups : 0;
             initPathGroup_8013D8D0(&data->groups[groupIndex], element, previous, base);
             char name[32];
@@ -1114,13 +1114,13 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
 #pragma dont_inline off
 
 #pragma dont_inline on
-// Count elements in the collection whose name matches, as tested by fn_8013CB44.
+// Count elements in the collection whose name matches, as tested by elementHasName.
 extern "C" s32 fn_8013DDD4(TObjC *collection, const char *name) {
     s32 count = 0;
     s32 index = 0;
 
     while (collection->vC(index) != 0) {
-        if (fn_8013CB44(name, (TObj10 *)collection->vC(index))) {
+        if (elementHasName(name, (TObj10 *)collection->vC(index))) {
             count++;
         }
         index++;
@@ -1129,13 +1129,13 @@ extern "C" s32 fn_8013DDD4(TObjC *collection, const char *name) {
 }
 
 #pragma dont_inline on
-/* Count how many elements in the container have the given name (compared via fn_8013CB44). */
+/* Count how many elements in the container have the given name (compared via elementHasName). */
 extern "C" s32 fn_8013DE7C(TObj60 *container, const char *name) {
     s32 count = 0;
     s32 index = 0;
 
     while (container->v60(index) != 0) {
-        if (fn_8013CB44(name, (TObj10 *)container->v60(index))) {
+        if (elementHasName(name, (TObj10 *)container->v60(index))) {
             count++;
         }
         index++;
