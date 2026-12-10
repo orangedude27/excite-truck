@@ -221,7 +221,7 @@ void *fn_8017D688(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma ppc_psq_save off
-extern "C" void setupBallBody(void *body, void *params) {
+/* Set up a BallBody to follow params->targetId: place it at the target's spawn position, attach a fresh 'SPHR' sphere shape sized from the params, register three sound emitters, and flag it enabled and needing reposition. */ extern "C" void setupBallBody(void *body, void *params) {
     char *a = (char *)body;
     char *b = (char *)params;
     float v[3];
