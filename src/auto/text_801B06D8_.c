@@ -161,51 +161,52 @@ extern void fn_801B8040(void *, void *, f32);
 extern f32 s_launchSpeedScale, s_groundProbeLift, s_groundSurfaceOffset, s_launchLiftHeight, s_launchFallSpeed;
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void Deity_launchRequest(void *arg0, const void *arg1) {
-    struct Cursor {
+/* Finalize a deity request: follow the node chain to the first node whose forward ray is clear, place the truck there, give it launch velocity along its direction, snap it to the ground when inside the resource container, then lift it and set its fall speed. */
+extern "C" void Deity_launchRequest(void *requestObj, const void *request) {
+    struct RequestTarget {
         void *node;
-        f32 dist;
-        s32 flags;
+        f32 weight;
+        s32 limit;
     };
     struct Vec3 {
         f32 x, y, z;
     };
-    struct Obj {
+    struct TruckObj {
         u8 pad0[0x18];
         struct Vec3 dir;
         struct Vec3 pos;
         struct Vec3 vel;
         s32 unk3C;
     };
-    struct Cursor cursor;
-    struct Obj *obj;
+    struct RequestTarget target;
+    struct TruckObj *truck;
     f32 x, scale, finalPos;
     s32 container;
 
-    cursor = *(const struct Cursor *)arg1;
-    obj = (struct Obj *)arg0;
-    while (((s32 (*)(void *, void *))marchRayUntilHit)(cursor.node, (u8 *)cursor.node + 8)) {
-        cursor.node = *(void **)((u8 *)cursor.node + 0x14);
+    target = *(const struct RequestTarget *)request;
+    truck = (struct TruckObj *)requestObj;
+    while (((s32 (*)(void *, void *))marchRayUntilHit)(target.node, (u8 *)target.node + 8)) {
+        target.node = *(void **)((u8 *)target.node + 0x14);
     }
-    fn_801B8040(obj, &cursor, lbl_805625BC);
-    x = obj->dir.x;
+    fn_801B8040(truck, &target, lbl_805625BC);
+    x = truck->dir.x;
     scale = s_launchSpeedScale;
-    obj->vel.x = x * scale;
-    obj->vel.y = obj->dir.y * scale;
-    obj->vel.z = obj->dir.z * scale;
-    obj->unk3C = 0;
-    struct Vec3 pos = obj->pos;
+    truck->vel.x = x * scale;
+    truck->vel.y = truck->dir.y * scale;
+    truck->vel.z = truck->dir.z * scale;
+    truck->unk3C = 0;
+    struct Vec3 pos = truck->pos;
     f32 hitY;
     container = s_secondaryResourceContainer;
     if (container != 0 && ((s32 (*)(s32, f32, f32))pointInContainer)(container, pos.x, pos.z)) {
         pos.y += s_groundProbeLift;
         if (((s32 (*)(struct Vec3 *, f32 *, s32, s32, s32))raycastGroundDown)(&pos, &hitY, 0, 0, 0)) {
-            obj->pos.y = s_groundSurfaceOffset + hitY;
+            truck->pos.y = s_groundSurfaceOffset + hitY;
         }
     }
-    finalPos = obj->pos.y + s_launchLiftHeight;
-    obj->vel.y = s_launchFallSpeed;
-    obj->pos.y = finalPos;
+    finalPos = truck->pos.y + s_launchLiftHeight;
+    truck->vel.y = s_launchFallSpeed;
+    truck->pos.y = finalPos;
 }
 #pragma cplusplus off
 /* Forward distance from a base position to a target on a wrapped coordinate:
