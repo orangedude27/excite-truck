@@ -504,12 +504,6 @@ void fn_8001F780(void) {
 }
 
 void addAchievementCounterValue(s32 counterId, s32 amount) {
-#define sCapExcitePoints          lbl_8055D614
-#define sMaxExcitePoints          lbl_8055D618
-#define GetAchCounterValue        fn_8001F89C
-#define CurrentPlayer             getCurrentIdentSlot
-#define DebugPrint                Abend_Log
-#define kScoringLimiterMsg        lbl_802FE060
     /* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime
        counter `counterId` in this session's pending block while achievements can
        be recorded; excite points (counter 0) are capped at the unlocked max. */
@@ -517,22 +511,16 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
     s32 clampedAmount;
 
     if (canRecordAchievements()) {
-        if (counterId == 0 && *(u8 *)&sCapExcitePoints != 0) {
-            limit = sMaxExcitePoints - GetAchCounterValue(counterId, CurrentPlayer());
+        if (counterId == 0 && *(u8 *)&lbl_8055D614 != 0) {
+            limit = lbl_8055D618 - fn_8001F89C(counterId, getCurrentIdentSlot());
             clampedAmount = amount;
             if (limit < amount)
                 clampedAmount = limit;
-            DebugPrint(kScoringLimiterMsg, amount, clampedAmount);
+            Abend_Log(lbl_802FE060, amount, clampedAmount);
             amount = clampedAmount;
         }
         *(s32 *)(sPendingAchievementsBlock + counterId * 4) += amount;
     }
-#undef sCapExcitePoints
-#undef sMaxExcitePoints
-#undef GetAchCounterValue
-#undef CurrentPlayer
-#undef DebugPrint
-#undef kScoringLimiterMsg
 }
 
 #pragma scheduling on
