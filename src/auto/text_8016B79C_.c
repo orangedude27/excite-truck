@@ -3441,30 +3441,32 @@ extern f32 lbl_80561A1C;
 extern s32 applyEffectTimeline(s32, s32);
 extern s32 showContinueMenu(void);
 #pragma cplusplus on
-class Q70FDC {
+class CountdownObject {
 public:
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
     virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
     virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
-    virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+    virtual void f16(); virtual void callback(); virtual void f18(); virtual void f19();
     virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23();
-    virtual s32 query();
+    virtual s32 isActive();
 };
-/* Near-deadline hook: fire the virtual callback (or the flagged fallbacks), then
- * return 1 unless this object's status field at +0xAC equals 4. */
+/* Deadline hook: when the countdown deadline (+0xA0) is less than 2.25s away, fire the
+ * virtual callback; otherwise fire it only when the flag at +0xB4 is set, and evaluate
+ * the effect timeline stored at +0xB8 when one is assigned. Show the continue menu while
+ * the object is still active, then return 1 unless its state at +0xAC equals 4. */
 extern "C" u32 updateDeadlineCallbackState(const void *self) {
     s32 status;
     const u8 *bytes = (const u8 *)self;
     if ((sCurrentGameTime - *(const f32 *)(bytes + 0xA0)) < 2.25f) {
-        ((Q70FDC *)(void *)self)->f17();
+        ((CountdownObject *)(void *)self)->callback();
     } else {
         if (*(const u8 *)(bytes + 0xB4) != 0)
-            ((Q70FDC *)(void *)self)->f17();
+            ((CountdownObject *)(void *)self)->callback();
         if (*(const s32 *)(bytes + 0xB8) != 0)
             applyEffectTimeline(*(const s32 *)(bytes + 0xB8), 0);
     }
-    if (((Q70FDC *)(void *)self)->query() != 0)
+    if (((CountdownObject *)(void *)self)->isActive() != 0)
         showContinueMenu();
     status = *(const s32 *)(bytes + 0xAC);
     return (u32)((4 - status) | (status - 4)) >> 31;
