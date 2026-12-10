@@ -1776,10 +1776,13 @@ extern "C" int fn_801F9B28(void) {
 // `next`. Only the fields this unit reads are named; the rest is id, name and
 // position data handled by the code that creates the nodes.
 struct StaticGob {
-    u8 pad[0x3C];
+    s32 modelId;          // +0x00 model instance drawn from the world matrix
+    f32 world[12];        // +0x04 inline 3x4 world matrix (used when worldOverride is 0)
+    void *worldOverride;  // +0x34 external world matrix, used when non-null
+    u8 pad_38[4];         // +0x38
     s32 gobId;        // +0x3C GOB id to sort/search on (negative: not in the table)
-    u8 flag40;        // +0x40
-    u8 flag41;        // +0x41
+    u8 flag40;        // +0x40 active: drawn by the static-GOB passes when set
+    u8 flag41;        // +0x41 set: drawn by the batched cull pass, clear: by the plain pass
     StaticGob *next;  // +0x44 next GOB in the list
 };
 
