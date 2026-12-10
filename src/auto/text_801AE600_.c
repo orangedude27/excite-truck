@@ -926,7 +926,7 @@ void fn_801AFA20(void) {
 #pragma scheduling on
 /* RecordMgr deleting destructor: forward to the CodeWarrior deleting-destructor helper
  * with deleteFlag = 1 so it frees the object during end-of-race teardown. */
-void deleteRecordMgr(int recordMgr) { fn_801AFA70(recordMgr, 1); }
+void deleteRecordMgr(int recordMgr) { deleteAndFreeObject(recordMgr, 1); }
 
 extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
@@ -940,7 +940,7 @@ void fn_801AFA64(int *recordMgr) {
 
 /* CodeWarrior deleting-destructor helper: free object via Mem_freeObject (fn_80128668)
    when deleteFlag > 0, then return object. */
-int fn_801AFA70(int object, int deleteFlag) {
+int deleteAndFreeObject(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) fn_80128668();
     return object;
 }
