@@ -210,7 +210,7 @@ extern "C" void fn_8022E4BC(s32);
 extern "C" void fn_8022E960(s32);
 extern "C" s32 fn_80211678(u8 *);
 #pragma small_data on
-extern "C" char lbl_8055B750[];
+extern "C" char hashNameFormat[];
 #pragma small_data off
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
@@ -667,7 +667,7 @@ extern "C" float fn_80212248(s32 bits) {
 extern "C" void fn_8022E4BC(s32);
 extern "C" void fn_8022E960(s32);
 extern "C" s32 fn_80211678(u8 *);
-extern "C" char lbl_8055B750[4];
+extern "C" char hashNameFormat[4];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 #pragma small_data on
@@ -679,7 +679,7 @@ extern "C" void *findLayoutNode(void *arg0, const char *arg1, s32 arg2)
   {
     arg1++;
   }
-  sprintf(buf, lbl_8055B750, arg1);
+  sprintf(buf, hashNameFormat, arg1);
   while (*((s32 *)(((char *)arg0) + 4)) != 0x7B)
   {
     if (*((s32 *)(((char *)arg0) + 4)) == arg2 && *((char **)arg0) != 0)
