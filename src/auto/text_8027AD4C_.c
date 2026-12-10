@@ -1042,7 +1042,7 @@ extern "C" void fillContestEvent(void *recordPtr, long eventId, long parentField
         virtual void m3();
         virtual char *getString(const char *name, const char *def);
     };
-    long index;
+    long contestIndex;
     struct ContestEntry *entry;
     struct ContestEvent *event = (struct ContestEvent *)recordPtr;
 
@@ -1050,16 +1050,16 @@ extern "C" void fillContestEvent(void *recordPtr, long eventId, long parentField
     event->parentField = parentField;
     event->object = object;
     event->contestName = ((EventObject *)object)->getString(ATTR_CONTEST_NAME);
-    index = 0;
+    contestIndex = 0;
     goto check;
 loop:
-    entry = (struct ContestEntry *)getContestSlotEntry(index);
+    entry = (struct ContestEntry *)getContestSlotEntry(contestIndex);
     if (stricmp(((ContestObject *)entry->child)->getString(ATTR_NAME, ATTR_NAME_DEFAULT),
                 event->contestName) == 0)
         event->contestId = entry->id;
-    index++;
+    contestIndex++;
 check:
-    if (index < getContestSlotCount())
+    if (contestIndex < getContestSlotCount())
         goto loop;
 }
 #pragma cplusplus reset
