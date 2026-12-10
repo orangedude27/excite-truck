@@ -274,6 +274,11 @@ void fn_8029F124(void) {
 /* Per-frame: refresh HUD/effect state, then for each active view (when count is 1) draw a
    screen quad if the entry at lbl_8055F820 has a nonzero high byte; clears each entry. */
 void drawScreenFlashQuads(void) {
+    /* Per-frame screen-flash pass: draws the mod-pool wave models, then (only while exactly one
+       racer is active) for every view whose fsrecttab entry has a nonzero alpha byte, reads that
+       view's viewport rect and draws a solid screen quad in the stored packed color; afterwards
+       every fsrecttab entry is cleared. */
+#define screenRectTab lbl_8055F820 /* heap block "fsrecttab": one packed-color u32 per view */
     int byteOffset, entryIndex, clearValue;
     int left, top, right, bottom;
     drawModPoolWaveModels();
@@ -284,17 +289,18 @@ void drawScreenFlashQuads(void) {
 loop:
     if (GetRacerCount() == 1) {
         fn_802C92D0();
-        if (((unsigned int)*(int *)((char *)lbl_8055F820 + byteOffset) >> 24) != 0) {
+        if (((unsigned int)*(int *)((char *)screenRectTab + byteOffset) >> 24) != 0) {
             getPlayerViewportRect(&left, &top, &right, &bottom, entryIndex);
-            drawSolidScreenQuad(left, top, right, bottom, *(int *)((char *)lbl_8055F820 + byteOffset));
+            drawSolidScreenQuad(left, top, right, bottom, *(int *)((char *)screenRectTab + byteOffset));
         }
         fn_802C92D8();
     }
     entryIndex++;
-    *(int *)((char *)lbl_8055F820 + byteOffset) = clearValue;
+    *(int *)((char *)screenRectTab + byteOffset) = clearValue;
     byteOffset += 4;
 check:
     if (entryIndex < GetRacerCount()) goto loop;
+#undef screenRectTab
 }
 #pragma scheduling on
 #pragma pop
