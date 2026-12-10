@@ -542,19 +542,21 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
 extern int buildTipsViewMatrix(void*, float*);
 extern int Camera_SetViewMatrix(void*, int, float);
 extern int queuePlayerGameOverride(int, int);
-/* Update timed overlay state and, while active, draw it and trigger sound 0x15. */
+/* Update timed overlay state: while it is shown but paused, clear the pause once the
+ * race fade is nearly gone (getOverlayFadeValue() > 0xF0) or 0x4B0 ms passed TIPS_WAIT_MS;
+ * while shown, rebuild the tips view matrix, hand it to the camera and queue override 0x15. */
 void updateTimedOverlayState(void) {
     char overlayData[0x30];
     float overlayScale;
 
-    if ((lbl_8055D644 != 0) && (lbl_8055D645 == 0)) {
+    if ((OVERLAY_ON != 0) && (OVERLAY_PAUSED == 0)) {
         KERNEL_GetTimeMs();
     }
-    if ((lbl_8055D644 != 0) && (lbl_8055D645 != 0) && ((getOverlayFadeValue() > 0xF0) || ((KERNEL_GetTimeMs() - lbl_8055D640) > 0x4B0))) {
-        lbl_8055D645 = 0;
-        lbl_8055D644 = 0;
+    if ((OVERLAY_ON != 0) && (OVERLAY_PAUSED != 0) && ((getOverlayFadeValue() > 0xF0) || ((KERNEL_GetTimeMs() - TIPS_WAIT_MS) > 0x4B0))) {
+        OVERLAY_PAUSED = 0;
+        OVERLAY_ON = 0;
     }
-    if (lbl_8055D644 != 0) {
+    if (OVERLAY_ON != 0) {
         buildTipsViewMatrix(&overlayData, &overlayScale);
         Camera_SetViewMatrix(&overlayData, 0, overlayScale);
         queuePlayerGameOverride(0x15, -1);
