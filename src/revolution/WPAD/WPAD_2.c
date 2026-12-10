@@ -4373,22 +4373,28 @@ s32 WPADiAssignChannel(u8 deviceHandle) {
     }
 }
 
-// Disconnect a WPAD channel and clear its saved Bluetooth device information.
+/* Disconnect a WPAD channel and clear its saved Bluetooth device information. */
 void WPADiCloseChannel(s32 chan)
 {
+#define btInfoArray  lbl_80393058
+#define btInfoDirty  lbl_8055DC11
     s32 status;
     WPADCB* cb;
     BOOL intrEnabled;
 
-    memset(lbl_80393058 + (chan + 10) * 0x46 + 1, 0, 0x46);
-    lbl_8055DC11 = TRUE;
+    /* Clear this channel's saved Bluetooth address slot and flag the array for re-saving. */
+    memset(btInfoArray + (chan + 10) * 0x46 + 1, 0, 0x46);
+    btInfoDirty = TRUE;
     cb = gWPADCBs[chan];
+    /* Read the channel's last error with interrupts off; a channel with no
+       controller never opened a Bluetooth handle, so there is nothing to close. */
     intrEnabled = OSDisableInterrupts();
     status = *(s32*)((u8*)cb + 0x7FC);
     OSRestoreInterrupts(intrEnabled);
     if (status == WPAD_ERR_NO_CONTROLLER) {
         return;
     }
+    /* Close the channel's Bluetooth handle once (cb+0x8C6 is the closed flag). */
     intrEnabled = OSDisableInterrupts();
     if (((u8*)cb)[0x8C6]) {
         OSRestoreInterrupts(intrEnabled);
@@ -4397,6 +4403,8 @@ void WPADiCloseChannel(s32 chan)
     ((u8*)cb)[0x8C6] = TRUE;
     OSRestoreInterrupts(intrEnabled);
     BTA_HhClose(((u8*)cb)[0x803]);
+#undef btInfoDirty
+#undef btInfoArray
 }
 
 /* Requests a controller status report on a ready channel: builds a RPTID_REQUEST_STATUS command with statusOut as its WPADInfo output and callback as its completion callback, then queues it on the channel's standard command queue. */
