@@ -1643,7 +1643,7 @@ void requestScreenshot(char *arg0, int arg1)
   extern signed char tileCaptureActive;
   extern unsigned char tileCaptureFilename[];
   extern int gXfbBlock[];
-  extern char lbl_8034C0EC[];
+  extern char msgAbortingScreenshot[];
   extern char lbl_8034C108[];
   extern void Abend_Log(const char *, ...);
   unsigned char *src = (unsigned char *) arg0;
@@ -1652,7 +1652,7 @@ void requestScreenshot(char *arg0, int arg1)
   register unsigned char *dst;
   if (((int) tileCaptureIndex) >= 0)
   {
-    Abend_Log(lbl_8034C0EC);
+    Abend_Log(msgAbortingScreenshot);
     tileCaptureIndex = gTileGridWidth * gTileGridHeight;
     return;
   }
