@@ -1292,22 +1292,22 @@ extern float randFloatBetween(float, float);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Emits an effect at a computed position when the emitter is active and its index has changed. */
-void emitJitteredEffectEntry(void *emitter, int param, float *basePos, float angleOffset) {
+/* Emit one effect entry with a random angle jitter: when the emitter's wrapped phase (+0x9C) reached 1.0 and its playback index (+0x90) differs from the entry count (+0x94), build a randomized position with computeEmitPosition and append it with rotation = angleOffset + randFloatBetween(-angleRange, angleRange). */ void emitJitteredEffectEntry(void *emitter, int entryParam, float *basePos, float angleOffset) {
     extern void appendParticleEntry(void *, int, float *, float, float);
-    float pos[3];
-    float range;
+    float emitPos[3];
+    float angleRange;
     int shouldEmit = 0;
     if (*(float *)((char *)emitter + 0x9C) >= 1.0f - s_floatEpsilon &&
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94)) {
         shouldEmit = 1;
     }
     if (shouldEmit != 0) {
-        computeEmitPosition(pos, basePos, (float *)((char *)emitter + 0x10),
+        computeEmitPosition(emitPos, basePos, (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), sEmitFullSpread);
-        range = *(float *)((char *)emitter + 0x2C);
-        appendParticleEntry(emitter, param, pos,
-                    angleOffset + randFloatBetween(-range, range),
+        angleRange = *(float *)((char *)emitter + 0x2C);
+        appendParticleEntry(emitter, entryParam, emitPos,
+                    angleOffset + randFloatBetween(-angleRange, angleRange),
                     sEmitFullSpread);
     }
 }
