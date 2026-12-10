@@ -54,7 +54,7 @@ typedef struct AchEntry {
 } AchEntry;                   /* == ACH_ENTRY_SIZE */
 
 extern SrcCoef lbl_802FDF30[8];
-extern s32 lbl_8055D610;
+extern s32 sAchvValueFile;
 extern s32 getCurrentIdentSlot(void);
 void fn_80128668(void*);
 void freeNewArrayBlock(s32);
@@ -256,10 +256,10 @@ void fn_8001EFF0(void) {
         l.n++;
         l.p++;
     } while (l.n < 8);
-    lbl_8055D610 = getQuietValueFile(l.base + 0x148);
-    if (lbl_8055D610 != 0) {
+    sAchvValueFile = getQuietValueFile(l.base + 0x148);
+    if (sAchvValueFile != 0) {
         l.p = (SrcCoef*)(l.base + 0xC8);
-        for (l.i = 0; (l.obj = ((VObj*)lbl_8055D610)->vt->getAt((VObj*)lbl_8055D610, l.i)) != NULL; l.i++) {
+        for (l.i = 0; (l.obj = ((VObj*)sAchvValueFile)->vt->getAt((VObj*)sAchvValueFile, l.i)) != NULL; l.i++) {
             if (stricmp(l.obj->vt->getName(l.obj), l.base + 0x15C) == 0) {
                 l.idx = fn_8001F41C((char*)l.obj->vt->getAttr(l.obj, lbl_80558D5C));
                 if (l.idx >= 0 && l.idx < 8) {
@@ -299,7 +299,7 @@ void fn_8001EFF0(void) {
 #pragma scheduling on
 s32 releaseAchievementAttachments(void* alarm) {
     /* Release each lifetime-counter attachment and close the achievements archive. */
-    if (lbl_8055D610 != 0) {
+    if (sAchvValueFile != 0) {
         SrcCoef* slot = lbl_802FDF30;
         void* attachment;
         u32 index = 0;
@@ -320,8 +320,8 @@ s32 releaseAchievementAttachments(void* alarm) {
             index++;
             slot++;
         } while (index < 8);
-        releaseValueFile(lbl_8055D610);
-        lbl_8055D610 = 0;
+        releaseValueFile(sAchvValueFile);
+        sAchvValueFile = 0;
     }
 }
 #pragma scheduling reset
