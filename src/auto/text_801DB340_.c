@@ -471,7 +471,7 @@ extern char lbl_80339418[];
 #pragma auto_inline off
 #pragma scheduling invalid_target
 /* Load the ground resource "track.gnd" (tag 'Grnd'), log a version/size mismatch if reported, and free the buffer when flagged. */
-int fn_801DC9B0(void) {
+int loadTrackGround(void) {
     char *path = lbl_8033940C;
     s32 size = 0;
     u8 flag;
@@ -621,7 +621,7 @@ void fn_801DCD24(void) {
 void fn_801DCD28(int arg0) {
     lbl_8055E998 = 0;
     if (arg0 == 0) {
-        Abend_Log(lbl_80339468, lbl_8055E990 = fn_801DC9B0());
+        Abend_Log(lbl_80339468, lbl_8055E990 = loadTrackGround());
         lbl_8055E994 = (void (*)(int))fn_801DCA5C;
     } else {
         lbl_8055E990 = fn_801DCA60();
@@ -1040,7 +1040,7 @@ extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float
 }
 #pragma pop
 
-extern int fn_801DC9B0(void);
+extern int loadTrackGround(void);
 extern int fn_801DCA60(void);
 void flushPendingGroundEntries(void) {
     /* Write out computed float values for each 0x20-byte entry by combining a base
