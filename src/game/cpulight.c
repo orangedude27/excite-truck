@@ -351,7 +351,7 @@ void setCpuLightBlendMode(int replaceFramebuffer) {
 #pragma use_lmw_stmw on
 
 /* Bind the CPU-light position vertex array: when the cached buffer changes, reset the vertex descriptor, set GX attribute 9 to three floats, point GX at the buffer and flush it from the data cache. */
-void fn_802DBBE4(int positionArray, int vertexCount) {
+void bindCpuLightPositionArray(int positionArray, int vertexCount) {
     if ((void *)gCpuLightCachedPositionArray != (void *)positionArray) {
         gCpuLightCachedPositionArray = (void *)positionArray;
         gCpuLightCachedVertexCount = (void *)vertexCount;
@@ -493,7 +493,7 @@ extern void *gCpuLightCachedPositionArray, *gCpuLightCachedVertexCount;
 extern void *fn_802D94DC(void);
 extern void setupCpuLightPass(unsigned char);
 extern void setCpuLightBlendMode(int);
-extern void fn_802DBBE4(int,int);
+extern void bindCpuLightPositionArray(int,int);
 extern void replayTriangleFanList(unsigned short *__restrict, int);
 extern void GXSetColorUpdate(int);
 extern void GXSetZMode(int,int,int);
@@ -540,7 +540,7 @@ extern void GXBegin(int, int, unsigned short);
                  s32 light) {
     setupCpuLightPass(lbl_8055FEBA);
     setCpuLightBlendMode(first);
-    fn_802DBBE4((int)positions, posCount);
+    bindCpuLightPositionArray((int)positions, posCount);
     replayTriangleFanList(list, size);
     if (lbl_8055FEBA != 0) {
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
@@ -649,7 +649,7 @@ extern unsigned int gCpuLightTexData;
 extern float lbl_80565040, lbl_80565044, lbl_80565048;
 extern void GXSetTevColor();
 /* Draws an indexed triangle-fan overlay with a CPU-light fade alpha. */
-#define CpuLight_SetPositionArray fn_802DBBE4
+#define CpuLight_SetPositionArray bindCpuLightPositionArray
 #define CpuLight_AlphaScale lbl_80565040 /* 255.0f */
 #define CpuLight_RoundHalf lbl_80565044  /* 0.5f */
 #define CpuLight_Zero lbl_80565048       /* 0.0f */
