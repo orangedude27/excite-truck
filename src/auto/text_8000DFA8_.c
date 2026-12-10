@@ -2405,7 +2405,7 @@ void drawHudBarRow(const void *entry, s32 barColor, f32 x, f32 y) {
         -1, 0x14, (const char *)&lbl_80558AA4, entry,
         gFloatOne, x + HUD_BAR_WIDTH * HUD_BAR_HALF, y);
 }
-extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne, lbl_80560270;
+extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne, gUiTextInset;
 #pragma push
 #pragma scheduling 603
 #pragma opt_lifetimes off
@@ -2428,7 +2428,7 @@ void drawHudList1Bar(const void *arg0, s32 arg1, f32 arg2, f32 arg3) {
         gHudBarHeight);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
         -1, 0x11, (const char *)&lbl_80558AA4, arg0,
-        gFloatOne, lbl_80560270 + arg2, arg3);
+        gFloatOne, gUiTextInset + arg2, arg3);
 }
 #pragma pop
 /* Returns an ARGB color value for the given color index. */
@@ -2469,7 +2469,7 @@ int __repair_literal;
     extern f32 gFloatHalf;
     extern f32 gFloatHundred;
     extern f32 gFloatOne;
-    extern f32 lbl_80560270;
+    extern f32 gUiTextInset;
     extern f32 gFloatZero;
     extern f32 lbl_80560284;
     extern f32 lbl_80560288;
@@ -2549,16 +2549,16 @@ __repair_literal = 1;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c)); break;
             }
             drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
-            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, gFloatOne, x2 - lbl_80560270, y1, buf);
+            drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, gFloatOne, x2 - gUiTextInset, y1, buf);
             break;
         case 4:
             drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
-            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - gUiTextInset, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
             drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
-                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - lbl_80560270, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - gUiTextInset, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
             a = fn_8000E338(*(s32 *)(entry + 0x2c));
