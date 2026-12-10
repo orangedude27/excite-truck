@@ -182,7 +182,7 @@ struct TutorialLevel {
 extern s32 getCurrentIdentSlot(void);
 extern void LoadIntOptionValue(s32, s32, s32 *);
 extern void buildContestEntries(void);
-extern s32 lbl_8055A0B0;
+extern s32 sTutorialLevelName;
 extern s32 lbl_8055A0B4;
 extern s32 lbl_8055A0B8;
 extern s32 lbl_8055A0C0;
@@ -748,7 +748,7 @@ void initContestEntryList(void) {
     void *entry;
     identSlot = getCurrentIdentSlot();
     lbl_8055A0B8 = 1;
-    LoadIntOptionValue(identSlot + 0xC, lbl_8055A0B0, &lbl_8055A0B8);
+    LoadIntOptionValue(identSlot + 0xC, sTutorialLevelName, &lbl_8055A0B8);
     lbl_8055E2DC = 0;
     lbl_8055A0B4 = lbl_8055A0B8;
     lbl_8055E2DD = 0;
@@ -788,7 +788,7 @@ void clearContestEntries(void) {
     register s32 index;
     void *item;
 
-    setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, lbl_8055A0B8);
+    setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, lbl_8055A0B8);
     itemCount = (s32 *)((u8 *)sItemRegistry + 4);
     index = 0;
     itemOffset = 0;
@@ -903,7 +903,7 @@ extern "C" void teardownUiResources(void) {
 
 #pragma scheduling on
 #pragma cplusplus reset
-extern s32 lbl_8055A0B0;
+extern s32 sTutorialLevelName;
 extern s32 lbl_8055A0B8;
 #pragma cplusplus on
 extern "C" void fn_801619A8(void) {
@@ -1223,7 +1223,7 @@ extern "C" void **fn_80161C94(void) {
    table when that option isn't in it yet, so an option that was never written
    reads back as the default 1. */
 s32 getTutorialLevel(void) {
-#define OPT_TUTORIAL_LEVEL lbl_8055A0B0 /* points at the name "tutorial_level" */
+#define OPT_TUTORIAL_LEVEL sTutorialLevelName /* points at the name "tutorial_level" */
 #define OPTIONS_SECTION_PLAYER0 12      /* [PLAYER0]; + player index picks [PLAYER<n>] */
     s32 tutorialLevel;
     s32 playerIndex = getCurrentIdentSlot();
@@ -1279,7 +1279,7 @@ void fn_80161DE4(void) {
     dataSize = fn_801615B4(countTutorialContests() - 1);
     findTutorialContest(countTutorialContests() - 1);
     dataSize = (s32)((char *)countChallengeElements() + dataSize);
-    setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, dataSize + 1);
+    setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, dataSize + 1);
 }
 
 s32 findTutorialContest(s32 targetValue) {
