@@ -754,7 +754,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
         return 0;
     }
 
-    savedPos = fn_8012F450(stream);
+    savedPos = MemStreamPtr_tell(stream);
     fn_8012F550(stream, &buffer, 8);
     MemStreamPtr_seek(stream, savedPos);
     fn_8012F550(stream, &buffer, ((int *)buffer)[1]);

@@ -80,7 +80,7 @@ void Abend_Panic(const char *, ...);
 s32 fn_8017ED00(f32);
 void fn_80177138(void);
 extern void fn_80176E4C(void);
-extern s32 fn_8012F450(s32);
+extern s32 MemStreamPtr_tell(s32);
 extern s32 MemStream_destroy(s32);
 extern s32 MemStreamPtr_destroy(s32);
 extern void fn_801D0BF4(void);
@@ -267,7 +267,7 @@ void stepPhysicsState(void) {
     s32 ticks;
     lbl_8055E3F4 = 1;
     fn_8012F458(lbl_8055E3E0, -1);
-    Abend_Log(sPhysicsDebugStrings, fn_8012F450(lbl_8055E3E0), 0x10000);
+    Abend_Log(sPhysicsDebugStrings, MemStreamPtr_tell(lbl_8055E3E0), 0x10000);
     ticks = 0;
     goto loop_test;
 loop_body:
