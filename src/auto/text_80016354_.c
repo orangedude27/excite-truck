@@ -14,7 +14,7 @@ extern unsigned char *lbl_8055D540;
 extern unsigned char *sVehicleList;
 extern int stricmp(const char *, const char *);
 extern int fn_80016510(int);
-extern void *lbl_8055D548;
+extern void *sVehicleSlotTable;
 extern char lbl_802FCEA8[];
 extern void *lbl_8055D538;
 extern int getValueFile(void *);
@@ -44,7 +44,7 @@ void fn_80016354(void) {
         slotIndex++;
     } while (slotIndex < 4);
 
-    fn_8000D884(0x44727672, 1, &lbl_8055D548, 0x960, fn_800177B8);
+    fn_8000D884(0x44727672, 1, &sVehicleSlotTable, 0x960, fn_800177B8);
 }
 #pragma scheduling reset
 /* Resets/tears down the global object state used by this subsystem: clears
@@ -443,7 +443,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
     if (entry->flags & VEHICLE_BORROWS) {
         entry = (struct VehicleInfo *)FindVehicleByNumber(entry->borrowNumber);
     }
-    record = (struct VehicleSlot *)((char *)lbl_8055D548 +
+    record = (struct VehicleSlot *)((char *)sVehicleSlotTable +
                                     ((entry->index + (slot * VEHICLES_PER_SLOT)) *
                                      sizeof(struct VehicleSlot)));
 #undef VEHICLE_BORROWS
@@ -916,7 +916,7 @@ void fn_800177B8(void) {
     void *entry;
     int slotIndex;
 
-    memset(lbl_8055D548, 0, 0x960);
+    memset(sVehicleSlotTable, 0, 0x960);
     entryIndex = 0;
     entryOffset = 0;
     goto loop_test;
