@@ -45,7 +45,7 @@ void *MemStream_create(s32 bufferSize) {
 #pragma scheduling invalid_target
 /* MemStream_Destroy: free a stream's backing buffer (delete[]), clear its
    stored size, then delete the MemStream object itself. */
-void fn_8012F384(MemStream *stream) {
+void MemStream_destroy(MemStream *stream) {
     if (stream != 0) {
         freeNewArrayBlock((s32)stream->buffer);
         stream->size = 0;
