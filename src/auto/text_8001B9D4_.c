@@ -310,12 +310,12 @@ void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s3
     record->recordSet = recordSet;
     contestName = getContestName(recordSet);
     if (contestName != 0) {
-        *(void **)(base + 0x18) =
-            ((void *(*)(s32, s32, s32))ensureStatRecord)(*(s32 *)(base + 0), *(s32 *)(base + 4), contestName);
-        *(u8 *)(base + 0x10) = getConfigValue(*(s32 *)(base + 4), (const char *)contestName, base + 0x14);
+        record->entries =
+            (void *)((void *(*)(s32, s32, s32))ensureStatRecord)(*(s32 *)(base + 0), *(s32 *)(base + 4), contestName);
+        record->found = getConfigValue(*(s32 *)(base + 4), (const char *)contestName, base + 0x14);
     } else {
-        *(void **)(base + 0x18) = &gEmptyStatTableSentinel;
-        *(u8 *)(base + 0x10) = 0;
+        record->entries = &gEmptyStatTableSentinel;
+        record->found = 0;
     }
     *(s32 *)(base + 0x1C) =
         *(s32 *)((u8 *)*(void **)(base + 0x18) + *(s32 *)(base + 0xC) * 0xC + 8);
