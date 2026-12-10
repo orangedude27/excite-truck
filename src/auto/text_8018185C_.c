@@ -1085,287 +1085,239 @@ extern void *fn_801B2ED0(int);
 extern void *memset(void *, int, unsigned long);
 #pragma push
 #pragma processor 750
-void fn_801838C8(void *arg0)
-{
-  char *p = (char *) arg0;
-  char *r;
-  float one;
-  float zero;
-  int i;
-  void *obj;
-  void *v;
-  char *q;
-  void *path;
-  *((float *) (p + 0x5e4)) = 0.0f;
-  updateVehicleScale(p, 1.0f);
-  one = 1.0;
-  zero = 0.0f;
-  *((float *) (p + 0x5ec)) = zero;
-  *((float *) (p + 0x5f0)) = one;
-  *((float *) (p + 0x26e4)) = zero;
-  *((float *) (p + 0x26e8)) = zero;
-  *((float *) (p + 0x26ec)) = zero;
-  *((float *) (p + 0x26f0)) = zero;
-  *((float *) (p + 0x26f4)) = zero;
-  *((float *) (p + 0x26f8)) = zero;
-  *((float *) (p + 0x26fc)) = zero;
-  fn_80189C64(p);
-  *((int *) (p + 0x24)) = *((int *) (p + 0x28));
-  fn_8018B0D0(p, 0);
-  zero = 0.0f;
-  one = 1.0f;
-  *((volatile float *) (p + 0x25e8)) = zero;
-  *((float *) (p + 0x25d8)) = zero;
-  *((float *) (p + 0x25d4)) = zero;
-  *((float *) (p + 0x25d0)) = zero;
-  *((float *) (p + 0x25cc)) = zero;
-  *((float *) (p + 0x25ec)) = zero;
-  *((float *) (p + 0x25e4)) = zero;
-  *((float *) (p + 0x25e0)) = zero;
-  *((float *) (p + 0x25dc)) = zero;
-  *((float *) (p + 0x25e8)) = one;
-  *((float *) (p + 0x25f8)) = zero;
-  *((float *) (p + 0x25f4)) = zero;
-  *((float *) (p + 0x25f0)) = zero;
-  *((float *) (p + 0x25fc)) = zero;
-  *((float *) (p + 0x2604)) = zero;
-  *((float *) (p + 0x2600)) = zero;
-  *((float *) (p + 0x2608)) = zero;
-  *((char *) (p + 0x260c)) = 0;
-  *((char *) (p + 0x260d)) = 0;
-  *((char *) (p + 0x260e)) = 0;
-  *((float *) (p + 0x2614)) = zero;
-  *((float *) (p + 0x2618)) = zero;
-  *((float *) (p + 0x2594)) = zero;
-  *((float *) (p + 0x2598)) = zero;
-  *((float *) (p + 0x261c)) = zero;
-  *((float *) (p + 0x2588)) = zero;
-  *((float *) (p + 0x2590)) = zero;
-  *((float *) (p + 0x258c)) = -5.0f;
-  *((char *) (p + 0x259c)) = 0;
-  *((char *) (p + 0x259d)) = 0;
-  *((float *) (p + 0x25bc)) = zero;
-  *((float *) (p + 0x25c4)) = zero;
-  *((float *) (p + 0x25a0)) = zero;
-  *((float *) (p + 0x25a4)) = zero;
-  *((float *) (p + 0x25a8)) = one;
-  *((float *) (p + 0x25ac)) = zero;
-  *((int *) (p + 0x2620)) = 0;
-  *((float *) (p + 0x2654)) = zero;
-  *((float *) (p + 0x2658)) = zero;
-  *((float *) (p + 0x265c)) = zero;
-  *((float *) (p + 0x2660)) = zero;
-  *((float *) (p + 0x2664)) = zero;
-  *((float *) (p + 0x2668)) = zero;
-  *((float *) (p + 0x266c)) = zero;
-  *((float *) (p + 0x2670)) = zero;
-  *((float *) (p + 0x2674)) = zero;
-  *((int *) (p + 0x2678)) = 0;
-  *((int *) (p + 0x267c)) = 0;
-  *((float *) (p + 0x2688)) = zero;
-  *((int *) (p + 0x268c)) = 0;
-  *((float *) (p + 0x2690)) = zero;
-  *((float *) (p + 0x2694)) = zero;
-  *((float *) (p + 0x2698)) = zero;
-  *((float *) (p + 0x269c)) = zero;
-  *((float *) (p + 0x26a8)) = zero;
-  memset(p + 0x26a0, 0, 8);
-  zero = 0.0f;
-  *((int *) (p + 0x2648)) = 0;
-  *((char *) (p + 0x2624)) = 0;
-  *((char *) (p + 0x2625)) = 0;
-  *((int *) (p + 0x263c)) = 0;
-  *((int *) (p + 0x2638)) = 0;
-  *((float *) (p + 0x2628)) = 0.0f;
-  *((float *) (p + 0x262c)) = 0.0f;
-  *((float *) (p + 0x2630)) = 0.0f;
-  *((float *) (p + 0x2634)) = 0.0f;
-  *((int *) (p + 0x2644)) = 0;
-  *((char *) (p + 0x2640)) = 0;
-  *((float *) (p + 0x264c)) = zero;
-  *((float *) (p + 0x2650)) = 0.0f;
-  *((char *) (p + 0x26ac)) = 0;
-  fn_801BF1B8(*((int *) (p + 0x1ec)), 0);
-  zero = 0.0f;
-  *((int *) (p + 0x26b0)) = -1;
-  *((float *) (p + 0x26b4)) = zero;
-  *((float *) (p + 0x26b8)) = zero;
-  *((float *) (p + 0x26bc)) = zero;
-  ((void (*)(int, void *)) fn_801BDA74)(*((int *) (p + 0x1ec)), p + 0x32c);
-  zero = 0.0f;
-  r = p + 0x5fc;
-  q = p;
-  for (i = 0; i < 0xa2; i++)
-  {
-    memset(r, 0, 12);
-    *((float *) (q + 0x5fc)) = zero;
-    *((float *) (q + 0x600)) = zero;
-    *((float *) (q + 0x604)) = zero;
-    *((float *) (q + 0xd94)) = zero;
-    *((float *) (q + 0xd98)) = zero;
-    *((float *) (q + 0xd9c)) = zero;
-    r += 12;
-    q += 12;
-  }
+#pragma cplusplus on
+extern "C" void fn_801838C8(void *arg0) {
+    struct Obj18 {
+        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+        virtual void *v18();
+    };
+    struct SelfV54 {
+        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+        virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+        virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+        virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+        virtual void d16(); virtual void d17(); virtual void d18();
+        virtual void v54(void *);
+    };
+    struct Obj28 {
+        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+        virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+        virtual void v28();
+    };
+    struct Obj10 {
+        virtual void d0(); virtual void d1();
+        virtual void v10();
+    };
+    struct Vec3 { float x, y, z; };
+    struct CarArr {
+        unsigned char pad00[0x5fc];
+        Vec3 arrA[0xa2];
+        Vec3 arrB[0xa2];
+    };
+    struct Slot80 {
+        unsigned char pad00[0x0c];
+        float f0c;
+        float f10;
+        unsigned char pad14[0x04];
+        float q[6][4];
+        char c78;
+        unsigned char pad79[0x03];
+        int i7c;
+    };
+    struct Slot74 {
+        float f00, f04, f08, f0c;
+        float f10, f14, f18, f1c;
+        char c20;
+        unsigned char pad21[0x03];
+        float f24, f28, f2c, f30, f34, f38;
+        unsigned char pad3c[0x08];
+        float f44, f48, f4c, f50, f54, f58, f5c, f60;
+        int i64;
+        float f68;
+        char c6c;
+        unsigned char pad6d[0x03];
+        int i70;
+    };
 
-  zero = 0.0f;
-  one = 1.0f;
-  q = p + 0x152c;
-  for (i = 0; i < 9; i++)
-  {
-    *((float *) (q + 0x10)) = zero;
-    *((float *) (q + 0xc)) = zero;
-    *((int *) (q + 0x7c)) = 0;
-    *((char *) (q + 0x78)) = 0;
-    *((float *) (q + 0x18)) = one;
-    *((float *) (q + 0x1c)) = zero;
-    *((float *) (q + 0x20)) = zero;
-    *((float *) (q + 0x24)) = zero;
-    *((float *) (q + 0x28)) = one;
-    *((float *) (q + 0x2c)) = zero;
-    *((float *) (q + 0x30)) = zero;
-    *((float *) (q + 0x34)) = zero;
-    *((float *) (q + 0x38)) = one;
-    *((float *) (q + 0x3c)) = zero;
-    *((float *) (q + 0x40)) = zero;
-    *((float *) (q + 0x44)) = zero;
-    *((float *) (q + 0x48)) = one;
-    *((float *) (q + 0x4c)) = zero;
-    *((float *) (q + 0x50)) = zero;
-    *((float *) (q + 0x54)) = zero;
-    *((float *) (q + 0x58)) = one;
-    *((float *) (q + 0x5c)) = zero;
-    *((float *) (q + 0x60)) = zero;
-    *((float *) (q + 0x64)) = zero;
-    *((float *) (q + 0x68)) = one;
-    *((float *) (q + 0x6c)) = zero;
-    *((float *) (q + 0x70)) = zero;
-    *((float *) (q + 0x74)) = zero;
-    q += 0x80;
-    *((float *) (q + 0x10)) = zero;
-    *((float *) (q + 0xc)) = zero;
-    *((int *) (q + 0x7c)) = 0;
-    *((char *) (q + 0x78)) = 0;
-    *((float *) (q + 0x18)) = one;
-    *((float *) (q + 0x1c)) = zero;
-    *((float *) (q + 0x20)) = zero;
-    *((float *) (q + 0x24)) = zero;
-    *((float *) (q + 0x28)) = one;
-    *((float *) (q + 0x2c)) = zero;
-    *((float *) (q + 0x30)) = zero;
-    *((float *) (q + 0x34)) = zero;
-    *((float *) (q + 0x38)) = one;
-    *((float *) (q + 0x3c)) = zero;
-    *((float *) (q + 0x40)) = zero;
-    *((float *) (q + 0x44)) = zero;
-    *((float *) (q + 0x48)) = one;
-    *((float *) (q + 0x4c)) = zero;
-    *((float *) (q + 0x50)) = zero;
-    *((float *) (q + 0x54)) = zero;
-    *((float *) (q + 0x58)) = one;
-    *((float *) (q + 0x5c)) = zero;
-    *((float *) (q + 0x60)) = zero;
-    *((float *) (q + 0x64)) = zero;
-    *((float *) (q + 0x68)) = one;
-    *((float *) (q + 0x6c)) = zero;
-    *((float *) (q + 0x70)) = zero;
-    *((float *) (q + 0x74)) = zero;
-    q += 0x80;
-  }
+    int i;
+    char *p = (char *)arg0;
+    *(float *)(p + 0x5e4) = 0.0f;
+    updateVehicleScale(p, 1.0f);
+    *(float *)(p + 0x5ec) = 0.0f;
+    *(float *)(p + 0x5f0) = 1.0f;
+    *(float *)(p + 0x26e4) = 0.0f;
+    *(float *)(p + 0x26e8) = 0.0f;
+    *(float *)(p + 0x26ec) = 0.0f;
+    *(float *)(p + 0x26f0) = 0.0f;
+    *(float *)(p + 0x26f4) = 0.0f;
+    *(float *)(p + 0x26f8) = 0.0f;
+    *(float *)(p + 0x26fc) = 0.0f;
+    fn_80189C64(p);
+    *(int *)(p + 0x24) = *(int *)(p + 0x28);
+    fn_8018B0D0(p, 0);
 
-  *((int *) (p + 0x1e3c)) = 0;
-  *((int *) (p + 0x1e40)) = 0;
-  q = p + 0x23ac;
-  for (i = 0; i < 2; i++)
-  {
-    *((float *) (q + 8)) = zero;
-    *((float *) (q + 4)) = zero;
-    *((float *) q) = zero;
-    *((float *) (q + 0x18)) = zero;
-    *((float *) (q + 0x14)) = zero;
-    *((float *) (q + 0x10)) = zero;
-    *((float *) (q + 0x1c)) = zero;
-    *((float *) (q + 0xc)) = zero;
-    *((char *) (q + 0x20)) = 0;
-    *((float *) (q + 0x24)) = zero;
-    *((float *) (q + 0x28)) = zero;
-    *((float *) (q + 0x2c)) = zero;
-    *((float *) (q + 0x30)) = zero;
-    *((float *) (q + 0x34)) = zero;
-    *((float *) (q + 0x38)) = zero;
-    *((float *) (q + 0x44)) = zero;
-    *((float *) (q + 0x48)) = zero;
-    *((float *) (q + 0x4c)) = zero;
-    *((float *) (q + 0x50)) = zero;
-    *((float *) (q + 0x54)) = zero;
-    *((float *) (q + 0x58)) = zero;
-    *((float *) (q + 0x5c)) = one;
-    *((float *) (q + 0x60)) = zero;
-    *((int *) (q + 0x64)) = 0;
-    *((float *) (q + 0x68)) = zero;
-    *((char *) (q + 0x6c)) = 0;
-    *((int *) (q + 0x70)) = 0;
-    q += 0x74;
-    *((float *) (q + 8)) = zero;
-    *((float *) (q + 4)) = zero;
-    *((float *) q) = zero;
-    *((float *) (q + 0x18)) = zero;
-    *((float *) (q + 0x14)) = zero;
-    *((float *) (q + 0x10)) = zero;
-    *((float *) (q + 0x1c)) = zero;
-    *((float *) (q + 0xc)) = zero;
-    *((char *) (q + 0x20)) = 0;
-    *((float *) (q + 0x24)) = zero;
-    *((float *) (q + 0x28)) = zero;
-    *((float *) (q + 0x2c)) = zero;
-    *((float *) (q + 0x30)) = zero;
-    *((float *) (q + 0x34)) = zero;
-    *((float *) (q + 0x38)) = zero;
-    *((float *) (q + 0x44)) = zero;
-    *((float *) (q + 0x48)) = zero;
-    *((float *) (q + 0x4c)) = zero;
-    *((float *) (q + 0x50)) = zero;
-    *((float *) (q + 0x54)) = zero;
-    *((float *) (q + 0x58)) = zero;
-    *((float *) (q + 0x5c)) = one;
-    *((float *) (q + 0x60)) = zero;
-    *((int *) (q + 0x64)) = 0;
-    *((float *) (q + 0x68)) = zero;
-    *((char *) (q + 0x6c)) = 0;
-    *((int *) (q + 0x70)) = 0;
-    q += 0x74;
-  }
+    *(float *)(p + 0x25e8) = 0.0f;
+    *(float *)(p + 0x25d8) = 0.0f;
+    *(float *)(p + 0x25d4) = 0.0f;
+    *(float *)(p + 0x25d0) = 0.0f;
+    *(float *)(p + 0x25cc) = 0.0f;
+    *(float *)(p + 0x25ec) = 0.0f;
+    *(float *)(p + 0x25e4) = 0.0f;
+    *(float *)(p + 0x25e0) = 0.0f;
+    *(float *)(p + 0x25dc) = 0.0f;
+    *(float *)(p + 0x25e8) = 1.0f;
+    *(float *)(p + 0x25f8) = 0.0f;
+    *(float *)(p + 0x25f4) = 0.0f;
+    *(float *)(p + 0x25f0) = 0.0f;
+    *(float *)(p + 0x25fc) = 0.0f;
+    *(float *)(p + 0x2604) = 0.0f;
+    *(float *)(p + 0x2600) = 0.0f;
+    *(float *)(p + 0x2608) = 0.0f;
+    *(char *)(p + 0x260c) = 0;
+    *(char *)(p + 0x260d) = 0;
+    *(char *)(p + 0x260e) = 0;
+    *(float *)(p + 0x2614) = 0.0f;
+    *(float *)(p + 0x2618) = 0.0f;
+    *(float *)(p + 0x2594) = 0.0f;
+    *(float *)(p + 0x2598) = 0.0f;
+    *(float *)(p + 0x261c) = 0.0f;
+    *(float *)(p + 0x2588) = 0.0f;
+    *(float *)(p + 0x2590) = 0.0f;
+    *(float *)(p + 0x258c) = -5.0f;
+    *(char *)(p + 0x259c) = 0;
+    *(char *)(p + 0x259d) = 0;
+    *(float *)(p + 0x25bc) = 0.0f;
+    *(float *)(p + 0x25c4) = 0.0f;
+    *(float *)(p + 0x25a0) = 0.0f;
+    *(float *)(p + 0x25a4) = 0.0f;
+    *(float *)(p + 0x25a8) = 1.0f;
+    *(float *)(p + 0x25ac) = 0.0f;
+    *(int *)(p + 0x2620) = 0;
+    *(float *)(p + 0x2654) = 0.0f;
+    *(float *)(p + 0x2658) = 0.0f;
+    *(float *)(p + 0x265c) = 0.0f;
+    *(float *)(p + 0x2660) = 0.0f;
+    *(float *)(p + 0x2664) = 0.0f;
+    *(float *)(p + 0x2668) = 0.0f;
+    *(float *)(p + 0x266c) = 0.0f;
+    *(float *)(p + 0x2670) = 0.0f;
+    *(float *)(p + 0x2674) = 0.0f;
+    *(int *)(p + 0x2678) = 0;
+    *(int *)(p + 0x267c) = 0;
+    *(float *)(p + 0x2688) = 0.0f;
+    *(int *)(p + 0x268c) = 0;
+    *(float *)(p + 0x2690) = 0.0f;
+    *(float *)(p + 0x2694) = 0.0f;
+    *(float *)(p + 0x2698) = 0.0f;
+    *(float *)(p + 0x269c) = 0.0f;
+    *(float *)(p + 0x26a8) = 0.0f;
+    memset(p + 0x26a0, 0, 8);
+    *(int *)(p + 0x2648) = 0;
+    *(char *)(p + 0x2624) = 0;
+    *(char *)(p + 0x2625) = 0;
+    *(int *)(p + 0x263c) = 0;
+    *(int *)(p + 0x2638) = 0;
+    *(float *)(p + 0x2628) = 0.0f;
+    *(float *)(p + 0x262c) = 0.0f;
+    *(float *)(p + 0x2630) = 0.0f;
+    *(float *)(p + 0x2634) = 0.0f;
+    *(int *)(p + 0x2644) = 0;
+    *(char *)(p + 0x2640) = 0;
+    *(float *)(p + 0x264c) = 0.0f;
+    *(float *)(p + 0x2650) = 0.0f;
+    *(char *)(p + 0x26ac) = 0;
+    fn_801BF1B8(*(int *)(p + 0x1ec), 0);
+    *(int *)(p + 0x26b0) = -1;
+    *(float *)(p + 0x26b4) = 0.0f;
+    *(float *)(p + 0x26b8) = 0.0f;
+    *(float *)(p + 0x26bc) = 0.0f;
+    ((void (*)(int, void *))fn_801BDA74)(*(int *)(p + 0x1ec), p + 0x32c);
 
-  obj = fn_801B2ED0(*((int *) (p + 0x1ec)));
-  v = (*((void *(**)(void *)) ((*((char **) obj)) + 0x18)))(obj);
-  *((int *) (((char *) v) + 0xc)) = 0;
-  dispatchStartPlacement(p + 0x274, *((int *) (p + 0x1ec)), *((int *) (p + 0x1f0)));
-  (*((void (**)(void *, void *)) ((*((char **) p)) + 0x54)))(p, p + 0x274);
-  fn_8013605C(v);
-  if (isReplayPlayback() == 0)
-  {
-    path = p + 0x1e44;
-  }
-  else
-  {
-    path = p + 0x20f8;
-  }
-  fn_8018F2C0(p, path);
-  obj = *((void **) (p + 0x268));
-  (*((void (**)(void *)) ((*((char **) obj)) + 0x28)))(obj);
-  if ((*getWeatherState()) == 1)
-  {
-    fn_8018F6F8(p);
-  }
-  *((float *) (p + 0x26cc)) = 1.0f;
-  *((float *) (p + 0x26d0)) = 1.0f;
-  *((int *) (p + 0x26d4)) = 0;
-  *((float *) (p + 0x26d8)) = -1000.0f;
-  *((float *) (p + 0x26dc)) = -1000.0f;
-  *((float *) (p + 0x2684)) = 9.81f;
-  obj = *((void **) (p + 0x2584));
-  (*((void (**)(void *)) ((*((char **) obj)) + 0x10)))(obj);
+    CarArr *ca = (CarArr *)p;
+    for (i = 0; i < 0xa2; i++) {
+        memset(&ca->arrA[i], 0, sizeof(Vec3));
+        ca->arrA[i].x = 0.0f;
+        ca->arrA[i].y = 0.0f;
+        ca->arrA[i].z = 0.0f;
+        ca->arrB[i].x = 0.0f;
+        ca->arrB[i].y = 0.0f;
+        ca->arrB[i].z = 0.0f;
+    }
+
+    for (int i = 0; i < 18; i++) {
+        Slot80 *s = (Slot80 *)(p + 0x152c) + i;
+        s->f10 = 0.0f;
+        s->f0c = 0.0f;
+        s->i7c = 0;
+        s->c78 = 0;
+        for (int j = 0; j < 6; j++) {
+            s->q[j][0] = 1.0f;
+            s->q[j][1] = 0.0f;
+            s->q[j][2] = 0.0f;
+            s->q[j][3] = 0.0f;
+        }
+    }
+
+    *(int *)(p + 0x1e3c) = 0;
+    *(int *)(p + 0x1e40) = 0;
+
+    for (int i = 0; i < 4; i++) {
+        Slot74 *s = (Slot74 *)(p + 0x23ac) + i;
+        s->f08 = 0.0f;
+        s->f04 = 0.0f;
+        s->f00 = 0.0f;
+        s->f18 = 0.0f;
+        s->f14 = 0.0f;
+        s->f10 = 0.0f;
+        s->f1c = 0.0f;
+        s->f0c = 0.0f;
+        s->c20 = 0;
+        s->f24 = 0.0f;
+        s->f28 = 0.0f;
+        s->f2c = 0.0f;
+        s->f30 = 0.0f;
+        s->f34 = 0.0f;
+        s->f38 = 0.0f;
+        s->f44 = 0.0f;
+        s->f48 = 0.0f;
+        s->f4c = 0.0f;
+        s->f50 = 0.0f;
+        s->f54 = 0.0f;
+        s->f58 = 0.0f;
+        s->f5c = 1.0f;
+        s->f60 = 0.0f;
+        s->i64 = 0;
+        s->f68 = 0.0f;
+        s->c6c = 0;
+        s->i70 = 0;
+    }
+
+    Obj18 *obj = (Obj18 *)fn_801B2ED0(*(int *)(p + 0x1ec));
+    void *v = obj->v18();
+    *(int *)((char *)v + 0xc) = 0;
+    dispatchStartPlacement(p + 0x274, *(int *)(p + 0x1ec), *(int *)(p + 0x1f0));
+    ((SelfV54 *)p)->v54(p + 0x274);
+    fn_8013605C(v);
+    void *path;
+    if (isReplayPlayback() == 0) {
+        path = p + 0x1e44;
+    } else {
+        path = p + 0x20f8;
+    }
+    fn_8018F2C0(p, path);
+    (*(Obj28 **)(p + 0x268))->v28();
+    if (*getWeatherState() == 1) {
+        resetSceneLights(p);
+    }
+    *(float *)(p + 0x26cc) = 1.0f;
+    *(float *)(p + 0x26d0) = 1.0f;
+    *(int *)(p + 0x26d4) = 0;
+    *(float *)(p + 0x26d8) = -1000.0f;
+    *(float *)(p + 0x26dc) = -1000.0f;
+    *(float *)(p + 0x2684) = 9.81f;
+    (*(Obj10 **)(p + 0x2584))->v10();
 }
+#pragma cplusplus reset
 #pragma pop
 
 /* Sync vehicle/replay state at 0x1E44 with the object at 0x328; when in mode 2 and not a PCAR record with flag 0x4 set, apply an adjustment and copy the state back. */
