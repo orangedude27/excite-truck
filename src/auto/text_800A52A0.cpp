@@ -1666,7 +1666,7 @@ extern "C" s32 stepDeviceRequest(void *request, s32 finalize) {
 }
 
 /* Steps a pending device operation: when active (state 1) runs the device callback under the semaphore, records a nonzero result, returns 0x15 if failed or 0x14 on semaphore error; returns 0xD when idle (state 0), otherwise decrements the state counter. */
-extern "C" s32 fn_800A6808(void *arg0) {
+extern "C" s32 stepRequest(void *arg0) {
     s16 state = *(s16 *)((u8 *)arg0 + 0xC);
     s32 result;
     void *device;
@@ -2173,7 +2173,7 @@ extern "C" s32 fn_800A7610(void *operation) {
         return status;
     }
 
-    status = fn_800A6808(*(void **)((u8 *)operation + 4));
+    status = stepRequest(*(void **)((u8 *)operation + 4));
     if (status != 0) {
         return status;
     }
