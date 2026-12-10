@@ -1761,13 +1761,17 @@ void fn_801F4280(void) {
 
 }
 
-void panicWaterObjectUnsupported(void *unused, void *arg1) {
+/* Water class vtable (lbl_8033A740) slot +0xC method.  Water objects were
+ * never supported, so this always panics; the byte-swap loop below (nine
+ * 4-byte fields at offset 0x2C of the water object, mirroring FlareSource's
+ * fn_801F41CC) is unreachable but kept because the original binary has it. */
+void panicWaterObjectUnsupported(void *unused, void *water) {
     extern unsigned char lbl_8033AAB8[]; /* "Water objects not currently supported" */
     volatile unsigned char *p;
     int i;
     /* Report unsupported water objects, then byte-swap three 12-byte blocks at offset 0x2C. */
     Abend_Panic(lbl_8033AAB8);
-    p = (volatile unsigned char *)arg1 + 0x2C;
+    p = (volatile unsigned char *)water + 0x2C;
     for (i = 0; i < 3; i++, p += 12) {
         unsigned char tmp;
         tmp = p[0]; p[0] = p[3]; p[3] = tmp;
