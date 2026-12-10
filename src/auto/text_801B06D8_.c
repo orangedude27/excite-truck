@@ -34,7 +34,7 @@ extern u8 sDeadlineArmed;
 extern f32 sDeadline;
 extern s32 sDeityScheduleBaseTime;
 extern s32 s_resourceContainer;
-extern s32 lbl_8055E670;
+extern s32 s_secondaryResourceContainer;
 extern void *sDeitySlotCutoff;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 sCurrentGameTime;
@@ -196,7 +196,7 @@ extern "C" void Deity_launchRequest(void *arg0, const void *arg1) {
     obj->unk3C = 0;
     struct Vec3 pos = obj->pos;
     f32 hitY;
-    container = lbl_8055E670;
+    container = s_secondaryResourceContainer;
     if (container != 0 && ((s32 (*)(s32, f32, f32))pointInContainer)(container, pos.x, pos.z)) {
         pos.y += lbl_805625CC;
         if (((s32 (*)(struct Vec3 *, f32 *, s32, s32, s32))raycastGroundDown)(&pos, &hitY, 0, 0, 0)) {
@@ -1405,7 +1405,7 @@ extern void *fn_8013C9F4(s32);
     s32 pool;
     void *manager;
     s_resourceContainer = buildBoundSetList(resourceBase + 0xF8);
-    lbl_8055E670 = buildBoundSetList(resourceBase + 0x10C);
+    s_secondaryResourceContainer = buildBoundSetList(resourceBase + 0x10C);
     fn_80204A1C(resourceBase + 0x120, &lbl_8055E692);
     flags = *(u32 *)((u8 *)config + 4);
     mode = (flags >> 8) & 1;
@@ -1504,7 +1504,7 @@ extern "C" void fn_801B228C(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
      * (sDeitySlotTable) with fn_801B2118, clear the slot base/count, destroy the
      * primary init object (sSubtaskManager) via its deleting virtual method, then
-     * release the two loaded resource containers (s_resourceContainer, lbl_8055E670). */
+     * release the two loaded resource containers (s_resourceContainer, s_secondaryResourceContainer). */
     freeArrayWithCallback(sDeitySlotTable, (void (*)(void))fn_801B2118);
     sDeitySlotTable = 0;
     sDeitySlotCount = 0;
@@ -1518,9 +1518,9 @@ extern "C" void fn_801B228C(void) {
         fn_80139E18((void *)s_resourceContainer);
         s_resourceContainer = 0;
     }
-    if (lbl_8055E670 != 0) {
-        fn_80139E18((void *)lbl_8055E670);
-        lbl_8055E670 = 0;
+    if (s_secondaryResourceContainer != 0) {
+        fn_80139E18((void *)s_secondaryResourceContainer);
+        s_secondaryResourceContainer = 0;
     }
 }
 #pragma cplusplus off
