@@ -7,7 +7,7 @@
 typedef signed long s32;
 extern void Abend_Panic(const char *, ...);
 extern char sBadFileIdPanicMsg[];
-extern char lbl_8034CF60[];
+extern char sFileNotInUsePanicMsg[];
 extern char gOpenFileTable[];
 extern char sNandPathPrefix[];
 extern s32 lbl_8055FF20;
@@ -120,7 +120,7 @@ s32 validateFileHandle(s32 fileId, const char *name, s32 line) {
     entryOffset = fileId * 0x28;
     entry = (unsigned char *)(gOpenFileTable + entryOffset);
     if (entry[0x20] == 0) {
-        Abend_Panic(lbl_8034CF60, fileId, entry, name, line);
+        Abend_Panic(sFileNotInUsePanicMsg, fileId, entry, name, line);
     }
     return (s32)gOpenFileTable + entryOffset;
 }
