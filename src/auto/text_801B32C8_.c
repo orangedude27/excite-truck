@@ -735,7 +735,7 @@ void buildSoundPools(void *owner) {
 
 extern s32 lbl_802F96CC[];
 extern s32 fn_801B4428(u32 *, u32 *);
-extern void *fn_801B447C(void *, void *, s32);
+extern void *buildCollisionTree(void *, void *, s32);
 extern void qsort(void *, u32, u32, s32 (*)(u32 *, u32 *));
 void fn_801B4204(void *arg0) {
     s32 key;
@@ -769,7 +769,7 @@ void fn_801B4204(void *arg0) {
         dst += 0x10;
     }
     qsort(base + 0x48, 0x2B, 0x10, fn_801B4428);
-    *(void **)(base + 0x2F8) = fn_801B447C(arg0, base + 0x48, 0x2B);
+    *(void **)(base + 0x2F8) = buildCollisionTree(arg0, base + 0x48, 0x2B);
 }
 
 #pragma push
@@ -813,7 +813,7 @@ extern u8 lbl_80335D80[];
 #pragma scheduling invalid_target
 /* qsort comparator for the 0x2B collision-pair nodes fn_801B4204 lays out at +0x48
    (one 16-byte node per colliding pair of objects, its packed pair key in the first
-   word).  Orders two nodes by that key; fn_801B447C then turns the sorted array into
+   word).  Orders two nodes by that key; buildCollisionTree then turns the sorted array into
    a balanced binary search tree that fn_801B4528 searches by key, so two nodes may
    not share one. */
 s32 fn_801B4428(u32 * __restrict nodeA, u32 * __restrict nodeB) {
@@ -826,17 +826,17 @@ s32 fn_801B4428(u32 * __restrict nodeA, u32 * __restrict nodeB) {
 }
 #pragma dont_inline on
 /* Recursively build a balanced binary search tree from a sorted array of 16-byte collision-pair nodes: the middle node becomes the root and its +8/+0xC words link the left/right subtrees. */
-void* fn_801B447C(void* context, void* nodes, s32 count) {
+void* buildCollisionTree(void* context, void* nodes, s32 count) {
     s32 off;
     s32 mid;
     s32 rightCount;
     if (count == 1) return nodes;
     mid = ((s32)((u32)count >> 31) + count) >> 1;
-    if (mid > 0) *(void**)((u8*)nodes + mid * 16 + 8) = fn_801B447C(context, nodes, mid);
+    if (mid > 0) *(void**)((u8*)nodes + mid * 16 + 8) = buildCollisionTree(context, nodes, mid);
     rightCount = count - mid - 1;
     if (rightCount > 0) {
         off = mid * 16;
-        *(void**)((u8*)nodes + off + 12) = fn_801B447C(context, (u8*)nodes + 16 + off, rightCount);
+        *(void**)((u8*)nodes + off + 12) = buildCollisionTree(context, (u8*)nodes + 16 + off, rightCount);
     }
     return (u8*)nodes + mid * 16;
 }
@@ -859,7 +859,7 @@ void *fn_801B4528(void *tree, u32 *node, u32 key) {
 }
 #pragma scheduling invalid_target
 /* Next collision-row pick for an object pair: search the balanced tree built at
- * +0x2F8 (fn_801B447C over the sorted pair nodes of fn_801B4204) for the node
+ * +0x2F8 (buildCollisionTree over the sorted pair nodes of fn_801B4204) for the node
  * with this packed pair key, take its cursor (stored at node+4) and return the
  * row the cursor points at, advancing the cursor round-robin
  * (index = (index + 1) % count) so repeated collisions between the same pair
