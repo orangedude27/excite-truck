@@ -3091,7 +3091,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   return 0;
 }
 
-/* Walks the circular cache-page list from its head, flushing every page that still carries the in-use flag until it loops back; returns the first flush error, or 0 when the list or volume flags say there is nothing to flush. */ extern "C" s32 vfFlushCachePageList(void *volume, void *pageList) {
+/* Flush all in-use pages in a circular cache-page list, returning the first flush error. */ /* Walks the circular cache-page list from its head, flushing every page that still carries the in-use flag until it loops back; returns the first flush error, or 0 when the list or volume flags say there is nothing to flush. */ extern "C" s32 vfFlushCachePageList(void *volume, void *pageList) {
     /* Flush all in-use pages in a circular cache-page list, returning the first flush error. */
     void *listHead = pageList;
     void *pageNode = pageList;
