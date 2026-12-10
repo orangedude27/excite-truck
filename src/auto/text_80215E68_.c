@@ -507,10 +507,10 @@ void fn_802168D8(void) {
     fn_80218A34();
 }
 
-/* UIWindow_DisableGroup: forward to the group-disable method (fn_80218ADC), which
+/* UIWindow_DisableGroup: forward to the group-disable method (UiGroup_DisableSoundGroup), which
  * sets the group's disabled bit and clears its child widgets' active flags. */
 void fn_802168DC(void) {
-    fn_80218ADC();
+    UiGroup_DisableSoundGroup();
 }
 
 /* UIWindow_DispatchToGroup: forward to the window method that calls a virtual
