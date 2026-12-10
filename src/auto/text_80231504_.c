@@ -1097,7 +1097,7 @@ extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-void drawTextLineFlags(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
+/* drawTextLine variant: adjusts the color via the debug hook, then draws the line with the given alignment flags and default 0.0f extra spacing when the text is non-empty. */ void drawTextLineFlags(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
     /* Adjust color via debug hook, then draw text with default extra spacing when non-empty. */
     s32 adjustedColor = color;
 
