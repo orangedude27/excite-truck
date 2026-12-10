@@ -241,7 +241,7 @@ extern "C" void fn_80131318();
 extern "C" void fn_802ADFF4(s32, s32);
 extern "C" void fn_802AE02C(s32, s32);
 extern "C" void fn_802AE0B8(s32, s32);
-extern "C" void fn_802AE168(s32);
+extern "C" void advanceAnimPlayer(s32);
 extern "C" u8 *__AXGetStackHead(void);
 extern "C" u8 lbl_8055A208;               /* "%d" */
 extern "C" u8 lbl_8055A20C, lbl_8055A210; /* "" and "-" */
@@ -469,7 +469,7 @@ typedef struct CrushRoundState8016B964 {
         }
         break;
     }
-    fn_802AE168((s32)round->animPlayer);
+    advanceAnimPlayer((s32)round->animPlayer);
 }
 #pragma scheduling on
 

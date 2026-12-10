@@ -41,7 +41,7 @@ extern u8 *getLocalizedText(void *);
 extern void fn_802ADFF4(s32, s32);
 extern void fn_802AE02C(s32, s32);
 extern void fn_802AE0B8(s32, s32);
-extern void fn_802AE168(s32);
+extern void advanceAnimPlayer(s32);
 extern s32 fn_801609C4(s32);
 extern s32 boundedSprintf(void *, s32, ...);
 extern void Abend_Log(void *, ...);
@@ -650,7 +650,7 @@ u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
         }
         fillFirst += 0x14; fillSecond += 0x14;
     }
-    fn_802AE168(*(s32 *)(self + 8));
+    advanceAnimPlayer(*(s32 *)(self + 8));
     switch (*(s32 *)self) {
     case 0:
         Abend_Log(msgTable + 0x70, msgTable + 0xA0, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));

@@ -567,7 +567,7 @@ extern void fn_8001BB0C(int, s32, s32);
 extern char *getIdentSlotName(int);
 extern void fn_802ADFF4(s32, s32);
 extern void fn_802AE02C(s32, s32);
-extern void fn_802AE168(s32);
+extern void advanceAnimPlayer(s32);
 extern f32 lbl_805629E0;
 extern f32 lbl_805629E8;
 extern f32 lbl_805629EC;
@@ -737,7 +737,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
             *(f32 *)(obj + 0x350) = one + lbl_80562A00 * *(f32 *)(obj + 4);
         }
     }
-    fn_802AE168(*(s32 *)(obj + 8));
+    advanceAnimPlayer(*(s32 *)(obj + 8));
 }
 #pragma pop
 

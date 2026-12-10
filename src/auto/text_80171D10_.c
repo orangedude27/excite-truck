@@ -534,7 +534,7 @@ void hudSetEntryText(void *, const char *, ...);
 int fn_801609C4(int);                               /* extern */
 /* fn_802ADFF4/fn_802AE02C/fn_802AE0B8 (ArtAnimManager start/pause/resume) are
    declared where they are used, with their real (manager, cue) signature. */
-void fn_802AE168(void *);                           /* extern */
+void advanceAnimPlayer(void *);                           /* extern */
 unsigned int strlen(const char *); /* extern */
 /* Copy a string into one of the overlay's fixed-size text cells; when the
    source does not fit, the last byte of the cell is left as the terminator. */
@@ -795,7 +795,7 @@ extern void fn_801CB648(int, int, float);
             }
             break;
         }
-        fn_802AE168(round->animPlayer);
+        advanceAnimPlayer(round->animPlayer);
     }
 }
 
