@@ -85,7 +85,7 @@ int randomInt(int slot, int range) {
 }
 
 #pragma dont_inline on
-int fn_80129D90(int slot, int min, int max) {
+int randomIntInRange(int slot, int min, int max) {
     /* Draw a random integer in [min, max) from RNG slot `slot`. */
     return min + randomInt(slot, max - min);
 }

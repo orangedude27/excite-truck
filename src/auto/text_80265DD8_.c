@@ -206,7 +206,7 @@ extern int lbl_8055C4E8;
 extern int lbl_8055C4EC;
 extern int lbl_804999A0[];
 extern float randFloatInRange(int, float, float);
-extern int fn_80129D90(int, int, int);
+extern int randomIntInRange(int, int, int);
 extern float PSVECMag(void*);
 extern float dotProduct3(float,float,float,float,float,float);
 extern float lbl_8055C4CC, lbl_8055C4D0, lbl_8055C4D4, lbl_8055C4D8, lbl_8055C4DC, lbl_8055F49C;
@@ -288,7 +288,7 @@ void NoisePoints_Randomize(void) {
         point->x = degreesToRadians * randFloatInRange(6, -lbl_8055C4E0, lbl_8055C4E0);
         point->y = degreesToRadians * randFloatInRange(6, -lbl_8055C4E4, lbl_8055C4E4);
         {
-            int duration = fn_80129D90(6, lbl_8055C4E8, lbl_8055C4EC);
+            int duration = randomIntInRange(6, lbl_8055C4E8, lbl_8055C4EC);
             count++;
             point->duration = duration;
         }
@@ -1904,75 +1904,141 @@ extern float lbl_80563C40, lbl_80563CA0, lbl_80563CA4, lbl_80563CA8, lbl_80563CA
 }
 #pragma push
 #pragma processor 750
-void fn_80268E94(void *arg0, int arg1) {
- float *matrix; float v[3], rot[9];
- register float strength, elapsed, phase, weight, mag, x,y,z, sn,cs,one;
- int valid, mode;
- if (fn_8026B0C0(arg1) == 0 && isPhysicsReady() == 0) {
- int temp;
- temp = *(int *)((char *)arg0+0x10);
- mode = temp; valid = 0;
- if ((mode >= 0 && mode < 10) || mode == 14) valid = 1;
- if (valid) {
- elapsed = sCurrentGameTime - *(float *)((char *)arg0+0x158);
- if (elapsed < lbl_80563C6C) {
- phase = (lbl_80563C6C - elapsed)/lbl_80563C6C;
- if (phase < lbl_80563C28) weight = lbl_80563C28;
- else if (phase > lbl_80563C2C) weight = lbl_80563C2C;
- else if (phase > lbl_80563C20) weight = phase*(lbl_80563C30*phase*phase) + lbl_80563C34*phase*phase;
- else weight = phase*(lbl_80563C30*phase*phase) - lbl_80563C34*phase*phase;
- strength = *(float *)((char *)arg0+0x154) * weight;
- if (strength > lbl_80563CA0) {
- one = lbl_80563CA4;
- sn = sin(lbl_80563CA8 * (lbl_80563CAC * elapsed) * one);
- z = strength * (randFloatInRange(0,lbl_80563CB0,lbl_80563CB4) + sn*lbl_80563CB8);
- sn = sin(lbl_80563C50 * (lbl_80563CAC * elapsed) * one);
- y = strength * (randFloatInRange(0,lbl_80563CB0,lbl_80563CB4) + sn*lbl_80563CB8);
- v[1] = y; v[2] = z;
- sn = sin((lbl_80563CAC * elapsed) * one);
- v[0] = strength * (randFloatInRange(0,lbl_80563CB0,lbl_80563CB4) + sn*lbl_80563CB8);
- mag = PSVECMag(&v[0]);
- if (mag > lbl_80563C40) {
-   register float scale = lbl_80563C2C / mag;
-   x=scale*v[0]; y=scale*v[1]; z=scale*v[2];
-   sn=sin(mag); cs=cos(mag); one=lbl_80563C2C-cs;
-   rot[0]=cs+one*(x*x); rot[1]=y*(one*x)+sn*z; rot[2]=z*(one*x)-sn*y;
-   rot[3]=y*(one*x)-sn*z; rot[4]=cs+one*(y*y); rot[5]=z*(one*y)+sn*x;
-   rot[6]=z*(one*x)+sn*y; rot[7]=z*(one*y)-sn*x; rot[8]=cs+one*(z*z);
- } else {
-   rot[0]=lbl_80563C2C; rot[1]=lbl_80563C20; rot[2]=lbl_80563C20;
-   rot[3]=lbl_80563C20; rot[4]=lbl_80563C2C; rot[5]=lbl_80563C20;
-   rot[6]=lbl_80563C20; rot[7]=lbl_80563C20; rot[8]=lbl_80563C2C;
- }
- {
-   float *out = (float *)((char *)arg0+0x58);
-   float *a = (float *)((char *)arg0+0x58);
-   float *b = rot;
-   register float t0,t1,t2,t3,t4,t5,t6,t7,t8;
-   if (out == a || out == b) {
-     t0 = dotProduct3(b[0], a[0], b[3], a[1], b[6], a[2]);
-     t3 = dotProduct3(b[0], a[3], b[3], a[4], b[6], a[5]);
-     t6 = dotProduct3(b[0], a[6], b[3], a[7], b[6], a[8]);
-     t1 = dotProduct3(b[1], a[0], b[4], a[1], b[7], a[2]);
-     t4 = dotProduct3(b[1], a[3], b[4], a[4], b[7], a[5]);
-     t7 = dotProduct3(b[1], a[6], b[4], a[7], b[7], a[8]);
-     t2 = dotProduct3(b[2], a[0], b[5], a[1], b[8], a[2]);
-     t5 = dotProduct3(b[2], a[3], b[5], a[4], b[8], a[5]);
-     t8 = dotProduct3(b[2], a[6], b[5], a[7], b[8], a[8]);
-     out[0]=t0; out[3]=t3; out[6]=t6; out[1]=t1; out[4]=t4; out[7]=t7; out[2]=t2; out[5]=t5; out[8]=t8;
-   } else {
-     out[0] = dotProduct3(b[0], a[0], b[3], a[1], b[6], a[2]);
-     out[3] = dotProduct3(b[0], a[3], b[3], a[4], b[6], a[5]);
-     out[6] = dotProduct3(b[0], a[6], b[3], a[7], b[6], a[8]);
-     out[1] = dotProduct3(b[1], a[0], b[4], a[1], b[7], a[2]);
-     out[4] = dotProduct3(b[1], a[3], b[4], a[4], b[7], a[5]);
-     out[7] = dotProduct3(b[1], a[6], b[4], a[7], b[7], a[8]);
-     out[2] = dotProduct3(b[2], a[0], b[5], a[1], b[8], a[2]);
-     out[5] = dotProduct3(b[2], a[3], b[5], a[4], b[8], a[5]);
-     out[8] = dotProduct3(b[2], a[6], b[5], a[7], b[8], a[8]);
-   }
- }
- } } } }
+void fn_80268E94(void *arg0, int arg1)
+{
+  float v[3];
+  float rot[9];
+  float strength;
+  float elapsed;
+  float freq;
+  float t;
+  float weight;
+  float mag;
+  float x;
+  float y;
+  float z;
+  float sn;
+  float cs;
+  float one;
+  int valid;
+  int mode;
+  if ((fn_8026B0C0(arg1) == 0) && (isPhysicsReady() == 0))
+  {
+    mode = *((int *) (((char *) arg0) + 0x10));
+    valid = 0;
+    if (((mode >= 0) && (mode < 10)) || (mode == 14))
+    {
+      valid = 1;
+    }
+    if (valid)
+    {
+      elapsed = sCurrentGameTime - (*((float *) (((char *) arg0) + 0x158)));
+      if (elapsed < lbl_80563C6C)
+      {
+        t = (lbl_80563C6C - elapsed) / lbl_80563C6C;
+        if (t < lbl_80563C28)
+        {
+          weight = lbl_80563C28;
+        }
+        else if (t > lbl_80563C2C)
+        {
+          weight = lbl_80563C2C;
+        }
+        else if (t > lbl_80563C20)
+        {
+          float p = lbl_80563C30 * t;
+          p *= t;
+          weight = (t * p) + ((3.0f * t) * t);
+        }
+        else
+        {
+          float p = lbl_80563C30 * t;
+          p *= t;
+          weight = (t * p) - ((3.0f * t) * t);
+        }
+        strength = (*((float *) (((char *) arg0) + 0x154))) * weight;
+        if (strength > lbl_80563CA0)
+        {
+          float a1, sn1, r1, z1;
+          float a2, sn2, r2, y1;
+          float a3, sn3, r3, x1;
+          freq = lbl_80563CA4;
+          a1 = lbl_80563CA8 * (lbl_80563CAC * elapsed);
+          sn1 = sin(a1 * freq);
+          r1 = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
+          z1 = strength * (r1 + (sn1 * lbl_80563CB8));
+          a2 = lbl_80563C50 * (lbl_80563CAC * elapsed);
+          sn2 = sin(a2 * freq);
+          r2 = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
+          y1 = strength * (r2 + (sn2 * lbl_80563CB8));
+          a3 = lbl_80563CAC * elapsed;
+          sn3 = sin(a3 * freq);
+          r3 = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
+          x1 = strength * (r3 + (sn3 * lbl_80563CB8));
+          v[1] = y1;
+          v[2] = z1;
+          v[0] = x1;
+          mag = PSVECMag(&v[0]);
+          if (mag > lbl_80563C40)
+          {
+            float scale = lbl_80563C2C / mag;
+            x = scale * v[0];
+            y = scale * v[1];
+            z = scale * v[2];
+            sn = sin(mag);
+            cs = cos(mag);
+            one = lbl_80563C2C - cs;
+            rot[0] = cs + (one * (x * x));
+            rot[4] = cs + (one * (y * y));
+            rot[8] = cs + (one * (z * z));
+            rot[1] = (y * (one * x)) + (sn * z);
+            rot[3] = (y * (one * x)) - (sn * z);
+            rot[2] = (z * (one * x)) - (sn * y);
+            rot[6] = (z * (one * x)) + (sn * y);
+            rot[5] = (z * (one * y)) + (sn * x);
+            rot[7] = (z * (one * y)) - (sn * x);
+          }
+          else
+          {
+            rot[0] = lbl_80563C2C; rot[1] = lbl_80563C20; rot[2] = lbl_80563C20;
+            rot[3] = lbl_80563C20; rot[4] = lbl_80563C2C; rot[5] = lbl_80563C20;
+            rot[6] = lbl_80563C20; rot[7] = lbl_80563C20; rot[8] = lbl_80563C2C;
+          }
+          {
+            float *out = (float *) (((char *) arg0) + 0x58);
+            float *a = (float *) (((char *) arg0) + 0x58);
+            float *b = rot;
+            float t0, t1, t2, t3, t4, t5, t6, t7, t8;
+            if ((out == a) || (out == b))
+            {
+              t0 = dotProduct3(b[0], a[0], b[3], a[1], b[6], a[2]);
+              t3 = dotProduct3(b[0], a[3], b[3], a[4], b[6], a[5]);
+              t6 = dotProduct3(b[0], a[6], b[3], a[7], b[6], a[8]);
+              t1 = dotProduct3(b[1], a[0], b[4], a[1], b[7], a[2]);
+              t4 = dotProduct3(b[1], a[3], b[4], a[4], b[7], a[5]);
+              t7 = dotProduct3(b[1], a[6], b[4], a[7], b[7], a[8]);
+              t2 = dotProduct3(b[2], a[0], b[5], a[1], b[8], a[2]);
+              t5 = dotProduct3(b[2], a[3], b[5], a[4], b[8], a[5]);
+              t8 = dotProduct3(b[2], a[6], b[5], a[7], b[8], a[8]);
+              out[0] = t0; out[3] = t3; out[6] = t6; out[1] = t1; out[4] = t4; out[7] = t7; out[2] = t2; out[5] = t5; out[8] = t8;
+            }
+            else
+            {
+              out[0] = dotProduct3(b[0], a[0], b[3], a[1], b[6], a[2]);
+              out[3] = dotProduct3(b[0], a[3], b[3], a[4], b[6], a[5]);
+              out[6] = dotProduct3(b[0], a[6], b[3], a[7], b[6], a[8]);
+              out[1] = dotProduct3(b[1], a[0], b[4], a[1], b[7], a[2]);
+              out[4] = dotProduct3(b[1], a[3], b[4], a[4], b[7], a[5]);
+              out[7] = dotProduct3(b[1], a[6], b[4], a[7], b[7], a[8]);
+              out[2] = dotProduct3(b[2], a[0], b[5], a[1], b[8], a[2]);
+              out[5] = dotProduct3(b[2], a[3], b[5], a[4], b[8], a[5]);
+              out[8] = dotProduct3(b[2], a[6], b[5], a[7], b[8], a[8]);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0;

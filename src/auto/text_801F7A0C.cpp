@@ -2063,9 +2063,9 @@ extern "C" void fn_801FA138(void **arg0) {
 extern void* staticGobList;
 extern void* staticGobListDrawLast;
 extern void* sStageAnimList;
-extern s32 fn_80129D90(s32, s32);
+extern s32 randomIntInRange(s32, s32);
 extern s32 startAnimPlayer(s32, s32, f32);
-extern "C" s32 fn_80129D90(s32, s32, s32);
+extern "C" s32 randomIntInRange(s32, s32, s32);
 /* Marks flag/list nodes as active and starts playback for each active animation
  * group node in the third list (random choice when multiple clips, or clip 0). */
 extern "C" void activateStageAnimations(void) {
@@ -2088,7 +2088,7 @@ extern "C" void activateStageAnimations(void) {
         clipCount = *(s32 *)((char *)groupNode + 0x54);
         if (clipCount > 0) {
             if (*(s32 *)((char *)groupNode + 0x60) != 1) {
-                clipIndex = fn_80129D90(0, 0, clipCount);
+                clipIndex = randomIntInRange(0, 0, clipCount);
                 startAnimPlayer(*(s32 *)((char *)groupNode + 0x30),
                             *(s32 *)((char *)groupNode + 0x34 + clipIndex * 4),
                             lbl_80562FF0);
@@ -2118,7 +2118,7 @@ inline void fn_801FA2C4_setAnim(u8 *p, s32 mode) {
     if (mode == 1)
         startAnimPlayer(*(void **)(p + 0x30), 0, lbl_80562FF0);
     else
-        startAnimPlayer(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)fn_80129D90)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), lbl_80562FF0);
+        startAnimPlayer(*(void **)(p + 0x30), *(s32 *)(p + ((Fn3)randomIntInRange)(0, 0, *(s32 *)(p + 0x54)) * 4 + 0x34), lbl_80562FF0);
 }
 extern "C" f32 readFrameTime(void);
 extern "C" u8 *fn_801E8718(s32);
@@ -2185,7 +2185,7 @@ extern "C" void fn_80203FF8(void);
                     /* setAnim(node, stateStopped): the stopped state plays no
                      * clip at all, any other state picks one at random */
                     if (stateStopped != 1) {
-                        s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
+                        s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
                         startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
                     } else
                         startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
@@ -2198,7 +2198,7 @@ extern "C" void fn_80203FF8(void);
                     activeAnimCount = activeAnimCount + 1;
                     *(s32 *)(node + 0x60) = statePlaying;
                     if (statePlaying != 1) {
-                        s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
+                        s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
                         startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
                     } else
                         startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
@@ -2212,7 +2212,7 @@ extern "C" void fn_80203FF8(void);
         if (*(s32 *)(node + 0x54) > 1 && fn_801E7650(*(void **)(node + 0x30)) != 0) {
             s32 state2 = *(s32 *)(node + 0x60);
             if (state2 != 1) {
-                s32 clip = ((s32 (*)(s32, s32, s32))fn_80129D90)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
+                s32 clip = ((s32 (*)(s32, s32, s32))randomIntInRange)(statePlaying, statePlaying, *(s32 *)(node + 0x54));
                 startAnimPlayer(*(void **)(node + 0x30), *(s32 *)(node + clip * 4 + 0x34), lbl_80562FF0);
             } else
                 startAnimPlayer(*(void **)(node + 0x30), statePlaying, lbl_80562FF0);
@@ -3225,7 +3225,7 @@ done:
 extern "C" void *fn_801E6A3C(s32, s32, s32);
 extern "C" void *loadAnimResource(char *);
 extern "C" void fn_801E6CC8(void *, s32);
-extern "C" s32 fn_80129D90(s32, s32, s32);
+extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" void fn_801FC4D8(void **, void *);
 extern "C" __declspec(section ".sdata") const char lbl_8055B3A8[];
 extern "C" __declspec(section ".sdata") const char lbl_8055B3B0[];
@@ -3297,7 +3297,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
         } else {
             *(s32 *)((u8 *)object + 0x60) = 2;
             if (*(s32 *)((u8 *)object + 0x60) != 1) {
-                unsigned index = fn_80129D90(0, 0, *(s32 *)((u8 *)object + 0x54));
+                unsigned index = randomIntInRange(0, 0, *(s32 *)((u8 *)object + 0x54));
                 volatile s32 *entries = (volatile s32 *)((u8 *)object + index * 4);
                 startAnimPlayer(*(void **)((u8 *)object + 0x30),
                             entries[0x34 / 4], lbl_80562FF0);

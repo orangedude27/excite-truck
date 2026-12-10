@@ -27,7 +27,7 @@ extern float lbl_80564C30;
 extern float lbl_80564C40;
 extern float lbl_80564C44;
 extern unsigned short lbl_80564C38, lbl_80564C3A, lbl_80564C3C, lbl_80564C3E;
-extern int fn_80129D90(int, int, int);
+extern int randomIntInRange(int, int, int);
 extern void *constructNewArray(void (*)(void), int, int, int);
 extern void fn_802B4BD8(void);
 extern float lbl_802FAAD0[];
@@ -255,7 +255,7 @@ void fn_802B40F8(void)
         w = VT(sub, 7)(sub, cb + 0x98);
         h = VT(sub, 7)(sub, cb + 0xA4);
         __repair_phase___repair_literal = 2;
-        cnt = fn_80129D90(0, ((w * 2) - w) / 10, (((h * __repair_phase___repair_literal) - h) / 10) + 1);
+        cnt = randomIntInRange(0, ((w * 2) - w) / 10, (((h * __repair_phase___repair_literal) - h) / 10) + 1);
         operatorNewArray((cnt * 0x24) + 0x10, lbl_8055CE08);
         blk[0] = (int) constructNewArray(fn_802B4BD8, 0, 0x24, cnt);
         blk[2] = cnt;
@@ -406,16 +406,16 @@ void fn_802B40F8(void)
   lbl_8055F9C8 = (void *) (-1);
 }
 #pragma pop
-int fn_80129D90(int, int, int);
+int randomIntInRange(int, int, int);
 #pragma processor 750
 int fn_802B475C(void* arg0) {
     int count = *(int*)((char*)arg0 + 4);
-    int index = fn_80129D90(0, 0, count);
+    int index = randomIntInRange(0, 0, count);
     return ((int*)*(void**)arg0)[index];
 }
 extern void fn_802B4BD8(void);
 extern void *memcpy(void *, const void *, unsigned int);
-extern int fn_80129D90(int, int, int);
+extern int randomIntInRange(int, int, int);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void (*)(void), int, int, int);
 extern char lbl_8034A4A0[];
@@ -460,7 +460,7 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   lane = vt[7](arg2, lbl_8034A4AC);
   temp = ((arg3 * (arg3 * lane)) / 10) + 1;
   lane = temp;
-  cnt = fn_80129D90(0, __repair_literal, lane);
+  cnt = randomIntInRange(0, __repair_literal, lane);
   operatorNewArray(((cnt * 0x24) & 0xFFu) + 0x10, lbl_8055CE08);
   ((int *) arg0)[0] = (int) constructNewArray(fn_802B4BD8, 0, 0x24, cnt);
   ((int *) arg0)[3] = ((int *) arg0)[0];
@@ -469,7 +469,7 @@ void *fn_802B47A0(void *arg0, int *arg1, void *arg2, int arg3, int **arg4)
   f27 = ((float) arg3) * lbl_80564C30;
   sp[0] = (sp[1] = (sp[2] = (sp[3] = 0)));
   ((int *) arg0)[2] = cnt;
-  __repair_result_lane = fn_80129D90(0, 0, 4);
+  __repair_result_lane = randomIntInRange(0, 0, 4);
   f29 = lbl_80564C40;
   f30 = f28 * f29;
   f25 = f27 * f29;

@@ -30,7 +30,7 @@ enum {
 
 extern "C" f64 lbl_805634B8;
 extern "C" char lbl_8033DAD8[];
-extern "C" s32 fn_80129D90(s32, s32, s32);
+extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" s32 getLocalizedText(void *);
 extern "C" s32 fontGlyphHeight(void *);
 extern "C" void fn_80224DDC(void *, f32, f32, f32);
@@ -7549,8 +7549,8 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
         strcpy((char *)(self + 0x259), &lbl_8055B88C);
         break;
     case 1:
-        first = fn_80129D90(1, 1, 8);
-        sprintf((char *)(self + 0x259), lbl_8033DAD8, fn_80129D90(1, 0x42, 0x45), first);
+        first = randomIntInRange(1, 1, 8);
+        sprintf((char *)(self + 0x259), lbl_8033DAD8, randomIntInRange(1, 0x42, 0x45), first);
         break;
     }
     if (arg1 != 0) {

@@ -670,7 +670,7 @@ extern "C" s32 fn_80156C60(void *config, s32 index) {
 
 extern "C" void* getRegisteredObject(s32);
 extern "C" s32 fn_80139B70(s32, f32, f32);
-extern "C" s32 fn_80129D90(s32, s32, s32);
+extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" f32 randFloatInRange(s32, s32, s32, f32, f32);
 extern "C" f32 fn_801B306C(void);
 extern "C" f32 lbl_80561740;
@@ -702,7 +702,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
         found = !*(s32 *)((u8 *)self + 0x94);
     check:
         if (found) {
-            s32 idx = fn_80129D90(4, 0, *(s32 *)((u8 *)self + 8));
+            s32 idx = randomIntInRange(4, 0, *(s32 *)((u8 *)self + 8));
             u32 *table = *(u32 **)((u8 *)self + 4);
             i = *(s32 *)((u8 *)table + idx * 8);
             if (i == 0) {
@@ -726,7 +726,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
     return ((s32 *)self)[arg1 * 2 + 0x3A];
 }
 #pragma pop
-extern s32 fn_80129D90(s32, s32, s32);
+extern s32 randomIntInRange(s32, s32, s32);
 #define GAME_TIME sCurrentGameTime /* .sbss: current game time in seconds */
 #pragma push
 #pragma processor 750
@@ -742,7 +742,7 @@ extern "C" void fn_80156DCC(void *seq, s32 elementIndex) {
     f32 gameTime = GAME_TIME;
     p.oldId = *(u32 *)(p.element + 0xE8);
     s32 entryCount = *(s32 *)((u8 *)seq + 8);
-    s32 entryIndex = fn_80129D90(4, 0, entryCount);
+    s32 entryIndex = randomIntInRange(4, 0, entryCount);
     u32 *entryTable = *(u32 **)((u8 *)seq + 4);
     p.newId = *(u32 *)((u8 *)entryTable + entryIndex * 8);
     if (p.newId == p.oldId) {

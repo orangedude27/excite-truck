@@ -296,7 +296,7 @@ void fn_80128668(void *);
 void destroyMaterialPool(void **arg0);
 void releaseTextureRef(int);
 void MRModel_ReleaseResource(void *);
-int fn_80129D90(int, int, int);
+int randomIntInRange(int, int, int);
 
 #pragma push
 #pragma opt_common_subs off
@@ -514,7 +514,7 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
 #pragma pop
 
 #pragma pop
-int fn_80129D90(int, int, int);
+int randomIntInRange(int, int, int);
 #pragma push
 #pragma use_lmw_stmw off
 /* Shuffle an integer array in place (Fisher-Yates): swap each element except the
@@ -528,7 +528,7 @@ void fn_802B2504(int *dst, int count) {
     limit = count - 1;
     offset = 0;
     while (i < limit) {
-        int swapIndex = fn_80129D90(0, i + 1, count);
+        int swapIndex = randomIntInRange(0, i + 1, count);
         int saved = dst[offset / 4];
         dst[offset / 4] = dst[swapIndex];
         dst[swapIndex] = saved;
@@ -560,7 +560,7 @@ void fn_802B257C(void *arg0)
 
   if (total > 0x80)
   {
-    idx = fn_80129D90(0, 0, *((int *) (((char *) arg0) + 0x40C)));
+    idx = randomIntInRange(0, 0, *((int *) (((char *) arg0) + 0x40C)));
     while (total > 0x80)
     {
       int *p = (*((int ***) (((char *) arg0) + 0x408)))[idx];
@@ -629,7 +629,7 @@ void fn_802B257C(void *arg0)
    it, so the weighted list built by fn_802B257C comes out in random order.
    `entries` holds `count` 4-byte pointers; `bytePos` walks them in bytes. */
 void fn_802B28BC(int *entries, int count) {
-#define RandomIntInRange fn_80129D90 /* random int in [min, max) of RNG slot 0 */
+#define RandomIntInRange randomIntInRange /* random int in [min, max) of RNG slot 0 */
     int limit;
     int bytePos;
     int i;
@@ -1122,7 +1122,7 @@ int fn_802B3340(int arg)
     if (total > 0x80)
     {
       volatile int count = *((int *) (((char *) p) + 0x40C));
-      idx = fn_80129D90(0, 0, count);
+      idx = randomIntInRange(0, 0, count);
       do
       {
         int *q = (*((int ***) (((char *) p) + 0x408)))[idx];
@@ -1198,7 +1198,7 @@ int fn_802B3340(int arg)
     if (total > 0x80)
     {
       volatile unsigned int count = *((int *) (((char *) p) + 0x40C));
-      idx = fn_80129D90(0, 0, count);
+      idx = randomIntInRange(0, 0, count);
       do
       {
         int *q = (*((int ***) (((char *) p) + 0x408)))[idx];

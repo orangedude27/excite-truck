@@ -437,11 +437,11 @@ void fn_8022F868(void *dst, void *src) {
 }
 #pragma pop
 extern float lbl_80563608;
-int fn_80129D90(int, int, int);
+int randomIntInRange(int, int, int);
 #pragma push
 #pragma processor 750
 /* One frame of a quad's scroll/drift wander, run by fn_8022FFE8 right before
- * the values are applied.  fn_80129D90(2, min, max) draws a random int from
+ * the values are applied.  randomIntInRange(2, min, max) draws a random int from
  * min..max-1 out of random source 2, so dividing it by the 1.0e7f RAND_SCALE
  * gives a float step inside +-(the field it was scaled from).
  * With scrollOn, the scroll offset takes a random step of +-scrollStep and is
@@ -455,7 +455,7 @@ int fn_80129D90(int, int, int);
     if (quad->scrollOn != 0) {
         scale = RAND_SCALE;
         randRange = (int)(quad->scrollStep * scale);
-        value = quad->scrollOffset + (float)fn_80129D90(2, -randRange, randRange + 1) / scale;
+        value = quad->scrollOffset + (float)randomIntInRange(2, -randRange, randRange + 1) / scale;
         quad->scrollOffset = value;
         if (value > quad->scrollLimit) {
             quad->scrollOffset = quad->scrollLimit;
@@ -476,7 +476,7 @@ int fn_80129D90(int, int, int);
         }
         randRange = (int)(quad->driftStep * RAND_SCALE);
         scale = RAND_SCALE;
-        value = quad->driftVelX + (float)fn_80129D90(2, -randRange, randRange + 1) / scale;
+        value = quad->driftVelX + (float)randomIntInRange(2, -randRange, randRange + 1) / scale;
         quad->driftVelX = value;
         if (value > quad->driftLimit) {
             quad->driftVelX = quad->driftLimit;
@@ -485,7 +485,7 @@ int fn_80129D90(int, int, int);
         }
         randRange = (int)(quad->driftStep * RAND_SCALE);
         scale = RAND_SCALE;
-        value = quad->driftVelY + (float)fn_80129D90(2, -randRange, randRange + 1) / scale;
+        value = quad->driftVelY + (float)randomIntInRange(2, -randRange, randRange + 1) / scale;
         quad->driftVelY = value;
         if (value > quad->driftLimit) {
             quad->driftVelY = quad->driftLimit;

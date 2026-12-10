@@ -699,7 +699,7 @@ extern "C" void fn_80266388(void *, void *, void *, void *, void *);
 extern "C" void fn_801E9DC4(void *);
 extern "C" int fn_801E9E30(void *, void *);
 extern "C" float fn_801E9DDC(void *, float, float);
-extern "C" int fn_80129D90(int, int, int);
+extern "C" int randomIntInRange(int, int, int);
 extern "C" void fn_80274730(void *, float, float, float, float);
 extern "C" void fn_802749FC(void *, float *);
 extern "C" void fn_802704D4(int, void *);
@@ -784,7 +784,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
                     *(int *)(o + 0x150) = idx;
                     rec = &tbl->recs[idx];
                     changed = 1;
-                    *(int *)(o + 0x148) = rec->choice[fn_80129D90(6, 0, rec->count)];
+                    *(int *)(o + 0x148) = rec->choice[randomIntInRange(6, 0, rec->count)];
                 }
             }
         } else {

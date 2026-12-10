@@ -5,7 +5,7 @@ extern float lbl_805649F4, lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
-extern unsigned char fn_80129D90(int, int, int);
+extern unsigned char randomIntInRange(int, int, int);
 extern float randFloatBetween(float, float);
 extern double fn_8002EFB4(float, double);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -1049,9 +1049,9 @@ void fn_802AB770(int arg0) {
     obj = GetCarSnapshot(arg0);
     delta = readFrameTime();
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
-        red = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0x8C, 0xFF);
-        green = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xFA, 0xFF);
-        blue = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xF0, 0xFF);
+        red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
+        green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
+        blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
         *(int *)(state + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
     }
     angle = *(float *)((char *)obj + 0x4C);
@@ -1288,9 +1288,9 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
     int angleWithinLimit;
     int active;
 
-    red = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0x8C, 0xFF);
-    green = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xFA, 0xFF);
-    blue = (unsigned char)((int (*)(int, int, int))fn_80129D90)(0, 0xF0, 0xFF);
+    red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
+    green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
+    blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
     color = ((unsigned int)blue << 16) | 0xFF000000;
     angle = lbl_80564A98;
     low = (unsigned int)red | ((unsigned int)green << 8);
@@ -1371,6 +1371,6 @@ struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsig
 extern float lbl_805649F4, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
-unsigned char fn_80129D90(int, int, int);
+unsigned char randomIntInRange(int, int, int);
 float randFloatBetween(float, float);
 double fn_8002EFB4(float, double);

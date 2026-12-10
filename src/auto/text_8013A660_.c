@@ -36,7 +36,7 @@ extern int fn_80135108(void);
 extern void getGhostState(void);
 extern void *fn_80016464(int);
 extern int fn_80016508(void *);
-extern int fn_80129D90(int, int, int);
+extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
 typedef struct { int pad[3]; int (*m_fn)(void); } unkVtable;
 typedef struct { int pad[7]; int (*m_fn)(void); } unkVtable7;
@@ -281,7 +281,7 @@ extern int fn_80135108(void);
 extern void getGhostState(void);
 extern void *fn_80016464(int);
 extern int fn_80016508(void *);
-extern int fn_80129D90(int, int, int);
+extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
 extern int fn_8013A6C4(void *, void *);
 extern "C" int *getSceneState(void);
@@ -289,7 +289,7 @@ extern "C" int fn_80135108(void);
 extern "C" void getGhostState(void);
 extern "C" void *fn_80016464(int);
 extern "C" int fn_80016508(void *);
-extern "C" int fn_80129D90(int, int, int);
+extern "C" int randomIntInRange(int, int, int);
 extern "C" void qsort(void *, int, int, int (*)(void *, void *));
 #pragma push
 #pragma processor 750
@@ -340,7 +340,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         int j;
         q[0] = k;
         q[1] = *arg1;
-        q[2] = fn_80129D90(3, -2, 2);
+        q[2] = randomIntInRange(3, -2, 2);
         for (pp = pr, j = 0; j < pairs; pp += 2, j++) {
             if (q[1] == *pp) {
                 q[2] += pr[j * 2 + 1];
@@ -359,7 +359,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     }
     q = (int *)es;
     for (int k = 0; k < count; k++) {
-        q[2] += fn_80129D90(3, -2, 2);
+        q[2] += randomIntInRange(3, -2, 2);
         q += 3;
     }
     qsort(es, count, 12, fn_8013A6C4);
