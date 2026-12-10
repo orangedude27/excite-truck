@@ -26,7 +26,7 @@ extern const f32 s_floatEpsilon[];
 extern const f32 floatZeroPointOneFive, floatNegativeOne, floatZeroPointTwo, s_nodeDragMix, s_nodeAccMax, s_floatOnePointZero, s_torqueMix, s_accMix, s_forceFloor, s_impulseFloor;
 #define F(p, o) (*(f32 *)((u8 *)(p) + (o)))
 
-/* Readable aliases (identical layout) used by updateVehicleNodeForces. */
+/* Vehicle physics node and vehicle rigid body, used by updateVehicleNodeForces. */
 typedef struct VehicleNode {
     void *next;       /* +0x00: next node in the vehicle's node list */
     f32 pos[3];       /* +0x04: node position offset in vehicle space */
