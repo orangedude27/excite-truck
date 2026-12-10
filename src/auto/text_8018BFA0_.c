@@ -1091,39 +1091,59 @@ public:
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void resetTruckSlipState(void *state) {
-    /* Reset this object's runtime state: register with the manager, reinit linked resources, and clear cached fields/timers. */
-    void *manager;
-    void *linkedObject;
-    int linkedId;
-    int linkedObjectRaw;
-    register float f0;
-    register float f1;
-    manager = (void *)fn_801B83A0();
-    ((Mgr_8018E330 *)manager)->v39(state);
-    dispatchChallengeSubTask(0, *(int *)((char *)state + 0x1EC), 0);
-    resetSlipRecord(*(int *)((char *)state + 0x1EC));
-    f0 = lbl_80561F74;
-    f1 = lbl_80561F8C;
-    *(volatile float *)((char *)state + 0x258C) = f0;
-    linkedObjectRaw = *(volatile int *)((char *)state + 0x270);
-    linkedObject = (void *)linkedObjectRaw;
-    *(float *)((char *)state + 0x2690) = f1;
-    *(float *)((char *)state + 0x25BC) = f0;
-    *(float *)((char *)state + 0x26A0) = sCurrentGameTime;
-    linkedObject = ((Mgr_8018E330 *)linkedObject)->v2();
-    linkedId = (int)*(volatile int *)((char *)linkedObject + 4);
-    f0 = (float)*(volatile float *)&lbl_80561F74;
-    *(int *)((char *)state + 0x26A4) = linkedId;
-    *(float *)((char *)state + 0x2588) = f0;
-    *(float *)((char *)state + 0x25A0) = f0;
-    *(char *)((char *)state + 0x259D) = 0;
-    *(char *)((char *)state + 0x259C) = 0;
-    *(int *)((char *)state + 0x2638) = 0;
-    *(int *)((char *)state + 0x2644) = 0;
-    *(float *)((char *)state + 0x2630) = f0;
-    *(float *)((char *)state + 0x262C) = f0;
-    *(float *)((char *)state + 0x2628) = f0;
+extern "C" void resetTruckSlipState(void *truck) {
+    /* Reset this truck's slip/skid runtime state: notify the mode master and the
+     * active challenge sub-task, reinit the truck's slip record in the effect
+     * manager, and clear its cached slip fields, timers and racer-property id. */
+    /* The current game mode's master object (fn_801B83A0); slot 0xA4 is its
+     * per-truck hook, called here while the truck's slip state is cleared. */
+    class ModeMaster {
+    public:
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+        virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+        virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+        virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+        virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+        virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+        virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+        virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(void *);
+    };
+    /* The truck's per-racer slot at +0x270; get() (slot 0x10) hands out the
+     * racer property record whose +0x4 int is the racer property. */
+    struct DeitySlot { virtual void *v0(); virtual void *v1(); virtual void *get(); };
+    void *master;
+    void *deitySlot;
+    int racerProperty;
+    int deityRaw;
+    register float zero;
+    register float half;
+    master = (void *)fn_801B83A0();
+    ((ModeMaster *)master)->v39(truck);
+    dispatchChallengeSubTask(0, *(int *)((char *)truck + 0x1EC), 0);
+    resetSlipRecord(*(int *)((char *)truck + 0x1EC));
+    zero = lbl_80561F74;
+    half = lbl_80561F8C;
+    *(volatile float *)((char *)truck + 0x258C) = zero;
+    deityRaw = *(volatile int *)((char *)truck + 0x270);
+    deitySlot = (void *)deityRaw;
+    *(float *)((char *)truck + 0x2690) = half;
+    *(float *)((char *)truck + 0x25BC) = zero;
+    *(float *)((char *)truck + 0x26A0) = sCurrentGameTime;
+    deitySlot = ((DeitySlot *)deitySlot)->get();
+    racerProperty = (int)*(volatile int *)((char *)deitySlot + 4);
+    zero = (float)*(volatile float *)&lbl_80561F74;
+    *(int *)((char *)truck + 0x26A4) = racerProperty;
+    *(float *)((char *)truck + 0x2588) = zero;
+    *(float *)((char *)truck + 0x25A0) = zero;
+    *(char *)((char *)truck + 0x259D) = 0;
+    *(char *)((char *)truck + 0x259C) = 0;
+    *(int *)((char *)truck + 0x2638) = 0;
+    *(int *)((char *)truck + 0x2644) = 0;
+    *(float *)((char *)truck + 0x2630) = zero;
+    *(float *)((char *)truck + 0x262C) = zero;
+    *(float *)((char *)truck + 0x2628) = zero;
 }
 #pragma cplusplus reset
 #pragma scheduling on
