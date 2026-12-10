@@ -18,7 +18,7 @@ s32 VFiPFPATH_SplitPath(struct PF_STR* p_path, struct PF_STR* p_dir_path, struct
 struct PF_VOLUME* VFiPFPATH_GetVolumeFromPath(struct PF_STR* p_path);
 u32 VFiPFPATH_MatchFileNameWithPattern(const s8* file_name, struct PF_STR* p_pattern, u32 is_long_name);
 s32 VFiPFPATH_putShortName(u8* pDirEntry, const s8* short_name, u8 attr);
-/* SDK get-short-name declaration temporarily disabled while fn_800B3BEC is renamed */
+s32 VFiPFPATH_getShortName(s8* short_name, const u8* pDirEntry, u8 attr);
 void VFiPFPATH_getLongNameformShortName(s8* short_name, s8* long_name, u8 flag);
 u32 VFiPFPATH_GetLengthFromShortname(const s8* sSrc);
 u32 VFiPFPATH_GetLengthFromUnicode(const u16* sSrc);
