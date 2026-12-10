@@ -38,7 +38,7 @@ extern void AIStopDMA(void);
 extern void __DSPHandler(void *);
 extern volatile u32 AXOutFrameTimeHi;
 extern volatile u32 AXOutFrameTimeLo;
-extern volatile u32 lbl_8055D784;
+extern volatile u32 AXOutDmaBufIndex;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
 extern u8 lbl_8035F700[];
@@ -1407,9 +1407,9 @@ void fn_80031ED4(void) {
         DSPAssertTask(lbl_8035FB80);
     }
     if (AXOutputRingMode == 1U) {
-        AIInitDMA(lbl_8035F700 + lbl_8055D784 * 0x180, 0x180);
-        lbl_8055D784 += 1;
-        lbl_8055D784 %= 3;
+        AIInitDMA(lbl_8035F700 + AXOutDmaBufIndex * 0x180, 0x180);
+        AXOutDmaBufIndex += 1;
+        AXOutDmaBufIndex %= 3;
     }
 }
 
@@ -1418,7 +1418,7 @@ extern s32 lbl_8055D76C;
 extern s32 lbl_8055D760;
 extern volatile u32 AXOutFrameTimeHi;
 extern volatile u32 AXOutFrameTimeLo;
-extern volatile u32 lbl_8055D784;
+extern volatile u32 AXOutDmaBufIndex;
 extern u32 AXOutDspState;
 extern u32 AXOutputRingMode;
 extern u8 lbl_8035F700[];
@@ -1548,7 +1548,7 @@ void fn_800320E8(s32 arg0) {
     void *buffers[4];
 
     AXOutFrame = 0;
-    lbl_8055D784 = 0;
+    AXOutDmaBufIndex = 0;
     AXOutputRingMode = arg0;
     lbl_8055D768 = 0;
 
@@ -1625,9 +1625,9 @@ void fn_800320E8(s32 arg0) {
     lbl_8055D774 = 0;
     if (AXOutputRingMode == 1) {
         dma = base + 0x8E0;
-        AIInitDMA(dma + lbl_8055D784 * 0x180, 0x180);
-        lbl_8055D784++;
-        lbl_8055D784 &= 1;
+        AIInitDMA(dma + AXOutDmaBufIndex * 0x180, 0x180);
+        AXOutDmaBufIndex++;
+        AXOutDmaBufIndex &= 1;
     } else {
         dma = base + 0x8E0;
         AIInitDMA(dma + AXOutFrame * 0x180, 0x180);
