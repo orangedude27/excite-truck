@@ -102,7 +102,7 @@ int fn_80249660(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
-int fn_80249668(int *outResult) {
+int updateWindowMenuTitle(int *outResult) {
     /* Copy a language-selected location string into lbl_8055F294 and optionally set a failure result. */
     extern char *lbl_802FA4C8[3];
     extern unsigned char lbl_8055F290;
