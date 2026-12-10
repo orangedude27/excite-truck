@@ -573,7 +573,7 @@ extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern f32 oneScalar;
 extern "C" f32 zeroScalar;
 extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
-extern char lbl_8033D878[];
+extern char sWidgetNotifyOldDataTag[];
 extern "C" void *lbl_8033E770[];
 extern char lbl_8033F768[];
 extern "C" u32 *fn_80216708(void);
@@ -961,7 +961,7 @@ extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
 #pragma dont_inline on
 /* Store a copy of widget notification data in the object's old-data list. */
 extern "C" void addWidgetNotifyData(void *self, s32 tag, void *data, s32 size) {
-    void *copy = (void *)operatorNewArray((void *)size, lbl_8033D878);
+    void *copy = (void *)operatorNewArray((void *)size, sWidgetNotifyOldDataTag);
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x34) = tag;
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x30) = (s32)data;
     *(s32 *)((u8 *)self + ((*(s32 *)((u8 *)self + 0x230)) << 4) + 0x38) = size;
@@ -5426,7 +5426,7 @@ extern "C" void fn_80220E08(void *widget, s32 canvasState) {
         virtual void set(s32 x, s32 y);
     };
     u8 *p = (u8 *)arg0;
-    char *strBase = lbl_8033D878;
+    char *strBase = sWidgetNotifyOldDataTag;
     s32 value = arg5;
     s32 mode = arg6;
     constructUiWidgetBase(arg0, arg1, arg2, arg1 + arg3, arg2 + arg4, 0);
@@ -8621,7 +8621,7 @@ extern "C" s32 fn_8023512C(s32);
 extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     u8 *arg = (u8 *)arg1;
-    char *base = lbl_8033D878;
+    char *base = sWidgetNotifyOldDataTag;
     f32 x, y, z;
     ((void *(*)(void *, void *))fn_80218F80)(arg0, arg1);
     *(void **)self = &lbl_8033E038;
@@ -9051,7 +9051,7 @@ extern "C" void fn_80227DE8(void *self) {
 }
 /* Construct a TopTabDisplay tab-slider widget: base widget setup from descriptor bounds, store the entry string table (+0x248) and label override (+0x24C), set the pre-centred flag (+0x244) when the descriptor's font selection is 1, then load the uifnt.gtx font (+0x250), top_tab.art (+0x254) and tab_box.art (+0x258) art sets, logging an abnormal-end message when a resource fails. */ extern "C" void *constructTopTabDisplay(void *widget, s32 stringTable, void *descriptor, s32 labelOverride) {
     /* Initialize this UI widget: run base setup, store vtable/config fields, load resources and log on failure. */
-    char *base = lbl_8033D878;
+    char *base = sWidgetNotifyOldDataTag;
     s32 resource;
 
     ((void *(*)(void *, void *))fn_80218F80)(widget, descriptor);
