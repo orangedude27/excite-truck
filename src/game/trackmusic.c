@@ -468,7 +468,7 @@ static inline long clampTrackDigit(long value, long limit) {
     return value < limit ? value : limit;
 }
 #pragma dont_inline on
-/* Initialize the current track-music slot (found by findTrackMusicEntry): store the track id, copy the display name, and copy the slot key (truncated to 0x20 bytes). */ void TrackMusic_initEntry(long trackId, const char *name, register char *slotKey) {
+/* Initialize a track-music entry found by findTrackMusicEntry: store the track id, copy the display name, copy the slot key truncated to 0x20 bytes. */ /* Initialize the current track-music slot (found by findTrackMusicEntry): store the track id, copy the display name, and copy the slot key (truncated to 0x20 bytes). */ void TrackMusic_initEntry(long trackId, const char *name, register char *slotKey) {
     /* Initialize a track-music slot: store the track id, copy the display name, and copy the slot key (truncated to 0x20). */
     char *entry;
     long remaining;
