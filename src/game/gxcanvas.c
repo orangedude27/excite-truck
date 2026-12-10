@@ -8,7 +8,7 @@ extern const char lbl_8034B0E4[];
 extern void gxCanvasCopy16to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasBlitRect32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasCopy16to32(s32,s32,s32,s32,s32,s32,s32,s32);
-extern void fn_802C3F00(s32,s32,s32,s32,s32,s32,s32,s32);
+extern void gxCanvasCopy32to16(s32,s32,s32,s32,s32,s32,s32,s32);
 
 extern u8 gDefaultPixelFormat;
 extern u8 lbl_8055D000;
@@ -520,7 +520,7 @@ void gxCanvasBlitRect(s32 srcCanvas, s32 srcLeft, s32 srcTop, s32 srcRight, s32 
         is16BitFormat = 0;
         if (*(s8 *)dstCanvas != CANVAS_FORMAT_RGBA && *(s8 *)dstCanvas != CANVAS_FORMAT_NONE) is16BitFormat = 1;
         if (is16BitFormat) {
-            fn_802C3F00(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 4-byte -> 16-bit */
+            gxCanvasCopy32to16(srcCanvas,srcLeft,srcTop,srcRight,srcBottom,dstCanvas,dstLeft,dstTop); /* 4-byte -> 16-bit */
             return;
         }
     }
@@ -855,7 +855,7 @@ loop_3:
 extern const char lbl_8034B100[];
 #pragma push
 #pragma scheduling 603
-void fn_802C3F00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void gxCanvasCopy32to16(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 width, height, dstY, dstX, srcY, srcX;
     u32 *src;
     u16 *dst;
@@ -1537,7 +1537,7 @@ extern const char lbl_8034B078[];
 extern void gxCanvasCopy16to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasBlitRect32(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void gxCanvasCopy16to32(s32,s32,s32,s32,s32,s32,s32,s32);
-extern void fn_802C3F00(s32,s32,s32,s32,s32,s32,s32,s32);
+extern void gxCanvasCopy32to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern void fn_802DB2C8(void);
 extern void gxCanvasFillRect16(s32, s32, s32, s32, u32);
 extern void gxCanvasFillRectRGBA4444(s32, s32, s32, s32, u32);
