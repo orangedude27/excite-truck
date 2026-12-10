@@ -86,7 +86,7 @@ done:
 /* Wrapper around the car-class registry lookup by class type (fn_8013C7D0):
  * the class type arrives in r3 and the matching 12-byte entry pointer leaves
  * in r3, so this is a plain tail call. */
-void *fn_8013C800(int classType) {
+void *getCarClassEntry(int classType) {
     return fn_8013C7D0(classType);
 }
 
@@ -195,7 +195,7 @@ extern "C" int findChassisClassType(const char *chassisName) {
 
     classIndex = 0;
     do {
-        classEntry = ((void *(*)(int))fn_8013C800)(classIndex);
+        classEntry = ((void *(*)(int))getCarClassEntry)(classIndex);
         chassis = ((ChassisList *)*(void **)((char *)classEntry + 8))->get(strChassisMemberKey);
         for (resultIndex = 0; ((volatile ChassisResult *)chassis)->query(resultIndex, &unusedIndex, &candidateName) != 0; resultIndex++) {
             if (stricmp(candidateName, chassisName) == 0)
@@ -214,12 +214,12 @@ int fn_8013C9A4(void) {
     return *(int *)((char *)entry + 4);
 }
 
-/* fn_8013C800 forwards to the car-class registry lookup that returns a 12-byte entry. */
+/* getCarClassEntry forwards to the car-class registry lookup that returns a 12-byte entry. */
 typedef int *(*CarClassEntryLookup)(void);
 
 int fn_8013C9C8(void) {
-    /* Return the first field of the car-class registry entry returned by fn_8013C800. */
-    CarClassEntryLookup getEntry = (CarClassEntryLookup)fn_8013C800;
+    /* Return the first field of the car-class registry entry returned by getCarClassEntry. */
+    CarClassEntryLookup getEntry = (CarClassEntryLookup)getCarClassEntry;
     return *getEntry();
 }
 
