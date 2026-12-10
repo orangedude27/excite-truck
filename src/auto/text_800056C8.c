@@ -390,7 +390,7 @@ void fn_80005B70(void) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline on
-/* Draw a PA-timing hint when the locale flag is set: read the 'pa_sample_request_t' deadline from the audio object and show 'Please trigger PA' or '%.1f seconds til grab' against the session clock. */ extern "C" void fn_80005B74(void) {
+/* Draw a PA-timing hint when the locale flag is set: read the 'pa_sample_request_t' deadline from the audio object and show 'Please trigger PA' or '%.1f seconds til grab' against the session clock. */ extern "C" void drawPaTimingHint(void) {
     class LfoValue {
     public:
         virtual void method0() = 0;
@@ -1598,7 +1598,7 @@ done:
     if (getControlScheme() == 3) {
         fn_800053CC();
     }
-    fn_80005B74();
+    drawPaTimingHint();
     flushQueuedDrawing();
     fn_800057BC();
     updateTipsOverlayFade();
