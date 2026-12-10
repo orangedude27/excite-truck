@@ -1727,7 +1727,7 @@ extern void fn_801B848C(void *);
 extern void fn_801E1EA4(void *);
 extern void fn_80176C0C(void *, void *);
 #pragma cplusplus on
-extern "C" void *fn_80179824(void) {
+extern "C" void *updateRaceStateBuffer(void) {
     extern int lbl_8055E440;
     extern void *lbl_8055E444;
     extern float lbl_8055E460;
@@ -1913,7 +1913,7 @@ void fn_80179AF4(void *arg0, int arg1)
 }
 #pragma pop
 /* Return a pointer to the per-racer state block at offset 0x2EE8 of the global race-state buffer
-   (the same sub-block fn_80179824 passes to each racer's virtual method). */
+   (the same sub-block updateRaceStateBuffer passes to each racer's virtual method). */
 int fn_80179CB0(void) {
 #define gRaceBuffer gameStateBlock
     return gRaceBuffer + 0x2EE8;

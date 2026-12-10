@@ -102,7 +102,7 @@ extern u64 KERNEL_GetTimeUs(void);
 extern void KERNEL_WaitMilliseconds(s32);
 extern f32 fn_8017970C(void);
 extern f32 int64ToFloat(u32, u32);
-extern void *fn_80179824(void);
+extern void *updateRaceStateBuffer(void);
 extern s32 stepFaderAndApplyVolume(void);
 extern void fadeValueTowardMax(s32 *);
 extern f32 lbl_8055E3D0;
@@ -783,7 +783,7 @@ done:
     elapsedTicks = nowTicks - startTicks;
     elapsedMs = TIME_SCALE_MIN * int64ToFloat((u32)(elapsedTicks >> 32), (u32)elapsedTicks);
     sSmoothedInitMs = elapsedMs + SMOOTH_KEEP * (sSmoothedInitMs - elapsedMs);
-    physicsObj = fn_80179824();
+    physicsObj = updateRaceStateBuffer();
     ((s32 *)physicsObj)[0x36C] = stepFaderAndApplyVolume();
     fadeValueTowardMax(&((s32 *)physicsObj)[0x36C]);
     return physicsObj;
