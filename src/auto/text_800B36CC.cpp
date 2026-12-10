@@ -580,7 +580,7 @@ extern "C" s32 readFat12ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat16ClusterEntry(void *, s32, s32 *);
 extern "C" s32 readFat32ClusterEntry(void *, s32, s32 *);
 extern "C" s32 parseAudioStreamHeader(void *, s32, s32);
-extern "C" void fn_800C3960(s32 *, s32 *, u32, s16 *, u32, s32);
+extern "C" void synthSamplePair(s32 *, s32 *, u32, s16 *, u32, s32);
 extern "C" void fn_800C3574(void *, void *, s32, s32, s32);
 extern "C" u32 lbl_802F4088[];
 extern "C" u32 lbl_802F4108[];
@@ -18243,11 +18243,11 @@ extern "C" void applySynthStages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef void (*Fn3960)(void *, void *, s32, s32, s32, s32);
 
     if (arg3 == 0) {
-        ((Fn3960)fn_800C3960)((void *)arg0, lbl_802F4088, arg2, arg1, 0x3FF, arg3);
+        ((Fn3960)synthSamplePair)((void *)arg0, lbl_802F4088, arg2, arg1, 0x3FF, arg3);
         fn_800C3574((void *)arg0, lbl_802F4108, arg2 + 1, arg1 + 4, arg3);
         return;
     }
-    ((Fn3960)fn_800C3960)((void *)arg0, lbl_802F4088, arg2, arg1, 0x3FF, arg3);
+    ((Fn3960)synthSamplePair)((void *)arg0, lbl_802F4088, arg2, arg1, 0x3FF, arg3);
     fn_800C3574((void *)arg0, lbl_802F4108, arg2 + 1, arg1 + 2, arg3);
 }
 
@@ -18371,7 +18371,7 @@ extern "C" void fn_800C3574(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4
 
 }
 #pragma use_lmw_stmw on
-extern "C" void fn_800C3960(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag)
+extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag)
 {
   s32 *tbl2 = tbl + 0x10;
   u32 i = idx;
