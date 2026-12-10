@@ -4924,30 +4924,32 @@ public:
 /* Destroy the owned +0x278 child, clear the embedded list and optionally free. */
 #pragma push
 #pragma scheduling on
-extern "C" void *RingTracker_destroy(void *object, s32 deleting) {
-    /* Destructor: reset vtable, destroy owned child at +0x278, clear embedded list (+8/+C/+10), and optionally free. */
-    struct Child { virtual void destroy(s32); };
-    if (object) {
-        Child *child = *(Child **)((u8 *)object + 0x278);
-        *(void **)object = lbl_8032EB58;
-        if (child) {
-            if (child) child->destroy(1);
+extern "C" void *RingTracker_destroy(void *self, s32 deleteFlag) {
+    /* Ring tracker deleting destructor: restores the final vtable lbl_8032EB58,
+     * destroys the owned ring sound at +0x278 via virtual destroy(1), clears the
+     * embedded list fields (+8/+0xC/+0x10), and frees the object when requested. */
+    struct RingSound { virtual void destroy(s32); };
+    if (self) {
+        RingSound *ringSound = *(RingSound **)((u8 *)self + 0x278);
+        *(void **)self = lbl_8032EB58;
+        if (ringSound) {
+            if (ringSound) ringSound->destroy(1);
         }
-        if (object) {
-            if (object) {
-                if ((u32)object + 8 != 0) {
-                    if ((u32)object + 8 != 0) {
-                        if ((u32)object + 8 != 0) {
-                            *(u32 *)((u8 *)object + 8) = 0;
-                            *(u32 *)((u8 *)object + 0xC) = 0;
-                            *(u32 *)((u8 *)object + 0x10) = 0;
+        if (self) {
+            if (self) {
+                if ((u32)self + 8 != 0) {
+                    if ((u32)self + 8 != 0) {
+                        if ((u32)self + 8 != 0) {
+                            *(u32 *)((u8 *)self + 8) = 0;
+                            *(u32 *)((u8 *)self + 0xC) = 0;
+                            *(u32 *)((u8 *)self + 0x10) = 0;
                         }
                     }
                 }
             }
         }
-        if (deleting > 0) fn_80128668(object);
+        if (deleteFlag > 0) fn_80128668(self);
     }
-    return object;
+    return self;
 }
 #pragma pop
