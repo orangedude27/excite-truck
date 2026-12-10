@@ -46,7 +46,7 @@ typedef struct {
 #include <revolution/OS/OSContext.h>
 #include <revolution/DVD/dvd.h>
 #include "revolution/OS/OSCache.h"
-void fn_8011C120();
+void releaseTickObject();
 extern s32 clearVoicePcmRange(void *, s32, s32);
 void binkTickLock(s32, void *);
 void binkTickUnlock(s32, void *);
@@ -1323,7 +1323,7 @@ err_free_alloc:
                 if (lbl_8055DED4 == 0) {
                     lbl_8055DED4 = (s32)createTickObject(-0xD);
                     if (lbl_8055DED4 != 0)
-                        fn_8011C120();
+                        releaseTickObject();
                 }
                 if (lbl_8055DED4 != 0)
                     registerTickListener((void *)(u32)lbl_8055DED4, allocated->field_340,
@@ -3938,7 +3938,7 @@ check:
         goto yield;
 }
 
-void fn_8011C120(void *alarm) {
+void releaseTickObject(void *alarm) {
     /* Release a reference to a periodic alarm: decrement its use count, and
      * when it reaches zero while the alarm is not yet armed, arm a periodic
      * alarm (frequency at +0x3C) and mark it armed. Interrupts stay disabled
