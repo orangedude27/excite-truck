@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-void fn_8001F7E4();
+void addAchievementCounterValue();
 s32 canRecordAchievements(void);
 extern s8 lbl_8055D614;
 extern s32 lbl_8055D618;
@@ -113,7 +113,7 @@ void fn_8001EF38(void) {
 }
 
 void addPendingCounterValue(void) {
-#define AddPendingCounterValue fn_8001F7E4
+#define AddPendingCounterValue addAchievementCounterValue
     /* Tail-call thunk: add `amount` to lifetime counter `counterId` in this session's pending achievements block. */
     AddPendingCounterValue();
 #undef AddPendingCounterValue
@@ -503,7 +503,7 @@ void fn_8001F780(void) {
     fn_8000DB18();
 }
 
-void fn_8001F7E4(s32 counterId, s32 amount) {
+void addAchievementCounterValue(s32 counterId, s32 amount) {
 #define sCapExcitePoints          lbl_8055D614
 #define sMaxExcitePoints          lbl_8055D618
 #define GetAchCounterValue        fn_8001F89C
@@ -761,7 +761,7 @@ extern s32 fn_80018FB4(void);
 void fn_8001FD4C(s8 enabled) {
 #define sCapExcitePoints lbl_8055D614
 #define sMaxExcitePoints lbl_8055D618
-    /* Sets the excite-point cap flag and caches the MAX_EXCITE_POINTS unlockable value used by fn_8001F7E4. */
+    /* Sets the excite-point cap flag and caches the MAX_EXCITE_POINTS unlockable value used by addAchievementCounterValue. */
     sCapExcitePoints = enabled;
     sMaxExcitePoints = fn_80018FB4();
 #undef sCapExcitePoints
