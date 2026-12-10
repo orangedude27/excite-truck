@@ -800,8 +800,6 @@ extern char lbl_802FD040[];
  * be unique, which is what checkDuplicateNumbers checks. */
 #define sDriverList          lbl_8055D540 /* DriverInfo[50], "DriverInfoList" */
 #define sDriverCount         lbl_8055D54C /* entries in sDriverList */
-#define sVehicleList         lbl_8055D544 /* VehicleInfo[50], "VehicleInfoList" */
-#define sVehicleCount        lbl_8055D550 /* entries in sVehicleList */
 #define STR_DUP_DRIVER_NUM   lbl_802FD00C /* "driver: Drivers %s and %s have the same number (%d)" */
 #define STR_DUP_VEHICLE_NUM  lbl_802FD040 /* "driver: two vehicles (%s and %s) have the same number (%d)" */
 #define debug_print          Abend_Panic  /* debug console print */
