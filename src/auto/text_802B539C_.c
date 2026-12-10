@@ -303,7 +303,7 @@ extern "C" void fillUMatSet(void *, void *, void *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Collect all "unified_material_set" items from loaded UMat archives into the material-set list. */
-extern "C" void collectUMatSets(void) {
+/* Collect all "unified_material_set" items from the loaded UMat archives into the material-set list via fillUMatSet. */ extern "C" void collectUMatSets(void) {
     class ArchiveObj {
     public:
         virtual void f0();
