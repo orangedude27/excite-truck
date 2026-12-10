@@ -92,7 +92,7 @@ s32 fn_802A597C(void);
 s32 fn_8028E398(void);
 s32 fn_802A5B8C(s32, s32);
 void *fn_802A69D8(void *, s32);
-s32 fn_800167F4(void);
+s32 getRecordEntryCount(void);
 s32 fn_802A5384(s32);
 void fn_802A53B0(void *, s32);
 s32 registerCarCallback(void *);
@@ -205,7 +205,7 @@ extern "C" void initWeatherResources(void) {
     };
     u8 *stringBase = lbl_80349BF0;
     s32 weatherState = (s32)getWeatherState();
-    if (fn_800167F4() == 1) fn_802A5384(weatherState);
+    if (getRecordEntryCount() == 1) fn_802A5384(weatherState);
     registerCarCallback((void *)fn_802A53B0);
     collectMistChildItems();
     lbl_8055F89C = RegisterTextureByName((char *)stringBase + 0x28, 0);
@@ -706,7 +706,7 @@ extern "C" s32 collectMistChildItems(void) {
     s32 itemCount;
 
     lbl_8055F890 = 0;
-    if (fn_800167F4() > 1) {
+    if (getRecordEntryCount() > 1) {
         goto done;
     }
     handleTable = lbl_804BCFA8;

@@ -54,7 +54,7 @@ static inline s32 get_diff_4(void *ptr) {
 static inline s32 get_diff_8(void *ptr) {
     return gReplayClock[1] - *(s32 *)((char *)ptr + 8);
 }
-extern s32 fn_800167F4(void);
+extern s32 getRecordEntryCount(void);
 extern void fn_801CEFD4(s32);
 extern void fn_80137C74(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
@@ -162,7 +162,7 @@ void fn_80008390(void) {
     s32 i;
     s32 *p;
     ID_LIST->count = 0;
-    if (fn_800167F4() > 1) IdList_Add(&lbl_805601B0);
+    if (getRecordEntryCount() > 1) IdList_Add(&lbl_805601B0);
     if (lbl_8055D370 == 0) {
         IdList_Add((p = lbl_802ED6D8)); IdList_Add(p + 1); IdList_Add(p + 2); IdList_Add(p + 3);
     } else {
@@ -988,7 +988,7 @@ skip16:
                     fn_80008618(4);
                     break;
                 case 8:
-                    if (fn_800167F4() > 1)
+                    if (getRecordEntryCount() > 1)
                         fn_801E85DC(0);
                     break;
                 case 9:

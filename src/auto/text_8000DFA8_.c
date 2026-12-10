@@ -492,7 +492,7 @@ extern "C" void fn_8000F4F0(void)
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
 void fn_8000F884(void) {
-    extern s32 fn_800167F4();
+    extern s32 getRecordEntryCount();
     extern s32 createSaveObject(s32);
     extern s32 countArtSetEntries(s32);
     extern f32 getPictureWidth(s32, s32);
@@ -524,7 +524,7 @@ u32 __repair_phase_id;
     ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
     dashFont = loadFontTexture((s32)(base + 0x250));
     lbl_8055D4B0 = (UnkF22C *)createSaveObject((s32)(base + 0x260));
-    count = fn_800167F4();
+    count = getRecordEntryCount();
     if (count > 1) {
         id = lbl_80558AA0;
         handle = ArtSetGet(id);

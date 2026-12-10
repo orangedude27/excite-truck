@@ -45,7 +45,7 @@ typedef struct VehicleInfo {
 
 /* Driver/vehicle record accessors (src/auto/text_80016354_.c) and the pairing
  * list helpers defined below in this file. */
-#define GetBaseEntryCount         fn_800167F4 /* records in the fixed base tables */
+#define GetBaseEntryCount         getRecordEntryCount /* records in the fixed base tables */
 #define GetBaseDriver             fn_800167B8 /* DriverInfo *by index in lbl_803577F0 */
 #define GetVehicleByIndex         fn_80016510 /* VehicleInfo *by index */
 #define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
@@ -67,7 +67,7 @@ extern void Abend_Log(const char*, ...);
 extern s32 findChassisClassType(s32);
 extern const char lbl_802FD088[];
 extern s32 fn_800168B0(s32, s32);
-extern s32 fn_800167F4(void);
+extern s32 getRecordEntryCount(void);
 extern void* fn_800167B8(s32);
 extern void* fn_80016510(s32);
 extern void fn_8001786C(s32);
@@ -490,7 +490,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
     entry = (s32 *)arg0;
     for (i = 0; i < *(s32 *)((char *)arg0 + 0x24); entry++, i++) {
         found = 0;
-        for (j = 0; j < fn_800167F4(); j++) {
+        for (j = 0; j < getRecordEntryCount(); j++) {
             if (*(s32 *)((char *)fn_800167B8(j) + 4) == entry[1]) {
                 found = 1;
                 break;
@@ -581,17 +581,17 @@ s32 fn_800183C0(void *entry) {
     s32 best;
 
     if (gForcedEntryCount != 0) {
-        value = fn_800167F4();
+        value = getRecordEntryCount();
         best = (s32)gForcedEntryCount;
         if (value > best) best = value;
         return best;
     }
     if (hasSingleBaseEntry() != 0) {
-        value = fn_800167F4();
+        value = getRecordEntryCount();
         best = *(s32 *)((char *)entry + 0x10);
         if (value > best) best = value;
     } else {
-        best = fn_800167F4();
+        best = getRecordEntryCount();
     }
     return best;
 }

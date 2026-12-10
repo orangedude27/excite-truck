@@ -639,7 +639,7 @@ extern void fn_80148134(float, float, float *, float *, int);
 extern void fn_80011280(int, int, float, float, float);
 extern void getTextWidth(int, int, float);
 extern void Text_drawWordWrapped(int, int, int, int, int, float, float, float, float, float, float);
-extern int fn_800167F4(void);
+extern int getRecordEntryCount(void);
 extern void writeTextNumber(void *, int, int);
 extern void formatTime(void *, int, int, float);
 extern void *fn_8001BB58();
@@ -754,7 +754,7 @@ void fn_800209A0(int arg0, float arg1)
     getTextWidth(lbl_8055D64C, lbl_8035BAF0.f4, lbl_805604B8);
     Text_drawWordWrapped(s_tipTextId, lbl_8055D64C, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
   }
-  if (((s_eventIsTutorial == 0) && ((((((s_isNonExciteEvent & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (fn_800167F4() == 1))
+  if (((s_eventIsTutorial == 0) && ((((((s_isNonExciteEvent & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (getRecordEntryCount() == 1))
   {
     g = lbl_805604D8;
     if (arg1 < lbl_805604D8)
@@ -835,7 +835,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 7:
-          if (fn_800167F4() != 1)
+          if (getRecordEntryCount() != 1)
         {
           if (arg1 || buf)
           {
@@ -854,7 +854,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 8:
-          if (fn_800167F4() == 1)
+          if (getRecordEntryCount() == 1)
         {
           textId = getLocalizedText(&base[0x1d4]);
           formatTime(buf, 0x40, 2, s_overlayStats.f0);

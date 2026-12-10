@@ -305,7 +305,7 @@ extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern "C" s32 getGradeRank(s32);
 extern "C" s32 fn_80160A90(void);
-extern "C" s32 fn_800167F4(s32);
+extern "C" s32 getRecordEntryCount(s32);
 extern "C" s32 fn_80204CF0(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" u32 lbl_80558D00;
@@ -316,7 +316,7 @@ extern "C" u32 lbl_80558D00;
  * betalyt layout variant GetRacerCount() asks for, selects the score art of the
  * current difficulty from the "excite_artset" set, points the star art at the
  * row the "star_color_1" pane carries, and writes value into the "score"
- * pane - together with the "score_denominator" pane while fn_800167F4()
+ * pane - together with the "score_denominator" pane while getRecordEntryCount()
  * reports one of the two plain score modes.
  */
 /* Update the ScoreOverlay HUD: pick the difficulty's score art, set the star row and write the score (and denominator where shown) into the layout's panes. */ extern "C" void updateScoreOverlay(void* overlay, s32 arg1, s32 score) {
@@ -380,7 +380,7 @@ extern "C" u32 lbl_80558D00;
             paneData.w14 = pane->w14;
             paneData.w18 = pane->w18;
             paneData.w1c = pane->w1c;
-            status = ((s32 (*)(void))fn_800167F4)();
+            status = ((s32 (*)(void))getRecordEntryCount)();
             flipped = status ^ 1;
             shifted = flipped >> 1;
             flipped &= status;

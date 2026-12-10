@@ -49,7 +49,7 @@ extern float lbl_80562DB4, lbl_80562DD0;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern long fn_800167F4(void);
+extern long getRecordEntryCount(void);
 extern void fn_801E96D8(long);
 extern float randFloatInRange(long, float, float);
 extern void PSVECNormalize(float *, float *);
@@ -107,7 +107,7 @@ void fn_801E78D8(long scene) {
     unsigned char *records;
     unsigned char *record;
     long recordIndex;
-    objectCount = fn_800167F4();
+    objectCount = getRecordEntryCount();
     fn_80206464();
     for (slot = 0; slot < objectCount; slot++) fn_8020646C(slot, -1);
     records = (unsigned char *)scene + 0x20;
@@ -135,7 +135,7 @@ void fn_801E7984(long arg0) {
     WaitForNamedResource(strings);
     memcpy(base + 0x100, (void *)arg0, 0x3f8);
     lbl_8055EB12 = 1;
-    lbl_8055EB30 = (void *)fn_800167F4();
+    lbl_8055EB30 = (void *)getRecordEntryCount();
     lbl_8055EB2C = (void *)-1;
     fn_8001255C(lbl_8055AF14, lbl_80562DA0);
     fn_80204460(); PumpSystemTasks();
@@ -204,7 +204,7 @@ void fn_801E7C1C(long sceneData) {
     #define sceneOwnedElsewhere lbl_8055EB11  /* set by fn_801E7C1C: scene is not ours to free */
     #define worldStarted        lbl_8055EB12
     #define frameStepped        lbl_8055EB20  /* at least one frame was stepped */
-    #define sceneEntryCount     lbl_8055EB30  /* fn_800167F4() as taken at world start */
+    #define sceneEntryCount     lbl_8055EB30  /* getRecordEntryCount() as taken at world start */
     #define PROGRESS_STEP       lbl_80562DB0  /* 100.0f added per stage */
     #define WORLD_END_TARGET    lbl_80562DAC  /* 8500.0f */
     #define PHYSICS_END_TARGET  lbl_80562DA0  /* 500.0f */
@@ -768,7 +768,7 @@ void* GetRacerCount(void) {
 }
 
 extern void *lbl_8055EB30;
-/* Return sceneEntryCount (lbl_8055EB30), the registered-entry count snapshotted from fn_800167F4() at world start. */
+/* Return sceneEntryCount (lbl_8055EB30), the registered-entry count snapshotted from getRecordEntryCount() at world start. */
 void* getSceneEntryCount(void) {
     return lbl_8055EB30;
 }

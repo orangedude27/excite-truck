@@ -349,7 +349,7 @@ extern void *ArtSetGet(void *);
 extern void *RegisterTextureByName(void *, s32);
 extern void LoadBoolOptionValue(s32, void *, void *);
 extern void *fn_80019C68(s32);
-extern s32 fn_800167F4(void);
+extern s32 getRecordEntryCount(void);
 extern void *createSaveObject(void *);
 #pragma push
 #pragma cplusplus on
@@ -372,7 +372,7 @@ extern void *createSaveObject(void *);
     self[0x4C] = 0;
     LoadBoolOptionValue(5, &lbl_80558B80, self + 0x4C);
     *(void **)(self + 0x48) = fn_80019C68(index);
-    if (fn_800167F4() == 1)
+    if (getRecordEntryCount() == 1)
         *(void **)(self + 0x50) = createSaveObject(nameTable + 0x178);
     else
         *(void **)(self + 0x50) = createSaveObject(nameTable + 0x184);

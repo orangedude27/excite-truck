@@ -13,7 +13,7 @@ extern char lbl_8032BEE4[];        /* "AIDriver: league not set!" */
 extern char lbl_8032BECC[];        /* "driver: bad league %d" */
 extern void fn_80128668(void*);    /* free */
 extern void Abend_Panic(const char *, ...); /* debug/log print */
-extern int fn_800167F4(void);
+extern int getRecordEntryCount(void);
 void fn_80137C84(int, int);
 extern void *getValueFile(void *);       /* load a .val file */
 extern void releaseValueFile(void *);        /* close a .val file */
@@ -171,9 +171,9 @@ void* fn_80137C54(int league) {
     return sLeagueTable[league];
 }
 
-/* RealName: getBaseEntryCount. Forwards to fn_800167F4 (the base-table entry count, lbl_8055D554), whose return value passes through this tail call; callers use it as the player/record count. */
+/* RealName: getBaseEntryCount. Forwards to getRecordEntryCount (the base-table entry count, lbl_8055D554), whose return value passes through this tail call; callers use it as the player/record count. */
 void fn_80137C74(void) {
-    fn_800167F4();
+    getRecordEntryCount();
 }
 
 /* RealName: setBaseEntryCount. Forwards to fn_800167FC, which writes the argument ('count', passed through in this tail call) into lbl_8055D554, the base-table entry/player count read by fn_80137C74 (getBaseEntryCount). */
@@ -199,9 +199,9 @@ void fn_80137C84(int unused, int context) {
     sContextLeagueMap[context] = context;
 }
 
-/* Searches the first fn_800167F4() entries of sContextLeagueMap for value and returns its index, or -1 if not found. */
+/* Searches the first getRecordEntryCount() entries of sContextLeagueMap for value and returns its index, or -1 if not found. */
 int fn_80137C98(int value) {
-    int count = fn_800167F4();
+    int count = getRecordEntryCount();
     int i;
     for (i = 0; i < count; i++) {
         if (value == sContextLeagueMap[i])

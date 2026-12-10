@@ -65,7 +65,7 @@ typedef struct {
 extern int isBootOption400Set(void);
 extern int getCurrentIdentSlot(void);
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
-extern int fn_800167F4(void);
+extern int getRecordEntryCount(void);
 extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 extern int fn_80128668(void *);
@@ -2120,8 +2120,8 @@ int fn_801CE874(int index) {
 }
 
 unsigned int statManagerIsUnavailable(void) {
-    /* Stat-manager flag (StatManager_IsUnavailable): 1 when the record count from fn_800167F4 is >= 2, else 0. */
-    int recordCount = fn_800167F4();
+    /* Stat-manager flag (StatManager_IsUnavailable): 1 when the record count from getRecordEntryCount is >= 2, else 0. */
+    int recordCount = getRecordEntryCount();
     int flipped = recordCount ^ 1;
     int half = flipped >> 1;
     flipped &= recordCount;

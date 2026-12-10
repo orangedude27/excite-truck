@@ -267,7 +267,7 @@ extern f32 sCurrentGameTime;
 typedef struct { void *pad[14]; s32 (*fn7)(void); } VTableE708;
 typedef struct { VTableE708 *vtable; } ObjE708;
 
-extern s32 fn_800167F4(void);
+extern s32 getRecordEntryCount(void);
 extern f32 getGameTimeSeconds(void);
 extern void applyEffectTimeline(void *);
 extern void __array_delete(void *, void *, s32, s32);
@@ -1814,7 +1814,7 @@ extern "C" void fn_8014D794(void *state, void *context) {
     /* When state's active flag (+0xA0) is clear, apply mode-specific parameters to context's target object (+8). */
     getGameTimeSeconds();
     if (*(u8 *)((u8 *)state + 0xA0) == 0) {
-        if (fn_800167F4() == 2) {
+        if (getRecordEntryCount() == 2) {
             void *target = *(void **)((u8 *)context + 8);
             f32 values[4];
             values[0] = lbl_80561688;
@@ -3517,7 +3517,7 @@ void fn_80150BDC(void *arg0) {
                         fn_801688B4(1);
                         *(s8 *)(r31p + 0x8F8) = 1;
                     }
-                    if (fn_800167F4() == 1) { getRegisteredObject(r29); fn_80167840(); }
+                    if (getRecordEntryCount() == 1) { getRegisteredObject(r29); fn_80167840(); }
                     tmp = activateNearbyRecords(r29);
                     if (tmp > 0) dispatchBetaraceEvent(r29, 5, (f32)tmp);
                 }
@@ -4801,7 +4801,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Returns a mode-dependent tuning value: 5.0 when the record count is 2, 9.0 otherwise. */
 f32 fn_8015454C(void) {
-    if (fn_800167F4() == 2) return lbl_80561714;
+    if (getRecordEntryCount() == 2) return lbl_80561714;
     return lbl_80561718;
 }
 
