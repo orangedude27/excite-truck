@@ -190,7 +190,7 @@ struct ArenaEventScene {
 };
 /* Save the arena event id, install the event's master object (the one createArenaMaster
  * builds when the id has bit 0x200, otherwise the "null_amaster" placeholder), read the
- * event's damage factor from its contest's parameter table, and reset the arena state. */
+      * event's damage factor from its contest's stage-props object, and reset the arena state. */
 extern "C" void initArenaEvent(const ArenaEventScene *sceneData)
 {
     /* Vtable of the contest parameter-table object (ContestEntry+0x20): MWCC keeps two
