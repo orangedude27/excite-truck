@@ -45,7 +45,7 @@ long getDifficultyProperty(char *, long, long);
 extern char lbl_80347B68[];
 extern char lbl_80347BD0[];
 
-extern char lbl_80347B78[];
+extern char msgEventPathCompleted[];
 extern char lbl_80347C14[];
 extern char lbl_80347C38[];
 extern char lbl_80347C70[];
@@ -1651,9 +1651,9 @@ long fn_8027CBF0(void) { return 1; }
 void formatChallengeEventPathStatus(long unused, char *dst, long maxLen) {
     char *src;
     char ch;
-    /* Copies a bounded string into dst, choosing source by isEventPathCleared() (lbl_80347B78 or lbl_80347C14). */
+    /* Copies a bounded string into dst, choosing source by isEventPathCleared() (msgEventPathCompleted or lbl_80347C14). */
     if (((long (*)(void))isEventPathCleared)()) {
-        src = getLocalizedText(lbl_80347B78);
+        src = getLocalizedText(msgEventPathCompleted);
         goto copy_a;
     check_a:
         if (--maxLen > 0)
