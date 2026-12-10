@@ -31,7 +31,7 @@ extern void fn_8002F53C(void*, void*, void*, s32, s32);
 extern void buildSoundPools(void*);
 extern void fn_801B4204(void*);
 extern void fn_801B537C(void*);
-extern s32 fn_801B3398(void*);
+extern s32 handleReplayCollisionEvent(void*);
 extern void fn_801B3C64(void*);
 extern void* fn_801B3D24(void*, s32);
 extern void fn_801B42D0(void*);
@@ -39,7 +39,7 @@ extern s32 lbl_8055E6C0;
 extern u8 lbl_80335D3C[];
 extern s32 operatorNew(s32, void*);
 extern s32 fn_801B5364(s32, void*);
-extern s32 fn_801B3398(void*);
+extern s32 handleReplayCollisionEvent(void*);
 void* fn_801B3B70(void*);
 extern void* memset(void*, s32, u32);
 extern u8 lbl_80435C50[0x20];
@@ -177,7 +177,7 @@ int fn_801B3390(void) {
 
 #pragma use_lmw_stmw off
 /* Copy 0x38 bytes from src into a local buffer and pass them to appendEventRecord; returns the size copied. */
-s32 fn_801B3398(void* src) {
+s32 handleReplayCollisionEvent(void* src) {
     Unk801B3398 local;
     s32 t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
     t0 = *(volatile s32 *)((char *)src + 0x00);
@@ -210,7 +210,7 @@ void fn_801B3448(void) {
     }
     *(void **)&lbl_8055E6C0 = check;
     fn_801B5364(1, fn_801B3390);
-    fn_801B5364(0xF, fn_801B3398);
+    fn_801B5364(0xF, handleReplayCollisionEvent);
 }
 #pragma pop
 /* Reset all collision-sound history when the game state is restarted.
@@ -490,10 +490,10 @@ void fn_801B3B24(void) {
 }
 
 void fn_801B3B28(void) {
-    /* Shut down this subsystem: unregister handlers fn_801B3390/fn_801B3398, destroy the
+    /* Shut down this subsystem: unregister handlers fn_801B3390/handleReplayCollisionEvent, destroy the
        global object at lbl_8055E6C0, and clear the global pointer. */
     fn_801B537C(fn_801B3390);
-    fn_801B537C(fn_801B3398);
+    fn_801B537C(handleReplayCollisionEvent);
     fn_801B3D24((void*)lbl_8055E6C0, 1);
     lbl_8055E6C0 = 0;
 }
