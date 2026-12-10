@@ -21,7 +21,7 @@ void fn_80246CAC(float);
 void PumpSystemTasks(void);
 void KERNEL_WaitMilliseconds(s32);
 void setMusicVolumeSetting(float);
-void fn_8020A634(void);
+void stopMusic(void);
 s32 KERNEL_GetTimeMs(void);
 void showActiveWindowGroup(s32);
 void hideActiveWindowGroup(s32);
@@ -434,7 +434,7 @@ void fn_80247174(void)
     }
   }
   while (step < 0x32);
-  fn_8020A634();
+  stopMusic();
   fn_80246CAC(lbl_80563898);
 }
 #pragma pop
@@ -530,7 +530,7 @@ loop_check:
 
 loop_done:
     fn_8020C91C(selectedResource);
-    fn_8020A634();
+    stopMusic();
     gameDoEvent(selectedRootIndex, 0);
     startLogoMover();
     fn_8020C91C(-1);
@@ -1693,7 +1693,7 @@ typedef struct MdemoEnding {
 
 extern float lbl_805638DC;
 extern char lbl_803438A0[];
-extern void fn_8020A634(void);
+extern void stopMusic(void);
 #define MUSIC_FADE_MS 0x190        /* 400: ms of music fade-out before the end */
 #define MUSIC_FADE_F  lbl_805638DC /* the same 400 ms as a float */
 #define UNHANDLED_ENDING lbl_803438A0 /* "mdemo: unhandled ending type %d" */
@@ -1736,7 +1736,7 @@ extern void fn_8020A634(void);
         default: Abend_Panic(UNHANDLED_ENDING, demo->endingType); break;
         }
         if ((demo->musicEndings & demo->endingType) != 0 && fn_8020A640() != 0) {
-            fn_8020A634();
+            stopMusic();
             fn_80246CAC(FADE_ONE);
         }
     }

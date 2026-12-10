@@ -32,7 +32,7 @@ extern s32 lbl_8055BB30;
 extern s32 Difficulty_ReadBool(s32, s32, s32);
 extern void HomeMenu_setMode(s32);
 extern void fn_802445FC(s32, s32, s32);
-extern void fn_8020A634(void);
+extern void stopMusic(void);
 extern void fn_8027B77C(void);
 extern void fn_80211F4C(void);
 extern void setupContestTrack(void *, s32, s32);
@@ -75,7 +75,7 @@ void MSingle_BeginEventFrame(void *context, s32 arg1, s32 arg2, s32 arg3) {
     HomeMenu_setMode(0);
     fn_802445FC(arg1, arg2, arg3);
     fn_8023B77C();
-    fn_8020A634();
+    stopMusic();
     fn_8027B77C();
     fn_80211F4C();
     setupContestTrack(context, arg1, arg2);

@@ -51,7 +51,7 @@ extern void fn_80004E20(void);
 extern void InitGameMenuSubsystems(void);
 extern void ShutdownGameMenuSubsystems(void);
 
-extern void fn_8020A634(void);
+extern void stopMusic(void);
 extern void fn_8020CA30(void);
 extern void fn_8020CA34(void);
 extern void fn_802063D8(void);
@@ -395,7 +395,7 @@ int resolveMenuEntry(const char *menuName)
 }
 /* Shutdown/reset sequence for game/menu subsystems during bootstrap teardown. */
 /* Shut down all game and menu subsystems during bootstrap teardown, calling each subsystem's reset/teardown routine in order. */ void ShutdownGameMenuSubsystems(void) {
-    fn_8020A634();
+    stopMusic();
     fn_802E9880(0);
     fn_802E9884(0);
     fn_802E9878(0);
