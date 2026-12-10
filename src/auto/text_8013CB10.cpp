@@ -402,7 +402,7 @@ extern "C" void PSVECNormalize(const Vec* in, Vec* out);
 
 extern "C" void invalidateIndex(s16 *);
 
-extern "C" char lbl_80559D40[4];
+extern "C" char sTanStr[4];
 extern "C" char lbl_80559D58[7];
 extern "C" char lbl_80559D60[7];
 
@@ -1007,7 +1007,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
             count
         );
         TPathValue *attr = (TPathValue *)element->attribute(&sZoneStr);
-        TVec2 tangent = attr->vector(lbl_80559D40);
+        TVec2 tangent = attr->vector(sTanStr);
         float scale = (2.0f * vectorLength2D(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
         for (int i = 0; i < group->count; i++) {
             copyPathNode(&group->nodes[i], &previous->nodes[i]);
@@ -1204,7 +1204,7 @@ public:
 extern "C" void fn_8013E054(void *outPtr, void *objPtr, f32 angle) {
     u8 *out = (u8 *)outPtr;
     TVec2 center = ((TVec2 (*)(void *, const char *))(*(void ***)objPtr)[0x3C / 4])(objPtr, lbl_80559D58);
-    TVec2 tanv = ((TVec2 (*)(void *, const char *))(*(void ***)objPtr)[0x3C / 4])(objPtr, lbl_80559D40);
+    TVec2 tanv = ((TVec2 (*)(void *, const char *))(*(void ***)objPtr)[0x3C / 4])(objPtr, sTanStr);
     f32 a = center.x;
     register f32 c = tanv.x;
     f32 d = tanv.y;
