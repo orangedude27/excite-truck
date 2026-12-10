@@ -1099,19 +1099,19 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
     PathData *data = (PathData *)out;
     allocPathData(
         data,
-        countChildrenNamed((TObjC *)document, (const char *)zoneHudLayout + 0x1a8),
-        (const char *)zoneHudLayout + 0x1b4
+        countChildrenNamed((TObjC *)document, (const char *)zoneHudLayout + 0x1a8), /* "ZoneLevel" */
+        (const char *)zoneHudLayout + 0x1b4 /* "ZoneLevel[]" */
     );
-    const char *base = (const char *)zoneHudLayout;
+    const char *base = (const char *)zoneHudLayout; /* shared zone string block */
     int index = 0;
     int groupIndex = 0;
     while (document->child(index) != 0) {
         TPathElement *element = (TPathElement *)document->child(index);
-        if (elementHasName(base + 0x1a8, (TObj10 *)element)) {
+        if (elementHasName(base + 0x1a8, (TObj10 *)element)) { /* "ZoneLevel" */
             PathGroup *previous = groupIndex > 0 ? data->groups : 0;
             initPathGroup(&data->groups[groupIndex], element, previous, base);
             char name[32];
-            sprintf(name, base + 0x1f0, groupIndex + 1);
+            sprintf(name, base + 0x1f0, groupIndex + 1); /* "scoring_level%d" */
             if (document->has(name)) {
                 loadPathGroupSettings(&data->groups[groupIndex], (TDispatchStringInt20 *)document->find(name), groupIndex + 1, base);
             } else {
