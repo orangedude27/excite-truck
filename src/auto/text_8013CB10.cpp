@@ -389,7 +389,7 @@ public:
 extern "C" void *operatorNewArray(s32, const char *);
 extern "C" void *constructNewArray(void *, void (*)(), void (*)(), s32, s32);
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" char sConfigStr, sZoneArrTagStr, sZoneStr, sZoneBracketStr, lbl_80559D4C, lbl_80559D50;
+extern "C" char sConfigStr, sZoneArrTagStr, sZoneStr, sZoneBracketStr, sMStr, lbl_80559D50;
 extern "C" f32 lbl_805614C4;
 
 // Quaternion and Vec types for vector/quaternion math
@@ -1059,7 +1059,7 @@ static inline void initPathGroup_8013D8D0(PathGroup *group, TPathElement *elemen
 }
 static inline void loadPathGroupSettings_8013D8D0(PathGroup *group, TDispatchStringInt20 *settings, int lapId, const char *base) {
     if (settings) {
-        group->pad[1] = settings->v20(&lbl_80559D4C, lapId);
+        group->pad[1] = settings->v20(&sMStr, lapId);
         group->pad[2] = settings->v20(&lbl_80559D50, 10);
     } else {
         group->pad[1] = lapId;
