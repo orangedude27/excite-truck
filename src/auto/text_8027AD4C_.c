@@ -38,7 +38,7 @@ long operatorNew(long, char *);
 void *fn_8027C41C(void *, long);
 long fn_8027C4B4(long, long);
 extern long lbl_8055F658;
-extern char lbl_80347AB0[];
+extern char sGradeTableProp[];
 long readGradeInfo(void *, long);
 long getArrayElement(void *, long);
 long getDifficultyProperty(char *, long, long);
@@ -1377,7 +1377,7 @@ void releaseEventPathOracle(void) {
     /* Check whether the contest's current grade meets the grade-table requirement. */
     gradeRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
     if (gradeRecord != 0) {
-        gradeId = getDifficultyProperty(lbl_80347AB0,
+        gradeId = getDifficultyProperty(sGradeTableProp,
                               *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
         courseManager = getContestSlotEntry(*(long *)((char *)contest + 4));
         gradeTable = *(GradeTableList **)((char *)courseManager + 0x20);
@@ -1804,7 +1804,7 @@ extern "C" long getContestGrade(long arg0) {
     /* Looks up the grade-table entry for the current context and returns the
        first non-negative value (index 0..4) from its result, or 0 if none. */
     long *entry = findContestEvent(gEventPathOracle, arg0);
-    long gradeId = getDifficultyProperty(lbl_80347AB0,
+    long gradeId = getDifficultyProperty(sGradeTableProp,
                                *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
     void *courseManager = getContestSlotEntry(*(long *)((char *)entry + 4));
     Fn8027CFB4List *gradeTable = *(Fn8027CFB4List **)((char *)courseManager + 0x20);
