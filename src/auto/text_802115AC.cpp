@@ -2042,13 +2042,13 @@ extern "C" f32 getFrameDeltaTime(void) {
 #pragma use_lmw_stmw off
 extern "C" void playUiSound(s32 groupIndex) {
     #pragma opt_common_subs off
-    struct Entry {
-        s32 unk0;
+    struct UiSoundGroup {
+        s32 soundName;
         f32 baseScale;
         void *objects[4];
     };
     s32 slotIndex;
-    struct Entry *groups;
+    struct UiSoundGroup *groups;
     s32 entryOffset;
     void *sound;
     f32 scaledVolume;
@@ -2064,7 +2064,7 @@ extern "C" void playUiSound(s32 groupIndex) {
         sUiSoundSlot = 0;
     }
     entryOffset = groupIndex * 0x18;
-    groups = (struct Entry *)gUiSoundGroups;
+    groups = (struct UiSoundGroup *)gUiSoundGroups;
     sound = groups[groupIndex].objects[slotIndex];
     if (sound == 0)
         return;
