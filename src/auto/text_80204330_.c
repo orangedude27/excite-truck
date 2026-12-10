@@ -71,31 +71,31 @@ int isTuneDashIntroActive(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void updateTuneDashTextFade(int *colorPtr) {
+/* Fade this text color's alpha from 255 to 0 between 2500 ms and 3500 ms after the GUI timestamp (Tune Dash fade-out). */ void updateTuneDashTextFade(int *colorPtr) {
     /* Compute a fade-in alpha from GUI elapsed time and write it into the high byte of the 32-bit color. */
     struct ColorBits {
         unsigned int a : 8;
         unsigned int rgb : 24;
     };
-    int elapsed;
-    int *out = colorPtr;
-    float temp;
-    float value;
-    elapsed = getGuiElapsedMs();
-    temp = ((float)elapsed - 2500.0f) / 1000.0f;
-    value = 1.0f;
-    if (value < temp) {
-        value = value;
+    int elapsedMs;
+    int *color = colorPtr;
+    float fadeProgress;
+    float fade01;
+    elapsedMs = getGuiElapsedMs();
+    fadeProgress = ((float)elapsedMs - 2500.0f) / 1000.0f;
+    fade01 = 1.0f;
+    if (fade01 < fadeProgress) {
+        fade01 = fade01;
     } else {
-        value = temp;
+        fade01 = fadeProgress;
     }
-    if (value > 0.0f) {
-        value = value;
+    if (fade01 > 0.0f) {
+        fade01 = fade01;
     } else {
-        value = 0.0f;
+        fade01 = 0.0f;
     }
-    *out &= 0xFFFFFF;
-    ((struct ColorBits *)out)->a = (int)(kFadeAlphaMax + value * kFadeAlphaSlope);
+    *color &= 0xFFFFFF;
+    ((struct ColorBits *)color)->a = (int)(kFadeAlphaMax + fade01 * kFadeAlphaSlope);
 }
 #pragma pop
 /* Start up the Tune Dash tuning screen: clear the entry count, selected row and
