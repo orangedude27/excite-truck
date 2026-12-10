@@ -89,26 +89,26 @@ int MlistTestEntryCullRadius(void *__restrict entry, float *view, float baseRadi
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-int MlistCompareMaterialRecords(const void *arg0, const void *arg1) {
-    register char *a = (char *)arg0;
-    char *b = (char *)arg1;
-    int x = getTextureSlotFilter(*(int *)(a + 0x10));
-    int y = getTextureSlotFilter(*(int *)(b + 0x10));
-    if (x != y) {
-        return x - y;
+/* qsort comparator for the 0x1C-byte material records: order by texture-slot filter, then wrap mode; untextured records (slot -1) last; then by name string. */ int MlistCompareMaterialRecords(const void *recordA, const void *recordB) {
+    register char *nameA = (char *)recordA;
+    char *nameB = (char *)recordB;
+    int keyA = getTextureSlotFilter(*(int *)(nameA + 0x10));
+    int keyB = getTextureSlotFilter(*(int *)(nameB + 0x10));
+    if (keyA != keyB) {
+        return keyA - keyB;
     }
-    x = TextureSlot_getWrapMode(*(int *)(a + 0x10));
-    y = TextureSlot_getWrapMode(*(int *)(b + 0x10));
-    if (x != y) {
-        return x - y;
+    keyA = TextureSlot_getWrapMode(*(int *)(nameA + 0x10));
+    keyB = TextureSlot_getWrapMode(*(int *)(nameB + 0x10));
+    if (keyA != keyB) {
+        return keyA - keyB;
     }
-    if (*(int *)(a + 0x10) == -1) {
+    if (*(int *)(nameA + 0x10) == -1) {
         return 1;
     }
-    if (*(int *)(b + 0x10) == -1) {
+    if (*(int *)(nameB + 0x10) == -1) {
         return -1;
     }
-    return stricmp(a, b);
+    return stricmp(nameA, nameB);
 }
 #pragma pop
 
