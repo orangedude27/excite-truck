@@ -5083,7 +5083,7 @@ extern "C" void* fn_800D55B0(void *self, s32 shouldDelete) {
     return self;
 }
 #pragma pop
-extern "C" s32 fn_800D5640(void *list, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 searchArchivesForFile(void *list, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base = (u8 *)list;
     struct { u32 node; } cursor;
     cursor.node = *(u32 *)(base + 8);
