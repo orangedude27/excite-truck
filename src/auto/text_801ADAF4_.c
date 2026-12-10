@@ -20,7 +20,7 @@ extern void velocityAtPoint(void *, f32 *, f32 *);
 extern f32 fn_8019DF88(void *, f32 *, void *, f32 *, f32 *, f32, f32);
 extern void applyExternalImpulse(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
 extern void Abend_Log(void *, s32, ...);
-extern char lbl_80335950[];
+extern char s_hitCornerFmt[];
 extern s32 gFrameCount;
 extern const f32 s_floatEpsilon[];
 extern const f32 floatZeroPointOneFive, floatNegativeOne, floatZeroPointTwo, s_nodeDragMix, s_nodeAccMax, s_floatOnePointZero, s_torqueMix, s_accMix, s_forceFloor, s_impulseFloor;
@@ -271,7 +271,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
             k = s_impulseFloor > dist ? s_impulseFloor : dist;
             applyExternalImpulse(b, found, 0, &r.x, &pos.x, flag, 0, 0, k);
             if (b->id == 0x50434152) {
-                Abend_Log(lbl_80335950, gFrameCount, pos.x, pos.y, pos.z);
+                Abend_Log(s_hitCornerFmt, gFrameCount, pos.x, pos.y, pos.z);
             }
         }
     } else {
