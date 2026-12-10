@@ -98,10 +98,12 @@ void initTextureState(void) {
     Abend_Log(strings + 0x88);
 }
 
-/* Shut down the texture system: release the built-in texture handles, report any of the 512 texture slots still in use, and free the slot table. */ void shutdownTextureState(void) {
-    /* Texture system shutdown: release active texture handles, warn for any of the
-       512 0x4C-byte texture slots still in use, then free the texture pool. */
-    int byteOffset;
+/* Shut down the texture system, the counterpart of initTextureState: release the
+ * built-in lightmap and default texture handles, panic if any of the 512
+ * 0x4C-byte texture slots is still in use, then destroy the texture manager and
+ * free the slot table. */
+void shutdownTextureState(void) {
+    int slotOffset;
     int slotIndex;
     if (lightmapTextureSlot != -1) {
         releaseTextureRef(lightmapTextureSlot);
@@ -110,12 +112,12 @@ void initTextureState(void) {
     releaseTextureRef(gDefaultTextureSlot);
     gDefaultTextureSlot = -1;
     slotIndex = 0;
-    byteOffset = 0;
+    slotOffset = 0;
     do {
-        if (*(int *)(gTextureSlotTable + byteOffset) != 0)
-            Abend_Panic(sTextureStillInUseMsg, slotIndex, gTextureSlotTable + byteOffset + 4);
+        if (*(int *)(gTextureSlotTable + slotOffset) != 0)
+            Abend_Panic(sTextureStillInUseMsg, slotIndex, gTextureSlotTable + slotOffset + 4);
         slotIndex++;
-        byteOffset += 0x4C;
+        slotOffset += 0x4C;
     } while (slotIndex < 0x200);
     destroyTextureManager();
     freeNewArrayBlock(gTextureSlotTable);
