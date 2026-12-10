@@ -44,7 +44,9 @@ public:
     virtual void pad0(); virtual void pad1();
     virtual void f4(int, int);
 };
-class ObjIface80207218 {
+/* The sound voice handle returned by SoundMgr_playSound: 22 dummy slots, then
+ * get() (vtable slot 0x60) returns the voice's current mix value. */
+class SoundVoiceIface {
 public:
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
     virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
@@ -54,6 +56,7 @@ public:
     virtual void m20(); virtual void m21();
     virtual float get();
 };
+#define ObjIface80207218 SoundVoiceIface
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
