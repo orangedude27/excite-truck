@@ -1369,177 +1369,124 @@ s32 fn_801CD100(void) {
 #pragma cplusplus on
 #pragma paired_single off
 extern "C" void fn_801CD130(int arg0, int arg1, f32 farg0) {
-s32 *temp_r31;
-register s32 var_r29;
-register s32 var_r30;
-register s32 var_r0;
-register s32 var_r0_2;
-register s32 var_ctr;
-register unsigned char *var_r5;
-s32 var_r6;
-register unsigned char *var_r4;
-register unsigned char *var_r3;
-register unsigned char *temp_r30;
-void *temp_r3;
-register unsigned char *temp_r3_7;
-register unsigned char *temp_r0;
-register unsigned char *temp_r4;
-register unsigned char *temp_r7;
-s32 temp_r3_2, temp_r3_3, temp_r3_4, temp_r3_5, temp_r3_6;
-unsigned char *temp_r7_2, *temp_r7_3, *temp_r7_4, *temp_r7_5;
-register unsigned char *var_r7;
+    struct StatNode {
+        u8 active;
+        u8 fading;
+        u8 pad2[2];
+        f32 timer;
+        void *stat;
+        u32 padC;
+        StatNode *next;
+    };
+    struct StatHandlerView {
+        u32 unknown0[2];
+        u8 *hudObj;
+        u32 unknownC;
+        u8 paused;
+        u8 player[4];
+        u8 pad15[3];
+        void **entries;
+        s32 entryCount;
+        u8 pad20[0x24];
+        StatNode nodes[30];
+        StatNode *head;
+        StatNode **tail;
+    };
 
-if ((statManagerIsUnavailable() == 0) &&
-(temp_r31 = sStatHandler, (*(unsigned char *)((unsigned char *)temp_r31 + 0x10) == 0))) {
-temp_r3 = ((void *(*)(s32))getCarRecord)(arg1);
-if (*(unsigned char *)temp_r3 != 0)
-var_r0 = *(unsigned char *)((unsigned char *)temp_r3 + 0xB4) & 3;
-else
-var_r0 = -1;
-if (var_r0 >= 0)
-var_r0_2 = *(unsigned char *)((unsigned char *)temp_r31 + var_r0 + 0x11);
-else
-var_r0_2 = 1;
-if (var_r0_2 == 0) {
-var_r29 = 0;
-var_r30 = 0;
-while (var_r29 < *(s32 *)((unsigned char *)temp_r31 + 0x1C)) {
-switch (fn_801CB900(*(int **)((unsigned char *)(*(s32 **)((unsigned char *)temp_r31 + 0x18)) + var_r30), arg0)) {
-case 0:
-var_r30 += 4;
-var_r29 += 1;
-break;
-default:
-goto found_item;
-}
-}
-var_r29 = -1;
-found_item:
-var_r30 = var_r29;
-if (var_r30 < 0)
-((void (*)(const char *, ...))Abend_Panic)(lbl_80337CA0, arg0);
-temp_r30 = (unsigned char *)*(void **)(*(s32 **)((unsigned char *)temp_r31 + 0x18) + var_r30);
-if (temp_r30 != 0) {
-if (((Dummy_801CCDAC *)temp_r30)->v2(farg0) != 0) {
-var_r3 = (unsigned char *)temp_r31;
-var_r7 = (unsigned char *)temp_r31 + 0x44;
-var_r5 = 0;
-var_r6 = 0;
-var_r4 = 0;
-for (var_ctr = 0; var_ctr < 5; var_ctr++) {
-if (*(unsigned char *)(var_r3 + 0x44) == 0) {
-var_r4 = var_r7;
-goto block_24;
-}
-if (*(void **)(var_r3 + 0x4C) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + var_r6 * 0x14 + 0x44;
-goto scan_done;
-} else {
-block_24:
-temp_r7 = var_r7 + 0x14;
-temp_r3_2 = var_r6 + 1;
-if (*(unsigned char *)(var_r3 + 0x58) == 0) {
-var_r4 = temp_r7;
-goto block_28;
-}
-if (*(void **)(var_r3 + 0x60) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + temp_r3_2 * 0x14 + 0x44;
-goto scan_done;
-} else {
-block_28:
-temp_r7_2 = temp_r7 + 0x14;
-temp_r3_3 = temp_r3_2 + 1;
-if (*(unsigned char *)(var_r3 + 0x6C) == 0) {
-var_r4 = temp_r7_2;
-goto block_32;
-}
-if (*(void **)(var_r3 + 0x74) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + temp_r3_3 * 0x14 + 0x44;
-goto scan_done;
-} else {
-block_32:
-temp_r7_3 = temp_r7_2 + 0x14;
-temp_r3_4 = temp_r3_3 + 1;
-if (*(unsigned char *)(var_r3 + 0x80) == 0) {
-var_r4 = temp_r7_3;
-goto block_36;
-}
-if (*(void **)(var_r3 + 0x88) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + temp_r3_4 * 0x14 + 0x44;
-goto scan_done;
-} else {
-block_36:
-temp_r7_4 = temp_r7_3 + 0x14;
-temp_r3_5 = temp_r3_4 + 1;
-if (*(unsigned char *)(var_r3 + 0x94) == 0) {
-var_r4 = temp_r7_4;
-goto block_40;
-}
-if (*(void **)(var_r3 + 0x9C) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + temp_r3_5 * 0x14 + 0x44;
-goto scan_done;
-} else {
-block_40:
-temp_r7_5 = temp_r7_4 + 0x14;
-temp_r3_6 = temp_r3_5 + 1;
-if (*(unsigned char *)(var_r3 + 0xA8) == 0) {
-var_r4 = temp_r7_5;
-goto block_44;
-}
-if (*(void **)(var_r3 + 0xB0) == temp_r30) {
-var_r5 = (unsigned char *)temp_r31 + temp_r3_6 * 0x14 + 0x44;
-goto scan_done;
-} else {
-block_44:
-var_r3 += 0x78;
-var_r7 = temp_r7_5 + 0x14;
-var_r6 = temp_r3_6 + 1;
+    if (statManagerIsUnavailable() != 0) {
+        return;
+    }
+    register StatHandlerView *handler = (StatHandlerView *)sStatHandler;
+    if (handler->paused != 0) {
+        return;
+    }
+    u8 *car = ((u8 *(*)(s32))getCarRecord)(arg1);
+    s32 slot = (car[0] != 0) ? (car[0xB4] & 3) : -1;
+    s32 blocked = (slot >= 0) ? handler->player[slot] : 1;
+    if (blocked != 0) {
+        return;
+    }
 
-}
-}
-}
-}
-}
-}
-}
-scan_done:
-if (var_r5 != 0) {
-*(f32 *)(var_r5 + 4) = lbl_805629F0;
-if (var_r5[1] != 0)
-*(f32 *)(var_r5 + 4) = *(f32 *)(var_r5 + 4) - lbl_80562A0C;
-} else {
-if (var_r4 == 0) {
-temp_r3_7 = (unsigned char *)*(void **)((unsigned char *)temp_r31 + 0x29C);
-var_r4 = 0;
-if (temp_r3_7 != 0) {
-temp_r0 = (unsigned char *)*(void **)(temp_r3_7 + 0x10);
-var_r4 = temp_r3_7;
-*(void **)((unsigned char *)temp_r31 + 0x29C) = temp_r0;
-if (temp_r0 == 0)
-*(void ***)((unsigned char *)temp_r31 + 0x2A0) =
-(void **)((unsigned char *)temp_r31 + 0x29C);
-*(void **)((unsigned char *)temp_r3_7 + 0x10) = 0;
-}
-}
-*var_r4 = 1;
-var_r4[1] = 0;
-*(f32 *)(var_r4 + 4) = lbl_805629F0;
-*(void **)(var_r4 + 8) = temp_r30;
-temp_r4 = (unsigned char *)*(void **)((unsigned char *)temp_r31 + 8);
-if (temp_r4 != 0) {
-*((unsigned char *)temp_r4 + 0x49) = 1;
-*((unsigned char *)temp_r4 + 0x4B) = 0;
-*((unsigned char *)temp_r4 + 0x4A) = 0;
-}
-*(void **)(*(void ***)((unsigned char *)temp_r31 + 0x2A0)) = var_r4;
-*(void ***)((unsigned char *)temp_r31 + 0x2A0) =
-(void **)(var_r4 + 0x10);
-*(s32 *)(var_r4 + 0x10) = 0;
-}
-}
-}
-}
-}
+    register s32 idx;
+    register void *stat;
+    s32 offset;
+    idx = 0;
+    offset = 0;
+    while (idx < handler->entryCount) {
+        switch (fn_801CB900(*(int **)((u8 *)handler->entries + offset), arg0)) {
+        case 0:
+            offset += 4;
+            idx++;
+            break;
+        default:
+            goto found;
+        }
+    }
+    idx = -1;
+found:
+    if (idx < 0) {
+        ((void (*)(const char *, ...))Abend_Panic)(lbl_80337CA0, arg0);
+    }
+
+    stat = handler->entries[idx];
+    if (stat == 0) {
+        return;
+    }
+    if (((Dummy_801CCDAC *)stat)->v2(farg0) == 0) {
+        return;
+    }
+
+    register s32 i;
+    register StatNode *foundNode;
+    register StatNode *freeNode;
+    u8 *basePtr;
+    StatNode *nodePtr;
+    basePtr = (u8 *)handler;
+    nodePtr = handler->nodes;
+    foundNode = 0;
+    freeNode = 0;
+    for (i = 0; i < 30; basePtr += 0x14, nodePtr++, i++) {
+        if (basePtr[0x44] == 0) {
+            freeNode = nodePtr;
+        } else if (*(void **)(basePtr + 0x4C) == stat) {
+            foundNode = &handler->nodes[i];
+            break;
+        }
+    }
+
+    if (foundNode != 0) {
+        foundNode->timer = 3.0f;
+        if (foundNode->fading != 0) {
+            foundNode->timer = foundNode->timer - 0.25f;
+        }
+    } else {
+        if (freeNode == 0) {
+            StatNode *head = handler->head;
+            freeNode = 0;
+            if (head != 0) {
+                StatNode *next = head->next;
+                freeNode = head;
+                handler->head = next;
+                if (next == 0) {
+                    handler->tail = &handler->head;
+                }
+                head->next = 0;
+            }
+        }
+        freeNode->active = 1;
+        freeNode->fading = 0;
+        freeNode->timer = 3.0f;
+        freeNode->stat = stat;
+        u8 *hud = handler->hudObj;
+        if (hud != 0) {
+            hud[0x49] = 1;
+            hud[0x4B] = 0;
+            hud[0x4A] = 0;
+        }
+        *handler->tail = freeNode;
+        handler->tail = &freeNode->next;
+        freeNode->next = 0;
+    }
 }
 #pragma paired_single reset
 #pragma cplusplus reset
