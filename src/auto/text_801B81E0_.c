@@ -14,7 +14,7 @@ extern char lbl_8033676C[];
 extern char lbl_8033677C[];
 extern char lbl_8033678C[];
 extern float lbl_8055A910;
-extern char lbl_8055E748;
+extern char arenaEventActive;
 extern int lbl_8055E74C;
 extern float lbl_8055E750;
 extern float lbl_80562740;
@@ -213,7 +213,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     void *manager = getContestSlotEntry(arg0->f3e4);
     void *object = *((void **)((char *)manager + 0x20));
     lbl_8055A910 = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
-    lbl_8055E748 = 0;
+    arenaEventActive = 0;
     initContestEntryList();
     lbl_8055E750 = lbl_80562744;
 }
@@ -261,7 +261,7 @@ extern "C" void fn_801B83A8(void) {
      * run the global update step, and reset the associated timer to zero. */
     #define gGlobalObject lbl_8055E744
     #define gSharedFloats lbl_80436D08
-    #define gStatusFlag lbl_8055E748
+    #define gStatusFlag arenaEventActive
     #define gTimer lbl_8055E750
     #define gZeroFloat lbl_80562744
     #define RunGlobalUpdate fn_801619A8
@@ -363,23 +363,23 @@ int fn_801B84F0(void) {
 
 #pragma cplusplus on
 extern "C" void activateArenaEventMaster(void) {
-    /* Mark the arena-event master active (lbl_8055E748 = 1) and invoke the f4()
+    /* Mark the arena-event master active (arenaEventActive = 1) and invoke the f4()
      * virtual entry on the global master object (lbl_8055E744). */
-    extern char lbl_8055E748;
-    lbl_8055E748 = 1;
+    extern char arenaEventActive;
+    arenaEventActive = 1;
     ((Dummy_801B8318 *)lbl_8055E744)->f4();
 }
 #pragma cplusplus off
-extern char lbl_8055E748;
+extern char arenaEventActive;
 /* Returns the arena-event master active flag (gStatusFlag). */
 char isArenaEventActive(void) {
-    return lbl_8055E748;
+    return arenaEventActive;
 }
 
 #pragma cplusplus on
 /* Hand obj on to the arena-event master (lbl_8055E744) through its vtable slot
  * 0x28: ZoneMaster's fn_801B8A20 runs obj's own slot 0x1C while the master is
- * active (lbl_8055E748), and the "null_amaster" answer is a plain 1.  Nothing is
+ * active (arenaEventActive), and the "null_amaster" answer is a plain 1.  Nothing is
  * handed on, and 0 comes back, while the screen's challenge sub-task reports
  * itself finished (fn_80161BB8, that object's vtable slot 0x24). */
 extern "C" int fn_801B851C(void *obj) {
@@ -730,7 +730,7 @@ void fn_801B8A10(void* context, int id, int eventId) {
 
 #pragma cplusplus on
 extern "C" int fn_801B8A20(void *obj) {
-    /* While the arena-event master is active (lbl_8055E748), forward to obj's
+    /* While the arena-event master is active (arenaEventActive), forward to obj's
        virtual slot 0x1C and return its answer; otherwise return 0. */
     struct ZoneTarget {
         virtual void d0();
@@ -740,12 +740,12 @@ extern "C" int fn_801B8A20(void *obj) {
         virtual void d4();
         virtual int slot1C();
     };
-    if (*(unsigned char *)&lbl_8055E748 != 0) {
+    if (*(unsigned char *)&arenaEventActive != 0) {
         return ((ZoneTarget *)obj)->slot1C();
     }
     return 0;
 }
-/* While an arena event is active (lbl_8055E748), ask obj through virtual slot 0x20
+/* While an arena event is active (arenaEventActive), ask obj through virtual slot 0x20
  * and return its answer; when no event is running, return 0. */
 extern "C" int fn_801B8A44(void *obj) {
     struct ForwardTarget {
@@ -757,7 +757,7 @@ extern "C" int fn_801B8A44(void *obj) {
         virtual void d5();
         virtual int slot20();
     };
-    if (*(unsigned char *)&lbl_8055E748 != 0) {
+    if (*(unsigned char *)&arenaEventActive != 0) {
         return ((ForwardTarget *)obj)->slot20();
     }
     return 0;
