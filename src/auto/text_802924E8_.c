@@ -8,7 +8,7 @@ extern void loadWoodChunkModels(void *, int, int, int);
 extern char lbl_8055C988;
 extern float lbl_805644D4;
 extern void loadCarChunkModels(void *, void *);
-extern void *fn_802935A0(void *);
+extern void *initEffectCarColors(void *);
 extern int fn_8012C33C(void *);
 extern void boundedSprintf(void *, int, const char *, int, int);
 extern int mrModelCreateFromPath(void *, int, int);
@@ -606,7 +606,7 @@ extern "C" void *fn_80293034(void *effect, void *effectArg, int modelBase) {
     /* Construct an Effect: set its vtable, load chunk models and per-car colors, and take gravity from "grav_f" (default 1.0). */
     *(void **)effect = lbl_80349294;
     loadCarChunkModels(effect, (void *)modelBase);
-    fn_802935A0(effect);
+    initEffectCarColors(effect);
     float initialValue = lbl_805644D4;
     *(float *)((char *)effect + 4) = initialValue;
     if (effectArg != 0) {
@@ -629,7 +629,7 @@ extern int fn_80128668(void*);
 extern void fn_80293530(void*);
 extern void loadCarChunkModels(void*, void*);
 extern char lbl_80349250[];
-extern void* fn_802935A0(void*);
+extern void* initEffectCarColors(void*);
 extern float lbl_805644D4;
 extern char lbl_80349224[];
 extern int MRModel_ReleaseModel(int);
@@ -788,7 +788,7 @@ void fn_80293530(void* arg0) {
 }
 
 #pragma cplusplus on
-void *fn_802935A0(void *arg0) {
+void *initEffectCarColors(void *arg0) {
     int g, b;
     unsigned int pr;
     unsigned int color;
