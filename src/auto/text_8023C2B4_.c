@@ -38,7 +38,7 @@ extern s32 pendingSoundMode, pendingDisplayMode, appliedSoundMode, appliedDispla
 extern char lbl_8055BB48[];
 __declspec(section ".sdata") extern char lbl_8055BB48[];
 #pragma scheduling invalid_target
-s32 settingsMenuTick(s32 allowAdjust) {
+/* Settings-menu tick: nudges settingsAdjustValue by 5 when allowed and propagates pending display/sound mode changes. */ s32 settingsMenuTick(s32 allowAdjust) {
     /* Settings-menu tick: when allowed, nudge the 0..70 value settingsAdjustValue up/down
        by 5 (down when the active menu index is 2), clamping to 0..70 and notifying
        the UI on change; then propagate changed display-mode (pendingDisplayMode/appliedDisplayMode)
