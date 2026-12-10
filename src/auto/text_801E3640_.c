@@ -245,7 +245,7 @@ void fn_801E3C04(void) {
 }
 
 /* Release the white_zr.tex texture and sphere.mod model handles cached by fn_801E3C04. */
-void fn_801E3C88(void) {
+void releaseWhiteTextureAndSphereModel(void) {
 #define s_whiteTex    lbl_8055EA6C
 #define s_sphereModel lbl_8055EA64
     releaseTextureRef(s_whiteTex);

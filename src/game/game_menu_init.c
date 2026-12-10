@@ -105,7 +105,7 @@ extern void fn_80141458(void);
 extern void fn_801AED54(void);
 extern void fn_801AED58(void);
 extern void fn_801E3C04(void);
-extern void fn_801E3C88(void);
+extern void releaseWhiteTextureAndSphereModel(void);
 extern void fn_80245118(void);
 extern void fn_80245124(void);
 extern void InitMenuVideoMode(int);
@@ -410,7 +410,7 @@ int resolveMenuEntry(const char *menuName)
     shutdownStatSystem();
     shutdownIdentInfoSystem();
     shutdownRaceEventSubsystem();
-    fn_801E3C88();
+    releaseWhiteTextureAndSphereModel();
     fn_800163F0();
     fn_80137BE4();
     fn_8023243C();
