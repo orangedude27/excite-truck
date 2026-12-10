@@ -10,7 +10,7 @@ extern void fn_80128668(void *);
 extern void hideActiveWindowGroup(int);
 extern void *ArtSetGet(void *, void *, void *);
 extern char sCarIconaArtFile[];
-extern int lbl_8055C3E0;
+extern int sEmptyDefaultName;
 extern double lbl_80563B68;
 extern float lbl_80563B58, lbl_80563B5C, lbl_80563B60;
 extern void screenToCentered(float *, float *, int, int);
@@ -540,8 +540,8 @@ void *initRecordDisplay(void *self) {
     *((char *)self + 0x42C) = 0;
     *(void **)((char *)self + 0x434) = ((void *(*)(const char *))ArtSetGet)(sCarIconaArtFile);
     nameDst = (char *)self + 4;
-    *(void **)self = (void *)&lbl_8055C3E0;
-    defaultName = (char *)&lbl_8055C3E0;
+    *(void **)self = (void *)&sEmptyDefaultName;
+    defaultName = (char *)&sEmptyDefaultName;
     remaining = 0x14;
     goto copy;
     do {
@@ -552,7 +552,7 @@ void *initRecordDisplay(void *self) {
     copy:
         *nameDst++ = *defaultName++;
     } while (nameDst[-1]);
-    defaultNameEnd = (char *)&lbl_8055C3E0;
+    defaultNameEnd = (char *)&sEmptyDefaultName;
     *(int *)((char *)self + 0x408) = 0;
     *(void **)((char *)self + 0x1C) = defaultNameEnd;
     *(void **)((char *)self + 0x18) = defaultNameEnd;
