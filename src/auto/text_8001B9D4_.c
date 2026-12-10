@@ -46,7 +46,7 @@ extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
 extern void initStatSaveSystem(void);
 extern void fn_8001CAF8(void);
-extern s32 fn_8001D25C(s32);
+extern s32 getContestName(s32);
 extern void fn_8001CD4C(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
 extern void *initRecordValue();
@@ -210,11 +210,11 @@ void fn_8001BA84(void) {
 
 #pragma scheduling invalid_target
 /* Read one counter of a contest's statistics record.  The record is filed under the
- * contest's name, which fn_8001D25C takes from the contest's table entry; when the
+ * contest's name, which getContestName takes from the contest's table entry; when the
  * contest has no name, or its record holds no value for counterIdx, the caller's
  * defaultValue comes back instead. */
 s32 fn_8001BA90(s32 slot, s32 key, s32 contestIdx, s32 counterIdx, s32 defaultValue) {
-    s32 contestName = fn_8001D25C(contestIdx);
+    s32 contestName = getContestName(contestIdx);
     if (contestName != 0) {
         return fn_8001CDB8(slot, key, contestName, counterIdx, defaultValue);
     }
@@ -227,13 +227,13 @@ void fn_8001BB0C(s32 arg0, s32 contestIdx, s32 arg2) {
     /* Call fn_8001CE34 with the contest's name looked up from its table entry. */
     s32 savedArg2 = arg2;
     s32 savedArg0 = arg0;
-    ((void (*)(s32, s32, s32))fn_8001CE34)(savedArg0, fn_8001D25C(contestIdx), savedArg2);
+    ((void (*)(s32, s32, s32))fn_8001CE34)(savedArg0, getContestName(contestIdx), savedArg2);
 }
 void fn_8001BB58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Fetch a contest name via fn_8001D25C(arg1) and return the indexed sub-entry from its record (fn_8001CE74). */
+    /* Fetch a contest name via getContestName(arg1) and return the indexed sub-entry from its record (fn_8001CE74). */
     register s32 a = arg3;
     register s32 b = arg2;
-    fn_8001CE74(arg0, fn_8001D25C(arg1), b, a);
+    fn_8001CE74(arg0, getContestName(arg1), b, a);
 }
 #pragma scheduling reset
 s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 sortKey, s32 value, f32 score) {
@@ -290,7 +290,7 @@ void *initRecordValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     *(s32 *)(base + 0xC) = arg4;
     *(s32 *)(base + 4) = arg2;
     *(s32 *)(base + 8) = arg3;
-    count = fn_8001D25C(arg3);
+    count = getContestName(arg3);
     if (count != 0) {
         *(void **)(base + 0x18) =
             ((void *(*)(s32, s32, s32))fn_8001CD4C)(*(s32 *)(base + 0), *(s32 *)(base + 4), count);
@@ -1132,7 +1132,7 @@ s32 arg0, arg1, arg2, arg3;
 double arg4;
 {
     /* Look up a contest StatRecord for contest arg1 in slot arg0/id arg2, then return findContestRankInsertIndex's insert/rank index for key arg3 and score arg4 (5 when the contest has no record). */
-    s32 contestRecordIndex = fn_8001D25C(arg1);
+    s32 contestRecordIndex = getContestName(arg1);
     void *statRecord;
     if (contestRecordIndex != 0) {
         statRecord = fn_8001C540(arg0, contestRecordIndex, arg2, 1);
@@ -1166,7 +1166,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
     void *entry;
     void *layout;
     volatile struct SavedValues saved;
-    temp = fn_8001D25C(arg1);
+    temp = getContestName(arg1);
     if (temp != 0) {
         record = fn_8001C540(arg0, temp, arg2, 1);
         count = findContestRankInsertIndex(record, arg1, arg4, arg6);
@@ -1250,7 +1250,7 @@ void fn_8001D234(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8001D25C(s32 contestIdx) {
+extern "C" s32 getContestName(s32 contestIdx) {
 #define getContestEntry getContestSlotEntry
 #define kNameKey lbl_80558CDC
     class NamedEntry {
