@@ -10186,37 +10186,42 @@ static inline s32 CopyBaseName(u8 *out, const u8 *in) {
     return last;
 }
 extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict short_name, u8 *__restrict pDirEntry, u8 attr) {
-    s8 *__restrict dst = (s8 *__restrict)short_name;
+    /* Format an 11-byte FAT directory-entry name field into a "BASE.EXT" short name
+     * (SDK name VFiPFPATH_getShortName, see vf_et_aliases.h): copy the 8-byte base
+     * name trimmed of trailing spaces, then append '.' plus the trimmed 3-byte
+     * extension unless the entry is a volume label (attr bit 3); NUL-terminate,
+     * return 0. */
+    s8 *__restrict outName = (s8 *__restrict)short_name;
     s32 i;
-    s32 nLen;
+    s32 lastNonSpace;
 
     i = 0;
-    nLen = -1;
+    lastNonSpace = -1;
     for (i = 0; i < 8; i++) {
-        dst[i] = pDirEntry[i];
-        if ((s32)dst[i] != ' ') {
-            nLen = i;
+        outName[i] = pDirEntry[i];
+        if ((s32)outName[i] != ' ') {
+            lastNonSpace = i;
         }
     }
 
-    dst += (nLen += 1);
+    outName += (lastNonSpace += 1);
 
-    nLen = 7;
+    lastNonSpace = 7;
     for (i = 8; i < 11; i++) {
         if ((u32)pDirEntry[i] != ' ') {
-            nLen = i;
+            lastNonSpace = i;
         }
     }
 
-    if (nLen > 7) {
+    if (lastNonSpace > 7) {
         if ((attr & 8) == 0) {
-            *dst++ = '.';
+            *outName++ = '.';
         }
-        for (i = 8; i <= nLen; i++) {
-            *dst++ = pDirEntry[i];
+        for (i = 8; i <= lastNonSpace; i++) {
+            *outName++ = pDirEntry[i];
         }
     }
-    *dst = '\0';
+    *outName = '\0';
     return (RET_fn_800B3BEC)0;
 }
 
