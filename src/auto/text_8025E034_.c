@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_80214A9C(int);
+extern int hideActiveWindowGroup(int);
 extern int fn_80214AF0(int);
 extern void *lbl_8055F3D4;
 extern float lbl_80558DC0[];
@@ -403,7 +403,7 @@ extern "C" int fn_8025E678(void) {
                 a = g + 1;
                 for (e = 0; e < 3; e++) {
                     if (e == *(int *)(r17 + 0x144)) fn_80214AF0(a);
-                    else fn_80214A9C(a);
+                    else hideActiveWindowGroup(a);
                     a += 0xA;
                 }
                 r17 += 0x58;
@@ -677,7 +677,7 @@ extern "C" int fn_8025ECBC(void)
           }
           else
           {
-            fn_80214A9C(a);
+            hideActiveWindowGroup(a);
           }
           a += 0xA;
         }
@@ -691,7 +691,7 @@ extern "C" int fn_8025ECBC(void)
 }
 
 #pragma cplusplus reset
-extern int fn_80214A9C(int);
+extern int hideActiveWindowGroup(int);
 extern int fn_80214AF0(int);
 extern void *lbl_8055F3D4;
 typedef int (*CountFn)(void *);
@@ -706,7 +706,7 @@ typedef int (*TestFn)(void *);
    unless one of them holds an in-use entry.  It then leaves visible only the
    pane holding the time variant selected for each of the five event rows. */
 /* Refreshes the times screen, hiding row groups without usable sequence entries and showing only the selected time pane per event row. */ extern "C" void refreshTimesScreenPanes(void) {
-#define UIHideGroup fn_80214A9C
+#define UIHideGroup hideActiveWindowGroup
 #define UIShowGroup fn_80214AF0
 #define dbgCtx lbl_8055F3D4
 #define SEQ_LIST_COUNT 3

@@ -1721,7 +1721,7 @@ extern "C" s32 getCurrentCollectionItem(void *self) {
     return 0;
 }
 #pragma cplusplus off
-extern void fn_80214A9C(s32);
+extern void hideActiveWindowGroup(s32);
 extern void fn_80214AF0(s32);
 extern void Abend_Panic(char *, ...);
 extern u8 *fn_802E85B8(s32);
@@ -1901,20 +1901,20 @@ void fn_80242738(void *arg0, s32 arg1)
 
         case 1:
           fn_80214AF0(*((s32 *) (base + 4)));
-          fn_80214A9C(*((s32 *) (base + 8)));
-          fn_80214A9C(*((s32 *) (base + 0x0C)));
+          hideActiveWindowGroup(*((s32 *) (base + 8)));
+          hideActiveWindowGroup(*((s32 *) (base + 0x0C)));
           break;
 
         case 2:
 
         case 3:
-          fn_80214A9C(*((s32 *) (base + 4)));
+          hideActiveWindowGroup(*((s32 *) (base + 4)));
           fn_80214AF0(*((s32 *) (base + 8)));
-          fn_80214A9C(*((s32 *) (base + 0x0C)));
+          hideActiveWindowGroup(*((s32 *) (base + 0x0C)));
           fn_80214AF0(*((s32 *) (base + 0x14)));
           if ((refreshIndex != 0) && ((*((s32 *) (base + ((s32) 0x1C)))) == 2))
         {
-          fn_80214A9C(*((s32 *) (base + 0x10)));
+          hideActiveWindowGroup(*((s32 *) (base + 0x10)));
         }
         else
         {
@@ -1943,10 +1943,10 @@ void fn_80242738(void *arg0, s32 arg1)
           break;
 
         case 4:
-          fn_80214A9C(*((s32 *) (base + 4)));
+          hideActiveWindowGroup(*((s32 *) (base + 4)));
           fn_80214AF0(*((s32 *) (base + 8)));
           fn_80214AF0(*((s32 *) (base + 0x0C)));
-          fn_80214A9C(*((s32 *) (base + 0x14)));
+          hideActiveWindowGroup(*((s32 *) (base + 0x14)));
           fn_80214AF0(*((s32 *) (base + 0x10)));
           list = *((u8 **) base);
           *((u8 *) (list + 0x38)) = 0;
@@ -1980,12 +1980,12 @@ void fn_80242738(void *arg0, s32 arg1)
     }
   }
 
-  ((mode != 0) ? (fn_80214AF0) : (fn_80214A9C))(0x1E);
+  ((mode != 0) ? (fn_80214AF0) : (hideActiveWindowGroup))(0x1E);
   if (mode != 0)
   {
     for (i = 7; i <= 0xA; i++)
     {
-      fn_80214A9C(i);
+      hideActiveWindowGroup(i);
     }
 
   }
@@ -1998,7 +1998,7 @@ extern s32 RjoyIsPadConnected(s32);
 extern "C" s32 lbl_8055F1F8;
 extern "C" s32 RjoyIsPadConnected(s32);
 extern "C" u8 *fn_802E85B8(s32);
-extern "C" void fn_80214A9C(s32);
+extern "C" void hideActiveWindowGroup(s32);
 extern "C" void fn_80214AF0(s32);
 extern "C" void Abend_Panic(char *, ...);
 #pragma optimize_for_size off
@@ -2124,17 +2124,17 @@ mode_done:
                 break;
             case 1:
                 fn_80214AF0(*(s32 *)(loopBase + 4));
-                fn_80214A9C(*(s32 *)(loopBase + 8));
-                fn_80214A9C(*(s32 *)(loopBase + 0x0C));
+                hideActiveWindowGroup(*(s32 *)(loopBase + 8));
+                hideActiveWindowGroup(*(s32 *)(loopBase + 0x0C));
                 break;
             case 2:
             case 3:
-                fn_80214A9C(*(s32 *)(loopBase + 4));
+                hideActiveWindowGroup(*(s32 *)(loopBase + 4));
                 fn_80214AF0(*(s32 *)(loopBase + 8));
-                fn_80214A9C(*(s32 *)(loopBase + 0x0C));
+                hideActiveWindowGroup(*(s32 *)(loopBase + 0x0C));
                 fn_80214AF0(*(s32 *)(loopBase + 0x14));
                 if (refreshIndex != 0 && *(s32 *)(loopBase + (s32)0x1C) == 2) {
-                    fn_80214A9C(*(s32 *)(loopBase + 0x10));
+                    hideActiveWindowGroup(*(s32 *)(loopBase + 0x10));
                 } else {
                     fn_80214AF0(*(s32 *)(loopBase + 0x10));
                 }
@@ -2156,10 +2156,10 @@ on_child_check:
                 if (i < *(volatile s32 *)(list + 0x2C)) goto on_child_body;
                 break;
             case 4:
-                fn_80214A9C(*(s32 *)(loopBase + 4));
+                hideActiveWindowGroup(*(s32 *)(loopBase + 4));
                 fn_80214AF0(*(s32 *)(loopBase + 8));
                 fn_80214AF0(*(s32 *)(loopBase + 0x0C));
-                fn_80214A9C(*(s32 *)(loopBase + 0x14));
+                hideActiveWindowGroup(*(s32 *)(loopBase + 0x14));
                 fn_80214AF0(*(s32 *)(loopBase + 0x10));
                 list = *(u8 **)loopBase;
                 *(u8 *)(list + 0x38) = 0;
@@ -2186,10 +2186,10 @@ off_child_check:
         }
     }
 
-    (mode != 0 ? fn_80214AF0 : fn_80214A9C)(0x1E);
+    (mode != 0 ? fn_80214AF0 : hideActiveWindowGroup)(0x1E);
     if (mode != 0) {
         for (i = 7; i <= 0xA; i++) {
-            fn_80214A9C(i);
+            hideActiveWindowGroup(i);
         }
     }
     *(u8 *)((u8 *)arg0 + 0x58) = (u8)mode;

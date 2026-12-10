@@ -1431,13 +1431,13 @@ void fn_8024B628(void *obj) {
     index = *(s32 *)((char *)obj + 0x1C);
     goto loop_test;
     do {
-        fn_80214A9C(index + 1);
+        hideActiveWindowGroup(index + 1);
         index++;
     loop_test:
         ;
     } while (index < *(s32 *)((char *)obj + 0x20));
     if (*(unsigned char *)((char *)obj + 0x284) == 0)
-        fn_80214A9C(10);
+        hideActiveWindowGroup(10);
     else
         fn_80214AF0(10);
     fn_8024B260(obj);
@@ -1592,7 +1592,7 @@ void fn_8024B8DC(void *arg0) {
                 disableActiveWindowGroup(index + 1);
             }
         } else {
-            fn_80214A9C(index + 1);
+            hideActiveWindowGroup(index + 1);
         }
         offset += 4;
         index++;

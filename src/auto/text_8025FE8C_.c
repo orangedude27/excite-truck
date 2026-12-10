@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct Words5_80260E04 { s32 w[5]; };
 extern float lbl_80563B88;
-extern void fn_80214A9C(s32);
+extern void hideActiveWindowGroup(s32);
 extern s32 fn_8025C204(s32);
 extern void fn_80214AF0(s32);
 extern void updateUiAnimationClock(s32);
@@ -883,7 +883,7 @@ extern "C" s32 fn_802610C8(void) {
     s32 param;
     if (lbl_8055F3EB != 0) {
         lbl_8055F3EA = 1;
-        fn_80214A9C(30);
+        hideActiveWindowGroup(30);
         managerBase = (u32 *)lbl_8055F420;
         manager = *(Manager **)(managerBase + managerBase[0] + 0x18);
         value = manager->getValue();
@@ -1284,13 +1284,13 @@ void fn_80261A7C(void *arg0, s32 arg1) {
 }
 
 /* Iterates over count entries stored at offset 0xC of lbl_8055F420 and calls
- * fn_80214A9C for each with argument (index + 10). */
+ * hideActiveWindowGroup for each with argument (index + 10). */
 void fn_80261AA0(void) {
     s32 index;
     index = 0;
     goto check;
 loop:
-    fn_80214A9C(index + 10);
+    hideActiveWindowGroup(index + 10);
     index++;
 check:
     if (index < *(s32 *)(lbl_8055F420 + 0xC)) goto loop;
@@ -1625,7 +1625,7 @@ s32 fn_80262160(void) {
 void fn_80262168(void *obj) {
     /* If the object's flag at +0x1E is set while lbl_8055F3E9 is set and lbl_8055F3EA is clear,
        clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with fn_80214AF0 if
-       lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with fn_80214A9C. */
+       lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with hideActiveWindowGroup. */
     if (*(u8 *)((u8 *)obj + 0x1E) && lbl_8055F3E9 && !lbl_8055F3EA) {
         updateUiAnimationClock(0);
         *(u8 *)((u8 *)obj + 0x1E) = 0;
@@ -1634,7 +1634,7 @@ void fn_80262168(void *obj) {
         fn_80214AF0(0x1E);
         return;
     }
-    fn_80214A9C(0x1E);
+    hideActiveWindowGroup(0x1E);
 }
 
 extern void screenToCentered(float *, float *, s32, s32);
@@ -1879,7 +1879,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
   }
   else
   {
-    fn_80214A9C((*((s32 *) (((u8 *) arg0) + 0x20))) + 0xA);
+    hideActiveWindowGroup((*((s32 *) (((u8 *) arg0) + 0x20))) + 0xA);
   }
   if ((*((u8 *) (((u8 *) arg0) + 0x1C))) != 0)
   {

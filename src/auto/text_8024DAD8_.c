@@ -2324,7 +2324,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
     extern f32 getFrameDeltaTime(void);
     extern const f32 lbl_80563964, lbl_80563968, lbl_8056396C, lbl_80563970;
     extern double __fabs(double);
-    extern void fn_80214A9C(s32, f32);
+    extern void hideActiveWindowGroup(s32, f32);
     extern void fn_80214AF0(s32);
     #define SmoothFactor lbl_80563968
     #define AnimSpeed    lbl_8056396C
@@ -2400,7 +2400,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
     {
         Selector *selector = *(Selector **)((u8 *)menu + 0xD0);
         if (selector->check(*(s32 *)((u8 *)menu + 0x2C)) == 0)
-            ((void (*)(s32))fn_80214A9C)(2);
+            ((void (*)(s32))hideActiveWindowGroup)(2);
         else
             fn_80214AF0(2);
     }
@@ -2471,7 +2471,7 @@ extern "C" void fn_80251B04(void *arg0) {
 #pragma scheduling on
 #pragma optimize_for_size reset
 extern void fn_80255904(s32);
-extern void fn_80214A9C(s32, f32);
+extern void hideActiveWindowGroup(s32, f32);
 extern void fn_80221F94(void *, s32);
 extern void *operatorNew(u32, void *);
 extern void *operatorNewArray(s32, void *);
@@ -2515,7 +2515,7 @@ void fn_80251D0C(void *__restrict object) {
     *(u8 *)((char *)object + 0x108) = zero;
     *(f32 *)((char *)object + 0x194) = zeroValue;
     *(f32 *)((char *)object + 0x198) = maxValue;
-    fn_80214A9C(0x1F, zeroValue);
+    hideActiveWindowGroup(0x1F, zeroValue);
     *(u8 *)((char *)object + 0x19C) = zero;
 }
 

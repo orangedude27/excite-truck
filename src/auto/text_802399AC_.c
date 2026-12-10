@@ -16,7 +16,7 @@ extern char lbl_80340B58[];
 extern s32 fn_8027B9EC(s32);
 extern s32 setActiveWindowMenuIndex(void *);
 extern s32 fn_80214A38(s32);
-extern s32 fn_80214A9C(s32);
+extern s32 hideActiveWindowGroup(s32);
 extern s32 fn_80214AF0(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
@@ -81,7 +81,7 @@ void fn_80239A94(void) {
 
 extern s32 setActiveWindowMenuIndex(void *);
 extern s32 fn_80214A38(s32);
-extern s32 fn_80214A9C(s32);
+extern s32 hideActiveWindowGroup(s32);
 extern s32 fn_80214AF0(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
@@ -278,7 +278,7 @@ extern "C" s32 fn_80239EF0(void) {
 #define gEraseDataWidget lbl_8055F10C
 #define UIOptions_ApplyAudioVideo fn_80239E5C
 #define UIShowGroup fn_80214AF0
-#define UIHideGroup fn_80214A9C
+#define UIHideGroup hideActiveWindowGroup
     UIOptions_ApplyAudioVideo(gOptionsState, 0);
     gOptionsState[1] = gOptionsState[0];
     gOptionsState[3] = gOptionsState[2];
@@ -1152,7 +1152,7 @@ void fn_8023B220(void *object) {
         return;
     }
     disableActiveWindowGroup(6);
-    fn_80214A9C(6);
+    hideActiveWindowGroup(6);
 }
 #pragma scheduling on
 #pragma push
@@ -1348,7 +1348,7 @@ void fn_8023B574(void *option) {
     if (*(unsigned char *)((char *)option + 0x18) != 0) {
         fn_80214AF0(0x1D);
     } else {
-        fn_80214A9C(0x1D);
+        hideActiveWindowGroup(0x1D);
     }
 }
 #pragma dont_inline on
@@ -1363,10 +1363,10 @@ s32 fn_802399DC(s32 arg0) {
     flag1E = fn_80214A38(0x1e);
     flag1D = fn_80214A38(0x1d);
     if (flag1E) {
-        fn_80214A9C(0x1e);
+        hideActiveWindowGroup(0x1e);
     }
     if (flag1D) {
-        fn_80214A9C(0x1d);
+        hideActiveWindowGroup(0x1d);
     }
     bodyMsg = getLocalizedText(lbl_80340B58);
     getCurrentIdentSlot();

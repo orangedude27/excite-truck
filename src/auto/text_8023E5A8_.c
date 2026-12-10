@@ -18,7 +18,7 @@ extern s32 fn_802E8D84(void);
 extern u8 lbl_80341CC8[];
 extern u8 lbl_8055F1AC;
 extern s32 lbl_8055F1C8;
-extern s32 fn_80214A9C(s32);
+extern s32 hideActiveWindowGroup(s32);
 extern s32 fn_80214AF0(s32);
 extern s32 KERNEL_GetTimeMs(void);
 
@@ -275,7 +275,7 @@ void fn_8023EC94(void) {
         if (*flag != 0) {
             fn_80214AF0(index + 1);
         } else {
-            fn_80214A9C(index + 1);
+            hideActiveWindowGroup(index + 1);
         }
         index++;
         flag++;

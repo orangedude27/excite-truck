@@ -142,7 +142,7 @@ void fn_802876A8(void *obj) {
     /* Store the current timer/progress value at +0x18, clear the byte flag at +0x1C, and hide UI group 0x1D. */
     *(f32 *)((u8 *)obj + 0x18) = getActiveTimeSeconds();
     *((u8 *)obj + 0x1C) = 0;
-    fn_80214A9C(0x1D);
+    hideActiveWindowGroup(0x1D);
 }
 
 void fn_802876E8(void *arg0) {

@@ -242,7 +242,7 @@ extern char *getLocalizedText(void *);
 extern void **getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void boundedSprintf(char *, int, const char *, ...);
-extern void *fn_80214A9C(int);
+extern void *hideActiveWindowGroup(int);
 extern void *fn_80214AF0(int);
 extern void *fn_802168E4(void);
 extern void *ArtSetGet(void *);
@@ -569,7 +569,7 @@ void fn_8025C204(int arg0, int arg1) {
     header.v[1] = (int)menu.entries;
     win = fn_802168E4();
     if (win != 0) {
-        fn_80214A9C(0x1F);
+        hideActiveWindowGroup(0x1F);
     }
     runDescriptorUiFlow(&header, -0x3E7, -0x3E7, 1);
     if (win != 0) {

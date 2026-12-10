@@ -361,8 +361,8 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     CareerMenuItemSet(&items[1], s1, c3, (void *)arg1, c0, c0);
     CareerMenuItemSet(&items[2], s2, c6, (void *)c0, cm2, c13);
     CareerMenuItemSet(&items[3], (void *)b0, b1, (void *)b2, b3, b4);
-    menu.w0 = a0;
     menu.w2 = a2;
+    menu.w0 = a0;
     menu.w3 = a3;
     menu.w4 = a4;
     menu.items = items;
@@ -657,7 +657,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
     extern void *fn_8027ED70();
     extern int fn_802168E4();
-    extern int fn_80214A9C(int);
+    extern int hideActiveWindowGroup(int);
     extern int fn_80214AF0(int);
     extern char lbl_80347E50[];
     extern char lbl_802FA8D8[];
@@ -701,7 +701,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
     }
     rr = fn_802168E4();
-    if (rr != 0) fn_80214A9C(0x1F);
+    if (rr != 0) hideActiveWindowGroup(0x1F);
 
     cnt = lst->count;
     frame.widget.unk14 = zero;
@@ -3208,7 +3208,7 @@ extern "C" void fn_8027F204(char *);
 
 extern "C" int fn_80019714(void);
 extern "C" int fn_80214AF0(int);
-extern "C" int fn_80214A9C(int);
+extern "C" int hideActiveWindowGroup(int);
 extern "C" void fn_80214BE4(int, int, int);
 extern "C" float getFrameDeltaTime(void);
 extern "C" void fn_80236958(char *);
@@ -3256,7 +3256,7 @@ extern "C" void fn_802849E8(void *arg0) {
             if (*(int *)(p + 0x20) == 0)
                 fn_80214AF0(*(int *)(p + 0x1c));
             else
-                fn_80214A9C(*(int *)(p + 0x1c));
+                hideActiveWindowGroup(*(int *)(p + 0x1c));
             *(int *)(p + 0x24) = *(int *)(p + 0x20);
         }
         if (p[0x50] != 0) {
@@ -3348,9 +3348,9 @@ extern "C" void fn_802849E8(void *arg0) {
         *(int *)(p + 0xb0) = ((Lookup *)((void *(*)(void))fn_8027ED70)())->getValue(v);
         v = w->getId();
         if (w->ready(0) != 0) fn_80214AF0(0xb);
-        else fn_80214A9C(0xb);
+        else hideActiveWindowGroup(0xb);
         if (p[0xcc] != 0) fn_80214AF0(0x15);
-        else fn_80214A9C(0x15);
+        else hideActiveWindowGroup(0x15);
         p[0xcc] = (unsigned char)w->isActive();
         {
             float *f = (float *)(p + 0xb4);
@@ -3406,9 +3406,9 @@ extern "C" void fn_802849E8(void *arg0) {
             }
         }
     } else {
-        fn_80214A9C(0xb);
-        fn_80214A9C(0x15);
-        fn_80214A9C(1);
+        hideActiveWindowGroup(0xb);
+        hideActiveWindowGroup(0x15);
+        hideActiveWindowGroup(1);
     }
     idx = -1;
     for (n = 0; n < lbl_804B3048.count; n++)
@@ -3421,7 +3421,7 @@ extern "C" void fn_802849E8(void *arg0) {
                 sel = 1;
             if (sel) { fn_80214AF0(0x1f); return; }
         }
-        fn_80214A9C(0x1f);
+        hideActiveWindowGroup(0x1f);
     }
 }
 #pragma pop
@@ -3664,7 +3664,7 @@ void fn_80285CB8(void *arg0) {
     extern float lbl_8056420C, lbl_80564210, lbl_80564214, lbl_80564218,
                  lbl_8056422C, lbl_80564244;
     extern int fn_80214AF0(int);
-    extern int fn_80214A9C(int);
+    extern int hideActiveWindowGroup(int);
     extern float getFrameDeltaTime(void);
     extern void fn_80214BE4(int, int, int);
     extern void formatGroupedInt(char *, int, const char *);
@@ -3689,7 +3689,7 @@ void fn_80285CB8(void *arg0) {
         if (*(int *)(b + 0x20) == 0)
             fn_80214AF0(*(int *)(b + 0x1C));
         else
-            fn_80214A9C(*(int *)(b + 0x1C));
+            hideActiveWindowGroup(*(int *)(b + 0x1C));
         *(int *)(b + 0x24) = *(int *)(b + 0x20);
     }
     if (b[0x50] != 0) {
@@ -3842,22 +3842,22 @@ void fn_80285CB8(void *arg0) {
         if (b[0x98] != 0)
             fn_80214AF0(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
         else
-            fn_80214A9C(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
+            hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
         if (b[0x99] != 0)
             fn_80214AF0(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
         else
-            fn_80214A9C(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
+            hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
         b[0x98] = (unsigned char)(*(Child **)(b + 0x60))->flagA();
         b[0x99] = (unsigned char)(*(Child **)(b + 0x60))->flagB();
         return;
     }
-    fn_80214A9C(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
-    fn_80214A9C(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
+    hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
+    hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
 }
 #pragma auto_inline reset
 #pragma cplusplus on
 extern "C" int fn_80214AF0(int);
-extern "C" int fn_80214A9C(int);
+extern "C" int hideActiveWindowGroup(int);
 /* Forward virtual v1() to this title plane's sub-object (m_sub at +0x1C). */
 extern "C" void fn_80286724(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v1();
@@ -4270,7 +4270,7 @@ void fn_80287238(void *arg0) {
     extern float lbl_80564200; // 0.0f
     extern float lbl_805641FC; // 1.0f
     extern char lbl_80347FB4[]; // "scoreup_tally"
-    extern int fn_80214A9C(int);
+    extern int hideActiveWindowGroup(int);
     extern void *fn_8027ED70(void);
     void *sub = *(void **)((char *)arg0 + 0x20);
     if (sub != 0) {
@@ -4281,7 +4281,7 @@ void fn_80287238(void *arg0) {
         *(unsigned char *)((char *)arg0 + 0x28) = (unsigned char)((struct Fn87238A *)arg0)->v14();
         ((struct Fn87238B *)fn_8027ED70())->v12(lbl_80347FB4);
 #pragma cplusplus reset
-        fn_80214A9C(0x1f);
+        hideActiveWindowGroup(0x1f);
         *(float *)((char *)arg0 + 0x178) = lbl_805641FC;
         return;
     }
@@ -4296,7 +4296,7 @@ void fn_80287238(void *arg0) {
 extern float lbl_80564200;
 extern float lbl_805641FC;
 extern void* fn_8027ED70(void);
-extern int fn_80214A9C(int);
+extern int hideActiveWindowGroup(int);
 #pragma cplusplus on
 extern "C" void fn_802872DC(void* plane) {
     /* Forward to virtual method v1 of the title black plane's sub-object. */

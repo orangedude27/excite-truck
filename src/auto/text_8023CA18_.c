@@ -8,7 +8,7 @@ extern char lbl_803415E8[];
 
 void fn_8023CA18(void) {
 #define SOUND_MENU_STATE lbl_8055BB68  /* s32 menu state: 0 = loading, 2 = ready */
-#define UIHideGroup fn_80214A9C
+#define UIHideGroup hideActiveWindowGroup
     /* Sound-menu callback: while the menu state is 0 (loading), hide UI group
      * 0x1F; then always hide UI group 1 (the main sound-menu group). */
     if (SOUND_MENU_STATE == 0) {

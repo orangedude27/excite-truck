@@ -4,7 +4,7 @@
 extern int setActiveWindowMenuIndex(int);
 extern int releaseArtSet(int);
 extern int fn_80128668(void *);
-extern int fn_80214A9C(int);
+extern int hideActiveWindowGroup(int);
 extern int fn_80214AF0(int);
 extern int disableActiveWindowGroup(int);
 extern void *lbl_803430E8[];
@@ -725,7 +725,7 @@ void fn_80246210(void) {
     }
     while (activeCount < 4) {
         disableActiveWindowGroup(activeCount);
-        fn_80214A9C(activeCount);
+        hideActiveWindowGroup(activeCount);
         activeCount++;
     }
     setActiveWindowMenuIndex(*(int *)((char *)*(void **)((char *)lbl_8055F244 + 0x20) + 0x10));

@@ -168,7 +168,7 @@ int fn_8024C578(int slot) {
 #pragma use_lmw_stmw off
 int fn_8027B8E4(int, int);
 int fn_8027B984(int, int);
-int fn_80214A9C(int);
+int hideActiveWindowGroup(int);
 extern int setActiveWindowMenuIndex();
 #pragma scheduling 603
 #pragma use_lmw_stmw off
@@ -198,9 +198,9 @@ extern int setActiveWindowMenuIndex();
                     allComplete = 0;
         }
         if (allComplete)
-            fn_80214A9C(playerIndex + 1);
+            hideActiveWindowGroup(playerIndex + 1);
         else
-            fn_80214A9C(playerIndex + 0xB);
+            hideActiveWindowGroup(playerIndex + 0xB);
         if (playerIndex == currentPlayer) {
             activeIndex = menuOffset + allComplete;
             setActiveWindowMenuIndex(activeIndex);

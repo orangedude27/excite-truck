@@ -11,7 +11,7 @@ __declspec(section ".data") extern s32 gStringMultiAllocTag;
 typedef signed long s32;
 
 int fn_8027AA48(void); /* extern */
-void fn_80214A9C(s32); /* extern */
+void hideActiveWindowGroup(s32); /* extern */
 
 typedef struct { s32 w[5]; } Fn8023C55C_Rec;
 
@@ -19,7 +19,7 @@ typedef struct { s32 w[5]; } Fn8023C55C_Rec;
  * (fn_8027AA48) is off, so that overlay is not left on screen. */
 void fn_8023C2B4(void) {
     if (fn_8027AA48() == 0) {
-        fn_80214A9C(0x1F);
+        hideActiveWindowGroup(0x1F);
     }
 }
 
@@ -79,7 +79,7 @@ __declspec(section ".sdata") extern char lbl_8055BB48[];
 s32 fn_80236914(void*); /* extern */
 void fn_8023C55C(void*); /* extern */
 int fn_8027AA48(void); /* extern */
-void fn_80214A9C(s32); /* extern */
+void hideActiveWindowGroup(s32); /* extern */
 extern char lbl_80341430[16];
 extern char lbl_8034143C[16];
 s32 fn_8023C3CC(void) {

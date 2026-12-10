@@ -7,7 +7,7 @@ extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 extern int lbl_8055F3C4;
 extern void fn_80128668(void *);
-extern void fn_80214A9C(int);
+extern void hideActiveWindowGroup(int);
 extern void *ArtSetGet(void *, void *, void *);
 extern char lbl_80345694[];
 extern int lbl_8055C3E0;
@@ -717,7 +717,7 @@ extern "C" void fn_8025DF80(void *arg0) {
     register long index = 0;
     goto check;
 loop:
-    fn_80214A9C(*(long *)((unsigned char *)object[6] + byteOffset));
+    hideActiveWindowGroup(*(long *)((unsigned char *)object[6] + byteOffset));
     byteOffset += 4;
     index++;
 check:

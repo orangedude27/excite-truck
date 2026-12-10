@@ -27,7 +27,7 @@ int fn_80257FB8(void) {
 
 __declspec(section ".sdata") extern int lbl_8055F370;
 extern void setActiveWindowMenuIndex(int);
-extern void fn_80214A9C(int);
+extern void hideActiveWindowGroup(int);
 extern void disableActiveWindowGroup(int);
 extern void fn_80214AF0(int);
 #pragma push
@@ -42,9 +42,9 @@ void updateChallengeProgressUI(void) {
     for (i = 0; i < count; i++) {
         fn_80161E40(i);
         width = fn_8016208C();
-        fn_80214A9C(i + 10);
-        fn_80214A9C(i + 14);
-        fn_80214A9C(i + 18);
+        hideActiveWindowGroup(i + 10);
+        hideActiveWindowGroup(i + 14);
+        hideActiveWindowGroup(i + 18);
         if (total <= accum) {
             disableActiveWindowGroup(i + 1);
             fn_80214AF0(i + 18);

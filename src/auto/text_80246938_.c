@@ -24,7 +24,7 @@ void setMusicVolumeSetting(float);
 void fn_8020A634(void);
 s32 KERNEL_GetTimeMs(void);
 void fn_80214AF0(s32);
-void fn_80214A9C(s32);
+void hideActiveWindowGroup(s32);
 extern char cupTileVtable[16];
 /* Menu widget for a "cup" tile: two art models, a track image and a text label. */
 typedef struct cupTileWidget {
@@ -134,7 +134,7 @@ s32 fn_80246938(void) {
 
     index = fn_802E4A10();
     if (index >= 0 && index < 4) {
-        fn_80214A9C(0x1F);
+        hideActiveWindowGroup(0x1F);
         zero = 0;
         z18 = 0;
         z14 = 0;
@@ -755,7 +755,7 @@ char fn_80247624(void) {
 s32 fn_8024762C(void) {
     /* Periodically toggles a UI state flag on/off based on the millisecond timer (on for 2/3 of each 1500ms cycle). */
     if (KERNEL_GetTimeMs() % 1500 > 500) fn_80214AF0(1);
-    else fn_80214A9C(1);
+    else hideActiveWindowGroup(1);
     return 0;
 }
 
@@ -769,7 +769,7 @@ void fn_8024768C(void) {
 #define gCurrentMenuIndex lbl_8055F26C
 #define UI_SetSelectedItem setActiveWindowMenuIndex
 #define UI_EnableItem disableActiveWindowGroup
-#define UI_FocusItem fn_80214A9C
+#define UI_FocusItem hideActiveWindowGroup
     s32 itemIndex;
 
     UI_SetSelectedItem((s32)gSelectedMenuItem);
@@ -835,20 +835,20 @@ void fn_8024778C(void) {
     switch (lbl_8055F26C) {
     case 1:
         disableActiveWindowGroup(2);
-        fn_80214A9C(3);
+        hideActiveWindowGroup(3);
         break;
     case 2:
         if (fn_8027B8C0(1) != 0) {
             disableActiveWindowGroup(3);
         } else {
-            fn_80214A9C(3);
+            hideActiveWindowGroup(3);
         }
         break;
     }
     var_r31 = 0;
     do {
         if (fn_8027B94C(var_r31) == 0) {
-            fn_80214A9C(var_r31 + 0xB);
+            hideActiveWindowGroup(var_r31 + 0xB);
         }
         var_r31 += 1;
     } while (var_r31 < 3);
@@ -978,7 +978,7 @@ void fn_80247A0C(void) {
     var_r31 = 0;
     do {
         if (fn_8027B9EC(var_r31) == 0) {
-            fn_80214A9C(var_r31 + 0xB);
+            hideActiveWindowGroup(var_r31 + 0xB);
         }
         var_r31 += 1;
     } while (var_r31 < 2);
@@ -1466,7 +1466,7 @@ void updateTextElementMotion(void *element) {
      * position and mark a one-shot move complete when progress reaches 1. */
     if (*(s32 *)((char *)element + 0x20) != *(s32 *)((char *)element + 0x24)) {
         if (*(s32 *)((char *)element + 0x20) == 0) fn_80214AF0(*(s32 *)((char *)element + 0x1C));
-        else fn_80214A9C(*(s32 *)((char *)element + 0x1C));
+        else hideActiveWindowGroup(*(s32 *)((char *)element + 0x1C));
         *(s32 *)((char *)element + 0x24) = *(s32 *)((char *)element + 0x20);
     }
     if (*(unsigned char *)((char *)element + 0x50)) {
@@ -1602,7 +1602,7 @@ void fn_80248C0C(void *obj) {
     *(unsigned char *)((char *)obj + 0x1C) = ready;
     if (ready != 0) {
         *timer = lbl_805638CC;
-        fn_80214A9C(0x1E);
+        hideActiveWindowGroup(0x1E);
     } else {
         *timer -= getFrameDeltaTime();
         fn_80214AF0(0x1E);
@@ -1778,9 +1778,9 @@ void fn_802490AC(void *obj) {
     *(objBytes + 0x1C) = 0;
     *(s32 *)((char *)obj + 0x18) = KERNEL_GetTimeMs();
     if (isWidescreenMode() != 0) {
-        fn_80214A9C(1);
+        hideActiveWindowGroup(1);
     } else {
-        fn_80214A9C(2);
+        hideActiveWindowGroup(2);
     }
 }
 
@@ -1907,7 +1907,7 @@ typedef struct UIGroupList {
 #pragma optimization_level 3
 /* Show or hide every UI group of a menu: walks the list of entries and calls
  * UIShowGroup (fn_80214AF0) for the ones flagged shown, UIHideGroup
- * (fn_80214A9C) for the rest, on the window those two pick up themselves. */
+ * (hideActiveWindowGroup) for the rest, on the window those two pick up themselves. */
 void fn_802493E8(void *arg0) {
     s32 byteOffset = 0;
     s32 i = 0;
@@ -1917,7 +1917,7 @@ void fn_802493E8(void *arg0) {
         if (entry->shown != 0)
             fn_80214AF0(entry->groupId);
         else
-            fn_80214A9C(entry->groupId);
+            hideActiveWindowGroup(entry->groupId);
         byteOffset += 8;
         i += 1;
     }
