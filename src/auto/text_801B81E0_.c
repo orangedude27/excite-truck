@@ -17,7 +17,7 @@ extern float damageFactor;
 extern char arenaEventActive;
 extern int arenaEventId;
 extern float modeTimer;
-extern float lbl_80562740;
+extern float defaultDamageFactor;
 extern float lbl_80562744;
 #pragma cplusplus on
 struct Dummy_801B826C {
@@ -212,7 +212,7 @@ extern "C" void initArenaEvent(const Arg_801B826C *arg0)
     }
     void *manager = getContestSlotEntry(arg0->f3e4);
     void *object = *((void **)((char *)manager + 0x20));
-    damageFactor = ((Dummy_801B826C *)object)->d10(lbl_8033677C, lbl_80562740);
+    damageFactor = ((Dummy_801B826C *)object)->d10(lbl_8033677C, defaultDamageFactor);
     arenaEventActive = 0;
     initContestEntryList();
     modeTimer = lbl_80562744;
