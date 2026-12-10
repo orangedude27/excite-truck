@@ -2182,7 +2182,7 @@ void fn_802B8744(void)
  * us), destroys the UI handler object and its thread (gDebugHandler), releases
  * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
  * the named-record list at lbl_804BFA70 by zeroing its entry count at +4. */
-void fn_802B87A0(void) {
+void destroyDebugResources(void) {
     ((s32 (*)(void *))fn_8026E214)((void *)lbl_8055FA00);
     deleteThreads__6SystemFv((void *)&gDebugHandler);
     if (gDebugModelHandle != -1) {
