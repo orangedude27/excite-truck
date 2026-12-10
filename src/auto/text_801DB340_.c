@@ -25,7 +25,7 @@ extern double lbl_80562B78;
 extern int fn_801DB348();
 extern float fn_801DB398(float grid[4][4], float, float);
 extern void *memset(void *, int, unsigned int);
-extern char lbl_803393B8[];
+extern char sGroundGridLogMsg[];
 extern char lbl_803393E0[];
 extern void Abend_Panic(const char *, ...);
 
@@ -420,7 +420,7 @@ void fn_801DC32C(void *base)
     }
   }
 
-  Abend_Log(lbl_803393B8, maxX - minX, maxZ - minZ);
+  Abend_Log(sGroundGridLogMsg, maxX - minX, maxZ - minZ);
   for (i = 0; i < (*((int *) (arg0 + 0x14))); i++)
   {
     node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
