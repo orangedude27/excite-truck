@@ -21,7 +21,7 @@ extern int buildMorphRegions(void *, void *, const char *, int);
 #define morphMinAlpha lbl_80562B30   /* 1/255: the smallest alpha a drawn variant gets */
 
 // State of the terrain morph / "wl model" system. initTerrainMorphData builds all of it
-// at startup and fn_801D9828 releases it again.
+// at startup and teardownWlModelSystem releases it again.
 #define morphGroupList lbl_8055E96C    /* MorphGroup * list, one node per "morph_group" item */
 #define omlList lbl_8055E964           /* fn_801D9654's list of "oml" model sets */
 #define wlMapModel lbl_8055E960        /* model handle of "wlmap.mod" (mrmodel) */
@@ -507,7 +507,7 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
 
 /* Tears down the terrain morph ("wl model") system: releases the wlmap model,
  * then frees the morph-group list and the oml model-set list. */
-void fn_801D9828(void) {
+void teardownWlModelSystem(void) {
     MRModel_ReleaseModel(wlMapModel);
     fn_801D985C((int *)&morphGroupList);
     freeOmlModelSetList((int *)&omlList);
