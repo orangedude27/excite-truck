@@ -318,7 +318,7 @@ void *initRecordValue(void *recordArg, s32 context, s32 flags, s32 recordSet, s3
         record->found = 0;
     }
     record->value = *(s32 *)((u8 *)*(void **)(base + 0x18) + *(s32 *)(base + 0xC) * 0xC + 8);
-    *(u8 *)(base + 0x20) = 0;
+    record->changed = 0;
     return recordArg;
 }
 #pragma pop
