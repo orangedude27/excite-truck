@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern volatile int lbl_8055F598, lbl_8055F59C, cameraEntryCount;
+extern volatile int rddefaultCameraEntry, lbl_8055F59C, cameraEntryCount;
 __declspec(section ".data") extern unsigned char lbl_8049FEE0;
 extern int stricmp(const char *, const char *);
 __declspec(section ".data") extern unsigned char lbl_8049FD58[];
@@ -416,7 +416,7 @@ struct CameraBlend {
 
 #define currentCamera (*(struct CameraEntry *)&lbl_8049FE98) /* camera in use */
 #define blendRecord0 (*(struct CameraBlend *)&lbl_8049FD58)  /* the one blend */
-#define pDefaultCamera lbl_8055F598 /* the record of the camera "rddefault" */
+#define pDefaultCamera rddefaultCameraEntry /* the record of the camera "rddefault" */
 
 #pragma cplusplus on
 /* Adds a record for a camera object to the table of CameraEntry records at
@@ -444,7 +444,7 @@ extern "C" void registerCameraEntry(void *camera, int defaultName) {
         return;
     }
     if (stricmp(name, *(char **)&rddefaultNamePtr /* "rddefault" */) == 0)
-        lbl_8055F598 = (int)entry;
+        rddefaultCameraEntry = (int)entry;
 }
 #pragma cplusplus reset
 /* Clears all camera blend records (4 entries of 0x50 bytes at lbl_8049FD58). */
@@ -841,10 +841,10 @@ float fn_80277704(int blendIndex) {
 }
 
 /* Resets the camera table: record count (cameraEntryCount), the "rddefault" camera
-   (lbl_8055F598) and the "house" camera (lbl_8055F59C) all back to zero. */
+   (rddefaultCameraEntry) and the "house" camera (lbl_8055F59C) all back to zero. */
 void fn_80277740(void) {
     cameraEntryCount = 0;
-    lbl_8055F598 = 0;
+    rddefaultCameraEntry = 0;
     lbl_8055F59C = 0;
 }
 
@@ -914,7 +914,7 @@ void fn_80277828(void)
   ((struct CameraEntry *) lbl_8049FE98)->fov = 1.5707964f;
   ((struct CameraEntry *) lbl_8049FE98)->name[0] = zero;
   ((struct CameraEntry *) lbl_8049FE98)->inUse = one;
-  if (lbl_8055F598 == 0)
+  if (rddefaultCameraEntry == 0)
   {
     char *fmt = *((char **) (&rddefaultNamePtr));
     i = cameraEntryCount;
@@ -934,7 +934,7 @@ void fn_80277828(void)
     entry->fov = 1.5707964f;
     ((volatile char *) entry->name)[0] = zero;
     cameraEntryCount = i + 1;
-    lbl_8055F598 = (int) entry;
+    rddefaultCameraEntry = (int) entry;
     entry->inUse = one;
     sprintf(entry->name, fmt);
   }
