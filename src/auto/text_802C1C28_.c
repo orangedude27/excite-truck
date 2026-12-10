@@ -10,7 +10,7 @@ extern void *fn_802C120C(void);
 extern float randFloatInRange(int, float, float);
 extern void *gRoadOpacityTexHandle;
 extern char sRoadOpacityTexName[];
-extern char lbl_8034AFC8[];
+extern char sRoadOpacityTexFallbackName[];
 extern char lbl_8034AFD8[];
 extern int gRoadOpacityTexture;
 int fn_8012C33C(void);
@@ -256,7 +256,7 @@ void fn_802C2138(void) {
     handle = fn_802C2074(sRoadOpacityTexName);
     gRoadOpacityTexHandle = (void *)handle;
     if (handle == -2) {
-        gRoadOpacityTexHandle = (void *)fn_802C2074(lbl_8034AFC8);
+        gRoadOpacityTexHandle = (void *)fn_802C2074(sRoadOpacityTexFallbackName);
     }
 }
 
