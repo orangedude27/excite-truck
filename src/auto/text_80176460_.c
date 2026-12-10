@@ -52,7 +52,7 @@ extern s32 lbl_8055E3CC;
 extern u32 lbl_8055E3F8;
 extern s32 lbl_8055E3E0;
 extern s32 sPhysicsState;
-extern u8 lbl_8055E3EC;
+extern u8 sPostRacePhysicsPending;
 extern char lbl_80331604[];
 extern void Abend_Log(const char *, ...);
 extern char lbl_803316EC[];
@@ -197,7 +197,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3BD = one;
   lbl_8055E3C0 = zero;
   lbl_8055E3D4 = zero;
-  lbl_8055E3EC = zero;
+  sPostRacePhysicsPending = zero;
   sRequestedPhysicsMode = 0;
   lbl_8055E3D8 = one;
   lbl_8055A2F0 = (void *) one;
@@ -363,7 +363,7 @@ void restartPhysicsPostRace(s32 arg0) {
         }
     }
     sRequestedPhysicsMode = (void *)arg0;
-    lbl_8055E3EC = 1;
+    sPostRacePhysicsPending = 1;
     i = 0;
     goto second_test;
 second_body:
@@ -373,7 +373,7 @@ second_body:
         Abend_Panic(lbl_8033170C);
     }
 second_test:
-    if (lbl_8055E3EC != 0) {
+    if (sPostRacePhysicsPending != 0) {
         goto second_body;
     }
 }
@@ -870,9 +870,9 @@ check_flags:
         fn_801B235C();
         lbl_8055E3D4 = 0;
     }
-    if (lbl_8055E3EC != 0) {
+    if (sPostRacePhysicsPending != 0) {
         fn_80179140();
-        lbl_8055E3EC = 0;
+        sPostRacePhysicsPending = 0;
     }
 }
 extern char lbl_8055E3D4;
