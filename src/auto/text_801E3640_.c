@@ -544,7 +544,7 @@ extern void fn_801E370C();
 /* Scale the three basis columns of a 3x4 transform (three axis vectors followed
  * by a translation) by xScale/yScale/zScale, keep the translation, and pass the
  * result to the debug line drawer fn_801E370C with the packed colour `color`. */
-void fn_801E44F4(const void *mat, void *color, float xScale, float yScale, float zScale) {
+void debugDrawScaledTransformAxes(const void *mat, void *color, float xScale, float yScale, float zScale) {
     const float *m = (const float *)mat;
     float scaled[12];
 

@@ -4415,7 +4415,7 @@ extern "C" void fn_801A1B9C(void* arg0) {
     fn_8019AC44(arg0, (void*)&local[9], (void*)&local[6], f);
 }
 
-extern "C" void fn_801E44F4(void*, u32, f32, f32, f32);
+extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
 #pragma scheduling invalid_target
 extern "C" void fn_801A1CA0(void* arg0) {
     /* Submits this object's transform for debug drawing: uses a yellow tint when its
@@ -4423,11 +4423,11 @@ extern "C" void fn_801A1CA0(void* arg0) {
     if (*(s32*)((u8*)arg0 + 0x20) < 1000) {
         f32 halfExtentX = *(f32*)((u8*)arg0 + 0x24);
         f32 halfExtentZ = *(f32*)((u8*)arg0 + 0x28);
-        fn_801E44F4(*(void**)((u8*)arg0 + 0xC), 0x40FFFF00, halfExtentX, halfExtentX, halfExtentZ);
+        debugDrawScaledTransformAxes(*(void**)((u8*)arg0 + 0xC), 0x40FFFF00, halfExtentX, halfExtentX, halfExtentZ);
     } else {
         f32 halfExtentX = *(f32*)((u8*)arg0 + 0x24);
         f32 halfExtentZ = *(f32*)((u8*)arg0 + 0x28);
-        fn_801E44F4(*(void**)((u8*)arg0 + 0xC), 0x4000FF80, halfExtentX, halfExtentX, halfExtentZ);
+        debugDrawScaledTransformAxes(*(void**)((u8*)arg0 + 0xC), 0x4000FF80, halfExtentX, halfExtentX, halfExtentZ);
     }
 }
 #pragma scheduling on
@@ -4668,8 +4668,8 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
   }
 }
 
-/* Debug-draws an object's world transform: fetches its 12-word matrix via vtable slot 0x50, copies it to the stack and submits it to fn_801E44F4 with color 0x50000000 and the scale fields at +0x24/+0x28/+0x2C. */ extern "C" void debugDrawObjectTransform(void* object) {
-    /* Copy a 12-word transform from the object's vtable slot 0x50 into a temp buffer and submit it with this object's position (+0x24/28/2C) to fn_801E44F4 (tag 0x50000000). */
+/* Debug-draws an object's world transform: fetches its 12-word matrix via vtable slot 0x50, copies it to the stack and submits it to debugDrawScaledTransformAxes with color 0x50000000 and the scale fields at +0x24/+0x28/+0x2C. */ extern "C" void debugDrawObjectTransform(void* object) {
+    /* Copy a 12-word transform from the object's vtable slot 0x50 into a temp buffer and submit it with this object's position (+0x24/28/2C) to debugDrawScaledTransformAxes (tag 0x50000000). */
     volatile u32* result = (volatile u32*)((VTab1A1E7C*)object)->Call();
     volatile u32 words[12];
     u32 value1;
@@ -4708,7 +4708,7 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
     f32 scaleY = *(f32*)((u8*)object + 0x28);
     f32 scaleX = *(f32*)((u8*)object + 0x24);
     typedef void (*Fn801E44F4)(volatile u32*, u32, u32, f32, f32, f32);
-    ((Fn801E44F4)fn_801E44F4)(words, 0x50000000, value9, scaleX, scaleY, scaleZ);
+    ((Fn801E44F4)debugDrawScaledTransformAxes)(words, 0x50000000, value9, scaleX, scaleY, scaleZ);
 }
 
 #pragma push
