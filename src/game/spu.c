@@ -35,7 +35,7 @@ extern unsigned char *lbl_8055FF94;
 extern void *lbl_8055FF90;
 extern void *fn_802E5AE8();
 extern void queueAndWaitForResourceSet(unsigned char *);
-extern void fn_8012C41C(void (*)(void), int, unsigned char *);
+extern void forEachResourceEntry(void (*)(void), int, unsigned char *);
 extern void fn_802E589C(void);
 extern int Spu_CacheVoiceObject(void);
 #pragma dont_inline Spu_CacheVoiceObject
@@ -639,10 +639,10 @@ int Spu_CacheVoiceObject(void) {
  * which holds the resource-directory names currently being played. */
 #define SFX_NAME_SLOT_SIZE 0x20
 
-/* fn_8012C41C resource-directory callback used by fn_802E58B8: allocate a voice
+/* forEachResourceEntry resource-directory callback used by fn_802E58B8: allocate a voice
  * object for every loaded entry of the directory, whatever its type. It is a
  * plain tail call to Spu_CacheVoiceObject, so the entry pointer still in r3 reaches
- * fn_802E5AE8 and the allocate/continue result flows back to fn_8012C41C, which
+ * fn_802E5AE8 and the allocate/continue result flows back to forEachResourceEntry, which
  * stops the walk at the first entry that cannot be allocated. */
 void fn_802E589C(void) {
     Spu_CacheVoiceObject();
@@ -655,10 +655,10 @@ extern int lbl_8055FF78;             /* sound-name queue: names in use */
 extern int gSpuSoundSlotCount;             /* voice table gSpuSoundSlotTable: entries in use */
 extern int *gSpuSoundSlotTable;            /* voice objects allocated by fn_802E5AE8 */
 extern void queueAndWaitForResourceSet(unsigned char *);
-extern void fn_8012C41C(void (*)(void), int, unsigned char *);
+extern void forEachResourceEntry(void (*)(void), int, unsigned char *);
 extern int Spu_CacheVoiceObject(void);
 #pragma dont_inline Spu_CacheVoiceObject
-/* fn_8012C41C resource-directory walk callback: cache a voice object for each
+/* forEachResourceEntry resource-directory walk callback: cache a voice object for each
  * loaded entry tagged 'SFX0'; other entry types are skipped by returning 1. */
 int Spu_CacheSfx0Voices(void *entry, int dataTag) {
     if (dataTag == TAG_SFX0) return Spu_CacheVoiceObject();
@@ -690,7 +690,7 @@ copy:
         goto slot_check;
 done:
     queueAndWaitForResourceSet(dirName);
-    fn_8012C41C((void (*)())fn_802E589C, 0, dirName);
+    forEachResourceEntry((void (*)())fn_802E589C, 0, dirName);
 }
 
 extern int sprintf(char *, const char *, ...);
@@ -739,7 +739,7 @@ copy:
         goto slot_check;
 done:
     queueAndWaitForResourceSet(sfxDirName);
-    fn_8012C41C((void (*)())Spu_CacheSfx0Voices, 0, sfxDirName);
+    forEachResourceEntry((void (*)())Spu_CacheSfx0Voices, 0, sfxDirName);
 }
 
 extern void SpuSampleReleaseRef(void *);
