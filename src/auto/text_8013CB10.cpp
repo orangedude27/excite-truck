@@ -2118,7 +2118,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   }
 }
 #pragma pop
-extern "C" int fn_8013FC6C(void* self) {
+extern "C" int allActiveZoneEntriesExpired(void* self) {
     /* Counts active entries (flag at +0x118 in each 0x12C-byte record, base at
        +0xB8, count at +0xBC) for which virtual slot a6(index) returns 0, and
        returns 1 once that count reaches the threshold at +0x130. */
