@@ -5467,34 +5467,34 @@ void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
 
 extern void *malloc(u32);
 extern void free(void *);
-void *axfxAllocBlock(s32 arg0) {
-    s32 base;
-    u8 offset;
-    u32 mode;
-    s32 result;
+/* Allocates a 32-byte-aligned block of size+0x40 bytes via the custom alloc hook (mode 3) or malloc (mode 0), storing the alignment pad, mode and free hook below the pointer it returns. */ void *axfxAllocBlock(s32 size) {
+    s32 rawBlock;
+    u8 alignPad;
+    u32 allocMode;
+    s32 block;
 
     /* Allocate arg0+0x40 bytes via custom allocator hook (mode 3) or malloc (mode 0),
        return a 32-byte-aligned pointer with metadata stored before it. */
-    if (arg0 == 0 || (u32)(arg0 + 0x10000) == 0xFFFF) return 0;
+    if (size == 0 || (u32)(size + 0x10000) == 0xFFFF) return 0;
     if (gAxfxAllocHook != 0) {
-        result = ((s32 (*)(s32))gAxfxAllocHook)(arg0 + 0x40);
-        if (result != 0) {
-            if (result == -1) return 0;
-            mode = 3;
+        block = ((s32 (*)(s32))gAxfxAllocHook)(size + 0x40);
+        if (block != 0) {
+            if (block == -1) return 0;
+            allocMode = 3;
             goto got_memory;
         }
     }
-    result = (s32)malloc(arg0 + 0x40);
-    if (result == 0) return 0;
-    mode = 0;
+    block = (s32)malloc(size + 0x40);
+    if (block == 0) return 0;
+    allocMode = 0;
 got_memory:
-    base = result;
-    offset = 0x40 - (base & 0x1F);
-    result += offset;
-    *((u8 *)result - 1) = offset;
-    *((u8 *)result - 2) = mode;
-    if (mode == 3) *(void **)(result - 8) = gAxfxFreeHook;
-    return (void *)result;
+    rawBlock = block;
+    alignPad = 0x40 - (rawBlock & 0x1F);
+    block += alignPad;
+    *((u8 *)block - 1) = alignPad;
+    *((u8 *)block - 2) = allocMode;
+    if (allocMode == 3) *(void **)(block - 8) = gAxfxFreeHook;
+    return (void *)block;
 }
 
 /* Free hook installed by AXFXSetHooks_8011FFB8 alongside the alloc hook
