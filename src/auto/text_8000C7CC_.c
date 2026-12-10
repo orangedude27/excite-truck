@@ -43,7 +43,7 @@ extern s32 lbl_8055D420;
 extern void **lbl_8055D414;
 extern void **lbl_8055D418;
 extern void **lbl_8055D41C;
-extern s32 lbl_8055D410;
+extern s32 menuVolumeHandle;
 
 void fn_802066C8(void*, u32);
 void fn_80128668(void*);
@@ -138,7 +138,7 @@ void fn_8000CE60(void) {
     lbl_8055D400 = 0;
     lbl_8055D408 = 0;
     lbl_8055D40C = 0;
-    lbl_8055D410 = fn_802090D4((void*)(lbl_802FC058 + 0x140));
+    menuVolumeHandle = fn_802090D4((void*)(lbl_802FC058 + 0x140));
     setSoundGroupVolume(lbl_80560218);
     lbl_8055D414 = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
     lbl_8055D418 = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);
@@ -173,7 +173,7 @@ extern "C" void releasePauseMenuUiResources(void) {
             p->release(1);
         lbl_8055D414 = NULL;
     }
-    fn_80209110((s32)&lbl_8055D410);
+    fn_80209110((s32)&menuVolumeHandle);
     lbl_8055D404 = 0;
     lbl_8055D405 = 0;
     lbl_8055D407 = 0;
@@ -202,7 +202,7 @@ void fn_8000D070(void) {
 
     fn_80206444();
     lbl_8055D400 = 0;
-    ((void (*)(s32, f32))setSoundGroupVolume)(lbl_8055D410, lbl_80560234);
+    ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560234);
     updateUiAnimationClock(1);
 }
 
@@ -222,7 +222,7 @@ void fn_8000D100(void) {
         obj[0x4B] = 0;
         obj[0x4A] = 0;
     }
-    ((void (*)(s32, f32))setSoundGroupVolume)(lbl_8055D410, lbl_80560218);
+    ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560218);
     fn_80206454();
     if (lbl_8055D404 != 0) {
         Abend_Log(lbl_802FC1CC);
