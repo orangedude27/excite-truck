@@ -1725,7 +1725,7 @@ extern void fillRaceStateSnapshot(void *);
 extern void populateDamageCarSlots(void *);
 extern void fn_801B848C(void *);
 extern void fn_801E1EA4(void *);
-extern void fn_80176C0C(void *, void *);
+extern void copyLengthPrefixedVector(void *, void *);
 #pragma cplusplus on
 extern "C" void *updateRaceStateBuffer(void) {
     extern int lbl_8055E440;
@@ -1809,8 +1809,8 @@ extern "C" void *updateRaceStateBuffer(void) {
     for (i = 0; i < 75; i++) {
         p->weights[i] = s_fn80179824_weights[i];
     }
-    fn_80176C0C(p->dataEe0, s_fn80179824_vec1);
-    fn_80176C0C(p->data1ee4, s_fn80179824_vec2);
+    copyLengthPrefixedVector(p->dataEe0, s_fn80179824_vec1);
+    copyLengthPrefixedVector(p->data1ee4, s_fn80179824_vec2);
     s_fn80179824_vec2[0] = 0;
     return p;
 }

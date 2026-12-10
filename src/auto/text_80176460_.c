@@ -808,7 +808,7 @@ void updatePhysDriver(void) {
     lbl_8055E3FC = now;
 }
 #pragma pop
-s32 *fn_80176C0C(register s32 *dst, const s32 *src) {
+s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
     /* Copy a length-prefixed byte vector: src[0] holds the payload's byte count and
        the bytes follow it; write the same header and payload to dst and return it. */
     s32 byteCount = src[0];
