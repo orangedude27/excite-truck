@@ -62,7 +62,7 @@ typedef struct {              /* what lbl_80435780 points at */
     s32 order[8];             /* 0x3C8 entry indices, qsort'ed by placing */
 } CompetitorTable;
 typedef struct {              /* one RaceResultTable record, 0x1C bytes */
-    f32 time;                 /* 0x00 fn_801AE894 turns this into the speed */
+    f32 time;                 /* 0x00 computeRaceResultSpeed turns this into the speed */
     f32 speed;                /* 0x04 */
     f32 lapTime;              /* 0x08 the value the placing is sorted by */
     s16 rank;                 /* 0x0C placing; 1 = first, 0 = unplaced */
@@ -211,7 +211,7 @@ void markRaceResultTookPart(unsigned short *flags, int extra) {
 }
 
 #pragma scheduling invalid_target
-/* Compute a race-result record's speed (offset 0x04): when the count at offset 0x18 is positive and time (offset 0x00) exceeds 1, speed = (speedScale*count/time) * (count/maxCount); otherwise speed is set to -1. */ void fn_801AE894(void *record) {
+/* Compute a race-result record's speed (offset 0x04): when the count at offset 0x18 is positive and time (offset 0x00) exceeds 1, speed = (speedScale*count/time) * (count/maxCount); otherwise speed is set to -1. */ void computeRaceResultSpeed(void *record) {
     float speed;
     float time;
     short count;
@@ -250,7 +250,7 @@ void initMissingRaceResults(void) {
                 markRaceResultTookPart((unsigned short *)(entry + 0xE), 1);
                 *(unsigned short *)(entry + 0xE) |= 8;
                 *(float *)entry = duration;
-                fn_801AE894(entry);
+                computeRaceResultSpeed(entry);
             }
         }
         offset += 0x1C;
@@ -280,7 +280,7 @@ extern int lbl_8055E62C;
 extern double lbl_80562568;
 extern float lbl_8056255C;
 extern void markRaceResultTookPart(unsigned short *, int);
-extern void fn_801AE894(void *);
+extern void computeRaceResultSpeed(void *);
 extern int fn_801EA994(void);
 extern double __fabs(double);
 int fn_801AEA64(float a, float b) {
