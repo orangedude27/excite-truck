@@ -20,7 +20,7 @@ extern char lbl_8055B45C[4], lbl_8055B460[4];
 extern float lbl_80563188;
 extern void* lbl_8055ED48;
 extern int KERNEL_GetTimeMs(void);
-int fn_80204354(void);
+int getGuiElapsedMs(void);
 extern const float lbl_80563168, lbl_8056316C, lbl_80563170, lbl_80563174, lbl_80563178, lbl_8056317C;
 extern double lbl_80563180;
 extern char lbl_80488BD0[];
@@ -36,7 +36,7 @@ void fn_80204330(void) {
 }
 #pragma dont_inline off
 
-int fn_80204354(void) {
+int getGuiElapsedMs(void) {
 #define getCurrentTime KERNEL_GetTimeMs
 #define sGuiTimestamp  lbl_8055ED48
     /* Return the milliseconds elapsed since the GUI timestamp was set;
@@ -63,10 +63,10 @@ struct Gui80204 {
 #pragma cplusplus off
 #pragma dont_inline on
 /* Tune Dash: true while the 3.5-second (3500 ms) intro/lockout window is still
- * active, i.e. the elapsed time since the screen's timestamp (fn_80204354)
+ * active, i.e. the elapsed time since the screen's timestamp (getGuiElapsedMs)
  * is below 3500 ms. */
 int fn_8020437C(void) {
-    return fn_80204354() < 3500;
+    return getGuiElapsedMs() < 3500;
 }
 #pragma push
 #pragma scheduling invalid_target
@@ -81,7 +81,7 @@ void updateTuneDashTextFade(int *colorPtr) {
     int *out = colorPtr;
     float temp;
     float value;
-    elapsed = fn_80204354();
+    elapsed = getGuiElapsedMs();
     temp = ((float)elapsed - 2500.0f) / 1000.0f;
     value = 1.0f;
     if (value < temp) {
@@ -324,7 +324,7 @@ void fn_80204A1C(int label, int valuePtr)
 /* Restart the Tune Dash tuning screen's timer: this is the module's outside
  * entry point for it, and it only tail-calls the timestamp stamper
  * fn_80204330, which stores the current time (KERNEL_GetTimeMs, milliseconds) in
- * the screen's timestamp; fn_80204354 then counts up from 0 again. */
+ * the screen's timestamp; getGuiElapsedMs then counts up from 0 again. */
 void fn_80204A50(void) {
 #define StampGuiTimestamp fn_80204330
     StampGuiTimestamp();
