@@ -8,7 +8,7 @@ extern void fn_80128668(void *);
 extern void *lbl_8055E604;
 extern char lbl_8033596C[];
 extern void *lbl_8055A8B8;
-extern const f32 lbl_80562520;
+extern const f32 floatZeroPointZero;
 extern const f32 lbl_8056254C;
 extern const f32 lbl_80562550;
 
@@ -183,7 +183,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
         m7 = F(b, 0x58);
         y = av[1];
         x = av[0];
-        if (av[2] * m7 + (x * m1 + y * m4) > lbl_80562520) {
+        if (av[2] * m7 + (x * m1 + y * m4) > floatZeroPointZero) {
             return;
         }
     }
@@ -191,7 +191,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
     pos.x += b->org[0];
     pos.y += b->org[1];
     pos.z += b->org[2];
-    dist = lbl_80562520;
+    dist = floatZeroPointZero;
     flag = 0;
     found = ((s32 (*)(void *, void *, void *, s32 *, f32, f32))raycastQuery)(b->unk_0x6C, &hit.x, &n.x, &flag, pos.x, pos.z);
     if (found) {
@@ -210,7 +210,7 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
         n.z *= lbl_80562528;
         dist = lbl_8056252C;
     }
-    if (dist > lbl_80562520) {
+    if (dist > floatZeroPointZero) {
         velocityAtPoint(b, &t.x, &pos.x);
         dot = PSVECDotProduct(&t.x, &n.x);
         {
@@ -230,12 +230,12 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
             a->acc[2] *= k;
         }
         if ((f32)__fabs(a->unk_0x18) <= s_floatEpsilon[0]) {
-            f32 sg = (dot < lbl_80562520) ? lbl_80562538 : lbl_8056252C;
+            f32 sg = (dot < floatZeroPointZero) ? lbl_80562538 : lbl_8056252C;
             q = dist * a->unk_0x10;
             m = q * sg;
         } else {
             q = dist * a->unk_0x10 - dot * a->unk_0x18;
-            m = lbl_80562520;
+            m = floatZeroPointZero;
             m = (m > q) ? m : q;
         }
         v.x = n.x * m;
@@ -262,8 +262,8 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
         v.y += e.y;
         v.z += e.z;
         ((ObjVtbl *)b)->v16(&v.x, &pos.x, flag, 0);
-        k = fn_8019DF88(b->org, &t.x, b->unk_0x148, &pos.x, &n.x, b->unk_0xD4, lbl_80562520);
-        if (k > lbl_80562520) {
+        k = fn_8019DF88(b->org, &t.x, b->unk_0x148, &pos.x, &n.x, b->unk_0xD4, floatZeroPointZero);
+        if (k > floatZeroPointZero) {
             r.x = n.x * k;
             r.y = n.y * k;
             r.z = n.z * k;
@@ -275,18 +275,18 @@ extern "C" void updateVehicleNodeForces(Ent801ADB44 *a, Obj801ADB44 *b) {
             }
         }
     } else {
-        a->acc[0] = lbl_80562520;
-        a->acc[1] = lbl_80562520;
-        a->acc[2] = lbl_80562520;
+        a->acc[0] = floatZeroPointZero;
+        a->acc[1] = floatZeroPointZero;
+        a->acc[2] = floatZeroPointZero;
     }
 }
 #pragma cplusplus off
 /* Zero the 3-component acceleration (acc) vector at +0x1C..+0x24 of an entity. */
 void fn_801AE158(void *obj) {
     struct { f32 x; f32 y; f32 z; } zeroVec;
-    zeroVec.x = lbl_80562520;
-    zeroVec.y = lbl_80562520;
-    zeroVec.z = lbl_80562520;
+    zeroVec.x = floatZeroPointZero;
+    zeroVec.y = floatZeroPointZero;
+    zeroVec.z = floatZeroPointZero;
     *(f32 *)((u8 *)obj + 0x1C) = zeroVec.x;
     *(f32 *)((u8 *)obj + 0x20) = zeroVec.y;
     *(f32 *)((u8 *)obj + 0x24) = zeroVec.z;
@@ -308,11 +308,11 @@ void *fn_801AE180(void) {
         if (temp_r3_3 != 0) {
             var_r6 = temp_r3_3 + 0x30;
             temp_r5_2 = temp_r3_3 + 0xA08;
-            F(temp_r3_3, 0xC) = lbl_80562520; F(temp_r3_3, 0x10) = lbl_80562520;
-            F(temp_r3_3, 0x14) = lbl_80562520; F(temp_r3_3, 0x18) = lbl_8056254C;
-            F(temp_r3_3, 0x1C) = lbl_80562550; F(temp_r3_3, 0x20) = lbl_80562520;
-            F(temp_r3_3, 0x24) = lbl_80562520; F(temp_r3_3, 0x28) = lbl_80562520;
-            F(temp_r3_3, 0x2C) = lbl_80562520; *(s32 *)(temp_r3_3 + 8) = 0;
+            F(temp_r3_3, 0xC) = floatZeroPointZero; F(temp_r3_3, 0x10) = floatZeroPointZero;
+            F(temp_r3_3, 0x14) = floatZeroPointZero; F(temp_r3_3, 0x18) = lbl_8056254C;
+            F(temp_r3_3, 0x1C) = lbl_80562550; F(temp_r3_3, 0x20) = floatZeroPointZero;
+            F(temp_r3_3, 0x24) = floatZeroPointZero; F(temp_r3_3, 0x28) = floatZeroPointZero;
+            F(temp_r3_3, 0x2C) = floatZeroPointZero; *(s32 *)(temp_r3_3 + 8) = 0;
             if (var_r6 < temp_r5_2) {
                 temp_r8 = temp_r3_3 + 0x30;
                 temp_r9 = temp_r5_2 - temp_r8;
@@ -334,37 +334,37 @@ void *fn_801AE180(void) {
                     }
                     if (var_r4 != 0) {
                         for (; var_r6 < temp_r7; var_r6 += 0x140) {
-                            F(var_r6,4)=lbl_80562520; F(var_r6,8)=lbl_80562520; F(var_r6,0xC)=lbl_80562520;
-                            F(var_r6,0x10)=lbl_8056254C; F(var_r6,0x14)=lbl_80562550; F(var_r6,0x18)=lbl_80562520;
-                            F(var_r6,0x1C)=lbl_80562520; F(var_r6,0x20)=lbl_80562520; F(var_r6,0x24)=lbl_80562520;
+                            F(var_r6,4)=floatZeroPointZero; F(var_r6,8)=floatZeroPointZero; F(var_r6,0xC)=floatZeroPointZero;
+                            F(var_r6,0x10)=lbl_8056254C; F(var_r6,0x14)=lbl_80562550; F(var_r6,0x18)=floatZeroPointZero;
+                            F(var_r6,0x1C)=floatZeroPointZero; F(var_r6,0x20)=floatZeroPointZero; F(var_r6,0x24)=floatZeroPointZero;
                             *(s32 *)(var_r6+0)=0;
-                            F(var_r6,0x2C)=lbl_80562520; F(var_r6,0x30)=lbl_80562520; F(var_r6,0x34)=lbl_80562520;
-                            F(var_r6,0x38)=lbl_8056254C; F(var_r6,0x3C)=lbl_80562550; F(var_r6,0x40)=lbl_80562520;
-                            F(var_r6,0x44)=lbl_80562520; F(var_r6,0x48)=lbl_80562520; F(var_r6,0x4C)=lbl_80562520;
+                            F(var_r6,0x2C)=floatZeroPointZero; F(var_r6,0x30)=floatZeroPointZero; F(var_r6,0x34)=floatZeroPointZero;
+                            F(var_r6,0x38)=lbl_8056254C; F(var_r6,0x3C)=lbl_80562550; F(var_r6,0x40)=floatZeroPointZero;
+                            F(var_r6,0x44)=floatZeroPointZero; F(var_r6,0x48)=floatZeroPointZero; F(var_r6,0x4C)=floatZeroPointZero;
                             *(s32 *)(var_r6+0x28)=0;
-                            F(var_r6,0x54)=lbl_80562520; F(var_r6,0x58)=lbl_80562520; F(var_r6,0x5C)=lbl_80562520;
-                            F(var_r6,0x60)=lbl_8056254C; F(var_r6,0x64)=lbl_80562550; F(var_r6,0x68)=lbl_80562520;
-                            F(var_r6,0x6C)=lbl_80562520; F(var_r6,0x70)=lbl_80562520; F(var_r6,0x74)=lbl_80562520;
+                            F(var_r6,0x54)=floatZeroPointZero; F(var_r6,0x58)=floatZeroPointZero; F(var_r6,0x5C)=floatZeroPointZero;
+                            F(var_r6,0x60)=lbl_8056254C; F(var_r6,0x64)=lbl_80562550; F(var_r6,0x68)=floatZeroPointZero;
+                            F(var_r6,0x6C)=floatZeroPointZero; F(var_r6,0x70)=floatZeroPointZero; F(var_r6,0x74)=floatZeroPointZero;
                             *(s32 *)(var_r6+0x50)=0;
-                            F(var_r6,0x7C)=lbl_80562520; F(var_r6,0x80)=lbl_80562520; F(var_r6,0x84)=lbl_80562520;
-                            F(var_r6,0x88)=lbl_8056254C; F(var_r6,0x8C)=lbl_80562550; F(var_r6,0x90)=lbl_80562520;
-                            F(var_r6,0x94)=lbl_80562520; F(var_r6,0x98)=lbl_80562520; F(var_r6,0x9C)=lbl_80562520;
+                            F(var_r6,0x7C)=floatZeroPointZero; F(var_r6,0x80)=floatZeroPointZero; F(var_r6,0x84)=floatZeroPointZero;
+                            F(var_r6,0x88)=lbl_8056254C; F(var_r6,0x8C)=lbl_80562550; F(var_r6,0x90)=floatZeroPointZero;
+                            F(var_r6,0x94)=floatZeroPointZero; F(var_r6,0x98)=floatZeroPointZero; F(var_r6,0x9C)=floatZeroPointZero;
                             *(s32 *)(var_r6+0x78)=0;
-                            F(var_r6,0xA4)=lbl_80562520; F(var_r6,0xA8)=lbl_80562520; F(var_r6,0xAC)=lbl_80562520;
-                            F(var_r6,0xB0)=lbl_8056254C; F(var_r6,0xB4)=lbl_80562550; F(var_r6,0xB8)=lbl_80562520;
-                            F(var_r6,0xBC)=lbl_80562520; F(var_r6,0xC0)=lbl_80562520; F(var_r6,0xC4)=lbl_80562520;
+                            F(var_r6,0xA4)=floatZeroPointZero; F(var_r6,0xA8)=floatZeroPointZero; F(var_r6,0xAC)=floatZeroPointZero;
+                            F(var_r6,0xB0)=lbl_8056254C; F(var_r6,0xB4)=lbl_80562550; F(var_r6,0xB8)=floatZeroPointZero;
+                            F(var_r6,0xBC)=floatZeroPointZero; F(var_r6,0xC0)=floatZeroPointZero; F(var_r6,0xC4)=floatZeroPointZero;
                             *(s32 *)(var_r6+0xA0)=0;
-                            F(var_r6,0xCC)=lbl_80562520; F(var_r6,0xD0)=lbl_80562520; F(var_r6,0xD4)=lbl_80562520;
-                            F(var_r6,0xD8)=lbl_8056254C; F(var_r6,0xDC)=lbl_80562550; F(var_r6,0xE0)=lbl_80562520;
-                            F(var_r6,0xE4)=lbl_80562520; F(var_r6,0xE8)=lbl_80562520; F(var_r6,0xEC)=lbl_80562520;
+                            F(var_r6,0xCC)=floatZeroPointZero; F(var_r6,0xD0)=floatZeroPointZero; F(var_r6,0xD4)=floatZeroPointZero;
+                            F(var_r6,0xD8)=lbl_8056254C; F(var_r6,0xDC)=lbl_80562550; F(var_r6,0xE0)=floatZeroPointZero;
+                            F(var_r6,0xE4)=floatZeroPointZero; F(var_r6,0xE8)=floatZeroPointZero; F(var_r6,0xEC)=floatZeroPointZero;
                             *(s32 *)(var_r6+0xC8)=0;
-                            F(var_r6,0xF4)=lbl_80562520; F(var_r6,0xF8)=lbl_80562520; F(var_r6,0xFC)=lbl_80562520;
-                            F(var_r6,0x100)=lbl_8056254C; F(var_r6,0x104)=lbl_80562550; F(var_r6,0x108)=lbl_80562520;
-                            F(var_r6,0x10C)=lbl_80562520; F(var_r6,0x110)=lbl_80562520; F(var_r6,0x114)=lbl_80562520;
+                            F(var_r6,0xF4)=floatZeroPointZero; F(var_r6,0xF8)=floatZeroPointZero; F(var_r6,0xFC)=floatZeroPointZero;
+                            F(var_r6,0x100)=lbl_8056254C; F(var_r6,0x104)=lbl_80562550; F(var_r6,0x108)=floatZeroPointZero;
+                            F(var_r6,0x10C)=floatZeroPointZero; F(var_r6,0x110)=floatZeroPointZero; F(var_r6,0x114)=floatZeroPointZero;
                             *(s32 *)(var_r6+0xF0)=0;
-                            F(var_r6,0x11C)=lbl_80562520; F(var_r6,0x120)=lbl_80562520; F(var_r6,0x124)=lbl_80562520;
-                            F(var_r6,0x128)=lbl_8056254C; F(var_r6,0x12C)=lbl_80562550; F(var_r6,0x130)=lbl_80562520;
-                            F(var_r6,0x134)=lbl_80562520; F(var_r6,0x138)=lbl_80562520; F(var_r6,0x13C)=lbl_80562520;
+                            F(var_r6,0x11C)=floatZeroPointZero; F(var_r6,0x120)=floatZeroPointZero; F(var_r6,0x124)=floatZeroPointZero;
+                            F(var_r6,0x128)=lbl_8056254C; F(var_r6,0x12C)=lbl_80562550; F(var_r6,0x130)=floatZeroPointZero;
+                            F(var_r6,0x134)=floatZeroPointZero; F(var_r6,0x138)=floatZeroPointZero; F(var_r6,0x13C)=floatZeroPointZero;
                             *(s32 *)(var_r6+0x118)=0;
                         }
                     }
@@ -373,9 +373,9 @@ void *fn_801AE180(void) {
                     u32 n = ((u32)(temp_r5_2 - var_r6) + 0x27) / 0x28;
 #pragma ctrloop on
                     do {
-                        F(var_r6,4)=lbl_80562520; F(var_r6,8)=lbl_80562520; F(var_r6,0xC)=lbl_80562520;
-                        F(var_r6,0x10)=lbl_8056254C; F(var_r6,0x14)=lbl_80562550; F(var_r6,0x18)=lbl_80562520;
-                        F(var_r6,0x1C)=lbl_80562520; F(var_r6,0x20)=lbl_80562520; F(var_r6,0x24)=lbl_80562520;
+                        F(var_r6,4)=floatZeroPointZero; F(var_r6,8)=floatZeroPointZero; F(var_r6,0xC)=floatZeroPointZero;
+                        F(var_r6,0x10)=lbl_8056254C; F(var_r6,0x14)=lbl_80562550; F(var_r6,0x18)=floatZeroPointZero;
+                        F(var_r6,0x1C)=floatZeroPointZero; F(var_r6,0x20)=floatZeroPointZero; F(var_r6,0x24)=floatZeroPointZero;
                         *(s32 *)(var_r6+0)=0;
                         var_r6 += 0x28;
                     } while (--n != 0);
