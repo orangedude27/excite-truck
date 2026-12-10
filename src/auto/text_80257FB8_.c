@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_80161D14(void);
+extern int getTutorialLevel(void);
 extern int fn_80161ECC(void);
 extern void fn_80161E40(int);
 extern int fn_8016208C(void);
@@ -11,7 +11,7 @@ extern int fn_8016208C(void);
 int fn_80257FB8(void) {
     /* Return the tutorial contest index at which the running total of "challenge"
      * elements reaches the configured tutorial level, or 0 if it never does. */
-    int tutorialLevel = fn_80161D14();
+    int tutorialLevel = getTutorialLevel();
     int contestCount = fn_80161ECC();
     int challengeTotal = 0;
     int contestIndex = 0;
@@ -36,7 +36,7 @@ void updateChallengeProgressUI(void) {
     /* Update per-track UI elements based on the current playback position/width progress. */
     int total, count, accum, i, width;
     setActiveWindowMenuIndex(lbl_8055F370);
-    total = fn_80161D14();
+    total = getTutorialLevel();
     count = fn_80161ECC();
     accum = 0;
     for (i = 0; i < count; i++) {

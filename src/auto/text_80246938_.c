@@ -1059,7 +1059,7 @@ void fn_80247AD0(void) {
     header.v[1] = (s32)&menu;
     runDescriptorUiFlow(header.v, -999, -999, 1);
 }
-extern s32 fn_80161D50(void), fn_80161D14(void), fn_80019714(void);
+extern s32 fn_80161D50(void), getTutorialLevel(void), fn_80019714(void);
 extern s32 fn_8027DE68(s32);
 extern s32 lbl_8055BEC0;
 extern unsigned char lbl_8055F270, lbl_8055F271;
@@ -1073,7 +1073,7 @@ int fn_80247C18() {
  char *base = lbl_80343270; s32 a; s32 *table; s32 b, missing, v, result, flag; struct Entry *entry;
  lbl_8055F26C = 0;
  a = fn_80161D50();
- b = fn_80161D14();
+ b = getTutorialLevel();
  { s32 d = b ^ a; s32 half = d >> 1; s32 masked = d & b; s32 diff = half - masked; if ((unsigned long)diff >> 31) {
    lbl_8055F26C = 1;
    if (fn_8027DE68(0)) {

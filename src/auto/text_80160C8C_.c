@@ -1222,7 +1222,7 @@ extern "C" void **fn_80161C94(void) {
    answers with), and LoadIntOptionValue writes the value it is handed back into the
    table when that option isn't in it yet, so an option that was never written
    reads back as the default 1. */
-s32 fn_80161D14(void) {
+s32 getTutorialLevel(void) {
 #define OPT_TUTORIAL_LEVEL lbl_8055A0B0 /* points at the name "tutorial_level" */
 #define OPTIONS_SECTION_PLAYER0 12      /* [PLAYER0]; + player index picks [PLAYER<n>] */
     s32 tutorialLevel;
@@ -1329,7 +1329,7 @@ extern s32 fn_80137C78(s32);
 extern s32 fn_80137C80(s32);
 extern s32 fn_80137C84(s32);
 extern s32 fn_801615B4(s32);
-extern s32 fn_80161D14(void);
+extern s32 getTutorialLevel(void);
 extern s32 fn_8023BEC4(s32, void *);
 extern s32 fn_802E4A10(void);
 extern s32 fn_802E7128(void);
@@ -1365,7 +1365,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     s32 selection;
     s32 index;
 
-    fn_80161D14();
+    getTutorialLevel();
     value = fn_80161E40(arg0);
     obj = getContestSlotEntry();
     fn_80137C78(1);
@@ -1393,7 +1393,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     lbl_8055A0C0 = -1;
     fn_80137C80(0);
     fn_8001EFC8();
-    fn_80161D14();
+    getTutorialLevel();
     fn_802E7128();
 }
 #pragma cplusplus off
