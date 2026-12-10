@@ -4338,7 +4338,7 @@ extern "C" const char strFailedToRegistIntrHandlerRemoval[];
 extern "C" u8 lbl_80407320[];
 extern "C" s32 IPC_initHeap(void);
 extern "C" void fn_800BBCB4(void *);
-extern "C" s32 fn_800BB3F4(s32);
+extern "C" s32 probeSdCard(s32);
 #pragma push
 #pragma opt_propagation off
 /* Lazily open the storage device and register an interrupt callback for the
@@ -4366,7 +4366,7 @@ extern "C" s32 fn_800BB3F4(s32);
                 OSReport(errorMessages + 0xBC);
                 return 0x15;
             }
-            if (fn_800BB3F4(0) == 0) *(s32 *)(VFiPFSD_state + 0x10) = 1;
+            if (probeSdCard(0) == 0) *(s32 *)(VFiPFSD_state + 0x10) = 1;
             device = lbl_80407320;
             status = fn_800BBB58(0, &device);
             if (status != 0) {
@@ -5001,7 +5001,7 @@ extern "C" s32 setSdHostControllerRegister(void *device, s32 reg, s32 *value, s3
     return result;
 }
 
-extern "C" s32 fn_800BB3F4(s32 arg0) {
+extern "C" s32 probeSdCard(s32 arg0) {
     // Opens the SD/IOS device, queries its status, performs setup if needed, and closes it.
     u8 buffer[0x28];
     void* context = buffer;

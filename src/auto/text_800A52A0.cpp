@@ -5441,7 +5441,7 @@ extern "C" s32 sdIntrEvent2Callback(s32 arg0);
 extern "C" u8 lbl_80407320[];
 extern "C" s32 IPC_initHeap(void);
 extern "C" void fn_800BBCB4(void *);
-extern "C" s32 fn_800BB3F4(s32);
+extern "C" s32 probeSdCard(s32);
 #pragma push
 #pragma opt_propagation off
 
@@ -5516,7 +5516,7 @@ extern "C" s32 setSdHostControllerRegister(void *device, s32 reg, s32 *value, s3
 extern "C" s32 readSdCardStatus(void *device, u32 *outValue);
 
 
-extern "C" s32 fn_800BB3F4(s32 arg0);
+extern "C" s32 probeSdCard(s32 arg0);
 
 
 extern "C" s32 readSdCardBlocks(s32,s32,s32,s32,s32,s32);
