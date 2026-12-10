@@ -5,8 +5,8 @@ extern float lbl_80562708;
 extern float lbl_80562704;
 extern float lbl_80562738;
 void fn_801B7760(int, int, float, float);
-#pragma dont_inline fn_801B78EC
-void fn_801B78EC(int, int, int, float, float, float);
+#pragma dont_inline applyPathSample
+void applyPathSample(int, int, int, float, float, float);
 double mslSqrt(float);
 void setupGroundCameraFrame(int, float *, float *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
@@ -118,7 +118,7 @@ extern void fn_80135B24(void *, float);
 extern void samplePathAtDistance(void *, float);
 #pragma push
 #pragma processor 750
-void fn_801B78EC(int arg0, int arg1, int arg2, float farg0, float farg1, float farg2) {
+void applyPathSample(int arg0, int arg1, int arg2, float farg0, float farg1, float farg2) {
     /* Compute an interpolated track/sample triple from arg1 via one of two helpers, then apply it with arg0/farg0/farg2. */
     struct Triple {
         int first;
@@ -171,12 +171,12 @@ extern "C" float fn_80139048(void);
 extern "C" void *getSceneCallbackSingleton(float);
 extern "C" float fn_801B79AC(void);
 extern "C" float fn_80134C1C(void);
-extern "C" void fn_801B78EC(int, int, int, float, float, float);
+extern "C" void applyPathSample(int, int, int, float, float, float);
 extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
 /* Set up an audio placement for start modes 1/2: derive the interpolation from
-   the slot and active league, apply it through fn_801B78EC, then set the
+   the slot and active league, apply it through applyPathSample, then set the
    placement's three output coefficients. */
-/* Set up an audio placement for race start modes 1/2: derive an interpolation from the slot and active AI league, apply it through fn_801B78EC, then write the placement's three output coefficients. */ extern "C" void setupStartAudioPlacement(void *placement, unsigned int slot, int startType) {
+/* Set up an audio placement for race start modes 1/2: derive an interpolation from the slot and active AI league, apply it through applyPathSample, then write the placement's three output coefficients. */ extern "C" void setupStartAudioPlacement(void *placement, unsigned int slot, int startType) {
     struct V1 {
         virtual void v0(); virtual void v1(); virtual void v2();
         virtual void v3(); virtual void v4(); virtual int v5();
@@ -215,7 +215,7 @@ extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
     } while (node != head);
     float delta = best->value - baseOffset;
     interp = ((int *)((char *)__AXFXGetLfoSinTable_801769CC() + 0x10))[0] & 1 ? interp : delta + interp;
-    fn_801B78EC((int)placement, voiceSource, 0, side, interp, lbl_80562708);
+    applyPathSample((int)placement, voiceSource, 0, side, interp, lbl_80562708);
     if (*(int *)((char *)placement + 0x44) == 1) {
         float scale = fn_80134C1C();
         *(float *)((char *)placement + 0x30) = *(float *)((char *)placement + 0x18) * scale;
@@ -381,7 +381,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
 }
 #pragma pop
 extern void *fn_80178C9C(void);
-extern void fn_801B78EC(int, int, int, float, float, float);
+extern void applyPathSample(int, int, int, float, float, float);
 extern void fn_801B8054(int, int, float, float);
 extern float lbl_80562720;
 extern const float lbl_80562730;
@@ -406,7 +406,7 @@ extern float lbl_80562734;
         fn_801B8054((int)placement, (int)owner, lbl_80562708, (lbl_80562720 + baseHeight) + (float)startSlot * slotDistance);
     } else {
         owner = fn_80178C9C();
-        fn_801B78EC((int)placement, (int)owner, 0, lbl_80562708, (float)startSlot * slotDistance, lbl_80562708);
+        applyPathSample((int)placement, (int)owner, 0, lbl_80562708, (float)startSlot * slotDistance, lbl_80562708);
     }
 }
 #pragma pop
@@ -416,16 +416,16 @@ void fn_801B8040(int obj, int source, float offset) {
     fn_801B7760(obj, source, offset, lbl_80562708);
 }
 
-#pragma dont_inline fn_801B78EC
+#pragma dont_inline applyPathSample
 void fn_801B8048(int obj, int source, float offset, float interp) {
     /* Position `obj` from `source` via the first (mode-0) interpolation path; the final angle is 0.0f. */
-    fn_801B78EC(obj, source, 0, offset, interp, lbl_80562708);
+    applyPathSample(obj, source, 0, offset, interp, lbl_80562708);
 }
 
-#pragma dont_inline fn_801B78EC
+#pragma dont_inline applyPathSample
 void fn_801B8054(int obj, int source, float offset, float interp) {
     /* Position `obj` from `source` via the second (mode-1) interpolation path; the final angle is 0.0f. */
-    fn_801B78EC(obj, source, 1, offset, interp, lbl_80562708);
+    applyPathSample(obj, source, 1, offset, interp, lbl_80562708);
 }
 
 #pragma scheduling on
