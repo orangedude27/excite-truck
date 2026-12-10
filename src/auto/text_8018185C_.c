@@ -3627,7 +3627,7 @@ extern float __fabsf(float);
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern float s_floatEpsilon;
-extern void fn_801A1474(void *, float);
+extern void scaleCollisionGroup(void *, float);
 /* Update the object's scale factor and recompute cached values derived from it when the new scale differs significantly. */
 /* Sets the vehicle's scale factor at +0x5E4 when it changed by more than s_floatEpsilon, rescaling the +0x268 sub-object and the cached size fields (area fields by scale^2, lengths by scale), then re-applies tuning via applyVehicleTuning. */ void updateVehicleScale(void *vehicle, float newScale) {
     char *base = (char *)vehicle;
@@ -3638,7 +3638,7 @@ extern void fn_801A1474(void *, float);
         float scale;
         float scaleSquared;
         *(float *)(base + 0x5E4) = newScale;
-        fn_801A1474((void *)*(int *)(base + 0x268), (float)scaleAsDouble);
+        scaleCollisionGroup((void *)*(int *)(base + 0x268), (float)scaleAsDouble);
         scale = *(float *)(base + 0x5E4);
         scaleSquared = scale * scale;
         *(float *)(base + 0x330) = *(float *)(base + 0x468) * scaleSquared;

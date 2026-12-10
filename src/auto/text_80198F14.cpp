@@ -4093,7 +4093,7 @@ check:
     if (index < *(s32*)((u8*)self + 0x174)) goto loop;
 }
 
-extern "C" void fn_801A1474(void* self, f32 scale) {
+extern "C" void scaleCollisionGroup(void* self, f32 scale) {
     f32* src = (f32*)((u8*)self + 0x64);
     u8* entrySlot = (u8*)self;
     s32 i = 0;
