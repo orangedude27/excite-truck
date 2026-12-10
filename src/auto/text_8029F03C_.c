@@ -438,7 +438,7 @@ extern "C" void fn_8029F5C8(void *out, unsigned char *config) {
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void fn_8029F658(void *arg0) {
+extern "C" void registerTrackEffect(void *arg0) {
     class Obj {
     public:
         virtual const char *name();
@@ -779,7 +779,7 @@ check:
 }
 
   extern void *getSceneObjectByIndex(int);
-  extern void fn_8029F658(void *);
+  extern void registerTrackEffect(void *);
   extern char lbl_80349854[];
   extern int strncmp(const char *, const char *, unsigned int);
   #pragma cplusplus on
@@ -803,7 +803,7 @@ extern "C" void registerTrackEffectObjects(void) {
         while (sceneObj->f1(childIndex) != 0) {
             childObj = (Dummy_8029FEF8 *)sceneObj->f1(childIndex);
             if (strncmp(childObj->d0(), lbl_80349854, 9) == 0) {
-                fn_8029F658(childObj);
+                registerTrackEffect(childObj);
             }
             childIndex++;
         }
