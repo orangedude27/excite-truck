@@ -987,7 +987,7 @@ extern int getActiveControllerIndex(void);
 extern int copyPadStateRecord(void *, int);
 extern int openMessageDialog(const char *, const char *);
 extern char sWirelessWarningTitle[];
-extern char lbl_80343224[];
+extern char sWirelessWarningMessage[];
 /* Warn the user if any connected controller is wireless (current slot or any slot when none selected). */
 void warnIfWirelessController(void) {
     unsigned char status[0xD0];
@@ -1009,7 +1009,7 @@ void warnIfWirelessController(void) {
         isWireless = 1;
     }
     if (isWireless != 0) {
-        openMessageDialog(sWirelessWarningTitle, lbl_80343224);
+        openMessageDialog(sWirelessWarningTitle, sWirelessWarningMessage);
     }
 }
 
