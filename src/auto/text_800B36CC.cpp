@@ -1282,7 +1282,7 @@ extern "C" s32 VFiPFFSInfo_ReadFreeClusters(void *volume, void *fsInfo, u32 *out
 extern "C" s32 installDeviceCallbacks(void *, void **, void **);
 extern "C" s32 prepareDevice(void *);
 extern "C" void mediaPresentCallback(u32);
-extern "C" void fn_800A52DC(u32);
+extern "C" void mediaGoneCallback(u32);
 extern "C" s32 VFipdm_disk_convert_sector_into_block(void *ctx, s32 sector, s32 count, u32 sectorSize, s32 *outBlock, s32 *outCount) {
     /* Converts sector/count to block/count for sector sizes != 512.
        For >512 it scales by sectorSize/512 (powers of two up to 8), for <512 it returns error 4. */
@@ -11012,7 +11012,7 @@ struct VFiPFVolume {
 #define VF_VOLUME(v) ((VFiPFVolume *)(v))
 
 /* VFiPFVolume.flags; the last four are driven by the media-change callbacks
- * mediaPresentCallback (media present: sets 0x4|0x10) and fn_800A52DC (media gone:
+ * mediaPresentCallback (media present: sets 0x4|0x10) and mediaGoneCallback (media gone:
  * sets 0x20 when mounted, clears 0x4|0x8).  0x2, 0x40 and 0x80 are taken over
  * from the device's own info flags by the mount, VFiPFMountVolume. */
 #define VF_VOL_IN_USE          0x0001 /* the slot holds an attached device */
@@ -26620,7 +26620,7 @@ extern "C" void vfSetVolumeName(void *volume, const void *name) {
 }
 
 #pragma opt_propagation off
-extern "C" void fn_800A52DC(u32 arg0) {
+extern "C" void mediaGoneCallback(u32 arg0) {
     s32 i;
     u8 *ptr = (u8 *)vfManagerBlock + 0xA0;
     for (i = 0; i < 13; i++, ptr += 0x3F90) {
@@ -26697,7 +26697,7 @@ extern "C" s32 openVolumeDevice(void *volume) {
     s32 deviceError;
 
     callbacks[0] = (void *)mediaPresentCallback;
-    callbacks[1] = (void *)fn_800A52DC;
+    callbacks[1] = (void *)mediaGoneCallback;
 
     if (((s32 (*)(void *, void **))installDeviceCallbacks)(*(void **)((u8 *)volume + 0x1FBC), callbacks) != 0)
         return -1;
