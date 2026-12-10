@@ -1386,40 +1386,69 @@ extern "C" void updateArtWidget(void *widget) {
 
 #pragma push
 #pragma optimization_level 4
-extern "C" void drawArtWidget(void *arg0)
+/* Draw one frame of a dynamic text label (ArtWidget, built by fn_80219A28):
+ * convert the widget box to overlay coordinates, then dispatch on the draw
+ * kind at +0x244 -- 0/1 scroll a number overlay, 2/4/5 draw text scaled to
+ * fit the box (x-wrap, clamped wrap, y-wrap), 3/6 draw a watched picture at
+ * box size or its own size, 8 draw a picture that pulses in size on a 1 Hz
+ * sine when the selection is even, 9 draw an ArtSet filmstrip, and 7 fill
+ * the box with a solid rectangle. */
+extern "C" void drawArtWidget(void *widget)
 {
-  u8 *self = (u8 *) arg0;
+  /* The base widget's vtable and box plus the fields initArtWidget sets up
+     below the 0x244-byte base widget; see initArtWidget's comment for their
+     meaning. */
+  struct ArtWidget {
+      void *vtable;     /* 0x00 class vtable (TextLabelVTable) */
+      s32 x;            /* 0x04 box left (screen x) */
+      s32 y;            /* 0x08 box top (screen y) */
+      s32 padC;         /* 0x0C unused here */
+      s32 bottom;       /* 0x10 box bottom; bottom - y is the box height */
+      u8 pad14[0x230];
+      u32 kind;         /* 0x244 what the label draws (see the switch below) */
+      s32 resource;     /* 0x248 loaded gText font (2/4/5) or ArtSet (3/6/8/9), or 0 */
+      s32 *watched;     /* 0x24C the watched value (3/6/8) or the font name */
+      s32 idleValue;    /* 0x250 value shown while nothing is watched */
+      s32 style;        /* 0x254 text style handed to the draw calls */
+      s32 source;       /* 0x258 the string as handed in */
+      char text[0x20];  /* 0x25C the label's own 32-byte copy */
+      f32 scale;        /* 0x27C the scale the string is drawn at */
+      u8 ownSize;       /* 0x280 draw at the glyph's/picture's own size */
+  } *self = (struct ArtWidget *) widget;
   f32 time = getActiveTimeSeconds();
   f32 zero = zeroScalar;
   f32 x = zero;
   f32 y = zero;
-  screenToCentered(&x, &y, *((s32 *) (self + 4)), *((s32 *) (self + 8)));
-  switch (*((u32 *) (self + 0x244)))
+  screenToCentered(&x, &y, self->x, self->y);
+  switch (self->kind)
   {
     case 0:
 
     case 1:
     {
       s32 flag = 2;
-      if ((*((s32 *) (self + 0x244))) == 0)
+      if (self->kind == 0)
       {
         flag = 1;
       }
-      s32 h = (*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8)));
+      s32 h = self->bottom - self->y;
       f32 wf = (f32) ((VfObj *) self)->vf28();
-      ((void (*)(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawScrollingOverlayQuad)(x, y - ((f32) h), zero, wf, (f32) h, (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), flag | 8, lbl_805634C0);
+      /* Scroll the idle value across the box as a scrolling overlay quad. */
+      ((void (*)(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawScrollingOverlayQuad)(x, y - ((f32) h), zero, wf, (f32) h, (f32) (self->idleValue), time, self->style, flag | 8, lbl_805634C0);
       break;
     }
 
     case 9:
     {
-      s32 obj = *((s32 *) (self + 0x248));
+      s32 obj = self->resource;
       if (obj != 0)
       {
         s32 w = ((VfObj *) self)->vf28();
+        /* Filmstrip: centre the first picture, then lay the next ones out
+           beside it; the row height comes from the locale record at +0x70. */
         f32 base = (*((f32 *) (((u8 *) gLocaleInfo) + 0x70))) + ((f32) w);
         x = x - (base * floatHalf);
-        f32 hf = (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))));
+        f32 hf = (f32) ((self->bottom) - (self->y));
         drawPictureScaled(obj, 0, -1, x, y, zero, base, hf);
         s32 n = countArtSetEntries(obj);
         if (n >= 2)
@@ -1438,29 +1467,31 @@ extern "C" void drawArtWidget(void *arg0)
 
     case 8:
     {
-      s32 obj = *((s32 *) (self + 0x248));
+      s32 obj = self->resource;
       if (obj != 0)
       {
         s32 sel;
-        if ((*((s32 **) (self + 0x24C))) != 0)
+        if (self->watched != 0)
         {
-          sel = *(*((s32 **) (self + 0x24C)));
+          sel = *(self->watched);
         }
         else
         {
-          sel = *((s32 *) (self + 0x250));
+          sel = self->idleValue;
         }
         if ((sel % 2) == 0)
         {
-          f32 size = lbl_805634C8;
-          f32 t = (f32) fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);
-          f32 s = (f32) sin(lbl_805634D8 * t);
+          /* Even selection: pulse the picture's size on a 1 Hz sine
+             (amplitude 0..10.0f) about the point (x, y). */
+          f32 size = lbl_805634C8;  /* 10.0f pulse amplitude */
+          f32 t = (f32) fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);  /* fmod(time, 1.0) */
+          f32 s = (f32) sin(lbl_805634D8 * t);  /* sin(2 * pi * t) */
           f32 amp = (size * (floatHalf + (floatHalf * s))) - (size * floatHalf);
-          drawPictureScaled(obj, sel, -1, x - (floatHalf * amp), y + (floatHalf * amp), zeroScalar, amp + ((f32) ((VfObj *) self)->vf28()), amp + ((f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))))));
+          drawPictureScaled(obj, sel, -1, x - (floatHalf * amp), y + (floatHalf * amp), zeroScalar, amp + ((f32) ((VfObj *) self)->vf28()), amp + ((f32) ((self->bottom) - (self->y))));
         }
         else
         {
-          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, (f32) ((VfObj *) self)->vf28(), (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8)))));
+          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, (f32) ((VfObj *) self)->vf28(), (f32) ((self->bottom) - (self->y)));
         }
       }
       break;
@@ -1470,54 +1501,60 @@ extern "C" void drawArtWidget(void *arg0)
 
     case 6:
     {
-      s32 obj = *((s32 *) (self + 0x248));
+      s32 obj = self->resource;
       if (obj != 0)
       {
         s32 sel;
-        if ((*((s32 **) (self + 0x24C))) != 0)
+        if (self->watched != 0)
         {
-          sel = *(*((s32 **) (self + 0x24C)));
+          sel = *(self->watched);
         }
         else
         {
-          sel = *((s32 *) (self + 0x250));
+          sel = self->idleValue;
         }
-        if (self[0x280] != 0)
+        if (self->ownSize != 0)
         {
+          /* Draw the watched picture at its own size. */
           drawPictureScaled(obj, sel, -1, x, y, zeroScalar, getPictureWidth(obj, sel), getPictureHeight(obj, sel));
         }
         else
         {
-          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, (f32) ((VfObj *) self)->vf28(), (f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8)))));
+          /* Otherwise stretch it to fill the widget's box. */
+          drawPictureScaled(obj, sel, -1, x, y, zeroScalar, (f32) ((VfObj *) self)->vf28(), (f32) ((self->bottom) - (self->y)));
         }
       }
       break;
     }
 
     case 2:
-      if ((*((s32 *) (self + 0x248))) != 0)
+      if (self->resource != 0)
     {
-      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawTextWithXWrap)(*((s32 *) (self + 0x258)), *((s32 *) (self + 0x248)), x, y, zero, *((f32 *) (self + 0x27C)), (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), 9, lbl_805634C0);
+      /* Text with horizontal scroll/wrap: alignment 9, 60.0f margin. */
+      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawTextWithXWrap)(self->source, self->resource, x, y, zero, self->scale, (f32) (self->idleValue), time, self->style, 9, lbl_805634C0);
     }
       break;
 
     case 4:
-      if ((*((s32 *) (self + 0x248))) != 0)
+      if (self->resource != 0)
     {
-      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) fn_80230650)(*((s32 *) (self + 0x258)), *((s32 *) (self + 0x248)), x, y, zero, *((f32 *) (self + 0x27C)), (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), 0x41, lbl_805634DC);
+      /* Text with the clamped wrapped-range drawer: 0x41 flag, 40.0f extent. */
+      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) fn_80230650)(self->source, self->resource, x, y, zero, self->scale, (f32) (self->idleValue), time, self->style, 0x41, lbl_805634DC);
     }
       break;
 
     case 5:
-      if ((*((s32 *) (self + 0x248))) != 0)
+      if (self->resource != 0)
     {
-      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawTextWithYWrap)(*((s32 *) (self + 0x258)), *((s32 *) (self + 0x248)), x, y, zero, *((f32 *) (self + 0x27C)), (f32) (*((s32 *) (self + 0x250))), time, *((s32 *) (self + 0x254)), 9, lbl_805634E0);
+      /* Text with vertical wrap: alignment 9, 5.0f extent. */
+      ((void (*)(s32, s32, f32, f32, f32, f32, f32, f32, s32, s32, f32)) drawTextWithYWrap)(self->source, self->resource, x, y, zero, self->scale, (f32) (self->idleValue), time, self->style, 9, lbl_805634E0);
     }
       break;
 
     case 7:
     {
-      ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(*((s32 *) (self + 0x254)), x, y, x + ((f32) ((VfObj *) self)->vf28()), y - ((f32) ((*((s32 *) (self + 0x10))) - (*((s32 *) (self + 8))))), zero);
+      /* Fill the widget's box with one solid overlay rectangle. */
+      ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(self->style, x, y, x + ((f32) ((VfObj *) self)->vf28()), y - ((f32) ((self->bottom) - (self->y))), zero);
       break;
     }
 
