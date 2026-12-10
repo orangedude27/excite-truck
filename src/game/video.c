@@ -10,7 +10,7 @@ extern void fn_801282EC(u32);
 extern void fn_801282F4(void);
 extern void *operatorNewArray(u32, void *);
 extern void *simpleHeapAlloc(u32);
-extern void fn_802E0D44(u32);
+extern void simpleHeapFree(u32);
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
 extern int boundedSprintf(void *, int, const char *, ...);
 extern char *gameStrrchr(char *, int);
@@ -847,7 +847,7 @@ void *simpleHeapAlloc(u32 size) {
 }
 #pragma pop
 
-void fn_802E0D44(u32 size)
+void simpleHeapFree(u32 size)
 {
   u8 *node;
   int new_var;
@@ -968,7 +968,7 @@ extern void fn_801176FC(s32, void *);
 
 /* InitSimpleHeap: register the best-fit alloc/free callbacks, allocate 0x600000 bytes of backing memory and a heap-head node, then link them into one aligned free block as the initial heap. */ void initSimpleHeap(void) {
     void *heapHead;
-    fn_80119214((void *)simpleHeapAlloc, (void *)fn_802E0D44);
+    fn_80119214((void *)simpleHeapAlloc, (void *)simpleHeapFree);
     fn_80116E54(&fn_8011A168, &lbl_8055D150);
     fn_801282EC(0x80);
     fn_801282F4();
@@ -1324,7 +1324,7 @@ extern void *operatorNewArray(u32, void *);
 extern void operatorNew(void *, void *);
 extern void fn_801282F4(void);
 extern void *simpleHeapAlloc(u32);
-extern void fn_802E0D44(u32);
+extern void simpleHeapFree(u32);
 extern char lbl_8034CBD0[];
 extern u8 lbl_8055D150, lbl_8055D158, lbl_8055D160;
 extern void *gSimpleHeap, *gSimpleHeapMem;
