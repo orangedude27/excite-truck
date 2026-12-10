@@ -14,7 +14,7 @@ extern void (*lbl_8055E994)(int);
 extern char lbl_8055E9A4;
 extern int lbl_8055E998;
 extern char lbl_80339468[];
-extern unsigned char lbl_80446F18[];
+extern unsigned char pendingEntries[];
 extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
 extern int lbl_8055E99C;
@@ -960,7 +960,7 @@ extern "C" void fn_801DD3BC(float *value, int flag, float x, float z)
     {
         int depth = (int)pendingEntryCount;
         pendingEntryCount = (void *)(depth + 1);
-        slot = (Slot *)(lbl_80446F18 + depth * 0x20);
+        slot = (Slot *)(pendingEntries + depth * 0x20);
     }
     slot->value = value;
     before = ((float (*)(float, float))groundHeightAt)(x, z);
@@ -1029,7 +1029,7 @@ extern int fn_801DCA60(void);
 void fn_801DD808(void) {
     /* Write out computed float values for each 0x20-byte entry by combining a base
        value with three indexed terms from terrainWeights. */
-    unsigned char *entry = lbl_80446F18;
+    unsigned char *entry = pendingEntries;
     int i = 0;
     while (i < (int)pendingEntryCount) {
         int index0 = *(int *)(entry + 8);
