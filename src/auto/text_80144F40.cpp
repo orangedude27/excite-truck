@@ -61,7 +61,7 @@ extern "C" s32 isLetterboxMode(void);
 extern "C" int stricmp(const char *, const char *);
 extern "C" void *lbl_8032D1D8;
 extern "C" f32 gameXToScreenX(s32, f32);
-extern "C" f32 fn_801452B4(f32);
+extern "C" f32 gameYToScreenY(f32);
 extern "C" void drawBigTextf(s32, s32, s32, f32, f32, f32);
 extern "C" void drawUiFrameAlt(s32, f32, f32, f32, f32);
 extern "C" f32 lbl_805615D4;
@@ -282,7 +282,7 @@ extern "C" f32 fn_801452A0(s32 flags, f32 value) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" f32 fn_801452B4(f32 inputY) {
+extern "C" f32 gameYToScreenY(f32 inputY) {
     // Convert a game-space Y to screen space: mirror about 240.0 (lbl_805615F0), then add the current Y translation offset (sScreenOriginY).
     f32 screenY = lbl_805615F0 - inputY;
     screenY = screenY + sScreenOriginY;
@@ -692,11 +692,11 @@ extern "C" void fn_80145B50(const void *arg0, s32 arg1)
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Renders formatted text for a UI/text entry: computes screen-space Y via
- * fn_801452B4 and screen-space X via gameXToScreenX from the entry fields, then
+ * gameYToScreenY and screen-space X via gameXToScreenX from the entry fields, then
  * passes stored color, font, format arg, alpha, screen X, and screen Y to
  * drawScaledText to format and draw the text. */
 extern "C" void drawTextEntry(void * __restrict arg0, u32 arg1) {
-    f32 screenY = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
+    f32 screenY = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
     f32 logicalX = *(f32 *)((u8 *)arg0 + 4);
     s32 justification = *(s32 *)((u8 *)arg0 + 0xC);
     f32 screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, logicalX);
@@ -712,11 +712,11 @@ extern "C" void drawTextEntry(void * __restrict arg0, u32 arg1) {
 extern "C" void drawBigTextEntry(void * __restrict arg0, const char *text) {
     // Draw one formatted line of on-screen text in the style `entry` holds:
     // gameXToScreenX slides x into the visible area on letterbox screens and
-    // fn_801452B4 flips y to the text drawer's origin; drawBigTextf does the
+    // gameYToScreenY flips y to the text drawer's origin; drawBigTextf does the
     // vsprintf and hands the string to the 2D text drawer with the scale,
     // font and colour the entry carries.
     TextEntry80145C08 *entry = (TextEntry80145C08 *)arg0;
-    f32 y = fn_801452B4(entry->y);
+    f32 y = gameYToScreenY(entry->y);
     f32 x = entry->x;
     s32 justification = entry->justification;
     f32 screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, x);
@@ -739,7 +739,7 @@ extern "C" void drawBigTextEntry(void * __restrict arg0, const char *text) {
 #pragma scheduling invalid_target
 /* Draw a formatted text entry from a context: scale Y, compute X by justification, then call the text drawer with "%s" and the provided text argument. */
 extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
-    f32 scale = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
+    f32 scale = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
     f32 input = *(f32 *)((u8 *)arg0 + 4);
     s32 id = *(s32 *)((u8 *)arg0 + 0xC);
     f32 value = ((f32 (*)(s32, f32))gameXToScreenX)(id, input);
@@ -757,7 +757,7 @@ extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
 #pragma scheduling invalid_target
 extern "C" void fn_80145CF4(void *__restrict entry, void *resource, u32 pictureIndex) {
     /* Draws an entry's artwork: aspect-correct its scale (fn_801452A0), flip Y
-       into screen space (fn_801452B4), resolve X by justification (gameXToScreenX),
+       into screen space (gameYToScreenY), resolve X by justification (gameXToScreenX),
        then hand the resource, position, scale and remaining entry fields to the
        2D art drawer drawPictureScaled. */
     f32 screenY;
@@ -769,7 +769,7 @@ extern "C" void fn_80145CF4(void *__restrict entry, void *resource, u32 pictureI
     scale = *(f32 *)((u8 *)entry + 0x10);
     justification = *(s32 *)((u8 *)entry + 0xC);
     scaledScale = fn_801452A0(justification, scale);
-    screenY = fn_801452B4(*(f32 *)((u8 *)entry + 8));
+    screenY = gameYToScreenY(*(f32 *)((u8 *)entry + 8));
     x = *(f32 *)((u8 *)entry + 4);
     justification = *(s32 *)((u8 *)entry + 0xC);
     screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, x);
@@ -1663,19 +1663,19 @@ extern "C" void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Draw an axis-aligned screen-space quad: select texture slot texSlot, begin a 4-vertex draw-list pass, convert each corner with gameXToScreenX (x, by mode) and fn_801452B4 (y), emit the four vertices with the given UVs, then end the mesh pass. */ extern "C" void drawScreenQuad(s32 drawState, s32 texSlot, s32 mode, f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1) {
+/* Draw an axis-aligned screen-space quad: select texture slot texSlot, begin a 4-vertex draw-list pass, convert each corner with gameXToScreenX (x, by mode) and gameYToScreenY (y), emit the four vertices with the given UVs, then end the mesh pass. */ extern "C" void drawScreenQuad(s32 drawState, s32 texSlot, s32 mode, f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1) {
     f32 screenY;
 
     /* Draw an axis-aligned quad as four vertices (two triangles/strip) when the draw state is ready. */
     DrawList_ResetAndBeginMode2(texSlot);
     if (beginDrawListPass(4) != 0) {
-        screenY = fn_801452B4(y);
+        screenY = gameYToScreenY(y);
         fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, lbl_805615D4, u0, v0);
-        screenY = fn_801452B4(y);
+        screenY = gameYToScreenY(y);
         fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, lbl_805615D4, u1, v0);
-        screenY = fn_801452B4(y + height);
+        screenY = gameYToScreenY(y + height);
         fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, lbl_805615D4, u0, v1);
-        screenY = fn_801452B4(y + height);
+        screenY = gameYToScreenY(y + height);
         fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, lbl_805615D4, u1, v1);
         DrawList_endMeshPass();
     }
@@ -1820,7 +1820,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
         DrawList_ResetAndBeginMode2(arg2);
         if (beginDrawListPass(4) != 0) {
-            angle = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
+            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
             {
                 f32 x = *(volatile f32 *)((u8 *)arg0 + 4);
                 u32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
@@ -1830,7 +1830,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                         *(f32 *)((u8 *)arg0 + 0x18),
                         *(f32 *)((u8 *)arg0 + 0x1C));
 
-            angle = fn_801452B4(*(f32 *)((u8 *)arg0 + 8));
+            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
             {
                 f32 scaleInput = *(volatile f32 *)((u8 *)arg0 + 0x10);
                 s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
@@ -1843,7 +1843,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                         *(f32 *)((u8 *)arg0 + 0x20),
                         *(f32 *)((u8 *)arg0 + 0x1C));
 
-            angle = fn_801452B4(*(f32 *)((u8 *)arg0 + 8) +
+            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) +
                                 *(f32 *)((u8 *)arg0 + 0x14));
             {
                 f32 x = *(volatile f32 *)((u8 *)arg0 + 4);
@@ -1854,7 +1854,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                         *(f32 *)((u8 *)arg0 + 0x18),
                         *(f32 *)((u8 *)arg0 + 0x24));
 
-            angle = fn_801452B4(*(f32 *)((u8 *)arg0 + 8) +
+            angle = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) +
                                 *(f32 *)((u8 *)arg0 + 0x14));
             {
                 f32 scaleInput = *(volatile f32 *)((u8 *)arg0 + 0x10);
@@ -2216,13 +2216,13 @@ extern "C" void fn_80147EE0(void *arg0, f32 scale)
 }
 
 extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-#pragma dont_inline fn_801452B4
+#pragma dont_inline gameYToScreenY
 /* Transform the first two float coordinates and forward the full argument set to fn_80011630. */
 extern "C" void fn_80147F30(s32 color, s32 param1, s32 layer,
                             f32 x, f32 y, f32 z, f32 scaleX,
                             f32 scaleY, f32 rot, f32 param7, f32 param8,
                             f32 param9, f32 param10) {
-    f32 transformedY = fn_801452B4(y);
+    f32 transformedY = gameYToScreenY(y);
     f32 transformedX = ((f32 (*)(s32, f32))gameXToScreenX)(0, x);
     fn_80011630(color, param1, layer, transformedX, transformedY, z, scaleX,
                 scaleY, rot, param7, param8, param9, param10);
@@ -2232,7 +2232,7 @@ extern "C" void fn_80147F30(s32 color, s32 param1, s32 layer,
  * tinted with the packed colour `color`.  The width is unscaled by the
  * aspect ratio when the style's 0x20 placement flag is set, and the position
  * goes through the letterbox/widescreen transforms (gameXToScreenX slides x
- * toward the screen edge, fn_801452B4 flips y to the drawer's origin). */
+ * toward the screen edge, gameYToScreenY flips y to the drawer's origin). */
 extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
     DrawStyle80147BD0 *style = (DrawStyle80147BD0 *)arg0;
     f32 screenY;
@@ -2240,7 +2240,7 @@ extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
     f32 width = style->width;
     s32 mode = style->mode;
     scaledWidth = fn_801452A0(mode, width);
-    screenY = fn_801452B4(style->y);
+    screenY = gameYToScreenY(style->y);
     f32 x = style->x;
     s32 placeMode = style->mode;
     f32 screenX = ((f32 (*)(s32, f32))gameXToScreenX)(placeMode, x);
@@ -2256,7 +2256,7 @@ extern "C" void fn_80148070(void *__restrict arg0, s32 arg1, s32 arg2) {
     f32 yScale = *(f32 *)((u8 *)arg0 + 0x10);
     s32 mode = *(s32 *)((u8 *)arg0 + 0xC);
     temp_f30 = fn_801452A0(mode, yScale);
-    temp_f31 = fn_801452B4(*(f32 *)((u8 *)arg0 + 0x8));
+    temp_f31 = gameYToScreenY(*(f32 *)((u8 *)arg0 + 0x8));
     f32 x = *(f32 *)((u8 *)arg0 + 0x4);
     s32 xMode = *(s32 *)((u8 *)arg0 + 0xC);
     ((void (*)(s32, s32, f64, f64, f32, f32))fn_80011280)(arg1, arg2, ((f64 (*)(s32, f32))gameXToScreenX)(xMode, x), temp_f31, temp_f30, *(f32 *)((u8 *)arg0 + 0x14));
@@ -2264,7 +2264,7 @@ extern "C" void fn_80148070(void *__restrict arg0, s32 arg1, s32 arg2) {
 #pragma scheduling on
 
 extern "C" void *lbl_8032D1D8;
-extern "C" f32 fn_801452B4(f32);
+extern "C" f32 gameYToScreenY(f32);
 extern "C" f32 lbl_805615D4;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80148100(void *pane) {
@@ -2286,14 +2286,14 @@ extern "C" void fn_80148134(f32 *outX, f32 *outY, s32 mode, f32 inputX, f32 inpu
     *outX = ((f32 (*)(s32, f32))gameXToScreenX)(mode, inputX);
 computeY:
     if (outY == 0) goto done;
-    *outY = fn_801452B4(inputY);
+    *outY = gameYToScreenY(inputY);
 done:
     return;
 }
 #pragma dont_inline reset
 extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
     // Copies the current screen-space origin (sScreenOriginX/sScreenOriginY, the 2D translation added by the
-    // screen-coordinate helpers gameXToScreenX/fn_801452B4) into out as two consecutive floats, then advances it by the delta.
+    // screen-coordinate helpers gameXToScreenX/gameYToScreenY) into out as two consecutive floats, then advances it by the delta.
     *(f32 *)out = sScreenOriginX;
     *(f32 *)((u8 *)out + 4) = sScreenOriginY;
     sScreenOriginX += deltaX;
@@ -2695,14 +2695,14 @@ extern "C" void fn_8014862C(void *arg0)
       void *o10 = *((void **) (e + 0x10));
       if (o10 != 0)
       {
-        f32 y = fn_801452B4((*((f32 *) (((u8 *) o10) + 8))) + (*((f32 *) (e + 4))));
+        f32 y = gameYToScreenY((*((f32 *) (((u8 *) o10) + 8))) + (*((f32 *) (e + 4))));
         u8 *o10b = *((u8 **) (e + 0x10));
         f32 x = gameXToScreenX(4, (*((f32 *) (o10b + 4))) + (*((f32 *) (e + 0))));
         queueColoredQuad(1, y, x, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
       }
       else
       {
-        f32 y2 = fn_801452B4(*((f32 *) (e + 4)));
+        f32 y2 = gameYToScreenY(*((f32 *) (e + 4)));
         volatile unsigned short x2 = gameXToScreenX(4, *((f32 *) (e + 0)));
         queueColoredQuad(1, y2, x2, *((f32 *) (e + 8)), *((f32 *) (e + 0xC)));
       }
@@ -2724,13 +2724,13 @@ extern "C" void fn_8014862C(void *arg0)
         flag = 0;
       }
       s32 color = (flag) ? (0x70ffffff) : (0xc0ffffff);
-      f32 y = fn_801452B4(*((f32 *) (e + 8)));
+      f32 y = gameYToScreenY(*((f32 *) (e + 8)));
       f32 x = gameXToScreenX(4, *((f32 *) (e + 4)));
       queueColoredQuad(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       void *cc = cur->cur;
       if ((cc != 0) && ((*((void **) (((u8 *) cc) + 0x10))) == e))
       {
-        f32 y2 = fn_801452B4((*((f32 *) (e + 8))) - z);
+        f32 y2 = gameYToScreenY((*((f32 *) (e + 8))) - z);
         f32 x2 = gameXToScreenX(4, *((f32 *) (e + 4)));
         ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       }
@@ -2752,13 +2752,13 @@ extern "C" void fn_8014862C(void *arg0)
         flag = 0;
       }
       s32 color = (flag) ? (((*((u32 *) (e + 0x18))) & 0x00FFFFFF) | 0x70000000) : (0xc0ffffff);
-      f32 y = fn_801452B4(*((f32 *) (e + 8)));
+      f32 y = gameYToScreenY(*((f32 *) (e + 8)));
       f32 x = gameXToScreenX(4, *((f32 *) (e + 4)));
       queueColoredQuad(color, y, x, *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       void *cc = cur->cur;
       if (((cc != 0) && (e == (*((void **) (((u8 *) cc) + 0x10))))) != 0)
       {
-        f32 y2 = fn_801452B4((*((f32 *) (e + 8))) - z);
+        f32 y2 = gameYToScreenY((*((f32 *) (e + 8))) - z);
         f32 x2 = gameXToScreenX(4, *((f32 *) (e + 4)));
         ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       }
