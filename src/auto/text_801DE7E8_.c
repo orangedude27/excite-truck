@@ -229,7 +229,7 @@ void closePopup(void) {
 #pragma small_data on
 
 /* Return the index of the given event/popup name in the 7-entry lbl_802F99C8 name table, or 0 if not found. */
-unsigned int fn_801DEB6C(const char *name) {
+unsigned int findEventNameIndex(const char *name) {
     extern const char *lbl_802F99C8[7];
     extern int stricmp(const char *, const char *);
     const char *nameTable[7];
@@ -294,7 +294,7 @@ extern "C" void fn_801DEC18(void) {
         node = h->get(0);
         while (node != 0) {
             if (stricmp(node->m0(), lbl_8055AE00) == 0) {
-                name = gPopupTable + fn_801DEB6C((const char *)node->m3(lbl_8055AE08)) * 0x1C;
+                name = gPopupTable + findEventNameIndex((const char *)node->m3(lbl_8055AE08)) * 0x1C;
                 *(int *)(name + 4) = node->m3(lbl_8055AE10);
                 *(char *)name = node->m10(lbl_8055AE18, 0);
             }
