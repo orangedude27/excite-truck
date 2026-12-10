@@ -10,7 +10,7 @@ extern void GXLoadTexObj(void *, int);
 
 #pragma dont_inline gxApplyPendingViewport
 #pragma dont_inline gxMarkAllStateDirty
-#pragma dont_inline fn_802CF104
+#pragma dont_inline gxEnablePerformanceMetrics
 #pragma dont_inline gxResetAlphaCompare
 extern char lbl_8034BF80[];
 extern void DCInvalidateRange(void *, unsigned long);
@@ -520,7 +520,7 @@ void gxSetPerformanceMetrics(int enableMetrics) {
 
 #pragma dont_inline on
 /* Enable GX performance metrics and emit their FIFO setup commands by calling gxSetPerformanceMetrics with its enable flag set. */
-void fn_802CF104(void) {
+void gxEnablePerformanceMetrics(void) {
     gxSetPerformanceMetrics(1);
 }
 
@@ -816,7 +816,7 @@ extern float lbl_80564F90;
 extern float lbl_80564F98;
 extern float lbl_80564F9C;
 #pragma dont_inline gxResetAlphaCompare
-#pragma dont_inline fn_802CF104
+#pragma dont_inline gxEnablePerformanceMetrics
 /* Fills a 3x4 matrix with the unit diagonal (one on the diagonal, zero
  * everywhere else); the caller's two constant floats are the only values. */
 static inline void mtxIdentity_802CF850(register float *m, register float one, register float zero) {
@@ -900,7 +900,7 @@ void fn_802CF850(void) {
     unsigned short width, height;
     register volatile float *m70, *m40, *mA0;
 
-    fn_802CF104();
+    gxEnablePerformanceMetrics();
     width = *(unsigned short *)((unsigned char *)gCurrentRenderMode + 4);
     height = *(unsigned short *)((unsigned char *)gCurrentRenderMode + 6);
     ((void (*)(float, float, float, float, float, float))GXSetViewport)(
