@@ -2796,7 +2796,7 @@ void gxDisableIndirectTexturing(void) {
     } while (stage < GX_TEVSTAGE4);
 }
 
-extern void (*lbl_8055FD80)(void);
+extern void (*gPipelineResetCallback)(void);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -2890,7 +2890,7 @@ extern void (*lbl_8055FD80)(void);
         GXSetIndTexOrder(GX_INDTEXSTAGE0, GX_TEXCOORD1, GX_TEXMAP2);
         GXSetNumTexGens(2);
         GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_POS, GX_TEXMTX1, FALSE, GX_PTIDENTITY);
-        lbl_8055FD80 = gxDisableIndirectTexturing;
+        gPipelineResetCallback = gxDisableIndirectTexturing;
     }
 }
 #pragma pop
@@ -2932,35 +2932,35 @@ extern "C" void gxApplyRenderRequest(void) {
     if (*(unsigned char *)&sSkipRenderStateSync == 0) {
         diff = memcmp(gAppliedRenderRequest, gRenderRequest, 0x10);
         if ((((unsigned int)((0 - diff) | diff)) >> 31) != 0) {
-            if (lbl_8055FD80 != 0) {
-                lbl_8055FD80();
-                lbl_8055FD80 = 0;
+            if (gPipelineResetCallback != 0) {
+                gPipelineResetCallback();
+                gPipelineResetCallback = 0;
             }
             switch (*(int *)(gRenderRequest + 4)) {
             case 1:
                 gXformDirty = 1;
                 GXSetupTevPipelineMode1();
-                lbl_8055FD80 = GXResetTevSwapMode0;
+                gPipelineResetCallback = GXResetTevSwapMode0;
                 break;
             case 5:
                 gXformDirty = 1;
                 GXSetupTevPipelineMode5();
-                lbl_8055FD80 = fn_802E0B68;
+                gPipelineResetCallback = fn_802E0B68;
                 break;
             case 2:
                 gXformDirty = 1;
                 if (gRenderRequest[0xA] != 0) {
                     GXSetupTevPipelineMode2();
-                    lbl_8055FD80 = fn_802DF46C;
+                    gPipelineResetCallback = fn_802DF46C;
                 } else {
                     GXSetupIndirectTevPipeline();
-                    lbl_8055FD80 = GXResetIndirectTevPipeline;
+                    gPipelineResetCallback = GXResetIndirectTevPipeline;
                 }
                 break;
             case 4:
                 gxSetupSceneLights();
                 GXSetupTwoStageTexModulateTevPipeline();
-                lbl_8055FD80 = GXResetSceneLightsPipeline;
+                gPipelineResetCallback = GXResetSceneLightsPipeline;
                 gXformDirty = 1;
                 break;
             case 3:
@@ -2969,10 +2969,10 @@ extern "C" void gxApplyRenderRequest(void) {
                 } else {
                     if (gRenderRequest[8] != 0) {
                         GXSetupWaterBumpTevPipelineB();
-                        lbl_8055FD80 = GXResetWaterBumpTevPipelineB;
+                        gPipelineResetCallback = GXResetWaterBumpTevPipelineB;
                     } else {
                         GXSetupWaterBumpTevPipelineA();
-                        lbl_8055FD80 = GXResetWaterBumpTevPipelineA;
+                        gPipelineResetCallback = GXResetWaterBumpTevPipelineA;
                     }
                     gXformDirty = 1;
                 }
