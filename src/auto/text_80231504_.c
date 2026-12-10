@@ -372,7 +372,7 @@ s32 fn_802316A4(void *block) {
     return 0;
 }
 #pragma scheduling on
-void fn_80231714(s32 *pValue) {
+void debugHookTextColor(s32 *pValue) {
     /* Empty debug hook: receives an in/out value (e.g. text color or spacing) but leaves it unchanged. */
 }
 #pragma dont_inline off
@@ -1059,7 +1059,7 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
     s32 adjustedColor = color;
 
     /* Let the debug hook adjust the color, then render with default extra spacing when text is non-empty. */
-    fn_80231714(&adjustedColor);
+    debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
         fn_80232040((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
     }
@@ -1068,13 +1068,13 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-/* Measures string width/spacing and draws it (via fn_80232040) when non-empty, after adjusting arg2 via fn_80231714. */
+/* Measures string width/spacing and draws it (via fn_80232040) when non-empty, after adjusting arg2 via debugHookTextColor. */
 /* Draw one line of text justified to a fixed width: spread (lineWidth - measured width) over the string's characters as extra letter spacing, then draw it (via fn_80232040) when it is not empty. */ void drawJustifiedTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 lineWidth, f32 spacing, f32 alpha) {
     s32 adjustedColor = color;
     f32 justifySpacing = lineWidth - scaleY * getTextWidth(font, text, alpha);
 
     justifySpacing /= (f32)strlen(text);
-    fn_80231714(&adjustedColor);
+    debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
         fn_80232040((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, justifySpacing);
     }
@@ -1101,7 +1101,7 @@ void drawTextLineFlags(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f
     /* Adjust color via debug hook, then draw text with default extra spacing when non-empty. */
     s32 adjustedColor = color;
 
-    fn_80231714(&adjustedColor);
+    debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
         fn_80232040(text, font, adjustedColor, x, flags, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
     }
@@ -1128,7 +1128,7 @@ void drawTextLineFlags(u8 *text, s32 font, s32 color, s32 x, s32 flags, f32 y, f
     sp8 = x;
     spC = y;
     sp10 = color;
-    fn_80231714(&sp10);
+    debugHookTextColor(&sp10);
     if ((s8)*pText != 0) {
         f32 rate = *(f32 *)((u8 *)getCurrentUIContext() + 0x34);
         f32 f0 = (f32)*(u8 *)(nFont + 4) * scale;
@@ -1252,7 +1252,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
   u8 *base;
   f32 temp;
   sp8 = arg2;
-  fn_80231714(&sp8);
+  debugHookTextColor(&sp8);
   y0 = y;
   strlen((char *) text);
   if (((s8) (*text)) != 0)
@@ -1364,7 +1364,7 @@ void drawText(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 
     s32 sp8;
 
     sp8 = arg2;
-    fn_80231714(&sp8);
+    debugHookTextColor(&sp8);
     if ((s8)*arg0 != 0) {
         fn_80232040(arg0, arg1, sp8, arg3, 0, farg0, farg1, f32OneAlt, farg2, f32OneAlt, lbl_8056368C);
     }
