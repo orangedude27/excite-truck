@@ -754,7 +754,7 @@ extern "C" s32 constructSliderBar(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8022D1B4(s32);
 extern "C" s32 constructHSlider(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 fn_8021AF0C(void *, s32, s32, s32, s32, s32, s32, f32, f32);
-extern "C" s32 fn_8021BD98(void *, s32, s32, s32, s32, s32, f32, f32);
+extern "C" s32 constructFloatTextReadout(void *, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 fn_8021CEEC(void *, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 getAbs(s32);
 extern "C" char lbl_8055B7A0[];
@@ -1120,7 +1120,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 6: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 9);
         void *node = operatorNew(0x2B4, lbl_8055B7A8);
-        if (node != 0) node = (void *)fn_8021BD98(node,
+        if (node != 0) node = (void *)constructFloatTextReadout(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50,
             (s32)((char *)arg1 + 0x40), *(s32 *)((char *)arg1 + 4),

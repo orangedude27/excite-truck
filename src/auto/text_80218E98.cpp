@@ -2439,7 +2439,7 @@ extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
 }
 
 /* Text readout widget (0x2B4 bytes), built by fn_8021CEEC (vtable lbl_8033ECB8,
- * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by fn_8021BD98
+ * UI layout node type 7, alloc tag lbl_8033CAE8 + 0x44C) and by constructFloatTextReadout
  * (vtable lbl_8033EF68).  The base widget (constructUiWidgetBase / fn_80219568) keeps its box
  * at +0x04/+0x08 (left/top) and +0x10, the values it watches at +0x30 (stride 0x10,
  * count +0x230, added by addWidgetNotifyData), a text scroll offset at +0x244/+0x248, a draw
@@ -2447,7 +2447,7 @@ extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
  * itself: the value to show, the sprintf format to print it with, the scale/offset
  * that turn the value into the shown number, and the text.  fn_8021CEEC's class
  * reads the watched value as an s32 and prints it rounded to the nearest whole,
- * fn_8021BD98's reads it as an f32 and prints the raw value beside it. */
+ * constructFloatTextReadout's reads it as an f32 and prints the raw value beside it. */
 struct TextReadoutWidget {
     void *vtable;        /* 0x00 */
     u8 _04[0x1A - 0x04];
@@ -2474,7 +2474,7 @@ extern "C" __declspec(align(32)) char lbl_8033EF68[];
    class' vtable and the readout itself - the f32 to watch, the sprintf format to
    print it with and the scale/offset that turn it into the shown number - starts
    watching the value through addWidgetNotifyData and prints it once. */
-extern "C" void *fn_8021BD98(void *object, s32 x, s32 y, void *value, const char *format,
+extern "C" void *constructFloatTextReadout(void *object, s32 x, s32 y, void *value, const char *format,
                              s32 style, f32 scale, f32 offset) {
     TextReadoutWidget *widget = (TextReadoutWidget *)object;
 
