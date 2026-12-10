@@ -20,7 +20,7 @@ extern float lbl_8056255C;
   extern float lbl_80562560;
 extern float lbl_80562570;
 extern int gRecordMgr;
-extern signed char lbl_8055E635;
+extern signed char gResultsReady;
   extern int lbl_8055E62C;
   extern double lbl_80562568;
 
@@ -585,7 +585,7 @@ void fn_801AEF28(Src *arg0)
   int *q;
   int i;
   char *base = (char *) lbl_80435740;
-  lbl_8055E635 = 1;
+  gResultsReady = 1;
   q = (int *) lbl_803359BC;
   do { p = (int *) operatorNew(0x24, lbl_80335980);
   if (p != 0)
@@ -699,7 +699,7 @@ void fn_801AF598(void) {
     register int **carLapTable;
     int recordMgr = gRecordMgr;
     int zero = 0;
-    lbl_8055E635 = 0;
+    gResultsReady = 0;
     fn_801AFA5C(recordMgr);
     carLapTable = (int **)gCarLapTable;
     gRecordMgr = zero;
