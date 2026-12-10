@@ -704,6 +704,27 @@ int fn_80235FD8(void *resourceSet) {
     return count;
 }
 
+/* One dynotex pool entry (0x2C bytes): the texture name (up to 0x20 chars plus
+   NUL, appended by fn_80236134), the resolved texture slot id, and a caller value
+   used as the draw key by fn_802361E8. */
+typedef struct DynoTexEntry {
+    char name[0x21];   /* 0x00 */
+    int textureId;     /* 0x24 slot id from RegisterTextureByName, released by releaseTextureRef */
+    int userValue;     /* 0x28 */
+} DynoTexEntry;
+
+/* Dynamic-texture pool ("dynotex"): a heap array of named texture entries with a
+   capacity/count pair. heldTextureId is the texture the pool currently holds;
+   -2 means none (the constructor's initial value). Vtable: sDynoTexVtable. */
+typedef struct DynoTexPool {
+    void **vtable;         /* 0x00 */
+    DynoTexEntry *entries; /* 0x04 operatorNewArray(capacity * 0x2C, sDynoTexTag, flag) */
+    int capacity;          /* 0x08 entries allocated */
+    int count;             /* 0x0C entries in use */
+    int heldTextureId;     /* 0x10 */
+    unsigned char flag;    /* 0x14 constructor's third argument */
+} DynoTexPool;
+
 extern void *operatorNewArray(int, void *, int);
 extern char sDynoTexVtable[];
 extern int sDynoTexTag;
