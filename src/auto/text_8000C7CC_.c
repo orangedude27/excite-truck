@@ -33,7 +33,7 @@ extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 
 extern s32 lbl_8055D400;
-extern u8 lbl_8055D404;
+extern u8 audioActiveFlag;
 extern u8 lbl_8055D405;
 extern u8 lbl_8055D406;
 extern u8 lbl_8055D407;
@@ -93,7 +93,7 @@ s32 fn_8000CFA8(s32 object, s32 shouldDelete) {
 void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
     /* InitAudioState: store initial audio params, set active flags, and cache free audio slot. */
 #define sAudioParamA lbl_8055D408
-#define sAudioActiveFlag lbl_8055D404
+#define sAudioActiveFlag audioActiveFlag
 #define sAudioFlagB lbl_8055D405
 #define sAudioFlagC lbl_8055D406
 #define sAudioFlagD lbl_8055D407
@@ -130,7 +130,7 @@ void fn_8000D048(void) {
 
 void fn_8000CE60(void) {
     /* Initialize pause/menu UI state and create its mixer, layout and sound resources. */
-    volatile u8 *activeFlag = &lbl_8055D404;
+    volatile u8 *activeFlag = &audioActiveFlag;
 
     *activeFlag = 0;
     lbl_8055D405 = 0;
@@ -174,7 +174,7 @@ extern "C" void releasePauseMenuUiResources(void) {
         menuSaveObject = NULL;
     }
     releaseMixerVolumeHandle((s32)&menuVolumeHandle);
-    lbl_8055D404 = 0;
+    audioActiveFlag = 0;
     lbl_8055D405 = 0;
     lbl_8055D407 = 0;
 }
@@ -224,9 +224,9 @@ void fn_8000D100(void) {
     }
     ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560218);
     fn_80206454();
-    if (lbl_8055D404 != 0) {
+    if (audioActiveFlag != 0) {
         Abend_Log(lbl_802FC1CC);
-        lbl_8055D404 = 0;
+        audioActiveFlag = 0;
         return;
     }
     Sound_start();
@@ -357,9 +357,9 @@ done:
     }
     switch (messageId) {
     case 0x1B:
-        lbl_8055D404 = 0;
+        audioActiveFlag = 0;
         if (((s32 (*)(s32))lbl_8055D408)(0) == 0) {
-            lbl_8055D404 = 1;
+            audioActiveFlag = 1;
         }
         break;
     case 0x126:
@@ -384,9 +384,9 @@ done:
             lbl_8055D405 = 1;
             lbl_8055D406 = 0;
         } else if (((s32 (*)(s32))fn_8000C840)(lbl_8055D400) != 0) {
-            lbl_8055D404 = 0;
+            audioActiveFlag = 0;
             if (((s32 (*)(s32))lbl_8055D408)(lbl_8055D400) == 0) {
-                lbl_8055D404 = 1;
+                audioActiveFlag = 1;
             }
         }
         break;
@@ -400,14 +400,14 @@ done:
 #pragma cplusplus reset
 u8 Sound_isActive(void) {
     /* Return the global audio-active flag (1 while audio is running). */
-#define sAudioActiveFlag lbl_8055D404
+#define sAudioActiveFlag audioActiveFlag
     return sAudioActiveFlag;
 #undef sAudioActiveFlag
 }
 
 s32 fn_8000D764(void) {
     /* Return a free audio slot index, or -1 when audio is already active. */
-    if (lbl_8055D404 != 0) {
+    if (audioActiveFlag != 0) {
         return -1;
     }
     return fn_8000CCB8();
@@ -456,7 +456,7 @@ s32 fn_8000C840(void) {
    from the callback's result -- or clear sAudioFlagB when sAudioFlagC is not
    set.  Returns 1 when the message was handled, 0 otherwise. */
 s32 handleMenuInputAlternate(s32 messageId) {
-#define sAudioActiveFlag lbl_8055D404
+#define sAudioActiveFlag audioActiveFlag
 #define sAudioFlagB lbl_8055D405
 #define sAudioFlagC lbl_8055D406
 #define sAudioParamA lbl_8055D408
