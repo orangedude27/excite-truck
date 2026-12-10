@@ -2707,6 +2707,40 @@ extern "C" int fn_80135D60(void *, int);
 extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void setupGroundCameraFrame(void *, float *, float *);
 extern "C" char lbl_80330E04[];
+struct Vec2_FFEC { float x; float y; };
+struct MathVec2_FFEC {
+    float x;
+    float y;
+    MathVec2_FFEC() {}
+    MathVec2_FFEC(float x_, float y_) : x(x_), y(y_) {}
+    MathVec2_FFEC &operator=(const MathVec2_FFEC &o) {
+        *(double *)this = *(const double *)&o;
+        return *this;
+    }
+    float LengthSq() const {
+        return x * x + y * y;
+    }
+    static float LerpF(float a, float b, float t) {
+        return a + t * (b - a);
+    }
+};
+struct ObjInner_FFEC {
+    virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
+    virtual void i4(); virtual void i5(); virtual void i6(); virtual void i7();
+    virtual void i8(); virtual void i9(); virtual void i10(); virtual void i11();
+    virtual void i12(); virtual void i13(); virtual void i14(); virtual void i15();
+    virtual void i16(); virtual void i17(); virtual void i18(); virtual void i19();
+    virtual void i20(); virtual void *i21(char *);
+};
+struct Obj2_FFEC {
+    virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3();
+    virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7();
+    virtual float o8(char *, float); virtual void o9(); virtual s32 o10(char *, s32);
+    virtual void o11(); virtual void o12(); virtual Vec2_FFEC o13(char *);
+};
+struct Mgr_FFEC {
+    virtual void m0(); virtual s32 m1(s32);
+};
 extern "C" float lbl_80561A10;
 #pragma cplusplus on
 extern "C" int fn_8016FFEC(void *arg0, void *arg1, int arg2) {
