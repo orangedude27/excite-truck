@@ -715,7 +715,7 @@ void *fn_80236008(void *arg0, int arg1, int arg2) {
 }
 
 /* Destructor-like cleanup: clears vtable/entries, releases per-element resources and the backing array, optionally deletes the object when arg1 > 0. */
-void *fn_80236074(void *object, int deleteFlag) {
+void *destroyDynoTexPool(void *object, int deleteFlag) {
     int offset;
     int i;
     int mode;

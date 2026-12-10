@@ -51,7 +51,7 @@ extern char lbl_8055BFF8;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80236074(void*, unsigned int);
+void destroyDynoTexPool(void*, unsigned int);
 void fn_80128668(void*);
 extern void* lbl_8055BF34;
 s32 getActiveWindowMenuIndex(void);
@@ -492,7 +492,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     soundEntryTable = 0;
     if (res == -1) {
         fn_8022D7C4(sp58, 0);
-        fn_80236074(archiveBuf, 0);
+        destroyDynoTexPool(archiveBuf, 0);
         movieSel.index = 0;
         movieSel.items = 0;
         movieSel.count = 0;
@@ -516,7 +516,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         return 0;
     }
     fn_8022D7C4(sp58, 0);
-    fn_80236074(archiveBuf, 0);
+    destroyDynoTexPool(archiveBuf, 0);
     movieSel.index = 0;
     movieSel.items = 0;
     movieSel.count = 0;
@@ -564,11 +564,11 @@ s32 fn_8024A16C(s32 object, s32 deleteFlag) {
 }
 
 /* Scalar deleting destructor for nw4hbm::snd::MemorySoundArchive: runs the base
- * subobject destructor (fn_80236074, deleteFlag 0) and, when deletingFlag > 0,
+ * subobject destructor (destroyDynoTexPool, deleteFlag 0) and, when deletingFlag > 0,
  * frees the object (fn_80128668 = operator delete, mode 3). Returns this_. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(long this_, long deletingFlag) {
     if (this_ != 0) {
-        fn_80236074((void*)this_, 0);
+        destroyDynoTexPool((void*)this_, 0);
         if (deletingFlag > 0) {
             fn_80128668((void*)this_);
         }
@@ -945,7 +945,7 @@ extern s32 fn_8024B8A4(void *, s32);
 extern s32 fn_8024B8CC(s32);
 extern s32 fn_8024B8D4(s32);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
-extern void fn_80236074(void *, unsigned int);
+extern void destroyDynoTexPool(void *, unsigned int);
 extern s32 lbl_802FA4FC[];
 extern char lbl_80343998[];
 extern s32 lbl_80498998[];
@@ -1078,13 +1078,13 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
                          config.words[2], config.words[0]);
     if (result != -1) {
         *output = result;
-        fn_80236074((char *)config.words + 0x64, -1);
+        destroyDynoTexPool((char *)config.words + 0x64, -1);
         config.words[12] = zero;
         config.words[13] = zero;
         config.words[14] = zero;
         return 1;
     }
-    fn_80236074((char *)config.words + 0x64, -1);
+    destroyDynoTexPool((char *)config.words + 0x64, -1);
     config.words[12] = zero;
     config.words[13] = zero;
     config.words[14] = zero;
@@ -1112,7 +1112,7 @@ void *fn_8024AFF8(void *object, s32 deleteFlag) {
     struct ArchiveSelector* self = (struct ArchiveSelector*)object;
 
     if (object != 0) {
-        fn_80236074(&self->soundArchive, -1);
+        destroyDynoTexPool(&self->soundArchive, -1);
         if (&self->entries != 0) {
             if (&self->entries != 0) {
                 self->entries = 0;
