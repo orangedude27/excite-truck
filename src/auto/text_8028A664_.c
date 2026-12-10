@@ -163,7 +163,7 @@ struct EfSettings {
     f32 spreadX;          /* +0x1C  how far a splat may drift from that point */
     f32 spreadY;          /* +0x20 */
     f32 spreadZ;          /* +0x24 */
-    f32 spawnScale;       /* +0x28  scales the spawn box (fn_8028F444) */
+    f32 spawnScale;       /* +0x28  scales the spawn box (computeEmitPosition) */
     f32 f2C;              /* +0x2C */
     f32 gravity;          /* +0x30  "Gravity" */
     f32 drag;             /* +0x34  "Drag", kept inside 0.0..1.0 */

@@ -952,7 +952,7 @@ extern float randFloatInRange(int, float, float);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_8028F444(float *arg0, const float *arg1, const float *arg2, const float *arg3, float farg0, float farg1) {
+void computeEmitPosition(float *arg0, const float *arg1, const float *arg2, const float *arg3, float farg0, float farg1) {
     float t0 = arg2[0];
     float h0 = randFloatInRange(0, -t0, t0);
     float a0 = arg1[0];
@@ -1245,7 +1245,7 @@ void fn_8028FAE4(void *emitter, int posA, float *basePos, float angle) {
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94))
         shouldEmit = 1;
     if (shouldEmit != 0) {
-        fn_8028F444(generatedPos, basePos,
+        computeEmitPosition(generatedPos, basePos,
                     (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), lbl_80564424);
@@ -1274,7 +1274,7 @@ void fn_8028FB98(void *emitter, int posA, float *basePos, float spread) {
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94))
         shouldEmit = 1;
     if (shouldEmit != 0) {
-        fn_8028F444(generatedPos, basePos,
+        computeEmitPosition(generatedPos, basePos,
                     (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), spread);
@@ -1302,7 +1302,7 @@ void emitJitteredEffectEntry(void *emitter, int param, float *basePos, float ang
         shouldEmit = 1;
     }
     if (shouldEmit != 0) {
-        fn_8028F444(pos, basePos, (float *)((char *)emitter + 0x10),
+        computeEmitPosition(pos, basePos, (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), lbl_80564424);
         range = *(float *)((char *)emitter + 0x2C);
