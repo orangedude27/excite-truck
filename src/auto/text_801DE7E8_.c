@@ -228,7 +228,9 @@ void closePopup(void) {
 
 #pragma small_data on
 
-/* Return the index of the given event/popup name in the 7-entry sEventNameTable name table, or 0 if not found. */
+/* Return the index of the given event/popup name ("none", "nice_landing",
+ * "morph_enabled", "morph_activated", "excite_turbo", "excite_jump",
+ * "excite_overheat") in the 7-entry sEventNameTable, or 0 if not found. */
 unsigned int findEventNameIndex(const char *name) {
     extern const char *sEventNameTable[7];
     extern int stricmp(const char *, const char *);
