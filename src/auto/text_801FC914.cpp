@@ -1064,42 +1064,46 @@ static inline void SwapEndianRecords_801FE1D8(unsigned char *b, int count) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void swapArchiveEndianSmall(void *arg0, unsigned char *p)
+extern "C" void swapArchiveEndianSmall(void *unused, unsigned char *block)
 {
+    /* Byte-swap a 0x348-byte archive block in place: mirror-reverse the 16 bytes at
+     * +0x2c, byte-reverse each 32-bit word of the 32 0x18-byte records starting at
+     * +0x3c (SwapEndianRecords_801FE1D8), then byte-swap the final three words at
+     * +0x33c. `unused` (the block's owner/tag) is never read. */
     unsigned char a;
-    a = p[0x2c] & 0xFFFFFFFFu;
-    p[0x2c] = p[0x3b];
-    p[0x3b] = a;
-    a = p[0x2d];
-    p[0x2d] = p[0x3a];
-    p[0x3a] = a;
-    a = p[0x2e];
-    p[0x2e] = p[0x39];
-    p[0x39] = a;
-    a = p[0x2f];
-    p[0x2f] = p[0x38];
-    p[0x38] = a;
-    a = p[0x30];
-    p[0x30] = p[0x37];
-    p[0x37] = a;
-    a = p[0x31];
-    p[0x31] = p[0x36];
-    p[0x36] = a;
-    a = p[0x32];
-    p[0x32] = p[0x35];
-    p[0x35] = a;
-    a = p[0x33];
-    p[0x33] = p[0x34];
-    p[0x34] = a;
-    SwapEndianRecords_801FE1D8(p + 0x3c, 0x20);
+    a = block[0x2c] & 0xFFFFFFFFu;
+    block[0x2c] = block[0x3b];
+    block[0x3b] = a;
+    a = block[0x2d];
+    block[0x2d] = block[0x3a];
+    block[0x3a] = a;
+    a = block[0x2e];
+    block[0x2e] = block[0x39];
+    block[0x39] = a;
+    a = block[0x2f];
+    block[0x2f] = block[0x38];
+    block[0x38] = a;
+    a = block[0x30];
+    block[0x30] = block[0x37];
+    block[0x37] = a;
+    a = block[0x31];
+    block[0x31] = block[0x36];
+    block[0x36] = a;
+    a = block[0x32];
+    block[0x32] = block[0x35];
+    block[0x35] = a;
+    a = block[0x33];
+    block[0x33] = block[0x34];
+    block[0x34] = a;
+    SwapEndianRecords_801FE1D8(block + 0x3c, 0x20);
     {
         unsigned char b, c, d, e, f;
-        b = p[0x33c] & 0xFFFFFFFFu; p[0x33c] = p[0x33f]; p[0x33f] = b;
-        d = p[0x33d]; p[0x33d] = p[0x33e]; p[0x33e] = d;
-        b = p[0x340]; p[0x340] = p[0x343]; p[0x343] = b;
-        e = p[0x341]; p[0x341] = p[0x342]; p[0x342] = e;
-        c = p[0x344]; p[0x344] = p[0x347]; p[0x347] = c;
-        f = p[0x345]; p[0x345] = p[0x346]; p[0x346] = f;
+        b = block[0x33c] & 0xFFFFFFFFu; block[0x33c] = block[0x33f]; block[0x33f] = b;
+        d = block[0x33d]; block[0x33d] = block[0x33e]; block[0x33e] = d;
+        b = block[0x340]; block[0x340] = block[0x343]; block[0x343] = b;
+        e = block[0x341]; block[0x341] = block[0x342]; block[0x342] = e;
+        c = block[0x344]; block[0x344] = block[0x347]; block[0x347] = c;
+        f = block[0x345]; block[0x345] = block[0x346]; block[0x346] = f;
     }
 }
 #pragma cplusplus on
