@@ -17,7 +17,7 @@ extern char lbl_80339468[];
 extern unsigned char pendingEntries[];
 extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
-extern int lbl_8055E99C;
+extern int gGroundMinX;
 extern int lbl_8055E9A0;
 extern unsigned short lbl_80442708[];
 extern float terrainWeights[];
@@ -92,7 +92,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     }
     divX = x / 32;
     divY = y / 32;
-    tileX = divX - lbl_8055E99C;
+    tileX = divX - gGroundMinX;
     remX = x - divX * 32;
     remZ = y - divY * 32;
     tileZ = divY - lbl_8055E9A0;
@@ -356,7 +356,7 @@ void fn_801DC32C(void *base)
   *((int *) (arg0 + 0x30)) += (int) arg0;
   memset(lbl_80442708, -1, 0x4800);
   lbl_8055E9A0 = 0;
-  lbl_8055E99C = 0;
+  gGroundMinX = 0;
   minX = 0;
   minZ = 0;
   maxX = 0;
@@ -392,17 +392,17 @@ void fn_801DC32C(void *base)
     swap32(node + 0x890);
     if (i == 0)
     {
-      lbl_8055E99C = (minX = (maxX = *((int *) (node + 0x808))));
+      gGroundMinX = (minX = (maxX = *((int *) (node + 0x808))));
       lbl_8055E9A0 = (minZ = (maxZ = *((int *) (node + 0x80C))));
     }
     else
     {
-      minX = lbl_8055E99C;
+      minX = gGroundMinX;
       if ((*((int *) (node + 0x808))) < minX)
       {
         minX = *((int *) (node + 0x808));
       }
-      lbl_8055E99C = minX;
+      gGroundMinX = minX;
       minZ = lbl_8055E9A0;
       if ((*((int *) (node + 0x80C))) < minZ)
       {
@@ -424,11 +424,11 @@ void fn_801DC32C(void *base)
   for (i = 0; i < (*((int *) (arg0 + 0x14))); i++)
   {
     node = (*((unsigned char **) (arg0 + 0x18))) + (i * 0x894);
-    if (((((*((int *) (node + 0x808))) < lbl_8055E99C) || ((*((int *) (node + 0x80C))) < lbl_8055E9A0)) || (((*((int *) (node + 0x808))) - lbl_8055E99C) >= 0x60)) || (((*((int *) (node + 0x80C))) - lbl_8055E9A0) >= 0x60))
+    if (((((*((int *) (node + 0x808))) < gGroundMinX) || ((*((int *) (node + 0x80C))) < lbl_8055E9A0)) || (((*((int *) (node + 0x808))) - gGroundMinX) >= 0x60)) || (((*((int *) (node + 0x80C))) - lbl_8055E9A0) >= 0x60))
     {
-      fn_802E317C(lbl_803393E0, (*((int *) (node + 0x808))) - lbl_8055E99C, (*((int *) (node + 0x80C))) - lbl_8055E9A0, 0x60, 0x60);
+      fn_802E317C(lbl_803393E0, (*((int *) (node + 0x808))) - gGroundMinX, (*((int *) (node + 0x80C))) - lbl_8055E9A0, 0x60, 0x60);
     }
-    ((unsigned short (*)[0x60]) lbl_80442708)[(*((int *) (node + 0x808))) - lbl_8055E99C][(*((int *) (node + 0x80C))) - lbl_8055E9A0] = i;
+    ((unsigned short (*)[0x60]) lbl_80442708)[(*((int *) (node + 0x808))) - gGroundMinX][(*((int *) (node + 0x80C))) - lbl_8055E9A0] = i;
   }
 
   for (i = 0; i < (*((int *) (arg0 + 0x1C))); i++)
@@ -828,7 +828,7 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
     roundedZ = lbl_80562B64 + z;
   }
   iz = (int) roundedZ;
-  tileX = (ix / 32) - lbl_8055E99C;
+  tileX = (ix / 32) - gGroundMinX;
   remX = ix - ((ix / 32) * 32);
   remZ = iz - ((iz / 32) * 32);
   tileZ = (iz / 32) - lbl_8055E9A0;
@@ -1137,7 +1137,7 @@ extern float groundHeightAt(void);
         p[2] = q[2];
     }
 }
-extern int lbl_8055E99C;
+extern int gGroundMinX;
 extern int lbl_8055E9A0;
 extern unsigned short lbl_80442708[];
 extern float lbl_80562B64, lbl_80562B84;
@@ -1176,7 +1176,7 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   }
   qx = ix / 32;
   qz = iz / 32;
-  tileX = qx - lbl_8055E99C;
+  tileX = qx - gGroundMinX;
   remX = ix - (qx * 32);
   remZ = iz - (qz * 32);
   tileZ = qz - lbl_8055E9A0;
@@ -1282,7 +1282,7 @@ float getGroundHeight(float worldX, float worldZ)
   }
   tileCoordX = cellX / 32;
   tileCoordZ = cellZ / 32;
-  mapX = tileCoordX - lbl_8055E99C;
+  mapX = tileCoordX - gGroundMinX;
   cellInTileX = cellX - (tileCoordX * 32);
   cellInTileZ = cellZ - (tileCoordZ * 32);
   mapZ = tileCoordZ - lbl_8055E9A0;
