@@ -42,7 +42,7 @@ extern s32 lbl_8055D40C;
 extern s32 lbl_8055D420;
 extern void **menuSaveObject;
 extern void **menuSoundObjectA;
-extern void **lbl_8055D41C;
+extern void **menuSoundObjectB;
 extern s32 menuVolumeHandle;
 
 void fn_802066C8(void*, u32);
@@ -142,7 +142,7 @@ void fn_8000CE60(void) {
     setSoundGroupVolume(lbl_80560218);
     menuSaveObject = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
     menuSoundObjectA = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);
-    lbl_8055D41C = (void**)createSoundObject((void*)(lbl_802FC058 + 0x164), 0);
+    menuSoundObjectB = (void**)createSoundObject((void*)(lbl_802FC058 + 0x164), 0);
     lbl_8055D420 = -1;
 }
 
@@ -161,11 +161,11 @@ extern "C" void releasePauseMenuUiResources(void) {
             p->release(1);
         menuSoundObjectA = NULL;
     }
-    p = (Object *)lbl_8055D41C;
+    p = (Object *)menuSoundObjectB;
     if (p != NULL) {
         if (p != NULL)
             p->release(1);
-        lbl_8055D41C = NULL;
+        menuSoundObjectB = NULL;
     }
     p = (Object *)menuSaveObject;
     if (p != NULL) {
@@ -210,14 +210,14 @@ void fn_8000D070(void) {
 void fn_8000D100(void) {
     /* Update the active UI/audio object, refresh mixer volume, then handle leave/escape flow. */
     u8 *obj;
-    if (lbl_8055D41C != NULL) {
+    if (menuSoundObjectB != NULL) {
         f32 volume = getEffectiveMasterVolume();
-        f32 *volumePtr = (f32*)((u8*)lbl_8055D41C + 8);
+        f32 *volumePtr = (f32*)((u8*)menuSoundObjectB + 8);
         if (volume != *volumePtr) {
-            *(u8*)((u8*)lbl_8055D41C + 0x4D) = 1;
+            *(u8*)((u8*)menuSoundObjectB + 0x4D) = 1;
             *volumePtr = volume;
         }
-        obj = (u8*)lbl_8055D41C;
+        obj = (u8*)menuSoundObjectB;
         obj[0x49] = 1;
         obj[0x4B] = 0;
         obj[0x4A] = 0;
