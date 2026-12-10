@@ -4,7 +4,7 @@
 extern int getTutorialLevel(void);
 extern int countTutorialContests(void);
 extern void findTutorialContest(int);
-extern int fn_8016208C(void);
+extern int countChallengeElements(void);
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -17,7 +17,7 @@ int fn_80257FB8(void) {
     int contestIndex = 0;
     while (contestIndex < contestCount) {
         findTutorialContest(contestIndex);
-        challengeTotal += fn_8016208C();
+        challengeTotal += countChallengeElements();
         if (tutorialLevel <= challengeTotal) return contestIndex;
         contestIndex++;
     }
@@ -41,7 +41,7 @@ void updateChallengeProgressUI(void) {
     accum = 0;
     for (i = 0; i < count; i++) {
         findTutorialContest(i);
-        width = fn_8016208C();
+        width = countChallengeElements();
         hideActiveWindowGroup(i + 10);
         hideActiveWindowGroup(i + 14);
         hideActiveWindowGroup(i + 18);

@@ -731,7 +731,7 @@ s32 fn_801615B4(s32 count) {
     goto test;
 body:
     findTutorialContest(index);
-    total = total + fn_8016208C();
+    total = total + countChallengeElements();
     index = index + 1;
 test:
     if (index < count) goto body;
@@ -1238,7 +1238,7 @@ extern char lbl_8032F72C[];
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 s32 fn_80161D50(void) {
-    /* Sum fn_8016208C over all items whose virtual test against "mandatory"
+    /* Sum countChallengeElements over all items whose virtual test against "mandatory"
      * (lbl_8032F72C) matches, iterating indices 0..countTutorialContests()-1. */
     register s32 itemCount;
     register s32 total;
@@ -1257,7 +1257,7 @@ loop:
     matched = ((Dummy_80161D50 *)*(void **)((u8 *)item + 0x20))->test(lbl_8032F72C, 0);
 #pragma cplusplus off
     if (matched != 0) {
-        total += fn_8016208C(*(s32 *)item);
+        total += countChallengeElements(*(s32 *)item);
     }
     index += 1;
 test_loop:
@@ -1278,7 +1278,7 @@ void fn_80161DE4(void) {
     s32 dataSize;
     dataSize = fn_801615B4(countTutorialContests() - 1);
     findTutorialContest(countTutorialContests() - 1);
-    dataSize = (s32)((char *)fn_8016208C() + dataSize);
+    dataSize = (s32)((char *)countChallengeElements() + dataSize);
     setIntOption(getCurrentIdentSlot() + 0xC, lbl_8055A0B0, dataSize + 1);
 }
 
@@ -1402,7 +1402,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma use_lmw_stmw off
-int fn_8016208C(void) {
+int countChallengeElements(void) {
     /* Count how many "challenge" elements ("challenge", lbl_8032F5DC) appear in
      * the contest parameter table returned by getContestSlotEntry (taking the contest
      * index left in r3 by the preceding findTutorialContest call). */
