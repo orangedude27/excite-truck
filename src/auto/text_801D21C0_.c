@@ -103,7 +103,7 @@ s32 fn_801D2C20(s32 arg0) {
 
 extern u8 lbl_80438898[];
 extern f32 sCurrentGameTime;
-extern void fn_801796CC(s32, f32 *, s32);
+extern void appendEventRecord(s32, f32 *, s32);
 #pragma scheduling invalid_target
 void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {
@@ -148,7 +148,7 @@ __repair_literal = 0;
     if ((*((s32 *) (entry + 8))) < __repair_literal)
     {
       temp.id = id;
-      fn_801796CC(10, (f32 *) (&temp), 0x20);
+      appendEventRecord(10, (f32 *) (&temp), 0x20);
       {
         s32 isType = 0;
         u32 type = *((u32 *) (object + 0x10));
@@ -370,7 +370,7 @@ typedef struct SoeventRecord {
     /* 0x0C */ Vec position; /* spawn point, relative to the vehicle */
 } SoeventRecord; /* size 0x18 */
 
-/* Payload of event 10 (fn_801796CC): a soevent spawn in world space. */
+/* Payload of event 10 (appendEventRecord): a soevent spawn in world space. */
 typedef struct SoeventSpawnInfo {
     /* 0x00 */ Vec position; /* where to spawn */
     /* 0x0C */ Vec velocity; /* the vehicle's velocity */
@@ -453,7 +453,7 @@ void reportSoeventSpawns(void) {
                 event.velocity.z = vehicle->velocity.z;
                 event.type = vehicle->type;
                 event.classId = record->classId;
-                fn_801796CC(10, (f32 *)&event, 0x20); /* EFX: spawn this soevent */
+                appendEventRecord(10, (f32 *)&event, 0x20); /* EFX: spawn this soevent */
             }
         }
     }

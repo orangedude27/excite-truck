@@ -1389,7 +1389,7 @@ extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C, lbl_8055E4E0;
 extern void fn_8017B4AC(void *, void *);
 extern float lbl_80561DA0, lbl_80561CDC, lbl_80561CD8;
 extern float lbl_80561DA4, lbl_80561DA8, lbl_80561CE4, lbl_80561D98, lbl_80561DAC;
-extern void fn_801796CC(int, void *, int);
+extern void appendEventRecord(int, void *, int);
 extern int randomInt(int, int);
 extern float lbl_80561CCC, lbl_80561D40, lbl_80561DB0;
 extern float lbl_80561D00, lbl_80561CF0, lbl_80561CF4, lbl_80561CF8;
@@ -1475,7 +1475,7 @@ void fn_80183E7C(void *arg0) {
         *(float *)(args + 4) = lbl_80561CD0;
         *(float *)(args + 8) = *(float *)(self + 0x25d0);
         *(int *)(args + 12) = -1;
-        fn_801796CC(4, args, 0x10);
+        appendEventRecord(4, args, 0x10);
         if (*(float *)(self + 0x2608) - *(float *)(self + 0x25e0) > lbl_80561D40) {
             *(float *)(self + 0x2608) = lbl_80561CAC;
             if (randomInt(4, 0xa) < 3) {
@@ -1488,7 +1488,7 @@ void fn_80183E7C(void *arg0) {
         *(float *)(args + 4) = lbl_80561CD0;
         *(float *)(args + 8) = *(float *)(self + 0x25d0);
         *(int *)(args + 12) = -1;
-        fn_801796CC(4, args, 0x10);
+        appendEventRecord(4, args, 0x10);
         {
             float current = *(float *)(self + 0x2608);
             float target = *(float *)(self + 0x25e0);

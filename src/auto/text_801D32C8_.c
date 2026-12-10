@@ -594,7 +594,7 @@ extern void updateNodeTransform();
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801D4294(void *, void *);
 extern void fn_8017D2C8();
-extern void fn_801796CC();
+extern void appendEventRecord();
 #pragma processor 750
 void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     fn_8017D2C8(arg0, arg1, arg2);
@@ -615,7 +615,7 @@ void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         tmp[5] = *(float *)((char *)arg4 + 0x120);
         *(short *)((char *)tmp + 0x18) = *(short *)((char *)arg4 + 0x6C);
         *(int *)((char *)tmp + 0x1C) = *(int *)((char *)arg0 + 0x238);
-        fn_801796CC(10, tmp, (char *)&tmp[8] - (char *)tmp);
+        appendEventRecord(10, tmp, (char *)&tmp[8] - (char *)tmp);
     }
     if (*(int *)((char *)arg0 + 0x230) == 2 && *(void **)((char *)arg0 + 0x22C) != arg4 && arg4 != 0) {
         int is_car = 0;

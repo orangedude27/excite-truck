@@ -1593,7 +1593,7 @@ struct ActionGroup {
         int value;                      // what this threshold is worth
     };
     extern float PSVECDotProduct(float *, float *);
-    extern void fn_801796CC(int, void *, int);
+    extern void appendEventRecord(int, void *, int);
     struct GroupRecord record;
     float inZ;
     float inY;
@@ -1639,7 +1639,7 @@ threshold_loop:
             ((char *)((struct ActionGroup *)group)->thresholds + offset);
         if (length < step->limit) return;  // the object is not moving fast enough
         record.value = step->value;
-        fn_801796CC(10, &record, 32);
+        appendEventRecord(10, &record, 32);
     }
     offset += 8;
     sent += 1;
@@ -1892,7 +1892,7 @@ int fn_801D67E8(int effect) {
 void updateTrackEffectASE(void *arg0) {
     extern int gFrameCount;
     extern void invalidateIndex(void *);
-    extern void fn_801796CC(int, void *, int);
+    extern void appendEventRecord(int, void *, int);
     struct MessageData {
         float values[6];
         int unk18;
@@ -1914,7 +1914,7 @@ void updateTrackEffectASE(void *arg0) {
         messageData.values[5] = *(float *)((char *)arg0 + 0x28);
         invalidateIndex((char *)&messageData + 0x18);
         messageData.unk1C = *(int *)((char *)arg0 + 0x2C);
-        fn_801796CC(10, messageData.values, 0x20);
+        appendEventRecord(10, messageData.values, 0x20);
         if (elapsedTicks >= *(int *)((char *)arg0 + 8)) {
             *(int *)((char *)arg0 + 4) = 3;
         }
@@ -3611,7 +3611,7 @@ int fn_801D8518(int effect) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801796CC(int, void *, int);
+extern "C" void appendEventRecord(int, void *, int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -3622,7 +3622,7 @@ extern "C" void fn_801D8544(void *stream) {
     remaining = gFrameCount - (*(int *)((char *)stream + 0x10) + *(int *)((char *)stream + 0xC));
     if (*(int *)((char *)stream + 4) == 2 && remaining > 0) {
         data = *(int *)((char *)stream + 0x14);
-        fn_801796CC(0xB, &data, 4);
+        appendEventRecord(0xB, &data, 4);
         if (remaining >= *(int *)((char *)stream + 8)) {
             *(int *)((char *)stream + 4) = 3;
         }

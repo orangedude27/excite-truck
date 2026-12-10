@@ -1642,7 +1642,7 @@ char fn_801796C4(void) {
 }
 
 #pragma dont_inline on
-long fn_801796CC(long eventType, long payload, long size) {
+long appendEventRecord(long eventType, long payload, long size) {
     /* Append a tagged EFX event record (type + payload) to this event-log buffer; returns the offset used. */
     #define AppendEvent fn_8017873C /* appends a tagged payload to a growable event buffer */
     #define sEventBuffer lbl_80430870 /* EFX event-log buffer */

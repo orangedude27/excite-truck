@@ -1098,7 +1098,7 @@ extern float lbl_805624AC, lbl_805624DC, lbl_805624E0, lbl_805624E4;
 #pragma scheduling on
 extern "C" void updateObstacle(void *arg0) {
     extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
-    extern void fn_801796CC(int, void *, int);
+    extern void appendEventRecord(int, void *, int);
     struct Work {
         float first[3];
         float second[3];
@@ -1256,7 +1256,7 @@ extern "C" void updateObstacle(void *arg0) {
         work.output.z += *(float *)(p + 0x9c);
         work.object = arg0;
         work.flag = *(unsigned char *)(p + 0x234);
-        fn_801796CC(9, &work.output, 0x14);
+        appendEventRecord(9, &work.output, 0x14);
     }
     *(int *)(p + 0x1e4) = 0;
 }
@@ -1801,7 +1801,7 @@ typedef struct { u8 pad[0x254]; s32 unk_0x254; } Mesh_801ACF94;
 extern int lbl_8055E5EC, lbl_8055E5F0;
 extern float lbl_8056247C, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
-extern void fn_801796CC(int, void *, int);
+extern void appendEventRecord(int, void *, int);
 #pragma scheduling invalid_target
 /* Each frame: transform the shared fence rope's point cloud, then emit every post's slice of it (prevPost->pointIndex..pointIndex) as EFX event type 6. */ void emitFenceRopeMeshEvents(void)
 {
@@ -1883,7 +1883,7 @@ extern void fn_801796CC(int, void *, int);
           eventFloats += 3;
         }
 
-        fn_801796CC(6, event, 0x54);
+        appendEventRecord(6, event, 0x54);
       }
       postPtr++;
       postIndex++;

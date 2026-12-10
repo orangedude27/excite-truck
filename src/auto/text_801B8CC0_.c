@@ -23,7 +23,7 @@ extern void fn_8017B4AC(void *, void *);
 extern void fn_8018ADA4(void *, float);
 extern void applySpringForce(void *);
 extern void Abend_Log(const char *, ...);
-extern long fn_801796CC(long, long, long);
+extern long appendEventRecord(long, long, long);
 extern float PSVECDotProduct(const float *, const float *);
 extern void fn_8018381C(void *);
 extern void fn_80189C64(void *, void **);
@@ -604,15 +604,15 @@ float __repair_top_1;
     frame.work.sp20[1] = param1;
     frame.work.sp20[2] = top;
   }
+  word2 = copySrc[2];
   word0 = copySrc[0];
   word1 = copySrc[1];
-  word2 = copySrc[2];
   ((unsigned int *) frame.work.sp8)[0] = word0;
   ((unsigned int *) frame.work.sp8)[1] = word1;
-  ((unsigned int *) frame.work.sp8)[2] = word2;
-  ((unsigned int *) frame.work.sp68)[0] = word0;
+  ((unsigned int *) frame.work.sp68)[0] = (copySrc[0]);
   ((unsigned int *) frame.work.sp68)[1] = word1;
-  ((unsigned int *) frame.work.sp68)[2] = word2;
+  ((unsigned int *) frame.work.sp8)[2] = word2;
+  ((unsigned int *) frame.work.sp68)[2] = (copySrc[2]);
   ((void (*)(float *, int, int *, float *)) fn_801B8CC0)(frame.work.sp14, *((int *) (((unsigned char *) (*((void **) (((unsigned char *) arg0) + 0x2754)))) + 0x59c)), &lbl_8055A918, frame.work.sp8);
   out0 = frame.work.sp14[0];
   sum = lbl_80562778;
@@ -823,7 +823,7 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
         event.p[3] = carWorld.x;
         event.p[4] = carWorld.y;
         event.p[5] = carWorld.z;
-        fn_801796CC(6, (long)&event, 0x54);
+        appendEventRecord(6, (long)&event, 0x54);
         ((void (*)(void *))fn_80189C64)(car);
         ((void (*)(void *))fn_80189C64)(car->player);
     }

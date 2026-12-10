@@ -55,7 +55,7 @@ extern f32 PSVECDotProduct(void *, void *);
 extern f32 PSVECMag(void *);
 extern s32 gFrameCount;
 extern void fn_8017B6D4(void *, void *, void *);
-extern void fn_801796CC(s32, void *, s32);
+extern void appendEventRecord(s32, void *, s32);
 extern void fn_801B5360(s32, void *, s32);
 extern void fn_801B85E0(void *, void *, void *, void *);
 extern void fn_801B3084(void *, void *, void *, void *);
@@ -176,7 +176,7 @@ int fn_801B3390(void) {
 }
 
 #pragma use_lmw_stmw off
-/* Copy 0x38 bytes from src into a local buffer and pass them to fn_801796CC; returns the size copied. */
+/* Copy 0x38 bytes from src into a local buffer and pass them to appendEventRecord; returns the size copied. */
 s32 fn_801B3398(void* src) {
     Unk801B3398 local;
     s32 t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
@@ -198,7 +198,7 @@ s32 fn_801B3398(void* src) {
     local.unk_0x10 = t4; local.unk_0x14 = t5; local.unk_0x18 = t6; local.unk_0x1C = t7;
     local.unk_0x20 = t8; local.unk_0x24 = t9; local.unk_0x28 = t10; local.unk_0x2C = t11;
     local.unk_0x30 = t12; local.unk_0x34 = t13;
-    fn_801796CC(1, &local, 0x38);
+    appendEventRecord(1, &local, 0x38);
     return 0x38;
 }
 #pragma push
@@ -361,7 +361,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     }
     ev.kind = arg5;
     ev.id = *((s32 *) (((u8 *) r31) + 0x1EC));
-    fn_801796CC(1, (0, &ev), 0x38);
+    appendEventRecord(1, (0, &ev), 0x38);
     cp1.d0 = s->d0;
     cp1.w0 = s->w0;
     cp1.d1 = s->d1;
@@ -379,7 +379,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
       ev.a.y *= lbl_80562620;
       ev.a.z *= lbl_80562620;
       ev.id = *((s32 *) (((u8 *) r26) + 0x1EC));
-      fn_801796CC(1, (0, &ev), 0x38);
+      appendEventRecord(1, (0, &ev), 0x38);
       cp2.d0 = s->d0;
       cp2.w0 = s->w0;
       cp2.d1 = s->d1;
@@ -415,7 +415,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e20.p.z = z;
     e20.s = *((s16 *) ((*((u8 **) (((u8 *) arg0) + 4))) + 0x6C));
     e20.id = (r31 != 0) ? (*((s32 *) (((u8 *) r31) + 0x1EC))) : (-1);
-    fn_801796CC(0, &e20, 0x20);
+    appendEventRecord(0, &e20, 0x20);
   }
   if (((r31 != 0) && (arg5 < 8)) && (((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] < gFrameCount))
   {
@@ -449,7 +449,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e30.dot = d;
     e30.id = *((s32 *) (((u8 *) r31) + 0x1EC));
     e30.kind = arg5;
-    fn_801796CC(5, &e30, 0x30);
+    appendEventRecord(5, &e30, 0x30);
     ((s32 *) lbl_80435C50)[*((s32 *) (((u8 *) r31) + 0x1EC))] = gFrameCount;
   }
   if ((r31 != (s->w4 * 0)) && (arg5 == 0x6D))

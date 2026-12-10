@@ -1137,7 +1137,7 @@ extern "C" void resetTruckSlipState(void *truck) {
 float PSVECSquareDistance(float *, float *);         /* extern */
 void *__AXFXGetLfoSinTable_801769CC();              /* extern */
 void *getRegisteredObject(int);                             /* extern */
-int fn_801796CC(int, float *, int);       /* extern */
+int appendEventRecord(int, float *, int);       /* extern */
 int fn_80189BDC(float, float, float, float, float, float);      /* extern */
 int fn_8018A174(void *);                        /* extern */
 void fn_8018F76C(void *, int);                   /* extern */
@@ -1699,7 +1699,7 @@ loop_80:
                                     spDC = temp_f1_11 + M2C_FIELD(arg0, float *, 0x68);
                                     fn_8017B6D4(arg0, spE0, &spD4, temp_f1_11, temp_f2_7);
                                     spEC = M2C_FIELD(arg0, short *, 0x6C);
-                                    fn_801796CC(7, &spD4, 0x1C);
+                                    appendEventRecord(7, &spD4, 0x1C);
                                 }
                                 if ((temp_r21 >= 8) && (temp_r21 <= 0xB) && (randomInt(4, 0xA) < 5)) {
                                     fn_8018F76C(arg0, temp_r21 - 8);
