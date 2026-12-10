@@ -100,7 +100,7 @@ extern char lbl_8055E839;
 extern s32 lbl_8055E828;
 extern s32 lbl_8055E81C;
 extern s32 lbl_8055E820;
-extern s32 lbl_8055E824;
+extern s32 sSelectedSlot;
 extern char lbl_8055E838;
 extern u8 sDebugTimelineFlag;
 extern u8 sSampleMusicFlag;
@@ -3279,10 +3279,10 @@ int fn_801C957C(int enabled)
     if (enabled != 0) {
         strcpy(consoleLine, lbl_8055AA44);
         table = (u8 *)lbl_80337474;
-        table[lbl_8055E824] = 0x1E;
+        table[sSelectedSlot] = 0x1E;
     } else {
         table = (u8 *)lbl_80337474;
-        table[lbl_8055E824] = 0xFF;
+        table[sSelectedSlot] = 0xFF;
     }
     lbl_8055E838 = enabled;
     return (int)table;
@@ -3403,27 +3403,27 @@ void resetTypeTableSelection(void) {
     index = 0;
     for (scanCount = 0; scanCount < 11; scanCount++) {
         if (tablePtr[0] == 0xFF) {
-            lbl_8055E824 = index;
+            sSelectedSlot = index;
             break;
         } else {
             tempIndex1 = index + 1;
             if (tablePtr[1] == 0xFF) {
-                lbl_8055E824 = tempIndex1;
+                sSelectedSlot = tempIndex1;
                 break;
             } else {
                 tempIndex2 = tempIndex1 + 1;
                 if (tablePtr[2] == 0xFF) {
-                    lbl_8055E824 = tempIndex2;
+                    sSelectedSlot = tempIndex2;
                     break;
                 } else {
                     tempIndex3 = tempIndex2 + 1;
                     if (tablePtr[3] == 0xFF) {
-                        lbl_8055E824 = tempIndex3;
+                        sSelectedSlot = tempIndex3;
                         break;
                     } else {
                         tempIndex4 = tempIndex3 + 1;
                         if (tablePtr[4] == 0xFF) {
-                            lbl_8055E824 = tempIndex4;
+                            sSelectedSlot = tempIndex4;
                             break;
                         } else {
                             tablePtr += 5;
