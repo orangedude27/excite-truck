@@ -6,7 +6,7 @@
 /* --- Named overlay quads -------------------------------------------
  * A list of 0xB4-byte textured quads hangs off lbl_8055F014: createOverlayQuad
  * creates one from a texture name, fn_8022F2FC finds it by name,
- * fn_8022F364/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
+ * addBackgroundQuad/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
  * one.  gCurrentQuad holds the "current" settings a quad is copied in and
  * out of (setCurrentOverlayQuad / copyCurrentOverlayQuad).
  */
@@ -49,7 +49,7 @@ typedef struct OverlayQuad {
 } OverlayQuad;
 
 /* One node of the background-quad list whose head is lbl_8055F014; the allocator
- * tag lbl_803403CC names these "gBack tracker".  fn_8022F364 links a node in at
+ * tag lbl_803403CC names these "gBack tracker".  addBackgroundQuad links a node in at
  * the end, fn_8022F77C unlinks one by payload and frees it. */
 typedef struct QuadNode {
     void *payload;         /* 0x00: the OverlayQuad this node tracks */
@@ -153,7 +153,7 @@ int getCurrentUIContext(void);
 void transformPoint(void *, void *, int);
 /* Add an overlay quad to the global list (lbl_8055F014). Each 0xC-byte
  * "gBack tracker" node (lbl_803403CC) holds {payload, refCount, next}. */
-void fn_8022F364(void *quad) {
+void addBackgroundQuad(void *quad) {
     void *node;
     if (quad == 0) return;
     node = lbl_8055F014;
@@ -328,7 +328,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
     } else {
         copyCurrentOverlayQuad(quad);
     }
-    fn_8022F364(quad);
+    addBackgroundQuad(quad);
     return quad;
 }
 #pragma use_lmw_stmw reset
