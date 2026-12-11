@@ -4399,9 +4399,11 @@ extern "C" void fn_8015E4C4(Unk801577F0V* container, s8 active) {
     container->m54 = active;
 }
 
-extern "C" void BonusGroup_updateSlotValue(Unk801577F0V* container, s32 param, f32 value) {
-    /* Dispatches a (s32, f32) virtual call to each child entry when this container is active. */
-    // Note: six leading virtual entries place Call at the target's 0x20 slot.
+extern "C" void BonusGroup_updateSlotValue(ArrayTracker *group, s32 slot, f32 value) {
+    /* While the group takes part in scoring (mActive), forward tracker slot 0x20
+       (updateBonusSlotValue: record value in slot[slot]'s hold window) to every
+       tracker in the array. */
+    // Note: six leading virtual entries place the call at the target's 0x20 slot.
     struct Entry {
         virtual void v0();
         virtual void v1();
@@ -4409,16 +4411,16 @@ extern "C" void BonusGroup_updateSlotValue(Unk801577F0V* container, s32 param, f
         virtual void v3();
         virtual void v4();
         virtual void v5();
-        virtual void Call(s32, f32);
+        virtual void updateBonusSlotValue(s32 slot, f32 value);  /* 0x20 */
     };
-    if (container->m54 != 0) {
+    if (group->mActive != 0) {
         s32 byteOffset;
         s32 index;
         index = 0;
         byteOffset = 0;
-        while (index < *(s32*)((u8*)container + 8)) {
-            void* entry = *(void**)((u8*)*(void**)((u8*)container + 4) + byteOffset);
-            ((Entry*)entry)->Call(param, value);
+        while (index < group->mCount) {
+            void* entry = *(void**)((u8*)group->mTrackers + byteOffset);
+            ((Entry*)entry)->updateBonusSlotValue(slot, value);
             byteOffset += 4;
             index++;
         }
