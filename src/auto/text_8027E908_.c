@@ -1870,7 +1870,7 @@ extern "C" FN81138_RET fn_80281138(void) {
 #pragma scheduling on
 
 #pragma cplusplus on
-extern "C" unsigned char lbl_80348678[];
+extern "C" unsigned char sUiListStateVtable[];
 extern "C" unsigned char lbl_8055F6A0;
 extern "C" int lbl_802FA848;
 extern "C" int lbl_804B2FF8;
@@ -1927,8 +1927,8 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     void *ret = ((void *(*)(void *))item->vtable[5])(item);
     int flag = ((volatile unsigned char *)arg2)[0xE];
     *(volatile void **)(sp + 0xAB8) = ret;
-    *(volatile void **)(sp + 0x230) = lbl_80348678;
-    *(volatile void **)(sp + 0x234) = lbl_80348678 + 0x50;
+    *(volatile void **)(sp + 0x230) = sUiListStateVtable;
+    *(volatile void **)(sp + 0x234) = sUiListStateVtable + 0x50;
     *(volatile int *)(sp + 0x248) = 0;
     *(volatile void **)(sp + 0x270) = (void *)(sp + 0x27C);
     *(volatile int *)(sp + 0x278) = 10;
@@ -2420,8 +2420,8 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     *(volatile unsigned char *)(sp + 0x270) = (unsigned char)(f30 != f31);
     {
         int value = *(volatile int *)(sp + 0x250);
-        *(volatile void **)(sp + 0x230) = lbl_80348678;
-        *(volatile void **)(sp + 0x234) = lbl_80348678 + 0x50;
+        *(volatile void **)(sp + 0x230) = sUiListStateVtable;
+        *(volatile void **)(sp + 0x234) = sUiListStateVtable + 0x50;
         *(volatile int *)&gActiveUiListState = 0;
         if (value != 0) fn_80128668();
         *(volatile int *)(sp + 0x270) = 0;
@@ -2439,7 +2439,7 @@ extern int fn_8025C204(int);
 extern unsigned char lbl_8055F684;
 extern void *lbl_8055F698;
 extern int gActiveUiListState;
-extern unsigned char lbl_80348678[];
+extern unsigned char sUiListStateVtable[];
 extern unsigned int lbl_804B30D8[];
 int fn_802837D4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
@@ -2530,7 +2530,7 @@ void *destroyUiListState(void *self, int shouldFree) {
     void *next;
     void *ownedField;
     if (self != 0) {
-        base = lbl_80348678;
+        base = sUiListStateVtable;
         next = (char *)base + 0x50;
         *(void **)self = base;
         *(void **)((char *)self + 4) = next;
