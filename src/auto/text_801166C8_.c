@@ -4047,7 +4047,7 @@ void fn_8011C3A8(s32 buffer, void *state, s32 baseCount, u32 width, s32 elemBits
  * the mask shifting along with every byte written.  Once one run is used up
  * the choice no longer matters, so the rest of the other run is copied
  * without reading the mask at all - which is why the number of mask bits the
- * merge needed is returned: fn_8011C4A0 only has to skip that many bits of
+ * merge needed is returned: decodePermutation16 only has to skip that many bits of
  * the stream it is decoding, not one per output byte. */
 s32 mergePermutationRuns(u32 mask, u8 *dst, u8 *run0, u8 *run1, s32 count) {
     s32 left0;
@@ -4114,7 +4114,7 @@ merge:
    table values lbl_80329DA8[code] / lbl_802F6990[code] to *arg1 / *arg2, then decodes a
    16-byte permutation into arg3 (using mergePermutationRuns to merge run pairs). arg0 is the reader,
    whose next/value/count are updated on exit. */
-void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
+void decodePermutation16(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
     u8 buffers[0x20];
     const u8 *var_r31;
     u32 var_r30;
@@ -4530,23 +4530,23 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
 void fn_8011CD78(void* table, void* bits) {
     /* Decode one pattern from the shared bitstream into this table: pattern pointer
      * at +0x24, extra bit count at +0x20, 16-byte permutation at +0x10. */
-    fn_8011C4A0((s32)bits, (s32)((u8*)table + 0x24), (s32)((u8*)table + 0x20), (s32)((u8*)table + 0x10));
+    decodePermutation16((s32)bits, (s32)((u8*)table + 0x24), (s32)((u8*)table + 0x20), (s32)((u8*)table + 0x10));
 }
 
 #pragma pop
-/* Decodes 16 entries into workBuffer slices via fn_8011C4A0, decodes one final entry into objectBase fields, and clears the work-buffer flag at +0x180. */
+/* Decodes 16 entries into workBuffer slices via decodePermutation16, decodes one final entry into objectBase fields, and clears the work-buffer flag at +0x180. */
 void fn_8011CD90(s32 objectBase, s32 bitReader, s32 workBuffer) {
     s32 outputPtr = workBuffer;
     register s32 secondTablePtr = workBuffer + 0x100;
     s32 firstTablePtr = workBuffer + 0x140;
     u32 i;
     for (i = 0; i < 0x10; i++) {
-        fn_8011C4A0(bitReader, firstTablePtr, secondTablePtr, outputPtr);
+        decodePermutation16(bitReader, firstTablePtr, secondTablePtr, outputPtr);
         outputPtr += 0x10;
         secondTablePtr += 4;
         firstTablePtr += 4;
     }
-    fn_8011C4A0(bitReader, objectBase + 0x24, objectBase + 0x20, objectBase + 0x10);
+    decodePermutation16(bitReader, objectBase + 0x24, objectBase + 0x20, objectBase + 0x10);
     *(s32 *)(workBuffer + 0x180) = 0;
 }
 
@@ -9898,4 +9898,4 @@ extern f64 fn_8002EFBC(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
-extern void fn_8011C4A0(s32, s32, s32, s32);
+extern void decodePermutation16(s32, s32, s32, s32);
