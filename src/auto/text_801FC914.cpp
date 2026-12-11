@@ -1702,14 +1702,14 @@ extern "C" void fn_801FF260(void *obj) {
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
 extern "C" int fn_801FF2B0(void) { return 3; }
 
-extern "C" void addLargeDronePathSegment(void* manager, int record, int name) {
+/* Append a drone path segment to the large DroneManager: build the next segment from the spawn record, file it under its name in the manager's pool table, and count it. Past 64 segments the game panics on the limit. */ extern "C" void addLargeDronePathSegment(void* manager, int spawnRecord, int poolName) {
  // Append a drone path segment to a DroneManager: build the next segment of its
  // list from the spawn record, file it under its name in the manager's pool
  // table, and count it.  Past 64 segments the game logs the limit overflow and
  // writes the segment anyway.
  char* mgr = (char*)manager;
  if (DMGR_PATH_COUNT(mgr) >= DMGR_PATH_MAX) Abend_Panic(STR_PATH_DRONE_LIMIT);
- initDronePathSegment(DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)), record, name);
+ initDronePathSegment(DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)), spawnRecord, poolName);
  addDroneToPool(DMGR_POOLS(mgr), DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)));
  ++DMGR_PATH_COUNT(mgr);
 }
