@@ -738,18 +738,18 @@ extern void freeNewArrayBlock(void *);
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-void markRaceResultsWithActiveCar(void) {
+/* End-of-race pass: mark each RaceResultTable record that took part and whose CarMgr car record is active with the 0x2 flag bit at +0xE. */ void markRaceResultsWithActiveCar(void) {
     /* For each active/result entry, set the flag bit at +0xE when the entry and its indexed query both pass. */
     int *tableBase = lbl_80435780;
-    int entryOffset = 0;
+    int byteOffset = 0;
     int index = 0;
 
     while (index < tableBase[0x3C0 / 4]) {
-        char *entry = (char *)gRaceResultTable[0] + entryOffset;
-        if (isRaceResultActive(entry) && *getCarRecord(index)) {
-            *(unsigned short *)(entry + 0xE) |= 2;
+        char *result = (char *)gRaceResultTable[0] + byteOffset;
+        if (isRaceResultActive(result) && *getCarRecord(index)) {
+            *(unsigned short *)(result + 0xE) |= 2;
         }
-        entryOffset += 0x1C;
+        byteOffset += 0x1C;
         index++;
     }
 }
