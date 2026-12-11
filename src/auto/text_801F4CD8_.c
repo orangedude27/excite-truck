@@ -1501,28 +1501,28 @@ void *fn_801F7090(void *pool) {
 extern void releaseClothEntry(void *);
 extern void fn_801F6880(void *);
 /* Destroy each of the count-at-+0x120 entries (stride 0x48) in this array, clear the count, and optionally free the block. */
-FN_801F70D0_RETURN releaseFabricGroup(void *arg0, int arg1) {
+/* Destroy the third cloth-system pool: release each of the ClothEntry records stored 0x48 bytes apart (count at +0x120), clear the count, and free the pool itself when freeGroup > 0. */ FN_801F70D0_RETURN releaseFabricGroup(void *group, int freeGroup) {
     void *entry;
-    int i;
+    int entryIndex;
 
-    if (arg0 != 0) {
-        entry = arg0;
-        i = 0;
+    if (group != 0) {
+        entry = group;
+        entryIndex = 0;
         goto check;
     loop:
         releaseClothEntry(entry);
         entry = (char *)entry + 0x48;
-        i++;
+        entryIndex++;
     check:
-        if (i < *(int *)((char *)arg0 + 0x120)) {
+        if (entryIndex < *(int *)((char *)group + 0x120)) {
             goto loop;
         }
-        *(int *)((char *)arg0 + 0x120) = 0;
-        if (arg1 > 0) {
-            fn_80128668(arg0);
+        *(int *)((char *)group + 0x120) = 0;
+        if (freeGroup > 0) {
+            fn_80128668(group);
         }
     }
-    return arg0;
+    return group;
 }
 
 extern void getWindVector(float *);
