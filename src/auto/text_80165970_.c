@@ -65,7 +65,7 @@ public:
 extern float GetPlayerProgressTimer(void);
 extern int *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(int);
-extern void fn_80165FAC(void);
+extern void loadOrbitTuning(void);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern int getDifficultySettingString(const char *);
@@ -316,7 +316,7 @@ extern "C" void loadTuningParams(void **arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_80165FAC(void) {
+extern "C" void loadOrbitTuning(void) {
     /* Load the orbit value file, resolve the active orbit subtable, then load its parameters. */
     class Obj {
     public:
@@ -569,7 +569,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   float value;
   int notDefault;
   lbl_8055E324 = fn_801659D0((int) config);
-  fn_80165FAC();
+  loadOrbitTuning();
   obj = *((void **) (((char *) getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
   value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&gTuningParams)) + 0xC)));
   *((float *) (((char *) (&gTuningParams)) + 0xC)) = value;
