@@ -2533,12 +2533,12 @@ extern "C" void fn_80148324(void *obj, s32 name) {
 }
 
 /* Find a 0x28-byte table entry by case-insensitively matching its name string. */
-extern "C" void *findArtEntry(s32 name, s32 table, void *unused) {
+extern "C" void *findArtEntry(s32 entryName, s32 artTable, void *owner) {
     s32 offset = 0;
     s32 i = 0;
-    while (i < *(s32 *)((u8 *)table + 4)) {
-        if (stricmp(*(const char **)(*(u32 *)table + offset), (const char *)name) == 0) {
-            return (void *)(*(u32 *)table + i * 0x28);
+    while (i < *(s32 *)((u8 *)artTable + 4)) {
+        if (stricmp(*(const char **)(*(u32 *)artTable + offset), (const char *)entryName) == 0) {
+            return (void *)(*(u32 *)artTable + i * 0x28);
         }
         offset += 0x28;
         i++;
