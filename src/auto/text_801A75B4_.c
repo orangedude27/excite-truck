@@ -9,7 +9,6 @@ struct Entry_801A75B4 { const char *name; char pad[20]; };
 typedef struct InputBindingName {
     int words[8];
 } InputBindingName;
-typedef InputBindingName F801A9050Zero; /* temporary alias, dropped once the use site is renamed */
 extern float fn_801A7F98();
 extern float lbl_80562458;
 extern const float lbl_80562468;
