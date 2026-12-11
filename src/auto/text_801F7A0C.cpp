@@ -260,7 +260,7 @@ extern "C" void destroyStageAnimList(void **);
 extern "C" void fn_80204020(void);
 extern "C" void freeNewArrayBlock(void *);
 extern "C" void fn_801FA0B0(void **);
-extern "C" void fn_801F9A24(F92Node **);
+extern "C" void destroyPlacedObjectList(F92Node **);
 extern "C" s32 applyStaticGobActiveEvent(void *);
 extern "C" void destroyStageSoundList(void **);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
@@ -1699,7 +1699,7 @@ get_cur:
  * starting with its first child; the chain itself is left linked, only its
  * members are destroyed. */
 extern "C" void fn_801F99CC(F92Obj *parent) {
-    /* The same dispatch table as in fn_801F9A24: it is kept at +0x108, so a base
+    /* The same dispatch table as in destroyPlacedObjectList: it is kept at +0x108, so a base
      * class of that size reaches it, and its first declared virtual is the table's
      * slot 8 - the destructor, called with the delete flag set. */
     class DispatchPad {
@@ -1724,7 +1724,7 @@ extern "C" void fn_801F99CC(F92Obj *parent) {
 /* Destroy every placed object on the list whose head is *list: an object first
  * loses the child chain hanging off its +0x24 link (fn_801F99CC), then itself,
  * and the list head is cleared once the walk is done. */
-extern "C" void fn_801F9A24(F92Node **list) {
+extern "C" void destroyPlacedObjectList(F92Node **list) {
     /* A placed object keeps its dispatch table at +0x108; MWCC reaches it through
      * a base class of that size, whose first declared virtual is the table's slot
      * 8 - the destructor, called here with the delete flag set. */
@@ -1960,7 +1960,7 @@ extern "C" void shutdownStaticGobSubsystem(void) {
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobListDrawLast);
     destroyStageAnimList((void **)&sStageAnimList);
     destroyStageAnimList((void **)&lbl_8055EC60);
-    fn_801F9A24((F92Node **)&placedObjectList);
+    destroyPlacedObjectList((F92Node **)&placedObjectList);
     fn_801FA0B0((void **)&gResourceOwnerList);
     destroyStageSoundList((void **)&sStageSoundList);
 }
@@ -1971,7 +1971,7 @@ void fn_80204020(void);
 void fn_80128668(void);
 void freeNewArrayBlock(void);
 extern "C" void destroyStageAnimList(void **);
-void fn_801F9A24(void *);
+void destroyPlacedObjectList(void *);
 extern "C" void fn_801FA0B0(void **);
 void destroyStageSoundList(void *);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
@@ -1982,7 +1982,7 @@ extern "C" void freeAnimPlayer(void *);
 void EventUnInstallHandler(void *);
 void fn_80204020(void);
 void freeNewArrayBlock(void);
-void fn_801F9A24(void *);
+void destroyPlacedObjectList(void *);
 void destroyStageSoundList(void *);
 /* Clears a linked list of texture name connections, releasing each node's texture and freeing the node. */
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
