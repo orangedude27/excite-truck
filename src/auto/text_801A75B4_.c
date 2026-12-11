@@ -196,7 +196,7 @@ extern void LoadStringOption(int, int, int *, int);
 #pragma push
 #pragma scheduling invalid_target
 /* Resolve an input-binding name via config lookup and copy the matching binding record to outBinding. */
-void fn_801A7974(const char *outBinding, int valueId, int groupId) {
+void loadControlBinding(const char *outBinding, int valueId, int groupId) {
     F801A9050Zero bindingName;
 
     bindingName.words[0] = 0;

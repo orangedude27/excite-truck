@@ -39,7 +39,7 @@ typedef struct ControlInfo {
 } ControlInfo;
 
 extern void setStringOption(int, int, void *);
-extern void fn_801A7974(const char *, int, int);
+extern void loadControlBinding(const char *, int, int);
 extern int gEmptyControlName;
 extern char lbl_802FA218[];
 extern char lbl_80341B8C[];
@@ -303,7 +303,7 @@ extern char *fn_8023DCCC(char *);
         if (foundEntry != 0) {
             locals.sp8 = zero;
             if (forceDefault == 0)
-                fn_801A7974((const char *)&locals.sp8, (int)entry->name, (int)targetBase);
+                loadControlBinding((const char *)&locals.sp8, (int)entry->name, (int)targetBase);
             if (locals.sp8 == 0)
                 setStringOption((int)targetBase, (int)entry->name, *(void **)((char *)foundEntry + 4));
         } else {
@@ -474,7 +474,7 @@ extern "C" int fn_8023DD80(void) {
     query = (int)object->query();
     index = lbl_8055F194;
     table = (char **)gDefaultControls;
-    fn_801A7974((char *)local + 0x10, (int)((char **)gDefaultControls)[index * 2], query);
+    loadControlBinding((char *)local + 0x10, (int)((char **)gDefaultControls)[index * 2], query);
     config = (char *)local + 0x38;
     initControlBindingEntry((char *)local + 0x38, (char *)local + 0x10);
 
@@ -708,7 +708,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
     for (row = 0; row < 0x11; row++, controlRow += 8) {
         UITable_WriteCell(controlTable, row, 0, (long)*(char **)getControlInfo(*(char **)controlRow), 0);
         driverInterface = *(DriverInterface **)((char *)controlTable + 0x34);
-        fn_801A7974((const char *)&bindingState.lookupResult, (int)*(char **)controlRow, (int)driverInterface->getControlConfig());
+        loadControlBinding((const char *)&bindingState.lookupResult, (int)*(char **)controlRow, (int)driverInterface->getControlConfig());
         if (bindingState.lookupResult == 0) {
             char c;
             char *fallbackText = gNothingLabel;
