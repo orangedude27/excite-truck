@@ -259,7 +259,7 @@ struct F92Node {
 extern "C" void destroyStageAnimList(void **);
 extern "C" void fn_80204020(void);
 extern "C" void freeNewArrayBlock(void *);
-extern "C" void fn_801FA0B0(void **);
+extern "C" void destroyResourceOwnerList(void **);
 extern "C" void destroyPlacedObjectList(F92Node **);
 extern "C" s32 applyStaticGobActiveEvent(void *);
 extern "C" void destroyStageSoundList(void **);
@@ -1961,7 +1961,7 @@ extern "C" void shutdownStaticGobSubsystem(void) {
     destroyStageAnimList((void **)&sStageAnimList);
     destroyStageAnimList((void **)&lbl_8055EC60);
     destroyPlacedObjectList((F92Node **)&placedObjectList);
-    fn_801FA0B0((void **)&gResourceOwnerList);
+    destroyResourceOwnerList((void **)&gResourceOwnerList);
     destroyStageSoundList((void **)&sStageSoundList);
 }
 
@@ -1972,7 +1972,7 @@ void fn_80128668(void);
 void freeNewArrayBlock(void);
 extern "C" void destroyStageAnimList(void **);
 void destroyPlacedObjectList(void *);
-extern "C" void fn_801FA0B0(void **);
+extern "C" void destroyResourceOwnerList(void **);
 void destroyStageSoundList(void *);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 void fn_80128668(void);
@@ -2025,7 +2025,7 @@ extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
     *listHead = 0;
 }
 
-extern "C" void fn_801FA0B0(void **head) {
+extern "C" void destroyResourceOwnerList(void **head) {
     /* Walk a singly-linked list (next at +4), destroying and freeing each node.
      * Each node owns an object at +0 freed via releaseValueFile; the slot is cleared
      * and the node is freed with fn_80128668, then the head is cleared. */
