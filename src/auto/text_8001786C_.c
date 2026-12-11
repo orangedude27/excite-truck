@@ -164,7 +164,7 @@ s32 fn_80017A20(void *key, s32 *countAndValues) {
 }
 
 extern void *getCarDef(s32);
-extern s32 fn_80016508(void);
+extern s32 getCarDefCount(void);
 extern void shuffleList(void *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -173,7 +173,7 @@ extern void shuffleList(void *);
  * counted list (items pointer at +0, count at +4), then shuffle the result. */
 void fn_80017A2C(void *outList, s32 excludedDrivers) {
     s32 driverIndex = 0;
-    while (driverIndex < fn_80016508()) {
+    while (driverIndex < getCarDefCount()) {
         DriverInfo *driver = (DriverInfo *)getCarDef(driverIndex);
         s32 driverNumber = driver->number;
         if (fn_80017A20((void *)driverNumber, (s32 *)excludedDrivers) == 0) {

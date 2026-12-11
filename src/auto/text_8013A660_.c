@@ -35,7 +35,7 @@ extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void getGhostState(void);
 extern void *getCarDef(int);
-extern int fn_80016508(void *);
+extern int getCarDefCount(void *);
 extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
 typedef struct { int pad[3]; int (*m_fn)(void); } unkVtable;
@@ -288,7 +288,7 @@ extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void getGhostState(void);
 extern void *getCarDef(int);
-extern int fn_80016508(void *);
+extern int getCarDefCount(void *);
 extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
 extern int fn_8013A6C4(void *, void *);
@@ -296,7 +296,7 @@ extern "C" int *getSceneState(void);
 extern "C" int fn_80135108(void);
 extern "C" void getGhostState(void);
 extern "C" void *getCarDef(int);
-extern "C" int fn_80016508(void *);
+extern "C" int getCarDefCount(void *);
 extern "C" int randomIntInRange(int, int, int);
 extern "C" void qsort(void *, int, int, int (*)(void *, void *));
 #pragma push
@@ -334,7 +334,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     }
     *(float *)(lbl_8042F858 + 0x48) = ((float (*)(int *))fn_8013AC2C)(a);
     *(float *)lbl_8042F858 = sp8[1];
-    n = fn_80016508(lbl_8042F858);
+    n = getCarDefCount(lbl_8042F858);
     pp = pr;
     for (i = 0; i < n; i++) {
         int *p = (int *)getCarDef(i);
