@@ -1383,7 +1383,7 @@ void UIWindow_ShowGroupImpl(void *window, int groupId, float fadeTime) {
 }
 
 #pragma dont_inline on
-void fn_80218A34(void *group, int bitIndex) {
+void UiGroup_EnableSoundGroup(void *group, int bitIndex) {
     /* Clear bitIndex in the group's mask and refresh child flags when no remaining mask bits overlap. */
     char *cursor;
     void *child;
