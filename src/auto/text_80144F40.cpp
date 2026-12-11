@@ -276,7 +276,7 @@ extern "C" f32 gameXToScreenX(s32 justification, f32 x) {
 #pragma pop
 
 #pragma dont_inline on
-extern "C" f32 fn_801452A0(s32 flags, f32 value) {
+extern "C" f32 aspectCorrectWidth(s32 flags, f32 value) {
     /* Undo the widescreen horizontal squeeze: when flags bit 0x20 is set,
        divide by the display aspect scale (lbl_8055D020: 1.0 fullscreen,
        0.75 widescreen) so artwork keeps its aspect. */
@@ -751,7 +751,7 @@ struct TextEntry80145C08 {
 
 extern "C" f32 lbl_80561608;
 extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
-extern "C" f32 fn_801452A0(s32, f32);
+extern "C" f32 aspectCorrectWidth(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 lbl_80559E1C;
 extern "C" void fn_80145B50(const void *arg0, s32 arg1)
@@ -835,7 +835,7 @@ extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 extern "C" void fn_80145CF4(void *__restrict entry, void *resource, u32 pictureIndex) {
-    /* Draws an entry's artwork: aspect-correct its scale (fn_801452A0), flip Y
+    /* Draws an entry's artwork: aspect-correct its scale (aspectCorrectWidth), flip Y
        into screen space (gameYToScreenY), resolve X by justification (gameXToScreenX),
        then hand the resource, position, scale and remaining entry fields to the
        2D art drawer drawPictureScaled. */
@@ -847,7 +847,7 @@ extern "C" void fn_80145CF4(void *__restrict entry, void *resource, u32 pictureI
     f32 screenX;
     scale = *(f32 *)((u8 *)entry + 0x10);
     justification = *(s32 *)((u8 *)entry + 0xC);
-    scaledScale = fn_801452A0(justification, scale);
+    scaledScale = aspectCorrectWidth(justification, scale);
     screenY = gameYToScreenY(*(f32 *)((u8 *)entry + 8));
     x = *(f32 *)((u8 *)entry + 4);
     justification = *(s32 *)((u8 *)entry + 0xC);
@@ -1893,7 +1893,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     extern void fn_802C8E00(s32, s32, f32, f32, f32, f32, f32);
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
-    extern f32 fn_801452A0(s32, f32);
+    extern f32 aspectCorrectWidth(s32, f32);
     f32 angle;
     register f32 tx;
     if (arg0 != 0) {
@@ -1913,7 +1913,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
             {
                 f32 scaleInput = *(volatile f32 *)((u8 *)arg0 + 0x10);
                 s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
-                tx = fn_801452A0(mode, scaleInput);
+                tx = aspectCorrectWidth(mode, scaleInput);
             }
             tx += ((f32 (*)(s32, f32))gameXToScreenX)(
                 *(volatile s32 *)((u8 *)arg0 + 0xC),
@@ -1938,7 +1938,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
             {
                 f32 scaleInput = *(volatile f32 *)((u8 *)arg0 + 0x10);
                 s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
-                tx = fn_801452A0(mode, scaleInput);
+                tx = aspectCorrectWidth(mode, scaleInput);
             }
             tx += ((f32 (*)(s32, f32))gameXToScreenX)(
                 *(volatile s32 *)((u8 *)arg0 + 0xC),
@@ -2040,7 +2040,7 @@ struct DrawStyle80147BD0 {
     u32 kind;      /* 0x00 copied as-is, never interpolated */
     f32 x;         /* 0x04 */
     f32 y;         /* 0x08 */
-    u32 mode;      /* 0x0C placement flags, read by gameXToScreenX/fn_801452A0 */
+    u32 mode;      /* 0x0C placement flags, read by gameXToScreenX/aspectCorrectWidth */
     f32 width;     /* 0x10 divided by the aspect ratio when mode & 0x20 */
     f32 height;    /* 0x14 added to y for the far edge */
     f32 corner_x0; /* 0x18 */
@@ -2318,7 +2318,7 @@ extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
     f32 scaledWidth;
     f32 width = style->width;
     s32 mode = style->mode;
-    scaledWidth = fn_801452A0(mode, width);
+    scaledWidth = aspectCorrectWidth(mode, width);
     screenY = gameYToScreenY(style->y);
     f32 x = style->x;
     s32 placeMode = style->mode;
@@ -2334,7 +2334,7 @@ extern "C" void fn_80148070(void *__restrict arg0, s32 arg1, s32 arg2) {
     f32 temp_f30;
     f32 yScale = *(f32 *)((u8 *)arg0 + 0x10);
     s32 mode = *(s32 *)((u8 *)arg0 + 0xC);
-    temp_f30 = fn_801452A0(mode, yScale);
+    temp_f30 = aspectCorrectWidth(mode, yScale);
     temp_f31 = gameYToScreenY(*(f32 *)((u8 *)arg0 + 0x8));
     f32 x = *(f32 *)((u8 *)arg0 + 0x4);
     s32 xMode = *(s32 *)((u8 *)arg0 + 0xC);
