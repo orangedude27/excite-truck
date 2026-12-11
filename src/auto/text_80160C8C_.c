@@ -2792,7 +2792,7 @@ extern "C" void fn_80163F7C(void *arg0)
 }
 #pragma scheduling on
 #pragma cplusplus off
-int fn_801643C8(void *self) {
+int releaseBeamObjectResources(void *self) {
     /* Free each 0x48-byte entry's point table (+0x34) in the array at +0xE0
      * (count at +0xE4), destroy the sub-object at +0xDC if present, and release
      * the texture (+0xD0) and model (+0xA0) handles. */
