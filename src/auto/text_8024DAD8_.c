@@ -84,7 +84,7 @@ extern s32 fn_8024EB94(void *object);
 extern s32 fn_8024EB9C(void *obj, s32 index);
 extern void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2);
 extern s32 fn_8024EBE4(s32 self);
-extern s32 fn_8024EC3C(void);
+extern s32 checkMenuActionAllowed(void);
 extern s32 updateEntryInfo(void);
 extern void *fn_8025007C(s32 count);
 #pragma push
@@ -221,7 +221,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.items1[20].label = &lbl_8055B860; m.items1[20].type = 6; m.items1[20].value = (void *)updateEntryInfo; m.items1[20].lo = 0; m.items1[20].hi = 0x72;
             m.items1[19].label = 0; m.items1[19].type = 5; m.items1[19].value = m.screen; m.items1[19].lo = 0; m.items1[19].hi = 0;
             m.items1[21].label = &lbl_8055B860; m.items1[21].type = 6; m.items1[21].value = 0; m.items1[21].lo = -1; m.items1[21].hi = 0x1b;
-            m.items1[22].label = &lbl_8055B860; m.items1[22].type = 6; m.items1[22].value = (void *)fn_8024EC3C; m.items1[22].lo = -2; m.items1[22].hi = 0xd;
+            m.items1[22].label = &lbl_8055B860; m.items1[22].type = 6; m.items1[22].value = (void *)checkMenuActionAllowed; m.items1[22].lo = -2; m.items1[22].hi = 0xd;
             m.items1[23] = *(Item *)g;
             label = &lbl_80344170[0x138];
             if (lbl_8055FC8C) {
@@ -542,7 +542,7 @@ public:
 #pragma cplusplus on
 /* Gate check: returns 1 when required mode flags are set or the current object's
  * callback accepts; otherwise performs the fallback transition and returns 0. */
-extern "C" s32 fn_8024EC3C(void) {
+extern "C" s32 checkMenuActionAllowed(void) {
     extern unsigned int gMenuScreen;
     extern s32 fn_80129800(void *, int);
     extern s32 getInputNibble(void);
