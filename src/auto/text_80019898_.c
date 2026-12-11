@@ -216,7 +216,7 @@ scan_stop:
 /* Return bit 0 of the locale/language flag word assembled by parseBootOptions. */
 int isDirectToTrackOptionSet(void) { return lbl_8055D5A0 & 1; }
 
-int fn_80019B48(void) {
+int isModelTestOptionSet(void) {
     /* Return bit 1 of the parsed command-line option mask: the "-model_test" flag set by parseBootOptions. */
     return (lbl_8055D5A0 >> 1) & 1;
 }

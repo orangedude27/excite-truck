@@ -38,7 +38,7 @@ extern const char lbl_802FAFE0[];
 extern const char lbl_802FAF24[];
 extern const u32 lbl_802ED680[10];
 extern int  isGxTestOptionSet(void);
-extern int  fn_80019B48(void);
+extern int  isModelTestOptionSet(void);
 extern int  isPaHintOptionSet(void);
 extern int  isDirectToTrackOptionSet(void);
 extern void fn_8023B6B0(void);
@@ -437,7 +437,7 @@ void ShutdownGameMenuSubsystems(void) {
     Abend_Log(lbl_802FAFE0, AppMain);
     if (isGxTestOptionSet() != 0) {
         fn_801E78A0();
-    } else if (fn_80019B48() != 0) {
+    } else if (isModelTestOptionSet() != 0) {
         fn_8024BE04();
     } else if (isPaHintOptionSet() != 0) {
         ProbeEventMenus();
