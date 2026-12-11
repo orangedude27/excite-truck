@@ -34,7 +34,7 @@ extern void *fn_801792F8(void);
 extern void *operatorNew(int, ...);
 extern int lbl_8055E5E4;
 extern int sFencePostCount;
-extern int lbl_8055E5F0;
+extern int sFenceRope;
 extern char lbl_80335718[];
 extern char lbl_80335744[];
 extern char lbl_80335808[];
@@ -1431,7 +1431,7 @@ void *fn_801AC330(void *object) {
      * solver ("ppsys") the fence strung between them is simulated by. */
 #define fencePostTable sFencePostTable
 #define fencePostCount sFencePostCount
-#define fenceRope lbl_8055E5F0
+#define fenceRope sFenceRope
 
     fn_801A9700(object);
     post->vtable = &lbl_80335808;
@@ -1459,10 +1459,10 @@ void **destroyFencePost(void **obj, int shouldFree) {
         *obj = lbl_80335808;
         sFencePostCount = sFencePostCount - 1;
         if (sFencePostCount == 0) {
-            int sharedResource = lbl_8055E5F0;
+            int sharedResource = sFenceRope;
             if (sharedResource != 0) {
                 ((void (*)(int))fn_801C1C7C)(sharedResource);
-                lbl_8055E5F0 = 0;
+                sFenceRope = 0;
             }
         }
         if (obj != 0) {
@@ -1508,7 +1508,7 @@ extern void Abend_Log(const char *, ...);
 }
 extern int fn_801C1BA4(int, int, int);
 #define fencePostCount sFencePostCount  // number of fence posts placed in the level
-#define fenceRope      lbl_8055E5F0  // shared rope ("ppsys") solver strung across them
+#define fenceRope      sFenceRope  // shared rope ("ppsys") solver strung across them
 #pragma dont_inline on
 // Build the shared rope solver once fence posts exist: 5 rope points per post,
 // 4 fewer links, kept for every fence post in the level to share.
@@ -1566,7 +1566,7 @@ void fn_801AC544(void *arg0)
   float temp3;
   reinitFencePost(arg0);
   temp = *((int *) (((char *) arg0) + 0x250));
-  if ((temp == (sFencePostCount - 1)) && (lbl_8055E5F0 != 0))
+  if ((temp == (sFencePostCount - 1)) && (sFenceRope != 0))
   {
     float divisor = lbl_805624F4;
     float one = lbl_805624AC;
@@ -1697,7 +1697,7 @@ void fn_801AC544(void *arg0)
       links[i].distance = zero;
     }
 
-    fn_801C1CBC(lbl_8055E5F0, npoints, points, nlinks, links, nanchors, anchors);
+    fn_801C1CBC(sFenceRope, npoints, points, nlinks, links, nanchors, anchors);
   }
 }
 #pragma pop
@@ -1798,7 +1798,7 @@ void fn_801ACB30(void *arg0, int arg1) {
 
 typedef struct { u8 pad[0x23C]; void *unk_0x23C; u8 pad2[0x14]; s32 unk_0x254; } Obj_801ACF94;
 typedef struct { u8 pad[0x254]; s32 unk_0x254; } Mesh_801ACF94;
-extern int sFencePostCount, lbl_8055E5F0;
+extern int sFencePostCount, sFenceRope;
 extern float sZeroF32, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void appendEventRecord(int, void *, int);
@@ -1827,7 +1827,7 @@ extern void appendEventRecord(int, void *, int);
   float px;
   float py;
   float pz;
-  rope = (void *) lbl_8055E5F0;
+  rope = (void *) sFenceRope;
   if (rope != 0)
   {
     fillValue = sZeroF32;
