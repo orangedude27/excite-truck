@@ -122,7 +122,7 @@ struct SurfXformQueue {
     struct SurfXform entry[0x400];
     s32 queued;
 };
-extern f32 lbl_804C5690[];
+extern f32 gViewMtx[];
 extern f32 lbl_804C56C0[];
 extern f32 lbl_804DB068[];
 extern f32 lbl_8056500C;
@@ -846,7 +846,7 @@ extern f32 *gxGetDefaultLightDirection(void);
 extern f32 PSVECDotProduct(const f32 *, const f32 *);
 extern void GXSetCullMode(u32);
 extern void GXSetBlendMode(u32,u32,u32,u32);
-extern f32 lbl_804C5690[9];
+extern f32 gViewMtx[9];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -860,7 +860,7 @@ void fn_802D5838(void *arg0)
   if (base)
   {
     m = gxGetDefaultLightDirection();
-    L = lbl_804C5690;
+    L = gViewMtx;
     if (v == m)
     {
       f32 a0, a1, a2;
@@ -950,11 +950,11 @@ void fn_802D5B8C(void *arg0)
     f32 *pos = *((f32 **) (((char *) arg0) + 0x20));
     u32 *srcColor = *((u32 **) (((char *) arg0) + 0x24));
     f32 scale = lbl_804DB068[5];
-    f32 d0 = lbl_804C56C0[9] - lbl_804C5690[9];
-    f32 d1 = ((0, lbl_804C56C0[10])) - lbl_804C5690[10];
+    f32 d0 = lbl_804C56C0[9] - gViewMtx[9];
+    f32 d1 = ((0, lbl_804C56C0[10])) - gViewMtx[10];
     u32 *outC = colors;
     f32 *srcUv = *((f32 **) (((char *) arg0) + 0x28));
-    f32 d2 = lbl_804C56C0[11] - lbl_804C5690[11];
+    f32 d2 = lbl_804C56C0[11] - gViewMtx[11];
     f32 vec[5];
     f64 uRaw = lbl_804DB068[3];
     f64 vRaw = lbl_804DB068[4];
@@ -966,10 +966,10 @@ void fn_802D5B8C(void *arg0)
     temp = (f32) uRaw;
     vec[0] = temp;
     vec[1] = (f32) vRaw;
-    vec[2] = ((d1 * lbl_804C5690[1]) + (lbl_804C5690[0] * ((0, d0)))) + (d2 * lbl_804C5690[2]);
-    vec[3] = ((d0 * lbl_804C5690[3]) + (d1 * lbl_804C5690[4])) + (d2 * lbl_804C5690[5]);
-    temp3 = (d0 * lbl_804C5690[6]) + (d1 * lbl_804C5690[7]);
-    vec[4] = temp3 + (d2 * lbl_804C5690[8]);
+    vec[2] = ((d1 * gViewMtx[1]) + (gViewMtx[0] * ((0, d0)))) + (d2 * gViewMtx[2]);
+    vec[3] = ((d0 * gViewMtx[3]) + (d1 * gViewMtx[4])) + (d2 * gViewMtx[5]);
+    temp3 = (d0 * gViewMtx[6]) + (d1 * gViewMtx[7]);
+    vec[4] = temp3 + (d2 * gViewMtx[8]);
     for (i = 0; i < count; i++)
     {
       f32 factor = one - (PSVECSquareDistance(pos, &vec[2]) * scale);

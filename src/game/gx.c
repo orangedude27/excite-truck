@@ -99,7 +99,7 @@ extern unsigned long gGxDynamicData;
     extern unsigned short gRequestedBlendMode;
 extern unsigned char lbl_8055FD60;
 extern float lbl_80564F94;
-extern unsigned char lbl_804C5690[];
+extern unsigned char gViewMtx[];
 extern unsigned char gBiasTexMtx[];
 extern unsigned char gAlphaCompareRef;
 extern void GXSetAlphaCompare(int, unsigned char, int, int, int);
@@ -1576,7 +1576,7 @@ void fn_802D0610(int arg0)
     int *d;
     rec32 = (int *) (((char *) gGxRecordTable) + ((arg0 - 1) * 0x4C));
     rec8 = (unsigned char *) rec32;
-    d = (int *) lbl_804C5690;
+    d = (int *) gViewMtx;
     {
       int t1, t0;
       *(d++) = rec32[0];
@@ -1616,7 +1616,7 @@ void fn_802D0610(int arg0)
   else
   {
     float *t = tmp;
-    int *d = (int *) lbl_804C5690;
+    int *d = (int *) gViewMtx;
     tmp[0] = lbl_80564F8C; tmp[1] = lbl_80564F88;
     tmp[2] = lbl_80564F88; tmp[3] = lbl_80564F88;
     tmp[4] = lbl_80564F8C; tmp[5] = lbl_80564F88;
@@ -1950,7 +1950,7 @@ void fn_802D0C98(void) {
 #pragma scheduling on
 
 extern float lbl_80564F94;
-extern unsigned char lbl_804C5690[];
+extern unsigned char gViewMtx[];
 extern unsigned char gBiasTexMtx[];
 extern void GXSetAlphaCompare(int, unsigned char, int, int, int);
 extern void GXSetZMode(int, int, int);
@@ -2316,7 +2316,7 @@ extern void GXSetChanCtrl(int, int, int, int, unsigned int, int, int);
 
 /* Experiment: the TU's own .bss laid out as separate variables (lbl_804C5650 + offset). */
 static unsigned char sBssHead_802D18E8[0x40];    /* lbl_804C5650 */
-static float sViewFrom_802D18E8[12];             /* lbl_804C5690: view matrix; [9..11] is its translation */
+static float sViewFrom_802D18E8[12];             /* gViewMtx: view matrix; [9..11] is its translation */
 static float sViewTo_802D18E8[12];               /* lbl_804C56C0: the point looked at, same shape */
 static float sBssA0_802CF850[3];                 /* lbl_804C56F0 */
 static unsigned char sBssGap_AC_802CF850[4];     /* 0xAC..0xB0 */
@@ -2448,7 +2448,7 @@ light_test:
  * bias matrix and replace the U row with the negated Y column of the view matrix. */
 void gxLoadTexMtx1(void) {
     int texMtx[8];
-    float *viewMtx = (float *)lbl_804C5690;
+    float *viewMtx = (float *)gViewMtx;
     int *biasMtx = (int *)gBiasTexMtx;
     texMtx[0] = biasMtx[0];
     texMtx[1] = biasMtx[1];
