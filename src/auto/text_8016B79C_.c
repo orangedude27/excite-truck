@@ -1038,16 +1038,18 @@ void fn_8016CDE0(void *entry) {
 }
 
 #pragma cplusplus on
-extern "C" s32 countObjectFileEntries(void *unused, void *namedObject) {
-    /* Counts sequential named entries by probing the object's lookup with a base name, then numbered names, until lookup fails. */
-    struct Obj {
+extern "C" s32 countObjectFileEntries(void *unused, void *config) {
+    /* Count the consecutive "object_file_N" entries (N = 0, 1, ...) the ring-set
+       config object holds; loadRingSetConfig sizes its rc_object_files array with
+       the result. Stops at the first number the config does not have. */
+    struct Config {
         virtual void v0();
-        virtual int v1(char *);
+        virtual int has(const char *name);  /* vtable slot 0xC */
     };
     char nameBuffer[0x1E];
     s32 nameCount = 0;
     boundedSprintf(nameBuffer, 0x1E, sObjectFileName);
-    while (((Obj *)namedObject)->v1(nameBuffer) != 0) {
+    while (((Config *)config)->has(nameBuffer) != 0) {
         nameCount++;
         boundedSprintf(nameBuffer, 0x1E, sObjectFileNumberedName, nameCount);
     }
