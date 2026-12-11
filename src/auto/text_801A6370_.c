@@ -7,7 +7,7 @@ extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern void fn_801A6520(void);
 extern char lbl_80333CA8[];
-extern char lbl_80333CB8[];
+extern char sNetCarVTable[];
 extern int gFrameCount;
 extern float lbl_80562434;
 extern int getRacePhase(void);
@@ -113,7 +113,7 @@ void *constructNetCar(void *arg0) {
     void *handle;
 
     fn_80182010();
-    *(void **)arg0 = &lbl_80333CB8;
+    *(void **)arg0 = &sNetCarVTable;
     current = (char *)arg0 + 0x2708;
     end = (char *)arg0 + 0x272C;
     do {
@@ -228,10 +228,10 @@ extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
 extern void destroyCarObject(void *, int);
 extern void fn_80265D44(void);
-/* Destructor-like cleanup: installs vtable lbl_80333CB8, releases owned buffer at +0x2700, resets state, and optionally frees the object. */
+/* Destructor-like cleanup: installs vtable sNetCarVTable, releases owned buffer at +0x2700, resets state, and optionally frees the object. */
 void *fn_801A669C(void *object, int shouldFree) {
     if (object != 0) {
-        *(void **)object = (char *)lbl_80333CB8;
+        *(void **)object = (char *)sNetCarVTable;
         fn_80265D44();
         if (*(int *)((char *)object + 0x2700) != 0)
             freeNewArrayBlock(*(int *)((char *)object + 0x2700) - 0x10);
