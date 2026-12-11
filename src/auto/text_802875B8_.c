@@ -82,7 +82,7 @@ struct Vec3i_80287F90 {
 #pragma cplusplus reset
 extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
-extern void fn_80288218(s32);
+extern void initCarSnapshotPool(s32);
 extern void initCarEffectTable(void);
 extern void fn_802A81F0(void);
 extern void initSmokeSystems(void);
@@ -227,7 +227,7 @@ void initGameSubsystems(s32 initOptions) {
      * multiplayer session (more than one player slot), then finish setup. */
     s32 slotState;
     ((void (*)(void))fn_8028777C)();
-    fn_80288218(initOptions);
+    initCarSnapshotPool(initOptions);
     initCarEffectTable();
     fn_802A81F0();
     initSmokeSystems();
@@ -301,7 +301,7 @@ void fn_80287914(void) {
 
 extern s32 getPlayerSlotState(s32);
 extern void fn_8028777C(void);
-extern void fn_80288218(s32);
+extern void initCarSnapshotPool(s32);
 extern void initCarEffectTable(void);
 extern void fn_802A81F0(void);
 extern void initSmokeSystems(void);
@@ -732,9 +732,9 @@ s32 getNoteTrack(s32 index) {
 
 extern char lbl_80348A80[];
 extern void fn_8028829C(void);
-extern void fn_80288218(int);
+extern void initCarSnapshotPool(int);
 /* Allocates and initializes the global object pool at sCarSnapshotPool for getRealCarRecordCount() entries of 0x160 bytes each, constructing elements with fn_8028829C and zeroing the storage. */
-void fn_80288218(int arg0) {
+void initCarSnapshotPool(int arg0) {
     int count = getRealCarRecordCount();
     int size = count * 0x160;
     int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
@@ -745,7 +745,7 @@ void fn_80288218(int arg0) {
     memset(*(void **)sCarSnapshotPool, 0, count * 0x160);
 }
 
-/* No-op element-constructor callback for constructNewArray: fn_80288218 passes it
+/* No-op element-constructor callback for constructNewArray: initCarSnapshotPool passes it
  * when allocating the 0x160-byte car snapshot records at sCarSnapshotPool, which
  * are zeroed by memset afterwards and need no per-element initialization. */
 void fn_8028829C(void) {}
