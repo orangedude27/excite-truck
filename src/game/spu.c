@@ -719,23 +719,23 @@ void Spu_CacheVoiceByPath(int dirName, int fileName) {
  * sound-name queue (gSpuSoundNameQueue, count gSpuSoundNameCount), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for each one tagged 'SFX0', stopping at the first failure. */
-/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue gSpuSoundNameQueue (count gSpuSoundNameCount), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
-    const unsigned char *srcName = sfxDirName;
-    int charsLeft;
-    unsigned char *dstSlot;
-    unsigned char ch;
-    dstSlot = gSpuSoundNameQueue + (gSpuSoundNameCount++ << 5);
-    charsLeft = SFX_NAME_SLOT_SIZE;
+/* Queue an SFX0 sound directory for playback: copy its name into the next sound-name slot, request the directory from the resource system, then cache a voice for each loaded entry tagged 'SFX0'. */ /* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue gSpuSoundNameQueue (count gSpuSoundNameCount), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
+    const unsigned char *src = sfxDirName;
+    int remaining;
+    unsigned char *slot;
+    unsigned char c;
+    slot = gSpuSoundNameQueue + (gSpuSoundNameCount++ << 5);
+    remaining = SFX_NAME_SLOT_SIZE;
     goto copy;
 slot_check:
-    if (--charsLeft > 0)
+    if (--remaining > 0)
         goto copy;
-    dstSlot[-1] = 0;
+    slot[-1] = 0;
     goto done;
 copy:
-    ch = *srcName++;
-    *dstSlot++ = ch;
-    if ((signed char)ch != 0)
+    c = *src++;
+    *slot++ = c;
+    if ((signed char)c != 0)
         goto slot_check;
 done:
     queueAndWaitForResourceSet(sfxDirName);
