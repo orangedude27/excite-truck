@@ -1118,28 +1118,31 @@ extern "C" void swapArchiveEndianSmall(void *unused, unsigned char *block)
 #pragma cplusplus on
 #pragma pop
 
-/* Append a source entry (at arg1+0x2C) into arg0's list at +0x34 (max 6), storing computed value. */
-extern "C" void addSpawnerEntry(void *container, void *arg1) {
-    char *source = (char *)arg1 + 0x2C;
+/* Add the drone spawner at record+0x2C to the spawner container: it keeps up to 6
+ * entries of {void *spawner; float countdown} starting at +4, count at +0x34
+ * (updateSpawnerCountdowns consumes them). The new entry's countdown starts as a
+ * random value in [minDelay, maxDelay) read from the spawner's +0x314/+0x318 range. */
+extern "C" void addSpawnerEntry(void *container, void *record) {
+    char *spawner = (char *)record + 0x2C;
     char *entry;
     int count;
-    float first;
-    float second;
-    float value;
+    float minDelay;
+    float maxDelay;
+    float countdown;
 
     count = *(int *)((char *)container + 0x34);
     if (count >= 6) {
-        Abend_Panic(lbl_8033B638, 6);
+        Abend_Panic(lbl_8033B638, 6); /* "exceeded limit of %d paths" */
     }
     count = *(int *)((char *)container + 0x34);
-    first = *(float *)(source + 0x314);
+    minDelay = *(float *)(spawner + 0x314);
     entry = (char *)container + count * 8;
-    second = *(float *)(source + 0x318);
-    *(char **)(entry + 4) = source;
-    value = randFloatInRange(0, entry, first, second);
+    maxDelay = *(float *)(spawner + 0x318);
+    *(char **)(entry + 4) = spawner;
+    countdown = randFloatInRange(0, entry, minDelay, maxDelay);
     count = *(int *)((char *)container + 0x34);
     entry = (char *)container + count * 8;
-    *(float *)(entry + 8) = value;
+    *(float *)(entry + 8) = countdown;
     count = *(int *)((char *)container + 0x34);
     *(int *)((char *)container + 0x34) = count + 1;
 }
