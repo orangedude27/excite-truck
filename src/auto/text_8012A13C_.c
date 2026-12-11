@@ -16,12 +16,12 @@ int fn_80128668(void *);
 /* Construct a fixed-size block pool: install its vtable and initialize it with no caller-supplied buffer. */
 void *fn_8012A13C(void *self, int name, int count, int blockSize) {
     *(int **)self = (int *)sPoolVtable;
-    fn_8012A17C(self, name, count, blockSize, 0);
+    objectPoolInit(self, name, count, blockSize, 0);
     return self;
 }
 extern s32 fn_801284E8(s32, s32);
 extern void fn_8012A218(void *);
-s32 fn_8012A17C(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userBuffer) {
+s32 objectPoolInit(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userBuffer) {
     #pragma scheduling invalid_target
     u8 *base = (u8 *)thisPool;
     s32 buffer;
@@ -61,7 +61,7 @@ void fn_8012A218(void *pool) {
     *(int *)((char *)pool + 0x1c) = 0;
 }
 #pragma pop
-/* Destructor of the fixed-size block pool (built by fn_8012A13C/fn_8012A17C, which
+/* Destructor of the fixed-size block pool (built by fn_8012A13C/objectPoolInit, which
  * allocate `count` blocks of `blockSize` bytes and thread them into a free list;
  * one instance is the "Joint Pool").  Restores this class's vtable, releases the
  * block buffer unless the caller supplied it, clears the pointer and, when `flag`

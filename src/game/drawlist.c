@@ -18,7 +18,7 @@ extern void gxCompositeAlphaOverlay(int);
 extern void gxResetDefaultState(void);
 extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern void DrawList_setViewport(int, int, int, int);
-/* Fixed-size object pool (constructed by fn_8012A13C/fn_8012A17C, popped by
+/* Fixed-size object pool (constructed by fn_8012A13C/objectPoolInit, popped by
  * fn_8012A2D8, pushed back by fn_8012A364): `count` elements of `stride`
  * bytes carved out of one block and threaded into a free list at +0x10. */
 struct ObjectPool {
