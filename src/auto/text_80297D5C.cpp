@@ -100,11 +100,11 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_8029BDC4(void*);
   extern "C" void fn_80299544(void* = 0);
     extern "C" void tickEmitterSlotPool(void *);
-    extern "C" void fn_8029998C(void*);
+    extern "C" void updateRingFires(void*);
     extern "C" void animateRingFire(void *, void *, float);
     extern "C" void fn_80299A88(void *, void *, unsigned int, float);
     extern "C" char lbl_803494D0[];
-    extern "C" void fn_8029998C(void*);
+    extern "C" void updateRingFires(void*);
     extern "C" void fn_8029A17C(void* = 0);
   extern void* gRingFireEffects;
   extern void* gTorchFireEffect;
@@ -336,7 +336,7 @@ extern "C" void fn_80298160(void) {
         fn_8029BDC4(gTorchFireMan);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
-        if (gRingFireEffects != 0) fn_8029998C(gRingFireEffects);
+        if (gRingFireEffects != 0) updateRingFires(gRingFireEffects);
         if (gVehicleShadowState != 0) fn_8029A17C(gVehicleShadowState);
     }
 }
@@ -1214,7 +1214,7 @@ extern "C" void fn_80299988(void) {
 /* UpdateRingFires: advance every ring fire of a set (the one at gRingFireEffects,
    built by fn_80299A04) with the current global time; animateRingFire animates one
    ring, growing its vertex ring until it times out. */
-extern "C" void fn_8029998C(void *ringFireSet) {
+extern "C" void updateRingFires(void *ringFireSet) {
     /* A ring-fire set: up to 2 rings of 0x9C bytes each, with the number in use
        stored right behind them (fn_80299A04 warns past 2). */
     struct RingFireSet {
