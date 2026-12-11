@@ -2759,19 +2759,25 @@ extern f32 lbl_8056208C, lbl_80562090, lbl_805620AC;
 #pragma scheduling invalid_target
 /* Reads a packed byte at +6 in the object's linked data (+8), normalizes it to [0,1], and returns the scaled value. */
 f32 getNormalizedPackedByte(void *arg0) {
-    u8 byte = *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 8) + 6);
+    #define FLOAT_ZERO lbl_8056208C /* 0.0f: floor of the normalization */
+    #define FLOAT_ONE  lbl_80562090 /* 1.0f: ceiling of the normalization */
+    #define FLOAT_255  lbl_805620AC /* 255.0f: 8-bit range divisor */
+    u8 packed = *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 8) + 6);
     u8 raw;
     f32 normalized;
     f32 value;
-    raw = (byte & 0xF0) | ((byte >> 4) & 0xF);
-    normalized = ((f32)raw - lbl_8056208C) / lbl_805620AC;
-    if (lbl_80562090 < normalized) {
-        value = lbl_80562090;
+    raw = (packed & 0xF0) | ((packed >> 4) & 0xF); /* swap the nibbles */
+    normalized = ((f32)raw - FLOAT_ZERO) / FLOAT_255;
+    if (FLOAT_ONE < normalized) {
+        value = FLOAT_ONE;
     } else {
-        value = ((f32)raw - lbl_8056208C) / lbl_805620AC;
+        value = ((f32)raw - FLOAT_ZERO) / FLOAT_255;
     }
-    value = value > lbl_8056208C ? value : lbl_8056208C;
-    return lbl_8056208C + value * lbl_80562090;
+    value = value > FLOAT_ZERO ? value : FLOAT_ZERO;
+    return FLOAT_ZERO + value * FLOAT_ONE;
+    #undef FLOAT_ZERO
+    #undef FLOAT_ONE
+    #undef FLOAT_255
 }
 #pragma scheduling on
 
