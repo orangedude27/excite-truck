@@ -410,9 +410,9 @@ cupTileWidget *destroyCupTileWidget(cupTileWidget *self, s32 deleteFlag) {
         if (label != 0) {
             releaseFontBlock(*label);
             *label = 0;
-            fn_80128668(label);
+            deleteRingObject(label);
         }
-        if (deleteFlag > 0) fn_80128668(self);
+        if (deleteFlag > 0) deleteRingObject(self);
     }
     return self;
 }
