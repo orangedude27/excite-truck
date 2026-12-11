@@ -399,7 +399,7 @@ s32 runCupTileSelectScreen(void) {
 #pragma scheduling invalid_target
 /* Destructor for the "cup" menu tile: releases its two art models, its track
    image and its text label, then deletes the object itself when deleteFlag > 0. */
-cupTileWidget *destroyCupTileWidget(cupTileWidget *self, s32 deleteFlag) {
+/* Destructor for the "cup" menu tile: releases its two art models, its track image and its text label, then deletes the object itself when deleteFlag > 0. */ cupTileWidget *destroyCupTileWidget(cupTileWidget *self, s32 deleteFlag) {
     s32 *label;
     if (self != 0) {
         self->vtable = &cupTileVtable;
