@@ -103,7 +103,7 @@ typedef struct GTexBlock {
 
 /* One slot of the font block cache: the loaded block, the name it is filed
  * under (a 0x40-byte copy of the file name) and how many hold it -
- * fn_8023158C adds to the count and fn_802315FC takes back, releasing the
+ * fn_8023158C adds to the count and releaseFontBlockUse takes back, releasing the
  * block once the count is gone. */
 typedef struct GTexCacheEntry {
     /* 0x00 */ GTexBlock *block;
@@ -200,7 +200,7 @@ static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *
     dst[2] += matrix[11];
 }
 #define transform_vec(matrix, src, dst) transform_vec_values(matrix, src, dst, (src)[0], (src)[1], (src)[2])
-extern s32 fn_802315FC(s32);
+extern s32 releaseFontBlockUse(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
 extern void *operatorNew(s32, const char *);
@@ -310,7 +310,7 @@ s32 fn_8023150C(const char *name) {
 #pragma scheduling invalid_target
 /* File a freshly loaded 'GETX' font block in the gText block cache: append a
  * slot for it and file it under a new 0x40-byte copy of the file name it was
- * loaded from, with a use count of 1 (fn_802315FC takes it back again). */
+ * loaded from, with a use count of 1 (releaseFontBlockUse takes it back again). */
 void fn_8023158C(GTexBlock *block, const char *name) {
     u8 *base;
     s32 count;
@@ -332,7 +332,7 @@ void fn_8023158C(GTexBlock *block, const char *name) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-s32 fn_802315FC(s32 arg0) {
+s32 releaseFontBlockUse(s32 arg0) {
     s32 offset = arg0 * 0xC;
     GTexCacheEntry *entry = (GTexCacheEntry *)(gTexBlockTable + offset);
     u8 *base;
@@ -364,7 +364,7 @@ s32 fn_802316A4(void *block) {
     s32 index = 0;
     s32 count = *(s32 *)(lbl_8055F068 + 0x168);
     while (index < count) {
-        if (*(void **)entry == block) return fn_802315FC(index);
+        if (*(void **)entry == block) return releaseFontBlockUse(index);
         entry += 0xC;
         index++;
     }
@@ -2097,7 +2097,7 @@ typedef struct {
                 style->scale, f32OneAlt, style->spacing);
 }
 #pragma pop
-extern s32 fn_802315FC(s32);
+extern s32 releaseFontBlockUse(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
 extern void *operatorNew(s32, const char *);
