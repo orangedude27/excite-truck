@@ -543,7 +543,7 @@ extern "C" void freeNewArrayBlock(s32);
 extern "C" int lbl_8033F4B8[];
 extern "C" int lbl_8033FB38[];
 extern "C" void *fn_80222340(void *, s32, s32, s32, s32, s32, s32);
-extern "C" void *fn_80218F80(void *, void *);
+extern "C" void *constructUiWidgetFromLayout(void *, void *);
 extern "C" char lbl_8033E560[];
 extern "C" char lbl_8033DA60[];
 extern "C" s32 loadFontTexture(s32);
@@ -701,7 +701,7 @@ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right,
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *fn_80218F80(void *arg0, void *arg1) {
+extern "C" void *constructUiWidgetFromLayout(void *arg0, void *arg1) {
     /* Constructs an object: installs vtable lbl_8033FB38, initializes its bounds
      * from arg1 (x, y, w, h, flags), sets field +0x23C from fn_8021525C(), and
      * clears field +0x240. */
@@ -718,7 +718,7 @@ extern "C" void *fn_80218F80(void *arg0, void *arg1) {
     return arg0;
 }
 #pragma pop
-#define fn_80218F80() ((void (*)(void))fn_80218F80)()
+#define constructUiWidgetFromLayout() ((void (*)(void))constructUiWidgetFromLayout)()
 
 /* Initializes UI bounds/state fields: enables flags, sets default scales/extents, stores bounds/flags, and clears transient state. */
 extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
@@ -1187,7 +1187,7 @@ extern "C" void *fn_80219A28(void *label, LayoutEntry *entry, s32 text, s32 watc
        string in the box.  `text` is the string to draw and `watched` the
        value (or font file name) the label follows; the factory picks both out
        of the record. */
-    fn_80218F80(); /* base constructor; label and entry are still in r3/r4 */
+    constructUiWidgetFromLayout(); /* base constructor; label and entry are still in r3/r4 */
     *(void **)label = TextLabelVTable;
     initArtWidget(label, entry->drawKind, text, entry->field9C, watched,
         entry->fieldA0, entry->fieldA4 != 0);
@@ -2270,11 +2270,11 @@ extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s
 #pragma push
 #pragma small_data off
 /* Column widget constructor (layout node factory case 31): base-construct the widget via
- * fn_80218F80, install columnWidgetVTable, then initialize it through initColumnWidget from
+ * constructUiWidgetFromLayout, install columnWidgetVTable, then initialize it through initColumnWidget from
  * the layout descriptor (format +0x4, box +0x14/+0x18/+0x1C, style data +0x20, style words
  * +0x84/+0x90/+0x94/+0x98/+0xA4) and the caller's table/field25C pair. */
 extern "C" void *constructColumnWidget(void *widget, void *desc, s32 table, s32 field25C) {
-    fn_80218F80(); /* base ctor; widget and descriptor are still in r3/r4 */
+    constructUiWidgetFromLayout(); /* base ctor; widget and descriptor are still in r3/r4 */
     *(u32 *)widget = (u32)(void *)&columnWidgetVTable;
     initColumnWidget(
         widget,
@@ -6324,7 +6324,7 @@ extern f64 lbl_80563520;
 #pragma push
 #pragma scheduling invalid_target
 /* Construct the "Widget CircleList" UI resource: run the base widget constructor, install this class's vtable, load the list's font texture from the name in params, then copy the font block and metric fields into it. */ extern "C" void *constructCircleListWidget(void *widget, void *params, s32 resourceId) {
-#define initBase          fn_80218F80
+#define initBase          constructUiWidgetFromLayout
 #define loadFont          loadFontTexture
 #define panic             Abend_Panic
 #define gCircleListVtable lbl_8033E560
@@ -6991,7 +6991,7 @@ extern "C" void *ImageWidget_construct(void *widget, void *descriptor, s32 watch
 #define WIDGET_CONTEXT      0x260 /* widget: UI context           */
 #define WIDGET_WATCH_ID     0x264 /* widget: watched id           */
 
-    fn_80218F80();  /* base ctor; widget and descriptor are still in r3/r4 */
+    constructUiWidgetFromLayout();  /* base ctor; widget and descriptor are still in r3/r4 */
     *(void **)widget = imageWidgetVtable;
     screenToCentered((f32 *)((u8 *)widget + WIDGET_X),
                      (f32 *)((u8 *)widget + WIDGET_Y),
@@ -7104,7 +7104,7 @@ extern "C" void *MovieWidget_construct(void *widget, void *descriptor, s32 movie
     register s32 newTop;
     f32 scaledWidth;
 
-    fn_80218F80();
+    constructUiWidgetFromLayout();
 
     *(void **)widget = MovieWidget_vtable;
     *(s32 *)((u8 *)widget + 0x258) = 0;
@@ -7279,7 +7279,7 @@ extern "C" void *constructImageWidget(void *widget, void *descriptor) {
 #define WIDGET_IMAGE     0x254 /* widget: picture handle       */
     char pathBuffer[256];
 
-    fn_80218F80();  /* base ctor; widget and descriptor are still in r3/r4 */
+    constructUiWidgetFromLayout();  /* base ctor; widget and descriptor are still in r3/r4 */
     *(void **)widget = imageVtable;
 
     screenToCentered((f32 *)((u8 *)widget + WIDGET_X),
@@ -7346,7 +7346,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
                              s32 length, s32 *link) {
     char imageName[0x100];
 
-    ((void *(*)(void *, void *))fn_80218F80)(self, resource);
+    ((void *(*)(void *, void *))constructUiWidgetFromLayout)(self, resource);
     *(void **)self = gIntensityFadeVtable;
     screenToCentered((f32 *)(self + 0x270), (f32 *)(self + 0x274),
                      *(s32 *)(resource + 8), *(s32 *)(resource + 0xc));
@@ -7614,7 +7614,7 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     f32 sp10;
     f32 spC;
     f32 sp8;
-    ((void *(*)(void *, void *))fn_80218F80)((void *)self, p2);
+    ((void *(*)(void *, void *))constructUiWidgetFromLayout)((void *)self, p2);
     *(void *volatile *)self = lbl_8033E1C4;
     strcpy((char *)(self + 0x259), &lbl_8055B88C);
     self[0x258] = 0;
@@ -7806,7 +7806,7 @@ extern f32 lbl_80563544;
 extern f32 lbl_805634E0;
 
 /* Local names for the generated symbols the scrolling-list constructor uses. */
-#define Widget_construct  fn_80218F80  /* base widget ctor: vtable, bounds, flags */
+#define Widget_construct  constructUiWidgetFromLayout  /* base widget ctor: vtable, bounds, flags */
 #define getFontHeight     fn_80232B70  /* font glyph height byte */
 #define debugNew          operatorNewArray  /* tagged heap allocate ("new[]" source) */
 #define activeTime        getActiveTimeSeconds  /* accumulated active time, in seconds */
@@ -8500,7 +8500,7 @@ extern "C" void *constructRotImage(void *obj, void *resource) {
         s32 imageHandle; void *region; f32 centredX; f32 centredY; f32 heightDiff; f32 startTime; s32 count;
     };
     register RotImage *image = (RotImage *)obj;
-    fn_80218F80();
+    constructUiWidgetFromLayout();
     *(void **)image = ROT_IMAGE_VTABLE;
     if ((image->imageHandle = ((s32 (*)(void *))gxGetImageArt)((u8 *)resource + 0x40)) == 0)
         Abend_Log(ROT_IMAGE_ERR_MSG, (u8 *)((u32)resource + 0x40));
@@ -8634,7 +8634,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     u8 *arg = (u8 *)arg1;
     char *base = sWidgetNotifyOldDataTag;
     f32 x, y, z;
-    ((void *(*)(void *, void *))fn_80218F80)(arg0, arg1);
+    ((void *(*)(void *, void *))constructUiWidgetFromLayout)(arg0, arg1);
     *(void **)self = &lbl_8033E038;
     *(f32 *)(self + 0x250) = (f32)(*(s32 *)(self + 0x10) - *(s32 *)(self + 8));
     *(f32 *)(self + 0x254) = (f32)((Vf78 *)self)->get();
@@ -8755,7 +8755,7 @@ extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
  *   +0x270         u8   scroll direction, from the descriptor's flag at +0xB0
  * fn_802272D4 is the draw/update handler that animates these. */
 /* Constructs a ColorBackground widget: runs the base widget constructor, installs the ColorBackground vtable, and caches the widget box as a screen-centre position/size plus a texture slot, fade timing, alpha and scroll state. */ extern "C" void *ColorBackgroundCtor(void *widgetMem, void *descriptor) {
-#define Widget_ctor              fn_80218F80
+#define Widget_ctor              constructUiWidgetFromLayout
 #define ColorBackground_vtable   lbl_8033DFB4
 #define Screen_toCentre          screenToCentered
 #define LoadTexture              RegisterTextureByName
@@ -9011,7 +9011,7 @@ extern "C" void *fn_80227D00(void *object) {
     s32 result;
     void *vtable;
 
-    fn_80218F80();
+    constructUiWidgetFromLayout();
     vtable = lbl_8033DEAC;
     *(void **)object = vtable;
     result = ((s32 (*)(void *, void *))ArtSetGet)(lbl_8033DC4C, lbl_8033DEAC);
@@ -9066,7 +9066,7 @@ extern "C" void fn_80227DE8(void *self) {
     char *base = sWidgetNotifyOldDataTag;
     s32 resource;
 
-    ((void *(*)(void *, void *))fn_80218F80)(widget, descriptor);
+    ((void *(*)(void *, void *))constructUiWidgetFromLayout)(widget, descriptor);
     *(s32 *)((u8 *)widget + 0x248) = stringTable;
     *(void **)widget = TopTabDisplayVTable;
     *(s32 *)((u8 *)widget + 0x24C) = labelOverride;
@@ -9226,7 +9226,7 @@ extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
     /* Initialize a movie widget, attaching an external movie handle or creating and
      * owning one, then bind it to data at q+0x40. */
     s32 r;
-    fn_80218F80();
+    constructUiWidgetFromLayout();
     *(s32 *)((u8 *)p + 0x244) = 0;
     *(void **)p = gMovieWidgetVTable;
     *(u8 *)((u8 *)p + 0x248) = 0;
@@ -9268,9 +9268,9 @@ extern "C" void fn_80228554(void *obj){advanceAnimationFrame(*(s32*)((u8*)obj+0x
 
 extern "C" void *fn_8022855C(void *obj, void *config, s32 value244, s32 value248)
 {
-    /* Constructor/init: runs base fn_80218F80(obj, config) via the file's no-arg macro,
+    /* Constructor/init: runs base constructUiWidgetFromLayout(obj, config) via the file's no-arg macro,
      * stores value244 at +0x244, installs vtable lbl_8033DDA4, stores value248 at +0x248. */
-    fn_80218F80();
+    constructUiWidgetFromLayout();
     *(s32 *)((u8 *)obj + 0x244) = value244;
     *(void **)obj = lbl_8033DDA4;
     *(s32 *)((u8 *)obj + 0x248) = value248;
@@ -9313,7 +9313,7 @@ extern "C" void drawSwfElement(void *element) {
        clear its state, and allocate the ModelView subobject it owns at +0x268.
        The subobject gets an identity transform, an mrModel handle loaded from
        config (+0x40) when present, and a spin speed of 2*pi / item count. */
-    fn_80218F80();
+    constructUiWidgetFromLayout();
     *(s32 *)((u8 *)widget + 0x244) = field244;
     *(void **)((u8 *)widget + 0x268) = 0;
     *(void **)widget = lbl_8033DD20;
@@ -9369,7 +9369,7 @@ extern "C" s32 fn_8022882C(s32 object, s32 deleteFlag) {
 
 extern "C" void *fn_8022886C(void *textBox, s32 unused, s32 modelView, s32 field244) {
     /* Initialize a J2DTextBox-derived widget with its model view and default state. */
-    fn_80218F80();
+    constructUiWidgetFromLayout();
     *(s32 *)((u8 *)textBox + 0x244) = field244;
     *(s32 *)textBox = (s32)lbl_8033DD20;
     *(s32 *)((u8 *)textBox + 0x268) = modelView;
