@@ -1644,7 +1644,7 @@ s32 fn_8024B9EC(void *selector) {
     return *(s32 *)(*(char **)((char *)selector + 0x10) + *(s32 *)((char *)selector + 0x11C) * 8);
 }
 
-/* Race-movie selector, the list fn_8024BA00/fn_8024BAA0 step through: +0x10 is an
+/* Race-movie selector, the list selectPrevRaceMovie/fn_8024BAA0 step through: +0x10 is an
  * array of {id, name} pairs (+0x14 its count), +0x11C the current entry, +0x120 an
  * argument handed to the handler object at +0x124, and +0x128 a 0x20-byte buffer
  * holding the current entry's archive path "<name>/race.m2v". */
@@ -1660,7 +1660,7 @@ typedef struct RaceMovieSelector {
 } RaceMovieSelector;
 
 #pragma cplusplus on
-extern "C" void fn_8024BA00(RaceMovieSelector *selector) {
+extern "C" void selectPrevRaceMovie(RaceMovieSelector *selector) {
     #define sRacePathFormat lbl_80343E70 /* "%s/race.%s" */
     #define sM2vExtension   lbl_8055BFF8 /* "m2v" */
     #define sSnprintf       boundedSprintf
