@@ -319,7 +319,7 @@ s32 fn_802B5DD0(s32 text) {
     return result;
 }
 extern double lbl_80564C68;
-extern float lbl_80564C70;
+extern float gMsPerSecond;
 extern s32 KERNEL_GetTimeMs(void);
 #pragma push
 #pragma processor 750
@@ -509,13 +509,13 @@ __declspec(section ".sdata") extern double lbl_80564C68;
 void fn_802B61E0(void) {
     /* Store the current timer value in seconds at lbl_8055FA08. */
     s32 val = KERNEL_GetTimeMs();
-    lbl_8055FA08 = (float)val / lbl_80564C70;
+    lbl_8055FA08 = (float)val / gMsPerSecond;
 }
 
 void fn_802B6228(void) {
     /* Update the secondary timer accumulator in seconds. */
     s32 val = KERNEL_GetTimeMs();
-    lbl_8055FA10 = (float)val / lbl_80564C70;
+    lbl_8055FA10 = (float)val / gMsPerSecond;
 }
 
 #pragma pop
@@ -976,13 +976,13 @@ void fn_802B6AC0(void) {
     char c;
     char c2;
     val = KERNEL_GetTimeMs();
-    seconds = (float)val / lbl_80564C70;
+    seconds = (float)val / gMsPerSecond;
     below = seconds - *(float *)((u8 *)&lbl_8055FA18 + 4) < lbl_8055FA18;
     if (below)
         return;
     val = KERNEL_GetTimeMs();
     zero = 0;
-    seconds = (float)val / lbl_80564C70;
+    seconds = (float)val / gMsPerSecond;
     (state = (s32 *)&lbl_804BE7D8)[1] = 0;
     *(float *)((u8 *)&lbl_8055FA18) = seconds;
     mode = fn_802B6A70(gDebugViewMode);
@@ -1425,11 +1425,11 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
  * previous timestamp exceeds the configured threshold; otherwise return 0. */
 s32 terrainRebuildTimerExpired(void) {
     s32 triggered = 0;
-    f32 elapsedSeconds = (f32)KERNEL_GetTimeMs() / lbl_80564C70;
+    f32 elapsedSeconds = (f32)KERNEL_GetTimeMs() / gMsPerSecond;
     s32 belowThreshold = elapsedSeconds - gTerrainRebuildTimer[1] < gTerrainRebuildTimer[0];
 
     if (!belowThreshold) {
-        f32 currentSeconds = (f32)KERNEL_GetTimeMs() / lbl_80564C70;
+        f32 currentSeconds = (f32)KERNEL_GetTimeMs() / gMsPerSecond;
         triggered = 1;
         gTerrainRebuildTimer[0] = currentSeconds;
     }
@@ -1551,7 +1551,7 @@ extern "C" void setupBrushColumn(void) {
 #define kSelectedBrush  lbl_8055FA2C   /* brush picked from the drop-down */
 #define kRefSeconds     lbl_8055FA10   /* reference time, fn_802B6228() */
 #define kBaseSeconds    ((f32 *)&lbl_8055FA10)[1] /* base stamp */
-#define kMsPerSecond    lbl_80564C70   /* 1000.0f */
+#define kMsPerSecond    gMsPerSecond   /* 1000.0f */
 
     char *base = lbl_8034A598;
     s32 entryByteOffset;
@@ -1686,7 +1686,7 @@ s32 rebuildDebugWaterLayerList(void) {
 #define kSelectedLayer lbl_8055FA28    /* layer picked from the drop-down */
 #define kRefSeconds    lbl_8055FA08    /* reference time, fn_802B61E0() */
 #define kBaseSeconds   ((f32 *)&lbl_8055FA08)[1] /* base stamp */
-#define kMsPerSecond   lbl_80564C70    /* 1000.0f */
+#define kMsPerSecond   gMsPerSecond    /* 1000.0f */
 
     char *base;
     DebugUi *uiRoot;
@@ -2250,7 +2250,7 @@ extern "C" void updateDebugViewer(void) {
         if ((u32)(viewMode - 2) <= 1U) fn_802B773C();
         if ((u8)modelFlag != 0 && modelHandle != -1) DrawModelInstance(modelHandle);
         fn_80230B5C(viewMatrix); DrawList_loadMatrix(viewMatrix);
-        setCameraProjection(lbl_80564CA0, lbl_80564C70, lbl_80564CA4);
+        setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         fn_802B86F8(); fn_802B676C();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
         switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: fn_802B69FC(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
