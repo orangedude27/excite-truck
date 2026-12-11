@@ -162,7 +162,7 @@ extern float lbl_80564E48;
 /* If a sun/light resource handle is set, build an identity matrix with translation
  * copied from the drawlist base and apply it to that resource; then run the per-frame
  * tick and advance the sun position using the global sun direction vector. */
-void updateSunLightEffects(void) {
+/* Per-frame sun pass: apply an identity-rotation, drawlist-translated instance transform to the sun light resource, draw the snow weather, then advance the sun flare position. */ void updateSunLightEffects(void) {
     float matrix[12];
     float *drawlistBase;
     if (*(int *)gSunResourceId != -1) {
