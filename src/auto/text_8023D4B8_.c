@@ -370,17 +370,17 @@ check:
 }
 #pragma scheduling on
 char *getControlInfo(char *controlName) {
-    /* Look up a control-info entry by name and return a pointer to it, or panic if not found. */
-    char **entry;
+    /* Find the row of the "all_controls" list whose name matches, or panic when it is missing. */
+    ControlInfo *entry;
     s32 index;
 
-    entry = (char **)&gControlInfoTable;
+    entry = (ControlInfo *)&gControlInfoTable;
     index = 0;
-    while (index < 0x1D) {
-        if (stricmp(*(char **)(entry + 1), controlName) == 0) {
+    while (index < NUM_CONTROL_INFOS) {
+        if (stricmp(entry->name, controlName) == 0) {
             return (char *)&gControlInfoTable + (index * 8);
         }
-        entry += 2;
+        entry++;
         index += 1;
     }
     Abend_Panic(msgControlInfoNotFound, controlName);
