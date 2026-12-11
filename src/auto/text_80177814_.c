@@ -147,7 +147,7 @@ void fn_80177A18(void) {
 }
 
 /* Update sound/request state: clear pending state when conditions are met, run one-shot init on enter, and reset to idle. */
-void fn_80177A54(void) {
+void updateSoundInitState(void) {
     if (lbl_8055E3C0 == 2 && isReplayPlayback() != 0 && fn_8018FD38() != 0) {
         lbl_8055E3C0 = 0;
     }
@@ -363,7 +363,7 @@ void fn_80177F40(void)
   int i;
   int __repair_phase_i;
   fn_80176A6C();
-  fn_80177A54();
+  updateSoundInitState();
   {
     int f = lbl_8055E3BD;
     f = (-f | f) >> 31;
