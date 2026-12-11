@@ -73,6 +73,7 @@ typedef struct QuadVtx {
                                     * steps updateOverlayQuadWander adds to a quad */
 #define gBackQuadList lbl_8055F014 /* head of the OverlayQuad list (QuadNode) */
 #define gBackLeakMsg lbl_80340394  /* "gBack: Some backgrounds still set, deallocating now:" */
+#define gBackNotFoundMsg lbl_80340408 /* "Asked to forget background %s that I don't remeber." */
 
 
 extern char lbl_80340394[];
