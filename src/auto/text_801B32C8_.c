@@ -25,7 +25,7 @@ extern void fn_80128668(void*);
 extern void __array_delete(void*, void*, s32, s32);
 extern void* destroyCollisionSoundSlot(void*, s32);
 extern s32 createSound3D();
-extern s32 lbl_80335DAC[3];
+extern s32 sCollisionSoundSlotVTable[3];
 extern f32 lbl_80562624;
 extern void fn_8002F53C(void*, void*, void*, s32, s32);
 extern void buildSoundPools(void*);
@@ -517,7 +517,7 @@ void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
     if (obj != NULL) {
         if (obj != NULL) {
             void* ownedChild = *(void**)((u8*)obj + 0x1C);
-            *(void**)obj = (void*)&lbl_80335DAC;
+            *(void**)obj = (void*)&sCollisionSoundSlotVTable;
             if (ownedChild != NULL) {
                 if (ownedChild != NULL)
                     callPrevDtorCpp_801B3BD4(ownedChild);
@@ -531,12 +531,12 @@ void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
 }
 
 void fn_801B3C64(void* object) {
-    /* Construct a pool element: install the vtable (lbl_80335DAC), zero the six floats at +4..+0x18, and clear the owned child at +0x1C. */
+    /* Construct a pool element: install the vtable (sCollisionSoundSlotVTable), zero the six floats at +4..+0x18, and clear the owned child at +0x1C. */
     u8* bytes = (u8*)object;
     f32 zero = lbl_80562624;
     s32 i;
 
-    *(void**)bytes = (void*)&lbl_80335DAC;
+    *(void**)bytes = (void*)&sCollisionSoundSlotVTable;
     for (i = 4; i < 0x1C; i += 4) {
         *(f32*)(bytes + i) = zero;
     }
@@ -551,7 +551,7 @@ extern "C" void *fn_801B3C98(void *self, s32 shouldDelete) {
        optionally free the object when shouldDelete > 0. */
     if (self != NULL) {
         void *owned = *(void **)((u8 *)self + 0x1C);
-        *(void **)self = (void *)&lbl_80335DAC;
+        *(void **)self = (void *)&sCollisionSoundSlotVTable;
         if (owned != NULL) {
             if (owned != NULL)
                 ((VTable_801B3C98 *)owned)->destroy(1);
