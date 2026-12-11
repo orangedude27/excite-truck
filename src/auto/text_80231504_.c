@@ -51,7 +51,7 @@ extern s32 lbl_8049846C[];
 extern s32 getCurrentUIContext(void);
 extern s32 applyGlobalBrightness(s32);
 extern void DrawList_beginMode2Draw(s32, s32);
-extern u8 lbl_80497F14[];
+extern u8 gArtSetRecords[];
 __declspec(section ".sdata") extern char lbl_8055B9B0[];
 __declspec(section ".sdata") extern char lbl_8055B9B8[];
 __declspec(section ".sdata") extern char lbl_8055B9BC[];
@@ -218,7 +218,7 @@ extern char lbl_80340614[];
 extern void releaseFontBlock(s32);
 extern u32 strlen(const char *);
 static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
-    Fn80231AF0_Table *table = (Fn80231AF0_Table *)lbl_80497F14;
+    Fn80231AF0_Table *table = (Fn80231AF0_Table *)gArtSetRecords;
     s32 i;
     *adv = w;
     if (*text == '\\') {
@@ -248,9 +248,9 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
     if (*text == '\\') {
         eo = 0;
         i = 0;
-        while (i < ((Fn80231AF0_Table *)lbl_80497F14)->count) {
-            Fn80231AF0_Entry *e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)lbl_80497F14)->entries + eo);
-            if (fn_8002B1D8(text + 1, e->name, strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)lbl_80497F14)->entries + eo))) == 0) {
+        while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
+            Fn80231AF0_Entry *e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
+            if (fn_8002B1D8(text + 1, e->name, strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo))) == 0) {
                 Fn80231D84_Rec *r;
                 f32 extra = lbl_8056368C;
                 r = &((Fn80231D84_Table *)lbl_8049846C)->recs[((Fn80231D84_Table *)lbl_8049846C)->count++];
@@ -427,7 +427,7 @@ void fn_80231780(void *arg0) {
 loop_body:
     record = *(u8 **)&lbl_8049846C[0] + offset;
     index = *(s32 *)record;
-    object = *(u8 **)lbl_80497F14 + index * 0x1C;
+    object = *(u8 **)gArtSetRecords + index * 0x1C;
 
     if (object[0x14] != 0)
         color = *(s32 *)(record + 0x18);
@@ -456,9 +456,9 @@ loop_body:
         }
     } else {
         if (arg0 != 0)
-            DrawList_beginMode2Draw(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), (s32)arg0);
+            DrawList_beginMode2Draw(*(s32 *)(*(u8 **)gArtSetRecords + *(s32 *)record * 0x1C + 8), (s32)arg0);
         else
-            DrawList_beginMode2Draw(*(s32 *)(*(u8 **)lbl_80497F14 + *(s32 *)record * 0x1C + 8), getCurrentUIContext());
+            DrawList_beginMode2Draw(*(s32 *)(*(u8 **)gArtSetRecords + *(s32 *)record * 0x1C + 8), getCurrentUIContext());
         beginDrawListPass(4);
         f25 = *(f32 *)(record + 4);
         f26 = *(f32 *)(record + 8);
@@ -512,11 +512,11 @@ void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
             s32 i;
             i = 0;
             eo = 0;
-            while (i < ((Fn80231AF0_Table *)lbl_80497F14)->count) {
+            while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
                 Fn80231AF0_Entry *e;
-                const char *name = *(const char **)((u8 *)((Fn80231AF0_Table *)lbl_80497F14)->entries + eo);
+                const char *name = *(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
                 if (fn_8002B1D8(curText + 1, name, strlen(name)) == 0) {
-                    e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)lbl_80497F14)->entries + eo);
+                    e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
                     if (e->unkC != 0) {
                         f32 r = w / getPictureHeight(e->unkC, e->unk10);
                         f32 t = r * getPictureWidth(e->unkC, e->unk10);
@@ -524,7 +524,7 @@ void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
                     } else {
                         adv = w * e->scale;
                     }
-                    skip = strlen(((Fn80231AF0_Table *)lbl_80497F14)->entries[i].name) + 1;
+                    skip = strlen(((Fn80231AF0_Table *)gArtSetRecords)->entries[i].name) + 1;
                     goto have;
                 }
                 eo += 0x1C;
@@ -717,16 +717,16 @@ void fn_80232230(void) {
     s32 count;
     f32 temp_f31;
 
-    *(s32 *)(lbl_80497F14 + 4) = 0;
+    *(s32 *)(gArtSetRecords + 4) = 0;
     stringBase = lbl_80340440;
     list = (struct Fn80232230_List *)getQuietValueFile(lbl_80340440 + 0x94);
     if (list != NULL) {
         temp_f31 = lbl_8056368C;
         for (i = 0; (entry = list->vtable->getEntry(list, i)) != NULL; i++) {
             if (stricmp(entry->vtable->getName(entry), lbl_8055B9B0) == 0) {
-                count = *(s32 *)(lbl_80497F14 + 4);
-                record = (Fn80232230_Record *)(*(u8 **)lbl_80497F14) + count;
-                *(s32 *)(lbl_80497F14 + 4) = count + 1;
+                count = *(s32 *)(gArtSetRecords + 4);
+                record = (Fn80232230_Record *)(*(u8 **)gArtSetRecords) + count;
+                *(s32 *)(gArtSetRecords + 4) = count + 1;
                 record->seq = entry->vtable->getString(entry, lbl_8055B9B8);
                 if (entry->vtable->hasKey(entry, lbl_8055B9BC) != 0 &&
                     entry->vtable->hasKey(entry, lbl_8055B9C0) != 0) {
@@ -755,20 +755,20 @@ void shutdownArtSetRecords(void) {
     s32 offset = 0;
     s32 i = 0;
 
-    /* Release all active lbl_80497F14 records and clear the count. Each
+    /* Release all active gArtSetRecords records and clear the count. Each
      * 0x1C-byte record stores a handle at +8 and a resource at +0xC. */
-    while (i < *(s32 *)(lbl_80497F14 + 4)) {
-        void *resource = *(void **)(*(u8 **)lbl_80497F14 + offset + 0xC);
+    while (i < *(s32 *)(gArtSetRecords + 4)) {
+        void *resource = *(void **)(*(u8 **)gArtSetRecords + offset + 0xC);
         if (resource != 0) {
             ((void (*)(void *))releaseArtSet)(resource);
         }
-        if (*(s32 *)(*(u8 **)lbl_80497F14 + offset + 8) != -1) {
-            releaseTextureRef(*(void **)(*(u8 **)lbl_80497F14 + offset + 8));
+        if (*(s32 *)(*(u8 **)gArtSetRecords + offset + 8) != -1) {
+            releaseTextureRef(*(void **)(*(u8 **)gArtSetRecords + offset + 8));
         }
         offset += 0x1C;
         i++;
     }
-    *(s32 *)(lbl_80497F14 + 4) = 0;
+    *(s32 *)(gArtSetRecords + 4) = 0;
 }
 
 
@@ -970,7 +970,7 @@ f32 getTextWidth(s32 font, char *text, f32 extra) {
     index = 0;
     height = width;
     strlen(text);
-    recordCount = (u8 *)(&((s32 *)lbl_80497F14)[1]);
+    recordCount = (u8 *)(&((s32 *)gArtSetRecords)[1]);
     goto char_test;
 
 char_body:
@@ -980,9 +980,9 @@ char_body:
     if ((s8)*(volatile u8 *)(text + index) == '\\') {
         character = (u8 *)text + index + 1;
         for (tokenIndex = 0, tokenOffset = 0; tokenIndex < *(s32 *)recordCount; tokenOffset += 0x1C, tokenIndex++) {
-            token = *(const char **)(*(u8 **)lbl_80497F14 + tokenOffset);
+            token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
             if (fn_8002B1D8((const char *)character, token, strlen(token)) == 0) {
-                entry = *(u8 **)lbl_80497F14 + (u32)tokenIndex * 0x1C;
+                entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
                 if (*(s32 *)(entry + 0xC) != 0) {
                     escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
                     escapeWidth = *(f32 *)(entry + 4) * (escapeScale * getPictureWidth(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10)))
@@ -990,7 +990,7 @@ char_body:
                 } else {
                     escapeWidth = escapeScale * *(f32 *)(entry + 4);
                 }
-                consumed = strlen(*(const char **)(*(u8 **)lbl_80497F14 + tokenIndex * 0x1C)) + 1;
+                consumed = strlen(*(const char **)(*(u8 **)gArtSetRecords + tokenIndex * 0x1C)) + 1;
                 goto match;
             }
         }
@@ -1599,7 +1599,7 @@ f32 fn_8023400C(s32 arg0) {
     text = (char *)(*(volatile s32 *)&lbl_8055F06C) + offset;
     font = (u8 *)(*(volatile s32 *)&lbl_8055F058);
     strlen(text);
-    recordCount = (u8 *)(&((s32 *)lbl_80497F14)[1]);
+    recordCount = (u8 *)(&((s32 *)gArtSetRecords)[1]);
     goto char_test;
 
 char_body:
@@ -1609,9 +1609,9 @@ char_body:
     if ((s8)*(volatile u8 *)(text + index) == '\\') {
         character = (u8 *)text + index + 1;
         for (tokenIndex = 0, tokenOffset = 0; tokenIndex < *(s32 *)recordCount; tokenOffset += 0x1C, tokenIndex++) {
-            token = *(const char **)(*(u8 **)lbl_80497F14 + tokenOffset);
+            token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
             if (fn_8002B1D8((const char *)character, token, strlen(token)) == 0) {
-                entry = *(u8 **)lbl_80497F14 + (u32)tokenIndex * 0x1C;
+                entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
                 if (*(s32 *)(entry + 0xC) != 0) {
                     escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
                     escapeWidth = *(f32 *)(entry + 4) * (escapeScale * getPictureWidth(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10)))
@@ -1619,7 +1619,7 @@ char_body:
                 } else {
                     escapeWidth = escapeScale * *(f32 *)(entry + 4);
                 }
-                consumed = strlen(*(const char **)(*(u8 **)lbl_80497F14 + tokenIndex * 0x1C)) + 1;
+                consumed = strlen(*(const char **)(*(u8 **)gArtSetRecords + tokenIndex * 0x1C)) + 1;
                 goto match;
             }
         }
@@ -1936,7 +1936,7 @@ void fn_802346C8(void)
       glyphOffset = 0;
       goto name_test;
       name_body:
-      glyphDef = (*((u8 **) lbl_80497F14)) + glyphOffset;
+      glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
 
       if (fn_8002B1D8((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
       {
@@ -1976,7 +1976,7 @@ void fn_802346C8(void)
         goto name_test;
       }
       name_test:
-      if (nameIndex < ((s32 *) lbl_80497F14)[1])
+      if (nameIndex < ((s32 *) gArtSetRecords)[1])
       {
         goto name_body;
       }
