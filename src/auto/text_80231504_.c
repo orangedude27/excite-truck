@@ -836,7 +836,7 @@ extern u32 lbl_8055B9D4;
     if (index >= 0) {
         /* Already loaded: bump the slot's use count and refresh its outline variant. */
         offset = index * 0xC;
-        data = gTexBlockTable + offset;
+        data = gTexBlockCache + offset;
         value = *(u32 *)(data + 8);
         *(u32 *)(data + 8) = value + 1;
         value = (u32)fn_80231730((s32)name);
