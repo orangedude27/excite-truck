@@ -1806,7 +1806,7 @@ checkUpper:
         goto callUpper;
     goto fallback;
 callLower:
-    SelectPrevWidget(*(s32 *)((u8 *)widget + 0x2C));
+    UiGroup_FocusPreviousWidget(*(s32 *)((u8 *)widget + 0x2C));
     return 1;
 callUpper:
     SelectNextWidget(*(s32 *)((u8 *)widget + 0x2C));
