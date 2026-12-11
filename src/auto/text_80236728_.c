@@ -154,14 +154,14 @@ extern char *constructUiAnimeNode(void);
 #undef sUiAnimeTail
 #undef sUiAnimeHead
 }
-extern void fn_80237D00(void *);
+extern void destroyUiAnimeNode(void *);
 void fn_80236848(void) {
     QueueNode_80236848 *end = (QueueNode_80236848 *)lbl_8055F0C0;
     QueueNode_80236848 *node = (QueueNode_80236848 *)lbl_8055F0BC;
 
     /* Remove and destroy the queue's tail node (or the only node), updating head/tail links. */
     if (node == end) {
-        fn_80237D00(end);
+        destroyUiAnimeNode(end);
         lbl_8055F0BC = 0;
         lbl_8055F0C0 = 0;
         return;
@@ -169,7 +169,7 @@ void fn_80236848(void) {
     while (node->next != end) {
         node = node->next;
     }
-    fn_80237D00(end);
+    destroyUiAnimeNode(end);
     lbl_8055F0C0 = (char *)node;
     node->next = 0;
 }
@@ -868,7 +868,7 @@ extern void *operatorNew(int, char *);
 #pragma push
 #pragma cplusplus on
 /* Destroys owned subobjects at +0x28/+0x2C/+0x30 when present, then finalizes the object. */
-void fn_80237D00(void *arg0) {
+void destroyUiAnimeNode(void *arg0) {
     class Deletable {
     public:
         virtual void destroy(int);
