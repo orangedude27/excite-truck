@@ -135,7 +135,7 @@ extern s32 createSoundObject(void *, s32);
 extern void fn_801310B4(void *, s32, s32);
 extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
-extern f32 lbl_805602B8;
+extern f32 gFloatOnePointFive;
 extern f32 lbl_805602BC;
 extern char lbl_802FC3A4[];
 extern f64 lbl_80560278;
@@ -416,7 +416,7 @@ extern "C" void fn_8000F4F0(void)
 
     }
     else
-      if ((-time) < lbl_805602B8)
+      if ((-time) < gFloatOnePointFive)
     {
       f32 x;
       f32 y;
@@ -434,7 +434,7 @@ extern "C" void fn_8000F4F0(void)
       x = (x > gFloatZero) ? (x) : (gFloatZero);
       temp = gFloatZero + (x * gFloatOne);
       scale = temp;
-      y = lbl_805602B8 - (-time);
+      y = gFloatOnePointFive - (-time);
       if (y < lbl_805602D4)
       {
         f32 temp2;
@@ -2339,7 +2339,7 @@ void fn_8000F158(void) {
 extern void fn_801310B4(void *, s32, s32);
 extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
-extern f32 lbl_805602B8;
+extern f32 gFloatOnePointFive;
 extern f32 lbl_805602BC;
 extern char lbl_802FC3A4[];
 extern f64 lbl_80560278;
@@ -2703,7 +2703,7 @@ void fn_8000E874(s32 arg0) {
  * 1.5, kind 13 uses 1.8 and kind 11 uses 1.0.  Any other kind is a fatal error. */
 f32 getCenterItemScale(s32 itemKind) {
     #define CENTER_SCALE_ONE   gFloatOne /* 1.0f */
-    #define CENTER_SCALE_LARGE lbl_805602B8 /* 1.5f */
+    #define CENTER_SCALE_LARGE gFloatOnePointFive /* 1.5f */
     #define CENTER_SCALE_TALL  lbl_805602BC /* 1.8f */
     #define sScaleAssertMsg    lbl_802FC3A4 /* "get_center_item_scale(%d) - not a center (DCIT_)" */
     #define sPanic             Abend_Panic
