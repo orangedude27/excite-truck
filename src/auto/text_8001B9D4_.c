@@ -45,7 +45,7 @@ extern s32 lbl_802ED7B8[];
 extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
 extern void initStatSaveSystem(void);
-extern void fn_8001CAF8(void);
+extern void shutdownStatSaveSystem(void);
 extern s32 getContestName(s32);
 extern void ensureStatRecord(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
@@ -222,12 +222,12 @@ void fn_8001BA78(void) {
 #undef s_statsEnabled
 
 /* Tear down the statistics section: clear the initialized flag, then free its
- * buffer and four slots (fn_8001CAF8) — the inverse of fn_8001BA78. */
+ * buffer and four slots (shutdownStatSaveSystem) — the inverse of fn_8001BA78. */
 void shutdownStatSystem(void) {
 #define s_statSectionActive lbl_8055D5C8
     s_statSectionActive = 0;
 #undef s_statSectionActive
-    fn_8001CAF8();
+    shutdownStatSaveSystem();
 }
 
 #pragma scheduling invalid_target
@@ -948,7 +948,7 @@ void initStatSaveSystem(void) {
 extern void releaseValueFile(void *);
 extern int fn_80128668();
 /* Shut down the statistics subsystem: close config, release descriptor/buffer, clear and free per-slot records, then drop the stat buffer. */
-void fn_8001CAF8(void) {
+void shutdownStatSaveSystem(void) {
     void **slotPtr;
     s32 i;
 
