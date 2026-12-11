@@ -28,7 +28,7 @@ extern char lbl_8032A068[];
 extern char lbl_8032A074[];
 extern char lbl_8041E160[];
 extern s32 lbl_8055DF8C;
-extern s32 lbl_8055DF90;
+extern s32 gHeapReadyFlag;
 extern s32 lbl_8055DF94;
 extern char lbl_8055DF81;
 extern char lbl_8032A448[];
@@ -78,7 +78,7 @@ extern char lbl_8032A430[];
 #pragma scheduling invalid_target
 int initHeapManager(void) {
     #define memBeginTag       lbl_8032A01C
-    #define heapReadyFlag     lbl_8055DF90
+    #define heapReadyFlag     gHeapReadyFlag
     #define heapPendingSize   lbl_8055DF8C
     #define heapRingPrimary   lbl_8041E140
     #define heapRingSecondary lbl_8041E160
@@ -113,7 +113,7 @@ void fn_801282A0(void) {
 #define heapRingPrimary   lbl_8041E140
 #define heapRingSecondary lbl_8041E160
 #define heapBufferHandle  lbl_8055DF94
-#define heapStateFlag     lbl_8055DF90
+#define heapStateFlag     gHeapReadyFlag
     MemDumpRing(&heapRingPrimary);
     MemDumpRing(&heapRingSecondary);
     ((void (*)(s32))fn_80128710)(heapBufferHandle);
