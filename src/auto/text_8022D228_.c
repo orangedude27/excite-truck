@@ -44,25 +44,25 @@ typedef struct UITable {
 #define UITAG_TEXT 0x50          /* "UITable:buf" */
 #define UITABLE_MAGIC 0x55495442 /* 'UITB' */
 #pragma scheduling invalid_target
-void *stringListInit(void *arg0, int arg1, int arg2, int arg3) {
+/* Initialize a StringList: store capacity (+0), entry size (+4) and count 0 (+8), allocate the pointer table and one (entrySize+1)-byte buffer per entry. */ void *stringListInit(void *list, int capacity, int entrySize, int reserved) {
     /* Initialize a fixed-capacity string list: store capacity/count/maxLen and allocate
      * the pointer table plus one (maxLen+1)-byte buffer per entry. */
-    int offset;
-    int i;
-    void *result;
-    *(int *)arg0 = arg1;
-    *(int *)((char *)arg0 + 4) = arg2;
-    result = arg0;
-    *(int *)((char *)arg0 + 8) = 0;
-    *(void **)((char *)arg0 + 0x10) = operatorNewArray(arg1 * 4, sAllocTagStrings);
-    i = 0;
-    offset = 0;
-    while (i < arg1) {
-        *(void **)((char *)*(void **)((char *)result + 0x10) + offset) = operatorNewArray(arg2 + 1, lbl_80340114);
-        i++;
-        offset += 4;
+    int entryOffset;
+    int index;
+    void *listCopy;
+    *(int *)list = capacity;
+    *(int *)((char *)list + 4) = entrySize;
+    listCopy = list;
+    *(int *)((char *)list + 8) = 0;
+    *(void **)((char *)list + 0x10) = operatorNewArray(capacity * 4, sAllocTagStrings);
+    index = 0;
+    entryOffset = 0;
+    while (index < capacity) {
+        *(void **)((char *)*(void **)((char *)listCopy + 0x10) + entryOffset) = operatorNewArray(entrySize + 1, lbl_80340114);
+        index++;
+        entryOffset += 4;
     }
-    return result;
+    return listCopy;
 }
 #pragma scheduling on
 void *stringListDestroy(void *object, int freeObject) {
