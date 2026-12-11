@@ -1056,7 +1056,7 @@ void setNodeTransformAndVectors(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u3
     *(f32*)((char*)obj + 0x12C) = b2;
 }
 
-extern unsigned int fn_801B60F4(void *, float);
+extern unsigned int getPhobList(void *, float);
 extern void fn_801B6428(unsigned int, void *);
 extern void fn_801B63E0(unsigned int, void *);
 /* Relinks this phob (physics object) in the world's phoblist grid: asks which
@@ -1074,7 +1074,7 @@ void fn_8017D0C8(void *phob) {
         unsigned int phobList; /* at 0x184: phoblist head this phob is in */
     };
     struct MutablePhob *self = (struct MutablePhob *)phob;
-    unsigned int list = fn_801B60F4(self->position, self->boundRadius);
+    unsigned int list = getPhobList(self->position, self->boundRadius);
     unsigned int oldList = self->phobList;
     if (list != oldList) {
         if (oldList != 0) fn_801B6428(oldList, phob);
