@@ -23,7 +23,7 @@ extern signed long fn_80128668(void);
 extern void* fn_802090B4(void);
 extern signed long Abend_Panic(const char*, ...);
 extern signed long getCameraSubject(signed long);
-extern signed long fn_80206570(signed long);
+extern signed long getSoundClassName(signed long);
 extern signed long SoundMgr_sortPositionalClasses(void *);
 extern signed long fn_8020815C(void *);
 extern int __cntlzw(unsigned int);
@@ -703,7 +703,7 @@ typedef struct SndClassList {
             break;
         default:
             Abend_Panic(SNDMGR_INVALID_SOUNDCLASS_FMT, SNDMGR_FILE,
-                        SNDMGR_LINE_INVALID_SOUNDCLASS, fn_80206570(sndClass));
+                        SNDMGR_LINE_INVALID_SOUNDCLASS, getSoundClassName(sndClass));
             break;
         }
         sndClass++;
