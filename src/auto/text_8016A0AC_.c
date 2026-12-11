@@ -115,7 +115,7 @@ void registerSceneObjects(void* unused) {
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
 extern void* fn_8016B550(void*, s32);
 extern char sModelRecordTable[];
-extern Ctr804302F0 gModelEntryPool;
+extern ModelEntryPool gModelEntryPool;
 extern f32 sFloatMinusOne;
 extern f32 lbl_8056195C;
 extern f32 sCurrentGameTime;
