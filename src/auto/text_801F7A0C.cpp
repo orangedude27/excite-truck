@@ -17,7 +17,7 @@ __declspec(section ".sdata") extern const char lbl_8055B3B8[];
 __declspec(section ".sdata") extern const char lbl_8055B3C0[];
 extern const char lbl_8033B578[];
 extern const char lbl_80488898[];
-extern u8 lbl_8055EC6C;
+extern u8 sStageSoundList;
 extern u8 lbl_8055EC40;
 extern s32 soundPropertyManager;
 void fn_801FC644(void **, void *);
@@ -1962,7 +1962,7 @@ extern "C" void fn_801F9F08(void) {
     destroyStageAnimList((void **)&lbl_8055EC60);
     fn_801F9A24((F92Node **)&placedObjectList);
     fn_801FA0B0((void **)&gResourceOwnerList);
-    destroyStageSoundList((void **)&lbl_8055EC6C);
+    destroyStageSoundList((void **)&sStageSoundList);
 }
 
 extern "C" void MRModel_ReleaseModel(s32);
@@ -2150,7 +2150,7 @@ extern "C" void fn_80203FF8(void);
  * fn_801FC274 stamps new objects with its first -- and each playing object
  * holds one of the slots activeAnimCount counts against the cap fn_801E7698
  * returns (8).  A node with several clips picks a new one when the running
- * clip ends.  The sound entries of the other list, lbl_8055EC6C, are then
+ * clip ends.  The sound entries of the other list, sStageSoundList, are then
  * switched on or off by that same tag, and the end-of-pass hook fn_80203FF8
  * runs. */
 #pragma push
@@ -2231,7 +2231,7 @@ extern "C" void fn_80203FF8(void);
         u8 entryTag;
         u8 *sound;
         u8 *entry;
-        for (entry = *(u8 **)&lbl_8055EC6C; entry != 0; entry = *(u8 **)(entry + 0x14)) {
+        for (entry = *(u8 **)&sStageSoundList; entry != 0; entry = *(u8 **)(entry + 0x14)) {
             sound = *(u8 **)(entry + 0x10);
             if (sound != 0) {
                 entryTag = entry[0xc];
@@ -3397,7 +3397,7 @@ extern "C" void fn_801FC4E8(void *self, void *arg1) {
         }
         data->d = lbl_8055EC40;
     }
-    fn_801FC644((void **)&lbl_8055EC6C, data);
+    fn_801FC644((void **)&sStageSoundList, data);
 }
 #pragma scheduling on
 #pragma pop
