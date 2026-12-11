@@ -4277,37 +4277,36 @@ typedef struct TallyPanel {
 } TallyPanel;
 
 #pragma dont_inline on
-/* Starts the score-up tally of the results screen.  When this panel owns a
- * counter widget (+0x20) the widget is zeroed, the bytes at +0x28 (its style,
- * read back through the panel's vtable) and +0x29/+0x2a are reset, the
- * "scoreup_tally" sound is played through the career/UI manager, window group
- * 0x1F is closed and the bar value at +0x178 is set to 1.0f.  Without a
- * counter widget the tally is marked skipped (+0x29 = 1) and the bar is
- * emptied. */
+/* Starts the score-up tally of the results screen.  When the panel owns a
+ * counter widget the widget is zeroed, the panel's style byte is re-read
+ * through its vtable, the "scoreup_tally" sound is played through the career/UI
+ * manager, window group 0x1F is closed and the bar is filled to 1.0f.  Without a
+ * counter widget the tally is marked skipped and the bar is emptied. */
 void startScoreUpTally(void *tally) {
     extern float lbl_80564200; // 0.0f
     extern float lbl_805641FC; // 1.0f
     extern char lbl_80347FB4[]; // "scoreup_tally"
     extern int hideActiveWindowGroup(int);
     extern void *fn_8027ED70(void);
-    void *counterWidget = *(void **)((char *)tally + 0x20);
+    TallyPanel *panel = (TallyPanel *)tally;
+    void *counterWidget = panel->counterWidget;
     if (counterWidget != 0) {
         *(float *)((char *)counterWidget + 0x10) = lbl_80564200;
-        *(unsigned char *)((char *)tally + 0x29) = 0;
-        *(unsigned char *)((char *)tally + 0x2a) = 0;
+        panel->skipped = 0;
+        panel->flag2A = 0;
 #pragma cplusplus on
-        *(unsigned char *)((char *)tally + 0x28) = (unsigned char)((struct Fn87238A *)tally)->v14();
+        panel->style = (unsigned char)((struct Fn87238A *)tally)->v14();
         ((struct Fn87238B *)fn_8027ED70())->v12(lbl_80347FB4);
 #pragma cplusplus reset
         hideActiveWindowGroup(0x1f);
-        *(float *)((char *)tally + 0x178) = lbl_805641FC;
+        panel->barValue = lbl_805641FC;
         return;
     }
     {
         float zero = lbl_80564200;
-        *(unsigned char *)((char *)tally + 0x29) = 1;
-        *(unsigned char *)((char *)tally + 0x2a) = 0;
-        *(float *)((char *)tally + 0x178) = zero;
+        panel->skipped = 1;
+        panel->flag2A = 0;
+        panel->barValue = zero;
     }
 }
 #pragma dont_inline reset
