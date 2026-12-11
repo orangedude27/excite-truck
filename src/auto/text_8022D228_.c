@@ -84,16 +84,16 @@ void *stringListDestroy(void *object, int freeObject) {
 }
 #pragma scheduling on
 /* Append a string entry into a fixed-capacity string table, storing a per-entry tag byte after the null terminator. */
-void stringListAppend(void *arg0, const char *arg1, char arg2) {
-    if (*(int *)((char *)arg0 + 8) < *(int *)((char *)arg0)) {
-        strncpy((*(char ***)((char *)arg0 + 0x10))[*(int *)((char *)arg0 + 8)],
-                arg1, *(int *)((char *)arg0 + 4));
-        (*(char ***)((char *)arg0 + 0x10))[*(int *)((char *)arg0 + 8)]
-            [*(int *)((char *)arg0 + 4) - 1] = 0;
-        (*(char ***)((char *)arg0 + 0x10))[*(int *)((char *)arg0 + 8)]
-            [*(int *)((char *)arg0 + 4)] = arg2;
-        (*(int *)((char *)arg0 + 8))++;
-        (*(int *)((char *)arg0 + 0xC))++;
+/* Append a string entry to a fixed-capacity StringList, storing a per-entry tag byte after the null terminator. */ void stringListAppend(void *list, const char *text, char tag) {
+    if (*(int *)((char *)list + 8) < *(int *)((char *)list)) {
+        strncpy((*(char ***)((char *)list + 0x10))[*(int *)((char *)list + 8)],
+                text, *(int *)((char *)list + 4));
+        (*(char ***)((char *)list + 0x10))[*(int *)((char *)list + 8)]
+            [*(int *)((char *)list + 4) - 1] = 0;
+        (*(char ***)((char *)list + 0x10))[*(int *)((char *)list + 8)]
+            [*(int *)((char *)list + 4)] = tag;
+        (*(int *)((char *)list + 8))++;
+        (*(int *)((char *)list + 0xC))++;
     }
 }
 
