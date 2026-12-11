@@ -878,7 +878,7 @@ extern "C" void fn_802192A0(void) {
 /* Base widget message handler (vtable sUiWidgetVtable, slot 0x64).  The base
  * widget class claims no message, so it always answers 0 ("not handled");
  * derived widgets' handlers call it as the fallback for every key they do not
- * use themselves (see cursorIconOnMessage, fn_802239C8 and the text field's handler). */
+ * use themselves (see cursorIconOnMessage, soundListOnMessage and the text field's handler). */
 extern "C" s32 baseWidgetOnMessage(void *widget, s32 message) { return 0; }
 extern "C" int memcmp(const void *, const void *, size_t);
 extern "C" void *memcpy(void *, const void *, size_t);
@@ -6924,7 +6924,7 @@ extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
         list->dirty = 1;
 }
 #pragma pop
-extern "C" s32 fn_802239C8(void *object, s32 message) {
+extern "C" s32 soundListOnMessage(void *object, s32 message) {
     if (*(u8 *)getUiModeFlag() == 0)
         goto fallback;
     if (message == 0x126)
@@ -6972,7 +6972,7 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
 /* Always-true stub of the menu-list class family implemented here: reports 1
  * ("yes" / "message handled") without looking at the object or its arguments.
  * The base version of the same hook answers 0 (baseWidgetOnMessage) and the working
- * overrides are fn_80223760 (cursor keys) and fn_802239C8.  It is not one of
+ * overrides are fn_80223760 (cursor keys) and soundListOnMessage.  It is not one of
  * the first 24 slots of the sibling vtables lbl_8033E3D4, lbl_8033E458 or
  * lbl_8033E4DC, so it overrides a later slot or is used as a plain callback. */
 extern "C" u32 fn_80223AAC(void) { return 1; }
