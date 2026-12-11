@@ -154,26 +154,30 @@ public:
 /* fn_80128668 frees a C++ "new" object through MemFreeRing(ptr, 3).  It is used
    by hundreds of units, too many to rename, so it is aliased here. */
 #define freeNewObject fn_80128668
-/* Destroy/clear this object: run element destructor on owned array, reset fields, and optionally delete. */
-void *destroyModelEntryContainer(void *obj, s32 deleteFlag) {
-    if (obj != 0) {
-        s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
-        if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, releaseModelEntryElement);
-            *(s32 *)((u8 *)obj + 0x10) = 0;
-            *(s32 *)((u8 *)obj + 0x14) = 0;
-            *(s32 *)obj = 0;
-            *((s32 *)obj + 1) = 0;
-            *((s32 *)obj + 2) = 0;
+/* Registered deleting destructor of the global model-entry container at
+   lbl_804302E0+0x60 (its sibling fn_8016B834 does the same for the model-record
+   container at +0x38): release the owned array of 0x2C-byte entries through its
+   element destructor releaseModelEntryElement, clear the container fields, and
+   free the container itself when deleteFlag > 0. */
+void *destroyModelEntryContainer(void *container, s32 deleteFlag) {
+    if (container != 0) {
+        s32 entryArray = *(s32 *)((u8 *)container + 0x10);
+        if (entryArray != 0) {
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(entryArray, releaseModelEntryElement);
+            *(s32 *)((u8 *)container + 0x10) = 0;
+            *(s32 *)((u8 *)container + 0x14) = 0;
+            *(s32 *)container = 0;
+            *((s32 *)container + 1) = 0;
+            *((s32 *)container + 2) = 0;
         }
-        if (obj != 0) {
-            *(s32 *)obj = 0;
-            *((s32 *)obj + 1) = 0;
-            *((s32 *)obj + 2) = 0;
+        if (container != 0) {
+            *(s32 *)container = 0;
+            *((s32 *)container + 1) = 0;
+            *((s32 *)container + 2) = 0;
         }
-        if (deleteFlag > 0) fn_80128668(obj);
+        if (deleteFlag > 0) freeNewObject(container);
     }
-    return obj;
+    return container;
 }
 
 extern void releaseModelRecordElement(void *);
