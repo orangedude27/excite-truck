@@ -222,7 +222,7 @@ void setDefaultLineParamsTail(void) {
    resource cannot be opened: a fresh record carrying that name, the default
    line parameters at +0x40 and the default curve parameters at +0x60, and no
    buffer yet.  Returns NULL when the record cannot be allocated. */
-void *buildDefaultLineInfo(char *name) {
+/* Build the default LineInfo record for a resource name: allocate it, default its line blocks and line parameters, copy the NUL-terminated name in, and leave the buffer NULL. */ void *buildDefaultLineInfo(char *name) {
     CacheResource *line = (CacheResource *)operatorNew(sizeof(CacheResource), LINE_INFO_TAG);
     int count;
     char *dst;
