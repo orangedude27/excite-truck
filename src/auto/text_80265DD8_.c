@@ -197,7 +197,7 @@ extern float lbl_80563C48;
 extern float lbl_80563C2C;
 extern float lbl_80563C34;
 extern float FLOAT_MINUS_TWO_POINT_FIVE;
-extern float lbl_80563C50;
+extern float FLOAT_EIGHT_TENTHS;
 extern float lbl_80563C98;
 extern char lbl_80499920[];
 extern float lbl_8055C4E0;
@@ -746,7 +746,7 @@ void fn_80267130(void *camera) {
     clamped = clamped > FLOAT_ZERO ? clamped : FLOAT_ZERO;
     *(float *)((char *)camera + 0x48) = FLOAT_THREE + clamped * FLOAT_MINUS_TWO_POINT_FIVE;
     if (fn_80178CA4() == 1) normalized = FLOAT_ONE;
-    else normalized = lbl_80563C50;
+    else normalized = FLOAT_EIGHT_TENTHS;
     *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * normalized;
 }
 #pragma opt_propagation reset
@@ -1735,7 +1735,7 @@ void fn_80268B94(int frameIndex) {
 }
 
 extern char lbl_80499920[];
-extern float lbl_80563C44, lbl_80563C48, lbl_80563C2C, lbl_80563C34, FLOAT_MINUS_TWO_POINT_FIVE, lbl_80563C50;
+extern float lbl_80563C44, lbl_80563C48, lbl_80563C2C, lbl_80563C34, FLOAT_MINUS_TWO_POINT_FIVE, FLOAT_EIGHT_TENTHS;
 extern float lbl_80563C98;
 extern int fn_80178CA4(void);
 #pragma dont_inline on
@@ -1968,7 +1968,7 @@ void fn_80268E94(void *arg0, int arg1)
           s = sin(freq * f);
           r = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
           z1 = strength * (r + (s * lbl_80563CB8));
-          freq = lbl_80563C50 * (lbl_80563CAC * elapsed);
+          freq = FLOAT_EIGHT_TENTHS * (lbl_80563CAC * elapsed);
           s = sin(freq * f);
           r = randFloatInRange(0, lbl_80563CB0, lbl_80563CB4);
           y1 = strength * (r + (s * lbl_80563CB8));
