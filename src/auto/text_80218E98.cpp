@@ -6720,26 +6720,26 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
   drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, twoScalar + temp_f29, temp_f31 - twoScalar, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
 }
 #pragma pop
-extern "C" void selectNextEnabledItem(void *arg0) {
+extern "C" void selectNextEnabledItem(void *list) {
     /* Move selection forward to the next enabled item (flag at +0x2D0), wrapping
      * by scanning backward from the current index if none found ahead. */
-    s32 *pSelectedIndex = *(s32 **)((u8 *)arg0 + 0x2CC);
-    s32 nextIndex;
-    s32 itemCount = *(s32 *)((u8 *)arg0 + 0x2C8);
-    s32 curIndex = *pSelectedIndex;
-    u32 baseAddr = (u32)arg0 + curIndex;
-    s32 step;
-    for (step = 1, nextIndex = curIndex + 1; nextIndex < itemCount; step++, nextIndex++) {
-        if (*(u8 *)(step + baseAddr + 0x2D0) != 0) {
-            *pSelectedIndex += step;
-            ((void (*)(void *))notifySelectionChanged)(arg0);
+    s32 *selectedIndexPtr = *(s32 **)((u8 *)list + 0x2CC);
+    s32 candidateIndex;
+    s32 rowCount = *(s32 *)((u8 *)list + 0x2C8);
+    s32 selectedIndex = *selectedIndexPtr;
+    u32 selectedEntryAddr = (u32)list + selectedIndex;
+    s32 distance;
+    for (distance = 1, candidateIndex = selectedIndex + 1; candidateIndex < rowCount; distance++, candidateIndex++) {
+        if (*(u8 *)(distance + selectedEntryAddr + 0x2D0) != 0) {
+            *selectedIndexPtr += distance;
+            ((void (*)(void *))notifySelectionChanged)(list);
             return;
         }
     }
-    for (step = curIndex; step > 0; step--) {
-        if (((u8 *)arg0)[curIndex - step + 0x2D0] != 0) {
-            *pSelectedIndex -= step;
-            ((void (*)(void *))notifySelectionChanged)(arg0);
+    for (distance = selectedIndex; distance > 0; distance--) {
+        if (((u8 *)list)[selectedIndex - distance + 0x2D0] != 0) {
+            *selectedIndexPtr -= distance;
+            ((void (*)(void *))notifySelectionChanged)(list);
             return;
         }
     }
