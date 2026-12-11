@@ -211,7 +211,7 @@ int setFloatOption(int section, int key, float value) {
 extern int setIntOption(int, int, int);
 extern int setBoolOption(int, int, unsigned char);
 extern const char strRemovingNonExistentCallback[];
-extern const char lbl_8032B968[];
+extern const char strCallbackMismatch[];
 extern int sprintf(char *, const char *, ...);
 extern const char sIntFormat[];
 extern const char lbl_80559B5C[];
@@ -351,7 +351,7 @@ void releaseCallbackSlot(int arg0, int arg1)
   }
   if (((unsigned) entry[1]) != ((unsigned) arg1))
   {
-    Abend_Panic(lbl_8032B968, *((int *) (((char *) reloadCallbackSlots) + offset)), entry[1], arg1);
+    Abend_Panic(strCallbackMismatch, *((int *) (((char *) reloadCallbackSlots) + offset)), entry[1], arg1);
   }
   entry[1] = 0;
 }
@@ -827,7 +827,7 @@ void optionsRecordCallback(long stage, long unused) {
 #pragma scheduling on
 extern const char lbl_8032BAE8[];
 extern const char strRemovingNonExistentCallback[];
-extern const char lbl_8032B968[];
+extern const char strCallbackMismatch[];
 extern const char lbl_8032B920[];
 extern int fn_80133F3C(int);
 extern void *memmove(void *, const void *, unsigned int);
