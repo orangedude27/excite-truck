@@ -72,40 +72,40 @@ s32 fn_801B53E4(void *obj) {
     return isLinkable;
 }
 
-void computeBpxGroundSegmentEnds(void *object, Vec *plusEnd, Vec *minusEnd) {
-    f32 *matrix;
-    f32 offset;
-    f32 scaled;
-    f32 component;
+/* Write the two ground-plane ends of a BPX object's segment into plusEnd/minusEnd: position (matrix [9..11]) offset by +-length along direction (matrix [6..8]), Y forced to zero. */ void computeBpxGroundSegmentEnds(void *object, Vec *plusEnd, Vec *minusEnd) {
+    f32 *transform;
+    f32 extent;
+    f32 step;
+    f32 value;
     f32 dirX;
     struct BpxObject *bpx = (struct BpxObject *)object;
 
     /* Compute the two ends of a linkable BPX object's ground segment: its
      * position (matrix [9..11]) offset by +-length along its direction
      * (matrix [6..8]), with the Y component forced to zero. */
-    matrix = bpx->matrix;
-    offset = bpx->length;
-    dirX = matrix[6];
-    scaled = dirX * offset;
-    component = matrix[9] + scaled;
-    plusEnd->x = component;
-    scaled = matrix[7] * offset;
-    component = matrix[10] + scaled;
-    plusEnd->y = component;
-    scaled = matrix[8] * offset;
-    component = matrix[11] + scaled;
-    plusEnd->z = component;
-    offset = -bpx->length;
-    scaled = matrix[6] * offset;
-    component = matrix[9] + scaled;
-    minusEnd->x = component;
-    scaled = matrix[7] * offset;
-    component = matrix[10] + scaled;
-    minusEnd->y = component;
-    scaled = matrix[8] * offset;
-    component = matrix[11] + scaled;
+    transform = bpx->matrix;
+    extent = bpx->length;
+    dirX = transform[6];
+    step = dirX * extent;
+    value = transform[9] + step;
+    plusEnd->x = value;
+    step = transform[7] * extent;
+    value = transform[10] + step;
+    plusEnd->y = value;
+    step = transform[8] * extent;
+    value = transform[11] + step;
+    plusEnd->z = value;
+    extent = -bpx->length;
+    step = transform[6] * extent;
+    value = transform[9] + step;
+    minusEnd->x = value;
+    step = transform[7] * extent;
+    value = transform[10] + step;
+    minusEnd->y = value;
+    step = transform[8] * extent;
+    value = transform[11] + step;
     minusEnd->y = 0.0f;
-    minusEnd->z = component;
+    minusEnd->z = value;
     plusEnd->y = 0.0f;
 }
 
