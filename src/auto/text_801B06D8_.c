@@ -771,7 +771,7 @@ extern void applyTrackSelectionDelta(s32, s32);
 #pragma dont_inline on
 /* Set the vehicle's "wrong way" flag after roughly 30 consecutive frames of being driven
  * backwards along the path; any other frame resets the counter and clears the flag. */
-void fn_801B14E4(void *vehicle) {
+void updateWrongWayFlag(void *vehicle) {
     struct {
         u8 unk0[0x58];
         s32 follower;
@@ -1319,7 +1319,7 @@ extern "C" void fn_801B1B30(void *arg0) {
     }
     object = (void *)getArenaMaster();
     if (((H *)object)->f55() != 0) {
-        fn_801B14E4(arg0);
+        updateWrongWayFlag(arg0);
     }
     if (((s32) sPcarSlotCount > 1) && ((u32) ((*(s32 *)((char *)(((G *)arg0)->f8()) + 0x10)) + 0xAFBD0000) == 0x4152U)) {
         var_f31 = lbl_805625BC;
