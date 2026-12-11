@@ -18,7 +18,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_reapplyProjection(void);
 extern float s_floatEpsilon[];
 extern float readFrameTime(void);
-extern void fn_8028D728(void);
+extern void refreshSkidTotals(void);
 extern void fn_8028D4FC(void);
 extern void fn_8028D4A0(void);
 extern void fn_8028D25C(void);
@@ -71,7 +71,7 @@ void fn_8028CF64(void) {
         float frameDelta = readFrameTime();
         float absFrameDelta = (float)__fabs((double)frameDelta);
         if (!(absFrameDelta <= s_floatEpsilon[0]))
-            fn_8028D728();
+            refreshSkidTotals();
     }
 }
 
@@ -381,7 +381,7 @@ void compactSkidElements(void *arg0)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_8028D728(void) {
+void refreshSkidTotals(void) {
     /* Recompute totals for each group entry by compacting/updating its items. */
     typedef struct { unsigned char pad[0x14]; int *items; int total; } Entry;
     Entry *entry = (Entry *)&sSkidHandlers;
