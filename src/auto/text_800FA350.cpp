@@ -2560,7 +2560,7 @@ extern "C" const char lbl_80326464[];
 #define shutdownRemoteSpeakerManager  fn_800EEB64    /* RemoteSpeakerManager::Shutdown: cancel mRemoteSpeakerAlarm, clear mInitialized */
 #define shutdownEmissionManager       fn_800E2F84    /* EmissionManager shutdown: stop/free AxVoices, unregister AI/AUX callbacks */
 
-extern "C" void ShutdownSoundSystemImpl(void) {
+/* Shut down the nw4hbm sound system (SoundThread, TaskThread, remote speakers, emission manager) and clear the init flag, if initialized. */ extern "C" void ShutdownSoundSystemImpl(void) {
     void *manager;
 
     /* Shut down the nw4hbm sound system (SoundThread, TaskThread, remote
