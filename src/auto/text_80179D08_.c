@@ -227,7 +227,7 @@ extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
         if (index < *(s32 *)((u8 *)obj + 0x28))
             goto loop;
         if (shouldFree > 0)
-            fn_80128668(obj);
+            freeCppObject(obj);
     }
     return obj;
 }
