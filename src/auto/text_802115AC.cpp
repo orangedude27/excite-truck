@@ -742,7 +742,7 @@ extern "C" char lbl_8055B778[];
 extern "C" char *strstr(const char *, const char *);
 extern "C" s32 fn_8021995C(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80219A28(void *, void *, s32, s32);
-extern "C" s32 fn_80219870(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructNamedMenuTextWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 constructCursorWidget(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B788[8];
 extern "C" char lbl_8055B790[];
@@ -986,7 +986,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 13: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 1);
         void *node = operatorNew(0x358, strings + 0x400);
-        if (node != 0) node = (void *)fn_80219870(node,
+        if (node != 0) node = (void *)constructNamedMenuTextWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             (s32)((char *)arg1 + 0x40),
             child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF48,

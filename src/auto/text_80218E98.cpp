@@ -1118,7 +1118,7 @@ extern "C" void screenToViewportRect(s32, s32, s32, s32, s32 *, s32 *, s32 *, s3
     setWidgetEdges(widget, rightEdge, bottomEdge);
 }
 
-extern "C" void *fn_80219870(void *object, s32 arg1, s32 arg2, char *name, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+extern "C" void *constructNamedMenuTextWidget(void *object, s32 arg1, s32 arg2, char *name, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     /* Initialize the object, install its vtable, copy the name, store arg4, and run setup. */
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0, arg7);
     *(void **)object = lbl_8033F768;
