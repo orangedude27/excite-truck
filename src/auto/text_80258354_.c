@@ -28,7 +28,7 @@ extern int loadFontTexture(void *); /* gText: font handle for a font name (used 
  *   +0x010 objects: 0x48-byte UIObjectEntry (addUIObject adds one)
  *   +0x91C texts:   {char name[0x20]; UITextObject *text} (addUITextEntry adds one)
  *   +0xDA8 sounds:  {char name[0x20]; void *sound; char flags; float scale}
- *                   (fn_802586F0 adds one)
+ *                   (addUISoundEntry adds one)
  * destroyUIObjects (vtable +8) releases what the tables hold and clears the counts.
  * The block is tagged "UIObjects_impl"; callers keep what it returns. */
 void *fn_80258354(void) {
@@ -254,7 +254,7 @@ copied:
 extern void *createSoundObject(int, int);
 extern float lbl_80563AC8;
 #pragma scheduling invalid_target
-/* Add a named sound to a container's list: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and a default float value. */ void fn_802586F0(void *container, void *name, int resourceId, int flags) {
+/* Add a named sound to a container's list: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and a default float value. */ void addUISoundEntry(void *container, void *name, int resourceId, int flags) {
     char *containerData = (char *)container;
     int charBudget = 0x20;
     char *entry;
