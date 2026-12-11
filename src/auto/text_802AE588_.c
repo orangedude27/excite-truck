@@ -38,7 +38,7 @@ extern char lbl_8055F980;
 extern char gWaveTableWorkspace[4];
 extern int lbl_8055F988;
 extern float lbl_80564B38;
-extern int lbl_804BDFF0[8];
+extern int waveBucketOffsets[8];
 extern int lbl_8055CD7C;
 extern int operatorNewArray(int, void *);
 extern double mslSqrt(float, float, float);
@@ -128,7 +128,7 @@ void* fn_802AE588(void* object, s32 shouldDelete) {
 #pragma scheduling invalid_target
 void fn_802AE5E0(int arg0) {
     /* Build a bucket offset table and allocate a wave table buffer sized for it. */
-    int *offsetPtr = &lbl_804BDFF0[1];
+    int *offsetPtr = &waveBucketOffsets[1];
     int totalSize = 0;
     int bucket = 2;
     while (bucket <= arg0) {
@@ -1212,7 +1212,7 @@ void fn_802AFEA4(int *list, short size) {
 }
 
 /* Compute a bucketed slot from the count: uses the float exponent for counts >= 2
- * to index lbl_804BDFF0, offsets from the base in gWaveTableWorkspace, fills (count+1)*8
+ * to index waveBucketOffsets, offsets from the base in gWaveTableWorkspace, fills (count+1)*8
  * bytes with 0xFF, and returns the slot pointer. */
 int allocWaveTableSlot(int count) {
     float countAsFloat;
@@ -1224,7 +1224,7 @@ int allocWaveTableSlot(int count) {
     } else {
         bucketIndex = 0;
     }
-    slotPtr = *(int *)gWaveTableWorkspace + lbl_804BDFF0[bucketIndex] * 2;
+    slotPtr = *(int *)gWaveTableWorkspace + waveBucketOffsets[bucketIndex] * 2;
     memset((void *)slotPtr, -1, (count + 1) * 8);
     return slotPtr;
 }
