@@ -5051,7 +5051,7 @@ extern char sRingShapeVtable;
 extern void fn_801E3FC8(s32, s32, s32, f32);
 extern s32 lbl_8055E598;
 __declspec(section ".data") extern char sRingShapeVtable;
-extern "C" void* fn_801A2CC0(void* object, s32 arg1, s32 swapBytes) {
+extern "C" void* initRingShape(void* object, s32 arg1, s32 swapBytes) {
     /* Initialize object (via initBaseShape), set its vtable, and optionally byte-swap the two 4-byte fields at +0x24 and +0x28. */
     u8 byte24;
     u8 byte28;
@@ -6312,7 +6312,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x52494E47:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))fn_801A2CC0)(arg2, arg0, arg1);
+        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initRingShape)(arg2, arg0, arg1);
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x504D5348:
