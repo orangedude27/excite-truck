@@ -227,8 +227,8 @@ enum DrTexMap {
  * (DRTEX_CMPR_A vs DRTEX_CMPR), and DRTEX_CMPR_I4 keeps its alpha in the second
  * (I4) texture, so the primary one reports none.  The legacy paletted ids 0 and
  * 1 are deliberately absent: they abort here, so only the 0x40.. pair reaches
- * this code.  An id the switch does not know prints
- * "drgc/tex: 0x%x is unrecognized tex format" and exits. */
+ * this code.  An id the switch does not know panics with
+ * sUnrecognizedTexFormatMsg ("drgc/tex: 0x%x is unrecognized tex format"). */
 int drTexFormatHasAlpha(int texFormat) {
     switch (texFormat) {
     case DRTEX_OLD_RGBA8:
