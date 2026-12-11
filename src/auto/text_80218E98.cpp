@@ -7672,7 +7672,7 @@ extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
     return (void *)self;
 }
 #pragma pop
-extern "C" void *fn_80224D40(void *obj, s32 deleteFlags) {
+extern "C" void *destroyTextBoxWidget(void *obj, s32 deleteFlags) {
     // Destructor-like cleanup: reset vtable, conditionally destroy owned subobjects, clear fields, reset string/base, optional delete.
     if (obj != 0) {
         u8 ownsSubobject = *(u8 *)((u8 *)obj + 0x299);
