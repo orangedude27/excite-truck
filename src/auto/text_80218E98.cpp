@@ -7421,7 +7421,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
     return self;
 }
 /* Destructor: reset vtable, release owned resources, destroy base, and optionally delete self. */
-extern "C" void *fn_802244C8(void *self, s32 shouldDelete) {
+extern "C" void *destroyIntensityFade(void *self, s32 shouldDelete) {
     if (self != 0) {
         void *ownedPtr = *(void **)((u8 *)self + 0x280);
         *(void **)self = gIntensityFadeVtable;
