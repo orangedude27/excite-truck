@@ -28,7 +28,7 @@ extern char lbl_8034D384[];
 extern char lbl_8034D3C0[];
 extern unsigned char lbl_804FC800[];
 extern unsigned char gSpuSoundNameQueue[];
-extern int lbl_8055FF78;
+extern int gSpuSoundNameCount;
 extern int gSpuSoundSlotCount;
 extern int *gSpuSoundSlotTable;
 extern unsigned char *lbl_8055FF94;
@@ -635,7 +635,7 @@ int Spu_CacheVoiceObject(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline Spu_CacheVoiceObject
-/* One slot of the sound-name queue gSpuSoundNameQueue (8 slots, count lbl_8055FF78),
+/* One slot of the sound-name queue gSpuSoundNameQueue (8 slots, count gSpuSoundNameCount),
  * which holds the resource-directory names currently being played. */
 #define SFX_NAME_SLOT_SIZE 0x20
 
@@ -651,7 +651,7 @@ void fn_802E589C(void) {
 /* FourCC of the sample blobs SFXLoad loads, found at a resource entry's data. */
 #define TAG_SFX0 0x53465830
 extern unsigned char gSpuSoundNameQueue[]; /* sound-name queue: 0x20-byte NUL-terminated names */
-extern int lbl_8055FF78;             /* sound-name queue: names in use */
+extern int gSpuSoundNameCount;             /* sound-name queue: names in use */
 extern int gSpuSoundSlotCount;             /* voice table gSpuSoundSlotTable: entries in use */
 extern int *gSpuSoundSlotTable;            /* voice objects allocated by fn_802E5AE8 */
 extern void queueAndWaitForResourceSet(unsigned char *);
@@ -666,7 +666,7 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
 }
 
 /* Queue a resource directory to play: copy its name into the next slot of the
- * sound-name queue (gSpuSoundNameQueue, count lbl_8055FF78), hand the name to the
+ * sound-name queue (gSpuSoundNameQueue, count gSpuSoundNameCount), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for every one of them (fn_802E589C), stopping at the first
  * failure. Spu_QueueSfxDirectory is the same thing restricted to 'SFX0' entries. */
@@ -675,7 +675,7 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
     int remaining;
     unsigned char *slot;
     unsigned char c;
-    slot = gSpuSoundNameQueue + (lbl_8055FF78++ << 5);
+    slot = gSpuSoundNameQueue + (gSpuSoundNameCount++ << 5);
     remaining = SFX_NAME_SLOT_SIZE;
     goto copy;
 slot_check:
@@ -716,15 +716,15 @@ void Spu_CacheVoiceByPath(int dirName, int fileName) {
 }
 #pragma scheduling on
 /* Queue a sound directory to play: copy its name into the next slot of the
- * sound-name queue (gSpuSoundNameQueue, count lbl_8055FF78), hand the name to the
+ * sound-name queue (gSpuSoundNameQueue, count gSpuSoundNameCount), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for each one tagged 'SFX0', stopping at the first failure. */
-/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue gSpuSoundNameQueue (count lbl_8055FF78), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
+/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue gSpuSoundNameQueue (count gSpuSoundNameCount), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
     const unsigned char *srcName = sfxDirName;
     int charsLeft;
     unsigned char *dstSlot;
     unsigned char ch;
-    dstSlot = gSpuSoundNameQueue + (lbl_8055FF78++ << 5);
+    dstSlot = gSpuSoundNameQueue + (gSpuSoundNameCount++ << 5);
     charsLeft = SFX_NAME_SLOT_SIZE;
     goto copy;
 slot_check:
@@ -754,10 +754,10 @@ void Spu_shutdown(void) {
         SpuSampleReleaseRef((void *)gSpuSoundSlotTable[slotIndex]);
     }
     gSpuSoundSlotCount = 0;
-    for (nameIndex = 0, name = gSpuSoundNameQueue; nameIndex < lbl_8055FF78; name += 0x20, nameIndex++) {
+    for (nameIndex = 0, name = gSpuSoundNameQueue; nameIndex < gSpuSoundNameCount; name += 0x20, nameIndex++) {
         releaseResourceSetStub(name);
     }
-    lbl_8055FF78 = 0;
+    gSpuSoundNameCount = 0;
 }
 
 #pragma push
