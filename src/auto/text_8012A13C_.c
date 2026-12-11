@@ -20,7 +20,7 @@ void *fn_8012A13C(void *self, int name, int count, int blockSize) {
     return self;
 }
 extern s32 fn_801284E8(s32, s32);
-extern void fn_8012A218(void *);
+extern void objectPoolRebuildFreeList(void *);
 s32 objectPoolInit(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userBuffer) {
     #pragma scheduling invalid_target
     u8 *base = (u8 *)thisPool;
@@ -40,7 +40,7 @@ s32 objectPoolInit(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userB
     buffer = *(s32 *)(base + 0xC);
     if (buffer != 0) {
         *(s32 *)(base + 0x10) = buffer;
-        fn_8012A218(base);
+        objectPoolRebuildFreeList(base);
         return;
     }
     Abend_Panic((int *)&sPanicPoolAlloc);
@@ -50,7 +50,7 @@ s32 objectPoolInit(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userB
 #pragma scheduling invalid_target
 /* Rebuild the free list of a fixed-size block pool: thread every block to the
  * next one, terminate the last with a null pointer, and reset the used count. */
-void fn_8012A218(void *pool) {
+void objectPoolRebuildFreeList(void *pool) {
     char *firstBlock = (char *)*(int *)((char *)pool + 0x10);
     char *lastBlock = firstBlock + (*(int *)((char *)pool + 0x18) - 1) * *(volatile int *)((char *)pool + 0x14);
     char *block;
