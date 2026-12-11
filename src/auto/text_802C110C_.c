@@ -220,7 +220,7 @@ name_copied:
 #undef fZero
 }
 #pragma scheduling invalid_target
-void shutdownTreeHit(void) {
+/* Shut down the treehit subsystem (counterpart to initTreeHit): unregister the dispatch listener gTreeHitListener (and its second base subobject at +4) from both dispatch lists, free each TreeClass's drop-model array (+0x34) across gTreeClasses, free the tree list gTreeList, and clear the counts. */ void shutdownTreeHit(void) {
     /* Shut down the treehit subsystem (counterpart to initTreeHit): unregister
      * the listener object gTreeHitListener (and its second base subobject at +4)
      * from both dispatch lists, free each TreeClass's drop-model array (+0x34)
