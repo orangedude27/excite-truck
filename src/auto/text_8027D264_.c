@@ -84,31 +84,32 @@ void *fn_8027D280(void *arg0, int arg1) {
     return arg0;
 }
 #pragma scheduling on
-void *destroyEffectGroupList(void *arg0, int arg1) {
-    /* Destructor-like cleanup: set vtable, run base cleanup, destroy embedded subarray and list, optionally free. */
-    struct Local {
-        void *vtable;
-        int field_04;
-        int field_08;
-        int field_0C;
-        int field_10;
-        int field_14;
+/* Deleting destructor of one 0xBD0-byte effect-group list (vtable sEffectGroupListVtable):
+ * re-installs the vtable, destroys the embedded value-file table, deletes its six inline
+ * 0x1F4-byte entries at +0x14, resets the container and optionally frees the list itself. */
+void *destroyEffectGroupList(void *self, int deleteFlags) {
+    struct EffectGroupList {
+        void *vtable;        /* +0x00: sEffectGroupListVtable */
+        int count;           /* +0x04 */
+        void **entryArray;   /* +0x08: the inline entries begin at +0x14 */
+        int entryCount;      /* +0x0C */
+        int entryCapacity;   /* +0x10: 6 */
     };
-    struct Local *object = (struct Local *)arg0;
-    if (arg0 != 0) {
-        object->vtable = sEffectGroupListVtable;
-        destroyValueFileTable(object);
-        if (&object->field_08 != 0) {
-            __array_delete((char *)object + 0x14, destroyEffectGroupEntry, 0x1F4, 6);
-            if (&object->field_08 != 0) {
-                object->field_08 = 0;
-                object->field_0C = 0;
-                object->field_10 = 0;
+    struct EffectGroupList *list = (struct EffectGroupList *)self;
+    if (self != 0) {
+        list->vtable = sEffectGroupListVtable;
+        destroyValueFileTable(list);
+        if (&list->entryArray != 0) {
+            __array_delete((char *)list + 0x14, destroyEffectGroupEntry, 0x1F4, 6);
+            if (&list->entryArray != 0) {
+                list->entryArray = 0;
+                list->entryCount = 0;
+                list->entryCapacity = 0;
             }
         }
-        if (arg1 > 0) ((void (*)(void *))fn_80128668)(object);
+        if (deleteFlags > 0) ((void (*)(void *))fn_80128668)(list);
     }
-    return object;
+    return list;
 }
 
 void resetContainerEntries(void *);
