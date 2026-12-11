@@ -314,7 +314,7 @@ extern void prepareTextureResource(void *, int, int, int);
 }
 #pragma scheduling on
     /* Return the MMT_* material-type name string for a material type id (15 names, plus "<unknown>" for out-of-range ids). */
-    char *fn_802CA72C(unsigned int matType) {
+    char *getMaterialTypeName(unsigned int matType) {
     char *nameTable = textureStrings;
     switch (matType) {
     case 0: return nameTable + 0x140;
