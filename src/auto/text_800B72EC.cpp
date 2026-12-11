@@ -2975,7 +2975,7 @@ extern "C" s32 fn_800BA404(void);
    detach step (detachDriveMasked), then, when both per-slot handles recorded by
    dispatchVfDriveRequest are set, releases the drive's cache handle and its
    resource slot; returns -1 if any step fails, 0 otherwise. */
-extern "C" s32 detachDriveSlot(s8 slotChar) {
+/* Detaches the VF drive slot 'A'+index: runs the detach step, then releases the drive's cache and resource handles if both recorded slots are set; -1 on failure, 0 on success. */ extern "C" s32 detachDriveSlot(s8 slotChar) {
     s32 primaryHandle = gDriveResourceHandles[slotChar - 0x41];
     s32 secondaryHandle = gDriveCacheHandles[slotChar - 0x41];
     if (detachDriveMasked(slotChar)) return -1;
