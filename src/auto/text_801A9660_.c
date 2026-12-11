@@ -1273,20 +1273,20 @@ void fn_801ABFF4(void) {
    circular peer ring (next peer at +0x224), propagation is enabled (flag at +0x223),
    and the frame counter is past 1, clears +0x223 on every peer and invokes the event
    sink's f0 handler for each peer in the ring, then activates `self` via activateObstacle. */
-void activateObstacleWithEvent(void *self, int **event) {
+/* Activate obstacle `obstacle` and notify its group ring: while propagation is enabled (+0x223) and gFrameCount > 1, clear the flag on every peer linked at +0x224 and call sink->f0(peer) for each, then activateObstacle(obstacle). */ void activateObstacleWithEvent(void *obstacle, int **sink) {
     void *peer;
-    peer = *(void **)((char *)self + 0x224);
+    peer = *(void **)((char *)obstacle + 0x224);
     if (peer != 0 &&
-        *(unsigned char *)((char *)self + 0x223) != 0 &&
+        *(unsigned char *)((char *)obstacle + 0x223) != 0 &&
         gFrameCount > 1) {
-        while (peer != self) {
+        while (peer != obstacle) {
             *(unsigned char *)((char *)peer + 0x223) = 0;
-            ((struct ObstacleEventSink *)event)->f0(peer);
+            ((struct ObstacleEventSink *)sink)->f0(peer);
             peer = *(void **)((char *)peer + 0x224);
         }
-        *(unsigned char *)((char *)self + 0x223) = 0;
+        *(unsigned char *)((char *)obstacle + 0x223) = 0;
     }
-    activateObstacle(self);
+    activateObstacle(obstacle);
 }
 
 #pragma push
