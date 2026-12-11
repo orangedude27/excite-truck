@@ -2790,28 +2790,28 @@ u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
 }
 
 #pragma unroll reset
-void dvdStreamPaceRead(void *arg0, s32 arg1, s32 arg2) {
+/* Paces a stream read: converts byteCount at the stream's rate into milliseconds, adds the debt left over since startTick, then busy-waits until that pacing debt is slept off. */ void dvdStreamPaceRead(void *stream, s32 byteCount, s32 startTick) {
     /* Accumulate pacing debt from the requested work and sleep until the elapsed time catches up. */
-    s32 temp_r0;
+    s32 debt;
     s32 scaledTicks;
     s32 now;
     s32 now2;
     s32 elapsed;
     s32 lastTime;
-    volatile s32 *waitTicks = (volatile s32 *)((u8 *)arg0 + 0xC0);
+    volatile s32 *waitTicks = (volatile s32 *)((u8 *)stream + 0xC0);
 
-    scaledTicks = multiplyDivide(arg1, 0x3E8, *(s32 *)((u8 *)arg0 + 0xBC));
+    scaledTicks = multiplyDivide(byteCount, 0x3E8, *(s32 *)((u8 *)stream + 0xBC));
     now = binkGetTimeMs();
     lastTime = now;
-    *waitTicks = *waitTicks + (scaledTicks - (now - arg2));
+    *waitTicks = *waitTicks + (scaledTicks - (now - startTick));
     while (*waitTicks > 0) {
         do {
             now2 = binkGetTimeMs();
-            temp_r0 = *waitTicks;
+            debt = *waitTicks;
             elapsed = now2 - lastTime;
-        } while (elapsed < temp_r0);
+        } while (elapsed < debt);
         lastTime = now2;
-        *waitTicks = temp_r0 - elapsed;
+        *waitTicks = debt - elapsed;
     }
 }
 
