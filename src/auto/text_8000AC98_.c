@@ -139,16 +139,17 @@ extern void *sActiveGameState;
 extern int gGameStateIndex;
 extern int gLastInputNibble;
 extern char gGameModeTable[];
-void setActiveGameState(int arg0) {
-    /* Switch active state: save previous state for certain indices, run exit/enter callbacks from state table, and record current tick. */
+void setActiveGameState(int gameState) {
+    /* Switch active game mode: run the previous mode's exit callback, point sActiveGameState at the
+     * 0x14-byte mode descriptor, run its enter callback, and cache the current input nibble. */
     void (*callback)(void);
-    if (arg0 != 1 && arg0 != 0x12 && arg0 != 0x18)
-        gGameStateIndex = arg0;
+    if (gameState != 1 && gameState != 0x12 && gameState != 0x18)
+        gGameStateIndex = gameState;
     if (sActiveGameState != 0) {
         callback = *(void (**)(void))((char *)sActiveGameState + 0x10);
         if (callback != 0) callback();
     }
-    sActiveGameState = gGameModeTable + arg0 * 0x14;
+    sActiveGameState = gGameModeTable + gameState * 0x14;
     if (sActiveGameState != 0) {
         callback = *(void (**)(void))((char *)sActiveGameState + 0xC);
         if (callback != 0) callback();
