@@ -85,7 +85,7 @@ typedef struct Camera {
     MP_80267EF8 prevTransform;    /* 0x088: the same, as of the last scene change */
     int scene;                    /* 0x0B8: scene stamp prevTransform belongs to */
     float fov;                    /* 0x0BC: field of view */
-    MP_80267EF8 xform0C0;         /* 0x0C0: second transform (fn_802682B0 builds it from the track) */
+    MP_80267EF8 xform0C0;         /* 0x0C0: second transform (placeCameraMode18 builds it from the track) */
     MP_80267EF8 xform0F0;         /* 0x0F0: third transform */
     float v120[6];                /* 0x120: two points handed to fn_8020655C */
     unsigned char reset;          /* 0x138: 1 = just (re)set; the next frame takes it whole */
@@ -1487,7 +1487,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
             (out)[2] = (m)[5] * (v)[1] + (m)[2] * (v)[0] + (m)[8] * (v)[2]; \
         }                                                                   \
     } while (0)
-void fn_802682B0(void *object) {
+void placeCameraMode18(void *object) {
     /* Update object transforms/output: if flag at +0x138 is set, fill the 3x4
        float matrix at sCurrentDebugMatrix as identity rows {1,0,0,0} repeated; then
        compute transformPoint(object+0x7C, sCurrentDebugMatrix+9, object+0xC0), copy via
@@ -2055,7 +2055,7 @@ extern void placeCameraMode10And16(int, void *);
 extern void applyFlippedTransform(void *);
 extern void fn_8027847C(void *);
 extern void fn_8026DAA8(void *);
-extern void fn_802682B0(void *);
+extern void placeCameraMode18(void *);
 extern void fn_80275FC0(void *);
 extern void fn_80276044(void *);
 extern void fn_80276054(void *);
@@ -2141,7 +2141,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg) {
         case 9: fn_802704E4(p); break;
         case 10: case 16: placeCameraMode10And16(mode, p); break;
         case 17: fn_8026DAA8(p); *flag = 1; break;
-        case 18: fn_802682B0(p); *flag = 1; break;
+        case 18: placeCameraMode18(p); *flag = 1; break;
         case 21:
             fn_80275FC0(p);
             m = lbl_80563C20;
