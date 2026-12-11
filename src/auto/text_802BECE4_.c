@@ -64,14 +64,15 @@ extern int sWaterQuadCount;
 extern int sGenSurfModel;
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Parses a 4-byte dotted decimal string into a packed integer, or falls back to hex parsing; returns defaultValue on failure. */
+/* Parses a comma-separated ARGB color string ("a,r,g,b") or a 0x-prefixed hex
+   color into a packed integer; returns defaultValue when neither matches. */
 int parseColorOrDefault(const char *str, int defaultValue) {
-    int b0, b1, b2, b3;
+    int alpha, red, green, blue;
     int value = defaultValue;
-    b3 = b2 = b1 = b0 = 0;
-    if (sscanf(str, argbColorFormat, &b0, &b1, &b2, &b3) == 4) {
-        value = ((b0 & 0xff) << 24) | ((b1 & 0xff) << 16) |
-                 ((b2 & 0xff) << 8) | (b3 & 0xff);
+    blue = green = red = alpha = 0;
+    if (sscanf(str, argbColorFormat, &alpha, &red, &green, &blue) == 4) {
+        value = ((alpha & 0xff) << 24) | ((red & 0xff) << 16) |
+                ((green & 0xff) << 8) | (blue & 0xff);
     } else {
         sscanf(str, argbHexFormat, &value);
     }
