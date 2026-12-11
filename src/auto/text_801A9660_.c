@@ -37,7 +37,7 @@ extern int lbl_8055E5E4;
 extern int sFencePostCount;
 extern int sFenceRope;
 extern char lbl_80335718[];
-extern char lbl_80335744[];
+extern char sDynamicObstacleVtable[];
 extern char lbl_80335808[];
 extern void *sFencePostTable[];
 extern void Abend_Panic(const char *, ...);
@@ -1400,8 +1400,8 @@ void *createDynamicObstacle(void) {
     void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, name);
     if (obj != 0) {
         constructObstacleBase(obj);
-        *(void **)obj = &lbl_80335744;
-        *(void **)((char *)obj + 0x23C) = (char *)&lbl_80335744 + 0x54;
+        *(void **)obj = &sDynamicObstacleVtable;
+        *(void **)((char *)obj + 0x23C) = (char *)&sDynamicObstacleVtable + 0x54;
     }
     return obj;
 }
@@ -2199,9 +2199,9 @@ void *destroyDynamicObstacle(void *self, int shouldDelete) {
      * for the embedded notifier, clears +0x240 and lbl_8055E5E4, destroys the
      * base, and frees when shouldDelete > 0. */
     if (self != 0) {
-        *(void **)self = &lbl_80335744;
+        *(void **)self = &sDynamicObstacleVtable;
         notifier = self;
-        *(void **)((u8 *)self + 0x23C) = (char *)&lbl_80335744 + 0x54;
+        *(void **)((u8 *)self + 0x23C) = (char *)&sDynamicObstacleVtable + 0x54;
         if (notifier != 0) {
             notifier = (u8 *)notifier + 0x23C;
         }
@@ -2284,7 +2284,7 @@ void fn_801AD870(void *unused0, void *unused1, void *unused2, long *out0, long *
     *out0 = 0;
 }
 
-/* Virtual method at vtable slot +0x34 (lbl_80335744): default stub that reports a zero result (nothing to return). */
+/* Virtual method at vtable slot +0x34 (sDynamicObstacleVtable): default stub that reports a zero result (nothing to return). */
 long fn_801AD880(void) {
     return 0;
 }
