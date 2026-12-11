@@ -409,12 +409,12 @@ void WPADiCreateEncryptKey(s32 chan)
 #endif
 
     enable = OSDisableInterrupts();
-    derivedKey[0] = (u8)((ror((u8)(base[windowBase] ^ tb[randBytes[5]]), tb[randBytes[2]]) - tb[randBytes[9]]) ^ tb[randBytes[4]]);
-    derivedKey[1] = (u8)((ror((u8)(base[windowBase + 1] ^ tb[randBytes[1]]), tb[randBytes[0]]) - tb[randBytes[5]]) ^ tb[randBytes[7]]);
-    derivedKey[2] = (u8)((ror((u8)(base[windowBase + 2] ^ tb[randBytes[6]]), tb[randBytes[8]]) - tb[randBytes[2]]) ^ tb[randBytes[0]]);
-    derivedKey[3] = (u8)((ror((u8)(base[windowBase + 3] ^ tb[randBytes[4]]), tb[randBytes[7]]) - tb[randBytes[3]]) ^ tb[randBytes[2]]);
-    derivedKey[4] = (u8)((ror((u8)(base[windowBase + 4] ^ tb[randBytes[1]]), tb[randBytes[6]]) - tb[randBytes[3]]) ^ tb[randBytes[4]]);
-    derivedKey[5] = (u8)((ror((u8)(base[windowBase + 5] ^ tb[randBytes[7]]), tb[randBytes[8]]) - tb[randBytes[5]]) ^ tb[randBytes[9]]);
+    derivedKey[0] = (u8)((rotateRight8((u8)(encryptKeyBase[windowBase] ^ encryptTable[randBytes[5]]), encryptTable[randBytes[2]]) - encryptTable[randBytes[9]]) ^ encryptTable[randBytes[4]]);
+    derivedKey[1] = (u8)((rotateRight8((u8)(encryptKeyBase[windowBase + 1] ^ encryptTable[randBytes[1]]), encryptTable[randBytes[0]]) - encryptTable[randBytes[5]]) ^ encryptTable[randBytes[7]]);
+    derivedKey[2] = (u8)((rotateRight8((u8)(encryptKeyBase[windowBase + 2] ^ encryptTable[randBytes[6]]), encryptTable[randBytes[8]]) - encryptTable[randBytes[2]]) ^ encryptTable[randBytes[0]]);
+    derivedKey[3] = (u8)((rotateRight8((u8)(encryptKeyBase[windowBase + 3] ^ encryptTable[randBytes[4]]), encryptTable[randBytes[7]]) - encryptTable[randBytes[3]]) ^ encryptTable[randBytes[2]]);
+    derivedKey[4] = (u8)((rotateRight8((u8)(encryptKeyBase[windowBase + 4] ^ encryptTable[randBytes[1]]), encryptTable[randBytes[6]]) - encryptTable[randBytes[3]]) ^ encryptTable[randBytes[4]]);
+    derivedKey[5] = (u8)((rotateRight8((u8)(encryptKeyBase[windowBase + 5] ^ encryptTable[randBytes[7]]), encryptTable[randBytes[8]]) - encryptTable[randBytes[5]]) ^ encryptTable[randBytes[9]]);
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
     DEBUGPrint("key : %d %d %d %d %d %d \n", derivedKey[0], derivedKey[1], derivedKey[2], derivedKey[3], derivedKey[4], derivedKey[5]);
