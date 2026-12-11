@@ -99,17 +99,20 @@ void cbForNandCreateDir(int result) {
     }
 }
 
+/* Record a DVD fatal-error code and start the async NAND error report: store the error id
+ * and a bus-clock timestamp in __ErrorInfo, save the completion callback, then create the
+ * error-report directory; if that async step fails, report failure (2) via the callback. */
 void __DVDStoreErrorCode(int errorId, void (*completionCallback)(int, int)) {
     long long timeTicks;
     long long busClockDivisor;
     long long timeQuotient;
     unsigned int busClockRaw;
-    *(int*)(__ErrorInfo + 8) = errorId;
+    *(int*)(__ErrorInfo + 8) = errorId;              /* __ErrorInfo.error */
     timeTicks = (long long)OSGetTime();
-    busClockRaw = *(unsigned int*)0x800000F8;
+    busClockRaw = *(unsigned int*)0x800000F8;        /* bus clock frequency in Hz */
     busClockDivisor = (long long)(busClockRaw >> 2);
     timeQuotient = timeTicks / busClockDivisor;
-    *(unsigned int*)(__ErrorInfo + 0xC) = (unsigned int)timeQuotient;
+    *(unsigned int*)(__ErrorInfo + 0xC) = (unsigned int)timeQuotient;  /* __ErrorInfo.sec */
     sNandErrorReportCallback = completionCallback;
     if (NANDPrivateCreateDirAsync(sDvderrorDirPath, 0x3F, 0, cbForNandCreateDir, sNandDvderrorCmdBlock) != 0 &&
         sNandErrorReportCallback != 0) {
