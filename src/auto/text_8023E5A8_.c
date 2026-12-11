@@ -39,7 +39,7 @@ extern unsigned char gTimedActionComplete;
 extern unsigned char lbl_80341CE4[], lbl_80341CF0[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_8023E5B4(void *arg0, int arg1) {
+extern "C" void startTimedAction(void *arg0, int arg1) {
     class Obj {
     public:
         virtual void f0();
