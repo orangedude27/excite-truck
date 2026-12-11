@@ -233,7 +233,7 @@ void fn_8023BBA8(void) {
 run_event:
     MRoll_Reset();
     if (MRoll_SelectTrucks(1) != 1) {
-        MSingle_RefreshDriverSlots();
+        MSingle_RefreshDrivers();
         MSingle_DoEvent(cupIndex, eventIndex, 0, mirrorMode, 0);
         MSingle_PostEvent();
     }
