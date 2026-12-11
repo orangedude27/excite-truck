@@ -83,7 +83,7 @@ extern "C" int fn_80296308(void *node) {
 #pragma cplusplus on
 extern "C" int sscanf(const char *, const char *, ...);
 extern char __current_locale[];
-__declspec(section ".sdata") extern char lbl_8055C9C8[];
+__declspec(section ".sdata") extern char emptyDefault[];
 __declspec(section ".sdata") extern char lbl_8055C9CC[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -104,7 +104,7 @@ extern "C" int parseColorProperty(void *arg0, void *arg1, int arg2) {
     void *localeData;
 
     /* Get a string property and parse "0x..." hex; otherwise return default arg2. */
-    text = ((Node *)arg0)->getString((const char *)arg1, lbl_8055C9C8); /* default "" */
+    text = ((Node *)arg0)->getString((const char *)arg1, emptyDefault); /* default "" */
     if (text[0] != '0') {
         goto fallback;
     }
