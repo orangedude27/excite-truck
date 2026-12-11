@@ -3540,30 +3540,31 @@ extern "C" void fn_8021D878(void *widget) {
     }
 }
 
-extern "C" s32 getMenuTextDisplayState(void *self) {
-    /* Return object state: 0 if pointer at +0x258 is null; 4 if flag at +0x1B
-       is clear; otherwise if virtual v0() of object at +0x254 is nonzero returns
-       normalized v1(), else returns normalized comparison *(*+0x258) == *(+0x25C). */
+extern "C" s32 getMenuTextDisplayState(void *widget) {
+    /* Return this menu-text widget's display state code: 0 when its tracking entry at
+       +0x258 is unregistered, 4 when the widget is inactive (flag at +0x1B clear),
+       otherwise 1/0 from the related object at +0x254 (its v1() when v0() is nonzero,
+       else whether the tracked entry's key matches this widget's cell id at +0x25C). */
     struct BaseA {
         int a, b, c;
     };
-    struct ClassB : public BaseA {
+    struct RelatedObj : public BaseA {
         virtual s32 v0();
         virtual s32 v1();
     };
 
-    if (*(void **)((u8 *)self + 0x258) == 0) {
+    if (*(void **)((u8 *)widget + 0x258) == 0) {
         return 0;
     }
-    if (*(u8 *)((u8 *)self + 0x1B) != 0) {
-        s32 result;
-        ClassB *obj = *(ClassB **)((u8 *)self + 0x254);
-        if (obj->v0() != 0) {
-            result = (*(ClassB **)((u8 *)self + 0x254))->v1();
+    if (*(u8 *)((u8 *)widget + 0x1B) != 0) {
+        s32 state;
+        RelatedObj *relatedObj = *(RelatedObj **)((u8 *)widget + 0x254);
+        if (relatedObj->v0() != 0) {
+            state = (*(RelatedObj **)((u8 *)widget + 0x254))->v1();
         } else {
-            result = **(s32 **)((u8 *)self + 0x258) == *(s32 *)((u8 *)self + 0x25C);
+            state = **(s32 **)((u8 *)widget + 0x258) == *(s32 *)((u8 *)widget + 0x25C);
         }
-        return result != 0;
+        return state != 0;
     }
     return 4;
 }
