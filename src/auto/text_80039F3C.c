@@ -54,6 +54,7 @@ extern void fn_80039FC4(int);
 #define sNandErrorReportCallback lbl_8055D8D0
 #define sNandDvderrorFileInfo lbl_8037B640
 #define sDvderrorPath lbl_80302368
+#define sDvderrorDirPath lbl_80302384
 /* NAND close callback: report success (1) or failure (2) through the registered error-report callback, if any. */
 void fn_80039F3C(int result) { if (sNandErrorReportCallback != 0) { sNandErrorReportCallback(result == 0 ? 1 : 2, 0); } }
 
