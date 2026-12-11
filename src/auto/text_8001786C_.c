@@ -50,7 +50,7 @@ typedef struct VehicleInfo {
 #define GetVehicleByIndex         getVehicleByIndex /* VehicleInfo *by index */
 #define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
 #define GetVehicleByNumber        getVehicleByNumber /* VehicleInfo *by number */
-#define SetDriverVehicleOverride  fn_800168B0 /* driver number, vehicle number */
+#define SetDriverVehicleOverride  setDriverVehicleOverride /* driver number, vehicle number */
 #define GetCarClass               findChassisClassType /* car class of a vehicle name */
 #define debug_printf              Abend_Log /* debug console print */
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
@@ -63,7 +63,7 @@ extern void* getVehicleByNumber(s32);
 extern void Abend_Log(const char*, ...);
 extern s32 findChassisClassType(s32);
 extern const char lbl_802FD088[];
-extern s32 fn_800168B0(s32, s32);
+extern s32 setDriverVehicleOverride(s32, s32);
 extern s32 getRecordEntryCount(void);
 extern void* getBaseDriver(s32);
 extern void* getVehicleByIndex(s32);

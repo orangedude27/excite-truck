@@ -280,7 +280,7 @@ void setupPlayerDriver(void *arg0, int arg1) {
 extern unsigned char *lbl_8055D540;
 extern unsigned char *sVehicleList;
 /* Set the vehicle override for all base driver entries with the given driver number, then the first matching dynamic entry. */
-void fn_800168B0(int driverNumber, int vehicleOverride) {
+void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
     int i;
     unsigned char *p;
     for (i = 0, p = lbl_803577F0; i < (int)lbl_8055D554; i++, p += 0x5C) {
