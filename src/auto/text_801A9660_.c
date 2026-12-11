@@ -33,7 +33,7 @@ extern void fn_80128668(void *);
 extern void *fn_801792F8(void);
 extern void *operatorNew(int, ...);
 extern int lbl_8055E5E4;
-extern int lbl_8055E5EC;
+extern int sFencePostCount;
 extern int lbl_8055E5F0;
 extern char lbl_80335718[];
 extern char lbl_80335744[];
@@ -1430,7 +1430,7 @@ void *fn_801AC330(void *object) {
     /* The module's globals: the posts placed in the level, how many there are, and the rope
      * solver ("ppsys") the fence strung between them is simulated by. */
 #define fencePostTable sFencePostTable
-#define fencePostCount lbl_8055E5EC
+#define fencePostCount sFencePostCount
 #define fenceRope lbl_8055E5F0
 
     fn_801A9700(object);
@@ -1457,8 +1457,8 @@ extern void fn_801C1C7C(void);
 void **destroyFencePost(void **obj, int shouldFree) {
     if (obj != 0) {
         *obj = lbl_80335808;
-        lbl_8055E5EC = lbl_8055E5EC - 1;
-        if (lbl_8055E5EC == 0) {
+        sFencePostCount = sFencePostCount - 1;
+        if (sFencePostCount == 0) {
             int sharedResource = lbl_8055E5F0;
             if (sharedResource != 0) {
                 ((void (*)(int))fn_801C1C7C)(sharedResource);
@@ -1507,7 +1507,7 @@ extern void Abend_Log(const char *, ...);
     }
 }
 extern int fn_801C1BA4(int, int, int);
-#define fencePostCount lbl_8055E5EC  // number of fence posts placed in the level
+#define fencePostCount sFencePostCount  // number of fence posts placed in the level
 #define fenceRope      lbl_8055E5F0  // shared rope ("ppsys") solver strung across them
 #pragma dont_inline on
 // Build the shared rope solver once fence posts exist: 5 rope points per post,
@@ -1566,7 +1566,7 @@ void fn_801AC544(void *arg0)
   float temp3;
   reinitFencePost(arg0);
   temp = *((int *) (((char *) arg0) + 0x250));
-  if ((temp == (lbl_8055E5EC - 1)) && (lbl_8055E5F0 != 0))
+  if ((temp == (sFencePostCount - 1)) && (lbl_8055E5F0 != 0))
   {
     float divisor = lbl_805624F4;
     float one = lbl_805624AC;
@@ -1577,7 +1577,7 @@ void fn_801AC544(void *arg0)
     npoints = (nlinks = (nanchors = 0));
     {
       void **iter = sFencePostTable;
-      for (i = 0; i < lbl_8055E5EC; iter++, i++)
+      for (i = 0; i < sFencePostCount; iter++, i++)
       {
         char *obj = *iter;
         float *m = (float *) (obj + 0x1ec);
@@ -1798,7 +1798,7 @@ void fn_801ACB30(void *arg0, int arg1) {
 
 typedef struct { u8 pad[0x23C]; void *unk_0x23C; u8 pad2[0x14]; s32 unk_0x254; } Obj_801ACF94;
 typedef struct { u8 pad[0x254]; s32 unk_0x254; } Mesh_801ACF94;
-extern int lbl_8055E5EC, lbl_8055E5F0;
+extern int sFencePostCount, lbl_8055E5F0;
 extern float sZeroF32, lbl_805624AC, lbl_80562510;
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void appendEventRecord(int, void *, int);
@@ -1850,7 +1850,7 @@ extern void appendEventRecord(int, void *, int);
     postPtr = (void **) sFencePostTable;
     postIndex = 0;
     zero = 0;
-    while (postIndex < lbl_8055E5EC)
+    while (postIndex < sFencePostCount)
     {
       post = *postPtr;
       prevPost = *((void **) (((char *) post) + 0x23C));
