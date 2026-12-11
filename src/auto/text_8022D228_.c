@@ -79,22 +79,23 @@ typedef struct StringList {
     return listCopy;
 }
 #pragma scheduling on
-void *stringListDestroy(void *object, int freeObject) {
-    /* Free each entry in the pointer table at +0x10 (count at +0x00), free the table, then optionally free object. */
+void *stringListDestroy(StringList *list, int freeObject) {
+    /* Free every entry buffer and the pointer table of a StringList; when freeObject > 0
+     * also free the list object itself through operator delete. Returns the list. */
     int offset;
     int index;
-    if (object != 0) {
+    if (list != 0) {
         index = 0;
         offset = 0;
-        while (index < *(int *)object) {
-            freeNewArrayBlock(*(void **)((char *)(*(void **)((char *)object + 0x10)) + offset));
+        while (index < list->capacity) {
+            freeNewArrayBlock(*(void **)((char *)list->entries + offset));
             offset += 4;
             index++;
         }
-        freeNewArrayBlock(*(void **)((char *)object + 0x10));
-        if (freeObject > 0) ((void (*)(void *))fn_80128668)(object);
+        freeNewArrayBlock(list->entries);
+        if (freeObject > 0) ((void (*)(void *))operatorDelete)(list);
     }
-    return object;
+    return list;
 }
 #pragma scheduling on
 /* Append a string entry into a fixed-capacity string table, storing a per-entry tag byte after the null terminator. */
