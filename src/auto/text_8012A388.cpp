@@ -3460,7 +3460,7 @@ extern "C" void Abend_Panic(const char *, ...);
 extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
 extern "C" void releaseResourceSetStub(void *);
 extern "C" s32 fn_80128668(void *);
-extern "C" const char lbl_8032AEA8[];
+extern "C" const char sTocResName[];
 extern "C" const char lbl_8032AB9C[];
 extern "C" const char lbl_8032ABC8[];
 extern "C" const char lbl_8032ABEC[];
@@ -3486,7 +3486,7 @@ extern "C" void shutdownResourceSystem(void) {
     destroySharedPool();
     tocObject = gTocLibObject;
     if (tocObject != 0) {
-        releaseResourceSetStub((void *)lbl_8032AEA8);
+        releaseResourceSetStub((void *)sTocResName);
         fn_80128668((void *)tocObject);
     }
     set = (ResManager *)gResourceSetList;
