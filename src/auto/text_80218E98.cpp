@@ -9966,27 +9966,27 @@ extern "C" void fn_80229640(void *self) {
     requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
 }
 
-extern "C" s32 getWidgetDisplayState(void *self) {
+/* Default widget callback: return the widget's display state (0 inactive, 1 sentinel id at +0x25C, 2 idle, 3 busy), downgrading busy to 1 when the object linked at +0x244 reports state 3. */ extern "C" s32 getWidgetDisplayState(void *widget) {
     /* Return a player/archive state code based on flags and the linked player's f5() result. */
     class Obj5 {
     public:
         virtual s32 f0(); virtual s32 f1(); virtual s32 f2();
         virtual s32 f3(); virtual s32 f4(); virtual s32 f5();
     };
-    void *player;
-    u32 state;
-    if ((u32)(*(s32 *)((u8 *)self + 0x25C) + 0x20000) != 0xFB96U) {
-        if (*(u8 *)((u8 *)self + 0x18) != 0)
-            state = (*(u8 *)((u8 *)self + 0x254) != 0) + 2;
+    void *linkedObject;
+    u32 displayState;
+    if ((u32)(*(s32 *)((u8 *)widget + 0x25C) + 0x20000) != 0xFB96U) {
+        if (*(u8 *)((u8 *)widget + 0x18) != 0)
+            displayState = (*(u8 *)((u8 *)widget + 0x254) != 0) + 2;
         else
-            state = 0;
+            displayState = 0;
     } else {
-        state = 1;
+        displayState = 1;
     }
-    player = *(void **)((u8 *)self + 0x244);
-    if (((Obj5 *)player)->f5() == 3 && state == 3)
-        state = 1;
-    return state;
+    linkedObject = *(void **)((u8 *)widget + 0x244);
+    if (((Obj5 *)linkedObject)->f5() == 3 && displayState == 3)
+        displayState = 1;
+    return displayState;
 }
 
 extern "C" void updateWidgetBindings(void *);
