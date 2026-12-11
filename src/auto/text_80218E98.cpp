@@ -7978,7 +7978,7 @@ typedef struct MenuDesc {
  * the text resource it borrowed, drops its row-table pointer, runs the base
  * class's destructor and, when called through delete (deleting > 0), frees the
  * object itself. */
-extern "C" void *fn_80225828(void *self, s32 deleting) {
+extern "C" void *destroyScrollList(void *self, s32 deleting) {
     ScrollList *list = (ScrollList *)self;
 
     if (self != 0) {
