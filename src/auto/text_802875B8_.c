@@ -222,9 +222,8 @@ void fn_802877D0(void) {
 #pragma scheduling invalid_target
 void initGameSubsystems(s32 initOptions) {
 #pragma scheduling invalid_target
-#define gMultiplayerMode gTwoPlayerMode
     /* Bring up every game subsystem in order, cache whether this is a
-     * multiplayer session (more than one player slot), then finish setup. */
+     * two-player session (more than one player slot), then reset the RNG seed. */
     s32 slotState;
     ((void (*)(void))fn_8028777C)();
     initCarSnapshotPool(initOptions);
@@ -248,9 +247,8 @@ void initGameSubsystems(s32 initOptions) {
     fn_802AB21C();
     fn_8028DFB0();
     slotState = getPlayerSlotState(0);
-    gMultiplayerMode = (slotState > 1);
+    gTwoPlayerMode = (slotState > 1);
     setRandomSeed(0);
-#undef gMultiplayerMode
 }
 #pragma pop
 void fn_802878A8(void) {
