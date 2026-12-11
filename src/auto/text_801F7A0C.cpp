@@ -10,7 +10,7 @@ extern s32 gBatchedGobList;
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" s32 activeAnimCount;
-extern "C" const char lbl_8033AFDC[];
+extern "C" const char sKeyDropHeight[];
 extern "C" const f32 lbl_80562FF8;
 extern "C" {
 __declspec(section ".sdata") extern const char lbl_8055B3B8[];
@@ -527,7 +527,7 @@ extern "C" void initPlacedObjectDropHeight(void *arg0, void *arg1) {
         *(f32 *)(obj + 0x28) = gZero;
     }
     *(f32 *)(obj + 0x28) =
-        ((F7E20VTable *)arg0)->apply(lbl_8033AFDC, *(f32 *)(obj + 0x28));
+        ((F7E20VTable *)arg0)->apply(sKeyDropHeight, *(f32 *)(obj + 0x28));
 }
 #pragma scheduling on
 extern u8 lbl_8033AFE8[];
@@ -694,7 +694,7 @@ extern "C" __declspec(section ".sdata") const char lbl_8055B2C4[];
 extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" void fn_80128668(void);
-extern "C" const char lbl_8033AFDC[];
+extern "C" const char sKeyDropHeight[];
 extern "C" const f32 lbl_80562FF8;
 extern "C" s32 fn_801F80FC(const char *typeName) {
     /* Non-zero when typeName names the "composite" resource type (case-insensitive). */
@@ -721,7 +721,7 @@ extern "C" s32 fn_801F815C(const char *typeName) {
 #define OBJ_KEY_MODEL       lbl_8055B2A8                  /* "model" */
 #define OBJ_KEY_NAME        ((const char *)lbl_8055B2DC)  /* "name" */
 #define OBJ_KEY_SHADOW      ((const char *)lbl_8055B2D4)  /* "shadow" */
-#define OBJ_KEY_DROP_HEIGHT lbl_8033AFDC                  /* "drop_height" */
+#define OBJ_KEY_DROP_HEIGHT sKeyDropHeight                  /* "drop_height" */
 #define OBJ_KEY_FORBIDDEN   ((const char *)lbl_8033B024)  /* "forbidden_in_objects_file" */
 
 /* The shadow description fn_801F7FA0 builds at +0x78 of a created object. */
