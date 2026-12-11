@@ -26,7 +26,7 @@ void *createSound3D(s32, s32, void *, void *);
 extern "C" void EventUnInstallHandler(void *);
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
-extern u8 sBaseShapeVtable[], lbl_803337C8[], sTubeShapeVtable[];
+extern u8 sBaseShapeVtable[], sRingShapeVtable[], sTubeShapeVtable[];
 extern const f32 lbl_80563010;
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
@@ -3141,7 +3141,7 @@ extern "C" void fn_801FBF48(void *arg0) {
         *(f32 *)((char *)obj + 0x14) = 1.0f;
         *(s32 *)((char *)obj + 0x20) = 100;
         *(s32 *)((char *)obj + 0x1C) = 0;
-        *(void **)obj = lbl_803337C8;
+        *(void **)obj = sRingShapeVtable;
         *(f32 *)((char *)obj + 0x24) = x;
         *(f32 *)((char *)obj + 0x28) = y;
     }
@@ -3550,7 +3550,7 @@ extern "C" void mrModelDrawIfVisible(s32, void *, s32);
 #pragma pop
 extern "C" {
 extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
-extern u8 sBaseShapeVtable[], lbl_803337C8[], sTubeShapeVtable[];
+extern u8 sBaseShapeVtable[], sRingShapeVtable[], sTubeShapeVtable[];
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
 }

@@ -5047,10 +5047,10 @@ extern "C" void fn_801A2CAC(void *shape) {
     fn_801E3FC8(child + 0x24, lbl_8055E598, child, *(f32 *)((u8 *)shape + 0x24));
 }
 
-extern char lbl_803337C8;
+extern char sRingShapeVtable;
 extern void fn_801E3FC8(s32, s32, s32, f32);
 extern s32 lbl_8055E598;
-__declspec(section ".data") extern char lbl_803337C8;
+__declspec(section ".data") extern char sRingShapeVtable;
 extern "C" void* fn_801A2CC0(void* object, s32 arg1, s32 swapBytes) {
     /* Initialize object (via initBaseShape), set its vtable, and optionally byte-swap the two 4-byte fields at +0x24 and +0x28. */
     u8 byte24;
@@ -5059,7 +5059,7 @@ extern "C" void* fn_801A2CC0(void* object, s32 arg1, s32 swapBytes) {
     u8 byte29;
 
     ((void(*)(void*,s32,s32))initBaseShape)(object, arg1, swapBytes);
-    *(void**)object = &lbl_803337C8;
+    *(void**)object = &sRingShapeVtable;
     if (swapBytes != 0) {
         byte24 = *(u8*)((u8*)object + 0x24);
         byte25 = *(u8*)((u8*)object + 0x25);
