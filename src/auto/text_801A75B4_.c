@@ -1,5 +1,5 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern void fn_801A90A4(char *, int, const char *);
+extern void getInputBindingName(char *, int, const char *);
 extern void findInputBindingByName(void *, const char *);
 // split_file divides it into the game's real files (file_status shows its range).
 extern const char *lbl_802F9588[];
@@ -75,7 +75,7 @@ enum HidKey {
 
 /* A control's binding the way the options code keeps it: the kind of input and
  * the key/axis within it.  findInputBindingByName builds one from a binding's display
- * name, findInputBinding finds the table entry one describes, and fn_801A90A4 turns
+ * name, findInputBinding finds the table entry one describes, and getInputBindingName turns
  * one back into the name written to the options file. */
 typedef struct InputKeySpec {
     int type;  /* +0x00 binding type (1..6, 0 = unbound) */
@@ -207,13 +207,13 @@ void loadControlBinding(const char *outBinding, int valueId, int groupId) {
     bindingName.words[5] = 0;
     bindingName.words[6] = 0;
     bindingName.words[7] = 0;
-    fn_801A90A4((char *)&bindingName, 0x20, outBinding);
+    getInputBindingName((char *)&bindingName, 0x20, outBinding);
     LoadStringOption(groupId, valueId, bindingName.words, 0x20);
     findInputBindingByName((void *)outBinding, (const char *)&bindingName);
 }
 #pragma scheduling on
 #pragma pop
-extern void fn_801A90A4(char *, int, const char *);
+extern void getInputBindingName(char *, int, const char *);
 extern int setStringOption(int, int, char *);
 #pragma push
 #pragma scheduling invalid_target
@@ -223,7 +223,7 @@ extern int setStringOption(int, int, char *);
 void fn_801A7A08(const char *keySpec, int valueId, int groupId) {
     char bindingName[0x20];
 
-    fn_801A90A4(bindingName, 0x20, keySpec);
+    getInputBindingName(bindingName, 0x20, keySpec);
     setStringOption(groupId, valueId, bindingName);
 }
 #pragma pop
@@ -1321,7 +1321,7 @@ void fn_801A9050(void *arg0, int arg1) {
     ((void (*)(void *, const char *, int *))findInputBindingByName)(arg0, name, (int *)zeros);
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
-void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
+void getInputBindingName(char *outName, int maxLen, const char *keySpec) {
     const InputBinding *entry = (const InputBinding *)findInputBinding(keySpec);
     if (entry != 0)
         strncpy(outName, entry->name, maxLen);
