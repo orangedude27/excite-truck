@@ -87,7 +87,7 @@ extern void *lbl_804349E0[];
 extern char lbl_80333390[0x10000];
   void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
-    void fn_80193138(void *, int);
+    void resetSlotThrottleHold(void *, int);
     void fn_80193CE0(void *);
 
 #pragma cplusplus on
@@ -194,7 +194,7 @@ int fn_80193110(void *record, int playerId) {
 }
 
 /* Reset the +0x304 counter of the racer registered at slotIndex to 20, if any. */
-void fn_80193138(void *unused, int slotIndex) {
+void resetSlotThrottleHold(void *unused, int slotIndex) {
     void *entry = lbl_804349C0[slotIndex];
     if (entry) *((unsigned char *)entry + 0x304) = 0x14;
 }
@@ -3828,13 +3828,13 @@ void handleSlotCountOverflow(void *arg0) {
         if ((isPrimaryZero != 0) && ((int)primaryCount != 0)) {
             if ((int)*primarySlotCount != 0) selectedIndex = *(int *)((char *)arg0 + 0x90);
             else selectedIndex = -1;
-            ((void (*)(void *, int))fn_80193138)(arg0, selectedIndex);
+            ((void (*)(void *, int))resetSlotThrottleHold)(arg0, selectedIndex);
             return;
         }
         if ((isPrimaryZero == 0) && ((int)secondaryCount != 0)) {
             if ((int)*secondarySlotCount != 0) secondaryIndex = *(int *)((char *)arg0 + 0xB8);
             else secondaryIndex = -1;
-            ((void (*)(void *, int))fn_80193138)(arg0, secondaryIndex);
+            ((void (*)(void *, int))resetSlotThrottleHold)(arg0, secondaryIndex);
         }
     }
 }
@@ -4200,10 +4200,10 @@ void fn_80198EA0(int slotIndex) {
     extern void *lbl_804349E0[];
       void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
-    void fn_80193138(void *, int);
+    void resetSlotThrottleHold(void *, int);
       void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
-    void fn_80193138(void *, int);
+    void resetSlotThrottleHold(void *, int);
   extern float computeVehicleFactor(int);
   extern int fn_801B89F8(void);
   extern int defaultProxer;
