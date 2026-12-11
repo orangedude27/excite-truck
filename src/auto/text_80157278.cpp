@@ -2270,18 +2270,18 @@ extern "C" void flushPendingBonusEvent(Unk8015A368C* bonus) {
     }
 }
 #pragma opt_propagation reset
-extern "C" f32 finalizeBonusAccumulator(void* arg0) {
+/* Finalize the bonus accumulator: multiply the pending multiplier (m25c) by the current record's value (v18(v21())), apply it via the subclass hooks v33/v31, clear the pending count (m264), reset the multiplier to 1.0f and return the applied value. */ extern "C" f32 finalizeBonusAccumulator(void* bonusTracker) {
     /* Finalize and return the bonus accumulator: compute (m25c * v18(v21())),
      * apply it via v33/v31, clear the pending count, and reset m25c to 1.0f. */
     f32 bonusValue;
-    Unk8015A368C* bonus = (Unk8015A368C*)arg0;
+    Unk8015A368C* bonus = (Unk8015A368C*)bonusTracker;
     s32 currentIndex = bonus->v21();
     bonusValue = bonus->m25c * bonus->v18(currentIndex);
     bonus->v33(&bonusValue);
     bonus->v31();
-    f32 one = F32_ONE;
+    f32 oneValue = F32_ONE;
     bonus->m264 = 0;
-    bonus->m25c = one;
+    bonus->m25c = oneValue;
     return bonusValue;
 }
 #pragma dont_inline off
