@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int FileLookupSecondary(void);
-extern int fn_802E39D0(int, void *, int);
+extern int readFileExact(int, void *, int);
 extern void closeFileHandle(int *);
 extern void fn_80128658(void *);
 extern int checkTgaFile(void *, int *, int *);
@@ -47,7 +47,7 @@ int checkTgaFile(void *arg0, int *width, int *height) {
 
     handle = FileLookupSecondary();
     if (handle != -1) {
-        if (fn_802E39D0(handle, header, 0x12) != 0 &&
+        if (readFileExact(handle, header, 0x12) != 0 &&
             (unsigned char)header[2] == 2 &&
             isSupportedTgaDepth((unsigned char)header[0x10]) != 0) {
             result = 1;
@@ -89,15 +89,15 @@ out:
 
     file = FileLookupSecondary();
     if (file != -1) {
-        if (fn_802E39D0(file, header, 0x12) != 0 &&
+        if (readFileExact(file, header, 0x12) != 0 &&
             checkTgaHeader(header, pixelCount) != 0) {
             if ((unsigned char)header[0x10] == 0x20) {
-                ok = fn_802E39D0(file, (void *)pixels, pixelCount * 4);
+                ok = readFileExact(file, (void *)pixels, pixelCount * 4);
             } else {
                 ok = 1;
                 i = 0;
                 while (ok != 0 && i < pixelCount) {
-                    if (fn_802E39D0(file, &pixel, 3) != 0) {
+                    if (readFileExact(file, &pixel, 3) != 0) {
                         *(int *)(pixels + i * 4) = pixel;
                     } else {
                         ok = 0;

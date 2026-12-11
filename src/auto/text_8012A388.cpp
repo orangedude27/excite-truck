@@ -342,7 +342,7 @@ failed:
 #pragma scheduling reset
 
 extern "C" s32 KERNEL_WaitMilliseconds(s32);
-extern "C" s32 fn_802E39D0(s32, s32);
+extern "C" s32 readFileExact(s32, s32);
 extern "C" void fn_8012A80C(s32);
 extern "C" s32 validateRst0Header(s32, s32, s32);
 extern "C" s32 fn_8012AB34(s32, s32, s32, s32);
@@ -521,7 +521,7 @@ extern "C" void fn_8012A80C(s32 arg0)
 
 #pragma scheduling reset
 enum { RST0_HEADER_SIZE = 0x34 };
-#define File_readExact      fn_802E39D0
+#define File_readExact      readFileExact
 #define Rst0Header_byteSwap fn_8012A80C
 #define Rst0Header_validate validateRst0Header
 extern "C" s32 byteSwapResEntry(void *);
