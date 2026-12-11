@@ -235,7 +235,7 @@ extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
 extern "C" void fn_802049DC(const char *, void *, f32, f32, f32);
 extern "C" char lbl_80559D20;
-extern "C" void *initItemRecordDefaults(void *arg0);
+extern "C" void *initItemRecordDefaults(void *record);
 extern "C" void fn_8002F30C(void *, s32, s32, void (*)(), void (*)());
 extern "C" void *fn_801F181C(void *, const char *, void *, void *);
 extern "C" void initTimeBonusParams(void *, void *);
