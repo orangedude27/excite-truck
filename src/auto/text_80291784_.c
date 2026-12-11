@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#pragma dont_inline fn_802920D0
+#pragma dont_inline drawSunFlare
 
 #pragma cplusplus on
 struct QueryObject_80292114 {
@@ -72,7 +72,7 @@ __declspec(section ".data") extern int gFlareTable;
 extern unsigned char gFlareDrawEnabled;
 extern int setViewRangeEnabled(int);
 extern void fn_802D3BB0(int);
-extern void fn_802920D0(void);
+extern void drawSunFlare(void);
 extern void fn_80291E64(void *);
 #pragma dont_inline on
 extern float lbl_80564480;
@@ -424,7 +424,7 @@ void fn_80291E64(void *arg0)
 #pragma pop
 
 #pragma dont_inline on
-void fn_802920D0(void) {
+void drawSunFlare(void) {
     /* Reset/close the track camera state: release resource slot [3], apply state update, then finalize. */
     int *state = (int *)&lbl_804B4010;
     DrawList_beginOrthoProjection(state[3]);
@@ -541,7 +541,7 @@ check:
   }
   if (*((unsigned char *) (lbl_804B4010 + 0x14)))
   {
-    fn_802920D0();
+    drawSunFlare();
   }
   if (*(((unsigned char *) (&gFlareTable)) + 0x148))
   {
