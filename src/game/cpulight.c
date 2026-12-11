@@ -51,7 +51,7 @@ extern float lbl_8055D148;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 extern unsigned char lbl_804DB068[];
 extern unsigned char lbl_802FACF8[];
-extern unsigned char lbl_802FACD8[];
+extern unsigned char sTexMtx2x4Template[];
 extern unsigned char lbl_8055FEB0, gAlphaCompareRef;
 #pragma scheduling invalid_target
 /* Clear the blend-override flag, copy the first bound texture's alpha-reference byte
@@ -151,10 +151,10 @@ void fn_802DB394(void) {
     GXLoadTexMtxImm((float *)texMtx, GX_TEXMTX1, GX_MTX_2x4);
 }
 #pragma pop
-/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from lbl_802FACD8 into a scratch matrix, overwrite X/Y scale entries with lbl_804DB068[3], and upload it with GXLoadTexMtxImm. */ void loadCpuLightTexMtxScaled(void) {
-    /* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACD8 template, scaling X/Y by lbl_804DB068[3]. */
+/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from sTexMtx2x4Template into a scratch matrix, overwrite X/Y scale entries with lbl_804DB068[3], and upload it with GXLoadTexMtxImm. */ void loadCpuLightTexMtxScaled(void) {
+    /* Load texture matrix 0x1E (GX_MTX2x4) from the sTexMtx2x4Template template, scaling X/Y by lbl_804DB068[3]. */
     int texMtx[8];
-    int *texMtxTemplate = (int *)lbl_802FACD8;
+    int *texMtxTemplate = (int *)sTexMtx2x4Template;
     float *texParams = (float *)lbl_804DB068;
     texMtx[0] = texMtxTemplate[0]; texMtx[1] = texMtxTemplate[1]; texMtx[2] = texMtxTemplate[2]; texMtx[3] = texMtxTemplate[3];
     texMtx[4] = texMtxTemplate[4]; texMtx[5] = texMtxTemplate[5]; texMtx[6] = texMtxTemplate[6]; texMtx[7] = texMtxTemplate[7];
