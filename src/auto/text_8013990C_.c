@@ -299,13 +299,13 @@ void destroyResourceContainer(void *container) {
 }
 #pragma scheduling on
 /* Return 1 if (x,y) is inside any element of the container (count at +8, element pointers at +4), else 0. */
-int pointInContainer(void *container, float x, float y) {
+/* Return 1 if (x,y) lies inside any polygon of the container (element pointers at +4, count at +8) via pointInPolygon, else 0. */ int pointInContainer(void *container, float x, float y) {
     int i = 0;
-    int offset = 0;
+    int elementOffset = 0;
     while (i < *(int *)((char *)container + 8)) {
-        if (pointInPolygon(*(int *)(*(int *)((char *)container + 4) + offset), x, y) != 0)
+        if (pointInPolygon(*(int *)(*(int *)((char *)container + 4) + elementOffset), x, y) != 0)
             return 1;
-        offset += 4;
+        elementOffset += 4;
         i++;
     }
     return 0;
