@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055DF50;
+extern int pointerEventReadIndex;
 extern int lbl_8055DF54;
 extern int lbl_8055DF58;
 extern int lbl_8055DF5C;
@@ -13,10 +13,10 @@ extern int popPointerEvent(void *);
 void fn_80127A24(void) {
     typedef int (*FlushFn)(void);
     // Flush pending alarm work through PumpSystemTasks, then clear the 16-entry record ring (lbl_8041DF58)
-    // by resetting its read (lbl_8055DF50) and write (lbl_8055DF54) indices.
+    // by resetting its read (pointerEventReadIndex) and write (lbl_8055DF54) indices.
     ((FlushFn)PumpSystemTasks)();
     lbl_8055DF54 = 0;
-    lbl_8055DF50 = 0;
+    pointerEventReadIndex = 0;
 }
 
 void PumpAndPopPointerEvent(int record) {
@@ -34,8 +34,8 @@ void fn_80127A84(int *outX, int *outY, int *outButtons) {
 }
 
 int pointerEventRingIsEmpty(void) {
-    /* Reports whether the 16-entry alarm record ring is empty (read index lbl_8055DF50 == write index lbl_8055DF54). */
-    return lbl_8055DF50 == lbl_8055DF54;
+    /* Reports whether the 16-entry alarm record ring is empty (read index pointerEventReadIndex == write index lbl_8055DF54). */
+    return pointerEventReadIndex == lbl_8055DF54;
 }
 
 #pragma push
@@ -47,7 +47,7 @@ int popPointerEvent(void *arg0) {
     int (*row)[5];
     int *dst = (int *)arg0;
     if (pointerEventRingIsEmpty() != 0) goto fail;
-    offset = lbl_8055DF50 * 20;
+    offset = pointerEventReadIndex * 20;
     table = lbl_8041DF58;
     row = (int (*)[5])((char *)table + offset);
     dst[0] = *(int *)((char *)table + offset);
@@ -55,7 +55,7 @@ int popPointerEvent(void *arg0) {
     dst[2] = row[0][2];
     dst[3] = row[0][3];
     dst[4] = row[0][4];
-    lbl_8055DF50 = (lbl_8055DF50 + 1) % 16;
+    pointerEventReadIndex = (pointerEventReadIndex + 1) % 16;
     return 1;
 fail:
     return 0;
