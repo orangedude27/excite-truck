@@ -1776,18 +1776,13 @@ extern "C" s32 fn_8021A9A4(void *arg0) {
  * input and has no side effects. */
 extern "C" s32 fn_8021AB88(void) { return 0; }
 
-/* The cursor-icon widget's own key handling defers to its owning menu group
- * (stored at widget+0x2C): step the selection back to the previous widget on UP
- * and forward to the next on DOWN; every other message goes to the base
- * widget's handler. */
-
 #pragma push
 #pragma scheduling 603
 /* Cursor-icon widget message handler.  While the UI mode byte is set, the UP
- * key steps the owning menu group's selection back to the previous widget and
- * the DOWN key forward to the next; the RIGHT key, the key past DOWN and every
- * other message (or the UI mode being clear) fall through to the base widget's
- * handler.  Returns 1 when the key was used. */
+ * key steps the owning menu group's selection (stored at widget+0x2C) back to
+ * the previous widget and the DOWN key moves it forward; the RIGHT key, the key
+ * past DOWN and every other message (or the UI mode being clear) fall through
+ * to the base widget's handler.  Returns 1 when the key was used. */
 extern "C" s32 cursorIconOnMessage(void *widget, s32 message) {
     if (*(u8 *)getUiModeFlag() == 0)
         goto fallback;
