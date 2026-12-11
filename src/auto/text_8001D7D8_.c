@@ -76,27 +76,27 @@ void fn_8001D8B4(int *arg0, void *arg1, int arg2) {
 }
 #pragma opt_unroll_loops reset
 /* Return index of first element in 5-value array within [0, maxValue], or -1 if none. */
-int findIndexWithinLimit(int *values, int maxValue) {
-    int value;
+/* Return the index (0-4) of the first of five values within [0, limit], or -1 if none qualifies. */ int findIndexWithinLimit(int *entries, int limit) {
+    int entryValue;
 
-    value = values[0];
-    if (value >= 0 && value <= maxValue) {
+    entryValue = entries[0];
+    if (entryValue >= 0 && entryValue <= limit) {
         return 0;
     }
-    value = values[1];
-    if (value >= 0 && value <= maxValue) {
+    entryValue = entries[1];
+    if (entryValue >= 0 && entryValue <= limit) {
         return 1;
     }
-    value = values[2];
-    if (value >= 0 && value <= maxValue) {
+    entryValue = entries[2];
+    if (entryValue >= 0 && entryValue <= limit) {
         return 2;
     }
-    value = values[3];
-    if (value >= 0 && value <= maxValue) {
+    entryValue = entries[3];
+    if (entryValue >= 0 && entryValue <= limit) {
         return 3;
     }
-    value = values[4];
-    if (value >= 0 && value <= maxValue) {
+    entryValue = entries[4];
+    if (entryValue >= 0 && entryValue <= limit) {
         return 4;
     }
     return -1;
