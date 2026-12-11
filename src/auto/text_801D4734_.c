@@ -3009,7 +3009,7 @@ struct WorldMorphAse {
 
 /* Return the current state of a WorldMorph_ASE action-sequence element (the
  * state() slot at vtable+0x18); startWorldMorphAse starts it and stepWorldMorphAse steps it. */
-int fn_801D7C78(struct WorldMorphAse *element) {
+int getWorldMorphAseState(struct WorldMorphAse *element) {
     return element->state;
 }
 
