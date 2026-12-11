@@ -41,20 +41,20 @@ int pointerEventRingIsEmpty(void) {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling 603
-int popPointerEvent(void *arg0) {
+/* Pops the next 5-word pointer-event record from the 16-entry ring into the caller's buffer; returns 1 on success, 0 while the ring is empty. */ int popPointerEvent(void *outRecord) {
     int offset;
     int (*table)[5];
     int (*row)[5];
-    int *dst = (int *)arg0;
+    int *out = (int *)outRecord;
     if (pointerEventRingIsEmpty() != 0) goto fail;
     offset = pointerEventReadIndex * 20;
     table = pointerEventRing;
     row = (int (*)[5])((char *)table + offset);
-    dst[0] = *(int *)((char *)table + offset);
-    dst[1] = row[0][1];
-    dst[2] = row[0][2];
-    dst[3] = row[0][3];
-    dst[4] = row[0][4];
+    out[0] = *(int *)((char *)table + offset);
+    out[1] = row[0][1];
+    out[2] = row[0][2];
+    out[3] = row[0][3];
+    out[4] = row[0][4];
     pointerEventReadIndex = (pointerEventReadIndex + 1) % 16;
     return 1;
 fail:
