@@ -10154,7 +10154,7 @@ extern "C" s32 fn_802299B0(void *arg0) {
 }
 #pragma scheduling reset
 /* Dispatch current object range/state to the target callback at +0x244 with args from +0x248/+0x24C/+0x250. */
-extern "C" void drawBoxViaCallback(void *arg0) {
+/* Widget draw method: convert the top edge with vtable slot 0x88, read the current value with slot 0x78, and hand the box (height and converted top) plus the stored args at +0x248/+0x24C/+0x250 to the dispatch callback at +0x244. */ extern "C" void drawBoxViaCallback(void *widget) {
     class LocalObject {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -10173,16 +10173,16 @@ extern "C" void drawBoxViaCallback(void *arg0) {
         virtual void v0();
         virtual void Apply(s32, s32, s32, s32, s32, s32);
     };
-    s32 start = *(s32 *)((u8 *)arg0 + 8);
-    s32 convertedStart;
-    s32 rangeLength;
-    rangeLength = *(s32 *)((u8 *)arg0 + 0x10) - start;
-    convertedStart = ((LocalObject *)arg0)->At88(start);
-    s32 currentValue = ((LocalObject *)arg0)->At78();
-    LocalApply *callback = *(LocalApply **)((u8 *)arg0 + 0x244);
-    callback->Apply(*(s32 *)((u8 *)arg0 + 0x248),
-             *(s32 *)((u8 *)arg0 + 0x24C),
-             *(s32 *)((u8 *)arg0 + 0x250), currentValue, rangeLength, convertedStart);
+    s32 top = *(s32 *)((u8 *)widget + 8);
+    s32 convertedTop;
+    s32 height;
+    height = *(s32 *)((u8 *)widget + 0x10) - top;
+    convertedTop = ((LocalObject *)widget)->At88(top);
+    s32 current = ((LocalObject *)widget)->At78();
+    LocalApply *callback = *(LocalApply **)((u8 *)widget + 0x244);
+    callback->Apply(*(s32 *)((u8 *)widget + 0x248),
+             *(s32 *)((u8 *)widget + 0x24C),
+             *(s32 *)((u8 *)widget + 0x250), current, height, convertedTop);
 }
 
 extern "C" void *TopTabDisplayVTable[];
