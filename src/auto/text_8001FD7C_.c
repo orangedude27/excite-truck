@@ -72,7 +72,7 @@ extern int lbl_80558D80;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
-extern int lbl_8055D654;
+extern int sTipsArtSetMain;
 extern int lbl_8055D658;
 extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
@@ -186,7 +186,7 @@ void fn_8001FD7C(void) {
     WaitForNamedResource(p);
     sTipsFontMain = loadFontTexture(p->f1);
     sTipsFontAlt = loadFontTexture(p->f2);
-    lbl_8055D654 = ArtSetGet(p->f3);
+    sTipsArtSetMain = ArtSetGet(p->f3);
     lbl_8055D658 = ArtSetGet(p->f4);
     lbl_80558D78 = RegisterTextureByName(p->f5, 0);
     lbl_80558D7C = RegisterTextureByName(p->f6, 0);
@@ -210,8 +210,8 @@ void releaseTipsOverlayResources(void) {
     sTipsFontMain = 0;
     releaseFontBlock(sTipsFontAlt);
     sTipsFontAlt = 0;
-    releaseArtSet(lbl_8055D654);
-    lbl_8055D654 = 0;
+    releaseArtSet(sTipsArtSetMain);
+    sTipsArtSetMain = 0;
     releaseArtSet(lbl_8055D658);
     lbl_8055D658 = 0;
 }
@@ -253,7 +253,7 @@ extern int lbl_80558D80;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
-extern int lbl_8055D654;
+extern int sTipsArtSetMain;
 extern int lbl_8055D658;
 extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
@@ -574,7 +574,7 @@ void drawLoadbackPicture(int arg0) {
 
     t4 = lbl_805604F0 * (f32)sScreenWidth / lbl_805604F4;
     t5 = (f32)sScreenHeight;
-    drawPictureScaled(lbl_8055D654, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
+    drawPictureScaled(sTipsArtSetMain, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
                 lbl_805604F8 * t4,
                 lbl_805604FC * t5,
                 lbl_805604B4,
