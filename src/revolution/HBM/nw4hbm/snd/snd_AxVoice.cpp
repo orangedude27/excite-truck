@@ -745,7 +745,7 @@ void AxVoice::SetAxAdpcm(int channelIndex, Format format, const AdpcmParam* para
     }
 
     for (int i = 0; i < mVoiceOutCount; i++) {
-        AXSetVoiceAdpcm(mVpb[channelIndex][i], &adpcmParam);
+        fn_80033918(mVpb[channelIndex][i], &adpcmParam);
     }
 }
 
