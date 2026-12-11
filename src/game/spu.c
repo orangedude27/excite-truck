@@ -670,23 +670,23 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for every one of them (SpuVoiceAllocateCallback), stopping at the first
  * failure. Spu_QueueSfxDirectory is the same thing restricted to 'SFX0' entries. */
-/* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void queueSndResourceDirectory(unsigned char *dirName) {
-    const unsigned char *src = dirName;
-    int remaining;
+/* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ /* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void queueSndResourceDirectory(unsigned char *dirName) {
+    const unsigned char *copySrc = dirName;
+    int bytesLeft;
     unsigned char *slot;
-    unsigned char c;
+    unsigned char ch;
     slot = gSpuSoundNameQueue + (gSpuSoundNameCount++ << 5);
-    remaining = SFX_NAME_SLOT_SIZE;
+    bytesLeft = SFX_NAME_SLOT_SIZE;
     goto copy;
 slot_check:
-    if (--remaining > 0)
+    if (--bytesLeft > 0)
         goto copy;
     slot[-1] = 0;
     goto done;
 copy:
-    c = *src++;
-    *slot++ = c;
-    if ((signed char)c != 0)
+    ch = *copySrc++;
+    *slot++ = ch;
+    if ((signed char)ch != 0)
         goto slot_check;
 done:
     queueAndWaitForResourceSet(dirName);
