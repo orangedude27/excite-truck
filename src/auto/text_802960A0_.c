@@ -87,7 +87,7 @@ __declspec(section ".sdata") extern char lbl_8055C9C8[];
 __declspec(section ".sdata") extern char lbl_8055C9CC[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" int fn_80296344(void *arg0, void *arg1, int arg2) {
+extern "C" int parseColorProperty(void *arg0, void *arg1, int arg2) {
     class Node {
     public:
         virtual void f0();
@@ -184,7 +184,7 @@ extern "C" char *strstr(const char *, const char *);
 #pragma cplusplus reset
 #pragma scheduling on
 
-extern "C" int fn_80296344(void *, void *, int);
+extern "C" int parseColorProperty(void *, void *, int);
 extern "C" int getBlendChannelFlags(void *, int);
 extern "C" int fn_802CAC28(void *, int);
 extern "C" int RegisterTextureByName(void *, int);
@@ -232,7 +232,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     dst[2] = ((Node *)node)->getFloatDefault(lbl_8055C9F4, src[2]);
     dst[3] = ((Node *)node)->getFloatDefault(lbl_8055C9F8, src[3]);
     dst[4] = ((Node *)node)->getFloatDefault(lbl_8055C9FC, src[4]);
-    *word = fn_80296344(node, lbl_8055C9D4, *(int *)((char *)arg2 + 0x14));
+    *word = parseColorProperty(node, lbl_8055C9D4, *(int *)((char *)arg2 + 0x14));
 
     if (((Node *)node)->has(lbl_8055CA00)) {
         *word &= 0x00FFFFFF;
