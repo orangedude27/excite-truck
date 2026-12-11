@@ -48,11 +48,11 @@ extern unsigned int memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 /* Initialize the car manager info block (0x608 bytes tagged "CarMgr::info") and seed its trailing slot table with indices 0..7. */
 void initCarInfo(void) {
-    void *carInfoBlock;
+    void *infoBlock;
     lbl_8055EB7C = 1;
-    carInfoBlock = operatorNew(0x608, lbl_80339E08);
-    lbl_8055EB78 = (s32)carInfoBlock;
-    memset(carInfoBlock, 0, 0x608);
+    infoBlock = operatorNew(0x608, lbl_80339E08);
+    lbl_8055EB78 = (s32)infoBlock;
+    memset(infoBlock, 0, 0x608);
     *(s32 *)(lbl_8055EB78 + 0x5E8) = 0;
     *(s32 *)(lbl_8055EB78 + 0x5EC) = 1;
     *(s32 *)(lbl_8055EB78 + 0x5F0) = 2;
