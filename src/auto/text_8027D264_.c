@@ -25,7 +25,7 @@ extern void *destroyEffectGroupList(void*, int);
 extern void *destroyEffectGroupEntry(void *, int);
 extern void fn_8027AF94(void*);
 extern void fn_8001D868(int*);
-extern char lbl_80347CA8[];
+extern char sEffectGroupListVtable[];
 extern char lbl_80347CC0[];
 extern char lbl_80347CF8[];
 extern char gEventPathGroups[];
@@ -96,7 +96,7 @@ void *destroyEffectGroupList(void *arg0, int arg1) {
     };
     struct Local *object = (struct Local *)arg0;
     if (arg0 != 0) {
-        object->vtable = lbl_80347CA8;
+        object->vtable = sEffectGroupListVtable;
         destroyValueFileTable(object);
         if (&object->field_08 != 0) {
             __array_delete((char *)object + 0x14, destroyEffectGroupEntry, 0x1F4, 6);
@@ -177,7 +177,7 @@ void *fn_8027D494(void *playerBlock) {
 }
 
 void *fn_8027D5B8(void *);
-/* Construct an object with vtable lbl_80347CA8 and a 6-element inline array of
+/* Construct an object with vtable sEffectGroupListVtable and a 6-element inline array of
  * 0x1F4-byte entries at offset 0x14 (constructed with fn_8027D5B8, destroyed
  * with destroyEffectGroupEntry). */
 void *fn_8027D504(void *arg0) {
@@ -189,7 +189,7 @@ void *fn_8027D504(void *arg0) {
         int arrayCapacity;
     };
     struct Object *obj = (struct Object *)arg0;
-    obj->vtable = lbl_80347CA8;
+    obj->vtable = sEffectGroupListVtable;
     obj->count = 0;
     obj->arrayUsed = 0;
     obj->arrayBase = (char *)arg0 + (unsigned short)0x14;
