@@ -4002,7 +4002,7 @@ extern "C" void fn_801A1250(void *container) {
 
 /* Store value at +0x1C, notify the primary child at +0x17C, then broadcast the value
  * to each entry in the child pointer array at +0x24 (count at +0x174). */
-extern "C" void fn_801A12C4(void *arg0, s32 arg1) {
+extern "C" void setGroupAttributeAndPropagate(void *arg0, s32 arg1) {
     class FirstDispatch {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
