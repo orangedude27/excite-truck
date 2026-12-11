@@ -853,7 +853,7 @@ extern int dvdCancelAll(void); /* DVDCancelAll: non-zero when the cancel failed 
 extern int fn_802D9BF0(void); /* the disc/drive error state is set */
 extern int fn_802D9C04(void); /* that state is 1: the reset button, not a bad disc */
 extern int wudGetStatusStub(void); /* WPAD shutdown status */
-extern void fn_800527CC(int); /* OSReset: hot-reset the console */
+extern void OSRestartSystem(int); /* OSReset: hot-reset the console */
 extern void WPADTeardown(void); /* WPADiClose: start the controllers powering down */
 extern void OSReturnToMenu(void);
 extern void OSShutdownSystem(void);
@@ -897,7 +897,7 @@ extern void OSShutdownSystem(void);
     if (mode == KERNEL_MODE_RESTART) {
         if (fn_802D9BF0() == 0 || fn_802D9C04() != 0) {
             Abend_Log(KERNEL_LOG_RESTART);
-            fn_800527CC(0);
+            OSRestartSystem(0);
         } else {
             Abend_Log(KERNEL_LOG_DISC_ERROR);
             OSReturnToMenu();

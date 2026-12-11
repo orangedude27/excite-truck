@@ -195,7 +195,7 @@ extern u32 lbl_8055DA78[2]; /* restart code for fn_80052390 (zero in this build)
 
 /* Hot-reset the console: stop recording, then relaunch the title, boot a DOL
    with dolOffset, or plain-reset depending on the running app's type. */
-void fn_800527CC(u32 dolOffset) {
+void OSRestartSystem(u32 dolOffset) {
     u8 flag;
 
     flag = OSGetAppType();
