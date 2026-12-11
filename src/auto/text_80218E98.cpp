@@ -2815,7 +2815,7 @@ extern "C" void fn_8021C478(void *self) {
 extern "C" void fn_8021C6D0(void *);
 extern "C" void uiContextRelease(void *);
 extern "C" void *gIntensityFadeVtable[];
-extern "C" u8 lbl_8033E0BC[];
+extern "C" u8 rotImageVtable[];
 extern "C" void fn_8021C6CC(void) {
     /* Argument-forwarding thunk: tail-branch to fn_8021C6D0. The no-argument call
        keeps the incoming r3 (the object pointer) intact as the callee's `this`. */
@@ -8508,7 +8508,7 @@ extern "C" void *pushIdentityUIContext(void);
  * missing), take a fresh identity draw context, centre the region on the widget's
  * layout box, and place the region from the widget's current f28() time at half scale. */
 extern "C" void *constructRotImage(void *obj, void *resource) {
-    #define ROT_IMAGE_VTABLE   lbl_8033E0BC
+    #define ROT_IMAGE_VTABLE   rotImageVtable
     #define ROT_IMAGE_ERR_MSG  lbl_8033DAF8   /* "RotImage: couldn't find image %s!" */
     #define ROT_IMAGE_HALF     floatHalf   /* 0.5f */
 
@@ -8557,7 +8557,7 @@ extern "C" void *constructRotImage(void *obj, void *resource) {
 extern "C" void *destroyRotImage(void *widget, s32 deleting) {
     if (widget != 0) {
         void *region = *(void **)((u8 *)widget + 0x248);
-        *(void **)widget = lbl_8033E0BC;
+        *(void **)widget = rotImageVtable;
         if (region != 0)
             uiContextRelease(region);
         *(void **)((u8 *)widget + 0x248) = 0;
