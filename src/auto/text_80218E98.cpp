@@ -1118,15 +1118,15 @@ extern "C" void screenToViewportRect(s32, s32, s32, s32, s32 *, s32 *, s32 *, s3
     setWidgetEdges(widget, rightEdge, bottomEdge);
 }
 
-extern "C" void *constructNamedMenuTextWidget(void *object, s32 arg1, s32 arg2, char *name, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Construct a named menu-text widget: menu text base, this widget's vtable, the name copy, a watched notify id and a bounds update. */ extern "C" void *constructNamedMenuTextWidget(void *widget, s32 left, s32 top, char *text, s32 notifyId, s32 style, s32 unused, s32 flags) {
     /* Initialize the object, install its vtable, copy the name, store arg4, and run setup. */
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(object, arg1, arg2, 0, arg5, 0, 0, arg7);
-    *(void **)object = lbl_8033F768;
-    strcpy((char *)object + 0x258, name);
-    *(s32 *)((u8 *)object + 0x254) = arg4;
-    addWidgetNotifyData(object, 0, (void *)arg4, 1);
-    updateWidgetBounds(object);
-    return object;
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(widget, left, top, 0, style, 0, 0, flags);
+    *(void **)widget = lbl_8033F768;
+    strcpy((char *)widget + 0x258, text);
+    *(s32 *)((u8 *)widget + 0x254) = notifyId;
+    addWidgetNotifyData(widget, 0, (void *)notifyId, 1);
+    updateWidgetBounds(widget);
+    return widget;
 }
 
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80219900(void *self, int shouldDelete) {
