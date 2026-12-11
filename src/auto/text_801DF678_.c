@@ -387,12 +387,12 @@ struct SlipSlot {
  * sound zone cleared, and its slip is seeded from the speed the vehicle already
  * has (20 * 2 * speed / 53.3333) so that a vehicle which is already sliding
  * reaches the sound zones updateSlipSkidEffects tests without waiting for it to build up. */
-void resetSlipRecord(int index) {
+void resetSlipRecord(int carIndex) {
     #define SLIP_SEED_SCALE f32Twenty /* 20.0 */
     #define SLIP_SPEED_SCALE f32Two /* 2.0 */
     #define SLIP_SEED_LIMIT f32SeedLimit /* 53.3333 */
-    struct SlipSlot *slot = (struct SlipSlot *)((char *)gEffectManager + index * 0x1C);
-    void *vehicle = ((void **)gCarTable)[index];
+    struct SlipSlot *slot = (struct SlipSlot *)((char *)gEffectManager + carIndex * 0x1C);
+    void *vehicle = ((void **)gCarTable)[carIndex];
     float longAgo = -100.0f;
     float zero = 0.0f;
     float minCharge = 0.15f;
