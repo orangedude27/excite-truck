@@ -1034,9 +1034,9 @@ __declspec(section ".rodata") extern char soundVtable;
 extern char soundDashVtable;
 #pragma dont_inline on
 __declspec(section ".rodata") extern char soundDashVtable;
-extern "C" void *initSoundDash(void *object, int arg1, int arg2, int soundIndex, int enableAux) {
+extern "C" void *initSoundDash(void *object, int soundName, int soundClass, int soundIndex, int enableAux) {
     void *self = object;
-    initSoundObject(self, arg1, arg2);
+    initSoundObject(self, soundName, soundClass);
     *(int *)((char *)self + 0x10) = soundIndex;
     *(void **)self = &soundDashVtable;
     fn_80206750(self, soundIndex, enableAux);
