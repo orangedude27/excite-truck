@@ -7,7 +7,7 @@ extern char lbl_8042F858[];
 extern int stageRowFractions[];
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
-extern const float lbl_80561434;
+extern const float DEFAULT_ELEMENT_VALUE;
 extern float lbl_80561440;
 extern float lbl_80561448;
 extern float lbl_80561460;
@@ -505,7 +505,7 @@ float fn_8013B650(int entryIndex) {
     #define qualifyBiasKey lbl_8032C364 /* config key "qualify_bias" */
     /* Return an AI racer's qualifying time: its randomized scaled skill value
        plus the configurable "qualify_bias" offset (default 0.0). */
-    float bias = fn_80134B58((float *)qualifyBiasKey, lbl_80561434);
+    float bias = fn_80134B58((float *)qualifyBiasKey, DEFAULT_ELEMENT_VALUE);
     float score = fn_8013B5DC(entryIndex, 3);
     #undef qualifyBiasKey
     return score + bias;
@@ -536,7 +536,7 @@ void getStageTableRow(int *arg0, float *arg1, int arg2) {
     } else {
         Abend_Panic(STR_UNRECOGNIZED_AI_STRENGTH, arg2);
         {
-            float fallback = lbl_80561434;
+            float fallback = DEFAULT_ELEMENT_VALUE;
             *arg0 = 0;
             *arg1 = fallback;
         }
@@ -561,7 +561,7 @@ float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, vo
     /* Return the difficulty-interpolated value of elementSuffix in table at the race stage from raceEntry, or 0.0 if that element is absent. */
     int rowIndex;
     float fraction;
-    float value = lbl_80561434;
+    float value = DEFAULT_ELEMENT_VALUE;
     if (((int (*)(unkVtable **, int))hasDifficultyElement)((unkVtable **)table, (int)elementSuffix) != 0) {
         ((void (*)(int *, float *, int))getStageTableRow)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
         ((void (*)(unkVtable **, char *, char *))reportMissingDifficultyElements)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
