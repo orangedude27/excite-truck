@@ -366,10 +366,10 @@ void fn_8016A438(void)
 
 void destroyModelEntryPool(s32 arg0);
 
-/* Shut down the model subsystem: clear the two manager pools (fn_8016B598),
+/* Shut down the model subsystem: clear the two manager pools (destroyModelManagers),
    then release the model-entry pool (destroyModelEntryPool). */
 void shutdownModelSubsystem(void* arg0) {
-    destroyModelEntryPool(fn_8016B598(arg0));
+    destroyModelEntryPool(destroyModelManagers(arg0));
 }
 
 extern f32 lbl_80561970;
@@ -759,7 +759,7 @@ void *fn_8016B550(void *object, s32 shouldFree) {
 /* Shut down the model subsystem's two managers: destroy each one's owned array
  * through its element destructor, clear every manager field, and return 0 when
  * the record manager had no array to destroy. */
-int fn_8016B598(void) {
+int destroyModelManagers(void) {
     #define gModelEntryManager sModelEntryTable
     #define gModelRecordManager sModelRecordTable
     if (*(void **)((char *)&gModelEntryManager + 0x10) != 0) {
