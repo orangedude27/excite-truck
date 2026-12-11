@@ -340,7 +340,7 @@ struct Fn8021C4D4VTable {
 };
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_8033F180[];
+extern "C" u8 gStyledTextWidgetVtable[];
 #pragma pop
 extern f32 lbl_805634F0;
 extern f32 lbl_805634F4;
@@ -2168,7 +2168,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     fn_8021B2B0(arg0, *(s32 *)((u8 *)arg1 + 8), *(s32 *)((u8 *)arg1 + 0xC),
         (const char *)arg2, 8, arg3, *(s32 *)((u8 *)arg1 + 0x10));
-    *(void **)arg0 = (void *)&lbl_8033F180;
+    *(void **)arg0 = (void *)&gStyledTextWidgetVtable;
 
     s32 parms[22] = {0};
     *(u8 *)((u8 *)arg0 + 0x36C) = (u8)(*(u32 *)((u8 *)arg1 + 4) >> 31);
@@ -2237,7 +2237,7 @@ extern "C" void *destroyStyledTextWidget(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         /* Destructor: reset vtable, free owned resources, run base cleanup, optionally delete. */
         void *ownedPtr = *(void **)((u8 *)arg0 + 0x370);
-        *(void **)arg0 = lbl_8033F180;
+        *(void **)arg0 = gStyledTextWidgetVtable;
         if (ownedPtr != 0) {
             uiContextRelease(ownedPtr);
             *(void **)((u8 *)arg0 + 0x370) = 0;
