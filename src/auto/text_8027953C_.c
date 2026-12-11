@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float lbl_805640EC;
-extern float lbl_805640E8;
+extern float gFloatZeroForTuning;
 #pragma push
 #pragma scheduling invalid_target
 /* Initialize the default vehicle "Drvr" record: clear the 0x64-byte block, set the
@@ -11,7 +11,7 @@ void initDefaultVehicleTuning(void *out) {
     float one, zero;
     memset(out, 0, 0x64);
     one = lbl_805640EC;
-    zero = lbl_805640E8;
+    zero = gFloatZeroForTuning;
     *(unsigned char *)out = 1;
     ((float *)out)[1] = zero;
     ((float *)out)[2] = one;
