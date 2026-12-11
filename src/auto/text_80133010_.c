@@ -193,18 +193,17 @@ __declspec(section ".sdata") extern const char sFloatFormat[];
 #pragma push
 #pragma processor 750
 int setFloatOption(int section, int key, float value) {
-    extern float lbl_805612D0;
+    /* Set an option's value as a decimal, updating its cached typed fields and its text form. */
     extern int sprintf(char *, const char *, ...);
-    char *entryData;
-    char *result;
-    int intValue;
-    findOrAddOption((void **)&entryData, section, key);
-    *(float *)(entryData + 0x10) = value;
-    *(int *)(entryData + 0xC) = (int)value;
-    *(unsigned char *)(entryData + 8) = 0.0f != value;
-    sprintf(entryData + 0x14, sFloatFormat, value);
-    result = entryData;
-    *(int *)result = 4;
+    OptionEntry *entry;
+    OptionEntry *result;
+    findOrAddOption((void **)&entry, section, key);
+    entry->floatValue = value;
+    entry->intValue = (int)value;
+    entry->boolValue = 0.0f != value;
+    sprintf(entry->text, sFloatFormat, value);
+    result = entry;
+    result->valueType = OPTIONS_VALUE_FLOAT;
     return (int)result;
 }
 #pragma pop
