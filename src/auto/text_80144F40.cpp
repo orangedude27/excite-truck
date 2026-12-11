@@ -88,7 +88,6 @@ struct OverlayLayoutQueue {
     s32 count;
     s32 capacity;
 };
-#define Queue80145D8C OverlayLayoutQueue
 extern OverlayLayoutQueue sOverlayLayoutQueue;
 extern char lbl_8032CEC8[];
 __declspec(section ".sdata") extern char lbl_80559E14[6];
