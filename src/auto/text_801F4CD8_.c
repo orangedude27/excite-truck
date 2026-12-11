@@ -1382,19 +1382,19 @@ void *fn_801F6D20(void *pool) {
     return pool;
 }
 
-void *destroyNonUniformClothGroup(void *object, int shouldFree) {
-    if (object != 0) {
-        void *entry = object;
+/* Destroy the non-uniform cloth group: release every ClothEntry (0x54 stride, count at +0x2A0), clear the count, and free the group itself when freeSelf is set. */ void *destroyNonUniformClothGroup(void *group, int freeSelf) {
+    if (group != 0) {
+        void *entry = group;
         int index = 0;
-        for (; index < *(int *)((char *)object + 0x2A0); entry = (char *)entry + 0x54, index++) {
+        for (; index < *(int *)((char *)group + 0x2A0); entry = (char *)entry + 0x54, index++) {
             releaseClothEntry(entry);
         }
-        *(int *)((char *)object + 0x2A0) = 0;
-        if (shouldFree > 0) {
-            fn_80128668(object);
+        *(int *)((char *)group + 0x2A0) = 0;
+        if (freeSelf > 0) {
+            fn_80128668(group);
         }
     }
-    return object;
+    return group;
 }
 
 #pragma push
