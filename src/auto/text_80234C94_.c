@@ -110,7 +110,7 @@ typedef struct ArtSet {
 extern void Abend_Panic(const char *, ...);
 extern char lbl_80340670[];
 extern unsigned char lbl_80340680[];
-extern void *lbl_8055F084;
+extern void *sArtList;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
  * its three 32-bit fields to 0 and, if deleteFlags > 0, frees the storage.
  * Returns this. (The redundant inner null check is intentional.) */
@@ -147,12 +147,12 @@ void fn_80234D44(int value) {
     /* Append a value to the singly linked gArt-tracker list, allocating an 8-byte node if needed. */
     int *node;
     if (value != 0) {
-        node = (int *)lbl_8055F084;
+        node = (int *)sArtList;
         if (node == 0) {
             node = operatorNew(8, lbl_80340670);
-            lbl_8055F084 = node;
+            sArtList = node;
             *node = value;
-            node = (int *)lbl_8055F084;
+            node = (int *)sArtList;
             node[1] = 0;
         } else {
             while (node[1] != 0)
@@ -167,11 +167,11 @@ void fn_80234D44(int value) {
 #pragma scheduling on
 
 void fn_80234DE4(unsigned int artId) {
-    /* Remove the node matching artId from the lbl_8055F084 linked list and
+    /* Remove the node matching artId from the sArtList linked list and
      * free it; if a NULL node is reached, report via Abend_Panic. */
     unsigned int *node;
     unsigned int *prev;
-    node = (unsigned int *)lbl_8055F084;
+    node = (unsigned int *)sArtList;
     prev = 0;
     while (*node != artId) {
         if (node == 0)
@@ -180,7 +180,7 @@ void fn_80234DE4(unsigned int artId) {
         node = (unsigned int *)node[1];
     }
     if (prev == 0)
-        lbl_8055F084 = (void *)node[1];
+        sArtList = (void *)node[1];
     else
         prev[1] = node[1];
     node[1] = 0;
@@ -190,7 +190,7 @@ void fn_80234DE4(unsigned int artId) {
 
 /* Find a linked list node by case-insensitive name and return its stored pointer, or 0 if not found. */
 void *fn_80234E88(const char *name) {
-    void *node = lbl_8055F084;
+    void *node = sArtList;
     while (node != 0 && stricmp(name, *(const char **)node) != 0)
         node = *(void **)((char *)node + 4);
     if (node == 0)
@@ -264,7 +264,7 @@ extern void releaseArtSet(void *);
 void fn_8023509C(void) {
     /* Abort with "gArt started twice" if the art-resource tracking list is
      * already non-empty, i.e. gArt was initialized more than once. */
-    #define ART_TRACKER lbl_8055F084
+    #define ART_TRACKER sArtList
     if (ART_TRACKER != 0)
         Abend_Panic(lbl_803406FC);
     #undef ART_TRACKER
@@ -272,11 +272,11 @@ void fn_8023509C(void) {
 #pragma scheduling on
 void fn_802350BC(void) {
     /* Flush the remaining art-resource list, logging each removal and freeing the entries. */
-    if (lbl_8055F084 != 0)
+    if (sArtList != 0)
         Abend_Log(lbl_80340724);
-    while (lbl_8055F084 != 0) {
-        Abend_Log(lbl_80340760, *(unsigned int *)lbl_8055F084);
-        releaseArtSet(*(void **)lbl_8055F084);
+    while (sArtList != 0) {
+        Abend_Log(lbl_80340760, *(unsigned int *)sArtList);
+        releaseArtSet(*(void **)sArtList);
     }
 }
 
