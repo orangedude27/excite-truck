@@ -166,16 +166,16 @@ void trackArt(int value) {
 }
 #pragma scheduling on
 
-void forgetArt(unsigned int artId) {
+void forgetArt(unsigned int artSet) {
     /* Remove the node matching artId from the sArtList linked list and
      * free it; if a NULL node is reached, report via Abend_Panic. */
     unsigned int *node;
     unsigned int *prev;
     node = (unsigned int *)sArtList;
     prev = 0;
-    while (*node != artId) {
+    while (*node != artSet) {
         if (node == 0)
-            Abend_Panic((const char *)lbl_80340680, artId);
+            Abend_Panic((const char *)lbl_80340680, artSet);
         prev = node;
         node = (unsigned int *)node[1];
     }
