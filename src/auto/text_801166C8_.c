@@ -2452,7 +2452,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
     return *paused;
 }
 
-void releaseStreamPlayer(void *arg0) {
+/* Close a stream player: silence its AX voice pair, free both message buffers, hand the PCM buffer at +0x84 back to the allocator's release function (sStreamPcmAlloc), decrement the open-player count and mark the player inactive. */ void releaseStreamPlayer(void *arg0) {
     /* Release stream player voice handles/buffers, invoke allocator release callback, and mark inactive. */
     struct CallbackTable {
         s32 first;
