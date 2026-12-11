@@ -571,7 +571,7 @@ return_true:
 }
 #pragma dont_inline reset
 /* Stats_nameMatches: return 1 if two stat record names match case-insensitively or if either name is the "*" wildcard (lbl_80558C90). */
-s32 fn_8001C200(const char *nameA, const char *nameB) {
+s32 statsNameMatches(const char *nameA, const char *nameB) {
 #define sWildcardName lbl_80558C90
     s32 isMatch = 0;
     if (stricmp(nameA, nameB) == 0 || stricmp(nameA, &sWildcardName) == 0 || stricmp(nameB, &sWildcardName) == 0) {
@@ -585,7 +585,7 @@ s32 fn_8001C200(const char *nameA, const char *nameB) {
 s32 statsRecordMatches(void *__restrict record, u32 key, const char *name) {
     s32 matches = 0;
     u32 recordKey = *(u32 *)record;
-    if (recordKey == key && fn_8001C200(*(const char **)((u8 *)record + 4), name) != 0) {
+    if (recordKey == key && statsNameMatches(*(const char **)((u8 *)record + 4), name) != 0) {
         matches = 1;
     }
     return matches;
