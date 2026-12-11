@@ -664,7 +664,7 @@ extern "C" void *createRecordCollection(int arg0)
  * to career (loading it if a different one is active), invokes the task with
  * getPlayerGroupSlot as its data-block callback for the given screen, then restores
  * the mode that was active on entry if the task left a different one. */
-void runCareerScreen(int screenIndex) {
+/* Run a career screen (fn_8027E0C8's task with getPlayerGroupSlot) under career mode, restoring the entry game mode afterwards. */ void runCareerScreen(int screenIndex) {
     int prevMode;
     int currentMode;
 
