@@ -70,7 +70,7 @@ typedef void (*SetterV)(void *, const char *);
 extern void snapshotClothSetup(void *, void *, void *);
 typedef void *FN_801F70D0_RETURN;
 extern FN_801F70D0_RETURN fn_801F70D0(void *, int);
-extern void *fn_801F6D60(void *, int);
+extern void *destroyNonUniformClothGroup(void *, int);
 typedef void *FN_801F6A08_RETURN;
 extern FN_801F6A08_RETURN destroyClothGroup(void *, int);
 extern void addFabricEntry();
@@ -107,7 +107,7 @@ void fn_801F4D64(void) {
     /* Destroy the cloth subsystem pools/buffers and clear their global pointers/state. */
     fn_801F70D0(gFabricGroup, 1);
     gFabricGroup = 0;
-    fn_801F6D60(gNonUniformClothGroup, 1);
+    destroyNonUniformClothGroup(gNonUniformClothGroup, 1);
     gNonUniformClothGroup = 0;
     destroyClothGroup(gUniformClothGroup, 1);
     gUniformClothGroup = 0;
@@ -1382,7 +1382,7 @@ void *fn_801F6D20(void *pool) {
     return pool;
 }
 
-void *fn_801F6D60(void *object, int shouldFree) {
+void *destroyNonUniformClothGroup(void *object, int shouldFree) {
     if (object != 0) {
         void *entry = object;
         int index = 0;
