@@ -9052,7 +9052,7 @@ extern "C" void *constructTabItemBox(void *object) {
 }
 
 /* Destructor-like cleanup: installs vtable, releases owned object at +0x244, runs base destructor, optionally frees self. */
-extern "C" void *fn_80227D64(void *self, s32 deleteFlag) {
+extern "C" void *destroyTabItemBox(void *self, s32 deleteFlag) {
     s32 ownedObject;
     if (self) {
         ownedObject = *(s32 *)((u8 *)self + 0x244);
