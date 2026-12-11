@@ -3243,7 +3243,7 @@ enum StreamSlotState {
 
 // Double-buffered streaming reader over a resource file ("ResourceStream"), 0x2C
 // bytes. The slots read the file ahead in chunks of `size` bytes into the buffer
-// of 2 * size bytes made by fn_8012EC90; runResourceStreamPrefetch runs the machine each frame
+// of 2 * size bytes made by createResourceStream; runResourceStreamPrefetch runs the machine each frame
 // and readResourceStream takes bytes out of a ready chunk at `boundary`.
 struct ResourceStream {
     s32 size;                                  // +0x00 bytes of the file one slot holds
@@ -3256,7 +3256,7 @@ struct ResourceStream {
 #define RES_STREAM_HEAP      ((void *)&lbl_805599C8)  // "resbuf": the stream object
 #define RES_STREAM_DATA_HEAP ((void *)&lbl_805599D0)  // "resbufb": its read-ahead buffer
 
-extern "C" ResourceStream *fn_8012EC90(s32 chunkSize) {
+extern "C" ResourceStream *createResourceStream(s32 chunkSize) {
     /* Allocate and clear a ResourceStream that reads a resource file ahead in
        chunks of `chunkSize`: the object comes from the "resbuf" heap and its
        double buffer (2 * chunkSize bytes, 0x80-aligned) from "resbufb", with
