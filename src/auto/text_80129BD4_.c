@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* fn_80129C24 seeds the seven RNG state blocks; fn_8012BE90 initializes the
- * TOC/resource subsystem; fn_8012C4E8 tears it down; fn_80129C60 is an empty
+ * TOC/resource subsystem; shutdownResourceSystem tears it down; fn_80129C60 is an empty
  * completion hook. */
 extern void fn_80129C24(void);
 extern int fn_8012BE90(void);
-extern void fn_8012C4E8();
+extern void shutdownResourceSystem();
 extern void fn_80129C60(void);
 
 /* Per-frame hook: reseed the RNGs, then tick the TOC subsystem. */
@@ -17,7 +17,7 @@ void fn_80129BD4(void) {
 
 /* Alarm callback: tear down the TOC/resource subsystem, then run the completion hook. */
 void fn_80129BF8(void* alarm) {
-    fn_8012C4E8(alarm);
+    shutdownResourceSystem(alarm);
     fn_80129C60();
 }
 

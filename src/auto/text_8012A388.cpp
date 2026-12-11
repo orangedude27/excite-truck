@@ -3476,7 +3476,7 @@ extern "C" s32 fn_8012C4E4(void *ownerPtr, void *onRelease, s32 releaseArg) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_8012C4E8(void) {
+extern "C" void shutdownResourceSystem(void) {
     /* Resource subsystem shutdown: destroy the TOC/async managers, release the
      * TOC resource, then report any resource sets still loaded as fatal. */
     ResManager *set;
