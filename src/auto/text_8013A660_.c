@@ -18,7 +18,7 @@ extern float fn_8013B5DC(int, int);
 extern int gameStrcat(char *, int);
 extern int getDifficultyPrefix(int);
 extern int Abend_Panic(char *, ...);
-extern char lbl_8032C1A0[];
+extern char STR_AI_TABLE_MISSING_ELEMENT[];
 extern char speedFactorKey[];
 extern char skillRangeKey[];
 extern void *getContestSlotEntry(int);
@@ -50,7 +50,7 @@ extern "C" void reportMissingElement(void *arg0, char *arg1, char *arg2) {
     };
     /* Reports an error if the vtable check fails (f1 returns 0). */
     if (((Dummy *)arg0)->f1() == 0) {
-        Abend_Panic(lbl_8032C1A0, arg2, arg1);
+        Abend_Panic(STR_AI_TABLE_MISSING_ELEMENT, arg2, arg1);
     }
 }
 #pragma cplusplus reset
@@ -173,7 +173,7 @@ extern "C" float getInterpolatedElement(void *table, int elementName, int diffic
 }
 #pragma pop
 
-/* Offsets of the strings in the block at lbl_8032C1A0 (the first one is the
+/* Offsets of the strings in the block at STR_AI_TABLE_MISSING_ELEMENT (the first one is the
    warning reportMissingElement prints when a table has no element). */
 #define AI_STR_NO_ELEMENT 0x00 /* "AI: Warning: table \"%s\" has no element \"%s\"" */
 #define AI_STR_NO_GHOST 0x40   /* "AI: Warning: No ghost data." */
@@ -204,7 +204,7 @@ extern "C" void getContestSkillSpeed(float *skillSpeed, int *entry) {
      * contest" warning.  Then, unless the fn_8027AA48 mode flag is set, the
      * stage-scaled "srd" and "sfd" adjustments (skill-range and speed-factor
      * deltas, 0.0 when the contest table has none) are added on. */
-    char *strings = lbl_8032C1A0;
+    char *strings = STR_AI_TABLE_MISSING_ELEMENT;
     void *contestRecord = getContestSlotEntry(*entry);
     void *eventRecord = getEveRecord(*(int *)((char *)contestRecord + 4));
 
@@ -237,12 +237,12 @@ extern "C" int readInterpolatedSkillSpeed(void *skillSpeed, void *reader, void *
      * has "easy_skill_range": getStageTableRow turns the race stage (entry[3]) into a
      * difficulty index and fraction, and getInterpolatedElement lerps each element
      * between adjacent difficulties. Returns nonzero if "easy_skill_range" is present.
-     * (tableName is passed by the caller but unused; keys come from the lbl_8032C1A0 block.) */
+     * (tableName is passed by the caller but unused; keys come from the STR_AI_TABLE_MISSING_ELEMENT block.) */
     struct LocalVtable {
         virtual void v0();
         virtual int check(char *);
     };
-    char *strings = lbl_8032C1A0;
+    char *strings = STR_AI_TABLE_MISSING_ELEMENT;
     int hasValue;
     int difficultyIndex;
     float fraction;
@@ -313,7 +313,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         virtual void v20();
         virtual float getProp(const char *);
     };
-    char *base = lbl_8032C1A0;
+    char *base = STR_AI_TABLE_MISSING_ELEMENT;
     struct Entry { int idx; int key; int score; } es[8];
     int pr[100];
     float sp8[2];
