@@ -1882,7 +1882,7 @@ extern "C" long fn_8027D0E0(long bracketName) {
 /* Look up the named event/contest path entry and copy its display text into outText.
  * Dispatches on the entry's type (0: formatted goal status, 1: completion/challenge string);
  * panics on an unknown type. */
-extern "C" void getEventPathStatusText(long contestName, char *outText, long maxLen) {
+/* Look up the named event-path entry in gEventPathOracle and copy its display text into outText: dispatches on the entry's goal type (0: formatted goal status, 1: completion/challenge string) and panics on an unknown type. */ extern "C" void getEventPathStatusText(long contestName, char *outText, long maxLen) {
     long *entry = fn_8027C26C((void *)gEventPathOracle, (const char *)contestName);
     long pathType = *entry;
     switch (pathType) {
