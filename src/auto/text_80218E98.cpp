@@ -1806,19 +1806,19 @@ fallback:
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void *constructAnimatedImageWidget(void *widget, s32 x, s32 y, s32 imageId, s32 unused) {
+/* Construct an animated image widget: size its rectangle from image imageId, install the widget vtable (lbl_8033F6E0), remember the image at +0x250 and reset the animation clock (+0x244 stopped, +0x248 time 0.0, +0x24C step 0.3); rangeMin is ignored here. */ extern "C" void *constructAnimatedImageWidget(void *widget, s32 x, s32 y, s32 imageId, s32 rangeMinUnused) {
     /* Construct an animated image widget: size its rectangle from the image,
      * install the widget vtable, remember the image at +0x250, and reset the
      * animation clock (+0x244 running, +0x248 time, +0x24C step). */
-    u8 *base = (u8 *)widget;
+    u8 *widgetBase = (u8 *)widget;
     s32 height = gxGetImageHeight(imageId);
     s32 width = gxGetImageWidth(imageId);
     constructUiWidgetBase(widget, x, y, x + width, y + height, 0);
-    *(void **)base = lbl_8033F6E0;
-    *(s32 *)(base + 0x250) = imageId;
-    *(u8 *)(base + 0x244) = 0;
-    *(f32 *)(base + 0x248) = 0.0f;
-    *(f32 *)(base + 0x24C) = 0.3f;
+    *(void **)widgetBase = lbl_8033F6E0;
+    *(s32 *)(widgetBase + 0x250) = imageId;
+    *(u8 *)(widgetBase + 0x244) = 0;
+    *(f32 *)(widgetBase + 0x248) = 0.0f;
+    *(f32 *)(widgetBase + 0x24C) = 0.3f;
     return widget;
 }
 
