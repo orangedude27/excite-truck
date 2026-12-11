@@ -1,5 +1,3 @@
-#define AXSetVoiceAdpcm fn_80033918
-
 #include "revolution/hbm/nw4hbm/snd/AxVoice.h"
 
 #include "revolution/hbm/nw4hbm/snd/AxManager.h"
