@@ -772,7 +772,7 @@ void shutdownArtSetRecords(void) {
 }
 
 
-extern char lbl_803404FC[];
+extern char gTexMsgFontGone[];
 extern void freeTextureSlot(s32 resourceIndex);
 extern void freeRingAllocObject(); /* alias for fn_80128668, see above */
 void freeFontCache(void) {
@@ -784,7 +784,7 @@ void freeFontCache(void) {
      * before its texture resource, the block and its name copy are freed. */
     while (i < ((GTexCache *)gTexBlockCache)->count) {
         u8 *entry = gTexBlockCache + offset;
-        ((void (*)(const char *, ...))Abend_Log)(lbl_803404FC, ((GTexCacheEntry *)entry)->name);
+        ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
         freeTextureSlot(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
         freeNewArrayBlock(((GTexCacheEntry *)entry)->name);
