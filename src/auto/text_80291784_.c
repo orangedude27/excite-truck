@@ -69,7 +69,7 @@ extern float fn_80291784(float, float, float, float);
 extern void fn_80291B9C(void *, float *, float);
 extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern int gFlareTable;
-extern unsigned char lbl_8055C920;
+extern unsigned char gFlareDrawEnabled;
 extern int setViewRangeEnabled(int);
 extern void fn_802D3BB0(int);
 extern void fn_802920D0(void);
@@ -517,9 +517,9 @@ check:
   {
     goto done;
   }
-  if (lbl_8055C920 == 0)
+  if (gFlareDrawEnabled == 0)
   {
-    if (lbl_8055C920)
+    if (gFlareDrawEnabled)
     {
       goto done;
     }
