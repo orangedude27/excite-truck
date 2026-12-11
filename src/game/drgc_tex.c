@@ -30,7 +30,7 @@ extern void *gActiveTexRecord;
 extern void drDebugDumpTexSlots(void);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
-extern char lbl_8034C460[];
+extern char sDumpingTexturesHeader[];
 extern char lbl_8034C47C[];
 extern char lbl_8034C494[];
 extern unsigned short GXGetTexObjWrapS(void *);
@@ -60,7 +60,7 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
     unsigned char *texEntry;
     unsigned short wrapT;
 
-    Abend_Log(lbl_8034C460);
+    Abend_Log(sDumpingTexturesHeader);
     index = 0;
     byteOffset = 0;
     do {
@@ -545,7 +545,7 @@ void *drCreateLinearTexture(void *arg0, void *arg1)
   int format = -1;
   char *obj = (char *) arg0;
   int divisor = -1;
-  char *base = lbl_8034C460;
+  char *base = sDumpingTexturesHeader;
   int width;
   int height;
   char *work = (char *) arg1;
