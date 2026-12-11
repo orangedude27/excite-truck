@@ -5051,16 +5051,19 @@ extern char sRingShapeVtable;
 extern void fn_801E3FC8(s32, s32, s32, f32);
 extern s32 lbl_8055E598;
 __declspec(section ".data") extern char sRingShapeVtable;
-extern "C" void* initRingShape(void* object, s32 arg1, s32 swapBytes) {
-    /* Initialize object (via initBaseShape), set its vtable, and optionally byte-swap the two 4-byte fields at +0x24 and +0x28. */
+/* Ring ("RING") collision-shape constructor used by the shape factory: run the
+   shared base-shape constructor, install sRingShapeVtable, and when the data
+   came from a byte-swapped (big-endian) file also reverse the shape's two
+   4-byte fields at +0x24 and +0x28 (its centre x/y or radius pair). */
+extern "C" void* initRingShape(void* object, s32 owner, s32 byteSwap) {
     u8 byte24;
     u8 byte28;
     u8 byte25;
     u8 byte29;
 
-    ((void(*)(void*,s32,s32))initBaseShape)(object, arg1, swapBytes);
+    ((void(*)(void*,s32,s32))initBaseShape)(object, owner, byteSwap);
     *(void**)object = &sRingShapeVtable;
-    if (swapBytes != 0) {
+    if (byteSwap != 0) {
         byte24 = *(u8*)((u8*)object + 0x24);
         byte25 = *(u8*)((u8*)object + 0x25);
         byte28 = *(u8*)((u8*)object + 0x28);
