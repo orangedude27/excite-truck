@@ -802,22 +802,22 @@ void fn_801E85CC(long playerIndex) {
 #undef CurrentPlayerIndex
 }
 
-void selectNextFreeCarSlot(long arg0) {
+/* Walk the car-manager entries forward from the player's current slot (wrapping) to the next free one and make it the camera subject. */ void selectNextFreeCarSlot(long playerSlot) {
     /* Select the next active car-manager entry from the given player's slot (defaulting to lbl_8055AF0C) and apply it. */
-    long idx;
-    long startIdx;
-    long playerId;
-    long count;
-    playerId = arg0;
-    if (arg0 < 0) playerId = (long)lbl_8055AF0C;
-    idx = GetPlayerCarIndex(playerId);
-    startIdx = idx;
+    long carIndex;
+    long startCarIndex;
+    long playerIndex;
+    long carCount;
+    playerIndex = playerSlot;
+    if (playerSlot < 0) playerIndex = (long)lbl_8055AF0C;
+    carIndex = GetPlayerCarIndex(playerIndex);
+    startCarIndex = carIndex;
 loop:
-    idx = idx + 1;
-    count = fn_8026A2C8();
-    idx = idx % count;
-    if (*getCarRecord(idx) == 0 && idx != startIdx) goto loop;
-    cameraSetWantedSubject(idx, playerId);
+    carIndex = carIndex + 1;
+    carCount = fn_8026A2C8();
+    carIndex = carIndex % carCount;
+    if (*getCarRecord(carIndex) == 0 && carIndex != startCarIndex) goto loop;
+    cameraSetWantedSubject(carIndex, playerIndex);
 }
 
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
