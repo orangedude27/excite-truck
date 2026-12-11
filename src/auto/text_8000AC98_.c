@@ -456,7 +456,7 @@ extern "C" int fn_8000B33C(void *object, int argument, int fallback) {
     return result;
 }
 #pragma cplusplus reset
-void fn_8000B3B4(void) {
+void callGameStateHandler(void) {
     /* Call the state handler registered in the current game-loop state's
      * 0x14-byte table entry (lbl_802FBC90 indexed by gGameStateIndex), if any. */
     void (*callback)(void);
@@ -467,13 +467,13 @@ void fn_8000B3B4(void) {
 
 void fn_8000B3DC(unsigned char enabled) {
     extern unsigned char gAudioHooksEnabled;
-    extern void fn_8000B3B4(void);
+    extern void callGameStateHandler(void);
     extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
 
     /* Enable/disable AXFX hooks for the audio state, storing the flag and applying state 0x12. */
     gAudioHooksEnabled = enabled;
     ((void (*)(int))setActiveGameState)(0x12);
-    AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)fn_8000B3B4 : 0, gAudioHooksEnabled);
+    AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)callGameStateHandler : 0, gAudioHooksEnabled);
 }
 
 extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
@@ -486,7 +486,7 @@ extern char lbl_802FBF80[];
 #pragma push
 #pragma dont_inline on
 /* Confirm callback of the four-entry game-loop menu (registered with the menu by
- * fn_8000D000(handleGameLoopMenuConfirm, fn_8000B3B4, entry); handleMenuInput/handleMenuInputAlternate call it
+ * fn_8000D000(handleGameLoopMenuConfirm, callGameStateHandler, entry); handleMenuInput/handleMenuInputAlternate call it
  * with the highlighted entry, or with 0 when the menu is cancelled).
  *
  * Entry 1 restarts the run -- physics first, then the participant flags and the
@@ -551,7 +551,7 @@ int fn_8000B53C(int arg0) {
     /* Set audio state to 0x12 and install/update AXFX hooks based on gAudioHooksEnabled;
        returns 1 if arg0 is 1, else 0. */
     ((void (*)(int))setActiveGameState)(0x12);
-    AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)fn_8000B3B4 : 0, gAudioHooksEnabled);
+    AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)callGameStateHandler : 0, gAudioHooksEnabled);
     if (arg0 == 1) return 1;
     return 0;
 }
@@ -559,7 +559,7 @@ int fn_8000B53C(int arg0) {
 int handleVolumeMenuEvent(int event, int param) {
     /* Handle a UI/menu event: for event 2 with param 0x58 or 0x0D, switch to
      * state 0x18 and install AXFX hook fn_8000B53C, returning 1; otherwise
-     * apply state 1 with callbacks handleGameLoopMenuConfirm/fn_8000B3B4 when gAudioHooksEnabled
+     * apply state 1 with callbacks handleGameLoopMenuConfirm/callGameStateHandler when gAudioHooksEnabled
      * is set, or restore gGameStateIndex, and return whether event is 5. */
     if (event == 2 && (param == 0x58 || param == 0xd)) {
         ((void (*)(int))setActiveGameState)(0x18);
@@ -568,7 +568,7 @@ int handleVolumeMenuEvent(int event, int param) {
     }
     if (gAudioHooksEnabled != 0) {
         ((void (*)(int))setActiveGameState)(1);
-        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 2);
+        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 2);
     } else {
         ((void (*)(int))setActiveGameState)(gGameStateIndex);
     }
@@ -633,7 +633,7 @@ event_1b:
     if (Sound_isActive() == 0 &&
         getOverlayFadeValue() == 0 &&
         fn_800075A0(playerIndex) != 0) {
-        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
+        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
         setActiveGameState(1);
     }
     goto done;
@@ -778,7 +778,7 @@ void GameLoop_handleHomeAndKeys(void) {
         gCurrentState == (void *)gGameStateTable) {
         value = fn_8000D764();
         if (value != -1) {
-            fn_8000D048((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
+            fn_8000D048((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
             setActiveGameState(1);
             gLastStateTick = value;
         }
