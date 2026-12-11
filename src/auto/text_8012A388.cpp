@@ -3256,22 +3256,22 @@ struct ResourceStream {
 #define RES_STREAM_HEAP      ((void *)&lbl_805599C8)  // "resbuf": the stream object
 #define RES_STREAM_DATA_HEAP ((void *)&lbl_805599D0)  // "resbufb": its read-ahead buffer
 
-extern "C" ResourceStream *createResourceStream(s32 chunkSize) {
+/* Create a ResourceStream whose read-ahead buffer holds two `chunkSize` chunks, one per prefetch slot, and zero its bookkeeping. */ extern "C" ResourceStream *createResourceStream(s32 chunkSize) {
     /* Allocate and clear a ResourceStream that reads a resource file ahead in
        chunks of `chunkSize`: the object comes from the "resbuf" heap and its
        double buffer (2 * chunkSize bytes, 0x80-aligned) from "resbufb", with
        slot 1's buffer starting where slot 0's chunk lands. */
-    s32 size = chunkSize;
+    s32 chunkBytes = chunkSize;
     ResourceStream *stream = (ResourceStream *)operatorNew(sizeof(ResourceStream), RES_STREAM_HEAP);
     memset(stream, 0, sizeof(ResourceStream));
-    stream->size = size;
+    stream->size = chunkBytes;
     fn_801282EC(0x80);  // align the next allocation to 0x80
-    s32 buffer = (s32)operatorNewArray(size << 1, RES_STREAM_DATA_HEAP);
+    s32 bufferBase = (s32)operatorNewArray(chunkBytes << 1, RES_STREAM_DATA_HEAP);
     stream->entries[0].request = 0;
-    stream->entries[0].buffer = buffer;
+    stream->entries[0].buffer = bufferBase;
     stream->entries[0].state = 0;
     stream->entries[1].request = 0;
-    stream->entries[1].buffer = buffer + size;
+    stream->entries[1].buffer = bufferBase + chunkBytes;
     stream->entries[1].state = 0;
     stream->boundary = 0;
     stream->limit = 0;
