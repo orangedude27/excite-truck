@@ -1236,29 +1236,29 @@ void *fn_801F69C8(void *pool) {
 }
 
 #pragma scheduling invalid_target
-FN_801F6A08_RETURN destroyClothGroup(void *object, int shouldFree) {
+/* Release every ClothEntry of a cloth group, clear its entry count and optionally free the group itself. */ FN_801F6A08_RETURN destroyClothGroup(void *group, int freeGroup) {
     /* Destroy each 0x48-byte entry (count at +0x900), reset the count, and optionally free the container. */
-    void *currentEntry;
-    int index;
+    void *entry;
+    int entryIndex;
 
-    if (object != 0) {
-        currentEntry = object;
-        index = 0;
+    if (group != 0) {
+        entry = group;
+        entryIndex = 0;
         goto check;
     loop:
-        releaseClothEntry(currentEntry);
-        currentEntry = (char *)currentEntry + 0x48;
-        index++;
+        releaseClothEntry(entry);
+        entry = (char *)entry + 0x48;
+        entryIndex++;
     check:
-        if (index < *(int *)((char *)object + 0x900)) {
+        if (entryIndex < *(int *)((char *)group + 0x900)) {
             goto loop;
         }
-        *(int *)((char *)object + 0x900) = 0;
-        if (shouldFree > 0) {
-            fn_80128668(object);
+        *(int *)((char *)group + 0x900) = 0;
+        if (freeGroup > 0) {
+            fn_80128668(group);
         }
     }
-    return object;
+    return group;
 }
 
 extern float readFrameTime(void);
