@@ -388,12 +388,14 @@ s32 separatingAxisTest(const void *objA, const void *objB, f32 scaleA, f32 scale
   return PSVECDotProduct((const void *) &delta, (const void *) (((const char *) objB) + 0x18)) > f_zero;
 }
 #pragma pop
+/* Return whether cars indexA and indexB are close enough for their collision shapes to touch:
+ * look both up in the object table, get each one's model instance-group list (for the shape
+ * scale), and run the separating-axis test in both directions. */
 s32 carsCollisionTouch(s32 indexA, s32 indexB) {
     s32 objA;
     s32 objB;
     s32 modelA;
     s32 modelB;
-    /* Return whether cars indexA and indexB are close enough for their collision shapes to touch, testing both separating directions. */
     objA = getRegisteredObject(indexA);
     objB = getRegisteredObject(indexB);
     modelA = mrModelGetInstanceGroupList(*(s32 *)(objA + 0x59C));
