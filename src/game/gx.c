@@ -2446,7 +2446,7 @@ light_test:
 #pragma scheduling invalid_target
 /* Load a 2x4 texture matrix into GX_TEXMTX1: start from the constant half-and-half
  * bias matrix and replace the U row with the negated Y column of the view matrix. */
-void gxLoadTexMtx1(void) {
+/* Load a 2x4 texture matrix into GX_TEXMTX1: the constant half-and-half bias matrix with the view matrix's negated Y column as the U row. */ void gxLoadTexMtx1(void) {
     int texMtx[8];
     float *viewMtx = (float *)gViewMtx;
     int *biasMtx = (int *)gBiasTexMtx;
