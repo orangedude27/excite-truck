@@ -239,7 +239,7 @@ extern void *lbl_8055E964;
 extern int lbl_8055E960;
 extern float lbl_80562B28;
 extern int MRModel_ReleaseModel(int);
-extern int fn_801D985C(int *);
+extern int freeMorphGroupList(int *);
 extern int freeOmlModelSetList(int *);
 extern void fn_801D9120(float *, float *, int, float);
 #pragma dont_inline on
@@ -509,12 +509,12 @@ extern "C" void fn_801D9654(void **head, DtbManager801D9394 *manager, const char
  * then frees the morph-group list and the oml model-set list. */
 void teardownWlModelSystem(void) {
     MRModel_ReleaseModel(wlMapModel);
-    fn_801D985C((int *)&morphGroupList);
+    freeMorphGroupList((int *)&morphGroupList);
     freeOmlModelSetList((int *)&omlList);
 }
 
 extern void fn_801D98F0(void **);
-int fn_801D985C(int *listHead) {
+int freeMorphGroupList(int *listHead) {
     register s32 zero = 0;
     register void *node = *(void **)listHead;
     register void *next;
