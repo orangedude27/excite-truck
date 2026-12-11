@@ -1120,9 +1120,10 @@ extern "C" s32 fn_8019A780(void *arg0) {
 
 extern "C" void fn_80199894(void*, void*, void*, void*, s32, s32, f32, f32, f32);
 #pragma scheduling invalid_target
-/* Wrapper for fn_80199894: passes through when arg0 has a flag at +4 or arg4 is set;
- * otherwise swaps the two object args, negates/scales the direction vector (lbl_805622DC)
- * into a temp, and swaps the index/flag pair and the two float params. */
+/* Contact-response wrapper for the core resolver fn_80199894: forwards the shape
+ * pair as-is when shapeA has a rigid body at +4 or flagA is set; otherwise swaps
+ * the two shapes, flips the contact normal (x -1 into a stack temp) and swaps
+ * flagA/flagB and floatA/floatB before resolving. */
 extern "C" void resolveShapeContact(void *shapeA, void *shapeB, void *contactPoint,
                             Vec *normal, s32 flagA, s32 flagB,
                             f32 depth, f32 floatA, f32 floatB) {
