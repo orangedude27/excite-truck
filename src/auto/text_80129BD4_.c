@@ -9,7 +9,7 @@ extern int fn_8012BE90(void);
 extern void shutdownResourceSystem();
 extern void fn_80129C60(void);
 
-/* Per-frame hook: reseed the RNGs, then tick the TOC subsystem. */
+/* Startup step of AppMain: seed the seven RNG state blocks, then initialize the TOC/resource subsystem. */
 void initRandomAndResources(void) {
     fn_80129C24();
     fn_8012BE90();
