@@ -889,7 +889,7 @@ extern "C" void fn_80156F6C(void *arg0) {
     }
 }
 #pragma pop
-extern "C" void* fn_801570D0(ebi::title::TBlackPlane* self, s32 deleteFlag) {
+extern "C" void* deleteBlackPlane(ebi::title::TBlackPlane* self, s32 deleteFlag) {
     /* Deleting destructor of ebi::title::TBlackPlane: restore this class's vtable,
      * destroy the two child planes (m_b at 0x8, then m_a at 0x4) through their
      * virtual destructors, then free the object itself when deleteFlag > 0. */
