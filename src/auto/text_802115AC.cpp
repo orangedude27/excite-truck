@@ -1841,14 +1841,14 @@ extern "C" s32 fn_8021481C(void *arg0) {
 
 #pragma push
 #pragma small_data on
-extern "C" s32 buildPathInDir(const void* dir, s32 path, void* out, s32 outSize) {
+/* Format a directory-and-name path into `buffer` (outSize bytes), dropping the extension of `sourcePath` at its last '.'; returns the number of characters written. */ extern "C" s32 buildPathInDir(const void* dir, s32 sourcePath, void* buffer, s32 bufferSize) {
     /* Write "<dir>\<name>" into out, where <name> is `path` cut at its first '.'
        (the extension is dropped); returns the number of characters written. */
-    s32 nameEnd = gameStrrchr((const char*)path, '.');
-    if (nameEnd == 0) {
-        nameEnd = (s32)((const char*)path + strlen((const char*)path));
+    s32 extensionPos = gameStrrchr((const char*)sourcePath, '.');
+    if (extensionPos == 0) {
+        extensionPos = (s32)((const char*)sourcePath + strlen((const char*)sourcePath));
     }
-    return ((s32 (*)(void*, s32, const char*, ...))boundedSprintf)(out, outSize, PATH_FORMAT_DIR_NAME, (s32)dir, nameEnd - path, (const char*)path);
+    return ((s32 (*)(void*, s32, const char*, ...))boundedSprintf)(buffer, bufferSize, PATH_FORMAT_DIR_NAME, (s32)dir, extensionPos - sourcePath, (const char*)sourcePath);
 }
 #pragma small_data off
 #pragma pop
