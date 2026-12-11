@@ -743,7 +743,7 @@ extern "C" char *strstr(const char *, const char *);
 extern "C" s32 fn_8021995C(void *, s32, s32, s32, s32, s32);
 extern "C" s32 fn_80219A28(void *, void *, s32, s32);
 extern "C" s32 fn_80219870(void *, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8021A77C(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructCursorWidget(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B788[8];
 extern "C" char lbl_8055B790[];
 extern "C" char lbl_8055B798[];
@@ -1005,7 +1005,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 *(s32 *)((char *)inner + 8) = *(s32 *)((char *)arg1 + 4);
                 *(s32 *)((char *)inner + 4) = (s32)((char *)arg1 + 0x40);
             }
-            node = (void *)fn_8021A77C(node, *(s32 *)((char *)arg1 + 8),
+            node = (void *)constructCursorWidget(node, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x9C), value,
                 (s32)inner);
         }
@@ -1018,7 +1018,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF4C;
             void *extra = makeImageFromPath((char *)arg1 + 0x40, 2, -1, -1, 0);
-            node = (void *)fn_8021A77C(node, *(s32 *)((char *)arg1 + 8),
+            node = (void *)constructCursorWidget(node, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x9C),
                 value, (s32)extra);
         }

@@ -1618,7 +1618,7 @@ extern "C" void fn_8021A744(void *widget) {
 
 extern "C" int lbl_8033F324[];
 /* Construct a cursor-bound icon widget (vtable lbl_8033F324) at (x, y), bound to *cursorPtr == cursorId. */
-extern "C" void *fn_8021A77C(void *self, s32 x, s32 y, s32 cursorId, s32 cursorPtr, s32 drawer) {
+extern "C" void *constructCursorWidget(void *self, s32 x, s32 y, s32 cursorId, s32 cursorPtr, s32 drawer) {
     fn_80222340(self, x, y, 0, 0, 0, drawer);
     *(s32 *)((u8 *)self + 0x254) = cursorPtr;
     *(void **)self = lbl_8033F324;
@@ -1642,7 +1642,7 @@ extern "C" s32 fn_8021A804(void *widget, s32 message) {
 
 /* Cursor-bound icon widget (0x25C bytes), built by constructCursorIconWidget (vtable
  * lbl_8033F298, UI layout node types 16 and 27 in fn_80211690) and by the plain
- * fn_8021A77C (vtable lbl_8033F324), which watches only the cursor.  The base
+ * constructCursorWidget (vtable lbl_8033F324), which watches only the cursor.  The base
  * widget (fn_80222340) keeps its box at +0x04/+0x08, the values it watches at
  * +0x30 (stride 0x10, count +0x230, added by addWidgetNotifyData), the drawer that
  * names the graphic to draw at +0x244 and where to draw it at
