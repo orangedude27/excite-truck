@@ -39,7 +39,7 @@ extern u8 lbl_8055D406;
 extern u8 audioFlagD;
 extern s32 menuConfirmCallback;
 extern s32 menuFrameCallback;
-extern s32 lbl_8055D420;
+extern s32 menuAudioSlot;
 extern void **menuSaveObject;
 extern void **menuSoundObjectA;
 extern void **menuSoundObjectB;
@@ -99,7 +99,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #define sAudioFlagD audioFlagD
 #define sAudioParamB menuFrameCallback
 #define sAudioParamC menuSelectedIndex
-#define sAudioSlot lbl_8055D420
+#define sAudioSlot menuAudioSlot
 #define FindFreeAudioSlot fn_8000CCB8
     sAudioParamA = paramA;
     sAudioActiveFlag = 1;
@@ -143,7 +143,7 @@ void initPauseMenuUiResources(void) {
     menuSaveObject = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
     menuSoundObjectA = (void**)createSoundObject((void*)(lbl_802FC058 + 0x158), 0);
     menuSoundObjectB = (void**)createSoundObject((void*)(lbl_802FC058 + 0x164), 0);
-    lbl_8055D420 = -1;
+    menuAudioSlot = -1;
 }
 
 #pragma cplusplus on
@@ -235,7 +235,7 @@ void fn_8000D070(void) {
 void fn_8000D19C(void) {
     /* Update the cached audio slot while the audio flag is set; clear it if no slot is available. */
 #define sAudioFlagD audioFlagD
-#define sAudioSlot lbl_8055D420
+#define sAudioSlot menuAudioSlot
 #define FindFreeAudioSlot fn_8000CCB8
     if (sAudioFlagD != 0) {
         sAudioSlot = FindFreeAudioSlot();
@@ -665,7 +665,7 @@ extern "C" void fn_8000CD24(void) {
     names[0] = lbl_80560240;
     names[1] = lbl_80560244;
     fn_80148134(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
-    s32 name = getLocalizedText(names[lbl_8055D420]);
+    s32 name = getLocalizedText(names[menuAudioSlot]);
     f32 t10 = *(f32 *)((u8 *)temp + 0x10);
     ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))drawWordWrappedText)(
         *(s32 *)((u8 *)temp + 0x18),
