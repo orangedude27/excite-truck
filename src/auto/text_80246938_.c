@@ -1062,7 +1062,7 @@ void fn_80247AD0(void) {
     header.v[1] = (s32)&menu;
     runDescriptorUiFlow(header.v, -999, -999, 1);
 }
-extern s32 fn_80161D50(void), getTutorialLevel(void), fn_80019714(void);
+extern s32 countMandatoryChallengeGoals(void), getTutorialLevel(void), fn_80019714(void);
 extern s32 fn_8027DE68(s32);
 extern s32 lbl_8055BEC0;
 extern unsigned char lbl_8055F270, lbl_8055F271;
@@ -1075,7 +1075,7 @@ int fn_80247C18() {
  struct Frame { s32 args[5]; s32 title; s32 pad[4]; s32 zero; struct Entry *entries; s32 count; s32 capacity; struct Entry data[10]; s32 items[75]; } frame;
  char *base = lbl_80343270; s32 a; s32 *table; s32 b, missing, v, result, flag; struct Entry *entry;
  lbl_8055F26C = 0;
- a = fn_80161D50();
+ a = countMandatoryChallengeGoals();
  b = getTutorialLevel();
  { s32 d = b ^ a; s32 half = d >> 1; s32 masked = d & b; s32 diff = half - masked; if ((unsigned long)diff >> 31) {
    lbl_8055F26C = 1;

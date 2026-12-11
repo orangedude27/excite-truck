@@ -1243,7 +1243,7 @@ s32 getTutorialLevel(void) {
 extern char lbl_8032F72C[];
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-s32 fn_80161D50(void) {
+s32 countMandatoryChallengeGoals(void) {
     /* Sum countChallengeElements over all items whose virtual test against "mandatory"
      * (lbl_8032F72C) matches, iterating indices 0..countTutorialContests()-1. */
     register s32 itemCount;
@@ -3287,7 +3287,7 @@ extern f64 lbl_80561880;
 extern s32 gCarCount;
 
 /* The challenge step the player is on: the goals met when it started, and the
- * number of met goals that finishes it.  fn_80161D50 counts the mandatory goals
+ * number of met goals that finishes it.  countMandatoryChallengeGoals counts the mandatory goals
  * met so far, so [challenge_step_min, challenge_step_max) means "still on this
  * step"; the challenge screens advance it with challenge_step_min =
  * challenge_step_max++ (GateChallenge_update and friends). */
@@ -3340,8 +3340,8 @@ struct LevelSelectMenu {
     register int *carSlot;
     register int carIndex;
     register void *car;
-    if (challenge_step_min <= fn_80161D50()) {
-        if (challenge_step_max > fn_80161D50()) {
+    if (challenge_step_min <= countMandatoryChallengeGoals()) {
+        if (challenge_step_max > countMandatoryChallengeGoals()) {
             if (((struct LevelSelectMenu *)menu)->popupShown == 0) {
                 tryShowPopup(8, 1);
                 ((struct LevelSelectMenu *)menu)->popupShown = 1;
