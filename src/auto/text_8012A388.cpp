@@ -858,7 +858,7 @@ done2:
 }
 
 __declspec(section ".sdata") extern char lbl_805599AC[];
-extern "C" s32 fn_8012B2C4(s32 buffer, s32 str, s32 flag) {
+extern "C" s32 sprintfPrefixedPath(s32 buffer, s32 str, s32 flag) {
 #define kStringPrefix lbl_80559984
 #define kConcatFormat lbl_805599AC
     /* If flag is zero, write the fixed prefix followed by str into buffer and return buffer; otherwise return 0. */
@@ -876,11 +876,11 @@ extern "C" s32 fn_8012B2C4(s32 buffer, s32 str, s32 flag) {
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" s32 lbl_80559984;
 extern "C" char lbl_805599AC[];
-extern "C" s32 fn_8012B2C4(s32, s32, s32);
-/* Argument-swapping shim: calls fn_8012B2C4(buffer, value, flag) -- which formats value into
+extern "C" s32 sprintfPrefixedPath(s32, s32, s32);
+/* Argument-swapping shim: calls sprintfPrefixedPath(buffer, value, flag) -- which formats value into
  * buffer when flag is zero -- and returns the resulting buffer pointer. */
 extern "C" void *fn_8012B314(s32 value, s32 buffer, s32 flag) {
-    return (void *)fn_8012B2C4(buffer, value, flag);
+    return (void *)sprintfPrefixedPath(buffer, value, flag);
 }
 
 /* No-op resource-load failure hook: invoked with the rejected node when loadResourceNode
