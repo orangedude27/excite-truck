@@ -14,18 +14,6 @@ static u8 encryptKeyMult;
 static u8 encryptKeyAdd;
 static u8 encryptKeyMod;
 
-#define SEED encryptKeySeed
-#define NUM_A encryptKeyMult
-#define NUM_B encryptKeyAdd
-#define NUM_C encryptKeyMod
-#define base encryptKeyBase
-#define tb encryptTable
-#define base3 encryptKeyBase3rd
-#define tb3 encryptTable3rd
-#define random nextRandomByte
-#define ror rotateRight8
-#define rol rotateLeft8
-
 // clang-format off
 static u8 encryptKeyBase[] = {
 0xa8, 0x77, 0xa6, 0xe0, 0xf7, 0x43,
