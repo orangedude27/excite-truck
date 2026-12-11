@@ -1677,15 +1677,18 @@ extern "C" void fn_801FF16C(void *obj) {
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
 extern "C" int fn_801FF1BC(void) { return 3; }
 
-extern "C" void addSmallDronePathSegment(void* arg0, int arg1, int arg2) {
-    /* Append a drone path segment if the object's drone list has room, else log limit overflow. */
-    char* p = (char*)arg0;
-    if (*(int*)(p + 0xE04) >= 0x20) {
-        Abend_Panic(&lbl_8033B8C8[0]);
+extern "C" void addSmallDronePathSegment(void* manager, int record, int name) {
+    /* Append a drone path segment to a small DroneManager: build the next segment
+     * of its list from the spawn record, file it under its name in the manager's
+     * pool table at +0xE08, and count it.  Past 32 segments the game panics with
+     * the total drone limit message. */
+    char* mgr = (char*)manager;
+    if (*(int*)(mgr + 0xE04) >= 0x20) {
+        Abend_Panic(STR_PATH_DRONE_LIMIT);
     }
-    fn_801FCF18(p + *(int*)(p + 0xE04) * 0x70 + 4, arg1, arg2);
-    addPathObjectToPool(p + 0xE08, p + *(int*)(p + 0xE04) * 0x70 + 4);
-    ++*(int*)(p + 0xE04);
+    fn_801FCF18(mgr + *(int*)(mgr + 0xE04) * 0x70 + 4, record, name);
+    addPathObjectToPool(mgr + 0xE08, mgr + *(int*)(mgr + 0xE04) * 0x70 + 4);
+    ++*(int*)(mgr + 0xE04);
 }
 
 extern double __fabs(double);
