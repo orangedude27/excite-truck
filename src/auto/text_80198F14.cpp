@@ -4036,8 +4036,10 @@ extern "C" void fn_801A12C4(void *arg0, s32 arg1) {
 /* Store a 32-bit value into the field at offset 0x1C of the given object (no child broadcast). */
 extern "C" void fn_801A1358(void *object, s32 value) { *(s32 *)((u8 *)object + 0x1C) = value; }
 
-extern "C" void setGroupTypeAndBroadcast(void *arg0, s32 arg1) {
-    /* Store value and propagate it to the primary child and to each child entry. */
+extern "C" void setGroupTypeAndBroadcast(void *group, s32 type) {
+    /* Set a shape group's type/subtype field (+0x20) and push it to every child:
+       first the primary child at +0x17C, then each pointer in the child array at
+       +0x24 (count at +0x174), through vtable slot 0x40. */
     class Dispatch {
     public:
         virtual void d0();
@@ -4054,18 +4056,18 @@ extern "C" void setGroupTypeAndBroadcast(void *arg0, s32 arg1) {
         virtual void d11();
         virtual void d12();
         virtual void d13();
-        virtual void set(s32);
+        virtual void setType(s32);
     };
-    *(s32 *)((u8 *)arg0 + 0x20) = arg1;
-    void *primary = *(void **)((u8 *)arg0 + 0x17C);
-    ((Dispatch *)primary)->set(arg1);
-    u8 *cursor = (u8 *)arg0;
+    *(s32 *)((u8 *)group + 0x20) = type;
+    void *primaryChild = *(void **)((u8 *)group + 0x17C);
+    ((Dispatch *)primaryChild)->setType(type);
+    u8 *entry = (u8 *)group;
     s32 index = 0;
 
-    while (index < *(s32 *)((u8 *)arg0 + 0x174)) {
-        void *child = *(void **)(cursor + 0x24);
-        ((Dispatch *)child)->set(arg1);
-        cursor += 4;
+    while (index < *(s32 *)((u8 *)group + 0x174)) {
+        void *child = *(void **)(entry + 0x24);
+        ((Dispatch *)child)->setType(type);
+        entry += 4;
         index++;
     }
 }
