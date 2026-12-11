@@ -544,13 +544,13 @@ public:
  * callback accepts; otherwise performs the fallback transition and returns 0. */
 extern "C" s32 checkMenuActionAllowed(void) {
     extern unsigned int gMenuScreen;
-    extern s32 fn_80129800(void *, int);
+    extern s32 readPadField(void *, int);
     extern s32 getInputNibble(void);
     extern void suppressUiKeySound(void);
     extern s32 playUiSound(s32);
     s32 flagsSatisfied = 0;
-    if (fn_80129800((void *)getInputNibble(), 5) != 0) {
-        if (fn_80129800((void *)getInputNibble(), 6) != 0) flagsSatisfied = 1;
+    if (readPadField((void *)getInputNibble(), 5) != 0) {
+        if (readPadField((void *)getInputNibble(), 6) != 0) flagsSatisfied = 1;
     }
     if (flagsSatisfied == 0) {
         u8 *stateBase = (u8 *)gMenuScreen;

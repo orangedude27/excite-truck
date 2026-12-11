@@ -212,7 +212,7 @@ void fn_80129790(void) {
 void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 
 /* Load a 0x70-byte record for the given id and return the byte at fieldOffset[fieldIndex] within its payload, or 0 when unavailable. */
-u8 fn_80129800(void *recordId, int fieldIndex) {
+u8 readPadField(void *recordId, int fieldIndex) {
     u8 buffer[0x70];
     s32 offset;
     if (copyPadStateRecord(buffer, (int)recordId) != 0) {
