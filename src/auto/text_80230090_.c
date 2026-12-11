@@ -435,21 +435,21 @@ void fn_80230B5C(void *out) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-s32 applyGlobalBrightness(u32 arg0) {
-    /* Unpack a 32-bit RGBA color, scale the top byte by the global brightness at getCurrentUIContext()->+0x30, and repack as RGBA. */
-    u8 spB, spA, sp9, sp8;
-    void *object;
-    f32 scale;
-    s32 encoded;
-    spB = 0;
-    spA = 0;
-    sp9 = 0;
-    sp8 = 0;
-    fn_80230AB8(arg0, &spB, &spA, &sp9, &sp8);
-    object = getCurrentUIContext();
-    scale = *(f32 *)((u8 *)object + 0x30);
-    encoded = (s32)((f32)spB * scale);
-    return (s32)(((u32)encoded << 24) | ((u32)spA << 16) | ((u32)sp9 << 8) | sp8);
+s32 applyGlobalBrightness(u32 packedColor) {
+    /* Scale the top (red) byte of a packed RGBA color by the UI brightness and repack it. */
+    u8 red, green, blue, alpha;
+    void *context;
+    f32 brightness;
+    s32 scaledRed;
+    red = 0;
+    green = 0;
+    blue = 0;
+    alpha = 0;
+    fn_80230AB8(packedColor, &red, &green, &blue, &alpha);
+    context = getCurrentUIContext();
+    brightness = *(f32 *)((u8 *)context + 0x30);
+    scaledRed = (s32)((f32)red * brightness);
+    return (s32)(((u32)scaledRed << 24) | ((u32)green << 16) | ((u32)blue << 8) | alpha);
 }
 #pragma dont_inline reset
 #pragma scheduling on
