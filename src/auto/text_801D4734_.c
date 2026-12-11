@@ -2452,27 +2452,27 @@ int fn_801D7214(int self) {
 
 #pragma dont_inline on
 /* Advances this action-sequence element from running (state 2): finishes when its remaining time reaches zero or the accumulated time reaches the limit, or triggers the end action when the running time is below the limit. */
-void updateRingMasterASE(void *arg0) {
+/* RingMaster_ASE update: while running (state 2), finish when the remaining time goes below zero or the accumulated time reaches the limit, else trigger the end action once the running time passes the limit. */ void updateRingMasterASE(void *element) {
     extern float f32Zero;
     extern float sCurrentGameTime;
     float runningTime;
     float remainingTime;
     float timeLimit;
 
-    if (*(int *)((char *)arg0 + 4) == 2) {
-        remainingTime = *(float *)((char *)arg0 + 0x30);
+    if (*(int *)((char *)element + 4) == 2) {
+        remainingTime = *(float *)((char *)element + 0x30);
         if (remainingTime < f32Zero) {
-            triggerRingMasterASE((int)arg0);
-            *(int *)((char *)arg0 + 4) = 3;
+            triggerRingMasterASE((int)element);
+            *(int *)((char *)element + 4) = 3;
         } else {
-            runningTime = *(float *)((char *)arg0 + 0x2C);
-            runningTime += *(float *)((char *)arg0 + 0x28);
+            runningTime = *(float *)((char *)element + 0x2C);
+            runningTime += *(float *)((char *)element + 0x28);
             timeLimit = sCurrentGameTime;
             if (remainingTime + runningTime < timeLimit) {
-                deactivateModelEntry((char *)arg0 + 8);
-                *(int *)((char *)arg0 + 4) = 3;
+                deactivateModelEntry((char *)element + 8);
+                *(int *)((char *)element + 4) = 3;
             } else if (runningTime < timeLimit) {
-                triggerRingMasterASE((int)arg0);
+                triggerRingMasterASE((int)element);
             }
         }
     }
