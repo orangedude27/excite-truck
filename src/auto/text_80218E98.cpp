@@ -8546,7 +8546,7 @@ extern "C" void *constructRotImage(void *obj, void *resource) {
     #undef ROT_IMAGE_HALF
 }
 
-extern "C" void *fn_80226AD0(void *arg0, s32 arg1) {
+extern "C" void *destroyRotImage(void *arg0, s32 arg1) {
     /* Scalar deleting destructor for the lbl_8033E0BC class: release owned
      * resources at +0x248/+0x244, run the base destructor, and optionally
      * free storage. */
