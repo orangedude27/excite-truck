@@ -2024,7 +2024,7 @@ void setVoicePairState(void *voices, s32 state) {
     }
 }
 
-void fn_80119498(void *voices) {
+void resumeVoicePair(void *voices) {
 #define SetVoicePairState setVoicePairState
     /* Start the voice pair: set both AX voices to state 1 (running) and clear
      * the owning StreamPlayer's paused flag (+0x38 into the voice block). */
@@ -2060,7 +2060,7 @@ s32 fn_801194E4(void *voiceState) {
  * the player's looping, paused, readPos and readPosTime). */
 void fn_80119558(void *voices) {
     *(s32 *)((u8 *)voices + 0x34) = 1;
-    fn_80119498(voices);
+    resumeVoicePair(voices);
     *(s32 *)((u8 *)voices + 0x48) = fn_801194E4(voices);
     *(s32 *)((u8 *)voices + 0x50) = binkGetTimeMs();
 }
@@ -2161,7 +2161,7 @@ void fn_801195A0(void *voices) {
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
-   The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
+   The start/stop helpers (resumeVoicePair, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
    fields below alias. */
@@ -2397,7 +2397,7 @@ extern s32 applyVoiceSampleRange(void *, s32);
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
-   The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
+   The start/stop helpers (resumeVoicePair, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
    fields below alias. */
@@ -2446,7 +2446,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
                 fn_80119558(&player->voices);
             }
         } else {
-            fn_80119498(&player->voices);
+            resumeVoicePair(&player->voices);
         }
         paused = &player->paused;
         player->paused = 0;
