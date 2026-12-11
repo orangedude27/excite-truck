@@ -891,10 +891,19 @@ revolution/WPAD/WPAD_donor_2.c:
 	.text       start:0x800620BC end:0x800621F4
 
 revolution/WPAD/WPAD_3.c:
-	.text       start:0x800621F4 end:0x80068D68
+	.text       start:0x800621F4 end:0x800684D0
+
+revolution/WPAD/WPADEncrypt_donor.c:
+	.text       start:0x800684D0 end:0x80068D68
 
 auto/text_80068D68.c:
-	.text       start:0x80068D68 end:0x8006EC48
+	.text       start:0x80068D68 end:0x8006C1F8
+
+revolution/WUD/WUD_donor.c:
+	.text       start:0x8006C1F8 end:0x8006C530
+
+auto/text_8006C530.c:
+	.text       start:0x8006C530 end:0x8006EC48
 
 revolution/BTE/hcisu_h2.c:
 	.text       start:0x8006EC48 end:0x8006F18C
@@ -1281,7 +1290,13 @@ revolution/HBM/nw4hbm/snd/snd_AxVoice.cpp:
 	.text       start:0x800E4A20 end:0x800E519C
 
 auto/text_800E519C.cpp:
-	.text       start:0x800E519C end:0x800E7088
+	.text       start:0x800E519C end:0x800E6750
+
+revolution/HBM/nw4hbm/snd/snd_AxVoice_4.cpp:
+	.text       start:0x800E6750 end:0x800E6A44
+
+auto/text_800E6A44.cpp:
+	.text       start:0x800E6A44 end:0x800E7088
 
 revolution/HBM/nw4hbm/snd/snd_AxVoice_2.cpp:
 	.text       start:0x800E7088 end:0x800E7F40
@@ -1322,7 +1337,13 @@ auto/text_800EAE58_.c:
 	.ctors      start:0x802ED0EC end:0x802ED0F0
 
 auto/text_800EAEB0.cpp:
-	.text       start:0x800EAEB0 end:0x800EB460
+	.text       start:0x800EAEB0 end:0x800EB0BC
+
+revolution/HBM/nw4hbm/snd/snd_DisposeCallbackManager.cpp:
+	.text       start:0x800EB0BC end:0x800EB214
+
+auto/text_800EB214.cpp:
+	.text       start:0x800EB214 end:0x800EB460
 
 revolution/HBM/nw4hbm/snd/snd_EnvGenerator.cpp:
 	.text       start:0x800EB460 end:0x800EB9BC
@@ -1349,7 +1370,13 @@ revolution/HBM/nw4hbm/snd/snd_MmlParser.cpp:
 	.text       start:0x800ED134 end:0x800EE060
 
 auto/text_800EE060.cpp:
-	.text       start:0x800EE060 end:0x800EEA00
+	.text       start:0x800EE060 end:0x800EE078
+
+revolution/HBM/nw4hbm/snd/snd_MmlParser_donor.cpp:
+	.text       start:0x800EE078 end:0x800EE268
+
+auto/text_800EE268.cpp:
+	.text       start:0x800EE268 end:0x800EEA00
 
 revolution/HBM/nw4hbm/snd/snd_RemoteSpeakerManager.cpp:
 	.text       start:0x800EEA00 end:0x800EEB64
@@ -1461,7 +1488,13 @@ auto/text_800FDE1C_.c:
 	.ctors      start:0x802ED0FC end:0x802ED100
 
 auto/text_800FDE28.cpp:
-	.text       start:0x800FDE28 end:0x800FEC24
+	.text       start:0x800FDE28 end:0x800FE4E0
+
+revolution/HBM/nw4hbm/snd/snd_TaskManager_donor.cpp:
+	.text       start:0x800FE4E0 end:0x800FE648
+
+auto/text_800FE648.cpp:
+	.text       start:0x800FE648 end:0x800FEC24
 
 revolution/HBM/nw4hbm/snd/snd_WaveFile.cpp:
 	.text       start:0x800FEC24 end:0x800FEE4C
