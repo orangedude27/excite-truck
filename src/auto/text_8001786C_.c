@@ -517,7 +517,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
 #pragma cplusplus reset
 /* Append all driver and vehicle number pairs from src into dst, growing each
  * half's count as entries are added. */
-void fn_800182A0(void* dst, void* srcList) {
+void appendEntryPairs(void* dst, void* srcList) {
     s32 dstIndex;
     s32 value;
     s32* src;
@@ -564,8 +564,8 @@ void buildEntrySelectionList(void* outList, s32 contextId) {
     extraCount = getEventTargetEntryCount(contextId) - baseList.driverCount;
     BuildEntryPairs((s32 *)&selectedList, extraCount & ~(extraCount >> 31), (s32 *)&baseList);
     memset(outList, 0, 0x48);
-    fn_800182A0(outList, &selectedList);
-    fn_800182A0(outList, &baseList);
+    appendEntryPairs(outList, &selectedList);
+    appendEntryPairs(outList, &baseList);
     applyForceChassisOverride(outList, contextId);
     applyCarNameOverrides(outList, contextId);
     fn_8013C8B8();
