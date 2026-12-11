@@ -379,12 +379,12 @@ void WPADiCreateEncryptKey(s32 chan)
     BOOL enable;
     WPADCB* p_wpd = _wpdcb[chan];
 
-    u8 idx;
-    u8 baseIdx;
-    u8 tblRnd[10];
-    u8 ft[8];
-    u8 sb[8];
-    u8 key[6];
+    u8 windowIdx;
+    u8 windowBase;
+    u8 randBytes[10];
+    u8 addTab[8];
+    u8 xorTab[8];
+    u8 derivedKey[6];
     u8 i;
 
     SEED = (u8)((OSGetTick() >> 8) & 0xff);
@@ -392,68 +392,68 @@ void WPADiCreateEncryptKey(s32 chan)
     NUM_B = (u8)((OSGetTick() >> 24) & 0x4c);
     NUM_C = 0xff;
 
-    idx = (u8)(random() % 7);
-    baseIdx = (u8)(idx * 6);
+    windowIdx = (u8)(random() % 7);
+    windowBase = (u8)(windowIdx * 6);
 
     for (i = 0; i < 10; i++)
     {
-        tblRnd[i] = tb[random()];
+        randBytes[i] = tb[random()];
     }
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
-    DEBUGPrint("ans : %d %d %d %d %d %d\n", base[baseIdx], base[baseIdx + 1], base[baseIdx + 2], base[baseIdx + 3], base[baseIdx + 4], base[baseIdx + 5]);
+    DEBUGPrint("ans : %d %d %d %d %d %d\n", base[windowBase], base[windowBase + 1], base[windowBase + 2], base[windowBase + 3], base[windowBase + 4], base[windowBase + 5]);
 
-    DEBUGPrint("rand: %d %d %d %d %d %d %d %d %d %d\n", tblRnd[0], tblRnd[1], tblRnd[2], tblRnd[3], tblRnd[4], tblRnd[5], tblRnd[6], tblRnd[7], tblRnd[8], tblRnd[9]);
+    DEBUGPrint("rand: %d %d %d %d %d %d %d %d %d %d\n", randBytes[0], randBytes[1], randBytes[2], randBytes[3], randBytes[4], randBytes[5], randBytes[6], randBytes[7], randBytes[8], randBytes[9]);
 
-    DEBUGPrint("t0  : %d %d %d %d %d %d %d %d %d %d\n", tb[tblRnd[0]], tb[tblRnd[1]], tb[tblRnd[2]], tb[tblRnd[3]], tb[tblRnd[4]], tb[tblRnd[5]], tb[tblRnd[6]], tb[tblRnd[7]], tb[tblRnd[8]], tb[tblRnd[9]]);
+    DEBUGPrint("t0  : %d %d %d %d %d %d %d %d %d %d\n", tb[randBytes[0]], tb[randBytes[1]], tb[randBytes[2]], tb[randBytes[3]], tb[randBytes[4]], tb[randBytes[5]], tb[randBytes[6]], tb[randBytes[7]], tb[randBytes[8]], tb[randBytes[9]]);
 #endif
 
     enable = OSDisableInterrupts();
-    key[0] = (u8)((ror((u8)(base[baseIdx] ^ tb[tblRnd[5]]), tb[tblRnd[2]]) - tb[tblRnd[9]]) ^ tb[tblRnd[4]]);
-    key[1] = (u8)((ror((u8)(base[baseIdx + 1] ^ tb[tblRnd[1]]), tb[tblRnd[0]]) - tb[tblRnd[5]]) ^ tb[tblRnd[7]]);
-    key[2] = (u8)((ror((u8)(base[baseIdx + 2] ^ tb[tblRnd[6]]), tb[tblRnd[8]]) - tb[tblRnd[2]]) ^ tb[tblRnd[0]]);
-    key[3] = (u8)((ror((u8)(base[baseIdx + 3] ^ tb[tblRnd[4]]), tb[tblRnd[7]]) - tb[tblRnd[3]]) ^ tb[tblRnd[2]]);
-    key[4] = (u8)((ror((u8)(base[baseIdx + 4] ^ tb[tblRnd[1]]), tb[tblRnd[6]]) - tb[tblRnd[3]]) ^ tb[tblRnd[4]]);
-    key[5] = (u8)((ror((u8)(base[baseIdx + 5] ^ tb[tblRnd[7]]), tb[tblRnd[8]]) - tb[tblRnd[5]]) ^ tb[tblRnd[9]]);
+    derivedKey[0] = (u8)((ror((u8)(base[windowBase] ^ tb[randBytes[5]]), tb[randBytes[2]]) - tb[randBytes[9]]) ^ tb[randBytes[4]]);
+    derivedKey[1] = (u8)((ror((u8)(base[windowBase + 1] ^ tb[randBytes[1]]), tb[randBytes[0]]) - tb[randBytes[5]]) ^ tb[randBytes[7]]);
+    derivedKey[2] = (u8)((ror((u8)(base[windowBase + 2] ^ tb[randBytes[6]]), tb[randBytes[8]]) - tb[randBytes[2]]) ^ tb[randBytes[0]]);
+    derivedKey[3] = (u8)((ror((u8)(base[windowBase + 3] ^ tb[randBytes[4]]), tb[randBytes[7]]) - tb[randBytes[3]]) ^ tb[randBytes[2]]);
+    derivedKey[4] = (u8)((ror((u8)(base[windowBase + 4] ^ tb[randBytes[1]]), tb[randBytes[6]]) - tb[randBytes[3]]) ^ tb[randBytes[4]]);
+    derivedKey[5] = (u8)((ror((u8)(base[windowBase + 5] ^ tb[randBytes[7]]), tb[randBytes[8]]) - tb[randBytes[5]]) ^ tb[randBytes[9]]);
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
-    DEBUGPrint("key : %d %d %d %d %d %d \n", key[0], key[1], key[2], key[3], key[4], key[5]);
+    DEBUGPrint("key : %d %d %d %d %d %d \n", derivedKey[0], derivedKey[1], derivedKey[2], derivedKey[3], derivedKey[4], derivedKey[5]);
 #endif
 
-    ft[0] = (u8)(tb[(idx + 1) * 256 + key[4]] ^ tb[(idx + 2) * 256 + tblRnd[3]]);
-    ft[1] = (u8)(tb[(idx + 1) * 256 + key[2]] ^ tb[(idx + 2) * 256 + tblRnd[5]]);
-    ft[2] = (u8)(tb[(idx + 1) * 256 + key[5]] ^ tb[(idx + 2) * 256 + tblRnd[7]]);
-    ft[3] = (u8)(tb[(idx + 1) * 256 + key[0]] ^ tb[(idx + 2) * 256 + tblRnd[2]]);
-    ft[4] = (u8)(tb[(idx + 1) * 256 + key[1]] ^ tb[(idx + 2) * 256 + tblRnd[4]]);
-    ft[5] = (u8)(tb[(idx + 1) * 256 + key[3]] ^ tb[(idx + 2) * 256 + tblRnd[9]]);
-    ft[6] = (u8)(tb[(idx + 1) * 256 + tblRnd[0]] ^ tb[(idx + 2) * 256 + tblRnd[6]]);
-    ft[7] = (u8)(tb[(idx + 1) * 256 + tblRnd[1]] ^ tb[(idx + 2) * 256 + tblRnd[8]]);
-    sb[0] = (u8)(tb[(idx + 1) * 256 + key[0]] ^ tb[(idx + 2) * 256 + tblRnd[1]]);
-    sb[1] = (u8)(tb[(idx + 1) * 256 + key[5]] ^ tb[(idx + 2) * 256 + tblRnd[4]]);
-    sb[2] = (u8)(tb[(idx + 1) * 256 + key[3]] ^ tb[(idx + 2) * 256 + tblRnd[0]]);
-    sb[3] = (u8)(tb[(idx + 1) * 256 + key[2]] ^ tb[(idx + 2) * 256 + tblRnd[9]]);
-    sb[4] = (u8)(tb[(idx + 1) * 256 + key[4]] ^ tb[(idx + 2) * 256 + tblRnd[7]]);
-    sb[5] = (u8)(tb[(idx + 1) * 256 + key[1]] ^ tb[(idx + 2) * 256 + tblRnd[8]]);
-    sb[6] = (u8)(tb[(idx + 1) * 256 + tblRnd[3]] ^ tb[(idx + 2) * 256 + tblRnd[5]]);
-    sb[7] = (u8)(tb[(idx + 1) * 256 + tblRnd[2]] ^ tb[(idx + 2) * 256 + tblRnd[6]]);
+    addTab[0] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[4]] ^ tb[(windowIdx + 2) * 256 + randBytes[3]]);
+    addTab[1] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[2]] ^ tb[(windowIdx + 2) * 256 + randBytes[5]]);
+    addTab[2] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[5]] ^ tb[(windowIdx + 2) * 256 + randBytes[7]]);
+    addTab[3] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[0]] ^ tb[(windowIdx + 2) * 256 + randBytes[2]]);
+    addTab[4] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[1]] ^ tb[(windowIdx + 2) * 256 + randBytes[4]]);
+    addTab[5] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[3]] ^ tb[(windowIdx + 2) * 256 + randBytes[9]]);
+    addTab[6] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[0]] ^ tb[(windowIdx + 2) * 256 + randBytes[6]]);
+    addTab[7] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[1]] ^ tb[(windowIdx + 2) * 256 + randBytes[8]]);
+    xorTab[0] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[0]] ^ tb[(windowIdx + 2) * 256 + randBytes[1]]);
+    xorTab[1] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[5]] ^ tb[(windowIdx + 2) * 256 + randBytes[4]]);
+    xorTab[2] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[3]] ^ tb[(windowIdx + 2) * 256 + randBytes[0]]);
+    xorTab[3] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[2]] ^ tb[(windowIdx + 2) * 256 + randBytes[9]]);
+    xorTab[4] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[4]] ^ tb[(windowIdx + 2) * 256 + randBytes[7]]);
+    xorTab[5] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[1]] ^ tb[(windowIdx + 2) * 256 + randBytes[8]]);
+    xorTab[6] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[3]] ^ tb[(windowIdx + 2) * 256 + randBytes[5]]);
+    xorTab[7] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[2]] ^ tb[(windowIdx + 2) * 256 + randBytes[6]]);
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
-    DEBUGPrint("ft  : %d %d %d %d %d %d %d %d\n", ft[0], ft[1], ft[2], ft[3], ft[4], ft[5], ft[6], ft[7]);
-    DEBUGPrint("sb  : %d %d %d %d %d %d %d %d\n", sb[0], sb[1], sb[2], sb[3], sb[4], sb[5], sb[6], sb[7]);
+    DEBUGPrint("ft  : %d %d %d %d %d %d %d %d\n", addTab[0], addTab[1], addTab[2], addTab[3], addTab[4], addTab[5], addTab[6], addTab[7]);
+    DEBUGPrint("sb  : %d %d %d %d %d %d %d %d\n", xorTab[0], xorTab[1], xorTab[2], xorTab[3], xorTab[4], xorTab[5], xorTab[6], xorTab[7]);
 #endif
 
     for (i = 0; i < 10; i++)
     {
-        p_wpd->key[i] = tblRnd[9 - i];
+        p_wpd->key[i] = randBytes[9 - i];
     }
 
     for (i = 0; i < 6; i++)
     {
-        p_wpd->key[i + 10] = key[5 - i];
+        p_wpd->key[i + 10] = derivedKey[5 - i];
     }
 
-    memcpy(p_wpd->decryptAddTable, ft, 8);
-    memcpy(p_wpd->decryptXorTable, sb, 8);
+    memcpy(p_wpd->decryptAddTable, addTab, 8);
+    memcpy(p_wpd->decryptXorTable, xorTab, 8);
     OSRestoreInterrupts(enable);
 }
 
