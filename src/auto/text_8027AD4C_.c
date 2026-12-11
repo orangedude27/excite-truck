@@ -992,10 +992,10 @@ extern char lbl_80347A50[];
 /* Type name of the goal nodes inside an "event_path" object. */
 #define OBJ_TYPE_EVENT_GOAL ((const char *)&lbl_80347A50) /* "event_goal" */
 
-/* One contest event in the arrays fn_8027C2B8 builds (stride 0x14);
+/* One contest event in the arrays registerEventPathFile builds (stride 0x14);
  * findContestEvent searches them by contestName. */
 struct ContestEvent {
-    /* 0x00 */ long eventId;    /* the "event-path type" the queries below switch on; fn_8027C2B8
+    /* 0x00 */ long eventId;    /* the "event-path type" the queries below switch on; registerEventPathFile
                                  * stores the same value EventPathRecord::goalType holds:
                                  * 0 = career (ep_career.val), 1 = challenge (ep_chal.val) */
     /* 0x04 */ long contestId;    /* index in the contest table, from its name */
@@ -1014,7 +1014,7 @@ struct ContestEntry {
 };
 
 /* One entry of the goal table the manager keeps at +0xAF0C (count +0xAF10, stride 0xC):
- * fn_8027C2B8 fills it from an "event_path" object of the "ep_career.val" (type 0) or
+ * registerEventPathFile fills it from an "event_path" object of the "ep_career.val" (type 0) or
  * "ep_chal.val" (type 1) list, fn_8027C26C finds it again by name. */
 struct EventPathRecord {
     /* 0x00 */ long goalType;    /* 0 = career, 1 = challenge: which checks to run */
@@ -1202,7 +1202,7 @@ struct Ctx8027C2B8 {
     int outerCount;
 };
 #pragma cplusplus on
-extern "C" void fn_8027C2B8(void *arg0, long arg1, void *arg2) {
+extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
     extern char lbl_80347A50[];
     extern void *getValueFile(void *);
     struct Ctx8027C2B8 *ctx = (struct Ctx8027C2B8 *)arg0;
@@ -1259,7 +1259,7 @@ fetch_outer:
         goto outer_loop;
 }
 #pragma cplusplus reset
-extern void fn_8027C2B8();
+extern void registerEventPathFile();
 #pragma scheduling on
 void *initEventPathRegistry(void *registry, long context) {
     /* Initialize a career/challenge event registry: set up its self-pointer,
@@ -1278,8 +1278,8 @@ void *initEventPathRegistry(void *registry, long context) {
     *(void **)(end - 0x4FF8) = outerArray;
     *(long *)(end - 0x4FF0) = 2;
     *(long *)(end - 0x4FF4) = 0;
-    fn_8027C2B8(registry, 0, &sEpCareerVal, outerArray, innerArray);
-    fn_8027C2B8(registry, 1, &sEpChalVal);
+    registerEventPathFile(registry, 0, &sEpCareerVal, outerArray, innerArray);
+    registerEventPathFile(registry, 1, &sEpChalVal);
     return registry;
 }
 
