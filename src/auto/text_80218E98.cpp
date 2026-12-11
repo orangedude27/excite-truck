@@ -7421,17 +7421,17 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
     return self;
 }
 /* Destructor: reset vtable, release owned resources, destroy base, and optionally delete self. */
-extern "C" void *destroyIntensityFade(void *self, s32 shouldDelete) {
+/* Deleting destructor of the intensity-fade widget: restore the vtable, release the image art (+0x280) and both UI contexts (+0x284/+0x288), run the base widget destructor, then free this when deletingFlag > 0. */ extern "C" void *destroyIntensityFade(void *self, s32 deletingFlag) {
     if (self != 0) {
-        void *ownedPtr = *(void **)((u8 *)self + 0x280);
+        void *imageArt = *(void **)((u8 *)self + 0x280);
         *(void **)self = gIntensityFadeVtable;
-        if (ownedPtr != 0)
-            releaseImageArt(ownedPtr);
+        if (imageArt != 0)
+            releaseImageArt(imageArt);
         *(void **)((u8 *)self + 0x280) = 0;
         uiContextRelease(*(void **)((u8 *)self + 0x288));
         uiContextRelease(*(void **)((u8 *)self + 0x284));
         fn_8021915C(self, 0);
-        if (shouldDelete > 0)
+        if (deletingFlag > 0)
             fn_80128668(self);
     }
     return self;
