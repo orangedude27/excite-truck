@@ -210,7 +210,7 @@ int setFloatOption(int section, int key, float value) {
 #pragma pop
 extern int setIntOption(int, int, int);
 extern int setBoolOption(int, int, unsigned char);
-extern const char lbl_8032B940[];
+extern const char strRemovingNonExistentCallback[];
 extern const char lbl_8032B968[];
 extern int sprintf(char *, const char *, ...);
 extern const char sIntFormat[];
@@ -347,7 +347,7 @@ void releaseCallbackSlot(int arg0, int arg1)
   int *entry = (0, &reloadCallbackSlots[arg0 * 2]);
   if (entry[1] == 0)
   {
-    Abend_Panic(lbl_8032B940, arg0);
+    Abend_Panic(strRemovingNonExistentCallback, arg0);
   }
   if (((unsigned) entry[1]) != ((unsigned) arg1))
   {
@@ -826,7 +826,7 @@ void optionsRecordCallback(long stage, long unused) {
 #pragma use_lmw_stmw reset
 #pragma scheduling on
 extern const char lbl_8032BAE8[];
-extern const char lbl_8032B940[];
+extern const char strRemovingNonExistentCallback[];
 extern const char lbl_8032B968[];
 extern const char lbl_8032B920[];
 extern int fn_80133F3C(int);
