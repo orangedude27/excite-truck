@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int pointerEventReadIndex;
-extern int lbl_8055DF54;
+extern int pointerEventWriteIndex;
 extern int lbl_8055DF58;
 extern int lbl_8055DF5C;
 extern int lbl_8055DF60;
@@ -13,9 +13,9 @@ extern int popPointerEvent(void *);
 void fn_80127A24(void) {
     typedef int (*FlushFn)(void);
     // Flush pending alarm work through PumpSystemTasks, then clear the 16-entry record ring (lbl_8041DF58)
-    // by resetting its read (pointerEventReadIndex) and write (lbl_8055DF54) indices.
+    // by resetting its read (pointerEventReadIndex) and write (pointerEventWriteIndex) indices.
     ((FlushFn)PumpSystemTasks)();
-    lbl_8055DF54 = 0;
+    pointerEventWriteIndex = 0;
     pointerEventReadIndex = 0;
 }
 
@@ -34,8 +34,8 @@ void fn_80127A84(int *outX, int *outY, int *outButtons) {
 }
 
 int pointerEventRingIsEmpty(void) {
-    /* Reports whether the 16-entry alarm record ring is empty (read index pointerEventReadIndex == write index lbl_8055DF54). */
-    return pointerEventReadIndex == lbl_8055DF54;
+    /* Reports whether the 16-entry alarm record ring is empty (read index pointerEventReadIndex == write index pointerEventWriteIndex). */
+    return pointerEventReadIndex == pointerEventWriteIndex;
 }
 
 #pragma push
