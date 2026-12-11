@@ -9222,7 +9222,7 @@ extern "C" char lbl_8033DC58[];
 extern "C" void *lbl_8033DEAC[];
 #pragma pop
 
-extern "C" void *fn_80228418(void *p, void *q, s32 a) {
+extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
     /* Initialize a movie widget, attaching an external movie handle or creating and
      * owning one, then bind it to data at q+0x40. */
     s32 r;

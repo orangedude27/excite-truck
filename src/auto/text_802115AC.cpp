@@ -791,7 +791,7 @@ extern void *fn_80226CBC(void *, void *);
 extern void *ColorBackgroundCtor(void *, void *);
 extern void *constructTopTabDisplay(void *, s32, void *, s32);
 extern void *fn_80227D00(void *, void *);
-extern void *fn_80228418(void *, void *, s32);
+extern void *initMovieWidget(void *, void *, s32);
 extern void *fn_8022855C(void *, void *, s32, s32);
 extern void *fn_8021F394(void *, s32, s32, s32, s32, s32);
 extern void *fn_802230A4(void *, s32, s32, s32, s32);
@@ -1475,7 +1475,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 52: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x11);
         void *node = operatorNew(0x24C, strings + 0x588);
-        if (node != 0) node = (void *)fn_80228418(node, arg1,
+        if (node != 0) node = (void *)initMovieWidget(node, arg1,
             child != 0 ? *(s32 *)((char *)child + 8) : 0);
         results[0] = node; count = 1; break;
     }
