@@ -1,6 +1,3 @@
-/* Excite Truck symbol-name alias */
-#define WPADiCreateKey fn_800684D0
-
 #include <revolution/os.h>
 #include <revolution/wpad.h>
 #include <revolution/wpad/WPADEncrypt.h>
