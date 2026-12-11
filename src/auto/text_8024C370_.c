@@ -692,23 +692,25 @@ struct MessageWidget {
     unsigned char full;    /* whole message shown: white text, no bar */
 };
 
-/* Handle a message control code: 0x6f advances the revealed-character count at +0x30 up to the string length at +0x2c, 0x20 rewinds it toward zero; both set the byte at +0x48. */
-int handleMessageControlCode(void *widget, int code) {
+/* Handle a message-widget control code: 0x6f reveals one more character of the
+ * message (up to its full length), 0x20 rewinds one character (never below zero);
+ * both set the widget's "active" byte at +0x48. Returns 1 if the code was handled. */
+int handleMessageControlCode(struct MessageWidget *widget, int code) {
     int len;
     int count;
     switch (code) {
     case 0x6f:
-        len = (int)strlen(*(char **)((char *)widget + 0x2c));
-        count = *(int *)((char *)widget + 0x30) + 1;
+        len = (int)strlen(widget->message);
+        count = widget->shown + 1;
         if (len < count)
             count = len;
-        *(int *)((char *)widget + 0x30) = count;
-        *(char *)((char *)widget + 0x48) = 1;
+        widget->shown = count;
+        widget->full = 1;
         break;
     case 0x20:
-        *(char *)((char *)widget + 0x48) = 1;
-        count = *(int *)((char *)widget + 0x30) - 1;
-        *(int *)((char *)widget + 0x30) = count & ~(count >> 31);
+        widget->full = 1;
+        count = widget->shown - 1;
+        widget->shown = count & ~(count >> 31);
         break;
     default:
         return 0;
