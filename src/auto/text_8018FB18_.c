@@ -2817,16 +2817,16 @@ s32 fn_80192E20(void *obj) {
 
 #pragma scheduling invalid_target
 /* Return a normalized [0..1] value from the swapped low/high nibbles of the byte at state->data[6]. */
-f32 getSwappedNibbleNormalized(void *state) {
+/* Return a normalized [0..1] value from the swapped low/high nibbles of the byte at state->data[6]. */ f32 getSwappedNibbleNormalized(void *state) {
     register u32 swappedNibbleByte;
     register u32 packedByte;
-    f32 normalized;
+    f32 scaled;
     f32 value;
     packedByte = *(u8 *)((u8 *)*(void **)((u8 *)state + 8) + 6);
     swappedNibbleByte = packedByte & 0x0F;
     swappedNibbleByte = __rlwimi(swappedNibbleByte, packedByte, 4, 24, 27);
-    normalized = ((f32)swappedNibbleByte - lbl_8056208C) / lbl_805620AC;
-    if (lbl_80562090 < normalized) {
+    scaled = ((f32)swappedNibbleByte - lbl_8056208C) / lbl_805620AC;
+    if (lbl_80562090 < scaled) {
         value = lbl_80562090;
     } else {
         value = ((f32)(u8)swappedNibbleByte - lbl_8056208C) / lbl_805620AC;
