@@ -795,8 +795,8 @@ void freeFontCache(void) {
         offset += 0xC;
         i++;
     }
-    freeRingAllocObject(gTexBlockTable); /* free the cache table itself */
-    gTexBlockTable = 0;
+    freeRingAllocObject(gTexBlockCache); /* free the cache table itself */
+    gTexBlockCache = 0;
 }
 
 #pragma pop
