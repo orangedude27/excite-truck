@@ -196,7 +196,7 @@ extern s32 gCarTable[];
 #define CAR_TYPE_RACER 0x50 /* racer/player vehicle type carried at +0x1F0 of a car */
 extern void competitorResultTableThunk(void);
 extern s32 strBetaRaceFillResults[];
-extern s32 lbl_8032E048[];
+extern s32 strCarScored[];
 extern s32 lbl_8055E4D0;
 typedef struct {
     s32 pad[8];
@@ -4823,7 +4823,7 @@ void fillBetaRaceResults(s32 raceData, void *results) {
     for (i = 0; i < lbl_8055E4D0; i++) {
         s32 score = *(s32 *)((u8 *)carEntry + 0x90);
         *(s32 *)((u8 *)resultEntry + 0x18) = score;
-        Abend_Log(lbl_8032E048, i, score);
+        Abend_Log(strCarScored, i, score);
         carEntry = (s32 *)((u8 *)carEntry + 0xC0);
         resultEntry = (s32 *)((u8 *)resultEntry + 0x14);
     }
