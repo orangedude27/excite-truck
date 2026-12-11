@@ -119,7 +119,7 @@ loop:
     byteOffset += 0x10;
     index += 1;
 test:
-    if (index < gModpoolCount)
+    if (index < gModpoolEntryCount)
         goto loop;
     return nearestIndex;
 }
