@@ -947,25 +947,30 @@ struct Unk80132AE4Value {
 };
 
 #pragma cplusplus on
-extern "C" unsigned long long getValueTableValue64(void *arg0, s32 arg1, void *arg2) {
-    /* Return a 64-bit value for a keyed element, or copy the fallback value when the element is unavailable. */
-    class Dummy {
+/* ValueTable 64-bit accessor: return the value the table holds for `key`, or copy
+ * the caller's default when the table has no such entry. ValueTable's vtable is
+ * dispatched through here: hasEntry at +0x0C, getInt64 at +0x3C. */
+extern "C" unsigned long long getValueTableValue64(void *table, s32 key, void *defaultValue) {
+    class ValueTable {
     public:
-        virtual s32 f0(); virtual s32 f1(); virtual void f2(); virtual void f3();
-        virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
-        virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
-        virtual void f12(); virtual unsigned long long f13(s32);
+        virtual void unknown0x08();
+        virtual s32 hasEntry(s32 key);
+        virtual void unknown0x10(); virtual void unknown0x14(); virtual void unknown0x18();
+        virtual void unknown0x1C(); virtual void unknown0x20(); virtual void unknown0x24();
+        virtual void unknown0x28(); virtual void unknown0x2C(); virtual void unknown0x30();
+        virtual void unknown0x34(); virtual void unknown0x38();
+        virtual unsigned long long getInt64(s32 key);
     };
     unsigned long long value;
     double result;
-    if (((Dummy*)arg0)->f1() != 0) {
-        value = ((Dummy*)arg0)->f13(arg1);
+    if (((ValueTable *)table)->hasEntry(key) != 0) {
+        value = ((ValueTable *)table)->getInt64(key);
     } else {
-        ((unsigned*) &value)[0] = ((unsigned*)arg2)[0];
-        ((unsigned*) &value)[1] = ((unsigned*)arg2)[1];
+        ((unsigned *)&value)[0] = ((unsigned *)defaultValue)[0];
+        ((unsigned *)&value)[1] = ((unsigned *)defaultValue)[1];
     }
-    result = *(double*)&value;
-    return *(unsigned long long*)&result;
+    result = *(double *)&value;
+    return *(unsigned long long *)&result;
 }
 #pragma cplusplus on
 /* Copies a value table's matrix+vector transform for `key` into `out`, or the
