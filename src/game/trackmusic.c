@@ -56,7 +56,7 @@ extern struct Unk_804902C4 {
     long *m_entries;
     long m_count;
     long m_pad;
-} lbl_804902C4;
+} gTrackMusicPlayOrder;
 extern long lbl_8055EEC4;
 extern long lbl_8055EED0;
 extern long lbl_8055EED4;
@@ -201,8 +201,8 @@ long fn_8020F6F8(void) {
 /* Return the track index at the current cursor in the shuffled play order, then advance the cursor cyclically. */ /* Return the track index at the current cursor in the shuffled play order, then advance the cursor cyclically. */ long getNextTrackMusicIndex(void) {
     /* Returns the next track index from the shuffled play order and advances the cursor cyclically. */
     long cursor = lbl_8055EEC4;
-    long *order = lbl_804902C4.m_entries;
-    long count = lbl_804902C4.m_count;
+    long *order = gTrackMusicPlayOrder.m_entries;
+    long count = gTrackMusicPlayOrder.m_count;
     long track = order[cursor];
     lbl_8055EEC4 = (cursor + 1) % count;
     return track;
@@ -216,20 +216,20 @@ void trackMusicShufflePlayOrder(void)
   long count = gTrackMusicPathList.m_count;
   long i;
   long index;
-  lbl_804902C4.m_count = 0;
+  gTrackMusicPlayOrder.m_count = 0;
   if (count != 0)
   {
     for (i = 0; i < count; i++)
     {
-      long index = lbl_804902C4.m_count;
-      lbl_804902C4.m_count = index + 1;
-      lbl_804902C4.m_entries[index] = i;
+      long index = gTrackMusicPlayOrder.m_count;
+      gTrackMusicPlayOrder.m_count = index + 1;
+      gTrackMusicPlayOrder.m_entries[index] = i;
     }
 
-    for (i = 0; i < lbl_804902C4.m_count; i++)
+    for (i = 0; i < gTrackMusicPlayOrder.m_count; i++)
     {
       long index = randomInt(6);
-      long *e = lbl_804902C4.m_entries;
+      long *e = gTrackMusicPlayOrder.m_entries;
       long temp = (0, e[i]);
       e[i] = e[(long long) index];
       e[index] = temp;
