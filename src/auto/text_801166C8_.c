@@ -2183,7 +2183,7 @@ typedef struct StreamPlayer {
     void *field_08;     /* 0x08 */
     void *setVolume;    /* 0x0C fn_80119AB0 */
     void *setPan;       /* 0x10 setStreamPan */
-    void *setPause;     /* 0x14 fn_80119CB0 */
+    void *setPause;     /* 0x14 setStreamPause */
     void *setPlay;      /* 0x18 setStreamPlay */
     void *release;      /* 0x1C fn_80119D40 */
     /* 0x20..0x5B: decoded-source ring (start 0x2C, end 0x30, read cursor 0x38),
@@ -2432,7 +2432,7 @@ exit:
    Only a ring that is free-running on its own (looping) has its AX voices
    stopped and restarted; resuming a stream whose data has all been handed to
    the ring re-arms the voices at their current read position instead. */
-s32 fn_80119CB0(StreamPlayer *player, s32 pause) {
+s32 setStreamPause(StreamPlayer *player, s32 pause) {
     s32 *paused;
     if (pause != 0) {
         if (player->looping != 0) {
@@ -2589,7 +2589,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(void **)(ctx + 0x08) = fn_8011999C;
     *(void **)(ctx + 0x0C) = fn_80119AB0;
     *(void **)(ctx + 0x10) = setStreamPan;
-    *(void **)(ctx + 0x14) = fn_80119CB0;
+    *(void **)(ctx + 0x14) = setStreamPause;
     *(void **)(ctx + 0x18) = setStreamPlay;
     *(void **)(ctx + 0x1C) = fn_80119D40;
     ++lbl_8055DEE8;
