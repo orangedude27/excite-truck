@@ -340,28 +340,28 @@ void fn_802BF160(void)
 
 #pragma cplusplus on
 extern "C" void shutdownWaterSystem(void) {
-    /* Tear down all active water instances (virtual destroy), clear the instance
-     * table/count, and release the cached water asset handle if valid. */
-    class Obj {
+    /* Destroy every active water quad instance (deleting-destructor call), clear the
+     * instance table and count, and release the cached gen_surf model handle if loaded. */
+    class WaterQuad {
     public:
-        virtual void f0(int);
+        virtual void destroy(int);
     };
-    int i;
-    void *obj;
-    int handle;
-    for (i = 0; i < sWaterQuadCount; i++) {
-        obj = s_waterQuadTable[i];
-        if (obj != 0) {
-            if (obj != 0) {
-                ((Obj *)obj)->f0(1);
+    int instanceIndex;
+    void *quad;
+    int modelHandle;
+    for (instanceIndex = 0; instanceIndex < sWaterQuadCount; instanceIndex++) {
+        quad = s_waterQuadTable[instanceIndex];
+        if (quad != 0) {
+            if (quad != 0) {
+                ((WaterQuad *)quad)->destroy(1);
             }
-            s_waterQuadTable[i] = 0;
+            s_waterQuadTable[instanceIndex] = 0;
         }
     }
-    handle = sGenSurfModel;
+    modelHandle = sGenSurfModel;
     sWaterQuadCount = 0;
-    if (handle != -1) {
-        MRModel_ReleaseModel(handle);
+    if (modelHandle != -1) {
+        MRModel_ReleaseModel(modelHandle);
         sGenSurfModel = -1;
     }
 }
