@@ -1427,104 +1427,111 @@ void* fn_80179318(void) {
     #undef gStepCount
 }
 
+extern int isReplayModeActive(void);
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void fn_80179320(void) {
-    extern float animLerpFraction;
-    float initial = 1.0f;
-    register int offset;
-    register char *base = (char *)lbl_80430590;
-    register int i;
-    void *object;
-    int old;
-    int *field;
-    char *bytes;
+void fn_80179320(void)
+{
+  extern float animLerpFraction;
+  float initial = 1.0f;
+  register int offset;
+  register char *base = (char *) lbl_80430590;
+  register int i_1;
+  register int i_2;
+  register int i_3;
+  void *object;
+  int old;
+  int *field;
+  char *bytes;
+  gRotationSweepIndex = 0;
+  animLerpFraction = initial;
+  lbl_8055E44C = 0;
+  lbl_8055E458 = 0;
+  fn_80177990();
+  if (isReplayModeActive() != 0)
+  {
+    fn_80177814(&lbl_8055E418);
+    fn_80177814(&lbl_8055E420);
+    fn_80177814(&lbl_8055E428);
+  }
+  fn_80129C80(4, lbl_8055E418, *((int *) (((char *) (&lbl_8055E418)) + 4)));
+  fn_80129C80(3, lbl_8055E420, *((int *) (((char *) (&lbl_8055E420)) + 4)));
+  fn_80129C80(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
+  fn_80176A34(0);
+  fn_801D9A08();
+  __AXDSPInitCallback_801B8BE8();
+  fn_801DEF98();
+  fn_801B83A8();
+  fn_801B34A4();
+  fn_8026B6D0();
+  updateTreeHits();
+  fn_80134998();
+  fn_801B265C();
+  fn_801AED74();
+  fn_801E2294();
+  i_1 = 0;
+  offset = 0;
+  while (offset < registeredElementCount)
+  {
+    object = *((void **) (((char *) registeredElements) + i_1));
+    ((void (*)(void *)) (*((void ***) object))[4])(object);
+    offset += 1;
+    i_1 += 4;
+  }
 
-    gRotationSweepIndex = 0;
-    animLerpFraction = initial;
-    lbl_8055E44C = 0;
-    lbl_8055E458 = 0;
-    fn_80177990();
-    if (isReplayModeActive() != 0) {
-        fn_80177814(&lbl_8055E418);
-        fn_80177814(&lbl_8055E420);
-        fn_80177814(&lbl_8055E428);
-    }
-    fn_80129C80(4, lbl_8055E418, *(int *)((char *)&lbl_8055E418 + 4));
-    fn_80129C80(3, lbl_8055E420, *(int *)((char *)&lbl_8055E420 + 4));
-    fn_80129C80(5, lbl_8055E428, *(int *)((char *)&lbl_8055E428 + 4));
-    fn_80176A34(0);
-    fn_801D9A08();
-    __AXDSPInitCallback_801B8BE8();
-    fn_801DEF98();
-    fn_801B83A8();
-    fn_801B34A4();
-    fn_8026B6D0();
-    updateTreeHits();
-    fn_80134998();
-    fn_801B265C();
-    fn_801AED74();
-    fn_801E2294();
-
-    i = 0;
+  fn_801B2910();
+  Camera_ResetSlots();
+  if (isReplayPlayback() == 0)
+  {
+    i_2 = (int) base;
     offset = 0;
-    while (offset < registeredElementCount) {
-        object = *(void **)((char *)registeredElements + i);
-        ((void (*)(void *))(*(void ***)object)[4])(object);
-        i += 4;
-        offset += 1;
+    while (offset < ((int) lbl_8055E430))
+    {
+      old = *((int *) i_2);
+      cameraSetWantedSubject(old, offset);
+      offset += 1;
+      i_2 += 4;
     }
 
-    fn_801B2910();
-    Camera_ResetSlots();
-    if (isReplayPlayback() == 0) {
-        i = (int)base;
-        offset = 0;
-        while (offset < (int)lbl_8055E430) {
-            old = *(int *)i;
-            cameraSetWantedSubject(old, offset);
-            i += 4;
-            offset += 1;
-        }
-    }
-
-    i = (int)(base + 0x10);
-    offset = 0;
-    do {
-        memset((void *)i, 0, 8);
-        offset += 1;
-        i += 8;
-    } while (offset < 4);
-
-    base[0x32F0] = 0;
-    bytes = base + 0x32F0;
-    bytes[0x108] = 0;
-    bytes[0x210] = 0;
-    bytes[0x318] = 0;
-    bytes[0x420] = 0;
-    bytes[0x528] = 0;
-    bytes[0x630] = 0;
-    bytes[0x738] = 0;
-    fn_80265D60(bytes);
-    resetDamageCarInfoTable();
-    if (fn_80265D64() == 0) {
-        field = (int *)(base + 0x2C0);
-        field[4] = 0;
-        *((char *)field + 0x14) = 1;
-        field[7] = 0;
-        field[6] = 0;
-    }
-
-    old = raceStepCount;
-    raceStepCount = old + 1;
-    fn_801349C4(old);
-    fn_801CB320();
-    fn_801D481C();
-    initDebugActionTimeline();
-    musicPreRaceInit();
-    fn_801E1E30();
-    fn_801D0ED4();
-    fn_801777A8();
+  }
+  i_3 = (int) (base + 0x10);
+  offset = 0;
+  do
+  {
+    memset((void *) i_3, 0, 8);
+    offset += 1;
+    i_3 += 8;
+  }
+  while (offset < (4 & 0xFFFFu));
+  ((char *) lbl_80430590)[0x32F0] = 0;
+  bytes = base + 0x32F0;
+  (base + 0x32F0)[0x108] = 0;
+  (base + 0x32F0)[0x210] = 0;
+  (base + 0x32F0)[0x318] = 0;
+  (base + 0x32F0)[0x420] = 0;
+  (base + 0x32F0)[0x528] = 0;
+  (base + 0x32F0)[0x630] = 0;
+  bytes[0x738] = 0;
+  fn_80265D60(base + 0x32F0);
+  resetDamageCarInfoTable();
+  if (fn_80265D64() == 0)
+  {
+    field = (int *) (base + 0x2C0);
+    field[4] = 0;
+    *(((char *) field) + 0x14) = 1;
+    field[7] = 0;
+    field[6] = 0;
+  }
+  old = raceStepCount;
+  raceStepCount = old + 1;
+  fn_801349C4(old);
+  fn_801CB320();
+  fn_801D481C();
+  initDebugActionTimeline();
+  musicPreRaceInit();
+  fn_801E1E30();
+  fn_801D0ED4();
+  fn_801777A8();
 }
 /* Enable a flag via fn_802E4C18, query iteration count for lbl_80430850 via fn_801787B4, then run fn_80177F40 that many times. */
 void fn_8017952C(void) {
