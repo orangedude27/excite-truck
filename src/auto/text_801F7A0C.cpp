@@ -1760,17 +1760,17 @@ extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
     }
 }
 /* Configure static objects/collections on startup from named resources under the "objects" group. */
-extern "C" int initObjectResources(void) {
-    void *objectList;
-    char *resourceBase = lbl_8033AF80;
-    getResourceValue(&objectList, resourceBase + 0x35C, &sObjectsKey);
-    if (objectList != 0) fn_801F9928(objectList, 3);
-    fn_801F9AA4(resourceBase + 0x368, 3);
+/* Loads the stage's static object/collection resources under the "objects" group at startup. */ extern "C" int initObjectResources(void) {
+    void *objects;
+    char *stringPool = lbl_8033AF80;
+    getResourceValue(&objects, stringPool + 0x35C, &sObjectsKey);
+    if (objects != 0) fn_801F9928(objects, 3);
+    fn_801F9AA4(stringPool + 0x368, 3);
     F9Manager *manager = *(F9Manager **)((u8 *)fn_8000AC38() + 0x20);
-    if (manager->s30(resourceBase + 0x378, 0) != 0)
-        fn_801F9AA4(resourceBase + 0x38C, 3);
-    fn_801F9AA4(resourceBase + 0x39C, 2);
-    fn_8013A198(&objectList, -1);
+    if (manager->s30(stringPool + 0x378, 0) != 0)
+        fn_801F9AA4(stringPool + 0x38C, 3);
+    fn_801F9AA4(stringPool + 0x39C, 2);
+    fn_8013A198(&objects, -1);
 }
 #pragma dont_inline reset
 
