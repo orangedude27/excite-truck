@@ -379,7 +379,7 @@ void *FlipBook_findByName(const char *name) {
 }
 
 /* Linearly interpolates between unsigned values a and b by factor t, returning the result as int. */
-int fn_802969B4(unsigned int a, unsigned int b, float t) {
+int lerpScalar(unsigned int a, unsigned int b, float t) {
     return (int)((float)a + t * ((float)b - (float)a));
 }
 
@@ -389,10 +389,10 @@ int fn_802969B4(unsigned int a, unsigned int b, float t) {
 #pragma scheduling invalid_target
 // Linearly interpolates two packed RGBA colors, byte by byte, by blend factor arg2.
 int lerpColorRGBA(unsigned int arg0, unsigned int arg1, float arg2) {
-    int byte0 = fn_802969B4(arg0 & 0xFF, arg1 & 0xFF, arg2);
-    int byte1 = fn_802969B4((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
-    int byte2 = fn_802969B4((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
-    int byte3 = fn_802969B4(arg0 >> 24, arg1 >> 24, arg2);
+    int byte0 = lerpScalar(arg0 & 0xFF, arg1 & 0xFF, arg2);
+    int byte1 = lerpScalar((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
+    int byte2 = lerpScalar((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
+    int byte3 = lerpScalar(arg0 >> 24, arg1 >> 24, arg2);
     int lo = (byte0 & 0xFF) | ((byte1 & 0xFF) << 8);
     int hi = ((byte3 & 0xFF) << 24) | ((byte2 & 0xFF) << 16);
     return lo | hi;
@@ -514,7 +514,7 @@ void fn_80296D28(void) { fn_8029690C(); }
 
 extern void fn_802960A0(float *, unsigned int, int, float, double, double, double, double);
 extern int lerpColorRGBA(unsigned int, unsigned int, float);
-extern int fn_802969B4(unsigned int, unsigned int, float);
+extern int lerpScalar(unsigned int, unsigned int, float);
 extern float lbl_80564548, lbl_80564560, lbl_8056456C, lbl_80564570, lbl_80564574;
 struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3]; int flags; };
 #pragma push
@@ -578,7 +578,7 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     sp[2] = v.z + arg1[2];
     if (flags & 4) {
         int a = packed >> 24;
-        long a2 = fn_802969B4(a, 0, ease) & 0xFF;
+        long a2 = lerpScalar(a, 0, ease) & 0xFF;
         fn_802960A0(sp, (a2 << 24) | (packed & 0xFFFFFF), kp[0]->p18, h, x, y, z, w);
         fn_802960A0(sp, (packed & 0xFFFFFF) | ((a - a2) << 24), kp[1]->p18, h, x, y, z, w);
     } else {
