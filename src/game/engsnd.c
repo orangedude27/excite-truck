@@ -134,25 +134,26 @@ extern s32 modeTimerPastIntro(void);
 extern f32 sZeroFloatConst;
 extern f32 sEngineSoundRampStep;
 extern f32 sEngineSoundMaxLevel;
+/* Per-frame ramp of the engine-sound level: step it down toward 0 when the tips/results
+ * overlay is shown or the intro timer has expired, else up toward sEngineSoundMaxLevel. */
 void updateEngineSoundLevel(void) {
-    /* Per-frame ramp of the engine-sound level sEngineSoundLevel: step it down to 0
-       when the tips/results overlay is up or the intro is over, else up to 0.63. */
-    f32 decreasedValue;
-    f32 increasedValue;
+    f32 decreasedLevel;
+    f32 increasedLevel;
     f32 clampedDown;
     f32 clampedUp;
     s32 shouldDecrease;
+
     shouldDecrease = 0;
     if ((isTipsOverlayShown() != 0) || (modeTimerPastIntro() != 0)) {
         shouldDecrease = 1;
     }
     if (shouldDecrease != 0) {
-        decreasedValue = sEngineSoundLevel - sEngineSoundRampStep;
-        clampedDown = sZeroFloatConst > decreasedValue ? sZeroFloatConst : decreasedValue;
+        decreasedLevel = sEngineSoundLevel - sEngineSoundRampStep;
+        clampedDown = sZeroFloatConst > decreasedLevel ? sZeroFloatConst : decreasedLevel;
         sEngineSoundLevel = clampedDown;
     } else {
-        increasedValue = sEngineSoundRampStep + sEngineSoundLevel;
-        clampedUp = sEngineSoundMaxLevel < increasedValue ? sEngineSoundMaxLevel : increasedValue;
+        increasedLevel = sEngineSoundRampStep + sEngineSoundLevel;
+        clampedUp = sEngineSoundMaxLevel < increasedLevel ? sEngineSoundMaxLevel : increasedLevel;
         sEngineSoundLevel = clampedUp;
     }
 }
