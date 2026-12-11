@@ -564,18 +564,20 @@ extern "C" void *fn_801B3C98(void *self, s32 shouldDelete) {
 }
 #pragma cplusplus reset
 #pragma scheduling on
-/* Destroys this object: release 6 owned handles, destroy 0x10 embedded elements at +0x2FC, and optionally free. */
-void* destroyCollisionSoundManager(void* obj, s32 shouldFree) {
+/* Deleting destructor of the global collision-sound manager (lbl_8055E6C0): free the
+   six sound-pool arrays it grouped the sound table into, destroy its 16 recent-collision
+   sound slots at +0x2FC, then free the manager itself when deleteFlag > 0. */
+void* destroyCollisionSoundManager(void* obj, s32 deleteFlag) {
     if (obj != NULL) {
-        s32* slot = (s32*)obj;
+        s32* poolSlot = (s32*)obj;
         s32 i;
 
         for (i = 0; i < 6; i++) {
-            freeNewArrayBlock(*slot);
-            slot += 3;
+            freeNewArrayBlock(*poolSlot);
+            poolSlot += 3;
         }
         __array_delete((u8*)obj + 0x2FC, (void*)destroyCollisionSoundSlot, 0x2C, 0x10);
-        if (shouldFree > 0) {
+        if (deleteFlag > 0) {
             fn_80128668(obj);
         }
     }
