@@ -50,15 +50,15 @@ struct RacerObject {
 #define COMPETITOR_SETS_LAPS 0x50 /* the competitor id that runs laps */
 
 /* One timed cue an action sequence starts (fn_801D8CAC) and steps every frame
- * (fn_801D8D00): it waits "delay" seconds from startTime, runs for "length"
+ * (stepTimedEffect): it waits "delay" seconds from startTime, runs for "length"
  * seconds and then finishes.  The two leading virtual slots are the destructor
  * pair, so the first declared method sits at 0x8; the last three are the steps
- * fn_801D8D00 drives from the frame update. */
+ * stepTimedEffect drives from the frame update. */
 /* TimedEffect.state: how far a cue has got. */
 enum TimedEffectState {
     TIMED_EFFECT_UNSET = 0,  /* its parameters have not been read yet */
     TIMED_EFFECT_READY = 1,  /* may be started (fn_801D8CAC) */
-    TIMED_EFFECT_RUNNING = 2,/* fn_801D8D00 steps it every frame */
+    TIMED_EFFECT_RUNNING = 2,/* stepTimedEffect steps it every frame */
     TIMED_EFFECT_FINISHED = 3/* its length ran out */
 };
 #pragma cplusplus on
@@ -4174,7 +4174,7 @@ extern "C" s32 fn_801D8CAC(void *obj) {
     /* Start one timed cue of an action sequence (a TimedEffect element).
 
        A cue that is ready is put into its running state, stamps the moment it
-       started from the frame clock sCurrentGameTime -- fn_801D8D00 subtracts that
+       started from the frame clock sCurrentGameTime -- stepTimedEffect subtracts that
        from the clock every frame to pick the step to run -- and runs its start
        step, the virtual at vtable+0x38, just before the waiting, running and
        finished steps.  Answering whether the cue started makes a trigger that
@@ -4196,7 +4196,7 @@ extern "C" s32 fn_801D8CAC(void *obj) {
  * hand the frame to whichever step that time falls in -- still waiting out its
  * delay, part way through its length (passed the seconds past the delay), or
  * past its end, which runs the last step and marks the cue finished. */
-extern "C" void fn_801D8D00(void *arg0) {
+extern "C" void stepTimedEffect(void *arg0) {
     TimedEffect *effect = (TimedEffect *)arg0;
     float delay;
     float elapsed;
