@@ -136,7 +136,7 @@ void fn_801FF3AC(void*, float);
           void* fn_801FCED8(void*, int);
     void* operatorNew(int, const char*);
     void fn_8002F53C(void*, void*, void*, int, int);
-    void fn_801FF1C4(void*, int, int);
+    void addSmallDronePathSegment(void*, int, int);
     void fn_801FF6A4(void*);
     void MlistAddDrawEntry(int, void*);
     void addLargeDronePathSegment(void*, int, int);
@@ -1677,7 +1677,7 @@ extern "C" void fn_801FF16C(void *obj) {
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
 extern "C" int fn_801FF1BC(void) { return 3; }
 
-extern "C" void fn_801FF1C4(void* arg0, int arg1, int arg2) {
+extern "C" void addSmallDronePathSegment(void* arg0, int arg1, int arg2) {
     /* Append a drone path segment if the object's drone list has room, else log limit overflow. */
     char* p = (char*)arg0;
     if (*(int*)(p + 0xE04) >= 0x20) {
@@ -2022,7 +2022,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
         *(void **)((char *)holder + 4) = manager;
         MlistAddDrawEntry(drawList, manager);
     }
-    fn_801FF1C4(*(void **)((char *)holder + 4), start, end);
+    addSmallDronePathSegment(*(void **)((char *)holder + 4), start, end);
 }
 #pragma pop
 /* Array-element constructor passed to fn_8002F53C alongside the deleting
