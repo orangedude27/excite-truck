@@ -5690,11 +5690,11 @@ void formatTextBuffer64(void *dst, const char *fmt, ...) {
 }
 
 /* Format a string into this object's text buffer at offset 0xB4. */
-void formatNodeText3(void *obj, const char *fmt, ...) {
-    char *dest = (char *)obj + 0xB4;
+/* printf-format a string into a text node's third 0x50-byte text line (+0xB4); the other lines live at +0x14 and +0x64. */ void formatNodeText3(void *node, const char *fmt, ...) {
+    char *textLine = (char *)node + 0xB4;
     va_list args;
     va_start(args, fmt);
-    vsprintf(dest, fmt, args);
+    vsprintf(textLine, fmt, args);
     va_end(args);
 }
 
