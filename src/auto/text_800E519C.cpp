@@ -78,7 +78,7 @@ extern "C" void AXGetAuxCCallback(void *, void *);
 extern "C" void DCFlushRange(void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
-extern "C" void fn_80033918(void *, void *);
+extern "C" void AXSetVoiceAdpcmParams(void *, void *);
 extern "C" void fn_800E41EC(void);
 extern const char lbl_80321F94[];
 extern const char lbl_80322130[], lbl_80322154[];
@@ -3302,7 +3302,7 @@ extern "C" void SetAxAdpcm__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7A
     }
 
     for (int i = 0; i < voice->voiceOutCount; i++) {
-        fn_80033918(voice->axVoice[channelIndex][i], adpcm);
+        AXSetVoiceAdpcmParams(voice->axVoice[channelIndex][i], adpcm);
     }
 }
 
@@ -3334,7 +3334,7 @@ extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6deta
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
-extern "C" void fn_80033918(void *, void *);
+extern "C" void AXSetVoiceAdpcmParams(void *, void *);
 extern "C" void fn_800E68EC(void *arg0, int arg1, volatile unsigned char arg2, void *arg3, int arg4)
 {
   const char *message = lbl_803221A8;
@@ -3380,7 +3380,7 @@ extern "C" void fn_800E68EC(void *arg0, int arg1, volatile unsigned char arg2, v
   entry = (void **) (((char *) arg0) + (arg1 << 4));
   for (i = 0; 0 <= ((*((int *) (((char *) arg0) + 0x108))) - 1); i++)
   {
-    fn_80033918(entry[3], sp8);
+    AXSetVoiceAdpcmParams(entry[3], sp8);
     entry = (void **) (((char *) entry) + 4);
   }
 

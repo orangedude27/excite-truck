@@ -222,7 +222,7 @@ void AXSetVoiceSampleAddress(void *voice, void *addr) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80033918(void *arg0, void *arg1) {
+void AXSetVoiceAdpcmParams(void *arg0, void *arg1) {
     /* Copy 10 words from arg1 to arg0+0x1C0 and set a flag, with interrupts disabled. */
     int state;
     state = OSDisableInterrupts();

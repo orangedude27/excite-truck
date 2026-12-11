@@ -2492,7 +2492,7 @@ extern s32 TRKInitializeMessageBuffers(s32, s32, s32); /* AX message buffers */
 extern void SetVoiceMixMode(s32, s32);
 extern void fn_800339B0(s32, void *);
 extern void fn_80033A34(s32, f32);
-extern void fn_80033918(s32, void *);
+extern void AXSetVoiceAdpcmParams(s32, void *);
 extern const f64 lbl_805611C8;
 extern const f64 lbl_805611D0;
 s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
@@ -2572,7 +2572,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
         loopBuffer = *buffer;
         *(volatile u32 *)(scratch.work + 0x2C) = loopSample;
         fn_80033A34(loopBuffer, (f32)((*(volatile f64 *)(scratch.work + 0x28) - lbl_805611D0) / lbl_805611C8));
-        fn_80033918(*buffer, scratch.work);
+        AXSetVoiceAdpcmParams(*buffer, scratch.work);
         ++buffer;
     }
     clearVoicePcmRange(ctx + 0x7C, 0, *(u32 *)(ctx + 0x94));
@@ -5718,7 +5718,7 @@ void fn_80120834(s32 n, s32 *info, f32 *table)
       u8 *dst = (u8 *) (stagep + 4);
       for (j = 0; j < ((half - 1) >> 2); j++)
       {
-        f32 t1 = *((f32 *) ((src + 4) + offset));
+        f32 t1 = *((f32 *) ((src + offset) + 4));
         f32 t2 = *((f32 *) (((u8 *) (table + i)) + (offset + 8)));
         f32 t0 = *((f32 *) (src + offset));
         f32 t3 = *((f32 *) ((src + offset) + 12));

@@ -1077,7 +1077,7 @@ void fn_802E6264(void) {
     extern void fn_80033584(void *, void *);
     extern void AXSetVoiceVolumeDelta(void *, void *);
     extern void AXSetVoiceSampleAddress(void *, void *);
-    extern void fn_80033918(void *, void *);
+    extern void AXSetVoiceAdpcmParams(void *, void *);
     extern void fn_800339B0(void *, void *);
     extern void fn_80033A34(void *, float);
     extern void fn_80033C8C(void *, int);
@@ -1198,7 +1198,7 @@ void fn_802E6264(void) {
                             spD8[18] = *(unsigned short *)(s + 0x68);
                             spD8[19] = *(unsigned short *)(s + 0x6A);
                             AXSetVoiceSampleAddress(*(void **)(v + 4), &sp40[0]);
-                            fn_80033918(*(void **)(v + 4), &spD8[0]);
+                            AXSetVoiceAdpcmParams(*(void **)(v + 4), &spD8[0]);
                         } else if (SI(0x20) == 1 && s[0x24] == 0) {
                             unsigned int u;
                             fn_80033538(VI(4), 0);
@@ -1241,7 +1241,7 @@ void fn_802E6264(void) {
                             spB0[17] = *(unsigned short *)((char *)sp100 + 0x3E);
                             spB0[18] = *(unsigned short *)((char *)sp100 + 0x40);
                             spB0[19] = *(unsigned short *)((char *)sp100 + 0x42);
-                            fn_80033918(*(void **)(v + 4), &spB0[0]);
+                            AXSetVoiceAdpcmParams(*(void **)(v + 4), &spB0[0]);
                         } else {
                             ((void (*)(char *, ...))Abend_Panic)(msg + 0x3F8);
                         }

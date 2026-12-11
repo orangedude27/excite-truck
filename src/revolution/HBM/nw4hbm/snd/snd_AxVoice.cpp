@@ -10,7 +10,7 @@
 
 /* Temporary: the ROM function is the SDK's ADPCM voice-parameter setter (0x80033918);
  * referenced by its generated name until the project symbol can be renamed. */
-extern "C" void fn_80033918(void*, void*);
+extern "C" void AXSetVoiceAdpcmParams(void*, void*);
 
 namespace nw4hbm {
 namespace snd {
@@ -745,7 +745,7 @@ void AxVoice::SetAxAdpcm(int channelIndex, Format format, const AdpcmParam* para
     }
 
     for (int i = 0; i < mVoiceOutCount; i++) {
-        fn_80033918(mVpb[channelIndex][i], &adpcmParam);
+        AXSetVoiceAdpcmParams(mVpb[channelIndex][i], &adpcmParam);
     }
 }
 
