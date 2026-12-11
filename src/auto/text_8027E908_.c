@@ -4266,7 +4266,7 @@ static inline void fn_80286A34_select(int idx) {
 
 #pragma dont_inline on
 // Plays the score-up tally sound effect and initializes tally state
-void fn_80287238(void *arg0) {
+void startScoreUpTally(void *arg0) {
     extern float lbl_80564200; // 0.0f
     extern float lbl_805641FC; // 1.0f
     extern char lbl_80347FB4[]; // "scoreup_tally"
