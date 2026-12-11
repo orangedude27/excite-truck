@@ -715,11 +715,13 @@ void Spu_CacheVoiceByPath(int dirName, int fileName) {
 #undef sResourcePathFmt
 }
 #pragma scheduling on
-/* Queue a sound directory to play: copy its name into the next slot of the
- * sound-name queue (gSpuSoundNameQueue, count gSpuSoundNameCount), hand the name to the
- * resource system, then walk the directory's loaded entries and allocate a
- * voice object for each one tagged 'SFX0', stopping at the first failure. */
-/* Queue an SFX0 sound directory for playback: copy its name into the next sound-name slot, request the directory from the resource system, then cache a voice for each loaded entry tagged 'SFX0'. */ /* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue gSpuSoundNameQueue (count gSpuSoundNameCount), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
+/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes,
+ * NUL-terminated) into the next slot of the sound-name queue gSpuSoundNameQueue
+ * (count gSpuSoundNameCount), request the directory from the resource loader
+ * queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice
+ * object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the
+ * first failure. */
+void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
     const unsigned char *src = sfxDirName;
     int remaining;
     unsigned char *slot;
