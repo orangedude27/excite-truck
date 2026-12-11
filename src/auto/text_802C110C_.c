@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int gTreeClassCount, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
-extern int lbl_8055FB40;
+extern int gTreeHitListener;
 extern char gTreeClasses[];
 extern char gTreeHitRecords[];
 extern f32 lbl_8055FB38;
@@ -137,7 +137,7 @@ void *fn_802C120C(void) {
 #define hitRecords     gTreeHitRecords /* the TreeHitRecord ring */
 #define hitIndex       lbl_8055FB34 /* next slot of that ring */
 #define hitTime        lbl_8055FB38 /* time of the hit being applied */
-#define listener       lbl_8055FB40 /* this subsystem's dispatch object */
+#define listener       gTreeHitListener /* this subsystem's dispatch object */
 #define arenaAlloc     fn_801FB1F4  /* take size bytes off the scratch arena */
 #define namedAlloc     operatorNewArray  /* heap allocation tagged with a name */
 #define treeListName   lbl_8034AEF8 /* "treehittree" */
@@ -222,7 +222,7 @@ name_copied:
 #pragma scheduling invalid_target
 void shutdownTreeHit(void) {
     /* Shut down the treehit subsystem (counterpart to initTreeHit): unregister
-     * the listener object lbl_8055FB40 (and its second base subobject at +4)
+     * the listener object gTreeHitListener (and its second base subobject at +4)
      * from both dispatch lists, free each TreeClass's drop-model array (+0x34)
      * across gTreeClasses, free the tree list gTreeList, and clear the counts. */
     char *classEntry;
@@ -231,9 +231,9 @@ void shutdownTreeHit(void) {
     int classIndex;
     int dropsBuffer;
 
-    removeFromDispatchList(&lbl_8055FB40);
-    listenerCheck = (int)&lbl_8055FB40;
-    listenerSubobject = (char *)&lbl_8055FB40;
+    removeFromDispatchList(&gTreeHitListener);
+    listenerCheck = (int)&gTreeHitListener;
+    listenerSubobject = (char *)&gTreeHitListener;
     if (listenerCheck != 0)
         listenerSubobject += 4;
     removeFromSecondDispatchList(listenerSubobject);
