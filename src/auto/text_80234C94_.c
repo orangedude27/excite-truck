@@ -166,7 +166,7 @@ void fn_80234D44(int value) {
 }
 #pragma scheduling on
 
-void fn_80234DE4(unsigned int artId) {
+void forgetArt(unsigned int artId) {
     /* Remove the node matching artId from the sArtList linked list and
      * free it; if a NULL node is reached, report via Abend_Panic. */
     unsigned int *node;
@@ -339,7 +339,7 @@ void releaseArtSet(void *artSet) {
             picture = nextPicture;
         }
         releaseTextureRef(((ArtSet *)artSet)->drawHandle);
-        fn_80234DE4((unsigned int)artSet);
+        forgetArt((unsigned int)artSet);
         fn_80128668(artSet);
     }
 }
