@@ -196,7 +196,7 @@ void fn_8001FD7C(void) {
 #pragma scheduling on
 
 /* Tear down UI resources: clear init state, release four texture handles (set to -2) and free font/resource handles. */
-void fn_8001FE20(void) {
+void releaseTipsOverlayResources(void) {
     s_pendingDspRequest = 0;
     releaseTextureRef(lbl_80558D84);
     lbl_80558D84 = -2;
@@ -1267,7 +1267,7 @@ void fn_800218F4(void) {
 }
 
 void shutdownTipsOverlay(void) {
-    #define ShutdownOverlay fn_8001FE20
+    #define ShutdownOverlay releaseTipsOverlayResources
     /* Tear down the tips/results overlay: clear its state and free its texture and UI handles. */
     ShutdownOverlay();
     #undef ShutdownOverlay
