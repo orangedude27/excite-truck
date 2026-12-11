@@ -921,15 +921,17 @@ extern char lbl_80331DC0[]; /* "Exploded" */
 extern int lbl_8055A318;   /* "UNK" */
 extern int lbl_8055A320;   /* "Press  " */
 extern int lbl_8055A328;   /* "Arming" */
+/* Report the ball's status label and prompt flag from its state field at +0x1F0:
+   0 = "Arming", 1 = no label, 2 = "Press  " with the flag set, 3 = "Exploded", else "UNK". */
 void getBallStatusText(void *object, int **outText, signed char *outFlag) {
-    int state = *(int *)((char *)object + 0x1F0);
+    int state = ((BallBody *)object)->followMode;
     switch (state) {
     case 0:
-        *outText = &lbl_8055A328;
+        *outText = &lbl_8055A328; /* "Arming" */
         *outFlag = 0;
         return;
     case 3:
-        *outText = (int *)lbl_80331DC0;
+        *outText = (int *)lbl_80331DC0; /* "Exploded" */
         *outFlag = 0;
         return;
     case 1:
@@ -937,11 +939,11 @@ void getBallStatusText(void *object, int **outText, signed char *outFlag) {
         *outFlag = 0;
         return;
     case 2:
-        *outText = &lbl_8055A320;
+        *outText = &lbl_8055A320; /* "Press  " */
         *outFlag = 1;
         return;
     default:
-        *outText = &lbl_8055A318;
+        *outText = &lbl_8055A318; /* "UNK" */
         *outFlag = 0;
         return;
     }
