@@ -892,7 +892,7 @@ extern "C" s32 fn_8001ED78(s32 object, s32 deleteFlag) {
 
 extern "C" s32 GetRacerCount(void);
 extern "C" char lbl_802FDE38[];
-extern "C" char lbl_802FDE48[];
+extern "C" char sTimedOutText[];
 extern "C" char lbl_802FDE54[];
 extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
@@ -926,7 +926,7 @@ extern "C" void showTimeoutAndDisqualifiedPanes(void) {
         virtual void v0();
         virtual void set(void*);
     };
-    void* paneText = lbl_802FDE48;
+    void* paneText = sTimedOutText;
     void* targetPane;
 
     if (GetRacerCount() == 2)
