@@ -864,7 +864,7 @@ void fn_801F6358(void *entry) {
  * whose 0x10-byte cookie sits just before it) and its edge table (+0x14), then
  * its position and texture-coordinate buffers (fn_801F6358) and finally the
  * texture it was given (+0x24), which is freed once nothing else uses it. */
-void fn_801F639C(void *arg0) {
+void releaseClothEntry(void *arg0) {
     ClothEntry *entry = (ClothEntry *)arg0;
     ClothPin *pins = entry->pins;
 
@@ -1246,7 +1246,7 @@ FN_801F6A08_RETURN destroyClothGroup(void *object, int shouldFree) {
         index = 0;
         goto check;
     loop:
-        fn_801F639C(currentEntry);
+        releaseClothEntry(currentEntry);
         currentEntry = (char *)currentEntry + 0x48;
         index++;
     check:
@@ -1387,7 +1387,7 @@ void *fn_801F6D60(void *object, int shouldFree) {
         void *entry = object;
         int index = 0;
         for (; index < *(int *)((char *)object + 0x2A0); entry = (char *)entry + 0x54, index++) {
-            fn_801F639C(entry);
+            releaseClothEntry(entry);
         }
         *(int *)((char *)object + 0x2A0) = 0;
         if (shouldFree > 0) {
@@ -1498,7 +1498,7 @@ void *fn_801F7090(void *pool) {
     return pool;
 }
 
-extern void fn_801F639C(void *);
+extern void releaseClothEntry(void *);
 extern void fn_801F6880(void *);
 /* Destroy each of the count-at-+0x120 entries (stride 0x48) in this array, clear the count, and optionally free the block. */
 FN_801F70D0_RETURN fn_801F70D0(void *arg0, int arg1) {
@@ -1510,7 +1510,7 @@ FN_801F70D0_RETURN fn_801F70D0(void *arg0, int arg1) {
         i = 0;
         goto check;
     loop:
-        fn_801F639C(entry);
+        releaseClothEntry(entry);
         entry = (char *)entry + 0x48;
         i++;
     check:
