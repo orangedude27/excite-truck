@@ -82,12 +82,14 @@ public:
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" {
-struct Queue80145D8C {
+/* Overlay-editor layout queue: a fixed-capacity array of layout pointers. */
+struct OverlayLayoutQueue {
     void **data;
     s32 count;
     s32 capacity;
 };
-extern Queue80145D8C sOverlayLayoutQueue;
+#define Queue80145D8C OverlayLayoutQueue
+extern OverlayLayoutQueue sOverlayLayoutQueue;
 extern char lbl_8032CEC8[];
 __declspec(section ".sdata") extern char lbl_80559E14[6];
 void Abend_Log(const char *);
