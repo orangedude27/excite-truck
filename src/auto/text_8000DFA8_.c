@@ -634,26 +634,28 @@ void drawCountdownTimer(void) {
 }
 
 #pragma scheduling invalid_target
-void drawContinuePromptBacking(f32 arg0, f32 arg1, f32 arg2) {
+void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
+    /* Draws the backing bar behind the Continue prompt: a small left cap
+       (art index 4) followed by a full-width body bar (art index 5). */
     extern f32 getPictureHeight(s32, s32);
     extern s32 lbl_8055D4CC;
     extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;
     extern void fn_80010E94(f32, f32, f32, f32, s32, s32);
-    f32 temp_f31;
-    f32 temp_f30;
-    f32 temp_f29;
-    f32 temp_f3;
-    f32 temp;
+    f32 thickness;
+    f32 drawX;
+    f32 drawY;
+    f32 scaledHeight;
+    f32 midY;
 
-    arg1 += gFloatOne;
-    temp_f3 = getPictureHeight(lbl_8055D4CC, 4);
-    temp_f3 = temp_f3 * arg2;
-    temp = arg1 + (temp_f3 * gFloatHalf);
-    temp_f31 = lbl_805602F8 + temp_f3;
-    temp_f29 = lbl_80560290 + temp;
-    temp_f30 = arg0 - lbl_80560290;
-    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 4, temp_f30, temp_f29, temp_f31, temp_f31);
-    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 5, temp_f30 + temp_f31, temp_f29, lbl_805602FC, temp_f31);
+    yPos += gFloatOne;
+    scaledHeight = getPictureHeight(lbl_8055D4CC, 4);
+    scaledHeight = scaledHeight * scale;
+    midY = yPos + (scaledHeight * gFloatHalf);
+    thickness = lbl_805602F8 + scaledHeight;
+    drawY = lbl_80560290 + midY;
+    drawX = xPos - lbl_80560290;
+    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 4, drawX, drawY, thickness, thickness);
+    ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4D0, 5, drawX + thickness, drawY, lbl_805602FC, thickness);
 }
 
 #pragma push
