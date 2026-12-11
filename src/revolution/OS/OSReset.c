@@ -190,12 +190,12 @@ void OSShutdownSystem(void) {
 
 extern u8 OSGetAppType(void);
 extern void __ESRelaunchTitle(void); /* relaunch the current title through ES */
-extern void fn_80052390(u32, u32); /* boot a DOL image: (dolOffset, restartCode) */
-extern u32 lbl_8055DA78[2]; /* restart code for fn_80052390 (zero in this build) */
+extern void fn_80052390(u32, u32); /* boot a DOL image: (restartCode, dolOffset) */
+extern u32 lbl_8055DA78[2]; /* DOL offset booted on the restart path (zero in this build) */
 
-/* Hot-reset the console: stop recording, then relaunch the title, boot a DOL
-   with dolOffset, or plain-reset depending on the running app's type. */
-void OSRestartSystem(u32 dolOffset) {
+/* Restart the console with resetCode: stop recording, then relaunch the title,
+   boot a DOL, or plain-reset depending on the running app's type. */
+void OSRestartSystem(u32 resetCode) {
     u8 flag;
 
     flag = OSGetAppType();
@@ -211,7 +211,7 @@ void OSRestartSystem(u32 dolOffset) {
         OSDisableScheduler();
         __OSShutdownDevices(4);
         OSEnableScheduler();
-        fn_80052390(dolOffset, lbl_8055DA78[0]);
+        fn_80052390(resetCode, lbl_8055DA78[0]);
     }
 
     OSDisableScheduler();
