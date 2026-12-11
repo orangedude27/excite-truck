@@ -2070,8 +2070,8 @@ extern s32 loadFontTexture(void *);
 extern "C" void *createBetamaster(void) {
     class LfoObj {
     public:
-        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+        virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual f64 eval(void *, f32);
     };
     class Manager {
@@ -2085,7 +2085,7 @@ extern "C" void *createBetamaster(void) {
     s32 raw = operatorNew(0xFE8, strings + 0x3D4);
     u8 *obj = (u8 *)raw;
     if (obj != 0) {
-        u32 *vtables = (u32 *)betamasterVTable;
+        register u32 *vtables = (u32 *)betamasterVTable;
         *(u32 **)(obj + 0x0) = vtables;
         u32 *table1 = vtables + 0x40;
         void *initFn = initGrowcoinArrayEntry;
@@ -2093,8 +2093,8 @@ extern "C" void *createBetamaster(void) {
         u32 *table2 = vtables + 0x47;
         void *cleanupFn = destroyGrowcoinArray;
         *(u32 **)(obj + 0x8) = table2;
-        *(u32 **)(obj + 0xC) = vtables + 0x4C;
         *(u8 * *)(obj + 0x14) = obj + 0x20;
+        *(u32 **)(obj + 0xC) = vtables + 0x4C;
         *(s32 *)(obj + 0x1C) = 0x80;
         *(s32 *)(obj + 0x18) = 0;
         *(u8 * *)(obj + 0x220) = obj + 0x22C;
@@ -2118,7 +2118,7 @@ extern "C" void *createBetamaster(void) {
         *(f32 *)(obj + 0x8D4) = lbl_80561648;
         obj[0x8E4] = 0;
         u8 *res = *(u8 * *)(obj + 0x8E8);
-        if (res != 0) { res[0x4A] = 1; res[0x4C] = 0; }
+        if (res) { res[0x4A] = 1; res[0x4C] = 0; }
         res = *(u8 * *)(obj + 0x8EC);
         if (res != 0) { res[0x4A] = 1; res[0x4C] = 0; }
         obj[0x8F0] = 0;
@@ -2135,13 +2135,14 @@ extern "C" void *createBetamaster(void) {
         betamasterInstance = obj;
         raceLayout1P = createSaveObject(strings + 0x424);
         raceLayout2P = createSaveObject(strings + 0x430);
-        lbl_8055E240 = createSaveObject(isWidescreenMode() == 0 ? strings + 0x458 : strings + 0x440);
+        u8 *wideName = isWidescreenMode() == 0 ? strings + 0x458 : strings + 0x440;
+        lbl_8055E240 = createSaveObject(wideName);
         lbl_8055E244 = createSaveObject(strings + 0x46C);
         lbl_8055E248 = createSaveObject(strings + 0x478);
         obj[0x9E0] = 0;
         *(s32 *)(obj + 0xFE4) = 0;
         if (obj != 0) fn_801777CC(obj + 4);
-        if (obj != 0) fn_801D0590(obj + 8);
+        if (obj) fn_801D0590(obj + 8);
         if (obj != 0) fn_801D0800(obj + 0xC);
         *(void * *)(obj + 0x444) = createSoundObject(strings + 0x488, 1);
         *(void * *)(obj + 0x448) = createSoundObject(strings + 0x498, 1);
@@ -2534,7 +2535,7 @@ extern "C" void fn_80167838(void);
 extern "C" void shutdownModelSubsystem(void);
 extern "C" void teardownPickupManager(void);
 extern "C" void unregisterPhysicsListener(void *obj);
-extern "C" void fn_801D05B4(void *obj);
+extern "C" void removeFromDispatchList(void *obj);
 extern "C" void fn_801D0824(void *obj);
 extern "C" s32 lbl_8055E258;
 extern "C" s32 lbl_80559ED0;
@@ -2653,7 +2654,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         if (object) { if (object) object->destroy(1); }
         /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
         subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
-        subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
+        subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
         betamasterInstance = 0;
@@ -2721,7 +2722,7 @@ static inline void DeleteItem8014E9C4(char *item) {
 extern "C" void releaseTextureRef(s32);
 extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
-extern "C" void unregisterPhysicsListener(void *), fn_801D05B4(void *), fn_801D0824(void *);
+extern "C" void unregisterPhysicsListener(void *), removeFromDispatchList(void *), fn_801D0824(void *);
 /* pointer array member (data, count, capacity) */
 struct PtrArray8014E9C4 { void **data; s32 count; s32 capacity; };
 static inline void FreeAll8014E9C4(PtrArray8014E9C4 *a) {
@@ -2824,7 +2825,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         if (object) { if (object) object->destroy(1); }
         /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
         subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
-        subObject = master; if (master) subObject = master+8; fn_801D05B4(subObject);
+        subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
         betamasterInstance = 0;

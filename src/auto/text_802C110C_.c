@@ -17,7 +17,7 @@ extern void *memset(void *, int, unsigned int);
 void updateTreeHits(void);
 void fn_802C1A08(void);
 extern void freeNewArrayBlock(int);
-extern void fn_801D05B4(void *);
+extern void removeFromDispatchList(void *);
 extern void fn_801D0824(void *);
 extern void returnTreeHitPose(void *);
 extern int Abend_Panic(const char *);
@@ -231,7 +231,7 @@ void fn_802C13A4(void) {
     int classIndex;
     int dropsBuffer;
 
-    fn_801D05B4(&lbl_8055FB40);
+    removeFromDispatchList(&lbl_8055FB40);
     listenerCheck = (int)&lbl_8055FB40;
     listenerSubobject = (char *)&lbl_8055FB40;
     if (listenerCheck != 0)

@@ -5,7 +5,7 @@
 
 /* The game's two listener lists.  An object hands one of its sub-objects to
    fn_801D0590 (sDispatchList) or fn_801D0800 (lbl_8043870C) to be called later,
-   and takes it back out with fn_801D05B4 / fn_801D0824 when it goes away; the
+   and takes it back out with removeFromDispatchList / fn_801D0824 when it goes away; the
    rest of this file is the loops that walk one list and call one of every
    entry's virtual functions.  The order of the entries means nothing: removing
    an entry just moves the last one into its slot. */
@@ -70,7 +70,7 @@ static inline void DispatchList_RemoveAt1(int index) {
 /* Take an object out of the first listener list, the counterpart of fn_801D0590:
  * find it, then let the list's last entry move into the slot it frees.  An
  * object that is not in the list is left alone. */
-void fn_801D05B4(void *obj) {
+void removeFromDispatchList(void *obj) {
     int index = DispatchList_Find1(obj);
     if (index == -1) return;
     DispatchList_RemoveAt1(index);
