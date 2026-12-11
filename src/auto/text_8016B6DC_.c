@@ -12,7 +12,7 @@ extern InitObj lbl_804302E0[];
 extern __declspec(section ".sdata") char lbl_8055E358[];
 extern __declspec(section ".sdata") int lbl_8055E360;
 void fn_8000D838(char *);
-void fn_8016B79C(void);
+void destroyModelEntryContainer(void);
 void fn_8016B834(void);
 void fn_8016B8CC(void);
 void __register_global_object(InitObj *, void (*)(void), InitObj *);
@@ -50,5 +50,5 @@ void fn_8016B6DC(void) {
     obj->unk4 = zero;
     obj->unk14 = zero;
     obj->unk10 = zero;
-    __register_global_object(obj, fn_8016B79C, (InitObj *)(base + 0x50));
+    __register_global_object(obj, destroyModelEntryContainer, (InitObj *)(base + 0x50));
 }

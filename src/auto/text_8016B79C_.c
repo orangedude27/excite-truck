@@ -152,7 +152,7 @@ public:
 };
 #pragma cplusplus reset
 /* Destroy/clear this object: run element destructor on owned array, reset fields, and optionally delete. */
-void *fn_8016B79C(void *obj, s32 deleteFlag) {
+void *destroyModelEntryContainer(void *obj, s32 deleteFlag) {
     if (obj != 0) {
         s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
         if (ownedArray != 0) {
