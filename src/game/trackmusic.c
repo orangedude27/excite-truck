@@ -240,10 +240,10 @@ void trackMusicShufflePlayOrder(void)
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
-/* Rebuild the track-music list from the dash's scanned songs (up to the buffer capacity), then recompute the shuffled play order. */ void trackMusicRebuildSongList(void) {
-    /* Rebuild the track-music list from the dash's scanned music table - one
-       path per scanned song, as many as the list's buffer holds - and rebuild
-       the shuffled play order from the new count. */
+/* Rebuild the track-music list from the dash's scanned music table - one
+   path per scanned song, as many as the list's buffer holds - and rebuild
+   the shuffled play order from the new count. */
+void trackMusicRebuildSongList(void) {
     long capacity;
     long limit;
     long i;
