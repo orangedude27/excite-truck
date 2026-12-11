@@ -63,7 +63,7 @@ extern "C" f32 lbl_80563508;
 extern "C" f32 lbl_8056350C;
 extern "C" void *gLocaleInfo;
 
-extern "C" void fn_8022375C(void);
+extern "C" void notifySelectionChanged(void);
 
 extern "C" u8 lbl_8033DA84[];
 extern "C" char lbl_8033E4DC[];
@@ -6602,7 +6602,7 @@ next:
     *(f32 *)(obj + 0x40C) = resetValue;
     *(f32 *)(obj + 0x408) = lastValue;
     *(u8 *)(obj + 0x41C) = zero;
-    ((void (*)(void *))fn_8022375C)(obj);
+    ((void (*)(void *))notifySelectionChanged)(obj);
     return obj;
 }
 
@@ -6634,7 +6634,7 @@ extern "C" void *fn_80223208(void *self, unsigned int deletingFlag) {
 extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
 
 extern "C" s32 fn_802236C8(void *, s32);
-extern "C" void fn_8022375C(void);
+extern "C" void notifySelectionChanged(void);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_805634F4;
 extern "C" f32 lbl_80563534;
@@ -6732,14 +6732,14 @@ extern "C" void selectNextEnabledItem(void *arg0) {
     for (step = 1, nextIndex = curIndex + 1; nextIndex < itemCount; step++, nextIndex++) {
         if (*(u8 *)(step + baseAddr + 0x2D0) != 0) {
             *pSelectedIndex += step;
-            ((void (*)(void *))fn_8022375C)(arg0);
+            ((void (*)(void *))notifySelectionChanged)(arg0);
             return;
         }
     }
     for (step = curIndex; step > 0; step--) {
         if (((u8 *)arg0)[curIndex - step + 0x2D0] != 0) {
             *pSelectedIndex -= step;
-            ((void (*)(void *))fn_8022375C)(arg0);
+            ((void (*)(void *))notifySelectionChanged)(arg0);
             return;
         }
     }
@@ -6757,7 +6757,7 @@ search_backward_body:
         u8 *entry = (u8 *)list + (selectedIndex - step);
         if (entry[0x2D0] != 0) {
             *selectedIndexPtr -= step;
-            ((void (*)(void *))fn_8022375C)(list);
+            ((void (*)(void *))notifySelectionChanged)(list);
             return;
         }
     }
@@ -6773,13 +6773,13 @@ search_backward_cond:
         u8 *entry = (u8 *)((u32)offset + (u32)selectedEntry);
         if (entry[0x2D0]) {
             *selectedIndexPtr += offset;
-            ((void (*)(void *))fn_8022375C)(list);
+            ((void (*)(void *))notifySelectionChanged)(list);
             return;
         }
     }
 }
 #pragma opt_common_subs reset
-extern "C" void fn_8022375C(void);
+extern "C" void notifySelectionChanged(void);
 extern "C" void selectNextEnabledItem(void *);
 extern "C" void fn_80223644(void *);
 /* Returns a display/color code for entry arg1: special value when disabled (0x41C), highlight when it's the selected entry (0x2CC) and the marker (0x414) matches, otherwise enabled/disabled based on flag at 0x2D0. */
@@ -6805,7 +6805,7 @@ extern "C" void fn_80223728(void *menu) {
 
 /* No-op hook: the text/menu widget code forwards its object here after
  * resetting the tracked values at +0x408..+0x41C; this build ignores it. */
-extern "C" void fn_8022375C(void) {
+extern "C" void notifySelectionChanged(void) {
 }
 
 extern "C" s32 fn_80223760(void *arg0, s32 arg1) {
