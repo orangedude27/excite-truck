@@ -735,7 +735,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
 #pragma cplusplus reset
 #pragma pop
 
-void setControlBindingEntryName(void *arg0) {
+/* Write a control binding entry's display name into its 0x14-byte buffer at +0x14: from the binding named by its index at +0x10, or the empty gNothingLabel when the index is -1. */ void setControlBindingEntryName(void *entry) {
     /* Fill the object's 0x14-byte name buffer at +0x14 from its name index at +0x10, or copy a default empty string when the index is -1. */
     struct NameInfo {
         int unk0;
@@ -748,10 +748,10 @@ void setControlBindingEntryName(void *arg0) {
     int remaining;
     unsigned char *dst;
 
-    if (*(int *)((char *)arg0 + 0x10) == -1) {
+    if (*(int *)((char *)entry + 0x10) == -1) {
         src = (unsigned char *)gNothingLabel;
         remaining = 0x14;
-        dst = (unsigned char *)arg0 + 0x14;
+        dst = (unsigned char *)entry + 0x14;
         goto copy;
     check_count:
         remaining--;
@@ -769,8 +769,8 @@ void setControlBindingEntryName(void *arg0) {
 
     nameInfo.unk4 = 0;
     nameInfo.unkC = 0;
-    fn_801A9050(&nameInfo, *(int *)((char *)arg0 + 0x10));
-    writeControlBindingText((char *)arg0 + 0x14, 0x14, &nameInfo);
+    fn_801A9050(&nameInfo, *(int *)((char *)entry + 0x10));
+    writeControlBindingText((char *)entry + 0x14, 0x14, &nameInfo);
 }
 
 int fn_8023E3D8(int arg0, int arg1)
