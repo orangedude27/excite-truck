@@ -11,18 +11,17 @@ extern int __cntlzw(unsigned int);
 extern int fn_800251B0(void);
 extern double lbl_80560570;
 extern int __cntlzw(unsigned int);
-extern unsigned long long fn_8002FE08(double);
+extern unsigned long long doubleToUint64(double);
 #pragma use_lmw_stmw off
-void __num2dec_internal(decimal *arg0, double value) {
+void __num2dec_internal(decimal *out, double value) {
     int exponent;
     int bitCount;
     double fraction;
     decimal integer;
     decimal power;
     unsigned int *words;
-    register decimal *out = arg0;
-    struct { signed char value; } sign;
     struct { int value; } shift;
+    struct { signed char value; } sign;
 
     sign.value = (signed char)(fn_800251B0() != 0);
     if (lbl_80560570 == value) {

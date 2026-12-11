@@ -531,7 +531,7 @@ lbl_8002FDF0:
     // clang-format on
 }
 
-asm u64 fn_8002FE08(f64 x) {
+asm u64 doubleToUint64(f64 x) {
     // clang-format off
     nofralloc
 
