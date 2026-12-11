@@ -87,7 +87,7 @@ void fn_801A63F4(void *outVec, void *aVec, void *bVec, void *tVec) {
     out[0] = aX + tX * (bX - aX);
 }
 
-/* One control point of the spline this object evaluates: fn_801A6484 default-
+/* One control point of the spline this object evaluates: constructNetCar default-
    constructs an array of four of them at +0x2708, and fn_801A69F4 reads the
    first (+0x2708) and last (+0x272C) as the ends of the segment in play. */
 typedef struct {
@@ -105,7 +105,7 @@ void *fn_801A644C(void *point) {
 }
 #pragma dont_inline off
 
-void *fn_801A6484(void *arg0) {
+void *constructNetCar(void *arg0) {
     /* Initialize this object: run base init, set vtable, clear embedded
      * 0xC-byte entries at +0x2708..+0x272C, and create/store its netcar task. */
     char *end;
@@ -128,7 +128,7 @@ void *fn_801A6484(void *arg0) {
     return arg0;
 }
 
-/* No-op element callback: fn_801A6484 passes this as the initializer to
+/* No-op element callback: constructNetCar passes this as the initializer to
  * constructNewArray when creating the object's task array at +0x2700.  It leaves
  * each element untouched. */
 void fn_801A6520(void) {
@@ -285,7 +285,7 @@ extern int defaultProxer;
 #pragma cplusplus on
 /* Per-frame update of a camera that follows a move record.
  *
- * The camera (the object fn_801A6484 builds) keeps:
+ * The camera (the object constructNetCar builds) keeps:
  *   0x3C    its pose, a 3x4 matrix the node is drawn with; 0x2744 the pose a
  *             finished move hands back for it
  *   0x118, 0x124
@@ -915,7 +915,7 @@ extern float PSVECDotProduct(void *, void *);
 #pragma scheduling reset
 /* Blend parameters of the camera's move-following update.
  *
- * The camera (the object fn_801A6484 builds) is updated with four blend
+ * The camera (the object constructNetCar builds) is updated with four blend
  * parameters that updateCameraImmediately reads back from here, the first of them the
  * factor between the camera's own pose and the pose the move record hands
  * back.  When the camera has no move to follow - the game state at 0x2610 is

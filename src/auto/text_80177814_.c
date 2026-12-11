@@ -23,7 +23,7 @@ void fn_80179EE8(void*, unsigned int);
 void fn_80128668(void*);
 extern unsigned char fourCCScratch;
 extern long operatorNew(long, void *);
-extern long fn_801A6484(void);
+extern long constructNetCar(void);
 extern unsigned char lbl_8055A304;
 void fn_801DCEC8(int arg0, float arg1);
 void fn_801DCEDC(int arg0, float arg1);
@@ -522,7 +522,7 @@ unsigned char *fourCCToString(long code) {
 void fn_80178224(void) {
     /* Log a "NetCar" debug event (id 0x2780) via the ring buffer; if accepted, construct the NetCar task object. */
     if (operatorNew(0x2780, &lbl_8055A304) != 0)
-        fn_801A6484();
+        constructNetCar();
 }
 
 #pragma scheduling on
@@ -1930,7 +1930,7 @@ int fn_80179CB0(void) {
 extern unsigned char fourCCScratch;
 extern unsigned char lbl_8055A304;
 extern long operatorNew(long, void *);
-extern long fn_801A6484(void);
+extern long constructNetCar(void);
 extern unsigned char lbl_8055E45E;
 extern long fn_8017873C(long *, long, long, long, long);
 extern long lbl_80430850[];
