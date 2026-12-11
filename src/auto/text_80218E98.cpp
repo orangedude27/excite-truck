@@ -8546,6 +8546,11 @@ extern "C" void *constructRotImage(void *obj, void *resource) {
     #undef ROT_IMAGE_HALF
 }
 
+/* fn_80128668 frees a C++ "new" object via MemFreeRing (alloc source id 3).
+ * A project-wide rename is blocked (265 units reference it, over the 15-unit
+ * limit), so alias it locally, matching src/auto/text_80179D08_.c. */
+#define freeCppObject fn_80128668
+
 /* Deleting destructor of the RotImage widget: release its identity UI region
  * (+0x248) and image art (+0x244), clear both fields, run the base widget
  * destructor, and free the object when deleting. */
