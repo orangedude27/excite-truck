@@ -3810,9 +3810,8 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
     return score;
 }
 #pragma pop
-/* If +0x264 is set, updates via finalizeBonusAccumulator with the adjusted param; then if the
-   last entry's id is valid and state/mode checks pass, triggers event 6. */
-/* End the rings bonus: run the pre-hook, finalize the banked value when active, and bank the last record's scored count into the "rings" lifetime counter (event 6) for single-player runs that are not replay playback. */ extern "C" void endRingsBonus(void* tracker, void* player) {
+/* End the rings bonus: run the pre-hook, finalize the banked value when active, and bank the last record's scored count into the "rings" lifetime counter (event 6) for single-player runs that are not replay playback. */
+extern "C" void endRingsBonus(void* tracker, void* player) {
     void* hookedPlayer = player;
     noopTrackerPreHook(&hookedPlayer);
     if (*(s32*)((u8*)tracker + 0x264) > 0) {
