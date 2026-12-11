@@ -43,6 +43,8 @@ typedef struct {
     Entry28* ptr10;
     s32 cap;
 } Ctr804302F0;
+/* Readable alias: dynamic array of model entries (flag, name, handle, model at +0x20). */
+typedef Ctr804302F0 ModelEntryPool;
 extern void* fn_8000AC38(void);
 extern s32 constructNewArray(void*, void*, void*, s32, s32);
 extern s32 operatorNewArray(s32, void*);
