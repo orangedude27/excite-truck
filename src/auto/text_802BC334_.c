@@ -538,10 +538,14 @@ extern "C" void fn_802BCBDC(void) {
 #pragma push
 #pragma scheduling off
 extern "C" void finalizeTreeVolumes(void) {
+    /* Tree-volume subsystem finalizer (the Subsystem_Finalize step of fn_802BDC60):
+       release every TreeVolume's treelist wrapper (+0x58), far model (+0x18) and its
+       light texture (+0x20), near model (+8) and its texture (+0x10), then clear the
+       list count and release the tree value file fn_802BCBDC loaded. */
     char *entry;
     int offset;
     int i;
-    void *file;
+    void *valueFile;
     int *count = (int *)((char *)&sTreeVolumeList + 4);
     i = 0;
     offset = 0;
@@ -556,10 +560,10 @@ extern "C" void finalizeTreeVolumes(void) {
         *(int *)(entry + 8) = 0;
         offset += 0x60;
     }
-    file = sTreeValueFile;
+    valueFile = sTreeValueFile;
     *count = 0;
-    if (file != 0) {
-        releaseValueFile(file);
+    if (valueFile != 0) {
+        releaseValueFile(valueFile);
         sTreeValueFile = 0;
     }
 }
