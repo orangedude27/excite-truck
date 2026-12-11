@@ -1237,7 +1237,7 @@ void* getTrackMusicSongCount(void) {
 
 /* Returns the music-file path stored at +0x408 of scanned music entry
  * `index` (each entry of lbl_8052E658 is 0x610 bytes). */
-char *fn_802EC104(int index) {
+char *getScannedSongPath(int index) {
     return lbl_8052E658 + index * 0x610 + 0x408;
 }
 
