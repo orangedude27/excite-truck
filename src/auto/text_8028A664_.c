@@ -87,7 +87,7 @@ extern f64 lbl_805643C8;
 extern f32 getGameTimeSeconds(void);
 extern s32 fxSpawnQueue[];
 
-/* Queue of live explosion-effect instances, at fxSpawnQueue. fn_8028AA6C
+/* Queue of live explosion-effect instances, at fxSpawnQueue. queueExplosionSpawn
    appends one per explosion (fn_8028BA44's callback), updateExplosionSpawns plays and
    retires them; all 16 slots plus the count are cleared on init. */
 struct FxSpawn {
@@ -222,7 +222,7 @@ extern void fn_8028BFEC(s32);
 extern void updateGlassShards(s32);
 
 extern void fn_80288A70(void *, f32 *, f32);
-extern void fn_8028AA6C(void *, s32, f32);
+extern void queueExplosionSpawn(void *, s32, f32);
 extern s32 explosionSequence;
 extern f32 kScalarZero;
 
@@ -400,7 +400,7 @@ extern "C" void fn_8028A9F4(void) {
         slot = (void **)((u8 *)slot + 0x10);
     } while (slotIndex < 8);
 }
-void fn_8028AA6C(void *pos, s32 sequence, f32 unused) {
+void queueExplosionSpawn(void *pos, s32 sequence, f32 unused) {
     /* Append an explosion spawn entry (time, world position, sequence) to the FX spawn queue at fxSpawnQueue if there is space. */
     if (sequence != 0 && (u32)fxSpawnQueue[0x50] < 0x10U) {
         f32 spawnTime = getGameTimeSeconds();
@@ -916,7 +916,7 @@ s32 fn_8028BA44(void *arg0) {
     ((void (*)(void *, f32 *, f32))fn_80288A70)(arg0, &locals.sp8, *(f32 *)((u8 *)arg0 + 0xC));
     val = *(f32 *)((u8 *)arg0 + 0xC);
     gval = explosionSequence;
-    fn_8028AA6C(arg0, gval, val);
+    queueExplosionSpawn(arg0, gval, val);
     return 0x14;
 }
 #pragma pop
