@@ -3129,7 +3129,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
   *((f32 *) (((u8 *) arg0) + 0xC0)) = 0.0f;
   return arg0;
 }
-extern "C" void fn_8019F6F0(void *arg0) {
+extern "C" void resetShapeCache(void *arg0) {
     /* Reset object fields by reinitializing its base state and zeroing the float block at +0x64..+0xC0. */
     f32 zeroValue;
 
