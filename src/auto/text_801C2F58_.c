@@ -82,7 +82,7 @@ extern void fn_801C80E8(void);
 extern void fn_801C811C(void);
 extern void fn_801C8150(void);
 extern void moveTimelineSelectionUp(void);
-extern void fn_801C7480(void);
+extern void moveTimelineSelectionDown(void);
 extern void confirmTimelineTimeEdit(void);
 extern void applyTimelineTimeOffset(void);
 extern void fn_801C84E0(void);
@@ -1886,7 +1886,7 @@ void fn_801C7394(void) {
  * one entered were recorded at the same time (floatsNearlyEqual compares the entry
  * times), their ranks at +0x4 are swapped so the player's order wins over the
  * stored one, and the table is re-sorted the way its writers do. */
-void fn_801C7480(void) {
+void moveTimelineSelectionDown(void) {
     typedef struct TimelineEntry {
         f32 time; /* +0x0: sort key of the entry */
         s32 rank; /* +0x4: order among entries sharing the time */
@@ -3135,7 +3135,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xb0)));
   items[1].name = (void *) (base + 0x918);
-  items[1].callback = (void *) fn_801C7480;
+  items[1].callback = (void *) moveTimelineSelectionDown;
   items[1].id = 0xb;
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xb0)));
