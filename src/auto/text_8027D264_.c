@@ -861,7 +861,7 @@ extern void resetPlayerDriver(int arg0);
 extern void fn_802840F4(void);
 extern void fn_802840F8(void);
 extern int fn_802840FC(int *arg0, void *arg1, unsigned char *arg2);
-extern int fn_8027BAB8(void *arg0);
+extern int areAllListEntriesValid(void *arg0);
 extern int getUnlockableValue(void *arg0);
 extern int fn_8001931C(void *arg0);
 extern int fn_800194C8(void);
@@ -963,7 +963,7 @@ int __repair_phase_bab1;
       t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
       t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
       chain28_1 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
-      __repair_phase_bab1 = fn_8027BAB8(list);
+      __repair_phase_bab1 = areAllListEntriesValid(list);
       info = (int) getVehicleByNumber(sp10);
       flag29 = 0;
       flagCheck = !((*((int *) (((char *) info) + 0xA0))) & 2);
@@ -1052,7 +1052,7 @@ int __repair_phase_bab1;
           chain20 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0);
           t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
           chain28b = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x28))))(t0);
-          idx14 = fn_8027BAB8(list);
+          idx14 = areAllListEntriesValid(list);
           flagSecond = 1;
           for (j16 = 0; j16 < ((int (*)(void *)) (*((void **) (((char *) (*((void **) list))) + 0xC))))(list); j16++)
           {

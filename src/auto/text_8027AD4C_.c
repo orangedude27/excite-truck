@@ -23,7 +23,7 @@ long fn_8027B8E4(void *, long);
 void *getPlayerGroupSlot(void *);
 long fn_8027B984(void *, long);
 long fn_8027BA24(void *);
-long fn_8027BAB8(void *);
+long areAllListEntriesValid(void *);
 void fn_8027AF94(void *);
 void resetContainerEntries(void *);
 long releaseValueFile(long);
@@ -671,7 +671,7 @@ long fn_8027B8E4(void *groupIndex, long player) {
 #define CurrentPlayer getCurrentIdentSlot
 #define SetCurrentPlayer selectIdentSlot
 #define CurrentPlayerGroupList getPlayerGroupSlot
-#define AreAllEntriesValid fn_8027BAB8
+#define AreAllEntriesValid areAllListEntriesValid
     long savedPlayer;
     long allValid;
     savedPlayer = CurrentPlayer();
@@ -705,7 +705,7 @@ long fn_8027B984(void *listIndex, long player) {
     long allValid;
     savedPlayer = getCurrentIdentSlot();
     selectIdentSlot(player);
-    allValid = fn_8027BAB8(fn_8027B878((long)listIndex));
+    allValid = areAllListEntriesValid(fn_8027B878((long)listIndex));
     selectIdentSlot(savedPlayer);
     return allValid;
 }
@@ -734,7 +734,7 @@ extern "C" long fn_8027BA24(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Return 1 if every item in the list reports valid, otherwise 0. */
-extern "C" long fn_8027BAB8(void *list) {
+extern "C" long areAllListEntriesValid(void *list) {
     long i = 0;
     while (i < ((Fn8027BA24List *)list)->count()) {
         if (((Fn8027BAB8Item *)((Fn8027BA24List *)list)->item(i))->valid() == 0)
