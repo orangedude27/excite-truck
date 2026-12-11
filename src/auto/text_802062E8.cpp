@@ -1101,14 +1101,14 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80207748(
 }
 
 #pragma scheduling on
-extern "C" void *createSound3D(int arg0, int arg1, int arg2, int arg3) {
+extern "C" void *createSound3D(int soundName, int soundClass, int position, int velocity) {
     /* Allocate and initialize a Sound3D object (0x78 bytes, pool tag
      * lbl_8055B4C0 "Sound3D"); if initialization yields no inner handle at
      * +0xC, destroy and return NULL. */
     struct Callback { virtual ~Callback(); };
     void *obj = allocSound3DPoolObject(0x78, lbl_8055B4C0);
     if (obj != 0)
-        obj = initSound3D(obj, arg0, arg1, arg2, arg3);
+        obj = initSound3D(obj, soundName, soundClass, position, velocity);
     if (obj != 0 && *(int *)((char *)obj + 0xC) == 0) {
         delete (Callback *)obj;
         obj = 0;
