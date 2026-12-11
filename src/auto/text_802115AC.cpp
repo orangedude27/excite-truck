@@ -2647,20 +2647,20 @@ extern "C" void stampGetOffsets(s32, s32 *, s32 *);
 extern "C" s32 stampGetWidth(s32);
 extern "C" s32 stampGetHeight(s32);
 #pragma use_lmw_stmw off
-extern "C" void getStampLocalRect(void *arg0, s32 x, s32 y,
+extern "C" void getStampLocalRect(void *self, s32 x, s32 y,
                             s32 *outLeft, s32 *outTop, s32 *outRight, s32 *outBottom,
                             s32 unused) {
-    /* Compute a local-space rect for the canvas/object at arg0+4 from point
-     * (x,y): get its origin, output left/top relative to it in outLeft/outTop,
-     * and right/bottom in outRight/outBottom by adding its width/height. */
+    /* Compute a local-space rect for the stamp at self+4 from point (x,y): get
+     * its draw origin, output left/top relative to it in outLeft/outTop, and
+     * right/bottom in outRight/outBottom by adding the stamp's width/height. */
     s32 originX = 0;
     s32 originY = 0;
 
-    stampGetOffsets(*(s32 *)((u8 *)arg0 + 4), &originX, &originY);
+    stampGetOffsets(*(s32 *)((u8 *)self + 4), &originX, &originY);
     *outLeft = x - originX;
     *outTop = y - originY;
-    *outRight = *outLeft + stampGetWidth(*(s32 *)((u8 *)arg0 + 4));
-    *outBottom = *outTop + stampGetHeight(*(s32 *)((u8 *)arg0 + 4));
+    *outRight = *outLeft + stampGetWidth(*(s32 *)((u8 *)self + 4));
+    *outBottom = *outTop + stampGetHeight(*(s32 *)((u8 *)self + 4));
 }
 #pragma use_lmw_stmw reset
 typedef struct CanvasHandleObj {
