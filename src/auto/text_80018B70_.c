@@ -542,21 +542,22 @@ s32 fn_800194CC(void) {
 #pragma use_lmw_stmw off
 #pragma small_data off
 #pragma scheduling invalid_target
-/* Look up the MAX_EXCITE_POINTS unlockable value in the unlockable table. */
+/* Look up the MAX_EXCITE_POINTS unlockable value in the unlockable table;
+ * panic with the not-found message if no entry matches. */
 int getMaxExcitePoints(s32 unused) {
     register s32 offset;
     register const char *target;
     register s32 i;
     register const char *entry;
 
-    target = lbl_802FD2F4;
-    for (i = 0, offset = 0; i < *(volatile s32 *)(lbl_80357E0C + 4); offset += 0x14, i++) {
-        entry = *(const char **)((u8 *)*(void **)lbl_80357E0C + offset);
+    target = sUnlockableMaxExcitePointsName;
+    for (i = 0, offset = 0; i < *(volatile s32 *)(sUnlockableTable + 4); offset += 0x14, i++) {
+        entry = *(const char **)((u8 *)*(void **)sUnlockableTable + offset);
         if (stricmp(entry, target) == 0) {
-            return *(s32 *)((u8 *)*(void **)lbl_80357E0C + i * 0x14 + 8);
+            return *(s32 *)((u8 *)*(void **)sUnlockableTable + i * 0x14 + 8);
         }
     }
-    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD308, target);
+    ((s32 (*)(const char *, ...))Abend_Panic)(sUnlockableNotFoundFmt, target);
     return 0;
 }
 #pragma pop
