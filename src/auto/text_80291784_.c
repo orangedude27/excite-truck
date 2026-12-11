@@ -200,7 +200,6 @@ void fn_802919AC(void *list) {
 #undef getFloat
 #undef kFadeStep
 #undef kZero
-#undef gSunFlare
 #undef kBurstTex
 #undef keyRadius
 #undef querySun
