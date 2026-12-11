@@ -5829,7 +5829,7 @@ void fn_80155FD4(void *arg0, const char *fmt, ...) {
 }
 
 /* Format a string into the buffer at arg0 + 0xA4 using printf-style arguments. */
-void fn_80156064(void *arg0, const char *fmt, ...) {
+void formatObjectText(void *arg0, const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
     vsprintf((char *)arg0 + 0xA4, fmt, args);
