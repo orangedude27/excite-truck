@@ -13,7 +13,7 @@ extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
-extern void *fn_80016510(int);
+extern void *getVehicleByIndex(int);
 extern int stricmp(const char *, const char *);
 /* One line of a debug menu passed to runDescriptorUiFlow: label, kind (2 int, 3 string, 5 object,
    6 action, 8 callback), the value/callback it edits and two kind-specific words. */
@@ -251,7 +251,7 @@ extern "C" int fn_8025E678(void) {
         void set(const int *info) {
             field20 = info[1];
             field24 = *(unsigned char *)&info[2];
-            char *key = (char *)fn_80016510(info[0]);
+            char *key = (char *)getVehicleByIndex(info[0]);
             foundIdx = table->find(key + 0x2C);
             field28 = *(int *)(key + field20 * 4 + 0x64);
         }
@@ -632,7 +632,7 @@ extern "C" int fn_8025ECBC(void)
           obj300 = *((void **) (base + 0x300));
           *((int *) (((char *) obj300) + 0x20)) = tmpArr[1];
           *((unsigned char *) (((char *) obj300) + 0x24)) = *((unsigned char *) (&tmpArr[2]));
-          o1 = (Obj *) fn_80016510(tmpArr[0]);
+          o1 = (Obj *) getVehicleByIndex(tmpArr[0]);
           table = *((void **) (((char *) obj300) + 0x18));
           byteOff = 0;
           foundIdx = 0;
@@ -833,7 +833,7 @@ extern int statValueIsSet(void *);
 extern void fn_8001BD38(void *, void *, int);
 extern void formatTenthsTime(void *, int, float);
 extern void fn_8001BD54(void *, void *);
-extern void *fn_80016510(int);
+extern void *getVehicleByIndex(int);
 extern int stricmp(const char *, const char *);
 extern "C" void populateTimesScreen(void *arg0)
 {
@@ -874,7 +874,7 @@ extern "C" void populateTimesScreen(void *arg0)
         void set(const int *info) {
             field20 = info[1];
             field24 = *(unsigned char *)&info[2];
-            char *key = (char *)fn_80016510(info[0]);
+            char *key = (char *)getVehicleByIndex(info[0]);
             foundIdx = table->find(key + 0x2C);
             field28 = *(int *)(key + field20 * 4 + 0x64);
         }

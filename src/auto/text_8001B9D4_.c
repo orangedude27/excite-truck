@@ -24,7 +24,7 @@ extern void finalizeInContext(s32);
 extern void fn_8001C714(void);
 
 /* A ranking table entry's packed word (packEntryRef) taken apart by fn_8001BBBC:
- * which entry of the game's data table (fn_80016510, 0xA8 stride) the record
+ * which entry of the game's data table (getVehicleByIndex, 0xA8 stride) the record
  * belongs to, which of that entry's values at +0x64 it is, and the flag byte
  * stored with it. */
 typedef struct EntryRef {

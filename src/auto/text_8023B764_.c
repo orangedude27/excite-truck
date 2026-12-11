@@ -286,7 +286,7 @@ extern u8 lbl_8055F291;
     fn_80137C78(1);
     fn_80137C84(getInputNibble(), 0);
     driverId = *(s32 *)((u8 *)fn_80016464(0) + 4);
-    vehicleParam = *(s32 *)((u8 *)fn_80016510(*(s32 *)((u8 *)fn_80016464(0) + 0x4C)) + 4);
+    vehicleParam = *(s32 *)((u8 *)getVehicleByIndex(*(s32 *)((u8 *)fn_80016464(0) + 0x4C)) + 4);
     trackParam = *(s32 *)((u8 *)fn_80016464(0) + 0x50);
     cupIndex = 0;
     eventIndex = 0;

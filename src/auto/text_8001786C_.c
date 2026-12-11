@@ -47,7 +47,7 @@ typedef struct VehicleInfo {
  * list helpers defined below in this file. */
 #define GetBaseEntryCount         getRecordEntryCount /* records in the fixed base tables */
 #define GetBaseDriver             getBaseDriver /* DriverInfo *by index in lbl_803577F0 */
-#define GetVehicleByIndex         fn_80016510 /* VehicleInfo *by index */
+#define GetVehicleByIndex         getVehicleByIndex /* VehicleInfo *by index */
 #define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
 #define GetVehicleByNumber        fn_80016544 /* VehicleInfo *by number */
 #define SetDriverVehicleOverride  fn_800168B0 /* driver number, vehicle number */
@@ -66,7 +66,7 @@ extern const char lbl_802FD088[];
 extern s32 fn_800168B0(s32, s32);
 extern s32 getRecordEntryCount(void);
 extern void* getBaseDriver(s32);
-extern void* fn_80016510(s32);
+extern void* getVehicleByIndex(s32);
 extern void warnIfUnclassifiedVehicle(s32);
 extern char lbl_8055D564;
 extern void* gForcedEntryCount;
@@ -251,7 +251,7 @@ void buildVehicleList(void *vehicleList, s32 exclusions) {
     }
     shuffleList(vehicleList);
 }
-extern void *fn_80016510(s32);
+extern void *getVehicleByIndex(s32);
 extern void *fn_80016474(s32);
 extern void fn_80017D5C(void *);
 #pragma use_lmw_stmw off
@@ -271,7 +271,7 @@ void fn_80017C18(void *arg0, s32 *arg1)
   s32 offset;
   unsigned long target;
   entry = arg1;
-  object = fn_80016510(0);
+  object = getVehicleByIndex(0);
   cursor = object;
   i = 0;
   while (i < (*((s32 *) (((char *) object) + 0x98))))

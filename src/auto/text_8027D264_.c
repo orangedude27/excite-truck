@@ -845,7 +845,7 @@ test:
 }
 
 extern void *fn_80016464(int arg0);
-extern void *fn_80016510(void *arg0);
+extern void *getVehicleByIndex(void *arg0);
 extern void *fn_80016544(int arg0);
 extern void fn_80016970(int arg0, int arg1, int arg2, int arg3);
 extern int getCurrentIdentSlot(void);
@@ -918,7 +918,7 @@ int __repair_phase_bab1;
   cb = arg0;
   key = -1;
   spE8 = *((int *) (((char *) fn_80016464(0)) + 4));
-  sp10 = *((int *) (((char *) fn_80016510(*((void **) (((char *) fn_80016464(0)) + 0x4C)))) + 4));
+  sp10 = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) fn_80016464(0)) + 0x4C)))) + 4));
   spC = *((int *) (((char *) fn_80016464(0)) + 0x50));
   list = ((void *(*)(int)) cb)(arg1);
   fn_802840F4();

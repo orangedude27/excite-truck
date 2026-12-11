@@ -13,7 +13,7 @@ extern void *fn_80016474();
 extern unsigned char *lbl_8055D540;
 extern unsigned char *sVehicleList;
 extern int stricmp(const char *, const char *);
-extern int fn_80016510(int);
+extern int getVehicleByIndex(int);
 extern void *sVehicleSlotTable;
 extern char lbl_802FCEA8[];
 extern void *lbl_8055D538;
@@ -108,7 +108,7 @@ void* fn_80016508(void) {
 #pragma scheduling invalid_target
 /* Return the address of 0xA8-byte entry `index`: the first sVehicleCount entries live in
    the dynamic table (sVehicleList), the rest in the static table (lbl_80357960). */
-int fn_80016510(int index) {
+int getVehicleByIndex(int index) {
     extern void *sVehicleCount;
     if (index < (int)sVehicleCount)
         return (int)(sVehicleList + index * 0xA8);
@@ -153,11 +153,11 @@ void* fn_800165D4(void) {
 }
 
 /* The 0x5C-byte record whose id matches `id` (fn_80016474) holds, at +0x4C, the
- * index of a 0xA8-byte entry; return that entry's address (fn_80016510 hands
+ * index of a 0xA8-byte entry; return that entry's address (getVehicleByIndex hands
  * out entries: the first sVehicleCount of them live in the dynamic table
  * sVehicleList, the rest in the static table lbl_80357960). */
 void *fn_800165DC(int id) {
-    return (void *)fn_80016510(*(int *)((char *)fn_80016474(id) + 0x4C));
+    return (void *)getVehicleByIndex(*(int *)((char *)fn_80016474(id) + 0x4C));
 }
 
 int fn_80016604(const char *name) {
@@ -227,11 +227,11 @@ void *fn_8001675C(unsigned int mask, int matchIndex) {
 void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
 
 /* The vehicle driven by the base driver at `index`: that DriverInfo (0x5C stride, fixed
- * table lbl_803577F0) keeps the index of its VehicleInfo at +0x4C, and fn_80016510
+ * table lbl_803577F0) keeps the index of its VehicleInfo at +0x4C, and getVehicleByIndex
  * turns such an index into the record (dynamic table first, then the fixed one). */
 void *getDriverVehicle(int index) {
 #define GetDriverByIndex  getBaseDriver /* DriverInfo *by index in the fixed table */
-#define GetVehicleByIndex fn_80016510 /* VehicleInfo *by index */
+#define GetVehicleByIndex getVehicleByIndex /* VehicleInfo *by index */
     return (void *)GetVehicleByIndex(*(int *)((char *)GetDriverByIndex(index) + 0x4C));
 #undef GetVehicleByIndex
 #undef GetDriverByIndex
@@ -374,7 +374,7 @@ void fn_800169F8(const char *source, int entryIndex) {
     /* Find a matching active record in the 0x68-byte table lbl_80357C20 by id; copy its fields to out, or fall back to initDefaultVehicleTuning. */
     recordIndex = -1;
     for (driverIndex = 0; driverIndex < *(int *)&lbl_8055D554 && recordIndex == -1; driverIndex++) {
-        if (driverId == *(int *)((unsigned char *)fn_80016510(*(int *)((unsigned char *)getBaseDriver(driverIndex) + 0x4C)) + 4))
+        if (driverId == *(int *)((unsigned char *)getVehicleByIndex(*(int *)((unsigned char *)getBaseDriver(driverIndex) + 0x4C)) + 4))
             recordIndex = driverIndex;
     }
     if (recordIndex != -1) {

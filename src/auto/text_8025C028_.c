@@ -228,7 +228,7 @@ extern int getEventDisplayName(int);
 extern int getCurrentIdentSlot(void);
 extern char *getEveRecord(int);
 extern void *getContestSlotEntry(int);
-extern char *fn_80016510(int);
+extern char *getVehicleByIndex(int);
 extern void *fn_8001BB58(int, int, int, int);
 extern void fn_8001BBBC(EntryRef_8025C204 *, int);
 extern int statValueIsSet(void *);
@@ -409,7 +409,7 @@ void fn_8025C204(int arg0, int arg1) {
             fn_8001BBBC(&ref1, *(int *)((char *)recEntry + 0x10));
             ref2 = ref1;
             objs[i].f2C = ref2.c;
-            details = fn_80016510(ref2.a);
+            details = getVehicleByIndex(ref2.a);
             arr = (char **)objs[i].f18;
             k = 0;
             off = 0;

@@ -580,7 +580,7 @@ extern void *getCurrentIdentSlot(void);
 extern int getContestSlotCount(void);
 extern void *getContestSlotEntry(int);
 extern int getEveRecord(void *);
-extern void *fn_80016510(int);
+extern void *getVehicleByIndex(int);
 extern int getStatTypeName(void *);
 extern void initRecordValue(void *, void *, void *, int, int);
 extern int statValueIsSet(void *);
@@ -663,7 +663,7 @@ copy2:      *dst++=*src++; } while(dst[-1]);
         record=result;
         category=record.category;
         obj[0x438]=*(char *)&record.flags;
-        details=(char *)fn_80016510(record.id);
+        details=(char *)getVehicleByIndex(record.id);
         index=FindRecord8025(details+0x2c,*(char **)(obj+0x424));
         *(int *)(obj+0x428)=index;
         *(int *)(obj+0x430)=*(int *)(details+category*4+0x64);
@@ -728,4 +728,4 @@ check:
         goto loop;
 }
 #pragma pop
-extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *fn_80016510(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];
+extern void *getCurrentIdentSlot(void); extern int getContestSlotCount(void); extern void *getContestSlotEntry(int); extern int getEveRecord(void *); extern void *getVehicleByIndex(int); extern int getStatTypeName(void *); extern void initRecordValue(void *, void *, void *, int, int); extern int statValueIsSet(void *); extern int fn_8001BD6C(void *, void *); extern void fn_8001BD38(void *, void *, int); extern void fn_8001BD54(void *, void *); extern char *getEventDisplayName(void *); extern char *boundedSprintf(char *, int, const char *, ...); extern int stricmp(const char *, const char *); extern char lbl_8055C3E4, lbl_8055C3E8, lbl_8055C3EC, lbl_8055C3F8; extern char lbl_803456A4[];
