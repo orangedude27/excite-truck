@@ -1295,17 +1295,17 @@ extern "C" void fn_801FE77C(void* container) {
     }
 }
 
-extern "C" void updateTimedPathSpawns(void *spawners) {
+extern "C" void updateTimedPathSpawns(void *container) {
     /* Advance each timed path-spawn entry's countdown by the frame delta; when it
      * expires, spawn the prop and reschedule it with a random delay. */
-    float threshold = 0.0f;
-    PathSpawnEntry *entry = (PathSpawnEntry *)((char *)spawners + 4);
+    float expiryThreshold = 0.0f;
+    PathSpawnEntry *entry = (PathSpawnEntry *)((char *)container + 4);
     int index = 0;
-    while (index < *(int *)((char *)spawners + 0x94)) {
+    while (index < *(int *)((char *)container + 0x94)) {
         if (entry->mode == PATH_SPAWN_TIMED) {
             float remaining = entry->nextSpawn - readFrameTime();
             entry->nextSpawn = remaining;
-            if (remaining < threshold) {
+            if (remaining < expiryThreshold) {
                 typedef float (*RandomInRangeFn)(int, float, float);
                 spawnPathProp(entry);
                 entry->nextSpawn = ((RandomInRangeFn)randFloatInRange)(0, entry->minDelay, entry->maxDelay);
