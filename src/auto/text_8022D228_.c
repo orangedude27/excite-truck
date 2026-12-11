@@ -225,7 +225,7 @@ int gridMenuEntryAt(int *basePtr, int index) {
 }
 
 #pragma scheduling on
-void fn_8022D98C(void *arg0, int arg1, float arg2, float arg3, float arg4, float arg5, float arg6) {
+void initFloatGauge(void *arg0, int arg1, float arg2, float arg3, float arg4, float arg5, float arg6) {
     float value = arg4;
     *(int *)((char *)arg0 + 0x18) = arg1;
     *(void **)arg0 = lbl_803401A0;

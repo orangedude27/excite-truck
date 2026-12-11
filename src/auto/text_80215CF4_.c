@@ -6,7 +6,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void initLocalizedMessage(void *, void *);
-extern void fn_8022D98C(void *, void *, float, float, float, float, float);
+extern void initFloatGauge(void *, void *, float, float, float, float, float);
 extern void fn_80215EA8(void), fn_80215EC4(void), fn_80215F04(void), fn_80215F1C(void), fn_80215F5C(void);
 extern char lbl_8033D678[], lbl_8033D684[], lbl_8033D6F0[], lbl_80490510[];
 extern int lbl_8055B840, lbl_8055B848, lbl_8055B850, lbl_8055B858, lbl_8055EEF8;
@@ -39,7 +39,7 @@ extern "C" void fn_80215CF4(void) {
     initLocalizedMessage(base + 0x12C, &lbl_8055B850);
     initLocalizedMessage(base + 0x138, &lbl_8055B858);
     initLocalizedMessage(base + 0x144, lbl_8033D684);
-    fn_8022D98C(base + 0x160, lbl_8055EF50, lbl_80563434, lbl_80563454, lbl_80563450, lbl_80563434, lbl_80563450);
+    initFloatGauge(base + 0x160, lbl_8055EF50, lbl_80563434, lbl_80563454, lbl_80563450, lbl_80563434, lbl_80563450);
     __register_global_object(base + 0x160, &fn_80215F5C, base + 0x150);
     {
         char *p = base + 0x18C;
