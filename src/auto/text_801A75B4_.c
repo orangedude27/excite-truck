@@ -1335,21 +1335,21 @@ void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
 /* Finds the input binding whose display name matches `name` in the table built
  * by initInputBindings and copies its type/value into `out` (via copyInputBinding); if no
  * entry matches, clears out's type field to 0. */
-void findInputBindingByName(void *out, const char *name) {
-    int entryOffset;
+void findInputBindingByName(void *outBinding, const char *name) {
+    int bindingOffset;
     int index;
 
     initInputBindings();
     index = 0;
-    entryOffset = 0;
+    bindingOffset = 0;
     for (; index < gInputBindingCount; index++) {
-        if (stricmp(((const InputBinding *)((const char *)gInputBindingTable + entryOffset))->name, name) == 0) {
-            copyInputBinding(out, (const char *)gInputBindingTable + index * 0x18);
+        if (stricmp(((const InputBinding *)((const char *)gInputBindingTable + bindingOffset))->name, name) == 0) {
+            copyInputBinding(outBinding, (const char *)gInputBindingTable + index * 0x18);
             return;
         }
-        entryOffset += 0x18;
+        bindingOffset += 0x18;
     }
-    *(int *)out = 0;
+    *(int *)outBinding = 0;
 }
 #pragma pop
 /* Copy an input binding (type at +8, payload at +0xC) from src into dst; type 1 stores payload as a byte, other handled types store it as an int. */
