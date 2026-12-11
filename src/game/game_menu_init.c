@@ -34,7 +34,7 @@ extern int  fn_80028F94(char*, const char*, int);
 extern void beginFrameHook(void);
 extern void initRandomAndResources(void);
 extern void Abend_Log(const char*, void (*)(void), ...);
-extern const char lbl_802FAFE0[];
+extern const char sAppMainLogFormat[];
 extern const char lbl_802FAF24[];
 extern const u32 lbl_802ED680[10];
 extern int  isGxTestOptionSet(void);
@@ -434,7 +434,7 @@ void ShutdownGameMenuSubsystems(void) {
     beginFrameHook();
     initRandomAndResources();
     InitGameMenuSubsystems();
-    Abend_Log(lbl_802FAFE0, AppMain);
+    Abend_Log(sAppMainLogFormat, AppMain);
     if (isGxTestOptionSet() != 0) {
         fn_801E78A0();
     } else if (isModelTestOptionSet() != 0) {
