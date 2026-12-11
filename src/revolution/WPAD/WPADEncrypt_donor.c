@@ -343,10 +343,10 @@ static u8 encryptTable3rd[] = {
 };
 
 // clang-format on
-static u8 random()
+static u8 nextRandomByte()
 {
-    SEED = (u8)(((u32)SEED * NUM_A + NUM_B) % NUM_C);
-    return SEED;
+    encryptKeySeed = (u8)(((u32)encryptKeySeed * encryptKeyMult + encryptKeyAdd) % encryptKeyMod);
+    return encryptKeySeed;
 }
 
 static u8 ror(u8 src, u8 rot)
