@@ -1707,10 +1707,21 @@ s32 fn_80162734(void *obj) { return *(s32 *)((u8 *)obj + 8) != 0; }
 s32 fn_80162748(void *obj) { return *(s32 *)((u8 *)obj + 8) == 1; }
 
 #pragma cplusplus on
-extern "C" void handleChallengeEvent(void *arg0, s32 event, s32 index) {
-    /* On event 0, if not blocked by f7() and the object at gCarTable[index]
-     * has tag 'PCAR' (0x50434152) at +0x10, invoke f22(2) and set flag +0x91. */
-    if (((Obj8016275C *)arg0)->f7() != 0) {
+extern "C" void handleChallengeEvent(void *object, s32 event, s32 index) {
+    /* Challenge sub-task event handler: while check() (slot 0x1C) is 0 and the event
+       is 0, if gCarTable[index]'s car is the player car ('PCAR' tag at +0x10),
+       call finish(2) (slot 0x58) and set the object's +0x91 flag. */
+    class ChallengeEventObj {
+    public:
+        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+        virtual void f4(); virtual void f5(); virtual void f6(); virtual s32 check();
+        virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+        virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+        virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+        virtual void f20(); virtual void f21(); virtual void finish(s32);
+    };
+    ChallengeEventObj *obj = (ChallengeEventObj *)object;
+    if (obj->check() != 0) {
         goto done;
     }
     switch (event) {
@@ -1720,9 +1731,9 @@ extern "C" void handleChallengeEvent(void *arg0, s32 event, s32 index) {
         goto done;
     }
 body:
-    if (((s32 *)gCarTable[index])[4] == (s32)0x50434152) {
-        ((Obj8016275C *)arg0)->f22(2);
-        *((u8 *)arg0 + 0x91) = 1;
+    if (((s32 *)gCarTable[index])[4] == (s32)CAR_TAG_PLAYER_CAR) {
+        obj->finish(2);
+        *((u8 *)object + 0x91) = 1;
     }
 done:
     ;
