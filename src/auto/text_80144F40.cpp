@@ -878,7 +878,7 @@ extern "C" void drawArtEntry(void *__restrict arg0, void *artSet, u32 pictureInd
 extern "C" void fn_80145D8C(void *layout) {
     /* OVEdit_PushLayout: append a layout pointer to sOVEditLayoutQueue
        (sOverlayLayoutQueue), or log sOVEditTooManyLayoutsMsg when full. */
-    volatile Queue80145D8C *queue = &sOverlayLayoutQueue;
+    volatile OverlayLayoutQueue *queue = &sOverlayLayoutQueue;
     s32 count = queue->count;
     if (count + 1 <= queue->capacity) {
         register s32 slotIndex = queue->count;
