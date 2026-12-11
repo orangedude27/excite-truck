@@ -20,7 +20,7 @@ typedef struct TailBlock {
     char b[0x64];
 } TailBlock;
 long fn_8027B8E4(void *, long);
-void *fn_8027B834(void *);
+void *getPlayerGroupSlot(void *);
 long fn_8027B984(void *, long);
 long fn_8027BA24(void *);
 long fn_8027BAB8(void *);
@@ -637,7 +637,7 @@ void clearEventPathGroups(void) {
 }
 
 /* RealName: GetPlayerGroupSlot_8027B834 */
-void *fn_8027B834(void *slotIndex) {
+void *getPlayerGroupSlot(void *slotIndex) {
     /* Return the slot at the given index within the current player's group block. */
     return gEventPathGroups + getCurrentIdentSlot() * 0x3B10 + (long)slotIndex * 0xBD0;
 }
@@ -659,7 +659,7 @@ void *fn_8027B878(long slotIndex) {
 /* Hand the current player's group-list slot at groupIndex to fn_8027BA24,
  * which validates every entry in it (its result is left in r3). */
 void fn_8027B8C0(void* groupIndex) {
-    fn_8027BA24(fn_8027B834(groupIndex));
+    fn_8027BA24(getPlayerGroupSlot(groupIndex));
 }
 
 #pragma dont_inline on
@@ -670,7 +670,7 @@ void fn_8027B8C0(void* groupIndex) {
 long fn_8027B8E4(void *groupIndex, long player) {
 #define CurrentPlayer getCurrentIdentSlot
 #define SetCurrentPlayer selectIdentSlot
-#define CurrentPlayerGroupList fn_8027B834
+#define CurrentPlayerGroupList getPlayerGroupSlot
 #define AreAllEntriesValid fn_8027BAB8
     long savedPlayer;
     long allValid;
@@ -792,7 +792,7 @@ extern "C" long fn_8027BAB8(void *list) {
 
     sum = 0;
     total = 0;
-    outer = (OuterList *)fn_8027B834((void *)slotIndex);
+    outer = (OuterList *)getPlayerGroupSlot((void *)slotIndex);
     outerIndex = 0;
     while (outerIndex < outer->count()) {
         inner = (InnerList *)outer->item(outerIndex);
@@ -882,7 +882,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
     register long k;
     k = 0;
     do {
-        Group *group = (Group *)fn_8027B834((void *)k);
+        Group *group = (Group *)getPlayerGroupSlot((void *)k);
         long j;
         for (j = 0; j < group->m1(); j++) {
             Entry *entry = group->m2(j);

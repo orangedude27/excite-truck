@@ -37,7 +37,7 @@ extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(int);
 extern void fn_8027E0C8(void *, int);
 extern unsigned char lbl_8055F66C;
-extern void fn_8027B834(void);
+extern void getPlayerGroupSlot(void);
 
 /* Game modes: ids of the entries in the mode-info table at modeInfoTable
  * (looked up by lookupModeInfoEntry; loaded by loadModeResourcesThunk, unloaded by unloadModeResources). */
@@ -662,7 +662,7 @@ extern "C" void *createRecordCollection(int arg0)
 #pragma cplusplus off
 /* Runs fn_8027E0C8's task under "career" mode: switches the current game mode
  * to career (loading it if a different one is active), invokes the task with
- * fn_8027B834 as its data-block callback for the given screen, then restores
+ * getPlayerGroupSlot as its data-block callback for the given screen, then restores
  * the mode that was active on entry if the task left a different one. */
 void runCareerScreen(int screenIndex) {
     int prevMode;
@@ -674,7 +674,7 @@ void runCareerScreen(int screenIndex) {
         if (prevMode != MODE_NONE) unloadModeResources();
         loadModeResourcesThunk(MODE_CAREER);
     }
-    fn_8027E0C8(fn_8027B834, screenIndex);
+    fn_8027E0C8(getPlayerGroupSlot, screenIndex);
     gModeSwitchBusy = 0;
     currentMode = getGameMode();
     if (prevMode != currentMode) {

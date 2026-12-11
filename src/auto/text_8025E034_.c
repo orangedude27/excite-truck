@@ -66,7 +66,7 @@ extern int lbl_8055F2E8;
 extern int getGameMode(void);
 extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(int);
-extern void *fn_8027B834(int);
+extern void *getPlayerGroupSlot(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(void *);
@@ -115,7 +115,7 @@ void fn_8025E034(void)
     {
         int i;
         for (i = 0; i < 3; i++)
-            ctx.seq[i] = fn_8027B834(i);
+            ctx.seq[i] = getPlayerGroupSlot(i);
     }
     ctx.heap = fn_8025FA18();
     {
