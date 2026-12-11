@@ -217,26 +217,30 @@ typedef struct {
 }
 
 extern void destroyModelInstanceElement(void *);
-void *destroyModelInstancePool(void *obj, s32 shouldDelete) {
-    /* Destroy/clear this object: run element destructor on owned array, reset fields, and optionally delete. */
-    if (obj != 0) {
-        s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
-        if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, destroyModelInstanceElement);
-            *(s32 *)((u8 *)obj + 0x10) = 0;
-            *(s32 *)((u8 *)obj + 0x14) = 0;
-            *(s32 *)obj = 0;
-            *((s32 *)obj + 1) = 0;
-            *((s32 *)obj + 2) = 0;
+/* Registered global-object destructor for the model-instance pool at lbl_804302E0+0x10
+   (gModelEntryPool): release its owned array of 0x28-byte entries through the element
+   destructor destroyModelInstanceElement, clear the pool fields, and free the pool
+   itself when deleteFlag > 0. */
+void *destroyModelInstancePool(void *arg0, s32 deleteFlag) {
+    if (arg0 != 0) {
+        ObjArray *pool = (ObjArray *)arg0;
+        s32 entryArray = (s32)pool->array;
+        if (entryArray != 0) {
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(entryArray, destroyModelInstanceElement);
+            pool->array = 0;
+            pool->cap = 0;
+            pool->data = 0;
+            pool->count = 0;
+            pool->limit = 0;
         }
-        if (obj != 0) {
-            *(s32 *)obj = 0;
-            *((s32 *)obj + 1) = 0;
-            *((s32 *)obj + 2) = 0;
+        if (arg0 != 0) {
+            pool->data = 0;
+            pool->count = 0;
+            pool->limit = 0;
         }
-        if (shouldDelete > 0) fn_80128668(obj);
+        if (deleteFlag > 0) fn_80128668(arg0);
     }
-    return obj;
+    return arg0;
 }
 
 #pragma cplusplus on
