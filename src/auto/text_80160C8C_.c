@@ -1460,7 +1460,7 @@ void fn_80162174(void) {
 
 void fn_801F62178_dummy(void);
 #pragma cplusplus on
-extern "C" void fn_80162178(void *controller, s32 arg1) {
+extern "C" void resetChallengeTitlePopups(void *controller, s32 arg1) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
