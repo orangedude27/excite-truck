@@ -332,8 +332,8 @@ void addFontBlockToCache(GTexBlock *block, const char *name) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-s32 releaseFontBlockUse(s32 arg0) {
-    s32 offset = arg0 * 0xC;
+s32 releaseFontBlockUse(s32 index) {
+    s32 offset = index * 0xC;
     GTexCacheEntry *entry = (GTexCacheEntry *)(gTexBlockTable + offset);
     u8 *base;
     s32 last;
