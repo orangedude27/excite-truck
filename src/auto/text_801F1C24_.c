@@ -1729,19 +1729,20 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     ((volatile int *)((char *)pool + pool->count * 0x1C))[7] = arg3;
     pool->count = pool->count + 1;
 }
-/* Byte-reverses five contiguous 4-byte fields at offsets 0x2C-0x3F in place. */
-void flareSourceByteSwap(int unused, volatile unsigned char *bytes) {
+/* FlareSource's byte-swap method (vtable slot +0xC): reverse the byte order of
+   five contiguous 4-byte fields at offsets 0x2C-0x3F of the source param block in place. */
+void flareSourceByteSwap(void *self, volatile unsigned char *params) {
     unsigned char tmp;
-    tmp = bytes[0x2c]; bytes[0x2c] = bytes[0x2f]; bytes[0x2f] = tmp;
-    tmp = bytes[0x2d]; bytes[0x2d] = bytes[0x2e]; bytes[0x2e] = tmp;
-    tmp = bytes[0x30]; bytes[0x30] = bytes[0x33]; bytes[0x33] = tmp;
-    tmp = bytes[0x31]; bytes[0x31] = bytes[0x32]; bytes[0x32] = tmp;
-    tmp = bytes[0x34]; bytes[0x34] = bytes[0x37]; bytes[0x37] = tmp;
-    tmp = bytes[0x35]; bytes[0x35] = bytes[0x36]; bytes[0x36] = tmp;
-    tmp = bytes[0x38]; bytes[0x38] = bytes[0x3b]; bytes[0x3b] = tmp;
-    tmp = bytes[0x39]; bytes[0x39] = bytes[0x3a]; bytes[0x3a] = tmp;
-    tmp = bytes[0x3c]; bytes[0x3c] = bytes[0x3f]; bytes[0x3f] = tmp;
-    tmp = bytes[0x3d]; bytes[0x3d] = bytes[0x3e]; bytes[0x3e] = tmp;
+    tmp = params[0x2c]; params[0x2c] = params[0x2f]; params[0x2f] = tmp;
+    tmp = params[0x2d]; params[0x2d] = params[0x2e]; params[0x2e] = tmp;
+    tmp = params[0x30]; params[0x30] = params[0x33]; params[0x33] = tmp;
+    tmp = params[0x31]; params[0x31] = params[0x32]; params[0x32] = tmp;
+    tmp = params[0x34]; params[0x34] = params[0x37]; params[0x37] = tmp;
+    tmp = params[0x35]; params[0x35] = params[0x36]; params[0x36] = tmp;
+    tmp = params[0x38]; params[0x38] = params[0x3b]; params[0x3b] = tmp;
+    tmp = params[0x39]; params[0x39] = params[0x3a]; params[0x3a] = tmp;
+    tmp = params[0x3c]; params[0x3c] = params[0x3f]; params[0x3f] = tmp;
+    tmp = params[0x3d]; params[0x3d] = params[0x3e]; params[0x3e] = tmp;
 }
 
 #pragma scheduling invalid_target
