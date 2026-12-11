@@ -2242,25 +2242,27 @@ void fn_801AD7A4(void *object, void *unused, void *eventData, int slotIndex) {
     if (object != 0) object = (char *)object + 0x23C;
     fn_801D0A24(object, eventData);
 }
-/* Forward the event to fn_801AC0A0; if the target is a vehicle object (fourcc CAR/PCAR/ACAR/NCAR),
- * notify the embedded listener at +0x23C with the vehicle's record index at +0x1EC. */
-void postObstacleEventForVehicle(void *arg0, float *arg1, float *arg2, int arg3, void *arg4) {
-    void *object = arg4;
-    fn_801AC0A0(arg0, arg1, arg2, arg3, (int)object);
-    if (object != 0) {
-        s32 isCar;
-        s32 fourcc = *(s32 *)((char *)object + 0x10);
-        isCar = 0;
+/* Post an obstacle event for `obstacle` (two vectors and an event code, via the
+ * obstacle-event dispatcher fn_801AC0A0); when `vehicle` is one of the four
+ * soevent tags (CAR/PCAR/ACAR/NCAR at +0x10), also notify the second dispatch
+ * list's slot-2 listeners (fn_801D09A8) with the obstacle's notifier sub-object
+ * at +0x23C and the vehicle's record index at +0x1EC. */
+void postObstacleEventForVehicle(void *obstacle, float *vecA, float *vecB, int eventCode, void *vehicle) {
+    fn_801AC0A0(obstacle, vecA, vecB, eventCode, (int)vehicle);
+    if (vehicle != 0) {
+        s32 isVehicle;
+        s32 fourcc = *(s32 *)((char *)vehicle + 0x10);
+        isVehicle = 0;
         if ((u32)(fourcc + 0xBCBF0000) == 0x5220U ||
             (u32)(fourcc + 0xAFBD0000) == 0x4152U ||
             (u32)(fourcc + 0xBEBD0000) == 0x4152U ||
             (u32)(fourcc + 0xB1BD0000) == 0x4152U) {
-            isCar = 1;
+            isVehicle = 1;
         }
-        if (isCar != 0) {
-            s32 recordIndex = *(s32 *)((char *)object + 0x1EC);
-            if (arg0 != 0) arg0 = (char *)arg0 + 0x23C;
-            fn_801D09A8(arg0, recordIndex);
+        if (isVehicle != 0) {
+            s32 recordIndex = *(s32 *)((char *)vehicle + 0x1EC);
+            if (obstacle != 0) obstacle = (char *)obstacle + 0x23C;
+            fn_801D09A8(obstacle, recordIndex);
         }
     }
 }
