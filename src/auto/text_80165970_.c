@@ -1334,7 +1334,7 @@ extern char lbl_8032FF8C[];
 extern char lbl_8032FFC4[];
 #pragma push
 #pragma processor 750
-void fn_80167684(float arg0) {
+void warnPlayerCannotFinish(float arg0) {
     /* Warn once if the player cannot possibly finish within the given remaining time
      * (based on orbit/turtle timing thresholds in lbl_8042FE38 and current progress). */
     float temp_f31;

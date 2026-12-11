@@ -3418,7 +3418,7 @@ extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
 extern f32 fn_801B306C(void);
 extern s32 fn_801B2F2C(s32), fn_80179630(s32), activateNearbyRecords(s32);
-extern void updatePickupGroups(void), fn_80167840(void), fn_80167684(f32);
+extern void updatePickupGroups(void), fn_80167840(void), warnPlayerCannotFinish(f32);
 extern void fn_801688B4(s32);
 extern void *getSceneState(void);
 typedef void (*SetXf80150BDC)(void *, f32 *, f32 *, f32 *);
@@ -3644,7 +3644,7 @@ void fn_80150BDC(void *arg0) {
     }
     if (played != 0) {
         f0 = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4);
-        fn_80167684(lbl_80561648 > f0 ? lbl_80561648 : f0);
+        warnPlayerCannotFinish(lbl_80561648 > f0 ? lbl_80561648 : f0);
     }
 }
 /* Constant-zero stub: always reports false / no value (likely a registered callback). */
