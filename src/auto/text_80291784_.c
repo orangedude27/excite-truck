@@ -510,7 +510,7 @@ check:
     if (count < base[0x48]) goto loop;
     *((char *)&lbl_804B4010 + 0x14) = 0;
 }
-/* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void fn_8029227C(void)
+/* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void drawLensFlares(void)
 {
   int prevViewRange;
   if (gLensFlareActive == 0)

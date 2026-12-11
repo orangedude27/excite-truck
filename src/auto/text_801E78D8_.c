@@ -32,7 +32,7 @@ extern void drawPlayerScene(void);
 extern int fn_801B89F8(void);
 extern void getPlayerViewportRect(long *, long *, long *, long *, long);
 extern void fn_8020625C(void);
-extern void fn_8029227C(void);
+extern void drawLensFlares(void);
 extern void drawWeatherEffects(void);
 extern int isPaHintOptionSet(void);
 extern void fn_802DB2A4(void);
@@ -585,7 +585,7 @@ second_check:
         fn_8020625C();
     }
     if ((long)lbl_8055EB2C == 1) {
-        fn_8029227C();
+        drawLensFlares();
         drawWeatherEffects();
         if (isPaHintOptionSet() != 0)
             value = lbl_80562DB4;
