@@ -2256,14 +2256,14 @@ void fn_801CEB94(void *arg0) {
 }
 
 /* Check/apply a float value against up to three handles stored at +0x0, +0x8, +0xC: requires +0x0 to pass evaluateFloatStat, applies fn_8001BF0C to it, and optional handles at +0x8/+0xC must also pass evaluateFloatStat when non-null. */
-s32 trySetFloatStatOverride(void *obj, f32 value) {
-    s32 primaryHandle = *(s32 *)obj;
-    if (((s32 (*)(s32, f32))evaluateFloatStat)(primaryHandle, value) == 0) goto fail;
-    fn_8001BF0C(primaryHandle, value);
-    if (*(s32 *)((char *)obj + 8) != 0 &&
-        ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)obj + 8), value) == 0) goto fail;
-    if (*(s32 *)((char *)obj + 0xC) != 0 &&
-        ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)obj + 0xC), value) == 0) goto fail;
+/* Float twin of trySetIntStatOverride: value must pass the primary record's evaluateFloatStat, then becomes its override via fn_8001BF0C; optional records at +0x8/+0xC must also accept value. Returns 0 on first refusal, 1 when all accept. */ s32 trySetFloatStatOverride(void *records, f32 value) {
+    s32 primaryRecord = *(s32 *)records;
+    if (((s32 (*)(s32, f32))evaluateFloatStat)(primaryRecord, value) == 0) goto fail;
+    fn_8001BF0C(primaryRecord, value);
+    if (*(s32 *)((char *)records + 8) != 0 &&
+        ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)records + 8), value) == 0) goto fail;
+    if (*(s32 *)((char *)records + 0xC) != 0 &&
+        ((s32 (*)(s32, f32))evaluateFloatStat)(*(s32 *)((char *)records + 0xC), value) == 0) goto fail;
     return 1;
 fail:
     return 0;
