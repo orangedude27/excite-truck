@@ -100,12 +100,7 @@ struct cfg_t {
     char f6[0x10];
     char f7[0x10];
 };
-struct lbl_8035BAE4_t {
-    int unk_0;
-    int unk_4;
-    unsigned int unk_8;
-};
-extern struct lbl_8035BAE4_t gTipsLoadingText;
+extern struct TipsTextObj gTipsLoadingText;
 struct lbl_8035BAF0_t { float f0; int f4; int f8; };
 extern struct lbl_8035BAF0_t lbl_8035BAF0;
 extern char gLoadingTextPath[0x100];
