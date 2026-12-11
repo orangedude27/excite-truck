@@ -405,7 +405,7 @@ void WPADiCreateEncryptKey(s32 chan)
 
     DEBUGPrint("rand: %d %d %d %d %d %d %d %d %d %d\n", randBytes[0], randBytes[1], randBytes[2], randBytes[3], randBytes[4], randBytes[5], randBytes[6], randBytes[7], randBytes[8], randBytes[9]);
 
-    DEBUGPrint("t0  : %d %d %d %d %d %d %d %d %d %d\n", tb[randBytes[0]], tb[randBytes[1]], tb[randBytes[2]], tb[randBytes[3]], tb[randBytes[4]], tb[randBytes[5]], tb[randBytes[6]], tb[randBytes[7]], tb[randBytes[8]], tb[randBytes[9]]);
+    DEBUGPrint("t0  : %d %d %d %d %d %d %d %d %d %d\n", encryptTable[randBytes[0]], encryptTable[randBytes[1]], encryptTable[randBytes[2]], encryptTable[randBytes[3]], encryptTable[randBytes[4]], encryptTable[randBytes[5]], encryptTable[randBytes[6]], encryptTable[randBytes[7]], encryptTable[randBytes[8]], encryptTable[randBytes[9]]);
 #endif
 
     enable = OSDisableInterrupts();
