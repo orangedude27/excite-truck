@@ -139,7 +139,7 @@ extern char sFanInfoAllocTag[];
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Allocate and clear the FanInfo cell grids for each supported cell size (gFanInfoGrids, indexed by cell size 4..64), then load faninfo.fnf via loadFanInfo. */
-void initFanInfoGrids(void) {
+/* Allocate and clear the FanInfo cell grids for each supported cell size (gFanInfoGrids, indexed by cell size 4..64), then load faninfo.fnf via loadFanInfo. */ void initFanInfoGrids(void) {
     s32 cellCount;
     u32 cellSize;
     s32 cellIndex;
