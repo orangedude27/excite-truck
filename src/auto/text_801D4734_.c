@@ -2905,7 +2905,7 @@ int fn_801D7924(int arg0, int arg1) {
 #pragma push
 #pragma scheduling invalid_target
 /* Return 1 if arg0 matches any id in arg1[0..arg2): if arg0[1] is set use morphGroupHasRegion(container, id) lookup, else compare arg0[2] directly. */
-int fn_801D796C(void *arg0, int *arg1, int arg2) {
+int morphTargetCoversAnyRegion(void *arg0, int *arg1, int arg2) {
     int *entry;
     int idx;
 
