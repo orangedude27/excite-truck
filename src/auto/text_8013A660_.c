@@ -106,7 +106,7 @@ extern "C" int hasDifficultyElement(unkVtable **table, int elementSuffix) {
 #pragma push
 #pragma scheduling invalid_target
 /* Try three name variants derived from arg1 and report via fn_8013A660 for each. */
-void fn_8013A7E8(unkVtable **arg0, char *arg1, char *arg2) {
+void reportMissingDifficultyElements(unkVtable **arg0, char *arg1, char *arg2) {
     char buffer[0x20];
     int i = 0;
     do {
@@ -258,7 +258,7 @@ extern "C" int readInterpolatedSkillSpeed(void *skillSpeed, void *reader, void *
 extern void *getContestSlotEntry(int);
 extern void *getEveRecord(int);
 extern int hasDifficultyElement(unkVtable **, int);
-extern void fn_8013A7E8(unkVtable **, char *, char *);
+extern void reportMissingDifficultyElements(unkVtable **, char *, char *);
 extern float getInterpolatedElement(void *, int, int, float);
 extern void getStageTableRow(int *, float *, int);
 extern char lbl_8032C264[];
@@ -564,7 +564,7 @@ float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, vo
     float value = lbl_80561434;
     if (((int (*)(unkVtable **, int))hasDifficultyElement)((unkVtable **)table, (int)elementSuffix) != 0) {
         ((void (*)(int *, float *, int))getStageTableRow)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
-        ((void (*)(unkVtable **, char *, char *))fn_8013A7E8)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
+        ((void (*)(unkVtable **, char *, char *))reportMissingDifficultyElements)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
         value = ((float (*)(void *, int, int, float))getInterpolatedElement)(table, (int)elementSuffix, rowIndex, fraction);
     }
     return value;
