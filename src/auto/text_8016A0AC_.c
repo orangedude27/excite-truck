@@ -22,10 +22,15 @@ public:
 
 extern void fn_80128668(void*);
 extern void MRModel_ReleaseModel(void*);
+/* Model-name manager header (sModelEntryTable): name pool pointer +0x0
+   (entry names start at +1), entry count +0x4, pad +0x8, owned element
+   array +0x10, array capacity +0x14. */
 typedef struct {
     char* unk_0x0;
     s32 unk_0x4;
-    u8 unk_0x8[4];
+    s32 unk_0x8;
+    void* array;
+    s32 cap;
 } Unk8016A0AC;
 extern Unk8016A0AC sModelEntryTable;
 
