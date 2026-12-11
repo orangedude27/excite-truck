@@ -194,8 +194,8 @@ extern void fn_80182074(void);
 extern void *getDeitySlot(int);
 extern void fn_80265D40(void *, int, float);
 #pragma scheduling invalid_target
-/* Reset the camera/vehicle state: initialize internals, bind the tracked object for slot 0x1EC, clear runtime flags, seed default scalar fields, then notify 80265D40 and mark state active (0x267C). */
-/* Initialize the camera: run shared setup, bind the tracked object slot for +0x1EC, clear runtime flags, seed default 0/1 scalar fields, notify the +0x265D40 hook and mark the camera active (0x267C = 1). */ void initCameraState(void *camera) {
+/* Initialize the camera: run shared setup, bind the tracked object slot for +0x1EC, clear runtime flags, seed default 0/1 scalar fields, notify the fn_80265D40 hook and mark the camera active (0x267C = 1). */
+void initCameraState(void *camera) {
     float zeroValue;
     float oneValue;
     int objectSlot;
