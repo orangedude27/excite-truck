@@ -92,8 +92,8 @@ void *fn_802B3F6C(void *this_, int deletingFlag) {
 }
 
 int stricmp(const char *, const char *);
-extern char lbl_8055CDF8[];
-__declspec(section ".sdata") extern char lbl_8055CDF8[];
+extern char sSkagbagName[];
+__declspec(section ".sdata") extern char sSkagbagName[];
 #pragma push
 #pragma cplusplus on
 extern "C" int isSkagbagItem(void *item) {
@@ -102,7 +102,7 @@ extern "C" int isSkagbagItem(void *item) {
     public:
         virtual const char *getName();
     };
-    return stricmp((char *)&lbl_8055CDF8, ((UMatNamedItem *)item)->getName()) == 0;
+    return stricmp((char *)&sSkagbagName, ((UMatNamedItem *)item)->getName()) == 0;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -116,7 +116,7 @@ void fn_802B4004(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 extern "C" void *findSkagbagRadItem(void *arg0) {
-    /* Find the first list element whose name matches lbl_8055CDF8 (via
+    /* Find the first list element whose name matches sSkagbagName (via
      * isSkagbagItem) and whose check(&lbl_8055CE00 "rad") returns 1. */
     class Object {
     public:
