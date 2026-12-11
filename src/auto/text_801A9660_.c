@@ -8,9 +8,11 @@ public:
     virtual void d3(void *, void *);
     virtual void v4(void *, void *);
 };
-struct Dummy_801ABFF8 {
-    virtual void f0(void *);
+/* Event sink notified once per obstacle peer in a group ring (see activateObstacleWithEvent). */
+struct ObstacleEventSink {
+    virtual void f0(void *peer);
 };
+#define Dummy_801ABFF8 ObstacleEventSink
 #pragma cplusplus off
 struct FnTable_801ADA9C { char pad[0x18]; void (*call)(void *, void *, void *); };
 struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
