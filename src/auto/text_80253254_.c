@@ -711,7 +711,7 @@ extern void mrModelDrawIfVisible(s32, void *, s32, float);
 #pragma scheduling invalid_target
 /* Applies a transform to the vehicle's shared buffer, then binds one of two model
    handles to each of four 0x30-byte part slots (first two use +0x18, last two +0x1C). */
-void fn_80254354(void *vehicle) {
+void drawCarPreviewVehicle(void *vehicle) {
     extern const float kTransformParam;
     u8 *slot;
     s32 partIndex;
@@ -1967,7 +1967,7 @@ void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
         if (fn_802C9C8C(0x14000000) != 0) {
             void *vehicle = model->vehicle;
             if (*(unsigned char *)vehicle != 0) {
-                fn_80254354(vehicle);
+                drawCarPreviewVehicle(vehicle);
             }
             DrawList_EndAlphaOverlay();
         }
@@ -2200,7 +2200,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
     if (model->mode == 0 &&
         fn_802C9C8C(0x50000000) != 0) {
         void *vehicle = model->vehicle;
-        if (*(u8 *)vehicle != 0) fn_80254354(vehicle);
+        if (*(u8 *)vehicle != 0) drawCarPreviewVehicle(vehicle);
         DrawList_EndAlphaOverlay();
     }
 
