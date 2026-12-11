@@ -509,15 +509,15 @@ found:
     return 0;
 }
 
-int getUITextObject(void *mgr, const char *name) {
+/* Look `name` up in UIObjects_impl's text table (array at +0x910, count at +0x914, 0x24-byte UITextEntry stride) and return the matching entry's UITextObject* (+0x20), or 0 if no entry matches. */ int getUITextObject(void *manager, const char *name) {
     int index = 0;
     int offset = 0;
-    int len;
+    int compareResult;
     /* Look up name in the text-entry table (+0x910, count +0x914, stride 0x24) and return its +0x20 value, or 0. */
     goto check;
 loop:
-    len = stricmp((const char *)(*(unsigned int *)((char *)mgr + 0x910) + offset), name);
-    switch (((unsigned int)__cntlzw(len) >> 5)) {
+    compareResult = stricmp((const char *)(*(unsigned int *)((char *)manager + 0x910) + offset), name);
+    switch (((unsigned int)__cntlzw(compareResult) >> 5)) {
     case 0:
         goto increment;
     default:
@@ -527,14 +527,14 @@ increment:
     offset += 0x24;
     index++;
 check:
-    if (index < *(int *)((char *)mgr + 0x914))
+    if (index < *(int *)((char *)manager + 0x914))
         goto loop;
     index = -1;
 found:
     if (index >= 0) {
-        int byte_offset = index;
-        byte_offset *= 0x24;
-        return *(int *)((char *)*(unsigned int *)((char *)mgr + 0x910) + byte_offset + 0x20);
+        int byteOffset = index;
+        byteOffset *= 0x24;
+        return *(int *)((char *)*(unsigned int *)((char *)manager + 0x910) + byteOffset + 0x20);
     }
     return 0;
 }
