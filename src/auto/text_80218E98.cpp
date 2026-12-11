@@ -149,9 +149,9 @@ extern "C" char lbl_8033F880[];
 extern "C" char STR_UIBIG_RES_FMT[];
 extern "C" char STR_IMAGE_LOAD_FAILED[];
 
-extern "C" void fn_80130568(char *);
+extern "C" void localizeDecimalSeparator(char *);
 
-extern "C" void fn_80130568(char *);
+extern "C" void localizeDecimalSeparator(char *);
 
 #pragma push
 #pragma small_data off
@@ -2503,7 +2503,7 @@ extern "C" void refreshTextReadout(void *widget) {
             *(f32 *)((u8 *)widget + 0x258) +
                 value * *(f32 *)((u8 *)widget + 0x254),
             value);
-    fn_80130568((char *)widget + 0x264);
+    localizeDecimalSeparator((char *)widget + 0x264);
     updateWidgetBounds(widget);
     if (*(u8 *)((u8 *)widget + 0x1A) != 0)
         *(u8 *)((u8 *)widget + 0x234) = 1;
@@ -2553,7 +2553,7 @@ extern "C" void *fn_80217BD8(s32, s32, void *);
 extern "C" void refreshTextReadout(void *);
 extern "C" void refreshSelectorWidget(void *);
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" void fn_80130568(char *);
+extern "C" void localizeDecimalSeparator(char *);
 /* When active, registers this widget's key/value pair and caches the resulting handle. */
 extern "C" void fn_8021BF90(void *widget) {
     void *handle;
@@ -3210,7 +3210,7 @@ extern "C" void refreshIntTextReadout(void *arg0) {
     f32 value = (f32)*(s32 *)widget->value;
     volatile char *buf = widget->text;
     sprintf((char *)buf, widget->format, (s32)(widget->offset + value * widget->scale + WIDGET_ROUND_HALF));
-    fn_80130568(widget->text);
+    localizeDecimalSeparator(widget->text);
     updateWidgetBounds(arg0);
     if (widget->live != 0)
         widget->redraw = 1;
