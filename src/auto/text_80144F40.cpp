@@ -1223,15 +1223,15 @@ extern "C" void *fn_80146490(void *obj) {
 }
 
 #pragma dont_inline on
-extern "C" void *destroyOverlayLayout(void *obj, s32 shouldDelete) {
+/* OverlayLayout deleting destructor: restore the vtable, unregister from the OVEdit layout queue, release the value file (+0x28) and the owned tables/buffers (+0x2C..+0x4C), then free the object itself when shouldDelete is set. */ extern "C" void *destroyOverlayLayout(void *obj, s32 shouldDelete) {
     /* Destructor-like cleanup for object with vtable sOverlayLayoutVtable: unregister, release member at 0x28, destroy subobjects, optionally delete self. */
     if (obj != NULL) {
-        void *member28;
+        void *valueFile;
         *(void **)obj = &sOverlayLayoutVtable;
         OVEditRemoveLayout(obj);
-        member28 = *(void **)((u8 *)obj + 0x28);
-        if (member28 != NULL) {
-            releaseValueFile(member28);
+        valueFile = *(void **)((u8 *)obj + 0x28);
+        if (valueFile != NULL) {
+            releaseValueFile(valueFile);
             *(void **)((u8 *)obj + 0x28) = NULL;
         }
         fn_80146584((u8 *)obj + 0x4C);
