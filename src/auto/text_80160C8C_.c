@@ -1408,7 +1408,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma use_lmw_stmw off
-int countChallengeElements(void) {
+/* Count "challenge"-named elements in the current contest's parameter table; contest index is passed in r3 by the caller's findTutorialContest. */ int countChallengeElements(void) {
     /* Count how many "challenge" elements ("challenge", lbl_8032F5DC) appear in
      * the contest parameter table returned by getContestSlotEntry (taking the contest
      * index left in r3 by the preceding findTutorialContest call). */
