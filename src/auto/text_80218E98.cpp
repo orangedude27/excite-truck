@@ -121,7 +121,7 @@ extern "C" s32 fontStringWidth(s32 font, s32 str);
 extern "C" s32 fontLineHeight(s32 font);
 extern "C" void releaseFontBlock(void *);
 extern "C" f32 getFrameDeltaTime(void);
-extern "C" void fn_80228AEC(s32, f32);
+extern "C" void updateTextBoxDisplay(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" void drawScrollingOverlayQuad(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void drawTextWithXWrap(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32);
@@ -9410,7 +9410,7 @@ extern "C" void updateTextBoxText(void *arg0) {
     /* If the source string (+0x244) differs from the cached text (+0x248),
      * copy up to 0x20 bytes into the cache (null-terminating on truncation),
      * then notify the dispatch object (+0x268, vtable slot at 0xC). Finally
-     * refresh via fn_80228AEC with the current time/value from getFrameDeltaTime. */
+     * refresh via updateTextBoxDisplay with the current time/value from getFrameDeltaTime. */
     class CopyDispatch {
     public:
         virtual void v0();
@@ -9441,18 +9441,18 @@ extern "C" void updateTextBoxText(void *arg0) {
     copy_done:
         object->dispatch->copy(object->text);
     }
-    fn_80228AEC((s32)object, getFrameDeltaTime());
+    updateTextBoxDisplay((s32)object, getFrameDeltaTime());
 }
 #pragma pop
 extern "C" f32 getFrameDeltaTime(void);
-extern "C" void fn_80228AEC(s32, f32);
+extern "C" void updateTextBoxDisplay(s32, f32);
 extern "C" void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern "C" void HomeMenu_applySavedFade(s32);
 extern "C" void DrawList_restoreViewport(void *, s32);
-/* Callback wrapper: invoke fn_80228AEC on the given object (passed as a raw
+/* Callback wrapper: invoke updateTextBoxDisplay on the given object (passed as a raw
  * pointer), supplying the global float setting returned by getFrameDeltaTime(). */
 extern "C" void fn_80228A38(s32 object) {
-    fn_80228AEC(object, getFrameDeltaTime());
+    updateTextBoxDisplay(object, getFrameDeltaTime());
 }
 
 /* Forward vf4() to the child VfObj stored at +0x268 of the given container. */
@@ -9480,7 +9480,7 @@ extern "C" void fn_80228A84(void *object) {
 }
 
 #pragma processor 750
-extern "C" void fn_80228AEC(s32 arg0, f32 farg0) {
+extern "C" void updateTextBoxDisplay(s32 arg0, f32 farg0) {
     f32 saved_arg = farg0;
     f32 temp_f0;
     f32 temp_f0_2;
