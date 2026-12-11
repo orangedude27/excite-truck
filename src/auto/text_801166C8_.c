@@ -69,7 +69,7 @@ extern s32 OSDisableInterrupts(void);
 void fn_80127440(void*);
 extern void runExitCallbackGroup(s32);
 extern void KERNEL_PlatExitProcess(s32);
-extern void* lbl_8041D728[];
+extern void* exitCallbackGroups[];
 extern u8 lbl_802F6A40[];
 extern u8 lbl_8041D508[];
 extern u32 lbl_80559950;
@@ -9835,7 +9835,7 @@ void runExitCallbackGroup(s32 groupIndex) {
     s32 i;
 
     if (groupIndex >= -1 && groupIndex < 4) {
-        group = (u8 *)lbl_8041D728 + groupIndex * 0x14 + 0x14;
+        group = (u8 *)exitCallbackGroups + groupIndex * 0x14 + 0x14;
     } else {
         group = 0;
     }
