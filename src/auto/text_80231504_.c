@@ -46,7 +46,7 @@ extern f32 lbl_80563690;
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void fn_80231D84(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 extern u8 lbl_8055F064;
-extern u8 *lbl_8055F068;
+extern u8 *gTexBlockCache;
 extern s32 lbl_8049846C[];
 extern s32 getCurrentUIContext(void);
 extern s32 applyGlobalBrightness(s32);
@@ -68,7 +68,7 @@ extern f32 getPictureHeight(s32, s32);
 
 /* ---- gText: the 'GETX' font texture blocks and the cache they are held in ----
  * Readable aliases; the game's own symbols keep their placeholder names. */
-#define gTexBlockTable lbl_8055F068  /* the cache of loaded font blocks, see GTexCache below */
+#define gTexBlockTable gTexBlockCache  /* the cache of loaded font blocks, see GTexCache below */
 #define gTexMessages lbl_80340440    /* gText's block of message strings */
 #define gTexFontNameTag lbl_80340440 /* its first string, "font name": tag the name copies are allocated under */
 #define gTexExtension lbl_8055B9D4   /* ".tex" */
@@ -296,8 +296,8 @@ s32 fn_80231504(s32 state) {
 s32 fn_8023150C(const char *name) {
     s32 offset = 0;
     s32 i = 0;
-    while (i < *(s32 *)(lbl_8055F068 + 0x168)) {
-        if (stricmp((const char *)(*(void **)(lbl_8055F068 + offset + 4)), name) == 0) {
+    while (i < *(s32 *)(gTexBlockCache + 0x168)) {
+        if (stricmp((const char *)(*(void **)(gTexBlockCache + offset + 4)), name) == 0) {
             return i;
         }
         offset += 0xC;
@@ -361,9 +361,9 @@ s32 releaseFontBlockUse(s32 index) {
 #pragma scheduling invalid_target
 /* Finds the texture/font block in the global texture block table by pointer and releases it (decrements its refcount), logging a warning if not found. */
 s32 fn_802316A4(void *block) {
-    u8 *entry = lbl_8055F068;
+    u8 *entry = gTexBlockCache;
     s32 index = 0;
-    s32 count = *(s32 *)(lbl_8055F068 + 0x168);
+    s32 count = *(s32 *)(gTexBlockCache + 0x168);
     while (index < count) {
         if (*(void **)entry == block) return releaseFontBlockUse(index);
         entry += 0xC;
@@ -703,11 +703,11 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
 void fn_802321D8(void) {
     /* (Re)initialize the gText font-tracker cache: warn if a cache is already
        allocated, allocate a fresh 0x16C-byte tracker tagged "gtext:fontTracker",
-       and clear it. (lbl_8055F068 = cache, lbl_80340488 = double-init message,
+       and clear it. (gTexBlockCache = cache, lbl_80340488 = double-init message,
        lbl_803404C0 = allocation tag; Abend_Panic reports and aborts.) */
-    if (lbl_8055F068 != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_80340488);
-    lbl_8055F068 = operatorNew(0x16C, lbl_803404C0);
-    memset(lbl_8055F068, 0, 0x16C);
+    if (gTexBlockCache != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_80340488);
+    gTexBlockCache = operatorNew(0x16C, lbl_803404C0);
+    memset(gTexBlockCache, 0, 0x16C);
 }
 
 #pragma push
