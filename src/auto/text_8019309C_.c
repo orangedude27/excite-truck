@@ -18,7 +18,7 @@ extern void fn_801933FC(void *, void *);
     extern float lbl_8055E584, lbl_8055E588;
     extern float randFloatInRange(int, float, float);
     extern void fn_8013530C(void *, int);
-    extern int lbl_8055E550;
+    extern int gInitDriverCount;
     extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204, lbl_805621E4;
 extern const float lbl_80562208;
 
@@ -535,7 +535,7 @@ void *destroyAIDriver(void *player, int freeFlag) {
         if (slotIndex != -1000) {
             ((int *)gAIDriverTable)[slotIndex] = 0;
         }
-        lbl_8055E550 -= 1;
+        gInitDriverCount -= 1;
         if ((int)player + 0x168 != 0) {
             fn_8013530C((char *)player + 0x19C, -1);
             fn_8013530C((char *)player + 0x168, -1);
@@ -582,7 +582,7 @@ public:
     *(DummyClass_80193AEC **)((char *)driver + 0x28C) = obj;
     *(void **)((char *)driver + 0x164) = obj->vfunc4();
 
-    if (lbl_8055E550++ == 0) {
+    if (gInitDriverCount++ == 0) {
         lbl_8055A488 = *(float *)fn_80137C54(-1);
         lbl_8055A48C = *(float *)((char *)fn_80137C54(-1) + 4);
         lbl_8055E580 = 1;
