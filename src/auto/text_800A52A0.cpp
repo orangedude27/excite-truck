@@ -561,7 +561,7 @@ extern "C" s32 vfClearRootDirectory(void *);
 extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
 extern "C" void vfSetVolumeName(void *, const void *);
 extern "C" s32 getEntryInfoFromPath(void *arg0, s32 arg1, s32 arg2, void *arg3);
-extern "C" s32 fn_800A95B4(void *arg0);
+extern "C" s32 getEntryInfo(void *arg0);
 extern "C" s32 fn_800AF574(void *arg0);
 extern "C" s32 VFiPFENT_findFreeEntries(void *arg0, u32 arg1, void *arg2, void *arg3, s32 arg4, s32 *arg5);
 extern "C" s32 findVFiPDirectoryEntry(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7);
@@ -3619,7 +3619,7 @@ finish:
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800A95B4(void *arg0) {
+extern "C" s32 getEntryInfo(void *arg0) {
     struct Local {
         u32 value8;
         s32 valueC;
@@ -3782,7 +3782,7 @@ extern "C" s32 getEntryInfoFromPath(void *volume, s32 path, s32 indexByte, void 
         *(s32 *)((u8 *)pInfo + 0x14) |= 2;
     }
 
-    return fn_800A95B4(pInfo);
+    return getEntryInfo(pInfo);
 }
 
 #pragma pop
@@ -3848,7 +3848,7 @@ extern "C" void *openFileByInfo(void *fileArg) {
         *(s32 *)((u8 *)volume + 0x1F80) = result;
         return (void *)result;
     }
-    result = fn_800A95B4(fileArg);
+    result = getEntryInfo(fileArg);
     if (result != 0) {
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)volume + 0x1F80) = result;
