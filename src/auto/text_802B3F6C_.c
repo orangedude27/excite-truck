@@ -9,8 +9,8 @@ extern void destroySkagBlock(void *);
 extern int fn_802B40B0(int, int);
 extern unsigned short lbl_8055F9CC;
 extern int isSkagbagItem(void *);
-extern int lbl_8055CE00;
-__declspec(section ".sdata") extern int lbl_8055CE00;
+extern int sRadName;
+__declspec(section ".sdata") extern int sRadName;
 extern int gSkagbagTables[128];
 extern char lbl_8034A408[];
 extern void *getQuietValueFile(void *);
@@ -117,7 +117,7 @@ void fn_802B4004(void) {
 #pragma dont_inline on
 extern "C" void *findSkagbagRadItem(void *arg0) {
     /* Find the first list element whose name matches sSkagbagName (via
-     * isSkagbagItem) and whose check(&lbl_8055CE00 "rad") returns 1. */
+     * isSkagbagItem) and whose check(&sRadName "rad") returns 1. */
     class Object {
     public:
         virtual void f0();
@@ -159,7 +159,7 @@ extern "C" void *findSkagbagRadItem(void *arg0) {
     goto get_next;
 check:
     if (isSkagbagItem(p) != 0) {
-        if (((Object *)p)->check(&lbl_8055CE00) == 1)
+        if (((Object *)p)->check(&sRadName) == 1)
             goto done;
     }
     i += 1;
@@ -361,7 +361,7 @@ void fn_802B40F8(void)
     {
       if (isSkagbagItem(m) != 0)
       {
-        sz = VT(m, 7)(m, &lbl_8055CE00);
+        sz = VT(m, 7)(m, &sRadName);
         if (((((double) sz) > (0 - 1)) && (((unsigned) sz) < 0x80)) && (sz != 1))
         {
           int *t = (int *) operatorNew(0x2004, cb - (-0xBC));
