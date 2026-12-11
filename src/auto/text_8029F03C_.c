@@ -99,49 +99,20 @@ extern int isPhysicsReady(void);
 #pragma push
 #pragma scheduling invalid_target
 void initEffectSystem(void) {
-    /* Initialize the particle / track-effect system: clear the record counts, name tables and
-     * effect records, build track effects from scene objects and emitters from the resource
-     * group, register the two effect event handlers (types 10 and 11), and allocate the
-     * per-view screen-rect table ("fsrecttab"). Counterpart of the shutdown fn_8029F0D0. */
-#define trackEffectCount gTrackEffectCount
-#define emitterNameCount gEmitterNameCount
-#define emitterNameTable gEmitterNameTable
-#define effectNameTable  gEffectNameTable
-#define initTrackEffects registerTrackEffectObjects
-#define sortEffectRecords sortTrackEffectRecords
-#define registerEmitters registerPartEmitters
-#define registerEventHandler Event_RegisterHandler
-#define emitEffectBurst handleEffectEvent
-#define triggerEmitters fn_802A0720
-#define screenRectTab gScreenRectTab
-#define getViewCount getSceneEntryCount
-#define allocHeapBlock operatorNewArray
-#define fsRectTabName kFsRectTabName
-
-    trackEffectCount = 0;
-    emitterNameCount = 0;
-    memset(emitterNameTable, 0, 0x2400);
-    memset(effectNameTable, 0, 0x900);
-    initTrackEffects();
-    sortEffectRecords();
-    registerEmitters();
-    registerEventHandler(&emitEffectBurst, 10);
-    registerEventHandler(&triggerEmitters, 11);
-    screenRectTab = allocHeapBlock(getViewCount() * 4, &fsRectTabName);
-#undef fsRectTabName
-#undef allocHeapBlock
-#undef getViewCount
-#undef screenRectTab
-#undef triggerEmitters
-#undef emitEffectBurst
-#undef registerEventHandler
-#undef registerEmitters
-#undef sortEffectRecords
-#undef initTrackEffects
-#undef effectNameTable
-#undef emitterNameTable
-#undef emitterNameCount
-#undef trackEffectCount
+    /* Initialize the particle / track-effect system: clear the record counts and name tables,
+     * build, sort and register the track-effect records, register the part emitters, install
+     * the two effect event handlers (types 10 and 11), and allocate the per-view screen-rect
+     * table ("fsrecttab"). Counterpart of the shutdown fn_8029F0D0. */
+    gTrackEffectCount = 0;
+    gEmitterNameCount = 0;
+    memset(gEmitterNameTable, 0, 0x2400);
+    memset(gEffectNameTable, 0, 0x900);
+    registerTrackEffectObjects();
+    sortTrackEffectRecords();
+    registerPartEmitters();
+    Event_RegisterHandler(&handleEffectEvent, 10);
+    Event_RegisterHandler(&fn_802A0720, 11);
+    gScreenRectTab = operatorNewArray(getSceneEntryCount() * 4, &kFsRectTabName);
 }
 #pragma pop
 void fn_8029F0D0(void) {
