@@ -232,22 +232,27 @@ extern "C" void getContestSkillSpeed(float *skillSpeed, int *entry) {
 void getStageTableRow(int *, float *, int);
 float getInterpolatedElement(void *, int, int, float);
 #pragma cplusplus on
-extern "C" int readInterpolatedSkillSpeed(void *arg0, void *arg1, void *arg2, void *arg3) {
+extern "C" int readInterpolatedSkillSpeed(void *skillSpeed, void *reader, void *entry, void *tableName) {
+    /* Read "skill_range"/"speed_factor" interpolated across difficulties when the table
+     * has "easy_skill_range": getStageTableRow turns the race stage (entry[3]) into a
+     * difficulty index and fraction, and getInterpolatedElement lerps each element
+     * between adjacent difficulties. Returns nonzero if "easy_skill_range" is present.
+     * (tableName is passed by the caller but unused; keys come from the lbl_8032C1A0 block.) */
     struct LocalVtable {
         virtual void v0();
         virtual int check(char *);
     };
     char *strings = lbl_8032C1A0;
-    int result;
-    int spC;
-    float sp8;
-    result = ((LocalVtable *)arg1)->check(strings + 0x64);
-    if (result != 0) {
-        getStageTableRow(&spC, &sp8, *(int *)((char *)arg2 + 0xC));
-        *(float *)arg0 = ((float (*)(void *, int, int, float))getInterpolatedElement)(arg1, (int)(strings + 0x58), spC, sp8);
-        *(float *)((char *)arg0 + 4) = ((float (*)(void *, int, int, float))getInterpolatedElement)(arg1, (int)(strings + 0x48), spC, sp8);
+    int hasValue;
+    int difficultyIndex;
+    float fraction;
+    hasValue = ((LocalVtable *)reader)->check(strings + AI_STR_EASY_SKILL_RANGE);
+    if (hasValue != 0) {
+        getStageTableRow(&difficultyIndex, &fraction, *(int *)((char *)entry + 0xC));
+        *(float *)skillSpeed = ((float (*)(void *, int, int, float))getInterpolatedElement)(reader, (int)(strings + AI_STR_SKILL_RANGE), difficultyIndex, fraction);
+        *(float *)((char *)skillSpeed + 4) = ((float (*)(void *, int, int, float))getInterpolatedElement)(reader, (int)(strings + AI_STR_SPEED_FACTOR), difficultyIndex, fraction);
     }
-    return result;
+    return hasValue;
 }
 #pragma cplusplus off
 extern void *getContestSlotEntry(int);
