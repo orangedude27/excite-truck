@@ -133,7 +133,7 @@ void fn_80177990(void) {
 #pragma pop
 
 #pragma dont_inline on
-void fn_80177A18(void) {
+void centerAllControllerSteering(void) {
 #define CenterSteering fn_802E8518
     int controller;
 
@@ -154,7 +154,7 @@ void updateSoundInitState(void) {
     switch (lbl_8055E3C0) {
     case 1:
         if (physicsReadyFlag == 0) {
-            fn_80177A18();
+            centerAllControllerSteering();
         }
         physicsReadyFlag = 1;
         break;
@@ -1359,7 +1359,7 @@ extern "C" void fn_801D0CFC(void);
     int elementIndex;
     Element *element;
     /* Global shutdown/teardown: stops subsystems, frees arrays/objects, and clears related globals. */
-    fn_80177A18();
+    centerAllControllerSteering();
     fn_801B537C(fn_80178C4C);
     releaseWeatherSounds(); fn_8026785C(); fn_8017D334();
     fn_80128658(gameStateBlock);
