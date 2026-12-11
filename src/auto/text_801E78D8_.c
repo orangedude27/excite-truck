@@ -100,7 +100,7 @@ extern long lbl_8055EB38;
 extern long *lbl_8055EB40;
 /* Rebuild the scene's sound-group table: clear every slot to -1, then map each
  * scene object tagged 0x50 from its group id (+0x70 & 3) to its record index. */
-void fn_801E78D8(long scene) {
+void buildSceneSoundGroupTable(long scene) {
     #pragma scheduling invalid_target
     long objectCount;
     long slot;
@@ -130,7 +130,7 @@ void fn_801E7984(long arg0) {
     unsigned sp8;
     long *p;
     strings = lbl_80339BA0; base = (char *)lbl_80487CE0;
-    fn_801E78D8(arg0);
+    buildSceneSoundGroupTable(arg0);
     start = KERNEL_GetTimeMs();
     WaitForNamedResource(strings);
     memcpy(base + 0x100, (void *)arg0, 0x3f8);

@@ -187,7 +187,7 @@ extern "C" void setSoundGroupCount(void *soundGroupCount) {
 }
 
 extern "C" void setSoundGroupTableEntry(long, long);
-/* The scene's sound-group table: four slots, and the scene setup (fn_801E78D8)
+/* The scene's sound-group table: four slots, and the scene setup (buildSceneSoundGroupTable)
  * stores in the slot its group id picks the index of that group's scene object. */
 extern long lbl_804891E8[];
 extern "C" void setSoundGroupTableEntry(long slot, long value) {
@@ -409,7 +409,7 @@ extern "C" void *fn_802066C8(void *object, u32 shouldFree) {
 #pragma dont_inline reset
 
 /* Sound3D::setAuxGroup -- set the effect-send (aux) flags of a Sound3D from the
- * scene object it belongs to.  The scene setup (fn_801E78D8) fills the four
+ * scene object it belongs to.  The scene setup (buildSceneSoundGroupTable) fills the four
  * group slots with the index of each group's scene object, so the slot holding
  * `soundIndex` -- the index the sound was made for, which initSoundDash keeps at
  * +0x10 -- is the group the sound plays in, and that slot's bit becomes its aux
