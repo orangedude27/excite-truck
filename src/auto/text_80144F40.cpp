@@ -749,6 +749,19 @@ struct TextEntry80145C08 {
     s32 color;         /* +0x18 colour, parsed from "#rrggbb" by parseColorProp */
 };
 
+// An artwork ("gart") entry of the same layout: the first fields are shared with
+// TextEntry80145C08, but for art entries +0x10/+0x14 hold the picture size and
+// +0x18 the colour index handed to drawPictureScaled.
+struct ArtEntry80145CF4 {
+    s32 id;            /* +0x00 "name" */
+    f32 x;             /* +0x04 "x" */
+    f32 y;             /* +0x08 "y" */
+    s32 justification; /* +0x0C "elem_just"; |0x20 = scale width by aspect */
+    f32 width;         /* +0x10 */
+    f32 height;        /* +0x14 */
+    s32 color;         /* +0x18 */
+};
+
 extern "C" f32 lbl_80561608;
 extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 aspectCorrectWidth(s32, f32);
