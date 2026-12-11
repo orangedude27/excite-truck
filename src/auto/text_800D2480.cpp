@@ -574,7 +574,7 @@ class D0BA4Dispatch { public: virtual ~D0BA4Dispatch(); virtual void vf1(); virt
 typedef void (*Unk800B7E18Callback)(u8);
 extern "C" Unk800B7E18Callback lbl_80405D00[];
 extern "C" s32 gDriveResourceHandles[];
-extern "C" s32 lbl_80405C98[];
+extern "C" s32 gDriveCacheHandles[];
 extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
 extern "C" s32 detachDriveMasked(s8);

@@ -624,7 +624,7 @@ class D0BA4Dispatch { public: virtual ~D0BA4Dispatch(); virtual void vf1(); virt
 typedef void (*Unk800B7E18Callback)(u8);
 extern "C" Unk800B7E18Callback lbl_80405D00[];
 extern "C" s32 gDriveResourceHandles[];
-extern "C" s32 lbl_80405C98[];
+extern "C" s32 gDriveCacheHandles[];
 extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
 extern "C" s32 detachDriveMasked(s8);
@@ -12515,11 +12515,11 @@ extern "C" s32 fn_800BA404(void);
     s32 driveIndex = *(s8*)((u8*)drive + 8) - 0x41;
     if (operation <= 2) {
         gDriveResourceHandles[driveIndex] = handle;
-        lbl_80405C98[driveIndex] = *(s32*)drive;
+        gDriveCacheHandles[driveIndex] = *(s32*)drive;
         if (operation == 0 && fn_800BA404()) *((u8*)req.list[0] + 9) |= 0x10;
     } else {
         gDriveResourceHandles[driveIndex] = 0;
-        lbl_80405C98[driveIndex] = 0;
+        gDriveCacheHandles[driveIndex] = 0;
     }
     return 0;
 }
@@ -12530,7 +12530,7 @@ extern "C" s32 fn_800BA404(void);
    resource slot; returns -1 if any step fails, 0 otherwise. */
 extern "C" s32 detachDriveSlot(s8 slotChar) {
     s32 primaryHandle = gDriveResourceHandles[slotChar - 0x41];
-    s32 secondaryHandle = lbl_80405C98[slotChar - 0x41];
+    s32 secondaryHandle = gDriveCacheHandles[slotChar - 0x41];
     if (detachDriveMasked(slotChar)) return -1;
     if (primaryHandle && secondaryHandle) {
         if (releaseCacheHandle(secondaryHandle)) return -1;
