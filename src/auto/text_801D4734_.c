@@ -878,7 +878,7 @@ void fn_801D5454(void *self, void *position) {
 }
 
 extern float f32One;
-extern float lbl_80562B08;
+extern float sEffectDecayPerTick;
 #pragma push
 #pragma scheduling invalid_target
 void tickGlobalEffectTimer(void) {
@@ -886,14 +886,14 @@ void tickGlobalEffectTimer(void) {
     extern char lbl_804422F0[];
     extern float f32Zero;
     extern float f32One;
-    extern float lbl_80562B08;
+    extern float sEffectDecayPerTick;
     char *base;
     char *obj = *(char **)lbl_804422F0;
     if (obj == 0) return;
     base = lbl_804422F0;
     if (*(float *)(base + 4) > f32Zero) {
         float f2 = f32One;
-        float f0 = *(float *)(base + 4) - lbl_80562B08;
+        float f0 = *(float *)(base + 4) - sEffectDecayPerTick;
         *(float *)(base + 4) = f0;
         f2 = (f2 < f0) ? f2 : f0;
         obj = *(char **)lbl_804422F0;
