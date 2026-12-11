@@ -250,7 +250,7 @@ void ReleaseInitTableResources(void) DECOMP_DONT_INLINE {
 #undef ReleaseResource
 }
 
-/* Start the Direct To Track menu by resolving its name in the event/menu table. */ void fn_800052F8(void) DECOMP_DONT_INLINE {
+/* Start the Direct To Track menu by resolving its name in the event/menu table. */ void startDirectToTrackMenu(void) DECOMP_DONT_INLINE {
     /* Start the "Direct To Track" menu flow by looking up its name (kDirectToTrackMenuName) in the menu table. */
     ResolveMenuSelectionByName(kDirectToTrackMenuName);
 }
@@ -442,7 +442,7 @@ void ShutdownGameMenuSubsystems(void) {
     } else if (isPaHintOptionSet() != 0) {
         ProbeEventMenus();
     } else if (isDirectToTrackOptionSet() != 0) {
-        fn_800052F8();
+        startDirectToTrackMenu();
     } else {
         runMenuLoopFrame();
     }
