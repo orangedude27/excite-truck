@@ -535,7 +535,7 @@ extern "C" void loadBonusStuntTable(VObj*);
 extern "C" s32 fn_80157558(void*);
 extern "C" s32 fn_8015782C(s32*, s32);
 extern "C" void* RingTracker_create(void*, s32, s32);
-extern "C" void* fn_801579F4(void*, s32, s32);
+extern "C" void* CrashTracker_create(void*, s32, s32);
 extern "C" void* fn_80157B00(void*, s32, s32);
 extern "C" void* fn_80157CF0(void*, s32, s32);
 extern "C" void* fn_80157DA0(void*, s32, s32);
@@ -616,7 +616,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&carHitTracker);
         tracker = operatorNew(0x254, (void*)(allocLabels + 0x5D8));
         if (tracker != 0) {
-            tracker = fn_801579F4(tracker, configPtr, courseIndex);
+            tracker = CrashTracker_create(tracker, configPtr, courseIndex);
         }
         crashTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&crashTracker);
@@ -890,7 +890,7 @@ extern "C" void* fn_80157990(void* self, s32 shouldDelete) {
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void* fn_801579F4(void* arg0, s32 arg1, s32 arg2) {
+extern "C" void* CrashTracker_create(void* arg0, s32 arg1, s32 arg2) {
     /* Constructor-like initializer: set up base/vtable/state (lbl_8032F2BC), clear 10
      * 0x38-byte entries, store arg fields at +4/+0x244/+0x24C, then finalize vtable to
      * lbl_8032EBF8. */
