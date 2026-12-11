@@ -189,7 +189,7 @@ void LoadFloatOption(int arg0,int arg1,float *arg2) {
  else setFloatOption(arg0,arg1,*arg2);
 }
 
-__declspec(section ".sdata") extern const char lbl_80559B5C[];
+__declspec(section ".sdata") extern const char sFloatFormat[];
 #pragma push
 #pragma processor 750
 int setFloatOption(int section, int key, float value) {
@@ -202,7 +202,7 @@ int setFloatOption(int section, int key, float value) {
     *(float *)(entryData + 0x10) = value;
     *(int *)(entryData + 0xC) = (int)value;
     *(unsigned char *)(entryData + 8) = 0.0f != value;
-    sprintf(entryData + 0x14, lbl_80559B5C, value);
+    sprintf(entryData + 0x14, sFloatFormat, value);
     result = entryData;
     *(int *)result = 4;
     return (int)result;
@@ -214,7 +214,7 @@ extern const char strRemovingNonExistentCallback[];
 extern const char strCallbackMismatch[];
 extern int sprintf(char *, const char *, ...);
 extern const char sIntFormat[];
-extern const char lbl_80559B5C[];
+extern const char sFloatFormat[];
 extern double lbl_805612D8;
 extern float lbl_805612D0;
 extern double lbl_805612E0;
