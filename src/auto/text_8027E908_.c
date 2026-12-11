@@ -4368,8 +4368,10 @@ void fn_80287360(void) {
 #pragma cplusplus on
 /* Return 1 if every item in `list` passes its virtual readiness check (vtable
  * slot 0x40), or 0 on the first item that returns 0. */
-extern "C" int allListItemsReady(void *list) {
-    class List {
+extern "C" int allListItemsReady(void *itemList) {
+    /* Return 1 if every item in the list passes its virtual readiness check,
+     * or 0 on the first item that returns 0. */
+    class ItemList {
     public:
         virtual void v0();
         virtual void v1();
@@ -4378,7 +4380,7 @@ extern "C" int allListItemsReady(void *list) {
         virtual long count();
         virtual void *item(long);
     };
-    class Item {
+    class ListItem {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -4386,11 +4388,11 @@ extern "C" int allListItemsReady(void *list) {
         virtual void v12(); virtual void v13();
         virtual long isReady();
     };
-    long index = 0;
-    while (index < ((List *)list)->count()) {
-        if (((Item *)((List *)list)->item(index))->isReady() == 0)
+    long itemIndex = 0;
+    while (itemIndex < ((ItemList *)itemList)->count()) {
+        if (((ListItem *)((ItemList *)itemList)->item(itemIndex))->isReady() == 0)
             return 0;
-        index++;
+        itemIndex++;
     }
     return 1;
 }
