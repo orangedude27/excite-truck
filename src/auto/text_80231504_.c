@@ -775,21 +775,21 @@ void shutdownArtSetRecords(void) {
 extern char gTexMsgFontGone[];
 extern void freeTextureSlot(s32 resourceIndex);
 extern void freeRingAllocObject(); /* alias for fn_80128668, see above */
-void freeFontCache(void) {
-    s32 offset = 0;
-    s32 i = 0;
+/* Frees every still-cached font block at shutdown, logging each by name. */ void freeFontCache(void) {
+    s32 entryOffset = 0;
+    s32 entryCount = 0;
 
     /* gText shutdown: every font block still in the cache at this point was
      * never let go by the code that loaded it, so each is reported by name
      * before its texture resource, the block and its name copy are freed. */
-    while (i < ((GTexCache *)gTexBlockCache)->count) {
-        u8 *entry = gTexBlockCache + offset;
+    while (entryCount < ((GTexCache *)gTexBlockCache)->count) {
+        u8 *entry = gTexBlockCache + entryOffset;
         ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
         freeTextureSlot(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
         freeNewArrayBlock(((GTexCacheEntry *)entry)->name);
-        offset += 0xC;
-        i++;
+        entryOffset += 0xC;
+        entryCount++;
     }
     freeRingAllocObject(gTexBlockCache); /* free the cache table itself */
     gTexBlockCache = 0;
