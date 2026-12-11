@@ -211,7 +211,7 @@ typedef struct {
             obj->count = 0;
             obj->limit = 0;
         }
-        if (deleteFlag > 0) fn_80128668(container);
+        if (deleteFlag > 0) freeNewObject(container);
     }
     return container;
 }
