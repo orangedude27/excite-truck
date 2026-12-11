@@ -22,7 +22,7 @@ typedef struct TailBlock {
 long fn_8027B8E4(void *, long);
 void *getPlayerGroupSlot(void *);
 long fn_8027B984(void *, long);
-long fn_8027BA24(void *);
+long areAllGroupEntriesValid(void *);
 long areAllListEntriesValid(void *);
 void fn_8027AF94(void *);
 void resetContainerEntries(void *);
@@ -656,10 +656,10 @@ void *fn_8027B878(long slotIndex) {
     return playerBase;
 }
 #pragma scheduling on
-/* Hand the current player's group-list slot at groupIndex to fn_8027BA24,
+/* Hand the current player's group-list slot at groupIndex to areAllGroupEntriesValid,
  * which validates every entry in it (its result is left in r3). */
 void fn_8027B8C0(void* groupIndex) {
-    fn_8027BA24(getPlayerGroupSlot(groupIndex));
+    areAllGroupEntriesValid(getPlayerGroupSlot(groupIndex));
 }
 
 #pragma dont_inline on
@@ -721,7 +721,7 @@ void fn_8027B9EC(void *listIndex) {
 }
 
 #pragma cplusplus on
-extern "C" long fn_8027BA24(void *arg0) {
+extern "C" long areAllGroupEntriesValid(void *arg0) {
     /* Return 1 if every item in the list reports valid, otherwise 0. */
     long index = 0;
     while (index < ((Fn8027BA24List *)arg0)->count()) {
