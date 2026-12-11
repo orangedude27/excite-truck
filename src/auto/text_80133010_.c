@@ -269,16 +269,16 @@ void LoadBoolOptionValue(int section, int key, unsigned char *value) {
 __declspec(section ".sdata") extern const char sOptionYes[];
 __declspec(section ".sdata") extern const char sOptionNo[];
 #pragma scheduling invalid_target
+/* Store a boolean setting in its (section,key) record: type 1, numeric/float value and a "yes"/"no" string. */
 int setBoolOption(int section, int key, unsigned char value) {
-    char *entryData;
+    OptionEntry *entry;
     char *result;
-    /* Store a boolean setting in its (section,key) record: type 1, numeric/float value and a "yes"/"no" string. */
-    findOrAddOption((void **)&entryData, section, key);
-    *(unsigned char *)(entryData + 8) = value;
-    *(int *)(entryData + 0xC) = value;
-    *(float *)(entryData + 0x10) = (float)value;
-    strcpy(entryData + 0x14, value ? sOptionYes : sOptionNo);
-    result = entryData;
+    findOrAddOption((void **)&entry, section, key);
+    entry->boolValue = value;
+    entry->intValue = value;
+    entry->floatValue = (float)value;
+    strcpy(entry->text, value ? sOptionYes : sOptionNo);
+    result = (char *)entry;
     *(int *)result = 1;
     return (int)result;
 }
