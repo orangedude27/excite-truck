@@ -4517,7 +4517,7 @@ extern s32 raceLayout2P;
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
 s32 fn_80153A30(void) { return 0; }
 
-s32 fn_80153A38(void *base) {
+s32 areAllPlayersReady(void *base) {
     /* Returns 1 if every indexed entry is ready: per-index flag at (playerIndex*0xC0 + 0xA84) is set
        or the per-slot state at (index*0x240 + 0x454) is 2. */
     s32 i;
