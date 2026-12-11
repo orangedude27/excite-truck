@@ -58,7 +58,7 @@ extern s32 createSaveObject(void*);
 extern s32 createSoundObject(void*, s32);
 extern f32 lbl_80560218;
 
-// Externs for fn_8000D070, fn_8000D100
+// Externs for fn_8000D070, resumeMenuAudio
 extern f32 getEffectiveMasterVolume(void);
 extern s32 fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
@@ -66,7 +66,7 @@ extern void fn_80206444(void);
 extern void updateUiAnimationClock(s32);
 extern f32 lbl_80560234;
 
-// Externs for fn_8000D100
+// Externs for resumeMenuAudio
 extern char lbl_802FC1CC[];
 extern void fn_80206454(void);
 extern void Abend_Log(const char*, ...);
@@ -208,7 +208,7 @@ void fn_8000D070(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_8000D100(void) {
+void resumeMenuAudio(void) {
     /* Update the active UI/audio object, refresh mixer volume, then handle leave/escape flow. */
     u8 *obj;
     if (menuSoundObjectB != NULL) {
