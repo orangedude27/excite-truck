@@ -171,7 +171,7 @@ extern void shuffleList(void *);
 /* Build a shuffled list of every driver number that is not in the exclusion set:
  * walk the whole driver table, append each non-excluded driver's number to the
  * counted list (items pointer at +0, count at +4), then shuffle the result. */
-void fn_80017A2C(void *outList, s32 excludedDrivers) {
+void buildNonExcludedDriverList(void *outList, s32 excludedDrivers) {
     s32 driverIndex = 0;
     while (driverIndex < getCarDefCount()) {
         DriverInfo *driver = (DriverInfo *)getCarDef(driverIndex);
@@ -339,7 +339,7 @@ void fn_80017C18(void *arg0, s32 *arg1)
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma scheduling on
-extern void fn_80017A2C(void *, s32);
+extern void buildNonExcludedDriverList(void *, s32);
 extern void addDriverVehiclePair(void *, s32, s32);
 extern void fn_80016928(s32, s32);
 #pragma scheduling invalid_target
@@ -356,7 +356,7 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
     *pairList = 0;
     if (numPairs > 0) {
         drivers.items = drivers.buf; drivers.count = 0; drivers.capacity = 50;
-        fn_80017A2C(&drivers, (s32)exclusions);
+        buildNonExcludedDriverList(&drivers, (s32)exclusions);
         vehicles.capacity = 50; vehicles.items = vehicles.buf; vehicles.count = 0;
         buildVehicleList(&vehicles, (s32)exclusions);
         altVehicles.capacity = 50; altVehicles.items = altVehicles.buf; altVehicles.count = 0;
