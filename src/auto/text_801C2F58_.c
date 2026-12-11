@@ -1886,7 +1886,7 @@ void fn_801C7394(void) {
  * one entered were recorded at the same time (floatsNearlyEqual compares the entry
  * times), their ranks at +0x4 are swapped so the player's order wins over the
  * stored one, and the table is re-sorted the way its writers do. */
-void moveTimelineSelectionDown(void) {
+/* Debug overlay "Move down" command: shifts the selected timeline entry down one slot, swapping tie-break ranks and re-sorting when the two entries share a time. */ void moveTimelineSelectionDown(void) {
     typedef struct TimelineEntry {
         f32 time; /* +0x0: sort key of the entry */
         s32 rank; /* +0x4: order among entries sharing the time */
