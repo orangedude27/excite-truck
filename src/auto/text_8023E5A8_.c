@@ -11,7 +11,7 @@ typedef signed int s32;
 extern s32 lbl_8055F1B4;
 extern s32 lbl_8055F1B8;
 extern u8 lbl_8055F1BC;
-extern s32 lbl_8055F1C0;
+extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
 extern void *lbl_8055F1B0;
 extern s32 fn_802E8D84(void);
@@ -883,7 +883,7 @@ void fn_8023F874(void) {}
 #pragma cplusplus on
 extern "C" int fn_8023F878(void) {
     /* Advance a timed action on lbl_8055F1B0 (v2 checks completion, v3 steps).
-     * Calls optional callback lbl_8055F1C0, samples time via KERNEL_GetTimeMs, starts
+     * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
      * after lbl_8055F1B8 (setting lbl_8055F1BC when v2() reports done), and
      * returns 1 once the end time lbl_8055F1B4 passes. */
     class Obj {
@@ -894,7 +894,7 @@ extern "C" int fn_8023F878(void) {
         virtual void v3();
     };
     int now;
-    if (lbl_8055F1C0 != 0) ((void (*)(void))lbl_8055F1C0)();
+    if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     now = KERNEL_GetTimeMs();
     if (lbl_8055F1BC == 0) {
         if (now > lbl_8055F1B8) {
@@ -920,7 +920,7 @@ int fn_8023F91C(int *outStatus) {
 
 /* Calls optional hook, tracks NAND availability, and returns whether NAND became unavailable (-2 result). */
 int fn_8023F964(int *resultCode) {
-    if (lbl_8055F1C0 != 0) ((void (*)(void))lbl_8055F1C0)();
+    if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     if (fn_802E8D84() == 0) {
         lbl_8055F1C4 = 1;
         return 0;
@@ -946,7 +946,7 @@ void fn_8023F9E8(void) {
 extern s32 lbl_8055F1B4;
 extern s32 lbl_8055F1B8;
 extern u8 lbl_8055F1BC;
-extern s32 lbl_8055F1C0;
+extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
 extern void *lbl_8055F1B0;
 extern s32 fn_802E8D84(void);
