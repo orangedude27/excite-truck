@@ -2318,7 +2318,7 @@ struct ResTocMount {  // one resource set whose load is in flight, 0x50 bytes
     ResTocMount *next;
     s32 uses;         // 0x08: times this set has been asked for (queueResourceSetTocLoad)
     char name[0x40];  // 0x0C: resource set name, e.g. "tracks"
-    void *request;    // 0x4C: fn_8012CAA0 request reading the set (fn_8012DFE8)
+    void *request;    // 0x4C: createStreamBuffer request reading the set (fn_8012DFE8)
 };
 
 struct ResTocMountList {
@@ -2540,7 +2540,7 @@ struct Unk8012DFCCList {
 };
 
 
-extern "C" s32 fn_8012CAA0(s32, void * = 0);
+extern "C" s32 createStreamBuffer(s32, void * = 0);
 #pragma dont_inline on
 extern "C" void destroyResTocManager(void) {
     /* Destroy the singleton AsyncSetQ/external-TOC manager instance (gResTocManager) if present. */
@@ -2675,7 +2675,7 @@ extern "C" void fn_8012DFCC(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
 }
 
 /* Initializes an object with the given path (copied, up to 0x40 chars, into +0xC),
-   starts a read request for that path via fn_8012CAA0 (stored at +0x4C), and
+   starts a read request for that path via createStreamBuffer (stored at +0x4C), and
    marks the object ready (+8 = 1). */
 extern "C" void fn_8012DFE8(void *obj, const char *path, s32 size) {
     const unsigned char *src = (const unsigned char *)path;
@@ -2694,7 +2694,7 @@ copy:
     if ((signed char)c != 0)
         goto count_check;
 done:
-    *(s32 *)((u8 *)obj + 0x4c) = fn_8012CAA0(size, (void *)path);
+    *(s32 *)((u8 *)obj + 0x4c) = createStreamBuffer(size, (void *)path);
     *(s32 *)((u8 *)obj + 8) = 1;
 }
 
@@ -3706,7 +3706,7 @@ extern "C" u32 lbl_805599C0;
 extern "C" void fn_801282F4(void);
 extern "C" void fn_801284F0(void *, void *);
 /* Allocates and initializes a 0xD0-byte object, computing an aligned size and fetching its buffer. */
-extern "C" s32 fn_8012CAA0(s32 requestedSize, void *source) {
+extern "C" s32 createStreamBuffer(s32 requestedSize, void *source) {
     void *obj = ((void *(*)(s32, void *))fn_8012C9C8)(0xD0, &lbl_805599C0);
     if (obj != 0) {
         s32 zero = 0;

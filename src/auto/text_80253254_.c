@@ -1179,7 +1179,7 @@ loop_27:
     extern void fn_8025539C(void);
     extern void *RegisterTextureByName(void *, s32); /* register a named texture */
     extern void *operatorNew(s32, void *); /* allocate, tagged with a name */
-    extern void *fn_8012CAA0(s32, void *); /* stream buffer of a size and name */
+    extern void *createStreamBuffer(s32, void *); /* stream buffer of a size and name */
     extern void registerUICarModel(void *);
     float six, one, oneHalf, zero;
     s32 zeroInt, minusOne;
@@ -1225,12 +1225,12 @@ loop_27:
     if (reloadParams) fn_8025539C();
     *(void **)(base + 0xE8) = RegisterTextureByName(strings + 0x100, 0);
     record = operatorNew(0x28, strings + 0x110);
-    if (record) *(void **)((u8 *)record + 0x20) = fn_8012CAA0(0x16E360, strings + 0x11C);
+    if (record) *(void **)((u8 *)record + 0x20) = createStreamBuffer(0x16E360, strings + 0x11C);
     count = gCarStreamRecordCount;
     gCarStreamRecords[count] = record;
     gCarStreamRecordCount = count + 1;
     record = operatorNew(0x28, strings + 0x110);
-    if (record) *(void **)((u8 *)record + 0x20) = fn_8012CAA0(0x16E360, strings + 0x11C);
+    if (record) *(void **)((u8 *)record + 0x20) = createStreamBuffer(0x16E360, strings + 0x11C);
     count = gCarStreamRecordCount;
     gCarStreamRecords[count] = record;
     gCarStreamRecordCount = count + 1;
