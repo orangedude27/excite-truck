@@ -1737,31 +1737,31 @@ void fn_802733C8(void) {
 void fn_802733F0(void) {
 }
 
-void advanceRegionGroupCursor(void *arg0) {
+/* Advance the region-group cursor for this event (if the gate is open and the event's group is valid), mark the event when the group has multiple regions, and always clear the gate. */ void advanceRegionGroupCursor(void *event) {
     /* Advance the region-group cursor for this event (if allowed) and mark
      * the object when the group has multiple regions; always clear the gate. */
-    unsigned char *rec;
-    s32 idx;
-    s32 v;
-    s32 lim;
-    if (*(unsigned char *)((char *)arg0 + 0x138) != 0)
+    unsigned char *group;
+    s32 groupIdx;
+    s32 cursor;
+    s32 count;
+    if (*(unsigned char *)((char *)event + 0x138) != 0)
         goto clear;
     if (*(unsigned char *)&gRegionGate == 0)
         goto clear;
-    idx = eventTypeToRegionGroup(*(int *)((char *)arg0 + 0x10));
-    if (idx == 6)
+    groupIdx = eventTypeToRegionGroup(*(int *)((char *)event + 0x10));
+    if (groupIdx == 6)
         goto clear;
-    rec = gRegionGroups + idx * 0x14;
-    v = *(int *)(rec + 0xC) + 1;
-    *(int *)(rec + 0xC) = v;
-    lim = *(int *)(rec + 0x8);
-    if (v < lim)
+    group = gRegionGroups + groupIdx * 0x14;
+    cursor = *(int *)(group + 0xC) + 1;
+    *(int *)(group + 0xC) = cursor;
+    count = *(int *)(group + 0x8);
+    if (cursor < count)
         goto check;
-    *(int *)(rec + 0xC) = 0;
+    *(int *)(group + 0xC) = 0;
 check:
-    if (*(int *)(rec + 0x8) <= 1)
+    if (*(int *)(group + 0x8) <= 1)
         goto clear;
-    *(unsigned char *)((char *)arg0 + 0x138) = 1;
+    *(unsigned char *)((char *)event + 0x138) = 1;
 clear:
     gRegionGate = 0;
 }
