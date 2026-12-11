@@ -3205,13 +3205,13 @@ extern "C" void *constructIntTextReadout(void *object, s32 x, s32 y, s32 value, 
  * offset + value * scale rounded to the nearest whole number, swaps the '.' of
  * the result for the current locale's decimal separator, re-fits the text to
  * the widget's box and asks for a redraw when the widget is live. */
-extern "C" void refreshIntTextReadout(void *arg0) {
-    TextReadoutWidget *widget = (TextReadoutWidget *)arg0;
+extern "C" void refreshIntTextReadout(void *widgetPtr) {
+    TextReadoutWidget *widget = (TextReadoutWidget *)widgetPtr;
     f32 value = (f32)*(s32 *)widget->value;
     volatile char *buf = widget->text;
     sprintf((char *)buf, widget->format, (s32)(widget->offset + value * widget->scale + WIDGET_ROUND_HALF));
     localizeDecimalSeparator(widget->text);
-    updateWidgetBounds(arg0);
+    updateWidgetBounds(widgetPtr);
     if (widget->live != 0)
         widget->redraw = 1;
 }
