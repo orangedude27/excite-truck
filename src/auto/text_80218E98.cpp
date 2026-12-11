@@ -9966,7 +9966,7 @@ extern "C" void fn_80229640(void *self) {
     requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
 }
 
-extern "C" s32 fn_802296C0(void *self) {
+extern "C" s32 getWidgetDisplayState(void *self) {
     /* Return a player/archive state code based on flags and the linked player's f5() result. */
     class Obj5 {
     public:
