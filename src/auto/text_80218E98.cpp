@@ -558,7 +558,7 @@ extern "C" s32 fn_8023964C(void);
 extern "C" void loadSw2Animation(s32, void *);
 extern char lbl_8033DDA4[];
 extern char gMovieWidgetVTable[];
-extern char lbl_8033DCDC[];
+extern char kSw2MovieClassName[];
 
 
 extern "C" void drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, f32);
@@ -9233,7 +9233,7 @@ extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
     if (a) {
         *(s32 *)((u8 *)p + 0x244) = a;
     } else {
-        r = operatorNew(0x18, lbl_8033DCDC);
+        r = operatorNew(0x18, kSw2MovieClassName);
         if (r)
             r = fn_8023964C();
         *(s32 *)((u8 *)p + 0x244) = r;
