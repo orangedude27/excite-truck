@@ -670,6 +670,28 @@ void fn_8024CFE8(void *arg0) {
     *(float *)((char *)arg0 + 0x40) = (float)numerator / (float)denominator;
 }
 #pragma scheduling on
+/* One on-screen message widget, drawn by drawMessageWidget.
+ * Its screen position is turned into overlay coordinates (origin at the
+ * screen centre) by screenToCentered; height is the text box height and the
+ * numerator of the horizontal scale fn_8024CFE8 works out for the font. */
+struct MessageWidget {
+    int pad0;
+    int screenX;           /* raw screen position, from the UI layout */
+    int screenY;
+    int padC;
+    int height;            /* box height, in pixels */
+    int pad14;
+    char text[0x14];       /* short text drawn at the origin */
+    char *message;         /* message the bar and cursor run along */
+    int shown;             /* characters of message revealed so far */
+    int font;              /* font handle, see getTextWidth */
+    unsigned int color;    /* text colour, picked again every frame */
+    int unk3C;             /* draw style, passed on to drawTextLine */
+    float scale;           /* horizontal text scale (height / font width) */
+    float extra;           /* extra spacing handed to the width measure */
+    unsigned char full;    /* whole message shown: white text, no bar */
+};
+
 /* Handle a message control code: 0x6f advances the revealed-character count at +0x30 up to the string length at +0x2c, 0x20 rewinds it toward zero; both set the byte at +0x48. */
 int fn_8024D054(void *widget, int code) {
     int len;
@@ -693,28 +715,6 @@ int fn_8024D054(void *widget, int code) {
     }
     return 1;
 }
-
-/* One on-screen message widget, drawn by drawMessageWidget.
- * Its screen position is turned into overlay coordinates (origin at the
- * screen centre) by screenToCentered; height is the text box height and the
- * numerator of the horizontal scale fn_8024CFE8 works out for the font. */
-struct MessageWidget {
-    int pad0;
-    int screenX;           /* raw screen position, from the UI layout */
-    int screenY;
-    int padC;
-    int height;            /* box height, in pixels */
-    int pad14;
-    char text[0x14];       /* short text drawn at the origin */
-    char *message;         /* message the bar and cursor run along */
-    int shown;             /* characters of message revealed so far */
-    int font;              /* font handle, see getTextWidth */
-    unsigned int color;    /* text colour, picked again every frame */
-    int unk3C;             /* draw style, passed on to drawTextLine */
-    float scale;           /* horizontal text scale (height / font width) */
-    float extra;           /* extra spacing handed to the width measure */
-    unsigned char full;    /* whole message shown: white text, no bar */
-};
 
 #pragma scheduling invalid_target
 /* Draws one message widget: its text at the widget's position, a bar along the
