@@ -75,7 +75,7 @@ void fn_80039FC4(int arg0) {
 }
 
 /* NAND async step: open/create /shared2/test/dvderror.dat, or report failure via the registered callback. */
-void fn_8003A074(int result) {
+void cbForNandCreateFile(int result) {
     if (result == 0 || result == -6) {
         if (NANDPrivateOpenAsync(sDvderrorPath, sNandDvderrorFileInfo, 2, fn_80039FC4, sNandDvderrorCmdBlock) != 0 &&
             sNandErrorReportCallback != 0) {
@@ -90,7 +90,7 @@ void fn_8003A074(int result) {
  * file or report failure via the registered callback. */
 void cbForNandCreateDir(int result) {
     if (result == 0 || result == -6) {
-        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, fn_8003A074, sNandDvderrorCmdBlock) != 0 &&
+        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, cbForNandCreateFile, sNandDvderrorCmdBlock) != 0 &&
             sNandErrorReportCallback != 0) {
             sNandErrorReportCallback(2, 0);
         }
@@ -122,12 +122,12 @@ void __DVDStoreErrorCode(int errorId, void (*completionCallback)(int, int)) {
 
 extern int NANDPrivateCreateAsync(const char *, int, void *, void *, void *);
 extern char lbl_80302368[];
-extern void fn_8003A074(int);
+extern void cbForNandCreateFile(int);
 /* NAND async step after creating the error-report directory: create /shared2/test/dvderror.dat
  * or report failure via the registered callback. */
 void fn_8003A10C(int result) {
     if (result == 0 || result == -6) {
-        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, fn_8003A074, sNandDvderrorCmdBlock) != 0 &&
+        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, cbForNandCreateFile, sNandDvderrorCmdBlock) != 0 &&
             sNandErrorReportCallback != 0) {
             sNandErrorReportCallback(2, 0);
         }
