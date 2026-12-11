@@ -1567,7 +1567,7 @@ extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
 /* Initialize an object: run base setup, install lbl_8033F3B0 vtable, and store the provided config fields. */
-extern "C" void *fn_8021A5B8(void *object, s32 id, u8 flagA, u8 flagB, s32 value, f32 amount) {
+extern "C" void *constructOverlayQuadWidget(void *object, s32 id, u8 flagA, u8 flagB, s32 value, f32 amount) {
     constructUiWidgetBase(object, 0, 0, 0, 0, (s32)amount);
     *(s32 *)((u8 *)object + 0x248) = id;
     *(void **)object = lbl_8033F3B0;

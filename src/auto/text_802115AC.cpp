@@ -727,7 +727,7 @@ extern "C" void fn_802168EC(void *, void *, s32);
 extern "C" char lbl_8055B758[];
 extern "C" s32 constructColumnWidget(void *, void *, s32, s32);
 extern "C" s32 constructIntensityFade(void *, s32, void *, s32, s32);
-extern "C" s32 fn_8021A5B8(void *, char *, s32, s32, s32, f32);
+extern "C" s32 constructOverlayQuadWidget(void *, char *, s32, s32, s32, f32);
 extern "C" s32 fn_80129BC4(void);
 extern "C" char lbl_8055B770[];
 extern "C" char lbl_8055B760[];
@@ -950,7 +950,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         break;
     case 34: {
         void *node = operatorNew(0x258, strings + 0x388);
-        if (node != 0) node = (void *)fn_8021A5B8(node, (char *)arg1 + 0x40,
+        if (node != 0) node = (void *)constructOverlayQuadWidget(node, (char *)arg1 + 0x40,
             1, 1, 1, (f32)*(s32 *)((char *)arg1 + 0x10));
         results[0] = node; count = 1; break;
     }
