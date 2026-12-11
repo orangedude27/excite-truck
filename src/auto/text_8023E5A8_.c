@@ -882,29 +882,30 @@ void fn_8023F874(void) {}
 
 #pragma cplusplus on
 extern "C" int updateTimedAction(void) {
-    /* Advance a timed action on gTimedActionTarget (v2 checks completion, v3 steps).
-     * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
-     * after gTimedActionStartMs (setting gTimedActionComplete when v2() reports done), and
-     * returns 1 once the end time gTimedActionEndMs passes. */
-    class Obj {
+    /* One frame of the timed action startTimedAction set up: run the tick
+     * callback, and once gTimedActionStartMs has passed ask the target object
+     * whether it is complete (slot 2) or to step itself (slot 3). After the
+     * object reports completion, report the action finished (1) once
+     * gTimedActionEndMs passes; return 0 while it is still running. */
+    class TimedActionTarget {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual int v2();
-        virtual void v3();
+        virtual void reset();
+        virtual void begin();
+        virtual int isComplete();
+        virtual void step();
     };
-    int now;
+    int timeMs;
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
-    now = KERNEL_GetTimeMs();
+    timeMs = KERNEL_GetTimeMs();
     if (gTimedActionComplete == 0) {
-        if (now > gTimedActionStartMs) {
-            if (((Obj *)gTimedActionTarget)->v2() != 0)
+        if (timeMs > gTimedActionStartMs) {
+            if (((TimedActionTarget *)gTimedActionTarget)->isComplete() != 0)
                 gTimedActionComplete = 1;
             else
-                ((Obj *)gTimedActionTarget)->v3();
+                ((TimedActionTarget *)gTimedActionTarget)->step();
         }
     } else {
-        if (now > gTimedActionEndMs) return 1;
+        if (timeMs > gTimedActionEndMs) return 1;
     }
     return 0;
 }
