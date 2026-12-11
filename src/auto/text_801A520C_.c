@@ -25,7 +25,7 @@ int probeGroundSurface(void *, int *, int *);
 void *getArenaMaster(void);
 void fn_80265D3C(void *);
 void destroyCarObject(void *, int);
-void fn_80128668(void *);
+void fn_80128668(void *); /* operator delete: MemFreeRing(ptr, 3) on a new'd object */
 void fn_80182010(void);
 void fn_80182074(void);
 void fn_8018B09C(void);
