@@ -3498,18 +3498,23 @@ extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDele
 }
 
 #pragma optimization_level 3
-extern "C" void *constructValueRowsWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    f32 value;
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(arg0, arg1, arg2, 0, arg5, arg3, arg4);
-    *(void **)arg0 = lbl_8033EC2C;
-    value = getActiveTimeSeconds() - 0.3f;
-    *(s32 *)((u8 *)arg0 + 0x254) = arg6;
-    *(s32 *)((u8 *)arg0 + 0x268) = arg5;
-    *(f32 *)((u8 *)arg0 + 0x264) = value;
-    *(f32 *)((u8 *)arg0 + 0x260) = value;
-    *(s32 *)((u8 *)arg0 + 0x258) = 0;
-    *(s32 *)((u8 *)arg0 + 0x25C) = packCellId(arg1, arg2);
-    return arg0;
+extern "C" void *constructValueRowsWidget(void *widget, s32 x, s32 y, s32 width, s32 height, s32 textMode, s32 valueSource) {
+    /* Construct the value-rows menu widget (painted by paintValueRows): build the
+     * menu-text base over the given rect, install this widget's vtable, store the
+     * ValueSource at +0x254, the text/mode context at +0x268, the grid cell id at
+     * +0x25C, clear the selection pointer at +0x258, and start both row fade
+     * windows (+0x260, +0x264) 0.3 s before now. */
+    f32 fadeStart;
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(widget, x, y, 0, textMode, width, height);
+    *(void **)widget = lbl_8033EC2C;
+    fadeStart = getActiveTimeSeconds() - 0.3f;
+    *(s32 *)((u8 *)widget + 0x254) = valueSource;
+    *(s32 *)((u8 *)widget + 0x268) = textMode;
+    *(f32 *)((u8 *)widget + 0x264) = fadeStart;
+    *(f32 *)((u8 *)widget + 0x260) = fadeStart;
+    *(s32 *)((u8 *)widget + 0x258) = 0;
+    *(s32 *)((u8 *)widget + 0x25C) = packCellId(x, y);
+    return widget;
 }
 #pragma optimization_level 4
 extern "C" void fn_8021D864(void *widget) {
