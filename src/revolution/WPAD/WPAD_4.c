@@ -35,7 +35,7 @@ extern const char lbl_803122D8[];
 extern const char lbl_80312648[];
 extern const char lbl_80312654[];
 extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
-extern const u8 lbl_803127C8[];
+extern const u8 wpadEncryptTable[];
 extern const u8 lbl_80312798[];
 extern u8 lbl_8055DC28;
 extern u8 lbl_8055DC29;
@@ -7471,60 +7471,60 @@ void WPADiCreateEncryptKey(s32 chan) {
     idx = 0;
     for (ctr = 0; ctr < 2; ctr++) {
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[idx + 0] = lbl_803127C8[b];
+        s[idx + 0] = wpadEncryptTable[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[idx + 1] = lbl_803127C8[b];
+        s[idx + 1] = wpadEncryptTable[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[idx + 2] = lbl_803127C8[b];
+        s[idx + 2] = wpadEncryptTable[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[idx + 3] = lbl_803127C8[b];
+        s[idx + 3] = wpadEncryptTable[b];
         b = (tmp + b * lbl_8055DC2A) % 255;
-        s[idx + 4] = lbl_803127C8[b];
+        s[idx + 4] = wpadEncryptTable[b];
         idx += 5;
     }
     lbl_8055DC2B = b;
 
     en = OSDisableInterrupts();
 
-    sh0 = (u8)((int)lbl_803127C8[s[2]] % 8);
-    x0 = lbl_80312798[k6 + 0] ^ lbl_803127C8[s[5]];
-    t0 = lbl_803127C8[s[4]] ^ (u8)((u8)((x0 >> sh0) | (x0 << (8 - sh0))) - lbl_803127C8[s[9]]);
+    sh0 = (u8)((int)wpadEncryptTable[s[2]] % 8);
+    x0 = lbl_80312798[k6 + 0] ^ wpadEncryptTable[s[5]];
+    t0 = wpadEncryptTable[s[4]] ^ (u8)((u8)((x0 >> sh0) | (x0 << (8 - sh0))) - wpadEncryptTable[s[9]]);
 
-    sh1 = (u8)((int)lbl_803127C8[s[0]] % 8);
-    x1 = lbl_80312798[k6 + 1] ^ lbl_803127C8[s[1]];
-    t1 = lbl_803127C8[s[7]] ^ (u8)((u8)((x1 >> sh1) | (x1 << (8 - sh1))) - lbl_803127C8[s[5]]);
+    sh1 = (u8)((int)wpadEncryptTable[s[0]] % 8);
+    x1 = lbl_80312798[k6 + 1] ^ wpadEncryptTable[s[1]];
+    t1 = wpadEncryptTable[s[7]] ^ (u8)((u8)((x1 >> sh1) | (x1 << (8 - sh1))) - wpadEncryptTable[s[5]]);
 
-    sh2 = (u8)((int)lbl_803127C8[s[8]] % 8);
-    x2 = (u8)(lbl_80312798[k6 + 2] ^ lbl_803127C8[s[6]]);
-    sh3 = (u8)((int)lbl_803127C8[s[7]] % 8);
-    x3 = (u8)(lbl_80312798[k6 + 3] ^ lbl_803127C8[s[4]]);
-    sh4 = (u8)((int)lbl_803127C8[s[6]] % 8);
-    x4 = (u8)(lbl_80312798[k6 + 4] ^ lbl_803127C8[s[1]]);
-    sh5 = (u8)((int)lbl_803127C8[s[8]] % 8);
-    x5 = (u8)(lbl_80312798[k6 + 5] ^ lbl_803127C8[s[7]]);
+    sh2 = (u8)((int)wpadEncryptTable[s[8]] % 8);
+    x2 = (u8)(lbl_80312798[k6 + 2] ^ wpadEncryptTable[s[6]]);
+    sh3 = (u8)((int)wpadEncryptTable[s[7]] % 8);
+    x3 = (u8)(lbl_80312798[k6 + 3] ^ wpadEncryptTable[s[4]]);
+    sh4 = (u8)((int)wpadEncryptTable[s[6]] % 8);
+    x4 = (u8)(lbl_80312798[k6 + 4] ^ wpadEncryptTable[s[1]]);
+    sh5 = (u8)((int)wpadEncryptTable[s[8]] % 8);
+    x5 = (u8)(lbl_80312798[k6 + 5] ^ wpadEncryptTable[s[7]]);
 
-    t2 = lbl_803127C8[s[0]] ^ (u8)((u8)((x2 >> sh2) | (x2 << (8 - sh2))) - lbl_803127C8[s[2]]);
-    t3 = lbl_803127C8[s[2]] ^ (u8)((u8)((x3 >> sh3) | (x3 << (8 - sh3))) - lbl_803127C8[s[3]]);
-    t4 = lbl_803127C8[s[4]] ^ (u8)((u8)((x4 >> sh4) | (x4 << (8 - sh4))) - lbl_803127C8[s[3]]);
-    t5 = lbl_803127C8[s[9]] ^ (u8)((u8)((x5 >> sh5) | (x5 << (8 - sh5))) - lbl_803127C8[s[5]]);
+    t2 = wpadEncryptTable[s[0]] ^ (u8)((u8)((x2 >> sh2) | (x2 << (8 - sh2))) - wpadEncryptTable[s[2]]);
+    t3 = wpadEncryptTable[s[2]] ^ (u8)((u8)((x3 >> sh3) | (x3 << (8 - sh3))) - wpadEncryptTable[s[3]]);
+    t4 = wpadEncryptTable[s[4]] ^ (u8)((u8)((x4 >> sh4) | (x4 << (8 - sh4))) - wpadEncryptTable[s[3]]);
+    t5 = wpadEncryptTable[s[9]] ^ (u8)((u8)((x5 >> sh5) | (x5 << (8 - sh5))) - wpadEncryptTable[s[5]]);
 
-    o[0] = lbl_803127C8[t4 + ((k + 1) << 8)] ^ lbl_803127C8[s[3] + ((k + 2) << 8)];
-    o[1] = lbl_803127C8[t2 + ((k + 1) << 8)] ^ lbl_803127C8[s[5] + ((k + 2) << 8)];
-    o[2] = lbl_803127C8[t5 + ((k + 1) << 8)] ^ lbl_803127C8[s[7] + ((k + 2) << 8)];
-    o[3] = lbl_803127C8[t0 + ((k + 1) << 8)] ^ lbl_803127C8[s[2] + ((k + 2) << 8)];
-    o[4] = lbl_803127C8[t1 + ((k + 1) << 8)] ^ lbl_803127C8[s[4] + ((k + 2) << 8)];
-    o[5] = lbl_803127C8[t3 + ((k + 1) << 8)] ^ lbl_803127C8[s[9] + ((k + 2) << 8)];
-    o[6] = lbl_803127C8[s[0] + ((k + 1) << 8)] ^ lbl_803127C8[s[6] + ((k + 2) << 8)];
-    o[7] = lbl_803127C8[s[1] + ((k + 1) << 8)] ^ lbl_803127C8[s[8] + ((k + 2) << 8)];
+    o[0] = wpadEncryptTable[t4 + ((k + 1) << 8)] ^ wpadEncryptTable[s[3] + ((k + 2) << 8)];
+    o[1] = wpadEncryptTable[t2 + ((k + 1) << 8)] ^ wpadEncryptTable[s[5] + ((k + 2) << 8)];
+    o[2] = wpadEncryptTable[t5 + ((k + 1) << 8)] ^ wpadEncryptTable[s[7] + ((k + 2) << 8)];
+    o[3] = wpadEncryptTable[t0 + ((k + 1) << 8)] ^ wpadEncryptTable[s[2] + ((k + 2) << 8)];
+    o[4] = wpadEncryptTable[t1 + ((k + 1) << 8)] ^ wpadEncryptTable[s[4] + ((k + 2) << 8)];
+    o[5] = wpadEncryptTable[t3 + ((k + 1) << 8)] ^ wpadEncryptTable[s[9] + ((k + 2) << 8)];
+    o[6] = wpadEncryptTable[s[0] + ((k + 1) << 8)] ^ wpadEncryptTable[s[6] + ((k + 2) << 8)];
+    o[7] = wpadEncryptTable[s[1] + ((k + 1) << 8)] ^ wpadEncryptTable[s[8] + ((k + 2) << 8)];
 
-    q[0] = lbl_803127C8[t0 + ((k + 1) << 8)] ^ lbl_803127C8[s[1] + ((k + 2) << 8)];
-    q[1] = lbl_803127C8[t5 + ((k + 1) << 8)] ^ lbl_803127C8[s[4] + ((k + 2) << 8)];
-    q[2] = lbl_803127C8[t3 + ((k + 1) << 8)] ^ lbl_803127C8[s[0] + ((k + 2) << 8)];
-    q[3] = lbl_803127C8[t2 + ((k + 1) << 8)] ^ lbl_803127C8[s[9] + ((k + 2) << 8)];
-    q[4] = lbl_803127C8[t4 + ((k + 1) << 8)] ^ lbl_803127C8[s[7] + ((k + 2) << 8)];
-    q[5] = lbl_803127C8[t1 + ((k + 1) << 8)] ^ lbl_803127C8[s[8] + ((k + 2) << 8)];
-    q[6] = lbl_803127C8[s[3] + ((k + 1) << 8)] ^ lbl_803127C8[s[5] + ((k + 2) << 8)];
-    q[7] = lbl_803127C8[s[2] + ((k + 1) << 8)] ^ lbl_803127C8[s[6] + ((k + 2) << 8)];
+    q[0] = wpadEncryptTable[t0 + ((k + 1) << 8)] ^ wpadEncryptTable[s[1] + ((k + 2) << 8)];
+    q[1] = wpadEncryptTable[t5 + ((k + 1) << 8)] ^ wpadEncryptTable[s[4] + ((k + 2) << 8)];
+    q[2] = wpadEncryptTable[t3 + ((k + 1) << 8)] ^ wpadEncryptTable[s[0] + ((k + 2) << 8)];
+    q[3] = wpadEncryptTable[t2 + ((k + 1) << 8)] ^ wpadEncryptTable[s[9] + ((k + 2) << 8)];
+    q[4] = wpadEncryptTable[t4 + ((k + 1) << 8)] ^ wpadEncryptTable[s[7] + ((k + 2) << 8)];
+    q[5] = wpadEncryptTable[t1 + ((k + 1) << 8)] ^ wpadEncryptTable[s[8] + ((k + 2) << 8)];
+    q[6] = wpadEncryptTable[s[3] + ((k + 1) << 8)] ^ wpadEncryptTable[s[5] + ((k + 2) << 8)];
+    q[7] = wpadEncryptTable[s[2] + ((k + 1) << 8)] ^ wpadEncryptTable[s[6] + ((k + 2) << 8)];
 
     for (j = 0; j < 10; j++) {
         cb[0x854 + j] = s[9 - j];
