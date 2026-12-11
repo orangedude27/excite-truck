@@ -188,8 +188,8 @@ void fn_802919AC(void *list) {
     if (sunQuery != 0) {
         radius = sunQuery->getFloat(&keyRadius, lbl_805644A0);
     }
-    *(float *)&gSunFlare = kZero;
-    flare = (int *)&gSunFlare;
+    *(float *)&gSunFlareEffect = kZero;
+    flare = (int *)&gSunFlareEffect;
     ((float *)flare)[1] = kZero;
     ((float *)flare)[2] = kZero;
     flare[3] = RegisterTextureByName((int *)&kBurstTex, 0);
