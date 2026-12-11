@@ -1990,7 +1990,7 @@ extern "C" void *fn_8021B0CC(void *obj, s32 x, s32 y, s32 valuePtr, s32 rangeMin
 #pragma push
 #pragma scheduling invalid_target
 extern "C" /* Step the indexed counter at +0x254 by +0x260 and wrap or clamp it to [+0x258, +0x25C) based on whether the range spans exactly two values. */
-void fn_8021B134(void *arg0) {
+void updateIntValueStep(void *arg0) {
     register s32 *counterPtr = *(s32 **)((u8 *)arg0 + 0x254);
     s32 step = *(s32 *)((u8 *)arg0 + 0x260);
     s32 value = *counterPtr;
