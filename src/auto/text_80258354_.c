@@ -476,17 +476,17 @@ found:
     return 0;
 }
 
-int getUIObjectItem(void *mgr, const char *name) {
+/* Look `name` up in UIObjects_impl's UIObjectEntry table (array at +4, count at +8, stride 0x48) and return the matching entry's item id (+0x44), or 0 if no entry matches. */ int getUIObjectItem(void *objMgr, const char *name) {
     int index = 0;
     int offset = 0;
     char *entries;
-    int entry_offset;
-    int len;
+    int entryOffset;
+    int compareResult;
     /* Look up name in UIObjectEntry table (+4, count +8, stride 0x48) and return the item id at +0x44, or 0. */
     goto check;
 loop:
-    len = stricmp((const char *)(*(unsigned int *)((char *)mgr + 4) + offset), name);
-    switch (((unsigned int)__cntlzw(len) >> 5)) {
+    compareResult = stricmp((const char *)(*(unsigned int *)((char *)objMgr + 4) + offset), name);
+    switch (((unsigned int)__cntlzw(compareResult) >> 5)) {
     case 0:
         goto increment;
     default:
@@ -496,15 +496,15 @@ increment:
     offset += 0x48;
     index++;
 check:
-    if (index < *(int *)((char *)mgr + 8)) {
+    if (index < *(int *)((char *)objMgr + 8)) {
         goto loop;
     }
     index = -1;
 found:
     if (index >= 0) {
-        entry_offset = index * 0x48;
-        entries = *(char **)((char *)mgr + 4);
-        return *(int *)(entries + entry_offset + 0x44);
+        entryOffset = index * 0x48;
+        entries = *(char **)((char *)objMgr + 4);
+        return *(int *)(entries + entryOffset + 0x44);
     }
     return 0;
 }
