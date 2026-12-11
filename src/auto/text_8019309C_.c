@@ -1819,21 +1819,20 @@ void updateAIDriverTarget(void *self, void *out)
   }
 }
 
-/* Computes a normalized 2D output direction from the object's XY (at +0x20) with minimum length clamp. */
-void updateDriverSteeringDirection(void *arg0) {
-    struct Fields { unsigned char pad[0x20]; float x; float y; unsigned char mid[0x18]; float outX; float outY; };
-    struct Fields* obj = (struct Fields*)arg0;
+/* Updates the AI control point at +0x20, then expresses it in the truck's local frame
+ * and stores it as a unit-length steering direction at vec40/vec44 (length clamped to 0.01). */
+void updateDriverSteeringDirection(AIDriver *driver) {
     float length, denominator, scale;
-    ((void (*)(void*, void*))fn_80195654)(arg0, (void*)((unsigned long)arg0 + 0x20));
-    transformPointToVehicleLocal(obj, &obj->x);
-    obj->outX = obj->x;
-    obj->outY = obj->y;
-    length = (float)mslSqrt(obj->x * obj->x + obj->y * obj->y);
+    ((void (*)(void *, void *))updateAIDriverTarget)(driver, &driver->input20);
+    transformPointToVehicleLocal(driver, &driver->input20);
+    driver->vec40 = driver->input20;
+    driver->vec44 = driver->input24;
+    length = (float)mslSqrt(driver->input20 * driver->input20 + driver->input24 * driver->input24);
     denominator = lbl_80562148;
     denominator = denominator > length ? denominator : length;
     scale = lbl_80562140 / denominator;
-    obj->outX *= scale;
-    obj->outY *= scale;
+    driver->vec40 *= scale;
+    driver->vec44 *= scale;
 }
 
 extern void fn_801958D8();
