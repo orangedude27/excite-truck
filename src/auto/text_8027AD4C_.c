@@ -7,7 +7,7 @@ extern long unloadModeResources(void);
 extern long getGameMode(void);
 extern void loadCareerEventEntry(long, long, long, long);
 extern void loadChallengeEventEntry(long, long, long, long);
-__declspec(section ".rodata") extern long lbl_80347B4C;
+__declspec(section ".rodata") extern long sEpCareerVal;
 __declspec(section ".rodata") extern long sEpChalVal;
 long selectIdentSlot(long);
 /* 8-byte member pair copied as a unit in fn_8027AFA0's entry assignment. */
@@ -1278,7 +1278,7 @@ void *fn_8027C41C(void *registry, long context) {
     *(void **)(end - 0x4FF8) = outerArray;
     *(long *)(end - 0x4FF0) = 2;
     *(long *)(end - 0x4FF4) = 0;
-    fn_8027C2B8(registry, 0, &lbl_80347B4C, outerArray, innerArray);
+    fn_8027C2B8(registry, 0, &sEpCareerVal, outerArray, innerArray);
     fn_8027C2B8(registry, 1, &sEpChalVal);
     return registry;
 }
@@ -1691,9 +1691,9 @@ done:
 #pragma scheduling on
 #pragma pop
 
-extern long lbl_80347B4C;
+extern long sEpCareerVal;
 #pragma use_lmw_stmw off
-__declspec(section ".rodata") extern long lbl_80347B4C;
+__declspec(section ".rodata") extern long sEpCareerVal;
 #pragma use_lmw_stmw off
 /* Load one career event entry: switch to mode 0x130, select the player group's ident slot, load the entry from "ep_career.val" into slot, then restore slot and game mode. */ void loadCareerEventEntry(long slot, long playerGroup, long entryIndex, long unused) {
     long savedMode;
@@ -1707,7 +1707,7 @@ __declspec(section ".rodata") extern long lbl_80347B4C;
     savedIdentSlot = getCurrentIdentSlot();
     if (savedIdentSlot != playerGroup) selectIdentSlot(playerGroup);
     acquireEventPathOracle(entryIndex);
-    loadValueFileIntoTable(slot, &lbl_80347B4C, 1);
+    loadValueFileIntoTable(slot, &sEpCareerVal, 1);
     if (savedIdentSlot != playerGroup) selectIdentSlot(savedIdentSlot);
     releaseEventPathOracle();
     restoredMode = getGameMode();
