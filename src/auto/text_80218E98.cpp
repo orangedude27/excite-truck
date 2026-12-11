@@ -1780,9 +1780,6 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
  * (stored at widget+0x2C): step the selection back to the previous widget on UP
  * and forward to the next on DOWN; every other message goes to the base
  * widget's handler. */
-#define SelectPrevWidget UiGroup_FocusPreviousWidget
-#define SelectNextWidget focusNextSelectableWidget
-#define BaseOnMessage baseWidgetOnMessage
 
 #pragma push
 #pragma scheduling 603
