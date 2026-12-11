@@ -1820,7 +1820,7 @@ void updateAIDriverTarget(void *self, void *out)
 }
 
 /* Computes a normalized 2D output direction from the object's XY (at +0x20) with minimum length clamp. */
-void fn_80195830(void *arg0) {
+void updateDriverSteeringDirection(void *arg0) {
     struct Fields { unsigned char pad[0x20]; float x; float y; unsigned char mid[0x18]; float outX; float outY; };
     struct Fields* obj = (struct Fields*)arg0;
     float length, denominator, scale;
@@ -2401,7 +2401,7 @@ void fn_80196414(void *arg0) {
 }
 
 #pragma dont_inline on
-/* Normalize the controller's XY vector (fn_80195830), but only while its state is 0. */
+/* Normalize the controller's XY vector (updateDriverSteeringDirection), but only while its state is 0. */
 void fn_80196418(void *controller) {
     int state = *(int *)((char *)controller + 0x210);
     if (state == 1) {
@@ -2416,7 +2416,7 @@ void fn_80196418(void *controller) {
 done:
     return;
 tail:
-    fn_80195830(controller);
+    updateDriverSteeringDirection(controller);
 }
 
 int isPlayerCar(int carIndex) {
