@@ -68,7 +68,7 @@ extern void loadTrackResources();
 extern void musicPreRaceSetup(void*);
 extern void fn_802103B8(void*);
 void fn_8000A644(void* arg0, void* arg1) DECOMP_DONT_INLINE;
-void fn_8000AADC(void* arg0) DECOMP_DONT_INLINE;
+void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AA38(void* arg0) DECOMP_DONT_INLINE;
 void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
@@ -316,13 +316,13 @@ extern "C" void checkWeatherMatch(void) {
 #pragma pop
 #pragma cplusplus reset
 
-void fn_8000AADC(void* arg0) {
+void queueTrackEffectResources(void* arg0) {
     /* Tail-call thunk: queue this session's track effect resource sets for loading via fn_8000A7A8. */
     fn_8000A7A8();
 }
 
 void fn_8000AAE0(void* arg0) {
-    /* Tail-call thunk: leave the track, releasing the effect sets that fn_8000AADC's
+    /* Tail-call thunk: leave the track, releasing the effect sets that queueTrackEffectResources's
      * load pass queued (fn_8000A808 does the work; the object pointer is unused). */
     fn_8000A808();
 }
@@ -352,7 +352,7 @@ void setupRaceEntryState(void* arg0, s32 arg1) {
     char* p;
     s32 i;
     loadTrackResources();
-    fn_8000AADC(arg0);
+    queueTrackEffectResources(arg0);
     fn_8000A644(arg0, (void*)arg1);
     p = (char*)arg0 + 0x64;
     for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
