@@ -706,8 +706,14 @@ extern "C" void *Instance__15EmissionManagerFv(void) {
     }
     return &lbl_80407F6C;
 }
+/* Readability alias: rename_symbol to deleteEmissionManager is blocked because the
+ * review-only file src/game/iy_nw4r_misc.cpp (not a configured build unit) still
+ * references fn_800E2D74, so the rename rolls back unbuildable; configure.py is not
+ * agent-editable so that file cannot be given a build rule either. The alias keeps the
+ * source readable; the emitted symbol is unchanged. */
+#define deleteEmissionManager fn_800E2D74
 /* EmissionManager deleting destructor: destroys embedded subobjects/arrays and optionally frees the object. */
-extern "C" void *fn_800E2D74(void *self, int deleteFlag) {
+extern "C" void *deleteEmissionManager(void *self, int deleteFlag) {
     if (self != 0) {
         __array_delete((char *)self + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
         __array_delete((char *)self + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
