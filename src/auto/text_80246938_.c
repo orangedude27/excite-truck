@@ -419,7 +419,7 @@ s32 runCupTileSelectScreen(void) {
 #pragma pop
 #pragma push
 #pragma processor 750
-void fn_80247174(void)
+void fadeOutMusic(void)
 {
   /* Fade the master music volume from full to silence over 50 steps (~16 ms apart,
      yielding to background tasks each step), then stop playback and restore full volume. */
@@ -494,7 +494,7 @@ extern "C" void runKioskDemoSelection(void) {
                 demoIndex = 1;
             }
             if (demoIndex == 0) {
-                fn_80247174();
+                fadeOutMusic();
             }
             continue;
         }
@@ -545,7 +545,7 @@ loop_done:
 #pragma dont_inline fn_80246DE8
 #pragma dont_inline fn_80246DF4
 #pragma dont_inline fn_80246E00
-#pragma dont_inline fn_80247174
+#pragma dont_inline fadeOutMusic
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -1931,4 +1931,4 @@ void fn_802493E8(void *arg0) {
 #pragma dont_inline fn_80246DE8
 #pragma dont_inline fn_80246DF4
 #pragma dont_inline fn_80246E00
-#pragma dont_inline fn_80247174
+#pragma dont_inline fadeOutMusic
