@@ -884,14 +884,14 @@ extern "C" void *buildPrefixedPath(s32 value, s32 buffer, s32 flag) {
 }
 
 /* No-op resource-load failure hook: invoked with the rejected node when loadResourceNode
- * cannot resolve a resource (paired with the success hook fn_8012B328); does nothing. */
+ * cannot resolve a resource (paired with the success hook resourceLoadSuccessHook); does nothing. */
 extern "C" void resourceLoadFailHook(void) {
 
 }
 
 /* No-op resource-load success hook: invoked when a resource node is resolved
  * (paired with the failure hook resourceLoadFailHook); does nothing. */
-extern "C" void fn_8012B328(void) {
+extern "C" void resourceLoadSuccessHook(void) {
 
 }
 
@@ -913,7 +913,7 @@ extern "C" void *loadResourceSetByName(const char *arg0) {
             break;
         result = loadResourceNode(node, (void *)arg0);
         if (result != 0) {
-            ((void (*)(void))fn_8012B328)();
+            ((void (*)(void))resourceLoadSuccessHook)();
             break;
         }
         ((void (*)(void *))resourceLoadFailHook)(node);
@@ -1655,7 +1655,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
                                  *(s32 *)(self + 0x84));
         }
         if (result != 0) {
-            ((void (*)(void *))fn_8012B328)(self + 4);
+            ((void (*)(void *))resourceLoadSuccessHook)(self + 4);
             *(s32 *)(self + 0xAC) = (s32)gResourceSetList;
             gResourceSetList = self + 4;
             *(s32 *)(self + 0xB8) = 3;
@@ -2142,7 +2142,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
             result = validateResToc(self + 4, avail, off);
         }
         if (result != 0) {
-            ((void (*)(void *))fn_8012B328)(self + 4);
+            ((void (*)(void *))resourceLoadSuccessHook)(self + 4);
             object[0xAC / 4] = (s32)gResourceSetList;
             gResourceSetList = self + 4;
             object[0xB8 / 4] = 3;
