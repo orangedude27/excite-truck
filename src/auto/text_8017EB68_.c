@@ -177,7 +177,7 @@ enum DriverBinding {
 
 /* The per-player "DriverInterface" object (the name it is heap-allocated
  * under, lbl_80331E68): one per driver index, created on demand by
- * getOrCreateDriverInterface and kept in lbl_804348D8[].  Its vtable is lbl_80331E78
+ * getOrCreateDriverInterface and kept in driverInterfaces[].  Its vtable is lbl_80331E78
  * (fn_80181428 is the base constructor).  fn_8017F718 fills one from the
  * player's options - the bindings, the response levels and the option bytes
  * below - and PhysDriverUpdate (fn_8017ED00) turns those bindings into the
@@ -268,7 +268,7 @@ typedef struct Unk8017VTable {
 struct Unk8017Object {
     Unk8017VTable *vtable;
 };
-extern Unk8017Object *lbl_804348D8[4];
+extern Unk8017Object *driverInterfaces[4];
 extern signed char lbl_8055E4B8;
 extern signed char lbl_8055E4B9;
 extern signed char lbl_8055E4BA;
@@ -327,19 +327,19 @@ int fn_8017EBE0(void) {
     lbl_8055E4B8 = zero;
     lbl_8055E4BA = one;
     lbl_8055E4B9 = zero;
-    lbl_804348D8[0] = (Unk8017Object *)zero;
-    lbl_804348D8[1] = (Unk8017Object *)zero;
-    lbl_804348D8[2] = (Unk8017Object *)zero;
-    lbl_804348D8[3] = (Unk8017Object *)zero;
+    driverInterfaces[0] = (Unk8017Object *)zero;
+    driverInterfaces[1] = (Unk8017Object *)zero;
+    driverInterfaces[2] = (Unk8017Object *)zero;
+    driverInterfaces[3] = (Unk8017Object *)zero;
     fn_801808DC();
     return 1;
 }
 #pragma scheduling on
 void fn_8017EC30(void) {
     /* Shut down the four driver interfaces: for each occupied slot in
-     * lbl_804348D8[], call the object's virtual release method (vtable +0x80),
+     * driverInterfaces[], call the object's virtual release method (vtable +0x80),
      * clear the slot, then mark the whole group inactive in lbl_8055E4BA. */
-    Unk8017Object **slot = lbl_804348D8;
+    Unk8017Object **slot = driverInterfaces;
     int driverIndex = 0;
     do {
         Unk8017Object *driver;
@@ -412,7 +412,7 @@ void fn_8017ED00(f32 dt) {
 #define UpdateDriverSound updateRumbleParameters
 #define ResetDriverLevels fn_8017F718
 #define GetStackHead      __AXGetStackHead_80137CFC
-#define sDrivers          lbl_804348D8
+#define sDrivers          driverInterfaces
 #define sUpdateSuspended  lbl_8055E4B8
 #define sSmoothing        lbl_8055E4B9  /* option "smoothing" */
 #define sUnexpectedUseMsg lbl_80331E28  /* "I don't expect PhysDriverUpdate (fg) to be used" */
@@ -1076,7 +1076,7 @@ void fn_8017FF4C(f32 dt) {
         one = lbl_80561C48;
         minusOne = lbl_80561C58;
         k78 = lbl_80561C78;
-        playerPtr = (struct Di718 **)lbl_804348D8;
+        playerPtr = (struct Di718 **)driverInterfaces;
         for (playerIdx = 0; playerIdx < 4; playerIdx++, playerPtr++) {
             s32 slotValue;
             struct Di718Slot *activeSlot;
@@ -1340,7 +1340,7 @@ void fn_8017FF4C(f32 dt) {
         struct Di718 **playerPtr;
         s32 playerIdx;
         dt = lbl_80561C4C;
-        playerPtr = (struct Di718 **)lbl_804348D8;
+        playerPtr = (struct Di718 **)driverInterfaces;
         for (playerIdx = 0; playerIdx < 4; playerIdx++, playerPtr++) {
             player = *playerPtr;
             if (player != NULL) {
@@ -1481,7 +1481,7 @@ void fn_801808DC(void) {
     f8C = lbl_80561C8C;
     f90 = lbl_80561C90;
     f4C = lbl_80561C4C;
-    table = lbl_804348D8;
+    table = driverInterfaces;
     keyBase1 = lbl_802F9530;
     keyBase2 = lbl_802F9540;
     for (count = 0; count < 4; count++, table++) {
@@ -1705,10 +1705,10 @@ extern f32 lbl_80561C8C;
 #pragma dont_inline fn_80181428
 #pragma scheduling invalid_target
 /* Create the DriverInterface of driver index arg0 - once; the four of them
- * live in lbl_804348D8[] - and return it, or 0 when the heap has no room.
+ * live in driverInterfaces[] - and return it, or 0 when the heap has no room.
  * The object itself only gets its identity, its sound id and zeroed player
  * slots here; fn_8017F718 is what names the slots and registers the sounds. */
-/* Lazily allocate and initialize one driver's DriverInterface (cached in lbl_804348D8[]), returning it or 0 if the heap is full. */ s32 getOrCreateDriverInterface(s32 arg0) {
+/* Lazily allocate and initialize one driver's DriverInterface (cached in driverInterfaces[]), returning it or 0 if the heap is full. */ s32 getOrCreateDriverInterface(s32 arg0) {
     Unk8017Object **table;
     s32 entry_offset = arg0 * 4;
     void *slot_end;
@@ -1718,7 +1718,7 @@ extern f32 lbl_80561C8C;
     s32 zero;
     f32 zero_f, one_f, tenth_f;
 
-    if ((table = lbl_804348D8,
+    if ((table = driverInterfaces,
          *(Unk8017Object **)((u8 *)table + entry_offset)) == 0) {
         driver = operatorNew(sizeof(struct DriverInterface), (const char *)lbl_80331E68);
         if (driver != 0) {
