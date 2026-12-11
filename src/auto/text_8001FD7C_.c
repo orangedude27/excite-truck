@@ -89,7 +89,7 @@ extern void boundedSprintf(void*, ...);
   extern void fn_80230B5C(void*);
   extern void fn_800209A0(int, float);
 void fn_8001FD7C(void);
-void fn_8001FF34(int);
+void drawTipsLoadingText(int);
 struct cfg_t {
     char f0[0xc];
     char f1[0xc];
@@ -961,7 +961,7 @@ extern int fn_8020DE1C(void);
    from a "Page:Element" path, fn_80131318 resolves that path against the font
    set currently loaded (cacheGeneration) and records its id, so the object is
    resolved again whenever the game switches font.  lbl_8035BAE4, the
-   "Tips:LOADING" text drawn by fn_8001FF34, has the same layout. */
+   "Tips:LOADING" text drawn by drawTipsLoadingText, has the same layout. */
 struct TipsTextObj {
     void *path;               /* +0 the "Page:Element" string it was built from */
     int text;                 /* +4 resolved text object, drawn by drawTextLine */
@@ -1138,7 +1138,7 @@ void fn_80021680(void) {
     /* Audio-DSP case 1: redraw the loading/tips overlay — opaque white art, the overlay effect/message pass, then the "Tips:LOADING" text. */
     drawLoadbackPicture(0xFF);
     fn_800209A0(0xFF, lbl_805604B4);
-    fn_8001FF34(-1);
+    drawTipsLoadingText(-1);
 }
 
 /* Audio-DSP init callback: queue request kind 2, serviced by soundRunPendingRequest. */
@@ -1158,7 +1158,7 @@ void fn_800216C4(void) {
 #pragma inline_depth 0
 void fn_800216C8(void) {
     /* Audio-DSP request case 2: redraw only the "Tips:LOADING" text overlay. */
-    fn_8001FF34(-1);
+    drawTipsLoadingText(-1);
 }
 extern int s_stageIndex, s_difficultyType;
 extern char *gStatFallbackText;
@@ -1277,7 +1277,7 @@ void shutdownTipsOverlay(void) {
     ShutdownOverlay();
     #undef ShutdownOverlay
 }
-void fn_8001FF34(int arg0) {
+void drawTipsLoadingText(int arg0) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
     if ((char)lbl_8055D670 == 0) {
         initLocalizedMessage(&lbl_8035BAE4, &lbl_802FE1C0);
