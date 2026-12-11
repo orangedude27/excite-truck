@@ -22,7 +22,7 @@ extern u8 sArenaEventEnabled;
 extern u8 lbl_8055E692;
 extern void *getDeitySlot(s32);
 extern s32 fn_80128668(void);
-void *fn_801B2118(void *, s32);
+void *destroyDeitySlot(void *, s32);
 extern void *fn_801B21B8(void *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern char lbl_80335BFC[];
@@ -1420,7 +1420,7 @@ extern void *fn_8013C9F4(s32);
     pool = operatorNewArray((slotCount << 7) + 0x10, resourceBase + 0x130);
     sDeitySlotTable =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))constructNewArray)(
-            pool, fn_801B21B8, (void (*)(void))fn_801B2118, 0x80, slotCount);
+            pool, fn_801B21B8, (void (*)(void))destroyDeitySlot, 0x80, slotCount);
     __AXFXGetLfoSinTable_801769CC();
     sDeitySlotCutoff = fn_800081F0();
     manager = ((InitObject *)getArenaMaster())->initialize();
@@ -1433,7 +1433,7 @@ extern void *fn_8013C9F4(s32);
 }
 
 #pragma cplusplus on
-extern "C" void *fn_801B2118(void *obj, s32 deleteFlag) {
+extern "C" void *destroyDeitySlot(void *obj, s32 deleteFlag) {
     /* Deleting destructor: restore vtable lbl_80335BFC, destroy owned objects at +0x58 and +0x3C via virtual slot 2 (arg 1), then free when deleteFlag > 0. */
     struct V { virtual void c(s32); };
     void *child58;
@@ -1456,7 +1456,7 @@ extern "C" void *fn_801B2118(void *obj, s32 deleteFlag) {
 }
 #pragma cplusplus off
 
-/* fn_801B2118 stub removed for prototype fix */
+/* destroyDeitySlot stub removed for prototype fix */
 
 #pragma scheduling on
 /* Constructor for the lbl_80335BFC-vtable object: install its vtable, zero its
@@ -1505,10 +1505,10 @@ extern "C" void destroyResourceContainer(void *);
 #pragma cplusplus on
 extern "C" void fn_801B228C(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
-     * (sDeitySlotTable) with fn_801B2118, clear the slot base/count, destroy the
+     * (sDeitySlotTable) with destroyDeitySlot, clear the slot base/count, destroy the
      * primary init object (sSubtaskManager) via its deleting virtual method, then
      * release the two loaded resource containers (s_resourceContainer, s_secondaryResourceContainer). */
-    freeArrayWithCallback(sDeitySlotTable, (void (*)(void))fn_801B2118);
+    freeArrayWithCallback(sDeitySlotTable, (void (*)(void))destroyDeitySlot);
     sDeitySlotTable = 0;
     sDeitySlotCount = 0;
     if (sSubtaskManager != 0) {
