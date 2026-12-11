@@ -133,7 +133,7 @@ typedef struct MusicSlot {
 
 extern char sMusicBufferTag;
 extern char sMusicCallbackName;
-extern const char lbl_8033C278[];
+extern const char sMusicVolumeKey[];
 extern f32 lbl_80563290;
 s32 operatorNewArray(s32, void*);
 s32 setFloatOption(s32, void*, f32);
@@ -147,7 +147,7 @@ extern void LoadFloatOption(int, void *, f32 *);
 
     /* Load the saved "music_volume" setting (current volume as default) and apply it. */
     newVolume = getMusicVolumeSetting();
-    fn_801331C4(4, (void *)lbl_8033C278, &newVolume);
+    fn_801331C4(4, (void *)sMusicVolumeKey, &newVolume);
     setMusicVolumeSetting(newVolume);
 }
 
@@ -238,7 +238,7 @@ void initMusicSystem(void) {
 #define DEFAULT_VOLUME   lbl_80563290  /* 0.7f */
 #define PLAY_FLAG        musicPlayFlag
 #define MUSIC_VOLUME     gMusicVolumeSetting
-#define VOLUME_KEY       lbl_8033C278  /* "music_volume" */
+#define VOLUME_KEY       sMusicVolumeKey  /* "music_volume" */
 #define MUSIC_CB_NAME    sMusicCallbackName  /* "Music" */
 #define MUSIC_CB_HANDLE  sMusicVolumeCallbackHandle
     s32 *musicSlot;
@@ -357,7 +357,7 @@ extern const char lbl_8033C288[];
 #pragma cplusplus on
 /* Handles music volume events by syncing the global and per-player music volume settings. */
 /* Music-volume event handler: event 3 exports the per-player player_music_vol to the global music_volume, events 1/2 import it, event 0 applies the 0.7f default. */ extern "C" void handleMusicVolumeEvent(s32 playerSlot, s32 event) {
-#define CONFIG_KEY_MUSIC_VOLUME     lbl_8033C278
+#define CONFIG_KEY_MUSIC_VOLUME     sMusicVolumeKey
 #define CONFIG_KEY_PLAYER_MUSIC_VOL lbl_8033C288
 #define OPTIONS_SECTION_SOUND       4
     f32 volume = 0.7f;
