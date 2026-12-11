@@ -847,28 +847,28 @@ extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
 #pragma processor 750
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void drawArtEntry(void *__restrict entry, void *resource, u32 pictureIndex) {
-    /* Draws an entry's artwork: aspect-correct its scale (aspectCorrectWidth), flip Y
-       into screen space (gameYToScreenY), resolve X by justification (gameXToScreenX),
-       then hand the resource, position, scale and remaining entry fields to the
-       2D art drawer drawPictureScaled. */
+/* Draw the artwork of one UI entry: aspect-correct its width
+   (aspectCorrectWidth), flip its game-space y into screen space
+   (gameYToScreenY) and resolve its x by justification (gameXToScreenX), then
+   hand the art set, picture, colour and size to drawPictureScaled. */
+extern "C" void drawArtEntry(void *__restrict arg0, void *artSet, u32 pictureIndex) {
+    ArtEntry80145CF4 *entry = (ArtEntry80145CF4 *)arg0;
     f32 screenY;
-    f32 scaledScale;
-    f32 scale;
+    f32 scaledWidth;
+    f32 width;
     f32 x;
     s32 justification;
     f32 screenX;
-    scale = *(f32 *)((u8 *)entry + 0x10);
-    justification = *(s32 *)((u8 *)entry + 0xC);
-    scaledScale = aspectCorrectWidth(justification, scale);
-    screenY = gameYToScreenY(*(f32 *)((u8 *)entry + 8));
-    x = *(f32 *)((u8 *)entry + 4);
-    justification = *(s32 *)((u8 *)entry + 0xC);
+    width = entry->width;
+    justification = entry->justification;
+    scaledWidth = aspectCorrectWidth(justification, width);
+    screenY = gameYToScreenY(entry->y);
+    x = entry->x;
+    justification = entry->justification;
     screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, x);
     ((void (*)(s32, s32, f32, f32, f32, f32, f32, s32))drawPictureScaled)(
-        (s32)resource, pictureIndex, screenX, screenY, sZeroDepth,
-        scaledScale, *(f32 *)((u8 *)entry + 0x14),
-        *(s32 *)((u8 *)entry + 0x18));
+        (s32)artSet, pictureIndex, screenX, screenY, sZeroDepth,
+        scaledWidth, entry->height, entry->color);
 }
 #pragma scheduling on
 #pragma dont_inline reset
