@@ -36,7 +36,7 @@ extern f32 lbl_80563D78;
 extern f32 lbl_80563D7C;
 extern f32 lbl_80563D80;
 extern f32 lbl_80563D84;
-extern f32 lbl_8055F47C;
+extern f32 sCurrentFov;
 extern u32 sCurrentDebugMatrix[];
 extern void mat33Mul(void *, void *, void *);
 extern f32 lbl_80563D88;
@@ -697,14 +697,14 @@ void fn_8026C014(s32 arg0, void *arg1) {
             temp_f29 = lbl_80563DE0;
             var_f30 = lbl_80563DE4;
             if (isKeyPressed(0x37) != 0) {
-                lbl_8055F47C += temp_f28_2;
+                sCurrentFov += temp_f28_2;
             } else if (isKeyPressed(0xB5) != 0) {
-                lbl_8055F47C -= temp_f28_2;
+                sCurrentFov -= temp_f28_2;
             }
-            if (var_f30 < lbl_8055F47C) {
+            if (var_f30 < sCurrentFov) {
 
             } else {
-                var_f30 = lbl_8055F47C;
+                var_f30 = sCurrentFov;
             }
             if (var_f30 > temp_f29) {
 
@@ -712,7 +712,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                 var_f30 = temp_f29;
             }
             var_r0 = 0;
-            lbl_8055F47C = var_f30;
+            sCurrentFov = var_f30;
             if ((lbl_80563D78 == (*(f32 *)(localFrame + (0x140 - 0x10)))) && (lbl_80563D78 == (*(f32 *)(localFrame + (0x144 - 0x10)))) && (lbl_80563D78 == (*(f32 *)(localFrame + (0x148 - 0x10))))) {
                 var_r0 = 1;
             }
@@ -773,7 +773,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                 if ((*(s32 *)(localFrame + (0x2e4 - 0x10))) & 4) {
                     var_f1 = lbl_80563D94;
                 }
-                temp_f0 = lbl_8055F47C + (var_f1 * (var_f4 * lbl_80563E00));
+                temp_f0 = sCurrentFov + (var_f1 * (var_f4 * lbl_80563E00));
                 if (var_f2 < temp_f0) {
 
                 } else {
@@ -784,7 +784,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                 } else {
                     var_f2 = lbl_80563DE0;
                 }
-                lbl_8055F47C = var_f2;
+                sCurrentFov = var_f2;
             } else if ((s32) (((u32)(*(s32 *)(localFrame + (0x2c8 - 0x10))) >> 16) & 0xFF) != 0) {
                 var_f31 *= lbl_80563D7C;
             } else if ((s32) (((u32)(*(s32 *)(localFrame + (0x2c4 - 0x10))) >> 8) & 0xFF) != 0) {
@@ -916,7 +916,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                 var_f29 = lbl_80563D98 * temp_f31_2;
             }
             if ((s32) (((u32)(*(s32 *)(localFrame + (0x2c8 - 0x10))) >> 16) & 0xFF) != 0) {
-                temp_f0_8 = lbl_8055F47C + ((*(f32 *)(localFrame + (0x2a8 - 0x10))) * (var_f5 * lbl_80563E00));
+                temp_f0_8 = sCurrentFov + ((*(f32 *)(localFrame + (0x2a8 - 0x10))) * (var_f5 * lbl_80563E00));
                 if (var_f4_2 < temp_f0_8) {
 
                 } else {
@@ -927,7 +927,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                 } else {
                     var_f4_2 = lbl_80563DE0;
                 }
-                lbl_8055F47C = var_f4_2;
+                sCurrentFov = var_f4_2;
             } else {
                 switch ((s32) lbl_8055F4E0) {       /* switch 1; irregular */
                 case 4:                             /* switch 1 */
@@ -1262,7 +1262,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
 #pragma dont_inline off
 extern u32 sCurrentDebugMatrix[];
 extern u32 lbl_8049A1C0[];
-extern f32 lbl_8055F47C;
+extern f32 sCurrentFov;
 extern s32 lbl_8055F4F0;
 extern f32 lbl_80563D94;
 extern BOOL fn_8026BFF0(s32);
@@ -1283,7 +1283,7 @@ void fn_8026DAA8(void *arg0) {
         *(u32 *)((u8 *)sCurrentDebugMatrix + 0x20) = *(u32 *)((u8 *)self + 0x78);
         *(Block2 *)((u8 *)sCurrentDebugMatrix + 0x24) = *(Block2 *)((u8 *)self + 0x7C);
         *(u32 *)((u8 *)sCurrentDebugMatrix + 0x2C) = *(u32 *)((u8 *)self + 0x84);
-        lbl_8055F47C = *(f32 *)((u8 *)self + 0x194);
+        sCurrentFov = *(f32 *)((u8 *)self + 0x194);
     }
 
     switch ((s32)lbl_8055F4E0) {
@@ -1352,7 +1352,7 @@ void fn_8026DAA8(void *arg0) {
 
     {
         f32 z = lbl_80563D78;
-        *(f32 *)((u8 *)self + 0xBC) = lbl_8055F47C;
+        *(f32 *)((u8 *)self + 0xBC) = sCurrentFov;
         *(f32 *)((u8 *)self + 0x120) = z;
         *(f32 *)((u8 *)self + 0x124) = z;
         *(f32 *)((u8 *)self + 0x128) = z;

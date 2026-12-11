@@ -129,7 +129,7 @@ extern Vec lbl_80438268;
 extern Vec lbl_8043848C;
 extern char consoleLine[256];
 extern f32 lbl_8055E834;
-extern f32 lbl_8055F47C;
+extern f32 sCurrentFov;
 extern s32 sCurrentDebugMatrix[];
 extern s32 sCapturedMatrix[];
 extern s32 sPendingBannerState[];
@@ -1383,7 +1383,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
             dst[7] = copy7;
             dst[8] = copy8;
         }
-        lbl_8055F47C = temp_f0;
+        sCurrentFov = temp_f0;
     }
     if ((fn_801C5B60() == 0) || ((u8) lbl_8055E80C != 0)) {
         return 0;
@@ -1784,7 +1784,7 @@ void fn_801C6D00(void) {
         s32 data[12];
     };
     *(struct MtxCopy *)lbl_804381F0 = *(struct MtxCopy *)sCurrentDebugMatrix;
-    lbl_8055E834 = lbl_8055F47C;
+    lbl_8055E834 = sCurrentFov;
 }
 
 void fn_801C7288(void);
@@ -3891,7 +3891,7 @@ void fn_801CA67C(void)
         fn_80238A74(0xa, 0x32, buffer, -1);
         sprintf(buffer, lbl_80336B00 + 0xebc, color[0], color[1], color[2]);
         fn_80238A74(0xa, 0x41, buffer, -0x100);
-        sprintf(buffer, lbl_80336B00 + 0xed4, lbl_8055F47C / lbl_8056299C);
+        sprintf(buffer, lbl_80336B00 + 0xed4, sCurrentFov / lbl_8056299C);
         fn_80238A74(0xc8, 0x41, buffer, -0x100);
         if (sTimelineEntryCount != 0) {
             drawScreenRect(0xa, 0x5a, 0x104, 0x69, 0x40000000);

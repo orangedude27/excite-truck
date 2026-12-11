@@ -1352,7 +1352,7 @@ void fn_80267E40(unsigned int targetId, float value) {
 extern void getEventRegionFlags(void);
 extern char lbl_80499080[];
 extern float sCurrentDebugMatrix[];
-extern float lbl_8055F47C;
+extern float sCurrentFov;
 extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
 extern int lbl_8055F4A0;
@@ -1492,7 +1492,7 @@ void placeCameraMode18(void *object) {
        float matrix at sCurrentDebugMatrix as identity rows {1,0,0,0} repeated; then
        compute transformPoint(object+0x7C, sCurrentDebugMatrix+9, object+0xC0), copy via
        mat33Mul(object+0x58, sCurrentDebugMatrix, object+0xC0), and store
-       lbl_8055F47C into object+0xBC. */
+       sCurrentFov into object+0xBC. */
     char *p = (char *)object;
     float *base;
     if (*(unsigned char *)(p + 0x138) != 0) {
@@ -1512,7 +1512,7 @@ void placeCameraMode18(void *object) {
     base = sCurrentDebugMatrix;
     transformPoint(p + 0x7c, base + 9, p + 0xc0);
     mat33Mul(p + 0x58, base, p + 0xc0);
-    *(float *)(p + 0xbc) = lbl_8055F47C;
+    *(float *)(p + 0xbc) = sCurrentFov;
 }
 
 #pragma push
