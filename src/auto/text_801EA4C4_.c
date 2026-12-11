@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 /* CarMgr keeps its per-level car table in a heap block tagged "CarMgr::info"
-   (lbl_8055EB78, 0x608 bytes, fn_801EA4C4): eight CarMgrEntry records and then
+   (lbl_8055EB78, 0x608 bytes, initCarInfo): eight CarMgrEntry records and then
    the counts and the slot table at 0x5E0.  The car type stored at +0x44 is one
    of the five values CarTypeIsReal (fn_802794AC) knows about; they spell 'P'
    to 'T'. */
@@ -35,7 +35,7 @@ struct CarMgrEntry {
 struct CarMgrTail {
     s32 entryCount; /* 0x5E0 highest record used + 1 */
     s32 realCount;  /* 0x5E4 highest record whose car type is real, + 1 */
-    s32 slots[8];   /* 0x5E8 slot -> record; fn_801EA4C4 seeds it with 0..7 */
+    s32 slots[8];   /* 0x5E8 slot -> record; initCarInfo seeds it with 0..7 */
 };                  /* 0x5E0, 0x28 bytes; the block ends at 0x608 */
 
 extern s32 lbl_8055EB78;
@@ -47,7 +47,7 @@ extern void *operatorNew(s32, void *);
 extern unsigned int memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 /* Initialize the car manager info block (0x608 bytes tagged "CarMgr::info") and seed its trailing slot table with indices 0..7. */
-void fn_801EA4C4(void) {
+void initCarInfo(void) {
     void *carInfoBlock;
     lbl_8055EB7C = 1;
     carInfoBlock = operatorNew(0x608, lbl_80339E08);
