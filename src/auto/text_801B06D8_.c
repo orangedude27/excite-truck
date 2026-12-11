@@ -762,7 +762,7 @@ void setFlagBits(s32 *flags, s32 mask, s32 enable) {
 
 extern const f32 sWrongWayBackAmount;
 extern double lbl_805625E8;
-extern f32 lbl_805625FC;
+extern f32 sWrongWayFrameLimit;
 extern s32 vecPointsBackwardsAlongPath(s32,s32,f32);
 extern void setFlagBits(s32*,s32,s32);
 extern s32 fn_8026A27C(s32);
@@ -788,7 +788,7 @@ void updateWrongWayFlag(void *vehicle) {
     } else {
         base->wrongWayFrames = 0;
     }
-    wrongWay = (f32)base->wrongWayFrames > lbl_805625FC;
+    wrongWay = (f32)base->wrongWayFrames > sWrongWayFrameLimit;
     setFlagBits((s32 *)((u8 *)base + 4), 4, wrongWay);
 }
 #pragma scheduling invalid_target
