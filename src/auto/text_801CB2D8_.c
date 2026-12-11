@@ -581,7 +581,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     extern char lbl_8055AB30[4];
     extern f32 lbl_80558DC0[];
     extern char lbl_8055AB34[4];
-    extern void *fn_8001BB58(s32, s32, s32);
+    extern void *getContestRecordEntry(s32, s32, s32);
     extern f32 s_floatEpsilon[];
     char *strings = lbl_80337AC8;
     u8 *obj = (u8 *)arg0;
@@ -634,7 +634,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     fn_8001BB0C(getCurrentIdentSlot(), key[0], key[1]);
     slot = obj + 0x20;
     for (i = 0; i < 5; i++, slot += 0x3C) {
-        s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))fn_8001BB58)(getCurrentIdentSlot(), key[0], key[1], i);
+        s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))getContestRecordEntry)(getCurrentIdentSlot(), key[0], key[1], i);
         if (e != 0) {
             formatGroupedInt(slot, 0x14, e[1]);
             STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : lbl_8055AB30, 0x14);
@@ -2130,7 +2130,7 @@ unsigned int statManagerIsUnavailable(void) {
 
 extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern int getCurrentIdentSlot(void);
-extern void *fn_8001BB58(s32, s32, s32);
+extern void *getContestRecordEntry(s32, s32, s32);
 extern int fn_80160AB4(void);
 extern void fn_801CD730(s32 *, s32 *);
 #pragma dont_inline on
@@ -2154,7 +2154,7 @@ int canAccessStats(void) {
     lfoTable2 = __AXFXGetLfoSinTable_801769CC();
     lfoTable1 = __AXFXGetLfoSinTable_801769CC();
     record = (void *)getCurrentIdentSlot();
-    record = ((void *(*)(int, s32, s32, s32))fn_8001BB58)((int)record, *lfoTable1, lfoTable2[2], 0);
+    record = ((void *(*)(int, s32, s32, s32))getContestRecordEntry)((int)record, *lfoTable1, lfoTable2[2], 0);
     if (record != NULL) {
         recordValue = ((s32 *)record)[2];
         if ((recordValue >= 0) && (recordValue <= limit)) return 1;

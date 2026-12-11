@@ -4953,7 +4953,7 @@ struct VLfo10_80154754 {
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern void *getCurrentIdentSlot();
-extern void *fn_8001BB58(void *, void *, void *, s32);
+extern void *getContestRecordEntry(void *, void *, void *, s32);
 extern void resetAnimPlayer(void *);
 extern u8 lbl_8032E05C[];
 extern f32 lbl_80559EBC;
@@ -4962,7 +4962,7 @@ extern f32 lbl_80561720;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void *fn_8001BB58(void *, void *, void *, s32);
+extern "C" void *getContestRecordEntry(void *, void *, void *, s32);
 extern "C" void resetAnimPlayer(void *);
 extern "C" u8 lbl_8032E05C[];
 extern "C" f32 lbl_80559EBC;
@@ -5023,7 +5023,7 @@ extern "C" void fn_80154754(u8 *self) {
         *(f32 *)(c.slot + 0xA44) = 0.0f;
         c.lfo1 = __AXFXGetLfoSinTable_801769CC();
         c.lfo2 = __AXFXGetLfoSinTable_801769CC();
-        res = fn_8001BB58(getCurrentIdentSlot(), c.lfo2[0], c.lfo1[2], 0);
+        res = getContestRecordEntry(getCurrentIdentSlot(), c.lfo2[0], c.lfo1[2], 0);
         if (res != 0) {
             *(s32 *)(c.slot + 0xA08) = *(s32 *)((u8 *)res + 4);
         } else {

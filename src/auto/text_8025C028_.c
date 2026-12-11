@@ -229,7 +229,7 @@ extern int getCurrentIdentSlot(void);
 extern char *getEveRecord(int);
 extern void *getContestSlotEntry(int);
 extern char *getVehicleByIndex(int);
-extern void *fn_8001BB58(int, int, int, int);
+extern void *getContestRecordEntry(int, int, int, int);
 extern void fn_8001BBBC(EntryRef_8025C204 *, int);
 extern int statValueIsSet(void *);
 extern void *fn_8001BE94(void *, int, int, int, int);
@@ -398,7 +398,7 @@ void fn_8025C204(int arg0, int arg1) {
         copyStr_8025C204(recs[i].name, lbl_8055C3A4, 0x14);
         recs[i].icon = lbl_8055C3A4;
         bestTime = -lbl_80558DC0;
-        recEntry = fn_8001BB58(getCurrentIdentSlot(), arg0, arg1, i);
+        recEntry = getContestRecordEntry(getCurrentIdentSlot(), arg0, arg1, i);
         if (recEntry != 0) {
             formatGroupedInt(recs[i].name, 0x14, *(int *)((char *)recEntry + 4));
             if (*(int *)((char *)recEntry + 8) != -1) {

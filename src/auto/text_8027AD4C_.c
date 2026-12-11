@@ -33,7 +33,7 @@ extern long fn_8027D0E0(long);
 extern long fn_8027D068(long);
 extern void getEventPathStatusText(long, char *, long);
 long getCurrentIdentSlot(void);
-void *fn_8001BB58(long, long, long, long);
+void *getContestRecordEntry(long, long, long, long);
 long operatorNew(long, char *);
 void *initEventPathRegistry(void *, long);
 long fn_8027C4B4(long, long);
@@ -154,7 +154,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         *(char *)(a0 + 0x10) = fn_8027CEC4((long)name);
         *(char *)(a0 + 0x11) = fn_8027CE4C((long)name);
         *(char *)(a0 + 0x12) = fn_8027CF3C((long)name);
-        res = fn_8001BB58(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
+        res = getContestRecordEntry(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
         if (res != 0) {
             *(long *)(a0 + 0x34) = *(long *)((char *)res + 4);
             *(unsigned char *)(a0 + 0x38) = 1;
@@ -800,7 +800,7 @@ extern "C" long fn_8027BAB8(void *list) {
         while (innerIndex < inner->count()) {
             item = (Item *)inner->item(innerIndex);
             key = item->id();
-            resource = fn_8001BB58(getCurrentIdentSlot(), key, slotIndex, 0);
+            resource = getContestRecordEntry(getCurrentIdentSlot(), key, slotIndex, 0);
             if (resource != 0) {
                 if (clampToSize != 0) {
                     size = ((SizedItem *)item)->size();
@@ -1386,7 +1386,7 @@ void releaseEventPathOracle(void) {
     char gradeInfo[0x18];
 
     /* Check whether the contest's current grade meets the grade-table requirement. */
-    gradeRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
+    gradeRecord = getContestRecordEntry(getCurrentIdentSlot(), *(long *)((char *)contest + 4), contextValue, 0);
     if (gradeRecord != 0) {
         gradeId = getDifficultyProperty(sGradeTableProp,
                               *(long *)((char *)(long)gEventPathOracle + 0xB01C), -1);
@@ -1407,7 +1407,7 @@ long fn_8027C71C(void *event) {
     long flag;
 
     contextValue = getContestContextValue();
-    result = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)event + 4), contextValue, 0);
+    result = getContestRecordEntry(getCurrentIdentSlot(), *(long *)((char *)event + 4), contextValue, 0);
     flag = 0;
     if (result != 0 && *(long *)((char *)result + 8) == 0) {
         flag = 1;
@@ -1543,7 +1543,7 @@ done:
 #pragma cplusplus on
 extern "C" long getContestContextValue(void);
 extern "C" long getCurrentIdentSlot(void);
-extern "C" void *fn_8001BB58(long, long, long, long);
+extern "C" void *getContestRecordEntry(long, long, long, long);
 extern "C" long fn_8001D7EC(void);
 #pragma cplusplus on
 extern "C" long isContestGradePassing(void *contestEvent) {
@@ -1562,7 +1562,7 @@ extern "C" long isContestGradePassing(void *contestEvent) {
     void *contestRecord;
 
     contextValue = getContestContextValue();
-    contestRecord = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)contestEvent + 4),
+    contestRecord = getContestRecordEntry(getCurrentIdentSlot(), *(long *)((char *)contestEvent + 4),
                                 contextValue, 0);
     gradeMet = 0;
     if (contestRecord != 0) {
@@ -1580,7 +1580,7 @@ long fn_8027CAB4(void *event) {
     long flag;
 
     value = getContestContextValue();
-    result = fn_8001BB58(getCurrentIdentSlot(), *(long *)((char *)event + 4), value, 0);
+    result = getContestRecordEntry(getCurrentIdentSlot(), *(long *)((char *)event + 4), value, 0);
     flag = 0;
     if (result != 0 && *(long *)((char *)result + 8) == 0) {
         flag = 1;

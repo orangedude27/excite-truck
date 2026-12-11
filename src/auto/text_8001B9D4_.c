@@ -251,7 +251,7 @@ void fn_8001BB0C(s32 arg0, s32 contestIdx, s32 arg2) {
     s32 savedArg0 = arg0;
     ((void (*)(s32, s32, s32))fn_8001CE34)(savedArg0, getContestName(contestIdx), savedArg2);
 }
-void fn_8001BB58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void getContestRecordEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Fetch a contest name via getContestName(arg1) and return the indexed sub-entry from its record (fn_8001CE74). */
     register s32 a = arg3;
     register s32 b = arg2;

@@ -638,7 +638,7 @@ extern void Text_drawWordWrapped(int, int, int, int, int, float, float, float, f
 extern int getRecordEntryCount(void);
 extern void writeTextNumber(void *, int, int);
 extern void formatTime(void *, int, int, float);
-extern void *fn_8001BB58();
+extern void *getContestRecordEntry();
 extern char *__AXGetStackHead(void);
 extern int getStatTypeName(int);
 extern signed char lbl_8055D671;
@@ -862,7 +862,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 9:
-          res = fn_8001BB58(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
+          res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
         {
           char *d = buf;
           char *s;
@@ -895,7 +895,7 @@ void fn_800209A0(int arg0, float arg1)
           break;
 
         case 10:
-          res = fn_8001BB58(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
+          res = getContestRecordEntry(getCurrentIdentSlot(), s_stageIndex, s_difficultyType, 0);
           if ((res != 0) && ((*((int *) (((char *) res) + 4))) >= 0))
         {
           writeTextNumber(buf, 0x40, *((int *) (((char *) res) + 4)));
