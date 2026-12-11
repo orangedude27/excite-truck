@@ -133,7 +133,7 @@ public:
   
   extern char lbl_8055A4B8[8]; /* "console" */
 extern float lbl_80562178, lbl_8056217C, lbl_8055E558;
-extern float lbl_80562264, lbl_8056224C;
+extern float sAIEaseStep, lbl_8056224C;
 extern void applyPhysicsImpulse(void *, float *, float *, float);
 extern void fn_80193D30(void *);
 extern int Abend_Log(const char *, ...);
@@ -3119,7 +3119,7 @@ extern float lbl_80562144, lbl_80562170, lbl_80562194, lbl_8055A488;
 }
 /* Advance interpolation factor at +0x25C and lerp the 2D point in/out toward (base+0x48/0x4C + base+0x58/0x5C * speed) when enabled (0x260 != 0, 0x268 != 1). */
 void easeAIDriverOutputPoint(void *arg0, void *arg1) {
-    extern float lbl_80562264;
+    extern float sAIEaseStep;
     float sp18[2];
     double sp10;
     float sp8[2];
@@ -3136,7 +3136,7 @@ void easeAIDriverOutputPoint(void *arg0, void *arg1) {
     if (*(int *)(base + 0x260) == 0) return;
     if (*(int *)(base + 0x268) == 1) return;
     speed = *(float *)(base + 0x264);
-    factor = *(float *)(base + 0x25C) + lbl_80562264;
+    factor = *(float *)(base + 0x25C) + sAIEaseStep;
     *(float *)(base + 0x25C) = factor;
     sp18[0] = *(float *)(base + 0x48) + (*(float *)(base + 0x58) * speed);
     old0 = point[0];
