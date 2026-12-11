@@ -400,7 +400,7 @@ extern "C" void fn_8028A9F4(void) {
         slot = (void **)((u8 *)slot + 0x10);
     } while (slotIndex < 8);
 }
-void queueExplosionSpawn(void *pos, s32 sequence, f32 unused) {
+/* Queue an explosion: append (start time, position, FXSequence) to the FX spawn queue when a sequence is given and a slot is free. */ void queueExplosionSpawn(void *pos, s32 sequence, f32 unusedTime) {
     /* Append an explosion spawn entry (time, world position, sequence) to the FX spawn queue at fxSpawnQueue if there is space. */
     if (sequence != 0 && (u32)fxSpawnQueue[0x50] < 0x10U) {
         f32 spawnTime = getGameTimeSeconds();
