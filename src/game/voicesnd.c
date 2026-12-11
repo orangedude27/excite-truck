@@ -897,8 +897,7 @@ extern void *fn_8020A6AC(void *);
 #pragma dont_inline fn_8020A6AC
 extern void Abend_Log(const char *, ...);
 extern const char lbl_8033C4F0[];
-/* Rebinds the voice sound's SPU resource by name, updating stored resource and lookup entry on success. */
-/* Rebind a voice object's SPU sample by name: allocate the new resource, release the old one at +0x10, store the new resource and its lookup entry at +0x18; return 1 on success, or log a failure and return 0. */ /* Rebind a voice object's SPU sample by name: allocate the new resource, release the old one at +0x10, store the new resource and its lookup entry at +0x18, returning 1 on success or logging a failure and returning 0. */ int VoiceSnd_loadByName(void *voice, void *name) {
+/* Rebind a voice object's SPU sample by name: allocate the new resource, release the old one at +0x10, store the new resource and its lookup entry at +0x18; return 1 on success, or log a failure and return 0. */ int VoiceSnd_loadByName(void *voice, void *name) {
     int success = 0;
     void *newResource = fn_802E5AE8(name);
     if (newResource != 0) {
