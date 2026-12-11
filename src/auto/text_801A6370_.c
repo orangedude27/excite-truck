@@ -105,27 +105,27 @@ void *constructSplinePoint(void *point) {
 }
 #pragma dont_inline off
 
-void *constructNetCar(void *arg0) {
+void *constructNetCar(void *netCar) {
     /* Initialize this object: run base init, set vtable, clear embedded
      * 0xC-byte entries at +0x2708..+0x272C, and create/store its netcar task. */
-    char *end;
-    char *current;
-    void *handle;
+    char *endPoint;
+    char *point;
+    void *taskHandle;
 
     constructCarBase();
-    *(void **)arg0 = &sNetCarVTable;
-    current = (char *)arg0 + 0x2708;
-    end = (char *)arg0 + 0x272C;
+    *(void **)netCar = &sNetCarVTable;
+    point = (char *)netCar + 0x2708;
+    endPoint = (char *)netCar + 0x272C;
     do {
-        constructSplinePoint(current);
-        current += 0xC;
-    } while (current < end);
-    constructSplinePoint(end);
-    handle = operatorNewArray(0xF7, &sNetCarPtabTag);
-    *(void **)((char *)arg0 + 0x2700) =
+        constructSplinePoint(point);
+        point += 0xC;
+    } while (point < endPoint);
+    constructSplinePoint(endPoint);
+    taskHandle = operatorNewArray(0xF7, &sNetCarPtabTag);
+    *(void **)((char *)netCar + 0x2700) =
         ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
-            handle, noopTaskInitializer, 0, 0x4D, 3);
-    return arg0;
+            taskHandle, noopTaskInitializer, 0, 0x4D, 3);
+    return netCar;
 }
 
 /* No-op element callback: constructNetCar passes this as the initializer to
