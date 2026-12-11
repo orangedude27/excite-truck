@@ -1785,7 +1785,7 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
 #define BaseOnMessage baseWidgetOnMessage
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Cursor-icon widget message handler.  While the UI mode byte is set, the UP
  * key steps the owning menu group's selection back to the previous widget and
  * the DOWN key forward to the next; the RIGHT key, the key past DOWN and every
