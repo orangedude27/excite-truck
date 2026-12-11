@@ -9068,10 +9068,11 @@ extern "C" void *fn_80227D64(void *self, s32 deleteFlag) {
 }
 
 #pragma scheduling reset
+/* Draw the TabItemBox widget: convert its on-screen rectangle to centred draw
+ * coordinates, then fill and border it with its box art set (+0x244). */
 extern "C" void drawTabItemBox(void *self) {
-    /* Computes draw coordinates from this object's position/range and draws its
-     * filled background and border. */
-    class LocalObject {
+    /* vtable shape of the TabItemBox class (lbl_8033DEAC); slot 0x78 gives the box width. */
+    class TabItemBoxVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -9080,7 +9081,7 @@ extern "C" void drawTabItemBox(void *self) {
         virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
         virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
         virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-        virtual s32 At78();
+        virtual s32 getBoxWidth();
         virtual void v29(); virtual void v30(); virtual void v31();
         virtual s32 At88(s32);
     };
@@ -9088,7 +9089,7 @@ extern "C" void drawTabItemBox(void *self) {
     f32 drawY;
     screenToCentered(&drawX, &drawY, *(s32 *)((char *)self + 4), *(s32 *)((char *)self + 8));
     drawBoxBackground(*(s32 *)((char *)self + 0x244), drawX, drawY,
-                (f32)((LocalObject *)self)->At78(),
+                (f32)((TabItemBoxVtable *)self)->getBoxWidth(),
                 (f32)(*(s32 *)((char *)self + 0x10) - *(s32 *)((char *)self + 8)));
 }
 /* Construct a TopTabDisplay tab-slider widget: base widget setup from descriptor bounds, store the entry string table (+0x248) and label override (+0x24C), set the pre-centred flag (+0x244) when the descriptor's font selection is 1, then load the uifnt.gtx font (+0x250), top_tab.art (+0x254) and tab_box.art (+0x258) art sets, logging an abnormal-end message when a resource fails. */ extern "C" void *constructTopTabDisplay(void *widget, s32 stringTable, void *descriptor, s32 labelOverride) {
