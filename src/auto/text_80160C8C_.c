@@ -1240,12 +1240,12 @@ s32 getTutorialLevel(void) {
 #undef OPTIONS_SECTION_PLAYER0
 }
 
-extern char lbl_8032F72C[];
+extern char sMandatoryParamName[];
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 s32 countMandatoryChallengeGoals(void) {
     /* Sum countChallengeElements over all items whose virtual test against "mandatory"
-     * (lbl_8032F72C) matches, iterating indices 0..countTutorialContests()-1. */
+     * (sMandatoryParamName) matches, iterating indices 0..countTutorialContests()-1. */
     register s32 itemCount;
     register s32 total;
     register s32 index;
@@ -1260,7 +1260,7 @@ loop:
     findTutorialContest(index);
     item = getContestSlotEntry();
 #pragma cplusplus on
-    matched = ((Dummy_80161D50 *)*(void **)((u8 *)item + 0x20))->test(lbl_8032F72C, 0);
+    matched = ((Dummy_80161D50 *)*(void **)((u8 *)item + 0x20))->test(sMandatoryParamName, 0);
 #pragma cplusplus off
     if (matched != 0) {
         total += countChallengeElements(*(s32 *)item);
