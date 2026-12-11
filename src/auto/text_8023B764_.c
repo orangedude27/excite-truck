@@ -200,19 +200,19 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
     if (wasEventActive != 0)
         playUiSingleMovie();
 }
+/* Refresh the cached per-driver state (vehicle, override, league) for every active driver slot. */
 void MSingle_RefreshDrivers(void) {
-    /* Refresh the cached per-driver state for every active driver slot. */
-    s32 outA, outC, outB;
+    s32 vehicleId, league, overrideValue;
     s32 driverCount = fn_802411CC();
     s32 driverIndex;
     s32 driverId;
     fn_800167FC();
     for (driverIndex = 0; driverIndex < driverCount; driverIndex++) {
         driverId = *(s32 *)((u8 *)getCarDef(driverIndex) + 4);
-        fn_802411D0(driverIndex, &outA, &outB, &outC);
-        fn_80137C84(outC, driverIndex);
+        fn_802411D0(driverIndex, &vehicleId, &overrideValue, &league);
+        fn_80137C84(league, driverIndex);
         resetPlayerDriver(driverIndex);
-        fn_80016970(driverIndex, driverId, outA, outB);
+        fn_80016970(driverIndex, driverId, vehicleId, overrideValue);
     }
 }
 
