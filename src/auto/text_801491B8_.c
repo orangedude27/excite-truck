@@ -559,7 +559,7 @@ f32 fn_801495D4(s32 arg0)
  * a tail call into fn_801495D4 (callers read its f32 result from f1). */
 void fn_80149650(void) { fn_801495D4(0x40); }
 
-u32 fn_80149658(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
+u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     /* Refresh the shared "hi score target" HUD panel from the given parameter and
        list data: format the name/score strings, drive the staged reveal through its
        state machine, and return nonzero while the panel is still active. */
@@ -1049,7 +1049,7 @@ extern f32 fn_80176A2C(void);
 extern f32 lbl_8056164C;
 extern f32 lbl_80561650;
 extern void fn_8001DFF0(void);
-extern u32 fn_80149658(s32, void *, void *, s32);
+extern u32 updateTargetScorePanel(s32, void *, void *, s32);
 extern unsigned long lbl_80559E94;
 void fn_8014AD74(void *obj) {
     /* Advance the float timer at +0x8 by a fixed rate, scaled by the frame step
@@ -1769,7 +1769,7 @@ void fn_8014D6EC(void *racer) {
 
 #pragma cplusplus on
 extern "C" void fn_8014D700(void *context, s32 param) {
-    /* Finalize a subobject via vcall (slot 16), then forward to fn_80149658 with a table value when enabled. */
+    /* Finalize a subobject via vcall (slot 16), then forward to updateTargetScorePanel with a table value when enabled. */
     s32 index;
     s32 tableValue;
     void *temp_r5;
@@ -1806,7 +1806,7 @@ extern "C" void fn_8014D700(void *context, s32 param) {
     } else {
         tableValue = 0;
     }
-    fn_80149658(param, (void *)((u8 *)context + 0x6C), *(void **)((u8 *)context + 0xC), tableValue);
+    updateTargetScorePanel(param, (void *)((u8 *)context + 0x6C), *(void **)((u8 *)context + 0xC), tableValue);
 }
 
 #pragma push
