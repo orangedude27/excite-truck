@@ -5814,11 +5814,13 @@ void fn_80155E64(void *object, signed char value) {
     return 0;
 }
 
-/* Format a string into the buffer at dst + 4 using printf-style arguments. */
-void formatNodeText4(char *dst, const char *fmt, ...) {
+/* Virtual slot 0xC of the 0xF8-byte layout record: format the record's name
+   string in place (the 0x50-byte buffer at record + 4) from printf-style
+   arguments. */
+void formatNodeText4(char *record, const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
-    vsprintf(dst + 4, fmt, args);
+    vsprintf(record + 4, fmt, args);
 }
 
 /* Format a string into the buffer at arg0 + 0x54 using printf-style arguments. */
