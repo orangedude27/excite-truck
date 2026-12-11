@@ -19,8 +19,6 @@ extern float lbl_805630A4;
 extern int lbl_8055B414, gModpoolNearestIndex;
 extern int gModpoolEntryCount; /* number of entries in the modpool position table */
 extern int gModpoolEntryTable; /* base pointer of the 16-byte modpool position table (Vec + slot id) */
-#define gModpoolCount gModpoolEntryCount
-#define gModpoolEntries gModpoolEntryTable
 extern int gModelPool;
 extern int lbl_8055ECCC; /* primary model handle (-1 when unset) */
 extern int lbl_8055ECD0; /* secondary model handle (-1 when unset) */
