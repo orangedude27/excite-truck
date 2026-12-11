@@ -74,6 +74,7 @@ extern f32 getPictureHeight(s32, s32);
 #define gTexExtension lbl_8055B9D4   /* ".tex" */
 #define GETX_FOURCC 0x47544558       /* 'GETX': the fourcc of a font texture block */
 #define GTEX_NAME_LEN 0x40           /* room a cache slot reserves for a font name copy */
+#define freeRingAllocObject fn_80128668 /* frees a ring-allocated C++ object: MemFreeRing(obj, source 3) */
 
 /* Messages inside the string block at lbl_80340440. */
 enum {
