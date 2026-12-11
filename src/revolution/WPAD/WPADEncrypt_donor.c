@@ -401,7 +401,7 @@ void WPADiCreateEncryptKey(s32 chan)
     }
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
-    DEBUGPrint("ans : %d %d %d %d %d %d\n", base[windowBase], base[windowBase + 1], base[windowBase + 2], base[windowBase + 3], base[windowBase + 4], base[windowBase + 5]);
+    DEBUGPrint("ans : %d %d %d %d %d %d\n", encryptKeyBase[windowBase], encryptKeyBase[windowBase + 1], encryptKeyBase[windowBase + 2], encryptKeyBase[windowBase + 3], encryptKeyBase[windowBase + 4], encryptKeyBase[windowBase + 5]);
 
     DEBUGPrint("rand: %d %d %d %d %d %d %d %d %d %d\n", randBytes[0], randBytes[1], randBytes[2], randBytes[3], randBytes[4], randBytes[5], randBytes[6], randBytes[7], randBytes[8], randBytes[9]);
 
