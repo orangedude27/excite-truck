@@ -786,32 +786,34 @@ int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
 extern float lbl_80562F1C;
 #pragma dont_inline on
 int initDetachedWheelInstance(int arg0, int arg1) {
-    /* Initialize a wheel instance for an unregistered/detached wheel mod. */
+    /* Fill in a wheel that belongs to no car slot (the front/rear wheel buffers):
+     * look its mod up by name, mark the instance unregistered so it never enters
+     * the (car, wheel) table, and give it an identity matrix. */
+    WheelInstance *wheel = (WheelInstance *)arg0;
     int mod = getOrCreateWheelMod((const char *)arg1);
     float zero = lbl_80562F1C;
     float one = lbl_80562F18;
 
-    *(int *)(arg0 + 0x00) = mod;
-    *(int *)(arg0 + 0x04) = 0;
-    *(int *)(arg0 + 0x08) = -1;
-    *(int *)(arg0 + 0x0C) = -1;
-    *(int *)(arg0 + 0x10) = 0;
-    *(char *)(arg0 + 0x14) = 1;
-    *(float *)(arg0 + 0x18) = one;
-    *(float *)(arg0 + 0x1C) = zero;
-    *(float *)(arg0 + 0x20) = zero;
-    *(float *)(arg0 + 0x24) = zero;
-    *(float *)(arg0 + 0x28) = one;
-    *(float *)(arg0 + 0x2C) = zero;
-    *(float *)(arg0 + 0x30) = zero;
-    *(float *)(arg0 + 0x34) = zero;
-    *(float *)(arg0 + 0x38) = one;
-    *(float *)(arg0 + 0x3C) = zero;
-    *(float *)(arg0 + 0x40) = zero;
-    *(float *)(arg0 + 0x44) = zero;
+    wheel->mod = (WheelMod *)mod;
+    wheel->state = 0;
+    wheel->carIndex = -1;
+    wheel->wheelIndex = -1;
+    wheel->side = 0;
+    wheel->notRegistered = 1;
+    wheel->matrix[0] = one;
+    wheel->matrix[1] = zero;
+    wheel->matrix[2] = zero;
+    wheel->matrix[3] = zero;
+    wheel->matrix[4] = one;
+    wheel->matrix[5] = zero;
+    wheel->matrix[6] = zero;
+    wheel->matrix[7] = zero;
+    wheel->matrix[8] = one;
+    wheel->matrix[9] = zero;
+    wheel->matrix[10] = zero;
+    wheel->matrix[11] = zero;
     return arg0;
 }
-#pragma dont_inline off
 int fn_801F0F18(int arg0, int arg1) {
     /* Destroy a WheelInstance: unregister it from the wheel slot table if
      * still registered (notRegistered == 0), then free the object when
