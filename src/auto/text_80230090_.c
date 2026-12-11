@@ -19,7 +19,7 @@ extern f32 lbl_8056365C;
 extern f32 lbl_80563660;
 f64 fn_8002EFB4();
 extern f32 getActiveTimeSeconds();
-extern void fn_80230AB8(u32, u8 *, u8 *, u8 *, u8 *);
+extern void unpackColor(u32, u8 *, u8 *, u8 *, u8 *);
 extern void *getCurrentUIContext(void);
 extern f64 lbl_80563650;
 extern s32 sScreenWidth, sScreenHeight;
@@ -390,7 +390,7 @@ void fn_80230A68(void *dst, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
 }
 
 #pragma dont_inline on
-void fn_80230AB8(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *outAlpha) {
+void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *outAlpha) {
     /* Unpack a 32-bit RGBA color into its four component bytes (R in the high byte). */
     *outRed = (u8)(packedColor >> 24);
     *outGreen = (u8)(packedColor >> 16);
@@ -445,7 +445,7 @@ s32 applyGlobalBrightness(u32 packedColor) {
     green = 0;
     blue = 0;
     alpha = 0;
-    fn_80230AB8(packedColor, &red, &green, &blue, &alpha);
+    unpackColor(packedColor, &red, &green, &blue, &alpha);
     context = getCurrentUIContext();
     brightness = *(f32 *)((u8 *)context + 0x30);
     scaledRed = (s32)((f32)red * brightness);
