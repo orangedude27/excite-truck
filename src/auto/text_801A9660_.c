@@ -41,7 +41,7 @@ extern char lbl_80335744[];
 extern char lbl_80335808[];
 extern void *sFencePostTable[];
 extern void Abend_Panic(const char *, ...);
-extern void **fn_801A9700(void **);
+extern void **constructObstacleBase(void **);
 extern int gFrameCount;
 extern int lbl_8055A858;
 extern int jumptable_80335578[];
@@ -77,12 +77,12 @@ void *createModeObstacle(void) {
     default:
         object = ((void *(*)(int, int *))operatorNew)(0x23c, &lbl_8055A858);
         if (object != 0)
-            return fn_801A9700(object);
+            return constructObstacleBase(object);
         return object;
     }
 }
 #pragma scheduling on
-void** fn_801A9700(void** object) {
+void** constructObstacleBase(void** object) {
 #define ObstacleBaseCtor fn_8017B0B0
 #define ObstacleVtable lbl_8033585C
     /* Construct the base obstacle: run shared base-object setup and install the obstacle vtable. */
@@ -1399,7 +1399,7 @@ void *createDynamicObstacle(void) {
     const char *name = lbl_80335718;
     void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, name);
     if (obj != 0) {
-        fn_801A9700(obj);
+        constructObstacleBase(obj);
         *(void **)obj = &lbl_80335744;
         *(void **)((char *)obj + 0x23C) = (char *)&lbl_80335744 + 0x54;
     }
@@ -1417,7 +1417,7 @@ void *fn_801AC2C8(void *object, int deleteFlag) {
 }
 
 /* FencePost_construct - the "fencepst" fence post's constructor.  Builds the obstacle base it
- * shares with the other obstacles (fn_801A9700), installs this class's vtable, takes the next
+ * shares with the other obstacles (constructObstacleBase), installs this class's vtable, takes the next
  * free slot in the level's post table and clears the post's rope point index; the first post
  * of a level also drops the rope solver the fence is built from (fn_801AC508 makes it). */
 void *constructFencePost(void *object) {
@@ -1435,7 +1435,7 @@ void *constructFencePost(void *object) {
 #define fencePostCount sFencePostCount
 #define fenceRope sFenceRope
 
-    fn_801A9700(object);
+    constructObstacleBase(object);
     post->vtable = &lbl_80335808;
     if (*(volatile int *)&fencePostCount == 0) {
         fenceRope = 0;
