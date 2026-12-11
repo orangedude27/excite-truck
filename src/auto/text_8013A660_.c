@@ -87,7 +87,7 @@ char *buildDifficultyElementName(char *dest, int prefixIndex, int suffix) {
 /* Return 1 if the parameter table `table` holds any of the three difficulty-
  * prefixed variants ("easy_", "medium_", "hard_", built by buildDifficultyElementName) of
  * `elementSuffix`, or 0 when none of the three exists. */
-extern "C" int fn_8013A760(unkVtable **table, int elementSuffix) {
+extern "C" int hasDifficultyElement(unkVtable **table, int elementSuffix) {
     struct ParamTable {
         virtual int f0();
         virtual int hasElement(char *);
@@ -257,7 +257,7 @@ extern "C" int readInterpolatedSkillSpeed(void *skillSpeed, void *reader, void *
 #pragma cplusplus off
 extern void *getContestSlotEntry(int);
 extern void *getEveRecord(int);
-extern int fn_8013A760(unkVtable **, int);
+extern int hasDifficultyElement(unkVtable **, int);
 extern void fn_8013A7E8(unkVtable **, char *, char *);
 extern float getInterpolatedElement(void *, int, int, float);
 extern void getStageTableRow(int *, float *, int);
@@ -562,7 +562,7 @@ float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, vo
     int rowIndex;
     float fraction;
     float value = lbl_80561434;
-    if (((int (*)(unkVtable **, int))fn_8013A760)((unkVtable **)table, (int)elementSuffix) != 0) {
+    if (((int (*)(unkVtable **, int))hasDifficultyElement)((unkVtable **)table, (int)elementSuffix) != 0) {
         ((void (*)(int *, float *, int))getStageTableRow)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
         ((void (*)(unkVtable **, char *, char *))fn_8013A7E8)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
         value = ((float (*)(void *, int, int, float))getInterpolatedElement)(table, (int)elementSuffix, rowIndex, fraction);
