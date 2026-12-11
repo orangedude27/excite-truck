@@ -82,7 +82,7 @@ extern void releaseTextureRef(int);
 extern void releaseFontBlock(int);
 extern void releaseArtSet(int);
 extern void boundedSprintf(void*, ...);
-  extern void fn_8000B3DC(s32);
+  extern void setAudioHooksEnabled(s32);
   extern unsigned char gTipsZoomActive;
   extern void fn_80230AD8(void*);
   extern void fn_80230B38(void*);
@@ -338,7 +338,7 @@ void orthonormalizeBasis(float *basis) {
 }
 /* Disable the AXFX audio hooks by requesting the disabled state (enabled = 0). */
 void fn_8002017C(void) {
-    fn_8000B3DC(0);
+    setAudioHooksEnabled(0);
 }
 
 int computeOverlayFade(void) {

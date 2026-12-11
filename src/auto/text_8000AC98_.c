@@ -1,5 +1,5 @@
 extern void __AXDSPInitCallback_801769E0(void);
-#pragma dont_inline fn_8000B3DC
+#pragma dont_inline setAudioHooksEnabled
 #pragma dont_inline setActiveGameState
 extern void fn_8000D000(void *, void *, int);
 extern void AXFXSetHooks_80210950(void *, int);
@@ -465,7 +465,7 @@ void callGameStateHandler(void) {
         callback();
 }
 
-void fn_8000B3DC(unsigned char enabled) {
+void setAudioHooksEnabled(unsigned char enabled) {
     extern unsigned char gAudioHooksEnabled;
     extern void callGameStateHandler(void);
     extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
@@ -479,7 +479,7 @@ void fn_8000B3DC(unsigned char enabled) {
 extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
 extern int fn_80265D54(int), fn_80176734(void), fn_801CB3F8(void), fn_8001EFB8(void);
 extern int Abend_Log(void *);
-extern void fn_8000B3DC(unsigned char);
+extern void setAudioHooksEnabled(unsigned char);
 extern void setActiveGameState(int);
 extern unsigned char sGameLoopRunning, lbl_8055D3D5;
 extern char lbl_802FBF80[];
@@ -528,7 +528,7 @@ extern char lbl_802FBF80[];
             break;
         case MENU_AUDIO_HOOKS:
             reapplyState = 0;
-            fn_8000B3DC(1);
+            setAudioHooksEnabled(1);
             break;
         }
     }
