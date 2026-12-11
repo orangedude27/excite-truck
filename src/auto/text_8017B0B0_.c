@@ -356,7 +356,7 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
 /* Velocity of a world point on a moving rigid body: cross the body's angular
    velocity with the lever from its position to the point, then add its linear
    velocity. Uses the body's second velocity/angular-velocity pair. */
-void velocityAtPointSecondary(RigidBody * __restrict body, Vec * __restrict pointVel, const Vec * __restrict worldPoint) {
+/* Velocity of a world point using the body's second velocity pair (velocity2/angularVelocity2 at 0x16C/0x178): angularVelocity2 cross lever from position to the point, plus velocity2. */ void velocityAtPointSecondary(RigidBody * __restrict body, Vec * __restrict pointVel, const Vec * __restrict worldPoint) {
     Vec lever;
     float px = worldPoint->x;
     float py = worldPoint->y;
