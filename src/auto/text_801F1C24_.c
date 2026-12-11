@@ -1027,7 +1027,7 @@ void *fn_801F31A0(void *obj, int shouldFree) {
 }
 
 #pragma optimize_for_size on
-void fn_801F31E8(int unused, unsigned char *data) {
+void byteSwapSkyPlanes(int unused, unsigned char *data) {
     /* Byte-swap each 4-byte word in the 0x200-byte table at offset 0x2C of data (32 blocks of 16 bytes). */
     unsigned char *block = data + 0x2C;
     int blockIndex;
@@ -1063,7 +1063,7 @@ struct SkyPlane {
 };
 
 /* The resource a Sky draws: the model to draw (+0x04) and the 32 direction
- * planes at +0x2C, which fn_801F31E8 byte-swaps after loading. */
+ * planes at +0x2C, which byteSwapSkyPlanes byte-swaps after loading. */
 struct SkyResource {
     int unk_00;
     int model;
@@ -1660,8 +1660,8 @@ void drawInstancesWithDistanceFade(void *instanceTable, void *node) {
 #pragma use_lmw_stmw off
 void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     extern void *operatorNew(int, void *);
-    extern int fn_802E317C(const void *, ...);
-    extern void fn_802C77F0(int, float *);
+    extern int Abend_Panic(const void *, ...);
+    extern void MRModel_GetBoundingBoxArray(int, float *);
     extern const char lbl_8033AB0C[], lbl_8033AB18[];
     extern char lbl_8033AA78[];
     extern float lbl_80562F44, lbl_80562F64;
@@ -1684,14 +1684,14 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
             *(int *)((char *)allocated + 0x544) = 0;
         }
         owner->pool = (struct Pool *)allocated;
-        fn_802CD320(arg1, allocated);
+        MlistAddDrawEntry(arg1, allocated);
     }
     pool = owner->pool;
     count = pool->count;
-    if (0x30 <= count) fn_802E317C(lbl_8033AB18);
+    if (0x30 <= count) Abend_Panic(lbl_8033AB18);
     count = pool->count;
     entry = (struct Record *)((char *)pool + count * 0x1C);
-    fn_802C77F0(config->kind, (float *)v);
+    MRModel_GetBoundingBoxArray(config->kind, (float *)v);
     hi = v[1];
     lo = v[0];
     hi = hi - lo;
