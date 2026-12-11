@@ -2817,7 +2817,7 @@ s32 fn_80192E20(void *obj) {
 
 #pragma scheduling invalid_target
 /* Return a normalized [0..1] value from the swapped low/high nibbles of the byte at state->data[6]. */
-f32 fn_80192E3C(void *state) {
+f32 getSwappedNibbleNormalized(void *state) {
     register u32 swappedNibbleByte;
     register u32 packedByte;
     f32 normalized;
