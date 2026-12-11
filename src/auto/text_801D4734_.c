@@ -4346,7 +4346,7 @@ extern void fn_801D488C(int, int, int, float *);
 /* TriggerActionSequenceEvent update: when a pending event (state 2) passes its
    wait timer (now - +0x20 >= +0x1C), start the named action sequence with state 1
    (or log an error if that name is unknown), then advance the event to state 3. */
-void fn_801D8F30(void *event) {
+void stepTriggerActionSequence(void *event) {
     struct Obj { char pad[8]; char name; };
     float position[3];
     int sequence;
