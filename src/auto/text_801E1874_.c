@@ -13,7 +13,7 @@ extern char lbl_804874D4[];
 extern char lbl_804874B8[];
 extern unsigned char lbl_8055EA22;
 extern unsigned char lbl_8055EA22;
-extern const float lbl_80562CAC;
+extern const float lbl_80562CAC;  /* 0.0f */
 extern float lbl_80562CC8;
 extern const float lbl_80562CCC;
 extern const float lbl_80562CD0;
