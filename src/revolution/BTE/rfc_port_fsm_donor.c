@@ -451,7 +451,7 @@ static void rfc_port_uplink_data(tPORT *p_port, BT_HDR *p_buf)
 	PORT_DataInd(p_port->rfc.p_mcb, p_port->dlci, p_buf);
 }
 
-void rfc_process_pn(tRFC_MCB *p_mcb, BOOLEAN is_command, MX_FRAME *p_frame)
+/* Handles an RFCOMM MX parameter-negotiation frame: commands get ParNegInd (or DM while disconnecting); responses clear the pending PN flag, stop the timer and send ParNegCnf. */ void rfc_process_pn(tRFC_MCB *p_mcb, BOOLEAN is_command, MX_FRAME *p_frame)
 {
 	tPORT *p_port;
 	UINT8 dlci = p_frame->dlci;
