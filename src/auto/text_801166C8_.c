@@ -462,7 +462,7 @@ void fn_80116E2C(const u8 *message) {
 extern u8 lbl_8041D508[];
 extern s32 (*sVideoInitCallback)(s32);
 extern s32 sVideoInitResult;
-extern s32 lbl_8055DED0;
+extern s32 sActiveStreamVoices;
 /* Video/init callback registration: set/replace the active init callback and invoke it once. */
 s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
     s32 (*current)(s32);
@@ -475,7 +475,7 @@ s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
         sVideoInitCallback = callback;
     }
     if ((u32)current != (u32)callback) {
-        if (lbl_8055DED0 == 0) {
+        if (sActiveStreamVoices == 0) {
             sVideoInitCallback = callback;
         } else {
             return 0;
@@ -1290,7 +1290,7 @@ err_free_alloc:
                             ((void (*)(void *))*(void **)((allocated->field_2F0 + dstOffset) + 0x1C))((allocated->field_2F0 + dstOffset));
                             *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) = 0;
                         }
-                        lbl_8055DED0 += 1;
+                        sActiveStreamVoices += 1;
                         stride = allocated->field_2A4;
                         *(s32 *)((allocated->field_2F0 + dstOffset) + 0x48) =
                             allocated->field_08 -
