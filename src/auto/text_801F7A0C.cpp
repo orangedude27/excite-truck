@@ -1956,7 +1956,7 @@ extern "C" void shutdownStaticGobSubsystem(void) {
     soundPropertyManager = 0;
     if (staticObjectListHead != 0) {
         *staticObjectListHead = 0;
-        fn_80128668();
+        freeCppObject();
     }
     staticObjectListHead = 0;
     if (staticGobIdTable != 0) {
