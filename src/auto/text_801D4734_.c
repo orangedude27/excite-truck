@@ -234,7 +234,7 @@ int fn_801D5A68(void *);
 #pragma push
 #pragma scheduling invalid_target
 /* Applies a state change to a registered handle and, when requested and active, updates its position. */
-void fn_801D488C(int handle, int state, int updatePosition, float *position) {
+void applyActionSequenceState(int handle, int state, int updatePosition, float *position) {
     fn_801D597C((void *)handle, state);
     if (updatePosition != 0 && fn_801D5A68((void *)handle) != 0) {
         fn_801D5454((void *)handle, (void *)position);
@@ -4342,7 +4342,7 @@ int fn_801D8F04(void *cue) {
 
 extern char lbl_803390C0[];
 extern void Abend_Log();
-extern void fn_801D488C(int, int, int, float *);
+extern void applyActionSequenceState(int, int, int, float *);
 /* TriggerActionSequenceEvent update: when a pending event (state 2) passes its
    wait timer (now - +0x20 >= +0x1C), start the named action sequence with state 1
    (or log an error if that name is unknown), then advance the event to state 3. */
@@ -4358,7 +4358,7 @@ void stepTriggerActionSequence(void *event) {
             position[0] = f32Zero;
             position[1] = f32Zero;
             position[2] = f32Zero;
-            ((void (*)(int, int, int, float *))fn_801D488C)(sequence, 1, 0, position);
+            ((void (*)(int, int, int, float *))applyActionSequenceState)(sequence, 1, 0, position);
         }
         *(int *)((char *)event + 4) = 3;
     }

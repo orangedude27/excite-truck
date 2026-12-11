@@ -162,7 +162,7 @@ extern s32 getDeitySlotCount(void);
 extern s32 fn_801B2F54(s32);
 extern void getRegisteredObject(s32);
 extern s32 fn_80139B5C(s32);
-extern void fn_801D488C(s32, s32, s32, f32 *, f32, f32, f32);
+extern void applyActionSequenceState(s32, s32, s32, f32 *, f32, f32, f32);
 extern f32 lbl_80561A30;
 #pragma push
 #pragma processor 750
@@ -194,7 +194,7 @@ extern f32 lbl_80561A30;
                     pos[0] *= scale;
                     pos[1] *= scale;
                     pos[2] *= scale;
-                    ((void (*)(s32, s32, s32, f32 *))fn_801D488C)(*(s32 *)(trigger + 0x1C), 1, 1, pos);
+                    ((void (*)(s32, s32, s32, f32 *))applyActionSequenceState)(*(s32 *)(trigger + 0x1C), 1, 1, pos);
                     trigger[0x24] = 1;
                 }
             }
