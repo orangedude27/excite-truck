@@ -4400,7 +4400,7 @@ extern "C" void fn_802873F8(void* plane) {
 }
 #pragma cplusplus on
 /* Returns nonzero only if every item in the list reports itself valid. */
-extern "C" int fn_8028740C(void *arg0) {
+extern "C" int allListItemsValid(void *arg0) {
     class List {
     public:
         virtual void v0();
