@@ -25,7 +25,7 @@ extern char eveRecordTable[];
 extern void applyMyoEventCounts(void);
 extern void registerResourceObject(int);
 extern void loadCarClassObjects(void);
-extern void fn_8013C8B8(void);
+extern void freeCarClassObjects(void);
 extern int fn_8019B3C(void);
 extern int fn_8019B54(void);
 extern void fn_80013724(void);
@@ -239,7 +239,7 @@ void loadModeResources(int modeId) {
         }
     }
     applyMyoEventCounts();
-    fn_8013C8B8();
+    freeCarClassObjects();
     resourcesReady = 1;
 }
 

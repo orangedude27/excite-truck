@@ -456,7 +456,7 @@ extern void *lbl_8055D538;
 extern void *lbl_8055D53C;
 extern char lbl_802FCEEC[];
 extern void loadCarClassObjects(void);
-extern void fn_8013C8B8(void);
+extern void freeCarClassObjects(void);
 extern void checkDuplicateNumbers(void);
 extern void registerDriversAndVehicles(void **);
 extern void Abend_Panic(const char *, ...);
@@ -492,7 +492,7 @@ extern void Abend_Panic(const char *, ...);
         if (!foundVehicle) *(int *)(driverPtr + 0x4C) = driverIndex % (int)sVehicleCount;
     }
     checkDuplicateNumbers();
-    fn_8013C8B8();
+    freeCarClassObjects();
 }
 __declspec(section ".sdata") extern char STR_DRIVER[];
 __declspec(section ".sdata") extern char STR_VEHICLE[];

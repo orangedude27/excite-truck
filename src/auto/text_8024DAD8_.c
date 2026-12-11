@@ -115,7 +115,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80255758(void *, s32);
     extern void fn_80018B24(void);
-    extern void fn_8013C8B8(void);
+    extern void freeCarClassObjects(void);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern s32 fn_80128314(s32);
     extern s32 fn_80265D58(void);
@@ -338,7 +338,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     __array_delete(m.res, MRollStatLabel_deletingDestructor, 0x28, 5);
     fn_80255758(m.work, -1);
     fn_80018B24();
-    fn_8013C8B8();
+    freeCarClassObjects();
     *out = *(*(bool *)(g + 0x1c) ? (s32 *)(g + 0x18 + idx * 16 + 0x10) : (s32 *)(g + 0x18 + idx * 16 + 0x8));
     return result != -1;
 }
@@ -1133,7 +1133,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80018B24(void);
-    extern void fn_8013C8B8(void);
+    extern void freeCarClassObjects(void);
     extern void fn_80255758(void *, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern void *fn_80258354(void);
@@ -1283,7 +1283,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
         runDescriptorUiFlow((s32 *)stack, -0x3e7, -0x3e7, 1);
         i++;
     }
-    fn_8013C8B8();
+    freeCarClassObjects();
     fn_80018B24();
     *(void **)(stack+0x180)=lbl_803443B0;
     object = *(void **)(stack+0x308);

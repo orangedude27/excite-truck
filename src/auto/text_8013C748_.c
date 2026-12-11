@@ -138,7 +138,7 @@ report_error:
 #pragma dont_inline on
 /* Tear down the car-class search manager: clear cached objects in the class
  * registry, release the loaded manager and clear the global. */
-void fn_8013C8B8(void) {
+void freeCarClassObjects(void) {
     ClearClassCache();
     ReleaseLoaded(CarClassManager);
     CarClassManager = 0;

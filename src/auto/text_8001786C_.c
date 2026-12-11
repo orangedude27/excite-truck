@@ -558,7 +558,7 @@ void buildEntrySelectionList(void* outList, s32 contextId) {
     extern void BuildEntryPairs(s32*, s32, s32*);
     extern void applyForceChassisOverride(void*, s32);
     extern void applyCarNameOverrides(void*, s32);
-    extern void fn_8013C8B8(void);
+    extern void freeCarClassObjects(void);
     loadCarClassObjects();
     buildBaseEntryList(&baseList);
     extraCount = getEventTargetEntryCount(contextId) - baseList.driverCount;
@@ -568,7 +568,7 @@ void buildEntrySelectionList(void* outList, s32 contextId) {
     appendEntryPairs(outList, &baseList);
     applyForceChassisOverride(outList, contextId);
     applyCarNameOverrides(outList, contextId);
-    fn_8013C8B8();
+    freeCarClassObjects();
 }
 #pragma push
 #pragma dont_inline on

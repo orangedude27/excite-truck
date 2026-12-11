@@ -106,7 +106,7 @@ void fn_80129AEC(s32);
 s32 runDescriptorUiFlow(void *, s32, s32, s32);
 s32 fn_802E4A10(void);
 void fn_8023D4B8(void);
-void fn_8013C8B8(void);
+void freeCarClassObjects(void);
 void fn_80018B24(void);
 void __array_delete(void *, void *, s32, s32);
 void *MRollStatLabel_deletingDestructor(void *, s32);
@@ -419,7 +419,7 @@ focus1_done:
             }
         }
         fn_80129AEC(0);
-        fn_8013C8B8();
+        freeCarClassObjects();
         fn_80018B24();
         return ret;
     }
