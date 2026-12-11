@@ -3180,6 +3180,12 @@ extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void *player, co
     *(u8 *)((u8 *)player + 0x16) = 1;
 }
 
+/* nw4hbm::snd::detail::SeqPlayer::sPlayerList: static LinkList that SeqPlayer::Start
+ * pushes players onto and Stop/UpdateAllPlayers/StopAllPlayers walk. (The global
+ * lbl_80412A6C cannot be renamed project-wide yet: the un-built leftover file
+ * src/game/iy_nw4r_snd.cpp also references it.) */
+#define sSeqPlayerList lbl_80412A6C
+
 extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
     /* Start this seq player if prepared (+0x16): insert its list node (+0x100)
      * at the front of the seq player list (lbl_80412A6C), snapshot the
