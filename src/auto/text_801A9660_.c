@@ -51,14 +51,14 @@ extern void transformPointToWorld(void *, Vec *, void *);
 #pragma scheduling invalid_target
 /* Create/return an obstacle object for the current mode (mode id at getCurrentModeObject()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
 void *createModeObstacle(void) {
-    extern char lbl_80335528[];
+    extern char STR_FENCEPOST[];
     extern char lbl_80335538[];
     unsigned int modeIndex = *(unsigned int *)((char *)getCurrentModeObject() + 0x50) - 6;
     void *object;
 
     switch (modeIndex) {
     case 6:
-        object = ((void *(*)(int, const char *))operatorNew)(0x258, lbl_80335528);
+        object = ((void *(*)(int, const char *))operatorNew)(0x258, STR_FENCEPOST);
         if (object != 0)
             return constructFencePost(object);
         return object;
@@ -328,7 +328,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern int strcmp(const char *, const char *);
     extern void appendMeasuredChild(void *, void *);
     extern void *fn_801A3190(void *, void *, void *, int, void *, void *, float, float);
-    extern char lbl_80335528[];
+    extern char STR_FENCEPOST[];
     extern char sSphrShapeVtable[], sBoxShapeVtable[], sBaseShapeVtable[], sTubeShapeVtable[], lbl_80333AF8[];
     extern char lbl_8055A888[];
     extern float lbl_80562484;
@@ -345,7 +345,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     float x, y, z, scale, halfY;
     unsigned int cfgValue, type, temp0, temp1, mode = 1, i;
     void *object = 0, *object2, *scan;
-    char *names = lbl_80335528;
+    char *names = STR_FENCEPOST;
     unsigned char *p = (unsigned char *)self;
     unsigned char *c = (unsigned char *)cfg;
 
