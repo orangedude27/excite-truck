@@ -217,7 +217,7 @@ int wpadFree(unsigned int handle) {
 
 /* WPAD sampling callback: forward the sample to the previously installed callback,
  * set the channel's sample-ready flag, then notify the sound connect callback. */
-void fn_802E7B6C(int chan, int status) {
+void rjoySamplingCallback(int chan, int status) {
     register int channel = chan;
     int result = status;
     unsigned char *record;
@@ -286,7 +286,7 @@ void fn_802E7C64(void) {
     callbackSlot = lbl_80507268;
     controllerIndex = 0;
     do {
-        previousCallback = WPADSetSamplingCallback(controllerIndex, (int)fn_802E7B6C);
+        previousCallback = WPADSetSamplingCallback(controllerIndex, (int)rjoySamplingCallback);
         controllerIndex += 1;
         *callbackSlot = previousCallback;
         callbackSlot += 1;
