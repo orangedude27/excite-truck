@@ -1138,7 +1138,7 @@ extern "C" void fn_8026785C(void) {
 #pragma pop
 extern void *lbl_8055F490;
 extern int lbl_8055F494;
-extern void *fn_80267EE4(int);
+extern void *getCameraRecord(int);
 extern void fn_802735F4(int, int);
 extern void EventUnInstallHandler(void *);
 extern void fn_80278288(void);
@@ -1146,9 +1146,9 @@ extern void fn_802733F0(void);
 extern void releaseMixerVolumeHandle(void *);
 extern float sCurrentGameTime;
 /* Thunk: return the camera/state record at the given index from the sCameras
- * table by forwarding to fn_80267EE4. */
+ * table by forwarding to getCameraRecord. */
 void *fn_802678E4(int index) {
-    return fn_80267EE4(index);
+    return getCameraRecord(index);
 }
 
 extern void fn_80267EE0(void);
@@ -1196,7 +1196,7 @@ void fn_802678E8(void *arg0, int arg1)
     fn_80267130(arg0);
     return;
   }
-  p = fn_80267EE4(arg1);
+  p = getCameraRecord(arg1);
   *((float *) (p + 0x1a0)) = -1.0f;
   fn_8026B768(*((int *) (p + 0x20)), arg1);
   if (gFrameCount != (*((int *) (p + 0xb8))))
@@ -1341,7 +1341,7 @@ void updateCameraSoundLevel(void *targetObject, float value) {
     decayWindow = lbl_80563C6C;
     decayBase = lbl_80563C2C;
     for (index = 0; index < CAMERA_COUNT; index++) {
-        camera = (Camera *)fn_80267EE4(index);
+        camera = (Camera *)getCameraRecord(index);
         if (camera->subjectObject == targetObject) {
             if (value > camera->volume * (decayBase - ((currentTime - camera->startTime) / decayWindow))) {
                 camera->startTime = currentTime;
@@ -1369,7 +1369,7 @@ void fn_80267EE0(void) {
 }
 
 /* Return the camera record at cameraIndex in the 4-entry gCamera array. */
-void *fn_80267EE4(int cameraIndex) {
+void *getCameraRecord(int cameraIndex) {
     return sCameras + cameraIndex * CAMERA_SIZE;
 }
 
@@ -2292,7 +2292,7 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
 
 /* Sets field 0x14 on the indexed object (0x228 stride) and updates its state via fn_802735F4. */
 void requestCameraMode(int value, int objectIndex, int state) {
-    *(int *)((char *)((void *(*)(int))fn_80267EE4)(objectIndex) + 0x14) = value;
+    *(int *)((char *)((void *(*)(int))getCameraRecord)(objectIndex) + 0x14) = value;
     fn_802735F4(objectIndex, state);
 }
 
@@ -2301,7 +2301,7 @@ void requestCameraMode(int value, int objectIndex, int state) {
 #pragma dont_inline on
 /* Point the indexed camera at the object with index subjectIndex. */
 void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
-    ((Camera *)fn_80267EE4(cameraIndex))->wantedSubject = subjectIndex;
+    ((Camera *)getCameraRecord(cameraIndex))->wantedSubject = subjectIndex;
 }
 extern void fn_802735F4(int, int);
 extern void initLineSampler(void *, int, int);
@@ -2361,18 +2361,18 @@ void fn_8026A2C8(void) {
 #pragma cplusplus reset
 /* Return the index of the object the given camera is following (Camera.subject). */
 int getCameraSubject(int cameraIndex) {
-    return ((Camera *)fn_80267EE4(cameraIndex))->subject;
+    return ((Camera *)getCameraRecord(cameraIndex))->subject;
 }
-void *fn_80267EE4();
+void *getCameraRecord();
 /* Return the active mode (Camera.mode) of the given camera: 0..0x21, 10 = unset. */
 int getCameraMode(int cameraIndex) {
-    return ((Camera *)fn_80267EE4(cameraIndex))->mode;
+    return ((Camera *)getCameraRecord(cameraIndex))->mode;
 }
 /* Return a pointer to the primary camera's transform matrix (camera 0); callers
    use its +0x24 position as the world-space reference for distance sorting and
    marker fading. */
 int fn_802678C0(void) {
-    return (int)&((Camera *)fn_80267EE4())->transform;
+    return (int)&((Camera *)getCameraRecord())->transform;
 }
 /* Returns lbl_8055F488 (sSpinActive): nonzero while a camera spin
  * (Camera_updateReplaySpin) is in progress. */
@@ -2389,7 +2389,7 @@ extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
 /* After a truck respawns, snap the state of the camera following it: arm the one-shot reset flags, clamp the speed-based shake to the truck's current speed, clear the crash-sound level and snapshot the transform and FOV. */ void resetCameraFollowState(void *subject) {
     int cameraIndex = 0;
     while (cameraIndex < CAMERA_COUNT) {
-        Camera *cam = (Camera *)fn_80267EE4(cameraIndex);
+        Camera *cam = (Camera *)getCameraRecord(cameraIndex);
         if (cam->subjectObject == subject) {
             char *followedObject;
             volatile unsigned int *src;
