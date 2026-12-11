@@ -25,7 +25,7 @@ extern "C" f32 lbl_80561750, F32_ZERO, lbl_8056177C, lbl_80561788, lbl_8056178C,
  // Constants of the drift test, shared with updateDriftSound.
  #define DRIFT_EPSILON     s_floatEpsilon[0] // .sdata: 2^-23, the "is zero" tolerance
  #define DRIFT_MIN_SPEED   lbl_80561788    // .sdata2: 5.0f, least speed a drift counts at
- #define DRIFT_MAX_TIME    lbl_80561760    // .sdata2: 0.5f, most the ground timer may read
+ #define DRIFT_MAX_TIME    F32_HALF    // .sdata2: 0.5f, most the ground timer may read
  #define DRIFT_KEEP_SLIP   lbl_8056178C    // .sdata2: 0.15f, sideways share of speed that keeps a drift going
  #define DRIFT_START_SLIP  lbl_80561790    // .sdata2: 0.35f, sideways share of speed that starts one
  #define DRIFT_TIME_DECAY  lbl_80561794    // .sdata2: 8.0f, fades the drift level as ground time grows
@@ -43,7 +43,7 @@ public:
     virtual void v32(); virtual void v33(f32*);
 };
 
-extern "C" f32 lbl_80561760;
+extern "C" f32 F32_HALF;
 extern "C" s32 lbl_8055A058[1];
 extern "C" f32 lbl_8056179C;
 extern "C" f32 lbl_805617C4;
@@ -1001,7 +1001,7 @@ extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2) {
 extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
 {
   extern void *lbl_8032EF08;
-  extern float lbl_80561760;
+  extern float F32_HALF;
   extern char lbl_8032F2BC[];
   char *base = (char *) self;
   char *p;
@@ -1035,7 +1035,7 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
   *((int *) (base + 0xc)) = 0;
   *((s32 *) (base + 0x244)) = arg1;
   *((int *) (base + 0x258)) = 0;
-  *((float *) (base + 0x250)) = lbl_80561760;
+  *((float *) (base + 0x250)) = F32_HALF;
   *((int *) (base + 0x268)) = 0;
   *((void **) base) = &lbl_8032EF08;
   *((int *) (base + 0x248)) = 0;
@@ -3341,14 +3341,14 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
         tracker->m26c = pending + events;
         {
             // round the accumulated value away from zero
-            f32 rounded = (accumulated < zero) ? accumulated - lbl_80561760 : lbl_80561760 + accumulated;
+            f32 rounded = (accumulated < zero) ? accumulated - F32_HALF : F32_HALF + accumulated;
             if ((s32)rounded > 0) {
                 s32 extra;
                 if (*(s32*)((char*)tracker + 0x274) != 0) {
                     extra = 0;                          // this frame's events were already added above
                 } else {
                     f32 value = tracker->m278;
-                    f32 roundedBack = (value < F32_ZERO) ? value - lbl_80561760 : lbl_80561760 + value;
+                    f32 roundedBack = (value < F32_ZERO) ? value - F32_HALF : F32_HALF + value;
                     extra = (s32)roundedBack;
                 }
                 {
@@ -3426,7 +3426,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
 #pragma pop
 
 #pragma scheduling on
-extern f32 lbl_80561760;
+extern f32 F32_HALF;
 extern "C" void fn_8015C564(void* controller, void* vehicle, s32 messageId, f32 value) {
     /* Forward a matched vehicle message value to the controller, converting type 7 into an integer offset. */
     if (*(s32*)((u8*)controller + 0x270) == *(s32*)((u8*)vehicle + 0x1ec)) {
@@ -3436,8 +3436,8 @@ extern "C" void fn_8015C564(void* controller, void* vehicle, s32 messageId, f32 
                 f64 d = value;
                 f32 value = (f32)d;
                 f32 offset;
-                if (value < F32_ZERO) offset = value - lbl_80561760;
-                else offset = lbl_80561760 + value;
+                if (value < F32_ZERO) offset = value - F32_HALF;
+                else offset = F32_HALF + value;
                 *(s32*)((u8*)controller + 0x274) = (s32)offset;
             }
         }
@@ -3593,9 +3593,9 @@ s32 fn_8015CC30(void *arg0) {
 
     temp_f1 = *(f32 *)((u8 *)arg0 + 0x250);
     if (temp_f1 < F32_ZERO) {
-        var_f0 = temp_f1 - lbl_80561760;
+        var_f0 = temp_f1 - F32_HALF;
     } else {
-        var_f0 = lbl_80561760 + temp_f1;
+        var_f0 = F32_HALF + temp_f1;
     }
     return (s32) var_f0;
 }
@@ -3827,8 +3827,8 @@ extern "C" void endRingsBonus(void* tracker, void* player) {
 extern "C" void fn_8015D318(Unk801577F0* object, f32 value, s32 unused, s32 mode) {
     if (mode == 5) {
         f32 roundedValue;
-        if (value < F32_ZERO) roundedValue = value - lbl_80561760;
-        else roundedValue = lbl_80561760 + value;
+        if (value < F32_ZERO) roundedValue = value - F32_HALF;
+        else roundedValue = F32_HALF + value;
         s32 delta = (s32)roundedValue;
         *(volatile s32*)&object->m26c += delta;
     }
@@ -4840,7 +4840,7 @@ extern "C" void stopBonusTracker(Unk801577F0* tracker) {
 
 extern "C" f32 fabs(f32);
 extern "C" f32 PSVECDotProduct(const void *, const void *);
-extern "C" f32 lbl_80561760;
+extern "C" f32 F32_HALF;
 extern "C" f32 lbl_80561788;
 extern "C" f32 lbl_8056178C;
 extern "C" f32 lbl_80561790;
@@ -4864,7 +4864,7 @@ extern "C" f32 lbl_80561790;
 // The globals the drift test compares those against.
 #define DRIFT_EPSILON    s_floatEpsilon[0]  // .sdata: 2^-23, the "is zero" tolerance
 #define DRIFT_MIN_SPEED  lbl_80561788     // .sdata2: 5.0f, the least speed a drift counts at
-#define DRIFT_MAX_TIME   lbl_80561760     // .sdata2: 0.5f, the most the ground timer may read
+#define DRIFT_MAX_TIME   F32_HALF     // .sdata2: 0.5f, the most the ground timer may read
 #define DRIFT_KEEP_SLIP  lbl_8056178C     // .sdata2: 0.15f, sideways share of the speed that
                                           // keeps a drift going ...
 #define DRIFT_START_SLIP lbl_80561790     // .sdata2: 0.35f, ... and the share that starts one
