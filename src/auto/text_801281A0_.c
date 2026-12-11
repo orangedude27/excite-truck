@@ -27,7 +27,7 @@ extern char gMemDebugStrings[];
 extern char lbl_8032A068[];
 extern char lbl_8032A074[];
 extern char lbl_8041E160[];
-extern s32 lbl_8055DF8C;
+extern s32 gHeapPendingSize;
 extern s32 gHeapReadyFlag;
 extern s32 lbl_8055DF94;
 extern char lbl_8055DF81;
@@ -79,7 +79,7 @@ extern char lbl_8032A430[];
 int initHeapManager(void) {
     #define memBeginTag       sMemBeginTag
     #define heapReadyFlag     gHeapReadyFlag
-    #define heapPendingSize   lbl_8055DF8C
+    #define heapPendingSize   gHeapPendingSize
     #define heapRingPrimary   lbl_8041E140
     #define heapRingSecondary lbl_8041E160
     #define heapBufferHandle  lbl_8055DF94
@@ -134,7 +134,7 @@ void fn_801282E8(void) {
 
 void fn_801282EC(s32 size) {
     /* Set the pending heap allocation size, consumed by the next MemAllocRing alloc. */
-    #define heapPendingSize lbl_8055DF8C
+    #define heapPendingSize gHeapPendingSize
     heapPendingSize = size;
     #undef heapPendingSize
 }
@@ -175,7 +175,7 @@ void *fn_801288AC(void *, s32, char *, s32);
      * that selection goes back to the primary ring afterwards. */
     #define heapDisabled    lbl_8055DF80
     #define heapVerbose     lbl_8055DF88
-    #define heapPendingSize lbl_8055DF8C
+    #define heapPendingSize gHeapPendingSize
     #define heapUseSecondary lbl_8055DF81
     #define memAllocDisabledMsg lbl_8032A034 /* "MemAlloc(%s): Subsystem is disabled." */
     #define internalAllocLabel  lbl_8032A05C /* "internal" */
