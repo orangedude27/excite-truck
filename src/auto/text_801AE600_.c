@@ -739,7 +739,6 @@ extern void freeNewArrayBlock(void *);
 
 #pragma scheduling invalid_target
 /* End-of-race pass: mark each RaceResultTable record that took part and whose CarMgr car record is active with the 0x2 flag bit at +0xE. */ void markRaceResultsWithActiveCar(void) {
-    /* For each active/result entry, set the flag bit at +0xE when the entry and its indexed query both pass. */
     int *tableBase = lbl_80435780;
     int byteOffset = 0;
     int index = 0;
