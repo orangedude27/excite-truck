@@ -10154,7 +10154,7 @@ extern "C" s32 fn_802299B0(void *arg0) {
 }
 #pragma scheduling reset
 /* Dispatch current object range/state to the target callback at +0x244 with args from +0x248/+0x24C/+0x250. */
-extern "C" void fn_802299FC(void *arg0) {
+extern "C" void drawBoxViaCallback(void *arg0) {
     class LocalObject {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
