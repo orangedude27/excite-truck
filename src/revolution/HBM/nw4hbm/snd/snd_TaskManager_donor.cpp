@@ -91,6 +91,7 @@ bool TaskManager::ExecuteSingle() {
     return true;
 }
 
+// Cancel every queued task with the given task ID (erasing and freeing it), and cancel the currently running task if it matches.
 void TaskManager::CancelByTaskId(u32 taskId) {
     ut::AutoInterruptLock lock;
 
