@@ -338,7 +338,7 @@ typedef struct RigidBody {
 } RigidBody;
 
 #pragma scheduling on
-void velocityAtPoint(RigidBody * __restrict body, Vec * __restrict pointVel, const Vec * __restrict worldPoint) {
+/* Velocity of a rigid body at a world point: linear velocity plus angular velocity cross the lever arm from the body's position to the point. */ void velocityAtPoint(RigidBody * __restrict body, Vec * __restrict pointVel, const Vec * __restrict worldPoint) {
     Vec lever;
     float px = worldPoint->x;
     float py = worldPoint->y;
