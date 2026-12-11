@@ -669,7 +669,7 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
  * sound-name queue (lbl_804FC558, count lbl_8055FF78), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for every one of them (fn_802E589C), stopping at the first
- * failure. fn_802E59BC is the same thing restricted to 'SFX0' entries. */
+ * failure. Spu_QueueSfxDirectory is the same thing restricted to 'SFX0' entries. */
 /* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void fn_802E58B8(unsigned char *dirName) {
     const unsigned char *src = dirName;
     int remaining;
@@ -719,7 +719,7 @@ void Spu_CacheVoiceByPath(int dirName, int fileName) {
  * sound-name queue (lbl_804FC558, count lbl_8055FF78), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for each one tagged 'SFX0', stopping at the first failure. */
-/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue lbl_804FC558 (count lbl_8055FF78), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void fn_802E59BC(unsigned char *sfxDirName) {
+/* Queue an SFX0 sound directory for playback: copy its name (up to 0x20 bytes, NUL-terminated) into the next slot of the sound-name queue lbl_804FC558 (count lbl_8055FF78), request the directory from the resource loader queueAndWaitForResourceSet, then walk its loaded entries and allocate a voice object for each one tagged 'SFX0' via Spu_CacheSfx0Voices, stopping at the first failure. */ void Spu_QueueSfxDirectory(unsigned char *sfxDirName) {
     const unsigned char *srcName = sfxDirName;
     int charsLeft;
     unsigned char *dstSlot;
