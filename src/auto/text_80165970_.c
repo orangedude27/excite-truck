@@ -607,13 +607,13 @@ void *initAutomationEntry(void *entry)
 {
   extern unsigned char gTuningParams;
   char *params = (char *) (&gTuningParams);
-  float unusedMax;
-  float scale;
-  float period;
+  float maxPeriod;
+  float periodScale;
+  float halfPeriod;
   float lfoAmplitude;
   unsigned int pad;
   *((float *) (((char *) entry) + 0x18)) = *((float *) (params + 0x14));
-  unusedMax = 15.0f;
+  maxPeriod = 15.0f;
   *((float *) (((char *) entry) + 0x0C)) = 0.0f;
   *((float *) (((char *) entry) + 0x08)) = 0.0f;
   *((float *) (((char *) entry) + 0x14)) = 0.0f;
@@ -623,12 +623,12 @@ void *initAutomationEntry(void *entry)
   *((float *) (((char *) entry) + 0x34)) = 0.0f;
   *((float *) (((char *) entry) + 0x40)) = 0.0f;
   *((float *) (((char *) entry) + 0x3C)) = 0.0f;
-  period = ((float (*)(int, float, float)) randFloatInRange)(3, 8.0f, 15.0f);
+  halfPeriod = ((float (*)(int, float, float)) randFloatInRange)(3, 8.0f, 15.0f);
   lfoAmplitude = *((float *) (params + 0x3C));
-  scale = 0.5f;
+  periodScale = 0.5f;
   *((float *) (((char *) entry) + 0x4C)) = lfoAmplitude;
   *((float *) (((char *) entry) + 0x48)) = -lfoAmplitude;
-  *((float *) (((char *) entry) + 0x50)) = period * scale;
+  *((float *) (((char *) entry) + 0x50)) = halfPeriod * periodScale;
   return entry;
 }
 #pragma processor gekko
