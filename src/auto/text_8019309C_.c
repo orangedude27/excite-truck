@@ -3117,8 +3117,8 @@ extern float lbl_80562144, lbl_80562170, lbl_80562194, lbl_8055A488;
         ++*(int *)((char *)driver + 0x98);
     return 0;
 }
-/* Advance interpolation factor at +0x25C and lerp the 2D point in/out toward (base+0x48/0x4C + base+0x58/0x5C * speed) when enabled (0x260 != 0, 0x268 != 1). */
-/* Advance the ease factor at +0x25C by sAIEaseStep and lerp the 2D output point toward driver+0x48/0x4C plus (driver+0x58/0x5C * speed at +0x264), unless disabled (+0x260) or mode == 1 (+0x268). */ void easeAIDriverOutputPoint(void *driver, void *out) {
+/* Advance the ease factor at +0x25C by sAIEaseStep and lerp the 2D output point toward driver+0x48/0x4C plus (driver+0x58/0x5C * speed at +0x264), unless disabled (+0x260) or mode == 1 (+0x268). */
+void easeAIDriverOutputPoint(void *driver, void *out) {
     extern float sAIEaseStep;
     float target[2];
     double lerped64;
