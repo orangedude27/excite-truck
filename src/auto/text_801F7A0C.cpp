@@ -131,7 +131,7 @@ extern char lbl_8033B440[];
 __declspec(section ".sdata") extern char lbl_8055B300[];
 __declspec(section ".sdata") extern char lbl_8055B308[];
 __declspec(section ".sdata") extern char lbl_8055B310[];
-extern s32 lbl_8055B388;
+extern s32 sObjectsKey;
 extern void **staticGobIdTable;
 extern s32 staticGobCount;
 void **getQuietValueFile(void *);
@@ -1753,8 +1753,8 @@ extern "C" void fn_801F9A24(F92Node **list) {
 extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
     F9Resource *resource = (F9Resource *)getQuietValueFile(arg0);
     if (resource != 0) {
-        if (resource->s10(&lbl_8055B388) != 0) {
-            fn_801F9928(resource->s8(&lbl_8055B388), arg1);
+        if (resource->s10(&sObjectsKey) != 0) {
+            fn_801F9928(resource->s8(&sObjectsKey), arg1);
         }
         releaseValueFile(resource);
     }
@@ -1763,7 +1763,7 @@ extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
 extern "C" int fn_801F9B28(void) {
     void *objectList;
     char *resourceBase = lbl_8033AF80;
-    getResourceValue(&objectList, resourceBase + 0x35C, &lbl_8055B388);
+    getResourceValue(&objectList, resourceBase + 0x35C, &sObjectsKey);
     if (objectList != 0) fn_801F9928(objectList, 3);
     fn_801F9AA4(resourceBase + 0x368, 3);
     F9Manager *manager = *(F9Manager **)((u8 *)fn_8000AC38() + 0x20);
