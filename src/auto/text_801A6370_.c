@@ -6,7 +6,7 @@ extern void *fn_801A644C(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern void fn_801A6520(void);
-extern char lbl_80333CA8[];
+extern char sNetCarPtabTag[];
 extern char sNetCarVTable[];
 extern int gFrameCount;
 extern float lbl_80562434;
@@ -121,7 +121,7 @@ void *constructNetCar(void *arg0) {
         current += 0xC;
     } while (current < end);
     fn_801A644C(end);
-    handle = operatorNewArray(0xF7, &lbl_80333CA8);
+    handle = operatorNewArray(0xF7, &sNetCarPtabTag);
     *(void **)((char *)arg0 + 0x2700) =
         ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
             handle, fn_801A6520, 0, 0x4D, 3);
