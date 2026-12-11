@@ -240,7 +240,7 @@ void VFiPFENT_LoadShortNameFromBuf(struct PF_DIR_ENT* p_ent, const u8* buf) {
     }
 }
 
-void VFiPFENT_loadEntryNumericFieldsFromBuf(struct PF_DIR_ENT* p_ent, const u8* buf) {
+/* Loads the numeric fields of one directory entry from a big-endian FAT record, byte-swapping 16/32-bit values and splitting the cluster field. */ void VFiPFENT_loadEntryNumericFieldsFromBuf(struct PF_DIR_ENT* p_ent, const u8* buf) {
     p_ent->attr = buf[11];
     p_ent->small_letter_flag = buf[12];
     p_ent->create_time_ms = buf[13];
