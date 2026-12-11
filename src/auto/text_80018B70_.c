@@ -1,7 +1,7 @@
 #include <types.h>
 
 s32 fn_80019430(void);
-s32 fn_80019438(void);
+s32 CheckCarUnlockStatus(void);
 void *fn_80019054(s32);
 s32 fn_80019088(void);
 s32 getUnlockableValue(s32);
@@ -264,7 +264,7 @@ s32 fn_80019430(void) {
 
 s32 fn_800194C8(void) {
     /* Tail-call thunk forwarding to the CAR-unlockable status check (0 = satisfied, 1 = otherwise). */
-    return fn_80019438();
+    return CheckCarUnlockStatus();
 }
 #pragma dont_inline off
 
@@ -340,9 +340,9 @@ extern "C" s32 fn_80019664(void) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-/* Displays the "all satisfied" or "not all satisfied" unlockable-status message based on fn_80019438. */
+/* Displays the "all satisfied" or "not all satisfied" unlockable-status message based on CheckCarUnlockStatus. */
 void fn_800195C0(void) {
-    if (fn_80019438() != 0) {
+    if (CheckCarUnlockStatus() != 0) {
         getLocalizedText(lbl_802FD3CC);
         return;
     }
@@ -506,7 +506,7 @@ void fn_8001931C(s32 name) {
  * a "CAR" entry exists whose requirement is met and not restricted. */
 #pragma push
 #pragma dont_inline on
-s32 fn_80019438(void) {
+s32 CheckCarUnlockStatus(void) {
     s32 index = 0;
     /* Return 0 if a "CAR" unlockable entry exists, is met, and is unrestricted. */
     while (index < fn_80019088()) {
