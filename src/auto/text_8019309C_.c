@@ -3812,29 +3812,30 @@ void fn_801981A0(void *arg0, void *arg1) {
     o->followFlag = 0;
 }
 #pragma pop
-/* If the combined slot counts exceed the limit in +0x2F4, pick a fallback index
-   from the primary (+0x74/+0x90) or secondary (+0x9C/+0xB8) side and apply it. */
+/* If the combined side counts exceed AIDriver.maxSlotCount (+0x2F4), pick the side
+   by laneSide (+0x18) and reset that racer slot's throttle hold. */
 void handleSlotCountOverflow(void *arg0) {
-    int isPrimaryZero;
-    int selectedIndex;
-    int secondaryIndex;
-    unsigned char primaryCount, secondaryCount;
-    volatile unsigned char *primarySlotCount = (volatile unsigned char *)arg0 + 0x74;
-    volatile unsigned char *secondarySlotCount = (volatile unsigned char *)arg0 + 0x9C;
-    secondaryCount = *secondarySlotCount;
-    primaryCount = *primarySlotCount;
-    if ((int)(primaryCount + secondaryCount + 1) > (int)*(float *)((char *)arg0 + 0x2F4)) {
-        isPrimaryZero = *(int *)((char *)arg0 + 0x18) == 0;
-        if ((isPrimaryZero != 0) && ((int)primaryCount != 0)) {
-            if ((int)*primarySlotCount != 0) selectedIndex = *(int *)((char *)arg0 + 0x90);
-            else selectedIndex = -1;
-            ((void (*)(void *, int))resetSlotThrottleHold)(arg0, selectedIndex);
+    AIDriver *driver = (AIDriver *)arg0;
+    int isLanePrimary;
+    int primaryCarId;
+    int secondaryCarId;
+    unsigned char primaryActive, secondaryActive;
+    volatile unsigned char *primaryFlag = &driver->primarySide.active;
+    volatile unsigned char *secondaryFlag = &driver->secondarySide.active;
+    secondaryActive = *secondaryFlag;
+    primaryActive = *primaryFlag;
+    if ((int)(primaryActive + secondaryActive + 1) > (int)driver->maxSlotCount) {
+        isLanePrimary = driver->laneSide == 0;
+        if ((isLanePrimary != 0) && ((int)primaryActive != 0)) {
+            if ((int)*primaryFlag != 0) primaryCarId = driver->primarySide.data.carId;
+            else primaryCarId = -1;
+            ((void (*)(void *, int))resetSlotThrottleHold)(arg0, primaryCarId);
             return;
         }
-        if ((isPrimaryZero == 0) && ((int)secondaryCount != 0)) {
-            if ((int)*secondarySlotCount != 0) secondaryIndex = *(int *)((char *)arg0 + 0xB8);
-            else secondaryIndex = -1;
-            ((void (*)(void *, int))resetSlotThrottleHold)(arg0, secondaryIndex);
+        if ((isLanePrimary == 0) && ((int)secondaryActive != 0)) {
+            if ((int)*secondaryFlag != 0) secondaryCarId = driver->secondarySide.data.carId;
+            else secondaryCarId = -1;
+            ((void (*)(void *, int))resetSlotThrottleHold)(arg0, secondaryCarId);
         }
     }
 }
