@@ -77,32 +77,20 @@ extern u32 lbl_80559968;
 extern char lbl_8032A430[];
 #pragma scheduling invalid_target
 int initHeapManager(void) {
-    #define memBeginTag       sMemBeginTag
-    #define heapReadyFlag     gHeapReadyFlag
-    #define heapPendingSize   gHeapPendingSize
-    #define heapRingPrimary   gHeapRingPrimary
-    #define heapRingSecondary gHeapRingSecondary
-    #define heapBufferHandle  gHeapBufferHandle
     s32 mem1Base, mem2Base, mem1Size, mem2Size;
     /* Start the heap manager, mark it ready, and seed the MEM1/MEM2 ring buffers
        with their arena bounds, keeping the primary base as the buffer handle. */
-    ((void (*)(char *))heapBeginHook)(memBeginTag);
-    heapReadyFlag = 1;
-    heapPendingSize = 0;
+    ((void (*)(char *))heapBeginHook)(sMemBeginTag);
+    gHeapReadyFlag = 1;
+    gHeapPendingSize = 0;
     mem2Base = 0;
     mem2Size = 0;
     getMemoryArenaBounds(0, &mem1Base, &mem1Size);
     getMemoryArenaBounds(1, &mem2Base, &mem2Size);
-    MemRingInit(&heapRingPrimary, mem1Base, mem1Size);
-    MemRingInit(&heapRingSecondary, mem2Base, mem2Size);
-    heapBufferHandle = mem1Base;
+    MemRingInit(&gHeapRingPrimary, mem1Base, mem1Size);
+    MemRingInit(&gHeapRingSecondary, mem2Base, mem2Size);
+    gHeapBufferHandle = mem1Base;
     return 1;
-    #undef memBeginTag
-    #undef heapReadyFlag
-    #undef heapPendingSize
-    #undef heapRingPrimary
-    #undef heapRingSecondary
-    #undef heapBufferHandle
 }
 #pragma scheduling on
 extern void fn_80128710(void);
