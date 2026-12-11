@@ -21,8 +21,8 @@ extern u8 lbl_8034EC78[];
 extern u8 *lbl_8055D350;
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
-extern void *getCarMgrEntry(void);
-extern s32 fn_801B8570(s32);
+extern void *getCarMgrEntry(void); /* called with the car index already in r3 (returned there by getPlayerConfigLong) */
+extern s32 fn_801B8570(s32);       /* arena master: nonzero when the car's slot is accepted */
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);
 
