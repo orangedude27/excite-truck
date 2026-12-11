@@ -208,9 +208,9 @@ void fn_8000D070(void) {
 }
 
 #pragma scheduling invalid_target
-void resumeMenuAudio(void) {
+/* Resume menu audio: refresh sound object B's volume/state, set the group volume to full (1.0), unpause the sound manager, then log-and-clear the escape flag or start sound. */ void resumeMenuAudio(void) {
     /* Update the active UI/audio object, refresh mixer volume, then handle leave/escape flow. */
-    u8 *obj;
+    u8 *soundObj;
     if (menuSoundObjectB != NULL) {
         f32 volume = getEffectiveMasterVolume();
         f32 *volumePtr = (f32*)((u8*)menuSoundObjectB + 8);
@@ -218,10 +218,10 @@ void resumeMenuAudio(void) {
             *(u8*)((u8*)menuSoundObjectB + 0x4D) = 1;
             *volumePtr = volume;
         }
-        obj = (u8*)menuSoundObjectB;
-        obj[0x49] = 1;
-        obj[0x4B] = 0;
-        obj[0x4A] = 0;
+        soundObj = (u8*)menuSoundObjectB;
+        soundObj[0x49] = 1;
+        soundObj[0x4B] = 0;
+        soundObj[0x4A] = 0;
     }
     ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560218);
     fn_80206454();
