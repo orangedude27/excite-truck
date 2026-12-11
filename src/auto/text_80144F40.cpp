@@ -38,7 +38,7 @@ extern "C" s32 fn_80147C50(u32, u32, f32);
 
 extern "C" void lbl_8032D214(void);
 extern "C" {
-__declspec(section ".data") extern void *lbl_8032D1E8;
+__declspec(section ".data") extern void *sOverlayLayoutVtable;
 }
 extern "C" void *fn_80148294(const char *, void *);
 extern "C" char lbl_8032D0EC[];
@@ -921,7 +921,7 @@ extern "C" void createSaveObject(s32 arg0) {
     if (object == 0)
         return;
     fn_80146C1C((void **)object);
-    *(void **)object = &lbl_8032D1E8;
+    *(void **)object = &sOverlayLayoutVtable;
     fn_80146C08(object + 0x40, (s32)object);
     *(s32 *)(object + 0x2C) = 0;
     {
@@ -1224,10 +1224,10 @@ extern "C" void *fn_80146490(void *obj) {
 
 #pragma dont_inline on
 extern "C" void *destroyOverlayLayout(void *obj, s32 shouldDelete) {
-    /* Destructor-like cleanup for object with vtable lbl_8032D1E8: unregister, release member at 0x28, destroy subobjects, optionally delete self. */
+    /* Destructor-like cleanup for object with vtable sOverlayLayoutVtable: unregister, release member at 0x28, destroy subobjects, optionally delete self. */
     if (obj != NULL) {
         void *member28;
-        *(void **)obj = &lbl_8032D1E8;
+        *(void **)obj = &sOverlayLayoutVtable;
         fn_80145DD8(obj);
         member28 = *(void **)((u8 *)obj + 0x28);
         if (member28 != NULL) {
