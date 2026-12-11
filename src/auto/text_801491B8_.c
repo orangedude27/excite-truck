@@ -5683,7 +5683,7 @@ void formatPrimaryText(void *obj, const char *fmt, ...) {
 }
 
 /* Formats a string into the buffer at offset 0x64 of the given object. */
-void fn_80155D20(void *dst, const char *fmt, ...) {
+void formatTextBuffer64(void *dst, const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     vsprintf((char *)dst + 0x64, fmt, ap);
