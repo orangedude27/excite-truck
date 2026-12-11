@@ -34,6 +34,7 @@ void fn_802E8518(int arg0);
 extern int lbl_8055E3C0;
 extern unsigned char lbl_8055E3BD;
 int isReplayPlayback(void);
+extern int cameraSetWantedSubject(int, int);
 int fn_8018FD38(void);
 extern void *activeObjectList[];
 extern void **registeredElements;
@@ -1443,6 +1444,7 @@ void fn_80179320(void)
   int old;
   int *field;
   char *bytes;
+  void *temp;
   gRotationSweepIndex = 0;
   animLerpFraction = initial;
   lbl_8055E44C = 0;
@@ -1473,7 +1475,8 @@ void fn_80179320(void)
   offset = 0;
   while (offset < registeredElementCount)
   {
-    object = *((void **) (((char *) registeredElements) + i_1));
+    temp = *((void **) (((char *) registeredElements) + i_1));
+    object = temp;
     ((void (*)(void *)) (*((void ***) object))[4])(object);
     offset += 1;
     i_1 += 4;
