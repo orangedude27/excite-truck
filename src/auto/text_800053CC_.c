@@ -102,11 +102,11 @@ s32 hasArenaOverlay(void) {
         return 1;
     }
     if (modeFlags & 0x100) {
-        s32 passed = 0;
+        s32 outOfRace = 0;
         if (*(s32 *)(car + 0x30) == 3 || car[0x34] != 0) {
-            passed = 1;
+            outOfRace = 1;
         }
-        return passed;
+        return outOfRace;
     }
     return 0;
 }
