@@ -337,7 +337,7 @@ lookup:
 #pragma scheduling on
 /* Set the byte at `flag` to 1 when `value` is nonzero (0 otherwise) and
  * return the stored value — a validity gate used by config initializers. */
-unsigned char fn_8029F510(unsigned char *flag, int value) {
+unsigned char setPresenceFlag(unsigned char *flag, int value) {
     if (value != 0) {
         *flag = 1;
     } else {
@@ -370,7 +370,7 @@ extern "C" void initTrackEffectEmitter(void *out, unsigned char *config) {
     };
     Obj *configObj = (Obj *)config;
 
-    if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)out, (int)config) != 0) {
+    if (((int (*)(unsigned char *, int))setPresenceFlag)((unsigned char *)out, (int)config) != 0) {
         configObj->set((const char *)&kSysName);
         *(int *)((char *)out + 4) = loadParticleEmitter();
         *(unsigned char *)((char *)out + 8) = configObj->getBool((const char *)&kRotating, 0);
@@ -403,7 +403,7 @@ extern "C" void fn_8029F5C8(void *out, unsigned char *config) {
         virtual float getFloat(float, const char *) = 0;
     };
     Obj *configObj = (Obj *)config;
-    if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)out, (int)config) != 0) {
+    if (((int (*)(unsigned char *, int))setPresenceFlag)((unsigned char *)out, (int)config) != 0) {
         configObj->set((const char *)&kSysName);
         *(int *)((char *)out + 4) = getChunkSys();
         *(float *)((char *)out + 8) = configObj->getFloat(0.0f, (const char *)&lbl_8055CAE8);
