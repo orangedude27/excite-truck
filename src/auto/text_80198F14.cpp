@@ -4002,7 +4002,7 @@ extern "C" void fn_801A1250(void *container) {
 
 /* Store value at +0x1C, notify the primary child at +0x17C, then broadcast the value
  * to each entry in the child pointer array at +0x24 (count at +0x174). */
-extern "C" void setGroupAttributeAndPropagate(void *arg0, s32 arg1) {
+/* Virtual attribute setter (vtable slot 0x44): store the value at group+0x1C, forward it to the primary child at +0x17C, then to every child pointer in the array at +0x24. */ extern "C" void setGroupAttributeAndPropagate(void *group, s32 value) {
     class FirstDispatch {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -4020,16 +4020,16 @@ extern "C" void setGroupAttributeAndPropagate(void *arg0, s32 arg1) {
         virtual void call(s32);
     };
 
-    *(s32 *)((u8 *)arg0 + 0x1C) = arg1;
-    FirstDispatch *primaryChild = *(FirstDispatch **)((u8 *)arg0 + 0x17C);
+    *(s32 *)((u8 *)group + 0x1C) = value;
+    FirstDispatch *primaryChild = *(FirstDispatch **)((u8 *)group + 0x17C);
     primaryChild->call();
-    u8 *entryPtr = (u8 *)arg0;
-    s32 i = 0;
-    while (i < *(s32 *)((u8 *)arg0 + 0x174)) {
+    u8 *entryPtr = (u8 *)group;
+    s32 index = 0;
+    while (index < *(s32 *)((u8 *)group + 0x174)) {
         EntryDispatch *child = *(EntryDispatch **)(entryPtr + 0x24);
-        child->call(arg1);
+        child->call(value);
         entryPtr += 4;
-        i++;
+        index++;
     }
 }
 
