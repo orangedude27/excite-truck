@@ -4264,6 +4264,18 @@ static inline void fn_80286A34_select(int idx) {
     }
 }
 
+typedef struct TallyPanel {
+    void **vtable;               /* +0x00 */
+    unsigned char _pad04[0x1c];  /* +0x04 */
+    void *counterWidget;         /* +0x20 */
+    unsigned char _pad24[0x04];  /* +0x24 */
+    unsigned char style;         /* +0x28 */
+    unsigned char skipped;       /* +0x29 */
+    unsigned char flag2A;        /* +0x2a */
+    unsigned char _pad2B[0x14d]; /* +0x2b */
+    float barValue;              /* +0x178 */
+} TallyPanel;
+
 #pragma dont_inline on
 /* Starts the score-up tally of the results screen.  When this panel owns a
  * counter widget (+0x20) the widget is zeroed, the bytes at +0x28 (its style,
