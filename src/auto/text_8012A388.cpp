@@ -70,7 +70,7 @@ extern "C" s32 FileLookup(void);
 extern "C" void fileStreamSeek(s32, s32);
 extern "C" s32 fn_802E3804(s32, void *, s32);
 extern "C" void closeFileHandle(s32 *);
-extern "C" s8 lbl_8055DFF8;
+extern "C" s8 gResourceSystemActive;
 extern "C" u8 sTocLibName;
 extern "C" const char lbl_8032AE9C[];
 extern "C" void queueAndWaitForResourceSet(s32);
@@ -1413,7 +1413,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
 extern "C" s32 fn_8012BE90(void) {
     /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
     fn_8012A648();
-    lbl_8055DFF8 = 1;
+    gResourceSystemActive = 1;
     void *allocatedObject = operatorNew(1, &sTocLibName);
     if (allocatedObject)
         queueAndWaitForResourceSet((s32)lbl_8032AE9C);
@@ -3465,7 +3465,7 @@ extern "C" const char sSetNeverUnloadedMsg[];
 extern "C" const char sSetsRemainLoadedMsg[];
 extern "C" const char lbl_8032ABEC[];
 extern "C" s32 gTocLibObject;
-extern "C" s8 lbl_8055DFF8;
+extern "C" s8 gResourceSystemActive;
 extern "C" void *gResourceSetList;
 
 extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
@@ -3491,7 +3491,7 @@ extern "C" void shutdownResourceSystem(void) {
     }
     set = (ResManager *)gResourceSetList;
     gTocLibObject = 0;
-    lbl_8055DFF8 = 0;
+    gResourceSystemActive = 0;
     if (set != NULL) {
         while (set != NULL) {
             Abend_Log(sSetNeverUnloadedMsg, (void *)set, set->useCount);
