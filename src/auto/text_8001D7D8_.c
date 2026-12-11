@@ -10,7 +10,7 @@ int __AXGetStackHead(int index) {
 int strcmp(const char *, const char *);
 /* Look up a grade name ("S", "A", "B", "C", "D") in the name table and return its
    0-based index, or -1 when the name is not one of the five grades. */
-int fn_8001D7EC(char *gradeName) {
+int getGradeIndex(char *gradeName) {
 #pragma scheduling invalid_target
     extern char *lbl_802ED818[];
     char **gradeNameEntry = lbl_802ED818;

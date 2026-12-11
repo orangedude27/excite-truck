@@ -1544,7 +1544,7 @@ done:
 extern "C" long getContestContextValue(void);
 extern "C" long getCurrentIdentSlot(void);
 extern "C" void *getContestRecordEntry(long, long, long, long);
-extern "C" long fn_8001D7EC(void);
+extern "C" long getGradeIndex(void);
 #pragma cplusplus on
 extern "C" long isContestGradePassing(void *contestEvent) {
     /* Challenge-mode event-path goal check: returns 1 when the contest's saved grade
@@ -1567,7 +1567,7 @@ extern "C" long isContestGradePassing(void *contestEvent) {
     gradeMet = 0;
     if (contestRecord != 0) {
         ((struct Iface *)(*(void **)((char *)contestEvent + 0x10)))->getString(lbl_80347BD0);
-        if (*(long *)((char *)contestRecord + 8) <= fn_8001D7EC())
+        if (*(long *)((char *)contestRecord + 8) <= getGradeIndex())
             gradeMet = 1;
     }
     return gradeMet;
