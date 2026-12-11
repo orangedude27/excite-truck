@@ -953,9 +953,10 @@ void fn_802AB5B8(void) {
 #pragma push
 #pragma use_lmw_stmw off
 void updateStuntCarEffects(float deltaTime) {
-    /* Per-frame update for each active object: for each index, run AA1D0 setup
-       (index), then update entry at lbl_8055F928 + i*0x108 via AA25C/AA9D4/AAC80
-       with the object returned by GetCarSnapshot(i). */
+    /* Per-frame update pass for the stunt-car effect system: for each active object,
+       run the per-index setup (fn_802AA1D0), then update that object's effect entry
+       (fade amount, stun-spark emitter, entry-fade) using the object's snapshot from
+       GetCarSnapshot. Per-object state lives at lbl_8055F928 + i*0x108. */
     extern int getTrackCount(void);              /* object count */
     extern int GetCarSnapshot(int);               /* object pointer/data by index */
     extern void fn_802AA1D0(unsigned int);     /* per-index setup using gCarEffectIdTable */
