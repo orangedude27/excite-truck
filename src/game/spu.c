@@ -1359,7 +1359,7 @@ int fn_802E6AD0(int resetRequest) {
 }
 #pragma scheduling on
 /* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
- * and VoiceSoundMixer::End (fn_8020A8E8); this build leaves it empty. */
+ * and VoiceSoundMixer::End (endVoiceMixer); this build leaves it empty. */
 void fn_802E6B34(void) {
 }
 
