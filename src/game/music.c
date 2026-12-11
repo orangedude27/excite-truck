@@ -82,7 +82,7 @@ extern s32 gMusicSlots[];
 extern s32 gSongNames;
 extern char gSongPathFormat;
 
-/* Music shutdown: unregister the crossfade callback, release both music slots, reload their audio paths and clear slot flags. */ void shutdownMusicSystem(void) {
+/* Music shutdown: unregister the crossfade callback, stop and release both music slots, free their ".sng" resource sets and clear the slot flags. */ /* Music shutdown: unregister the crossfade callback, release both music slots, reload their audio paths and clear slot flags. */ void shutdownMusicSystem(void) {
     /* Unregister the music callback, release two music slots, reload their paths, and clear related flags. */
     char pathBuffer[64];
     s32 zero;
