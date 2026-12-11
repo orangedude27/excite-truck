@@ -1384,23 +1384,25 @@ void UIWindow_ShowGroupImpl(void *window, int groupId, float fadeTime) {
 
 #pragma dont_inline on
 void UiGroup_EnableSoundGroup(void *group, int bitIndex) {
-    /* Clear bitIndex in the group's mask and refresh child flags when no remaining mask bits overlap. */
-    char *cursor;
-    void *child;
-    int i, one = 1;
+    /* Clear bitIndex in the group's disabled-sound mask (+0x468); if the bit was set,
+     * re-enable every widget whose +0x238 sound mask no longer intersects it (setting
+     * +0x1B enabled, and queueing a refresh at +0x234 when it is shown). */
+    char *widgetSlot;
+    void *widget;
+    int index, one = 1;
     int mask = UIGroupIdToMask(bitIndex);
 
     if (*(int *)((char *)group + 0x468) & mask) {
         mask = UIGroupIdToMask(bitIndex);
         *(int *)((char *)group + 0x468) &= ~mask;
-        cursor = (char *)group;
-        i = 0;
-        for (; i < *(int *)((char *)group + 0x430); cursor += 4, i++) {
-            child = *(void **)(cursor + 0x30);
-            if ((*(int *)((char *)group + 0x468) & *(int *)((char *)child + 0x238)) == 0) {
-                *(unsigned char *)((char *)child + 0x1B) = one;
-                if (*(unsigned char *)((char *)child + 0x1A))
-                    *(unsigned char *)((char *)child + 0x234) = one;
+        widgetSlot = (char *)group;
+        index = 0;
+        for (; index < *(int *)((char *)group + 0x430); widgetSlot += 4, index++) {
+            widget = *(void **)(widgetSlot + 0x30);
+            if ((*(int *)((char *)group + 0x468) & *(int *)((char *)widget + 0x238)) == 0) {
+                *(unsigned char *)((char *)widget + 0x1B) = one;
+                if (*(unsigned char *)((char *)widget + 0x1A))
+                    *(unsigned char *)((char *)widget + 0x234) = one;
             }
         }
     }
