@@ -752,7 +752,7 @@ void applyTrackSelectionDeltas(void) {
 }
 #pragma dont_inline reset
 // Sets the bits in mask in a flags word when enable is true, else clears them.
-void fn_801B14BC(s32 *flags, s32 mask, s32 enable) {
+void setFlagBits(s32 *flags, s32 mask, s32 enable) {
     if (enable) {
         *flags |= mask;
         return;
@@ -764,7 +764,7 @@ extern const f32 lbl_805625F8;
 extern double lbl_805625E8;
 extern f32 lbl_805625FC;
 extern s32 fn_801366C0(s32,s32,f32);
-extern void fn_801B14BC(s32*,s32,s32);
+extern void setFlagBits(s32*,s32,s32);
 extern s32 fn_8026A27C(s32);
 extern void applyTrackSelectionDelta(s32, s32);
 #pragma scheduling on
@@ -789,7 +789,7 @@ void updateWrongWayFlag(void *vehicle) {
         base->wrongWayFrames = 0;
     }
     wrongWay = (f32)base->wrongWayFrames > lbl_805625FC;
-    fn_801B14BC((s32 *)((u8 *)base + 4), 4, wrongWay);
+    setFlagBits((s32 *)((u8 *)base + 4), 4, wrongWay);
 }
 #pragma scheduling invalid_target
 void fn_801B157C(void *state, s32 eventId) {
