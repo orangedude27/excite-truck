@@ -22,7 +22,7 @@ extern void *__dt__Q34nw4r2ef6EffectFv_8027D434(void*, int);
 extern void *fn_8027D674(void*);
 extern void *fn_8027D504(void*);
 extern void *fn_8027D304(void*, int);
-extern void *fn_8027D39C(void *, int);
+extern void *destroyEffectGroupEntry(void *, int);
 extern void fn_8027AF94(void*);
 extern void fn_8001D868(int*);
 extern char lbl_80347CA8[];
@@ -99,7 +99,7 @@ void *fn_8027D304(void *arg0, int arg1) {
         object->vtable = lbl_80347CA8;
         destroyValueFileTable(object);
         if (&object->field_08 != 0) {
-            __array_delete((char *)object + 0x14, fn_8027D39C, 0x1F4, 6);
+            __array_delete((char *)object + 0x14, destroyEffectGroupEntry, 0x1F4, 6);
             if (&object->field_08 != 0) {
                 object->field_08 = 0;
                 object->field_0C = 0;
@@ -113,7 +113,7 @@ void *fn_8027D304(void *arg0, int arg1) {
 
 void resetContainerEntries(void *);
 /* Destructor-like: set vtable, tear down base/effects array at +0x18/+0x24, optionally delete, and return this. */
-void *fn_8027D39C(void *thisPtr, int deleteFlags) {
+void *destroyEffectGroupEntry(void *thisPtr, int deleteFlags) {
     struct Local {
         void *vtable;
         char pad[0x14];
@@ -177,7 +177,7 @@ void *fn_8027D494(void *playerBlock) {
 void *fn_8027D5B8(void *);
 /* Construct an object with vtable lbl_80347CA8 and a 6-element inline array of
  * 0x1F4-byte entries at offset 0x14 (constructed with fn_8027D5B8, destroyed
- * with fn_8027D39C). */
+ * with destroyEffectGroupEntry). */
 void *fn_8027D504(void *arg0) {
     struct Object {
         void *vtable;
@@ -192,7 +192,7 @@ void *fn_8027D504(void *arg0) {
     obj->arrayUsed = 0;
     obj->arrayBase = (char *)arg0 + (unsigned short)0x14;
     obj->arrayCapacity = 6;
-    fn_8002F53C((char *)arg0 + 0x14, fn_8027D5B8, fn_8027D39C, 0x1F4, 6);
+    fn_8002F53C((char *)arg0 + 0x14, fn_8027D5B8, destroyEffectGroupEntry, 0x1F4, 6);
     return arg0;
 }
 
