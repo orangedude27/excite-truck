@@ -516,25 +516,26 @@ void teardownWlModelSystem(void) {
 extern void fn_801D98F0(void **);
 int freeMorphGroupList(int *listHead) {
     register s32 zero = 0;
-    register void *node = *(void **)listHead;
-    register void *next;
-    /* Tear down the morph-group list: for each node free its sub-list at +0x24,
-     * clear the bookkeeping ints at +0x28/+0x2c/+0x30, free the node, then
-     * clear the list head. */
-    while (node != 0) {
-        next = *(void **)((char *)node + 0x54);
-        if (node != 0) {
-            fn_801D98F0((void **)((char *)node + 0x24));
-            if ((char *)node + 0x28 != 0) {
-                if ((char *)node + 0x28 != 0) {
-                    ((s32 *)node)[10] = zero;
-                    ((s32 *)node)[11] = zero;
-                    ((s32 *)node)[12] = zero;
+    register void *group = *(void **)listHead;
+    register void *nextGroup;
+    /* Free the morph-group list: for each group free its morph-region sub-list
+     * (+0x24), clear its child bookkeeping ints (+0x28/+0x2c/+0x30), free the
+     * node, then clear the list head. The redundant null checks and register
+     * hints are load-bearing for the byte match. */
+    while (group != 0) {
+        nextGroup = *(void **)((char *)group + 0x54);
+        if (group != 0) {
+            fn_801D98F0((void **)((char *)group + 0x24));
+            if ((char *)group + 0x28 != 0) {
+                if ((char *)group + 0x28 != 0) {
+                    ((s32 *)group)[10] = zero;
+                    ((s32 *)group)[11] = zero;
+                    ((s32 *)group)[12] = zero;
                 }
             }
-            fn_80128668(node);
+            fn_80128668(group);
         }
-        node = next;
+        group = nextGroup;
     }
     *listHead = 0;
 }
