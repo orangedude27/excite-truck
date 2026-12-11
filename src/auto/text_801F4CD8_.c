@@ -44,7 +44,7 @@ extern float PSVECSquareDistance(float *, float *);
 extern char lbl_8033AD94[];
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055EC18;
+extern void *gFabricGroup;
 extern void *gNonUniformClothGroup;
 extern void *gUniformClothGroup;
 extern void *gUniformFabricDrawEntry;
@@ -98,15 +98,15 @@ void fn_801F4CD8(void) {
     if (allocated != 0) {
         allocated = fn_801F7090(allocated);
     }
-    lbl_8055EC18 = allocated;
+    gFabricGroup = allocated;
     gUniformFabricDrawEntry = 0;
     gNonUniformFabricDrawEntry = 0;
 }
 
 void fn_801F4D64(void) {
     /* Destroy the cloth subsystem pools/buffers and clear their global pointers/state. */
-    fn_801F70D0(lbl_8055EC18, 1);
-    lbl_8055EC18 = 0;
+    fn_801F70D0(gFabricGroup, 1);
+    gFabricGroup = 0;
     fn_801F6D60(gNonUniformClothGroup, 1);
     gNonUniformClothGroup = 0;
     destroyClothGroup(gUniformClothGroup, 1);
@@ -115,25 +115,25 @@ void fn_801F4D64(void) {
     gNonUniformFabricDrawEntry = 0;
 }
 
-/* Run one wind/simulation pass (simulateFabricGroup) over the global cloth group held in lbl_8055EC18. */
+/* Run one wind/simulation pass (simulateFabricGroup) over the global cloth group held in gFabricGroup. */
 void fn_801F4DC4(void) {
-    simulateFabricGroup(lbl_8055EC18);
+    simulateFabricGroup(gFabricGroup);
 }
 
 /* Draw every 0x48-byte ClothEntry in the global cloth group (fn_801F7220 calls fn_801F6880 on each). */
 void drawClothEntries(void) {
-    fn_801F7220(lbl_8055EC18);
+    fn_801F7220(gFabricGroup);
 }
 
 #pragma scheduling invalid_target
 void fn_801F4DD4(void *arg0, void *arg1) {
-    /* Register the current mesh table (findParamObject) into lbl_8055EC18 via addManualFabric; log if missing. */
+    /* Register the current mesh table (findParamObject) into gFabricGroup via addManualFabric; log if missing. */
     void *temp_r3;
     temp_r3 = findParamObject();
     if (temp_r3 == 0) {
         Abend_Panic(lbl_8033ACE8, arg0);
     }
-    addManualFabric(lbl_8055EC18, temp_r3, arg1);
+    addManualFabric(gFabricGroup, temp_r3, arg1);
 }
 #pragma scheduling on
 extern void *operatorNew(int, void *);
