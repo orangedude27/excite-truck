@@ -878,7 +878,7 @@ extern "C" s32 fn_80006408(void *unusedSelf, s32 playerIndex, u32 message, u32 p
 }
 
 #pragma cplusplus reset
-void fn_800064A8(void *arg0) {
+void drawAwardsScreen(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (p[2] != p[1]) {
         *((s32 *)arg0 + 2) = *((s32 *)arg0 + 1);
@@ -1099,7 +1099,7 @@ struct AwardCar {
 #pragma processor 750
 #pragma use_lmw_stmw off
 void drawAwardsList(void *screen) {
-    /* Draw the awards list (fn_800064A8's state 1): one row per real car
+    /* Draw the awards list (drawAwardsScreen's state 1): one row per real car
      * record, in the order of the CarMgr slot table (rank order).  Each row
      * is a background bar plus two text columns: the left column shows the
      * record's count (flag bit 0), its best time as "s:cc" (flag bit 1,
