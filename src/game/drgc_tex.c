@@ -1046,7 +1046,7 @@ void setLightmapTexture(void *lightmap) {
  * tlut object) and flush both palettes, then invalidate GX's whole texture
    * cache.  drCreateTexture calls it on whatever its format
  * creator returned, including the 0 it returns on an unknown format. */
-void drFlushTexture(void *record) {
+/* Flush a freshly created drgc texture to memory for GX: write back the texel image, split the source RGBA8888 palette into the record's RGB565 and alpha CLUTs (entry count from its TlutObj) and flush both, then invalidate GX's texture cache. */ void drFlushTexture(void *record) {
     DrTexRecord *tex = (DrTexRecord *)record;
     unsigned int texelAddr;
     texelAddr = (unsigned int)tex->texelData;
