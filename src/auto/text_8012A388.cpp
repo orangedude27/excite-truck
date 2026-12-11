@@ -279,7 +279,7 @@ extern "C" void fn_8012A648(void) {
 #pragma dont_inline reset
 #pragma scheduling reset
 #pragma dont_inline on
-extern "C" void fn_8012A67C(void) {
+extern "C" void destroySharedPool(void) {
 #define poolRefCount lbl_8055E004
 #define poolObject lbl_8055E008
     /* Clear the shared pool's reference count and destroy/release its object. */
@@ -3483,7 +3483,7 @@ extern "C" void shutdownResourceSystem(void) {
     s32 tocObject;
 
     destroyResTocManager();
-    fn_8012A67C();
+    destroySharedPool();
     tocObject = gTocLibObject;
     if (tocObject != 0) {
         fn_8012BF24((void *)lbl_8032AEA8);
