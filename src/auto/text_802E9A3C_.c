@@ -1335,7 +1335,7 @@ void fn_802EC1E4(void) {
 #pragma pop
 extern long fn_800B7C64(long, long);
 extern long fn_800B7C60(long, long, long, long);
-extern long lbl_805076A0[];
+extern long gMp3StreamTable[];
 extern char lbl_8034E990[];
 extern long getResourceData(long, long, long *, long *, long, long);
 extern long Abend_Log(char *, long);
@@ -1348,7 +1348,7 @@ void openMp3Resource(int index, int resourceId) {
     long handle;
     long streamInfo;
     long result;
-    long *base = lbl_805076A0;
+    long *base = gMp3StreamTable;
     long *slot;
 
     zero = 0;
@@ -1423,7 +1423,7 @@ long fn_802EC45C(Mp3Stream *stream) { return stream->size; }
 typedef signed long s32;
 extern long fn_800B7C64(long, long);
 extern long fn_800B7C60(long, long, long, long);
-extern long lbl_805076A0[];
+extern long gMp3StreamTable[];
 extern long getResourceData(long, long, long *, long *, long, long);
 extern long Abend_Log(char *, long);
 extern char lbl_80560060;
