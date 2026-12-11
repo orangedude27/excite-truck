@@ -35,7 +35,7 @@ extern unsigned long long KERNEL_GetTimeUs(int);
 extern void LoadFloatOption(int, int *, float *);
 
 /* Popup ids: the nine rows of gPopupTable.  Id 8 is the run-time queue pushed by
-   fn_801DF380 (level-up and friends); showing it copies the next queued entry into
+   pushPopup (level-up and friends); showing it copies the next queued entry into
    row 8, so it repeats for as long as the queue holds entries. */
 #define POPUP_QUEUED 8
 
@@ -50,7 +50,7 @@ struct PopupEntry {
     int (*callback)(int, int);   /* 0x18: replaces the default message */
 };
 
-/* Header of the run-time popup queue at gPopupQueue, filled by fn_801DF380. */
+/* Header of the run-time popup queue at gPopupQueue, filled by pushPopup. */
 struct PopupQueue {
     struct PopupEntry *entries;
     int count;
@@ -625,7 +625,7 @@ event_done:
 }
 
 #pragma small_data off
-void fn_801DF380(int argValue, int message, int callback, int object) {
+void pushPopup(int argValue, int message, int callback, int object) {
 #define sPopupQueue gPopupQueue
     char *queueEntries;
     int index;

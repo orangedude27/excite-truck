@@ -1469,7 +1469,7 @@ extern "C" void fn_80162178(void *controller, s32 arg1) {
         virtual void *f4(s32 *, s32 *);
     };
     extern void fn_80161438(void);
-    extern void fn_801DF380(void *, s32, void (*)(void), s32);
+    extern void pushPopup(void *, s32, void (*)(void), s32);
     s32 offset;
     s32 *entry;
     s32 i;
@@ -1484,7 +1484,7 @@ extern "C" void fn_80162178(void *controller, s32 arg1) {
         char *entries = *(char **)((char *)controller + 0x34);
         entry = (s32 *)(entries + offset);
         void *result = ((Dummy *)provider)->f4(&lbl_8055A0E0, &lbl_8055A0E8);
-        fn_801DF380(result, entry[0], fn_80161438, entry[1]);
+        pushPopup(result, entry[0], fn_80161438, entry[1]);
     }
 }
 #pragma cplusplus off
@@ -1626,7 +1626,7 @@ extern "C" void fn_801625E0(const void *arg0) {
     extern float lbl_80561848;
     extern float lbl_8056184C;
     extern void fn_80161438(void);
-    extern void fn_801DF380(void *, s32, void (*)(void), s32);
+    extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
@@ -1644,7 +1644,7 @@ extern "C" void fn_801625E0(const void *arg0) {
         char *entries = *(char **)((char *)arg0 + 0x34);
         s32 *entry = (s32 *)(entries + offset);
         void *result = ((Dummy *)obj)->f4(&lbl_8055A0E0, &lbl_8055A0E8);
-        fn_801DF380(result, entry[0], fn_80161438, entry[1]);
+        pushPopup(result, entry[0], fn_80161438, entry[1]);
         offset += 8;
         i++;
     }
@@ -1865,7 +1865,7 @@ extern "C" s32 fn_801628E8(void *state) {
 /* Reset the tutorial-level challenge: rebuild the popup list from the "title" descriptor, reset every gate entry, and clear the goals and counters. */ extern "C" void resetTutorialLevel(void *challenge) {
     /* The parameter node at +4: a named-attribute tree node. */
     struct ChallengeParamNode { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void *attrString(s32 *, s32 *); };
-    extern void fn_801DF380(void *, s32, void (*)(void), s32);
+    extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
@@ -1895,7 +1895,7 @@ extern "C" s32 fn_801628E8(void *state) {
         void *paramNode = *(void **)(self + 4);
         popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
         void *title = ((ChallengeParamNode *)paramNode)->attrString(&lbl_8055A0E0, &lbl_8055A0E8);
-        fn_801DF380(title, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
+        pushPopup(title, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
         entryOffset += 8;
         index++;
     }
@@ -2334,7 +2334,7 @@ extern "C" void fn_801636E0(void *arg0) {
     };
     extern float lbl_80561848;
     extern float lbl_8056184C;
-    extern void fn_801DF380(void *, s32, void (*)(void), s32);
+    extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void fn_801EA140(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
@@ -2358,7 +2358,7 @@ extern "C" void fn_801636E0(void *arg0) {
         void *obj = *(void **)(self + 4);
         s32 *entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
         void *result = ((Dummy *)obj)->f4(&lbl_8055A0E0, &lbl_8055A0E8);
-        fn_801DF380(result, entry[0], (void (*)())fn_80161438, entry[1]);
+        pushPopup(result, entry[0], (void (*)())fn_80161438, entry[1]);
         firstOffset += 8;
         i++;
     }
@@ -3395,7 +3395,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     extern s32 getLocalizedText(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_80276CB0(void *, s32);
-    extern void fn_801DF380(void *, s32, void (*)(void), s32);
+    extern void pushPopup(void *, s32, void (*)(void), s32);
     extern u8 lbl_8055E2DC;
     extern u8 sUiNamePool[];
     extern u8 sItemRegistry[];
@@ -3437,7 +3437,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     fn_80276CB0(uiStrings + 0x630, 0);
     popupMessage = getLocalizedText(uiStrings + 0x654);
     popupArg = getLocalizedText(uiStrings + 0x63C);
-    fn_801DF380((void *)popupArg, popupMessage, (void (*)())fn_80161438, 0);
+    pushPopup((void *)popupArg, popupMessage, (void (*)())fn_80161438, 0);
 }
 extern void fn_801796BC(unsigned char);
 typedef struct Work_80164D64 {
