@@ -1191,7 +1191,11 @@ struct SubIface8027C2B8 {
     virtual void *fetchSub(long index);
 };
 #pragma cplusplus reset
-struct Ctx8027C2B8 {
+/* The career/challenge event-path registry initEventPathRegistry sets up:
+ * the contest-event table (tableArray/itemCount), the goal table
+ * (innerArray/tableCount, stride 0xC) and the value-file list
+ * (outerArray/outerCount), each growing down from registry + 0x10000. */
+struct EventPathRegistry {
     void **tableArray;
     int itemCount;
     char pad8[0xAF04];
@@ -1205,7 +1209,7 @@ struct Ctx8027C2B8 {
 extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
     extern char lbl_80347A50[];
     extern void *getValueFile(void *);
-    struct Ctx8027C2B8 *ctx = (struct Ctx8027C2B8 *)arg0;
+    struct EventPathRegistry *ctx = (struct EventPathRegistry *)arg0;
     int tableCount;
     void *outerList;
     char *record;
