@@ -545,7 +545,7 @@ public:
  * input action fields (5 and 6) are held, or when the entry list at gMenuScreen+0xD0
  * reports the cursor entry (gMenuScreen+0x2C) available via its slot 0x1C query;
  * otherwise rejects with a deny sound and returns 0. */
-extern "C" s32 checkMenuActionAllowed(void) {
+/* Menu-action gate: allow when input fields 5 and 6 are both held, else when the entry list (gMenuScreen+0xD0) reports the cursor entry (gMenuScreen+0x2C) available; otherwise play a deny sound and reject. */ extern "C" s32 checkMenuActionAllowed(void) {
     extern unsigned int gMenuScreen;
     extern s32 readPadField(void *, int);
     extern s32 getInputNibble(void);
