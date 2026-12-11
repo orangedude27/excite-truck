@@ -1778,7 +1778,7 @@ void fn_801C6CBC(void) {
 #undef Debug_FindNearestIndex
 }
 #pragma inline auto
-void saveDebugCameraState(void) {
+/* Save the current debug camera matrix and field of view so the debug camera object can be respawned from them. */ void saveDebugCameraState(void) {
     /* Copy a 12-word matrix/state block and an associated value from one global location to another. */
     struct MtxCopy {
         s32 data[12];
