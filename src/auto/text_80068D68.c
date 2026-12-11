@@ -2383,7 +2383,7 @@ s32 fn_8006A460(s32 arg0) {
     now = __OSGetSystemTime();
     scale = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
     ((void (*)(void *, u64, u32, u32, void (*)(void)))OSSetPeriodicAlarm)(
-        setup + 0x690, now, 0, scale, (void (*)(void))wudInitAlarmHandler);
+        setup + 0x690, now, 0, scale, (void (*)(void))fn_8006A39C);
     lbl_8055DC30 = 1;
     return 1;
 }
