@@ -1,7 +1,7 @@
 #include "MSL/ctype.h"
 extern void fn_8001766C();
 extern void *gVehicleInfoCount;
-extern void *lbl_8055D554;
+extern void *gBaseEntryCount;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -34,7 +34,7 @@ void initDriverVehicleData(void) {
      * four base-driver slots, and register the vehicle-slot colour refresh callback. */
     #define sDriverValueFile  lbl_8055D538  /* parsed "dirt.val" driver value file */
     #define sDriverList       lbl_8055D540  /* DriverInfo[50] table ("DriverInfoList") */
-    #define sRecordCount      lbl_8055D554  /* registered base-table record count */
+    #define sRecordCount      gBaseEntryCount  /* registered base-table record count */
     int slotIndex;
 
     sDriverValueFile = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" */
@@ -88,7 +88,7 @@ void *getCarDef(int index) {
     /* Find 0x5C-byte entry by id at +0x04 in primary table, then fallback table; default to primary base. */
     unsigned char *record;
     int index;
-    for (index = 0, record = lbl_803577F0; index < (int)lbl_8055D554; record += 0x5C, index++) {
+    for (index = 0, record = lbl_803577F0; index < (int)gBaseEntryCount; record += 0x5C, index++) {
         if (carDefId == *(int *)(record + 4)) {
             return lbl_803577F0 + index * 0x5C;
         }
@@ -131,7 +131,7 @@ void *getVehicleByNumber(int id) {
     unsigned char *base;
     int i;
     int j;
-    for (i = 0, entry = lbl_80357960; i < (int)lbl_8055D554; entry += 0xA8, i++) {
+    for (i = 0, entry = lbl_80357960; i < (int)gBaseEntryCount; entry += 0xA8, i++) {
         if (id == *(int *)(entry + 4)) {
             return lbl_80357960 + i * 0xA8;
         }
@@ -246,23 +246,23 @@ void *getDriverVehicle(int index) {
 #undef GetDriverByIndex
 }
 
-extern void *lbl_8055D554;
+extern void *gBaseEntryCount;
 extern unsigned char lbl_803577F0[];
 extern unsigned char lbl_80357960[];
 extern void *findCarDefById();
-/* Return the number of registered 0x5C-byte record entries held in lbl_8055D554
+/* Return the number of registered 0x5C-byte record entries held in gBaseEntryCount
  * (the count used for the record table lbl_803577F0 and its companion tables). */
 void* getRecordEntryCount(void) {
-    return lbl_8055D554;
+    return gBaseEntryCount;
 }
 
-/* Set the registered record-entry count (lbl_8055D554) that sizes the record tables. */
+/* Set the registered record-entry count (gBaseEntryCount) that sizes the record tables. */
 void fn_800167FC(void *count) {
-    lbl_8055D554 = count;
+    gBaseEntryCount = count;
 }
 
 int fn_80016804(int id, int index) {
-#define RecordCount lbl_8055D554
+#define RecordCount gBaseEntryCount
 #define PrimaryRecords lbl_803577F0
     /* Return 1 if the primary-table record at index has id, else 0. */
     if (index < (int)RecordCount &&
@@ -292,7 +292,7 @@ extern unsigned char *gVehicleInfoList;
 void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
     int i;
     unsigned char *p;
-    for (i = 0, p = lbl_803577F0; i < (int)lbl_8055D554; i++, p += 0x5C) {
+    for (i = 0, p = lbl_803577F0; i < (int)gBaseEntryCount; i++, p += 0x5C) {
         if (driverNumber == *(int *)(p + 4))
             *(int *)(p + 0x50) = vehicleOverride;
     }
@@ -382,7 +382,7 @@ void fn_800169F8(const char *source, int entryIndex) {
 
     /* Find a matching active record in the 0x68-byte table lbl_80357C20 by id; copy its fields to out, or fall back to initDefaultVehicleTuning. */
     recordIndex = -1;
-    for (driverIndex = 0; driverIndex < *(int *)&lbl_8055D554 && recordIndex == -1; driverIndex++) {
+    for (driverIndex = 0; driverIndex < *(int *)&gBaseEntryCount && recordIndex == -1; driverIndex++) {
         if (driverId == *(int *)((unsigned char *)getVehicleByIndex(*(int *)((unsigned char *)getBaseDriver(driverIndex) + 0x4C)) + 4))
             recordIndex = driverIndex;
     }

@@ -171,12 +171,12 @@ void* fn_80137C54(int league) {
     return sLeagueTable[league];
 }
 
-/* RealName: getBaseEntryCount. Forwards to getRecordEntryCount (the base-table entry count, lbl_8055D554), whose return value passes through this tail call; callers use it as the player/record count. */
+/* RealName: getBaseEntryCount. Forwards to getRecordEntryCount (the base-table entry count, gBaseEntryCount), whose return value passes through this tail call; callers use it as the player/record count. */
 void fn_80137C74(void) {
     getRecordEntryCount();
 }
 
-/* RealName: setBaseEntryCount. Forwards to fn_800167FC, which writes the argument ('count', passed through in this tail call) into lbl_8055D554, the base-table entry/player count read by fn_80137C74 (getBaseEntryCount). */
+/* RealName: setBaseEntryCount. Forwards to fn_800167FC, which writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by fn_80137C74 (getBaseEntryCount). */
 void fn_80137C78(void) {
     fn_800167FC();
 }
