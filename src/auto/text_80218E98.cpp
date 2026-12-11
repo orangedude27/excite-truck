@@ -576,7 +576,7 @@ extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
 extern char sWidgetNotifyOldDataTag[];
 extern "C" void *lbl_8033E770[];
 extern char lbl_8033F768[];
-extern "C" u32 *fn_80216708(void);
+extern "C" u32 *getUiModeFlag(void);
 extern "C" s32 constructUiWidgetBase(void *, s32, s32, s32, s32, s32);
 extern "C" void UIStyle_drawText(s32, s32, s32, s32, s32);
 extern "C" s32 gxGetImageFrameCount(s32);
@@ -1656,7 +1656,7 @@ extern "C" s32 fn_8021A804(void *widget, s32 message) {
  * +0x248/+0x24C/+0x250.  This class adds the binding: +0x254 points at the
  * selection the menu cursor writes and +0x258 is the entry this widget stands
  * for, so drawCursorIcon draws it full size only while *cursor == cursorId, and
- * dims it while the UI mode byte behind fn_80216708() is clear. */
+ * dims it while the UI mode byte behind getUiModeFlag() is clear. */
 struct CursorIconWidget {
     void *vtable;        /* 0x00 */
     u8 _04[0x254 - 0x04];
@@ -1680,7 +1680,7 @@ extern "C" int lbl_8033F298[];
     if (cursor != 0) {
         addWidgetNotifyData(widgetObject, 0, cursor, 4);
     }
-    addWidgetNotifyData(widgetObject, 1, fn_80216708(), 1);
+    addWidgetNotifyData(widgetObject, 1, getUiModeFlag(), 1);
     return widgetObject;
 }
 
@@ -1723,7 +1723,7 @@ extern "C" void fn_8021A910(void *arg0, s32 arg1) {
 #pragma scheduling invalid_target
 extern "C" s32 fn_8021A9A4(void *arg0) {
     unsigned char *base = (unsigned char *)arg0;
-    unsigned int flag = *(unsigned char *)fn_80216708();
+    unsigned int flag = *(unsigned char *)getUiModeFlag();
     s32 first, second;
     s32 *p;
     s32 *temp;
@@ -1756,7 +1756,7 @@ extern "C" s32 fn_8021A9A4(void *arg0) {
     u8 *p = (u8 *)widget;
     s32 *cursor = *(s32 **)(p + 0x254);
     if (cursor && *cursor == *(s32 *)(p + 0x258)) selected = 1;
-    if (((u8 *)fn_80216708())[0] == 0 && selected == 0) transform.x *= highlightFadeSeconds;
+    if (((u8 *)getUiModeFlag())[0] == 0 && selected == 0) transform.x *= highlightFadeSeconds;
     pushUIContext((s32 *)&transform);
     s32 height;
     s32 boxSpan;
@@ -1789,7 +1789,7 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
  * other message (or the UI mode being clear) fall through to the base widget's
  * handler.  Returns 1 when the key was used. */
 extern "C" s32 cursorIconOnMessage(void *widget, s32 message) {
-    if (*(u8 *)fn_80216708() == 0)
+    if (*(u8 *)getUiModeFlag() == 0)
         goto fallback;
     if (message == MENU_KEY_RIGHT)
         goto fallback;
@@ -6865,7 +6865,7 @@ extern "C" void *fn_80223800(void *self, s32 arg1, s32 arg2, s32 arg3, void *par
     if (param != 0) {
         addWidgetNotifyData(self, 0, param, 4);
     }
-    addWidgetNotifyData(self, 1, fn_80216708(), 1);
+    addWidgetNotifyData(self, 1, getUiModeFlag(), 1);
     return self;
 }
 
@@ -6935,7 +6935,7 @@ extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
 }
 #pragma pop
 extern "C" s32 fn_802239C8(void *object, s32 message) {
-    if (*(u8 *)fn_80216708() == 0)
+    if (*(u8 *)getUiModeFlag() == 0)
         goto fallback;
     if (message == 0x126)
         goto fallback;
@@ -6957,11 +6957,11 @@ fallback:
 
 /* Row-draw override for the sound-list menu (it replaces the base class's
  * fn_80223280 in slot 0x28 of vtable lbl_8033E458): the menu only takes
- * left/right cursor input while the UI mode byte behind fn_80216708() is set,
+ * left/right cursor input while the UI mode byte behind getUiModeFlag() is set,
  * so this clears the list's input-disabled flag when it is and sets it when
  * clear, then runs the base class's row drawer. */
 extern "C" void fn_80223A58(MenuSoundList *list) {
-#define uiModeFlag  fn_80216708
+#define uiModeFlag  getUiModeFlag
 #define enableList  fn_802237DC
 #define disableList fn_802237D0
 #define drawRows    fn_80223280
