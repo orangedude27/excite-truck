@@ -1680,9 +1680,10 @@ extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
     }
 }
 #pragma cplusplus reset
-/* When the race timer is below zero (lbl_80561A44) and not paused, draws the
-   target marker (drawTargetMarker) above every active opponent car (all slots except
-   the local player's car from GetPlayerCarIndex(-1) that pass virtual check f6). */
+/* When the time left until the deadline (fn_801B306C) drops below 0.0 (lbl_80561A44)
+   and the tips overlay is hidden, draws the target marker (drawTargetMarker) above
+   every active opponent car (all slots except the local player's car from
+   GetPlayerCarIndex(-1) that pass the car manager's active check f6). */
 void drawOpponentTargetMarkers(void **carManager) {
     extern float fn_801B306C(void);
     extern int isTipsOverlayShown(void);
