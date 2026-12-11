@@ -9747,7 +9747,7 @@ extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2) {
     return (s8)*arg0 != 0;
 }
 #pragma opt_propagation reset
-extern "C" s32 mountDriveByLetter(s8);
+extern "C" s32 detachDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
 extern "C" s32 fn_800B3754(s32, s32 *, s32);
 extern "C" s32 fn_800AF574(void *);
@@ -11817,7 +11817,7 @@ done:
  * instance and volume.  On failure clear the slot's in-use flag and decrement
  * the instance's mount count.
  */
-s32 mountDriveByLetter(s8 driveLetter) {
+s32 detachDriveByLetter(s8 driveLetter) {
     struct Entry {
         u8 pad0[0x1F80];
         s32 result;
@@ -12268,10 +12268,10 @@ extern "C" void attachVfDrivers(s32* drivers, void* context) {
 #pragma dont_inline on
 extern "C" s32 fn_800B74B8(s8 drive) {
     typedef s32 (*StatusFn)(void);
-    /* Mount the virtual drive named by `drive` (mountDriveByLetter), then map its FRESULT
+    /* Mount the virtual drive named by `drive` (detachDriveByLetter), then map its FRESULT
        to a success code (vfStatusToMask). The no-arg cast is a trampoline that leaves
        r3, holding the mount result, live for the mapping call. */
-    mountDriveByLetter(drive);
+    detachDriveByLetter(drive);
     return ((StatusFn)vfStatusToMask)();
 }
 #pragma dont_inline reset

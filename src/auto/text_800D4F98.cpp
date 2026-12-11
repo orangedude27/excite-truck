@@ -2160,7 +2160,7 @@ extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(register u16 arg0, register 
 extern "C" s32 VFiPFPATH_cmpNameImpl(u8 *arg0, u8 *arg1, s32 *arg2);
 
 #pragma opt_propagation reset
-extern "C" s32 mountDriveByLetter(s8);
+extern "C" s32 detachDriveByLetter(s8);
 s32 VFiPFFAT_GetPhysicalAddress(s32, s32, s32);
 extern "C" s32 fn_800B3754(s32, s32 *, s32);
 extern "C" s32 fn_800AF574(void *);
@@ -2580,7 +2580,7 @@ extern "C" s32 openVolumeDevice(void *);
 #pragma use_lmw_stmw off
 
 #pragma pop
-extern s32 mountDriveByLetter(s8 driveLetter);
+extern s32 detachDriveByLetter(s8 driveLetter);
 
 
 
