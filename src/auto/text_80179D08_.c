@@ -198,11 +198,10 @@ void fn_80179EE4(void) {
  * references the generated names; the aliases below keep this unit readable while
  * the exported symbols stay the generated ones. */
 #define freeCppObject fn_80128668
-#define destroyStreamObject fn_80179EE8
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *destroyStreamObject(void *obj, s32 shouldFree) {
+extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
     struct ChildDummy {
         virtual void dispose(s32) = 0;
     };
