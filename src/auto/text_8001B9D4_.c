@@ -582,7 +582,7 @@ s32 fn_8001C200(const char *nameA, const char *nameB) {
 }
 #pragma dont_inline on
 /* Stats_recordMatches: return 1 if the stat record's key equals key and its name matches name (case-insensitive or "*" wildcard, see Stats_nameMatches). */
-s32 fn_8001C27C(void *__restrict record, u32 key, const char *name) {
+s32 statsRecordMatches(void *__restrict record, u32 key, const char *name) {
     s32 matches = 0;
     u32 recordKey = *(u32 *)record;
     if (recordKey == key && fn_8001C200(*(const char **)((u8 *)record + 4), name) != 0) {
@@ -604,7 +604,7 @@ s32 findStatRecord(s32 arg0, u32 arg1, const char *arg2, s32 arg3) {
     goto bottom;
 top:
     record = (void *)(*(s32 *)slot + offset);
-    if (fn_8001C27C(record, arg1, arg2) != 0) {
+    if (statsRecordMatches(record, arg1, arg2) != 0) {
         return (s32)record;
     }
     offset += 0x2C;
