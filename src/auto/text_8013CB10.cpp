@@ -2146,16 +2146,16 @@ extern "C" int allActiveZoneEntriesExpired(void *self) {
     return 0;
 }
 #pragma scheduling on
-extern "C" s32 zoneEntryNotExpired(const void *arg0, s32 index) {
+extern "C" s32 zoneEntryNotExpired(const void *zoneMaster, s32 entryIndex) {
     /* True unless the entry at `index` in this object's record array (records of
      * 0x12C bytes, base at +0xB8) is flagged timed (+0x11C) while the object's
      * timer is not running.  The timer counts a duration in seconds (+0x74) from
      * the start stamp taken from the game clock (+0x78), the same pair
      * fn_80142978 measures; getGameElapsedSeconds reads that clock and ignores its
      * argument. */
-    const u8 *self = (const u8 *)arg0;
-    const u8 *entry = *(u8 *const *)(self + 0xB8) + index * 0x12C;
-    s32 result = 1;
+    const u8 *self = (const u8 *)zoneMaster;
+    const u8 *entry = *(u8 *const *)(self + 0xB8) + entryIndex * 0x12C;
+    s32 notExpired = 1;
     if (*(const s32 *)(entry + 0x11C) != 0) {
         f32 elapsed = getGameElapsedSeconds((void *)(self + 0x74)) - *(const f32 *)(self + 0x78);
         s32 timerRunning = 0;
@@ -2163,10 +2163,10 @@ extern "C" s32 zoneEntryNotExpired(const void *arg0, s32 index) {
             timerRunning = 1;
         }
         if (timerRunning == 0) {
-            result = 0;
+            notExpired = 0;
         }
     }
-    return result;
+    return notExpired;
 }
 
 extern "C" void DrawList_ResetAndBeginMode2(s32);
