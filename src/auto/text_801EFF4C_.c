@@ -1031,7 +1031,7 @@ void fn_801F13F4(int *arg0, float arg1, float arg2) {
         mrModelDrawIfVisible(*(int *)(base + count * 8), (char *)arg0 + 0x18, -1, *(float *)(base + 0x44) + arg2);
     }
 }
-void fn_801F1474(int *objectHandle, void *param) {
+void drawPartModelIfVisible(int *objectHandle, void *param) {
     /* If the object has active entries (count at +0x12C > 0), apply its model transform:
        call mrModelDrawIfVisible with the model handle at +0xEC, the given param and a -1 mask. */
     int object = *objectHandle;

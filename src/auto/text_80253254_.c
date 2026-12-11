@@ -727,9 +727,9 @@ void drawCarPreviewVehicle(void *vehicle) {
         usePrimaryModel = 1;
       result_done:
         if (usePrimaryModel != 0)
-            fn_801F1474(*(s32 *)((u8 *)vehicle + 0x18), slot, kTransformParam);
+            drawPartModelIfVisible(*(s32 *)((u8 *)vehicle + 0x18), slot, kTransformParam);
         else
-            fn_801F1474(*(s32 *)((u8 *)vehicle + 0x1C), slot, kTransformParam);
+            drawPartModelIfVisible(*(s32 *)((u8 *)vehicle + 0x1C), slot, kTransformParam);
         partIndex++;
         slot += 0x30;
     } while (partIndex < 4);
