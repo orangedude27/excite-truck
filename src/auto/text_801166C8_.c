@@ -464,7 +464,7 @@ extern s32 (*sVideoInitCallback)(s32);
 extern s32 sVideoInitResult;
 extern s32 sActiveStreamVoices;
 /* Video/init callback registration: set/replace the active init callback and invoke it once. */
-s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
+/* Register the init callback (only while no stream voices are active), invoke it with initArg, and cache its nonzero result as the stream-player factory. */ s32 registerInitCallback(s32 (*callback)(s32), s32 initArg) {
     s32 (*current)(s32);
     s32 result;
     if (callback == 0)
@@ -481,7 +481,7 @@ s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
             return 0;
         }
     }
-    result = sVideoInitCallback(arg);
+    result = sVideoInitCallback(initArg);
     if (result != 0)
         sVideoInitResult = result;
     return sVideoInitResult != 0;
