@@ -33,7 +33,7 @@ extern void fn_801B4204(void*);
 extern void fn_801B537C(void*);
 extern s32 handleReplayCollisionEvent(void*);
 extern void fn_801B3C64(void*);
-extern void* fn_801B3D24(void*, s32);
+extern void* destroyCollisionSoundManager(void*, s32);
 extern void fn_801B42D0(void*);
 extern s32 lbl_8055E6C0;
 extern u8 lbl_80335D3C[];
@@ -498,7 +498,7 @@ void fn_801B3B28(void) {
        global object at lbl_8055E6C0, and clear the global pointer. */
     fn_801B537C(fn_801B3390);
     fn_801B537C(handleReplayCollisionEvent);
-    fn_801B3D24((void*)lbl_8055E6C0, 1);
+    destroyCollisionSoundManager((void*)lbl_8055E6C0, 1);
     lbl_8055E6C0 = 0;
 }
 
@@ -565,7 +565,7 @@ extern "C" void *fn_801B3C98(void *self, s32 shouldDelete) {
 #pragma cplusplus reset
 #pragma scheduling on
 /* Destroys this object: release 6 owned handles, destroy 0x10 embedded elements at +0x2FC, and optionally free. */
-void* fn_801B3D24(void* obj, s32 shouldFree) {
+void* destroyCollisionSoundManager(void* obj, s32 shouldFree) {
     if (obj != NULL) {
         s32* slot = (s32*)obj;
         s32 i;
