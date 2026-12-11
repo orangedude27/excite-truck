@@ -294,13 +294,13 @@ extern char sCantReadPanicMsg[];
 
 #pragma cplusplus on
 extern "C" void readFileLoop(s32, const char *, s32 *);
-/* Read byteCount bytes from file handle fileId into buffer: validate the handle, read via readFileLoop, and warn through Abend_Panic if the bytes read differ from the request. */ extern "C" void readFileOrPanic(s32 fileId, const char *buffer, s32 byteCount) {
+/* Read exactly byteCount bytes from file handle fileId; panic with "file: can't read %d bytes from %s" if the read returns a different count. */ /* Read byteCount bytes from file handle fileId into buffer: validate the handle, read via readFileLoop, and warn through Abend_Panic if the bytes read differ from the request. */ extern "C" void readFileOrPanic(s32 fileId, const char *buffer, s32 byteCount) {
     /* Read arg2 bytes from file handle arg0 into arg1 (file.cpp:0x130 context), and warn via Abend_Panic if the bytes read differ. */
-    s32 fileEntry = validateFileHandle(fileId, kFileSourceName, 0x130);
-    s32 bytesRead = byteCount;
-    readFileLoop(fileId, buffer, &bytesRead);
-    if (bytesRead != byteCount) {
-        Abend_Panic(sCantReadPanicMsg, byteCount, fileEntry);
+    s32 fileEntryOrName = validateFileHandle(fileId, kFileSourceName, 0x130);
+    s32 requestedOrRead = byteCount;
+    readFileLoop(fileId, buffer, &requestedOrRead);
+    if (requestedOrRead != byteCount) {
+        Abend_Panic(sCantReadPanicMsg, byteCount, fileEntryOrName);
     }
 }
 #pragma use_lmw_stmw off
