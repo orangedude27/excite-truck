@@ -114,10 +114,10 @@ void fn_801ADAFC(void *subObject) {
     setObstacleTransformAndActivate((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801AD99C(void **);
-/* Calls fn_801AD99C on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
+extern void postObstacleHitEvent(void **);
+/* Calls postObstacleHitEvent on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
 void fn_801ADB04(void *subObject) {
-    fn_801AD99C((void **)((u8 *)subObject - 0x23C));
+    postObstacleHitEvent((void **)((u8 *)subObject - 0x23C));
 }
 
 extern void fn_801ADA38(void **);

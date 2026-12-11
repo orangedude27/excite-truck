@@ -2357,7 +2357,7 @@ void setObstacleTransformAndActivate(void *obstacle, unsigned int *matrix, float
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801AD99C(void *self, float *velocity, float *positionOffset) {
+extern "C" void postObstacleHitEvent(void *self, float *velocity, float *positionOffset) {
     /* Scales velocity by this object's +0xD4 factor, offsets positionOffset by
      * this object's position at +0x60, and dispatches virtual slot 0x48. */
     class Obj {
