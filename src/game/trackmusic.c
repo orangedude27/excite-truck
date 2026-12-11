@@ -33,7 +33,7 @@ extern long getCurrentIdentSlot(void);
 extern long findFreeTrackMusicSlot(void);
 extern int stricmp(const char *, const char *);
 // Track-music file list: m_entries is an array of m_count char* song paths
-// (fn_8020F950 fills it from the dash's scanned music table), m_capacity is how
+// (trackMusicRebuildSongList fills it from the dash's scanned music table), m_capacity is how
 // many of them fit in the buffer.
 extern struct TrackMusicList { char **m_entries; long m_count; long m_capacity; } gTrackMusicPathList;
 extern void boundedSprintf(void *, ...);
@@ -240,7 +240,7 @@ void fn_8020F730(void)
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
-/* Rebuild the track-music list from the dash's scanned songs (up to the buffer capacity), then recompute the shuffled play order. */ void fn_8020F950(void) {
+/* Rebuild the track-music list from the dash's scanned songs (up to the buffer capacity), then recompute the shuffled play order. */ void trackMusicRebuildSongList(void) {
     /* Rebuild the track-music list from the dash's scanned music table - one
        path per scanned song, as many as the list's buffer holds - and rebuild
        the shuffled play order from the new count. */
@@ -908,7 +908,7 @@ void trackMusicUpdate(unsigned char mute) {
     songCount = getTrackMusicSongCount();
     if (songCount != gTrackMusicSongCount) {
         fn_802EC12C();
-        fn_8020F950();
+        trackMusicRebuildSongList();
         trackMusicSelectSongForEvent();
         gTrackMusicListChanged = 1;
     } else {
