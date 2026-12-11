@@ -846,9 +846,11 @@ extern "C" void fn_800063A8(void) {
     fn_801B84A4(playerIndex);
 }
 
-/* HUD message callback: when the session's HUD flag is set, ask this player's overlay whether it consumes the message (vtable slot 0x30), else forward UI message 0x3E8 to the arena master. */ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 message, u32 param) {
-    /* Check this player's HUD overlay for a consuming response, or forward UI message 0x3E8 to the global UI handler. */
-    class HudOverlayVTable {
+extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 message, u32 param) {
+    /* HUD message callback: when the session's HUD flag is set, ask this player's overlay
+     * whether it consumes the message (vtable slot 0x30); otherwise forward UI message
+     * 0x3E8 to the arena master. */
+    class PlayerHudOverlay {
     public:
         virtual void v0();
         virtual void v1();
@@ -860,14 +862,14 @@ extern "C" void fn_800063A8(void) {
         virtual void v7();
         virtual void v8();
         virtual void v9();
-        virtual s32 v10();
+        virtual s32 isMessageConsumer();
     };
     void *overlayObject;
     if ((((s32 *)lbl_8055D350)[8] & 4) != 0) {
         u8 *overlayEntryBase = (u8 *)lbl_8034EEB8;
         overlayEntryBase += (playerIndex << 4);
         overlayObject = *(void **)(overlayEntryBase + 0x18);
-        if (((HudOverlayVTable *)overlayObject)->v10() != 0) {
+        if (((PlayerHudOverlay *)overlayObject)->isMessageConsumer() != 0) {
             return 1;
         }
     }
