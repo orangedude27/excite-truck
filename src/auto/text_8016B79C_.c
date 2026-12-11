@@ -37,7 +37,7 @@ extern "C" void *fn_8016C598(void *, int, int);
 extern "C" s8 fn_8016C768(void *, void *, void *);
 extern "C" s32 fn_8016CD4C(void *);
 extern "C" void *fn_8016CD68(void *, s32, s32);
-extern "C" s32 fn_8016CDF8(void *, void *);
+extern "C" s32 countObjectFileEntries(void *, void *);
 extern "C" void fn_8016CE94(void *, f32);
 extern "C" int fn_8016C760(void *);
 extern "C" void Abend_Log(const char *, ...);
@@ -701,7 +701,7 @@ extern "C" void loadRingSetConfig(void *arg0) {
     boundedSprintf(buf, 0x1E, base + 0x5C);
     obj = (void *)operatorNew(0x10, base + 0x6C);
     if (obj) {
-        obj = fn_8016CD68(obj, fn_8016CDF8(arg0, cfg), (s32)(base + 0x80));
+        obj = fn_8016CD68(obj, countObjectFileEntries(arg0, cfg), (s32)(base + 0x80));
     }
     *(void **)((u8 *)arg0 + 0x18) = obj;
     while (!cfg->has(buf)) {
@@ -1038,7 +1038,7 @@ void fn_8016CDE0(void *entry) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8016CDF8(void *unused, void *namedObject) {
+extern "C" s32 countObjectFileEntries(void *unused, void *namedObject) {
     /* Counts sequential named entries by probing the object's lookup with a base name, then numbered names, until lookup fails. */
     struct Obj {
         virtual void v0();
