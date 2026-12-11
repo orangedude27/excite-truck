@@ -795,7 +795,7 @@ void freeFontCache(void) {
         offset += 0xC;
         i++;
     }
-    fn_80128668(gTexBlockTable); /* the cache table itself, still in r3 */
+    freeRingAllocObject(gTexBlockTable); /* free the cache table itself */
     gTexBlockTable = 0;
 }
 
