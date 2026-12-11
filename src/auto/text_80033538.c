@@ -222,8 +222,8 @@ void AXSetVoiceSampleAddress(void *voice, void *addr) {
     OSRestoreInterrupts(level);
 }
 
-/* Copy a 40-byte AXPBADPCM block (coefficients, gain, pred_scale, yn1/yn2) into the voice's parameter block at +0x1C0 and set AX_PBSYNC_ADPCM (0x10000); interrupts are disabled because the DSP reads the block. */ void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
-    /* Copy 10 words from arg1 to arg0+0x1C0 and set a flag, with interrupts disabled. */
+/* Copy a 40-byte AXPBADPCM block (coefficients, gain, pred_scale, yn1/yn2) into the voice's parameter block at +0x1C0 and set AX_PBSYNC_ADPCM (0x10000); interrupts are disabled because the DSP reads the block. */
+void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
     int state;
     state = OSDisableInterrupts();
     *(unsigned int *)((char *)vpb + 0x1C0) = *(unsigned int *)adpcm;
