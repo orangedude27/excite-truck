@@ -169,7 +169,7 @@ extern int ArtSetGet(void *);
 
 /* One entry of UIObjects_impl's object table (array at +0x04, count at +0x08,
  * 0x20 entries of 0x48 bytes; addUIObject adds them and drawUIObjectPicture,
- * drawUIObjectPictureScaled, getUIObjectPictureWidth, getUIObjectPictureHeight, fn_80258B60 and fn_80258C08 look them
+ * drawUIObjectPictureScaled, getUIObjectPictureWidth, getUIObjectPictureHeight, fn_80258B60 and getUIObjectItem look them
  * up by name).  The pair at +0x40 says which item of an art set the object
  * shows: getPictureWidth and getPictureHeight read that item's two floats, which the
  * callers use as the x and y offset to draw at. */
@@ -476,7 +476,7 @@ found:
     return 0;
 }
 
-int fn_80258C08(void *mgr, const char *name) {
+int getUIObjectItem(void *mgr, const char *name) {
     int index = 0;
     int offset = 0;
     char *entries;
