@@ -2971,9 +2971,10 @@ extern "C" s32 fn_800BA404(void);
     return 0;
 }
 
-/* Validates the drive/slot identified by slotChar ('A' + index): returns -1 if
-   the slot is unusable, and if both per-slot handles are set, only succeeds when
-   the secondary and primary handle checks both pass. */
+/* Detaches the VF drive slot identified by slotChar ('A' + index): runs the
+   detach step (detachDriveMasked), then, when both per-slot handles recorded by
+   dispatchVfDriveRequest are set, releases the drive's cache handle and its
+   resource slot; returns -1 if any step fails, 0 otherwise. */
 extern "C" s32 detachDriveSlot(s8 slotChar) {
     s32 primaryHandle = lbl_80405C30[slotChar - 0x41];
     s32 secondaryHandle = lbl_80405C98[slotChar - 0x41];
