@@ -313,26 +313,26 @@ extern void prepareTextureResource(void *, int, int, int);
     return textureData;
 }
 #pragma scheduling on
-    /* Return the MMT_* material-type name string for a material type id (15 names, plus "<unknown>" for out-of-range ids). */
-    char *getMaterialTypeName(unsigned int matType) {
+/* Return the MMT_* material-type name string for a material type id (15 names, plus "<unknown>" for out-of-range ids). */
+char *getMaterialTypeName(unsigned int matType) {
     char *nameTable = textureStrings;
     switch (matType) {
-    case 0: return nameTable + 0x140;
-    case 1: return nameTable + 0x150;
-    case 2: return nameTable + 0x174;
-    case 3: return nameTable + 0x180;
-    case 4: return nameTable + 0x190;
-    case 5: return nameTable + 0x1A0;
-    case 6: return nameTable + 0x1B4;
-    case 7: return nameTable + 0x1C0;
-    case 8: return nameTable + 0x1CC;
-    case 9: return nameTable + 0x1E0;
-    case 10: return nameTable + 0x1F0;
-    case 11: return nameTable + 0x20C;
-    case 12: return nameTable + 0x21C;
-    case 13: return nameTable + 0x228;
-    case 14: return nameTable + 0x244;
-    default: return nameTable + 0x250;
+    case 0: return nameTable + 0x140;   /* MMT_BASELAYER */
+    case 1: return nameTable + 0x150;   /* MMT_BASELAYER_WITH_SIMPLE_SPECULAR */
+    case 2: return nameTable + 0x174;   /* MMT_CHROME */
+    case 3: return nameTable + 0x180;   /* MMT_ENVLAYER */
+    case 4: return nameTable + 0x190;   /* MMT_DECAL_LAYER */
+    case 5: return nameTable + 0x1A0;   /* MMT_DECAL_ENVLAYER */
+    case 6: return nameTable + 0x1B4;   /* MMT_ZWRITE */
+    case 7: return nameTable + 0x1C0;   /* MMT_GLASS */
+    case 8: return nameTable + 0x1CC;   /* MMT_GLASS_ENVLAYER */
+    case 9: return nameTable + 0x1E0;   /* MMT_GLASS_DECAL */
+    case 10: return nameTable + 0x1F0;  /* MMT_GLASS_DECAL_ENVLAYER */
+    case 11: return nameTable + 0x20C;  /* MMT_DIRT_LAYER */
+    case 12: return nameTable + 0x21C;  /* MMT_INVALID */
+    case 13: return nameTable + 0x228;  /* MMT_UNTEXTURED_BASELAYER */
+    case 14: return nameTable + 0x244;  /* MMT_UNKNOWN */
+    default: return nameTable + 0x250;  /* "<unknown>" */
     }
 }
 
