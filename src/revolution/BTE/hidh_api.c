@@ -388,7 +388,7 @@ tHID_STATUS HID_HostOpenDev(UINT8 dev_handle)
 	return status;
 }
 
-tHID_STATUS HID_HostCloseDev(UINT8 dev_handle)
+/* Close an open HID host device: stop its connection timer and disconnect it (host must be registered and the device open/connected). */ tHID_STATUS HID_HostCloseDev(UINT8 dev_handle)
 {
 	if (!hh_cb.reg_flag)
 		return HID_ERR_NOT_REGISTERED;
