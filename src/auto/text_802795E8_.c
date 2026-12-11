@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 extern void *gCarStateTable;
-extern s32 lbl_8055F61C;
+extern s32 gCarStateCount;
 extern void freeNewArrayBlock(s32);
 extern void *operatorNewArray(s32, const char *);
 extern void fn_8027974C(void);
@@ -16,7 +16,7 @@ extern char lbl_80347824[];
 extern void *memset(void *, int, u32);
 
 /* One vehicle's entry in the carstate table (the "cs_block" allocation this file
-   keeps in gCarStateTable, lbl_8055F61C entries): the vehicle number it belongs to
+   keeps in gCarStateTable, gCarStateCount entries): the vehicle number it belongs to
    and the state block that follows it, which fn_802795E8() initializes. */
 typedef struct {
     s32             vehicleId;      /* 0x000: vehicle number */
@@ -108,7 +108,7 @@ void *arg0;
 #pragma opt_propagation reset
 void fn_8027974C(void) {
     /* Call fn_802795E8 for each 0x2B8-byte entry in the array at gCarStateTable
-     * (count lbl_8055F61C), passing a pointer 4 bytes into each entry. */
+     * (count gCarStateCount), passing a pointer 4 bytes into each entry. */
     s32 entryOffset;
     s32 index;
     entryOffset = 0;
@@ -119,7 +119,7 @@ loop:
     entryOffset += 0x2B8;
     index++;
 check:
-    if (index < lbl_8055F61C) goto loop;
+    if (index < gCarStateCount) goto loop;
 }
 
 #pragma push
@@ -133,11 +133,11 @@ void createCarStateTable(s32 *vehicleIds, s32 vehicleCount) {
     char *entry;
     s32 vehicleId;
 
-    lbl_8055F61C = vehicleCount;
+    gCarStateCount = vehicleCount;
     gCarStateTable = operatorNewArray(vehicleCount * 0x2B8, lbl_80347818);
     index = 0;
     entryOffset = 0;
-    for (; index < lbl_8055F61C; entryOffset += 0x2B8, vehicleIds++, index++) {
+    for (; index < gCarStateCount; entryOffset += 0x2B8, vehicleIds++, index++) {
         entry = (char *)gCarStateTable + entryOffset;
         memset(entry, 0, 0x2B8);
         vehicleId = *vehicleIds;
@@ -156,7 +156,7 @@ void fn_80279848(void) {
 #pragma scheduling invalid_target
 void *fn_80279874(s32 vehicleId) {
     /* CarStateFind(): look a vehicle up in the carstate table (the "cs_block"
-       allocation of lbl_8055F61C entries at gCarStateTable) by its number and
+       allocation of gCarStateCount entries at gCarStateTable) by its number and
        return its entry, or NULL once the game has complained that the vehicle
        is not in the table. */
     CarStateEntry *entry;
@@ -165,7 +165,7 @@ void *fn_80279874(s32 vehicleId) {
     s32 i;
 
     i = 0;
-    count = lbl_8055F61C;
+    count = gCarStateCount;
     base = (CarStateEntry *)gCarStateTable;
     entry = base;
     for (; i < count; entry++, ++i) {
