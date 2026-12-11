@@ -551,7 +551,7 @@ extern "C" void Abend_Panic(const char *, ...);
 extern f32 lbl_8056351C;
 extern f64 lbl_80563520;
 extern "C" void unloadSw2Animation(s32);
-extern "C" void fn_8023967C(s32, s32);
+extern "C" void deleteSw2MovieState(s32, s32);
 extern "C" s32 fn_80128668(void *);
 extern "C" s32 operatorNew(s32, const char *);
 extern "C" s32 resetAnimState(void);
@@ -9292,7 +9292,7 @@ extern "C" void *destroyMovieWidget(void *obj, s32 shouldFree) {
         *(void **)obj = gMovieWidgetVTable;
         unloadSw2Animation(*(s32 *)((u8 *)obj + 0x244));
         if (*(u8 *)((u8 *)obj + 0x248))
-            fn_8023967C(*(s32 *)((u8 *)obj + 0x244), 1);
+            deleteSw2MovieState(*(s32 *)((u8 *)obj + 0x244), 1);
         *(s32 *)((u8 *)obj + 0x244) = 0;
         register void *self = obj;
         fn_8021915C(self, 0);
