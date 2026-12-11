@@ -89,7 +89,7 @@ extern void *getDifficultySettingString(void*);
 extern void *getQuietValueFile(void);
 extern void releaseValueFile(void*);
 extern float PSVECDotProduct(float*, float*, float);
-extern void* fn_8016AC24(void*, s32);
+extern void* destroyModelInstanceElement(void*, s32);
 extern char lbl_80330460[];
 extern char lbl_80330528[];
 extern char lbl_80330688[];
@@ -301,7 +301,7 @@ void fn_8016A438(void)
   register char *rec;
   register s32 offset;
   register s32 index;
-  f32 c78 = lbl_80561978;
+  f32 c78;
   f32 c70 = lbl_80561970;
   f32 c60 = lbl_80561960;
   f32 c74 = lbl_80561974;
@@ -485,7 +485,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
     obj = *(void**)((char*)fn_8000AC38() + 0x20);
     lbl_8055E364 = ((ObjVt*)obj)->f(&lbl_80330460, 0);
     if (gModelEntryPool.ptr10 != 0) {
-        freeArrayWithCallback(gModelEntryPool.ptr10, fn_8016AC24);
+        freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
         gModelEntryPool.ptr10 = 0;
         gModelEntryPool.cap = 0;
         gModelEntryPool.data = 0;
@@ -493,7 +493,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
         gModelEntryPool.limit = 0;
     }
     gModelEntryPool.cap = 5;
-    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, fn_8016AC24, 0x28, gModelEntryPool.cap);
+    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, destroyModelInstanceElement, 0x28, gModelEntryPool.cap);
     gModelEntryPool.data = gModelEntryPool.ptr10;
     gModelEntryPool.limit = gModelEntryPool.cap;
     gModelEntryPool.count = 0;
@@ -545,7 +545,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
 void fn_8016AC18(u8* entry) { *entry = 0; }
 
 /* Destroy/cleanup helper: if the object is live, release its owned resource at +0x20 and mark it dead, then optionally free the object. */
-void* fn_8016AC24(void* self, s32 shouldDelete) {
+void* destroyModelInstanceElement(void* self, s32 shouldDelete) {
     if (self != 0) {
         if (*(u8*)self != 0) {
             MRModel_ReleaseModel(*(void**)((u8*)self + 0x20));
@@ -806,7 +806,7 @@ int destroyModelManagers(void) {
         count++;
     }
     if (gModelEntryPool.ptr10 != 0) {
-        freeArrayWithCallback(gModelEntryPool.ptr10, fn_8016AC24);
+        freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
         gModelEntryPool.ptr10 = 0;
         gModelEntryPool.cap = 0;
         gModelEntryPool.data = 0;

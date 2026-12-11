@@ -216,13 +216,13 @@ typedef struct {
     return container;
 }
 
-extern void fn_8016AC24(void *);
+extern void destroyModelInstanceElement(void *);
 void *fn_8016B8CC(void *obj, s32 shouldDelete) {
     /* Destroy/clear this object: run element destructor on owned array, reset fields, and optionally delete. */
     if (obj != 0) {
         s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
         if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, fn_8016AC24);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, destroyModelInstanceElement);
             *(s32 *)((u8 *)obj + 0x10) = 0;
             *(s32 *)((u8 *)obj + 0x14) = 0;
             *(s32 *)obj = 0;
