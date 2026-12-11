@@ -4344,9 +4344,6 @@ int fn_801D8F04(void *cue) {
 extern char lbl_803390C0[];
 extern void Abend_Log();
 extern void applyActionSequenceState(int, int, int, float *);
-/* TriggerActionSequenceEvent update: when a pending event (state 2) passes its
-   wait timer (now - +0x20 >= +0x1C), start the named action sequence with state 1
-   (or log an error if that name is unknown), then advance the event to state 3. */
 void stepTriggerActionSequence(void *eventPtr) {
     /* Trigger_ASE update: while the element is waiting (state 2) and its "delay" at
        +0x1C has elapsed since +0x20, look up the action sequence named at +0x08 and
