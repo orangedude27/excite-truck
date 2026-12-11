@@ -735,7 +735,7 @@ void fn_802670A0(int *cellRect, int index) {
 }
 
 #pragma opt_propagation off
-void fn_80267130(void *camera) {
+void Camera_updatePitchScales(void *camera) {
     /* Clamp a pitch-derived factor from the camera up vector and update two scale fields. */
     float normalized;
     float clamped;
@@ -1193,7 +1193,7 @@ void fn_802678E8(void *arg0, int arg1)
   fn_802670A0(arg0, arg1);
   if (fn_801C5B68(arg0, arg1))
   {
-    fn_80267130(arg0);
+    Camera_updatePitchScales(arg0);
     return;
   }
   p = getCameraRecord(arg1);
@@ -1320,7 +1320,7 @@ void fn_802678E8(void *arg0, int arg1)
       q[i] = (t > zero) ? t : zero;
     }
   }
-  fn_80267130(arg0);
+  Camera_updatePitchScales(arg0);
   ((void (*)(void *)) fn_802671CC)(arg0);
 }
 #pragma opt_unroll_loops reset
