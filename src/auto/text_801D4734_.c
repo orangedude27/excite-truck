@@ -4346,21 +4346,32 @@ extern void applyActionSequenceState(int, int, int, float *);
 /* TriggerActionSequenceEvent update: when a pending event (state 2) passes its
    wait timer (now - +0x20 >= +0x1C), start the named action sequence with state 1
    (or log an error if that name is unknown), then advance the event to state 3. */
-void stepTriggerActionSequence(void *event) {
-    struct Obj { char pad[8]; char name; };
+void stepTriggerActionSequence(void *eventPtr) {
+    /* Trigger_ASE update: while the element is waiting (state 2) and its "delay" at
+       +0x1C has elapsed since +0x20, look up the action sequence named at +0x08 and
+       start it at the origin (state 1, position 0,0,0); an unknown name is logged.
+       Either way the element then advances to state 3 (finished). */
+    struct TriggerAse {
+        void *typeInfo;    /* 0x00 */
+        int state;         /* 0x04: 1 ready, 2 waiting out the delay, 3 finished */
+        char name[0x14];   /* 0x08 the "actseq" value name to trigger */
+        float delay;       /* 0x1C the "delay" in seconds */
+        float startTime;   /* 0x20 when the element started waiting */
+    };
+    struct TriggerAse *cue = (struct TriggerAse *)eventPtr;
     float position[3];
     int sequence;
-    if (*(int *)((char *)event + 4) == 2 && sCurrentGameTime - *(float *)((char *)event + 0x20) >= *(float *)((char *)event + 0x1C)) {
-        sequence = ((int (*)(void *))findActionSequenceByName)((char *)event + 8);
+    if (cue->state == 2 && sCurrentGameTime - cue->startTime >= cue->delay) {
+        sequence = ((int (*)(void *))findActionSequenceByName)(cue->name);
         if (sequence == 0) {
-            ((void (*)(const char *, ...))Abend_Log)(lbl_803390C0, &((struct Obj *)event)->name);
+            ((void (*)(const char *, ...))Abend_Log)(lbl_803390C0, cue->name);
         } else {
             position[0] = f32Zero;
             position[1] = f32Zero;
             position[2] = f32Zero;
             ((void (*)(int, int, int, float *))applyActionSequenceState)(sequence, 1, 0, position);
         }
-        *(int *)((char *)event + 4) = 3;
+        cue->state = 3;
     }
 }
 
