@@ -224,7 +224,7 @@ extern "C" void fn_801D483C(void) {
 
 /* Return the action sequence whose name matches, by forwarding (as a tail call)
  * to the global action-sequence list lookup fn_801D5860; 0 if none is found. */
-void *fn_801D4888(const char *name) {
+void *findActionSequenceByName(const char *name) {
     return fn_801D5860(name);
 }
 
@@ -4351,7 +4351,7 @@ void stepTriggerActionSequence(void *event) {
     float position[3];
     int sequence;
     if (*(int *)((char *)event + 4) == 2 && sCurrentGameTime - *(float *)((char *)event + 0x20) >= *(float *)((char *)event + 0x1C)) {
-        sequence = ((int (*)(void *))fn_801D4888)((char *)event + 8);
+        sequence = ((int (*)(void *))findActionSequenceByName)((char *)event + 8);
         if (sequence == 0) {
             ((void (*)(const char *, ...))Abend_Log)(lbl_803390C0, &((struct Obj *)event)->name);
         } else {

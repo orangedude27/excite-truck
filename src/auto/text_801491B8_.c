@@ -3004,7 +3004,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         virtual void m40(s32);
     };
     extern s32 RegisterTextureByName(void *, s32);
-    extern void *fn_801D4888(const char *);
+    extern void *findActionSequenceByName(const char *);
     extern void *MRModel_LoadModel(void *);
     extern u8 *ResourceEntry_GetName(void *);
     extern void mrModelRegisterNameOverrides(void *, s32);
@@ -3076,7 +3076,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     f32 mtx[12];
     *(s32 *)(self + 0x20) = RegisterTextureByName(strings + 0xB28, 0);
     *(const char **)(self + 0xD0) = entry->m8();
-    *(void **)(self + 0xC) = fn_801D4888(entry->m8());
+    *(void **)(self + 0xC) = findActionSequenceByName(entry->m8());
     {
         const void *typeKey = &lbl_80559F98;
         const void *typeTable = strings + 0xB38;
@@ -3086,7 +3086,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     *(s32 *)(self + 0x38) = 3;
     if (*(s32 *)(self + 0x38) == 4) {
         if (entry->has(strings + 0xB54) != 0) {
-            *(void **)(self + 0x10) = fn_801D4888(entry->m14(strings + 0xB54));
+            *(void **)(self + 0x10) = findActionSequenceByName(entry->m14(strings + 0xB54));
         } else {
             Abend_Log(strings + 0xB64, entry->m8());
             *(void **)(self + 0x10) = *(void **)(self + 0xC);

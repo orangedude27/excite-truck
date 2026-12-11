@@ -229,7 +229,7 @@ void fn_80171A4C(void *triggerMaster) {
 extern "C" s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern "C" void *getContestSlotEntry(s32);
 extern "C" void *readNumberedIntPairs(void);
-extern "C" s32 fn_801D4888(void);
+extern "C" s32 findActionSequenceByName(void);
 extern "C" void invalidateIndex(void *);
 extern "C" void probeGroundSurface(void *, void *);
 extern "C" void Abend_Log(void *, ...);
@@ -331,7 +331,7 @@ extern "C" void loadTechDemoActZones(void *master) {
             *(int *)((char *)master + 0xC) = slot + 1;
             entry = base + slot * 0x28;
             node->setActSeqField(lbl_8055A288);
-            *(int *)(entry + 0x1C) = fn_801D4888();
+            *(int *)(entry + 0x1C) = findActionSequenceByName();
             *(char *)(entry + 0x25) = node->getByte(lbl_80330F18, 1);
             *(int *)(entry + 0x20) = node->getInt(lbl_8055A290, 0);
             node->loadBound(lbl_8055A294);
