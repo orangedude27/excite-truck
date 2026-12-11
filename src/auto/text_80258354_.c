@@ -19,7 +19,7 @@ extern char lbl_80344D88[];
 extern void *operatorNew(int, void *);
 extern char sTextClassName[];
 __declspec(section ".sdata") extern char sTextClassName[];
-extern float lbl_80563AC8;
+extern float gDefaultScale;
 extern int loadFontTexture(void *); /* gText: font handle for a font name (used by addUITextEntry) */
 #pragma scheduling invalid_target
 /* UIObjects_Create: allocate the UI object manager and start its three fixed
@@ -252,7 +252,7 @@ copied:
 }
 #pragma scheduling on
 extern void *createSoundObject(int, int);
-extern float lbl_80563AC8;
+extern float gDefaultScale;
 #pragma scheduling invalid_target
 /* Add a named sound to a container's list: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and a default float value. */ void addUISoundEntry(void *container, void *name, int resourceId, int flags) {
     char *containerData = (char *)container;
@@ -275,7 +275,7 @@ copy:
     }
 done:
     *(void **)(entry + 0x20) = createSoundObject(resourceId, 0);
-    *(float *)(entry + 0x28) = lbl_80563AC8;
+    *(float *)(entry + 0x28) = gDefaultScale;
     *(char *)(entry + 0x24) = (char)flags;
 }
 #pragma push
