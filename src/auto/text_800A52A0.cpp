@@ -3835,11 +3835,11 @@ extern "C" s32 openFileByPath(void *path, s32 indexByte, s32 info) {
 // Ensure the file handle's volume is ready, then resolve/refresh the file state.
 // Holds the volume lock (vol + 0x1F90) across the operation, stores the result
 // as the last VF error (vfManagerBlock[16] and vol + 0x1F80), and returns it.
-extern "C" void *openFileByInfo(void *fileArg) {
+extern "C" void *openFileByInfo(void *fileInfo) {
     void *volume;
     s32 result;
 
-    volume = *(void **)((u8 *)fileArg + 8);
+    volume = *(void **)((u8 *)fileInfo + 8);
     vfLockAcquire((u8 *)volume + 0x1F90);
     result = VFiPFVOL_UpdateMountState(volume);
     if (result != 0) {
@@ -3848,7 +3848,7 @@ extern "C" void *openFileByInfo(void *fileArg) {
         *(s32 *)((u8 *)volume + 0x1F80) = result;
         return (void *)result;
     }
-    result = getEntryInfo(fileArg);
+    result = getEntryInfo(fileInfo);
     if (result != 0) {
         vfManagerBlock[16] = result;
         *(s32 *)((u8 *)volume + 0x1F80) = result;
