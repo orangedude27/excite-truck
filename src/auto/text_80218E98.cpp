@@ -554,7 +554,7 @@ extern "C" void fn_8023986C(s32);
 extern "C" void fn_8023967C(s32, s32);
 extern "C" s32 fn_80128668(void *);
 extern "C" s32 operatorNew(s32, const char *);
-extern "C" s32 fn_8023964C(void);
+extern "C" s32 resetAnimState(void);
 extern "C" void loadSw2Animation(s32, void *);
 extern char lbl_8033DDA4[];
 extern char gMovieWidgetVTable[];
@@ -9235,7 +9235,7 @@ extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
     } else {
         r = operatorNew(0x18, kSw2MovieClassName);
         if (r)
-            r = fn_8023964C();
+            r = resetAnimState();
         *(s32 *)((u8 *)p + 0x244) = r;
         *(u8 *)((u8 *)p + 0x248) = 1;
     }
