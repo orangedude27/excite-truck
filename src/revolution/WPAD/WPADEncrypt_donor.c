@@ -483,7 +483,7 @@ void WPADiCreateKeyFor3rd(s32 chan)
         tblRnd[i] = encryptTable3rd[nextRandomByte()];
     }
 
-    WPAD_ENCRYPT_REPORT("ans : %d %d %d %d %d %d\n", base3[baseIdx], base3[baseIdx + 1], base3[baseIdx + 2], base3[baseIdx + 3], base3[baseIdx + 4], base3[baseIdx + 5]);
+    WPAD_ENCRYPT_REPORT("ans : %d %d %d %d %d %d\n", encryptKeyBase3rd[baseIdx], encryptKeyBase3rd[baseIdx + 1], encryptKeyBase3rd[baseIdx + 2], encryptKeyBase3rd[baseIdx + 3], encryptKeyBase3rd[baseIdx + 4], encryptKeyBase3rd[baseIdx + 5]);
 
     WPAD_ENCRYPT_REPORT("rand: %d %d %d %d %d %d %d %d %d %d\n", tblRnd[0], tblRnd[1], tblRnd[2], tblRnd[3], tblRnd[4], tblRnd[5], tblRnd[6], tblRnd[7], tblRnd[8], tblRnd[9]);
 
