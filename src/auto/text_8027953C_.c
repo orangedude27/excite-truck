@@ -5,9 +5,9 @@ extern float gFloatOneForTuning;
 extern float gFloatZeroForTuning;
 #pragma push
 #pragma scheduling invalid_target
-/* Initialize the default vehicle "Drvr" record: clear the 0x64-byte block, set the
- * leading enabled byte, then fill its 24 tuning floats with 0.0/1.0 defaults. */
-/* Fill a driver's vehicle-tuning record (enabled byte + 24 floats) with factory defaults. */ void initDefaultVehicleTuning(void *tuning) {
+/* Initialize the default vehicle "Drvr" tuning record: clear the 0x64-byte block, set
+ * the leading enabled byte, then fill its 24 tuning floats with 0.0/1.0 defaults. */
+void initDefaultVehicleTuning(void *tuning) {
     float one, zero;
     memset(tuning, 0, 0x64);
     one = gFloatOneForTuning;
