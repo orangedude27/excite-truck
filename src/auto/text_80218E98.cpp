@@ -1663,18 +1663,18 @@ extern "C" int lbl_8033F298[];
  * value that selects it.  Both the selection (tag 0, only when there is one)
  * and the UI mode byte (tag 1) are handed to addWidgetNotifyData to watch, so the
  * widget is told when either changes. */
-extern "C" void *constructCursorIconWidget(void *object, s32 x, s32 y, s32 cursorId, s32 *cursor, s32 drawer) {
-    CursorIconWidget *widget = (CursorIconWidget *)object;
+/* Build a cursor-bound icon widget at (x, y): the drawer names the graphic, cursor is the menu selection it is bound to and cursorId the value that selects it; watch tag 0 (the selection, when there is one) and tag 1 (the UI mode byte) so the widget is told when either changes. */ extern "C" void *constructCursorIconWidget(void *widgetObject, s32 x, s32 y, s32 cursorId, s32 *cursor, s32 drawer) {
+    CursorIconWidget *widget = (CursorIconWidget *)widgetObject;
 
-    fn_80222340(object, x, y, 0, 0, 0, drawer);
+    fn_80222340(widgetObject, x, y, 0, 0, 0, drawer);
     widget->cursor = cursor;
-    *(void **)object = lbl_8033F298;
+    *(void **)widgetObject = lbl_8033F298;
     widget->cursorId = cursorId;
     if (cursor != 0) {
-        addWidgetNotifyData(object, 0, cursor, 4);
+        addWidgetNotifyData(widgetObject, 0, cursor, 4);
     }
-    addWidgetNotifyData(object, 1, fn_80216708(), 1);
-    return object;
+    addWidgetNotifyData(widgetObject, 1, fn_80216708(), 1);
+    return widgetObject;
 }
 
 #pragma dont_inline reset
