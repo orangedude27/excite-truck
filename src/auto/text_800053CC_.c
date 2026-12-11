@@ -94,7 +94,7 @@ s32 hasArenaOverlay(void) {
 
 #pragma dont_inline on
 /* Per-player gate used by allPlayersPassGate: returns 1 when fn_801B8570 reports 0 for the player's car; otherwise, with mode flag 0x100 set, returns 1 only if the car's live state at +0x30 is 3 or its byte at +0x34 is nonzero; otherwise 0. */
-s32 isPlayerOutOfRace(s32 playerIndex) {
+/* Returns nonzero when the player's car is out of the race: the arena master does not accept its slot (fn_801B8570 == 0), or mode flag 0x100 is set and the car's live state (+0x30) is 3 or its +0x34 flag is set. */ s32 isPlayerOutOfRace(s32 playerIndex) {
     s32 modeFlags = ((s32 *)getSceneState())[1];
     s32 carIndex = getPlayerConfigLong(playerIndex);
     u8 *car = (u8 *)getCarMgrEntry();
