@@ -493,7 +493,7 @@ s32 fn_80116E54(s32 (*callback)(s32), s32 arg) {
 /* Convert 16-bit PCM samples to 8-bit by keeping each sample's high byte.
  * `byteCount` is the source size in bytes (two per sample); returns the
  * advanced destination pointer. */
-s8 *fn_80116EE4(s8 *out, s16 *in, u32 byteCount) {
+s8 *convertPcm16To8(s8 *out, s16 *in, u32 byteCount) {
     s32 i;
     u32 n = byteCount >> 1U;
     s16 *src = in;
@@ -548,7 +548,7 @@ u32 fn_80116F8C(void *arg0) {
 // (callback at +4) for a destination pointer and a transfer size, then copies
 // that many bytes out of the stream's circular source buffer, wrapping at its
 // end; when the stream's format flag (+0x44) is set the 16-bit source samples
-// are narrowed to 8-bit with fn_80116EE4, otherwise they are copied verbatim.
+// are narrowed to 8-bit with convertPcm16To8, otherwise they are copied verbatim.
 /* Refill each active Bink stream's output buffer from its circular source buffer, narrowing 16-bit samples to 8-bit when the stream's format flag is set. */ void BinkMgr_RefillStreams(void *bink) {
     u8 *base = (u8 *)bink;
     s32 entryOff;
@@ -575,20 +575,20 @@ u32 fn_80116F8C(void *arg0) {
                 if (rem < size) {
                     if (rem != 0) {
                         if (*(s32 *)(STREAM_AT(base, entryOff) + 0x44) != 0) {
-                            dstPtr = (s32)fn_80116EE4((s8 *)dstPtr, *(s16 **)(STREAM_AT(base, entryOff) + 0x38), rem);
+                            dstPtr = (s32)convertPcm16To8((s8 *)dstPtr, *(s16 **)(STREAM_AT(base, entryOff) + 0x38), rem);
                         } else {
                             memcpy((void *)dstPtr, *(void **)(STREAM_AT(base, entryOff) + 0x38), rem);
                             dstPtr += rem;
                         }
                     }
                     if (*(s32 *)(STREAM_AT(base, entryOff) + 0x44) != 0)
-                        fn_80116EE4((s8 *)dstPtr, *(s16 **)(STREAM_AT(base, entryOff) + 0x2C), size - rem);
+                        convertPcm16To8((s8 *)dstPtr, *(s16 **)(STREAM_AT(base, entryOff) + 0x2C), size - rem);
                     else
                         memcpy((void *)dstPtr, *(void **)(STREAM_AT(base, entryOff) + 0x2C), size - rem);
                     *(u32 *)(STREAM_AT(base, entryOff) + 0x38) = *(u32 *)(STREAM_AT(base, entryOff) + 0x2C) + (size - rem);
                 } else {
                     if (*(s32 *)(STREAM_AT(base, entryOff) + 0x44) != 0)
-                        fn_80116EE4((s8 *)dstPtr, *(s16 **)(STREAM_AT(base, entryOff) + 0x38), size);
+                        convertPcm16To8((s8 *)dstPtr, *(s16 **)(STREAM_AT(base, entryOff) + 0x38), size);
                     else
                         memcpy((void *)dstPtr, *(void **)(STREAM_AT(base, entryOff) + 0x38), size);
                     *(u32 *)(STREAM_AT(base, entryOff) + 0x38) += size;
