@@ -76,7 +76,7 @@ struct Fn80157CF0Obj {
 // Frame-driven player over a list of 0x38-byte records (mRecords / mCount).
 // BonusTracker_updateFromPlayer and BonusTracker_updateFromInput advance the progress counters by
 // (speed * lbl_8056177C) each frame, lbl_8056177C being one 60 Hz frame
-// (0.0166834 s); emitBonusTrackerValue, BonusTracker_updateStandalone and fn_8015B23C
+// (0.0166834 s); emitBonusTrackerValue, BonusTracker_updateStandalone and finalizeBonusIfPending
 // emit the current record's value and reset the counters.
 class Fn8015889C {
 public:
@@ -2767,7 +2767,7 @@ extern "C" void fn_8015B228(void *self, s32 arg1, s32 event) {
     if (event == 6) *(u8 *)((char *)self + 0x26C) = 1;
 }
 
-extern "C" void fn_8015B23C(Unk8015A368C* object) {
+extern "C" void finalizeBonusIfPending(Unk8015A368C* object) {
     /* If this object has a pending update (+0x264 > 0), apply scale factor
      * (+0x25C) times v18(v21()) via v33, run v31, then clear the pending
      * count and reset the scale to 1.0 (lbl_80561750). */
