@@ -2546,16 +2546,16 @@ extern "C" void *findArtEntry(s32 entryName, s32 artTable, void *owner) {
     return NULL;
 }
 
-extern "C" void *fn_801483D4(const char *, void *);
+extern "C" void *findNamedEntryInTable(const char *, void *);
 /* Look up a 0x1C-byte table entry by name: obj holds the table pointer at +0x34 and name is the case-insensitive lookup key. */
 extern "C" void findTableEntryByName(void *obj, s32 name) {
-    fn_801483D4((const char *)name, *(void **)((u8 *)obj + 0x34));
+    findNamedEntryInTable((const char *)name, *(void **)((u8 *)obj + 0x34));
 }
 
 #pragma push
 #pragma use_lmw_stmw off
 /* Finds an entry in a table by case-insensitively matching its name string. */
-extern "C" void *fn_801483D4(const char *name, void *table) {
+extern "C" void *findNamedEntryInTable(const char *name, void *table) {
     s32 offset = 0;
     s32 i = 0;
     while (i < *(s32 *)((u8 *)table + 4)) {
