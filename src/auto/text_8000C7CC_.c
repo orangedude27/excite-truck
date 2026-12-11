@@ -37,7 +37,7 @@ extern u8 audioActiveFlag;
 extern u8 audioFlagB;
 extern u8 lbl_8055D406;
 extern u8 audioFlagD;
-extern s32 lbl_8055D408;
+extern s32 menuConfirmCallback;
 extern s32 lbl_8055D40C;
 extern s32 lbl_8055D420;
 extern void **menuSaveObject;
@@ -92,7 +92,7 @@ s32 fn_8000CFA8(s32 object, s32 shouldDelete) {
 #pragma scheduling invalid_target
 void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
     /* InitAudioState: store initial audio params, set active flags, and cache free audio slot. */
-#define sAudioParamA lbl_8055D408
+#define sAudioParamA menuConfirmCallback
 #define sAudioActiveFlag audioActiveFlag
 #define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
@@ -136,7 +136,7 @@ void initPauseMenuUiResources(void) {
     audioFlagB = 0;
     audioFlagD = 0;
     menuSelectedIndex = 0;
-    lbl_8055D408 = 0;
+    menuConfirmCallback = 0;
     lbl_8055D40C = 0;
     menuVolumeHandle = allocMixerVolumeHandle((void*)(lbl_802FC058 + 0x140));
     setSoundGroupVolume(lbl_80560218);
@@ -359,7 +359,7 @@ done:
     switch (messageId) {
     case 0x1B:
         audioActiveFlag = 0;
-        if (((s32 (*)(s32))lbl_8055D408)(0) == 0) {
+        if (((s32 (*)(s32))menuConfirmCallback)(0) == 0) {
             audioActiveFlag = 1;
         }
         break;
@@ -386,7 +386,7 @@ done:
             lbl_8055D406 = 0;
         } else if (((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) != 0) {
             audioActiveFlag = 0;
-            if (((s32 (*)(s32))lbl_8055D408)(menuSelectedIndex) == 0) {
+            if (((s32 (*)(s32))menuConfirmCallback)(menuSelectedIndex) == 0) {
                 audioActiveFlag = 1;
             }
         }
@@ -460,7 +460,7 @@ s32 handleMenuInputAlternate(s32 messageId) {
 #define sAudioActiveFlag audioActiveFlag
 #define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
-#define sAudioParamA lbl_8055D408
+#define sAudioParamA menuConfirmCallback
 #define sAudioParamC menuSelectedIndex
 #define SlotIsEnabled fn_8000C840
     switch (messageId) {
