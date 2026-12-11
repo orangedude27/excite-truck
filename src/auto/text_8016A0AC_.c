@@ -787,7 +787,7 @@ int fn_8016B598(void) {
     #undef gModelRecordManager
 }
 #pragma optimize_for_size reset
-void destroyModelEntryPool(s32 arg0) {
+/* Release every active model entry in the pool and free the pool's entry array, resetting gModelEntryPool. */ void destroyModelEntryPool(s32 unused) {
     register void *entry;
     register s32 offset;
     register s32 count;
