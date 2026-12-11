@@ -160,7 +160,7 @@ extern "C" char lbl_8033DC58[];
 extern "C" void *lbl_8033DEAC[];
 #pragma pop
 
-extern "C" void fn_80227880(s32, f32, f32, f32, f32);
+extern "C" void drawBoxFill(s32, f32, f32, f32, f32);
 extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_80563514;
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
@@ -8942,7 +8942,7 @@ extern "C" void fn_802272D4(void *arg0) {
     }
     *(f32 *)(p + 0x25C) = now;
 }
-extern "C" void fn_80227880(s32 unused, f32 x, f32 y, f32 width, f32 height) {
+extern "C" void drawBoxFill(s32 unused, f32 x, f32 y, f32 width, f32 height) {
     /* Draw a filled rectangle (x,y)-(x+width,y-height) with two passes: light overlay then dark overlay. */
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
         0x40FFFFFF, x, y, x + width, y - height, zeroScalar);
@@ -9032,7 +9032,7 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
 
 extern "C" void fn_80227C9C(s32 unused, f32 x, f32 y, f32 width, f32 height) {
     /* Draw a filled background and its border for the same rectangle. */
-    fn_80227880(unused, x, y, width, height);
+    drawBoxFill(unused, x, y, width, height);
     drawBoxBorder(unused, x, y, width, height);
 }
 
@@ -9146,7 +9146,7 @@ extern "C" void drawTabItemBox(void *self) {
 extern "C" s32 fn_8022DD80(s32);
 extern "C" s32 fn_8022DD88(s32);
 extern "C" s32 fn_8022DD90(s32, s32);
-extern "C" void fn_80227880(s32, f32, f32, f32, f32);
+extern "C" void drawBoxFill(s32, f32, f32, f32, f32);
 extern f32 twoScalar;
 extern f32 lbl_80563564;
 extern f32 lbl_80563568;
@@ -9224,7 +9224,7 @@ extern "C" void drawTabItemSlider(void *arg0)
     f32 arrowsWidth = (multiEntry) ? (leftArrowWidth + rightArrowWidth) : 0.0f;
     trackWidth = fillWidth - arrowsWidth;
     trackHeight = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 5);
-    ((void (*)(f32, f32, f32, f32)) fn_80227880)(trackX, rowY - dotHeight, fillWidth, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
+    ((void (*)(f32, f32, f32, f32)) drawBoxFill)(trackX, rowY - dotHeight, fillWidth, (f32) ((*((s32 *) (((u8 *) arg0) + 0x10))) - (*((s32 *) (((u8 *) arg0) + 8)))));
     penX = trackX;
     if (multiEntry)
     {
