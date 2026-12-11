@@ -43,7 +43,7 @@ extern int  isPaHintOptionSet(void);
 extern int  isDirectToTrackOptionSet(void);
 extern void runMenuLoopFrame(void);
 extern void fn_8024BE04(void);
-extern void fn_801E78A0(void);
+extern void runGxTestMode(void);
 extern void shutdownRandomAndResources(void);
 extern void endFrameHook(void);
 extern void ProbeEventMenus(void) DECOMP_DONT_INLINE;
@@ -436,7 +436,7 @@ void ShutdownGameMenuSubsystems(void) {
     InitGameMenuSubsystems();
     Abend_Log(sAppMainLogFormat, AppMain);
     if (isGxTestOptionSet() != 0) {
-        fn_801E78A0();
+        runGxTestMode();
     } else if (isModelTestOptionSet() != 0) {
         fn_8024BE04();
     } else if (isPaHintOptionSet() != 0) {
