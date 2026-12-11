@@ -628,7 +628,7 @@ UINT16 btm_get_acl_disc_reason_code(void)
 	return res;
 }
 
-tHCI_HANDLE BTM_GetHCIConnHandle(BD_ADDR remote_bda)
+/* SDK: return the HCI connection handle for a remote Bluetooth device address, or HCI_HANDLE_INVALID if no ACL link exists. */ tHCI_HANDLE BTM_GetHCIConnHandle(BD_ADDR remote_bda)
 {
 	tACL_CONN *p;
 
