@@ -8856,7 +8856,7 @@ next:
 #pragma scheduling on
 
 #pragma pop
-extern "C" void *fn_80227244(void *object, s32 shouldFree) {
+extern "C" void *destroyColorBackground(void *object, s32 shouldFree) {
     /* Widget destructor: reinstall vtable lbl_8033DFB4, release the buffer at +0x260
        and the handle at +0x254, run the base destructor, then free on request. */
     if (object != 0) {
