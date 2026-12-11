@@ -6,7 +6,7 @@ typedef struct HandleTable { void *handles[32]; int count; } HandleTable;
 
 extern void Abend_Panic(void *, ...);
 extern char modeInfoTable[];
-extern char lbl_802FC69C[];
+extern char modeNotFoundMsg[];
 extern char contestEntryTable[];
 extern char evesValStrings[];
 extern char lbl_802FCB50[];
@@ -64,7 +64,7 @@ void *lookupModeInfoEntry(int modeId) DECOMP_DONT_INLINE {
         }
     }
     if (index >= 5)
-        Abend_Panic(lbl_802FC69C, modeId); /* "get_mode_info: can't find mode %d" */
+        Abend_Panic(modeNotFoundMsg, modeId); /* "get_mode_info: can't find mode %d" */
     return modeInfoTable + index * 0x14;
 }
 #pragma scheduling on
