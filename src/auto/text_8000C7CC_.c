@@ -58,7 +58,7 @@ extern s32 createSaveObject(void*);
 extern s32 createSoundObject(void*, s32);
 extern f32 lbl_80560218;
 
-// Externs for fn_8000D070, resumeMenuAudio
+// Externs for pauseMenuAudio, resumeMenuAudio
 extern f32 getEffectiveMasterVolume(void);
 extern s32 fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
@@ -180,7 +180,7 @@ extern "C" void releasePauseMenuUiResources(void) {
     audioFlagD = 0;
 }
 #pragma cplusplus off
-void fn_8000D070(void) {
+void pauseMenuAudio(void) {
     /* Update active audio/UI state object if present, run init/update hooks, reset a flag, apply mixer volume, and enable some mode. */
     u8 *state;
 
