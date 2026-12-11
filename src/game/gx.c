@@ -3419,12 +3419,10 @@ void clearZQueryPool(void) {
  * cannot be renamed because include/revolution/GX/GXLight.h owns that name. */
 #define gxReadDepthWord GXInitLightDir
 
-// Reads back the depth of every query fn_802D3A5C queued this frame and marks
-// the query visible when its own depth is nearer than the depth read at its
-// pixel, then empties the queue. GXInitLightDir (the draft's name for the GX
-// read helper in auto/text_8003DB9C.c) reads one word out of the GX read
-// window: *(volatile u32 *)(0xC8000000 + (1 << 22) + (row << 12) + (col << 2)).
-/* Resolve every queued depth query by reading the depth at its pixel, mark it visible if it is nearer, then clear the queue. */ void resolveZQueries(void) {
+/* Resolve every depth query queued this frame: read back the depth at the
+ * query's pixel and mark the query visible when its own depth is nearer than
+ * that, then empty the pending queue. */
+void resolveZQueries(void) {
     ZQueryPool *pool;
     ZQuery **slot;
     int count = 0;
@@ -3434,7 +3432,7 @@ void clearZQueryPool(void) {
     pool = (ZQueryPool *)slot;
     while (count < pool->pendingCount) {
         query = slot[0x600 / sizeof(ZQuery *)];
-        GXInitLightDir(query->x, query->y, &depth);
+        gxReadDepthWord(query->x, query->y, &depth);
         query->visible = query->z < depth;
         slot++;
         count++;
