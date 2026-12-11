@@ -184,7 +184,7 @@ extern void fn_8013530C(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
 
 extern char lbl_8055F488;
-extern float lbl_8055F484;
+extern float cameraScaleMultiplier;
 extern float lbl_80499980[8];
 extern float lbl_80563C6C;
 extern float lbl_80563C20;
@@ -747,7 +747,7 @@ void fn_80267130(void *camera) {
     *(float *)((char *)camera + 0x48) = FLOAT_THREE + clamped * lbl_80563C4C;
     if (fn_80178CA4() == 1) normalized = FLOAT_ONE;
     else normalized = lbl_80563C50;
-    *(float *)((char *)camera + 0x4C) = lbl_8055F484 * normalized;
+    *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * normalized;
 }
 #pragma opt_propagation reset
 extern float lbl_8055D020;
@@ -2669,7 +2669,7 @@ void fn_8026A4A0(int cameraIndex, int *outTransform, float *outFov) {
     outTransform[11] = srcWords[11];
     *outFov = cam->fov;
 }
-extern float lbl_8055F484;
+extern float cameraScaleMultiplier;
 extern float lbl_80563C6C;
 extern float lbl_80499980[8];
 extern float lbl_80563C20;
@@ -2688,9 +2688,9 @@ float fn_8026A520(int cameraIndex) {
     return lbl_80563C20;
 }
 
-/* Set the global camera scale multiplier (lbl_8055F484) used in camera value calculations. */
+/* Set the global camera scale multiplier (cameraScaleMultiplier) used in camera value calculations. */
 void fn_8026A54C(float scale) {
-    lbl_8055F484 = scale;
+    cameraScaleMultiplier = scale;
 }
 
 /* Camera callback: set the crash-volume slot for the camera named by *indexPtr to HALF_SECOND (0.5f) when the index is in range. */
