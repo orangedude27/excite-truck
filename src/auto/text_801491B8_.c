@@ -257,7 +257,7 @@ extern s32 fn_80147940(void *, void *, void *, s32);
 extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
 typedef struct { s32 v[4]; } S4_80149234;
 extern s32 lbl_802F93D0[];
-extern f32 lbl_805615D4;
+extern f32 sZeroDepth;
 extern f64 lbl_805615D8;
 extern f32 lbl_80561628;
 extern f32 lbl_8056162C;
@@ -317,7 +317,7 @@ void fn_801492AC(void *arg0, f32 *arg1, s32 arg2) {
     f32 delta = *arg1;
     f32 newValue = delta + (f32)obj[0x18];
     clampedValue = (clampedValue < newValue) ? clampedValue : newValue;
-    clampedValue = (clampedValue > lbl_805615D4) ? clampedValue : lbl_805615D4;
+    clampedValue = (clampedValue > sZeroDepth) ? clampedValue : sZeroDepth;
     obj[0x18] = (u8)(s32)clampedValue;
 }
 
@@ -356,7 +356,7 @@ void fn_801493F8(void *arg0, f32 *arg1, s32 arg2) {
     f32 delta = *arg1;
     f32 newValue = delta + (f32)obj[0x18];
     clampedValue = (clampedValue < newValue) ? clampedValue : newValue;
-    clampedValue = (clampedValue > lbl_805615D4) ? clampedValue : lbl_805615D4;
+    clampedValue = (clampedValue > sZeroDepth) ? clampedValue : sZeroDepth;
     obj[0x18] = (u8)(s32)clampedValue;
 }
 

@@ -64,7 +64,7 @@ extern "C" f32 gameXToScreenX(s32, f32);
 extern "C" f32 gameYToScreenY(f32);
 extern "C" void drawBigTextf(s32, s32, s32, f32, f32, f32);
 extern "C" void drawUiFrameAlt(s32, f32, f32, f32, f32);
-extern "C" f32 lbl_805615D4;
+extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80148DFC(void *);
   extern "C" void fn_80148E6C(void *);
@@ -193,7 +193,7 @@ extern "C" s32 formatFlagNames(void *buffer, s32 capacity, s32 flags, const char
    integer, then clamp that integer to [0,255] and return it as a byte.  Used to
    blend the channels of two packed colors (twin of lerpByteClamped). */
 extern "C" s32 lerpColorChannel(u32 from, u32 to, f32 weight) {
-#define sZero lbl_805615D4  /* 0.0f */
+#define sZero sZeroDepth  /* 0.0f */
 #define sHalf lbl_805615D0  /* 0.5f */
     s32 masked;
     s32 rounded;
@@ -713,8 +713,8 @@ extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
  * at half the viewport height minus 0.5 of that window, onto [0, 480]. */
 extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     struct FWrap { f32 v; } correction;
-    f32 screenX = fn_80145A08(lbl_805615D4, (f32)(s32)fn_802C9C48(),
-                              lbl_805615D4, lbl_805615F4,
+    f32 screenX = fn_80145A08(sZeroDepth, (f32)(s32)fn_802C9C48(),
+                              sZeroDepth, lbl_805615F4,
                               (f32)*(s32 *)((u8 *)sample + 4));
     f32 span = lbl_805615F8 * (f32)(s32)fn_802C9C48();
     correction.v = span * lbl_805615D0;
@@ -724,7 +724,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     f32 rangeStart = (f32)mid - correction.v;
     f32 screenY = fn_80145A08(rangeStart,
                               rangeStart + lbl_805615F8 * (f32)(s32)fn_802C9C48(),
-                              lbl_805615D4, lbl_805615FC,
+                              sZeroDepth, lbl_805615FC,
                               (f32)*(s32 *)((u8 *)sample + 8));
     FloatPair80145A24 coords;
     coords.first = screenX;
@@ -773,7 +773,7 @@ extern "C" void fn_80145B50(const void *arg0, s32 arg1)
   f32 multiplier = lbl_80561608;
   f32 temp;
   temp = multiplier * ((f32) (arg1 & 0xFF));
-  *((f32 *) (((u8 *) arg0) + 4)) = lbl_805615D4;
+  *((f32 *) (((u8 *) arg0) + 4)) = sZeroDepth;
   *((f32 *) (((u8 *) arg0) + 0xC)) = multiplier;
   *((f32 *) (((u8 *) arg0) + 8)) = multiplier;
   *((f32 *) arg0) = temp;
@@ -866,7 +866,7 @@ extern "C" void drawArtEntry(void *__restrict entry, void *resource, u32 picture
     justification = *(s32 *)((u8 *)entry + 0xC);
     screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, x);
     ((void (*)(s32, s32, f32, f32, f32, f32, f32, s32))drawPictureScaled)(
-        (s32)resource, pictureIndex, screenX, screenY, lbl_805615D4,
+        (s32)resource, pictureIndex, screenX, screenY, sZeroDepth,
         scaledScale, *(f32 *)((u8 *)entry + 0x14),
         *(s32 *)((u8 *)entry + 0x18));
 }
@@ -1398,7 +1398,7 @@ extern "C" __declspec(section ".sdata") char lbl_8055E218[];
 extern "C" __declspec(section ".sdata") char lbl_8055E220[];
 extern "C" __declspec(section ".sdata") f32 lbl_8056160C;
 extern "C" __declspec(section ".sdata") f32 lbl_80561610;
-extern "C" __declspec(section ".sdata") f32 lbl_805615D4;
+extern "C" __declspec(section ".sdata") f32 sZeroDepth;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 extern "C" void fn_80146824(void *arg0) {
@@ -1496,7 +1496,7 @@ extern "C" void fn_80146824(void *arg0) {
     register f32 first;
     char *label = (char *)arg0 + 0x40;
     s32 zero = 0;
-    first = lbl_805615D4;
+    first = sZeroDepth;
     Record *records;
     Data *queue;
     queue = owner->proxy->data;
@@ -1762,13 +1762,13 @@ extern "C" void DrawList_RestoreNormalMode(void);
     DrawList_ResetAndBeginMode2(texSlot);
     if (beginDrawListPass(4) != 0) {
         screenY = gameYToScreenY(y);
-        fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, lbl_805615D4, u0, v0);
+        fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, sZeroDepth, u0, v0);
         screenY = gameYToScreenY(y);
-        fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, lbl_805615D4, u1, v0);
+        fn_802C8E00(drawState, 0, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, sZeroDepth, u1, v0);
         screenY = gameYToScreenY(y + height);
-        fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, lbl_805615D4, u0, v1);
+        fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x), screenY, sZeroDepth, u0, v1);
         screenY = gameYToScreenY(y + height);
-        fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, lbl_805615D4, u1, v1);
+        fn_802C8E00(drawState, 1, ((f32 (*)(s32, f32))gameXToScreenX)(mode, x + width), screenY, sZeroDepth, u1, v1);
         DrawList_endMeshPass();
     }
     DrawList_RestoreNormalMode();
@@ -1784,7 +1784,7 @@ extern "C" f32 parseScaledTextNumber(void *value, const char *text) {
             text++;
         return scaledTextWidth(text, *(f32 *)((u8 *)value + 0x10));
     }
-    return lbl_805615D4;
+    return sZeroDepth;
 }
 
 extern "C" int vsprintf(char *, const char *, va_list);
@@ -1918,7 +1918,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                 u32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
                 tx = ((f32 (*)(s32, f32))gameXToScreenX)(mode, x);
             }
-            fn_802C8E00(arg1, 0, tx, angle, lbl_805615D4,
+            fn_802C8E00(arg1, 0, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x18),
                         *(f32 *)((u8 *)arg0 + 0x1C));
 
@@ -1931,7 +1931,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
             tx += ((f32 (*)(s32, f32))gameXToScreenX)(
                 *(volatile s32 *)((u8 *)arg0 + 0xC),
                 *(volatile f32 *)((u8 *)arg0 + 4));
-            fn_802C8E00(arg1, 0, tx, angle, lbl_805615D4,
+            fn_802C8E00(arg1, 0, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x20),
                         *(f32 *)((u8 *)arg0 + 0x1C));
 
@@ -1942,7 +1942,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
                 s32 mode = *(volatile s32 *)((u8 *)arg0 + 0xC);
                 tx = ((f32 (*)(s32, f32))gameXToScreenX)(mode, x);
             }
-            fn_802C8E00(arg1, 1, tx, angle, lbl_805615D4,
+            fn_802C8E00(arg1, 1, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x18),
                         *(f32 *)((u8 *)arg0 + 0x24));
 
@@ -1956,7 +1956,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
             tx += ((f32 (*)(s32, f32))gameXToScreenX)(
                 *(volatile s32 *)((u8 *)arg0 + 0xC),
                 *(volatile f32 *)((u8 *)arg0 + 4));
-            fn_802C8E00(arg1, 1, tx, angle, lbl_805615D4,
+            fn_802C8E00(arg1, 1, tx, angle, sZeroDepth,
                         *(f32 *)((u8 *)arg0 + 0x20),
                         *(f32 *)((u8 *)arg0 + 0x24));
             DrawList_endMeshPass();
@@ -2357,7 +2357,7 @@ extern "C" void fn_80148070(void *__restrict arg0, s32 arg1, s32 arg2) {
 
 extern "C" void *lbl_8032D1D8;
 extern "C" f32 gameYToScreenY(f32);
-extern "C" f32 lbl_805615D4;
+extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80148100(void *pane) {
     /* Draw an untextured quad from the 2D pane descriptor at `pane`: x/y/width/height, coordinate mode and draw state. */
@@ -2368,7 +2368,7 @@ extern "C" void fn_80148100(void *pane) {
     s32 drawState = *(s32 *)((u8 *)pane + 0x18);
     s32 mode = *(s32 *)((u8 *)pane + 0xC);
     drawScreenQuad(drawState, -1, mode, x, y, width, height,
-        lbl_805615D4, lbl_805615D4, lbl_805615D4, lbl_805615D4);
+        sZeroDepth, sZeroDepth, sZeroDepth, sZeroDepth);
 }
 
 #pragma dont_inline on
@@ -2673,7 +2673,7 @@ extern "C" void fn_8014862C(void *arg0)
     return;
   }
   f32 eps = s_floatEpsilon;
-  f32 zero = lbl_805615D4;
+  f32 zero = sZeroDepth;
   (void) zero;
   while (PumpAndPopPointerEvent(arg0) != 0)
   {
