@@ -1,7 +1,7 @@
 extern void *lbl_80560078;
 extern void *memcpy(void *, const void *, unsigned long);
 extern char lbl_80560060;
-extern char lbl_8052E658[0x610];
+extern char gScannedSongTable[0x610];
 extern int spuChannelSlots;
 extern char lbl_805600D0;
 extern char lbl_805600D1;
@@ -52,7 +52,7 @@ extern char lbl_8034E95C[];
 extern char lbl_8034E980[];
 extern int KERNEL_GetTimeMs(void);
 extern long Abend_Log(char *, long);
-/* One song of the table lbl_80508818 (and of its playlist copy lbl_8052E658):
+/* One song of the table lbl_80508818 (and of its playlist copy gScannedSongTable):
  * the directory it was found in (0x200), its file name (0x208) and that name
  * with every non-ASCII byte replaced by '?' (0x208).  See scanSongDirectory. */
 typedef struct {
@@ -351,13 +351,13 @@ void fn_802E9EB8(void) {
             *(int *)&gMusicDashSongCount = count;
             for (i = 0; i < lbl_8056007C; i++) {
                 SongEntry *src = (SongEntry *)lbl_80508818 + i;
-                SongEntry *dst = (SongEntry *)lbl_8052E658 + i;
+                SongEntry *dst = (SongEntry *)gScannedSongTable + i;
                 dst->dirPath = src->dirPath;
                 dst->fileName = src->fileName;
                 dst->safeName = src->safeName;
             }
             ((long (*)(char *, ...))Abend_Log)(strings + 0x1CC);
-            for (i = 0, entry = (SongEntry *)lbl_8052E658; i < *(int *)&gMusicDashSongCount; entry++, i++)
+            for (i = 0, entry = (SongEntry *)gScannedSongTable; i < *(int *)&gMusicDashSongCount; entry++, i++)
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x1DC, i, entry->safeName.bytes);
         }
         OSUnlockMutex(&lbl_805584A0);
@@ -1236,9 +1236,9 @@ void* getTrackMusicSongCount(void) {
 }
 
 /* Returns the music-file path stored at +0x408 of scanned music entry
- * `index` (each entry of lbl_8052E658 is 0x610 bytes). */
+ * `index` (each entry of gScannedSongTable is 0x610 bytes). */
 char *getScannedSongPath(int index) {
-    return lbl_8052E658 + index * 0x610 + 0x408;
+    return gScannedSongTable + index * 0x610 + 0x408;
 }
 
 /* Request a track-music song: publish its index to the global the audio thread
