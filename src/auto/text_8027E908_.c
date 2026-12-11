@@ -4400,7 +4400,7 @@ extern "C" void fn_802873F8(void* plane) {
 }
 #pragma cplusplus on
 /* Returns nonzero only if every item in the list reports itself valid. */
-extern "C" int allListItemsValid(void *arg0) {
+extern "C" int allListItemsValid(void *list) {
     class List {
     public:
         virtual void v0();
@@ -4419,8 +4419,8 @@ extern "C" int allListItemsValid(void *arg0) {
         virtual long valid();
     };
     long index = 0;
-    while (index < ((List *)arg0)->count()) {
-        if (((Item *)((List *)arg0)->item(index))->valid() == 0)
+    while (index < ((List *)list)->count()) {
+        if (((Item *)((List *)list)->item(index))->valid() == 0)
             return 0;
         index++;
     }
