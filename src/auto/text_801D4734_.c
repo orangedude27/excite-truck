@@ -49,7 +49,7 @@ struct RacerObject {
 };
 #define COMPETITOR_SETS_LAPS 0x50 /* the competitor id that runs laps */
 
-/* One timed cue an action sequence starts (fn_801D8CAC) and steps every frame
+/* One timed cue an action sequence starts (startTimedEffect) and steps every frame
  * (stepTimedEffect): it waits "delay" seconds from startTime, runs for "length"
  * seconds and then finishes.  The two leading virtual slots are the destructor
  * pair, so the first declared method sits at 0x8; the last three are the steps
@@ -57,7 +57,7 @@ struct RacerObject {
 /* TimedEffect.state: how far a cue has got. */
 enum TimedEffectState {
     TIMED_EFFECT_UNSET = 0,  /* its parameters have not been read yet */
-    TIMED_EFFECT_READY = 1,  /* may be started (fn_801D8CAC) */
+    TIMED_EFFECT_READY = 1,  /* may be started (startTimedEffect) */
     TIMED_EFFECT_RUNNING = 2,/* stepTimedEffect steps it every frame */
     TIMED_EFFECT_FINISHED = 3/* its length ran out */
 };
@@ -4170,7 +4170,7 @@ int fn_801D8CA4(void *object) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_801D8CAC(void *obj) {
+extern "C" s32 startTimedEffect(void *obj) {
     /* Start one timed cue of an action sequence (a TimedEffect element).
 
        A cue that is ready is put into its running state, stamps the moment it
