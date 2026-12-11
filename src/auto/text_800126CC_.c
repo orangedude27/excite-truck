@@ -5,7 +5,7 @@
 typedef struct HandleTable { void *handles[32]; int count; } HandleTable;
 
 extern void Abend_Panic(void *, ...);
-extern char lbl_802FC638[];
+extern char modeInfoTable[];
 extern char lbl_802FC69C[];
 extern char contestEntryTable[];
 extern char evesValStrings[];
@@ -45,9 +45,9 @@ typedef struct VT_8001335C {
 typedef struct Obj_8001335C { VT_8001335C *vt; } Obj_8001335C;
 #define VCALL_8001335C(o, slot) ((Vfn_8001335C)((*(void ***)(o))[slot]))
 #pragma scheduling invalid_target
-/* Look up mode info entry by id in lbl_802FC638 (5 entries * 0x14); abort if not found. */
+/* Look up mode info entry by id in modeInfoTable (5 entries * 0x14); abort if not found. */
 void *lookupModeInfoEntry(int modeId) DECOMP_DONT_INLINE {
-    volatile int *table = (volatile int *)lbl_802FC638;
+    volatile int *table = (volatile int *)modeInfoTable;
     int index = 0;
     if (modeId != table[0]) {
         index = 1;
@@ -65,7 +65,7 @@ void *lookupModeInfoEntry(int modeId) DECOMP_DONT_INLINE {
     }
     if (index >= 5)
         Abend_Panic(lbl_802FC69C, modeId); /* "get_mode_info: can't find mode %d" */
-    return lbl_802FC638 + index * 0x14;
+    return modeInfoTable + index * 0x14;
 }
 #pragma scheduling on
 /* Initialize/load the resource set for game mode id 0x12F (a thin wrapper over loadModeResources). */

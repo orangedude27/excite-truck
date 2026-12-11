@@ -39,7 +39,7 @@ extern void fn_8027E0C8(void *, int);
 extern unsigned char lbl_8055F66C;
 extern void fn_8027B834(void);
 
-/* Game modes: ids of the entries in the mode-info table at lbl_802FC638
+/* Game modes: ids of the entries in the mode-info table at modeInfoTable
  * (looked up by lookupModeInfoEntry; loaded by loadModeResourcesThunk, unloaded by unloadModeResources). */
 #define MODE_ARCADE    0x12F
 #define MODE_CAREER    0x130
