@@ -195,7 +195,8 @@ void fn_8001FD7C(void) {
 }
 #pragma scheduling on
 
-/* Tear down UI resources: clear init state, release four texture handles (set to -2) and free font/resource handles. */
+/* Tear down the tips overlay's UI resources: clear the pending DSP request, release the four
+ * texture refs (set to -2) and free the two font blocks and two art sets. */
 void releaseTipsOverlayResources(void) {
     s_pendingDspRequest = 0;
     releaseTextureRef(sTipsTex3);
