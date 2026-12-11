@@ -4,7 +4,7 @@
 extern unsigned char sSkidSystemActive;
 __declspec(section ".data") extern int sSkidHandlers;
 extern int sSkidHandlerCount;
-extern int lbl_8055F724;
+extern int sSkidSlotCount;
 extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
 extern float lbl_8055F710, sSkidClipScale, sSkidWidthScale;
 extern float GetPlayerSpeed(int);
@@ -240,19 +240,19 @@ extern void fn_8028D49C(void);
 
     slotCount = getTrackCount() * 4;
     totalElements *= slotCount;
-    lbl_8055F724 = slotCount;
+    sSkidSlotCount = slotCount;
     recordCount = sSkidHandlerCount * slotCount;
     elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
     lbl_8055F718 = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
     lbl_8055F71C = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
-    lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&lbl_8055F724 * 8, allocTags + 0x80);
+    lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&sSkidSlotCount * 8, allocTags + 0x80);
 
     definition = &sSkidHandlers;
     elementPtr = (int *)lbl_8055F718;
     recordPtr = (int *)lbl_8055F71C;
     for (defIndex = 0; defIndex < sSkidHandlerCount; defIndex++) {
         *(int **)((char *)definition + 0x14) = recordPtr;
-        for (slotIndex = 0; slotIndex < *(volatile int *)&lbl_8055F724; slotIndex++) {
+        for (slotIndex = 0; slotIndex < *(volatile int *)&sSkidSlotCount; slotIndex++) {
             *recordPtr = (int)elementPtr;
             recordPtr[2] = definition[4];
             recordPtr += 3;
@@ -283,7 +283,7 @@ void fn_8028D4A0(void) {
     lbl_8055F718 = 0;
 }
 
-extern int lbl_8055F724;
+extern int sSkidSlotCount;
 extern float lbl_805643F0;
 extern void fn_8028D58C(void *);
 #pragma scheduling invalid_target
@@ -300,7 +300,7 @@ void fn_8028D4FC(void) {
     while (groupIndex < *(volatile int *)&sSkidHandlerCount) {
         itemIndex = 0;
         itemOffset = 0;
-        while (itemIndex < *(volatile int *)&lbl_8055F724) {
+        while (itemIndex < *(volatile int *)&sSkidSlotCount) {
             item = (int *)((char *)entry->items + itemOffset);
             *(int *)((char *)item + 4) = 0;
             itemIndex++;
@@ -315,7 +315,7 @@ void fn_8028D4FC(void) {
         int recordIndex;
         recordIndex = 0;
         recordOffset = 0;
-        while (recordIndex < *(volatile int *)&lbl_8055F724) {
+        while (recordIndex < *(volatile int *)&sSkidSlotCount) {
             SkidRecord *records = (SkidRecord *)*(volatile int *)&lbl_8055F720;
             SkidRecord *record = (SkidRecord *)((char *)records + recordOffset);
             record->flag = -1;
@@ -388,7 +388,7 @@ void fn_8028D728(void) {
     int i, j;
     for (i = 0; i < sSkidHandlerCount; i++) {
         entry[i].total = 0;
-        for (j = 0; j < lbl_8055F724; j++) {
+        for (j = 0; j < sSkidSlotCount; j++) {
             int *item = (int *)((char *)entry[i].items + j * 0xC);
             fn_8028D58C(item);
             entry[i].total += item[1];
@@ -421,7 +421,7 @@ void fn_8028D7C0(int arg0) {
     table = (int *)((char *)&sSkidHandlers + arg0 * 0x1C);
     outer = 0;
     outerOffset = 0;
-    while (outer < lbl_8055F724) {
+    while (outer < sSkidSlotCount) {
         int *temp;
         temp = (int *)((char *)table[5] + outerOffset);
         group = temp;
