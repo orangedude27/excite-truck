@@ -143,7 +143,7 @@ extern void *fn_801A644C(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern float sOneFloat;
-extern float lbl_80562430;
+extern float sZeroConst;
 extern void fn_801A6520(void);
 extern void fn_801BE168(void *, void *, void *, void *);
 extern void updateCameraImmediately(void *);
@@ -167,7 +167,7 @@ void initCameraFields(void *arg0) {
     void *tmp;
     *(int *)((char *)arg0 + 0x2778) = 4;
     tmp = KERNEL_GetTimeMs();
-    zero = lbl_80562430;
+    zero = sZeroConst;
     one = sOneFloat;
     *(void **)((char *)arg0 + 0x277C) = tmp;
     *(float *)((char *)arg0 + 0x273C) = one;
@@ -205,7 +205,7 @@ void initCameraState(void *obj) {
     *(volatile unsigned char *)((char *)obj + 0x2740) = 0;
     *(volatile unsigned char *)((char *)obj + 0x2741) = 1;
     initCameraFields(obj);
-    zeroValue = *(volatile float *)&lbl_80562430;
+    zeroValue = *(volatile float *)&sZeroConst;
     oneValue = *(volatile float *)&sOneFloat;
     *(volatile float *)((char *)obj + 0x2748) = zeroValue;
     objectSlot = *(volatile int *)((char *)obj + 0x1EC);
@@ -338,7 +338,7 @@ extern int defaultProxer;
         *(int *)(camera + 0x64) = *(int *)(camera + 0x276C);
         *(int *)(camera + 0x68) = *(int *)(camera + 0x2770);
         updateNodeTransform(self);
-        zeroFloat = lbl_80562430;
+        zeroFloat = sZeroConst;
         *(float *)(camera + 0x118) = zeroFloat;
         *(float *)(camera + 0x11C) = zeroFloat;
         *(float *)(camera + 0x120) = zeroFloat;
@@ -346,17 +346,17 @@ extern int defaultProxer;
         *(float *)(camera + 0x128) = zeroFloat;
         *(float *)(camera + 0x12C) = zeroFloat;
         fn_8018ADBC(self, zeroFloat);
-        fn_8018ADB4(self, lbl_80562430);
-        fn_8018ADC4(self, lbl_80562430);
+        fn_8018ADB4(self, sZeroConst);
+        fn_8018ADC4(self, sZeroConst);
         (*(Fn801A67C4Vt **)(camera + 0x2774))->d7();
         fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
     }
     if (*(unsigned char *)(camera + 0x2740) == 0 && *(int *)(camera + 0x2704) == 3) {
         fn_8018ADA4(self, *(float *)(*(char **)(camera + 0x2700) + 0xD));
-        fn_8018ADCC(self, lbl_80562430);
+        fn_8018ADCC(self, sZeroConst);
         if (*(int *)(*(char **)(camera + 0x2700) + 0x15) != -1)
             fn_8018ADD4(self, *(int *)(*(char **)(camera + 0x2700) + 0x15));
-        fn_8018ADC4(self, lbl_80562430);
+        fn_8018ADC4(self, sZeroConst);
         fn_8018ADBC(self, *(float *)(*(char **)(camera + 0x2700) + 0x9));
         fn_8018ADB4(self, *(float *)(*(char **)(camera + 0x2700) + 0x11));
         fn_80136EA4(defaultProxer, *(int *)(camera + 0x1EC));
@@ -813,7 +813,7 @@ void fn_801A7178(void *arg0, float *arg1)
   fn_801A70EC((int) b, data + 0x9a, data + 0x4d, time);
   fn_8012F57C((int) q, b, a, *((float *) (p + 0x2738)));
   m = (float (*)[3]) (p + 0x3c);
-  thr = lbl_80562430;
+  thr = sZeroConst;
   m00 = *((volatile float *) (&m[1 * 0][0]));
   m11 = *((volatile float *) (&m[1][1]));
   tick = *((volatile float *) (p + 0x2738));
@@ -878,7 +878,7 @@ void fn_801A7178(void *arg0, float *arg1)
   *((float *) (p + 0x50)) = yz + wx;
   *((float *) (p + 0x5c)) = d2;
 }
-extern float sOneFloat, lbl_80562430, lbl_80562448;
+extern float sOneFloat, sZeroConst, lbl_80562448;
 extern void fn_801A69F4(void *, float *);
 extern void fn_801A6C14(void *);
 extern void fn_801A7178(void *, float *);
@@ -899,7 +899,7 @@ extern float PSVECDotProduct(void *, void *);
     *(float *)(camera + 0x128) *= one - blend;
     *(float *)(camera + 0x12C) *= one - blend;
     if (PSVECDotProduct(camera + 0x118, camera + 0x118) > lbl_80562448) {
-        side = lbl_80562430;
+        side = sZeroConst;
         up = sOneFloat;
         *(float *)(camera + 0x118) = side;
         *(float *)(camera + 0x11C) = up;
