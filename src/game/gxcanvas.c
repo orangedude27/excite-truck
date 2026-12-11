@@ -16,12 +16,12 @@ extern void *fn_801284E8(void *, s32);
 void fn_802C2CE8(void *, s32, s32, s8);
 void gxCanvasResetClipRect(void *);
 
-void fn_802C5024(s32, s32, s32, s32);
+void drawCanvasChar(s32, s32, s32, s32);
 
 /* The built-in canvas font: a fixed-pitch bitmap face, one cell per character. */
 #define CANVAS_CHAR_WIDTH   8    /* pixels a character advances */
 #define CANVAS_CHAR_UNKNOWN '#'  /* drawn for anything outside printable ASCII */
-#define DrawCanvasChar      fn_802C5024 /* one character at (x,y) in a colour; empty in this build */
+#define DrawCanvasChar      drawCanvasChar /* one character at (x,y) in a colour; empty in this build */
 
 extern void releaseResource(void);
 
@@ -1538,7 +1538,7 @@ int fn_802C501C(void) {
 }
 
 /* Draw a single canvas-font glyph at (x, y) in the given colour; a no-op in this release. */
-void fn_802C5024(s32 x, s32 y, s32 glyph, s32 color) {}
+void drawCanvasChar(s32 x, s32 y, s32 glyph, s32 color) {}
 extern const char lbl_8034B060[];
 extern void fn_802C3320();
 extern void fn_802C33A8();
