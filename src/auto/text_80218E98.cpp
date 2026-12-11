@@ -6720,7 +6720,7 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
   drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, twoScalar + temp_f29, temp_f31 - twoScalar, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
 }
 #pragma pop
-extern "C" void fn_802235B4(void *arg0) {
+extern "C" void selectNextEnabledItem(void *arg0) {
     /* Move selection forward to the next enabled item (flag at +0x2D0), wrapping
      * by scanning backward from the current index if none found ahead. */
     s32 *pSelectedIndex = *(s32 **)((u8 *)arg0 + 0x2CC);
@@ -6780,7 +6780,7 @@ search_backward_cond:
 }
 #pragma opt_common_subs reset
 extern "C" void fn_8022375C(void);
-extern "C" void fn_802235B4(void *);
+extern "C" void selectNextEnabledItem(void *);
 extern "C" void fn_80223644(void *);
 /* Returns a display/color code for entry arg1: special value when disabled (0x41C), highlight when it's the selected entry (0x2CC) and the marker (0x414) matches, otherwise enabled/disabled based on flag at 0x2D0. */
 extern "C" s32 fn_802236C8(void *arg0, s32 arg1) {
@@ -6818,7 +6818,7 @@ extern "C" s32 fn_80223760(void *arg0, s32 arg1) {
         fn_80223644(arg0);
         return 1;
     case 0x127:
-        fn_802235B4(arg0);
+        selectNextEnabledItem(arg0);
         return 1;
     default:
         return 0;
@@ -6936,7 +6936,7 @@ extern "C" s32 fn_802239C8(void *object, s32 message) {
     }
     if (message >= 0x128)
         goto fallback;
-    ((void (*)(void *))fn_802235B4)(object);
+    ((void (*)(void *))selectNextEnabledItem)(object);
     return 1;
 lower:
     ((void (*)(void *))fn_80223644)(object);
