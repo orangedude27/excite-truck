@@ -243,7 +243,7 @@ extern float lbl_805618CC;
 #pragma small_data on
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_80165B78(void **arg0) {
+extern "C" void loadTuningParams(void **arg0) {
     char *strings = lbl_8032FCC0;
     char *text;
     char *match;
@@ -331,7 +331,7 @@ extern "C" void fn_80165FAC(void) {
     Abend_Log(lbl_8032FCC0 + 0x1D8, orbitSubtableId);
     orbitSubtable = orbitValueFile->method(orbitSubtableId);
     ((void (*)(void))initRoleEntries)();
-    fn_80165B78(orbitSubtable);
+    loadTuningParams(orbitSubtable);
     releaseValueFile(orbitValueFile);
 }
 #pragma cplusplus reset
