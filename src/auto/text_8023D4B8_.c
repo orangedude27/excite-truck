@@ -43,7 +43,7 @@ extern void fn_801A7974(const char *, int, int);
 extern int gEmptyControlName;
 extern char lbl_802FA218[];
 extern char lbl_80341B8C[];
-extern void fn_8023E33C(void *);
+extern void setControlBindingEntryName(void *);
 extern void *lbl_8055F190;
 extern int lbl_8055F194;
 extern void fn_8023E16C(void *, int);
@@ -735,7 +735,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
 #pragma cplusplus reset
 #pragma pop
 
-void fn_8023E33C(void *arg0) {
+void setControlBindingEntryName(void *arg0) {
     /* Fill the object's 0x14-byte name buffer at +0x14 from its name index at +0x10, or copy a default empty string when the index is -1. */
     struct NameInfo {
         int unk0;
@@ -781,7 +781,7 @@ int fn_8023E3D8(int arg0, int arg1)
   max += 1;
   old += 1;
   p[4] = ((old + (max + arg1)) % (max & 0xFFFF)) - 1;
-  fn_8023E33C(p);
+  setControlBindingEntryName(p);
 }
 
 /* Construct a control-binding UI entry: clear the flag bytes, set the id at +4 and the
@@ -791,7 +791,7 @@ int fn_8023E3D8(int arg0, int arg1)
 void *initControlBindingEntry(void *self, void *desc) {
     extern int fn_801A902C(void);
     extern int fn_801A9050(void *, int);
-    extern void fn_8023E33C(void *);
+    extern void setControlBindingEntryName(void *);
     extern char lbl_80341C50[];
     struct BindingRecord { int name; int id; unsigned int type; char pad[4]; } entry;
     int zero = 0;
@@ -812,7 +812,7 @@ loop:
 test:
     if (index-- > 0)
         goto loop;
-    fn_8023E33C(self);
+    setControlBindingEntryName(self);
     return self;
 }
 
@@ -830,7 +830,7 @@ void fn_8023E504(void *config, int *out) {
 
 extern int lbl_80341C40[];
 extern int fn_801A902C(void);
-extern void fn_8023E33C();
+extern void setControlBindingEntryName();
 char *fn_8023E52C(int gripIndex) {
     /* Return the controller grip-name string registered at the given scheme index. */
     return (char *)lbl_80341C40[gripIndex];
@@ -838,7 +838,7 @@ char *fn_8023E52C(int gripIndex) {
 
   extern s32 lbl_80341C40[];
 extern s32 fn_801A902C(void);
-        extern void fn_8023E33C(void *);
+        extern void setControlBindingEntryName(void *);
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`. */
 s32 fn_8023E540(s32 record) {
     return record + 0x14;
