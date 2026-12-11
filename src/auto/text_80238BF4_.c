@@ -366,26 +366,26 @@ void loadSw2Animation(void *anim, s32 animName) {
 
 #pragma push
 #pragma scheduling invalid_target
-void unloadSw2Animation(void *arg0) {
+/* Unload a loaded SW2 animation: release each registered texture of the SWF's 0x14-byte texture-entry table (marking the slot freed with -2), then release the SWF resource and clear the animation's pointer at +0x14. */ void unloadSw2Animation(void *anim) {
     /* Release every texture of a loaded SWF animation (each 0x14-byte entry holds
        a texture id in its first word), mark it freed (-2), then free the SWF data
        and clear the pointer at +0x14. */
-    s32 byteOffset;
-    u32 entryIndex;
-    s32 releasedId = -2;
-    if (*(void **)((u8 *)arg0 + 0x14) != 0) {
-        entryIndex = 0;
-        byteOffset = 0;
-        while (entryIndex < *(u32 *)(*(u8 **)((u8 *)arg0 + 0x14) + 8)) {
-            if (*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset) != -2) {
-                releaseTextureRef(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset));
-                *(s32 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x18) + byteOffset) = releasedId;
+    s32 texOffset;
+    u32 texIndex;
+    s32 freedTextureId = -2;
+    if (*(void **)((u8 *)anim + 0x14) != 0) {
+        texIndex = 0;
+        texOffset = 0;
+        while (texIndex < *(u32 *)(*(u8 **)((u8 *)anim + 0x14) + 8)) {
+            if (*(s32 *)(*(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + texOffset) != -2) {
+                releaseTextureRef(*(s32 *)(*(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + texOffset));
+                *(s32 *)(*(u8 **)(*(u8 **)((u8 *)anim + 0x14) + 0x18) + texOffset) = freedTextureId;
             }
-            byteOffset += 0x14;
-            entryIndex++;
+            texOffset += 0x14;
+            texIndex++;
         }
-        releaseResource(*(void **)((u8 *)arg0 + 0x14));
-        *(u32 *)((u8 *)arg0 + 0x14) = 0;
+        releaseResource(*(void **)((u8 *)anim + 0x14));
+        *(u32 *)((u8 *)anim + 0x14) = 0;
     }
 }
 #pragma pop
