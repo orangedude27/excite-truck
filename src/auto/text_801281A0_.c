@@ -67,7 +67,7 @@ s32 alignUp(s32 value, s32 alignment) {
 #pragma scheduling on
 /* No-op heap-manager begin hook: the caller passes a memory-region tag string,
    but this stub ignores it and does nothing. */
-void fn_80128208(char *heapTag) {
+void heapBeginHook(char *heapTag) {
 
 }
 
@@ -86,7 +86,7 @@ int initHeapManager(void) {
     s32 mem1Base, mem2Base, mem1Size, mem2Size;
     /* Start the heap manager, mark it ready, and seed the MEM1/MEM2 ring buffers
        with their arena bounds, keeping the primary base as the buffer handle. */
-    ((void (*)(char *))fn_80128208)(memBeginTag);
+    ((void (*)(char *))heapBeginHook)(memBeginTag);
     heapReadyFlag = 1;
     heapPendingSize = 0;
     mem2Base = 0;
