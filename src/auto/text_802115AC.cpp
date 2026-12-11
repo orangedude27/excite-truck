@@ -2446,7 +2446,7 @@ extern "C" void fn_80215418(void) {
 
 }
 
-/* Base widget class (vtable lbl_8033FB38) default for vtable slot 0x14, the
+/* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x14, the
  * third virtual (VfObj::vf3) after the destructor and the empty slots at
  * 0x0C/0x10; the layout wrapper forwards its own slot 0x14 to the object held
  * at +0x244 (fn_802158F0).  A widget that reads a live value overrides it to
@@ -2458,7 +2458,7 @@ extern "C" void fn_8021541C(void *widget) {
 
 }
 
-/* Base widget class (vtable lbl_8033FB38) default for vtable slot 0x28, the
+/* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x28, the
  * widget's draw method (VfObj::vf8; the layout wrapper forwards its own slot
  * 0x28 to the widget held at +0x244 -- fn_80215B30).  Derived widgets override
  * it to draw their content: drawWidgetText draws a text line through drawTextIntArgs,
@@ -2469,7 +2469,7 @@ extern "C" void fn_80215420(void *widget) {
 
 }
 
-/* Empty default of the base widget class (vtable lbl_8033FB38) at vtable slot
+/* Empty default of the base widget class (vtable sUiWidgetVtable) at vtable slot
  * 0x30, between the draw slot 0x28 and the pair at 0x34/0x38 that set and clear
  * the widget's flag byte at +0x19.  The layout wrapper forwards its own slot
  * 0x30 to the object at +0x244 (fn_80215B44), but no widget class gives this
@@ -2498,7 +2498,7 @@ extern "C" void fn_80215444(void *widget) {
     }
 }
 
-/* Base widget class (vtable lbl_8033FB38) default for vtable slot 0x3C: the
+/* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x3C: the
  * "the pointer was pressed on me at (x, y)" hook, just after the pair that set
  * and clear the flag byte at +0x19.  The base widget ignores the press.
  * Widgets that react to it override it: the slider's updateSliderFromPoint drags the
@@ -2510,7 +2510,7 @@ extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
 
 }
 
-/* Base widget class (vtable lbl_8033FB38) default for vtable slot 0x40 (vf14):
+/* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x40 (vf14):
  * the "the pointer was released on me" hook, right after the press hook at
  * slot 0x3C.  The base widget ignores the release.  Widgets that track a press
  * override it to finish theirs, each clearing the flag its slot-0x3C press
@@ -2523,7 +2523,7 @@ extern "C" void fn_80215468(void *widget) {
 
 }
 
-/* Empty default of the base widget class (vtable lbl_8033FB38) at vtable slot
+/* Empty default of the base widget class (vtable sUiWidgetVtable) at vtable slot
  * 0x44 (VfObj::vf15): the base widget's no-op enable hook, dispatched by the
  * layout wrapper's enable forwarder (fn_80215A10, which sets the +0x18 flag) on
  * the wrapped widget.  A subclass that wants behaviour on enable overrides it;
@@ -2532,7 +2532,7 @@ extern "C" void fn_8021546C(void) {
 
 }
 
-/* Base widget class (vtable lbl_8033FB38) default for vtable slot 0x48 (vf16):
+/* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x48 (vf16):
  * the "you have just been turned off" notice, paired with slot 0x44 (vf15) on
  * the way in.  The layout wrapper dispatches it when disabling the widget held
  * at +0x244: its slot 0x5C handler fn_80215A2C clears that widget's enable
@@ -2544,7 +2544,7 @@ extern "C" void fn_80215470(void *widget) {
 
 }
 
-/* Base widget class (vtable lbl_8033FB38) default for vtable slot 0x4C (vf17):
+/* Base widget class (vtable sUiWidgetVtable) default for vtable slot 0x4C (vf17):
  * the widget's update handler, run right after its switch-on flag at +0x244 is
  * set (fn_80229FF0 raises the flag and dispatches it; the layout wrapper's
  * slot 0x34 handler fn_80215A48 sets its own flags and forwards the call to

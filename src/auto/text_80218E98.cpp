@@ -541,7 +541,7 @@ extern "C" s32 fn_80128668(void *);
 extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" int lbl_8033F4B8[];
-extern "C" int lbl_8033FB38[];
+extern "C" int sUiWidgetVtable[];
 extern "C" void *fn_80222340(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void *constructUiWidgetFromLayout(void *, void *);
 extern "C" char lbl_8033E560[];
@@ -691,7 +691,7 @@ extern "C" void clipCanvasToRect(void *arg0, s32 left, s32 top, s32 right, s32 b
 #pragma dont_inline on
 extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
     /* Construct a UI/widget object: install its vtable, initialize base fields, cache a shared object, and clear its state. */
-    *(void **)object = lbl_8033FB38;
+    *(void **)object = sUiWidgetVtable;
     initUiWidgetFields(object, left, top, right, bottom, flags);
     *(void **)((u8 *)object + 0x23C) = fn_8021525C();
     *(s32 *)((u8 *)object + 0x240) = 0;
@@ -702,10 +702,10 @@ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right,
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void *constructUiWidgetFromLayout(void *arg0, void *arg1) {
-    /* Constructs an object: installs vtable lbl_8033FB38, initializes its bounds
+    /* Constructs an object: installs vtable sUiWidgetVtable, initializes its bounds
      * from arg1 (x, y, w, h, flags), sets field +0x23C from fn_8021525C(), and
      * clears field +0x240. */
-    *(void **)arg0 = lbl_8033FB38;
+    *(void **)arg0 = sUiWidgetVtable;
     register void *bounds = arg1;
     s32 y = *(s32 *)((u8 *)arg1 + 0xC);
     s32 x = *(s32 *)((u8 *)arg1 + 8);
@@ -812,7 +812,7 @@ extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
     s32 i;
 
     if (self != 0) {
-        *(void **)self = lbl_8033FB38;
+        *(void **)self = sUiWidgetVtable;
         entry = (u8 *)self;
         i = 0;
         while (i < *(s32 *)((u8 *)self + 0x230)) {
@@ -871,7 +871,7 @@ extern "C" void fn_802192A0(void) {
 }
 
 #pragma dont_inline on
-/* Base widget message handler (vtable lbl_8033FB38, slot 0x64).  The base
+/* Base widget message handler (vtable sUiWidgetVtable, slot 0x64).  The base
  * widget class claims no message, so it always answers 0 ("not handled");
  * derived widgets' handlers call it as the fallback for every key they do not
  * use themselves (see fn_8021AB90, fn_802239C8 and the text field's handler). */
