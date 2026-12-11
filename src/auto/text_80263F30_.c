@@ -328,7 +328,7 @@ void fn_80264444(void *arg0) {
 void initQuitHotkeyCreditsItem(void *arg0) {
     extern void *operatorNew(unsigned int, void *);
     extern char lbl_803464A8[];
-    extern char lbl_803464F8[];
+    extern char quitHotkeyVtable[];
     extern unsigned char creditsItemList[];
     void *quitHotkey;
     CreditsItem *item = (CreditsItem *)arg0;
@@ -336,7 +336,7 @@ void initQuitHotkeyCreditsItem(void *arg0) {
     quitHotkey = operatorNew(0x18, lbl_803464A8);
     if (quitHotkey != 0) {
         *(int *)((char *)quitHotkey + 0x14) = 0;
-        *(void **)quitHotkey = lbl_803464F8;
+        *(void **)quitHotkey = quitHotkeyVtable;
     }
     ADD_CREDITS_ITEM(quitHotkey);
     item->vtable = 0;
