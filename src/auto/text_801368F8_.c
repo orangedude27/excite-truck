@@ -56,7 +56,7 @@ extern s32 currentProxer;
 extern s32 defaultProxer;
 extern s32 lbl_80559BF8;
 extern void linkProxerRows(void*);
-extern s32 fn_80136A18(s32, s32);
+extern s32 destroyProxerTable(s32, s32);
 extern s32 operatorNew(s32, s32*);
 /* buildProxerTable (the proxer constructor) is defined below with its real types. */
 extern f32 f_zero;
@@ -127,7 +127,7 @@ void constructProxPair(void *arg0) {
 }
 
 #pragma dont_inline on
-s32 fn_80136A18(s32 self, s32 deleteFlag) {
+s32 destroyProxerTable(s32 self, s32 deleteFlag) {
     /* Destroy owned buffers/state for the object, clear the global active pointer, and optionally free the object. */
     if (self != 0) {
         if (*(s32 *)(self + 0x10) != 0) {
@@ -728,7 +728,7 @@ void fn_80137884(s32 carCount) {
 
 /* Tear down the global Proxer object: destroy the current instance (freeing it), then clear both global instance pointers. */
 void fn_801378D0(void) {
-#define destroyProxer fn_80136A18
+#define destroyProxer destroyProxerTable
 #define gProxerCurrent currentProxer
 #define gProxerDefault defaultProxer
     destroyProxer(gProxerCurrent, 1);
