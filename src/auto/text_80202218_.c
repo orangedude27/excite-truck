@@ -97,8 +97,8 @@ void releaseModelHandle(int *handle) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int findNearestModPoolIndex(const Vec *position) {
-    /* Returns the index of the modpool entry (gModpoolEntryTable[i], i < gModpoolEntryCount)
+/* Return the index of the modpool entry whose stored position is closest to the given position (squared distance). */ int findNearestModPoolIndex(const Vec *position) {
+    /* Returns the index of the modpool entry (gModpoolEntries[i], i < gModpoolCount)
        whose stored position is closest to position, measured by squared distance. */
     f32 distanceSquared;
     f32 bestDistanceSq;
