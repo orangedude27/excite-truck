@@ -3462,7 +3462,7 @@ extern "C" void releaseResourceSetStub(void *);
 extern "C" s32 fn_80128668(void *);
 extern "C" const char sTocResName[];
 extern "C" const char sSetNeverUnloadedMsg[];
-extern "C" const char lbl_8032ABC8[];
+extern "C" const char sSetsRemainLoadedMsg[];
 extern "C" const char lbl_8032ABEC[];
 extern "C" s32 gTocLibObject;
 extern "C" s8 lbl_8055DFF8;
@@ -3497,7 +3497,7 @@ extern "C" void shutdownResourceSystem(void) {
             Abend_Log(sSetNeverUnloadedMsg, (void *)set, set->useCount);
             set = set->next;
         }
-        Abend_Panic(lbl_8032ABC8);
+        Abend_Panic(sSetsRemainLoadedMsg);
     }
 }
 extern "C" void *fn_8012C58C(void *arg0) {
