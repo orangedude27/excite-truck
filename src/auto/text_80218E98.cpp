@@ -9030,7 +9030,7 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
     }
 }
 
-extern "C" void fn_80227C9C(s32 unused, f32 x, f32 y, f32 width, f32 height) {
+extern "C" void drawBoxBackground(s32 unused, f32 x, f32 y, f32 width, f32 height) {
     /* Draw a filled background and its border for the same rectangle. */
     drawBoxFill(unused, x, y, width, height);
     drawBoxBorder(unused, x, y, width, height);
@@ -9087,7 +9087,7 @@ extern "C" void drawTabItemBox(void *self) {
     f32 drawX;
     f32 drawY;
     screenToCentered(&drawX, &drawY, *(s32 *)((char *)self + 4), *(s32 *)((char *)self + 8));
-    fn_80227C9C(*(s32 *)((char *)self + 0x244), drawX, drawY,
+    drawBoxBackground(*(s32 *)((char *)self + 0x244), drawX, drawY,
                 (f32)((LocalObject *)self)->At78(),
                 (f32)(*(s32 *)((char *)self + 0x10) - *(s32 *)((char *)self + 8)));
 }
@@ -10177,7 +10177,7 @@ extern "C" void fn_802299FC(void *arg0) {
 extern "C" void *TopTabDisplayVTable[];
 extern "C" void *lbl_8033DEAC[];
 extern "C" void releaseFontBlock(void *);
-extern "C" void fn_80227C9C(s32, f32, f32, f32, f32);
+extern "C" void drawBoxBackground(s32, f32, f32, f32, f32);
 extern "C" f64 lbl_805634B8;
 extern "C" void fn_80229A94(void *self) {
     /* Mark the object active (and flag +0x234 when the +0x1A option is set), then dispatch Call with the two stored arguments. */
