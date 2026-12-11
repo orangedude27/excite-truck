@@ -566,23 +566,23 @@ extern int wheelModCount;
 int stricmp(const char *, const char *);
 void initWheelMod(int, const char *);
 #pragma scheduling invalid_target
-int getOrCreateWheelMod(const char *name) {
-    int offset = 0;
-    int i = 0;
+/* Find a detached wheel mod by name in wheelModTable; append and initWheelMod a new record if none matches. */ int getOrCreateWheelMod(const char *name) {
+    int entryOffset = 0;
+    int foundIndex = 0;
     /* Look up a wheel mod by name in the detached wheel table; create and initialize if missing. */
-    while (i < wheelModCount) {
-        if (stricmp((const char *)(wheelModTable + offset), name) == 0) {
-            return wheelModTable + i * 0x138;
+    while (foundIndex < wheelModCount) {
+        if (stricmp((const char *)(wheelModTable + entryOffset), name) == 0) {
+            return wheelModTable + foundIndex * 0x138;
         }
-        offset += 0x138;
-        i++;
+        entryOffset += 0x138;
+        foundIndex++;
     }
     {
-        int index = wheelModCount;
-        int result = wheelModTable + index * 0x138;
-        wheelModCount = index + 1;
-        initWheelMod(result, name);
-        return result;
+        int newIndex = wheelModCount;
+        int record = wheelModTable + newIndex * 0x138;
+        wheelModCount = newIndex + 1;
+        initWheelMod(record, name);
+        return record;
     }
 }
 #pragma scheduling on
