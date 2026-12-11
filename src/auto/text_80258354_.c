@@ -509,7 +509,7 @@ found:
     return 0;
 }
 
-int fn_80258CB0(void *mgr, const char *name) {
+int getUITextObject(void *mgr, const char *name) {
     int index = 0;
     int offset = 0;
     int len;
