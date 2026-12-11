@@ -27,7 +27,7 @@ extern float lbl_8055B590, lbl_8055B594, lbl_805632B8;
 extern int lbl_8055EDF8;
 extern unsigned int lbl_8055EE00;
 
-extern void fn_802E6264(void);
+extern void voiceMixerUpdate(void);
 extern void SpuSampleReleaseRef(void *);
 extern void VoiceMixer_clearSlot(void *, int, int);
 extern int lbl_8055EE0C;
@@ -229,7 +229,7 @@ extern "C" void stopAllVoiceSounds(void *arg0) {
         slotIndex++;
         slotOffset += 4;
     } while (slotIndex < 0x200);
-    fn_802E6264();
+    voiceMixerUpdate();
 }
 #pragma cplusplus reset
 #pragma pop
@@ -456,7 +456,7 @@ extern "C" void fn_8020AC2C(void *arg0) {
             }
         }
     }
-    fn_802E6264();
+    voiceMixerUpdate();
 }
 #pragma cplusplus reset
 
@@ -701,7 +701,7 @@ typedef struct VoiceSnd {
     float unused2c;         // at 0x2C  its setter does nothing
     float unused30;         // at 0x30  its setter does nothing
     float unused34;         // at 0x34  its setter does nothing
-    int auxFlags;           // at 0x38  effect sends, see the mixer fn_802E6264
+    int auxFlags;           // at 0x38  effect sends, see the mixer voiceMixerUpdate
     unsigned char unscaled; // at 0x3C  ignore the per-frame volume scale
     unsigned char loop;     // at 0x3D  set by the play call that started it
     unsigned char mute;     // at 0x3E  set while the sound is muted
@@ -713,7 +713,7 @@ typedef struct VoiceSnd {
 } VoiceSnd;
 
 // The sound library's voices: 32 slots of which spuChannelAllocate grabs one, and
-// the mix values the mixer fn_802E6264 hands to the AX voice every frame.
+// the mix values the mixer voiceMixerUpdate hands to the AX voice every frame.
 // This unit's prototypes for the library still say int, hence the casts.
 #define SND_GrabVoice(res) spuChannelAllocate((int)(res))
 #define SND_ReleaseVoice(v) ((void (*)(void *))spuChannelRelease)((v))
@@ -1056,7 +1056,7 @@ void fn_8020BC80(VoiceSnd *snd, float value) { snd->unused30 = value; }
 /* Store the unused effect float at +0x34 of a VoiceSnd (its voice setter does nothing in this build). */
 void fn_8020BC88(VoiceSnd *snd, float value) { snd->unused34 = value; }
 
-/* Set the effect-send (aux) flags of a VoiceSnd (consumed by the mixer fn_802E6264). */
+/* Set the effect-send (aux) flags of a VoiceSnd (consumed by the mixer voiceMixerUpdate). */
 void fn_8020BC90(VoiceSnd *snd, int auxFlags) { snd->auxFlags = auxFlags; }
 
 #pragma scheduling invalid_target
@@ -1091,7 +1091,7 @@ void fn_8020BCB4(void *snd, void *paramBlock) {
 
 }
 
-extern void fn_802E6264(void);
+extern void voiceMixerUpdate(void);
 extern void fn_802E6B34(void);
 extern int freeNewArrayBlock(void *);
 extern int fn_80019B60(void);

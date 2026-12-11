@@ -86,7 +86,7 @@ void fn_802D992C(void)
 extern void KERNEL_Reset(int);
 extern void Abend_Log(const char *, ...);
 extern void fn_80129AFC(void);
-extern void fn_802E6264(void);
+extern void voiceMixerUpdate(void);
 extern void rjoyPollControllers(void);
 extern int OSDisableInterrupts(void);
 extern int OSEnableInterrupts(void);
@@ -149,7 +149,7 @@ extern void shutdownDrawAndTextureState(void);
         }
 
         fn_80129AFC();
-        fn_802E6264();
+        voiceMixerUpdate();
         rjoyPollControllers();
         OSDisableInterrupts();
         noFramebuffer = GX_IsXFBSet() == 0;

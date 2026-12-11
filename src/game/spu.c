@@ -1062,7 +1062,7 @@ void fn_802E625C(void* mode) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802E6264(void) {
+void voiceMixerUpdate(void) {
     extern char lbl_8055FFA4;
     extern char lbl_8055FFA6;
     extern int lbl_8055D1D0;
