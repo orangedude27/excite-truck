@@ -3458,14 +3458,14 @@ extern "C" void fn_8015C5D0(void* bonus) {
  * 0x48203 and the count, which clears the pending counter and restarts the
  * accumulated value from zero. */
 extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
-    f32 offset;
+    f32 rounded;
     s32 count;
     if (tracker->m278 < 0.0f) {
-        offset = tracker->m278 - 0.5f;
+        rounded = tracker->m278 - 0.5f;
     } else {
-        offset = 0.5f + tracker->m278;
+        rounded = 0.5f + tracker->m278;
     }
-    tracker->m26c = (s32)offset;
+    tracker->m26c = (s32)rounded;
     tracker->v13();
     count = tracker->m26c;
     if (count > 0) {
