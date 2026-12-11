@@ -251,7 +251,7 @@ void loadModeResources(int modeId) {
 extern "C" int isDirectToTrackOptionSet(void);
 extern int lbl_80558AFC;
 extern "C" char *strstr(const char *, const char *);
-extern "C" int fn_80012AB4(void *object) {
+extern "C" int fieldMatchesCurrentMode(void *object) {
     /* Returns whether the given object matches the current mode (by "vr" string containing mode name), or 1 if forced. */
     struct Dummy {
         virtual int f0();
@@ -548,7 +548,7 @@ extern char lbl_80558B70[4];
 extern char lbl_80558B78[4];
 extern int stricmp();
 extern int fn_8012C33C();
-extern int fn_80012AB4();
+extern int fieldMatchesCurrentMode();
 extern void fn_80012B50();
 #pragma cplusplus on
 extern "C" void fn_8001335C(int a0, int arg1) {
@@ -572,14 +572,14 @@ extern "C" void fn_8001335C(int a0, int arg1) {
             } else if (stricmp(obj->name(), lbl_80558B70) == 0) {
                 if ((int)eveCount >= 0x23)
                     Abend_Panic(base + 0x4B4, (int)eveCount - 1);
-                if (fn_80012AB4(obj) != 0) {
+                if (fieldMatchesCurrentMode(obj) != 0) {
                     fn_80012B50(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
                 if (myoEveCount >= 0x23)
                     Abend_Panic(base + 0x4E4, myoEveCount - 1);
-                if (fn_80012AB4(obj) != 0) {
+                if (fieldMatchesCurrentMode(obj) != 0) {
                     fn_80012B50(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
                     myoEveCount += 1;
