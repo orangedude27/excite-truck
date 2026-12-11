@@ -18,9 +18,9 @@ extern char lbl_8055B420;
 extern float lbl_805630A4;
 extern int lbl_8055B414, gModpoolNearestIndex;
 extern int gModpoolEntryCount; /* number of entries in the modpool position table */
-extern int lbl_8055ECC4; /* base pointer of the 16-byte modpool position table (Vec + slot id) */
+extern int gModpoolEntryTable; /* base pointer of the 16-byte modpool position table (Vec + slot id) */
 #define gModpoolCount gModpoolEntryCount
-#define gModpoolEntries lbl_8055ECC4
+#define gModpoolEntries gModpoolEntryTable
 extern int gModelPool;
 extern int lbl_8055ECCC; /* primary model handle (-1 when unset) */
 extern int lbl_8055ECD0; /* secondary model handle (-1 when unset) */
@@ -181,12 +181,12 @@ void fn_802023D4(void) {
     if (count > 0) {
         size = count << 4;
         buffer = operatorNewArray(size + 0x10, config + 0x1C);
-        lbl_8055ECC4 = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, gModpoolEntryCount);
+        gModpoolEntryTable = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, gModpoolEntryCount);
         gModelPool = (s32)modPoolCreate(gModpoolEntryCount, 0x20, 0x20000);
         i = 0;
         offset = 0;
         while (i < gModpoolEntryCount) {
-            entry = (s32 *)((char *)lbl_8055ECC4 + offset);
+            entry = (s32 *)((char *)gModpoolEntryTable + offset);
             sprintf(name1, (const char *)&lbl_8055B420, i);
             const Position &position = ((Interface *)interface)->getPosition(name1);
             ((f32 *)entry)[0] = position.x;
@@ -198,7 +198,7 @@ void fn_802023D4(void) {
             i++;
         }
     } else {
-        lbl_8055ECC4 = 0;
+        gModpoolEntryTable = 0;
         gModelPool = 0;
     }
     releaseValueFile(manager);
@@ -233,7 +233,7 @@ void fn_802025D4(void) {
 
 void shutdownModPool(void) {
     extern int gModpoolEntryCount;
-    extern int lbl_8055ECC4;
+    extern int gModpoolEntryTable;
     extern int gModelPool;
     extern int lbl_8055ECCC;
     extern int lbl_8055ECD0;
@@ -315,7 +315,7 @@ void fn_80202718(int arg0) {
     o = (float *)DrawList_getCurrentMatrix();
     center = findNearestModPoolIndex((Vec *)(o + 9));
     lbl_804888D0[getCurrentPlayerIndex()] = center;
-    data = (int *)(lbl_8055ECC4 + (((center + 1) % gModpoolEntryCount) * 16));
+    data = (int *)(gModpoolEntryTable + (((center + 1) % gModpoolEntryCount) * 16));
     x = ((float *)data)[0];
     y = ((float *)data)[1];
     z = ((float *)data)[2];
@@ -335,7 +335,7 @@ void fn_80202718(int arg0) {
     }
     i = 0;
     while ((result = fn_80202378(center, base, dir, i)) >= 0) {
-        data = (int *)(lbl_8055ECC4 + result * 16);
+        data = (int *)(gModpoolEntryTable + result * 16);
         fn_802CE744(data[3], 0);
         result = modPoolGetLoadedModelId(data[3]);
         if (result != -1) {
@@ -470,9 +470,9 @@ void setRequestedPos(const float *position) {
 }
 #pragma pop
 int fn_80202B00(void) {
-    /* Count entries in the 16-byte table at lbl_8055ECC4 (count gModpoolEntryCount) whose field at +0xC passes fn_802CE850. */
+    /* Count entries in the 16-byte table at gModpoolEntryTable (count gModpoolEntryCount) whose field at +0xC passes fn_802CE850. */
     extern int gModpoolEntryCount;
-    extern int lbl_8055ECC4;
+    extern int gModpoolEntryTable;
     extern int fn_802CE850(int);
     int byteOffset;
     int matchCount;
@@ -485,7 +485,7 @@ int fn_80202B00(void) {
     byteOffset = 0;
     goto test;
 loop:
-    if (fn_802CE850(*(int *)((char *)lbl_8055ECC4 + byteOffset + 12)) == 1)
+    if (fn_802CE850(*(int *)((char *)gModpoolEntryTable + byteOffset + 12)) == 1)
         matchCount++;
     byteOffset += 16;
     index++;
