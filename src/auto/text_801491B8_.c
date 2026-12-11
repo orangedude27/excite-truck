@@ -2395,7 +2395,7 @@ extern "C" s32 fn_8014E708(s32 index) {
 s32 fn_8014E738(void) { return 0; }
 
 #pragma processor 750
-void createPuddleEntry(void *arg0, f32 arg1) {
+/* Allocate a 'puddle' entry at pos with the given radius (inactive flag 0) and append it to the betamaster manager's puddle list. */ void createPuddleEntry(void *pos, f32 radius) {
     /* Allocate a 0x14-byte puddle entry, copy xyz from arg0 and store arg1, then append it to manager+0x220. */
     void *manager;
     void *puddleEntry;
@@ -2409,14 +2409,14 @@ void createPuddleEntry(void *arg0, f32 arg1) {
     if (manager != 0) {
         puddleEntry = (void *)operatorNew(0x14, &sPuddleTag);
         if (puddleEntry != 0) {
-            posX = *(f32 *)((u8 *)arg0 + 0);
+            posX = *(f32 *)((u8 *)pos + 0);
             zero = 0;
-            posY = *(f32 *)((u8 *)arg0 + 4);
+            posY = *(f32 *)((u8 *)pos + 4);
             *(f32 *)((u8 *)puddleEntry + 0) = posX;
-            posZ = *(f32 *)((u8 *)arg0 + 8);
+            posZ = *(f32 *)((u8 *)pos + 8);
             *(f32 *)((u8 *)puddleEntry + 4) = posY;
             *(f32 *)((u8 *)puddleEntry + 8) = posZ;
-            *(f32 *)((u8 *)puddleEntry + 0xC) = arg1;
+            *(f32 *)((u8 *)puddleEntry + 0xC) = radius;
             *((u8 *)puddleEntry + 0x10) = zero;
         }
         count = *(s32 *)((u8 *)manager + 0x224);
