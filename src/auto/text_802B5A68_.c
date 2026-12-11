@@ -1423,7 +1423,7 @@ __declspec(section ".sdata") extern float lbl_8055FA20[];
 #pragma scheduling invalid_target
 /* Return 1 and update the stored timer once the elapsed seconds since the
  * previous timestamp exceeds the configured threshold; otherwise return 0. */
-s32 fn_802B7694(void) {
+s32 terrainRebuildTimerExpired(void) {
     s32 triggered = 0;
     f32 elapsedSeconds = (f32)KERNEL_GetTimeMs() / lbl_80564C70;
     s32 belowThreshold = elapsedSeconds - lbl_8055FA20[1] < lbl_8055FA20[0];
@@ -1465,7 +1465,7 @@ void fn_802B773C(void) {
         if (state->f0 != 0 && previous == 0)
             return;
         lbl_8055FA58 = 1;
-        if (((s32 (*)(void *))fn_802B7694)(sp8) == 0)
+        if (((s32 (*)(void *))terrainRebuildTimerExpired)(sp8) == 0)
             return;
         gTerrainDirtyBounds[0] = 0x400;
         gTerrainDirtyBounds[2] = 0x400;
