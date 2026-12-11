@@ -1839,7 +1839,8 @@ void Camera_InitMode20Transform(void) {
      * distance, fall back to the path's first node when the sample has none, hand
      * node/fraction/view angle to the transform builder fn_80268BD4, then release
      * the sampler's sample buffer and destroy it. */
-    #pragma scheduling invalid_target
+    #pragma push
+    #pragma scheduling 603
     struct Sample {
         int node;
         float fraction;
@@ -1866,6 +1867,7 @@ void Camera_InitMode20Transform(void) {
     }
     sampler.sampleBuffer = 0;
     fn_8013530C(&sampler, 0);
+    #pragma pop
 }
 
 #pragma push
