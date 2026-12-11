@@ -8,7 +8,7 @@ typedef struct {
     f32 x[9];
 } Mat3x3;
 
-extern f32 lbl_80562CE8;
+extern f32 f32One2;
 extern f32 lbl_80562CEC;
 extern void fn_801E35D4(void *dst, void *src);
 extern void fn_801E3284(void *out, void *in, s32 arg2);
@@ -438,7 +438,7 @@ void setTransformZRotation(s32 transformObj, f32 angle) {
     m->x[5] = lbl_80562CEC; /* 0.0f */
     m->x[6] = lbl_80562CEC; /* 0.0f */
     m->x[7] = lbl_80562CEC; /* 0.0f */
-    m->x[8] = lbl_80562CE8; /* 1.0f */
+    m->x[8] = f32One2; /* 1.0f */
     fn_801E35D4((void *)transformObj, m);
 }
 #pragma pop
