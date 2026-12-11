@@ -254,12 +254,12 @@ copied:
 extern void *createSoundObject(int, int);
 extern float gDefaultScale;
 #pragma scheduling invalid_target
-/* Add a named sound to a container's list: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and a default float value. */ void addUISoundEntry(void *container, void *name, int resourceId, int flags) {
-    char *containerData = (char *)container;
+/* Add a named sound entry to the UIObjects manager's sound table: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and the default scale. */ /* Add a named sound to a container's list: copy the name (up to 32 chars), allocate the sound object for resourceId, then store it with flags and a default float value. */ void addUISoundEntry(void *mgr, void *soundName, int resourceId, int flags) {
+    char *containerData = (char *)mgr;
     int charBudget = 0x20;
     char *entry;
     char *dst;
-    char *src = (char *)name;
+    char *src = (char *)soundName;
     entry = *(char **)(containerData + 0xD9C) + (*(int *)(containerData + 0xDA0))++ * 0x2C;
     dst = entry;
     goto copy;
