@@ -41,7 +41,7 @@ extern int  isGxTestOptionSet(void);
 extern int  isModelTestOptionSet(void);
 extern int  isPaHintOptionSet(void);
 extern int  isDirectToTrackOptionSet(void);
-extern void fn_8023B6B0(void);
+extern void runMenuLoopFrame(void);
 extern void fn_8024BE04(void);
 extern void fn_801E78A0(void);
 extern void shutdownRandomAndResources(void);
@@ -444,7 +444,7 @@ void ShutdownGameMenuSubsystems(void) {
     } else if (isDirectToTrackOptionSet() != 0) {
         fn_800052F8();
     } else {
-        fn_8023B6B0();
+        runMenuLoopFrame();
     }
     ShutdownGameMenuSubsystems();
     shutdownRandomAndResources();
