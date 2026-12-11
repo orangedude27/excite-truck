@@ -693,7 +693,7 @@ struct MessageWidget {
 };
 
 /* Handle a message control code: 0x6f advances the revealed-character count at +0x30 up to the string length at +0x2c, 0x20 rewinds it toward zero; both set the byte at +0x48. */
-int fn_8024D054(void *widget, int code) {
+int handleMessageControlCode(void *widget, int code) {
     int len;
     int count;
     switch (code) {
