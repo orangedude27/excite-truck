@@ -54,7 +54,7 @@ s32 fn_801E68D4(void) {
 /* Give a streaming buffer back to the anim buffer pool: clears the in-use flag of
  * the slot holding `buffer`, and reports "anim: release_buffer: unknown buffer %p"
  * (lbl_80339A20) when no slot holds it.  fn_801E68D4 takes the next free slot;
- * fn_801E6B98 releases the one an animation player was streaming into. */
+ * freeAnimPlayer releases the one an animation player was streaming into. */
 void fn_801E6924(s32 buffer) {
     s32* slot = lbl_80487CC0;
     s32 i;
@@ -175,7 +175,7 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
 /* Free an animation player object (the 0x73C-byte AnimPlayer fn_801E6A3C builds):
  * hand its streaming buffer slot back to the 8-slot pool, release its resource
  * entry and model handle, then return the object's memory to the allocator. */
-void fn_801E6B98(void* object) {
+void freeAnimPlayer(void* object) {
     /* Head of the animation player object built by fn_801E6A3C; the file's
        AnimPlayer typedef (further down) describes the whole 0x73C bytes. */
     struct AnimPlayerHead {
