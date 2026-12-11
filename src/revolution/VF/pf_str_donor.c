@@ -117,12 +117,14 @@ u16 VFiPFSTR_StrNumChar(struct PF_STR* p_str, u32 target) {
     return cnt;
 }
 
+/* Compare the text of p_str with the byte string s.  In OEM (byte) code mode the
+ * bytes are compared directly; otherwise each byte of s is converted to one
+ * Unicode unit by the volume's oem2unicode table and compared with p_str's units.
+ * Returns 0 when the texts are equal, otherwise the difference of the units that
+ * ended the comparison (both NUL, or the mismatching pair). */
 s32 VFiPFSTR_StrCmp(const struct PF_STR* p_str, const s8* s) {
-    u16 wc;
-    const u16* wp;
-    const s8* p1;  // Present in DWARF but unused here.
-    const s8* p2;  // Present in DWARF but unused here.
-    s32 ret;       // Present in DWARF but unused here.
+    u16 wc;          /* current byte of s, converted to one Unicode unit */
+    const u16* wp;   /* current unit of the (Unicode) text of p_str */
 
     if (p_str->code_mode == PF_STR_CODEMODE_OEM) {
         return VFipf_strcmp(p_str->p_head, s);
