@@ -59,7 +59,7 @@ static UINT8 *add_attr(UINT8 *p, tSDP_DISCOVERY_DB *p_db, tSDP_DISC_REC *p_rec,
                        UINT16 attr_id, tSDP_DISC_ATTR *p_parent_attr,
                        UINT8 nest_level);
 
-static UINT8 *sdpu_build_uuid_seq(UINT8 *p_out, UINT16 num_uuids,
+/* Serializes a UUID list into an SDP data-element sequence (seq header, length byte, then 16/32/128-bit UUID descriptors) and returns the next output byte. */ static UINT8 *sdpu_build_uuid_seq(UINT8 *p_out, UINT16 num_uuids,
                                   tSDP_UUID *p_uuid_list)
 {
 	UINT16 xx;
