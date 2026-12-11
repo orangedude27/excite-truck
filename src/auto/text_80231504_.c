@@ -787,7 +787,7 @@ void freeFontCache(void) {
      * before its texture resource, the block and its name copy are freed. */
     while (i < ((GTexCache *)gTexBlockCache)->count) {
         u8 *entry = gTexBlockCache + offset;
-        ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
+        ((void (*)(const char *, ...))Abend_Log)(lbl_803404FC, ((GTexCacheEntry *)entry)->name);
         freeTextureSlot(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
         freeNewArrayBlock(((GTexCacheEntry *)entry)->name);
