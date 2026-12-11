@@ -189,21 +189,26 @@ extern "C" s32 formatFlagNames(void *buffer, s32 capacity, s32 flags, const char
     return (s32)out;
 }
 #pragma scheduling on
+/* Interpolate two byte values by weight, bias by +/-0.5 to round to the nearest
+   integer, then clamp that integer to [0,255] and return it as a byte.  Used to
+   blend the channels of two packed colors (twin of lerpByteClamped). */
 extern "C" s32 lerpColorChannel(u32 from, u32 to, f32 weight) {
-    /* Interpolate two byte values by weight, bias by +/-0.5 to round to the
-       nearest integer, then clamp that integer to [0,255] and return it as a byte. */
+#define sZero lbl_805615D4  /* 0.0f */
+#define sHalf lbl_805615D0  /* 0.5f */
     s32 masked;
     s32 rounded;
     f32 adjusted;
     f32 value = (f32)from + weight * ((f32)to - (f32)from);
-    if (value < lbl_805615D4) {
-        adjusted = value - lbl_805615D0;
+    if (value < sZero) {
+        adjusted = value - sHalf;
     } else {
-        adjusted = lbl_805615D0 + value;
+        adjusted = sHalf + value;
     }
     rounded = (s32)adjusted;
     masked = rounded & ((-rounded & ~rounded) >> 31);
     return (u8)((masked < 0xFF) ? masked : 0xFF);
+#undef sZero
+#undef sHalf
 }
 
 extern "C" s32 countNamedItems(void *container, const char *name) {
