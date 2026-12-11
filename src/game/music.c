@@ -131,7 +131,7 @@ typedef struct MusicSlot {
     s32 buffer;  /* +0x04 stream buffer the sound plays from */
 } MusicSlot;
 
-extern char lbl_8055B578;
+extern char sMusicBufferTag;
 extern char lbl_8055B580;
 extern const char lbl_8033C278[];
 extern f32 lbl_80563290;
@@ -234,7 +234,7 @@ void initMusicSystem(void) {
        "music_volume" setting and the "Music" volume callback, then hook the
        music volume event handler. */
 #define MUSIC_SLOTS      gMusicSlots  /* two channels: {sound, buffer} */
-#define MUS_BUF_TAG      lbl_8055B578  /* "mus_buf" */
+#define MUS_BUF_TAG      sMusicBufferTag  /* "mus_buf" */
 #define DEFAULT_VOLUME   lbl_80563290  /* 0.7f */
 #define PLAY_FLAG        musicPlayFlag
 #define MUSIC_VOLUME     gMusicVolumeSetting
