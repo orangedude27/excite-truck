@@ -43,23 +43,23 @@ void Abend_Log(const char *, ...); /* formatted log/warning */
 #pragma unroll off
 #pragma scheduling invalid_target
 /* Initializes a buffer and an entry table, storing per-entry pointers into the buffer. */
-void *loadPoolCreate(void *self, s32 count, s32 stride) {
-    s32 *base = (s32 *)self;
-    s32 byteOffset;
-    s32 index;
+/* Initialize a load pool: allocate the data buffer (count * stride) and the 0x18-byte entry table, then give each entry its slice of the buffer. */ void *loadPoolCreate(void *pool, s32 count, s32 stride) {
+    s32 *words = (s32 *)pool;
+    s32 offset;
+    s32 i;
 
-    base[1] = count;
-    base[2] = stride;
-    base[0] = operatorNewArray(count * stride, (void *)&gLoadPoolBufferTag);
-    count = base[1];
-    base[3] = operatorNewArray(count * 0x18, gLoadPoolErrorMsgs);
-    for (index = 0, byteOffset = 0; index < base[1]; byteOffset += 0x18, index++) {
-        s32 *entry = (s32 *)((char *)base[3] + byteOffset);
-        entry[1] = base[0] + index * base[2];
+    words[1] = count;
+    words[2] = stride;
+    words[0] = operatorNewArray(count * stride, (void *)&gLoadPoolBufferTag);
+    count = words[1];
+    words[3] = operatorNewArray(count * 0x18, gLoadPoolErrorMsgs);
+    for (i = 0, offset = 0; i < words[1]; offset += 0x18, i++) {
+        s32 *entry = (s32 *)((char *)words[3] + offset);
+        entry[1] = words[0] + i * words[2];
         entry[0] = 0;
         entry[2] = 0;
     }
-    return self;
+    return pool;
 }
 #pragma use_lmw_stmw off
 /* Cancels any in-progress load/stream slots, frees pool buffers, and optionally deletes the pool. */
