@@ -71,7 +71,7 @@ void fn_801EFFF8(int wheel) {
 }
 
 int fn_801F0F18(int, int);
-int fn_801F0E88(int, int);
+int initDetachedWheelInstance(int, int);
 int operatorNew(int, void *);
 int fn_801F0DC0(int, int, int, int);
 float GetPlayerSpeed(int);
@@ -89,7 +89,7 @@ int fn_801F0008(void) {
 }
 
 int fn_801F0010(int modName, int wheel) {
-#define InitWheelInstance fn_801F0E88
+#define InitWheelInstance initDetachedWheelInstance
     /* Initialize a wheel instance with its mod name when one is supplied; return the instance. */
     int result = wheel;
     if (result != 0) {
@@ -249,7 +249,7 @@ typedef struct WheelModRecord {
 } WheelModRecord;
 
 /* One wheel of a car, as the module above attaches it (0x4C bytes, createWheelObject
- * allocates them).  fn_801F0DC0 and fn_801F0E88 fill one in for a car's wheel
+ * allocates them).  fn_801F0DC0 and initDetachedWheelInstance fill one in for a car's wheel
  * slot, fn_801F1878 registers it in the (car, wheel) table gWheelEntryTable, and
  * fn_801F0F78 writes its world matrix and spin angle every frame; drawWheelInstance
  * below hands the model to the model manager. */
@@ -259,7 +259,7 @@ typedef struct WheelInstance {
     /* 0x08 */ int carIndex;             /* the car this wheel hangs off */
     /* 0x0C */ int wheelIndex;           /* its wheel slot 0..3; 1 and 3 are mirrored, so their roll runs backwards */
     /* 0x10 */ int side;                 /* which side's model to draw, a WHEELMOD_SIDES index */
-    /* 0x14 */ unsigned char notRegistered; /* fn_801F0E88 leaves the wheel out of the table */
+    /* 0x14 */ unsigned char notRegistered; /* initDetachedWheelInstance leaves the wheel out of the table */
     /* 0x15 */ unsigned char pad15[3];
     /* 0x18 */ float matrix[12];         /* 3x3 rotation then the translation, as the model manager takes them */
     /* 0x48 */ float spinAngle;          /* radians to roll the model by */
@@ -785,7 +785,7 @@ int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
 }
 extern float lbl_80562F1C;
 #pragma dont_inline on
-int fn_801F0E88(int arg0, int arg1) {
+int initDetachedWheelInstance(int arg0, int arg1) {
     /* Initialize a wheel instance for an unregistered/detached wheel mod. */
     int mod = getOrCreateWheelMod((const char *)arg1);
     float zero = lbl_80562F1C;
