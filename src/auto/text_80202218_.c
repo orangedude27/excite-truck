@@ -111,7 +111,7 @@ void releaseModelHandle(int *handle) {
     index = 0;
     goto test;
 loop:
-    distanceSquared = PSVECSquareDistance(position, (const Vec *)((char *)gModpoolEntries + byteOffset));
+    distanceSquared = PSVECSquareDistance(position, (const Vec *)((char *)gModpoolEntryTable + byteOffset));
     if (distanceSquared < bestDistanceSq) {
         bestDistanceSq = distanceSquared;
         nearestIndex = index;
