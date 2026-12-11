@@ -29,7 +29,7 @@ void *createPanel(void)
   extern int lbl_8055A948;
   extern char sPanelVtable[];
   extern char lbl_80437D48[];
-  extern int lbl_8055E7BC;
+  extern int sPanelCount;
   void *p = fn_801284F8(0x278, &lbl_8055A948);
   if (p != 0)
   {
@@ -38,9 +38,9 @@ void *createPanel(void)
     *((char **) p) = sPanelVtable;
     *((int *) (((char *) p) + 0x1EC)) = 0;
     *((int *) (((char *) p) + 0x1F0)) = -1;
-    index = lbl_8055E7BC;
+    index = sPanelCount;
     *((void **) (lbl_80437D48 + (index * 4))) = p;
-    lbl_8055E7BC = ++index;
+    sPanelCount = ++index;
     *((int *) (((char *) p) + 0x214)) = fn_801C1BA4(4, 6, 2, lbl_80437D48, index);
   }
   return p;
@@ -89,7 +89,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern char s_floatEpsilon[];
   extern long long lbl_802F98D0[];
   extern char lbl_80437D48[];
-  extern int lbl_8055E7BC;
+  extern int sPanelCount;
   struct 
   {
     float sp8[3];
@@ -123,7 +123,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     struct SearchCtx { void **ptr; int cnt; } sc;
     int i;
     sc.ptr = (void **) lbl_80437D48;
-    sc.cnt = lbl_8055E7BC;
+    sc.cnt = sPanelCount;
     for (i = 0; i < sc.cnt; i++)
     {
       void *obj = *sc.ptr;
@@ -145,7 +145,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       struct SearchCtx { void **ptr; int cnt; } sc;
       int j;
       sc.ptr = (void **) lbl_80437D48;
-      sc.cnt = lbl_8055E7BC;
+      sc.cnt = sPanelCount;
       for (j = 0; j < sc.cnt; j++)
       {
         register void *obj = *sc.ptr;
@@ -706,15 +706,15 @@ float fn_801C0178(void) {
 extern void fn_801C1C7C(void *, int);
 extern void fn_80179EE8(void *, int);
 extern void fn_80128668(void *);
-extern int lbl_8055E7BC;
+extern int sPanelCount;
 extern char sPanelVtable[];
 /* Destructor-like cleanup: installs vtable, decrements ref count, tears down subobject at +0x214, runs base dtor, optionally frees. */
 void *fn_801C0180(void *self, int deleteFlag) {
     int refCount;
     if (self != 0) {
         *(void **)self = sPanelVtable;
-        refCount = lbl_8055E7BC;
-        lbl_8055E7BC = refCount - 1;
+        refCount = sPanelCount;
+        sPanelCount = refCount - 1;
         fn_801C1C7C(*(void **)((char *)self + 0x214), refCount);
         if (self != 0) fn_80179EE8(self, 0);
         if (deleteFlag > 0) fn_80128668(self);
