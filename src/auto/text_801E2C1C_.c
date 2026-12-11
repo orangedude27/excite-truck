@@ -10,7 +10,7 @@ typedef struct {
 
 extern f32 f32One2;
 extern f32 f32Zero3;
-extern void fn_801E35D4(void *dst, void *src);
+extern void setTransformMatrix(void *dst, void *src);
 extern void fn_801E3284(void *out, void *in, s32 arg2);
 extern void MRModel_SetInstanceTransform(s32 arg0, void *out);
 extern int sscanf(const char *, const char *, ...);
@@ -422,7 +422,7 @@ s32 fn_801E3534(s32 *p) {
 void setTransformZRotation(s32 transformObj, f32 angle) {
     /* Give the transform object (3x3 matrix at +0x08, translation at +0x2C) a
      * pure rotation by angle about the Z axis, [c s 0; -s c 0; 0 0 1], with
-     * zero translation; fn_801E35D4 installs the matrix and clears the
+     * zero translation; setTransformMatrix installs the matrix and clears the
      * translation. */
     f32 c;
     f32 s;
@@ -439,11 +439,11 @@ void setTransformZRotation(s32 transformObj, f32 angle) {
     m->x[6] = f32Zero3; /* 0.0f */
     m->x[7] = f32Zero3; /* 0.0f */
     m->x[8] = f32One2; /* 1.0f */
-    fn_801E35D4((void *)transformObj, m);
+    setTransformMatrix((void *)transformObj, m);
 }
 #pragma pop
 /* Copy 9 words from src to dst+0x8..0x28 and set dst+0x2C..0x34 to zero (f32Zero3). */
-void fn_801E35D4(void *arg0, void *arg1) {
+void setTransformMatrix(void *arg0, void *arg1) {
     f32 zero = f32Zero3;
     s32 *srcWords = (s32 *)arg1;
     s32 *dstWords = (s32 *)arg0;
