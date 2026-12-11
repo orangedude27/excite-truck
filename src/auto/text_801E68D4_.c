@@ -6,7 +6,7 @@ typedef signed char s8;
 typedef long s32;
 
 /* Drop a reference to a loaded resource (forwards to Resource_Release). */
-void fn_801E6CC4(void) {
+void releaseAnimDataRef(void) {
     Resource_Release();
 }
 

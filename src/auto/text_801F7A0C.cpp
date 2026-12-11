@@ -1977,7 +1977,7 @@ void fn_801FA138(void *);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 void fn_80128668(void);
 extern "C" void startAnimPlayer(void *, s32, f32);
-extern "C" void fn_801E6CC4(void *);
+extern "C" void releaseAnimDataRef(void *);
 extern "C" void freeAnimPlayer(void *);
 void EventUnInstallHandler(void *);
 void fn_80204020(void);
@@ -2014,7 +2014,7 @@ extern "C" void destroyStageAnimList(void **listHead) {
             startAnimPlayer(*(void **)((char *)node + 0x30), 0, gZero);
             itemPtr = node;
             for (index = 0; index < *(s32 *)((char *)node + 0x54); index++) {
-                fn_801E6CC4(*(void **)((char *)itemPtr + 0x34));
+                releaseAnimDataRef(*(void **)((char *)itemPtr + 0x34));
                 itemPtr = (char *)itemPtr + 4;
             }
             freeAnimPlayer(*(void **)((char *)node + 0x30));
