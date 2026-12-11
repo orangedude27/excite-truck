@@ -84,23 +84,23 @@ void *getCarDef(int index) {
 }
 
 #pragma scheduling invalid_target
-void *findCarDefById(int id) {
+/* Return the DriverInfo/car-def record whose id (+0x04) matches: search the fixed base table first, then the DAV-loaded table, defaulting to the first base record. */ void *findCarDefById(int carDefId) {
     /* Find 0x5C-byte entry by id at +0x04 in primary table, then fallback table; default to primary base. */
-    unsigned char *entry;
-    int i;
-    for (i = 0, entry = lbl_803577F0; i < (int)lbl_8055D554; entry += 0x5C, i++) {
-        if (id == *(int *)(entry + 4)) {
-            return lbl_803577F0 + i * 0x5C;
+    unsigned char *record;
+    int index;
+    for (index = 0, record = lbl_803577F0; index < (int)lbl_8055D554; record += 0x5C, index++) {
+        if (carDefId == *(int *)(record + 4)) {
+            return lbl_803577F0 + index * 0x5C;
         }
     }
     {
-        unsigned char *fallbackEntry;
-        unsigned char *fallbackBase;
-        int k = 0;
-        fallbackEntry = fallbackBase = lbl_8055D540;
-        for (k = 0; k < (int)lbl_8055D54C; fallbackEntry += 0x5C, k++) {
-            if (id == *(int *)(fallbackEntry + 4)) {
-                return fallbackBase + k * 0x5C;
+        unsigned char *davRecord;
+        unsigned char *davBase;
+        int davIndex = 0;
+        davRecord = davBase = lbl_8055D540;
+        for (davIndex = 0; davIndex < (int)lbl_8055D54C; davRecord += 0x5C, davIndex++) {
+            if (carDefId == *(int *)(davRecord + 4)) {
+                return davBase + davIndex * 0x5C;
             }
         }
         return lbl_803577F0;
