@@ -377,7 +377,7 @@ long fn_8017EAF4(long);
 long fn_8017EAFC(long);
 long fn_8017EB04(long);
 void fn_8017DEE0(void *, long, long, short, float);
-void fn_8017DA8C(void *body) {
+void resetBallBody(void *body) {
     /* Reset the ball body to its target's spawn position and clear movement/placement state. */
     float spawnPos[3];
     int enabled;
