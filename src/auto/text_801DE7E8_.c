@@ -76,7 +76,7 @@ struct SoundObject {
 /* Load popup resources into the popupId-th row (stride 0x1c) of gPopupTable:
  * load the "betalyt.val" message object into the PopupEntry text field (+0xC);
  * popup id 2 also registers "zonetex.tex" into the state field (+0x14). */
-void fn_801DE7E8(int popupId) {
+void loadPopupResources(int popupId) {
 #pragma opt_common_subs off
     extern char gPopupTable[];
     extern char lbl_803394B0[], lbl_803394BC[];
@@ -336,7 +336,7 @@ extern "C" void fn_801DEC18(void) {
     lbl_8055ADF4 = -1;
     lbl_8055ADF0 = -1;
     for (unsigned int k = 0; k < 9; k++)
-        fn_801DE7E8(k);
+        loadPopupResources(k);
 }
 #pragma pop
 
