@@ -8567,13 +8567,14 @@ extern "C" void *destroyRotImage(void *widget, s32 deleting) {
             releaseImageArt(imageHandle);
         *(volatile u32 *)((u8 *)widget + 0x244) = 0;
 
-            register void *self = widget;
+        register void *self = widget;
         Widget_dtor(self, 0);
         if (deleting > 0)
             freeCppObject(self);
     }
     return widget;
 }
+
 #undef freeCppObject
 
 extern "C" void buildEulerRotationMatrix(void *, f32 *, s32, f32, f32, f32);
