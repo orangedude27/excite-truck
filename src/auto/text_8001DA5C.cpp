@@ -893,7 +893,7 @@ extern "C" s32 fn_8001ED78(s32 object, s32 deleteFlag) {
 extern "C" s32 GetRacerCount(void);
 extern "C" char lbl_802FDE38[];
 extern "C" char sTimedOutText[];
-extern "C" char lbl_802FDE54[];
+extern "C" char sDisqualifiedText[];
 extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
 // The array label, typed virtual call, and fixed-arity cleanup call preserve the target instructions.
@@ -936,7 +936,7 @@ extern "C" void showTimeoutAndDisqualifiedPanes(void) {
     ((Pane*)targetPane)->set(paneText);
     ((void (*)(void))drawEntryText)();
 
-    paneText = lbl_802FDE54;
+    paneText = sDisqualifiedText;
     if (GetRacerCount() == 2)
         targetPane = betares2Layout;
     else
