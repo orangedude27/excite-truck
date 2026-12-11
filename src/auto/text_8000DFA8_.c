@@ -2698,36 +2698,24 @@ void fn_8000E874(s32 arg0) {
     getPictureHeight(lbl_80351214, a);
 }
 #pragma opt_common_subs reset
-/* get_center_item_scale: the draw scale of a DCIT center item of the given kind.
+/* The draw scale of a DCIT center item of the given kind.
  * With more than two racers every center item draws at 1.0; kinds 12 and 14 use
  * 1.5, kind 13 uses 1.8 and kind 11 uses 1.0.  Any other kind is a fatal error. */
 f32 getCenterItemScale(s32 itemKind) {
-    #define CENTER_SCALE_ONE   gFloatOne /* 1.0f */
-    #define CENTER_SCALE_LARGE gFloatOnePointFive /* 1.5f */
-    #define CENTER_SCALE_TALL  gFloatOnePointEight /* 1.8f */
-    #define sScaleAssertMsg    sCenterItemScaleAssertMsg /* "get_center_item_scale(%d) - not a center (DCIT_)" */
-    #define sPanic             Abend_Panic
-    #define sGetPlayerCount    GetRacerCount
-    if (sGetPlayerCount() > 2)
-        return CENTER_SCALE_ONE;
+    if (GetRacerCount() > 2)
+        return gFloatOne;
     switch (itemKind) {
     case 12:
-        return CENTER_SCALE_LARGE;
+        return gFloatOnePointFive;
     case 13:
-        return CENTER_SCALE_TALL;
+        return gFloatOnePointEight;
     case 14:
-        return CENTER_SCALE_LARGE;
+        return gFloatOnePointFive;
     default:
-        sPanic(&sScaleAssertMsg, itemKind);
+        Abend_Panic(&sCenterItemScaleAssertMsg, itemKind);
     case 11:
-        return CENTER_SCALE_ONE;
+        return gFloatOne;
     }
-    #undef CENTER_SCALE_ONE
-    #undef CENTER_SCALE_LARGE
-    #undef CENTER_SCALE_TALL
-    #undef sScaleAssertMsg
-    #undef sPanic
-    #undef sGetPlayerCount
 }
 
 /* Get the center-item color value for a DCIT menu item kind; invalid kinds log and return -1. */
