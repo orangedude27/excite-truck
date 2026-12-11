@@ -1941,6 +1941,10 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
 extern void EventUnInstallHandler(void *);
 extern void shutdownTerrainSolids(void);
 extern void fn_80128668(void);
+/* fn_80128668 is the game's C++ object free (MemFreeRing with allocation source 3).
+ * rename_symbol cannot take the name freeCppObject (already used elsewhere in the
+ * project), so alias it locally, as text_80179D08_.c and text_80218E98.cpp do. */
+#define freeCppObject fn_80128668
 extern void freeNewArrayBlock(void *);
 /* Stage-teardown counterpart of initStaticGobSubsystem: uninstalls the GOB-flag event
  * handler, runs the terrain-solids shutdown hook, frees the static-object list head and the
