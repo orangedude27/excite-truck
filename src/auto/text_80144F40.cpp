@@ -738,7 +738,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
 
 // One line of the game's on-screen text, as read from the level's text data
 // (see initBasicTextEntry / fillExtendedTextEntry, which fill it from the "name", "x", "y",
-// "elem_just", ... keys) and drawn by the fn_80145B50..fn_80145CF4 printers.
+// "elem_just", ... keys) and drawn by the fn_80145B50..drawArtEntry printers.
 struct TextEntry80145C08 {
     s32 id;            /* +0x00 "name" */
     f32 x;             /* +0x04 "x" */
@@ -834,7 +834,7 @@ extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
 #pragma processor 750
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void fn_80145CF4(void *__restrict entry, void *resource, u32 pictureIndex) {
+extern "C" void drawArtEntry(void *__restrict entry, void *resource, u32 pictureIndex) {
     /* Draws an entry's artwork: aspect-correct its scale (aspectCorrectWidth), flip Y
        into screen space (gameYToScreenY), resolve X by justification (gameXToScreenX),
        then hand the resource, position, scale and remaining entry fields to the
@@ -1953,7 +1953,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern "C" void hudDrawWidgetPair(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Resolve two virtual slots from arg0 (first() and second(arg2)); if both are non-null, forward them to fn_80145CF4 with arg3. */
+    /* Resolve two virtual slots from arg0 (first() and second(arg2)); if both are non-null, forward them to drawArtEntry with arg3. */
     class V {
     public:
         virtual void f0();
@@ -1967,13 +1967,13 @@ extern "C" void hudDrawWidgetPair(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     firstResult = ((V *)arg0)->first();
     secondResult = ((V *)arg0)->second(arg2);
     if (firstResult != 0 && secondResult != 0)
-        ((void (*)(void *, void *, u32))fn_80145CF4)((void *)firstResult, (void *)secondResult, (u32)arg3);
+        ((void (*)(void *, void *, u32))drawArtEntry)((void *)firstResult, (void *)secondResult, (u32)arg3);
 }
 
 #pragma push
 #pragma dont_inline on
 extern "C" void fn_801478E0(void *widget, s32 unused, s32 resource, s32 flags) {
-    /* Look up a text entry via the widget's vtable (slot 3); if found and a resource is provided, draw it with fn_80145CF4. */
+    /* Look up a text entry via the widget's vtable (slot 3); if found and a resource is provided, draw it with drawArtEntry. */
     class V {
     public:
         virtual void f0();
@@ -1983,13 +1983,13 @@ extern "C" void fn_801478E0(void *widget, s32 unused, s32 resource, s32 flags) {
     };
     s32 textEntry = ((V *)widget)->f3();
     if (textEntry != 0 && resource != 0)
-        fn_80145CF4((void *)textEntry, (void *)resource, (u32)flags);
+        drawArtEntry((void *)textEntry, (void *)resource, (u32)flags);
 }
 #pragma pop
 #pragma dont_inline on
 #pragma push
 extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Look up an object via arg0's vtable (slot f(arg2)); if arg1 and the result are non-null, forward them to fn_80145CF4. */
+    /* Look up an object via arg0's vtable (slot f(arg2)); if arg1 and the result are non-null, forward them to drawArtEntry. */
     class V {
     public:
         virtual void a();
@@ -2000,7 +2000,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     };
     s32 result = ((V *)arg0)->f(arg2);
     if (arg1 != 0 && result != 0)
-        fn_80145CF4((void *)arg1, (void *)result, (u32)arg3);
+        drawArtEntry((void *)arg1, (void *)result, (u32)arg3);
 }
 #pragma dont_inline reset
 #pragma pop
