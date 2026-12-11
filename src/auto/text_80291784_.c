@@ -175,7 +175,6 @@ void fn_802919AC(void *list) {
 #define querySun  gSunQueryKey
 #define keyRadius lbl_8055C938
 #define kBurstTex lbl_80349158
-#define gSunFlare gSunFlareEffect
 #define kZero     lbl_80564484
 #define kFadeStep lbl_80564490
 #define getFloat  f8
