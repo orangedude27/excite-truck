@@ -75,8 +75,8 @@ void fn_80039FC4(int arg0) {
 }
 
 /* NAND async step: open/create /shared2/test/dvderror.dat, or report failure via the registered callback. */
-void cbForNandCreateFile(int result) {
-    if (result == 0 || result == -6) {
+/* Completion callback for NANDPrivateCreateAsync of /shared2/test/dvderror.dat: on success (0) or already-exists (-6), open the file for writing via NANDPrivateOpenAsync; report failure (2) through the registered callback if any step fails. */ void cbForNandCreateFile(int createResult) {
+    if (createResult == 0 || createResult == -6) {
         if (NANDPrivateOpenAsync(sDvderrorPath, sNandDvderrorFileInfo, 2, fn_80039FC4, sNandDvderrorCmdBlock) != 0 &&
             sNandErrorReportCallback != 0) {
             sNandErrorReportCallback(2, 0);
