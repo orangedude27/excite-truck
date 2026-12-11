@@ -360,12 +360,12 @@ static u8 rotateRight8(u8 src, u8 rot)
     return ret;
 }
 
-static u8 rol(u8 src, u8 rol)
+static u8 rotateLeft8(u8 src, u8 rot)
 {
     u8 ret;
     u8 rl;
 
-    rl = (u8)(rol % 8);
+    rl = (u8)(rot % 8);
     ret = (u8)(src << rl | src >> (8 - rl));
 
     return ret;
