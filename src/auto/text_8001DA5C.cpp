@@ -919,29 +919,29 @@ extern "C" s32 fn_8001EE14(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* Show "timed_out" and "disqualified" result panes on the active UI object, refreshing after each. */
+/* Show the "timed_out" and "disqualified" result panes on the active UI layout (2-player layout when two racers), redrawing the entry text after each. */
 extern "C" void showTimeoutAndDisqualifiedPanes(void) {
-    class Pane {
+    class ResultPane {
     public:
         virtual void v0();
-        virtual void set(void*);
+        virtual void setText(void*);
     };
-    void* paneText = sTimedOutText;
-    void* targetPane;
+    void* entryText = sTimedOutText;
+    void* layout;
 
     if (GetRacerCount() == 2)
-        targetPane = betares2Layout;
+        layout = betares2Layout;
     else
-        targetPane = betaresLayout;
-    ((Pane*)targetPane)->set(paneText);
+        layout = betaresLayout;
+    ((ResultPane*)layout)->setText(entryText);
     ((void (*)(void))drawEntryText)();
 
-    paneText = sDisqualifiedText;
+    entryText = sDisqualifiedText;
     if (GetRacerCount() == 2)
-        targetPane = betares2Layout;
+        layout = betares2Layout;
     else
-        targetPane = betaresLayout;
-    ((Pane*)targetPane)->set(paneText);
+        layout = betaresLayout;
+    ((ResultPane*)layout)->setText(entryText);
     ((void (*)(void))drawEntryText)();
 }
 
