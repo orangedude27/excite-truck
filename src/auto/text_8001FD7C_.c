@@ -73,7 +73,7 @@ extern int lbl_80558D84;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
 extern int sTipsArtSetMain;
-extern int lbl_8055D658;
+extern int sTipsArtSetAlt;
 extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
@@ -187,7 +187,7 @@ void fn_8001FD7C(void) {
     sTipsFontMain = loadFontTexture(p->f1);
     sTipsFontAlt = loadFontTexture(p->f2);
     sTipsArtSetMain = ArtSetGet(p->f3);
-    lbl_8055D658 = ArtSetGet(p->f4);
+    sTipsArtSetAlt = ArtSetGet(p->f4);
     lbl_80558D78 = RegisterTextureByName(p->f5, 0);
     lbl_80558D7C = RegisterTextureByName(p->f6, 0);
     lbl_80558D80 = RegisterTextureByName(p->f7, 0);
@@ -212,8 +212,8 @@ void releaseTipsOverlayResources(void) {
     sTipsFontAlt = 0;
     releaseArtSet(sTipsArtSetMain);
     sTipsArtSetMain = 0;
-    releaseArtSet(lbl_8055D658);
-    lbl_8055D658 = 0;
+    releaseArtSet(sTipsArtSetAlt);
+    sTipsArtSetAlt = 0;
 }
 
 /* Restart action on the tips/results overlay: pause it, stamp the pause time, then request a physics restart. */
@@ -254,7 +254,7 @@ extern int lbl_80558D84;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
 extern int sTipsArtSetMain;
-extern int lbl_8055D658;
+extern int sTipsArtSetAlt;
 extern void WaitForNamedResource(void*);
 extern int loadFontTexture(void*);
 extern int ArtSetGet(void*);
@@ -736,7 +736,7 @@ void fn_800209A0(int arg0, float arg1)
     alpha |= 0xFF0000 | 0xFFFF;
     f25b = (lbl_805604FC * lbl_80560520) - lbl_80560524;
     f26b = (((f32) sScreenWidth) * (g * lbl_8056051C)) - lbl_80560528;
-    fn_80011280(alpha, lbl_8055D658, f26b, f25b, lbl_8056052C);
+    fn_80011280(alpha, sTipsArtSetAlt, f26b, f25b, lbl_8056052C);
     if (lbl_8055D671 == 0)
     {
       initLocalizedMessage(&lbl_8035BAF0, &base[0x1a8]);
@@ -785,7 +785,7 @@ void fn_800209A0(int arg0, float arg1)
 
     alpha = ((arg0 * 0xC0) / 255) << 24;
     alpha |= 0xFF0000 | 0xFFFF;
-    fn_80011280(alpha, lbl_8055D658, f24, lbl_8056050C, lbl_80560540);
+    fn_80011280(alpha, sTipsArtSetAlt, f24, lbl_8056050C, lbl_80560540);
     svals[0] = lbl_802ED850[0];
     svals[1] = lbl_802ED850[1];
     svals[2] = lbl_802ED850[2];
