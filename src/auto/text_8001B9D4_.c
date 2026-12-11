@@ -949,28 +949,28 @@ extern void releaseValueFile(void *);
 extern int fn_80128668();
 /* Shut down the statistics subsystem: close config, release descriptor/buffer, clear and free per-slot records, then drop the stat buffer. */
 void shutdownStatSaveSystem(void) {
-    void **slotPtr;
-    s32 i;
+    void **slotCursor;
+    s32 slotIndex;
 
     releaseValueFile(gStatConfigManager);
     fn_80128668(gStatArchiveDesc);
-    slotPtr = gStatSlots;
-    i = 0;
+    slotCursor = gStatSlots;
+    slotIndex = 0;
     do {
-        void *slot = *slotPtr;
-        if (slot == 0) {
+        void *statSlot = *slotCursor;
+        if (statSlot == 0) {
         } else {
-            if (slot == 0) {
+            if (statSlot == 0) {
             } else {
-                ((s32 *)slot)[0] = 0;
-                ((s32 *)slot)[1] = 0;
-                ((s32 *)slot)[2] = 0;
+                ((s32 *)statSlot)[0] = 0;
+                ((s32 *)statSlot)[1] = 0;
+                ((s32 *)statSlot)[2] = 0;
             }
             fn_80128668();
         }
-        i++;
-        slotPtr++;
-    } while (i < 4);
+        slotIndex++;
+        slotCursor++;
+    } while (slotIndex < 4);
     fn_80128668(gStatBuffer);
     gStatBuffer = 0;
 }
