@@ -4,9 +4,12 @@ extern void findInputBindingByName(void *, const char *);
 // split_file divides it into the game's real files (file_status shows its range).
 extern const char *lbl_802F9588[];
 struct Entry_801A75B4 { const char *name; char pad[20]; };
-typedef struct F801A9050Zero {
+/* A control binding's name text in the options code's int-sized buffer:
+ * 8 words = 0x20 bytes, enough for any InputBinding display name. */
+typedef struct InputBindingName {
     int words[8];
-} F801A9050Zero;
+} InputBindingName;
+typedef InputBindingName F801A9050Zero; /* temporary alias, dropped once the use site is renamed */
 extern float fn_801A7F98();
 extern float lbl_80562458;
 extern const float lbl_80562468;
