@@ -2122,7 +2122,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
 extern "C" int allActiveZoneEntriesExpired(void *self) {
     /* ZoneMaster (vtable lbl_8032CAF0, slot 0x24): return 1 once every entry
        flagged active (byte at +0x118 of each 0x12C-byte record in the table at
-       +0xB8) fails its timer check - fn_8013FD20, vtable slot 0x20, which answers
+       +0xB8) fails its timer check - zoneEntryNotExpired, vtable slot 0x20, which answers
        0 when the record is timed (+0x11C) while the zone timer (+0x74/+0x78) is
        not running.  The number of entries to satisfy is the +0x130 count taken
        when the table was built; returns 0 while any active entry is still ok. */
@@ -2146,7 +2146,7 @@ extern "C" int allActiveZoneEntriesExpired(void *self) {
     return 0;
 }
 #pragma scheduling on
-extern "C" s32 fn_8013FD20(const void *arg0, s32 index) {
+extern "C" s32 zoneEntryNotExpired(const void *arg0, s32 index) {
     /* True unless the entry at `index` in this object's record array (records of
      * 0x12C bytes, base at +0xB8) is flagged timed (+0x11C) while the object's
      * timer is not running.  The timer counts a duration in seconds (+0x74) from
