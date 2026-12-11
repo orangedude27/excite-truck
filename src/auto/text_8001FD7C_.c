@@ -58,7 +58,7 @@ extern int lbl_8055D640;
 #define GetTimeMs      KERNEL_GetTimeMs
 #define RestartPhysics fn_80176734 /* reset the physics fader / pending command to restart the race */
 extern unsigned char gLoadingTextMade;
-extern int lbl_8055D64C;
+extern int sTipsFontMain;
 extern unsigned int cacheGeneration;
 extern float lbl_805604A8;
 extern float lbl_805604AC;
@@ -184,7 +184,7 @@ extern void startTipsOverlay(void);
 void fn_8001FD7C(void) {
     struct cfg_t* p = (struct cfg_t*) s_tipsConfig;
     WaitForNamedResource(p);
-    lbl_8055D64C = loadFontTexture(p->f1);
+    sTipsFontMain = loadFontTexture(p->f1);
     lbl_8055D650 = loadFontTexture(p->f2);
     lbl_8055D654 = ArtSetGet(p->f3);
     lbl_8055D658 = ArtSetGet(p->f4);
@@ -206,8 +206,8 @@ void releaseTipsOverlayResources(void) {
     lbl_80558D78 = -2;
     releaseTextureRef(lbl_80558D7C);
     lbl_80558D7C = -2;
-    releaseFontBlock(lbl_8055D64C);
-    lbl_8055D64C = 0;
+    releaseFontBlock(sTipsFontMain);
+    sTipsFontMain = 0;
     releaseFontBlock(lbl_8055D650);
     lbl_8055D650 = 0;
     releaseArtSet(lbl_8055D654);
@@ -699,8 +699,8 @@ void fn_800209A0(int arg0, float arg1)
   drawTexturedQuad(lbl_80558D7C, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
   fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
-  drawTextLine(s_eventNameText, lbl_8055D64C, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
-  drawTextLine(s_eventSubtextId, lbl_8055D64C, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
+  drawTextLine(s_eventNameText, sTipsFontMain, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
+  drawTextLine(s_eventSubtextId, sTipsFontMain, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
   if ((s_eventIsTutorial == 0) && (s_isNonExciteEvent != 0))
   {
     g = lbl_805604D8;
@@ -746,8 +746,8 @@ void fn_800209A0(int arg0, float arg1)
     {
       fn_80131318();
     }
-    getTextWidth(lbl_8055D64C, lbl_8035BAF0.f4, lbl_805604B8);
-    Text_drawWordWrapped(s_tipTextId, lbl_8055D64C, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
+    getTextWidth(sTipsFontMain, lbl_8035BAF0.f4, lbl_805604B8);
+    Text_drawWordWrapped(s_tipTextId, sTipsFontMain, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
   }
   if (((s_eventIsTutorial == 0) && ((((((s_isNonExciteEvent & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) == 0)) && (getRecordEntryCount() == 1))
   {
@@ -931,10 +931,10 @@ void fn_800209A0(int arg0, float arg1)
       {
         float f23;
         f23 = f27 - (f26 * (((f32) i) - f25));
-        drawTextLine(textId, lbl_8055D64C, color, 0x11, f29 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
+        drawTextLine(textId, sTipsFontMain, color, 0x11, f29 + f24, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
         if (svals[i] != 8)
         {
-          drawTextLine((int) buf, lbl_8055D64C, color, 0x12, (f28 + f24) - f29, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
+          drawTextLine((int) buf, sTipsFontMain, color, 0x12, (f28 + f24) - f29, f23, lbl_8056054C, lbl_805604B4, lbl_805604B8);
         }
         else
         {
@@ -980,7 +980,7 @@ extern char lbl_802FE374[], lbl_802FE398[]; /* those two prompts' "Page:Element"
 #define OVERLAY_ACTIVE  lbl_8055D644 /* the tips/results overlay is being shown */
 #define CONTINUE_MADE   lbl_8055D672 /* the "PRESS_TO_CONTINUE" text was built */
 #define OPTIONS_MADE    lbl_8055D673 /* the "PRESS_FOR_OPTIONS" text was built */
-#define UI_FONT         lbl_8055D64C /* the "uifnt_o.gtx" font fn_8001FD7C opened */
+#define UI_FONT         sTipsFontMain /* the "uifnt_o.gtx" font fn_8001FD7C opened */
 #define FONT_SET        cacheGeneration /* id of the font set loaded right now */
 extern unsigned char lbl_8055D672, lbl_8055D673;
 extern float lbl_80560554, lbl_80560500, lbl_80560558, lbl_8056055C;
@@ -1281,5 +1281,5 @@ void drawTipsLoadingText(int color) {
     if (gTipsLoadingText.resolvedFor != cacheGeneration) {
         fn_80131318(&gTipsLoadingText);
     }
-    drawTextLine(gTipsLoadingText.text, lbl_8055D64C /* UI_FONT */, color, 0x12, lbl_805604A8 /* 230.0f */, lbl_805604AC /* -194.0f */, lbl_805604B0 /* 0.7333333f */, lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
+    drawTextLine(gTipsLoadingText.text, sTipsFontMain /* UI_FONT */, color, 0x12, lbl_805604A8 /* 230.0f */, lbl_805604AC /* -194.0f */, lbl_805604B0 /* 0.7333333f */, lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
 }
