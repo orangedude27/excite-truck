@@ -29,7 +29,7 @@ void *fn_8023E5A8(void) {
 
 extern void *operatorNew(int, const char *);
 extern int fn_8022D228(int, int);
-extern void fn_8022D350(int, void *, int);
+extern void stringListAppend(int, void *, int);
 extern void fn_8022D2BC(int, int);
 extern int strlen(const char *);
 extern void fn_8023F870(void);
@@ -67,7 +67,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
     if (handle != 0)
         handle = ((int (*)(int, int, int))fn_8022D228)(handle, 14, 0x20);
     for (i = 0; i < 14; i++)
-        fn_8022D350(handle, &lbl_8055BC98, 0);
+        stringListAppend(handle, &lbl_8055BC98, 0);
 
     values[7] = 8;
     values[9] = 0;

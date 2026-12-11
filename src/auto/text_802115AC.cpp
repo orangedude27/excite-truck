@@ -15,7 +15,7 @@ extern "C" void fn_8022A5E4(void);
 extern "C" void fn_80216710(void);
 extern "C" s32 ArtSetGet(const char *);
 extern "C" void *fn_8022D228(void *, s32, s32);
-extern "C" void fn_8022D350(s32, const char *, s32);
+extern "C" void stringListAppend(s32, const char *, s32);
 extern "C" void *uiCreateTable(void *, s32, s32, s32 *);
 extern "C" void UITable_WriteCell(s32, s32, s32, const char *, s32);
 extern "C" void *fn_8022DB50(void *, const char *, const char *, s32, s32);
@@ -363,11 +363,11 @@ extern "C" void fn_80211690(s32 arg0) {
             sprintf(buf58, base + 0x17C, i + 1);
             k = (i % 4) - 1;
             if (k < 0) k = 0;
-            fn_8022D350(lbl_8055EF24, buf58, k);
+            stringListAppend(lbl_8055EF24, buf58, k);
         }
         for (i = 0; i < 8; i++) {
             sprintf(buf38, base + 0x188, i);
-            fn_8022D350(lbl_8055EF28, buf38, i * 4);
+            stringListAppend(lbl_8055EF28, buf38, i * 4);
         }
         sp8 = lbl_80563430;
         p = operatorNew(0x30, base + 0x194);

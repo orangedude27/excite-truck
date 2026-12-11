@@ -15,7 +15,7 @@ extern void gameStrcat(void *);
 extern void *operatorNew(int, void *);
 extern void *fn_802439E8(void *, char *, int);
 extern void fn_8022D228(void *, int, int);
-extern void fn_8022D350(void *, void *, int);
+extern void stringListAppend(void *, void *, int);
 extern void fn_8022D2BC(void *, int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8023FA9C(void);
@@ -88,7 +88,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     fn_8022D228(buf, 10, 0x20);
     i = 0;
     do {
-        fn_8022D350(buf, s + 0x20, 0);
+        stringListAppend(buf, s + 0x20, 0);
         i++;
     } while (i < 10);
     menu.entries[0].label = &lbl_8055BAC0;
