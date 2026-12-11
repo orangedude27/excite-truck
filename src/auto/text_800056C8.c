@@ -1560,7 +1560,7 @@ extern s32 drawAllPlayerHuds(void);
 extern s32 reservedNoOp0(void);
 extern s32 reservedNoOp1(void);
 extern s32 getControlScheme(void);
-extern s32 fn_800053CC(void);
+extern s32 drawPadDebugMarker(void);
 extern s32 updateTipsOverlayFade(void);
 #pragma dont_inline fn_800057BC
 /* Scene update for frames with no active UI screen: caches the game state,
@@ -1599,7 +1599,7 @@ done:
     reservedNoOp0();
     reservedNoOp1();
     if (getControlScheme() == 3) {
-        fn_800053CC();
+        drawPadDebugMarker();
     }
     drawPaTimingHint();
     flushQueuedDrawing();

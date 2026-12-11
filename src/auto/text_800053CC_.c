@@ -31,7 +31,7 @@ extern s32 isPlayerOutOfRace(s32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_800053CC(void) {
+void drawPadDebugMarker(void) {
     /* If a player-0 state record is available, compute the squared magnitude of
        its first two floats and queue a small blue debug marker at (300*x, 200*y). */
     float buf[25];
