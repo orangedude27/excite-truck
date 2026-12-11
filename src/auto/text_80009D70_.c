@@ -347,21 +347,21 @@ void fn_8000AB44(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void setupRaceEntryState(void* arg0, s32 arg1) {
-    /* Sets up per-entry UI/resource state from arg1, runs per-slot init callbacks, then loads overlays and initializes pre-race/track music for arg0. */
+void setupRaceEntryState(void* track, s32 entryData) {
+    /* Sets up per-entry UI/resource state from entryData, runs per-slot init callbacks, then loads overlays and initializes pre-race/track music for track. */
     char* p;
     s32 i;
     loadTrackResources();
-    queueTrackEffectResources(arg0);
-    copyRaceEntryKeys(arg0, (void*)arg1);
-    p = (char*)arg0 + 0x64;
-    for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
+    queueTrackEffectResources(track);
+    copyRaceEntryKeys(track, (void*)entryData);
+    p = (char*)track + 0x64;  /* first car-name entry */
+    for (i = 0; i < ((s32*)track)[0x3E0 / 4]; i++) {
         loadCarEffectSet(p);
         p += 0x78;
     }
-    queueResourceSetTocLoad(&sOverlaysResName);
-    musicPreRaceSetup(arg0);
-    fn_802103B8(arg0);
+    queueResourceSetTocLoad(sOverlaysResName);
+    musicPreRaceSetup(track);
+    fn_802103B8(track);
 }
 #pragma pop
 void fn_8000ABE0(void *object) {
