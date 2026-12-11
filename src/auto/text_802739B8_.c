@@ -3,7 +3,7 @@
 
 #pragma push
 #pragma scheduling 603
-extern char lbl_8049A258[];
+extern char gRegionGroups[];
 extern float lbl_8055F538;
 extern float lbl_8055F540, lbl_8055F544, lbl_8055F560;
 extern float lbl_80563FA0, lbl_80563FA4, lbl_80563F9C;
@@ -21,7 +21,7 @@ extern void fn_80273A88(void);
 #pragma scheduling generic
 #pragma opt_propagation off
 void fn_802739B8(void) {
-    char *base = lbl_8049A258;
+    char *base = gRegionGroups;
     fn_8000D838(&lbl_8055F538);
     lbl_8055F540 = lbl_80563FA0;
     lbl_8055F544 = lbl_80563FA4;

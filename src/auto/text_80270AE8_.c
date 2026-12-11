@@ -91,7 +91,7 @@ extern void samplePathAtDistance(void **, void *, float);
 void fn_8027156C();
 #pragma push
 #pragma small_data off
-extern unsigned char lbl_8049A258[];
+extern unsigned char gRegionGroups[];
 #pragma pop
 #pragma push
 #pragma small_data off
@@ -747,7 +747,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
         char pad5770[0x10];
         Zone zones[1];
     };
-    Table *tbl = (Table *)lbl_8049A258;
+    Table *tbl = (Table *)gRegionGroups;
     char *cam;
     Ent *e;
     int arg;
@@ -1704,7 +1704,7 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
 
 #pragma scheduling invalid_target
 void fn_80273354(void) {
-    unsigned char *ptr = lbl_8049A258;
+    unsigned char *ptr = gRegionGroups;
     memset(ptr, 0, 0x64);
     *(int *)(ptr + 0x1C) = 1;
     *(int *)(ptr + 0x18) = 0;
@@ -1751,7 +1751,7 @@ void fn_802733F4(void *arg0) {
     idx = eventTypeToRegionGroup(*(int *)((char *)arg0 + 0x10));
     if (idx == 6)
         goto clear;
-    rec = lbl_8049A258 + idx * 0x14;
+    rec = gRegionGroups + idx * 0x14;
     v = *(int *)(rec + 0xC) + 1;
     *(int *)(rec + 0xC) = v;
     lim = *(int *)(rec + 0x8);
@@ -1833,7 +1833,7 @@ int getEventRegionFlags(int eventType) {
     if (lbl_8055F480 != 0) {
         flags |= 8;
     } else if (group != 6 && group != 0) {
-        entry = (RegionGroup *)(lbl_8049A258 + group * 0x14);
+        entry = (RegionGroup *)(gRegionGroups + group * 0x14);
         record = (RegionRecord *)(lbl_80346BA0 + (entry->cursor + entry->start) * 0x28);
         if (record->flag24 == 0)
             flags |= 1;
@@ -1885,7 +1885,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern void fn_80273BD0(void);
   extern void fn_80274268(void);
   extern void Abend_Log(const char *, ...);
-  extern unsigned char lbl_8049A258[];
+  extern unsigned char gRegionGroups[];
   extern u8 lbl_80346BA0[];
   extern char lbl_80347310[];
   extern float lbl_80563F48;
@@ -1895,7 +1895,7 @@ void fn_80273604(void *arg0, s32 arg1)
   u8 *table;
   u8 *state;
   s32 kind;
-  table = ((u8 *) (&lbl_8049A258)) + (arg1 * 0x14);
+  table = ((u8 *) (&gRegionGroups)) + (arg1 * 0x14);
   state = lbl_80346BA0 + (((*((s32 *) (table + 4))) + (*((s32 *) (table + 0xC)))) * 0x28);
   kind = *((s32 *) state);
   switch (kind)
@@ -2003,7 +2003,7 @@ void fn_80273604(void *arg0, s32 arg1)
       s32 other = eventTypeToRegionGroup(*((s32 *) (((u8 *) arg0) + 4)));
       if (((other != 6) && (other != 0)) && (other != arg1))
       {
-        u8 *otherTable = ((u8 *) (&lbl_8049A258)) + (other * 0x14);
+        u8 *otherTable = ((u8 *) (&gRegionGroups)) + (other * 0x14);
         u8 *otherState = lbl_80346BA0 + (((*((s32 *) (otherTable + 4))) + (*((s32 *) (otherTable + 0xC)))) * 0x28);
         fn_802704D0(*((s32 *) state), *((s32 *) otherState), arg0, *((s32 *) (otherTable + 4)));
       }
@@ -2042,7 +2042,7 @@ extern char cameraSlotTable[];
 #pragma pop
 #pragma push
 #pragma small_data off
-extern unsigned char lbl_8049A258[];
+extern unsigned char gRegionGroups[];
 #pragma pop
 extern int cameraSlotCount;
 extern f32 lbl_80563E78;

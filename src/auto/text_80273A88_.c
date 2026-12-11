@@ -88,7 +88,7 @@ int fn_80273B08(int object, int deleteFlag) {
 }
 
 /* Empty per-element constructor callback for the 200-record, 0x60-byte pool at
-   lbl_8049A258+0x70, registered through fn_8002F53C by fn_802739B8; the records
+   gRegionGroups+0x70, registered through fn_8002F53C by fn_802739B8; the records
    need no initialization, so this does nothing. */
 void fn_80273B48(void) {
 }
