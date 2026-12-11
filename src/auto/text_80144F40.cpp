@@ -2343,17 +2343,21 @@ extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
 
 extern "C" void fn_80011280(s32, s32, f64, f64, f32, f32);
 #pragma scheduling invalid_target
-extern "C" void drawUiFrameArtSet(void *__restrict arg0, s32 arg1, s32 arg2) {
-    /* Compute transformed coordinates/scales from state at arg0 and forward to fn_80011280. */
-    f32 temp_f31;
-    f32 temp_f30;
-    f32 yScale = *(f32 *)((u8 *)arg0 + 0x10);
-    s32 mode = *(s32 *)((u8 *)arg0 + 0xC);
-    temp_f30 = aspectCorrectWidth(mode, yScale);
-    temp_f31 = gameYToScreenY(*(f32 *)((u8 *)arg0 + 0x8));
-    f32 x = *(f32 *)((u8 *)arg0 + 0x4);
-    s32 xMode = *(s32 *)((u8 *)arg0 + 0xC);
-    ((void (*)(s32, s32, f64, f64, f32, f32))fn_80011280)(arg1, arg2, ((f64 (*)(s32, f32))gameXToScreenX)(xMode, x), temp_f31, temp_f30, *(f32 *)((u8 *)arg0 + 0x14));
+extern "C" void drawUiFrameArtSet(void *__restrict style, s32 color, s32 artSet) {
+    /* Draw the 9-slice frame of art set `artSet`, tinted with packed colour `color`,
+     * over the 2D style box at `style`: the width is aspect-corrected when the mode's
+     * 0x20 flag is set, the position goes through the letterbox/widescreen transforms
+     * (gameXToScreenX/gameYToScreenY), then the frame drawer lays the art set's nine
+     * pictures over the box. */
+    f32 screenY;
+    f32 scaledWidth;
+    f32 width = *(f32 *)((u8 *)style + 0x10);
+    s32 mode = *(s32 *)((u8 *)style + 0xC);
+    scaledWidth = aspectCorrectWidth(mode, width);
+    screenY = gameYToScreenY(*(f32 *)((u8 *)style + 0x8));
+    f32 x = *(f32 *)((u8 *)style + 0x4);
+    s32 placeMode = *(s32 *)((u8 *)style + 0xC);
+    ((void (*)(s32, s32, f64, f64, f32, f32))fn_80011280)(color, artSet, ((f64 (*)(s32, f32))gameXToScreenX)(placeMode, x), screenY, scaledWidth, *(f32 *)((u8 *)style + 0x14));
 }
 #pragma scheduling on
 
