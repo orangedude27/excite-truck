@@ -755,7 +755,7 @@ extern void GXCallDisplayList(void *, unsigned int);
 extern void PSMTXScale(float (*)[4], float, float, float);
 extern int gxAllocDisplayListBuffer();
 extern void fn_802D0E48(int);
-extern void fn_802D2ED8(int, int);
+extern void gxLoadLightPosMtx(int, int);
 extern void fn_802D2F70(int);
 extern void gxLoadTexMtx(void *, int);
 extern void drUpdateDisplayList(void *);
@@ -869,7 +869,7 @@ void fn_802DC8B4(void)
         *colorOut = 0xFFFFFF00U | ((unsigned char) c);
         coordOut[0] = temp_f31 + ((*((float *) (r + 0x24))) / temp_f30);
         coordOut[1] = temp_f31 + ((*((float *) (r + 0x2C))) / temp_f30);
-        fn_802D2ED8((int) r, i);
+        gxLoadLightPosMtx((int) r, i);
         byteOffset += 0x34;
         colorOut++;
         coordOut += 2;
@@ -987,7 +987,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                     *colorOut = 0xFFFFFF00U | (unsigned char)c;
                     coordOut[0] = temp_f31 + *(float *)(r + 0x24) / temp_f30;
                     coordOut[1] = temp_f31 + *(float *)(r + 0x2C) / temp_f30;
-                    fn_802D2ED8((int)r, i);
+                    gxLoadLightPosMtx((int)r, i);
                     byteOffset += 0x34;
                     colorOut++;
                     coordOut += 2;

@@ -18,7 +18,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern unsigned long lbl_8055FD44;
 extern int gViFrameCount;
 extern unsigned char gFadeMode;
-#pragma dont_inline fn_802D2ED8
+#pragma dont_inline gxLoadLightPosMtx
 #pragma dont_inline GXReinit
 #pragma dont_inline gxLoadTexMtx1
 extern int gXfbBlock[];
@@ -108,7 +108,7 @@ extern int lbl_802FACB0[6];
 extern void *gEnvMapTexRecord;
 extern unsigned char gZQueryPool[];
 extern char sVisQueryStillInUseMsg[];
-extern void fn_802D2ED8(int, int);
+extern void gxLoadLightPosMtx(int, int);
 // Render request block (0x804C5700, 16 bytes). The scene sets a field and marks
 // the request pending; gxApplyRenderRequest compares it with the applied copy at
 // 0x804C9930 and rebuilds the GX pipeline for the new mode.
@@ -3017,7 +3017,7 @@ void* getCurrentRenderMode(void) {
 #undef renderMode
 }
 
-/* Lighting transform state used by fn_802D2ED8 (driven by the CPU-light pass in
+/* Lighting transform state used by gxLoadLightPosMtx (driven by the CPU-light pass in
  * cpulight.c).  A light record is a 3x3 rotation matrix at +0x00 followed by its
  * world position at +0x24; records are 0x34 bytes apart.
  *   GX_LIGHT_XF_MTX   3x4 matrix lights are transformed by (the current view
@@ -3036,7 +3036,7 @@ void* getCurrentRenderMode(void) {
 #define GX_XF_INDEX       lbl_8055FD8C
 
 #pragma dont_inline on
-void fn_802D2ED8(int light, int index) {
+void gxLoadLightPosMtx(int light, int index) {
     /* Transform one point light into the current view space and load it into GX
      * position-matrix slot index*3.  `light` points at a light record (3x3
      * rotation at +0x00, world position at +0x24).  Its position is transformed
@@ -3060,9 +3060,9 @@ void fn_802D2ED8(int light, int index) {
 #pragma dont_inline off
 
 /* Load the primary (slot 0) point light: forwards the light record to
- * fn_802D2ED8 with index 0, which also marks the XF state dirty. */
+ * gxLoadLightPosMtx with index 0, which also marks the XF state dirty. */
 void fn_802D2F70(int light) {
-    fn_802D2ED8(light, 0);
+    gxLoadLightPosMtx(light, 0);
 }
 
 int GX_GetXFB(int *outWidth, int *outHeight) {
@@ -3712,7 +3712,7 @@ extern int transformPoint(void *, void *, void *);
 extern int mat33Mul(void *, void *, void *);
 extern int transformToGXPosMtx(void *, void *);
 extern int GXLoadPosMtxImm(void *, int);
-extern void fn_802D2ED8(int, int);
+extern void gxLoadLightPosMtx(int, int);
 extern unsigned long tileCaptureIndex;
 extern unsigned char lbl_804C5710[4];
 extern int gViFrameCount;
