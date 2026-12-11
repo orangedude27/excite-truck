@@ -4049,7 +4049,7 @@ void fn_8011C3A8(s32 buffer, void *state, s32 baseCount, u32 width, s32 elemBits
  * without reading the mask at all - which is why the number of mask bits the
  * merge needed is returned: fn_8011C4A0 only has to skip that many bits of
  * the stream it is decoding, not one per output byte. */
-s32 fn_8011C400(u32 mask, u8 *dst, u8 *run0, u8 *run1, s32 count) {
+s32 mergePermutationRuns(u32 mask, u8 *dst, u8 *run0, u8 *run1, s32 count) {
     s32 left0;
     s32 left1;
     s32 bitsUsed;
@@ -4112,7 +4112,7 @@ merge:
 #pragma scheduling on
 /* Huffman decoder over a BitReader8011 stream. Reads a 4-bit selector code, writes the two
    table values lbl_80329DA8[code] / lbl_802F6990[code] to *arg1 / *arg2, then decodes a
-   16-byte permutation into arg3 (using fn_8011C400 to merge run pairs). arg0 is the reader,
+   16-byte permutation into arg3 (using mergePermutationRuns to merge run pairs). arg0 is the reader,
    whose next/value/count are updated on exit. */
 void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
     u8 buffers[0x20];
@@ -4285,7 +4285,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 0), (u8 *)(buffers + 2), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 0), (u8 *)(buffers + 2), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4300,7 +4300,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3 + 4), (u8 *)(buffers + 4), (u8 *)(buffers + 6), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 4), (u8 *)(buffers + 4), (u8 *)(buffers + 6), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4315,7 +4315,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3 + 8), (u8 *)(buffers + 8), (u8 *)(buffers + 10), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 8), (u8 *)(buffers + 8), (u8 *)(buffers + 10), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4330,7 +4330,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3 + 0xC), (u8 *)(buffers + 12), (u8 *)(buffers + 14), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 0xC), (u8 *)(buffers + 12), (u8 *)(buffers + 14), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4346,7 +4346,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(buffers + 16), (u8 *)(buffers + 0), (u8 *)(buffers + 2), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 16), (u8 *)(buffers + 0), (u8 *)(buffers + 2), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4361,7 +4361,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(buffers + 20), (u8 *)(buffers + 4), (u8 *)(buffers + 6), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 20), (u8 *)(buffers + 4), (u8 *)(buffers + 6), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4376,7 +4376,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(buffers + 24), (u8 *)(buffers + 8), (u8 *)(buffers + 10), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 24), (u8 *)(buffers + 8), (u8 *)(buffers + 10), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4391,7 +4391,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                     } else {
                         temp_r3 = var_r30 & 7;
                     }
-                    temp_r3 = fn_8011C400(temp_r3, (u8 *)(buffers + 28), (u8 *)(buffers + 12), (u8 *)(buffers + 14), 2);
+                    temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 28), (u8 *)(buffers + 12), (u8 *)(buffers + 14), 2);
                     if (var_r29 < temp_r3) {
                         temp_r5 = (*(u32 *)var_r31);
                         var_r31 += 4;
@@ -4407,7 +4407,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                         } else {
                             temp_r3 = var_r30 & 0x7F;
                         }
-                        temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 16), (u8 *)(buffers + 20), 4);
+                        temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 16), (u8 *)(buffers + 20), 4);
                         if (var_r29 < temp_r3) {
                             temp_r5 = (*(u32 *)var_r31);
                             var_r31 += 4;
@@ -4422,7 +4422,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                         } else {
                             temp_r3 = var_r30 & 0x7F;
                         }
-                        temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3 + 8), (u8 *)(buffers + 24), (u8 *)(buffers + 28), 4);
+                        temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3 + 8), (u8 *)(buffers + 24), (u8 *)(buffers + 28), 4);
                         if (var_r29 < temp_r3) {
                             temp_r5 = (*(u32 *)var_r31);
                             var_r31 += 4;
@@ -4438,7 +4438,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                         } else {
                             temp_r3 = var_r30 & 0x7F;
                         }
-                        temp_r3 = fn_8011C400(temp_r3, (u8 *)(buffers + 0), (u8 *)(buffers + 16), (u8 *)(buffers + 20), 4);
+                        temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 0), (u8 *)(buffers + 16), (u8 *)(buffers + 20), 4);
                         if (var_r29 < temp_r3) {
                             temp_r5 = (*(u32 *)var_r31);
                             var_r31 += 4;
@@ -4453,7 +4453,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                         } else {
                             temp_r3 = var_r30 & 0x7F;
                         }
-                        temp_r3 = fn_8011C400(temp_r3, (u8 *)(buffers + 8), (u8 *)(buffers + 24), (u8 *)(buffers + 28), 4);
+                        temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(buffers + 8), (u8 *)(buffers + 24), (u8 *)(buffers + 28), 4);
                         if (var_r29 < temp_r3) {
                             temp_r5 = (*(u32 *)var_r31);
                             var_r31 += 4;
@@ -4468,7 +4468,7 @@ void fn_8011C4A0(s32 arg0_raw, s32 arg1_raw, s32 arg2_raw, s32 arg3_raw) {
                         } else {
                             temp_r3 = var_r30 & 0x7FFF;
                         }
-                        temp_r3 = fn_8011C400(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 0), (u8 *)(buffers + 8), 8);
+                        temp_r3 = mergePermutationRuns(temp_r3, (u8 *)(arg3), (u8 *)(buffers + 0), (u8 *)(buffers + 8), 8);
                         if (var_r29 < temp_r3) {
                             temp_r5 = (*(u32 *)var_r31);
                             var_r31 += 4;
