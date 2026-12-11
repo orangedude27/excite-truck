@@ -20,7 +20,7 @@ void fn_80127A24(void) {
 }
 
 void PumpAndPopPointerEvent(int record) {
-    /* Forward to the alarm helper, then pop the next 5-word record from the
+    /* Forward to the pump helper, then pop the next 5-word record from the
        16-entry ring (pointerEventRing) into the caller's buffer. */
     PumpSystemTasks(record);
     popPointerEvent((void *)record);
