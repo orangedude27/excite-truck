@@ -3498,7 +3498,7 @@ extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDele
 }
 
 #pragma optimization_level 3
-extern "C" void *fn_8021D7C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+extern "C" void *constructValueRowsWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 value;
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(arg0, arg1, arg2, 0, arg5, arg3, arg4);
     *(void **)arg0 = lbl_8033EC2C;

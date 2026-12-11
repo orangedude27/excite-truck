@@ -763,7 +763,7 @@ extern "C" s32 lbl_8055EF50;
 extern "C" f32 s_floatEpsilon;
 extern "C" f32 lbl_80563454;
 extern "C" void fn_80215298(s32 *, s32 *, s32 *, s32 *, s32, s32, u32);
-extern "C" s32 fn_8021D7C8(void *, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructValueRowsWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 constructCursorIconWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055B754;
 extern "C" char lbl_8055B7B8[];
@@ -1180,7 +1180,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         fn_80215298(&a, &b, &c, &d, *(s32 *)((char *)arg1 + 8),
             *(s32 *)((char *)arg1 + 0xC), *(u32 *)((char *)arg1 + 0x14));
         void *node = operatorNew(0x26C, strings + 0x47C);
-        if (node != 0) node = (void *)fn_8021D7C8(node, a, b, c, d,
+        if (node != 0) node = (void *)constructValueRowsWidget(node, a, b, c, d,
             *(s32 *)((char *)arg1 + 4),
             child != 0 ? *(s32 *)((char *)child + 0xC) : *(s32 *)((char *)data + 0x18C));
         results[0] = node; count = 1;
