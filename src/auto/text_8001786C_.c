@@ -114,7 +114,7 @@ void applyAlternateVehicle(s32 driverNum, s32 vehicleNum) {
  * driver's alternate vehicle is re-applied when that override is switched on. */
 void buildBaseEntryList(EntryPairList *list) {
     register s32 driverCount;
-    register s32 i;
+    register s32 entryIndex;
     register s32 driverNum;
     register s32 vehicleNum;
     DriverInfo *driver;
@@ -122,10 +122,10 @@ void buildBaseEntryList(EntryPairList *list) {
 
     driverCount = GetBaseEntryCount();
     list->vehicleCount = 0;
-    i = 0;
+    entryIndex = 0;
     list->driverCount = 0;
-    for (; i < driverCount; i++) {
-        driver = (DriverInfo *)GetBaseDriver(i);
+    for (; entryIndex < driverCount; entryIndex++) {
+        driver = (DriverInfo *)GetBaseDriver(entryIndex);
         driverNum = driver->number;
         vehicle = (VehicleInfo *)GetVehicleByIndex(driver->vehicleIndex);
         vehicleNum = vehicle->number;
