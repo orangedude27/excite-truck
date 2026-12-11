@@ -197,15 +197,15 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
     }
 }
 #pragma scheduling invalid_target
-f32 floatPow(s32 count, f32 factor) {
+/* Returns factor raised to the non-negative integer power count by repeated multiplication from 1.0f. */ f32 floatPow(s32 count, f32 factor) {
     // Return factor^count for non-negative count (accumulates from 1.0f).
-    f32 result = sOneFloat;
-    s32 i;
+    f32 product = sOneFloat;
+    s32 n;
 
-    for (i = 0; i < count; i++) {
-        result *= factor;
+    for (n = 0; n < count; n++) {
+        product *= factor;
     }
-    return result;
+    return product;
 }
 #pragma scheduling on
 #pragma push
