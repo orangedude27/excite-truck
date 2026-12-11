@@ -138,7 +138,7 @@ void fn_802C1018(void) {
 extern float *DrawList_getCurrentMatrix(float);
 extern void MRModel_SetInstanceTransform(int, float *);
 extern void drawSnowWeather(void);
-extern void fn_8029231C(char *);
+extern void updateSunFlarePosition(char *);
 extern int fn_8012C33C(char (*)[4]);
 extern int fn_802B2C34(void *, char (*)[4]);
 extern int fn_802C6DC4(char (*)[4], int, int);
@@ -183,7 +183,7 @@ void fn_802C1020(void) {
         MRModel_SetInstanceTransform(*(int *)gSunResourceId, matrixPtr);
     }
     drawSnowWeather();
-    fn_8029231C((char *)gSunDirection);
+    updateSunFlarePosition((char *)gSunDirection);
 }
 #pragma pop
 /* Invalidate the cached sun/light resource id, then reload the sky resource and reapply its sun direction. */

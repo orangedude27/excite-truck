@@ -944,7 +944,7 @@ extern f32 fn_801EC114(void);
 #define gEBDefaultValue lbl_8055EBA4
 /* Read the EB ("Simple Model") subsystem's scale parameter: 0.5 unless the
  * parameter archive loaded by loadEBResource supplies another value. The sun /
- * lens-flare mover scales its offset by it (fn_8029231C) and the weather draw
+ * lens-flare mover scales its offset by it (updateSunFlarePosition) and the weather draw
  * shrinks the model translation by 1 - it (drawWeatherLayer). */
 f32 fn_801EC114(void) {
     return gEBDefaultValue;

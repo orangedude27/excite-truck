@@ -7,7 +7,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern float getGameTimeSeconds(void);
 extern float PSVECDotProduct(float *, float *);
 extern double atan2Thunk();
-extern void fn_8029231C();
+extern void updateSunFlarePosition();
 extern void PSVECNormalize(void *, void *);
 extern void *operatorNew(int, void *);
 __declspec(section ".data") extern int lbl_8033A6A0[2];
@@ -1239,9 +1239,9 @@ void fn_801F3514(void *arg0) {
   fn_802C9A1C(v);
 }
 #pragma pop
-/* Advance the sun/flare position by the velocity vector stored at +4 of the object (tail-call into fn_8029231C). */
+/* Advance the sun/flare position by the velocity vector stored at +4 of the object (tail-call into updateSunFlarePosition). */
 void fn_801F371C(int object) {
-    fn_8029231C(object + 4);
+    updateSunFlarePosition(object + 4);
 }
 
 int fn_801F3724(int object, int deleteFlag) {

@@ -556,7 +556,7 @@ check:
 
 #pragma push
 #pragma processor 750
-void fn_8029231C(float *arg0) {
+void updateSunFlarePosition(float *arg0) {
     float *base;
     register float dt;
     volatile float sp[3];
