@@ -18,7 +18,7 @@ extern char *strncpy(char *, const char *, unsigned long);
 extern double fabs(double);
 extern float s_floatEpsilon[];
 extern void *operatorNewArray(int, const char *);
-extern char lbl_80340108[];
+extern char sAllocTagStrings[];
 extern char lbl_80340114[];
 /* A "UITB" text table: rows x columns of strings packed into one character buffer,
    each cell holding one tag byte and then its text. Cells are written by UITable_WriteCell
@@ -38,7 +38,7 @@ typedef struct UITable {
     int field_2C;      /* 0x2C -1 as built */
 } UITable;
 
-/* Allocation-tag strings held in the pool at lbl_80340108 ("StringList"). */
+/* Allocation-tag strings held in the pool at sAllocTagStrings ("StringList"). */
 #define UITAG_COLUMN_SIZES 0x38  /* "column_wids" */
 #define UITAG_COLUMN_STARTS 0x44 /* "column_offs" */
 #define UITAG_TEXT 0x50          /* "UITable:buf" */
@@ -54,7 +54,7 @@ void *stringListInit(void *arg0, int arg1, int arg2, int arg3) {
     *(int *)((char *)arg0 + 4) = arg2;
     result = arg0;
     *(int *)((char *)arg0 + 8) = 0;
-    *(void **)((char *)arg0 + 0x10) = operatorNewArray(arg1 * 4, lbl_80340108);
+    *(void **)((char *)arg0 + 0x10) = operatorNewArray(arg1 * 4, sAllocTagStrings);
     i = 0;
     offset = 0;
     while (i < arg1) {
@@ -124,7 +124,7 @@ extern void fn_8022D76C(void *);
     char *tagStrings;
     int tableBytes;
     int column;
-    tagStrings = lbl_80340108;
+    tagStrings = sAllocTagStrings;
     tableBytes = columns * 4;
     table->rows = rows;
     table->rowsUsed = 0;
