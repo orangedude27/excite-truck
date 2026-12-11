@@ -3609,21 +3609,23 @@ extern "C" void fn_8015CC6C(void* player, f32 gain) {
     *(f32*)((char*)player + 0x250) = gain;
 }
 
-extern "C" void resetBonusTrackerRecords(Unk801577F0* object) {
-    f32 zero = 0.0f;
+extern "C" void resetBonusTrackerRecords(Unk801577F0* tracker) {
+    f32 zeroValue = 0.0f;
     s32 index = 0;
-    s32 byteOffset = 0;
-    s32 zeroInt = 0;
-    /* Reset the three integer and one float field of every 0x38-byte per-entry record. */
-    for (; index < object->mCount; index++) {
-        *(s32*)(object->mData + byteOffset) = zeroInt;
-        *(s32*)(object->mData + byteOffset + 4) = zeroInt;
-        *(s32*)(object->mData + byteOffset + 8) = zeroInt;
-        *(f32*)(object->mData + byteOffset + 0xC) = zero;
-        byteOffset += 0x38;
+    s32 offset = 0;
+    s32 zeroWord = 0;
+    /* Reset a bonus tracker: clear every 0x38-byte score record's three counters
+     * and value, run the v31 refresh hook, and clear the pending gain (+0x250)
+     * to the -999 sentinel (gNoGainValue). */
+    for (; index < tracker->mCount; index++) {
+        *(s32*)(tracker->mData + offset) = zeroWord;
+        *(s32*)(tracker->mData + offset + 4) = zeroWord;
+        *(s32*)(tracker->mData + offset + 8) = zeroWord;
+        *(f32*)(tracker->mData + offset + 0xC) = zeroValue;
+        offset += 0x38;
     }
-    object->v31();
-    *(f32*)((u8*)object + 0x250) = gNoGainValue;
+    tracker->v31();
+    *(f32*)((u8*)tracker + 0x250) = gNoGainValue;
 }
 
 /* Empty hook in the record-player module, kept as a standalone entry point
