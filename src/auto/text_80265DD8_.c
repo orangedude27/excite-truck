@@ -891,7 +891,7 @@ extern int fn_8026A554(int *);
     extern void *sCheerSound;
     extern char STR_CRASH_VOL[], STR_CHEER3_SFX[];
     extern void fn_80276B8C(void), fn_80278214(void), fn_80273354(void), fn_8027045C(void);
-    extern void Camera_ResetSlots(void), fn_80268D94(void), fn_80268E00(void);
+    extern void Camera_ResetSlots(void), fn_80268D94(void), Camera_InitMode20Transform(void);
     extern int sound_volume_open(void *);
     extern void *sound_object_create(void *, int);
     extern void callback_install(void *, int);
@@ -987,7 +987,7 @@ extern int fn_8026A554(int *);
     }
     fn_80276B8C();
     fn_80268D94();
-    fn_80268E00();
+    Camera_InitMode20Transform();
     fn_80278214();
     fn_80273354();
     fn_8027045C();
@@ -1834,7 +1834,7 @@ void fn_80268D94(void) {
     fn_8013530C(&object, 0);
 }
 
-void fn_80268E00(void) {
+void Camera_InitMode20Transform(void) {
     /* Query the current position on resource lbl_80563C28, fall back to the object's context value at +0x1C when absent, forward it to fn_80268BD4 with lbl_80499950/lbl_80563C9C, then release and destroy the query object. */
     #pragma scheduling invalid_target
     struct Result {
