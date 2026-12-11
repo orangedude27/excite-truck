@@ -99,7 +99,7 @@ void MRModel_ReleaseModel(int);
 extern s32 freeArrayWithCallback(void *);
 extern void *fn_80128668(void *);
 extern s32 constructNewArray(void *, void *, s32, s32);
-extern void fn_8016B4FC(void *);
+extern void releaseModelEntryElement(void *);
 extern s32 fn_802BAA68(s32, void *);
 extern void fn_8016CDE0(void *);
 extern void *destroyObjectWithChildren(void *, s32);
@@ -156,7 +156,7 @@ void *fn_8016B79C(void *obj, s32 deleteFlag) {
     if (obj != 0) {
         s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);
         if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, fn_8016B4FC);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, releaseModelEntryElement);
             *(s32 *)((u8 *)obj + 0x10) = 0;
             *(s32 *)((u8 *)obj + 0x14) = 0;
             *(s32 *)obj = 0;

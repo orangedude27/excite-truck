@@ -74,7 +74,7 @@ extern char lbl_8055A1F0[];
 extern char lbl_8055A1F8[];
 extern char lbl_8055A200[];
 extern void fn_8016B4F0(u8*);
-extern u8 *fn_8016B4FC(u8*, s32);
+extern u8 *releaseModelEntryElement(u8*, s32);
 extern void fn_8016B544(u8*);
 extern void *releaseModelRecordElement(void*, s32);
 extern char lbl_804302E0[];
@@ -591,14 +591,14 @@ s32 fn_8016AC90(s32 unused) {
     aMgr->count = 0;
     if (bMgr->ptr10 != 0) {
         bMgr->cap = 0;
-        freeArrayWithCallback(bMgr->ptr10, (void*(*)(void*,s32))fn_8016B4FC);
+        freeArrayWithCallback(bMgr->ptr10, (void*(*)(void*,s32))releaseModelEntryElement);
         bMgr->ptr10 = 0;
         bMgr->count = 0;
         bMgr->data = 0;
         bMgr->limit = 0;
     }
     bMgr->cap = 0x24;
-    bMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), fn_8016B4F0, (void*)fn_8016B4FC, 0x2c, bMgr->cap);
+    bMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(bMgr->cap * 0x2c + 0x10, &lbl_803304F8), fn_8016B4F0, (void*)releaseModelEntryElement, 0x2c, bMgr->cap);
     bMgr->data = bMgr->ptr10;
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
@@ -732,7 +732,7 @@ s32 fn_8016AC90(s32 unused) {
 void fn_8016B4F0(u8* element) { *element = 0; }
 
 /* RealName: unknown (pool element dtor/init helper; clears first byte and optionally frees when flag > 0) */
-u8 *fn_8016B4FC(u8 *ptr, s32 shouldFree) {
+u8 *releaseModelEntryElement(u8 *ptr, s32 shouldFree) {
     /* Clear the object and, when requested, release its storage. */
     if (ptr) {
         *ptr = 0;
@@ -763,7 +763,7 @@ int destroyModelManagers(void) {
     #define gModelEntryManager sModelEntryTable
     #define gModelRecordManager sModelRecordTable
     if (*(void **)((char *)&gModelEntryManager + 0x10) != 0) {
-        freeArrayWithCallback(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))fn_8016B4FC);
+        freeArrayWithCallback(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))releaseModelEntryElement);
         *(s32 *)((char *)&gModelEntryManager + 0x10) = 0;
         *(s32 *)((char *)&gModelEntryManager + 0x14) = 0;
         gModelEntryManager.unk_0x0 = 0;
