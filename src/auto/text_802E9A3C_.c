@@ -207,7 +207,7 @@ extern int lbl_8056007C;
 extern void *lbl_8055D274;
 extern char lbl_8055D2A4;
 extern int fn_800B7E5C(signed char, int);
-extern int fn_800B7B34(signed char);
+extern int detachDriveSlot(signed char);
 extern int scanSongDirectory(void *, int);
 #pragma push
 #pragma scheduling invalid_target
@@ -254,7 +254,7 @@ void fn_802E9DDC(void) {
     #define sFADetachFailMsg lbl_8034E3F0
     #define gCardStatus lbl_805076B8
     #define CardCheckUnmountError fn_800B7E5C
-    #define CardCheckDetachError fn_800B7B34
+    #define CardCheckDetachError detachDriveSlot
     #define AbendReport Abend_Log
     #define PanicAbort Abend_Panic
     if (CardCheckUnmountError((signed char)gCardStatus[8], 1) != 0) {

@@ -12522,7 +12522,7 @@ extern "C" s32 fn_800BA404(void);
 /* Validates the drive/slot identified by slotChar ('A' + index): returns -1 if
    the slot is unusable, and if both per-slot handles are set, only succeeds when
    the secondary and primary handle checks both pass. */
-extern "C" s32 fn_800B7B34(s8 slotChar) {
+extern "C" s32 detachDriveSlot(s8 slotChar) {
     s32 primaryHandle = lbl_80405C30[slotChar - 0x41];
     s32 secondaryHandle = lbl_80405C98[slotChar - 0x41];
     if (detachDriveMasked(slotChar)) return -1;
