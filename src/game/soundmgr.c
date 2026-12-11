@@ -617,14 +617,14 @@ extern "C" signed long fn_8020815C(void *arg0) {
 
 #pragma push
 #pragma inline_depth(0)
-extern "C" void SoundMgr_sortClassList(void *soundMgr, void *classList) {
+/* Insertion-sort one sound class's object list (items at +0, count at +4) in place by SoundMgr_comparePriority; soundMgr is unused here. */ extern "C" void SoundMgr_sortClassList(void *soundMgr, void *classList) {
     register signed long slotByteOffset;
-    register signed long *nextItem;
+    register signed long *nextItemPtr;
     register signed long *insertSlot;
     register signed long itemCount;
     register signed long *items;
     register signed long itemIndex;
-    register signed long item;
+    register signed long itemValue;
     register signed long shiftIndex;
 
     /* Insertion-sort a sound class's object list (classList: items pointer at +0,
@@ -634,20 +634,20 @@ extern "C" void SoundMgr_sortClassList(void *soundMgr, void *classList) {
     itemIndex = 1;
     itemCount = *(signed long *)((char *)classList + 4);
     slotByteOffset = 4;
-    nextItem = (signed long *)((char *)items + 4);
+    nextItemPtr = (signed long *)((char *)items + 4);
 
     goto outer_check;
 outer:
-    item = *nextItem;
+    itemValue = *nextItemPtr;
     shiftIndex = itemIndex;
     insertSlot = (signed long *)((unsigned long)items + (unsigned long)slotByteOffset);
-    while (shiftIndex > 0 && SoundMgr_comparePriority((SoundMgrObj *)item, (SoundMgrObj *)insertSlot[-1]) != 0) {
+    while (shiftIndex > 0 && SoundMgr_comparePriority((SoundMgrObj *)itemValue, (SoundMgrObj *)insertSlot[-1]) != 0) {
         *insertSlot = insertSlot[-1];
         shiftIndex--;
         insertSlot--;
     }
-    items[shiftIndex] = item;
-    nextItem++;
+    items[shiftIndex] = itemValue;
+    nextItemPtr++;
     itemIndex++;
     slotByteOffset += 4;
 outer_check:
