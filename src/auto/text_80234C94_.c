@@ -143,24 +143,24 @@ void *fn_80234CEC(void *object, int shouldDelete) {
 }
 
 #pragma scheduling invalid_target
-void trackArt(int value) {
+/* Track an art set: append it to the gArt tracker list (sArtList), allocating an 8-byte node {artSet, next} when the list head or a tail link is empty; ignores 0. */ void trackArt(int artSet) {
     /* Append a value to the singly linked gArt-tracker list, allocating an 8-byte node if needed. */
-    int *node;
-    if (value != 0) {
-        node = (int *)sArtList;
-        if (node == 0) {
-            node = operatorNew(8, lbl_80340670);
-            sArtList = node;
-            *node = value;
-            node = (int *)sArtList;
-            node[1] = 0;
+    int *entry;
+    if (artSet != 0) {
+        entry = (int *)sArtList;
+        if (entry == 0) {
+            entry = operatorNew(8, lbl_80340670);
+            sArtList = entry;
+            *entry = artSet;
+            entry = (int *)sArtList;
+            entry[1] = 0;
         } else {
-            while (node[1] != 0)
-                node = (int *)node[1];
-            node[1] = (int)operatorNew(8, lbl_80340670);
-            node = (int *)node[1];
-            node[0] = value;
-            node[1] = 0;
+            while (entry[1] != 0)
+                entry = (int *)entry[1];
+            entry[1] = (int)operatorNew(8, lbl_80340670);
+            entry = (int *)entry[1];
+            entry[0] = artSet;
+            entry[1] = 0;
         }
     }
 }
