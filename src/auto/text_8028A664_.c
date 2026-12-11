@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #include <types.h>
-extern void fn_8028C8BC(void);
+extern void shardNoOpConstructor(void);
 
 struct Vec3i { s32 a, b, c; };
 extern f32 readFrameTime(void);
@@ -1391,13 +1391,13 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
 
 #pragma opt_propagation off
 /* Allocate and initialize a shard-table object: allocate backing storage for 'count'
- * 0x28-byte entries, construct the array with fn_8028C8BC, then store the array pointer,
+ * 0x28-byte entries, construct the array with shardNoOpConstructor, then store the array pointer,
  * current count (0), capacity, a "shard.tex" texture handle, and a derived float scale. */
 void *createShardSystem(void *arg0, s32 arg1) {
     s32 count = arg1;
     s32 size = arg1 * 0x28;
     s32 memory = operatorNewArray(size + 0x10, lbl_80348C34, size);
-    void *array = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(memory, (void *)&fn_8028C8BC, 0, 0x28, count);
+    void *array = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(memory, (void *)&shardNoOpConstructor, 0, 0x28, count);
     ((void **)arg0)[0] = array;
     ((s32 *)arg0)[1] = 0;
     ((s32 *)arg0)[2] = count;
@@ -1407,7 +1407,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
 }
 /* No-op constructor callback passed to the array builder constructNewArray when it allocates
  * the glass-shard array (0x28-byte entries): shards need no per-element initialization. */
-void fn_8028C8BC(void) {}
+void shardNoOpConstructor(void) {}
 
 extern void releaseTextureRef(s32);
 extern void freeNewArrayBlock(s32);
@@ -1418,7 +1418,7 @@ extern f64 mslLog2(f64);
 extern char lbl_80348C34[];
 extern char lbl_80348C40[];
 extern f64 lbl_805643C8;
-extern void fn_8028C8BC(void);
+extern void shardNoOpConstructor(void);
 /* Destroys an owned effect object: releases its texture handle at +0xC, frees its owned buffer stored at +0 (allocated with a 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
 void *destroyEffectObject(void *object, s32 shouldDelete) {
     s32 ownedBuffer;
