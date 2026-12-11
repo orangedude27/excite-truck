@@ -102,7 +102,7 @@ struct ContestParamElement {
 struct ContestParamTable {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual s32 getInt(const void *, s32); virtual void f7();
-    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f8(); virtual void f9(); virtual s32 test(const char *, s32); virtual void f11();
     virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
     virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
     virtual void f20(); virtual s32 findElement(const void *);
