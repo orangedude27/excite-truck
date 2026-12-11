@@ -2889,19 +2889,19 @@ extern s32 fn_801B2F54(s32);
 extern f32 fn_8018AE3C(void *);
 #pragma push
 #pragma processor 750
-void writeAxParamsFromSource(void *source) {
+/* Fill the global 20-byte AX parameter block (__AXGetStudio_80178C90) from a source car record: 0, the resource type of the source's deity slot (+0x3C), the truck's +0x25CC float, and two 0.0 defaults. */ void writeAxParamsFromSource(void *source) {
     /* Populate AX studio/state fields from source object data. */
-    s32 result;
-    f32 value;
+    s32 resourceType;
+    f32 paramValue;
     *(s32 *)__AXGetStudio_80178C90() = 0;
-    result = fn_801B2F54(*(s32 *)((u8 *)source + 0x3C));
-    *(s32 *)((u8 *)__AXGetStudio_80178C90() + 4) = result;
-    value = *(f32 *)((u8 *)*(void **)((u8 *)source + 0x34) + 0x25CC);
-    *(f32 *)((u8 *)__AXGetStudio_80178C90() + 8) = value;
-    value = fn_8018AE3C(*(void **)((u8 *)source + 0x34));
-    *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0xC) = value;
-    value = ((f32 (*)(void *))fn_8018AE4C)(*(void **)((u8 *)source + 0x34));
-    *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0x10) = value;
+    resourceType = fn_801B2F54(*(s32 *)((u8 *)source + 0x3C));
+    *(s32 *)((u8 *)__AXGetStudio_80178C90() + 4) = resourceType;
+    paramValue = *(f32 *)((u8 *)*(void **)((u8 *)source + 0x34) + 0x25CC);
+    *(f32 *)((u8 *)__AXGetStudio_80178C90() + 8) = paramValue;
+    paramValue = fn_8018AE3C(*(void **)((u8 *)source + 0x34));
+    *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0xC) = paramValue;
+    paramValue = ((f32 (*)(void *))fn_8018AE4C)(*(void **)((u8 *)source + 0x34));
+    *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0x10) = paramValue;
 }
 #pragma pop
 /* Returns the fixed size (0x20 bytes) of this object type. */
