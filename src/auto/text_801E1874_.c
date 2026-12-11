@@ -15,9 +15,9 @@ extern unsigned char lbl_8055EA22;
 extern unsigned char lbl_8055EA22;
 extern const float lbl_80562CAC;  /* 0.0f */
 extern float lbl_80562CC8;
-extern const float lbl_80562CCC;
-extern const float lbl_80562CD0;
-extern const float lbl_80562CD4;
+extern const float lbl_80562CCC;  /* 0.25f: rain-spell scale on the rain volume */
+extern const float lbl_80562CD0;  /* 0.1f: rain-spell scale on the rain volume */
+extern const float lbl_80562CD4;  /* 0.15f: thunder scale on the rain volume */
 void stepWeatherSounds(void);
 extern const char lbl_80339878[];
 extern const char lbl_80339884[];
