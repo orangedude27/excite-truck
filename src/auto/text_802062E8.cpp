@@ -189,10 +189,10 @@ extern "C" void setSoundGroupCount(void *soundGroupCount) {
 extern "C" void setSoundGroupTableEntry(long, long);
 /* The scene's sound-group table: four slots, and the scene setup (buildSceneSoundGroupTable)
  * stores in the slot its group id picks the index of that group's scene object. */
-extern long lbl_804891E8[];
+extern long gSoundGroupTable[];
 extern "C" void setSoundGroupTableEntry(long slot, long value) {
     /* Set a slot of the scene's sound-group table to the index of that group's scene object. */
-    lbl_804891E8[slot] = value;
+    gSoundGroupTable[slot] = value;
 }
 
 /* No-op virtual callback stub in the audio mixer's default (null) sound device:
@@ -421,7 +421,7 @@ extern "C" void fn_80206750(void *sound, int soundIndex, int enable) {
     /* The two Sound3D fields written here; the class is laid out below. */
     #define auxFlags (*(int *)((char *)sound + 0x14))
     #define auxFlagsDirty (*(unsigned char *)((char *)sound + 0x4F))
-    #define soundGroupTable lbl_804891E8
+    #define soundGroupTable gSoundGroupTable
     #define soundGroupCount lbl_8055ED88
     int count = (int)(long)soundGroupCount;
     int group = -1;
