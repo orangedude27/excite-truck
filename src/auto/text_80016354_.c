@@ -183,22 +183,22 @@ int fn_80016604(const char *name) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void *findRecordByName(const char *name, int matchIndex) {
+/* Return the matchIndex-th 0xA8-byte VehicleInfo entry in gVehicleInfoList whose name (+0x2C) equals `name` case-insensitively, or the table base when there is no such entry. */ void *findRecordByName(const char *name, int matchIndex) {
     /* Find the Nth 0xA8-byte entry whose name at +0x2C matches (case-insensitive); returns base on miss. */
-    int offset;
+    int byteOffset;
     int matchCount;
-    int index;
+    int entryIndex;
     matchCount = 0;
-    index = 0;
-    offset = 0;
-    while (index < (int)gVehicleInfoCount) {
-        if (stricmp((const char *)(gVehicleInfoList + offset + 0x2C), name) == 0) {
+    entryIndex = 0;
+    byteOffset = 0;
+    while (entryIndex < (int)gVehicleInfoCount) {
+        if (stricmp((const char *)(gVehicleInfoList + byteOffset + 0x2C), name) == 0) {
             if (matchCount == matchIndex)
-                return gVehicleInfoList + index * 0xA8;
+                return gVehicleInfoList + entryIndex * 0xA8;
             matchCount++;
         }
-        offset += 0xA8;
-        index++;
+        byteOffset += 0xA8;
+        entryIndex++;
     }
     return gVehicleInfoList;
 }
