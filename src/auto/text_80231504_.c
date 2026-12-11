@@ -778,7 +778,7 @@ void shutdownArtSetRecords(void) {
 
 extern char lbl_803404FC[];
 extern void freeTextureSlot(s32 resourceIndex);
-extern void fn_80128668();
+extern void freeRingAllocObject(); /* alias for fn_80128668, see above */
 void freeFontCache(void) {
     s32 offset = 0;
     s32 i = 0;
