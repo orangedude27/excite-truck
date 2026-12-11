@@ -47,11 +47,11 @@ typedef struct CacheResource {
     int buffer;                 // at 0x74: buffer released with the resource
 } CacheResource;
 /* Copy up to arg1 chars from arg2 into arg0 (NUL-terminating on truncation), then return basename without path prefix and with extension stripped. */
-char *copyBasename(char *arg0, int arg1, const char *arg2) {
-    char *base = arg0;
+/* Copy up to maxChars chars of path into dest (NUL-terminating on truncation), then return the basename: strip any path prefix and any extension. */ char *copyBasename(char *dest, int maxChars, const char *path) {
+    char *base = dest;
     char *dst = base;
-    const unsigned char *src = (const unsigned char *)arg2;
-    int n = arg1;
+    const unsigned char *src = (const unsigned char *)path;
+    int n = maxChars;
     unsigned char c;
     goto copy;
 count_check:
