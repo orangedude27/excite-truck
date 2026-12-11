@@ -26,11 +26,11 @@ void *createPanel(void)
   extern void *fn_801284F8(int, void *);
   extern void fn_8017B0B0(void);
   extern int fn_801C1BA4(int, int, int, void *, int);
-  extern int lbl_8055A948;
+  extern int sPanelTag;
   extern char sPanelVtable[];
   extern char sPanelList[];
   extern int sPanelCount;
-  void *p = fn_801284F8(0x278, &lbl_8055A948);
+  void *p = fn_801284F8(0x278, &sPanelTag);
   if (p != 0)
   {
     unsigned int index;
