@@ -629,7 +629,7 @@ extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
 extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 fn_800A5990(s32);
-extern "C" s32 fn_800A59CC(s32);
+extern "C" s32 releaseCacheHandle(s32);
 extern "C" s32 fn_800A71A0(s32 *);
 extern "C" void fn_800B7E18(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
@@ -964,7 +964,7 @@ extern "C" s32 fn_800A5994(void *loader, s32 param, s32 *outHandle) {
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_800A59CC(s32 handle) {
+extern "C" s32 releaseCacheHandle(s32 handle) {
     /* Release a cache handle: clear its in-use flag and decrement the global
        in-use count, then pass back the zero status from that operation. */
     s32 result = fn_800A71A0((s32 *)handle);

@@ -579,7 +579,7 @@ extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
 extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 fn_800A5990(s32);
-extern "C" s32 fn_800A59CC(s32);
+extern "C" s32 releaseCacheHandle(s32);
 extern "C" s32 fn_800A71A0(s32 *);
 extern "C" void fn_800B7E18(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
@@ -893,7 +893,7 @@ extern "C" s32 fn_800A5990(s32 handle);
 
 
 #pragma dont_inline on
-extern "C" s32 fn_800A59CC(s32 handle);
+extern "C" s32 releaseCacheHandle(s32 handle);
 
 #pragma dont_inline reset
 
