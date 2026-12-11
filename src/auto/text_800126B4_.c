@@ -9,7 +9,7 @@ typedef struct {
     int vehicleIds[1];  /* 0x28 */
 } CarStateConfig;
 
-/* fn_801EA4B4 is a tail-call thunk for fn_802797A8, which allocates and clears
+/* fn_801EA4B4 is a tail-call thunk for createCarStateTable, which allocates and clears
  * the carstate ("cs_block") table in lbl_8055F618. */
 extern void fn_801EA4B4(int *, int);
 
