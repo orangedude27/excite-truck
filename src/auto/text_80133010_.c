@@ -218,7 +218,7 @@ extern const char lbl_80559B5C[];
 extern double lbl_805612D8;
 extern float lbl_805612D0;
 extern double lbl_805612E0;
-extern const char lbl_80559B64[];
+extern const char sOptionYes[];
 extern const char lbl_80559B68[];
 int setIntOption(int, int, int);
 int setBoolOption(int, int, unsigned char);
@@ -266,7 +266,7 @@ void LoadBoolOptionValue(int section, int key, unsigned char *value) {
     }
 }
 
-__declspec(section ".sdata") extern const char lbl_80559B64[];
+__declspec(section ".sdata") extern const char sOptionYes[];
 __declspec(section ".sdata") extern const char lbl_80559B68[];
 #pragma scheduling invalid_target
 int setBoolOption(int section, int key, unsigned char value) {
@@ -277,7 +277,7 @@ int setBoolOption(int section, int key, unsigned char value) {
     *(unsigned char *)(entryData + 8) = value;
     *(int *)(entryData + 0xC) = value;
     *(float *)(entryData + 0x10) = (float)value;
-    strcpy(entryData + 0x14, value ? lbl_80559B64 : lbl_80559B68);
+    strcpy(entryData + 0x14, value ? sOptionYes : lbl_80559B68);
     result = entryData;
     *(int *)result = 1;
     return (int)result;
@@ -432,7 +432,7 @@ check_invalid:
     }
     if (isDigit != 0)
         return atoi(text) != 0;
-    return stricmp(text, lbl_80559B64) == 0;
+    return stricmp(text, sOptionYes) == 0;
 }
 #pragma dont_inline reset
 
