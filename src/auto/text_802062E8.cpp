@@ -638,7 +638,7 @@ extern "C" void fn_80206B08(void) {
  * calling it does nothing.  It is one of three adjacent no-op stubs (with
  * fn_80206B08 and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
  * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
- * calls them and none of this module's sound vtables (lbl_8033BD78,
+ * calls them and none of this module's sound vtables (soundDashVtable,
  * soundVtable, sound3DVtable, soundBaseVtable -- four slots each) points at them,
  * so they are hooks the original source left without a body. */
 extern "C" void fn_80206B0C(void) {
@@ -649,7 +649,7 @@ extern "C" void fn_80206B0C(void) {
  * calling it does nothing.  Third of the three adjacent no-op stubs
  * (fn_80206B08, fn_80206B0C, this one) between the Sound3D mix-value flush
  * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
- * none of this module's sound vtables (lbl_8033BD78, soundVtable,
+ * none of this module's sound vtables (soundDashVtable, soundVtable,
  * sound3DVtable, soundBaseVtable) has a slot for them. */
 extern "C" void Sound3D_unusedHook(void) {
 	return;
@@ -1031,14 +1031,14 @@ extern void fn_802085E8(int, void *);
 extern void *fn_80208994(int, int, int, float);
 extern float lbl_805631F8;
 __declspec(section ".rodata") extern char soundVtable;
-extern char lbl_8033BD78;
+extern char soundDashVtable;
 #pragma dont_inline on
-__declspec(section ".rodata") extern char lbl_8033BD78;
+__declspec(section ".rodata") extern char soundDashVtable;
 extern "C" void *initSoundDash(void *object, int arg1, int arg2, int soundIndex, int enableAux) {
     void *self = object;
     initSoundObject(self, arg1, arg2);
     *(int *)((char *)self + 0x10) = soundIndex;
-    *(void **)self = &lbl_8033BD78;
+    *(void **)self = &soundDashVtable;
     fn_80206750(self, soundIndex, enableAux);
     return self;
 }
