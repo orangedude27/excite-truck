@@ -47,22 +47,23 @@ void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete) {
     return object;
 }
 
-void addDrawListVertex(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
-    S76 *b = (S76 *)buf;
-    float *dst;
-    dst = (float *)((char *)b->a + b->b * 0x18);
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    ((int *)dst)[3] = id;
-    dst[4] = u;
-    dst[5] = v;
-    b->b++;
+/* Append one vertex (position xyz, id, texcoords uv) to a GenericDrawList; when emit is set, also output the triangle indices of the three newest vertices. */
+void addDrawListVertex(void *drawList, int id, int emit, float x, float y, float z, float u, float v) {
+    DrawList *list = (DrawList *)drawList;
+    float *vert;
+    vert = (float *)((char *)list->verts + list->vertCount * 0x18);
+    vert[0] = x;
+    vert[1] = y;
+    vert[2] = z;
+    ((int *)vert)[3] = id;
+    vert[4] = u;
+    vert[5] = v;
+    list->vertCount++;
     if (emit == 0) return;
-    if (b->b <= 1) return;
-    ((short *)b->d)[b->e++] = (short)(b->b - 3);
-    ((short *)b->d)[b->e++] = (short)(b->b - 2);
-    ((short *)b->d)[b->e++] = (short)(b->b - 1);
+    if (list->vertCount <= 1) return;
+    ((short *)list->idxs)[list->idxCount++] = (short)(list->vertCount - 3);
+    ((short *)list->idxs)[list->idxCount++] = (short)(list->vertCount - 2);
+    ((short *)list->idxs)[list->idxCount++] = (short)(list->vertCount - 1);
 }
 /* GenericDrawList draw: unpacks the descriptor (vertices, vertexCount, cap, indices, indexCount) and forwards it to the immediate-mode triangle renderer. */
 void fn_801E7828(drawList)
