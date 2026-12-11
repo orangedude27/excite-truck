@@ -920,7 +920,7 @@ extern "C" s32 fn_8001EE14(s32 object, s32 deleteFlag) {
 }
 
 /* Show "timed_out" and "disqualified" result panes on the active UI object, refreshing after each. */
-extern "C" void fn_8001EE54(void) {
+extern "C" void showTimeoutAndDisqualifiedPanes(void) {
     class Pane {
     public:
         virtual void v0();
