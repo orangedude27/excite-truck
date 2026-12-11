@@ -82,7 +82,7 @@ extern void registerPartEmitters(void);
 extern int getSceneEntryCount(void);
 extern int operatorNewArray(int, void *);
 extern int Event_RegisterHandler(void *, int);
-extern char lbl_80349810[];
+extern char kFsRectTabName[];
 extern unsigned char gEmitterNameTable[];
 extern int gEmitterNameCount;
 extern void *memset(void *, int, unsigned int);
@@ -116,7 +116,7 @@ void initEffectSystem(void) {
 #define screenRectTab gScreenRectTab
 #define getViewCount getSceneEntryCount
 #define allocHeapBlock operatorNewArray
-#define fsRectTabName lbl_80349810
+#define fsRectTabName kFsRectTabName
 
     trackEffectCount = 0;
     emitterNameCount = 0;
@@ -508,7 +508,7 @@ extern "C" void registerTrackEffect(void *arg0) {
     int hi;
     int lo;
 
-    table = lbl_80349810;
+    table = kFsRectTabName;
     record = gTrackEffectTable + gTrackEffectCount * 0x78;
     obj = (Obj *)arg0;
     defaultVec.x = 0.0f;
