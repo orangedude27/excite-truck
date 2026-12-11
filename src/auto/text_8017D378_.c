@@ -377,24 +377,24 @@ long fn_8017EAF4(long);
 long fn_8017EAFC(long);
 long fn_8017EB04(long);
 void fn_8017DEE0(void *, long, long, short, float);
-void resetBallBody(void *body) {
-    /* Reset the ball body to its target's spawn position and clear movement/placement state. */
+/* Reset a ball body (vtable slot 0x10 of sBallBodyVtable): fully reset the object, snap it back to the spawn point of the object it follows, and clear moved/placed/needsReposition. When the game flags allow simulation (option bits 1 and 8), the follow-mode decision timer is also restarted 1.5 seconds into the future. */
+void resetBallBody(BallBody *body) {
     float spawnPos[3];
     int enabled;
     resetObjectFully();
-    getTargetSpawnPosition(spawnPos, *(int *)((char *)body + 0x1F8));
-    *(float *)((char *)body + 0x60) = spawnPos[0];
-    *(float *)((char *)body + 0x64) = spawnPos[1];
-    *(float *)((char *)body + 0x68) = spawnPos[2];
+    getTargetSpawnPosition(spawnPos, body->targetId);
+    body->position.x = spawnPos[0];
+    body->position.y = spawnPos[1];
+    body->position.z = spawnPos[2];
     updateNodeTransform(body);
-    *((char *)body + 0x1E9) = 0;
+    body->moved = 0;
     enabled = (s_optionFlags & 1) && (s_optionFlags & 8);
     if (enabled != 0) {
-        *(int *)((char *)body + 0x1F0) = 0;
-        *(float *)((char *)body + 0x1F4) = floatOnePointFive + fn_8017D378();
+        body->followMode = 0;
+        body->decideTime = floatOnePointFive + fn_8017D378();
     }
-    *((char *)body + 0x1FC) = 0;
-    *((char *)body + 0x1FE) = 0;
+    body->needsReposition = 0;
+    body->placed = 0;
 }
 
 extern void fn_8017D404(float *, int, float, float, int);
