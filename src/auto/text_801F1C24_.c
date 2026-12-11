@@ -1449,7 +1449,7 @@ void fn_801F3C04(void) {
     #undef sFogColorNoDrawMsg
 }
 
-void fn_801F3C14(int unused, unsigned char *data) {
+void floatMatrixByteSwap(int unused, unsigned char *data) {
     /* Byte-swap three 12-byte blocks at offset 0x18 and reverse the 4-byte value at offset 0x14. */
     unsigned char *block = data + 0x18;
     int blockIndex;
