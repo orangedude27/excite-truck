@@ -1,14 +1,23 @@
-/* Alarm default-table setup from code that had no original source file: four
- * 0xA0-byte records holding per-alarm defaults are initialized here. */
+/* Car-record defaults from code that had no original source file: the four
+ * 0xA0-byte car records of gCarRecordTable are initialized here. */
 
-/* Table of four 0xA0-byte alarm-default records. */
+/* Table of four 0xA0-byte car-parameter records, indexed by carIndex. */
 extern unsigned char gCarRecordTable[];
 
-/* Default float values stored into every record, in order. */
-extern float lbl_805640D8;
-extern float lbl_805640DC;
-extern float lbl_805640E0;
-extern float lbl_805640E4;
+/* One 0xA0-byte car record: a 0x20-byte car name (initCarParameters copies it
+ * from the racer object) followed by four 0x20-byte parameter groups of eight
+ * floats each. */
+typedef struct CarTableRecord {
+    char name[0x20];       /* 0x00: the car's name */
+    float group[4][8];     /* 0x20: the four parameter groups */
+} CarTableRecord;
+
+/* Default float values stored into every record's parameter groups: the first
+ * three floats of a group, the next three, then the last two. */
+extern float lbl_805640D8;  /* 287.556f */
+extern float lbl_805640DC;  /* 1.0f */
+extern float lbl_805640E0;  /* 25.0f */
+extern float lbl_805640E4;  /* 35.0f */
 
 void resetCarTableRecord(int arg0);
 /* Reset all four 0xA0-byte records in the global table to their defaults by
