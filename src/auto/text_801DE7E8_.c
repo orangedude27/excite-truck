@@ -79,7 +79,7 @@ struct SoundObject {
 void loadPopupResources(int popupId) {
 #pragma opt_common_subs off
     extern char gPopupTable[];
-    extern char strBetalytVal[], lbl_803394BC[];
+    extern char strBetalytVal[], strZonetexTex[];
     extern int createSaveObject(const char *);
     extern int RegisterTextureByName(const char *, int);
     int entryOffset;
@@ -94,7 +94,7 @@ void loadPopupResources(int popupId) {
         entryOffset = popupId * 0x1c;
         resource = createSaveObject(strBetalytVal);
         *(int *)(gPopupTable + entryOffset + 0xc) = resource;
-        resource = RegisterTextureByName(lbl_803394BC, 0);
+        resource = RegisterTextureByName(strZonetexTex, 0);
         *(int *)(gPopupTable + entryOffset + 0x14) = resource;
         break;
     }
