@@ -9222,25 +9222,25 @@ extern "C" char lbl_8033DC58[];
 extern "C" void *lbl_8033DEAC[];
 #pragma pop
 
-extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
+/* Constructs the SW2 movie widget: runs the base layout constructor, installs gMovieWidgetVTable, attaches an external animation handle (movieId) or allocates and initializes an owned 0x18-byte "SW2Movie" animation state (owned flag at +0x248), then loads the animation from the layout's name at +0x40. */ extern "C" void *initMovieWidget(void *widget, void *layout, s32 movieId) {
     /* Initialize a movie widget, attaching an external movie handle or creating and
      * owning one, then bind it to data at q+0x40. */
-    s32 r;
+    s32 anim;
     constructUiWidgetFromLayout();
-    *(s32 *)((u8 *)p + 0x244) = 0;
-    *(void **)p = gMovieWidgetVTable;
-    *(u8 *)((u8 *)p + 0x248) = 0;
-    if (a) {
-        *(s32 *)((u8 *)p + 0x244) = a;
+    *(s32 *)((u8 *)widget + 0x244) = 0;
+    *(void **)widget = gMovieWidgetVTable;
+    *(u8 *)((u8 *)widget + 0x248) = 0;
+    if (movieId) {
+        *(s32 *)((u8 *)widget + 0x244) = movieId;
     } else {
-        r = operatorNew(0x18, kSw2MovieClassName);
-        if (r)
-            r = resetAnimState();
-        *(s32 *)((u8 *)p + 0x244) = r;
-        *(u8 *)((u8 *)p + 0x248) = 1;
+        anim = operatorNew(0x18, kSw2MovieClassName);
+        if (anim)
+            anim = resetAnimState();
+        *(s32 *)((u8 *)widget + 0x244) = anim;
+        *(u8 *)((u8 *)widget + 0x248) = 1;
     }
-    loadSw2Animation(*(s32 *)((u8 *)p + 0x244), (u8 *)q + 0x40);
-    return p;
+    loadSw2Animation(*(s32 *)((u8 *)widget + 0x244), (u8 *)layout + 0x40);
+    return widget;
 }
 
 /* Destructor-like teardown: release owned movie handle/resources, run base dtor, optionally free. */
