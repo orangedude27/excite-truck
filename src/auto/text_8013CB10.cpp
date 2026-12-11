@@ -1149,7 +1149,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
 
 #pragma dont_inline on
 /* Count how many elements in the container have the given name (compared via elementHasName). */
-extern "C" s32 countEntriesNamed(TObj60 *container, const char *name) {
+/* Counts the elements of a container whose virtual name equals `name` (case-sensitive strcmp via elementHasName). */ extern "C" s32 countEntriesNamed(TObj60 *container, const char *name) {
     s32 count = 0;
     s32 index = 0;
 
