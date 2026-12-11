@@ -2193,7 +2193,7 @@ extern void fn_801D08C0(void *);
 extern void fn_801D0934(void *);
 #pragma push
 #pragma opt_propagation off
-void *fn_801AD6B0(void *self, int shouldDelete) {
+void *destroyDynamicObstacle(void *self, int shouldDelete) {
     void *notifier;
     /* Destructor: sets the main and +0x23C embedded vtables, notifies listeners
      * for the embedded notifier, clears +0x240 and lbl_8055E5E4, destroys the
