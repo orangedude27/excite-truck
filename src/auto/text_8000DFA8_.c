@@ -2208,24 +2208,26 @@ extern "C" void shutdownDashSoundPlayer(void) {
     };
     s32 slotIndex;
     s32 groupIndex;
-    u8 *group;
-    u8 *slot;
+    u8 *groupBase;
+    u8 *slotPtr;
     s32 *playerBlock;
     if ((playerBlock = gDashSoundPlayer) != 0) {
         slotIndex = 0;
         groupIndex = 0;
-        group = (u8 *)playerBlock;
-        slot = group;
-        for (; groupIndex < 2; ++groupIndex, group += 0xC) {
-            slot = group;
+        groupBase = (u8 *)playerBlock;
+        slotPtr = groupBase;
+        for (; groupIndex < 2; ++groupIndex, groupBase += 0xC) {
+            slotPtr = groupBase;
             slotIndex = 0;
-            for (; slotIndex < 3; ++slotIndex, slot += 4) {
-                void *sound = *(void **)(slot + 4);
-                if (sound == 0)
+            for (; slotIndex < 3; ++slotIndex, slotPtr += 4) {
+                /* Each 0xC-byte group holds three 4-byte slot tables; the sound
+                 * object pointer sits 4 bytes into the slot. */
+                void *soundObject = *(void **)(slotPtr + 4);
+                if (soundObject == 0)
                     goto next;
-                if (sound == 0)
+                if (soundObject == 0)
                     goto next;
-                ((struct Sound *)sound)->release(1);
+                ((struct Sound *)soundObject)->release(1);
             next:
                 ;
             }
