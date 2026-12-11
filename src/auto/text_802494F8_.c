@@ -1660,7 +1660,7 @@ typedef struct RaceMovieSelector {
 } RaceMovieSelector;
 
 #pragma cplusplus on
-extern "C" void selectPrevRaceMovie(RaceMovieSelector *selector) {
+/* Move the race-movie selector to the previous entry (wrapping), notify the selection handler and rebuild the "<name>/race.m2v" path. */ extern "C" void selectPrevRaceMovie(RaceMovieSelector *selector) {
     #define sRacePathFormat lbl_80343E70 /* "%s/race.%s" */
     #define sM2vExtension   lbl_8055BFF8 /* "m2v" */
     #define sSnprintf       boundedSprintf
@@ -1683,10 +1683,10 @@ extern "C" void selectPrevRaceMovie(RaceMovieSelector *selector) {
         virtual void v9();
         virtual void select(s32 handlerArg, s32 entryName);
     };
-    s32 count = selector->count;
-    s32 next = (count + selector->index - 1) % count;
-    selector->index = next;
-    ((SelectionHandler *)selector->handler)->select(selector->handlerArg, selector->items[next * 2 + 1]);
+    s32 itemCount = selector->count;
+    s32 newIndex = (itemCount + selector->index - 1) % itemCount;
+    selector->index = newIndex;
+    ((SelectionHandler *)selector->handler)->select(selector->handlerArg, selector->items[newIndex * 2 + 1]);
     sSnprintf(selector->path, 0x20, (const char *)&sRacePathFormat, selector->items[selector->index * 2 + 1], (const char *)&sM2vExtension);
 }
 #pragma cplusplus on
