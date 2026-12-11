@@ -42,7 +42,7 @@ extern u8 lbl_8055D570;
 extern s32 lbl_8055D574;
 extern s32 sCarStatsRecords;
 extern s32 sCarStatsCount;
-extern const char lbl_802FD270[];
+extern const char sCarStatsNotFoundMsg[];
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
@@ -128,7 +128,7 @@ s32 fn_80018A8C(const char *chassisName) {
         offset += 0x2C;
         index++;
     }
-    Abend_Panic(lbl_802FD270, chassisName);
+    Abend_Panic(sCarStatsNotFoundMsg, chassisName);
     return 0;
 }
 /* RealName: CarStats_Shutdown (see the comment in the body). */
