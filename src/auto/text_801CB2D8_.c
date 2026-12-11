@@ -258,7 +258,7 @@ void fn_801CB6B4(void) {
 }
 
 /* Dispatches an event through pushAwardsStatInt when not in a blocked state. */
-void fn_801CB6E4(int eventId, int contextId, int param) {
+void pushAwardStatEvent(int eventId, int contextId, int param) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:

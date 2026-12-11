@@ -496,7 +496,7 @@ extern "C" s32 getRecordPlayerCount();
 extern "C" s32 isReplayPlayback();
 extern "C" void addPendingCounterValue(s32, s32);
 extern "C" void getLocalizedText(void*);
-extern "C" void fn_801CB6E4(void*, s32);
+extern "C" void pushAwardStatEvent(void*, s32);
 extern void* lbl_8032E668[];
 extern "C" void *createSoundDash(void *, s32, s32, s32);
 extern "C" f32 lbl_80561768;
@@ -2093,7 +2093,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
  if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
  if ((f32)__fabs(arg0->m254) <= s_floatEpsilon[0] || done) {
   if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = lbl_80561750; arg0->m264 = 0; arg0->m25c = full; result = temp; }
-  if (!done) { if (arg0->m260 > 0) { s32 res = arg0->m258; if (res != 0) fn_801CB6E4((void*)res, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; } }
+  if (!done) { if (arg0->m260 > 0) { s32 res = arg0->m258; if (res != 0) pushAwardStatEvent((void*)res, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; } }
  } else if (arg0->m264 > 0) arg0->v32();
  return result;
 }
@@ -2263,8 +2263,8 @@ extern "C" void flushPendingBonusEvent(Unk8015A368C* bonus) {
     if (eventCount > 0) {
         s32 eventId = bonus->m258;
         if (eventId != 0) {
-            void fn_801CB6E4(s32, s32, s32);
-            fn_801CB6E4(eventId, *(s32*)&bonus->m4, eventCount);
+            void pushAwardStatEvent(s32, s32, s32);
+            pushAwardStatEvent(eventId, *(s32*)&bonus->m4, eventCount);
         }
         bonus->m260 = 0;
     }
@@ -2669,7 +2669,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
         register s32 n = *(s32 *)(p + 0x278);
         *(s32 *)(p + 0x274) = zero;
         if (n > 0) {
-            fn_801CB6E4((void *)0x50204, *(s32 *)(p + 4));
+            pushAwardStatEvent((void *)0x50204, *(s32 *)(p + 4));
             *(s32 *)(p + 0x278) = zero;
         }
     }
@@ -2704,7 +2704,7 @@ extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
     void *r3 = *((void **) (((u8 *) arg0) + 0x258));
     if (r3 != 0)
     {
-      fn_801CB6E4(r3, *((s32 *) (((u8 *) arg0) + 4)));
+      pushAwardStatEvent(r3, *((s32 *) (((u8 *) arg0) + 4)));
     }
     *((s32 *) (((u8 *) arg0) + 0x260)) = 0;
     f32 a = lbl_80561754;
@@ -2722,7 +2722,7 @@ extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
   *((s32 *) (((u8 *) arg0) + 0x274)) = zero;
   if (count > 0)
   {
-    fn_801CB6E4((void *) 0x50204, *((s32 *) (((u8 *) arg0) + 4)));
+    pushAwardStatEvent((void *) 0x50204, *((s32 *) (((u8 *) arg0) + 4)));
     *((s32 *) (((u8 *) arg0) + 0x278)) = zero;
   }
 }
@@ -3297,7 +3297,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
     void *resource = *((void **) (((u8 *) arg0) + 0x258));
     if (resource != 0)
     {
-      fn_801CB6E4(resource, *((s32 *) (((u8 *) arg0) + 4)));
+      pushAwardStatEvent(resource, *((s32 *) (((u8 *) arg0) + 4)));
     }
     arg0->m260 = 0;
     f32 z5c;
@@ -3310,7 +3310,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
   }
   if ((*((s32 *) (((u8 *) arg0) + 0x26c))) > 0)
   {
-    fn_801CB6E4((void *) 0x48203, *((s32 *) (((u8 *) arg0) + 4)));
+    pushAwardStatEvent((void *) 0x48203, *((s32 *) (((u8 *) arg0) + 4)));
     *((s32 *) (((u8 *) arg0) + 0x26c)) = 0;
   }
   f32 tail = lbl_80561754;
@@ -3412,7 +3412,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
         if ((*(s32*)((char*)tracker + 0x274) > 0) || (lingerTime > lbl_805617C4)) {
             s32 queued = tracker->m26c;
             if (queued > 0) {
-                ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, tracker->m4, queued);
+                ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, tracker->m4, queued);
                 tracker->m26c = 0;
             }
             tracker->m278 = lbl_80561754;
@@ -3470,7 +3470,7 @@ extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
     count = tracker->m26c;
     if (count > 0) {
         if (count > 0) {
-            ((void (*)(void*, s32, s32))fn_801CB6E4)((void*)0x48203, tracker->m4, count);
+            ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, tracker->m4, count);
             tracker->m26c = 0;
         }
         tracker->m278 = lbl_80561754;
@@ -3858,7 +3858,7 @@ extern "C" void fn_8015D384(Unk801577F0* arg0) {
     if (count > 0) {
         void* resource = *(void**)((u8*)arg0 + 0x258);
         if (resource != 0) {
-            fn_801CB6E4(resource, *(s32*)((u8*)arg0 + 4));
+            pushAwardStatEvent(resource, *(s32*)((u8*)arg0 + 4));
         }
         arg0->m260 = 0;
         f32 z5c, z54;
