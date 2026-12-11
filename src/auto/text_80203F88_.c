@@ -86,7 +86,7 @@ void fn_80204018(void *typeDef, void *params) {
  * names are logged, its 4-byte "SolBuilder" handle is allocated and its
  * GOB-flag event handler (applyStaticGobActiveEvent, event 0xC) is registered, handing it the
  * stage context it was given.  fn_80204020 is the matching (also empty) hook of
- * the teardown path fn_801F9F08, so this is where the terrain solids of a stage
+ * the teardown path shutdownStaticGobSubsystem, so this is where the terrain solids of a stage
  * would be built if this build did anything with them. */
 void fn_8020401C(void *stageContext) {
 
@@ -94,7 +94,7 @@ void fn_8020401C(void *stageContext) {
 
 /* Terrain/solid module's stage-shutdown hook: empty in this build, and the
  * counterpart of the init hook fn_8020401C.  The SolBuilder/StaticGOB subsystem
- * shutdown (fn_801F9F08) calls it first, right after unregistering the GOB-flag
+ * shutdown (shutdownStaticGobSubsystem) calls it first, right after unregistering the GOB-flag
  * event handler applyStaticGobActiveEvent and before it drops the "SolBuilder" handle, frees
  * the sorted "StaticGOB tab" (staticGobIdTable) and clears the two static-object
  * lists (staticGobList / staticGobListDrawLast) -- i.e. where the stage's terrain solids

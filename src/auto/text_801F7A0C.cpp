@@ -1944,7 +1944,7 @@ extern void fn_80128668(void);
 extern void freeNewArrayBlock(void *);
 /* Shutdown/teardown: unregister callback, reset global handle/state slots,
  * then clear/destroy the tracked subsystem collections and objects. */
-extern "C" void fn_801F9F08(void) {
+extern "C" void shutdownStaticGobSubsystem(void) {
     EventUnInstallHandler((void *)applyStaticGobActiveEvent);
     fn_80204020();
     soundPropertyManager = 0;

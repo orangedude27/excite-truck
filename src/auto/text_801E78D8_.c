@@ -225,7 +225,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_80265D90(void);
     extern void fn_801F4D64(void);
     extern void fn_801E9BE4(void);
-    extern void fn_801F9F08(void);
+    extern void shutdownStaticGobSubsystem(void);
     extern void fn_801B832C(void);
     extern void freeNewArrayBlock(void *);
     extern void fn_801DCE10(void);
@@ -280,7 +280,7 @@ void fn_801E7C1C(long sceneData) {
     fn_80265D90();
     fn_801F4D64();
     fn_801E9BE4();
-    fn_801F9F08();
+    shutdownStaticGobSubsystem();
     fn_801B832C();
     for (index = 0, byteOffset = 0; index < objectCount; byteOffset += 4, index++) {
         obj = (WorldObject *)*(long *)((char *)objectTable + byteOffset);
