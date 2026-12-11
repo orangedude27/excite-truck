@@ -52,7 +52,7 @@ typedef struct Ent_8027DB40 { const char *name; int id; int val; } Ent_8027DB40;
 typedef struct VTbl_8027DB40 { void *s[3]; void (*add)(void *, int, int, int); } VTbl_8027DB40;
 typedef struct Obj_8027DB40 { VTbl_8027DB40 *vt; } Obj_8027DB40;
 extern int fn_80019714(void);
-extern int fn_80018FB4(void);
+extern int getMaxExcitePoints(void);
 extern Ent_8027DB40 *fn_80019054(int);
 extern int fn_80019088(void);
 extern int fn_80016604(int);
@@ -594,7 +594,7 @@ extern "C" void *createRecordCollection(int arg0)
   {
     flagA = 1;
   }
-  limit = fn_80018FB4();
+  limit = getMaxExcitePoints();
   filtered = 0;
   if ((flagA == 0) && (((int (*)(int)) fn_8027DE68)(0) == 0))
   {

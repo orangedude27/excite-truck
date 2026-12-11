@@ -152,8 +152,7 @@ check_object:
 search:
         if (stricmp(*(const char **)((char *)*(void **)&sUnlockableLimits + offset), name) != 0)
             goto search_advance;
-        else
-            goto found;
+        goto found;
 search_advance:
         offset += 0x10;
         row++;
@@ -163,10 +162,13 @@ check_count:
         row = -1;
 found:
         if (row < 0) {
-            int count = *(volatile int *)((char *)&sUnlockableLimits + 4);
-            row = *(volatile int *)((char *)&sUnlockableLimits + 4);
-            *(volatile int *)((char *)&sUnlockableLimits + 4) = count + 1;
-            *(const char **)((char *)*(void **)&sUnlockableLimits + count * 0x10) = name;
+            {
+                s8 *__run_lbl_803580A4 = (s8 *) &sUnlockableLimits;
+                int count = *(volatile int *)((char *)__run_lbl_803580A4 + 4);
+                row = *(volatile int *)((char *)__run_lbl_803580A4 + 4);
+                *(volatile int *)((char *)__run_lbl_803580A4 + 4) = count + 1;
+                *(const char **)((char *)*(void **)__run_lbl_803580A4 + count * 0x10) = name;
+            }
         }
         name = (char *)*(void **)&sUnlockableLimits + row * 0x10;
         *(void **)(name + 4) =
@@ -541,7 +543,7 @@ s32 fn_800194CC(void) {
 #pragma small_data off
 #pragma scheduling invalid_target
 /* Look up the MAX_EXCITE_POINTS unlockable value in the unlockable table. */
-int fn_80018FB4(s32 unused) {
+int getMaxExcitePoints(s32 unused) {
     register s32 offset;
     register const char *target;
     register s32 i;
