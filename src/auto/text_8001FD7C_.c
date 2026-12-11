@@ -68,7 +68,7 @@ extern float lbl_805604B8;
 extern char s_tipsConfig[];
 extern int sTipsTex0;
 extern int sTipsTex1;
-extern int lbl_80558D80;
+extern int sTipsTex2;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
@@ -190,7 +190,7 @@ void fn_8001FD7C(void) {
     sTipsArtSetAlt = ArtSetGet(p->f4);
     sTipsTex0 = RegisterTextureByName(p->f5, 0);
     sTipsTex1 = RegisterTextureByName(p->f6, 0);
-    lbl_80558D80 = RegisterTextureByName(p->f7, 0);
+    sTipsTex2 = RegisterTextureByName(p->f7, 0);
     lbl_80558D84 = RegisterTextureByName(&p->f7[0x10], 0);
 }
 #pragma scheduling on
@@ -200,8 +200,8 @@ void releaseTipsOverlayResources(void) {
     s_pendingDspRequest = 0;
     releaseTextureRef(lbl_80558D84);
     lbl_80558D84 = -2;
-    releaseTextureRef(lbl_80558D80);
-    lbl_80558D80 = -2;
+    releaseTextureRef(sTipsTex2);
+    sTipsTex2 = -2;
     releaseTextureRef(sTipsTex0);
     sTipsTex0 = -2;
     releaseTextureRef(sTipsTex1);
@@ -249,7 +249,7 @@ void fn_8001FF24(void) {
 extern char s_tipsConfig[];
 extern int sTipsTex0;
 extern int sTipsTex1;
-extern int lbl_80558D80;
+extern int sTipsTex2;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
@@ -693,7 +693,7 @@ void fn_800209A0(int arg0, float arg1)
   {
     color2 = 0;
   }
-  drawTexturedQuad(lbl_80558D80, color2, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
+  drawTexturedQuad(sTipsTex2, color2, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(lbl_80558D84, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, (float) lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
