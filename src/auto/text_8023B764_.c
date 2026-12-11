@@ -240,7 +240,6 @@ run_event:
 select_event:
     if (MEvent_SelectMultiplayer(&cupIndex, &eventIndex, &mirrorMode) != 0) goto run_event;
 #undef MSingle_PostEvent
-#undef MSingle_RefreshDriverSlots
 #undef MRoll_SelectTrucks
 #undef MRoll_Reset
 }
