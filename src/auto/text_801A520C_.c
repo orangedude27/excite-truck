@@ -795,7 +795,7 @@ extern "C" int fn_801A5F44(void *owner, int index) {
 }
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_801A5F7C(void *arg0, int inX, int inY, int *outX, int *outY, float scale) {
+extern "C" void queryTruckOffset(void *arg0, int inX, int inY, int *outX, int *outY, float scale) {
     /* Query a base offset and a child object's offset, returning their sums in outX/outY. */
     class Obj {
     public:
