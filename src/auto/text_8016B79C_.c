@@ -155,7 +155,7 @@ public:
    by hundreds of units, too many to rename, so it is aliased here. */
 #define freeNewObject fn_80128668
 /* Registered deleting destructor of the global model-entry container at
-   lbl_804302E0+0x60 (its sibling fn_8016B834 does the same for the model-record
+   lbl_804302E0+0x60 (its sibling destroyModelRecordContainer does the same for the model-record
    container at +0x38): release the owned array of 0x2C-byte entries through its
    element destructor releaseModelEntryElement, clear the container fields, and
    free the container itself when deleteFlag > 0. */
@@ -190,7 +190,7 @@ typedef struct {
     void *array;  // 0x10 owned array of elements
     s32 cap;      // 0x14
 } ObjArray;
-void *fn_8016B834(void *arg0, s32 arg1) {
+void *destroyModelRecordContainer(void *arg0, s32 arg1) {
     /* Deleting destructor for the global container object at lbl_804302E0+0x28:
        destroys its owned element array (element destructor releaseModelRecordElement via the
        runtime array-delete freeArrayWithCallback), clears the container fields, and frees

@@ -13,7 +13,7 @@ extern __declspec(section ".sdata") char lbl_8055E358[];
 extern __declspec(section ".sdata") int lbl_8055E360;
 void fn_8000D838(char *);
 void destroyModelEntryContainer(void);
-void fn_8016B834(void);
+void destroyModelRecordContainer(void);
 void fn_8016B8CC(void);
 void __register_global_object(InitObj *, void (*)(void), InitObj *);
 
@@ -41,7 +41,7 @@ void fn_8016B6DC(void) {
     obj->unk4 = zero;
     obj->unk14 = zero;
     obj->unk10 = zero;
-    __register_global_object(obj, fn_8016B834, (InitObj *)(base + 0x28));
+    __register_global_object(obj, destroyModelRecordContainer, (InitObj *)(base + 0x28));
 
     launder.u = (unsigned long)base + 0x60;
     obj = launder.p;
