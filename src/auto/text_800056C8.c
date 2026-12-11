@@ -1941,18 +1941,18 @@ void *fn_800079E4(void) {
 
 #pragma cplusplus on
 /* Destructor: install vtable, destroy owned child object, release two ref-counted resources, and optionally free this object. */
-extern "C" void *destroyResultsOverlay(void *self, s32 deletingFlag) {
+/* ResultsOverlay destructor (vtable lbl_802FB478, slot +0x08): restore the vtable, delete the owned child at +0x1C with deleting flag 1, release the art sets at +0x18 and +0x14, and free this object when deletingFlag > 0. */ extern "C" void *destroyResultsOverlay(void *self, s32 deletingFlag) {
     class Entry {
     public:
         virtual void destroy(s32);
     };
-    void *child;
+    void *ownedChild;
     if (self != 0) {
-        child = *(void **)((u8 *)self + 0x1C);
+        ownedChild = *(void **)((u8 *)self + 0x1C);
         *(void **)self = (void *)lbl_802FB478;
-        if (child != 0) {
-            if (child != 0) {
-                ((Entry *)child)->destroy(1);
+        if (ownedChild != 0) {
+            if (ownedChild != 0) {
+                ((Entry *)ownedChild)->destroy(1);
             }
         }
         releaseArtSet(*(s32 *)((u8 *)self + 0x18));
