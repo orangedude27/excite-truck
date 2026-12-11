@@ -133,7 +133,7 @@ extern s32 isTipsOverlayShown(void);
 extern s32 modeTimerPastIntro(void);
 extern f32 lbl_80563238;
 extern f32 sEngineSoundRampStep;
-extern f32 lbl_8055B4FC;
+extern f32 sEngineSoundMaxLevel;
 void updateEngineSoundLevel(void) {
     /* Per-frame ramp of the engine-sound level sEngineSoundLevel: step it down to 0
        when the tips/results overlay is up or the intro is over, else up to 0.63. */
@@ -152,7 +152,7 @@ void updateEngineSoundLevel(void) {
         sEngineSoundLevel = clampedDown;
     } else {
         increasedValue = sEngineSoundRampStep + sEngineSoundLevel;
-        clampedUp = lbl_8055B4FC < increasedValue ? lbl_8055B4FC : increasedValue;
+        clampedUp = sEngineSoundMaxLevel < increasedValue ? sEngineSoundMaxLevel : increasedValue;
         sEngineSoundLevel = clampedUp;
     }
 }
