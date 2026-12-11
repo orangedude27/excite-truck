@@ -3440,8 +3440,6 @@ void clearZQueryPool(void) {
 extern char sVisibilityLimitMessage[];
 extern float lbl_80564F88;
 #pragma processor 7400
-/* Allocate a free depth query from the pool and initialize it with the given fade
- * step. Panics if the pool has no free query. */
 /* Allocate the first unused depth query from the pool, initialize its fade step and state, and return it; panic if all 64 are taken. */ void *ZQueryPool_Allocate(float step) {
     ZQuery *query = (ZQuery *)gZQueryPool;
     ZQuery *found = 0;
