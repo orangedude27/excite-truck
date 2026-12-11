@@ -1950,7 +1950,7 @@ extern void freeNewArrayBlock(void *);
  * handler, runs the terrain-solids shutdown hook, frees the static-object list head and the
  * sorted static-GOB id table, then clears/destroys the static-GOB, stage-animation,
  * placed-object, resource-owner and stage-sound collections. */
-extern "C" void shutdownStaticGobSubsystem(void) {
+/* Tears down everything initStaticGobSubsystem set up for the stage. */ extern "C" void shutdownStaticGobSubsystem(void) {
     EventUnInstallHandler((void *)applyStaticGobActiveEvent);
     shutdownTerrainSolids();
     soundPropertyManager = 0;
