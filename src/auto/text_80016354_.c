@@ -8,7 +8,7 @@ extern void *gBaseEntryCount;
 extern unsigned char lbl_803577F0[];
 #define sBaseDrivers  lbl_803577F0 /* fixed DriverInfo table */
 #define DRIVER_SIZE   0x5C
-extern unsigned char lbl_80357960[];
+extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
 extern unsigned char *lbl_8055D540;
 extern unsigned char *gVehicleInfoList;
@@ -116,12 +116,12 @@ void* getCarDefCount(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Return the address of 0xA8-byte entry `index`: the first gVehicleInfoCount entries live in
-   the dynamic table (gVehicleInfoList), the rest in the static table (lbl_80357960). */
+   the dynamic table (gVehicleInfoList), the rest in the static table (sBaseVehicleTable). */
 int getVehicleByIndex(int index) {
     extern void *gVehicleInfoCount;
     if (index < (int)gVehicleInfoCount)
         return (int)(gVehicleInfoList + index * 0xA8);
-    return (int)(lbl_80357960 + (index - (int)gVehicleInfoCount) * 0xA8);
+    return (int)(sBaseVehicleTable + (index - (int)gVehicleInfoCount) * 0xA8);
 }
 
 #pragma scheduling invalid_target
@@ -131,9 +131,9 @@ void *getVehicleByNumber(int id) {
     unsigned char *base;
     int i;
     int j;
-    for (i = 0, entry = lbl_80357960; i < (int)gBaseEntryCount; entry += 0xA8, i++) {
+    for (i = 0, entry = sBaseVehicleTable; i < (int)gBaseEntryCount; entry += 0xA8, i++) {
         if (id == *(int *)(entry + 4)) {
-            return lbl_80357960 + i * 0xA8;
+            return sBaseVehicleTable + i * 0xA8;
         }
     }
     {
@@ -164,7 +164,7 @@ void* fn_800165D4(void) {
 /* The 0x5C-byte record whose id matches `id` (findCarDefById) holds, at +0x4C, the
  * index of a 0xA8-byte entry; return that entry's address (getVehicleByIndex hands
  * out entries: the first gVehicleInfoCount of them live in the dynamic table
- * gVehicleInfoList, the rest in the static table lbl_80357960). */
+ * gVehicleInfoList, the rest in the static table sBaseVehicleTable). */
 void *fn_800165DC(int id) {
     return (void *)getVehicleByIndex(*(int *)((char *)findCarDefById(id) + 0x4C));
 }
@@ -248,7 +248,7 @@ void *getDriverVehicle(int index) {
 
 extern void *gBaseEntryCount;
 extern unsigned char lbl_803577F0[];
-extern unsigned char lbl_80357960[];
+extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
 /* Return the number of registered 0x5C-byte record entries held in gBaseEntryCount
  * (the count used for the record table lbl_803577F0 and its companion tables). */
@@ -275,15 +275,15 @@ int fn_80016804(int id, int index) {
 }
 
 extern unsigned char lbl_803577F0[];
-extern unsigned char lbl_80357960[];
+extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
 void setupPlayerDriver(void *arg0, int arg1) {
-    /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of lbl_803577F0 and reset its paired lbl_80357960 state. */
+    /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of lbl_803577F0 and reset its paired sBaseVehicleTable state. */
     void *entry = findCarDefById((int)arg0);
     *(void **)(lbl_803577F0 + arg1 * 0x5C + 4) = arg0;
     *(int *)(lbl_803577F0 + arg1 * 0x5C + 0x4C) = *(int *)((char *)entry + 0x4C);
     *(int *)(lbl_803577F0 + arg1 * 0x5C + 0x50) = *(int *)((char *)entry + 0x50);
-    *(int *)(lbl_80357960 + arg1 * 0xA8 + 4) = -1000;
+    *(int *)(sBaseVehicleTable + arg1 * 0xA8 + 4) = -1000;
 }
 #pragma pop
 extern unsigned char *lbl_8055D540;
@@ -351,7 +351,7 @@ void fn_80016970(int driverIndex, int driverId, int vehicleId, int overrideValue
   drivers[driverIndex].id = driverId;
   drivers[driverIndex].vehicle = *((int *) getVehicleByNumber(vehicleId));
   drivers[driverIndex].overrideValue = overrideValue;
-  *((int *) ((lbl_80357960 + (driverIndex * 0xA8)) + 4)) = -1000;
+  *((int *) ((sBaseVehicleTable + (driverIndex * 0xA8)) + 4)) = -1000;
 }
 #pragma pop
 /* Copy a string into the name field (+0x08) of entry `entryIndex` in lbl_803577F0, truncating to 0x40 bytes. */
