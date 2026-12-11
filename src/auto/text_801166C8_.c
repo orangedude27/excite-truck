@@ -25,7 +25,7 @@ extern void BinkMgr_RefillStreams(void*);
  * a 16->8-bit sample flag (+0x44) and thresholds (+0x48/+0x54/+0x58). */
 #define STREAM_AT(m, off) ((u8 *)((off) + *(s32 *)((m) + 0x2F0)))
 extern s32 lbl_8055DED4;
-extern u32 fn_8011C1E0(s32, void *);
+extern u32 binkTickTryLock(s32, void *);
 extern void *memcpy(void *, const void *, u32);
 
 extern void fn_8011AF94(f32 *, s32, void *, f32 *, s32);
@@ -556,7 +556,7 @@ u32 fn_80116F8C(void *arg0) {
     s32 dstPtr;
     u32 size;
     if (*(s32 *)(*(u8 **)(base + 0x2F0) + (*(u32 *)(base + 0x2E8) - 1) * 0x17C) != 0 &&
-        fn_8011C1E0(lbl_8055DED4, base + 0x340) != 0) {
+        binkTickTryLock(lbl_8055DED4, base + 0x340) != 0) {
         for (i = 0, entryOff = 0; i < *(u32 *)(base + 0x2E8); entryOff += 0x17C, i++) {
             while (((s32 (*)(void *))*(u32 *)(*(u8 **)(base + 0x2F0) + entryOff))(*(u8 **)(base + 0x2F0) + entryOff) != 0 &&
                    (*(u32 *)(STREAM_AT(base, entryOff) + 0x40) > *(u32 *)(STREAM_AT(base, entryOff) + 0x54) ||
@@ -3966,7 +3966,7 @@ void releaseTickObject(void *tick) {
 
 #pragma dont_inline on
 /* Try to acquire a lock/state object: if valid and unlocked (state==1), set busy, increment the use count, and return whether it is now active. */
-/* Try to acquire the manager lock: when the tick and lock object are valid and its guards (+0x14/+0x18) are set, mark it busy (state +0xC: 1->2) and bump its ref count (+0x10) under disabled interrupts; return whether it is now locked. */ u32 fn_8011C1E0(s32 lockTick, void *lockObj) {
+/* Try to acquire the manager lock: when the tick and lock object are valid and its guards (+0x14/+0x18) are set, mark it busy (state +0xC: 1->2) and bump its ref count (+0x10) under disabled interrupts; return whether it is now locked. */ u32 binkTickTryLock(s32 lockTick, void *lockObj) {
     BOOL enabled;
     s32 refCount;
     s32 state;
@@ -3988,12 +3988,12 @@ void releaseTickObject(void *tick) {
 #pragma dont_inline reset
 
 /* Spins until the lock at lockObj (+0xC state, +0x10 count, +0x14/+0x18 guards)
-   can be acquired via fn_8011C1E0, yielding the thread between attempts. */
+   can be acquired via binkTickTryLock, yielding the thread between attempts. */
 void binkTickLock(s32 lockTick, void *lockObj) {
     if (lockTick != 0 && lockObj != 0 &&
         *(s32 *)((u8 *)lockObj + 0x18) != 0 &&
         *(s32 *)((u8 *)lockObj + 0x14) != 0) {
-        while (fn_8011C1E0(lockTick, lockObj) == 0) {
+        while (binkTickTryLock(lockTick, lockObj) == 0) {
             OSYieldThread();
         }
     }
