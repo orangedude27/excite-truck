@@ -7,7 +7,7 @@ extern int lbl_8055DF58;
 extern int lbl_8055DF5C;
 extern int lbl_8055DF60;
 extern int lbl_8041DF58[][5];
-extern int fn_80127AA0(void);
+extern int pointerEventRingIsEmpty(void);
 extern int PumpSystemTasks(int);
 extern int popPointerEvent(void *);
 void fn_80127A24(void) {
@@ -33,7 +33,7 @@ void fn_80127A84(int *outX, int *outY, int *outButtons) {
     *outButtons = lbl_8055DF60;
 }
 
-int fn_80127AA0(void) {
+int pointerEventRingIsEmpty(void) {
     /* Reports whether the 16-entry alarm record ring is empty (read index lbl_8055DF50 == write index lbl_8055DF54). */
     return lbl_8055DF50 == lbl_8055DF54;
 }
@@ -46,7 +46,7 @@ int popPointerEvent(void *arg0) {
     int (*table)[5];
     int (*row)[5];
     int *dst = (int *)arg0;
-    if (fn_80127AA0() != 0) goto fail;
+    if (pointerEventRingIsEmpty() != 0) goto fail;
     offset = lbl_8055DF50 * 20;
     table = lbl_8041DF58;
     row = (int (*)[5])((char *)table + offset);
