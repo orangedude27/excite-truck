@@ -1549,7 +1549,7 @@ extern "C" void recordRequestResult(void *, s32);
  * operation with the caller's scalar, give the semaphore back, and if the operation
  * failed leave its error in the request being served and report VF_OP_ERROR so the
  * caller goes and reads that error. */
-extern "C" s32 fn_800A6480(void *device, s32 arg1) {
+extern "C" s32 runDeviceOperation(void *device, s32 arg1) {
     s32 result;
     void *target;
     if (VFSemaphoreWait(VF_DEV_SEMAPHORE(device)) != 0) return VF_OP_NO_SEMAPHORE;
@@ -2043,7 +2043,7 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
     if (result != 0) {
         return result;
     }
-    result = fn_800A6480(*(void **)((u8 *)object + 4), param);
+    result = runDeviceOperation(*(void **)((u8 *)object + 4), param);
     return result & ((s32)(-result | result) >> 31);
 }
 
