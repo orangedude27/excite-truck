@@ -8757,17 +8757,17 @@ extern "C" void drawPictureWidget(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-extern "C" void applyPictureEulerRotation(void *arg0, f32 x, f32 y, f32 z) {
-    f32 result[11];
-    f32 scaled[3];
-    *(u8 *)((u8 *)arg0 + 0x260) = 1;
-    *(void **)((u8 *)arg0 + 0x25C) = pushIdentityUIContext();
-    scaled[0] = 0.017453292f * x;
-    scaled[1] = 0.017453292f * y;
-    scaled[2] = 0.017453292f * z;
-    void *handle = *(void **)((u8 *)arg0 + 0x25C);
-    ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&result[0], &scaled[0], scaled[0], scaled[1]);
-    mat33Mul(handle, &result[0], handle);
+/* Give the picture widget a rotation: mark it as having a matrix (+0x260), create an identity UI context (+0x25C), convert the degree Euler angles to radians, build the rotation matrix and combine it into the context. */ extern "C" void applyPictureEulerRotation(void *widget, f32 x, f32 y, f32 z) {
+    f32 scratch[11];
+    f32 radians[3];
+    *(u8 *)((u8 *)widget + 0x260) = 1;
+    *(void **)((u8 *)widget + 0x25C) = pushIdentityUIContext();
+    radians[0] = 0.017453292f * x;
+    radians[1] = 0.017453292f * y;
+    radians[2] = 0.017453292f * z;
+    void *context = *(void **)((u8 *)widget + 0x25C);
+    ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&scratch[0], &radians[0], radians[0], radians[1]);
+    mat33Mul(context, &scratch[0], context);
 }
 #pragma pop
 /* Constructor of a ColorBackground widget - the flat textured panel the menus
