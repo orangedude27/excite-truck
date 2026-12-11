@@ -1,6 +1,6 @@
 extern void __AXDSPInitCallback_801769E0(void);
 #pragma dont_inline fn_8000B3DC
-#pragma dont_inline fn_8000ADE0
+#pragma dont_inline setActiveGameState
 extern void fn_8000D000(void *, void *, int);
 extern void AXFXSetHooks_80210950(void *, int);
 extern float lbl_805601FC, lbl_80560204;
@@ -139,7 +139,7 @@ extern void *sActiveGameState;
 extern int gGameStateIndex;
 extern int lbl_8055D3E4;
 extern char lbl_802FBC90[];
-void fn_8000ADE0(int arg0) {
+void setActiveGameState(int arg0) {
     /* Switch active state: save previous state for certain indices, run exit/enter callbacks from state table, and record current tick. */
     void (*callback)(void);
     if (arg0 != 1 && arg0 != 0x12 && arg0 != 0x18)
@@ -291,7 +291,7 @@ __repair_literal = 0;
     {
       state = 0xD;
     }
-    fn_8000ADE0(state);
+    setActiveGameState(state);
   }
   fn_80265D74();
   fn_80128678();
@@ -472,7 +472,7 @@ void fn_8000B3DC(unsigned char enabled) {
 
     /* Enable/disable AXFX hooks for the audio state, storing the flag and applying state 0x12. */
     gAudioHooksEnabled = enabled;
-    ((void (*)(int))fn_8000ADE0)(0x12);
+    ((void (*)(int))setActiveGameState)(0x12);
     AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)fn_8000B3B4 : 0, gAudioHooksEnabled);
 }
 
@@ -480,7 +480,7 @@ extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(
 extern int fn_80265D54(int), fn_80176734(void), fn_801CB3F8(void), fn_8001EFB8(void);
 extern int Abend_Log(void *);
 extern void fn_8000B3DC(unsigned char);
-extern void fn_8000ADE0(int);
+extern void setActiveGameState(int);
 extern unsigned char sGameLoopRunning, lbl_8055D3D5;
 extern char lbl_802FBF80[];
 #pragma push
@@ -532,7 +532,7 @@ extern char lbl_802FBF80[];
             break;
         }
     }
-    if (reapplyState != 0) fn_8000ADE0(sCurrentState);
+    if (reapplyState != 0) setActiveGameState(sCurrentState);
     return 1;
 
 #undef MENU_NONE
@@ -550,7 +550,7 @@ extern char lbl_802FBF80[];
 int fn_8000B53C(int arg0) {
     /* Set audio state to 0x12 and install/update AXFX hooks based on gAudioHooksEnabled;
        returns 1 if arg0 is 1, else 0. */
-    ((void (*)(int))fn_8000ADE0)(0x12);
+    ((void (*)(int))setActiveGameState)(0x12);
     AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)fn_8000B3B4 : 0, gAudioHooksEnabled);
     if (arg0 == 1) return 1;
     return 0;
@@ -562,15 +562,15 @@ int handleVolumeMenuEvent(int event, int param) {
      * apply state 1 with callbacks handleGameLoopMenuConfirm/fn_8000B3B4 when gAudioHooksEnabled
      * is set, or restore gGameStateIndex, and return whether event is 5. */
     if (event == 2 && (param == 0x58 || param == 0xd)) {
-        ((void (*)(int))fn_8000ADE0)(0x18);
+        ((void (*)(int))setActiveGameState)(0x18);
         AXFXSetHooks_80210950((void *)fn_8000B53C, 0);
         return 1;
     }
     if (gAudioHooksEnabled != 0) {
-        ((void (*)(int))fn_8000ADE0)(1);
+        ((void (*)(int))setActiveGameState)(1);
         fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 2);
     } else {
-        ((void (*)(int))fn_8000ADE0)(gGameStateIndex);
+        ((void (*)(int))setActiveGameState)(gGameStateIndex);
     }
     return event == 5;
 }
@@ -634,7 +634,7 @@ event_1b:
         getOverlayFadeValue() == 0 &&
         fn_800075A0(playerIndex) != 0) {
         fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
-        fn_8000ADE0(1);
+        setActiveGameState(1);
     }
     goto done;
 
@@ -779,7 +779,7 @@ void GameLoop_handleHomeAndKeys(void) {
         value = fn_8000D764();
         if (value != -1) {
             fn_8000D048((void *)handleGameLoopMenuConfirm, (void *)fn_8000B3B4, 0);
-            fn_8000ADE0(1);
+            setActiveGameState(1);
             gLastStateTick = value;
         }
     }
