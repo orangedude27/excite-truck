@@ -1769,12 +1769,15 @@ void fn_8014D6EC(void *racer) {
 
 #pragma cplusplus on
 extern "C" void showTargetScorePanel(void *context, s32 param) {
-    /* Finalize a subobject via vcall (slot 16), then forward to updateTargetScorePanel with a table value when enabled. */
-    s32 index;
+    /* Show a racer's target-score panel: clear the pending flag of the panel's data object
+     * (context+0xC), notify the target-list object (context+0x10) via vcall slot 16, then
+     * refresh the HUD panel through updateTargetScorePanel with the per-player value from
+     * the 0x1C-stride result table at (context+0x68)+0x8F4, indexed by the racer slot. */
+    s32 racerIndex;
     s32 tableValue;
-    void *temp_r5;
-    void *temp;
-    struct TObjD1Call {
+    void *panelData;
+    void *targetList;
+    struct TargetListVT {
         virtual void f0();
         virtual void f1();
         virtual void f2();
@@ -1793,16 +1796,16 @@ extern "C" void showTargetScorePanel(void *context, s32 param) {
         virtual void f15();
         virtual void f16(void *);
     };
-    temp_r5 = *(void **)((u8 *)context + 0xC);
-    *(s32 *)((u8 *)temp_r5 + 8) = 0;
-    temp = *(void **)((u8 *)context + 0x10);
-    ((TObjD1Call *)temp)->f16(*(void **)((u8 *)context + 0xC));
+    panelData = *(void **)((u8 *)context + 0xC);
+    *(s32 *)((u8 *)panelData + 8) = 0;
+    targetList = *(void **)((u8 *)context + 0x10);
+    ((TargetListVT *)targetList)->f16(*(void **)((u8 *)context + 0xC));
 
-    temp_r5 = *(void **)((u8 *)context + 0x68);
-    index = *(s32 *)context;
-    void *table = (u8 *)temp_r5 + 0x8F4;
-    if (*(u8 *)table != 0) {
-        tableValue = *(s32 *)((u8 *)table + index * 0x1C + 8);
+    panelData = *(void **)((u8 *)context + 0x68);
+    racerIndex = *(s32 *)context;
+    void *resultTable = (u8 *)panelData + 0x8F4;
+    if (*(u8 *)resultTable != 0) {
+        tableValue = *(s32 *)((u8 *)resultTable + racerIndex * 0x1C + 8);
     } else {
         tableValue = 0;
     }
