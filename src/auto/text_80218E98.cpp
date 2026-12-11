@@ -9068,7 +9068,7 @@ extern "C" void *fn_80227D64(void *self, s32 deleteFlag) {
 }
 
 #pragma scheduling reset
-extern "C" void fn_80227DE8(void *self) {
+extern "C" void drawTabItemBox(void *self) {
     /* Computes draw coordinates from this object's position/range and draws its
      * filled background and border. */
     class LocalObject {
