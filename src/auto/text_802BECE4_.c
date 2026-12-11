@@ -43,7 +43,7 @@ extern float lbl_80564D84;
 extern char lbl_8034ACA0[];
 #pragma small_data on
 extern char lbl_8055CF80;
-__declspec(section ".sdata") extern char lbl_8055CF78[];
+__declspec(section ".sdata") extern char argbHexFormat[];
 #pragma small_data off
 extern void *getValueFile(void *, int, int);
 extern int releaseValueFile(void *);
@@ -73,7 +73,7 @@ int parseColorOrDefault(const char *str, int defaultValue) {
         value = ((b0 & 0xff) << 24) | ((b1 & 0xff) << 16) |
                  ((b2 & 0xff) << 8) | (b3 & 0xff);
     } else {
-        sscanf(str, lbl_8055CF78, &value);
+        sscanf(str, argbHexFormat, &value);
     }
     return value;
 }
