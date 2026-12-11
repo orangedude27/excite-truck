@@ -2233,7 +2233,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-extern "C" void *fn_8021B8AC(void *arg0, s32 arg1) {
+extern "C" void *destroyStyledTextWidget(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         /* Destructor: reset vtable, free owned resources, run base cleanup, optionally delete. */
         void *ownedPtr = *(void **)((u8 *)arg0 + 0x370);
