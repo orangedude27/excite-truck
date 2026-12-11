@@ -5067,7 +5067,7 @@ extern "C" void* GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPc(void *accessor, 
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" void* destroyMultiArcResourceAccessor(void *self, s32 shouldDelete) {
+/* Scalar deleting destructor of MultiArcResourceAccessor: republish the class vtable, clear the link list at +4, destroy the link lists at +0x10 and +4, run the base destructor chain (fn_800DCE10) and free the object with the game heap when shouldDelete is positive. */ extern "C" void* destroyMultiArcResourceAccessor(void *self, s32 shouldDelete) {
     /* Scalar deleting destructor: reset vtable, clear/destroy embedded link lists, then optionally free. */
     if (self != NULL) {
         *(void **)self = sMultiArcResourceAccessorVTable;
