@@ -738,7 +738,7 @@ extern void freeNewArrayBlock(void *);
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-void fn_801AF65C(void) {
+void markRaceResultsWithActiveCar(void) {
     /* For each active/result entry, set the flag bit at +0xE when the entry and its indexed query both pass. */
     int *tableBase = lbl_80435780;
     int entryOffset = 0;
@@ -755,7 +755,7 @@ void fn_801AF65C(void) {
 }
 extern int fn_801769B8(void);
 extern void initMissingRaceResults(void);
-extern void fn_801AF65C(void);
+extern void markRaceResultsWithActiveCar(void);
 extern void fn_801AFAB0(void);
 extern void fn_801AFAB4(void);
 extern void fn_801AFAB8(void);
@@ -785,7 +785,7 @@ void fn_801AF6FC(void)
   {
     initMissingRaceResults();
   }
-  fn_801AF65C();
+  markRaceResultsWithActiveCar();
   for (entryCount = 0, entryOffset = 0; entryCount < (*((int *) (((char *) gCarLapTable) + 0x20))); entryOffset += 4, entryCount++)
   {
     int *entry = *((int **) (((char *) gCarLapTable) + entryOffset));
