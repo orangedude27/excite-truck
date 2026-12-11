@@ -211,23 +211,23 @@ void markRaceResultTookPart(unsigned short *flags, int extra) {
 }
 
 #pragma scheduling invalid_target
-/* Compute a race-result record's speed (offset 0x04): when the count at offset 0x18 is positive and time (offset 0x00) exceeds 1, speed = (speedScale*count/time) * (count/maxCount); otherwise speed is set to -1. */ void computeRaceResultSpeed(void *record) {
-    float speed;
-    float time;
-    short count;
+/* Compute a RaceResult's speed (+0x04) from its time and entry count: with a positive count and time above raceTimeMinimum, speed = raceSpeedScale*count/time, normalized by count/lbl_8055E62C; otherwise the speed is the defaultRaceTime sentinel. */ /* Compute a race-result record's speed (offset 0x04): when the count at offset 0x18 is positive and time (offset 0x00) exceeds 1, speed = (speedScale*count/time) * (count/maxCount); otherwise speed is set to -1. */ void computeRaceResultSpeed(void *result) {
+    float resultSpeed;
+    float raceTime;
+    short entryCount;
 
-    count = *(short *)((char *)record + 0x18);
-    if (count > 0) {
-        time = *(float *)record;
-        if (time > raceTimeMinimum) {
-            speed = (raceSpeedScale * (float)count) / time;
-            *(float *)((char *)record + 4) = speed;
-            *(float *)((char *)record + 4) =
-                speed * ((float)(*(short *)((char *)record + 0x18)) / (float)lbl_8055E62C);
+    entryCount = *(short *)((char *)result + 0x18);
+    if (entryCount > 0) {
+        raceTime = *(float *)result;
+        if (raceTime > raceTimeMinimum) {
+            resultSpeed = (raceSpeedScale * (float)entryCount) / raceTime;
+            *(float *)((char *)result + 4) = resultSpeed;
+            *(float *)((char *)result + 4) =
+                resultSpeed * ((float)(*(short *)((char *)result + 0x18)) / (float)lbl_8055E62C);
             return;
         }
     }
-    *(float *)((char *)record + 4) = defaultRaceTime;
+    *(float *)((char *)result + 4) = defaultRaceTime;
 }
 
 #pragma processor 750
