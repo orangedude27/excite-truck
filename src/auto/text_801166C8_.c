@@ -2408,26 +2408,26 @@ extern s32 applyVoiceSampleRange(void *, s32);
    Starting re-arms the ring with its pre-fill and drops the loop flag; stopping
    parks both AX voices, re-applies their centred range parameters and zeroes the
    whole output buffer. */
-s32 setStreamPlay(StreamPlayer *arg0, s32 start) {
-    StreamPlayer *self = arg0;
+/* Start (start != 0) or stop the stream player and return the new playing flag. */ s32 setStreamPlay(StreamPlayer *self, s32 start) {
+    StreamPlayer *unused_self = self;
     if (start != 0) {
-        if (arg0->playing == 0) {
-            arg0->looping = 0;
-            arg0->playing = 1;
-            arg0->writePos = 0;
-            arg0->bytesToPlay = arg0->preFill;
+        if (self->playing == 0) {
+            self->looping = 0;
+            self->playing = 1;
+            self->writePos = 0;
+            self->bytesToPlay = self->preFill;
             goto exit;
         }
     }
-    if (start == 0 && arg0->playing != 0) {
-        VoicePair *voices = &arg0->voices;
+    if (start == 0 && self->playing != 0) {
+        VoicePair *voices = &self->voices;
         setVoicePairState(voices, 0);
-        applyVoiceSampleRange(&self->voices, 1);
-        clearVoicePcmRange(&self->voices, 0, self->voices.length);
-        self->playing = 0;
+        applyVoiceSampleRange(&unused_self->voices, 1);
+        clearVoicePcmRange(&unused_self->voices, 0, unused_self->voices.length);
+        unused_self->playing = 0;
     }
 exit:
-    return self->playing;
+    return unused_self->playing;
 }
 /* Pause (pause != 0) or resume the stream, and return the new paused flag.
    Only a ring that is free-running on its own (looping) has its AX voices
