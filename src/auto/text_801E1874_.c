@@ -311,19 +311,19 @@ extern "C" void applyWeatherCarFloats(void *raceState) {
     for (i = 0; i < *(int *)((char *)raceState + 0x394); car += 0xE0, i++) {
         switch (*(int *)&lbl_804874B8) {
         case 2:
-            *(float *)(car + 0xD4) = 0.25f * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(car + 0xD8) = 0.1f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(car + 0xD4) = lbl_80562CCC * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(car + 0xD8) = lbl_80562CD0 * *(float *)((char *)&lbl_804874B8 + 4);
             *(float *)(car + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
             break;
         case 3:
-            *(float *)(car + 0xD4) = 0.0f;
-            *(float *)(car + 0xD8) = 0.15f * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(car + 0xDC) = 0.0f;
+            *(float *)(car + 0xD4) = lbl_80562CAC;
+            *(float *)(car + 0xD8) = lbl_80562CD4 * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(car + 0xDC) = lbl_80562CAC;
             break;
         default:
-            *(float *)(car + 0xD4) = 0.0f;
-            *(float *)(car + 0xD8) = 0.0f;
-            *(float *)(car + 0xDC) = 0.0f;
+            *(float *)(car + 0xD4) = lbl_80562CAC;
+            *(float *)(car + 0xD8) = lbl_80562CAC;
+            *(float *)(car + 0xDC) = lbl_80562CAC;
             break;
         }
     }
