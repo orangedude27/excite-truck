@@ -21,29 +21,33 @@ void fn_801BF210(void) {
 }
 
 #pragma scheduling invalid_target
+/* Allocate a 0x278-byte panel tagged "panel", run the shared base constructor
+   (fn_8017B0B0), install the panel vtable, clear the fields at +0x1EC and +0x1F0,
+   append the panel to the global sPanelList, and attach a "ppsys" sub-object
+   (fn_801C1BA4) at +0x214.  Returns NULL if the allocation fails. */
 void *createPanel(void)
 {
-  extern void *fn_801284F8(int, void *);
+  extern void *operatorNew(int, void *);
   extern void fn_8017B0B0(void);
   extern int fn_801C1BA4(int, int, int, void *, int);
   extern int sPanelTag;
   extern char sPanelVtable[];
   extern char sPanelList[];
   extern int sPanelCount;
-  void *p = fn_801284F8(0x278, &sPanelTag);
-  if (p != 0)
+  void *panel = operatorNew(0x278, &sPanelTag);
+  if (panel != 0)
   {
     unsigned int index;
     fn_8017B0B0();
-    *((char **) p) = sPanelVtable;
-    *((int *) (((char *) p) + 0x1EC)) = 0;
-    *((int *) (((char *) p) + 0x1F0)) = -1;
+    *((char **) panel) = sPanelVtable;
+    *((int *) (((char *) panel) + 0x1EC)) = 0;
+    *((int *) (((char *) panel) + 0x1F0)) = -1;
     index = sPanelCount;
-    *((void **) (sPanelList + (index * 4))) = p;
+    *((void **) (sPanelList + (index * 4))) = panel;
     sPanelCount = ++index;
-    *((int *) (((char *) p) + 0x214)) = fn_801C1BA4(4, 6, 2, sPanelList, index);
+    *((int *) (((char *) panel) + 0x214)) = fn_801C1BA4(4, 6, 2, sPanelList, index);
   }
-  return p;
+  return panel;
 }
 
 #pragma push
