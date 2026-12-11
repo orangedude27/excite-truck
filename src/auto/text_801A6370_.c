@@ -142,7 +142,7 @@ extern void fn_80182010(void);
 extern void *fn_801A644C(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
-extern float sOneFloat;
+extern float sOneConst;
 extern float sZeroConst;
 extern void fn_801A6520(void);
 extern void fn_801BE168(void *, void *, void *, void *);
@@ -168,7 +168,7 @@ void initCameraFields(void *arg0) {
     *(int *)((char *)arg0 + 0x2778) = 4;
     tmp = KERNEL_GetTimeMs();
     zero = sZeroConst;
-    one = sOneFloat;
+    one = sOneConst;
     *(void **)((char *)arg0 + 0x277C) = tmp;
     *(float *)((char *)arg0 + 0x273C) = one;
     *(float *)((char *)arg0 + 0x2738) = one;
@@ -206,7 +206,7 @@ void initCameraState(void *obj) {
     *(volatile unsigned char *)((char *)obj + 0x2741) = 1;
     initCameraFields(obj);
     zeroValue = *(volatile float *)&sZeroConst;
-    oneValue = *(volatile float *)&sOneFloat;
+    oneValue = *(volatile float *)&sOneConst;
     *(volatile float *)((char *)obj + 0x2748) = zeroValue;
     objectSlot = *(volatile int *)((char *)obj + 0x1EC);
     *(volatile float *)((char *)obj + 0x2744) = oneValue;
@@ -825,7 +825,7 @@ void fn_801A7178(void *arg0, float *arg1)
   *((float *) (p + 0x2738)) = tick + step;
   if (trace > thr)
   {
-    t = (float) mslSqrt(sOneFloat + trace);
+    t = (float) mslSqrt(sOneConst + trace);
     scale = lbl_80562418 / t;
     rot[3] = lbl_80562418 * t;
     rot[0] = scale * (m[1][2] - m[2][1]);
@@ -848,7 +848,7 @@ void fn_801A7178(void *arg0, float *arg1)
     j = (i + 1) % 3;
     k = (1 + j) % 3;
     mk = (0, m[k]); mj = m[j]; mi = m[i];
-    t = (float) mslSqrt(sOneFloat + (mi[i] - (mj[j] + mk[k])));
+    t = (float) mslSqrt(sOneConst + (mi[i] - (mj[j] + mk[k])));
     scale = lbl_80562418 / t;
     rotp[i] = lbl_80562418 * t;
     rotp[3] = scale * (mj[k] - mk[j]);
@@ -859,7 +859,7 @@ void fn_801A7178(void *arg0, float *arg1)
   x = q[0]; y = q[1]; z = q[2]; w = (0, q[3]);
   x2 = x + x; y2 = y + y; z2 = z + z;
   xx = x * x2; yy = y * y2; zz = z * z2;
-  one = sOneFloat;
+  one = sOneConst;
   wx = w * x2; yz = y * z2;
   ;
   d2 = one - (xx + yy); a0 = yz - wx;
@@ -878,7 +878,7 @@ void fn_801A7178(void *arg0, float *arg1)
   *((float *) (p + 0x50)) = yz + wx;
   *((float *) (p + 0x5c)) = d2;
 }
-extern float sOneFloat, sZeroConst, lbl_80562448;
+extern float sOneConst, sZeroConst, lbl_80562448;
 extern void fn_801A69F4(void *, float *);
 extern void fn_801A6C14(void *);
 extern void fn_801A7178(void *, float *);
@@ -894,13 +894,13 @@ extern float PSVECDotProduct(void *, void *);
     fn_801A7530(camera, &blend);
     fn_801A69F4(camera, &blend);
     fn_801A7178(camera, &blend);
-    one = sOneFloat;
+    one = sOneConst;
     *(float *)(camera + 0x124) *= one - blend;
     *(float *)(camera + 0x128) *= one - blend;
     *(float *)(camera + 0x12C) *= one - blend;
     if (PSVECDotProduct(camera + 0x118, camera + 0x118) > lbl_80562448) {
         side = sZeroConst;
-        up = sOneFloat;
+        up = sOneConst;
         *(float *)(camera + 0x118) = side;
         *(float *)(camera + 0x11C) = up;
         *(float *)(camera + 0x120) = side;
@@ -928,7 +928,7 @@ void fn_801A7530(void *camera, void *blendParams) {
      * (lwz r4,4 / lwz r0,8 / stw r4,4 / stw r0,8). */
     typedef struct { int first; int second; } WordPair;
     /* Names for the symbols this file declares by their original labels. */
-#define one_f              sOneFloat /* 1.0f */
+#define one_f              sOneConst /* 1.0f */
 #define getMoveBlendParams fn_80265D98
     float one;
     float *src;
