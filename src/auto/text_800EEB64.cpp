@@ -3180,7 +3180,7 @@ extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void *player, co
     *(u8 *)((u8 *)player + 0x16) = 1;
 }
 
-extern "C" int fn_800EF500(void* player) {
+extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
     /* Start this seq player if prepared (+0x16): insert its list node (+0x100)
      * at the front of the seq player list (lbl_80412A6C), snapshot the
      * EmissionManager tick (+0x6C32) to +0x14, and mark the player started

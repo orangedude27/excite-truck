@@ -2280,11 +2280,11 @@ extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail8SeqTrackFi(void*, s32);
 #pragma push
 #pragma use_lmw_stmw off
 s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, SeqTrack *track, SeqArgType type) const {
-    const u8 **rpp = pp;
-    SeqPlayer *rplayer = player;
-    SeqTrack *rtrack = track;
-    const char *rbase = (const char*)::lbl_80323268;
-    s32 rcount;
+    register const u8 **rpp = pp;
+    register SeqPlayer *rplayer = player;
+    register SeqTrack *rtrack = track;
+    register const char *rbase = (const char*)::lbl_80323268;
+    register s32 rcount;
     s32 res;
     switch (type) {
     case (SeqArgType)0: {
@@ -2344,19 +2344,22 @@ s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, Se
         break;
     }
     case (SeqArgType)3: {
-        const u8 *p0 = *rpp;
-        *rpp = p0 + 1;
-        u8 b0 = *p0;
-        const u8 *p1 = *rpp;
-        *rpp = p1 + 1;
-        u8 b1 = *p1;
+        union PU { u32 i; const u8 *p; };
+        PU pu0, pu1, pu2, pu3, pu4;
+        pu0.i = (u32)*rpp;
+        pu1.i = pu0.i + 1;
+        *rpp = pu1.p;
+        u8 b0 = *pu0.p;
+        pu2.i = pu1.i + 1;
+        *rpp = pu2.p;
+        u8 b1 = *pu1.p;
         s16 first = (s16)((b0 << 8) | b1);
-        const u8 *p2 = *rpp;
-        *rpp = p2 + 1;
-        u8 b2 = *p2;
-        const u8 *p3 = *rpp;
-        *rpp = p3 + 1;
-        u8 b3 = *p3;
+        pu3.i = pu2.i + 1;
+        *rpp = pu3.p;
+        u8 b2 = *pu2.p;
+        pu4.i = pu3.i + 1;
+        *rpp = pu4.p;
+        u8 b3 = *pu3.p;
         u32 secondRaw = (b2 << 8) | b3;
         u32 rnd = fn_800FEB9C();
         s16 second = (s16)secondRaw;
@@ -2632,109 +2635,172 @@ extern "C" void fn_800EE910(void*);
 extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(void*, void*);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void* fn_800EE5E8(void* arg0, void* arg1) {
-    s32 startAlarm;
-    u8* file = lbl_80323840;
-    u32 outerLevel;
-    u8* state = (u8*)arg0;
-    const s16* pcm = (const s16*)arg1;
-    s32 repeatAlarm;
-    s32 active;
-    u8 first = ((volatile u8*)arg0)[1];
-    s32 encoded;
-    u32 mode;
-    u32 i;
-    u8 encodedBuffer[0x18];
-
-    if (first == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)file, 0x101,
-                                     (const char*)file + 0x38);
-    if (state[1] != 0) {
-        outerLevel = OSDisableInterrupts();
-        if (WPADCanSendStreamData(*(s32*)(state + 0x2C)) == 0) {
-            OSRestoreInterrupts(outerLevel);
-        } else {
-            active = 1;
-            {
-                s32 allZero;
-                if (state[3] != 0) {
-                    u32* words = (u32*)pcm;
-                    allZero = 1;
-                    for (i = 0; i < 10; i += 9) {
-                        if (words[0] != 0) { allZero = 0; goto scanDone; }
-                        if (words[1] != 0) { allZero = 0; goto scanDone; }
-                        if (words[2] != 0) { allZero = 0; goto scanDone; }
-                        if (words[3] != 0) { allZero = 0; goto scanDone; }
-                        if (words[4] != 0) { allZero = 0; goto scanDone; }
-                        if (words[5] != 0) { allZero = 0; goto scanDone; }
-                        if (words[6] != 0) { allZero = 0; goto scanDone; }
-                        if (words[7] != 0) { allZero = 0; goto scanDone; }
-                        if (words[8] != 0) { allZero = 0; goto scanDone; }
-                        if (words[9] != 0) { allZero = 0; goto scanDone; }
-                        words += 10;
-                    }
-                } else {
-                    allZero = 1;
-                }
-scanDone:
-                if (allZero != 0 || state[6] != 0) active = 0;
-            }
-            startAlarm = 0;
-            repeatAlarm = 0;
-            if (state[2] != 0) {
-                if (active != 0) {
-                    mode = 1;
-                } else {
-                    mode = 1;
-                    repeatAlarm = 1;
-                }
-            } else if (active != 0) {
-                startAlarm = 1;
-                mode = state[5] == 0 ? 1 : 0;
-                state[5] = 0;
-            } else mode = -1;
-            if ((mode + 0x10000U) != 0xFFFFU) {
-                WENCGetEncodeData(state + 9, (u32)mode, pcm,
-                                  mode == 2 ? 0x20 : 0x28, encodedBuffer);
-                if ((encoded = WPADiSendSpeakerStreamData(
-                         *(s32*)(state + 0x2C), encodedBuffer, 0x14)) != 0)
-                    Warning__Q26nw4hbm2dbFPCciPCce(
-                        (const char*)file, 0x154,
-                        (const char*)file + 0x60, encoded);
-            }
-            if (startAlarm != 0) {
-                u32 level = OSDisableInterrupts();
-                if (state[7] == 0) {
-                    u64 ticks = *(volatile u32*)0x800000F8 >> 2;
-                    u64 scaled = ticks * 0x1E0;
-                    ((void (*)(void*, u32, u64, void (*)(void)))OSSetAlarm)(
-                        state + 0x38, (u32)0, scaled,
-                        (void (*)(void))fn_800EE910);
-                    {
-                        u64 time = OSGetTime();
-                        *(u32*)(state + 0x9C) = (u32)time;
-                        *(u32*)(state + 0x98) = (u32)(time >> 32);
-                    }
-                    state[7] = 1;
-                }
-                OSCancelAlarm(state + 0x68);
-                state[8] = 0;
-                OSRestoreInterrupts(level);
-            }
-            if (repeatAlarm != 0) {
-                u32 level = OSDisableInterrupts();
-                state[8] = 1;
-                OSCancelAlarm(state + 0x68);
-                ((void (*)(void*, u32, u64, void (*)(void)))OSSetAlarm)(
-                    state + 0x68, (u32)0,
-                    (u64)(*(volatile u32*)0x800000F8 >> 2),
-                    (void (*)(void))IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
-                OSRestoreInterrupts(level);
-            }
-            state[2] = (u8)active;
-            OSRestoreInterrupts(outerLevel);
-        }
+extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
+{
+  u8 *file = lbl_80323840;
+  u32 level;
+  s32 startAlarm;
+  s32 active;
+  s32 outerLevel;
+  u8 *state = (u8 *) arg0;
+  const s16 *pcm = (const s16 *) arg1;
+  s32 repeatAlarm;
+  u8 first = ((volatile u8 *) arg0)[1];
+  s32 encoded;
+  u32 mode;
+  u32 i;
+  u8 encodedBuffer[0x18];
+  if (first == 0)
+  {
+    Panic__Q26nw4hbm2dbFPCciPCce((const char *) file, 0x101, ((const char *) file) + 0x38);
+  }
+  if (state[1] != 0)
+  {
+    outerLevel = OSDisableInterrupts();
+    if (WPADCanSendStreamData(*((s32 *) (state + 0x2C))) == 0)
+    {
+      OSRestoreInterrupts(outerLevel);
     }
+    else
+    {
+      active = 1;
+      {
+        s32 allZero;
+        if (state[3] != 0)
+        {
+          u32 *words = (u32 *) pcm;
+          allZero = 1;
+          for (i = 0; (i & 0xFFu) < 10; i += 9)
+          {
+            if (words[0] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[1] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[2] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[3] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[4] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[5] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[6] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[7] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[8] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            if (words[9] != 0)
+            {
+              allZero = 0;
+              goto scanDone;
+            }
+            words += 10;
+          }
+
+        }
+        else
+        {
+          allZero = 1;
+        }
+        scanDone:
+        if ((allZero != 0) || (state[6] != 0))
+        {
+          active = 0;
+        }
+
+      }
+      startAlarm = 0;
+      repeatAlarm = 0;
+      if (state[2] != 0)
+      {
+        if (active != 0)
+        {
+          mode = 1;
+        }
+        else
+        {
+          mode = 1;
+          repeatAlarm = 1;
+        }
+      }
+      else
+        if (active != 0)
+      {
+        startAlarm = 1;
+        mode = (state[5] == 0) ? (1) : (0);
+        state[5] = 0;
+      }
+      else
+      {
+        mode = -1;
+      }
+      if ((mode + 0x10000U) != 0xFFFFU)
+      {
+        WENCGetEncodeData(state + 9, (u32) mode, pcm, (mode == 2) ? (0x20) : (0x28), encodedBuffer);
+        if ((encoded = WPADiSendSpeakerStreamData(*((s32 *) (state + 0x2C)), encodedBuffer, 0x14)) != 0)
+        {
+          Warning__Q26nw4hbm2dbFPCciPCce((const char *) lbl_80323840, 0x154, ((const char *) lbl_80323840) + 0x60);
+        }
+      }
+      if (startAlarm != 0)
+      {
+        level = OSDisableInterrupts();
+        if (state[7] == 0)
+        {
+          u64 ticks = (*((volatile u32 *) 0x800000F8)) >> 2;
+          u64 scaled = ticks * 0x1E0;
+          ((void (*)(void *, u32, u64, void (*)(void))) OSSetAlarm)(state + 0x38, (u32) 0, scaled, (void (*)(void)) fn_800EE910);
+          {
+            u64 time = OSGetTime();
+            *((u32 *) (state + 0x9C)) = (u32) time;
+            *((u32 *) (state + 0x98)) = (u32) (time >> 32);
+          }
+          state[7] = 1;
+        }
+        OSCancelAlarm(state + 0x68);
+        state[8] = 0;
+        OSRestoreInterrupts(level);
+      }
+      if (repeatAlarm != 0)
+      {
+        level = OSDisableInterrupts();
+        state[8] = 1;
+        OSCancelAlarm(state + 0x68);
+        ((void (*)(void *, u32, u64, void (*)(void))) OSSetAlarm)(state + 0x68, (u32) 0, (0, (u64) ((*((volatile u32 *) 0x800000F8)) >> 2)), (void (*)(void)) IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
+        OSRestoreInterrupts(level);
+      }
+      state[2] = (u8) active;
+      OSRestoreInterrupts(outerLevel);
+    }
+  }
 }
 #pragma pop
 /* Play-time alarm handler: warn that a remote speaker passed 8 minutes, then flag the limit reached and clear the queued alarm. */
@@ -3180,7 +3246,7 @@ extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void *player, co
     *(u8 *)((u8 *)player + 0x16) = 1;
 }
 
-extern "C" int fn_800EF500(void* player) {
+extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
     /* Start this seq player if prepared (+0x16): insert its list node (+0x100)
      * at the front of the seq player list (lbl_80412A6C), snapshot the
      * EmissionManager tick (+0x6C32) to +0x14, and mark the player started
