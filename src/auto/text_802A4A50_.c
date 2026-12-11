@@ -1191,24 +1191,24 @@ void appendParticlePoint(void *arg0, f32 *arg1) {
 }
 #pragma push
 #pragma processor 750
-void generateParticlePoints(void *arg0) {
+/* Fill the emitter's particle-point array: each point gets a depth in [min@+0x24, max@+0x28) and two lateral offsets in +/- spread*depth. */ void generateParticlePoints(void *emitter) {
     f32 values[3];
-    f32 first;
-    f32 scaled;
-    f32 second;
-    f32 third;
+    f32 depth;
+    f32 spreadDepth;
+    f32 lateral0;
+    f32 lateral1;
 
     /* Fill entries [count@+4, limit@+8) with random 3-float samples derived from ranges at +0x20/+0x24/+0x28. */
-    *(s32 *)((u8 *)arg0 + 4) = 0;
-    while (*(s32 *)((u8 *)arg0 + 4) < *(s32 *)((u8 *)arg0 + 8)) {
-        first = randFloatBetween(*(f32 *)((u8 *)arg0 + 0x24), *(f32 *)((u8 *)arg0 + 0x28));
-        scaled = *(f32 *)((u8 *)arg0 + 0x20) * first;
-        second = randFloatBetween(-scaled, scaled);
-        third = randFloatBetween(-scaled, scaled);
-        values[0] = second;
-        values[1] = third;
-        values[2] = first;
-        appendParticlePoint(arg0, values);
+    *(s32 *)((u8 *)emitter + 4) = 0;
+    while (*(s32 *)((u8 *)emitter + 4) < *(s32 *)((u8 *)emitter + 8)) {
+        depth = randFloatBetween(*(f32 *)((u8 *)emitter + 0x24), *(f32 *)((u8 *)emitter + 0x28));
+        spreadDepth = *(f32 *)((u8 *)emitter + 0x20) * depth;
+        lateral0 = randFloatBetween(-spreadDepth, spreadDepth);
+        lateral1 = randFloatBetween(-spreadDepth, spreadDepth);
+        values[0] = lateral0;
+        values[1] = lateral1;
+        values[2] = depth;
+        appendParticlePoint(emitter, values);
     }
 }
 
