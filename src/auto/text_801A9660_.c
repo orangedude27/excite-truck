@@ -1452,26 +1452,27 @@ void *fn_801AC330(void *object) {
 }
 
 extern void fn_801C1C7C(void);
-/* Destructor-like cleanup: reset vtable, decrement shared instance count and
- * release shared resource when last, run base cleanup, and optionally free. */
-void **destroyFencePost(void **obj, int shouldFree) {
-    if (obj != 0) {
-        *obj = lbl_80335808;
+/* Fence post destructor: reset the vtable, decrement the shared post count and
+ * release the fence rope when the last post goes, run the obstacle-base cleanup,
+ * and free the post when shouldFree > 0. */
+void **destroyFencePost(void **post, int shouldFree) {
+    if (post != 0) {
+        *post = lbl_80335808;
         sFencePostCount = sFencePostCount - 1;
         if (sFencePostCount == 0) {
-            int sharedResource = sFenceRope;
-            if (sharedResource != 0) {
-                ((void (*)(int))fn_801C1C7C)(sharedResource);
+            int rope = sFenceRope;
+            if (rope != 0) {
+                ((void (*)(int))fn_801C1C7C)(rope);
                 sFenceRope = 0;
             }
         }
-        if (obj != 0) {
+        if (post != 0) {
             lbl_8055E5E4 = 0;
-            if (obj != 0 && obj != 0) fn_80179EE8(obj, 0);
+            if (post != 0 && post != 0) fn_80179EE8(post, 0);
         }
-        if (shouldFree > 0) fn_80128668(obj);
+        if (shouldFree > 0) fn_80128668(post);
     }
-    return obj;
+    return post;
 }
 
 extern void Abend_Log(const char *, ...);
