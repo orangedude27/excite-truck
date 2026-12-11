@@ -128,22 +128,30 @@ void constructProxPair(void *arg0) {
 
 #pragma dont_inline on
 s32 destroyProxerTable(s32 self, s32 deleteFlag) {
-    /* Destroy owned buffers/state for the object, clear the global active pointer, and optionally free the object. */
+#define freeMemAllocBlock fn_80128658   /* release a "MemAlloc"-source (id 1) block */
+#define freeCppObject     fn_80128668   /* release a C++ "new" object (operator delete) */
+    /* Destroy a Proxer table: free its row block and its ProxPair array (which sits behind
+     * a 0x10-byte array-pool header), clear defaultProxer, and delete the table itself when
+     * deleteFlag > 0. Returns the table. */
+    Proxer *proxer;
+    proxer = (Proxer *)self;
     if (self != 0) {
-        if (*(s32 *)(self + 0x10) != 0) {
-            fn_80128658(*(s32 *)(self + 0x10));
-            *(s32 *)(self + 0x10) = 0;
+        if (proxer->rows != 0) {
+            freeMemAllocBlock((s32)proxer->rows);
+            proxer->rows = 0;
         }
-        if (*(s32 *)(self + 8) != 0) {
-            if (*(s32 *)(self + 8) != 0)
-                freeNewArrayBlock(*(s32 *)(self + 8) - 0x10);
-            *(s32 *)(self + 8) = 0;
+        if (proxer->pairs != 0) {
+            if (proxer->pairs != 0)
+                freeNewArrayBlock((s32)proxer->pairs - 0x10);
+            proxer->pairs = 0;
         }
         defaultProxer = 0;
         if (deleteFlag > 0)
-            fn_80128668((void *)self);
+            freeCppObject((void *)self);
     }
     return self;
+#undef freeCppObject
+#undef freeMemAllocBlock
 }
 
 #pragma opt_lifetimes off
