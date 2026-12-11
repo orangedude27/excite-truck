@@ -83,7 +83,7 @@ extern int getSceneEntryCount(void);
 extern int operatorNewArray(int, void *);
 extern int Event_RegisterHandler(void *, int);
 extern char lbl_80349810[];
-extern unsigned char lbl_804B7770[];
+extern unsigned char gEmitterNameTable[];
 extern int gEmitterNameCount;
 extern void *memset(void *, int, unsigned int);
 extern void drawModPoolWaveModels(void);
@@ -105,7 +105,7 @@ void initEffectSystem(void) {
      * per-view screen-rect table ("fsrecttab"). Counterpart of the shutdown fn_8029F0D0. */
 #define trackEffectCount gTrackEffectCount
 #define emitterNameCount gEmitterNameCount
-#define emitterNameTable lbl_804B7770
+#define emitterNameTable gEmitterNameTable
 #define effectNameTable  lbl_804B6E70
 #define initTrackEffects registerTrackEffectObjects
 #define sortEffectRecords fn_8029FE00
@@ -308,12 +308,12 @@ check:
 #pragma push
 #pragma scheduling invalid_target
 /* Look up a 0x24-byte name table entry by case-insensitive string and return its id at +0x20, or -1 if not found. */
-/* Find a name-table entry (lbl_804B7770, 0x24-byte records) by case-insensitive name; return its id at +0x20 or -1. */ int findEmitterIdByName(unsigned char *name) {
-    unsigned char *entry = lbl_804B7770;
+/* Find a name-table entry (gEmitterNameTable, 0x24-byte records) by case-insensitive name; return its id at +0x20 or -1. */ int findEmitterIdByName(unsigned char *name) {
+    unsigned char *entry = gEmitterNameTable;
     int index = 0;
     while (index < gEmitterRecordAllocator[1]) {
         if (stricmp((const char *)entry, (const char *)name) == 0)
-            return *(int *)(lbl_804B7770 + index * 0x24 + 0x20);
+            return *(int *)(gEmitterNameTable + index * 0x24 + 0x20);
         entry += 0x24;
         index++;
     }
@@ -628,7 +628,7 @@ done:
     Obj *obj = (Obj *)arg0;
 
     foundId = gEmitterNameCount;
-    tableCursor = (char *)lbl_804B7770;
+    tableCursor = (char *)gEmitterNameTable;
     allocator = gEmitterRecordAllocator;
     entry = *(unsigned char **)allocator + allocator[1]++ * 0x34;
     idCursor = tableCursor;
@@ -670,9 +670,9 @@ done:
         int n;
         char *dst;
         unsigned char c;
-        *(int *)(lbl_804B7770 + gEmitterNameCount * 0x24 + 0x20) = foundId;
+        *(int *)(gEmitterNameTable + gEmitterNameCount * 0x24 + 0x20) = foundId;
         src = obj->name(lbl_8055CB50);
-        dst = (char *)lbl_804B7770 + gEmitterNameCount * 0x24;
+        dst = (char *)gEmitterNameTable + gEmitterNameCount * 0x24;
         n = 0x20;
         goto copy;
     dec:
