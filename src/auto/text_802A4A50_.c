@@ -107,7 +107,7 @@ extern s32 lbl_8055F8A4;
 extern f32 lbl_80564840, lbl_80564844;
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_80564888;
 void fn_802A6234();
-void fn_802A70E4(void *, f32 *);
+void appendSampleVector(void *, f32 *);
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898, lbl_805648AC, lbl_805648B0;
 extern void getWindVector(f32 *);
@@ -1570,7 +1570,7 @@ s32 generateEffectSamples(void *object, f32 arg1, f32 arg2, f32 arg3) {
     /* Fill object entries while count (+4) < limit (+8): pick a random primary
        value in [field18, field1C] via randFloatBetween, scale by +0x14, then build a
        3-float vector {rand(-scaled,scaled), rand(-scaled,scaled), primary} and
-       pass it to fn_802A70E4; returns final count (+4). arg1/arg2/arg3 unused. */
+       pass it to appendSampleVector; returns final count (+4). arg1/arg2/arg3 unused. */
     f32 values[3];
     f32 first;
     f32 scaled;
@@ -1585,14 +1585,14 @@ s32 generateEffectSamples(void *object, f32 arg1, f32 arg2, f32 arg3) {
         values[0] = second;
         values[1] = third;
         values[2] = first;
-        fn_802A70E4(object, values);
+        appendSampleVector(object, values);
     }
     return *(s32 *)((u8 *)object + 4);
 }
 
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_805648C4;
 f32 fn_802C9A50(void);
-void fn_802A70E4(void *, f32 *);
+void appendSampleVector(void *, f32 *);
 #pragma scheduling invalid_target
 void fn_802A71C4(void *arg0)
 {
@@ -1653,7 +1653,7 @@ void fn_802A71C4(void *arg0)
         v[2] = newx;
         v[1] = (dt * newx) * (yStack + ry);
         v[0] = (speed * newx) * (xStack + rx);
-        fn_802A70E4(arg0, v);
+        appendSampleVector(arg0, v);
       }
     }
 
@@ -1678,7 +1678,7 @@ void fn_802A71C4(void *arg0)
         v[2] = newxLocal;
         v[0] = speed * rx;
         v[1] = dt * ry;
-        fn_802A70E4(arg0, v);
+        appendSampleVector(arg0, v);
       }
     }
 
@@ -1767,7 +1767,7 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
 
 #pragma scheduling on
 extern float randFloatBetween(float, float);
-extern void fn_802A70E4(void *, float *);
+extern void appendSampleVector(void *, float *);
 extern s32 releaseTextureRef(s32);
 extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
@@ -2068,7 +2068,7 @@ struct Obj802A5878 {
 #pragma optimization_level 4
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_802A70E4(void *object, float *input) {
+extern "C" void appendSampleVector(void *object, float *input) {
 #pragma scheduling 603
 s32 idx = ((s32 *)object)[1];
 V3A70E4 *data = *(V3A70E4 **)object;
