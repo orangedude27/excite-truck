@@ -13,7 +13,7 @@ extern s32 lbl_8055F1B8;
 extern u8 lbl_8055F1BC;
 extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
-extern void *lbl_8055F1B0;
+extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
 extern u8 lbl_80341CC8[];
 extern u8 lbl_8055F1AC;
@@ -59,7 +59,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
     int p_cf0, c10, p_bab8, p_6914, c2;
 
     now = KERNEL_GetTimeMs();
-    lbl_8055F1B0 = arg0;
+    gTimedActionTarget = arg0;
     lbl_8055F1B4 = now + 0x5dc;
     lbl_8055F1BC = 0;
     lbl_8055F1B8 = now + 0x3e8;
@@ -882,7 +882,7 @@ void fn_8023F874(void) {}
 
 #pragma cplusplus on
 extern "C" int fn_8023F878(void) {
-    /* Advance a timed action on lbl_8055F1B0 (v2 checks completion, v3 steps).
+    /* Advance a timed action on gTimedActionTarget (v2 checks completion, v3 steps).
      * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
      * after lbl_8055F1B8 (setting lbl_8055F1BC when v2() reports done), and
      * returns 1 once the end time lbl_8055F1B4 passes. */
@@ -898,10 +898,10 @@ extern "C" int fn_8023F878(void) {
     now = KERNEL_GetTimeMs();
     if (lbl_8055F1BC == 0) {
         if (now > lbl_8055F1B8) {
-            if (((Obj *)lbl_8055F1B0)->v2() != 0)
+            if (((Obj *)gTimedActionTarget)->v2() != 0)
                 lbl_8055F1BC = 1;
             else
-                ((Obj *)lbl_8055F1B0)->v3();
+                ((Obj *)gTimedActionTarget)->v3();
         }
     } else {
         if (now > lbl_8055F1B4) return 1;
@@ -948,5 +948,5 @@ extern s32 lbl_8055F1B8;
 extern u8 lbl_8055F1BC;
 extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
-extern void *lbl_8055F1B0;
+extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
