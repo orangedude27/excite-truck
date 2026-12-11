@@ -1027,21 +1027,21 @@ void *fn_801F31A0(void *obj, int shouldFree) {
 }
 
 #pragma optimize_for_size on
-void byteSwapSkyPlanes(int unused, unsigned char *data) {
+/* Byte-swap every float word in the 32-plane table at offset 0x2C of a SkyResource (big-endian to host order). */ void byteSwapSkyPlanes(int unused, unsigned char *data) {
     /* Byte-swap each 4-byte word in the 0x200-byte table at offset 0x2C of data (32 blocks of 16 bytes). */
-    unsigned char *block = data + 0x2C;
-    int blockIndex;
-    for (blockIndex = 0; blockIndex < 0x20; blockIndex++) {
+    unsigned char *plane = data + 0x2C;
+    int planeIndex;
+    for (planeIndex = 0; planeIndex < 0x20; planeIndex++) {
         unsigned char temp;
-        temp = block[0]; block[0] = block[3]; block[3] = temp;
-        temp = block[1]; block[1] = block[2]; block[2] = temp;
-        temp = block[4]; block[4] = block[7]; block[7] = temp;
-        temp = block[5]; block[5] = block[6]; block[6] = temp;
-        temp = block[8]; block[8] = block[0xB]; block[0xB] = temp;
-        temp = block[9]; block[9] = block[0xA]; block[0xA] = temp;
-        temp = block[0xC]; block[0xC] = block[0xF]; block[0xF] = temp;
-        temp = block[0xD]; block[0xD] = block[0xE]; block[0xE] = temp;
-        block += 0x10;
+        temp = plane[0]; plane[0] = plane[3]; plane[3] = temp;
+        temp = plane[1]; plane[1] = plane[2]; plane[2] = temp;
+        temp = plane[4]; plane[4] = plane[7]; plane[7] = temp;
+        temp = plane[5]; plane[5] = plane[6]; plane[6] = temp;
+        temp = plane[8]; plane[8] = plane[0xB]; plane[0xB] = temp;
+        temp = plane[9]; plane[9] = plane[0xA]; plane[0xA] = temp;
+        temp = plane[0xC]; plane[0xC] = plane[0xF]; plane[0xF] = temp;
+        temp = plane[0xD]; plane[0xD] = plane[0xE]; plane[0xE] = temp;
+        plane += 0x10;
     }
 }
 #pragma optimize_for_size reset
