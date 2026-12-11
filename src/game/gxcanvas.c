@@ -1520,9 +1520,9 @@ void drawCanvasText(s32 x, s32 y, const char *text, s32 color) {
     s32 ch;
     while ((ch = (s8)*textPtr++) != 0) {
         if ((s8)ch < ' ' || (u8)ch > 0x7F)
-            DrawCanvasChar(penX, penY, CANVAS_CHAR_UNKNOWN, penColor);
+            drawCanvasChar(penX, penY, CANVAS_CHAR_UNKNOWN, penColor);
         else
-            DrawCanvasChar(penX, penY, ch, penColor);
+            drawCanvasChar(penX, penY, ch, penColor);
         penX += CANVAS_CHAR_WIDTH;
     }
 }
