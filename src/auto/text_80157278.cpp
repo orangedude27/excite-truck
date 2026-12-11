@@ -3457,7 +3457,7 @@ extern "C" void fn_8015C5D0(void* bonus) {
  * left anything pending tell this tracker's context (m4) about it with event
  * 0x48203 and the count, which clears the pending counter and restarts the
  * accumulated value from zero. */
-extern "C" void fn_8015C5E4(Unk801577F0* tracker) {
+extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
     f32 offset;
     s32 count;
     if (tracker->m278 < 0.0f) {
