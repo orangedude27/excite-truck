@@ -338,19 +338,18 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
 #pragma use_lmw_stmw reset
 #pragma scheduling on
 #pragma pop
-/* Forget one background overlay quad: unlink the "gBack tracker" node whose
- * payload is this quad from the global list (lbl_8055F014), panicking if the
- * quad was never tracked, then clear the node and free it. */
+/* Forget one background overlay quad: unlink its "gBack tracker" node from the
+ * global list (gBackQuadList), panicking with the quad's name if it was never
+ * tracked, then clear the node and free it. */
 void removeBackgroundQuad(OverlayQuad *quad) {
-    struct QuadNode { void *payload; int refCount; struct QuadNode *next; };
-    struct QuadNode *prev = 0;
-    struct QuadNode *node = lbl_8055F014;
+    QuadNode *prev = 0;
+    QuadNode *node = (QuadNode *)gBackQuadList;
     while (node->payload != quad) {
-        if (node == 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_80340408, quad->name);
+        if (node == 0) ((void (*)(const char *, ...))Abend_Panic)(gBackNotFoundMsg, quad->name);
         prev = node;
         node = node->next;
     }
-    if (prev == 0) lbl_8055F014 = node->next;
+    if (prev == 0) gBackQuadList = node->next;
     else prev->next = node->next;
     node->refCount = 0;
     node->next = 0;
