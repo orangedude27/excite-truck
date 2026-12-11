@@ -1029,21 +1029,21 @@ void fn_802A5FE4(void *arg0) {
         DrawList_endOverlayPass();
     }
 }
-void randomizeSpawnPoints(void *arg0) {
+void randomizeSpawnPoints(void *emitter) {
     /* Initialize 8 XYZ float triplets at offsets 0x5C.. with random values in [-0.1, 0.1]. */
     f32 randomZ;
     f32 randomY;
-    s32 entryPtr = (s32)arg0;
-    s32 index = 0;
+    s32 point = (s32)emitter;
+    s32 i = 0;
     do {
         randomZ = randFloatInRange(0, lbl_80564894, lbl_80564898);
         randomY = randFloatInRange(0, lbl_80564894, lbl_80564898);
-        *(f32 *)(entryPtr + 0x5C) = randFloatInRange(0, lbl_80564894, lbl_80564898);
-        index += 1;
-        *(f32 *)(entryPtr + 0x60) = randomY;
-        *(f32 *)(entryPtr + 0x64) = randomZ;
-        entryPtr += 0xC;
-    } while (index < 8);
+        *(f32 *)(point + 0x5C) = randFloatInRange(0, lbl_80564894, lbl_80564898);
+        i += 1;
+        *(f32 *)(point + 0x60) = randomY;
+        *(f32 *)(point + 0x64) = randomZ;
+        point += 0xC;
+    } while (i < 8);
 }
 extern double fn_8002EF30(f32);
 extern f32 fn_801E8738(s32);
