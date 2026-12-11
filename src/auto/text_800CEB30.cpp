@@ -4697,22 +4697,22 @@ extern "C" void fn_800D1204(void* control, f32 value) { *(f32*)((u8*)control + 4
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
 extern "C" OSTime OSGetTime(void);
 extern "C" s32 fn_80060C7C(void *);
-extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId) {
+/* Play soundId on the Wii Remote speaker (volume-scaled) unless it is disabled, and record the playback start time once the speaker connection is active. */ extern "C" void playRemoteSpeakerSound(void *speaker, void *unusedArg, s32 soundId) {
     /* Play a sound on the Wii Remote speaker if not disabled, scaling volume and
      * recording the playback start time once the speaker connection is active. */
-    (void)unused;
-    if (((u8 *)spk)[0x41] == 0) {
-        f32 volume = *(f32 *)((u8 *)spk + 4);
-        Play__Q210homebutton9RemoteSpkFliSc(*(void **)((u8 *)spk + 0x24), *(s32 *)spk, soundId,
+    (void)unusedArg;
+    if (((u8 *)speaker)[0x41] == 0) {
+        f32 volume = *(f32 *)((u8 *)speaker + 4);
+        Play__Q210homebutton9RemoteSpkFliSc(*(void **)((u8 *)speaker + 0x24), *(s32 *)speaker, soundId,
             (signed char)(lbl_80560E40 * volume));
-        if (fn_80060C7C(*(void **)spk) != 0) {
-            if (((u8 *)spk)[0x42] == 0) {
+        if (fn_80060C7C(*(void **)speaker) != 0) {
+            if (((u8 *)speaker)[0x42] == 0) {
                 OSTime now = OSGetTime();
-                *(u32 *)((u8 *)spk + 0x34) = (u32)now;
-                *(u32 *)((u8 *)spk + 0x30) = (u32)(now >> 32);
+                *(u32 *)((u8 *)speaker + 0x34) = (u32)now;
+                *(u32 *)((u8 *)speaker + 0x30) = (u32)(now >> 32);
             }
-            ((u8 *)spk)[0x42] = 1;
-            ((u8 *)spk)[0x43] = 0;
+            ((u8 *)speaker)[0x42] = 1;
+            ((u8 *)speaker)[0x43] = 0;
         }
     }
 }
