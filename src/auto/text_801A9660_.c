@@ -52,7 +52,7 @@ extern void transformPointToWorld(void *, Vec *, void *);
 /* Create/return an obstacle object for the current mode (mode id at getCurrentModeObject()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
 void *createModeObstacle(void) {
     extern char STR_FENCEPOST[];
-    extern char lbl_80335538[];
+    extern char STR_OBSTACLE_SOL_ONLY[];
     unsigned int modeIndex = *(unsigned int *)((char *)getCurrentModeObject() + 0x50) - 6;
     void *object;
 
@@ -72,7 +72,7 @@ void *createModeObstacle(void) {
     case 9:
     case 13:
     case 16:
-        Abend_Panic(lbl_80335538);
+        Abend_Panic(STR_OBSTACLE_SOL_ONLY);
         return 0;
     default:
         object = ((void *(*)(int, int *))operatorNew)(0x23c, &lbl_8055A858);
