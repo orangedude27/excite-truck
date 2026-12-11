@@ -947,32 +947,37 @@ void initStatSaveSystem(void) {
 
 extern void releaseValueFile(void *);
 extern int fn_80128668();
-/* Shut down the statistics subsystem: close config, release descriptor/buffer, clear and free per-slot records, then drop the stat buffer. */
+/* Shut down the statistics subsystem: close the config, release the archive descriptor,
+ * destroy the four slot objects, then free the stat buffer. */
 void shutdownStatSaveSystem(void) {
-    void **slotCursor;
+    /* fn_80128668 is C++ operator delete (MemFreeRing(object, 3)); the symbol is used by
+     * 265 units, so it can't be renamed project-wide yet. */
+#define operatorDelete fn_80128668
+    StatSlot **slotCursor;
     s32 slotIndex;
 
     releaseValueFile(gStatConfigManager);
-    fn_80128668(gStatArchiveDesc);
-    slotCursor = gStatSlots;
+    operatorDelete(gStatArchiveDesc);
+    slotCursor = (StatSlot **)gStatSlots;
     slotIndex = 0;
     do {
-        void *statSlot = *slotCursor;
+        StatSlot *statSlot = *slotCursor;
         if (statSlot == 0) {
         } else {
             if (statSlot == 0) {
             } else {
-                ((s32 *)statSlot)[0] = 0;
-                ((s32 *)statSlot)[1] = 0;
-                ((s32 *)statSlot)[2] = 0;
+                statSlot->records = 0;
+                statSlot->recordCount = 0;
+                statSlot->maxRecords = 0;
             }
-            fn_80128668();
+            operatorDelete();
         }
         slotIndex++;
         slotCursor++;
     } while (slotIndex < 4);
-    fn_80128668(gStatBuffer);
+    operatorDelete(gStatBuffer);
     gStatBuffer = 0;
+#undef operatorDelete
 }
 
 extern s32 *fn_8001C4E0(s32);
