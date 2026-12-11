@@ -4480,20 +4480,22 @@ extern "C" void* initBoxShape(void *shape, s32 owner, s32 byteSwap) {
     return shape;
 }
 #pragma use_lmw_stmw on
-/* Dispatch a shape operation by the FourCC type at +0x18, calling the type-specific handler. */
-extern "C" void dispatchShapeContactByType(void* context, void* shape) {
+/* Dispatch a shape contact operation by the FourCC tag at shape+0x18: FLSR aims the box
+ * influence radius and resolves the contact, SPHR resolves the sphere/body contact, TUBE
+ * tests tube contact, and GRUP runs its virtual handler. Unknown tags do nothing. */
+extern "C" void dispatchShapeContactByType(void* object, void* shape) {
     switch (*(s32*)((u8*)shape + 0x18)) {
     case 'FLSR':
-        applyBoxInfluence(shape, context, 0, 0);
+        applyBoxInfluence(shape, object, 0, 0);
         break;
     case 'SPHR':
-        fn_8019BD54(shape, context, 0, 0);
+        fn_8019BD54(shape, object, 0, 0);
         break;
     case 'TUBE':
-        fn_8019EA7C(shape, context);
+        fn_8019EA7C(shape, object);
         break;
     case 'GRUP':
-        ((Fn801A401CDispatch*)shape)->Call(context);
+        ((Fn801A401CDispatch*)shape)->Call(object);
         break;
     }
 }
