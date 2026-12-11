@@ -34,7 +34,7 @@ typedef struct EntryRef {
 } EntryRef;
 
 extern s8 lbl_8055D5C8;
-extern s32 *lbl_8055D5D0;
+extern s32 *gStatArchiveDesc;
 extern u8 *gStatBuffer;
 extern char lbl_803583C8[];
 extern void __array_delete(void *, void *, s32, s32);
@@ -63,7 +63,7 @@ extern s32 lbl_80558C90;
  * 1 after the section is read in, 2 when no save was found, and 3 before and
  * 4 (or 5) after it is written out.
  * The buffer is four 0xDAC4-byte slots followed by the string archive at
- * +0x3D7D0 (its descriptor is lbl_8055D5D0).  A slot starts with its record
+ * +0x3D7D0 (its descriptor is gStatArchiveDesc).  A slot starts with its record
  * count at +0x6E00 and then holds that many 0x2C-byte records; the records
  * keep pointers into the archive, so they are shifted by the archive's address
  * while the game runs and shifted back before being written to the card.
@@ -649,7 +649,7 @@ s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
     *(s32 *)((u8 *)list + 4) = count + 1;
     entry = records + offset;
     *(s32 *)entry = arg1;
-    descriptor = lbl_8055D5D0;
+    descriptor = gStatArchiveDesc;
     *((u8 *)descriptor + 8) = 0;
     p = *(char **)descriptor;
     while (*p != 0 && p - *(char **)descriptor < descriptor[1]) {
@@ -762,7 +762,7 @@ char *__repair_addr;
     }
     memset(freeEntry, 0, 0x74);
 
-    descriptor = lbl_8055D5D0;
+    descriptor = gStatArchiveDesc;
     *((u8 *)descriptor + 8) = 0;
     p = *(char **)descriptor;
     while (*p != 0 && (p - *(char **)descriptor) < descriptor[1]) {
@@ -937,7 +937,7 @@ void initStatSaveSystem(void) {
         *(u8 **)descriptor = STAT_BUFFER + 0x3D7D0;
         *(s32 *)((u8 *)descriptor + 4) = 0x1000;
     }
-    lbl_8055D5D0 = descriptor;
+    gStatArchiveDesc = descriptor;
     MemcardRegisterChunk(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
     registerIdentCallback(fn_8001D728);
     lbl_8055D5D4 = (void *)getValueFile(strings + 0x390);
@@ -953,7 +953,7 @@ void shutdownStatSaveSystem(void) {
     s32 i;
 
     releaseValueFile(lbl_8055D5D4);
-    fn_80128668(lbl_8055D5D0);
+    fn_80128668(gStatArchiveDesc);
     slotPtr = gStatSlots;
     i = 0;
     do {
@@ -1196,7 +1196,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
         record = fn_8001C540(arg0, temp, arg2, 1);
         count = findContestRankInsertIndex(record, arg1, arg4, arg6);
         if (5 > count) {
-            pool = lbl_8055D5D0;
+            pool = gStatArchiveDesc;
             *(u8 *)((u8 *)pool + 8) = 0;
             cursor = *(char **)pool;
             while (*(s8 *)cursor != 0 &&
@@ -1353,18 +1353,18 @@ extern const char lbl_802FDAD8[];
 }
 
 /* Relocate a saved record pointer: add the statistics string archive's base address
- * (the first field of the descriptor pointed to by lbl_8055D5D0) to an archive-relative
+ * (the first field of the descriptor pointed to by gStatArchiveDesc) to an archive-relative
  * offset. Used as the apply callback by applyTransformToStatRecords; inverse of statPointerToArchiveOffset. */
 s32 statOffsetToArchivePointer(s32 offset) {
-    return offset + *lbl_8055D5D0;
+    return offset + *gStatArchiveDesc;
 }
 
 /* Un-relocate a saved record pointer: subtract the statistics string archive's
- * base address (the first field of the descriptor pointed to by lbl_8055D5D0),
+ * base address (the first field of the descriptor pointed to by gStatArchiveDesc),
  * turning an in-memory archive pointer back into a relative offset before it is
  * written to the memory card. Inverse of statOffsetToArchivePointer. */
 s32 statPointerToArchiveOffset(s32 pointer) {
-    return pointer - *lbl_8055D5D0;
+    return pointer - *gStatArchiveDesc;
 }
 
 #pragma push
