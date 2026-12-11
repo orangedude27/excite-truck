@@ -2237,26 +2237,28 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  * rename to uiStyleRelease is blocked by the unconfigured leftover
  * src/game/iy_nw4r_snd.cpp (ninja: unknown target), so alias it locally. */
 #define uiStyleRelease fn_8022A8E4
-extern "C" void *destroyStyledTextWidget(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        /* Destructor: reset vtable, free owned resources, run base cleanup, optionally delete. */
-        void *ownedPtr = *(void **)((u8 *)arg0 + 0x370);
-        *(void **)arg0 = gStyledTextWidgetVtable;
+/* Deleting destructor of the styled text widget: reset the vtable, release the owned
+ * UI context (+0x370), free the UI style record (+0x368), run the base widget
+ * cleanup, and free the widget itself when shouldDelete > 0. Returns the widget. */
+extern "C" void *destroyStyledTextWidget(void *widget, s32 shouldDelete) {
+    if (widget != 0) {
+        void *ownedPtr = *(void **)((u8 *)widget + 0x370);
+        *(void **)widget = gStyledTextWidgetVtable;
         if (ownedPtr != 0) {
             uiContextRelease(ownedPtr);
-            *(void **)((u8 *)arg0 + 0x370) = 0;
+            *(void **)((u8 *)widget + 0x370) = 0;
         }
-        fn_8022A8E4(*(s32 *)((u8 *)arg0 + 0x368));
-        if (arg0 != 0) {
-            if (arg0 != 0) {
-                fn_8021915C(arg0, 0);
+        uiStyleRelease(*(s32 *)((u8 *)widget + 0x368));
+        if (widget != 0) {
+            if (widget != 0) {
+                fn_8021915C(widget, 0);
             }
         }
-        if (arg1 > 0) {
-            fn_80128668(arg0);
+        if (shouldDelete > 0) {
+            fn_80128668(widget);
         }
     }
-    return arg0;
+    return widget;
 }
 
 #pragma dont_inline reset
