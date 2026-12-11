@@ -599,10 +599,10 @@ void fn_801663C8(int count, const void *records, const void *config)
   *((int *) (&lbl_8055E334)) = 0;
 }
 #pragma processor 750
-/* Fill one 0x88-byte LFO/automation entry of the effect list: copy the tuning
- * parameter's initial value, clear the fade fields, and set the LFO bounds from
- * the tuning parameter plus a random half-period from RNG slot 3.  The unused
- * 15.0f local is kept because it holds the compiler's FPR allocation. */
+/* Clear one 0x88-byte automation (LFO) entry, copy the tuning parameter's
+ * initial value and randomise its half period from RNG slot 3, then set the
+ * LFO range from the tuning amplitude.  The unused max value and pad locals are
+ * kept because they hold the compiler's FPR/GPR allocation. */
 void *initAutomationEntry(void *entry)
 {
   extern unsigned char gTuningParams;
