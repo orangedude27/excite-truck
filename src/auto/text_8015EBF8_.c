@@ -329,7 +329,7 @@ report:
 #pragma push
 #pragma inline_depth 0
 #pragma use_lmw_stmw off
-int fn_8015F148(void **arg0, int arg1) {
+int countUsableTubes(void **arg0, int arg1) {
     /* Count valid tube/track entries across the given node groups. */
     void **groupPtr = arg0;
     int childOffset;
@@ -585,7 +585,7 @@ void fn_8015F5F4(int *slot) {
 extern void *getSessionOwner(void);
 extern void **getQuietValueFile(const char *);
 extern void releaseValueFile(void **);
-extern int fn_8015F148(void **, int);
+extern int countUsableTubes(void **, int);
 extern int fn_8015ED90(void **);
 extern void collectTubeParamEntries(void **, int, void *);
 extern void fn_8015EF84(void **);
@@ -625,7 +625,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
         itemObject = 0;
     }
 
-    entryCount = fn_8015F148(arg0, arg1);
+    entryCount = countUsableTubes(arg0, arg1);
     entryCount += fn_8015ED90(itemObject);
     if (entryCount > 0) {
         /* Build and populate the global entry record when any entries are found. */
