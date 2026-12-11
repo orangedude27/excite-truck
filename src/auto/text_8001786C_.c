@@ -95,7 +95,7 @@ void addDriverVehiclePair(void* list, s32 driverNum, s32 vehicleNum) {
     *(s32*)((char*)list + 0x24) = vehicleIndex + 1;
 }
 #pragma scheduling on
-/* VehicleOverrideEnabled: whether a driver takes his vehicle from the vehicle record's alternate list instead of the one picked for him; always off in this build. */
+/* isVehicleOverrideEnabled: whether a driver takes his vehicle from the vehicle record's alternate list instead of the one picked for him; always off in this build. */
 s32 isVehicleOverrideEnabled(void) { return 0; }
 
 /* Apply the currently selected alternate vehicle for a vehicle number to the given driver. */
