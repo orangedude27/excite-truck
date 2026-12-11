@@ -4813,7 +4813,7 @@ f32 fn_8015454C(void) {
 
 /* BetaRace: log each car's race score ("  car %d scored %d") and copy it into the
  * competitor results buffer (car records 0xC0 apart, result rows 0x14 apart). */
-void fillBetaRaceResults(s32 raceBase, void *results) {
+/* Logs and copies each car's BetaRace race score into the competitor results buffer. */ void fillBetaRaceResults(s32 raceBase, void *results) {
     s32 *carRec;
     s32 carIdx;
     s32 *resultRec = (s32 *)results;
