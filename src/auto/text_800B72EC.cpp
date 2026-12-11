@@ -3132,20 +3132,20 @@ extern "C" s32 fn_800B7EAC(s32 *outTaskId) {
 #undef sErrInvalidParam
 }
 
-extern "C" s32 pfkCreateSemaphore(void *arg0) {
+/* pfk_create_semaphore: validates {initial, total, &semOut} (reports "pfk_create_semaphore() Invalid Param" and returns 0 if bad), creates the OS semaphore with total permits, drains it to initial permits, and returns the handle. */ extern "C" s32 pfkCreateSemaphore(void *pParam) {
     /* Initialize the semaphore for a counter object and wait until its pending count is drained, returning the semaphore handle. */
-    s32 waitCount;
-    if (arg0 == 0 || *(void **)((u8 *)arg0 + 8) == 0 || *(u32 *)arg0 > *(u32 *)((u8 *)arg0 + 4)) {
+    s32 drainCount;
+    if (pParam == 0 || *(void **)((u8 *)pParam + 8) == 0 || *(u32 *)pParam > *(u32 *)((u8 *)pParam + 4)) {
         OSReport(lbl_8031B1E4);
         return 0;
     }
-    OSInitSemaphore(*(void **)((u8 *)arg0 + 8), *(u32 *)((u8 *)arg0 + 4));
-    waitCount = (s32)(*(u32 *)((u8 *)arg0 + 4) - *(u32 *)arg0);
-    while (waitCount != 0) {
-        OSWaitSemaphore(*(void **)((u8 *)arg0 + 8));
-        waitCount -= 1;
+    OSInitSemaphore(*(void **)((u8 *)pParam + 8), *(u32 *)((u8 *)pParam + 4));
+    drainCount = (s32)(*(u32 *)((u8 *)pParam + 4) - *(u32 *)pParam);
+    while (drainCount != 0) {
+        OSWaitSemaphore(*(void **)((u8 *)pParam + 8));
+        drainCount -= 1;
     }
-    return *(s32 *)((u8 *)arg0 + 8);
+    return *(s32 *)((u8 *)pParam + 8);
 }
 
 #pragma dont_inline reset
