@@ -41,7 +41,7 @@ extern void *operatorNewArray(s32, void *);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80128668(void*);
-extern void fn_802BE694(void);
+extern void initFanInfoGrids(void);
 extern void fn_802BE72C(void);
 extern void *lbl_8055FAC8;
 extern struct {
@@ -139,7 +139,7 @@ extern char lbl_8034AC90[];
 #pragma dont_inline on
 #pragma use_lmw_stmw off
 /* Allocate and clear the FanInfo cell grids for each supported cell size (gFanInfoGrids, indexed by cell size 4..64), then load faninfo.fnf via loadFanInfo. */
-void fn_802BE694(void) {
+void initFanInfoGrids(void) {
     s32 cellCount;
     u32 cellSize;
     s32 cellIndex;
@@ -199,7 +199,7 @@ void fn_802BE7F4(void) {}
 #pragma dont_inline on
 void fn_802BE7F8(void) {
     s32 *p;
-    fn_802BE694();
+    initFanInfoGrids();
     gFallbackFanCell.ptr = &lbl_8055FAC8;
     p = (s32 *)&gFallbackFanCell;
     p[2] = 0x200;
