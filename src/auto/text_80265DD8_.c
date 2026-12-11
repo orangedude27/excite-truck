@@ -1487,32 +1487,32 @@ extern void PSVECCrossProduct(void *, void *, void *);
             (out)[2] = (m)[5] * (v)[1] + (m)[2] * (v)[0] + (m)[8] * (v)[2]; \
         }                                                                   \
     } while (0)
-void placeCameraMode18(void *object) {
-    /* Update object transforms/output: if flag at +0x138 is set, fill the 3x4
-       float matrix at sCurrentDebugMatrix as identity rows {1,0,0,0} repeated; then
-       compute transformPoint(object+0x7C, sCurrentDebugMatrix+9, object+0xC0), copy via
-       mat33Mul(object+0x58, sCurrentDebugMatrix, object+0xC0), and store
-       sCurrentFov into object+0xBC. */
-    char *p = (char *)object;
-    float *base;
-    if (*(unsigned char *)(p + 0x138) != 0) {
-        float zeroVal;
-        float oneVal;
-        float *matrixCursor;
-        oneVal = lbl_80563C2C;       /* 1.0f */
-        matrixCursor = sCurrentDebugMatrix - 1;
-        zeroVal = lbl_80563C20;      /* 0.0f */
-        *++matrixCursor = oneVal;
-        matrixCursor[1] = zeroVal; matrixCursor[2] = zeroVal; matrixCursor[3] = zeroVal;
-        matrixCursor[4] = oneVal;
-        matrixCursor[5] = zeroVal; matrixCursor[6] = zeroVal; matrixCursor[7] = zeroVal;
-        matrixCursor[8] = oneVal;
-        matrixCursor[9] = zeroVal; matrixCursor[10] = zeroVal; matrixCursor[11] = zeroVal;
+/* Camera mode 18 (fn_802693F4 case 18): rebuild the camera's transform from the
+ * global track matrix.  When the camera was just (re)set (reset flag), the track
+ * matrix starts over as identity.  The camera position becomes the track
+ * translation carried through the local xform0C0, its basis the product of the
+ * track basis and xform0C0's basis, and its FOV the shared current value. */
+void placeCameraMode18(void *arg0) {
+    Camera *cam = (Camera *)arg0;
+    float *track;
+    if (cam->reset != 0) {
+        float zero;
+        float one;
+        float *cursor;
+        one = FLOAT_ONE;
+        cursor = sCurrentDebugMatrix - 1;
+        zero = FLOAT_ZERO;
+        *++cursor = one;
+        cursor[1] = zero; cursor[2] = zero; cursor[3] = zero;
+        cursor[4] = one;
+        cursor[5] = zero; cursor[6] = zero; cursor[7] = zero;
+        cursor[8] = one;
+        cursor[9] = zero; cursor[10] = zero; cursor[11] = zero;
     }
-    base = sCurrentDebugMatrix;
-    transformPoint(p + 0x7c, base + 9, p + 0xc0);
-    mat33Mul(p + 0x58, base, p + 0xc0);
-    *(float *)(p + 0xbc) = sCurrentFov;
+    track = sCurrentDebugMatrix;
+    transformPoint(&cam->transform.pos, track + 9, &cam->xform0C0);
+    mat33Mul(&cam->transform, track, &cam->xform0C0);
+    cam->fov = sCurrentFov;
 }
 
 #pragma push
