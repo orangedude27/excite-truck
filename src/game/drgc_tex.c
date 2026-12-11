@@ -18,7 +18,7 @@ extern void *gEnvMapTexRecord;
 extern void *gLightmapTexRecord;
 extern void gxDrawSyncAlarm(void);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
-extern char lbl_8034C4B0[];
+extern char sUnrecognizedTexFormatMsg[];
 extern void Abend_Panic(const char *, ...);
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -249,7 +249,7 @@ int drTexFormatHasAlpha(int texFormat) {
     case DRTEX_FMT_4C:
         return 0;
     }
-    Abend_Panic(lbl_8034C4B0, texFormat);
+    Abend_Panic(sUnrecognizedTexFormatMsg, texFormat);
     return 1;
 }
 #pragma dont_inline reset
