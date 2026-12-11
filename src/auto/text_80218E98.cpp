@@ -8719,7 +8719,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
 }
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" void releaseArtSet(void *);
-extern "C" void *fn_80226F00(void *self, s32 shouldDelete) {
+extern "C" void *destroyPictureWidget(void *self, s32 shouldDelete) {
     /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (uiContextRelease), release object at +0x244 (releaseArtSet) and clear it, run base destructor fn_8021915C, then free if shouldDelete > 0. */
     if (self != 0) {
         *(void **)self = &lbl_8033E038;
