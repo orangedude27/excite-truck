@@ -601,34 +601,34 @@ int fn_802BD0C8(void *entry) {
 
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
-void refreshTreePointValues(void *owner) {
+/* Recompute every frame point's cached value (+0x04) of a tree volume's treelist from the point's world position and radius; skipped when the volume has no param object or no treelist wrapper. */ void refreshTreePointValues(void *volume) {
     /* Refresh each list entry's computed value from its position/radius via fn_802BA580. */
-    char *entry;
-    char *list;
-    void *container;
-    int offset;
-    int count;
-    int index;
-    float position[2];
+    char *point;
+    char *frameList;
+    void *lightObject;
+    int pointOffset;
+    int pointCount;
+    int pointIndex;
+    float pointPos[2];
 
-    if (*(int *)((char *)owner + 4) != 0 && (container = *(void **)((char *)owner + 0x58)) != 0) {
-        list = *(char **)container;
-        count = *(int *)(list + 4);
-        index = 0;
-        offset = 0;
-        while (index < count) {
-            int context;
-            float radius;
-            container = *(void **)((char *)owner + 0x58);
-            list = *(char **)container;
-            entry = *(char **)list + offset;
-            position[0] = *(float *)(entry + 0x30);
-            position[1] = *(float *)(entry + 0x38);
-            radius = *(float *)(entry + 0x1c);
-            context = *(int *)((char *)owner + 4);
-            *(int *)(entry + 4) = fn_802BA580(context, position, radius);
-            offset += 0x44;
-            index++;
+    if (*(int *)((char *)volume + 4) != 0 && (lightObject = *(void **)((char *)volume + 0x58)) != 0) {
+        frameList = *(char **)lightObject;
+        pointCount = *(int *)(frameList + 4);
+        pointIndex = 0;
+        pointOffset = 0;
+        while (pointIndex < pointCount) {
+            int treeParam;
+            float pointRadius;
+            lightObject = *(void **)((char *)volume + 0x58);
+            frameList = *(char **)lightObject;
+            point = *(char **)frameList + pointOffset;
+            pointPos[0] = *(float *)(point + 0x30);
+            pointPos[1] = *(float *)(point + 0x38);
+            pointRadius = *(float *)(point + 0x1c);
+            treeParam = *(int *)((char *)volume + 4);
+            *(int *)(point + 4) = fn_802BA580(treeParam, pointPos, pointRadius);
+            pointOffset += 0x44;
+            pointIndex++;
         }
     }
 }
