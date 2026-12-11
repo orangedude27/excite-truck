@@ -5,7 +5,7 @@ extern void fn_8000D000(void *, void *, int);
 extern void AXFXSetHooks_80210950(void *, int);
 extern float lbl_805601FC, lbl_80560204;
 extern unsigned char lbl_8055D3EC;
-extern int fn_8000B5A8(int, int);
+extern int handleVolumeMenuEvent(int, int);
 extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
 extern int fn_80230B5C(int *);
 extern int DrawList_loadMatrix(int *);
@@ -473,7 +473,7 @@ void fn_8000B3DC(unsigned char enabled) {
     /* Enable/disable AXFX hooks for the audio state, storing the flag and applying state 0x12. */
     lbl_8055D3EC = enabled;
     ((void (*)(int))fn_8000ADE0)(0x12);
-    AXFXSetHooks_8020DE10((void (*)(void))fn_8000B5A8, lbl_8055D3EC ? (int)fn_8000B3B4 : 0, lbl_8055D3EC);
+    AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, lbl_8055D3EC ? (int)fn_8000B3B4 : 0, lbl_8055D3EC);
 }
 
 extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
@@ -551,12 +551,12 @@ int fn_8000B53C(int arg0) {
     /* Set audio state to 0x12 and install/update AXFX hooks based on lbl_8055D3EC;
        returns 1 if arg0 is 1, else 0. */
     ((void (*)(int))fn_8000ADE0)(0x12);
-    AXFXSetHooks_8020DE10((void (*)(void))fn_8000B5A8, lbl_8055D3EC ? (int)fn_8000B3B4 : 0, lbl_8055D3EC);
+    AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, lbl_8055D3EC ? (int)fn_8000B3B4 : 0, lbl_8055D3EC);
     if (arg0 == 1) return 1;
     return 0;
 }
 
-int fn_8000B5A8(int event, int param) {
+int handleVolumeMenuEvent(int event, int param) {
     /* Handle a UI/menu event: for event 2 with param 0x58 or 0x0D, switch to
      * state 0x18 and install AXFX hook fn_8000B53C, returning 1; otherwise
      * apply state 1 with callbacks handleGameLoopMenuConfirm/fn_8000B3B4 when lbl_8055D3EC
