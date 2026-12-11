@@ -1566,25 +1566,25 @@ check:
         ((s32)(out - *(u8 **)arg0)) / 12;
 }
 #pragma scheduling on
-s32 generateEffectSamples(void *object, f32 arg1, f32 arg2, f32 arg3) {
+/* Fill the object's entries while count (+4) < limit (+8): each gets a primary value in [range@+0x18, +0x1C], two lateral offsets in +/- spread(+0x14)*primary, and a count back. */ s32 generateEffectSamples(void *object, f32 unused1, f32 unused2, f32 unused3) {
     /* Fill object entries while count (+4) < limit (+8): pick a random primary
        value in [field18, field1C] via randFloatBetween, scale by +0x14, then build a
        3-float vector {rand(-scaled,scaled), rand(-scaled,scaled), primary} and
        pass it to appendSampleVector; returns final count (+4). arg1/arg2/arg3 unused. */
     f32 values[3];
-    f32 first;
-    f32 scaled;
-    f32 second;
-    f32 third;
+    f32 primary;
+    f32 spreadPrimary;
+    f32 lateral0;
+    f32 lateral1;
     *(s32 *)((u8 *)object + 4) = 0;
     while (*(s32 *)((u8 *)object + 4) < *(s32 *)((u8 *)object + 8)) {
-        first = randFloatBetween(*(f32 *)((u8 *)object + 0x18), *(f32 *)((u8 *)object + 0x1C));
-        scaled = *(f32 *)((u8 *)object + 0x14) * first;
-        second = randFloatBetween(-scaled, scaled);
-        third = randFloatBetween(-scaled, scaled);
-        values[0] = second;
-        values[1] = third;
-        values[2] = first;
+        primary = randFloatBetween(*(f32 *)((u8 *)object + 0x18), *(f32 *)((u8 *)object + 0x1C));
+        spreadPrimary = *(f32 *)((u8 *)object + 0x14) * primary;
+        lateral0 = randFloatBetween(-spreadPrimary, spreadPrimary);
+        lateral1 = randFloatBetween(-spreadPrimary, spreadPrimary);
+        values[0] = lateral0;
+        values[1] = lateral1;
+        values[2] = primary;
         appendSampleVector(object, values);
     }
     return *(s32 *)((u8 *)object + 4);
