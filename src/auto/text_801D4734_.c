@@ -2988,7 +2988,7 @@ void *fn_801D7C6C(void) {
 #undef STR_WORLD_MORPH_ASE
 }
 
-/* A WorldMorph_ASE action-sequence element.  fn_801D7C80 starts the blend by
+/* A WorldMorph_ASE action-sequence element.  startWorldMorphAse starts the blend by
  * stamping startTime and copying fromValue/toValue; stepWorldMorphAse steps it;
  * fn_801D7E54 restores it.  Values blend from fromValue to toValue over
  * duration ticks after a delay, and go to a terrain morph group or an
@@ -3008,7 +3008,7 @@ struct WorldMorphAse {
 };
 
 /* Return the current state of a WorldMorph_ASE action-sequence element (the
- * state() slot at vtable+0x18); fn_801D7C80 starts it and stepWorldMorphAse steps it. */
+ * state() slot at vtable+0x18); startWorldMorphAse starts it and stepWorldMorphAse steps it. */
 int fn_801D7C78(struct WorldMorphAse *element) {
     return element->state;
 }
@@ -3017,7 +3017,7 @@ extern int Abend_Panic(const char *, ...);
 extern char lbl_80338F50[];
 #pragma push
 #pragma scheduling invalid_target
-int fn_801D7C80(void *object, int direction) {
+int startWorldMorphAse(void *object, int direction) {
     int *wordFields = (int *)object;
     float *floatFields = (float *)object;
 
