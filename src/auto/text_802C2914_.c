@@ -35,25 +35,27 @@ int removeFromList(void *node, int shouldFree) {
 /* Sum calc() over the treeShadowNodeList node list, commit via createTreeShadowListPool,
    run finish() on each, then mark done. */
 extern "C" void finalizeListNodePool(void) {
-    struct Prefix {
-        Prefix *next;
+    /* Sum calc() over the tree-shadow node list, allocate a pool that big,
+       run finish() on each node, then mark the list committed. */
+    struct ListLink {
+        ListLink *next;
     };
-    class Node : public Prefix {
+    class ListNode : public ListLink {
     public:
         virtual int calc() = 0;
         virtual void finish() = 0;
     };
-    int sum = 0;
+    int poolEntryTotal = 0;
     {
-        Node *node;
-        for (node = (Node *)treeShadowNodeList; node != 0; node = (Node *)node->next)
-            sum += node->calc();
+        ListNode *listNode;
+        for (listNode = (ListNode *)treeShadowNodeList; listNode != 0; listNode = (ListNode *)listNode->next)
+            poolEntryTotal += listNode->calc();
     }
-    createTreeShadowListPool(sum);
+    createTreeShadowListPool(poolEntryTotal);
     {
-        Node *node;
-        for (node = (Node *)treeShadowNodeList; node != 0; node = (Node *)node->next)
-            node->finish();
+        ListNode *listNode;
+        for (listNode = (ListNode *)treeShadowNodeList; listNode != 0; listNode = (ListNode *)listNode->next)
+            listNode->finish();
     }
     treeShadowListCommitted = 1;
 }
