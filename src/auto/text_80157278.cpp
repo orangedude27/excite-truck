@@ -3812,7 +3812,7 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
 #pragma pop
 /* If +0x264 is set, updates via fn_8015A368 with the adjusted param; then if the
    last entry's id is valid and state/mode checks pass, triggers event 6. */
-extern "C" void fn_8015D270(void* self, void* param) {
+extern "C" void endRingsBonus(void* self, void* param) {
     void* paramCopy = param;
     noopTrackerPreHook(&paramCopy);
     if (*(s32*)((u8*)self + 0x264) > 0) {
@@ -4804,7 +4804,7 @@ extern "C" void stopBonusTracker(Unk801577F0* tracker) {
 // The lifetime counters addPendingCounterValue(id, amount) adds to, by the key each one
 // is looked up by in the table at sSrcCoefTable.  The bonus trackers bank their
 // record's count here when their bonus ends: air, tree_run, drift, rings and
-// crash are the categories endAirBonus, endTreeRunBonus, endDriftBonus, fn_8015D270
+// crash are the categories endAirBonus, endTreeRunBonus, endDriftBonus, endRingsBonus
 // and endCrashBonusTracker belong to.
 #define ACH_COUNTER_SCORE    0  // "score"
 #define ACH_COUNTER_WIN      1  // "win"
