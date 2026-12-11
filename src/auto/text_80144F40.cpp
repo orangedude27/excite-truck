@@ -1967,7 +1967,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern "C" void hudDrawWidgetPair(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Draw one HUD widget pair: resolve the art entry and art set through the owner's vtable (entry(), then artSet(artSetIndex)) and hand both plus the picture index to drawArtEntry when both are non-null. */ extern "C" void hudDrawWidgetPair(void *owner, s32 unusedId, s32 artSetIndex, s32 pictureIndex) {
     /* Resolve two virtual slots from arg0 (first() and second(arg2)); if both are non-null, forward them to drawArtEntry with arg3. */
     class V {
     public:
@@ -1977,12 +1977,12 @@ extern "C" void hudDrawWidgetPair(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         virtual s32 first();
         virtual s32 second(s32);
     };
-    s32 firstResult;
-    s32 secondResult;
-    firstResult = ((V *)arg0)->first();
-    secondResult = ((V *)arg0)->second(arg2);
-    if (firstResult != 0 && secondResult != 0)
-        ((void (*)(void *, void *, u32))drawArtEntry)((void *)firstResult, (void *)secondResult, (u32)arg3);
+    s32 entry;
+    s32 artSet;
+    entry = ((V *)owner)->first();
+    artSet = ((V *)owner)->second(artSetIndex);
+    if (entry != 0 && artSet != 0)
+        ((void (*)(void *, void *, u32))drawArtEntry)((void *)entry, (void *)artSet, (u32)pictureIndex);
 }
 
 #pragma push
