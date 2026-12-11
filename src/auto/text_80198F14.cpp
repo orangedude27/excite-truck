@@ -4481,7 +4481,7 @@ extern "C" void* initBoxShape(void *shape, s32 owner, s32 byteSwap) {
 }
 #pragma use_lmw_stmw on
 /* Dispatch a shape operation by the FourCC type at +0x18, calling the type-specific handler. */
-extern "C" void fn_801A1DD4(void* context, void* shape) {
+extern "C" void dispatchShapeContactByType(void* context, void* shape) {
     switch (*(s32*)((u8*)shape + 0x18)) {
     case 'FLSR':
         applyBoxInfluence(shape, context, 0, 0);
