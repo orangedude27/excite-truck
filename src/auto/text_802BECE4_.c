@@ -484,27 +484,29 @@ extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
 #pragma scheduling reset
 extern "C" void *initWaterEnvMap(void *);
 #pragma dont_inline on
+/* Allocates a WaterEnvMap (0x18 bytes) and runs initWaterEnvMap on it; when the
+ * object reports isInitialized() == 0 it is destroyed and NULL is returned. */
 extern "C" int createWaterEnvMap(void) {
-    /* Allocate and construct a water-env-map object; if initialization fails (f2() == 0), delete it and return NULL. */
-    struct Dummy {
-        virtual ~Dummy();
+    class WaterEnvMapObj {
+    public:
+        virtual ~WaterEnvMapObj();
         virtual int f0();
         virtual int f1();
-        virtual int f2();
+        virtual int isInitialized();
     };
     extern void *operatorNew(int, const char *);
     extern const char lbl_8034AD90[];
-    Dummy *obj = (Dummy *)operatorNew(0x18, lbl_8034AD90);
-    if (obj != 0) {
-        obj = (Dummy *)initWaterEnvMap(obj);
+    WaterEnvMapObj *envMap = (WaterEnvMapObj *)operatorNew(0x18, lbl_8034AD90);
+    if (envMap != 0) {
+        envMap = (WaterEnvMapObj *)initWaterEnvMap(envMap);
     }
-    if (obj != 0) {
-        if (obj->f2() == 0) {
-            delete obj;
-            obj = 0;
+    if (envMap != 0) {
+        if (envMap->isInitialized() == 0) {
+            delete envMap;
+            envMap = 0;
         }
     }
-    return (int)obj;
+    return (int)envMap;
 }
 #pragma dont_inline reset
 #pragma scheduling on
