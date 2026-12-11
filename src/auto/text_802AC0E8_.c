@@ -562,7 +562,7 @@ extern float lbl_80564ACC;
 extern float sCurrentGameTime;
 extern int lbl_8055CD70;
 extern char lbl_80349FA4[];
-extern void fn_802AD4C4(void *, int, float);
+extern void evaluateAnimAtTime(void *, int, float);
 extern int strcmp(const char *, const char *);
 extern float sCurrentGameTime;
 extern int lbl_8055CD70;
@@ -690,7 +690,7 @@ extern int drawTextf(int, unsigned int, int, float *, char *, int, ...);
    ease the local time according to the segment's curve type, interpolate quaternion,
    position, scale and alpha, build a model matrix and submit it to the model renderer
    (or blend a font record's colour). */
-void fn_802AD4C4(void *arg0, int arg1, float t)
+void evaluateAnimAtTime(void *arg0, int arg1, float t)
 {
   char *obj = (char *) arg0;
   float *off = (float *) arg1;
@@ -947,7 +947,7 @@ void drawAnimViewerOverlay(void) {
     drawOverlayText(10, 30, 0xC0FFFFFF, sAnimViewerTimeFmt, elapsedSeconds);
     endOverlayTextPass();
     if (sAnimViewerIndex >= 0 && sAnimViewerIndex < (int)sAnimViewerCount) {
-        fn_802AD4C4(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds); /* pose it at the new time */
+        evaluateAnimAtTime(sAnimViewerAnims[sAnimViewerIndex], 0, elapsedSeconds); /* pose it at the new time */
     }
 }
 #pragma pop
@@ -1180,7 +1180,7 @@ void fn_802AE118(void *arg0) {
     while (channel < *(int *)(*(char **)player + 4)) {
         entry = (unsigned char *)*(char **)*(char **)player + byteOffset;
         if (entry[0x68]) {
-            fn_802AD4C4(*(void **)(entry + 0x64), transformOverride,
+            evaluateAnimAtTime(*(void **)(entry + 0x64), transformOverride,
                         *(float *)((char *)player + 4) - *(float *)(entry + 0x6c));
         }
         byteOffset += 0x74;
