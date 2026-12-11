@@ -424,17 +424,17 @@ void setTransformZRotation(s32 transformObj, f32 angle) {
      * pure rotation by angle about the Z axis, [c s 0; -s c 0; 0 0 1], with
      * zero translation; setTransformMatrix installs the matrix and clears the
      * translation. */
-    f32 c;
-    f32 s;
+    f32 cosAngle;
+    f32 sinAngle;
     Mat3x3 rot;
     Mat3x3 *m = &rot;
-    c = (f32)((double (*)(float))cos)(angle);
-    s = (f32)((double (*)(float))sin)(angle);
-    m->x[0] = c;
-    m->x[1] = s;
+    cosAngle = (f32)((double (*)(float))cos)(angle);
+    sinAngle = (f32)((double (*)(float))sin)(angle);
+    m->x[0] = cosAngle;
+    m->x[1] = sinAngle;
     m->x[2] = f32Zero3; /* 0.0f */
-    m->x[3] = -s;
-    m->x[4] = c;
+    m->x[3] = -sinAngle;
+    m->x[4] = cosAngle;
     m->x[5] = f32Zero3; /* 0.0f */
     m->x[6] = f32Zero3; /* 0.0f */
     m->x[7] = f32Zero3; /* 0.0f */
