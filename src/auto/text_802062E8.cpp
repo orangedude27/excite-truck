@@ -89,7 +89,7 @@ extern "C" float PSVECMag(void*);
 
 /* How many entries the sound-group table below is searched through; the scene
  * setup hands it its object count (setSoundGroupCount). */
-extern void *lbl_8055ED88;
+extern void *gSoundGroupCount;
 extern "C" void fn_8020A400(void);
 extern "C" void shutdownMixer(int);
 extern unsigned char lbl_8055ED84;
@@ -183,7 +183,7 @@ extern "C" void fn_80206454(void) {
 
 extern "C" void setSoundGroupCount(void *soundGroupCount) {
     /* Set the number of scene sound-group table entries searched by fn_80206750 (carried as a pointer value). */
-    lbl_8055ED88 = soundGroupCount;
+    gSoundGroupCount = soundGroupCount;
 }
 
 extern "C" void setSoundGroupTableEntry(long, long);
@@ -422,7 +422,7 @@ extern "C" void fn_80206750(void *sound, int soundIndex, int enable) {
     #define auxFlags (*(int *)((char *)sound + 0x14))
     #define auxFlagsDirty (*(unsigned char *)((char *)sound + 0x4F))
     #define soundGroupTable gSoundGroupTable
-    #define soundGroupCount lbl_8055ED88
+    #define soundGroupCount gSoundGroupCount
     int count = (int)(long)soundGroupCount;
     int group = -1;
     int i = 0;
