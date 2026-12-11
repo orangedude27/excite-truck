@@ -736,18 +736,20 @@ void fn_802670A0(int *cellRect, int index) {
 
 #pragma opt_propagation off
 void Camera_updatePitchScales(void *camera) {
-    /* Clamp a pitch-derived factor from the camera up vector and update two scale fields. */
-    float normalized;
-    float clamped;
+    /* Clamp the pitch ramp ((unk30 - 0.3927f) / 0.7854f) to [0,1], then set the
+     * camera's nearZ (+0x48) to 3 - 2.5*ramp and its scale field (+0x4C) to
+     * cameraScaleMultiplier * (1.0 for one racer, else 0.8). */
+    float factor;
+    float ramp;
 
-    clamped = FLOAT_ONE;
-    normalized = (*(float *)((char *)camera + 0x30) - 0.3926991f) / 0.78539812f;
-    clamped = clamped < normalized ? clamped : normalized;
-    clamped = clamped > FLOAT_ZERO ? clamped : FLOAT_ZERO;
-    *(float *)((char *)camera + 0x48) = FLOAT_THREE + clamped * FLOAT_MINUS_TWO_POINT_FIVE;
-    if (getActiveRacerCount() == 1) normalized = FLOAT_ONE;
-    else normalized = FLOAT_EIGHT_TENTHS;
-    *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * normalized;
+    ramp = FLOAT_ONE;
+    factor = (*(float *)((char *)camera + 0x30) - 0.3926991f) / 0.78539812f;
+    ramp = ramp < factor ? ramp : factor;
+    ramp = ramp > FLOAT_ZERO ? ramp : FLOAT_ZERO;
+    *(float *)((char *)camera + 0x48) = FLOAT_THREE + ramp * FLOAT_MINUS_TWO_POINT_FIVE;
+    if (getActiveRacerCount() == 1) factor = FLOAT_ONE;
+    else factor = FLOAT_EIGHT_TENTHS;
+    *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * factor;
 }
 #pragma opt_propagation reset
 extern float lbl_8055D020;
