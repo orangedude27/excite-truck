@@ -233,7 +233,7 @@ extern "C" s32 IOS_Open(const char *, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 extern u32 lbl_8055DDE0;
 extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
-extern "C" void fn_800D120C(void *, void *, s32);
+extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 extern "C" u8 lowBitMasks[];
 extern "C" void fn_800B78F4(void *, void *);
 extern "C" s32 WPADSetSamplingCallback(s32, void *);
@@ -3866,7 +3866,7 @@ extern "C" void fn_800D1204(void* control, f32 value);
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
 extern "C" OSTime OSGetTime(void);
 extern "C" s32 fn_80060C7C(void *);
-extern "C" void fn_800D120C(void *spk, void *unused, s32 soundId);
+extern "C" void playRemoteSpeakerSound(void *spk, void *unused, s32 soundId);
 
 
 extern "C" s32 fn_800D1E78(void *, s32, s32);
@@ -5179,7 +5179,7 @@ extern "C" void fn_800CA064(void) {
         period = ((ticks >> 2) / 1000U) * 50;
         ((void (*)(OSAlarm *, u32, u32, u32, void (*)(void)))OSSetAlarm)((OSAlarm *)base, 0x10624DD3, 0, period, fn_800CA064);
     } else {
-        ((void (*)(void *, void *, s32))fn_800D120C)(*(void **)(base + index * 4 + 0x254), *(void **)(base + 0x5C0), low);
+        ((void (*)(void *, void *, s32))playRemoteSpeakerSound)(*(void **)(base + index * 4 + 0x254), *(void **)(base + 0x5C0), low);
     }
 }
 
@@ -5422,7 +5422,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
 
 extern "C" void fn_800CF3EC(void *);
 extern "C" void fn_800D1204(void *, f32);
-extern "C" void fn_800D120C(void *, void *, s32);
+extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 #pragma push
 #pragma dont_inline off
 extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
@@ -5470,7 +5470,7 @@ extern "C" void fn_800CAB04(void *arg0, s32 arg1) {
         void setVolume() {
             for (s32 i = 0; i < 4; i++) {
                 ((void (*)(void *, f32))fn_800D1204)(f254[i], (f32)f80 / 10.0f);
-                ((void (*)(void *, void *, s32))fn_800D120C)(f254[i], f5c0, 1);
+                ((void (*)(void *, void *, s32))playRemoteSpeakerSound)(f254[i], f5c0, 1);
             }
         }
     };
