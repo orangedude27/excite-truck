@@ -1675,7 +1675,7 @@ void fn_801955F0(void *obj, float *outPos) {
     outPos[1] += *(float *)((unsigned char *)obj + 0x5C) * scale;
 }
 
-extern void fn_801971AC(void *, void *);
+extern void easeAIDriverOutputPoint(void *, void *);
 extern void fn_801981A0(void *, void *);
 extern void fn_8019743C(AIDriver *, void *);
 extern void fn_80197BD0(AIDriver *, AIDriverControlOut *);
@@ -1803,7 +1803,7 @@ void updateAIDriverTarget(void *self, void *out)
       }
     }
   }
-  fn_801971AC(self, out);
+  easeAIDriverOutputPoint(self, out);
   driver->positionZ = ((float *) out)[2];
   fn_801981A0(self, out);
   fn_8019743C(self, out);
@@ -3118,7 +3118,7 @@ extern float lbl_80562144, lbl_80562170, lbl_80562194, lbl_8055A488;
     return 0;
 }
 /* Advance interpolation factor at +0x25C and lerp the 2D point in/out toward (base+0x48/0x4C + base+0x58/0x5C * speed) when enabled (0x260 != 0, 0x268 != 1). */
-void fn_801971AC(void *arg0, void *arg1) {
+void easeAIDriverOutputPoint(void *arg0, void *arg1) {
     extern float lbl_80562264;
     float sp18[2];
     double sp10;
