@@ -240,15 +240,15 @@ void LoadIntOptionValue(int section, int key, int *value) {
 __declspec(section ".sdata") extern const char sIntFormat[];
 /* Set an option's value as an integer, updating its cached typed fields and text form. */
 int setIntOption(int section, int key, int value) {
-    char *entryData;
-    char *result;
-    findOrAddOption((void **)&entryData, section, key);
-    *(int *)(entryData + 0xC) = value;
-    *(float *)(entryData + 0x10) = (float)value;
-    *(unsigned char *)(entryData + 8) = value != 0;
-    sprintf(entryData + 0x14, sIntFormat, value);
-    result = entryData;
-    *(int *)result = 2;
+    OptionEntry *entry;
+    OptionEntry *result;
+    findOrAddOption((void **)&entry, section, key);
+    entry->intValue = value;
+    entry->floatValue = (float)value;
+    entry->boolValue = value != 0;
+    sprintf(entry->text, sIntFormat, value);
+    result = entry;
+    result->valueType = OPTIONS_VALUE_INT;
     return (int)result;
 }
 
