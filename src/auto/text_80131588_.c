@@ -13,7 +13,7 @@ extern s32 fn_80128668(void);
 extern int stricmp(const char*, const char*);
 extern s32 findValueTableEntry(void *, const char *);
 extern int sprintf(char *, const char *, ...);
-__declspec(section ".sdata") extern char lbl_80559B50[4];
+__declspec(section ".sdata") extern char s_symbolNameFormat[4];
 typedef struct {
     void *vtable;
     void *pad0;
@@ -896,7 +896,7 @@ extern "C" s32 invokeSymbolByName(void *arg0, s32 arg1) {
         virtual s32 g0(s32);
     };
     char buf[0x40];
-    sprintf(buf, lbl_80559B50, arg1);
+    sprintf(buf, s_symbolNameFormat, arg1);
     if (((A *)arg0)->f1(buf) != 0) {
         s32 val = ((A *)arg0)->f3(buf);
         void *ptr = *(void **)((char *)arg0 + 0x18);
