@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055FB84;
+extern char treeShadowListCommitted;
 __declspec(section ".data") extern unsigned int lbl_8034B008;
 extern void *treeShadowNodeList;
 extern int fn_80128668(void *);
@@ -55,12 +55,12 @@ extern "C" void finalizeListNodePool(void) {
         for (node = (Node *)treeShadowNodeList; node != 0; node = (Node *)node->next)
             node->finish();
     }
-    lbl_8055FB84 = 1;
+    treeShadowListCommitted = 1;
 }
 #pragma cplusplus off
 /* Clear the commit-done flag (part of the UI shutdown reset in fn_802AE9D0). */
 void fn_802C2A34(void) {
-#define sCommitDone lbl_8055FB84
+#define sCommitDone treeShadowListCommitted
     sCommitDone = 0;
 #undef sCommitDone
 }
