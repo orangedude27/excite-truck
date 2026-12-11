@@ -135,7 +135,7 @@ void fn_801A6520(void) {
 }
 
 extern void resetCarToSavedPose(void);
-extern void fn_801A6558(void *);
+extern void initCameraFields(void *);
 extern void fn_801A67B0(void *);
 extern void *KERNEL_GetTimeMs(void);
 extern void fn_80182010(void);
@@ -157,11 +157,11 @@ struct Fn801A67C4Vt {
 void fn_801A6524(void *object) {
     /* Initialize the object: run the shared transform/state setup path, then its type-specific field initialization. */
     resetCarToSavedPose();
-    fn_801A6558(object);
+    initCameraFields(object);
 }
 
 #pragma opt_propagation off
-void fn_801A6558(void *arg0) {
+void initCameraFields(void *arg0) {
     float zero;
     float one;
     void *tmp;
@@ -204,7 +204,7 @@ void initCameraState(void *obj) {
         getDeitySlot(*(int *)((char *)obj + 0x1EC));
     *(volatile unsigned char *)((char *)obj + 0x2740) = 0;
     *(volatile unsigned char *)((char *)obj + 0x2741) = 1;
-    fn_801A6558(obj);
+    initCameraFields(obj);
     zeroValue = *(volatile float *)&lbl_80562430;
     oneValue = *(volatile float *)&lbl_8056242C;
     *(volatile float *)((char *)obj + 0x2748) = zeroValue;
