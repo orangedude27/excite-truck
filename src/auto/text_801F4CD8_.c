@@ -72,7 +72,7 @@ typedef void *FN_801F70D0_RETURN;
 extern FN_801F70D0_RETURN fn_801F70D0(void *, int);
 extern void *fn_801F6D60(void *, int);
 typedef void *FN_801F6A08_RETURN;
-extern FN_801F6A08_RETURN fn_801F6A08(void *, int);
+extern FN_801F6A08_RETURN destroyClothGroup(void *, int);
 extern void addFabricEntry();
 extern void *fn_801F69C8(void *);
 extern void *fn_801F6D20(void *);
@@ -109,7 +109,7 @@ void fn_801F4D64(void) {
     lbl_8055EC18 = 0;
     fn_801F6D60(gNonUniformClothGroup, 1);
     gNonUniformClothGroup = 0;
-    fn_801F6A08(gUniformClothGroup, 1);
+    destroyClothGroup(gUniformClothGroup, 1);
     gUniformClothGroup = 0;
     gUniformFabricDrawEntry = 0;
     gNonUniformFabricDrawEntry = 0;
@@ -1236,7 +1236,7 @@ void *fn_801F69C8(void *pool) {
 }
 
 #pragma scheduling invalid_target
-FN_801F6A08_RETURN fn_801F6A08(void *object, int shouldFree) {
+FN_801F6A08_RETURN destroyClothGroup(void *object, int shouldFree) {
     /* Destroy each 0x48-byte entry (count at +0x900), reset the count, and optionally free the container. */
     void *currentEntry;
     int index;
