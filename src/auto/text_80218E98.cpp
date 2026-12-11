@@ -8546,28 +8546,28 @@ extern "C" void *constructRotImage(void *obj, void *resource) {
     #undef ROT_IMAGE_HALF
 }
 
-extern "C" void *destroyRotImage(void *arg0, s32 arg1) {
-    /* Scalar deleting destructor for the lbl_8033E0BC class: release owned
-     * resources at +0x248/+0x244, run the base destructor, and optionally
-     * free storage. */
-    if (arg0 != 0) {
-        void *resource248 = *(void **)((u8 *)arg0 + 0x248);
-        *(void **)arg0 = lbl_8033E0BC;
-        if (resource248 != 0)
-            uiContextRelease(resource248);
-        *(void **)((u8 *)arg0 + 0x248) = 0;
+/* Deleting destructor of the RotImage widget: release its identity UI region
+ * (+0x248) and image art (+0x244), clear both fields, run the base widget
+ * destructor, and free the object when deleting. */
+extern "C" void *destroyRotImage(void *widget, s32 deleting) {
+    if (widget != 0) {
+        void *region = *(void **)((u8 *)widget + 0x248);
+        *(void **)widget = lbl_8033E0BC;
+        if (region != 0)
+            uiContextRelease(region);
+        *(void **)((u8 *)widget + 0x248) = 0;
 
-        void *resource244 = *(void **)((u8 *)arg0 + 0x244);
-        if (resource244 != 0)
-            releaseImageArt(resource244);
-        *(volatile u32 *)((u8 *)arg0 + 0x244) = 0;
+        void *imageHandle = *(void **)((u8 *)widget + 0x244);
+        if (imageHandle != 0)
+            releaseImageArt(imageHandle);
+        *(volatile u32 *)((u8 *)widget + 0x244) = 0;
 
-        register void *self = arg0;
-        fn_8021915C(self, 0);
-        if (arg1 > 0)
+        register void *self = widget;
+        Widget_dtor(self, 0);
+        if (deleting > 0)
             fn_80128668(self);
     }
-    return arg0;
+    return widget;
 }
 
 extern "C" void buildEulerRotationMatrix(void *, f32 *, s32, f32, f32, f32);
