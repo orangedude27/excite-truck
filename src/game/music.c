@@ -132,7 +132,7 @@ typedef struct MusicSlot {
 } MusicSlot;
 
 extern char sMusicBufferTag;
-extern char lbl_8055B580;
+extern char sMusicCallbackName;
 extern const char lbl_8033C278[];
 extern f32 lbl_80563290;
 s32 operatorNewArray(s32, void*);
@@ -239,7 +239,7 @@ void initMusicSystem(void) {
 #define PLAY_FLAG        musicPlayFlag
 #define MUSIC_VOLUME     gMusicVolumeSetting
 #define VOLUME_KEY       lbl_8033C278  /* "music_volume" */
-#define MUSIC_CB_NAME    lbl_8055B580  /* "Music" */
+#define MUSIC_CB_NAME    sMusicCallbackName  /* "Music" */
 #define MUSIC_CB_HANDLE  lbl_8055B550
     s32 *musicSlot;
     s32 slotIndex;
