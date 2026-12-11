@@ -5822,10 +5822,10 @@ void formatNodeText4(char *dst, const char *fmt, ...) {
 }
 
 /* Format a string into the buffer at arg0 + 0x54 using printf-style arguments. */
-void formatNodeText54(void *arg0, const char *fmt, ...) {
+/* printf-style formatting into the text buffer at offset 0x54 of a HUD node. */ void formatNodeText54(void *node, const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
-    vsprintf((char *)arg0 + 0x54, fmt, args);
+    vsprintf((char *)node + 0x54, fmt, args);
 }
 
 /* Format a string into the buffer at arg0 + 0xA4 using printf-style arguments. */
