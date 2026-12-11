@@ -134,7 +134,7 @@ extern void *operatorNewArray(s32, void *);
 extern s32 fanGridCellCount(s32);
 extern void clearFanCell(void *);
 extern s32 fanGridCellIndex(s32, s32, s32);
-extern char lbl_8034AC90[];
+extern char sFanInfoAllocTag[];
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
@@ -145,7 +145,7 @@ void initFanInfoGrids(void) {
     s32 cellIndex;
     for (cellSize = 4; cellSize < 0x41U; cellSize <<= 1) {
         cellCount = fanGridCellCount((s16)cellSize);
-        gFanInfoGrids[cellSize] = operatorNewArray(cellCount * 0xC, lbl_8034AC90);
+        gFanInfoGrids[cellSize] = operatorNewArray(cellCount * 0xC, sFanInfoAllocTag);
         for (cellIndex = 0; cellIndex < cellCount; cellIndex++) {
             clearFanCell((char *)gFanInfoGrids[cellSize] + cellIndex * 0xC);
         }
