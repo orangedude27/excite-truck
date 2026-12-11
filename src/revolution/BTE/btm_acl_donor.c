@@ -589,7 +589,7 @@ UINT16 BTM_ReadClockOffset(BD_ADDR remote_bda)
 	return 0;
 }
 
-BOOLEAN BTM_IsAclConnectionUp(BD_ADDR remote_bda)
+/* Returns TRUE if an ACL link to the given Bluetooth device address exists in the BTM ACL database (trace string is the SDK's original, mislabeled BTM_ReadClockOffset). */ BOOLEAN BTM_IsAclConnectionUp(BD_ADDR remote_bda)
 {
 	tACL_CONN *p;
 
