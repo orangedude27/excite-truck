@@ -53,8 +53,8 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* Debug-dump every in-use drgc texture slot, printing its index, address and S/T wrap modes. */ void drDebugDumpTexSlots(void) {
-    /* Debug-dumps active drgc texture table entries, printing index, entry, and S/T wrap modes. */
+/* Debug-dump every in-use drgc texture slot: index, entry pointer and S/T wrap modes. */
+void drDebugDumpTexSlots(void) {
     int byteOffset;
     int index;
     unsigned char *texEntry;
@@ -65,13 +65,13 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
     byteOffset = 0;
     do {
         texEntry = (unsigned char *)sDrTexRecordPool + byteOffset;
-        if (texEntry[0x20] != 0) {
+        if (texEntry[0x20] != 0) {  /* slot in use */
             wrapT = GXGetTexObjWrapT(texEntry + 0x24) & 0xFFFF;
             Abend_Log(sTexSlotLogFormat, index, texEntry,
-                        (unsigned short)GXGetTexObjWrapS(texEntry + 0x24), wrapT);
+                      (unsigned short)GXGetTexObjWrapS(texEntry + 0x24), wrapT);
         }
         index++;
-        byteOffset += 0xF4;
+        byteOffset += 0xF4;  /* size of a texture record */
     } while (index < 0x1C2);
 }
 #pragma pop
