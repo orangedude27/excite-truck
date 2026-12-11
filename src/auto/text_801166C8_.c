@@ -1828,7 +1828,7 @@ s32 binkChangePause(void *bink, s32 paused) {
 #pragma opt_loop_invariants off
 /* Start (start != 0) or stop every StreamPlayer of a movie and report whether
  * any of them ended up playing.  Each player's setPlay callback (+0x18 of the
- * 0x17C-byte entry in the movie's player table, fn_80119C0C) takes the flag
+ * 0x17C-byte entry in the movie's player table, setStreamPlay) takes the flag
  * and returns the player's new `playing` state.  The movie keeps a "a stream
  * is playing" flag: when a stream stops while that flag is up its source ring
  * is rewound to its start (cursor +0x34 and read cursor +0x38 back to +0x2C,
@@ -1848,7 +1848,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
     #define MOVIE_TIMING_328   (*(s32 *)((u8 *)mgr + 0x328))
     #define MOVIE_SAVED_MS     (*(s32 *)((u8 *)mgr + 0x330)) /* elapsed before a pause */
     #define PLAYER_AT(i)       (MOVIE_PLAYERS + (i))         /* player at byte i */
-    #define PLAYER_SETPLAY(i)  (*(s32 *)(PLAYER_AT(i) + 0x18)) /* fn_80119C0C */
+    #define PLAYER_SETPLAY(i)  (*(s32 *)(PLAYER_AT(i) + 0x18)) /* setStreamPlay */
 
     s32 playerOffset;
     s32 anyPlaying;
@@ -2184,7 +2184,7 @@ typedef struct StreamPlayer {
     void *setVolume;    /* 0x0C fn_80119AB0 */
     void *setPan;       /* 0x10 setStreamPan */
     void *setPause;     /* 0x14 fn_80119CB0 */
-    void *setPlay;      /* 0x18 fn_80119C0C */
+    void *setPlay;      /* 0x18 setStreamPlay */
     void *release;      /* 0x1C fn_80119D40 */
     /* 0x20..0x5B: decoded-source ring (start 0x2C, end 0x30, read cursor 0x38),
      * free-byte counter at 0x40, 16->8-bit sample flag at 0x44 and fill
@@ -2408,7 +2408,7 @@ extern s32 applyVoiceSampleRange(void *, s32);
    Starting re-arms the ring with its pre-fill and drops the loop flag; stopping
    parks both AX voices, re-applies their centred range parameters and zeroes the
    whole output buffer. */
-s32 fn_80119C0C(StreamPlayer *arg0, s32 start) {
+s32 setStreamPlay(StreamPlayer *arg0, s32 start) {
     StreamPlayer *self = arg0;
     if (start != 0) {
         if (arg0->playing == 0) {
@@ -2591,7 +2591,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(void **)(ctx + 0x0C) = fn_80119AB0;
     *(void **)(ctx + 0x10) = setStreamPan;
     *(void **)(ctx + 0x14) = fn_80119CB0;
-    *(void **)(ctx + 0x18) = fn_80119C0C;
+    *(void **)(ctx + 0x18) = setStreamPlay;
     *(void **)(ctx + 0x1C) = fn_80119D40;
     ++lbl_8055DEE8;
     return 1;
