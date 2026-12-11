@@ -3121,7 +3121,7 @@ struct BonusDisplay {
 // category -- "air", "drift", "ccall", "360", "throw", "jmpcmb", "carhit",
 // "crash" and "ring" -- and implements the tracker interface itself by handing
 // every call to the trackers in its array (fn_8015E2C8, BonusGroup_updateSlotValue, fn_8015E568,
-// fn_8015E5F4, broadcastEventWithCounterSound, fn_8015E778, fn_8015E80C, fn_8015EA24, fn_8015EB28).
+// fn_8015E5F4, broadcastEventWithCounterSound, broadcastToChildren, fn_8015E80C, fn_8015EA24, fn_8015EB28).
 struct ArrayTracker {
     void* mVtable;                        // 0x00 vtable of the group (sArrayTrackerVTable variant)
     BonusTracker** mTrackers;             // 0x04 array; == &mInlineTrackers while it fits
@@ -4526,7 +4526,7 @@ extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
 }
 #pragma pop
 /* Broadcast a 3-argument (s32, s32, f32) call to each active child entry when this container is enabled. */
-extern "C" void fn_8015E778(Unk801577F0V* container, s32 param1, s32 param2, f32 param3) {
+extern "C" void broadcastToChildren(Unk801577F0V* container, s32 param1, s32 param2, f32 param3) {
     // Note: use_lmw_stmw off selects the target's save helpers; this interface selects slot 0x2c.
     struct Entry {
         virtual void v0();
