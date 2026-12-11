@@ -1460,31 +1460,31 @@ void fn_80162174(void) {
 
 void fn_801F62178_dummy(void);
 #pragma cplusplus on
-extern "C" void resetChallengeTitlePopups(void *controller, s32 arg1) {
-    struct Dummy {
+extern "C" void resetChallengeTitlePopups(void *challenge, s32 arg1) {
+    struct TitleProvider {
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
-        virtual void *f4(s32 *, s32 *);
+        virtual void *getTitle(s32 *, s32 *);
     };
     extern void fn_80161438(void);
     extern void pushPopup(void *, s32, void (*)(void), s32);
-    s32 offset;
-    s32 *entry;
-    s32 i;
+    s32 entryOffset;
+    s32 *popupEntry;
+    s32 index;
 
-    /* Reset the controller's title state, then push one popup per list entry:
-     * the provider object builds it from the "title" descriptor and the entry. */
-    *(s32 *)((char *)controller + 8) = 0;
-    *(u8 *)((char *)controller + 0x10) = 0;
-    *(float *)((char *)controller + 0xC) = -1000.0f;
-    for (i = 0, offset = 0; i < *(s32 *)((char *)controller + 0x38); offset += 8, i++) {
-        void *provider = *(void **)((char *)controller + 4);
-        char *entries = *(char **)((char *)controller + 0x34);
-        entry = (s32 *)(entries + offset);
-        void *result = ((Dummy *)provider)->f4(&sTitleAttrKey, &sNoAttrDefault);
-        pushPopup(result, entry[0], fn_80161438, entry[1]);
+    /* Clear the challenge's title state and queue one popup per title-table
+     * entry, built by the provider object from its "title" attribute. */
+    *(s32 *)((char *)challenge + 8) = 0;
+    *(u8 *)((char *)challenge + 0x10) = 0;
+    *(float *)((char *)challenge + 0xC) = -1000.0f;
+    for (index = 0, entryOffset = 0; index < *(s32 *)((char *)challenge + 0x38); entryOffset += 8, index++) {
+        void *provider = *(void **)((char *)challenge + 4);
+        char *entries = *(char **)((char *)challenge + 0x34);
+        popupEntry = (s32 *)(entries + entryOffset);
+        void *title = ((TitleProvider *)provider)->getTitle(&sTitleAttrKey, &sNoAttrDefault);
+        pushPopup(title, popupEntry[0], fn_80161438, popupEntry[1]);
     }
 }
 #pragma cplusplus off
