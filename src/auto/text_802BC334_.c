@@ -1029,7 +1029,7 @@ void fn_802BDC3C(void* alarm) {
 
 void finalizeTreeVolumes(void);
 void releaseResource(void);
-void fn_802C13A4(void);
+void shutdownTreeHit(void);
 void deleteThreads__6SystemFv_802BDCA4(void **);
 void fn_802BDC60(void) {
     /* Shuts down the subsystem: finalizes it, releases the active handle if set, performs cleanup, and deletes the system thread object. */
@@ -1037,7 +1037,7 @@ void fn_802BDC60(void) {
 #define systemThreadSlot lbl_8055FABC
 #define Subsystem_Finalize finalizeTreeVolumes
 #define Handle_Release releaseResource
-#define Subsystem_Cleanup fn_802C13A4
+#define Subsystem_Cleanup shutdownTreeHit
 #define System_DeleteThreadSlot deleteThreads__6SystemFv_802BDCA4
 
     int handle;

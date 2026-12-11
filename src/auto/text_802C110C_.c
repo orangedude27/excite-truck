@@ -128,7 +128,7 @@ void *fn_802C120C(void) {
      * arena, allocate the "treehittree" tree list, put this subsystem's dispatch
      * object (and its second base subobject) on both dispatch lists, clear the
      * 16 tree classes to the "???INVALID???" name and the 8 queued hits, and
-     * rewind the hit ring.  Counterpart of fn_802C13A4. */
+     * rewind the hit ring.  Counterpart of shutdownTreeHit. */
 #define treeHandleBase lbl_8055CFA0 /* arena block; handle - base = tree index */
 #define treeList       gTreeList /* the "treehittree" heap block */
 #define treeCount      gTreeCount /* trees in treeList */
@@ -220,7 +220,7 @@ name_copied:
 #undef fZero
 }
 #pragma scheduling invalid_target
-void fn_802C13A4(void) {
+void shutdownTreeHit(void) {
     /* Shut down the treehit subsystem (counterpart to initTreeHit): unregister
      * the listener object lbl_8055FB40 (and its second base subobject at +4)
      * from both dispatch lists, free each TreeClass's drop-model array (+0x34)
