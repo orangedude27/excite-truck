@@ -84,7 +84,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void* operatorNewArray(u32, void*);
   extern "C" int fn_8029C054(int*);
   extern "C" int EventUnInstallHandler(void*);
-  extern "C" void* fn_802998F4(void*, int);
+  extern "C" void* destroyRingFireSet(void*, int);
   extern "C" void* fn_802992C4(void*, int);
   extern "C" void* fn_80298A4C(void*, int);
   extern "C" void* fn_8029BD54(void*, int);
@@ -281,7 +281,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gTorchFireEffect) { fn_8028E398(gTorchFireEffect); gTorchFireEffect = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
-    if (gRingFireEffects) { fn_802998F4(gRingFireEffects, 1); gRingFireEffects = 0; }
+    if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
     if (gEffectDraw) { fn_802992C4(gEffectDraw, 1); gEffectDraw = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
@@ -1192,7 +1192,7 @@ extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" void* fn_80299FA8(void*, void*);
 #pragma scheduling invalid_target
-extern "C" void *fn_802998F4(void *container, int freeStorage) {
+extern "C" void *destroyRingFireSet(void *container, int freeStorage) {
     /* Destroy each owned 0x9C-byte entry (count at +0x138), reset count, and optionally free storage. */
     if (container != 0) {
         void *entry = container;
