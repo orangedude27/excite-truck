@@ -38,7 +38,7 @@ extern u8 audioFlagB;
 extern u8 lbl_8055D406;
 extern u8 audioFlagD;
 extern s32 menuConfirmCallback;
-extern s32 lbl_8055D40C;
+extern s32 menuFrameCallback;
 extern s32 lbl_8055D420;
 extern void **menuSaveObject;
 extern void **menuSoundObjectA;
@@ -97,7 +97,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
 #define sAudioFlagD audioFlagD
-#define sAudioParamB lbl_8055D40C
+#define sAudioParamB menuFrameCallback
 #define sAudioParamC menuSelectedIndex
 #define sAudioSlot lbl_8055D420
 #define FindFreeAudioSlot fn_8000CCB8
@@ -137,7 +137,7 @@ void initPauseMenuUiResources(void) {
     audioFlagD = 0;
     menuSelectedIndex = 0;
     menuConfirmCallback = 0;
-    lbl_8055D40C = 0;
+    menuFrameCallback = 0;
     menuVolumeHandle = allocMixerVolumeHandle((void*)(lbl_802FC058 + 0x140));
     setSoundGroupVolume(lbl_80560218);
     menuSaveObject = (void**)createSaveObject((void*)(lbl_802FC058 + 0x14C));
@@ -278,8 +278,8 @@ extern "C" void fn_8000D1DC(void) {
         fn_8000C964();
         goto done;
     }
-    if (lbl_8055D40C != 0) {
-        ((void (*)(void))(u32)lbl_8055D40C)();
+    if (menuFrameCallback != 0) {
+        ((void (*)(void))(u32)menuFrameCallback)();
     }
     fn_80230B5C(matrix);
     DrawList_loadMatrix(matrix);
