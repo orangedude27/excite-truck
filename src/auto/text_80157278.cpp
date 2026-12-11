@@ -16,10 +16,10 @@ extern "C" char lbl_8032F39C[];
 extern "C" f32 lbl_8042FD08[];
 extern "C" f32 s_floatEpsilon[];
 extern "C" f32 PSVECDotProduct(const void *, const void *);
-extern "C" f32 lbl_80561750, lbl_80561754, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_80561790, lbl_80561794, lbl_80561798;
+extern "C" f32 lbl_80561750, F32_ZERO, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_80561790, lbl_80561794, lbl_80561798;
 // The bonus trackers' shared multipliers, used from the first reset below.
 #define BONUS_FULL  lbl_80561750 // .sdata2: 1.0f, the multiplier an event starts at
-#define BONUS_NONE  lbl_80561754 // .sdata2: 0.0f
+#define BONUS_NONE  F32_ZERO // .sdata2: 0.0f
 #define BONUS_DOUBLE lbl_80561758 // .sdata2: 2.0f, the doubled-record multiplier
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
  // Constants of the drift test, shared with updateDriftSound.
@@ -508,7 +508,7 @@ extern char lbl_8032EFA8[];
 #pragma pop
 extern char lbl_8032F0E8[];
 extern f32 lbl_80561750;
-extern f32 lbl_80561754;
+extern f32 F32_ZERO;
 extern f32 lbl_8056177C;
 extern f32 gNoGainValue;
 extern f32 s_floatEpsilon[];
@@ -744,13 +744,13 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
     }
     if (group != 0) {
         ValueObject *entry = group->getEntry(0);
-        f32 zero = lbl_80561754; // 0.0f, the value every record starts at
+        f32 zero = F32_ZERO; // 0.0f, the value every record starts at
         s32 index = 0;
         while (entry != 0) {
             s32 rank = entry->getInt(STUNT_KEY_RANK);
             const char *adj = entry->getString(STUNT_KEY_ADJ, STUNT_ADJ_NONE);
             s32 thresh = entry->getIntDefault(STUNT_KEY_THRESH, 0);
-            f32 pts = entry->getFloatDefault(STUNT_KEY_PTS, lbl_80561754);
+            f32 pts = entry->getFloatDefault(STUNT_KEY_PTS, F32_ZERO);
             if (pts < zero) {
                 pts = stuntDef->getGroup(STUNT_GROUP_DEFAULT)->getEntry(index)->getFloat(STUNT_KEY_PTS);
             }
@@ -1513,7 +1513,7 @@ extern "C" void* fn_80158760(void* self, s32 shouldDelete) {
 
 extern "C" void fn_801587CC(void *container) {
     /* Clear the first four fields of each 0x38-byte record in the container's data array. */
-    f32 zeroFloat = lbl_80561754;
+    f32 zeroFloat = F32_ZERO;
     s32 index = 0;
     s32 offset = 0;
     s32 zeroInt = 0;
@@ -1535,7 +1535,7 @@ extern "C" void fn_801587CC(void *container) {
  * value at +0xC -- then drops the three progress counters and the elapsed-time
  * counter and lets the player refresh itself through vtable slot 0x84. */
 extern "C" void fn_80158824(Unk801577F0* player) {
-    f32 fzero = lbl_80561754; // 0.0f
+    f32 fzero = F32_ZERO; // 0.0f
     s32 i = 0;
     s32 offset = 0;
     s32 zero = 0;
@@ -1546,7 +1546,7 @@ extern "C" void fn_80158824(Unk801577F0* player) {
         *(f32*)(player->mData + offset + 0xC) = fzero;
         offset += 0x38;
     }
-    f32 reset = lbl_80561754; // reloaded: the four counters below are floats
+    f32 reset = F32_ZERO; // reloaded: the four counters below are floats
     Fn8015889C* self = (Fn8015889C*)player;
     self->mProgress25C = reset; // main progress counter
     self->mProgress260 = reset; // progress of the instance at 0x268
@@ -1577,7 +1577,7 @@ extern "C" void flushBonusTrackerIfProgress(void* player) {
         f32 zero;
         elapsed = self->mTime258;
         frameTime = lbl_8056177C;
-        zero = lbl_80561754;
+        zero = F32_ZERO;
         self->mProgress25C = zero;
         self->mProgress264 = zero;
         self->mTime258 = elapsed + frameTime;
@@ -1631,7 +1631,7 @@ extern "C" void fn_80158A74(Unk801577F0 *player, f32 value) {
     *((u8 *)player + 0x272) = 1;
 }
 
-extern "C" f32 lbl_80561754;
+extern "C" f32 F32_ZERO;
 #pragma scheduling on
 /* Reset the frame-driven player: clear its four flag bytes at 0x270..0x273,
    zero the head of each 0x38-byte record, reset the progress/time counters to
@@ -1652,7 +1652,7 @@ extern "C" void fn_80158A84(Unk801577F0 *player) {
         *(f32 *)(player->mData + offset + 0xC) = zeroFloat;
         offset += 0x38;
     }
-    f32 reset = lbl_80561754;
+    f32 reset = F32_ZERO;
     *(f32 *)((u8 *)player + 0x25C) = reset;
     *(f32 *)((u8 *)player + 0x260) = reset;
     *(f32 *)((u8 *)player + 0x258) = reset;
@@ -1802,7 +1802,7 @@ extern "C" f32 emitBonusTrackerValue(void*, void*);
     void* savedContext = context;
     s32 selectedValue;
     noopTrackerPreHook(&savedContext);
-    if (*(f32*)((u8*)self + 0x25C) > lbl_80561754) {
+    if (*(f32*)((u8*)self + 0x25C) > F32_ZERO) {
         emitBonusTrackerValue(self, savedContext);
     }
     selectedValue = *(s32*)((u8*)(*(u32*)((u8*)self + 8) +
@@ -2045,7 +2045,7 @@ extern "C" void BonusTracker_updateStandalone(void* tracker) {
     f32 zeroValue;
     elapsedTime = self->mTime258;
     frameDelta = lbl_8056177C;
-    zeroValue = lbl_80561754;
+    zeroValue = F32_ZERO;
     self->mProgress25C = zeroValue;
     self->mProgress264 = zeroValue;
     self->mTime258 = elapsedTime + frameDelta;
@@ -2055,7 +2055,7 @@ extern "C" void fn_80159BB4(Unk801577F0* self) {
     // Reset a bonus tracker: clear the head of every record (its three counters
     // and the value at +0xC), drop both event counts and the bonus timer, put
     // the multiplier back at full and let the tracker refresh itself.
-    f32 value = lbl_80561754; // 0.0f
+    f32 value = F32_ZERO; // 0.0f
     s32 i = 0;
     s32 offset = 0;
     s32 zero = 0;
@@ -2089,7 +2089,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
   arg0->m254 = v2;
   value = v2;
  }
- result = lbl_80561754; done = 0;
+ result = F32_ZERO; done = 0;
  if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
  if ((f32)__fabs(arg0->m254) <= s_floatEpsilon[0] || done) {
   if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = lbl_80561750; arg0->m264 = 0; arg0->m25c = full; result = temp; }
@@ -2232,10 +2232,10 @@ skip_reset:
     }
     if (*(s32*)(p+0x264) > 0 && ((Fn8015889C*)a)->v23() > 0)
         *(s32*)(p+0x2cc) |= 1;
-    *(f32*)(p+0x254) = fn_801429D0(lbl_80561754, *(f32*)(p+0x254)-lbl_8056177C);
+    *(f32*)(p+0x254) = fn_801429D0(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
     if (!fn_8015A404(arg1) && !((Fn8015889C*)a)->v37())
         *(f32*)(p+0x254) = fn_801429D0(*(f32*)(p+0x254), lbl_8056179C);
-    f32 result = lbl_80561754;
+    f32 result = F32_ZERO;
     end = 0;
     if (((Fn8015889C*)a)->v39()) {
         last = getBonusTrackerRecordCount(a)-1;
@@ -2297,7 +2297,7 @@ extern "C" void resetBonusTrackerState(void *arg0) {
        tracker's record table, restores the 0/1 accumulator fields, runs the
        subclass reset hook (v31), then re-arms the eight score-slots at +0x26C
        (score 0, target -1000.0f, active) and the -100.0f tail value. */
-    extern f32 lbl_80561750, lbl_80561754, lbl_805617AC, lbl_805617B0;
+    extern f32 lbl_80561750, F32_ZERO, lbl_805617AC, lbl_805617B0;
     struct TrackerIf { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual f32 v19(s32); virtual void v20(); virtual s32 v21(); virtual void v22(); virtual s32 v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual s32 v29(); virtual void v30(); virtual s32 v31(); };
     f32 zeroFloat;
     int recordIndex=0, recordOffset=0;
@@ -2314,7 +2314,7 @@ loop:
 check:
     if(recordIndex<*(int *)((char *)arg0+0xc)) goto loop;
     f32 oneValue, zeroValue;
-    zeroValue=lbl_80561754;
+    zeroValue=F32_ZERO;
     oneValue=lbl_80561750;
     *(int *)((char *)arg0+0x264)=zeroWord; *(int *)((char *)arg0+0x260)=zeroWord;
     *(f32 *)((char *)arg0+0x254)=zeroValue; *(f32 *)((char *)arg0+0x25c)=oneValue;
@@ -2472,7 +2472,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
     if (p[0x2f0]) {
         s32 active = fn_801D48FC(*(s32*)(p+0x26c));
         p[0x2f0] = active;
-        f32 zero = lbl_80561754, step = 0.016683351f, full = 1.0f;
+        f32 zero = F32_ZERO, step = 0.016683351f, full = 1.0f;
         f32 margin = lbl_805617B4, minimum = lbl_805617B8;
         register s32 owner;
         register u8* slot = p;
@@ -2538,10 +2538,10 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
         }
         if (!p[0x2f0]) *(s32*)(p+0x26c) = 0;
     }
-    *(f32*)(p+0x254) = fn_801429D0(lbl_80561754, *(f32*)(p+0x254)-lbl_8056177C);
+    *(f32*)(p+0x254) = fn_801429D0(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
     if (!fn_8015A404(playerCar) && !((Fn8015889C*)tracker)->v37())
         *(f32*)(p+0x254) = fn_801429D0(*(f32*)(p+0x254), lbl_8056179C);
-    f32 result = lbl_80561754;
+    f32 result = F32_ZERO;
     end = 0;
     if (((Fn8015889C*)tracker)->v39()) {
         s32 last = getBonusTrackerRecordCount(tracker)-1;
@@ -2642,7 +2642,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     if (reward > 0) {
         *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
     } else {
-        *(f32 *)(p + 0x270) = lbl_80561754;
+        *(f32 *)(p + 0x270) = F32_ZERO;
     }
     if (*(u8 *)(p + 0x26c) != 0) {
         *(s32 *)(p + 0x274) = *(s32 *)(p + 0x274) + 1;
@@ -2675,11 +2675,11 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     }
     t = *(f32 *)(p + 0x254) - lbl_8056177C;
     *(u8 *)(p + 0x26c) = 0;
-    *(f32 *)(p + 0x254) = fn_801429D0(lbl_80561754, t);
+    *(f32 *)(p + 0x254) = fn_801429D0(F32_ZERO, t);
     if (fn_8015A404((void *)arg1) == 0 && self->v37() == 0) {
         *(f32 *)(p + 0x254) = fn_801429D0(*(f32 *)(p + 0x254), lbl_8056179C);
     }
-    result = lbl_80561754;
+    result = F32_ZERO;
     end = 0;
     if (self->v39()) {
         nlast = getBonusTrackerRecordCount(a) - 1;
@@ -2707,7 +2707,7 @@ extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
       pushAwardStatEvent(r3, *((s32 *) (((u8 *) arg0) + 4)));
     }
     *((s32 *) (((u8 *) arg0) + 0x260)) = 0;
-    f32 a = lbl_80561754;
+    f32 a = F32_ZERO;
     Unk801577F0 *self = arg0;
     f = lbl_80561750;
     self->m254 = a;
@@ -2716,7 +2716,7 @@ extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
   }
   s32 zero = 0;
   count = *((s32 *) (((u8 *) arg0) + 0x278));
-  f = lbl_80561754;
+  f = F32_ZERO;
   *((u8 *) (((u8 *) arg0) + 0x26C)) = zero;
   *((f32 *) (((u8 *) arg0) + 0x270)) = f;
   *((s32 *) (((u8 *) arg0) + 0x274)) = zero;
@@ -3302,7 +3302,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
     arg0->m260 = 0;
     f32 z5c;
     f32 z54;
-    z54 = lbl_80561754;
+    z54 = F32_ZERO;
     z5c = lbl_80561750;
     arg0->m254 = z54;
     arg0->m25c = z5c;
@@ -3313,7 +3313,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
     pushAwardStatEvent((void *) 0x48203, *((s32 *) (((u8 *) arg0) + 4)));
     *((s32 *) (((u8 *) arg0) + 0x26c)) = 0;
   }
-  f32 tail = lbl_80561754;
+  f32 tail = F32_ZERO;
   *((s32 *) (((u8 *) arg0) + 0x274)) = zero;
   *((f32 *) (((u8 *) arg0) + 0x278)) = tail;
   *((f32 *) (((u8 *) arg0) + 0x27c)) = tail;
@@ -3326,7 +3326,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
 extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     // tracker: the bonus tracker below; player: the car/player object whose state at +0x2620
     // tells whether the play is still running.
-    f32 score = lbl_80561754;
+    f32 score = F32_ZERO;
     s32 atLastRecord = 0;
     s32 pendingTotal;
     s32 vehicleState;
@@ -3335,7 +3335,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     struct V13 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(void*); };
 
     if (!(magnitude <= s_floatEpsilon[0])) {
-        f32 zero = lbl_80561754;
+        f32 zero = F32_ZERO;
         s32 pending = tracker->m26c;
         s32 events = *(s32*)((char*)tracker + 0x274);      // bonus events counted since the last frame
         tracker->m26c = pending + events;
@@ -3348,7 +3348,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
                     extra = 0;                          // this frame's events were already added above
                 } else {
                     f32 value = tracker->m278;
-                    f32 roundedBack = (value < lbl_80561754) ? value - lbl_80561760 : lbl_80561760 + value;
+                    f32 roundedBack = (value < F32_ZERO) ? value - lbl_80561760 : lbl_80561760 + value;
                     extra = (s32)roundedBack;
                 }
                 {
@@ -3373,13 +3373,13 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     }
 
     // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
-    tracker->m254 = fn_801429D0(lbl_80561754, tracker->m254 - lbl_8056177C);
+    tracker->m254 = fn_801429D0(F32_ZERO, tracker->m254 - lbl_8056177C);
     if ((fn_8015A404(player) == 0) && (((Fn8015889C*)tracker)->v37() == 0)) {
         // the car stands and this tracker may not time out: hold two frames of time left
         tracker->m254 = fn_801429D0(tracker->m254, lbl_8056179C);
     }
 
-    score = lbl_80561754;
+    score = F32_ZERO;
     atLastRecord = 0;
     if (((Fn8015889C*)tracker)->v39() != 0) {
         pendingTotal = getBonusTrackerRecordCount(tracker) - 1;   // index of the last record
@@ -3415,10 +3415,10 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
                 ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, tracker->m4, queued);
                 tracker->m26c = 0;
             }
-            tracker->m278 = lbl_80561754;
+            tracker->m278 = F32_ZERO;
         }
     } else if (vehicleState == 0) {
-        tracker->m27c = lbl_80561754;
+        tracker->m27c = F32_ZERO;
     }
     *(s32*)((char*)tracker + 0x274) = 0;
     return score;
@@ -3436,7 +3436,7 @@ extern "C" void fn_8015C564(void* controller, void* vehicle, s32 messageId, f32 
                 f64 d = value;
                 f32 value = (f32)d;
                 f32 offset;
-                if (value < lbl_80561754) offset = value - lbl_80561760;
+                if (value < F32_ZERO) offset = value - lbl_80561760;
                 else offset = lbl_80561760 + value;
                 *(s32*)((u8*)controller + 0x274) = (s32)offset;
             }
@@ -3473,7 +3473,7 @@ extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
             ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, tracker->m4, count);
             tracker->m26c = 0;
         }
-        tracker->m278 = lbl_80561754;
+        tracker->m278 = F32_ZERO;
     }
 }
 /* Bonus-tracker category getter: returns index 4. */
@@ -3592,7 +3592,7 @@ s32 fn_8015CC30(void *arg0) {
     f32 var_f0;
 
     temp_f1 = *(f32 *)((u8 *)arg0 + 0x250);
-    if (temp_f1 < lbl_80561754) {
+    if (temp_f1 < F32_ZERO) {
         var_f0 = temp_f1 - lbl_80561760;
     } else {
         var_f0 = lbl_80561760 + temp_f1;
@@ -3827,7 +3827,7 @@ extern "C" void endRingsBonus(void* tracker, void* player) {
 extern "C" void fn_8015D318(Unk801577F0* object, f32 value, s32 unused, s32 mode) {
     if (mode == 5) {
         f32 roundedValue;
-        if (value < lbl_80561754) roundedValue = value - lbl_80561760;
+        if (value < F32_ZERO) roundedValue = value - lbl_80561760;
         else roundedValue = lbl_80561760 + value;
         s32 delta = (s32)roundedValue;
         *(volatile s32*)&object->m26c += delta;
@@ -3862,7 +3862,7 @@ extern "C" void fn_8015D384(Unk801577F0* arg0) {
         }
         arg0->m260 = 0;
         f32 z5c, z54;
-        z54 = lbl_80561754;
+        z54 = F32_ZERO;
         z5c = lbl_80561750;
         arg0->m254 = z54;
         arg0->m25c = z5c;
@@ -3910,7 +3910,7 @@ extern "C" f32 fn_8015D4A0(Unk801577F0* arg0, s32 index) {
     if (index >= ((LocalVtable*)arg0)->v17()) {
         return *(f32*)((u8*)arg0->mData + index * 0x38 + 0x10);
     }
-    return lbl_80561754;
+    return F32_ZERO;
 }
 
 #pragma push
@@ -3963,7 +3963,7 @@ extern "C" void fn_8015D554(void *arg0) {
     };
     int idx = ((V *)tracker)->index();
     int count = *(int *)((char *)tracker + 0xC);
-    f32 fraction = lbl_80561754;
+    f32 fraction = F32_ZERO;
     int previous;
     if (idx < count - 1) {
         if (idx > 0)
@@ -3974,7 +3974,7 @@ extern "C" void fn_8015D554(void *arg0) {
         int current = *(int *)(*(char **)((char *)tracker + 8) + idx * 0x38 + 0x14);
         f32 num = (f32)(now - previous);
         f32 den = (f32)(current - previous);
-        if (den > lbl_80561754)
+        if (den > F32_ZERO)
             fraction = num / den;
     }
     return (f32)idx + fraction;
@@ -4165,7 +4165,7 @@ extern "C" void logBonusTrackerRecords(Unk801577F0* arg0) {
     Abend_Log(base + 0xEC8);
     Abend_Log(base + 0xEFC);
 
-    f32 totalScore = lbl_80561754;
+    f32 totalScore = F32_ZERO;
     s32 rank;
     s32 sumScored;
     s32 sumCount;
@@ -4190,7 +4190,7 @@ extern "C" void logBonusTrackerRecords(Unk801577F0* arg0) {
 #pragma pop
 extern "C" s32 lbl_8055A06C[1];
 static inline f32 fn8015DD9CSumFloat(Unk801577F0* arg0) {
- f32 total=lbl_80561754;
+ f32 total=F32_ZERO;
  for(s32 i=0;i<arg0->mCount;i++) total+=*(f32*)(arg0->mData+i*0x38+12);
  return total;
 }
@@ -4351,7 +4351,7 @@ extern "C" s32 fn_80161C4C(void);
     #define CHALLENGE_OVER    fn_80161BB8
     #define CHALLENGE_RUNNING fn_80161C4C
     #define SPEED_EPSILON     s_floatEpsilon[0]
-    f32 total = lbl_80561754;
+    f32 total = F32_ZERO;
     s32 itemOffset = 0;
     s32 index = 0;
     void* state;
@@ -4741,16 +4741,16 @@ extern "C" void fn_801593F0(Unk801577F0* self) {
     f32 b;
     f32 a;
     self->v31();
-    *(f32*)((u8*)self + 0x25c) = lbl_80561754;
+    *(f32*)((u8*)self + 0x25c) = F32_ZERO;
     if (*(f32*)((u8*)self + 0x260) > *(f32*)((u8*)self + 0x24c)) {
         s32 r3 = *(s32*)((u8*)self + 0x268);
         if (r3 != 0) {
             fn_801CB750(r3, self->m4);
         }
-        *(f32*)((u8*)self + 0x260) = lbl_80561754;
+        *(f32*)((u8*)self + 0x260) = F32_ZERO;
     }
     Unk801577F0* object = *(Unk801577F0**)((u8*)self + 0x278);
-    a = lbl_80561754;
+    a = F32_ZERO;
     b = lbl_8056177C;
     *(f32*)((u8*)self + 0x264) = a;
     *(f32*)((u8*)self + 0x258) = b;
