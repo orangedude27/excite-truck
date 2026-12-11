@@ -4196,11 +4196,14 @@ extern "C" s32 startTimedEffect(void *obj) {
  * hand the frame to whichever step that time falls in -- still waiting out its
  * delay, part way through its length (passed the seconds past the delay), or
  * past its end, which runs the last step and marks the cue finished. */
-extern "C" void stepTimedEffect(void *arg0) {
-    TimedEffect *effect = (TimedEffect *)arg0;
+extern "C" void stepTimedEffect(void *effectPtr) {
+    /* Frame update of a running timed cue: dispatch to the waiting step while the
+     * delay has not run out, to the running step (given the seconds past the delay)
+     * inside its length, and to the finished step otherwise. */
+    TimedEffect *effect = (TimedEffect *)effectPtr;
     float delay;
     float elapsed;
-    if (effect->state == 2) {
+    if (effect->state == TIMED_EFFECT_RUNNING) {
         delay = effect->delay;
         elapsed = sCurrentGameTime - effect->startTime;
         if (elapsed < delay) {
@@ -4212,7 +4215,7 @@ extern "C" void stepTimedEffect(void *arg0) {
             return;
         }
         effect->onFinished();
-        effect->state = 3;
+        effect->state = TIMED_EFFECT_FINISHED;
     }
 }
 #pragma cplusplus reset
