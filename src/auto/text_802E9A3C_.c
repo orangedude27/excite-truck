@@ -1342,24 +1342,24 @@ extern long Abend_Log(char *, long);
 #pragma push
 #pragma scheduling invalid_target
 /* Open MP3 resource by id and store handle in table slot. */
-void openMp3Resource(int index, int resourceId) {
+/* Open the MP3 resource `resourceId` and store its handle plus stream info in slot `index` of gMp3StreamTable; log the id when the open fails. */ void openMp3Resource(int index, int resourceId) {
     register long zero;
-    register int offset;
-    long handle;
+    register int slotOffset;
+    long dataHandle;
     long streamInfo;
-    long result;
-    long *base = gMp3StreamTable;
-    long *slot;
+    long resource;
+    long *tableBase = gMp3StreamTable;
+    long *entry;
 
     zero = 0;
-    offset = index << 3;
-    slot = (long *)((char *)base + offset);
-    handle = zero;
+    slotOffset = index << 3;
+    entry = (long *)((char *)tableBase + slotOffset);
+    dataHandle = zero;
     streamInfo = zero;
-    result = getResourceData(resourceId, 0x4D4D5033, &handle, &streamInfo, 0, 0);
-    if (result != 0) {
-        slot[0] = result;
-        slot[1] = streamInfo;
+    resource = getResourceData(resourceId, 0x4D4D5033, &dataHandle, &streamInfo, 0, 0);
+    if (resource != 0) {
+        entry[0] = resource;
+        entry[1] = streamInfo;
     } else {
         ((long (*)(char *, ...))Abend_Log)(lbl_8034E990, resourceId);
     }
