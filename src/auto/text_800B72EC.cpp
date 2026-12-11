@@ -5936,7 +5936,7 @@ extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
 }
 
 extern "C" u8 lowBitMasks[];
-extern "C" s32 readBitsMSBFirst(const u8 *data, s32 bitCount, u32 *bitOffset) {
+/* Read bitCount bits MSB-first from the byte buffer data at bit position *bitOffset (byte index wrapped to 8 KiB), advance the position, and return the bits packed into a u16; lowBitMasks[n] gives the low-n-bits mask. */ extern "C" s32 readBitsMSBFirst(const u8 *data, s32 bitCount, u32 *bitOffset) {
     /* Read bitCount bits MSB-first from data at *bitOffset (a byte index wrapped
      * to 8 KiB), advance the offset, and return the bits packed into a u16.
      * lowBitMasks[n] is the low-n-bits mask (0x00, 0x01, 0x03, ... 0xFF). */
