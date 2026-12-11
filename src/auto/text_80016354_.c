@@ -28,7 +28,7 @@ extern void *lbl_8055D54C;
 extern void freeNewArrayBlock(void *);
 extern void releaseValueFile(void);
 #pragma scheduling invalid_target
-void fn_80016354(void) {
+void initDriverVehicleData(void) {
     /* Initialize driver and vehicle data tables and register the vehicle-slot refresh callback. */
     int slotIndex;
 
