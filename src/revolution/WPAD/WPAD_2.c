@@ -39,7 +39,7 @@ extern const u8 wpadEncryptTable[];
 extern const u8 wpadEncryptBase[];
 extern u8 lbl_8055DC28;
 extern u8 lbl_8055DC29;
-extern u8 lbl_8055DC2A;
+extern u8 wpadKeyMult;
 extern u8 wpadKeySeed;
 extern void* lbl_8055DC14;
 extern u8 wpadChannelInUse[WPAD_MAX_CONTROLLERS];
@@ -7468,9 +7468,9 @@ void WPADiCreateEncryptKey(s32 chan) {
     int j;
 
     wpadKeySeed = (u8)(OSGetTick() >> 8);
-    lbl_8055DC2A = (u8)((OSGetTick() >> 16) & 0x3F);
+    wpadKeyMult = (u8)((OSGetTick() >> 16) & 0x3F);
     tmp = (u8)((OSGetTick() >> 24) & 0x4C);
-    a = (u32)wpadKeySeed * (u32)lbl_8055DC2A;
+    a = (u32)wpadKeySeed * (u32)wpadKeyMult;
     lbl_8055DC28 = 0xFF;
     lbl_8055DC29 = tmp;
     b = (tmp + a) % 255;
@@ -7478,15 +7478,15 @@ void WPADiCreateEncryptKey(s32 chan) {
     k6 = k * 6;
     idx = 0;
     for (ctr = 0; ctr < 2; ctr++) {
-        b = (tmp + b * lbl_8055DC2A) % 255;
+        b = (tmp + b * wpadKeyMult) % 255;
         s[idx + 0] = wpadEncryptTable[b];
-        b = (tmp + b * lbl_8055DC2A) % 255;
+        b = (tmp + b * wpadKeyMult) % 255;
         s[idx + 1] = wpadEncryptTable[b];
-        b = (tmp + b * lbl_8055DC2A) % 255;
+        b = (tmp + b * wpadKeyMult) % 255;
         s[idx + 2] = wpadEncryptTable[b];
-        b = (tmp + b * lbl_8055DC2A) % 255;
+        b = (tmp + b * wpadKeyMult) % 255;
         s[idx + 3] = wpadEncryptTable[b];
-        b = (tmp + b * lbl_8055DC2A) % 255;
+        b = (tmp + b * wpadKeyMult) % 255;
         s[idx + 4] = wpadEncryptTable[b];
         idx += 5;
     }
