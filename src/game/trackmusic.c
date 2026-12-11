@@ -51,13 +51,13 @@ extern long fn_802EC294(long, long);
 extern char gTrackMusicBuffers[16];
 extern long TrackMusic_clearContext(long, long);
 // Shuffled track play order: m_entries holds m_count indices into the
-// track-music list; lbl_8055EEC4 is the next cursor into this order.
+// track-music list; gTrackMusicOrderCursor is the next cursor into this order.
 extern struct Unk_804902C4 {
     long *m_entries;
     long m_count;
     long m_pad;
 } gTrackMusicPlayOrder;
-extern long lbl_8055EEC4;
+extern long gTrackMusicOrderCursor;
 extern long lbl_8055EED0;
 extern long lbl_8055EED4;
 extern long gTrackMusicCurrentSong;
@@ -200,11 +200,11 @@ long fn_8020F6F8(void) {
 #pragma dont_inline on
 /* Return the track index at the current cursor in the shuffled play order, then advance the cursor cyclically. */ /* Return the track index at the current cursor in the shuffled play order, then advance the cursor cyclically. */ long getNextTrackMusicIndex(void) {
     /* Returns the next track index from the shuffled play order and advances the cursor cyclically. */
-    long cursor = lbl_8055EEC4;
+    long cursor = gTrackMusicOrderCursor;
     long *order = gTrackMusicPlayOrder.m_entries;
     long count = gTrackMusicPlayOrder.m_count;
     long track = order[cursor];
-    lbl_8055EEC4 = (cursor + 1) % count;
+    gTrackMusicOrderCursor = (cursor + 1) % count;
     return track;
 }
 #pragma dont_inline reset
@@ -236,7 +236,7 @@ void trackMusicShufflePlayOrder(void)
     }
 
   }
-  lbl_8055EEC4 = 0;
+  gTrackMusicOrderCursor = 0;
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
