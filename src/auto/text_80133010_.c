@@ -341,17 +341,17 @@ int fn_8013365C(int name, int callback) {
 }
 
 #pragma scheduling invalid_target
-void releaseCallbackSlot(int arg0, int arg1)
+/* Release callback-table slot slotIndex: panic if the slot is empty or its callback differs from the given one, then clear it. */ void releaseCallbackSlot(int slotIndex, int callback)
 {
-  int offset = arg0 * 8;
-  int *entry = (0, &reloadCallbackSlots[arg0 * 2]);
+  int offset = slotIndex * 8;
+  int *entry = (0, &reloadCallbackSlots[slotIndex * 2]);
   if (entry[1] == 0)
   {
-    Abend_Panic(strRemovingNonExistentCallback, arg0);
+    Abend_Panic(strRemovingNonExistentCallback, slotIndex);
   }
-  if (((unsigned) entry[1]) != ((unsigned) arg1))
+  if (((unsigned) entry[1]) != ((unsigned) callback))
   {
-    Abend_Panic(strCallbackMismatch, *((int *) (((char *) reloadCallbackSlots) + offset)), entry[1], arg1);
+    Abend_Panic(strCallbackMismatch, *((int *) (((char *) reloadCallbackSlots) + offset)), entry[1], callback);
   }
   entry[1] = 0;
 }
