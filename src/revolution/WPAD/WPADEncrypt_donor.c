@@ -470,17 +470,17 @@ void WPADiCreateKeyFor3rd(s32 chan)
     u8 key[6];
     u8 i;
 
-    SEED = (u8)((OSGetTick() >> 8) & 0xff);
-    NUM_A = (u8)((OSGetTick() >> 16) & 0x3f);
-    NUM_B = (u8)((OSGetTick() >> 24) & 0x4c);
-    NUM_C = 0xff;
+    encryptKeySeed = (u8)((OSGetTick() >> 8) & 0xff);
+    encryptKeyMult = (u8)((OSGetTick() >> 16) & 0x3f);
+    encryptKeyAdd = (u8)((OSGetTick() >> 24) & 0x4c);
+    encryptKeyMod = 0xff;
 
-    idx = (u8)(random() % 7);
+    idx = (u8)(nextRandomByte() % 7);
     baseIdx = (u8)(idx * 6);
 
     for (i = 0; i < 10; i++)
     {
-        tblRnd[i] = tb3[random()];
+        tblRnd[i] = encryptTable3rd[nextRandomByte()];
     }
 
     WPAD_ENCRYPT_REPORT("ans : %d %d %d %d %d %d\n", base3[baseIdx], base3[baseIdx + 1], base3[baseIdx + 2], base3[baseIdx + 3], base3[baseIdx + 4], base3[baseIdx + 5]);
