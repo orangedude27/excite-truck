@@ -10,7 +10,7 @@ extern void fn_80128668(void *);
 extern char lbl_80339B90[];
 typedef struct { void *a; int b; int c; void *d; int e; int f; } S76;
 void fn_801E7828();
-void fn_801E7790(void *, int, int, float, float, float, float, float);
+void addDrawListVertex(void *, int, int, float, float, float, float, float);
 #pragma dont_inline on
 extern void *operatorNewArray(int, void *);
 extern char lbl_80339B70[]; /* "DrawList verts" */
@@ -46,7 +46,7 @@ void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete) {
     return object;
 }
 
-void fn_801E7790(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
+void addDrawListVertex(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
     S76 *b = (S76 *)buf;
     float *dst;
     dst = (float *)((char *)b->a + b->b * 0x18);
@@ -99,8 +99,8 @@ void *fn_801E7888(void *world) {
 }
 
 void fn_801E7890(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
-    /* Tail-call thunk forwarding to fn_801E7790. */
-    fn_801E7790(buf, id, emit, x, y, z, u, v);
+    /* Tail-call thunk forwarding to addDrawListVertex. */
+    addDrawListVertex(buf, id, emit, x, y, z, u, v);
 }
 
 /* Tail-call wrapper for GenericDrawList draw. */
