@@ -1707,7 +1707,7 @@ s32 fn_80162734(void *obj) { return *(s32 *)((u8 *)obj + 8) != 0; }
 s32 fn_80162748(void *obj) { return *(s32 *)((u8 *)obj + 8) == 1; }
 
 #pragma cplusplus on
-extern "C" void fn_8016275C(void *arg0, s32 event, s32 index) {
+extern "C" void handleChallengeEvent(void *arg0, s32 event, s32 index) {
     /* On event 0, if not blocked by f7() and the object at gCarTable[index]
      * has tag 'PCAR' (0x50434152) at +0x10, invoke f22(2) and set flag +0x91. */
     if (((Obj8016275C *)arg0)->f7() != 0) {
