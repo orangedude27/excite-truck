@@ -5690,7 +5690,7 @@ void fn_80155D20(void *dst, const char *fmt, ...) {
 }
 
 /* Format a string into this object's text buffer at offset 0xB4. */
-void fn_80155DB0(void *obj, const char *fmt, ...) {
+void formatNodeText3(void *obj, const char *fmt, ...) {
     char *dest = (char *)obj + 0xB4;
     va_list args;
     va_start(args, fmt);
