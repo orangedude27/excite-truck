@@ -31,7 +31,7 @@ long getContestContextValue(void);
 extern int fn_80204BB4(const char *);
 extern long fn_8027D0E0(long);
 extern long fn_8027D068(long);
-extern void fn_8027D158(long, char *, long);
+extern void getEventPathStatusText(long, char *, long);
 long getCurrentIdentSlot(void);
 void *fn_8001BB58(long, long, long, long);
 long operatorNew(long, char *);
@@ -280,7 +280,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
                         off++;
                     }
                 }
-                fn_8027D158(*(long *)(a0 + 0x10), a0 + 0x18C, 0x64);
+                getEventPathStatusText(*(long *)(a0 + 0x10), a0 + 0x18C, 0x64);
                 *(char *)(a0 + 0x1F3) = rate > 0;
             } else {
                 *(unsigned char *)(a0 + 4) = 0;
@@ -1455,9 +1455,7 @@ extern "C" long isCareerPathCleared(void *pathRecord) {
 long fn_8027C850(void *arg0) {
     char *name;
     long index;
-    register void *a;
-    a = *(char *volatile *)((char *)arg0 + 4);
-    name = a;
+    name = *(char *volatile *)((char *)arg0 + 4);
     index = fn_8027C1C8((void *)*(volatile long *)&gEventPathOracle, name);
     if (index == 0)
         return 1;
@@ -1884,7 +1882,7 @@ extern "C" long fn_8027D0E0(long bracketName) {
 /* Look up the named event/contest path entry and copy its display text into outText.
  * Dispatches on the entry's type (0: formatted goal status, 1: completion/challenge string);
  * panics on an unknown type. */
-extern "C" void fn_8027D158(long contestName, char *outText, long maxLen) {
+extern "C" void getEventPathStatusText(long contestName, char *outText, long maxLen) {
     long *entry = fn_8027C26C((void *)gEventPathOracle, (const char *)contestName);
     long pathType = *entry;
     switch (pathType) {
