@@ -44,7 +44,7 @@ extern void **fn_801A9700(void **);
 extern int gFrameCount;
 extern int lbl_8055A858;
 extern int jumptable_80335578[];
-extern void *fn_801AC330(void *);
+extern void *constructFencePost(void *);
 extern void *fn_801AC26C(void);
 extern void transformPointToWorld(void *, Vec *, void *);
 #pragma scheduling invalid_target
@@ -59,7 +59,7 @@ void *fn_801A9660(void) {
     case 6:
         object = ((void *(*)(int, const char *))operatorNew)(0x258, lbl_80335528);
         if (object != 0)
-            return fn_801AC330(object);
+            return constructFencePost(object);
         return object;
     case 11:
     case 12:
@@ -1418,7 +1418,7 @@ void *fn_801AC2C8(void *object, int deleteFlag) {
  * shares with the other obstacles (fn_801A9700), installs this class's vtable, takes the next
  * free slot in the level's post table and clears the post's rope point index; the first post
  * of a level also drops the rope solver the fence is built from (fn_801AC508 makes it). */
-void *fn_801AC330(void *object) {
+void *constructFencePost(void *object) {
     /* A fence post past the obstacle base every obstacle starts with. */
     struct FencePost {
         void *vtable;   /* 0x000 this class's vtable, lbl_80335808 */
