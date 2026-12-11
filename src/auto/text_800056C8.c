@@ -878,17 +878,17 @@ extern "C" s32 fn_80006408(void *unusedSelf, s32 playerIndex, u32 message, u32 p
 }
 
 #pragma cplusplus reset
-void drawAwardsScreen(void *arg0) {
-    s32 *p = (s32 *)arg0;
-    if (p[2] != p[1]) {
-        *((s32 *)arg0 + 2) = *((s32 *)arg0 + 1);
-        p[3] = isSceneActive() != 0 ? hudFrameTickMs : KERNEL_GetTimeMs();
+/* Awards-screen frame step: timestamp the screen when its step field (+4) changes, flush queued drawing, then run the step: 1 awards list (unless the arena manager consumes it), 2 stats refresh, 3 interactive menu. */ void drawAwardsScreen(void *screen) {
+    s32 *state = (s32 *)screen;
+    if (state[2] != state[1]) {
+        *((s32 *)screen + 2) = *((s32 *)screen + 1);
+        state[3] = isSceneActive() != 0 ? hudFrameTickMs : KERNEL_GetTimeMs();
     }
     flushQueuedDrawing();
-    switch (p[1]) {
-    case 3: fn_800066B4(arg0); return;
+    switch (state[1]) {
+    case 3: fn_800066B4(screen); return;
     case 2: fn_801CB844(); return;
-    case 1: if (fn_801B8874() == 0) drawAwardsList(arg0); return;
+    case 1: if (fn_801B8874() == 0) drawAwardsList(screen); return;
     }
 }
 void stepMenuSelection(void *menu, s32 delta) {
