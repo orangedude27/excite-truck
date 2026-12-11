@@ -81,7 +81,7 @@ extern void fn_801C6E40(void);
 extern void fn_801C80E8(void);
 extern void fn_801C811C(void);
 extern void fn_801C8150(void);
-extern void fn_801C73DC(void);
+extern void moveTimelineSelectionUp(void);
 extern void fn_801C7480(void);
 extern void confirmTimelineTimeEdit(void);
 extern void applyTimelineTimeOffset(void);
@@ -1852,7 +1852,7 @@ void fn_801C7394(void) {
 /* Move the debug timeline selection up one entry.  When the selected entry and
  * the preceding one share the same time (floatsNearlyEqual), swaps their tie-breaking
  * ranks at +0x4 and re-sorts sTimelineEntries. */
-void fn_801C73DC(void) {
+void moveTimelineSelectionUp(void) {
     typedef struct TimelineEntry {
         f32 time; /* +0x0: sort key of the entry */
         s32 rank; /* +0x4: order among entries sharing the time */
@@ -3130,7 +3130,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x60, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0xb0)) = items;
   items[0].name = (void *) (&lbl_8055AAE0);
-  items[0].callback = (void *) fn_801C73DC;
+  items[0].callback = (void *) moveTimelineSelectionUp;
   items[0].id = 0xb;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xb0)));
