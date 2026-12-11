@@ -2198,7 +2198,7 @@ extern void fn_801CBD04(void *);
 extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 #pragma scheduling on
-int fn_801CEA6C(void *obj, int value) {
+int trySetIntStatOverride(void *obj, int value) {
     /* Integer twin of trySetFloatStatOverride: `obj` holds up to three stat records, a primary
      * one at +0x0 and two optional ones at +0x8 and +0xC.  `value` has to beat the
      * primary record's current value, and is then stored into that record as its
