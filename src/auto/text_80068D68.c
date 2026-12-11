@@ -1866,7 +1866,7 @@ typedef struct {
     u8 deleteState;     /* 0xD: WUDDeleteState */
     u8 linkKeyState;    /* 0xE: WUDLinkKeyState */
     u8 stackState;      /* 0xF: WUDStackState */
-    u8 initState;       /* 0x10: WUDInitState, driven by wudInitHandler */
+    u8 initState;       /* 0x10: WUDInitState, driven by the WUD init state machine */
     u8 shutdownState;   /* 0x11 */
     u8 pad0_12[0x52];   /* 0x12..0x63 */
     WUDDevInfoSlot stdDevs[10]; /* WUD_MAX_DEV_ENTRY_FOR_STD standard-pairing devices */
