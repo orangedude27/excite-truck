@@ -379,7 +379,7 @@ unsigned char fn_8029F510(unsigned char *flag, int value) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma optimization_level 2
-extern "C" void fn_8029F534(void *arg0, unsigned char *arg1) {
+extern "C" void initTrackEffectEmitter(void *arg0, unsigned char *arg1) {
     /* Initialize output from config object: copy name, cache id, and "rotating" flag if valid. */
     class Obj {
     public:
@@ -590,7 +590,7 @@ done:
     *(float *)(record + 0x54) = v3.x;
     *(float *)(record + 0x58) = v3.y;
     *(float *)(record + 0x5C) = v3.z;
-    fn_8029F534(record + 0x60, (unsigned char *)obj->getSub(&table[0x74]));
+    initTrackEffectEmitter(record + 0x60, (unsigned char *)obj->getSub(&table[0x74]));
     fn_8029F5C8(record + 0x6C, (unsigned char *)obj->getSub(lbl_8055CB48));
     gTrackEffectCount++;
 }
