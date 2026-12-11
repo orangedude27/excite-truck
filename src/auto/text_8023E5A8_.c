@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 extern s32 gTimedActionEndMs;
 extern s32 gTimedActionStartMs;
-extern u8 lbl_8055F1BC;
+extern u8 gTimedActionComplete;
 extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
 extern void *gTimedActionTarget;
@@ -35,7 +35,7 @@ extern int strlen(const char *);
 extern void fn_8023F870(void);
 extern void fn_8023F874(void);
 extern int gTimedActionEndMs, gTimedActionStartMs;
-extern unsigned char lbl_8055F1BC;
+extern unsigned char gTimedActionComplete;
 extern unsigned char lbl_80341CE4[], lbl_80341CF0[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off
@@ -61,7 +61,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
     now = KERNEL_GetTimeMs();
     gTimedActionTarget = arg0;
     gTimedActionEndMs = now + 0x5dc;
-    lbl_8055F1BC = 0;
+    gTimedActionComplete = 0;
     gTimedActionStartMs = now + 0x3e8;
     handle = (int)operatorNew(0x14, (const char *)lbl_80341CE4);
     if (handle != 0)
@@ -884,7 +884,7 @@ void fn_8023F874(void) {}
 extern "C" int fn_8023F878(void) {
     /* Advance a timed action on gTimedActionTarget (v2 checks completion, v3 steps).
      * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
-     * after gTimedActionStartMs (setting lbl_8055F1BC when v2() reports done), and
+     * after gTimedActionStartMs (setting gTimedActionComplete when v2() reports done), and
      * returns 1 once the end time gTimedActionEndMs passes. */
     class Obj {
     public:
@@ -896,10 +896,10 @@ extern "C" int fn_8023F878(void) {
     int now;
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     now = KERNEL_GetTimeMs();
-    if (lbl_8055F1BC == 0) {
+    if (gTimedActionComplete == 0) {
         if (now > gTimedActionStartMs) {
             if (((Obj *)gTimedActionTarget)->v2() != 0)
-                lbl_8055F1BC = 1;
+                gTimedActionComplete = 1;
             else
                 ((Obj *)gTimedActionTarget)->v3();
         }
@@ -945,7 +945,7 @@ void fn_8023F9E8(void) {
 #pragma scheduling on
 extern s32 gTimedActionEndMs;
 extern s32 gTimedActionStartMs;
-extern u8 lbl_8055F1BC;
+extern u8 gTimedActionComplete;
 extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
 extern void *gTimedActionTarget;
