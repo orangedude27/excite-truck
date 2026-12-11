@@ -396,7 +396,7 @@ extern int fn_8002B1D8(void *, void *, int);
 extern int atoi(const char *);
 extern int stricmp(const char *, const char *);
 #pragma peephole on
-char *fn_801337E4(char *str) {
+char *skipLeadingWhitespace(char *str) {
     /* Skip leading whitespace: advance past each character that the active
      * locale's ctype map flags as space (mask 0x100), stopping at NUL or the
      * first non-space character, and return that position. */
@@ -411,7 +411,7 @@ char *fn_801337E4(char *str) {
 #pragma dont_inline on
 int optionStringToBool(const char *str) {
     /* Return nonzero if the whitespace-trimmed string is a nonzero integer or "yes". */
-    char *trimmed = fn_801337E4((char *)str);
+    char *trimmed = skipLeadingWhitespace((char *)str);
     int badChar = 0;
     int ch = (signed char)*trimmed;
     int ctypeRow;
@@ -438,7 +438,7 @@ check_invalid:
 
 #pragma dont_inline on
 int optionStringToInt(const char *arg0) {
-    char *p = fn_801337E4((char *)arg0);
+    char *p = skipLeadingWhitespace((char *)arg0);
     int isnum = 0;
     int isDigit;
     int c = (signed char)*p;
@@ -465,7 +465,7 @@ extern double atof(const char *);
 #pragma dont_inline on
 float optionStringToFloat(const char *arg0)
 {
-  char *p = fn_801337E4((char *) arg0);
+  char *p = skipLeadingWhitespace((char *) arg0);
   unsigned int c = *p;
   register int ch = (signed char) c;
   register int value = 0;
