@@ -8,7 +8,7 @@ extern const char lbl_80348A30[];
 extern const char lbl_80348A40[];
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80288868(void *);
+extern void setRandomSeed(void *);
 extern signed char lbl_8055F6BC;
 extern unsigned int fn_80288870(void);
 extern void shutdownStuntCarEffects(void);
@@ -249,7 +249,7 @@ void initGameSubsystems(s32 initOptions) {
     fn_8028DFB0();
     slotState = getPlayerSlotState(0);
     gMultiplayerMode = (slotState > 1);
-    fn_80288868(0);
+    setRandomSeed(0);
 #undef gMultiplayerMode
 }
 #pragma pop
@@ -279,7 +279,7 @@ void fn_802878A8(void) {
 }
 
 // Initializes game subsystems in sequence (counterpart to shutdown in fn_802878A8),
-// then passes 0 to fn_80288868.
+// then passes 0 to setRandomSeed.
 void fn_80287914(void) {
     fn_802A86A4();
     fn_8028E138();
@@ -296,7 +296,7 @@ void fn_80287914(void) {
     fn_802A7C64();
     fn_802AB5B8();
     fn_802A9574();
-    fn_80288868(0);
+    setRandomSeed(0);
 }
 
 extern s32 getPlayerSlotState(s32);
@@ -321,7 +321,7 @@ extern void fn_802A7BE8(void);
 extern void fn_8029F03C(void);
 extern void fn_802AB21C(void);
 extern void fn_8028DFB0(void);
-extern void fn_80288868(void *);
+extern void setRandomSeed(void *);
 extern signed char lbl_8055F6BC;
 extern void shutdownStuntCarEffects(void);
 extern void fn_8029F0D0(void);
@@ -358,7 +358,7 @@ extern void fn_802A4C20(void);
 extern void fn_802A7C64(void);
 extern void fn_802AB5B8(void);
 extern void fn_802A9574(void);
-extern void fn_80288868(void *);
+extern void setRandomSeed(void *);
 extern void fn_8028E1A4(void);
 void fn_80287974(void) {
 #define beginParticlePass fn_8028E1A4
@@ -1012,7 +1012,7 @@ void fn_802887EC(void) {
 }
 #pragma scheduling on
 /* Set the seed of the module's 31-bit LCG random generator (state lbl_8055F6C8, advanced by fn_80288870). */
-void fn_80288868(void* seed) {
+void setRandomSeed(void* seed) {
     lbl_8055F6C8 = seed;
 }
 
