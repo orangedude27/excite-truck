@@ -236,19 +236,19 @@ void fn_802AE728(void) {
 #pragma scheduling on
 void fn_802BA004(void);
 void fn_802BA348(void);
-void fn_802C29A0(void);
+void finalizeListNodePool(void);
 void initObjectGridPool(void);
 #pragma scheduling invalid_target
 /* World-grid startup: reset the state flag (fn_802BA004), build the fallback
  * grid-entry list when the "swlmap.tex" present flag (isSoftWaterMapPresent) is clear,
- * then finish node accounting (fn_802C29A0) and build/sort the water list
+ * then finish node accounting (finalizeListNodePool) and build/sort the water list
  * (initObjectGridPool). */
 void fn_802AE774(void) {
     fn_802BA004();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0) {
         fn_802BA348();
     }
-    fn_802C29A0();
+    finalizeListNodePool();
     initObjectGridPool();
 }
 #pragma scheduling on

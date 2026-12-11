@@ -34,7 +34,7 @@ int removeFromList(void *node, int shouldFree) {
 #pragma cplusplus on
 /* Sum calc() over the lbl_8055FB80 node list, commit via createTreeShadowListPool,
    run finish() on each, then mark done. */
-extern "C" void fn_802C29A0(void) {
+extern "C" void finalizeListNodePool(void) {
     struct Prefix {
         Prefix *next;
     };
