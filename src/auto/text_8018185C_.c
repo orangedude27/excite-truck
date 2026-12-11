@@ -85,7 +85,7 @@ extern void fn_80181AFC(void);
 extern void fn_8018C50C(void);
 extern void fn_80204A1C(void *, void *);
 extern unsigned char lbl_8055A3B6;
-extern int lbl_8055E4D0;
+extern int gCarCount;
 extern int lbl_8055E4D4;
 extern unsigned char lbl_8055E4F4;
 extern unsigned char lbl_8055E4F6;
@@ -517,7 +517,7 @@ void fn_80181F30(void) {
     unsigned int lfoConfig = *(unsigned int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4);
     unsigned int lfoMode = (lfoConfig >> 19) & 1;
 
-    lbl_8055E4D0 = 0;
+    gCarCount = 0;
     lbl_8055E4F4 = (unsigned char)lfoMode;
     ((void (*)(int, unsigned int))initializeVehiclePools)(8, lfoMode);
     fn_801AFC28();
@@ -564,7 +564,7 @@ extern void CarStateCopyIn(int, void *);
 extern void fn_8017B0B0(void);
 extern void fn_801BD808(void *);
 extern char lbl_803326F8[];
-extern int lbl_8055E4D0;
+extern int gCarCount;
 /* Construct/init an object: initialize base state, install vtable, initialize per-instance data, and register it in the global instance list. */
 void *constructCarBase(void *object) {
     unsigned char *objectBytes = (unsigned char *)object;
@@ -572,7 +572,7 @@ void *constructCarBase(void *object) {
     *(int **)objectBytes = (int *)lbl_803326F8;
     *(short *)(objectBytes + 0x2B4) = -1;
     fn_801BD808(lbl_803326F8);
-    ((void **)gCarTable)[lbl_8055E4D0++] = object;
+    ((void **)gCarTable)[gCarCount++] = object;
     return object;
 }
 
@@ -989,7 +989,7 @@ extern void fn_802792EC(int);
 #pragma cplusplus on
 /* Destructor of the car/game object whose vtable is lbl_803326F8: the
    constructor constructCarBase installs that vtable and files the instance in the
-   gCarTable[] list, of which lbl_8055E4D0 are alive.  Here the vtable goes
+   gCarTable[] list, of which gCarCount are alive.  Here the vtable goes
    back to this class, every registered listener is told the +0x1EC object is
    going away (fn_801D1100), the three sub-objects owned at +0x257C..+0x2584
    are deleted through their own virtual destructors, the sound/effect objects
@@ -1025,7 +1025,7 @@ extern void fn_802792EC(int);
         }
         fn_8018A6F4(object);
         fn_802792EC(*(int *)((char *)object + 0x26C));
-        lbl_8055E4D0--;
+        gCarCount--;
         if (object != 0) {
             fn_80179EE8(object, 0);
         }
@@ -3686,4 +3686,4 @@ extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
 extern void fn_8017B0B0(void);
 extern void fn_801BD808(void *);
-extern int lbl_8055E4D0;
+extern int gCarCount;

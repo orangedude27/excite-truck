@@ -3284,7 +3284,7 @@ extern void startDspIfIdle(void);
 extern f32 lbl_80561878;
 extern f32 lbl_80561874;
 extern f64 lbl_80561880;
-extern s32 lbl_8055E4D0;
+extern s32 gCarCount;
 
 /* The challenge step the player is on: the goals met when it started, and the
  * number of met goals that finishes it.  fn_80161D50 counts the mandatory goals
@@ -3296,7 +3296,7 @@ extern s32 lbl_8055E4D0;
 /* The car table: one pointer per vehicle of the race (each carries its FourCC
  * tag at +0x10), and how many entries are in use. */
 #define car_table gCarTable
-#define car_count lbl_8055E4D0
+#define car_count gCarCount
 /* The challenge sub-task list (data pointer, count, capacity and an inline
  * array of pointers -- see initContestEntryList), and the entry the player picked, which
  * the manager makes its current sub-task (sCurrentContestEntry). */

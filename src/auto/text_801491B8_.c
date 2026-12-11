@@ -197,7 +197,7 @@ extern s32 gCarTable[];
 extern void competitorResultTableThunk(void);
 extern s32 strBetaRaceFillResults[];
 extern s32 strCarScored[];
-extern s32 lbl_8055E4D0;
+extern s32 gCarCount;
 typedef struct {
     s32 pad[8];
     s32 (*fn)(void *, s32);
@@ -1242,7 +1242,7 @@ s32 fn_8014AFD4(void *arg0, void *arg1, s32 arg2) {
     frameIndex = (s32)frame;
     value = getGradeRank(frameIndex);
     status = isChallengeTaskActive();
-    if (status == 0 && lbl_8055E4D0 > 1 &&
+    if (status == 0 && gCarCount > 1 &&
         frameIndex > *(s32 *)((u8 *)arg0 + 0x24) &&
         frameIndex <= getStatHandlerRank() && frameIndex >= 0) {
         value += ((s32 (*)(void *, const char *))(*(void ***)arg1)[3])(arg1, (const char *)strings + 0x150);
@@ -3511,7 +3511,7 @@ void fn_80150BDC(void *arg0) {
         char *r28 = b + 0x9E4, *r31p = b;
         s32 r29, r22;
         f32 ff30 = lbl_80561648, ff29 = lbl_8056166C;
-        for (r29 = 0; r29 < lbl_8055E4D0; r29++, r28 += 0xC0, r31p += 0x1C) {
+        for (r29 = 0; r29 < gCarCount; r29++, r28 += 0xC0, r31p += 0x1C) {
             fn_80149F2C(r28, b + 0x14, b + 0x220);
             if (fn_801B2F2C(r29) == 0) {
                 s32 over = *(f32 *)(b + 0x8D4) > *(f32 *)(b + 0x8DC);
@@ -4820,7 +4820,7 @@ void fillBetaRaceResults(s32 raceData, void *results) {
     competitorResultTableThunk();
     Abend_Log(strBetaRaceFillResults);
     carEntry = (s32 *)(raceData + 0x9E4);
-    for (i = 0; i < lbl_8055E4D0; i++) {
+    for (i = 0; i < gCarCount; i++) {
         s32 score = *(s32 *)((u8 *)carEntry + 0x90);
         *(s32 *)((u8 *)resultEntry + 0x18) = score;
         Abend_Log(strCarScored, i, score);
@@ -5223,7 +5223,7 @@ void fn_80154D30(char *p) {
     f32 zero;
     u8 *strings = lbl_8032D358;
     u8 *fallback, *sound1, *sound2;
-    *(s32 *)(p+0xfe4)=lbl_8055E4D0;
+    *(s32 *)(p+0xfe4)=gCarCount;
     i=0;
     if (*(s32 *)(p+0xfe4) > 0) {
     fallback=strings+0xd14; sound1=strings+0xd30; sound2=strings+0xd3c;

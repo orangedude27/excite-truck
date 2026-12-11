@@ -70,7 +70,7 @@ int fn_801392F8(void *vehicle) {
 extern char lbl_8032BFB8[];
 extern char lbl_8032BFC8[];
 __declspec(section ".data") extern float s_floatEpsilon;
-extern int lbl_8055E4D0;
+extern int gCarCount;
 extern float lbl_805613E0;
 extern float lbl_805613F0;
 extern float lbl_805613F4;
@@ -151,7 +151,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
             f23 = lbl_805613F0;
             f28 = lbl_805613E4;
             f25 = lbl_805613E0;
-            for (n = lbl_8055E4D0 - 1; n >= 0; n--) {
+            for (n = gCarCount - 1; n >= 0; n--) {
                 cur = (char *)getRegisteredObject(n);
                 if (fn_801B8570(n) != 0) {
                     if ((float *)&v[15] == (float *)((char *)cur + 0x54)) {

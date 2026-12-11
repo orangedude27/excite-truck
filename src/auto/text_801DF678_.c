@@ -21,7 +21,7 @@ extern float lbl_80562C3C;
 extern float lbl_80562C40;
 extern float lbl_80562C44;
 extern float lbl_80562C48;
-extern int lbl_8055E4D0;
+extern int gCarCount;
 extern float PSVECMag(void*);
 extern char lbl_8055AE2C;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
@@ -577,7 +577,7 @@ void fn_801E02B0(void *manager) {
     zero = lbl_80562C1C;
     record = (struct SlipRecord *)((char *)manager + 4);
     i = 0;
-    while (i < lbl_8055E4D0) {
+    while (i < gCarCount) {
         record->active = 0;
         i++;
         record->timer = longAgo;
@@ -591,7 +591,7 @@ void fn_801E02B0(void *manager) {
 }
 
 /* The record layout is in struct SlipRecord, above resetSlipRecord; the array
- * starts at the manager's +4 and holds lbl_8055E4D0 records, one per vehicle
+ * starts at the manager's +4 and holds gCarCount records, one per vehicle
  * of gCarTable. */
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
@@ -654,7 +654,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
     i = 0;
     frameTime = lbl_80562C58; speedLimit = lbl_80562C60; slipScale = lbl_80562C5C; spinLimit = lbl_80562C64;
     fadeStep = lbl_80562C70; timerValue = lbl_80562C74; timeDiv = lbl_80562C18; fullCharge = lbl_80562C20;
-    for (; i < lbl_8055E4D0; vehicles++, entry++, i++) {
+    for (; i < gCarCount; vehicles++, entry++, i++) {
         vehicle = (char *)*vehicles;
         if ((float)__fabs((double)*(float *)(vehicle + 0x2690)) <= s_floatEpsilon) continue;
         entry->elapsed += frameTime;
