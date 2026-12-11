@@ -42,7 +42,10 @@ typedef struct cupTileWidget {
 void releaseArtSet(s32);
 void releaseImageArt(s32);
 void releaseFontBlock(s32);
-void fn_80128668(void *);
+/* Frees an object on the game's ring heap (MemFreeRing, allocation source id 3).
+   A project-wide rename of fn_80128668 exceeds the rename unit limit, so this
+   unit aliases it locally. */
+#define deleteRingObject fn_80128668
 s32 MatchKeySequence(unsigned short *, unsigned short, unsigned short, unsigned short, unsigned short);
 void fn_8020C918(s32);
 extern unsigned short lbl_802FA48C[6];
