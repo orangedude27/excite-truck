@@ -6,13 +6,13 @@ extern int pointerEventWriteIndex;
 extern int lbl_8055DF58;
 extern int lbl_8055DF5C;
 extern int lbl_8055DF60;
-extern int lbl_8041DF58[][5];
+extern int pointerEventRing[][5];
 extern int pointerEventRingIsEmpty(void);
 extern int PumpSystemTasks(int);
 extern int popPointerEvent(void *);
 void fn_80127A24(void) {
     typedef int (*FlushFn)(void);
-    // Flush pending alarm work through PumpSystemTasks, then clear the 16-entry record ring (lbl_8041DF58)
+    // Flush pending alarm work through PumpSystemTasks, then clear the 16-entry record ring (pointerEventRing)
     // by resetting its read (pointerEventReadIndex) and write (pointerEventWriteIndex) indices.
     ((FlushFn)PumpSystemTasks)();
     pointerEventWriteIndex = 0;
@@ -21,7 +21,7 @@ void fn_80127A24(void) {
 
 void PumpAndPopPointerEvent(int record) {
     /* Forward to the alarm helper, then pop the next 5-word record from the
-       16-entry ring (lbl_8041DF58) into the caller's buffer. */
+       16-entry ring (pointerEventRing) into the caller's buffer. */
     PumpSystemTasks(record);
     popPointerEvent((void *)record);
 }
@@ -48,7 +48,7 @@ int popPointerEvent(void *arg0) {
     int *dst = (int *)arg0;
     if (pointerEventRingIsEmpty() != 0) goto fail;
     offset = pointerEventReadIndex * 20;
-    table = lbl_8041DF58;
+    table = pointerEventRing;
     row = (int (*)[5])((char *)table + offset);
     dst[0] = *(int *)((char *)table + offset);
     dst[1] = row[0][1];
