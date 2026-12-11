@@ -878,7 +878,7 @@ extern "C" void fn_802192A0(void) {
 /* Base widget message handler (vtable sUiWidgetVtable, slot 0x64).  The base
  * widget class claims no message, so it always answers 0 ("not handled");
  * derived widgets' handlers call it as the fallback for every key they do not
- * use themselves (see fn_8021AB90, fn_802239C8 and the text field's handler). */
+ * use themselves (see cursorIconOnMessage, fn_802239C8 and the text field's handler). */
 extern "C" s32 baseWidgetOnMessage(void *widget, s32 message) { return 0; }
 extern "C" int memcmp(const void *, const void *, size_t);
 extern "C" void *memcpy(void *, const void *, size_t);
@@ -1788,7 +1788,7 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
  * the DOWN key forward to the next; the RIGHT key, the key past DOWN and every
  * other message (or the UI mode being clear) fall through to the base widget's
  * handler.  Returns 1 when the key was used. */
-extern "C" s32 fn_8021AB90(void *widget, s32 message) {
+extern "C" s32 cursorIconOnMessage(void *widget, s32 message) {
     if (*(u8 *)fn_80216708() == 0)
         goto fallback;
     if (message == MENU_KEY_RIGHT)
