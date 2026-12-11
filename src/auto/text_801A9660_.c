@@ -2357,10 +2357,12 @@ void setObstacleTransformAndActivate(void *obstacle, unsigned int *matrix, float
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void postObstacleHitEvent(void *self, float *velocity, float *positionOffset) {
-    /* Scales velocity by this object's +0xD4 factor, offsets positionOffset by
-     * this object's position at +0x60, and dispatches virtual slot 0x48. */
-    class Obj {
+extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *contactOffset) {
+    /* Notifier callback: scale the hit velocity by the obstacle's +0xD4 force
+     * factor divided by one frame time (0.0166834 s), add the obstacle's +0x60
+     * world position to the contact offset, and post obstacle event 100 at that
+     * point through vtable slot 0x48 (postObstacleEventForVehicle). */
+    class ObstacleVtbl {
     public:
         virtual void v0();
         virtual void v1();
@@ -2378,19 +2380,19 @@ extern "C" void postObstacleHitEvent(void *self, float *velocity, float *positio
         virtual void v13();
         virtual void v14();
         virtual void v15();
-        virtual void v16(float *, float *, int, int);
+        virtual void postEventForVehicle(float *, float *, int, void *);
     };
-    float scale;
+    float forceScale;
     float scaledVelocity[3];
-    float targetPosition[3];
-    scale = *(float *)((char *)self + 0xD4) / 0.016683381f;
-    scaledVelocity[0] = velocity[0] * scale;
-    scaledVelocity[1] = velocity[1] * scale;
-    scaledVelocity[2] = velocity[2] * scale;
-    targetPosition[0] = *(float *)((char *)self + 0x60) + positionOffset[0];
-    targetPosition[1] = *(float *)((char *)self + 0x64) + positionOffset[1];
-    targetPosition[2] = *(float *)((char *)self + 0x68) + positionOffset[2];
-    ((Obj *)self)->v16(scaledVelocity, targetPosition, 100, 0);
+    float contactPoint[3];
+    forceScale = *(float *)((char *)obstacle + 0xD4) / 0.016683381f;
+    scaledVelocity[0] = hitVelocity[0] * forceScale;
+    scaledVelocity[1] = hitVelocity[1] * forceScale;
+    scaledVelocity[2] = hitVelocity[2] * forceScale;
+    contactPoint[0] = *(float *)((char *)obstacle + 0x60) + contactOffset[0];
+    contactPoint[1] = *(float *)((char *)obstacle + 0x64) + contactOffset[1];
+    contactPoint[2] = *(float *)((char *)obstacle + 0x68) + contactOffset[2];
+    ((ObstacleVtbl *)obstacle)->postEventForVehicle(scaledVelocity, contactPoint, 100, 0);
 }
 #pragma pop
 void fn_801ADA38(void *object, int enable) {
