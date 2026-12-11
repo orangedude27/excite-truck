@@ -435,7 +435,7 @@ f32 getEventElapsed(void) {
 #pragma dont_inline floatsNearlyEqual
 /* qsort comparator for 0x30C-byte timeline entries: orders by time at +0
  * (sentinel -1.0f sorts after valid times); ties (floatsNearlyEqual) by rank at +4. */
-s32 compareTimelineEntries(const void *leftEntry, const void *rightEntry) {
+/* qsort comparator for 0x30C-byte timeline entries: sort by time at +0 (the -1.0f sentinel sorts last), breaking ties by rank at +4. */ s32 compareTimelineEntries(const void *leftEntry, const void *rightEntry) {
     if (*(f32 *)rightEntry < -1.0f) {
         return -1;
     }
