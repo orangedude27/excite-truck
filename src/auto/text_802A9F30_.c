@@ -77,7 +77,7 @@ extern float lbl_80564AAC;
 void fn_8028E398(int);
 void fn_80128668(void *);
 extern void *lbl_8055F924;
-extern int lbl_8055F928;
+extern int gCarEffectEntries;
 void fn_8028E080(void);
 __declspec(section ".sdata") extern float sFloatZero;
 s32 fn_802A9F30(void *arg0)
@@ -85,44 +85,44 @@ s32 fn_802A9F30(void *arg0)
   extern double lbl_805649E8;
   UnkAAF04Conversion conversion;
   s32 offset = (*((s32 *) arg0)) * 0x108;
-  if (lbl_8055F928 || conversion.value)
+  if (gCarEffectEntries || conversion.value)
   {
     conversion.words[1] = *((u8 *) (((u8 *) arg0) + 8));
-    *((u8 *) (((u8 *) (lbl_8055F928 + ((*((s32 *) arg0)) * 0x108))) + 0xC4)) = 1;
-    *((f32 *) (((u8 *) (lbl_8055F928 + offset)) + 0xD8)) = (f32) (conversion.value - lbl_805649E8);
-    *((f32 *) (((u8 *) (lbl_8055F928 + offset)) + 0xD4)) = *((f32 *) (((u8 *) arg0) + 4));
+    *((u8 *) (((u8 *) (gCarEffectEntries + ((*((s32 *) arg0)) * 0x108))) + 0xC4)) = 1;
+    *((f32 *) (((u8 *) (gCarEffectEntries + offset)) + 0xD8)) = (f32) (conversion.value - lbl_805649E8);
+    *((f32 *) (((u8 *) (gCarEffectEntries + offset)) + 0xD4)) = *((f32 *) (((u8 *) arg0) + 4));
     conversion.words[0] = 0x43300000;
     return 0xC;
   }
   else
   {
     conversion.words[1] = *((u8 *) (((u8 *) arg0) + 8));
-    *((u8 *) (((u8 *) (lbl_8055F928 + offset)) + 0xC4)) = 1;
-    *((f32 *) (((u8 *) (lbl_8055F928 + offset)) + 0xD8)) = (f32) (conversion.value - lbl_805649E8);
-    *((f32 *) (((u8 *) (lbl_8055F928 + offset)) + 0xD4)) = *((f32 *) (((u8 *) arg0) + 4));
+    *((u8 *) (((u8 *) (gCarEffectEntries + offset)) + 0xC4)) = 1;
+    *((f32 *) (((u8 *) (gCarEffectEntries + offset)) + 0xD8)) = (f32) (conversion.value - lbl_805649E8);
+    *((f32 *) (((u8 *) (gCarEffectEntries + offset)) + 0xD4)) = *((f32 *) (((u8 *) arg0) + 4));
     conversion.words[0] = 0x43300000;
     return 0xC;
   }
 }
 
 s32 fn_802A9F90(s32 *args) {
-    extern int lbl_8055F928;
+    extern int gCarEffectEntries;
     /* Mark the trail-state record for entry args[0] active (byte 0xDC). */
-    ((UnkAA9D4 *)(lbl_8055F928 + (*args * 0x108)))->active = 1;
+    ((UnkAA9D4 *)(gCarEffectEntries + (*args * 0x108)))->active = 1;
     return 4;
 }
 
 #pragma opt_propagation off
 /* Trail-state callback (registered with id 0x11): args[0] selects a 0x108-byte
- * per-entry record in lbl_8055F928; set that record's flag byte at 0xEC and copy
+ * per-entry record in gCarEffectEntries; set that record's flag byte at 0xEC and copy
  * the low byte of args[1] into its byte at 0xF4. Returns 8 bytes of args consumed. */
 s32 fn_802A9FB0(void *args) {
-    extern int lbl_8055F928;
+    extern int gCarEffectEntries;
     unsigned char value = *((unsigned char *)args + 4);
     int blockOffset = *(int *)args * 0x108;
     register unsigned char one = 1;
-    *(unsigned char *)(lbl_8055F928 + blockOffset + (s32)0xEC) = one;
-    *(unsigned char *)(lbl_8055F928 + blockOffset + (unsigned)0xF4) = value;
+    *(unsigned char *)(gCarEffectEntries + blockOffset + (s32)0xEC) = one;
+    *(unsigned char *)(gCarEffectEntries + blockOffset + (unsigned)0xF4) = value;
     return 8;
 }
 #pragma opt_propagation reset
@@ -191,12 +191,12 @@ extern float PSVECDotProduct(const void *, const void *);
 #pragma pop
 void fn_802AA1D0(unsigned int index) {
     /* Compute and store X/Y/Z extents (max-min) for the object associated with this index. */
-    extern int lbl_8055F928;
+    extern int gCarEffectEntries;
     extern int gCarEffectIdTable[];
     extern int fn_801EE0C8(int);
     extern void MRModel_GetBoundingBoxArray(int, float *);
     float bounds[8];
-    int *entry = (int *)(lbl_8055F928 + index * 0x108);
+    int *entry = (int *)(gCarEffectEntries + index * 0x108);
     int sourceObject = fn_801EE0C8(index < 8 ? gCarEffectIdTable[index] : 0);
     MRModel_GetBoundingBoxArray(sourceObject, bounds);
     *(float *)((char *)entry + 0xF8) = bounds[1] - bounds[0];
@@ -796,7 +796,7 @@ void fn_802AB21C(void) {
     float t31;
     base = (const StuntStrings *)lbl_80349DC8;
     buffer = operatorNewArray(0x850, base->name1 - 0);
-    lbl_8055F928 = (int)constructNewArray(buffer, fn_802AB500, 0, 0x108, 8);
+    gCarEffectEntries = (int)constructNewArray(buffer, fn_802AB500, 0, 0x108, 8);
     r29 = (int *)operatorNew(8, base->name2);
     if (r29 != NULL) {
         clearEffectArgs(&frame.s1);
@@ -892,7 +892,7 @@ void fn_802AB21C(void) {
 #pragma scheduling on
 #pragma pop
 /* No-op element constructor passed to constructNewArray when building the array of 8
- * per-object effect-state entries at lbl_8055F928 (0x108 bytes each). */
+ * per-object effect-state entries at gCarEffectEntries (0x108 bytes each). */
 void fn_802AB500(void) {}
 
 /* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
@@ -904,7 +904,7 @@ void fn_802AB500(void) {}
     extern s32 fn_802A9FB0(void *);
     extern unsigned char lbl_8055F92C;
     extern void *lbl_8055F924;
-    extern int lbl_8055F928, lbl_8055CC60, lbl_8055CC64;
+    extern int gCarEffectEntries, lbl_8055CC60, lbl_8055CC64;
     int *object;
     int *buffer;
 
@@ -921,11 +921,11 @@ void fn_802AB500(void) {}
     }
     lbl_8055F924 = 0;
 
-    buffer = (int *)lbl_8055F928;
+    buffer = (int *)gCarEffectEntries;
     if (buffer) {
         freeNewArrayBlock((char *)buffer - 0x10);
     }
-    lbl_8055F928 = 0;
+    gCarEffectEntries = 0;
 
     releaseTextureRef(lbl_8055CC60);
     lbl_8055CC60 = -2;
@@ -936,11 +936,11 @@ void fn_802AB500(void) {}
 #pragma dont_inline on
 /* Initialize all 8 entries in the per-object effect state table (0x108 bytes each). */
 void fn_802AB5B8(void) {
-    extern int lbl_8055F928;
+    extern int gCarEffectEntries;
     int offset = 0;
     int index = 0;
     do {
-        char *entry = (char *)lbl_8055F928 + offset;
+        char *entry = (char *)gCarEffectEntries + offset;
         *(int *)(entry + 0x104) = index;
         clearEffectEntryState(entry);
         fn_802AA0C8(entry);
@@ -956,14 +956,14 @@ void updateStuntCarEffects(float deltaTime) {
     /* Per-frame update pass for the stunt-car effect system: for each active object,
        run the per-index setup (fn_802AA1D0), then update that object's effect entry
        (fade amount, stun-spark emitter, entry-fade) using the object's snapshot from
-       GetCarSnapshot. Per-object state lives at lbl_8055F928 + i*0x108. */
+       GetCarSnapshot. Per-object state lives at gCarEffectEntries + i*0x108. */
     extern int getTrackCount(void);              /* object count */
     extern int GetCarSnapshot(int);               /* object pointer/data by index */
     extern void fn_802AA1D0(unsigned int);     /* per-index setup using gCarEffectIdTable */
     extern void fn_802AA25C(void *, void *, float);
     extern void updateStunSparkEmitter(UnkAA9D4 *, void *, float);
     extern void updateEffectEntryFade(void *, void *, float);
-    extern int lbl_8055F928;                   /* base of per-object state entries (stride 0x108) */
+    extern int gCarEffectEntries;                   /* base of per-object state entries (stride 0x108) */
     int count = getTrackCount();
     int entryOffset;
     int index;
@@ -975,7 +975,7 @@ void updateStuntCarEffects(float deltaTime) {
     goto check;
 loop:
     object = GetCarSnapshot(index);
-    entryBase = lbl_8055F928 + entryOffset;
+    entryBase = gCarEffectEntries + entryOffset;
     fn_802AA1D0(index);
     fn_802AA25C((void *)entryBase, (void *)object, deltaTime);
     updateStunSparkEmitter((UnkAA9D4 *)entryBase, (void *)object, deltaTime);
@@ -996,20 +996,20 @@ void fn_802AB6D0(void) {
 void drawCarEffects(void) {
     /* Draw pass for the stunt-car effect system: for each active object, render its
        air-stream trail and entry-puff quads into the current draw list. Each object's
-       per-frame effect state lives in the entry at lbl_8055F928 + i*0x108. */
+       per-frame effect state lives in the entry at gCarEffectEntries + i*0x108. */
     extern int getTrackCount(void);              /* number of active objects */
     extern int GetCarSnapshot(int);               /* object pointer by index (stride 0x160) */
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
     extern void fn_802AAD5C(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
     extern void fn_802AAF00(int, int, int);    /* reserved draw step (empty) */
     extern void fn_802AAF04(int, int, int);    /* draw the entry-puff quads (entrypuff.tex) */
-    extern int lbl_8055F928;                   /* base of per-object effect entries (stride 0x108) */
+    extern int gCarEffectEntries;                   /* base of per-object effect entries (stride 0x108) */
     int count = getTrackCount();
     int drawList = DrawList_getCurrentMatrix();
     int i;
     for (i = 0; i < count; i++) {
         int object = GetCarSnapshot(i);
-        int entry = lbl_8055F928 + i * 0x108;
+        int entry = gCarEffectEntries + i * 0x108;
         fn_802AAD5C(drawList, entry, object);
         fn_802AAF00(drawList, entry, object);
         fn_802AAF04(drawList, entry, object);
@@ -1018,7 +1018,7 @@ void drawCarEffects(void) {
 
 #pragma opt_lifetimes off
 void fn_802AB770(int arg0) {
-    extern int lbl_8055F928;
+    extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, lbl_8055F92D;
     extern float sFloatZero, lbl_805649F4, lbl_805649FC;
     extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C;
@@ -1046,7 +1046,7 @@ void fn_802AB770(int arg0) {
     int angleBelowLimit;
     int angleWithinLimit;
     int active;
-    state = (char *)(lbl_8055F928 + arg0 * 0x108);
+    state = (char *)(gCarEffectEntries + arg0 * 0x108);
     obj = GetCarSnapshot(arg0);
     delta = readFrameTime();
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
