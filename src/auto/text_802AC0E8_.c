@@ -1171,7 +1171,6 @@ void fn_802AE118(void *arg0) {
     }
 }
 #pragma pop
-/* Evaluate active timeline entries at the current time, passing an extra parameter. */
 /* Pose every active channel of the player's timeline at its current time, forwarding an optional transform override to the animation evaluator. */ void applyEffectTimeline(void *player, int transformOverride) {
     int byteOffset = 0;
     int channel = 0;
@@ -1181,7 +1180,7 @@ void fn_802AE118(void *arg0) {
         entry = (unsigned char *)*(char **)*(char **)player + byteOffset;
         if (entry[0x68]) {
             evaluateAnimAtTime(*(void **)(entry + 0x64), transformOverride,
-                        *(float *)((char *)player + 4) - *(float *)(entry + 0x6c));
+                               *(float *)((char *)player + 4) - *(float *)(entry + 0x6c));
         }
         byteOffset += 0x74;
         channel++;
