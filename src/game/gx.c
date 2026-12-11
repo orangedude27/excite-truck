@@ -3036,7 +3036,7 @@ void* getCurrentRenderMode(void) {
 #define GX_XF_INDEX       lbl_8055FD8C
 
 #pragma dont_inline on
-void gxLoadLightPosMtx(int light, int index) {
+/* Transform one point light into the current view space (position via GX_LIGHT_XF_MTX, rotation via mat33Mul), transpose into GX_POSMTX_SCRATCH and load it as GX position-matrix slot index; light 0 also marks the XF state dirty. */ void gxLoadLightPosMtx(int light, int index) {
     /* Transform one point light into the current view space and load it into GX
      * position-matrix slot index*3.  `light` points at a light record (3x3
      * rotation at +0x00, world position at +0x24).  Its position is transformed
