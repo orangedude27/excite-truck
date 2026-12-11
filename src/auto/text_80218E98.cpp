@@ -2260,6 +2260,7 @@ extern "C" void *destroyStyledTextWidget(void *widget, s32 shouldDelete) {
     }
     return widget;
 }
+#undef uiStyleRelease
 
 #pragma dont_inline reset
 extern "C" void fn_8021B944(void *arg0) {
