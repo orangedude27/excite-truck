@@ -145,7 +145,7 @@ extern char lbl_80336F0C[];
 extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
 extern s32 sCurrentDebugMatrix[12];
-extern s32 lbl_804381F0[12];
+extern s32 sSavedDebugMatrix[12];
 extern s32 sCapturedMatrix[12];
 extern f32 sOneFloat;
 extern f32 sCurrentGameTime;
@@ -1783,7 +1783,7 @@ void fn_801C6D00(void) {
     struct MtxCopy {
         s32 data[12];
     };
-    *(struct MtxCopy *)lbl_804381F0 = *(struct MtxCopy *)sCurrentDebugMatrix;
+    *(struct MtxCopy *)sSavedDebugMatrix = *(struct MtxCopy *)sCurrentDebugMatrix;
     sSavedFov = sCurrentFov;
 }
 
