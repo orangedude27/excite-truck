@@ -57,7 +57,7 @@ typedef struct VehicleInfo {
 #define AddDriverVehiclePair      addDriverVehiclePair /* append one driver/vehicle number pair */
 #define WarnIfUnclassifiedVehicle warnIfUnclassifiedVehicle /* warn when a vehicle has no car class */
 #define VehicleOverrideEnabled    isVehicleOverrideEnabled /* whether to re-apply the alternate vehicle */
-#define SetDriverVehicleFromTable fn_800178F8 /* driver number, vehicle number */
+#define SetDriverVehicleFromTable applyAlternateVehicle /* driver number, vehicle number */
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -102,7 +102,7 @@ void addDriverVehiclePair(void* list, s32 driverNum, s32 vehicleNum) {
 s32 isVehicleOverrideEnabled(void) { return 0; }
 
 /* Apply the currently selected alternate vehicle for a vehicle number to the given driver. */
-void fn_800178F8(s32 driverNum, s32 vehicleNum) {
+void applyAlternateVehicle(s32 driverNum, s32 vehicleNum) {
     void *vehicleInfo = GetVehicleByNumber(vehicleNum);
     volatile s32 *pAltIndex = (volatile s32 *)((char *)vehicleInfo + 0x94);
     s32 altIndex = *pAltIndex;
