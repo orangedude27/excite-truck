@@ -86,20 +86,19 @@ void fn_8003A074(int result) {
     }
 }
 
-extern char NandCb_8037B6D0[];
-extern void (*Callback_8055D8D0)(int, int);
+/* NAND async step after creating the error-report directory: create the dvderror.dat
+ * file or report failure via the registered callback. */
 void cbForNandCreateDir(int result) {
     if (result == 0 || result == -6) {
-        if (NANDPrivateCreateAsync(lbl_80302368, 0x3F, 0, fn_8003A074, NandCb_8037B6D0) != 0 &&
-            Callback_8055D8D0 != 0) {
-            Callback_8055D8D0(2, 0);
+        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, fn_8003A074, sNandDvderrorCmdBlock) != 0 &&
+            sNandErrorReportCallback != 0) {
+            sNandErrorReportCallback(2, 0);
         }
-    } else if (Callback_8055D8D0 != 0) {
-        Callback_8055D8D0(2, 0);
+    } else if (sNandErrorReportCallback != 0) {
+        sNandErrorReportCallback(2, 0);
     }
 }
 
-extern void cbForNandCreateDir(int);
 void __DVDStoreErrorCode(int errorId, void (*completionCallback)(int, int)) {
     long long timeTicks;
     long long busClockDivisor;
@@ -111,10 +110,10 @@ void __DVDStoreErrorCode(int errorId, void (*completionCallback)(int, int)) {
     busClockDivisor = (long long)(busClockRaw >> 2);
     timeQuotient = timeTicks / busClockDivisor;
     *(unsigned int*)(__ErrorInfo + 0xC) = (unsigned int)timeQuotient;
-    Callback_8055D8D0 = completionCallback;
-    if (NANDPrivateCreateDirAsync(lbl_80302384, 0x3F, 0, cbForNandCreateDir, NandCb_8037B6D0) != 0 &&
-        Callback_8055D8D0 != 0) {
-        Callback_8055D8D0(2, 0);
+    sNandErrorReportCallback = completionCallback;
+    if (NANDPrivateCreateDirAsync(sDvderrorDirPath, 0x3F, 0, cbForNandCreateDir, sNandDvderrorCmdBlock) != 0 &&
+        sNandErrorReportCallback != 0) {
+        sNandErrorReportCallback(2, 0);
     }
 }
 
