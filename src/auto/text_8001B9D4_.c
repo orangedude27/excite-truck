@@ -40,7 +40,7 @@ extern char lbl_803583C8[];
 extern void __array_delete(void *, void *, s32, s32);
 extern s32 fn_8001BA10(s32, s32);
 extern s32 compareStats(s32, s32, s32, s32);
-extern void *lbl_80358658[];
+extern void *gStatSlots[];
 extern s32 lbl_802ED7B8[];
 extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
@@ -67,14 +67,14 @@ extern s32 lbl_80558C90;
  * count at +0x6E00 and then holds that many 0x2C-byte records; the records
  * keep pointers into the archive, so they are shifted by the archive's address
  * while the game runs and shifted back before being written to the card.
- * initStatSaveSystem builds one StatSlot per slot and keeps the four in lbl_80358658. */
+ * initStatSaveSystem builds one StatSlot per slot and keeps the four in gStatSlots. */
 typedef struct StatSlot {
     u8 *records;     /* 0x00: the slot's records inside the buffer */
     s32 recordCount; /* 0x04: records in use, the buffer's count kept in RAM */
     s32 maxRecords;  /* 0x08: how many fit (0x280) */
 } StatSlot;
 
-#define STAT_SLOTS       ((StatSlot **)lbl_80358658)
+#define STAT_SLOTS       ((StatSlot **)gStatSlots)
 #define STAT_BUFFER      gStatBuffer
 #define STAT_BUFFER_SIZE 0x3E7D0
 #define STAT_SLOT_SIZE   0xDAC4
@@ -610,7 +610,7 @@ top:
     offset += 0x2C;
     index++;
 bottom:
-    slot = lbl_80358658[arg0];
+    slot = gStatSlots[arg0];
     if (index < *(s32 *)((u8 *)slot + 4))
         goto top;
     return 0;
@@ -636,12 +636,12 @@ s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
     char *entry;
     char *input = (char *)arg2;
     void *temp;
-    list = lbl_80358658[arg0];
+    list = gStatSlots[arg0];
     count = *(s32 *)((u8 *)list + 4);
     if (count + 1 > *(s32 *)((u8 *)list + 8)) {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, arg0, 0x280);
     }
-    temp = lbl_80358658[arg0];
+    temp = gStatSlots[arg0];
     list = temp;
     count = *(s32 *)((u8 *)list + 4);
     records = *(char **)list;
@@ -674,7 +674,7 @@ done:
     *(u8 *)(entry + 0x10) = 0;
     *(u8 *)(entry + 0x1C) = 0;
     *(u8 *)(entry + 0x28) = 0;
-    *(s32 *)(gStatBuffer + arg0 * 0xDAC4 + 0x6E00) = *(s32 *)((u8 *)lbl_80358658[arg0] + 4);
+    *(s32 *)(gStatBuffer + arg0 * 0xDAC4 + 0x6E00) = *(s32 *)((u8 *)gStatSlots[arg0] + 4);
     return (s32)entry;
 }
 #pragma pop
@@ -697,7 +697,7 @@ void fn_8001C4DC(void) {
     fn_8001C4D8();
 }
 
-extern void *lbl_80358658[];
+extern void *gStatSlots[];
 extern s32 lbl_802ED7B8[];
 extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
@@ -917,7 +917,7 @@ void initStatSaveSystem(void) {
     Abend_Log(strings + 0x344, STAT_BUFFER_SIZE);
     STAT_BUFFER = operatorNew(STAT_BUFFER_SIZE, (const char *)&lbl_80558CD0);
     memset(STAT_BUFFER, 0, STAT_BUFFER_SIZE);
-    slotPtr = lbl_80358658;
+    slotPtr = gStatSlots;
     slotIndex = 0;
     slotOffset = 0;
     do {
@@ -954,7 +954,7 @@ void shutdownStatSaveSystem(void) {
 
     releaseValueFile(lbl_8055D5D4);
     fn_80128668(lbl_8055D5D0);
-    slotPtr = lbl_80358658;
+    slotPtr = gStatSlots;
     i = 0;
     do {
         void *slot = *slotPtr;
