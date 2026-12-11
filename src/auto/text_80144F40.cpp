@@ -2556,14 +2556,14 @@ extern "C" void findTableEntryByName(void *obj, s32 name) {
 #pragma use_lmw_stmw off
 /* Finds an entry in a table by case-insensitively matching its name string. */
 extern "C" void *findNamedEntryInTable(const char *name, void *table) {
-    s32 offset = 0;
-    s32 i = 0;
-    while (i < *(s32 *)((u8 *)table + 4)) {
-        if (stricmp(*(const char **)(*(u32 *)table + offset), name) == 0) {
-            return (void *)(*(u32 *)table + i * 0x1C);
+    s32 entryOffset = 0;
+    s32 index = 0;
+    while (index < *(s32 *)((u8 *)table + 4)) {
+        if (stricmp(*(const char **)(*(u32 *)table + entryOffset), name) == 0) {
+            return (void *)(*(u32 *)table + index * 0x1C);
         }
-        offset += 0x1C;
-        i++;
+        entryOffset += 0x1C;
+        index++;
     }
     return NULL;
 }
