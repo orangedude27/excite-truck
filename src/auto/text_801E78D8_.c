@@ -160,7 +160,7 @@ void fn_801E7984(long arg0) {
     fn_8001255C(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
     fn_801FC8DC(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); fn_801E9564(arg0);
-    PumpSystemTasks(); fn_80287800(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
+    PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); fn_800125D4(strings + 0x4c, 1);
