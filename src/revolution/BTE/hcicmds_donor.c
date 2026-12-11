@@ -1058,7 +1058,7 @@ BOOLEAN btsnd_hcic_reset(void)
 	return TRUE;
 }
 
-void btsnd_hcic_set_event_filter(void *buffer, UINT8 filt_type,
+/* Build the HCI_Set_Event_Filter command in the packet buffer (filter type plus device-class, bd_addr or raw condition) and send it. */ void btsnd_hcic_set_event_filter(void *buffer, UINT8 filt_type,
                                  UINT8 filt_cond_type, UINT8 *filt_cond,
                                  UINT8 filt_cond_len)
 {
