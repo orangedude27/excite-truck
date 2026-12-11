@@ -2193,36 +2193,34 @@ extern void fn_801D08C0(void *);
 extern void fn_801D0934(void *);
 #pragma push
 #pragma opt_propagation off
-void *destroyDynamicObstacle(void *self, int shouldDelete) {
+/* Destructor for a "DynamicObstacle": reset the primary and +0x23C embedded notifier vtables,
+ * notify the notifier's listeners, clear +0x240 and the obstacle list head lbl_8055E5E4, run the
+ * obstacle-base cleanup, and free the object when shouldFree > 0. */
+void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
     void *notifier;
-    /* Destructor: sets the main and +0x23C embedded vtables, notifies listeners
-     * for the embedded notifier, clears +0x240 and lbl_8055E5E4, destroys the
-     * base, and frees when shouldDelete > 0. */
-    if (self != 0) {
-        *(void **)self = &sDynamicObstacleVtable;
-        notifier = self;
-        *(void **)((u8 *)self + 0x23C) = (char *)&sDynamicObstacleVtable + 0x54;
+    if (obstacle != 0) {
+        *(void **)obstacle = &sDynamicObstacleVtable;
+        notifier = obstacle;
+        *(void **)((u8 *)obstacle + 0x23C) = (char *)&sDynamicObstacleVtable + 0x54;
         if (notifier != 0) {
             notifier = (u8 *)notifier + 0x23C;
         }
         fn_801D0934(notifier);
-        *(int *)((u8 *)self + 0x240) = 0;
-        if (self != 0) {
+        *(int *)((u8 *)obstacle + 0x240) = 0;
+        if (obstacle != 0) {
             lbl_8055E5E4 = 0;
-            if (self != 0) {
-                if (self != 0) {
-                    fn_80179EE8(self, 0);
+            if (obstacle != 0) {
+                if (obstacle != 0) {
+                    fn_80179EE8(obstacle, 0);
                 }
             }
         }
-        if (shouldDelete > 0) {
-            ((void (*)(void *))fn_80128668)(self);
+        if (shouldFree > 0) {
+            ((void (*)(void *))fn_80128668)(obstacle);
         }
     }
-    return self;
+    return obstacle;
 }
-#pragma push
-#pragma opt_propagation off
 void fn_801AD750(void *arg0, void *arg1) {
     void *notifier;
     fn_801A9AB0(arg0, arg1);
