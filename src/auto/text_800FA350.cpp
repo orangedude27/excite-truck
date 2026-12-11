@@ -2550,30 +2550,41 @@ extern "C" const char lbl_80326464[];
 #pragma optimization_level 3
 
 #pragma pop
-extern "C" void ShutdownSoundSystemImpl(void) {
-    void *instance;
+/* Readability aliases: rename_symbol is build-blocked because leftover
+ * unconfigured units (src/auto/text_800F6490.cpp and siblings) still reference
+ * the generated names, so these #defines map descriptive names onto them. */
+#define sSoundSystemInitialized       lbl_8055DE60   /* sound-system init flag */
+#define sSoundSystemCppFile           lbl_803263B8   /* "snd_SoundSystem.cpp" */
+#define sFailedAssertionResult        lbl_80326400   /* "NW4HBM:Failed assertion result" */
+#define getTaskThreadInstance         fn_800FE648    /* TaskThread singleton accessor */
+#define shutdownRemoteSpeakerManager  fn_800EEB64    /* RemoteSpeakerManager::Shutdown: cancel mRemoteSpeakerAlarm, clear mInitialized */
+#define shutdownEmissionManager       fn_800E2F84    /* EmissionManager shutdown: stop/free AxVoices, unregister AI/AUX callbacks */
 
-    /* Shut down nw4hbm sound system subsystems if initialized. */
-    if (lbl_8055DE60 != 0) {
+extern "C" void ShutdownSoundSystemImpl(void) {
+    void *manager;
+
+    /* Shut down the nw4hbm sound system (SoundThread, TaskThread, remote
+       speakers, emission manager) and clear the init flag, if initialized. */
+    if (sSoundSystemInitialized != 0) {
         GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv();
         if (Shutdown__Q46nw4hbm3snd6detail11SoundThreadFv() == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803263B8, 0x8D,
-                                         (const char *)lbl_80326400);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSoundSystemCppFile, 0x8D,
+                                         (const char *)sFailedAssertionResult);
         }
 
-        fn_800FE648();
+        getTaskThreadInstance();
         if (Destroy__Q46nw4hbm3snd6detail10TaskThreadFv() == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803263B8, 0x91,
-                                         (const char *)lbl_80326400);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSoundSystemCppFile, 0x91,
+                                         (const char *)sFailedAssertionResult);
         }
 
-        instance = GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
-        fn_800EEB64(instance);
+        manager = GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
+        shutdownRemoteSpeakerManager(manager);
 
-        instance = Instance__15EmissionManagerFv();
-        fn_800E2F84(instance);
+        manager = Instance__15EmissionManagerFv();
+        shutdownEmissionManager(manager);
 
-        lbl_8055DE60 = 0;
+        sSoundSystemInitialized = 0;
     }
 }
 
