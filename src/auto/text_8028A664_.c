@@ -81,7 +81,7 @@ extern s32 operatorNewArray(s32, void *, s32);
 extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 mslLog2(f64);
-extern char lbl_80348C34[], lbl_80348C40[];
+extern char shardTabAllocTag[], lbl_80348C40[];
 extern f64 lbl_805643C8;
 
 extern f32 getGameTimeSeconds(void);
@@ -1396,7 +1396,7 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
 void *createShardSystem(void *arg0, s32 arg1) {
     s32 count = arg1;
     s32 size = arg1 * 0x28;
-    s32 memory = operatorNewArray(size + 0x10, lbl_80348C34, size);
+    s32 memory = operatorNewArray(size + 0x10, shardTabAllocTag, size);
     void *array = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(memory, (void *)&shardNoOpConstructor, 0, 0x28, count);
     ((void **)arg0)[0] = array;
     ((s32 *)arg0)[1] = 0;
@@ -1415,7 +1415,7 @@ extern s32 operatorNewArray(s32, void *, s32);
 extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 mslLog2(f64);
-extern char lbl_80348C34[];
+extern char shardTabAllocTag[];
 extern char lbl_80348C40[];
 extern f64 lbl_805643C8;
 extern void shardNoOpConstructor(void);
