@@ -885,12 +885,12 @@ extern "C" void *buildPrefixedPath(s32 value, s32 buffer, s32 flag) {
 
 /* No-op resource-load failure hook: invoked with the rejected node when loadResourceNode
  * cannot resolve a resource (paired with the success hook fn_8012B328); does nothing. */
-extern "C" void fn_8012B324(void) {
+extern "C" void resourceLoadFailHook(void) {
 
 }
 
 /* No-op resource-load success hook: invoked when a resource node is resolved
- * (paired with the failure hook fn_8012B324); does nothing. */
+ * (paired with the failure hook resourceLoadFailHook); does nothing. */
 extern "C" void fn_8012B328(void) {
 
 }
@@ -916,7 +916,7 @@ extern "C" void *loadResourceSetByName(const char *arg0) {
             ((void (*)(void))fn_8012B328)();
             break;
         }
-        ((void (*)(void *))fn_8012B324)(node);
+        ((void (*)(void *))resourceLoadFailHook)(node);
         index += 1;
     }
     return result;
@@ -1661,7 +1661,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
             *(s32 *)(self + 0xB8) = 3;
         } else {
             fn_8012D1A8((s32)arg0);
-            ((void (*)(void *))fn_8012B324)(self + 0x24);
+            ((void (*)(void *))resourceLoadFailHook)(self + 0x24);
             value = *(s32 *)(self + 0xBC);
             *(s32 *)(self + 0xBC) = value + 1;
             loadResourceFromNameList(arg0, (s32)(self + 4), value);
@@ -2203,7 +2203,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         break;
     }
     object[0xB8 / 4] = 1;
-    ((void (*)(void *))fn_8012B324)(self + 0x24);
+    ((void (*)(void *))resourceLoadFailHook)(self + 0x24);
     object[0xBC / 4]++;
     do {
         parser = ((u8 *(*)(void *, void *, s32))buildPrefixedPath)(self + 4, parseBuffer, object[0xBC / 4]);
