@@ -61,7 +61,7 @@ extern s32 gSongChangeTimeMs;          /* ms stamp of that request; updateMusicP
 #pragma scheduling on
 s32 removeBgCallback(void*);
 s32 releaseResourceSet(void*);
-void fn_80207924();
+void stopMusicSound();
 int sprintf(char*, const char*, ...);
 void updateMusicPlayback(void);
 extern void WaitForNamedResource(void*);
@@ -100,7 +100,7 @@ extern char lbl_8055B568;
     flag = &lbl_8055EDD4;
     do {
         if (*slot != 0) {
-            fn_80207924((void *)*slot);
+            stopMusicSound((void *)*slot);
             *slot = zero;
         }
         sprintf(pathBuffer, (char *)&lbl_8055B568, *name);
