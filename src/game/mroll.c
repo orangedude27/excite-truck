@@ -1391,31 +1391,31 @@ void fn_80241820(void *arg0) {
     }
 }
 #pragma pop
-/* If the menu is enabled and its followed value (*+0x34) matches the current input nibble, refresh every entry as MRollMenuItem_refreshEntries does and return 1; otherwise return 0. */ s32 MRollMenuItem_updateOnInputMatch(void *arg0) {
+/* If the menu is enabled and its followed value (*+0x34) matches the current input nibble, refresh every entry as MRollMenuItem_refreshEntries does and return 1; otherwise return 0. */ s32 MRollMenuItem_updateOnInputMatch(void *menu) {
     /* If active and synced with the current selection value, write selection/value to each output entry and return 1; otherwise return 0. */
     s32 index;
     s32 isSelected;
-    void *item;
-    s32 value;
+    void *entryItem;
+    s32 followedValue;
     void *entryCursor;
 
-    if (*(s32 *)*(s32 **)((char *)arg0 + 0x34) == getInputNibble()) {
-        if (*(u8 *)((char *)arg0 + 0x38) != 0)
+    if (*(s32 *)*(s32 **)((char *)menu + 0x34) == getInputNibble()) {
+        if (*(u8 *)((char *)menu + 0x38) != 0)
             goto do_loop;
     }
     return 0;
 
 do_loop:
-    entryCursor = arg0;
+    entryCursor = menu;
     index = 0;
-    while (index < *(s32 *)((char *)arg0 + 0x2C)) {
-        value = *(s32 *)*(s32 **)((char *)arg0 + 0x34);
-        isSelected = (*(u8 *)((char *)arg0 + 0x38) != 0 && index == *(s32 *)((char *)arg0 + 0x30)) ? 1 : 0;
-        item = *(void **)((char *)entryCursor + 0x18);
+    while (index < *(s32 *)((char *)menu + 0x2C)) {
+        followedValue = *(s32 *)*(s32 **)((char *)menu + 0x34);
+        isSelected = (*(u8 *)((char *)menu + 0x38) != 0 && index == *(s32 *)((char *)menu + 0x30)) ? 1 : 0;
+        entryItem = *(void **)((char *)entryCursor + 0x18);
         entryCursor = (char *)entryCursor + 4;
         ++index;
-        *(u8 *)item = isSelected;
-        *(s32 *)((char *)item + 4) = value;
+        *(u8 *)entryItem = isSelected;
+        *(s32 *)((char *)entryItem + 4) = followedValue;
     }
     return 1;
 }
