@@ -809,7 +809,7 @@ extern char lbl_80347E40[];
 #pragma cplusplus off
 void *getEventContestEntry(int, int);
 void fn_8023BF4C(void *);
-void fn_8027E024(int arg0, int arg1, int arg2) {
+void runContestEvent(int arg0, int arg1, int arg2) {
     /* Resolve arg1 through the global table/list context, scan for a matching key in
      * that list to fill a found index (or -1), then forward the packed args to fn_8023BF4C. */
     struct Args {
@@ -993,7 +993,7 @@ int __repair_phase_bab1;
       }
       lbl_8055C790 = (void *) sel;
       memset(buf, 0, 0xB0);
-      fn_8027E024((int) buf, key, arg1);
+      runContestEvent((int) buf, key, arg1);
       lbl_8055C790 = (void *) (-1);
       resetPlayerDriver(0);
       fn_8001FD4C(0);
