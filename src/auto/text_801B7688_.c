@@ -3,7 +3,7 @@
 
 extern float lbl_80562708;
 extern float sUnitScale;
-extern float lbl_80562738;
+extern float sMinDirLength;
 void fn_801B7760(int, int, float, float);
 #pragma dont_inline applyPathSample
 void applyPathSample(int, int, int, float, float, float);
@@ -453,7 +453,7 @@ void applyPathSampleMode1(int obj, int source, float offset, float interp) {
     direction[1] = dirZ;
     dirLen = (float)((double (*)(float, float, float, float, float))mslSqrt)(
         dirLenSq, dirZ, dirX, posZ, posX);
-    invDirLen = (lbl_80562738 > dirLen) ? lbl_80562738 : dirLen;
+    invDirLen = (sMinDirLength > dirLen) ? sMinDirLength : dirLen;
     invDirLen = sUnitScale / invDirLen;
     direction[0] *= invDirLen;
     direction[1] *= invDirLen;
