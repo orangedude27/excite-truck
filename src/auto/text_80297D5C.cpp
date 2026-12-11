@@ -68,7 +68,7 @@ extern "C" int fn_8029C190(void*);
   extern "C" int beginDrawListPass(int);
   extern "C" void DrawList_endMeshPass(void);
   extern "C" void DrawList_RestoreNormalMode(void);
-      extern "C" void* fn_80299FA8(void*, void*);
+      extern "C" void* destroyRingFire(void*, void*);
     extern "C" unsigned int fn_80299A04(void*, unsigned int, float);
           extern "C" void fn_8028E584(void*, void*, float*, float);
       extern "C" void* getNoteTrack(int);
@@ -1190,7 +1190,7 @@ extern "C" void DrawList_ResetAndBeginMode2(int);
 extern "C" int beginDrawListPass(int);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
-extern "C" void* fn_80299FA8(void*, void*);
+extern "C" void* destroyRingFire(void*, void*);
 #pragma scheduling invalid_target
 extern "C" void *destroyRingFireSet(void *container, int freeStorage) {
     /* Destroy each owned 0x9C-byte entry (count at +0x138), reset count, and optionally free storage. */
@@ -1198,7 +1198,7 @@ extern "C" void *destroyRingFireSet(void *container, int freeStorage) {
         void *entry = container;
         int index = 0;
         for (; index < *(int *)((char *)container + 0x138); entry = (char *)entry + 0x9C, index++) {
-            fn_80299FA8(container, entry);
+            destroyRingFire(container, entry);
         }
         *(int *)((char *)container + 0x138) = 0;
         if (freeStorage > 0) fn_80128668(container);
@@ -1344,7 +1344,7 @@ void fn_80299A88(void *arg0, void *out, unsigned int unused, float scale) {
     *(float*)((char*)out+0x98)=endzero;
 }
 #pragma pop
-extern "C" void* fn_80299FA8(void* container, void* entry) {
+extern "C" void* destroyRingFire(void* container, void* entry) {
     /* Destroys the effect emitter held at the start of an owned entry and clears the slot. */
     fn_8028E398(*(void**)entry);
     *(void**)entry = 0;
