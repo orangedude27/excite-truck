@@ -308,7 +308,7 @@ check:
 #pragma push
 #pragma scheduling invalid_target
 /* Look up a 0x24-byte name table entry by case-insensitive string and return its id at +0x20, or -1 if not found. */
-int findEmitterIdByName(unsigned char *name) {
+/* Find a name-table entry (lbl_804B7770, 0x24-byte records) by case-insensitive name; return its id at +0x20 or -1. */ int findEmitterIdByName(unsigned char *name) {
     unsigned char *entry = lbl_804B7770;
     int index = 0;
     while (index < gEmitterRecordAllocator[1]) {
