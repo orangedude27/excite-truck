@@ -166,7 +166,7 @@ void *fn_801EAD6C(void *arg0, s32 arg1) {
     return arg0;
 }
 /* Dispatch a model/command request: if enabled (+0x70 != -1), build an optional parameter pair from +0x78 and submit via MRModel_SubmitInstanceAt. */
-void fn_801EADD8(void *arg0) {
+void submitObjectModelInstance(void *arg0) {
     s32 value;
     s32 sp[2];
     if (*(s32 *)((char *)arg0 + 0x70) == -1) {
