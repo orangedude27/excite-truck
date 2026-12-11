@@ -16,7 +16,7 @@ extern void *operatorNew(int, void *);
 extern void *fn_802439E8(void *, char *, int);
 extern void stringListInit(void *, int, int);
 extern void stringListAppend(void *, void *, int);
-extern void fn_8022D2BC(void *, int);
+extern void stringListDestroy(void *, int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8023FA9C(void);
 extern void fn_80236914(void);
@@ -134,7 +134,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
         (*(void (**)(void *, int))(*(char **)o + 8))(o, 1);
     }
     *(void **)&lbl_8055F1E0 = 0;
-    fn_8022D2BC(buf, -1);
+    stringListDestroy(buf, -1);
     return r;
 }
 

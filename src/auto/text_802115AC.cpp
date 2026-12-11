@@ -43,7 +43,7 @@ extern "C" f32 lbl_80563438;
 extern "C" f32 lbl_8056343C;
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" void HomeMenu_setMode(int);
-extern "C" void fn_8022D2BC(s32, s32);
+extern "C" void stringListDestroy(s32, s32);
 extern "C" void fn_8022D7C4(s32, s32);
 extern "C" void fn_8022DB94(s32, s32);
 extern "C" void fn_8022DD38(s32, s32);
@@ -475,8 +475,8 @@ extern "C" void shutdownUISubsystem(int mode) {
     }
     memset(s_soundSlots, 0, 0xC0);
     /* The name/id tables and pools the bootstrap allocated. */
-    if (lbl_8055EF24 != 0) { fn_8022D2BC(lbl_8055EF24, 1); lbl_8055EF24 = 0; } /* 0x20 entries */
-    if (lbl_8055EF28 != 0) { fn_8022D2BC(lbl_8055EF28, 1); lbl_8055EF28 = 0; } /* 8 entries */
+    if (lbl_8055EF24 != 0) { stringListDestroy(lbl_8055EF24, 1); lbl_8055EF24 = 0; } /* 0x20 entries */
+    if (lbl_8055EF28 != 0) { stringListDestroy(lbl_8055EF28, 1); lbl_8055EF28 = 0; } /* 8 entries */
     if (lbl_8055EF2C != 0) { fn_8022D7C4(lbl_8055EF2C, 1); lbl_8055EF2C = 0; }
     if (lbl_8055EF30 != 0) { fn_8022DB94(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
     if (lbl_8055EF34 != 0) { fn_8022DD38(lbl_8055EF34, 1); lbl_8055EF34 = 0; }

@@ -65,7 +65,7 @@ void *stringListInit(void *arg0, int arg1, int arg2, int arg3) {
     return result;
 }
 #pragma scheduling on
-void *fn_8022D2BC(void *object, int freeObject) {
+void *stringListDestroy(void *object, int freeObject) {
     /* Free each entry in the pointer table at +0x10 (count at +0x00), free the table, then optionally free object. */
     int offset;
     int index;

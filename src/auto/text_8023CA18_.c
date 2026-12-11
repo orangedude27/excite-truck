@@ -94,7 +94,7 @@ extern s32 lbl_8055BAC0;
 extern s32 GetSelectedMixerDevice(void);
 extern void stringListInit(void *, s32, s32);
 extern void stringListAppend(void *, void *, s32);
-extern void fn_8022D2BC(void *, s32);
+extern void stringListDestroy(void *, s32);
 extern void setFloatOption(s32, void *, f32);
 extern void setBoolOption(s32, void *, u8);
 extern void setIntOption(s32, void *, s32);
@@ -307,7 +307,7 @@ void fn_8023CC84(char *arg0) {
     setFloatOption(4, lbl_803414D0 + 0x40, lbl_8055F170);
     setFloatOption(4, lbl_803414D0 + 0x4C, lbl_8055F174);
     setIntOption(4, lbl_803414D0 + 0x5C, lbl_8055F178);
-    fn_8022D2BC(fr.obj.a48, -1);
+    stringListDestroy(fr.obj.a48, -1);
     fr.obj.a5c = (s32)lbl_803415E8;
     if (fr.obj.a70[9] != 0) {
         ((void (*)(void *, s32))((void ***)fr.obj.a70[9])[0][2])((void *)fr.obj.a70[9], 1);

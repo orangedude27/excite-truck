@@ -30,7 +30,7 @@ void *fn_8023E5A8(void) {
 extern void *operatorNew(int, const char *);
 extern int stringListInit(int, int);
 extern void stringListAppend(int, void *, int);
-extern void fn_8022D2BC(int, int);
+extern void stringListDestroy(int, int);
 extern int strlen(const char *);
 extern void fn_8023F870(void);
 extern void fn_8023F874(void);
@@ -128,7 +128,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
     values[4] = t4;
     values[1] = (int)&values[6];
     runDescriptorUiFlow(values, -999, -999, 1);
-    fn_8022D2BC(handle, 1);
+    stringListDestroy(handle, 1);
 }
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
