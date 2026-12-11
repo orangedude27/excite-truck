@@ -9287,7 +9287,7 @@ extern "C" void *initMovieWidget(void *widget, void *layout, s32 movieId) {
 }
 
 /* Destructor-like teardown: release owned movie handle/resources, run base dtor, optionally free. */
-extern "C" void *fn_802284BC(void *obj, s32 shouldFree) {
+extern "C" void *destroyMovieWidget(void *obj, s32 shouldFree) {
     if (obj) {
         *(void **)obj = gMovieWidgetVTable;
         unloadSw2Animation(*(s32 *)((u8 *)obj + 0x244));
