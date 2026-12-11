@@ -3810,16 +3810,15 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
     return score;
 }
 #pragma pop
-/* End the rings bonus: run the pre-hook, finalize the banked value when active, and bank the last record's scored count into the "rings" lifetime counter (event 6) for single-player runs that are not replay playback. */
+/* End the rings bonus: run the pre-hook, finalize the banked value when active, and bank the last record's scored count into the "rings" lifetime counter (event 6, ACH_COUNTER_RINGS) for single-player runs that are not replay playback. */
 extern "C" void endRingsBonus(void* tracker, void* player) {
     void* hookedPlayer = player;
+    s32 scoredCount;
     noopTrackerPreHook(&hookedPlayer);
     if (*(s32*)((u8*)tracker + 0x264) > 0) {
         ((f32 (*)(void*, void*))finalizeBonusAccumulator)(tracker, hookedPlayer);
     }
-    void* records = *(void**)((u8*)tracker + 8);
-    void* lastRecord = (void*)((s32)records + (*(s32*)((u8*)tracker + 0xC) - 1) * 0x38);
-    s32 scoredCount = *(s32*)((u8*)lastRecord + 4);
+    scoredCount = ((BonusRecord *)*(u32 *)((u8 *)tracker + 8))[(s32)(*(s32 *)((u8 *)tracker + 0xC) - 1)].scoredCount;
     if (scoredCount > 0 && getRecordPlayerCount() == 1 && *(s32*)((u8*)player + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
         addPendingCounterValue(6, scoredCount);
     }
