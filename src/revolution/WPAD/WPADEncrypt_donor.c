@@ -420,22 +420,22 @@ void WPADiCreateEncryptKey(s32 chan)
     DEBUGPrint("key : %d %d %d %d %d %d \n", derivedKey[0], derivedKey[1], derivedKey[2], derivedKey[3], derivedKey[4], derivedKey[5]);
 #endif
 
-    addTab[0] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[4]] ^ tb[(windowIdx + 2) * 256 + randBytes[3]]);
-    addTab[1] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[2]] ^ tb[(windowIdx + 2) * 256 + randBytes[5]]);
-    addTab[2] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[5]] ^ tb[(windowIdx + 2) * 256 + randBytes[7]]);
-    addTab[3] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[0]] ^ tb[(windowIdx + 2) * 256 + randBytes[2]]);
-    addTab[4] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[1]] ^ tb[(windowIdx + 2) * 256 + randBytes[4]]);
-    addTab[5] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[3]] ^ tb[(windowIdx + 2) * 256 + randBytes[9]]);
-    addTab[6] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[0]] ^ tb[(windowIdx + 2) * 256 + randBytes[6]]);
-    addTab[7] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[1]] ^ tb[(windowIdx + 2) * 256 + randBytes[8]]);
-    xorTab[0] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[0]] ^ tb[(windowIdx + 2) * 256 + randBytes[1]]);
-    xorTab[1] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[5]] ^ tb[(windowIdx + 2) * 256 + randBytes[4]]);
-    xorTab[2] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[3]] ^ tb[(windowIdx + 2) * 256 + randBytes[0]]);
-    xorTab[3] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[2]] ^ tb[(windowIdx + 2) * 256 + randBytes[9]]);
-    xorTab[4] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[4]] ^ tb[(windowIdx + 2) * 256 + randBytes[7]]);
-    xorTab[5] = (u8)(tb[(windowIdx + 1) * 256 + derivedKey[1]] ^ tb[(windowIdx + 2) * 256 + randBytes[8]]);
-    xorTab[6] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[3]] ^ tb[(windowIdx + 2) * 256 + randBytes[5]]);
-    xorTab[7] = (u8)(tb[(windowIdx + 1) * 256 + randBytes[2]] ^ tb[(windowIdx + 2) * 256 + randBytes[6]]);
+    addTab[0] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[4]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[3]]);
+    addTab[1] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[2]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[5]]);
+    addTab[2] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[5]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[7]]);
+    addTab[3] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[0]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[2]]);
+    addTab[4] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[1]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[4]]);
+    addTab[5] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[3]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[9]]);
+    addTab[6] = (u8)(encryptTable[(windowIdx + 1) * 256 + randBytes[0]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[6]]);
+    addTab[7] = (u8)(encryptTable[(windowIdx + 1) * 256 + randBytes[1]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[8]]);
+    xorTab[0] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[0]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[1]]);
+    xorTab[1] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[5]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[4]]);
+    xorTab[2] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[3]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[0]]);
+    xorTab[3] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[2]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[9]]);
+    xorTab[4] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[4]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[7]]);
+    xorTab[5] = (u8)(encryptTable[(windowIdx + 1) * 256 + derivedKey[1]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[8]]);
+    xorTab[6] = (u8)(encryptTable[(windowIdx + 1) * 256 + randBytes[3]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[5]]);
+    xorTab[7] = (u8)(encryptTable[(windowIdx + 1) * 256 + randBytes[2]] ^ encryptTable[(windowIdx + 2) * 256 + randBytes[6]]);
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
     DEBUGPrint("ft  : %d %d %d %d %d %d %d %d\n", addTab[0], addTab[1], addTab[2], addTab[3], addTab[4], addTab[5], addTab[6], addTab[7]);
