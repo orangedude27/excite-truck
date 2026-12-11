@@ -7048,17 +7048,31 @@ extern "C" void *fn_80223B94(void *self, s32 deleting) {
 #pragma processor 750
 extern "C" void ImageWidget_draw(void *widget) {
     /* Draw this image widget faded by its progress value, using a temporary UI context on the context stack. */
+    #define WIDGET_X        0x244 /* centred x      */
+    #define WIDGET_Y        0x248 /* centred y      */
+    #define WIDGET_IMAGE    0x250 /* picture handle */
+    #define WIDGET_WIDTH    0x254 /* draw width     */
+    #define WIDGET_HEIGHT   0x258 /* draw height    */
+    #define WIDGET_FADE     0x25C /* fade scalar    */
+    #define WIDGET_CONTEXT  0x260 /* UI context     */
     register f32 zero = 0.0f;
     u8 localContext[0x40];
-    *(f32 *)((u8 *)*(void **)((u8 *)widget + 0x260) + 0x30) = 1.0f - *(f32 *)((u8 *)widget + 0x25C);
-    if (*(f32 *)((u8 *)*(void **)((u8 *)widget + 0x260) + 0x30) > zero && *(s32 *)((u8 *)widget + 0x250) != 0) {
-        UIContext_combine(localContext, (s32)*(void **)((u8 *)widget + 0x260), getCurrentUIContext());
+    *(f32 *)((u8 *)*(void **)((u8 *)widget + WIDGET_CONTEXT) + 0x30) = 1.0f - *(f32 *)((u8 *)widget + WIDGET_FADE);
+    if (*(f32 *)((u8 *)*(void **)((u8 *)widget + WIDGET_CONTEXT) + 0x30) > zero && *(s32 *)((u8 *)widget + WIDGET_IMAGE) != 0) {
+        UIContext_combine(localContext, (s32)*(void **)((u8 *)widget + WIDGET_CONTEXT), getCurrentUIContext());
         pushUIContext(localContext);
-        gxDrawPicture(*(s32 *)((u8 *)widget + 0x250), 0,
-            *(f32 *)((u8 *)widget + 0x244), *(f32 *)((u8 *)widget + 0x248), zero,
-            *(f32 *)((u8 *)widget + 0x254), *(f32 *)((u8 *)widget + 0x258));
+        gxDrawPicture(*(s32 *)((u8 *)widget + WIDGET_IMAGE), 0,
+            *(f32 *)((u8 *)widget + WIDGET_X), *(f32 *)((u8 *)widget + WIDGET_Y), zero,
+            *(f32 *)((u8 *)widget + WIDGET_WIDTH), *(f32 *)((u8 *)widget + WIDGET_HEIGHT));
         popUIContext();
     }
+    #undef WIDGET_X
+    #undef WIDGET_Y
+    #undef WIDGET_IMAGE
+    #undef WIDGET_WIDTH
+    #undef WIDGET_HEIGHT
+    #undef WIDGET_FADE
+    #undef WIDGET_CONTEXT
 }
 #pragma processor pop
 /* Refresh this widget's match flag: store 0.0f at +0x25C when the cached id at +0x24C equals the watched object's id at +0xC, otherwise 1.0f, then notify watchers through updateWidgetBindings. */
