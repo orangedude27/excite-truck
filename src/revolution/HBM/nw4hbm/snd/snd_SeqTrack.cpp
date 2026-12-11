@@ -411,10 +411,11 @@ void SeqTrack::SetFxSend(AuxBus bus, f32 send) {
     mExtFxSend[bus] = send;
 }
 
-void SeqTrack::SetRemoteSend(WPADChannel remoteIndex, f32 param2) {
+void SeqTrack::SetRemoteSend(WPADChannel remoteIndex, f32 send) {
+    // Validate the remote channel index, then set its external send level with interrupts locked.
     NW4HBMAssertHeaderClampedLValue_Line(remoteIndex, 0, 4, 675);
     ut::AutoInterruptLock lock;
-    mExtRemoteSend[remoteIndex] = param2;
+    mExtRemoteSend[remoteIndex] = send;
 }
 
 void SeqTrack::SetRemoteFxSend(WPADChannel remoteIndex, f32 param2) {
