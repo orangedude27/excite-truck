@@ -1730,7 +1730,7 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     pool->count = pool->count + 1;
 }
 /* Byte-reverses five contiguous 4-byte fields at offsets 0x2C-0x3F in place. */
-void fn_801F41CC(int unused, volatile unsigned char *bytes) {
+void flareSourceByteSwap(int unused, volatile unsigned char *bytes) {
     unsigned char tmp;
     tmp = bytes[0x2c]; bytes[0x2c] = bytes[0x2f]; bytes[0x2f] = tmp;
     tmp = bytes[0x2d]; bytes[0x2d] = bytes[0x2e]; bytes[0x2e] = tmp;
@@ -1764,7 +1764,7 @@ void fn_801F4280(void) {
 /* Water class vtable (lbl_8033A740) slot +0xC method.  Water objects were
  * never supported, so this always panics; the byte-swap loop below (nine
  * 4-byte fields at offset 0x2C of the water object, mirroring FlareSource's
- * fn_801F41CC) is unreachable but kept because the original binary has it. */
+ * flareSourceByteSwap) is unreachable but kept because the original binary has it. */
 void panicWaterObjectUnsupported(void *unused, void *water) {
     extern unsigned char lbl_8033AAB8[]; /* "Water objects not currently supported" */
     volatile unsigned char *p;
