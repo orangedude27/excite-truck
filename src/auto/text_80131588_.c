@@ -1037,7 +1037,7 @@ s32 fn_80132C50(void* table, s32 index) {
 
 #pragma push
 #pragma scheduling invalid_target
-s32 fn_80132C74(void *table, s32 name) {
+s32 requireValueTableEntry(void *table, s32 name) {
     /* Find a string-named entry in a ValueTable by case-insensitive name and return
      * a pointer to its 0x1C-byte record; panic via strValueTableNotFound ("ValueTable \"%s\"
      * not found in %d tables") if no entry matches. */
