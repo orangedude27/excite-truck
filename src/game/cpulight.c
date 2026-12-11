@@ -151,7 +151,7 @@ void fn_802DB394(void) {
     GXLoadTexMtxImm((float *)texMtx, GX_TEXMTX1, GX_MTX_2x4);
 }
 #pragma pop
-/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from lbl_802FACD8 into a scratch matrix, overwrite X/Y scale entries with lbl_804DB068[3], and upload it with GXLoadTexMtxImm. */ void fn_802DB58C(void) {
+/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from lbl_802FACD8 into a scratch matrix, overwrite X/Y scale entries with lbl_804DB068[3], and upload it with GXLoadTexMtxImm. */ void loadCpuLightTexMtxScaled(void) {
     /* Load texture matrix 0x1E (GX_MTX2x4) from the lbl_802FACD8 template, scaling X/Y by lbl_804DB068[3]. */
     int texMtx[8];
     int *texMtxTemplate = (int *)lbl_802FACD8;
@@ -621,7 +621,7 @@ void drawCpuLightIndexedMode1(int positionArray, int vertexCount, unsigned short
    alpha compare to always-pass, and configure the two-stage TEV/blend pipeline. */
 void fn_802DC3C0(int mode) {
     cpulightResetGxCache();
-    fn_802DB58C();
+    loadCpuLightTexMtxScaled();
     fn_802CADD0(mode, 1);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, GX_TEXMAP0);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[1] + 0x24, GX_TEXMAP1);
