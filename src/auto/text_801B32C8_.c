@@ -13,7 +13,6 @@ struct VTable_801B3C98 {
 extern "C" static inline void destroyOwnedChild(void *p) {
     ((VTable_801B3C98 *)p)->destroy(1);
 }
-#define callPrevDtorCpp_801B3BD4 destroyOwnedChild
 #pragma pop
 #pragma cplusplus reset
 
