@@ -31,7 +31,7 @@ extern void drDebugDumpTexSlots(void);
 extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern char sDumpingTexturesHeader[];
-extern char lbl_8034C47C[];
+extern char sTexSlotLogFormat[];
 extern char lbl_8034C494[];
 extern unsigned short GXGetTexObjWrapS(void *);
 extern unsigned short GXGetTexObjWrapT(void *);
@@ -67,7 +67,7 @@ extern void GXInitTlutObj(void *, void *, int, unsigned short);
         texEntry = (unsigned char *)sDrTexRecordPool + byteOffset;
         if (texEntry[0x20] != 0) {
             wrapT = GXGetTexObjWrapT(texEntry + 0x24) & 0xFFFF;
-            Abend_Log(lbl_8034C47C, index, texEntry,
+            Abend_Log(sTexSlotLogFormat, index, texEntry,
                         (unsigned short)GXGetTexObjWrapS(texEntry + 0x24), wrapT);
         }
         index++;
