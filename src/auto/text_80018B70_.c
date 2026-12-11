@@ -507,13 +507,14 @@ void fn_8001931C(s32 name) {
  * a "CAR" entry exists whose requirement is met and not restricted. */
 #pragma push
 #pragma dont_inline on
-/* Scan the unlockable table for the "CAR" entry: return 0 when it exists, its value is met and it is within its unlock limits, else 1. */ s32 CheckCarUnlockStatus(void) {
+/* Returns 1 when no "CAR" unlockable entry is currently blocking; returns 0 if
+ * a "CAR" entry exists whose requirement is met and not restricted. */
+s32 CheckCarUnlockStatus(void) {
     s32 index = 0;
-    /* Return 0 if a "CAR" unlockable entry exists, is met, and is unrestricted. */
     while (index < getUnlockableCount()) {
-        void *entry = getUnlockableEntry(index);
-        if (stricmp(*(const char **)entry, sCarUnlockableName) == 0) {
-            if (getUnlockableValue(((s32 *)entry)[1]) != 0 && isUnlockableWithinLimits(((s32 *)entry)[1]) == 0) {
+        UnlockableEntry *entry = (UnlockableEntry *)getUnlockableEntry(index);
+        if (stricmp(entry->category, sCarUnlockableName) == 0) {
+            if (getUnlockableValue((s32)entry->name) != 0 && isUnlockableWithinLimits((s32)entry->name) == 0) {
                 return 0;
             }
         }
