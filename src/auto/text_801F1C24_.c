@@ -1348,7 +1348,7 @@ int fn_801F394C(int object, int deleteFlag) {
     return object;
 }
 
-void fn_801F398C(void *unused, int arg1) {
+void sunIntensityByteSwap(void *unused, int arg1) {
     /* Byte-swap four 4-byte words at offset 0x2C of the given object. */
     extern int *fn_801F1CE8(int);
     unsigned char *data = (unsigned char *)fn_801F1CE8(arg1);
