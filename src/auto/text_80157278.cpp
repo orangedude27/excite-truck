@@ -3812,17 +3812,17 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
 #pragma pop
 /* If +0x264 is set, updates via finalizeBonusAccumulator with the adjusted param; then if the
    last entry's id is valid and state/mode checks pass, triggers event 6. */
-extern "C" void endRingsBonus(void* self, void* param) {
-    void* paramCopy = param;
-    noopTrackerPreHook(&paramCopy);
-    if (*(s32*)((u8*)self + 0x264) > 0) {
-        ((f32 (*)(void*, void*))finalizeBonusAccumulator)(self, paramCopy);
+/* End the rings bonus: run the pre-hook, finalize the banked value when active, and bank the last record's scored count into the "rings" lifetime counter (event 6) for single-player runs that are not replay playback. */ extern "C" void endRingsBonus(void* tracker, void* player) {
+    void* hookedPlayer = player;
+    noopTrackerPreHook(&hookedPlayer);
+    if (*(s32*)((u8*)tracker + 0x264) > 0) {
+        ((f32 (*)(void*, void*))finalizeBonusAccumulator)(tracker, hookedPlayer);
     }
-    void* entries = *(void**)((u8*)self + 8);
-    void* lastEntry = (void*)((s32)entries + (*(s32*)((u8*)self + 0xC) - 1) * 0x38);
-    s32 entryId = *(s32*)((u8*)lastEntry + 4);
-    if (entryId > 0 && getRecordPlayerCount() == 1 && *(s32*)((u8*)param + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
-        addPendingCounterValue(6, entryId);
+    void* records = *(void**)((u8*)tracker + 8);
+    void* lastRecord = (void*)((s32)records + (*(s32*)((u8*)tracker + 0xC) - 1) * 0x38);
+    s32 scoredCount = *(s32*)((u8*)lastRecord + 4);
+    if (scoredCount > 0 && getRecordPlayerCount() == 1 && *(s32*)((u8*)player + 0x1F0) == 0x50 && isReplayPlayback() == 0) {
+        addPendingCounterValue(6, scoredCount);
     }
 }
 
