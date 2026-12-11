@@ -8,7 +8,7 @@ extern void *gCarStateTable;
 extern s32 gCarStateCount;
 extern void freeNewArrayBlock(s32);
 extern void *operatorNewArray(s32, const char *);
-extern void fn_8027974C(void);
+extern void initCarStateEntries(void);
 extern void fn_802795E8();
 extern void Abend_Log(const char *, ...);
 extern char lbl_80347818[];
@@ -106,7 +106,7 @@ void *arg0;
     p[14] = 0x80;
 }
 #pragma opt_propagation reset
-void fn_8027974C(void) {
+void initCarStateEntries(void) {
     /* Call fn_802795E8 for each 0x2B8-byte entry in the array at gCarStateTable
      * (count gCarStateCount), passing a pointer 4 bytes into each entry. */
     s32 entryOffset;
@@ -143,7 +143,7 @@ void createCarStateTable(s32 *vehicleIds, s32 vehicleCount) {
         vehicleId = *vehicleIds;
         ((CarStateEntry *)entry)->vehicleId = vehicleId;
     }
-    fn_8027974C();
+    initCarStateEntries();
 }
 #pragma pop
 void fn_80279848(void) {
