@@ -349,7 +349,7 @@ int getMemCardSaveImageSize(void) {
     return (total + 0x1FFF) & 0xFFFFE000;
 }
 /* Finds the index of a memcard record matching (arg0,arg1,arg2); logs and returns -1 on mismatch. */
-/* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int findMemCardChunk(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
+/* Find the registered memory-card chunk matching id/format/size; a matching id with a wrong format or size logs a message and returns -1. */ /* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int findMemCardChunk(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
     unsigned char *chunkEntry = gMemCardChunkTable;
     int chunkCount = gMemCardChunkCount;
     int chunkIndex = 0;
