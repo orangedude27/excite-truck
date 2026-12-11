@@ -70,8 +70,8 @@ static inline void DispatchList_RemoveAt1(int index) {
 /* Take an object out of the first listener list, the counterpart of fn_801D0590:
  * find it, then let the list's last entry move into the slot it frees.  An
  * object that is not in the list is left alone. */
-void removeFromDispatchList(void *obj) {
-    int index = DispatchList_Find1(obj);
+/* Removes an object from the first listener list (counterpart of its add function): finds it and moves the list's last entry into the freed slot; an object not in the list is left alone. */ void removeFromDispatchList(void *object) {
+    int index = DispatchList_Find1(object);
     if (index == -1) return;
     DispatchList_RemoveAt1(index);
 }
