@@ -147,7 +147,7 @@ extern s32 sTimelineEntryTable;
 extern s32 sCurrentDebugMatrix[12];
 extern s32 lbl_804381F0[12];
 extern s32 sCapturedMatrix[12];
-extern f32 lbl_8056296C;
+extern f32 sOneFloat;
 extern f32 sCurrentGameTime;
 extern const f32 lbl_80562970;
 extern f32 cos(f32);
@@ -166,14 +166,14 @@ extern s32 sPendingBannerState[3];
 extern f32 s_floatEpsilon[];
 extern double mslSqrt(float);
 extern void fn_8012F57C(float *, float *, float *, float);
-extern f32 lbl_8056296C, lbl_80562974;
+extern f32 sOneFloat, lbl_80562974;
 static inline void mtx_to_quat(float m[3][3], float *q) {
     register float *dst asm("r31");
     float sum = m[0][0] + m[1][1] + m[2][2];
     float inv, q3, q0, q1, q2, sn;
     int i, j, k;
     if (sum > lbl_80562970) {
-        sn = (float)mslSqrt(lbl_8056296C + sum);
+        sn = (float)mslSqrt(sOneFloat + sum);
         inv = lbl_80562974 / sn;
         q3 = lbl_80562974 * sn;
         q0 = inv * (m[1][2] - m[2][1]);
@@ -187,7 +187,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
         if (m[2][2] > m[i][i]) i = 2;
         j = (i + 1) % 3;
         k = (j + 1) % 3;
-        sn = (float)mslSqrt(lbl_8056296C + (m[i][i] - (m[j][j] + m[k][k])));
+        sn = (float)mslSqrt(sOneFloat + (m[i][i] - (m[j][j] + m[k][k])));
         inv = lbl_80562974 / sn;
         q3 = lbl_80562974 * sn;
         q0 = inv * (m[j][k] - m[k][j]);
@@ -199,7 +199,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
 #pragma scheduling invalid_target
 f32 floatPow(s32 count, f32 factor) {
     // Return factor^count for non-negative count (accumulates from 1.0f).
-    f32 result = lbl_8056296C;
+    f32 result = sOneFloat;
     s32 i;
 
     for (i = 0; i < count; i++) {
@@ -645,7 +645,7 @@ void fn_801C4B74(void) {
 #define sTimeBase       lbl_8055E7E4
 #define sDebugEnabled   sDebugModeEnabled
 #define sPendingFlag    lbl_8055E7E9
-#define sFloatOne       lbl_8056296C
+#define sFloatOne       sOneFloat
 #define sTimerInactive  lbl_80562994
 #define sHalfPi         lbl_805629A8
 #define sOverlayParams  bss_00
@@ -810,7 +810,7 @@ __repair_literal = 4;
     }
     pl = &place;
     liftBase = lbl_805629B0;
-    one = lbl_8056296C;
+    one = sOneFloat;
     minDot = lbl_805629AC;
     while (wait == 0 && lbl_8055E7F4 < sTimelineEntryCount) {
         rec = (u8 *)sTimelineEntryTable + lbl_8055E7F4 * 0x30c;
@@ -1052,7 +1052,7 @@ void fn_801C56AC(void)
     return;
   }
   cfg = lbl_80437E30;
-  c6C = lbl_8056296C;
+  c6C = sOneFloat;
   c70 = lbl_80562970;
   c90 = lbl_80562990;
   cB4 = lbl_805629B4;
@@ -1072,7 +1072,7 @@ void fn_801C56AC(void)
     }
     var_f23 = *((float *) (cfg + 8));
     fn_8018ADCC(obj, lbl_80562970);
-    fn_8018ADC4(obj, lbl_8056296C);
+    fn_8018ADC4(obj, sOneFloat);
     fn_8018ADEC(obj);
     setTruckSteerValue(obj, lbl_80562970);
     vobj = ((void *(*)()) (*((void ***) fn_801B2ED0(i)))[6])();
@@ -1202,7 +1202,7 @@ void fn_801C56AC(void)
       s32 _t = *((s32 *) (cfg + 0));
       if (_t == 5)
       {
-        fn_8018ADB4(obj, lbl_8056296C);
+        fn_8018ADB4(obj, sOneFloat);
         fn_8018ADBC(obj, lbl_80562970);
         {
           float x;
@@ -1246,9 +1246,9 @@ void fn_801C56AC(void)
       else
       {
         fn_8018ADB4(obj, lbl_80562970);
-        fn_8018ADBC(obj, lbl_8056296C);
+        fn_8018ADBC(obj, sOneFloat);
         fn_8018ADCC(obj, lbl_80562970);
-        fn_8018ADC4(obj, lbl_8056296C);
+        fn_8018ADC4(obj, sOneFloat);
         fn_8018ADEC(obj);
       }
     }
@@ -1413,7 +1413,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
         if (temp_f3 < var_f0) {
 
         } else {
-            var_f0 = lbl_8056296C;
+            var_f0 = sOneFloat;
             if (temp_f3 > var_f0) {
 
             } else if (temp_f3 > lbl_80562970) {
@@ -1466,13 +1466,13 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
     vectorTemp.axis[2] = (*(f32 *)((char *)(state) + 0x4C)) * var_f29;
     temp_f1_2 = PSVECMag((Vec *)&vectorTemp.axis[0]);
     if (temp_f1_2 > lbl_805629A0) {
-        temp_f4 = lbl_8056296C / temp_f1_2;
+        temp_f4 = sOneFloat / temp_f1_2;
         temp_f31 = temp_f4 * vectorTemp.axis[0];
         temp_f24 = temp_f4 * vectorTemp.axis[1];
         temp_f23 = temp_f4 * vectorTemp.axis[2];
         temp_f30 = (f32) sin(temp_f1_2);
         temp_f9 = (f32) cos(temp_f1_2);
-        temp_f0 = lbl_8056296C - temp_f9;
+        temp_f0 = sOneFloat - temp_f9;
         temp_f3_2 = temp_f30 * temp_f23;
         temp_f6_2 = temp_f0 * temp_f31;
         temp_f4_2 = temp_f24 * temp_f6_2;
@@ -1491,14 +1491,14 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
         matrixTemp.rotation[8] = temp_f9 + (temp_f0 * (temp_f23 * temp_f23));
     } else {
         matrixTemp.rotation[1] = lbl_80562970;
-        matrixTemp.rotation[0] = lbl_8056296C;
+        matrixTemp.rotation[0] = sOneFloat;
         matrixTemp.rotation[2] = lbl_80562970;
         matrixTemp.rotation[3] = lbl_80562970;
-        matrixTemp.rotation[4] = lbl_8056296C;
+        matrixTemp.rotation[4] = sOneFloat;
         matrixTemp.rotation[5] = lbl_80562970;
         matrixTemp.rotation[6] = lbl_80562970;
         matrixTemp.rotation[7] = lbl_80562970;
-        matrixTemp.rotation[8] = lbl_8056296C;
+        matrixTemp.rotation[8] = sOneFloat;
     }
     if ((void *)arg0 != (void *)&matrixTemp.rotation[0]) {
         temp_f31_2 = dotProduct3((*(f32 *)((char *)(arg0) + 0)), matrixTemp.rotation[0], (*(f32 *)((char *)(arg0) + 0xC)), matrixTemp.rotation[1], (*(f32 *)((char *)(arg0) + 0x18)), matrixTemp.rotation[2]);
@@ -1556,14 +1556,14 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
         switch ((s32) (*(s32 *)((char *)(state) + 0x5C))) { /* irregular */
         case 0:
             matrixTemp.basis[1] = lbl_80562970;
-            matrixTemp.basis[0] = lbl_8056296C;
+            matrixTemp.basis[0] = sOneFloat;
             matrixTemp.basis[2] = lbl_80562970;
             matrixTemp.basis[3] = lbl_80562970;
-            matrixTemp.basis[4] = lbl_8056296C;
+            matrixTemp.basis[4] = sOneFloat;
             matrixTemp.basis[5] = lbl_80562970;
             matrixTemp.basis[6] = lbl_80562970;
             matrixTemp.basis[7] = lbl_80562970;
-            matrixTemp.basis[8] = lbl_8056296C;
+            matrixTemp.basis[8] = sOneFloat;
             matrixTemp.basis[9] = lbl_80562970;
             matrixTemp.basis[10] = lbl_80562970;
             matrixTemp.basis[11] = lbl_80562970;
@@ -1662,7 +1662,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
             if (var_f23 < var_f0_2) {
 
             } else {
-                var_f0_2 = lbl_8056296C;
+                var_f0_2 = sOneFloat;
                 if (var_f23 > var_f0_2) {
 
                 } else if (var_f23 > lbl_80562970) {
@@ -2275,7 +2275,7 @@ void fn_801C7C04(void) {
     case 0:
         c[0] = *(f32 *)(base + 0x6F8); c[1] = sp[2];
         *(f32 *)(obj + 0x218) = c[0]; *(f32 *)(obj + 0x21C) = c[1];
-        g[0] = lbl_80562970; g[1] = lbl_8056296C;
+        g[0] = lbl_80562970; g[1] = sOneFloat;
         d[0] = *(f32 *)(base + 0x710); d[1] = ep[2];
         *(f32 *)(obj + 0x224) = d[0] - (f32)(f64)*(f32 *)(base + 0x6F8);
         *(f32 *)(obj + 0x228) = d[1] - *(f32 *)(obj + 0x21C);
@@ -2284,15 +2284,15 @@ void fn_801C7C04(void) {
         a[0] = e[0] - f[0]; a[1] = e[1] - f[1];
         q = g; p = a;
         len = a[0]*a[0] + a[1]*a[1];
-        if (!((f32)__fabs((f64)(len-lbl_8056296C)) <= s_floatEpsilon[0])) {
+        if (!((f32)__fabs((f64)(len-sOneFloat)) <= s_floatEpsilon[0])) {
             i[0] = a[0]; i[1] = a[1];
-            scale = lbl_8056296C / (f32)mslSqrt(len);
+            scale = sOneFloat / (f32)mslSqrt(len);
             i[0] *= scale; i[1] *= scale; p = i;
         }
         len = g[1]*g[1] + g[0]*g[0];
-        if (!((f32)__fabs((f64)(len-lbl_8056296C)) <= s_floatEpsilon[0])) {
+        if (!((f32)__fabs((f64)(len-sOneFloat)) <= s_floatEpsilon[0])) {
             h[0] = g[0]; h[1] = g[1];
-            scale = lbl_8056296C / (f32)mslSqrt(len);
+            scale = sOneFloat / (f32)mslSqrt(len);
             h[0] *= scale; h[1] *= scale; q = h;
         }
         *(f32 *)(obj + 0x220) = (f32)atan2Thunk(p[0]*q[1]-q[0]*p[1], p[0]*q[0]+p[1]*q[1]);
@@ -3491,7 +3491,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
         trace = *(f32 *)(record + 0x18) + *(f32 *)(record + 0x28);
         trace = *(f32 *)(record + 0x38) + trace;
         if (trace > lbl_80562970) {
-            root = (f32)mslSqrt(lbl_8056296C + trace);
+            root = (f32)mslSqrt(sOneFloat + trace);
             quatBuf[3] = lbl_80562974 * root;
             quatBuf[0] = (halfRoot = lbl_80562974 / root) * (rot[5] - rot[7]);
             quatBuf[1] = halfRoot * (rot[6] - rot[2]);
@@ -3504,7 +3504,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             if (m[2][2] > m[i][i]) i = 2;
             j = (i + 1) % 3;
             k = (j + 1) % 3;
-            root = (f32)mslSqrt(lbl_8056296C + (m[i][i] - (m[j][k] + m[k][j])));
+            root = (f32)mslSqrt(sOneFloat + (m[i][i] - (m[j][k] + m[k][j])));
             quat[i] = lbl_80562974 * root;
             halfRoot = lbl_80562974 / root;
             quat[3] = halfRoot * (m[j][k] - m[k][j]);
@@ -4133,9 +4133,9 @@ void fadeValueTowardMax(s32 *currentValue) {
 
     if ((u8)sDebugModeEnabled != 0) {
         elapsedTime = getEventElapsed();
-        if (elapsedTime < lbl_8056296C) {
+        if (elapsedTime < sOneFloat) {
             clampedValue = *currentValue;
-            scaledTime = lbl_805629C8 * (lbl_8056296C - elapsedTime);
+            scaledTime = lbl_805629C8 * (sOneFloat - elapsedTime);
             if (scaledTime < lbl_80562970) {
                 roundedValue = scaledTime - lbl_80562974;
             } else {
