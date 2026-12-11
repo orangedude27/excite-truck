@@ -8,10 +8,23 @@
 #define WPAD_ENCRYPT_REPORT OSReport
 #endif
 
-static u8 SEED;
-static u8 NUM_A;
-static u8 NUM_B;
-static u8 NUM_C;
+// PRNG state for the key-derivation tables (mirrors WPAD.c's wpadKeySeed/Mult/Add/Mod)
+static u8 encryptKeySeed;
+static u8 encryptKeyMult;
+static u8 encryptKeyAdd;
+static u8 encryptKeyMod;
+
+#define SEED encryptKeySeed
+#define NUM_A encryptKeyMult
+#define NUM_B encryptKeyAdd
+#define NUM_C encryptKeyMod
+#define base encryptKeyBase
+#define tb encryptTable
+#define base3 encryptKeyBase3rd
+#define tb3 encryptTable3rd
+#define random nextRandomByte
+#define ror rotateRight8
+#define rol rotateLeft8
 
 // clang-format off
 static u8 base[] = {
