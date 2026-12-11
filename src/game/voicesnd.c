@@ -201,7 +201,7 @@ int initVoiceMixer(void *mixer) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_8020A978(void *arg0) {
+extern "C" void stopAllVoiceSounds(void *arg0) {
     /* Stop every active voice sound in the mixer's 0x200-entry work buffer, then tick the SPU mixer. */
     class VoiceSndObj {
     public:
