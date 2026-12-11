@@ -25,7 +25,7 @@ long fn_8027B984(void *, long);
 long fn_8027BA24(void *);
 long fn_8027BAB8(void *);
 void fn_8027AF94(void *);
-void fn_8027B288(void *);
+void resetContainerEntries(void *);
 long releaseValueFile(long);
 long getContestContextValue(void);
 extern int fn_80204BB4(const char *);
@@ -302,7 +302,7 @@ unsigned char fn_8027B280(void *goal) {
 
 /* Resets all entries in a container's object array and clears its count/state
  * fields. */
-void fn_8027B288(void *container) {
+void resetContainerEntries(void *container) {
 #define Entry_reset fn_8027AF94
     long entryOffset = 0;
     long entryIndex = 0;
@@ -512,7 +512,7 @@ void destroyValueFileTable(void *container) {
     int index;
     if (*(int *)((char *)container + 4) != 0) {
         for (index = 0, elementOffset = 0; index < *(int *)((char *)container + 0xC); elementOffset += 0x1F4, index++) {
-            fn_8027B288((char *)*(void **)((char *)container + 8) + elementOffset);
+            resetContainerEntries((char *)*(void **)((char *)container + 8) + elementOffset);
         }
         elementOffset = 0;
         *(int *)((char *)container + 0xC) = 0;

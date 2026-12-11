@@ -111,7 +111,7 @@ void *fn_8027D304(void *arg0, int arg1) {
     return object;
 }
 
-void fn_8027B288(void *);
+void resetContainerEntries(void *);
 /* Destructor-like: set vtable, tear down base/effects array at +0x18/+0x24, optionally delete, and return this. */
 void *fn_8027D39C(void *thisPtr, int deleteFlags) {
     struct Local {
@@ -124,7 +124,7 @@ void *fn_8027D39C(void *thisPtr, int deleteFlags) {
     struct Local *obj = (struct Local *)thisPtr;
     if (thisPtr != 0) {
         obj->vtable = lbl_80347CC0;
-        fn_8027B288(obj);
+        resetContainerEntries(obj);
         if (&obj->field_18 != 0) {
             __array_delete((char *)obj + 0x24, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
             if (&obj->field_18 != 0) {
