@@ -4121,9 +4121,10 @@ void runPendingBannerMessages(void) {
     }
 }
 #pragma pop
-/* When the debug overlay is active, clamps/raises the value toward 255 based on remaining time from getEventElapsed(). */
-void fadeValueTowardMax(s32 *value) {
-    f32 currentTime;
+/* When debug mode is enabled, raise *currentValue toward 255 based on the time remaining
+ * (scaled from the event's elapsed time) since the event started. */
+void fadeValueTowardMax(s32 *currentValue) {
+    f32 elapsedTime;
     f32 scaledTime;
     f32 roundedValue;
     s32 intValue;
@@ -4131,10 +4132,10 @@ void fadeValueTowardMax(s32 *value) {
     s32 result;
 
     if ((u8)sDebugModeEnabled != 0) {
-        currentTime = getEventElapsed();
-        if (currentTime < lbl_8056296C) {
-            clampedValue = *value;
-            scaledTime = lbl_805629C8 * (lbl_8056296C - currentTime);
+        elapsedTime = getEventElapsed();
+        if (elapsedTime < lbl_8056296C) {
+            clampedValue = *currentValue;
+            scaledTime = lbl_805629C8 * (lbl_8056296C - elapsedTime);
             if (scaledTime < lbl_80562970) {
                 roundedValue = scaledTime - lbl_80562974;
             } else {
@@ -4148,7 +4149,7 @@ void fadeValueTowardMax(s32 *value) {
             if (clampedValue < 0xFF) {
                 result = clampedValue;
             }
-            *value = result;
+            *currentValue = result;
         }
     }
 }
