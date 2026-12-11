@@ -171,12 +171,12 @@ extern void shuffleList(void *);
 /* Build a shuffled list of every driver number that is not in the exclusion set:
  * walk the whole driver table, append each non-excluded driver's number to the
  * counted list (items pointer at +0, count at +4), then shuffle the result. */
-void buildNonExcludedDriverList(void *outList, s32 excludedDrivers) {
+/* Append every car-def number not in excludedList (a {count, values} list) to outList, then shuffle the result. */ void buildNonExcludedDriverList(void *outList, s32 excludedList) {
     s32 driverIndex = 0;
     while (driverIndex < getCarDefCount()) {
         DriverInfo *driver = (DriverInfo *)getCarDef(driverIndex);
         s32 driverNumber = driver->number;
-        if (isValueExcluded((void *)driverNumber, (s32 *)excludedDrivers) == 0) {
+        if (isValueExcluded((void *)driverNumber, (s32 *)excludedList) == 0) {
             s32 itemCount = *(s32 *)((char *)outList + 4);
             void *values = *(void **)outList;
             *(s32 *)((char *)outList + 4) = itemCount + 1;
