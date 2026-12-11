@@ -166,21 +166,21 @@ void *fn_801EAD6C(void *arg0, s32 arg1) {
     return arg0;
 }
 /* Dispatch a model/command request: if enabled (+0x70 != -1), build an optional parameter pair from +0x78 and submit via MRModel_SubmitInstanceAt. */
-void submitObjectModelInstance(void *arg0) {
-    s32 value;
-    s32 sp[2];
-    if (*(s32 *)((char *)arg0 + 0x70) == -1) {
+void submitObjectModelInstance(void *object) {
+    s32 partKey;
+    s32 keyParams[2];
+    if (*(s32 *)((char *)object + 0x70) == -1) {
         return;
     }
-    if (*(s32 *)((char *)arg0 + 0x78) == 0) {
-        value = 0;
+    if (*(s32 *)((char *)object + 0x78) == 0) {
+        partKey = 0;
     } else {
         fn_802DAC54();
-        sp[0] = *(s32 *)((char *)arg0 + 0x78);
-        sp[1] = -0x100;
-        value = fn_802C7A40(1, lbl_80488228, 0x50, 1, sp, 2);
+        keyParams[0] = *(s32 *)((char *)object + 0x78);
+        keyParams[1] = -0x100;
+        partKey = fn_802C7A40(1, lbl_80488228, 0x50, 1, keyParams, 2);
     }
-    MRModel_SubmitInstanceAt(*(s32 *)((char *)arg0 + 0x70), (char *)arg0 + 4, value, *(s32 *)((char *)arg0 + 0x74));
+    MRModel_SubmitInstanceAt(*(s32 *)((char *)object + 0x70), (char *)object + 4, partKey, *(s32 *)((char *)object + 0x74));
 }
 
 #pragma use_lmw_stmw off
