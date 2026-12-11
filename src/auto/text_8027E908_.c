@@ -2522,31 +2522,37 @@ void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
     return entry;
 }
 
-/* Destroys this object: installs its vtable pair, clears the active state pointer, frees
- * the owned field at +0x20, resets the embedded 3-word list at +0x40, and optionally
- * frees the object itself when arg1 > 0. */
-void *destroyUiListState(void *self, int shouldFree) {
-    void *base;
-    void *next;
-    void *ownedField;
-    if (self != 0) {
-        base = sUiListStateVtable;
-        next = (char *)base + 0x50;
-        *(void **)self = base;
-        *(void **)((char *)self + 4) = next;
+/* Destructor of the active UI list state: re-installs its vtable pair, clears the global
+ * active-state pointer, frees the owned field at +0x20, resets the embedded string list
+ * (buffer/count/capacity at +0x40) and, when shouldFree > 0, frees the object itself. */
+void *destroyUiListState(void *object, int shouldFree) {
+    struct UiListState {
+        void *vtable;       /* 0x00: sUiListStateVtable */
+        void *vtable2;      /* 0x04: sUiListStateVtable + 0x50 */
+        char pad08[0x18];
+        void *owned;        /* 0x20: freed here when non-null */
+        char pad24[0x1C];
+        void **entries;     /* 0x40: string buffer (up to 10 entries of 0x1E bytes) */
+        int count;          /* 0x44 */
+        int capacity;       /* 0x48 */
+    };
+    struct UiListState *self = (struct UiListState *)object;
+
+    if (object != 0) {
+        self->vtable = sUiListStateVtable;
+        self->vtable2 = (char *)sUiListStateVtable + 0x50;
         gActiveUiListState = 0;
-        ownedField = *(void **)((char *)self + 0x20);
-        if (ownedField != 0) fn_80128668(ownedField);
+        if (self->owned != 0) fn_80128668((int)self->owned);
         if ((unsigned int)self + 0x40 != 0) {
             if ((unsigned int)self + 0x40 != 0) {
-                *(int *)((char *)self + 0x40) = 0;
-                *(int *)((char *)self + 0x44) = 0;
-                *(int *)((char *)self + 0x48) = 0;
+                self->entries = 0;
+                self->count = 0;
+                self->capacity = 0;
             }
         }
-        if (shouldFree > 0) fn_80128668(self);
+        if (shouldFree > 0) fn_80128668((int)object);
     }
-    return self;
+    return object;
 }
 
 #pragma cplusplus on
