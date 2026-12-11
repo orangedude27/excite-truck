@@ -372,7 +372,7 @@ s32 fn_80263658(s32 object, s32 deleteFlag) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *fn_80263698(void *obj, s32 shouldDelete) {
+extern "C" void *destroySpeakerToggleWidget(void *obj, s32 shouldDelete) {
     /* Destructor-like cleanup for object with vtable at lbl_80346048, then lbl_80346120; optionally frees it. */
     struct VTable_80263698 {
         virtual void destroy(s32);
