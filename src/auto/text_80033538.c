@@ -222,21 +222,21 @@ void AXSetVoiceSampleAddress(void *voice, void *addr) {
     OSRestoreInterrupts(level);
 }
 
-void AXSetVoiceAdpcmParams(void *arg0, void *arg1) {
+/* Copy a 40-byte AXPBADPCM block (coefficients, gain, pred_scale, yn1/yn2) into the voice's parameter block at +0x1C0 and set AX_PBSYNC_ADPCM (0x10000); interrupts are disabled because the DSP reads the block. */ void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
     /* Copy 10 words from arg1 to arg0+0x1C0 and set a flag, with interrupts disabled. */
     int state;
     state = OSDisableInterrupts();
-    *(unsigned int *)((char *)arg0 + 0x1C0) = *(unsigned int *)arg1;
-    *(unsigned int *)((char *)arg0 + 0x1C4) = *(unsigned int *)((char *)arg1 + 4);
-    *(unsigned int *)((char *)arg0 + 0x1C8) = *(unsigned int *)((char *)arg1 + 8);
-    *(unsigned int *)((char *)arg0 + 0x1CC) = *(unsigned int *)((char *)arg1 + 0xC);
-    *(unsigned int *)((char *)arg0 + 0x1D0) = *(unsigned int *)((char *)arg1 + 0x10);
-    *(unsigned int *)((char *)arg0 + 0x1D4) = *(unsigned int *)((char *)arg1 + 0x14);
-    *(unsigned int *)((char *)arg0 + 0x1D8) = *(unsigned int *)((char *)arg1 + 0x18);
-    *(unsigned int *)((char *)arg0 + 0x1DC) = *(unsigned int *)((char *)arg1 + 0x1C);
-    *(unsigned int *)((char *)arg0 + 0x1E0) = *(unsigned int *)((char *)arg1 + 0x20);
-    *(unsigned int *)((char *)arg0 + 0x1E4) = *(unsigned int *)((char *)arg1 + 0x24);
-    *(unsigned int *)((char *)arg0 + 0x1C) |= 0x10000;
+    *(unsigned int *)((char *)vpb + 0x1C0) = *(unsigned int *)adpcm;
+    *(unsigned int *)((char *)vpb + 0x1C4) = *(unsigned int *)((char *)adpcm + 4);
+    *(unsigned int *)((char *)vpb + 0x1C8) = *(unsigned int *)((char *)adpcm + 8);
+    *(unsigned int *)((char *)vpb + 0x1CC) = *(unsigned int *)((char *)adpcm + 0xC);
+    *(unsigned int *)((char *)vpb + 0x1D0) = *(unsigned int *)((char *)adpcm + 0x10);
+    *(unsigned int *)((char *)vpb + 0x1D4) = *(unsigned int *)((char *)adpcm + 0x14);
+    *(unsigned int *)((char *)vpb + 0x1D8) = *(unsigned int *)((char *)adpcm + 0x18);
+    *(unsigned int *)((char *)vpb + 0x1DC) = *(unsigned int *)((char *)adpcm + 0x1C);
+    *(unsigned int *)((char *)vpb + 0x1E0) = *(unsigned int *)((char *)adpcm + 0x20);
+    *(unsigned int *)((char *)vpb + 0x1E4) = *(unsigned int *)((char *)adpcm + 0x24);
+    *(unsigned int *)((char *)vpb + 0x1C) |= 0x10000;
     OSRestoreInterrupts(state);
 }
 
