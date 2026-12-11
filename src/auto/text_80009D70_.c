@@ -6,7 +6,7 @@ extern void checkWeatherMatch(void) DECOMP_DONT_INLINE;
 extern void fn_8000A808(void);
 extern void fn_80128668(void*);
 extern void fn_80009DC8(void*);
-extern char *fn_80016474(s32);
+extern char *findCarDefById(s32);
 extern char *getVehicleByNumber(s32);
 extern s32 *fn_8001675C(s32, s32);
 extern s32 fn_80016804(s32, s32);
@@ -173,7 +173,7 @@ extern "C" void fn_80009DC8(void *arg0) {
     ListEntry_Cpp *p = list->items;
     s32 i;
     for (i = 0; i < count; p++, i++) {
-        char *a = fn_80016474(p->key);
+        char *a = findCarDefById(p->key);
         char *b = getVehicleByNumber(p->key2);
         s32 n;
         p->bits.raw = 0;

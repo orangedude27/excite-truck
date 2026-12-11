@@ -291,7 +291,7 @@ extern void *getCarRecord(s32);
 extern s32 getRealCarRecordCount(void);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_8055D5B4;
-extern s32 fn_80016474(s32);
+extern s32 findCarDefById(s32);
 extern f32 lbl_80560420;
 extern f32 lbl_80560424;
 extern f32 lbl_80560418;
@@ -383,7 +383,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     goto recordCheck;
 recordLoop:
     record = getCarRecord(index);
-    part = (void *)fn_80016474(*(s32 *)((u8 *)record + 0xAC));
+    part = (void *)findCarDefById(*(s32 *)((u8 *)record + 0xAC));
     *(u32 *)((u8 *)s.data + offset + 4) = *(u32 *)((u8 *)part + 0x50);
     part = *(void **)((u8 *)record + 8);
     if (part != 0) {

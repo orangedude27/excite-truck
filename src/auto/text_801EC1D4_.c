@@ -303,7 +303,7 @@ extern void WaitForNamedResource(char *);
 extern int fn_802792E4(char *);
 extern void fn_801EA59C(int, int, void *);
 extern void fn_801EAB80(void *, void *);
-extern void *fn_80016474(int, long *);
+extern void *findCarDefById(int, long *);
 extern void LoadBoolOptionValue(int, void *, void *);
 extern void fn_801EE0E0(void *, char *, int, int, char *);
 #pragma push
@@ -420,7 +420,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   loadResourceConfig(a0, a1, (int) (a2 + 0x44), (int) sp8);
   gCarEffectIdTable[*((int *) (a0 + 0x40))] = (long) a0;
   *((int *) (a1 + 0xE4)) = *((int *) (a0 + 0x48));
-  t = *((int *) (((char *) fn_80016474(*((int *) (a2 + 0x68)), gCarEffectIdTable)) + 0x50));
+  t = *((int *) (((char *) findCarDefById(*((int *) (a2 + 0x68)), gCarEffectIdTable)) + 0x50));
   *((int *) (a0 + 0x3EC)) = t;
   *((int *) (a1 + 0xE8)) = t;
   fn_801EAB80(a0, a1);

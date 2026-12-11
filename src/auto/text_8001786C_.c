@@ -252,7 +252,7 @@ void buildVehicleList(void *vehicleList, s32 exclusions) {
     shuffleList(vehicleList);
 }
 extern void *getVehicleByIndex(s32);
-extern void *fn_80016474(s32);
+extern void *findCarDefById(s32);
 extern void fn_80017D5C(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -287,7 +287,7 @@ void fn_80017C18(void *arg0, s32 *arg1)
   k = 0;
   while (k < arg1[0])
   {
-    object = fn_80016474(entry[1]);
+    object = findCarDefById(entry[1]);
     __repair_addr = (char *) (((char *) arg0) + 4);
     n = *((s32 *) __repair_addr);
     j = 0;

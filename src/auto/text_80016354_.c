@@ -9,7 +9,7 @@ extern unsigned char lbl_803577F0[];
 #define sBaseDrivers  lbl_803577F0 /* fixed DriverInfo table */
 #define DRIVER_SIZE   0x5C
 extern unsigned char lbl_80357960[];
-extern void *fn_80016474();
+extern void *findCarDefById();
 extern unsigned char *lbl_8055D540;
 extern unsigned char *sVehicleList;
 extern int stricmp(const char *, const char *);
@@ -84,7 +84,7 @@ void *getCarDef(int index) {
 }
 
 #pragma scheduling invalid_target
-void *fn_80016474(int id) {
+void *findCarDefById(int id) {
     /* Find 0x5C-byte entry by id at +0x04 in primary table, then fallback table; default to primary base. */
     unsigned char *entry;
     int i;
@@ -161,12 +161,12 @@ void* fn_800165D4(void) {
     return sVehicleCount;
 }
 
-/* The 0x5C-byte record whose id matches `id` (fn_80016474) holds, at +0x4C, the
+/* The 0x5C-byte record whose id matches `id` (findCarDefById) holds, at +0x4C, the
  * index of a 0xA8-byte entry; return that entry's address (getVehicleByIndex hands
  * out entries: the first sVehicleCount of them live in the dynamic table
  * sVehicleList, the rest in the static table lbl_80357960). */
 void *fn_800165DC(int id) {
-    return (void *)getVehicleByIndex(*(int *)((char *)fn_80016474(id) + 0x4C));
+    return (void *)getVehicleByIndex(*(int *)((char *)findCarDefById(id) + 0x4C));
 }
 
 int fn_80016604(const char *name) {
@@ -249,7 +249,7 @@ void *getDriverVehicle(int index) {
 extern void *lbl_8055D554;
 extern unsigned char lbl_803577F0[];
 extern unsigned char lbl_80357960[];
-extern void *fn_80016474();
+extern void *findCarDefById();
 /* Return the number of registered 0x5C-byte record entries held in lbl_8055D554
  * (the count used for the record table lbl_803577F0 and its companion tables). */
 void* getRecordEntryCount(void) {
@@ -276,10 +276,10 @@ int fn_80016804(int id, int index) {
 
 extern unsigned char lbl_803577F0[];
 extern unsigned char lbl_80357960[];
-extern void *fn_80016474();
+extern void *findCarDefById();
 void setupPlayerDriver(void *arg0, int arg1) {
     /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of lbl_803577F0 and reset its paired lbl_80357960 state. */
-    void *entry = fn_80016474((int)arg0);
+    void *entry = findCarDefById((int)arg0);
     *(void **)(lbl_803577F0 + arg1 * 0x5C + 4) = arg0;
     *(int *)(lbl_803577F0 + arg1 * 0x5C + 0x4C) = *(int *)((char *)entry + 0x4C);
     *(int *)(lbl_803577F0 + arg1 * 0x5C + 0x50) = *(int *)((char *)entry + 0x50);
