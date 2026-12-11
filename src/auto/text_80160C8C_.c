@@ -186,7 +186,7 @@ extern void *sUiManager;
 extern int drawEntryText(void);
 extern float lbl_8056185C;
 extern float sCurrentGameTime;
-extern float lbl_80561868;
+extern float kTipsViewDelay;
 extern int fn_80161BB8(void);
 extern unsigned char lbl_8032FCB0[];
 extern int gCarTable[];
@@ -2840,7 +2840,7 @@ extern "C" void updateTipsCamera(void *arg0) {
     float sp8;
 
     if (((Dummy_801638A0 *)arg0)->f7() != 0) {
-        if ((sCurrentGameTime - *((float *)((char *)arg0 + 0xC))) > lbl_80561868) {
+        if ((sCurrentGameTime - *((float *)((char *)arg0 + 0xC))) > kTipsViewDelay) {
             buildTipsViewMatrix(sp10, &sp8);
             Camera_SetViewMatrix(sp10, 0, sp8);
             queuePlayerGameOverride(0x15, -1);
