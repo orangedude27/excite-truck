@@ -333,7 +333,7 @@ void gxDrawDoneCallback(void) {
        processes queued depth queries, any other token is reported as unhandled. */
     extern unsigned long long KERNEL_GetTimeUs(void);
     extern float int64ToFloat(unsigned int, unsigned int);
-    extern void fn_802D3900(void);
+    extern void resolveZQueries(void);
     extern char lbl_8034BE20[];
     extern float lbl_8055D0B0, lbl_8055D0B4;
     extern unsigned int lbl_8055FD10, lbl_8055FD14;
@@ -356,7 +356,7 @@ void gxDrawDoneCallback(void) {
         previousSmoothedMs = lbl_8055D0B4;
         lbl_8055D0B0 = elapsedMs;
         lbl_8055D0B4 = elapsedMs + lbl_80564F84 * (previousSmoothedMs - elapsedMs);
-        fn_802D3900();
+        resolveZQueries();
         break;
     default:
         Abend_Panic(lbl_8034BE20, syncToken);
@@ -3373,7 +3373,7 @@ void gxCompositeAlphaOverlay(s32 tintColor) {
 
 // Depth queries, pool at 0x804C9984 (gZQueryPool). ZQueryPool_Allocate takes a free
 // query, fn_802D3A5C projects a world point into it (pixel x/y + its 24-bit
-// fixed point depth) and queues it for a depth read, and fn_802D3900 reads the
+// fixed point depth) and queues it for a depth read, and resolveZQueries reads the
 // depth back for every queued query. clearZQueryPool releases them all.
 typedef struct {
     int x;                 // +0x00 screen pixel column of the point
@@ -3419,7 +3419,7 @@ void clearZQueryPool(void) {
 // pixel, then empties the queue. GXInitLightDir (the draft's name for the GX
 // read helper in auto/text_8003DB9C.c) reads one word out of the GX read
 // window: *(volatile u32 *)(0xC8000000 + (1 << 22) + (row << 12) + (col << 2)).
-/* Resolve every queued depth query by reading the depth at its pixel, mark it visible if it is nearer, then clear the queue. */ void fn_802D3900(void) {
+/* Resolve every queued depth query by reading the depth at its pixel, mark it visible if it is nearer, then clear the queue. */ void resolveZQueries(void) {
     ZQueryPool *pool;
     ZQuery **slot;
     int count = 0;
