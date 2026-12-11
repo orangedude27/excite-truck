@@ -1293,15 +1293,20 @@ extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
     *(void**)self = &lbl_8032F2BC;
     *(s32*)((u8*)self + 0x10) = 10;
     *(s32*)((u8*)self + 0xC) = 0;
-    do {
+    loop_goto_1:
+    {
         memset(p, 0, 4);
         p += 0x38;
-    } while (p < (u8*)self + 0x244);
-    *(s32*)((u8*)self + 0x248) = 0;
+    }
+    if (p < (u8*)self + 0x244)
+    {
+        goto loop_goto_1;
     *(s32*)((u8*)self + 4) = arg2;
+    }
+    *(s32*)((u8*)self + 0x248) = 0;
+    *(s32*)((u8*)self + 0xC) = 0;
     ((Tail*)self)->field244 = arg1;
     *(s32*)((u8*)self + 0x268) = 0x40901;
-    *(s32*)((u8*)self + 0xC) = 0;
     *(f32*)((u8*)self + 0x24C) = 30.5f;
     *(f32*)((u8*)self + 0x250) = 1.0f;
     *(f32*)((u8*)self + 0x254) = 305.0f;
@@ -3604,7 +3609,7 @@ extern "C" void fn_8015CC6C(void* player, f32 gain) {
     *(f32*)((char*)player + 0x250) = gain;
 }
 
-extern "C" void fn_8015CC74(Unk801577F0* object) {
+extern "C" void resetBonusTrackerRecords(Unk801577F0* object) {
     f32 zero = 0.0f;
     s32 index = 0;
     s32 byteOffset = 0;
