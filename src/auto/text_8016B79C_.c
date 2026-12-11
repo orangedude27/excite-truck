@@ -1359,7 +1359,7 @@ outerTest:
 
 s32 fn_802BAA68(s32, void *);
 #pragma use_lmw_stmw off
-void fn_8016D5B8(void *controller) {
+void buildRingGemRenderObjects(void *controller) {
     u8 *ctrl = (u8 *)controller;
     u8 *setList;
     u8 *setEntries;
