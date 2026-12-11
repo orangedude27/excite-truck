@@ -884,14 +884,23 @@ revolution/WPAD/WPAD.c:
 revolution/WPAD/WPAD_donor.c:
 	.text       start:0x8005D4F0 end:0x8005E09C
 
+revolution/WPAD/WPAD_donor_3.c:
+	.text       start:0x8005E09C end:0x8005E298
+
 revolution/WPAD/WPAD_2.c:
-	.text       start:0x8005E09C end:0x800620BC
+	.text       start:0x8005E298 end:0x800620BC
 
 revolution/WPAD/WPAD_donor_2.c:
 	.text       start:0x800620BC end:0x800621F4
 
 revolution/WPAD/WPAD_3.c:
-	.text       start:0x800621F4 end:0x800684D0
+	.text       start:0x800621F4 end:0x80064F64
+
+revolution/WPAD/WPADHIDParser_donor.c:
+	.text       start:0x80064F64 end:0x800652E0
+
+revolution/WPAD/WPAD_4.c:
+	.text       start:0x800652E0 end:0x800684D0
 
 revolution/WPAD/WPADEncrypt_donor.c:
 	.text       start:0x800684D0 end:0x80068D68
@@ -939,7 +948,13 @@ revolution/BTE/bta_hh_act.c:
 	.text       start:0x80074A58 end:0x80075AA4
 
 auto/text_80075AA4.c:
-	.text       start:0x80075AA4 end:0x80076570
+	.text       start:0x80075AA4 end:0x80075C24
+
+revolution/BTE/bta_hh_act_donor.c:
+	.text       start:0x80075C24 end:0x80075D40
+
+auto/text_80075D40.c:
+	.text       start:0x80075D40 end:0x80076570
 
 revolution/BTE/bta_hh_main.c:
 	.text       start:0x80076570 end:0x80076AC4
@@ -948,7 +963,13 @@ revolution/BTE/bta_hh_utils.c:
 	.text       start:0x80076AC4 end:0x80076E70
 
 auto/text_80076E70.c:
-	.text       start:0x80076E70 end:0x80077DE8
+	.text       start:0x80076E70 end:0x80077CA4
+
+revolution/BTE/btm_acl_donor.c:
+	.text       start:0x80077CA4 end:0x80077D7C
+
+auto/text_80077D7C.c:
+	.text       start:0x80077D7C end:0x80077DE8
 
 revolution/BTE/btm_acl.c:
 	.text       start:0x80077DE8 end:0x80078310
@@ -984,7 +1005,13 @@ revolution/BTE/btm_pm.c:
 	.text       start:0x8007C830 end:0x8007D4C4
 
 auto/text_8007D4C4.c:
-	.text       start:0x8007D4C4 end:0x8007E2FC
+	.text       start:0x8007D4C4 end:0x8007DEF8
+
+revolution/BTE/btm_sco_donor.c:
+	.text       start:0x8007DEF8 end:0x8007E0A0
+
+auto/text_8007E0A0.c:
+	.text       start:0x8007E0A0 end:0x8007E2FC
 
 revolution/BTE/btm_sec.c:
 	.text       start:0x8007E2FC end:0x8007F588
@@ -1001,8 +1028,17 @@ auto/text_8008251C.c:
 revolution/BTE/gap_conn.c:
 	.text       start:0x80082744 end:0x80083210
 
+revolution/BTE/gap_utils_donor.c:
+	.text       start:0x80083210 end:0x800833E8
+
 auto/text_80083210.c:
-	.text       start:0x80083210 end:0x80086138
+	.text       start:0x800833E8 end:0x80084D0C
+
+revolution/BTE/hcicmds_donor.c:
+	.text       start:0x80084D0C end:0x80084EC8
+
+auto/text_80084EC8.c:
+	.text       start:0x80084EC8 end:0x80086138
 
 revolution/BTE/hidd_pm.c:
 	.text       start:0x80086138 end:0x80086468
@@ -1056,13 +1092,25 @@ revolution/BTE/rfc_l2cap_if_2.c:
 	.text       start:0x800911E0 end:0x800916D8
 
 auto/text_800916D8.c:
-	.text       start:0x800916D8 end:0x80094060
+	.text       start:0x800916D8 end:0x80092CEC
+
+revolution/BTE/rfc_port_fsm_donor.c:
+	.text       start:0x80092CEC end:0x80092DD4
+
+auto/text_80092DD4.c:
+	.text       start:0x80092DD4 end:0x80094060
 
 revolution/BTE/rfc_ts_frames.c:
 	.text       start:0x80094060 end:0x8009504C
 
 auto/text_8009504C.c:
-	.text       start:0x8009504C end:0x800985D8
+	.text       start:0x8009504C end:0x80097360
+
+revolution/BTE/sdp_discovery_donor.c:
+	.text       start:0x80097360 end:0x8009744C
+
+auto/text_8009744C.c:
+	.text       start:0x8009744C end:0x800985D8
 
 revolution/BTE/sdp_main.c:
 	.text       start:0x800985D8 end:0x80099144
