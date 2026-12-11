@@ -89,7 +89,7 @@ extern char lbl_80339CB4[];
 extern float lbl_80562E00, lbl_80562E04, lbl_80562E08;
 extern unsigned char lbl_8055AF24;
 extern void fn_80206464();
-extern void fn_8020646C(long, long);
+extern void setSoundGroupTableEntry(long, long);
 extern void fn_801E7984();
 extern char lbl_8055EB11;
 extern long lbl_80487CF0[];
@@ -109,11 +109,11 @@ void fn_801E78D8(long scene) {
     long recordIndex;
     objectCount = getRecordEntryCount();
     fn_80206464();
-    for (slot = 0; slot < objectCount; slot++) fn_8020646C(slot, -1);
+    for (slot = 0; slot < objectCount; slot++) setSoundGroupTableEntry(slot, -1);
     records = (unsigned char *)scene + 0x20;
     record = records;
     for (recordIndex = 0; recordIndex < *(long *)(records + 0x3C0); record += 0x78, recordIndex++) {
-        if (((struct Rec78 *)record)->tag == 0x50) fn_8020646C(((struct Rec78 *)record)->c70 & 3, recordIndex);
+        if (((struct Rec78 *)record)->tag == 0x50) setSoundGroupTableEntry(((struct Rec78 *)record)->c70 & 3, recordIndex);
     }
 }
 
