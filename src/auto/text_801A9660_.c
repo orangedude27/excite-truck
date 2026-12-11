@@ -1281,7 +1281,7 @@ void activateObstacleWithEvent(void *self, int **event) {
         gFrameCount > 1) {
         while (peer != self) {
             *(unsigned char *)((char *)peer + 0x223) = 0;
-            ((struct Dummy_801ABFF8 *)event)->f0(peer);
+            ((struct ObstacleEventSink *)event)->f0(peer);
             peer = *(void **)((char *)peer + 0x224);
         }
         *(unsigned char *)((char *)self + 0x223) = 0;
