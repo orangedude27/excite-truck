@@ -1334,15 +1334,15 @@ extern char lbl_8032FF8C[];
 extern char lbl_8032FFC4[];
 #pragma push
 #pragma processor 750
-void warnPlayerCannotFinish(float arg0) {
+/* Once per session, log an "orbit" warning when the remaining time is under the turtle threshold and the projected finish time (target progress minus current, over the rate threshold) exceeds it. */ void warnPlayerCannotFinish(float remainingTime) {
     /* Warn once if the player cannot possibly finish within the given remaining time
      * (based on orbit/turtle timing thresholds in lbl_8042FE38 and current progress). */
-    float temp_f31;
-    if (!lbl_8055E32B && arg0 < *(float *)((char *)&lbl_8042FE38 + 0x5C)) {
-        temp_f31 = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&lbl_8042FE38 + 0x60);
-        if (temp_f31 > arg0) {
+    float projectedFinishTime;
+    if (!lbl_8055E32B && remainingTime < *(float *)((char *)&lbl_8042FE38 + 0x5C)) {
+        projectedFinishTime = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&lbl_8042FE38 + 0x60);
+        if (projectedFinishTime > remainingTime) {
             Abend_Log(lbl_8032FF8C);
-            Abend_Log(lbl_8032FFC4, arg0, temp_f31);
+            Abend_Log(lbl_8032FFC4, remainingTime, projectedFinishTime);
             lbl_8055E32B = 1;
         }
     }
