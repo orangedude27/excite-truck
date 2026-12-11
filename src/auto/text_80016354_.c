@@ -125,28 +125,28 @@ int getVehicleByIndex(int index) {
 }
 
 #pragma scheduling invalid_target
-void *getVehicleByNumber(int id) {
-    /* Find 0xA8-byte entry by id at +0x04 in primary table, then fallback table; default to fallback base. */
-    unsigned char *entry;
-    unsigned char *base;
-    int i;
-    int j;
-    for (i = 0, entry = sBaseVehicleTable; i < (int)gBaseEntryCount; entry += 0xA8, i++) {
-        if (id == *(int *)(entry + 4)) {
-            return sBaseVehicleTable + i * 0xA8;
+/* Return the VehicleInfo (0xA8-byte record) whose number (+0x04) is `vehicleNumber`:
+ * search the fixed base table first, then the dynamic table, defaulting to the
+ * first dynamic record. */
+void *getVehicleByNumber(int vehicleNumber) {
+    unsigned char *baseRecord;
+    int recordIndex;
+    for (recordIndex = 0, baseRecord = sBaseVehicleTable; recordIndex < (int)gBaseEntryCount; baseRecord += 0xA8, recordIndex++) {
+        if (vehicleNumber == *(int *)(baseRecord + 4)) {
+            return sBaseVehicleTable + recordIndex * 0xA8;
         }
     }
     {
-        unsigned char *fallbackEntry;
-        unsigned char *fallbackBase;
-        int k = 0;
-        fallbackEntry = fallbackBase = gVehicleInfoList;
-        for (k = 0; k < (int)gVehicleInfoCount; fallbackEntry += 0xA8, k++) {
-            if (id == *(int *)(fallbackEntry + 4)) {
-                return fallbackBase + k * 0xA8;
+        unsigned char *dynamicRecord;
+        unsigned char *dynamicBase;
+        int dynamicIndex = 0;
+        dynamicRecord = dynamicBase = gVehicleInfoList;
+        for (dynamicIndex = 0; dynamicIndex < (int)gVehicleInfoCount; dynamicRecord += 0xA8, dynamicIndex++) {
+            if (vehicleNumber == *(int *)(dynamicRecord + 4)) {
+                return dynamicBase + dynamicIndex * 0xA8;
             }
         }
-        return fallbackBase;
+        return dynamicBase;
     }
 }
 #pragma scheduling on
