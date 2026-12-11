@@ -62,7 +62,7 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 extern int loadParticleEmitter(void);
 extern int getChunkSys(void);
 extern int findEmitterIdByName(unsigned char *);
-extern char lbl_8034983C[];
+extern char kSysName[];
 extern char lbl_80349848[];
 extern int gEmitterRecordAllocator[];
 extern float lbl_805646B4;
@@ -398,7 +398,7 @@ extern "C" void initTrackEffectEmitter(void *arg0, unsigned char *arg1) {
     Obj *obj = (Obj *)arg1;
 
     if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)arg0, (int)arg1) != 0) {
-        obj->set((const char *)&lbl_8034983C);
+        obj->set((const char *)&kSysName);
         *(int *)((char *)arg0 + 4) = loadParticleEmitter();
         *(unsigned char *)((char *)arg0 + 8) = obj->getBool((const char *)&lbl_80349848, 0);
     } else {
@@ -431,7 +431,7 @@ extern "C" void fn_8029F5C8(void *out, unsigned char *config) {
     };
     Obj *configObj = (Obj *)config;
     if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)out, (int)config) != 0) {
-        configObj->set((const char *)&lbl_8034983C);
+        configObj->set((const char *)&kSysName);
         *(int *)((char *)out + 4) = getChunkSys();
         *(float *)((char *)out + 8) = configObj->getFloat(0.0f, (const char *)&lbl_8055CAE8);
     } else {
@@ -641,7 +641,7 @@ done:
 
     *(int *)entry = foundId;
     *(unsigned char *)(entry + 0x2e) = obj->getBool(lbl_80349890, 0);
-    *(int *)(entry + 0x28) = fn_8029FE6C(obj->name(lbl_8034983C));
+    *(int *)(entry + 0x28) = fn_8029FE6C(obj->name(kSysName));
 
     pos = obj->getVec(lbl_8055CB58);
     *(float *)(entry + 4) = pos.x;
