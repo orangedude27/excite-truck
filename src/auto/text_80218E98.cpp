@@ -1707,17 +1707,20 @@ extern "C" void fn_8021A8A8(void *widget) {
         UiGroup_SetCurrentWidget(*(s32 *)((u8 *)widget + 0x2C), widget);
 }
 
-extern "C" void updateCursorIconSelection(void *arg0, s32 arg1) {
-    /* Apply a fade-in or fade-out to the sound slots for the object's current sound ID, then perform a final virtual callback. */
-    s32 soundId = *(s32 *)((u8 *)arg0 + 0x258);
-    if (*(s32 *)*(s32 **)((u8 *)arg0 + 0x254) == soundId) {
-        UIWindow_ShowGroupImpl(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
-                    arg1 == 2 ? zeroScalar : highlightFadeSeconds);
+extern "C" void updateCursorIconSelection(void *widget, s32 mode) {
+    /* Cursor-icon override: show the icon's UI group (fade 0.3 s) while the menu
+       cursor still selects this entry, hide it otherwise; mode 2 switches
+       instantly.  Then run the base-class handler at vtable slot 0x84. */
+    CursorIconWidget *icon = (CursorIconWidget *)widget;
+    s32 cursorId = icon->cursorId;
+    if (*icon->cursor == cursorId) {
+        UIWindow_ShowGroupImpl(*(s32 *)((u8 *)widget + 0x2C), cursorId,
+                    mode == 2 ? zeroScalar : highlightFadeSeconds);
     } else {
-        UIWindow_HideGroupImpl(*(s32 *)((u8 *)arg0 + 0x2C), soundId,
-                    arg1 == 2 ? zeroScalar : highlightFadeSeconds);
+        UIWindow_HideGroupImpl(*(s32 *)((u8 *)widget + 0x2C), cursorId,
+                    mode == 2 ? zeroScalar : highlightFadeSeconds);
     }
-    ((VfObj *)arg0)->vf31();
+    ((VfObj *)widget)->vf31();
 }
 
 #pragma scheduling invalid_target
