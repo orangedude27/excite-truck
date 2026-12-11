@@ -941,35 +941,39 @@ void *MRollStatLabel_init(void *statLabel) {
     return statLabel;
 }
 
-void *MRollCarIcon_init(void *self, s32 id, s32 *valuePtr, s32 arg3) {
+/* Construct one player's roll-screen car icon: install the class's two vtables and the
+   shared base fields, copy *valuePtr, remember the id and the owning MRollPlayerData,
+   take the next instance id from sCarIconIdCounter, load the "caricona.art" art set
+   through ArtSetGet and zero the icon's float fields. */
+void *MRollCarIcon_init(void *icon, s32 id, s32 *valuePtr, s32 owner) {
     s32 nextId;
     s32 resource;
     float zero;
 
-    *(void **)((u8 *)self + 0xC) = sMRollCarIconVtable;
-    *(s32 *)((u8 *)self + 4) = -1;
-    *(u8 *)self = 0;
-    *((u8 *)self + 8) = 1;
-    *(s32 *)((u8 *)self + 0x24) = 0;
-    *(void **)((u8 *)self + 0x10) = sMRollCarIconVtable + 0x18;
-    *(s32 *)((u8 *)self + 0x28) = 0;
-    *(s32 *)((u8 *)self + 0x2C) = *valuePtr;
-    *(s32 **)((u8 *)self + 0x30) = valuePtr;
-    *(s32 *)((u8 *)self + 0x34) = id;
-    *(s32 *)((u8 *)self + 0x38) = arg3;
+    *(void **)((u8 *)icon + 0xC) = sMRollCarIconVtable;
+    *(s32 *)((u8 *)icon + 4) = -1;
+    *(u8 *)icon = 0;
+    *((u8 *)icon + 8) = 1;
+    *(s32 *)((u8 *)icon + 0x24) = 0;
+    *(void **)((u8 *)icon + 0x10) = sMRollCarIconVtable + 0x18;
+    *(s32 *)((u8 *)icon + 0x28) = 0;
+    *(s32 *)((u8 *)icon + 0x2C) = *valuePtr;
+    *(s32 **)((u8 *)icon + 0x30) = valuePtr;
+    *(s32 *)((u8 *)icon + 0x34) = id;
+    *(s32 *)((u8 *)icon + 0x38) = owner;
 
     nextId = sCarIconIdCounter;
-    *(s32 *)((u8 *)self + 0x3C) = nextId;
+    *(s32 *)((u8 *)icon + 0x3C) = nextId;
     sCarIconIdCounter = nextId + 1;
 
     resource = ((s32 (*)(char *))ArtSetGet)(sCarIconArtName);
     zero = gZeroF32;
-    *(s32 *)((u8 *)self + 0x44) = resource;
-    *(float *)((u8 *)self + 0x58) = zero;
-    *(float *)((u8 *)self + 0x54) = zero;
-    *(u8 *)((u8 *)self + 0x5C) = 0;
+    *(s32 *)((u8 *)icon + 0x44) = resource;
+    *(float *)((u8 *)icon + 0x58) = zero;
+    *(float *)((u8 *)icon + 0x54) = zero;
+    *(u8 *)((u8 *)icon + 0x5C) = 0;
 
-    return self;
+    return icon;
 }
 
 /* If a pending result flag is set, copy its value to outResult and return 1; otherwise return 0. */
