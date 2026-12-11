@@ -180,7 +180,7 @@ extern "C" void fn_80013DF0(s32 screen) {
 /* Look up the lap-number element of screen `screen`'s race HUD layout: the
    widescreen body element when the display is in widescreen mode, the plain lap
    denominator in 4:3. Returns the layout's 0x20-byte element entry, or 0. */
-extern "C" void *findLapNumberElement(s32 screen) {
+/* Look up the lap-number element of a screen's race HUD layout: "lap_body_1_ws" in widescreen mode, "lap_denominator" in 4:3. */ extern "C" void *findLapNumberElement(s32 screen) {
     class RaceOvrLayout {
     public:
         virtual void method0x8();              /* 0x8 */
