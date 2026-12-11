@@ -512,8 +512,9 @@ void *fn_801B3B70(void *self) {
     return self;
 }
 #pragma scheduling reset
-/* Destroys the object, releases its owned child at offset 0x1C, and optionally frees it. */
-/* Destructor for a collision-sound slot: reinstall its vtable, destroy the owned child at +0x1C (via VTable_801B3C98::destroy), and free the slot itself with fn_80128668 (freeCppObject) when shouldFree is set. */ void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
+/* Destroys a collision-sound pool slot: reinstalls its vtable, destroys the owned child at
+   offset 0x1C through the child's vtable, and frees the slot (operator delete) when shouldFree > 0. */
+void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
     if (obj != NULL) {
         if (obj != NULL) {
             void* ownedChild = *(void**)((u8*)obj + 0x1C);
@@ -525,7 +526,7 @@ void *fn_801B3B70(void *self) {
             }
         }
         if (shouldFree > 0)
-            fn_80128668(obj);
+            fn_80128668(obj); /* C++ operator delete; rename is blocked (see notes) */
     }
     return obj;
 }
