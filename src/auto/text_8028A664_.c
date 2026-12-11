@@ -1393,17 +1393,17 @@ void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
 /* Allocate and initialize a shard-table object: allocate backing storage for 'count'
  * 0x28-byte entries, construct the array with shardNoOpConstructor, then store the array pointer,
  * current count (0), capacity, a "shard.tex" texture handle, and a derived float scale. */
-void *createShardSystem(void *arg0, s32 arg1) {
-    s32 count = arg1;
-    s32 size = arg1 * 0x28;
-    s32 memory = operatorNewArray(size + 0x10, shardTabAllocTag, size);
-    void *array = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(memory, (void *)&shardNoOpConstructor, 0, 0x28, count);
-    ((void **)arg0)[0] = array;
-    ((s32 *)arg0)[1] = 0;
-    ((s32 *)arg0)[2] = count;
-    ((s32 *)arg0)[3] = RegisterTextureByName((void *)&shardTexName, 0);
-    ((f32 *)arg0)[4] = (f32)mslLog2(shardScaleLogBase);
-    return arg0;
+void *createShardSystem(void *shardSystem, s32 entryCount) {
+    s32 numEntries = entryCount;
+    s32 entryBytes = entryCount * 0x28;
+    s32 storage = operatorNewArray(entryBytes + 0x10, shardTabAllocTag, entryBytes);
+    void *shardArray = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(storage, (void *)&shardNoOpConstructor, 0, 0x28, numEntries);
+    ((void **)shardSystem)[0] = shardArray;
+    ((s32 *)shardSystem)[1] = 0;
+    ((s32 *)shardSystem)[2] = numEntries;
+    ((s32 *)shardSystem)[3] = RegisterTextureByName((void *)&shardTexName, 0);
+    ((f32 *)shardSystem)[4] = (f32)mslLog2(shardScaleLogBase);
+    return shardSystem;
 }
 /* No-op constructor callback passed to the array builder constructNewArray when it allocates
  * the glass-shard array (0x28-byte entries): shards need no per-element initialization. */
