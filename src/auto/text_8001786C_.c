@@ -115,7 +115,7 @@ void fn_800178F8(s32 driverNum, s32 vehicleNum) {
  * driver record contributes its number and the number of the vehicle record it
  * is assigned to, each vehicle is checked for having a car class, and the
  * driver's alternate vehicle is re-applied when that override is switched on. */
-void fn_80017944(EntryPairList *list) {
+void buildBaseEntryList(EntryPairList *list) {
     register s32 driverCount;
     register s32 i;
     register s32 driverNum;
@@ -560,7 +560,7 @@ void buildEntrySelectionList(void* outList, s32 contextId) {
     extern void applyCarNameOverrides(void*, s32);
     extern void fn_8013C8B8(void);
     loadCarClassObjects();
-    fn_80017944(&baseList);
+    buildBaseEntryList(&baseList);
     extraCount = getEventTargetEntryCount(contextId) - baseList.driverCount;
     BuildEntryPairs((s32 *)&selectedList, extraCount & ~(extraCount >> 31), (s32 *)&baseList);
     memset(outList, 0, 0x48);
