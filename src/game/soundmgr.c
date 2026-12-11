@@ -617,7 +617,7 @@ extern "C" signed long fn_8020815C(void *arg0) {
 
 #pragma push
 #pragma inline_depth(0)
-extern "C" void fn_802082C0(void *soundMgr, void *classList) {
+extern "C" void SoundMgr_sortClassList(void *soundMgr, void *classList) {
     register signed long slotByteOffset;
     register signed long *nextItem;
     register signed long *insertSlot;
@@ -699,7 +699,7 @@ typedef struct SndClassList {
         case SNDCLASS_CRASH:
         case SNDCLASS_ENGINE_START:
         case SNDCLASS_WIND:
-            fn_802082C0(soundMgr, classList);
+            SoundMgr_sortClassList(soundMgr, classList);
             break;
         default:
             Abend_Panic(SNDMGR_INVALID_SOUNDCLASS_FMT, SNDMGR_FILE,
