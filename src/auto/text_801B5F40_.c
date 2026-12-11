@@ -113,13 +113,13 @@ static inline s32 GridCell(f32 v) {
 /* Returns the PhobList head for an object at pos with bounding radius: objects
    larger than one 20-unit grid cell go into the global bigphoblist (bigPhobList),
    and smaller ones go into the 100x100 XZ cell grid (phobGridLists). */
-s32 getPhobList(void *pos, f32 radius) {
+/* Return the phob list head for a bounding sphere: radius > 20 units goes to bigPhobList, otherwise the 100x100 XZ cell list. */ s32 getPhobList(void *position, f32 radius) {
     s32 cellX;
     s32 cellZ;
     if (radius > 20.0f)
         return bigPhobList;
-    cellX = GridCell(((f32 *)pos)[0]);
-    cellZ = GridCell(((f32 *)pos)[2]);
+    cellX = GridCell(((f32 *)position)[0]);
+    cellZ = GridCell(((f32 *)position)[2]);
     return phobGridLists + ((cellX + cellZ * 0x64) * 4);
 }
 
