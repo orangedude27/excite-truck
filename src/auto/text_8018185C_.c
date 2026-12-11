@@ -566,7 +566,7 @@ extern void fn_801BD808(void *);
 extern char lbl_803326F8[];
 extern int lbl_8055E4D0;
 /* Construct/init an object: initialize base state, install vtable, initialize per-instance data, and register it in the global instance list. */
-void *fn_80182010(void *object) {
+void *constructCarBase(void *object) {
     unsigned char *objectBytes = (unsigned char *)object;
     fn_8017B0B0();
     *(int **)objectBytes = (int *)lbl_803326F8;
@@ -988,7 +988,7 @@ extern void fn_802792EC(int);
 #pragma push
 #pragma cplusplus on
 /* Destructor of the car/game object whose vtable is lbl_803326F8: the
-   constructor fn_80182010 installs that vtable and files the instance in the
+   constructor constructCarBase installs that vtable and files the instance in the
    gCarTable[] list, of which lbl_8055E4D0 are alive.  Here the vtable goes
    back to this class, every registered listener is told the +0x1EC object is
    going away (fn_801D1100), the three sub-objects owned at +0x257C..+0x2584

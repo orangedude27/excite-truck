@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80182010(void);
+extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
@@ -112,7 +112,7 @@ void *constructNetCar(void *arg0) {
     char *current;
     void *handle;
 
-    fn_80182010();
+    constructCarBase();
     *(void **)arg0 = &sNetCarVTable;
     current = (char *)arg0 + 0x2708;
     end = (char *)arg0 + 0x272C;
@@ -138,7 +138,7 @@ extern void resetCarToSavedPose(void);
 extern void initCameraFields(void *);
 extern void fn_801A67B0(void *);
 extern void *KERNEL_GetTimeMs(void);
-extern void fn_80182010(void);
+extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);

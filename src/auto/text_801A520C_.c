@@ -26,7 +26,7 @@ void *getArenaMaster(void);
 void fn_80265D3C(void *);
 void destroyCarObject(void *, int);
 void fn_80128668(void *); /* operator delete: MemFreeRing(ptr, 3) on a new'd object */
-void fn_80182010(void);
+void constructCarBase(void);
 void fn_80182074(void);
 void fn_8018B09C(void);
 int fn_80265D38(void *, int);
@@ -36,7 +36,7 @@ extern float PSVECDotProduct(float *, float *);
 /* Constructor for the object whose vtable is lbl_80333C48: run the base constructor,
  * bind the subobject at +0x270C, then install the derived vtable and return self. */
 void *fn_801A520C(void *self, void *subobject) {
-    fn_80182010();
+    constructCarBase();
     *(void **)((char *)self + 0x270C) = subobject;
     *(void **)self = lbl_80333C48;
     return (void *)((char *)self + 0);

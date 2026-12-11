@@ -320,7 +320,7 @@ extern "C" void *createTrailerCar(void) {
        assign the next global index (lbl_8055E774), store in the object table
        (lbl_80436D28), and cache a per-object value from getRegisteredObject at 0x2754. */
     extern void *operatorNew(unsigned int, void *); /* allocate tagged memory */
-    extern void fn_80182010(void *);                /* base object constructor/init */
+    extern void constructCarBase(void *);                /* base object constructor/init */
     extern int getRegisteredObject(int);                    /* lookup/init by object index */
     extern char lbl_803369C0[];                     /* alloc tag string "trlr_car" */
     extern char lbl_803369D0[];                     /* trlr_car vtable */
@@ -335,7 +335,7 @@ extern "C" void *createTrailerCar(void) {
 
     car = operatorNew(0x2760, lbl_803369C0);
     if (car != 0) {
-        fn_80182010(car);
+        constructCarBase(car);
         vtable = lbl_803369D0;
         zeroFloat = lbl_80562750;
         *(void **)car = vtable;
