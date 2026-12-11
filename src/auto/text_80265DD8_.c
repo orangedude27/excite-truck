@@ -196,7 +196,7 @@ extern float lbl_80563C44;
 extern float lbl_80563C48;
 extern float lbl_80563C2C;
 extern float lbl_80563C34;
-extern float lbl_80563C4C;
+extern float FLOAT_MINUS_TWO_POINT_FIVE;
 extern float lbl_80563C50;
 extern float lbl_80563C98;
 extern char lbl_80499920[];
@@ -744,7 +744,7 @@ void fn_80267130(void *camera) {
     normalized = (*(float *)((char *)camera + 0x30) - 0.3926991f) / 0.78539812f;
     clamped = clamped < normalized ? clamped : normalized;
     clamped = clamped > FLOAT_ZERO ? clamped : FLOAT_ZERO;
-    *(float *)((char *)camera + 0x48) = FLOAT_THREE + clamped * lbl_80563C4C;
+    *(float *)((char *)camera + 0x48) = FLOAT_THREE + clamped * FLOAT_MINUS_TWO_POINT_FIVE;
     if (fn_80178CA4() == 1) normalized = FLOAT_ONE;
     else normalized = lbl_80563C50;
     *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * normalized;
@@ -1735,7 +1735,7 @@ void fn_80268B94(int frameIndex) {
 }
 
 extern char lbl_80499920[];
-extern float lbl_80563C44, lbl_80563C48, lbl_80563C2C, lbl_80563C34, lbl_80563C4C, lbl_80563C50;
+extern float lbl_80563C44, lbl_80563C48, lbl_80563C2C, lbl_80563C34, FLOAT_MINUS_TWO_POINT_FIVE, lbl_80563C50;
 extern float lbl_80563C98;
 extern int fn_80178CA4(void);
 #pragma dont_inline on
