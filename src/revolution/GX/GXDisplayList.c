@@ -31,6 +31,9 @@ static GXFifoObj OldCPUFifo;
     GXResetWriteGatherPipe();
 }
 
+/* End the active display list: save the display-list FIFO state back out, restore the previous CPU FIFO,
+   restore the saved GX state (keeping cpCtrlReg) if dlistSave was on, and return the queued FIFO byte
+   count only when the list did not wrap. */
 u32 GXEndDisplayList(void) {
     u8 wrap;
     BOOL enabled;
