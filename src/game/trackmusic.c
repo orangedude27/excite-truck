@@ -783,7 +783,7 @@ extern "C" void trackMusicShutdown(void) {
 #pragma dont_inline reset
 #pragma cplusplus off
 #pragma pop
-extern long fn_80009C84(void);
+extern long isSceneActive(void);
 extern unsigned char gTrackMusicListChanged;
 extern signed char gTrackMusicHoldSongChange, gTrackMusicMuted;
 extern long gTrackMusicHoldUntil, gTrackMusicCurrentSong;
@@ -795,7 +795,7 @@ void stopTrackMusic(void) {
     gTrackMusicListChanged = 0;
     gTrackMusicHoldSongChange = 0;
     gTrackMusicHoldUntil = 0;
-    if (fn_80009C84() == 0 && fn_801B85CC() == 0 &&
+    if (isSceneActive() == 0 && fn_801B85CC() == 0 &&
         gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(1)) {
         gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
         fn_802EC12C();
@@ -916,11 +916,11 @@ void trackMusicUpdate(unsigned char mute) {
     }
     gTrackMusicSongCount = songCount;
     overlayUp = 0;
-    if (isTipsOverlayShown() != 0 && fn_80009C84() == 0) {
+    if (isTipsOverlayShown() != 0 && isSceneActive() == 0) {
         overlayUp = 1;
     }
     sceneActive = 1;
-    if (fn_801B85CC() == 0 && fn_80009C84() == 0) {
+    if (fn_801B85CC() == 0 && isSceneActive() == 0) {
         sceneActive = 0;
     }
     if (gTrackMusicCurrentSong != -1) {

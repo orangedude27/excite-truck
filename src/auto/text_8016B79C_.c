@@ -2913,7 +2913,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
   return 0;
 }
 #pragma pop
-extern "C" s32 fn_80009C84(void);
+extern "C" s32 isSceneActive(void);
 extern "C" u8 *getLocalizedText(const char *);
 extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
@@ -3037,7 +3037,7 @@ extern "C" void fn_80170414(void *arg0) {
     temp_f1 = fn_801B306C();
     if (((s32) (*(u8 *)((char *)(arg0) + 0xA8)) == 0) && (temp_f1 < lbl_805619A8)) {
         (*(u8 *)((char *)(arg0) + 0xA8)) = 1U;
-        if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (getRecordPlayerCount() == 1) && (fn_80009C84() == 0)) {
+        if (((void *) (*(void **)((char *)(arg0) + 0xA4)) != 0) && (isChallengeTaskActive() == 0) && (getRecordPlayerCount() == 1) && (isSceneActive() == 0)) {
             temp_r3 = (*(void **)((char *)(arg0) + 0xA4));
             (*(s8 *)((char *)(temp_r3) + 0x49)) = 1;
             (*(s8 *)((char *)(temp_r3) + 0x4B)) = 0;

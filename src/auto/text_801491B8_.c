@@ -134,7 +134,7 @@ typedef struct { f32 m[12]; } Matrix801533E8;
 typedef struct { f32 pos[3]; f32 velocity[3]; s16 angle; s32 value; } Event80155700;
 extern u8 lbl_80559FB8[1];
 extern f32 lbl_8056172C, lbl_80561730;
-extern s32 fn_80009C84(void);
+extern s32 isSceneActive(void);
 extern void fn_801796EC(s32, void *, s32);
 extern void fn_8018A120(void *);
 extern void dispatchChallengeSubTask(s32, s32, s32);
@@ -3489,7 +3489,7 @@ void fn_80150BDC(void *arg0) {
     f29 = fn_801B306C();
     if (*(u8 *)(b + 0x450) == 0 && f29 < lbl_805616E4) {
         *(u8 *)(b + 0x450) = 1;
-        if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && fn_80009C84() == 0) {
+        if (*(void **)(b + 0x44C) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && isSceneActive() == 0) {
             void *p = *(void **)(b + 0x44C);
             *(s8 *)((char *)p + 0x49) = 1;
             *(s8 *)((char *)p + 0x4B) = 0;
@@ -5069,7 +5069,7 @@ extern "C" void fn_80154754(u8 *self) {
             if (!*(u8 **)(owner + 0x1244)) *(u8 **)(owner + 0x1244) = single;
             *(u8 **)(owner + 0x1254) = 0;
         }
-        tmp = fn_80009C84();
+        tmp = isSceneActive();
         kind = 2;
         if (tmp) kind = 0;
         if (*(void **)(owner + 0x125C)) {
@@ -5078,7 +5078,7 @@ extern "C" void fn_80154754(u8 *self) {
         c.slot[0xA8C] = c.zero;
         c.slot[0xA8D] = c.one;
         c.slot[0xA8E] = c.zero;
-        tmp = fn_80009C84();
+        tmp = isSceneActive();
         kind = 2;
         if (tmp) kind = 0;
         if (*(void **)(c.slot + 0xA90)) {
@@ -5579,7 +5579,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
             if (active) {
                 manager=*(u8 **)(k.self+0x448);
                 if (manager) {
-                    tmp=fn_80009C84();
+                    tmp=isSceneActive();
                     kind=2;
                     if (tmp) kind=0;
                     fn_80206750(*(u8 **)(k.self+0x448),k.index,kind);

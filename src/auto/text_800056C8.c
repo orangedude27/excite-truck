@@ -58,7 +58,7 @@ extern void getGameTimeSeconds(void *, void *);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
 extern void fn_800066B4(void *);
-extern s32 fn_80009C84(void);
+extern s32 isSceneActive(void);
 extern u8 lbl_8055D340[4];
 extern s32 fn_801CB844(void);
 extern s32 fn_801B8874(void);
@@ -882,7 +882,7 @@ void drawAwardsScreen(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (p[2] != p[1]) {
         *((s32 *)arg0 + 2) = *((s32 *)arg0 + 1);
-        p[3] = fn_80009C84() != 0 ? hudFrameTickMs : KERNEL_GetTimeMs();
+        p[3] = isSceneActive() != 0 ? hudFrameTickMs : KERNEL_GetTimeMs();
     }
     flushQueuedDrawing();
     switch (p[1]) {
@@ -1001,7 +1001,7 @@ extern "C" void fn_800066B4(void *arg0) {
     f = (f32)KERNEL_GetTimeMs();
     sin(lbl_80560150 * (lbl_80560154 * f));
     if (*(void **)((u8 *)arg0 + 0x1C) == 0) return;
-    if (fn_80009C84()) now = hudFrameTickMs;
+    if (isSceneActive()) now = hudFrameTickMs;
     else now = KERNEL_GetTimeMs();
     f = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
     if (f < lbl_8056015C) updateUiAnimationClock(1);
@@ -1650,7 +1650,7 @@ extern "C" void updateSessionCarInfo(void) {
     overlay = (s32 *)*(u32 *)((u8 *)lbl_8034EEB8 + 0x5C);
     if (overlay[2] != 3) {
         overlay[2] = 3;
-        if (fn_80009C84() != 0) {
+        if (isSceneActive() != 0) {
             startTick = hudFrameTickMs;
         } else {
             startTick = KERNEL_GetTimeMs();

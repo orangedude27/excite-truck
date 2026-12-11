@@ -555,7 +555,7 @@ extern float fn_801B306C(void);
 extern int isChallengeTaskActive(void);
 extern int fn_80179630(int);
 extern int getRecordPlayerCount(void);
-extern int fn_80009C84(void);
+extern int isSceneActive(void);
 extern void fn_801CB5DC(int, int, int);
 extern void fn_801CB648(int, int, float);
 #pragma scheduling invalid_target
@@ -1223,7 +1223,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     char *p = (char *)arg0;
     if (*(unsigned char *)(p + 0x2B8) == 0 && fn_801B306C() < lbl_80561AB8) {
         *(unsigned char *)(p + 0x2B8) = 1;
-        if (*(int *)(p + 0x2B4) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && fn_80009C84() == 0) {
+        if (*(int *)(p + 0x2B4) != 0 && isChallengeTaskActive() == 0 && getRecordPlayerCount() == 1 && isSceneActive() == 0) {
             char *q = *(char **)(p + 0x2B4);
             *(unsigned char *)(q + 0x49) = 1;
             *(unsigned char *)(q + 0x4B) = 0;

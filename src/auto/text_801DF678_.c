@@ -596,7 +596,7 @@ void fn_801E02B0(void *manager) {
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void dispatchBetaraceEvent(int, int, float);
-extern int fn_80009C84(void);
+extern int isSceneActive(void);
 extern float PSVECDotProduct(void *, void *);
 extern void *getArenaMaster(void);
 extern double __fabs(double);
@@ -606,7 +606,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void dispatchBetaraceEvent(int, int, float);
-extern int fn_80009C84(void);
+extern int isSceneActive(void);
 extern float PSVECDotProduct(void *, void *);
 extern void *getArenaMaster(void);
 extern float lbl_8055AE34, lbl_8055AE38, lbl_8055AE3C, sCurrentGameTime;
@@ -686,7 +686,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
         if (entry->timer < zero && entry->active == 0) {
             if (*(unsigned char *)(vehicle + 0x260E) != 0 && sinceSlip < slipLimit && getRecordPlayerCount() == 1) {
                 entry->charge += chargeStep;
-                if (*(int *)((char *)manager + *(int *)((char *)manager + 0x108) * 4 + 0xFC) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && fn_80009C84() == 0) {
+                if (*(int *)((char *)manager + *(int *)((char *)manager + 0x108) * 4 + 0xFC) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && isSceneActive() == 0) {
                     char *effect = (char *)*(int *)((char *)manager + *(int *)((char *)manager + 0x108) * 4 + 0xFC);
                     effect[0x49] = 1; effect[0x4B] = 0; effect[0x4A] = 0;
                     *(int *)((char *)manager + 0x108) = (*(int *)((char *)manager + 0x108) + 1) % 3;
@@ -696,13 +696,13 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
                 entry->charge = fullCharge;
                 entry->active = 1;
                 entry->timer = time;
-                if (*(int *)((char *)manager + 0xF8) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && fn_80009C84() == 0) {
+                if (*(int *)((char *)manager + 0xF8) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && isSceneActive() == 0) {
                     char *effect = (char *)*(int *)((char *)manager + 0xF8);
                     effect[0x49] = 1; effect[0x4B] = 0; effect[0x4A] = 0;
                 }
             } else if (sinceSlip >= slipLimit) {
                 entry->timer = time;
-                if (*(int *)((char *)manager + 0x10C) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && fn_80009C84() == 0) {
+                if (*(int *)((char *)manager + 0x10C) != 0 && *(int *)(vehicle + 0x1F0) == 0x50 && isSceneActive() == 0) {
                     char *effect = (char *)*(int *)((char *)manager + 0x10C);
                     effect[0x49] = 1; effect[0x4B] = 0; effect[0x4A] = 0;
                 }

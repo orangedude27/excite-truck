@@ -306,7 +306,7 @@ extern void fn_8020C2AC(void);
 extern s8 hasSelectedTrackMusicSong(void);
 extern s8 Sound_isActive(void);
 extern s32 isTipsOverlayShown(void);
-extern s32 fn_80009C84(void);
+extern s32 isSceneActive(void);
 extern s32 fn_801B85CC(void);
 extern s32 fn_800216FC(void);
 extern s32 KERNEL_GetTimeMs(void);
@@ -334,10 +334,10 @@ void musicPreRaceUpdate(void) {
            lbl_8055EE58 = hasSelectedTrackMusicSong();
            lbl_8055EE40 = Sound_isActive();
            active = 0;
-           if (isTipsOverlayShown() != 0 && fn_80009C84() == 0) active = 1;
+           if (isTipsOverlayShown() != 0 && isSceneActive() == 0) active = 1;
            selection = active;
            cached = 1;
-           if (fn_801B85CC() == 0 && fn_80009C84() == 0) cached = 0;
+           if (fn_801B85CC() == 0 && isSceneActive() == 0) cached = 0;
            if ((u8)lbl_8055EE45 == 0) lbl_8055EE45 = active;
            else { lbl_8055EE46 = 1; selection = (u8)lbl_8055EE45; }
            featuredTrack = 0;
@@ -348,7 +348,7 @@ void musicPreRaceUpdate(void) {
            if (cached != 0 && (u8)lbl_8055EE44 == 0) {
                active = 1;
                lbl_8055EE44 = active;
-               if (fn_80009C84() == 0) {
+               if (isSceneActive() == 0) {
                    /* Remember when the featured track started; fade it in. */
                    lbl_8055EE3C = KERNEL_GetTimeMs();
                    musicObj = (void *)gGoallineSound;
@@ -365,7 +365,7 @@ void musicPreRaceUpdate(void) {
                    *(u8 *)(now + 0x4A) = 1;
                    *(u8 *)(now + 0x4C) = 0;
                }
-           } else if (fn_80009C84() == 0) {
+           } else if (isSceneActive() == 0) {
                now = KERNEL_GetTimeMs();
                if (now >= lbl_8055EE3C && now < lbl_8055EE3C + 0xFA0) {
                    /* Race starts 0xFA0 frames after the track: ramp the
@@ -401,7 +401,7 @@ void musicPreRaceUpdate(void) {
                    skip = 0;
                    /* While the race-start ramp runs, keep the third featured
                     * track silent so the ramp track is the one heard. */
-                   if ((u8)lbl_8055EE44 != 0 && featuredTrack == 2 && fn_80009C84() == 0) {
+                   if ((u8)lbl_8055EE44 != 0 && featuredTrack == 2 && isSceneActive() == 0) {
                        now = KERNEL_GetTimeMs();
                        if (now >= lbl_8055EE3C && now < lbl_8055EE3C + 0xFA0) skip = 1;
                    }

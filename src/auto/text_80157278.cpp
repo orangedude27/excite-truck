@@ -3674,7 +3674,7 @@ extern "C" s32 fn_8015CE48(void) {
     return 0xE;
 }
 
-extern "C" s32 fn_80009C84(void);
+extern "C" s32 isSceneActive(void);
 extern "C" void fn_80206750(void*, s32, s32);
 extern "C" void resetBonusTracker(Unk801577F0* tracker) {
     /* Reset a bonus tracker: clear the counters and value of every 0x38-byte score
@@ -3706,7 +3706,7 @@ extern "C" void resetBonusTracker(Unk801577F0* tracker) {
         *(u8*)((u8*)linkedObject + 0x4A) = 1;
         *(u8*)((u8*)linkedObject + 0x4C) = 0;
     }
-    s32 sceneActive = fn_80009C84();
+    s32 sceneActive = isSceneActive();
     s32 auxGroup = 2;
     if (sceneActive != 0) auxGroup = 0;
     if (*(void**)((u8*)tracker + 0x278) != 0)
