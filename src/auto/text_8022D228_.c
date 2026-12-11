@@ -225,20 +225,26 @@ int gridMenuEntryAt(int *basePtr, int index) {
 }
 
 #pragma scheduling on
-void initFloatGauge(void *arg0, int arg1, float arg2, float arg3, float arg4, float arg5, float arg6) {
-    float value = arg4;
-    *(int *)((char *)arg0 + 0x18) = arg1;
-    *(void **)arg0 = floatGaugeVtable;
-    *(float *)((char *)arg0 + 4) = arg2;
-    *(float *)((char *)arg0 + 8) = arg3;
-    *(float *)((char *)arg0 + 0xC) = arg5;
-    *(float *)((char *)arg0 + 0x10) = arg6;
-    *(int *)((char *)arg0 + 0x1C) = 0;
-    while (value - (float)(int)value > 0.001f && *(int *)((char *)arg0 + 0x1C) < 4) {
+/* Construct a FloatGauge: install floatGaugeVtable, remember where the current
+ * value lives (+0x18), the display range (+0x04/+0x08) and the value clamp
+ * range (+0x0C/+0x10); derive the snap step at +0x14 as tick/(displayMax -
+ * displayMin) and count tick's decimal places (up to 4) into +0x1C, which
+ * FloatGauge_FormatValue later uses for its "%1.*f" precision. */
+void initFloatGauge(void *gauge, void *valuePtr, float displayMin, float displayMax,
+                    float tick, float minValue, float maxValue) {
+    float value = tick;
+    *(void **)((char *)gauge + 0x18) = valuePtr;
+    *(void **)gauge = floatGaugeVtable;
+    *(float *)((char *)gauge + 4) = displayMin;
+    *(float *)((char *)gauge + 8) = displayMax;
+    *(float *)((char *)gauge + 0xC) = minValue;
+    *(float *)((char *)gauge + 0x10) = maxValue;
+    *(int *)((char *)gauge + 0x1C) = 0;
+    while (value - (float)(int)value > 0.001f && *(int *)((char *)gauge + 0x1C) < 4) {
         value *= 10.0f;
-        (*(int *)((char *)arg0 + 0x1C))++;
+        (*(int *)((char *)gauge + 0x1C))++;
     }
-    *(float *)((char *)arg0 + 0x14) = arg4 / (arg3 - arg2);
+    *(float *)((char *)gauge + 0x14) = tick / (displayMax - displayMin);
 }
 int fn_8022DA34(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
