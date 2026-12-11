@@ -762,7 +762,7 @@ void fn_802882A0(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Rebuild the global per-car snapshot pool: copy each car's physics state, normalized velocity, flags and four wheel records into its 0x160-byte snapshot slot. */ void CarSnapshotPool_rebuild(void) {
-    extern u8 *fn_801EA9CC(s32);
+    extern u8 *getCarMgrEntry(s32);
     extern f32 PSVECDotProduct(void *, void *);
     extern double mslSqrt(double); /* sqrt */
     extern f32 fn_801EE0D0(void *, s32);
@@ -811,7 +811,7 @@ void fn_802882A0(void) {
     renderObjectSlot = (u8 **)gCarRenderObjects;
     carIndex = 0;
     while (carIndex < *(s32 *)(gCarSnapshotPool + 4)) {
-        u8 *carRecord = fn_801EA9CC(carIndex);
+        u8 *carRecord = getCarMgrEntry(carIndex);
         s32 flags;
         physics = *(u8 **)(carRecord + 8);
         if ((unsigned)carIndex < 8) renderObject = *renderObjectSlot;

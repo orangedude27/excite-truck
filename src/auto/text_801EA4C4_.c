@@ -221,7 +221,7 @@ s32 fn_801EA9B0(s32 slot) {
 }
 
 /* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the lbl_8055EB78 table). */
-s32 fn_801EA9CC(s32 index) {
+s32 getCarMgrEntry(s32 index) {
     return lbl_8055EB78 + (index * sizeof(struct CarMgrEntry));
 }
 

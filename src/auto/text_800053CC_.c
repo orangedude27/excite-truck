@@ -21,7 +21,7 @@ extern u8 lbl_8034EC78[];
 extern u8 *lbl_8055D350;
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
-extern void *fn_801EA9CC(void);
+extern void *getCarMgrEntry(void);
 extern s32 fn_801B8570(s32);
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);
@@ -97,7 +97,7 @@ s32 hasArenaOverlay(void) {
 s32 isPlayerOutOfRace(s32 playerIndex) {
     s32 modeFlags = ((s32 *)getSceneState())[1];
     s32 carIndex = getPlayerConfigLong(playerIndex);
-    u8 *car = (u8 *)fn_801EA9CC();
+    u8 *car = (u8 *)getCarMgrEntry();
 
     if (fn_801B8570(carIndex) == 0) {
         return 1;
@@ -115,7 +115,7 @@ s32 isPlayerOutOfRace(s32 playerIndex) {
 extern u32 lbl_8034EEB8[];
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
-extern void *fn_801EA9CC(void);
+extern void *getCarMgrEntry(void);
 extern s32 fn_801B8570(s32);
 extern f32 lbl_8056011C;
 extern u8 lbl_8034EC78[];
