@@ -145,7 +145,10 @@ char *getEveRecord(int id) DECOMP_DONT_INLINE {
     return &myoEveRecordTable[(-1 - id) * 0x88];
 }
 #pragma scheduling invalid_target
-/* Find the nth active contest entry for an event id in the contest table. */
+/* Find the nth active contest entry for an event id in the contest table: walk the
+ * 0x28-byte contestEntryTable records, counting the ones whose event id matches and
+ * whose active flag (+0x24) is set; panic with the "eve %d, contest %d" message if
+ * the table runs out before contestIndex matching entries are found. */
 void *getEventContestEntry(int eventId, int contestIndex) {
     unsigned char *entryPtr = (unsigned char *)contestEntryTable;
     int matchCount = 0;
