@@ -43,7 +43,7 @@ typedef struct { int pad[7]; int (*m_fn)(void); } unkVtable7;
 typedef struct { int pad[9]; float (*m_float)(char *); } unkVtableFloat;
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8013A660(void *arg0, char *arg1, char *arg2) {
+extern "C" void reportMissingElement(void *arg0, char *arg1, char *arg2) {
     struct Dummy {
         virtual int f0();
         virtual int f1();
@@ -105,13 +105,13 @@ extern "C" int hasDifficultyElement(unkVtable **table, int elementSuffix) {
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling invalid_target
-/* Try three name variants derived from arg1 and report via fn_8013A660 for each. */
+/* Try three name variants derived from arg1 and report via reportMissingElement for each. */
 void reportMissingDifficultyElements(unkVtable **arg0, char *arg1, char *arg2) {
     char buffer[0x20];
     int i = 0;
     do {
         char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(buffer, i, (int)arg1);
-        ((void (*)(unkVtable **, char *, char *))fn_8013A660)(arg0, name, arg2);
+        ((void (*)(unkVtable **, char *, char *))reportMissingElement)(arg0, name, arg2);
         i++;
     } while (i < 3);
 }
@@ -174,7 +174,7 @@ extern "C" float getInterpolatedElement(void *table, int elementName, int diffic
 #pragma pop
 
 /* Offsets of the strings in the block at lbl_8032C1A0 (the first one is the
-   warning fn_8013A660 prints when a table has no element). */
+   warning reportMissingElement prints when a table has no element). */
 #define AI_STR_NO_ELEMENT 0x00 /* "AI: Warning: table \"%s\" has no element \"%s\"" */
 #define AI_STR_NO_GHOST 0x40   /* "AI: Warning: No ghost data." */
 #define AI_STR_SPEED_FACTOR 0x48 /* "speed_factor" */
