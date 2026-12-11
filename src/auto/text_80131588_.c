@@ -729,7 +729,7 @@ extern char lbl_8032B80C[], lbl_8032B7E4[];
 }
 #pragma small_data on
 #pragma cplusplus on
-extern "C" Vec2 fn_801324E0(void *node, s32 index) {
+extern "C" Vec2 parseVec2Value(void *node, s32 index) {
     /* Parse a Vec2 ("x, y") from this node's string value (vtable slot f3).
      * On parse failure, reports the bad value via Abend_Panic with the node
      * name (f0). Returns the parsed Vec2 (uninitialized on failure). */
