@@ -56,7 +56,7 @@ typedef struct VehicleInfo {
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
 #define AddDriverVehiclePair      addDriverVehiclePair /* append one driver/vehicle number pair */
 #define WarnIfUnclassifiedVehicle warnIfUnclassifiedVehicle /* warn when a vehicle has no car class */
-#define VehicleOverrideEnabled    fn_800178F0 /* whether to re-apply the alternate vehicle */
+#define VehicleOverrideEnabled    isVehicleOverrideEnabled /* whether to re-apply the alternate vehicle */
 #define SetDriverVehicleFromTable fn_800178F8 /* driver number, vehicle number */
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -99,7 +99,7 @@ void addDriverVehiclePair(void* list, s32 driverNum, s32 vehicleNum) {
 }
 #pragma scheduling on
 /* VehicleOverrideEnabled: whether a driver takes his vehicle from the vehicle record's alternate list instead of the one picked for him; always off in this build. */
-s32 fn_800178F0(void) { return 0; }
+s32 isVehicleOverrideEnabled(void) { return 0; }
 
 /* Apply the currently selected alternate vehicle for a vehicle number to the given driver. */
 void fn_800178F8(s32 driverNum, s32 vehicleNum) {
