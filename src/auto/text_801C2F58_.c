@@ -197,7 +197,7 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
     }
 }
 #pragma scheduling invalid_target
-f32 fn_801C2F58(s32 count, f32 factor) {
+f32 floatPow(s32 count, f32 factor) {
     // Return factor^count for non-negative count (accumulates from 1.0f).
     f32 result = lbl_8056296C;
     s32 i;
@@ -253,12 +253,12 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
 #pragma push
 #pragma processor 750
 /* Truncate a value to two decimal places: scale it by 10*10 (the powf-like
- * fn_801C2F58(n, x) is x to the n), cut it to a whole number toward zero and
+ * floatPow(n, x) is x to the n), cut it to a whole number toward zero and
  * scale it back, so the debug overlay's "%.2f" fields never show a digit that
  * only came from float noise. */
 f32 truncateToTwoDecimals(f32 value) {
-    f32 scale = fn_801C2F58(2, FLOAT_TEN);
-    f32 rounded = (f32)(s32)(value * fn_801C2F58(2, FLOAT_TEN));
+    f32 scale = floatPow(2, FLOAT_TEN);
+    f32 rounded = (f32)(s32)(value * floatPow(2, FLOAT_TEN));
     return rounded / scale;
 }
 #pragma pop
