@@ -809,35 +809,38 @@ extern char lbl_80347E40[];
 #pragma cplusplus off
 void *getEventContestEntry(int, int);
 void fn_8023BF4C(void *);
-void runContestEvent(int arg0, int arg1, int arg2) {
-    /* Resolve arg1 through the global table/list context, scan for a matching key in
-     * that list to fill a found index (or -1), then forward the packed args to fn_8023BF4C. */
-    struct Args {
-        int list;
-        int found;
-        int arg2;
-        int arg0;
+void runContestEvent(int resultBuf, int contestSlot, int param) {
+    /* For the contest in contestSlot: take its event context from the slot table
+     * entry (+4), scan downward from the event record's entry count (+0x70) for
+     * the contest entry whose id matches the slot (found index, -1 if none), then
+     * pack context, found index, param and result buffer and run the event
+     * through fn_8023BF4C (MSingle_DoEvent). */
+    struct EventArgs {
+        int contextId;
+        int foundIndex;
+        int param;
+        int resultBuf;
     } args;
     int index;
-    int key = arg1;
-    void *result;
+    int key = contestSlot;
+    void *slot;
 
-    result = getContestSlotEntry(arg1);
-    args.list = *(int *)((char *)result + 4);
-    args.found = -1;
-    index = *(int *)((char *)((void *(*)(int))getEveRecord)(args.list) + 0x70);
+    slot = getContestSlotEntry(contestSlot);
+    args.contextId = *(int *)((char *)slot + 4);
+    args.foundIndex = -1;
+    index = *(int *)((char *)((void *(*)(int))getEveRecord)(args.contextId) + 0x70);
     goto test;
 loop:
-    if (key != *(int *)getEventContestEntry(args.list, index)) {
+    if (key != *(int *)getEventContestEntry(args.contextId, index)) {
         goto test;
     }
-    args.found = index;
+    args.foundIndex = index;
 test:
     if (index-- > 0) {
         goto loop;
     }
-    args.arg2 = arg2;
-    args.arg0 = arg0;
+    args.param = param;
+    args.resultBuf = resultBuf;
     fn_8023BF4C(&args);
 }
 
