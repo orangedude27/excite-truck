@@ -1690,7 +1690,7 @@ typedef struct RaceMovieSelector {
     sSnprintf(selector->path, 0x20, (const char *)&sRacePathFormat, selector->items[selector->index * 2 + 1], (const char *)&sM2vExtension);
 }
 #pragma cplusplus on
-extern "C" void selectNextRaceMovie(RaceMovieSelector *selector) {
+/* Move the race-movie selector to the next entry (wrapping), notify the selection handler and rebuild the "<name>/race.m2v" path. */ extern "C" void selectNextRaceMovie(RaceMovieSelector *selector) {
     #define sRacePathFormat lbl_80343E70 /* "%s/race.%s" */
     #define sM2vExtension   lbl_8055BFF8 /* "m2v" */
     #define sSnprintf       boundedSprintf
