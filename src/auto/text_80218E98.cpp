@@ -355,7 +355,7 @@ extern "C" char lbl_8055B8A8[];
 #pragma pop
 extern "C" void buildEulerRotationMatrix(void *, f32 *, s32, f32, f32, f32);
 extern "C" void mat33Mul(void *, void *, void *);
-extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
+extern "C" s32 stringListGetEntry(s32, s32, s32 *, s32, s32);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 movieOpen(s32, s32);
 extern "C" s32 movieHasFinished(void);
@@ -3955,7 +3955,7 @@ draw_row:
         drawFlags = (tmpScr >> 31) & 2;
         isSelectedRow = (u32)tmpSel >> 31;
     }
-    itemTextPtr = ((s32 (*)(s32, s32, s32 *))fn_8022D3F8)(
+    itemTextPtr = ((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
         *(s32 *)((u8 *)widget + 0x244), itemIndex, 0);
     UIStyle_drawText(7, rectXOrTextX + 2,
                 rectYOrTextY + visibleRow * *(s32 *)((u8 *)widget + 0x258) + 2,
@@ -3965,14 +3965,14 @@ draw_row:
 check_visible_rows:
     if (visibleRow < *(s32 *)((u8 *)widget + 0x254)) {
         itemIndex = visibleRow + entryBaseIndex;
-        if (((s32 (*)(s32, s32, s32 *))fn_8022D3F8)(
+        if (((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
                 *(s32 *)((u8 *)widget + 0x244), itemIndex, &scratch) != 0)
             goto draw_row;
     }
 }
 #pragma scheduling on
 #pragma pop
-extern "C" s32 fn_8022D3F8(s32, s32, s32 *, s32, s32);
+extern "C" s32 stringListGetEntry(s32, s32, s32 *, s32, s32);
 #pragma scheduling invalid_target
 extern "C" void fn_8021E51C(void *self, s32 arg1) {
     struct Local {
@@ -4007,7 +4007,7 @@ body:
     difference = item - selected;
     equal = (difference == 0);
     flagMask = (-local.sp10 | local.sp10) >> 31;
-    result = fn_8022D3F8(*(s32 *)((u8 *)self + 0x244),
+    result = stringListGetEntry(*(s32 *)((u8 *)self + 0x244),
                          item, 0, flagMask, equal);
     local.sp8 = 0;
     combined = equal | ((flagMask & 2) >> 1);
@@ -4022,7 +4022,7 @@ body:
 
 probe:
     item = i + base;
-    if (((s32 (*)(s32, s32, s32 *))fn_8022D3F8)(
+    if (((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
             *(s32 *)((u8 *)self + 0x244), item, &local.sp10) != 0) {
         goto body;
     }
@@ -4189,7 +4189,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
     rightBound = ((Fn8021E8DCVTable *)widget)->Get();
     innerWidth = x + rightBound;
     gxCanvasFillRect(x, y, innerWidth, *(s32 *)((u8 *)widget + 0x10), lbl_8055FBDC);
-    labelText = ((char *(*)(s32, s32, s32))fn_8022D3F8)(
+    labelText = ((char *(*)(s32, s32, s32))stringListGetEntry)(
         *(s32 *)((u8 *)widget + 0x244),
         **(s32 **)((u8 *)widget + 0x25C), 0);
     sprintf(labelBuffer, (const char *)&lbl_8055B884, *(s32 *)((u8 *)widget + 0x250),
@@ -6421,7 +6421,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   var_r21 = 0;
   goto loop3_test;
   loop3_body:
-  temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0);
+  temp_r3 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0);
   temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)temp_r3, oneScalar);
   var_r21++;
   loop3_test:
@@ -6442,7 +6442,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   var_r21 = 0;
   goto outer_test;
   outer_body:
-  temp_r3 = ((char *(*)(s32, s32, s32))fn_8022D3F8)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
+  temp_r3 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
   temp_r27 = temp_r3;
   temp_r24 = (char *)temp_r3;
   var_r26 = 0;
@@ -6564,7 +6564,7 @@ loop:
     *(u8 *)(obj + i + 0x2D0) = zero;
     if (i >= *(s32 *)(obj + 0x2C8)) goto empty;
     scratch = 0;
-    data = ((s32 (*)(void *, s32, s32 *))fn_8022D3F8)(input, i, &scratch);
+    data = ((s32 (*)(void *, s32, s32 *))stringListGetEntry)(input, i, &scratch);
     if ((scratch & 3) != 1)
         *(u8 *)(obj + (unsigned)i + 0x2D0) = one;
     row = obj + offset;
