@@ -2834,15 +2834,15 @@ extern "C" void buildTipsViewMatrix(int *, float *);
 extern "C" void Camera_SetViewMatrix(int *, int, float);
 extern "C" void queuePlayerGameOverride(int, int);
 #pragma cplusplus on
-extern "C" void updateTipsCamera(void *arg0) {
+/* Drive the tips overlay camera: once the active tip has been on screen for kTipsViewDelay, build and apply its view matrix and queue the show event (0x15); otherwise queue the keep-hidden event (0x20). */ extern "C" void updateTipsCamera(void *tipsObject) {
     /* If object is active, trigger event 0x15 or 0x20 based on elapsed time threshold. */
-    int sp10[12];
-    float sp8;
+    int viewMatrix[12];
+    float viewAngle;
 
-    if (((Dummy_801638A0 *)arg0)->f7() != 0) {
-        if ((sCurrentGameTime - *((float *)((char *)arg0 + 0xC))) > kTipsViewDelay) {
-            buildTipsViewMatrix(sp10, &sp8);
-            Camera_SetViewMatrix(sp10, 0, sp8);
+    if (((Dummy_801638A0 *)tipsObject)->f7() != 0) {
+        if ((sCurrentGameTime - *((float *)((char *)tipsObject + 0xC))) > kTipsViewDelay) {
+            buildTipsViewMatrix(viewMatrix, &viewAngle);
+            Camera_SetViewMatrix(viewMatrix, 0, viewAngle);
             queuePlayerGameOverride(0x15, -1);
             return;
         }
