@@ -67,7 +67,7 @@ extern float lbl_805604B4;
 extern float lbl_805604B8;
 extern char s_tipsConfig[];
 extern int sTipsTex0;
-extern int lbl_80558D7C;
+extern int sTipsTex1;
 extern int lbl_80558D80;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
@@ -189,7 +189,7 @@ void fn_8001FD7C(void) {
     sTipsArtSetMain = ArtSetGet(p->f3);
     sTipsArtSetAlt = ArtSetGet(p->f4);
     sTipsTex0 = RegisterTextureByName(p->f5, 0);
-    lbl_80558D7C = RegisterTextureByName(p->f6, 0);
+    sTipsTex1 = RegisterTextureByName(p->f6, 0);
     lbl_80558D80 = RegisterTextureByName(p->f7, 0);
     lbl_80558D84 = RegisterTextureByName(&p->f7[0x10], 0);
 }
@@ -204,8 +204,8 @@ void releaseTipsOverlayResources(void) {
     lbl_80558D80 = -2;
     releaseTextureRef(sTipsTex0);
     sTipsTex0 = -2;
-    releaseTextureRef(lbl_80558D7C);
-    lbl_80558D7C = -2;
+    releaseTextureRef(sTipsTex1);
+    sTipsTex1 = -2;
     releaseFontBlock(sTipsFontMain);
     sTipsFontMain = 0;
     releaseFontBlock(sTipsFontAlt);
@@ -248,7 +248,7 @@ void fn_8001FF24(void) {
 
 extern char s_tipsConfig[];
 extern int sTipsTex0;
-extern int lbl_80558D7C;
+extern int sTipsTex1;
 extern int lbl_80558D80;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
@@ -696,7 +696,7 @@ void fn_800209A0(int arg0, float arg1)
   drawTexturedQuad(lbl_80558D80, color2, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(lbl_80558D84, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, (float) lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  drawTexturedQuad(lbl_80558D7C, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
+  drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
   fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
   drawTextLine(s_eventNameText, sTipsFontMain, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
