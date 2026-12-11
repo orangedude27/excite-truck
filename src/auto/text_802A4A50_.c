@@ -1174,7 +1174,7 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
 #pragma scheduling push
 #pragma scheduling on
 #pragma dont_inline on
-void fn_802A6758(void *arg0, f32 *arg1) {
+void appendParticlePoint(void *arg0, f32 *arg1) {
     s32 i = *(s32 *)((u8 *)arg0 + 4);
     f32 *base = *(f32 **)arg0;
     f32 z;
@@ -1208,12 +1208,12 @@ void generateParticlePoints(void *arg0) {
         values[0] = second;
         values[1] = third;
         values[2] = first;
-        fn_802A6758(arg0, values);
+        appendParticlePoint(arg0, values);
     }
 }
 
 extern float fn_802C9A50(void);
-extern void fn_802A6758(void *, float *);
+extern void appendParticlePoint(void *, float *);
 extern double __fabs(double);
 extern float lbl_80564850, lbl_80564858, lbl_8056485C;
 void fn_802A6838(void *arg0) {
@@ -1259,7 +1259,7 @@ void fn_802A6838(void *arg0) {
         values[2] = next;
         values[1] = dt * next * (samples[1] + ry);
         values[0] = speed * next * (samples[0] + rx);
-        fn_802A6758(arg0, values);
+        appendParticlePoint(arg0, values);
     }
 }
 
