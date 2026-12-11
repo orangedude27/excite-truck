@@ -9,7 +9,7 @@ extern unsigned char lbl_80341CE4[];
 typedef unsigned char u8;
 typedef signed int s32;
 extern s32 lbl_8055F1B4;
-extern s32 lbl_8055F1B8;
+extern s32 gTimedActionStartMs;
 extern u8 lbl_8055F1BC;
 extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
@@ -34,7 +34,7 @@ extern void stringListDestroy(int, int);
 extern int strlen(const char *);
 extern void fn_8023F870(void);
 extern void fn_8023F874(void);
-extern int lbl_8055F1B4, lbl_8055F1B8;
+extern int lbl_8055F1B4, gTimedActionStartMs;
 extern unsigned char lbl_8055F1BC;
 extern unsigned char lbl_80341CE4[], lbl_80341CF0[];
 #pragma cplusplus on
@@ -62,7 +62,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
     gTimedActionTarget = arg0;
     lbl_8055F1B4 = now + 0x5dc;
     lbl_8055F1BC = 0;
-    lbl_8055F1B8 = now + 0x3e8;
+    gTimedActionStartMs = now + 0x3e8;
     handle = (int)operatorNew(0x14, (const char *)lbl_80341CE4);
     if (handle != 0)
         handle = ((int (*)(int, int, int))stringListInit)(handle, 14, 0x20);
@@ -884,7 +884,7 @@ void fn_8023F874(void) {}
 extern "C" int fn_8023F878(void) {
     /* Advance a timed action on gTimedActionTarget (v2 checks completion, v3 steps).
      * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
-     * after lbl_8055F1B8 (setting lbl_8055F1BC when v2() reports done), and
+     * after gTimedActionStartMs (setting lbl_8055F1BC when v2() reports done), and
      * returns 1 once the end time lbl_8055F1B4 passes. */
     class Obj {
     public:
@@ -897,7 +897,7 @@ extern "C" int fn_8023F878(void) {
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     now = KERNEL_GetTimeMs();
     if (lbl_8055F1BC == 0) {
-        if (now > lbl_8055F1B8) {
+        if (now > gTimedActionStartMs) {
             if (((Obj *)gTimedActionTarget)->v2() != 0)
                 lbl_8055F1BC = 1;
             else
@@ -944,7 +944,7 @@ void fn_8023F9E8(void) {
 }
 #pragma scheduling on
 extern s32 lbl_8055F1B4;
-extern s32 lbl_8055F1B8;
+extern s32 gTimedActionStartMs;
 extern u8 lbl_8055F1BC;
 extern s32 gTickCallback;
 extern u8 lbl_8055F1C4;
