@@ -34,7 +34,7 @@ extern s32 lbl_8055B4F8, lbl_8055EDBC;
 extern u8 lbl_8055B500, lbl_8055B508, lbl_8055B510, lbl_8055B514;
 extern u8 lbl_8055B518, lbl_8055B51C, lbl_8055B520, lbl_8055B528;
 extern u8 lbl_8055B52C, lbl_8055B534, lbl_8055B53C;
-extern f32 lbl_8055EDB8;
+extern f32 sEngineSoundLevel;
 extern f32 lbl_80563238, lbl_8056323C, lbl_80563240, lbl_80563244;
 extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma cplusplus on
@@ -57,7 +57,7 @@ f32 z, scale, height; f32 width, half, e, d, c, b, a, y, x;
 result = (MyClass *)operatorNew(0x158, (const char *)&lbl_8055B500);
 if (result != 0) {
 result->vtable = (void *)&lbl_8033C1E0;
-if (lbl_8055EDBC == 0) { lbl_8055EDB8 = lbl_80563238; addBgCallback((void *)updateEngineSoundLevel, (const char *)&lbl_8055B520); }
+if (lbl_8055EDBC == 0) { sEngineSoundLevel = lbl_80563238; addBgCallback((void *)updateEngineSoundLevel, (const char *)&lbl_8055B520); }
 lbl_8055EDBC++;
 result->arg0 = arg0; result->count = 0;
 object = M2C_FIELD(M2C_FIELD(arg0, void **, 0x26C), void **, 0x2134);
@@ -135,7 +135,7 @@ extern f32 lbl_80563238;
 extern f32 lbl_80563258;
 extern f32 lbl_8055B4FC;
 void updateEngineSoundLevel(void) {
-    /* Per-frame ramp of the engine-sound level lbl_8055EDB8: step it down to 0
+    /* Per-frame ramp of the engine-sound level sEngineSoundLevel: step it down to 0
        when the tips/results overlay is up or the intro is over, else up to 0.63. */
     f32 decreasedValue;
     f32 increasedValue;
@@ -147,13 +147,13 @@ void updateEngineSoundLevel(void) {
         shouldDecrease = 1;
     }
     if (shouldDecrease != 0) {
-        decreasedValue = lbl_8055EDB8 - lbl_80563258;
+        decreasedValue = sEngineSoundLevel - lbl_80563258;
         clampedDown = lbl_80563238 > decreasedValue ? lbl_80563238 : decreasedValue;
-        lbl_8055EDB8 = clampedDown;
+        sEngineSoundLevel = clampedDown;
     } else {
-        increasedValue = lbl_80563258 + lbl_8055EDB8;
+        increasedValue = lbl_80563258 + sEngineSoundLevel;
         clampedUp = lbl_8055B4FC < increasedValue ? lbl_8055B4FC : increasedValue;
-        lbl_8055EDB8 = clampedUp;
+        sEngineSoundLevel = clampedUp;
     }
 }
 
@@ -253,7 +253,7 @@ extern "C" void fn_80209A64(void *obj, s32 muted) {
             b = one - b;
         }
         weight = (smooth - two * b) * (b * b) * M2C_FIELD(entry, f32 *, 0x2c);
-        f32 targetVol = lbl_8055EDB8 * x * weight;
+        f32 targetVol = sEngineSoundLevel * x * weight;
         sound = M2C_FIELD(entry, void **, 0);
         M2C_FIELD(sound, u8 *, 0x4a) = 0;
         M2C_FIELD(sound, u8 *, 0x4b) = 1;
