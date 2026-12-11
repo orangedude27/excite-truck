@@ -512,7 +512,7 @@ s32 CheckCarUnlockStatus(void) {
     /* Return 0 if a "CAR" unlockable entry exists, is met, and is unrestricted. */
     while (index < fn_80019088()) {
         void *unlockableEntry = fn_80019054(index);
-        if (stricmp(*(const char **)unlockableEntry, lbl_80558C54) == 0) {
+        if (stricmp(*(const char **)unlockableEntry, sCarUnlockableName) == 0) {
             if (getUnlockableValue(((s32 *)unlockableEntry)[1]) != 0 && fn_80019144(((s32 *)unlockableEntry)[1]) == 0) {
                 return 0;
             }
