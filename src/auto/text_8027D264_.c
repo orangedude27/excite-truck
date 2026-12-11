@@ -844,7 +844,7 @@ test:
     fn_8023BF4C(&args);
 }
 
-extern void *fn_80016464(int arg0);
+extern void *getCarDef(int arg0);
 extern void *getVehicleByIndex(void *arg0);
 extern void *getVehicleByNumber(int arg0);
 extern void fn_80016970(int arg0, int arg1, int arg2, int arg3);
@@ -917,9 +917,9 @@ int __repair_phase_bab1;
   int j16;
   cb = arg0;
   key = -1;
-  spE8 = *((int *) (((char *) fn_80016464(0)) + 4));
-  sp10 = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) fn_80016464(0)) + 0x4C)))) + 4));
-  spC = *((int *) (((char *) fn_80016464(0)) + 0x50));
+  spE8 = *((int *) (((char *) getCarDef(0)) + 4));
+  sp10 = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) getCarDef(0)) + 0x4C)))) + 4));
+  spC = *((int *) (((char *) getCarDef(0)) + 0x50));
   list = ((void *(*)(int)) cb)(arg1);
   fn_802840F4();
   memset(frame, 0, 0x14);

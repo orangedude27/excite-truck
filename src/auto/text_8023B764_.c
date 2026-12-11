@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef struct { s32 w[40]; } Tail8023C210;
 typedef struct { s32 pad; s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Dst8023C210;
 typedef struct { s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Src8023C210;
-extern s32 fn_80016464(s32);
+extern s32 getCarDef(s32);
 extern s32 getInputNibble(void);
 extern s32 fn_80137C84(s32, s32);
 extern void fn_80137C80(s32);
@@ -208,7 +208,7 @@ void fn_8023BB0C(void) {
     s32 driverId;
     fn_800167FC();
     for (driverIndex = 0; driverIndex < driverCount; driverIndex++) {
-        driverId = *(s32 *)((u8 *)fn_80016464(driverIndex) + 4);
+        driverId = *(s32 *)((u8 *)getCarDef(driverIndex) + 4);
         fn_802411D0(driverIndex, &outA, &outB, &outC);
         fn_80137C84(outC, driverIndex);
         resetPlayerDriver(driverIndex);
@@ -285,9 +285,9 @@ extern u8 lbl_8055F291;
     u8 resetFlag;
     fn_80137C78(1);
     fn_80137C84(getInputNibble(), 0);
-    driverId = *(s32 *)((u8 *)fn_80016464(0) + 4);
-    vehicleParam = *(s32 *)((u8 *)getVehicleByIndex(*(s32 *)((u8 *)fn_80016464(0) + 0x4C)) + 4);
-    trackParam = *(s32 *)((u8 *)fn_80016464(0) + 0x50);
+    driverId = *(s32 *)((u8 *)getCarDef(0) + 4);
+    vehicleParam = *(s32 *)((u8 *)getVehicleByIndex(*(s32 *)((u8 *)getCarDef(0) + 0x4C)) + 4);
+    trackParam = *(s32 *)((u8 *)getCarDef(0) + 0x50);
     cupIndex = 0;
     eventIndex = 0;
     mirrorMode = 0;
@@ -542,7 +542,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
             } else {
                 fn_80137C84(i, i);
             }
-            fn_80137C7C(*(s32 *)((u8 *)fn_80016464(i) + 4), i);
+            fn_80137C7C(*(s32 *)((u8 *)getCarDef(i) + 4), i);
         }
     }
     fn_8023BEB8(eventId, contestIdx, 0);

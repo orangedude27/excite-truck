@@ -163,7 +163,7 @@ s32 fn_80017A20(void *key, s32 *countAndValues) {
     return containsValue(key, (s32)(countAndValues + 1), countAndValues[0]);
 }
 
-extern void *fn_80016464(s32);
+extern void *getCarDef(s32);
 extern s32 fn_80016508(void);
 extern void shuffleList(void *);
 #pragma scheduling invalid_target
@@ -174,7 +174,7 @@ extern void shuffleList(void *);
 void fn_80017A2C(void *outList, s32 excludedDrivers) {
     s32 driverIndex = 0;
     while (driverIndex < fn_80016508()) {
-        DriverInfo *driver = (DriverInfo *)fn_80016464(driverIndex);
+        DriverInfo *driver = (DriverInfo *)getCarDef(driverIndex);
         s32 driverNumber = driver->number;
         if (fn_80017A20((void *)driverNumber, (s32 *)excludedDrivers) == 0) {
             s32 itemCount = *(s32 *)((char *)outList + 4);

@@ -1324,7 +1324,7 @@ int countTutorialContests(void) {
 #pragma use_lmw_stmw off
 extern s32 getIdentSlotName(void);
 extern void *getContestSlotEntry(void);
-extern void *fn_80016464(s32);
+extern void *getCarDef(s32);
 extern void *fn_800165DC(s32);
 extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
@@ -1378,13 +1378,13 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     label1 = lbl_8032F744;
     label2 = lbl_8032F750;
     ((void (*)(s32, s32))fn_80137C84)(getInputNibble(), 0);
-    manager = *(s32 **)((char *)fn_80016464(0) + 4);
+    manager = *(s32 **)((char *)getCarDef(0) + 4);
     item = *(s32 **)((char *)fn_800165DC((s32)manager) + 4);
     if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label1)) {
         item = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
             ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(label1), 0) + 4);
     }
-    selection = *(s32 *)((char *)fn_80016464((s32)manager) + 0x50);
+    selection = *(s32 *)((char *)getCarDef((s32)manager) + 0x50);
     if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label2)) {
         index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(label2);
         selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);

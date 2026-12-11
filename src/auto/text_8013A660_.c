@@ -34,7 +34,7 @@ extern float getStageElementDelta(void *, void *, void *, void *);
 extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void getGhostState(void);
-extern void *fn_80016464(int);
+extern void *getCarDef(int);
 extern int fn_80016508(void *);
 extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
@@ -287,7 +287,7 @@ extern "C" void fn_8013AC2C(int *__restrict arg0) {
 extern int *getSceneState(void);
 extern int fn_80135108(void);
 extern void getGhostState(void);
-extern void *fn_80016464(int);
+extern void *getCarDef(int);
 extern int fn_80016508(void *);
 extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
@@ -295,7 +295,7 @@ extern int fn_8013A6C4(void *, void *);
 extern "C" int *getSceneState(void);
 extern "C" int fn_80135108(void);
 extern "C" void getGhostState(void);
-extern "C" void *fn_80016464(int);
+extern "C" void *getCarDef(int);
 extern "C" int fn_80016508(void *);
 extern "C" int randomIntInRange(int, int, int);
 extern "C" void qsort(void *, int, int, int (*)(void *, void *));
@@ -337,7 +337,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     n = fn_80016508(lbl_8042F858);
     pp = pr;
     for (i = 0; i < n; i++) {
-        int *p = (int *)fn_80016464(i);
+        int *p = (int *)getCarDef(i);
         pp[0] = p[1];
         pp[1] = p[0x12];
         pp += 2;
@@ -386,7 +386,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
             obj = 0;
             for (pp = pr, j = 0; j < pairs; pp += 2, j++) {
                 if (*pp == q[1])
-                    obj = fn_80016464(j);
+                    obj = getCarDef(j);
             }
             vobj = *(VObj **)((char *)obj + 0x58);
             idx = q[0];

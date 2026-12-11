@@ -137,7 +137,7 @@ extern u8 lbl_80345B40[];
     return result;
 }
 
-extern "C" void *fn_80016464(int);
+extern "C" void *getCarDef(int);
 extern "C" void *getVehicleByIndex(int);
 extern "C" void *getContestSlotEntry(void);
 extern void *lbl_8055F3E4;
@@ -172,9 +172,9 @@ void fn_8026003C(void) {
     void *obj, *item, *value;
     u8 *groupList;
     s32 groupIndex, itemIndex, count, max;
-    firstVal = *(s32 *)((char *)fn_80016464(0) + 4);
-    localC = *(s32 *)((char *)getVehicleByIndex(*(s32 *)((char *)fn_80016464(0) + 0x4C)) + 4);
-    local8 = *(s32 *)((char *)fn_80016464(0) + 0x50);
+    firstVal = *(s32 *)((char *)getCarDef(0) + 4);
+    localC = *(s32 *)((char *)getVehicleByIndex(*(s32 *)((char *)getCarDef(0) + 0x4C)) + 4);
+    local8 = *(s32 *)((char *)getCarDef(0) + 0x50);
     #pragma push
     #pragma cplusplus on
     {

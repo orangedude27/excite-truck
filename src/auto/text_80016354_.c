@@ -70,7 +70,7 @@ void shutdownDriverVehicleTables(void) {
 }
 
 /* Return the DriverInfo at `index` in the DAV-loaded driver table. */
-void *fn_80016464(int index) {
+void *getCarDef(int index) {
     return lbl_8055D540 + index * DRIVER_SIZE;
 }
 
