@@ -5,7 +5,7 @@ extern int FileLookupSecondary(void);
 extern int fn_802E39D0(int, void *, int);
 extern void closeFileHandle(int *);
 extern void fn_80128658(void *);
-extern int fn_802B4FD0(void *, int *, int *);
+extern int checkTgaFile(void *, int *, int *);
 extern void *fn_802B51E4(int, int);
 extern int readTgaPixelData(int, int, int);
 extern void *fn_801284E8(void *, int);
@@ -40,7 +40,7 @@ int isSupportedTgaDepth(unsigned char bitsPerPixel) {
 }
 
 #pragma dont_inline on
-int fn_802B4FD0(void *arg0, int *width, int *height) {
+int checkTgaFile(void *arg0, int *width, int *height) {
     int result = 0;
     int handle;
     char header[0x12];
@@ -128,7 +128,7 @@ void *fn_802B5240(void *path) {
     int width;
     int height;
     void *image = 0;
-    if (fn_802B4FD0(path, &width, &height) != 0) {
+    if (checkTgaFile(path, &width, &height) != 0) {
         image = fn_802B51E4(width, height);
         readTgaPixelData((int)path, *(int *)((char *)image + 8),
                     *(int *)image * *(int *)((char *)image + 4));
