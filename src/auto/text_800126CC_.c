@@ -109,7 +109,7 @@ void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
 }
 
 extern char contestEntryTable[];
-extern char lbl_802FC700[];
+extern char sEveContestNotFoundPanicMsg[];
 extern void releaseValueFile(void *);
 extern char lbl_8035183C[];
 extern char resourcesReady;
@@ -158,7 +158,7 @@ void *getEventContestEntry(int eventId, int contestIndex) {
             matchCount++;
         }
     }
-    Abend_Panic(lbl_802FC700, eventId, contestIndex);
+    Abend_Panic(sEveContestNotFoundPanicMsg, eventId, contestIndex);
     return 0;
 }
 #pragma scheduling on
