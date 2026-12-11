@@ -49,7 +49,7 @@ extern "C" double fabs(double);
 extern "C" f32 fabsf(f32);
 #define FN8021C18C_ABS(x) __fabs(x)
 extern "C" char lbl_8055B884;
-extern "C" void fn_802C4F58(s32, s32, const char *, s32);
+extern "C" void drawCanvasText(s32, s32, const char *, s32);
 
 extern "C" s32 RegisterTextureByName(void *, s32);
 extern "C" char lbl_8033DC20[];
@@ -4195,7 +4195,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
         **(s32 **)((u8 *)widget + 0x25C), 0);
     sprintf(labelBuffer, (const char *)&lbl_8055B884, *(s32 *)((u8 *)widget + 0x250),
             labelText != 0 ? labelText : (char *)&lbl_8055B88C);
-    fn_802C4F58(*(s32 *)((u8 *)widget + 4) + 1,
+    drawCanvasText(*(s32 *)((u8 *)widget + 4) + 1,
                 *(s32 *)((u8 *)widget + 8) + 1, labelBuffer, gTextColorShadow);
 }
 
@@ -5860,7 +5860,7 @@ extern "C" void requestFadeResult(void *context, s32 result) {
 }
 
 extern "C" s32 lbl_8055FBE4;
-extern "C" void fn_802C4F58(s32, s32, const char *, s32);
+extern "C" void drawCanvasText(s32, s32, const char *, s32);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_80221F9C(void *arg0, s32 arg1) {
@@ -5895,7 +5895,7 @@ extern "C" void fn_80221F9C(void *arg0, s32 arg1) {
     goto outer_check;
 outer_body:
     temp_r21 = *(void **)((u8 *)items + var_r31);
-    fn_802C4F58(var_r24 + 2, temp_r23 + 2, (const char *)((u8 *)items + var_r31 + 4), temp_r30);
+    drawCanvasText(var_r24 + 2, temp_r23 + 2, (const char *)((u8 *)items + var_r31 + 4), temp_r30);
     if (var_r22 == *(s32 *)((u8 *)arg0 + 0x24C)) {
         temp_r20 = *(s32 *)((u8 *)temp_r21 + 8);
         gxCanvasFillRect(var_r24, temp_r23 + 0xA, var_r24 + 0x32, temp_r23 + (temp_r20 + 1) * 0xA, temp_r29);
@@ -5909,7 +5909,7 @@ outer_body:
             temp_r18 = temp_r30;
             if (var_r20 == *(s32 *)((u8 *)arg0 + 0x250))
                 temp_r18 = temp_r28;
-            fn_802C4F58(var_r24 + 2, var_r25, (const char *)((s32 (*)(s32 *, s32))gridMenuEntryAt)((s32 *)temp_r21, var_r20), temp_r18);
+            drawCanvasText(var_r24 + 2, var_r25, (const char *)((s32 (*)(s32 *, s32))gridMenuEntryAt)((s32 *)temp_r21, var_r20), temp_r18);
             var_r27 += 0xA;
             var_r26 += 0xA;
             var_r25 += 0xA;

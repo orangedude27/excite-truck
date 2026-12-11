@@ -1512,7 +1512,7 @@ void stampGetOffsets(Stamp *stamp, s32 *outX, s32 *outY) {
 /* Draw a string with the built-in fixed-pitch canvas font at (x,y) in the given
  * colour, one 8-pixel cell per character; anything outside printable ASCII is
  * drawn as '#'.  Callers draw it twice, once offset by a pixel for the shadow. */
-void fn_802C4F58(s32 x, s32 y, const char *text, s32 color) {
+void drawCanvasText(s32 x, s32 y, const char *text, s32 color) {
     s32 penColor = color;
     const char *textPtr = text;
     s32 penY = y;

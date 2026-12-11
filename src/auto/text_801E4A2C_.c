@@ -103,7 +103,7 @@ s32 fontLineHeight(s32 *fontObject) {
     return lineHeight;
 }
 extern s32 gxCanvasDrawStamp(s32, s32, s32, s32, s32);
-extern void fn_802C4F58(s32, s32, const char *, s32);
+extern void drawCanvasText(s32, s32, const char *, s32);
 extern int vsprintf(char *, const char *, va_list);
 /* Default text colours from the UI palette (see fn_802C5028): an offset black
  * shadow and the near-white foreground used when no bitmap font is supplied. */
@@ -164,8 +164,8 @@ void drawFormattedText(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const c
             ++p;
         }
     } else {
-        fn_802C4F58(x + 1, y + 1, text, COLOR_TEXT_SHADOW);
-        fn_802C4F58(x, y, text, COLOR_TEXT);
+        drawCanvasText(x + 1, y + 1, text, COLOR_TEXT_SHADOW);
+        drawCanvasText(x, y, text, COLOR_TEXT);
     }
 }
 /* Draw one line of a counted string -- text is not NUL-terminated, length bytes
