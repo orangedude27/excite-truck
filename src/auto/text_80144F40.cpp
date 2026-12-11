@@ -31,7 +31,7 @@ extern "C" void *fn_80146490(void *);
 extern "C" void fn_80145D8C(void *);
 
 extern "C" f32 lbl_805615D0;
-extern "C" s32 fn_801450A0(u32, u32, f32);
+extern "C" s32 lerpColorChannel(u32, u32, f32);
 extern "C" void fn_80147DC0(void *, s32, s32, f32);
 extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" s32 fn_80147C50(u32, u32, f32);
@@ -189,7 +189,7 @@ extern "C" s32 formatFlagNames(void *buffer, s32 capacity, s32 flags, const char
     return (s32)out;
 }
 #pragma scheduling on
-extern "C" s32 fn_801450A0(u32 from, u32 to, f32 weight) {
+extern "C" s32 lerpColorChannel(u32 from, u32 to, f32 weight) {
     /* Interpolate two byte values by weight, bias by +/-0.5 to round to the
        nearest integer, then clamp that integer to [0,255] and return it as a byte. */
     s32 masked;
@@ -2060,10 +2060,10 @@ extern "C" void fn_80147BD0(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
 #pragma use_lmw_stmw off
 extern "C" s32 fn_80147C50(u32 arg0, u32 arg1, f32 arg2) {
     /* Lerp each byte of a packed 32-bit color value from arg0 toward arg1 by arg2. */
-    s32 a = fn_801450A0(arg0 & 0xFF, arg1 & 0xFF, arg2);
-    s32 b = fn_801450A0((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
-    s32 c = fn_801450A0((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
-    s32 d = fn_801450A0(arg0 >> 24, arg1 >> 24, arg2);
+    s32 a = lerpColorChannel(arg0 & 0xFF, arg1 & 0xFF, arg2);
+    s32 b = lerpColorChannel((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
+    s32 c = lerpColorChannel((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
+    s32 d = lerpColorChannel(arg0 >> 24, arg1 >> 24, arg2);
     s32 lo = (a & 0xFF) | ((b & 0xFF) << 8);
     s32 hi = ((d & 0xFF) << 24) | ((c & 0xFF) << 16);
     return lo | hi;
