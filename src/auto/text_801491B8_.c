@@ -5682,11 +5682,11 @@ extern int vsprintf(char *, const char *, va_list);
     vsprintf((char *)obj + 0x14, fmt, args);
 }
 
-/* Formats a string into the buffer at offset 0x64 of the given object. */
-void formatTextBuffer64(void *dst, const char *fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-    vsprintf((char *)dst + 0x64, fmt, ap);
+/* Format a string into the UI text-object's buffer at offset 0x64. */
+void formatTextBuffer64(void *obj, const char *fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    vsprintf((char *)obj + 0x64, fmt, args);
 }
 
 /* Format a string into this object's text buffer at offset 0xB4. */
