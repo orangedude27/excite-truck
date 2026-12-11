@@ -1272,7 +1272,7 @@ void shutdownTipsOverlay(void) {
     ShutdownOverlay();
     #undef ShutdownOverlay
 }
-void drawTipsLoadingText(int arg0) {
+void drawTipsLoadingText(int color) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
     if ((char)gLoadingTextMade == 0) {
         initLocalizedMessage(&gTipsLoadingText, &gLoadingTextPath);
@@ -1281,5 +1281,5 @@ void drawTipsLoadingText(int arg0) {
     if (gTipsLoadingText.resolvedFor != cacheGeneration) {
         fn_80131318(&gTipsLoadingText);
     }
-    drawTextLine(gTipsLoadingText.text, lbl_8055D64C /* UI_FONT */, arg0, 0x12, lbl_805604A8 /* 230.0f */, lbl_805604AC /* -194.0f */, lbl_805604B0 /* 0.7333333f */, lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
+    drawTextLine(gTipsLoadingText.text, lbl_8055D64C /* UI_FONT */, color, 0x12, lbl_805604A8 /* 230.0f */, lbl_805604AC /* -194.0f */, lbl_805604B0 /* 0.7333333f */, lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
 }
