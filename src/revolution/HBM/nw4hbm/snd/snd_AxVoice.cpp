@@ -8,8 +8,8 @@
 #include <string.h>
 #include "decomp.h"
 
-/* Temporary: the ROM function is the SDK's ADPCM voice-parameter setter (0x80033918);
- * referenced by its generated name until the project symbol can be renamed. */
+/* The ROM function is the SDK's AXSetVoiceAdpcm (0x80033918); named AXSetVoiceAdpcmParams
+ * here because the SDK reference headers already use the exact SDK name. */
 extern "C" void AXSetVoiceAdpcmParams(void*, void*);
 
 namespace nw4hbm {
