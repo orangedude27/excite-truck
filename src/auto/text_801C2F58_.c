@@ -1852,7 +1852,7 @@ void fn_801C7394(void) {
 /* Move the debug timeline selection up one entry.  When the selected entry and
  * the preceding one share the same time (floatsNearlyEqual), swaps their tie-breaking
  * ranks at +0x4 and re-sorts sTimelineEntries. */
-void moveTimelineSelectionUp(void) {
+/* Debug overlay "Move up" command: shifts the selected timeline entry up one slot, swapping tie-break ranks and re-sorting when the two entries share a time. */ void moveTimelineSelectionUp(void) {
     typedef struct TimelineEntry {
         f32 time; /* +0x0: sort key of the entry */
         s32 rank; /* +0x4: order among entries sharing the time */
