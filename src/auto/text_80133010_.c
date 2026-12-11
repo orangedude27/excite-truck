@@ -213,7 +213,7 @@ extern int setBoolOption(int, int, unsigned char);
 extern const char lbl_8032B940[];
 extern const char lbl_8032B968[];
 extern int sprintf(char *, const char *, ...);
-extern const char lbl_80559B60[];
+extern const char sIntFormat[];
 extern const char lbl_80559B5C[];
 extern double lbl_805612D8;
 extern float lbl_805612D0;
@@ -237,7 +237,7 @@ void LoadIntOptionValue(int section, int key, int *value) {
     }
 }
 #pragma scheduling on
-__declspec(section ".sdata") extern const char lbl_80559B60[];
+__declspec(section ".sdata") extern const char sIntFormat[];
 /* Set an option's value as an integer, updating its cached typed fields and text form. */
 int setIntOption(int section, int key, int value) {
     char *entryData;
@@ -246,7 +246,7 @@ int setIntOption(int section, int key, int value) {
     *(int *)(entryData + 0xC) = value;
     *(float *)(entryData + 0x10) = (float)value;
     *(unsigned char *)(entryData + 8) = value != 0;
-    sprintf(entryData + 0x14, lbl_80559B60, value);
+    sprintf(entryData + 0x14, sIntFormat, value);
     result = entryData;
     *(int *)result = 2;
     return (int)result;
