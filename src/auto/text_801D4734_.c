@@ -2904,7 +2904,7 @@ int fn_801D7924(int arg0, int arg1) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Return 1 if arg0 matches any id in arg1[0..arg2): if arg0[1] is set use fn_801D9B28(container, id) lookup, else compare arg0[2] directly. */
+/* Return 1 if arg0 matches any id in arg1[0..arg2): if arg0[1] is set use morphGroupHasRegion(container, id) lookup, else compare arg0[2] directly. */
 int fn_801D796C(void *arg0, int *arg1, int arg2) {
     int *entry;
     int idx;
@@ -2912,7 +2912,7 @@ int fn_801D796C(void *arg0, int *arg1, int arg2) {
     entry = arg1;
     for (idx = 0; idx < arg2; entry++, idx++) {
         if (((int *)arg0)[1] != 0) {
-            if (fn_801D9B28(((int *)arg0)[1], *entry) != 0) {
+            if (morphGroupHasRegion(((int *)arg0)[1], *entry) != 0) {
                 return 1;
             }
         } else if (((int *)arg0)[2] == *entry) {

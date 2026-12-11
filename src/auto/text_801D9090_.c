@@ -637,7 +637,7 @@ extern int strcmp(const char *, const char *);
 extern void setMorphAudioWeight(int, float);
 extern void applyMorphGroupWeight(void *, float);
 /* Returns 1 if the morph group's morph-region list contains a node whose region id matches `regionId`. */
-int fn_801D9B28(void *group, int regionId) {
+int morphGroupHasRegion(void *group, int regionId) {
     void *node = *(void **)((char *)group + 0x24);
     while (node != 0) {
         if (*(int *)((char *)node + 8) == regionId)
