@@ -194,7 +194,7 @@ extern s32 getDeitySlotCount(void);
 extern s32 isArenaEventActive(void);
 extern s32 gCarTable[];
 #define CAR_TYPE_RACER 0x50 /* racer/player vehicle type carried at +0x1F0 of a car */
-extern void fn_801B8A7C(void);
+extern void competitorResultTableThunk(void);
 extern s32 lbl_8032E030[];
 extern s32 lbl_8032E048[];
 extern s32 lbl_8055E4D0;
@@ -4817,7 +4817,7 @@ void fillBetaRaceResults(s32 raceData, void *results) {
     s32 i;
     s32 *resultEntry = (s32 *)results;
 
-    fn_801B8A7C();
+    competitorResultTableThunk();
     Abend_Log(lbl_8032E030);
     carEntry = (s32 *)(raceData + 0x9E4);
     for (i = 0; i < lbl_8055E4D0; i++) {

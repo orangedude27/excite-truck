@@ -786,7 +786,7 @@ void fn_801B8A70(void *ctx, int itemIndex, int payload) {
 
 /* Callback adapter: ignores the context pointer and forwards the summary-buffer
  * pointer to buildCompetitorResultTable, which fills a competitor result table there. */
-void fn_801B8A7C(void *ctx, int buffer) {
+void competitorResultTableThunk(void *ctx, int buffer) {
     extern void buildCompetitorResultTable(void *);
     buildCompetitorResultTable((void *)buffer);
 }
