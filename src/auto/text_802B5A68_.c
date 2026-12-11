@@ -1413,9 +1413,9 @@ void rebuildDirtyTerrainBlocks(void) {
 #undef kMarkerSize
 #undef kGridStep
 #pragma pop
-extern float lbl_8055FA20[];
+extern float gTerrainRebuildTimer[];
 #pragma small_data on
-__declspec(section ".sdata") extern float lbl_8055FA20[];
+__declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 #pragma small_data on
 #pragma small_data off
 #pragma push
@@ -1426,12 +1426,12 @@ __declspec(section ".sdata") extern float lbl_8055FA20[];
 s32 terrainRebuildTimerExpired(void) {
     s32 triggered = 0;
     f32 elapsedSeconds = (f32)KERNEL_GetTimeMs() / lbl_80564C70;
-    s32 belowThreshold = elapsedSeconds - lbl_8055FA20[1] < lbl_8055FA20[0];
+    s32 belowThreshold = elapsedSeconds - gTerrainRebuildTimer[1] < gTerrainRebuildTimer[0];
 
     if (!belowThreshold) {
         f32 currentSeconds = (f32)KERNEL_GetTimeMs() / lbl_80564C70;
         triggered = 1;
-        lbl_8055FA20[0] = currentSeconds;
+        gTerrainRebuildTimer[0] = currentSeconds;
     }
     return triggered;
 }
