@@ -44,7 +44,7 @@ extern int  isDirectToTrackOptionSet(void);
 extern void fn_8023B6B0(void);
 extern void fn_8024BE04(void);
 extern void fn_801E78A0(void);
-extern void fn_80129BF8(void);
+extern void shutdownRandomAndResources(void);
 extern void endFrameHook(void);
 extern void ProbeEventMenus(void) DECOMP_DONT_INLINE;
 extern void AppMain(void);
@@ -447,7 +447,7 @@ void ShutdownGameMenuSubsystems(void) {
         fn_8023B6B0();
     }
     ShutdownGameMenuSubsystems();
-    fn_80129BF8();
+    shutdownRandomAndResources();
     endFrameHook();
 }
 

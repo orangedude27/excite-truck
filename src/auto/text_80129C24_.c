@@ -37,7 +37,7 @@ void fn_80129C24(void) {
 }
 
 /* End-of-frame hook of the RNG module.  The main loop (AppMain) calls it
- * once per iteration through fn_80129BF8, right after the resource-subsystem
+ * once per iteration through shutdownRandomAndResources, right after the resource-subsystem
  * clean-up shutdownResourceSystem, as the counterpart of the start-of-frame hook
  * initRandomAndResources (which re-seeds the seven RNG states).  Nothing has to be done
  * here in this build, so it is just a return. */
