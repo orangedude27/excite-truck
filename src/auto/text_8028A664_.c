@@ -82,7 +82,7 @@ extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 mslLog2(f64);
 extern char shardTabAllocTag[], shardTexName[];
-extern f64 lbl_805643C8;
+extern f64 shardScaleLogBase;
 
 extern f32 getGameTimeSeconds(void);
 extern s32 fxSpawnQueue[];
@@ -1402,7 +1402,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
     ((s32 *)arg0)[1] = 0;
     ((s32 *)arg0)[2] = count;
     ((s32 *)arg0)[3] = RegisterTextureByName((void *)&shardTexName, 0);
-    ((f32 *)arg0)[4] = (f32)mslLog2(lbl_805643C8);
+    ((f32 *)arg0)[4] = (f32)mslLog2(shardScaleLogBase);
     return arg0;
 }
 /* No-op constructor callback passed to the array builder constructNewArray when it allocates
@@ -1417,7 +1417,7 @@ extern s32 RegisterTextureByName(void *, s32);
 extern f64 mslLog2(f64);
 extern char shardTabAllocTag[];
 extern char shardTexName[];
-extern f64 lbl_805643C8;
+extern f64 shardScaleLogBase;
 extern void shardNoOpConstructor(void);
 /* Destroys an owned effect object: releases its texture handle at +0xC, frees its owned buffer stored at +0 (allocated with a 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
 void *destroyEffectObject(void *object, s32 shouldDelete) {
