@@ -387,17 +387,17 @@ void WPADiCreateEncryptKey(s32 chan)
     u8 derivedKey[6];
     u8 i;
 
-    SEED = (u8)((OSGetTick() >> 8) & 0xff);
-    NUM_A = (u8)((OSGetTick() >> 16) & 0x3f);
-    NUM_B = (u8)((OSGetTick() >> 24) & 0x4c);
-    NUM_C = 0xff;
+    encryptKeySeed = (u8)((OSGetTick() >> 8) & 0xff);
+    encryptKeyMult = (u8)((OSGetTick() >> 16) & 0x3f);
+    encryptKeyAdd = (u8)((OSGetTick() >> 24) & 0x4c);
+    encryptKeyMod = 0xff;
 
-    windowIdx = (u8)(random() % 7);
+    windowIdx = (u8)(nextRandomByte() % 7);
     windowBase = (u8)(windowIdx * 6);
 
     for (i = 0; i < 10; i++)
     {
-        randBytes[i] = tb[random()];
+        randBytes[i] = encryptTable[nextRandomByte()];
     }
 
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01) || defined(VERSION_R4QK01)
