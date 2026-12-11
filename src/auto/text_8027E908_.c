@@ -4368,7 +4368,7 @@ void fn_80287360(void) {
 #pragma cplusplus on
 /* Return 1 if every item in `list` passes its virtual readiness check (vtable
  * slot 0x40), or 0 on the first item that returns 0. */
-extern "C" int fn_80287364(void *list) {
+extern "C" int allListItemsReady(void *list) {
     class List {
     public:
         virtual void v0();
