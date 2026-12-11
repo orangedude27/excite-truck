@@ -1583,7 +1583,7 @@ s32 fn_8024B8D4(s32 base) {
 
 /* Refreshes per-entry UI state: notifies the handler for the selected entry (0x9C),
    marks active entries with flag 0x14 clear, and marks inactive slots beyond 0x1C. */
-void fn_8024B8DC(void *arg0) {
+void updateWindowMenuGroups(void *arg0) {
     int offset;
     int index;
     setActiveWindowMenuIndex(*(int *)((char *)arg0 + 0x9C));
