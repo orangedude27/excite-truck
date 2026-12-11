@@ -212,12 +212,12 @@ void fn_802640A0(void *arg0) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern unsigned char lbl_80498F78[];
-/* Appends obj to the credits item list (lbl_80498F78: void **items; int count). */
+extern unsigned char creditsItemList[];
+/* Appends obj to the credits item list (creditsItemList: void **items; int count). */
 #define ADD_CREDITS_ITEM(obj) \
     do { \
-        void **items_ = *(void ***)lbl_80498F78; \
-        int count_ = (*(int *)(lbl_80498F78 + 4))++; \
+        void **items_ = *(void ***)creditsItemList; \
+        int count_ = (*(int *)(creditsItemList + 4))++; \
         items_[count_] = (obj); \
     } while (0)
 #pragma dont_inline on
@@ -329,7 +329,7 @@ void initQuitHotkeyCreditsItem(void *arg0) {
     extern void *operatorNew(unsigned int, void *);
     extern char lbl_803464A8[];
     extern char lbl_803464F8[];
-    extern unsigned char lbl_80498F78[];
+    extern unsigned char creditsItemList[];
     void *quitHotkey;
     CreditsItem *item = (CreditsItem *)arg0;
 
@@ -1205,7 +1205,7 @@ extern "C" int showCreditsPage(void *valueList) {
         virtual void *getItem(int);
     };
     union IntConv { unsigned int u; int i; } conv;
-    extern unsigned char lbl_80498F78[];
+    extern unsigned char creditsItemList[];
     int dialogParams[5];
     int itemCount = 0;
     int countIdx = 0;
@@ -1246,14 +1246,14 @@ extern "C" int showCreditsPage(void *valueList) {
         freeNewArrayBlock((char *)pageItems - 0x10);
     }
     cleanupIdx = 0;
-    while (cleanupIdx < *(int *)(lbl_80498F78 + 4)) {
-        void *obj = (*(void ***)lbl_80498F78)[cleanupIdx];
+    while (cleanupIdx < *(int *)(creditsItemList + 4)) {
+        void *obj = (*(void ***)creditsItemList)[cleanupIdx];
         if (obj != 0) {
             ((Deletable *)obj)->destroy(1);
         }
         cleanupIdx++;
     }
-    *(int *)(lbl_80498F78 + 4) = 0;
+    *(int *)(creditsItemList + 4) = 0;
     return (unsigned)((-1 - dialogResult) | (dialogResult + 1)) >> 31;
 }
 #pragma cplusplus off
