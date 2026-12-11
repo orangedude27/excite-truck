@@ -271,7 +271,7 @@ struct Unk8017Object {
 extern Unk8017Object *driverInterfaces[4];
 extern signed char lbl_8055E4B8;
 extern signed char lbl_8055E4B9;
-extern signed char lbl_8055E4BA;
+extern signed char driverSystemActive;
 extern void fn_801808DC();
 extern void fn_802E8524(int, int);
 
@@ -325,7 +325,7 @@ int initDriverSystem(void) {
     zero = 0;
     one = 1;
     lbl_8055E4B8 = zero;
-    lbl_8055E4BA = one;
+    driverSystemActive = one;
     lbl_8055E4B9 = zero;
     driverInterfaces[0] = (Unk8017Object *)zero;
     driverInterfaces[1] = (Unk8017Object *)zero;
@@ -369,7 +369,7 @@ void shutdownDriverInterfaces(void) {
         driverIndex++;
         slotPtr++;
     } while (driverIndex < 4);
-    lbl_8055E4BA = 0;
+    driverSystemActive = 0;
 }
 int fn_8017ECC0(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
