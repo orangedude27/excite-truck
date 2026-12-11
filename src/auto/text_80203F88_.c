@@ -73,7 +73,7 @@ void fn_80204014(s32 code, s32 resourceGetter, s32 senderValue, void *sender) {
  * index 4) with a parameter record built from the entry's +0x30 / +0x54
  * transforms plus the caller's params; when bit 0 of flags is set it then
  * forwards (typeDef, params) here as well.  Runtime spawns pass flags 2
- * (fn_801FA7F4), so only the stage load -- fn_801F9B28 -> fn_801F9928(list, 3)
+ * (fn_801FA7F4), so only the stage load -- initObjectResources -> fn_801F9928(list, 3)
  * over a resource's "objects" child -> createDynoObject -> fn_801F973C -- reaches
  * this hook, where the per-type extra setup would happen. */
 void fn_80204018(void *typeDef, void *params) {

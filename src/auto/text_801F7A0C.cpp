@@ -1760,7 +1760,7 @@ extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
     }
 }
 /* Configure static objects/collections on startup from named resources under the "objects" group. */
-extern "C" int fn_801F9B28(void) {
+extern "C" int initObjectResources(void) {
     void *objectList;
     char *resourceBase = lbl_8033AF80;
     getResourceValue(&objectList, resourceBase + 0x35C, &sObjectsKey);
@@ -2106,13 +2106,13 @@ extern "C" s32 randomIntInRange(s32, s32, s32);
 }
 
 extern "C" int fn_8020402C(void);
-extern "C" int fn_801F9B28();
+extern "C" int initObjectResources();
 extern "C" void fn_801FA298(void) {
     // During world setup, build the stage's static-object/animation groups from the
-    // "objects" resource data (fn_801F9B28), but only if that has not been done yet
+    // "objects" resource data (initObjectResources), but only if that has not been done yet
     // (fn_8020402C reports an active setup).
     if (fn_8020402C() == 0) {
-        fn_801F9B28();
+        initObjectResources();
     }
 }
 
