@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80182010(void);
-extern void *fn_801A644C(void *);
+extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern void fn_801A6520(void);
@@ -99,7 +99,7 @@ typedef struct {
 #pragma dont_inline on
 /* Default constructor for one SplinePoint: clears its three components and
    hands the point back, the way these constructors return their object. */
-void *fn_801A644C(void *point) {
+void *constructSplinePoint(void *point) {
     memset(point, 0, sizeof(SplinePoint));
     return point;
 }
@@ -117,10 +117,10 @@ void *constructNetCar(void *arg0) {
     current = (char *)arg0 + 0x2708;
     end = (char *)arg0 + 0x272C;
     do {
-        fn_801A644C(current);
+        constructSplinePoint(current);
         current += 0xC;
     } while (current < end);
-    fn_801A644C(end);
+    constructSplinePoint(end);
     handle = operatorNewArray(0xF7, &sNetCarPtabTag);
     *(void **)((char *)arg0 + 0x2700) =
         ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
@@ -139,7 +139,7 @@ extern void initCameraFields(void *);
 extern void fn_801A67B0(void *);
 extern void *KERNEL_GetTimeMs(void);
 extern void fn_80182010(void);
-extern void *fn_801A644C(void *);
+extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern float sOneConst;
