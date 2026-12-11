@@ -67,7 +67,7 @@ extern char lbl_80349848[];
 extern int gEmitterRecordAllocator[];
 extern float lbl_805646B4;
 extern int lbl_8055CAE8;
-extern int lbl_8055F820;
+extern int gScreenRectTab;
 extern int freeNewArrayBlock(void);
 extern int EventUnInstallHandler(void *);
 extern void fn_8029FDDC(void);
@@ -113,7 +113,7 @@ void initEffectSystem(void) {
 #define registerEventHandler Event_RegisterHandler
 #define emitEffectBurst handleEffectEvent
 #define triggerEmitters fn_802A0720
-#define screenRectTab lbl_8055F820
+#define screenRectTab gScreenRectTab
 #define getViewCount getSceneEntryCount
 #define allocHeapBlock operatorNewArray
 #define fsRectTabName lbl_80349810
@@ -149,7 +149,7 @@ void fn_8029F0D0(void) {
      * releases the per-view screen-rect table, unregisters the two effect event handlers
      * from the world/event registry, empties the emitter-record table and destroys the
      * objects every active track-effect record owns. */
-#define screenRectTab lbl_8055F820 /* heap block "fsrecttab": one u32 per view */
+#define screenRectTab gScreenRectTab /* heap block "fsrecttab": one u32 per view */
 #define freeHeapBlock freeNewArrayBlock
 #define unregisterEventHandler EventUnInstallHandler
 #define triggerEmitters fn_802A0720    /* event type 11: fire emitters by id */
@@ -188,7 +188,7 @@ void fn_8029F124(void) {
     clearValue = 0;
     while (entryIndex < GetRacerCount()) {
         entryIndex++;
-        *(int *)((char *)lbl_8055F820 + byteOffset) = clearValue;
+        *(int *)((char *)gScreenRectTab + byteOffset) = clearValue;
         byteOffset += 4;
     }
 }
@@ -272,13 +272,13 @@ void fn_8029F124(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Per-frame: refresh HUD/effect state, then for each active view (when count is 1) draw a
-   screen quad if the entry at lbl_8055F820 has a nonzero high byte; clears each entry. */
+   screen quad if the entry at gScreenRectTab has a nonzero high byte; clears each entry. */
 void drawScreenFlashQuads(void) {
     /* Per-frame screen-flash pass: draws the mod-pool wave models, then (only while exactly one
        racer is active) for every view whose fsrecttab entry has a nonzero alpha byte, reads that
        view's viewport rect and draws a solid screen quad in the stored packed color; afterwards
        every fsrecttab entry is cleared. */
-#define screenRectTab lbl_8055F820 /* heap block "fsrecttab": one packed-color u32 per view */
+#define screenRectTab gScreenRectTab /* heap block "fsrecttab": one packed-color u32 per view */
     int byteOffset, entryIndex, clearValue;
     int left, top, right, bottom;
     drawModPoolWaveModels();
@@ -1049,7 +1049,7 @@ body:
             next = base + amount * (upper - base);
             if (next < upper) next = next - bias;
             else next = bias + next;
-            colors = (unsigned int *)lbl_8055F820;
+            colors = (unsigned int *)gScreenRectTab;
             old = colors[i];
             alpha = (int)next + (int)(old >> 24);
             old = ((-alpha & ~alpha) >> 31); alpha = alpha & old;
