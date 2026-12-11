@@ -192,7 +192,7 @@ void fn_80179EE4(void) {
 
 }
 
-/* Intended names: fn_80179EE8 = destroyStreamObject, fn_80128668 = freeCppObject
+/* Intended names: fn_80179EE8 = destroy-stream-object destructor, fn_80128668 = freeCppObject
  * (frees a C++ "new" object via MemFreeRing, alloc source 3).  rename_symbol is
  * blocked while the unconfigured review-only file src/game/iy_nw4r_snd.cpp still
  * references the generated names; the alias below keeps this unit readable. */
