@@ -178,7 +178,7 @@ extern float fn_80134E34(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern float lbl_80563C28;
 extern float lbl_80563C9C;
-extern char lbl_80499950[];
+extern char sMode20Transform[];
 extern void freeNewArrayBlock(void);
 extern void fn_8013530C(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
@@ -1835,7 +1835,7 @@ void fn_80268D94(void) {
 }
 
 void Camera_InitMode20Transform(void) {
-    /* Query the current position on resource lbl_80563C28, fall back to the object's context value at +0x1C when absent, forward it to fn_80268BD4 with lbl_80499950/lbl_80563C9C, then release and destroy the query object. */
+    /* Query the current position on resource lbl_80563C28, fall back to the object's context value at +0x1C when absent, forward it to fn_80268BD4 with sMode20Transform/lbl_80563C9C, then release and destroy the query object. */
     #pragma scheduling invalid_target
     struct Result {
         int value;
@@ -1857,7 +1857,7 @@ void Camera_InitMode20Transform(void) {
     if (result.value == 0) {
         result.value = *(int *)((char *)object.context + 0x1C);
     }
-    fn_80268BD4(lbl_80499950, result.value, result.fraction, lbl_80563C9C);
+    fn_80268BD4(sMode20Transform, result.value, result.fraction, lbl_80563C9C);
     if (object.resource != 0) {
         ((void (*)(int))freeNewArrayBlock)(object.resource);
     }
@@ -2303,7 +2303,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
 
       case 20:
       {
-        int *s = (int *) lbl_80499950;
+        int *s = (int *) sMode20Transform;
         int *q = (int *) (p + 0x58);
         int a;
         int b;
@@ -2485,7 +2485,7 @@ extern void fn_8013530C(void *, int);
 extern void fn_80268BD4(void *, int, float, float);
 extern float lbl_80563C28;
 extern float lbl_80563C9C;
-extern char lbl_80499950[];
+extern char sMode20Transform[];
 #pragma push
 #pragma scheduling invalid_target
 /* Fetch and clear the pending track-selection delta for the given player slot. */
