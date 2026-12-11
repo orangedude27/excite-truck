@@ -673,6 +673,9 @@ void AxVoice::StopAtPoint(int channelIndex, const void* baseAddress, u32 samples
 
 void AxVoice::SetVoiceType(VoiceType type) { SetAxParam(AXSetVoiceType, (u16)type); }
 
+/* Program each output voice's AX source from the pitch and sample rate: on the
+ * initial update push the full ratio and reset the interpolator history, later
+ * updates only refresh the running ratio. */
 void AxVoice::UpdateAxSrc(bool initialUpdate) {
     f32 ratio = mPitch * mSampleRate / AX_SAMPLE_RATE;
 
