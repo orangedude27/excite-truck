@@ -3129,36 +3129,36 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
   *((f32 *) (((u8 *) arg0) + 0xC0)) = 0.0f;
   return arg0;
 }
-extern "C" void resetShapeCache(void *arg0) {
+/* Reset a shape: reinitialize its base state, then clear the 24 cached contact floats at +0x64..+0xC0. */ extern "C" void resetShapeCache(void *shape) {
     /* Reset object fields by reinitializing its base state and zeroing the float block at +0x64..+0xC0. */
-    f32 zeroValue;
+    f32 zero;
 
-    fn_8019F03C(arg0);
-    zeroValue = s_floatZero;
-    *(f32 *)((u8 *)arg0 + 0x64) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x68) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x6C) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x70) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x74) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x78) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x7C) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x80) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x84) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x88) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x8C) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x90) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x94) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x98) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0x9C) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xA0) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xA4) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xA8) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xAC) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xB0) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xB4) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xB8) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xBC) = zeroValue;
-    *(f32 *)((u8 *)arg0 + 0xC0) = zeroValue;
+    fn_8019F03C(shape);
+    zero = s_floatZero;
+    *(f32 *)((u8 *)shape + 0x64) = zero;
+    *(f32 *)((u8 *)shape + 0x68) = zero;
+    *(f32 *)((u8 *)shape + 0x6C) = zero;
+    *(f32 *)((u8 *)shape + 0x70) = zero;
+    *(f32 *)((u8 *)shape + 0x74) = zero;
+    *(f32 *)((u8 *)shape + 0x78) = zero;
+    *(f32 *)((u8 *)shape + 0x7C) = zero;
+    *(f32 *)((u8 *)shape + 0x80) = zero;
+    *(f32 *)((u8 *)shape + 0x84) = zero;
+    *(f32 *)((u8 *)shape + 0x88) = zero;
+    *(f32 *)((u8 *)shape + 0x8C) = zero;
+    *(f32 *)((u8 *)shape + 0x90) = zero;
+    *(f32 *)((u8 *)shape + 0x94) = zero;
+    *(f32 *)((u8 *)shape + 0x98) = zero;
+    *(f32 *)((u8 *)shape + 0x9C) = zero;
+    *(f32 *)((u8 *)shape + 0xA0) = zero;
+    *(f32 *)((u8 *)shape + 0xA4) = zero;
+    *(f32 *)((u8 *)shape + 0xA8) = zero;
+    *(f32 *)((u8 *)shape + 0xAC) = zero;
+    *(f32 *)((u8 *)shape + 0xB0) = zero;
+    *(f32 *)((u8 *)shape + 0xB4) = zero;
+    *(f32 *)((u8 *)shape + 0xB8) = zero;
+    *(f32 *)((u8 *)shape + 0xBC) = zero;
+    *(f32 *)((u8 *)shape + 0xC0) = zero;
 }
 
 extern "C" f64 fn_801E9DDC(void*, f32, f32);
