@@ -35,7 +35,7 @@ extern int lbl_8055E3C0;
 extern unsigned char physicsReadyFlag;
 int isReplayPlayback(void);
 extern int cameraSetWantedSubject(int, int);
-int fn_8018FD38(void);
+int isFrameLimitReached(void);
 extern void *activeObjectList[];
 extern void **registeredElements;
 extern int registeredElementCount;
@@ -148,7 +148,7 @@ void centerAllControllerSteering(void) {
 
 /* Update sound/request state: clear pending state when conditions are met, run one-shot init on enter, and reset to idle. */
 /* Consume one pending sound-init request: drop state 2 while replay playback is active, on state 1 center the controller steering once and mark the module ready, on state 2 clear the ready flag, then return to idle. */ void updateSoundInitState(void) {
-    if (lbl_8055E3C0 == 2 && isReplayPlayback() != 0 && fn_8018FD38() != 0) {
+    if (lbl_8055E3C0 == 2 && isReplayPlayback() != 0 && isFrameLimitReached() != 0) {
         lbl_8055E3C0 = 0;
     }
     switch (lbl_8055E3C0) {

@@ -69,7 +69,7 @@ extern s32 fn_8026DDD0(void);
 extern s32 fn_801CB8FC(void);
 extern void fn_80007210(void);
 extern void setPlayerSlotState(s32, s32);
-extern s32 fn_8018FD38(void);
+extern s32 isFrameLimitReached(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206454(void);
 extern void fn_80206444(void);
@@ -845,7 +845,7 @@ skip16:
         fn_80008390();
         if (var22 != 0)
             var21++;
-        else if (fn_8018FD38() != 0 && KERNEL_GetTimeMs() > var19 + 0x7D0) {
+        else if (isFrameLimitReached() != 0 && KERNEL_GetTimeMs() > var19 + 0x7D0) {
             __AXDSPInitCallback_801769E0();
             fn_80176734();
             var19 = KERNEL_GetTimeMs();
