@@ -34,9 +34,9 @@ extern u8 lbl_80357E0C[12];
 #define sCarUnlockableName lbl_80558C54 /* "CAR" unlockable name */
 
 typedef struct UnlockableEntry {
-    const char *name;
-    const char *category;
-    s32 value;
+    const char *category;   /* "type" key value */
+    const char *name;       /* "name" key value */
+    s32 value;              /* "points" key value */
     u8 flag;
     u8 pad[3];
     s32 sortIndex;
