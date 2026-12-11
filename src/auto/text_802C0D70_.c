@@ -162,7 +162,7 @@ extern float lbl_80564E48;
 /* If a sun/light resource handle is set, build an identity matrix with translation
  * copied from the drawlist base and apply it to that resource; then run the per-frame
  * tick and advance the sun position using the global sun direction vector. */
-void fn_802C1020(void) {
+void updateSunLightEffects(void) {
     float matrix[12];
     float *drawlistBase;
     if (*(int *)gSunResourceId != -1) {
@@ -198,8 +198,8 @@ void fn_802C10C4(void) {
     fn_802C1018();
 }
 void fn_802C10C8(void) {
-    /* Forward to the sun/light per-frame tick (fn_802C1020). */
-    fn_802C1020();
+    /* Forward to the sun/light per-frame tick (updateSunLightEffects). */
+    updateSunLightEffects();
 }
 
 /* Selects the sun/light resource, resolving -1 to the default id held in lbl_8055FB18. */

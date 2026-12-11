@@ -1586,7 +1586,7 @@ s32 fn_802B04D4(void *arg0) {
 }
 extern void fn_802C10C8(void);
 /* Fallback for the EB-disabled path of drawWeatherLayer (weather draw): tail-calls
- * fn_802C10C8 to run the sun/light per-frame tick (fn_802C1020) instead. */
+ * fn_802C10C8 to run the sun/light per-frame tick (updateSunLightEffects) instead. */
 void fn_802B05D8(void) { fn_802C10C8(); }
 
 /* Get the "water_layer" handle from game config (lbl_8055CD78, -1 if none). */
