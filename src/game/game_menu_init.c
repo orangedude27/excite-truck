@@ -45,7 +45,7 @@ extern void fn_8023B6B0(void);
 extern void fn_8024BE04(void);
 extern void fn_801E78A0(void);
 extern void fn_80129BF8(void);
-extern void fn_80265D4C(void);
+extern void endFrameHook(void);
 extern void ProbeEventMenus(void) DECOMP_DONT_INLINE;
 extern void AppMain(void);
 extern void InitGameMenuSubsystems(void);
@@ -448,7 +448,7 @@ void ShutdownGameMenuSubsystems(void) {
     }
     ShutdownGameMenuSubsystems();
     fn_80129BF8();
-    fn_80265D4C();
+    endFrameHook();
 }
 
 /* Copy a name into the 32-byte global selection string, truncating with a NUL if the source fills the buffer so the result is always terminated. */ void fn_80004EC0(const char* source) {
