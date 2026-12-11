@@ -151,15 +151,17 @@ void fn_802DB394(void) {
     GXLoadTexMtxImm((float *)texMtx, GX_TEXMTX1, GX_MTX_2x4);
 }
 #pragma pop
-/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from sTexMtx2x4Template into a scratch matrix, overwrite X/Y scale entries with cpuLightParams[3], and upload it with GXLoadTexMtxImm. */ void loadCpuLightTexMtxScaled(void) {
-    /* Load texture matrix 0x1E (GX_MTX2x4) from the sTexMtx2x4Template template, scaling X/Y by cpuLightParams[3]. */
+void loadCpuLightTexMtxScaled(void) {
+    /* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template into a
+       scratch matrix, overwrite the X/Y scale entries with the CPU-light
+       parameter block's scale, and upload it. */
     int texMtx[8];
-    int *texMtxTemplate = (int *)sTexMtx2x4Template;
-    float *texParams = (float *)cpuLightParams;
-    texMtx[0] = texMtxTemplate[0]; texMtx[1] = texMtxTemplate[1]; texMtx[2] = texMtxTemplate[2]; texMtx[3] = texMtxTemplate[3];
-    texMtx[4] = texMtxTemplate[4]; texMtx[5] = texMtxTemplate[5]; texMtx[6] = texMtxTemplate[6]; texMtx[7] = texMtxTemplate[7];
-    *(float *)&texMtx[0] = texParams[3];
-    *(float *)&texMtx[6] = texParams[3];
+    int *templateWords = (int *)sTexMtx2x4Template;
+    float *lightParams = (float *)cpuLightParams;
+    texMtx[0] = templateWords[0]; texMtx[1] = templateWords[1]; texMtx[2] = templateWords[2]; texMtx[3] = templateWords[3];
+    texMtx[4] = templateWords[4]; texMtx[5] = templateWords[5]; texMtx[6] = templateWords[6]; texMtx[7] = templateWords[7];
+    *(float *)&texMtx[0] = lightParams[3];
+    *(float *)&texMtx[6] = lightParams[3];
     GXLoadTexMtxImm((float *)texMtx, 0x1e, 1);
 }
 #pragma scheduling on
