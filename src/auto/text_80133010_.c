@@ -409,30 +409,30 @@ char *fn_801337E4(char *str) {
     return p;
 }
 #pragma dont_inline on
-int optionStringToBool(const char *arg0) {
+int optionStringToBool(const char *str) {
     /* Return nonzero if the whitespace-trimmed string is a nonzero integer or "yes". */
-    char *text = fn_801337E4((char *)arg0);
-    int invalid = 0;
-    int c = (signed char)*text;
-    int ctypeTable;
-    int isDigit;
+    char *trimmed = fn_801337E4((char *)str);
+    int badChar = 0;
+    int ch = (signed char)*trimmed;
+    int ctypeRow;
+    int digitFlag;
 
-    if (c < 0)
+    if (ch < 0)
         goto set_invalid;
-    if (c < 0x100)
+    if (ch < 0x100)
         goto check_invalid;
 set_invalid:
-    invalid = 1;
+    badChar = 1;
 check_invalid:
-    if (invalid != 0)
-        isDigit = 0;
+    if (badChar != 0)
+        digitFlag = 0;
     else {
-        ctypeTable = *(int *)((char *)&__current_locale + 0x38);
-        isDigit = (*(unsigned short *)(*(int *)(ctypeTable + 8) + (c * 2)) & 8);
+        ctypeRow = *(int *)((char *)&__current_locale + 0x38);
+        digitFlag = (*(unsigned short *)(*(int *)(ctypeRow + 8) + (ch * 2)) & 8);
     }
-    if (isDigit != 0)
-        return atoi(text) != 0;
-    return stricmp(text, sOptionYes) == 0;
+    if (digitFlag != 0)
+        return atoi(trimmed) != 0;
+    return stricmp(trimmed, sOptionYes) == 0;
 }
 #pragma dont_inline reset
 
