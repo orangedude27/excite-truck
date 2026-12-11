@@ -53,15 +53,15 @@ extern void transformPointToWorld(void *, Vec *, void *);
 void *createModeObstacle(void) {
     extern char STR_FENCEPOST[];
     extern char STR_OBSTACLE_SOL_ONLY[];
-    unsigned int modeIndex = *(unsigned int *)((char *)getCurrentModeObject() + 0x50) - 6;
-    void *object;
+    unsigned int obstacleKind = *(unsigned int *)((char *)getCurrentModeObject() + 0x50) - 6;
+    void *obstacle;
 
-    switch (modeIndex) {
+    switch (obstacleKind) {
     case 6:
-        object = ((void *(*)(int, const char *))operatorNew)(0x258, STR_FENCEPOST);
-        if (object != 0)
-            return constructFencePost(object);
-        return object;
+        obstacle = ((void *(*)(int, const char *))operatorNew)(0x258, STR_FENCEPOST);
+        if (obstacle != 0)
+            return constructFencePost(obstacle);
+        return obstacle;
     case 11:
     case 12:
     case 15:
@@ -75,10 +75,10 @@ void *createModeObstacle(void) {
         Abend_Panic(STR_OBSTACLE_SOL_ONLY);
         return 0;
     default:
-        object = ((void *(*)(int, int *))operatorNew)(0x23c, &STR_OBST);
-        if (object != 0)
-            return constructObstacleBase(object);
-        return object;
+        obstacle = ((void *(*)(int, int *))operatorNew)(0x23c, &STR_OBST);
+        if (obstacle != 0)
+            return constructObstacleBase(obstacle);
+        return obstacle;
     }
 }
 #pragma scheduling on
