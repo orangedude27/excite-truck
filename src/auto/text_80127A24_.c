@@ -34,7 +34,7 @@ void fn_80127A84(int *outX, int *outY, int *outButtons) {
 }
 
 int pointerEventRingIsEmpty(void) {
-    /* Reports whether the 16-entry alarm record ring is empty (read index pointerEventReadIndex == write index pointerEventWriteIndex). */
+    /* Reports whether the 16-entry pointer-event ring is empty (read index pointerEventReadIndex == write index pointerEventWriteIndex). */
     return pointerEventReadIndex == pointerEventWriteIndex;
 }
 
