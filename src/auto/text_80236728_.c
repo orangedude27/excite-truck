@@ -868,33 +868,33 @@ extern void *operatorNew(int, char *);
 #pragma push
 #pragma cplusplus on
 /* Destroys owned subobjects at +0x28/+0x2C/+0x30 when present, then finalizes the object. */
-void destroyUiAnimeNode(void *arg0) {
+void destroyUiAnimeNode(void *node) {
     class Deletable {
     public:
         virtual void destroy(int);
     };
-    void *subObject = *(void **)((char *)arg0 + 0x28);
+    void *subObject = *(void **)((char *)node + 0x28);
     if (subObject != 0) {
         volatile void *subObjectCheck = subObject;
         if (subObjectCheck != 0) {
             ((Deletable *)subObject)->destroy(1);
         }
     }
-    subObject = *(void **)((char *)arg0 + 0x2c);
+    subObject = *(void **)((char *)node + 0x2c);
     if (subObject != 0) {
         volatile void *subObjectCheck = subObject;
         if (subObjectCheck != 0) {
             ((Deletable *)subObject)->destroy(1);
         }
     }
-    subObject = *(void **)((char *)arg0 + 0x30);
+    subObject = *(void **)((char *)node + 0x30);
     if (subObject != 0) {
         volatile void *subObjectCheck = subObject;
         if (subObjectCheck != 0) {
             ((Deletable *)subObject)->destroy(1);
         }
     }
-    fn_80128668(arg0);
+    fn_80128668(node);
 }
 #pragma pop
 extern float getActiveTimeSeconds();
