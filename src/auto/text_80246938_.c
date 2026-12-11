@@ -14,7 +14,7 @@ s32 MRollBothControllersReady(void);
 s32 disableActiveWindowGroup(s32);
 s32 enableActiveWindowGroup(s32);
 typedef s32 (*UnkFunc)(s32);
-extern float lbl_80563898;
+extern float gFullMusicVolume;
 extern float lbl_805638A8;
 extern double lbl_805638A0;
 void fn_80246CAC(float);
@@ -438,7 +438,7 @@ void fadeOutMusic(void)
   }
   while (step < 0x32);
   stopMusic();
-  fn_80246CAC(lbl_80563898);
+  fn_80246CAC(gFullMusicVolume);
 }
 #pragma pop
 
@@ -1168,7 +1168,7 @@ typedef struct LogoCurvePoint { float x; float y; } LogoCurvePoint;
 typedef struct LogoCurve { LogoCurvePoint point[9]; } LogoCurve;
 extern float thankyouCurve[18];
 extern void *memcpy(void *, const void *, unsigned long);
-extern float lbl_80563898, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805638B8;
+extern float gFullMusicVolume, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805638B8;
 #pragma push
 #pragma processor 750
 /* Position-warp hook of the "logo_mover" animation of the "thankyou.lyt" text
@@ -1182,7 +1182,7 @@ extern float lbl_80563898, lbl_805638AC, lbl_805638B0, lbl_805638B4, lbl_805638B
  * clamps leave `remaining` at 0 and the glyph passes through untouched. */
 /* Shimmer-warp hook for the thankyou.lyt text: shake and offset a glyph position by the logo curve. */ void warpTextPosition(float *outX, float *outY, float x, float y) {
 #define startTime   animationStartMs /* ms stamp startLogoMover took at the start */
-#define one         lbl_80563898 /* 1.0f */
+#define one         gFullMusicVolume /* 1.0f */
 #define msPerSecond lbl_805638AC /* 1000.0f */
 #define zero        lbl_805638B0 /* 0.0f */
 #define shakeRate   lbl_805638B4 /* 956.0f radians per second */
@@ -1306,9 +1306,9 @@ void startLogoMover(void)
   textPtr[6] = one;
   frame.object.unk14 = zero;
   frame.object.vtable = (void *) &lbl_803437E0;
-  frame.object.unk38 = lbl_80563898 / lbl_8055BEF4;
+  frame.object.unk38 = gFullMusicVolume / lbl_8055BEF4;
   frame.object.unk40 = 2;
-  frame.object.unk3C = lbl_80563898;
+  frame.object.unk3C = gFullMusicVolume;
   frame.object.unk18 = 0;
   frame.object.unk50 = 0;
   frame.object.unk5C = 0;
@@ -1496,19 +1496,19 @@ void updateTextElementMotion(void *element) {
     *(float *)((char *)element + 0x3C) = progress;
     switch (*(s32 *)((char *)element + 0x40)) {
     case 1:
-        progress = progress < lbl_80563898 ? progress : lbl_80563898;
+        progress = progress < gFullMusicVolume ? progress : gFullMusicVolume;
         easing = progress * progress;
         break;
     case 2:
-        progress = progress < lbl_80563898 ? progress : lbl_80563898;
+        progress = progress < gFullMusicVolume ? progress : gFullMusicVolume;
         easing = progress < lbl_805638C0 ? lbl_805638C0:
-            progress > lbl_80563898 ? lbl_80563898:
+            progress > gFullMusicVolume ? gFullMusicVolume:
             progress > lbl_805638B0 ? (cubicA = lbl_805638C4 * progress, cubicB = lbl_805638B8 * progress, cubicC = cubicA * progress, progress * cubicC + cubicB * progress) :
             (cubicA = lbl_805638C4 * progress, cubicB = lbl_805638B8 * progress, cubicC = cubicA * progress, progress * cubicC - cubicB * progress);
         break;
     default:
         easing = *(float *)((char *)element + 0x3C);
-        easing = easing < lbl_80563898 ? easing : lbl_80563898;
+        easing = easing < gFullMusicVolume ? easing : gFullMusicVolume;
     }
     endX = (float)*(s32 *)((char *)element + 0x30);
     startX = (float)*(s32 *)((char *)element + 0x28);
@@ -1518,7 +1518,7 @@ void updateTextElementMotion(void *element) {
     y = (s32)(startY + easing * (endY - startY));
     fn_80214BE4(*(s32 *)((char *)element + 0x1C), x - *(s32 *)((char *)element + 0x4), y - *(s32 *)((char *)element + 0x8));
     if (*(unsigned char *)((char *)element + 0x44)) {
-        s32 done = (*(float *)((char *)element + 0x3C) >= lbl_80563898);
+        s32 done = (*(float *)((char *)element + 0x3C) >= gFullMusicVolume);
         if (done) {
             *(unsigned char *)((char *)element + 0x44) = 0;
             *(s32 *)((char *)element + 0x20) = 1;
@@ -1630,7 +1630,7 @@ int fn_80248C94(void *arg0, int arg1) {
 }
 
 #define FADE_ZERO      lbl_805638B0 /* 0.0f */
-#define FADE_ONE       lbl_80563898 /* 1.0f */
+#define FADE_ONE       gFullMusicVolume /* 1.0f */
 #define FADE_MILLIS    lbl_805638D0 /* 500.0f: length of a fade ramp, in ms */
 #define FADE_ALPHA_MAX lbl_805638D4 /* 255.0f */
 #define FADE_ROUND     lbl_805638D8 /* 0.5f, added for round-to-nearest */
