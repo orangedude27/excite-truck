@@ -64,7 +64,7 @@ void* fn_802BE30C(void* object, s32 shouldDelete) {
 }
 
 /* Zero a FanInfo cell (the three-word FanEntry at cell). */
-void fn_802BE364(void *cell) {
+void clearFanCell(void *cell) {
     FanEntry *entry = (FanEntry *)cell;
     entry->unk4 = 0;
     entry->unk0 = 0;
@@ -132,7 +132,7 @@ void loadFanInfo(void) {
 #pragma scheduling on
 extern void *operatorNewArray(s32, void *);
 extern s32 fanGridCellCount(s32);
-extern void fn_802BE364(void *);
+extern void clearFanCell(void *);
 extern s32 fanGridCellIndex(s32, s32, s32);
 extern char lbl_8034AC90[];
 #pragma scheduling invalid_target
@@ -147,7 +147,7 @@ void initFanInfoGrids(void) {
         cellCount = fanGridCellCount((s16)cellSize);
         gFanInfoGrids[cellSize] = operatorNewArray(cellCount * 0xC, lbl_8034AC90);
         for (cellIndex = 0; cellIndex < cellCount; cellIndex++) {
-            fn_802BE364((char *)gFanInfoGrids[cellSize] + cellIndex * 0xC);
+            clearFanCell((char *)gFanInfoGrids[cellSize] + cellIndex * 0xC);
         }
     }
     loadFanInfo();
