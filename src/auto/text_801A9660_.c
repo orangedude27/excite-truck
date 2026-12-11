@@ -1454,7 +1454,7 @@ void *fn_801AC330(void *object) {
 extern void fn_801C1C7C(void);
 /* Destructor-like cleanup: reset vtable, decrement shared instance count and
  * release shared resource when last, run base cleanup, and optionally free. */
-void **fn_801AC3AC(void **obj, int shouldFree) {
+void **destroyFencePost(void **obj, int shouldFree) {
     if (obj != 0) {
         *obj = lbl_80335808;
         lbl_8055E5EC = lbl_8055E5EC - 1;
