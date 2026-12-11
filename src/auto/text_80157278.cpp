@@ -3877,8 +3877,10 @@ extern "C" void fn_8015D384(Unk801577F0* arg0) {
     }
 }
 
-/* Finalize and apply the accumulated adjustment (m25c * v18(v21())) via v33/v31, clear the pending count, and reset m25c. */
-extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* arg0) {
+/* Void twin of finalizeBonusAccumulator: finalize the bonus accumulator
+ * (m25c * v18(v21())) via the subclass hooks v33/v31, clear the pending count
+ * (m264) and reset the multiplier m25c to 1.0f, without returning the applied value. */
+extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* bonus) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -3892,13 +3894,13 @@ extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* arg0) {
         virtual void v32(); virtual void v33(f32*);
     };
     f32 adjustedValue;
-    s32 index = arg0->v21();
-    adjustedValue = arg0->m25c * arg0->v18(index);
-    ((LocalVtable*)arg0)->v33(&adjustedValue);
-    ((LocalVtable*)arg0)->v31();
+    s32 currentIndex = bonus->v21();
+    adjustedValue = bonus->m25c * bonus->v18(currentIndex);
+    ((LocalVtable*)bonus)->v33(&adjustedValue);
+    ((LocalVtable*)bonus)->v31();
     f32 resetValue = F32_ONE;
-    arg0->m264 = 0;
-    arg0->m25c = resetValue;
+    bonus->m264 = 0;
+    bonus->m25c = resetValue;
 }
 
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
