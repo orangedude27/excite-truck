@@ -13,7 +13,7 @@ extern void fn_80196DC4(void *);
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
 extern void fn_80195654(void *, void *);
-extern void fn_801933FC(void *, void *);
+extern void transformPointToVehicleLocal(void *, void *);
     extern double mslSqrt(float);
     extern float lbl_8055E584, lbl_8055E588;
     extern float randFloatInRange(int, float, float);
@@ -334,7 +334,7 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2)
 
 #pragma scheduling off
 /* Projects the 2D point (used as both input and output) into the local frame of the object's vehicle at +0x294 (+0x70). */
-void fn_801933FC(void *owner, void *point) {
+void transformPointToVehicleLocal(void *owner, void *point) {
     fn_8019330C(point, point, (owner = *(void **)((char *)owner + 0x294), (void *)((char *)owner + 0x70)));
 }
 #pragma scheduling reset
@@ -1825,7 +1825,7 @@ void updateDriverSteeringDirection(void *arg0) {
     struct Fields* obj = (struct Fields*)arg0;
     float length, denominator, scale;
     ((void (*)(void*, void*))fn_80195654)(arg0, (void*)((unsigned long)arg0 + 0x20));
-    fn_801933FC(obj, &obj->x);
+    transformPointToVehicleLocal(obj, &obj->x);
     obj->outX = obj->x;
     obj->outY = obj->y;
     length = (float)mslSqrt(obj->x * obj->x + obj->y * obj->y);
@@ -1842,7 +1842,7 @@ extern void updateAiTuningBlend(void *);
 extern float sCurrentGameTime;
 extern float lbl_80562144;
 extern void fn_80195654(void *, void *);
-extern void fn_801933FC(void *, void *);
+extern void transformPointToVehicleLocal(void *, void *);
 extern double mslSqrt(float);
 extern float lbl_80562140;
 extern float lbl_80562148;
@@ -4222,7 +4222,7 @@ extern void fn_801958D8();
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
 extern void fn_80195654(void *, void *);
-extern void fn_801933FC(void *, void *);
+extern void transformPointToVehicleLocal(void *, void *);
 extern double mslSqrt(float);
 extern float sCurrentGameTime, lbl_80562144, lbl_80562140, lbl_80562148, lbl_80562204;
 #pragma cplusplus on
