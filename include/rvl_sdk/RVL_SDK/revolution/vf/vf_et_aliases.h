@@ -22,7 +22,6 @@
 #define VFiPFPATH_cmpTailSFN fn_800B3304
 #define VFiPFPATH_InitTokenOfPath fn_800B3330
 #define VFiPFPATH_SplitPath fn_800B36C4
-#define VFiPFPATH_getShortName fn_800B3BEC
 
 #define VFiPFCODE_CP932_OEMCharWidth fn_800B7200
 #define VFiPFCODE_CP932_UnicodeCharWidth fn_800B72B0
