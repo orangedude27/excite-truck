@@ -411,7 +411,7 @@ extern "C" void *fn_802066C8(void *object, u32 shouldFree) {
 /* Sound3D::setAuxGroup -- set the effect-send (aux) flags of a Sound3D from the
  * scene object it belongs to.  The scene setup (fn_801E78D8) fills the four
  * group slots with the index of each group's scene object, so the slot holding
- * `soundIndex` -- the index the sound was made for, which fn_80207428 keeps at
+ * `soundIndex` -- the index the sound was made for, which initSoundDash keeps at
  * +0x10 -- is the group the sound plays in, and that slot's bit becomes its aux
  * flags.  A sound in no group, or one with `enable` 0, gets its flags cleared.
  * Either way the dirty flag goes up, so the next update (Sound3D_flushQueuedMix) hands the
@@ -1034,7 +1034,7 @@ __declspec(section ".rodata") extern char soundVtable;
 extern char lbl_8033BD78;
 #pragma dont_inline on
 __declspec(section ".rodata") extern char lbl_8033BD78;
-extern "C" void *fn_80207428(void *object, int arg1, int arg2, int soundIndex, int enableAux) {
+extern "C" void *initSoundDash(void *object, int arg1, int arg2, int soundIndex, int enableAux) {
     void *self = object;
     initSoundObject(self, arg1, arg2);
     *(int *)((char *)self + 0x10) = soundIndex;
@@ -1071,7 +1071,7 @@ extern "C" void *createSoundDash(int arg0, int arg1, int arg2, int arg3) {
     };
     void *soundObj = (void *)operatorNew(0x70, lbl_8033BD4C);
     if (soundObj != 0)
-        soundObj = fn_80207428(soundObj, arg0, arg1, arg2, arg3);
+        soundObj = initSoundDash(soundObj, arg0, arg1, arg2, arg3);
     if (soundObj != 0 && *(int *)((char *)soundObj + 0xC) == 0) {
         delete (Callback *)soundObj;
         soundObj = 0;
