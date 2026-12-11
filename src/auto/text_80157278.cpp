@@ -890,33 +890,32 @@ extern "C" void* fn_80157990(void* self, s32 shouldDelete) {
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" void* CrashTracker_create(void* arg0, s32 arg1, s32 arg2) {
-    /* Constructor-like initializer: set up base/vtable/state (lbl_8032F2BC), clear 10
-     * 0x38-byte entries, store arg fields at +4/+0x244/+0x24C, then finalize vtable to
-     * lbl_8032EBF8. */
-    // Note: a typed final field retains the target's base plus 0x244 store form.
+extern "C" void* CrashTracker_create(void* self, s32 config, s32 courseIndex) {
+    /* Constructor for the 0x254-byte crash tracker (built as crashTracker by
+       BonusGroup_create): install the base vtable, zero the ten 0x38-byte record
+       slots, store the config/courseIndex fields and the final vtable. */
     struct Tail {
         u8 pad[0x244];
-        s32 arg1;
-        s32 zero;
-        s32 arg2;
+        s32 config;        /* 0x244 */
+        s32 unused00;      /* 0x248 */
+        s32 courseIndex2;  /* 0x24C */
     };
-    u8* ptr = (u8*)arg0 + 0x14;
-    *(void**)((u8*)arg0 + 8) = ptr;
-    *(void**)arg0 = &lbl_8032F2BC;
-    *(s32*)((u8*)arg0 + 0x10) = 10;
-    *(s32*)((u8*)arg0 + 0xC) = 0;
+    u8* record = (u8*)self + 0x14;
+    *(void**)((u8*)self + 8) = record;
+    *(void**)self = &lbl_8032F2BC;
+    *(s32*)((u8*)self + 0x10) = 10;
+    *(s32*)((u8*)self + 0xC) = 0;
     do {
-        memset(ptr, 0, 4);
-        ptr += 0x38;
-    } while (ptr < (u8*)arg0 + 0x244);
-    *(s32*)((u8*)arg0 + 4) = arg2;
-    *(s32*)((u8*)arg0 + 0xC) = 0;
-    ((Tail*)arg0)->arg1 = arg1;
-    ((Tail*)arg0)->zero = 0;
-    ((Tail*)arg0)->arg2 = arg2;
-    *(void**)arg0 = &lbl_8032EBF8;
-    return arg0;
+        memset(record, 0, 4);
+        record += 0x38;
+    } while (record < (u8*)self + 0x244);
+    *(s32*)((u8*)self + 4) = courseIndex;
+    *(s32*)((u8*)self + 0xC) = 0;
+    ((Tail*)self)->config = config;
+    ((Tail*)self)->unused00 = 0;
+    ((Tail*)self)->courseIndex2 = courseIndex;
+    *(void**)self = &lbl_8032EBF8;
+    return self;
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
