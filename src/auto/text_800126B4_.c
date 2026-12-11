@@ -10,7 +10,7 @@ typedef struct {
 } CarStateConfig;
 
 /* fn_801EA4B4 is a tail-call thunk for createCarStateTable, which allocates and clears
- * the carstate ("cs_block") table in lbl_8055F618. */
+ * the carstate ("cs_block") table in gCarStateTable. */
 extern void fn_801EA4B4(int *, int);
 
 /* CarStateInit: build the carstate table from the counted vehicle array in
@@ -20,7 +20,7 @@ void setupVehicleIds(void *context, CarStateConfig *config) {
 }
 
 /* fn_801EA4B8 is a tail-call thunk for fn_80279848, which frees the "cs_block"
- * held in lbl_8055F618 and clears the pointer. */
+ * held in gCarStateTable and clears the pointer. */
 extern void fn_801EA4B8(void);
 
 /* CarStateFree: release the current carstate allocation. */
