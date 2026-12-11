@@ -50,7 +50,7 @@ extern char kPartEmitValName[];
 __declspec(section ".sdata") extern char kEmitterChildName[];
 extern unsigned char gTrackEffectTable[];
 extern int gTrackEffectCount;
-extern unsigned char lbl_804B6E70[];
+extern unsigned char gEffectNameTable[];
 extern int binarySearchTable(int *, void *, int, int, void *);
 extern int stricmp(const char *, const char *);
   extern int fn_8029FDF0(int *, int *);
@@ -106,7 +106,7 @@ void initEffectSystem(void) {
 #define trackEffectCount gTrackEffectCount
 #define emitterNameCount gEmitterNameCount
 #define emitterNameTable gEmitterNameTable
-#define effectNameTable  lbl_804B6E70
+#define effectNameTable  gEffectNameTable
 #define initTrackEffects registerTrackEffectObjects
 #define sortEffectRecords fn_8029FE00
 #define registerEmitters registerPartEmitters
@@ -521,7 +521,7 @@ extern "C" void registerTrackEffect(void *arg0) {
     src = (char *)str + strlen(&table[0x44]);
     if (*src == '_')
         src++;
-    dst = lbl_804B6E70 + gTrackEffectCount * 0x24;
+    dst = gEffectNameTable + gTrackEffectCount * 0x24;
     *(int *)(dst + 0x20) = *(int *)record;
     n = 0x20;
     goto copy_start;
@@ -769,13 +769,13 @@ int findTrackEffectRecord(int arg0) {
 
 #pragma pop
 int fn_8029FE6C(const char *name) {
-    /* Look up a 0x24-byte named entry in lbl_804B6E70 (count gTrackEffectCount) by case-insensitive name; return its field at +0x20, or -1 if not found. */
-    unsigned char *entry = lbl_804B6E70;
+    /* Look up a 0x24-byte named entry in gEffectNameTable (count gTrackEffectCount) by case-insensitive name; return its field at +0x20, or -1 if not found. */
+    unsigned char *entry = gEffectNameTable;
     int index = 0;
     goto check;
 loop:
     if (stricmp((const char *)entry, name) == 0)
-        return *(int *)(lbl_804B6E70 + index * 0x24 + 0x20);
+        return *(int *)(gEffectNameTable + index * 0x24 + 0x20);
     entry += 0x24;
     index++;
 check:
