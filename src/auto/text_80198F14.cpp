@@ -1123,26 +1123,26 @@ extern "C" void fn_80199894(void*, void*, void*, void*, s32, s32, f32, f32, f32)
 /* Wrapper for fn_80199894: passes through when arg0 has a flag at +4 or arg4 is set;
  * otherwise swaps the two object args, negates/scales the direction vector (lbl_805622DC)
  * into a temp, and swaps the index/flag pair and the two float params. */
-extern "C" void resolveShapeContact(void *first, void *second, void *param3,
-                            Vec *direction, s32 flag4, s32 flag5,
-                            f32 depth, f32 paramF1, f32 paramF2) {
-    f32 savedParamF1 = paramF1;
+extern "C" void resolveShapeContact(void *shapeA, void *shapeB, void *contactPoint,
+                            Vec *normal, s32 flagA, s32 flagB,
+                            f32 depth, f32 floatA, f32 floatB) {
+    f32 savedFloatA = floatA;
 
-    if (*(s32 *)((u8 *)first + 4) != 0 || flag4 != 0) {
-        fn_80199894(first, second, param3, direction, flag4, flag5,
-                    depth, savedParamF1, paramF2);
+    if (*(s32 *)((u8 *)shapeA + 4) != 0 || flagA != 0) {
+        fn_80199894(shapeA, shapeB, contactPoint, normal, flagA, flagB,
+                    depth, savedFloatA, floatB);
     } else {
-        register f32 x = direction->x;
+        register f32 x = normal->x;
         register f32 scale = lbl_805622DC;
         register f32 sx = x * scale;
-        register f32 sy = direction->y * scale;
-        register f32 sz = direction->z * scale;
-        Vec scaledDirection;
-        scaledDirection.x = sx;
-        scaledDirection.y = sy;
-        scaledDirection.z = sz;
-        fn_80199894(second, first, param3, &scaledDirection, flag5, flag4,
-                    depth, paramF2, savedParamF1);
+        register f32 sy = normal->y * scale;
+        register f32 sz = normal->z * scale;
+        Vec scaledNormal;
+        scaledNormal.x = sx;
+        scaledNormal.y = sy;
+        scaledNormal.z = sz;
+        fn_80199894(shapeB, shapeA, contactPoint, &scaledNormal, flagB, flagA,
+                    depth, floatB, savedFloatA);
     }
 }
 
