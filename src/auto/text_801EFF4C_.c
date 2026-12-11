@@ -1083,32 +1083,32 @@ float GetWheelTireRadius(void **objHandle) {
 #pragma push
 #pragma processor 750
 int selectWheelLodIndex(void **tablePtr, int point) {
-    /* Find the index of the first 0x18-byte entry in (*tablePtr) whose value at
-     * +0x38 exceeds squared distance from point (DrawList_squaredDistanceToCamera) scaled by
-     * GetPlayerSpeed(-1)^2; returns count-1 if none match. */
-    float scale;
+    float speedSquared;
     float threshold;
     int entryOffset;
-    unsigned long tableBase;
-    int entryCount;
+    unsigned long modBase;
+    int lodCount;
     int index;
 
-    scale = GetPlayerSpeed(-1);
-    scale = scale * scale;
+    /* Scale the camera's squared distance to the point by the player speed squared. */
+    speedSquared = GetPlayerSpeed(-1);
+    speedSquared = speedSquared * speedSquared;
     threshold = DrawList_squaredDistanceToCamera(point);
-    threshold = threshold * scale;
+    threshold = threshold * speedSquared;
 
-    tableBase = (unsigned long)*tablePtr;
+    /* Walk the wheel record's LOD table (WheelMod.lods, 0x18 bytes each, count at +0xE8)
+       and return the first entry whose distSq (+0x38) the scaled distance has not reached. */
+    modBase = (unsigned long)*tablePtr;
     index = 0;
-    entryCount = *(int *)(tableBase + 0xE8);
+    lodCount = *(int *)(modBase + 0xE8);
     entryOffset = 0;
-    while (index < entryCount) {
-        if (threshold < *(volatile float *)(tableBase + entryOffset + 0x38))
+    while (index < lodCount) {
+        if (threshold < *(volatile float *)(modBase + entryOffset + 0x38))
             return index;
         entryOffset += 0x18;
         index++;
     }
-    return entryCount - 1;
+    return lodCount - 1;
 }
 
 #define wheelmod_spin_forward lbl_80562F18  /* .sdata2: 1.0f, the wheels that are not mirrored */
