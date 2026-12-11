@@ -29,22 +29,31 @@ extern void freeNewArrayBlock(void *);
 extern void releaseValueFile(void);
 #pragma scheduling invalid_target
 void initDriverVehicleData(void) {
-    /* Initialize driver and vehicle data tables and register the vehicle-slot refresh callback. */
+    /* Initialize the driver/vehicle subsystem: load the driver value file, allocate and
+     * build the driver and vehicle tables, reset the base-record count, initialize the
+     * four base-driver slots, and register the vehicle-slot colour refresh callback. */
+    #define sDriverValueFile  lbl_8055D538  /* parsed "dirt.val" driver value file */
+    #define sDriverList       lbl_8055D540  /* DriverInfo[50] table ("DriverInfoList") */
+    #define sRecordCount      lbl_8055D554  /* registered base-table record count */
     int slotIndex;
 
-    lbl_8055D538 = (void *)getValueFile(&lbl_802FCEA8[0xC]);
-    lbl_8055D540 = (void *)operatorNewArray(0x11F8, &lbl_802FCEA8[0x18]);
-    sVehicleList = (void *)operatorNewArray(0x20D0, &lbl_802FCEA8[0x28]);
+    sDriverValueFile = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" */
+    sDriverList = (void *)operatorNewArray(0x11F8, &lbl_802FCEA8[0x18]);  /* "DriverInfoList" */
+    sVehicleList = (void *)operatorNewArray(0x20D0, &lbl_802FCEA8[0x28]); /* "VehicleInfoList" */
     buildDriverVehicleTables();
-    lbl_8055D554 = 0;
+    sRecordCount = 0;
 
     slotIndex = 0;
     do {
-        fn_8001766C(slotIndex);
+        fn_8001766C(slotIndex);  /* initialize base-driver slot `slotIndex` */
         slotIndex++;
     } while (slotIndex < 4);
 
+    /* Register refreshVehicleSlotColors against the 0x960-byte sVehicleSlotTable ("Drvr"). */
     fn_8000D884(0x44727672, 1, &sVehicleSlotTable, 0x960, refreshVehicleSlotColors);
+    #undef sDriverValueFile
+    #undef sDriverList
+    #undef sRecordCount
 }
 #pragma scheduling reset
 /* Resets/tears down the global object state used by this subsystem: clears
