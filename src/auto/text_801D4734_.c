@@ -1402,7 +1402,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
      * with the event's "throw_pt" (+0x54).
      *
      * The event then waits "reset_timeout" (+0x68, seconds already scaled to
-     * frames) in state 2 with its start tick in +0x6C -- fn_801D6080() releases
+     * frames) in state 2 with its start tick in +0x6C -- resetObstacleActionSequenceEvent() releases
      * the obstacles once that is up -- or, with no timeout, goes straight to
      * state 3.  Returns 1 when it ran and 0 when the event was not ready. */
     struct Vec { f32 x, y, z; };
@@ -1506,7 +1506,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_801D6080(void *event) {
+extern "C" void resetObstacleActionSequenceEvent(void *event) {
     int *fields = (int *)event;
     int offset;
     int obstacleIndex;
