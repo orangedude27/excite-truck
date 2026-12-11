@@ -4310,7 +4310,7 @@ loop_test:
  * course's row of the score-multiplier table back to 1.0, and call slot 0xC on
  * every tracker in the array, which zeroes its records and progress counters
  * (e.g. the air tracker's fn_80158A84). */
-extern "C" void resetArrayTracker(Unk801577F0V* group) {
+extern "C" void resetArrayTracker(ArrayTracker* group) {
     struct Tracker {
         virtual void v0();
         virtual void reset();
