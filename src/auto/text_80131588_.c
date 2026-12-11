@@ -730,17 +730,19 @@ extern char lbl_8032B80C[], lbl_8032B7E4[];
 #pragma small_data on
 #pragma cplusplus on
 extern "C" Vec2 parseVec2Value(void *node, s32 index) {
-    /* Parse a Vec2 ("x, y") from this node's string value (vtable slot f3).
-     * On parse failure, reports the bad value via Abend_Panic with the node
-     * name (f0). Returns the parsed Vec2 (uninitialized on failure). */
-    class A {
+    /* Parse a Vec2 ("x, y") from this value node's string field (virtual slot f3);
+       on parse failure, panic with the node name (slot f0) and field index. */
+    class ValueNode {
     public:
-        virtual char *f0(); virtual void f1(); virtual void f2(); virtual char *f3();
+        virtual char *name();
+        virtual void f1();
+        virtual void f2();
+        virtual char *valueString();
     };
     Vec2 result;
-    char *value = ((A *)node)->f3();
+    char *value = ((ValueNode *)node)->valueString();
     if (sscanf(value, vecParseFormat, &result.x, &result.y) != 2) {
-        Abend_Panic(badVecValueFormat, value, index, ((A *)node)->f0());
+        Abend_Panic(badVecValueFormat, value, index, ((ValueNode *)node)->name());
     }
     return result;
 }
