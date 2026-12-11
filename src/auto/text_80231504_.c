@@ -786,8 +786,8 @@ void freeFontCache(void) {
     /* gText shutdown: every font block still in the cache at this point was
      * never let go by the code that loaded it, so each is reported by name
      * before its texture resource, the block and its name copy are freed. */
-    while (i < ((GTexCache *)gTexBlockTable)->count) {
-        u8 *entry = gTexBlockTable + offset;
+    while (i < ((GTexCache *)gTexBlockCache)->count) {
+        u8 *entry = gTexBlockCache + offset;
         ((void (*)(const char *, ...))Abend_Log)(gTexMsgFontGone, ((GTexCacheEntry *)entry)->name);
         freeTextureSlot(((GTexCacheEntry *)entry)->block->resourceIndex);
         releaseResource(((GTexCacheEntry *)entry)->block);
