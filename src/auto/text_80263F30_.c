@@ -325,13 +325,13 @@ void fn_80264444(void *arg0) {
 
 /* Credits-page item that references the "QuitHotkey" handler object: allocates and
  * initializes it, registers it in the global credits item list, then stores it in the item. */
-void initQuitHotkeyCreditsItem(void *arg0) {
+/* Credits-page item referencing the "QuitHotkey" handler object: allocate+init it, register it in the global credits item list, then store it in this item. */ void initQuitHotkeyCreditsItem(void *itemRaw) {
     extern void *operatorNew(unsigned int, void *);
     extern char quitHotkeyLabel[];
     extern char quitHotkeyVtable[];
     extern unsigned char creditsItemList[];
     void *quitHotkey;
-    CreditsItem *item = (CreditsItem *)arg0;
+    CreditsItem *item = (CreditsItem *)itemRaw;
 
     quitHotkey = operatorNew(0x18, quitHotkeyLabel);
     if (quitHotkey != 0) {
