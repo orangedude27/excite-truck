@@ -113,7 +113,7 @@ void registerSceneObjects(void* unused) {
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
 extern void* fn_8016B550(void*, s32);
 extern char sModelRecordTable[];
-extern Ctr804302F0 lbl_804302F0;
+extern Ctr804302F0 gModelEntryPool;
 extern f32 sFloatMinusOne;
 extern f32 lbl_8056195C;
 extern f32 sCurrentGameTime;
@@ -477,22 +477,22 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
     s32 var24;
     obj = *(void**)((char*)fn_8000AC38() + 0x20);
     lbl_8055E364 = ((ObjVt*)obj)->f(&lbl_80330460, 0);
-    if (lbl_804302F0.ptr10 != 0) {
-        freeArrayWithCallback(lbl_804302F0.ptr10, fn_8016AC24);
-        lbl_804302F0.ptr10 = 0;
-        lbl_804302F0.cap = 0;
-        lbl_804302F0.data = 0;
-        lbl_804302F0.count = 0;
-        lbl_804302F0.limit = 0;
+    if (gModelEntryPool.ptr10 != 0) {
+        freeArrayWithCallback(gModelEntryPool.ptr10, fn_8016AC24);
+        gModelEntryPool.ptr10 = 0;
+        gModelEntryPool.cap = 0;
+        gModelEntryPool.data = 0;
+        gModelEntryPool.count = 0;
+        gModelEntryPool.limit = 0;
     }
-    lbl_804302F0.cap = 5;
-    lbl_804302F0.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(lbl_804302F0.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, fn_8016AC24, 0x28, lbl_804302F0.cap);
-    lbl_804302F0.data = lbl_804302F0.ptr10;
-    lbl_804302F0.limit = lbl_804302F0.cap;
-    lbl_804302F0.count = 0;
+    gModelEntryPool.cap = 5;
+    gModelEntryPool.ptr10 = (Entry28*)constructNewArray((void*)operatorNewArray(gModelEntryPool.cap * 0x28 + 0x10, &lbl_80330528), fn_8016AC18, fn_8016AC24, 0x28, gModelEntryPool.cap);
+    gModelEntryPool.data = gModelEntryPool.ptr10;
+    gModelEntryPool.limit = gModelEntryPool.cap;
+    gModelEntryPool.count = 0;
     var24 = 1;
-    while (lbl_804302F0.count + 1 <= lbl_804302F0.limit && var24 < 0x64) {
-        entry = &lbl_804302F0.data[((volatile Ctr804302F0 *)&lbl_804302F0)->count++];
+    while (gModelEntryPool.count + 1 <= gModelEntryPool.limit && var24 < 0x64) {
+        entry = &gModelEntryPool.data[((volatile Ctr804302F0 *)&gModelEntryPool)->count++];
         if (entry->flag != 0) {
             MRModel_ReleaseModel((void*)entry->handle);
             entry->flag = 0;
@@ -509,15 +509,15 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
             Abend_Log(&lbl_80330688, var24, entry->name);
         }
         if (entry->flag == 0) {
-            vc = &lbl_804302F0;
+            vc = &gModelEntryPool;
             i = vc->count - 1;
             if (i >= 0) {
                 n = vc->count;
                 if (i < n) {
                     if (i != n - 1) {
                         sj = (n - 1) * 0x28;
-                        d = (u8*)lbl_804302F0.data + i * 0x28;
-                        s = (u8*)lbl_804302F0.data + sj;
+                        d = (u8*)gModelEntryPool.data + i * 0x28;
+                        s = (u8*)gModelEntryPool.data + sj;
                         d[0] = s[0];
                         {
                             struct Name30 { char v[30]; };
@@ -793,8 +793,8 @@ void destroyModelEntryPool(s32 arg0) {
     offset = 0;
 
     /* Release all active model entries, then destroy the model-entry pool. */
-    while (count < lbl_804302F0.count) {
-        entry = (void*)((u8*)lbl_804302F0.data + offset);
+    while (count < gModelEntryPool.count) {
+        entry = (void*)((u8*)gModelEntryPool.data + offset);
         if (*(u8*)entry != 0) {
             MRModel_ReleaseModel(*(void**)((u8*)entry + 0x20));
             *(u8*)entry = 0;
@@ -802,13 +802,13 @@ void destroyModelEntryPool(s32 arg0) {
         offset += 0x28;
         count++;
     }
-    if (lbl_804302F0.ptr10 != 0) {
-        freeArrayWithCallback(lbl_804302F0.ptr10, fn_8016AC24);
-        lbl_804302F0.ptr10 = 0;
-        lbl_804302F0.cap = 0;
-        lbl_804302F0.data = 0;
-        lbl_804302F0.count = 0;
-        lbl_804302F0.limit = 0;
+    if (gModelEntryPool.ptr10 != 0) {
+        freeArrayWithCallback(gModelEntryPool.ptr10, fn_8016AC24);
+        gModelEntryPool.ptr10 = 0;
+        gModelEntryPool.cap = 0;
+        gModelEntryPool.data = 0;
+        gModelEntryPool.count = 0;
+        gModelEntryPool.limit = 0;
     }
 }
 #pragma scheduling on
