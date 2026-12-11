@@ -167,8 +167,8 @@ void trackArt(int value) {
 #pragma scheduling on
 
 void forgetArt(unsigned int artSet) {
-    /* Remove the node matching artId from the sArtList linked list and
-     * free it; if a NULL node is reached, report via Abend_Panic. */
+    /* Remove the sArtList tracker node holding artSet and free it; if a NULL
+     * node is reached, panic with "Asked to forget art %s that I don't remeber." */
     unsigned int *node;
     unsigned int *prev;
     node = (unsigned int *)sArtList;
