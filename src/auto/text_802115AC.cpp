@@ -121,7 +121,7 @@ extern "C" void fn_8022BAD0(s32, s32, s32, s32, s32, s32, s32, long long, s32, f
 
 extern "C" s32 uiWindowSetNodeContext(s32, s32);
 extern "C" s32 Abend_Panic(const char *);
-extern "C" s32 fn_80214934(const void *, s32, void *, s32);
+extern "C" s32 buildPathInDir(const void *, s32, void *, s32);
 extern "C" s32 gameStrrchr(const char *, s32);
 extern "C" s32 boundedSprintf(void *, s32, const char *, s32, s32, const char *);
 extern "C" unsigned long strlen(const char *);
@@ -1841,7 +1841,7 @@ extern "C" s32 fn_8021481C(void *arg0) {
 
 #pragma push
 #pragma small_data on
-extern "C" s32 fn_80214934(const void* dir, s32 path, void* out, s32 outSize) {
+extern "C" s32 buildPathInDir(const void* dir, s32 path, void* out, s32 outSize) {
     /* Write "<dir>\<name>" into out, where <name> is `path` cut at its first '.'
        (the extension is dropped); returns the number of characters written. */
     s32 nameEnd = gameStrrchr((const char*)path, '.');
@@ -1858,13 +1858,13 @@ extern "C" s32 fn_80214934(const void* dir, s32 path, void* out, s32 outSize) {
 extern "C" void fn_802149C4(s32 name) {
     char pathBuf[0x64];
     /* Build "transin\\<name>" (extension stripped) and hand it to the transition handler. */
-    fn_80214934(&TRANSITION_DIR_IN, name, pathBuf, 0x64);
+    buildPathInDir(&TRANSITION_DIR_IN, name, pathBuf, 0x64);
     fn_8021481C(pathBuf);
 }
 #pragma dont_inline reset
 #pragma pop
 extern "C" s32 uiWindowSetNodeContext(s32, s32);
-extern "C" s32 fn_80214934(const void*, s32, void*, s32);
+extern "C" s32 buildPathInDir(const void*, s32, void*, s32);
 extern "C" s32 fn_8021481C(void*);
 extern "C" char lbl_8033D388[];
 extern "C" char lbl_8033D268[];
@@ -1875,7 +1875,7 @@ extern "C" void fn_802149FC(s32 fileName) {
     char path[0x64];
     /* RealName: LoadTransitionOut - build "transout\<name>" from fileName
      * (dropping its extension) into path and hand it to the transition loader. */
-    fn_80214934(TRANSIT_DIR_OUT, fileName, path, 0x64);
+    buildPathInDir(TRANSIT_DIR_OUT, fileName, path, 0x64);
     fn_8021481C(path);
 #undef TRANSIT_DIR_OUT
 }
