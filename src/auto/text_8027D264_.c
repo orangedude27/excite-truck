@@ -58,7 +58,7 @@ extern int getUnlockableCount(void);
 extern int fn_80016604(int);
 extern int *findRecordByName(int, int);
 extern int fn_80018FA8(int);
-extern int fn_80019144(int);
+extern int isUnlockableWithinLimits(int);
 extern int fn_800194CC(void);
 extern int fn_80019534(void);
 extern int fn_80019604(void);
@@ -644,7 +644,7 @@ extern "C" void *createRecordCollection(int arg0)
         continue;
       }
       c = 0;
-      if ((b != 0) && ((flagA != 0) || ((bit1Zero != 0) && (fn_80019144(e->id) != 0))))
+      if ((b != 0) && ((flagA != 0) || ((bit1Zero != 0) && (isUnlockableWithinLimits(e->id) != 0))))
       {
         c = 1;
       }
@@ -967,7 +967,7 @@ int __repair_phase_bab1;
       info = (int) getVehicleByNumber(sp10);
       flag29 = 0;
       flagCheck = !((*((int *) (((char *) info) + 0xA0))) & 2);
-      if ((flagCheck != 0) && (fn_80019144(info + 0x2C) != 0))
+      if ((flagCheck != 0) && (isUnlockableWithinLimits(info + 0x2C) != 0))
       {
         flag29 = 1;
       }
@@ -1012,7 +1012,7 @@ int __repair_phase_bab1;
         t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
         chain28_2 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
         cnt30 = 0;
-        if ((flagCheck != 0) && (fn_80019144(info + 0x2C) != 0))
+        if ((flagCheck != 0) && (isUnlockableWithinLimits(info + 0x2C) != 0))
         {
           cnt30 = 1;
         }

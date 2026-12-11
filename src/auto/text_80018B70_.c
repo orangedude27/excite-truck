@@ -5,7 +5,7 @@ s32 CheckCarUnlockStatus(void);
 void *getUnlockableEntry(s32);
 s32 getUnlockableCount(void);
 s32 getUnlockableValue(s32);
-s32 fn_80019144(s32);
+s32 isUnlockableWithinLimits(s32);
 s32 fn_8027DE68(s32);
 void getLocalizedText(void *);
 void releaseValueFile(s32);
@@ -417,7 +417,7 @@ static inline char *fn_80019144_entry_inl(const char *name) {
     return entry;
 }
 #pragma cplusplus on
-extern "C" s32 fn_80019144(s32 arg0) {
+extern "C" s32 isUnlockableWithinLimits(s32 arg0) {
     char *entry = fn_80019144_entry_inl((const char *)arg0);
     if (entry) {
         if ((u8)lbl_8055D588 != 0) return 1;
@@ -513,7 +513,7 @@ s32 CheckCarUnlockStatus(void) {
     while (index < getUnlockableCount()) {
         void *unlockableEntry = getUnlockableEntry(index);
         if (stricmp(*(const char **)unlockableEntry, sCarUnlockableName) == 0) {
-            if (getUnlockableValue(((s32 *)unlockableEntry)[1]) != 0 && fn_80019144(((s32 *)unlockableEntry)[1]) == 0) {
+            if (getUnlockableValue(((s32 *)unlockableEntry)[1]) != 0 && isUnlockableWithinLimits(((s32 *)unlockableEntry)[1]) == 0) {
                 return 0;
             }
         }
