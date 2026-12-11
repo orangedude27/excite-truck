@@ -47,8 +47,8 @@ __declspec(section ".sdata") extern char lbl_8055CF78[];
 #pragma small_data off
 extern void *getValueFile(void *, int, int);
 extern int releaseValueFile(void *);
-#pragma dont_inline fn_802BECE4
-extern int fn_802BECE4(const char *, int);
+#pragma dont_inline parseColorOrDefault
+extern int parseColorOrDefault(const char *, int);
 extern float lbl_80564D7C;
 extern float lbl_80564D80;
 extern float PSVECMag(void *);
@@ -65,7 +65,7 @@ extern int sGenSurfModel;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Parses a 4-byte dotted decimal string into a packed integer, or falls back to hex parsing; returns defaultValue on failure. */
-int fn_802BECE4(const char *str, int defaultValue) {
+int parseColorOrDefault(const char *str, int defaultValue) {
     int b0, b1, b2, b3;
     int value = defaultValue;
     b3 = b2 = b1 = b0 = 0;
@@ -123,10 +123,10 @@ extern "C" void fn_802BEDFC(void) {
             style = 0;
         if (style != 0) {
             lbl_8055FAE0 = style->setScale(strings + 0x44, lbl_8055FAE0);
-            lbl_8055FAE4 = fn_802BECE4(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), lbl_8055FAE4);
-            lbl_8055FAE8 = fn_802BECE4(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), lbl_8055FAE8);
-            lbl_8055FAEC = fn_802BECE4(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), lbl_8055FAEC);
-            lbl_8055FAF0 = fn_802BECE4(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), lbl_8055FAF0);
+            lbl_8055FAE4 = parseColorOrDefault(style->setProperty(strings + 0x54, (const char *)&lbl_8055CF80), lbl_8055FAE4);
+            lbl_8055FAE8 = parseColorOrDefault(style->setProperty(strings + 0x68, (const char *)&lbl_8055CF80), lbl_8055FAE8);
+            lbl_8055FAEC = parseColorOrDefault(style->setProperty(strings + 0x78, (const char *)&lbl_8055CF80), lbl_8055FAEC);
+            lbl_8055FAF0 = parseColorOrDefault(style->setProperty(strings + 0x90, (const char *)&lbl_8055CF80), lbl_8055FAF0);
             Abend_Log(strings + 0xA4, lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0);
         }
         releaseValueFile(resource);
