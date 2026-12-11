@@ -101,7 +101,7 @@ extern "C" u32 fn_800FEB9C(void);
 extern u8 lbl_80323BEC[];
 extern u8 lbl_80323C14[];
 extern u8 lbl_80323C3C[];
-extern u8 lbl_80324054[];
+extern u8 sLinkListFileName[];
 extern u8 lbl_80324030[];
 #pragma push
 #pragma small_data off
@@ -1677,7 +1677,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self);
 
 #pragma pop
 extern u8 lbl_80323B28[], lbl_80323C14[], lbl_80323BEC[];
-extern u8 lbl_80324054[], lbl_80324030[];
+extern u8 sLinkListFileName[], lbl_80324030[];
 #pragma push
 #pragma small_data off
 extern u8 lbl_80412A6C[];

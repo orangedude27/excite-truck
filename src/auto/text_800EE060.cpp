@@ -101,7 +101,7 @@ extern "C" u32 fn_800FEB9C(void);
 extern u8 lbl_80323BEC[];
 extern u8 lbl_80323C14[];
 extern u8 lbl_80323C3C[];
-extern u8 lbl_80324054[];
+extern u8 sLinkListFileName[];
 extern u8 lbl_80324030[];
 #pragma push
 #pragma small_data off
@@ -2904,7 +2904,7 @@ extern "C" int Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqT
         s32 state;
         if (*(u8 *)((u8 *)player + 0x17) != 0) {
             if (player == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80324054, 0x233, (const char *)lbl_80324030);
+                Panic__Q26nw4hbm2dbFPCciPCce((const char *)sLinkListFileName, 0x233, (const char *)lbl_80324030);
             Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((void *)lbl_80412A6C, (u8 *)player + 0x100);
         }
         if (*(u8 *)((u8 *)player + 0x15) != 0) {
@@ -3146,7 +3146,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void *self, s32 freeFlag
             irqLevel = OSDisableInterrupts();
             if (*((u8 *)seqPlayer + 0x17) != 0) {
                 if (seqPlayer == 0)
-                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80324054, 0x233,
+                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)sLinkListFileName, 0x233,
                                                   (const char *)lbl_80324030);
                 Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(
                     (void *)lbl_80412A6C, (u8 *)seqPlayer + 0x100);
@@ -3255,7 +3255,7 @@ extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
         return 0;
     register char* iterator = (char*)lbl_80412A6C + 4;
     if (player == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80324054, 0x233, (const char*)lbl_80324030);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)lbl_80324030);
     char* slot = iterator;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(lbl_80412A6C, (void**)&slot, (char*)player + 0x100);
     *((unsigned char*)player + 0x14) = *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
@@ -3284,7 +3284,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self) {
     irqLevel = OSDisableInterrupts();
     if (*(u8*)((u8*)seqPlayer + 0x17) != 0) {
         if (seqPlayer == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80324054, 0x233, (const char*)lbl_80324030);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)lbl_80324030);
         Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((void*)lbl_80412A6C, (u8*)seqPlayer + 0x100);
     }
     if (*(u8*)((u8*)seqPlayer + 0x15) != 0) {
@@ -3318,7 +3318,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self) {
 }
 #pragma pop
 extern u8 lbl_80323B28[], lbl_80323C14[], lbl_80323BEC[];
-extern u8 lbl_80324054[], lbl_80324030[];
+extern u8 sLinkListFileName[], lbl_80324030[];
 #pragma push
 #pragma small_data off
 extern u8 lbl_80412A6C[];
@@ -3581,7 +3581,7 @@ extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi(void *playe
 
 extern "C" void InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv(void *player, const void *dataStart, const void *dataEnd) {
     extern u8 lbl_80323B28[], lbl_80323B3C[];
-    extern u8 lbl_80324054[], lbl_80324030[];
+    extern u8 sLinkListFileName[], lbl_80324030[];
     extern u8 lbl_80412A6C[];
     struct Manager {
         virtual void m0();
@@ -3614,7 +3614,7 @@ extern "C" void InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv(void *play
                 level2 = OSDisableInterrupts();
                 if (*(u8*)((u8*)seqPlayer + 0x17) != 0) {
                     if (seqPlayer == 0)
-                        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80324054, 0x233, (const char*)lbl_80324030);
+                        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)lbl_80324030);
                     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((void*)lbl_80412A6C, (u8*)seqPlayer + 0x100);
                 }
                 if (*(u8*)((u8*)seqPlayer + 0x15) != 0) {
@@ -3777,7 +3777,7 @@ extern "C" void fn_800F0360(void *self) {
                     register u32 temp = OSDisableInterrupts();
                     if (*(u8 *)((u8 *)player + 0x17) != 0) {
                         if (player == 0)
-                            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80324054, 0x233, (const char *)lbl_80324030);
+                            Panic__Q26nw4hbm2dbFPCciPCce((const char *)sLinkListFileName, 0x233, (const char *)lbl_80324030);
                         Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((void *)lbl_80412A6C, (u8 *)player + 0x100);
                     }
                     if (*(u8 *)((u8 *)player + 0x15) != 0) {
