@@ -23,7 +23,7 @@ extern void *nandBeginWrite(int, void *, int);
 extern int getMemCardSaveImageSize(void);
 extern int findMemCardChunk(unsigned int, unsigned int, int);
 extern int rmemcardReadFile(void *, void *, int);
-extern unsigned int lbl_8034D7B0[];
+extern unsigned int sBadChunkFormatMsg[];
 void fn_802E6B50(void) {
     #pragma scheduling invalid_target
     #define gChunkTable   gMemCardChunkTable
@@ -356,7 +356,7 @@ int getMemCardSaveImageSize(void) {
     while (chunkCount > 0) {
         if (*(unsigned int *)chunkEntry == chunkId) {
             if (*(unsigned int *)(chunkEntry + 4) != chunkFormat || *(int *)(chunkEntry + 0xC) != chunkSize) {
-                Abend_Log((const char *)lbl_8034D7B0, chunkId);
+                Abend_Log((const char *)sBadChunkFormatMsg, chunkId);
                 return -1;
             }
             return chunkIndex;
