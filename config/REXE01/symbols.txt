@@ -4427,7 +4427,7 @@ ReadWaveParam__Q46nw4hbm3snd6detail13WsdFileReaderCFiPQ46nw4hbm3snd6detail8WaveD
 __ct__Q46nw4hbm3snd6detail9WsdPlayerFv = .text:0x80100404; // type:function size:0x74
 InitParam__Q46nw4hbm3snd6detail9WsdPlayerFiPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUl = .text:0x80100478; // type:function size:0x98
 Prepare__Q46nw4hbm3snd6detail9WsdPlayerFPCviiPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUl = .text:0x80100510; // type:function size:0x144
-fn_80100654 = .text:0x80100654; // type:function size:0xA4
+Start__Q46nw4hbm3snd6detail9WsdPlayerFv = .text:0x80100654; // type:function size:0xA4
 Stop__Q46nw4hbm3snd6detail9WsdPlayerFv = .text:0x801006F8; // type:function size:0xCC
 Pause__Q46nw4hbm3snd6detail9WsdPlayerFb = .text:0x801007C4; // type:function size:0x5C
 SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_80100820 = .text:0x80100820; // type:function size:0x74

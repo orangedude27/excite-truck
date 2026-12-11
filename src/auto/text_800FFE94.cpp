@@ -323,7 +323,7 @@ extern "C" int Prepare__Q46nw4hbm3snd6detail9WsdPlayerFPCviiPCQ56nw4hbm3snd6deta
     return 1;
 }
 #pragma pop
-extern "C" int fn_80100654(void* arg0) {
+extern "C" int Start__Q46nw4hbm3snd6detail9WsdPlayerFv(void* arg0) {
     /* Start the WSD player if prepared (+0x1E): insert its list node (+0x14) at
      * the front of the WSD player list (lbl_8041D4C4), snapshot the
      * EmissionManager tick (+0x6C32) to +0x1C, and mark the player started
