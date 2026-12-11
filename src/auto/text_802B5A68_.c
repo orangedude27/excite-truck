@@ -1423,12 +1423,12 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 #pragma scheduling invalid_target
 /* Return 1 and update the stored timer once the elapsed seconds since the
  * previous timestamp exceeds the configured threshold; otherwise return 0. */
-s32 terrainRebuildTimerExpired(void) {
+/* Return 1 and record the current time once at least gTerrainRebuildTimer[1] seconds passed since gTerrainRebuildTimer[0]; otherwise 0. Rate-limits the terrain dirty-rebuild. */ s32 terrainRebuildTimerExpired(void) {
     s32 triggered = 0;
-    f32 elapsedSeconds = (f32)KERNEL_GetTimeMs() / gMsPerSecond;
-    s32 belowThreshold = elapsedSeconds - gTerrainRebuildTimer[1] < gTerrainRebuildTimer[0];
+    f32 nowSeconds = (f32)KERNEL_GetTimeMs() / gMsPerSecond;
+    s32 intervalNotElapsed = nowSeconds - gTerrainRebuildTimer[1] < gTerrainRebuildTimer[0];
 
-    if (!belowThreshold) {
+    if (!intervalNotElapsed) {
         f32 currentSeconds = (f32)KERNEL_GetTimeMs() / gMsPerSecond;
         triggered = 1;
         gTerrainRebuildTimer[0] = currentSeconds;
