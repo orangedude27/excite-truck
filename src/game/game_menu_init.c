@@ -21,7 +21,7 @@
 #define menuLogStrings lbl_802FAEA0
 
 extern void KERNEL_ReadStartupCalendar(void* out);
-extern void fn_80129C80(int, u32, u32);
+extern void seedRngSlot(int, u32, u32);
 extern int  randomInt(int, int);
 extern int  fn_80278A1C(const char* fmt);
 extern void fn_80130390(void);
@@ -204,7 +204,7 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
     c = *(u16*)((u8*)&local.date[1] + 2);
     d = *(u16*)((u8*)&local.date[2] + 2);
 
-    fn_80129C80(6,
+    seedRngSlot(6,
         (b << 8) & (d ^ (c * 3600)),
         (d << 8) & ((b * 60) ^ (a * 43200)));
 
