@@ -14,7 +14,7 @@ __declspec(section ".sdata") extern char sBlankName[];
 extern void gameStrcat(void *);
 extern void *operatorNew(int, void *);
 extern void *fn_802439E8(void *, char *, int);
-extern void fn_8022D228(void *, int, int);
+extern void stringListInit(void *, int, int);
 extern void stringListAppend(void *, void *, int);
 extern void fn_8022D2BC(void *, int);
 extern int runDescriptorUiFlow(void *, int, int, int);
@@ -85,7 +85,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
         obj = fn_802439E8(obj, arg0, arg1);
     }
     *(void **)&lbl_8055F1E0 = obj;
-    fn_8022D228(buf, 10, 0x20);
+    stringListInit(buf, 10, 0x20);
     i = 0;
     do {
         stringListAppend(buf, s + 0x20, 0);

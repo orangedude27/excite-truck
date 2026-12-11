@@ -92,7 +92,7 @@ extern s32 lbl_8055BAB8;
 extern s32 lbl_8055BABC;
 extern s32 lbl_8055BAC0;
 extern s32 GetSelectedMixerDevice(void);
-extern void fn_8022D228(void *, s32, s32);
+extern void stringListInit(void *, s32, s32);
 extern void stringListAppend(void *, void *, s32);
 extern void fn_8022D2BC(void *, s32);
 extern void setFloatOption(s32, void *, f32);
@@ -179,7 +179,7 @@ void fn_8023CC84(char *arg0) {
             *(f32 *)((char *)fr.obj.a70[9] + 8) = v;
         }
     }
-    fn_8022D228(fr.obj.a48, 0x11, 0x20);
+    stringListInit(fr.obj.a48, 0x11, 0x20);
     i = 0;
     do {
         stringListAppend(fr.obj.a48, &lbl_8055BB78, 0);

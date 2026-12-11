@@ -14,7 +14,7 @@ extern "C" void fn_8023889C(void);
 extern "C" void fn_8022A5E4(void);
 extern "C" void fn_80216710(void);
 extern "C" s32 ArtSetGet(const char *);
-extern "C" void *fn_8022D228(void *, s32, s32);
+extern "C" void *stringListInit(void *, s32, s32);
 extern "C" void stringListAppend(s32, const char *, s32);
 extern "C" void *uiCreateTable(void *, s32, s32, s32 *);
 extern "C" void UITable_WriteCell(s32, s32, s32, const char *, s32);
@@ -353,10 +353,10 @@ extern "C" void fn_80211690(s32 arg0) {
     fn_80216710();
     if (isZero == 0) {
         void *p = operatorNew(0x14, base + 0x158);
-        if (p != 0) p = fn_8022D228(p, 0x20, 0x40);
+        if (p != 0) p = stringListInit(p, 0x20, 0x40);
         lbl_8055EF24 = (s32)p;
         p = operatorNew(0x14, base + 0x168);
-        if (p != 0) p = fn_8022D228(p, 8, 0x40);
+        if (p != 0) p = stringListInit(p, 8, 0x40);
         lbl_8055EF28 = (s32)p;
         for (i = 0; i < 0x20; i++) {
             s32 k;
