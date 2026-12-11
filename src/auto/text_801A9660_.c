@@ -1269,9 +1269,10 @@ void fn_801ABFF4(void) {
     fn_8017A57C();
 }
 
-/* Activates `self` (via activateObstacle) and, when linked in a circular group ring
-   (+0x224) with propagation enabled (+0x223 != 0 and frame > 1), clears +0x223
-   and dispatches `event` (f0) to every peer in the ring. */
+/* Activates the obstacle `self` and notifies its group ring. If `self` is linked in a
+   circular peer ring (next peer at +0x224), propagation is enabled (flag at +0x223),
+   and the frame counter is past 1, clears +0x223 on every peer and invokes the event
+   sink's f0 handler for each peer in the ring, then activates `self` via activateObstacle. */
 void activateObstacleWithEvent(void *self, int **event) {
     void *peer;
     peer = *(void **)((char *)self + 0x224);
