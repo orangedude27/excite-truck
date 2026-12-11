@@ -65,7 +65,7 @@ extern char StackAlloc_vtable[];
 void StackAlloc_copyVec3(int arg0, void *arg1, int arg2)
 {
   int __repair_literal;
-  extern float lbl_804DB068[];
+  extern float cpuLightParams[];
   float *var_r3;
   float *var_r4;
   float temp_r0_2;
@@ -93,7 +93,7 @@ void StackAlloc_copyVec3(int arg0, void *arg1, int arg2)
       {
         var_ctr = (((unsigned int) (temp_r7 + 7)) >> 2) >> 1;
         var_r7 = (float *) arg1;
-        var_r6 = &lbl_804DB068[arg0 * 3];
+        var_r6 = &cpuLightParams[arg0 * 3];
         __repair_literal = 0;
         if (temp_r7 > __repair_literal)
         {
@@ -135,7 +135,7 @@ void StackAlloc_copyVec3(int arg0, void *arg1, int arg2)
     temp_r7_2 = var_r9 * 12;
     var_ctr_2 = arg2 - var_r9;
     var_r4 = (float *) (((char *) arg1) + temp_r7_2);
-    var_r3 = (float *) ((((char *) lbl_804DB068) + temp_r7_2) + (((short) arg0) * 12));
+    var_r3 = (float *) ((((char *) cpuLightParams) + temp_r7_2) + (((short) arg0) * 12));
     if (var_r9 <= (arg2 - 1))
     {
       do
@@ -808,7 +808,7 @@ extern char sStackAllocInsufficientMem[];
  * payload is {x, y, 1/(z*z)} and the block always occupies 0x2c bytes. */
 /* Queue a {x, y, 1/(z*z)} Vec3 record (kind 7, 0x2c bytes) in the BoneHandleAlloc arena; returns 0 if it is full. */ void *queueBoneVec3(float x, float y, float z) {
     /* Queue one Vec3 {x, y, 1/(z*z)} at index 1 of the shared bone vector table
-     * lbl_804DB068 through the BoneHandleAlloc arena; returns 0 if it is full. */
+     * cpuLightParams through the BoneHandleAlloc arena; returns 0 if it is full. */
     float payload[3];
     unsigned char savedInitialized;
     unsigned char *blockBase;

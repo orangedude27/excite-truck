@@ -124,7 +124,7 @@ struct SurfXformQueue {
 };
 extern f32 gViewMtx[];
 extern f32 lbl_804C56C0[];
-extern f32 lbl_804DB068[];
+extern f32 cpuLightParams[];
 extern f32 lbl_8056500C;
 extern f32 PSVECSquareDistance(void *, void *);
 void fn_802D3F30(void) {
@@ -170,7 +170,7 @@ void drDrawSurfLayout12(struct SurfDraw *surface) {
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma scheduling invalid_target
-/* Draw a layout-13 surface: rebuild each 16-byte vertex record (3-float position, two direction-table indices at +0xC/+0xD and two 0..255 weights at +0xE/+0xF) into a fresh 12-byte position array by adding both weighted direction vectors from the lbl_804DB068 table, then bind POS/TEX0/TEX1 and run the display list. */ void drDrawSurfLayout13(struct SurfDraw *surface) {
+/* Draw a layout-13 surface: rebuild each 16-byte vertex record (3-float position, two direction-table indices at +0xC/+0xD and two 0..255 weights at +0xE/+0xF) into a fresh 12-byte position array by adding both weighted direction vectors from the cpuLightParams table, then bind POS/TEX0/TEX1 and run the display list. */ void drDrawSurfLayout13(struct SurfDraw *surface) {
     register void *surfaceRaw = surface;
     register u8 *src = (u8 *)surface->positions;
     register s32 count = surface->vertexCount;
@@ -187,10 +187,10 @@ void drDrawSurfLayout12(struct SurfDraw *surface) {
             f32 *dirA, *dirB;
             weightA = src[0xE];
             dirAIndex = src[0xC];
-            dirA = (f32 *)((u8 *)lbl_804DB068 + dirAIndex * 12);
+            dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
             dirBIndex = src[0xD];
             weightB = src[0xF];
-            dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
+            dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
             weight1 = (1.0f / 255.0f) * (f32)weightA;
             weight2 = (1.0f / 255.0f) * (f32)weightB;
             out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
@@ -241,7 +241,7 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Rebuild a skinned surface's 12-byte position array by blending each 16-byte vertex between two direction-table vectors with its 0..255 weights, then bind POS/NRM/TEX0 and submit the display list. */ void drDrawSurfLayout14Skinned(struct SurfDraw *surface) {
-    extern f32 lbl_804DB068[];
+    extern f32 cpuLightParams[];
     register void *surf = surface;
     register u8 *vertex = (u8 *)surface->positions;
     register s32 count = surface->vertexCount;
@@ -260,10 +260,10 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
             f32 *dirA, *dirB;
             weightA = vertex[0xE];
             dirAIndex = vertex[0xC];
-            dirA = (f32 *)((u8 *)lbl_804DB068 + dirAIndex * 12);
+            dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
             dirBIndex = vertex[0xD];
             weightB = vertex[0xF];
-            dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
+            dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
             normWeightA = (1.0f / 255.0f) * (f32)weightA;
             normWeightB = (1.0f / 255.0f) * (f32)weightB;
             dstVertex[0] = *(f32 *)((u8 *)vertex + 0x0) + dirA[0] * normWeightA;
@@ -287,7 +287,7 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 
 #pragma opt_propagation off
 void fn_802D4458(void *arg0) {
-    extern f32 lbl_804DB068[];
+    extern f32 cpuLightParams[];
     extern s32 gxAllocDisplayListBuffer(s32);
     register void *object = arg0;
     register volatile u8 *src = *(u8 **)((u8 *)object + 0x20);
@@ -303,7 +303,7 @@ void fn_802D4458(void *arg0) {
             f32 *dir1, *dir2;
             a = src[0xE];
             b = src[0xC];
-            dir1 = (f32 *)((u8 *)lbl_804DB068 + b * 12);
+            dir1 = (f32 *)((u8 *)cpuLightParams + b * 12);
             c = src[0xD];
             d = src[0xF];
             weight1 = (1.0f / 255.0f) * (f32)a;
@@ -313,7 +313,7 @@ void fn_802D4458(void *arg0) {
             out[2] = *(f32 *)((u8 *)src + 0x8) + dir1[2] * weight1;
             src += 0x10;
             out[0] += dir2[0] * weight2;
-            dir2 = (f32 *)((u8 *)lbl_804DB068 + c * 12);
+            dir2 = (f32 *)((u8 *)cpuLightParams + c * 12);
             out[1] += dir2[1] * weight2;
             out[2] += dir2[2] * weight2;
             out += 3;
@@ -510,7 +510,7 @@ void fn_802D4988(void *arg0) {
 #pragma processor 750
 void fn_802D4C44(void *arg0) {
     extern s32 gxAllocDisplayListBuffer(s32);
-    extern f32 lbl_804DB068[];
+    extern f32 cpuLightParams[];
     register void *object = arg0;
     register u8 *src = *(u8 **)((u8 *)object + 0x20);
     register s32 count = *(s32 *)((u8 *)object + 0x1C);
@@ -531,8 +531,8 @@ void fn_802D4C44(void *arg0) {
         {
             f32 wA = factor * (f32)src[0xE];
             f32 wB = factor * (f32)src[0xF];
-            f32 *first = (f32 *)((u8 *)lbl_804DB068 + src[0xC] * 12);
-            f32 *second = (f32 *)((u8 *)lbl_804DB068 + src[0xD] * 12);
+            f32 *first = (f32 *)((u8 *)cpuLightParams + src[0xC] * 12);
+            f32 *second = (f32 *)((u8 *)cpuLightParams + src[0xD] * 12);
             r[1] = *(f32 *)(src + 4) + first[1] * wA + second[1] * wB;
             r[0] = *(f32 *)(src + 0) + first[0] * wA + second[0] * wB;
             r[2] = *(f32 *)(src + 8) + first[2] * wA + second[2] * wB;
@@ -568,7 +568,7 @@ void fn_802D4ECC(void *arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs off
     extern s32 gxAllocDisplayListBuffer(s32);
-    extern f32 lbl_804DB068[];
+    extern f32 cpuLightParams[];
     extern f32 lbl_804CA308[];
     extern f32 lbl_80564FF0;
     register void *object = arg0;
@@ -583,10 +583,10 @@ void fn_802D4ECC(void *arg0) {
         register f32 *out = base;
         for (i = 0; i < count; i++) {
             f32 wa = (f32)src[0xE], wb = (f32)src[0xF];
-            f32 *first = (f32 *)((u8 *)lbl_804DB068 + src[0xC] * 12);
+            f32 *first = (f32 *)((u8 *)cpuLightParams + src[0xC] * 12);
             f32 weightA = factor * wa;
             f32 y = *(f32 *)(src + 4) + first[1] * weightA;
-            f32 *second = (f32 *)((u8 *)lbl_804DB068 + src[0xD] * 12);
+            f32 *second = (f32 *)((u8 *)cpuLightParams + src[0xD] * 12);
             f32 weightB = factor * wb;
             f32 x = *(f32 *)(src + 0) + first[0] * weightA;
             f32 z = *(f32 *)(src + 8) + first[2] * weightA;
@@ -790,7 +790,7 @@ void fn_802D5270(void *arg0)
 #pragma pop
 
 extern s32 gxAllocDisplayListBuffer(s32);
-extern f32 lbl_804DB068[];
+extern f32 cpuLightParams[];
 extern f32 lbl_80564FF0;
 extern f64 lbl_80564FF8;
 #pragma scheduling invalid_target
@@ -819,10 +819,10 @@ void drDrawSurfPosNormalsMorph(struct SurfDraw *surface) {
             f32 *dirA, *dirB;
             weightA = src[0xE];
             dirAIndex = src[0xC];
-            dirA = (f32 *)((u8 *)lbl_804DB068 + dirAIndex * 12);
+            dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
             dirBIndex = src[0xD];
             weightB = src[0xF];
-            dirB = (f32 *)((u8 *)lbl_804DB068 + dirBIndex * 12);
+            dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
             weight1 = (1.0f / 255.0f) * (f32)weightA;
             weight2 = (1.0f / 255.0f) * (f32)weightB;
             out[0] = *(f32 *)((u8 *)src + 0x0) + dirA[0] * weight1;
@@ -949,15 +949,15 @@ void fn_802D5B8C(void *arg0)
   {
     f32 *pos = *((f32 **) (((char *) arg0) + 0x20));
     u32 *srcColor = *((u32 **) (((char *) arg0) + 0x24));
-    f32 scale = lbl_804DB068[5];
+    f32 scale = cpuLightParams[5];
     f32 d0 = lbl_804C56C0[9] - gViewMtx[9];
     f32 d1 = ((0, lbl_804C56C0[10])) - gViewMtx[10];
     u32 *outC = colors;
     f32 *srcUv = *((f32 **) (((char *) arg0) + 0x28));
     f32 d2 = lbl_804C56C0[11] - gViewMtx[11];
     f32 vec[5];
-    f64 uRaw = lbl_804DB068[3];
-    f64 vRaw = lbl_804DB068[4];
+    f64 uRaw = cpuLightParams[3];
+    f64 vRaw = cpuLightParams[4];
     f32 offU = (f32) uRaw;
     f32 offV = (f32) vRaw;
     f32 *outUv = uvs;
@@ -1578,7 +1578,7 @@ void drSetSurfAngleTableEntry(int index, float value) {
 #pragma use_lmw_stmw off
 void fn_802D6C78(void) {
     extern f32 gSurfAngleTable[];
-    extern f32 lbl_804DB068[];
+    extern f32 cpuLightParams[];
     extern f32 lbl_804C56F0[];
     extern void LCLoadData(void*, const void*, unsigned long);
     extern void LCStoreData(void*, const void*, unsigned long);
@@ -1595,7 +1595,7 @@ void fn_802D6C78(void) {
                 unsigned char *s = *(unsigned char **)(e + 4) + k * 0x10;
                 f32 *d = *(f32 **)(e + 8) + k * 3;
                 f32 w1 = (1.0f / 255.0f) * (f32)s[0xE];
-                f32 *db = (f32 *)((unsigned char *)lbl_804DB068 + s[0xC] * 0xC);
+                f32 *db = (f32 *)((unsigned char *)cpuLightParams + s[0xC] * 0xC);
                 f32 w2 = (1.0f / 255.0f) * (f32)s[0xF];
                 unsigned char c = s[0xD];
                 f32 *dc;
@@ -1606,7 +1606,7 @@ void fn_802D6C78(void) {
                 d[1] = y;
                 z = *(f32 *)(s + 0x8) + db[2] * w1;
                 d[2] = z;
-                dc = (f32 *)((unsigned char *)lbl_804DB068 + c * 0xC);
+                dc = (f32 *)((unsigned char *)cpuLightParams + c * 0xC);
                 d[0] = x + dc[0] * w2;
                 d[1] = y + dc[1] * w2;
                 d[2] = z + dc[2] * w2;

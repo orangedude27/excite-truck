@@ -49,7 +49,7 @@ extern void GXLoadTexMtxImm(float *, unsigned int, unsigned char);
 extern void GXLoadTexObj(void *, int);
 extern float lbl_8055D148;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
-extern unsigned char lbl_804DB068[];
+extern unsigned char cpuLightParams[];
 extern unsigned char lbl_802FACF8[];
 extern unsigned char sTexMtx2x4Template[];
 extern unsigned char lbl_8055FEB0, gAlphaCompareRef;
@@ -126,7 +126,7 @@ void fn_802DB394(void) {
      * its U/V terms from params[3]/params[4], TEXMTX1 from params[6]/params[7],
      * and every other matrix entry is zero. */
     int texMtx[16];
-    float *params = (float *)lbl_804DB068;
+    float *params = (float *)cpuLightParams;
     texMtx[8] = 0;
     texMtx[14] = 0;
     texMtx[0] = 0;
@@ -151,11 +151,11 @@ void fn_802DB394(void) {
     GXLoadTexMtxImm((float *)texMtx, GX_TEXMTX1, GX_MTX_2x4);
 }
 #pragma pop
-/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from sTexMtx2x4Template into a scratch matrix, overwrite X/Y scale entries with lbl_804DB068[3], and upload it with GXLoadTexMtxImm. */ void loadCpuLightTexMtxScaled(void) {
-    /* Load texture matrix 0x1E (GX_MTX2x4) from the sTexMtx2x4Template template, scaling X/Y by lbl_804DB068[3]. */
+/* Load texture matrix 0x1E (GX_MTX2x4): copy the 8-word template from sTexMtx2x4Template into a scratch matrix, overwrite X/Y scale entries with cpuLightParams[3], and upload it with GXLoadTexMtxImm. */ void loadCpuLightTexMtxScaled(void) {
+    /* Load texture matrix 0x1E (GX_MTX2x4) from the sTexMtx2x4Template template, scaling X/Y by cpuLightParams[3]. */
     int texMtx[8];
     int *texMtxTemplate = (int *)sTexMtx2x4Template;
-    float *texParams = (float *)lbl_804DB068;
+    float *texParams = (float *)cpuLightParams;
     texMtx[0] = texMtxTemplate[0]; texMtx[1] = texMtxTemplate[1]; texMtx[2] = texMtxTemplate[2]; texMtx[3] = texMtxTemplate[3];
     texMtx[4] = texMtxTemplate[4]; texMtx[5] = texMtxTemplate[5]; texMtx[6] = texMtxTemplate[6]; texMtx[7] = texMtxTemplate[7];
     *(float *)&texMtx[0] = texParams[3];
@@ -653,9 +653,9 @@ extern void GXSetTevColor();
 #define CpuLight_AlphaScale lbl_80565040 /* 255.0f */
 #define CpuLight_RoundHalf lbl_80565044  /* 0.5f */
 #define CpuLight_Zero lbl_80565048       /* 0.0f */
-/* Float 5 of the global cpu-light parameter block lbl_804DB068 (the same falloff
+/* Float 5 of the global cpu-light parameter block cpuLightParams (the same falloff
  * scale the surf shading uses): current light strength in 0..1. */
-#define CpuLight_FadeScale (((float *)lbl_804DB068)[5])
+#define CpuLight_FadeScale (((float *)cpuLightParams)[5])
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
