@@ -293,19 +293,19 @@ extern "C" s32 FileLookup(s32 path) {
 extern char lbl_8034CFC0[];
 
 #pragma cplusplus on
-extern "C" void fn_802E3898(s32, const char *, s32 *);
-/* Read byteCount bytes from file handle fileId into buffer: validate the handle, read via fn_802E3898, and warn through Abend_Panic if the bytes read differ from the request. */ extern "C" void fn_802E3804(s32 fileId, const char *buffer, s32 byteCount) {
+extern "C" void readFileLoop(s32, const char *, s32 *);
+/* Read byteCount bytes from file handle fileId into buffer: validate the handle, read via readFileLoop, and warn through Abend_Panic if the bytes read differ from the request. */ extern "C" void fn_802E3804(s32 fileId, const char *buffer, s32 byteCount) {
     /* Read arg2 bytes from file handle arg0 into arg1 (file.cpp:0x130 context), and warn via Abend_Panic if the bytes read differ. */
     s32 fileEntry = validateFileHandle(fileId, kFileSourceName, 0x130);
     s32 bytesRead = byteCount;
-    fn_802E3898(fileId, buffer, &bytesRead);
+    readFileLoop(fileId, buffer, &bytesRead);
     if (bytesRead != byteCount) {
         Abend_Panic(lbl_8034CFC0, byteCount, fileEntry);
     }
 }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Read up to *countPtr bytes from the file handle's stream into buffer, looping until the request is filled or the stream ends; write the total bytes read (or a negative read error) back through countPtr. */ void fn_802E3898(s32 fileId, const char *buffer, s32 *countPtr) {
+/* Read up to *countPtr bytes from the file handle's stream into buffer, looping until the request is filled or the stream ends; write the total bytes read (or a negative read error) back through countPtr. */ void readFileLoop(s32 fileId, const char *buffer, s32 *countPtr) {
     /* Reads up to *arg2 bytes into arg1 from the file handle's stream, updating *arg2 with bytes read or a negative error. */
     class V {
     public:
@@ -367,7 +367,7 @@ extern "C" void File_read(s32 fileHandle, s32 buffer, s32 byteCount) {
 /* Read exactly count bytes from file handle fileId into buffer; return 1 only if the full request was satisfied. */
 s32 readFileExact(s32 fileId, s32 buffer, s32 count) {
     s32 bytesRead = count;
-    fn_802E3898(fileId, (const char *)buffer, &bytesRead);
+    readFileLoop(fileId, (const char *)buffer, &bytesRead);
     return bytesRead == count;
 }
 
