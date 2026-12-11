@@ -1447,7 +1447,7 @@ extern void releaseValueFile(void *);
 extern int fn_8002B1D8(const char *, const char *, int);
 extern double fn_801DCF48(long, float, float);
 extern double mslSqrt(float);
-extern void fn_801FA8E0(void *, void *, long);
+extern void createStaticObjectInstance(void *, void *, long);
 extern long mrModelCreateFromPath(void *, long, long);
 extern int strcmp(const char *, const char *);
 extern char *strstr(const char *, const char *);
@@ -1592,7 +1592,7 @@ void fn_801E96D8(long arg0)
                             *(float *)((char *)vol + 0x30) = lbl_80562DF0 + (float)mslSqrt(lbl_80562DF0 * lbl_80562DF0 + lbl_80562E20 * lbl_80562E20 + halfLen * halfLen);
                         }
                         ((void (*)(void *, long))(*(void ***)vol)[16])(vol, 0x3EA);
-                        fn_801FA8E0(vol, &mtx, -1);
+                        createStaticObjectInstance(vol, &mtx, -1);
                         pointIdx += 1;
                         count += 1;
                         prevPos.x = curPos.x;

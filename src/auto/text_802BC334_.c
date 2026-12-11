@@ -355,7 +355,7 @@ struct Arg2 {
 };
 extern void fn_802BC588();
 extern int fn_802C1500(void *, int);
-extern void *fn_801FA8E0(void *, void *, int);
+extern void *createStaticObjectInstance(void *, void *, int);
 extern int lbl_8055FAB0;
 extern float lbl_80564D14, lbl_80564D24, lbl_80564D28;
 #pragma opt_common_subs off
@@ -372,7 +372,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
   {
     scale = *((volatile float *) (((char *) arg1) + 0x10));
-    result = fn_801FA8E0(createTreeVolumeTube(&arg2->curve, arg2->type2c, scale), sp28, value);
+    result = createStaticObjectInstance(createTreeVolumeTube(&arg2->curve, arg2->type2c, scale), sp28, value);
     *((void **) (((char *) arg0) + 0x3C)) = result;
     flag = *((volatile unsigned char *) (&arg2->flag30));
     *((float *) (((char *) arg0) + 0x40)) = (*((float *) (((char *) arg0) + 0x34))) - (*((float *) (((char *) result) + 0x28)));
@@ -405,7 +405,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
       curveData.f7 = f2;
       f0 = f3 + lbl_80564D28;
       curveData.f6 = f0;
-      fn_801FA8E0(createTreeVolumeTube(&curveData, 0x3EB, scale), sp28, value);
+      createStaticObjectInstance(createTreeVolumeTube(&curveData, 0x3EB, scale), sp28, value);
     }
   }
   else

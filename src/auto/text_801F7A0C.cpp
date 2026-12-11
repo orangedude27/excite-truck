@@ -2438,7 +2438,7 @@ extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
     }
   }
 }
-extern "C" void *fn_801FA8E0(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void *createStaticObjectInstance(s32 arg0, s32 arg1, s32 arg2) {
     /* Allocates a StaticObject node, constructs it, pushes it onto the global list, and returns its payload pointer. */
     s32 id = nextStaticObjectId++;
     void **list;

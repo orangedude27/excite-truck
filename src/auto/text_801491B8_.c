@@ -3022,7 +3022,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
     extern f64 fn_8002EFA8(f32);
     extern s32 fn_801FB1F4(s32);
-    extern s32 fn_801FA8E0(void *, f32 *, s32);
+    extern s32 createStaticObjectInstance(void *, f32 *, s32);
     extern u8 sBoxShapeVtable[];
     extern void *sBoundKeyFormat;
     extern u8 lbl_80559F98;
@@ -3328,7 +3328,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                 *(void **)(self + 0xB4) = vol;
                 ((Vol *)vol)->m40(1000);
                 *(s32 *)(self + 0xC0) = fn_801FB1F4(1);
-                *(s32 *)(self + 0xB8) = fn_801FA8E0(*(void **)(self + 0xB4), mtx, *(s32 *)(self + 0xC0));
+                *(s32 *)(self + 0xB8) = createStaticObjectInstance(*(void **)(self + 0xB4), mtx, *(s32 *)(self + 0xC0));
                 {
                     u8 *b = *(u8 **)(self + 0xB4);
                     *(f32 *)(b + 0x24) = halfX;
