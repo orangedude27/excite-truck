@@ -41,7 +41,7 @@ int stricmp(const char *, const char *);
 extern u8 lbl_8055D570;
 extern s32 lbl_8055D574;
 extern s32 sCarStatsRecords;
-extern s32 lbl_8055D57C;
+extern s32 sCarStatsCount;
 extern const char lbl_802FD270[];
 #pragma cplusplus on
 #pragma push
@@ -63,18 +63,18 @@ extern "C" void fn_8001880C(void)
   const int zero = 0;
   lbl_8055D570 = 1;
   lbl_8055D574 = (s32) getValueFile(base + zero);
-  lbl_8055D57C = 0;
+  sCarStatsCount = 0;
   idx = 0;
   while ((item1 = ((Dir_8001880C *) lbl_8055D574)->getAt(idx)) != 0)
   {
     if ((stricmp(item1->getName(), base + 0x10) == 0) && (item1->hasKey(lbl_80558C28) != 0))
     {
-      lbl_8055D57C++;
+      sCarStatsCount++;
     }
     idx++;
   }
 
-  sCarStatsRecords = (s32) operatorNewArray(lbl_8055D57C * 0x2C, base + 0x1C);
+  sCarStatsRecords = (s32) operatorNewArray(sCarStatsCount * 0x2C, base + 0x1C);
   off = 0;
   count = 0;
   while ((item2 = ((Dir_8001880C *) lbl_8055D574)->getAt(count)) != 0)
@@ -122,7 +122,7 @@ extern "C" void fn_8001880C(void)
 s32 fn_80018A8C(const char *chassisName) {
     s32 offset = 0;
     s32 index = 0;
-    while (index < lbl_8055D57C) {
+    while (index < sCarStatsCount) {
         if (stricmp(*(char **)((char *)sCarStatsRecords + offset), chassisName) == 0)
             return (s32)((char *)sCarStatsRecords + index * 0x2C);
         offset += 0x2C;
@@ -151,7 +151,7 @@ void fn_80018B24(void) {
 #define carStatsInUse lbl_8055D570 /* cleared once the table is released */
 #define carStatDir    lbl_8055D574 /* directory of "car_stats.val" */
 #define carStatTable  sCarStatsRecords /* CarStat records, carStatCount of them */
-#define carStatCount  lbl_8055D57C /* records in carStatTable */
+#define carStatCount  sCarStatsCount /* records in carStatTable */
 #define MemFree       freeNewArrayBlock  /* free off the heap the block came from */
 #define ParamRelease  releaseValueFile  /* drop a loaded parameter directory */
 
