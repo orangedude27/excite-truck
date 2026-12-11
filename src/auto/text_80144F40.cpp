@@ -40,7 +40,7 @@ extern "C" void lbl_8032D214(void);
 extern "C" {
 __declspec(section ".data") extern void *sOverlayLayoutVtable;
 }
-extern "C" void *fn_80148294(const char *, void *);
+extern "C" void *findElementByName(const char *, void *);
 extern "C" char lbl_8032D0EC[];
 extern "C" char lbl_8032D0FC[];
 extern "C" {
@@ -2394,7 +2394,7 @@ extern "C" void pushScreenOffset(void *out, f32 deltaX, f32 deltaY) {
     sScreenOriginY += deltaY;
 }
 
-extern "C" void *fn_80148294(const char *, void *);
+extern "C" void *findElementByName(const char *, void *);
 extern "C" f32 sScreenOriginX;
 extern "C" f32 sScreenOriginY;
 // Captures the first two floats from an object and optionally finalizes it when the flag is positive.
@@ -2500,13 +2500,13 @@ extern "C" void fn_80148280(void) {
 
 /* Look up a 0x20-byte table entry by name: obj holds the table pointer at +0x30 and name is the case-insensitive lookup key. */
 extern "C" void fn_80148284(void *obj, s32 name) {
-    fn_80148294((const char *)name, *(void **)((u8 *)obj + 0x30));
+    findElementByName((const char *)name, *(void **)((u8 *)obj + 0x30));
 }
 
 #pragma push
 #pragma use_lmw_stmw off
 /* Find a 0x20-byte table entry by case-insensitively matching its name string. */
-extern "C" void *fn_80148294(const char *name, void *table) {
+extern "C" void *findElementByName(const char *name, void *table) {
     s32 offset = 0;
     s32 i = 0;
     while (i < *(s32 *)((u8 *)table + 4)) {
