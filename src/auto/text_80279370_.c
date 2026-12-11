@@ -2,7 +2,7 @@
  * 0xA0-byte records holding per-alarm defaults are initialized here. */
 
 /* Table of four 0xA0-byte alarm-default records. */
-extern unsigned char lbl_804A16E8[];
+extern unsigned char gCarRecordTable[];
 
 /* Default float values stored into every record, in order. */
 extern float lbl_805640D8;
@@ -31,9 +31,9 @@ void fn_802793AC(void) {}
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Initialize one 0xA0-byte entry in lbl_804A16E8 with default float values. */
+/* Initialize one 0xA0-byte entry in gCarRecordTable with default float values. */
 void resetCarTableRecord(int index) {
-    unsigned char *entry = lbl_804A16E8 + index * 0xA0;
+    unsigned char *entry = gCarRecordTable + index * 0xA0;
     *(unsigned char *)(entry + 0x00) = 0;
     *(float *)(entry + 0x28) = lbl_805640D8;
     *(float *)(entry + 0x24) = lbl_805640D8;
