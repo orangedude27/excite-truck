@@ -366,7 +366,7 @@ void loadSw2Animation(void *anim, s32 animName) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8023986C(void *arg0) {
+void unloadSw2Animation(void *arg0) {
     /* Release every texture of a loaded SWF animation (each 0x14-byte entry holds
        a texture id in its first word), mark it freed (-2), then free the SWF data
        and clear the pointer at +0x14. */
