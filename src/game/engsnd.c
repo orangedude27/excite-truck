@@ -196,10 +196,10 @@ extern "C" u8 lbl_8033C1E0[];
 
 #pragma pop
 
-extern "C" s32 fn_80178CA4(void);
+extern "C" s32 getActiveRacerCount(void);
 extern "C" s32 getCameraSubject(s32);
 extern f32 lbl_8056325C, lbl_80563260, lbl_80563264, lbl_80563268, lbl_8056326C, lbl_80563270;
-extern "C" s32 fn_80178CA4(void);
+extern "C" s32 getActiveRacerCount(void);
 extern "C" s32 getCameraSubject(s32);
 #pragma push
 #pragma processor 750
@@ -217,7 +217,7 @@ extern "C" void fn_80209A64(void *obj, s32 muted) {
     M2C_FIELD(obj, f32 *, 0x154) = old + lbl_8056325C * (lbl_8056323C - old);
     M2C_FIELD(obj, f32 *, 0x150) = speed;
     rpm = M2C_FIELD(cfg, f32 *, 0x25fc);
-    count = fn_80178CA4();
+    count = getActiveRacerCount();
     for (i = 0; i < count; i++) {
         s32 match;
         id = M2C_FIELD(M2C_FIELD(obj, void **, 0x140), s32 *, 0x1ec);

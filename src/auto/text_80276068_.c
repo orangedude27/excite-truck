@@ -997,7 +997,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern void buildTipsViewMatrix(void *, void *);
     extern double fn_8002EF30(double);
     extern double atan2Thunk(double, double);
-    extern int fn_80178CA4(void);
+    extern int getActiveRacerCount(void);
     extern void *getRegisteredObject(int);
     extern int fn_801B89F8(void);
     extern float fn_801EA0E8(float, float);
@@ -1153,7 +1153,7 @@ void fn_80277A14(void *arg0, int arg1) {
     fn_8026E22C(&spC0, lbl_804A0C60[arg1].f58, sp90, f31);
     f1 = lbl_804A0C60[arg1].fBC;
     fov = f1 + f31 * (fov - f1);
-    if (fn_80178CA4() == 2) {
+    if (getActiveRacerCount() == 2) {
         f3 = f31 * -0.35000002f;
         f1 = fov / 2.0f;
         fov = 1.0f + f3;

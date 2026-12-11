@@ -308,7 +308,7 @@ extern float lbl_805633EC;
 extern float lbl_805633F0;
 extern int randomInt(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
-extern int fn_80178CA4(void);
+extern int getActiveRacerCount(void);
 extern int fn_801796C4(void);
 extern int hasSelectedTrackMusicSong(void);
 extern int hasNoSelectedTrackMusicSong(void);
@@ -359,7 +359,7 @@ extern "C" float lbl_805633EC;
 extern "C" float lbl_805633F0;
 extern "C" int randomInt(int);
 extern "C" float QueryGroundHeightAtXZ(void *, float, float);
-extern "C" int fn_80178CA4(void);
+extern "C" int getActiveRacerCount(void);
 extern "C" int fn_801796C4(void);
 extern "C" int hasSelectedTrackMusicSong(void);
 extern "C" int hasNoSelectedTrackMusicSong(void);
@@ -569,7 +569,7 @@ void *__repair_phase_truck;
             nvy = tmp[1] * inv;
             nvz = tmp[2] * inv;
             tmp[0] = nvx; tmp[1] = nvy; tmp[2] = nvz;
-            r28flag = (fn_80178CA4() == 1);
+            r28flag = (getActiveRacerCount() == 1);
             want = 0;
             if ((fn_801796C4() == 0) && (r28flag != 0) && ((*(float *)((char *)truck + 0x64) - f30) > lbl_805633A4) && (f31 > lbl_805633A8) && (nvy > lbl_805633AC)) {
                 if (hasSelectedTrackMusicSong() == 0)

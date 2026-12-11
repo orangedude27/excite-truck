@@ -973,7 +973,7 @@ void* getSessionOwner(void) {
 extern void *activeRacerCount;
 /* Return the cached global count in activeRacerCount, mirrored from raceCarCount
  * into field +0x394 of the session state (e.g. the relevant lobby/version count). */
-void* fn_80178CA4(void) {
+void* getActiveRacerCount(void) {
     return activeRacerCount;
 }
 
@@ -1429,10 +1429,47 @@ void* fn_80179318(void) {
 }
 
 extern int isReplayModeActive(void);
-#pragma dont_inline on
-#pragma scheduling invalid_target
-void fn_80179320(void)
+#pragma cplusplus on
+extern "C" void fn_801D9A08(void);
+extern "C" void __AXDSPInitCallback_801B8BE8(void);
+extern "C" void fn_801DEF98(void);
+extern "C" void fn_801B83A8(void);
+extern "C" void fn_801B34A4(void);
+extern "C" void fn_8026B6D0(void);
+extern "C" void updateTreeHits(void);
+extern "C" void fn_80134998(void);
+extern "C" void fn_801B265C(void);
+extern "C" void fn_801AED74(void);
+extern "C" void fn_801E2294(void);
+extern "C" void fn_801B2910(void);
+extern "C" void Camera_ResetSlots(void);
+extern "C" int cameraSetWantedSubject(int, int);
+extern "C" void fn_80265D60(void *);
+extern "C" void resetDamageCarInfoTable(void);
+extern "C" void fn_801349C4(int);
+extern "C" void fn_801CB320(void);
+extern "C" void fn_801D481C(void);
+extern "C" void initDebugActionTimeline(void);
+extern "C" void musicPreRaceInit(void);
+extern "C" void fn_801E1E30(void);
+extern "C" void fn_801D0ED4(void);
+extern "C" void fn_801777A8(void);
+extern "C" void fn_80177990(void);
+extern "C" void fn_80177814(int *);
+extern "C" void fn_80129C80(int, int, int);
+extern "C" void fn_80176A34(int);
+extern "C" int fn_80265D64(void);
+extern "C" int isReplayModeActive(void);
+extern "C" void fn_80179320(void)
 {
+  /* Dispatch virtual slot 0x10 (3rd declared method; MWCC keeps 2 hidden vtable
+     entries) for every registered element, then reinitialize the race scene. */
+  class Element {
+  public:
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+  };
   extern float animLerpFraction;
   float initial = 1.0f;
   register int offset;
@@ -1440,11 +1477,10 @@ void fn_80179320(void)
   register int i_1;
   register int i_2;
   register int i_3;
-  void *object;
+  Element *object;
   int old;
   int *field;
   char *bytes;
-  void *temp;
   gRotationSweepIndex = 0;
   animLerpFraction = initial;
   lbl_8055E44C = 0;
@@ -1475,9 +1511,8 @@ void fn_80179320(void)
   offset = 0;
   while (offset < registeredElementCount)
   {
-    temp = *((void **) (((char *) registeredElements) + i_1));
-    object = temp;
-    ((void (*)(void *)) (*((void ***) object))[4])(object);
+    object = (Element *) *((void **) (((char *) registeredElements) + i_1));
+    object->f2();
     offset += 1;
     i_1 += 4;
   }
@@ -1505,17 +1540,17 @@ void fn_80179320(void)
     offset += 1;
     i_3 += 8;
   }
-  while (offset < (4 & 0xFFFFu));
-  ((char *) lbl_80430590)[0x32F0] = 0;
+  while (offset < 4);
   bytes = base + 0x32F0;
-  (base + 0x32F0)[0x108] = 0;
-  (base + 0x32F0)[0x210] = 0;
-  (base + 0x32F0)[0x318] = 0;
-  (base + 0x32F0)[0x420] = 0;
-  (base + 0x32F0)[0x528] = 0;
-  (base + 0x32F0)[0x630] = 0;
+  base[0x32F0] = 0;
+  bytes[0x108] = 0;
+  bytes[0x210] = 0;
+  bytes[0x318] = 0;
+  bytes[0x420] = 0;
+  bytes[0x528] = 0;
+  bytes[0x630] = 0;
   bytes[0x738] = 0;
-  fn_80265D60(base + 0x32F0);
+  fn_80265D60(bytes);
   resetDamageCarInfoTable();
   if (fn_80265D64() == 0)
   {
@@ -1536,6 +1571,7 @@ void fn_80179320(void)
   fn_801D0ED4();
   fn_801777A8();
 }
+#pragma cplusplus off
 /* Enable a flag via fn_802E4C18, query iteration count for lbl_80430850 via fn_801787B4, then run fn_80177F40 that many times. */
 void fn_8017952C(void) {
     long iterationCount;

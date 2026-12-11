@@ -15,7 +15,7 @@ extern float lbl_80563D68;
 extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
 extern unsigned char lbl_8049A0E8[];
 extern void *getRegisteredObject(void);
-extern int fn_80178CA4(void);
+extern int getActiveRacerCount(void);
 extern void fn_8020C900(int);
 extern void fn_80206444(void);
 extern void fn_80206454(void);
@@ -179,7 +179,7 @@ extern "C" void fn_8026B260(void) {
 #pragma push
 #pragma opt_common_subs off
 /* Update one JumpCam slot: toggle or refresh it from the shared per-player table when JumpCam mode is active, otherwise detect the player's circle and enable the slot when close enough to the centre. */ void updateJumpCamSlot(int arg0) {
-    /* JumpCam per-slot update.  When the JumpCam mode is active (fn_80178CA4()==1)
+    /* JumpCam per-slot update.  When the JumpCam mode is active (getActiveRacerCount()==1)
      * and the local player is in JumpCam state (truck +0x1F0 == 0x50), refresh
      * this slot's state from the shared per-player table lbl_8049A0E8 (eight
      * 16-byte entries).  If the slot is already on, either turn it off when the
@@ -191,7 +191,7 @@ extern "C" void fn_8026B260(void) {
     struct Ent { unsigned char on; unsigned char pad[3]; float t; float v; int idx; };
     float t = sCurrentGameTime;
     unsigned char *p = (unsigned char *)getRegisteredObject();
-    if (fn_80178CA4() == 1 && *(int *)(p + 0x1F0) == 0x50) {
+    if (getActiveRacerCount() == 1 && *(int *)(p + 0x1F0) == 0x50) {
         int off = arg0 << 4;
         struct Ent *e = (struct Ent *)((char *)lbl_8049A0E8 + off);
         if (e->on != 0) {

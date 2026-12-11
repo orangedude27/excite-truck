@@ -45,7 +45,7 @@ extern float lbl_80563D2C;
 extern float lbl_80563D1C;
 extern int isReplayPlayback(void);
 extern void fn_80176A00(int);
-extern int fn_80178CA4(void);
+extern int getActiveRacerCount(void);
 extern int fn_801B8570(int);
 extern int fn_8026A38C(void);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
@@ -113,7 +113,7 @@ int fn_8026A698(void *arg0, int arg1) {
         return 0;
     }
 
-    r = fn_80178CA4();
+    r = getActiveRacerCount();
     inv = r ^ 1;
     s = (unsigned)((inv >> 1) - (inv & r)) >> 31;
     use = 0;

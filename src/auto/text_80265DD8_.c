@@ -400,7 +400,7 @@ extern float lbl_8055C4C4;
 extern int sScreenWidth;
 extern int sScreenHeight;
 void SplineCursor_Reset(void *arg0);
-int fn_80178CA4(void);
+int getActiveRacerCount(void);
 float PSQUATMultiply(float *arg0, int arg1);
 /* Initialize the camera spline cursor at cursor and return the same pointer. */
 void *Camera_InitSplineCursor(void *cursor) {
@@ -723,7 +723,7 @@ void fn_802670A0(int *cellRect, int index) {
     int cellWidth;
     int cellHeight;
 
-    count = fn_80178CA4();
+    count = getActiveRacerCount();
     cols = (count > 1) ? 2 : 1;
     div = (count + cols - 1) / cols;
     cellWidth = sScreenWidth / cols;
@@ -745,7 +745,7 @@ void Camera_updatePitchScales(void *camera) {
     clamped = clamped < normalized ? clamped : normalized;
     clamped = clamped > FLOAT_ZERO ? clamped : FLOAT_ZERO;
     *(float *)((char *)camera + 0x48) = FLOAT_THREE + clamped * FLOAT_MINUS_TWO_POINT_FIVE;
-    if (fn_80178CA4() == 1) normalized = FLOAT_ONE;
+    if (getActiveRacerCount() == 1) normalized = FLOAT_ONE;
     else normalized = FLOAT_EIGHT_TENTHS;
     *(float *)((char *)camera + 0x4C) = cameraScaleMultiplier * normalized;
 }
@@ -1737,7 +1737,7 @@ void fn_80268B94(int frameIndex) {
 extern char lbl_80499920[];
 extern float lbl_80563C44, lbl_80563C48, lbl_80563C2C, lbl_80563C34, FLOAT_MINUS_TWO_POINT_FIVE, FLOAT_EIGHT_TENTHS;
 extern float lbl_80563C98;
-extern int fn_80178CA4(void);
+extern int getActiveRacerCount(void);
 #pragma dont_inline on
 /* Returns 1 when the camera mode is one of the chase/replay modes that get the
  * crash-volume crowd cheer (modes 4, 5, 6, 8, 9 and 23); 0 otherwise. */

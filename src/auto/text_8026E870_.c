@@ -83,7 +83,7 @@ s32 fn_801EA03C(void *, void *);
 void fn_8026E870(Vec *, Vec *, void *, Vec *);
 void fn_8026EF48(void *, void *, void *, f32);
 extern f32 selectCameraPitch(void *);
-extern s32 fn_80178CA4(void);
+extern s32 getActiveRacerCount(void);
 extern double cos(double);
 extern double atan(double);
 extern double fn_8002EF30(f32);
@@ -239,7 +239,7 @@ f32 fn_8026EA8C(s32 arg0, void *arg1, f32 farg0) {
 #pragma processor 750
 f32 fn_8026EAEC(f32 angle) {
     f32 result;
-    if (fn_80178CA4() > 1) {
+    if (getActiveRacerCount() > 1) {
         result = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)fn_8002EF30(angle * lbl_80563E50));
     } else {
         result = angle;
@@ -564,7 +564,7 @@ f32 temp;
     int is_seven;
     f32 sp8;
     s32 flag;
-    cond = fn_80178CA4() > 1;
+    cond = getActiveRacerCount() > 1;
     switch (arg0) {
     case 8:
         f1 = cond ? lbl_80563EB8 : lbl_80563EBC;
@@ -828,7 +828,7 @@ void *arg2;
 
     lfo = __AXFXGetLfoSinTable_801769CC();
     bit = ((*(unsigned int *)((char *)lfo + 4) >> 0x11U) & 1);
-    if (!((fn_80178CA4() > 4 || bit != 0) && arg0 == 4)) {
+    if (!((getActiveRacerCount() > 4 || bit != 0) && arg0 == 4)) {
         fn_8026F420(arg0, arg1, car);
         return;
     }
@@ -1126,7 +1126,7 @@ void fn_802704E4(Car *car) {
     f32 f6;
     f32 f31;
     f32 f2;
-    cond = fn_80178CA4() > 1;
+    cond = getActiveRacerCount() > 1;
     f0 = lbl_80563E30 - car->unk13C * lbl_80563ED0;
     f1 = *(f32 *)((char *)car->sub + 0x5B4);
     f2 = cond ? lbl_80563ED8 : lbl_80563EC0;
