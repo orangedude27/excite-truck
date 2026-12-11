@@ -882,33 +882,33 @@ extern float sEffectDecayPerTick;
 #pragma push
 #pragma scheduling invalid_target
 void tickGlobalEffectTimer(void) {
-    /* Ticks down the global effect timer at gActionSequenceEffect+4; while positive, clamps/updates the active value and state flags, otherwise marks inactive. */
+    /* Ticks the global action-sequence effect: decrements its timer by one tick's decay; while still positive, feeds min(1.0, timer) to the attached sound as its volume and re-arms its flags, otherwise marks the sound inactive. */
     extern char gActionSequenceEffect[];
     extern float f32Zero;
     extern float f32One;
     extern float sEffectDecayPerTick;
-    char *base;
-    char *obj = *(char **)gActionSequenceEffect;
-    if (obj == 0) return;
-    base = gActionSequenceEffect;
-    if (*(float *)(base + 4) > f32Zero) {
-        float f2 = f32One;
-        float f0 = *(float *)(base + 4) - sEffectDecayPerTick;
-        *(float *)(base + 4) = f0;
-        f2 = (f2 < f0) ? f2 : f0;
-        obj = *(char **)gActionSequenceEffect;
-        if (f2 != *(float *)(obj + 8)) {
-            obj[0x4d] = 1;
-            *(float *)(obj + 8) = f2;
+    char *manager;
+    char *sound = *(char **)gActionSequenceEffect;
+    if (sound == 0) return;
+    manager = gActionSequenceEffect;
+    if (*(float *)(manager + 4) > f32Zero) {
+        float clamped = f32One;
+        float remaining = *(float *)(manager + 4) - sEffectDecayPerTick;
+        *(float *)(manager + 4) = remaining;
+        clamped = (clamped < remaining) ? clamped : remaining;
+        sound = *(char **)gActionSequenceEffect;
+        if (clamped != *(float *)(sound + 8)) {
+            sound[0x4d] = 1;
+            *(float *)(sound + 8) = clamped;
         }
-        obj = *(char **)gActionSequenceEffect;
-        obj[0x4a] = 0;
-        obj[0x4b] = 1;
-        obj[0x49] = 1;
+        sound = *(char **)gActionSequenceEffect;
+        sound[0x4a] = 0;
+        sound[0x4b] = 1;
+        sound[0x49] = 1;
         return;
     }
-    obj[0x4a] = 1;
-    obj[0x4c] = 0;
+    sound[0x4a] = 1;
+    sound[0x4c] = 0;
 }
 #pragma pop
 
