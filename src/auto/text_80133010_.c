@@ -219,7 +219,7 @@ extern double lbl_805612D8;
 extern float lbl_805612D0;
 extern double lbl_805612E0;
 extern const char sOptionYes[];
-extern const char lbl_80559B68[];
+extern const char sOptionNo[];
 int setIntOption(int, int, int);
 int setBoolOption(int, int, unsigned char);
 int sprintf(char *, const char *, ...);
@@ -267,7 +267,7 @@ void LoadBoolOptionValue(int section, int key, unsigned char *value) {
 }
 
 __declspec(section ".sdata") extern const char sOptionYes[];
-__declspec(section ".sdata") extern const char lbl_80559B68[];
+__declspec(section ".sdata") extern const char sOptionNo[];
 #pragma scheduling invalid_target
 int setBoolOption(int section, int key, unsigned char value) {
     char *entryData;
@@ -277,7 +277,7 @@ int setBoolOption(int section, int key, unsigned char value) {
     *(unsigned char *)(entryData + 8) = value;
     *(int *)(entryData + 0xC) = value;
     *(float *)(entryData + 0x10) = (float)value;
-    strcpy(entryData + 0x14, value ? sOptionYes : lbl_80559B68);
+    strcpy(entryData + 0x14, value ? sOptionYes : sOptionNo);
     result = entryData;
     *(int *)result = 1;
     return (int)result;
