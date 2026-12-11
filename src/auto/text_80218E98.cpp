@@ -8567,11 +8567,11 @@ extern "C" void *destroyRotImage(void *widget, s32 deleting) {
             releaseImageArt(imageHandle);
         *(volatile u32 *)((u8 *)widget + 0x244) = 0;
 
-        register void *self = widget;
-        Widget_dtor(self, 0);
-        if (deleting > 0)
-            fn_80128668(self);
-    }
+            register void *self = widget;
+    Widget_dtor(self, 0);
+    if (deleting > 0)
+        freeCppObject(self);
+}
     return widget;
 }
 
