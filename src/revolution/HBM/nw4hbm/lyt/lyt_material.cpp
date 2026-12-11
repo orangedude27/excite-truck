@@ -406,6 +406,7 @@ void Material::Init() {
 }
 
 Material::~Material() {
+    // Unbind any animation references, then release the owned GX memory block.
     UnbindAllAnimation();
 
     if (mpGXMem != NULL) {
