@@ -2767,19 +2767,19 @@ extern "C" void fn_8015B228(void *self, s32 arg1, s32 event) {
     if (event == 6) *(u8 *)((char *)self + 0x26C) = 1;
 }
 
-extern "C" void finalizeBonusIfPending(Unk8015A368C* object) {
-    /* If this object has a pending update (+0x264 > 0), apply scale factor
-     * (+0x25C) times v18(v21()) via v33, run v31, then clear the pending
-     * count and reset the scale to 1.0 (lbl_80561750). */
-    if (*(s32*)((u8*)object + 0x264) > 0) {
-        f32 value;
-        s32 result = object->v21();
-        value = *(f32*)((u8*)object + 0x25C) * object->v18(result);
-        object->v33(&value);
-        object->v31();
-        f32 zero = lbl_80561750;
-        *(s32*)((u8*)object + 0x264) = 0;
-        *(f32*)((u8*)object + 0x25C) = zero;
+extern "C" void finalizeBonusIfPending(Unk8015A368C* bonus) {
+    /* Finalize a pending bonus: while the pending count (+0x264) is > 0, scale the
+     * current record's value v18(v21()) by m25c, apply it via v33, run the reset hook
+     * v31, then clear the pending count and reset the scale to 1.0. */
+    if (bonus->m264 > 0) {
+        f32 bonusValue;
+        s32 currentIndex = bonus->v21();
+        bonusValue = bonus->m25c * bonus->v18(currentIndex);
+        bonus->v33(&bonusValue);
+        bonus->v31();
+        f32 one = lbl_80561750;
+        bonus->m264 = 0;
+        bonus->m25c = one;
     }
 }
 
