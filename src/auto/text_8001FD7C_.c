@@ -57,7 +57,7 @@ extern int lbl_8055D640;
 #define TIPS_ZOOM_ACTIVE gTipsZoomActive /* timed tips camera zoom is in progress */
 #define GetTimeMs      KERNEL_GetTimeMs
 #define RestartPhysics fn_80176734 /* reset the physics fader / pending command to restart the race */
-extern unsigned char lbl_8055D670;
+extern unsigned char gLoadingTextMade;
 extern int lbl_8055D64C;
 extern unsigned int cacheGeneration;
 extern float lbl_805604A8;
@@ -1279,9 +1279,9 @@ void shutdownTipsOverlay(void) {
 }
 void drawTipsLoadingText(int arg0) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
-    if ((char)lbl_8055D670 == 0) {
+    if ((char)gLoadingTextMade == 0) {
         initLocalizedMessage(&gTipsLoadingText, &gLoadingTextPath);
-        lbl_8055D670 = 1;
+        gLoadingTextMade = 1;
     }
     if (gTipsLoadingText.unk_8 != cacheGeneration) {
         fn_80131318(&gTipsLoadingText);
