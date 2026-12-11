@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float lbl_80562B38;
-extern float lbl_80562B3C;
+extern float sMinTimeSpan;
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -262,7 +262,7 @@ int findPathSegment(void *pathCursor, void **outCurrent, void **outNext, float *
         time = *(float *)((char *)pathCursor + 0xC);
         time = (time < *nextKeyframe) ? time : *nextKeyframe;
         timeSpan = *nextKeyframe - *currentKeyframe;
-        timeSpan = (timeSpan > lbl_80562B3C) ? timeSpan : lbl_80562B3C;
+        timeSpan = (timeSpan > sMinTimeSpan) ? timeSpan : sMinTimeSpan;
         elapsed = time - *currentKeyframe;
 
         *(float **)outCurrent = currentKeyframe;
@@ -376,7 +376,7 @@ int fn_801DA688(void *player) {
     return 0;
 }
 
-extern float lbl_80562B3C;
+extern float sMinTimeSpan;
 float fn_801DA6B8(void *player) {
     /* Return the time held in the final keyframe (8 floats per keyframe) of the
      * player's path, or 0.0 when it has no path. */
