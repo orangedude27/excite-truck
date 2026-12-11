@@ -941,9 +941,7 @@ void *MRollStatLabel_init(void *statLabel) {
     return statLabel;
 }
 
-/* Construct an object (vtable sMRollCarIconVtable, secondary +0x18), copy *valuePtr, store id/arg3,
-   assign next id from sCarIconIdCounter, load resource "caricona.art" via ArtSetGet, init floats to 0.0f. */
-/* Construct a roll/player-info object: set its two vtables and fields, copy the supplied value, assign and bump the global id counter, load the car-icon art set, and zero its float fields. */ void *MRollCarIcon_init(void *self, s32 id, s32 *valuePtr, s32 arg3) {
+void *MRollCarIcon_init(void *self, s32 id, s32 *valuePtr, s32 arg3) {
     s32 nextId;
     s32 resource;
     float zero;
