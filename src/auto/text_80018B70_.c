@@ -2,7 +2,7 @@
 
 s32 fn_80019430(void);
 s32 CheckCarUnlockStatus(void);
-void *fn_80019054(s32);
+void *getUnlockableEntry(s32);
 s32 getUnlockableCount(void);
 s32 getUnlockableValue(s32);
 s32 fn_80019144(s32);
@@ -511,7 +511,7 @@ s32 CheckCarUnlockStatus(void) {
     s32 index = 0;
     /* Return 0 if a "CAR" unlockable entry exists, is met, and is unrestricted. */
     while (index < getUnlockableCount()) {
-        void *unlockableEntry = fn_80019054(index);
+        void *unlockableEntry = getUnlockableEntry(index);
         if (stricmp(*(const char **)unlockableEntry, sCarUnlockableName) == 0) {
             if (getUnlockableValue(((s32 *)unlockableEntry)[1]) != 0 && fn_80019144(((s32 *)unlockableEntry)[1]) == 0) {
                 return 0;
@@ -567,7 +567,7 @@ void shutdownUnlockManager(void) {
     sUnlockManager = 0;
 }
 
-void *fn_80019054(s32 index) {
+void *getUnlockableEntry(s32 index) {
     /* Bounds-checked lookup of an unlockable-table entry by index (0x14-byte records); returns 0 when out of range. */
     void *entry;
     if (index < 0) goto done;

@@ -11,7 +11,7 @@ extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
 extern int getUnlockableCount(void);
 extern int fn_80019888(void);
-extern int *fn_80019054(int);
+extern int *getUnlockableEntry(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int sprintf(char *, const char *, ...);
 extern void Abend_Log(const char *, ...);
@@ -56,7 +56,7 @@ void fn_802449A0(void) {
     f.sp138 = zero;
     Abend_Log(base + 0x48, f.spB0);
     for (i = zero; i < f.spB0; i++) {
-        int *t = fn_80019054(i);
+        int *t = getUnlockableEntry(i);
         Abend_Log(base + 0x68, i, t[0], t[1], t[2]);
     }
     {
@@ -225,7 +225,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
  * description under it, the rating it costs and the lock icon, which
  * shows unlocked once the rating reaches the entry's requirement.
  *
- * A list entry is 0x14 bytes, fn_80019054 by index and getUnlockableCount of
+ * A list entry is 0x14 bytes, getUnlockableEntry by index and getUnlockableCount of
  * them:
  *   0x00 char *type;   "car" or "track"; anything else logs the error
  *   0x04 char *name;   the object's own name, drawn as the row's label
@@ -295,7 +295,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
         float y1, y2, y3;
         int icon;
         if (unl_top(win) + i >= unl_count(win)) break;
-        entry = fn_80019054(unl_top(win) + i);
+        entry = getUnlockableEntry(unl_top(win) + i);
         {
         char desc[64] = {0};
         y2 = row - dy_desc;

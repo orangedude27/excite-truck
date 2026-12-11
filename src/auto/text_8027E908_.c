@@ -3036,7 +3036,7 @@ exit_loop:
     return var_r31;
 }
 extern "C" int getUnlockableCount(void);
-extern "C" void *fn_80019054(int);
+extern "C" void *getUnlockableEntry(int);
 extern "C" int fn_8024FBD8(void *, int);
 extern "C" int stricmp(const char *, ...);
 extern "C" int lbl_8055C860;
@@ -3080,7 +3080,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
     }
     int entryIndex = 0;
     while (entryIndex < getUnlockableCount()) {
-        char **carEntry = (char **)fn_80019054(entryIndex);
+        char **carEntry = (char **)getUnlockableEntry(entryIndex);
         if (((int (*)(const char *, const char *))stricmp)(carEntry[0], (const char *)&lbl_8055C860) == 0) {
             int triggerPos = *(int *)((char *)carEntry + 8);
             if (oldPos < triggerPos && newPos >= triggerPos)
@@ -4202,7 +4202,7 @@ extern "C" void fn_80286A34(void *arg0) {
                 hi = p->getCurrent();
                 if (p->flag != 0) {
                     for (i = 0; i < getUnlockableCount(); i++) {
-                        int *e = (int *)fn_80019054(i);
+                        int *e = (int *)getUnlockableEntry(i);
                         char name[0x14];
                         char text[0xc8];
                         if (lo < e[2] && hi >= e[2]) {
