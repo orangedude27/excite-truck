@@ -159,7 +159,7 @@ s32 isObjectIdExcluded(s32 objectId, s32 exclusions) {
 extern s32 containsValue(void *, s32, s32);
 /* Membership test: true when `key` is one of the words in the counted array
  * pointed to by `countAndValues` (count at [0], values starting at [1]). */
-s32 fn_80017A20(void *key, s32 *countAndValues) {
+s32 isValueExcluded(void *key, s32 *countAndValues) {
     return containsValue(key, (s32)(countAndValues + 1), countAndValues[0]);
 }
 
@@ -176,7 +176,7 @@ void fn_80017A2C(void *outList, s32 excludedDrivers) {
     while (driverIndex < getCarDefCount()) {
         DriverInfo *driver = (DriverInfo *)getCarDef(driverIndex);
         s32 driverNumber = driver->number;
-        if (fn_80017A20((void *)driverNumber, (s32 *)excludedDrivers) == 0) {
+        if (isValueExcluded((void *)driverNumber, (s32 *)excludedDrivers) == 0) {
             s32 itemCount = *(s32 *)((char *)outList + 4);
             void *values = *(void **)outList;
             *(s32 *)((char *)outList + 4) = itemCount + 1;
