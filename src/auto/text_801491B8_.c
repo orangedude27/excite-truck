@@ -5815,7 +5815,7 @@ void fn_80155E64(void *object, signed char value) {
 }
 
 /* Format a string into the buffer at dst + 4 using printf-style arguments. */
-void fn_80155F44(char *dst, const char *fmt, ...) {
+void formatNodeText4(char *dst, const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
     vsprintf(dst + 4, fmt, args);
