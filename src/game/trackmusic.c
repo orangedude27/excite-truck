@@ -47,7 +47,7 @@ extern long *lbl_8055B650;
 extern long *lbl_8055B654;
 extern int fn_8012E938(int);
 extern void WaitForNamedResource(void);
-extern long fn_802EC294(long, long);
+extern long openMp3Resource(long, long);
 extern char gTrackMusicBuffers[16];
 extern long TrackMusic_clearContext(long, long);
 // Shuffled track play order: m_entries holds m_count indices into the
@@ -104,7 +104,7 @@ extern long gSngPathFormat;
         if (fn_8012E938(buildSngSongPath((long)gSongName0, (long)pathBuffer, 0x40)) != 0) {
             buildSngSongPath((long)gSongName0, (long)pathBuffer, 0x40);
             WaitForNamedResource();
-            fn_802EC294(0, formatMp3Path((int)gSongName0, (int)pathBuffer, 0x40));
+            openMp3Resource(0, formatMp3Path((int)gSongName0, (int)pathBuffer, 0x40));
             Abend_Log(gTriedToLoad, pathBuffer);
             gSongLoaded0 = 1;
         }
@@ -113,7 +113,7 @@ extern long gSngPathFormat;
         if (fn_8012E938(buildSngSongPath((long)gSongName1, (long)pathBuffer, 0x40)) != 0) {
             buildSngSongPath((long)gSongName1, (long)pathBuffer, 0x40);
             WaitForNamedResource();
-            fn_802EC294(1, formatMp3Path((int)gSongName1, (int)pathBuffer, 0x40));
+            openMp3Resource(1, formatMp3Path((int)gSongName1, (int)pathBuffer, 0x40));
             Abend_Log(gTriedToLoad, pathBuffer);
             gSongLoaded1 = 1;
         }
@@ -122,7 +122,7 @@ extern long gSngPathFormat;
         if (fn_8012E938(buildSngSongPath((long)gSongName2, (long)pathBuffer, 0x40)) != 0) {
             buildSngSongPath((long)gSongName2, (long)pathBuffer, 0x40);
             WaitForNamedResource();
-            fn_802EC294(2, formatMp3Path((int)gSongName2, (int)pathBuffer, 0x40));
+            openMp3Resource(2, formatMp3Path((int)gSongName2, (int)pathBuffer, 0x40));
             Abend_Log(gTriedToLoad, pathBuffer);
             gSongLoaded2 = 1;
         }

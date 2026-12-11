@@ -1342,7 +1342,7 @@ extern long Abend_Log(char *, long);
 #pragma push
 #pragma scheduling invalid_target
 /* Open MP3 resource by id and store handle in table slot. */
-void fn_802EC294(int index, int resourceId) {
+void openMp3Resource(int index, int resourceId) {
     register long zero;
     register int offset;
     long handle;
