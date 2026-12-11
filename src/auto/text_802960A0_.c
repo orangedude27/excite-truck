@@ -87,7 +87,7 @@ __declspec(section ".sdata") extern char emptyDefault[];
 __declspec(section ".sdata") extern char hexFormat[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" int parseColorProperty(void *arg0, void *arg1, int arg2) {
+extern "C" int parseColorProperty(void *node, void *key, int defaultValue) {
     class Node {
     public:
         virtual void f0();
@@ -103,8 +103,10 @@ extern "C" int parseColorProperty(void *arg0, void *arg1, int arg2) {
     unsigned char *charMap;
     void *localeData;
 
-    /* Get a string property and parse "0x..." hex; otherwise return default arg2. */
-    text = ((Node *)arg0)->getString((const char *)arg1, emptyDefault); /* default "" */
+    /* Read the string property (the caller passes "color") and parse it as hex when it
+     * starts with "0x" -- the second char is normalized through the locale's character
+     * map, as in parseColorString -- via sscanf("%x"); otherwise return defaultValue. */
+    text = ((Node *)node)->getString((const char *)key, emptyDefault); /* default "" */
     if (text[0] != '0') {
         goto fallback;
     }
@@ -136,7 +138,7 @@ test_char:
     sscanf(text + 2, hexFormat, &result); /* "%x" */
     goto done;
 fallback:
-    result = arg2;
+    result = defaultValue;
 done:
     return result;
 }
