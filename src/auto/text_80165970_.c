@@ -100,7 +100,7 @@ extern unsigned char lbl_8055E32A;
 extern unsigned char lbl_8055E32B;
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern unsigned char lbl_8042FE38;
+__declspec(section ".data") extern unsigned char gTuningParams;
 extern unsigned char roleEntryTable;
 #pragma pop
 extern float lbl_8056189C;
@@ -114,7 +114,7 @@ extern int getDeitySlot();
 extern float getPathProgress(int);
 extern float lbl_8056189C;
 extern double lbl_80561890;
-extern unsigned char lbl_8042FE38;
+extern unsigned char gTuningParams;
 __declspec(section ".data") extern unsigned char roleEntryTable;
 extern float lbl_8055E320;
 #pragma push
@@ -254,29 +254,29 @@ extern "C" void fn_80165B78(void **arg0) {
 
     obj = ((Dummy80165B78 *)arg0)->getObject(&lbl_8055A170);
     value = obj->getFloat(strings);
-    *(float *)((char *)&lbl_8042FE38 + 0x28) = value;
+    *(float *)((char *)&gTuningParams + 0x28) = value;
     value = obj->getFloat(strings + 0x10);
-    *(float *)((char *)&lbl_8042FE38 + 0x2c) = value;
+    *(float *)((char *)&gTuningParams + 0x2c) = value;
     value = obj->getFloatDefault(strings + 0x20, lbl_805618A4);
-    *(float *)((char *)&lbl_8042FE38 + 0x3c) = value;
+    *(float *)((char *)&gTuningParams + 0x3c) = value;
     value = obj->getFloat(strings + 0x30);
-    *(float *)((char *)&lbl_8042FE38 + 0x34) = value;
+    *(float *)((char *)&gTuningParams + 0x34) = value;
     value = obj->getFloatDefault(strings + 0x3C, lbl_805618A8);
-    *(float *)((char *)&lbl_8042FE38 + 0x38) = value;
-    value = obj->getFloatDefault(strings + 0x50, *(float *)((char *)&lbl_8042FE38 + 0x2c));
-    *(float *)((char *)&lbl_8042FE38 + 0x30) = value;
+    *(float *)((char *)&gTuningParams + 0x38) = value;
+    value = obj->getFloatDefault(strings + 0x50, *(float *)((char *)&gTuningParams + 0x2c));
+    *(float *)((char *)&gTuningParams + 0x30) = value;
     value = obj->getFloatDefault(strings + 0x60, lbl_805618AC);
-    *(float *)((char *)&lbl_8042FE38 + 0x44) = value;
+    *(float *)((char *)&gTuningParams + 0x44) = value;
     value = obj->getFloatDefault(strings + 0x70, lbl_805618AC);
-    *(float *)((char *)&lbl_8042FE38 + 0x40) = value;
+    *(float *)((char *)&gTuningParams + 0x40) = value;
     value = obj->getFloat(strings + 0x84);
-    *(float *)((char *)&lbl_8042FE38 + 0x48) = value;
+    *(float *)((char *)&gTuningParams + 0x48) = value;
     value = obj->getFloatDefault(strings + 0x98, lbl_805618B0);
-    *(float *)((char *)&lbl_8042FE38 + 0x64) = value;
+    *(float *)((char *)&gTuningParams + 0x64) = value;
     value = obj->getFloatDefault(&lbl_8055A178, lbl_805618B0);
-    *(float *)((char *)&lbl_8042FE38 + 0x68) = value;
+    *(float *)((char *)&gTuningParams + 0x68) = value;
     value = obj->getFloatDefault(strings + 0xA8, lbl_805618B4);
-    *(float *)((char *)&lbl_8042FE38 + 0x50) = value;
+    *(float *)((char *)&gTuningParams + 0x50) = value;
 
     text = obj->getString(strings + 0x84);
     match = strchr(text, 0x4C);
@@ -286,31 +286,31 @@ extern "C" void fn_80165B78(void **arg0) {
     } else {
         value = (float)atof(text);
     }
-    *(volatile float *)((volatile char *)&lbl_8042FE38 + 0x48) = lbl_8055E324 - value;
+    *(volatile float *)((volatile char *)&gTuningParams + 0x48) = lbl_8055E324 - value;
 
-    *((volatile unsigned char *)&lbl_8042FE38 + 0x4C) =
+    *((volatile unsigned char *)&gTuningParams + 0x4C) =
         obj->getFlag(strings + 0xC0, 1);
-    *((volatile unsigned char *)&lbl_8042FE38 + 0x4D) =
+    *((volatile unsigned char *)&gTuningParams + 0x4D) =
         obj->getFlag(strings + 0xD8, 1);
-    *((volatile unsigned char *)&lbl_8042FE38 + 0x4E) =
+    *((volatile unsigned char *)&gTuningParams + 0x4E) =
         obj->getFlag(strings + 0xEC, 0);
 
     obj2 = obj->getObject(strings + 0x100);
-    *(float *)((char *)&lbl_8042FE38 + 0x0) = obj2->getFloat(strMinLonKey);
-    *(float *)((char *)&lbl_8042FE38 + 0x8) = obj2->getFloat(&lbl_8055A180);
-    *(float *)((char *)&lbl_8042FE38 + 0x4) = obj2->getFloat(strMaxLonKey);
-    *(float *)((char *)&lbl_8042FE38 + 0xc) = obj2->getFloat(&lbl_8055A188);
-    *(float *)((char *)&lbl_8042FE38 + 0x10) = obj2->getFloat(strings + 0x10C);
-    *(float *)((char *)&lbl_8042FE38 + 0x14) = obj2->getFloat(strings + 0x118);
-    *(float *)((char *)&lbl_8042FE38 + 0x18) = obj2->getFloatDefault(strings + 0x124, lbl_805618A8);
-    *(float *)((char *)&lbl_8042FE38 + 0x1c) = obj2->getFloatDefault(strings + 0x134, lbl_805618B8);
-    *(float *)((char *)&lbl_8042FE38 + 0x20) = obj2->getFloatDefault(strings + 0x144, lbl_805618BC);
-    *(float *)((char *)&lbl_8042FE38 + 0x24) = obj2->getFloatDefault(strings + 0x154, lbl_805618C0);
-    *(float *)((char *)&lbl_8042FE38 + 0x54) = getDifficultySettingFloat(strings + 0x164);
-    *(float *)((char *)&lbl_8042FE38 + 0x58) = getDifficultySettingFloat(strings + 0x178);
-    *(float *)((char *)&lbl_8042FE38 + 0x5c) = obj->getFloatDefault(strings + 0x194, lbl_805618C4);
+    *(float *)((char *)&gTuningParams + 0x0) = obj2->getFloat(strMinLonKey);
+    *(float *)((char *)&gTuningParams + 0x8) = obj2->getFloat(&lbl_8055A180);
+    *(float *)((char *)&gTuningParams + 0x4) = obj2->getFloat(strMaxLonKey);
+    *(float *)((char *)&gTuningParams + 0xc) = obj2->getFloat(&lbl_8055A188);
+    *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat(strings + 0x10C);
+    *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat(strings + 0x118);
+    *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault(strings + 0x124, lbl_805618A8);
+    *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault(strings + 0x134, lbl_805618B8);
+    *(float *)((char *)&gTuningParams + 0x20) = obj2->getFloatDefault(strings + 0x144, lbl_805618BC);
+    *(float *)((char *)&gTuningParams + 0x24) = obj2->getFloatDefault(strings + 0x154, lbl_805618C0);
+    *(float *)((char *)&gTuningParams + 0x54) = getDifficultySettingFloat(strings + 0x164);
+    *(float *)((char *)&gTuningParams + 0x58) = getDifficultySettingFloat(strings + 0x178);
+    *(float *)((char *)&gTuningParams + 0x5c) = obj->getFloatDefault(strings + 0x194, lbl_805618C4);
     value = (float)((Dummy80165B78D *)obj)->getFloatDefaultDouble(strings + 0x1A8, lbl_805618C8);
-    *(float *)((char *)&lbl_8042FE38 + 0x60) = value * lbl_805618CC;
+    *(float *)((char *)&gTuningParams + 0x60) = value * lbl_805618CC;
 }
 
 #pragma push
@@ -401,7 +401,7 @@ float GetPlayerProgressTimer(void) {
     /* Player progress timer: (lap count - 1) laps scaled by the course length
      * (getPathProgress), plus progress along the current lap, clamped to a
      * minimum of zero (lbl_8056189C). Callers store this in lbl_8055E320 and
-     * compare it against the session timing thresholds at lbl_8042FE38. */
+     * compare it against the session timing thresholds at gTuningParams. */
     RacerObject *racer = (RacerObject *)((void *(*)(void))GetPlayerRacerObject)();
     int completedLaps = *(int *)((char *)racer->getProgressInfo() + 0x10) - 1;
     float courseLength = ((float (*)(void))getPathProgress)();
@@ -416,8 +416,8 @@ float GetPlayerProgressTimer(void) {
 
 int fn_8016616C(void) {
     /* Return whether the current progress timer (lbl_8055E320) has exceeded
-     * this session's timing threshold at lbl_8042FE38+0x48. */
-    return lbl_8055E320 > *(float *)((char *)&lbl_8042FE38 + 0x48);
+     * this session's timing threshold at gTuningParams+0x48. */
+    return lbl_8055E320 > *(float *)((char *)&gTuningParams + 0x48);
 }
 
 #pragma push
@@ -431,7 +431,7 @@ extern "C" float GetRacerProgressTime(void *racer) {
      * disagree, the trailing racer's progress is wrapped by one course length
      * (getPathProgress()), so the difference counts lapped cars correctly.
      * Returns relativeProgress plus the difficulty-setting time offset at
-     * lbl_8042FE38 + 0x58. */
+     * gTuningParams + 0x58. */
     class RacerObject {
     public:
         virtual void unused0();
@@ -459,7 +459,7 @@ extern "C" float GetRacerProgressTime(void *racer) {
         if (racerProgress < playerProgress) racerProgress += ((float (*)(void))getPathProgress)();
         relativeProgress = racerProgress - playerProgress;
     }
-    return relativeProgress + *(float *)((char *)&lbl_8042FE38 + 0x58);
+    return relativeProgress + *(float *)((char *)&gTuningParams + 0x58);
 }
 #pragma cplusplus reset
 #pragma processor reset
@@ -527,11 +527,11 @@ void fn_801662FC(void)
   {
     if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= s_floatEpsilon))
     {
-      Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&lbl_8042FE38)) + 0x48)), fn_80166274());
+      Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), fn_80166274());
     }
     else
     {
-      Abend_Log(lbl_8032FF08, lbl_8055E320, *((float *) (((char *) (&lbl_8042FE38)) + 0x48)), fn_80166274());
+      Abend_Log(lbl_8032FF08, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), fn_80166274());
     }
   }
 }
@@ -571,9 +571,9 @@ void fn_801663C8(int count, const void *records, const void *config)
   lbl_8055E324 = fn_801659D0((int) config);
   fn_80165FAC();
   obj = *((void **) (((char *) getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
-  value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&lbl_8042FE38)) + 0xC)));
-  *((float *) (((char *) (&lbl_8042FE38)) + 0xC)) = value;
-  Abend_Log(strings + 0x280, *((float *) (((char *) (&lbl_8042FE38)) + 8)), (float) ((double) value), *((float *) (((char *) (&lbl_8042FE38)) + 4)), *((float *) (&lbl_8042FE38)));
+  value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&gTuningParams)) + 0xC)));
+  *((float *) (((char *) (&gTuningParams)) + 0xC)) = value;
+  Abend_Log(strings + 0x280, *((float *) (((char *) (&gTuningParams)) + 8)), (float) ((double) value), *((float *) (((char *) (&gTuningParams)) + 4)), *((float *) (&gTuningParams)));
   holder = (0, operatorNew(16, 0x2A0 + strings));
   if (holder)
   {
@@ -605,8 +605,8 @@ void fn_801663C8(int count, const void *records, const void *config)
  * 15.0f local is kept because it holds the compiler's FPR allocation. */
 void *fn_80166754(void *entry)
 {
-  extern unsigned char lbl_8042FE38;
-  char *params = (char *) (&lbl_8042FE38);
+  extern unsigned char gTuningParams;
+  char *params = (char *) (&gTuningParams);
   float unusedMax;
   float scale;
   float period;
@@ -785,7 +785,7 @@ extern "C" void fn_80166A24(void)
   wasActive = ((int (*)(void)) fn_8016616C)();
   gameClock = sCurrentGameTime;
   lbl_8055E31C = lbl_805618D0;
-  if ((*(((unsigned char *) (&lbl_8042FE38)) + 0x4D)) != 0)
+  if ((*(((unsigned char *) (&gTuningParams)) + 0x4D)) != 0)
   {
     lbl_8055E31C *= fn_80166274();
   }
@@ -809,7 +809,7 @@ extern "C" void fn_80166A24(void)
   previous = lbl_80561898;
   emptyValue = lbl_805618D0;
   var_r28 = 0;
-  params = (unsigned char *) (&lbl_8042FE38);
+  params = (unsigned char *) (&gTuningParams);
   for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r29 += 0x88, var_r30++)
   {
     temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + var_r29;
@@ -829,7 +829,7 @@ extern "C" void fn_80166A24(void)
       {
         firstValue = fn_801429D0(lbl_8056189C, (*((float *) (params + 0x10))) - previous);
         ((void (*)(float *, float, float)) fn_80166F3C)((float *) (temp_r31 + 0x1C), firstValue, previous + (*((float *) (params + 0x10))));
-        amount = fn_8014C8B4(*((float *) (&lbl_8042FE38)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
+        amount = fn_8014C8B4(*((float *) (&gTuningParams)), *((float *) (params + 4)), *((float *) (params + 0xC)), *((float *) (params + 8)), delta);
         active = (time > (*((float *) (params + 0x18)))) && (time < (*((float *) (params + 0x1C))));
         temp_r31[5] = active;
         if (active)
@@ -839,7 +839,7 @@ extern "C" void fn_80166A24(void)
         retargetFloatRamp((float *) (temp_r31 + 8), (*((float *) (params + 0x54))) + (amount * lbl_8055E31C));
       }
       active = 0;
-      if ((params[0x4C] != 0) && ((delta < (*((float *) (&lbl_8042FE38)))) || (delta > (*((float *) (params + 4))))))
+      if ((params[0x4C] != 0) && ((delta < (*((float *) (&gTuningParams)))) || (delta > (*((float *) (params + 4))))))
       {
         active = 1;
       }
@@ -1140,12 +1140,12 @@ unsigned char fn_801671AC(int index) {
 
     if (((int (*)(void))fn_801667F0)() != 0) {
         record = *(void **)&lbl_8055E32C;
-        threshold = *(float *)((char *)&lbl_8042FE38 + 0x0c) - lbl_80561900;
+        threshold = *(float *)((char *)&gTuningParams + 0x0c) - lbl_80561900;
         offset = arg0 * 0x88;
         record = (char *)(*(void **)record) + offset;
         value = *(float *)((char *)record + 0x24);
         gate1 = (float)(value > threshold);
-        f0 = *(float *)((char *)&lbl_8042FE38 + 0x64);
+        f0 = *(float *)((char *)&gTuningParams + 0x64);
         f1 = *(float *)((char *)record + 0x28);
         gate2 = (float)(f1 < f0);
         delta = lbl_8056189C;
@@ -1336,10 +1336,10 @@ extern char lbl_8032FFC4[];
 #pragma processor 750
 /* Once per session, log an "orbit" warning when the remaining time is under the turtle threshold and the projected finish time (target progress minus current, over the rate threshold) exceeds it. */ void warnPlayerCannotFinish(float remainingTime) {
     /* Warn once if the player cannot possibly finish within the given remaining time
-     * (based on orbit/turtle timing thresholds in lbl_8042FE38 and current progress). */
+     * (based on orbit/turtle timing thresholds in gTuningParams and current progress). */
     float projectedFinishTime;
-    if (!lbl_8055E32B && remainingTime < *(float *)((char *)&lbl_8042FE38 + 0x5C)) {
-        projectedFinishTime = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&lbl_8042FE38 + 0x60);
+    if (!lbl_8055E32B && remainingTime < *(float *)((char *)&gTuningParams + 0x5C)) {
+        projectedFinishTime = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&gTuningParams + 0x60);
         if (projectedFinishTime > remainingTime) {
             Abend_Log(lbl_8032FF8C);
             Abend_Log(lbl_8032FFC4, remainingTime, projectedFinishTime);
@@ -1350,21 +1350,21 @@ extern char lbl_8032FFC4[];
 #pragma pop
 /* Returns whether the +0x28 float of the indexed 0x88-byte automation entry
  * (from the lbl_8055E32C effect list) is below the timing threshold at
- * lbl_8042FE38+0x68. */
+ * gTuningParams+0x68. */
 int fn_80167728(int entryIndex) {
     unsigned char **holder = *(unsigned char ***)&lbl_8055E32C;
     int offset = entryIndex * 0x88;
     unsigned char *items = *holder;
     return *(float *)(items + offset + 0x28) <
-           *(float *)((char *)&lbl_8042FE38 + 0x68);
+           *(float *)((char *)&gTuningParams + 0x68);
 }
 #pragma pop
-/* Return the orbit-config flag byte at lbl_8042FE38+0x4E, just before the turbo-enabled throttle threshold. */
-unsigned char fn_80167758(void) { return *((unsigned char *)&lbl_8042FE38 + 0x4E); }
+/* Return the orbit-config flag byte at gTuningParams+0x4E, just before the turbo-enabled throttle threshold. */
+unsigned char fn_80167758(void) { return *((unsigned char *)&gTuningParams + 0x4E); }
 int fn_80167768(float throttle) {
     /* Return whether the given throttle exceeds the orbit config's
-     * "turbo_enabled_throttle" threshold at lbl_8042FE38+0x50 (turbo engages). */
-    return throttle > *(float *)((char *)&lbl_8042FE38 + 0x50);
+     * "turbo_enabled_throttle" threshold at gTuningParams+0x50 (turbo engages). */
+    return throttle > *(float *)((char *)&gTuningParams + 0x50);
 }
 #pragma pop
 extern float lbl_805618EC;
