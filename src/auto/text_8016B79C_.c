@@ -3593,14 +3593,14 @@ void fn_80171208(void *self, s32 slotIndex) {
     Deity_submitSlotRequest((void *)slotIndex);
 }
 
-extern void fn_801B8060(void *, void *);
+extern void setupWaypointCameraFrame(void *, void *);
 extern f32 lbl_80561A20;
 extern f32 lbl_80561A24;
 #pragma push
 #pragma opt_common_subs off
 /* Compute/update output transform (arg2) from this object's active sub-record:
    clear the selected item's flags, validate the current entry/record, copy base
-   transform via fn_801B8060, scale its position (x/y/z by 26.666666) and adjust
+   transform via setupWaypointCameraFrame, scale its position (x/y/z by 26.666666) and adjust
    Y offset (+7.625); returns 1 on success, 0 if no valid record. */
 /* Clear the given player's waypoint progress (state +8 = 0, timer +0xC = 0) and, when its current route entry still has an active waypoint, build the transform outTransform of the following waypoint: base transform from the waypoint record, facing direction scaled by 26.666666 into +0x30..+0x38, and +7.625 added to Y. Returns 1 when a waypoint was used, 0 otherwise. */ s32 computeNextWaypointTransform(void *self, s32 playerIndex, void *outTransform) {
     s32 setIndex;
@@ -3630,7 +3630,7 @@ extern f32 lbl_80561A24;
                 waypoint = (u8 *)M2C_FIELD(waypointList, void * volatile *, 0) + (currentWaypoint + 1) * 0x38;
             else
                 waypoint = (u8 *)M2C_FIELD(waypointList, void * volatile *, 0) + currentWaypoint * 0x38;
-            fn_801B8060(outTransform, waypoint);
+            setupWaypointCameraFrame(outTransform, waypoint);
             dirX = *(volatile f32 *)((u8 *)waypoint + 0x18);
             waypointScale = 26.666666f;
             scaledDirX = dirX * waypointScale;
