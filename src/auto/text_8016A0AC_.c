@@ -765,31 +765,27 @@ void *releaseModelRecordElement(void *object, s32 shouldFree) {
  * through its element destructor, clear every manager field, and return 0 when
  * the record manager had no array to destroy. */
 int destroyModelManagers(void) {
-    #define gModelEntryManager sModelEntryTable
-    #define gModelRecordManager sModelRecordTable
-    if (*(void **)((char *)&gModelEntryManager + 0x10) != 0) {
-        freeArrayWithCallback(*(void **)((char *)&gModelEntryManager + 0x10), (void *(*)(void *, s32))releaseModelEntryElement);
-        *(s32 *)((char *)&gModelEntryManager + 0x10) = 0;
-        *(s32 *)((char *)&gModelEntryManager + 0x14) = 0;
-        gModelEntryManager.unk_0x0 = 0;
-        *(s32 *)((char *)&gModelEntryManager + 4) = 0;
-        *(s32 *)((char *)&gModelEntryManager + 8) = 0;
+    if (*(void **)((char *)&sModelEntryTable + 0x10) != 0) {
+        freeArrayWithCallback(*(void **)((char *)&sModelEntryTable + 0x10), (void *(*)(void *, s32))releaseModelEntryElement);
+        *(s32 *)((char *)&sModelEntryTable + 0x10) = 0;
+        *(s32 *)((char *)&sModelEntryTable + 0x14) = 0;
+        sModelEntryTable.unk_0x0 = 0;
+        *(s32 *)((char *)&sModelEntryTable + 4) = 0;
+        *(s32 *)((char *)&sModelEntryTable + 8) = 0;
     }
     {
-        void *recordArray = *(void **)(gModelRecordManager + 0x10);
+        void *recordArray = *(void **)(sModelRecordTable + 0x10);
         if (recordArray != 0) {
             freeArrayWithCallback(recordArray, releaseModelRecordElement);
-            *(s32 *)(gModelRecordManager + 0x10) = 0;
-            *(s32 *)(gModelRecordManager + 0x14) = 0;
-            *(s32 *)gModelRecordManager = 0;
-            *(s32 *)(gModelRecordManager + 4) = 0;
-            *(s32 *)(gModelRecordManager + 8) = 0;
+            *(s32 *)(sModelRecordTable + 0x10) = 0;
+            *(s32 *)(sModelRecordTable + 0x14) = 0;
+            *(s32 *)sModelRecordTable = 0;
+            *(s32 *)(sModelRecordTable + 4) = 0;
+            *(s32 *)(sModelRecordTable + 8) = 0;
         } else {
             return (int)recordArray;
         }
     }
-    #undef gModelEntryManager
-    #undef gModelRecordManager
 }
 #pragma optimize_for_size reset
 /* Release every active model entry in the pool and free the pool's entry array, resetting gModelEntryPool. */ void destroyModelEntryPool(s32 unused) {
