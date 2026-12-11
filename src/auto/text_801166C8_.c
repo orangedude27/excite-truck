@@ -464,7 +464,7 @@ extern s32 (*lbl_8055DEC8)(s32);
 extern s32 lbl_8055DECC;
 extern s32 lbl_8055DED0;
 /* Video/init callback registration: set/replace the active init callback and invoke it once. */
-s32 fn_80116E54(s32 (*callback)(s32), s32 arg) {
+s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
     s32 (*current)(s32);
     s32 result;
     if (callback == 0)

@@ -5,7 +5,7 @@
 #include <types.h>
 extern char fn_8011A168[];
 extern void fn_80119214(void *, void *);
-extern void fn_80116E54(void *, void *);
+extern void registerInitCallback(void *, void *);
 extern void fn_801282EC(u32);
 extern void fn_801282F4(void);
 extern void *operatorNewArray(u32, void *);
@@ -968,14 +968,14 @@ extern void fn_801176FC(s32, void *);
 
 /* Initialize the global SimpleHeap: install simpleHeapAlloc/simpleHeapFree as the
    memory hooks (fn_80119214) and hand the same pair to the Bink-layer registration
-   (fn_80116E54 via fn_8011A168), set the pending heap allocation size to 0x80 and
+   (registerInitCallback via fn_8011A168), set the pending heap allocation size to 0x80 and
    pick the secondary ring (fn_801282EC/fn_801282F4), then allocate the 0x600000-byte
    backing memory ("bmemory") and the 0x10-byte heap header ("bheap") and link the
    backing memory in as the heap's single free block, alignment mask 0x1F. */
 void initSimpleHeap(void) {
     SimpleHeap *heap;
     fn_80119214((void *)simpleHeapAlloc, (void *)simpleHeapFree);
-    fn_80116E54(&fn_8011A168, &sSimpleHeapHooks);
+    registerInitCallback(&fn_8011A168, &sSimpleHeapHooks);
     fn_801282EC(0x80);
     fn_801282F4();
     gSimpleHeapMem = operatorNewArray(0x600000, &sBMemTag);
@@ -1323,7 +1323,7 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
 }
 extern void Abend_Log(const char *, ...);
 extern void fn_80119214(void *, void *);
-extern void fn_80116E54(void *, void *);
+extern void registerInitCallback(void *, void *);
 extern void fn_801282EC(u32);
 extern void fn_801282F4(void);
 extern void *operatorNewArray(u32, void *);
