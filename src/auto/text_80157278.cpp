@@ -1828,6 +1828,8 @@ extern "C" void fn_80158F38(void* player, s32 unused, s32 mode) {
     }
 }
 
+/* Empty stub (no name in the symbol table): endTreeRunBonus calls this when the
+ * tracker has an active banked count, in place of emitBonusTrackerValue. */
 void fn_80158F34b(void* arg0, void* arg1) {
 }
 #pragma dont_inline off
