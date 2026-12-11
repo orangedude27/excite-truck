@@ -899,27 +899,27 @@ extern "C" void *loadResourceNode(void *, void *);
 extern char sResLoadingMsg[];
 #pragma scheduling invalid_target
 /* Look up a named resource by iterating candidate nodes until loadResourceNode resolves one (logs "res: loading %s"). */
-extern "C" void *loadResourceSetByName(const char *arg0) {
-    u8 scratch[0x48];
-    void *result = 0;
+/* Load a resource set by name: log it, build the backslash-prefixed path, and resolve it with loadResourceNode, invoking the success/failure hooks; returns the set node or 0. */ extern "C" void *loadResourceSetByName(const char *name) {
+    u8 pathBuf[0x48];
+    void *set = 0;
     s32 index;
     void *node;
 
-    Abend_Log(sResLoadingMsg, arg0);
+    Abend_Log(sResLoadingMsg, name);
     index = 0;
     for (;;) {
-        node = ((void *(*)(void *, void *, s32))buildPrefixedPath)((void *)arg0, scratch, index);
+        node = ((void *(*)(void *, void *, s32))buildPrefixedPath)((void *)name, pathBuf, index);
         if (node == 0)
             break;
-        result = loadResourceNode(node, (void *)arg0);
-        if (result != 0) {
+        set = loadResourceNode(node, (void *)name);
+        if (set != 0) {
             ((void (*)(void))resourceLoadSuccessHook)();
             break;
         }
         ((void (*)(void *))resourceLoadFailHook)(node);
         index += 1;
     }
-    return result;
+    return set;
 }
 #pragma scheduling on
 
