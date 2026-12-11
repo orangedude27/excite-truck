@@ -5349,7 +5349,7 @@ extern "C" void fn_800B78F4(void *dateOut, void *timeOut);
 
 
 extern "C" s32 lbl_80559238;
-extern "C" s32 fn_800BA404(void);
+extern "C" s32 pollSdCardStatus(void);
 
 extern "C" s32 fn_800B76A8(s32, s32);
 extern "C" s32 gVfInitialized;
@@ -5533,7 +5533,7 @@ extern "C" u8 lbl_802F3218[];
 extern "C" s32 fn_800BA3F4(Unk800B7E18Callback callback0, Unk800B7E18Callback callback1);
 
 
-extern "C" s32 fn_800BA404(void);
+extern "C" s32 pollSdCardStatus(void);
 
 
 #pragma dont_inline on

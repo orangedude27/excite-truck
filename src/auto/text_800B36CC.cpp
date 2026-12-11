@@ -12478,7 +12478,7 @@ extern "C" void fn_800B78F4(void *dateOut, void *timeOut) {
 }
 
 extern "C" s32 lbl_80559238;
-extern "C" s32 fn_800BA404(void);
+extern "C" s32 pollSdCardStatus(void);
 /* Dispatch a VF/NAND drive request: validate the operation and drive context, resolve a handle for ops 0-2, submit the request (copying extra info for op 2), then update the per-drive handle/id tables. */ extern "C" s32 dispatchVfDriveRequest(u32 operation, s32 infoData, s32 extraInfo, void* drive) {
     struct Req {
         void *list[2];
@@ -12516,7 +12516,7 @@ extern "C" s32 fn_800BA404(void);
     if (operation <= 2) {
         gDriveResourceHandles[driveIndex] = handle;
         gDriveCacheHandles[driveIndex] = *(s32*)drive;
-        if (operation == 0 && fn_800BA404()) *((u8*)req.list[0] + 9) |= 0x10;
+        if (operation == 0 && pollSdCardStatus()) *((u8*)req.list[0] + 9) |= 0x10;
     } else {
         gDriveResourceHandles[driveIndex] = 0;
         gDriveCacheHandles[driveIndex] = 0;
@@ -14123,7 +14123,7 @@ extern "C" s32 fn_800BA3F4(Unk800B7E18Callback callback0, Unk800B7E18Callback ca
     return 0;
 }
 
-extern "C" s32 fn_800BA404(void) {
+extern "C" s32 pollSdCardStatus(void) {
     /* If active, read a pending status byte once, then close/ack the handle when requested. */
     u8 statusByte;
     if (*(u32*)VFiPFSD_state & 1) {
