@@ -5829,10 +5829,10 @@ void formatNodeText54(void *arg0, const char *fmt, ...) {
 }
 
 /* Format a string into the buffer at arg0 + 0xA4 using printf-style arguments. */
-void formatObjectText(void *arg0, const char *fmt, ...) {
+/* Format a printf-style string into the text buffer at offset 0xA4 of the object. */ void formatObjectText(void *object, const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
-    vsprintf((char *)arg0 + 0xA4, fmt, args);
+    vsprintf((char *)object + 0xA4, fmt, args);
 }
 
 /* Empty stub. */
