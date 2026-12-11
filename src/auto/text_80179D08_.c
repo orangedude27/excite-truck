@@ -195,27 +195,30 @@ void fn_80179EE4(void) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
-    struct ItemDummy {
-        virtual void m0(s32) = 0;
+    struct ChildDummy {
+        virtual void dispose(s32) = 0;
     };
-    u8 *p;
-    void *item;
-    s32 i;
+    u8 *cursor;
+    void *child;
+    s32 index;
 
-    /* Destroys contained items (vtable+0x8) and optionally frees the object; returns obj. */
+    /* Stream-object destructor (sStreamObjectVtable slot +0xC): re-install the base
+     * vtable, dispose every contained child (pointer array at +0x14, count at +0x28)
+     * through the child's slot-0 virtual with argument 1, and free the object itself
+     * through MemFreeRing when shouldFree > 0.  Returns obj. */
     if (obj != NULL) {
         *(s32 *)obj = (s32)&sStreamObjectVtable[0];
-        p = (u8 *)obj;
-        i = 0;
+        cursor = (u8 *)obj;
+        index = 0;
         goto check;
     loop:
-        item = *(void **)(p + 0x14);
-        if (item != NULL)
-            ((ItemDummy *)item)->m0(1);
-        p += 4;
-        i += 1;
+        child = *(void **)(cursor + 0x14);
+        if (child != NULL)
+            ((ChildDummy *)child)->dispose(1);
+        cursor += 4;
+        index += 1;
     check:
-        if (i < *(s32 *)((u8 *)obj + 0x28))
+        if (index < *(s32 *)((u8 *)obj + 0x28))
             goto loop;
         if (shouldFree > 0)
             fn_80128668(obj);
