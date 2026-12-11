@@ -885,7 +885,7 @@ extern "C" s32 fn_8013284C(void *container, s32 symbolIndex) {
 }
 #pragma small_data on
 #pragma cplusplus on
-extern "C" s32 fn_801328D4(void *arg0, s32 arg1) {
+extern "C" s32 invokeSymbolByName(void *arg0, s32 arg1) {
     /* Look up "@<arg1>" in arg0: if present, fetch its value and resolve it through arg0->+0x18's virtual method; otherwise return 0. */
     class A {
     public:
