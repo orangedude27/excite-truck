@@ -37,7 +37,7 @@ extern const char lbl_80312654[];
 extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
 extern const u8 wpadEncryptTable[];
 extern const u8 wpadEncryptBase[];
-extern u8 lbl_8055DC28;
+extern u8 wpadKeyMod;
 extern u8 wpadKeyAdd;
 extern u8 wpadKeyMult;
 extern u8 wpadKeySeed;
@@ -7463,7 +7463,7 @@ void WPADiCreateEncryptKey(s32 chan) {
     wpadKeyMult = (u8)((OSGetTick() >> 16) & 0x3F);
     tmp = (u8)((OSGetTick() >> 24) & 0x4C);
     a = (u32)wpadKeySeed * (u32)wpadKeyMult;
-    lbl_8055DC28 = 0xFF;
+    wpadKeyMod = 0xFF;
     wpadKeyAdd = tmp;
     b = (tmp + a) % 255;
     k = b % 7;
