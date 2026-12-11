@@ -1691,14 +1691,6 @@ extern "C" void fn_801625E0(const void *arg0) {
 
 #pragma pop
 #pragma cplusplus on
-struct Obj8016275C {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-    virtual void f4(); virtual void f5(); virtual void f6(); virtual s32 f7();
-    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
-    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
-    virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
-    virtual void f20(); virtual void f21(); virtual void f22(s32);
-};
 #pragma cplusplus off
 /* Return nonzero when the object's state field at offset 8 is set. */
 s32 fn_80162734(void *obj) { return *(s32 *)((u8 *)obj + 8) != 0; }
