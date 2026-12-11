@@ -365,8 +365,8 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
             driverNumber = drivers.items[pairIndex % drivers.count];
             vehicleNumber = vehicles.items[pairIndex % vehicles.count];
             altVehicleNumber = altVehicles.items[pairIndex % altVehicles.count];
-            AddDriverVehiclePair(pairList, driverNumber, vehicleNumber);
-            if (VehicleOverrideEnabled()) SetDriverVehicleFromTable(driverNumber, vehicleNumber);
+                addDriverVehiclePair(pairList, driverNumber, vehicleNumber);
+    if (isVehicleOverrideEnabled()) applyAlternateVehicle(driverNumber, vehicleNumber);
             else fn_80016928(driverNumber, altVehicleNumber);
         }
         altVehicles.items = 0; altVehicles.count = 0; altVehicles.capacity = 0;
