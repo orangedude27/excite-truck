@@ -8856,21 +8856,21 @@ next:
 #pragma scheduling on
 
 #pragma pop
-extern "C" void *destroyColorBackground(void *object, s32 shouldFree) {
+/* Destroy a ColorBackground widget: vtable, UI matrix context and texture handle, then the base widget destructor and optional free. */ extern "C" void *destroyColorBackground(void *widget, s32 freeWidget) {
     /* Widget destructor: reinstall vtable lbl_8033DFB4, release the buffer at +0x260
        and the handle at +0x254, run the base destructor, then free on request. */
-    if (object != 0) {
-        *(void **)object = &lbl_8033DFB4;
-        uiContextRelease(*(void **)((u8 *)object + 0x260));
-        s32 handle = *(s32 *)((u8 *)object + 0x254);
-        if (handle != -2 && handle != -1)
-            ((void (*)(int))releaseTextureRef)(handle);
-        *(s32 *)((u8 *)object + 0x254) = -1;
-        fn_8021915C(object, 0);
-        if (shouldFree > 0)
-            fn_80128668(object);
+    if (widget != 0) {
+        *(void **)widget = &lbl_8033DFB4;
+        uiContextRelease(*(void **)((u8 *)widget + 0x260));
+        s32 textureHandle = *(s32 *)((u8 *)widget + 0x254);
+        if (textureHandle != -2 && textureHandle != -1)
+            ((void (*)(int))releaseTextureRef)(textureHandle);
+        *(s32 *)((u8 *)widget + 0x254) = -1;
+        fn_8021915C(widget, 0);
+        if (freeWidget > 0)
+            fn_80128668(widget);
     }
-    return object;
+    return widget;
 }
 
 extern "C" f32 floatHalf;
