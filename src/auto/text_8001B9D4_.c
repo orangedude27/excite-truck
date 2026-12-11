@@ -16,7 +16,7 @@ extern void memset(void *, s32, u32);
 extern void statSectionCallback(s32);
 extern void fn_8001D728(s32, s32);
 
-extern void *lbl_8055D5D4;
+extern void *gStatConfigManager;
 
 extern u32 packEntryRef(u32, u32, u32);
 extern void finalizeInContext(s32);
@@ -940,7 +940,7 @@ void initStatSaveSystem(void) {
     gStatArchiveDesc = descriptor;
     MemcardRegisterChunk(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
     registerIdentCallback(fn_8001D728);
-    lbl_8055D5D4 = (void *)getValueFile(strings + 0x390);
+    gStatConfigManager = (void *)getValueFile(strings + 0x390);
     STAT_FIRST_LOAD = 1;
 }
 #pragma pop
@@ -952,7 +952,7 @@ void shutdownStatSaveSystem(void) {
     void **slotPtr;
     s32 i;
 
-    releaseValueFile(lbl_8055D5D4);
+    releaseValueFile(gStatConfigManager);
     fn_80128668(gStatArchiveDesc);
     slotPtr = gStatSlots;
     i = 0;
@@ -979,7 +979,7 @@ extern s32 *fn_8001C4E0(s32);
 extern int stricmp(const char *, const char *);
 extern char sRealStatInvalidCompareFmt[];
 extern char lbl_80558CD8;
-extern void *lbl_8055D5D4;
+extern void *gStatConfigManager;
 extern void *gLocaleInfo;
 #pragma dont_inline on
 #pragma scheduling invalid_target
@@ -1017,7 +1017,7 @@ extern void *gLocaleInfo;
     }
 
     index = 0;
-    while ((node = ((ConfigManager *)lbl_8055D5D4)->GetAt(index)) != 0) {
+    while ((node = ((ConfigManager *)gStatConfigManager)->GetAt(index)) != 0) {
         if (stricmp(node->GetName(), stringBase + 0x39C) == 0 &&
             stricmp(node->GetParam(stringBase + 0x3AC, &lbl_80558CD8), name) == 0 &&
             node->IsValid(archive[1]) != 0) {
@@ -1027,7 +1027,7 @@ extern void *gLocaleInfo;
     }
 
     if (node == 0) {
-        node = ((ConfigManager *)lbl_8055D5D4)->GetFallback(stringBase + 0x3BC);
+        node = ((ConfigManager *)gStatConfigManager)->GetFallback(stringBase + 0x3BC);
     }
 
     if (outValue != 0) {
