@@ -2339,7 +2339,7 @@ check:
 // then banks the last record's scored count in the "tree_run" lifetime counter
 // -- only for a single player run (getRecordPlayerCount() == 1) in the ordinary truck
 // (player + 0x1F0 == 0x50) that is not a replay playback (isReplayPlayback()).
-extern "C" void fn_8015A538(void* tracker, void* player) {
+extern "C" void endTreeRunBonus(void* tracker, void* player) {
     void* hookedPlayer = player;
     noopTrackerPreHook(&hookedPlayer);
     if (*(s32*)((char*)tracker + 0x264) > 0) {
@@ -4802,7 +4802,7 @@ extern "C" void stopBonusTracker(Unk801577F0* tracker) {
 // The lifetime counters addPendingCounterValue(id, amount) adds to, by the key each one
 // is looked up by in the table at sSrcCoefTable.  The bonus trackers bank their
 // record's count here when their bonus ends: air, tree_run, drift, rings and
-// crash are the categories endAirBonus, fn_8015A538, endDriftBonus, fn_8015D270
+// crash are the categories endAirBonus, endTreeRunBonus, endDriftBonus, fn_8015D270
 // and endCrashBonusTracker belong to.
 #define ACH_COUNTER_SCORE    0  // "score"
 #define ACH_COUNTER_WIN      1  // "win"
