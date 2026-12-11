@@ -3965,23 +3965,25 @@ void releaseTickObject(void *tick) {
 }
 
 #pragma dont_inline on
-/* Try to acquire a lock/state object: if valid and unlocked (state==1), set busy, increment the use count, and return whether it is now active. */
-/* Try to acquire the manager lock: when the tick and lock object are valid and its guards (+0x14/+0x18) are set, mark it busy (state +0xC: 1->2) and bump its ref count (+0x10) under disabled interrupts; return whether it is now locked. */ u32 binkTickTryLock(s32 lockTick, void *lockObj) {
-    BOOL enabled;
+/* Try to acquire the Bink tick lock: with a valid tick, lock object and guards,
+ * mark it busy (state 1->2) and bump its ref count under disabled interrupts;
+ * return 1 when the lock is now held by this caller. */
+u32 binkTickTryLock(s32 lockTick, void *lockObj) {
+    BOOL interruptState;
     s32 refCount;
-    s32 state;
+    s32 lockState;
 
     if (lockTick != 0 && lockObj != 0 &&
         *(s32 *)((u8 *)lockObj + 0x18) != 0 &&
         *(s32 *)((u8 *)lockObj + 0x14) != 0) {
-        enabled = OSDisableInterrupts();
+        interruptState = OSDisableInterrupts();
         if (*(s32 *)((u8 *)lockObj + 0xC) == 1)
             *(s32 *)((u8 *)lockObj + 0xC) = 2;
         refCount = *(s32 *)((u8 *)lockObj + 0x10);
         *(s32 *)((u8 *)lockObj + 0x10) = refCount + 1;
-        OSRestoreInterrupts(enabled);
-        state = *(s32 *)((u8 *)lockObj + 0xC);
-        return (u32)((1 - state) | (state - 1)) >> 31;
+        OSRestoreInterrupts(interruptState);
+        lockState = *(s32 *)((u8 *)lockObj + 0xC);
+        return (u32)((1 - lockState) | (lockState - 1)) >> 31;
     }
     return 1;
 }
