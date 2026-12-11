@@ -1037,7 +1037,7 @@ void *fn_802C0138(void *arg0)
 
 extern char lbl_8034AE08[];
 #pragma cplusplus on
-extern "C" void *fn_802C0310(void *self, int shouldFree) {
+extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
     class Obj {
     public:
         virtual void v0(int);
