@@ -11,7 +11,7 @@ extern void mat33Mul(float *, int *, float *);
 extern int randomInt(int, int);
 extern void fn_8014452C(int *, float, float, float);
 extern void velocityAtPoint(void *, float *, float *, float, float);
-extern void fn_8017B778(void *, float *, float *);
+extern void velocityAtPointSecondary(void *, float *, float *);
 extern void composeTransform34(void *, float *, int *, int, float, float);
 extern float lbl_80561F88, lbl_80561F90, lbl_80561F94, lbl_80561F98, lbl_80561F9C, lbl_80561FA0, lbl_80561FA4, lbl_80561FA8, lbl_80561FAC, lbl_80561FB0, lbl_80561FB4, lbl_80561FB8, lbl_80561FBC, velocityDamping, lbl_80561FC4;
 typedef struct Vec_8018 { float x, y, z; } Vec_8018;
@@ -635,7 +635,7 @@ void fn_8018CB3C(char *arg0) {
             world[1] += M2C_FIELD(arg0, float *, 0x64);
             world[2] += M2C_FIELD(arg0, float *, 0x68);
             ((void (*)(void *, float *, float *))velocityAtPoint)(arg0, velocity, world);
-            fn_8017B778(arg0, force, origin);
+            velocityAtPointSecondary(arg0, force, origin);
             force[1] += 4.905f;
             force[0] *= 0.4f;
             force[1] *= 0.4f;
