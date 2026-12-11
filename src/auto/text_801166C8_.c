@@ -2929,33 +2929,37 @@ read_valid:
 }
 
 s32 dvdStreamPoll(DVDFileInfo *fileInfo) {
-    /* Check DVD drive state for this file: return 0 if an operation/error is
-     * already flagged (+0x20/+0x50), on status 0 invoke dvdStreamQueueRead, on certain
-     * error statuses set the error flag at +0x20, and return the value at +0x24. */
-    s32 *file = (s32 *)fileInfo;
+    /* DvdStream poll (vtable slot 0x10): pump the drive and report the stream
+     * state.  Returns 0 right away when the stream has an error (+0x20) or is
+     * paused (+0x50).  Otherwise DVDGetDriveStatus decides: IDLE (0) queues the
+     * next 32 KiB async read via dvdStreamQueueRead; FATAL (-1), COVER_CLOSED
+     * through DVD_STATE_9 (3..9) and DISK_ERROR (11) set the error flag;
+     * BUSY/WAITING (1,2), CANCELED (10) and MOTOR_STOPPED (12) are transient
+     * and just fall through.  Returns the stream's reading flag (+0x24). */
+    DvdStream *stream = (DvdStream *)fileInfo;
     s32 status;
 
-    if (file[0x20 / 4] != 0) return 0;
-    if (file[0x50 / 4] != 0) return 0;
+    if (stream->error != 0) return 0;
+    if (stream->paused != 0) return 0;
     status = DVDGetDriveStatus();
     if (status < 3) {
-        if (status == 0) goto call_callback;
-        if (status >= 0) goto done;
+        if (status == 0) goto call_callback;   /* DVD_STATE_IDLE */
+        if (status >= 0) goto done;            /* BUSY, WAITING */
         if (status < -1) goto done;
-        goto set_error;
+        goto set_error;                        /* DVD_STATE_FATAL */
     }
-    if (status == 11) goto set_error;
-    if (status >= 11) goto done;
-    if (status < 10) goto set_error;
-    goto done;
+    if (status == 11) goto set_error;          /* DVD_STATE_DISK_ERROR */
+    if (status >= 11) goto done;               /* DVD_STATE_MOTOR_STOPPED */
+    if (status < 10) goto set_error;           /* COVER_CLOSED .. DVD_STATE_9 */
+    goto done;                                 /* DVD_STATE_CANCELED */
 
 call_callback:
-    dvdStreamQueueRead(fileInfo);
+    dvdStreamQueueRead(stream);
     goto done;
 set_error:
-    file[0x20 / 4] = 1;
+    stream->error = 1;
 done:
-    return file[0x24 / 4];
+    return stream->reading;
 }
 
 #pragma push
