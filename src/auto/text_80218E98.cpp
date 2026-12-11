@@ -4489,7 +4489,7 @@ typedef struct KeyBinding {
     s32 value;  /* 0x08 key code, or axis/button number */
     u8 flag;    /* 0x0C cleared by the poller */
 } KeyBinding;
-/* What the key-binding field of fn_8021F394 keeps while its dialog is open:
+/* What the key-binding field of constructKeyBindingWidget keeps while its dialog is open:
    the name the field shows, and the descriptor of the control that name was
    resolved from. */
 typedef struct KeyPrompt {
@@ -4503,7 +4503,7 @@ typedef struct KeyPrompt {
 #define KeyHistory_Clear ClearKeyHistory  /* drop the typed-key history */
 #pragma push
 #pragma small_data off
-extern "C" void *fn_8021F394(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" void *constructKeyBindingWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Initialize object, set vtable lbl_8033E8FC, store arg3/arg4, and prepare subdata. */
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(arg0, arg1, arg2, 0, arg5, 0, 0);
     *(s32 *)((u8 *)arg0 + 0x26C) = arg3;
@@ -4524,7 +4524,7 @@ extern "C" void fn_8021F42C(void *obj) {
 
 #pragma push
 #pragma small_data off
-/* While the key-binding field of fn_8021F394 has its dialog open, take the
+/* While the key-binding field of constructKeyBindingWidget has its dialog open, take the
    next control the player triggers: refresh the input state, ask the input
    bindings for one that is triggered (the poll writes it over the descriptor
    the staged binding points at), put that control's display name in the

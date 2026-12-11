@@ -793,7 +793,7 @@ extern void *constructTopTabDisplay(void *, s32, void *, s32);
 extern void *constructTabItemBox(void *, void *);
 extern void *initMovieWidget(void *, void *, s32);
 extern void *fn_8022855C(void *, void *, s32, s32);
-extern void *fn_8021F394(void *, s32, s32, s32, s32, s32);
+extern void *constructKeyBindingWidget(void *, s32, s32, s32, s32, s32);
 extern void *fn_802230A4(void *, s32, s32, s32, s32);
 extern void *ImageWidget_construct(void *, void *, s32);
 extern void *MovieWidget_construct(void *, void *, s32);
@@ -1356,7 +1356,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         extern char lbl_8055B7D8[];
             void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 4);
         void *node = operatorNew(0x274, lbl_8055B7D8);
-        if (node != 0) node = (void *)fn_8021F394(node,
+        if (node != 0) node = (void *)constructKeyBindingWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             child != 0 ? *(s32 *)((char *)child + 0xC) : (s32)((char *)lbl_8033CAE8 + 0x4D4),
             child != 0 ? *(s32 *)((char *)child + 8) : (s32)((char *)data + 0x1E0), 6);
@@ -1368,7 +1368,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 0xA);
         void *node = operatorNew(0x420, strings + 0x4E8);
-        if (node != 0) node = (void *)fn_8021F394(node,
+        if (node != 0) node = (void *)constructKeyBindingWidget(node,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             second != 0 ? *(s32 *)((char *)second + 0xC) : lbl_8055EF28,
             first != 0 ? *(s32 *)((char *)first + 8) : lbl_8055EF4C, 6);
