@@ -721,11 +721,11 @@ void fn_8027B9EC(void *listIndex) {
 }
 
 #pragma cplusplus on
-extern "C" long areAllGroupEntriesValid(void *arg0) {
+/* Return 1 if every item in the group list reports valid, otherwise 0. */ extern "C" long areAllGroupEntriesValid(void *list) {
     /* Return 1 if every item in the list reports valid, otherwise 0. */
     long index = 0;
-    while (index < ((Fn8027BA24List *)arg0)->count()) {
-        if (((Fn8027BA24List *)arg0)->item(index)->valid() == 0)
+    while (index < ((Fn8027BA24List *)list)->count()) {
+        if (((Fn8027BA24List *)list)->item(index)->valid() == 0)
             return 0;
         index++;
     }
