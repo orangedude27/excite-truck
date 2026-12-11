@@ -197,7 +197,7 @@ extern "C" void readWheelModDimensions(void *wheel, void *dimensionsSource) {
  * keeps up to 8 level-of-detail entries at 0x28 and how many it found at 0xE8.
  * initWheelMod loads a record out of a .mod resource; readWheelModLods below reads
  * its lod0..lod7 parameters, each written "<distance> <flag>" ("12.5 y").
- * loadWheelModels then loads the two remap models of every entry and fn_801F15A8
+ * loadWheelModels then loads the two remap models of every entry and selectWheelLodIndex
  * picks the entry whose squared distance the camera has not reached yet.
  * Names and formats the game keeps in .sdata/.data:
  */
@@ -990,7 +990,7 @@ void fn_801F131C(int instance, int forceNearestLod) {
     if (*(unsigned int *)(instance + 4) != 3) {
         int lodIndex;
         if (forceNearestLod != 0) lodIndex = 0;
-        else lodIndex = fn_801F15A8(instance, instance + 0x3C);
+        else lodIndex = selectWheelLodIndex(instance, instance + 0x3C);
         drawWheelInstance((void *)instance, lodIndex, *(float *)(instance + 0x48));
     }
 }
@@ -1082,7 +1082,7 @@ float GetWheelTireRadius(void **objHandle) {
 
 #pragma push
 #pragma processor 750
-int fn_801F15A8(void **tablePtr, int point) {
+int selectWheelLodIndex(void **tablePtr, int point) {
     /* Find the index of the first 0x18-byte entry in (*tablePtr) whose value at
      * +0x38 exceeds squared distance from point (DrawList_squaredDistanceToCamera) scaled by
      * GetPlayerSpeed(-1)^2; returns count-1 if none match. */
