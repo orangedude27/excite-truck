@@ -16,7 +16,7 @@ extern void fn_80144DAC(void *, void *), fn_80144DC8(void *);
 extern void fn_802C10C8(void), DrawModelInstance(int), DrawList_loadMatrix(void *), DrawList_saveViewport(void *, int, int, int, int), DrawList_restoreViewport(void *, int), HomeMenu_applySavedFade(int), DrawList_copyCurrentMatrix(void *), DrawList_beginMode2Draw(int, float *), DrawList_RestoreNormalMode(void), DrawList_SubmitTriangles(void *, int, unsigned short *, int), selectViewTexture(int, int), DrawList_saveProjection(void *, float, float, float), DrawList_restoreProjection(void *, int), Texture_BindRenderTarget(int);
 extern float lbl_80564DAC, lbl_80564DB0, lbl_80564DB4, lbl_80564DB8, lbl_80564DBC, lbl_80564DC0, lbl_80564DC4, lbl_80564DC8;
 extern void fn_80128668(void *);
-extern int fn_802BF6AC(void);
+extern int createWaterEnvMap(void);
 extern int RegisterTextureByName(void *, int);
 extern char gWaterQuadVTable[];
 extern float lbl_8055FB04, lbl_80564DF0;
@@ -484,7 +484,7 @@ extern "C" void fn_802BF600(void *arg0, void *dst, void *src)
 #pragma scheduling reset
 extern "C" void *initWaterEnvMap(void *);
 #pragma dont_inline on
-extern "C" int fn_802BF6AC(void) {
+extern "C" int createWaterEnvMap(void) {
     /* Allocate and construct a water-env-map object; if initialization fails (f2() == 0), delete it and return NULL. */
     struct Dummy {
         virtual ~Dummy();
@@ -555,7 +555,7 @@ struct WaterEnvMap {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* WaterEnvMap constructor (fn_802BF6AC allocates the 0x18 bytes): make this
+/* WaterEnvMap constructor (createWaterEnvMap allocates the 0x18 bytes): make this
  * water surface's own 256x256 render target, load the "worldmodel.mod" and
  * "wenv_mod.mod" instances it draws, and, for the first water object only,
  * build the shared EnvFaces table (lbl_8055FB00, reference count
@@ -976,7 +976,7 @@ void *fn_802C0138(void *arg0)
   {
     *((int *) (((char *) arg0) + 0x2C50)) = fn_802CAC28(resourceA, 0);
   }
-  *((int *) (((char *) arg0) + 0x2C58)) = fn_802BF6AC();
+  *((int *) (((char *) arg0) + 0x2C58)) = createWaterEnvMap();
   if (fn_8012C33C(resourceB) != 0)
   {
     *((int *) (((char *) arg0) + 0x2C54)) = fn_802CAC28(resourceB, 0);
