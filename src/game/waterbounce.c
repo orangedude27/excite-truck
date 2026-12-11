@@ -73,7 +73,7 @@ extern "C" void *operatorNew(int, const char *);
 extern "C" void *createSound3D(const char *, int, void *, void *);
 extern "C" void *createSoundDash(const char *, int, void *, int);
 extern "C" int boundedSprintf(char *, int, const char *, ...);
-extern "C" void *fn_80016544(s32);
+extern "C" void *getVehicleByNumber(s32);
 extern "C" void *memset(void *, int, unsigned int);
 extern const char lbl_8033C7A0[];
 extern const char lbl_8055B648;
@@ -209,7 +209,7 @@ void *fn_8020DE74(void *arg0) {
     }
     obj->flags58 = 0;
     obj->flag72 = 0;
-    child = fn_80016544(*(s32 *)((u8 *)arg0 + 0x25c));
+    child = getVehicleByNumber(*(s32 *)((u8 *)arg0 + 0x25c));
     bit = (*(u32 *)((u8 *)child + 0xa0) >> 2) & 1;
     obj->flag71 = bit;
     }

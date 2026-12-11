@@ -49,7 +49,7 @@ typedef struct VehicleInfo {
 #define GetBaseDriver             getBaseDriver /* DriverInfo *by index in lbl_803577F0 */
 #define GetVehicleByIndex         getVehicleByIndex /* VehicleInfo *by index */
 #define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
-#define GetVehicleByNumber        fn_80016544 /* VehicleInfo *by number */
+#define GetVehicleByNumber        getVehicleByNumber /* VehicleInfo *by number */
 #define SetDriverVehicleOverride  fn_800168B0 /* driver number, vehicle number */
 #define GetCarClass               findChassisClassType /* car class of a vehicle name */
 #define debug_printf              Abend_Log /* debug console print */
@@ -59,7 +59,7 @@ typedef struct VehicleInfo {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void* fn_80016544(s32);
+extern void* getVehicleByNumber(s32);
 extern void Abend_Log(const char*, ...);
 extern s32 findChassisClassType(s32);
 extern const char lbl_802FD088[];

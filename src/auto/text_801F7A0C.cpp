@@ -1879,9 +1879,9 @@ extern "C" s32 applyStaticGobActiveEvent(void *payload) {
     return 8;
 }
 
-extern "C" void *fn_80016544(s32);
+extern "C" void *getVehicleByNumber(s32);
 extern "C" s32 checkStageItemsEnabled(void *arg0) {
-    /* Scan the 0x78-byte item list at arg0+0x20 (count at +0x3c0): if any item has type 0x50, require flag bit 4 in fn_80016544(item[+0x6c])+0xa0 and return 1 only when all such items satisfy it. */
+    /* Scan the 0x78-byte item list at arg0+0x20 (count at +0x3c0): if any item has type 0x50, require flag bit 4 in getVehicleByNumber(item[+0x6c])+0xa0 and return 1 only when all such items satisfy it. */
     char *item;
     s32 allRequiredFlagsSet = 0;
     char *itemsBase = (char *)arg0 + 0x20;
@@ -1891,7 +1891,7 @@ extern "C" s32 checkStageItemsEnabled(void *arg0) {
     for (i = 0; i < *(s32 *)(itemsBase + 0x3c0); item += 0x78, i++) {
         if (*(s32 *)item == 0x50) {
             allRequiredFlagsSet = 1;
-            if (!(*(u32 *)((char *)fn_80016544(*(s32 *)(item + 0x6c)) + 0xa0) & 4)) {
+            if (!(*(u32 *)((char *)getVehicleByNumber(*(s32 *)(item + 0x6c)) + 0xa0) & 4)) {
                 return 0;
             }
         }

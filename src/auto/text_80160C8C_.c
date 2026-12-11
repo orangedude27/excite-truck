@@ -1327,7 +1327,7 @@ extern void *getContestSlotEntry(void);
 extern void *fn_80016464(s32);
 extern void *fn_800165DC(s32);
 extern void *findRecordByName(s32);
-extern s32 fn_80016544(s32);
+extern s32 getVehicleByNumber(s32);
 extern s32 fn_800169F8(s32);
 extern s32 fn_80016970(s32, s32, s32, s32);
 extern s32 fn_8001EFC8(void);
@@ -1387,7 +1387,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     selection = *(s32 *)((char *)fn_80016464((s32)manager) + 0x50);
     if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label2)) {
         index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(label2);
-        selection = *(s32 *)((char *)fn_80016544((s32)item) + index * 4 + 0x64);
+        selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);
     }
     getCurrentIdentSlot();
     ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), 0);

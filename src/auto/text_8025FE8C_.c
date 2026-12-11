@@ -142,7 +142,7 @@ extern "C" void *getVehicleByIndex(int);
 extern "C" void *getContestSlotEntry(void);
 extern void *lbl_8055F3E4;
 extern u8 lbl_8055F3E8;
-extern "C" void *fn_80016544(void *);
+extern "C" void *getVehicleByNumber(void *);
 extern "C" void fn_80019144(void *);
 extern "C" void fn_80016970(s32, s32, s32, s32);
 extern "C" s32 getCurrentIdentSlot(void);
@@ -197,7 +197,7 @@ void fn_8026003C(void) {
     parameter = *(s32 *)(lbl_8055F420 + 0x10);
     if (chooseChallengeVehicle((s32)&localC, (s32)&local8, queryId, parameter) == 0) return;
     {
-        void *d = fn_80016544((void *)localC);
+        void *d = getVehicleByNumber((void *)localC);
         if ((*(u32 *)((char *)d + 0xA0) & 0x2) == 0) fn_80019144((char *)d + 0x2C);
     }
     #pragma cplusplus on

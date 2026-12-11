@@ -116,7 +116,7 @@ int getVehicleByIndex(int index) {
 }
 
 #pragma scheduling invalid_target
-void *fn_80016544(int id) {
+void *getVehicleByNumber(int id) {
     /* Find 0xA8-byte entry by id at +0x04 in primary table, then fallback table; default to fallback base. */
     unsigned char *entry;
     unsigned char *base;
@@ -200,7 +200,7 @@ void *findRecordByName(const char *name, int matchIndex) {
 void *resolveRecordName(const char *name) {
     void *entry = findRecordByName(name, 0);
     if (*(int *)((char *)entry + 0xA0) & 2) {
-        entry = (void *)fn_80016544(*(int *)((char *)entry + 8));
+        entry = (void *)getVehicleByNumber(*(int *)((char *)entry + 8));
     }
     return (char *)entry + 0x2C;
 }
@@ -340,7 +340,7 @@ void fn_80016970(int driverIndex, int driverId, int vehicleId, int overrideValue
   };
   struct DriverInfo *drivers = (0, (struct DriverInfo *) lbl_803577F0);
   drivers[driverIndex].id = driverId;
-  drivers[driverIndex].vehicle = *((int *) fn_80016544(vehicleId));
+  drivers[driverIndex].vehicle = *((int *) getVehicleByNumber(vehicleId));
   drivers[driverIndex].overrideValue = overrideValue;
   *((int *) ((lbl_80357960 + (driverIndex * 0xA8)) + 4)) = -1000;
 }
@@ -434,7 +434,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
     };
     #define VEHICLE_BORROWS     2       /* flags bit: use borrowNumber's records */
     #define VEHICLES_PER_SLOT   50      /* vehicles in one slot group */
-    #define FindVehicleByNumber fn_80016544  /* vehicle entry with a given number */
+    #define FindVehicleByNumber getVehicleByNumber  /* vehicle entry with a given number */
 
     struct VehicleInfo *entry;
     struct VehicleSlot *record;

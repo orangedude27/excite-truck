@@ -846,7 +846,7 @@ test:
 
 extern void *fn_80016464(int arg0);
 extern void *getVehicleByIndex(void *arg0);
-extern void *fn_80016544(int arg0);
+extern void *getVehicleByNumber(int arg0);
 extern void fn_80016970(int arg0, int arg1, int arg2, int arg3);
 extern int getCurrentIdentSlot(void);
 extern void getIdentSlotName(void);
@@ -961,7 +961,7 @@ int __repair_phase_bab1;
       t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
       chain28_1 = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x28))))(t1);
       __repair_phase_bab1 = fn_8027BAB8(list);
-      info = (int) fn_80016544(sp10);
+      info = (int) getVehicleByNumber(sp10);
       flag29 = 0;
       flagCheck = !((*((int *) (((char *) info) + 0xA0))) & 2);
       if ((flagCheck != 0) && (fn_80019144(info + 0x2C) != 0))

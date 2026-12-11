@@ -827,7 +827,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern unsigned char lbl_8055C108;
     extern unsigned char lbl_8055C10C;
     extern unsigned char lbl_8055C114;
-    extern void *fn_80016544(void *);
+    extern void *getVehicleByNumber(void *);
     extern void *fn_80018A8C(void *, void *);
     extern s32 getUnlockableLimits(void *, s32 *, s32 *);
     extern void *fn_8001EFC0(s32, void *);
@@ -974,7 +974,7 @@ loop_20:
             temp_r3_10 = M2C_FIELD(this_obj, void **, 0xD0);
             var_r24 = ((void *(*)(void *, s32))temp_r3_10[6])(temp_r3_10, var_r19);
             if ((var_r22_2 == 1) && (M2C_FIELD(temp_r21, u8, 0xC) != 0)) {
-                temp_r3_11 = fn_80016544((void *)M2C_FIELD(M2C_FIELD(temp_r21, void *, 8), s32, 8));
+                temp_r3_11 = getVehicleByNumber((void *)M2C_FIELD(M2C_FIELD(temp_r21, void *, 8), s32, 8));
                 if (M2C_FIELD(temp_r3_11, s32, 4) == *v_arg3) { var_r23_2 = var_r19; }
                 var_r24 = (u8 *)temp_r3_11 + 0x2C;
             }
