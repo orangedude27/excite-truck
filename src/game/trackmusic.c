@@ -52,7 +52,7 @@ extern char gTrackMusicBuffers[16];
 extern long TrackMusic_clearContext(long, long);
 // Shuffled track play order: m_entries holds m_count indices into the
 // track-music list; gTrackMusicOrderCursor is the next cursor into this order.
-extern struct Unk_804902C4 {
+extern struct TrackMusicPlayOrder {
     long *m_entries;
     long m_count;
     long m_pad;
