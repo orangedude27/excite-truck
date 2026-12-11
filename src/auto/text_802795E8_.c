@@ -125,7 +125,7 @@ check:
 #pragma push
 #pragma scheduling invalid_target
 #pragma inline_depth(0)
-void createCarStateTable(s32 *vehicleIds, s32 vehicleCount) {
+/* Allocate the carstate ("cs_block") table for vehicleCount vehicles, tag each 0x2B8-byte entry with its vehicle number, then initialize every entry's state block. */ void createCarStateTable(s32 *vehicleIds, s32 vehicleCount) {
     /* Allocate and clear the carstate table: one 0x2B8 byte entry per vehicle,
      * tagged with its vehicle number, then initialize each entry's state block. */
     s32 entryOffset;
