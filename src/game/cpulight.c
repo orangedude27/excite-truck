@@ -120,7 +120,7 @@ void fn_802DB394(void) {
 }
 #pragma push
 #pragma scheduling on
-void loadCpuLightTexMtx01(void) {
+/* Build two 2x4 texture matrices from the global light-parameter block (params[3]/[4] -> TEXMTX0, params[6]/[7] -> TEXMTX1, all other entries zero) and load them into GX_TEXMTX0/GX_TEXMTX1. */ void loadCpuLightTexMtx01(void) {
     /* Build the CPU-light pass's two 2x4 texture matrices from the global light
      * parameter block and load them into GX_TEXMTX0 and GX_TEXMTX1: TEXMTX0 takes
      * its U/V terms from params[3]/params[4], TEXMTX1 from params[6]/params[7],
