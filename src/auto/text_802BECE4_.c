@@ -923,7 +923,7 @@ void fn_802C00A0(void) {
 }
 
 extern void *operatorNew(int, const char *);
-extern void *fn_802C0138(void *);
+extern void *initWaterQuad(void *);
 extern char lbl_8034ADC8[];
 #pragma cplusplus on
 extern "C" int createWaterQuad(void) {
@@ -936,11 +936,11 @@ extern "C" int createWaterQuad(void) {
         virtual int GetState();
     };
     extern void *operatorNew(int, const char *);
-    extern void *fn_802C0138(void *);
+    extern void *initWaterQuad(void *);
     extern char lbl_8034ADC8[];
     WaterQuad *obj = (WaterQuad *)operatorNew(0x2c60, lbl_8034ADC8);
     if (obj != 0) {
-        obj = (WaterQuad *)fn_802C0138(obj);
+        obj = (WaterQuad *)initWaterQuad(obj);
     }
     if (obj != 0) {
         if (obj->GetState() == 0) {
@@ -953,7 +953,7 @@ extern "C" int createWaterQuad(void) {
     return (int)obj;
 }
 #pragma cplusplus reset
-void *fn_802C0138(void *arg0)
+void *initWaterQuad(void *arg0)
 {
   char *resourceB;
   char *resourceA;
