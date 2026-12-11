@@ -197,7 +197,7 @@ void fn_801D0800(s32 listener) {
  * every listener, and unregister it as they are destroyed: find it, then let
  * the list's last entry move into the slot it frees.  A sub-object that is
  * not in the list is left alone. */
-void removeFromSecondDispatchList(void *listener) {
+/* Removes a listener sub-object from the second listener list (counterpart of its add function): finds it and moves the list's last entry into the freed slot; a sub-object not in the list is left alone. */ void removeFromSecondDispatchList(void *listener) {
     int index = DispatchList_Find2(listener);
     if (index == -1) return;
     DispatchList_RemoveAt2(index);
