@@ -2792,10 +2792,8 @@ extern "C" void fn_80163F7C(void *arg0)
 }
 #pragma scheduling on
 #pragma cplusplus off
-int releaseBeamObjectResources(void *self) {
-    /* Free each 0x48-byte entry's point table (+0x34) in the array at +0xE0
-     * (count at +0xE4), destroy the sub-object at +0xDC if present, and release
-     * the texture (+0xD0) and model (+0xA0) handles. */
+/* Release the beam object's resources: free each entry's point table, destroy its sound sub-object, release its texture and model handles. */
+int releaseBeamObjectResources(void *beamObject) {
     extern void fn_80128658(int);
     extern void releaseTextureRef(int);
     extern void MRModel_ReleaseModel(int);
@@ -2806,25 +2804,25 @@ int releaseBeamObjectResources(void *self) {
 #pragma cplusplus off
     int entryOffset = 0;
     int entryIndex = 0;
-    void *obj;
-    while (entryIndex < *((int *)((char *)self + 0xE4))) {
+    void *object;
+    while (entryIndex < *((int *)((char *)beamObject + 0xE4))) {
         int pointTable;
-        int *entryWords;
-        obj = *((void **)((char *)self + 0xE0));
-        entryWords = (int *)((char *)obj + entryOffset);
-        pointTable = entryWords[0x34 / 4];
+        int *entry;
+        object = *((void **)((char *)beamObject + 0xE0));
+        entry = (int *)((char *)object + entryOffset);
+        pointTable = entry[0x34 / 4];
         if (pointTable != 0) {
             fn_80128658(pointTable);
         }
         entryOffset += 0x48;
         entryIndex += 1;
     }
-    obj = *((void **)((char *)self + 0xDC));
-    if (obj != 0) {
-        ((struct DeletableObject *)obj)->destroy(1);
+    object = *((void **)((char *)beamObject + 0xDC));
+    if (object != 0) {
+        ((struct DeletableObject *)object)->destroy(1);
     }
-    releaseTextureRef(*((int *)((char *)self + 0xD0)));
-    MRModel_ReleaseModel(*((int *)((char *)self + 0xA0)));
+    releaseTextureRef(*((int *)((char *)beamObject + 0xD0)));
+    MRModel_ReleaseModel(*((int *)((char *)beamObject + 0xA0)));
 }
 /* True while the fade/elapsed value at +0x8C is below the halfway point (lbl_8056185C = 0.5). */
 int fn_80164468(void *object) {
