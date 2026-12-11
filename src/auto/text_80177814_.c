@@ -1726,7 +1726,7 @@ extern void fn_802678E8(void *, int);
 extern void fillRaceStateSnapshot(void *);
 extern void populateDamageCarSlots(void *);
 extern void fn_801B848C(void *);
-extern void fn_801E1EA4(void *);
+extern void applyWeatherCarFloats(void *);
 extern void copyLengthPrefixedVector(void *, void *);
 #pragma push
 #pragma cplusplus on
@@ -1812,7 +1812,7 @@ extern "C" void *updateRaceStateBuffer(void) {
     populateDamageCarSlots(race);
     fn_801B848C(race);
     race->sub57c = s_sub57cInit;
-    fn_801E1EA4(race);
+    applyWeatherCarFloats(race);
     for (idx = 0; idx < 75; idx++) {
         race->weights[idx] = s_weightsInit[idx];
     }

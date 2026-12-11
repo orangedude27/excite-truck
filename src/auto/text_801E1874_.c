@@ -93,7 +93,7 @@ typedef struct Sound {
 /* The level's rain-and-thunder sound state.  fn_801E1E30 starts it from the
  * weather's lightning flag, fn_801E1D38 loads the two sounds and fn_801E1D9C
  * hands them back; stepWeatherSounds steps it once a frame while `mode` is up, and
- * fn_801E1EA4 hands the rained-off loudness at +0x04 to the tracks. */
+ * applyWeatherCarFloats hands the rained-off loudness at +0x04 to the tracks. */
 typedef struct WeatherSound {
     int mode;             /* 0x00: 0 off, 1 quiet, 2 rain spell, 3 a clap is due */
     float volume;         /* 0x04: eased toward `targetVolume` every frame */
@@ -300,7 +300,7 @@ void fn_801E1E64(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801E1EA4(void *arg0) {
+extern "C" void applyWeatherCarFloats(void *arg0) {
     char *var_r6 = (char *)arg0 + 4;
     int var_r7;
     for (var_r7 = 0; var_r7 < *(int *)((char *)arg0 + 0x394); var_r6 += 0xE0, var_r7++) {
