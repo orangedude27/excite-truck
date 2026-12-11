@@ -682,6 +682,9 @@ s32 MmlParser::ReadVar(const u8** ppData) const {
     return val;
 }
 
+/* Read one MML command argument from the stream according to its SeqArgType
+ * encoding: u8, s16, variable-length value, track/player variable or a random
+ * value inside a signed 16-bit range. */
 s32 MmlParser::ReadArg(const u8** ppData, SeqPlayer* seqPlayer, SeqTrack* track, SeqArgType type) const {
     s32 arg;
 
