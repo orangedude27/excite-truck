@@ -7,16 +7,16 @@ static u32 SavedRegionEnd;
 static u32 SavedRegionStart;
 
 /* Disable interrupts, pin the MEM1 arena to the reserved 0x81280000-0x812F0000
- * range, and hand a DOL at dolOffset (a disc offset, ORed with 0x80000000) and
- * restartCode to __OSBootDol. argvDummy supplies an empty argv list. */
-void fn_80052390(u32 dolOffset, u32 restartCode) {
+ * range, and hand restartCode (flagged with 0x80000000) and a DOL at dolOffset
+ * to __OSBootDol. argvDummy supplies an empty argv list. */
+void fn_80052390(u32 restartCode, u32 dolOffset) {
     u32 argvDummy;
 
     OSDisableInterrupts();
     OSSetArenaLo((void*)0x81280000);
     OSSetArenaHi((void*)0x812F0000);
     argvDummy = 0;
-    __OSBootDol(restartCode, dolOffset | 0x80000000, (const char**)&argvDummy);
+    __OSBootDol(dolOffset, restartCode | 0x80000000, (const char**)&argvDummy);
 }
 
 /* Copies the saved MEM1 region bounds, recorded at boot from the exec params,
