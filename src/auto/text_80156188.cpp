@@ -480,7 +480,7 @@ extern f32 sCurrentGameTime;
 
 #pragma push
 #pragma processor 750
-void fn_80156960(void *arg0) {
+void fillRandomEventSchedule(void *arg0) {
     /* Sample 8 values into the output buffer using modulo-indexed data and a base plus interpolated offset. */
     s32 sampledValue;
     void *out = arg0;
