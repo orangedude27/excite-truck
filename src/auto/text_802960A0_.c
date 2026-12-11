@@ -84,7 +84,7 @@ extern "C" int fn_80296308(void *node) {
 extern "C" int sscanf(const char *, const char *, ...);
 extern char __current_locale[];
 __declspec(section ".sdata") extern char emptyDefault[];
-__declspec(section ".sdata") extern char lbl_8055C9CC[];
+__declspec(section ".sdata") extern char hexFormat[];
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" int parseColorProperty(void *arg0, void *arg1, int arg2) {
@@ -133,7 +133,7 @@ test_char:
     if (c != 'x') {
         goto fallback;
     }
-    sscanf(text + 2, lbl_8055C9CC, &result); /* "%x" */
+    sscanf(text + 2, hexFormat, &result); /* "%x" */
     goto done;
 fallback:
     result = arg2;
