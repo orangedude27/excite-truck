@@ -335,7 +335,7 @@ int fn_8017EBE0(void) {
     return 1;
 }
 #pragma scheduling on
-void fn_8017EC30(void) {
+void shutdownDriverInterfaces(void) {
     /* Shut down the four driver interfaces: for each occupied slot in
      * driverInterfaces[], call the object's virtual release method (vtable +0x80),
      * clear the slot, then mark the whole group inactive in lbl_8055E4BA. */

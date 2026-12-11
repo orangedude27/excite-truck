@@ -86,7 +86,7 @@ extern s32 MemStreamPtr_destroy(s32);
 extern void fn_801D0BF4(void);
 extern void fn_801B6614(void);
 extern void fn_801AE5AC(void);
-extern void fn_8017EC30(void);
+extern void shutdownDriverInterfaces(void);
 extern void fn_801E1D2C(void);
 extern void fn_801777C0(void);
 extern void notifyPhysicsListeners(void);
@@ -240,7 +240,7 @@ void fn_801765B8(void) {
     fn_801D0BF4();
     fn_801B6614();
     fn_801AE5AC();
-    fn_8017EC30();
+    shutdownDriverInterfaces();
     MemStreamPtr_destroy(sPhysicsDebugStream);
     MemStream_destroy(lbl_8055E3DC);
     fn_801E1D2C();
