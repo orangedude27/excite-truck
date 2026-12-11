@@ -15,7 +15,7 @@ extern u8 lbl_8055DFD0;
 extern f32 lbl_80561248;
 extern f32 lbl_8056124C;
 extern void fn_80129400(void);
-void fn_802E7C64(void);
+void RjoyInit(void);
 void addBgCallback(void *, void *);
 void fn_80129458(void);
 void rjoyInitFieldOffsets(void *);
@@ -199,7 +199,7 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
  * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
 void fn_80129790(void) {
-    fn_802E7C64();
+    RjoyInit();
     addBgCallback(fn_80129400, lbl_8032A5B0);
     fn_80129458();
     lbl_8055DFD0 = 1;
