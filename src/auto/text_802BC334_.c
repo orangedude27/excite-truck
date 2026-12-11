@@ -970,7 +970,7 @@ extern int __cntlzw(unsigned int);
    subsystems, registers the two debug counters, loads the tree list when a
    software map is present, and creates and publishes the System dispatch
    object. */
-void initTreeSystems(void) {
+/* Level-start setup for the tree systems: prime tree-hit/descriptor state, register the debug counters, load the tree list, and publish the tree System object. */ void initTreeSystems(void) {
 #define treeStrings     lbl_8034AB38
 #define counterHits     lbl_8055FAA8
 #define counterCost     lbl_8055FAAC
@@ -985,25 +985,25 @@ void initTreeSystems(void) {
 #define AllocNamed      operatorNew
 #define InitDispatch    fn_802C2914
 
-    char *strings = (char *)&treeStrings;
-    void *object;
-    int hasMapTexture;
+    char *treeNames = (char *)&treeStrings;
+    void *newObject;
+    int hasWaterMap;
 
     InitTreeHit();
     InitTreeDesc();
-    RegisterCounter(strings + 0xE8, &counterHits);
-    RegisterCounter(strings + 0xF4, &counterCost);
-    hasMapTexture = HasMapTexture();
-    *(char *)&noMapFlag = hasMapTexture == 0;
-    if (hasMapTexture != 0) {
+    RegisterCounter(treeNames + 0xE8, &counterHits);
+    RegisterCounter(treeNames + 0xF4, &counterCost);
+    hasWaterMap = HasMapTexture();
+    *(char *)&noMapFlag = hasWaterMap == 0;
+    if (hasWaterMap != 0) {
         ((void (*)(void))LoadTreeList)();
     }
-    object = AllocNamed(8, (int)(strings + 0x104));
-    if (object != 0) {
-        InitDispatch(object);
-        *(void **)((char *)object + 4) = &objectVtable;
+    newObject = AllocNamed(8, (int)(treeNames + 0x104));
+    if (newObject != 0) {
+        InitDispatch(newObject);
+        *(void **)((char *)newObject + 4) = &objectVtable;
     }
-    systemObject = object;
+    systemObject = newObject;
     return;
 
 #undef treeStrings
