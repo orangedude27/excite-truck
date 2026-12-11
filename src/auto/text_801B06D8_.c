@@ -1468,23 +1468,23 @@ extern "C" void *destroyDeitySlot(void *slot, s32 deleteFlag) {
  * +4..+0x3B state bytes and its owned child pointers (+0x3C, +0x58), initialize two
  * 0..10000 float counters (+0x40..+0x54), and set the -1 sentinels (+0x60, +0x6C)
  * and trailing float (+0x70). */
-void *constructDeitySlot(void *obj) {
-    register float defaultValue = lbl_805625BC;
-    register int zero = 0;
+/* Constructor for the sDeitySlotVtable object: install the vtable, zero its state bytes and child pointers, init two 0..10000 float counters, and set the -1 sentinels and trailing float. */ void *constructDeitySlot(void *obj) {
+    register float defaultCounter = lbl_805625BC;
+    register int zeroValue = 0;
     *(void **)obj = sDeitySlotVtable;
-    *(s32 *)((u8 *)obj + 0x40) = zero;
+    *(s32 *)((u8 *)obj + 0x40) = zeroValue;
     *(s32 *)((u8 *)obj + 0x48) = 0x2710;
-    *(float *)((u8 *)obj + 0x44) = defaultValue;
-    *(s32 *)((u8 *)obj + 0x4C) = zero;
+    *(float *)((u8 *)obj + 0x44) = defaultCounter;
+    *(s32 *)((u8 *)obj + 0x4C) = zeroValue;
     *(s32 *)((u8 *)obj + 0x54) = 0x2710;
-    *(float *)((u8 *)obj + 0x50) = defaultValue;
-    memset((u8 *)obj + 4, zero, 0x38);
+    *(float *)((u8 *)obj + 0x50) = defaultCounter;
+    memset((u8 *)obj + 4, zeroValue, 0x38);
     *(float *)((u8 *)obj + 0x70) = lbl_805625BC;
-    *(s32 *)((u8 *)obj + 0x5C) = zero;
+    *(s32 *)((u8 *)obj + 0x5C) = zeroValue;
     *(s32 *)((u8 *)obj + 0x60) = -1;
     *(s32 *)((u8 *)obj + 0x6C) = -1;
-    *(s32 *)((u8 *)obj + 0x58) = zero;
-    *(s32 *)((u8 *)obj + 0x3C) = zero;
+    *(s32 *)((u8 *)obj + 0x58) = zeroValue;
+    *(s32 *)((u8 *)obj + 0x3C) = zeroValue;
     return obj;
 }
 s32 fn_801B224C(s32 object, s32 deleteFlag) {
