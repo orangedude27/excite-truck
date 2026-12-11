@@ -559,14 +559,14 @@ float fn_8013B744(int index) {
 #pragma processor 750
 float getStageElementDelta(void *table, void *elementSuffix, void *ownerName, void *raceEntry) {
     /* Return the difficulty-interpolated value of elementSuffix in table at the race stage from raceEntry, or 0.0 if that element is absent. */
-    int rowIndex;
+    int stageRow;
     float fraction;
-    float value = DEFAULT_ELEMENT_VALUE;
+    float delta = DEFAULT_ELEMENT_VALUE;
     if (((int (*)(unkVtable **, int))hasDifficultyElement)((unkVtable **)table, (int)elementSuffix) != 0) {
-        ((void (*)(int *, float *, int))getStageTableRow)(&rowIndex, &fraction, *(int *)((char *)raceEntry + 0xC));
+        ((void (*)(int *, float *, int))getStageTableRow)(&stageRow, &fraction, *(int *)((char *)raceEntry + 0xC));
         ((void (*)(unkVtable **, char *, char *))reportMissingDifficultyElements)((unkVtable **)table, (char *)elementSuffix, (char *)ownerName);
-        value = ((float (*)(void *, int, int, float))getInterpolatedElement)(table, (int)elementSuffix, rowIndex, fraction);
+        delta = ((float (*)(void *, int, int, float))getInterpolatedElement)(table, (int)elementSuffix, stageRow, fraction);
     }
-    return value;
+    return delta;
 }
 #pragma pop
