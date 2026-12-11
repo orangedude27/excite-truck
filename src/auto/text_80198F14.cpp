@@ -1123,7 +1123,7 @@ extern "C" void fn_80199894(void*, void*, void*, void*, s32, s32, f32, f32, f32)
 /* Wrapper for fn_80199894: passes through when arg0 has a flag at +4 or arg4 is set;
  * otherwise swaps the two object args, negates/scales the direction vector (lbl_805622DC)
  * into a temp, and swaps the index/flag pair and the two float params. */
-extern "C" void fn_8019A788(void *first, void *second, void *param3,
+extern "C" void resolveShapeContact(void *first, void *second, void *param3,
                             Vec *direction, s32 flag4, s32 flag5,
                             f32 depth, f32 paramF1, f32 paramF2) {
     f32 savedParamF1 = paramF1;
@@ -1243,12 +1243,12 @@ extern "C" s32 fn_8019AA34(void *obj, void *pos, void *other, void *otherPos, s3
                 point.y = py;
                 point.z = pz;
                 if (*(s32 *)((u8 *)obj + 4)) {
-                    fn_8019A788(obj, other, &point, &normal, a, b, depth, s_floatZero, s_floatZero);
+                    resolveShapeContact(obj, other, &point, &normal, a, b, depth, s_floatZero, s_floatZero);
                 } else {
                     normal.x *= lbl_805622DC;
                     normal.y *= lbl_805622DC;
                     normal.z *= lbl_805622DC;
-                    fn_8019A788(other, obj, &point, &normal, a, b, depth, s_floatZero, s_floatZero);
+                    resolveShapeContact(other, obj, &point, &normal, a, b, depth, s_floatZero, s_floatZero);
                 }
                 result = 1;
             }
@@ -1408,7 +1408,7 @@ extern "C" s32 fn_8019B08C(void *arg0, const Vec *arg1, void *arg2, f32 farg0)
         copy.x = worldNormal.x;
         copy.y = worldNormal.y;
         copy.z = worldNormal.z;
-        fn_8019A788(objA, objB, &worldPoint, &copy, 0, 0, depth, s_floatZero, s_floatZero);
+        resolveShapeContact(objA, objB, &worldPoint, &copy, 0, 0, depth, s_floatZero, s_floatZero);
         return 1;
       }
     }
@@ -1523,7 +1523,7 @@ block67:
             Abend_Log(dbg + 0x12C, *(f32 *)t4, *(f32 *)((u8 *)t4 + 0x24), *(f32 *)((u8 *)t4 + 0x28), *(f32 *)((u8 *)t4 + 0x2C));
             Abend_Log(dbg + 0x138, f31);
         }
-        fn_8019A788(arg0, arg1, &point, &n, 0, 0, f31, s_floatZero, s_floatZero);
+        resolveShapeContact(arg0, arg1, &point, &n, 0, 0, f31, s_floatZero, s_floatZero);
         if (arg3 != 0) Abend_Log(dbg + 0x144);
         return 1;
     }
@@ -1669,7 +1669,7 @@ extern "C" s32 fn_8019C854(void* arg0, void* arg1) {
                 dst[2] = (src[1] * matrix[5] + src[0] * matrix[2]) + src[2] * matrix[8];
             }
         }
-        fn_8019A788(saved0, saved1, &worldPoint, &worldNormal, 0, 0, depth, s_floatZero, s_floatZero);
+        resolveShapeContact(saved0, saved1, &worldPoint, &worldNormal, 0, 0, depth, s_floatZero, s_floatZero);
         return 1;
         }
     }
@@ -2106,7 +2106,7 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         scale = lbl_805622DC / dist;
         normal.x = delta.x * scale; normal.y = delta.y * scale; normal.z = delta.z * scale;
         center.x = (p.x + q.x) * lbl_805622E8; center.y = (p.y + q.y) * lbl_805622E8; center.z = (p.z + q.z) * lbl_805622E8;
-        fn_8019A788(arg3 ? arg3 : arg0, arg1, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
+        resolveShapeContact(arg3 ? arg3 : arg0, arg1, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
     }
     return 1;
 }
@@ -5536,7 +5536,7 @@ extern "C" f32 fn_801A3880(s32 self) {
 #pragma scheduling on
 extern float s_floatZero, lbl_805622DC, lbl_805623C0;
 extern float PSVECDotProduct(float *, void *);
-extern int fn_8019A788(void *, int, void *, void *, int, int, float, float, float);
+extern int resolveShapeContact(void *, int, void *, void *, int, int, float, float, float);
 #pragma fp_contract off
 #pragma scheduling on
 #pragma use_lmw_stmw off
@@ -5615,7 +5615,7 @@ extern int fn_8019A788(void *, int, void *, void *, int, int, float, float, floa
                     worldPt[1] = worldPt[1] + radius;
                     zeroVec[0] = zero; zeroVec[1] = zero; zeroVec[2] = zero;
                     if (fn_80198F64(worldPt, obstacle, hitPos, &hitDepth, hitNormal, zeroVec, radius)) {
-                        fn_8019A788(shape, (void *)obstacle, hitPos, (Vec *)hitNormal, 0, 0, hitDepth, s_floatZero, s_floatZero);
+                        resolveShapeContact(shape, (void *)obstacle, hitPos, (Vec *)hitNormal, 0, 0, hitDepth, s_floatZero, s_floatZero);
                     }
                     node = *(u8 **)node;
                 }
@@ -5623,7 +5623,7 @@ extern int fn_8019A788(void *, int, void *, void *, int, int, float, float, floa
         }
         zeroVec2[0] = s_floatZero; zeroVec2[1] = s_floatZero; zeroVec2[2] = s_floatZero;
         if (fn_80198F64(shapeRec + 0x34, obstacle, pos2, &depth2, normal2, zeroVec2, *(f32 *)(shapeRec + 0x24))) {
-            fn_8019A788(shape, (void *)obstacle, pos2, (Vec *)normal2, 0, 0, depth2, s_floatZero, s_floatZero);
+            resolveShapeContact(shape, (void *)obstacle, pos2, (Vec *)normal2, 0, 0, depth2, s_floatZero, s_floatZero);
         }
     }
     }
