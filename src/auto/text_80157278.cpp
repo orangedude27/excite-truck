@@ -16,9 +16,9 @@ extern "C" char lbl_8032F39C[];
 extern "C" f32 lbl_8042FD08[];
 extern "C" f32 s_floatEpsilon[];
 extern "C" f32 PSVECDotProduct(const void *, const void *);
-extern "C" f32 lbl_80561750, F32_ZERO, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_80561790, lbl_80561794, lbl_80561798;
+extern "C" f32 F32_ONE, F32_ZERO, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_80561790, lbl_80561794, lbl_80561798;
 // The bonus trackers' shared multipliers, used from the first reset below.
-#define BONUS_FULL  lbl_80561750 // .sdata2: 1.0f, the multiplier an event starts at
+#define BONUS_FULL  F32_ONE // .sdata2: 1.0f, the multiplier an event starts at
 #define BONUS_NONE  F32_ZERO // .sdata2: 0.0f
 #define BONUS_DOUBLE lbl_80561758 // .sdata2: 2.0f, the doubled-record multiplier
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
@@ -507,7 +507,7 @@ extern "C" char lbl_8032EAFC[];
 extern char lbl_8032EFA8[];
 #pragma pop
 extern char lbl_8032F0E8[];
-extern f32 lbl_80561750;
+extern f32 F32_ONE;
 extern f32 F32_ZERO;
 extern f32 lbl_8056177C;
 extern f32 gNoGainValue;
@@ -556,7 +556,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
        course's score multiplier, allocate the group, attach the counter-sound
        holder, then create and register its nine category trackers. */
     s32 initValueCopy;
-    lbl_8042FD08[courseIndex] = lbl_80561750;
+    lbl_8042FD08[courseIndex] = F32_ONE;
     u8* group = (u8*)operatorNew(0x5C, (void*)(lbl_8032E4E0 + 0x53C));
     if (group != 0) {
         initValueCopy = initValue;
@@ -1125,7 +1125,7 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
   return self;
 }
 #pragma scheduling on
-extern "C" f32 lbl_80561750;
+extern "C" f32 F32_ONE;
 extern "C" f32 lbl_80561758;
 extern "C" void* __AXFXGetLfoSinTable_801769CC(void);
 extern "C" f32 lbl_80561764;
@@ -1318,7 +1318,7 @@ extern "C" f32 lbl_80561778;
  * "holder": clears both slots, and unless the car at carIndex carries the 'ACAR'
  * tag (hasAcarTag), creates one SoundDash object per sfx name via createSoundDash
  * (first at holder+0, second at holder+4). Each new sound gets the default scale
- * 1.2f (lbl_80561778) at +4 and speed 1.0f (lbl_80561750) at +8, raising the
+ * 1.2f (lbl_80561778) at +4 and speed 1.0f (F32_ONE) at +8, raising the
  * sound's dirty flags (+0x4E scale, +0x4D speed) when the value differs. Finally
  * marks the holder active (holder+8 = 1) and returns it. */
 extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 secondSfx, s32 carIndex) {
@@ -1338,7 +1338,7 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
                 *(f32 *)((u8 *)firstSound + 4) = value;
             }
             firstSound = *(void **)holder;
-            value = lbl_80561750;
+            value = F32_ONE;
             if (value != *(f32 *)((u8 *)firstSound + 8)) {
                 *((u8 *)firstSound + 0x4d) = 1;
                 *(f32 *)((u8 *)firstSound + 8) = value;
@@ -1353,7 +1353,7 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
                 *(f32 *)((u8 *)secondSound + 4) = value;
             }
             secondSound = *(void **)((u8 *)holder + 4);
-            value = lbl_80561750;
+            value = F32_ONE;
             if (value != *(f32 *)((u8 *)secondSound + 8)) {
                 *((u8 *)secondSound + 0x4d) = 1;
                 *(f32 *)((u8 *)secondSound + 8) = value;
@@ -2092,7 +2092,7 @@ extern "C" f32 fn_80159C34(Fn80159C34Obj* arg0, const void* arg1) {
  result = F32_ZERO; done = 0;
  if (arg0->v37() != 0) { n = *(s32*)((u8*)arg0 + 0xc); s32 cur = arg0->v21(); if (cur == n - 1) done = 1; }
  if ((f32)__fabs(arg0->m254) <= s_floatEpsilon[0] || done) {
-  if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = lbl_80561750; arg0->m264 = 0; arg0->m25c = full; result = temp; }
+  if (arg0->m264 > 0) { f32 temp = arg0->m25c * arg0->v18(arg0->v21()); arg0->v33(&temp); arg0->v31(); f32 full = F32_ONE; arg0->m264 = 0; arg0->m25c = full; result = temp; }
   if (!done) { if (arg0->m260 > 0) { s32 res = arg0->m258; if (res != 0) pushAwardStatEvent((void*)res, *(s32*)((u8*)arg0 + 4)); arg0->m260 = 0; } }
  } else if (arg0->m264 > 0) arg0->v32();
  return result;
@@ -2192,7 +2192,7 @@ skip_reset:
         }
     }
     value = lbl_805617A8;
-    full = lbl_80561750;
+    full = F32_ONE;
     delay = lbl_805617A4;
     u8* slot = p+0x26c;
     s32 count = 0;
@@ -2279,7 +2279,7 @@ extern "C" f32 finalizeBonusAccumulator(void* arg0) {
     bonusValue = bonus->m25c * bonus->v18(currentIndex);
     bonus->v33(&bonusValue);
     bonus->v31();
-    f32 one = lbl_80561750;
+    f32 one = F32_ONE;
     bonus->m264 = 0;
     bonus->m25c = one;
     return bonusValue;
@@ -2297,7 +2297,7 @@ extern "C" void resetBonusTrackerState(void *arg0) {
        tracker's record table, restores the 0/1 accumulator fields, runs the
        subclass reset hook (v31), then re-arms the eight score-slots at +0x26C
        (score 0, target -1000.0f, active) and the -100.0f tail value. */
-    extern f32 lbl_80561750, F32_ZERO, lbl_805617AC, lbl_805617B0;
+    extern f32 F32_ONE, F32_ZERO, lbl_805617AC, lbl_805617B0;
     struct TrackerIf { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual f32 v18(s32); virtual f32 v19(s32); virtual void v20(); virtual s32 v21(); virtual void v22(); virtual s32 v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual s32 v29(); virtual void v30(); virtual s32 v31(); };
     f32 zeroFloat;
     int recordIndex=0, recordOffset=0;
@@ -2315,7 +2315,7 @@ check:
     if(recordIndex<*(int *)((char *)arg0+0xc)) goto loop;
     f32 oneValue, zeroValue;
     zeroValue=F32_ZERO;
-    oneValue=lbl_80561750;
+    oneValue=F32_ONE;
     *(int *)((char *)arg0+0x264)=zeroWord; *(int *)((char *)arg0+0x260)=zeroWord;
     *(f32 *)((char *)arg0+0x254)=zeroValue; *(f32 *)((char *)arg0+0x25c)=oneValue;
     ((TrackerIf *)arg0)->v31();
@@ -2709,7 +2709,7 @@ extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
     *((s32 *) (((u8 *) arg0) + 0x260)) = 0;
     f32 a = F32_ZERO;
     Unk801577F0 *self = arg0;
-    f = lbl_80561750;
+    f = F32_ONE;
     self->m254 = a;
     self->m25c = f;
     self->v31();
@@ -2777,7 +2777,7 @@ extern "C" void finalizeBonusIfPending(Unk8015A368C* bonus) {
         bonusValue = bonus->m25c * bonus->v18(currentIndex);
         bonus->v33(&bonusValue);
         bonus->v31();
-        f32 one = lbl_80561750;
+        f32 one = F32_ONE;
         bonus->m264 = 0;
         bonus->m25c = one;
     }
@@ -3303,7 +3303,7 @@ extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
     f32 z5c;
     f32 z54;
     z54 = F32_ZERO;
-    z5c = lbl_80561750;
+    z5c = F32_ONE;
     arg0->m254 = z54;
     arg0->m25c = z5c;
     arg0->v31();
@@ -3863,7 +3863,7 @@ extern "C" void fn_8015D384(Unk801577F0* arg0) {
         arg0->m260 = 0;
         f32 z5c, z54;
         z54 = F32_ZERO;
-        z5c = lbl_80561750;
+        z5c = F32_ONE;
         arg0->m254 = z54;
         arg0->m25c = z5c;
         arg0->v31();
@@ -3889,7 +3889,7 @@ extern "C" void fn_8015D400(Unk801577F0* arg0) {
     adjustedValue = arg0->m25c * arg0->v18(index);
     ((LocalVtable*)arg0)->v33(&adjustedValue);
     ((LocalVtable*)arg0)->v31();
-    f32 resetValue = lbl_80561750;
+    f32 resetValue = F32_ONE;
     arg0->m264 = 0;
     arg0->m25c = resetValue;
 }
