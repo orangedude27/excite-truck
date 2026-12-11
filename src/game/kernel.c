@@ -592,7 +592,7 @@ extern void fn_802E3498(void);
 extern void fn_801293B4(void);
 extern void Abend_InitLog(void);
 extern void fn_802E2A54(void);
-extern void fn_8012820C(int);
+extern void initHeapManager(int);
 extern void ConfigReadSystemSettings(void);
 extern void StreamBegin(void);
 extern void fn_802E46B0(void);
@@ -649,7 +649,7 @@ int KERNEL_Init(void) {
     fn_801293B4();
     Abend_InitLog();
     fn_802E2A54();
-    fn_8012820C(0x02000000);
+    initHeapManager(0x02000000);
     ConfigReadSystemSettings();
     StreamBegin();
     fn_802E46B0();

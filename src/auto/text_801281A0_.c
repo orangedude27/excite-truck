@@ -76,7 +76,7 @@ extern u32 lbl_802F8E40;
 extern u32 lbl_80559968;
 extern char lbl_8032A430[];
 #pragma scheduling invalid_target
-int fn_8012820C(void) {
+int initHeapManager(void) {
     #define memBeginTag       lbl_8032A01C
     #define heapReadyFlag     lbl_8055DF90
     #define heapPendingSize   lbl_8055DF8C
