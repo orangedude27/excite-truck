@@ -2341,7 +2341,7 @@ check:
 // then banks the last record's scored count in the "tree_run" lifetime counter
 // -- only for a single player run (getRecordPlayerCount() == 1) in the ordinary truck
 // (player + 0x1F0 == 0x50) that is not a replay playback (isReplayPlayback()).
-extern "C" void endTreeRunBonus(void* tracker, void* player) {
+/* End the tree-run bonus: run the pre-hook, emit via the stub when a banked count is active, and bank the last record's scored count into the "tree_run" lifetime counter for single-player truck runs that are not replay playback. */ extern "C" void endTreeRunBonus(void* tracker, void* player) {
     void* hookedPlayer = player;
     noopTrackerPreHook(&hookedPlayer);
     if (*(s32*)((char*)tracker + 0x264) > 0) {
