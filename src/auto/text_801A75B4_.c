@@ -198,7 +198,7 @@ extern void LoadStringOption(int, int, int *, int);
 #pragma push
 #pragma scheduling invalid_target
 /* Resolve an input-binding name via config lookup and copy the matching binding record to outBinding. */
-void loadControlBinding(const char *outBinding, int valueId, int groupId) {
+/* Fill the option entry for (optionSection, optionKey) with the display name of the input binding described by keySpec, then resolve that name back into keySpec. */ void loadControlBinding(const char *keySpec, int optionKey, int optionSection) {
     InputBindingName bindingName;
 
     bindingName.words[0] = 0;
@@ -209,9 +209,9 @@ void loadControlBinding(const char *outBinding, int valueId, int groupId) {
     bindingName.words[5] = 0;
     bindingName.words[6] = 0;
     bindingName.words[7] = 0;
-    getInputBindingName((char *)&bindingName, 0x20, outBinding);
-    LoadStringOption(groupId, valueId, bindingName.words, 0x20);
-    findInputBindingByName((void *)outBinding, (const char *)&bindingName);
+    getInputBindingName((char *)&bindingName, 0x20, keySpec);
+    LoadStringOption(optionSection, optionKey, bindingName.words, 0x20);
+    findInputBindingByName((void *)keySpec, (const char *)&bindingName);
 }
 #pragma scheduling on
 #pragma pop
