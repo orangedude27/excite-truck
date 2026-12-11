@@ -180,21 +180,21 @@ extern "C" void releasePauseMenuUiResources(void) {
     audioFlagD = 0;
 }
 #pragma cplusplus off
-void pauseMenuAudio(void) {
+/* Sync the menu sound object with the effective master volume, init the DSP if idle, then reset the selection and apply the menu volume. */ void pauseMenuAudio(void) {
     /* Update active audio/UI state object if present, run init/update hooks, reset a flag, apply mixer volume, and enable some mode. */
-    u8 *state;
+    u8 *soundObject;
 
     if (menuSoundObjectA != NULL) {
-        f32 value = getEffectiveMasterVolume();
-        f32 *valuePtr = (f32 *)((u8 *)menuSoundObjectA + 8);
-        if (value != *valuePtr) {
+        f32 masterVolume = getEffectiveMasterVolume();
+        f32 *cachedVolume = (f32 *)((u8 *)menuSoundObjectA + 8);
+        if (masterVolume != *cachedVolume) {
             *(u8 *)((u8 *)menuSoundObjectA + 0x4D) = 1;
-            *valuePtr = value;
+            *cachedVolume = masterVolume;
         }
-        state = (u8 *)menuSoundObjectA;
-        state[0x49] = 1;
-        state[0x4B] = 0;
-        state[0x4A] = 0;
+        soundObject = (u8 *)menuSoundObjectA;
+        soundObject[0x49] = 1;
+        soundObject[0x4B] = 0;
+        soundObject[0x4A] = 0;
     }
 
     if (fn_80265D64() == 0) {
