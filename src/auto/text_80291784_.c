@@ -556,29 +556,29 @@ check:
 
 #pragma push
 #pragma processor 750
-void updateSunFlarePosition(float *arg0) {
+/* Advance the sun/flare position: add the sun direction scaled by frame time to the draw-matrix translation, then refresh the flare table when lens flares are active. */ void updateSunFlarePosition(float *sunDirection) {
     float *base;
     register float dt;
-    volatile float sp[3];
-    register float temp_f1;
-    register float temp_f2;
-    register float temp_f3;
-    register float temp_f4;
+    volatile float flarePos[3];
+    register float deltaZ;
+    register float deltaY;
+    register float newX;
+    register float deltaX;
     /* Advance the sun/flare position by arg0 scaled by frame time when enabled. */
     if (gLensFlareActive != 0) {
         dt = fn_801EC114();
         base = (float *)DrawList_getCurrentMatrix();
-        temp_f4 = arg0[0] * dt;
-        temp_f2 = arg0[1] * dt;
-        temp_f3 = base[9];
-        temp_f3 += temp_f4;
-        temp_f1 = arg0[2] * dt;
-        sp[0] = temp_f3;
-        sp[1] = base[10] + temp_f2;
-        sp[2] = base[11] + temp_f1;
-        dt = fn_80291784(temp_f1, temp_f2, temp_f3, temp_f4);
-        fn_80291B14((float *)sp, dt);
-        fn_80291B9C(&gFlareTable, (float *)sp, dt);
+        deltaX = sunDirection[0] * dt;
+        deltaY = sunDirection[1] * dt;
+        newX = base[9];
+        newX += deltaX;
+        deltaZ = sunDirection[2] * dt;
+        flarePos[0] = newX;
+        flarePos[1] = base[10] + deltaY;
+        flarePos[2] = base[11] + deltaZ;
+        dt = fn_80291784(deltaZ, deltaY, newX, deltaX);
+        fn_80291B14((float *)flarePos, dt);
+        fn_80291B9C(&gFlareTable, (float *)flarePos, dt);
     }
 }
 #pragma pop
