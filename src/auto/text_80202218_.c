@@ -379,7 +379,7 @@ void refreshModPoolAroundRequestedPos(void) {
         step = 0;
         goto test;
 loop:
-        entry = (int *)(gModpoolEntries + (slotIndex << 4));
+        entry = (int *)(gModpoolEntryTable + (slotIndex << 4));
         fn_802CE744(entry[3], 0);
         step++;
 test:
