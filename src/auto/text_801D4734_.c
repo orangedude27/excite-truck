@@ -3018,26 +3018,27 @@ extern char lbl_80338F50[];
 #pragma push
 #pragma scheduling invalid_target
 int startWorldMorphAse(void *object, int direction) {
-    int *wordFields = (int *)object;
-    float *floatFields = (float *)object;
+    struct WorldMorphAse *element = (struct WorldMorphAse *)object;
 
-    /* If the action-sequence event is in state 1, initialize its direction values and advance to state 2. */
-    if (wordFields[0xA] == 1) {
-        wordFields[7] = gFrameCount;
+    /* If the element is idle (state 1), record the start frame, copy the two
+     * blend values into fromValue/toValue (swapped when direction is 1), and
+     * advance to state 2; otherwise do nothing. Returns 1 if started. */
+    if (element->state == 1) {
+        element->startTime = gFrameCount;
         switch (direction) {
         case 0:
-            floatFields[8] = floatFields[5];
-            floatFields[9] = floatFields[6];
+            element->fromValue = element->baseValue;
+            element->toValue = element->secondValue;
             break;
         case 1:
-            floatFields[8] = floatFields[6];
-            floatFields[9] = floatFields[5];
+            element->fromValue = element->secondValue;
+            element->toValue = element->baseValue;
             break;
         default:
             Abend_Panic(lbl_80338F50, direction);
             break;
         }
-        wordFields[0xA] = 2;
+        element->state = 2;
         return 1;
     }
     return 0;
