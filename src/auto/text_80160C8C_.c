@@ -1244,33 +1244,33 @@ extern char sMandatoryParamName[];
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 s32 countMandatoryChallengeGoals(void) {
-    /* Sum countChallengeElements over all items whose virtual test against "mandatory"
-     * (sMandatoryParamName) matches, iterating indices 0..countTutorialContests()-1. */
-    register s32 itemCount;
-    register s32 total;
-    register s32 index;
-    register void *item;
-    s32 matched;
+    /* Sum countChallengeElements over every tutorial contest whose parameter
+     * table's test against "mandatory" succeeds. */
+    register s32 tutorialCount;
+    register s32 mandatoryGoalTotal;
+    register s32 contestIndex;
+    register void *contest;
+    s32 isMandatory;
 
-    itemCount = countTutorialContests();
-    total = 0;
-    index = 0;
+    tutorialCount = countTutorialContests();
+    mandatoryGoalTotal = 0;
+    contestIndex = 0;
     goto test_loop;
 loop:
-    findTutorialContest(index);
-    item = getContestSlotEntry();
+    findTutorialContest(contestIndex);
+    contest = getContestSlotEntry();
 #pragma cplusplus on
-    matched = ((Dummy_80161D50 *)*(void **)((u8 *)item + 0x20))->test(sMandatoryParamName, 0);
+    isMandatory = ((Dummy_80161D50 *)*(void **)((u8 *)contest + 0x20))->test(sMandatoryParamName, 0);
 #pragma cplusplus off
-    if (matched != 0) {
-        total += countChallengeElements(*(s32 *)item);
+    if (isMandatory != 0) {
+        mandatoryGoalTotal += countChallengeElements(*(s32 *)contest);
     }
-    index += 1;
+    contestIndex += 1;
 test_loop:
-    if (index < itemCount) {
+    if (contestIndex < tutorialCount) {
         goto loop;
     }
-    return total;
+    return mandatoryGoalTotal;
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
