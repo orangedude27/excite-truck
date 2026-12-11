@@ -2889,7 +2889,7 @@ extern s32 fn_801B2F54(s32);
 extern f32 fn_8018AE3C(void *);
 #pragma push
 #pragma processor 750
-void fn_80192F80(void *source) {
+void writeAxParamsFromSource(void *source) {
     /* Populate AX studio/state fields from source object data. */
     s32 result;
     f32 value;
