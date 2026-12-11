@@ -63,7 +63,7 @@ extern void fn_80129324(s32);
 extern void fn_80206518(void);
 extern u32 lbl_8055D3B0;
 extern u32 sTrackRoot;
-extern u8 lbl_802FBC7C[];
+extern u8 sOverlaysResName[];
 extern void loadTrackResources();
 extern void musicPreRaceSetup(void*);
 extern void fn_802103B8(void*);
@@ -359,14 +359,14 @@ void setupRaceEntryState(void* arg0, s32 arg1) {
         fn_8000AA9C(p);
         p += 0x78;
     }
-    queueResourceSetTocLoad(&lbl_802FBC7C);
+    queueResourceSetTocLoad(&sOverlaysResName);
     musicPreRaceSetup(arg0);
     fn_802103B8(arg0);
 }
 #pragma pop
 void fn_8000ABE0(void *object) {
     /* Unload the overlays resource and tear down the object's state. */
-#define sOverlaysResource lbl_802FBC7C
+#define sOverlaysResource sOverlaysResName
 
     releaseResourceSet(&sOverlaysResource);
     fn_8000AAE4(object);
