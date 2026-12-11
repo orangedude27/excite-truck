@@ -1119,7 +1119,7 @@ extern "C" void swapArchiveEndianSmall(void *unused, unsigned char *block)
 #pragma pop
 
 /* Append a source entry (at arg1+0x2C) into arg0's list at +0x34 (max 6), storing computed value. */
-extern "C" void fn_801FE3B8(void *container, void *arg1) {
+extern "C" void addSpawnerEntry(void *container, void *arg1) {
     char *source = (char *)arg1 + 0x2C;
     char *entry;
     int count;
