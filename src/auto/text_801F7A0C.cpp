@@ -2000,27 +2000,27 @@ extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
     *head = 0;
 }
 
-extern "C" void destroyStageAnimList(void **listHead) {
+/* Destroy a list of stage-animation groups: stop each group's animation player (+0x30), drop the references to its animation data (+0x34, count at +0x54), free the player and the node, then clear the head. */ extern "C" void destroyStageAnimList(void **listHead) {
     /* Destroy a linked list: tear down each node's resources/subitems, free the node, and clear the head. */
-    int index;
-    void *itemPtr;
-    void *node;
-    void *next;
+    int i;
+    void *animDataPtr;
+    void *groupNode;
+    void *nextGroup;
 
-    node = *listHead;
-    while (node != 0) {
-        next = *(void **)((char *)node + 0x68);
-        if (node != 0) {
-            startAnimPlayer(*(void **)((char *)node + 0x30), 0, gZero);
-            itemPtr = node;
-            for (index = 0; index < *(s32 *)((char *)node + 0x54); index++) {
-                releaseAnimDataRef(*(void **)((char *)itemPtr + 0x34));
-                itemPtr = (char *)itemPtr + 4;
+    groupNode = *listHead;
+    while (groupNode != 0) {
+        nextGroup = *(void **)((char *)groupNode + 0x68);
+        if (groupNode != 0) {
+            startAnimPlayer(*(void **)((char *)groupNode + 0x30), 0, gZero);
+            animDataPtr = groupNode;
+            for (i = 0; i < *(s32 *)((char *)groupNode + 0x54); i++) {
+                releaseAnimDataRef(*(void **)((char *)animDataPtr + 0x34));
+                animDataPtr = (char *)animDataPtr + 4;
             }
-            freeAnimPlayer(*(void **)((char *)node + 0x30));
-            ((void (*)(void *))fn_80128668)(node);
+            freeAnimPlayer(*(void **)((char *)groupNode + 0x30));
+            ((void (*)(void *))fn_80128668)(groupNode);
         }
-        node = next;
+        groupNode = nextGroup;
     }
     *listHead = 0;
 }
