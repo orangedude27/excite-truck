@@ -547,7 +547,7 @@ extern char lbl_802FBF80[];
 #undef sCurrentState
 }
 #pragma pop
-int fn_8000B53C(int arg0) {
+int applyAudioHookState(int arg0) {
     /* Set audio state to 0x12 and install/update AXFX hooks based on gAudioHooksEnabled;
        returns 1 if arg0 is 1, else 0. */
     ((void (*)(int))setActiveGameState)(0x12);
@@ -558,12 +558,12 @@ int fn_8000B53C(int arg0) {
 
 int handleVolumeMenuEvent(int event, int param) {
     /* Handle a UI/menu event: for event 2 with param 0x58 or 0x0D, switch to
-     * state 0x18 and install AXFX hook fn_8000B53C, returning 1; otherwise
+     * state 0x18 and install AXFX hook applyAudioHookState, returning 1; otherwise
      * apply state 1 with callbacks handleGameLoopMenuConfirm/callGameStateHandler when gAudioHooksEnabled
      * is set, or restore gGameStateIndex, and return whether event is 5. */
     if (event == 2 && (param == 0x58 || param == 0xd)) {
         ((void (*)(int))setActiveGameState)(0x18);
-        AXFXSetHooks_80210950((void *)fn_8000B53C, 0);
+        AXFXSetHooks_80210950((void *)applyAudioHookState, 0);
         return 1;
     }
     if (gAudioHooksEnabled != 0) {
