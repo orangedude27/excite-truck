@@ -1135,8 +1135,8 @@ void updateSkyPlaneMask(struct Sky *sky) {
     }
 }
 #pragma pop
-/* Fetches a byte buffer by id and byte-swaps four 4-byte words in place (big-endian to little-endian conversion for 32-bit fields). */
-/* Sun's byte-swap virtual: reverse each of the four words of the serialized param block's raw 16-byte value field (at +0x2C via fn_801F1CE8), big-endian resource to little-endian. */ void sunByteSwap(void *self, int source) {
+/* Sun's byte-swap virtual: reverse each of the four words of the serialized param block's raw 16-byte value field (at +0x2C via fn_801F1CE8), big-endian resource to little-endian. */
+void sunByteSwap(void *self, int source) {
     extern int *fn_801F1CE8(int);
     unsigned char *bytes = (unsigned char *)fn_801F1CE8(source);
     unsigned char tmp;
