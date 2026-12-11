@@ -1192,18 +1192,18 @@ extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" void* destroyRingFire(void*, void*);
 #pragma scheduling invalid_target
-extern "C" void *destroyRingFireSet(void *container, int freeStorage) {
+/* Destroys every ring fire in a ring-fire set (frees each slot's particle effect, clears the slot), resets the count at +0x138, and optionally frees the set's storage; returns the set pointer. */ extern "C" void *destroyRingFireSet(void *ringFireSet, int freeStorage) {
     /* Destroy each owned 0x9C-byte entry (count at +0x138), reset count, and optionally free storage. */
-    if (container != 0) {
-        void *entry = container;
-        int index = 0;
-        for (; index < *(int *)((char *)container + 0x138); entry = (char *)entry + 0x9C, index++) {
-            destroyRingFire(container, entry);
+    if (ringFireSet != 0) {
+        void *ring = ringFireSet;
+        int i = 0;
+        for (; i < *(int *)((char *)ringFireSet + 0x138); ring = (char *)ring + 0x9C, i++) {
+            destroyRingFire(ringFireSet, ring);
         }
-        *(int *)((char *)container + 0x138) = 0;
-        if (freeStorage > 0) fn_80128668(container);
+        *(int *)((char *)ringFireSet + 0x138) = 0;
+        if (freeStorage > 0) fn_80128668(ringFireSet);
     }
-    return container;
+    return ringFireSet;
 }
 #pragma scheduling on
 /* No-op per-frame handler for the global subsystem at gRingFireEffects, called
