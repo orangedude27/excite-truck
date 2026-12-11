@@ -256,7 +256,7 @@ struct F92Node {
     F92Node *f24;  // 0x24: next object of this object's own child chain
 };
 
-extern "C" void fn_801FA010(void **);
+extern "C" void destroyStageAnimList(void **);
 extern "C" void fn_80204020(void);
 extern "C" void freeNewArrayBlock(void *);
 extern "C" void fn_801FA0B0(void **);
@@ -1958,8 +1958,8 @@ extern "C" void fn_801F9F08(void) {
     }
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobList);
     clear__Q211J2DBloSaver19CTextureNameConnectFv((void **)&staticGobListDrawLast);
-    fn_801FA010((void **)&sStageAnimList);
-    fn_801FA010((void **)&lbl_8055EC60);
+    destroyStageAnimList((void **)&sStageAnimList);
+    destroyStageAnimList((void **)&lbl_8055EC60);
     fn_801F9A24((F92Node **)&placedObjectList);
     fn_801FA0B0((void **)&gResourceOwnerList);
     fn_801FA138((void **)&lbl_8055EC6C);
@@ -1970,7 +1970,7 @@ void EventUnInstallHandler(void *);
 void fn_80204020(void);
 void fn_80128668(void);
 void freeNewArrayBlock(void);
-extern "C" void fn_801FA010(void **);
+extern "C" void destroyStageAnimList(void **);
 void fn_801F9A24(void *);
 extern "C" void fn_801FA0B0(void **);
 void fn_801FA138(void *);
@@ -2000,7 +2000,7 @@ extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
     *head = 0;
 }
 
-extern "C" void fn_801FA010(void **listHead) {
+extern "C" void destroyStageAnimList(void **listHead) {
     /* Destroy a linked list: tear down each node's resources/subitems, free the node, and clear the head. */
     int index;
     void *itemPtr;
