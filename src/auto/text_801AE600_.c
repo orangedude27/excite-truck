@@ -14,7 +14,7 @@ extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
 extern const char lbl_803359A0[];
 extern char s_floatEpsilon[];
-extern float lbl_8055E630;
+extern float raceSpeedScale;
 extern float raceTimeMinimum;
   extern float lbl_80562558;
   extern float defaultRaceTime;
@@ -220,7 +220,7 @@ void markRaceResultTookPart(unsigned short *flags, int extra) {
     if (count > 0) {
         time = *(float *)record;
         if (time > raceTimeMinimum) {
-            speed = (lbl_8055E630 * (float)count) / time;
+            speed = (raceSpeedScale * (float)count) / time;
             *(float *)((char *)record + 4) = speed;
             *(float *)((char *)record + 4) =
                 speed * ((float)(*(short *)((char *)record + 0x18)) / (float)lbl_8055E62C);
@@ -268,7 +268,7 @@ float fn_801AE9E0(int competitorIndex, float *outValue) {
     if (outValue != 0) *outValue = defaultRaceTime;
     entry = (char *)gRaceResultTable[0] + competitorIndex * 0x1C;
     if (isRaceResultActive(entry)) {
-        if (outValue != 0) *outValue = lbl_8055E630 / *(float *)(entry + 8);
+        if (outValue != 0) *outValue = raceSpeedScale / *(float *)(entry + 8);
         return *(float *)(entry + 8);
     }
     return lbl_80562558;
@@ -276,7 +276,7 @@ float fn_801AE9E0(int competitorIndex, float *outValue) {
 
 #pragma small_data off
 extern float defaultRaceTime;
-extern float lbl_8055E630;
+extern float raceSpeedScale;
 extern float lbl_80562558;
 extern int lbl_8055E62C;
 extern double lbl_80562568;
@@ -671,7 +671,7 @@ void createRaceResultTables(Src *arg0)
 
   }
   lbl_8055E634 = 0;
-  lbl_8055E630 = lbl_80562574;
+  raceSpeedScale = lbl_80562574;
   lbl_8055E62C = -1;
   {
     char *p4 = base + 0x428;
