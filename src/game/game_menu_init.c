@@ -429,8 +429,11 @@ void ShutdownGameMenuSubsystems(void) {
     fn_8000D878(); /* Empty callback paired with static-destructor registration */
 }
 
-/* One main-loop iteration: run startup services, dispatch to the mode selected by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, else the normal game loop), then run shutdown services. */ /* One iteration of the main application loop: run startup services, dispatch to the mode chosen by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, otherwise the normal game loop), then run shutdown services. */ void AppMain(void) {
-    /* Run the main application loop iteration, dispatching to the active game/menu mode. */
+/* Application entry point and main loop: bring up the frame hook, the random/resource
+   subsystems and the game/menu subsystems, log the entry, then dispatch to the mode chosen
+   by the command-line test flags (GX test, model test, PA event menus, direct-to-track), or
+   otherwise run the menu loop. Afterwards shut the menu and resource subsystems down. */
+void AppMain(void) {
     beginFrameHook();
     initRandomAndResources();
     InitGameMenuSubsystems();
