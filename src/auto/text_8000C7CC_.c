@@ -50,7 +50,7 @@ void fn_80128668(void*);
 s32 fn_8000CCB8(void);
 void releaseMixerVolumeHandle(s32);
 
-// Externs for fn_8000CE60
+// Externs for initPauseMenuUiResources
 extern u8 lbl_802FC058[];
 extern s32 allocMixerVolumeHandle(void*);
 extern void setSoundGroupVolume(f32);
@@ -128,7 +128,7 @@ void fn_8000D048(void) {
 }
 #undef sAudioFlagD
 
-void fn_8000CE60(void) {
+void initPauseMenuUiResources(void) {
     /* Initialize pause/menu UI state and create its mixer, layout and sound resources. */
     volatile u8 *activeFlag = &audioActiveFlag;
 
@@ -149,7 +149,7 @@ void fn_8000CE60(void) {
 #pragma cplusplus on
 extern "C" void releasePauseMenuUiResources(void) {
     /* Release the mixer volume handle, save object and sound objects created by the
-     * pause/menu UI init (fn_8000CE60), then clear the audio state flags. */
+     * pause/menu UI init (initPauseMenuUiResources), then clear the audio state flags. */
     class Object {
     public:
         virtual void release(s32);
