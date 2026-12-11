@@ -734,21 +734,21 @@ void *__repair_phase_truck;
 }
 extern "C" s32 isSceneActive();
 extern "C" void Sound3D_setAuxGroup(s32, s32, s32);
-/* Forward a scene-state value to up to three child sound handlers, using aux mode 0 while a scene runs and 2 during teardown. */ extern "C" void updateCarSoundAuxGroups(void *sound) {
-    /* Propagate a state value to up to three child handlers, choosing mode 2 or 0 based on isSceneActive. */
-    void *sceneState = *(void **)((char *)sound + 4);
-    int auxIndex = *(int *)((char *)sceneState + 0x1EC);
+/* Forward the scene's aux-group index to the car's heatbeep, overheat and overheat_start
+ * sounds (CarSound +0x48/+0x4C/+0x50), using aux mode 0 while a scene runs and 2 during teardown. */ extern "C" void updateCarSoundAuxGroups(CarSound *carSound) {
+    void *scene = carSound->owner;
+    int auxIndex = *(int *)((char *)scene + 0x1EC);
     int auxMode;
     int sceneActive = isSceneActive();
     auxMode = 2;
     if (sceneActive != 0)
         auxMode = 0;
-    if (*(int *)((char *)sound + 0x48) != 0)
-        Sound3D_setAuxGroup(*(int *)((char *)sound + 0x48), auxIndex, auxMode);
-    if (*(int *)((char *)sound + 0x4C) != 0)
-        Sound3D_setAuxGroup(*(int *)((char *)sound + 0x4C), auxIndex, auxMode);
-    if (*(int *)((char *)sound + 0x50) != 0)
-        Sound3D_setAuxGroup(*(int *)((char *)sound + 0x50), auxIndex, auxMode);
+    if (carSound->heatBeep != 0)
+        Sound3D_setAuxGroup((s32)carSound->heatBeep, auxIndex, auxMode);
+    if (carSound->overheat != 0)
+        Sound3D_setAuxGroup((s32)carSound->overheat, auxIndex, auxMode);
+    if (carSound->overheatStart != 0)
+        Sound3D_setAuxGroup((s32)carSound->overheatStart, auxIndex, auxMode);
 }
 
 #pragma scheduling on
