@@ -2139,27 +2139,28 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
 #pragma pop
 
 #pragma dont_inline on
-extern "C" s32 processDeviceRequest(void *arg0, s32 arg1) {
-    /* Process an SD/request object: if open (flag8) bind driver and step via
-     * stepDeviceRequest, propagating its error; otherwise return 0xE. After processing,
-     * clear flags 2 and 8 if the operation completed (result==0) or if arg1==1. */
+extern "C" s32 processDeviceRequest(void *request, s32 finalize) {
+    /* Process a VFiPF device-request object: if it is open (flag bit 3), bind it to
+     * its driver (+4) and step it via stepDeviceRequest, propagating driver errors;
+     * a closed object returns 0xE. When the step completed (result==0) or finalize
+     * ==1 forces it, clear the busy (bit 2) and open (bit 8) flags. */
     s32 ret = 0;
     s32 drvRet;
-    if (*(u32 *)arg0 & 8) {
-        drvRet = bindRequestToDevice(*(void **)((u8 *)arg0 + 4), (s32)arg0);
+    if (*(u32 *)request & 8) {
+        drvRet = bindRequestToDevice(*(void **)((u8 *)request + 4), (s32)request);
         if (drvRet != 0) {
             return drvRet;
         }
-        drvRet = stepDeviceRequest(*(void **)((u8 *)arg0 + 4), arg1);
+        drvRet = stepDeviceRequest(*(void **)((u8 *)request + 4), finalize);
         if (drvRet != 0) {
             ret = drvRet;
         }
     } else {
         ret = 0xE;
     }
-    if ((ret == 0) || ((u32)arg1 == 1U)) {
-        *(u32 *)arg0 &= ~2U;
-        *(u32 *)arg0 &= ~8U;
+    if ((ret == 0) || ((u32)finalize == 1U)) {
+        *(u32 *)request &= ~2U;
+        *(u32 *)request &= ~8U;
     }
     return ret;
 }
