@@ -9222,9 +9222,11 @@ extern "C" char lbl_8033DC58[];
 extern "C" void *lbl_8033DEAC[];
 #pragma pop
 
-/* Constructs the SW2 movie widget: runs the base layout constructor, installs gMovieWidgetVTable, attaches an external animation handle (movieId) or allocates and initializes an owned 0x18-byte "SW2Movie" animation state (owned flag at +0x248), then loads the animation from the layout's name at +0x40. */ extern "C" void *initMovieWidget(void *widget, void *layout, s32 movieId) {
-    /* Initialize a movie widget, attaching an external movie handle or creating and
-     * owning one, then bind it to data at q+0x40. */
+/* Constructs the SW2 movie widget: runs the base layout constructor, installs
+ * gMovieWidgetVTable, attaches an external animation handle (movieId) or
+ * allocates and initializes an owned 0x18-byte "SW2Movie" animation state
+ * (owned flag at +0x248), then loads the animation from the layout's name at +0x40. */
+extern "C" void *initMovieWidget(void *widget, void *layout, s32 movieId) {
     s32 anim;
     constructUiWidgetFromLayout();
     *(s32 *)((u8 *)widget + 0x244) = 0;
