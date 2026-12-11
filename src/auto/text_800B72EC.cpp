@@ -234,7 +234,7 @@ extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 extern u32 lbl_8055DDE0;
 extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" void fn_800D120C(void *, void *, s32);
-extern "C" u8 lbl_802F3408[];
+extern "C" u8 lowBitMasks[];
 extern "C" void fn_800B78F4(void *, void *);
 extern "C" s32 WPADSetSamplingCallback(s32, void *);
 extern "C" s32 fn_800A4B9C(u16 *, u16 *, s32);
@@ -5924,7 +5924,7 @@ extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
     {
       take = remaining;
     }
-    piece = lbl_802F3408[bitsInByte] & data[0];
+    piece = lowBitMasks[bitsInByte] & data[0];
     piece >>= bitsInByte - take;
     result = (s16) (result | (piece << (remaining - take)));
     bitsInByte -= take;
@@ -5935,11 +5935,11 @@ extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
   return result;
 }
 
-extern "C" u8 lbl_802F3408[];
+extern "C" u8 lowBitMasks[];
 extern "C" s32 readBitsMSBFirst(const u8 *data, s32 bitCount, u32 *bitOffset) {
     /* Read bitCount bits MSB-first from data at *bitOffset (a byte index wrapped
      * to 8 KiB), advance the offset, and return the bits packed into a u16.
-     * lbl_802F3408[n] is the low-n-bits mask (0x00, 0x01, 0x03, ... 0xFF). */
+     * lowBitMasks[n] is the low-n-bits mask (0x00, 0x01, 0x03, ... 0xFF). */
     register s32 bitsLeft = bitCount;
     register s32 take;
     register u16 value = 0;
@@ -5963,7 +5963,7 @@ extern "C" s32 readBitsMSBFirst(const u8 *data, s32 bitCount, u32 *bitOffset) {
         take = bitsInByte;
         if ((u32)bitsLeft < (u32)bitsInByte)
             take = bitsLeft;
-        piece = data[byteIndex] & lbl_802F3408[bitsInByte];
+        piece = data[byteIndex] & lowBitMasks[bitsInByte];
         piece >>= bitsInByte - take;
         value = (u16)(value | (piece << (bitsLeft - take)));
         bitsInByte -= take;

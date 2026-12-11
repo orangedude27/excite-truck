@@ -234,7 +234,7 @@ extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
 extern u32 lbl_8055DDE0;
 extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" void fn_800D120C(void *, void *, s32);
-extern "C" u8 lbl_802F3408[];
+extern "C" u8 lowBitMasks[];
 extern "C" void fn_800B78F4(void *, void *);
 extern "C" s32 WPADSetSamplingCallback(s32, void *);
 extern "C" s32 fn_800A4B9C(u16 *, u16 *, s32);
@@ -6709,7 +6709,7 @@ extern "C" s16 fn_800BDD7C(s32 arg0, s32 arg1, s32 *arg2);
 extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 
 
-extern "C" u8 lbl_802F3408[];
+extern "C" u8 lowBitMasks[];
 extern "C" s32 readBitsMSBFirst(const u8 *data, s32 bitCount, u32 *bitOffset);
 
 
