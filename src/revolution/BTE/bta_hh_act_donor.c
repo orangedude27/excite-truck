@@ -602,7 +602,7 @@ void bta_hh_maint_dev_act(tBTA_HH_DEV_CB *p_cb, tBTA_HH_DATA *p_data)
 	(*bta_hh_cb.p_cback)(p_dev_info->sub_event, (tBTA_HH *)&dev_info);
 }
 
-void bta_hh_get_acl_q_info(void)
+/* Gathers the ACL transmit-queue stats for every connected HID device and reports them via the BTA_HH_GET_ACL_Q_EVT callback. */ void bta_hh_get_acl_q_info(void)
 {
 	tBTA_HH_ACL_QUEUE_INFO get_queue_info;
 	tBTA_HH_DEV_CB *p_cb;
