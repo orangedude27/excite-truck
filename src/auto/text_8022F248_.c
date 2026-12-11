@@ -6,7 +6,7 @@
 /* --- Named overlay quads -------------------------------------------
  * A list of 0xB4-byte textured quads hangs off lbl_8055F014: createOverlayQuad
  * creates one from a texture name, fn_8022F2FC finds it by name,
- * addBackgroundQuad/fn_8022F77C add and remove list nodes, and drawOverlayQuad draws
+ * addBackgroundQuad/removeBackgroundQuad add and remove list nodes, and drawOverlayQuad draws
  * one.  gCurrentQuad holds the "current" settings a quad is copied in and
  * out of (setCurrentOverlayQuad / copyCurrentOverlayQuad).
  */
@@ -50,7 +50,7 @@ typedef struct OverlayQuad {
 
 /* One node of the background-quad list whose head is lbl_8055F014; the allocator
  * tag lbl_803403CC names these "gBack tracker".  addBackgroundQuad links a node in at
- * the end, fn_8022F77C unlinks one by payload and frees it. */
+ * the end, removeBackgroundQuad unlinks one by payload and frees it. */
 typedef struct QuadNode {
     void *payload;         /* 0x00: the OverlayQuad this node tracks */
     s32 refCount;          /* 0x04: 1 while the node is on the list */
@@ -154,7 +154,7 @@ void transformPoint(void *, void *, int);
 /* Append one background overlay quad to the tracker list gBackQuadList: allocate
  * a 0xC-byte "gBack tracker" node (lbl_803403CC), link it at the end of the list
  * and initialize it as {payload = quad, refCount = 1, next = 0}.  A NULL quad is
- * ignored; createOverlayQuad calls this for every new quad and fn_8022F77C
+ * ignored; createOverlayQuad calls this for every new quad and removeBackgroundQuad
  * unlinks the node again when the quad goes away. */
 void addBackgroundQuad(OverlayQuad *quad) {
     QuadNode *node;
@@ -340,7 +340,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
 /* Forget one background overlay quad: unlink the "gBack tracker" node whose
  * payload is this quad from the global list (lbl_8055F014), panicking if the
  * quad was never tracked, then clear the node and free it. */
-void fn_8022F77C(OverlayQuad *quad) {
+void removeBackgroundQuad(OverlayQuad *quad) {
     struct QuadNode { void *payload; int refCount; struct QuadNode *next; };
     struct QuadNode *prev = 0;
     struct QuadNode *node = lbl_8055F014;
@@ -363,7 +363,7 @@ void fn_8022F824(void *quad) {
      * quad. */
     setCurrentOverlayQuad();
     releaseTextureRef(*(int *)((char *)quad + 0x30));
-    fn_8022F77C(quad);
+    removeBackgroundQuad(quad);
     fn_80128668(quad);
 }
 
