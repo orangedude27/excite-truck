@@ -117,8 +117,8 @@ extern "C" void fn_8001880C(void)
 
 #pragma cplusplus reset
 #pragma scheduling invalid_target
-/* Look up a car-stats record by chassis name (stricmp) in sCarStatsRecords; panic and
- * return 0 if not found. */
+/* Look up a 0x2C-byte car-stats record by chassis name (stricmp) in sCarStatsRecords;
+ * panic and return 0 if not found. */
 s32 findCarStatsRecord(const char *chassisName) {
     s32 offset = 0;
     s32 index = 0;
