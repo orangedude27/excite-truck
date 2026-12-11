@@ -64,7 +64,7 @@ extern void *gAxfxAllocHook;
 extern void *gAxfxFreeHook;
 extern void dispatchBgTasksOnAlarm(void*);
 extern void dispatchBgTasksIfDue(void*);
-extern s32 fn_8011A7CC(DVDFileInfo *);
+extern s32 dvdStreamPoll(DVDFileInfo *);
 extern s32 OSDisableInterrupts(void);
 void fn_80127440(void*);
 extern void fn_80127398(s32);
@@ -2697,7 +2697,7 @@ typedef struct DvdStream {
     void *read;            /* 0x04 fn_8011A8FC: read the next bytes of the stream */
     void *roundSize;       /* 0x08 fn_8011AC04: round a read size up to a 32 KiB block */
     void *setBuffer;       /* 0x0C fn_8011AC10: give the stream its ring buffer */
-    void *poll;            /* 0x10 fn_8011A7CC: pump the drive and report the stream state */
+    void *poll;            /* 0x10 dvdStreamPoll: pump the drive and report the stream state */
     void *close;           /* 0x14 fn_8011AC84 */
     void *setPause;        /* 0x18 fn_8011A870 */
     char pad_1C[4];
@@ -2929,7 +2929,7 @@ read_valid:
     goto done;
 }
 
-s32 fn_8011A7CC(DVDFileInfo *fileInfo) {
+s32 dvdStreamPoll(DVDFileInfo *fileInfo) {
     /* Check DVD drive state for this file: return 0 if an operation/error is
      * already flagged (+0x20/+0x50), on status 0 invoke dvdStreamQueueRead, on certain
      * error statuses set the error flag at +0x20, and return the value at +0x24. */
@@ -2977,7 +2977,7 @@ s32 fn_8011A870(void *stream, s32 flags) {
         if ((u32)p[0x50 / 4] == 1U)
             p[0x50 / 4] = 0;
         if (flags & 0x80000000)
-            fn_8011A7CC(stream);
+            dvdStreamPoll(stream);
     }
     result = p[0x50 / 4];
     return result;
@@ -3157,7 +3157,7 @@ extern u32 fn_8011A388(void*, s32, s32, u32);
 extern u32 fn_8011A8FC(void *, s32, s32, void *, u32);
 extern s32 fn_8011AC04(s32, s32);
 extern void fn_8011AC10(void*, s32, s32, s32, s32);
-extern s32 fn_8011A7CC(DVDFileInfo*);
+extern s32 dvdStreamPoll(DVDFileInfo*);
 extern void fn_8011AC84(void*);
 extern s32 fn_8011A870(void*, s32);
 s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
@@ -3205,7 +3205,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     ((void**)arg0)[1] = fn_8011A8FC;
     ((void**)arg0)[2] = fn_8011AC04;
     ((void**)arg0)[3] = fn_8011AC10;
-    ((void**)arg0)[4] = fn_8011A7CC;
+    ((void**)arg0)[4] = dvdStreamPoll;
     ((void**)arg0)[5] = fn_8011AC84;
     ((void**)arg0)[6] = fn_8011A870;
     return 1;
