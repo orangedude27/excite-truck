@@ -369,6 +369,11 @@ Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
         if (tevStageNum) {
             SetTevStageNum(tevStageNum);
 
+            /* The 16-byte memberwise copy below is the compiler-generated
+             * TevStage::operator= (__as__Q36nw4hbm3lyt8TevStage..., 0x800D8890).
+             * It has no explicit C here: MWCC refuses an out-of-class definition
+             * of the implicit operator= ("object redefined"), and the in-class
+             * form would require editing the shared header types.h. */
             TevStage* tevStages = GetTevStageAry();
             const TevStage* pResTevStg = detail::ConvertOffsToPtr<TevStage>(pRes, resOffs);
             for (int i = 0; i < tevStageNum; i++) {
