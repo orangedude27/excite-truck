@@ -38,7 +38,7 @@ extern s32 fn_80011A5C(s32);
 extern s32 fn_801B84A4(s32);
 extern s32 fn_80230DA0(void);
 extern void releaseArtSet(s32);
-extern u8 lbl_802FB478[];
+extern u8 resultsOverlayVTable[];
 extern u8 lbl_8034EE84[0x100];
 extern u8 lbl_8055F024;
 
@@ -567,7 +567,7 @@ extern "C" void fn_80005C88(void) {
     } else {
         object_8 = operatorNew(0x20, (const char *)(strings + 0x148));
         if (object_8 != 0) {
-            *(void **)object_8 = lbl_802FB478;
+            *(void **)object_8 = resultsOverlayVTable;
             *(void **)((u8 *)object_8 + 0x14) = ArtSetGet(lbl_802FB65C);
             *(void **)((u8 *)object_8 + 0x18) = ArtSetGet(lbl_802FB650);
             *(void **)((u8 *)object_8 + 0x1C) = createSaveObject(lbl_802FB640);
@@ -1941,7 +1941,7 @@ void *fn_800079E4(void) {
 
 #pragma cplusplus on
 /* Destructor: install vtable, destroy owned child object, release two ref-counted resources, and optionally free this object. */
-/* ResultsOverlay destructor (vtable lbl_802FB478, slot +0x08): restore the vtable, delete the owned child at +0x1C with deleting flag 1, release the art sets at +0x18 and +0x14, and free this object when deletingFlag > 0. */ extern "C" void *destroyResultsOverlay(void *self, s32 deletingFlag) {
+/* ResultsOverlay destructor (vtable resultsOverlayVTable, slot +0x08): restore the vtable, delete the owned child at +0x1C with deleting flag 1, release the art sets at +0x18 and +0x14, and free this object when deletingFlag > 0. */ extern "C" void *destroyResultsOverlay(void *self, s32 deletingFlag) {
     class Entry {
     public:
         virtual void destroy(s32);
@@ -1949,7 +1949,7 @@ void *fn_800079E4(void) {
     void *ownedChild;
     if (self != 0) {
         ownedChild = *(void **)((u8 *)self + 0x1C);
-        *(void **)self = (void *)lbl_802FB478;
+        *(void **)self = (void *)resultsOverlayVTable;
         if (ownedChild != 0) {
             if (ownedChild != 0) {
                 ((Entry *)ownedChild)->destroy(1);
@@ -1974,7 +1974,7 @@ s32 fn_80007A84(s32 object, s32 shouldDestroy) {
 }
 
 #pragma cplusplus on
-/* ResultsOverlay init (vtable slot 0x1C of lbl_802FB478): calls v5 (fn_800060A0) to
+/* ResultsOverlay init (vtable slot 0x1C of resultsOverlayVTable): calls v5 (fn_800060A0) to
  * clear the DSP-init flag and the overlay's state word, picks a display mode from the
  * session's player count (3 with more than one player) or the scene-state word (2 for
  * scenes 0x180201/0x180302/0x180303/0x180304, else 1), clears the field at +0x8, sets
