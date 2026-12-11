@@ -138,7 +138,7 @@ extern s32 isSceneActive(void);
 extern void fn_801796EC(s32, void *, s32);
 extern void fn_8018A120(void *);
 extern void dispatchChallengeSubTask(s32, s32, s32);
-extern void fn_80206750(void *, s32, s32);
+extern void Sound3D_setAuxGroup(void *, s32, s32);
 static inline void Transform801533E8(f32 *dst, const f32 *src, const f32 *m) {
     if (dst == src) {
         f32 x = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
@@ -5074,7 +5074,7 @@ extern "C" void fn_80154754(u8 *self) {
         kind = 2;
         if (tmp) kind = 0;
         if (*(void **)(owner + 0x125C)) {
-            fn_80206750(*(void **)(owner + 0x125C), *(s32 *)(owner + 0x1268), kind);
+            Sound3D_setAuxGroup(*(void **)(owner + 0x125C), *(s32 *)(owner + 0x1268), kind);
         }
         c.slot[0xA8C] = c.zero;
         c.slot[0xA8D] = c.one;
@@ -5083,7 +5083,7 @@ extern "C" void fn_80154754(u8 *self) {
         kind = 2;
         if (tmp) kind = 0;
         if (*(void **)(c.slot + 0xA90)) {
-            fn_80206750(*(void **)(c.slot + 0xA90), *(s32 *)(c.slot + 0x9E4), kind);
+            Sound3D_setAuxGroup(*(void **)(c.slot + 0xA90), *(s32 *)(c.slot + 0x9E4), kind);
         }
     }
     c.i = c.zero;
@@ -5540,7 +5540,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
             if (value > threshold) {
                 manager=*(u8 **)(k.self+0x444);
                 if (manager) {
-                    fn_80206750(manager,k.index,0);
+                    Sound3D_setAuxGroup(manager,k.index,0);
                     manager=*(u8 **)(k.self+0x444);
                     manager[0x49]=1; manager[0x4B]=0; manager[0x4A]=0;
                 }
@@ -5583,7 +5583,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                     tmp=isSceneActive();
                     kind=2;
                     if (tmp) kind=0;
-                    fn_80206750(*(u8 **)(k.self+0x448),k.index,kind);
+                    Sound3D_setAuxGroup(*(u8 **)(k.self+0x448),k.index,kind);
                     manager=*(u8 **)(k.self+0x448);
                     manager[0x49]=1; manager[0x4B]=0; manager[0x4A]=0;
                 }

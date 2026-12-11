@@ -733,7 +733,7 @@ void *__repair_phase_truck;
     }
 }
 extern "C" s32 isSceneActive();
-extern "C" void fn_80206750(s32, s32, s32);
+extern "C" void Sound3D_setAuxGroup(s32, s32, s32);
 /* Forward a scene-state value to up to three child sound handlers, using aux mode 0 while a scene runs and 2 during teardown. */ extern "C" void updateCarSoundAuxGroups(void *sound) {
     /* Propagate a state value to up to three child handlers, choosing mode 2 or 0 based on isSceneActive. */
     void *sceneState = *(void **)((char *)sound + 4);
@@ -744,11 +744,11 @@ extern "C" void fn_80206750(s32, s32, s32);
     if (sceneActive != 0)
         auxMode = 0;
     if (*(int *)((char *)sound + 0x48) != 0)
-        fn_80206750(*(int *)((char *)sound + 0x48), auxIndex, auxMode);
+        Sound3D_setAuxGroup(*(int *)((char *)sound + 0x48), auxIndex, auxMode);
     if (*(int *)((char *)sound + 0x4C) != 0)
-        fn_80206750(*(int *)((char *)sound + 0x4C), auxIndex, auxMode);
+        Sound3D_setAuxGroup(*(int *)((char *)sound + 0x4C), auxIndex, auxMode);
     if (*(int *)((char *)sound + 0x50) != 0)
-        fn_80206750(*(int *)((char *)sound + 0x50), auxIndex, auxMode);
+        Sound3D_setAuxGroup(*(int *)((char *)sound + 0x50), auxIndex, auxMode);
 }
 
 #pragma scheduling on

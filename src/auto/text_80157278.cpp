@@ -3676,7 +3676,7 @@ extern "C" s32 fn_8015CE48(void) {
 }
 
 extern "C" s32 isSceneActive(void);
-extern "C" void fn_80206750(void*, s32, s32);
+extern "C" void Sound3D_setAuxGroup(void*, s32, s32);
 extern "C" void resetBonusTracker(Unk801577F0* tracker) {
     /* Reset a bonus tracker: clear the counters and value of every 0x38-byte score
      * record, zero the timer/multiplier counters (keeping one multiplier step),
@@ -3711,7 +3711,7 @@ extern "C" void resetBonusTracker(Unk801577F0* tracker) {
     s32 auxGroup = 2;
     if (sceneActive != 0) auxGroup = 0;
     if (*(void**)((u8*)tracker + 0x278) != 0)
-        fn_80206750(*(void**)((u8*)tracker + 0x278), *(s32*)((u8*)tracker + 0x274), auxGroup);
+        Sound3D_setAuxGroup(*(void**)((u8*)tracker + 0x278), *(s32*)((u8*)tracker + 0x274), auxGroup);
 }
 
 // The dash bonus tracker.  Like the other bonus trackers it owns a table of

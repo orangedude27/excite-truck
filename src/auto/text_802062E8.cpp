@@ -182,7 +182,7 @@ extern "C" void fn_80206454(void) {
 }
 
 extern "C" void setSoundGroupCount(void *soundGroupCount) {
-    /* Set the number of scene sound-group table entries searched by fn_80206750 (carried as a pointer value). */
+    /* Set the number of scene sound-group table entries searched by Sound3D_setAuxGroup (carried as a pointer value). */
     gSoundGroupCount = soundGroupCount;
 }
 
@@ -417,7 +417,7 @@ extern "C" void *fn_802066C8(void *object, u32 shouldFree) {
  * Either way the dirty flag goes up, so the next update (Sound3D_flushQueuedMix) hands the
  * flags to the VoiceSnd, which passes them to the mixer.
  */
-extern "C" void fn_80206750(void *sound, int soundIndex, int enable) {
+extern "C" void Sound3D_setAuxGroup(void *sound, int soundIndex, int enable) {
     /* The two Sound3D fields written here; the class is laid out below. */
     #define auxFlags (*(int *)((char *)sound + 0x14))
     #define auxFlagsDirty (*(unsigned char *)((char *)sound + 0x4F))
@@ -1039,7 +1039,7 @@ extern "C" void *initSoundDash(void *object, int soundName, int soundClass, int 
     initSoundObject(self, soundName, soundClass);
     *(int *)((char *)self + 0x10) = soundIndex;
     *(void **)self = &soundDashVtable;
-    fn_80206750(self, soundIndex, enableAux);
+    Sound3D_setAuxGroup(self, soundIndex, enableAux);
     return self;
 }
 
