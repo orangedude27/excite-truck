@@ -1436,7 +1436,7 @@ int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *sel
     return self;
 }
 
-extern void fn_801E7890(void);
+extern void addDrawListVertexThunk(void);
 #pragma scheduling invalid_target
 int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float farg2, float farg3, float farg4)
 {
@@ -1492,7 +1492,7 @@ int fn_802C9E94(void *arg0, int arg1, int arg2, float farg0, float farg1, float 
       }
     }
   }
-  ((void (*)(void *, int, int, float, float, float, float, float)) fn_801E7890)(state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
+  ((void (*)(void *, int, int, float, float, float, float, float)) addDrawListVertexThunk)(state->callback, arg1, arg2, farg0, farg1, farg2, farg3, farg4);
   old_count = state->count;
   state->count = old_count + 1;
   return old_count;
