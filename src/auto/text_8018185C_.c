@@ -512,7 +512,7 @@ void fn_80181EAC(int object) {
     if ((currentValue > randomUpper) && (currentValue > randomLower))
         carStateFadeColors(object, currentValue - randomLower);
 }
-void initVehicleAndAudioState(void) {
+/* Car-system init: clear the car count, store the AXFX LFO mode, initialize the vehicle pools and car tables, then reset the related flags. */ void initVehicleAndAudioState(void) {
     /* Reset vehicle/audio state, read AXFX LFO config mode, and initialize related subsystems. */
     unsigned int lfoConfig = *(unsigned int *)((unsigned char *)__AXFXGetLfoSinTable_801769CC() + 4);
     unsigned int lfoMode = (lfoConfig >> 19) & 1;
