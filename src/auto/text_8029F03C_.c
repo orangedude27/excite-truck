@@ -84,7 +84,7 @@ extern int operatorNewArray(int, void *);
 extern int Event_RegisterHandler(void *, int);
 extern char lbl_80349810[];
 extern unsigned char lbl_804B7770[];
-extern int lbl_8055F818;
+extern int gEmitterNameCount;
 extern void *memset(void *, int, unsigned int);
 extern void drawModPoolWaveModels(void);
 extern void fn_802C92D0(void);
@@ -104,7 +104,7 @@ void initEffectSystem(void) {
      * group, register the two effect event handlers (types 10 and 11), and allocate the
      * per-view screen-rect table ("fsrecttab"). Counterpart of the shutdown fn_8029F0D0. */
 #define trackEffectCount gTrackEffectCount
-#define emitterNameCount lbl_8055F818
+#define emitterNameCount gEmitterNameCount
 #define emitterNameTable lbl_804B7770
 #define effectNameTable  lbl_804B6E70
 #define initTrackEffects registerTrackEffectObjects
@@ -627,12 +627,12 @@ done:
     int *allocator;
     Obj *obj = (Obj *)arg0;
 
-    foundId = lbl_8055F818;
+    foundId = gEmitterNameCount;
     tableCursor = (char *)lbl_804B7770;
     allocator = gEmitterRecordAllocator;
     entry = *(unsigned char **)allocator + allocator[1]++ * 0x34;
     idCursor = tableCursor;
-    for (i = 0; i < lbl_8055F818; i++) {
+    for (i = 0; i < gEmitterNameCount; i++) {
         if (strcmp(tableCursor, obj->name(lbl_8055CB50)) == 0)
             foundId = *(int *)(idCursor + 0x20);
         tableCursor += 0x24;
@@ -665,14 +665,14 @@ done:
 
     invalidateIndex(entry + 0x2c);
 
-    if (foundId == lbl_8055F818) {
+    if (foundId == gEmitterNameCount) {
         const char *src;
         int n;
         char *dst;
         unsigned char c;
-        *(int *)(lbl_804B7770 + lbl_8055F818 * 0x24 + 0x20) = foundId;
+        *(int *)(lbl_804B7770 + gEmitterNameCount * 0x24 + 0x20) = foundId;
         src = obj->name(lbl_8055CB50);
-        dst = (char *)lbl_804B7770 + lbl_8055F818 * 0x24;
+        dst = (char *)lbl_804B7770 + gEmitterNameCount * 0x24;
         n = 0x20;
         goto copy;
     dec:
@@ -685,7 +685,7 @@ done:
         *dst++ = c;
         if ((signed char)c != 0) goto dec;
     done:
-        lbl_8055F818++;
+        gEmitterNameCount++;
     }
 }
 #pragma cplusplus off
