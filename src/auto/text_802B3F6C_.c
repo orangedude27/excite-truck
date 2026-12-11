@@ -115,7 +115,7 @@ void fn_802B4004(void) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void *findSkagbagRadItem(void *arg0) {
+/* Return the first list element named "skagbag" (isSkagbagItem) whose check("rad") returns 1, or NULL. */ extern "C" void *findSkagbagRadItem(void *list) {
     /* Find the first list element whose name matches sSkagbagName (via
      * isSkagbagItem) and whose check(&sRadName "rad") returns 1. */
     class Object {
@@ -153,22 +153,22 @@ extern "C" void *findSkagbagRadItem(void *arg0) {
         virtual void f21();
         virtual void *get(int);
     };
-    void *p;
-    int i = 0;
+    void *item;
+    int index = 0;
 
     goto get_next;
 check:
-    if (isSkagbagItem(p) != 0) {
-        if (((Object *)p)->check(&sRadName) == 1)
+    if (isSkagbagItem(item) != 0) {
+        if (((Object *)item)->check(&sRadName) == 1)
             goto done;
     }
-    i += 1;
+    index += 1;
 get_next:
-    p = ((List *)arg0)->get(i);
-    if (p != 0)
+    item = ((List *)list)->get(index);
+    if (item != 0)
         goto check;
 done:
-    return p;
+    return item;
 }
 #pragma dont_inline off
 #pragma cplusplus reset
