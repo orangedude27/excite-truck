@@ -77,7 +77,7 @@ extern f32 lbl_8056329C;
 extern f32 lbl_805632A0;
 extern f32 lbl_80563290;
 extern u8 gMusicEnabled;
-extern s8 lbl_8055EDD4;
+extern s8 gMusicSlotLoaded;
 extern s32 lbl_804892C0[];
 extern s32 lbl_8055B560;
 extern char lbl_8055B568;
@@ -97,7 +97,7 @@ extern char lbl_8055B568;
     slot = lbl_804892C0;
     i = 0;
     name = &lbl_8055B560;
-    flag = &lbl_8055EDD4;
+    flag = &gMusicSlotLoaded;
     do {
         if (*slot != 0) {
             stopMusicSound((void *)*slot);
@@ -182,7 +182,7 @@ void updateMusicPlayback(void) {
         slot = lbl_804892C0;
         one = lbl_8056329C;
         i = 0;
-        flag = (u8 *)&lbl_8055EDD4;
+        flag = (u8 *)&gMusicSlotLoaded;
         name = &lbl_8055B560;
         zero = 0;
         do {
@@ -304,7 +304,7 @@ extern const char lbl_8055B588;
 void startUIMusic(void) {
 #define SONG_PATH_FMT   lbl_8055B568  /* "%s.sng" */
 #define SONG_IDS        lbl_8055B560  /* the two song ids, walked as an array */
-#define LOADED_FLAGS    lbl_8055EDD4  /* per-track "toc loaded" byte, walked as an array */
+#define LOADED_FLAGS    gMusicSlotLoaded  /* per-track "toc loaded" byte, walked as an array */
 #define PLAYBACK_ON     gMusicEnabled  /* u8: UI music playback enabled */
 #define ACTIVE_SONG_ID  lbl_8055EDE0  /* id of the track now playing (0 = none) */
 #define SONG_CB_NAME    lbl_8055B588  /* "music": name of the update callback */
