@@ -35,7 +35,7 @@ extern void getEventPathStatusText(long, char *, long);
 long getCurrentIdentSlot(void);
 void *fn_8001BB58(long, long, long, long);
 long operatorNew(long, char *);
-void *fn_8027C41C(void *, long);
+void *initEventPathRegistry(void *, long);
 long fn_8027C4B4(long, long);
 extern long lbl_8055F658;
 extern char sGradeTableProp[];
@@ -1261,7 +1261,7 @@ fetch_outer:
 #pragma cplusplus reset
 extern void fn_8027C2B8();
 #pragma scheduling on
-void *fn_8027C41C(void *registry, long context) {
+void *initEventPathRegistry(void *registry, long context) {
     /* Initialize a career/challenge event registry: set up its self-pointer,
      * capacities, inner and outer arrays/counters, then register the
      * "ep_career.val" and "ep_chal.val" data sets. */
@@ -1332,7 +1332,7 @@ void acquireEventPathOracle(long context) {
     if (gEventPathOracle == 0) {
         oracle = operatorNew(0xB020, lbl_80347B68);
         if (oracle != 0)
-            oracle = ((long (*)(long, long))fn_8027C41C)(oracle, context);
+            oracle = ((long (*)(long, long))initEventPathRegistry)(oracle, context);
         gEventPathOracle = oracle;
         lbl_8055F658 = 1;
     } else {
