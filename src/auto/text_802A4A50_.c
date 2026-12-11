@@ -106,7 +106,7 @@ s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055F8A4;
 extern f32 lbl_80564840, lbl_80564844;
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_80564888;
-void fn_802A6234();
+void randomizeSpawnPoints();
 void appendSampleVector(void *, f32 *);
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898, lbl_805648AC, lbl_805648B0;
@@ -862,7 +862,7 @@ void fn_802A5C1C(void *emitter) {
     *(f32 *)((u8 *)emitter + 0x58) = zero;
     *(f32 *)((u8 *)emitter + 0x18) = zero;
     *(f32 *)((u8 *)emitter + 0x14) = zero;
-    fn_802A6234(emitter);
+    randomizeSpawnPoints(emitter);
     generateParticlePoints(emitter);
 }
 #pragma opt_propagation reset
@@ -1029,7 +1029,7 @@ void fn_802A5FE4(void *arg0) {
         DrawList_endOverlayPass();
     }
 }
-void fn_802A6234(void *arg0) {
+void randomizeSpawnPoints(void *arg0) {
     /* Initialize 8 XYZ float triplets at offsets 0x5C.. with random values in [-0.1, 0.1]. */
     f32 randomZ;
     f32 randomY;
@@ -1520,33 +1520,37 @@ void fn_802A6F70(void *arg0, void *arg1) {
     f32 zVelocity;
     f32 xBase;
     f32 yBase;
-    f32 zBase;
     f32 radiusBase;
     u8 *out;
     s32 offset;
     s32 count;
+    f32 temp;
     divisor = fn_802C9A50();
     dt = *(f32 *)((u8 *)arg0 + 0x14);
     speed = dt / divisor;
     scale = lbl_805648C0 * fn_802A4AD4();
+    temp = *(f32 *)((u8 *)arg0 + 0x3C) * scale;
     offset = 0;
     xVelocity = *(f32 *)((u8 *)arg0 + 0x38) * scale;
     count = 0;
     xBase = *(f32 *)((u8 *)arg1 + 0);
-    yVelocity = *(f32 *)((u8 *)arg0 + 0x3C) * scale;
+    yVelocity = temp;
     yBase = *(f32 *)((u8 *)arg1 + 4);
     zVelocity = *(f32 *)((u8 *)arg0 + 0x40) * scale;
     offsetVec.x = xBase + xVelocity;
-    zBase = *(f32 *)((u8 *)arg1 + 8);
+    xVelocity = *(f32 *)((u8 *)arg1 + 8);
     offsetVec.y = yBase + yVelocity;
     out = *(u8 **)arg0;
-    offsetVec.z = zBase + zVelocity;
+    offsetVec.z = xVelocity + zVelocity;
     radiusBase = lbl_805648B0;
     goto check;
 loop:
-    pointVec.x = *(f32 *)(offset + *(u8 **)arg0) + offsetVec.x;
-    pointVec.y = *(f32 *)(offset + *(u8 **)arg0 + 4) + offsetVec.y;
-    pointVec.z = *(f32 *)(offset + *(u8 **)arg0 + 8) + offsetVec.z;
+    {
+        u8 *pointBase = *(u8 **)arg0;
+        pointVec.x = *(f32 *)(offset + (s32) pointBase) + offsetVec.x;
+        pointVec.y = *(f32 *)(pointBase + offset + 4) + offsetVec.y;
+        pointVec.z = *(f32 *)(pointBase + offset + 8) + offsetVec.z;
+    }
     if (pointVec.z > *(f32 *)((u8 *)arg0 + 0x18) &&
         pointVec.z < *(f32 *)((u8 *)arg0 + 0x1C) &&
         pointVec.x * pointVec.x < (radiusBase + pointVec.z * speed) *
@@ -1558,8 +1562,8 @@ loop:
         *(f32 *)(out + 8) = pointVec.z;
         out += 0xC;
     }
-    offset += 0xC;
     count++;
+    offset += 0xC;
 check:
     if (count < *(s32 *)((u8 *)arg0 + 4)) goto loop;
     *(s32 *)((u8 *)arg0 + 4) =
