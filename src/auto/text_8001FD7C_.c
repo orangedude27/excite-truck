@@ -108,7 +108,7 @@ struct lbl_8035BAE4_t {
 extern struct lbl_8035BAE4_t gTipsLoadingText;
 struct lbl_8035BAF0_t { float f0; int f4; int f8; };
 extern struct lbl_8035BAF0_t lbl_8035BAF0;
-extern char lbl_802FE1C0[0x100];
+extern char gLoadingTextPath[0x100];
 int KERNEL_GetTimeMs(void);
 extern int lbl_8055D630;
 extern int lbl_8055D634;
@@ -1280,7 +1280,7 @@ void shutdownTipsOverlay(void) {
 void drawTipsLoadingText(int arg0) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
     if ((char)lbl_8055D670 == 0) {
-        initLocalizedMessage(&gTipsLoadingText, &lbl_802FE1C0);
+        initLocalizedMessage(&gTipsLoadingText, &gLoadingTextPath);
         lbl_8055D670 = 1;
     }
     if (gTipsLoadingText.unk_8 != cacheGeneration) {
