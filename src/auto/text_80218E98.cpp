@@ -1566,12 +1566,15 @@ extern "C" void drawArtWidget(void *widget)
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033F3B0[];
 extern "C" u8 lbl_8033F434[];
-/* Initialize an object: run base setup, install lbl_8033F3B0 vtable, and store the provided config fields. */
-extern "C" void *constructOverlayQuadWidget(void *object, s32 id, u8 flagA, u8 flagB, s32 value, f32 amount) {
-    constructUiWidgetBase(object, 0, 0, 0, 0, (s32)amount);
-    *(s32 *)((u8 *)object + 0x248) = id;
+/* Construct the overlay-quad label widget (0x258 bytes, vtable lbl_8033F3B0, the
+   handler for UI layout node type 34): build the base widget, then bind the widget's
+   text/drawable key (+0x248), its height (+0x24C), the two enable bytes (+0x250/+0x251),
+   the value at +0x254 and clear its cached overlay-quad handle (+0x244). */
+extern "C" void *constructOverlayQuadWidget(void *object, s32 label, u8 flagA, u8 flagB, s32 value, f32 height) {
+    constructUiWidgetBase(object, 0, 0, 0, 0, (s32)height);
+    *(s32 *)((u8 *)object + 0x248) = label;
     *(void **)object = lbl_8033F3B0;
-    *(f32 *)((u8 *)object + 0x24C) = amount;
+    *(f32 *)((u8 *)object + 0x24C) = height;
     *(u8 *)((u8 *)object + 0x250) = flagA;
     *(u8 *)((u8 *)object + 0x251) = flagB;
     *(s32 *)((u8 *)object + 0x254) = value;
