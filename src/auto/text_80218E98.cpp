@@ -881,23 +881,23 @@ extern "C" void *memcpy(void *, const void *, size_t);
 #pragma use_lmw_stmw off
 /* For each tracked slot, copy changed source data to destination and
  * invoke the slot callback; then update this object's internal timers/state. */
-extern "C" void updateWidgetBindings(void *arg0) {
-    char *slot = (char *)arg0;
+/* For each of the widget's tracked binding slots (count at +0x230, stride 0x10), copy the source buffer (+0x30) to the destination (+0x3C) when memcmp shows it changed and fire the vtable's Call(+0x34 id, +0x30 src) notify; then update the widget's fade timers. */ extern "C" void updateWidgetBindings(void *widget) {
+    char *slot = (char *)widget;
     size_t size;
     void *src;
     void *dst;
     s32 index;
 
-    for (index = 0; index < *(s32 *)((u8 *)arg0 + 0x230); slot += 0x10, index++) {
+    for (index = 0; index < *(s32 *)((u8 *)widget + 0x230); slot += 0x10, index++) {
         size = *(size_t *)(slot + 0x38);
         dst = *(void **)(slot + 0x3C);
         src = *(void **)(slot + 0x30);
         if (memcmp(src, dst, size) != 0) {
             memcpy(dst, src, size);
-            ((Fn80229900VTable *)arg0)->Call(*(s32 *)(slot + 0x34), *(s32 *)(slot + 0x30));
+            ((Fn80229900VTable *)widget)->Call(*(s32 *)(slot + 0x34), *(s32 *)(slot + 0x30));
         }
     }
-    ((void (*)(void *))updateWidgetFadeTimers)(arg0);
+    ((void (*)(void *))updateWidgetFadeTimers)(widget);
 }
 #pragma use_lmw_stmw reset
 extern "C" void UIWindow_HideGroupImpl(s32, s32, f32);
