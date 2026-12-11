@@ -63,8 +63,8 @@ extern void File_writef(s32, const char *, ...);
 extern void closeFileHandle(void *);
 extern float fn_801DCF48(float *, float, float);
 extern char lbl_8034A8B0[];
-extern float lbl_80564C98;
-#define FRAME_STEP lbl_80564C98 /* 0.05: step added per frame (max clamp is 10) */
+extern float gTerrainRebuildInterval;
+#define FRAME_STEP gTerrainRebuildInterval /* 0.05: step added per frame (max clamp is 10) */
 extern void formatDebugTextEntry(void *, const char *, ...);
 extern s32 isSoftWaterMapPresent(void);
 extern s32 rebuildDebugWaterLayerList(void);

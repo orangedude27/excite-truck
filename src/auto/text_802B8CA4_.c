@@ -16,7 +16,7 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 __declspec(section ".sdata") extern float lbl_80564C5C;
 __declspec(section ".sdata") extern float lbl_80564C88;
 __declspec(section ".sdata") extern float lbl_80564CA8;
-__declspec(section ".sdata") extern float lbl_80564C98;
+__declspec(section ".sdata") extern float gTerrainRebuildInterval;
 
 void fn_802B8CA4(void) {
     unsigned int *base;
@@ -37,7 +37,7 @@ void fn_802B8CA4(void) {
     lbl_8055FA18[0] = lbl_80564C5C;
     lbl_8055FA18[1] = lbl_80564CA8;
     gTerrainRebuildTimer[0] = lbl_80564C5C;
-    gTerrainRebuildTimer[1] = lbl_80564C98;
+    gTerrainRebuildTimer[1] = gTerrainRebuildInterval;
     q = (unsigned int *)(lbl_804BE7B8 + 0x20);
     q[0] = (unsigned int)(q + 3);
     q[2] = 0x10;
