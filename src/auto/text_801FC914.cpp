@@ -50,7 +50,7 @@ enum PathEndBehavior {
 };
 
 // One drone path segment of the larger "DroneManager" (name string
-// lbl_8033B86C); fn_801FCA54 builds one from a spawn record.
+// lbl_8033B86C); initDronePathSegment builds one from a spawn record.
 struct DronePath {
     char *name;        // +0x00: pool name, matched with stricmp
     int unk04;         // +0x04: cleared
@@ -121,7 +121,7 @@ extern float lbl_80563034;
 extern const char lbl_8033B790[];
 void* memset(void*, int, unsigned long);
 void fn_801FF5D4(void*, void*, float);
-void fn_801FCA54(void*, int, int);
+void initDronePathSegment(void*, int, int);
 void addDroneToPool(void*, void*);
 void initDronePool(void*, void*, int);
 void Abend_Panic(const char*, ...);
@@ -218,7 +218,7 @@ void* fn_801FCA14(void* object, int deleteFlag) {
     return object;
 }
 
-extern "C" void fn_801FCA54(void* arg0, int arg1, int arg2) {
+extern "C" void initDronePathSegment(void* arg0, int arg1, int arg2) {
     /* Initialize a DronePath segment from a spawn record: set its pool name and
      * source object, clear state, install an identity transform, and mark it
      * unplaced (index -1). */
@@ -1709,7 +1709,7 @@ extern "C" void addLargeDronePathSegment(void* manager, int record, int name) {
  // writes the segment anyway.
  char* mgr = (char*)manager;
  if (DMGR_PATH_COUNT(mgr) >= DMGR_PATH_MAX) Abend_Panic(STR_PATH_DRONE_LIMIT);
- fn_801FCA54(DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)), record, name);
+ initDronePathSegment(DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)), record, name);
  addDroneToPool(DMGR_POOLS(mgr), DMGR_PATH(mgr, DMGR_PATH_COUNT(mgr)));
  ++DMGR_PATH_COUNT(mgr);
 }
