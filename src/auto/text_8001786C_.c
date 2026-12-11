@@ -54,7 +54,7 @@ typedef struct VehicleInfo {
 #define GetCarClass               findChassisClassType /* car class of a vehicle name */
 #define debug_printf              Abend_Log /* debug console print */
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
-#define AddDriverVehiclePair      fn_800178BC /* append one driver/vehicle number pair */
+#define AddDriverVehiclePair      addDriverVehiclePair /* append one driver/vehicle number pair */
 #define WarnIfUnclassifiedVehicle warnIfUnclassifiedVehicle /* warn when a vehicle has no car class */
 #define VehicleOverrideEnabled    fn_800178F0 /* whether to re-apply the alternate vehicle */
 #define SetDriverVehicleFromTable fn_800178F8 /* driver number, vehicle number */
@@ -87,7 +87,7 @@ void warnIfUnclassifiedVehicle(s32 vehicleNum) {
 /* Append one driver/vehicle number pair to the EntryPairList: store the driver
    number in the next slot of the driver half (+4), the vehicle number in the next
    slot of the vehicle half (+0x28), and advance each half's count. */
-void fn_800178BC(void* list, s32 driverNum, s32 vehicleNum) {
+void addDriverVehiclePair(void* list, s32 driverNum, s32 vehicleNum) {
     s32 driverIndex;
     s32 vehicleIndex;
     driverIndex = *(s32*)list;
@@ -343,7 +343,7 @@ void fn_80017C18(void *arg0, s32 *arg1)
 #pragma use_lmw_stmw reset
 #pragma scheduling on
 extern void fn_80017A2C(void *, s32);
-extern void fn_800178BC(void *, s32, s32);
+extern void addDriverVehiclePair(void *, s32, s32);
 extern void fn_80016928(s32, s32);
 #pragma scheduling invalid_target
 /* Populate pairList with numPairs driver/vehicle pairs, picking each entry
