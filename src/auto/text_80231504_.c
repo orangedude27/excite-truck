@@ -318,7 +318,7 @@ void addFontBlockToCache(GTexBlock *block, const char *name) {
     s32 offset;
     GTexCacheEntry *entry;
 
-    base = gTexBlockTable;
+    base = gTexBlockCache;
     count = ((GTexCache *)base)->count;
     offset = count * sizeof(GTexCacheEntry);
     ((GTexCache *)base)->count = count + 1;
