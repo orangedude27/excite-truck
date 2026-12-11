@@ -460,7 +460,7 @@ void fn_80116E2C(const u8 *message) {
 }
 
 extern u8 lbl_8041D508[];
-extern s32 (*lbl_8055DEC8)(s32);
+extern s32 (*sVideoInitCallback)(s32);
 extern s32 lbl_8055DECC;
 extern s32 lbl_8055DED0;
 /* Video/init callback registration: set/replace the active init callback and invoke it once. */
@@ -469,19 +469,19 @@ s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
     s32 result;
     if (callback == 0)
         return 0;
-    current = lbl_8055DEC8;
+    current = sVideoInitCallback;
     if (current == 0) {
         current = callback;
-        lbl_8055DEC8 = callback;
+        sVideoInitCallback = callback;
     }
     if ((u32)current != (u32)callback) {
         if (lbl_8055DED0 == 0) {
-            lbl_8055DEC8 = callback;
+            sVideoInitCallback = callback;
         } else {
             return 0;
         }
     }
-    result = lbl_8055DEC8(arg);
+    result = sVideoInitCallback(arg);
     if (result != 0)
         lbl_8055DECC = result;
     return lbl_8055DECC != 0;
