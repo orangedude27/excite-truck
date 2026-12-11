@@ -557,7 +557,7 @@ extern "C" void fn_801B878C(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f47();
 }
 #pragma cplusplus on
-extern "C" int fn_801B87A0(int arg0, int arg1) {
+extern "C" int sendUiEventToArenaMaster(int arg0, int arg1) {
     /* Forward the call to the global UI object's vtable method at offset 0x8C, or return 1 if input is blocked. */
     struct UiObjectVTable_801B87A0 {
         virtual void d0();

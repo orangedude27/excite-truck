@@ -1,7 +1,7 @@
 #include <types.h>
 extern void drawScaledText(s32, s32, void *, f32, f32, f32, ...);
 extern void *getSceneState(void);
-extern s32 fn_801B87A0(s32, s32);
+extern s32 sendUiEventToArenaMaster(s32, s32);
 extern s32 fn_801769A8(void);
 extern s32 fn_80005580(s32);
 extern s32 fn_80005678(void);
@@ -872,7 +872,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
         }
     }
     if (message == 0x3E8) {
-        return fn_801B87A0(playerIndex, (s32)(u16)param);
+        return sendUiEventToArenaMaster(playerIndex, (s32)(u16)param);
     }
     return 0;
 }
@@ -1849,13 +1849,13 @@ void fn_80007848(void) {
     queuePlayerGameOverride(0x20, *(s32 *)((u8 *)session + 0x1C));
 }
 
-/* UI message callback: only handle message 0x3E8 when the context is null, forwarding the low 16 bits of param to fn_801B87A0; otherwise return 0. */
+/* UI message callback: only handle message 0x3E8 when the context is null, forwarding the low 16 bits of param to sendUiEventToArenaMaster; otherwise return 0. */
 s32 fn_8000786C(void *obj, void *context, s32 msg, void *param) {
     if (context != 0) {
         return 0;
     }
     if ((u32)msg == 0x3E8) {
-        return fn_801B87A0((s32)context, (s32)((u32)param & 0xFFFF));
+        return sendUiEventToArenaMaster((s32)context, (s32)((u32)param & 0xFFFF));
     }
     return 0;
 }
@@ -2086,7 +2086,7 @@ void fn_80007C10(void *obj) {
 }
 
 extern s32 fn_801B8848(void);
-extern s32 fn_801B87A0(s32, s32);
+extern s32 sendUiEventToArenaMaster(s32, s32);
 /* Set the queued one-shot override to 0xb for all four players (via queuePlayerGameOverride). */
 s32 fn_80007C58(void) {
     return queuePlayerGameOverride(0xb, -1);
@@ -2110,7 +2110,7 @@ s32 fn_80007CA8(void *ctx, void *value, s32 command, void *packedParam) {
     if ((u32)command == 0x3e8) {
         u32 bits = (u32)packedParam;
         s32 lowParam = bits & 0xFFFF;
-        return fn_801B87A0((s32)value, lowParam);
+        return sendUiEventToArenaMaster((s32)value, lowParam);
     }
     return 0;
 }
@@ -2150,7 +2150,7 @@ s32 fn_80007D2C(void *ctx, void *value, s32 command, void *packedParam) {
     if ((u32)command == 0x3e8) {
         u32 bits = (u32)packedParam;
         s32 lowParam = bits & 0xFFFF;
-        return fn_801B87A0((s32)value, lowParam);
+        return sendUiEventToArenaMaster((s32)value, lowParam);
     }
     return 0;
 }
