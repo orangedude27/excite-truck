@@ -1861,14 +1861,31 @@ typedef struct {
    stdList[] array, so from the device records on everything sits 0x80 below the
    layout in include/revolution/WUD/WUDInternal.h. */
 typedef struct {
-    u8 pad0[0x64];
+    u8 pad0[0xC];
+    u8 syncState;       /* 0xC: WUDSyncState */
+    u8 deleteState;     /* 0xD: WUDDeleteState */
+    u8 linkKeyState;    /* 0xE: WUDLinkKeyState */
+    u8 stackState;      /* 0xF: WUDStackState */
+    u8 initState;       /* 0x10: WUDInitState, driven by wudInitHandler */
+    u8 shutdownState;   /* 0x11 */
+    u8 pad0_12[0x52];   /* 0x12..0x63 */
     WUDDevInfoSlot stdDevs[10]; /* WUD_MAX_DEV_ENTRY_FOR_STD standard-pairing devices */
     WUDDevInfoSlot smpDevs[6];  /* WUD_MAX_DEV_ENTRY_FOR_SMP simple-pairing devices */
     u8 connectedNum;            /* 0x664: devices HID is talking to */
     u8 linkedNum;               /* 0x665: devices with a link up */
     u8 pad1[0x22];              /* 0x666..0x687 */
-    s8 disableChannel;          /* 0x688: AFH channel to avoid (WUDSetDisableChannel) */
+    s8 libStatus;               /* 0x688: WUD_LIB_STATUS_* (SDK 0x708) */
+    u8 pad2[7];                 /* 0x689..0x68F */
+    OSAlarm alarm;              /* 0x690: periodic WUD alarm (SDK 0x710) */
 } WUDCBView;
+
+/* WUDInitState from include/revolution/WUD/WUDInternal.h, spelled out here
+   because this unit does not include the WUD headers. */
+#define WUD_STATE_INIT_WAIT_FOR_INITIALIZATION 1
+#define WUD_STATE_INIT_GET_DEV_INFO 2
+#define WUD_STATE_INIT_DONE 3
+#define WUD_STATE_INIT_INITIALIZED 4
+#define WUD_LIB_STATUS_1 1
 
 /* include/revolution/WUD/WUDInternal.h's WUDDeleteState; spelled out here because this
    unit does not include the WUD headers. */
