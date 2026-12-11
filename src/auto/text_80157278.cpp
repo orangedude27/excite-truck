@@ -3878,7 +3878,7 @@ extern "C" void fn_8015D384(Unk801577F0* arg0) {
 }
 
 /* Finalize and apply the accumulated adjustment (m25c * v18(v21())) via v33/v31, clear the pending count, and reset m25c. */
-extern "C" void fn_8015D400(Unk801577F0* arg0) {
+extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* arg0) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
