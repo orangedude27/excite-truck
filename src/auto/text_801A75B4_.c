@@ -507,7 +507,7 @@ void fn_801A7A5C(void)
     extern const double lbl_80562460;
     extern const float lbl_80562468;
     extern void initInputBindings(void);
-    extern void fn_801A91B0(void *, const void *);
+    extern void copyInputBinding(void *, const void *);
     extern int fn_801A8EE4(unsigned int *);
     extern int fn_801A8A10(void *);
     extern float fn_801A85E8(void *);
@@ -527,7 +527,7 @@ void fn_801A7A5C(void)
         if (*(unsigned char *)((char *)lbl_8055E5CC + offset + 0x14) == 0) {
             local.unk4 = 0;
             local.unkC = 0;
-            fn_801A91B0(&local, (char *)lbl_8055E5CC + offset);
+            copyInputBinding(&local, (char *)lbl_8055E5CC + offset);
             if (local.unk0 != 5 && local.unk0 != 6) {
                 if (fn_801A8EE4((unsigned int *)&local) != 0) {
                     if (((int (*)(void *))fn_801A8E38)(&local) != 0 && fn_801A8A10(&local) == 0) {
@@ -1297,7 +1297,7 @@ int controlExists(int *__restrict control) {
 extern void initInputBindings(void);
 extern void findInputBindingByName(void *, const char *);
 extern void *findInputBinding(const char *);
-extern void fn_801A91B0(void *, const void *);
+extern void copyInputBinding(void *, const void *);
 extern int stricmp(const char *, const char *);
 extern const char *lbl_802F9588[];
 extern const char **lbl_8055E5CC;
@@ -1333,7 +1333,7 @@ void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
 #pragma push
 #pragma scheduling invalid_target
 /* Finds the input binding whose display name matches `name` in the table built
- * by initInputBindings and copies its type/value into `out` (via fn_801A91B0); if no
+ * by initInputBindings and copies its type/value into `out` (via copyInputBinding); if no
  * entry matches, clears out's type field to 0. */
 void findInputBindingByName(void *out, const char *name) {
     int entryOffset;
@@ -1344,7 +1344,7 @@ void findInputBindingByName(void *out, const char *name) {
     entryOffset = 0;
     for (; index < gInputBindingCount; index++) {
         if (stricmp(((const InputBinding *)((const char *)gInputBindingTable + entryOffset))->name, name) == 0) {
-            fn_801A91B0(out, (const char *)gInputBindingTable + index * 0x18);
+            copyInputBinding(out, (const char *)gInputBindingTable + index * 0x18);
             return;
         }
         entryOffset += 0x18;
@@ -1353,7 +1353,7 @@ void findInputBindingByName(void *out, const char *name) {
 }
 #pragma pop
 /* Copy an input binding (type at +8, payload at +0xC) from src into dst; type 1 stores payload as a byte, other handled types store it as an int. */
-void fn_801A91B0(void *dst, const void *src) {
+void copyInputBinding(void *dst, const void *src) {
     int type = *(const int *)((const char *)src + 8);
     *(int *)dst = type;
     switch (type) {
