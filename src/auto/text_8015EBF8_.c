@@ -329,30 +329,30 @@ report:
 #pragma push
 #pragma inline_depth 0
 #pragma use_lmw_stmw off
-int countUsableTubes(void **arg0, int arg1) {
+/* Count how many of the collision-group children are usable TUBE objects. */ int countUsableTubes(void **groups, int numGroups) {
     /* Count valid tube/track entries across the given node groups. */
-    void **groupPtr = arg0;
+    void **groupPtr = groups;
     int childOffset;
-    int validCount = 0;
+    int tubeCount = 0;
     int groupIndex;
     int *group;
     int childIndex;
-    int groupCount = arg1;
-    void *node;
-    void *candidate;
+    int groupCount = numGroups;
+    void *child;
+    void *tubeCandidate;
     for (groupIndex = 0; groupIndex < groupCount; groupIndex++) {
         group = *(int **)groupPtr;
         if (group != 0) {
             for (childIndex = 0, childOffset = 0; childIndex < group[0]; childOffset += 4, childIndex++) {
-                node = *(void **)((char *)((void **)group)[1] + childOffset);
-                candidate = *(void **)((char *)node + 0x3C);
-                if (isUsableTube(candidate))
-                    validCount++;
+                child = *(void **)((char *)((void **)group)[1] + childOffset);
+                tubeCandidate = *(void **)((char *)child + 0x3C);
+                if (isUsableTube(tubeCandidate))
+                    tubeCount++;
             }
         }
         groupPtr++;
     }
-    return validCount;
+    return tubeCount;
 }
 
 extern f32 lbl_805617D4, lbl_805617D8, lbl_805617DC, lbl_805617E0;
