@@ -7672,30 +7672,34 @@ extern "C" void *constructTextBoxWidget(void *arg0, s32 arg1, void *arg2) {
     return (void *)self;
 }
 #pragma pop
-extern "C" void *destroyTextBoxWidget(void *obj, s32 deleteFlags) {
-    // Destructor-like cleanup: reset vtable, conditionally destroy owned subobjects, clear fields, reset string/base, optional delete.
-    if (obj != 0) {
-        u8 ownsSubobject = *(u8 *)((u8 *)obj + 0x299);
+extern "C" void *destroyTextBoxWidget(void *self, s32 deleteFlags) {
+    /* Deleting destructor of the "TextBox" widget: restore the vtable, release the
+     * owned 3D UI context (+0x29C) when the ownership flag (+0x299) is set, free the
+     * font texture (+0x248), clear the text pointer (+0x244) and the continuation-name
+     * buffer (+0x259), run the base widget destructor (Widget_dtor), and free the
+     * object itself when deleteFlags > 0. */
+    if (self != 0) {
+        u8 ownsContext = *(u8 *)((u8 *)self + 0x299);
 
-        *(void **)obj = lbl_8033E1C4;
-        if (ownsSubobject != 0) {
-            uiContextRelease(*(void **)((u8 *)obj + 0x29C));
+        *(void **)self = lbl_8033E1C4;
+        if (ownsContext != 0) {
+            uiContextRelease(*(void **)((u8 *)self + 0x29C));
         }
 
-        releaseFontBlock(*(void **)((u8 *)obj + 0x248));
-        *(s32 *)((u8 *)obj + 0x248) = 0;
+        releaseFontBlock(*(void **)((u8 *)self + 0x248));
+        *(s32 *)((u8 *)self + 0x248) = 0;
 
-        char *nameDst = (char *)obj + 0x259;
+        char *nameDst = (char *)self + 0x259;
         char *emptyStr = (char *)&lbl_8055B88C;
-        *(s32 *)((u8 *)obj + 0x244) = 0;
+        *(s32 *)((u8 *)self + 0x244) = 0;
         strcpy(nameDst, emptyStr);
 
-        fn_8021915C(obj, 0);
+        Widget_dtor(self, 0);
         if (deleteFlags > 0) {
-            fn_80128668(obj);
+            fn_80128668(self);
         }
     }
-    return obj;
+    return self;
 }
 #pragma scheduling on
 extern "C" void fn_80224DDC(void *arg0, f32 x, f32 y, f32 z) {
