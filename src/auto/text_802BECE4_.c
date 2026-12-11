@@ -1038,23 +1038,25 @@ void *fn_802C0138(void *arg0)
 extern char gWaterQuadVTable[];
 #pragma cplusplus on
 extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
-    class Obj {
+    /* WaterQuad destructor (vtable slot 0): reset the vtable, release the two owned
+     * texture refs at +0x2C50/+0x2C54 (-2 = none), destroying-destructor the child
+     * effect at +0x2C58, and optionally free the object itself. */
+    class Child {
     public:
-        virtual void v0(int);
+        virtual void destroy(int);
     };
-    int resourceId;
+    int textureRef;
     void *child;
-    /* Destructor-like cleanup: reset vtable, release owned resources, optionally free. */
     if (self != 0) {
-        resourceId = *(int *)((char *)self + 0x2c50);
+        textureRef = *(int *)((char *)self + 0x2c50);
         *(void **)self = gWaterQuadVTable;
-        if (resourceId != -2) releaseTextureRef(resourceId);
-        resourceId = *(int *)((char *)self + 0x2c54);
-        if (resourceId != -2) releaseTextureRef(resourceId);
+        if (textureRef != -2) releaseTextureRef(textureRef);
+        textureRef = *(int *)((char *)self + 0x2c54);
+        if (textureRef != -2) releaseTextureRef(textureRef);
         child = *(void **)((char *)self + 0x2c58);
         if (child != 0) {
             if (child != 0)
-                ((Obj *)child)->v0(1);
+                ((Child *)child)->destroy(1);
         }
         if (shouldFree > 0) fn_80128668(self);
     }
