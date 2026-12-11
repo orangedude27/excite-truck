@@ -1508,7 +1508,7 @@ struct VSingle {
 extern "C" void freeArrayWithCallback(void *, void (*)(void));
 extern "C" void destroyResourceContainer(void *);
 #pragma cplusplus on
-extern "C" void Deity_shutdown(void) {
+/* Shut down the deity/AI truck subsystem: free the slot pool, destroy the subtask manager, release the two resource containers. */ extern "C" void Deity_shutdown(void) {
     /* Shut down the deity/AI truck subsystem: destroy the 0x80-byte slot pool
      * (sDeitySlotTable) with destroyDeitySlot, clear the slot base/count, destroy the
      * primary init object (sSubtaskManager) via its deleting virtual method, then
