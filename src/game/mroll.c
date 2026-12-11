@@ -1391,7 +1391,7 @@ void fn_80241820(void *arg0) {
     }
 }
 #pragma pop
-/* If the menu is enabled and its followed value (*+0x34) matches the current input nibble, refresh every entry as MRollMenuItem_refreshEntries does and return 1; otherwise return 0. */ s32 fn_80241E40(void *arg0) {
+/* If the menu is enabled and its followed value (*+0x34) matches the current input nibble, refresh every entry as MRollMenuItem_refreshEntries does and return 1; otherwise return 0. */ s32 MRollMenuItem_updateOnInputMatch(void *arg0) {
     /* If active and synced with the current selection value, write selection/value to each output entry and return 1; otherwise return 0. */
     s32 index;
     s32 isSelected;
