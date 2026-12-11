@@ -795,22 +795,23 @@ extern "C" int fn_801A5F44(void *owner, int index) {
 }
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void queryTruckOffset(void *arg0, int inX, int inY, int *outX, int *outY, float scale) {
-    /* Query a base offset and a child object's offset, returning their sums in outX/outY. */
-    class Obj {
+extern "C" void queryTruckOffset(void *truck, int inX, int inY, int *outX, int *outY, float scale) {
+    /* Query the truck's base offset and the child subobject at +0x270C's offset,
+     * returning their sums in outX/outY. */
+    class OffsetSource {
     public:
-        virtual void f0();
-        virtual void f1();
-        virtual void f2();
-        virtual void f3();
-        virtual void f4();
-        virtual void f5(int, int, int *, int *, float);
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void getOffset(int, int, int *, int *, float);
     };
     int baseX, baseY, childX, childY;
-    Obj *obj;
-    fn_8018B0D8(arg0, inX, inY, &baseX, &baseY, scale);
-    obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
-    obj->f5(inX + baseX, inY + baseY, &childX, &childY, scale);
+    OffsetSource *child;
+    fn_8018B0D8(truck, inX, inY, &baseX, &baseY, scale);
+    child = (OffsetSource *)*(void **)((char *)truck + 0x270C);
+    child->getOffset(inX + baseX, inY + baseY, &childX, &childY, scale);
     *outX = baseX + childX;
     *outY = baseY + childY;
 }
