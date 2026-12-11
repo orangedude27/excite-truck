@@ -711,28 +711,28 @@ extern void mrModelDrawIfVisible(s32, void *, s32, float);
 #pragma scheduling invalid_target
 /* Applies a transform to the vehicle's shared buffer, then binds one of two model
    handles to each of four 0x30-byte part slots (first two use +0x18, last two +0x1C). */
-void drawCarPreviewVehicle(void *vehicle) {
+/* Draw the car-preview vehicle: submit the body model at +0x14, then bind the first-preview model (+0x18) to part slots 0-1 and the second (+0x1C) to slots 2-3 of the four 0x30-byte slots at +0x5D8, each via drawPartModelIfVisible. */ void drawCarPreviewVehicle(void *vehicle) {
     extern const float kTransformParam;
-    u8 *slot;
-    s32 partIndex;
-    s32 usePrimaryModel;
+    u8 *partSlot;
+    s32 index;
+    s32 useFirstModel;
     mrModelDrawIfVisible(*(s32 *)((u8 *)vehicle + 0x14), (u8 *)vehicle + 0x598, -1, kTransformParam);
-    slot = (u8 *)vehicle + 0x5D8;
-    partIndex = 0;
+    partSlot = (u8 *)vehicle + 0x5D8;
+    index = 0;
     do {
-        usePrimaryModel = 0;
-        if (partIndex == 0) goto set_result;
-        if (partIndex != 1) goto result_done;
+        useFirstModel = 0;
+        if (index == 0) goto set_result;
+        if (index != 1) goto result_done;
       set_result:
-        usePrimaryModel = 1;
+        useFirstModel = 1;
       result_done:
-        if (usePrimaryModel != 0)
-            drawPartModelIfVisible(*(s32 *)((u8 *)vehicle + 0x18), slot, kTransformParam);
+        if (useFirstModel != 0)
+            drawPartModelIfVisible(*(s32 *)((u8 *)vehicle + 0x18), partSlot, kTransformParam);
         else
-            drawPartModelIfVisible(*(s32 *)((u8 *)vehicle + 0x1C), slot, kTransformParam);
-        partIndex++;
-        slot += 0x30;
-    } while (partIndex < 4);
+            drawPartModelIfVisible(*(s32 *)((u8 *)vehicle + 0x1C), partSlot, kTransformParam);
+        index++;
+        partSlot += 0x30;
+    } while (index < 4);
 }
 #pragma scheduling on
 void fn_802543FC(void *arg0)
