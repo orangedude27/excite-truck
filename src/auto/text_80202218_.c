@@ -368,7 +368,7 @@ void refreshModPoolAroundRequestedPos(void) {
     int *entry;
     Vec requestedPos;
 
-    if (gModpoolCount <= 0)
+    if (gModpoolEntryCount <= 0)
         return;
     gModpoolNearestIndex = -1;
     if (sRequestedPosPending != 0) {
