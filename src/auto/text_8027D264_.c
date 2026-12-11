@@ -54,7 +54,7 @@ typedef struct Obj_8027DB40 { VTbl_8027DB40 *vt; } Obj_8027DB40;
 extern int fn_80019714(void);
 extern int getMaxExcitePoints(void);
 extern Ent_8027DB40 *fn_80019054(int);
-extern int fn_80019088(void);
+extern int getUnlockableCount(void);
 extern int fn_80016604(int);
 extern int *findRecordByName(int, int);
 extern int fn_80018FA8(int);
@@ -604,7 +604,7 @@ extern "C" void *createRecordCollection(int arg0)
     filtered = 1;
   }
   cnt = 0;
-  for (i = 0; i < fn_80019088(); i++)
+  for (i = 0; i < getUnlockableCount(); i++)
   {
     e = fn_80019054(i);
     if ((((((filtered & 0xFF) == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))
@@ -623,7 +623,7 @@ extern "C" void *createRecordCollection(int arg0)
   }
   obj = (0, (Handle *) fn_8025007C(cnt));
   bit1Zero = !bit1;
-  for (i = 0; i < fn_80019088(); i++)
+  for (i = 0; i < getUnlockableCount(); i++)
   {
     e = fn_80019054(i);
     if (((((filtered == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))

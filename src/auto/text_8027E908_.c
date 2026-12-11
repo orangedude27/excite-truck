@@ -3035,7 +3035,7 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
 exit_loop:
     return var_r31;
 }
-extern "C" int fn_80019088(void);
+extern "C" int getUnlockableCount(void);
 extern "C" void *fn_80019054(int);
 extern "C" int fn_8024FBD8(void *, int);
 extern "C" int stricmp(const char *, ...);
@@ -3065,7 +3065,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
         sourceCount = ((Source *)srcSeq)->getCount();
     else
         sourceCount = 0;
-    int total = fn_80019088();
+    int total = getUnlockableCount();
     total += sourceCount;
     Buffer *destination = (Buffer *)fn_8025007C(total);
     if (srcSeq != 0) {
@@ -3079,7 +3079,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
         }
     }
     int entryIndex = 0;
-    while (entryIndex < fn_80019088()) {
+    while (entryIndex < getUnlockableCount()) {
         char **carEntry = (char **)fn_80019054(entryIndex);
         if (((int (*)(const char *, const char *))stricmp)(carEntry[0], (const char *)&lbl_8055C860) == 0) {
             int triggerPos = *(int *)((char *)carEntry + 8);
@@ -4201,7 +4201,7 @@ extern "C" void fn_80286A34(void *arg0) {
                 p->pos += p->rate * dt;
                 hi = p->getCurrent();
                 if (p->flag != 0) {
-                    for (i = 0; i < fn_80019088(); i++) {
+                    for (i = 0; i < getUnlockableCount(); i++) {
                         int *e = (int *)fn_80019054(i);
                         char name[0x14];
                         char text[0xc8];

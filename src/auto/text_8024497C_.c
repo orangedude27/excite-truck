@@ -9,7 +9,7 @@ extern char lbl_8055BE20, lbl_8055B860, lbl_8055BAB8;
 extern void fn_80236914(void);
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
-extern int fn_80019088(void);
+extern int getUnlockableCount(void);
 extern int fn_80019888(void);
 extern int *fn_80019054(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
@@ -49,7 +49,7 @@ void fn_802449A0(void) {
     f.spAC = zero;
     f.sp148 = loadFontTexture(base + 0xC);
     f.sp14C = gxGetImageArt(base + 0x18);
-    f.spB0 = fn_80019088();
+    f.spB0 = getUnlockableCount();
     f.spB4 = zero;
     sprintf(f.buf, base + 0x28, fn_80019888());
     f.sp13C = zero;
@@ -225,7 +225,7 @@ extern float lbl_80563800, lbl_80563804, lbl_80563808, lbl_8056380C, lbl_8056381
  * description under it, the rating it costs and the lock icon, which
  * shows unlocked once the rating reaches the entry's requirement.
  *
- * A list entry is 0x14 bytes, fn_80019054 by index and fn_80019088 of
+ * A list entry is 0x14 bytes, fn_80019054 by index and getUnlockableCount of
  * them:
  *   0x00 char *type;   "car" or "track"; anything else logs the error
  *   0x04 char *name;   the object's own name, drawn as the row's label
