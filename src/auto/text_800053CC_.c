@@ -31,18 +31,18 @@ extern s32 isPlayerOutOfRace(s32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void drawPadDebugMarker(void) {
+/* If player-0 pad state is available, compute the squared stick magnitude, take its square root, and queue a small blue debug marker quad at the scaled stick position. */ void drawPadDebugMarker(void) {
     /* If a player-0 state record is available, compute the squared magnitude of
        its first two floats and queue a small blue debug marker at (300*x, 200*y). */
-    float buf[25];
-    if (copyPadStateRecord(buf, 0) != 0) {
-        float xSquared = buf[0] * buf[0];
-        float ySquared = buf[1] * buf[1];
+    float padState[25];
+    if (copyPadStateRecord(padState, 0) != 0) {
+        float xSquared = padState[0] * padState[0];
+        float ySquared = padState[1] * padState[1];
         float sumSquares = xSquared + ySquared;
         float markSize = kMarkSize;
-        float markLeft = kMarkScaleX * buf[0];
-        float markTop = kMarkScaleY * buf[1];
-        mslSqrt(sumSquares, kMarkScaleY, buf[0], kMarkScaleX, xSquared);
+        float markLeft = kMarkScaleX * padState[0];
+        float markTop = kMarkScaleY * padState[1];
+        mslSqrt(sumSquares, kMarkScaleY, padState[0], kMarkScaleX, xSquared);
         queueColoredQuad(0x800000FF, markLeft, markTop, markSize, markSize);
     }
 }
