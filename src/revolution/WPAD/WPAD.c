@@ -70,7 +70,7 @@ extern void BTA_HhClose(u8 devHandle);
 // fn_8005B00C
 extern s32 fn_8005B00C(void);
 extern s32 wudGetStatus(void);
-extern void fn_800684D0(s32 chan);
+extern void WPADiCreateEncryptKey(s32 chan);
 
 // Helper function declarations for fn_8005E09C
 static BOOL IsControllerDataChanged(WPADCB* p, void* pLhs, void* pRhs);
@@ -6171,7 +6171,7 @@ void fn_80064B1C(s32 chan, void* data) {
             cbk = *(WPADCallback*)(p + 0x7e0);
             WPADiSendSetDataFormatReport(q, *(s32*)(p + 0x7f8), (void*)0);
             WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, WPADiExtCommandCallback);
-            fn_800684D0(channel);
+            WPADiCreateEncryptKey(channel);
             WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)WPADiExtCommandCallback);
             WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)WPADiExtCommandCallback);
             WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)WPADiExtCommandCallback);
@@ -7444,7 +7444,7 @@ void fn_80067ECC(s32 chan, u8 *data)
 void fn_800684CC(void) {
 }
 
-void fn_800684D0(s32 chan) {
+void WPADiCreateEncryptKey(s32 chan) {
     u8 *cb = (u8 *)gWPADCBs[chan];
     u8 s[10];
     u8 o[8];

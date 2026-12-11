@@ -358,7 +358,7 @@ static u8 rol(u8 src, u8 rol)
     return ret;
 }
 
-void fn_800684D0(s32 chan)
+void WPADiCreateEncryptKey(s32 chan)
 {
     BOOL enable;
     WPADCB* p_wpd = _wpdcb[chan];
