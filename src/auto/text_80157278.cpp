@@ -2152,7 +2152,7 @@ extern "C" u8 fn_80159F24(void* tracker) {
 
 extern "C" f32 sCurrentGameTime;
 extern "C" void flushPendingBonusEvent(Unk8015A368C*);
-extern "C" f32 fn_8015A368(void*);
+extern "C" f32 finalizeBonusAccumulator(void*);
 extern "C" s32 fn_8015A404(void*);
 extern "C" f32 lbl_805617A0, lbl_805617A4, lbl_805617A8;
 #pragma scheduling invalid_target
@@ -2244,7 +2244,7 @@ skip_reset:
         if (current == last) end = 1;
     }
     if (isNearlyZero(*(f32*)(p+0x254)) || end) {
-        if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))fn_8015A368)(a,arg1);
+        if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(a,arg1);
         if (!end) flushPendingBonusEvent((Unk8015A368C*)a);
     } else if (*(s32*)(p+0x264) > 0) {
         ((Fn8015889C*)a)->v34();
@@ -2271,7 +2271,7 @@ extern "C" void flushPendingBonusEvent(Unk8015A368C* bonus) {
     }
 }
 #pragma opt_propagation reset
-extern "C" f32 fn_8015A368(void* arg0) {
+extern "C" f32 finalizeBonusAccumulator(void* arg0) {
     /* Finalize and return the bonus accumulator: compute (m25c * v18(v21())),
      * apply it via v33/v31, clear the pending count, and reset m25c to 1.0f. */
     f32 bonusValue;
@@ -2550,7 +2550,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
         if (current == last) end = 1;
     }
     if (isNearlyZero(*(f32*)(p+0x254)) || end) {
-        if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))fn_8015A368)(tracker,playerCar);
+        if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(tracker,playerCar);
         if (!end) flushPendingBonusEvent((Unk8015A368C*)tracker);
     } else if (*(s32*)(p+0x264) > 0) {
         ((Fn8015889C*)tracker)->v34();
@@ -2688,7 +2688,7 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
         if (cur == nlast) end = 1;
     }
     if (isNearlyZero(*(f32 *)(p + 0x254)) || end) {
-        if (*(s32 *)(p + 0x264) > 0) result = ((f32 (*)(void *, void *))fn_8015A368)(a, (void *)arg1);
+        if (*(s32 *)(p + 0x264) > 0) result = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(a, (void *)arg1);
         if (!end) flushPendingBonusEvent((Unk8015A368C *)a);
     } else if (*(s32 *)(p + 0x264) > 0) {
         self->v34();
@@ -3394,7 +3394,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
 
     if ((isNearlyZero(tracker->m254) != 0) || (atLastRecord != 0)) {   // hold timer expired
         if (tracker->m264 > 0) {
-            score = ((f32 (*)(void*, void*))fn_8015A368)(tracker, player);
+            score = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(tracker, player);
         }
         if (atLastRecord == 0) {
             flushPendingBonusEvent((Unk8015A368C*)tracker);
@@ -3445,10 +3445,10 @@ extern "C" void fn_8015C564(void* controller, void* vehicle, s32 messageId, f32 
     }
 }
 
-/* Finalize the bonus accumulator (fn_8015A368) when queued bonus events (+0x26C) remain. */
+/* Finalize the bonus accumulator (finalizeBonusAccumulator) when queued bonus events (+0x26C) remain. */
 extern "C" void fn_8015C5D0(void* bonus) {
     if (*(s32*)((u8*)bonus + 0x26c) > 0)
-        fn_8015A368(bonus);
+        finalizeBonusAccumulator(bonus);
 }
 
 #pragma scheduling on
@@ -3804,19 +3804,19 @@ extern "C" f32 updateDashBonusTracker(void *tracker, void *truck) {
         if (current == lastRecord) atLastRecord = 1;
     }
     if (isNearlyZero(*(f32 *)(p + 0x254)) || atLastRecord) {
-        if (*(s32 *)(p + 0x264) > 0) score = ((f32 (*)(void *, void *))fn_8015A368)(tracker, truck);
+        if (*(s32 *)(p + 0x264) > 0) score = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(tracker, truck);
         if (!atLastRecord) flushPendingBonusEvent((Unk8015A368C *)tracker);
     } else if (*(s32 *)(p + 0x264) > 0) ((BonusTracker *)tracker)->refreshDisplay();
     return score;
 }
 #pragma pop
-/* If +0x264 is set, updates via fn_8015A368 with the adjusted param; then if the
+/* If +0x264 is set, updates via finalizeBonusAccumulator with the adjusted param; then if the
    last entry's id is valid and state/mode checks pass, triggers event 6. */
 extern "C" void endRingsBonus(void* self, void* param) {
     void* paramCopy = param;
     noopTrackerPreHook(&paramCopy);
     if (*(s32*)((u8*)self + 0x264) > 0) {
-        ((f32 (*)(void*, void*))fn_8015A368)(self, paramCopy);
+        ((f32 (*)(void*, void*))finalizeBonusAccumulator)(self, paramCopy);
     }
     void* entries = *(void**)((u8*)self + 8);
     void* lastEntry = (void*)((s32)entries + (*(s32*)((u8*)self + 0xC) - 1) * 0x38);
