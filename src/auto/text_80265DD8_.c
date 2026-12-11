@@ -1326,23 +1326,26 @@ void fn_802678E8(void *arg0, int arg1)
 #pragma opt_unroll_loops reset
 #pragma push
 #pragma processor 750
-void updateCameraSoundLevel(unsigned int targetId, float value) {
-    /* Update a matching slot's stored value/timestamp if the new value beats its time-decayed threshold. */
+void updateCameraSoundLevel(void *targetObject, float value) {
+    /* For each camera following `targetObject`, raise its sound level to `value`
+     * when value beats the level's time-decayed remainder (the old volume decays
+     * toward 0 over decayWindow seconds from startTime), and stamp the new level's
+     * start time. */
+    Camera *camera;
     float decayBase;
     float decayWindow;
     float currentTime;
     int index;
-    void *slot;
 
     currentTime = sCurrentGameTime;
     decayWindow = lbl_80563C6C;
     decayBase = lbl_80563C2C;
-    for (index = 0; index < 4; index++) {
-        slot = fn_80267EE4(index);
-        if (*(unsigned int *)((char *)slot + 0x140) == targetId) {
-            if (value > *(float *)((char *)slot + 0x154) * (decayBase - ((currentTime - *(float *)((char *)slot + 0x158)) / decayWindow))) {
-                *(float *)((char *)slot + 0x158) = currentTime;
-                *(float *)((char *)slot + 0x154) = value;
+    for (index = 0; index < CAMERA_COUNT; index++) {
+        camera = (Camera *)fn_80267EE4(index);
+        if (camera->subjectObject == targetObject) {
+            if (value > camera->volume * (decayBase - ((currentTime - camera->startTime) / decayWindow))) {
+                camera->startTime = currentTime;
+                camera->volume = value;
                 return;
             }
         }
