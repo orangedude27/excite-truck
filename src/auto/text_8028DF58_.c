@@ -1237,12 +1237,12 @@ done:
  * 1.0 (1.0 - s_floatEpsilon) and its playback index at +0x90 differs from the
  * entry count at +0x94: build a random 3D value from the +0x10/+0x1C/+0x28
  * fields, scaled by `spread`, and forward it with appendParticleEntry. */
-void emitEffectEntryOnPhaseWrap(void *emitter, int posA, float *basePos, float spread) {
+/* Emit one effect entry when the emitter's wrapped phase reached 1.0 and its playback index lags the entry count; position comes from computeEmitPosition scaled by spread. */ void emitEffectEntryOnPhaseWrap(void *emitter, int posParam, float *basePos, float spread) {
     extern void appendParticleEntry(void *, int, float *, float, float);
     extern float sEmitFullSpread;
     extern float s_floatEpsilon;
     extern float lbl_80564420;
-    float generatedPos[2];
+    float emitPos[2];
     int shouldEmit = 0;
 
     if (*(float *)((char *)emitter + 0x9C) >=
@@ -1250,11 +1250,11 @@ void emitEffectEntryOnPhaseWrap(void *emitter, int posA, float *basePos, float s
         *(int *)((char *)emitter + 0x90) != *(int *)((char *)emitter + 0x94))
         shouldEmit = 1;
     if (shouldEmit != 0) {
-        computeEmitPosition(generatedPos, basePos,
+        computeEmitPosition(emitPos, basePos,
                     (float *)((char *)emitter + 0x10),
                     (float *)((char *)emitter + 0x1C),
                     *(float *)((char *)emitter + 0x28), spread);
-        appendParticleEntry(emitter, posA, generatedPos, lbl_80564420, sEmitFullSpread);
+        appendParticleEntry(emitter, posParam, emitPos, lbl_80564420, sEmitFullSpread);
     }
 }
 
