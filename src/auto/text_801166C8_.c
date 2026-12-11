@@ -4049,7 +4049,7 @@ void fn_8011C3A8(s32 buffer, void *state, s32 baseCount, u32 width, s32 elemBits
  * without reading the mask at all - which is why the number of mask bits the
  * merge needed is returned: decodePermutation16 only has to skip that many bits of
  * the stream it is decoding, not one per output byte. */
-s32 mergePermutationRuns(u32 mask, u8 *dst, u8 *run0, u8 *run1, s32 count) {
+/* Interleave two equal-length byte runs into dst using the low bits of mask; returns the number of mask bits consumed. */ s32 mergePermutationRuns(u32 mask, u8 *dst, u8 *run0, u8 *run1, s32 count) {
     s32 left0;
     s32 left1;
     s32 bitsUsed;
