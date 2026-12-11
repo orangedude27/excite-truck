@@ -7626,7 +7626,7 @@ extern "C" s32 fn_80224B0C(void *widget, s32 action) {
 
 #pragma push
 #pragma opt_propagation off
-extern "C" void *fn_80224B54(void *arg0, s32 arg1, void *arg2) {
+extern "C" void *constructTextBoxWidget(void *arg0, s32 arg1, void *arg2) {
     s32 first;
     void *p2 = arg2;
     volatile u8 *self = (volatile u8 *)arg0;

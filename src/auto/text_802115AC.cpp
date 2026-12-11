@@ -784,7 +784,7 @@ extern "C" char lbl_8055B7D0[];
 extern "C" s32 lbl_8055EF24;
 extern "C" char lbl_8033D480[];
 extern void *constructImageWidget(void *, void *);
-extern void *fn_80224B54(s32, void *);
+extern void *constructTextBoxWidget(s32, void *);
 extern void *constructScrollList(s32, void *);
 extern void *constructRotImage(void *, void *);
 extern void *fn_80226CBC(void *, void *);
@@ -1414,7 +1414,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     case 43: {
         void *child = findLayoutNode(arg2, (char *)arg1 + 0x20, 3);
         void *node = operatorNew(0x2A0, &lbl_8055B7E8);
-        if (node != 0) node = (void *)fn_80224B54(child != 0 ? *(s32 *)((char *)child + 8) : 0, arg1);
+        if (node != 0) node = (void *)constructTextBoxWidget(child != 0 ? *(s32 *)((char *)child + 8) : 0, arg1);
         results[0] = node; count = 1; break;
     }
     case 44: {
