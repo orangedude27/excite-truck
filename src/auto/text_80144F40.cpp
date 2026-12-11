@@ -87,7 +87,7 @@ struct Queue80145D8C {
     s32 count;
     s32 capacity;
 };
-extern Queue80145D8C lbl_8042FBC0;
+extern Queue80145D8C sOverlayLayoutQueue;
 extern char lbl_8032CEC8[];
 __declspec(section ".sdata") extern char lbl_80559E14[6];
 void Abend_Log(const char *);
@@ -875,12 +875,12 @@ extern "C" void drawArtEntry(void *__restrict arg0, void *artSet, u32 pictureInd
 #pragma processor reset
 extern "C" void fn_80145D8C(void *layout) {
     /* OVEdit_PushLayout: append a layout pointer to sOVEditLayoutQueue
-       (lbl_8042FBC0), or log sOVEditTooManyLayoutsMsg when full. */
-    volatile Queue80145D8C *queue = &lbl_8042FBC0;
+       (sOverlayLayoutQueue), or log sOVEditTooManyLayoutsMsg when full. */
+    volatile Queue80145D8C *queue = &sOverlayLayoutQueue;
     s32 count = queue->count;
     if (count + 1 <= queue->capacity) {
         register s32 slotIndex = queue->count;
-        void **items = lbl_8042FBC0.data;
+        void **items = sOverlayLayoutQueue.data;
         queue->count = slotIndex + 1;
         items[slotIndex] = layout;
         return;
@@ -889,7 +889,7 @@ extern "C" void fn_80145D8C(void *layout) {
 }
 
 static inline s32 findLayout80145DD8(void *obj) {
-    Queue80145D8C *q = &lbl_8042FBC0;
+    Queue80145D8C *q = &sOverlayLayoutQueue;
     void **p = q->data;
     s32 n = *(volatile s32 *)&q->count;
     s32 i = 0;
@@ -902,15 +902,15 @@ static inline s32 findLayout80145DD8(void *obj) {
 
 extern "C" void OVEditRemoveLayout(void *layout) {
     /* OVEdit_RemoveLayout: remove a layout pointer from sOVEditLayoutQueue
-       (lbl_8042FBC0) by swapping the last entry into its slot, then shrinking. */
+       (sOverlayLayoutQueue) by swapping the last entry into its slot, then shrinking. */
     s32 slotIndex = findLayout80145DD8(layout);
-    if ((slotIndex >= 0) && (slotIndex >= 0) && (slotIndex < lbl_8042FBC0.count)) {
-        s32 lastIndex = lbl_8042FBC0.count - 1;
+    if ((slotIndex >= 0) && (slotIndex >= 0) && (slotIndex < sOverlayLayoutQueue.count)) {
+        s32 lastIndex = sOverlayLayoutQueue.count - 1;
         if (slotIndex != lastIndex) {
-            void **items = lbl_8042FBC0.data;
+            void **items = sOverlayLayoutQueue.data;
             items[slotIndex] = items[lastIndex];
         }
-        lbl_8042FBC0.count = lbl_8042FBC0.count - 1;
+        sOverlayLayoutQueue.count = sOverlayLayoutQueue.count - 1;
     }
 }
 
