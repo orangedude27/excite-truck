@@ -4192,10 +4192,6 @@ extern "C" s32 startTimedEffect(void *obj) {
 
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Frame update of a running timed cue: work out how long it has been going and
- * hand the frame to whichever step that time falls in -- still waiting out its
- * delay, part way through its length (passed the seconds past the delay), or
- * past its end, which runs the last step and marks the cue finished. */
 extern "C" void stepTimedEffect(void *effectPtr) {
     /* Frame update of a running timed cue: dispatch to the waiting step while the
      * delay has not run out, to the running step (given the seconds past the delay)
