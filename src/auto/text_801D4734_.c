@@ -2315,7 +2315,7 @@ void fn_801D6FA0(int elem) {
 /* If this element has not yet triggered, looks up the named object (+8) via
  * activateModelEntry and, on success, sets flags 0x49=1, 0x4B=0, 0x4A=0 on the
  * target object stored at +0x38, then marks the element as triggered (+0x34). */
-void fn_801D6FB8(int self) {
+void triggerRingMasterASE(int self) {
     if (*(unsigned char *)(self + 0x34) == 0) {
         if (activateModelEntry((char *)self + 8) != 0) {
             int target = ((int *)self)[0x38 / 4];
@@ -2462,7 +2462,7 @@ void updateRingMasterASE(void *arg0) {
     if (*(int *)((char *)arg0 + 4) == 2) {
         remainingTime = *(float *)((char *)arg0 + 0x30);
         if (remainingTime < f32Zero) {
-            fn_801D6FB8((int)arg0);
+            triggerRingMasterASE((int)arg0);
             *(int *)((char *)arg0 + 4) = 3;
         } else {
             runningTime = *(float *)((char *)arg0 + 0x2C);
@@ -2472,7 +2472,7 @@ void updateRingMasterASE(void *arg0) {
                 deactivateModelEntry((char *)arg0 + 8);
                 *(int *)((char *)arg0 + 4) = 3;
             } else if (runningTime < timeLimit) {
-                fn_801D6FB8((int)arg0);
+                triggerRingMasterASE((int)arg0);
             }
         }
     }
