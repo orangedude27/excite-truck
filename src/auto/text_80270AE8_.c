@@ -1737,7 +1737,7 @@ void fn_802733C8(void) {
 void fn_802733F0(void) {
 }
 
-void fn_802733F4(void *arg0) {
+void advanceRegionGroupCursor(void *arg0) {
     /* Advance the region-group cursor for this event (if allowed) and mark
      * the object when the group has multiple regions; always clear the gate. */
     unsigned char *rec;
@@ -1788,7 +1788,7 @@ int eventTypeToRegionGroup(int eventType) {
 /* The five region groups of the event types eventTypeToRegionGroup maps 11..15 onto (the table at
  * 0x8049A258).  A group is the run of region records from `start` to `start + count` in
  * the table at 0x80346BA0; `cursor` is which of them is current.  fn_80273354 fills the
- * groups in and fn_802733F4 advances a cursor, wrapping it back to 0 at `count`. */
+ * groups in and advanceRegionGroupCursor advances a cursor, wrapping it back to 0 at `count`. */
 typedef struct RegionGroup {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ s32 start;
