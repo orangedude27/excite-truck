@@ -192,11 +192,12 @@ void fn_80179EE4(void) {
 
 }
 
-/* Intended names: fn_80179EE8 = destroy-stream-object destructor, fn_80128668 = freeCppObject
- * (frees a C++ "new" object via MemFreeRing, alloc source 3).  rename_symbol is
- * blocked while the unconfigured review-only file src/game/iy_nw4r_snd.cpp still
- * references the generated names; the aliases below keep this unit readable while
- * the exported symbols stay the generated ones. */
+/* Intended names: fn_80179EE8 = destroyStreamObject (stream-object destructor),
+ * fn_80128668 = freeCppObject (frees a C++ "new" object via MemFreeRing, alloc
+ * source 3).  rename_symbol is blocked while the unconfigured review-only file
+ * src/game/iy_nw4r_snd.cpp still references the generated names (the tool
+ * rewrites it on disk, then ninja fails on its missing build rule); the alias
+ * below keeps fn_80128668 readable while the exported symbols stay generated. */
 #define freeCppObject fn_80128668
 
 #pragma dont_inline on
