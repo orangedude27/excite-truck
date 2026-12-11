@@ -1266,23 +1266,26 @@ fetch_outer:
 extern void registerEventPathFile();
 #pragma scheduling on
 void *initEventPathRegistry(void *registry, long context) {
-    /* Initialize a career/challenge event registry: set up its self-pointer,
-     * capacities, inner and outer arrays/counters, then register the
-     * "ep_career.val" and "ep_chal.val" data sets. */
+    /* Set up the career/challenge event-path registry inside its 0x10000-byte
+     * block: embed the contest-event table at +0xC, point the goal table and
+     * value-file list near the end of the block, then register "ep_career.val"
+     * (type 0) and "ep_chal.val" (type 1) with registerEventPathFile. */
     char *end = (char *)registry + 0x10000;
-    char *innerArray = end - 0x50E8;
-    char *outerArray = end - 0x4FEC;
-    *(long *)(end - 0x4FE4) = context;
-    *(void **)registry = (char *)registry + 0xC;
-    *(long *)((char *)registry + 8) = 0x8C0;
-    *(long *)(end - 0x50EC) = 0x14;
-    *(long *)((char *)registry + 4) = 0;
-    *(void **)(end - 0x50F4) = innerArray;
-    *(long *)(end - 0x50F0) = 0;
-    *(void **)(end - 0x4FF8) = outerArray;
-    *(long *)(end - 0x4FF0) = 2;
-    *(long *)(end - 0x4FF4) = 0;
-    registerEventPathFile(registry, 0, &sEpCareerVal, outerArray, innerArray);
+    char *goalTable = end - 0x50E8; /* registry + 0xAF18: EventPathRecord array */
+    char *fileList = end - 0x4FEC;  /* registry + 0xB014: value-file list array */
+    *(long *)(end - 0x4FE4) = context;           /* registry + 0xB01C */
+    *(void **)registry = (char *)registry + 0xC; /* contest-event table at +0xC */
+    *(long *)((char *)registry + 8) = 0x8C0;    /* its capacity */
+    *(long *)(end - 0x50EC) = 0x14;             /* registry + 0xAF14: event stride */
+    *(long *)((char *)registry + 4) = 0;        /* contest-event count */
+    *(void **)(end - 0x50F4) = goalTable;       /* goal table pointer */
+    *(long *)(end - 0x50F0) = 0;                /* goal table count */
+    *(void **)(end - 0x4FF8) = fileList;        /* value-file list pointer */
+    *(long *)(end - 0x4FF0) = 2;                /* registry + 0xB010 */
+    *(long *)(end - 0x4FF4) = 0;                /* value-file count */
+    /* The callee reads only the first three arguments; the array pointers are
+     * passed along as the original signature's trailing parameters. */
+    registerEventPathFile(registry, 0, &sEpCareerVal, fileList, goalTable);
     registerEventPathFile(registry, 1, &sEpChalVal);
     return registry;
 }
