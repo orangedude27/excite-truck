@@ -2509,7 +2509,10 @@ extern "C" void findLayoutElement(void *obj, s32 name) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Find a 0x20-byte table entry by case-insensitively matching its name string. */
+/* Find the element whose name matches `name` (case-insensitively) in a layout
+   object's element table: the table holds an entry count at +4 and, at +0, an
+   array of 0x20-byte element entries whose first word is the name string.
+   Returns the matching entry, or NULL. */
 extern "C" void *findElementByName(const char *name, void *table) {
     s32 offset = 0;
     s32 i = 0;
