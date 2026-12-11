@@ -98,7 +98,7 @@ extern char lbl_8034981C[];
 extern int isPhysicsReady(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_8029F03C(void) {
+void initEffectSystem(void) {
     /* Initialize the particle / track-effect system: clear the record counts, name tables and
      * effect records, build track effects from scene objects and emitters from the resource
      * group, register the two effect event handlers (types 10 and 11), and allocate the
@@ -145,7 +145,7 @@ void fn_8029F03C(void) {
 }
 #pragma pop
 void fn_8029F0D0(void) {
-    /* Shuts the particle / track-effect system down (counterpart of the init fn_8029F03C):
+    /* Shuts the particle / track-effect system down (counterpart of the init initEffectSystem):
      * releases the per-view screen-rect table, unregisters the two effect event handlers
      * from the world/event registry, empties the emitter-record table and destroys the
      * objects every active track-effect record owns. */
