@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float lbl_80562708;
-extern float lbl_80562704;
+extern float sUnitScale;
 extern float lbl_80562738;
 void fn_801B7760(int, int, float, float);
 #pragma dont_inline applyPathSample
@@ -83,7 +83,7 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
   value[1] = p->w + (t * (p->next->w - p->w));
   {
     float length = mslSqrt((value[0] * value[0]) + (value[1] * value[1]));
-    float scale = lbl_80562704 / length;
+    float scale = sUnitScale / length;
     float z;
     value[0] *= scale;
     value[1] *= scale;
@@ -454,7 +454,7 @@ void applyPathSampleMode1(int obj, int source, float offset, float interp) {
     dirLen = (float)((double (*)(float, float, float, float, float))mslSqrt)(
         dirLenSq, dirZ, dirX, posZ, posX);
     invDirLen = (lbl_80562738 > dirLen) ? lbl_80562738 : dirLen;
-    invDirLen = lbl_80562704 / invDirLen;
+    invDirLen = sUnitScale / invDirLen;
     direction[0] *= invDirLen;
     direction[1] *= invDirLen;
     setupGroundCameraFrame(target, position, direction);
