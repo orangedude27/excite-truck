@@ -2582,16 +2582,16 @@ extern "C" s32 fn_80148464(void *params, const char *name) {
 extern "C" int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *findGartSetEntry(const char *arg0, void *arg1) {
+/* Find a 0xC-byte "gart_set" table entry by case-insensitive name match; the table holds an entry count at +4 and the entry array at +0. */ extern "C" void *findGartSetEntry(const char *name, void *table) {
     /* Find a 0xC-byte table entry by case-insensitively matching its name string. */
     s32 offset = 0;
-    s32 i = 0;
-    while (i < *(s32 *)((u8 *)arg1 + 4)) {
-        if (stricmp(*(const char **)(*(u32 *)arg1 + offset), arg0) == 0) {
-            return (void *)(*(u32 *)arg1 + i * 0xC);
+    s32 index = 0;
+    while (index < *(s32 *)((u8 *)table + 4)) {
+        if (stricmp(*(const char **)(*(u32 *)table + offset), name) == 0) {
+            return (void *)(*(u32 *)table + index * 0xC);
         }
         offset += 0xC;
-        i++;
+        index++;
     }
     return NULL;
 }
