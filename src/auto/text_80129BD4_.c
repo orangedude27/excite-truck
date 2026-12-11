@@ -10,7 +10,7 @@ extern void shutdownResourceSystem();
 extern void fn_80129C60(void);
 
 /* Per-frame hook: reseed the RNGs, then tick the TOC subsystem. */
-void fn_80129BD4(void) {
+void initRandomAndResources(void) {
     fn_80129C24();
     fn_8012BE90();
 }
