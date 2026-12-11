@@ -79,20 +79,20 @@ struct SoundObject {
 void loadPopupResources(int popupId) {
 #pragma opt_common_subs off
     extern char gPopupTable[];
-    extern char lbl_803394B0[], lbl_803394BC[];
+    extern char strBetalytVal[], lbl_803394BC[];
     extern int createSaveObject(const char *);
     extern int RegisterTextureByName(const char *, int);
     int entryOffset;
     int resource;
     switch (popupId) {
     case 1:
-        resource = createSaveObject(lbl_803394B0);
+        resource = createSaveObject(strBetalytVal);
         entryOffset = popupId * 0x1c;
         *(int *)(gPopupTable + entryOffset + 0xc) = resource;
         break;
     case 2:
         entryOffset = popupId * 0x1c;
-        resource = createSaveObject(lbl_803394B0);
+        resource = createSaveObject(strBetalytVal);
         *(int *)(gPopupTable + entryOffset + 0xc) = resource;
         resource = RegisterTextureByName(lbl_803394BC, 0);
         *(int *)(gPopupTable + entryOffset + 0x14) = resource;
@@ -112,7 +112,7 @@ extern void drawScreenSpaceLines(int, int, int, float, float, float, float, floa
 extern void fn_8014E7D8(int, int, int);
 extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, gDefaultEffectsVolume;
-extern char lbl_803394B0[], gPopupTable[];
+extern char strBetalytVal[], gPopupTable[];
 #pragma cplusplus on
 extern "C" void drawPopupExtras(int arg0) {
     struct Dummy {
@@ -120,7 +120,7 @@ extern "C" void drawPopupExtras(int arg0) {
         virtual void v1();
         virtual void *call(const char *);
     };
-    char *text = lbl_803394B0;
+    char *text = strBetalytVal;
     char *entry = gPopupTable + arg0 * 0x1C;
     switch (arg0) {
     case 1:
@@ -279,7 +279,7 @@ extern "C" void fn_801DEC18(void) {
         virtual Node *get(int);
     };
     float sp8;
-    char *base = lbl_803394B0;
+    char *base = strBetalytVal;
     char *name;
     Handle *h;
     int n;
