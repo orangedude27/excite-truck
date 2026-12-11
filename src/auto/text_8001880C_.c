@@ -119,7 +119,7 @@ extern "C" void fn_8001880C(void)
 #pragma scheduling invalid_target
 /* Look up a car-stats record by chassis name (stricmp) in sCarStatsRecords; panic and
  * return 0 if not found. */
-s32 fn_80018A8C(const char *chassisName) {
+s32 findCarStatsRecord(const char *chassisName) {
     s32 offset = 0;
     s32 index = 0;
     while (index < sCarStatsCount) {

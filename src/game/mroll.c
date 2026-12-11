@@ -14,7 +14,7 @@ extern void *memset(void *, int, unsigned int);
 extern int boundedSprintf(void *, int, void *, int);
 extern void *findRecordByName(void *, s32);
 extern void *getVehicleSlotRecord(void *, s32);
-extern void *fn_80018A8C(void *, s32, s32 *, s32);
+extern void *findCarStatsRecord(void *, s32, s32 *, s32);
 extern s32 fn_80255918(void *, void *);
 extern char lbl_8034287C[];
 extern double lbl_80563750;
@@ -779,7 +779,7 @@ static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) 
    header of five pairs, each pair's text into its 0x64-byte slot, and a draw
    of every stat widget; clears the panel when the item is unknown. */
 static inline void MRollContainer_showInfo(MRollInfoPanel *infoDst, char *itemName) {
-    void *info = ((void *(*)(void *))fn_80018A8C)(itemName);
+    void *info = ((void *(*)(void *))findCarStatsRecord)(itemName);
     if (info != 0) {
         infoDst->info = *(MRollInfoHeader *)info;
 
@@ -1484,7 +1484,7 @@ struct InfoDstObj_80241EF0 {
 };
 extern "C" void *findRecordByName(void *, s32);
 extern "C" void *getVehicleSlotRecord(void *, s32);
-extern "C" void *fn_80018A8C(void *, s32, s32 *, s32);
+extern "C" void *findCarStatsRecord(void *, s32, s32 *, s32);
 extern "C" s32 fn_80255918(void *, void *);
 extern "C" char lbl_8034287C[];
 static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
@@ -1529,7 +1529,7 @@ static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
     ctx->field50 = (float)ctx->idx;
 }
 static inline void updateInfoDst_80241EF0(InfoDstObj_80241EF0 *infoDst, char *name2C) {
-    void *info = ((void *(*)(void *))fn_80018A8C)(name2C);
+    void *info = ((void *(*)(void *))findCarStatsRecord)(name2C);
     if (info != 0) {
         infoDst->info = *(Info2C_80241EF0 *)info;
 
@@ -1626,7 +1626,7 @@ extern "C" void advanceMRollCollection(void *selfObj, s32 unusedArg1) {
 
 extern void *findRecordByName(void *, s32);
 extern void *getVehicleSlotRecord(void *, s32);
-extern void *fn_80018A8C(void *, s32, s32 *, s32);
+extern void *findCarStatsRecord(void *, s32, s32 *, s32);
 extern s32 fn_80255918(void *, void *);
 extern char lbl_8034287C[];
 #pragma cplusplus on
@@ -1734,7 +1734,8 @@ extern char lbl_8055BD60;
 #pragma use_lmw_stmw off
 void fn_80242738(void *arg0, s32 arg1)
 {
-  unsigned refreshIndex;
+  u8 *child;
+  register unsigned refreshIndex;
   s32 outer;
   s32 i;
   s32 n;
@@ -1748,10 +1749,9 @@ void fn_80242738(void *arg0, s32 arg1)
   u8 *base;
   u8 *widget;
   u8 *entry;
-  u8 *child;
+  u8 *src;
   u8 *list;
   signed char c;
-  u8 *src;
   u8 *dst;
   *((volatile u8 *) (&lbl_8055F1FC)) = 0;
   base = (u8 *) arg0;
@@ -1789,6 +1789,9 @@ void fn_80242738(void *arg0, s32 arg1)
       ;
 
       ;
+      ;
+      ;
+      ;
       child = *((u8 **) (entry + 0x18));
     }
     else
@@ -1817,6 +1820,9 @@ void fn_80242738(void *arg0, s32 arg1)
       copy_done1:
       ;
 
+      ;
+      ;
+      ;
       ;
     }
     entry = widget;
@@ -1879,7 +1885,10 @@ void fn_80242738(void *arg0, s32 arg1)
   mode_b_ok:
   if (modeB == 4)
   {
-    selected++;
+    if (1)
+    {
+      selected++;
+    }
   }
 
   mode = selected >= 2;
@@ -1948,8 +1957,8 @@ void fn_80242738(void *arg0, s32 arg1)
         case 4:
           hideActiveWindowGroup(*((s32 *) (base + 4)));
           showActiveWindowGroup(*((s32 *) (base + 8)));
-          showActiveWindowGroup(*((s32 *) (base + 0x0C)));
-          hideActiveWindowGroup(*((s32 *) (base + 0x14)));
+          hideActiveWindowGroup(*((s32 *) (base + 0x0C)));
+          showActiveWindowGroup(*((s32 *) (base + 0x14)));
           showActiveWindowGroup(*((s32 *) (base + 0x10)));
           list = *((u8 **) base);
           *((u8 *) (list + 0x38)) = 0;
@@ -1974,7 +1983,7 @@ void fn_80242738(void *arg0, s32 arg1)
           break;
 
         default:
-          Abend_Panic(lbl_80342840, 0, refreshIndex);
+          Abend_Panic(lbl_80342840, current, refreshIndex);
           break;
 
       }

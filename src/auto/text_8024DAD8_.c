@@ -57,7 +57,7 @@ extern s32 lbl_8055F2E8;
 #define sMenuRecords     lbl_8055F2E4
 #define sMenuRecordRefs  lbl_8055F2E8
 extern unsigned int gMenuScreen;
-extern void *fn_80018A8C(void *, void *);
+extern void *findCarStatsRecord(void *, void *);
 extern s32 getUnlockableLimits(void *, s32 *, s32 *);
 extern void *fn_8001EFC0(s32, void *);
 extern void writeTextNumber(void *, s32, void *);
@@ -698,7 +698,7 @@ copy_loop_b_end: ;
     out30 = *(s32 * volatile *)((u8 *)base + 0x30);
     *out30 = value9c;
     params = (u8 *)M2C_FIELD(base, void *, 0x38);
-    paramRec = fn_80018A8C(record + 0x2C, out30);
+    paramRec = findCarStatsRecord(record + 0x2C, out30);
     if (paramRec != 0) {
         entryPtr = params;
         nameBase = params;
@@ -828,7 +828,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern unsigned char lbl_8055C10C;
     extern unsigned char lbl_8055C114;
     extern void *getVehicleByNumber(void *);
-    extern void *fn_80018A8C(void *, void *);
+    extern void *findCarStatsRecord(void *, void *);
     extern s32 getUnlockableLimits(void *, s32 *, s32 *);
     extern void *fn_8001EFC0(s32, void *);
     extern void *operatorNew(unsigned int, void *);
@@ -1040,7 +1040,7 @@ loop_67:
     *v_arg3 = M2C_FIELD(temp_r3_16, s32, 4);
     *v_arg2 = M2C_FIELD(temp_r3_16, s32, 0x9C);
     temp_r16 = v_arg4;
-    temp_r3_21 = fn_80018A8C((u8 *)temp_r3_16 + 0x2C, v_arg2);
+    temp_r3_21 = findCarStatsRecord((u8 *)temp_r3_16 + 0x2C, v_arg2);
     if (temp_r3_21 != 0) {
         var_r18 = temp_r16; var_r20 = temp_r16;
         M2C_FIELD(temp_r16, s32, 0) = M2C_FIELD(temp_r3_21, s32, 0);
@@ -1583,7 +1583,7 @@ copy_125_b_end: ;
             temp_r4 = M2C_FIELD(arg0, s32 *, 0x30);
             *temp_r4 = M2C_FIELD(temp_r3_4, s32, 0x9C);
             temp_r29 = (u8 *)M2C_FIELD(arg0, void *, 0x38);
-            temp_r3_9 = (u8 *)fn_80018A8C(temp_r3_4 + 0x2C, temp_r4);
+            temp_r3_9 = (u8 *)findCarStatsRecord(temp_r3_4 + 0x2C, temp_r4);
             if (temp_r3_9 != 0) {
                 M2C_FIELD(temp_r29, s32, 0) = M2C_FIELD(temp_r3_9, s32, 0);
                 var_r22 = temp_r29;
@@ -1748,7 +1748,7 @@ copy_127_b_end: ;
             temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x30);
             *temp_r4_2 = M2C_FIELD(temp_r3_16, s32, 0x9C);
             temp_r28 = (u8 *)M2C_FIELD(arg0, void *, 0x38);
-            temp_r3_21 = (u8 *)fn_80018A8C(temp_r3_16 + 0x2C, temp_r4_2);
+            temp_r3_21 = (u8 *)findCarStatsRecord(temp_r3_16 + 0x2C, temp_r4_2);
             if (temp_r3_21 != 0) {
                 M2C_FIELD(temp_r28, s32, 0) = M2C_FIELD(temp_r3_21, s32, 0);
                 var_r22_2 = temp_r28;
@@ -1920,7 +1920,7 @@ copy_128_b_end: ;
                 temp_r4_3 = M2C_FIELD(arg0, s32 *, 0x30);
                 *temp_r4_3 = M2C_FIELD(temp_r3_29, s32, 0x9C);
                 temp_r28_2 = (u8 *)M2C_FIELD(arg0, void *, 0x38);
-                temp_r3_34 = (u8 *)fn_80018A8C(temp_r3_29 + 0x2C, temp_r4_3);
+                temp_r3_34 = (u8 *)findCarStatsRecord(temp_r3_29 + 0x2C, temp_r4_3);
                 if (temp_r3_34 != 0) {
                     M2C_FIELD(temp_r28_2, s32, 0) = M2C_FIELD(temp_r3_34, s32, 0);
                     var_r26_3 = temp_r28_2;
@@ -2706,7 +2706,7 @@ copy6_end: ;
         }
     }
     save31 = M2C_FIELD(arg0, void *, 0x24);
-    objData = ((void *(*)(void *))fn_80018A8C)((u8*)arg0 + 0x28);
+    objData = ((void *(*)(void *))findCarStatsRecord)((u8*)arg0 + 0x28);
     if (objData != 0) {
         entryPtr = (u8*)save31;
         dstPtr = (u8*)save31;
