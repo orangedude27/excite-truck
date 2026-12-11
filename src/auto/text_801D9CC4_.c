@@ -234,7 +234,7 @@ void seekPathCursor(void *pathCursor, float value) {
     }
 }
 
-int findPathSegment(void *pathCursor, void **outCurrent, void **outNext, float *outT) {
+/* Finds the two path keyframes surrounding the cursor's time (clamped to the last segment) and returns them with the interpolation factor t; returns 0 if the cursor has no curve. */ int findPathSegment(void *pathCursor, void **outCurrent, void **outNext, float *outT) {
     /* Find the two 0x20-byte path keyframes surrounding the cursor's time and
      * return them with the interpolation factor, clamped to the last segment. */
     register int segment;
