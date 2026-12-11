@@ -528,23 +528,26 @@ void fn_80193A38(void *driver) {
     *(int *)((unsigned char *)vehicle + 0x24) = *(int *)((unsigned char *)vehicle + 0x28);
 }
 
-void *destroyAIDriver(void *player, int freeFlag) {
-    /* Destructor-like cleanup for a player/track object: unregisters its slot, decrements active count, releases subobjects, and optionally frees. */
-    if (player != 0) {
-        int slotIndex = *(int *)((char *)player + 0x290);
+void *destroyAIDriver(AIDriver *driver, int deleteFlag) {
+    /* Destructor-style AIDriver teardown: unregister it from the per-car slot table
+       (unless its carIndex is still the -1000 sentinel), decrement the
+       initialized-driver count, release the two path-follower subobjects at
+       +0x168/+0x19C, and free the driver itself when deleteFlag > 0. */
+    if (driver != 0) {
+        int slotIndex = driver->carIndex;
         if (slotIndex != -1000) {
-            ((int *)gAIDriverTable)[slotIndex] = 0;
+            gAIDriverTable[slotIndex] = 0;
         }
         gInitDriverCount -= 1;
-        if ((int)player + 0x168 != 0) {
-            fn_8013530C((char *)player + 0x19C, -1);
-            fn_8013530C((char *)player + 0x168, -1);
+        if ((int)driver + 0x168 != 0) {
+            fn_8013530C((char *)driver + 0x19C, -1);
+            fn_8013530C((char *)driver + 0x168, -1);
         }
-        if (freeFlag > 0) {
-            fn_80128668(player);
+        if (deleteFlag > 0) {
+            fn_80128668(driver);
         }
     }
-    return player;
+    return driver;
 }
 
 #pragma cplusplus on
