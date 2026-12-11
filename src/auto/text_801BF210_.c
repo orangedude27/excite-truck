@@ -21,7 +21,7 @@ void fn_801BF210(void) {
 }
 
 #pragma scheduling invalid_target
-void *fn_801BF214(void)
+void *createPanel(void)
 {
   extern void *fn_801284F8(int, void *);
   extern void fn_8017B0B0(void);
