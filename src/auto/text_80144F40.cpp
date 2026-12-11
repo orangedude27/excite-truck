@@ -2343,7 +2343,7 @@ extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
 
 extern "C" void fn_80011280(s32, s32, f64, f64, f32, f32);
 #pragma scheduling invalid_target
-extern "C" void fn_80148070(void *__restrict arg0, s32 arg1, s32 arg2) {
+extern "C" void drawUiFrameArtSet(void *__restrict arg0, s32 arg1, s32 arg2) {
     /* Compute transformed coordinates/scales from state at arg0 and forward to fn_80011280. */
     f32 temp_f31;
     f32 temp_f30;
@@ -2956,7 +2956,7 @@ extern "C" void deleteThreads__6SystemFv(void *system) {
 #pragma scheduling on
 #pragma dont_inline on
 /* Refresh a UI screen's contents: when it has a handler at +8, walk its three element
-   lists: 0xC-byte art records resolved through the handler and forwarded to fn_80148070,
+   lists: 0xC-byte art records resolved through the handler and forwarded to drawUiFrameArtSet,
    12-byte records via hudDrawWidgetPair, and 8-byte text records via setUiText with the "%s"
    format, updating each element in turn. The second parameter is required but ignored. */
 extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
@@ -2985,7 +2985,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
             void *resource = (*(ScreenHandler **)(screen + 8))->v4(*(u32 *)(artRecord + 4));
             s32 found = (*(ScreenHandler **)(screen + 8))->v3(*(u32 *)artRecord);
             if (found != 0 && resource != 0)
-                fn_80148070((void *)found, *(s32 *)(artRecord + 8), (s32)resource);
+                drawUiFrameArtSet((void *)found, *(s32 *)(artRecord + 8), (s32)resource);
             artOffset += 0xC;
             artIndex++;
         }

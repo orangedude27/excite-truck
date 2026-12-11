@@ -663,7 +663,7 @@ s32 fn_801613E0(s32 eventId) {
 
 extern int strFormatS;
 extern f32 lbl_80561844;
-extern void fn_80148070(void *, s32, s32);
+extern void drawUiFrameArtSet(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
 extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
 extern void setUiText(void *, const char *, ...);
@@ -687,12 +687,12 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
     if (sUiManager != 0) {
         temp_r3 = ((Service *)sUiManager)->lookup((const char *)text + 0xC8);
         if (temp_r3 != 0) {
-            fn_80148070(temp_r3, 0x96FFFFFF,
+            drawUiFrameArtSet(temp_r3, 0x96FFFFFF,
                 (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
         }
         temp_r3_2 = ((Service *)sUiManager)->lookup((const char *)text + 0xE4);
         if (temp_r3_2 != 0) {
-            fn_80148070(temp_r3_2, -1,
+            drawUiFrameArtSet(temp_r3_2, -1,
                 (s32)((Service *)sUiManager)->create((const char *)text + 0xD4));
         }
         temp_r3_3 = ((Service *)sUiManager)->find((const char *)text + 0xF0);

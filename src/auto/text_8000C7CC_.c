@@ -613,7 +613,7 @@ compare:
     return -1;
 }
 
-extern void fn_80148070(void *, s32, s32);
+extern void drawUiFrameArtSet(void *, s32, s32);
 extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
 extern s32 getLocalizedText(s32);
 extern void drawEntryText(void);
@@ -656,7 +656,7 @@ extern "C" void fn_8000CD24(void) {
     object = service->open((const char *)base + 0xFC);
     if (object != 0) {
         temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->find((const char *)base + 0x108);
-        fn_80148070(object, 0x96FFFFFF, (s32)temp);
+        drawUiFrameArtSet(object, 0x96FFFFFF, (s32)temp);
     }
     ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x118);
     drawEntryText();

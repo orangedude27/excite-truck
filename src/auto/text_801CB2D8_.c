@@ -1731,7 +1731,7 @@ __declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 readFrameTime(void);
 extern s32 fn_8026B0C0(s32);
 extern s32 fn_80204CF0(s32, s32, s32 *);
-extern void fn_80148070();
+extern void drawUiFrameArtSet();
 extern s32 getStatTypeName(void);
 extern s32 boundedSprintf(char *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, void *, ...);
@@ -1819,7 +1819,7 @@ render_item:
                 local0.field14 = record0->field14;
                 local0.field18 = record0->field18;
                 local0.field4 += blend;
-                fn_80148070(&local0, -1, *(s32 *)((char *)manager + 0xC));
+                drawUiFrameArtSet(&local0, -1, *(s32 *)((char *)manager + 0xC));
             }
             recordA = ((DataB *(*)(void *, char *))(*(void ***)*(void ****)((char *)manager + 0x40))[3])(*(void **)((char *)manager + 0x40), strings + 0x320);
             *(Choices *)choices = *(Choices *)lbl_802F9930;
