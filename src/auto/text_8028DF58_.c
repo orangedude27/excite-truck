@@ -300,7 +300,7 @@ test:
 /* Draw all emitters in the primary list, batching by texture slot (+0xa4):
  * switch the material only when the slot changes, wrapped in a save/restore
  * of the graphics state. */
-/* Draw every emitter in the primary list, batching by texture slot (+0xA4): switch the material only when the slot changes. */ void drawEmittersByTexture(void) {
+void drawEmittersByTexture(void) {
     register float savedState;
     int *list;
     int textureSlot;
