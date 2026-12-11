@@ -4746,7 +4746,7 @@ extern "C" s32 fn_80159338(void) {
 }
 
 /* Reset this object's state and notify/reset its linked object if present. */
-extern "C" void fn_801593F0(Unk801577F0* self) {
+extern "C" void resetBonusTrackerProgress(Unk801577F0* self) {
     f32 b;
     f32 a;
     self->v31();
