@@ -327,13 +327,13 @@ void fn_80264444(void *arg0) {
  * initializes it, registers it in the global credits item list, then stores it in the item. */
 void initQuitHotkeyCreditsItem(void *arg0) {
     extern void *operatorNew(unsigned int, void *);
-    extern char lbl_803464A8[];
+    extern char quitHotkeyLabel[];
     extern char quitHotkeyVtable[];
     extern unsigned char creditsItemList[];
     void *quitHotkey;
     CreditsItem *item = (CreditsItem *)arg0;
 
-    quitHotkey = operatorNew(0x18, lbl_803464A8);
+    quitHotkey = operatorNew(0x18, quitHotkeyLabel);
     if (quitHotkey != 0) {
         *(int *)((char *)quitHotkey + 0x14) = 0;
         *(void **)quitHotkey = quitHotkeyVtable;
