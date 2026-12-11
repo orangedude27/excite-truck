@@ -292,7 +292,7 @@ int stricmp(const char *, const char *);
               void *fn_801F93FC(void *node = 0);
         }
 extern "C" void *createDynoObject(void *node, s32 arg);
-extern "C" void fn_801F9928(void *list, s32 arg);
+extern "C" void createDynoObjectsFromList(void *list, s32 arg);
 extern "C" void fn_801F9440(F92Node **list, F92Node *node);
 
 struct F9Node {
@@ -1647,7 +1647,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
 
 #pragma dont_inline on
 /* Scans nodeList by index and applies createDynoObject to the node named "object" (sObjectNameStr). */
-extern "C" void fn_801F9928(void *nodeList, s32 flags) {
+extern "C" void createDynoObjectsFromList(void *nodeList, s32 flags) {
     class Node {
     public:
         virtual const char *getName();
@@ -1749,12 +1749,12 @@ extern "C" void fn_801F9A24(F92Node **list) {
 }
 
 #pragma dont_inline on
-/* Resolve a resource from arg0, and if it contains an "objects" child apply fn_801F9928 to it with arg1. */
+/* Resolve a resource from arg0, and if it contains an "objects" child apply createDynoObjectsFromList to it with arg1. */
 extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
     F9Resource *resource = (F9Resource *)getQuietValueFile(arg0);
     if (resource != 0) {
         if (resource->s10(&sObjectsKey) != 0) {
-            fn_801F9928(resource->s8(&sObjectsKey), arg1);
+            createDynoObjectsFromList(resource->s8(&sObjectsKey), arg1);
         }
         releaseValueFile(resource);
     }
@@ -1764,7 +1764,7 @@ extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
     void *objects;
     char *stringPool = lbl_8033AF80;
     getResourceValue(&objects, stringPool + 0x35C, &sObjectsKey);
-    if (objects != 0) fn_801F9928(objects, 3);
+    if (objects != 0) createDynoObjectsFromList(objects, 3);
     fn_801F9AA4(stringPool + 0x368, 3);
     F9Manager *manager = *(F9Manager **)((u8 *)fn_8000AC38() + 0x20);
     if (manager->s30(stringPool + 0x378, 0) != 0)
