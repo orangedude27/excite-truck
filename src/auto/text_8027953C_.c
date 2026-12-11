@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float lbl_805640EC;
+extern float gFloatOneForTuning;
 extern float gFloatZeroForTuning;
 #pragma push
 #pragma scheduling invalid_target
@@ -10,7 +10,7 @@ extern float gFloatZeroForTuning;
 void initDefaultVehicleTuning(void *out) {
     float one, zero;
     memset(out, 0, 0x64);
-    one = lbl_805640EC;
+    one = gFloatOneForTuning;
     zero = gFloatZeroForTuning;
     *(unsigned char *)out = 1;
     ((float *)out)[1] = zero;
