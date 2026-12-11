@@ -12268,9 +12268,9 @@ extern "C" void attachVfDrivers(s32* drivers, void* context) {
 #pragma dont_inline on
 extern "C" s32 detachDriveMasked(s8 drive) {
     typedef s32 (*StatusFn)(void);
-    /* Mount the virtual drive named by `drive` (detachDriveByLetter), then map its FRESULT
-       to a success code (vfStatusToMask). The no-arg cast is a trampoline that leaves
-       r3, holding the mount result, live for the mapping call. */
+    /* Detach the drive named by `drive` (detachDriveByLetter), then map its status
+       to a 0/-1 success mask (vfStatusToMask). The no-arg cast is a trampoline that
+       leaves r3, holding the detach result, live for the mapping call. */
     detachDriveByLetter(drive);
     return ((StatusFn)vfStatusToMask)();
 }
