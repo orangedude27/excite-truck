@@ -601,7 +601,7 @@ int fn_802BD0C8(void *entry) {
 
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
-void fn_802BD0F4(void *owner) {
+void refreshTreePointValues(void *owner) {
     /* Refresh each list entry's computed value from its position/radius via fn_802BA580. */
     char *entry;
     char *list;
@@ -1211,7 +1211,7 @@ struct TreeGroupList {
 };
 
 /* One frame-list point (0x44 bytes, byte-swapped by fn_802BD69C): the CPU-light
- * pass uses its radius (+0x1C, refreshed by fn_802BD0F4) and its world
+ * pass uses its radius (+0x1C, refreshed by refreshTreePointValues) and its world
  * position (+0x30). */
 #define TREE_POINT_SIZE 0x44
 struct TreePoint {
@@ -1528,12 +1528,12 @@ int fn_802BE1D8(void) {
     return total;
 }
 #pragma pop
-/* Calls fn_802BD0F4 for each 0x60-byte entry in the global list at sTreeVolumeList. */
+/* Calls refreshTreePointValues for each 0x60-byte entry in the global list at sTreeVolumeList. */
 void fn_802BE244(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < *(int *)((char *)&sTreeVolumeList + 4)) {
-        fn_802BD0F4(*(char **)&sTreeVolumeList + entryOffset);
+        refreshTreePointValues(*(char **)&sTreeVolumeList + entryOffset);
         entryOffset += 0x60;
         index++;
     }
