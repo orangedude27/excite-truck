@@ -493,7 +493,7 @@ s32 fn_80116E54(s32 (*callback)(s32), s32 arg) {
 /* Convert 16-bit PCM samples to 8-bit by keeping each sample's high byte.
  * `byteCount` is the source size in bytes (two per sample); returns the
  * advanced destination pointer. */
-s8 *convertPcm16To8(s8 *out, s16 *in, u32 byteCount) {
+/* Convert 16-bit PCM samples to 8-bit by keeping each sample's high byte; returns the advanced destination pointer. */ s8 *convertPcm16To8(s8 *out, s16 *in, u32 byteCount) {
     s32 i;
     u32 n = byteCount >> 1U;
     s16 *src = in;
