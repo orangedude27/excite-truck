@@ -594,7 +594,7 @@ s32 fn_8001C27C(void *__restrict record, u32 key, const char *name) {
 #pragma push
 #pragma use_lmw_stmw off
 /* Search a stat slot's record list for the record matching (key, name). */
-s32 fn_8001C2CC(s32 arg0, u32 arg1, const char *arg2, s32 arg3) {
+s32 findStatRecord(s32 arg0, u32 arg1, const char *arg2, s32 arg3) {
     void *record;
     s32 offset;
     s32 index;
@@ -1060,7 +1060,7 @@ extern void *gLocaleInfo;
 /* Ensures an entry exists for the given key: looks it up, and creates it if not found. */
 void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
     fn_8001C4D8();
-    if (((s32 (*)(s32, s32, s32))fn_8001C2CC)(arg0, arg1, arg2) == 0) {
+    if (((s32 (*)(s32, s32, s32))findStatRecord)(arg0, arg1, arg2) == 0) {
         fn_8001C35C(arg0, arg1, arg2);
     }
 }
@@ -1077,7 +1077,7 @@ s32 fn_8001CDB8(s32 slot, s32 key, s32 name, s32 counterIdx, s32 defaultValue) {
         s32 spare; /* +0x0C + i * 0xC */
         u8 set;    /* +0x10 + i * 0xC */
     };
-    /* A record of a stat slot's list, 0x2C bytes; fn_8001C2CC searches the list by key and
+    /* A record of a stat slot's list, 0x2C bytes; findStatRecord searches the list by key and
      * name for it. */
     struct StatCountedRecord {
         u32 key;                        /* +0x00: what the record is filed under */
@@ -1088,7 +1088,7 @@ s32 fn_8001CDB8(s32 slot, s32 key, s32 name, s32 counterIdx, s32 defaultValue) {
     struct StatCounter *counter;
 
     fn_8001C4DC(); /* the stat code's lock hook, an empty stub in this build */
-    record = ((struct StatCountedRecord *(*)(s32, s32, s32))fn_8001C2CC)(slot, key, name);
+    record = ((struct StatCountedRecord *(*)(s32, s32, s32))findStatRecord)(slot, key, name);
     if (record == 0) {
         goto fallback;
     }
