@@ -7,7 +7,7 @@ extern char lbl_8055B958[8];
 extern float lbl_805635D0;
 extern float lbl_805635D4;
 extern double lbl_805635C8;
-extern char lbl_803401A0[];
+extern char floatGaugeVtable[];
 extern float lbl_805635C0;
 extern float lbl_805635C4;
 
@@ -228,7 +228,7 @@ int gridMenuEntryAt(int *basePtr, int index) {
 void initFloatGauge(void *arg0, int arg1, float arg2, float arg3, float arg4, float arg5, float arg6) {
     float value = arg4;
     *(int *)((char *)arg0 + 0x18) = arg1;
-    *(void **)arg0 = lbl_803401A0;
+    *(void **)arg0 = floatGaugeVtable;
     *(float *)((char *)arg0 + 4) = arg2;
     *(float *)((char *)arg0 + 8) = arg3;
     *(float *)((char *)arg0 + 0xC) = arg5;
