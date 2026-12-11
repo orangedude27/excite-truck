@@ -7518,28 +7518,31 @@ extern f32 lbl_8056353C, lbl_80563540;
     updateWidgetBindings(fade);
 }
 #pragma pop
-extern "C" void startIntensityFade(void *arg0) {
-    u8 wasActive = *(u8 *)((u8 *)arg0 + 0x260);
+/* Start an intensity fade when the watched effect begins or stops playing: compare the
+   effect's counter at +0x254 against the value reached through the pointer at +0x258 to
+   choose fade-in or fade-out, flip the fadingIn/fadingOut flags to match, then latch the
+   fade's start time and the intensity value it falls back to. */
+extern "C" void startIntensityFade(IntensityFade *fade) {
+    u8 wasFadingIn = fade->fadingIn;
 
-    if (wasActive == 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x254) ==
-            *(volatile s32 *)*(volatile s32 **)((u8 *)arg0 + 0x258)) {
-            *(u8 *)((u8 *)arg0 + 0x261) = 0;
-            *(u8 *)((u8 *)arg0 + 0x260) = 1;
+    if (wasFadingIn == 0) {
+        if (*(s32 *)((u8 *)fade + 0x254) ==
+            *(volatile s32 *)*(volatile s32 **)((u8 *)fade + 0x258)) {
+            fade->fadingOut = 0;
+            fade->fadingIn = 1;
             goto after_state_update;
         }
     }
-    if (wasActive != 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x254) !=
-            *(volatile s32 *)*(volatile s32 **)((u8 *)arg0 + 0x258)) {
-            *(u8 *)((u8 *)arg0 + 0x260) = 0;
-            *(u8 *)((u8 *)arg0 + 0x261) = 1;
+    if (wasFadingIn != 0) {
+        if (*(s32 *)((u8 *)fade + 0x254) !=
+            *(volatile s32 *)*(volatile s32 **)((u8 *)fade + 0x258)) {
+            fade->fadingIn = 0;
+            fade->fadingOut = 1;
         }
     }
 after_state_update:
-    /* Sample current time and refresh cached value from +0x268. */
-    *(f32 *)((u8 *)arg0 + 0x24C) = getActiveTimeSeconds();
-    *(f32 *)((u8 *)arg0 + 0x26C) = *(f32 *)((u8 *)arg0 + 0x268);
+    fade->startTime = getActiveTimeSeconds();
+    fade->startValue = fade->value;
 }
 
 #pragma push
