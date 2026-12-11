@@ -3461,7 +3461,7 @@ extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
 extern "C" void releaseResourceSetStub(void *);
 extern "C" s32 fn_80128668(void *);
 extern "C" const char sTocResName[];
-extern "C" const char lbl_8032AB9C[];
+extern "C" const char sSetNeverUnloadedMsg[];
 extern "C" const char lbl_8032ABC8[];
 extern "C" const char lbl_8032ABEC[];
 extern "C" s32 gTocLibObject;
@@ -3494,7 +3494,7 @@ extern "C" void shutdownResourceSystem(void) {
     lbl_8055DFF8 = 0;
     if (set != NULL) {
         while (set != NULL) {
-            Abend_Log(lbl_8032AB9C, (void *)set, set->useCount);
+            Abend_Log(sSetNeverUnloadedMsg, (void *)set, set->useCount);
             set = set->next;
         }
         Abend_Panic(lbl_8032ABC8);
