@@ -614,16 +614,16 @@ struct Fn8027F204State {
 
 #pragma cplusplus on
 extern "C" void Abend_Log(const char *, ...);
-extern "C" int lbl_8055F69C;
+extern "C" int gActiveUiListState;
 extern "C" const char lbl_80348270[];
 #pragma scheduling invalid_target
 /* Appends a fixed-size (0x1E-byte) copy of src into the string buffer managed
- * by the global state in lbl_8055F69C, or reports overflow via Abend_Log. */
+ * by the global state in gActiveUiListState, or reports overflow via Abend_Log. */
 extern "C" void fn_8027F204(char *src) {
     char *dst;
     int remaining;
     int count;
-    struct Fn8027F204State *state = (struct Fn8027F204State *)lbl_8055F69C;
+    struct Fn8027F204State *state = (struct Fn8027F204State *)gActiveUiListState;
 
     if (state == 0) return;
     count = state->count;
@@ -1933,7 +1933,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     *(volatile void **)(sp + 0x270) = (void *)(sp + 0x27C);
     *(volatile int *)(sp + 0x278) = 10;
     *(volatile int *)(sp + 0x274) = 0;
-    lbl_8055F69C = (int)(sp + 0x230);
+    gActiveUiListState = (int)(sp + 0x230);
     *(volatile int *)(sp + 0x24C) = 0;
     *(volatile int *)(sp + 0x250) = 0;
     *(volatile int *)(sp + 0x254) = -1;
@@ -2422,7 +2422,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         int value = *(volatile int *)(sp + 0x250);
         *(volatile void **)(sp + 0x230) = lbl_80348678;
         *(volatile void **)(sp + 0x234) = lbl_80348678 + 0x50;
-        *(volatile int *)&lbl_8055F69C = 0;
+        *(volatile int *)&gActiveUiListState = 0;
         if (value != 0) fn_80128668();
         *(volatile int *)(sp + 0x270) = 0;
         *(volatile int *)(sp + 0x274) = 0;
@@ -2438,7 +2438,7 @@ extern int suppressUiKeySound();
 extern int fn_8025C204(int);
 extern unsigned char lbl_8055F684;
 extern void *lbl_8055F698;
-extern int lbl_8055F69C;
+extern int gActiveUiListState;
 extern unsigned char lbl_80348678[];
 extern unsigned int lbl_804B30D8[];
 int fn_802837D4(int object, int deleteFlag) {
@@ -2534,7 +2534,7 @@ void *destroyUiListState(void *self, int shouldFree) {
         next = (char *)base + 0x50;
         *(void **)self = base;
         *(void **)((char *)self + 4) = next;
-        lbl_8055F69C = 0;
+        gActiveUiListState = 0;
         ownedField = *(void **)((char *)self + 0x20);
         if (ownedField != 0) fn_80128668(ownedField);
         if ((unsigned int)self + 0x40 != 0) {
