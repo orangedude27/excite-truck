@@ -899,7 +899,7 @@ extern "C" void *loadResourceNode(void *, void *);
 extern char lbl_8032A960[];
 #pragma scheduling invalid_target
 /* Look up a named resource by iterating candidate nodes until loadResourceNode resolves one (logs "res: loading %s"). */
-extern "C" void *fn_8012B32C(const char *arg0) {
+extern "C" void *loadResourceSetByName(const char *arg0) {
     u8 scratch[0x48];
     void *result = 0;
     s32 index;
@@ -1377,7 +1377,7 @@ done:
     return entry;
 }
 
-extern "C" void *fn_8012B32C(const char *);
+extern "C" void *loadResourceSetByName(const char *);
 extern "C" void fn_8012748C(s32);
 extern "C" const char lbl_8032AB2C[];
 extern "C" const char lbl_8032AB58[];
@@ -1391,7 +1391,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
         tries = 0;
         do {
             gLoadRetryFlag = 0;
-            p = fn_8012B32C(arg0);
+            p = loadResourceSetByName(arg0);
             if (p != 0) {
                 *(void **)((char *)p + 0xA8) = *arg1;
                 *arg1 = p;
