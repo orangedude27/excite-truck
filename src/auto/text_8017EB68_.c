@@ -317,7 +317,7 @@ float fn_8017EB80(float input, float deadSpot, float overshoot) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-int fn_8017EBE0(void) {
+int initDriverSystem(void) {
     int zero;
     int one;
 

@@ -13,7 +13,7 @@ extern s32 MemStreamPtr_create(void);
 extern void MemStreamPtr_rewind(void);
 extern void fn_801E1D20(void);
 extern void fn_80178DD0(void);
-extern void fn_8017EBE0(void);
+extern void initDriverSystem(void);
 extern void fn_801AE5A8(void);
 extern void fn_801B6604(void);
 extern void fn_801D0BE4(void);
@@ -226,7 +226,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3DC = MemStream_create(0x10000);
   sPhysicsDebugStream = MemStreamPtr_create();
   MemStreamPtr_rewind();
-  fn_8017EBE0();
+  initDriverSystem();
   fn_801AE5A8();
   fn_801B6604();
   fn_801D0BE4();

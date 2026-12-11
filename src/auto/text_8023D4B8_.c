@@ -63,7 +63,7 @@ extern void refreshControlBindings(void *);
   extern char *gNothingLabel;
   extern void writeControlBindingText(void *, s32, void *);
 extern void fn_8022D76C();
-extern void fn_8017EBE0(void);
+extern void initDriverSystem(void);
 extern void shutdownDriverInterfaces(void);
 extern void fn_8022D7C4(void *, int);
 extern int fn_802E85B8(int, void *, int, int, void *, int, void *, int);
@@ -107,7 +107,7 @@ void fn_8023D4B8(int arg0) {
     fn_8023DB68();
     fn_80137C78(1);
     fn_80137C84(arg0, 0);
-    fn_8017EBE0();
+    initDriverSystem();
     fn_80137C98(arg0);
     lbl_8055F198 = (void *)getOrCreateDriverInterface();
     fn_8023E078(ctx, arg0);
