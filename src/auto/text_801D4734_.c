@@ -3117,28 +3117,28 @@ void fn_801D7E54(void *arg0) {
 extern "C" void fn_80128658(int);
 #pragma push
 #pragma scheduling 603
-extern "C" void *destroyPhysPathAse(void *arg0, s32 arg1) {
+/* Destructor for a PhysPathAse element: install the class vtable, clear its state, destroy the resolved target child, free the kill_bound value list, and free the object itself when the delete flag is set. */ extern "C" void *destroyPhysPathAse(void *self, s32 deleteFlag) {
     struct Entry_801D7EC0 {
         virtual void destroy(s32);
     };
-    void *child;
-    int val;
+    void *target;
+    int killBound;
 
-    if (arg0 != 0) {
-        child = *(void **)((u8 *)arg0 + 0x2C);
-        *(void **)arg0 = (void *)lbl_80338CB0;
-        *(s32 *)((u8 *)arg0 + 0x40) = 0;
-        if (child != 0) {
-            if (child != 0)
-                ((Entry_801D7EC0 *)child)->destroy(1);
+    if (self != 0) {
+        target = *(void **)((u8 *)self + 0x2C);
+        *(void **)self = (void *)lbl_80338CB0;
+        *(s32 *)((u8 *)self + 0x40) = 0;
+        if (target != 0) {
+            if (target != 0)
+                ((Entry_801D7EC0 *)target)->destroy(1);
         }
-        val = *(int *)((u8 *)arg0 + 0x3C);
-        if (val != 0)
-            fn_80128658(val);
-        if (arg1 > 0)
-            ((void (*)(void *))fn_80128668)(arg0);
+        killBound = *(int *)((u8 *)self + 0x3C);
+        if (killBound != 0)
+            fn_80128658(killBound);
+        if (deleteFlag > 0)
+            ((void (*)(void *))fn_80128668)(self);
     }
-    return arg0;
+    return self;
 }
 #pragma pop
 #pragma cplusplus reset
