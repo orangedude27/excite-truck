@@ -36,7 +36,7 @@ extern void *lbl_8055FF90;
 extern void *fn_802E5AE8();
 extern void queueAndWaitForResourceSet(unsigned char *);
 extern void forEachResourceEntry(void (*)(void), int, unsigned char *);
-extern void fn_802E589C(void);
+extern void SpuVoiceAllocateCallback(void);
 extern int Spu_CacheVoiceObject(void);
 #pragma dont_inline Spu_CacheVoiceObject
 __declspec(section ".sdata") extern char lbl_8055D1E4[];
@@ -644,7 +644,7 @@ int Spu_CacheVoiceObject(void) {
  * plain tail call to Spu_CacheVoiceObject, so the entry pointer still in r3 reaches
  * fn_802E5AE8 and the allocate/continue result flows back to forEachResourceEntry, which
  * stops the walk at the first entry that cannot be allocated. */
-void fn_802E589C(void) {
+void SpuVoiceAllocateCallback(void) {
     Spu_CacheVoiceObject();
 }
 
@@ -668,7 +668,7 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
 /* Queue a resource directory to play: copy its name into the next slot of the
  * sound-name queue (gSpuSoundNameQueue, count gSpuSoundNameCount), hand the name to the
  * resource system, then walk the directory's loaded entries and allocate a
- * voice object for every one of them (fn_802E589C), stopping at the first
+ * voice object for every one of them (SpuVoiceAllocateCallback), stopping at the first
  * failure. Spu_QueueSfxDirectory is the same thing restricted to 'SFX0' entries. */
 /* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void queueSndResourceDirectory(unsigned char *dirName) {
     const unsigned char *src = dirName;
@@ -690,7 +690,7 @@ copy:
         goto slot_check;
 done:
     queueAndWaitForResourceSet(dirName);
-    forEachResourceEntry((void (*)())fn_802E589C, 0, dirName);
+    forEachResourceEntry((void (*)())SpuVoiceAllocateCallback, 0, dirName);
 }
 
 extern int sprintf(char *, const char *, ...);
