@@ -498,7 +498,7 @@ extern "C" void addPendingCounterValue(s32, s32);
 extern "C" void getLocalizedText(void*);
 extern "C" void fn_801CB6E4(void*, s32);
 extern void* lbl_8032E668[];
-extern "C" void *fn_802076A0(void *, s32, s32, s32);
+extern "C" void *createSoundDash(void *, s32, s32, s32);
 extern "C" f32 lbl_80561768;
 #pragma push
 #pragma small_data off
@@ -789,7 +789,7 @@ extern "C" s32 fn_8015782C(s32* arrayBase, s32 index) {
 #pragma dont_inline on
 extern "C" char lbl_8032EB58[];
 extern "C" char lbl_8032EAF0[];
-extern "C" void* fn_802076A0(void*, s32, s32, s32);
+extern "C" void* createSoundDash(void*, s32, s32, s32);
 extern "C" s32 hasAcarTag(s32);
 #pragma auto_inline off
 #pragma dont_inline on
@@ -842,7 +842,7 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
 
     bool createRingSound = !hasAcarTag(courseIndex);
     if (createRingSound) {
-        ((Tail*)self)->ringSound = fn_802076A0(lbl_8032EAF0, 1, courseIndex, 2);
+        ((Tail*)self)->ringSound = createSoundDash(lbl_8032EAF0, 1, courseIndex, 2);
     } else {
         ((Tail*)self)->ringSound = (void*)zero;
     }
@@ -1191,7 +1191,7 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
   *((s32 *) (((u8 *) arg0) + 0x268)) = zero;
   *((s32 *) (((u8 *) arg0) + 0x248)) = zero;
   *((void **) arg0) = lbl_8032EFA8;
-  *((void **) (((u8 *) arg0) + 0x2D8)) = fn_802076A0(&lbl_8032EAFC, 1, arg2, 0);
+  *((void **) (((u8 *) arg0) + 0x2D8)) = createSoundDash(&lbl_8032EAFC, 1, arg2, 0);
   *((s32 *) (((u8 *) arg0) + 0x2CC)) = ((s32) (end - ((u8 *) arg0))) - 0x244;
   return arg0;
 }
@@ -1313,11 +1313,11 @@ extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
     return self;
 }
 
-extern "C" void *fn_802076A0(void *, s32, s32, s32);
+extern "C" void *createSoundDash(void *, s32, s32, s32);
 extern "C" f32 lbl_80561778;
 /* createCounterSoundHolder - initializes the two-slot counter-sound holder at
  * "holder": clears both slots, and unless the car at carIndex carries the 'ACAR'
- * tag (hasAcarTag), creates one SoundDash object per sfx name via fn_802076A0
+ * tag (hasAcarTag), creates one SoundDash object per sfx name via createSoundDash
  * (first at holder+0, second at holder+4). Each new sound gets the default scale
  * 1.2f (lbl_80561778) at +4 and speed 1.0f (lbl_80561750) at +8, raising the
  * sound's dirty flags (+0x4E scale, +0x4D speed) when the value differs. Finally
@@ -1330,7 +1330,7 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
     *(void **)((u8 *)holder + 4) = 0;
     *(void **)holder = 0;
     if (shouldAllocate) {
-        firstSound = fn_802076A0((void *)(u32)firstSfx, 1, carIndex, 0);
+        firstSound = createSoundDash((void *)(u32)firstSfx, 1, carIndex, 0);
         *(void **)holder = firstSound;
         if (firstSound != 0) {
             f32 value = lbl_80561778;
@@ -1345,7 +1345,7 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
                 *(f32 *)((u8 *)firstSound + 8) = value;
             }
         }
-        secondSound = fn_802076A0((void *)(u32)secondSfx, 1, carIndex, 0);
+        secondSound = createSoundDash((void *)(u32)secondSfx, 1, carIndex, 0);
         *(void **)((u8 *)holder + 4) = secondSound;
         if (secondSound != 0) {
             f32 value = lbl_80561778;
@@ -3717,7 +3717,7 @@ extern "C" void resetBonusTracker(Unk801577F0* tracker) {
 
 // The dash bonus tracker.  Like the other bonus trackers it owns a table of
 // mCount records of 0x38 bytes at +8 (see BonusRecord) and scores one of them
-// per event, but it also drives the "SoundDash" sound fn_802076A0() makes and
+// per event, but it also drives the "SoundDash" sound createSoundDash() makes and
 // runs on a timer:
 //
 //   +0x248 BonusDisplay*  the bonus popup, while one is up

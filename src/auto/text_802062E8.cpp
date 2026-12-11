@@ -1065,7 +1065,7 @@ extern "C" void fn_8020769C(void *self, int arg1, int arg2) {
 
 /* Create a SoundDash sound object (0x70 bytes), initialize it, and
  * return it only if construction produced a valid inner sound handle at +0xC. */
-extern "C" void *fn_802076A0(int arg0, int arg1, int arg2, int arg3) {
+extern "C" void *createSoundDash(int arg0, int arg1, int arg2, int arg3) {
     struct Callback {
         virtual ~Callback();
     };

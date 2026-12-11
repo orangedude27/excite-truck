@@ -5,7 +5,7 @@
 #include "types.h"
 
 // One truck's sound effects. fn_8020DE74() creates the sounds named below --
-// createSound3D() makes the 3D ones, fn_802076A0() the dashboard ones -- and
+// createSound3D() makes the 3D ones, createSoundDash() the dashboard ones -- and
 // its destructor releases them again. The race-only sounds stay null in
 // the other modes.
 typedef struct CarSound {
@@ -60,7 +60,7 @@ extern float lbl_805633FC;
 #pragma scheduling invalid_target
 #pragma cplusplus on
 // A sound the car owns: createSound3D() makes the "Sound3D" ones and
-// fn_802076A0() the "SoundDash" ones. Their first virtual -- the destructor
+// createSoundDash() the "SoundDash" ones. Their first virtual -- the destructor
 // slot of the vtable -- tears the sound down, and a flag of one frees it.
 struct Sound {
     virtual void release(s32 deleteSound);
@@ -71,7 +71,7 @@ extern void *lbl_8033C8C4[];
 extern "C" void fn_80128668(void *);
 extern "C" void *operatorNew(int, const char *);
 extern "C" void *createSound3D(const char *, int, void *, void *);
-extern "C" void *fn_802076A0(const char *, int, void *, int);
+extern "C" void *createSoundDash(const char *, int, void *, int);
 extern "C" int boundedSprintf(char *, int, const char *, ...);
 extern "C" void *fn_80016544(s32);
 extern "C" void *memset(void *, int, unsigned int);
@@ -185,11 +185,11 @@ void *fn_8020DE74(void *arg0) {
     if (is_race != 0) {
         obj->niceLand = createSound3D(labels + 0xa8, 5, left, right);
         obj->boostTurboTap = createSound3D(labels + 0xb8, 5, left, right);
-        obj->heatBeep = fn_802076A0(labels + 0xcc, 1, group, 2);
-        obj->overheat = fn_802076A0(labels + 0xdc, 1, group, 2);
-        obj->overheatStart = fn_802076A0(labels + 0xec, 1, group, 2);
-        obj->waterSink = fn_802076A0(labels + 0x100, 1, group, 0);
-        obj->invulnerable = fn_802076A0(labels + 0x110, 1, group, 0);
+        obj->heatBeep = createSoundDash(labels + 0xcc, 1, group, 2);
+        obj->overheat = createSoundDash(labels + 0xdc, 1, group, 2);
+        obj->overheatStart = createSoundDash(labels + 0xec, 1, group, 2);
+        obj->waterSink = createSoundDash(labels + 0x100, 1, group, 0);
+        obj->invulnerable = createSoundDash(labels + 0x110, 1, group, 0);
     } else {
         obj->niceLand = 0;
         obj->boostTurboTap = 0;

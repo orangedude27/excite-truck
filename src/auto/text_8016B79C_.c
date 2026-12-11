@@ -1118,7 +1118,7 @@ extern f32 lbl_80561984;
 extern void fn_802C2914(void *);
 extern void *getValueFile(void *);
 extern void *ArtSetGet(void *);
-extern void *fn_802076A0(void *, s32, s32, s32);
+extern void *createSoundDash(void *, s32, s32, s32);
 extern s32 fn_80204CF0(void);
 #pragma push
 #pragma optimization_level 4
@@ -1136,13 +1136,13 @@ extern s32 fn_80204CF0(void);
     *(void **)((u8 *)controller + 4) = gRingChallengeControllerVtbl;          /* the controller's vtable */
     *(void **)((u8 *)controller + 0x14) = getValueFile(base + 0x1E0);      /* "race.res/obstacle.val" */
     *(void **)((u8 *)controller + 0x20) = ArtSetGet(base + 0x1F8);      /* the "mapgems.art" set */
-    *(void **)((u8 *)controller + 0x4C) = fn_802076A0(base + 0x204, 1, 0, 0); /* "ringhit.sfx" */
-    *(void **)((u8 *)controller + 0x50) = fn_802076A0(base + 0x210, 1, 0, 0); /* "cheerhit.sfx" */
-    *(void **)((u8 *)controller + 0x58) = fn_802076A0(base + 0x220, 1, 0, 0); /* "rctally.sfx" */
-    *(void **)((u8 *)controller + 0x54) = fn_802076A0(base + 0x22C, 1, 0, 0); /* "longcheer.sfx" */
-    *(void **)((u8 *)controller + 0x5C) = fn_802076A0(base + 0x23C, 1, 0, 0); /* "missflag.sfx" */
-    *(void **)((u8 *)controller + 0x60) = fn_802076A0(base + 0x24C, 1, 0, 0); /* "levelup.sfx" */
-    failSound = fn_802076A0(base + 0x258, 1, 0, 0);              /* "rcfail.sfx" */
+    *(void **)((u8 *)controller + 0x4C) = createSoundDash(base + 0x204, 1, 0, 0); /* "ringhit.sfx" */
+    *(void **)((u8 *)controller + 0x50) = createSoundDash(base + 0x210, 1, 0, 0); /* "cheerhit.sfx" */
+    *(void **)((u8 *)controller + 0x58) = createSoundDash(base + 0x220, 1, 0, 0); /* "rctally.sfx" */
+    *(void **)((u8 *)controller + 0x54) = createSoundDash(base + 0x22C, 1, 0, 0); /* "longcheer.sfx" */
+    *(void **)((u8 *)controller + 0x5C) = createSoundDash(base + 0x23C, 1, 0, 0); /* "missflag.sfx" */
+    *(void **)((u8 *)controller + 0x60) = createSoundDash(base + 0x24C, 1, 0, 0); /* "levelup.sfx" */
+    failSound = createSoundDash(base + 0x258, 1, 0, 0);              /* "rcfail.sfx" */
     ringHitSound = *(void **)((u8 *)controller + 0x4C);
     zero = 0.0f;
     *(void **)((u8 *)controller + 0x64) = failSound;

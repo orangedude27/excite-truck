@@ -5202,7 +5202,7 @@ extern u8 lbl_8032E150[];
 extern f32 sBonusScoreValue, lbl_80561724, lbl_80561728;
 extern void fn_801552C8(void **), fn_80155318(void *);
 extern s32 fn_8014F088(s32,s32);
-extern void *fn_802076A0(void *,s32,s32,s32);
+extern void *createSoundDash(void *,s32,s32,s32);
 extern s32 RegisterTextureByName(void *,s32);
 extern s32 BonusGroup_create(void *,s32,void *);
 extern void fn_801EA1E0(void *,s32,f32,f32);
@@ -5249,10 +5249,10 @@ void fn_80154D30(char *p) {
                 if(!*(void **)(obj+0x1248)) *(void **)(obj+0x1248)=node;
             }
             *(s32 *)(obj+0x1254)=0; obj[0x1260]=0; *(s32 *)(obj+0x1268)=i;
-            if(iscar) *(void **)(obj+0x1258)=0; else *(void **)(obj+0x1258)=fn_802076A0(sound1,1,i,0);
+            if(iscar) *(void **)(obj+0x1258)=0; else *(void **)(obj+0x1258)=createSoundDash(sound1,1,i,0);
             sound=*(char **)(obj+0x1258);
             if(sound && zero!=*(f32 *)(sound+8)) {sound[0x4d]=1; *(f32 *)(sound+8)=zero;}
-            if(iscar) *(void **)(obj+0x125c)=0; else *(void **)(obj+0x125c)=fn_802076A0(sound2,1,i,2);
+            if(iscar) *(void **)(obj+0x125c)=0; else *(void **)(obj+0x125c)=createSoundDash(sound2,1,i,2);
             sound=*(char **)(obj+0x125c);
             if(sound && zero!=*(f32 *)(sound+8)) {sound[0x4d]=1; *(f32 *)(sound+8)=zero;}
         }
@@ -5283,10 +5283,10 @@ void fn_80154D30(char *p) {
         *(s32 *)(entry+0x9f4)=BonusGroup_create(*(void **)(entry+0x9ec),*(s32 *)(entry+0x9e4),&sBonusScoreValue);
         *(void **)(entry+0xa94)=0; *(void **)(entry+0xa90)=0;
         if(!iscar) {
-            sound=fn_802076A0(strings+0xdb4,1,*(s32 *)(entry+0x9e4),2);
+            sound=createSoundDash(strings+0xdb4,1,*(s32 *)(entry+0x9e4),2);
             *(void **)(entry+0xa90)=sound;
             if(sound && zero!=*(f32 *)(sound+8)) {sound[0x4d]=1; *(f32 *)(sound+8)=zero;}
-            *(void **)(entry+0xa94)=fn_802076A0(strings+0xdc0,7,*(s32 *)(entry+0x9e4),0);
+            *(void **)(entry+0xa94)=createSoundDash(strings+0xdc0,7,*(s32 *)(entry+0x9e4),0);
         }
     }
     }
