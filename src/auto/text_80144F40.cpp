@@ -28,7 +28,7 @@ extern "C" {
 __declspec(section ".sdata") extern char dsaBufHeapName[];
 }
 extern "C" void *fn_80146490(void *);
-extern "C" void fn_80145D8C(void *);
+extern "C" void OVEditPushLayout(void *);
 
 extern "C" f32 lbl_805615D0;
 extern "C" s32 lerpColorChannel(u32, u32, f32);
@@ -874,7 +874,7 @@ extern "C" void drawArtEntry(void *__restrict arg0, void *artSet, u32 pictureInd
 #pragma scheduling on
 #pragma dont_inline reset
 #pragma processor reset
-extern "C" void fn_80145D8C(void *layout) {
+extern "C" void OVEditPushLayout(void *layout) {
     /* OVEdit_PushLayout: append a layout pointer to sOVEditLayoutQueue
        (sOverlayLayoutQueue), or log sOVEditTooManyLayoutsMsg when full. */
     volatile OverlayLayoutQueue *queue = &sOverlayLayoutQueue;
@@ -971,7 +971,7 @@ extern "C" void createSaveObject(s32 arg0) {
         *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
         fn_80146824(object);
     }
-    fn_80145D8C(object);
+    OVEditPushLayout(object);
     fn_80146490(object);
 }
 #pragma small_data on
