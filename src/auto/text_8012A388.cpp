@@ -2520,7 +2520,7 @@ namespace nw4r { namespace ef {
 // Effect: the game's effect object.  Its vtable is sEffectVTable (+0x8 the
 // deleting destructor __dt__Q34nw4r2ef6EffectFv, +0xC pumpResLoadQueue,
 // +0x18 fn_8012DCC0); the one instance, gResTocManager, is the 0xA24-byte
-// "AsyncSetQ" queue initResTocManager allocates and fn_8012DD00 deletes.
+// "AsyncSetQ" queue initResTocManager allocates and destroyResTocManager deletes.
 class Effect {
 public:
     virtual ~Effect();
@@ -2542,7 +2542,7 @@ struct Unk8012DFCCList {
 
 extern "C" s32 fn_8012CAA0(s32, void * = 0);
 #pragma dont_inline on
-extern "C" void fn_8012DD00(void) {
+extern "C" void destroyResTocManager(void) {
     /* Destroy the singleton AsyncSetQ/external-TOC manager instance (gResTocManager) if present. */
     if (gResTocManager) {
         delete gResTocManager;
@@ -3482,7 +3482,7 @@ extern "C" void shutdownResourceSystem(void) {
     ResManager *set;
     s32 tocObject;
 
-    fn_8012DD00();
+    destroyResTocManager();
     fn_8012A67C();
     tocObject = gTocLibObject;
     if (tocObject != 0) {
