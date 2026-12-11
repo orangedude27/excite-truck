@@ -24,7 +24,7 @@ struct ObjectLink {
 
 /* A BPX scene object, as far as this unit reads it.  Its transform is twelve
  * floats in four rows of three: row 2 ([6..8]) is a direction and row 3
- * ([9..11]) the position.  fn_801B5410 walks the position by +-length along
+ * ([9..11]) the position.  computeBpxGroundSegmentEnds walks the position by +-length along
  * that direction, with the height forced to zero, to get the two ends of the
  * straight segment the object stands for - so ends are matched on the ground. */
 struct BpxObject {
@@ -72,7 +72,7 @@ s32 fn_801B53E4(void *obj) {
     return isLinkable;
 }
 
-void fn_801B5410(void *object, Vec *plusEnd, Vec *minusEnd) {
+void computeBpxGroundSegmentEnds(void *object, Vec *plusEnd, Vec *minusEnd) {
     f32 *matrix;
     f32 offset;
     f32 scaled;
@@ -135,7 +135,7 @@ void linkNearbyBpxObjects(s32 listHead) {
     struct BpxObject *a;
     struct BpxObject *b;
 
-    /* Every pair of linkable BPX objects in the list: fn_801B5410 gives the two
+    /* Every pair of linkable BPX objects in the list: computeBpxGroundSegmentEnds gives the two
      * ends of the straight segment each object stands for (on the ground, at
      * +-BpxObject.length from its position), and whenever any end of one lands
      * within LINK_SQ_DISTANCE of an end of the other both objects are told they
@@ -146,12 +146,12 @@ void linkNearbyBpxObjects(s32 listHead) {
     while (link != NULL) {
         if (fn_801B53E4(link->object) != 0) {
             a = (struct BpxObject *)fn_801B54A8(link);
-            fn_801B5410(link->object, &start, &end);
+            computeBpxGroundSegmentEnds(link->object, &start, &end);
             otherLink = (struct ObjectLink *)listHead;
             while (otherLink != NULL) {
                 if (fn_801B53E4(otherLink->object) != 0) {
                     b = (struct BpxObject *)fn_801B54A8(otherLink);
-                    fn_801B5410(otherLink->object, &otherStart, &otherEnd);
+                    computeBpxGroundSegmentEnds(otherLink->object, &otherStart, &otherEnd);
                     if (PSVECSquareDistance(&start, &otherStart) < threshold) {
                         a->links |= 1;
                         b->links |= 1;
