@@ -8,7 +8,7 @@ extern void Abend_Panic(const char *, ...);
 extern char textureStrings[];
 extern char texMsgBadExtractionName[];
 extern void *jumptable_8034B794[];
-extern char lbl_8034B618[];
+extern char sTexCreateSceneLog[];
 extern int defaultTextureName;
 extern int DrawList_isOutsideScene(void);
 extern int drCreateTexture(void *, unsigned int);
@@ -248,7 +248,7 @@ int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 /* Build a texture-creation request from a descriptor and name, log it in the scene unless it is the default name, then create the texture. */ int createNamedTexture(int textureDesc, int textureName, int isRenderTarget, int createParam, int param4) {
     char request[0x34];
     if (DrawList_isOutsideScene() == 0 && (unsigned int)textureName != (unsigned int)defaultTextureName)
-        Abend_Log(lbl_8034B618, textureName);
+        Abend_Log(sTexCreateSceneLog, textureName);
     buildTexRequest(request, textureDesc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
     return drCreateTexture(request, textureName);
 }
@@ -642,7 +642,7 @@ extern int DrawList_isOutsideScene(void);
 extern void Abend_Log(const char *, ...);
 extern int buildTexRequest(void *, int, int, int, int);
 extern int drCreateTexture(void *, unsigned int);
-extern char lbl_8034B618[];
+extern char sTexCreateSceneLog[];
 extern char textureStrings[];
 extern void *jumptable_8034B794[];
 extern int TextureSlot_isLoaded(int);
