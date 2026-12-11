@@ -46,7 +46,7 @@ extern int gFrameCount;
 extern int lbl_8055A858;
 extern int jumptable_80335578[];
 extern void *constructFencePost(void *);
-extern void *fn_801AC26C(void);
+extern void *createDynamicObstacle(void);
 extern void transformPointToWorld(void *, Vec *, void *);
 #pragma scheduling invalid_target
 /* Create/return an obstacle object for the current mode (mode id at fn_801792F8()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
@@ -65,7 +65,7 @@ void *createModeObstacle(void) {
     case 11:
     case 12:
     case 15:
-        return fn_801AC26C();
+        return createDynamicObstacle();
     case 0:
     case 3:
     case 8:
@@ -1395,7 +1395,7 @@ void fn_801AC254(void *obj) {
 }
 
 /* Allocates and constructs a 0x244-byte DynamicObstacle instance with its primary and secondary vtables. */
-void *fn_801AC26C(void) {
+void *createDynamicObstacle(void) {
     const char *name = lbl_80335718;
     void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, name);
     if (obj != 0) {
