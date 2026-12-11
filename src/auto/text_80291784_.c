@@ -292,7 +292,7 @@ extern double lbl_805644C0;
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
 #pragma scheduling invalid_target
-void fn_80291C7C(void *arg0, int arg1) {
+void drawFlareQuad(void *arg0, int arg1) {
     struct Vec3 { float x, y, z; };
     struct Vec3 pos = *(struct Vec3 *)arg0;
     float *p = (float *)arg0;
@@ -415,7 +415,7 @@ void drawFlareTable(void *arg0)
     if (((*((unsigned char *) (ent + 0x14))) != 0) && (fn_802C8FF4(ent, lbl_80564484) != 0))
     {
       DrawList_beginOrthoProjection(*((int *) (ent + 0xC)));
-      fn_80291C7C(ent, 0);
+      drawFlareQuad(ent, 0);
       DrawList_RestoreNormalMode();
     }
   }
@@ -428,7 +428,7 @@ void drawSunFlare(void) {
     /* Reset/close the track camera state: release resource slot [3], apply state update, then finalize. */
     int *state = (int *)&lbl_804B4010;
     DrawList_beginOrthoProjection(state[3]);
-    fn_80291C7C(state, 1);
+    drawFlareQuad(state, 1);
     DrawList_RestoreNormalMode();
 }
 
