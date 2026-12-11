@@ -41,7 +41,7 @@ static void btm_cback(UINT16 index, void *p_data);
 
 tGAP_CB gap_cb;
 
-static void btm_cback(UINT16 index, void *p_data)
+/* BTM callback: convert an inquiry, discovery or remote-name completion into the matching GAP event and payload, hand it to the block's registered GAP callback, then free the block. */ static void btm_cback(UINT16 index, void *p_data)
 {
 	tGAP_INFO *p_cb;
 	tGAP_INQ_CMPL inq_cmpl;
