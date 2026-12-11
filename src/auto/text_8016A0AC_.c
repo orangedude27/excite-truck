@@ -362,12 +362,12 @@ void fn_8016A438(void)
 }
 #pragma pop
 
-void fn_8016B634(s32 arg0);
+void destroyModelEntryPool(s32 arg0);
 
 /* Shut down the model subsystem: clear the two manager pools (fn_8016B598),
-   then release the model-entry pool (fn_8016B634). */
+   then release the model-entry pool (destroyModelEntryPool). */
 void shutdownModelSubsystem(void* arg0) {
-    fn_8016B634(fn_8016B598(arg0));
+    destroyModelEntryPool(fn_8016B598(arg0));
 }
 
 extern f32 lbl_80561970;
@@ -785,7 +785,7 @@ int fn_8016B598(void) {
     #undef gModelRecordManager
 }
 #pragma optimize_for_size reset
-void fn_8016B634(s32 arg0) {
+void destroyModelEntryPool(s32 arg0) {
     register void *entry;
     register s32 offset;
     register s32 count;
