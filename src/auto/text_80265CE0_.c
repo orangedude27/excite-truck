@@ -37,9 +37,9 @@ void fn_80265D44(void) {}
 /* No-op per-frame loop-start subsystem hook: called first in the main-loop
  * iteration AppMain, paired with fn_80265D4C at its end; this build leaves
  * it empty. */
-void fn_80265D48(void) {}
+void beginFrameHook(void) {}
 
-/* No-op per-frame loop-end subsystem hook: paired with fn_80265D48 at the
+/* No-op per-frame loop-end subsystem hook: paired with beginFrameHook at the
  * start of each main-loop iteration (AppMain); this build leaves it empty. */
 void fn_80265D4C(void) {}
 
