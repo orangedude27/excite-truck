@@ -69,7 +69,7 @@ extern "C" void fn_802073A4(void*, int, int);
 extern int lbl_8055ED8C;
 extern void *lbl_8055ED90;
 extern char lbl_8033BD3C[];
-extern char lbl_8033BD4C[];
+extern char soundDashTag[];
 extern char lbl_8055B4C0[8];
 extern char lbl_8055B4C8[8];
 extern "C" void *fn_80206BF8(int, void*);
@@ -503,7 +503,7 @@ enum VoiceSndState {
 };
 
 /* One of the game's 3D sounds -- "Sound3D" is the name its pool allocation
- * uses (lbl_8033BD3C), with "SoundDash" (lbl_8033BD4C) beside it.  The base
+ * uses (lbl_8033BD3C), with "SoundDash" (soundDashTag) beside it.  The base
  * vtable is soundBaseVtable: +0x08 destructor, +0x0C update, +0x10 the mix-value
  * flush below (shared by every derived class), +0x14 the per-frame work.
  * Mix values are queued here with a dirty flag each (the setters set both);
@@ -1069,7 +1069,7 @@ extern "C" void *createSoundDash(int arg0, int arg1, int arg2, int arg3) {
     struct Callback {
         virtual ~Callback();
     };
-    void *soundObj = (void *)operatorNew(0x70, lbl_8033BD4C);
+    void *soundObj = (void *)operatorNew(0x70, soundDashTag);
     if (soundObj != 0)
         soundObj = initSoundDash(soundObj, arg0, arg1, arg2, arg3);
     if (soundObj != 0 && *(int *)((char *)soundObj + 0xC) == 0) {
