@@ -190,11 +190,11 @@ typedef struct {
     void *array;  // 0x10 owned array of elements
     s32 cap;      // 0x14
 } ObjArray;
-/* Deleting destructor for the global model-record container at lbl_804302E0+0x28: free its owned element array through releaseModelRecordElement, clear the container fields, and free the container itself when deleteFlag > 0. */ void *destroyModelRecordContainer(void *container, s32 deleteFlag) {
-    /* Deleting destructor for the global container object at lbl_804302E0+0x28:
-       destroys its owned element array (element destructor releaseModelRecordElement via the
-       runtime array-delete freeArrayWithCallback), clears the container fields, and frees
-       the object itself when arg1 > 0. */
+/* Registered deleting destructor for the global model-record container at
+   lbl_804302E0+0x28: release its owned array through releaseModelRecordElement via
+   the runtime array-delete freeArrayWithCallback, clear the container fields, and
+   free the container itself when deleteFlag > 0. */
+void *destroyModelRecordContainer(void *container, s32 deleteFlag) {
     if (container != 0) {
         ObjArray *obj = (ObjArray *)container;
         s32 ownedArray = (s32)obj->array;
