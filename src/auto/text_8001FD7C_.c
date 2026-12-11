@@ -69,7 +69,7 @@ extern char s_tipsConfig[];
 extern int sTipsTex0;
 extern int sTipsTex1;
 extern int sTipsTex2;
-extern int lbl_80558D84;
+extern int sTipsTex3;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
 extern int sTipsArtSetMain;
@@ -191,15 +191,15 @@ void fn_8001FD7C(void) {
     sTipsTex0 = RegisterTextureByName(p->f5, 0);
     sTipsTex1 = RegisterTextureByName(p->f6, 0);
     sTipsTex2 = RegisterTextureByName(p->f7, 0);
-    lbl_80558D84 = RegisterTextureByName(&p->f7[0x10], 0);
+    sTipsTex3 = RegisterTextureByName(&p->f7[0x10], 0);
 }
 #pragma scheduling on
 
 /* Tear down UI resources: clear init state, release four texture handles (set to -2) and free font/resource handles. */
 void releaseTipsOverlayResources(void) {
     s_pendingDspRequest = 0;
-    releaseTextureRef(lbl_80558D84);
-    lbl_80558D84 = -2;
+    releaseTextureRef(sTipsTex3);
+    sTipsTex3 = -2;
     releaseTextureRef(sTipsTex2);
     sTipsTex2 = -2;
     releaseTextureRef(sTipsTex0);
@@ -250,7 +250,7 @@ extern char s_tipsConfig[];
 extern int sTipsTex0;
 extern int sTipsTex1;
 extern int sTipsTex2;
-extern int lbl_80558D84;
+extern int sTipsTex3;
 extern int s_pendingDspRequest;
 extern int sTipsFontAlt;
 extern int sTipsArtSetMain;
@@ -694,7 +694,7 @@ void fn_800209A0(int arg0, float arg1)
     color2 = 0;
   }
   drawTexturedQuad(sTipsTex2, color2, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  drawTexturedQuad(lbl_80558D84, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, (float) lbl_805604B8, lbl_805604B8);
+  drawTexturedQuad(sTipsTex3, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, (float) lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
