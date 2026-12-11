@@ -217,7 +217,7 @@ int wpadFree(unsigned int handle) {
 
 /* WPAD sampling callback: forward the sample to the previously installed callback,
  * set the channel's sample-ready flag, then notify the sound connect callback. */
-void rjoySamplingCallback(int chan, int status) {
+/* rjoy's WPAD sampling callback: chain to the channel's previous sampling callback, set the controller's sample-ready flag (+0xC4) from the status, then notify the SPU speaker connect thunk. */ void rjoySamplingCallback(int chan, int status) {
     register int channel = chan;
     int result = status;
     unsigned char *record;
