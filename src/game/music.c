@@ -229,44 +229,29 @@ void updateMusicPlayback(void) {
 }
 #pragma pop
 void initMusicSystem(void) {
-    /* Initialize the music system: allocate the two "mus_buf" stream buffers,
-       clear the play flag and set the default 0.7 music volume, register the
-       "music_volume" setting and the "Music" volume callback, then hook the
-       music volume event handler. */
-#define MUSIC_SLOTS      gMusicSlots  /* two channels: {sound, buffer} */
-#define MUS_BUF_TAG      sMusicBufferTag  /* "mus_buf" */
-#define DEFAULT_VOLUME   sMusicDefaultVolume  /* 0.7f */
-#define PLAY_FLAG        musicPlayFlag
-#define MUSIC_VOLUME     gMusicVolumeSetting
-#define VOLUME_KEY       sMusicVolumeKey  /* "music_volume" */
-#define MUSIC_CB_NAME    sMusicCallbackName  /* "Music" */
-#define MUSIC_CB_HANDLE  sMusicVolumeCallbackHandle
-    s32 *musicSlot;
+    /* Initialize the music system: allocate the two "mus_buf" stream buffers of
+       gMusicSlots, clear the play flag and set the default 0.7 music volume,
+       register the "music_volume" option and the "Music" volume callback, then
+       hook the music volume event handler. */
+    MusicSlot *musicSlot;
     s32 slotIndex;
     f32 defaultVolume;
     void *volumeCallback;
-    musicSlot = MUSIC_SLOTS;
+
+    musicSlot = (MusicSlot *)gMusicSlots;
     slotIndex = 0;
     do {
-        musicSlot[1] = operatorNewArray(0x70, (void *)&MUS_BUF_TAG);
+        musicSlot->buffer = operatorNewArray(0x70, (void *)&sMusicBufferTag);
         slotIndex += 1;
-        musicSlot = (s32 *)((s32)musicSlot + 8);
+        musicSlot++;
     } while (slotIndex < 2);
-    defaultVolume = DEFAULT_VOLUME;
-    PLAY_FLAG = 0;
-    MUSIC_VOLUME = defaultVolume;
-    setFloatOption(4, (void *)VOLUME_KEY, defaultVolume);
+    defaultVolume = sMusicDefaultVolume;
+    musicPlayFlag = 0;
+    gMusicVolumeSetting = defaultVolume;
+    setFloatOption(4, (void *)sMusicVolumeKey, defaultVolume);
     volumeCallback = (void *)reloadMusicVolumeOption;
-    MUSIC_CB_HANDLE = fn_8013365C((void *)&MUSIC_CB_NAME, volumeCallback);
+    sMusicVolumeCallbackHandle = fn_8013365C((void *)&sMusicCallbackName, volumeCallback);
     registerIdentCallback((void *)handleMusicVolumeEvent);
-#undef MUSIC_CB_HANDLE
-#undef MUSIC_CB_NAME
-#undef VOLUME_KEY
-#undef MUSIC_VOLUME
-#undef PLAY_FLAG
-#undef DEFAULT_VOLUME
-#undef MUS_BUF_TAG
-#undef MUSIC_SLOTS
 }
 
 /* Shut the music system down: clear the "music: play!" flag, unregister the
