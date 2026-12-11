@@ -64,7 +64,7 @@ extern void Abend_Panic(void *, ...);
 extern void hudSetEntryText(void *, void *, ...);
 extern void formatTenthsTime(void *, s32, f32);
 typedef struct { char pad0[4]; int f4; char pad8[4]; void *fC; char pad10[0x20]; void *f30; } State148;
-f32 fn_80013D60(f32);
+f32 smoothStep(f32);
 void updateLapInfoHudDisplay(void *);
 s32 drawRaceWarnings(void *);
 void drawRaceStandings(void);
@@ -122,7 +122,7 @@ void fn_80013CFC(f32 *valuePtr) {
 }
 
 /* Clamp x to [-1, 1] and evaluate the cubic smoothstep polynomial 3*x^2 - 2*|x|^3 (odd extension) outside the endpoints. */
-f32 fn_80013D60(f32 x) {
+f32 smoothStep(f32 x) {
     f32 cubicCoeff, quadraticCoeff;
     f32 result;
     if (lbl_80560360 == x || lbl_80560368 == x)
@@ -252,7 +252,7 @@ void fn_80013EDC(void *arg0, void *name, s32 mode, char *first, char *second, f3
     L.d = 1;
     L.g = -1;
   }
-  t = fn_80013D60(farg0);
+  t = smoothStep(farg0);
   L.pos.x += t * (((lbl_80560388 + (L.pos.x + L.e)) + fn_80011EB0(*((s32 *) (((u8 *) lbl_8055D350) + 0x1C)))) - L.pos.x);
   n = 0;
   if ((*((u8 *) (((u8 *) lbl_8055D350) + 1))) != 0)
