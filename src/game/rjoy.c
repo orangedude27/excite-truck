@@ -269,7 +269,11 @@ extern int sJoyResetName;
 #pragma push
 #pragma dont_inline on
 #pragma scheduling invalid_target
-    void RjoyInit(void) {
+/* Initialize rjoy's WPAD/KPAD input: install the wpad heap allocator callbacks,
+ * init KPAD and wait until WPAD reports ready (status 3), save each channel's prior
+ * sampling callback in gPrevSamplingCallbacks while installing rjoy's own, register
+ * the "Joy" reset handler, cache the rumble setting, and set the home-menu-active flag. */
+void RjoyInit(void) {
     extern unsigned char lbl_80560009;
     int *callbackSlot;
     int previousCallback;
@@ -280,7 +284,7 @@ extern int sJoyResetName;
     KPADInit();
     do {
     } while (wudGetStatusStub() != 3);
-    callbackSlot = lbl_80507268;
+    callbackSlot = gPrevSamplingCallbacks;
     controllerIndex = 0;
     do {
         previousCallback = WPADSetSamplingCallback(controllerIndex, (int)rjoySamplingCallback);
@@ -290,7 +294,7 @@ extern int sJoyResetName;
     } while (controllerIndex < 4);
     KERNEL_AddResetCallback((int)handleResetEvent, (int)&sJoyResetName);
     RjoyUpdateMotorEnabled();
-    lbl_80560009 = 1;
+    gHomeMenuWasActive = 1;
 }
 #pragma pop
 extern int WPADSetSamplingCallback(int, int);
