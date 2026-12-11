@@ -1778,7 +1778,7 @@ void fn_801C6CBC(void) {
 #undef Debug_FindNearestIndex
 }
 #pragma inline auto
-void fn_801C6D00(void) {
+void saveDebugCameraState(void) {
     /* Copy a 12-word matrix/state block and an associated value from one global location to another. */
     struct MtxCopy {
         s32 data[12];
@@ -2629,7 +2629,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x0)));
   items[1].name = (void *) (base + 0x5c8);
-  items[1].callback = (void *) fn_801C6D00;
+  items[1].callback = (void *) saveDebugCameraState;
   items[1].id = 0x2;
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x0)));
