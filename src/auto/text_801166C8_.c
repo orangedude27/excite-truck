@@ -67,7 +67,7 @@ extern void dispatchBgTasksIfDue(void*);
 extern s32 dvdStreamPoll(DVDFileInfo *);
 extern s32 OSDisableInterrupts(void);
 void fn_80127440(void*);
-extern void fn_80127398(s32);
+extern void runExitCallbackGroup(s32);
 extern void KERNEL_PlatExitProcess(s32);
 extern void* lbl_8041D728[];
 extern u8 lbl_802F6A40[];
@@ -9828,7 +9828,7 @@ void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 m
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_80127398(s32 groupIndex) {
+void runExitCallbackGroup(s32 groupIndex) {
     /* Invoke all callbacks in the selected callback group, if the group index is valid. */
     void *group;
     void *entry;
@@ -9888,7 +9888,7 @@ void fn_80127468(OSAlarm *alarm, OSContext *ctx) {
 /* Platform exit hook: run the registered exit callbacks for this group, then
  * log "PlatExitProcess(%d)" with the same value. */
 void fn_8012748C(s32 exitCode) {
-    fn_80127398(exitCode);
+    runExitCallbackGroup(exitCode);
     KERNEL_PlatExitProcess(exitCode);
 }
 extern f64 lbl_80561198;
