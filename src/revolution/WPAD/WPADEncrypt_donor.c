@@ -487,7 +487,7 @@ void WPADiCreateKeyFor3rd(s32 chan)
 
     WPAD_ENCRYPT_REPORT("rand: %d %d %d %d %d %d %d %d %d %d\n", tblRnd[0], tblRnd[1], tblRnd[2], tblRnd[3], tblRnd[4], tblRnd[5], tblRnd[6], tblRnd[7], tblRnd[8], tblRnd[9]);
 
-    WPAD_ENCRYPT_REPORT("t0  : %d %d %d %d %d %d %d %d %d %d\n", tb3[tblRnd[0]], tb3[tblRnd[1]], tb3[tblRnd[2]], tb3[tblRnd[3]], tb3[tblRnd[4]], tb3[tblRnd[5]], tb3[tblRnd[6]], tb3[tblRnd[7]], tb3[tblRnd[8]], tb3[tblRnd[9]]);
+    WPAD_ENCRYPT_REPORT("t0  : %d %d %d %d %d %d %d %d %d %d\n", encryptTable3rd[tblRnd[0]], encryptTable3rd[tblRnd[1]], encryptTable3rd[tblRnd[2]], encryptTable3rd[tblRnd[3]], encryptTable3rd[tblRnd[4]], encryptTable3rd[tblRnd[5]], encryptTable3rd[tblRnd[6]], encryptTable3rd[tblRnd[7]], encryptTable3rd[tblRnd[8]], encryptTable3rd[tblRnd[9]]);
 
     enable = OSDisableInterrupts();
     key[0] = (u8)((rol((u8)(base3[baseIdx] ^ tb3[tblRnd[0]]), tb3[tblRnd[1]]) + tb3[tblRnd[6]]) ^ tb3[tblRnd[7]]);
