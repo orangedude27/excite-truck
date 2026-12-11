@@ -2647,7 +2647,7 @@ extern "C" void stampGetOffsets(s32, s32 *, s32 *);
 extern "C" s32 stampGetWidth(s32);
 extern "C" s32 stampGetHeight(s32);
 #pragma use_lmw_stmw off
-extern "C" void fn_8021568C(void *arg0, s32 x, s32 y,
+extern "C" void getStampLocalRect(void *arg0, s32 x, s32 y,
                             s32 *outLeft, s32 *outTop, s32 *outRight, s32 *outBottom,
                             s32 unused) {
     /* Compute a local-space rect for the canvas/object at arg0+4 from point
