@@ -251,24 +251,24 @@ void fn_801E1D38(void) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void releaseWeatherSounds(void) {
-    /* Release the level's rain and thunder sounds: destroy each Sound object
-     * via its deleting virtual destructor and clear its slot in the
-     * WeatherSound so it cannot be released a second time. */
-    struct SoundDeleter {
-        virtual ~SoundDeleter();
+    /* Hand the level's rain and thunder sounds back to the sound manager:
+     * destroy each through its deleting virtual destructor, then clear its
+     * WeatherSound slot so it cannot be released twice. */
+    struct DeletableSound {
+        virtual ~DeletableSound();
     };
-    SoundDeleter *sound;
+    DeletableSound *soundToRelease;
 
-    sound = (SoundDeleter *)*(void **)((char *)&gWeatherSound + 0x18);
-    if (sound != 0) {
-        delete sound;
-        *(void **)((char *)&gWeatherSound + 0x18) = 0;
+    soundToRelease = (DeletableSound *)((WeatherSound *)&gWeatherSound)->thunder;
+    if (soundToRelease != 0) {
+        delete soundToRelease;
+        ((WeatherSound *)&gWeatherSound)->thunder = 0;
     }
 
-    sound = (SoundDeleter *)*(void **)((char *)&gWeatherSound + 0x14);
-    if (sound != 0) {
-        delete sound;
-        *(void **)((char *)&gWeatherSound + 0x14) = 0;
+    soundToRelease = (DeletableSound *)((WeatherSound *)&gWeatherSound)->rain;
+    if (soundToRelease != 0) {
+        delete soundToRelease;
+        ((WeatherSound *)&gWeatherSound)->rain = 0;
     }
 }
 #pragma pop
