@@ -2063,15 +2063,15 @@ extern "C" void fn_80147BD0(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 lerpPackedColor(u32 arg0, u32 arg1, f32 arg2) {
+/* Lerp each RGBA byte of packed colour `from` toward packed colour `to` by `weight` and return the packed result. */ extern "C" s32 lerpPackedColor(u32 from, u32 to, f32 weight) {
     /* Lerp each byte of a packed 32-bit color value from arg0 toward arg1 by arg2. */
-    s32 a = lerpColorChannel(arg0 & 0xFF, arg1 & 0xFF, arg2);
-    s32 b = lerpColorChannel((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
-    s32 c = lerpColorChannel((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
-    s32 d = lerpColorChannel(arg0 >> 24, arg1 >> 24, arg2);
-    s32 lo = (a & 0xFF) | ((b & 0xFF) << 8);
-    s32 hi = ((d & 0xFF) << 24) | ((c & 0xFF) << 16);
-    return lo | hi;
+    s32 red = lerpColorChannel(from & 0xFF, to & 0xFF, weight);
+    s32 green = lerpColorChannel((from >> 8) & 0xFF, (to >> 8) & 0xFF, weight);
+    s32 blue = lerpColorChannel((from >> 16) & 0xFF, (to >> 16) & 0xFF, weight);
+    s32 alpha = lerpColorChannel(from >> 24, to >> 24, weight);
+    s32 redGreen = (red & 0xFF) | ((green & 0xFF) << 8);
+    s32 blueAlpha = ((alpha & 0xFF) << 24) | ((blue & 0xFF) << 16);
+    return redGreen | blueAlpha;
 }
 #pragma scheduling invalid_target
 extern "C" void interpolateHudEntry(void *arg0, s32 arg1, s32 arg2, f32 arg3)
