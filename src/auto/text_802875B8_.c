@@ -9,7 +9,7 @@ extern const char lbl_80348A40[];
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void setRandomSeed(void *);
-extern signed char lbl_8055F6BC;
+extern signed char gTwoPlayerMode;
 extern unsigned int fn_80288870(void);
 extern void shutdownStuntCarEffects(void);
 extern void fn_8029F0D0(void);
@@ -222,7 +222,7 @@ void fn_802877D0(void) {
 #pragma scheduling invalid_target
 void initGameSubsystems(s32 initOptions) {
 #pragma scheduling invalid_target
-#define gMultiplayerMode lbl_8055F6BC
+#define gMultiplayerMode gTwoPlayerMode
     /* Bring up every game subsystem in order, cache whether this is a
      * multiplayer session (more than one player slot), then finish setup. */
     s32 slotState;
@@ -322,7 +322,7 @@ extern void fn_8029F03C(void);
 extern void fn_802AB21C(void);
 extern void fn_8028DFB0(void);
 extern void setRandomSeed(void *);
-extern signed char lbl_8055F6BC;
+extern signed char gTwoPlayerMode;
 extern void shutdownStuntCarEffects(void);
 extern void fn_8029F0D0(void);
 extern void fn_802A7C24(void);
@@ -385,7 +385,7 @@ void fn_8028797C(void) {
 /* Runs shutdown/cleanup steps for this subsystem; mode 1 only does a conditional part. */
 void fn_802879E4(s32 mode) {
     if (mode == 1) {
-        if ((u8)lbl_8055F6BC != 0) drawSkidMarks();
+        if ((u8)gTwoPlayerMode != 0) drawSkidMarks();
     } else {
         drawSkidMarks(); fn_802A0B54(); fn_801B8820(); fn_80161AEC(); fn_802A8DE8(); fn_802AB6D0();
     }
@@ -411,8 +411,8 @@ extern "C" void resetRaceSubsystems(void) {
 }
 #pragma cplusplus off
 void fn_80287A6C(s32 mode) {
-    /* Dispatch a per-mode update/reset across subsystems; mode 1 is gated by lbl_8055F6BC. */
-    if (mode == 1 && (u8)lbl_8055F6BC == 0) return;
+    /* Dispatch a per-mode update/reset across subsystems; mode 1 is gated by gTwoPlayerMode. */
+    if (mode == 1 && (u8)gTwoPlayerMode == 0) return;
     fn_80294CC8(mode); fn_801B8834(); fn_802A1584(); renderWater();
     fn_8028A9BC(mode); drawEmittersByTexture(mode); fn_80288A1C(mode); fn_802A17FC(mode);
     fn_80298124(mode); drawScreenFlashQuads(); fn_802A7C68(); fn_802AB6D4();
