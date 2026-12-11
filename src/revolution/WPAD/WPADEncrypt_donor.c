@@ -358,8 +358,10 @@ static u8 rol(u8 src, u8 rol)
     return ret;
 }
 
-void WPADiCreateEncryptKey(s32 chan)
-{
+// Derive the per-channel AES-decrypt key tables for a Wiimote: seed the PRNG with
+// OSGetTick, pick a 6-byte window from the base table, mix in random bytes to build
+// the 16-byte key, then fill the 8-byte add/xor decrypt tables in the WPADCB.
+void WPADiCreateEncryptKey(s32 chan) {
     BOOL enable;
     WPADCB* p_wpd = _wpdcb[chan];
 
