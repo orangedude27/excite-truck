@@ -15,7 +15,7 @@ extern double fn_8002EFB4(void);
 extern void drawArtPanel(int, int);
 extern void fn_80128668(void*);
 extern void* gEffectManager;
-extern float lbl_8055AE30;
+extern float f32Two;
 extern float lbl_80562C1C;
 extern float lbl_80562C3C;
 extern float lbl_80562C40;
@@ -389,7 +389,7 @@ struct SlipSlot {
  * reaches the sound zones updateSlipSkidEffects tests without waiting for it to build up. */
 void resetSlipRecord(int index) {
     #define SLIP_SEED_SCALE lbl_80562C44 /* 20.0 */
-    #define SLIP_SPEED_SCALE lbl_8055AE30 /* 2.0 */
+    #define SLIP_SPEED_SCALE f32Two /* 2.0 */
     #define SLIP_SEED_LIMIT lbl_80562C48 /* 53.3333 */
     struct SlipSlot *slot = (struct SlipSlot *)((char *)gEffectManager + index * 0x1C);
     void *vehicle = ((void **)gCarTable)[index];
