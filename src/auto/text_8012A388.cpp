@@ -68,7 +68,7 @@ extern "C" void fn_801282F4(void);
 extern "C" void fn_801284F0(void *, void *);
 extern "C" s32 FileLookup(void);
 extern "C" void fileStreamSeek(s32, s32);
-extern "C" s32 fn_802E3804(s32, void *, s32);
+extern "C" s32 readFileOrPanic(s32, void *, s32);
 extern "C" void closeFileHandle(s32 *);
 extern "C" s8 gResourceSystemActive;
 extern "C" u8 sTocLibName;
@@ -820,7 +820,7 @@ done2:
         fn_801282EC(0x80);
         data = (s32)((void *(*)(void *, s32))fn_801284F0)(arg1, size);
         fileStreamSeek(handle, *(s32 *)(node + 0x80));
-        fn_802E3804(handle, (void *)data, size);
+        readFileOrPanic(handle, (void *)data, size);
         *(s32 *)(node + 0xA0) = data;
         if (header[3] & 1) {
             *(s32 *)(node + 0x60) = 0;
@@ -1096,7 +1096,7 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
                 *(u32 *)((u8 *)object + 0x7C) = 0x4D474921; /* 'MGI!' */
                 header = (u8 *)object + 0x78;
                 fileStreamSeek(handle, entry->offset + manager->dataOffset);
-                fn_802E3804(handle, header + 8, entry->size);
+                readFileOrPanic(handle, header + 8, entry->size);
                 if (entry->crc == (u32)computeCRC32(header + 8, entry->size)) {
                     flags = entry->flags | RES_ENTRY_ALLOCATED | RES_ENTRY_LOADED;
                     entry->flags = flags;
@@ -1443,7 +1443,7 @@ extern "C" void releaseResourceSetStub(void *resName) {
 
 extern "C" s32 FileFindFirst(s32, char *, s32);
 extern "C" void fileStreamSeek(s32, s32);
-extern "C" s32 fn_802E3804(s32, void *, s32);
+extern "C" s32 readFileOrPanic(s32, void *, s32);
 extern "C" s32 fn_802E3C24(s32, char *, s32);
 extern "C" void FileFind_Close(s32);
 extern "C" void releaseResource(void *);
@@ -1498,7 +1498,7 @@ append_1:
 suffix_done_1:
                 inner = ((s32 (*)(char *))FileLookup)(filename);
                 if (inner != -1) {
-                    fileStreamSeek(inner, 0x14); fn_802E3804(inner, header, 0x14);
+                    fileStreamSeek(inner, 0x14); readFileOrPanic(inner, header, 0x14);
                     if (header[0] == 0) {
                         src_c = filename; dst_c = name; rem_c = 0x80; goto copy_name_body;
 copy_name_limit:
@@ -1538,7 +1538,7 @@ suffix_done_2:
                                 if (header[3] == *(u32 *)(data+0xC)) {
                                     Abend_Log(lbl_8032AF4C, filename);
                                     *(u32 *)(data+8)=header[2]; *(u32 *)(data+0x10)=header[4];
-                                    fn_802E3804(inner, data+0x14, header[3]*0x44);
+                                    readFileOrPanic(inner, data+0x14, header[3]*0x44);
                                 } else Abend_Log(lbl_8032AF0C, filename);
                             }
                             releaseResource(data);

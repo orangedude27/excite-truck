@@ -32,7 +32,7 @@ void PumpSystemTasks(void);
   s32 getFileSize(s32);
   void fn_801282EC(s32);
   s32 operatorNewArray(s32, void *);
-  void fn_802E3804(s32, s32, s32);
+  void readFileOrPanic(s32, s32, s32);
   void closeFileHandle(s32 *);
 /* Return true when the console's configured aspect ratio is 16:9 (widescreen). */
 s32 HomeMenu_isWidescreen(void) {
@@ -54,7 +54,7 @@ s32 fn_802EC4E8(s32 arg0) {
     temp_r30 = getFileSize(sp8);
     fn_801282EC(0x20);
     temp_r31 = operatorNewArray(temp_r30, base + 0x28);
-    fn_802E3804(sp8, temp_r31, temp_r30);
+    readFileOrPanic(sp8, temp_r31, temp_r30);
     closeFileHandle(&sp8);
     return temp_r31;
 }
@@ -78,7 +78,7 @@ extern void Abend_Panic(void *, void *);
 extern s32 getFileSize(s32);
 extern void fn_801282EC(s32);
 extern s32 operatorNewArray(s32, void *);
-extern void fn_802E3804(s32, s32, s32);
+extern void readFileOrPanic(s32, s32, s32);
 extern void closeFileHandle(s32 *);
 #pragma scheduling invalid_target
 #pragma dont_inline on

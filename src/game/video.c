@@ -931,7 +931,7 @@ void *object;
 }
 
 extern s32 FileLookup(void *);
-extern void fn_802E3804(void *, u32);
+extern void readFileOrPanic(void *, u32);
 extern void closeFileHandle(s32 *);
 extern s32 fn_8011770C(void *, u32);
 extern void binkGetVideoLayout(s32, void *);
@@ -947,7 +947,7 @@ extern void fn_801176FC(s32, void *);
     VideoObject_FreeBink(videoObj);
     movieIndex = FileLookup(video + 8);
     if (movieIndex != -1) {
-        ((void (*)(s32, void *, s32))fn_802E3804)(movieIndex, name, 0x20);
+        ((void (*)(s32, void *, s32))readFileOrPanic)(movieIndex, name, 0x20);
         closeFileHandle(&movieIndex);
     }
     binkHandle = fn_8011770C(video + 8, 0x100400);
