@@ -103,7 +103,7 @@ typedef struct GTexBlock {
 
 /* One slot of the font block cache: the loaded block, the name it is filed
  * under (a 0x40-byte copy of the file name) and how many hold it -
- * fn_8023158C adds to the count and releaseFontBlockUse takes back, releasing the
+ * addFontBlockToCache adds to the count and releaseFontBlockUse takes back, releasing the
  * block once the count is gone. */
 typedef struct GTexCacheEntry {
     /* 0x00 */ GTexBlock *block;
@@ -311,7 +311,7 @@ s32 fn_8023150C(const char *name) {
 /* File a freshly loaded 'GETX' font block in the gText block cache: append a
  * slot for it and file it under a new 0x40-byte copy of the file name it was
  * loaded from, with a use count of 1 (releaseFontBlockUse takes it back again). */
-void fn_8023158C(GTexBlock *block, const char *name) {
+void addFontBlockToCache(GTexBlock *block, const char *name) {
     u8 *base;
     s32 count;
     s32 offset;
@@ -916,7 +916,7 @@ extern u32 lbl_8055B9D4;
     }
     ((GTexBlock *)data)->resourceIndex = index;
     ((GTexBlock *)data)->outline = (GTexBlock *)fn_80231730((s32)name);
-    fn_8023158C((GTexBlock *)data, name);
+    addFontBlockToCache((GTexBlock *)data, name);
     return (s32)data;
 }
 
