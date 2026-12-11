@@ -121,7 +121,7 @@ f32 getMusicVolumeSetting(void) {
 s32 freeNewArrayBlock(s32);               /* free an allocation made by operatorNewArray */
 s32 releaseCallbackSlot(s32, void*);        /* unregister callback arg1 under handle arg0 */
 void stopMusic(void);             /* clear the "music: play!" flag */
-void fn_80209FFC(void);             /* "Music" volume callback */
+void reloadMusicVolumeOption(void);             /* "Music" volume callback */
 extern s32 sMusicVolumeCallbackHandle;            /* handle of the volume callback, -1 when none */
 
 /* One of the two music channels of gMusicSlots: the Sound object playing
@@ -142,7 +142,7 @@ s32 registerIdentCallback(void*);
 extern void handleMusicVolumeEvent(s32, s32);
 extern void LoadFloatOption(int, void *, f32 *);
 #pragma dont_inline on
-/* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ /* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ void fn_80209FFC(void) {
+/* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ /* Registered "Music" volume-change callback: reload the saved music_volume option (using the current volume as the default) and apply it through the global music volume. */ void reloadMusicVolumeOption(void) {
     f32 newVolume;
 
     /* Load the saved "music_volume" setting (current volume as default) and apply it. */
@@ -256,7 +256,7 @@ void initMusicSystem(void) {
     PLAY_FLAG = 0;
     MUSIC_VOLUME = defaultVolume;
     setFloatOption(4, (void *)VOLUME_KEY, defaultVolume);
-    volumeCallback = (void *)fn_80209FFC;
+    volumeCallback = (void *)reloadMusicVolumeOption;
     MUSIC_CB_HANDLE = fn_8013365C((void *)&MUSIC_CB_NAME, volumeCallback);
     registerIdentCallback((void *)handleMusicVolumeEvent);
 #undef MUSIC_CB_HANDLE
@@ -279,7 +279,7 @@ void fn_8020A400(void) {
     s32 slotIndex;
 
     stopMusic();
-    releaseCallbackSlot(MUSIC_CB_HANDLE, fn_80209FFC);
+    releaseCallbackSlot(MUSIC_CB_HANDLE, reloadMusicVolumeOption);
     MUSIC_CB_HANDLE = -1;
     musicSlot = (MusicSlot*)MUSIC_SLOTS;
     slotIndex = 0;
