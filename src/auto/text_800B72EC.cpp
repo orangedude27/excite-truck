@@ -4581,7 +4581,7 @@ extern "C" s32 fn_800BA3F4(Unk800B7E18Callback callback0, Unk800B7E18Callback ca
     return 0;
 }
 
-extern "C" s32 pollSdCardStatus(void) {
+/* If the SD card is active (state flag bit 0), read one pending status byte via querySdStatusByte and cache it at +0x14; if the notify-pending flag at +0x10 is set, mark the card entry busy and notify listeners, returning 1 (card status changed), else 0. */ extern "C" s32 pollSdCardStatus(void) {
     /* If active, read a pending status byte once, then close/ack the handle when requested. */
     u8 statusByte;
     if (*(u32*)VFiPFSD_state & 1) {
