@@ -1640,7 +1640,7 @@ extern "C" s32 fn_8021A804(void *widget, s32 message) {
     return baseWidgetOnMessage(widget, message);
 }
 
-/* Cursor-bound icon widget (0x25C bytes), built by fn_8021A808 (vtable
+/* Cursor-bound icon widget (0x25C bytes), built by constructCursorIconWidget (vtable
  * lbl_8033F298, UI layout node types 16 and 27 in fn_80211690) and by the plain
  * fn_8021A77C (vtable lbl_8033F324), which watches only the cursor.  The base
  * widget (fn_80222340) keeps its box at +0x04/+0x08, the values it watches at
@@ -1663,7 +1663,7 @@ extern "C" int lbl_8033F298[];
  * value that selects it.  Both the selection (tag 0, only when there is one)
  * and the UI mode byte (tag 1) are handed to addWidgetNotifyData to watch, so the
  * widget is told when either changes. */
-extern "C" void *fn_8021A808(void *object, s32 x, s32 y, s32 cursorId, s32 *cursor, s32 drawer) {
+extern "C" void *constructCursorIconWidget(void *object, s32 x, s32 y, s32 cursorId, s32 *cursor, s32 drawer) {
     CursorIconWidget *widget = (CursorIconWidget *)object;
 
     fn_80222340(object, x, y, 0, 0, 0, drawer);

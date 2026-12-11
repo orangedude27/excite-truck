@@ -764,7 +764,7 @@ extern "C" f32 s_floatEpsilon;
 extern "C" f32 lbl_80563454;
 extern "C" void fn_80215298(s32 *, s32 *, s32 *, s32 *, s32, s32, u32);
 extern "C" s32 fn_8021D7C8(void *, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8021A808(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructCursorIconWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 lbl_8055B754;
 extern "C" char lbl_8055B7B8[];
 extern "C" s32 lbl_8055EF54;
@@ -1218,7 +1218,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 *(s32 *)((char *)inner + 8) = *(s32 *)((char *)arg1 + 4);
                 *(void **)((char *)inner + 4) = (char *)arg1 + 0x40;
             }
-            node = (void *)fn_8021A808(node, *(s32 *)((char *)arg1 + 8),
+            node = (void *)constructCursorIconWidget(node, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x9C),
                 value, (s32)inner);
         }
@@ -1231,7 +1231,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         if (node != 0) {
             s32 value = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF54;
             void *extra = makeImageFromPath((char *)arg1 + 0x40, 1, -1, -1, 0);
-            node = (void *)fn_8021A808(node, *(s32 *)((char *)arg1 + 8),
+            node = (void *)constructCursorIconWidget(node, *(s32 *)((char *)arg1 + 8),
                 *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x9C),
                 value, (s32)extra);
         }
