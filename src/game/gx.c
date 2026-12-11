@@ -3437,7 +3437,7 @@ void clearZQueryPool(void) {
     pool->pendingCount = 0;
 }
 
-extern char lbl_8034C1E4[];
+extern char sVisibilityLimitMessage[];
 extern float lbl_80564F88;
 #pragma processor 7400
 /* Allocate a free depth query from the pool and initialize it with the given fade
@@ -3457,7 +3457,7 @@ extern float lbl_80564F88;
         index++;
     }
     if (found == 0)
-        Abend_Panic(lbl_8034C1E4);
+        Abend_Panic(sVisibilityLimitMessage);
     found->used = 1;
     found->visible = 0;
     found->step = step;
