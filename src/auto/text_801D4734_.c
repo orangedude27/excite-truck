@@ -130,7 +130,7 @@ extern double lbl_80562B18;
 extern float f32One;
 extern void applyMorphGroupWeight(void *, float);
 extern void setMorphAudioWeight(int, float);
-extern char lbl_804422F0[];
+extern char gActionSequenceEffect[];
   extern float f32Zero;
   __declspec(section ".rodata") extern float s_floatEpsilon;
 extern int fn_801D56C0(void*);
@@ -153,7 +153,7 @@ extern void *lookupActionSequence();
 extern "C" void fn_801D4734(void) {
     struct Mgr { virtual void v0(); virtual int v1(void *); virtual void v2(); virtual char *v3(void *); };
     extern char lbl_80338460;
-    extern char lbl_804422F0[];
+    extern char gActionSequenceEffect[];
     extern signed char lbl_8055E954;
     extern float lbl_80562AD8;
     extern void *createSound3D(void *, int, void *, void *);
@@ -166,8 +166,8 @@ extern "C" void fn_801D4734(void) {
     Mgr *m;
     int zero = 0;
     lbl_8055E954 = 1;
-    obj = createSound3D(&base[zero], 5, lbl_804422F0 + 8, lbl_804422F0 + 0x14);
-    *(void **)lbl_804422F0 = obj;
+    obj = createSound3D(&base[zero], 5, gActionSequenceEffect + 8, gActionSequenceEffect + 0x14);
+    *(void **)gActionSequenceEffect = obj;
     if (obj != 0) {
         *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
     }
@@ -197,7 +197,7 @@ void fn_801D47F8(void *alarm) {
 /* Zero the global effect manager's position (+0x14..0x1C) and timer (+0x4),
  * then flush every entry in the global action list via fn_801D56C0. */
 int fn_801D481C(void) {
-    char* mgr = lbl_804422F0;
+    char* mgr = gActionSequenceEffect;
     float zero = f32Zero;
     *(float*)(mgr + 0x14) = zero;
     *(float*)(mgr + 0x18) = zero;
@@ -208,13 +208,13 @@ int fn_801D481C(void) {
 
 #pragma cplusplus on
 extern "C" signed char lbl_8055E954;
-extern "C" char lbl_804422F0[];
+extern "C" char gActionSequenceEffect[];
 extern "C" void destroyAllActionSequences(void);
 extern "C" void fn_801D483C(void) {
-    /* Clears the active flag, releases the global object at lbl_804422F0 (virtual slot 2, arg 1) if present, and runs cleanup. */
+    /* Clears the active flag, releases the global object at gActionSequenceEffect (virtual slot 2, arg 1) if present, and runs cleanup. */
     struct TObjD1Arg { virtual void d0(int); };
     lbl_8055E954 = 0;
-    TObjD1Arg *obj = *(TObjD1Arg **)lbl_804422F0;
+    TObjD1Arg *obj = *(TObjD1Arg **)gActionSequenceEffect;
     if (obj != 0) {
         obj->d0(1);
     }
@@ -861,20 +861,20 @@ int fn_801D544C(void) {
 
 extern float lbl_80562B04;
 /* Update the global effect manager's target position from the given vector and
- * add 3.0 (lbl_80562B04) to its timer at lbl_804422F0+4; self is unused. */
+ * add 3.0 (lbl_80562B04) to its timer at gActionSequenceEffect+4; self is unused. */
 void fn_801D5454(void *self, void *position) {
     float oldTimer;
     float posY;
     float posX;
     float posZ;
     posX = *(float *)position;
-    oldTimer = *(float *)(lbl_804422F0 + 4);
+    oldTimer = *(float *)(gActionSequenceEffect + 4);
     posY = *(float *)((unsigned char *)position + 4);
     posZ = *(float *)((unsigned char *)position + 8);
-    *(float *)(lbl_804422F0 + 0x14) = posX;
-    *(float *)(lbl_804422F0 + 0x18) = posY;
-    *(float *)(lbl_804422F0 + 0x1C) = posZ;
-    *(float *)(lbl_804422F0 + 4) = oldTimer + lbl_80562B04;
+    *(float *)(gActionSequenceEffect + 0x14) = posX;
+    *(float *)(gActionSequenceEffect + 0x18) = posY;
+    *(float *)(gActionSequenceEffect + 0x1C) = posZ;
+    *(float *)(gActionSequenceEffect + 4) = oldTimer + lbl_80562B04;
 }
 
 extern float f32One;
@@ -882,26 +882,26 @@ extern float sEffectDecayPerTick;
 #pragma push
 #pragma scheduling invalid_target
 void tickGlobalEffectTimer(void) {
-    /* Ticks down the global effect timer at lbl_804422F0+4; while positive, clamps/updates the active value and state flags, otherwise marks inactive. */
-    extern char lbl_804422F0[];
+    /* Ticks down the global effect timer at gActionSequenceEffect+4; while positive, clamps/updates the active value and state flags, otherwise marks inactive. */
+    extern char gActionSequenceEffect[];
     extern float f32Zero;
     extern float f32One;
     extern float sEffectDecayPerTick;
     char *base;
-    char *obj = *(char **)lbl_804422F0;
+    char *obj = *(char **)gActionSequenceEffect;
     if (obj == 0) return;
-    base = lbl_804422F0;
+    base = gActionSequenceEffect;
     if (*(float *)(base + 4) > f32Zero) {
         float f2 = f32One;
         float f0 = *(float *)(base + 4) - sEffectDecayPerTick;
         *(float *)(base + 4) = f0;
         f2 = (f2 < f0) ? f2 : f0;
-        obj = *(char **)lbl_804422F0;
+        obj = *(char **)gActionSequenceEffect;
         if (f2 != *(float *)(obj + 8)) {
             obj[0x4d] = 1;
             *(float *)(obj + 8) = f2;
         }
-        obj = *(char **)lbl_804422F0;
+        obj = *(char **)gActionSequenceEffect;
         obj[0x4a] = 0;
         obj[0x4b] = 1;
         obj[0x49] = 1;
