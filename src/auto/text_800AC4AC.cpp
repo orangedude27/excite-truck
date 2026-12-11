@@ -1308,7 +1308,7 @@ extern "C" void *openFileByInfo(void *fileArg);
 #pragma dont_inline reset
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *, void *, s32);
 #define RET_fn_800B3BEC s32
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *, u8 *, u8);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *, u8 *, u8);
 extern "C" s32 fn_800B317C(s32, s32);
 extern "C" s32 VFiPFPATH_cmpName(void *, s32, s32);
 #pragma push
@@ -1325,7 +1325,7 @@ extern "C" s32 VFiPFENT_findEmptyTailSFN(void *handle, void *name, u32 *tail);
 #pragma pop
 
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *buf, void *short_name, s32 flags);
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *buf, u8 *src, u8 flags);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *buf, u8 *src, u8 flags);
 extern "C" u8 VFiPFENT_CalcCheckSum(u8 *p_ent);
 
 
@@ -5891,7 +5891,7 @@ static inline s32 CopyBaseName(u8 *out, const u8 *in) {
     }
     return last;
 }
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict out, u8 *__restrict in, u8 flags);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *__restrict out, u8 *__restrict in, u8 flags);
 
 
 extern "C" void VFiPFPATH_getLongNameformShortName(void *shortName, void *longName, s32 flags);

@@ -2225,63 +2225,129 @@ extern "C" void fn_800A76B4(void *arg0, s32 arg1) {
     }
 }
 #pragma pop
-extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count, void *sizearg, s32 flag) {
-    u8 *b = (u8 *)base;
-    u32 d, stride, i, advance, rem, last;
-    u8 *p, *end;
-    u32 flags;
-    *(void **)out = base;
-    u32 step = (*(u16 *)a >> 9) * (u32)sizearg;
-    u32 n = (u32)count / step;
-    if (n == 0) return 0x1e;
-    if (n == 1) {
-        *(void **)(b + 0x24) = b; *(void **)(b + 0x20) = b;
-        *(u32 *)(b + 4) = (u32)data; *(u32 *)(b + 8) = (u32)data;
-        *(u32 *)(b + 12) = 0; *(u32 *)(b + 16) = 0; *(u32 *)(b + 20) = (u32)sizearg;
-        *(s32 *)(b + 24) = -1; *(u16 *)(b + 2) = 0; *(u32 *)(b + 28) = 0;
-        flags = *(u16 *)b & 0xfffc;
-        *(u16 *)b = flags;
-        if (flag) *(u16 *)b = flags | 4; else *(u16 *)b = flags & ~4;
-        return 0;
-    }
-    rem = (u32)count % step;
-    last = ((u32)count - rem) - step;
-    end = b + last * 40;
-    advance = step * 40;
-    p = b + advance;
-    *(u32 *)(b + 4) = (u32)data; *(u32 *)(b + 8) = (u32)data;
-    *(u32 *)(b + 12) = 0; *(u32 *)(b + 16) = 0; *(u32 *)(b + 20) = (u32)sizearg;
-    *(void **)(b + 0x24) = end; *(void **)(b + 0x20) = p;
-    *(s32 *)(b + 24) = -1; *(u16 *)(b + 2) = 0; *(u32 *)(b + 28) = 0;
-    flags = *(u16 *)b & 0xfffc;
-    *(u16 *)b = flags;
-    if (flag) *(u16 *)b = flags | 4; else *(u16 *)b = flags & ~4;
-    stride = step << 9;
-    i = step;
-    d = (u32)data + stride;
-    while (i < last) {
-        *(void **)(p + 0x24) = (void *)(b + (i - step) * 40);
-        *(void **)(p + 0x20) = (void *)(b + (i + step) * 40);
-        *(u32 *)(p + 4) = d; *(u32 *)(p + 8) = d;
-        *(u32 *)(p + 12) = 0; *(u32 *)(p + 16) = 0; *(u32 *)(p + 20) = (u32)sizearg;
-        *(s32 *)(p + 24) = -1; *(u16 *)(p + 2) = 0; *(u32 *)(p + 28) = 0;
-        *(u16 *)p &= 0xfffc;
-        if (flag) *(u16 *)p |= 4; else *(u16 *)p &= ~4;
-        p += advance; d += stride; i += step;
-    }
+extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count, void *sizearg, s32 flag)
+{
+  u8 *b = (u8 *) base;
+  u32 d;
+  u32 stride;
+  u32 i;
+  u32 advance;
+  u32 rem;
+  u32 last;
+  u8 *p;
+  u8 *end;
+  u32 flags;
+  *((void **) out) = base;
+  u32 step = ((*((u16 *) a)) >> 9) * ((u32) sizearg);
+  u32 n = ((u32) count) / (((*((u16 *) a)) >> 9) * ((u32) sizearg));
+  if (n == 0)
+  {
+    return 0x1e;
+  }
+  if (n == 1)
+  {
+    *((void **) (b + 0x24)) = b;
+    *((void **) (b + 0x20)) = b;
+    *((u32 *) (b + 4)) = (u32) data;
+    *((u32 *) (b + 8)) = (u32) data;
+    *((u32 *) (b + 12)) = 0;
+    *((u32 *) (b + 16)) = 0;
+    *((u32 *) (b + 20)) = (u32) sizearg;
+    *((s32 *) (b + 24)) = -1;
+    *((u16 *) (b + 2)) = 0;
+    *((u32 *) (b + 28)) = 0;
+    flags = (*((u16 *) b)) & 0xfffc;
+    *((u16 *) b) = flags;
+    if (flag)
     {
-        u32 prevOff = ((u32)count - rem - step) - step;
-        s32 last2 = ((s32)count - (s32)rem) - (s32)step;
-        u8 *q = b + last2 * 40;
-        *(void **)(q + 0x24) = (void *)(b + prevOff * 40);
-        *(void **)(q + 0x20) = b;
-        *(u32 *)(q + 4) = (u32)data + (last2 << 9); *(u32 *)(q + 8) = (u32)data + (last2 << 9);
-        *(u32 *)(q + 12) = 0; *(u32 *)(q + 16) = 0; *(u32 *)(q + 20) = (u32)sizearg;
-        *(s32 *)(q + 24) = -1; *(u16 *)(q + 2) = 0; *(u32 *)(q + 28) = 0;
-        *(u16 *)end &= 0xfffc;
-        if (flag) *(u16 *)end |= 4; else *(u16 *)end &= ~4;
+      *((u16 *) b) = flags | 4;
     }
-return 0;
+    else
+    {
+      *((u16 *) b) = flags & (~4);
+    }
+    return 0;
+  }
+  rem = ((u32) count) % step;
+  flags = ((u32) count) - rem;
+  last = flags - step;
+  flags = (*((u16 *) b)) & 0xfffc;
+  end = b + (last * 40);
+  advance = step * 40;
+  p = b + advance;
+  *((u32 *) (b + 4)) = (u32) data;
+  *((u32 *) (b + 8)) = (u32) data;
+  *((u32 *) (b + 12)) = 0;
+  *((u32 *) (b + 16)) = 0;
+  *((u32 *) (b + 20)) = (u32) sizearg;
+  *((void **) (b + 0x24)) = end;
+  *((void **) (b + 0x20)) = p;
+  *((s32 *) (b + 24)) = -1;
+  *((u16 *) (b + 2)) = 0;
+  *((u32 *) (b + 28)) = 0;
+  *((u16 *) b) = flags;
+  if (flag)
+  {
+    *((u16 *) b) = flags | 4;
+  }
+  else
+  {
+    *((u16 *) b) = flags & (~4);
+  }
+  stride = step << 9;
+  i = step;
+  d = ((u32) data) + stride;
+  while (i < last)
+  {
+    *((void **) (p + 0x24)) = (void *) (b + ((i - step) * 40));
+    *((void **) (p + 0x20)) = (void *) (b + ((i + step) * 40));
+    *((u32 *) (p + 4)) = d;
+    *((u32 *) (p + 8)) = d;
+    *((u32 *) (p + 12)) = 0;
+    *((u32 *) (p + 16)) = 0;
+    *((u32 *) (p + 20)) = (u32) sizearg;
+    *((s32 *) (p + 24)) = -1;
+    *((u16 *) (p + 2)) = 0;
+    *((u32 *) (p + 28)) = 0;
+    *((u16 *) p) &= 0xfffc;
+    if (flag)
+    {
+      *((u16 *) p) |= 4;
+    }
+    else
+    {
+      *((u16 *) p) &= ~4;
+    }
+    p += advance;
+    d += stride;
+    i += step;
+  }
+
+  {
+    u32 prevOff = ((((u32) count) - rem) - step) - step;
+    s32 last2 = (((s32) count) - ((s32) rem)) - ((s32) step);
+    u8 *q;
+    *((void **) ((b + (last2 * 40)) + 0x24)) = (void *) (b + (prevOff * 40));
+    *((void **) ((b + (last2 * 40)) + 0x20)) = b;
+    *((u32 *) ((b + (last2 * 40)) + 4)) = ((u32) data) + (last2 << 9);
+    *((u32 *) ((b + (last2 * 40)) + 8)) = ((u32) data) + (last2 << 9);
+    *((u32 *) ((b + (last2 * 40)) + 12)) = 0;
+    *((u32 *) ((b + (last2 * 40)) + 16)) = 0;
+    *((u32 *) ((b + (last2 * 40)) + 20)) = (u32) sizearg;
+    *((s32 *) ((b + (last2 * 40)) + 24)) = -1;
+    *((u16 *) ((b + (last2 * 40)) + 2)) = 0;
+    *((u32 *) ((b + (last2 * 40)) + 28)) = 0;
+    *((u16 *) end) &= 0xfffc;
+    if (flag)
+    {
+      *((u16 *) end) |= 4;
+    }
+    else
+    {
+      *((u16 *) end) &= ~4;
+    }
+  }
+  return 0;
 }
 
 /* Find the cached page covering `sector` in the page-cache list, point its data pointer at that sector and return the page node; NULL when no cached page covers it. */ extern "C" s32 VFiPFCACHE_SearchForPage(s32 volume, s32 headPage, s32 sector) {
@@ -3861,7 +3927,7 @@ extern "C" void *openFileByInfo(void *fileInfo) {
 #pragma dont_inline reset
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *, void *, s32);
 #define RET_fn_800B3BEC s32
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *, u8 *, u8);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *, u8 *, u8);
 extern "C" s32 fn_800B317C(s32, s32);
 extern "C" s32 VFiPFPATH_cmpName(void *, s32, s32);
 #pragma push
@@ -3883,7 +3949,7 @@ extern "C" s32 VFiPFDIR_CheckEntry(u8 *candidate, u8 *fatEntry, s32 searchKey, s
  if (!attrValid) { reject = 1; goto done; }
  isVolumeLabel = attrMask & 8;
  if (isVolumeLabel) { *(u8*)(&candidate[0x20a]) = 0; *(u16*)candidate = 0; }
- fn_800B3BEC(&candidate[0x20e], (u8*)fatEntry, *(u8*)((u8*)fatEntry + 0xb));
+ getFatShortName(&candidate[0x20e], (u8*)fatEntry, *(u8*)((u8*)fatEntry + 0xb));
  if (*(s8*)(&candidate[0x20e]) == 5) *(s8*)(&candidate[0x20e]) = -27;
  if (*(u8*)(&candidate[0x20a]) && *(u8*)(&candidate[0x20b]) == 1) {
   VFiPFFAT_FormatShortNameField(shortName, &candidate[0x20e], 0);
@@ -3913,7 +3979,7 @@ extern "C" s32 VFiPFENT_findEmptyTailSFN(void *handle, void *name, u32 *tail);
 #pragma pop
 
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *buf, void *short_name, s32 flags);
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *buf, u8 *src, u8 flags);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *buf, u8 *src, u8 flags);
 
 #pragma push
 #pragma scheduling on
@@ -4855,7 +4921,7 @@ static inline s32 CopyBaseName(u8 *out, const u8 *in) {
     }
     return last;
 }
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict out, u8 *__restrict in, u8 flags);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *__restrict out, u8 *__restrict in, u8 flags);
 
 
 extern "C" void VFiPFPATH_getLongNameformShortName(void *shortName, void *longName, s32 flags);

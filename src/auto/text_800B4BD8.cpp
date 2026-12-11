@@ -3834,7 +3834,7 @@ extern "C" void *openFileByInfo(void *fileArg) {
 #pragma dont_inline reset
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *, void *, s32);
 #define RET_fn_800B3BEC s32
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *, u8 *, u8);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *, u8 *, u8);
 extern "C" s32 fn_800B317C(s32, s32);
 extern "C" s32 VFiPFPATH_cmpName(void *, s32, s32);
 #pragma push
@@ -3856,7 +3856,7 @@ extern "C" s32 VFiPFDIR_CheckEntry(u8 *candidate, u8 *fatEntry, s32 searchKey, s
  if (!attrValid) { reject = 1; goto done; }
  isVolumeLabel = attrMask & 8;
  if (isVolumeLabel) { *(u8*)(&candidate[0x20a]) = 0; *(u16*)candidate = 0; }
- fn_800B3BEC(&candidate[0x20e], (u8*)fatEntry, *(u8*)((u8*)fatEntry + 0xb));
+ getFatShortName(&candidate[0x20e], (u8*)fatEntry, *(u8*)((u8*)fatEntry + 0xb));
  if (*(s8*)(&candidate[0x20e]) == 5) *(s8*)(&candidate[0x20e]) = -27;
  if (*(u8*)(&candidate[0x20a]) && *(u8*)(&candidate[0x20b]) == 1) {
   VFiPFFAT_FormatShortNameField(shortName, &candidate[0x20e], 0);
@@ -3942,7 +3942,7 @@ windowCheck:
 #pragma pop
 
 extern "C" s32 VFiPFFAT_FormatShortNameField(void *buf, void *short_name, s32 flags);
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *buf, u8 *src, u8 flags);
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *buf, u8 *src, u8 flags);
 extern "C" u8 VFiPFENT_CalcCheckSum(u8 *p_ent) {
     /* Compute the checksum byte for a VF file entry from its short name at offset 0x20E. */
     #define VFiPFPATH_FormatShortName VFiPFFAT_FormatShortNameField
@@ -3965,7 +3965,7 @@ extern "C" u8 VFiPFENT_CalcCheckSum(u8 *p_ent) {
 #pragma scheduling on
 /* Format the 8.3 name at entry+0x20E from buffer (flags at buffer[0xB]); translate a leading name byte of 5 to -27. */
 extern "C" void fn_800AA4EC(u8 *p_entry, const u8 *p_buffer) {
-    fn_800B3BEC(p_entry + 0x20E, (u8 *)p_buffer, p_buffer[0xB]);
+    getFatShortName(p_entry + 0x20E, (u8 *)p_buffer, p_buffer[0xB]);
     if ((s8)p_entry[0x20E] == 5) {
         ((s8 *)p_entry)[0x20E] = -0x1B;
     }
@@ -10185,7 +10185,7 @@ static inline s32 CopyBaseName(u8 *out, const u8 *in) {
     }
     return last;
 }
-extern "C" RET_fn_800B3BEC fn_800B3BEC(u8 *__restrict out, u8 *__restrict in, u8 flags) {
+extern "C" RET_fn_800B3BEC getFatShortName(u8 *__restrict out, u8 *__restrict in, u8 flags) {
     s32 last = -1;
     s32 ext;
     s32 i;
@@ -27613,7 +27613,7 @@ extern "C" s32 VFiPFENT_searchEmptyTailSFN(void *arg0, u32 firstIndex, void *tem
         if (state != 0) return state;
         if (iter.ent[0] != 0 && iter.ent[0] != 0xE5 &&
             (iter.ent[11] & 0x0F) != 0x0F && (iter.ent[11] & 8) == 0) {
-            fn_800B3BEC((u8 *)shortName, iter.ent, (u8)0);
+            getFatShortName((u8 *)shortName, iter.ent, (u8)0);
             tilde = 1;
             while (shortName[tilde] != '~' && shortName[tilde] != 0 && tilde < 7)
                 tilde++;
