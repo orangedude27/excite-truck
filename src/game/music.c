@@ -122,7 +122,7 @@ s32 freeNewArrayBlock(s32);               /* free an allocation made by operator
 s32 releaseCallbackSlot(s32, void*);        /* unregister callback arg1 under handle arg0 */
 void stopMusic(void);             /* clear the "music: play!" flag */
 void fn_80209FFC(void);             /* "Music" volume callback */
-extern s32 lbl_8055B550;            /* handle of the volume callback, -1 when none */
+extern s32 sMusicVolumeCallbackHandle;            /* handle of the volume callback, -1 when none */
 
 /* One of the two music channels of gMusicSlots: the Sound object playing
  * from buffer, a 0x70-byte allocation tagged "mus_buf". */
@@ -240,7 +240,7 @@ void initMusicSystem(void) {
 #define MUSIC_VOLUME     gMusicVolumeSetting
 #define VOLUME_KEY       lbl_8033C278  /* "music_volume" */
 #define MUSIC_CB_NAME    sMusicCallbackName  /* "Music" */
-#define MUSIC_CB_HANDLE  lbl_8055B550
+#define MUSIC_CB_HANDLE  sMusicVolumeCallbackHandle
     s32 *musicSlot;
     s32 slotIndex;
     f32 defaultVolume;
@@ -273,7 +273,7 @@ void initMusicSystem(void) {
  * "Music" volume callback and free both "mus_buf" stream buffers, leaving the
  * slots empty for initMusicSystem to fill again. */
 void fn_8020A400(void) {
-#define MUSIC_CB_HANDLE  lbl_8055B550
+#define MUSIC_CB_HANDLE  sMusicVolumeCallbackHandle
 #define MUSIC_SLOTS      gMusicSlots
     MusicSlot* musicSlot;
     s32 slotIndex;
