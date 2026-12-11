@@ -1806,7 +1806,7 @@ fallback:
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void *fn_8021AC24(void *widget, s32 x, s32 y, s32 imageId, s32 unused) {
+extern "C" void *constructAnimatedImageWidget(void *widget, s32 x, s32 y, s32 imageId, s32 unused) {
     /* Construct an animated image widget: size its rectangle from the image,
      * install the widget vtable, remember the image at +0x250, and reset the
      * animation clock (+0x244 running, +0x248 time, +0x24C step). */
@@ -1865,7 +1865,7 @@ extern "C" f32 twoScalar;
 
 // View of the animated widget class updateAnimWidgetClock belongs to: +0x248 counts down
 // to the next update and +0x24C is how long one update step lasts (the
-// constructor fn_8021AC24 starts them at 0.0 and 0.3).
+// constructor constructAnimatedImageWidget starts them at 0.0 and 0.3).
 struct AnimClock_8021AE18 {
     void *vtable;                 // 0x00
     u8 pad_0x04[0x18 - 0x04];
@@ -1940,7 +1940,7 @@ extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
 }
 #pragma pop
 extern "C" void *fn_8021AF0C(void *obj, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, f32 x, f32 y) {
-    fn_8021AC24(obj, a1, a2, a6, a4);
+    constructAnimatedImageWidget(obj, a1, a2, a6, a4);
     *(s32 *)((u8 *)obj + 0x254) = a3;
     *(void **)obj = lbl_8033F658;
     *(f32 *)((u8 *)obj + 0x258) = x;
@@ -1982,7 +1982,7 @@ extern "C" char lbl_8033F5D0[];
    widget state, install this type's vtable, and store the value pointer, range
    bounds, and step amount. */
 extern "C" void *fn_8021B0CC(void *obj, s32 x, s32 y, s32 valuePtr, s32 rangeMin, s32 rangeMax, s32 step, s32 resourceId, s32 unused) {
-    fn_8021AC24(obj, x, y, resourceId, rangeMin);
+    constructAnimatedImageWidget(obj, x, y, resourceId, rangeMin);
     *(void **)obj = lbl_8033F5D0;
     *(s32 *)((u8 *)obj + 0x254) = valuePtr;
     *(s32 *)((u8 *)obj + 0x258) = rangeMin;
@@ -2029,7 +2029,7 @@ void fn_8021B134(void *arg0) {
 extern "C" void *fn_8021B1C4(void *widget, s32 x, s32 y, s32 outputPtr, s32 rangeMin, s32 resourceId) {
     void *vtable;
 
-    fn_8021AC24(widget, x, y, resourceId, rangeMin);
+    constructAnimatedImageWidget(widget, x, y, resourceId, rangeMin);
     vtable = lbl_8033F548;
     *(s32 *)((u8 *)widget + 0x254) = rangeMin;
     *(void **)widget = vtable;
@@ -2940,9 +2940,9 @@ extern "C" s32 fn_8021C974(void) { return 0; }
 
 extern "C" void *fn_8021C97C(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 value258, s32 value254)
 {
-    /* Constructor/init: initializes base via fn_8021AC24, stores value258 at +0x258,
+    /* Constructor/init: initializes base via constructAnimatedImageWidget, stores value258 at +0x258,
      * installs vtable lbl_8033EDC8, stores value254 at +0x254, and returns obj. */
-    fn_8021AC24(obj, arg1, arg2, arg3, value258);
+    constructAnimatedImageWidget(obj, arg1, arg2, arg3, value258);
     *(s32 *)((u8 *)obj + 0x258) = value258;
     *(void **)obj = lbl_8033EDC8;
     *(s32 *)((u8 *)obj + 0x254) = value254;
@@ -3218,7 +3218,7 @@ extern "C" void refreshIntTextReadout(void *widgetPtr) {
 #pragma scheduling on
 #pragma pop
 void refreshIntTextReadout(void);
-void fn_8021AC24(void *, int, int, int);
+void constructAnimatedImageWidget(void *, int, int, int);
 extern "C" void refreshIntTextReadout(void);
 /* Tail-call alias for refreshIntTextReadout (numeric text-readout widget update); callers pass the widget pointer through. */
 extern "C" void fn_8021D040(void) { refreshIntTextReadout(); }
