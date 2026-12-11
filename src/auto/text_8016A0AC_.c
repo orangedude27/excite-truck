@@ -76,7 +76,7 @@ extern char lbl_8055A200[];
 extern void fn_8016B4F0(u8*);
 extern u8 *fn_8016B4FC(u8*, s32);
 extern void fn_8016B544(u8*);
-extern void *fn_8016B550(void*, s32);
+extern void *releaseModelRecordElement(void*, s32);
 extern char lbl_804302E0[];
 extern float lbl_8056195C;
 extern void *fn_8000AC38(void);
@@ -113,7 +113,7 @@ void registerSceneObjects(void* unused) {
 }
 
 extern void freeArrayWithCallback(void*, void *(*)(void*, s32));
-extern void* fn_8016B550(void*, s32);
+extern void* releaseModelRecordElement(void*, s32);
 extern char sModelRecordTable[];
 extern ModelEntryPool gModelEntryPool;
 extern f32 sFloatMinusOne;
@@ -577,7 +577,7 @@ s32 fn_8016AC90(s32 unused) {
     aMgr = (Ctr804302F0 *)(lbl_804302E0 + 0x38);
     bMgr = (Ctr804302F0 *)(lbl_804302E0 + 0x60);
     if (aMgr->ptr10 != 0) {
-        freeArrayWithCallback(aMgr->ptr10, fn_8016B550);
+        freeArrayWithCallback(aMgr->ptr10, releaseModelRecordElement);
         aMgr->ptr10 = 0;
         aMgr->cap = 0;
         aMgr->data = 0;
@@ -585,7 +585,7 @@ s32 fn_8016AC90(s32 unused) {
         aMgr->limit = 0;
     }
     aMgr->cap = 0xb4;
-    aMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), fn_8016B544, fn_8016B550, 0x48, aMgr->cap);
+    aMgr->ptr10 = (void*)constructNewArray((void*)operatorNewArray(aMgr->cap * 0x48 + 0x10, &lbl_80330510), fn_8016B544, releaseModelRecordElement, 0x48, aMgr->cap);
     aMgr->data = aMgr->ptr10;
     aMgr->limit = aMgr->cap;
     aMgr->count = 0;
@@ -742,11 +742,11 @@ u8 *fn_8016B4FC(u8 *ptr, s32 shouldFree) {
 }
 
 /* Pool-element initializer for the A manager: clear a newly allocated element's
- * first (in-use/state) byte, matching the clear in the release callback fn_8016B550. */
+ * first (in-use/state) byte, matching the clear in the release callback releaseModelRecordElement. */
 void fn_8016B544(u8* element) { *element = 0; }
 
 /* Reset the object's byte flag and optionally free it. */
-void *fn_8016B550(void *object, s32 shouldFree) {
+void *releaseModelRecordElement(void *object, s32 shouldFree) {
     if (object) {
         *(u8 *)object = 0;
         if (shouldFree > 0)
@@ -773,7 +773,7 @@ int destroyModelManagers(void) {
     {
         void *recordArray = *(void **)(gModelRecordManager + 0x10);
         if (recordArray != 0) {
-            freeArrayWithCallback(recordArray, fn_8016B550);
+            freeArrayWithCallback(recordArray, releaseModelRecordElement);
             *(s32 *)(gModelRecordManager + 0x10) = 0;
             *(s32 *)(gModelRecordManager + 0x14) = 0;
             *(s32 *)gModelRecordManager = 0;

@@ -173,7 +173,7 @@ void *fn_8016B79C(void *obj, s32 deleteFlag) {
     return obj;
 }
 
-extern void fn_8016B550(void *);
+extern void releaseModelRecordElement(void *);
 // Global container object (lbl_804302E0+0x28): owns a dynamic array of elements.
 typedef struct {
     void *data;   // 0x0
@@ -185,14 +185,14 @@ typedef struct {
 } ObjArray;
 void *fn_8016B834(void *arg0, s32 arg1) {
     /* Deleting destructor for the global container object at lbl_804302E0+0x28:
-       destroys its owned element array (element destructor fn_8016B550 via the
+       destroys its owned element array (element destructor releaseModelRecordElement via the
        runtime array-delete freeArrayWithCallback), clears the container fields, and frees
        the object itself when arg1 > 0. */
     if (arg0 != 0) {
         ObjArray *obj = (ObjArray *)arg0;
         s32 ownedArray = (s32)obj->array;
         if (ownedArray != 0) {
-            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, fn_8016B550);
+            ((s32 (*)(s32, void *))freeArrayWithCallback)(ownedArray, releaseModelRecordElement);
             obj->array = 0;
             obj->cap = 0;
             obj->data = 0;
