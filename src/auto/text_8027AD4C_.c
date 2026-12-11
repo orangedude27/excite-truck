@@ -1083,14 +1083,16 @@ extern "C" void fn_8027C0D0(void *record, long id, void *obj) {
 #undef sBracketName
 }
 #pragma cplusplus reset
-long *findContestEvent(long table, long name) {
+/* Look up a contest event by contest name in the EventPathOracle's contest-event array
+ * (base pointer at +0x0, count at +0x4, stride 0x14); returns the record's address, or 0 if none matches. */
+long *findContestEvent(long oracleValue, long nameValue) {
     long index = 0;
     long offset = 0;
     long len;
-    /* Search ContestEvent array (base at table+0, count at table+4, stride 0x14) by contestName (+0xC); return entry or 0. */
     goto check;
 loop:
-    len = stricmp((char *)name, *(char **)((char *)(*(long *)table) + offset + 0xC));
+    len = stricmp((char *)nameValue,
+                  ((struct ContestEvent *)((char *)(*(long *)oracleValue) + offset))->contestName);
     switch (((unsigned int)__cntlzw(len) >> 5)) {
     case 0:
         goto advance;
@@ -1101,13 +1103,13 @@ advance:
     offset += 0x14;
     index++;
 check:
-    if (index < *(volatile long *)(table + 4))
+    if (index < *(volatile long *)(oracleValue + 4))
         goto loop;
     index = -1;
 found:
     if (index < 0)
         return 0;
-    return (long *)(*(long *)table + index * 0x14);
+    return (long *)((char *)(*(long *)oracleValue) + index * 0x14);
 }
 
 #pragma push
