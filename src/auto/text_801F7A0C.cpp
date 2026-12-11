@@ -2438,18 +2438,34 @@ extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
     }
   }
 }
-extern "C" void *createStaticObjectInstance(s32 arg0, s32 arg1, s32 arg2) {
-    /* Allocates a StaticObject node, constructs it, pushes it onto the global list, and returns its payload pointer. */
+extern "C" void *createStaticObjectInstance(void *owner, void *worldMatrix, s32 classId) {
+    /* Register a soevent instance for a static scene object: take a fresh instance id,
+     * build the 0x4C-byte node (inline world matrix, class id, instance id, owner object
+     * and listener hook), push it onto the static-object list and hand back the node's
+     * matrix payload. */
+    struct StaticObjectNode {
+        void *vt;                /* 0x00 soevent vtable */
+        f32 matrix[12];          /* 0x04 inline world matrix, the returned payload */
+        s32 classId;             /* 0x34 soevent class to run */
+        s32 instanceId;          /* 0x38 reported when the state changes */
+        void *owner;             /* 0x3C object the instance belongs to */
+        u8 active;               /* 0x40 */
+        u8 pad41[3];
+        void *next;              /* 0x44 next node in the static-object list */
+        s32 extra;               /* 0x48 second listener hook */
+    };
     s32 id = nextStaticObjectId++;
     void **list;
     void *context;
+    StaticObjectNode *node;
+
     context = fn_8013184C();
     list = staticObjectListHead;
-    void *node = operatorNew(0x4C, lbl_8033B5B8);
-    if (node != 0) node = fn_801A4A8C(node, id, arg2, arg0, arg1, context);
-    *(void **)((u8 *)node + 0x44) = *list;
+    node = (StaticObjectNode *)operatorNew(0x4C, lbl_8033B5B8);
+    if (node != 0) node = (StaticObjectNode *)fn_801A4A8C(node, id, classId, (s32)owner, (s32)worldMatrix, context);
+    node->next = *list;
     *list = node;
-    return (u8 *)node + 4;
+    return node->matrix;
 }
 #pragma pop
 extern void **staticObjectListHead;
