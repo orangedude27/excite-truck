@@ -881,7 +881,7 @@ void fn_8023F870(void) {
 void fn_8023F874(void) {}
 
 #pragma cplusplus on
-extern "C" int fn_8023F878(void) {
+extern "C" int updateTimedAction(void) {
     /* Advance a timed action on gTimedActionTarget (v2 checks completion, v3 steps).
      * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
      * after gTimedActionStartMs (setting gTimedActionComplete when v2() reports done), and
