@@ -69,7 +69,7 @@ void fn_802A6A7C();
 void fn_802A6E34(void *);
 void fn_802A6F70(void *, void *);
 void fn_802A71C4(void *);
-s32 fn_802A711C(void *, f32, f32, f32);
+s32 generateEffectSamples(void *, f32, f32, f32);
 void fn_802A5CA4();
 void fn_802A5A38(void);
 void generateParticlePoints(void *);
@@ -1298,7 +1298,7 @@ extern f32 lbl_80564850;
 extern f32 lbl_80564858;
 extern f32 lbl_8056485C;
 extern f32 lbl_80564888;
-s32 fn_802A711C(void *, f32, f32, f32);
+s32 generateEffectSamples(void *, f32, f32, f32);
 #pragma scheduling off
 s32 fn_802A6A44(s32 *arg0) {
     f32 zero = lbl_80564858;
@@ -1317,7 +1317,7 @@ s32 fn_802A6A44(s32 *arg0) {
     config[14] = zero;
     config[15] = unit;
     config[16] = zero;
-    return fn_802A711C(arg0, rangeMax, half, unit);
+    return generateEffectSamples(arg0, rangeMax, half, unit);
 }
 #pragma scheduling on
 extern f32 lbl_805648A4;
@@ -1406,7 +1406,7 @@ void fn_802A6A7C(void *arg0)
     obj->vel[0] = vx;
     obj->vel[1] = vy;
     obj->vel[2] = obj->axis[2] * s;
-    fn_802A711C(obj, vy, vx, s);
+    generateEffectSamples(obj, vy, vx, s);
   }
   obj->pos[0] = m[9];
   do
@@ -1566,7 +1566,7 @@ check:
         ((s32)(out - *(u8 **)arg0)) / 12;
 }
 #pragma scheduling on
-s32 fn_802A711C(void *object, f32 arg1, f32 arg2, f32 arg3) {
+s32 generateEffectSamples(void *object, f32 arg1, f32 arg2, f32 arg3) {
     /* Fill object entries while count (+4) < limit (+8): pick a random primary
        value in [field18, field1C] via randFloatBetween, scale by +0x14, then build a
        3-float vector {rand(-scaled,scaled), rand(-scaled,scaled), primary} and
