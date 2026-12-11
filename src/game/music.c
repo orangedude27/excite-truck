@@ -79,7 +79,7 @@ extern f32 lbl_80563290;
 extern u8 gMusicEnabled;
 extern s8 gMusicSlotLoaded;
 extern s32 gMusicSlots[];
-extern s32 lbl_8055B560;
+extern s32 gSongNames;
 extern char lbl_8055B568;
 
 /* Music shutdown: unregister the crossfade callback, release both music slots, reload their audio paths and clear slot flags. */ void shutdownMusicSystem(void) {
@@ -96,7 +96,7 @@ extern char lbl_8055B568;
     gMusicEnabled = zero;
     slot = gMusicSlots;
     i = 0;
-    name = &lbl_8055B560;
+    name = &gSongNames;
     flag = &gMusicSlotLoaded;
     do {
         if (*slot != 0) {
@@ -183,7 +183,7 @@ void updateMusicPlayback(void) {
         one = lbl_8056329C;
         i = 0;
         flag = (u8 *)&gMusicSlotLoaded;
-        name = &lbl_8055B560;
+        name = &gSongNames;
         zero = 0;
         do {
             if (*flag == 0) {
@@ -303,7 +303,7 @@ extern const char lbl_8055B588;
 /* Begin UI music playback: reset the active-track and song-request state, preload both .sng tracks, register the crossfade callback under the "music" name, then start the first track. */
 void startUIMusic(void) {
 #define SONG_PATH_FMT   lbl_8055B568  /* "%s.sng" */
-#define SONG_IDS        lbl_8055B560  /* the two song ids, walked as an array */
+#define SONG_IDS        gSongNames  /* the two song ids, walked as an array */
 #define LOADED_FLAGS    gMusicSlotLoaded  /* per-track "toc loaded" byte, walked as an array */
 #define PLAYBACK_ON     gMusicEnabled  /* u8: UI music playback enabled */
 #define ACTIVE_SONG_ID  lbl_8055EDE0  /* id of the track now playing (0 = none) */
