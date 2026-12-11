@@ -128,7 +128,7 @@ extern u8* getRegisteredObject(s32);
 extern Vec lbl_80438268;
 extern Vec lbl_8043848C;
 extern char consoleLine[256];
-extern f32 lbl_8055E834;
+extern f32 sSavedFov;
 extern f32 sCurrentFov;
 extern s32 sCurrentDebugMatrix[];
 extern s32 sCapturedMatrix[];
@@ -1784,7 +1784,7 @@ void fn_801C6D00(void) {
         s32 data[12];
     };
     *(struct MtxCopy *)lbl_804381F0 = *(struct MtxCopy *)sCurrentDebugMatrix;
-    lbl_8055E834 = sCurrentFov;
+    sSavedFov = sCurrentFov;
 }
 
 void fn_801C7288(void);
@@ -4217,7 +4217,7 @@ void fn_801C6E40(void) {
     obj = (Obj_t *)appendTimelineEntry();
     mat = (Transform_t *)(base + 0x468);
     obj->f08 = 1;
-    obj->f54 = lbl_8055E834;
+    obj->f54 = sSavedFov;
     obj->pos.x = mat->pos.x;
     obj->pos.y = mat->pos.y;
     obj->pos.z = mat->pos.z;
