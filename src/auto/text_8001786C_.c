@@ -55,7 +55,7 @@ typedef struct VehicleInfo {
 #define debug_printf              Abend_Log /* debug console print */
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
 #define AddDriverVehiclePair      fn_800178BC /* append one driver/vehicle number pair */
-#define WarnIfUnclassifiedVehicle fn_8001786C /* warn when a vehicle has no car class */
+#define WarnIfUnclassifiedVehicle warnIfUnclassifiedVehicle /* warn when a vehicle has no car class */
 #define VehicleOverrideEnabled    fn_800178F0 /* whether to re-apply the alternate vehicle */
 #define SetDriverVehicleFromTable fn_800178F8 /* driver number, vehicle number */
 
@@ -70,13 +70,13 @@ extern s32 fn_800168B0(s32, s32);
 extern s32 getRecordEntryCount(void);
 extern void* fn_800167B8(s32);
 extern void* fn_80016510(s32);
-extern void fn_8001786C(s32);
+extern void warnIfUnclassifiedVehicle(s32);
 extern char lbl_8055D564;
 extern void* gForcedEntryCount;
 s32 atoi(void);
 #pragma scheduling invalid_target
 /* Warn on the debug console when a vehicle's name belongs to no car class. */
-void fn_8001786C(s32 vehicleNum) {
+void warnIfUnclassifiedVehicle(s32 vehicleNum) {
     void *vehicleName;
     vehicleName = (void *)((char *)GetVehicleByNumber(vehicleNum) + 0x2C);
     if (GetCarClass((s32)vehicleName) == VEHICLE_CLASS_UNCLASSIFIED) {
