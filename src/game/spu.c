@@ -548,7 +548,7 @@ struct SpuSample {
  * frees the mix buffer itself. */
 void Spu_Shutdown(void) {
     extern void OSCancelAlarm(void *);
-    extern void fn_802E6B34(void);
+    extern void voiceSndTeardownHook(void);
     extern void TRKGetFreeBuffer(void *);
     extern void TRKConstructEvent(void);
     extern void fn_80128658(void *);
@@ -563,7 +563,7 @@ void Spu_Shutdown(void) {
     int sampleCount;
     OSCancelAlarm(lbl_804FC690);
     lbl_8055FFA5 = 0;
-    fn_802E6B34();
+    voiceSndTeardownHook();
     idx = 0;
     channelByteOffset = 0;
     do {
@@ -1360,7 +1360,7 @@ int fn_802E6AD0(int resetRequest) {
 #pragma scheduling on
 /* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
  * and VoiceSoundMixer::End (endVoiceMixer); this build leaves it empty. */
-void fn_802E6B34(void) {
+void voiceSndTeardownHook(void) {
 }
 
 /* Clear a scratch text buffer to an empty string before a sound name is formatted

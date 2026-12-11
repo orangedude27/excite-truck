@@ -59,7 +59,7 @@ extern void *memset(void *, int, unsigned int);
 extern void fn_802E6B04(void);
       extern char lbl_8033C388[];
     #define kUnfreedSoundFmt lbl_8033C388
-    extern void fn_802E6B34(void);
+    extern void voiceSndTeardownHook(void);
   typedef struct { void **vtable; } Unk8012A570;
     extern void VoiceMixerDevice_Init();
   extern int RegisterMixerDevice(int);
@@ -182,7 +182,7 @@ int initVoiceMixer(void *mixer) {
        0x200-entry work buffer, free it, clear its slot, and clear the mixer. */
     int slotOffset;
     int slotIndex;
-    fn_802E6B34();
+    voiceSndTeardownHook();
     slotIndex = 0;
     slotOffset = 0;
     while (slotIndex < 0x200) {
@@ -1092,7 +1092,7 @@ void fn_8020BCB4(void *snd, void *paramBlock) {
 }
 
 extern void voiceMixerUpdate(void);
-extern void fn_802E6B34(void);
+extern void voiceSndTeardownHook(void);
 extern int freeNewArrayBlock(void *);
 extern int fn_80019B60(void);
 extern void *operatorNewArray(unsigned int, void *);
