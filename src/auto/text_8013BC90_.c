@@ -26,7 +26,7 @@ extern char *strchr(const char *, int);
 extern char *gameStrrchr(char *, int);
 extern void *operatorNew(int, const char *);
 extern void initLineBlocks(void *);
-extern void fn_8013BF3C(void);
+extern void setDefaultLineParamsTail(void);
 extern const char lbl_8032C414[];
 
 /* The heap tag every LineInfo is allocated under. */
@@ -41,7 +41,7 @@ typedef struct CacheResource {
                                 //        initLineBlocks defaults them, fn_8013A598
                                 //        frees the list with the resource
     float params[5];            // at 0x60: min_t, max_t, min_dist, curv_t and
-                                //        curv_dist; fn_8013BF3C sets the
+                                //        curv_dist; setDefaultLineParamsTail sets the
                                 //        defaults, fillLineParams the configured
                                 //        values (see the "lineinfo" selector)
     int buffer;                 // at 0x74: buffer released with the resource
@@ -213,7 +213,7 @@ copied:
 #pragma cplusplus reset
 
 /* Tail-call wrapper: fill the line parameters pointed to by the incoming r3 (line->params) with their defaults, via setDefaultLineParams. */
-void fn_8013BF3C(void) {
+void setDefaultLineParamsTail(void) {
     ((void (*)(void))setDefaultLineParams)();
 }
 
@@ -243,7 +243,7 @@ copy:
     if ((signed char)c != 0)
         goto count_check;
 copied:
-    ((void (*)(void *))fn_8013BF3C)(line->params);
+    ((void (*)(void *))setDefaultLineParamsTail)(line->params);
     *(volatile int *)&line->buffer = 0;
     return line;
 }
