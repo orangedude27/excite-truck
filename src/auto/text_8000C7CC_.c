@@ -128,11 +128,11 @@ void fn_8000D048(void) {
 }
 #undef sAudioFlagD
 
-void initPauseMenuUiResources(void) {
+/* Reset the pause/menu audio state and create its resources: mixer volume handle, save object and the two menu sound objects (counterpart of releasePauseMenuUiResources). */ void initPauseMenuUiResources(void) {
     /* Initialize pause/menu UI state and create its mixer, layout and sound resources. */
-    volatile u8 *activeFlag = &audioActiveFlag;
+    volatile u8 *audioFlagPtr = &audioActiveFlag;
 
-    *activeFlag = 0;
+    *audioFlagPtr = 0;
     audioFlagB = 0;
     audioFlagD = 0;
     menuSelectedIndex = 0;
