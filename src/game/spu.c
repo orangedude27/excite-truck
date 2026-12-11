@@ -670,7 +670,7 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for every one of them (SpuVoiceAllocateCallback), stopping at the first
  * failure. Spu_QueueSfxDirectory is the same thing restricted to 'SFX0' entries. */
-/* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ /* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void queueSndResourceDirectory(unsigned char *dirName) {
+  void queueSndResourceDirectory(unsigned char *dirName) {
     const unsigned char *copySrc = dirName;
     int bytesLeft;
     unsigned char *slot;
