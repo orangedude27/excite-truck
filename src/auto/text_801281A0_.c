@@ -21,7 +21,7 @@ extern char sMemBeginTag[];
 extern u8 lbl_8055DF80;
 extern s32 lbl_8055DF84;
 extern s32 lbl_8055DF98;
-extern char lbl_8041E140[];
+extern char gHeapRingPrimary[];
 extern s32 lbl_8041E140_s32[];
 extern char gMemDebugStrings[];
 extern char lbl_8032A068[];
@@ -80,7 +80,7 @@ int initHeapManager(void) {
     #define memBeginTag       sMemBeginTag
     #define heapReadyFlag     gHeapReadyFlag
     #define heapPendingSize   gHeapPendingSize
-    #define heapRingPrimary   lbl_8041E140
+    #define heapRingPrimary   gHeapRingPrimary
     #define heapRingSecondary lbl_8041E160
     #define heapBufferHandle  lbl_8055DF94
     s32 mem1Base, mem2Base, mem1Size, mem2Size;
@@ -110,7 +110,7 @@ extern void fn_80128710(void);
 /* Shut down heap ring buffers: report usage for both regions, invoke the
    release callback on the primary buffer handle, then clear buffer globals. */
 void fn_801282A0(void) {
-#define heapRingPrimary   lbl_8041E140
+#define heapRingPrimary   gHeapRingPrimary
 #define heapRingSecondary lbl_8041E160
 #define heapBufferHandle  lbl_8055DF94
 #define heapStateFlag     gHeapReadyFlag
@@ -146,11 +146,11 @@ void fn_801282F4(void) {
     lbl_8055DF81 = (u32)((-secondarySize) & ~secondarySize) >> 31;
 }
 
-#define heapRingPrimary   lbl_8041E140
+#define heapRingPrimary   gHeapRingPrimary
 #define heapRingSecondary lbl_8041E160
 /* Bytes currently allocated from the primary (0) or secondary (1) heap ring, else 0. */
 s32 fn_80128314(s32 ringIndex) {
-    if (ringIndex == 0) return ((s32 *)lbl_8041E140)[1];
+    if (ringIndex == 0) return ((s32 *)gHeapRingPrimary)[1];
     if (ringIndex == 1) return ((s32 *)lbl_8041E160)[1];
     return 0;
 }
@@ -504,7 +504,7 @@ void fn_801286A0(void *block, s32 size) {
 
     header[-6] -= alignedSize;
     header[-5] -= alignedSize;
-    ((s32 *)lbl_8041E140)[1] -= alignedSize;
+    ((s32 *)gHeapRingPrimary)[1] -= alignedSize;
     markerOffset = ((s32 (*)(s32, s32))alignUp)(header[-5], 4);
     magic = 0x53544B41;
     *(u32 *)((u8 *)header + markerOffset) = magic;
