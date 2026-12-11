@@ -119,15 +119,15 @@ struct Sub134_8013D2C4 {
         memset(s222, 0x7A, 3); s222[3] = z;
     }
 };
-extern "C" void fn_8001DAE0(void *, f32);
+extern "C" void setFloatField(void *, f32);
 extern "C" void *fn_801414A4(void *);
 extern "C" f32 lbl_805614C0;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 lbl_805614C4;
 struct Timer8013D2C4 {
     u32 t[2];
-    inline Timer8013D2C4(f32 v) { fn_8001DAE0(this, v); }
-    inline void init(f32 v) { fn_8001DAE0(this, v); }
+    inline Timer8013D2C4(f32 v) { setFloatField(this, v); }
+    inline void init(f32 v) { setFloatField(this, v); }
 };
 /* The zone system's two effect textures, loaded by name by fn_801414A4
  * ("zonelite.tex" and "zoneglow.tex"); each holds a texture-table slot. */
@@ -325,7 +325,7 @@ extern "C" f32 getTimerFraction(f32 *);
 extern "C" u8 lbl_8042FB3C[];
 extern "C" char lbl_8032C96C[];
 extern "C" void destroyEntrySetHolder(int, int);
-extern "C" void fn_8001DAE0(void *, f32);
+extern "C" void setFloatField(void *, f32);
 extern "C" f32 lbl_805614FC;
 extern "C" f32 lbl_80561500;
 extern "C" f32 s_floatEpsilon[];
@@ -1499,15 +1499,15 @@ struct TimeBonusParams {
 #pragma processor 750
 /* Initialize this object's float scale/weight fields (0x98..0xD8) to their default values. */
 extern "C" void *fn_8013E6E4(void *self) {
-    fn_8001DAE0((u8 *)self + 0x98, 1.0f);
-    fn_8001DAE0((u8 *)self + 0xA0, 1.25f);
-    fn_8001DAE0((u8 *)self + 0xA8, 1.25f);
-    fn_8001DAE0((u8 *)self + 0xB0, 1.25f);
-    fn_8001DAE0((u8 *)self + 0xB8, 1.65f);
-    fn_8001DAE0((u8 *)self + 0xC0, 1.0f);
-    fn_8001DAE0((u8 *)self + 0xC8, 0.5f);
-    fn_8001DAE0((u8 *)self + 0xD0, 0.5f);
-    fn_8001DAE0((u8 *)self + 0xD8, 0.5f);
+    setFloatField((u8 *)self + 0x98, 1.0f);
+    setFloatField((u8 *)self + 0xA0, 1.25f);
+    setFloatField((u8 *)self + 0xA8, 1.25f);
+    setFloatField((u8 *)self + 0xB0, 1.25f);
+    setFloatField((u8 *)self + 0xB8, 1.65f);
+    setFloatField((u8 *)self + 0xC0, 1.0f);
+    setFloatField((u8 *)self + 0xC8, 0.5f);
+    setFloatField((u8 *)self + 0xD0, 0.5f);
+    setFloatField((u8 *)self + 0xD8, 0.5f);
     return self;
 }
 #pragma pop
@@ -1798,7 +1798,7 @@ extern f32 lbl_80561540;
 extern f32 lbl_80561498;
 extern f32 lbl_805614FC;
 extern f32 lbl_80561500;
-extern "C" void fn_8001DAE0(void *, f32);
+extern "C" void setFloatField(void *, f32);
 /* Returns lbl_80561514 (240.0f) minus value: the reflected distance fed to the
    HUD gauge/text drawing path (the counterpart of fn_8013EFB0's 320.0f offset). */
 #pragma dont_inline on

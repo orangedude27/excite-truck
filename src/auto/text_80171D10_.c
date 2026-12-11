@@ -808,7 +808,7 @@ extern void fn_801CB648(int, int, float);
  * buffer and round-result strings, overlay textures and prerace sound. */
 void *createCrushMaster(void) {
     extern void *operatorNew(unsigned int, void *);
-    extern void fn_8001DAE0(void *, float);
+    extern void setFloatField(void *, float);
     extern int buildBoundSetList(void *);
     extern int createSoundObject(void *, int);
     extern int RegisterTextureByName(void *, int);
@@ -830,10 +830,10 @@ void *createCrushMaster(void) {
         *(void **)(bytes + 4) = taskBuffer;
         *(int *)(bytes + 0xC) = 0x10;
         *(int *)(bytes + 8) = zero;
-        fn_8001DAE0(bytes + 0x174, initialValue);
-        fn_8001DAE0(bytes + 0x17C, lbl_80561A80);
-        fn_8001DAE0(bytes + 0x184, lbl_80561A90);
-        fn_8001DAE0(bytes + 0x18C, lbl_80561A90);
+        setFloatField(bytes + 0x174, initialValue);
+        setFloatField(bytes + 0x17C, lbl_80561A80);
+        setFloatField(bytes + 0x184, lbl_80561A90);
+        setFloatField(bytes + 0x18C, lbl_80561A90);
         *(int *)(bytes + 0x1B8) = zero;
         *(int *)(bytes + 0x1C0) = zero;
         *(int *)(bytes + 0x1C4) = zero;

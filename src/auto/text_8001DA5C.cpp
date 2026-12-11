@@ -116,7 +116,7 @@ extern "C" void fn_8001DAD8(void) {
     fn_8001DA5C(0x40);
 }
 
-extern "C" void fn_8001DAE0(f32* dest, f32 value) {
+extern "C" void setFloatField(f32* dest, f32 value) {
     /* Store a float into a field: a tiny setter used to initialize f32 members. */
     *dest = value;
 }
@@ -166,8 +166,8 @@ extern "C" void fn_8001DB54(void) {
     if (object != 0) {
         f32 initial_value = lbl_80560478;
         *(void**)object = lbl_802FDC70;
-        fn_8001DAE0((f32*)((u8*)object + 0x28), initial_value);
-        fn_8001DAE0((f32*)((u8*)object + 0x30), lbl_80560464);
+        setFloatField((f32*)((u8*)object + 0x28), initial_value);
+        setFloatField((f32*)((u8*)object + 0x30), lbl_80560464);
         *(void**)((u8*)object + 0x24) = createSoundObject(base + 0x88, 1);
         *(s32*)((u8*)object + 4) = -1;
         *(s32*)((u8*)object + 8) = -1;
