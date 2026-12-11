@@ -257,7 +257,7 @@ struct F92Node {
 };
 
 extern "C" void destroyStageAnimList(void **);
-extern "C" void fn_80204020(void);
+extern "C" void shutdownTerrainSolids(void);
 extern "C" void freeNewArrayBlock(void *);
 extern "C" void destroyResourceOwnerList(void **);
 extern "C" void destroyPlacedObjectList(F92Node **);
@@ -1939,14 +1939,14 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
 }
 
 extern void EventUnInstallHandler(void *);
-extern void fn_80204020(void);
+extern void shutdownTerrainSolids(void);
 extern void fn_80128668(void);
 extern void freeNewArrayBlock(void *);
 /* Shutdown/teardown: unregister callback, reset global handle/state slots,
  * then clear/destroy the tracked subsystem collections and objects. */
 extern "C" void shutdownStaticGobSubsystem(void) {
     EventUnInstallHandler((void *)applyStaticGobActiveEvent);
-    fn_80204020();
+    shutdownTerrainSolids();
     soundPropertyManager = 0;
     if (staticObjectListHead != 0) {
         *staticObjectListHead = 0;
@@ -1967,7 +1967,7 @@ extern "C" void shutdownStaticGobSubsystem(void) {
 
 extern "C" void MRModel_ReleaseModel(s32);
 void EventUnInstallHandler(void *);
-void fn_80204020(void);
+void shutdownTerrainSolids(void);
 void fn_80128668(void);
 void freeNewArrayBlock(void);
 extern "C" void destroyStageAnimList(void **);
@@ -1980,7 +1980,7 @@ extern "C" void startAnimPlayer(void *, s32, f32);
 extern "C" void releaseAnimDataRef(void *);
 extern "C" void freeAnimPlayer(void *);
 void EventUnInstallHandler(void *);
-void fn_80204020(void);
+void shutdownTerrainSolids(void);
 void freeNewArrayBlock(void);
 void destroyPlacedObjectList(void *);
 void destroyStageSoundList(void *);

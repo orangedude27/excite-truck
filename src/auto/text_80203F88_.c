@@ -85,7 +85,7 @@ void fn_80204018(void *typeDef, void *params) {
  * "race.res/obstacle.val" / "%s.trk/obstacle.val" / "tree.class.val" resource
  * names are logged, its 4-byte "SolBuilder" handle is allocated and its
  * GOB-flag event handler (applyStaticGobActiveEvent, event 0xC) is registered, handing it the
- * stage context it was given.  fn_80204020 is the matching (also empty) hook of
+ * stage context it was given.  shutdownTerrainSolids is the matching (also empty) hook of
  * the teardown path shutdownStaticGobSubsystem, so this is where the terrain solids of a stage
  * would be built if this build did anything with them. */
 void fn_8020401C(void *stageContext) {
@@ -99,7 +99,7 @@ void fn_8020401C(void *stageContext) {
  * the sorted "StaticGOB tab" (staticGobIdTable) and clears the two static-object
  * lists (staticGobList / staticGobListDrawLast) -- i.e. where the stage's terrain solids
  * would be released. */
-void fn_80204020(void) {
+void shutdownTerrainSolids(void) {
 
 }
 
@@ -117,9 +117,9 @@ int fn_8020402C(void) {
 }
 
 /* Empty entry point of the terrain/solid (SolBuilder/StaticGOB) module -- the unit
- * that owns the stage init/shutdown hooks fn_8020401C/fn_80204020, the "setup
+ * that owns the stage init/shutdown hooks fn_8020401C/shutdownTerrainSolids, the "setup
  * already active" guard fn_8020402C and the screen-ray ground probe fn_80204054.
- * Unlike its neighbours fn_8020401C/fn_80204020/fn_8020402C, which the world setup
+ * Unlike its neighbours fn_8020401C/shutdownTerrainSolids/fn_8020402C, which the world setup
  * calls, nothing in the game calls this one or takes its address, so it is one of
  * the module's defaults that is linked in but never reached. */
 void fn_80204034(void) {
@@ -127,7 +127,7 @@ void fn_80204034(void) {
 }
 
 /* Empty default of the terrain/solid (SolBuilder/StaticGOB) module, the run of
- * stubs that also holds the stage hooks fn_8020401C/fn_80204020 and the screen-ray
+ * stubs that also holds the stage hooks fn_8020401C/shutdownTerrainSolids and the screen-ray
  * ground probe fn_80204054.  It sits between the two unreferenced stubs of that
  * run -- like fn_80204034 nothing calls it or takes its address -- just before the
  * always-true enable flag fn_8020403C, so the entry point stays empty here. */
