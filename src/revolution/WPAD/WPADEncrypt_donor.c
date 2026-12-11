@@ -490,12 +490,12 @@ void WPADiCreateKeyFor3rd(s32 chan)
     WPAD_ENCRYPT_REPORT("t0  : %d %d %d %d %d %d %d %d %d %d\n", encryptTable3rd[tblRnd[0]], encryptTable3rd[tblRnd[1]], encryptTable3rd[tblRnd[2]], encryptTable3rd[tblRnd[3]], encryptTable3rd[tblRnd[4]], encryptTable3rd[tblRnd[5]], encryptTable3rd[tblRnd[6]], encryptTable3rd[tblRnd[7]], encryptTable3rd[tblRnd[8]], encryptTable3rd[tblRnd[9]]);
 
     enable = OSDisableInterrupts();
-    key[0] = (u8)((rol((u8)(base3[baseIdx] ^ tb3[tblRnd[0]]), tb3[tblRnd[1]]) + tb3[tblRnd[6]]) ^ tb3[tblRnd[7]]);
-    key[1] = (u8)((rol((u8)(base3[baseIdx + 1] ^ tb3[tblRnd[4]]), tb3[tblRnd[2]]) + tb3[tblRnd[3]]) ^ tb3[tblRnd[1]]);
-    key[2] = (u8)((rol((u8)(base3[baseIdx + 2] ^ tb3[tblRnd[2]]), tb3[tblRnd[8]]) + tb3[tblRnd[4]]) ^ tb3[tblRnd[5]]);
-    key[3] = (u8)((rol((u8)(base3[baseIdx + 3] ^ tb3[tblRnd[6]]), tb3[tblRnd[9]]) + tb3[tblRnd[7]]) ^ tb3[tblRnd[0]]);
-    key[4] = (u8)((rol((u8)(base3[baseIdx + 4] ^ tb3[tblRnd[5]]), tb3[tblRnd[4]]) + tb3[tblRnd[8]]) ^ tb3[tblRnd[1]]);
-    key[5] = (u8)((rol((u8)(base3[baseIdx + 5] ^ tb3[tblRnd[9]]), tb3[tblRnd[3]]) + tb3[tblRnd[8]]) ^ tb3[tblRnd[5]]);
+    key[0] = (u8)((rotateLeft8((u8)(encryptKeyBase3rd[baseIdx] ^ encryptTable3rd[tblRnd[0]]), encryptTable3rd[tblRnd[1]]) + encryptTable3rd[tblRnd[6]]) ^ encryptTable3rd[tblRnd[7]]);
+    key[1] = (u8)((rotateLeft8((u8)(encryptKeyBase3rd[baseIdx + 1] ^ encryptTable3rd[tblRnd[4]]), encryptTable3rd[tblRnd[2]]) + encryptTable3rd[tblRnd[3]]) ^ encryptTable3rd[tblRnd[1]]);
+    key[2] = (u8)((rotateLeft8((u8)(encryptKeyBase3rd[baseIdx + 2] ^ encryptTable3rd[tblRnd[2]]), encryptTable3rd[tblRnd[8]]) + encryptTable3rd[tblRnd[4]]) ^ encryptTable3rd[tblRnd[5]]);
+    key[3] = (u8)((rotateLeft8((u8)(encryptKeyBase3rd[baseIdx + 3] ^ encryptTable3rd[tblRnd[6]]), encryptTable3rd[tblRnd[9]]) + encryptTable3rd[tblRnd[7]]) ^ encryptTable3rd[tblRnd[0]]);
+    key[4] = (u8)((rotateLeft8((u8)(encryptKeyBase3rd[baseIdx + 4] ^ encryptTable3rd[tblRnd[5]]), encryptTable3rd[tblRnd[4]]) + encryptTable3rd[tblRnd[8]]) ^ encryptTable3rd[tblRnd[1]]);
+    key[5] = (u8)((rotateLeft8((u8)(encryptKeyBase3rd[baseIdx + 5] ^ encryptTable3rd[tblRnd[9]]), encryptTable3rd[tblRnd[3]]) + encryptTable3rd[tblRnd[8]]) ^ encryptTable3rd[tblRnd[5]]);
 
     WPAD_ENCRYPT_REPORT("key : %d %d %d %d %d %d \n", key[0], key[1], key[2], key[3], key[4], key[5]);
 
