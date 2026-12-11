@@ -121,37 +121,44 @@ void fn_80013CFC(f32 *valuePtr) {
     }
 }
 
-/* Clamp x to [-1, 1] and evaluate the cubic smoothstep polynomial 3*x^2 - 2*|x|^3 (odd extension) outside the endpoints. */
+/* Odd smoothstep: clamps x to [-1,1] and returns sign(x) * (3x^2 - 2x^3), the
+ * S-curve that eases a signed blend factor between -1 and 1; 0 and 1 pass through.
+ * (The curve is built as x*(-2x^2) +/- 3x^2 so both halves share one shape.) */
 f32 smoothStep(f32 x) {
-    f32 cubicCoeff, quadraticCoeff;
-    f32 result;
-    if (lbl_80560360 == x || lbl_80560368 == x)
+#define SM_MINUS_ONE lbl_8056036C /* -1.0f: lower clamp */
+#define SM_ONE       lbl_80560368 /*  1.0f: upper clamp */
+#define SM_ZERO      lbl_80560360 /*  0.0f: which half of the curve */
+#define SM_THREE     lbl_80560374 /*  3.0f */
+#define SM_MINUS_TWO lbl_80560370 /* -2.0f */
+    f32 sq, cu;      /* 3x^2 and -2x^2, built up below */
+    f32 clamped;
+    if (SM_ZERO == x || SM_ONE == x)
         return x;
-    result = lbl_8056036C;
-    if (x < result)
-        result = lbl_8056036C;
-    else if (x > lbl_80560368) {
-        result = lbl_80560368;
-    } else if (x > lbl_80560360) {
-        cubicCoeff = lbl_80560374;
-        quadraticCoeff = lbl_80560370;
-        quadraticCoeff *= x;
-        cubicCoeff *= x;
-        quadraticCoeff *= x;
-        cubicCoeff *= x;
-        x *= quadraticCoeff;
-        result = x + cubicCoeff;
+    clamped = SM_MINUS_ONE;
+    if (x < clamped)
+        clamped = SM_MINUS_ONE;
+    else if (x > SM_ONE) {
+        clamped = SM_ONE;
+    } else if (x > SM_ZERO) {
+        sq = SM_THREE;
+        cu = SM_MINUS_TWO;
+        cu *= x;
+        sq *= x;
+        cu *= x;
+        sq *= x;
+        x *= cu;
+        clamped = x + sq;
     } else {
-        cubicCoeff = lbl_80560374;
-        quadraticCoeff = lbl_80560370;
-        quadraticCoeff *= x;
-        cubicCoeff *= x;
-        quadraticCoeff *= x;
-        cubicCoeff *= x;
-        x *= quadraticCoeff;
-        result = x - cubicCoeff;
+        sq = SM_THREE;
+        cu = SM_MINUS_TWO;
+        cu *= x;
+        sq *= x;
+        cu *= x;
+        sq *= x;
+        x *= cu;
+        clamped = x - sq;
     }
-    return result;
+    return clamped;
 }
 
 #pragma scheduling invalid_target
