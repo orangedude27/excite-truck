@@ -1204,7 +1204,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
  *
  * It opens the subsystems shutdownGameManagers closes again at its end - Tips_LoadCameraSequence
  * (shut by fn_80020430), the HUD font read from "uifnt_o.gtx" (freed by
- * fn_8000F158), fn_8000F884 (shutdownUiModule) and InitDashSoundPlayer (fn_800120BC) -
+ * fn_8000F158), fn_8000F884 (shutdownUiModule) and InitDashSoundPlayer (shutdownDashSoundPlayer) -
  * fills the session's state block with the object getSceneState hands out and the
  * number of players this session has, registers the "dashboard" sound group by
  * name (its handle is dashboardVolumeHandle, which resetHudOverlays brings back to full
@@ -1271,7 +1271,7 @@ void fn_80006E50(void) {
 
 extern void cleanupRaceOverlays(void);
 extern void shutdownUiModule(void);
-extern void fn_800120BC(void);
+extern void shutdownDashSoundPlayer(void);
 extern void fn_8000F158(void);
 extern void fn_80020430(void);
 extern void releaseMixerVolumeHandle(void *);
@@ -1452,7 +1452,7 @@ loop_test:
     memset(lbl_8034EEB8, 0, 0x64);        /* the whole table is empty now */
     releaseMixerVolumeHandle(&dashboardVolumeHandle);           /* the subsystems startupGameManagers started */
     shutdownUiModule();
-    fn_800120BC();
+    shutdownDashSoundPlayer();
     fn_8000F158();
     reenableKeyboardInput();
     fn_80020430();

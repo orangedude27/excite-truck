@@ -2105,7 +2105,7 @@ f32 fn_80011EDC(void) {
 }
 #pragma pop
 
-/* Build the dashboard sound player (fn_800120BC tears it down again): a
+/* Build the dashboard sound player (shutdownDashSoundPlayer tears it down again): a
  * 0x1C-byte block, kept in gDashSoundPlayer, holding the round-robin slot the
  * dashboard sounds play from (+0x00) and two groups of three sounds -- the
  * "rd_press.sfx" button sounds at +0x04..+0x0C and the "rd_accept.sfx" ones at
@@ -2199,7 +2199,7 @@ extern void fn_80128668(void *);
 #pragma cplusplus on
 /* Tear down the dashboard sound player: release each sound in its two groups of
  * three, free the block, and clear the global pointer. */
-extern "C" void fn_800120BC(void) {
+extern "C" void shutdownDashSoundPlayer(void) {
     #define gDashSoundPlayer gDashSoundPlayerBlock
     struct Sound {
         virtual void release(s32);
