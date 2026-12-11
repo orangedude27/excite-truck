@@ -20,7 +20,9 @@ typedef struct Obj { void **vtable; } Obj;
  * then fill the five-entry bound table from the object's per-stack-head values. */
 extern "C" void buildGradeHandler(void *sourceObj) {
     #pragma scheduling invalid_target
-    class ObjV {
+    /* Virtual grade-schedule object: its 7th vtable slot (meth) returns the rank
+     * bound for one player stack head. */
+    class GradeScheduleObj {
     public:
         virtual void v0();
         virtual void v1();
@@ -28,20 +30,20 @@ extern "C" void buildGradeHandler(void *sourceObj) {
         virtual void v3();
         virtual void v4();
         virtual void v5();
-        virtual int meth(int head, int x);
+        virtual int meth(int stackHead, int x);
     };
-    int i;
-    int head;
-    void *gradeHandler;
-    void *mem = (void *)operatorNew(0x18, gradeScheduleStrings);
-    if (mem != 0) {
-        gradeHandler = (void *)((int (*)(void *, void *))readGradeInfo)(mem, sourceObj);
+    int slot;
+    int stackHead;
+    void *handler;
+    void *block = (void *)operatorNew(0x18, gradeScheduleStrings);
+    if (block != 0) {
+        handler = (void *)((int (*)(void *, void *))readGradeInfo)(block, sourceObj);
     }
-    activeGradeHandler = gradeHandler;
-    ObjV *obj = (ObjV *)sourceObj;
-    for (i = 0; i < 5; i++) {
-        head = __AXGetStackHead(i);
-        gradeBounds[i] = obj->meth(head, -1);
+    activeGradeHandler = handler;
+    GradeScheduleObj *schedule = (GradeScheduleObj *)sourceObj;
+    for (slot = 0; slot < 5; slot++) {
+        stackHead = __AXGetStackHead(slot);
+        gradeBounds[slot] = schedule->meth(stackHead, -1);
     }
 }
 #pragma cplusplus off
