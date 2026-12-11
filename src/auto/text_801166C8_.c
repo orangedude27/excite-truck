@@ -2182,7 +2182,7 @@ typedef struct StreamPlayer {
     void *setPan;       /* 0x10 setStreamPan */
     void *setPause;     /* 0x14 setStreamPause */
     void *setPlay;      /* 0x18 setStreamPlay */
-    void *release;      /* 0x1C fn_80119D40 */
+    void *release;      /* 0x1C releaseStreamPlayer */
     /* 0x20..0x5B: decoded-source ring (start 0x2C, end 0x30, read cursor 0x38),
      * free-byte counter at 0x40, 16->8-bit sample flag at 0x44 and fill
      * thresholds at 0x48/0x54/0x58 (see STREAM_AT above).  feedStreamVoices feeds
@@ -2452,7 +2452,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
     return *paused;
 }
 
-void fn_80119D40(void *arg0) {
+void releaseStreamPlayer(void *arg0) {
     /* Release stream player voice handles/buffers, invoke allocator release callback, and mark inactive. */
     struct CallbackTable {
         s32 first;
@@ -2498,7 +2498,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     extern s32 sStreamPlayerCount;
     extern void TRKGetFreeBuffer(void *);
     extern s32 updateStreamPlayer(void *);
-    extern void fn_80119D40();
+    extern void releaseStreamPlayer();
      u8 *ctx = (u8 *)arg0;
     register u32 sampleRate = arg1;
     u32 count, rate, frames, i, loopSample, loopBuffer;
@@ -2589,7 +2589,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(void **)(ctx + 0x10) = setStreamPan;
     *(void **)(ctx + 0x14) = setStreamPause;
     *(void **)(ctx + 0x18) = setStreamPlay;
-    *(void **)(ctx + 0x1C) = fn_80119D40;
+    *(void **)(ctx + 0x1C) = releaseStreamPlayer;
     ++sStreamPlayerCount;
     return 1;
 }
