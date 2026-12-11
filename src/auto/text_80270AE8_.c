@@ -99,7 +99,7 @@ extern char cameraSlotTable[];
 #pragma pop
 extern int cameraSlotCount;
 extern int lbl_8055F54C;
-extern signed char lbl_8055F558;
+extern signed char gRegionGate;
 extern float lbl_80563E78;
 extern float lbl_80563F44;
 extern unsigned char cameraDebugFlag;
@@ -1746,7 +1746,7 @@ void fn_802733F4(void *arg0) {
     s32 lim;
     if (*(unsigned char *)((char *)arg0 + 0x138) != 0)
         goto clear;
-    if (*(unsigned char *)&lbl_8055F558 == 0)
+    if (*(unsigned char *)&gRegionGate == 0)
         goto clear;
     idx = eventTypeToRegionGroup(*(int *)((char *)arg0 + 0x10));
     if (idx == 6)
@@ -1763,7 +1763,7 @@ check:
         goto clear;
     *(unsigned char *)((char *)arg0 + 0x138) = 1;
 clear:
-    lbl_8055F558 = 0;
+    gRegionGate = 0;
 }
 
 /* Tail-call wrapper: forwards the mode and object to the camera/event update fn_80271624. */
@@ -1867,7 +1867,7 @@ done:
 /* When objectIndex is 0 (the primary object), store `state` into the global gate byte. */
 void fn_802735F4(int objectIndex, signed char state) {
     if (objectIndex == 0) {
-        lbl_8055F558 = state;
+        gRegionGate = state;
     }
 }
 
