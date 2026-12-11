@@ -1700,7 +1700,7 @@ void drawOpponentTargetMarkers(void **carManager) {
         carCount = getRealCarRecordCount();
         for (carIdx = 0; carIdx < carCount; carIdx++) {
             if (carIdx != GetPlayerCarIndex(-1) &&
-                ((struct Dummy_80174794 *)carManager)->f6(carIdx) != 0) {
+                ((CarManagerSlots *)carManager)->f6(carIdx) != 0) {
                 drawTargetMarker(carIdx);
             }
         }
