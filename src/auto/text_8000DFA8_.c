@@ -110,7 +110,7 @@ extern s32 lbl_80558AA4;
 extern f32 gFloatZero;
 extern f32 gFloatOne;
 extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
-extern UnkF22C *lbl_8055D4B0;
+extern UnkF22C *saveDataObject;
 extern void MRModel_ReleaseModel(s32);
 /* Handle of the UI arrow model ("hlparrow.mod") fn_8000F188 loads at startup and
  * fn_8000F1B4 unloads again. */
@@ -456,10 +456,10 @@ extern "C" void fn_8000F4F0(void)
     }
   }
   lbl_80558A98 = number;
-  if (lbl_8055D4B0)
+  if (saveDataObject)
   {
-    p = ((ObjF4F0 *)lbl_8055D4B0)->lookup(strBase + 0x1B8);
-    q = ((ObjF4F0 *)lbl_8055D4B0)->lookup(strBase + 0x1C4);
+    p = ((ObjF4F0 *)saveDataObject)->lookup(strBase + 0x1B8);
+    q = ((ObjF4F0 *)saveDataObject)->lookup(strBase + 0x1C4);
     if (p && q)
     {
       a.unk_0x00 = p->unk_0x00;
@@ -523,7 +523,7 @@ u32 __repair_phase_id;
     ((void (*)(s32))fn_8000F3E8)((s32)(base + 0x238));
     ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
     dashFont = loadFontTexture((s32)(base + 0x250));
-    lbl_8055D4B0 = (UnkF22C *)createSaveObject((s32)(base + 0x260));
+    saveDataObject = (UnkF22C *)createSaveObject((s32)(base + 0x260));
     count = getRecordEntryCount();
     if (count > 1) {
         id = lbl_80558AA0;
@@ -609,12 +609,12 @@ extern "C" void shutdownUiModule(void) {
     lbl_80351738[0x14] = 0;
     releaseFontBlock(dashFont, lbl_80351738);
     dashFont = 0;
-    if (lbl_8055D4B0 != 0) {
-        if (lbl_8055D4B0 != 0) {
-            ((Obj *)lbl_8055D4B0)->v0(1);
+    if (saveDataObject != 0) {
+        if (saveDataObject != 0) {
+            ((Obj *)saveDataObject)->v0(1);
         }
     }
-    lbl_8055D4B0 = 0;
+    saveDataObject = 0;
     fn_8000F40C();
     fn_8000F464();
     fn_8000F384();
@@ -980,7 +980,7 @@ extern f32 lbl_805602F8;
 extern f32 lbl_805602FC;
 extern s32 lbl_80558A90;
 extern s32 dashFont;
-  extern UnkF22C *lbl_8055D4B0;
+  extern UnkF22C *saveDataObject;
   extern char lbl_802FC518[];
   extern s32 lbl_80558AA4;
   extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
