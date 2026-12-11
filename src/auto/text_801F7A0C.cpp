@@ -513,21 +513,39 @@ extern "C" char lbl_8033AFC8[];
     *(void **)((u8 *)frame + 0x34) = source;
 }
 #pragma scheduling on
-extern "C" void initPlacedObjectDropHeight(void *arg0, void *arg1) {
-    /* Update the object's drop height from its linked state when active, then apply the "drop_height" override. */
-    u8 *obj = (u8 *)arg1;
-    f32 temp;
-    f32 value;
+extern "C" void initPlacedObjectDropHeight(void *node, void *object) {
+    /* The parameter node, read only through the float accessor at vtable slot 0x28. */
+    class Node {
+    public:
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual f32 getFloat(const char *key, f32 defaultValue);
+    };
+    u8 *obj = (u8 *)object;
+    f32 lowest;
+    f32 dropHeight;
+
+    /* An object with a model (its name at 0x61) starts one inch above the ground, so
+     * subtract the model's lowest point (model+0x34); an object without one starts at
+     * zero.  The release call keeps its float signature for the match: r3 still holds
+     * the model pointer. */
     if (*(s8 *)(obj + 0x61) != 0) {
-        temp = -*(f32 *)((u8 *)MRModel_LoadModel(obj + 0x61) + 0x34);
-        value = sOneInchInMeters + temp;
-        *(f32 *)(obj + 0x28) = value;
-        MRModel_ReleaseResource(temp);
+        lowest = -*(f32 *)((u8 *)MRModel_LoadModel(obj + 0x61) + 0x34);
+        dropHeight = sOneInchInMeters + lowest;
+        *(f32 *)(obj + 0x28) = dropHeight;
+        MRModel_ReleaseResource(lowest);
     } else {
         *(f32 *)(obj + 0x28) = gZero;
     }
+    /* A "drop_height" in the object's parameter file overrides the computed default. */
     *(f32 *)(obj + 0x28) =
-        ((F7E20VTable *)arg0)->apply(sKeyDropHeight, *(f32 *)(obj + 0x28));
+        ((Node *)node)->getFloat(sKeyDropHeight, *(f32 *)(obj + 0x28));
 }
 #pragma scheduling on
 extern u8 lbl_8033AFE8[];
