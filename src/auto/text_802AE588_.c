@@ -89,7 +89,7 @@ extern void fn_802B57B8(void);
 extern void loadMatMapLayers(void);
 extern void fn_802C2138(void);
 extern void fn_802B9B68(void);
-extern void fn_802BDBA8(void);
+extern void initTreeSystems(void);
 extern void fn_802C2298(void);
 extern void initWaterSystem(void);
 extern void collectUMatSets(void);
@@ -295,7 +295,7 @@ void fn_802AE7C0(void) {
     loadMatMapLayers();
     fn_802C2138();
     fn_802B9B68();
-    fn_802BDBA8();
+    initTreeSystems();
     fn_802C2298();
     if ((unsigned char)lbl_8055F980 == 0)
         initWaterSystem(); /* no swlmap texture: fall back */

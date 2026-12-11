@@ -970,7 +970,7 @@ extern int __cntlzw(unsigned int);
    subsystems, registers the two debug counters, loads the tree list when a
    software map is present, and creates and publishes the System dispatch
    object. */
-void fn_802BDBA8(void) {
+void initTreeSystems(void) {
 #define treeStrings     lbl_8034AB38
 #define counterHits     lbl_8055FAA8
 #define counterCost     lbl_8055FAAC
