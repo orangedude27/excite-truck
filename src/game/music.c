@@ -75,7 +75,7 @@ extern f32 lbl_80563294;
 extern f32 lbl_80563298;
 extern f32 lbl_8056329C;
 extern f32 lbl_805632A0;
-extern f32 lbl_80563290;
+extern f32 sMusicDefaultVolume;
 extern u8 gMusicEnabled;
 extern s8 gMusicSlotLoaded;
 extern s32 gMusicSlots[];
@@ -134,7 +134,7 @@ typedef struct MusicSlot {
 extern char sMusicBufferTag;
 extern char sMusicCallbackName;
 extern const char sMusicVolumeKey[];
-extern f32 lbl_80563290;
+extern f32 sMusicDefaultVolume;
 s32 operatorNewArray(s32, void*);
 s32 setFloatOption(s32, void*, f32);
 s32 fn_8013365C(void*, void*);
@@ -174,7 +174,7 @@ void updateMusicPlayback(void) {
             if (diff >= 0x190 || diff < 0 || (s32)lbl_8055EDE0 == -1) {
                 lbl_8055EDE0 = (void *)(s32)*(volatile s32 *)&gRequestedSongIdx;
             } else {
-                t = lbl_80563294 < ((f32)diff / lbl_80563298 - lbl_8056329C) / lbl_80563290 ? lbl_80563294 : ((f32)diff / lbl_80563298 - lbl_8056329C) / lbl_80563290;
+                t = lbl_80563294 < ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume ? lbl_80563294 : ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume;
                 t = t > lbl_8056329C ? t : lbl_8056329C;
                 scale = lbl_80563294 + t * lbl_805632A0;
             }
@@ -235,7 +235,7 @@ void initMusicSystem(void) {
        music volume event handler. */
 #define MUSIC_SLOTS      gMusicSlots  /* two channels: {sound, buffer} */
 #define MUS_BUF_TAG      sMusicBufferTag  /* "mus_buf" */
-#define DEFAULT_VOLUME   lbl_80563290  /* 0.7f */
+#define DEFAULT_VOLUME   sMusicDefaultVolume  /* 0.7f */
 #define PLAY_FLAG        musicPlayFlag
 #define MUSIC_VOLUME     gMusicVolumeSetting
 #define VOLUME_KEY       sMusicVolumeKey  /* "music_volume" */
