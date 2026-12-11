@@ -9406,11 +9406,11 @@ extern "C" void fn_80228990(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void updateTextBoxText(void *arg0) {
+extern "C" void updateTextBoxText(void *widget) {
     /* If the source string (+0x244) differs from the cached text (+0x248),
      * copy up to 0x20 bytes into the cache (null-terminating on truncation),
-     * then notify the dispatch object (+0x268, vtable slot at 0xC). Finally
-     * refresh via updateTextBoxDisplay with the current time/value from getFrameDeltaTime. */
+     * then notify the display subobject (+0x268, vtable slot at 0xC). Finally
+     * refresh the display via updateTextBoxDisplay with the frame delta time. */
     class CopyDispatch {
     public:
         virtual void v0();
@@ -9422,7 +9422,7 @@ extern "C" void updateTextBoxText(void *arg0) {
         char text[0x20];
         CopyDispatch *dispatch;
     };
-    Object *object = (Object *)arg0;
+    Object *object = (Object *)widget;
     if (object->source != 0 && stricmp(object->text, object->source) != 0) {
         u8 c;
         char *source = object->source;
