@@ -812,17 +812,17 @@ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 
    blocked by the unconfigured leftover src/game/iy_nw4r_snd.cpp (ninja: unknown
    target), so the generated name stays. */
 extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
-    u8 *cursor;
-    s32 index;
+    u8 *slot;
+    s32 slotIndex;
 
     if (self != 0) {
         *(void **)self = sUiWidgetVtable;
-        cursor = (u8 *)self;
-        index = 0;
-        while (index < *(s32 *)((u8 *)self + 0x230)) {
-            freeNewArrayBlock(*(s32 *)(cursor + 0x3C));
-            cursor += 0x10;
-            index++;
+        slot = (u8 *)self;
+        slotIndex = 0;
+        while (slotIndex < *(s32 *)((u8 *)self + 0x230)) {
+            freeNewArrayBlock(*(s32 *)(slot + 0x3C));
+            slot += 0x10;
+            slotIndex++;
         }
         if ((s32)deletingFlag > 0) {
             fn_80128668(self); /* Mem_freeObject: free through the ring heap */
