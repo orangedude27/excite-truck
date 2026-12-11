@@ -628,7 +628,7 @@ extern "C" s32 lbl_80405C98[];
 extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
 extern "C" s32 detachDriveMasked(s8);
-extern "C" s32 fn_800A5990(s32);
+extern "C" s32 releaseResourceSlotThunk(s32);
 extern "C" s32 releaseCacheHandle(s32);
 extern "C" s32 fn_800A71A0(s32 *);
 extern "C" void fn_800B7E18(u32);
@@ -952,7 +952,7 @@ extern "C" s32 fn_800A5958(void *loader, s32 *outRecord) {
 }
 
 /* Wrapper: forward a resource handle to releaseResourceSlot, which validates and releases its slot; nonzero means failure. */
-extern "C" s32 fn_800A5990(s32 handle) {
+extern "C" s32 releaseResourceSlotThunk(s32 handle) {
     return releaseResourceSlot((void *)handle);
 }
 /* Register a handle for loader with the given parameter, store it through outHandle, and return the status code. */
@@ -12528,7 +12528,7 @@ extern "C" s32 fn_800B7B34(s8 slotChar) {
     if (detachDriveMasked(slotChar)) return -1;
     if (primaryHandle && secondaryHandle) {
         if (releaseCacheHandle(secondaryHandle)) return -1;
-        if (fn_800A5990(primaryHandle)) return -1;
+        if (releaseResourceSlotThunk(primaryHandle)) return -1;
     }
     return 0;
 }
