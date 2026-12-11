@@ -3118,37 +3118,37 @@ extern float lbl_80562144, lbl_80562170, lbl_80562194, lbl_8055A488;
     return 0;
 }
 /* Advance interpolation factor at +0x25C and lerp the 2D point in/out toward (base+0x48/0x4C + base+0x58/0x5C * speed) when enabled (0x260 != 0, 0x268 != 1). */
-void easeAIDriverOutputPoint(void *arg0, void *arg1) {
+/* Advance the ease factor at +0x25C by sAIEaseStep and lerp the 2D output point toward driver+0x48/0x4C plus (driver+0x58/0x5C * speed at +0x264), unless disabled (+0x260) or mode == 1 (+0x268). */ void easeAIDriverOutputPoint(void *driver, void *out) {
     extern float sAIEaseStep;
-    float sp18[2];
-    double sp10;
-    float sp8[2];
+    float target[2];
+    double lerped64;
+    float lerped[2];
     float factor;
     float speed;
-    float old0;
-    float old1;
-    float res1;
-    float res0;
-    float *point;
-    char *base;
-    point = (float *)arg1;
-    base = (char *)arg0;
-    if (*(int *)(base + 0x260) == 0) return;
-    if (*(int *)(base + 0x268) == 1) return;
-    speed = *(float *)(base + 0x264);
-    factor = *(float *)(base + 0x25C) + sAIEaseStep;
-    *(float *)(base + 0x25C) = factor;
-    sp18[0] = *(float *)(base + 0x48) + (*(float *)(base + 0x58) * speed);
-    old0 = point[0];
-    sp18[1] = *(float *)(base + 0x4C) + (*(float *)(base + 0x5C) * speed);
-    old1 = point[1];
-    res1 = old1 + (factor * (sp18[1] - old1));
-    res0 = old0 + (factor * (sp18[0] - old0));
-    sp8[1] = res1;
-    sp8[0] = res0;
-    sp10 = *(double *)sp8;
-    point[0] = *(float *)&sp10;
-    point[1] = *((float *)&sp10 + 1);
+    float oldX;
+    float oldY;
+    float lerpedY;
+    float lerpedX;
+    float *outPt;
+    char *drv;
+    outPt = (float *)out;
+    drv = (char *)driver;
+    if (*(int *)(drv + 0x260) == 0) return;
+    if (*(int *)(drv + 0x268) == 1) return;
+    speed = *(float *)(drv + 0x264);
+    factor = *(float *)(drv + 0x25C) + sAIEaseStep;
+    *(float *)(drv + 0x25C) = factor;
+    target[0] = *(float *)(drv + 0x48) + (*(float *)(drv + 0x58) * speed);
+    oldX = outPt[0];
+    target[1] = *(float *)(drv + 0x4C) + (*(float *)(drv + 0x5C) * speed);
+    oldY = outPt[1];
+    lerpedY = oldY + (factor * (target[1] - oldY));
+    lerpedX = oldX + (factor * (target[0] - oldX));
+    lerped[1] = lerpedY;
+    lerped[0] = lerpedX;
+    lerped64 = *(double *)lerped;
+    outPt[0] = *(float *)&lerped64;
+    outPt[1] = *((float *)&lerped64 + 1);
 }
 
 extern int fn_801671AC(int);
