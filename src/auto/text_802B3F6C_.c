@@ -35,7 +35,7 @@ extern int gSkagList[];
 extern int fn_802B475C(void *);
 extern void *fn_802B47A0(void *, int *, void *, int, int **);
 extern int fn_802B4BC0(int, int, int);
-extern void *fn_802B4014(void *);
+extern void *findSkagbagRadItem(void *);
 #define GRID (*(int **)gSkagList)
 typedef int (*VFn)(void *, void *);
 #define VT(o, i) ((VFn)(*(void ***)(o))[i])
@@ -115,7 +115,7 @@ void fn_802B4004(void) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void *fn_802B4014(void *arg0) {
+extern "C" void *findSkagbagRadItem(void *arg0) {
     /* Find the first list element whose name matches lbl_8055CDF8 (via
      * fn_802B3FC4) and whose check(&lbl_8055CE00 "rad") returns 1. */
     class Object {
@@ -239,7 +239,7 @@ void fn_802B40F8(void)
       grid[3] = (int) p;
     }
     GRID = grid;
-    sub = fn_802B4014(list);
+    sub = findSkagbagRadItem(list);
     f31 = lbl_80564C44;
     f30 = lbl_80564C40;
     f28 = lbl_80564C48;
