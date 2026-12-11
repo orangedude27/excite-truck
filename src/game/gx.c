@@ -3414,6 +3414,11 @@ void clearZQueryPool(void) {
     }
 }
 
+/* Peeks one depth word out of the GX read window at pixel (col,row). The helper
+ * lives in an auto-split unit under the misnamed symbol GXInitLightDir, which
+ * cannot be renamed because include/revolution/GX/GXLight.h owns that name. */
+#define gxReadDepthWord GXInitLightDir
+
 // Reads back the depth of every query fn_802D3A5C queued this frame and marks
 // the query visible when its own depth is nearer than the depth read at its
 // pixel, then empties the queue. GXInitLightDir (the draft's name for the GX
