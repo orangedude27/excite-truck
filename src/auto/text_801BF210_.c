@@ -27,7 +27,7 @@ void *createPanel(void)
   extern void fn_8017B0B0(void);
   extern int fn_801C1BA4(int, int, int, void *, int);
   extern int lbl_8055A948;
-  extern char lbl_80336A90[];
+  extern char sPanelVtable[];
   extern char lbl_80437D48[];
   extern int lbl_8055E7BC;
   void *p = fn_801284F8(0x278, &lbl_8055A948);
@@ -35,7 +35,7 @@ void *createPanel(void)
   {
     unsigned int index;
     fn_8017B0B0();
-    *((char **) p) = lbl_80336A90;
+    *((char **) p) = sPanelVtable;
     *((int *) (((char *) p) + 0x1EC)) = 0;
     *((int *) (((char *) p) + 0x1F0)) = -1;
     index = lbl_8055E7BC;
@@ -707,12 +707,12 @@ extern void fn_801C1C7C(void *, int);
 extern void fn_80179EE8(void *, int);
 extern void fn_80128668(void *);
 extern int lbl_8055E7BC;
-extern char lbl_80336A90[];
+extern char sPanelVtable[];
 /* Destructor-like cleanup: installs vtable, decrements ref count, tears down subobject at +0x214, runs base dtor, optionally frees. */
 void *fn_801C0180(void *self, int deleteFlag) {
     int refCount;
     if (self != 0) {
-        *(void **)self = lbl_80336A90;
+        *(void **)self = sPanelVtable;
         refCount = lbl_8055E7BC;
         lbl_8055E7BC = refCount - 1;
         fn_801C1C7C(*(void **)((char *)self + 0x214), refCount);
