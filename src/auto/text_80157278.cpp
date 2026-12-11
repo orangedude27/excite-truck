@@ -4526,7 +4526,7 @@ extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
 }
 #pragma pop
 /* Broadcast a 3-argument (s32, s32, f32) call to each active child entry when this container is enabled. */
-extern "C" void broadcastToChildren(Unk801577F0V* container, s32 param1, s32 param2, f32 param3) {
+/* Broadcast a 3-argument (s32, s32, f32) call to each active child entry when this container is enabled. */ extern "C" void broadcastToChildren(Unk801577F0V* container, s32 arg1, s32 arg2, f32 arg3) {
     // Note: use_lmw_stmw off selects the target's save helpers; this interface selects slot 0x2c.
     struct Entry {
         virtual void v0();
@@ -4541,14 +4541,14 @@ extern "C" void broadcastToChildren(Unk801577F0V* container, s32 param1, s32 par
         virtual void Call(s32, s32, f32);
     };
     if (container->m54 != 0) {
-        s32 byteOffset;
+        s32 entryOffset;
         s32 index;
         index = 0;
-        byteOffset = 0;
+        entryOffset = 0;
         while (index < *(s32*)((u8*)container + 8)) {
-            void* child = *(void**)((u8*)*(void**)((u8*)container + 4) + byteOffset);
-            ((Entry*)child)->Call(param1, param2, param3);
-            byteOffset += 4;
+            void* entry = *(void**)((u8*)*(void**)((u8*)container + 4) + entryOffset);
+            ((Entry*)entry)->Call(arg1, arg2, arg3);
+            entryOffset += 4;
             index++;
         }
     }
