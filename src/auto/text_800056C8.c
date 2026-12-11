@@ -1920,7 +1920,7 @@ s32 fn_80007990(s32 ptr, s32 shouldDelete) {
     return ptr;
 }
 
-/* Virtual method of the intro/arena-intro overlay UI class family (grouped with fn_800079D8/fn_800079E4/fn_800079F0): reports a constant enabled value (1). */
+/* Virtual method of the intro/arena-intro overlay UI class family (grouped with fn_800079D8/fn_800079E4/destroyResultsOverlay): reports a constant enabled value (1). */
 u32 fn_800079D0(void) { return 1; }
 
 extern u8 lbl_802FB688[];
@@ -1941,7 +1941,7 @@ void *fn_800079E4(void) {
 
 #pragma cplusplus on
 /* Destructor: install vtable, destroy owned child object, release two ref-counted resources, and optionally free this object. */
-extern "C" void *fn_800079F0(void *self, s32 deletingFlag) {
+extern "C" void *destroyResultsOverlay(void *self, s32 deletingFlag) {
     class Entry {
     public:
         virtual void destroy(s32);
@@ -1983,7 +1983,7 @@ s32 fn_80007A84(s32 object, s32 shouldDestroy) {
 extern "C" void initResultsOverlay(void *self) {
     class OverlayVTable {
     public:
-        virtual void destroy(s32);      /* +0x08: fn_800079F0 */
+        virtual void destroy(s32);      /* +0x08: destroyResultsOverlay */
         virtual void noop();            /* +0x0C: fn_800060B4 */
         virtual void v2();              /* +0x10 */
         virtual void v3();              /* +0x14 */
