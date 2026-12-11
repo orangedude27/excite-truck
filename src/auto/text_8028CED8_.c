@@ -382,16 +382,18 @@ void compactSkidElements(void *arg0)
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void refreshSkidTotals(void) {
-    /* Recompute totals for each group entry by compacting/updating its items. */
-    typedef struct { unsigned char pad[0x14]; int *items; int total; } Entry;
-    Entry *entry = (Entry *)&sSkidHandlers;
-    int i, j;
-    for (i = 0; i < sSkidHandlerCount; i++) {
-        entry[i].total = 0;
-        for (j = 0; j < sSkidSlotCount; j++) {
-            int *item = (int *)((char *)entry[i].items + j * 0xC);
+    /* For every skid definition, compact each of its per-slot item runs and
+     * sum the live element counts (item +4) into the definition's total. */
+    typedef struct { unsigned char pad[0x14]; int *items; int total; } SkidEntry;
+    SkidEntry *entry = (SkidEntry *)&sSkidHandlers;
+    int groupIndex;
+    int slotIndex;
+    for (groupIndex = 0; groupIndex < sSkidHandlerCount; groupIndex++) {
+        entry[groupIndex].total = 0;
+        for (slotIndex = 0; slotIndex < sSkidSlotCount; slotIndex++) {
+            int *item = (int *)((char *)entry[groupIndex].items + slotIndex * 0xC);
             compactSkidElements(item);
-            entry[i].total += item[1];
+            entry[groupIndex].total += item[1];
         }
     }
 }
