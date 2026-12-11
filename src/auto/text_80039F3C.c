@@ -86,17 +86,23 @@ void fn_80039FC4(int arg0) {
     }
 }
 
-/* NAND async step after creating the error-report directory: create the dvderror.dat
- * file or report failure via the registered callback. */
-void cbForNandCreateDir(int result) {
-    if (result == 0 || result == -6) {
-        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F, 0, cbForNandCreateFile, sNandDvderrorCmdBlock) != 0 &&
+/* Completion callback for NANDPrivateCreateDirAsync("/shared2/test2"): on success, or
+ * when the directory already exists, create dvderror.dat; any failure is reported as 2
+ * through the registered error-report callback. */
+void cbForNandCreateDir(int createDirResult) {
+#define NAND_RESULT_OK 0
+#define NAND_RESULT_EXISTS (-6)
+    if (createDirResult == NAND_RESULT_OK || createDirResult == NAND_RESULT_EXISTS) {
+        if (NANDPrivateCreateAsync(sDvderrorPath, 0x3F /* NAND_PERM_RWALL */, 0, cbForNandCreateFile,
+                                   sNandDvderrorCmdBlock) != NAND_RESULT_OK &&
             sNandErrorReportCallback != 0) {
             sNandErrorReportCallback(2, 0);
         }
     } else if (sNandErrorReportCallback != 0) {
         sNandErrorReportCallback(2, 0);
     }
+#undef NAND_RESULT_OK
+#undef NAND_RESULT_EXISTS
 }
 
 /* Record a DVD fatal-error code and start the async NAND error report: store the error id
