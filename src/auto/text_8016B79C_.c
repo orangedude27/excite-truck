@@ -1359,7 +1359,7 @@ outerTest:
 
 s32 fn_802BAA68(s32, void *);
 #pragma use_lmw_stmw off
-void buildRingGemRenderObjects(void *controller) {
+/* Walk every ring set of the controller and build the render object of each gem that lacks one (0x44-byte gem records, 0x14-byte set entries). */ void buildRingGemRenderObjects(void *controller) {
     u8 *ctrl = (u8 *)controller;
     u8 *setList;
     u8 *setEntries;
