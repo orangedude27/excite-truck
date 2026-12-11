@@ -1367,17 +1367,19 @@ s32 statPointerToArchiveOffset(s32 pointer) {
 
 #pragma push
 #pragma use_lmw_stmw off
+/* Apply a transform callback (e.g. statOffsetToArchivePointer when relocating a
+ * loaded save) to each active 0x74-byte stat record's base pointer at +0x0 and to
+ * each of its *(+0x6C) 0x14-byte subentry pointers at +0x8; +0x70 gates activity. */
 void applyTransformToStatRecords(void *entries, s32 count, s32 (*transform)(s32), s32 unused) {
-    /* Apply a transform callback to each active 0x74-byte entry's base value and to each of its 0x14-byte subentries. */
     u8 *entry = (u8 *)entries;
     u8 *subentry;
-    s32 i;
-    s32 j;
-    for (i = 0; i < count; i++) {
+    s32 entryIndex;
+    s32 subIndex;
+    for (entryIndex = 0; entryIndex < count; entryIndex++) {
         if (*(u8 *)(entry + 0x70) != 0) {
             *(s32 *)entry = transform(*(s32 *)entry);
             subentry = entry;
-            for (j = 0; j < *(s32 *)(entry + 0x6C); j++) {
+            for (subIndex = 0; subIndex < *(s32 *)(entry + 0x6C); subIndex++) {
                 *(s32 *)(subentry + 8) = transform(*(s32 *)(subentry + 8));
                 subentry += 0x14;
             }
