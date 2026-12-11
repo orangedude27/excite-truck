@@ -882,7 +882,7 @@ static inline s32 findLayout80145DD8(void *obj) {
     return -1;
 }
 
-extern "C" void fn_80145DD8(void *layout) {
+extern "C" void OVEditRemoveLayout(void *layout) {
     /* OVEdit_RemoveLayout: remove a layout pointer from sOVEditLayoutQueue
        (lbl_8042FBC0) by swapping the last entry into its slot, then shrinking. */
     s32 slotIndex = findLayout80145DD8(layout);
@@ -1196,7 +1196,7 @@ extern "C" void clearGartSetEntry(void *entry) {
 extern "C" void fn_80128668(void *);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(void * = 0);
-extern "C" void fn_80145DD8(void *);
+extern "C" void OVEditRemoveLayout(void *);
 extern "C" void fn_80146584(void *);
 extern "C" void fn_801465C8(void *);
 extern "C" void fn_80146638(void *);
@@ -1228,7 +1228,7 @@ extern "C" void *destroyOverlayLayout(void *obj, s32 shouldDelete) {
     if (obj != NULL) {
         void *member28;
         *(void **)obj = &sOverlayLayoutVtable;
-        fn_80145DD8(obj);
+        OVEditRemoveLayout(obj);
         member28 = *(void **)((u8 *)obj + 0x28);
         if (member28 != NULL) {
             releaseValueFile(member28);
