@@ -73,7 +73,7 @@ void fn_802BE364(void *cell) {
 
 /* Number of cells in one square FanInfo grid: each axis spans -0x200..0x200 (0x400)
  * divided into (cellSize*2)-wide cells, so the count is cellsPerRow squared. */
-s32 fn_802BE378(s32 cellSize) {
+s32 fanGridCellCount(s32 cellSize) {
     s32 cellsPerRow = 0x400 / (cellSize * 2);
     return cellsPerRow * cellsPerRow;
 }
@@ -131,7 +131,7 @@ void loadFanInfo(void) {
 }
 #pragma scheduling on
 extern void *operatorNewArray(s32, void *);
-extern s32 fn_802BE378(s32);
+extern s32 fanGridCellCount(s32);
 extern void fn_802BE364(void *);
 extern s32 fanGridCellIndex(s32, s32, s32);
 extern char lbl_8034AC90[];
@@ -144,7 +144,7 @@ void initFanInfoGrids(void) {
     u32 cellSize;
     s32 cellIndex;
     for (cellSize = 4; cellSize < 0x41U; cellSize <<= 1) {
-        cellCount = fn_802BE378((s16)cellSize);
+        cellCount = fanGridCellCount((s16)cellSize);
         gFanInfoGrids[cellSize] = operatorNewArray(cellCount * 0xC, lbl_8034AC90);
         for (cellIndex = 0; cellIndex < cellCount; cellIndex++) {
             fn_802BE364((char *)gFanInfoGrids[cellSize] + cellIndex * 0xC);
