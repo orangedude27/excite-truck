@@ -1024,24 +1024,25 @@ extern u32 allowedObstacleTypes[];
 extern "C" u32 placedObjectCreators[8];
 extern u8 lbl_8055B2CC[];
 __declspec(section ".sdata") extern u8 lbl_8055B2CC[];
-extern "C" int isAllowedObstacleType(void *arg0) {
-    /* Return 1 if the node's "type" string matches an allowed type, otherwise 0. */
-    class F88Node {
+extern "C" int isAllowedObstacleType(void *node) {
+    /* Return 1 if the node's "type" string is one of the allowed obstacle
+     * types ("floater", "gfx"), otherwise 0. */
+    class ParameterNode {
     public:
         virtual void v0();
         virtual void v4();
         virtual void v8();
-        virtual char *v14(const char *, u32, u32);
+        virtual char *getString(const char *, u32, u32);
     };
     u32 allowedTypes[3];
-    u32 *source = allowedObstacleTypes;
-    allowedTypes[0] = *source++;
-    allowedTypes[1] = *source++;
-    allowedTypes[2] = *source;
-    char *typeName = ((F88Node *)arg0)->v14((const char *)lbl_8055B2CC, allowedTypes[1], allowedTypes[0]);
+    u32 *typeEntry = allowedObstacleTypes;
+    allowedTypes[0] = *typeEntry++;
+    allowedTypes[1] = *typeEntry++;
+    allowedTypes[2] = *typeEntry;
+    char *nodeType = ((ParameterNode *)node)->getString(OBJ_KEY_TYPE, allowedTypes[1], allowedTypes[0]);
     u32 *candidate = allowedTypes;
     while (*candidate != 0) {
-        if (stricmp((const char *)*candidate, typeName) == 0) return 1;
+        if (stricmp((const char *)*candidate, nodeType) == 0) return 1;
         candidate++;
     }
     return 0;
