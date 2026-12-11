@@ -290,7 +290,7 @@ extern "C" s32 FileLookup(s32 path) {
 #undef kFileSourceFile
 }
 
-extern char lbl_8034CFC0[];
+extern char sCantReadPanicMsg[];
 
 #pragma cplusplus on
 extern "C" void readFileLoop(s32, const char *, s32 *);
@@ -300,7 +300,7 @@ extern "C" void readFileLoop(s32, const char *, s32 *);
     s32 bytesRead = byteCount;
     readFileLoop(fileId, buffer, &bytesRead);
     if (bytesRead != byteCount) {
-        Abend_Panic(lbl_8034CFC0, byteCount, fileEntry);
+        Abend_Panic(sCantReadPanicMsg, byteCount, fileEntry);
     }
 }
 #pragma use_lmw_stmw off
