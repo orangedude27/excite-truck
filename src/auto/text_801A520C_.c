@@ -145,7 +145,7 @@ extern "C" void fn_801A5300(void *self, void **newSubobject) {
 }
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *fn_801A538C(void *self, int shouldDelete) {
+extern "C" void *destroyTruckObject(void *self, int shouldDelete) {
     /* Destructor for the object owning the subobject at +0x270C: reset its vtable,
        detach and destroy the subobject, clear the pointer, chain to the base
        destructor, and optionally delete this object. */
