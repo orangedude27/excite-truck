@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* The game's two listener lists.  An object hands one of its sub-objects to
-   fn_801D0590 (sDispatchList) or fn_801D0800 (lbl_8043870C) to be called later,
+   fn_801D0590 (sDispatchList) or fn_801D0800 (sDispatchList2) to be called later,
    and takes it back out with removeFromDispatchList / removeFromSecondDispatchList when it goes away; the
    rest of this file is the loops that walk one list and call one of every
    entry's virtual functions.  The order of the entries means nothing: removing
@@ -29,7 +29,7 @@ typedef struct VehicleObject {
 } VehicleObject;
 #pragma push
 #pragma small_data off
-extern DispatchList lbl_8043870C[];
+extern DispatchList sDispatchList2[];
 __declspec(section ".data") extern DispatchList sDispatchList[];
 #pragma scheduling invalid_target
 /* Append a listener (called back later by this file's dispatch walkers) to the first listener list, growing its count. */
@@ -155,7 +155,7 @@ extern "C" void fn_801D06C4(void *listener) {
 }
 #pragma cplusplus reset
 static inline int DispatchList_Find2(void *obj) {
-    DispatchList *l = lbl_8043870C;
+    DispatchList *l = sDispatchList2;
     void **p = l->items;
     int n = *(volatile int *)&l->count;
     int i = 0;
@@ -170,27 +170,27 @@ static inline void DispatchList_RemoveAt2(int index) {
     DispatchList *l;
     int last;
     if (index < 0) return;
-    l = lbl_8043870C;
+    l = sDispatchList2;
     if (index >= l->count) return;
     last = l->count - 1;
     if (index != last) {
-        void **items = lbl_8043870C[0].items;
+        void **items = sDispatchList2[0].items;
         items[index] = items[last];
     }
-    lbl_8043870C[0].count = lbl_8043870C[0].count - 1;
+    sDispatchList2[0].count = sDispatchList2[0].count - 1;
 }
 
 #pragma scheduling invalid_target
 /* Register a dispatch sub-object by appending it to the second listener list
- * (lbl_8043870C); removeFromSecondDispatchList removes it again. */
+ * (sDispatchList2); removeFromSecondDispatchList removes it again. */
 void fn_801D0800(s32 listener) {
-    DispatchList* list = lbl_8043870C;
+    DispatchList* list = sDispatchList2;
     s32* items = (s32*)list->items;
     int count = list->count++;
     items[count] = listener;
 }
 
-/* Take one listener out of the second listener list (lbl_8043870C), the
+/* Take one listener out of the second listener list (sDispatchList2), the
  * counterpart of fn_801D0800, which appends to it.  Objects register the
  * dispatch sub-object inside them (their +4, +0xC, +0x23C, ...) here so the
  * walkers further down this file can call one of its virtual functions for
@@ -206,7 +206,7 @@ void removeFromSecondDispatchList(void *listener) {
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
-/* Notify every listener in the second listener list (lbl_8043870C): call the first
+/* Notify every listener in the second listener list (sDispatchList2): call the first
    virtual function of each entry's dispatch sub-object, with the notifier's own
    sub-object as its argument.  fn_801D0934, fn_801D09A8 and fn_801D0A24 walk the
    same list for the three virtual functions after this one. */
@@ -218,8 +218,8 @@ extern "C" void fn_801D08C0(void *notifier) {
     int i;
     i = 0;
     offset = 0;
-    while (i < lbl_8043870C[0].count) {
-        void *obj = *(void **)((char *)lbl_8043870C[0].items + offset);
+    while (i < sDispatchList2[0].count) {
+        void *obj = *(void **)((char *)sDispatchList2[0].items + offset);
         ((Listener *)obj)->notify(notifier);
         offset += 4;
         i++;
@@ -231,7 +231,7 @@ extern "C" void fn_801D08C0(void *notifier) {
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
-/* Notify every listener in the second listener list (lbl_8043870C): call virtual
+/* Notify every listener in the second listener list (sDispatchList2): call virtual
  * slot 1 of each entry's dispatch sub-object with the notifier's sub-object. */
 extern "C" void fn_801D0934(void *notifier) {
     struct Listener {
@@ -242,8 +242,8 @@ extern "C" void fn_801D0934(void *notifier) {
     int i;
     i = 0;
     offset = 0;
-    while (i < lbl_8043870C[0].count) {
-        void *obj = *(void **)((char *)lbl_8043870C[0].items + offset);
+    while (i < sDispatchList2[0].count) {
+        void *obj = *(void **)((char *)sDispatchList2[0].items + offset);
         ((Listener *)obj)->notify(notifier);
         offset += 4;
         i++;
@@ -253,7 +253,7 @@ extern "C" void fn_801D0934(void *notifier) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-/* Notify every listener in the second listener list (lbl_8043870C): call virtual
+/* Notify every listener in the second listener list (sDispatchList2): call virtual
  * slot 2 of each entry's dispatch sub-object with the notifier's own sub-object
  * and the vehicle's slot in the per-object table.  postObstacleEventForVehicle does this for a
  * truck whose scene-object tag is one of the four soevent vehicles, passing its
@@ -270,15 +270,15 @@ extern "C" void fn_801D09A8(void *notifier, void *eventData) {
     int i;
     i = 0;
     offset = 0;
-    while (i < lbl_8043870C[0].count) {
-        void *listener = *(void **)((char *)lbl_8043870C[0].items + offset);
+    while (i < sDispatchList2[0].count) {
+        void *listener = *(void **)((char *)sDispatchList2[0].items + offset);
         ((Listener *)listener)->onEvent(notifier, eventData);
         offset += 4;
         i++;
     }
 }
 #pragma cplusplus on
-/* Notify every listener in the second listener list (lbl_8043870C): call virtual
+/* Notify every listener in the second listener list (sDispatchList2): call virtual
  * slot 3 on each entry's dispatch sub-object with the notifier and event data. */
 extern "C" void fn_801D0A24(void *notifier, void *eventData) {
     struct Listener {
@@ -291,8 +291,8 @@ extern "C" void fn_801D0A24(void *notifier, void *eventData) {
     int i;
     i = 0;
     offset = 0;
-    while (i < lbl_8043870C[0].count) {
-        void *listener = *(void **)((char *)lbl_8043870C[0].items + offset);
+    while (i < sDispatchList2[0].count) {
+        void *listener = *(void **)((char *)sDispatchList2[0].items + offset);
         ((Listener *)listener)->notifyEvent(notifier, eventData);
         offset += 4;
         i++;
