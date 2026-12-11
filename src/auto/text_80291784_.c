@@ -171,7 +171,7 @@ void fn_802919AC(void *list) {
 }
 #pragma push
 #pragma processor 750
-void setupSunFlare(void) {
+/* Set up the global sun-flare settings (lbl_804B4010): read the "sun" param query's "radius" (default lbl_805644A0), register the burst texture, allocate a depth query with the fade step, and store the radius. */ void setupSunFlare(void) {
 #define querySun  gSunQueryKey
 #define keyRadius lbl_8055C938
 #define kBurstTex lbl_80349158
