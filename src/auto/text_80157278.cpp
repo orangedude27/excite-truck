@@ -4604,7 +4604,7 @@ extern "C" s32 fn_8015E88C(void *container) {
 #pragma scheduling on
 
 #pragma scheduling on
-extern "C" s32 fn_8015E910(void *arg0, s32 arg1) {
+extern "C" s32 anyChildHandles(void *arg0, s32 arg1) {
     /* Return 1 if any object in the container's array handles arg1 via slot v14 (vtable +0x40). */
     // Note: v14 selects the target's virtual slot at vtable offset 0x40.
     struct Entry {
