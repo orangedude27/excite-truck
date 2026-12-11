@@ -2199,7 +2199,7 @@ extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 #pragma scheduling on
 int fn_801CEA6C(void *obj, int value) {
-    /* Integer twin of fn_801CEBD8: `obj` holds up to three stat records, a primary
+    /* Integer twin of trySetFloatStatOverride: `obj` holds up to three stat records, a primary
      * one at +0x0 and two optional ones at +0x8 and +0xC.  `value` has to beat the
      * primary record's current value, and is then stored into that record as its
      * override; every optional record that is set has to accept `value` too.
@@ -2256,7 +2256,7 @@ void fn_801CEB94(void *arg0) {
 }
 
 /* Check/apply a float value against up to three handles stored at +0x0, +0x8, +0xC: requires +0x0 to pass evaluateFloatStat, applies fn_8001BF0C to it, and optional handles at +0x8/+0xC must also pass evaluateFloatStat when non-null. */
-s32 fn_801CEBD8(void *obj, f32 value) {
+s32 trySetFloatStatOverride(void *obj, f32 value) {
     s32 primaryHandle = *(s32 *)obj;
     if (((s32 (*)(s32, f32))evaluateFloatStat)(primaryHandle, value) == 0) goto fail;
     fn_8001BF0C(primaryHandle, value);
