@@ -6,7 +6,7 @@ extern int Abend_Log(const char *, ...);
 int fn_80128668();
 int releaseValueFile();
 int fn_80128658(int);
-int fn_80139B70(int, float, float);
+int pointInPolygon(int, float, float);
 extern int lbl_8055E138; /* the resource table getQuietValueFile opened (fn_8013A074 closes it) */
 extern int lbl_8055E13C; /* the source that table was opened from (getResourceValue's fallback lookup) */
 extern __declspec(section ".data") unsigned char lbl_8042F7C0; /* the path it was opened from, as text */
@@ -117,16 +117,16 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
 #pragma cplusplus reset
 #pragma scheduling on
 /* Test whether the point whose x/y coordinates live at +0x60/+0x68 of point
- * lies inside the polygon (the crossing test itself is fn_80139B70). */
+ * lies inside the polygon (the crossing test itself is pointInPolygon). */
 void fn_80139B5C(void *point, int polygon) {
     volatile float *coords = (volatile float *)((char *)point + 0x60);
     float x = coords[0];
     float y = coords[2];
-    fn_80139B70(polygon, x, y);
+    pointInPolygon(polygon, x, y);
 }
 
 extern const float lbl_80561410;
-int fn_80139B70(int arg0, float arg1, float arg2)
+int pointInPolygon(int arg0, float arg1, float arg2)
 {
   volatile float *p;
   int count;
@@ -303,7 +303,7 @@ int pointInContainer(void *container, float x, float y) {
     int i = 0;
     int offset = 0;
     while (i < *(int *)((char *)container + 8)) {
-        if (fn_80139B70(*(int *)(*(int *)((char *)container + 4) + offset), x, y) != 0)
+        if (pointInPolygon(*(int *)(*(int *)((char *)container + 4) + offset), x, y) != 0)
             return 1;
         offset += 4;
         i++;

@@ -669,7 +669,7 @@ extern "C" s32 fn_80156C60(void *config, s32 index) {
 }
 
 extern "C" void* getRegisteredObject(s32);
-extern "C" s32 fn_80139B70(s32, f32, f32);
+extern "C" s32 pointInPolygon(s32, f32, f32);
 extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" f32 randFloatInRange(s32, s32, s32, f32, f32);
 extern "C" f32 fn_801B306C(void);
@@ -694,7 +694,7 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
             f32 a = *(f32 *)((u8 *)r29 + 0x60);
             f32 b = *(f32 *)((u8 *)r29 + 0x68);
             s32 elem = *(s32 *)(*(u8 **)((u8 *)self + 0x90) + offset);
-            if (fn_80139B70(elem, a, b)) {
+            if (pointInPolygon(elem, a, b)) {
                 found = 1;
                 goto check;
             }

@@ -13,7 +13,7 @@ extern void DrawList_endMeshPass(void);
 
 extern void *boostMan;
 extern void *getRegisteredObject();
-extern s32 fn_80139B70(s32, f32, f32);
+extern s32 pointInPolygon(s32, f32, f32);
 typedef struct Vec_801E1048 { f32 x, y, z; } Vec_801E1048;
 typedef struct { float x, y; } Vec2_801E;
 
@@ -579,7 +579,7 @@ s32 fn_801E1048(void) {
                 found = 0;
                 {
                     s32 id = *(s32 *)(*(u8 **)(obj + 0x7C) + offset);
-                    if (id != 0 && fn_80139B70(id, v.x, v.z) != 0)
+                    if (id != 0 && pointInPolygon(id, v.x, v.z) != 0)
                         found = 1;
                 }
                 if (found != 0)
