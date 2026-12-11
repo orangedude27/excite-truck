@@ -4812,20 +4812,20 @@ f32 fn_8015454C(void) {
 }
 
 /* BetaRace: log and copy each car's race score into the results buffer. */
-void fillBetaRaceResults(s32 raceData, void *results) {
-    s32 *carEntry;
-    s32 i;
-    s32 *resultEntry = (s32 *)results;
+/* BetaRace: log each car's race score ("  car %d scored %d") and copy it into the competitor results buffer (car records 0xC0 apart, result rows 0x14 apart). */ void fillBetaRaceResults(s32 raceBase, void *results) {
+    s32 *carRec;
+    s32 carIdx;
+    s32 *resultRec = (s32 *)results;
 
     competitorResultTableThunk();
     Abend_Log(strBetaRaceFillResults);
-    carEntry = (s32 *)(raceData + 0x9E4);
-    for (i = 0; i < gCarCount; i++) {
-        s32 score = *(s32 *)((u8 *)carEntry + 0x90);
-        *(s32 *)((u8 *)resultEntry + 0x18) = score;
-        Abend_Log(strCarScored, i, score);
-        carEntry = (s32 *)((u8 *)carEntry + 0xC0);
-        resultEntry = (s32 *)((u8 *)resultEntry + 0x14);
+    carRec = (s32 *)(raceBase + 0x9E4);
+    for (carIdx = 0; carIdx < gCarCount; carIdx++) {
+        s32 score = *(s32 *)((u8 *)carRec + 0x90);
+        *(s32 *)((u8 *)resultRec + 0x18) = score;
+        Abend_Log(strCarScored, carIdx, score);
+        carRec = (s32 *)((u8 *)carRec + 0xC0);
+        resultRec = (s32 *)((u8 *)resultRec + 0x14);
     }
 }
 
