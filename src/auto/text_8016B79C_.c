@@ -75,7 +75,7 @@ extern void formatTenthsTime(void *, s32, f32);
 extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern void setUiTextRaw(void *, const char *, const char *, ...);
 extern void fn_8016A438(void);
-extern char lbl_8033072C[];
+extern char sObjectFileName[];
 extern char lbl_803308A0[];
 extern f32 lbl_80561980;
 extern f32 lbl_80561998;
@@ -1046,7 +1046,7 @@ extern "C" s32 countObjectFileEntries(void *unused, void *namedObject) {
     };
     char nameBuffer[0x1E];
     s32 nameCount = 0;
-    boundedSprintf(nameBuffer, 0x1E, lbl_8033072C);
+    boundedSprintf(nameBuffer, 0x1E, sObjectFileName);
     while (((Obj *)namedObject)->v1(nameBuffer) != 0) {
         nameCount++;
         boundedSprintf(nameBuffer, 0x1E, lbl_803308A0, nameCount);
@@ -1061,7 +1061,7 @@ void fn_8016CE94(void *object, f32 value) {
 }
 
 extern f32 lbl_80561980;
-extern char lbl_8033072C[];
+extern char sObjectFileName[];
 extern char lbl_803308A0[];
 /* Initialize one 16-byte ring-set entry: store its index, run the allocator
  * bookkeeping hook, reset its float value (lbl_80561980 is 0.0f) at +0xC,
@@ -3419,7 +3419,7 @@ u8 fn_80170E90(void *entry) { return *(u8 *)((u8 *)entry + 8); }
 
 extern char gRingChallengeStrings[];
 extern char lbl_80330AEC[];
-extern char lbl_8033072C[];
+extern char sObjectFileName[];
 extern char lbl_803308A0[];
 extern f32 lbl_80561980;
 extern void Abend_Panic(const char *, ...);
