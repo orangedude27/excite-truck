@@ -24,7 +24,7 @@ extern void* fn_802090B4(void);
 extern signed long Abend_Panic(const char*, ...);
 extern signed long getCameraSubject(signed long);
 extern signed long fn_80206570(signed long);
-extern signed long fn_8020835C(void *);
+extern signed long SoundMgr_sortPositionalClasses(void *);
 extern signed long fn_8020815C(void *);
 extern int __cntlzw(unsigned int);
 
@@ -302,7 +302,7 @@ void fn_80207F34(void *arg0);
 typedef struct SlotLimits { signed long total; signed long lim[9]; signed long pad; } SlotLimits;
 
 /* SoundManager per-frame update: run the audibility pass (fn_802067C8) over
- * every tracked sound, flush the queued mix values (fn_8020835C/fn_80207F34),
+ * every tracked sound, flush the queued mix values (SoundMgr_sortPositionalClasses/fn_80207F34),
  * run each sound's own update (Sound3D_update), then finish with
  * fn_8020815C/SoundMgr_removeFinishedSounds. */
 void SoundMgr_refreshSounds(void *soundMgr) {
@@ -328,7 +328,7 @@ void SoundMgr_refreshSounds(void *soundMgr) {
         byteOffset += 4;
         ++index;
     }
-    fn_8020835C(soundMgr);
+    SoundMgr_sortPositionalClasses(soundMgr);
     fn_80207F34(soundMgr);
     index = 0;
     byteOffset = 0;
@@ -675,7 +675,7 @@ typedef struct SndClassList {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-/* Re-sort the five positional soundclass lists in place by priority (engine, tyre squeal, crash, engine start, wind); the 2D classes are left alone and an out-of-range class aborts with a fatal report. */ signed long fn_8020835C(void *soundMgr) {
+/* Re-sort the five positional soundclass lists in place by priority (engine, tyre squeal, crash, engine start, wind); the 2D classes are left alone and an out-of-range class aborts with a fatal report. */ signed long SoundMgr_sortPositionalClasses(void *soundMgr) {
     /* Re-sort the object list of every positional sound class - engine, tyre
      * squeal, crash, engine start and wind, the ones SoundMgr_isPositionalClass says may be
      * voiced in 3D - so the ones the comparator ranks highest come first; the
