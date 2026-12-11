@@ -10,7 +10,7 @@ extern void fn_802C2914(void *);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_8055FAB8;
-extern int lbl_804C00D4;
+extern int sTreeVolumeList;
 extern void *lbl_8055FABC;
 int fn_8012C33C(void);
 extern float lbl_80564D14;
@@ -440,7 +440,7 @@ __declspec(section ".sdata") extern const char lbl_8055CF58[];
 __declspec(section ".sdata") extern const char lbl_8055CF60[];
 extern float halfExtentScale;
 __declspec(section ".data") extern int lbl_8034AB38;
-__declspec(section ".data") extern int lbl_804C00D4;
+__declspec(section ".data") extern int sTreeVolumeList;
 extern void *fn_802BC4D4(void *);
 #pragma push
 #pragma scheduling invalid_target
@@ -484,9 +484,9 @@ extern "C" void fn_802BCBDC(void) {
     half = halfExtentScale;
     for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)lbl_8055FAB4)[3])(lbl_8055FAB4, i)) != 0; i++) {
         if (((int (*)(void *))fn_802BC3DC)(item) != 0) {
-            count = *(int *)((char *)&lbl_804C00D4 + 4);
-            entry = *(char **)&lbl_804C00D4 + count * 0x60;
-            *(int *)((char *)&lbl_804C00D4 + 4) = count + 1;
+            count = *(int *)((char *)&sTreeVolumeList + 4);
+            entry = *(char **)&sTreeVolumeList + count * 0x60;
+            *(int *)((char *)&sTreeVolumeList + 4) = count + 1;
             *(void **)entry = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, lbl_8055CF40);
             *(void **)(entry + 4) = ((void *(*)(void *, const char *))(*(void ***)item)[23])(item, rdata + 0x38);
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x44);
@@ -542,11 +542,11 @@ extern "C" void finalizeTreeVolumes(void) {
     int offset;
     int i;
     void *file;
-    int *count = (int *)((char *)&lbl_804C00D4 + 4);
+    int *count = (int *)((char *)&sTreeVolumeList + 4);
     i = 0;
     offset = 0;
     for (; i < *count; i++) {
-        entry = *(char **)&lbl_804C00D4 + offset;
+        entry = *(char **)&sTreeVolumeList + offset;
         fn_802BCFB0((int *)(entry + 0x58));
         releaseTextureRef(*(int *)(entry + 0x20));
         MRModel_ReleaseResource(*(int *)(entry + 0x18));
@@ -678,9 +678,9 @@ int fn_802BD210(void *arg0)
         register void *zero = 0;
         register int offset = 0;
         register int index = 0;
-        while (index < (*((int *) (((char *) (&lbl_804C00D4)) + 4))))
+        while (index < (*((int *) (((char *) (&sTreeVolumeList)) + 4))))
         {
-          register char *entry = (*((char **) (&lbl_804C00D4))) + offset;
+          register char *entry = (*((char **) (&sTreeVolumeList))) + offset;
           const char *name = *((const char **) entry);
           void *descriptor = fn_802BD194((void *) lbl_8055FAB8, name);
           if (descriptor != 0)
@@ -1169,7 +1169,7 @@ void fn_802DC8B4(void);
 void DrawList_RestoreNormalMode(void);
 void fn_802DBECC(void);
 
-/* One "tree-volume" entry of the list at lbl_804C00D4 (fn_802BCBDC fills one in
+/* One "tree-volume" entry of the list at sTreeVolumeList (fn_802BCBDC fills one in
  * per tree-volume item, fn_802BD210 hangs the treelist.trl wrapper on it at
  * +0x58).  The CPU-light pass reads the far model's light handle (+0x1C) and
  * texture set (+0x20), that model's level (+0x24) and the wrapper (+0x58). */
@@ -1251,7 +1251,7 @@ struct TreeGroup {
 #define kZero              lbl_80564D14 /* 0.0f */
 #define kOne               lbl_80564D18 /* 1.0f */
 #define kFadeRange         lbl_80564D4C /* 50.0f */
-#define treeList           lbl_804C00D4 /* { char *entries; int count; } of TreeVolume records */
+#define treeList           sTreeVolumeList /* { char *entries; int count; } of TreeVolume records */
 #define lightCount         lbl_8055FAA8 /* debug counter "tree-count" */
 #define lightCost          lbl_8055FAAC /* debug counter "tree-tri-count" */
     /* CPU-light pass over the tree list: for every tree volume that has a
@@ -1420,9 +1420,9 @@ static inline int mapBlockContains(void *p, char *block) {
 }
 
 void *findMapObjectById(void *arg0) {
-    int count = *(int *)((char *)&lbl_804C00D4 + 4);
+    int count = *(int *)((char *)&sTreeVolumeList + 4);
     int found;
-    char *entry = *(char **)&lbl_804C00D4;
+    char *entry = *(char **)&sTreeVolumeList;
     int i;
     unsigned *item;
     for (i = 0; i < count; i++, entry += 0x60) {
@@ -1505,10 +1505,10 @@ void queryNearbyMapMeshes(void *position, float (*meshCallback)(int, int, int, s
 
 }
 #pragma pop
-extern int lbl_804C00D4;
+extern int sTreeVolumeList;
 #pragma push
 #pragma use_lmw_stmw off
-/* Sum fn_802BD0C8 over each 0x60-byte entry in the list at lbl_804C00D4. */
+/* Sum fn_802BD0C8 over each 0x60-byte entry in the list at sTreeVolumeList. */
 int fn_802BE1D8(void) {
     int entryOffset;
     int total;
@@ -1516,20 +1516,20 @@ int fn_802BE1D8(void) {
     total = 0;
     index = 0;
     entryOffset = 0;
-    while (index < *(int *)((char *)&lbl_804C00D4 + 4)) {
-        total += fn_802BD0C8(*(char **)&lbl_804C00D4 + entryOffset);
+    while (index < *(int *)((char *)&sTreeVolumeList + 4)) {
+        total += fn_802BD0C8(*(char **)&sTreeVolumeList + entryOffset);
         entryOffset += 0x60;
         index++;
     }
     return total;
 }
 #pragma pop
-/* Calls fn_802BD0F4 for each 0x60-byte entry in the global list at lbl_804C00D4. */
+/* Calls fn_802BD0F4 for each 0x60-byte entry in the global list at sTreeVolumeList. */
 void fn_802BE244(void) {
     int entryOffset = 0;
     int index = 0;
-    while (index < *(int *)((char *)&lbl_804C00D4 + 4)) {
-        fn_802BD0F4(*(char **)&lbl_804C00D4 + entryOffset);
+    while (index < *(int *)((char *)&sTreeVolumeList + 4)) {
+        fn_802BD0F4(*(char **)&sTreeVolumeList + entryOffset);
         entryOffset += 0x60;
         index++;
     }
@@ -1581,7 +1581,7 @@ extern "C" void fn_802BD814(void)
   float constant14;
   float new_var;
   float constant18;
-  DrawEntriesBD814 *entries = (DrawEntriesBD814 *) (&lbl_804C00D4);
+  DrawEntriesBD814 *entries = (DrawEntriesBD814 *) (&sTreeVolumeList);
   float constant38;
   float constant34;
   float transform[12];

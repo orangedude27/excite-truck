@@ -8,20 +8,20 @@ extern void fn_802BE30C(void);
 #pragma small_data off
 extern int lbl_804C00C8[];
 #pragma pop
-extern int lbl_804C00D4[];
+extern int sTreeVolumeList[];
 extern unsigned char lbl_8055FAA0;
 # pragma scheduling invalid_target
 # pragma opt_propagation off
 # pragma opt_dead_assignments off
 /* Static initializer: constructs lbl_8055FAA0, initializes the global object
- * record at lbl_804C00D4, and registers its destroying destructor fn_802BE30C
+ * record at sTreeVolumeList, and registers its destroying destructor fn_802BE30C
  * with the global destructor chain (lbl_804C00C8). */
 void fn_802BE2B4(void) {
     fn_8000D838(&lbl_8055FAA0);
-    lbl_804C00D4[0] = (int)((char *)lbl_804C00D4 + 12);
-    lbl_804C00D4[2] = 0x10;
-    lbl_804C00D4[1] = 0;
-    __register_global_object((void *)lbl_804C00D4, (void *)fn_802BE30C, (void *)&lbl_804C00C8[0]);
+    sTreeVolumeList[0] = (int)((char *)sTreeVolumeList + 12);
+    sTreeVolumeList[2] = 0x10;
+    sTreeVolumeList[1] = 0;
+    __register_global_object((void *)sTreeVolumeList, (void *)fn_802BE30C, (void *)&lbl_804C00C8[0]);
 }
 # pragma opt_dead_assignments reset
 # pragma opt_propagation reset
