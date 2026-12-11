@@ -72,7 +72,7 @@ extern char lbl_8033BD3C[];
 extern char soundDashTag[];
 extern char lbl_8055B4C0[8];
 extern char lbl_8055B4C8[8];
-extern "C" void *fn_80206BF8(int, void*);
+extern "C" void *allocSound3DPoolObject(int, void*);
 extern int lbl_8055ED80;
 extern float lbl_805631F8;
 extern "C" void *fn_80208994(int, int, int, float);
@@ -683,7 +683,7 @@ extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
 #pragma scheduling on
 #pragma dont_inline reset
 /* Sound module: empty entry point that does nothing.  It sits just ahead of
- * the Sound3D object-pool helpers -- fn_80206BF8 lazily builds the pool and
+ * the Sound3D object-pool helpers -- allocSound3DPoolObject lazily builds the pool and
  * takes an object from it, fn_80206C70 hands one back and tears the pool down
  * when its use count lbl_8055ED8C reaches zero -- so it is the third slot of
  * that little allocator interface (an "initialize"/"reserve" step) left
@@ -696,7 +696,7 @@ extern "C" void fn_80206BF4(void) {
 /* Lazily allocates/initializes the Sound3D pool (lbl_8055ED90, tag lbl_8033BD3C
    "Sound3D::pool") on first use, then takes an object from it via fn_8012A2D8
    and increments the use count lbl_8055ED8C on success. */
-extern "C" void *fn_80206BF8(int unused0, void *unused1) {
+extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
     void *pool;
     (void)unused0;
     (void)unused1;
@@ -1106,7 +1106,7 @@ extern "C" void *createSound3D(int arg0, int arg1, int arg2, int arg3) {
      * lbl_8055B4C0 "Sound3D"); if initialization yields no inner handle at
      * +0xC, destroy and return NULL. */
     struct Callback { virtual ~Callback(); };
-    void *obj = fn_80206BF8(0x78, lbl_8055B4C0);
+    void *obj = allocSound3DPoolObject(0x78, lbl_8055B4C0);
     if (obj != 0)
         obj = initSound3D(obj, arg0, arg1, arg2, arg3);
     if (obj != 0 && *(int *)((char *)obj + 0xC) == 0) {
