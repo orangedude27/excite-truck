@@ -21,12 +21,11 @@ void *fn_8012A13C(void *self, int name, int count, int blockSize) {
 }
 extern s32 fn_801284E8(s32, s32);
 extern void objectPoolRebuildFreeList(void *);
-s32 objectPoolInit(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userBuffer) {
+s32 objectPoolInit(void *pool, s32 name, s32 count, s32 blockSize, s32 userBuffer) {
     #pragma scheduling invalid_target
-    u8 *base = (u8 *)thisPool;
-    s32 buffer;
-    /* Initialize a fixed-size block pool: set its empty-panic/user-buffer flags, name, block size and count;
-     * allocate the backing storage (or use a caller-supplied one), seed the free list, and panic if none. */
+    u8 *base = (u8 *)pool;
+    s32 blockBuffer;
+    /* Initialize a fixed-size block pool: set the panic-when-empty/user-buffer flags, name, block size and count, take the caller's buffer or allocate count*blockSize, seed the free list, and panic if allocation fails. */
     *(u8 *)(base + 5) = (u8)(userBuffer != 0);
     *(u8 *)(base + 4) = 1;
     *(s32 *)(base + 0x14) = blockSize;
@@ -37,9 +36,9 @@ s32 objectPoolInit(void *thisPool, s32 name, s32 count, s32 blockSize, s32 userB
     } else {
         *(s32 *)(base + 0xC) = userBuffer;
     }
-    buffer = *(s32 *)(base + 0xC);
-    if (buffer != 0) {
-        *(s32 *)(base + 0x10) = buffer;
+    blockBuffer = *(s32 *)(base + 0xC);
+    if (blockBuffer != 0) {
+        *(s32 *)(base + 0x10) = blockBuffer;
         objectPoolRebuildFreeList(base);
         return;
     }
