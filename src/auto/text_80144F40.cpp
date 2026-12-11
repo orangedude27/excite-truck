@@ -2532,7 +2532,7 @@ extern "C" void fn_80148324(void *obj, s32 name) {
     findArtEntry(name, *(s32 *)((u8 *)obj + 0x2C), obj);
 }
 
-/* Find a 0x28-byte table entry by case-insensitively matching its name string. */
+/* Find a 0x28-byte tabular-art entry (ArtEntry) in the table by case-insensitively matching its name string. */
 extern "C" void *findArtEntry(s32 entryName, s32 artTable, void *owner) {
     s32 offset = 0;
     s32 i = 0;
