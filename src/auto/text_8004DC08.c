@@ -548,7 +548,7 @@ void __ESRelaunchTitle(void) {
     }
 }
 
-#pragma scheduling 604
+#pragma scheduling 603
 void fn_8004E538(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 *hdr;
     s32 *params;
