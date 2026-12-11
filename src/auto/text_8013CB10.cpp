@@ -235,7 +235,7 @@ extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
 extern "C" void fn_802049DC(const char *, void *, f32, f32, f32);
 extern "C" char lbl_80559D20;
-extern "C" void *fn_8013E6E4(void *arg0);
+extern "C" void *initItemRecordDefaults(void *arg0);
 extern "C" void fn_8002F30C(void *, s32, s32, void (*)(), void (*)());
 extern "C" void *fn_801F181C(void *, const char *, void *, void *);
 extern "C" void initTimeBonusParams(void *, void *);
@@ -892,7 +892,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     s32 n = *(s32 *)(src + 0x3E0);
     lbl_8055E1C0 = (s32)self;
     *(s32 *)(self + 0xBC) = n;
-    *(void **)(self + 0xB8) = constructNewArray(operatorNewArray(n * 0x12C + 0x10, base + 0x78), (void (*)())fn_8013E6E4, 0, 0x12C, n);
+    *(void **)(self + 0xB8) = constructNewArray(operatorNewArray(n * 0x12C + 0x10, base + 0x78), (void (*)())initItemRecordDefaults, 0, 0x12C, n);
     *(s32 *)(self + 0x130) = 0;
     for (s32 off = 0, i = 0; i < *(s32 *)(self + 0xBC); src += 0x78, off += 0x12C, i++) {
         *(bool *)((u8 *)(*(void **)(self + 0xB8)) + off + 0x118) = (*(s32 *)(src + 0x20) == 0x50);
@@ -1498,7 +1498,7 @@ struct TimeBonusParams {
 #pragma push
 #pragma processor 750
 /* Initialize this object's float scale/weight fields (0x98..0xD8) to their default values. */
-extern "C" void *fn_8013E6E4(void *self) {
+extern "C" void *initItemRecordDefaults(void *self) {
     setFloatField((u8 *)self + 0x98, 1.0f);
     setFloatField((u8 *)self + 0xA0, 1.25f);
     setFloatField((u8 *)self + 0xA8, 1.25f);
