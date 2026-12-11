@@ -37,6 +37,7 @@ typedef struct ControlInfo {
     int unk0;
     char *name;
 } ControlInfo;
+#define NUM_CONTROL_INFOS 0x1D
 
 extern void setStringOption(int, int, void *);
 extern void loadControlBinding(const char *, int, int);
