@@ -28,7 +28,7 @@ void *createPanel(void)
   extern int fn_801C1BA4(int, int, int, void *, int);
   extern int lbl_8055A948;
   extern char sPanelVtable[];
-  extern char lbl_80437D48[];
+  extern char sPanelList[];
   extern int sPanelCount;
   void *p = fn_801284F8(0x278, &lbl_8055A948);
   if (p != 0)
@@ -39,9 +39,9 @@ void *createPanel(void)
     *((int *) (((char *) p) + 0x1EC)) = 0;
     *((int *) (((char *) p) + 0x1F0)) = -1;
     index = sPanelCount;
-    *((void **) (lbl_80437D48 + (index * 4))) = p;
+    *((void **) (sPanelList + (index * 4))) = p;
     sPanelCount = ++index;
-    *((int *) (((char *) p) + 0x214)) = fn_801C1BA4(4, 6, 2, lbl_80437D48, index);
+    *((int *) (((char *) p) + 0x214)) = fn_801C1BA4(4, 6, 2, sPanelList, index);
   }
   return p;
 }
@@ -88,7 +88,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern float lbl_805628B8;
   extern char s_floatEpsilon[];
   extern long long lbl_802F98D0[];
-  extern char lbl_80437D48[];
+  extern char sPanelList[];
   extern int sPanelCount;
   struct 
   {
@@ -122,14 +122,14 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   {
     struct SearchCtx { void **ptr; int cnt; } sc;
     int i;
-    sc.ptr = (void **) lbl_80437D48;
+    sc.ptr = (void **) sPanelList;
     sc.cnt = sPanelCount;
     for (i = 0; i < sc.cnt; i++)
     {
       void *obj = *sc.ptr;
       if ((*((int *) (((char *) obj) + 0x1EC))) == 0)
       {
-        found = ((void **) lbl_80437D48)[i];
+        found = ((void **) sPanelList)[i];
         break;
       }
       sc.ptr++;
@@ -139,12 +139,12 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   if (found == 0)
   {
     float f0val;
-    float f1val = *((float *) (((char *) ((void **) lbl_80437D48)[0]) + 0x218));
-    found = ((void **) lbl_80437D48)[0];
+    float f1val = *((float *) (((char *) ((void **) sPanelList)[0]) + 0x218));
+    found = ((void **) sPanelList)[0];
     {
       struct SearchCtx { void **ptr; int cnt; } sc;
       int j;
-      sc.ptr = (void **) lbl_80437D48;
+      sc.ptr = (void **) sPanelList;
       sc.cnt = sPanelCount;
       for (j = 0; j < sc.cnt; j++)
       {
