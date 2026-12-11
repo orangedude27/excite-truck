@@ -480,24 +480,24 @@ extern f32 sCurrentGameTime;
 
 #pragma push
 #pragma processor 750
-void fillRandomEventSchedule(void *arg0) {
+/* Fill the object's 8-entry schedule at +0xE4 ({float time, int value} pairs) with random times between its min/max interval (+0xDC/+0xE0) and the values of its keyed table (+0x04, count at +0x08) taken round-robin. */ void fillRandomEventSchedule(void *scheduler) {
     /* Sample 8 values into the output buffer using modulo-indexed data and a base plus interpolated offset. */
-    s32 sampledValue;
-    void *out = arg0;
-    s32 count = 0;
-    register f32 base = sCurrentGameTime;
+    s32 sampleValue;
+    void *out = scheduler;
+    s32 slot = 0;
+    register f32 startTime = sCurrentGameTime;
     do {
-        s32 divisor = ((s32 *)arg0)[2];
-        s32 *data = (s32 *)((s32 *)arg0)[1];
-        s32 index = count % divisor;
-        f32 angle1 = ((f32 *)arg0)[0xDC / 4];
-        f32 angle2 = ((f32 *)arg0)[0xE0 / 4];
-        sampledValue = data[index * 2];
-        ((f32 *)out)[0xE4 / 4] = base + randFloatInRange(4, divisor, (s32)(long)data, angle1, angle2);
-        *(s32 *)((u8 *)out + 0xE8) = sampledValue;
+        s32 entryCount = ((s32 *)scheduler)[2];
+        s32 *samples = (s32 *)((s32 *)scheduler)[1];
+        s32 sampleIndex = slot % entryCount;
+        f32 minDelay = ((f32 *)scheduler)[0xDC / 4];
+        f32 maxDelay = ((f32 *)scheduler)[0xE0 / 4];
+        sampleValue = samples[sampleIndex * 2];
+        ((f32 *)out)[0xE4 / 4] = startTime + randFloatInRange(4, entryCount, (s32)(long)samples, minDelay, maxDelay);
+        *(s32 *)((u8 *)out + 0xE8) = sampleValue;
         out = (u8 *)out + 8;
-        count++;
-    } while ((u32)count < 8);
+        slot++;
+    } while ((u32)slot < 8);
 }
 #pragma pop
 void fn_801569FC(void) {
