@@ -519,7 +519,7 @@ void WPADiCreateKeyFor3rd(s32 chan)
     OSRestoreInterrupts(enable);
 }
 
-void WPADiDecode(s32 chan, void* p_buf, u16 len, u16 offset)
+/* Decrypt len report bytes in place: XOR with the control block's XOR table byte, then add its additive table byte, both indexed from offset. */ void WPADiDecode(s32 chan, void* p_buf, u16 len, u16 offset)
 {
     WPADCB* p_wpd = _wpdcb[chan];
     u8 idx;
