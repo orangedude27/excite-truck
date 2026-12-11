@@ -755,8 +755,10 @@ void shutdownArtSetRecords(void) {
     s32 offset = 0;
     s32 i = 0;
 
-    /* Release all active gArtSetRecords records and clear the count. Each
-     * 0x1C-byte record stores a handle at +8 and a resource at +0xC. */
+    /* Release every active gArtSetRecords record's art set and texture handle,
+     * then clear the count. Each 0x1C-byte record stores a texture handle at
+     * +8 (-1 when the entry uses an art set instead) and an art set resource
+     * at +0xC. */
     while (i < *(s32 *)(gArtSetRecords + 4)) {
         void *resource = *(void **)(*(u8 **)gArtSetRecords + offset + 0xC);
         if (resource != 0) {
