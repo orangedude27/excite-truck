@@ -11,7 +11,7 @@ extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" s32 activeAnimCount;
 extern "C" const char sKeyDropHeight[];
-extern "C" const f32 lbl_80562FF8;
+extern "C" const f32 sOneInchInMeters;
 extern "C" {
 __declspec(section ".sdata") extern const char lbl_8055B3B8[];
 __declspec(section ".sdata") extern const char lbl_8055B3C0[];
@@ -520,7 +520,7 @@ extern "C" void initPlacedObjectDropHeight(void *arg0, void *arg1) {
     f32 value;
     if (*(s8 *)(obj + 0x61) != 0) {
         temp = -*(f32 *)((u8 *)MRModel_LoadModel(obj + 0x61) + 0x34);
-        value = lbl_80562FF8 + temp;
+        value = sOneInchInMeters + temp;
         *(f32 *)(obj + 0x28) = value;
         MRModel_ReleaseResource(temp);
     } else {
@@ -695,7 +695,7 @@ extern "C" s32 MRModel_LoadModel(void *);
 extern "C" s32 MRModel_ReleaseResource(f32);
 extern "C" void fn_80128668(void);
 extern "C" const char sKeyDropHeight[];
-extern "C" const f32 lbl_80562FF8;
+extern "C" const f32 sOneInchInMeters;
 extern "C" s32 fn_801F80FC(const char *typeName) {
     /* Non-zero when typeName names the "composite" resource type (case-insensitive). */
     return stricmp(typeName, lbl_8033B00C) == 0;
