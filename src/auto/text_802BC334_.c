@@ -432,7 +432,7 @@ extern int addTreeClass(void *);
 extern float PSVECMag(const Vec *);
 extern void PSVECNormalize(const Vec *, Vec *);
 extern int lbl_8034AB38;
-extern void *lbl_8055FAB4;
+extern void *sTreeValueFile;
 __declspec(section ".sdata") extern const char lbl_8055CF40[];
 __declspec(section ".sdata") extern const char lbl_8055CF48[];
 __declspec(section ".sdata") extern const char lbl_8055CF50[];
@@ -478,11 +478,11 @@ extern "C" void fn_802BCBDC(void) {
     void *value;
 
     list = callOneArgThunk(getQuietValueFile, rdata + 0x28);
-    lbl_8055FAB4 = list;
+    sTreeValueFile = list;
     if (!list)
         return;
     half = halfExtentScale;
-    for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)lbl_8055FAB4)[3])(lbl_8055FAB4, i)) != 0; i++) {
+    for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)sTreeValueFile)[3])(sTreeValueFile, i)) != 0; i++) {
         if (((int (*)(void *))fn_802BC3DC)(item) != 0) {
             count = *(int *)((char *)&sTreeVolumeList + 4);
             entry = *(char **)&sTreeVolumeList + count * 0x60;
@@ -556,11 +556,11 @@ extern "C" void finalizeTreeVolumes(void) {
         *(int *)(entry + 8) = 0;
         offset += 0x60;
     }
-    file = lbl_8055FAB4;
+    file = sTreeValueFile;
     *count = 0;
     if (file != 0) {
         releaseValueFile(file);
-        lbl_8055FAB4 = 0;
+        sTreeValueFile = 0;
     }
 }
 #pragma pop
