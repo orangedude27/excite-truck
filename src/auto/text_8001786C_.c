@@ -129,10 +129,10 @@ void buildBaseEntryList(EntryPairList *list) {
         driverNum = driver->number;
         vehicle = (VehicleInfo *)GetVehicleByIndex(driver->vehicleIndex);
         vehicleNum = vehicle->number;
-        AddDriverVehiclePair(list, driverNum, vehicleNum);
-        WarnIfUnclassifiedVehicle(vehicleNum);
-        if (VehicleOverrideEnabled() != 0) {
-            SetDriverVehicleFromTable(driverNum, vehicleNum);
+        addDriverVehiclePair(list, driverNum, vehicleNum);
+        warnIfUnclassifiedVehicle(vehicleNum);
+        if (isVehicleOverrideEnabled() != 0) {
+            applyAlternateVehicle(driverNum, vehicleNum);
         }
     }
 }
