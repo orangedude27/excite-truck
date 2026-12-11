@@ -7046,7 +7046,7 @@ extern "C" void *fn_80223B94(void *self, s32 deleting) {
 }
 
 #pragma processor 750
-extern "C" void fn_80223C20(void *widget) {
+extern "C" void ImageWidget_draw(void *widget) {
     /* Draw this image widget faded by its progress value, using a temporary UI context on the context stack. */
     register f32 zero = 0.0f;
     u8 localContext[0x40];
