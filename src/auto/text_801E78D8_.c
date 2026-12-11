@@ -102,14 +102,14 @@ extern long *lbl_8055EB40;
  * scene object tagged 0x50 from its group id (+0x70 & 3) to its record index. */
 void buildSceneSoundGroupTable(long scene) {
     #pragma scheduling invalid_target
-    long objectCount;
+    long entryCount;
     long slot;
     unsigned char *records;
     unsigned char *record;
     long recordIndex;
-    objectCount = getRecordEntryCount();
+    entryCount = getRecordEntryCount();
     setSoundGroupCount();
-    for (slot = 0; slot < objectCount; slot++) setSoundGroupTableEntry(slot, -1);
+    for (slot = 0; slot < entryCount; slot++) setSoundGroupTableEntry(slot, -1);
     records = (unsigned char *)scene + 0x20;
     record = records;
     for (recordIndex = 0; recordIndex < *(long *)(records + 0x3C0); record += 0x78, recordIndex++) {
