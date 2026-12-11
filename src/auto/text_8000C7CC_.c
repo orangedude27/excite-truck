@@ -32,7 +32,7 @@ extern s32 getLocalizedText(s32);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 
-extern s32 lbl_8055D400;
+extern s32 menuSelectedIndex;
 extern u8 audioActiveFlag;
 extern u8 audioFlagB;
 extern u8 lbl_8055D406;
@@ -98,7 +98,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #define sAudioFlagC lbl_8055D406
 #define sAudioFlagD audioFlagD
 #define sAudioParamB lbl_8055D40C
-#define sAudioParamC lbl_8055D400
+#define sAudioParamC menuSelectedIndex
 #define sAudioSlot lbl_8055D420
 #define FindFreeAudioSlot fn_8000CCB8
     sAudioParamA = paramA;
@@ -135,7 +135,7 @@ void initPauseMenuUiResources(void) {
     *activeFlag = 0;
     audioFlagB = 0;
     audioFlagD = 0;
-    lbl_8055D400 = 0;
+    menuSelectedIndex = 0;
     lbl_8055D408 = 0;
     lbl_8055D40C = 0;
     menuVolumeHandle = allocMixerVolumeHandle((void*)(lbl_802FC058 + 0x140));
@@ -202,7 +202,7 @@ void fn_8000D070(void) {
     }
 
     fn_80206444();
-    lbl_8055D400 = 0;
+    menuSelectedIndex = 0;
     ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560234);
     updateUiAnimationClock(1);
 }
@@ -299,7 +299,7 @@ extern "C" void fn_8000D1DC(void) {
             if (fn_8000C7F4(i) != 0) {
                 boundedSprintf(name0, 0x20, (const char *)base + 0x94, i);
                 boundedSprintf(name1, 0x20, lbl_80558A74, i);
-                selected = (i == lbl_8055D400);
+                selected = (i == menuSelectedIndex);
                 obj = ((Dummy *)menuSaveObject)->get3(name1);
                 item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];
                 item.e = ((f32 *)obj)[4];
@@ -364,29 +364,29 @@ done:
         }
         break;
     case 0x126:
-        lbl_8055D400 = (lbl_8055D400 + 3) % 4;
-        while (fn_8000C7F4(lbl_8055D400) == 0 || ((s32 (*)(s32))fn_8000C840)(lbl_8055D400) == 0) {
-            lbl_8055D400 = (lbl_8055D400 + 3) % 4;
+        menuSelectedIndex = (menuSelectedIndex + 3) % 4;
+        while (fn_8000C7F4(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
+            menuSelectedIndex = (menuSelectedIndex + 3) % 4;
         }
         updateUiAnimationClock(1);
         break;
     case 0x128:
-        lbl_8055D400 = (lbl_8055D400 + 1) % 4;
-        while (fn_8000C7F4(lbl_8055D400) == 0 || ((s32 (*)(s32))fn_8000C840)(lbl_8055D400) == 0) {
-            lbl_8055D400 = (lbl_8055D400 + 1) % 4;
+        menuSelectedIndex = (menuSelectedIndex + 1) % 4;
+        while (fn_8000C7F4(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
+            menuSelectedIndex = (menuSelectedIndex + 1) % 4;
         }
         updateUiAnimationClock(1);
         break;
     case 0x53:
-        lbl_8055D400 = 0;
+        menuSelectedIndex = 0;
     case 0x58:
     case 0xD:
-        if (lbl_8055D400 == 3 && isChallengeTaskActive() == 0) {
+        if (menuSelectedIndex == 3 && isChallengeTaskActive() == 0) {
             audioFlagB = 1;
             lbl_8055D406 = 0;
-        } else if (((s32 (*)(s32))fn_8000C840)(lbl_8055D400) != 0) {
+        } else if (((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) != 0) {
             audioActiveFlag = 0;
-            if (((s32 (*)(s32))lbl_8055D408)(lbl_8055D400) == 0) {
+            if (((s32 (*)(s32))lbl_8055D408)(menuSelectedIndex) == 0) {
                 audioActiveFlag = 1;
             }
         }
@@ -461,7 +461,7 @@ s32 handleMenuInputAlternate(s32 messageId) {
 #define sAudioFlagB audioFlagB
 #define sAudioFlagC lbl_8055D406
 #define sAudioParamA lbl_8055D408
-#define sAudioParamC lbl_8055D400
+#define sAudioParamC menuSelectedIndex
 #define SlotIsEnabled fn_8000C840
     switch (messageId) {
     case 0x126:
@@ -537,7 +537,7 @@ drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230
 if (menuSaveObject != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;
-setUiText(menuSaveObject, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((s32 *)(base + 0x40))[lbl_8055D400]));
+setUiText(menuSaveObject, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(((s32 *)(base + 0x40))[menuSelectedIndex]));
 setUiText(menuSaveObject, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
 factor = lbl_80560234;
 labelp = labels;
