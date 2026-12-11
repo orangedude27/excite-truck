@@ -37,7 +37,7 @@ extern void Abend_Log(const char*, void (*)(void), ...);
 extern const char lbl_802FAFE0[];
 extern const char lbl_802FAF24[];
 extern const u32 lbl_802ED680[10];
-extern int  fn_80019B6C(void);
+extern int  isGxTestOptionSet(void);
 extern int  fn_80019B48(void);
 extern int  isPaHintOptionSet(void);
 extern int  isDirectToTrackOptionSet(void);
@@ -435,7 +435,7 @@ void ShutdownGameMenuSubsystems(void) {
     fn_80129BD4();
     InitGameMenuSubsystems();
     Abend_Log(lbl_802FAFE0, AppMain);
-    if (fn_80019B6C() != 0) {
+    if (isGxTestOptionSet() != 0) {
         fn_801E78A0();
     } else if (fn_80019B48() != 0) {
         fn_8024BE04();
