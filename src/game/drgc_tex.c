@@ -222,13 +222,12 @@ enum DrTexMap {
 /* Does this drgc texture format carry an alpha channel?  1 = yes: drApplyTexDescState
  * then sets the 0x100 bit of the texture's draw-state word (+0xE0), which is
  * what makes the texture stage take TEV alpha from the texture (GX_CA_TEXA in
- * the TEV pipeline builder fn_802D2684).  Paletted formats count as alpha
+ * the TEV pipeline builder buildDefaultTevPipeline).  Paletted formats count as alpha
  * because their CLUT entries carry it; the CMPR pair splits on the alpha block
  * (DRTEX_CMPR_A vs DRTEX_CMPR), and DRTEX_CMPR_I4 keeps its alpha in the second
- * (I4) texture, so the primary one reports none.  The legacy paletted ids 0 and
- * 1 are deliberately absent: they abort here, so only the 0x40.. pair reaches
- * this code.  An id the switch does not know panics with
- * sUnrecognizedTexFormatMsg ("drgc/tex: 0x%x is unrecognized tex format"). */
+ * (I4) texture, so the primary one reports none.  The legacy ids 0 and 1 abort
+ * before this code, so only the 0x40.. set reaches it; an id the switch does
+ * not know panics with sUnrecognizedTexFormatMsg. */
 int drTexFormatHasAlpha(int texFormat) {
     switch (texFormat) {
     case DRTEX_OLD_RGBA8:
