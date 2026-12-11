@@ -15466,7 +15466,7 @@ extern "C" s16 fn_800BDE18(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
 }
 
 extern "C" u8 lbl_802F3408[];
-extern "C" s32 fn_800BDEB4(const u8 *data, s32 bitCount, u32 *bitOffset) {
+extern "C" s32 readBitsMSBFirst(const u8 *data, s32 bitCount, u32 *bitOffset) {
     /* Read bitCount bits MSB-first from data at *bitOffset (a byte index wrapped
      * to 8 KiB), advance the offset, and return the bits packed into a u16.
      * lbl_802F3408[n] is the low-n-bits mask (0x00, 0x01, 0x03, ... 0xFF). */
@@ -16951,7 +16951,7 @@ block_233:
 extern "C" u8 lbl_802F3D60[];
 extern "C" s32 lbl_80559270[];
 extern "C" s32 fn_800C083C(s32, s32, s32*);
-extern "C" s32 fn_800BDEB4(const u8*, s32, u32*);
+extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
 extern "C" void fn_800C08A8(void*, s32, s32, s16*, s32, s32, s16*);
 extern "C" void fn_800C0B68(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
 extern "C" u16 fn_800C0DF8(u8*, s32, u32*);
@@ -17057,7 +17057,7 @@ y = (s16)(decoded & 0xF);
 ctx->bitIndex += (s16)decoded >> 8;
 
 if (x == 0xF && status != 0) {
-x = (s16)(x + (u16)fn_800BDEB4((const u8*)arg1, status, (u32*)&ctx->bitIndex));
+x = (s16)(x + (u16)readBitsMSBFirst((const u8*)arg1, status, (u32*)&ctx->bitIndex));
 }
 if (x != 0) {
 bits = ctx->bitIndex;
@@ -17073,7 +17073,7 @@ x = -x;
 }
 
 if (y == 0xF && status != 0) {
-y = (s16)(y + (u16)fn_800BDEB4((const u8*)arg1, status, (u32*)&ctx->bitIndex));
+y = (s16)(y + (u16)readBitsMSBFirst((const u8*)arg1, status, (u32*)&ctx->bitIndex));
 }
 if (y != 0) {
 bits = ctx->bitIndex;
@@ -17261,7 +17261,7 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
 #pragma pop
 
 struct Fn800C0B68Context { u8 pad[0xC]; u32 bitIndex; s32 limit; };
-extern "C" s32 fn_800BDEB4(const u8 *, s32, u32 *);
+extern "C" s32 readBitsMSBFirst(const u8 *, s32, u32 *);
 #pragma unroll 1
 extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
 {
@@ -17285,7 +17285,7 @@ extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *ar
   var_r4 = 0;
   goto block_25;
   loop_25:
-  temp_r3 = fn_800BDEB4((const u8 *) arg2, 4, &arg0->bitIndex);
+  temp_r3 = readBitsMSBFirst((const u8 *) arg2, 4, &arg0->bitIndex);
 
   temp_r5 = ~(temp_r3 | temp_r3);
   var_r0 = (s16) ((temp_r5 >> 3U) & 1);
@@ -18527,7 +18527,7 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
 /* Decode one row/pass of compressed coefficients from the bitstream 'data' into
    out[21] and the 12x3 matrix out2. 'flags' selects a coefficient layout; 'index'
    splits into four groups with bit widths b0..b3 and sizes n0..n3 that are read
-   (or copied from 'prev' when 'keep' is set) through the bit reader fn_800BDEB4.
+   (or copied from 'prev' when 'keep' is set) through the bit reader readBitsMSBFirst.
    outA..outE carry per-row state (bit usage, mode/submode and flags). */
 #define ROWS ((s16 (*)[3])out2)
     Fn800C08A8Context *ctx = (Fn800C08A8Context *)arg0;
@@ -18562,22 +18562,22 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
             }
             if (keep[0] == 0 || pass == 0) {
                 for (i = 0; i < 6; i++) {
-                    out[i] = fn_800BDEB4(data, bitsA, &ctx->bitIndex);
+                    out[i] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
                 }
             }
             if (keep[1] == 0 || pass == 0) {
                 for (i = 6; i < 11; i++) {
-                    out[i] = fn_800BDEB4(data, bitsA, &ctx->bitIndex);
+                    out[i] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
                 }
             }
             if (keep[2] == 0 || pass == 0) {
                 for (i = 11; i < 16; i++) {
-                    out[i] = fn_800BDEB4(data, bitsB, &ctx->bitIndex);
+                    out[i] = readBitsMSBFirst(data, bitsB, &ctx->bitIndex);
                 }
             }
             if (keep[3] == 0 || pass == 0) {
                 for (i = 16; i < 21; i++) {
-                    out[i] = fn_800BDEB4(data, bitsB, &ctx->bitIndex);
+                    out[i] = readBitsMSBFirst(data, bitsB, &ctx->bitIndex);
                 }
             }
             if (pass == 1) {
@@ -18606,16 +18606,16 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
             *outB = 7;
             *outC = 0x24;
             for (i = 0; i < 8; i++) {
-                out[i] = fn_800BDEB4(data, bitsA, &ctx->bitIndex);
+                out[i] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
             }
             for (k = 3; k < 6; k++) {
                 for (j = 0; j < 3; j++) {
-                    ROWS[k][j] = fn_800BDEB4(data, bitsA, &ctx->bitIndex);
+                    ROWS[k][j] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
                 }
             }
             for (k = 6; k < 12; k++) {
                 for (j = 0; j < 3; j++) {
-                    ROWS[k][j] = fn_800BDEB4(data, bitsB, &ctx->bitIndex);
+                    ROWS[k][j] = readBitsMSBFirst(data, bitsB, &ctx->bitIndex);
                 }
             }
         } else if (flags & 0x10) {
@@ -18623,12 +18623,12 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
             *outC = 0x24;
             for (k = 0; k < 6; k++) {
                 for (j = 0; j < 3; j++) {
-                    ROWS[k][j] = fn_800BDEB4(data, bitsA, &ctx->bitIndex);
+                    ROWS[k][j] = readBitsMSBFirst(data, bitsA, &ctx->bitIndex);
                 }
             }
             for (k = 6; k < 12; k++) {
                 for (j = 0; j < 3; j++) {
-                    ROWS[k][j] = fn_800BDEB4(data, bitsB, &ctx->bitIndex);
+                    ROWS[k][j] = readBitsMSBFirst(data, bitsB, &ctx->bitIndex);
                 }
             }
         }
@@ -18795,30 +18795,30 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
                 *outB = 7;
                 *outC = 0x24;
                 for (i = 0; i < 6; i++) {
-                    out[i] = fn_800BDEB4(data, b0, &ctx->bitIndex);
+                    out[i] = readBitsMSBFirst(data, b0, &ctx->bitIndex);
                 }
                 end = (n0 - 6) / 3 + 3;
                 for (m = 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b0, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b0, &ctx->bitIndex);
                     }
                 }
                 end = (n0 - 6 + n1) / 3 + 3;
                 for (m = (n0 - 6) / 3 + 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b1, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b1, &ctx->bitIndex);
                     }
                 }
                 end = (n0 - 6 + n1 + n2) / 3 + 3;
                 for (m = (n0 - 6 + n1) / 3 + 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b2, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b2, &ctx->bitIndex);
                     }
                 }
                 end = (n0 - 6 + n1 + n2 + n3) / 3 + 3;
                 for (m = (n0 - 6 + n1 + n2) / 3 + 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b3, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b3, &ctx->bitIndex);
                     }
                 }
             } else {
@@ -18827,25 +18827,25 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
                 end = n0 / 3;
                 for (m = 0; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b0, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b0, &ctx->bitIndex);
                     }
                 }
                 end = (n0 + n1) / 3;
                 for (m = n0 / 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b1, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b1, &ctx->bitIndex);
                     }
                 }
                 end = (n0 + n1 + n2) / 3;
                 for (m = (n0 + n1) / 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b2, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b2, &ctx->bitIndex);
                     }
                 }
                 end = (n0 + n1 + n2 + n3) / 3;
                 for (m = (n0 + n1 + n2) / 3; m < end; m++) {
                     for (k = 0; k < 3; k++) {
-                        ROWS[m][k] = fn_800BDEB4(data, b3, &ctx->bitIndex);
+                        ROWS[m][k] = readBitsMSBFirst(data, b3, &ctx->bitIndex);
                     }
                 }
             }
@@ -18855,21 +18855,21 @@ extern "C" void fn_800C3DA0(void *arg0, const u8 *data, s32 flags, s16 *out, s16
                 *outC = 0x24;
             }
             for (m = 0; m < n0; m++) {
-                out[m] = fn_800BDEB4(data, b0, &ctx->bitIndex);
+                out[m] = readBitsMSBFirst(data, b0, &ctx->bitIndex);
             }
             end = n0 + n1;
             for (m = n0; m < end; m++) {
-                out[m] = fn_800BDEB4(data, b1, &ctx->bitIndex);
+                out[m] = readBitsMSBFirst(data, b1, &ctx->bitIndex);
             }
             end = n0 + n1;
             m = end + n2;
             for (; end < m; end++) {
-                out[end] = fn_800BDEB4(data, b2, &ctx->bitIndex);
+                out[end] = readBitsMSBFirst(data, b2, &ctx->bitIndex);
             }
             m = n0 + n1 + n2;
             end = m + n3;
             for (; m < end; m++) {
-                out[m] = fn_800BDEB4(data, b3, &ctx->bitIndex);
+                out[m] = readBitsMSBFirst(data, b3, &ctx->bitIndex);
             }
         }
     }
