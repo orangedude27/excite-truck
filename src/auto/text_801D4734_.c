@@ -144,7 +144,7 @@ extern int fn_801D59C8(int, int);
 extern char ActionSequenceVtable[];
 extern float fn_801D58DC();
 extern unsigned char fn_801D592C();
-extern void *fn_801D5860();
+extern void *lookupActionSequence();
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -223,9 +223,9 @@ extern "C" void fn_801D483C(void) {
 #pragma cplusplus reset
 
 /* Return the action sequence whose name matches, by forwarding (as a tail call)
- * to the global action-sequence list lookup fn_801D5860; 0 if none is found. */
+ * to the global action-sequence list lookup lookupActionSequence; 0 if none is found. */
 void *findActionSequenceByName(const char *name) {
-    return fn_801D5860(name);
+    return lookupActionSequence(name);
 }
 
 void fn_801D5454(void *, void *);
@@ -1064,7 +1064,7 @@ extern int strcmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
 /* Searches the global ActionSequence list (actionSequenceList) for an entry whose name field (+0x08) matches name, returning the ActionSequence or 0 if not found. */
-void *fn_801D5860(const char *name) {
+void *lookupActionSequence(const char *name) {
 #define gActionSequenceList actionSequenceList
     void **sequences;
     int count;
