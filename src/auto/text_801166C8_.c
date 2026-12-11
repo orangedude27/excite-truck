@@ -2058,7 +2058,7 @@ s32 fn_801194E4(void *voiceState) {
 /* Start the voice pair and record the initial read position/time in its owning
  * StreamPlayer (voices is &StreamPlayer.voices; +0x34/+0x38/+0x48/+0x50 alias
  * the player's looping, paused, readPos and readPosTime). */
-void fn_80119558(void *voices) {
+void startVoicePair(void *voices) {
     *(s32 *)((u8 *)voices + 0x34) = 1;
     resumeVoicePair(voices);
     *(s32 *)((u8 *)voices + 0x48) = fn_801194E4(voices);
@@ -2140,7 +2140,7 @@ void pauseVoicePair(void *voices) {
         count = TO_PLAY - count;
         TO_PLAY = count;
         if (LOOPING == 0 && count == 0 && PAUSED == 0)
-            fn_80119558(player + 0x7c);
+            startVoicePair(player + 0x7c);
     }
     #undef SRC_BEGIN
     #undef SRC_END
@@ -2161,7 +2161,7 @@ void pauseVoicePair(void *voices) {
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
-   The start/stop helpers (resumeVoicePair, fn_80119558, pauseVoicePair) reach further
+   The start/stop helpers (resumeVoicePair, startVoicePair, pauseVoicePair) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
    fields below alias. */
@@ -2397,7 +2397,7 @@ extern s32 applyVoiceSampleRange(void *, s32);
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
-   The start/stop helpers (resumeVoicePair, fn_80119558, pauseVoicePair) reach further
+   The start/stop helpers (resumeVoicePair, startVoicePair, pauseVoicePair) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
    fields below alias. */
@@ -2443,7 +2443,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
     } else {
         if (player->looping == 0) {
             if (player->bytesToPlay == 0) {
-                fn_80119558(&player->voices);
+                startVoicePair(&player->voices);
             }
         } else {
             resumeVoicePair(&player->voices);
