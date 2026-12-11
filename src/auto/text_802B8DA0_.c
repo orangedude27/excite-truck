@@ -1627,13 +1627,13 @@ float fn_802BAD90(float degrees) {
 #pragma cplusplus on
 extern "C" void fn_802BAE30(void *);
 /* Allocates and initializes a pool of 0x44-byte entries (count arg0), storing the pool pointer in lbl_8055FA7C. */
-extern "C" void createTreeShadowListPool(s32 arg0) {
+extern "C" void createTreeShadowListPool(s32 entryCount) {
     void *pool = operatorNew(0x10, lbl_8034A9F4);
     if (pool != 0) {
-        void *buffer = ((void *(*)(int, void *))operatorNewArray)(arg0 * 0x44 + 0x10, lbl_8034A9F4);
-        void *items = constructNewArray(buffer, fn_802BAE30, 0, 0x44, arg0);
+        void *buffer = ((void *(*)(int, void *))operatorNewArray)(entryCount * 0x44 + 0x10, lbl_8034A9F4);
+        void *items = constructNewArray(buffer, fn_802BAE30, 0, 0x44, entryCount);
         *(void **)pool = items;
-        *(s32 *)((char *)pool + 8) = arg0;
+        *(s32 *)((char *)pool + 8) = entryCount;
         *(s32 *)((char *)pool + 4) = 0;
         *(void **)((char *)pool + 0xC) = items;
     }
