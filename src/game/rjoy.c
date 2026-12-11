@@ -265,7 +265,7 @@ extern void fn_8005EE78();
 extern int fn_800569D0(void);
 extern void KPADInit(void);
 extern int KERNEL_AddResetCallback(int, int);
-extern int lbl_8055D22C;
+extern int sJoyResetName;
 #pragma push
 #pragma dont_inline on
 #pragma scheduling invalid_target
@@ -291,7 +291,7 @@ void RjoyInit(void) {
         *callbackSlot = previousCallback;
         callbackSlot += 1;
     } while (controllerIndex < 4);
-    KERNEL_AddResetCallback((int)handleResetEvent, (int)&lbl_8055D22C);
+    KERNEL_AddResetCallback((int)handleResetEvent, (int)&sJoyResetName);
     RjoyUpdateMotorEnabled();
     lbl_80560009 = 1;
 }
