@@ -1063,16 +1063,17 @@ extern "C" void fn_8020769C(void *self, int arg1, int arg2) {
     fn_802073A4(self, arg1, arg2);
 }
 
-/* Create a SoundDash sound object (0x70 bytes), initialize it, and
- * return it only if construction produced a valid inner sound handle at +0xC. */
-extern "C" void *createSoundDash(int arg0, int arg1, int arg2, int arg3) {
+/* Create a "SoundDash" sound object (0x70 bytes, pool tag soundDashTag),
+ * initialize it with initSoundDash, and return it only if construction got a
+ * valid inner voice handle at +0xC; otherwise destroy it and return NULL. */
+extern "C" void *createSoundDash(int soundName, int soundClass, int soundIndex, int enableAux) {
     struct Callback {
         virtual ~Callback();
     };
     void *soundObj = (void *)operatorNew(0x70, soundDashTag);
     if (soundObj != 0)
-        soundObj = initSoundDash(soundObj, arg0, arg1, arg2, arg3);
-    if (soundObj != 0 && *(int *)((char *)soundObj + 0xC) == 0) {
+        soundObj = initSoundDash(soundObj, soundName, soundClass, soundIndex, enableAux);
+    if (soundObj != 0 && ((Sound3D *)soundObj)->sound == 0) {
         delete (Callback *)soundObj;
         soundObj = 0;
     }
