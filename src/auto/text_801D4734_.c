@@ -3117,7 +3117,7 @@ void fn_801D7E54(void *arg0) {
 extern "C" void fn_80128658(int);
 #pragma push
 #pragma scheduling 603
-extern "C" void *fn_801D7EC0(void *arg0, s32 arg1) {
+extern "C" void *destroyPhysPathAse(void *arg0, s32 arg1) {
     struct Entry_801D7EC0 {
         virtual void destroy(s32);
     };
