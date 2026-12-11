@@ -1646,7 +1646,8 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
 }
 
 #pragma dont_inline on
-/* Scans nodeList by index and applies createDynoObject to the node named "object" (sObjectNameStr). */
+/* Scan nodeList by index and create a dyno object for each node whose name
+   matches "object" (sObjectNameStr, case-insensitive). */
 extern "C" void createDynoObjectsFromList(void *nodeList, s32 flags) {
     class Node {
     public:
