@@ -634,7 +634,7 @@ void drawCountdownTimer(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_8000FBE8(f32 arg0, f32 arg1, f32 arg2) {
+void drawContinuePromptBacking(f32 arg0, f32 arg1, f32 arg2) {
     extern f32 getPictureHeight(s32, s32);
     extern s32 lbl_8055D4CC;
     extern f32 lbl_80560290, lbl_805602F8, lbl_805602FC;

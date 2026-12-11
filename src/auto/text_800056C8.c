@@ -1862,7 +1862,7 @@ s32 fn_8000786C(void *obj, void *context, s32 msg, void *param) {
 
 extern f32 fn_80011E44(void);
 extern f32 fn_80011E60(void);
-extern void fn_8000FBE8(f32, f32, f32);
+extern void drawContinuePromptBacking(f32, f32, f32);
 
 extern f32 lbl_805601A0, lbl_805601A4, lbl_805601A8, lbl_805601AC;
 extern u8 lbl_802FB6B4[];
@@ -1886,13 +1886,13 @@ extern "C" void drawContinuePrompt(void *object) {
      * prompt owner's own flag (slot 0x38) is clear, draw the "Continue"
      * prompt near the bottom-right of the screen: 132 left of the layout
      * box's right edge, 95 below its bottom edge -- a small backing first
-     * (fn_8000FBE8), then the text at 0.6 scale. */
+     * (drawContinuePromptBacking), then the text at 0.6 scale. */
     if (((ArenaEventMasterUi *)getArenaMaster())->slot64() == 0) return;
     if (((ArenaEventMasterUi *)getArenaMaster())->slot68() == 0) return;
     if (((ArenaEventMasterUi *)object)->f12() != 0) return;
     xPos = fn_80011E44() - lbl_805601A0;
     yPos = lbl_805601A4 + fn_80011E60();
-    fn_8000FBE8(xPos - lbl_805601A8, yPos, lbl_80560130);
+    drawContinuePromptBacking(xPos - lbl_805601A8, yPos, lbl_80560130);
     drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
 }
 #pragma cplusplus reset
