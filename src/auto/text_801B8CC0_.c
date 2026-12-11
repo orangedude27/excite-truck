@@ -327,32 +327,32 @@ extern "C" void *createTrailerCar(void) {
     extern void *lbl_80436D28[];                    /* global trlr_car object table */
     extern float lbl_80562750;                      /* 0.0f constant */
     extern int lbl_8055E774;                        /* next trlr_car object index */
-    void *object;
+    void *car;
     void *vtable;
     float zeroFloat;
     int zero;
-    int objectIndex;
+    int index;
 
-    object = operatorNew(0x2760, lbl_803369C0);
-    if (object != 0) {
-        fn_80182010(object);
+    car = operatorNew(0x2760, lbl_803369C0);
+    if (car != 0) {
+        fn_80182010(car);
         vtable = lbl_803369D0;
         zeroFloat = lbl_80562750;
-        *(void **)object = vtable;
+        *(void **)car = vtable;
         zero = 0;
-        *(int *)((char *)object + 0x2738) = zero;
-        *(int *)((char *)object + 0x2710) = zero;
-        *(float *)((char *)object + 0x272C) = zeroFloat;
-        *(float *)((char *)object + 0x2730) = zeroFloat;
-        objectIndex = lbl_8055E774;
-        *(int *)((char *)object + 0x2700) = objectIndex;
-        lbl_8055E774 = objectIndex + 1;
-        lbl_80436D28[*(int *)((char *)object + 0x2700)] = object;
-        *(int *)((char *)object + 0x2754) =
-            getRegisteredObject(*(int *)((char *)object + 0x2700));
-        *(unsigned char *)((char *)object + 0x275C) = zero;
+        *(int *)((char *)car + 0x2738) = zero;
+        *(int *)((char *)car + 0x2710) = zero;
+        *(float *)((char *)car + 0x272C) = zeroFloat;
+        *(float *)((char *)car + 0x2730) = zeroFloat;
+        index = lbl_8055E774;
+        *(int *)((char *)car + 0x2700) = index;
+        lbl_8055E774 = index + 1;
+        lbl_80436D28[*(int *)((char *)car + 0x2700)] = car;
+        *(int *)((char *)car + 0x2754) =
+            getRegisteredObject(*(int *)((char *)car + 0x2700));
+        *(unsigned char *)((char *)car + 0x275C) = zero;
     }
-    return object;
+    return car;
 }
 /* Per-frame update of the trailer car of player `playerIndex`.
 
