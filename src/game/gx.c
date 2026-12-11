@@ -3371,7 +3371,7 @@ void gxCompositeAlphaOverlay(s32 tintColor) {
     gxDrawFullscreenQuad();
 }
 
-// Depth queries, pool at 0x804C9984 (gZQueryPool). fn_802D39A4 takes a free
+// Depth queries, pool at 0x804C9984 (gZQueryPool). ZQueryPool_Allocate takes a free
 // query, fn_802D3A5C projects a world point into it (pixel x/y + its 24-bit
 // fixed point depth) and queues it for a depth read, and fn_802D3900 reads the
 // depth back for every queued query. clearZQueryPool releases them all.
@@ -3442,7 +3442,7 @@ extern float lbl_80564F88;
 #pragma processor 7400
 /* Allocate a free depth query from the pool and initialize it with the given fade
  * step. Panics if the pool has no free query. */
-/* Allocate the first unused depth query from the pool, initialize its fade step and state, and return it; panic if all 64 are taken. */ void *fn_802D39A4(float step) {
+/* Allocate the first unused depth query from the pool, initialize its fade step and state, and return it; panic if all 64 are taken. */ void *ZQueryPool_Allocate(float step) {
     ZQuery *query = (ZQuery *)gZQueryPool;
     ZQuery *found = 0;
     int index = 0;
@@ -3466,7 +3466,7 @@ extern float lbl_80564F88;
 }
 #pragma processor gekko
 /* Free a GX effect/light pool entry by clearing its in-use flag at offset 0xC
-   (entries are allocated by fn_802D39A4). Flag 0xC is the entry's busy marker. */
+   (entries are allocated by ZQueryPool_Allocate). Flag 0xC is the entry's busy marker. */
 void ZQueryPool_Free(void *effect) { ((unsigned char *)effect)[0xC] = 0; }
 
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FB8, lbl_80564FBC, lbl_80564FE8, lbl_80564FEC;

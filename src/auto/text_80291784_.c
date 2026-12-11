@@ -84,7 +84,7 @@ extern int lbl_8055C938;
 extern int gSunQueryKey;
 extern void *findParamObject(int *);
 extern int RegisterTextureByName(int *, int);
-extern int fn_802D39A4(float);
+extern int ZQueryPool_Allocate(float);
 extern float randFloatInRange(int, float, float);
 extern int lbl_8055C924;
 extern int lbl_8055C930;
@@ -194,7 +194,7 @@ void setupSunFlare(void) {
     ((float *)flare)[2] = kZero;
     flare[3] = RegisterTextureByName((int *)&kBurstTex, 0);
     getTextureSlotTexObj();
-    flare[4] = fn_802D39A4(kFadeStep);
+    flare[4] = ZQueryPool_Allocate(kFadeStep);
     *((unsigned char *)flare + 0x14) = 0;
     flare[6] = -1;
     ((float *)flare)[7] = radius;
