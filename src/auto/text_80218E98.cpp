@@ -557,7 +557,7 @@ extern "C" s32 operatorNew(s32, const char *);
 extern "C" s32 fn_8023964C(void);
 extern "C" void loadSw2Animation(s32, void *);
 extern char lbl_8033DDA4[];
-extern char lbl_8033DE28[];
+extern char gMovieWidgetVTable[];
 extern char lbl_8033DCDC[];
 
 
@@ -9228,7 +9228,7 @@ extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
     s32 r;
     fn_80218F80();
     *(s32 *)((u8 *)p + 0x244) = 0;
-    *(void **)p = lbl_8033DE28;
+    *(void **)p = gMovieWidgetVTable;
     *(u8 *)((u8 *)p + 0x248) = 0;
     if (a) {
         *(s32 *)((u8 *)p + 0x244) = a;
@@ -9246,7 +9246,7 @@ extern "C" void *initMovieWidget(void *p, void *q, s32 a) {
 /* Destructor-like teardown: release owned movie handle/resources, run base dtor, optionally free. */
 extern "C" void *fn_802284BC(void *obj, s32 shouldFree) {
     if (obj) {
-        *(void **)obj = lbl_8033DE28;
+        *(void **)obj = gMovieWidgetVTable;
         fn_8023986C(*(s32 *)((u8 *)obj + 0x244));
         if (*(u8 *)((u8 *)obj + 0x248))
             fn_8023967C(*(s32 *)((u8 *)obj + 0x244), 1);
