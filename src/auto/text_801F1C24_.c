@@ -1305,11 +1305,11 @@ void fn_801F383C(void *dst, int src) {
    order can be flipped. */
 struct ValueWordBytes { unsigned char b[4]; };
 
-void shadowColorByteSwap(void *unused, int arg1) {
-    /* ShadowColorTMH's byte-swap method: reverse the byte order of each of the
-       four words of the source parameter block's raw value field at +0x2C. */
+/* ShadowColorTMH's byte-swap method: reverse the byte order of each of the
+   four words of the source parameter block's raw value field at +0x2C. */
+void shadowColorByteSwap(void *self, int source) {
     extern int *fn_801F1CE8(int);
-    struct ValueWordBytes *words = (struct ValueWordBytes *)fn_801F1CE8(arg1);
+    struct ValueWordBytes *words = (struct ValueWordBytes *)fn_801F1CE8(source);
     unsigned char tmp;
     tmp = words[0].b[0]; words[0].b[0] = words[0].b[3]; words[0].b[3] = tmp;
     tmp = words[0].b[1]; words[0].b[1] = words[0].b[2]; words[0].b[2] = tmp;
