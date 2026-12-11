@@ -333,17 +333,17 @@ test:
     fn_802C9A4C(savedState);
 }
 #pragma pop
-int createParticleEffect(int initData, int postArg, int resourceId) {
+/* Create a particle effect: allocate the 0xB0-byte "partman" object, initialize it from effectArgs with textureId, register it in the created-effect list and the primary emitter list, then run the post-create hook with the effect's name. */ int createParticleEffect(int effectArgs, int effectName, int textureId) {
     /* Allocate a 0xB0-byte "partman" object, initialize it, register it in both lists, then run the post hook. */
     int object;
 
     object = operatorNew(0xB0, &partmanAllocTag);
     if (object != 0) {
-        object = ((int (*)(int, int, int))fn_8028F7AC)(object, initData, resourceId);
+        object = ((int (*)(int, int, int))fn_8028F7AC)(object, effectArgs, textureId);
     }
     appendToList(&gCreatedEffectList[0], object);
     appendToList(&gPrimaryEmitterList, object);
-    noopPostCreateHook(postArg, object);
+    noopPostCreateHook(effectName, object);
     return object;
 }
 
