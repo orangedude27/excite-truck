@@ -350,8 +350,10 @@ unsigned char fn_8029F510(unsigned char *flag, int value) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma optimization_level 2
-extern "C" void initTrackEffectEmitter(void *arg0, unsigned char *arg1) {
-    /* Initialize output from config object: copy name, cache id, and "rotating" flag if valid. */
+extern "C" void initTrackEffectEmitter(void *out, unsigned char *config) {
+    /* Initialize a track effect's emitter sub-record from a config sub-object: set the
+       present flag at +0, select "sys_name", cache the loaded particle-emitter id at +4,
+       and read the "rotating" flag at +8. A null config clears the present flag and id. */
     class Obj {
     public:
         virtual void v0() = 0;
@@ -366,14 +368,14 @@ extern "C" void initTrackEffectEmitter(void *arg0, unsigned char *arg1) {
         virtual void v9() = 0;
         virtual unsigned char getBool(const char *, int) = 0;
     };
-    Obj *obj = (Obj *)arg1;
+    Obj *configObj = (Obj *)config;
 
-    if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)arg0, (int)arg1) != 0) {
-        obj->set((const char *)&kSysName);
-        *(int *)((char *)arg0 + 4) = loadParticleEmitter();
-        *(unsigned char *)((char *)arg0 + 8) = obj->getBool((const char *)&kRotating, 0);
+    if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)out, (int)config) != 0) {
+        configObj->set((const char *)&kSysName);
+        *(int *)((char *)out + 4) = loadParticleEmitter();
+        *(unsigned char *)((char *)out + 8) = configObj->getBool((const char *)&kRotating, 0);
     } else {
-        *(int *)((char *)arg0 + 4) = 0;
+        *(int *)((char *)out + 4) = 0;
     }
 }
 #pragma scheduling on
