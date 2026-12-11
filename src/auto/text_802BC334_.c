@@ -537,7 +537,7 @@ extern "C" void fn_802BCBDC(void) {
 
 #pragma push
 #pragma scheduling off
-extern "C" void fn_802BCF04(void) {
+extern "C" void finalizeTreeVolumes(void) {
     char *entry;
     int offset;
     int i;
@@ -1023,7 +1023,7 @@ void fn_802BDC3C(void* alarm) {
     fn_802C1550(fn_802BD210(alarm));
 }
 
-void fn_802BCF04(void);
+void finalizeTreeVolumes(void);
 void releaseResource(void);
 void fn_802C13A4(void);
 void deleteThreads__6SystemFv_802BDCA4(void **);
@@ -1031,7 +1031,7 @@ void fn_802BDC60(void) {
     /* Shuts down the subsystem: finalizes it, releases the active handle if set, performs cleanup, and deletes the system thread object. */
 #define activeHandle lbl_8055FAB8
 #define systemThreadSlot lbl_8055FABC
-#define Subsystem_Finalize fn_802BCF04
+#define Subsystem_Finalize finalizeTreeVolumes
 #define Handle_Release releaseResource
 #define Subsystem_Cleanup fn_802C13A4
 #define System_DeleteThreadSlot deleteThreads__6SystemFv_802BDCA4
