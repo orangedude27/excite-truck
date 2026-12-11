@@ -21,7 +21,7 @@ struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
 extern void fn_8017A57C(void) __attribute__((noreturn));
 extern void activateObstacle(void *);
 extern void fn_801AC254(void *);
-extern void fn_801ABFF8(void *, int **);
+extern void activateObstacleWithEvent(void *, int **);
 extern char lbl_80335940[];
 extern float lbl_805624D0;
 
@@ -1271,7 +1271,7 @@ void fn_801ABFF4(void) {
 /* Activates `self` (via activateObstacle) and, when linked in a circular group ring
    (+0x224) with propagation enabled (+0x223 != 0 and frame > 1), clears +0x223
    and dispatches `event` (f0) to every peer in the ring. */
-void fn_801ABFF8(void *self, int **event) {
+void activateObstacleWithEvent(void *self, int **event) {
     void *peer;
     peer = *(void **)((char *)self + 0x224);
     if (peer != 0 &&
@@ -1334,7 +1334,7 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
       event.b[1] = arg2[1];
       event.c = arg3;
       event.d = arg4;
-      ((void (*)(void *, void *)) fn_801ABFF8)(arg0, &event);
+      ((void (*)(void *, void *)) activateObstacleWithEvent)(arg0, &event);
     }
   }
   fn_8017D2C8(arg0, (void *) arg1, (void *) arg2, arg3, 0);
@@ -2391,11 +2391,11 @@ extern "C" void fn_801AD99C(void *self, float *velocity, float *positionOffset) 
 }
 #pragma pop
 void fn_801ADA38(void *object, int enable) {
-    /* If enabled, dispatch the default event table (lbl_80335940) to this object/its peers via fn_801ABFF8; otherwise clear the active flag at +0x220. */
+    /* If enabled, dispatch the default event table (lbl_80335940) to this object/its peers via activateObstacleWithEvent; otherwise clear the active flag at +0x220. */
     int *event;
     if (enable) {
         event = (int *)lbl_80335940;
-        ((void (*)(void *, int **))fn_801ABFF8)(object, &event);
+        ((void (*)(void *, int **))activateObstacleWithEvent)(object, &event);
     } else {
         *((char *)object + 0x220) = 0;
     }
