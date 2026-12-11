@@ -52,7 +52,7 @@ extern int parseColorOrDefault(const char *, int);
 extern float lbl_80564D7C;
 extern float lbl_80564D80;
 extern float PSVECMag(void *);
-extern char lbl_8034ACC0[];
+extern char argbColorFormat[];
 extern unsigned char lbl_8055CF71;
 extern int getCurrentPlayerIndex(void);
 extern void fn_802BF160(void);
@@ -69,7 +69,7 @@ int parseColorOrDefault(const char *str, int defaultValue) {
     int b0, b1, b2, b3;
     int value = defaultValue;
     b3 = b2 = b1 = b0 = 0;
-    if (sscanf(str, lbl_8034ACC0, &b0, &b1, &b2, &b3) == 4) {
+    if (sscanf(str, argbColorFormat, &b0, &b1, &b2, &b3) == 4) {
         value = ((b0 & 0xff) << 24) | ((b1 & 0xff) << 16) |
                  ((b2 & 0xff) << 8) | (b3 & 0xff);
     } else {
