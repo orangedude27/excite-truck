@@ -5,7 +5,7 @@
 
 /* The game's two listener lists.  An object hands one of its sub-objects to
    fn_801D0590 (sDispatchList) or fn_801D0800 (lbl_8043870C) to be called later,
-   and takes it back out with removeFromDispatchList / fn_801D0824 when it goes away; the
+   and takes it back out with removeFromDispatchList / removeFromSecondDispatchList when it goes away; the
    rest of this file is the loops that walk one list and call one of every
    entry's virtual functions.  The order of the entries means nothing: removing
    an entry just moves the last one into its slot. */
@@ -182,7 +182,7 @@ static inline void DispatchList_RemoveAt2(int index) {
 
 #pragma scheduling invalid_target
 /* Register a dispatch sub-object by appending it to the second listener list
- * (lbl_8043870C); fn_801D0824 removes it again. */
+ * (lbl_8043870C); removeFromSecondDispatchList removes it again. */
 void fn_801D0800(s32 listener) {
     DispatchList* list = lbl_8043870C;
     s32* items = (s32*)list->items;
@@ -197,7 +197,7 @@ void fn_801D0800(s32 listener) {
  * every listener, and unregister it as they are destroyed: find it, then let
  * the list's last entry move into the slot it frees.  A sub-object that is
  * not in the list is left alone. */
-void fn_801D0824(void *listener) {
+void removeFromSecondDispatchList(void *listener) {
     int index = DispatchList_Find2(listener);
     if (index == -1) return;
     DispatchList_RemoveAt2(index);

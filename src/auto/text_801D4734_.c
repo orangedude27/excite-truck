@@ -1247,7 +1247,7 @@ void initObstacleASE(void *object) {
     *(int *)(base + 0x74) = zero;
 }
 
-extern void fn_801D0824(void *);
+extern void removeFromSecondDispatchList(void *);
 void *fn_801D5AF0(void *arg0, int arg1) {
     char *subObject;
     void *table2;
@@ -1261,7 +1261,7 @@ void *fn_801D5AF0(void *arg0, int arg1) {
             *(int *)((char *)arg0 + 8) = 0;
             subObject = (char *)arg0;
             if (arg0 != 0) subObject += 4;
-            fn_801D0824(subObject);
+            removeFromSecondDispatchList(subObject);
             *(int *)((char *)arg0 + 0xC) = -1;
         }
         if ((unsigned int)arg0 + 0x70 != 0) {

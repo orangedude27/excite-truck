@@ -18,7 +18,7 @@ void updateTreeHits(void);
 void fn_802C1A08(void);
 extern void freeNewArrayBlock(int);
 extern void removeFromDispatchList(void *);
-extern void fn_801D0824(void *);
+extern void removeFromSecondDispatchList(void *);
 extern void returnTreeHitPose(void *);
 extern int Abend_Panic(const char *);
 extern char lbl_8034AED0[];
@@ -236,7 +236,7 @@ void fn_802C13A4(void) {
     listenerSubobject = (char *)&lbl_8055FB40;
     if (listenerCheck != 0)
         listenerSubobject += 4;
-    fn_801D0824(listenerSubobject);
+    removeFromSecondDispatchList(listenerSubobject);
 
     classEntry = gTreeClasses;
     classIndex = 0;

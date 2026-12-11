@@ -2536,7 +2536,7 @@ extern "C" void shutdownModelSubsystem(void);
 extern "C" void teardownPickupManager(void);
 extern "C" void unregisterPhysicsListener(void *obj);
 extern "C" void removeFromDispatchList(void *obj);
-extern "C" void fn_801D0824(void *obj);
+extern "C" void removeFromSecondDispatchList(void *obj);
 extern "C" s32 lbl_8055E258;
 extern "C" s32 lbl_80559ED0;
 extern "C" s32 lbl_80559ED4;
@@ -2653,7 +2653,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         object = *(Cleanup8014E9C4 **)(master+0x448);
         if (object) { if (object) object->destroy(1); }
         /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
-        subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
+        subObject = master; if (master) subObject = master+12; removeFromSecondDispatchList(subObject);
         subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
@@ -2722,7 +2722,7 @@ static inline void DeleteItem8014E9C4(char *item) {
 extern "C" void releaseTextureRef(s32);
 extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
-extern "C" void unregisterPhysicsListener(void *), removeFromDispatchList(void *), fn_801D0824(void *);
+extern "C" void unregisterPhysicsListener(void *), removeFromDispatchList(void *), removeFromSecondDispatchList(void *);
 /* pointer array member (data, count, capacity) */
 struct PtrArray8014E9C4 { void **data; s32 count; s32 capacity; };
 static inline void FreeAll8014E9C4(PtrArray8014E9C4 *a) {
@@ -2824,7 +2824,7 @@ extern "C" void *deleteBetaMaster(char *master, s32 shouldFree) {
         object = *(Cleanup8014E9C4 **)(master+0x448);
         if (object) { if (object) object->destroy(1); }
         /* the three sub-objects fn_801777CC / fn_801D0590 / fn_801D0800 built */
-        subObject = master; if (master) subObject = master+12; fn_801D0824(subObject);
+        subObject = master; if (master) subObject = master+12; removeFromSecondDispatchList(subObject);
         subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
