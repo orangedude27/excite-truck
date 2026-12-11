@@ -142,13 +142,13 @@ void *fn_80171698(void) {
     return obj;
 }
 #pragma pop
-void drawInterludeBanners(char *arg0) {
+/* Draws interlude banners for each pending entry in the manager's item list. */ void drawInterludeBanners(char *manager) {
     int offset = 0;
     int i = 0;
-    while (i < *(int *)(arg0 + 0xC)) {
-        unsigned char *entry = *(unsigned char **)(arg0 + 8) + offset;
+    while (i < *(int *)(manager + 0xC)) {
+        unsigned char *entry = *(unsigned char **)(manager + 8) + offset;
         if (entry[0x25] && !entry[0x24] && *(int *)*(void **)(entry + 0x18) > 1)
-            ((void (*)(void *, void *, int, unsigned int))fn_80141558)(arg0 + 0xA14, entry, 2, (unsigned int)drawInterludeBanner);
+            ((void (*)(void *, void *, int, unsigned int))fn_80141558)(manager + 0xA14, entry, 2, (unsigned int)drawInterludeBanner);
         offset += 0x28;
         i++;
     }
