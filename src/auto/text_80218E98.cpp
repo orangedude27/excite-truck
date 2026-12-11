@@ -1783,7 +1783,7 @@ extern "C" s32 fn_8021AB88(void) { return 0; }
  * the previous widget and the DOWN key moves it forward; the RIGHT key, the key
  * past DOWN and every other message (or the UI mode being clear) fall through
  * to the base widget's handler.  Returns 1 when the key was used. */
-extern "C" s32 cursorIconOnMessage(void *widget, s32 message) {
+/* Cursor-icon widget message handler: UP/DOWN move the owning menu group's selection, other keys go to the base widget handler. */ extern "C" s32 cursorIconOnMessage(void *widget, s32 message) {
     if (*(u8 *)getUiModeFlag() == 0)
         goto fallback;
     if (message == MENU_KEY_RIGHT)
