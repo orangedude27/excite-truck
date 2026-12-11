@@ -349,7 +349,7 @@ static u8 nextRandomByte()
     return encryptKeySeed;
 }
 
-static u8 ror(u8 src, u8 rot)
+static u8 rotateRight8(u8 src, u8 rot)
 {
     u8 ret;
     u8 rt;
