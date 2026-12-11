@@ -88,7 +88,7 @@ extern float lbl_80562DA8, lbl_80562DB0;
 extern char lbl_80339CB4[];
 extern float lbl_80562E00, lbl_80562E04, lbl_80562E08;
 extern unsigned char lbl_8055AF24;
-extern void fn_80206464();
+extern void setSoundGroupCount();
 extern void setSoundGroupTableEntry(long, long);
 extern void fn_801E7984();
 extern char lbl_8055EB11;
@@ -108,7 +108,7 @@ void fn_801E78D8(long scene) {
     unsigned char *record;
     long recordIndex;
     objectCount = getRecordEntryCount();
-    fn_80206464();
+    setSoundGroupCount();
     for (slot = 0; slot < objectCount; slot++) setSoundGroupTableEntry(slot, -1);
     records = (unsigned char *)scene + 0x20;
     record = records;
@@ -119,7 +119,7 @@ void fn_801E78D8(long scene) {
 
 #pragma dont_inline on
 /* Reset the global sound-group count to zero during scene init, clearing all registered sound groups. */
-void fn_801E797C(void) { fn_80206464(0); }
+void fn_801E797C(void) { setSoundGroupCount(0); }
 
 #pragma scheduling invalid_target
 void fn_801E7984(long arg0) {
