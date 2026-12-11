@@ -195,12 +195,14 @@ void fn_80179EE4(void) {
 /* Intended names: fn_80179EE8 = destroy-stream-object destructor, fn_80128668 = freeCppObject
  * (frees a C++ "new" object via MemFreeRing, alloc source 3).  rename_symbol is
  * blocked while the unconfigured review-only file src/game/iy_nw4r_snd.cpp still
- * references the generated names; the alias below keeps this unit readable. */
+ * references the generated names; the aliases below keep this unit readable while
+ * the exported symbols stay the generated ones. */
 #define freeCppObject fn_80128668
+#define destroyStreamObject fn_80179EE8
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
+extern "C" void *destroyStreamObject(void *obj, s32 shouldFree) {
     struct ChildDummy {
         virtual void dispose(s32) = 0;
     };
