@@ -217,7 +217,7 @@ typedef struct {
 }
 
 extern void destroyModelInstanceElement(void *);
-void *fn_8016B8CC(void *obj, s32 shouldDelete) {
+void *destroyModelInstancePool(void *obj, s32 shouldDelete) {
     /* Destroy/clear this object: run element destructor on owned array, reset fields, and optionally delete. */
     if (obj != 0) {
         s32 ownedArray = *(s32 *)((u8 *)obj + 0x10);

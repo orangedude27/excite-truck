@@ -14,7 +14,7 @@ extern __declspec(section ".sdata") int lbl_8055E360;
 void fn_8000D838(char *);
 void destroyModelEntryContainer(void);
 void destroyModelRecordContainer(void);
-void fn_8016B8CC(void);
+void destroyModelInstancePool(void);
 void __register_global_object(InitObj *, void (*)(void), InitObj *);
 
 void fn_8016B6DC(void) {
@@ -32,7 +32,7 @@ void fn_8016B6DC(void) {
     obj->unk4 = zero;
     obj->unk14 = zero;
     obj->unk10 = zero;
-    __register_global_object(obj, fn_8016B8CC, (InitObj *)base);
+    __register_global_object(obj, destroyModelInstancePool, (InitObj *)base);
 
     launder.u = (unsigned long)base + 0x38;
     obj = launder.p;
