@@ -11811,11 +11811,11 @@ done:
     return 0;
 }
 #pragma pop
-/* Mount the VFiPF volume for a drive letter: resolve the letter to its volume
- * slot under the instance lock, refuse a slot that is already mounted or has no
- * device attached, run the device mount step, then publish its result to the
- * instance and volume.  On failure clear the slot's in-use flag and decrement
- * the instance's mount count.
+/* Detach the device from the drive letter's VF volume slot: resolve the letter
+ * to its slot under the instance lock, refuse a slot whose file system is still
+ * mounted or that has no device attached, run the device close step, then
+ * publish a failure to the instance and the volume.  On success clear the
+ * slot's in-use flag and decrement the instance's attached-device count.
  */
 s32 detachDriveByLetter(s8 driveLetter) {
     struct Entry {
