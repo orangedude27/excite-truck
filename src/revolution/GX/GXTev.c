@@ -33,28 +33,28 @@ static u32 TEVAOpTableST1[] = {
     0xC108FF80, // passclr
 };
 
-void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
-    u32* color;
-    u32* alpha;
+/* Sets the color and alpha combiner operations of one TEV stage from the GXTevMode lookup tables. */ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
+    u32* colorOp;
+    u32* alphaOp;
     u32 tevReg;
 
     if (stage == GX_TEVSTAGE0) {
-        color = &TEVCOpTableST0[mode];
-        alpha = &TEVAOpTableST0[mode];
+        colorOp = &TEVCOpTableST0[mode];
+        alphaOp = &TEVAOpTableST0[mode];
     } else {
-        color = &TEVCOpTableST1[mode];
-        alpha = &TEVAOpTableST1[mode];
+        colorOp = &TEVCOpTableST1[mode];
+        alphaOp = &TEVAOpTableST1[mode];
     }
 
     tevReg = gxdt->tevc[stage];
-    tevReg = (*color & ~0xFF000000) | (tevReg & 0xFF000000);
+    tevReg = (*colorOp & ~0xFF000000) | (tevReg & 0xFF000000);
 
     GX_BP_LOAD_REG(tevReg);
 
     gxdt->tevc[stage] = tevReg;
 
     tevReg = gxdt->teva[stage];
-    tevReg = (*alpha & ~0xFF00000F) | (tevReg & 0xFF00000F);
+    tevReg = (*alphaOp & ~0xFF00000F) | (tevReg & 0xFF00000F);
 
     GX_BP_LOAD_REG(tevReg);
 
