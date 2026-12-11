@@ -2065,7 +2065,7 @@ void fn_80119558(void *voices) {
     *(s32 *)((u8 *)voices + 0x50) = binkGetTimeMs();
 }
 
-void fn_801195A0(void *voices) {
+void pauseVoicePair(void *voices) {
 #define SetVoicePairState setVoicePairState
     /* Stop the voice pair: set both AX voices to state 0 (stopped) and set the
      * owning StreamPlayer's paused flag (+0x38 into the voice block). */
@@ -2161,7 +2161,7 @@ void fn_801195A0(void *voices) {
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
-   The start/stop helpers (resumeVoicePair, fn_80119558, fn_801195A0) reach further
+   The start/stop helpers (resumeVoicePair, fn_80119558, pauseVoicePair) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
    fields below alias. */
@@ -2397,7 +2397,7 @@ extern s32 applyVoiceSampleRange(void *, s32);
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
    they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
-   The start/stop helpers (resumeVoicePair, fn_80119558, fn_801195A0) reach further
+   The start/stop helpers (resumeVoicePair, fn_80119558, pauseVoicePair) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
    StreamPlayer's looping, paused, readPos and readPosTime, which the player
    fields below alias. */
@@ -2436,7 +2436,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
     s32 *paused;
     if (pause != 0) {
         if (player->looping != 0) {
-            fn_801195A0(&player->voices);
+            pauseVoicePair(&player->voices);
         }
         paused = &player->paused;
         player->paused = 1;
