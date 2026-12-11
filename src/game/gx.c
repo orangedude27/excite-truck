@@ -3440,27 +3440,27 @@ void clearZQueryPool(void) {
 extern char sVisibilityLimitMessage[];
 extern float lbl_80564F88;
 #pragma processor 7400
-/* Allocate the first unused depth query from the pool, initialize its fade step and state, and return it; panic if all 64 are taken. */ void *ZQueryPool_Allocate(float step) {
-    ZQuery *query = (ZQuery *)gZQueryPool;
-    ZQuery *found = 0;
-    int index = 0;
+/* Allocate the first unused depth query from the pool, initialize its fade step and state, and return it; panic if all 64 are taken. */ /* Allocate the first unused depth query from the pool, initialize its fade step and state, and return it; panic if all 64 are taken. */ void *ZQueryPool_Allocate(float step) {
+    ZQuery *cursor = (ZQuery *)gZQueryPool;
+    ZQuery *firstFree = 0;
+    int slotIndex = 0;
     int count;
 
     for (count = 0; count < 0x40; ++count) {
-        if (query->used == 0) {
-            found = (ZQuery *)((char *)gZQueryPool + index * 0x18);
+        if (cursor->used == 0) {
+            firstFree = (ZQuery *)((char *)gZQueryPool + slotIndex * 0x18);
             break;
         }
-        query++;
-        index++;
+        cursor++;
+        slotIndex++;
     }
-    if (found == 0)
+    if (firstFree == 0)
         Abend_Panic(sVisibilityLimitMessage);
-    found->used = 1;
-    found->visible = 0;
-    found->step = step;
-    found->fade = 0.0f;
-    return found;
+    firstFree->used = 1;
+    firstFree->visible = 0;
+    firstFree->step = step;
+    firstFree->fade = 0.0f;
+    return firstFree;
 }
 #pragma processor gekko
 /* Free a GX effect/light pool entry by clearing its in-use flag at offset 0xC
