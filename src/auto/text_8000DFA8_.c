@@ -599,29 +599,32 @@ extern "C" void shutdownUiModule(void) {
     struct Obj {
         virtual void v0(int);
     };
-    s32 handle;
+    s32 artSetHandle;
 
-    /* Release dash/UI resources (audio handle, font context, UI object) and shut down submodules. */
-    handle = lbl_80351738[0x14];
-    if (handle != 0) {
-        ((void (*)(s32))releaseArtSet)(handle);
+    /* Shut the dashboard/UI module down: release the dash background art set and
+     * font texture, destroy the save-data object, then shut down the UI submodules
+     * (cached art sets, interlude banner, arrow model, sound handles, 3-2-1
+     * countdown and the UI frame art). */
+    artSetHandle = lbl_80351738[0x14];
+    if (artSetHandle != 0) {
+        ((void (*)(s32))releaseArtSet)(artSetHandle);
     }
     lbl_80351738[0x14] = 0;
     releaseFontBlock(dashFont, lbl_80351738);
     dashFont = 0;
     if (saveDataObject != 0) {
         if (saveDataObject != 0) {
-            ((Obj *)saveDataObject)->v0(1);
+            ((Obj *)saveDataObject)->v0(1);   /* virtual destructor */
         }
     }
     saveDataObject = 0;
-    fn_8000F40C();
-    fn_8000F464();
-    fn_8000F384();
-    fn_8000F1B4();
-    fn_8000F2EC();
-    fn_8000F22C();
-    fn_8000F4BC();
+    fn_8000F40C();  /* release the global ArtSet */
+    fn_8000F464();  /* release the cached ArtSet */
+    fn_8000F384();  /* free the interlude banner resources */
+    fn_8000F1B4();  /* unload the arrow model */
+    fn_8000F2EC();  /* release the two sound file handles */
+    fn_8000F22C();  /* shut down the 3-2-1 countdown */
+    fn_8000F4BC();  /* release the UI frame art set */
 }
 #pragma cplusplus reset
 #pragma scheduling on
