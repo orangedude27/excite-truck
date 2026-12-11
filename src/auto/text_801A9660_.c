@@ -43,7 +43,7 @@ extern void *sFencePostTable[];
 extern void Abend_Panic(const char *, ...);
 extern void **constructObstacleBase(void **);
 extern int gFrameCount;
-extern int lbl_8055A858;
+extern int STR_OBST;
 extern int jumptable_80335578[];
 extern void *constructFencePost(void *);
 extern void *createDynamicObstacle(void);
@@ -75,7 +75,7 @@ void *createModeObstacle(void) {
         Abend_Panic(STR_OBSTACLE_SOL_ONLY);
         return 0;
     default:
-        object = ((void *(*)(int, int *))operatorNew)(0x23c, &lbl_8055A858);
+        object = ((void *(*)(int, int *))operatorNew)(0x23c, &STR_OBST);
         if (object != 0)
             return constructObstacleBase(object);
         return object;
