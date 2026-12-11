@@ -262,7 +262,7 @@ extern "C" void freeNewArrayBlock(void *);
 extern "C" void fn_801FA0B0(void **);
 extern "C" void fn_801F9A24(F92Node **);
 extern "C" s32 applyStaticGobActiveEvent(void *);
-extern "C" void fn_801FA138(void **);
+extern "C" void destroyStageSoundList(void **);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 extern "C" void *staticGobListDrawLast;
 extern "C" void *sStageAnimList;
@@ -1962,7 +1962,7 @@ extern "C" void fn_801F9F08(void) {
     destroyStageAnimList((void **)&lbl_8055EC60);
     fn_801F9A24((F92Node **)&placedObjectList);
     fn_801FA0B0((void **)&gResourceOwnerList);
-    fn_801FA138((void **)&lbl_8055EC6C);
+    destroyStageSoundList((void **)&lbl_8055EC6C);
 }
 
 extern "C" void MRModel_ReleaseModel(s32);
@@ -1973,7 +1973,7 @@ void freeNewArrayBlock(void);
 extern "C" void destroyStageAnimList(void **);
 void fn_801F9A24(void *);
 extern "C" void fn_801FA0B0(void **);
-void fn_801FA138(void *);
+void destroyStageSoundList(void *);
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **);
 void fn_80128668(void);
 extern "C" void startAnimPlayer(void *, s32, f32);
@@ -1983,7 +1983,7 @@ void EventUnInstallHandler(void *);
 void fn_80204020(void);
 void freeNewArrayBlock(void);
 void fn_801F9A24(void *);
-void fn_801FA138(void *);
+void destroyStageSoundList(void *);
 /* Clears a linked list of texture name connections, releasing each node's texture and freeing the node. */
 extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
     void *node;
@@ -2043,7 +2043,7 @@ extern "C" void fn_801FA0B0(void **head) {
     *head = 0;
 }
 
-extern "C" void fn_801FA138(void **arg0) {
+extern "C" void destroyStageSoundList(void **arg0) {
     /* Destroy and free a linked list: for each node, delete its owned object
      * at +0x10 via virtual next(1), clear the pointer, free the node, then
      * clear the head. Nodes are linked through +0x14. */
