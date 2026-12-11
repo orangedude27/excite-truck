@@ -431,7 +431,8 @@ void applyPathSampleMode1(int obj, int source, float offset, float interp) {
 }
 
 #pragma scheduling on
-/* Set up a transform on target from an entity record's horizontal position and normalized facing direction. */ /* Set up a transform on target from an entity record's horizontal position and normalized facing direction. */ void setupWaypointCameraFrame(int target, const void *record) {
+/* Build a ground camera frame on target from a waypoint record's horizontal position (+0x24/+0x2C) and facing direction (+0x18/+0x20) normalized to unit length (floored at sMinDirLength). */
+void setupWaypointCameraFrame(int target, const void *record) {
     float position[2];
     float direction[2];
     float dirX;
