@@ -40,19 +40,22 @@ int isSupportedTgaDepth(unsigned char bitsPerPixel) {
 }
 
 #pragma dont_inline on
-int checkTgaFile(void *arg0, int *width, int *height) {
+int checkTgaFile(void *path, int *width, int *height) {
+    /* Open the TGA file at `path` (its name rides in r3 into FileLookupSecondary),
+     * read its 18-byte header, and report success plus the image's dimensions when
+     * the header describes an uncompressed true-color image of a supported depth. */
     int result = 0;
     int handle;
-    char header[0x12];
+    char header[TGA_HEADER_SIZE];
 
     handle = FileLookupSecondary();
     if (handle != -1) {
-        if (readFileExact(handle, header, 0x12) != 0 &&
-            (unsigned char)header[2] == 2 &&
-            isSupportedTgaDepth((unsigned char)header[0x10]) != 0) {
+        if (readFileExact(handle, header, TGA_HEADER_SIZE) != 0 &&
+            (unsigned char)header[TGA_IMAGE_TYPE] == TGA_TYPE_TRUECOLOR &&
+            isSupportedTgaDepth((unsigned char)header[TGA_DEPTH]) != 0) {
             result = 1;
-            *width = *(unsigned short *)(header + 0xC);
-            *height = *(unsigned short *)(header + 0xE);
+            *width = *(unsigned short *)(header + TGA_WIDTH);
+            *height = *(unsigned short *)(header + TGA_HEIGHT);
         }
         closeFileHandle(&handle);
     }
