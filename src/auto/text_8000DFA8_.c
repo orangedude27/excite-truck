@@ -137,7 +137,7 @@ extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
 extern f32 gFloatOnePointFive;
 extern f32 gFloatOnePointEight;
-extern char lbl_802FC3A4[];
+extern char sCenterItemScaleAssertMsg[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
 extern void getGameTimeSeconds(void);
@@ -2341,7 +2341,7 @@ extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
 extern f32 gFloatOnePointFive;
 extern f32 gFloatOnePointEight;
-extern char lbl_802FC3A4[];
+extern char sCenterItemScaleAssertMsg[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
 extern void getGameTimeSeconds(void);
@@ -2705,7 +2705,7 @@ f32 getCenterItemScale(s32 itemKind) {
     #define CENTER_SCALE_ONE   gFloatOne /* 1.0f */
     #define CENTER_SCALE_LARGE gFloatOnePointFive /* 1.5f */
     #define CENTER_SCALE_TALL  gFloatOnePointEight /* 1.8f */
-    #define sScaleAssertMsg    lbl_802FC3A4 /* "get_center_item_scale(%d) - not a center (DCIT_)" */
+    #define sScaleAssertMsg    sCenterItemScaleAssertMsg /* "get_center_item_scale(%d) - not a center (DCIT_)" */
     #define sPanic             Abend_Panic
     #define sGetPlayerCount    GetRacerCount
     if (sGetPlayerCount() > 2)
