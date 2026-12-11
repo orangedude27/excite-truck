@@ -62,7 +62,7 @@ void fn_80129C64(int slotIndex) {
 }
 #pragma scheduling on
 /* Set the RNG seed pair for slot `slotIndex`, logging non-debug seeds, then (re)initialize that slot's state. */
-void seedRngSlot(int slotIndex, int seedA, int seedB) {
+/* Set the RNG seed pair for slot `slotIndex` (fixed debug seeds 0x29885B/0x1A5A7D when the debug override is on, otherwise log the seeds), then (re)initialize that slot's RNG state. */ void seedRngSlot(int slotIndex, int seedA, int seedB) {
     int finalSeedA = seedA;
     int finalSeedB = seedB;
     if (IsDebugSeedOverrideEnabled() != 0) {
