@@ -130,7 +130,7 @@ s32 validateFileHandle(s32 fileId, const char *name, s32 line) {
 #define sDefaultFileSystem gDefaultFileSystem
     memset((void *)((char *)sOpenFileTable + 0), 0, 0x280);
     if (sDefaultFileSystem == 0) {
-        sDefaultFileSystem = fn_802E3F94();
+        sDefaultFileSystem = createFileCd();
     }
 #undef sOpenFileTable
 #undef sDefaultFileSystem
