@@ -1865,7 +1865,7 @@ extern "C" f32 lbl_80561560;
 extern "C" f32 lbl_80561564;
 extern "C" f32 lbl_80561568;
 extern "C" void drawScreenSpaceLines(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" void *fn_80147C50(u32, s32, f32);
+extern "C" void *lerpPackedColor(u32, s32, f32);
 extern "C" void drawArtPanel(void *, void *, s32);
 extern "C" void fn_80147EE0(void *, f32);
 extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
@@ -1949,7 +1949,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         factor = lbl_805614AC;
         factor = factor < delta ? delta : factor;
         factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
-        drawArtPanel(&data, fn_80147C50(0xFFFFFF, -1, lbl_805614AC + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
+        drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, lbl_805614AC + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
     }
 }
 #pragma scheduling on

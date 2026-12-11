@@ -61,7 +61,7 @@ struct PaneData {
 extern "C" const char* getLocalizedText(const char*);
 extern "C" void hudSetEntryText(void*, const char*, ...);
 extern "C" void drawEntryText(...);
-extern "C" s32 fn_80147C50(u32, u32, f32);
+extern "C" s32 lerpPackedColor(u32, u32, f32);
 extern "C" void interpolateHudEntry(void*, void*, void*, f32);
 extern "C" void* getRegisteredObject(s32);
 extern "C" s32 GetRacerCount(void);
@@ -463,11 +463,11 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
             blend = (blend > OVERLAY_ZERO) ? blend : OVERLAY_ZERO;
             interpolateHudEntry(&textData, textPane, endPane, OVERLAY_ZERO + blend * OVERLAY_ONE);
             f32 pulse1 = ((f32(*)(void))overlayPulse)();
-            u32 textColor = (u32)fn_80147C50(*(u32*)((u8*)textPane + 0x18), *(u32*)((u8*)endPane + 0x18), pulse1) & 0x00FFFFFF;
+            u32 textColor = (u32)lerpPackedColor(*(u32*)((u8*)textPane + 0x18), *(u32*)((u8*)endPane + 0x18), pulse1) & 0x00FFFFFF;
             textData.w18 = __rlwimi((int)textColor, playerIndex, 24, 0, 7);
             playerIndex <<= 24;
             f32 pulse2 = ((f32(*)(void))overlayPulse)();
-            u32 endColor = (u32)fn_80147C50(*(u32*)((u8*)endPane + 0x18), *(u32*)((u8*)textPane + 0x18), pulse2);
+            u32 endColor = (u32)lerpPackedColor(*(u32*)((u8*)endPane + 0x18), *(u32*)((u8*)textPane + 0x18), pulse2);
             u32 endColorRgb = __rlwinm(endColor, 0, 8, 31);
             fn_80232928((int)(endColorRgb | (u32)playerIndex));
             hudSetEntryText(&textData, STR_PERCENT_S, getLocalizedText(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
@@ -490,7 +490,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
             warnData.w18 = src->w18;
             warnData.w1c = src->w1c;
             f32 pulse = ((f32(*)(void))overlayPulse)();
-            warnData.w18 = fn_80147C50(0xC0FFFFFFU, 0xFFFF2020U, pulse);
+            warnData.w18 = lerpPackedColor(0xC0FFFFFFU, 0xFFFF2020U, pulse);
             ((void(*)(void*))drawEntryText)(&warnData);
         }
     }
@@ -625,7 +625,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
             barPane.w18 = color;
             barPane.w1c = src->w1c;
             barPane.f10 = scaled2;
-            barPane.w18 = fn_80147C50(color & 0xFFFFFF, color, getTimerFraction(&slot->progress));
+            barPane.w18 = lerpPackedColor(color & 0xFFFFFF, color, getTimerFraction(&slot->progress));
             ((void (*)(void *))drawEntryText)(&barPane);
         }
         if (value >= 0) {
@@ -664,7 +664,7 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                     textPane.f10 *= scaled;
                     {
                         register u32 color2 = textPane.w18;
-                        textPane.w18 = fn_80147C50(color2 & 0xFFFFFF, color2, getTimerFraction(&slot->progress));
+                        textPane.w18 = lerpPackedColor(color2 & 0xFFFFFF, color2, getTimerFraction(&slot->progress));
                     }
                 }
                 hudSetEntryText(&textPane, stringTable);

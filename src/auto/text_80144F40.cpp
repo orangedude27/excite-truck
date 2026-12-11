@@ -34,7 +34,7 @@ extern "C" f32 lbl_805615D0;
 extern "C" s32 lerpColorChannel(u32, u32, f32);
 extern "C" void fn_80147DC0(void *, s32, s32, f32);
 extern "C" void drawArtPanel(void *, s32, s32);
-extern "C" s32 fn_80147C50(u32, u32, f32);
+extern "C" s32 lerpPackedColor(u32, u32, f32);
 
 extern "C" void lbl_8032D214(void);
 extern "C" {
@@ -2058,12 +2058,12 @@ extern "C" void fn_80147BD0(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
                             u32 color, u32 targetColor, s32 drawList, f32 t) {
     s32 record[12]; /* the style fn_80147DC0 fills in and drawArtPanel draws */
     ((void (*)(void *, s32, s32))fn_80147DC0)((u32 *)record, (s32)style, (s32)target);
-    drawArtPanel((u32 *)record, fn_80147C50(color, targetColor, t), drawList);
+    drawArtPanel((u32 *)record, lerpPackedColor(color, targetColor, t), drawList);
 }
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 fn_80147C50(u32 arg0, u32 arg1, f32 arg2) {
+extern "C" s32 lerpPackedColor(u32 arg0, u32 arg1, f32 arg2) {
     /* Lerp each byte of a packed 32-bit color value from arg0 toward arg1 by arg2. */
     s32 a = lerpColorChannel(arg0 & 0xFF, arg1 & 0xFF, arg2);
     s32 b = lerpColorChannel((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
@@ -2126,7 +2126,7 @@ extern "C" void interpolateHudEntry(void *arg0, s32 arg1, s32 arg2, f32 arg3)
   *((f32 *) (dst + 4)) = second.f.x;
   *((f32 *) (dst + 8)) = second.f.y;
   *((f32 *) (dst + 0x10)) = z;
-  d[6] = fn_80147C50(w18, other18, factor);
+  d[6] = lerpPackedColor(w18, other18, factor);
 }
 extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
 {

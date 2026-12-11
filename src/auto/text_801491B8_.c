@@ -254,7 +254,7 @@ extern f32 lbl_8056163C, lbl_8056164C, lbl_80561670, lbl_805616C8;
 extern f64 lbl_805616A0;
 extern f64 fn_8002EFB4(f64, f64);
 extern s32 fn_80147940(void *, void *, void *, s32);
-extern s32 fn_80147C50(s32, s32, f32, f32, f32, f32);
+extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
 typedef struct { s32 v[4]; } S4_80149234;
 extern s32 lbl_802F93D0[];
 extern f32 lbl_805615D4;
@@ -1609,7 +1609,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             fn_8014C978(&r148, &r120);
                             fn_80147EE0(&r148, fn_8014C8B4(lbl_80561648, lbl_8056164C, lbl_80561674, lbl_8056164C, f27));
                             r148.mode = 2;
-                            ((s32 (*)(s32, s32, f32))fn_80147C50)(0xFFFFFF, 0x7FFFFFFF, f27);
+                            ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
                             if (fn_8014C88C(f27, lbl_8056164C) != 0) {
                                 u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
                                 if (result != 0) c = (c & 0xFFFFFF) | 0x70000000;
@@ -1924,7 +1924,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
             v = *a;
             x = (lbl_8056164C < x) ? lbl_8056164C : x;
             x = (x > lbl_80561648) ? x : lbl_80561648;
-            v.w6 = ((s32 (*)(s32, s32, f32))fn_80147C50)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * lbl_8056164C);
+            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * lbl_8056164C);
         } else {
             f32 *pa = (f32 *)a, *pb = (f32 *)b, *pv = (f32 *)&v;
             f32 x = lbl_80561670 * time - lbl_8056164C;
@@ -1937,7 +1937,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
             pv[2] = pa[2] + w * (pb[2] - pa[2]);
             pv[4] = pa[4] + w * (pb[4] - pa[4]);
             pv[5] = pa[5] + w * (pb[5] - pa[5]);
-            v.w6 = ((s32 (*)(s32, s32, f32))fn_80147C50)(a->w6, b->w6, x);
+            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(a->w6, b->w6, x);
         }
         fn_80147940((void *)arg1, &v, strs + 0x27C, 0);
     }

@@ -1101,7 +1101,7 @@ extern unsigned int fn_802C9C40(void);
 extern unsigned int fn_802C9C38(void);
 extern unsigned int fn_802C9C48(void);
 extern void fn_802BED90(float *);
-extern int fn_80147C50(int, int, float);
+extern int lerpPackedColor(int, int, float);
 extern void fn_802C8E70(void *, float *, float, float, float, float);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float lbl_80564E0C, lbl_80564E10, lbl_80564E14, lbl_80564E18;
@@ -1261,7 +1261,7 @@ extern void fn_802C03F0(void *arg0)
     {
       v1 = (float) dZero;
     }
-    r29 = fn_802C03E0(fn_80147C50(lbl_8055FAE4, lbl_8055FAE8, v1 * v1)) & 0xFF;
+    r29 = fn_802C03E0(lerpPackedColor(lbl_8055FAE4, lbl_8055FAE8, v1 * v1)) & 0xFF;
     r26 = 0;
     do
     {
@@ -1305,7 +1305,7 @@ extern void fn_802C03F0(void *arg0)
   {
     f1 = lbl_80564D80;
   }
-  r25 = (unsigned char *) ((int) fn_80147C50(0, lbl_8055FAEC, lbl_80564D80 / f1));
+  r25 = (unsigned char *) ((int) lerpPackedColor(0, lbl_8055FAEC, lbl_80564D80 / f1));
   vo = *((void ***) (((char *) arg0) + 0x2C58));
   ((void (*)(void **)) ((void **) vo[0])[4])(vo);
   DrawList_ResetAndBeginMode2(-1);
