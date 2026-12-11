@@ -3187,17 +3187,19 @@ extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void *player, co
 #define sSeqPlayerList lbl_80412A6C
 
 extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
-    /* Start this seq player if prepared (+0x16): insert its list node (+0x100)
-     * at the front of the seq player list (lbl_80412A6C), snapshot the
-     * EmissionManager tick (+0x6C32) to +0x14, and mark the player started
-     * (+0x17). Returns 1 on success, 0 if not prepared. */
+    /* nw4hbm::snd::detail::SeqPlayer::Start(): if the player is prepared
+     * (mPreparedFlag +0x16, set by SetSeqData), push its link node (+0x100)
+     * onto the static sPlayerList, record the manager's home-button-menu flag
+     * (byte at EmissionManager::Instance()+0x6C32, the SDK's AxManager::
+     * IsHomeButtonMenu) as mHomeButtonMenuFlag (+0x14), and set mStartedFlag
+     * (+0x17).  Returns false when the player was not prepared. */
     if (*((unsigned char*)player + 0x16) == 0)
         return 0;
-    register char* iterator = (char*)lbl_80412A6C + 4;
+    register char* iterator = (char*)sSeqPlayerList + 4;
     if (player == 0)
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)sPointerNullMsg);
     char* slot = iterator;
-    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(lbl_80412A6C, (void**)&slot, (char*)player + 0x100);
+    Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(sSeqPlayerList, (void**)&slot, (char*)player + 0x100);
     *((unsigned char*)player + 0x14) = *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
     *((unsigned char*)player + 0x17) = 1;
     return 1;
