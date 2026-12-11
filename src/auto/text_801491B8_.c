@@ -2395,7 +2395,7 @@ extern "C" s32 fn_8014E708(s32 index) {
 s32 fn_8014E738(void) { return 0; }
 
 #pragma processor 750
-void fn_8014E740(void *arg0, f32 arg1) {
+void createPuddleEntry(void *arg0, f32 arg1) {
     /* Allocate a 0x14-byte puddle entry, copy xyz from arg0 and store arg1, then append it to manager+0x220. */
     void *manager;
     void *puddleEntry;

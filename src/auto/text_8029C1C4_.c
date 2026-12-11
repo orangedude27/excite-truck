@@ -798,7 +798,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     extern float PSQUATMultiply(float *, float *);
     extern char lbl_80349560[];
     extern void *fn_802CAC28(int, int);
-    extern void fn_8014E740(float *, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
+    extern void createPuddleEntry(float *, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
     extern float lbl_80564628, lbl_80564658, lbl_8056465C, lbl_80564678;
     int dimX, dimY, twice, initId, data, end;
     float sqX0, sqX1, sqY0, sqY1, rootX, rootY, ySquared;
@@ -907,7 +907,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     scratch[0] = f1;
     scratch[2] = f4 + f8 * f7;
     scratch[1] = f0 + f5;
-    fn_8014E740(scratch, *(float *)((char *)arg0 + 0x60), f1, f4, f0, f5, f6, f7, f8, f9, f10, f11, f12, f11, f12);
+    createPuddleEntry(scratch, *(float *)((char *)arg0 + 0x60), f1, f4, f0, f5, f6, f7, f8, f9, f10, f11, f12, f11, f12);
     return arg0;
 }
 #pragma pop
