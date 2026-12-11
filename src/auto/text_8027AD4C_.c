@@ -1567,7 +1567,7 @@ extern "C" long isContestGradePassing(void *contestEvent) {
                                 contextValue, 0);
     gradeMet = 0;
     if (contestRecord != 0) {
-        ((struct Iface *)(*(void **)((char *)contestEvent + 0x10)))->getString(lbl_80347BD0);
+        ((struct Iface *)(*(void **)((char *)contestEvent + 0x10)))->getString(ATTR_PASSING_GRADE);
         if (*(long *)((char *)contestRecord + 8) <= getGradeIndex())
             gradeMet = 1;
     }
