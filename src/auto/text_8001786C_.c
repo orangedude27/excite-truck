@@ -54,10 +54,7 @@ typedef struct VehicleInfo {
 #define GetCarClass               findChassisClassType /* car class of a vehicle name */
 #define debug_printf              Abend_Log /* debug console print */
 #define STR_UNCLASSIFIED_CAR      lbl_802FD088 /* "DAVMap: WARNING! Player is driving the %s, an unclassified car!" */
-#define AddDriverVehiclePair      addDriverVehiclePair /* append one driver/vehicle number pair */
-#define WarnIfUnclassifiedVehicle warnIfUnclassifiedVehicle /* warn when a vehicle has no car class */
-#define VehicleOverrideEnabled    isVehicleOverrideEnabled /* whether to re-apply the alternate vehicle */
-#define SetDriverVehicleFromTable applyAlternateVehicle /* driver number, vehicle number */
+
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
