@@ -1707,7 +1707,7 @@ extern "C" void fn_8021A8A8(void *widget) {
         UiGroup_SetCurrentWidget(*(s32 *)((u8 *)widget + 0x2C), widget);
 }
 
-extern "C" void fn_8021A910(void *arg0, s32 arg1) {
+extern "C" void updateCursorIconSelection(void *arg0, s32 arg1) {
     /* Apply a fade-in or fade-out to the sound slots for the object's current sound ID, then perform a final virtual callback. */
     s32 soundId = *(s32 *)((u8 *)arg0 + 0x258);
     if (*(s32 *)*(s32 **)((u8 *)arg0 + 0x254) == soundId) {
