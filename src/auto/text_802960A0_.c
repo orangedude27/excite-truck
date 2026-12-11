@@ -388,11 +388,11 @@ int lerpScalar(unsigned int a, unsigned int b, float t) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 // Linearly interpolates two packed RGBA colors, byte by byte, by blend factor arg2.
-int lerpColorRGBA(unsigned int arg0, unsigned int arg1, float arg2) {
-    int byte0 = lerpScalar(arg0 & 0xFF, arg1 & 0xFF, arg2);
-    int byte1 = lerpScalar((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
-    int byte2 = lerpScalar((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
-    int byte3 = lerpScalar(arg0 >> 24, arg1 >> 24, arg2);
+/* Interpolate two packed RGBA colors byte by byte (via lerpScalar) by blend factor t. */ int lerpColorRGBA(unsigned int colorA, unsigned int colorB, float t) {
+    int byte0 = lerpScalar(colorA & 0xFF, colorB & 0xFF, t);
+    int byte1 = lerpScalar((colorA >> 8) & 0xFF, (colorB >> 8) & 0xFF, t);
+    int byte2 = lerpScalar((colorA >> 16) & 0xFF, (colorB >> 16) & 0xFF, t);
+    int byte3 = lerpScalar(colorA >> 24, colorB >> 24, t);
     int lo = (byte0 & 0xFF) | ((byte1 & 0xFF) << 8);
     int hi = ((byte3 & 0xFF) << 24) | ((byte2 & 0xFF) << 16);
     return lo | hi;
