@@ -15,7 +15,7 @@ extern f32 lbl_80561224;
 extern f64 lbl_80561228;
 extern f32 lbl_80329BC8[];
 extern s32 sStreamPcmAlloc;
-extern s32 lbl_8055DEE8;
+extern s32 sStreamPlayerCount;
 typedef struct { s32 first, second; } Pair8011A168;
 extern void TRKGetFreeBuffer(void *);
 extern void BinkMgr_RefillStreams(void*);
@@ -2481,7 +2481,7 @@ void fn_80119D40(void *arg0) {
         callbackTable = (struct CallbackTable *)&sStreamPcmAlloc;
         releaseCallback = callbackTable->callback;
         releaseCallback(player->buffer2, callbackTable);
-        lbl_8055DEE8 -= 1;
+        sStreamPlayerCount -= 1;
         player->buffer0 = 0;
     }
 }
@@ -2495,7 +2495,7 @@ extern const f64 lbl_805611C8;
 extern const f64 lbl_805611D0;
 s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
     extern s32 sStreamPcmAlloc;
-    extern s32 lbl_8055DEE8;
+    extern s32 sStreamPlayerCount;
     extern void TRKGetFreeBuffer(void *);
     extern s32 updateStreamPlayer(void *);
     extern void fn_80119D40();
@@ -2590,13 +2590,13 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(void **)(ctx + 0x14) = setStreamPause;
     *(void **)(ctx + 0x18) = setStreamPlay;
     *(void **)(ctx + 0x1C) = fn_80119D40;
-    ++lbl_8055DEE8;
+    ++sStreamPlayerCount;
     return 1;
 }
 
 extern s32 sStreamPcmAlloc;
 extern s32 lbl_8055DEE4;
-extern s32 lbl_8055DEE8;
+extern s32 sStreamPlayerCount;
 extern s32 fn_80119DD0(void *, u32, s32, s32, s32, void *);
 extern void dvdStreamQueueRead(void *);
 extern void TRKGetFreeBuffer(void *);
