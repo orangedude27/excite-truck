@@ -4178,8 +4178,7 @@ extern "C" s32 startTimedEffect(void *obj) {
        from the clock every frame to pick the step to run -- and runs its start
        step, the virtual at vtable+0x38, just before the waiting, running and
        finished steps.  Answering whether the cue started makes a trigger that
-       fires the same cue twice start it only once.
-       Proposed name: TimedEffect_start */
+       fires the same cue twice start it only once. */
     TimedEffect *effect = (TimedEffect *)obj;
     if (effect->state == TIMED_EFFECT_READY) {
         effect->state = TIMED_EFFECT_RUNNING;
