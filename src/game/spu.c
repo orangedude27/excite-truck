@@ -278,7 +278,7 @@ struct SpkStream {
 }
 
 /* WPAD connect callback for the Wii remote speaker, reached through
- * fn_802E6B44 from the remote-joy connect handler: it logs which way channel
+ * SpuSpeakerConnectThunk from the remote-joy connect handler: it logs which way channel
  * `chan` went (status < 0 is a disconnect), closes that channel's speaker
  * stream, and on a connect turns the remote's speaker on.  SpuSpeaker_SpeakerOnCallback is
  * answered when the speaker is on and queues the play command, whose answer
@@ -1369,7 +1369,7 @@ void fn_802E6B38(void* index, signed char* text) {
 
 #pragma dont_inline on
 /* Tail-call the WPAD speaker connect/disconnect callback, forwarding the channel and connect status. */
-void fn_802E6B44(int chan, int status) {
+void SpuSpeakerConnectThunk(int chan, int status) {
     fn_802E5264(chan, status);
 }
 #pragma dont_inline reset

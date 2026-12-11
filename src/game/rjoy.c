@@ -2,7 +2,7 @@
 // Recovered TU window 0x802E77B8..0x802E86CC (see docs/attribution_analysis.md).
 // Static-init thunk fn_802E86CC (+ .ctors slot 0x802ED618) remains in
 // auto/text_802E86CC_.c pending a promotion pass.
-extern void fn_802E6B44(int, int);
+extern void SpuSpeakerConnectThunk(int, int);
 extern int lbl_80507268[];
 extern unsigned char lbl_80505978[];
 /* rjoy globals, named in comments because this project cannot rename game symbols:
@@ -240,7 +240,7 @@ dispatch:
     } else if (result == WPAD_ERR_NONE) {
         record[0xC4] = 1;
     }
-    fn_802E6B44(channel, result);
+    SpuSpeakerConnectThunk(channel, result);
 }
 
 #pragma push
