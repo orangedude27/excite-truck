@@ -1433,26 +1433,30 @@ extern void *fn_8013C9F4(s32);
 }
 
 #pragma cplusplus on
-extern "C" void *destroyDeitySlot(void *obj, s32 deleteFlag) {
-    /* Deleting destructor: restore vtable sDeitySlotVtable, destroy owned objects at +0x58 and +0x3C via virtual slot 2 (arg 1), then free when deleteFlag > 0. */
-    struct V { virtual void c(s32); };
-    void *child58;
-    void *child3C;
-    if (obj != 0) {
-        child58 = *(void **)((u8 *)obj + 0x58);
-        *(void **)obj = (void *)sDeitySlotVtable;
-        if (child58 != 0) {
-            ((struct V *)child58)->c(1);
+extern "C" void *destroyDeitySlot(void *slot, s32 deleteFlag) {
+    /* Deity (AI truck) slot destructor: restore the slot's vtable, destroy the slot's
+     * center-line object (+0x58) and racing-line object (+0x3C) through their virtual
+     * slot-2 method (arg 1), then free the slot when deleteFlag > 0. */
+    struct LineObject {
+        virtual void destroy(s32);
+    };
+    void *centerLine;
+    void *racingLine;
+    if (slot != 0) {
+        centerLine = *(void **)((u8 *)slot + 0x58);
+        *(void **)slot = (void *)sDeitySlotVtable;
+        if (centerLine != 0) {
+            ((struct LineObject *)centerLine)->destroy(1);
         }
-        child3C = *(void **)((u8 *)obj + 0x3C);
-        if (child3C != 0) {
-            ((struct V *)child3C)->c(1);
+        racingLine = *(void **)((u8 *)slot + 0x3C);
+        if (racingLine != 0) {
+            ((struct LineObject *)racingLine)->destroy(1);
         }
         if (deleteFlag > 0) {
-            ((s32 (*)(void *))fn_80128668)(obj);
+            ((s32 (*)(void *))fn_80128668)(slot);
         }
     }
-    return obj;
+    return slot;
 }
 #pragma cplusplus off
 
