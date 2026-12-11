@@ -347,7 +347,7 @@ s32 releaseFontBlockUse(s32 index) {
         releaseTextureRef(*(void **)entry->block);
         releaseResource((void *)entry->block);
         freeNewArrayBlock((void *)entry->name);
-        base = gTexBlockTable;
+        base = gTexBlockCache;
         last = *(s32 *)(base + 0x168) - 1;
         lastOffset = last * 0xC;
         *(s32 *)(base + 0x168) = last;
