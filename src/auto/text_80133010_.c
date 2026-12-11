@@ -284,7 +284,7 @@ int setBoolOption(int section, int key, unsigned char value) {
 }
 #pragma scheduling on
 /* Copy a value's string (offset 0x14) for (groupId, valueId) into outBuf, or initialize it via setStringOption. */
-void fn_801334F4(int groupId, int valueId, char *outBuf, int outSize) {
+void LoadStringOption(int groupId, int valueId, char *outBuf, int outSize) {
     void *sp8;
     if (findOrAddOption(&sp8, groupId, valueId) != 0) {
         strncpy(outBuf, (char *)sp8 + 0x14, outSize);

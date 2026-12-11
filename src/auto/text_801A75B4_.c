@@ -192,7 +192,7 @@ extern char lbl_8055E5D4;
     lbl_80435370[10] = (buttonMask >> 2) & 1;
 }
 #pragma pop
-extern void fn_801334F4(int, int, int *, int);
+extern void LoadStringOption(int, int, int *, int);
 #pragma push
 #pragma scheduling invalid_target
 /* Resolve an input-binding name via config lookup and copy the matching binding record to outBinding. */
@@ -208,7 +208,7 @@ void fn_801A7974(const char *outBinding, int valueId, int groupId) {
     bindingName.words[6] = 0;
     bindingName.words[7] = 0;
     fn_801A90A4((char *)&bindingName, 0x20, outBinding);
-    fn_801334F4(groupId, valueId, bindingName.words, 0x20);
+    LoadStringOption(groupId, valueId, bindingName.words, 0x20);
     findInputBindingByName((void *)outBinding, (const char *)&bindingName);
 }
 #pragma scheduling on
