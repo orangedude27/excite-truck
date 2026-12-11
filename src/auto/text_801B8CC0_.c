@@ -314,7 +314,7 @@ extern "C" void fn_801B8CC0(float *arg0, int arg1, int *arg2, float *arg3, float
         Abend_Log(lbl_803369A0, (int)arg2, result);
     }
 }
-extern "C" void *fn_801B8D80(void) {
+extern "C" void *createTrailerCar(void) {
     /* Allocate and initialize a "trlr_car" object (0x2760 bytes), set its vtable
        (lbl_803369D0), clear/init fields at 0x2700/0x2710/0x272C/0x2730/0x2738/0x275C,
        assign the next global index (lbl_8055E774), store in the object table
