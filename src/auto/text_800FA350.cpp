@@ -2727,25 +2727,25 @@ extern "C" void fn_800FA6E8(void) {
 #define soundThreadBuilt    lbl_8055DE68        /* construction guard */
 #define msgWakeSoundThread  1
 
-    void *workerListNode;
-    s8 isBuilt;
+    void *listSelf;     /* head node of the empty worker list, points at itself */
+    s8 alreadyBuilt;
 
-    isBuilt = (s8)soundThreadBuilt;
-    if (isBuilt != 0) {
+    alreadyBuilt = (s8)soundThreadBuilt;    /* inlined Instance(): construct once */
+    if (alreadyBuilt != 0) {
         goto already_built;
     }
 
-    workerListNode = (void *)&soundThread[0x2388];
-    *(volatile u32 *)&soundThread[0x2388] = 0;
-    *(volatile u32 *)&soundThread[0x238c] = 0;
-    *(u32 *)&soundThread[0x2378] = 0;
+    listSelf = (void *)&soundThread[0x2388];
+    *(volatile u32 *)&soundThread[0x2388] = 0;   /* worker list head.next */
+    *(volatile u32 *)&soundThread[0x238c] = 0;   /* worker list tail */
+    *(u32 *)&soundThread[0x2378] = 0;            /* AX callback list node */
     *(u32 *)&soundThread[0x237c] = 0;
-    *(u32 *)&soundThread[0x2384] = 0;
-    *(void **)&soundThread[0x2388] = workerListNode;
-    *(void **)&soundThread[0x238c] = workerListNode;
-    *(u8 *)&soundThread[0x2394] = 0;
+    *(u32 *)&soundThread[0x2384] = 0;            /* worker count */
+    *(void **)&soundThread[0x2388] = listSelf;   /* empty list: head == tail == self */
+    *(void **)&soundThread[0x238c] = listSelf;
+    *(u8 *)&soundThread[0x2394] = 0;             /* thread not running yet */
     __register_global_object((void *)soundThread, (void *)&soundThreadDtor,
-                             (void *)&soundThreadDtorLink, workerListNode);
+                             (void *)&soundThreadDtorLink, listSelf);
     soundThreadBuilt = 1;
 
 already_built:
