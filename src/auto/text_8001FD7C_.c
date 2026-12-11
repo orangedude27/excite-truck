@@ -268,21 +268,21 @@ extern void releaseTextureRef(int);
 extern void releaseFontBlock(int);
 extern void releaseArtSet(int);
 
-void formatTipMessage(int index, int formatId, void *buffer, int bufferSize) {
+/* Formats the tip-message key for `index` into `buffer`, picking the format string from the tips config block by message ID. */ void formatTipMessage(int index, int formatId, void *buffer, int bufferSize) {
     /* Format a 1-based index into the buffer, selecting a format string by ID from s_tipsConfig offsets. */
-    char *base = s_tipsConfig;
+    char *configBlock = s_tipsConfig;
     switch (formatId) {
         case 0x180303:
-            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0x98, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, configBlock + 0x98, index + 1);
             return;
         case 0x180201:
-            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0xAC, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, configBlock + 0xAC, index + 1);
             return;
         case 0x180304:
-            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0xC0, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, configBlock + 0xC0, index + 1);
             return;
         default:
-            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, base + 0xD4, index + 1);
+            ((void (*)(void *, int, char *, ...))boundedSprintf)(buffer, bufferSize, configBlock + 0xD4, index + 1);
             return;
     }
 }
