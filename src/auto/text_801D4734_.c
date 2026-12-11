@@ -3000,7 +3000,7 @@ struct WorldMorphAse {
     int duration;       /* 0x0C blend length in ticks */
     int delay;          /* 0x10 ticks to wait before the blend starts */
     float baseValue;    /* 0x14 weight restored by fn_801D7E54 */
-    char unused18[4];   /* 0x18 */
+    float secondValue;  /* 0x18 second blend value (swapped with baseValue when direction is 1) */
     int startTime;      /* 0x1C frame tick the blend was started at */
     float fromValue;    /* 0x20 blend start value */
     float toValue;      /* 0x24 blend end value */
