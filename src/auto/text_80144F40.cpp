@@ -902,10 +902,10 @@ static inline s32 findLayoutIndex(void *obj) {
     return -1;
 }
 
-extern "C" void OVEditRemoveLayout(void *layout) {
+extern "C" void OVEditRemoveLayout(void *layoutPtr) {
     /* OVEdit_RemoveLayout: remove a layout pointer from sOverlayLayoutQueue
-       by swapping the last entry into its slot, then shrinking. */
-    s32 slotIndex = findLayoutIndex(layout);
+       by swapping the last entry into its slot, then shrinking the queue. */
+    s32 slotIndex = findLayoutIndex(layoutPtr);
     if ((slotIndex >= 0) && (slotIndex >= 0) && (slotIndex < sOverlayLayoutQueue.count)) {
         s32 lastIndex = sOverlayLayoutQueue.count - 1;
         if (slotIndex != lastIndex) {
