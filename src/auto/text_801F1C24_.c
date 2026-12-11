@@ -1413,11 +1413,11 @@ void fn_801F3B00(void *self, int source) {
     fog->loaded = 1;
 }
 
-// Byte-swap four consecutive 32-bit words in place (reverse each word's bytes)
-// at the buffer returned by fn_801F1CE8 for the given argument.
-void fogColorByteSwap(void *unused, int arg1) {
+/* FogColorTMH's byte-swap method: reverse the byte order of each of the four
+   32-bit words of the source parameter block's raw value field at +0x2C. */
+void fogColorByteSwap(void *self, int source) {
     extern int *fn_801F1CE8(int);
-    unsigned char *bytes = (unsigned char *)fn_801F1CE8(arg1);
+    unsigned char *bytes = (unsigned char *)fn_801F1CE8(source);
     unsigned char temp;
     temp = bytes[0]; bytes[0] = bytes[3]; bytes[3] = temp;
     temp = bytes[1]; bytes[1] = bytes[2]; bytes[2] = temp;
