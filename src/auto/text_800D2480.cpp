@@ -577,7 +577,7 @@ extern "C" s32 lbl_80405C30[];
 extern "C" s32 lbl_80405C98[];
 extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
-extern "C" s32 fn_800B74B8(s8);
+extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 fn_800A5990(s32);
 extern "C" s32 fn_800A59CC(s32);
 extern "C" s32 fn_800A71A0(s32 *);
@@ -2623,7 +2623,7 @@ extern "C" s32 vfStatusToMask(s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 fn_800B74B8(s8 drive);
+extern "C" s32 detachDriveMasked(s8 drive);
 
 #pragma dont_inline reset
 

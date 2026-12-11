@@ -577,7 +577,7 @@ extern "C" s32 lbl_80405C30[];
 extern "C" s32 lbl_80405C98[];
 extern "C" s32 fn_800A54AC(void *);
 extern "C" void fn_800B777C(void *);
-extern "C" s32 fn_800B74B8(s8);
+extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 fn_800A5990(s32);
 extern "C" s32 fn_800A59CC(s32);
 extern "C" s32 fn_800A71A0(s32 *);
@@ -2713,7 +2713,7 @@ extern "C" void attachVfDrivers(s32* drivers, void* context) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-extern "C" s32 fn_800B74B8(s8 drive) {
+extern "C" s32 detachDriveMasked(s8 drive) {
     typedef s32 (*StatusFn)(void);
     /* Mount the virtual drive named by `drive` (detachDriveByLetter), then map its FRESULT
        to a success code (vfStatusToMask). The no-arg cast is a trampoline that leaves
@@ -2977,7 +2977,7 @@ extern "C" s32 fn_800BA404(void);
 extern "C" s32 fn_800B7B34(s8 slotChar) {
     s32 primaryHandle = lbl_80405C30[slotChar - 0x41];
     s32 secondaryHandle = lbl_80405C98[slotChar - 0x41];
-    if (fn_800B74B8(slotChar)) return -1;
+    if (detachDriveMasked(slotChar)) return -1;
     if (primaryHandle && secondaryHandle) {
         if (fn_800A59CC(secondaryHandle)) return -1;
         if (fn_800A5990(primaryHandle)) return -1;
