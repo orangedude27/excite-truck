@@ -43,6 +43,20 @@ typedef struct UITable {
 #define UITAG_COLUMN_STARTS 0x44 /* "column_offs" */
 #define UITAG_TEXT 0x50          /* "UITable:buf" */
 #define UITABLE_MAGIC 0x55495442 /* 'UITB' */
+
+/* A fixed-capacity string list built by stringListInit: `capacity` entry buffers of
+ * entrySize+1 bytes each, referenced through the pointer table at +0x10. */
+typedef struct StringList {
+    int capacity;    /* 0x00 entries allocated at init */
+    int entrySize;   /* 0x04 max text length per entry */
+    int count;       /* 0x08 entries filled so far */
+    int totalAdded;  /* 0x0C cumulative entries appended */
+    char **entries;  /* 0x10 pointer table of `capacity` entry buffers */
+} StringList;
+
+/* fn_80128668 is the game's C++ operator delete (MemFreeRing(ptr, 3)). Its rename is
+ * blocked: unconfigured src/game/iy_nw4r_snd.cpp still references the generated name. */
+#define operatorDelete fn_80128668
 #pragma scheduling invalid_target
 /* Initialize a StringList: store capacity (+0), entry size (+4) and count 0 (+8), allocate the pointer table and one (entrySize+1)-byte buffer per entry. */ void *stringListInit(void *list, int capacity, int entrySize, int reserved) {
     /* Initialize a fixed-capacity string list: store capacity/count/maxLen and allocate
