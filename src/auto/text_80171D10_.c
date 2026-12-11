@@ -1683,7 +1683,7 @@ extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
 /* When the race timer is below zero (lbl_80561A44) and not paused, draws the
    target marker (drawTargetMarker) above every active opponent car (all slots except
    the local player's car from GetPlayerCarIndex(-1) that pass virtual check f6). */
-void fn_80174794(void **crushMaster) {
+void drawOpponentTargetMarkers(void **crushMaster) {
     extern float fn_801B306C(void);
     extern int isTipsOverlayShown(void);
     extern int getRealCarRecordCount(void);
