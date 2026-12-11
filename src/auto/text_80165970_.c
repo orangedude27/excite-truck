@@ -316,7 +316,7 @@ extern "C" void loadTuningParams(void **arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void loadOrbitTuning(void) {
+/* Load orbit.val, resolve its "orbit_table" subtable for the current difficulty (logging the chosen id), rebuild the role entries, load the tuning params from the subtable, and release the value file. */ extern "C" void loadOrbitTuning(void) {
     /* Load the orbit value file, resolve the active orbit subtable, then load its parameters. */
     class Obj {
     public:
@@ -324,14 +324,14 @@ extern "C" void loadOrbitTuning(void) {
     };
     Obj *orbitValueFile;
     int orbitSubtableId;
-    void **orbitSubtable;
+    void **orbitParams;
 
     orbitValueFile = (Obj *)getValueFile(lbl_8032FCC0 + 0x1C0);
     orbitSubtableId = getDifficultySettingString(lbl_8032FCC0 + 0x1CC);
     Abend_Log(lbl_8032FCC0 + 0x1D8, orbitSubtableId);
-    orbitSubtable = orbitValueFile->method(orbitSubtableId);
+    orbitParams = orbitValueFile->method(orbitSubtableId);
     ((void (*)(void))initRoleEntries)();
-    loadTuningParams(orbitSubtable);
+    loadTuningParams(orbitParams);
     releaseValueFile(orbitValueFile);
 }
 #pragma cplusplus reset
