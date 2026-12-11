@@ -1415,7 +1415,7 @@ void fn_801F3B00(void *self, int source) {
 
 // Byte-swap four consecutive 32-bit words in place (reverse each word's bytes)
 // at the buffer returned by fn_801F1CE8 for the given argument.
-void fn_801F3B40(void *unused, int arg1) {
+void fogColorByteSwap(void *unused, int arg1) {
     extern int *fn_801F1CE8(int);
     unsigned char *bytes = (unsigned char *)fn_801F1CE8(arg1);
     unsigned char temp;
