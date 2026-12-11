@@ -926,8 +926,9 @@ extern void *operatorNew(int, const char *);
 extern void *initWaterQuad(void *);
 extern char lbl_8034ADC8[];
 #pragma cplusplus on
+/* Allocates a water-quad object (0x2C60 bytes) and constructs it; if the quad
+ * comes back in state 0 it is marked for deletion (SetFlag(1)) and NULL is returned. */
 extern "C" int createWaterQuad(void) {
-    /* Creates a water quad object and initializes it if valid */
     class WaterQuad {
     public:
         virtual void SetFlag(int);
@@ -938,19 +939,19 @@ extern "C" int createWaterQuad(void) {
     extern void *operatorNew(int, const char *);
     extern void *initWaterQuad(void *);
     extern char lbl_8034ADC8[];
-    WaterQuad *obj = (WaterQuad *)operatorNew(0x2c60, lbl_8034ADC8);
-    if (obj != 0) {
-        obj = (WaterQuad *)initWaterQuad(obj);
+    WaterQuad *quad = (WaterQuad *)operatorNew(0x2c60, lbl_8034ADC8);
+    if (quad != 0) {
+        quad = (WaterQuad *)initWaterQuad(quad);
     }
-    if (obj != 0) {
-        if (obj->GetState() == 0) {
-            if (obj != 0) {
-                obj->SetFlag(1);
+    if (quad != 0) {
+        if (quad->GetState() == 0) {
+            if (quad != 0) {
+                quad->SetFlag(1);
             }
-            obj = 0;
+            quad = 0;
         }
     }
-    return (int)obj;
+    return (int)quad;
 }
 #pragma cplusplus reset
 void *initWaterQuad(void *arg0)
