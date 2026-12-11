@@ -5676,7 +5676,7 @@ u32 fn_80155C88(void) { return 1; }
 
 extern int vsprintf(char *, const char *, va_list);
 /* Format a string into this object's text buffer at offset 0x14. */
-void formatPrimaryText(void *obj, const char *fmt, ...) {
+/* Format a printf-style string into the primary text buffer at offset 0x14 of a UI text object. */ void formatPrimaryText(void *obj, const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
     vsprintf((char *)obj + 0x14, fmt, args);
