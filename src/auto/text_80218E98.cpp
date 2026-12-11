@@ -33,7 +33,7 @@ extern "C" char lbl_8033DAD8[];
 extern "C" s32 randomIntInRange(s32, s32, s32);
 extern "C" s32 getLocalizedText(void *);
 extern "C" s32 fontGlyphHeight(void *);
-extern "C" void fn_80224DDC(void *, f32, f32, f32);
+extern "C" void applyTextBoxRotation(void *, f32, f32, f32);
 extern f32 lbl_805634E0;
 extern "C" s32 lbl_80490920[];
 extern "C" s32 lbl_802F9EE0[];
@@ -7670,7 +7670,7 @@ extern "C" void *constructTextBoxWidget(void *arg0, s32 arg1, void *arg2) {
     if (!(*(f32 *)&s_floatEpsilon >= (f32)FN8021C18C_ABS((double)sp10)) ||
         !(*(f32 *)&s_floatEpsilon >= (f32)FN8021C18C_ABS((double)spC)) ||
         !(*(f32 *)&s_floatEpsilon >= (f32)FN8021C18C_ABS((double)sp8))) {
-        fn_80224DDC((void *)self, sp10, spC, sp8);
+        applyTextBoxRotation((void *)self, sp10, spC, sp8);
     }
     return (void *)self;
 }
@@ -7705,7 +7705,7 @@ extern "C" void *destroyTextBoxWidget(void *self, s32 deleteFlags) {
     return self;
 }
 #pragma scheduling on
-extern "C" void fn_80224DDC(void *arg0, f32 x, f32 y, f32 z) {
+extern "C" void applyTextBoxRotation(void *arg0, f32 x, f32 y, f32 z) {
     f32 result[11];
     f32 scaled[3];
     *(u8 *)((u8 *)arg0 + 0x299) = 1;
