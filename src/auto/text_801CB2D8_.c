@@ -273,7 +273,7 @@ done:
 }
 
 /* If not blocked by isBootOption400Set, forwards the call to pushAwardsStatValue when isChallengeTaskActive() returns 0. */
-void fn_801CB750(int arg0, int arg1, f32 farg0) {
+void pushAwardsStat(int arg0, int arg1, f32 farg0) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:

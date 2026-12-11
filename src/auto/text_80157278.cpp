@@ -491,7 +491,7 @@ public:
 
 extern "C" s32 fn_80128668(void*);
 extern "C" s32 stricmp(const char *, const char *);
-extern "C" void fn_801CB750(s32, s32);
+extern "C" void pushAwardsStat(s32, s32);
 extern "C" s32 getRecordPlayerCount();
 extern "C" s32 isReplayPlayback();
 extern "C" void addPendingCounterValue(s32, s32);
@@ -1752,13 +1752,13 @@ extern "C" s32 getBonusTrackerRecordCount(void* tracker) {
 
 /* One step of a bonus tracker on a frame that emits nothing: once the progress
  * counted for the award type at 0x268 (held in 0x260) has passed the level at
- * 0x24C, that award is given to this tracker's player through fn_801CB750 and
+ * 0x24C, that award is given to this tracker's player through pushAwardsStat and
  * the progress is cleared.  fn_801590A8 takes the same step at a frame end. */
 extern "C" void stepBonusTrackerAward(void* arg0) {
     if (((Fn8015889C*)arg0)->mProgress260 > ((Fn8015889C*)arg0)->mLevel24C) {
         s32 instance = ((Fn8015889C*)arg0)->mInstance268;
         if (instance != 0) {
-            fn_801CB750(instance, ((Fn8015889C*)arg0)->m4);
+            pushAwardsStat(instance, ((Fn8015889C*)arg0)->m4);
         }
         ((Fn8015889C*)arg0)->mProgress260 = BONUS_NONE;
     }
@@ -1880,7 +1880,7 @@ extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
    vtable+0x84, clears the main progress (0x25C) and the second counter (0x264)
    and moves the time (0x258) on by one frame.  Once the progress counted for
    the instance at 0x268 (0x260) has passed the level at 0x24C, that instance is
-   told about this tracker through fn_801CB750 and its progress is cleared -
+   told about this tracker through pushAwardsStat and its progress is cleared -
    the step stepBonusTrackerAward takes on its own, plus the counters emitBonusTrackerValue would
    have reset after emitting. */
 extern "C" void fn_801590A8(void* self) {
@@ -1891,7 +1891,7 @@ extern "C" void fn_801590A8(void* self) {
     if (((Fn8015889C*)self)->mProgress260 > ((Fn8015889C*)self)->mLevel24C) {
         s32 instance = ((Fn8015889C*)self)->mInstance268;
         if (instance != 0) {
-            fn_801CB750(instance, ((Fn8015889C*)self)->m4);
+            pushAwardsStat(instance, ((Fn8015889C*)self)->m4);
         }
         ((Fn8015889C*)self)->mProgress260 = BONUS_NONE;
     }
@@ -2011,7 +2011,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
   self->v33();
   *(f32*)(bytes+0x258) += lbl_8056177C;
   if (*(f32*)(bytes+0x260) > *(f32*)(bytes+0x24c)) {
-   if (*(s32*)(bytes+0x268)) fn_801CB750(*(s32*)(bytes+0x268),*(s32*)(bytes+4));
+   if (*(s32*)(bytes+0x268)) pushAwardsStat(*(s32*)(bytes+0x268),*(s32*)(bytes+4));
    *(f32*)(bytes+0x260)=0.0f;
   }
  }
@@ -4754,7 +4754,7 @@ extern "C" void resetBonusTrackerProgress(Unk801577F0* self) {
     if (*(f32*)((u8*)self + 0x260) > *(f32*)((u8*)self + 0x24c)) {
         s32 r3 = *(s32*)((u8*)self + 0x268);
         if (r3 != 0) {
-            fn_801CB750(r3, self->m4);
+            pushAwardsStat(r3, self->m4);
         }
         *(f32*)((u8*)self + 0x260) = F32_ZERO;
     }
