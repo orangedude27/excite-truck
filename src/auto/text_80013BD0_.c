@@ -184,7 +184,7 @@ extern "C" void fn_80013DF0(s32 screen) {
     class RaceOvrLayout {
     public:
         virtual void method0x8();              /* 0x8 */
-        virtual void *findElement(void *name); /* 0xC fn_80148284: stricmp over the element list */
+        virtual void *findElement(void *name); /* 0xC findLayoutElement: stricmp over the element list */
     };
     if (isWidescreenMode() != 0) {
         return ((RaceOvrLayout *)*(void **)((u8 *)sRaceOverlays[screen] + 0x50))->findElement(MSG_LAP_BODY_1_WS);
