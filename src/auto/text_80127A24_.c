@@ -9,7 +9,7 @@ extern int lbl_8055DF60;
 extern int lbl_8041DF58[][5];
 extern int fn_80127AA0(void);
 extern int PumpSystemTasks(int);
-extern int fn_80127AB8(void *);
+extern int popPointerEvent(void *);
 void fn_80127A24(void) {
     typedef int (*FlushFn)(void);
     // Flush pending alarm work through PumpSystemTasks, then clear the 16-entry record ring (lbl_8041DF58)
@@ -23,7 +23,7 @@ void PumpAndPopPointerEvent(int record) {
     /* Forward to the alarm helper, then pop the next 5-word record from the
        16-entry ring (lbl_8041DF58) into the caller's buffer. */
     PumpSystemTasks(record);
-    fn_80127AB8((void *)record);
+    popPointerEvent((void *)record);
 }
 
 void fn_80127A84(int *outX, int *outY, int *outButtons) {
@@ -41,7 +41,7 @@ int fn_80127AA0(void) {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling 603
-int fn_80127AB8(void *arg0) {
+int popPointerEvent(void *arg0) {
     int offset;
     int (*table)[5];
     int (*row)[5];
