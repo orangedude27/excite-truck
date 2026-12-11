@@ -40,41 +40,42 @@ void fn_802793AC(void) {}
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Initialize one 0xA0-byte entry in gCarRecordTable with default float values. */
+/* Reset one car's 0xA0-byte record in gCarRecordTable: clear its name and set
+ * all four parameter groups to their default floats. */
 void resetCarTableRecord(int index) {
-    unsigned char *entry = gCarRecordTable + index * 0xA0;
-    *(unsigned char *)(entry + 0x00) = 0;
-    *(float *)(entry + 0x28) = lbl_805640D8;
-    *(float *)(entry + 0x24) = lbl_805640D8;
-    *(float *)(entry + 0x20) = lbl_805640D8;
-    *(float *)(entry + 0x34) = lbl_805640DC;
-    *(float *)(entry + 0x30) = lbl_805640DC;
-    *(float *)(entry + 0x2C) = lbl_805640DC;
-    *(float *)(entry + 0x38) = lbl_805640E0;
-    *(float *)(entry + 0x3C) = lbl_805640E4;
-    *(float *)(entry + 0x48) = lbl_805640D8;
-    *(float *)(entry + 0x44) = lbl_805640D8;
-    *(float *)(entry + 0x40) = lbl_805640D8;
-    *(float *)(entry + 0x54) = lbl_805640DC;
-    *(float *)(entry + 0x50) = lbl_805640DC;
-    *(float *)(entry + 0x4C) = lbl_805640DC;
-    *(float *)(entry + 0x58) = lbl_805640E0;
-    *(float *)(entry + 0x5C) = lbl_805640E4;
-    *(float *)(entry + 0x68) = lbl_805640D8;
-    *(float *)(entry + 0x64) = lbl_805640D8;
-    *(float *)(entry + 0x60) = lbl_805640D8;
-    *(float *)(entry + 0x74) = lbl_805640DC;
-    *(float *)(entry + 0x70) = lbl_805640DC;
-    *(float *)(entry + 0x6C) = lbl_805640DC;
-    *(float *)(entry + 0x78) = lbl_805640E0;
-    *(float *)(entry + 0x7C) = lbl_805640E4;
-    *(float *)(entry + 0x88) = lbl_805640D8;
-    *(float *)(entry + 0x84) = lbl_805640D8;
-    *(float *)(entry + 0x80) = lbl_805640D8;
-    *(float *)(entry + 0x94) = lbl_805640DC;
-    *(float *)(entry + 0x90) = lbl_805640DC;
-    *(float *)(entry + 0x8C) = lbl_805640DC;
-    *(float *)(entry + 0x98) = lbl_805640E0;
-    *(float *)(entry + 0x9C) = lbl_805640E4;
+    CarTableRecord *record = (CarTableRecord *)(gCarRecordTable + index * 0xA0);
+    record->name[0] = 0;
+    record->group[0][2] = lbl_805640D8;
+    record->group[0][1] = lbl_805640D8;
+    record->group[0][0] = lbl_805640D8;
+    record->group[0][5] = lbl_805640DC;
+    record->group[0][4] = lbl_805640DC;
+    record->group[0][3] = lbl_805640DC;
+    record->group[0][6] = lbl_805640E0;
+    record->group[0][7] = lbl_805640E4;
+    record->group[1][2] = lbl_805640D8;
+    record->group[1][1] = lbl_805640D8;
+    record->group[1][0] = lbl_805640D8;
+    record->group[1][5] = lbl_805640DC;
+    record->group[1][4] = lbl_805640DC;
+    record->group[1][3] = lbl_805640DC;
+    record->group[1][6] = lbl_805640E0;
+    record->group[1][7] = lbl_805640E4;
+    record->group[2][2] = lbl_805640D8;
+    record->group[2][1] = lbl_805640D8;
+    record->group[2][0] = lbl_805640D8;
+    record->group[2][5] = lbl_805640DC;
+    record->group[2][4] = lbl_805640DC;
+    record->group[2][3] = lbl_805640DC;
+    record->group[2][6] = lbl_805640E0;
+    record->group[2][7] = lbl_805640E4;
+    record->group[3][2] = lbl_805640D8;
+    record->group[3][1] = lbl_805640D8;
+    record->group[3][0] = lbl_805640D8;
+    record->group[3][5] = lbl_805640DC;
+    record->group[3][4] = lbl_805640DC;
+    record->group[3][3] = lbl_805640DC;
+    record->group[3][6] = lbl_805640E0;
+    record->group[3][7] = lbl_805640E4;
 }
 #pragma pop
