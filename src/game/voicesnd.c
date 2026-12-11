@@ -201,9 +201,10 @@ int initVoiceMixer(void *mixer) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void stopAllVoiceSounds(void *arg0) {
-    /* Stop every active voice sound in the mixer's 0x200-entry work buffer, then tick the SPU mixer. */
-    class VoiceSndObj {
+extern "C" void stopAllVoiceSounds(void *mixer) {
+    /* Stop every sound still active in the mixer's 0x200-slot voice table: release
+       each sound whose state is not stopped (3), then run the AX mixer tick. */
+    class VoiceSnd {
     public:
         virtual void v0();
         virtual void v1();
@@ -214,21 +215,21 @@ extern "C" void stopAllVoiceSounds(void *arg0) {
         virtual void releaseVoices();
         virtual int getState();
     };
-    register int slotOffset = 0;
-    register int slotIndex = 0;
-    VoiceSndObj *sound;
+    register int slotByteOffset = 0;
+    register int slot = 0;
+    VoiceSnd *snd;
 
     do {
-        sound = *(VoiceSndObj **)((char *)*(void **)((char *)arg0 + 4) + slotOffset);
-        if (sound != 0) {
-            if (sound->getState() != 3) {
-                sound = *(VoiceSndObj **)((char *)*(void **)((char *)arg0 + 4) + slotOffset);
-                sound->releaseVoices();
+        snd = *(VoiceSnd **)((char *)*(void **)((char *)mixer + 4) + slotByteOffset);
+        if (snd != 0) {
+            if (snd->getState() != 3) {
+                snd = *(VoiceSnd **)((char *)*(void **)((char *)mixer + 4) + slotByteOffset);
+                snd->releaseVoices();
             }
         }
-        slotIndex++;
-        slotOffset += 4;
-    } while (slotIndex < 0x200);
+        slot++;
+        slotByteOffset += 4;
+    } while (slot < 0x200);
     voiceMixerUpdate();
 }
 #pragma cplusplus reset
