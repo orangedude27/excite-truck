@@ -45,7 +45,7 @@ extern u8 lbl_8055F024;
 extern s32 lbl_8034EEB8[0x100];
 extern void resetHudOverlays(void);
 extern s32 KERNEL_GetTimeMs(void);
-extern s32 lbl_8055D348;
+extern s32 hudFrameTickMs;
 extern f32 lbl_8055D34C;
 extern void updateHudFrameDelta(void);
 extern void fn_80230B5C(void *);
@@ -427,7 +427,7 @@ extern "C" void drawPaTimingHint(void) {
 }
 /* Hud_UpdateFrameDelta: sample the frame timer, compute delta seconds since the
  * last HUD tick (clamped to >= 0), store it in lbl_8055D34C, and save the
- * current tick in lbl_8055D348. lbl_80560124 is 1000.0f (ticks-per-second). */
+ * current tick in hudFrameTickMs. lbl_80560124 is 1000.0f (ticks-per-second). */
 void updateHudFrameDelta(void) {
     f32 deltaSeconds;
     f32 clampedDeltaSeconds;
@@ -435,10 +435,10 @@ void updateHudFrameDelta(void) {
 
     currentTickMs = KERNEL_GetTimeMs();
     clampedDeltaSeconds = lbl_8056011C;
-    deltaSeconds = (f32)(currentTickMs - lbl_8055D348) / lbl_80560124;
+    deltaSeconds = (f32)(currentTickMs - hudFrameTickMs) / lbl_80560124;
     clampedDeltaSeconds = (clampedDeltaSeconds > deltaSeconds) ? clampedDeltaSeconds : deltaSeconds;
     lbl_8055D34C = clampedDeltaSeconds;
-    lbl_8055D348 = currentTickMs;
+    hudFrameTickMs = currentTickMs;
 }
 
 #pragma pop
@@ -882,7 +882,7 @@ void drawAwardsScreen(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (p[2] != p[1]) {
         *((s32 *)arg0 + 2) = *((s32 *)arg0 + 1);
-        p[3] = fn_80009C84() != 0 ? lbl_8055D348 : KERNEL_GetTimeMs();
+        p[3] = fn_80009C84() != 0 ? hudFrameTickMs : KERNEL_GetTimeMs();
     }
     flushQueuedDrawing();
     switch (p[1]) {
@@ -1001,7 +1001,7 @@ extern "C" void fn_800066B4(void *arg0) {
     f = (f32)KERNEL_GetTimeMs();
     sin(lbl_80560150 * (lbl_80560154 * f));
     if (*(void **)((u8 *)arg0 + 0x1C) == 0) return;
-    if (fn_80009C84()) now = lbl_8055D348;
+    if (fn_80009C84()) now = hudFrameTickMs;
     else now = KERNEL_GetTimeMs();
     f = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
     if (f < lbl_8056015C) updateUiAnimationClock(1);
@@ -1538,7 +1538,7 @@ extern "C" void resetHudOverlays(void) {
 void fn_80007210(void) {
 #define ResetOverlays resetHudOverlays
 #define GetCurrentTimeMs KERNEL_GetTimeMs
-#define hudFrameTimerBase lbl_8055D348
+#define hudFrameTimerBase hudFrameTickMs
     ResetOverlays();
     hudFrameTimerBase = GetCurrentTimeMs();
 #undef ResetOverlays
@@ -1651,7 +1651,7 @@ extern "C" void updateSessionCarInfo(void) {
     if (overlay[2] != 3) {
         overlay[2] = 3;
         if (fn_80009C84() != 0) {
-            startTick = lbl_8055D348;
+            startTick = hudFrameTickMs;
         } else {
             startTick = KERNEL_GetTimeMs();
         }
