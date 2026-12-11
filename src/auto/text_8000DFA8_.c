@@ -1480,7 +1480,7 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
 #pragma pop
 void fn_80010FDC(char *name, s32 id) {
     extern f32 lbl_8055D4D8;
-    extern f32 fn_8000EDC0(s32);
+    extern f32 getCenterItemScale(s32);
     extern f32 scaledTextWidth(f32, s32);
     extern void *memset(void *, s32, u32);
     extern char *strncpy(char *, const char *, unsigned long);
@@ -1499,7 +1499,7 @@ void fn_80010FDC(char *name, s32 id) {
     f32 temp_f29;
 
     temp_f30 = lbl_8055D4D8;
-    temp_f29 = fn_8000EDC0(id);
+    temp_f29 = getCenterItemScale(id);
     if (scaledTextWidth(temp_f29, (s32)name) > temp_f30) {
         root = (Unk80350F88 *)&lbl_803514A0;
         temp_f31 = gFloatOne;
@@ -2701,7 +2701,7 @@ void fn_8000E874(s32 arg0) {
 /* get_center_item_scale: the draw scale of a DCIT center item of the given kind.
  * With more than two racers every center item draws at 1.0; kinds 12 and 14 use
  * 1.5, kind 13 uses 1.8 and kind 11 uses 1.0.  Any other kind is a fatal error. */
-f32 fn_8000EDC0(s32 itemKind) {
+f32 getCenterItemScale(s32 itemKind) {
     #define CENTER_SCALE_ONE   gFloatOne /* 1.0f */
     #define CENTER_SCALE_LARGE lbl_805602B8 /* 1.5f */
     #define CENTER_SCALE_TALL  lbl_805602BC /* 1.8f */
@@ -2778,7 +2778,7 @@ s32 fn_8000EE54(s32 itemKind) {
 #pragma scheduling on
 #pragma use_lmw_stmw off
 void fn_8000EF74(register s32 arg0) {
-    extern f32 fn_8000EDC0(s32);
+    extern f32 getCenterItemScale(s32);
     extern s32 fn_8000EE54(s32);
     extern f32 getHudListTop(s32, f32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
@@ -2803,7 +2803,7 @@ void fn_8000EF74(register s32 arg0) {
         temp_f30 = gFloatZero;
         i1 = 0;
         while (i1 < *(s32 *)(root + 0x288)) {
-            temp_f30 += fn_8000EDC0(*(s32 *)(entry1 + 0x40));
+            temp_f30 += getCenterItemScale(*(s32 *)(entry1 + 0x40));
             entry1 += 0x40;
             i1++;
         }
@@ -2813,7 +2813,7 @@ void fn_8000EF74(register s32 arg0) {
         entry2 = root + 8;
         i1 = 0;
         while (i1 < *(s32 *)(root2 + 0x288)) {
-            temp_f27 = fn_8000EDC0(*(s32 *)(entry2 + 0x38));
+            temp_f27 = getCenterItemScale(*(s32 *)(entry2 + 0x38));
             temp_f26 = temp_f27 * (f32)lbl_80558A90;
             temp_f25 = temp_f28 - 0.5f * temp_f26;
             drawShadowedText(fn_8000EE54(*(s32 *)(entry2 + 0x38)), 0x14,
