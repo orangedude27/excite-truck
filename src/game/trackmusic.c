@@ -245,25 +245,25 @@ void trackMusicShufflePlayOrder(void)
    the shuffled play order from the new count. */
 void trackMusicRebuildSongList(void) {
     long capacity;
-    long limit;
-    long i;
-    long index;
-    char *path;
+    long scanLimit;
+    long songIndex;
+    long slotIndex;
+    char *songPath;
     char **entries;
     capacity = gTrackMusicPathList.m_capacity;
     gTrackMusicPathList.m_count = 0;
-    limit = ((long (*)(struct TrackMusicList *))getTrackMusicSongCount)(&gTrackMusicPathList);
-    if (capacity < limit) {
-        limit = capacity;
+    scanLimit = ((long (*)(struct TrackMusicList *))getTrackMusicSongCount)(&gTrackMusicPathList);
+    if (capacity < scanLimit) {
+        scanLimit = capacity;
     }
-    i = 0;
-    while (i < limit) {
-        path = getScannedSongPath(i);
-        index = gTrackMusicPathList.m_count;
-        i++;
+    songIndex = 0;
+    while (songIndex < scanLimit) {
+        songPath = getScannedSongPath(songIndex);
+        slotIndex = gTrackMusicPathList.m_count;
+        songIndex++;
         entries = gTrackMusicPathList.m_entries;
-        gTrackMusicPathList.m_count = index + 1;
-        entries[index] = path;
+        gTrackMusicPathList.m_count = slotIndex + 1;
+        entries[slotIndex] = songPath;
     }
     trackMusicShufflePlayOrder();
 }
