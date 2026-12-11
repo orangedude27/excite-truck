@@ -50,7 +50,7 @@ extern void *fn_801AC26C(void);
 extern void transformPointToWorld(void *, Vec *, void *);
 #pragma scheduling invalid_target
 /* Create/return an obstacle object for the current mode (mode id at fn_801792F8()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
-void *fn_801A9660(void) {
+void *createModeObstacle(void) {
     extern char lbl_80335528[];
     extern char lbl_80335538[];
     unsigned int modeIndex = *(unsigned int *)((char *)fn_801792F8() + 0x50) - 6;
