@@ -3,7 +3,7 @@ extern void drawScaledText(s32, s32, void *, f32, f32, f32, ...);
 extern void *getSceneState(void);
 extern s32 sendUiEventToArenaMaster(s32, s32);
 extern s32 fn_801769A8(void);
-extern s32 fn_80005580(s32);
+extern s32 isPlayerOutOfRace(s32);
 extern s32 fn_80005678(void);
 extern s32 fn_80005694(void);
 
@@ -253,7 +253,7 @@ extern "C" void selectPlayerHudOverlays(void) {
     overlayManager = (OverlayManager *)entryCursor;
     for (player = 0; player < playerCount;
          entryCursor = (OverlayCursor *)((u8 *)entryCursor + sizeof(OverlayEntry)), player++) {
-        if (fn_80005580(player) != 0) { /* this player is out of the race */
+        if (isPlayerOutOfRace(player) != 0) { /* this player is out of the race */
             fn_800056C8(player, (s32)overlayManager->closure);
         } else {
             fn_800056C8(player, (s32)entryCursor->fallback);
