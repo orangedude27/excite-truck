@@ -521,7 +521,7 @@ void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
             *(void**)obj = (void*)&sCollisionSoundSlotVTable;
             if (ownedChild != NULL) {
                 if (ownedChild != NULL)
-                    callPrevDtorCpp_801B3BD4(ownedChild);
+                    destroyOwnedChild(ownedChild);
                 *(void**)((u8*)obj + 0x1C) = NULL;
             }
         }
