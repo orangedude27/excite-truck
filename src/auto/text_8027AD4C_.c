@@ -47,7 +47,7 @@ extern char lbl_80347BD0[];
 
 extern char msgEventPathCompleted[];
 extern char msgEventPathChallengeUnlockedPath[];
-extern char lbl_80347C38[];
+extern char sUnknownEventPathTypeMsg[];
 extern char lbl_80347C70[];
 extern char *getLocalizedText(char *);
 long isEventPathCleared(void *);
@@ -1755,7 +1755,7 @@ long fn_8027CE4C(long contestName) {
     case 1:
         return ((long (*)(void))fn_8027CB20)();
     default:
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C38, contestName, pathType);
+        ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, contestName, pathType);
         return 1;
     }
 }
@@ -1778,7 +1778,7 @@ long fn_8027CEC4(long contestName) {
         return ((long (*)(void))isContestGradePassing)();
     default:
         /* "eventpath: contest %s has unknown event-path type %d" */
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C38, contestName, pathType);
+        ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, contestName, pathType);
         return 1;
     }
 }
@@ -1796,7 +1796,7 @@ long fn_8027CF3C(long name) {
     case 1:
         return fn_8027CAB4(event);
     default:
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C38, name, pathType);
+        ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, name, pathType);
         return 1;
     }
 }
@@ -1893,7 +1893,7 @@ extern "C" void getEventPathStatusText(long contestName, char *outText, long max
         formatChallengeEventPathStatus((long)entry, outText, maxLen);
         break;
     default:
-        ((void (*)(char *, ...))Abend_Panic)(lbl_80347C38, contestName, pathType);
+        ((void (*)(char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, contestName, pathType);
         break;
     }
 }
