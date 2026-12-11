@@ -3540,7 +3540,7 @@ extern "C" void fn_8021D878(void *widget) {
     }
 }
 
-extern "C" s32 fn_8021D8D4(void *self) {
+extern "C" s32 getMenuTextDisplayState(void *self) {
     /* Return object state: 0 if pointer at +0x258 is null; 4 if flag at +0x1B
        is clear; otherwise if virtual v0() of object at +0x254 is nonzero returns
        normalized v1(), else returns normalized comparison *(*+0x258) == *(+0x25C). */
