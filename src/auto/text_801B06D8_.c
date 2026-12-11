@@ -23,7 +23,7 @@ extern u8 lbl_8055E692;
 extern void *getDeitySlot(s32);
 extern s32 fn_80128668(void);
 void *destroyDeitySlot(void *, s32);
-extern void *fn_801B21B8(void *);
+extern void *constructDeitySlot(void *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern char lbl_80335BFC[];
 extern f32 lbl_80562604;
@@ -1420,7 +1420,7 @@ extern void *fn_8013C9F4(s32);
     pool = operatorNewArray((slotCount << 7) + 0x10, resourceBase + 0x130);
     sDeitySlotTable =
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))constructNewArray)(
-            pool, fn_801B21B8, (void (*)(void))destroyDeitySlot, 0x80, slotCount);
+            pool, constructDeitySlot, (void (*)(void))destroyDeitySlot, 0x80, slotCount);
     __AXFXGetLfoSinTable_801769CC();
     sDeitySlotCutoff = fn_800081F0();
     manager = ((InitObject *)getArenaMaster())->initialize();
@@ -1463,7 +1463,7 @@ extern "C" void *destroyDeitySlot(void *obj, s32 deleteFlag) {
  * +4..+0x3B state bytes and its owned child pointers (+0x3C, +0x58), initialize two
  * 0..10000 float counters (+0x40..+0x54), and set the -1 sentinels (+0x60, +0x6C)
  * and trailing float (+0x70). */
-void *fn_801B21B8(void *obj) {
+void *constructDeitySlot(void *obj) {
     register float defaultValue = lbl_805625BC;
     register int zero = 0;
     *(void **)obj = lbl_80335BFC;
