@@ -3835,7 +3835,7 @@ extern "C" s32 openFileByPath(void *path, s32 indexByte, s32 info) {
 // Ensure the file handle's volume is ready, then resolve/refresh the file state.
 // Holds the volume lock (vol + 0x1F90) across the operation, stores the result
 // as the last VF error (vfManagerBlock[16] and vol + 0x1F80), and returns it.
-extern "C" void *fn_800A9B0C(void *fileArg) {
+extern "C" void *openFileByInfo(void *fileArg) {
     void *volume;
     s32 result;
 
@@ -5241,7 +5241,7 @@ extern "C" s32 openFileByPath(void *, s32, s32);
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2);
 
 
-extern "C" void* fn_800A9B0C(void*);
+extern "C" void* openFileByInfo(void*);
 
 #pragma dont_inline on
 extern "C" s32 fn_800B76A8(s32 flags, s32 callback);

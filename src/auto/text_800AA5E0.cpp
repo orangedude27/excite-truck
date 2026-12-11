@@ -1293,7 +1293,7 @@ extern "C" s32 openFileByPath(void *arg0, s32 arg1, s32 arg2);
 #pragma dont_inline on
 #pragma push
 #pragma opt_common_subs off
-extern "C" void *fn_800A9B0C(void *fileArg);
+extern "C" void *openFileByInfo(void *fileArg);
 
 #pragma pop
 #pragma dont_inline reset
@@ -3703,7 +3703,7 @@ extern "C" s32 openFileByPath(void *, s32, s32);
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2);
 
 
-extern "C" void* fn_800A9B0C(void*);
+extern "C" void* openFileByInfo(void*);
 
 #pragma dont_inline on
 extern "C" s32 fn_800B76A8(s32 flags, s32 callback);

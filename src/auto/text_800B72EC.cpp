@@ -1297,7 +1297,7 @@ extern "C" s32 openFileByPath(void *arg0, s32 arg1, s32 arg2);
 #pragma dont_inline on
 #pragma push
 #pragma opt_common_subs off
-extern "C" void *fn_800A9B0C(void *fileArg);
+extern "C" void *openFileByInfo(void *fileArg);
 
 #pragma pop
 #pragma dont_inline reset
@@ -2794,11 +2794,11 @@ extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     ((void (*)(void))vfStatusToMask)();
 }
 
-extern "C" void* fn_800A9B0C(void*);
+extern "C" void* openFileByInfo(void*);
 extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    // Alarm callback: resolve the file state for this alarm (fn_800A9B0C), then fold the result into a nonzero sign mask (vfStatusToMask).
-    vfStatusToMask((s32)fn_800A9B0C(alarm));
+    // Alarm callback: resolve the file state for this alarm (openFileByInfo), then fold the result into a nonzero sign mask (vfStatusToMask).
+    vfStatusToMask((s32)openFileByInfo(alarm));
 }
 
 #pragma dont_inline on

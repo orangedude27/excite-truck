@@ -3809,7 +3809,7 @@ extern "C" s32 openFileByPath(void *arg0, s32 arg1, s32 arg2) {
 // Ensure the file handle's volume is ready, then resolve/refresh the file state.
 // Holds the volume lock (vol + 0x1F90) across the operation, stores the result
 // as the last VF error (vfManagerBlock[16] and vol + 0x1F80), and returns it.
-extern "C" void *fn_800A9B0C(void *fileArg) {
+extern "C" void *openFileByInfo(void *fileArg) {
     void *volume;
     s32 result;
 
@@ -12347,11 +12347,11 @@ extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     ((void (*)(void))vfStatusToMask)();
 }
 
-extern "C" void* fn_800A9B0C(void*);
+extern "C" void* openFileByInfo(void*);
 extern "C" void fn_800B7684(OSAlarm *alarm, OSContext *ctx) {
 #pragma unused(ctx)
-    // Alarm callback: resolve the file state for this alarm (fn_800A9B0C), then fold the result into a nonzero sign mask (vfStatusToMask).
-    vfStatusToMask((s32)fn_800A9B0C(alarm));
+    // Alarm callback: resolve the file state for this alarm (openFileByInfo), then fold the result into a nonzero sign mask (vfStatusToMask).
+    vfStatusToMask((s32)openFileByInfo(alarm));
 }
 
 #pragma dont_inline on
