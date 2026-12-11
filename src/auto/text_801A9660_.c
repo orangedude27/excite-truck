@@ -12,7 +12,6 @@ public:
 struct ObstacleEventSink {
     virtual void f0(void *peer);
 };
-#define Dummy_801ABFF8 ObstacleEventSink
 #pragma cplusplus off
 struct FnTable_801ADA9C { char pad[0x18]; void (*call)(void *, void *, void *); };
 struct Obj_801ADA9C { struct FnTable_801ADA9C *vtable; };
