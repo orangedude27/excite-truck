@@ -1547,7 +1547,7 @@ extern "C" long getCurrentIdentSlot(void);
 extern "C" void *getContestRecordEntry(long, long, long, long);
 extern "C" long getGradeIndex(void);
 #pragma cplusplus on
-extern "C" long isContestGradePassing(void *contestEvent) {
+/* Challenge goal check: the contest's saved grade must reach the goal's "passing_grade". */ extern "C" long isContestGradePassing(void *contestEvent) {
     /* Challenge-mode event-path goal check: returns 1 when the contest's saved grade
      * (record +8) is at least as good as the grade named by the goal object's
      * "passing_grade" attribute, otherwise 0. */
