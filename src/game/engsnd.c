@@ -35,7 +35,7 @@ extern u8 lbl_8055B500, lbl_8055B508, lbl_8055B510, lbl_8055B514;
 extern u8 lbl_8055B518, lbl_8055B51C, lbl_8055B520, lbl_8055B528;
 extern u8 lbl_8055B52C, lbl_8055B534, lbl_8055B53C;
 extern f32 sEngineSoundLevel;
-extern f32 lbl_80563238, lbl_8056323C, lbl_80563240, lbl_80563244;
+extern f32 sZeroFloatConst, lbl_8056323C, lbl_80563240, lbl_80563244;
 extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma cplusplus on
 #pragma push
@@ -57,7 +57,7 @@ f32 z, scale, height; f32 width, half, e, d, c, b, a, y, x;
 result = (MyClass *)operatorNew(0x158, (const char *)&lbl_8055B500);
 if (result != 0) {
 result->vtable = (void *)&lbl_8033C1E0;
-if (lbl_8055EDBC == 0) { sEngineSoundLevel = lbl_80563238; addBgCallback((void *)updateEngineSoundLevel, (const char *)&lbl_8055B520); }
+if (lbl_8055EDBC == 0) { sEngineSoundLevel = sZeroFloatConst; addBgCallback((void *)updateEngineSoundLevel, (const char *)&lbl_8055B520); }
 lbl_8055EDBC++;
 result->arg0 = arg0; result->count = 0;
 object = M2C_FIELD(M2C_FIELD(arg0, void **, 0x26C), void **, 0x2134);
@@ -124,14 +124,14 @@ loop_test:
 item = ((M2CManager *)manager)->f3(index);
 if (item != 0) goto loop_body;
 releaseValueFile(manager);
-result->f150 = lbl_80563238; result->f154 = lbl_80563238;
+result->f150 = sZeroFloatConst; result->f154 = sZeroFloatConst;
 }
 return result;
 }
 
 extern s32 isTipsOverlayShown(void);
 extern s32 modeTimerPastIntro(void);
-extern f32 lbl_80563238;
+extern f32 sZeroFloatConst;
 extern f32 sEngineSoundRampStep;
 extern f32 sEngineSoundMaxLevel;
 void updateEngineSoundLevel(void) {
@@ -148,7 +148,7 @@ void updateEngineSoundLevel(void) {
     }
     if (shouldDecrease != 0) {
         decreasedValue = sEngineSoundLevel - sEngineSoundRampStep;
-        clampedDown = lbl_80563238 > decreasedValue ? lbl_80563238 : decreasedValue;
+        clampedDown = sZeroFloatConst > decreasedValue ? sZeroFloatConst : decreasedValue;
         sEngineSoundLevel = clampedDown;
     } else {
         increasedValue = sEngineSoundRampStep + sEngineSoundLevel;
@@ -225,7 +225,7 @@ extern "C" void fn_80209A64(void *obj, s32 muted) {
         if (match == id) { found = 1; break; }
     }
     factor = found ? M2C_FIELD(obj, f32 *, 0x144) : M2C_FIELD(obj, f32 *, 0x148);
-    if (muted) factor = lbl_80563238;
+    if (muted) factor = sZeroFloatConst;
     entry = (u8 *)obj + 4;
     {
     f32 one = lbl_8056323C, two = lbl_80563264, smooth = lbl_80563260, hi = lbl_80563268, lo = lbl_8056326C, gain = lbl_80563270;
