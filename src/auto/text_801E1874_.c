@@ -300,25 +300,30 @@ void fn_801E1E64(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void applyWeatherCarFloats(void *arg0) {
-    char *var_r6 = (char *)arg0 + 4;
-    int var_r7;
-    for (var_r7 = 0; var_r7 < *(int *)((char *)arg0 + 0x394); var_r6 += 0xE0, var_r7++) {
+/* Copy the weather-driven floats into every active car slot of the race-state
+ * buffer: slots are 0xE0 bytes each starting at +0x04 and the active count sits
+ * at +0x394.  In a rain spell (+0xD4/+0xD8 scale the rain volume, +0xDC gets the
+ * spell's duration), with a clap due (+0xD8 scales the rain volume), and zero
+ * otherwise.  updateRaceStateBuffer calls it once per frame. */
+extern "C" void applyWeatherCarFloats(void *raceState) {
+    char *car = (char *)raceState + 4;
+    int i;
+    for (i = 0; i < *(int *)((char *)raceState + 0x394); car += 0xE0, i++) {
         switch (*(int *)&lbl_804874B8) {
         case 2:
-            *(float *)(var_r6 + 0xD4) = lbl_80562CCC * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(var_r6 + 0xD8) = lbl_80562CD0 * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(var_r6 + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
+            *(float *)(car + 0xD4) = 0.25f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(car + 0xD8) = 0.1f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(car + 0xDC) = *(float *)((char *)&lbl_804874B8 + 0x10);
             break;
         case 3:
-            *(float *)(var_r6 + 0xD4) = lbl_80562CAC;
-            *(float *)(var_r6 + 0xD8) = lbl_80562CD4 * *(float *)((char *)&lbl_804874B8 + 4);
-            *(float *)(var_r6 + 0xDC) = lbl_80562CAC;
+            *(float *)(car + 0xD4) = 0.0f;
+            *(float *)(car + 0xD8) = 0.15f * *(float *)((char *)&lbl_804874B8 + 4);
+            *(float *)(car + 0xDC) = 0.0f;
             break;
         default:
-            *(float *)(var_r6 + 0xD4) = lbl_80562CAC;
-            *(float *)(var_r6 + 0xD8) = lbl_80562CAC;
-            *(float *)(var_r6 + 0xDC) = lbl_80562CAC;
+            *(float *)(car + 0xD4) = 0.0f;
+            *(float *)(car + 0xD8) = 0.0f;
+            *(float *)(car + 0xDC) = 0.0f;
             break;
         }
     }
