@@ -432,7 +432,7 @@ void applyPathSampleMode1(int obj, int source, float offset, float interp) {
 
 #pragma scheduling on
 /* Build a ground camera frame on target from a waypoint record's horizontal position (+0x24/+0x2C) and facing direction (+0x18/+0x20) normalized to unit length (floored at sMinDirLength). */
-/* Build a ground camera frame on target from a waypoint record's position and normalized facing direction. */ void setupWaypointCameraFrame(int target, const void *record) {
+void setupWaypointCameraFrame(int target, const void *record) {
     float position[2];
     float direction[2];
     float dirX;
