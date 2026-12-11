@@ -5,7 +5,7 @@ typedef int M2C_UNK;
 #define M2C_BITWISE(T, x) (*(T *)&(x))
 #define M2C_STRUCT_COPY(d, s, n) do { char *_d=(char*)(d), *_s=(char*)(s); int _n=(n); while(_n--) *_d++=*_s++; } while(0)
 extern char lbl_8055E7E1;
-extern char lbl_8055E7E2;
+extern char sDebugModeEnabled;
 extern char lbl_8055E7E3;
 extern void __AXDSPInitCallback_801769E0(void);
 extern f32 getEventElapsed(void);
@@ -120,7 +120,7 @@ extern char lbl_8055AA54[5];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055E7E2;
+extern char sDebugModeEnabled;
 extern s32 lbl_8055E804;
 #define gNumPlayers lbl_8055E804
 extern f32 lbl_805629CC;
@@ -577,7 +577,7 @@ void fn_801C4AD0(void) {
      * the event-type table via resetTypeTableSelection. */
     lbl_8055E7E9 = 0;
     lbl_8055E7E8 = 0;
-    lbl_8055E7E2 = 0;
+    sDebugModeEnabled = 0;
     lbl_8055E7E3 = 0;
     sTimelineCount = 0;
     lbl_8055E804 = 0;
@@ -643,7 +643,7 @@ void fn_801C4B74(void) {
 #define sTimelineCursor lbl_8055E7F4
 #define sTimerExpired   lbl_8055E7E3
 #define sTimeBase       lbl_8055E7E4
-#define sDebugEnabled   lbl_8055E7E2
+#define sDebugEnabled   sDebugModeEnabled
 #define sPendingFlag    lbl_8055E7E9
 #define sFloatOne       lbl_8056296C
 #define sTimerInactive  lbl_80562994
@@ -781,7 +781,7 @@ int __repair_literal;
         __AXDSPInitCallback_801769E0();
         lbl_8055E7E1 = 0;
     }
-    if ((u8)lbl_8055E7E2 == 0) {
+    if ((u8)sDebugModeEnabled == 0) {
         lbl_8055E7E3 = 0;
         return;
     }
@@ -1047,7 +1047,7 @@ void fn_801C56AC(void)
   float var_f23;
   float c78;
   float cBC;
-  if (((u8) lbl_8055E7E2) == 0)
+  if (((u8) sDebugModeEnabled) == 0)
   {
     return;
   }
@@ -1265,10 +1265,10 @@ void fn_801C56AC(void)
 
 }
 #pragma pop
-/* Returns the debug-mode-enabled flag stored in lbl_8055E7E2: nonzero while the
+/* Returns the debug-mode-enabled flag stored in sDebugModeEnabled: nonzero while the
  * debug overlay/input mode (toggled via initDebugActionTimeline) is active. */
 s32 fn_801C5B60(void) {
-    return (u8)lbl_8055E7E2;
+    return (u8)sDebugModeEnabled;
 }
 
 extern s32 lbl_8055E800;
@@ -4130,7 +4130,7 @@ void fadeValueTowardMax(s32 *value) {
     s32 clampedValue;
     s32 result;
 
-    if ((u8)lbl_8055E7E2 != 0) {
+    if ((u8)sDebugModeEnabled != 0) {
         currentTime = getEventElapsed();
         if (currentTime < lbl_8056296C) {
             clampedValue = *value;
