@@ -3706,21 +3706,21 @@ extern "C" u32 lbl_805599C0;
 extern "C" void fn_801282F4(void);
 extern "C" void fn_801284F0(void *, void *);
 /* Allocates and initializes a 0xD0-byte object, computing an aligned size and fetching its buffer. */
-extern "C" s32 createStreamBuffer(s32 requestedSize, void *source) {
-    void *obj = ((void *(*)(s32, void *))fn_8012C9C8)(0xD0, &lbl_805599C0);
-    if (obj != 0) {
+/* Create a stream buffer: pop a 0xD0-byte header from the shared pool, round the size up to 2KB, and ring-allocate the data buffer named by bufferName. */ extern "C" s32 createStreamBuffer(s32 requestedSize, void *bufferName) {
+    void *header = ((void *(*)(s32, void *))fn_8012C9C8)(0xD0, &lbl_805599C0);
+    if (header != 0) {
         s32 zero = 0;
-        *(u8 *)((u8 *)obj + 0xB0) = zero;
-        *(s32 *)((u8 *)obj + 0xB8) = 1;
-        *(s32 *)((u8 *)obj + 0xB4) = -1;
-        *(s32 *)((u8 *)obj + 0xCC) = (requestedSize + 0x7FF) & ~0x7FF;
+        *(u8 *)((u8 *)header + 0xB0) = zero;
+        *(s32 *)((u8 *)header + 0xB8) = 1;
+        *(s32 *)((u8 *)header + 0xB4) = -1;
+        *(s32 *)((u8 *)header + 0xCC) = (requestedSize + 0x7FF) & ~0x7FF;
         fn_801282F4();
         fn_801282EC(0x80);
-        *(s32 *)((u8 *)obj + 0xC8) =
-            ((s32 (*)(void *, s32))fn_801284F0)(source, *(s32 *)((u8 *)obj + 0xCC));
-        *(s32 *)((u8 *)obj + 0xC0) = zero;
+        *(s32 *)((u8 *)header + 0xC8) =
+            ((s32 (*)(void *, s32))fn_801284F0)(bufferName, *(s32 *)((u8 *)header + 0xCC));
+        *(s32 *)((u8 *)header + 0xC0) = zero;
     }
-    return (s32)obj;
+    return (s32)header;
 }
 
 extern "C" const char sExtractedResNotFreedMsg[];
