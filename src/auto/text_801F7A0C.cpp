@@ -1020,7 +1020,7 @@ extern "C" void *createSoundDI(void) {
     return object;
 }
 
-extern u32 lbl_802F9B30[];
+extern u32 allowedObstacleTypes[];
 extern "C" u32 placedObjectCreators[8];
 extern u8 lbl_8055B2CC[];
 __declspec(section ".sdata") extern u8 lbl_8055B2CC[];
@@ -1034,7 +1034,7 @@ extern "C" int isAllowedObstacleType(void *arg0) {
         virtual char *v14(const char *, u32, u32);
     };
     u32 allowedTypes[3];
-    u32 *source = lbl_802F9B30;
+    u32 *source = allowedObstacleTypes;
     allowedTypes[0] = *source++;
     allowedTypes[1] = *source++;
     allowedTypes[2] = *source;
@@ -1060,7 +1060,7 @@ extern "C" s32 fn_801F8988(void *arg0, void *arg1) {
     char *name;
     char **p;
     u32 allowedTypes[3];
-    u32 *source = lbl_802F9B30;
+    u32 *source = allowedObstacleTypes;
     allowedTypes[0] = *source++;
     allowedTypes[1] = *source++;
     allowedTypes[2] = *source;
