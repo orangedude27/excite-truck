@@ -1134,7 +1134,7 @@ extern "C" void *loadPathGroups(void *out, TPathDocument *document) {
 
 #pragma dont_inline on
 // Count elements in the collection whose name matches, as tested by elementHasName.
-extern "C" s32 countChildrenNamed(TObjC *collection, const char *name) {
+/* Counts the children of a collection whose virtual name equals `name` (case-sensitive strcmp via elementHasName). */ extern "C" s32 countChildrenNamed(TObjC *collection, const char *name) {
     s32 count = 0;
     s32 index = 0;
 
