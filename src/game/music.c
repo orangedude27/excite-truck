@@ -78,7 +78,7 @@ extern f32 lbl_805632A0;
 extern f32 lbl_80563290;
 extern u8 gMusicEnabled;
 extern s8 gMusicSlotLoaded;
-extern s32 lbl_804892C0[];
+extern s32 gMusicSlots[];
 extern s32 lbl_8055B560;
 extern char lbl_8055B568;
 
@@ -94,7 +94,7 @@ extern char lbl_8055B568;
     removeBgCallback(updateMusicPlayback);
     zero = 0;
     gMusicEnabled = zero;
-    slot = lbl_804892C0;
+    slot = gMusicSlots;
     i = 0;
     name = &lbl_8055B560;
     flag = &gMusicSlotLoaded;
@@ -124,7 +124,7 @@ void stopMusic(void);             /* clear the "music: play!" flag */
 void fn_80209FFC(void);             /* "Music" volume callback */
 extern s32 lbl_8055B550;            /* handle of the volume callback, -1 when none */
 
-/* One of the two music channels of lbl_804892C0: the Sound object playing
+/* One of the two music channels of gMusicSlots: the Sound object playing
  * from buffer, a 0x70-byte allocation tagged "mus_buf". */
 typedef struct MusicSlot {
     s32 sound;   /* +0x00 Sound object, 0 while nothing is loaded */
@@ -179,7 +179,7 @@ void updateMusicPlayback(void) {
                 scale = lbl_80563294 + t * lbl_805632A0;
             }
         }
-        slot = lbl_804892C0;
+        slot = gMusicSlots;
         one = lbl_8056329C;
         i = 0;
         flag = (u8 *)&gMusicSlotLoaded;
@@ -233,7 +233,7 @@ void initMusicSystem(void) {
        clear the play flag and set the default 0.7 music volume, register the
        "music_volume" setting and the "Music" volume callback, then hook the
        music volume event handler. */
-#define MUSIC_SLOTS      lbl_804892C0  /* two channels: {sound, buffer} */
+#define MUSIC_SLOTS      gMusicSlots  /* two channels: {sound, buffer} */
 #define MUS_BUF_TAG      lbl_8055B578  /* "mus_buf" */
 #define DEFAULT_VOLUME   lbl_80563290  /* 0.7f */
 #define PLAY_FLAG        musicPlayFlag
@@ -274,7 +274,7 @@ void initMusicSystem(void) {
  * slots empty for initMusicSystem to fill again. */
 void fn_8020A400(void) {
 #define MUSIC_CB_HANDLE  lbl_8055B550
-#define MUSIC_SLOTS      lbl_804892C0
+#define MUSIC_SLOTS      gMusicSlots
     MusicSlot* musicSlot;
     s32 slotIndex;
 
