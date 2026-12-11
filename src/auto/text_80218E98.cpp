@@ -808,7 +808,7 @@ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 
 #pragma scheduling 603
 /* Base UI widget destructor (aliased Widget_dtor below): install the widget vtable,
    free each owned subobject pointer (0x10-byte slots from +0x3C, count at +0x230),
-   and free this object when deletingFlag > 0. Its rename to destroyUiWidget is
+   and free this object when deletingFlag > 0. Its rename to destroyWidgetBase is
    blocked by the unconfigured leftover src/game/iy_nw4r_snd.cpp (ninja: unknown
    target), so the generated name stays. */
 extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
