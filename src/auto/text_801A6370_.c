@@ -5,7 +5,7 @@ extern void fn_80182010(void);
 extern void *constructSplinePoint(void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
-extern void fn_801A6520(void);
+extern void noopTaskInitializer(void);
 extern char sNetCarPtabTag[];
 extern char sNetCarVTable[];
 extern int gFrameCount;
@@ -124,14 +124,14 @@ void *constructNetCar(void *arg0) {
     handle = operatorNewArray(0xF7, &sNetCarPtabTag);
     *(void **)((char *)arg0 + 0x2700) =
         ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
-            handle, fn_801A6520, 0, 0x4D, 3);
+            handle, noopTaskInitializer, 0, 0x4D, 3);
     return arg0;
 }
 
 /* No-op element callback: constructNetCar passes this as the initializer to
  * constructNewArray when creating the object's task array at +0x2700.  It leaves
  * each element untouched. */
-void fn_801A6520(void) {
+void noopTaskInitializer(void) {
 }
 
 extern void resetCarToSavedPose(void);
@@ -144,7 +144,7 @@ extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern float sOneConst;
 extern float sZeroConst;
-extern void fn_801A6520(void);
+extern void noopTaskInitializer(void);
 extern void fn_801BE168(void *, void *, void *, void *);
 extern void updateCameraImmediately(void *);
 #pragma cplusplus on
