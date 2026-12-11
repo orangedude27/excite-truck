@@ -16,7 +16,13 @@ extern "C" void fn_801414A4(void *);
 extern "C" void fn_801777CC(void *);
 extern "C" char lbl_80330EC8[];
 extern "C" char lbl_80330ED8[];
-extern "C" void *fn_80171698(void) {
+void *fn_80171698(void) {
+#pragma scheduling invalid_target
+    extern void *operatorNew(int, void *);
+    extern void fn_801414A4(void *);
+    extern void fn_801777CC(void *);
+    extern char lbl_80330EC8[];
+    extern char lbl_80330ED8[];
     struct Object {
         void *vtable;
         void *vtable2;
@@ -51,8 +57,8 @@ extern "C" void *fn_80171698(void) {
             s32 temp;
             hi = ((diff = (s32)(end - start)) + 0x27); n = hi / 40;
             temp = n + 1;
-            temp = temp;
-            if (temp > 8) {
+            m = temp;
+            if (m > 8) {
                 check = 0;
                 if (start <= end) {
                     flag = 1;
@@ -65,7 +71,7 @@ extern "C" void *fn_80171698(void) {
                 if (check != 0) {
                     n = n & (s32)0x80000000;
                     flag = 1;
-                    if (n == 0 && n != (temp & (s32)0x80000000))
+                    if (n == 0 && n != (m & (s32)0x80000000))
                         flag = 0;
                     if (flag != 0)
                         fn_801414A4((char *)obj + 0xA14);
@@ -136,7 +142,7 @@ extern "C" void *fn_80171698(void) {
     return obj;
 }
 #pragma pop
-void fn_8017188C(char *arg0) {
+void drawInterludeBanners(char *arg0) {
     int offset = 0;
     int i = 0;
     while (i < *(int *)(arg0 + 0xC)) {
