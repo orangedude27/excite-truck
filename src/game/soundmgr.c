@@ -388,19 +388,19 @@ extern char lbl_8033BE20[];
     public:
         virtual void f2(signed long);
     };
-    void* mgr; void* slotCursor; signed long index; signed long zero;
-    zero = 0; index = 0; mgr = soundMgr; slotCursor = mgr;
-    while (index < *(signed long*)(((signed char*)mgr) + 0x114)) {
-        void** itemSlot = (void**)((signed char*)slotCursor + 0x94);
+    void* manager; void* itemCursor; signed long itemIndex; signed long nullValue;
+    nullValue = 0; itemIndex = 0; manager = soundMgr; itemCursor = manager;
+    while (itemIndex < *(signed long*)(((signed char*)manager) + 0x114)) {
+        void** itemSlot = (void**)((signed char*)itemCursor + 0x94);
         if (*itemSlot != 0) {
             Item* obj = (Item*)*itemSlot;
             obj->f2(1);
         }
-        *itemSlot = (void*)zero;
-        slotCursor = (void*)(((signed char*)slotCursor) + 4);
-        index += 1;
+        *itemSlot = (void*)nullValue;
+        itemCursor = (void*)(((signed char*)itemCursor) + 4);
+        itemIndex += 1;
     }
-    *(signed long*)(((signed char*)mgr) + 0x114) = 0;
+    *(signed long*)(((signed char*)manager) + 0x114) = 0;
 }
 #pragma cplusplus reset
 extern void* memmove(void*, const void*, unsigned long);
