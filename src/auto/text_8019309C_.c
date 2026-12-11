@@ -528,7 +528,7 @@ void fn_80193A38(void *driver) {
     *(int *)((unsigned char *)vehicle + 0x24) = *(int *)((unsigned char *)vehicle + 0x28);
 }
 
-void *fn_80193A50(void *player, int freeFlag) {
+void *destroyAIDriver(void *player, int freeFlag) {
     /* Destructor-like cleanup for a player/track object: unregisters its slot, decrements active count, releases subobjects, and optionally frees. */
     if (player != 0) {
         int slotIndex = *(int *)((char *)player + 0x290);
