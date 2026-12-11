@@ -151,6 +151,9 @@ public:
     virtual void v4C();
 };
 #pragma cplusplus reset
+/* fn_80128668 frees a C++ "new" object through MemFreeRing(ptr, 3).  It is used
+   by hundreds of units, too many to rename, so it is aliased here. */
+#define freeNewObject fn_80128668
 /* Destroy/clear this object: run element destructor on owned array, reset fields, and optionally delete. */
 void *destroyModelEntryContainer(void *obj, s32 deleteFlag) {
     if (obj != 0) {
