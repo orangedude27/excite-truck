@@ -846,7 +846,7 @@ extern "C" void fn_800063A8(void) {
     fn_801B84A4(playerIndex);
 }
 
-extern "C" s32 fn_80006408(void *unusedSelf, s32 playerIndex, u32 message, u32 param) {
+extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 message, u32 param) {
     /* Check this player's HUD overlay for a consuming response, or forward UI message 0x3E8 to the global UI handler. */
     class HudOverlayVTable {
     public:
