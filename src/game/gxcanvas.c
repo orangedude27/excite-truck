@@ -21,7 +21,7 @@ void drawCanvasChar(s32, s32, s32, s32);
 /* The built-in canvas font: a fixed-pitch bitmap face, one cell per character. */
 #define CANVAS_CHAR_WIDTH   8    /* pixels a character advances */
 #define CANVAS_CHAR_UNKNOWN '#'  /* drawn for anything outside printable ASCII */
-#define DrawCanvasChar      drawCanvasChar /* one character at (x,y) in a colour; empty in this build */
+
 
 extern void releaseResource(void);
 
