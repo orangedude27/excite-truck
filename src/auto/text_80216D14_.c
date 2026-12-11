@@ -1196,20 +1196,20 @@ extern float uiMenuZero;
  * it is shown or its off timer has run out, and active widgets get their v9
  * callback. */
 extern "C" void updateActiveUiWidgets(void *group) {
-    float threshold = 0.0f;
-    char *cursor;
-    int i;
-    char *base;
-    base = (char *)group;
-    cursor = base;
-    i = 0;
-    for (; i < *(int *)(base + 0x430); cursor += 4, i++) {
-        UiWidget *widget = *(UiWidget **)(cursor + 0x30);
-        int call = 0;
-        if (widget->shown != 0 || widget->offTimer >= threshold) {
-            call = 1;
+    float zero = 0.0f;
+    char *widgetCursor;
+    int widgetIndex;
+    char *groupBase;
+    groupBase = (char *)group;
+    widgetCursor = groupBase;
+    widgetIndex = 0;
+    for (; widgetIndex < *(int *)(groupBase + 0x430); widgetCursor += 4, widgetIndex++) {
+        UiWidget *widget = *(UiWidget **)(widgetCursor + 0x30);
+        int active = 0;
+        if (widget->shown != 0 || widget->offTimer >= zero) {
+            active = 1;
         }
-        if (call != 0) {
+        if (active != 0) {
             widget->v9();
         }
     }
