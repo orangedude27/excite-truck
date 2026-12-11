@@ -325,7 +325,7 @@ void fn_8000F498(const char *name) {
  * frame art set that fn_8000F498 cached at startup (ArtSetGet opens it by
  * name, drawUiFrameAlt lays its nine pictures as the frame) and clears the slot,
  * so the art set is freed once nothing else holds it.  Called by the UI module's
- * shutdown fn_8000FB44. */
+ * shutdown shutdownUiModule. */
 void fn_8000F4BC(void) {
 #define frameArtSet    lbl_8055D4D4
 #define ArtSet_release releaseArtSet
@@ -595,7 +595,7 @@ u32 __repair_phase_id;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8000FB44(void) {
+extern "C" void shutdownUiModule(void) {
     struct Obj {
         virtual void v0(int);
     };
