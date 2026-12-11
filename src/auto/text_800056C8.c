@@ -733,7 +733,7 @@ s32 fn_8000624C(void) {
 
 #pragma cplusplus on
 /* When the current player's value is within the session time window and the arena overlay is active, notify the global master (v22). */
-extern "C" void fn_80006254(s32 playerData, s32 eventParam) {
+extern "C" void notifyArenaMasterOfEvent(s32 playerData, s32 eventParam) {
     bool inWindow;
     f32 zero = 0.0f;
     f32 playerValue = *(f32 *)((s8 *)playerData + ((s32 *)lbl_8055D350)[7] * 4 + 4);
