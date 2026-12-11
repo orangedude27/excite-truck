@@ -4517,9 +4517,11 @@ extern s32 raceLayout2P;
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
 s32 fn_80153A30(void) { return 0; }
 
+/* Virtual "all players ready" predicate on the race manager: returns 1 when,
+   for every racer i, either the per-player flag at
+   base + getPlayerConfigLong(i)*0xC0 + 0xA84 is set or the per-slot state at
+   base + i*0x240 + 0x454 is 2.  No direct callers; reached through a vtable. */
 s32 areAllPlayersReady(void *base) {
-    /* Returns 1 if every indexed entry is ready: per-index flag at (playerIndex*0xC0 + 0xA84) is set
-       or the per-slot state at (index*0x240 + 0x454) is 2. */
     s32 i;
 
     getRecordPlayerCount();
