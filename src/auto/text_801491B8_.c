@@ -1768,7 +1768,7 @@ void fn_8014D6EC(void *racer) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8014D700(void *context, s32 param) {
+extern "C" void showTargetScorePanel(void *context, s32 param) {
     /* Finalize a subobject via vcall (slot 16), then forward to updateTargetScorePanel with a table value when enabled. */
     s32 index;
     s32 tableValue;
@@ -3531,7 +3531,7 @@ void fn_80150BDC(void *arg0) {
                 char *r24 = b + 0x454, *r23p = b;
                 for (r22 = 0; r22 < getRecordPlayerCount(); r22++, r24 += 0x240, r23p += 0x240) {
                     if (r29 == fn_80179630(r22)) {
-                        if (*(u8 *)(r28 + 0xA0) == 0) fn_8014D700(r28, (s32)r24);
+                        if (*(u8 *)(r28 + 0xA0) == 0) showTargetScorePanel(r28, (s32)r24);
                         if (*(s32 *)(r23p + 0x454) == 2 && getRecordPlayerCount() > 1) {
                             s32 flag;
                             s32 lt = *(f32 *)(b + 0x8DC) - *(f32 *)(b + 0x8D4) < *(f32 *)(b + 0x8D8);
