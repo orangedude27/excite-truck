@@ -21,7 +21,7 @@ extern int fn_8002F53C(void*, void*, void*, int, int);
 extern void *__dt__Q34nw4r2ef6EffectFv_8027D434(void*, int);
 extern void *fn_8027D674(void*);
 extern void *fn_8027D504(void*);
-extern void *fn_8027D304(void*, int);
+extern void *destroyEffectGroupList(void*, int);
 extern void *destroyEffectGroupEntry(void *, int);
 extern void fn_8027AF94(void*);
 extern void fn_8001D868(int*);
@@ -77,14 +77,14 @@ void fn_8027D264(void) {
 /* Destroys two embedded element arrays (offset 0x2370, count 2, and base, count 3) and optionally frees the block. */
 void *fn_8027D280(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __array_delete((char *)arg0 + 0x2370, fn_8027D304, 0xBD0, 2);
-        __array_delete(arg0, fn_8027D304, 0xBD0, 3);
+        __array_delete((char *)arg0 + 0x2370, destroyEffectGroupList, 0xBD0, 2);
+        __array_delete(arg0, destroyEffectGroupList, 0xBD0, 3);
         if (arg1 > 0) ((void (*)(void *))fn_80128668)(arg0);
     }
     return arg0;
 }
 #pragma scheduling on
-void *fn_8027D304(void *arg0, int arg1) {
+void *destroyEffectGroupList(void *arg0, int arg1) {
     /* Destructor-like cleanup: set vtable, run base cleanup, destroy embedded subarray and list, optionally free. */
     struct Local {
         void *vtable;
@@ -158,13 +158,13 @@ void *fn_8027D494(void *playerBlock) {
      * gEventPathGroups + getCurrentIdentSlot() * 0x3B10): builds the block's 3 main lists at
      * +0 and its 2 secondary lists at +0x2370 -- five 0xBD0-byte lists in all.
      * Each list is built by fn_8027D504 (a header plus 6 inline 0x1F4-byte
-     * entries, each holding 6 items) and destroyed by fn_8027D304.  The static
+     * entries, each holding 6 items) and destroyed by destroyEffectGroupList.  The static
      * initializer fn_8027D204 runs this over the 4 blocks through fn_8002F53C,
      * the runtime's "construct an array of objects" helper; fn_8027D280 is this
      * block's matching destructor. */
 #define ConstructArray fn_8002F53C /* runtime/array.s: ctor(elem, 1) per element */
 #define ListCtor fn_8027D504
-#define ListDtor fn_8027D304
+#define ListDtor destroyEffectGroupList
 #define LIST_SIZE 0xBD0 /* one list: header + 6 entries of 0x1F4 + tail */
     ConstructArray(playerBlock, ListCtor, ListDtor, LIST_SIZE, 3);
     ConstructArray((char *)playerBlock + 0x2370 /* past the 3 main lists */,
