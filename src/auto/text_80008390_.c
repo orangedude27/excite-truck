@@ -86,7 +86,7 @@ extern s32 getOverlayFadeValue(void);
 extern s32 SoundTest_keyToCommand(s32);
 extern s32 fn_80008F68(s32);
 extern void fn_8026DDD8(s32);
-extern void fn_801E85DC(s32);
+extern void selectNextFreeCarSlot(s32);
 extern void fn_801E882C(void);
 extern s32 Abend_Panic(void *, s32, ...);
 extern void activateDashSoundSlot(void);
@@ -989,7 +989,7 @@ skip16:
                     break;
                 case 8:
                     if (getRecordEntryCount() > 1)
-                        fn_801E85DC(0);
+                        selectNextFreeCarSlot(0);
                     break;
                 case 9:
                     lbl_8055D37A = var25;

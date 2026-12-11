@@ -802,7 +802,7 @@ void fn_801E85CC(long playerIndex) {
 #undef CurrentPlayerIndex
 }
 
-void fn_801E85DC(long arg0) {
+void selectNextFreeCarSlot(long arg0) {
     /* Select the next active car-manager entry from the given player's slot (defaulting to lbl_8055AF0C) and apply it. */
     long idx;
     long startIdx;
