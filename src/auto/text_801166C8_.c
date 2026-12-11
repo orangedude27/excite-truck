@@ -14,7 +14,7 @@ extern f32 lbl_80561220;
 extern f32 lbl_80561224;
 extern f64 lbl_80561228;
 extern f32 lbl_80329BC8[];
-extern s32 lbl_8055DEE0;
+extern s32 sStreamPcmAlloc;
 extern s32 lbl_8055DEE8;
 typedef struct { s32 first, second; } Pair8011A168;
 extern void TRKGetFreeBuffer(void *);
@@ -2481,7 +2481,7 @@ void fn_80119D40(void *arg0) {
             TRKGetFreeBuffer((void *)player->buffer0);
         if (player->buffer1 != 0)
             TRKGetFreeBuffer((void *)player->buffer1);
-        callbackTable = (struct CallbackTable *)&lbl_8055DEE0;
+        callbackTable = (struct CallbackTable *)&sStreamPcmAlloc;
         releaseCallback = callbackTable->callback;
         releaseCallback(player->buffer2, callbackTable);
         lbl_8055DEE8 -= 1;
@@ -2497,7 +2497,7 @@ extern void AXSetVoiceAdpcmParams(s32, void *);
 extern const f64 lbl_805611C8;
 extern const f64 lbl_805611D0;
 s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
-    extern s32 lbl_8055DEE0;
+    extern s32 sStreamPcmAlloc;
     extern s32 lbl_8055DEE8;
     extern void TRKGetFreeBuffer(void *);
     extern s32 updateStreamPlayer(void *);
@@ -2508,7 +2508,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     u32 *buffer;
     struct { s16 config[7]; u8 pad[2]; u8 work[0x28]; volatile u8 reserve[8]; } scratch;
 
-    if (!lbl_8055DEE0) return 0;
+    if (!sStreamPcmAlloc) return 0;
     memset(arg0, 0, 0x17C);
     *(u32 *)(ctx + 0x5C) = 0;
     *(u32 *)(ctx + 0x70) = sampleRate;
@@ -2545,7 +2545,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
         *(u32 *)(ctx + 0x98) = *(u32 *)(ctx + 0x94);
         buffer = (u32 *)(ctx + 0x98);
     }
-    *(u32 *)(ctx + 0x84) = ((u32 (*)(u32))lbl_8055DEE0)(*(u32 *)(ctx + 0x94));
+    *(u32 *)(ctx + 0x84) = ((u32 (*)(u32))sStreamPcmAlloc)(*(u32 *)(ctx + 0x94));
     *(u32 *)(ctx + 0x88) = *(u32 *)(ctx + 0x84) + *buffer;
     *(u32 *)(ctx + 0x8C) = *(u32 *)(ctx + 0x84) + 0x80000000;
     *(u32 *)(ctx + 0x90) = *(u32 *)(ctx + (unsigned)0x8C) + *buffer;
@@ -2597,7 +2597,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     return 1;
 }
 
-extern s32 lbl_8055DEE0;
+extern s32 sStreamPcmAlloc;
 extern s32 lbl_8055DEE4;
 extern s32 lbl_8055DEE8;
 extern s32 fn_80119DD0(void *, u32, s32, s32, s32, void *);
@@ -2606,10 +2606,10 @@ extern void TRKGetFreeBuffer(void *);
 /* Install the streaming-player callback table (or clear it when table is NULL), then return the PCM player's open routine. */
 void *fn_8011A168(void *table) {
     if (table == 0) {
-        lbl_8055DEE0 = 0;
-        *((s32 *)&lbl_8055DEE0 + 1) = 0;
+        sStreamPcmAlloc = 0;
+        *((s32 *)&sStreamPcmAlloc + 1) = 0;
     } else {
-        *(Pair8011A168 *)&lbl_8055DEE0 = *(Pair8011A168 *)table;
+        *(Pair8011A168 *)&sStreamPcmAlloc = *(Pair8011A168 *)table;
     }
     return &fn_80119DD0;
 }
