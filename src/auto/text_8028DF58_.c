@@ -100,7 +100,7 @@ typedef struct EfTableCache {
 extern char lbl_803490D4[];
 extern int fn_80128668(void *);
 extern int partmanAllocTag;
-extern int lbl_804B35B4[];
+extern int gCreatedEffectList[];
 extern int operatorNew(int, void *);
 extern int fn_8028F7AC(void *, void *, int);
 extern void appendToList(void *, int);
@@ -341,7 +341,7 @@ int createParticleEffect(int initData, int postArg, int resourceId) {
     if (object != 0) {
         object = ((int (*)(int, int, int))fn_8028F7AC)(object, initData, resourceId);
     }
-    appendToList(&lbl_804B35B4[0], object);
+    appendToList(&gCreatedEffectList[0], object);
     appendToList(&gPrimaryEmitterList, object);
     noopPostCreateHook(postArg, object);
     return object;
@@ -362,14 +362,14 @@ extern char lbl_80348FC4[];
 extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
 extern int partmanAllocTag;
-extern int lbl_804B35B4[];
+extern int gCreatedEffectList[];
 extern int fn_8028F858(int, int);
 #pragma push
 #pragma small_data off
 void fn_8028E398(int arg0) {
-    /* Remove arg0 from the list at lbl_804B35B4 (fn_8028EDA8); if found, also remove it
+    /* Remove arg0 from the list at gCreatedEffectList (fn_8028EDA8); if found, also remove it
      * from lbl_804B34B0_arr and destroy it via fn_8028F858(arg0, 1). */
-    if (fn_8028EDA8(&lbl_804B35B4[0], arg0) != 0) {
+    if (fn_8028EDA8(&gCreatedEffectList[0], arg0) != 0) {
         fn_8028EDA8((unsigned int *)lbl_804B34B0_arr, arg0);
         fn_8028F858(arg0, 1);
     }
