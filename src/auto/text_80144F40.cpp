@@ -2569,10 +2569,10 @@ extern "C" void *fn_801483D4(const char *name, void *table) {
 }
 #pragma pop
 
-extern "C" void *fn_801484A4(const char *, void *);
+extern "C" void *findGartSetEntry(const char *, void *);
 /* Returns the resource stored in the named "gart_set" entry of this params object, or 0 if absent. */
 extern "C" s32 fn_80148464(void *params, const char *name) {
-#define findNamedEntry fn_801484A4
+#define findNamedEntry findGartSetEntry
     void *entry = findNamedEntry(name, *(void **)((u8 *)params + 0x3C));
     if (entry != NULL) return *(s32 *)((u8 *)entry + 8);
     return 0;
@@ -2582,7 +2582,7 @@ extern "C" s32 fn_80148464(void *params, const char *name) {
 extern "C" int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *fn_801484A4(const char *arg0, void *arg1) {
+extern "C" void *findGartSetEntry(const char *arg0, void *arg1) {
     /* Find a 0xC-byte table entry by case-insensitively matching its name string. */
     s32 offset = 0;
     s32 i = 0;
