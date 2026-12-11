@@ -1970,6 +1970,7 @@ extern "C" void shutdownStaticGobSubsystem(void) {
     destroyResourceOwnerList((void **)&gResourceOwnerList);
     destroyStageSoundList((void **)&sStageSoundList);
 }
+#undef freeCppObject
 
 extern "C" void MRModel_ReleaseModel(s32);
 void EventUnInstallHandler(void *);
