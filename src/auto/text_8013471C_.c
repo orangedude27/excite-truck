@@ -14,7 +14,7 @@ extern u32 lbl_80559BD8;
 extern const char lbl_8032BC84[], lbl_8032BC94[], lbl_8032BCA0[];
 extern const char lbl_8032BD08[], lbl_8032BCC0[];
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern void *fn_801792F8(void);
+extern void *getCurrentModeObject(void);
   extern s32 fn_80134D54(void);
   extern f32 fn_80134D78(void);
   extern f32 fn_80134DF8(void);
@@ -619,7 +619,7 @@ s32 fn_80134F40(void) {
     s32 useParkDriver = 0;
     void *car;
     u32 driverBits;
-    if (*((u8*)fn_801792F8() + 0xD8) & 4) useParkDriver = 1;
+    if (*((u8*)getCurrentModeObject() + 0xD8) & 4) useParkDriver = 1;
     if (useParkDriver) driver = fn_801350C0();
     else {
         driverBits = *((u32*)driver + 1);

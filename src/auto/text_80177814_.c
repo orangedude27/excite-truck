@@ -1393,7 +1393,7 @@ void fn_801792F4(void) {
 }
 
 extern void *currentModeObject;
-void* fn_801792F8(void) {
+void* getCurrentModeObject(void) {
     /* currentModeObject points at the current mode/request data object while it is
      * being set up (stored by createStreamObject, then cleared); callers read its mode
      * id and flags at +0x50/+0xD8. */

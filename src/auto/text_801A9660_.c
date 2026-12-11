@@ -31,7 +31,7 @@ extern int lbl_8033585C[64];
 extern float sCurrentGameTime;
 extern void fn_80179EE8(void *, unsigned int);
 extern void fn_80128668(void *);
-extern void *fn_801792F8(void);
+extern void *getCurrentModeObject(void);
 extern void *operatorNew(int, ...);
 extern int lbl_8055E5E4;
 extern int sFencePostCount;
@@ -49,11 +49,11 @@ extern void *constructFencePost(void *);
 extern void *createDynamicObstacle(void);
 extern void transformPointToWorld(void *, Vec *, void *);
 #pragma scheduling invalid_target
-/* Create/return an obstacle object for the current mode (mode id at fn_801792F8()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
+/* Create/return an obstacle object for the current mode (mode id at getCurrentModeObject()+0x50): selects constructor/path by (mode-6), logs fatal error for modes reserved to SOL, and returns NULL or the initialized object. */
 void *createModeObstacle(void) {
     extern char lbl_80335528[];
     extern char lbl_80335538[];
-    unsigned int modeIndex = *(unsigned int *)((char *)fn_801792F8() + 0x50) - 6;
+    unsigned int modeIndex = *(unsigned int *)((char *)getCurrentModeObject() + 0x50) - 6;
     void *object;
 
     switch (modeIndex) {
