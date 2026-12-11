@@ -805,7 +805,7 @@ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 
 
 #pragma dont_inline on
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Base UI widget destructor (aliased Widget_dtor below): install the widget vtable,
    free each owned subobject pointer (0x10-byte slots from +0x3C, count at +0x230),
    and free this object when deletingFlag > 0. Its rename to destroyUiWidget is
