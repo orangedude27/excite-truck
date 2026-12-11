@@ -67,7 +67,7 @@ extern u8 sOverlaysResName[];
 extern void loadTrackResources();
 extern void musicPreRaceSetup(void*);
 extern void fn_802103B8(void*);
-void fn_8000A644(void* arg0, void* arg1) DECOMP_DONT_INLINE;
+void copyRaceEntryKeys(void* arg0, void* arg1) DECOMP_DONT_INLINE;
 void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AA38(void* arg0) DECOMP_DONT_INLINE;
@@ -224,7 +224,7 @@ extern "C" void fn_80009DC8(void *arg0) {
 #pragma push
 #pragma scheduling invalid_target
 /* Copy key pairs from data into the list's 0x78-byte entries at owner+0x20, take the entry count from data+0x24, then finalize the list. */
-void fn_8000A644(void* owner, void* data) {
+void copyRaceEntryKeys(void* owner, void* data) {
     s32 key2;
     s32 key;
     s32* dst;
@@ -353,7 +353,7 @@ void setupRaceEntryState(void* arg0, s32 arg1) {
     s32 i;
     loadTrackResources();
     queueTrackEffectResources(arg0);
-    fn_8000A644(arg0, (void*)arg1);
+    copyRaceEntryKeys(arg0, (void*)arg1);
     p = (char*)arg0 + 0x64;
     for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
         loadCarEffectSet(p);
