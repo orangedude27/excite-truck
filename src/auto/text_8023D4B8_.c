@@ -57,7 +57,7 @@ extern void refreshControlBindings(void *);
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
   extern char gControlInfoTable[];
-  extern char lbl_80341B9C[];
+  extern char msgControlInfoNotFound[];
   extern s32 Abend_Panic(const char *, ...);
   extern char *gNothingLabel;
   extern void writeControlBindingText(void *, s32, void *);
@@ -382,7 +382,7 @@ char *getControlInfo(char *controlName) {
         entry += 2;
         index += 1;
     }
-    Abend_Panic(lbl_80341B9C, controlName);
+    Abend_Panic(msgControlInfoNotFound, controlName);
     return 0;
 }
 
@@ -859,7 +859,7 @@ void fn_8023E550(int record) {
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
   extern char gControlInfoTable[];
-  extern char lbl_80341B9C[];
+  extern char msgControlInfoNotFound[];
   extern s32 Abend_Panic(const char *, ...);
   #pragma cplusplus on
 struct Dummy8023E1FC {
