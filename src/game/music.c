@@ -76,7 +76,7 @@ extern f32 lbl_80563298;
 extern f32 lbl_8056329C;
 extern f32 lbl_805632A0;
 extern f32 lbl_80563290;
-extern u8 lbl_8055EDD0;
+extern u8 gMusicEnabled;
 extern s8 lbl_8055EDD4;
 extern s32 lbl_804892C0[];
 extern s32 lbl_8055B560;
@@ -93,7 +93,7 @@ extern char lbl_8055B568;
 
     removeBgCallback(updateMusicPlayback);
     zero = 0;
-    lbl_8055EDD0 = zero;
+    gMusicEnabled = zero;
     slot = lbl_804892C0;
     i = 0;
     name = &lbl_8055B560;
@@ -167,7 +167,7 @@ void updateMusicPlayback(void) {
     f32 scale;
     f32 t;
     s32 zero;
-    if (lbl_8055EDD0 != 0) {
+    if (gMusicEnabled != 0) {
         scale = lbl_80563294;
         diff = KERNEL_GetTimeMs() - gSongChangeTimeMs;
         if ((s32)lbl_8055EDE0 != gRequestedSongIdx) {
@@ -305,7 +305,7 @@ void startUIMusic(void) {
 #define SONG_PATH_FMT   lbl_8055B568  /* "%s.sng" */
 #define SONG_IDS        lbl_8055B560  /* the two song ids, walked as an array */
 #define LOADED_FLAGS    lbl_8055EDD4  /* per-track "toc loaded" byte, walked as an array */
-#define PLAYBACK_ON     lbl_8055EDD0  /* u8: UI music playback enabled */
+#define PLAYBACK_ON     gMusicEnabled  /* u8: UI music playback enabled */
 #define ACTIVE_SONG_ID  lbl_8055EDE0  /* id of the track now playing (0 = none) */
 #define SONG_CB_NAME    lbl_8055B588  /* "music": name of the update callback */
 #define MSG_BEGIN_UI    lbl_8033C2DC  /* "music: begin UI!" */
