@@ -333,7 +333,7 @@ extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 fn_800A4A8C(s32);
-extern "C" s32 initSemaphore(void *);
+extern "C" s32 pfkCreateSemaphore(void *);
 extern "C" Fn800A4B78Ret strCopyWide(u16 *, u16 *);
 extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
@@ -1416,7 +1416,7 @@ extern "C" int fn_800A6048(void) {
     semSpec[1] = 1;
     semSpec[2] = (u32)(record + 0x30);
 
-    semaphore = initSemaphore(semSpec);
+    semaphore = pfkCreateSemaphore(semSpec);
     if (semaphore == 0) {
         return 0x13;
     }
@@ -5303,7 +5303,7 @@ extern "C" void fn_800B7E38(u32 status);
 extern "C" s32 fn_800B7EAC(s32 *outTaskId);
 
 
-extern "C" s32 initSemaphore(void *arg0);
+extern "C" s32 pfkCreateSemaphore(void *arg0);
 
 
 #pragma dont_inline reset

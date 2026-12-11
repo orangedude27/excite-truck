@@ -333,7 +333,7 @@ extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
 extern "C" s32 fn_800A4A8C(s32);
-extern "C" s32 initSemaphore(void *);
+extern "C" s32 pfkCreateSemaphore(void *);
 extern "C" Fn800A4B78Ret strCopyWide(u16 *, u16 *);
 extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
 extern "C" s32 VFiPFPATH_transformInUnicode(s16 *, s32, s32);
@@ -1406,7 +1406,7 @@ extern "C" int fn_800A6048(void) {
     semSpec[1] = 1;
     semSpec[2] = (u32)(record + 0x30);
 
-    semaphore = initSemaphore(semSpec);
+    semaphore = pfkCreateSemaphore(semSpec);
     if (semaphore == 0) {
         return 0x13;
     }
@@ -12375,14 +12375,14 @@ extern "C" s32 fn_800B76E8(s8 drive) {
 
 extern "C" void fn_800B7710(void *state) {
     /* Lazily initialize a counter/semaphore state block on first use. */
-    extern s32 initSemaphore(void *);
+    extern s32 pfkCreateSemaphore(void *);
     struct Args { s32 a; s32 b; void *c; } args;
 
     if (*(s32 *)state == 0) {
         args.a = 1;
         args.b = 1;
         args.c = (u8 *)state + 0x10;
-        *(s32 *)((u8 *)state + 8) = initSemaphore(&args);
+        *(s32 *)((u8 *)state + 8) = pfkCreateSemaphore(&args);
         *(s32 *)((u8 *)state + 4) = 0;
         *(s32 *)((u8 *)state + 0xC) = 0;
         *(s32 *)state = 1;
@@ -12680,7 +12680,7 @@ extern "C" s32 fn_800B7EAC(s32 *outTaskId) {
 #undef sErrInvalidParam
 }
 
-extern "C" s32 initSemaphore(void *arg0) {
+extern "C" s32 pfkCreateSemaphore(void *arg0) {
     /* Initialize the semaphore for a counter object and wait until its pending count is drained, returning the semaphore handle. */
     s32 waitCount;
     if (arg0 == 0 || *(void **)((u8 *)arg0 + 8) == 0 || *(u32 *)arg0 > *(u32 *)((u8 *)arg0 + 4)) {
@@ -13537,7 +13537,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
         control[1] = 1;
         control[2] = (u32)(base + 0x15DC);
         typedef s32 (*InitFn)(void *, s32, s32);
-        unsigned long result = ((InitFn)initSemaphore)((void *)control, 1, initCount);
+        unsigned long result = ((InitFn)pfkCreateSemaphore)((void *)control, 1, initCount);
         sNandSlotLock = result;
         if (result == 0)
             return -0x15;
