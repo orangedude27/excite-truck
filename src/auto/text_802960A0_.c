@@ -388,7 +388,7 @@ int fn_802969B4(unsigned int a, unsigned int b, float t) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 // Linearly interpolates two packed RGBA colors, byte by byte, by blend factor arg2.
-int fn_80296A10(unsigned int arg0, unsigned int arg1, float arg2) {
+int lerpColorRGBA(unsigned int arg0, unsigned int arg1, float arg2) {
     int byte0 = fn_802969B4(arg0 & 0xFF, arg1 & 0xFF, arg2);
     int byte1 = fn_802969B4((arg0 >> 8) & 0xFF, (arg1 >> 8) & 0xFF, arg2);
     int byte2 = fn_802969B4((arg0 >> 16) & 0xFF, (arg1 >> 16) & 0xFF, arg2);
@@ -513,7 +513,7 @@ void fn_80296D24(void) {}
 void fn_80296D28(void) { fn_8029690C(); }
 
 extern void fn_802960A0(float *, unsigned int, int, float, double, double, double, double);
-extern int fn_80296A10(unsigned int, unsigned int, float);
+extern int lerpColorRGBA(unsigned int, unsigned int, float);
 extern int fn_802969B4(unsigned int, unsigned int, float);
 extern float lbl_80564548, lbl_80564560, lbl_8056456C, lbl_80564570, lbl_80564574;
 struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3]; int flags; };
@@ -559,7 +559,7 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     if (flags & 1) y = kp[0]->a[1] + ease * (kp[1]->a[1] - kp[0]->a[1]); else y = kp[0]->a[1];
     if (flags & 1) z = kp[0]->a[2] + ease * (kp[1]->a[2] - kp[0]->a[2]); else z = kp[0]->a[2];
     if (flags & 1) w = kp[0]->a[3] + ease * (kp[1]->a[3] - kp[0]->a[3]); else w = kp[0]->a[3];
-    if (flags & 2) packed = fn_80296A10(kp[0]->col, kp[1]->col, ease); else packed = kp[0]->col;
+    if (flags & 2) packed = lerpColorRGBA(kp[0]->col, kp[1]->col, ease); else packed = kp[0]->col;
     if (flags & 8) h = kp[0]->h + ease * (kp[1]->h - kp[0]->h); else h = kp[0]->h;
     if (flags & 8) {
         float vz = kp[0]->v[2] + ease * (kp[1]->v[2] - kp[0]->v[2]);
