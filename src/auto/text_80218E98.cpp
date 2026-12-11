@@ -9036,7 +9036,7 @@ extern "C" void drawBoxBackground(s32 unused, f32 x, f32 y, f32 width, f32 heigh
     drawBoxBorder(unused, x, y, width, height);
 }
 
-extern "C" void *fn_80227D00(void *object) {
+extern "C" void *constructTabItemBox(void *object) {
     /* Construct a TabItemBox object: run base init, install its vtable, load box artwork, and warn on failure. */
     s32 result;
     void *vtable;

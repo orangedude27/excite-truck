@@ -790,7 +790,7 @@ extern void *constructRotImage(void *, void *);
 extern void *fn_80226CBC(void *, void *);
 extern void *ColorBackgroundCtor(void *, void *);
 extern void *constructTopTabDisplay(void *, s32, void *, s32);
-extern void *fn_80227D00(void *, void *);
+extern void *constructTabItemBox(void *, void *);
 extern void *initMovieWidget(void *, void *, s32);
 extern void *fn_8022855C(void *, void *, s32, s32);
 extern void *fn_8021F394(void *, s32, s32, s32, s32, s32);
@@ -1451,7 +1451,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
     }
     case 51: {
         void *node = operatorNew(0x248, &lbl_8055B7F0);
-        if (node != 0) node = (void *)fn_80227D00(node, arg1);
+        if (node != 0) node = (void *)constructTabItemBox(node, arg1);
         results[0] = node; count = 1; break;
     }
     case 50: {
