@@ -1942,8 +1942,10 @@ extern void EventUnInstallHandler(void *);
 extern void shutdownTerrainSolids(void);
 extern void fn_80128668(void);
 extern void freeNewArrayBlock(void *);
-/* Shutdown/teardown: unregister callback, reset global handle/state slots,
- * then clear/destroy the tracked subsystem collections and objects. */
+/* Stage-teardown counterpart of initStaticGobSubsystem: uninstalls the GOB-flag event
+ * handler, runs the terrain-solids shutdown hook, frees the static-object list head and the
+ * sorted static-GOB id table, then clears/destroys the static-GOB, stage-animation,
+ * placed-object, resource-owner and stage-sound collections. */
 extern "C" void shutdownStaticGobSubsystem(void) {
     EventUnInstallHandler((void *)applyStaticGobActiveEvent);
     shutdownTerrainSolids();
