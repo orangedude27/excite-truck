@@ -245,12 +245,12 @@ int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 }
 #pragma dont_inline on
 // Creates a texture from a descriptor and name, logging creation to the current scene when needed.
-/* Build a texture-creation request from a descriptor and name, log it in the scene unless it is the default name, then create the texture. */ int createNamedTexture(int textureDesc, int textureName, int isRenderTarget, int createParam, int param4) {
+/* Build a texture request from a descriptor, log the name in the scene unless it is the default, then create the texture. */ /* Build a texture-creation request from a descriptor and name, log it in the scene unless it is the default name, then create the texture. */ int createNamedTexture(int desc, int name, int isRenderTarget, int createParam, int param4) {
     char request[0x34];
-    if (DrawList_isOutsideScene() == 0 && (unsigned int)textureName != (unsigned int)defaultTextureName)
-        Abend_Log(sTexCreateSceneLog, textureName);
-    buildTexRequest(request, textureDesc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
-    return drCreateTexture(request, textureName);
+    if (DrawList_isOutsideScene() == 0 && (unsigned int)name != (unsigned int)defaultTextureName)
+        Abend_Log(sTexCreateSceneLog, name);
+    buildTexRequest(request, desc, isRenderTarget == 1 ? 3 : 1, createParam, param4);
+    return drCreateTexture(request, name);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
