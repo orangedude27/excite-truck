@@ -499,22 +499,22 @@ void WPADiCreateKeyFor3rd(s32 chan)
 
     WPAD_ENCRYPT_REPORT("key : %d %d %d %d %d %d \n", key[0], key[1], key[2], key[3], key[4], key[5]);
 
-    ft[0] = (u8)(tb3[(idx + 1) * 256 + key[4]] ^ tb3[(idx + 2) * 256 + tblRnd[3]]);
-    ft[1] = (u8)(tb3[(idx + 1) * 256 + key[2]] ^ tb3[(idx + 2) * 256 + tblRnd[5]]);
-    ft[2] = (u8)(tb3[(idx + 1) * 256 + key[5]] ^ tb3[(idx + 2) * 256 + tblRnd[7]]);
-    ft[3] = (u8)(tb3[(idx + 1) * 256 + key[0]] ^ tb3[(idx + 2) * 256 + tblRnd[2]]);
-    ft[4] = (u8)(tb3[(idx + 1) * 256 + key[1]] ^ tb3[(idx + 2) * 256 + tblRnd[4]]);
-    ft[5] = (u8)(tb3[(idx + 1) * 256 + key[3]] ^ tb3[(idx + 2) * 256 + tblRnd[9]]);
-    ft[6] = (u8)(tb3[(idx + 1) * 256 + tblRnd[0]] ^ tb3[(idx + 2) * 256 + tblRnd[6]]);
-    ft[7] = (u8)(tb3[(idx + 1) * 256 + tblRnd[1]] ^ tb3[(idx + 2) * 256 + tblRnd[8]]);
-    sb[0] = (u8)(tb3[(idx + 1) * 256 + key[0]] ^ tb3[(idx + 2) * 256 + tblRnd[1]]);
-    sb[1] = (u8)(tb3[(idx + 1) * 256 + key[5]] ^ tb3[(idx + 2) * 256 + tblRnd[4]]);
-    sb[2] = (u8)(tb3[(idx + 1) * 256 + key[3]] ^ tb3[(idx + 2) * 256 + tblRnd[0]]);
-    sb[3] = (u8)(tb3[(idx + 1) * 256 + key[2]] ^ tb3[(idx + 2) * 256 + tblRnd[9]]);
-    sb[4] = (u8)(tb3[(idx + 1) * 256 + key[4]] ^ tb3[(idx + 2) * 256 + tblRnd[7]]);
-    sb[5] = (u8)(tb3[(idx + 1) * 256 + key[1]] ^ tb3[(idx + 2) * 256 + tblRnd[8]]);
-    sb[6] = (u8)(tb3[(idx + 1) * 256 + tblRnd[3]] ^ tb3[(idx + 2) * 256 + tblRnd[5]]);
-    sb[7] = (u8)(tb3[(idx + 1) * 256 + tblRnd[2]] ^ tb3[(idx + 2) * 256 + tblRnd[6]]);
+    ft[0] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[4]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[3]]);
+    ft[1] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[2]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[5]]);
+    ft[2] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[5]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[7]]);
+    ft[3] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[0]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[2]]);
+    ft[4] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[1]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[4]]);
+    ft[5] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[3]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[9]]);
+    ft[6] = (u8)(encryptTable3rd[(idx + 1) * 256 + tblRnd[0]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[6]]);
+    ft[7] = (u8)(encryptTable3rd[(idx + 1) * 256 + tblRnd[1]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[8]]);
+    sb[0] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[0]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[1]]);
+    sb[1] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[5]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[4]]);
+    sb[2] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[3]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[0]]);
+    sb[3] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[2]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[9]]);
+    sb[4] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[4]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[7]]);
+    sb[5] = (u8)(encryptTable3rd[(idx + 1) * 256 + key[1]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[8]]);
+    sb[6] = (u8)(encryptTable3rd[(idx + 1) * 256 + tblRnd[3]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[5]]);
+    sb[7] = (u8)(encryptTable3rd[(idx + 1) * 256 + tblRnd[2]] ^ encryptTable3rd[(idx + 2) * 256 + tblRnd[6]]);
 
     WPAD_ENCRYPT_REPORT("ft  : %d %d %d %d %d %d %d %d\n", ft[0], ft[1], ft[2], ft[3], ft[4], ft[5], ft[6], ft[7]);
     WPAD_ENCRYPT_REPORT("sb  : %d %d %d %d %d %d %d %d\n", sb[0], sb[1], sb[2], sb[3], sb[4], sb[5], sb[6], sb[7]);
