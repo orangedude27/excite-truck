@@ -1215,18 +1215,21 @@ void fn_802AFEA4(int *list, short size) {
  * to index waveBucketOffsets, offsets from the base in gWaveTableWorkspace, fills (count+1)*8
  * bytes with 0xFF, and returns the slot pointer. */
 int allocWaveTableSlot(int count) {
+    /* Allocate a slot for `count` corners in the wave table workspace: pick the
+     * bucket from the count's float exponent (bucket 0 below 2), offset by that
+     * bucket's entry in waveBucketOffsets, fill the slot with 0xFF and return it. */
     float countAsFloat;
     int bucketIndex;
-    int slotPtr;
+    int slot;
     if (count >= 2) {
         countAsFloat = (float)count;
         bucketIndex = (((*(unsigned int *)&countAsFloat) >> 23) & 0x7F) + 1;
     } else {
         bucketIndex = 0;
     }
-    slotPtr = *(int *)gWaveTableWorkspace + waveBucketOffsets[bucketIndex] * 2;
-    memset((void *)slotPtr, -1, (count + 1) * 8);
-    return slotPtr;
+    slot = *(int *)gWaveTableWorkspace + waveBucketOffsets[bucketIndex] * 2;
+    memset((void *)slot, -1, (count + 1) * 8);
+    return slot;
 }
 
 /* Return the entry count stored at +4 of a table descriptor (base pointer at +0). */
