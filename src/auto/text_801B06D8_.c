@@ -772,24 +772,25 @@ extern void applyTrackSelectionDelta(s32, s32);
 /* Set the vehicle's "wrong way" flag after roughly 30 consecutive frames of being driven
  * backwards along the path; any other frame resets the counter and clears the flag. */
 void updateWrongWayFlag(void *vehicle) {
-    struct {
+    struct VehiclePathState {
         u8 unk0[0x58];
-        s32 follower;
-        s32 vecBase;
+        s32 pathFollower;     /* index of the followed path node */
+        s32 pathVecBase;      /* base pointer of the path vector data */
         u8 unk60[4];
-        s32 wrongWayFrames;
-    } *base = (void *)vehicle;
-    s32 vectorBase = base->vecBase;
-    s32 pathFollower = *(s32 *)((u8 *)vehicle + 0x58);
+        s32 wrongWayFrames;   /* consecutive backwards-driving frame count */
+    } *veh = (struct VehiclePathState *)vehicle;
+    s32 vecBase = veh->pathVecBase;
+    s32 follower = *(s32 *)((u8 *)vehicle + 0x58);
     s32 wrongWay;
 
-    if (vecPointsBackwardsAlongPath(pathFollower, vectorBase + 0x118, sWrongWayBackAmount)) {
-        base->wrongWayFrames += 1;
+    if (vecPointsBackwardsAlongPath(follower, vecBase + 0x118, sWrongWayBackAmount)) {
+        veh->wrongWayFrames += 1;
     } else {
-        base->wrongWayFrames = 0;
+        veh->wrongWayFrames = 0;
     }
-    wrongWay = (f32)base->wrongWayFrames > sWrongWayFrameLimit;
-    setFlagBits((s32 *)((u8 *)base + 4), 4, wrongWay);
+    wrongWay = (f32)veh->wrongWayFrames > sWrongWayFrameLimit;
+    /* Flag bit 4 of the word at vehicle+0x04 marks "driving the wrong way". */
+    setFlagBits((s32 *)((u8 *)veh + 4), 4, wrongWay);
 }
 #pragma scheduling invalid_target
 void fn_801B157C(void *state, s32 eventId) {
