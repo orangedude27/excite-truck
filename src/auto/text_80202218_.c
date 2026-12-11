@@ -97,7 +97,7 @@ void releaseModelHandle(int *handle) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_802022E4(const Vec *position) {
+int findNearestModPoolIndex(const Vec *position) {
     /* Returns the index of the modpool entry (gModpoolEntries[i], i < gModpoolCount)
        whose stored position is closest to position, measured by squared distance. */
     f32 distanceSquared;
@@ -313,7 +313,7 @@ void fn_80202718(int arg0) {
         return;
     }
     o = (float *)DrawList_getCurrentMatrix();
-    center = fn_802022E4((Vec *)(o + 9));
+    center = findNearestModPoolIndex((Vec *)(o + 9));
     lbl_804888D0[getCurrentPlayerIndex()] = center;
     data = (int *)(lbl_8055ECC4 + (((center + 1) % lbl_8055ECC0) * 16));
     x = ((float *)data)[0];
@@ -355,7 +355,7 @@ extern int gModpoolNearestIndex;
 extern int fn_802023E4(void);
 extern int fn_80202218(void);
 extern void *fn_802023C8(void);
-extern int fn_802022E4(const Vec *);
+extern int findNearestModPoolIndex(const Vec *);
 extern int fn_80202378(int, int, int, int);
 extern int fn_802CE744(int, int);
 extern int modPoolEvictOldestModel(int);
@@ -373,7 +373,7 @@ void refreshModPoolAroundRequestedPos(void) {
     gModpoolNearestIndex = -1;
     if (sRequestedPosPending != 0) {
         requestedPos = *(Vec *)fn_802023C8();
-        nearestIndex = fn_802022E4(&requestedPos);
+        nearestIndex = findNearestModPoolIndex(&requestedPos);
         gModpoolNearestIndex = nearestIndex;
         searchRadius = fn_80202218();
         step = 0;
