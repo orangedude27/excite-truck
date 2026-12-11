@@ -6103,7 +6103,7 @@ s32 WPADiHIDParser(u8 port, u8* p_rpt) {
 /* Extension-command reply callback: clears the extension command queue and updates the
  * controller's extension-kind byte (0xfd = detached, 0xfc = attached) before notifying
  * the callback held at +0x7E0.  A reply value of zero is ignored. */
-void WPADiExtCommandCallback(s32 chan, s32 extResult) {
+/* Extension-command completion callback: clears the port's ext command queue, records the new ext kind (0xfc attached / 0xfd detached) at +0x801, then calls the callback at +0x7E0; zero results are ignored. */ void WPADiExtCommandCallback(s32 chan, s32 extResult) {
     WPADCB* cb = gWPADCBs[chan];
     if (extResult != 0) {
         u8 extKind;
