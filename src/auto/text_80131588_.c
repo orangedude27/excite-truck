@@ -6,7 +6,7 @@
 #pragma small_data off
 __declspec(section ".sdata") extern char lbl_80559B10[], lbl_80559B18[];
 __declspec(section ".sdata") extern char strFormatFloatPair[7];
-extern char strBadScaleValue[], lbl_8032B73C[];
+extern char strBadScaleValue[], strValueTableNotFound[];
 extern int sscanf(const char*, ...);
 
 extern s32 fn_80128668(void);
@@ -1039,7 +1039,7 @@ s32 fn_80132C50(void* table, s32 index) {
 #pragma scheduling invalid_target
 s32 fn_80132C74(void *table, s32 name) {
     /* Find a string-named entry in a ValueTable by case-insensitive name and return
-     * a pointer to its 0x1C-byte record; panic via lbl_8032B73C ("ValueTable \"%s\"
+     * a pointer to its 0x1C-byte record; panic via strValueTableNotFound ("ValueTable \"%s\"
      * not found in %d tables") if no entry matches. */
     Unk131588 *valueTable = (Unk131588 *)table;
     s32 byteOffset = 0;
@@ -1051,7 +1051,7 @@ s32 fn_80132C74(void *table, s32 name) {
         byteOffset += 0x1C;
         index++;
     }
-    Abend_Panic(lbl_8032B73C, (char *)name, valueTable->count);
+    Abend_Panic(strValueTableNotFound, (char *)name, valueTable->count);
     return 0;
 }
 #pragma pop
