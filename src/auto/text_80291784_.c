@@ -508,7 +508,7 @@ check:
     if (count < base[0x48]) goto loop;
     *((char *)&gSunFlareEffect + 0x14) = 0;
 }
-/* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void drawLensFlares(void)
+/* Per-frame lens-flare pass: when flares are active and enabled, temporarily disable view-range clipping, draw the on-screen sun flare and the flare-table billboards, then restore the previous view-range setting. */ /* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void drawLensFlares(void)
 {
   int prevViewRange;
   if (gLensFlareActive == 0)
