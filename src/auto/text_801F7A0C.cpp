@@ -248,7 +248,7 @@ struct F92Obj {
 };
 extern "C" void *fn_801F92AC(F92Obj *);
 extern "C" void fn_801F92A8(void);
-extern "C" int fn_801F88F4(void *);
+extern "C" int isAllowedObstacleType(void *);
 
 struct F92Node {
     u8 pad0[0x20];
@@ -939,7 +939,7 @@ extern "C" void *createSoundDI(void) {
 
 /* The obstacle's option word, at +0x190 of the object. */
 #define OBS_OPT_FACING_TEST   0x1   /* turn to face the camera (drawObstacleInstance) */
-#define OBS_OPT_NOT_FLOATER   0x4   /* its "type" is neither "floater" nor "gfx" (fn_801F88F4) */
+#define OBS_OPT_NOT_FLOATER   0x4   /* its "type" is neither "floater" nor "gfx" (isAllowedObstacleType) */
 #define OBS_OPT_FACING_X      0x20  /* "facing_x_test" */
 #define OBS_OPT_FABRIC        0x40  /* "fabric": cloth, with its effect name at +0x194 */
 #define OBS_OPT_DRAW_LAST     0x80  /* "draw_last": drawn after everything else */
@@ -1002,7 +1002,7 @@ extern "C" void *createSoundDI(void) {
             sub->obst = 0;                             /* the "OBST" fourcc, which fn_801F8988 rewrites */
             fn_801F8988(&sub->obst, node);             /* the obstacle settings held in the node */
         }
-        if (fn_801F88F4(node) == 0) ((Obstacle *)object)->options |= OBS_OPT_NOT_FLOATER;
+        if (isAllowedObstacleType(node) == 0) ((Obstacle *)object)->options |= OBS_OPT_NOT_FLOATER;
         if (((Node *)node)->getFlag(OBS_KEY_FACING_TEST, 0)) ((Obstacle *)object)->options |= OBS_OPT_FACING_TEST;
         if (((Node *)node)->getFlag(OBS_KEY_REFLECT_LOAD, 0)) ((Obstacle *)object)->options |= OBS_OPT_REFLECT_LOAD;
         if (((Node *)node)->getFlag(OBS_KEY_FACING_X_TEST, 0)) ((Obstacle *)object)->options |= OBS_OPT_FACING_X;
@@ -1024,7 +1024,7 @@ extern u32 lbl_802F9B30[];
 extern "C" u32 placedObjectCreators[8];
 extern u8 lbl_8055B2CC[];
 __declspec(section ".sdata") extern u8 lbl_8055B2CC[];
-extern "C" int fn_801F88F4(void *arg0) {
+extern "C" int isAllowedObstacleType(void *arg0) {
     /* Return 1 if the node's "type" string matches an allowed type, otherwise 0. */
     class F88Node {
     public:
