@@ -35,12 +35,12 @@ void fn_80265D40(void *object, int objectSlot, float scalarValue) {}
 void fn_80265D44(void) {}
 
 /* No-op per-frame loop-start subsystem hook: called first in the main-loop
- * iteration fn_80004E20, paired with fn_80265D4C at its end; this build leaves
+ * iteration AppMain, paired with fn_80265D4C at its end; this build leaves
  * it empty. */
 void fn_80265D48(void) {}
 
 /* No-op per-frame loop-end subsystem hook: paired with fn_80265D48 at the
- * start of each main-loop iteration (fn_80004E20); this build leaves it empty. */
+ * start of each main-loop iteration (AppMain); this build leaves it empty. */
 void fn_80265D4C(void) {}
 
 /* No-op MP-client stub: called from the restart menu's "stop" path (handleGameLoopMenuConfirm)

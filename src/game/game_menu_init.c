@@ -47,7 +47,7 @@ extern void fn_801E78A0(void);
 extern void fn_80129BF8(void);
 extern void fn_80265D4C(void);
 extern void ProbeEventMenus(void) DECOMP_DONT_INLINE;
-extern void fn_80004E20(void);
+extern void AppMain(void);
 extern void InitGameMenuSubsystems(void);
 extern void ShutdownGameMenuSubsystems(void);
 
@@ -429,12 +429,12 @@ void ShutdownGameMenuSubsystems(void) {
     fn_8000D878(); /* Empty callback paired with static-destructor registration */
 }
 
-/* One main-loop iteration: run startup services, dispatch to the mode selected by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, else the normal game loop), then run shutdown services. */ /* One iteration of the main application loop: run startup services, dispatch to the mode chosen by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, otherwise the normal game loop), then run shutdown services. */ void fn_80004E20(void) {
+/* One main-loop iteration: run startup services, dispatch to the mode selected by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, else the normal game loop), then run shutdown services. */ /* One iteration of the main application loop: run startup services, dispatch to the mode chosen by command-line test flags (bit 6 no-op hook, bit 1 model test, bit 2 event menu, bit 0 direct-to-track, otherwise the normal game loop), then run shutdown services. */ void AppMain(void) {
     /* Run the main application loop iteration, dispatching to the active game/menu mode. */
     fn_80265D48();
     fn_80129BD4();
     InitGameMenuSubsystems();
-    Abend_Log(lbl_802FAFE0, fn_80004E20);
+    Abend_Log(lbl_802FAFE0, AppMain);
     if (fn_80019B6C() != 0) {
         fn_801E78A0();
     } else if (fn_80019B48() != 0) {

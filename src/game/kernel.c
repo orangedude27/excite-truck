@@ -693,7 +693,7 @@ extern void fn_802E77AC(void);
 extern void fn_802E2A1C(void);
 extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
-extern void fn_80004E20(void);
+extern void AppMain(void);
 extern void KERNEL_Shutdown(void);
 /* Shut down every engine/kernel subsystem in reverse startup order; unregister the stack-overrun check first. */
 void KERNEL_Shutdown(void) {
@@ -727,7 +727,7 @@ int main(void) {
     /* Initialize from boot arguments, run the main loop, then shut down; panic if it returns. */
     if (scanBootArguments(bootArgs) != 0) {
         if (KERNEL_Init() != 0) {
-            fn_80004E20();
+            AppMain();
             KERNEL_Shutdown();
         }
     }
@@ -954,7 +954,7 @@ extern void File_ShutdownSubsystem(void);
 extern void fn_802E77AC(void);
 extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
-extern void fn_80004E20(void);
+extern void AppMain(void);
 extern void OSPanic(const char *, int, const char *, ...);
 extern char lbl_8034CD8C[];
 extern char lbl_8055D174[];
