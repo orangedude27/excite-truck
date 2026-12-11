@@ -18,7 +18,7 @@ extern float lbl_80564DAC, lbl_80564DB0, lbl_80564DB4, lbl_80564DB8, lbl_80564DB
 extern void fn_80128668(void *);
 extern int fn_802BF6AC(void);
 extern int RegisterTextureByName(void *, int);
-extern char lbl_8034AE08[];
+extern char gWaterQuadVTable[];
 extern float lbl_8055FB04, lbl_80564DF0;
 extern void fn_802BEDFC(void);
 extern int getSceneEntryCount(void);
@@ -958,7 +958,7 @@ void *fn_802C0138(void *arg0)
   float initial = lbl_80564DF0;
   short *out;
   int row;
-  void *vtable = lbl_8034AE08;
+  void *vtable = gWaterQuadVTable;
 
   *((unsigned char *) (((char *) arg0) + 0x2C5C)) = 0;
   *((void **) arg0) = vtable;
@@ -1035,7 +1035,7 @@ void *fn_802C0138(void *arg0)
   return arg0;
 }
 
-extern char lbl_8034AE08[];
+extern char gWaterQuadVTable[];
 #pragma cplusplus on
 extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
     class Obj {
@@ -1047,7 +1047,7 @@ extern "C" void *destroyWaterQuad(void *self, int shouldFree) {
     /* Destructor-like cleanup: reset vtable, release owned resources, optionally free. */
     if (self != 0) {
         resourceId = *(int *)((char *)self + 0x2c50);
-        *(void **)self = lbl_8034AE08;
+        *(void **)self = gWaterQuadVTable;
         if (resourceId != -2) releaseTextureRef(resourceId);
         resourceId = *(int *)((char *)self + 0x2c54);
         if (resourceId != -2) releaseTextureRef(resourceId);
