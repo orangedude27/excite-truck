@@ -71,7 +71,7 @@ void fn_8000A644(void* arg0, void* arg1) DECOMP_DONT_INLINE;
 void fn_8000AADC(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AA38(void* arg0) DECOMP_DONT_INLINE;
-void fn_8000AA9C(void* arg0) DECOMP_DONT_INLINE;
+void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AABC(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE4(void* arg0) DECOMP_DONT_INLINE;
 void setupRaceEntryState(void* arg0, s32 arg1);
@@ -356,7 +356,7 @@ void setupRaceEntryState(void* arg0, s32 arg1) {
     fn_8000A644(arg0, (void*)arg1);
     p = (char*)arg0 + 0x64;
     for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
-        fn_8000AA9C(p);
+        loadCarEffectSet(p);
         p += 0x78;
     }
     queueResourceSetTocLoad(&sOverlaysResName);
@@ -537,7 +537,7 @@ void fn_8000AA38(void* arg0) {
     base[0x58] = 0;
 }
 
-void fn_8000AA9C(void* carName) {
+void loadCarEffectSet(void* carName) {
     /* If carName is a non-empty car-name string, load the effect set named by
      * it with ".car" appended (the load twin of fn_8000AABC). */
     s8 firstChar = ((u8*)carName)[0];
@@ -548,7 +548,7 @@ void fn_8000AA9C(void* carName) {
 }
 
 /* If carName is a non-empty car-name string, release the effect loaded under
- * that name with ".car" appended (the unload twin of fn_8000AA9C). */
+ * that name with ".car" appended (the unload twin of loadCarEffectSet). */
 void fn_8000AABC(void* carName) {
     s8 firstChar = ((u8*)carName)[0];
     if (firstChar == 0) {
