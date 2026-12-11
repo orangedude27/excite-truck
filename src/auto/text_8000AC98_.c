@@ -415,7 +415,7 @@ extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
 extern void fn_802D08C4(int);
 extern void fn_802C2B48(void);
-void fn_8000B2AC(void) {
+void renderGameFrame(void) {
     /* Main per-frame render/update step: prepares draw state, runs player updates with mode-specific callback, then finalizes rendering. */
     DrawList_beginFrame();
     updateGameFrame(1, fn_801DF060() != 0
@@ -1018,7 +1018,7 @@ restart:
 poll:
     runGameLoopPass();
     if (*(volatile unsigned char *)&sGameLoopRunning != 0) {
-        fn_8000B2AC();
+        renderGameFrame();
     }
     frameCount++;
     if (frameLimit == 0 || frameCount < frameLimit) {
