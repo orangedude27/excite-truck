@@ -15,7 +15,7 @@ void initRandomAndResources(void) {
     fn_8012BE90();
 }
 
-/* Alarm callback: tear down the TOC/resource subsystem, then run the completion hook. */
+/* Shutdown step of AppMain: release the TOC/resource subsystem, then run its completion hook. */
 void shutdownRandomAndResources(void* alarm) {
     shutdownResourceSystem(alarm);
     fn_80129C60();
