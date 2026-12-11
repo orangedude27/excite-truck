@@ -2420,12 +2420,12 @@ void wudShutdown(void) {
     OSRestoreInterrupts(savedInterrupts);
 }
 
-/* RealName: WUDGetDisableChannel. Return the AFH channel to avoid (WUDCB +0x688), read with interrupts off. */
+/* WUDGetStatus: return the library status (WUDCB +0x688, WUD_LIB_STATUS_*), read with interrupts off. */
 s8 wudGetStatus(void) {
     u32 enabled = OSDisableInterrupts();
-    u8 disableChannel = ((WUDCBView *)wudCB)->disableChannel;
+    u8 libStatus = wudCB[0x688];
     OSRestoreInterrupts(enabled);
-    return (s8)disableChannel;
+    return (s8)libStatus;
 }
 
 extern u8 wudCB[];
