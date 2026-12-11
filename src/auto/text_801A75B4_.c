@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern void fn_801A90A4(char *, int, const char *);
-extern void fn_801A9110(void *, const char *);
+extern void findInputBindingByName(void *, const char *);
 // split_file divides it into the game's real files (file_status shows its range).
 extern const char *lbl_802F9588[];
 struct Entry_801A75B4 { const char *name; char pad[20]; };
@@ -74,7 +74,7 @@ enum HidKey {
 };
 
 /* A control's binding the way the options code keeps it: the kind of input and
- * the key/axis within it.  fn_801A9110 builds one from a binding's display
+ * the key/axis within it.  findInputBindingByName builds one from a binding's display
  * name, findInputBinding finds the table entry one describes, and fn_801A90A4 turns
  * one back into the name written to the options file. */
 typedef struct InputKeySpec {
@@ -209,7 +209,7 @@ void fn_801A7974(const char *outBinding, int valueId, int groupId) {
     bindingName.words[7] = 0;
     fn_801A90A4((char *)&bindingName, 0x20, outBinding);
     fn_801334F4(groupId, valueId, bindingName.words, 0x20);
-    fn_801A9110((void *)outBinding, (const char *)&bindingName);
+    findInputBindingByName((void *)outBinding, (const char *)&bindingName);
 }
 #pragma scheduling on
 #pragma pop
@@ -553,7 +553,7 @@ void fn_801A7A5C(void)
     return 0;
 }
 #pragma pop
-void fn_801A9110(void *, const char *);
+void findInputBindingByName(void *, const char *);
 #pragma dont_inline on
 /* Look up the input binding named by bindingName and store it in the given
  * config slot (groupId, valueId). */
@@ -567,7 +567,7 @@ void fn_801A7DFC(int valueId, const char *bindingName, int groupId) {
 
     binding.field4 = 0;
     binding.fieldC = 0;
-    fn_801A9110(&binding, bindingName);
+    findInputBindingByName(&binding, bindingName);
     fn_801A7A08((const char *)&binding, valueId, groupId);
 }
 #pragma dont_inline reset
@@ -1295,7 +1295,7 @@ int controlExists(int *__restrict control) {
 #undef Panic
 }
 extern void initInputBindings(void);
-extern void fn_801A9110(void *, const char *);
+extern void findInputBindingByName(void *, const char *);
 extern void *findInputBinding(const char *);
 extern void fn_801A91B0(void *, const void *);
 extern int stricmp(const char *, const char *);
@@ -1318,7 +1318,7 @@ void fn_801A9050(void *arg0, int arg1) {
     const char *name = *(const char **)((char *)table + arg1 * 8);
     zeros[0] = 0; zeros[1] = 0; zeros[2] = 0; zeros[3] = 0;
     zeros[4] = 0; zeros[5] = 0; zeros[6] = 0; zeros[7] = 0;
-    ((void (*)(void *, const char *, int *))fn_801A9110)(arg0, name, (int *)zeros);
+    ((void (*)(void *, const char *, int *))findInputBindingByName)(arg0, name, (int *)zeros);
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
 void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
@@ -1335,7 +1335,7 @@ void fn_801A90A4(char *outName, int maxLen, const char *keySpec) {
 /* Finds the input binding whose display name matches `name` in the table built
  * by initInputBindings and copies its type/value into `out` (via fn_801A91B0); if no
  * entry matches, clears out's type field to 0. */
-void fn_801A9110(void *out, const char *name) {
+void findInputBindingByName(void *out, const char *name) {
     int entryOffset;
     int index;
 

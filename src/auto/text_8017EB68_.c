@@ -97,7 +97,7 @@ extern void LoadFloatOption(int, const char *, void *);
 extern void LoadBoolOptionValue(int, const char *, void *);
 extern void fn_801A7974(void *, const char *, int);
 extern void fn_801A7DFC(int, int, int);
-extern void fn_801A9110(void *, const char *);
+extern void findInputBindingByName(void *, const char *);
 extern int sprintf(char *, const char *, ...);
 /* One of a driver's 42 input bindings (object +0x6C).  fn_8017F718 fills one
  * from the player's options by control name ("steer_left", "throttle", ...);
@@ -955,13 +955,13 @@ void fn_8017F718(void *arg0) {
         v->pad345[1] = 0;
         v->pad345[0] = 0;
     }
-    fn_801A9110(&v->slot[23], lbl_80331FE4);
-    fn_801A9110(&v->slot[24], lbl_80331FD8);
-    fn_801A9110(&v->slot[25], lbl_80331FCC);
-    fn_801A9110(&v->slot[26], lbl_80331FC0);
-    fn_801A9110(&v->slot[27], lbl_80331FB4);
-    fn_801A9110(&v->slot[28], lbl_80331FA8);
-    fn_801A9110(&v->slot[29], lbl_80331F9C);
+    findInputBindingByName(&v->slot[23], lbl_80331FE4);
+    findInputBindingByName(&v->slot[24], lbl_80331FD8);
+    findInputBindingByName(&v->slot[25], lbl_80331FCC);
+    findInputBindingByName(&v->slot[26], lbl_80331FC0);
+    findInputBindingByName(&v->slot[27], lbl_80331FB4);
+    findInputBindingByName(&v->slot[28], lbl_80331FA8);
+    findInputBindingByName(&v->slot[29], lbl_80331F9C);
     slot = (int *)((char *)v + 0x1DC);
     for (j = 0; j < 6; j++, slot += 4) {
         sprintf(name, lbl_80331F90, j + 1);
@@ -1442,7 +1442,7 @@ extern void LoadFloatOption(int, const char *, void *);
 extern void LoadBoolOptionValue(int, const char *, void *);
 extern void fn_801A7974(void *, const char *, int);
 extern void fn_801A7DFC(int, int, int);
-extern void fn_801A9110(void *, const char *);
+extern void findInputBindingByName(void *, const char *);
 extern int sprintf(char *, const char *, ...);
 #pragma push
 #pragma processor 750
@@ -1606,13 +1606,13 @@ void fn_801808DC(void) {
             v->pad345[1] = 0;
             v->pad345[0] = 0;
         }
-        fn_801A9110(&v->slot[23], lbl_80331FE4);
-        fn_801A9110(&v->slot[24], lbl_80331FD8);
-        fn_801A9110(&v->slot[25], lbl_80331FCC);
-        fn_801A9110(&v->slot[26], lbl_80331FC0);
-        fn_801A9110(&v->slot[27], lbl_80331FB4);
-        fn_801A9110(&v->slot[28], lbl_80331FA8);
-        fn_801A9110(&v->slot[29], lbl_80331F9C);
+        findInputBindingByName(&v->slot[23], lbl_80331FE4);
+        findInputBindingByName(&v->slot[24], lbl_80331FD8);
+        findInputBindingByName(&v->slot[25], lbl_80331FCC);
+        findInputBindingByName(&v->slot[26], lbl_80331FC0);
+        findInputBindingByName(&v->slot[27], lbl_80331FB4);
+        findInputBindingByName(&v->slot[28], lbl_80331FA8);
+        findInputBindingByName(&v->slot[29], lbl_80331F9C);
         namedSlot = (int *)((char *)v + 0x1DC);
         for (j = 0; j < 6; j++, namedSlot += 4) {
             sprintf(name, lbl_80331F90, j + 1);
