@@ -388,7 +388,7 @@ s32 separatingAxisTest(const void *objA, const void *objB, f32 scaleA, f32 scale
   return PSVECDotProduct((const void *) &delta, (const void *) (((const char *) objB) + 0x18)) > f_zero;
 }
 #pragma pop
-s32 fn_80137140(s32 indexA, s32 indexB) {
+s32 carsCollisionTouch(s32 indexA, s32 indexB) {
     s32 objA;
     s32 objB;
     s32 modelA;
@@ -444,7 +444,7 @@ void fn_801371E0(void *arg0) {
         }
         flag = 0;
         F((char *)I(arg0, 8) + offset, 0x20) = dy;
-        if ((float)__fabs(dy) < threshold && fn_80137140(I((char *)I(arg0, 8) + offset, 0xc), I((char *)I(arg0, 8) + offset, 0x14)))
+        if ((float)__fabs(dy) < threshold && carsCollisionTouch(I((char *)I(arg0, 8) + offset, 0xc), I((char *)I(arg0, 8) + offset, 0x14)))
             flag = 1;
         B((char *)I(arg0, 8) + offset, 0) = flag;
         F((char *)I(arg0, 8) + offset, 4) = c84;
