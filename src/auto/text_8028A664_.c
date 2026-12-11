@@ -81,7 +81,7 @@ extern s32 operatorNewArray(s32, void *, s32);
 extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 mslLog2(f64);
-extern char shardTabAllocTag[], lbl_80348C40[];
+extern char shardTabAllocTag[], shardTexName[];
 extern f64 lbl_805643C8;
 
 extern f32 getGameTimeSeconds(void);
@@ -1401,7 +1401,7 @@ void *createShardSystem(void *arg0, s32 arg1) {
     ((void **)arg0)[0] = array;
     ((s32 *)arg0)[1] = 0;
     ((s32 *)arg0)[2] = count;
-    ((s32 *)arg0)[3] = RegisterTextureByName((void *)&lbl_80348C40, 0);
+    ((s32 *)arg0)[3] = RegisterTextureByName((void *)&shardTexName, 0);
     ((f32 *)arg0)[4] = (f32)mslLog2(lbl_805643C8);
     return arg0;
 }
@@ -1416,7 +1416,7 @@ extern s32 constructNewArray(void *, s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
 extern f64 mslLog2(f64);
 extern char shardTabAllocTag[];
-extern char lbl_80348C40[];
+extern char shardTexName[];
 extern f64 lbl_805643C8;
 extern void shardNoOpConstructor(void);
 /* Destroys an owned effect object: releases its texture handle at +0xC, frees its owned buffer stored at +0 (allocated with a 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
