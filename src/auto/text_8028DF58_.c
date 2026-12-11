@@ -106,7 +106,7 @@ extern int fn_8028F7AC(void *, void *, int);
 extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
 extern float sEmitFullSpread;
-extern void fn_8028FB98(void *, int, float *, float);
+extern void emitEffectEntryOnPhaseWrap(void *, int, float *, float);
 extern float lbl_8055F738;
 extern unsigned char lbl_8055F73C;
 extern int gPrimaryEmitterList;
@@ -447,9 +447,9 @@ void fn_8028E528(int emitter) {
 
 #pragma pop
 /* Emit particles from `emitter` at position `pos` around `basePos`, using the
- * full spread of 1.0 (sEmitFullSpread). A fixed-argument wrapper for fn_8028FB98. */
+ * full spread of 1.0 (sEmitFullSpread). A fixed-argument wrapper for emitEffectEntryOnPhaseWrap. */
 void fn_8028E584(void *emitter, int pos, float *basePos) {
-    fn_8028FB98(emitter, pos, basePos, sEmitFullSpread);
+    emitEffectEntryOnPhaseWrap(emitter, pos, basePos, sEmitFullSpread);
 }
 
 extern void emitFixedRotationEffectEntry(void *, int, float *, float);
@@ -1237,7 +1237,7 @@ done:
  * 1.0 (1.0 - s_floatEpsilon) and its playback index at +0x90 differs from the
  * entry count at +0x94: build a random 3D value from the +0x10/+0x1C/+0x28
  * fields, scaled by `spread`, and forward it with appendParticleEntry. */
-void fn_8028FB98(void *emitter, int posA, float *basePos, float spread) {
+void emitEffectEntryOnPhaseWrap(void *emitter, int posA, float *basePos, float spread) {
     extern void appendParticleEntry(void *, int, float *, float, float);
     extern float sEmitFullSpread;
     extern float s_floatEpsilon;
