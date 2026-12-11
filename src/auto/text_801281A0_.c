@@ -17,7 +17,7 @@ __declspec(section ".data") extern u32 lbl_802F8E40;
 /* lbl_80559968: the string "unknown", the name for an out-of-range source id. */
 extern u32 lbl_80559968;
 extern char lbl_8032A430[];
-extern char lbl_8032A01C[];
+extern char sMemBeginTag[];
 extern u8 lbl_8055DF80;
 extern s32 lbl_8055DF84;
 extern s32 lbl_8055DF98;
@@ -71,13 +71,13 @@ void heapBeginHook(char *heapTag) {
 
 }
 
-extern char lbl_8032A01C[];
+extern char sMemBeginTag[];
 extern u32 lbl_802F8E40;
 extern u32 lbl_80559968;
 extern char lbl_8032A430[];
 #pragma scheduling invalid_target
 int initHeapManager(void) {
-    #define memBeginTag       lbl_8032A01C
+    #define memBeginTag       sMemBeginTag
     #define heapReadyFlag     gHeapReadyFlag
     #define heapPendingSize   lbl_8055DF8C
     #define heapRingPrimary   lbl_8041E140
