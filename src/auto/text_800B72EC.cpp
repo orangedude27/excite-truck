@@ -888,7 +888,7 @@ extern "C" void fn_800A5954(void);
 extern "C" s32 getDeviceValue(void *);
 extern "C" s32 VFipdm_device_read(void *, s32, u32, s32, s32, s32);
 extern "C" s32 fn_800A7338(void *, s32 = 0);
-extern "C" s32 fn_800A7568(void *, s32);
+extern "C" s32 processDeviceRequest(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
 extern "C" s32 fn_800A5958(void *loader, s32 *outRecord);
@@ -1089,7 +1089,7 @@ extern "C" s32 writeSectorsToDevice(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
 #pragma pop
 
 #pragma dont_inline on
-extern "C" s32 fn_800A7568(void *arg0, s32 arg1);
+extern "C" s32 processDeviceRequest(void *arg0, s32 arg1);
 
 
 extern "C" s32 fn_800A7610(void *operation);

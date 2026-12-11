@@ -940,7 +940,7 @@ extern "C" void fn_800A5954(void) {
 extern "C" s32 getDeviceValue(void *);
 extern "C" s32 VFipdm_device_read(void *, s32, u32, s32, s32, s32);
 extern "C" s32 fn_800A7338(void *, s32 = 0);
-extern "C" s32 fn_800A7568(void *, s32);
+extern "C" s32 processDeviceRequest(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
 /* Load a resource record from loader into outRecord and return the loader's status code. */
@@ -2139,7 +2139,7 @@ extern "C" s32 fn_800A7338(void *object, s32 param) {
 #pragma pop
 
 #pragma dont_inline on
-extern "C" s32 fn_800A7568(void *arg0, s32 arg1) {
+extern "C" s32 processDeviceRequest(void *arg0, s32 arg1) {
     /* Process an SD/request object: if open (flag8) bind driver and step via
      * stepDeviceRequest, propagating its error; otherwise return 0xE. After processing,
      * clear flags 2 and 8 if the operation completed (result==0) or if arg1==1. */
@@ -8959,7 +8959,7 @@ struct VFiPFDeviceInfo {
         }
         return -1;
     }
-    if (fn_800A71E0((s32)VF_VOL_DEVICE(p), &info)) { fn_800A7568(VF_VOL_DEVICE(p), 0); return -1; }
+    if (fn_800A71E0((s32)VF_VOL_DEVICE(p), &info)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return -1; }
     if (info.flags & VF_DEV_WRITE_PROTECTED) VF_VOL_FLAGS(p) |= VF_VOL_WRITE_PROTECTED;
     else VF_VOL_FLAGS(p) &= ~VF_VOL_WRITE_PROTECTED;
     if (info.flags & VF_DEV_HAS_VALUE) { s32 v = info.value; VF_VOL_FLAGS(p) |= VF_VOL_GIVE_VALUE; VF_VOL_DEVICE_VALUE(p) = v; }
@@ -8971,10 +8971,10 @@ struct VFiPFDeviceInfo {
     if (result) {
         if (result == VF_DEV_FAILED) { devErr = getDeviceValue(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
         else result = -1;
-        fn_800A7568(VF_VOL_DEVICE(p), 0);
+        processDeviceRequest(VF_VOL_DEVICE(p), 0);
         return result;
     }
-    if (fn_800A5AE4(object, page->buffer)) { fn_800A7568(VF_VOL_DEVICE(p), 0); return 7; }
+    if (fn_800A5AE4(object, page->buffer)) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return 7; }
     VF_VOL_FREE_CLUSTERS(p) = -1;
     VF_VOL_NEXT_CLUSTER(p) = -1;
     if (VF_VOL_FAT_TYPE(p) == VF_FAT_TYPE_32) {
@@ -8983,22 +8983,22 @@ struct VFiPFDeviceInfo {
         if (result) {
             if (result == VF_DEV_FAILED) { devErr = getDeviceValue(VF_VOL_DEVICE(p)); VF_LAST_DEVICE_ERROR = devErr; VF_VOL_DEVICE_ERROR(p) = devErr; result = VF_ERR_DEVICE_RETRY; }
             else result = -1;
-            fn_800A7568(VF_VOL_DEVICE(p), 0); return result;
+            processDeviceRequest(VF_VOL_DEVICE(p), 0); return result;
         }
-        if (VFiPFFSInfo_ReadFreeClusters(object, page->buffer, VF_VOL_FREE_CLUSTERS_REF(p), VF_VOL_NEXT_CLUSTER_REF(p))) { fn_800A7568(VF_VOL_DEVICE(p), 0); return -1; }
+        if (VFiPFFSInfo_ReadFreeClusters(object, page->buffer, VF_VOL_FREE_CLUSTERS_REF(p), VF_VOL_NEXT_CLUSTER_REF(p))) { processDeviceRequest(VF_VOL_DEVICE(p), 0); return -1; }
     }
     return 0;
 }
 
 #pragma dont_inline on
-/* Polls the volume's device via fn_800A7568 (arg==1 -> force-complete flag);
+/* Polls the volume's device via processDeviceRequest (arg==1 -> force-complete flag);
    on result 21 reads the device status, stores it in the global at +0x44 and
    the volume at +0x1F84, and returns 0x1000; returns -1 on other errors, 0 if
    the device is not ready. */
 extern "C" s32 fn_800A5788(void *volume, s32 arg) {
     s32 result;
     s32 status;
-    result = fn_800A7568(*(void **)((u8 *)volume + 0x1FBC), (arg - 1) == 0);
+    result = processDeviceRequest(*(void **)((u8 *)volume + 0x1FBC), (arg - 1) == 0);
     if (result == 0)
         goto notReady;
     if (result != 21)
