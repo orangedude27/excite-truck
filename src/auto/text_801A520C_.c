@@ -88,16 +88,16 @@ extern "C" void resetTruckFromSetup(void *self, void *initData) {
     class SubobjectVTable {
     public:
         virtual void f0();
-        virtual void f2(void *owner, void *data);
+        virtual void attach(void *owner, void *data);
         virtual void f1();
         virtual void f3();
         virtual void f4();
         virtual void f5();
         virtual void f6();
-        virtual void f9();
+        virtual void notify();
     };
     SubobjectVTable *subobj;
-    float zero;
+    float zeroState;
 
     fn_80182074();
     fn_80265D38(self, *(int *)((char *)self + 0x1EC));
@@ -106,19 +106,18 @@ extern "C" void resetTruckFromSetup(void *self, void *initData) {
     *(int *)((char *)self + 0x2708) = 0;
     *(unsigned char *)((char *)self + 0x2704) = 0;
     *(int *)((char *)self + 0x2700) = 0;
-    subobj->f2(self, initData);
+    subobj->attach(self, initData);
 
     subobj = (SubobjectVTable *)*(void **)((char *)self + 0x270C);
-    subobj->f9();
+    subobj->notify();
 
-    zero = lbl_805623C8;
+    zeroState = lbl_805623C8;
     *(int *)((char *)self + 0x2714) = 1;
     *(int *)((char *)self + 0x2720) = 0;
-    *(float *)((char *)self + 0x271C) = zero;
-    *(float *)((char *)self + 0x2718) = zero;
+    *(float *)((char *)self + 0x271C) = zeroState;
+    *(float *)((char *)self + 0x2718) = zeroState;
     *(unsigned char *)((char *)self + 0x2710) = 0;
 }
-#pragma cplusplus on
 /* Replace the subobject at +0x270C: detach the old one, attach the new one to this owner, and notify it. */
 extern "C" void fn_801A5300(void *self, void **newSubobject) {
     class Obj {
