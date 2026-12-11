@@ -1981,32 +1981,32 @@ extern void fn_8016EA9C(void *);
 extern void resetRingChallengeRound(void *);
 extern s32 getRecordPlayerCount(void);
 #pragma scheduling invalid_target
-void initPlayerRecordList(void *arg0, void *arg1) {
+/* Fill a player-record block from a race descriptor: header gets the entry count (descriptor+8) and the registered-record count, then each descriptor item (list at +4) yields one 0x14-byte entry holding its index, a state word of 1 and the item's first word; the block's active bytes at +0xC/+0xD are set. */ void initPlayerRecordList(void *descriptor, void *block) {
     /* Initializes an output record from an input descriptor: copies count, stores current context, sets flags, and expands each input item into a 0x14-byte entry. */
-    u8 *input = (u8 *)arg0;
-    u8 *output = (u8 *)arg1;
-    u8 *entry;
-    s32 offset;
-    s32 index;
-    *(s32 *)output = *(s32 *)(input + 8);
-    *(s32 *)(output + 4) = getRecordPlayerCount();
-    *(u8 *)(output + 0xD) = 1;
-    *(u8 *)(output + 0xE) = 0;
-    index = 0;
-    offset = 0;
-    entry = output;
+    u8 *source = (u8 *)descriptor;
+    u8 *out = (u8 *)block;
+    u8 *cur;
+    s32 itemOffset;
+    s32 i;
+    *(s32 *)out = *(s32 *)(source + 8);
+    *(s32 *)(out + 4) = getRecordPlayerCount();
+    *(u8 *)(out + 0xD) = 1;
+    *(u8 *)(out + 0xE) = 0;
+    i = 0;
+    itemOffset = 0;
+    cur = out;
     goto check;
 loop:
-    *(s32 *)(entry + 0x10) = index;
-    index++;
-    *(u8 *)(entry + 0x20) = 0;
-    *(s32 *)(entry + 0x18) = **(s32 **)(*(u32 *)(input + 4) + offset);
-    offset += 4;
-    *(s32 *)(entry + 0x14) = 1;
-    *(u8 *)(output + 0xC) = 1;
-    entry += 0x14;
+    *(s32 *)(cur + 0x10) = i;
+    i++;
+    *(u8 *)(cur + 0x20) = 0;
+    *(s32 *)(cur + 0x18) = **(s32 **)(*(u32 *)(source + 4) + itemOffset);
+    itemOffset += 4;
+    *(s32 *)(cur + 0x14) = 1;
+    *(u8 *)(out + 0xC) = 1;
+    cur += 0x14;
 check:
-    if (index < *(s32 *)(input + 8)) goto loop;
+    if (i < *(s32 *)(source + 8)) goto loop;
 }
 #pragma scheduling on
 // Initializes the freestyle system on `owner`: load its "freestyle.val" config
