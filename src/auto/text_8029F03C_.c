@@ -72,7 +72,7 @@ extern int freeNewArrayBlock(void);
 extern int EventUnInstallHandler(void *);
 extern void fn_8029FDDC(void);
 extern void fn_8029FFBC(void);
-extern int fn_802A0720(int *, int);
+extern int triggerEmittersById(int *, int);
 extern int handleEffectEvent(EffectEventParams *);
 extern void fn_802A002C(void);
 extern int GetRacerCount(void);
@@ -111,7 +111,7 @@ void initEffectSystem(void) {
     sortTrackEffectRecords();
     registerPartEmitters();
     Event_RegisterHandler(&handleEffectEvent, 10);
-    Event_RegisterHandler(&fn_802A0720, 11);
+    Event_RegisterHandler(&triggerEmittersById, 11);
     gScreenRectTab = operatorNewArray(getSceneEntryCount() * 4, &kFsRectTabName);
 }
 #pragma pop
@@ -123,7 +123,7 @@ void fn_8029F0D0(void) {
 #define screenRectTab gScreenRectTab /* heap block "fsrecttab": one u32 per view */
 #define freeHeapBlock freeNewArrayBlock
 #define unregisterEventHandler EventUnInstallHandler
-#define triggerEmitters fn_802A0720    /* event type 11: fire emitters by id */
+#define triggerEmitters triggerEmittersById    /* event type 11: fire emitters by id */
 #define emitEffectBurst handleEffectEvent    /* event type 10: emit an effect record */
 #define resetEmitterTable fn_8029FDDC
 #define destroyTrackEffectObjects fn_8029FFBC
@@ -1087,7 +1087,7 @@ int handleEffectEvent(EffectEventParams *request) {
 #pragma push
 #pragma use_lmw_stmw off
 /* For each registered 0x34-byte entry whose id matches arg0[0], dispatch fn_802A0794 on it. */
-int fn_802A0720(int *requestId, int unused) {
+int triggerEmittersById(int *requestId, int unused) {
     int offset;
     int index;
     index = 0;
