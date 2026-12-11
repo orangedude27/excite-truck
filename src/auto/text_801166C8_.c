@@ -2010,7 +2010,7 @@ void applyVoiceMix(void *arg0, f32 arg1) {
     }
 }
 extern void AXSetVoiceState(void *, s32);
-void fn_8011943C(void *voices, s32 state) {
+void setVoicePairState(void *voices, s32 state) {
     /* SetVoicePairState: apply an AX voice state to both handles in a StreamPlayer's
      * voice pair (voices+0 and voices+4), skipping any null handle. */
     s32 voice0;
@@ -2025,7 +2025,7 @@ void fn_8011943C(void *voices, s32 state) {
 }
 
 void fn_80119498(void *voices) {
-#define SetVoicePairState fn_8011943C
+#define SetVoicePairState setVoicePairState
     /* Start the voice pair: set both AX voices to state 1 (running) and clear
      * the owning StreamPlayer's paused flag (+0x38 into the voice block). */
     SetVoicePairState(voices, 1);
@@ -2066,7 +2066,7 @@ void fn_80119558(void *voices) {
 }
 
 void fn_801195A0(void *voices) {
-#define SetVoicePairState fn_8011943C
+#define SetVoicePairState setVoicePairState
     /* Stop the voice pair: set both AX voices to state 0 (stopped) and set the
      * owning StreamPlayer's paused flag (+0x38 into the voice block). */
     SetVoicePairState(voices, 0);
@@ -2159,7 +2159,7 @@ void fn_801195A0(void *voices) {
 }
 
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
-   they read. fn_8011943C sets both voices' AX state, clearVoicePcmRange clears a range
+   they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
    The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
@@ -2395,7 +2395,7 @@ extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
 
 /* The pair of AX voices a stream is played through, plus the PCM ring buffers
-   they read. fn_8011943C sets both voices' AX state, clearVoicePcmRange clears a range
+   they read. setVoicePairState sets both voices' AX state, clearVoicePcmRange clears a range
    of the buffers and applyVoiceSampleRange re-applies their sample-range parameters.
    The start/stop helpers (fn_80119498, fn_80119558, fn_801195A0) reach further
    into this block, to +0x34, +0x38, +0x48 and +0x50: those are the owning
@@ -2421,7 +2421,7 @@ s32 setStreamPlay(StreamPlayer *arg0, s32 start) {
     }
     if (start == 0 && arg0->playing != 0) {
         VoicePair *voices = &arg0->voices;
-        fn_8011943C(voices, 0);
+        setVoicePairState(voices, 0);
         applyVoiceSampleRange(&self->voices, 1);
         clearVoicePcmRange(&self->voices, 0, self->voices.length);
         self->playing = 0;
@@ -2476,7 +2476,7 @@ void fn_80119D40(void *arg0) {
 
     if (player->buffer0 != 0) {
         player->flag = 1;
-        fn_8011943C(&player->buffer0, 0);
+        setVoicePairState(&player->buffer0, 0);
         if (player->buffer0 != 0)
             TRKGetFreeBuffer((void *)player->buffer0);
         if (player->buffer1 != 0)
