@@ -234,7 +234,7 @@ void seekPathCursor(void *pathCursor, float value) {
     }
 }
 
-int fn_801DA1F8(void *pathCursor, void **outCurrent, void **outNext, float *outT) {
+int findPathSegment(void *pathCursor, void **outCurrent, void **outNext, float *outT) {
     /* Find the two 0x20-byte path keyframes surrounding the cursor's time and
      * return them with the interpolation factor, clamped to the last segment. */
     register int segment;
@@ -278,7 +278,7 @@ extern double mslSqrt(float);
 extern double fn_8002EFA8(double);
 extern double sin(double);
 extern double __fabs(double);
-extern int fn_801DA1F8(void *, void **, void **, float *);
+extern int findPathSegment(void *, void **, void **, float *);
 extern float __fabsf(float);
 #pragma processor 750
 int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -291,7 +291,7 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     float temp2;
     float temp3;
     float temp4;
-    if (fn_801DA1F8(arg0, (void **)&a, (void **)&b, &t) != 0) {
+    if (findPathSegment(arg0, (void **)&a, (void **)&b, &t) != 0) {
         { __typeof__(a[1]) t0 = a[1], t1 = b[1]; tr[0] = t * (t1 - t0) + t0; }
         temp3 = b[3];
         temp2 = temp3;
