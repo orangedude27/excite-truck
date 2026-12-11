@@ -69,7 +69,7 @@ extern "C" int fn_8029C190(void*);
   extern "C" void DrawList_endMeshPass(void);
   extern "C" void DrawList_RestoreNormalMode(void);
       extern "C" void* destroyRingFire(void*, void*);
-    extern "C" unsigned int fn_80299A04(void*, unsigned int, float);
+    extern "C" unsigned int addRingFire(void*, unsigned int, float);
           extern "C" void fn_8028E584(void*, void*, float*, float);
       extern "C" void* getNoteTrack(int);
 extern "C" void transformTwoPoints(int, int, void*);
@@ -344,7 +344,7 @@ extern "C" void fn_80298160(void) {
 /* Add a ring-fire effect to the global set: transform is a pointer to the source
  * orientation matrix, scale controls how many rings the effect emits. */
 extern "C" void* fn_802981EC(unsigned int transform, float scale) {
-    return (void*)fn_80299A04(gRingFireEffects, transform, scale);
+    return (void*)addRingFire(gRingFireEffects, transform, scale);
 }
 
 extern "C" void fn_802981F8(void* emitter) {
@@ -1212,11 +1212,11 @@ extern "C" void fn_80299988(void) {
 }
 
 /* UpdateRingFires: advance every ring fire of a set (the one at gRingFireEffects,
-   built by fn_80299A04) with the current global time; animateRingFire animates one
+   built by addRingFire) with the current global time; animateRingFire animates one
    ring, growing its vertex ring until it times out. */
 extern "C" void updateRingFires(void *ringFireSet) {
     /* A ring-fire set: up to 2 rings of 0x9C bytes each, with the number in use
-       stored right behind them (fn_80299A04 warns past 2). */
+       stored right behind them (addRingFire warns past 2). */
     struct RingFireSet {
         char ring[2][0x9C];
         s32 count; /* +0x138 */
@@ -1234,7 +1234,7 @@ extern "C" void updateRingFires(void *ringFireSet) {
 
 extern "C" int Abend_Panic(const char *, ...);
 /* Adds a ring-fire entry at slot index (count at +0x138, stride 0x9C), initializing it via fn_80299A88; warns and returns the previous count if the limit (2) is exceeded. */
-extern "C" unsigned int fn_80299A04(void *self, unsigned int arg, float value) {
+extern "C" unsigned int addRingFire(void *self, unsigned int arg, float value) {
     if (*(int *)((char *)self + 0x138) >= 2) {
         Abend_Panic(lbl_803494D0);
     }
