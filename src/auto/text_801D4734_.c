@@ -1506,7 +1506,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void resetObstacleActionSequenceEvent(void *event) {
+/* Reset step of an ObstacleActionSequenceEvent: when the state is waiting (2) and the frame timeout has elapsed, call release() on every obstacle in the group's list, then mark the event done (3). */ extern "C" void resetObstacleActionSequenceEvent(void *event) {
     int *fields = (int *)event;
     int offset;
     int obstacleIndex;
