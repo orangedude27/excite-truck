@@ -9,6 +9,9 @@ public:
      virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
      virtual void f4(); virtual void f5(); virtual int f6(int);
  };
+ /* Readable alias: the car manager's virtual slot table; f6(slot) says the slot is
+    an active opponent car. */
+ typedef Dummy_80174794 CarManagerSlots;
  #pragma cplusplus reset
 /* A colour as the CPU keeps it: 0xAARRGGBB.  The FIFO writer (drawFifoTriangles)
    rotates it left 8 to put GX's R,G,B,A byte order on the bus. */
