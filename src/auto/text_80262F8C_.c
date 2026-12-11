@@ -372,29 +372,32 @@ s32 fn_80263658(s32 object, s32 deleteFlag) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *destroySpeakerToggleWidget(void *obj, s32 shouldDelete) {
-    /* Destructor-like cleanup for object with vtable at lbl_80346048, then lbl_80346120; optionally frees it. */
-    struct VTable_80263698 {
+/* Deleting destructor of the controller-speaker-toggle menu widget (its vtable is
+ * lbl_80346048): destroy the child widget at +0x30, then run the base menu-widget
+ * destructor body (vtable lbl_80346120: release the font block at +0x18 and clear
+ * it), and free `self` when `shouldDelete` is set; return `self`. */
+extern "C" void *destroySpeakerToggleWidget(void *self, s32 shouldDelete) {
+    struct WidgetVTable {
         virtual void destroy(s32);
     };
-    if (obj != 0) {
-        void *child = *(void **)((char *)obj + 0x30);
-        *(void **)obj = (void *)lbl_80346048;
-        if (child == 0)
+    if (self != 0) {
+        void *childWidget = *(void **)((char *)self + 0x30);
+        *(void **)self = (void *)lbl_80346048;
+        if (childWidget == 0)
             goto cleanup;
-        if (child == 0)
+        if (childWidget == 0)
             goto cleanup;
-        ((VTable_80263698 *)child)->destroy(1);
+        ((WidgetVTable *)childWidget)->destroy(1);
     cleanup:
-        if (obj != 0) {
-            *(void **)obj = (void *)lbl_80346120;
-            ((s32 (*)(s32, const u8 *))releaseFontBlock)(*(s32 *)((char *)obj + 0x18), lbl_80346120);
-            *(s32 *)((char *)obj + 0x18) = 0;
+        if (self != 0) {
+            *(void **)self = (void *)lbl_80346120;
+            ((s32 (*)(s32, const u8 *))releaseFontBlock)(*(s32 *)((char *)self + 0x18), lbl_80346120);
+            *(s32 *)((char *)self + 0x18) = 0;
         }
         if (shouldDelete > 0)
-            ((void (*)(void *))fn_80128668)(obj);
+            ((void (*)(void *))fn_80128668)(self);
     }
-    return obj;
+    return self;
 }
 #pragma scheduling on
 #pragma cplusplus off
