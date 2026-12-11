@@ -1497,18 +1497,19 @@ struct TimeBonusParams {
 }
 #pragma push
 #pragma processor 750
-/* Initialize this object's float scale/weight fields (0x98..0xD8) to their default values. */
-extern "C" void *initItemRecordDefaults(void *self) {
-    setFloatField((u8 *)self + 0x98, 1.0f);
-    setFloatField((u8 *)self + 0xA0, 1.25f);
-    setFloatField((u8 *)self + 0xA8, 1.25f);
-    setFloatField((u8 *)self + 0xB0, 1.25f);
-    setFloatField((u8 *)self + 0xB8, 1.65f);
-    setFloatField((u8 *)self + 0xC0, 1.0f);
-    setFloatField((u8 *)self + 0xC8, 0.5f);
-    setFloatField((u8 *)self + 0xD0, 0.5f);
-    setFloatField((u8 *)self + 0xD8, 0.5f);
-    return self;
+/* Constructor for one 0x12C-byte ZoneMaster item record (the table lives at owner+0xB8):
+ * set the nine float timing-window fields at 0x98..0xD8 to their default durations. */
+extern "C" void *initItemRecordDefaults(void *record) {
+    setFloatField((u8 *)record + 0x98, 1.0f);
+    setFloatField((u8 *)record + 0xA0, 1.25f);
+    setFloatField((u8 *)record + 0xA8, 1.25f);
+    setFloatField((u8 *)record + 0xB0, 1.25f);
+    setFloatField((u8 *)record + 0xB8, 1.65f);
+    setFloatField((u8 *)record + 0xC0, 1.0f);
+    setFloatField((u8 *)record + 0xC8, 0.5f);
+    setFloatField((u8 *)record + 0xD0, 0.5f);
+    setFloatField((u8 *)record + 0xD8, 0.5f);
+    return record;
 }
 #pragma pop
 extern "C" void MRModel_ReleaseModel(s32);
