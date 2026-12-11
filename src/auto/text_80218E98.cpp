@@ -7443,7 +7443,7 @@ extern "C" double sin(double);
 
 /* --- Intensity fade ----------------------------------------------------
  * constructIntensityFade builds one of these (vtable gIntensityFadeVtable) from a resource whose
- * +0x9C word gives the fade rate, its sign picking the mode.  fn_80224864
+ * +0x9C word gives the fade rate, its sign picking the mode.  startIntensityFade
  * starts a fade when the effect starts or stops playing, updateIntensityFade runs it
  * every frame and renderIntensityFade hands the value to the effect slot at +0x284,
  * whose +0x30 float scales what is drawn through it.  Only the fields the fade
@@ -7518,7 +7518,7 @@ extern f32 lbl_8056353C, lbl_80563540;
     updateWidgetBindings(fade);
 }
 #pragma pop
-extern "C" void fn_80224864(void *arg0) {
+extern "C" void startIntensityFade(void *arg0) {
     u8 wasActive = *(u8 *)((u8 *)arg0 + 0x260);
 
     if (wasActive == 0) {
