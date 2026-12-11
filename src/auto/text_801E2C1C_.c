@@ -9,7 +9,7 @@ typedef struct {
 } Mat3x3;
 
 extern f32 f32One2;
-extern f32 lbl_80562CEC;
+extern f32 f32Zero3;
 extern void fn_801E35D4(void *dst, void *src);
 extern void fn_801E3284(void *out, void *in, s32 arg2);
 extern void MRModel_SetInstanceTransform(s32 arg0, void *out);
@@ -432,19 +432,19 @@ void setTransformZRotation(s32 transformObj, f32 angle) {
     s = (f32)((double (*)(float))sin)(angle);
     m->x[0] = c;
     m->x[1] = s;
-    m->x[2] = lbl_80562CEC; /* 0.0f */
+    m->x[2] = f32Zero3; /* 0.0f */
     m->x[3] = -s;
     m->x[4] = c;
-    m->x[5] = lbl_80562CEC; /* 0.0f */
-    m->x[6] = lbl_80562CEC; /* 0.0f */
-    m->x[7] = lbl_80562CEC; /* 0.0f */
+    m->x[5] = f32Zero3; /* 0.0f */
+    m->x[6] = f32Zero3; /* 0.0f */
+    m->x[7] = f32Zero3; /* 0.0f */
     m->x[8] = f32One2; /* 1.0f */
     fn_801E35D4((void *)transformObj, m);
 }
 #pragma pop
-/* Copy 9 words from src to dst+0x8..0x28 and set dst+0x2C..0x34 to zero (lbl_80562CEC). */
+/* Copy 9 words from src to dst+0x8..0x28 and set dst+0x2C..0x34 to zero (f32Zero3). */
 void fn_801E35D4(void *arg0, void *arg1) {
-    f32 zero = lbl_80562CEC;
+    f32 zero = f32Zero3;
     s32 *srcWords = (s32 *)arg1;
     s32 *dstWords = (s32 *)arg0;
     f32 *dstFloats = (f32 *)((u8 *)arg0 + 0x2C);
