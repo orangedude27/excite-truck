@@ -734,7 +734,7 @@ void *__repair_phase_truck;
 }
 extern "C" s32 isSceneActive();
 extern "C" void fn_80206750(s32, s32, s32);
-/* Forward a scene-state value to up to three child sound handlers, using aux mode 0 while a scene runs and 2 during teardown. */ extern "C" void fn_8020F15C(void *sound) {
+/* Forward a scene-state value to up to three child sound handlers, using aux mode 0 while a scene runs and 2 during teardown. */ extern "C" void updateCarSoundAuxGroups(void *sound) {
     /* Propagate a state value to up to three child handlers, choosing mode 2 or 0 based on isSceneActive. */
     void *sceneState = *(void **)((char *)sound + 4);
     int auxIndex = *(int *)((char *)sceneState + 0x1EC);
