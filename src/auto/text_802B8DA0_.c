@@ -35,7 +35,7 @@ typedef struct RenderEntry { void *name; int state; int kind; RenderNode *nodes;
 typedef struct RenderList { RenderEntry **items; int count; } RenderList;
 typedef struct RenderMatrix { int words[8]; } RenderMatrix;
 /* Pool of 0x44-byte tree-shadow-list entries ("treeshdwlst", global lbl_8055FA7C),
- * allocated by fn_802BAD9C and destroyed by fn_802B9DD0. */
+ * allocated by createTreeShadowListPool and destroyed by fn_802B9DD0. */
 typedef struct TreeShadowListPool {
     int items;     /* 0x00: base of 0x44-byte entry array */
     int usedCount; /* 0x04: number of entries allocated so far */
@@ -1481,8 +1481,8 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
     hi = n_hi;
     lo = (lo > hi) ? (lo) : (hi);
   }
-  hi = c[1] + a[1];
-  lo = (hi > lo) ? (hi) : (lo);
+  
+  lo = ((c[1] + a[1]) > lo) ? ((c[1] + a[1])) : (lo);
   hi = c[1];
   out[8] = (hi > lo) ? (hi) : (lo);
 }
@@ -1627,7 +1627,7 @@ float fn_802BAD90(float degrees) {
 #pragma cplusplus on
 extern "C" void fn_802BAE30(void *);
 /* Allocates and initializes a pool of 0x44-byte entries (count arg0), storing the pool pointer in lbl_8055FA7C. */
-extern "C" void fn_802BAD9C(s32 arg0) {
+extern "C" void createTreeShadowListPool(s32 arg0) {
     void *pool = operatorNew(0x10, lbl_8034A9F4);
     if (pool != 0) {
         void *buffer = ((void *(*)(int, void *))operatorNewArray)(arg0 * 0x44 + 0x10, lbl_8034A9F4);
@@ -1738,18 +1738,16 @@ void fn_802BAFA0(void) {
 #pragma pop
 void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
+    void *entry;
     arg0 = (void ***)*arg0;
-    while (*(void **)arg0 != 0) {
-        void *entry = *(void **)arg0;
+    while ((entry = *(void **)arg0) != 0) {
         void *queue = *(void **)((char *)entry + 4);
         int *slot = 0;
         void *pool = *(void * volatile *)&lbl_8055FA74;
         int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;
-            int temp;
-            temp = *(volatile int *)((char *)pool + 8) + 1;
-            if (temp <= *(volatile int *)((char *)pool + 0xC)) {
+            if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {
                 node = (char *)*(void **)((char *)pool + 4) + (*(volatile int *)((char *)pool + 8))++ * 0x10;
                 *(int *)((char *)node + 4) = zero;
                 *(int *)((char *)node + 0xC) = zero;

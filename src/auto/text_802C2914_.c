@@ -5,7 +5,7 @@ extern char lbl_8055FB84;
 __declspec(section ".data") extern unsigned int lbl_8034B008;
 extern void *lbl_8055FB80;
 extern int fn_80128668(void *);
-extern int fn_802BAD9C(int);
+extern int createTreeShadowListPool(int);
 /* Insert a new node at the head of the lbl_8055FB80 list: install the
    lbl_8034B008 vtable at +4, point next at the old head, then publish it
    as the new head. */
@@ -32,7 +32,7 @@ int removeFromList(void *node, int shouldFree) {
 }
 
 #pragma cplusplus on
-/* Sum calc() over the lbl_8055FB80 node list, commit via fn_802BAD9C,
+/* Sum calc() over the lbl_8055FB80 node list, commit via createTreeShadowListPool,
    run finish() on each, then mark done. */
 extern "C" void fn_802C29A0(void) {
     struct Prefix {
@@ -49,7 +49,7 @@ extern "C" void fn_802C29A0(void) {
         for (node = (Node *)lbl_8055FB80; node != 0; node = (Node *)node->next)
             sum += node->calc();
     }
-    fn_802BAD9C(sum);
+    createTreeShadowListPool(sum);
     {
         Node *node;
         for (node = (Node *)lbl_8055FB80; node != 0; node = (Node *)node->next)
