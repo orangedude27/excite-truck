@@ -885,7 +885,7 @@ extern "C" s32 fn_8013284C(void *container, s32 symbolIndex) {
 }
 #pragma small_data on
 #pragma cplusplus on
-extern "C" s32 invokeSymbolByName(void *arg0, s32 arg1) {
+/* Build the symbol name "@<symbolIndex>", and when the container has it, pass its value to the handler at +0x18; otherwise return 0. */ extern "C" s32 invokeSymbolByName(void *container, s32 symbolIndex) {
     /* Look up "@<arg1>" in arg0: if present, fetch its value and resolve it through arg0->+0x18's virtual method; otherwise return 0. */
     class A {
     public:
@@ -895,12 +895,12 @@ extern "C" s32 invokeSymbolByName(void *arg0, s32 arg1) {
     public:
         virtual s32 g0(s32);
     };
-    char buf[0x40];
-    sprintf(buf, s_symbolNameFormat, arg1);
-    if (((A *)arg0)->f1(buf) != 0) {
-        s32 val = ((A *)arg0)->f3(buf);
-        void *ptr = *(void **)((char *)arg0 + 0x18);
-        return ((B *)ptr)->g0(val);
+    char nameBuf[0x40];
+    sprintf(nameBuf, s_symbolNameFormat, symbolIndex);
+    if (((A *)container)->f1(nameBuf) != 0) {
+        s32 value = ((A *)container)->f3(nameBuf);
+        void *handler = *(void **)((char *)container + 0x18);
+        return ((B *)handler)->g0(value);
     }
     return 0;
 }
