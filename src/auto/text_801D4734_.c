@@ -2452,7 +2452,7 @@ int fn_801D7214(int self) {
 
 #pragma dont_inline on
 /* Advances this action-sequence element from running (state 2): finishes when its remaining time reaches zero or the accumulated time reaches the limit, or triggers the end action when the running time is below the limit. */
-void fn_801D7240(void *arg0) {
+void updateRingMasterASE(void *arg0) {
     extern float f32Zero;
     extern float sCurrentGameTime;
     float runningTime;
