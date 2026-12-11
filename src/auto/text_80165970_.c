@@ -537,7 +537,7 @@ void fn_801662FC(void)
 }
 
 #pragma push
-extern void *fn_80166754(void *);
+extern void *initAutomationEntry(void *);
 #pragma processor gekko
 #pragma use_lmw_stmw off
 #pragma scheduling 603
@@ -577,7 +577,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   holder = (0, operatorNew(16, 0x2A0 + strings));
   if (holder)
   {
-    array = constructNewArray(operatorNewArray((count * 0x88) + 16, &lbl_8055A190), (void (*)(void *)) fn_80166754, 0, 0x88, count);
+    array = constructNewArray(operatorNewArray((count * 0x88) + 16, &lbl_8055A190), (void (*)(void *)) initAutomationEntry, 0, 0x88, count);
     *((void **) holder) = array;
     *((int *) (((char *) holder) + 8)) = count;
     *((int *) (((char *) holder) + 4)) = 0;
@@ -603,7 +603,7 @@ void fn_801663C8(int count, const void *records, const void *config)
  * parameter's initial value, clear the fade fields, and set the LFO bounds from
  * the tuning parameter plus a random half-period from RNG slot 3.  The unused
  * 15.0f local is kept because it holds the compiler's FPR allocation. */
-void *fn_80166754(void *entry)
+void *initAutomationEntry(void *entry)
 {
   extern unsigned char gTuningParams;
   char *params = (char *) (&gTuningParams);
@@ -1188,7 +1188,7 @@ extern float lbl_805618A0, lbl_8056189C, lbl_805618D0;
 extern float lbl_805618F4, lbl_805618F8, lbl_805618FC;
 
 /* One automation entry of the effect list whose holder is lbl_8055E32C (0x88 bytes
- * each; fn_801663C8 allocates the list, fn_80166754 fills the fields below).
+ * each; fn_801663C8 allocates the list, initAutomationEntry fills the fields below).
  * Only the fields read here are named. */
 typedef struct LfoEntry {
     char pad_00[0x34];
