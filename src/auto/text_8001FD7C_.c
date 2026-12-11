@@ -71,7 +71,7 @@ extern int lbl_80558D7C;
 extern int lbl_80558D80;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
-extern int lbl_8055D650;
+extern int sTipsFontAlt;
 extern int lbl_8055D654;
 extern int lbl_8055D658;
 extern void WaitForNamedResource(void*);
@@ -185,7 +185,7 @@ void fn_8001FD7C(void) {
     struct cfg_t* p = (struct cfg_t*) s_tipsConfig;
     WaitForNamedResource(p);
     sTipsFontMain = loadFontTexture(p->f1);
-    lbl_8055D650 = loadFontTexture(p->f2);
+    sTipsFontAlt = loadFontTexture(p->f2);
     lbl_8055D654 = ArtSetGet(p->f3);
     lbl_8055D658 = ArtSetGet(p->f4);
     lbl_80558D78 = RegisterTextureByName(p->f5, 0);
@@ -208,8 +208,8 @@ void releaseTipsOverlayResources(void) {
     lbl_80558D7C = -2;
     releaseFontBlock(sTipsFontMain);
     sTipsFontMain = 0;
-    releaseFontBlock(lbl_8055D650);
-    lbl_8055D650 = 0;
+    releaseFontBlock(sTipsFontAlt);
+    sTipsFontAlt = 0;
     releaseArtSet(lbl_8055D654);
     lbl_8055D654 = 0;
     releaseArtSet(lbl_8055D658);
@@ -252,7 +252,7 @@ extern int lbl_80558D7C;
 extern int lbl_80558D80;
 extern int lbl_80558D84;
 extern int s_pendingDspRequest;
-extern int lbl_8055D650;
+extern int sTipsFontAlt;
 extern int lbl_8055D654;
 extern int lbl_8055D658;
 extern void WaitForNamedResource(void*);
@@ -938,7 +938,7 @@ void fn_800209A0(int arg0, float arg1)
         }
         else
         {
-          drawTextLine((int) buf, lbl_8055D650, color, 0x12, lbl_805604C4 + ((f28 + f24) - f29), arg1 + f23, lbl_80560550, lbl_805604B4, arg1);
+          drawTextLine((int) buf, sTipsFontAlt, color, 0x12, lbl_805604C4 + ((f28 + f24) - f29), arg1 + f23, lbl_80560550, lbl_805604B4, arg1);
         }
       }
     }
