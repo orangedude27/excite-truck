@@ -83,7 +83,7 @@ struct Dummy_801A5258 {
     virtual void d10(void *) {}
 };
 #pragma cplusplus on
-extern "C" void fn_801A5258(void *self, void *initData) {
+extern "C" void resetTruckFromSetup(void *self, void *initData) {
     /* Reset this object's runtime state, bind/init its subobject, and clear transient timers. */
     class SubobjectVTable {
     public:
