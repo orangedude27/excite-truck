@@ -31,6 +31,7 @@ extern u8 lbl_80357E0C[12];
 #define sResetRequested lbl_8055D588 /* set when a quit/reset is requested */
 #define sUnlockValPath lbl_802FD2DC  /* "common.res/unlock.val" */
 #define sCarCategoryName lbl_80558C50 /* "car" unlockable category name */
+#define sCarUnlockableName lbl_80558C54 /* "CAR" unlockable name */
 
 typedef struct UnlockableEntry {
     const char *name;
