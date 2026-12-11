@@ -447,31 +447,31 @@ found:
 // Find an entry by name in a table of 0x48-byte records (array at table + 4,
 // count at table + 8) and return a pointer to the field at +0x20 in the
 // matching record, or 0 if not found.
-void *getUIObjectArtName(void *table, const char *name) {
+/* Look `name` up case-insensitively in UIObjects_impl's object table (UIObjectEntry array at +0x04, count at +0x08, 0x48-byte stride) and return the matching entry's artName at +0x20, or 0. */ void *getUIObjectArtName(void *objMgr, const char *name) {
     int index = 0;
-    int offset = 0;
-    int compareResult;
+    int entryOffset = 0;
+    int cmpResult;
     goto check;
 loop:
-    compareResult = stricmp((const char *)(*(unsigned int *)((char *)table + 4) + offset), name);
-    switch (((unsigned int)__cntlzw(compareResult) >> 5)) {
+    cmpResult = stricmp((const char *)(*(unsigned int *)((char *)objMgr + 4) + entryOffset), name);
+    switch (((unsigned int)__cntlzw(cmpResult) >> 5)) {
     case 0:
         goto increment;
     default:
         goto found;
     }
 increment:
-    offset += 0x48;
+    entryOffset += 0x48;
     index++;
 check:
-    if (index < *(int *)((char *)table + 8))
+    if (index < *(int *)((char *)objMgr + 8))
         goto loop;
     index = -1;
 found:
     if (index >= 0) {
         int byteOffset = index;
         byteOffset *= 0x48;
-        return (void *)((char *)*(unsigned int *)((char *)table + 4) + byteOffset + 0x20);
+        return (void *)((char *)*(unsigned int *)((char *)objMgr + 4) + byteOffset + 0x20);
     }
     return 0;
 }
