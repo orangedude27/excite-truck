@@ -1283,8 +1283,8 @@ void drawTipsLoadingText(int arg0) {
         initLocalizedMessage(&gTipsLoadingText, &gLoadingTextPath);
         gLoadingTextMade = 1;
     }
-    if (gTipsLoadingText.unk_8 != cacheGeneration) {
+    if (((struct TipsTextObj *)&gTipsLoadingText)->resolvedFor != cacheGeneration) {
         fn_80131318(&gTipsLoadingText);
     }
-    drawTextLine(gTipsLoadingText.unk_4, lbl_8055D64C, arg0, 0x12, lbl_805604A8, lbl_805604AC, lbl_805604B0, lbl_805604B4, lbl_805604B8);
+    drawTextLine(((struct TipsTextObj *)&gTipsLoadingText)->text, lbl_8055D64C, arg0, 0x12, lbl_805604A8 /* 230.0f */, lbl_805604AC /* -194.0f */, lbl_805604B0 /* 0.7333333f */, lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
 }
