@@ -263,10 +263,8 @@ s32 fn_80019430(void) {
 }
 
 s32 fn_800194C8(void) {
-#define CheckCarUnlockStatus fn_80019438
     /* Tail-call thunk forwarding to the CAR-unlockable status check (0 = satisfied, 1 = otherwise). */
-    CheckCarUnlockStatus();
-#undef CheckCarUnlockStatus
+    return fn_80019438();
 }
 #pragma dont_inline off
 
