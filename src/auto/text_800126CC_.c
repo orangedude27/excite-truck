@@ -251,7 +251,7 @@ void loadModeResources(int modeId) {
 extern "C" int isDirectToTrackOptionSet(void);
 extern int strModeKey;
 extern "C" char *strstr(const char *, const char *);
-extern "C" int fieldMatchesCurrentMode(void *object) {
+/* Returns 1 if this resource field is enabled for the current game mode: forced on when the direct-to-track option is set, else true when the field's "mode" option string contains the mode name from the mode info table. */ extern "C" int fieldMatchesCurrentMode(void *object) {
     /* Returns whether the given object matches the current mode (by "vr" string containing mode name), or 1 if forced. */
     struct Dummy {
         virtual int f0();
