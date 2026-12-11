@@ -136,7 +136,7 @@ extern void fn_801310B4(void *, s32, s32);
 extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
 extern f32 gFloatOnePointFive;
-extern f32 lbl_805602BC;
+extern f32 gFloatOnePointEight;
 extern char lbl_802FC3A4[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
@@ -2340,7 +2340,7 @@ extern void fn_801310B4(void *, s32, s32);
 extern s32 getOrdinalText(s32);
 extern char *strcpy(char *, const char *);
 extern f32 gFloatOnePointFive;
-extern f32 lbl_805602BC;
+extern f32 gFloatOnePointEight;
 extern char lbl_802FC3A4[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
@@ -2704,7 +2704,7 @@ void fn_8000E874(s32 arg0) {
 f32 getCenterItemScale(s32 itemKind) {
     #define CENTER_SCALE_ONE   gFloatOne /* 1.0f */
     #define CENTER_SCALE_LARGE gFloatOnePointFive /* 1.5f */
-    #define CENTER_SCALE_TALL  lbl_805602BC /* 1.8f */
+    #define CENTER_SCALE_TALL  gFloatOnePointEight /* 1.8f */
     #define sScaleAssertMsg    lbl_802FC3A4 /* "get_center_item_scale(%d) - not a center (DCIT_)" */
     #define sPanic             Abend_Panic
     #define sGetPlayerCount    GetRacerCount
