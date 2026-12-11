@@ -77,7 +77,7 @@ extern int handleEffectEvent(EffectEventParams *);
 extern void fn_802A002C(void);
 extern int GetRacerCount(void);
 extern void registerTrackEffectObjects(void);
-extern void fn_8029FE00(void);
+extern void sortTrackEffectRecords(void);
 extern void registerPartEmitters(void);
 extern int getSceneEntryCount(void);
 extern int operatorNewArray(int, void *);
@@ -108,7 +108,7 @@ void initEffectSystem(void) {
 #define emitterNameTable gEmitterNameTable
 #define effectNameTable  gEffectNameTable
 #define initTrackEffects registerTrackEffectObjects
-#define sortEffectRecords fn_8029FE00
+#define sortEffectRecords sortTrackEffectRecords
 #define registerEmitters registerPartEmitters
 #define registerEventHandler Event_RegisterHandler
 #define emitEffectBurst handleEffectEvent
@@ -742,7 +742,7 @@ int fn_8029FDF0(int *a, int *b) {
     return *a - *b;
 }
 
-void fn_8029FE00(void) {
+void sortTrackEffectRecords(void) {
     /* Sort the effect-record table (0x78-byte entries) in place by id, using fn_8029FDF0 as the comparator. */
     int count;
     int (*compare)(const void *, const void *);
