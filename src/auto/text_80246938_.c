@@ -419,7 +419,7 @@ s32 runCupTileSelectScreen(void) {
 #pragma pop
 #pragma push
 #pragma processor 750
-void fadeOutMusic(void)
+/* Fade the master music volume from full to silence over 50 steps (~16 ms apart, yielding to background tasks each step), then stop playback and restore full volume. */ void fadeOutMusic(void)
 {
   /* Fade the master music volume from full to silence over 50 steps (~16 ms apart,
      yielding to background tasks each step), then stop playback and restore full volume. */
