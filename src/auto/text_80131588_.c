@@ -149,7 +149,7 @@ extern s32 fn_80131920(s32, s32);
 extern void __register_global_object(void*, void (*)(void*), void*);
 extern void Abend_Panic(const char*, ...);
 extern s32 decodeBase64(void*, s32, const char*);
-__declspec(section ".sdata") extern char lbl_80559B24[7]; /* "%f, %f" */
+__declspec(section ".sdata") extern char vecParseFormat[7]; /* "%f, %f" */
 __declspec(section ".sdata") extern char lbl_80559B2C[], lbl_80559B38[], lbl_80559B40[], lbl_80559B48[];
 extern char lbl_8032B818[]; /* "Bad vector value \"%s\" for \"%s\" i" */
 extern char strBadReal64Value[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
@@ -739,7 +739,7 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
     };
     Vec2 result;
     char *value = ((A *)node)->f3();
-    if (sscanf(value, lbl_80559B24, &result.x, &result.y) != 2) {
+    if (sscanf(value, vecParseFormat, &result.x, &result.y) != 2) {
         Abend_Panic(lbl_8032B818, value, index, ((A *)node)->f0());
     }
     return result;
@@ -1104,7 +1104,7 @@ s32 fn_80132E34(s32 object, s32 deleteFlag) {
 }
 
 extern void Abend_Panic(const char*, ...);
-extern char lbl_80559B24[];
+extern char vecParseFormat[];
 extern char lbl_8032B818[], strBadReal64Value[];
 typedef struct { void** vtable; } Unk80132BD0;
 
