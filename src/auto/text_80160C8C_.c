@@ -111,7 +111,7 @@ struct ContestParamTable {
 #pragma cplusplus off
 
 extern s32 sTitleAttrKey;
-extern s32 lbl_8055A0E8;
+extern s32 sNoAttrDefault;
 
 extern int fn_801C5B60(void);
 extern void tryShowPopup(int, int);
@@ -134,7 +134,7 @@ struct Obj_80164CDC {
     virtual void f9();
 };
 static inline void fn_80164CDC_call(void *arg0) {
-    ((Obj_80164CDC *)*(void **)((char *)arg0 + 4))->f4(&sTitleAttrKey, &lbl_8055A0E8);
+    ((Obj_80164CDC *)*(void **)((char *)arg0 + 4))->f4(&sTitleAttrKey, &sNoAttrDefault);
 }
 #pragma cplusplus off
 
@@ -194,7 +194,7 @@ extern float lbl_80561848;
 extern unsigned char sItemRegistry[0x10];
 extern int lbl_8055E304;
 extern s32 sTitleAttrKey;
-extern s32 lbl_8055A0E8;
+extern s32 sNoAttrDefault;
 extern u8 lbl_8055E2DD;
 
 #pragma cplusplus on
@@ -1483,7 +1483,7 @@ extern "C" void resetChallengeTitlePopups(void *controller, s32 arg1) {
         void *provider = *(void **)((char *)controller + 4);
         char *entries = *(char **)((char *)controller + 0x34);
         entry = (s32 *)(entries + offset);
-        void *result = ((Dummy *)provider)->f4(&sTitleAttrKey, &lbl_8055A0E8);
+        void *result = ((Dummy *)provider)->f4(&sTitleAttrKey, &sNoAttrDefault);
         pushPopup(result, entry[0], fn_80161438, entry[1]);
     }
 }
@@ -1643,7 +1643,7 @@ extern "C" void fn_801625E0(const void *arg0) {
         void *obj = *(void **)((char *)arg0 + 4);
         char *entries = *(char **)((char *)arg0 + 0x34);
         s32 *entry = (s32 *)(entries + offset);
-        void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &lbl_8055A0E8);
+        void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &sNoAttrDefault);
         pushPopup(result, entry[0], fn_80161438, entry[1]);
         offset += 8;
         i++;
@@ -1894,7 +1894,7 @@ extern "C" s32 fn_801628E8(void *state) {
     while (index < *(s32 *)(self + 0x38)) {
         void *paramNode = *(void **)(self + 4);
         popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
-        void *title = ((ChallengeParamNode *)paramNode)->attrString(&sTitleAttrKey, &lbl_8055A0E8);
+        void *title = ((ChallengeParamNode *)paramNode)->attrString(&sTitleAttrKey, &sNoAttrDefault);
         pushPopup(title, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
         entryOffset += 8;
         index++;
@@ -2357,7 +2357,7 @@ extern "C" void fn_801636E0(void *arg0) {
     while (i < *(s32 *)(self + 0x38)) {
         void *obj = *(void **)(self + 4);
         s32 *entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
-        void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &lbl_8055A0E8);
+        void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &sNoAttrDefault);
         pushPopup(result, entry[0], (void (*)())fn_80161438, entry[1]);
         firstOffset += 8;
         i++;
@@ -2881,7 +2881,7 @@ extern s32 setLightAmbientColor(s32);
 }
 #pragma use_lmw_stmw reset
 extern s32 sTitleAttrKey;
-extern s32 lbl_8055A0E8;
+extern s32 sNoAttrDefault;
 extern u8 lbl_8055E2DD;
 /* Handle special key/button inputs (0x58, 0x1B) when a timer/value at +0x8C is above threshold; sets flags and returns nonzero on handled input. */
 s32 fn_801645D8(void *arg0, s32 arg1) {
@@ -3239,7 +3239,7 @@ f32 fn_80164CD4(void) {
 extern "C" void fn_80164CDC(void *arg0) {
     /* Invoke virtual method f4 (vtable slot 0x18) on the interface object held at +4, passing "title" and the empty string. */
     Obj_80164CDC *obj = *(Obj_80164CDC **)((char *)arg0 + 4);
-    obj->f4(&sTitleAttrKey, &lbl_8055A0E8);
+    obj->f4(&sTitleAttrKey, &sNoAttrDefault);
 }
 #pragma cplusplus off
 extern int fn_80128668(void);
