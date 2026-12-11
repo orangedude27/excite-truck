@@ -249,7 +249,7 @@ void loadModeResources(int modeId) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" int isDirectToTrackOptionSet(void);
-extern int lbl_80558AFC;
+extern int strModeKey;
 extern "C" char *strstr(const char *, const char *);
 extern "C" int fieldMatchesCurrentMode(void *object) {
     /* Returns whether the given object matches the current mode (by "vr" string containing mode name), or 1 if forced. */
@@ -269,7 +269,7 @@ extern "C" int fieldMatchesCurrentMode(void *object) {
     modeEntry = lookupModeInfoEntry(currentGameMode);
     modeName = *(char **)((char *)modeEntry + 4);
     isEnabled = *(unsigned char *)((char *)modeEntry + 0x10);
-    valueStr = ((Dummy *)object)->f4((const char *)&lbl_80558AFC, 0);
+    valueStr = ((Dummy *)object)->f4((const char *)&strModeKey, 0);
     if (valueStr != 0) {
         isEnabled = 0;
         if (strstr(valueStr, modeName) != 0)
