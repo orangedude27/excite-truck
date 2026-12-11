@@ -2272,7 +2272,7 @@ void fn_801961FC(void *driver) {
     #define DRV_CAR_INDEX(driver) (*(int *)((char *)(driver) + 0x290))
     #define DRV_DRIVE_FLAGS(driver) (*(int *)((char *)(driver) + 0x2D0))
     #define Orbit_GetSpeedFactor computeVehicleFactor
-    #define ModeTimerPastIntro fn_801B89F8
+    #define ModeTimerPastIntro modeTimerPastIntro
     extern float Orbit_GetSpeedFactor(int);
     extern int ModeTimerPastIntro(void);
     DRV_SPEED_SCALAR(driver) *= Orbit_GetSpeedFactor(DRV_CAR_INDEX(driver));
@@ -2353,7 +2353,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
 }
 #pragma opt_propagation reset
   extern float computeVehicleFactor(int);
-  extern int fn_801B89F8(void);
+  extern int modeTimerPastIntro(void);
   extern int defaultProxer;
   extern void setTruckSteerValue(void *, float);
   extern void fn_8018AE24(int, int);
@@ -4209,7 +4209,7 @@ void fn_80198EA0(int slotIndex) {
       void fn_80128668(void *);
     void resetSlotThrottleHold(void *, int);
   extern float computeVehicleFactor(int);
-  extern int fn_801B89F8(void);
+  extern int modeTimerPastIntro(void);
   extern int defaultProxer;
   extern void fn_8018ADBC(int, float);
   extern void fn_8018ADB4(int, float);

@@ -130,7 +130,7 @@ return result;
 }
 
 extern s32 isTipsOverlayShown(void);
-extern s32 fn_801B89F8(void);
+extern s32 modeTimerPastIntro(void);
 extern f32 lbl_80563238;
 extern f32 lbl_80563258;
 extern f32 lbl_8055B4FC;
@@ -143,7 +143,7 @@ void updateEngineSoundLevel(void) {
     f32 clampedUp;
     s32 shouldDecrease;
     shouldDecrease = 0;
-    if ((isTipsOverlayShown() != 0) || (fn_801B89F8() != 0)) {
+    if ((isTipsOverlayShown() != 0) || (modeTimerPastIntro() != 0)) {
         shouldDecrease = 1;
     }
     if (shouldDecrease != 0) {

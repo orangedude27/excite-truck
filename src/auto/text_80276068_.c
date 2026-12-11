@@ -999,7 +999,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern double atan2Thunk(double, double);
     extern int getActiveRacerCount(void);
     extern void *getRegisteredObject(int);
-    extern int fn_801B89F8(void);
+    extern int modeTimerPastIntro(void);
     extern float fn_801EA0E8(float, float);
     extern void fn_8026A51C(void *, signed char *, int);
     extern void fn_8026E22C(void *, void *, void *, float);
@@ -1030,7 +1030,7 @@ void fn_80277A14(void *arg0, int arg1) {
     lbl_804A0C60[arg1].f140 = getRegisteredObject(lbl_804A0C60[arg1].f20);
     sp8 = 0;
     fn_8026A51C(&lbl_804A0C60[arg1], &sp8, arg1);
-    if (fn_801B89F8() != 0) {
+    if (modeTimerPastIntro() != 0) {
         buildTipsViewMatrix((char *)arg0 + 0x58, (char *)arg0 + 0xBC);
         return;
     }

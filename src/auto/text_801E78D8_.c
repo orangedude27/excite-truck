@@ -29,7 +29,7 @@ extern void DrawList_setViewport(long, long, long, long);
 extern void fn_802CC73C(int);
 extern void fn_801E83D4(void);
 extern void drawPlayerScene(void);
-extern int fn_801B89F8(void);
+extern int modeTimerPastIntro(void);
 extern void getPlayerViewportRect(long *, long *, long *, long *, long);
 extern void fn_8020625C(void);
 extern void drawLensFlares(void);
@@ -579,7 +579,7 @@ second_check:
     if (playerIndex < (long)lbl_8055EB2C) goto second_loop;
     fn_802CC73C(1);
     lbl_8055AF0C = (void *)-1;
-    if (fn_801B89F8() == 0 && (long)lbl_8055EB2C > 1) {
+    if (modeTimerPastIntro() == 0 && (long)lbl_8055EB2C > 1) {
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         getPlayerViewportRect(&values[3], &values[2], &values[1], &values[0], 1);
         fn_8020625C();
@@ -615,10 +615,10 @@ extern "C" void fn_801E837C(void) {
 }
 #pragma scheduling on
 void fn_801E83D4(void) {
-    extern int fn_801B89F8(void);
+    extern int modeTimerPastIntro(void);
     extern void *lbl_8055AF0C;
     extern void fn_801EBD18(void *);
-#define ModeTimerPastIntro fn_801B89F8
+#define ModeTimerPastIntro modeTimerPastIntro
 #define CurrentPlayerIndex lbl_8055AF0C
 #define NotifyPlayerRaceValue fn_801EBD18
     /* Notify the current player's race slot of its value during intro or for player 0. */
@@ -631,7 +631,7 @@ void fn_801E83D4(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void drawPlayerScene(void) {
-#define ModeTimerPastIntro fn_801B89F8       /* nonzero once the intro timer has expired */
+#define ModeTimerPastIntro modeTimerPastIntro       /* nonzero once the intro timer has expired */
 #define CurrentPlayerIndex lbl_8055AF0C      /* player this pass draws, set by updateGameFrame */
 #define ReadPlayerViewportRect getPlayerViewportRect  /* per-player viewport rect out of the camera configs */
 #define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
