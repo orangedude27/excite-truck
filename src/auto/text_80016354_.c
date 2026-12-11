@@ -367,11 +367,11 @@ void fn_800169F8(const char *source, int entryIndex) {
 #pragma dont_inline fn_800167B8
 /* Copy a driver's saved vehicle-tuning record into out (enabled flag plus 24 floats), or fill out with the default vehicle tuning when no saved record exists for the driver id. */ void getDriverVehicleTuning(void *tuning, int driverId) {
     extern unsigned char lbl_80357C20[];
-    extern void *fn_8027953C(void *);
+    extern void *initDefaultVehicleTuning(void *);
     int recordIndex;
     int driverIndex;
 
-    /* Find a matching active record in the 0x68-byte table lbl_80357C20 by id; copy its fields to out, or fall back to fn_8027953C. */
+    /* Find a matching active record in the 0x68-byte table lbl_80357C20 by id; copy its fields to out, or fall back to initDefaultVehicleTuning. */
     recordIndex = -1;
     for (driverIndex = 0; driverIndex < *(int *)&lbl_8055D554 && recordIndex == -1; driverIndex++) {
         if (driverId == *(int *)((unsigned char *)fn_80016510(*(int *)((unsigned char *)fn_800167B8(driverIndex) + 0x4C)) + 4))
@@ -410,7 +410,7 @@ void fn_800169F8(const char *source, int entryIndex) {
             return;
         }
     }
-    fn_8027953C(tuning);
+    initDefaultVehicleTuning(tuning);
 }
 /* Address of the 12-byte record the 'Drvr' resource (refreshVehicleSlotColors) keeps for the
  * vehicle `entry` in slot group `slot` (0..3).  A vehicle that borrows another

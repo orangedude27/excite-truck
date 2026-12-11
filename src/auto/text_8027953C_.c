@@ -7,7 +7,7 @@ extern float lbl_805640E8;
 #pragma scheduling invalid_target
 /* Initialize the default vehicle "Drvr" record: clear the 0x64-byte block, set the
  * leading enabled byte, then fill its 24 tuning floats with 0.0/1.0 defaults. */
-void fn_8027953C(void *out) {
+void initDefaultVehicleTuning(void *out) {
     float one, zero;
     memset(out, 0, 0x64);
     one = lbl_805640EC;
