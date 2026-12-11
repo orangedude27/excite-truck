@@ -1150,16 +1150,18 @@ s32 findContestRankInsertIndex(void *record, s32 contestIdx, s32 key, f32 score)
     return i;
 }
 #pragma pop
-int getContestRankIndex(arg0, arg1, arg2, arg3, arg4)
-s32 arg0, arg1, arg2, arg3;
-double arg4;
+int getContestRankIndex(slot, contestIdx, recordId, key, score)
+s32 slot, contestIdx, recordId, key;
+double score;
 {
-    /* Look up a contest StatRecord for contest arg1 in slot arg0/id arg2, then return findContestRankInsertIndex's insert/rank index for key arg3 and score arg4 (5 when the contest has no record). */
-    s32 contestRecordIndex = getContestName(arg1);
+    /* Find contest contestIdx's StatRecord in slot slot (id recordId), creating it
+       when missing, then return where key/score ranks in its list; 5 when the contest
+       has no record. */
+    s32 contestName = getContestName(contestIdx);
     void *statRecord;
-    if (contestRecordIndex != 0) {
-        statRecord = fn_8001C540(arg0, contestRecordIndex, arg2, 1);
-        return ((int (*)(void *, s32, s32, double))findContestRankInsertIndex)(statRecord, arg1, arg3, arg4);
+    if (contestName != 0) {
+        statRecord = fn_8001C540(slot, contestName, recordId, 1);
+        return ((int (*)(void *, s32, s32, double))findContestRankInsertIndex)(statRecord, contestIdx, key, score);
     }
     return 5;
 }
