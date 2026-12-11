@@ -19,7 +19,7 @@ extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
 #pragma small_data off
 extern char lbl_8034F5F8[], lbl_8034F604[];
 #pragma pop
-extern char lbl_802FBC90[];
+extern char gGameModeTable[];
 extern void *sActiveGameState;
 extern int lbl_80558A50, lbl_80558A58, lbl_80558A60, lbl_80558A68;
 
@@ -91,9 +91,9 @@ void fn_8000AD20(void) {
 int fn_8000AD24(void) { return 0; }
 
 /* Returns 0 for game modes that should not save/restore state on dispatch
- * (entries 0, 1, and 0x12 in the 0x14-byte mode table at lbl_802FBC90), 1 otherwise. */
+ * (entries 0, 1, and 0x12 in the 0x14-byte mode table at gGameModeTable), 1 otherwise. */
 int fn_8000AD2C(void) {
-    int index = ((char *)sActiveGameState - lbl_802FBC90) / 0x14;
+    int index = ((char *)sActiveGameState - gGameModeTable) / 0x14;
     switch (index) {
     case 0:
     case 1:
@@ -106,7 +106,7 @@ int fn_8000AD2C(void) {
 
 /* Returns true when the current state-table entry is one of the special states (indices 1, 0x12, or 0x18). */
 int fn_8000AD84(void) {
- int stateIndex = ((char *)sActiveGameState - lbl_802FBC90) / 0x14;
+ int stateIndex = ((char *)sActiveGameState - gGameModeTable) / 0x14;
  switch (stateIndex) {
  case 0x12:
  case 1:
@@ -138,7 +138,7 @@ extern int getInputNibble(void);
 extern void *sActiveGameState;
 extern int gGameStateIndex;
 extern int lbl_8055D3E4;
-extern char lbl_802FBC90[];
+extern char gGameModeTable[];
 void setActiveGameState(int arg0) {
     /* Switch active state: save previous state for certain indices, run exit/enter callbacks from state table, and record current tick. */
     void (*callback)(void);
@@ -148,7 +148,7 @@ void setActiveGameState(int arg0) {
         callback = *(void (**)(void))((char *)sActiveGameState + 0x10);
         if (callback != 0) callback();
     }
-    sActiveGameState = lbl_802FBC90 + arg0 * 0x14;
+    sActiveGameState = gGameModeTable + arg0 * 0x14;
     if (sActiveGameState != 0) {
         callback = *(void (**)(void))((char *)sActiveGameState + 0xC);
         if (callback != 0) callback();
@@ -222,7 +222,7 @@ void fn_8000AF1C(void *arg0)
 int __repair_literal;
 
   int zero = 0;
-  char *config = lbl_802FBC90;
+  char *config = gGameModeTable;
   int active;
   int *entry;
   register int i;
@@ -458,9 +458,9 @@ extern "C" int fn_8000B33C(void *object, int argument, int fallback) {
 #pragma cplusplus reset
 void callGameStateHandler(void) {
     /* Call the state handler registered in the current game-loop state's
-     * 0x14-byte table entry (lbl_802FBC90 indexed by gGameStateIndex), if any. */
+     * 0x14-byte table entry (gGameModeTable indexed by gGameStateIndex), if any. */
     void (*callback)(void);
-    callback = *(void (**)(void))(lbl_802FBC90 + gGameStateIndex * 0x14);
+    callback = *(void (**)(void))(gGameModeTable + gGameStateIndex * 0x14);
     if (callback != 0)
         callback();
 }
@@ -746,7 +746,7 @@ extern unsigned char lbl_8055D3ED;
  * dispatch key events (suppressed while the Home menu is open). */
 void GameLoop_handleHomeAndKeys(void) {
 #define gLastHomeState  lbl_8055D3ED
-#define gGameStateTable lbl_802FBC90
+#define gGameStateTable gGameModeTable
 #define gCurrentState   sActiveGameState
 #define gLastStateTick  lbl_8055D3E4
     int homeState;
