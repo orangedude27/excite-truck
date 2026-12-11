@@ -866,7 +866,7 @@ extern "C" void* lbl_8055DD98;
 extern "C" void* lbl_8055DDF0;
 extern "C" const char lbl_8031F4A4[];
 extern "C" const char lbl_8031F480[];
-extern "C" u32 lbl_8031F428[];
+extern "C" u32 sMultiArcResourceAccessorVTable[];
 extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void*);
 extern "C" void Update__Q36nw4hbm3snd18SoundArchivePlayerFv(void*);
 extern "C" void updateSound__Q210homebutton10ControllerFv(void*);
