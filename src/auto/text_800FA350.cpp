@@ -2711,6 +2711,9 @@ extern "C" const char lbl_80326488[];
 
 extern "C" void fn_800FA6E8(void) {
     /* nw4hbm::snd::detail::SoundThread's AX mix callback.
+     * Intended name: soundThreadAxCallback -- rename_symbol is blocked because the
+     * unconfigured leftover unit src/auto/text_800F6490.cpp also references the
+     * generated name, so ninja has no rule for the rewritten file.
      *
      * Runs on every DSP sound-mix tick; the sound thread registers it with
      * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
