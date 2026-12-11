@@ -513,7 +513,7 @@ extern "C" char lbl_8033AFC8[];
     *(void **)((u8 *)frame + 0x34) = source;
 }
 #pragma scheduling on
-extern "C" void fn_801F7E20(void *arg0, void *arg1) {
+extern "C" void initPlacedObjectDropHeight(void *arg0, void *arg1) {
     /* Update the object's drop height from its linked state when active, then apply the "drop_height" override. */
     u8 *obj = (u8 *)arg1;
     f32 temp;
@@ -807,7 +807,7 @@ copyModel:
             if ((s8)c == 0) break;
         }
         obj->hasPlacement = buildPlacementMatrix(obj->placement, node, transform);
-        fn_801F7E20(node, obj);
+        initPlacedObjectDropHeight(node, obj);
         obj->forbidden = ((Node *)node)->getFlag(OBJ_KEY_FORBIDDEN, 0);
         if (((Node *)node)->getNode(OBJ_KEY_SHADOW) != 0) {
             ((void (*)(void *, void *))fn_801F7FA0)(&obj->shadow, ((Node *)node)->getNode(OBJ_KEY_SHADOW));
