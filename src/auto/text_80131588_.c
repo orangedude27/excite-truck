@@ -1037,21 +1037,21 @@ s32 fn_80132C50(void* table, s32 index) {
 
 #pragma push
 #pragma scheduling invalid_target
-s32 requireValueTableEntry(void *table, s32 name) {
-    /* Find a string-named entry in a ValueTable by case-insensitive name and return
-     * a pointer to its 0x1C-byte record; panic via strValueTableNotFound ("ValueTable \"%s\"
-     * not found in %d tables") if no entry matches. */
+s32 requireValueTableEntry(void *table, char *name) {
+    /* Find the entry in this value table whose name matches case-insensitively and
+     * return a pointer to its 0x1C-byte record; panic with strValueTableNotFound
+     * ("ValueTable "%s" not found in %d tables") if no entry matches. */
     Unk131588 *valueTable = (Unk131588 *)table;
     s32 byteOffset = 0;
     s32 index = 0;
     while (index < valueTable->count) {
         Unk131588Elem *entry = (Unk131588Elem *)((char *)valueTable->elems + byteOffset);
-        if (stricmp(entry->name, (char *)name) == 0)
+        if (stricmp(entry->name, name) == 0)
             return (s32)((char *)valueTable->elems + index * 0x1C);
         byteOffset += 0x1C;
         index++;
     }
-    Abend_Panic(strValueTableNotFound, (char *)name, valueTable->count);
+    Abend_Panic(strValueTableNotFound, name, valueTable->count);
     return 0;
 }
 #pragma pop
