@@ -1751,12 +1751,12 @@ int fn_801D6508(int effect) {
 #pragma push
 #pragma scheduling invalid_target
 /* While active (state 2), after start delay iterate objects from getRegisteredObject
- * and apply fn_80267E40 to those passing optional filter fn_80139B5C; advance
+ * and apply updateCameraSoundLevel to those passing optional filter fn_80139B5C; advance
  * to state 3 once start+duration has elapsed. */
 /* Step a timed effect cue: while RUNNING and past the frame delay, report each registered object's value (through the optional polygon filter) to the value tracker, then finish once delay+length frames elapsed. */ void updateTimedEffectCue(void *self) {
     extern int fn_80139B5C(int, int);
     extern int getRegisteredObject(int);
-    extern void fn_80267E40(int, float);
+    extern void updateCameraSoundLevel(int, float);
     int obj;
     int index;
     int filterId;
@@ -1768,7 +1768,7 @@ int fn_801D6508(int effect) {
 process:
     filterId = *(int *)((char *)self + 0x14);
     if (filterId == 0 || fn_80139B5C(obj, filterId) != 0)
-        fn_80267E40(obj, *(float *)((char *)self + 0x10));
+        updateCameraSoundLevel(obj, *(float *)((char *)self + 0x10));
     index++;
 fetch:
     obj = getRegisteredObject(index);

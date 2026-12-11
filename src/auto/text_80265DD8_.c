@@ -1326,7 +1326,7 @@ void fn_802678E8(void *arg0, int arg1)
 #pragma opt_unroll_loops reset
 #pragma push
 #pragma processor 750
-void fn_80267E40(unsigned int targetId, float value) {
+void updateCameraSoundLevel(unsigned int targetId, float value) {
     /* Update a matching slot's stored value/timestamp if the new value beats its time-decayed threshold. */
     float decayBase;
     float decayWindow;
