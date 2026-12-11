@@ -285,7 +285,7 @@ void fn_8028D4A0(void) {
 
 extern int sSkidSlotCount;
 extern float lbl_805643F0;
-extern void fn_8028D58C(void *);
+extern void compactSkidElements(void *);
 #pragma scheduling invalid_target
 void fn_8028D4FC(void) {
     /* SkidSystem_Reset: clear each group's item state (+4 of every 0xC-byte
@@ -326,7 +326,7 @@ void fn_8028D4FC(void) {
     }
 }
 #pragma scheduling on
-void fn_8028D58C(void *arg0)
+void compactSkidElements(void *arg0)
 {
   unsigned int count;
   int startIndex;
@@ -390,7 +390,7 @@ void fn_8028D728(void) {
         entry[i].total = 0;
         for (j = 0; j < sSkidSlotCount; j++) {
             int *item = (int *)((char *)entry[i].items + j * 0xC);
-            fn_8028D58C(item);
+            compactSkidElements(item);
             entry[i].total += item[1];
         }
     }
