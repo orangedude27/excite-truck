@@ -195,33 +195,33 @@ extern void *getDeitySlot(int);
 extern void fn_80265D40(void *, int, float);
 #pragma scheduling invalid_target
 /* Reset the camera/vehicle state: initialize internals, bind the tracked object for slot 0x1EC, clear runtime flags, seed default scalar fields, then notify 80265D40 and mark state active (0x267C). */
-void initCameraState(void *obj) {
+/* Initialize the camera: run shared setup, bind the tracked object slot for +0x1EC, clear runtime flags, seed default 0/1 scalar fields, notify the +0x265D40 hook and mark the camera active (0x267C = 1). */ void initCameraState(void *camera) {
     float zeroValue;
     float oneValue;
     int objectSlot;
     fn_80182074();
-    *(void **)((char *)obj + 0x2774) =
-        getDeitySlot(*(int *)((char *)obj + 0x1EC));
-    *(volatile unsigned char *)((char *)obj + 0x2740) = 0;
-    *(volatile unsigned char *)((char *)obj + 0x2741) = 1;
-    initCameraFields(obj);
+    *(void **)((char *)camera + 0x2774) =
+        getDeitySlot(*(int *)((char *)camera + 0x1EC));
+    *(volatile unsigned char *)((char *)camera + 0x2740) = 0;
+    *(volatile unsigned char *)((char *)camera + 0x2741) = 1;
+    initCameraFields(camera);
     zeroValue = *(volatile float *)&sZeroConst;
     oneValue = *(volatile float *)&sOneConst;
-    *(volatile float *)((char *)obj + 0x2748) = zeroValue;
-    objectSlot = *(volatile int *)((char *)obj + 0x1EC);
-    *(volatile float *)((char *)obj + 0x2744) = oneValue;
-    *(volatile float *)((char *)obj + 0x274C) = zeroValue;
-    *(volatile float *)((char *)obj + 0x2750) = zeroValue;
-    *(volatile float *)((char *)obj + 0x2754) = oneValue;
-    *(volatile float *)((char *)obj + 0x2758) = zeroValue;
-    *(volatile float *)((char *)obj + 0x275C) = zeroValue;
-    *(volatile float *)((char *)obj + 0x2760) = zeroValue;
-    *(volatile float *)((char *)obj + 0x2764) = oneValue;
-    *(volatile float *)((char *)obj + 0x2768) = zeroValue;
-    *(volatile float *)((char *)obj + 0x276C) = zeroValue;
-    *(volatile float *)((char *)obj + 0x2770) = zeroValue;
-    fn_80265D40(obj, objectSlot, oneValue);
-    *(int *)((char *)obj + 0x267C) = 1;
+    *(volatile float *)((char *)camera + 0x2748) = zeroValue;
+    objectSlot = *(volatile int *)((char *)camera + 0x1EC);
+    *(volatile float *)((char *)camera + 0x2744) = oneValue;
+    *(volatile float *)((char *)camera + 0x274C) = zeroValue;
+    *(volatile float *)((char *)camera + 0x2750) = zeroValue;
+    *(volatile float *)((char *)camera + 0x2754) = oneValue;
+    *(volatile float *)((char *)camera + 0x2758) = zeroValue;
+    *(volatile float *)((char *)camera + 0x275C) = zeroValue;
+    *(volatile float *)((char *)camera + 0x2760) = zeroValue;
+    *(volatile float *)((char *)camera + 0x2764) = oneValue;
+    *(volatile float *)((char *)camera + 0x2768) = zeroValue;
+    *(volatile float *)((char *)camera + 0x276C) = zeroValue;
+    *(volatile float *)((char *)camera + 0x2770) = zeroValue;
+    fn_80265D40(camera, objectSlot, oneValue);
+    *(int *)((char *)camera + 0x267C) = 1;
 }
 #pragma scheduling on
 extern void fn_80128668(void *);
