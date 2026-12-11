@@ -6103,7 +6103,7 @@ s32 WPADiHIDParser(u8 port, u8* p_rpt) {
 /* Extension-command reply callback: clears the extension command queue and updates the
  * controller's extension-kind byte (0xfd = detached, 0xfc = attached) before notifying
  * the callback held at +0x7E0.  A reply value of zero is ignored. */
-void fn_80064A80(s32 chan, s32 extResult) {
+void WPADiExtCommandCallback(s32 chan, s32 extResult) {
     WPADCB* cb = gWPADCBs[chan];
     if (extResult != 0) {
         u8 extKind;
@@ -6170,12 +6170,12 @@ void fn_80064B1C(s32 chan, void* data) {
             q = (WPADCommandQueue*)(p + 0x5ec);
             cbk = *(WPADCallback*)(p + 0x7e0);
             WPADiSendSetDataFormatReport(q, *(s32*)(p + 0x7f8), (void*)0);
-            WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
+            WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, WPADiExtCommandCallback);
             fn_800684D0(channel);
-            WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
-            WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)fn_80064A80);
-            WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)fn_80064A80);
-            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)fn_80064A80);
+            WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)WPADiExtCommandCallback);
+            WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)WPADiExtCommandCallback);
+            WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)WPADiExtCommandCallback);
+            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)WPADiExtCommandCallback);
             WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 0x20, 0x4A40020, (u32)cbk);
             p[0x851] = 0;
             p[0x801] = 0xff;

@@ -6103,7 +6103,7 @@ s32 WPADiHIDParser(u8 port, u8* p_rpt) {
 /* Extension-command reply callback: clears the extension command queue and updates the
  * controller's extension-kind byte (0xfd = detached, 0xfc = attached) before notifying
  * the callback held at +0x7E0.  A reply value of zero is ignored. */
-void fn_80064A80(s32 chan, s32 extResult) {
+void WPADiExtCommandCallback(s32 chan, s32 extResult) {
     WPADCB* cb = gWPADCBs[chan];
     if (extResult != 0) {
         u8 extKind;
@@ -6170,12 +6170,12 @@ void fn_80064B1C(s32 chan, void* data) {
             q = (WPADCommandQueue*)(p + 0x5ec);
             cbk = *(WPADCallback*)(p + 0x7e0);
             WPADiSendSetDataFormatReport(q, *(s32*)(p + 0x7f8), (void*)0);
-            WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, fn_80064A80);
+            WPADiSendWriteDataCmd_80063744(q, 0xaa, 0x4A400F0, WPADiExtCommandCallback);
             fn_800684D0(channel);
-            WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)fn_80064A80);
-            WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)fn_80064A80);
-            WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)fn_80064A80);
-            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)fn_80064A80);
+            WPADiEnqueueCommand((u8*)q, p + 0x854, 6, 0x4A40040, (u32)WPADiExtCommandCallback);
+            WPADiEnqueueCommand((u8*)q, p + 0x85a, 6, 0x4A40046, (u32)WPADiExtCommandCallback);
+            WPADiEnqueueCommand((u8*)q, p + 0x860, 4, 0x4A4004C, (u32)WPADiExtCommandCallback);
+            WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 2, 0x4A400FE, (u32)WPADiExtCommandCallback);
             WPADiSendReadDataCmd_80063A50((u8*)q, (u32)(p + 0x874), 0x20, 0x4A40020, (u32)cbk);
             p[0x851] = 0;
             p[0x801] = 0xff;
@@ -7251,6 +7251,7 @@ void fn_800678DC(s32 chan, u8 *data)
     WPADStatusEx *pStatus;
     u32 i;
     BOOL irqState;
+    s16 x2;
     u8 *report = data;
 
     pCB = gWPADCBs[(u8)chan];
@@ -7271,23 +7272,22 @@ void fn_800678DC(s32 chan, u8 *data)
     pStatus->dev = cb->extType;
     cb->extDisconnected = 0;
     pStatus->accX = (s16)((s16)((s16)(report[3] << 2) & ~3) | (s16)((s16)(report[1] >> 6) & 2)) - cb->accX0g;
-    pStatus->accZ |= (s16)((s16)((s16)(report[2] << 3) & ~0xFF) | ((report[1] << 1) & 0xC0));
+    pStatus->accZ |= (s16)((s16)((s16)(report[2] << 3) & ~0xFF) | (s16)((s16)(report[1] << 1) & 0xC0));
 
     pStatus->obj[0].x = (s16)(u16)report[4] | ((report[6] << 4) & 0x300);
     pStatus->obj[0].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[5] | ((report[6] << 2) & 0x300));
     pStatus->exp[0].pixel = (u16)((((s16)((report[11] << 8) & 0xFF00)) | report[12]) << 6) & 0xFFC0;
     pStatus->exp[0].radius = report[6] & 0xF;
     {
-        s16 x2, y2;
         pStatus->exp[0].range_x1 = ((s8)report[7] == -1) ? 0 : report[7];
         pStatus->exp[0].range_y1 = ((s8)report[8] == -1) ? 0 : report[8];
         x2 = ((s8)report[9] == -1) ? 0 : report[9];
         pStatus->exp[0].range_x2 = x2;
+        pStatus->exp[0].range_y2 = ((s8)report[10] == -1) ? 0 : report[10];
         pStatus->exp[0].range_x1 = pStatus->exp[0].range_x1 * 8;
-        y2 = ((s8)report[10] == -1) ? 0 : report[10];
         pStatus->exp[0].range_y1 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[0].range_y1 * 8);
         pStatus->exp[0].range_x2 = x2 * 8;
-        pStatus->exp[0].range_y2 = WPAD_MAX_DPD_Y - (s16)(y2 * 8);
+        pStatus->exp[0].range_y2 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[0].range_y2 * 8);
     }
     pStatus->obj[0].size = (u16)(3.14159f * ((f32)pStatus->exp[0].radius * (f32)pStatus->exp[0].radius));
     if (pStatus->obj[0].size == 0 || pStatus->obj[0].x == WPAD_MAX_DPD_X || pStatus->obj[0].y == WPAD_MAX_DPD_Y || pStatus->exp[0].radius == 0xF) {
