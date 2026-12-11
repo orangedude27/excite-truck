@@ -29,7 +29,7 @@ extern char lbl_8032A074[];
 extern char gHeapRingSecondary[];
 extern s32 gHeapPendingSize;
 extern s32 gHeapReadyFlag;
-extern s32 lbl_8055DF94;
+extern s32 gHeapBufferHandle;
 extern char lbl_8055DF81;
 extern char lbl_8032A448[];
 void MemDumpRing(void *);
@@ -82,7 +82,7 @@ int initHeapManager(void) {
     #define heapPendingSize   gHeapPendingSize
     #define heapRingPrimary   gHeapRingPrimary
     #define heapRingSecondary gHeapRingSecondary
-    #define heapBufferHandle  lbl_8055DF94
+    #define heapBufferHandle  gHeapBufferHandle
     s32 mem1Base, mem2Base, mem1Size, mem2Size;
     /* Start the heap manager, mark it ready, and seed the MEM1/MEM2 ring buffers
        with their arena bounds, keeping the primary base as the buffer handle. */
@@ -112,7 +112,7 @@ extern void fn_80128710(void);
 void fn_801282A0(void) {
 #define heapRingPrimary   gHeapRingPrimary
 #define heapRingSecondary gHeapRingSecondary
-#define heapBufferHandle  lbl_8055DF94
+#define heapBufferHandle  gHeapBufferHandle
 #define heapStateFlag     gHeapReadyFlag
     MemDumpRing(&heapRingPrimary);
     MemDumpRing(&heapRingSecondary);
