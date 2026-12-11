@@ -63,7 +63,7 @@ extern int loadParticleEmitter(void);
 extern int getChunkSys(void);
 extern int findEmitterIdByName(unsigned char *);
 extern char kSysName[];
-extern char lbl_80349848[];
+extern char kRotating[];
 extern int gEmitterRecordAllocator[];
 extern float lbl_805646B4;
 extern int lbl_8055CAE8;
@@ -400,7 +400,7 @@ extern "C" void initTrackEffectEmitter(void *arg0, unsigned char *arg1) {
     if (((int (*)(unsigned char *, int))fn_8029F510)((unsigned char *)arg0, (int)arg1) != 0) {
         obj->set((const char *)&kSysName);
         *(int *)((char *)arg0 + 4) = loadParticleEmitter();
-        *(unsigned char *)((char *)arg0 + 8) = obj->getBool((const char *)&lbl_80349848, 0);
+        *(unsigned char *)((char *)arg0 + 8) = obj->getBool((const char *)&kRotating, 0);
     } else {
         *(int *)((char *)arg0 + 4) = 0;
     }
