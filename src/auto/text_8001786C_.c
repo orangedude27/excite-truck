@@ -546,7 +546,7 @@ void appendEntryPairs(void* dst, void* srcList) {
 
 #pragma push
 #pragma dont_inline on
-void buildEntrySelectionList(void* outList, s32 contextId) {
+/* Build a 0x48-byte entry-pair selection list: load car-class data, collect the base entries, append a clamped extra selection, merge both lists, apply the context's force-chassis and car-name ID patches, then free the car-class data. */ void buildEntrySelectionList(void* outList, s32 contextId) {
     /* Build a 0x48-byte output list: load car class data, collect the base
        entries, append a clamped extra selection, merge both lists, apply ID
        patches for the given context, then unload the data. */
