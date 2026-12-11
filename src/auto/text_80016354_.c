@@ -224,13 +224,13 @@ void *fn_8001675C(unsigned int mask, int matchIndex) {
 }
 #pragma scheduling on
 /* Return the DriverInfo at `index` in the fixed base-driver table. */
-void *fn_800167B8(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
+void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
 
 /* The vehicle driven by the base driver at `index`: that DriverInfo (0x5C stride, fixed
  * table lbl_803577F0) keeps the index of its VehicleInfo at +0x4C, and fn_80016510
  * turns such an index into the record (dynamic table first, then the fixed one). */
 void *getDriverVehicle(int index) {
-#define GetDriverByIndex  fn_800167B8 /* DriverInfo *by index in the fixed table */
+#define GetDriverByIndex  getBaseDriver /* DriverInfo *by index in the fixed table */
 #define GetVehicleByIndex fn_80016510 /* VehicleInfo *by index */
     return (void *)GetVehicleByIndex(*(int *)((char *)GetDriverByIndex(index) + 0x4C));
 #undef GetVehicleByIndex
@@ -364,7 +364,7 @@ void fn_800169F8(const char *source, int entryIndex) {
     fn_8001766C();
 }
 
-#pragma dont_inline fn_800167B8
+#pragma dont_inline getBaseDriver
 /* Copy a driver's saved vehicle-tuning record into out (enabled flag plus 24 floats), or fill out with the default vehicle tuning when no saved record exists for the driver id. */ void getDriverVehicleTuning(void *tuning, int driverId) {
     extern unsigned char lbl_80357C20[];
     extern void *initDefaultVehicleTuning(void *);
@@ -374,7 +374,7 @@ void fn_800169F8(const char *source, int entryIndex) {
     /* Find a matching active record in the 0x68-byte table lbl_80357C20 by id; copy its fields to out, or fall back to initDefaultVehicleTuning. */
     recordIndex = -1;
     for (driverIndex = 0; driverIndex < *(int *)&lbl_8055D554 && recordIndex == -1; driverIndex++) {
-        if (driverId == *(int *)((unsigned char *)fn_80016510(*(int *)((unsigned char *)fn_800167B8(driverIndex) + 0x4C)) + 4))
+        if (driverId == *(int *)((unsigned char *)fn_80016510(*(int *)((unsigned char *)getBaseDriver(driverIndex) + 0x4C)) + 4))
             recordIndex = driverIndex;
     }
     if (recordIndex != -1) {
