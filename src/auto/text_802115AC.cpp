@@ -49,7 +49,7 @@ extern "C" void fn_8022DB94(s32, s32);
 extern "C" void fn_8022DD38(s32, s32);
 extern "C" void fn_8021676C(void);
 extern "C" void fn_8022A7D0(void);
-extern "C" void fn_8020A550(void);
+extern "C" void shutdownMusicSystem(void);
 extern "C" void releaseArtSet(s32);
 extern "C" void releaseImageArt(s32);
 extern "C" void fn_80238920(void);
@@ -483,7 +483,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     /* Back down the three subsystems startUIMusic, fn_8022A5E4 and fn_80216710 started. */
     fn_8021676C();
     fn_8022A7D0();
-    fn_8020A550();
+    shutdownMusicSystem();
     if (!isMinimalShutdown) {
         if (lbl_8055EF1C != 0) releaseArtSet(lbl_8055EF1C); /* the two menu-arrow art sets */
         lbl_8055EF1C = 0;

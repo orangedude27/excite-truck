@@ -82,7 +82,7 @@ extern s32 lbl_804892C0[];
 extern s32 lbl_8055B560;
 extern char lbl_8055B568;
 
-/* Music shutdown: unregister the crossfade callback, release both music slots, reload their audio paths and clear slot flags. */ void fn_8020A550(void) {
+/* Music shutdown: unregister the crossfade callback, release both music slots, reload their audio paths and clear slot flags. */ void shutdownMusicSystem(void) {
     /* Unregister the music callback, release two music slots, reload their paths, and clear related flags. */
     char pathBuffer[64];
     s32 zero;
