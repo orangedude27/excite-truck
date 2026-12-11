@@ -245,7 +245,7 @@ int buildTexRequest(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 }
 #pragma dont_inline on
 // Creates a texture from a descriptor and name, logging creation to the current scene when needed.
-/* Build a texture-creation request from a descriptor and name, log it in the scene unless it is the default name, then create the texture. */ int fn_802CA4E0(int textureDesc, int textureName, int isRenderTarget, int createParam, int param4) {
+/* Build a texture-creation request from a descriptor and name, log it in the scene unless it is the default name, then create the texture. */ int createNamedTexture(int textureDesc, int textureName, int isRenderTarget, int createParam, int param4) {
     char request[0x34];
     if (DrawList_isOutsideScene() == 0 && (unsigned int)textureName != (unsigned int)defaultTextureName)
         Abend_Log(lbl_8034B618, textureName);
@@ -365,7 +365,7 @@ int texGetExtractionName(int path) {
 
 extern int texGetExtractionName(int);
 extern void prepareTextureResource(void *, int, int, int);
-extern int fn_802CA4E0(int, int, int, int, int);
+extern int createNamedTexture(int, int, int, int, int);
 extern int stricmp(const char *, const char *);
 extern unsigned int strlen(const char *);
 #pragma use_lmw_stmw off
@@ -507,7 +507,7 @@ copy2_done:
     entry->unk44 = 0;
     entry->resource = arg2;
     entry->arg3 = arg3;
-    entry->handle = fn_802CA4E0(arg2, (int)(char *)path_value, 0, 0, arg3);
+    entry->handle = createNamedTexture(arg2, (int)(char *)path_value, 0, 0, arg3);
     gActiveTextureSlot = -2;
     return best;
 }
@@ -711,7 +711,7 @@ void TextureSlot_setModes(int textureSlot, signed char mode8, signed char mode9)
 #pragma dont_inline reset
 int fn_802DB2C0(int);
 void prepareTextureResource(void *, int, int, int);
-int fn_802CA4E0(int, int, int, int, int);
+int createNamedTexture(int, int, int, int, int);
 int fn_802CA898(int, int, int, int);
 #pragma push
 #pragma small_data on
@@ -729,7 +729,7 @@ int loadMipTexture(void *loadedBlock, void *createParam, void *relocateBase) {
     register int base = (int)relocateBase;
     register int param = (int)createParam;
     ((int (*)(int, int, int, int))prepareTextureResource)(data, (int)&mip0Path, 0, base);
-    return fn_802CA4E0(data, defaultTextureName, 0, param, base);
+    return createNamedTexture(data, defaultTextureName, 0, param, base);
 }
 #pragma scheduling on
 void fn_802CB3F4(void) {
@@ -918,7 +918,7 @@ int createRenderTargetTexture(int width, int height, int unused, int flagsMask) 
     slot[13] = 0xE;
     strcpy((char *)slot + 4, slotName);
     slot[11] = fn_802CB2FC(width, height, 1, (unsigned char)mipCount, texId, createFlags);
-    slot[10] = fn_802CA4E0(slot[11], (int)&rtargTextureName, 1, 0, slot[13]);
+    slot[10] = createNamedTexture(slot[11], (int)&rtargTextureName, 1, 0, slot[13]);
     return ((char *)slot - (char *)textureSlots) / 0x4C;
 }
 #pragma pop
