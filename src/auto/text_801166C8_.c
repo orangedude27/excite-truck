@@ -463,27 +463,28 @@ extern u8 lbl_8041D508[];
 extern s32 (*sVideoInitCallback)(s32);
 extern s32 sVideoInitResult;
 extern s32 sActiveStreamVoices;
-/* Video/init callback registration: set/replace the active init callback and invoke it once. */
-/* Register the init callback (only while no stream voices are active), invoke it with initArg, and cache its nonzero result as the stream-player factory. */ s32 registerInitCallback(s32 (*callback)(s32), s32 initArg) {
-    s32 (*current)(s32);
-    s32 result;
+/* Install a new video/init callback (unless the current one is locked) and run it
+   once with `arg`, remembering any non-zero result it returns. */
+s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
+    s32 (*installed)(s32);
+    s32 initResult;
     if (callback == 0)
         return 0;
-    current = sVideoInitCallback;
-    if (current == 0) {
-        current = callback;
+    installed = sVideoInitCallback;
+    if (installed == 0) {
+        installed = callback;
         sVideoInitCallback = callback;
     }
-    if ((u32)current != (u32)callback) {
+    if ((u32)installed != (u32)callback) {
         if (sActiveStreamVoices == 0) {
             sVideoInitCallback = callback;
         } else {
             return 0;
         }
     }
-    result = sVideoInitCallback(initArg);
-    if (result != 0)
-        sVideoInitResult = result;
+    initResult = sVideoInitCallback(arg);
+    if (initResult != 0)
+        sVideoInitResult = initResult;
     return sVideoInitResult != 0;
 }
 
