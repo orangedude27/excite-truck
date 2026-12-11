@@ -187,11 +187,11 @@ void fn_801D47F4(void) {
     fn_801D57F0();
 }
 
-void fn_801D5488(void);
+void tickGlobalEffectTimer(void);
 /* Periodic tick callback: advance all action sequences, then update the global effect timer. */
 void fn_801D47F8(void *alarm) {
     fn_801D5650(alarm);
-    fn_801D5488();
+    tickGlobalEffectTimer();
 }
 
 /* Zero the global effect manager's position (+0x14..0x1C) and timer (+0x4),
@@ -881,7 +881,7 @@ extern float f32One;
 extern float lbl_80562B08;
 #pragma push
 #pragma scheduling invalid_target
-void fn_801D5488(void) {
+void tickGlobalEffectTimer(void) {
     /* Ticks down the global effect timer at lbl_804422F0+4; while positive, clamps/updates the active value and state flags, otherwise marks inactive. */
     extern char lbl_804422F0[];
     extern float f32Zero;
