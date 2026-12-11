@@ -73,7 +73,7 @@ extern unsigned char gFlareDrawEnabled;
 extern int setViewRangeEnabled(int);
 extern void fn_802D3BB0(int);
 extern void drawSunFlare(void);
-extern void fn_80291E64(void *);
+extern void drawFlareTable(void *);
 #pragma dont_inline on
 extern float lbl_80564480;
 extern float lbl_805644A0;
@@ -346,7 +346,7 @@ void fn_80291C7C(void *arg0, int arg1) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80291E64(void *arg0)
+void drawFlareTable(void *arg0)
 {
   char *ent;
   int i;
@@ -545,7 +545,7 @@ check:
   }
   if (*(((unsigned char *) (&gFlareTable)) + 0x148))
   {
-    fn_80291E64(&gFlareTable);
+    drawFlareTable(&gFlareTable);
   }
   setViewRangeEnabled(prevViewRange);
   done:
