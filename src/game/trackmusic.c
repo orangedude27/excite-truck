@@ -211,7 +211,7 @@ long fn_8020F6F8(void) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_8020F730(void)
+void trackMusicShufflePlayOrder(void)
 {
   long count = gTrackMusicPathList.m_count;
   long i;
@@ -265,7 +265,7 @@ void fn_8020F730(void)
         gTrackMusicPathList.m_count = index + 1;
         entries[index] = path;
     }
-    fn_8020F730();
+    trackMusicShufflePlayOrder();
 }
 
 #pragma scheduling invalid_target
@@ -1423,7 +1423,7 @@ extern signed char gTrackMusicSongLoaded2;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
  // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8020F730(void);
+extern void trackMusicShufflePlayOrder(void);
 extern long findFreeTrackMusicSlot(void);
 extern int stricmp(const char *, const char *);
 extern int fn_8002B1D8(const char *, const char *, int);
