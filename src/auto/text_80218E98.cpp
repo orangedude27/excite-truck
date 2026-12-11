@@ -806,22 +806,26 @@ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 
 #pragma dont_inline on
 #pragma push
 #pragma scheduling invalid_target
-/* Destructor: install vtable, release each owned subobject, and optionally free this object. */
+/* Base UI widget destructor (aliased Widget_dtor below): install the widget vtable,
+   free each owned subobject pointer (0x10-byte slots from +0x3C, count at +0x230),
+   and free this object when deletingFlag > 0. Its rename to destroyUiWidget is
+   blocked by the unconfigured leftover src/game/iy_nw4r_snd.cpp (ninja: unknown
+   target), so the generated name stays. */
 extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
-    u8 *entry;
-    s32 i;
+    u8 *cursor;
+    s32 index;
 
     if (self != 0) {
         *(void **)self = sUiWidgetVtable;
-        entry = (u8 *)self;
-        i = 0;
-        while (i < *(s32 *)((u8 *)self + 0x230)) {
-            freeNewArrayBlock(*(s32 *)(entry + 0x3C));
-            entry += 0x10;
-            i++;
+        cursor = (u8 *)self;
+        index = 0;
+        while (index < *(s32 *)((u8 *)self + 0x230)) {
+            freeNewArrayBlock(*(s32 *)(cursor + 0x3C));
+            cursor += 0x10;
+            index++;
         }
         if ((s32)deletingFlag > 0) {
-            fn_80128668(self);
+            fn_80128668(self); /* Mem_freeObject: free through the ring heap */
         }
     }
     return self;
