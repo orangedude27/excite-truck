@@ -105,7 +105,7 @@ struct lbl_8035BAE4_t {
     int unk_4;
     unsigned int unk_8;
 };
-extern struct lbl_8035BAE4_t lbl_8035BAE4;
+extern struct lbl_8035BAE4_t gTipsLoadingText;
 struct lbl_8035BAF0_t { float f0; int f4; int f8; };
 extern struct lbl_8035BAF0_t lbl_8035BAF0;
 extern char lbl_802FE1C0[0x100];
@@ -960,7 +960,7 @@ extern int fn_8020DE1C(void);
 /* One of the module's lazily-created UI text objects.  initLocalizedMessage starts one
    from a "Page:Element" path, fn_80131318 resolves that path against the font
    set currently loaded (cacheGeneration) and records its id, so the object is
-   resolved again whenever the game switches font.  lbl_8035BAE4, the
+   resolved again whenever the game switches font.  gTipsLoadingText, the
    "Tips:LOADING" text drawn by drawTipsLoadingText, has the same layout. */
 struct TipsTextObj {
     void *path;               /* +0 the "Page:Element" string it was built from */
@@ -1280,11 +1280,11 @@ void shutdownTipsOverlay(void) {
 void drawTipsLoadingText(int arg0) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
     if ((char)lbl_8055D670 == 0) {
-        initLocalizedMessage(&lbl_8035BAE4, &lbl_802FE1C0);
+        initLocalizedMessage(&gTipsLoadingText, &lbl_802FE1C0);
         lbl_8055D670 = 1;
     }
-    if (lbl_8035BAE4.unk_8 != cacheGeneration) {
-        fn_80131318(&lbl_8035BAE4);
+    if (gTipsLoadingText.unk_8 != cacheGeneration) {
+        fn_80131318(&gTipsLoadingText);
     }
-    drawTextLine(lbl_8035BAE4.unk_4, lbl_8055D64C, arg0, 0x12, lbl_805604A8, lbl_805604AC, lbl_805604B0, lbl_805604B4, lbl_805604B8);
+    drawTextLine(gTipsLoadingText.unk_4, lbl_8055D64C, arg0, 0x12, lbl_805604A8, lbl_805604AC, lbl_805604B0, lbl_805604B4, lbl_805604B8);
 }
