@@ -99,29 +99,30 @@ void MSingle_EndEventFrame(s32 context) {
 }
 
 #pragma scheduling invalid_target
-/* Run one game-loop frame with a result callback and copy the submitted race
- * results into `result`; when `reset` is nonzero, restart the frame context
- * through restartGameFromContext instead. */
+/* Run one game-loop frame through the result callback: install the lbl_803413A8
+ * vtable (whose submit() slot fn_8023C210 copies the frame result into
+ * `callback`), then copy the submitted record into `result`; when `reset` is
+ * nonzero, restart the frame context through restartGameFromContext instead. */
 void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
-    struct Local8023B904 {
-        u8 *data;                    /* callback vtable (lbl_803413A8) */
-        s32 a, b, c;                 /* result fields filled by submit() */
-        u8 d, e, f, g;
-        Tail8023C210 t;
-    } local;
-    Src8023C210 *out;
+    struct EventResultCallback {
+        u8 *vtable;                        /* lbl_803413A8: begin/submit/finish slots */
+        s32 field0, field1, field2;       /* result words filled by submit() */
+        u8 field3, field4, field5, field6;
+        Tail8023C210 tail;                /* 0xA0-byte result tail */
+    } callback;
+    Src8023C210 *record;
     if (reset == 0) {
-        local.data = lbl_803413A8;
-        ((void (*)(void *, void *))runGameLoop)(context, &local);
+        callback.vtable = lbl_803413A8;
+        ((void (*)(void *, void *))runGameLoop)(context, &callback);
         if (result != 0) {
-            out = (Src8023C210 *)result;
-            out->a = local.a;
-            out->b = local.b;
-            out->c = local.c;
-            out->d = local.d;
-            out->e = local.e;
-            out->f = local.f;
-            out->t = local.t;
+            record = (Src8023C210 *)result;
+            record->a = callback.field0;
+            record->b = callback.field1;
+            record->c = callback.field2;
+            record->d = callback.field3;
+            record->e = callback.field4;
+            record->f = callback.field5;
+            record->t = callback.tail;
         }
     } else {
         restartGameFromContext();
