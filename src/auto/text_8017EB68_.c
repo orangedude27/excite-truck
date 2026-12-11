@@ -336,15 +336,15 @@ int initDriverSystem(void) {
 }
 #pragma scheduling on
 void shutdownDriverInterfaces(void) {
-    /* Shut down the four driver interfaces: for each occupied slot in
-     * driverInterfaces[], call the object's virtual release method (vtable +0x80),
-     * clear the slot, then mark the whole group inactive in lbl_8055E4BA. */
-    Unk8017Object **slot = driverInterfaces;
+    /* Release the four per-player driver interfaces (each object's virtual
+     * destructor at vtable +0x80) and clear the driver table; the counterpart
+     * of initDriverSystem. */
+    Unk8017Object **slotPtr = driverInterfaces;
     int driverIndex = 0;
     do {
         Unk8017Object *driver;
         fn_802E8524(0, driverIndex);
-        driver = *slot;
+        driver = *slotPtr;
         if (driver != 0) {
 #pragma push
 #pragma cplusplus on
@@ -364,10 +364,10 @@ void shutdownDriverInterfaces(void) {
                 if (driver != 0) ((DriverInterfaceView *)driver)->release(1);
             }
 #pragma pop
-            *slot = 0;
+            *slotPtr = 0;
         }
         driverIndex++;
-        slot++;
+        slotPtr++;
     } while (driverIndex < 4);
     lbl_8055E4BA = 0;
 }
