@@ -104,7 +104,7 @@ void fn_802E317C(char *, s32);
 void fn_802409A4(void *, s32);
 void fn_80129AEC(s32);
 s32 runDescriptorUiFlow(void *, s32, s32, s32);
-s32 fn_802E4A10(void);
+s32 getInputNibble(void);
 void fn_8023D4B8(void);
 void freeCarClassObjects(void);
 void fn_80018B24(void);
@@ -406,7 +406,7 @@ focus1_done:
                 running = 0;
                 break;
             case 1:
-                fn_802E4A10();
+                getInputNibble();
                 fn_8023D4B8();
                 break;
             case 2:
@@ -1399,7 +1399,7 @@ void fn_80241820(void *arg0) {
     s32 value;
     void *entryCursor;
 
-    if (*(s32 *)*(s32 **)((char *)arg0 + 0x34) == fn_802E4A10()) {
+    if (*(s32 *)*(s32 **)((char *)arg0 + 0x34) == getInputNibble()) {
         if (*(u8 *)((char *)arg0 + 0x38) != 0)
             goto do_loop;
     }
@@ -2205,7 +2205,7 @@ off_child_check:
 #pragma use_lmw_stmw off
 s32 fn_80242F68(void *arg0, s32 arg1) {
     u8 *base = (u8 *)arg0;
-    s32 channel = fn_802E4A10();
+    s32 channel = getInputNibble();
     s32 active, selected, i, state0, pp, eq, cond;
     s32 modeB, mode, cntSel, ret;
     u8 *slot;

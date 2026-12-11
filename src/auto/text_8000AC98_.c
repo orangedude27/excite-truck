@@ -134,7 +134,7 @@ extern unsigned char sGameLoopRunning, lbl_8055D3D5;
 extern int lbl_8055D3E0;
 #define ALLOWED_VALUES lbl_8034F5D8 /* ring buffer of legal values for this setting */
 #define ALLOWED_COUNT  lbl_8055D3E0 /* number of legal values in the ring */
-extern int fn_802E4A10(void);
+extern int getInputNibble(void);
 extern void *sActiveGameState;
 extern int lbl_8055D3DC;
 extern int lbl_8055D3E4;
@@ -153,7 +153,7 @@ void fn_8000ADE0(int arg0) {
         callback = *(void (**)(void))((char *)sActiveGameState + 0xC);
         if (callback != 0) callback();
     }
-    lbl_8055D3E4 = fn_802E4A10();
+    lbl_8055D3E4 = getInputNibble();
 }
 
 int fn_80129374(int, int);
@@ -809,7 +809,7 @@ void GameLoop_handleHomeAndKeys(void) {
         return;
     }
 call_key:
-    dispatchGameLoopKey((unsigned short)key, fn_802E4A10());
+    dispatchGameLoopKey((unsigned short)key, getInputNibble());
 #undef gLastStateTick
 #undef gCurrentState
 #undef gGameStateTable

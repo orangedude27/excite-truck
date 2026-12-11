@@ -10,7 +10,7 @@ typedef struct { s32 w[40]; } Tail8023C210;
 typedef struct { s32 pad; s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Dst8023C210;
 typedef struct { s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Src8023C210;
 extern s32 fn_80016464(s32);
-extern s32 fn_802E4A10(void);
+extern s32 getInputNibble(void);
 extern s32 fn_80137C84(s32, s32);
 extern void fn_80137C80(s32);
 extern void fn_80137C78(s32);
@@ -284,7 +284,7 @@ extern u8 lbl_8055F291;
     s32 mirrorMode;
     u8 resetFlag;
     fn_80137C78(1);
-    fn_80137C84(fn_802E4A10(), 0);
+    fn_80137C84(getInputNibble(), 0);
     driverId = *(s32 *)((u8 *)fn_80016464(0) + 4);
     vehicleParam = *(s32 *)((u8 *)fn_80016510(*(s32 *)((u8 *)fn_80016464(0) + 0x4C)) + 4);
     trackParam = *(s32 *)((u8 *)fn_80016464(0) + 0x50);
@@ -538,7 +538,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
         s32 i;
         for (i = 0; i < channelCount; i++) {
             if (player_count >= 0) {
-                fn_80137C84(fn_802E4A10(), i);
+                fn_80137C84(getInputNibble(), i);
             } else {
                 fn_80137C84(i, i);
             }

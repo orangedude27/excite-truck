@@ -148,7 +148,7 @@ extern "C" void fn_80016970(s32, s32, s32, s32);
 extern "C" s32 getCurrentIdentSlot(void);
 extern "C" void *getIdentSlotName(s32);
 extern "C" void fn_800169F8(const char *, s32);
-extern "C" s32 fn_802E4A10(void);
+extern "C" s32 getInputNibble(void);
 extern "C" void fn_80137C84(s32, s32);
 extern "C" void *getEventContestEntry(s32, s32);
 extern "C" void fn_8023BF4C(void *);
@@ -234,7 +234,7 @@ closeWidgets:
     #pragma cplusplus reset
     fn_80016970(0, firstVal, localC, local8);
     fn_800169F8((const char *)getIdentSlotName(getCurrentIdentSlot()), 0);
-    fn_80137C84(fn_802E4A10(), 0);
+    fn_80137C84(getInputNibble(), 0);
     {
         char buf[0xB0];
         s32 st[4];

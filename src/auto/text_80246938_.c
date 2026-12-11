@@ -1,5 +1,5 @@
 typedef signed long s32;
-extern s32 fn_802E4A10(void);
+extern s32 getInputNibble(void);
 extern void runDescriptorUiFlow(void *, s32, s32, s32);
 extern s32 getLocalizedText(s32 *);
 extern s32 lbl_802FA378[5];
@@ -132,7 +132,7 @@ s32 fn_80246938(void) {
     } frame;
     s32 *args_src = lbl_802FA378;
 
-    index = fn_802E4A10();
+    index = getInputNibble();
     if (index >= 0 && index < 4) {
         hideActiveWindowGroup(0x1F);
         zero = 0;
@@ -567,7 +567,7 @@ extern int isIdentSlotEmpty(void);
 extern void writeMemCardSaveImage(void), fn_80137C78(int);
 extern char *getIdentName(int);
 extern void fn_800169F8(const char *, int);
-extern s32 fn_802E4A10(void);
+extern s32 getInputNibble(void);
 extern void fn_80137C84(int, int), runSingleEventSelection(void);
 extern void fn_8025812C(void), fn_8025C054(void), fn_800196FC(void), fn_80161DE4(void);
 extern void fn_8027DE6C(void), startCredits(int,int,int);
@@ -712,8 +712,8 @@ s32 fn_80246AE8(void) {
             case 9: /* hand the current profile slot over to player 1 */
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
                 fn_800169F8(getIdentName(0), 0); fn_80137C78(1);
-                priorSlot = getCurrentIdentSlot(); fn_80137C84(fn_802E4A10(), priorSlot);
-                fn_80129AEC(fn_802E4A10()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
+                priorSlot = getCurrentIdentSlot(); fn_80137C84(getInputNibble(), priorSlot);
+                fn_80129AEC(getInputNibble()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
             case 12: fn_800196FC(); break;   /* ask for a quit/reset */

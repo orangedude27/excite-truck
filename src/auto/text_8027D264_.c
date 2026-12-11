@@ -848,7 +848,7 @@ extern void fn_80016970(int arg0, int arg1, int arg2, int arg3);
 extern int getCurrentIdentSlot(void);
 extern void getIdentSlotName(void);
 extern void fn_800169F8(int arg0);
-extern void fn_802E4A10(void);
+extern void getInputNibble(void);
 extern void fn_80137C84(int arg0);
 extern void fn_8001FD4C(int arg0);
 extern void resetPlayerDriver(int arg0);
@@ -971,7 +971,7 @@ int __repair_phase_bab1;
       fn_80016970(0, spE8, sp10, spC);
       getCurrentIdentSlot();
       ((void (*)(int, int)) fn_800169F8)(((int (*)(void)) getIdentSlotName)(), 0);
-      ((void (*)(int, int)) fn_80137C84)(((int (*)(void)) fn_802E4A10)(), 0);
+      ((void (*)(int, int)) fn_80137C84)(((int (*)(void)) getInputNibble)(), 0);
       fn_8001FD4C(((int (*)(int)) fn_8027DE68)(0) == 0);
       t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
       if (((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0) != 0)

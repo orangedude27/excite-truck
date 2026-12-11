@@ -2,7 +2,7 @@
 // Symbols renamed so far: initShotHooks (fn_802E46AC), initShot (fn_802E46B0),
 // invalidateSavedState (fn_802E46E4), readLatestKey, isInputPending,
 // ClearKeyHistory, recordInput (recordInputHistory), matchKeySequence
-// (MatchKeySequence), inputNibble (fn_802E4A10), keyPressed (isKeyPressed),
+// (MatchKeySequence), inputNibble (getInputNibble), keyPressed (isKeyPressed),
 // pollInput (fn_802E4A2C), restoreSavedState (restoreSavedInputState),
 // lastInputWord (lbl_8055FF5A), previousCombo (lbl_8055FF60),
 // screenshotCount (lbl_8055FF64), shotNameFormat (lbl_8034D1C0).
@@ -192,7 +192,7 @@ s32 fn_802E47F8(void) {
 }
 #pragma pop
 /* Return the high nibble (bits 12-15) of the cached current-input word. */
-s32 fn_802E4A10(void) { return (lastInputWord >> 12) & 0xF; }
+s32 getInputNibble(void) { return (lastInputWord >> 12) & 0xF; }
 
 extern u8 gKeyboardStateTable[];
 u8 isKeyPressed(s32 keyCode) {

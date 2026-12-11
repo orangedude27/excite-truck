@@ -1337,7 +1337,7 @@ extern s32 fn_80137C84(s32);
 extern s32 fn_801615B4(s32);
 extern s32 getTutorialLevel(void);
 extern s32 fn_8023BEC4(s32, void *);
-extern s32 fn_802E4A10(void);
+extern s32 getInputNibble(void);
 extern s32 fn_802E7128(void);
 #pragma cplusplus on
 struct Obj_80161F10 {
@@ -1377,7 +1377,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     fn_80137C78(1);
     label1 = lbl_8032F744;
     label2 = lbl_8032F750;
-    ((void (*)(s32, s32))fn_80137C84)(fn_802E4A10(), 0);
+    ((void (*)(s32, s32))fn_80137C84)(getInputNibble(), 0);
     manager = *(s32 **)((char *)fn_80016464(0) + 4);
     item = *(s32 **)((char *)fn_800165DC((s32)manager) + 4);
     if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label1)) {

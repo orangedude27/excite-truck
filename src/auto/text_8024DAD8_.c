@@ -110,7 +110,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
     extern void fn_802556BC(void *, s32);
-    extern s32 fn_802E4A10(void);
+    extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80255758(void *, s32);
@@ -178,7 +178,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     fn_8001880C();
     result = -1;
     fn_802556BC(m.work, 0);
-    *(s32 *)(m.work + 0xd8) = fn_802E4A10();
+    *(s32 *)(m.work + 0xd8) = getInputNibble();
     fn_8002F53C(m.res, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);
     memset(m.opts, 0, 0x2c);
     m.names[0][0] = 0;
@@ -545,12 +545,12 @@ public:
 extern "C" s32 fn_8024EC3C(void) {
     extern unsigned int gMenuScreen;
     extern s32 fn_80129800(void *, int);
-    extern s32 fn_802E4A10(void);
+    extern s32 getInputNibble(void);
     extern void suppressUiKeySound(void);
     extern s32 playUiSound(s32);
     s32 flagsSatisfied = 0;
-    if (fn_80129800((void *)fn_802E4A10(), 5) != 0) {
-        if (fn_80129800((void *)fn_802E4A10(), 6) != 0) flagsSatisfied = 1;
+    if (fn_80129800((void *)getInputNibble(), 5) != 0) {
+        if (fn_80129800((void *)getInputNibble(), 6) != 0) flagsSatisfied = 1;
     }
     if (flagsSatisfied == 0) {
         u8 *stateBase = (u8 *)gMenuScreen;
@@ -1129,7 +1129,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
     extern void fn_802556BC(void *, s32);
-    extern s32 fn_802E4A10(void);
+    extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
     extern void fn_80018B24(void);
@@ -1156,7 +1156,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     fn_8001880C();
     loadCarClassObjects();
     fn_802556BC(stack+0x320, 1);
-    *(s32 *)(stack+0x3f8) = fn_802E4A10();
+    *(s32 *)(stack+0x3f8) = getInputNibble();
     fn_8002F53C(stack+0x470, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);
     memset(stack+0x444, 0, 0x2c);
     *(void * volatile *)(stack+0x198) = arg0;

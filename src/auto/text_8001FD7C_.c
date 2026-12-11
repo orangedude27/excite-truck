@@ -1039,7 +1039,7 @@ int fn_800213DC(int keyCode) {
     /* Handles specific key presses when enabled and no blocking state is active. */
     int handled;
     if (lbl_8055D644) {
-        if (!lbl_8055D645 && !getOverlayFadeValue() && !fn_802E4A10()) {
+        if (!lbl_8055D645 && !getOverlayFadeValue() && !getInputNibble()) {
             switch (keyCode) {
                 case 0x58:
                     fn_8001FEB8();

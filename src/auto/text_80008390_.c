@@ -76,7 +76,7 @@ extern void fn_80206444(void);
 extern void Sound_start(void);
 extern s32 isInputPending(void);
 extern s32 readLatestKey(void);
-extern void fn_802E4A10(void);
+extern void getInputNibble(void);
 extern s32 fn_80137C98(void);
 extern s32 Abend_Log(void *, ...);
 extern void fn_80008F98(void);
@@ -876,7 +876,7 @@ skip16:
             var15 = readLatestKey();
             if (HomeMenu_isActive() != 0)
                 goto do_print;
-            fn_802E4A10();
+            getInputNibble();
             if (fn_80137C98() >= 0)
                 goto check54;
         do_print:

@@ -47,7 +47,7 @@ extern s32 fn_8023D1C0(void);
 extern s32 fn_8023C958(void);
 extern s32 clearIdentSlots(void);
 extern s32 fn_8023C94C(void);
-extern s32 fn_802E4A10(void);
+extern s32 getInputNibble(void);
 extern s32 fn_8023D4B8(void);
 extern s32 runSettingsAdjustMenu(void);
 extern s32 fn_80278A24(void);
@@ -164,7 +164,7 @@ void fn_80239AC0(void)
             fn_8023C94C();
             break;
         case 5:
-            fn_802E4A10();
+            getInputNibble();
             fn_8023D4B8();
             break;
         case 10:

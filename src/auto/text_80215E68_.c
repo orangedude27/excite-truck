@@ -125,7 +125,7 @@ s32 fn_80215F5C(s32 value, s32 count) {
 extern s32 gxCanvasSwitch(s32);
 extern s32 gxCanvasFillRect(s32, s32, s32, s32, s32);
 extern s32 lbl_8055FBDC;
-extern s32 fn_802E4A10(void);
+extern s32 getInputNibble(void);
 extern char lbl_8033D768[];
 extern char lbl_8033D774[];
 #define OptionOneLabel lbl_8033D768 /* "OPTION 1" */
@@ -167,7 +167,7 @@ u8 fn_80215FF4(u8 *pValue) {
     return *pValue;
 }
 
-#define getCurrentInputNibble fn_802E4A10
+#define getCurrentInputNibble getInputNibble
 #pragma scheduling invalid_target
 s32 fn_80215FFC(const void *entry) {
     /* True when the option entry is active (byte +0) and its input-type id (s32 +4)

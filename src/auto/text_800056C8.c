@@ -1708,7 +1708,7 @@ s32 fn_800074EC(s32 eventCode) {
     } else if (handlePopupEvent(eventCode) != 0) {
         result = 1;
     } else {
-        fn_802E4A10();
+        getInputNibble();
         result = fn_80137C98();
         return dispatchPlayerOverlayHandler(result, 0x3e8, eventCode);
     }
