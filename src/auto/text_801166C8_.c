@@ -461,7 +461,7 @@ void fn_80116E2C(const u8 *message) {
 
 extern u8 lbl_8041D508[];
 extern s32 (*sVideoInitCallback)(s32);
-extern s32 lbl_8055DECC;
+extern s32 sVideoInitResult;
 extern s32 lbl_8055DED0;
 /* Video/init callback registration: set/replace the active init callback and invoke it once. */
 s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
@@ -483,8 +483,8 @@ s32 registerInitCallback(s32 (*callback)(s32), s32 arg) {
     }
     result = sVideoInitCallback(arg);
     if (result != 0)
-        lbl_8055DECC = result;
-    return lbl_8055DECC != 0;
+        sVideoInitResult = result;
+    return sVideoInitResult != 0;
 }
 
 /* Convert 16-bit PCM samples to 8-bit by keeping each sample's high byte.
@@ -1234,7 +1234,7 @@ err_free_alloc:
             *(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) = 0;
             entryIndex = *(u32 *)((u8 *)allocated->field_244 + tableOffset);
             flags2 = allocated->field_24C[entryIndex];
-            if (((flags2 >> 31) || ((flags2 >> 28) & 1)) && lbl_8055DECC != 0) {
+            if (((flags2 >> 31) || ((flags2 >> 28) & 1)) && sVideoInitResult != 0) {
                 id = flags2 & 0xFFFF;
                 if (*(s32 *)(local.state + 0x14) != 0 &&
                     *(s32 *)(local.state + 0x18) != 0) {
@@ -1243,7 +1243,7 @@ err_free_alloc:
                         ((f64)*(s32 *)(local.state + 0x18) *
                          (f64)*(s32 *)(local.state + 0x2A4)));
                 }
-                if (((s32 (*)(void *, s32, s32, s32, s32, void *))lbl_8055DECC)(
+                if (((s32 (*)(void *, s32, s32, s32, s32, void *))sVideoInitResult)(
                     (allocated->field_2F0 + dstOffset), id, ((flags2 >> 27) & 8) + 8,
                     ((flags2 >> 29) & 1) + 1,
                     allocated->flags, allocated) != 0) {
