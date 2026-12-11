@@ -879,7 +879,7 @@ extern "C" char lbl_805599AC[];
 extern "C" s32 sprintfPrefixedPath(s32, s32, s32);
 /* Argument-swapping shim: calls sprintfPrefixedPath(buffer, value, flag) -- which formats value into
  * buffer when flag is zero -- and returns the resulting buffer pointer. */
-extern "C" void *fn_8012B314(s32 value, s32 buffer, s32 flag) {
+extern "C" void *buildPrefixedPath(s32 value, s32 buffer, s32 flag) {
     return (void *)sprintfPrefixedPath(buffer, value, flag);
 }
 
@@ -908,7 +908,7 @@ extern "C" void *loadResourceSetByName(const char *arg0) {
     Abend_Log(lbl_8032A960, arg0);
     index = 0;
     for (;;) {
-        node = ((void *(*)(void *, void *, s32))fn_8012B314)((void *)arg0, scratch, index);
+        node = ((void *(*)(void *, void *, s32))buildPrefixedPath)((void *)arg0, scratch, index);
         if (node == 0)
             break;
         result = loadResourceNode(node, (void *)arg0);
@@ -1731,7 +1731,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
     *(s32 *)(self + 0xBC) = 0;
     done = 0;
     do {
-        parser = ((void *(*)(void *, void *, s32))fn_8012B314)(arg1, parseBuffer,
+        parser = ((void *(*)(void *, void *, s32))buildPrefixedPath)(arg1, parseBuffer,
                                                                *(s32 *)(self + 0xBC));
         if (!parser)
             goto func_exit;
@@ -1830,7 +1830,7 @@ extern "C" s32 loadResourceFromNameList(void *request, s32 nameList, s32 arg2) {
     s32 size;
     u8 *parser;
     do {
-        parser = ((u8 *(*)(void *, void *, s32))fn_8012B314)((void *)nameList, parseBuffer,
+        parser = ((u8 *(*)(void *, void *, s32))buildPrefixedPath)((void *)nameList, parseBuffer,
                                                               *(s32 *)(req + LOAD_REQ_NAME_INDEX));
         if (!parser)
             goto func_exit;
@@ -1914,8 +1914,8 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
     s32 limit;
     u8 byte;
 
-    // Call fn_8012B314 to get parser
-    parser = fn_8012B314(arg1, (s32)sp80, *(s32 *)((u8 *)arg0 + 0xBC));
+    // Call buildPrefixedPath to get parser
+    parser = buildPrefixedPath(arg1, (s32)sp80, *(s32 *)((u8 *)arg0 + 0xBC));
 
     if (parser == NULL) {
         return;
@@ -2206,7 +2206,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
     ((void (*)(void *))fn_8012B324)(self + 0x24);
     object[0xBC / 4]++;
     do {
-        parser = ((u8 *(*)(void *, void *, s32))fn_8012B314)(self + 4, parseBuffer, object[0xBC / 4]);
+        parser = ((u8 *(*)(void *, void *, s32))buildPrefixedPath)(self + 4, parseBuffer, object[0xBC / 4]);
         if (!parser)
             return;
         done = 0;
