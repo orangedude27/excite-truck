@@ -80,7 +80,7 @@ public:
 };
 #pragma cplusplus reset
 typedef unsigned char u8;
-extern void *lbl_804349C0[];
+extern void *gAIDriverTable[];
 extern float lbl_8056223C, lbl_8055E57C;
 extern int gCarTable[];
 extern void *lbl_804349E0[];
@@ -163,7 +163,7 @@ extern float lbl_8055A488, lbl_8056215C;
 
 int fn_8019309C(void *player, int slotIndex, signed char value) {
     /* If the player registered at slotIndex is active, copy its id into that record's voice slot, store value on the player, and report success. */
-    void *rec = lbl_804349C0[slotIndex];
+    void *rec = gAIDriverTable[slotIndex];
     int applied = 0;
     if (rec != 0 && *((u8 *)rec + 0x2A4) != 0) {
         applied = 1;
@@ -177,7 +177,7 @@ u8 fn_801930DC(void *unused, int slotIndex) {
     void *entry;
 
     /* Read the +0x2FD marker of the racer registered at slotIndex, if active. */
-    entry = lbl_804349C0[slotIndex];
+    entry = gAIDriverTable[slotIndex];
     if (entry != 0 && *((u8 *)entry + 0x2A4) != 0)
         return *((u8 *)entry + 0x2FD);
     return 0;
@@ -195,14 +195,14 @@ int fn_80193110(void *record, int playerId) {
 
 /* Reset the +0x304 counter of the racer registered at slotIndex to 20, if any. */
 void resetSlotThrottleHold(void *unused, int slotIndex) {
-    void *entry = lbl_804349C0[slotIndex];
+    void *entry = gAIDriverTable[slotIndex];
     if (entry) *((unsigned char *)entry + 0x304) = 0x14;
 }
 
 #pragma dont_inline on
 void fn_8019315C(void *unused, int slotIndex) {
     /* Increment the +0x300 counter of the racer registered at slotIndex, if any. */
-    void *entry = lbl_804349C0[slotIndex];
+    void *entry = gAIDriverTable[slotIndex];
     if (entry) ++*(int *)((char *)entry + 0x300);
 }
 #pragma dont_inline reset
@@ -214,7 +214,7 @@ u8 fn_80193184(void *unused, int slotIndex) {
     void *entry;
 
     /* Read the +0x2FE byte of the racer registered at slotIndex, if one is registered. */
-    entry = lbl_804349C0[slotIndex];
+    entry = gAIDriverTable[slotIndex];
     if (entry != 0) return *((u8 *)entry + 0x2FE);
     return 0;
 }
@@ -533,7 +533,7 @@ void *destroyAIDriver(void *player, int freeFlag) {
     if (player != 0) {
         int slotIndex = *(int *)((char *)player + 0x290);
         if (slotIndex != -1000) {
-            ((int *)lbl_804349C0)[slotIndex] = 0;
+            ((int *)gAIDriverTable)[slotIndex] = 0;
         }
         lbl_8055E550 -= 1;
         if ((int)player + 0x168 != 0) {
@@ -577,7 +577,7 @@ public:
     fn_80134CD4(vehicleId, (char *)driver + 0x2AC);
 
     *(void **)((char *)driver + 0x298) = (char *)*(void **)((char *)driver + 0x294) + 0x23AC;
-    lbl_804349C0[*(int *)((char *)driver + 0x290)] = driver;
+    gAIDriverTable[*(int *)((char *)driver + 0x290)] = driver;
     obj = *(DummyClass_80193AEC **)((char *)*(void **)((char *)driver + 0x294) + 0x270);
     *(DummyClass_80193AEC **)((char *)driver + 0x28C) = obj;
     *(void **)((char *)driver + 0x164) = obj->vfunc4();
@@ -2662,7 +2662,7 @@ extern "C" void fn_8019684C(void) {
     inactive.count = 0;
     mode = fn_801796B4();
     for (i = 0; i < 8; i++) {
-        AIDriver *obj = ((AIDriver **)lbl_804349C0)[i];
+        AIDriver *obj = ((AIDriver **)gAIDriverTable)[i];
         if (obj && fn_80134A44(i) && obj->enabled) {
             if (mode || obj->inactiveFlag) inactive.entry[inactive.count++] = obj;
             else active.entry[active.count++] = obj;
@@ -3009,7 +3009,7 @@ void fn_80196DC4(void *arg0)
 /* Returns 1 when the racer registered at slotIndex is missing or inactive
  * (+0x2A4 clear) -- i.e. the slot has no live racer; 0 when one is active. */
 int fn_8019700C(int slotIndex) {
-    void *racer = lbl_804349C0[slotIndex];
+    void *racer = gAIDriverTable[slotIndex];
     int isInactive = 1;
     if (!racer)
         goto done;
@@ -3509,7 +3509,7 @@ void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
 
       fn_8019315C(o, o->targetHitId);
       i = o->targetHitId;
-      other = (AIDriver *)lbl_804349C0[i];
+      other = (AIDriver *)gAIDriverTable[i];
       lerpWidth = f31 + (((float) __fabs((double) o->targetHitOutput)) * (f30 - f31));
       special = other && (o->carIndex == other->targetHitId);
       curX = o->targetHitOffset;
@@ -3650,7 +3650,7 @@ int fn_80197FE4(void *arg0, void *arg1)
   extern float lbl_80562140;
   extern float lbl_80562290;
   extern float lbl_80562294;
-  extern void *lbl_804349C0[];
+  extern void *gAIDriverTable[];
   if (!((*((int *) (((char *) arg0) + 0x2D0))) & 4))
   {
     special = 1;
@@ -3690,7 +3690,7 @@ int fn_80197FE4(void *arg0, void *arg1)
       in_range = 1;
     }
     angle_ok = ((float) __fabs((double) projected_z)) < z_limit;
-    entry = lbl_804349C0[*((int *) (((char *) arg1) + 0x18))];
+    entry = gAIDriverTable[*((int *) (((char *) arg1) + 0x18))];
     allowed = 1;
     if (entry && (*(((unsigned char *) entry) + 0x2A5)))
     {
@@ -4183,7 +4183,7 @@ void fn_80198530(AIDriver *o)
 #pragma opt_common_subs reset
 /* If the racer registered at slotIndex is active, apply a random directional impulse to it. */
 void fn_80198E7C(int slotIndex) {
-    void *racer = lbl_804349C0[slotIndex];
+    void *racer = gAIDriverTable[slotIndex];
     if (*((u8 *)racer + 0x2A4) != 0)
         applyRandomSpinToVehicle(racer);
 }
@@ -4197,7 +4197,7 @@ void fn_80198EA0(int slotIndex) {
 
   
     typedef unsigned char u8;
-    extern void *lbl_804349C0[];
+    extern void *gAIDriverTable[];
     extern void *lbl_804349E0[];
       void applyRandomSpinToVehicle(void *);
       void fn_80128668(void *);
