@@ -1812,7 +1812,7 @@ callUpper:
     focusNextSelectableWidget(*(s32 *)((u8 *)widget + 0x2C));
     return 1;
 fallback:
-    return BaseOnMessage(widget, message);
+    return baseWidgetOnMessage(widget, message);
 }
 #pragma scheduling on
 #pragma pop
