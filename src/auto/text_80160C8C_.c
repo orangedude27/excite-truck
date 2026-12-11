@@ -1276,7 +1276,7 @@ test_loop:
 #pragma use_lmw_stmw reset
 
 extern s32 getContestSlotCount();
-extern const char lbl_8032F738[];
+extern const char sTutorialParamName[];
 
 #pragma dont_inline on
 /* Compute the total data size for all valid tutorial levels and store it in the "tutorial_level" setting. */
@@ -1296,7 +1296,7 @@ s32 findTutorialContest(s32 targetValue) {
     for (index = 0; index < getContestSlotCount(); index++) {
         item = (struct ContestEntry *)getContestSlotEntry(index);
 #pragma cplusplus on
-        if (((struct ContestParamTable *)item->table)->getInt(lbl_8032F738, -999) == targetValue) {
+        if (((struct ContestParamTable *)item->table)->getInt(sTutorialParamName, -999) == targetValue) {
             return index;
         }
 #pragma cplusplus off
@@ -1306,7 +1306,7 @@ s32 findTutorialContest(s32 targetValue) {
 
 #pragma dont_inline off
 extern s32 getContestSlotCount();
-extern const char lbl_8032F738[];
+extern const char sTutorialParamName[];
 
 int countTutorialContests(void) {
     /* Counts how many consecutive tutorial indices are valid (stops at the first invalid index). */
