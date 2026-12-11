@@ -664,7 +664,7 @@ extern "C" void *createRecordCollection(int arg0)
  * to career (loading it if a different one is active), invokes the task with
  * fn_8027B834 as its data-block callback for the given screen, then restores
  * the mode that was active on entry if the task left a different one. */
-void fn_8027DDCC(int screenIndex) {
+void runCareerScreen(int screenIndex) {
     int prevMode;
     int currentMode;
 

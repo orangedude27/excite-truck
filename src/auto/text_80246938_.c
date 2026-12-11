@@ -562,7 +562,7 @@ extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
-extern void fn_8027DDCC(int), fn_80260954(int), fn_8023BEA8(void);
+extern void runCareerScreen(int), fn_80260954(int), fn_8023BEA8(void);
 extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
 extern void openMessageDialog(void *, void *), fn_80239F74(void);
 extern s32 getCurrentIdentSlot(void);
@@ -688,9 +688,9 @@ s32 fn_80246AE8(void) {
             switch (action) {
             case -1: fn_8024CF60(); break;   /* make a new profile */
             case 0: fn_8024CFB4(); break;    /* use an existing profile */
-            case 1: fn_8027DDCC(0); break;   /* the three career screens */
-            case 2: fn_8027DDCC(1); break;
-            case 3: fn_8027DDCC(2); break;
+            case 1: runCareerScreen(0); break;   /* the three career screens */
+            case 2: runCareerScreen(1); break;
+            case 3: runCareerScreen(2); break;
             case 4: fn_80260954(0); break;   /* the two challenge screens */
             case 5: fn_80260954(1); break;
             case 6: /* head-to-head, then the warning pop-up if a pad is missing */
