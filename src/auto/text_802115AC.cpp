@@ -53,7 +53,7 @@ extern "C" void fn_8020A550(void);
 extern "C" void releaseArtSet(s32);
 extern "C" void releaseImageArt(s32);
 extern "C" void fn_80238920(void);
-extern "C" void fn_8012BF24(void *);
+extern "C" void releaseResourceSetStub(void *);
 extern "C" void destroySimpleHeap(void);
 extern "C" s32 lbl_80490528[];
 extern "C" char lbl_8033CC10[];
@@ -496,7 +496,7 @@ extern "C" void shutdownUISubsystem(int mode) {
             }
         }
         fn_80238920();
-        fn_8012BF24(lbl_8033CC10); /* "uiaction.res" */
+        releaseResourceSetStub(lbl_8033CC10); /* "uiaction.res" */
     } else {
         /* Mode 0 loaded nothing but the two blinker images. */
         releaseImageArt(s_artSets[8]); /* "blinkerlt.img" */

@@ -49,7 +49,7 @@ extern char lbl_8034D584[];
 extern char lbl_8034D528[];
 extern void freeNewArrayBlock(int);
 extern void releaseResource(void);
-extern void fn_8012BF24(void *);
+extern void releaseResourceSetStub(void *);
 #define sSampleStillInUseFmt lbl_8034D528
 #define Abend_panic Abend_Panic
 #define Resource_release(res) ((void (*)(void *))releaseResource)(res)
@@ -755,7 +755,7 @@ void Spu_shutdown(void) {
     }
     gSpuSoundSlotCount = 0;
     for (nameIndex = 0, name = lbl_804FC558; nameIndex < lbl_8055FF78; name += 0x20, nameIndex++) {
-        fn_8012BF24(name);
+        releaseResourceSetStub(name);
     }
     lbl_8055FF78 = 0;
 }

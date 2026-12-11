@@ -2534,7 +2534,7 @@ extern char lbl_8055AA68[6];
 extern s32 fn_8013181C(void *, void *, void *);
 extern void fn_80128684(void);
 extern void queueAndWaitForResourceSet(void *);
-extern void fn_8012BF24(void *);
+extern void releaseResourceSetStub(void *);
 extern void fn_80128678(void);
 /* Debug-menu callback: ask fn_8013181C for the dir/name of the selected interlude file ("intrlude.txt"), build a "%s/%s" path, load its resource set and report on the console line; the load branch is dead on this platform because fn_8013181C is a stub that always returns 0. */ void loadSelectedInterludeFile(void) {
     /* Load the selected interlude file from the debug menu: query path/name parts, build the file path, load it, and report status. */
@@ -2548,7 +2548,7 @@ extern void fn_80128678(void);
         fn_80128684();
         queueAndWaitForResourceSet(nameOut);
         fn_801C3D88(filePath);
-        fn_8012BF24(nameOut);
+        releaseResourceSetStub(nameOut);
         fn_80128678();
         sprintf(sDebugConsoleLine, stringPool + 0x52c);
     } else {

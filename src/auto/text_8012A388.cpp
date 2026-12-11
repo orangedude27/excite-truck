@@ -1437,7 +1437,7 @@ extern "C" void queueAndWaitForResourceSet(s32 resName) {
 extern "C" void releaseResourceSet(void *);
 /* Thunk: forwards a resource name to releaseResourceSet, which releases the named
  * resource (decrementing its refcount and unlinking it from the effect lists). */
-extern "C" void fn_8012BF24(void *resName) {
+extern "C" void releaseResourceSetStub(void *resName) {
     releaseResourceSet(resName);
 }
 
@@ -3458,7 +3458,7 @@ extern "C" void pumpResLoadQueue(void *arg0) {
 extern "C" void Abend_Log(const char *, ...);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
-extern "C" void fn_8012BF24(void *);
+extern "C" void releaseResourceSetStub(void *);
 extern "C" s32 fn_80128668(void *);
 extern "C" const char lbl_8032AEA8[];
 extern "C" const char lbl_8032AB9C[];
@@ -3486,7 +3486,7 @@ extern "C" void shutdownResourceSystem(void) {
     destroySharedPool();
     tocObject = gTocLibObject;
     if (tocObject != 0) {
-        fn_8012BF24((void *)lbl_8032AEA8);
+        releaseResourceSetStub((void *)lbl_8032AEA8);
         fn_80128668((void *)tocObject);
     }
     set = (ResManager *)gResourceSetList;

@@ -91,7 +91,7 @@ typedef struct {
 extern int localeLanguages[];
 extern int lbl_8055E04C;
 extern char *gLocaleInfo;
-extern int fn_8012BF24(void *);
+extern int releaseResourceSetStub(void *);
 extern int stricmp(const char *, const char *);
 void refreshMessageCache(void *arg0)
 {
@@ -307,7 +307,7 @@ void byteSwapMessageTable(unsigned char *table) {
 __declspec(section ".data") extern int sLocaleDataBlock;
 #pragma dont_inline on
 /* Release the language resource archive the Locale module has loaded, if any,
- * and mark that no language is loaded any more.  fn_8012BF24 releases a
+ * and mark that no language is loaded any more.  releaseResourceSetStub releases a
  * resource by name; the archive of language n is named by entry n of the
  * Locale language table (localeLanguages). */
 void releaseCurrentLocale(void) {
@@ -315,7 +315,7 @@ void releaseCurrentLocale(void) {
 #define sLocaleLanguages ((LocaleLanguage *)localeLanguages)
     int index = sLocaleData.language;
     if (index >= 0 && (unsigned int)index < 2) {
-        fn_8012BF24(sLocaleLanguages[index].resName);
+        releaseResourceSetStub(sLocaleLanguages[index].resName);
     }
     sLocaleData.language = -1;
 #undef sLocaleData
