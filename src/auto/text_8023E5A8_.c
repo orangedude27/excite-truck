@@ -8,7 +8,7 @@ extern unsigned char lbl_802FA280[];
 extern unsigned char lbl_80341CE4[];
 typedef unsigned char u8;
 typedef signed int s32;
-extern s32 lbl_8055F1B4;
+extern s32 gTimedActionEndMs;
 extern s32 gTimedActionStartMs;
 extern u8 lbl_8055F1BC;
 extern s32 gTickCallback;
@@ -34,7 +34,7 @@ extern void stringListDestroy(int, int);
 extern int strlen(const char *);
 extern void fn_8023F870(void);
 extern void fn_8023F874(void);
-extern int lbl_8055F1B4, gTimedActionStartMs;
+extern int gTimedActionEndMs, gTimedActionStartMs;
 extern unsigned char lbl_8055F1BC;
 extern unsigned char lbl_80341CE4[], lbl_80341CF0[];
 #pragma cplusplus on
@@ -60,7 +60,7 @@ extern "C" void fn_8023E5B4(void *arg0, int arg1) {
 
     now = KERNEL_GetTimeMs();
     gTimedActionTarget = arg0;
-    lbl_8055F1B4 = now + 0x5dc;
+    gTimedActionEndMs = now + 0x5dc;
     lbl_8055F1BC = 0;
     gTimedActionStartMs = now + 0x3e8;
     handle = (int)operatorNew(0x14, (const char *)lbl_80341CE4);
@@ -885,7 +885,7 @@ extern "C" int fn_8023F878(void) {
     /* Advance a timed action on gTimedActionTarget (v2 checks completion, v3 steps).
      * Calls optional callback gTickCallback, samples time via KERNEL_GetTimeMs, starts
      * after gTimedActionStartMs (setting lbl_8055F1BC when v2() reports done), and
-     * returns 1 once the end time lbl_8055F1B4 passes. */
+     * returns 1 once the end time gTimedActionEndMs passes. */
     class Obj {
     public:
         virtual void v0();
@@ -904,7 +904,7 @@ extern "C" int fn_8023F878(void) {
                 ((Obj *)gTimedActionTarget)->v3();
         }
     } else {
-        if (now > lbl_8055F1B4) return 1;
+        if (now > gTimedActionEndMs) return 1;
     }
     return 0;
 }
@@ -943,7 +943,7 @@ void fn_8023F9E8(void) {
     fn_80215214(choiceLabel, prompt, 0);
 }
 #pragma scheduling on
-extern s32 lbl_8055F1B4;
+extern s32 gTimedActionEndMs;
 extern s32 gTimedActionStartMs;
 extern u8 lbl_8055F1BC;
 extern s32 gTickCallback;
