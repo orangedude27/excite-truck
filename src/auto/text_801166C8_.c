@@ -9828,22 +9828,22 @@ void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 m
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void runExitCallbackGroup(s32 groupIndex) {
+/* Invoke every callback in the selected platform-exit callback group (exitCallbackGroups[groupIndex + 1]), if the group index is valid. */ void runExitCallbackGroup(s32 groupIndex) {
     /* Invoke all callbacks in the selected callback group, if the group index is valid. */
-    void *group;
-    void *entry;
+    void *groupRecord;
+    void *callbackSlot;
     s32 i;
 
     if (groupIndex >= -1 && groupIndex < 4) {
-        group = (u8 *)exitCallbackGroups + groupIndex * 0x14 + 0x14;
+        groupRecord = (u8 *)exitCallbackGroups + groupIndex * 0x14 + 0x14;
     } else {
-        group = 0;
+        groupRecord = 0;
     }
-    if (group != 0) {
-        entry = group;
-        for (i = 0; i < *(s32 *)group; i++) {
-            ((void (*)(void))*(void **) ((u8 *)entry + 4))();
-            entry = (void *)((u32)entry + 4);
+    if (groupRecord != 0) {
+        callbackSlot = groupRecord;
+        for (i = 0; i < *(s32 *)groupRecord; i++) {
+            ((void (*)(void))*(void **) ((u8 *)callbackSlot + 4))();
+            callbackSlot = (void *)((u32)callbackSlot + 4);
         }
     }
 }
