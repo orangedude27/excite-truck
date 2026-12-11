@@ -62,7 +62,7 @@ struct Manager_802917C0 {
 };
 #pragma cplusplus reset
 
-extern char lbl_804B4010[];
+extern char gSunFlareEffect[];
 extern unsigned char gLensFlareActive;
 extern float fn_801EC114(void);
 extern float fn_80291784(float, float, float, float);
@@ -171,11 +171,11 @@ void fn_802919AC(void *list) {
 }
 #pragma push
 #pragma processor 750
-/* Set up the global sun-flare settings (lbl_804B4010): read the "sun" param query's "radius" (default lbl_805644A0), register the burst texture, allocate a depth query with the fade step, and store the radius. */ void setupSunFlare(void) {
+/* Set up the global sun-flare settings (gSunFlareEffect): read the "sun" param query's "radius" (default lbl_805644A0), register the burst texture, allocate a depth query with the fade step, and store the radius. */ void setupSunFlare(void) {
 #define querySun  gSunQueryKey
 #define keyRadius lbl_8055C938
 #define kBurstTex lbl_80349158
-#define gSunFlare lbl_804B4010
+#define gSunFlare gSunFlareEffect
 #define kZero     lbl_80564484
 #define kFadeStep lbl_80564490
 #define getFloat  f8
@@ -209,7 +209,7 @@ void fn_802919AC(void *list) {
 #pragma pop
 /* Releases the texture and effect object held by the global sun/flare settings and clears their slots. */
 void fn_80291AC8(void) {
-    int *settings = (int *)&lbl_804B4010;
+    int *settings = (int *)&gSunFlareEffect;
     releaseTextureRef(settings[3]);
     {
         int effect = settings[4];
@@ -223,25 +223,25 @@ void fn_80291AC8(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling on
 /* Submit a world-space point to the debug draw list: project it through the current
- * view matrix into the shared scratch at lbl_804B4010 (using depth), test the
+ * view matrix into the shared scratch at gSunFlareEffect (using depth), test the
  * projected point against the viewport, queue it for drawing, and record the
  * on-screen result as a byte flag in the scratch. */
 void fn_80291B14(void *worldPos, float depth)
 {
   int ignored;
   signed char visible;
-  fn_802C8E70((int *) worldPos, (int *) lbl_804B4010);
-  *((float *) (lbl_804B4010 + 8)) = depth;
+  fn_802C8E70((int *) worldPos, (int *) gSunFlareEffect);
+  *((float *) (gSunFlareEffect + 8)) = depth;
   ;
   visible = 0;
-  if ((fn_802C8FF4((int *) lbl_804B4010, *((float *) (lbl_804B4010 + 0x1C))) != 0) && (fn_802D3A5C(*((int *) (lbl_804B4010 + 0x10)), (int *) lbl_804B4010) != 0))
+  if ((fn_802C8FF4((int *) gSunFlareEffect, *((float *) (gSunFlareEffect + 0x1C))) != 0) && (fn_802D3A5C(*((int *) (gSunFlareEffect + 0x10)), (int *) gSunFlareEffect) != 0))
   {
     visible = 1;
   }
-  if (lbl_804B4010)
+  if (gSunFlareEffect)
   {
   }
-      *((unsigned char *) (lbl_804B4010 + 0x14)) = visible;
+      *((unsigned char *) (gSunFlareEffect + 0x14)) = visible;
   }
 #pragma scheduling on
 #pragma opt_common_subs off
@@ -338,7 +338,7 @@ void drawFlareQuad(void *arg0, int arg1) {
         b[1] = lbl_805644BC;
         b[2] = 1.0f;
     }
-    fn_802D3BB4(*(int *)((char *)&lbl_804B4010 + 0x10), (float *)&pos, a, b, color, p[7]);
+    fn_802D3BB4(*(int *)((char *)&gSunFlareEffect + 0x10), (float *)&pos, a, b, color, p[7]);
 }
  #pragma pop
 
@@ -426,7 +426,7 @@ void drawFlareTable(void *arg0)
 #pragma dont_inline on
 void drawSunFlare(void) {
     /* Reset/close the track camera state: release resource slot [3], apply state update, then finalize. */
-    int *state = (int *)&lbl_804B4010;
+    int *state = (int *)&gSunFlareEffect;
     DrawList_beginOrthoProjection(state[3]);
     drawFlareQuad(state, 1);
     DrawList_RestoreNormalMode();
@@ -508,7 +508,7 @@ loop:
     count++;
 check:
     if (count < base[0x48]) goto loop;
-    *((char *)&lbl_804B4010 + 0x14) = 0;
+    *((char *)&gSunFlareEffect + 0x14) = 0;
 }
 /* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void drawLensFlares(void)
 {
@@ -535,11 +535,11 @@ check:
   body:
   prevViewRange = setViewRangeEnabled(0);
 
-  if (*((unsigned char *) (lbl_804B4010 + 0x14)))
+  if (*((unsigned char *) (gSunFlareEffect + 0x14)))
   {
-    fn_802D3BB0(*((int *) (lbl_804B4010 + 0x10)));
+    fn_802D3BB0(*((int *) (gSunFlareEffect + 0x10)));
   }
-  if (*((unsigned char *) (lbl_804B4010 + 0x14)))
+  if (*((unsigned char *) (gSunFlareEffect + 0x14)))
   {
     drawSunFlare();
   }
@@ -589,7 +589,7 @@ void fn_802923C4(int color) {
     /* When the lens-flare system is active, set the low 24 bits (RGB) of the
        packed color/intensity word at settings+0x18, keeping its high byte. */
     if (gLensFlareActive == 0) return;
-    settings = (unsigned int *)lbl_804B4010;
+    settings = (unsigned int *)gSunFlareEffect;
     packedColor = settings[6];
     rgb = (unsigned int)color & 0x00FFFFFF;
     settings[6] = (packedColor & 0xFF000000) | rgb;
@@ -603,7 +603,7 @@ void setSunFlareIntensity(float scale) {
 #define kZero     lbl_80564484  /* 0.0f - lower clamp for the intensity scale */
 #define kMaxAlpha lbl_8056449C  /* 255.0f - alpha byte when the scale is 1 */
     /* When the lens-flare system is active, clamp the intensity scale to [0,1], set the
-       sun-flare settings' packed word at lbl_804B4010+0x18 to alpha 255*scale (keeping
+       sun-flare settings' packed word at gSunFlareEffect+0x18 to alpha 255*scale (keeping
        its RGB), and rescale every gFlareTable entry's alpha byte by the same factor. */
     register int *settingsPtr;
     register int scaledAlpha;
@@ -614,7 +614,7 @@ void setSunFlareIntensity(float scale) {
     if (gLensFlareActive != 0) {
         clampedScale = kOne < scale ? kOne : scale;
         clampedScale = clampedScale > kZero ? clampedScale : kZero;
-        settingsPtr = (int *)&lbl_804B4010;
+        settingsPtr = (int *)&gSunFlareEffect;
         packedWord = (unsigned int)settingsPtr[6];
         packedWord &= 0xFFFFFFu;
         scaledAlpha = (int)(kMaxAlpha * clampedScale);
