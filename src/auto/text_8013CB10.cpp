@@ -1499,7 +1499,7 @@ struct TimeBonusParams {
 #pragma processor 750
 /* Constructor for one 0x12C-byte ZoneMaster item record (the table lives at owner+0xB8):
  * set the nine float timing-window fields at 0x98..0xD8 to their default durations. */
-extern "C" void *initItemRecordDefaults(void *record) {
+/* Sets the nine float timing-window fields of a ZoneMaster item record to their defaults and returns it. */ extern "C" void *initItemRecordDefaults(void *record) {
     setFloatField((u8 *)record + 0x98, 1.0f);
     setFloatField((u8 *)record + 0xA0, 1.25f);
     setFloatField((u8 *)record + 0xA8, 1.25f);
