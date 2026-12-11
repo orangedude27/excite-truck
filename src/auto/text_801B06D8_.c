@@ -25,7 +25,7 @@ extern s32 fn_80128668(void);
 void *destroyDeitySlot(void *, s32);
 extern void *constructDeitySlot(void *);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
-extern char lbl_80335BFC[];
+extern char sDeitySlotVtable[];
 extern f32 lbl_80562604;
 extern f32 s_unrankedSentinel;
 extern void *memset(void *, int, unsigned long);
@@ -1434,13 +1434,13 @@ extern void *fn_8013C9F4(s32);
 
 #pragma cplusplus on
 extern "C" void *destroyDeitySlot(void *obj, s32 deleteFlag) {
-    /* Deleting destructor: restore vtable lbl_80335BFC, destroy owned objects at +0x58 and +0x3C via virtual slot 2 (arg 1), then free when deleteFlag > 0. */
+    /* Deleting destructor: restore vtable sDeitySlotVtable, destroy owned objects at +0x58 and +0x3C via virtual slot 2 (arg 1), then free when deleteFlag > 0. */
     struct V { virtual void c(s32); };
     void *child58;
     void *child3C;
     if (obj != 0) {
         child58 = *(void **)((u8 *)obj + 0x58);
-        *(void **)obj = (void *)lbl_80335BFC;
+        *(void **)obj = (void *)sDeitySlotVtable;
         if (child58 != 0) {
             ((struct V *)child58)->c(1);
         }
@@ -1459,14 +1459,14 @@ extern "C" void *destroyDeitySlot(void *obj, s32 deleteFlag) {
 /* destroyDeitySlot stub removed for prototype fix */
 
 #pragma scheduling on
-/* Constructor for the lbl_80335BFC-vtable object: install its vtable, zero its
+/* Constructor for the sDeitySlotVtable-vtable object: install its vtable, zero its
  * +4..+0x3B state bytes and its owned child pointers (+0x3C, +0x58), initialize two
  * 0..10000 float counters (+0x40..+0x54), and set the -1 sentinels (+0x60, +0x6C)
  * and trailing float (+0x70). */
 void *constructDeitySlot(void *obj) {
     register float defaultValue = lbl_805625BC;
     register int zero = 0;
-    *(void **)obj = lbl_80335BFC;
+    *(void **)obj = sDeitySlotVtable;
     *(s32 *)((u8 *)obj + 0x40) = zero;
     *(s32 *)((u8 *)obj + 0x48) = 0x2710;
     *(float *)((u8 *)obj + 0x44) = defaultValue;
