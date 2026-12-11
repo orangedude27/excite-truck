@@ -8,7 +8,6 @@ extern void freeNewArrayBlock(void *);
 extern void fn_80128668(void *);
 #pragma small_data off
 extern char lbl_80339B90[];
-typedef struct { void *a; int b; int c; void *d; int e; int f; } S76;
 typedef struct { void *verts; int vertCount; int vertCapacity; void *idxs; int idxCount; int idxCapacity; } DrawList;
 void fn_801E7828();
 void addDrawListVertex(void *, int, int, float, float, float, float, float);
