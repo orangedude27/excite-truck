@@ -143,7 +143,7 @@ void *fn_80234CEC(void *object, int shouldDelete) {
 }
 
 #pragma scheduling invalid_target
-void fn_80234D44(int value) {
+void trackArt(int value) {
     /* Append a value to the singly linked gArt-tracker list, allocating an 8-byte node if needed. */
     int *node;
     if (value != 0) {
@@ -318,7 +318,7 @@ void *ArtSetGet(const char *resourceName) {
         Abend_Panic(tbl + 0x168, tableName);
     CatStrC_8023512C(lbl_8055B9F0, 0x80, tableName);
     ArtSet_loadPictures(artSet, tableName);
-    fn_80234D44((int)artSet);
+    trackArt((int)artSet);
     return artSet;
 }
 
