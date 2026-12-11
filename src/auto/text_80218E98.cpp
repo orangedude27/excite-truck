@@ -8725,9 +8725,9 @@ extern "C" void *destroyPictureWidget(void *self, s32 shouldDelete) {
         *(void **)self = &lbl_8033E038;
         if (*(u8 *)((u8 *)self + 0x260) != 0)
             uiContextRelease(*(void **)((u8 *)self + 0x25C));
-        void *old = *(void **)((u8 *)self + 0x244);
-        if (old != 0)
-            releaseArtSet(old);
+        void *artSet = *(void **)((u8 *)self + 0x244);
+        if (artSet != 0)
+            releaseArtSet(artSet);
         *(volatile s32 *)((u8 *)self + 0x244) = 0;
         fn_8021915C(self, 0);
         if (shouldDelete > 0)
