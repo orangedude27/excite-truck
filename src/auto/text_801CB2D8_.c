@@ -2198,12 +2198,8 @@ extern void fn_801CBD04(void *);
 extern int evaluateIntStat(int);
 extern int fn_8001C0E8(int, int);
 #pragma scheduling on
-/* Integer twin of trySetFloatStatOverride: value must beat the primary stat record (+0x0) and every set optional record (+0x8/+0xC); the primary record then stores value as its override. Returns 0 on first refusal, 1 when all accept. */ int trySetIntStatOverride(void *records, int value) {
-    /* Integer twin of trySetFloatStatOverride: `obj` holds up to three stat records, a primary
-     * one at +0x0 and two optional ones at +0x8 and +0xC.  `value` has to beat the
-     * primary record's current value, and is then stored into that record as its
-     * override; every optional record that is set has to accept `value` too.
-     * Returns 0 as soon as one of them refuses, 1 when all of them accept. */
+/* Integer twin of trySetFloatStatOverride: value must beat the primary stat record (+0x0) and every set optional record (+0x8/+0xC); the primary record then stores value as its override. Returns 0 on first refusal, 1 when all accept. */
+int trySetIntStatOverride(void *records, int value) {
 #define BeatsRecord evaluateIntStat /* (record, value): does value beat the record? */
 #define SetOverride fn_8001C0E8 /* (record, value): store value in the record */
     int record;
