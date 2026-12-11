@@ -254,20 +254,20 @@ void shutdownModPool(void) {
     byteOffset = 0;
     goto test;
 loop:
-    modPoolReleaseLoadedSlot(*(int *)((char *)gModpoolEntries + byteOffset + 12));
+    modPoolReleaseLoadedSlot(*(int *)((char *)gModpoolEntryTable + byteOffset + 12));
     byteOffset += 0x10;
     index += 1;
 test:
-    if (index < gModpoolCount)
+    if (index < gModpoolEntryCount)
         goto loop;
-    if (gModpoolCount > 0) {
+    if (gModpoolEntryCount > 0) {
         modPoolDestroy(gModelPool);
         gModelPool = 0;
-        if (gModpoolEntries != 0)
-            freeNewArrayBlock(gModpoolEntries - 0x10);
-        gModpoolEntries = 0;
+        if (gModpoolEntryTable != 0)
+            freeNewArrayBlock(gModpoolEntryTable - 0x10);
+        gModpoolEntryTable = 0;
     }
-    gModpoolCount = 0;
+    gModpoolEntryCount = 0;
     gSelectedModelIds[0x20] = 0; /* struct ModelIdList.count */
 }
 
