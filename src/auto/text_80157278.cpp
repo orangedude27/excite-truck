@@ -4745,27 +4745,31 @@ extern "C" s32 fn_80159338(void) {
     return tracker;
 }
 
-/* Reset this object's state and notify/reset its linked object if present. */
+/* Reset a bonus tracker's progress: run its own reset hook (v31), clear the
+ * main progress counter, hand the progress counted for the instance at 0x268 to
+ * pushAwardsStat once it has passed the level at 0x24C, restart the time and
+ * second counter, then ask the tracker's sound (0x278) to stop.  fn_801590A8
+ * takes the same step without the sound. */
 extern "C" void resetBonusTrackerProgress(Unk801577F0* self) {
-    f32 b;
-    f32 a;
+    f32 frameTime;
+    f32 zero;
     self->v31();
-    *(f32*)((u8*)self + 0x25c) = F32_ZERO;
+    *(f32*)((u8*)self + 0x25c) = BONUS_NONE;
     if (*(f32*)((u8*)self + 0x260) > *(f32*)((u8*)self + 0x24c)) {
-        s32 r3 = *(s32*)((u8*)self + 0x268);
-        if (r3 != 0) {
-            pushAwardsStat(r3, self->m4);
+        s32 instance = *(s32*)((u8*)self + 0x268);
+        if (instance != 0) {
+            pushAwardsStat(instance, self->m4);
         }
-        *(f32*)((u8*)self + 0x260) = F32_ZERO;
+        *(f32*)((u8*)self + 0x260) = BONUS_NONE;
     }
-    Unk801577F0* object = *(Unk801577F0**)((u8*)self + 0x278);
-    a = F32_ZERO;
-    b = lbl_8056177C;
-    *(f32*)((u8*)self + 0x264) = a;
-    *(f32*)((u8*)self + 0x258) = b;
-    if (object != 0) {
-        *(u8*)((u8*)object + 0x4A) = 1;
-        *(u8*)((u8*)object + 0x4C) = 0;
+    void* sound = *(void**)((u8*)self + 0x278);
+    zero = BONUS_NONE;
+    frameTime = FRAME_TIME;
+    *(f32*)((u8*)self + 0x264) = zero;
+    *(f32*)((u8*)self + 0x258) = frameTime;
+    if (sound != 0) {
+        *(u8*)((u8*)sound + 0x4A) = 1;
+        *(u8*)((u8*)sound + 0x4C) = 0;
     }
 }
 
