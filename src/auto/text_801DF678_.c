@@ -20,7 +20,7 @@ extern float lbl_80562C1C;
 extern float lbl_80562C3C;
 extern float lbl_80562C40;
 extern float f32Twenty;
-extern float lbl_80562C48;
+extern float f32SeedLimit;
 extern int gCarCount;
 extern float PSVECMag(void*);
 extern char lbl_8055AE2C;
@@ -390,7 +390,7 @@ struct SlipSlot {
 void resetSlipRecord(int index) {
     #define SLIP_SEED_SCALE f32Twenty /* 20.0 */
     #define SLIP_SPEED_SCALE f32Two /* 2.0 */
-    #define SLIP_SEED_LIMIT lbl_80562C48 /* 53.3333 */
+    #define SLIP_SEED_LIMIT f32SeedLimit /* 53.3333 */
     struct SlipSlot *slot = (struct SlipSlot *)((char *)gEffectManager + index * 0x1C);
     void *vehicle = ((void **)gCarTable)[index];
     float longAgo = -100.0f;
