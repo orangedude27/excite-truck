@@ -787,7 +787,7 @@ tBTM_STATUS BTM_ReadEScoLinkParms(UINT16 sco_inx, tBTM_ESCO_DATA *p_parms)
 	return BTM_WRONG_MODE;
 }
 
-tBTM_STATUS BTM_ChangeEScoLinkParms(UINT16 sco_inx,
+/* Change the packet types of a connected SCO/eSCO link: send HCI_Change_Connection_Packet_Type for SCO, or HCI_Setup_Synchronous_Connection with the requested parameters for eSCO. */ tBTM_STATUS BTM_ChangeEScoLinkParms(UINT16 sco_inx,
                                     tBTM_CHG_ESCO_PARAMS *p_parms)
 {
 	tBTM_ESCO_PARAMS *p_setup;
