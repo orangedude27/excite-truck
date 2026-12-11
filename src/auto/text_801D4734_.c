@@ -2905,17 +2905,17 @@ int fn_801D7924(int arg0, int arg1) {
 #pragma push
 #pragma scheduling invalid_target
 /* Return 1 if arg0 matches any id in arg1[0..arg2): if arg0[1] is set use morphGroupHasRegion(container, id) lookup, else compare arg0[2] directly. */
-int morphTargetCoversAnyRegion(void *arg0, int *arg1, int arg2) {
-    int *entry;
-    int idx;
+/* Return 1 if the terrain-morph target (a morph group, or else its single region id) covers any of regionIds[0..count). */ int morphTargetCoversAnyRegion(void *morphTarget, int *regionIds, int count) {
+    int *regionIdPtr;
+    int i;
 
-    entry = arg1;
-    for (idx = 0; idx < arg2; entry++, idx++) {
-        if (((int *)arg0)[1] != 0) {
-            if (morphGroupHasRegion(((int *)arg0)[1], *entry) != 0) {
+    regionIdPtr = regionIds;
+    for (i = 0; i < count; regionIdPtr++, i++) {
+        if (((int *)morphTarget)[1] != 0) {
+            if (morphGroupHasRegion(((int *)morphTarget)[1], *regionIdPtr) != 0) {
                 return 1;
             }
-        } else if (((int *)arg0)[2] == *entry) {
+        } else if (((int *)morphTarget)[2] == *regionIdPtr) {
             return 1;
         }
     }
