@@ -993,7 +993,7 @@ void fn_802AB6D0(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802AB6D4(void) {
+void drawCarEffects(void) {
     /* Draw pass for the stunt-car effect system: for each active object, render its
        air-stream trail and entry-puff quads into the current draw list. Each object's
        per-frame effect state lives in the entry at lbl_8055F928 + i*0x108. */
