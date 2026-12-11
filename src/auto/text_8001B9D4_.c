@@ -594,24 +594,24 @@ s32 statsRecordMatches(void *__restrict record, u32 key, const char *name) {
 #pragma push
 #pragma use_lmw_stmw off
 /* Search a stat slot's record list for the record matching (key, name). */
-s32 findStatRecord(s32 arg0, u32 arg1, const char *arg2, s32 arg3) {
+s32 findStatRecord(s32 slotIndex, u32 key, const char *name) {
     void *record;
     s32 offset;
     s32 index;
-    void *slot;
+    struct StatSlot *slot;
     index = 0;
     offset = 0;
     goto bottom;
 top:
-    record = (void *)(*(s32 *)slot + offset);
-    if (statsRecordMatches(record, arg1, arg2) != 0) {
+    record = (void *)(slot->records + offset);
+    if (statsRecordMatches(record, key, name) != 0) {
         return (s32)record;
     }
     offset += 0x2C;
     index++;
 bottom:
-    slot = gStatSlots[arg0];
-    if (index < *(s32 *)((u8 *)slot + 4))
+    slot = STAT_SLOTS[slotIndex];
+    if (index < slot->recordCount)
         goto top;
     return 0;
 }
