@@ -213,22 +213,22 @@ extern "C" s32 lerpColorChannel(u32 from, u32 to, f32 weight) {
 
 extern "C" s32 countNamedItems(void *container, const char *name) {
     // Count items in a virtual container whose virtual name string matches `name` (case-insensitive).
-    struct Container {
+    struct NamedItemCollection {
         virtual void *v0(s32);
-        virtual void *v1(s32);
+        virtual void *get(s32);   /* slot 1: item at index, or 0 past the end */
     };
-    struct Item {
-        virtual const char *v0();
+    struct NamedItem {
+        virtual const char *name();
     };
     s32 count = 0;
     s32 index = 0;
-    Item *item;
+    NamedItem *item;
 
 loop:
-    item = (Item *)((Container *)container)->v1(index);
+    item = (NamedItem *)((NamedItemCollection *)container)->get(index);
     if (item == 0)
         goto done;
-    if (stricmp(item->v0(), name) == 0)
+    if (stricmp(item->name(), name) == 0)
         count++;
     index++;
     goto loop;
