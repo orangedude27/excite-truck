@@ -655,7 +655,7 @@ extern "C" void drawPlayerScene(void) {
     extern void beginModelBatch(void);
     extern void submitModelBatch(void);
     extern void fn_802C7AD4(void);
-    extern void fn_801FA618(void);
+    extern void drawBatchedGobs(void);
     extern void fn_802BF508(void);
     extern void fn_802C2488(void);
     extern void fn_802B0254(void);
@@ -708,7 +708,7 @@ extern "C" void drawPlayerScene(void) {
     ((void (*)(void))DrawSceneObjects)();
     submitModelBatch();
     fn_802C7AD4();
-    fn_801FA618();
+    drawBatchedGobs();
     {
         long index;
         long i;

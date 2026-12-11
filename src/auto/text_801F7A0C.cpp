@@ -2313,7 +2313,7 @@ struct BatchedGob {
  * opens a batched submit run in the model manager, draws every node whose batch
  * flag is set at its own world matrix, then flushes the sort groups and
  * restores the cull mode. */
-extern "C" void fn_801FA618(void) {
+extern "C" void drawBatchedGobs(void) {
     u32 flags = *(u32 *)((u8 *)GetRenderState() + 0x10);
     GXCullMode cullMode = GX_CULL_BACK;
     if (flags & RENDER_FLAG_MIRROR) cullMode = GX_CULL_FRONT;
