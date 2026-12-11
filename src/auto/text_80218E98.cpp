@@ -4503,16 +4503,16 @@ typedef struct KeyPrompt {
 #define KeyHistory_Clear ClearKeyHistory  /* drop the typed-key history */
 #pragma push
 #pragma small_data off
-extern "C" void *constructKeyBindingWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+/* Construct the key-binding widget: build a menu text widget at (left, top), install the key-binding vtable, keep dialogParam at +0x26C and the watched KeyBinding at +0x270, show the binding's control name at +0x254, and refresh the bounds. */ extern "C" void *constructKeyBindingWidget(void *widget, s32 left, s32 top, s32 dialogParam, s32 binding, s32 textParam) {
     /* Initialize object, set vtable lbl_8033E8FC, store arg3/arg4, and prepare subdata. */
-    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(arg0, arg1, arg2, 0, arg5, 0, 0);
-    *(s32 *)((u8 *)arg0 + 0x26C) = arg3;
-    *(void **)arg0 = lbl_8033E8FC;
-    *(s32 *)((u8 *)arg0 + 0x270) = arg4;
-    writeControlBindingText((u8 *)arg0 + 0x254, 0x18, arg4);
-    addWidgetNotifyData(arg0, 0, (void *)arg4, 0x10);
-    updateWidgetBounds(arg0);
-    return arg0;
+    ((void *(*)(void *, s32, s32, s32, s32, s32, s32))constructMenuTextWidget)(widget, left, top, 0, textParam, 0, 0);
+    *(s32 *)((u8 *)widget + 0x26C) = dialogParam;
+    *(void **)widget = lbl_8033E8FC;
+    *(s32 *)((u8 *)widget + 0x270) = binding;
+    writeControlBindingText((u8 *)widget + 0x254, 0x18, binding);
+    addWidgetNotifyData(widget, 0, (void *)binding, 0x10);
+    updateWidgetBounds(widget);
+    return widget;
 }
 #pragma pop
 /* Refreshes the key-binding field's display name from its stored control id and marks it changed when active. */
