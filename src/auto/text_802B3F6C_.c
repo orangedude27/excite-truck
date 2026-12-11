@@ -8,7 +8,7 @@ extern void freeNewArrayBlock(int);
 extern void destroySkagBlock(void *);
 extern int fn_802B40B0(int, int);
 extern unsigned short lbl_8055F9CC;
-extern int fn_802B3FC4(void *);
+extern int isSkagbagItem(void *);
 extern int lbl_8055CE00;
 __declspec(section ".sdata") extern int lbl_8055CE00;
 extern int gSkagbagTables[128];
@@ -96,7 +96,7 @@ extern char lbl_8055CDF8[];
 __declspec(section ".sdata") extern char lbl_8055CDF8[];
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_802B3FC4(void *item) {
+extern "C" int isSkagbagItem(void *item) {
     /* RealName: UMatItem_IsSkagbag (returns nonzero if the item's name is "skagbag"). */
     class UMatNamedItem {
     public:
@@ -117,7 +117,7 @@ void fn_802B4004(void) {
 #pragma dont_inline on
 extern "C" void *findSkagbagRadItem(void *arg0) {
     /* Find the first list element whose name matches lbl_8055CDF8 (via
-     * fn_802B3FC4) and whose check(&lbl_8055CE00 "rad") returns 1. */
+     * isSkagbagItem) and whose check(&lbl_8055CE00 "rad") returns 1. */
     class Object {
     public:
         virtual void f0();
@@ -158,7 +158,7 @@ extern "C" void *findSkagbagRadItem(void *arg0) {
 
     goto get_next;
 check:
-    if (fn_802B3FC4(p) != 0) {
+    if (isSkagbagItem(p) != 0) {
         if (((Object *)p)->check(&lbl_8055CE00) == 1)
             goto done;
     }
@@ -359,7 +359,7 @@ void fn_802B40F8(void)
     __repair_phase_k = 0;
     while ((m = (void *) VT(list, 24)(list, (void *) __repair_phase_k)) != NULL)
     {
-      if (fn_802B3FC4(m) != 0)
+      if (isSkagbagItem(m) != 0)
       {
         sz = VT(m, 7)(m, &lbl_8055CE00);
         if (((((double) sz) > (0 - 1)) && (((unsigned) sz) < 0x80)) && (sz != 1))
