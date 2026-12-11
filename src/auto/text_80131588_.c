@@ -947,7 +947,7 @@ struct Unk80132AE4Value {
 };
 
 #pragma cplusplus on
-extern "C" unsigned long long fn_80132A48(void *arg0, s32 arg1, void *arg2) {
+extern "C" unsigned long long getValueTableValue64(void *arg0, s32 arg1, void *arg2) {
     /* Return a 64-bit value for a keyed element, or copy the fallback value when the element is unavailable. */
     class Dummy {
     public:
