@@ -493,7 +493,7 @@ float fn_801725C8(float arg0) {
 #pragma dont_inline reset
 
 /* Compare two objects by dot product of their vectors at +0x118, weighted with object A's threshold at +0x25D4 and lbl_8043038C coefficients, returning 2/1/0 by threshold bands. */
-int fn_80172624(void *arg0, int arg1) {
+int rateTruckDirectionMatch(void *arg0, int arg1) {
       extern void *getRegisteredObject();
   extern float PSQUATMultiply(void *, void *);
     extern float lbl_8043038C[];
@@ -2615,7 +2615,7 @@ void fn_80176040(char *self, int a, int b)
     {
       a = b;
     }
-    n = fn_80172624((void *) a, c);
+    n = rateTruckDirectionMatch((void *) a, c);
     o = *((char **) (self + 0x128));
     zero = lbl_80561AC0;
     *((float *) (o + 0x180)) = zero;
