@@ -2043,27 +2043,28 @@ extern "C" void fn_801FA0B0(void **head) {
     *head = 0;
 }
 
-extern "C" void destroyStageSoundList(void **arg0) {
-    /* Destroy and free a linked list: for each node, delete its owned object
-     * at +0x10 via virtual next(1), clear the pointer, free the node, then
-     * clear the head. Nodes are linked through +0x14. */
-    struct Item {
-        virtual void next(s32);
+extern "C" void destroyStageSoundList(void **listHead) {
+    /* Tear down the stage's sound-entry list: for each node, delete its Sound3D
+     * at +0x10 through the vtable's first slot (the destructor) with delete flag
+     * 1 so the sound frees itself, clear the slot, free the node with the global
+     * operator delete (fn_80128668), then clear the head. Nodes chain via +0x14. */
+    struct Sound {
+        virtual void release(s32 deleteSound);
     };
-    void *node = *arg0;
+    void *node = *listHead;
     while (node != 0) {
         void *next = *(void **)((u8 *)node + 0x14);
         if (node != 0) {
-            void *obj = *(void **)((u8 *)node + 0x10);
-            if (obj != 0 && obj != 0) {
-                ((Item *)obj)->next(1);
+            void *sound = *(void **)((u8 *)node + 0x10);
+            if (sound != 0 && sound != 0) {
+                ((Sound *)sound)->release(1);
             }
             *(void **)((u8 *)node + 0x10) = 0;
             ((void (*)(void *))fn_80128668)(node);
         }
         node = next;
     }
-    *arg0 = 0;
+    *listHead = 0;
 }
 
 extern void* staticGobList;
