@@ -2525,7 +2525,7 @@ void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
 /* Destroys this object: installs its vtable pair, clears the active state pointer, frees
  * the owned field at +0x20, resets the embedded 3-word list at +0x40, and optionally
  * frees the object itself when arg1 > 0. */
-void *fn_80283938(void *self, int shouldFree) {
+void *destroyUiListState(void *self, int shouldFree) {
     void *base;
     void *next;
     void *ownedField;

@@ -189,8 +189,8 @@ void fn_80287764(int userData) { fn_80286A34(userData - 4); }
 /* Callback wrapper: forward to startScoreUpTally with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_8028776C(int userData) { startScoreUpTally(userData - 4); }
 
-/* Callback wrapper: forward to fn_80283938 with the pointer backed up to its enclosing structure (userData - 4). */
-void fn_80287774(int userData) { fn_80283938(userData - 4); }
+/* Callback wrapper: forward to destroyUiListState with the pointer backed up to its enclosing structure (userData - 4). */
+void fn_80287774(int userData) { destroyUiListState(userData - 4); }
 
 void fn_8028777C(void) {
     /* Empty placeholder invoked first in the main subsystem init sequence (initGameSubsystems); no work to do. */
