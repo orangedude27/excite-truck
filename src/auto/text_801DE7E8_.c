@@ -487,10 +487,10 @@ int fn_801DF060(void) {
     return (int)(bits >> 31);
 }
 
-int tryShowPopup(int popupId, int arg1) {
+/* Tries to show popup 7 or 8 when allowed (single player, no popup active, and either always-shown or not yet seen); delegates to showPopup and returns 1 on success, else 0. */ int tryShowPopup(int popupId, int playSound) {
     /* Attempts to show popup 7 or 8 when allowed; delegates to showPopup and returns 1 on success. */
     if ((unsigned int)(popupId - 7) <= 1U && GetRacerCount() == 1 && gPopupId == 0 && (((unsigned char *)gPopupTable)[popupId * 0x1C] != 0 || !(gPopupsSeen & (1 << popupId)))) {
-        showPopup(popupId, arg1);
+        showPopup(popupId, playSound);
         return 1;
     }
     return 0;
