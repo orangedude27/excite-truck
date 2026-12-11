@@ -987,6 +987,7 @@ void recordSeedContestResults(void) {
 #define ATTR_CONTEST_NAME ((const char *)&lbl_80347A5C) /* "contest_name" */
 #define ATTR_NAME ((const char *)&lbl_8055C758)         /* "name" */
 #define ATTR_NAME_DEFAULT ((const char *)&lbl_8055C770) /* "" */
+#define ATTR_PASSING_GRADE ((char *)&lbl_80347BD0)     /* "passing_grade" */
 
 extern char lbl_80347A50[];
 /* Type name of the goal nodes inside an "event_path" object. */
