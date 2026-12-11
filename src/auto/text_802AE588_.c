@@ -16,7 +16,7 @@ extern double fabs(double);
 extern void *findGridCell();
 extern void fn_802AFE64(int *, short, short, short, short, int, int, int, float, int);
 extern void fn_802AFEA4(int *, short);
-extern int fn_802AFEC0(int);
+extern int allocWaveTableSlot(int);
 extern int fn_802AFF54(void *);
 extern int fn_802AFF5C(int *, int);
 extern void fn_802AFF6C(void *);
@@ -1110,7 +1110,7 @@ loop_119:
                     spE4 = temp_r6_5;
                     spE8 = temp_r5_7;
                     spEC = temp_r4_13;
-                    temp_r3_12 = (u16 *)fn_802AFEC0(temp_r15);
+                    temp_r3_12 = (u16 *)allocWaveTableSlot(temp_r15);
                     temp_r4_14 = temp_r15 + 1;
                     temp_r5_8 = temp_r4_14 * 4;
                     temp_r6_6 = temp_r4_14 * 2;
@@ -1214,7 +1214,7 @@ void fn_802AFEA4(int *list, short size) {
 /* Compute a bucketed slot from the count: uses the float exponent for counts >= 2
  * to index lbl_804BDFF0, offsets from the base in gWaveTableWorkspace, fills (count+1)*8
  * bytes with 0xFF, and returns the slot pointer. */
-int fn_802AFEC0(int count) {
+int allocWaveTableSlot(int count) {
     float countAsFloat;
     int bucketIndex;
     int slotPtr;
