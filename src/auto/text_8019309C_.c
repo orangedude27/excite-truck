@@ -3254,7 +3254,7 @@ float fn_801973FC(float *arg0, float *arg1, void *arg2) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern float lbl_80562270,lbl_80562274,lbl_80562278;
-extern void fn_80198488(void *);
+extern void handleSlotCountOverflow(void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -3265,7 +3265,7 @@ void fn_8019743C(AIDriver *o, void *arg1) {
     int decay=1, active=0, fw, sw, md;
     if(o->secondarySide.active || o->primarySide.active) active=1;
     if(active) {
-        fn_80198488(o);
+        handleSlotCountOverflow(o);
         if(o->primarySide.active) {
             { float a=o->primarySide.data.vel; float m=lbl_8056215C*a; float pos=m+o->primarySide.data.pos; float margin=lbl_805621DC+lbl_8055A488; float pp=o->baseHeight+pos; limit=margin+pp; }
             f=o->leftBound;
@@ -3814,7 +3814,7 @@ void fn_801981A0(void *arg0, void *arg1) {
 #pragma pop
 /* If the combined slot counts exceed the limit in +0x2F4, pick a fallback index
    from the primary (+0x74/+0x90) or secondary (+0x9C/+0xB8) side and apply it. */
-void fn_80198488(void *arg0) {
+void handleSlotCountOverflow(void *arg0) {
     int isPrimaryZero;
     int selectedIndex;
     int secondaryIndex;
