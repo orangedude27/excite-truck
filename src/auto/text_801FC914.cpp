@@ -139,7 +139,7 @@ void fn_801FF3AC(void*, float);
     void fn_801FF1C4(void*, int, int);
     void fn_801FF6A4(void*);
     void MlistAddDrawEntry(int, void*);
-    void fn_801FF2B8(void*, int, int);
+    void addLargeDronePathSegment(void*, int, int);
     void fn_801FF0D4(void*);
     void fn_801FEF80(void*);
           void* fn_801FCA14(void*, int);
@@ -667,7 +667,6 @@ extern "C" void fn_801FD320(void *arg0, float t)
   float m22 = one - sum2;
   float m12 = yz - xw;
   *((float *) (((char *) arg0) + 0xC)) = m00;
-  *((float *) (((char *) arg0) + 0x1C)) = m11;
   float m21 = yz + xw;
   float yw = y2 * w;
   float xz = x * z2;
@@ -677,6 +676,16 @@ extern "C" void fn_801FD320(void *arg0, float t)
   float m14 = xz - yw;
   float m18 = xy - zw;
   float m10 = xy + zw;
+  *((float *) (((char *) arg0) + (0x1C & 0xFFFFu))) = m11;
+  if (1)
+  {
+  }
+  if (1)
+  {
+  }
+  if (1)
+  {
+  }
   *((float *) (((char *) arg0) + 0x28)) = m12;
   *((float *) (((char *) arg0) + 0x24)) = m24;
   *((float *) (((char *) arg0) + 0x18)) = m18;
@@ -1581,7 +1590,7 @@ found:
         *(void **)((char *)holder + 4) = manager;
         MlistAddDrawEntry(drawList, manager);
     }
-    fn_801FF2B8(*(void **)((char *)holder + 4), start, end);
+    addLargeDronePathSegment(*(void **)((char *)holder + 4), start, end);
 }
 #pragma pop
 /* Construction callback for fn_8002F53C's pool: zero each element's first two words (its list links). */
@@ -1693,7 +1702,7 @@ extern "C" void fn_801FF260(void *obj) {
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
 extern "C" int fn_801FF2B0(void) { return 3; }
 
-extern "C" void fn_801FF2B8(void* manager, int record, int name) {
+extern "C" void addLargeDronePathSegment(void* manager, int record, int name) {
  // Append a drone path segment to a DroneManager: build the next segment of its
  // list from the spawn record, file it under its name in the manager's pool
  // table, and count it.  Past 64 segments the game logs the limit overflow and
