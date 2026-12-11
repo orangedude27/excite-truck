@@ -3479,23 +3479,23 @@ extern "C" s32 fn_8012C4E4(void *ownerPtr, void *onRelease, s32 releaseArg) {
 extern "C" void shutdownResourceSystem(void) {
     /* Resource subsystem shutdown: destroy the TOC/async managers, release the
      * TOC resource, then report any resource sets still loaded as fatal. */
-    ResManager *set;
-    s32 tocObject;
+    ResManager *remainingSet;
+    s32 tocLibObject;
 
     destroyResTocManager();
     destroySharedPool();
-    tocObject = gTocLibObject;
-    if (tocObject != 0) {
+    tocLibObject = gTocLibObject;
+    if (tocLibObject != 0) {
         releaseResourceSetStub((void *)sTocResName);
-        fn_80128668((void *)tocObject);
+        fn_80128668((void *)tocLibObject);
     }
-    set = (ResManager *)gResourceSetList;
+    remainingSet = (ResManager *)gResourceSetList;
     gTocLibObject = 0;
     gResourceSystemActive = 0;
-    if (set != NULL) {
-        while (set != NULL) {
-            Abend_Log(sSetNeverUnloadedMsg, (void *)set, set->useCount);
-            set = set->next;
+    if (remainingSet != NULL) {
+        while (remainingSet != NULL) {
+            Abend_Log(sSetNeverUnloadedMsg, (void *)remainingSet, remainingSet->useCount);
+            remainingSet = remainingSet->next;
         }
         Abend_Panic(sSetsRemainLoadedMsg);
     }
