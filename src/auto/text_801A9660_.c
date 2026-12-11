@@ -2244,7 +2244,7 @@ void fn_801AD7A4(void *object, void *unused, void *eventData, int slotIndex) {
 }
 /* Forward the event to fn_801AC0A0; if the target is a vehicle object (fourcc CAR/PCAR/ACAR/NCAR),
  * notify the embedded listener at +0x23C with the vehicle's record index at +0x1EC. */
-void fn_801AD7C4(void *arg0, float *arg1, float *arg2, int arg3, void *arg4) {
+void postObstacleEventForVehicle(void *arg0, float *arg1, float *arg2, int arg3, void *arg4) {
     void *object = arg4;
     fn_801AC0A0(arg0, arg1, arg2, arg3, (int)object);
     if (object != 0) {

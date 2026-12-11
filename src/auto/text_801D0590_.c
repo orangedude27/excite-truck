@@ -255,7 +255,7 @@ extern "C" void fn_801D0934(void *notifier) {
 #pragma cplusplus on
 /* Notify every listener in the second listener list (lbl_8043870C): call virtual
  * slot 2 of each entry's dispatch sub-object with the notifier's own sub-object
- * and the vehicle's slot in the per-object table.  fn_801AD7C4 does this for a
+ * and the vehicle's slot in the per-object table.  postObstacleEventForVehicle does this for a
  * truck whose scene-object tag is one of the four soevent vehicles, passing its
  * own +0x23C sub-object and the object's record index (+0x1EC).  This is the
  * third of the four walkers of this list -- fn_801D08C0, fn_801D0934, this one
