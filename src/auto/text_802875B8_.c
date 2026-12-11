@@ -377,7 +377,7 @@ void fn_8028797C(void) {
     CarSnapshotPool_rebuild(); updateModelGroupMovement(); fn_80298160(); fn_80288A20(); fn_802A1794();
     fn_8028A92C(); fn_8028CF64(); fn_80297980(); fn_80294CC4(); WaterPool_StepAll();
     updateEffectRecords(); fn_80292698(); fn_802A0B50(); fn_802A4C60(); readFrameTime();
-    fn_802AB628(); sortCarsByPlayerDistance(); fn_802887EC(); fn_802885C0();
+    updateStuntCarEffects(); sortCarsByPlayerDistance(); fn_802887EC(); fn_802885C0();
 }
 
 /* Runs shutdown/cleanup steps for this subsystem; mode 1 only does a conditional part. */

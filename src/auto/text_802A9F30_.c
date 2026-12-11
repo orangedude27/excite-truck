@@ -952,7 +952,7 @@ void fn_802AB5B8(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802AB628(float deltaTime) {
+void updateStuntCarEffects(float deltaTime) {
     /* Per-frame update for each active object: for each index, run AA1D0 setup
        (index), then update entry at lbl_8055F928 + i*0x108 via AA25C/AA9D4/AAC80
        with the object returned by GetCarSnapshot(i). */
