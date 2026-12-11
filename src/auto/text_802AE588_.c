@@ -145,7 +145,7 @@ extern void setDrawListColor(int);
 extern void setLightAmbientColor(int);
 extern void fn_802C10C4(void);
 extern char isSoftWaterMapPresent(void);
-extern void fn_802BF40C(void);
+extern void shutdownWaterSystem(void);
 extern void fn_802C2410(void);
 extern void fn_802BDC60(void);
 extern void fn_802B9D08(void);
@@ -343,7 +343,7 @@ void fn_802AE9D0(void) {
     lbl_8055CD78 = (void *)-1;
     fn_802C10C4();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)
-        fn_802BF40C();
+        shutdownWaterSystem();
     fn_802C2410();
     fn_802BDC60();
     fn_802B9D08();

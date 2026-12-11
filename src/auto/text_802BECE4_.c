@@ -339,7 +339,7 @@ void fn_802BF160(void)
 }
 
 #pragma cplusplus on
-extern "C" void fn_802BF40C(void) {
+extern "C" void shutdownWaterSystem(void) {
     /* Tear down all active water instances (virtual destroy), clear the instance
      * table/count, and release the cached water asset handle if valid. */
     class Obj {
