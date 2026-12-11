@@ -21,7 +21,7 @@ extern void fn_80128658(void *);
 extern unsigned int computeCRC32(void *, int);
 extern void *nandBeginWrite(int, void *, int);
 extern int getMemCardSaveImageSize(void);
-extern int fn_802E721C(unsigned int, unsigned int, int);
+extern int findMemCardChunk(unsigned int, unsigned int, int);
 extern int rmemcardReadFile(void *, void *, int);
 extern unsigned int lbl_8034D7B0[];
 void fn_802E6B50(void) {
@@ -168,7 +168,7 @@ int fn_802E6CA8(void)
         i = 0;
         goto first_check;
         first_body:
-        if (fn_802E721C(*((unsigned int *) (descIt + 0)), *((unsigned int *) (descIt + 4)), *((int *) (descIt + 8))) < 0)
+        if (findMemCardChunk(*((unsigned int *) (descIt + 0)), *((unsigned int *) (descIt + 4)), *((int *) (descIt + 8))) < 0)
         {
           success = 0;
         }
@@ -187,7 +187,7 @@ int fn_802E6CA8(void)
           i = 0;
           goto second_check;
           second_body:
-          __repair_phase_i = fn_802E721C(*((unsigned int *) (descIt + 0)), *((unsigned int *) (descIt + 4)), *((int *) (descIt + 8)));
+          __repair_phase_i = findMemCardChunk(*((unsigned int *) (descIt + 0)), *((unsigned int *) (descIt + 4)), *((int *) (descIt + 8)));
 
           if (__repair_phase_i >= 0)
           {
@@ -349,7 +349,7 @@ int getMemCardSaveImageSize(void) {
     return (total + 0x1FFF) & 0xFFFFE000;
 }
 /* Finds the index of a memcard record matching (arg0,arg1,arg2); logs and returns -1 on mismatch. */
-/* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int fn_802E721C(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
+/* Find the index of the memory-card chunk entry matching (chunkId, chunkFormat, chunkSize); if the id matches but the format or size differs, log a "bad chunk format" message and return -1. */ int findMemCardChunk(unsigned int chunkId, unsigned int chunkFormat, int chunkSize) {
     unsigned char *chunkEntry = gMemCardChunkTable;
     int chunkCount = gMemCardChunkCount;
     int chunkIndex = 0;
