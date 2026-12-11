@@ -144,7 +144,7 @@ extern "C" void fn_801A5300(void *self, void **newSubobject) {
 }
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *destroyTruckObject(void *self, int shouldDelete) {
+/* Destructor for the truck object: reset its vtable, destroy the subobject at +0x270C, chain to the car-object destructor, and optionally delete this object. */ extern "C" void *destroyTruckObject(void *truck, int shouldDelete) {
     /* Destructor for the object owning the subobject at +0x270C: reset its vtable,
        detach and destroy the subobject, clear the pointer, chain to the base
        destructor, and optionally delete this object. */
@@ -160,21 +160,21 @@ extern "C" void *destroyTruckObject(void *self, int shouldDelete) {
         virtual void f7();
         virtual void f8();
     };
-    void *subObject;
-    if (self != 0) {
-        *(void **)self = &lbl_80333C48;
-        fn_80265D3C(self);
-        subObject = *(void **)((char *)self + 0x270C);
-        ((Obj *)subObject)->f8();
-        subObject = *(void **)((char *)self + 0x270C);
-        if (subObject != 0)
-            ((Obj *)subObject)->f0(1);
-        *(void **)((char *)self + 0x270C) = 0;
-        destroyCarObject(self, 0);
+    void *sub;
+    if (truck != 0) {
+        *(void **)truck = &lbl_80333C48;
+        fn_80265D3C(truck);
+        sub = *(void **)((char *)truck + 0x270C);
+        ((Obj *)sub)->f8();
+        sub = *(void **)((char *)truck + 0x270C);
+        if (sub != 0)
+            ((Obj *)sub)->f0(1);
+        *(void **)((char *)truck + 0x270C) = 0;
+        destroyCarObject(truck, 0);
         if (shouldDelete > 0)
-            fn_80128668(self);
+            fn_80128668(truck);
     }
-    return self;
+    return truck;
 }
 #pragma scheduling on
 #pragma pop
