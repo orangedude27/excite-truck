@@ -72,7 +72,7 @@ void fn_802A71C4(void *);
 s32 fn_802A711C(void *, f32, f32, f32);
 void fn_802A5CA4();
 void fn_802A5A38(void);
-void fn_802A6790(void *);
+void generateParticlePoints(void *);
 extern s32 gSnowSystem;
 extern s32 gRainSystem;
 extern f32 lbl_8055F8A0;
@@ -863,7 +863,7 @@ void fn_802A5C1C(void *emitter) {
     *(f32 *)((u8 *)emitter + 0x18) = zero;
     *(f32 *)((u8 *)emitter + 0x14) = zero;
     fn_802A6234(emitter);
-    fn_802A6790(emitter);
+    generateParticlePoints(emitter);
 }
 #pragma opt_propagation reset
 extern f32 lbl_8056488C;
@@ -874,7 +874,7 @@ extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void fn_802A6470(void *, f32 *, f32 *, f32);
 extern void fn_802A6838(void *);
 extern void fn_802A6408(void *);
-extern void fn_802A6790(void *);
+extern void generateParticlePoints(void *);
 #pragma scheduling invalid_target
 void fn_802A5CA4(void *arg0)
 {
@@ -971,7 +971,7 @@ void fn_802A5CA4(void *arg0)
   }
   else
   {
-    fn_802A6790(obj);
+    generateParticlePoints(obj);
   }
   obj->pos[0] = ((f32 *)w.matrix)[9]; obj->pos[1] = ((f32 *)w.matrix)[10]; obj->pos[2] = ((f32 *)w.matrix)[11];
   obj->axis[0] = ((f32 *)w.matrix)[6];
@@ -1191,7 +1191,7 @@ void fn_802A6758(void *arg0, f32 *arg1) {
 }
 #pragma push
 #pragma processor 750
-void fn_802A6790(void *arg0) {
+void generateParticlePoints(void *arg0) {
     f32 values[3];
     f32 first;
     f32 scaled;
