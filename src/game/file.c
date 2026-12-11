@@ -306,10 +306,9 @@ extern "C" void readFileLoop(s32, const char *, s32 *);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Read up to *countPtr bytes from the file handle's stream into buffer, looping until the request is filled or the stream ends; write the total bytes read (or a negative read error) back through countPtr. */ void readFileLoop(s32 fileId, const char *buffer, s32 *countPtr) {
-    /* Reads up to *arg2 bytes into arg1 from the file handle's stream, updating *arg2 with bytes read or a negative error. */
-    class V {
+    class FileStream {
     public:
-        virtual s32 f0(const char *, s32);
+        virtual s32 read(const char *, s32);
     };
     s32 fileEntry;
     s32 bytesToRead;
@@ -322,7 +321,7 @@ extern "C" void readFileLoop(s32, const char *, s32 *);
     bytesRead = 0;
     while (bytesToRead > 0) {
         stream = *(s32 *)(fileEntry + 0x24);
-        justRead = ((V *)stream)->f0(buffer, bytesToRead - bytesRead);
+        justRead = ((FileStream *)stream)->read(buffer, bytesToRead - bytesRead);
         if (justRead < 0) {
             bytesRead = justRead;
             break;
