@@ -323,24 +323,24 @@ extern "C" int Prepare__Q46nw4hbm3snd6detail9WsdPlayerFPCviiPCQ56nw4hbm3snd6deta
     return 1;
 }
 #pragma pop
-extern "C" int Start__Q46nw4hbm3snd6detail9WsdPlayerFv(void* arg0) {
+extern "C" int Start__Q46nw4hbm3snd6detail9WsdPlayerFv(void* player) {
     /* Start the WSD player if prepared (+0x1E): insert its list node (+0x14) at
      * the front of the WSD player list (lbl_8041D4C4), snapshot the
      * EmissionManager tick (+0x6C32) to +0x1C, and mark the player started
      * (+0x1F). Returns 1 on success, 0 if not prepared. */
-    if (*((unsigned char*)arg0 + 0x1E) == 0)
+    if (*((unsigned char*)player + 0x1E) == 0)
         return 0;
 
     register char* iterator = lbl_8041D4C4 + 4;
-    if (arg0 == 0)
+    if (player == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327CAC, 0x233, lbl_80327C88);
 
     char* slot = iterator;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(
-        lbl_8041D4C4, (void**)&slot, (char*)arg0 + 0x14);
-    *((unsigned char*)arg0 + 0x1C) =
+        lbl_8041D4C4, (void**)&slot, (char*)player + 0x14);
+    *((unsigned char*)player + 0x1C) =
         *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
-    *((unsigned char*)arg0 + 0x1F) = 1;
+    *((unsigned char*)player + 0x1F) = 1;
     return 1;
 }
 
