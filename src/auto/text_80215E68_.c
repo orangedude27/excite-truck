@@ -25,7 +25,7 @@ extern u32 sWindowGroupTable[16];
 extern s32 DrawList_beginFrame(void);
 extern s32 fn_80216244(void);
 extern s32 sScreenWidth, sScreenHeight;
-extern void fn_802184D0(void);
+extern void updateActiveUiWidgets(void);
 extern void UiMenu_RenderChildren(void *);
 extern void fn_80230B5C(void *);
 extern void fn_8023108C(s32);
@@ -300,7 +300,7 @@ s32 fn_80216244(void)
     {
       if (1)
       {
-        ((void (*)(void *)) fn_802184D0)((void *) (*p));
+        ((void (*)(void *)) updateActiveUiWidgets)((void *) (*p));
       }
     }
   }

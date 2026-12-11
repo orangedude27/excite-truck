@@ -1195,7 +1195,7 @@ extern float uiMenuZero;
 /* Update every active widget in a UI menu group: a widget counts as active when
  * it is shown or its off timer has run out, and active widgets get their v9
  * callback. */
-extern "C" void fn_802184D0(void *group) {
+extern "C" void updateActiveUiWidgets(void *group) {
     float threshold = 0.0f;
     char *cursor;
     int i;
