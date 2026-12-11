@@ -23,7 +23,7 @@ extern const s32 sSoundTable[39];
 extern void freeNewArrayBlock(s32);
 extern void fn_80128668(void*);
 extern void __array_delete(void*, void*, s32, s32);
-extern void* fn_801B3BD4(void*, s32);
+extern void* destroyCollisionSoundSlot(void*, s32);
 extern s32 createSound3D();
 extern s32 lbl_80335DAC[3];
 extern f32 lbl_80562624;
@@ -505,7 +505,7 @@ void fn_801B3B28(void) {
 #pragma scheduling invalid_target
 /* Initialize this object, including the pool at offset 0x2FC and its subsystems. */
 void *fn_801B3B70(void *self) {
-    fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, fn_801B3BD4, 0x2C, 0x10);
+    fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, destroyCollisionSoundSlot, 0x2C, 0x10);
     buildSoundPools(self);
     fn_801B4204(self);
     fn_801B42D0(self);
@@ -513,7 +513,7 @@ void *fn_801B3B70(void *self) {
 }
 #pragma scheduling reset
 /* Destroys the object, releases its owned child at offset 0x1C, and optionally frees it. */
-void* fn_801B3BD4(void* obj, s32 shouldFree) {
+void* destroyCollisionSoundSlot(void* obj, s32 shouldFree) {
     if (obj != NULL) {
         if (obj != NULL) {
             void* ownedChild = *(void**)((u8*)obj + 0x1C);
@@ -574,7 +574,7 @@ void* fn_801B3D24(void* obj, s32 shouldFree) {
             freeNewArrayBlock(*slot);
             slot += 3;
         }
-        __array_delete((u8*)obj + 0x2FC, (void*)fn_801B3BD4, 0x2C, 0x10);
+        __array_delete((u8*)obj + 0x2FC, (void*)destroyCollisionSoundSlot, 0x2C, 0x10);
         if (shouldFree > 0) {
             fn_80128668(obj);
         }
