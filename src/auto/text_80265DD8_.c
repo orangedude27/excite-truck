@@ -1835,34 +1835,37 @@ void fn_80268D94(void) {
 }
 
 void Camera_InitMode20Transform(void) {
-    /* Query the current position on resource lbl_80563C28, fall back to the object's context value at +0x1C when absent, forward it to fn_80268BD4 with sMode20Transform/lbl_80563C9C, then release and destroy the query object. */
+    /* Build the mode-20 camera transform: sample the camera path at the current
+     * distance, fall back to the path's first node when the sample has none, hand
+     * node/fraction/view angle to the transform builder fn_80268BD4, then release
+     * the sampler's sample buffer and destroy it. */
     #pragma scheduling invalid_target
-    struct Result {
-        int value;
+    struct Sample {
+        int node;
         float fraction;
-        int mode;
+        int tag;
         int padding;
-    } result;
-    struct Object {
+    } sample;
+    struct LineSampler {
         char pad2c[0x2C];
-        void *context;
+        void *path;
         char pad30[0x20];
-        int resource;
+        int sampleBuffer;
         int field54;
         int field58;
-    } object;
+    } sampler;
 
-    initLineSampler(&object, 0, 0);
-    samplePathAtDistance((int *)&result, &object, fn_80134E34(lbl_80563C28));
-    if (result.value == 0) {
-        result.value = *(int *)((char *)object.context + 0x1C);
+    initLineSampler(&sampler, 0, 0);
+    samplePathAtDistance((int *)&sample, &sampler, fn_80134E34(lbl_80563C28));
+    if (sample.node == 0) {
+        sample.node = *(int *)((char *)sampler.path + 0x1C);
     }
-    fn_80268BD4(sMode20Transform, result.value, result.fraction, lbl_80563C9C);
-    if (object.resource != 0) {
-        ((void (*)(int))freeNewArrayBlock)(object.resource);
+    fn_80268BD4(sMode20Transform, sample.node, sample.fraction, lbl_80563C9C);
+    if (sampler.sampleBuffer != 0) {
+        ((void (*)(int))freeNewArrayBlock)(sampler.sampleBuffer);
     }
-    object.resource = 0;
-    fn_8013530C(&object, 0);
+    sampler.sampleBuffer = 0;
+    fn_8013530C(&sampler, 0);
 }
 
 #pragma push
