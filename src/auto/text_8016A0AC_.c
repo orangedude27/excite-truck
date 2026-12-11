@@ -469,7 +469,7 @@ s32 fn_8016A878(const char* name) {
 extern "C" s32 fn_8016A8F8(void* alarm) {
     void* obj;
     Entry28* entry;
-    volatile Ctr804302F0* vc;
+    volatile ModelEntryPool* vc;
     u8* d;
     u8* s;
     s32 sj;
