@@ -26,7 +26,7 @@ extern s32 lbl_8041E140_s32[];
 extern char gMemDebugStrings[];
 extern char lbl_8032A068[];
 extern char lbl_8032A074[];
-extern char lbl_8041E160[];
+extern char gHeapRingSecondary[];
 extern s32 gHeapPendingSize;
 extern s32 gHeapReadyFlag;
 extern s32 lbl_8055DF94;
@@ -81,7 +81,7 @@ int initHeapManager(void) {
     #define heapReadyFlag     gHeapReadyFlag
     #define heapPendingSize   gHeapPendingSize
     #define heapRingPrimary   gHeapRingPrimary
-    #define heapRingSecondary lbl_8041E160
+    #define heapRingSecondary gHeapRingSecondary
     #define heapBufferHandle  lbl_8055DF94
     s32 mem1Base, mem2Base, mem1Size, mem2Size;
     /* Start the heap manager, mark it ready, and seed the MEM1/MEM2 ring buffers
@@ -111,7 +111,7 @@ extern void fn_80128710(void);
    release callback on the primary buffer handle, then clear buffer globals. */
 void fn_801282A0(void) {
 #define heapRingPrimary   gHeapRingPrimary
-#define heapRingSecondary lbl_8041E160
+#define heapRingSecondary gHeapRingSecondary
 #define heapBufferHandle  lbl_8055DF94
 #define heapStateFlag     gHeapReadyFlag
     MemDumpRing(&heapRingPrimary);
@@ -142,16 +142,16 @@ void fn_801282EC(s32 size) {
 void fn_801282F4(void) {
     /* Select the secondary heap ring (lbl_8055DF81 = 1) when its size word is positive.
        The bit trick (-v & ~v) >> 31 is 1 exactly when v > 0. */
-    s32 secondarySize = ((s32 *)lbl_8041E160)[2];
+    s32 secondarySize = ((s32 *)gHeapRingSecondary)[2];
     lbl_8055DF81 = (u32)((-secondarySize) & ~secondarySize) >> 31;
 }
 
 #define heapRingPrimary   gHeapRingPrimary
-#define heapRingSecondary lbl_8041E160
+#define heapRingSecondary gHeapRingSecondary
 /* Bytes currently allocated from the primary (0) or secondary (1) heap ring, else 0. */
 s32 fn_80128314(s32 ringIndex) {
     if (ringIndex == 0) return ((s32 *)gHeapRingPrimary)[1];
-    if (ringIndex == 1) return ((s32 *)lbl_8041E160)[1];
+    if (ringIndex == 1) return ((s32 *)gHeapRingSecondary)[1];
     return 0;
 }
 
