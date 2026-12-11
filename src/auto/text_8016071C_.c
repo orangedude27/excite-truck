@@ -4,7 +4,7 @@
 extern void *activeGradeHandler;
 extern int gradeBounds[5];
 extern int getRankOverride(void);
-extern int fn_8001D9B4(int *, int);
+extern int findIndexWithinLimit(int *, int);
 extern int getArrayElement(void *, int);
 extern int defaultGradeBounds[5];
 extern const char gradeScheduleStrings[];
@@ -189,7 +189,7 @@ int getStatTableValue(int index) {
     int index;
     int *bounds;
     if (activeGradeHandler != 0)
-        return fn_8001D9B4((int *)activeGradeHandler, value);
+        return findIndexWithinLimit((int *)activeGradeHandler, value);
     bounds = gradeBounds;
     for (index = 0; index < 5; index++) {
         int bound = *bounds++;

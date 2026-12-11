@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055C790;
-extern void fn_8001D9B4(void *);
+extern void findIndexWithinLimit(void *);
 extern void *getContestSlotEntry(int);
 extern void fn_80007FF0(int);
 extern char lbl_80347DE8[];
@@ -375,9 +375,9 @@ extern "C" int fn_8027D858(void *obj) {
     return -1;
 }
 #pragma cplusplus off
-/* Effect method: forward the embedded bounds array at +0x14 to fn_8001D9B4 (which resolves the first slot whose value is within the limit passed through in r4). */
+/* Effect method: forward the embedded bounds array at +0x14 to findIndexWithinLimit (which resolves the first slot whose value is within the limit passed through in r4). */
 void fn_8027D880(void *effect) {
-    fn_8001D9B4((char *)effect + 0x14);
+    findIndexWithinLimit((char *)effect + 0x14);
 }
 
 extern void getArrayElement(void *);
