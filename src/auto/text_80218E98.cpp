@@ -1809,7 +1809,7 @@ callLower:
     UiGroup_FocusPreviousWidget(*(s32 *)((u8 *)widget + 0x2C));
     return 1;
 callUpper:
-    SelectNextWidget(*(s32 *)((u8 *)widget + 0x2C));
+    focusNextSelectableWidget(*(s32 *)((u8 *)widget + 0x2C));
     return 1;
 fallback:
     return BaseOnMessage(widget, message);
