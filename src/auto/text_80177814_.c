@@ -32,7 +32,7 @@ extern float lbl_80430700[];
 extern float lbl_80561B48;
 void fn_802E8518(int arg0);
 extern int lbl_8055E3C0;
-extern unsigned char lbl_8055E3BD;
+extern unsigned char physicsReadyFlag;
 int isReplayPlayback(void);
 extern int cameraSetWantedSubject(int, int);
 int fn_8018FD38(void);
@@ -153,13 +153,13 @@ void updateSoundInitState(void) {
     }
     switch (lbl_8055E3C0) {
     case 1:
-        if (lbl_8055E3BD == 0) {
+        if (physicsReadyFlag == 0) {
             fn_80177A18();
         }
-        lbl_8055E3BD = 1;
+        physicsReadyFlag = 1;
         break;
     case 2:
-        lbl_8055E3BD = 0;
+        physicsReadyFlag = 0;
         break;
     default:
         break;
@@ -365,7 +365,7 @@ void fn_80177F40(void)
   fn_80176A6C();
   updateSoundInitState();
   {
-    int f = lbl_8055E3BD;
+    int f = physicsReadyFlag;
     f = (-f | f) >> 31;
     lbl_8055E458 = (void *) ((((int) lbl_8055E458) + 1) & ~f);
   }
@@ -373,13 +373,13 @@ void fn_80177F40(void)
   lbl_8055E45D = lbl_8055E45C;
   lbl_8055E45F = lbl_8055E45E;
   expireReplayHistory(0, lbl_8055E45C);
-  saved = lbl_8055E3BD;
+  saved = physicsReadyFlag;
   active = isTileCaptureActive();
   if (active != 0)
   {
-    lbl_8055E3BD = 1;
+    physicsReadyFlag = 1;
   }
-  flag = lbl_8055E3BD;
+  flag = physicsReadyFlag;
   *((int *) (base + 0x2E0)) = 0;
   fn_80265D84();
   updateGreenFlag();
@@ -478,7 +478,7 @@ void fn_80177F40(void)
   fn_801279D0();
   if (active != 0)
   {
-    lbl_8055E3BD = saved;
+    physicsReadyFlag = saved;
   }
 }
 #pragma pop
@@ -848,13 +848,13 @@ int fn_801787B4(void *arg0)
             var = lbl_80561B5C + scale;
         }
         vi = (s32)var;
-        if (lbl_8055E3BD == 0) {
+        if (physicsReadyFlag == 0) {
             animLerpFraction += (float)w / (float)(vi < 1 ? 1 : vi);
         }
         ip = (s32)animLerpFraction;
         animLerpFraction -= (float)ip;
         *((u8 *)p + 0x14) = 1;
-        return lbl_8055E3BD ? 1 : ip;
+        return physicsReadyFlag ? 1 : ip;
     }
     animLerpFraction = animLerpBase;
     flag = ((s_optionFlags & 1) != 0 && (s_optionFlags & 0x600) != 0) ? 1 : 0;
@@ -865,7 +865,7 @@ int fn_801787B4(void *arg0)
     result = 1;
     state = getGameFlowState();
     r28 = 1;
-    if (lbl_8055E3BD == 0 && state == 1) {
+    if (physicsReadyFlag == 0 && state == 1) {
         r28 = 0;
     }
     if (state == 0) {

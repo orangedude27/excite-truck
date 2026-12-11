@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 extern u8 lbl_804303C8[12];
-extern char lbl_8055E3BD;
+extern char physicsReadyFlag;
 extern void *lbl_8055A2F0;
 extern s32 lbl_8055E3D8;
 extern f32 lbl_8055A3A0;
@@ -129,7 +129,7 @@ typedef struct FadeState {
 #define FADE_MODE_DONE  3 /* faded out, request applied */
 #define sFadeState      lbl_80430558 /* the module's one FadeState */
 #define fader           (*(FadeState *)sFadeState) /* ... reached by field name */
-#define sPhysicsFlag    lbl_8055E3BD /* physics module is up (isPhysicsReady); picks the fader's time base */
+#define sPhysicsFlag    physicsReadyFlag /* physics module is up (isPhysicsReady); picks the fader's time base */
 #define sFrameCount     gFrameCount /* global frame/tick counter */
 #define FADE_FULL       0xFF         /* alpha at the end of the ramp == fully faded */
 #define FADE_FROZEN     0xFA         /* alpha an outgoing fade is held at while the Home menu is open */
@@ -194,7 +194,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   ((u32 *) (base + 0x18))[4] = p4;
   strcpy(((char *) base) + 0x30, arg1);
   sPhysicsState = zero;
-  lbl_8055E3BD = one;
+  physicsReadyFlag = one;
   lbl_8055E3C0 = zero;
   lbl_8055E3D4 = zero;
   sPostRacePhysicsPending = zero;
@@ -685,10 +685,10 @@ void Sound_start(void) {
     fn_8013A208();
 }
 
-extern char lbl_8055E3BD;
+extern char physicsReadyFlag;
 /* Returns the global physics flag (set when physics is set up) that gates fader/restart handling. */
 char isPhysicsReady(void) {
-    return lbl_8055E3BD;
+    return physicsReadyFlag;
 }
 
 extern void* lbl_8055A2F0;
