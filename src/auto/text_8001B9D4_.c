@@ -266,10 +266,10 @@ s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *pla
 }
 
 void fn_8001BBB8(void) {
-    /* Tail-call the contest-score ranking helper: fn_8001CF8C finds the contest's
+    /* Tail-call the contest-score ranking helper: getContestRankIndex finds the contest's
      * StatRecord and returns the insert/rank index for the incoming key and score
      * (5 when the contest has no record). Args pass through in r3-r6 and f1. */
-#define rankContestScore fn_8001CF8C
+#define rankContestScore getContestRankIndex
     rankContestScore();
 #undef rankContestScore
 }
@@ -1150,7 +1150,7 @@ s32 findContestRankInsertIndex(void *record, s32 contestIdx, s32 key, f32 score)
     return i;
 }
 #pragma pop
-int fn_8001CF8C(arg0, arg1, arg2, arg3, arg4)
+int getContestRankIndex(arg0, arg1, arg2, arg3, arg4)
 s32 arg0, arg1, arg2, arg3;
 double arg4;
 {
