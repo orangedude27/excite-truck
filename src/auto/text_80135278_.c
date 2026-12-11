@@ -1056,7 +1056,7 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
  * samplers).  Returns 0 when the follower has no current path (unk_4) or that
  * path has no node array (+0x1C).  updateWrongWayFlag calls it every frame with a
  * vehicle's vector and 4.44444 to count how long it is driven the wrong way. */
-s32 fn_801366C0(Unk_80135278 *follower, WorldVec *vec, float backAmount) {
+s32 vecPointsBackwardsAlongPath(Unk_80135278 *follower, WorldVec *vec, float backAmount) {
     if (follower->unk_4 == 0 || *(s32 *)(follower->unk_2c + 0x1C) == 0)
         return 0;
     return (vec->x * follower->unk_10 + vec->z * follower->unk_14) < -backAmount;

@@ -763,7 +763,7 @@ void setFlagBits(s32 *flags, s32 mask, s32 enable) {
 extern const f32 lbl_805625F8;
 extern double lbl_805625E8;
 extern f32 lbl_805625FC;
-extern s32 fn_801366C0(s32,s32,f32);
+extern s32 vecPointsBackwardsAlongPath(s32,s32,f32);
 extern void setFlagBits(s32*,s32,s32);
 extern s32 fn_8026A27C(s32);
 extern void applyTrackSelectionDelta(s32, s32);
@@ -783,7 +783,7 @@ void updateWrongWayFlag(void *vehicle) {
     s32 pathFollower = *(s32 *)((u8 *)vehicle + 0x58);
     s32 wrongWay;
 
-    if (fn_801366C0(pathFollower, vectorBase + 0x118, lbl_805625F8)) {
+    if (vecPointsBackwardsAlongPath(pathFollower, vectorBase + 0x118, lbl_805625F8)) {
         base->wrongWayFrames += 1;
     } else {
         base->wrongWayFrames = 0;
