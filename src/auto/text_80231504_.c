@@ -84,9 +84,6 @@ enum {
     GTEX_MSG_NO_RESOURCE = 0x190    /* the texture could not be registered */
 };
 
-/* Its own symbol inside that string block. */
-#define gTexMsgFontGone lbl_803404FC /* gText: font %s gone but not forgotten */
-
 /* A loaded 'GETX' font block, as handed back by the archive manager.
  * records and texture are stored in the file as offsets from the block and are
  * turned into pointers the first time the block is loaded (see loadFontTexture). */
