@@ -534,14 +534,17 @@ s32 fn_8024EBE4(s32 self) {
 }
 
 #pragma cplusplus on
-class Dummy_8024EC3C {
+// View of the entry-list object at gMenuScreen+0xD0 used by the menu gate below.
+class MenuEntryListObj {
 public:
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
-    virtual void d4(); virtual int f5(int);
+    virtual void d4(); virtual int isEntryAvailable(int); // slot 0x1C
 };
 #pragma cplusplus on
-/* Gate check: returns 1 when required mode flags are set or the current object's
- * callback accepts; otherwise performs the fallback transition and returns 0. */
+/* Menu action gate (items1[22] callback): returns 1 (allowed) when both required
+ * input action fields (5 and 6) are held, or when the entry list at gMenuScreen+0xD0
+ * reports the cursor entry (gMenuScreen+0x2C) available via its slot 0x1C query;
+ * otherwise rejects with a deny sound and returns 0. */
 extern "C" s32 checkMenuActionAllowed(void) {
     extern unsigned int gMenuScreen;
     extern s32 readPadField(void *, int);
@@ -556,7 +559,7 @@ extern "C" s32 checkMenuActionAllowed(void) {
         u8 *stateBase = (u8 *)gMenuScreen;
         void *targetObject = *(void **)(stateBase + 0xD0);
         s32 callbackArg = *(s32 *)(stateBase + 0x2C);
-        if (((Dummy_8024EC3C *)targetObject)->f5(callbackArg) == 0) goto do_fallback;
+        if (((MenuEntryListObj *)targetObject)->isEntryAvailable(callbackArg) == 0) goto do_fallback;
     }
     return 1;
 do_fallback:
