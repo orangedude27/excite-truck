@@ -292,7 +292,7 @@ DECL_SECTION(".sdata") extern const char strVolume[];
 extern float fVolumeDefault;
 extern void *getValueFile(const char *);
 extern void releaseValueFile(void *);
-extern void fn_802E58B8(int);
+extern void queueSndResourceDirectory(int);
 extern int strcmp(const char *, const char *);
 #pragma push
 #pragma cplusplus on
@@ -354,7 +354,7 @@ copy_done:
     } else {
         Abend_Panic(strCantGetSoundsVal);
     }
-    fn_802E58B8(directory);
+    queueSndResourceDirectory(directory);
 }
 #pragma cplusplus reset
 #pragma pop

@@ -639,7 +639,7 @@ int Spu_CacheVoiceObject(void) {
  * which holds the resource-directory names currently being played. */
 #define SFX_NAME_SLOT_SIZE 0x20
 
-/* forEachResourceEntry resource-directory callback used by fn_802E58B8: allocate a voice
+/* forEachResourceEntry resource-directory callback used by queueSndResourceDirectory: allocate a voice
  * object for every loaded entry of the directory, whatever its type. It is a
  * plain tail call to Spu_CacheVoiceObject, so the entry pointer still in r3 reaches
  * fn_802E5AE8 and the allocate/continue result flows back to forEachResourceEntry, which
@@ -670,7 +670,7 @@ int Spu_CacheSfx0Voices(void *entry, int dataTag) {
  * resource system, then walk the directory's loaded entries and allocate a
  * voice object for every one of them (fn_802E589C), stopping at the first
  * failure. Spu_QueueSfxDirectory is the same thing restricted to 'SFX0' entries. */
-/* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void fn_802E58B8(unsigned char *dirName) {
+/* Queue a resource directory to play: copy its name into the next slot of the sound-name queue, request it from the resource system, then allocate a voice object for every loaded entry of the directory, stopping at the first failure. */ void queueSndResourceDirectory(unsigned char *dirName) {
     const unsigned char *src = dirName;
     int remaining;
     unsigned char *slot;
