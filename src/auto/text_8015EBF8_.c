@@ -50,7 +50,7 @@ void fn_8015EC50(unsigned short *out, void *stream) {
 #define TUBE_TAG 0x54554245          /* little-endian fourcc "TUBE" */
 #define TUBE_COUNT_LIMIT 1000
 #define TUBE_VALUE_LIMIT lbl_805617D0 /* 0.9f */
-int fn_8015ECC0(void *tube)
+int isUsableTube(void *tube)
 {
   /* True when a candidate scene object is a usable "TUBE": its count is below the
      limit, its tag fourcc is TUBE, and the referenced matrix element is large enough. */
@@ -346,7 +346,7 @@ int fn_8015F148(void **arg0, int arg1) {
             for (childIndex = 0, childOffset = 0; childIndex < group[0]; childOffset += 4, childIndex++) {
                 node = *(void **)((char *)((void **)group)[1] + childOffset);
                 candidate = *(void **)((char *)node + 0x3C);
-                if (fn_8015ECC0(candidate))
+                if (isUsableTube(candidate))
                     validCount++;
             }
         }
@@ -421,7 +421,7 @@ void fillTubeParamEntry(void *out, void * __restrict candidate)
 void fillTubeParamEntry();
 extern f64 mslSqrt(f32, f32, f32);
 void fn_8015EC50(unsigned short *, void *);
-int fn_8015ECC0(void *);
+int isUsableTube(void *);
 void fillTubeParamEntry(void *, void *);
 #pragma scheduling invalid_target
 /* Collects valid tube-related entries from a list of node groups into the global entry buffer. */
@@ -440,7 +440,7 @@ void fillTubeParamEntry(void *, void *);
             for (childIndex = 0, childOffset = 0; childIndex < group[0]; childOffset += 4, childIndex++) {
                 void *node = *(void **)((char *)((void **)group)[1] + childOffset);
                 candidate = *(void **)((char *)node + 0x3C);
-                if (fn_8015ECC0(candidate)) {
+                if (isUsableTube(candidate)) {
                     int entryIndex;
                     void *entryArray;
                     volatile int *entryRecord = (volatile int *)lbl_8055E29C;
