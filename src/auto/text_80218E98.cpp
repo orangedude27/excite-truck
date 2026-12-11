@@ -167,7 +167,7 @@ extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" u8 lbl_8055EFBC;
 extern "C" char lbl_8055B8A4[4];
 extern "C" s32 countArtSetEntries(s32);
-extern "C" void fn_80227044(void *, f32, f32, f32);
+extern "C" void applyPictureEulerRotation(void *, f32, f32, f32);
 
 extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
 extern f32 lbl_805634E4;
@@ -8697,7 +8697,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     memcpy(&z, arg + 0xAC, 4);
     f32 lim = *(f32 *)s_floatEpsilon;
     if (! (lim >= (f32)__fabs((double)x)) || ! (lim >= (f32)__fabs((double)y)) || ! (lim >= (f32)__fabs((double)z)))
-        fn_80227044(self, x, y, z);
+        applyPictureEulerRotation(self, x, y, z);
     return self;
 }
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
@@ -8757,7 +8757,7 @@ extern "C" void drawPictureWidget(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-extern "C" void fn_80227044(void *arg0, f32 x, f32 y, f32 z) {
+extern "C" void applyPictureEulerRotation(void *arg0, f32 x, f32 y, f32 z) {
     f32 result[11];
     f32 scaled[3];
     *(u8 *)((u8 *)arg0 + 0x260) = 1;
