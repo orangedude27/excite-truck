@@ -556,12 +556,12 @@ int applyAudioHookState(int arg0) {
     return 0;
 }
 
-int handleVolumeMenuEvent(int event, int param) {
+/* Volume-menu callback: on back/exit (0x58/0xD) with selection 2, enter game state 0x18 and install the applyAudioHookState AXFX hook; otherwise re-enter state 1 with the game-loop menu params when audio hooks are enabled, or re-apply the current state. */ int handleVolumeMenuEvent(int menuSelection, int msg) {
     /* Handle a UI/menu event: for event 2 with param 0x58 or 0x0D, switch to
      * state 0x18 and install AXFX hook applyAudioHookState, returning 1; otherwise
      * apply state 1 with callbacks handleGameLoopMenuConfirm/callGameStateHandler when gAudioHooksEnabled
      * is set, or restore gGameStateIndex, and return whether event is 5. */
-    if (event == 2 && (param == 0x58 || param == 0xd)) {
+    if (menuSelection == 2 && (msg == 0x58 || msg == 0xd)) {
         ((void (*)(int))setActiveGameState)(0x18);
         AXFXSetHooks_80210950((void *)applyAudioHookState, 0);
         return 1;
@@ -572,7 +572,7 @@ int handleVolumeMenuEvent(int event, int param) {
     } else {
         ((void (*)(int))setActiveGameState)(gGameStateIndex);
     }
-    return event == 5;
+    return menuSelection == 5;
 }
 
 extern int fn_80137C98(int);
