@@ -112,32 +112,34 @@ void *fn_8027D304(void *arg0, int arg1) {
 }
 
 void resetContainerEntries(void *);
-/* Destructor-like: set vtable, tear down base/effects array at +0x18/+0x24, optionally delete, and return this. */
-void *destroyEffectGroupEntry(void *thisPtr, int deleteFlags) {
-    struct Local {
-        void *vtable;
-        char pad[0x14];
-        int field_18;
-        int field_1C;
-        int field_20;
+/* Deleting destructor of one 0x1F4-byte effect-group entry (vtable lbl_80347CC0):
+ * resets the embedded effects, deletes its 6 nw4r::ef::Effect elements at +0x24,
+ * clears the entry's state fields, and optionally frees the entry itself. */
+void *destroyEffectGroupEntry(void *self, int deleteFlags) {
+    struct EffectGroupEntry {
+        void *vtable;         /* +0x00 */
+        char pad04[0x14];     /* +0x04: active flag and padding */
+        void **effectArray;   /* +0x18: the 6 embedded elements at +0x24 */
+        int effectCount;      /* +0x1C */
+        int effectCapacity;   /* +0x20 */
     };
-    struct Local *obj = (struct Local *)thisPtr;
-    if (thisPtr != 0) {
-        obj->vtable = lbl_80347CC0;
-        resetContainerEntries(obj);
-        if (&obj->field_18 != 0) {
-            __array_delete((char *)obj + 0x24, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
-            if (&obj->field_18 != 0) {
-                obj->field_18 = 0;
-                obj->field_1C = 0;
-                obj->field_20 = 0;
+    struct EffectGroupEntry *entry = (struct EffectGroupEntry *)self;
+    if (self != 0) {
+        entry->vtable = lbl_80347CC0;
+        resetContainerEntries(entry);
+        if (&entry->effectArray != 0) {
+            __array_delete((char *)entry + 0x24, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
+            if (&entry->effectArray != 0) {
+                entry->effectArray = 0;
+                entry->effectCount = 0;
+                entry->effectCapacity = 0;
             }
         }
         if (deleteFlags > 0) {
-            ((void (*)(void *))fn_80128668)(obj);
+            ((void (*)(void *))fn_80128668)(entry);
         }
     }
-    return obj;
+    return entry;
 }
 
 /* Destroys this nw4r::ef::Effect instance and optionally frees its storage. */
