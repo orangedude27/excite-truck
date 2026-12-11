@@ -137,7 +137,7 @@ extern int lbl_8055D3E0;
 extern int getInputNibble(void);
 extern void *sActiveGameState;
 extern int gGameStateIndex;
-extern int lbl_8055D3E4;
+extern int gLastInputNibble;
 extern char gGameModeTable[];
 void setActiveGameState(int arg0) {
     /* Switch active state: save previous state for certain indices, run exit/enter callbacks from state table, and record current tick. */
@@ -153,7 +153,7 @@ void setActiveGameState(int arg0) {
         callback = *(void (**)(void))((char *)sActiveGameState + 0xC);
         if (callback != 0) callback();
     }
-    lbl_8055D3E4 = getInputNibble();
+    gLastInputNibble = getInputNibble();
 }
 
 int fn_80129374(int, int);
@@ -598,7 +598,7 @@ void dispatchGameLoopKey(int key, int inputNibble) {
     playerIndex = fn_80137C98(inputNibble);
     if (playerIndex < 0) goto done;
     if (handlePopupEvent(key) != 0) goto done;
-    if (fn_8000AD84() != 0 && inputNibble != lbl_8055D3E4) goto done;
+    if (fn_8000AD84() != 0 && inputNibble != gLastInputNibble) goto done;
 
     eventFilter = *(int (**)(int))((char *)sActiveGameState + 4);
     if (eventFilter != 0 && eventFilter(key) != 0) goto done;
@@ -748,7 +748,7 @@ void GameLoop_handleHomeAndKeys(void) {
 #define gLastHomeState  lbl_8055D3ED
 #define gGameStateTable gGameModeTable
 #define gCurrentState   sActiveGameState
-#define gLastStateTick  lbl_8055D3E4
+#define gLastStateTick  gLastInputNibble
     int homeState;
     int value;
     int key;
