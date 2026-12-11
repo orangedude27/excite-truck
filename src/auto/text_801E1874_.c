@@ -91,7 +91,7 @@ typedef struct Sound {
 } Sound;
 
 /* The level's rain-and-thunder sound state.  fn_801E1E30 starts it from the
- * weather's lightning flag, fn_801E1D38 loads the two sounds and fn_801E1D9C
+ * weather's lightning flag, fn_801E1D38 loads the two sounds and releaseWeatherSounds
  * hands them back; stepWeatherSounds steps it once a frame while `mode` is up, and
  * applyWeatherCarFloats hands the rained-off loudness at +0x04 to the tracks. */
 typedef struct WeatherSound {
@@ -250,7 +250,7 @@ void fn_801E1D38(void) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_common_subs off
-extern "C" void fn_801E1D9C(void) {
+extern "C" void releaseWeatherSounds(void) {
     /* Release the level's rain and thunder sounds: destroy each Sound object
      * via its deleting virtual destructor and clear its slot in the
      * WeatherSound so it cannot be released a second time. */

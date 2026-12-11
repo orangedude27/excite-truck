@@ -1311,7 +1311,7 @@ void fn_801791A4(void) {
 
 #pragma cplusplus on
 extern "C" void fn_801B537C(long (*)(void *));
-extern "C" void fn_801E1D9C(void);
+extern "C" void releaseWeatherSounds(void);
 extern "C" void fn_8026785C(void);
 extern "C" void fn_8017D334(void);
 extern "C" void fn_80128658(int);
@@ -1361,7 +1361,7 @@ extern "C" void fn_801D0CFC(void);
     /* Global shutdown/teardown: stops subsystems, frees arrays/objects, and clears related globals. */
     fn_80177A18();
     fn_801B537C(fn_80178C4C);
-    fn_801E1D9C(); fn_8026785C(); fn_8017D334();
+    releaseWeatherSounds(); fn_8026785C(); fn_8017D334();
     fn_80128658(gameStateBlock);
     gameStateBlock = 0;
     elementIndex = 0;
