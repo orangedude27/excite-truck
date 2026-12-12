@@ -1626,7 +1626,7 @@ float fn_802BAD90(float degrees) {
 
 #pragma cplusplus on
 extern "C" void fn_802BAE30(void *);
-/* Allocate gTreeShadowListPool: a 0x10-byte TreeShadowListPool header plus entryCount
+/* Allocate the tree-shadow-list pool: a 0x10-byte TreeShadowListPool header plus entryCount
  * initialized 0x44-byte entries (constructed by fn_802BAE30), tagged "treeshdwlst". */
 extern "C" void createTreeShadowListPool(s32 entryCount) {
     void *pool = operatorNew(0x10, lbl_8034A9F4);
