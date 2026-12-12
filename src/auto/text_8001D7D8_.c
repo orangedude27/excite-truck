@@ -12,8 +12,8 @@ int strcmp(const char *, const char *);
    0-based index, or -1 when the name is not one of the five grades. */
 int getGradeIndex(char *gradeName) {
 #pragma scheduling invalid_target
-    extern char *lbl_802ED818[];
-    char **gradeNameEntry = lbl_802ED818;
+    extern char *gradeNames[];
+    char **gradeNameEntry = gradeNames;
     int gradeIndex = 0;
     do {
         if ((*gradeNameEntry != 0) && (strcmp(*gradeNameEntry, gradeName) == 0)) return gradeIndex;
@@ -46,7 +46,7 @@ void fn_8001D8B4(int *arg0, void *arg1, int arg2) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
     struct Obj { void **vtable; };
-    extern char *lbl_802ED818[];
+    extern char *gradeNames[];
     extern char lbl_802FDB44[];
     extern char lbl_802FDB54[];
     struct Obj *obj = (struct Obj *)arg1;
@@ -57,14 +57,14 @@ void fn_8001D8B4(int *arg0, void *arg1, int arg2) {
     name = ((char *(*)(void *, char *, char *))obj->vtable[6])(
         arg1, lbl_802FDB44, lbl_802FDB54);
     for (i = 0; i < 5; i++) {
-        if (stricmp(lbl_802ED818[i], name) == 0)
+        if (stricmp(gradeNames[i], name) == 0)
             arg0[5] = i;
     }
     if (arg0[5] == -1)
         arg0[5] = 2;
     {
         int *dst = &arg0[5];
-        char **src = &lbl_802ED818[5];
+        char **src = &gradeNames[5];
         while (i-- > 0) {
             *dst = ((int (*)(void *, char *, int))obj->vtable[8])(
                 arg1, *src, -1);
