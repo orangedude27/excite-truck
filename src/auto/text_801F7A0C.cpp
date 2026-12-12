@@ -1741,10 +1741,11 @@ extern "C" void destroyPlacedObjectChildren(F92Obj *parent) {
     }
 }
 #pragma scheduling on
-/* Destroy every placed object on the list whose head is *list: an object first
- * loses the child chain hanging off its +0x24 link (destroyPlacedObjectChildren), then itself,
- * and the list head is cleared once the walk is done. */
-extern "C" void destroyPlacedObjectList(F92Node **list) {
+/* Destroy every placed object on the list whose head is *listHead: each object
+ * first loses the child chain hanging off its +0x24 link
+ * (destroyPlacedObjectChildren), then the object itself, and the list head is
+ * cleared once the walk is done. Called on static-object subsystem shutdown. */
+extern "C" void destroyPlacedObjectList(F92Node **listHead) {
     /* A placed object keeps its dispatch table at +0x108; MWCC reaches it through
      * a base class of that size, whose first declared virtual is the table's slot
      * 8 - the destructor, called here with the delete flag set. */
@@ -1756,17 +1757,17 @@ extern "C" void destroyPlacedObjectList(F92Node **list) {
     public:
         virtual void destroy(int);
     };
-    F92Node *node = *list;
-    F92Node *next;
-    while (node != 0) {
-        destroyPlacedObjectChildren((F92Obj *)node);
-        next = node->next;
-        if (node != 0) {
-            ((Destroyable *)node)->destroy(1);
+    F92Node *object = *listHead;
+    F92Node *nextObject;
+    while (object != 0) {
+        destroyPlacedObjectChildren((F92Obj *)object);
+        nextObject = object->next;
+        if (object != 0) {
+            ((Destroyable *)object)->destroy(1);
         }
-        node = next;
+        object = nextObject;
     }
-    *list = 0;
+    *listHead = 0;
 }
 
 #pragma dont_inline on
