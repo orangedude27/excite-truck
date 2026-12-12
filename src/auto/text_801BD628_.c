@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
 extern int csRecords;
 extern int ccRecords;
-extern int massRecords, lbl_8055E78C, lbl_8055E790, lbl_8055E7A0, lbl_8055E7A4;
+extern int massRecords, lbl_8055E78C, lbl_8055E790, aFlags, lbl_8055E7A4;
 extern int freeNewArrayBlock(int);
 
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
@@ -61,7 +61,7 @@ void initializeVehiclePools(int vehicleCount) {
     ccRecords = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount); /* ccList */
     /* The cx and a lists are plain buffers, no per-element construction. */
     lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag); /* cxList */
-    lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, aListTag); /* aList */
+    aFlags = (int)operatorNewArray(lbl_8055E790, aListTag); /* aList */
     vehiclePoolsReady = 1;
 }
 #pragma pop
@@ -95,7 +95,7 @@ void destroyVehiclePools(void) {
         freeNewArrayBlock(ccRecords - 0x10);
     }
     freeNewArrayBlock(lbl_8055E7A4); /* cxList */
-    freeNewArrayBlock(lbl_8055E7A0); /* aList */
+    freeNewArrayBlock(aFlags); /* aList */
     massRecords = 0; /* massList */
     lbl_8055E78C = 0; /* poolIndex */
     lbl_8055E790 = 0; /* poolCapacity */
@@ -215,7 +215,7 @@ int __repair_literal;
   float f13;
   float f20;
   int i;
-  ((char *) lbl_8055E7A0)[idx] = 0;
+  ((char *) aFlags)[idx] = 0;
   f2 = p[1]; f6 = p[2]; f7 = p[3]; f8 = p[0];
   f9 = 1.0f / f2; f10 = 1.0f / f6; f11 = 1.0f / f7; f1 = 1.0f / f8;
   o30[28] = f2; o30[29] = f6; o30[30] = f7; o30[31] = f8;
@@ -735,7 +735,7 @@ void carPostUpdate(void) {
         simSlot = carSlot;
         fn_801BA088(workBuf, 0, 0xB, 0x2A);
         simSlot = -1;
-        if (((unsigned char *)lbl_8055E7A0)[carSlot] == 0) { /* aList */
+        if (((unsigned char *)aFlags)[carSlot] == 0) { /* aList */
             memcpy((char *)massRecords + carSlot * 0xB0, workBuf, 0xB0); /* massList */
             memcpy((char *)csRecords + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0); /* csList */
         }
@@ -866,8 +866,8 @@ void fn_801BF1B4(void) {
 
 void fn_801BF1B8(int slot, char flag) {
     /* Set the per-slot flag byte in the vehicle pool's aList (one flag per slot). */
-    extern int lbl_8055E7A0;
-    ((char *)lbl_8055E7A0)[slot] = flag; /* aList */
+    extern int aFlags;
+    ((char *)aFlags)[slot] = flag; /* aList */
 }
 
 extern float lbl_80562838;
@@ -884,7 +884,7 @@ extern int lbl_8055E790;
 extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
-extern int lbl_8055E7A0;
+extern int aFlags;
 extern int lbl_8055E7A4;
 extern signed char vehiclePoolsReady;
 extern char massListTag[];
