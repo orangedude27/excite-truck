@@ -20,7 +20,7 @@ extern s32 createResourceStream(s32);
  * the allocator for, and the in-use flag of each (0 free, 1 taken).  fn_801E68D4
  * hands out the next free one and fn_801E6924 gives one back. */
 extern s8 lbl_8055EAC8[8];
-extern s32 lbl_80487CC0[8];
+extern s32 sAnimBufferPool[8];
 
 extern s32 fn_801E5E24(s32, void*, s32, void*);
 extern void transformPoint(void*, void*, s32);
@@ -37,7 +37,7 @@ s32 fn_801E68D4(void) {
 
     for (i = 0, inUsePtr = (u8 *)lbl_8055EAC8; i < 8; ++inUsePtr, ++i) {
         if (*inUsePtr == 0) {
-            buffer = lbl_80487CC0[i];
+            buffer = sAnimBufferPool[i];
             lbl_8055EAC8[i] = 1;
             return buffer;
         }
@@ -50,7 +50,7 @@ s32 fn_801E68D4(void) {
  * (lbl_80339A20) when no slot holds it.  fn_801E68D4 takes the next free slot;
  * freeAnimPlayer releases the one an animation player was streaming into. */
 void fn_801E6924(s32 buffer) {
-    s32* slot = lbl_80487CC0;
+    s32* slot = sAnimBufferPool;
     s32 i;
 
     for (i = 0; i < 8; i++) {
@@ -65,10 +65,10 @@ void fn_801E6924(s32 buffer) {
 #pragma scheduling reset
 
 extern char lbl_80339A20[0x40];
-/* Allocate 8 resource buffers (0x4000 bytes each) into lbl_80487CC0 and clear
+/* Allocate 8 resource buffers (0x4000 bytes each) into sAnimBufferPool and clear
  * their corresponding in-use flags in lbl_8055EAC8. */
 void fn_801E6978(void) {
-    volatile s32 *bufferSlot = lbl_80487CC0;
+    volatile s32 *bufferSlot = sAnimBufferPool;
     volatile s8 *inUseFlag = lbl_8055EAC8;
     s32 index = 0;
 
@@ -84,7 +84,7 @@ void fn_801E6978(void) {
 #pragma scheduling invalid_target
 void fn_801E69EC(void) {
     /* Free every buffer in the anim streaming-buffer pool. */
-    s32* var_r31 = lbl_80487CC0;
+    s32* var_r31 = sAnimBufferPool;
     s32 var_r30 = 0;
     do {
         destroyResourceStream(*var_r31);
