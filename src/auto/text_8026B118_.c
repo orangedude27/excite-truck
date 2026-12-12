@@ -65,9 +65,10 @@ extern "C" void deleteThreads__6SystemFv_8026B178(void *threadSlot) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-/* Copy a 2-float pair and one float from obj's virtual getters into the current output slot. */
-extern "C" void addJumpCamCircle(void *obj_) {
-    class Object {
+/* Append one JumpCam trigger circle to the table (12-byte entries: a 2-float centre
+ * point then the radius) from the value-file entry's "pt" and "rad" values. */
+extern "C" void addJumpCamCircle(void *entryObject) {
+    class Entry {
     public:
         virtual void v00();
         virtual void v04();
@@ -77,24 +78,24 @@ extern "C" void addJumpCamCircle(void *obj_) {
         virtual void v14();
         virtual void v18();
         virtual void v1C();
-        virtual float fn28(unsigned int, float);
+        virtual float getFloat(unsigned int key, float defaultValue);
         virtual void v2C();
         virtual void v30();
         virtual void v34();
         virtual void v38();
-        virtual unsigned long long fn3C(unsigned int);
+        virtual unsigned long long getPair(unsigned int key);
     };
     union Pair {
         unsigned long long bits;
         float values[2];
-    } pair;
-    float *dst = (float *)(jumpCamCircles + jumpCamCircleCount * 0xC);
-    Object *obj = (Object *)obj_;
+    } point;
+    float *circle = (float *)(jumpCamCircles + jumpCamCircleCount * 0xC);
+    Entry *entry = (Entry *)entryObject;
 
-    pair.bits = obj->fn3C((unsigned int)&sKeyCirclePoint);
-    dst[0] = pair.values[0];
-    dst[1] = pair.values[1];
-    dst[2] = obj->fn28((unsigned int)&sKeyCircleRadius, lbl_80563D68);
+    point.bits = entry->getPair((unsigned int)&sKeyCirclePoint);
+    circle[0] = point.values[0];
+    circle[1] = point.values[1];
+    circle[2] = entry->getFloat((unsigned int)&sKeyCircleRadius, lbl_80563D68);
 }
 #pragma scheduling on
 #pragma cplusplus reset
