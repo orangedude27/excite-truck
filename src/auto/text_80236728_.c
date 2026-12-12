@@ -942,9 +942,10 @@ void selectTrail(char *name, void *unused) {
 
 #pragma use_lmw_stmw off
 /* Deselect a trail: clear the active flag of every entry in the current uiAnime
- * node's trail table whose name matches (case-insensitively). */
+ * node's trail table (its +0x30 pointer) whose name matches (case-insensitively). */
 void deselectTrail(char *trailName, int unused) {
-    TrailMgr *trailManager = *(TrailMgr **)((char *)lbl_8055F0C0 + 0x30);
+    char *animeNode = lbl_8055F0C0; /* sUiAnimeTail: tail of the uiAnime node queue */
+    TrailMgr *trailManager = *(TrailMgr **)(animeNode + 0x30);
     int index = 0;
     int entryOffset = 0;
     while (index < trailManager->count) {
