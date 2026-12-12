@@ -550,7 +550,7 @@ void *fn_802A5AE8(void *, s32, s32);
 /* Spawn the snow system: clamp intensity to 0..1, turn it into a flake count
  * (0..512), allocate/init the "snow system" object via fn_802A5AE8 and publish
  * it to the global snow-system handle gSnowSystem. */
-void createSnowSystem(f32 intensity) {
+/* Spawn the snow system: clamp intensity to 0..1, convert it to a flake count, allocate and initialize the emitter, and publish it to gSnowSystem. */ void createSnowSystem(f32 intensity) {
     f32 norm;
     s32 system;
     s32 flakeCount;
