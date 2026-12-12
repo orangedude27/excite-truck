@@ -2638,7 +2638,7 @@ extern "C" unsigned long strlen(const char *);
 extern "C" s32 stampGetFrameCount(s32);
 extern "C" s32 gxCanvasDrawStamp(s32, s32, s32, s32, s32);
 /* Wraps a modulo by the count from stampGetFrameCount(self+4) and forwards (arg1,arg2,rem,0) to gxCanvasDrawStamp. */
-extern "C" void fn_80215618(void *self, s32 arg1, s32 arg2, s32 value) {
+extern "C" void drawStampFrameAt(void *self, s32 arg1, s32 arg2, s32 value) {
     s32 rem = value % stampGetFrameCount(*(s32 *)((char *)self + 4));
     gxCanvasDrawStamp(*(s32 *)((char *)self + 4), arg1, arg2, rem, 0);
 }
