@@ -921,7 +921,7 @@ extern float PSVECDotProduct(void *, void *);
  * back.  When the camera has no move to follow - the game state at 0x2610 is
  * 0, or the move has just ended (the flag at 0x2741) - it is blended all the
  * way over, so all four come out 1.0; otherwise they are the four floats
- * getMoveBlendParams() points at (a stub returning null in this build). */
+ * the move's blend-parameter query points at (a stub returning null in this build). */
 void fn_801A7530(void *camera, void *blendParams) {
     /* Two words moved as one aggregate: that is what makes the compiler pair
      * the loads and stores below as the original does
