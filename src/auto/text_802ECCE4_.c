@@ -11,14 +11,14 @@
  * A record is 0x44 bytes: char name[0x40] holding the movie's file name without
  * extension, then the movie handle openBinkMovie opened for that name at +0x40.
  * fn_802ECE48 builds 0x48-byte "single_movie_info" nodes: the same record plus a
- * next pointer at +0x44, chained into lbl_805600F8. */
+ * next pointer at +0x44, chained into sSingleMovieInfoList. */
 typedef struct MoviePlayInfo {
     char name[0x40]; /* 0x00 movie file name, without its extension */
     void *handle;    /* 0x40 the movie object openBinkMovie opened for that name */
 } MoviePlayInfo;     /* 0x44: the record the heap tag "MoviePlayInfo" names */
 
 /* One entry of the "single_movie_info" list: the movie record plus the link into
- * that list, whose head lbl_805600F8 answers every movie request with.
+ * that list, whose head sSingleMovieInfoList answers every movie request with.
  * fn_802ECE48 pushes an entry, fn_802ECDF4 pops the head again. */
 typedef struct SingleMovieInfo {
     MoviePlayInfo info;           /* 0x00 the movie's name and its opened handle */
@@ -28,7 +28,7 @@ typedef struct SingleMovieInfo {
 extern void BinkMovie_Update(void *); /* video.c: play/advance a movie */
 extern void BinkMovie_Unload(void *); /* video.c: drMovieUnload, close a movie */
 extern void fn_80128668(void *); /* free an allocated object block */
-extern s32 lbl_805600F8; /* head of the "single_movie_info" list; while it is set that
+extern s32 sSingleMovieInfoList; /* head of the "single_movie_info" list; while it is set that
                           * one record answers every request, so nothing is allocated,
                           * freed or compared against */
 extern char lbl_8034EC04[]; /* "single_movie_info": heap tag of the 0x48-byte node */
@@ -89,11 +89,11 @@ s32 fn_802ECDF4(void) {
      * list is empty; playUiSingleMovie pops one and then queues the "uisingle" movie. */
     SingleMovieInfo *next;
 
-    if (lbl_805600F8 != 0) {
-        BinkMovie_Unload(((SingleMovieInfo *)lbl_805600F8)->info.handle);
-        next = ((SingleMovieInfo *)lbl_805600F8)->next;
-        fn_80128668((void *)lbl_805600F8);
-        lbl_805600F8 = (s32)next;
+    if (sSingleMovieInfoList != 0) {
+        BinkMovie_Unload(((SingleMovieInfo *)sSingleMovieInfoList)->info.handle);
+        next = ((SingleMovieInfo *)sSingleMovieInfoList)->next;
+        fn_80128668((void *)sSingleMovieInfoList);
+        sSingleMovieInfoList = (s32)next;
         return 1;
     }
     return 0;
@@ -102,7 +102,7 @@ s32 fn_802ECDF4(void) {
 #pragma dont_inline on
 s32 fn_802ECE48(char *movieName) {
     /* Play one movie by itself: make a node for it and put it at the head of the
-     * single-movie list lbl_805600F8, whose head record answers every movie request
+     * single-movie list sSingleMovieInfoList, whose head record answers every movie request
      * (movieOpen hands that record out instead of opening one, and movieMatchesName
      * finds any name a match for it). The node is freed and 0 returned when the
      * movie cannot be opened. */
@@ -110,8 +110,8 @@ s32 fn_802ECE48(char *movieName) {
 
     node = operatorNew(sizeof(SingleMovieInfo), lbl_8034EC04);
     if (initMovieRecord(node, movieName, 1) != 0) {
-        node->next = (SingleMovieInfo *)lbl_805600F8;
-        lbl_805600F8 = (s32)node;
+        node->next = (SingleMovieInfo *)sSingleMovieInfoList;
+        sSingleMovieInfoList = (s32)node;
         return 1;
     }
     fn_80128668(node);
@@ -135,7 +135,7 @@ void playUiSingleMovie(void) {
 
 s32 isSingleMovieMode(void) {
     /* Branchless 1 when the single-movie list head is set (one record answers every request), else 0. */
-    s32 listHead = lbl_805600F8;
+    s32 listHead = sSingleMovieInfoList;
     u32 bits = (u32)(-listHead) | (u32)listHead;
     return (s32)(bits >> 31);
 }
@@ -166,7 +166,7 @@ s32 fn_802ECF04(void) {
 void *movieOpen(void *movieName, s32 mode) {
     MoviePlayInfo *record;
     if (isSingleMovieMode() != 0) {
-        return (void *)lbl_805600F8;
+        return (void *)sSingleMovieInfoList;
     }
     record = operatorNew(sizeof(MoviePlayInfo), lbl_8034EC18);
     if (initMovieRecord(record, movieName, mode) == 0) {
@@ -180,12 +180,12 @@ void *movieOpen(void *movieName, s32 mode) {
 /* Returns whether a movie record already plays the movie `movieName` asks for: the
  * name stored in the record (its first 0x40 bytes) and `movieName`'s base name, up to
  * and including the first '.', are the same ignoring case. While one
- * "single_movie_info" record stands in for every movie (lbl_805600F8), every name
+ * "single_movie_info" record stands in for every movie (sSingleMovieInfoList), every name
  * matches, so the caller keeps the record it has. */
 s32 movieMatchesName(char *record, void *movieName) {
     char baseName[64];
 
-    if (lbl_805600F8 != 0) {
+    if (sSingleMovieInfoList != 0) {
         return 1;
     }
     fn_802ECCE4(baseName, movieName, 64);
@@ -198,7 +198,7 @@ void moviePlay(MoviePlayInfo *record) {
 
 /* Destroy the given movie object when no current movie is set. */
 void movieDestroy(void *movie) {
-    if (lbl_805600F8 == 0) {
+    if (sSingleMovieInfoList == 0) {
         BinkMovie_Unload(((void **)movie)[16]);
         fn_80128668(movie);
     }
