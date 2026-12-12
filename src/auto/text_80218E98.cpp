@@ -66,7 +66,7 @@ extern "C" void *gLocaleInfo;
 extern "C" void notifySelectionChanged(void);
 
 extern "C" u8 lbl_8033DA84[];
-extern "C" char lbl_8033E4DC[];
+extern "C" char sTextWidgetVtable[];
 extern "C" f32 lbl_8056352C;
 extern "C" f32 lbl_80563530;
 
@@ -6575,11 +6575,11 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
 
     constructUiWidgetBase(obj, arg1, arg2, 0, 0, 0);
     count = *(s32 *)(input + 8);
-    *(void **)obj = lbl_8033E4DC;
+    *(void **)obj = sTextWidgetVtable;
     *(s32 *)(obj + 0x2CC) = data;
     *(s32 *)(obj + 0x2C8) = count;
     texture = ((s32 (*)(const char *, const char *))loadFontTexture)(
-        (const char *)lbl_8033DA84, lbl_8033E4DC);
+        (const char *)lbl_8033DA84, sTextWidgetVtable);
     scale = lbl_8056352C;
     offset = 0;
     *(s32 *)(obj + 0x3FC) = texture;
@@ -6632,7 +6632,7 @@ next:
  * the "uifnt.gtx" font block the widget holds at +0x3FC, runs the widget base
  * destructor and frees the object when called through delete. */
 extern "C" void *fn_80223208(void *self, unsigned int deletingFlag) {
-    #define TextWidgetVTable lbl_8033E4DC /* this widget's vtable */
+    #define TextWidgetVTable sTextWidgetVtable /* this widget's vtable */
     #define ReleaseFontBlock releaseFontBlock  /* gText: drop a loaded font block */
     #define WidgetBaseDtor fn_8021915C    /* the widget base class destructor */
     #define HeapFree fn_80128668          /* operator delete */
@@ -7002,7 +7002,7 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
  * The base version of the same hook answers 0 (baseWidgetOnMessage) and the working
  * overrides are fn_80223760 (cursor keys) and soundListOnMessage.  It is not one of
  * the first 24 slots of the sibling vtables sImageWidgetVtable, lbl_8033E458 or
- * lbl_8033E4DC, so it overrides a later slot or is used as a plain callback. */
+ * sTextWidgetVtable, so it overrides a later slot or is used as a plain callback. */
 extern "C" u32 fn_80223AAC(void) { return 1; }
 
 #pragma fp_contract on
