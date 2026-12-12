@@ -329,7 +329,7 @@ s32 fn_8028A85C(s32 object, s32 count) {
 extern void clearGlassShards(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void resetEffectSystems(void) {
+/* Reset the effect subsystems: reset both spark systems, drop all glass shards, then reset the global effect emitter and each live one of the 8 effect groups (virtual slot v1). */ extern "C" void resetEffectSystems(void) {
     /* Update global effect objects and each active slot in the 8-entry table (v1). */
     class Dummy { public: virtual void v0(); virtual void v1(); };
     resetSparkSystem(shortSparkSystem);
