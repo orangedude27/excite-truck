@@ -220,8 +220,8 @@ loop:
     }
 }
 #pragma scheduling on
-/* Uninstall the terrain-trail event handler and destroy the cached trail effect, then reset every live handler slot via its virtual reset(1) and clear all 8 slots. */ extern "C" void shutdownTerrainTrailHandlers(void) {
-    /* Unregister the terrain callback and reset/clear all 8 terrain handler slots. */
+/* Uninstall the terrain-trail event handler and destroy the cached trail effect, then reset every live handler slot via its virtual reset(1) and clear all 8 slots. */
+extern "C" void shutdownTerrainTrailHandlers(void) {
     class Dummy {
     public:
         virtual void reset(int);
