@@ -1989,34 +1989,36 @@ extern "C" void *fn_8021B0CC(void *obj, s32 x, s32 y, s32 valuePtr, s32 rangeMin
 }
 #pragma push
 #pragma scheduling invalid_target
-extern "C" /* Step the indexed counter at +0x254 by +0x260 and wrap or clamp it to [+0x258, +0x25C) based on whether the range spans exactly two values. */
-void updateIntValueStep(void *arg0) {
-    register s32 *counterPtr = *(s32 **)((u8 *)arg0 + 0x254);
-    s32 step = *(s32 *)((u8 *)arg0 + 0x260);
-    s32 value = *counterPtr;
-    s32 end;
-    s32 start;
-    start = *(s32 *)((u8 *)arg0 + 0x258);
-    end = *(s32 *)((u8 *)arg0 + 0x25C);
-    *counterPtr = value + step;
-    u32 t = __cntlzw(end - start - 2);
-    s32 *check = *(s32 **)((u8 *)arg0 + 0x254);
-    s32 end2 = *(s32 *)((u8 *)arg0 + 0x25C);
-    int wrapMode = t >> 5;
-    if (*check >= end2) {
+/* Advance the integer bound through +0x254 by the step at +0x260, then keep it inside
+   the range [+0x258, +0x25C): wrap around when the range spans exactly two values,
+   otherwise clamp to the range limits. */
+extern "C" void updateIntValueStep(void *arg0) {
+    register s32 *valuePtr = *(s32 **)((u8 *)arg0 + 0x254);
+    s32 stepAmount = *(s32 *)((u8 *)arg0 + 0x260);
+    s32 currentValue = *valuePtr;
+    s32 rangeMax;
+    s32 rangeMin;
+    rangeMin = *(s32 *)((u8 *)arg0 + 0x258);
+    rangeMax = *(s32 *)((u8 *)arg0 + 0x25C);
+    *valuePtr = currentValue + stepAmount;
+    u32 wrapTest = __cntlzw(rangeMax - rangeMin - 2);
+    s32 *valuePtr2 = *(s32 **)((u8 *)arg0 + 0x254);
+    s32 upperBound = *(s32 *)((u8 *)arg0 + 0x25C);
+    int wrapMode = wrapTest >> 5;
+    if (*valuePtr2 >= upperBound) {
         if (wrapMode)
-            *check = *(s32 *)((u8 *)arg0 + 0x258);
+            *valuePtr2 = *(s32 *)((u8 *)arg0 + 0x258);
         else
-            *check = end2 - 1;
+            *valuePtr2 = upperBound - 1;
     }
     {
-        s32 *check2 = *(s32 **)((u8 *)arg0 + 0x254);
-        s32 start2 = *(s32 *)((u8 *)arg0 + 0x258);
-        if (*check2 < start2) {
+        s32 *valuePtr3 = *(s32 **)((u8 *)arg0 + 0x254);
+        s32 lowerBound = *(s32 *)((u8 *)arg0 + 0x258);
+        if (*valuePtr3 < lowerBound) {
             if (wrapMode)
-                *check2 = *(s32 *)((u8 *)arg0 + 0x25C) - 1;
+                *valuePtr3 = *(s32 *)((u8 *)arg0 + 0x25C) - 1;
             else
-                *check2 = start2;
+                *valuePtr3 = lowerBound;
         }
     }
 }
