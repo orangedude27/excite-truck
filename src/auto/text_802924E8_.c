@@ -1041,7 +1041,7 @@ void fn_802936C4(void *arg0)
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *initTerChunkSys(void *object, void *effectArg, int modelBase, int instance, int remapTexture) {
+/* Construct the "ter" (terrain) chunk effect system: install its vtable, load its chunk models, and set gravity_f from the "grav_f" effect argument (default 2.1). */ extern "C" void *initTerChunkSys(void *object, void *effectArg, int modelBase, int instance, int remapTexture) {
     class EffectArg {
     public:
         virtual void v0();
@@ -1059,11 +1059,11 @@ extern "C" void *initTerChunkSys(void *object, void *effectArg, int modelBase, i
      * effectArg->value("grav_f", default). +0x4C2C is cleared. */
     *(void **)object = lbl_80349278;
     loadTerrainChunkModels(object, modelBase, instance, remapTexture);
-    float defaultGravity = lbl_8056450C;
-    *(float *)((char *)object + 4) = defaultGravity;
+    float gravity = lbl_8056450C;
+    *(float *)((char *)object + 4) = gravity;
     if (effectArg != 0) {
         *(float *)((char *)object + 4) =
-            ((EffectArg *)effectArg)->value((const char *)&sGravFKey, defaultGravity);
+            ((EffectArg *)effectArg)->value((const char *)&sGravFKey, gravity);
     }
     *(int *)((char *)object + 0x4C2C) = 0;
     return object;
