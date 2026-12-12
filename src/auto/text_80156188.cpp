@@ -137,7 +137,7 @@ extern "C" void stripFileExtension(u8 *path) {
     }
 }
 
-extern "C" u8 lbl_8032E238[];
+extern "C" u8 sLineBasenameKey[];
 extern "C" char lbl_8032E248[];
 extern "C" char sEmptyStr;
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
@@ -165,7 +165,7 @@ s32 formatTrackDataPath(void *outBuffer, s32 bufferSize) {
         virtual char *m4(const char *, const char *);
     };
     Obj *textManager = (Obj *)getContestParamTable();
-    char *lineBaseName = textManager->m4((const char *)lbl_8032E238, (const char *)&sEmptyStr);
+    char *lineBaseName = textManager->m4((const char *)sLineBasenameKey, (const char *)&sEmptyStr);
     boundedSprintf((s32)outBuffer, bufferSize, lbl_8032E248, lineBaseName);
     return (s32)outBuffer;
 }
@@ -264,7 +264,7 @@ extern "C" void *operatorNew(s32, const char *);
 extern "C" void WaitForNamedResource(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void *readNumberedIntPairs(void *);
-extern "C" u8 lbl_8032E238[];
+extern "C" u8 sLineBasenameKey[];
 extern "C" u8 lbl_8032E424[];
 extern "C" u8 lbl_8032E3F8[];
 extern "C" char lbl_80559FD0;
@@ -315,7 +315,7 @@ extern "C" void fn_801564B0(void) {
 
     u8 path[0x40];
     char input[0x10], text[0x20];
-    register u8 *base = lbl_8032E238;
+    register u8 *base = sLineBasenameKey;
     register const char *format;
     register s32 line;
     register const char *suffix;
