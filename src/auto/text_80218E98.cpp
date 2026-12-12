@@ -4211,14 +4211,14 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
 
 #pragma scheduling invalid_target
 extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 height, char *textBuffer, s32 columns, s32 rows, s32 unkA8, u8 clearText) {
-    extern char lbl_8033E988[];
+    extern char textEditWidgetVTable[];
     extern char lbl_8033D96C[];
     extern char lbl_8033D978[];
     s32 *fields = (s32 *)self;
 
     /* Initialize a text edit control: set bounds and vtable, optionally clear the buffer, load slider/caret images, and seed its text content. */
     constructUiWidgetBase(self, x, y, x + width, y + height + 3, 0);
-    *(void **)self = lbl_8033E988;
+    *(void **)self = textEditWidgetVTable;
     if (clearText != 0)
         *textBuffer = 0;
     *(char **)((u8 *)self + 0xA54) = textBuffer;
@@ -4241,12 +4241,12 @@ extern "C" void *initTextEditWidget(void *self, s32 x, s32 y, s32 width, s32 hei
 }
 #pragma scheduling on
 extern "C" void findClosestCharIndex(void *, s32, s32, s32, s32, s32, s32);
-extern "C" char lbl_8033E988[];
+extern "C" char textEditWidgetVTable[];
 /* Destructor-like cleanup: install this object's vtable, release resources at
    offsets 0xA5C and 0xA60, run base cleanup, and optionally free the object. */
 extern "C" void *destroyTextEditWidget(void *self, s32 deletingFlag) {
     if (self != 0) {
-        *(void **)self = lbl_8033E988;
+        *(void **)self = textEditWidgetVTable;
         releaseImageArt(*(void **)((u8 *)self + 0xA5C));
         if (*(void **)((u8 *)self + 0xA60) != 0)
             releaseImageArt(*(void **)((u8 *)self + 0xA60));
