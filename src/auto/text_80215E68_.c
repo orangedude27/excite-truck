@@ -15,7 +15,7 @@ static inline void fn_80216244_rotate(const f32 *m, f32 *out, const f32 *v) {
 }
 
 extern void *sPrimaryUiGroup;
-extern s32 lbl_8055EF78;
+extern s32 sUiFrameState;
 extern u32 lbl_8055EF7C;
 extern u32 lbl_8055EF8C;
 extern void (*lbl_8055EF90)(void);
@@ -380,7 +380,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 
 void runUiFrame(void) {
     /* Run one UI frame: process input, update active UI, and render if the frame state is unchanged. */
-    s32 savedFrameState = lbl_8055EF78;
+    s32 savedFrameState = sUiFrameState;
     updateFrameDeltaTime();
     if (lbl_8055EF90 != NULL) lbl_8055EF90();
     processUiInput();
@@ -389,7 +389,7 @@ void runUiFrame(void) {
     if (sPrimaryUiGroup != 0) {
         updateUiGroupWidgets(sPrimaryUiGroup);
     }
-    if (savedFrameState == (s32)lbl_8055EF78) {
+    if (savedFrameState == (s32)sUiFrameState) {
         if ((s32)lbl_8055EF70 == 0) renderUiFrame();
         fn_802E97B4();
     }
@@ -565,8 +565,8 @@ s32 fn_802168F0(void *arg0) {
     f32 f28, f29, f30, f31, f2;
     s32 flag;
     s32 gt;
-    s32 old = lbl_8055EF78;
-    lbl_8055EF78 = old + 1;
+    s32 old = sUiFrameState;
+    sUiFrameState = old + 1;
     if (getGamePadState() != 0) return -1;
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) playUiSound(5);
     else fn_8023660C();
