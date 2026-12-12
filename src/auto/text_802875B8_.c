@@ -3,7 +3,7 @@ extern void fn_80287D70(void *, int, int);
 extern int fn_8012C33C(const char *);
 extern int getValueFile(const char *);
 extern int sprintf(char *, const char *, ...);
-extern const char lbl_80348A20[];
+extern const char kCarEffectPathFormat[];
 extern const char lbl_80348A30[];
 extern const char lbl_80348A40[];
 // split_file divides it into the game's real files (file_status shows its range).
@@ -514,7 +514,7 @@ void *fn_80287C80(void *object, s32 shouldFree) {
 void loadCarEffectEntry(int effectSlot, void *carName, int effectId, int flags) {
     char path[0x40];
     /* Load a car's "<name>.car/efx.val" effect file into its table slot, then parse it. */
-    sprintf(path, lbl_80348A20, carName);
+    sprintf(path, kCarEffectPathFormat, carName);
     if (fn_8012C33C(path) != 0) {
         *(void **)effectSlot = (void *)getValueFile(path);
     }
@@ -554,7 +554,7 @@ extern void fn_80287D70(void *, s32, s32);
 extern int sprintf(char *, const char *, ...);
 extern const char lbl_80348A40[];
 extern const char lbl_80348A30[];
-extern const char lbl_80348A20[];
+extern const char kCarEffectPathFormat[];
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_80287E80(void **objectPtr, s32 nameSource) {
