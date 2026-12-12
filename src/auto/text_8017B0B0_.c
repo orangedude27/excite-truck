@@ -1058,7 +1058,7 @@ void setNodeTransformAndVectors(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u3
 
 extern unsigned int getPhobList(void *, float);
 extern void fn_801B6428(unsigned int, void *);
-extern void fn_801B63E0(unsigned int, void *);
+extern void pushOntoPhobList(unsigned int, void *);
 /* Relinks this phob (physics object) in the world's phoblist grid: asks which
  * list covers it now - the 100x100 grid of 20-unit XZ cells for its world
  * position (+0x60) and bounding radius (+0x2C), or the single bigphoblist for
@@ -1079,7 +1079,7 @@ void relinkPhobList(void *phob) {
     if (list != oldList) {
         if (oldList != 0) fn_801B6428(oldList, phob);
         self->phobList = list;
-        if (list != 0) fn_801B63E0(list, phob);
+        if (list != 0) pushOntoPhobList(list, phob);
     }
 }
 
