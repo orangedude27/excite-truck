@@ -24,7 +24,7 @@ extern void Abend_Log(void *, ...);
 #define Mem_freeArray        freeNewArrayBlock  /* free a block operatorNewArray allocated */
 
 /* One entry of the static-shadow list (addStaticShadow appends, fn_80297AFC draws,
- * fn_80297A84 releases): the mrmodel instance made from the caller's model, the
+ * destroyStaticShadows releases): the mrmodel instance made from the caller's model, the
  * group mask and 4x3 matrix (3x3 rotation, then the world position at +0x2C)
  * it is drawn with, and the two floats of the per-frame cull. */
 typedef struct StaticShadow {
@@ -48,7 +48,7 @@ struct Obj {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *lbl_8055F7B0;
-void fn_80297A84(void);
+void destroyStaticShadows(void);
 extern void fn_80297A30(void);
 /* Initialize the static-shadow module: clear the listener list, allocate the shadow record array, and seed the shadow-volume handle with its sentinel. */
 void fn_802978B8(void) {
@@ -62,7 +62,7 @@ void fn_802978B8(void) {
 #define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
 void fn_802978E4(void) {
     /* Shut down the static-shadow module: release its shadows and clear the listener count. */
-    fn_80297A84();
+    destroyStaticShadows();
     gListenerCount = 0;
 }
 #undef gListenerCount
@@ -177,7 +177,7 @@ void fn_80297A80(void) {}
 
 /* Release every static shadow's model instance, hand the "static shadows" block
    back to the heap and leave the list empty. */
-void fn_80297A84(void) {
+void destroyStaticShadows(void) {
     int offset = 0;
     int i = 0;
     goto test;
