@@ -137,26 +137,26 @@ void *fn_801DA03C(int **catalog, int index) {
 }
 
 #pragma use_lmw_stmw off
-int catalogSelectEntry(void *lookup, const char *name, int unused) {
+/* Look up an entry by name in the catalog's 0x18-byte entry table (names at +4), store the entry pointer in the catalog's selected-entry slot (+4) and return 1, or return 0 if absent. */ int catalogSelectEntry(void *catalog, const char *name, int unused) {
     /* Find a named entry (0x18-byte stride) in a table at lookup[0] and store its address in lookup[1]. */
-    register int offset;
-    register int count;
-    register char *entries;
-    register int index;
-    char *table;
+    register int entryOffset;
+    register int entryCount;
+    register char *entryNames;
+    register int entryIndex;
+    char *rawTable;
 
-    table = *(char **)lookup;
-    count = *(int *)table;
-    entries = table + 4;
-    index = 0;
-    offset = 0;
-    while (index < count) {
-        if (strcmp(entries + offset, name) == 0) {
-            *(char **)((char *)lookup + 4) = entries + index * 0x18;
+    rawTable = *(char **)catalog;
+    entryCount = *(int *)rawTable;
+    entryNames = rawTable + 4;
+    entryIndex = 0;
+    entryOffset = 0;
+    while (entryIndex < entryCount) {
+        if (strcmp(entryNames + entryOffset, name) == 0) {
+            *(char **)((char *)catalog + 4) = entryNames + entryIndex * 0x18;
             return 1;
         }
-        offset += 0x18;
-        index++;
+        entryOffset += 0x18;
+        entryIndex++;
     }
     return 0;
 }
