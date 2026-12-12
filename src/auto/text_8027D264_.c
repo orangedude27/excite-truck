@@ -211,14 +211,14 @@ int fn_8027D578(int object, int deleteFlag) {
 /* Default constructor for a 0x1F4-byte container entry (vtable effectGroupEntryVtable):
    initializes its 6-slot embedded array of 0x3C-byte elements at +0x24 and
    clears its active flag at +0x04. */
-void *constructEffectGroupEntry(void *thisPtr) {
-    int *elements;
+/* Default constructor for a 0x1F4-byte effect group entry: installs the vtable, points its embedded 6-slot Effect array (+0x24) and clears the active flag (+0x04). */ void *constructEffectGroupEntry(void *thisPtr) {
+    int *embeddedEffects;
     *(void **)thisPtr = effectGroupEntryVtable;
-    elements = (int *)((char *)thisPtr + 0x24);
-    *(int **)((char *)thisPtr + 0x18) = elements;
+    embeddedEffects = (int *)((char *)thisPtr + 0x24);
+    *(int **)((char *)thisPtr + 0x18) = embeddedEffects;
     *(int *)((char *)thisPtr + 0x20) = 6;
     *(int *)((char *)thisPtr + 0x1C) = 0;
-    fn_8002F53C(elements, fn_8027D674, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
+    fn_8002F53C(embeddedEffects, fn_8027D674, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
     *(char *)((char *)thisPtr + 4) = 0;
     return thisPtr;
 }
