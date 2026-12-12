@@ -684,24 +684,17 @@ s32 fn_801B1310(s32 obj) { return obj + 4; }
 extern s32 compareDeitySlotRank(const void *, const void *);
 extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, const void *));
 #pragma dont_inline on
+/* Sort the deity slot order table by rank, then write each slot's new 1-based position into its table entry (+0x8). */
 void sortDeitySlotsByRank(void) {
-#define deitySlotOrderTable sDeitySlotOrderTable
-#define deitySlotCount sDeitySlotCount
-#define deitySlotBase sDeitySlotTable
-#define CompareDeitySlotRanks compareDeitySlotRank
     s32 *p;
     s32 i;
-    qsort(deitySlotOrderTable, (unsigned long)deitySlotCount, 4, CompareDeitySlotRanks);
-    p = deitySlotOrderTable;
-    for (i = 0; i < (s32)deitySlotCount; i++) {
+    qsort(sDeitySlotOrderTable, (unsigned long)sDeitySlotCount, 4, compareDeitySlotRank);
+    p = sDeitySlotOrderTable;
+    for (i = 0; i < (s32)sDeitySlotCount; i++) {
         s32 value = *p;
-        *(s32 *)((u8 *)deitySlotBase + (value << 7) + 8) = i + 1;
+        *(s32 *)((u8 *)sDeitySlotTable + (value << 7) + 8) = i + 1;
         p++;
     }
-#undef deitySlotOrderTable
-#undef deitySlotCount
-#undef deitySlotBase
-#undef CompareDeitySlotRanks
 }
 #pragma dont_inline reset
 
