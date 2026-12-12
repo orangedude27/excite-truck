@@ -812,7 +812,7 @@ void fn_801B157C(void *state, s32 eventId) {
 
 extern void fn_8000D7F8(s32, f32);
 extern void fn_8018B0D0(s32, s32);
-extern void fn_801CB55C(s32, s32);
+extern void queuePlayerAward(s32, s32);
 extern void fn_801CB360(s32);
 #pragma cplusplus off
 #pragma cplusplus on
@@ -886,7 +886,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                 ((Manager *)getArenaMaster())->complete(
                     *(s32 *)(state + 0x5C), *(s32 *)(state + 8));
 
-                fn_801CB55C(*(s32 *)(state + 0x60), *(s32 *)(state + 8));
+                queuePlayerAward(*(s32 *)(state + 0x60), *(s32 *)(state + 8));
                 fn_801CB360(*(s32 *)(state + 0x60));
 
                 if (*(s32 *)((u8 *)*(void **)(state + 0x5C) + 0x10) == 0x50434152) {
