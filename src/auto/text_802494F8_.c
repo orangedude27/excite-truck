@@ -1425,23 +1425,23 @@ s32 fn_8024B618(s32 base, s32 index) {
     return base + index * 0x68 + 0xDC;
 }
 
-void updateWindowMenuSelection(void *obj) {
+/* updateWindowMenuSelection - set the active window-menu index from the menu object, hide window groups from its start index (+0x1C) up to its count (+0x20), show/hide group 10 per its flag byte (+0x284), then refresh the display (fn_8024B260). */
+void updateWindowMenuSelection(void *menu) {
     s32 index;
-    /* Update menu/UI selection state from object fields and refresh display (via fn_8024B260). */
-    setActiveWindowMenuIndex(*(s32 *)((char *)obj + 0x280));
-    index = *(s32 *)((char *)obj + 0x1C);
+    setActiveWindowMenuIndex(*(s32 *)((char *)menu + 0x280));
+    index = *(s32 *)((char *)menu + 0x1C);
     goto loop_test;
     do {
         hideActiveWindowGroup(index + 1);
         index++;
     loop_test:
         ;
-    } while (index < *(s32 *)((char *)obj + 0x20));
-    if (*(unsigned char *)((char *)obj + 0x284) == 0)
+    } while (index < *(s32 *)((char *)menu + 0x20));
+    if (*(unsigned char *)((char *)menu + 0x284) == 0)
         hideActiveWindowGroup(10);
     else
         showActiveWindowGroup(10);
-    fn_8024B260(obj);
+    fn_8024B260(menu);
 }
 
 void fn_8024B6A8(void) {
