@@ -657,21 +657,21 @@ int destroyObjectSimple(int object, int deleteFlag) {
 }
 
 /* Destroys the object: if active, releases its handle and resets fields, then optionally frees it. */
-void *destroyObjectWithHandle(void *obj, int shouldDelete) {
-    if (obj != 0) {
-        if (*((unsigned char *)obj + 16) != 0) {
-            int handle = *(int *)obj;
-            *((unsigned char *)obj + 16) = 0;
-            if (handle != -1) {
-                MRModel_ReleaseModel(handle);
-                *(int *)obj = -1;
+void *destroyObjectWithHandle(void *object, int deleteFlag) {
+    if (object != 0) {
+        if (*((unsigned char *)object + 16) != 0) {
+            int modelHandle = *(int *)object;
+            *((unsigned char *)object + 16) = 0;
+            if (modelHandle != -1) {
+                MRModel_ReleaseModel(modelHandle);
+                *(int *)object = -1;
             }
-            ((int *)obj)[1] = 0;
-            ((int *)obj)[2] = 0;
+            ((int *)object)[1] = 0;
+            ((int *)object)[2] = 0;
         }
-        if (shouldDelete > 0) fn_80128668(obj);
+        if (deleteFlag > 0) fn_80128668(object);
     }
-    return obj;
+    return object;
 }
 
 #pragma cplusplus on
