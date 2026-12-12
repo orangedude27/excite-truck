@@ -139,7 +139,7 @@ extern s32 compareTimelineEntries(const void *, const void *);
 extern s32 parseInterludeWhoMask(char *);
 extern char *strcpy(char *, const char *);
 extern char sDebugConsoleLine[304];
-extern char lbl_80336EC8[];
+extern char sFadeoutAddedFormat[];
 extern char sTextMessageAddedFormat[];
 extern char lbl_80336F0C[];
 extern s32 sTimelineEntryCount;
@@ -1799,7 +1799,7 @@ void fn_801C7288(void) {
 void addFadeoutEntry(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
-    sprintf(sDebugConsoleLine, lbl_80336EC8, ((f32 *)entry)[0]);
+    sprintf(sDebugConsoleLine, sFadeoutAddedFormat, ((f32 *)entry)[0]);
     qsort((void *)(s32)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
@@ -4095,7 +4095,7 @@ extern void *appendTimelineEntry(void);
 extern void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *));
 extern s32 compareTimelineEntries(const void *, const void *);
 extern char sDebugConsoleLine[304];
-extern char lbl_80336EC8[];
+extern char sFadeoutAddedFormat[];
 extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
 #pragma push
