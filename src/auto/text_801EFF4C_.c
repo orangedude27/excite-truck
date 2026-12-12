@@ -1247,7 +1247,7 @@ int wheelSlotOffset(int index, int base) {
     return base + index * 4;
 }
 
-extern char lbl_8033A5B0[];
+extern char sWheelModInvalidStatePanic[];
 #pragma push
 #pragma scheduling invalid_target
 /* RealName: WheelMod_StateToModelMask. Convert a wheel's draw state into the mask
@@ -1269,7 +1269,7 @@ int wheelStateToModelMask(int wheelState) {
         modelMask = 0x200;
         break;
     default:
-        Abend_Panic(lbl_8033A5B0, state);
+        Abend_Panic(sWheelModInvalidStatePanic, state);
         break;
     }
     return modelMask;
