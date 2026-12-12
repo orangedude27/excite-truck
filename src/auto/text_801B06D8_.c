@@ -2213,10 +2213,10 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
 #pragma push
 #pragma processor 750
 /* Log deity-stuff qualify info for entryIndex and store id/float into the entry table at sDeitySlotTable. */
-void logDeityStuffQualifyInfo(s32 entryIndex, s32 id, f32 qualifyValue) {
-    ((void (*)(const char *, ...))Abend_Panic)(lbl_80335BD8, entryIndex, id, qualifyValue);
-    *(s32 *)((u8 *)sDeitySlotTable + (entryIndex << 7) + 0x6C) = id;
-    *(f32 *)((u8 *)sDeitySlotTable + (entryIndex << 7) + 0x24) = qualifyValue;
+/* Log deity-stuff qualify info for entryIndex, then record id/qualifyValue into that 0x80-byte slot of sDeitySlotTable. */ void logDeityStuffQualifyInfo(s32 slotIndex, s32 stuffId, f32 qualify) {
+    ((void (*)(const char *, ...))Abend_Panic)(lbl_80335BD8, slotIndex, stuffId, qualify);
+    *(s32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x6C) = stuffId;
+    *(f32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x24) = qualify;
 }
 #pragma pop
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
