@@ -95,8 +95,9 @@ extern "C" int isEraserNode(void **object) {
 #pragma pop
 #pragma push
 #pragma cplusplus on
-/* Count how many children of a node have the target name (via isCircleNode). */
-/* Count the "circle" children of a scene node: walk the node's children through vtable slot +0x60 (get_child) until it returns null and count those isCircleNode accepts. */ extern "C" int countCircleChildren(void **node) {
+/* Count the "circle" children of a scene node: walk the node's children through
+   vtable slot +0x60 (get_child) until it returns null, counting the ones
+   isCircleNode accepts. */ extern "C" int countCircleChildren(void **node) {
     class Node {
     public:
         virtual void unused01();
