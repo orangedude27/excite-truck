@@ -1112,7 +1112,7 @@ extern void gxMarkAllStateDirty(void);
   gxMarkAllStateDirty();
 }
 extern void *sDrTexRecordPool;
-extern char lbl_8034C5B8[];
+extern char sTexRecordPoolTag[];
 extern void *operatorNewArray(void *, void *);
 /* Returns the currently bound primary texture object, or NULL when none is bound. */
 void* fn_802D94DC(void) {
@@ -1332,7 +1332,7 @@ void drTexRecordPoolInit(void) {
     gLightmapTexRecord = 0;
     gEnvMapTexRecord = 0;
     gActiveTexRecord = 0;
-    sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &lbl_8034C5B8);
+    sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &sTexRecordPoolTag);
 
     entryIndex = 0;
     byteOffset = 0;
