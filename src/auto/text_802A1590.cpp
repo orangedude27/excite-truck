@@ -633,7 +633,7 @@ extern "C" void* fn_802A1E80(void* self, s32 shouldFree) {
 
 #pragma processor 750
 /* Initializes per-entry transform values and resets the associated subobject state. */
-extern "C" void fn_802A1F00(void *arg0) {
+extern "C" void initDustTrailEntries(void *arg0) {
     register float f31 = 0.5f;
     register float f30 = 0.0f;
     register void *entry = arg0;
