@@ -9992,13 +9992,13 @@ extern "C" void fn_800B36CC(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
 }
 
 /* If a string has a ':' separator at index 1, uppercase that char and apply it; otherwise reset. */
-extern "C" void getVolumeByPath(s32 strContext) {
-    u8 upperChar;
+/* Return the volume for a path that starts with a drive letter ("X:"), or the default volume otherwise. */ extern "C" void getVolumeByPath(s32 path) {
+    u8 driveLetter;
 
-    if ((VFiPFSTR_StrNumChar(strContext, 1) >= 2U) &&
-        (VFiPFSTR_StrNCmp(strContext, &sColonChar, 1, 1, 1) == 0)) {
-        VFiPFSTR_ToUpperNStr(strContext, 1, &upperChar);
-        getVolumeByLetter((s8)upperChar);
+    if ((VFiPFSTR_StrNumChar(path, 1) >= 2U) &&
+        (VFiPFSTR_StrNCmp(path, &sColonChar, 1, 1, 1) == 0)) {
+        VFiPFSTR_ToUpperNStr(path, 1, &driveLetter);
+        getVolumeByLetter((s8)driveLetter);
         return;
     }
     getDefaultVolume();
