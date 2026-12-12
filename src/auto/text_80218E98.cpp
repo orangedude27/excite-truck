@@ -593,7 +593,7 @@ extern f32 zeroScalar;
 extern f32 highlightFadeSeconds;
 extern int lbl_8033F6E0[];
 extern "C" char lbl_8033EBA0[];
-extern "C" char lbl_8033F658[];
+extern "C" char sFloatSliderWidgetVtable[];
 extern "C" s32 gTextColorShadow;
 
 extern "C" void updateWidgetFadeTimers(void *);
@@ -1939,7 +1939,7 @@ extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
 extern "C" void *constructFloatSliderWidget(void *obj, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, f32 x, f32 y) {
     constructAnimatedImageWidget(obj, a1, a2, a6, a4);
     *(s32 *)((u8 *)obj + 0x254) = a3;
-    *(void **)obj = lbl_8033F658;
+    *(void **)obj = sFloatSliderWidgetVtable;
     *(f32 *)((u8 *)obj + 0x258) = x;
     *(f32 *)((u8 *)obj + 0x25C) = y;
     *(s32 *)((u8 *)obj + 0x260) = a4;
