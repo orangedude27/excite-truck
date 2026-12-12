@@ -86,7 +86,7 @@ typedef struct EfEmitter {
 
 /* Cache of loaded effect tables: up to 40 0x18-byte entries keyed by resource
  * name, with the number of live entries held at +0x600.  findCacheEntryByName looks an
- * entry up, addCacheEntry adds one and fn_8028EF44 releases one; fn_8028EE1C and
+ * entry up, addCacheEntry adds one and releaseTableCacheRef releases one; fn_8028EE1C and
  * fn_8028EE28 reset the count to empty the whole cache. */
 typedef struct EfTableCache {
     char entries[0x600];
@@ -442,12 +442,12 @@ extern "C" int loadParticleEmitter(const char *tableName) {
 #pragma cplusplus off
 #pragma pop
 
-extern int fn_8028EF44(void *, unsigned int);
+extern int releaseTableCacheRef(void *, unsigned int);
 extern int emitterCache[];
 void fn_8028E528(int emitter) {
     /* If the emitter is in the emitterCache pool, remove it from the global emitter list and destroy it. */
-    if (fn_8028EF44(&emitterCache[0], (unsigned int)emitter) != 0) {
-        fn_8028EF44(&gPrimaryEmitterList, (unsigned int)emitter);
+    if (releaseTableCacheRef(&emitterCache[0], (unsigned int)emitter) != 0) {
+        releaseTableCacheRef(&gPrimaryEmitterList, (unsigned int)emitter);
         fn_8028F858(emitter, 1);
     }
 }
@@ -698,7 +698,7 @@ void addCacheEntry(void *cache, int instance, const char *name) {
     ++*(int *)((char *)cache + 0x600);
 }
 #pragma scheduling on
-int fn_8028EF44(void *bucket, unsigned int systemId) {
+int releaseTableCacheRef(void *bucket, unsigned int systemId) {
     /* Release one reference to the particle system matching systemId in a bucket; returns 1 when its refcount reaches 0, panics if the system is absent. */
     char *base = (char *)bucket;
     char *entry = base;
