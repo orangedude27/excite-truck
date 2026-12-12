@@ -201,7 +201,7 @@ done:
     return -1;
 }
 
-extern void fn_802CE7D4(int, int, void *);
+extern void modPoolOnLoadComplete(int, int, void *);
 extern int loadPoolStartRequest(int, void *, int, int *, void *, void *, int, int);
 #pragma push
 #pragma scheduling invalid_target
@@ -219,7 +219,7 @@ void modPoolRequestModelLoad(void *modelSlot) {
             (char *)modelSlot + 8,
             0x4D4F444C,
             &loadedSize,
-            (void *)fn_802CE7D4,
+            (void *)modPoolOnLoadComplete,
             modelSlot,
             0,
             -1);
@@ -231,9 +231,9 @@ void modPoolRequestModelLoad(void *modelSlot) {
 }
 #pragma pop
 #pragma scheduling on
-void fn_802CE7D4(int arg0, int arg1, void *arg2);
+void modPoolOnLoadComplete(int arg0, int arg1, void *arg2);
 /* ModPool_onLoadComplete: async MODL load callback that fixes up the model resource, registers its textures, and creates a model instance if the slot is still in use. */
-/* Async MODL-load callback: if the model-pool slot is still busy, store the loaded resource, fix it up, register its textures and create a model instance (state 2); otherwise mark the slot idle with no request. */ /* Async MODL-load callback: if the model-pool slot is still busy, store the loaded resource, fix it up, register its textures and create a model instance (state 2); otherwise mark the slot idle with no request. */ void fn_802CE7D4(int modelData, int loadedSize, void *modelSlot) {
+/* Async MODL-load callback: if the model-pool slot is still busy, store the loaded resource, fix it up, register its textures and create a model instance (state 2); otherwise mark the slot idle with no request. */ /* Async MODL-load callback: if the model-pool slot is still busy, store the loaded resource, fix it up, register its textures and create a model instance (state 2); otherwise mark the slot idle with no request. */ void modPoolOnLoadComplete(int modelData, int loadedSize, void *modelSlot) {
 #define mrModelCreateInstance fn_802C6DC4
     unsigned char *slot = (unsigned char *)modelSlot;
     if (*slot != 0) {
