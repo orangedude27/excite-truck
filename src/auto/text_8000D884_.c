@@ -58,20 +58,20 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
 
 #pragma push
 #pragma scheduling invalid_target
-void initIdentInfoSystem(void) {
+/* Initialize the IdentInfo subsystem: allocate its block, register the memcard chunk, reset the table, then select and clear each of the four initial slots. */ void initIdentInfoSystem(void) {
     /* Initialize the IdentInfo subsystem: allocate its buffer, register it, then
        run setup for each of the four initial IDs. */
-    int id;
-    int stack = *(volatile int *)&lbl_80558A88;
+    int slotIndex;
+    int stackSize = *(volatile int *)&lbl_80558A88;
 
     *(volatile unsigned char *)&lbl_8055D470 = 1;
     MemcardRegisterChunk(0x49646E74, 2,
-        (*(volatile int *)&identInfoBlock = fn_801284E8(lbl_802FC240, stack)),
+        (*(volatile int *)&identInfoBlock = fn_801284E8(lbl_802FC240, stackSize)),
         lbl_80558A88, handleIdentInfoEvent);
     identSlots = (int *)identInfoBlock;
     resetIdentInfoTable();
-    for (id = 3; id >= 0; id--) {
-        selectIdentSlot(id);
+    for (slotIndex = 3; slotIndex >= 0; slotIndex--) {
+        selectIdentSlot(slotIndex);
         clearIdentSlots();
     }
 }
