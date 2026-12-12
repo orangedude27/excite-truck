@@ -27,7 +27,7 @@ __declspec(section ".sdata") extern char lbl_8055CB50[];
 __declspec(section ".sdata") extern char lbl_8055CB58[];
 __declspec(section ".sdata") extern char lbl_8055CB5C[];
 extern int strcmp(const char *, const char *);
-extern int fn_8029FE6C(const char *);
+extern int findTrackEffectIdByName(const char *);
 /* Params an effect event carries: emitter position (values[0..2]) and
  * direction (values[3..5]), the kind of object to spawn at +0x18 and the id
  * of the track effect record to emit at +0x1C (handleEffectEvent looks that
@@ -614,7 +614,7 @@ done:
 
     *(int *)entry = foundId;
     *(unsigned char *)(entry + 0x2e) = obj->getBool(lbl_80349890, 0);
-    *(int *)(entry + 0x28) = fn_8029FE6C(obj->name(kSysName));
+    *(int *)(entry + 0x28) = findTrackEffectIdByName(obj->name(kSysName));
 
     pos = obj->getVec(lbl_8055CB58);
     *(float *)(entry + 4) = pos.x;
@@ -741,7 +741,7 @@ int findTrackEffectRecord(int arg0) {
 }
 
 #pragma pop
-int fn_8029FE6C(const char *name) {
+int findTrackEffectIdByName(const char *name) {
     /* Look up a 0x24-byte named entry in gEffectNameTable (count gTrackEffectCount) by case-insensitive name; return its field at +0x20, or -1 if not found. */
     unsigned char *entry = gEffectNameTable;
     int index = 0;
