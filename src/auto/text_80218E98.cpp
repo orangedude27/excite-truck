@@ -6176,14 +6176,22 @@ extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
 }
 
 extern "C" void measureTextItemBounds(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 *outTop, s32 *outRight, s32 *outBottom) {
-    /* gText item measure method: report the item's screen bounds from its grid
-     * position, the measured text width and the font's size. */
+    /* gText item measure method: report the item's screen bounds.  The grid
+     * position is the left/top corner; the right edge adds the string's measured
+     * width and the bottom edge the font's glyph height, both to the left corner
+     * (that is what the game does). */
+    struct GTextItem {
+        void *vtable;  /* 0x0 */
+        void *font;    /* 0x4: the loaded gText font block */
+        s32 text;      /* 0x8: the string to measure */
+    };
+    GTextItem *gtext = (GTextItem *)item;
     f32 textScale = 1.0f;
     *outLeft = gridX;
     *outTop = gridY;
-    s32 textWidth = (s32)getTextWidth(*(s32 *)((u8 *)item + 4), *(s32 *)((u8 *)item + 8), textScale);
+    s32 textWidth = (s32)getTextWidth((s32)gtext->font, gtext->text, textScale);
     *outRight = gridX + textWidth;
-    *outBottom = gridX + fn_80232B70(*(s32 *)((u8 *)item + 4));
+    *outBottom = gridX + fontGlyphHeight(gtext->font);
 }
 #pragma scheduling on
 extern "C" void *fn_802226D4(void *self, s32 resourceId) {
