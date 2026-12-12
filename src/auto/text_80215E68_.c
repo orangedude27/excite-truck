@@ -261,7 +261,7 @@ void fn_80216194(void) {
 #define sPrimaryGroup     sPrimaryUiGroup
 #define updateGroup       fn_80218464
 #pragma dont_inline on
-void fn_802161CC(s32 includePrimary) {
+void updateAllUiGroups(s32 includePrimary) {
     /* Run the per-group update on every registered window group, skipping the
      * primary group unless includePrimary is set and skipping empty slots. */
     s32 slot;
@@ -385,7 +385,7 @@ void runUiFrame(void) {
     if (lbl_8055EF90 != NULL) lbl_8055EF90();
     processUiInput();
     if (sPrimaryUiGroup != 0) initPadStates();
-    fn_802161CC(0);
+    updateAllUiGroups(0);
     if (sPrimaryUiGroup != 0) {
         updateUiGroupWidgets(sPrimaryUiGroup);
     }
@@ -644,7 +644,7 @@ s32 fn_802168F0(void *arg0) {
             fn_80236674();
             if (sPrimaryUiGroup != 0) fn_8021747C(sPrimaryUiGroup, 3, sp, f30);
         }
-        fn_802161CC(1);
+        updateAllUiGroups(1);
         renderUiFrame();
         if (f28 == f30) break;
         f30 -= f31 * getFrameDeltaTime();
