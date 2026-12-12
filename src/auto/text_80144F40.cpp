@@ -1364,7 +1364,7 @@ extern "C" void fn_801465C8(void *slot) {
 /* Releases an array-holding object stored in *slot: destroys its array at +0xC
    with __dt__24J3DUMtxAnmCacheTableBaseFv_8014641C via freeArrayWithCallback, clears the
    object's fields, frees the object, and leaves the slot empty. */
-extern "C" void destroyOverlayCacheTable(void *slot) {
+/* Release the cache-table holder in *slot: free its +0xC array via the J3DUMtxAnmCacheTableBase destructor callback, clear the holder's fields, free it, and empty the slot. */ extern "C" void destroyOverlayCacheTable(void *slot) {
     void *object = *(void **)slot;
     if (object != 0) {
         if (object != 0) {
