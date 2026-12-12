@@ -251,23 +251,23 @@ extern char lbl_8034D130[];
 /* Deleting destructor for a FileDisk DVD file node: reset its vtable, close the
  * embedded DVD handle when valid (logging failures), and release the node back
  * to the pool when shouldFree > 0. */
-void *FileDisk_release(void *dvdFile, int shouldFree) {
+/* FileDisk node release (vtable slot 0x30): restores the node vtable, closes its DVD handle when valid, and returns the node to the pool when freeSlot is set. */ void *FileDisk_release(void *fileNode, int freeSlot) {
     void (*releaseNode)(void *);
-    if (dvdFile != 0) {
-        if (*((unsigned char *)dvdFile + 0x80) != 0) {
-            *(void **)dvdFile = &lbl_8034D130;
+    if (fileNode != 0) {
+        if (*((unsigned char *)fileNode + 0x80) != 0) {
+            *(void **)fileNode = &lbl_8034D130;
         } else {
-            *(void **)dvdFile = &lbl_8034D130;
+            *(void **)fileNode = &lbl_8034D130;
         }
-        if (*((unsigned char *)dvdFile + 0x80) != 0 && DVDClose((char *)dvdFile + 4) == 0) {
-            Abend_Log((const char *)&lbl_8034D0E4, (char *)dvdFile + 0x40);
+        if (*((unsigned char *)fileNode + 0x80) != 0 && DVDClose((char *)fileNode + 4) == 0) {
+            Abend_Log((const char *)&lbl_8034D0E4, (char *)fileNode + 0x40);
         }
-        if (shouldFree > 0) {
+        if (freeSlot > 0) {
             releaseNode = FileDisk_freeNode;
-            releaseNode(dvdFile);
+            releaseNode(fileNode);
         }
     }
-    return dvdFile;
+    return fileNode;
 }
 
 extern const char lbl_8034D104[];
