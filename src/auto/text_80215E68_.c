@@ -40,7 +40,7 @@ extern s32 isBootOption400Set(void);
 extern s32 fn_80230DA0(void);
 extern s32 DrawList_shutdown(void);
 extern s32 fn_802C2B48(void);
-extern s32 fn_80211F64(void);
+extern s32 updateFrameDeltaTime(void);
 extern s32 processUiInput(void);
 extern s32 fn_80129AFC(void);
 extern void updateUiGroupWidgets(void *);
@@ -381,7 +381,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 void fn_8021662C(void) {
     /* Run one UI frame: process input, update active UI, and render if the frame state is unchanged. */
     s32 savedFrameState = lbl_8055EF78;
-    fn_80211F64();
+    updateFrameDeltaTime();
     if (lbl_8055EF90 != NULL) lbl_8055EF90();
     processUiInput();
     if (sPrimaryUiGroup != 0) fn_80129AFC();
@@ -584,8 +584,8 @@ s32 fn_802168F0(void *arg0) {
     lbl_8055EF70 = 0;
     if (prev != 0) lbl_8055EF74 = 0;
     UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
-    fn_80211F64();
-    fn_80211F64();
+    updateFrameDeltaTime();
+    updateFrameDeltaTime();
     f2 = sp[0] > lbl_80563484 ? sp[0] : lbl_80563484;
     f28 = lbl_80563468;
     f29 = f28 / f2;
@@ -648,7 +648,7 @@ s32 fn_802168F0(void *arg0) {
         fn_802166B8();
         if (f28 == f30) break;
         f30 -= f31 * getFrameDeltaTime();
-        fn_80211F64();
+        updateFrameDeltaTime();
     }
     fn_80216194();
     lbl_8055EF70 = 0;

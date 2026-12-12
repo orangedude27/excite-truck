@@ -105,7 +105,7 @@ extern void updateSelectionOverlay(s32);
 extern void updateSessionCarInfo(s32);
 extern void drawFullscreenQuad(s32);
 extern void DrawList_shutdown(void);
-extern void fn_80211F64(void);
+extern void updateFrameDeltaTime(void);
 extern void fn_80129AFC(void);
 extern void fn_802C2B48(void);
 extern void fn_801795B0(void);
@@ -628,7 +628,7 @@ void fn_80008F98(void)
       }
     }
     fn_802C855C();
-    fn_80211F64();
+    updateFrameDeltaTime();
     fn_80129AFC();
     fn_802C2B48();
     if (var_r24 != 0)
@@ -1078,7 +1078,7 @@ skip16:
             drawFullscreenQuad(getOverlayFadeValue() << 24);
         }
         DrawList_shutdown();
-        fn_80211F64();
+        updateFrameDeltaTime();
         fn_80129AFC();
         fn_802C2B48();
     }

@@ -540,7 +540,7 @@ extern "C" int fn_80211F54(void) {
     #undef s_uiMode
 }
 
-extern "C" void fn_80211F64(void) {
+extern "C" void updateFrameDeltaTime(void) {
     /* Update a global delta-time value from the frame timer unless paused/disabled; always store the last tick. */
     float scaledDelta;
     float clampedDelta;
@@ -2036,7 +2036,7 @@ extern "C" s32 getActiveWindowMenuIndex(void) {
     return 0;
 }
 #pragma dont_inline reset
-#define DELTA_TIME lbl_8055EF10  /* .sbss: clamped per-frame delta time, updated by fn_80211F64 */
+#define DELTA_TIME lbl_8055EF10  /* .sbss: clamped per-frame delta time, updated by updateFrameDeltaTime */
 extern "C" f32 getFrameDeltaTime(void) {
     /* Return the current frame's clamped delta time in seconds. */
     return DELTA_TIME;
