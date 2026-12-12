@@ -288,7 +288,7 @@ s32 fn_80231504(s32 state) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Look up a texture block by name in the global block table and return its index, or -1 if not found. */
+/* findFontBlockIndex - look up a font/texture block by case-insensitive name in the gTexBlockCache slot table; return its index, or -1 if not found. */
 s32 findFontBlockIndex(const char *name) {
     s32 offset = 0;
     s32 i = 0;
