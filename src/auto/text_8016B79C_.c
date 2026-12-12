@@ -35,7 +35,7 @@ extern "C" s32 countAvailableRingSets(void);
 extern "C" void fn_8016C55C(void *, void *);
 extern "C" void *fn_8016C598(void *, int, int);
 extern "C" s8 fn_8016C768(void *, void *, void *);
-extern "C" s32 fn_8016CD4C(void *);
+extern "C" s32 nextObjectFileEntry(void *);
 extern "C" void *initObjectFileList(void *, s32, s32);
 extern "C" s32 countObjectFileEntries(void *, void *);
 extern "C" void fn_8016CE94(void *, f32);
@@ -113,7 +113,7 @@ typedef struct { s32 w[12]; } Blk8016C768;
 // array constructor constructNewArray, which returns the first entry (0x10 past the
 // array header it keeps there).  data/data2 both hold that pointer, count is
 // how many entries there are and index is the next entry to hand out;
-// fn_8016CD4C/fn_8016C55C return entry index and advance it, fn_8016C760 reads
+// nextObjectFileEntry/fn_8016C55C return entry index and advance it, fn_8016C760 reads
 // the index back as how many entries were filled in.
 typedef struct { s32 data; s32 index; s32 count; s32 data2; } List8016C768;
 #pragma cplusplus on
@@ -724,7 +724,7 @@ extern "C" void loadRingSetConfig(void *arg0) {
             do {
                 register u8 *temp;
                 temp = (u8 *)arg0;
-                fn_8016C768((void *)fn_8016CD4C(*(void **)(temp + 0x18)), item, temp + 0x14);
+                fn_8016C768((void *)nextObjectFileEntry(*(void **)(temp + 0x18)), item, temp + 0x14);
                 i++;
 get:
                 item = list->get(i);
@@ -1011,7 +1011,7 @@ void fn_8016CD28(void *record) {
     ((int *)record)[3] = 3;
 }
 
-s32 fn_8016CD4C(void *arg0) {
+s32 nextObjectFileEntry(void *arg0) {
     /* Return the address of the next 0x14-byte "rc_object_files" array entry,
        advancing this fixed-array allocator's hand-out index. */
     s32 *base = (s32 *)((List8016C768 *)arg0)->data;
@@ -1025,7 +1025,7 @@ s32 fn_8016CD4C(void *arg0) {
  * constructNewArray build each one with initObjectFileEntry (destroyObjectWithChildren is what takes an
  * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
- * index the next one fn_8016CD4C hands out. */
+ * index the next one nextObjectFileEntry hands out. */
 void *initObjectFileList(void *container, s32 count, s32 allocName) {
     List8016C768 *list = (List8016C768 *)container;
     s32 temp;
