@@ -2064,11 +2064,6 @@ struct DrawStyle80147BD0 {
     f32 corner_y1; /* 0x24 */
 };
 
-/* Draws one icon whose style is part-way between two: fills a temporary style
- * by interpolating the one at style toward the one at target by t (interpolateDrawStyle
- * copies the word at 0x00 and lerps the rest), interpolates the packed colour
- * from color toward targetColor by the same t, and draws the result into the
- * draw list given by drawList. */
 /* Draw one 2D icon whose 0x28-byte style is interpolated between style and target by t, with its packed colour lerped from color toward targetColor by t. */ extern "C" void drawLerpedIcon(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
                             u32 color, u32 targetColor, s32 drawList, f32 t) {
     s32 styleRecord[12]; /* the style interpolateDrawStyle fills in and drawArtPanel draws */
