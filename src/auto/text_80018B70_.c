@@ -323,18 +323,19 @@ s32 fn_80019604(void) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" s32 getCareerCompletedChassisCount(void) {
-    /* If a global interface object exists and supports the "other_unlockables" key, fetch
-       that subobject and query its "career_completed_chassis" flag/value (arg 0). */
-    struct Dummy {
-        virtual Dummy *f0(void *);
-        virtual void f1();
-        virtual s32 f2(void *);
-        virtual void f3();
-        virtual s32 f4(void *, s32);
+    /* Number of completed career chassis: the "career_completed_chassis" value of
+       the "other_unlockables" group of the global unlockable properties, or 0 when
+       that object is unavailable. */
+    struct UnlockableProperties {
+        virtual UnlockableProperties *getGroup(void *key);
+        virtual void unused0();
+        virtual s32 hasKey(void *key);
+        virtual void unused1();
+        virtual s32 getInt(void *key, s32 defaultValue);
     };
     if (gUnlockableProperties != 0) {
-        if (((Dummy *)gUnlockableProperties)->f2(sKeyOtherUnlockables) != 0) {
-            return ((Dummy *)gUnlockableProperties)->f0(sKeyOtherUnlockables)->f4(lbl_802FD434, 0);
+        if (((UnlockableProperties *)gUnlockableProperties)->hasKey(sKeyOtherUnlockables) != 0) {
+            return ((UnlockableProperties *)gUnlockableProperties)->getGroup(sKeyOtherUnlockables)->getInt(lbl_802FD434, 0);
         }
     }
     return 0;
