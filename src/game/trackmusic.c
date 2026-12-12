@@ -58,7 +58,7 @@ extern struct TrackMusicPlayOrder {
     long m_pad;
 } gTrackMusicPlayOrder;
 extern long gTrackMusicOrderCursor;
-extern long lbl_8055EED0;
+extern long gGoallineSfx;
 extern long gTrackMusicResource;
 extern long gTrackMusicCurrentSong;
 extern long __AXFXGetLfoSinTable_801769CC();
@@ -738,13 +738,13 @@ extern long createSoundObject(void *, long);
 extern long fn_802EC12C(void);
 extern void trackMusicSelectSongForEvent(void);
 extern char lbl_8033C9AC[];
-extern long lbl_8055EED0;
+extern long gGoallineSfx;
 #pragma scheduling invalid_target
 /* Initialize track music: create the goalline SFX sound, abort any current MP3
  * track, clear the pending song request, and pick the song for this event. */
 void fn_8021037C(void) {
 #define GOALLINE_SFX_NAME lbl_8033C9AC
-#define sGoallineSfx lbl_8055EED0
+#define sGoallineSfx gGoallineSfx
     sGoallineSfx = createSoundObject(GOALLINE_SFX_NAME, 1);
     requestMp3Abort();
     fn_802EC12C();
@@ -775,10 +775,10 @@ extern "C" void trackMusicShutdown(void) {
     gTrackMusicResource = 0;
     gTrackMusicCurrentSong = -1;
     TrackMusic_markSongsUnloaded();
-    if (lbl_8055EED0 != 0) {
-        ((Obj *)lbl_8055EED0)->f(1);
+    if (gGoallineSfx != 0) {
+        ((Obj *)gGoallineSfx)->f(1);
     }
-    lbl_8055EED0 = 0;
+    gGoallineSfx = 0;
 }
 #pragma dont_inline reset
 #pragma cplusplus off
