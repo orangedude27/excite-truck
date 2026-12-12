@@ -161,7 +161,7 @@ unsigned char fn_802C54CC(unsigned int value) { return (unsigned char)(value >> 
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-void fn_802C54D4(void) {
+void mrModelSortDisplayEntries(void) {
     extern int lbl_804C1390[];
     extern int lbl_804C13A8[];
     extern s8 gModelDisplayDirty;
@@ -253,7 +253,7 @@ extern int gModelInstances[];
     }
 }
 
-extern void fn_802C54D4(void);
+extern void mrModelSortDisplayEntries(void);
 extern int lbl_804C1390[];
 #pragma dont_inline on
 #pragma dont_inline on
@@ -262,7 +262,7 @@ extern int lbl_804C1390[];
     int itemCount;
     void **entries;
     int index;
-    fn_802C54D4();
+    mrModelSortDisplayEntries();
     if (level > 0) {
         void *entry = MRModel_GetDetailLevelRecord(level);
         entries = *(void ***)entry;
