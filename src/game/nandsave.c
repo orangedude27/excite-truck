@@ -20,7 +20,7 @@ extern void KERNEL_AddResetCallback(void *, void *);
 extern int fn_802E8C6C(int);
 extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
-extern char lbl_8055D248;
+extern char strMemcardTaskName;
 extern char lbl_8055D250;
 extern char lbl_8034DEC4[];
 extern char lbl_8034DF00[];
@@ -348,7 +348,7 @@ void rmemcardCorruptReset(void) {
     fn_801282EC(0x80);
     gMemcardAsyncBuffer = operatorNewArray(0x55730, sMemcardAsyncAllocName);
     fn_802E6B50();
-    addBgCallback((void *)rmemcardPumpAsync, &lbl_8055D248);
+    addBgCallback((void *)rmemcardPumpAsync, &strMemcardTaskName);
     KERNEL_AddResetCallback((void *)fn_802E8C6C, &lbl_8055D250);
 }
 
@@ -413,7 +413,7 @@ extern char lbl_8034DF00[];
 extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
 extern int gMemcardAsyncBuffer;
-extern char lbl_8055D248;
+extern char strMemcardTaskName;
 extern char lbl_8055D250;
 extern char lbl_8034DEC4[];
 extern unsigned char lbl_8055D255;
