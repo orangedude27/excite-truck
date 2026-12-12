@@ -8,7 +8,7 @@ extern unsigned char sLeagueTablesBuilt; /* set once the league tables have been
 extern int leagueNameCup;           /* "Cup" */
 extern int leagueNameTruck;           /* "Truck" */
 extern int leagueNameDirt;           /* "Dirt" */
-extern char lbl_8032BEC0[];        /* "Modified" */
+extern char leagueNameModified[];        /* "Modified" */
 extern char lbl_8032BEE4[];        /* "AIDriver: league not set!" */
 extern char lbl_8032BECC[];        /* "driver: bad league %d" */
 extern void fn_80128668(void*);    /* free */
@@ -34,7 +34,7 @@ char *leagueNameForId(int league) {
         case 3:
             return (char *)&leagueNameCup;
         case 1:
-            return lbl_8032BEC0;
+            return leagueNameModified;
         case 2:
             return (char *)&leagueNameTruck;
         case 0:
