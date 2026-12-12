@@ -552,7 +552,7 @@ void getCurrentCameraTransform(u32 *outTransform, f32 *outFov) {
  * from the current camera into that one (blend record 0, mode 0x22, its own
  * fov as the target scale); without, it copies the record over the current
  * camera and cancels whatever blend record 0 was running. */
-void fn_80276CB0(char *name, int blend) {
+void setCurrentCameraByName(char *name, int blend) {
     struct CameraEntry *entry = (struct CameraEntry *)findCameraEntryByName(name);
 
     if (entry == 0)

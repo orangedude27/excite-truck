@@ -3399,7 +3399,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     extern void fn_801796BC(unsigned char);
     extern s32 getLocalizedText(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
-    extern void fn_80276CB0(void *, s32);
+    extern void setCurrentCameraByName(void *, s32);
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern u8 lbl_8055E2DC;
     extern u8 sUiNamePool[];
@@ -3439,7 +3439,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     inPtr[0] = lower;
     inPtr[1] = floorValue;
     fn_802A95A8(outPtr, inPtr, lower, upper);
-    fn_80276CB0(uiStrings + 0x630, 0);
+    setCurrentCameraByName(uiStrings + 0x630, 0);
     popupMessage = getLocalizedText(uiStrings + 0x654);
     popupArg = getLocalizedText(uiStrings + 0x63C);
     pushPopup((void *)popupArg, popupMessage, (void (*)())fn_80161438, 0);
