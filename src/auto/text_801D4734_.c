@@ -2823,7 +2823,7 @@ static inline int fn_801D77EC_Find(void *arg0, unsigned int arg1) {
     return -1;
 }
 
-void fn_801D77EC(void *list, unsigned int item) {
+void removeEventItem(void *list, unsigned int item) {
     int count;
     int lastIndex;
     unsigned int *items;

@@ -97,7 +97,7 @@ extern void setMorphAudioWeight(int, float);
 extern void applyMorphGroupWeight(void *, float);
 extern void fireActionSequenceGroup(s32);
 extern void fn_801D77E8(s32);
-extern void fn_801D77EC(s32);
+extern void removeEventItem(s32);
 extern void addCollectableToEvent(s32);
 
 extern void fn_80128668(void*);
@@ -129,9 +129,9 @@ void fn_801D90F0(s32 userData) {
     fn_801D77E8(userData - 4);
 }
 
-/* Callback wrapper: forward to fn_801D77EC with the pointer backed up to its enclosing structure (userData - 4). */
+/* Callback wrapper: forward to removeEventItem with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_801D90F8(s32 userData) {
-    fn_801D77EC(userData - 4);
+    removeEventItem(userData - 4);
 }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
