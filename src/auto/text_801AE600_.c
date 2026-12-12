@@ -34,7 +34,7 @@ extern const char lbl_803359AC[];
 extern const char lbl_803359BC[];
 extern const char lbl_803359CC[];
 extern int operatorNewArray(int, const char *);
-extern int fn_802794AC(int, void *);
+extern int carTypeIsReal(int, void *);
 extern float lbl_80562574;
 extern void fn_801AFA20(void);
 /* End-of-race bookkeeping.  One static block at lbl_80435740 holds
@@ -627,7 +627,7 @@ void createRaceResultTables(Src *arg0)
       Ent78 *s = &arg0->e[i];
       Ent78 *d = &dst[i];
       int id = s->id;
-      if (fn_802794AC(id, ((char *) arg0) + 0x3E4) == 0)
+      if (carTypeIsReal(id, ((char *) arg0) + 0x3E4) == 0)
       {
         break;
       }

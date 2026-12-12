@@ -8,7 +8,7 @@ typedef float f32;
 /* CarMgr keeps its per-level car table in a heap block tagged "CarMgr::info"
    (lbl_8055EB78, 0x608 bytes, initCarInfo): eight CarMgrEntry records and then
    the counts and the slot table at 0x5E0.  The car type stored at +0x44 is one
-   of the five values CarTypeIsReal (fn_802794AC) knows about; they spell 'P'
+   of the five values CarTypeIsReal (carTypeIsReal) knows about; they spell 'P'
    to 'T'. */
 enum CarType {
     CAR_TYPE_P = 0x50, /* a real car */
@@ -199,7 +199,7 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     *(s32 *)(entry + 8) = arg1;
     *(s32 *)(entry + 4) = arg0;
     if (arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E0)) *(s32 *)(lbl_8055EB78 + 0x5E0) = arg0 + 1;
-    if (fn_802794AC(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
+    if (carTypeIsReal(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
 }
 #pragma pop
 /* Return CarMgrTail.realCount: one past the highest car record whose type is real. */

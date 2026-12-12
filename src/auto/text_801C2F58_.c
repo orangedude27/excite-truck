@@ -736,7 +736,7 @@ extern f32 fn_80139048(void);
 extern u8 *fn_80137C54(s32);
 extern void dispatchStartPlacement(void *, s32, s32);
 extern void fn_801B8048(void *, s32, f32, f32);
-extern s32 fn_802794AC(s32, s32);
+extern s32 carTypeIsReal(s32, s32);
 extern void updateTrailerCar(s32);
 extern void *fn_801B2ED0(s32);
 __declspec(section ".sdata") extern char lbl_8055AA48[];
@@ -894,7 +894,7 @@ __repair_literal = 4;
             n = 0;
             for (j = 0; j < lbl_8055E804; j++) {
                 if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0xc), j) == 0) continue;
-                if (fn_802794AC(*(s32 *)(getRegisteredObject(j) + 0x1f0), 0) == 0) continue;
+                if (carTypeIsReal(*(s32 *)(getRegisteredObject(j) + 0x1f0), 0) == 0) continue;
                 p = getRegisteredObject(j);
                 if (p == 0) break;
                 place.id = -1;
@@ -975,7 +975,7 @@ __repair_literal = 4;
                 place.pos.y = place.m.rot.m[7] * scale;
                 place.pos.z = place.m.rot.m[8] * scale;
                 (*(void (**)(u8 *, struct Placement *))(*(u8 **)p + 0x54))(p, &place);
-                if (fn_802794AC(*(s32 *)(p + 0x1f0), 0) != 0 && (__AXFXGetLfoSinTable_801769CC()[1] & 0x1400)) {
+                if (carTypeIsReal(*(s32 *)(p + 0x1f0), 0) != 0 && (__AXFXGetLfoSinTable_801769CC()[1] & 0x1400)) {
                     updateTrailerCar(j);
                 }
                 n++;
