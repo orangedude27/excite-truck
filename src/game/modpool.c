@@ -205,8 +205,8 @@ extern void fn_802CE7D4(int, int, void *);
 extern int loadPoolStartRequest(int, void *, int, int *, void *, void *, int, int);
 #pragma push
 #pragma scheduling invalid_target
-/* Stamp a model-pool slot with the pool's request counter (+0x3C) and, when it is idle (+0x38 == 0), start an async 'MODL' load into it, saving the request id at +0x2C and marking the slot busy. */ void modPoolRequestModelLoad(void *modelSlot) {
-    /* Stamp the slot with the pool's load counter and, if idle, start an async MODL load. */
+/* Stamp a model-pool slot with the pool's request counter (+0x3C) and, when it is idle (+0x38 == 0), start an async 'MODL' load into it, saving the request id at +0x2C and marking the slot busy. */
+void modPoolRequestModelLoad(void *modelSlot) {
     void *pool = *(void **)((char *)modelSlot + 4);
     int requestId;
     int loadedSize;
