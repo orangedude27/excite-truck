@@ -1302,7 +1302,7 @@ void fn_80275D0C(void *arg0, void *arg1)
 }
 #pragma pop
 #pragma pop
-void applyCameraViewMatrix(void *camera) {
+/* Camera mode 21: make the view transform (0x1A4) and angle (0x1D4) an outside system stored for this camera the ones in use (0x058/0x0BC), for fn_80276044 to hand to the renderer. */ void applyCameraViewMatrix(void *camera) {
     /* Camera mode 21: make the view transform and angle an outside system stored
      * for this camera (0x1A4/0x1D4) the ones in use (0x058/0x0BC), for fn_80276044
      * to hand to the renderer.  See the Camera struct in src/auto/text_80265DD8_.c. */
