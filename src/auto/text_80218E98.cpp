@@ -3445,18 +3445,18 @@ extern "C" void fn_8021D618(void) {
     ((void (*)(void))refreshChoiceListWidget)();
 }
 
-extern "C" void refreshChoiceListWidget(void *self) {
+/* Copy the currently selected option string into the widget's text buffer (or the "???" placeholder when the index is out of range), refresh its layout, and mark it dirty when active. */ extern "C" void refreshChoiceListWidget(void *widget) {
     /* Copies the currently selected option string into self+0x268 (or "???" if out of range), refreshes layout, and sets a dirty flag. */
-    s32 index = *(s32 *)*(s32 **)((u8 *)self + 0x254);
-    if (index >= 0 && index < *(s32 *)((u8 *)self + 0x258)) {
-        strcpy((char *)self + 0x268,
-               *(char **)(*(s32 *)((u8 *)self + 0x2B8) + index * 4));
+    s32 selectedIndex = *(s32 *)*(s32 **)((u8 *)widget + 0x254);
+    if (selectedIndex >= 0 && selectedIndex < *(s32 *)((u8 *)widget + 0x258)) {
+        strcpy((char *)widget + 0x268,
+               *(char **)(*(s32 *)((u8 *)widget + 0x2B8) + selectedIndex * 4));
     } else {
-        strcpy((char *)self + 0x268, (char *)&sUnknownOptionText);
+        strcpy((char *)widget + 0x268, (char *)&sUnknownOptionText);
     }
-    updateWidgetBounds(self);
-    if (*(u8 *)((u8 *)self + 0x1A) != 0)
-        *(u8 *)((u8 *)self + 0x234) = 1;
+    updateWidgetBounds(widget);
+    if (*(u8 *)((u8 *)widget + 0x1A) != 0)
+        *(u8 *)((u8 *)widget + 0x234) = 1;
 }
 
 /* Game::MemoryCard::Resource constructor: initializes the object as a choice-list widget
