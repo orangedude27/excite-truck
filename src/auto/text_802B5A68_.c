@@ -2102,7 +2102,7 @@ s32 redrawBrushPreview(s32 arg0)
   }
 
 }
-/* Apply a 5-word UI configuration to the global UI state, recompute layout, apply changes, and refresh. */ 
+/* Copy a pointer event's 5 config words into the shared debug-UI state (default id 8), rescale its cursor fields, run pending text callbacks and refresh the brush preview. */
 void applyUiEventConfig(void *config) {
     #pragma small_data off
     gDebugInputState[0] = 8;
