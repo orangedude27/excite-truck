@@ -21,14 +21,6 @@ extern int freeNewArrayBlock(int);
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
  * per list from the ring-buffer allocator, every list indexed by slot.  The
  * names are the game's own allocation tags ("masslist", "cslist", ...). */
-#define massList      lbl_8055E794 /* 0xB0-byte body record per slot (pose, mass) */
-#define csList        lbl_8055E798 /* 0x1F0-byte orientation record per slot */
-#define ccList        lbl_8055E79C /* 0x190-byte wheel record per slot */
-#define cxList        lbl_8055E7A4 /* 0x14 bytes per slot */
-#define aList         lbl_8055E7A0 /* one "leave this slot alone" flag byte per slot */
-#define poolCapacity  lbl_8055E790 /* slots the pools were sized for */
-#define poolIndex     lbl_8055E78C /* next free slot */
-#define Mem_Free      freeNewArrayBlock  /* frees a block; the data sits 0x10 above its header */
 int fn_801BD628(float *arg0) {
     /* Return 1 if all three components are within the finite bounds
        [-100000, 100000], else 0. */
