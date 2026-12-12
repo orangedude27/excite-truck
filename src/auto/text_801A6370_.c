@@ -734,7 +734,7 @@ extern "C" void fn_801A6C14(void *arg0)
  * the four-float quaternion. fn_801A63C4 converts tick gaps to time, so the
  * ratio here is (elapsed from the earlier key) / (span between the two keys);
  * that 0..1 factor feeds fn_8012F57C's quaternion slerp into outQuat. */
-float fn_801A70EC(int outQuat, const void *fromKey, void *toKey, int nowTick) {
+float slerpMoveRotation(int outQuat, const void *fromKey, void *toKey, int nowTick) {
     float blend;
     float span;
     span = fn_801A63C4(*(int *)((char *)toKey + 4), *(const int *)((const char *)fromKey + 4));
@@ -808,9 +808,9 @@ void fn_801A7178(void *arg0, float *arg1)
   char *temp;
   temp = p + 0x2700;
   data = *((char **) temp);
-  fn_801A70EC((int) a, data + 0x4d, data, time);
+  slerpMoveRotation((int) a, data + 0x4d, data, time);
   data = *((char **) (p + 0x2700));
-  fn_801A70EC((int) b, data + 0x9a, data + 0x4d, time);
+  slerpMoveRotation((int) b, data + 0x9a, data + 0x4d, time);
   fn_8012F57C((int) q, b, a, *((float *) (p + 0x2738)));
   m = (float (*)[3]) (p + 0x3c);
   thr = sZeroConst;
