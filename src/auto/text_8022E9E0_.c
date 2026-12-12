@@ -22,7 +22,7 @@ extern void fn_8012A570(u32, void *);
 extern void fn_8012A5E8(void *);
 extern void Abend_Panic(const char *);
 extern void Abend_Log(char *);
-extern void fn_8022ED50(s32);
+extern void removeTailNode(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32); /* matrix multiply-accumulate */
 extern void fn_80128668(void *);  /* free */
 extern void *getTailPredecessorNode(void);
@@ -146,7 +146,7 @@ void shutdownUIContexts(void) {
         node = getTailPredecessorNode();
         goto test;
 loop:
-        fn_8022ED50(((s32 *)lbl_8055F004)[1]);
+        removeTailNode(((s32 *)lbl_8055F004)[1]);
         node = getTailPredecessorNode();
 test:
         if (node != 0)
@@ -194,7 +194,7 @@ void pushUIContext(void) {
 }
 
 #pragma dont_inline on
-void fn_8022ED50(s32 arg0) {
+void removeTailNode(s32 arg0) {
     /* Detach the tail node's predecessor from the list in lbl_8055F004, then release arg0. */
     void *prevNode;
 
@@ -213,7 +213,7 @@ void fn_8022ED50(s32 arg0) {
 /* Pop the top UI context off the stack: release the tail node of the
    global UI-context list. */
 void popUIContext(void) {
-    fn_8022ED50(((s32 *)sUIContextList)[1]);
+    removeTailNode(((s32 *)sUIContextList)[1]);
 }
 
 s32 getCurrentUIContext(void) {
