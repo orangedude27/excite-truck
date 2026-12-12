@@ -84,7 +84,7 @@ extern "C" int isCircleNode(void **node) {
 #pragma push
 #pragma cplusplus on
 /* Returns nonzero when a named scene object's name is "eraser" (case-insensitive). */
-extern "C" int fn_8015ED54(void **object) {
+extern "C" int isEraserNode(void **object) {
     class NameNode {
     public:
         virtual char *getName();
@@ -239,7 +239,7 @@ enum {
 #pragma cplusplus reset
 #pragma pop
 
-extern int fn_8015ED54(void **);
+extern int isEraserNode(void **);
 extern void Abend_Log(const char *, int, const char *, ...);
 extern char lbl_8032F488[];
 extern char lbl_8055A080[], lbl_8055A090[], lbl_8055A08C[];
@@ -273,7 +273,7 @@ extern "C" void fn_8015EF84(void **arg0) {
     index = 0;
     goto fetch;
 process:
-    if (fn_8015ED54((void **)obj)) {
+    if (isEraserNode((void **)obj)) {
         union { double d; f32 f[2]; } coords;
         union { u64 bits; double d; } raw;
         volatile f32 differences[2];
