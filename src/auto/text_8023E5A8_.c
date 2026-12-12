@@ -920,7 +920,7 @@ int fn_8023F91C(int *outStatus) {
 }
 
 /* Calls optional hook, tracks NAND availability, and returns whether NAND became unavailable (-2 result). */
-int fn_8023F964(int *resultCode) {
+int updateNandBusyState(int *resultCode) {
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     if (fn_802E8D84() == 0) {
         lbl_8055F1C4 = 1;
