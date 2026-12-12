@@ -60,7 +60,7 @@ extern int fn_802C9638(void *, unsigned char *, float);
  * +0x1C and +0x20 (MRModel_SubmitInstanceAt transforms a caller's matrix into them).  Each
  * group holds the ModelElements of the model that belong to it, and an element
  * keeps one display-node pointer per instance from +0x14.  MRModel_LinkDisplayEntry links a
- * display entry into a node's list and fn_802C5720 sorts those entries and
+ * display entry into a node's list and MRModel_SubmitDisplayEntries sorts those entries and
  * submits them; gModelBatchActive says whether the caller is batching the submits
  * (beginModelBatch sets it, submitModelBatch clears it), and lbl_8055D008 is the mask of
  * group bits the caller wants drawn (MRModel_SubmitInstanceAt and fn_802C7458 set it per
@@ -258,7 +258,7 @@ extern int lbl_804C1390[];
 #pragma dont_inline on
 #pragma dont_inline on
 /* Refreshes model entries for a specific group (>0) or all groups, then notifies DB. */
-/* Refresh model entries for one detail level (>0) or all levels, then notify the status hook. */ void fn_802C5720(int level) {
+/* Refresh model entries for one detail level (>0) or all levels, then notify the status hook. */ void MRModel_SubmitDisplayEntries(int level) {
     int itemCount;
     void **entries;
     int index;
@@ -292,7 +292,7 @@ void fn_802C57B0(void) { }
     extern int lbl_8055D008;
     extern s8 gModelBatchActive;
     extern void mrModelResetDisplayEntries(void);
-    extern void fn_802C5720(int);
+    extern void MRModel_SubmitDisplayEntries(int);
     extern void fn_802C57B0(void);
     extern void fn_802CC550(int, void *, float, float);
     extern int fn_802C9638(void *, unsigned char *, float);
@@ -356,7 +356,7 @@ void fn_802C57B0(void) { }
         }
     }
     if ((u8)gModelBatchActive == 0) {
-        fn_802C5720(-1);
+        MRModel_SubmitDisplayEntries(-1);
     }
 }
 #pragma push
@@ -1985,7 +1985,7 @@ void beginModelBatch(void) {
     int groupId = 0;
 
     do {
-        fn_802C5720(groupId);
+        MRModel_SubmitDisplayEntries(groupId);
         groupId++;
     } while (groupId < 9);
     s_modelBatchActive = 0;
@@ -1995,7 +1995,7 @@ void beginModelBatch(void) {
 /* Restore the default GX material state, then release the model display entries for the given sort group; for the extra group 9 also empty the display-entry pool. */
 void fn_802C7A94(int groupId) {
     fn_802C7758();
-    fn_802C5720(groupId);
+    MRModel_SubmitDisplayEntries(groupId);
     if (groupId == 9) {
         mrModelResetDisplayEntries();
     }
@@ -2298,7 +2298,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
             }
         }
         if ((unsigned char)gModelBatchActive == 0) {
-            fn_802C5720(-1);
+            MRModel_SubmitDisplayEntries(-1);
         }
     }
     lbl_8055D008 = savedMask;
