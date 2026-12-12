@@ -4244,7 +4244,7 @@ extern "C" void findClosestCharIndex(void *, s32, s32, s32, s32, s32, s32);
 extern "C" char textEditWidgetVTable[];
 /* Destructor-like cleanup: install this object's vtable, release resources at
    offsets 0xA5C and 0xA60, run base cleanup, and optionally free the object. */
-extern "C" void *destroyTextEditWidget(void *self, s32 deletingFlag) {
+/* Deleting destructor of the text edit widget built by initTextEditWidget: restore its vtable, release the caret image (+0xA5C) and the optional scrollbar image (+0xA60), run the base widget destructor, and free the object when deletingFlag > 0. */ extern "C" void *destroyTextEditWidget(void *self, s32 deletingFlag) {
     if (self != 0) {
         *(void **)self = textEditWidgetVTable;
         releaseImageArt(*(void **)((u8 *)self + 0xA5C));
