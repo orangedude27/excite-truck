@@ -817,21 +817,21 @@ void fn_80128ED8(void *allocator, s32 base, s32 size) {
 }
 
 #pragma cplusplus on
-extern "C" void padStackArenaToAlignment(void *arg0, s32 arg1) {
-    /* Advance the buffer cursor to the next aligned boundary, reserve space via the virtual callback, and write a block tag. */
-    s32 basePtr;
+extern "C" void padStackArenaToAlignment(void *allocator, s32 alignment) {
+    /* Advance the stack arena's cursor to the next `alignment` boundary (keeping at least 0x30 bytes of gap), reserve the padding block through the arena's "internal" alloc vfunc, and write a 0x06630216 pad marker at the old cursor. */
+    s32 base;
     s32 cursor;
-    u32 alignedOffset;
+    u32 padOffset;
 
-    cursor = *(s32 *)((u8 *)arg0 + 8);
-    alignedOffset = arg1 - (cursor & (arg1 - 1));
-    if (alignedOffset < 0x30U) {
-        alignedOffset += arg1;
+    cursor = *(s32 *)((u8 *)allocator + 8);
+    padOffset = alignment - (cursor & (alignment - 1));
+    if (padOffset < 0x30U) {
+        padOffset += alignment;
     }
 
-    basePtr = *(s32 *)((u8 *)arg0 + 4);
-    ((Dummy80128EF0 *)arg0)->d2(alignedOffset - 0x30, &lbl_8032A05C, 3);
-    *(u32 *)(basePtr + cursor) = 0x06630216;
+    base = *(s32 *)((u8 *)allocator + 4);
+    ((Dummy80128EF0 *)allocator)->d2(padOffset - 0x30, &lbl_8032A05C, 3);
+    *(u32 *)(base + cursor) = 0x06630216;
 }
 #pragma cplusplus off
 /* Log the light stack allocator's peak usage ("Max alloc <max>K/<total>K"),
