@@ -319,7 +319,7 @@ extern "C" void fn_80298124(void) {
     }
 }
 
-extern "C" void updateRaceEffectSubsystems(void) {
+/* Per-frame tick of the race effect subsystems (effect system, torch fire, effect draw list, tex-pattern slots, ring fires, vehicle shadow), skipped when the frame delta is ~0. */ extern "C" void updateRaceEffectSubsystems(void) {
     /* Run per-frame updates for several global subsystems when the global time delta is non-zero. */
     float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
