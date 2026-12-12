@@ -1324,9 +1324,9 @@ void *drCreateCmprI4Texture(void *arg0, void *arg1)
 #pragma scheduling invalid_target
 /* Allocate the drgc texture cache's "texture_list" pool of DRTEX_SLOT_COUNT
  * DrTexRecord slots, zero every slot, and clear the bound-texture globals. */
-void drTexRecordPoolInit(void) {
-    int byteOffset;
-    int entryIndex;
+/* Allocate the drgc texture cache's "texture_list" pool of DrTexRecord slots from the game heap, zero every slot, and clear the bound-texture state globals. */ void drTexRecordPoolInit(void) {
+    int slotOffset;
+    int slotIndex;
 
     gBoundTexObj = 0;
     gLightmapTexRecord = 0;
@@ -1334,13 +1334,13 @@ void drTexRecordPoolInit(void) {
     gActiveTexRecord = 0;
     sDrTexRecordPool = operatorNewArray((void *)(DRTEX_SLOT_COUNT * DRTEX_SLOT_STRIDE), &sTexRecordPoolTag);
 
-    entryIndex = 0;
-    byteOffset = 0;
+    slotIndex = 0;
+    slotOffset = 0;
     do {
-        memset((char *)sDrTexRecordPool + byteOffset, 0, DRTEX_SLOT_STRIDE);
-        entryIndex++;
-        byteOffset += DRTEX_SLOT_STRIDE;
-    } while (entryIndex < DRTEX_SLOT_COUNT);
+        memset((char *)sDrTexRecordPool + slotOffset, 0, DRTEX_SLOT_STRIDE);
+        slotIndex++;
+        slotOffset += DRTEX_SLOT_STRIDE;
+    } while (slotIndex < DRTEX_SLOT_COUNT);
 }
 #pragma pop
 
