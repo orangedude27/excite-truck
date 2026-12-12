@@ -122,7 +122,7 @@ typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
     u8 pad0C[0x08];
     s32 playerCount; /* 0x14: how many of the four slots are in use */
     u8 pad18[0x04];
-    s32 currentPlayer; /* 0x1C: the player fn_80005740 bound the session to; the HUD
+    s32 currentPlayer; /* 0x1C: the player selectPlayerSession bound the session to; the HUD
                         * display lists are drawn for this one */
 } SessionState;
 
@@ -170,7 +170,7 @@ void fn_800056E0(s32 overlay) {
 }
 #pragma pop
 /* Session_selectPlayer: bind the active player index, car slot, car entry pointers, and HUD flags in gSessionState, and update the arena car state when the arena overlay is active. */
-void fn_80005740(s32 playerIdx) {
+void selectPlayerSession(s32 playerIdx) {
     u32 *sessionWords;
     void *carEntry;
     s32 carId;
@@ -268,7 +268,7 @@ extern "C" void selectPlayerHudOverlays(void) {
 #pragma cplusplus on
 /* Draws one frame of every player's HUD.
  *
- * First pass, per player: bind the session to that player (fn_80005740), and if the
+ * First pass, per player: bind the session to that player (selectPlayerSession), and if the
  * overlay selectPlayerHudOverlays picked for it this frame is not the one its HUD showed last frame,
  * have the old one give the screen back (slot 0x18) and the new one take it (slot 0x14).
  * The overlay is then run inside its own rectangle -- the whole screen while it owns the
@@ -308,7 +308,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
     for (s32 playerIndex = 0; playerIndex < playerCount; overlayEntry += 4, playerIndex++) {
         Overlay *overlay, *lastOverlay;
 
-        fn_80005740(playerIndex);
+        selectPlayerSession(playerIndex);
         overlay = *(Overlay **)(overlayEntry + 4);
         lastOverlay = *(Overlay **)(overlayEntry + 5);
         if (lastOverlay != overlay) {
@@ -337,7 +337,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
     for (s32 playerIndex = 0; playerIndex < playerCount; overlayEntry += 4, playerIndex++) {
         Overlay *overlay;
 
-        fn_80005740(playerIndex);
+        selectPlayerSession(playerIndex);
         overlay = *(Overlay **)(overlayEntry + 4);
         fn_80010EC8();
         DrawList_saveViewport(savedFullScreenRect, 0, 0, sScreenWidth, sScreenHeight);
