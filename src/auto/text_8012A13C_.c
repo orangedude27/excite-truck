@@ -63,8 +63,10 @@ void objectPoolRebuildFreeList(void *pool) {
 /* Destructor of the fixed-size block pool (built by fn_8012A13C/objectPoolInit, which
  * allocate `count` blocks of `blockSize` bytes and thread them into a free list;
  * one instance is the "Joint Pool").  Restores this class's vtable, releases the
- * block buffer unless the caller supplied it, clears the pointer and, when `flag`
- * is set, releases the pool object itself. */
+ * block buffer unless the caller supplied it, clears the pointer and, when
+ * `deleteFlag` is set, releases the pool object itself.
+ * Intended name: objectPoolDestroy (rename blocked: the stale, unconfigured unit
+ * src/game/iy_nw4r_snd.cpp still declares the generated name). */
 void *fn_8012A260(void *pool, s32 deleteFlag) {
     struct Pool {
         void **vtable;      /* +0x00 */
