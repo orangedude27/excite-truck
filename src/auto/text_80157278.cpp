@@ -2929,7 +2929,7 @@ extern "C" void endCrashBonusTracker(void *tracker, void *player) {
     }
 }
 
-extern "C" void fn_8015B708(Unk801577F0* self) {
+extern "C" void applyCurrentRecordValue(Unk801577F0* self) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
