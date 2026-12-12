@@ -31,23 +31,17 @@ extern char lbl_80339A20[]; /* "anim: release_buffer: unknown buffer %p" */
 #pragma scheduling invalid_target
 /* RealName: AnimBufferPool_Acquire — return the next free anim streaming buffer, or 0 if all 8 slots are in use. */
 s32 fn_801E68D4(void) {
-#define sAnimBufferInUse lbl_8055EAC8
-#define sAnimBufferPool  lbl_80487CC0
     s32 i;
     s32 buffer;
     u8 *inUsePtr;
 
-    for (i = 0, inUsePtr = (u8 *)sAnimBufferInUse; i < 8; ++inUsePtr, ++i) {
+    for (i = 0, inUsePtr = (u8 *)lbl_8055EAC8; i < 8; ++inUsePtr, ++i) {
         if (*inUsePtr == 0) {
-            buffer = sAnimBufferPool[i];
-            sAnimBufferInUse[i] = 1;
-#undef sAnimBufferInUse
-#undef sAnimBufferPool
+            buffer = lbl_80487CC0[i];
+            lbl_8055EAC8[i] = 1;
             return buffer;
         }
     }
-#undef sAnimBufferInUse
-#undef sAnimBufferPool
     return 0;
 }
 #pragma scheduling invalid_target
@@ -497,9 +491,10 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
     {
       float newTime = time + dt;
       obj->time = newTime;
-      if (((obj->flagC != 0) && (obj->frame >= data->count)) && (newTime >= data->endTime))
-      {
-        startAnimPlayer(obj, data, lbl_80562D78);
+      if (((obj->flagC != 0) && (obj->frame >= data->count))) {
+          if ((newTime >= data->endTime)) {
+            startAnimPlayer(obj, data, lbl_80562D78);
+          }
       }
     }
   }
