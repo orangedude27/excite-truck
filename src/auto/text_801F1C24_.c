@@ -28,7 +28,7 @@ __declspec(section ".data") extern int lbl_8033A644, lbl_8033A868, lbl_8033A928;
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90;
 #pragma pop
-extern int lbl_8055B124, lbl_8055B120;
+extern int lbl_8055B124, skyAllocTag;
 extern float lbl_80562F40, lbl_80562F44;
 extern const char lbl_8033ABA0[];
 extern const char lbl_8033AB3C[];
@@ -149,7 +149,7 @@ void *fn_801F1DE4(void) {
  * with a 3x3 identity matrix (stored as 12 floats starting at +0x0C),
  * flags at +0x08/+0x3C, and zeros elsewhere. */
 void createSky(void) {
-    void *object = operatorNew(0x40, &lbl_8055B120);
+    void *object = operatorNew(0x40, &skyAllocTag);
     if (object != 0) {
         float zero;
         float one;
