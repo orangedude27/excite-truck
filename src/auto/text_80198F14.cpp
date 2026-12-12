@@ -6208,7 +6208,7 @@ void fn_801A49E8(void* solid) {
     }
 }
 
-extern "C" void fn_801D06C4(void);
+extern "C" void notifySolidListeners(void);
 extern "C" void fn_8019BD54(void*, void*, s32, s32);
 extern "C" void applyBoxInfluence(void*, void*, s32, s32);
 extern "C" s32 fn_8019EA7C(void*, void*);
@@ -6218,9 +6218,9 @@ extern void fn_8019EECC(void*, void*);
 extern void transformInputToWorld(void*);
 extern void drawSphereAt(void*, s32, f32);
 void fn_801A49FC(s32 solid) {
-    /* If the solid/instance has a notify interface at +0x48, dispatch it to every listener in the first dispatch list (fn_801D06C4). */
+    /* If the solid/instance has a notify interface at +0x48, dispatch it to every listener in the first dispatch list (notifySolidListeners). */
     if (*(s32*)((u8*)solid + 0x48) != 0) {
-        fn_801D06C4();
+        notifySolidListeners();
     }
 }
 

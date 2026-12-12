@@ -98,7 +98,7 @@ extern "C" void fn_801D0650(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_801D06C4(void *listener) {
+extern "C" void notifySolidListeners(void *listener) {
     /* Call virtual slot 1 on every listener in the first dispatch list (sDispatchList). */
     struct Dummy {
         virtual void f0();
