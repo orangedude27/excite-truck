@@ -373,7 +373,7 @@ extern "C" s32 gxGetImageArt(s32, void *);
 extern "C" s32 gxGetImageWidth(s32);
 extern "C" s32 gxGetImageHeight(s32);
 extern "C" void *lbl_8033E878[];
-extern "C" void *lbl_8033DCF8[];
+extern "C" void *modelViewVtable[];
 extern "C" void updateWidgetBindings(void *);
 extern "C" f32 getFrameDeltaTime(void);
 extern "C" f32 lbl_80563504;
@@ -9395,7 +9395,7 @@ extern "C" void drawSwfElement(void *element) {
     if (modelView != 0) {
         f32 initialSpin = zeroScalar;
         f32 identityZero, identityOne;
-        *(void **)modelView = lbl_8033DCF8;
+        *(void **)modelView = modelViewVtable;
         *(s32 *)((u8 *)modelView + 4) = -1;
         *(f32 *)((u8 *)modelView + 0x38) = initialSpin;
         *(f32 *)((u8 *)modelView + 0x3C) = initialSpin;
@@ -10592,7 +10592,7 @@ extern "C" s32 fn_80229F60(void *widget) {
 }
 
 extern "C" void *lbl_8033E878[];
-extern "C" void *lbl_8033DCF8[];
+extern "C" void *modelViewVtable[];
 extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_80229FF0(void *widget) {
     /* Enable a UI widget (flag +0x244) and run its virtual vf17() update. */
@@ -10668,7 +10668,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8022A0CC(void *self, 
 }
 
 /* Deleting destructor of the spinning 3D model view a text widget builds in
- * initSpinningModelWidget (vtable lbl_8033DCF8): restore the object's own vtable, release
+ * initSpinningModelWidget (vtable modelViewVtable): restore the object's own vtable, release
  * the mrModel instance it holds at +0x04, and free the object itself when
  * deletingFlag > 0. */
 extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
@@ -10680,7 +10680,7 @@ extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
         f32 spinAngle;  /* +0x38 advanced by spinSpeed every frame */
         f32 spinSpeed;  /* +0x3C */
     };
-    #define ModelView_vtable       lbl_8033DCF8
+    #define ModelView_vtable       modelViewVtable
     #define mrModelReleaseInstance MRModel_ReleaseModel
 
     s32 modelId;
