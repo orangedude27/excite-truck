@@ -725,8 +725,8 @@ int releaseTableCacheRef(void *cache, unsigned int systemId) {
 #pragma dont_inline on
 /* Split an emitter list into its priority buckets: every emitter of `srcList`
  * is appended to the EfList at buckets + (priority - 1) * 0x104, the emitter's
- * priority (+0x44) being 1..9.  fn_8028F2EC does this before grouping each
- * bucket by texture, so emitters sharing a texture end up drawn together. */
+ * priority (+0x44) being 1..9.  The priority sort runs before each bucket is
+ * grouped by texture, so emitters sharing a texture end up drawn together. */
 void sortEmittersByPriority(int buckets, int *srcList) {
     int *base;
     int *cursor;
