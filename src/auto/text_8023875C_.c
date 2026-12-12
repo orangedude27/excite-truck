@@ -28,7 +28,7 @@ extern float lbl_805636F8;
 extern float sOverlayFarClip;
 extern float sOverlayFov;
 extern double lbl_80563700;
-extern int lbl_80563708;
+extern int uiFontTextureFileName;
 extern int lbl_8056370C;
 extern int drawTextLine(int, int, int, int, int, float, float, float, float, float);
 extern int queueTextDraw(int, int, int, int, float, float, float);
@@ -66,7 +66,7 @@ void loadUiFont(void) {
     var_r31 = values;
     var_r30 = 0U;
     lbl_8055F0D9 = 1;
-    values[0] = lbl_80563708;
+    values[0] = uiFontTextureFileName;
     values[1] = lbl_8056370C;
     do {
         if (fn_8012C33C(*var_r31) != 0) {
