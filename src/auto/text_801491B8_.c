@@ -1947,28 +1947,21 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma cplusplus off
-/* Latches the active/replay flag, refreshes the sub-object at +0x6C from the owner's +0x68 state, then applies a clamped time offset to the object at +0x00. */
-void latchCarFinish(void *owner) {
-#define ownerFlagsA0      0xA0
-#define ownerSubObject6C  0x6C
-#define ownerState68      0x68
-#define stateTime8D4      0x8D4
-#define stateTime8DC      0x8DC
-    f32 f0;
-    f32 f2;
-    void *state;
-    *(u8 *)((u8 *)owner + ownerFlagsA0) = 1;
-    refreshSoundDebugState((u8 *)owner + ownerSubObject6C, owner);
-    state = *(void **)((u8 *)owner + ownerState68);
-    f2 = lbl_80561648;
-    f0 = *(f32 *)((u8 *)state + stateTime8DC) - *(f32 *)((u8 *)state + stateTime8D4);
-    if (f2 > f0) f2 = f2; else f2 = f0;
-    pushAwardsRaceTimeIfEnabled(*(void **)owner, 0, *(f32 *)((u8 *)state + stateTime8DC) - f2);
-#undef stateTime8DC
-#undef stateTime8D4
-#undef ownerState68
-#undef ownerSubObject6C
-#undef ownerFlagsA0
+/* Per-car betarace finish latch: mark the car finished (+0xA0), refresh its
+ * sound-debug sub-object (+0x6C) from the race state (+0x68), then push the
+ * car's elapsed race time -- the state's end time minus its unclamped length,
+ * never negative -- to the awards handler for that player. */
+void latchCarFinish(void *car) {
+    f32 zero;
+    f32 clampedLength;
+    void *raceState;
+    *(u8 *)((u8 *)car + 0xA0) = 1;
+    refreshSoundDebugState((u8 *)car + 0x6C, car);
+    raceState = *(void **)((u8 *)car + 0x68);
+    zero = lbl_80561648;
+    clampedLength = *(f32 *)((u8 *)raceState + 0x8DC) - *(f32 *)((u8 *)raceState + 0x8D4);
+    if (zero > clampedLength) clampedLength = zero; else clampedLength = clampedLength;
+    pushAwardsRaceTimeIfEnabled(*(void **)car, 0, *(f32 *)((u8 *)raceState + 0x8DC) - clampedLength);
 }
 
 extern int pushAwardsRaceTimeIfEnabled();
