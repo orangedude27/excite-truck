@@ -209,7 +209,7 @@ int fn_80171DE4(void *point) {
     return hit;
 }
 
-int fn_80171E3C(void *__restrict arg0) {
+int isPositionClear(void *__restrict arg0) {
     extern int fn_802B04D4(float *);
     extern int pointInContainer(int, float, float);
     extern int lbl_8055E3A4;
@@ -261,7 +261,7 @@ int fn_80171EF8(const void *arg0, const void *arg1) {
         f.coords[1] = ((const float *)arg0)[1] + (((const float *)arg1)[1] - ((const float *)arg0)[1]) * t;
         f.coords[0] = ((const float *)arg0)[0] + (((const float *)arg1)[0] - ((const float *)arg0)[0]) * t;
         f.point = *(double *)f.coords;
-        if (fn_80171E3C(&f.point) == 0)
+        if (isPositionClear(&f.point) == 0)
             return 0;
         t += step;
     check:
@@ -276,7 +276,7 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
 {
   extern float fn_80129DC4(int, float, float);
   extern double cos(double);
-  extern int fn_80171E3C(void *);
+  extern int isPositionClear(void *);
   extern float lbl_80561A44;
   extern float lbl_80561A48;
   float pos[2];
@@ -302,7 +302,7 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
     pos[1] = temp + off[1];
     off[0] = (angle * c) - (s * zero);
     pos[0] = (*((float *) arg0)) + off[0];
-    if (fn_80171E3C(pos) != 0)
+    if (isPositionClear(pos) != 0)
     {
       break;
     }
@@ -1559,7 +1559,7 @@ void fn_8017431C(int arg0, int arg1)
     cam.v.a[2] = lbl_80561A44;
     sp38[0] = p[0];
     sp38[1] = p[2];
-    if ((fn_802B04D4(p) != 0) || (fn_80171E3C(sp38) == 0))
+    if ((fn_802B04D4(p) != 0) || (isPositionClear(sp38) == 0))
     {
       sp8[0] = p[0];
       sp8[1] = p[2];
@@ -2495,7 +2495,7 @@ extern "C" void fn_80175D40(void *arg0) {
   if(delta[0]*delta[0]+delta[1]*delta[1]<radius*radius||sCurrentGameTime>*(float *)(out+0x20)) {
    obj=(char *)getRegisteredObject(i);
    base[0]=*(float *)(obj+0x60);base[1]=*(float *)(obj+0x68);
-   if(fn_80171E3C(base)) {
+   if(isPositionClear(base)) {
     a=lbl_80561AF8;
     b=lbl_80561AFC;
     f25=fn_801725C8(sCurrentGameTime);
