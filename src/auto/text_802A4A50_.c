@@ -100,7 +100,7 @@ s32 collectMistChildItems(void);
 s32 RegisterTextureByName(void *, s32);
 void *findParamObject(void *);
 s32 mrModelCreateFromPath(void *, s32, s32);
-s32 fn_800216F4(void);
+s32 isTipsOverlayActive(void);
 f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
 extern s32 sLastWeatherTickMs;
@@ -174,7 +174,7 @@ f32 updateWeatherDeltaTime(void) {
     f32 clampedDelta;
     s32 nowMs;
     s32 deltaMs;
-    if (fn_800216F4() != 0) {
+    if (isTipsOverlayActive() != 0) {
         nowMs = KERNEL_GetTimeMs();
         deltaMs = nowMs - sLastWeatherTickMs;
         clampedDelta = kScalarPoint05;

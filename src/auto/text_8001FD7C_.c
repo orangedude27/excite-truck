@@ -1171,7 +1171,7 @@ int isTipsOverlayShown(void) {
     return active;
 }
 /* Returns whether the tips/results overlay is currently being shown. */
-unsigned char fn_800216F4(void) {
+unsigned char isTipsOverlayActive(void) {
     return OVERLAY_ON;
 }
 
