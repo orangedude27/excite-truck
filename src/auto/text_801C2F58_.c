@@ -30,7 +30,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define nth_string         fn_801C98F4  /* string blob, index -> index-th string */
 #define draw_entry_details drawEntryDetails  /* entry, x, y, line advance */
 
-#define FLOAT_TEN lbl_80562978 /* 10.0f: squared it is the 1/100 quantum
+#define FLOAT_TEN sTenFloat /* 10.0f: squared it is the 1/100 quantum
                                 * truncateToTwoDecimals truncates to, and a 10-unit
                                 * threshold in runPendingBannerMessages */
 
@@ -157,7 +157,7 @@ extern void *getSessionOwner(void);
 extern void applyPathSampleMode1(s32, void *, f32, f32);
 extern void buildEulerRotationMatrix(void *, f32 *);
 extern void mat33Mul(s32, void *, s32);
-extern f32 lbl_80562978;
+extern f32 sTenFloat;
 extern f32 lbl_80562980;
 extern f32 lbl_80562994;
 extern f32 lbl_80562974;
@@ -1059,7 +1059,7 @@ void fn_801C56AC(void)
   cAC = lbl_805629AC;
   cB8 = lbl_805629B8;
   c74 = lbl_80562974;
-  c78 = lbl_80562978;
+  c78 = sTenFloat;
   cBC = lbl_805629BC;
   var_f23 = 0;
   i = 0;
@@ -4102,7 +4102,7 @@ void runPendingBannerMessages(void) {
 
     /* If the pending timer at sPendingBannerState[2] is active, either reset it when out of window relative to sCurrentGameTime, or trigger actions for the two stored string names. */
     if (*(f32 *)&sPendingBannerState[2] >= lbl_80562970) {
-        if ((sCurrentGameTime < *(f32 *)&sPendingBannerState[2]) || ((sCurrentGameTime - *(f32 *)&sPendingBannerState[2]) > lbl_80562978)) {
+        if ((sCurrentGameTime < *(f32 *)&sPendingBannerState[2]) || ((sCurrentGameTime - *(f32 *)&sPendingBannerState[2]) > sTenFloat)) {
             *(f32 *)&sPendingBannerState[2] = lbl_80562994;
             sPendingBannerState[0] = 0;
             sPendingBannerState[1] = 0;
