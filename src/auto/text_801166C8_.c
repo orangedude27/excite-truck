@@ -4536,7 +4536,7 @@ void fn_8011CD78(void* table, void* bits) {
 
 #pragma pop
 /* Decodes 16 entries into workBuffer slices via decodePermutation16, decodes one final entry into objectBase fields, and clears the work-buffer flag at +0x180. */
-void fn_8011CD90(s32 objectBase, s32 bitReader, s32 workBuffer) {
+void binkDecodePermTables(s32 objectBase, s32 bitReader, s32 workBuffer) {
     s32 outputPtr = workBuffer;
     register s32 secondTablePtr = workBuffer + 0x100;
     s32 firstTablePtr = workBuffer + 0x140;
@@ -5347,7 +5347,7 @@ s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buf
     fn_8011C3A8(buffers[8], base + 0x50, 0x200, width, 4, 0x30, 0);
     fn_8011CD78(base + 0x1D0, base);
     fn_8011CD78(base + 0x1A0, base);
-    fn_8011CD90((s32)(base + 0x170), (s32)base, (s32)(base + 0x280));
+    binkDecodePermTables((s32)(base + 0x170), (s32)base, (s32)(base + 0x280));
     fn_8011CD78(base + 0x140, base);
     fn_8011CD78(base + 0x110, base);
     fn_8011CD78(base + 0xE0, base);
