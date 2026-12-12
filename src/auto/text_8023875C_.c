@@ -164,7 +164,7 @@ void fn_80238A74(int x, int y, int text, int color) {
 }
 
 #pragma use_lmw_stmw off
-void drawScreenRect(int x0, int y0, int x1, int y1, int screen) {
+/* Draw a filled screen-space rectangle between (left,top) and (right,bottom) in the given color: convert the top-left screen coordinates to the centered coordinates the quad drawer expects, then restore the normal draw mode. */ void drawScreenRect(int left, int top, int right, int bottom, int color) {
     /* Draw a filled screen-space rectangle between (x0,y0) and (x1,y1): convert
      * top-left screen coordinates to the centered coordinates the quad drawer
      * expects, then flush the draw list. */
@@ -173,7 +173,7 @@ void drawScreenRect(int x0, int y0, int x1, int y1, int screen) {
     DrawList_ResetAndBeginMode2(-1);
     halfHeight = (int)sScreenHeight / 2;
     halfWidth = (int)sScreenWidth / 2;
-    drawSolidScreenQuad(x0 - halfWidth, halfHeight - y0, x1 - halfWidth, halfHeight - y1, screen);
+    drawSolidScreenQuad(left - halfWidth, halfHeight - top, right - halfWidth, halfHeight - bottom, color);
     DrawList_RestoreNormalMode();
 }
 #pragma use_lmw_stmw on
