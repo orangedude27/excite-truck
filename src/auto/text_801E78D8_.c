@@ -60,7 +60,7 @@ struct FourLongs { long w0, w1, w2, w3; };
 extern long sCourseModelHandle;
 extern void MRModel_ReleaseModel(long);
 extern void PumpSystemTasks(void);
-extern void fn_801E8D48(void);
+extern void buildWheelObject(void);
 extern void fn_801E8DD4(void);
 extern void fn_801E8E38(void);
 extern void fn_801E8F10(long);
@@ -1221,7 +1221,7 @@ struct WheelInitRec {
  * fn_801F19FC construct it from that record; the object then goes onto the
  * world object list (fn_801E87D4, which takes it in r3, where the constructor
  * call above leaves it). */
-void fn_801E8D48(void) {
+void buildWheelObject(void) {
     struct WheelInitRec init;
     void *wheel;
 
@@ -1377,7 +1377,7 @@ void *fn_801E952C(void *context) {
 void fn_801E9564(long sceneData) {
     long i;
 
-    for (i = 0; i < 5; i++) fn_801E8D48();    // 'WHLP' wheel objects, "wheel" pool
+    for (i = 0; i < 5; i++) buildWheelObject();    // 'WHLP' wheel objects, "wheel" pool
     PumpSystemTasks();                            // finish pending work, run queued callbacks
     fn_801E8F10(sceneData);                   // the objects placed by the track's records
     for (i = 0; i < 0xC; i++) fn_801E8DD4();  // 'Panl' objects, "MutableWob" pool
