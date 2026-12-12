@@ -78,11 +78,11 @@ int parseTextJustify(const char *justify, int unused) {
 }
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-/* Read the float attribute `key` of the attribute set `attrs`: when the set exists and
- * holds that key, store its value through outValue and return 1; otherwise leave
- * *outValue alone and return 0.  fn_802AC4A8 uses this to let an animation override its
- * length with its "__anim_end__" attribute. */
-extern "C" int readFloatAttribute(void **attrs, int key, float *outValue) {
+/* Read the float attribute `keyString` of the attribute set `attrSet`: when the set exists and
+ * holds that key, store its value through outFloat and return 1; otherwise leave *outFloat
+ * alone and return 0.  fn_802AC4A8 uses this to let an animation override its length with its
+ * "__anim_end__" attribute. */
+extern "C" int readFloatAttribute(void **attrSet, int keyString, float *outFloat) {
     /* attribute set: vtable+0xC = hasEntry(key), vtable+0x24 = getFloat(key) */
     struct AttributeSet {
         virtual void v0();
@@ -94,9 +94,9 @@ extern "C" int readFloatAttribute(void **attrs, int key, float *outValue) {
         virtual void v6();
         virtual float getFloat(const char *key);
     };
-    if (attrs != 0 && ((AttributeSet *)attrs)->hasEntry((const char *)key) != 0) {
-        if (outValue != 0) {
-            *outValue = ((AttributeSet *)attrs)->getFloat((const char *)key);
+    if (attrSet != 0 && ((AttributeSet *)attrSet)->hasEntry((const char *)keyString) != 0) {
+        if (outFloat != 0) {
+            *outFloat = ((AttributeSet *)attrSet)->getFloat((const char *)keyString);
         }
         return 1;
     }
