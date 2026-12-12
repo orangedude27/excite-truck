@@ -77,7 +77,12 @@ void resetSessionModeFlags(void) {
 }
 #pragma opt_unroll_loops off
 #pragma ctrloop on
+/* Reset the frame-time statistics block: clear the 128 recorded frame times, then zero
+ * the sample index word (+0x200), restart the start time (+0x204) at the current
+ * millisecond clock and clear the frame counter (+0x208).
+ * Called once at boot from startupGameManagers. */
 void resetFrameTimeStats(void) {
+    /* +0x000: 128 f32 frame-time samples; +0x200/+0x204/+0x208: index, start ms, count. */
     f32 *p = (f32 *)sFrameTimeStats;
     s32 i;
     for (i = 0; i < 128; i++) {
