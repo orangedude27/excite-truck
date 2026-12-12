@@ -545,15 +545,15 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
 #pragma pop
 
 /* Draws the model for an animation node by building its world transform and submitting it. */
-void drawAnimNodeModel(void* node, s32 param) {
-    u8 sp[0x5c];
-    s32 temp_r31;
+/* Draw one animation node's model: build its world transform, transform the node position, and submit the instance. */ void drawAnimNodeModel(void* animNode, s32 viewMatrix) {
+    u8 scratch[0x5c];
+    s32 entryId;
 
-    temp_r31 = fn_801E5E24(*(s32*)((u8*)node + 4), (u8*)node + 0x53c,
-                             *(s32*)((u8*)node + 8), sp + 0x30);
-    transformPoint(sp + 0x24, sp + 0x54, param);
-    mat33Mul(sp, sp + 0x30, param);
-    MRModel_SubmitInstanceAt(*(s32*)node, sp, temp_r31, -1);
+    entryId = fn_801E5E24(*(s32*)((u8*)animNode + 4), (u8*)animNode + 0x53c,
+                             *(s32*)((u8*)animNode + 8), scratch + 0x30);
+    transformPoint(scratch + 0x24, scratch + 0x54, viewMatrix);
+    mat33Mul(scratch, scratch + 0x30, viewMatrix);
+    MRModel_SubmitInstanceAt(*(s32*)animNode, scratch, entryId, -1);
 }
 #pragma scheduling reset
 s32 fn_801E7650(void *arg0) {
