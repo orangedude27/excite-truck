@@ -721,13 +721,13 @@ int compareIntPairByKey(int *a, int *b) {
 }
 
 #pragma scheduling invalid_target
-void *insertSortedPair(void *arg0, int key, int value) {
+/* Append a (key, value) pair to the sorted table at +0x4A0, keep it ordered by key, update the cached head at +0x498, and return &head. */ void *insertSortedPair(void *table, int key, int value) {
     /* Append a (key, value) pair to the sorted table at +0x4A0, keep it
        ordered by key, update the cached head at +0x498, and return &head. */
 #define pairCount  0x494
 #define headValue  0x498
 #define pairArray  0x4A0
-    char *base = (char *)arg0;
+    char *base = (char *)table;
     int cnt;
     *(int *)(base + *(int *)(base + pairCount) * 8 + pairArray) = key;
     *(int *)(base + *(int *)(base + pairCount) * 8 + pairArray + 4) = value;
