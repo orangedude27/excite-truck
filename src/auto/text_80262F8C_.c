@@ -19,7 +19,7 @@ extern s32 fn_80128668(void);
 extern s32 getLocalizedText(const u8 *name); /* resource/text lookup by name */
 extern void drawTextIntArgs(s32 style, s32 x, s32 y, s32 w, s32 h, s32 param5, s32 text, s32 index, s32 flags, f32 scale);
 extern s32 releaseFontBlock(s32);
-extern const u8 lbl_80346324[];
+extern const u8 keyDecide[];
 extern const u8 lbl_80346120[];
 extern f32 oneFloat;
 s32 fn_80262F8C(s32 ptr, s32 count) {
@@ -465,7 +465,7 @@ void drawDecideOptionCaption(void *widget, s32 arg1) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = getLocalizedText(lbl_80346324);
+    labelText = getLocalizedText(keyDecide);
     drawTextIntArgs(0x12, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
