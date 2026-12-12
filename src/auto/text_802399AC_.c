@@ -1117,7 +1117,7 @@ extern "C" void UIOptions_SetEnabledForMenuState0(void *widget) {
 
 #pragma push
 #pragma small_data off
-extern s32 lbl_80341250[];
+extern s32 keyMusicVolume[];
 #pragma push
 #pragma scheduling invalid_target
 /* Draws the localized "UIOptions:MUSICVOLUME" option label using the widget's layout fields (+0x04..+0x10) and selection state (+0x18). */
@@ -1133,7 +1133,7 @@ void drawMusicVolumeCaption(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = getLocalizedText(&lbl_80341250[0]);
+    labelText = getLocalizedText(&keyMusicVolume[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
