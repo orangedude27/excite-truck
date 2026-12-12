@@ -203,7 +203,7 @@ extern s32 shortSparkSystem;
 extern s32 longSparkSystem;
 extern s32 glassShardSystem;
 extern void *effectEmitter;
-extern struct Obj8028 { void **vtable; } *terrainChunkTable[];
+extern struct Obj8028 { void **vtable; } *sEffectGroupTable[];
 extern void refreshSplatEmitterTransform(s32);
 extern void fn_8028CA70(s32);
 extern void updateExplosionSpawns(void);
@@ -335,7 +335,7 @@ extern void clearGlassShards(void *);
     resetSparkSystem(longSparkSystem);
     clearGlassShards((void *)glassShardSystem);
     ((Dummy *)effectEmitter)->v1();
-    void **groupSlot = (void **)terrainChunkTable;
+    void **groupSlot = (void **)sEffectGroupTable;
     s32 groupIndex = 0;
     do {
         void *group = *groupSlot;
@@ -356,7 +356,7 @@ extern "C" void updateEffectSystems(void) {
     fn_8028BD5C(longSparkSystem);
     updateGlassShards(glassShardSystem);
     ((Dummy *)effectEmitter)->v2();
-    void **slotPointer = (void **)terrainChunkTable;
+    void **slotPointer = (void **)sEffectGroupTable;
     s32 slotIndex = 0;
     do {
         void *chunkEffect = *slotPointer;
@@ -390,7 +390,7 @@ extern "C" void fn_8028A9F4(void) {
 
     ((Dummy *)effectEmitter)->v3();
 
-    void **slot = (void **)terrainChunkTable;
+    void **slot = (void **)sEffectGroupTable;
     s32 slotIndex = 0;
     do {
         void *entry = *slot;
@@ -498,7 +498,7 @@ extern "C" void initTerrainChunks(void *arg0) {
     extern void fn_8028ADF4(void *, s32);
     u8 nameBuffer[0x20];
     char *terrainData = terrainEffectConfig;
-    s32 *chunkEntry = (s32 *)terrainChunkTable;
+    s32 *chunkEntry = (s32 *)sEffectGroupTable;
     s32 foundCount = 0;
     s32 i = 0;
     do {
@@ -538,7 +538,7 @@ extern "C" void initTerrainChunks(void *arg0) {
 #pragma pop
 
 #pragma cplusplus on
-/* Shutdown: walks the 8 effect-spawn groups kept at terrainChunkTable (one 0x10-byte slot
+/* Shutdown: walks the 8 effect-spawn groups kept at sEffectGroupTable (one 0x10-byte slot
  * per group type: the object pointer at +0x00, then its parameters), deletes each live
  * object through its virtual destructor and clears the slot, so the update and spawn
  * passes (resetEffectSystems, fn_8028ADF4, ...) stop seeing them. */
@@ -554,7 +554,7 @@ extern "C" void destroyEffectGroups(void) {
     register struct Slot *slot;
     register s32 index;
     register s32 nullPtr = 0;
-    slot = (struct Slot *)terrainChunkTable;
+    slot = (struct Slot *)sEffectGroupTable;
     index = 0;
     goto loop;
 loop:
@@ -601,7 +601,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     n = arg1;
     if ((f32)__fabs(readFrameTime()) <= s_floatEpsilon[0]) return;
     pv = &a2;
-    tbl_base = (u8 *)terrainChunkTable;
+    tbl_base = (u8 *)sEffectGroupTable;
     k23 = lbl_80564334;
     k24 = lbl_80564344;
     k25 = lbl_80564348;
@@ -837,7 +837,7 @@ extern "C" s32 fn_8028B500(void *arg0) {
     }
     kind = *(s32 *)((u8 *)arg0 + 0x34);
     if (kind >= 0 && kind < 8) {
-        emitter = *(Emitter **)((u8 *)terrainChunkTable + kind * 0x10);
+        emitter = *(Emitter **)((u8 *)sEffectGroupTable + kind * 0x10);
         if (emitter) {
             s32 i, n;
             register f32 zero2, spread2;
