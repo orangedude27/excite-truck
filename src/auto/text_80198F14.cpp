@@ -3989,7 +3989,7 @@ extern "C" void tickGroupChildren(void*);
 #pragma pop
 #pragma scheduling on
 /* Call v08 on each child in the list (count at +0x174), then mark the active index at +0x180 as none. */
-extern "C" void fn_801A1250(void *container) {
+extern "C" void endGroupChildrenAndClearActiveIndex(void *container) {
     VTab1250 **childEntries = (VTab1250 **)container;
     s32 childIndex = 0;
     while (childIndex < *(s32 *)((u8 *)container + 0x174)) {
