@@ -113,7 +113,7 @@ extern "C" void* Instance__15EmissionManagerFv(void);
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80323840[];
+extern u8 sRemoteSpeakerFile[];
 extern u8 sRemoteSpeakerTimeLimitMsg[];
 #pragma pop
 extern "C" u64 OSGetTime(void);
@@ -2634,7 +2634,7 @@ extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSCo
 #pragma use_lmw_stmw off
 extern "C" void* fn_800EE5E8(void* arg0, void* arg1) {
     s32 startAlarm;
-    u8* file = lbl_80323840;
+    u8* file = sRemoteSpeakerFile;
     u32 outerLevel;
     u8* state = (u8*)arg0;
     const s16* pcm = (const s16*)arg1;
@@ -2742,7 +2742,7 @@ extern "C" void remoteSpeakerPlayTimeAlarmHandler(void* alarm) {
     u32 level = OSDisableInterrupts();
     alarm = OSGetAlarmUserData(alarm);
     RemoteSpeaker* speaker = (RemoteSpeaker*)alarm;
-    Warning__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323840, 0x224, (const char*)sRemoteSpeakerTimeLimitMsg, speaker->wpadChannel);
+    Warning__Q26nw4hbm2dbFPCciPCce((const char*)sRemoteSpeakerFile, 0x224, (const char*)sRemoteSpeakerTimeLimitMsg, speaker->wpadChannel);
     speaker->timeLimitReached = 1;
     speaker->startAlarmQueued = 0;
     OSRestoreInterrupts(level);
