@@ -390,7 +390,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 /* Deleting destructor of the sound base object: restores soundBaseVtable,
  * detaches the voice handle at +0xC from the sound manager and releases the
  * voice, then frees the object when deleteFlag is set. */
-extern "C" void *destroySoundObject(void *soundObject, u32 deleteFlag) {
+/* Sound base object destructor: restore soundBaseVtable, detach and release the voice at +0xC, free if deleteFlag > 0. */ extern "C" void *destroySoundObject(void *soundObject, u32 deleteFlag) {
     if (soundObject != 0) {
         int voiceHandle = *(int *)((char *)soundObject + 0xC);
         *(void **)soundObject = (void *)&soundBaseVtable;
