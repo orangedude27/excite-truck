@@ -1325,7 +1325,7 @@ extern "C" void resetVehicleState(void *veh) {
 #pragma pop
 
 /* Sync vehicle/replay state at 0x1E44 with the object at 0x328; when in mode 2 and not a PCAR record with flag 0x4 set, apply an adjustment and copy the state back. */
-void fn_80183DF8(void *arg0) {
+void syncCarStateEntry(void *arg0) {
     unsigned char *base = (unsigned char *)arg0;
     if (*(int *)(base + 0x328) != 0) {
         fn_8018F538(base, base + 0x1E44);
