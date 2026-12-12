@@ -708,25 +708,25 @@ int fn_802461D0(int object, int deleteFlag) {
     return object;
 }
 
-void syncActiveWindowGroups(void) {
+/* Refresh the memory-card status screen: clear its mode byte at +0x1E, show the active window groups (0..groupCount-1), disable and hide the remaining groups up to four, then apply the configured menu index. */ void syncActiveWindowGroups(void) {
     /* Reset the flag at +0x1E, then update slots 0..activeCount-1 and disable remaining slots up to 3,
        finally apply the value at +0x10 from the same data block. */
-    int activeCount;
-    int index;
-    int zeroValue;
+    int groupCount;
+    int groupIndex;
+    int zero;
 
-    zeroValue = 0;
-    *((char *)gSaveInterface + 0x1E) = (char)zeroValue;
-    index = 0;
-    activeCount = *(int *)((char *)*(void **)((char *)gSaveInterface + 0x20) + 0x14);
-    while (index < activeCount) {
-        showActiveWindowGroup(index);
-        index++;
+    zero = 0;
+    *((char *)gSaveInterface + 0x1E) = (char)zero;
+    groupIndex = 0;
+    groupCount = *(int *)((char *)*(void **)((char *)gSaveInterface + 0x20) + 0x14);
+    while (groupIndex < groupCount) {
+        showActiveWindowGroup(groupIndex);
+        groupIndex++;
     }
-    while (activeCount < 4) {
-        disableActiveWindowGroup(activeCount);
-        hideActiveWindowGroup(activeCount);
-        activeCount++;
+    while (groupCount < 4) {
+        disableActiveWindowGroup(groupCount);
+        hideActiveWindowGroup(groupCount);
+        groupCount++;
     }
     setActiveWindowMenuIndex(*(int *)((char *)*(void **)((char *)gSaveInterface + 0x20) + 0x10));
 }
