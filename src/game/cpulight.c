@@ -383,15 +383,15 @@ extern void setupCpuLightPositionsMode1(int,int);
 extern void setupCpuLightPositionsMode0(int,int);
 /* Sets up the GX position vertex array (GX_VA_POS, XYZ floats, GX_INDEX16) when the
  * cached buffer changes, then flushes the new buffer from the data cache. */
-void setupCpuLightPositionsMode0(int positionArray, int vertexCount) {
-    if ((void *)gCpuLightCachedPositionArray != (void *)positionArray) {
-        gCpuLightCachedPositionArray = (void *)positionArray;
+/* Bind the CPU-light position vertex array for mode 0: when the cached buffer changes, reset the vertex descriptor, configure GX_VA_POS as XYZ floats fed from an index-16 array, and flush the buffer from the data cache. */ void setupCpuLightPositionsMode0(int positionBuffer, int vertexCount) {
+    if ((void *)gCpuLightCachedPositionArray != (void *)positionBuffer) {
+        gCpuLightCachedPositionArray = (void *)positionBuffer;
         gCpuLightCachedVertexCount = (void *)vertexCount;
         GXClearVtxDesc();
         GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-        GXSetArray(GX_VA_POS, (void *)positionArray, 0xC);
-        DCFlushRange((void *)positionArray, vertexCount * 0xC);
+        GXSetArray(GX_VA_POS, (void *)positionBuffer, 0xC);
+        DCFlushRange((void *)positionBuffer, vertexCount * 0xC);
     }
 }
 
