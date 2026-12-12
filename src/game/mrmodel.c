@@ -1460,7 +1460,7 @@ extern void mrModelNoopGroupHook(void);
     if (DrawList_isOutsideScene() == 0) {
         Abend_warn(sModelLoadInSceneFmt, modelPath);
     }
-    mrModelCreateInstance((int)modelPath, mrModelLoadResource((int)modelPath), variantIdx, createFlags);
+    fn_802C6DC4((int)modelPath, mrModelLoadResource((int)modelPath), variantIdx, createFlags);
 }
 
 /* Thunk: release the model instance with the given id by forwarding to
