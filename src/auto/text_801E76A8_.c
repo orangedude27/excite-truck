@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *operatorNew(int, void *);
-extern void *fn_801E76A8(void *, int);
+extern void *initGenericDrawList(void *, int);
 extern void drawFifoTriangles(int, int, int, int);
 extern void freeNewArrayBlock(void *);
 extern void fn_80128668(void *);
@@ -17,7 +17,7 @@ extern char lbl_80339B70[]; /* "DrawList verts" */
 extern char lbl_80339B80[]; /* "DrawList idxs" */
 #define sDrawListVertsTag lbl_80339B70
 #define sDrawListIdxsTag lbl_80339B80
-void *fn_801E76A8(void *list, int vertexCapacity) {
+void *initGenericDrawList(void *list, int vertexCapacity) {
     #pragma scheduling invalid_target
     /* Initialize a GenericDrawList: allocate the vertex buffer (0x18-byte
      * vertices) and the triangle-strip index buffer ((capacity-2)*3 u16 indices),
@@ -76,12 +76,12 @@ void fn_801E7828(drawList)
 
 /* RealName: GenericDrawList_Create
  * Allocates a 0x18-byte object tagged "GenericDrawList" and initializes it
- * with fn_801E76A8 when allocation succeeds.
+ * with initGenericDrawList when allocation succeeds.
  */
 void fn_801E7840(void *arg0) {
 #define sGenericDrawListTag lbl_80339B90
 #define GenericDrawList_Alloc operatorNew
-#define GenericDrawList_Init fn_801E76A8
+#define GenericDrawList_Init initGenericDrawList
     void *drawList;
 
     drawList = GenericDrawList_Alloc(0x18, sGenericDrawListTag);
