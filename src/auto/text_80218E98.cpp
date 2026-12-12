@@ -942,13 +942,18 @@ extern "C" void UIWindow_FadeInSlot(void *obj, f32 value) {
 }
 #pragma scheduling on
 #pragma pop
+/* Fades a widget slot out: when `value` is under the minimum fade amount the widget is
+ * hidden at once (visible flag +0x1A cleared, dirty flag +0x234 set); otherwise, while
+ * its fade timer +0x1C has not yet expired (fadeOutTimerFloor), the timer resets to
+ * oneScalar and the decay rate +0x24 becomes oneScalar/value, then the fade-out timer
+ * +0x20 resets to minusOneScalar. */
 extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
-    const f32 threshold = 0.1f;
-    if (value < threshold) {
-        u8 enabled = *(u8 *)((u8 *)obj + 0x1A);
-        if (enabled == 0)
+    const f32 minFadeAmount = 0.1f;
+    if (value < minFadeAmount) {
+        u8 shown = *(u8 *)((u8 *)obj + 0x1A);
+        if (shown == 0)
             return;
-        if (enabled != 0)
+        if (shown != 0)
             *(u8 *)((u8 *)obj + 0x234) = 1;
         *(u8 *)((u8 *)obj + 0x1A) = 0;
         return;
@@ -956,7 +961,7 @@ extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
     if (*(u8 *)((u8 *)obj + 0x1A) != 0) {
         if (*(f32 *)((u8 *)obj + 0x1C) < fadeOutTimerFloor) {
             *(f32 *)((u8 *)obj + 0x1C) = oneScalar;
-            *(f32 *)((u8 *)obj + 0x24) = oneScalar / MAX(value, threshold);
+            *(f32 *)((u8 *)obj + 0x24) = oneScalar / MAX(value, minFadeAmount);
         }
     }
     *(f32 *)((u8 *)obj + 0x20) = minusOneScalar;
