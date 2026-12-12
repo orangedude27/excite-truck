@@ -428,7 +428,7 @@ extern "C" int buildShadowQuad(void*, void*, void*, void*, void*, void*);
 extern "C" void fn_802994C0(void*, unsigned int);
 extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
 /* Build an item from the base entry at index and, if validation succeeds, register it. */
-extern "C" void fn_80298458(int arg0, int arg1, void* arg2, void* arg3, void* arg4, short arg5) {
+extern "C" void createShadowEffect(int arg0, int arg1, void* arg2, void* arg3, void* arg4, short arg5) {
     short value = arg5;
     int item = arg0 + arg1 * 0x2c;
     if (buildShadowQuad((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
@@ -1591,7 +1591,7 @@ extern "C" void transformShadowAnchor(float*, float*, float*, float*, float, flo
 #pragma dont_inline on
 extern "C" void updateShadowFromCar(void *shadow, void *__restrict car) {
     /* Copy the 3x4 transform at car into shadow, compute three transformed anchor
-       vectors with transformShadowAnchor, then register the shadow through fn_80298458. */
+       vectors with transformShadowAnchor, then register the shadow through createShadowEffect. */
     volatile float vectors[9];
     volatile unsigned int *words = (volatile unsigned int *)car;
     unsigned int m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
@@ -1633,7 +1633,7 @@ extern "C" void updateShadowFromCar(void *shadow, void *__restrict car) {
     *(unsigned int *)((char *)shadow + 0x2C) = m11;
 
     ((void (*)(void*, float*, float*, float*))transformShadowAnchor)(shadow, (float *)&vectors[6], (float *)&vectors[3], (float *)&vectors[0]);
-    fn_80298458((int)gTexPatternSlots, *(int *)((char *)shadow + 0x40), (void *)&vectors[6], (void *)&vectors[3], (void *)&vectors[0], *(short *)((char *)car + 0x30));
+    createShadowEffect((int)gTexPatternSlots, *(int *)((char *)shadow + 0x40), (void *)&vectors[6], (void *)&vectors[3], (void *)&vectors[0], *(short *)((char *)car + 0x30));
 }
 
 extern "C" void* memset(void*, int, unsigned long);
