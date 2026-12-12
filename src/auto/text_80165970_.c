@@ -746,7 +746,7 @@ extern float fn_8014C8B4(float, float, float, float, float);
 extern float fn_8014C8F8(float, float);
 extern void *getSceneCallbackSingleton(void);
 extern void fn_801662FC(void);
-extern float fn_80166DD4(void *);
+extern float evalFloatRamp(void *);
 extern void fn_80166E54(void *);
 extern void retargetFloatRamp(float *, float);
 extern void fn_80166F3C(float *);
@@ -868,7 +868,7 @@ extern "C" void fn_80166A24(void)
       {
         retargetFloatRamp((float *) (temp_r31 + 0x34), lbl_8056189C);
       }
-      *((float *) (temp_r31 + 0x24)) = fn_80166DD4(temp_r31 + 8);
+      *((float *) (temp_r31 + 0x24)) = evalFloatRamp(temp_r31 + 8);
       temp_r31[0x5D] = delta > (*((float *) (params + 0x34)));
       temp_r31[0x5C] = delta > (*((float *) (params + 0x30)));
       temp_r31[0x5E] = delta < (*((float *) (params + 0x38)));
@@ -889,7 +889,7 @@ extern "C" void fn_80166A24(void)
 
 }
 #pragma pop
-float fn_80166DD4(void *entry) {
+float evalFloatRamp(void *entry) {
     float rangeStart;
     float rangeEnd;
     float outStart;
