@@ -71,7 +71,7 @@ extern s32 rebuildDebugWaterLayerList(void);
 
 extern char lbl_8055FA31;
 extern s32 lbl_8055FA3C;
-extern s32 lbl_8055FA40;
+extern s32 debugSelectedObjectIndex;
 extern s32 fn_802B5D2C(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
 extern s32 getMaterialSetAt(s32);
@@ -149,7 +149,7 @@ s32 getSelectedDebugEntry(void *arg0) {
     workspace[1] = 0;
     object = ((void *(*)(void))fn_802B5B6C)();
     ((void (*)(void *, s32, s32, s32))getTweakers)(
-        workspace, 0, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
+        workspace, 0, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
 
     result = 0;
     index = (s32)gDebugEntryIndex;
@@ -174,7 +174,7 @@ s32 getSelectedDebugEntry(void *arg0) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Advance the debug viewer's selected-object index (lbl_8055FA40) by `delta` modulo 7,
+/* Advance the debug viewer's selected-object index (debugSelectedObjectIndex) by `delta` modulo 7,
  * skipping indices past the current material set's object count until it is valid
  * or reaches the index-6 sentinel. */
 void selectNextDebugObject(s32 delta) {
@@ -184,10 +184,10 @@ void selectNextDebugObject(s32 delta) {
     void *materialSet;
 
     do {
-        sum = delta + lbl_8055FA40;
+        sum = delta + debugSelectedObjectIndex;
         wrapped = sum + 7;
-        lbl_8055FA40 = wrapped % 7;
-        newIndex = lbl_8055FA40;
+        debugSelectedObjectIndex = wrapped % 7;
+        newIndex = debugSelectedObjectIndex;
         materialSet = ((void *(*)(void))fn_802B5B6C)();
     } while (newIndex >= fn_802B3F0C(*(s32 *)((u8 *)materialSet + 8)) && newIndex != 6);
 }
@@ -216,7 +216,7 @@ void fn_802B5CC4(void) {
 extern int __cntlzw(unsigned int);
 void fn_802B5CCC(void) {
     /* Refresh the debug viewer's selected object: gather its tweakers, flag an empty layer, then run per-tweaker updates and refresh cached fields. */
-    #define objectIndex lbl_8055FA40
+    #define objectIndex debugSelectedObjectIndex
     u8 *layerState;
     u8 *matSet;
 
@@ -521,16 +521,16 @@ void fn_802B6228(void) {
 #pragma pop
 /* Return nonzero when the debug viewer's selected-object index is at its sentinel value 7. */
 s32 fn_802B6270(void) {
-#define objectIndex lbl_8055FA40
+#define objectIndex debugSelectedObjectIndex
     return objectIndex == 7;
 #undef objectIndex
 }
 
-/* Snap the debug viewer's selected-object index (lbl_8055FA40) to the sentinel 7,
+/* Snap the debug viewer's selected-object index (debugSelectedObjectIndex) to the sentinel 7,
  * or to 6 ("All Objects") when it is already 7.  (x-7)|(7-x) is zero only when
  * x==7; complementing and >>31 folds that into -1 vs 0, added to 7 below. */
 void fn_802B6284(void) {
-    lbl_8055FA40 = ((s32) ~((lbl_8055FA40 - 7) | (7 - lbl_8055FA40)) >> 31) + 7;
+    debugSelectedObjectIndex = ((s32) ~((debugSelectedObjectIndex - 7) | (7 - debugSelectedObjectIndex)) >> 31) + 7;
 }
 
 extern char lbl_8034A670[];
@@ -1801,7 +1801,7 @@ extern "C" void fn_802B7D4C(void) {
     s32 offset, i;
     s32 *entry;
 
-    if (lbl_8055FA40 == 6) {
+    if (debugSelectedObjectIndex == 6) {
 
         formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x32C);
         return;
@@ -1811,7 +1811,7 @@ extern "C" void fn_802B7D4C(void) {
     state = 0;
     workspace[2] = 16;
     workspace[0] = (s32)&workspace[3];
-    getTweakers((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), lbl_8055FA40);
+    getTweakers((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
     status = base + 0x338;
     if (*state != 0) status = lbl_8055CEB8;
 
@@ -1874,7 +1874,7 @@ extern "C" void fn_802B7D4C(void) {
         formatDebugTextEntry(((Dummy *)gDebugHandler)->call(base + 0x3A0), lbl_8055CEC0, ((f32 *)selected[2])[1]);
     }
 
-    formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x3B0, lbl_8055FA40 + 1);
+    formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x3B0, debugSelectedObjectIndex + 1);
     workspace[0] = 0;
     workspace[1] = 0;
     workspace[2] = 0;
@@ -1908,7 +1908,7 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
   work.capacity = 0x10;
   work.count = 0;
   new_var = (s32 *) (((u8 *) temp_r3) + 8);
-  ((void (*)(void *, s32, s32, s32)) getTweakers)(&work.items, 0, *new_var, lbl_8055FA40);
+  ((void (*)(void *, s32, s32, s32)) getTweakers)(&work.items, 0, *new_var, debugSelectedObjectIndex);
   temp_r6 = *((s32 **) ((((u8 *) (&work)->items) + (temp_r29 * 0xC)) + 4));
   temp_r4 = *temp_r6;
   var_r0 = 0x80;
@@ -2172,7 +2172,7 @@ s32 fn_802B8728(void) {
 void fn_802B8744(void)
 {
   gDebugHandler = (void **) (createSaveObject(lbl_8034A980) & 0xFFu);
-  lbl_8055FA40 = 6;
+  debugSelectedObjectIndex = 6;
  do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; lbl_8055FA00 = fn_8026E214((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
   gDebugModelHandle = -1;
 }
@@ -2203,7 +2203,7 @@ void fn_802B87F4(void) {
 #define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
-#define objectIndex lbl_8055FA40 /* which object it shows; 6 is "All Objects" */
+#define objectIndex debugSelectedObjectIndex /* which object it shows; 6 is "All Objects" */
     extern void setActiveMaterialSet(void *matSet); /* fn_802AE588: switch to this material set */
     extern void fn_802B4E3C(s32 object);   /* fn_802B3F6C: object the skagbag tables answer for */
 
