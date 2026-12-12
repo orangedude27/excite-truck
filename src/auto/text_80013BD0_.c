@@ -1436,7 +1436,7 @@ void mat33SetRotationX(void *outMatrix, f32 angle) {
 #pragma scheduling on
 /* Build the Y-axis (yaw) step matrix used by buildEulerRotationMatrix: a column-major 3x3
  * rotation [c 0 s; 0 1 0; -s 0 c] with c = cos(angle), s = sin(angle). */
-void mat33SetRotationY(void *outMatrix, f32 angle) {
+/* Build the Y-axis (yaw) step matrix used by buildEulerRotationMatrix: column-major 3x3 rotation [c 0 s; 0 1 0; -s 0 c] with c = cos(angle), s = sin(angle). cos is called through its legacy no-argument prototype, so it takes the angle from the register the parameter already sits in; sin is called with the angle explicitly. */ void mat33SetRotationY(void *outMatrix, f32 angle) {
     f32 one;
     f32 negSine;
     f32 zero;
