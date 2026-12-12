@@ -77,7 +77,7 @@ typedef struct { char *callbacks; int state; } VoiceMixerDevice;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Find a 0x24-byte voice entry by case-insensitive name in the table at voiceEntryTable; return its pointer, or a default label if not found. */
+/* voiceSndFindEntryByName - find a 0x24-byte voice entry (name[0x20] + float volume) by case-insensitive name in the voiceEntryTable; return its pointer, or sDefaultVoiceEntry if not found. */
 void *voiceSndFindEntryByName(void *name) {
     char *entry = voiceEntryTable;
     int index = 0;
