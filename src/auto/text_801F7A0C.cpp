@@ -289,7 +289,7 @@ int stricmp(const char *, const char *);
   s32 isDynoNode(void *node);
       void *findNodeByName(void *fn, void *node);
           void findDynoResourceOwner(void *node);
-              void *fn_801F93FC(void *node = 0);
+              void *createAndLinkPlacedObject(void *node = 0);
         }
 extern "C" void *createDynoObject(void *node, s32 arg);
 extern "C" void createDynoObjectsFromList(void *list, s32 arg);
@@ -1433,7 +1433,7 @@ get_node:
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *fn_801F93FC(void *node) {
+extern "C" void *createAndLinkPlacedObject(void *node) {
     /* Create a placed object from the given node and push it onto the global
      * placed-object list (placedObjectList). */
     void *placedObj = createPlacedObject(node, 0, 1);
@@ -1567,7 +1567,7 @@ extern "C" void *fn_801F96C8(void *name) {
     }
     if (node == NULL) {
         findDynoResourceOwner(name);
-        node = ((void *(*)(void))fn_801F93FC)();
+        node = ((void *(*)(void))createAndLinkPlacedObject)();
     }
     return node;
 #undef namedListHead
