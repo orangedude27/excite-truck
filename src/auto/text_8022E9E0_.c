@@ -90,13 +90,13 @@ extern "C" void releaseCNode(void *context) {
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling invalid_target
-int acquireUIContext(int unused0, void *unused1) {
+/* Lazily create the "UIContext::pool" of 0x3c-byte UIContexts, then pop one and count it live. */ int acquireUIContext(int unused, void *unusedTag) {
     /* Lazily create the "UIContext::pool" of 0x3c-byte UIContexts, then bump the
      * live-use count when a context is successfully taken from it. */
     void *uiPool;
-    int initialized;
-    (void)unused0;
-    (void)unused1;
+    int slot;
+    (void)unused;
+    (void)unusedTag;
     if (sUIContextLiveCount == 0) {
         uiPool = operatorNew(0x20, STR_UICONTEXT_POOL);
         if (uiPool != 0) {
@@ -104,11 +104,11 @@ int acquireUIContext(int unused0, void *unused1) {
         }
         sUIContextPool = uiPool;
     }
-    initialized = (int)objectPoolAlloc(sUIContextPool);
-    if (initialized != 0) {
+    slot = (int)objectPoolAlloc(sUIContextPool);
+    if (slot != 0) {
         sUIContextLiveCount += 1;
     }
-    return initialized;
+    return slot;
 }
 #pragma pop
 
