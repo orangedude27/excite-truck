@@ -12,7 +12,7 @@ extern void rmemcardPumpAsync(void);
 extern int NANDInit(void);
 extern void Abend_Panic(const char *, ...);
 extern void selectHeapRing(void);
-extern void fn_801282EC(int);
+extern void setHeapPendingSize(int);
 extern int operatorNewArray(int, const char *);
 extern void resetMemCardChunks(void);
 extern void addBgCallback(void *, void *);
@@ -345,7 +345,7 @@ void rmemcardCorruptReset(void) {
         Abend_Panic(strNandInitFailed, nandInitResult);
     }
     selectHeapRing();
-    fn_801282EC(0x80);
+    setHeapPendingSize(0x80);
     gMemcardAsyncBuffer = operatorNewArray(0x55730, sMemcardAsyncAllocName);
     resetMemCardChunks();
     addBgCallback((void *)rmemcardPumpAsync, &strMemcardTaskName);
@@ -401,7 +401,7 @@ extern void resetMemCardChunks(void);
 extern void removeBgCallback(void *);
 extern void freeNewArrayBlock(int);
 extern void selectHeapRing(void);
-extern void fn_801282EC(int);
+extern void setHeapPendingSize(int);
 extern int operatorNewArray(int, const char *);
 extern void addBgCallback(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);

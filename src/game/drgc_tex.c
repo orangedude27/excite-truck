@@ -47,7 +47,7 @@ extern void selectHeapRing(void);
 extern void *fn_801284E8(void *, int);
 extern char lbl_8034C4DC[];
 extern char lbl_8034C4E8[];
-extern void fn_801282EC(int);
+extern void setHeapPendingSize(int);
 extern void GXInitTexObjCI(void *, void *, unsigned short, unsigned short, int, int, int, int, int);
 extern void GXInitTlutObj(void *, void *, int, unsigned short);
 #pragma push
@@ -394,10 +394,10 @@ copied_name:
         clutEntries = 0x10;
     }
     srcClut = *(int *)(*(char **)((char *)desc + 0x2C));
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
     clutBytes = clutEntries * 2;
     *(void **)((char *)record + 0x70) = operatorNewArray((void *)clutBytes, lbl_8034C4DC);
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
     cursor = (char *)operatorNewArray((void *)clutBytes, lbl_8034C4E8);
     *(void **)((char *)record + 0xC4) = cursor;
     *((char *)record + 0xCC) = 1;
@@ -509,7 +509,7 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   if ((*((unsigned int *) (((char *) obj) + 4))) == 3)
   {
     selectHeapRing();
-    fn_801282EC(0x80);
+    setHeapPendingSize(0x80);
     buf = (char *) fn_801284E8(lbl_8034C528, (int) size);
     *((char **) (((char *) texture) + 0xE8)) = buf;
   }
@@ -707,7 +707,7 @@ void fn_802D81C4(void *arg0, int arg1) {
     q += 0x10;
   }
 
-  fn_801282EC(0x20);
+  setHeapPendingSize(0x20);
   size = (halfw = ((unsigned short) width) / 2) * height;
   tmp = (unsigned char *) operatorNewArray((void *) size, lbl_8055D110);
   memcpy(tmp, p, (unsigned int) size);
@@ -750,7 +750,7 @@ extern char lbl_8034C5AC[];
     paletteData += 8;
   }
 
-  fn_801282EC(0x20);
+  setHeapPendingSize(0x20);
   linearImage = (unsigned char *) operatorNewArray((void *) (width * height), lbl_8034C5AC);
   memcpy(linearImage, imageData, width * height);
   for (i = 0; i < height; i++)

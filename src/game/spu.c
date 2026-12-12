@@ -417,7 +417,7 @@ void Spu_Init(void) {
     extern char lbl_8055D1E0;
     extern char lbl_8055FFA5;
     extern void selectHeapRing(void);
-    extern void fn_801282EC(int);
+    extern void setHeapPendingSize(int);
     extern int fn_801284E8(char *, int);
     extern void *operatorNewArray(void *, char *);
     extern void DCInvalidateRange(void *, unsigned int);
@@ -475,7 +475,7 @@ void Spu_Init(void) {
         off += SPU_CHANNEL_SIZE;
     } while (chan < SPU_CHANNEL_COUNT);
     gAramLastEnd = gAramBase + (gAramSize - SPU_ARAM_SIZE);
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
     buf = (char *)operatorNewArray((void *)SPU_ARAM_SIZE, sZeroBufName);
     memset(buf, 0, SPU_ARAM_SIZE);
     ((void (*)(void *, void *, int, int))fn_802E4D84)((void *)gAramLastEnd, buf, SPU_ARAM_SIZE, 1);
@@ -862,7 +862,7 @@ __repair_addr = (char *)(slot + 0x94);
 extern void *lbl_8055FF90;
 extern float lbl_80565128, lbl_80565148;
 extern char lbl_8034D554[], lbl_8034D578[];
-extern void fn_801282EC(int);
+extern void setHeapPendingSize(int);
 extern void selectHeapRing(void);
 extern void *operatorNewArray(void *, char *);
 
@@ -882,7 +882,7 @@ void *Spu_createStreamSample(const char *name, unsigned int bufSize, int hasAdpc
     if (freeSlot < 0) Abend_Panic(sNoStreamSamplesFmt, (int)name);
     sample = (char *)lbl_8055FF90 + freeSlot * 0xB0;
     memset(sample, 0, 0xB0);
-    fn_801282EC(0x80); selectHeapRing();
+    setHeapPendingSize(0x80); selectHeapRing();
     *(void **)(sample + 0x90) = operatorNewArray((void *)bufSize, sStreamBufName);
     memset(*(void **)(sample + 0x90), 0, bufSize);
     rateValue = 1.0f;

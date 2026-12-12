@@ -32,7 +32,7 @@ extern s32 gVertexFormatCount;  // number of cached vertex-format lists
 extern s32 gVertexFormatDlStart;  // start of the display-list recording buffer
 extern s32 gVertexFormatDlEnd;  // next free byte in that buffer
 extern u8 sVertexFormatDlBufTag[];
-extern void fn_801282EC(s32);
+extern void setHeapPendingSize(s32);
 extern void *operatorNewArray(s32, void *);
 extern void DCInvalidateRange(void *, u32);
 extern void drInvalidateVertexFormatCache(void);
@@ -1431,7 +1431,7 @@ void drVertexFormatCacheInit(void) {
      * the start and the next-free pointer begin at the buffer's base; the
      * buffer is invalidated for the GPU and the cached format is cleared. */
     gVertexFormatCount = 0;
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
     displayListBuffer = operatorNewArray(0x4000, sVertexFormatDlBufTag);
     gVertexFormatDlStart = (s32)displayListBuffer;
     gVertexFormatDlEnd = (s32)displayListBuffer;

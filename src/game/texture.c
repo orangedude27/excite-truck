@@ -1044,7 +1044,7 @@ void createTextureManager(void)
     m->f30 = zero;
     m->f34 = zero;
     m->f28 = 0x177000;
-    fn_801282EC(0x80);
+    setHeapPendingSize(0x80);
     selectHeapRing();
     m->heap = (Heap *) operatorNewArray(0x177000, (int *) (strs + 0x494));
     s = (Sub *) operatorNew(0x10, strs + 0x4A0);

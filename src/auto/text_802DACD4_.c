@@ -7,7 +7,7 @@ int drFreeTexture(int);
 int fn_80128658(int);
 unsigned short OSGetFontEncode(void);
 int OSInitFont(void);
-int fn_801282EC(int);
+int setHeapPendingSize(int);
 int fn_801284E8(const void *, int);
 int drCreateTexture(void *, void *);
 void *OSGetFontTexture(void *, int *, int *, int *, int *);
@@ -30,7 +30,7 @@ void fn_802DACD4(void) {
  register const char *message=lbl_8034C918;
  volatile int b,c,d;
  int font;
- fn_801282EC(0x20);
+ setHeapPendingSize(0x20);
  if ((unsigned short)OSGetFontEncode()==0) {
   font=0x20120;
  } else {

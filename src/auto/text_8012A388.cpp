@@ -141,7 +141,7 @@ extern "C" void destroyMountRequest(void *);
 extern "C" s32 inUseListHead(void *);
 extern "C" void releaseStreamObject(s32);
 extern "C" void fn_8012D8A8(s32);
-extern "C" void *fn_801282EC(u32);
+extern "C" void *setHeapPendingSize(u32);
 extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *memset(void *, s32, u32);
 extern "C" u8 lbl_805599C8;
@@ -817,7 +817,7 @@ done2:
         }
         size = header[9];
         selectHeapRing();
-        fn_801282EC(0x80);
+        setHeapPendingSize(0x80);
         data = (s32)((void *(*)(void *, s32))fn_801284F0)(arg1, size);
         fileStreamSeek(handle, *(s32 *)(node + 0x80));
         readFileOrPanic(handle, (void *)data, size);
@@ -1062,7 +1062,7 @@ static inline u8 *GetEntry(void *self, s32 index) {
 /* Allocate `size` bytes for `owner`, aligned to 0x80. */
 static inline void *AllocAligned80(void *owner, s32 size) {
     selectHeapRing();
-    fn_801282EC(0x80);
+    setHeapPendingSize(0x80);
     return ((void *(*)(void *, s32))fn_801284F0)(owner, size);
 }
 
@@ -3265,7 +3265,7 @@ struct ResourceStream {
     ResourceStream *stream = (ResourceStream *)operatorNew(sizeof(ResourceStream), RES_STREAM_HEAP);
     memset(stream, 0, sizeof(ResourceStream));
     stream->size = chunkBytes;
-    fn_801282EC(0x80);  // align the next allocation to 0x80
+    setHeapPendingSize(0x80);  // align the next allocation to 0x80
     s32 bufferBase = (s32)operatorNewArray(chunkBytes << 1, RES_STREAM_DATA_HEAP);
     stream->entries[0].request = 0;
     stream->entries[0].buffer = bufferBase;
@@ -3713,7 +3713,7 @@ extern "C" void fn_801284F0(void *, void *);
         *(s32 *)((u8 *)header + 0xB4) = -1;
         *(s32 *)((u8 *)header + 0xCC) = (requestedSize + 0x7FF) & ~0x7FF;
         selectHeapRing();
-        fn_801282EC(0x80);
+        setHeapPendingSize(0x80);
         *(s32 *)((u8 *)header + 0xC8) =
             ((s32 (*)(void *, s32))fn_801284F0)(bufferName, *(s32 *)((u8 *)header + 0xCC));
         *(s32 *)((u8 *)header + 0xC0) = zero;

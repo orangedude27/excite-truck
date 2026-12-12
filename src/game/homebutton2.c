@@ -30,7 +30,7 @@ void PumpSystemTasks(void);
   s32 FileLookup(void *);
   void Abend_Panic(void *, void *);
   s32 getFileSize(s32);
-  void fn_801282EC(s32);
+  void setHeapPendingSize(s32);
   s32 operatorNewArray(s32, void *);
   void readFileOrPanic(s32, s32, s32);
   void closeFileHandle(s32 *);
@@ -52,7 +52,7 @@ s32 fn_802EC4E8(s32 arg0) {
     if (sp8 == -1)
         ((void (*)(void *, ...))Abend_Panic)(base + 0x10, sp10);
     temp_r30 = getFileSize(sp8);
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
     temp_r31 = operatorNewArray(temp_r30, base + 0x28);
     readFileOrPanic(sp8, temp_r31, temp_r30);
     closeFileHandle(&sp8);
@@ -76,7 +76,7 @@ extern void boundedSprintf(void *, s32, void *, s32);
 extern s32 FileLookup(void *);
 extern void Abend_Panic(void *, void *);
 extern s32 getFileSize(s32);
-extern void fn_801282EC(s32);
+extern void setHeapPendingSize(s32);
 extern s32 operatorNewArray(s32, void *);
 extern void readFileOrPanic(s32, s32, s32);
 extern void closeFileHandle(s32 *);
@@ -131,7 +131,7 @@ void initHomeButtonChannel2(void) {
     ((f32 *)wpadConfig)[13] = lbl_805651E0;
     ((f32 *)wpadConfig)[14] = lbl_805651E0;
     wpadConfig[15] = zero;
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
 
     resources = gHomeBtn2Resources;
     buffer = (void *)operatorNewArray(0x80000, (void *)&lbl_8055D2F0);
@@ -149,7 +149,7 @@ void initHomeButtonChannel2(void) {
     ((f32 *)resources)[0x2C / 4] = lbl_805651E4;
     ((f32 *)resources)[0x30 / 4] = lbl_805651E8;
     ((f32 *)resources)[0x28 / 4] = lbl_805651EC;
-    fn_801282EC(0x20);
+    setHeapPendingSize(0x20);
     selectHeapRing();
 
     buffer = (void *)operatorNewArray(0x19000, uiBufferName);

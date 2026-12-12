@@ -120,7 +120,7 @@ void fn_801282E8(void) {
 
 }
 
-void fn_801282EC(s32 size) {
+void setHeapPendingSize(s32 size) {
     /* Set the pending heap allocation size, consumed by the next MemAllocRing alloc. */
     #define heapPendingSize gHeapPendingSize
     heapPendingSize = size;
@@ -155,7 +155,7 @@ void *fn_801288AC(void *, s32, char *, s32);
      * wrappers below, and with the "unknown" tag by fn_80128520.
      *
      * With the heap subsystem switched off nothing is allocated, the call is
-     * only logged when the verbose flag is set.  When fn_801282EC parked an
+     * only logged when the verbose flag is set.  When setHeapPendingSize parked an
      * alignment on the allocator, the ring is first padded with an anonymous
      * "internal" block so that this allocation starts on one of its boundaries,
      * and the request is consumed.  The block itself comes from the secondary
