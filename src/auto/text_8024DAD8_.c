@@ -1300,7 +1300,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma push
 #pragma cplusplus on
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Deleting destructor of the descriptor UI object: reset the vtable, destroy the owned child at +0x188, and free the object itself when requested. */ extern "C" void *destroyDescriptorUiObject(void *descriptorUi, s32 freeFlag) {
     /* Destroy the owned object at +0x188, reset this object's vtable to sDescriptorUiVtable,
      * and optionally free this object. */
