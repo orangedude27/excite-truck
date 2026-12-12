@@ -27,7 +27,7 @@ extern u8 fn_8014AEE0(void *);
 extern u8 fn_8014AEE8(void *);
 extern void fn_8014AEF0(void *);
 extern s32 fn_8014AF58(void *);
-extern void fn_8014AF60(void *, void *, s32);
+extern void initChildListIterator(void *, void *, s32);
 extern s32 fn_8014AD64(void *);
 extern f32 fn_8014AD6C(void *);
 extern void fn_8014AD74(void *);
@@ -869,7 +869,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
     u8 it[0x20];
     u8 *r24 = *((u8 **) (base + 8));
     f32 f30 = lbl_80561648;
-    fn_8014AF60(it, r24 + 0x124C, 0);
+    initChildListIterator(it, r24 + 0x124C, 0);
     while (fn_8014ADD0(it) != 0)
     {
       fn_8014AF58(it);
@@ -1188,7 +1188,7 @@ s32 fn_8014AF58(void *it) {
 }
 
 /* Initializes an iterator over a container's first (useSecond==0) or second child list entry, caching fields at offsets 0x11C and 0x120 from the selected node. */
-void fn_8014AF60(void *dst, void *container, s32 useSecond) {
+void initChildListIterator(void *dst, void *container, s32 useSecond) {
     void *next;
 
     ((void **)dst)[0] = container;
