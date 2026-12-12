@@ -333,10 +333,11 @@ extern "C" void *deleteSoundOptionsPanel(void *soundOptionsPanel, s32 shouldDele
             *(void **)((u8 *)soundOptionsPanel + 0x38) = NULL;
         }
         if (shouldDelete > 0)
-            fn_80128668(soundOptionsPanel);
+            freeCppObject(soundOptionsPanel);
     }
     return soundOptionsPanel;
 }
+#undef freeCppObject
 #pragma scheduling on
 #pragma cplusplus off
 void fn_8023D1C0(void) {
