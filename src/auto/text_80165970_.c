@@ -475,7 +475,7 @@ extern float lbl_805618D4;
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" float fn_80166274(void) {
+extern "C" float getSpeedRatio(void) {
     /* Computes a clamped ratio from a virtual object's value and a global scale. */
     class Obj {
     public:
@@ -527,11 +527,11 @@ void fn_801662FC(void)
   {
     if (!(((float) __fabs(lbl_8055E31C - lbl_805618D0)) <= s_floatEpsilon))
     {
-      Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), fn_80166274());
+      Abend_Log(lbl_8032FEC0, lbl_8055E31C, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), getSpeedRatio());
     }
     else
     {
-      Abend_Log(lbl_8032FF08, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), fn_80166274());
+      Abend_Log(lbl_8032FF08, lbl_8055E320, *((float *) (((char *) (&gTuningParams)) + 0x48)), getSpeedRatio());
     }
   }
 }
@@ -787,7 +787,7 @@ extern "C" void fn_80166A24(void)
   lbl_8055E31C = lbl_805618D0;
   if ((*(((unsigned char *) (&gTuningParams)) + 0x4D)) != 0)
   {
-    lbl_8055E31C *= fn_80166274();
+    lbl_8055E31C *= getSpeedRatio();
   }
   lbl_8055E320 = GetPlayerProgressTimer();
   if (((int (*)(void)) fn_8016616C)() && (!wasActive))
