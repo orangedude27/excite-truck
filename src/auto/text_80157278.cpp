@@ -704,7 +704,7 @@ struct ValueObject {
 };
 
 /* One 0x38-byte stunt record of a bonus tracker's table: loadBonusStuntTable loads it
-   from a stunt value entry, fn_80158824 / fn_80158A84 clear it again, and
+   from a stunt value entry, fn_80158824 / resetTracker clear it again, and
    getScaledRecordValue reads the points back out of it. */
 struct StuntRecord {
     s32 counter0;    /* 0x00: the three counters a played record keeps */
@@ -1641,7 +1641,7 @@ extern "C" f32 F32_ZERO;
 /* Reset the frame-driven player: clear its four flag bytes at 0x270..0x273,
    zero the head of each 0x38-byte record, reset the progress/time counters to
    0.0f, then refresh the player through vtable slot 0x84. */
-extern "C" void fn_80158A84(Unk801577F0 *player) {
+extern "C" void resetTracker(Unk801577F0 *player) {
     s32 zeroInt = 0;
     *((u8 *)player + 0x273) = (u8)zeroInt;
     f32 zeroFloat = 0.0f;
@@ -4309,7 +4309,7 @@ loop_test:
  * "reset": take the group back part in scoring (mActive at +0x54), set this
  * course's row of the score-multiplier table back to 1.0, and call slot 0xC on
  * every tracker in the array, which zeroes its records and progress counters
- * (e.g. the air tracker's fn_80158A84). */
+ * (e.g. the air tracker's resetTracker). */
 extern "C" void resetArrayTracker(ArrayTracker* group) {
     struct Tracker {
         virtual void v0();
