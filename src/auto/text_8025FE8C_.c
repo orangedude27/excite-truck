@@ -1625,7 +1625,7 @@ s32 fn_80262160(void) {
     return 0;
 }
 
-void fn_80262168(void *obj) {
+void updateUiWindowGroup(void *obj) {
     /* If the object's flag at +0x1E is set while lbl_8055F3E9 is set and lbl_8055F3EA is clear,
        clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with showActiveWindowGroup if
        lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with hideActiveWindowGroup. */
