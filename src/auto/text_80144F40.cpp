@@ -1221,7 +1221,7 @@ extern "C" void fn_80146584(void *);
 extern "C" void fn_801465C8(void *);
 extern "C" void releaseNamedItemTable(void *);
 extern "C" void releaseOverlayLayoutNamedItemTable(void *);
-extern "C" void fn_80146730(void *);
+extern "C" void releaseGartItemTable(void *);
 extern "C" void fn_801467AC(void *);
 extern "C" void freeArrayWithCallback(s32, void *);
 
@@ -1258,7 +1258,7 @@ extern "C" void *fn_80146490(void *obj) {
         fn_801465C8((u8 *)obj + 0x48);
         releaseNamedItemTable((u8 *)obj + 0x2C);
         releaseOverlayLayoutNamedItemTable((u8 *)obj + 0x30);
-        fn_80146730((u8 *)obj + 0x34);
+        releaseGartItemTable((u8 *)obj + 0x34);
         fn_801467AC((u8 *)obj + 0x3C);
         if (shouldDelete > 0) {
             fn_80128668(obj);
@@ -1343,7 +1343,7 @@ extern "C" void releaseOverlayLayoutNamedItemTable(void *slot) {
    (its member at +0x34): frees the item block the table's data points into
    (the block starts 0x10 bytes behind it), clears the table's header, frees
    the table itself and leaves the slot empty. */
-extern "C" void fn_80146730(void *slot) {
+extern "C" void releaseGartItemTable(void *slot) {
     NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)slot;
     if (table != NULL) {
         if (table != NULL) {
