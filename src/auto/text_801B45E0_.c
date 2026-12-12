@@ -310,7 +310,7 @@ void fn_801B49C8(void *stateMachine) {
 #pragma dont_inline reset
 
 extern int fn_801B4B44(char *);
-extern void fn_801B4C9C(int, int);
+extern void findReplayFrameIndex(int, int);
 extern void getReplayFrameAt();
 extern void getNextReplayFrame();
 extern float fn_801B4D10(int, int);
@@ -337,7 +337,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
        queue's VirtualMemory pool, and output the interpolation fraction. */
     if (fn_801B4B44((char *)queue) == 0)
         return 0;
-    frameIndex = ((int (*)(void *, int))fn_801B4C9C)(queue, tick);
+    frameIndex = ((int (*)(void *, int))findReplayFrameIndex)(queue, tick);
     frame = ((volatile ReplayFrame *(*)(void *, int))getReplayFrameAt)(queue, frameIndex);
     dataOffset = frame->dataOfs;
     memoryPool = *(void **)((char *)queue + 4);
@@ -362,7 +362,7 @@ extern "C" void releaseReplayFrameData(int queue, int tick) {
     int dataOfs;
     F801B4AC4 *memory;
 
-    index = ((int (*)(int, int))fn_801B4C9C)(queue, tick);
+    index = ((int (*)(int, int))findReplayFrameIndex)(queue, tick);
     frame = ((volatile ReplayFrame *(*)(int, int))getReplayFrameAt)(queue, index);
     dataOfs = frame->dataOfs;
     memory = *(F801B4AC4 **)(queue + 4);
@@ -412,7 +412,7 @@ void getNextReplayFrame(int queue, int index) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_801B4C9C(int arg0, int arg1) {
+void findReplayFrameIndex(int arg0, int arg1) {
     /* Advance a cursor over the queue at arg0 to reach position arg1: count
        how many 6-byte steps lie between arg1 and the queue base (fn_801B4B9C),
        seed from the start index (fn_801B47AC of the subobject at +4), then step
