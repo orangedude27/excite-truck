@@ -641,8 +641,9 @@ void *fn_8023E078(void *object, int param) {
     return object;
 }
 
-void UITable_SelectRow(void *table, int row, int arg2) {
-    /* Set all entries in a table row by writing a 1 flag/value to each column slot. */
+/* Select a UITable row: rewrite every cell of the row with tag 1 (selected),
+   the counterpart of clearUITableRow's tag 0. The third argument is unused. */
+void UITable_SelectRow(void *table, int row, int unused) {
     int col;
     if (row < 0)
         return;
