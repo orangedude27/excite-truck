@@ -241,7 +241,7 @@ extern void Spu_QueueSfxDirectory(void *);
 extern void Spu_CacheVoiceByPath(int, int);
 extern void spuChannelRelease(void);
 extern void spuChannelStop(void *);
-void VoiceSnd_releaseVoices(void *self) {
+/* VoiceSnd vtable +0x20 (releaseVoices): stop both AX voice handles, release and clear them, then mark the sound stopped (state 3) and unmuted. */ void VoiceSnd_releaseVoices(void *thisSound) {
     /* VoiceSnd::releaseVoices — stop and release both AX voice handles, clear
        them, set state to stopped (3) and clear the mute flag. */
     struct VoiceSnd {
@@ -252,23 +252,23 @@ void VoiceSnd_releaseVoices(void *self) {
         char pad[0x2E];      /* 0x10..0x3D */
         unsigned char mute;  /* 0x3E */
     };
-    struct VoiceSnd *snd = (struct VoiceSnd *)self;
-    int handle = snd->voice;
+    struct VoiceSnd *snd = (struct VoiceSnd *)thisSound;
+    int voiceHandle = snd->voice;
 
-    if (handle != 0) {
-        spuChannelStop((void *)handle);
-        handle = snd->voice2;
-        if (handle != 0) {
-            spuChannelStop((void *)handle);
+    if (voiceHandle != 0) {
+        spuChannelStop((void *)voiceHandle);
+        voiceHandle = snd->voice2;
+        if (voiceHandle != 0) {
+            spuChannelStop((void *)voiceHandle);
         }
-        handle = snd->voice2;
-        if (handle != 0) {
-            ((void (*)(void *))spuChannelRelease)((void *)handle);
+        voiceHandle = snd->voice2;
+        if (voiceHandle != 0) {
+            ((void (*)(void *))spuChannelRelease)((void *)voiceHandle);
             snd->voice2 = 0;
         }
-        handle = snd->voice;
-        if (handle != 0) {
-            ((void (*)(void *))spuChannelRelease)((void *)handle);
+        voiceHandle = snd->voice;
+        if (voiceHandle != 0) {
+            ((void (*)(void *))spuChannelRelease)((void *)voiceHandle);
             snd->voice = 0;
         }
     }
