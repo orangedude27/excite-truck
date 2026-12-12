@@ -490,10 +490,10 @@ extern float timingJitterMax;
 #pragma processor 750
 /* Compute a randomized scaled timing value for an entry: its base value divided
  * by the entry's scale, plus a small random fraction of that base. */
-float getJitteredElementTime(int entryIndex, int randomState) {
- void *entry = ((void *(*)(int))getAiSkillSpeedEntry)(entryIndex);
- float base = ((float (*)(int))getIdealExtTiming)(entryIndex) / *(float *)((char *)entry + 4);
- return base + base * randFloatInRange(randomState, timingJitterMin, timingJitterMax);
+/* Element time for AI entry: base timing / speed factor, jittered by a random ±0.5% fraction of itself. */ float getJitteredElementTime(int entryIndex, int rngSlot) {
+ void *speedEntry = ((void *(*)(int))getAiSkillSpeedEntry)(entryIndex);
+ float baseTime = ((float (*)(int))getIdealExtTiming)(entryIndex) / *(float *)((char *)speedEntry + 4);
+ return baseTime + baseTime * randFloatInRange(rngSlot, timingJitterMin, timingJitterMax);
 }
 #pragma pop
 
