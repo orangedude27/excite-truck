@@ -13,7 +13,7 @@ extern f32 gCachedFovRadians;
 extern f32 lbl_80562E38;
 extern f32 lbl_80562E3C;
 extern f32 fixedNearPlane;
-extern f32 lbl_80562E44;
+extern f32 fixedFarPlane;
 extern f32 lbl_80562E48;
 extern f32 lbl_80562E4C;
 extern f32 fn_801E8874(void);
@@ -45,7 +45,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
         setCameraProjection(nearPlane, fn_801E8894(playerIndex), fov);
         return;
     }
-    setCameraProjection(fixedNearPlane, lbl_80562E44, gCachedFovRadians);
+    setCameraProjection(fixedNearPlane, fixedFarPlane, gCachedFovRadians);
 }
 void fn_801EA28C(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
