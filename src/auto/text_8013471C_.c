@@ -466,14 +466,14 @@ s32 getExtraAiLayoutUnits(void) {
    LAYOUT_BASE + LAYOUT_EXTRA * getExtraAiLayoutUnits() + LAYOUT_PAIR * ((carCount + 1) / 2), i.e. one
    share for the list itself plus one for every pair of AI cars.  getExtraAiLayoutUnits always answers 0,
    and the two integer->float conversions go through the 2^52 / 2^52+2^31 magic doubles. */
-f32 calcFallbackAiListLength(void) {
-    unsigned long countPlusOne;
-    s32 carPairs;
-    f32 extra;
-    extra = (f32)((u32 (*)(void))getExtraAiLayoutUnits)();
-    countPlusOne = AI_CAR_COUNT + 1;
-    carPairs = (s32)(((u32)countPlusOne >> 31) + countPlusOne) >> 1;
-    return LAYOUT_BASE + (LAYOUT_EXTRA * extra) + ((f32)carPairs * LAYOUT_PAIR);
+/* Compute the fallback AI car list length: one layout share for the list itself plus one for every pair of AI cars, scaled by the (currently zero) extra layout units. */ f32 calcFallbackAiListLength(void) {
+    unsigned long carCountPlusOne;
+    s32 aiCarPairs;
+    f32 extraUnits;
+    extraUnits = (f32)((u32 (*)(void))getExtraAiLayoutUnits)();
+    carCountPlusOne = AI_CAR_COUNT + 1;
+    aiCarPairs = (s32)(((u32)carCountPlusOne >> 31) + carCountPlusOne) >> 1;
+    return LAYOUT_BASE + (LAYOUT_EXTRA * extraUnits) + ((f32)aiCarPairs * LAYOUT_PAIR);
 }
 #pragma dont_inline reset
 
