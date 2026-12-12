@@ -1439,17 +1439,18 @@ extern "C" void *initWoodChunkSys(void *object, void *effectArg, int modelBase, 
         virtual void v7();
         virtual float value(const char *, float);
     };
-    /* Construct the "wood" chunk sys: install its vtable, load its models, then set
-     * its gravity_f (+0x4) to the default lbl_805644D4 (1.0f), overridden by
-     * effectArg->value("grav_f", default). +0x222C is cleared. */
+    /* Construct the "wood" chunk sys: install its vtable, load its chunk models,
+     * then set its gravity_f (+0x4) to the default lbl_805644D4 (1.0f), overridden
+     * by effectArg->value("grav_f", default).  It starts out with no chunk records
+     * (the count at +0x222C is cleared). */
+    ChunkSys *chunkSys = (ChunkSys *)object;
     register float defaultGravity;
-    *(void **)object = lbl_8034925C;
+    chunkSys->vtable = lbl_8034925C;
     loadWoodChunkModels(object, modelBase, instance, remapTexture);
     defaultGravity = lbl_805644D4;
-    *(float *)((char *)object + 4) = defaultGravity;
+    chunkSys->gravity_f = defaultGravity;
     if (effectArg != 0) {
-        *(float *)((char *)object + 4) =
-            ((EffectArg *)effectArg)->value((const char *)&sGravFKey, defaultGravity);
+        chunkSys->gravity_f = ((EffectArg *)effectArg)->value((const char *)&sGravFKey, defaultGravity);
     }
     *(int *)((char *)object + 0x222C) = 0;
     return object;
