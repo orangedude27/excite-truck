@@ -804,7 +804,7 @@ void fn_801E1688(void) {
 }
 
 #pragma scheduling safe_target
-void fn_801E168C(const void *status) {
+void initBoostManSlots(const void *status) {
     f32 initialTimer;
     f32 initialValue = lbl_80562C78;
     s32 zero = 0;
