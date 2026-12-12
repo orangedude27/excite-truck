@@ -2378,7 +2378,7 @@ void fn_8019639C(void) {
 }
 
 #pragma dont_inline on
-void fn_801963A0(void *state) {
+void updateActiveAIDriver(void *state) {
     /* Trigger one state step, accumulate a scaled delta, notify, then run update helpers. */
     void *obj;
     float value;
@@ -2673,7 +2673,7 @@ extern "C" void fn_8019684C(void) {
     for (i = 0; i < inactive.count; i++) ((void (*)(void *))fn_8019639C)(inactive.entry[i]);
     for (i = 0; i < active.count; i++) ((void (*)(void *))fn_8019639C)(active.entry[i]);
     for (i = 0; i < inactive.count; i++) deactivateAIDriver(inactive.entry[i]);
-    for (i = 0; i < active.count; i++) fn_801963A0(active.entry[i]);
+    for (i = 0; i < active.count; i++) updateActiveAIDriver(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196418(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_801967A4(active.entry[i]);
