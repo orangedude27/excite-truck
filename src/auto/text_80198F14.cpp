@@ -6229,7 +6229,7 @@ void fn_801A49FC(s32 solid) {
  * (+0x40), runs its sound event (runVehicleSoeventInstance = SoeventTrigger_Update, which
  * takes instance/position/object straight from r3-r5) and, if it has
  * listeners (+0x48), tells them too (notifySoeventListeners). */
-extern "C" void hitSoeventTrigger(s32 instance, s32 position, s32 object, s32 extra) {
+/* Soevent trigger hit by a vehicle: run the trigger's sound-event instance when active, and notify its listeners if any. */ extern "C" void hitSoeventTrigger(s32 instance, s32 position, s32 object, s32 extra) {
     if (*(u8*)((u8*)instance + 0x40) != 0) {
         runVehicleSoeventInstance();
         if (*(s32*)((u8*)instance + 0x48) != 0) {
