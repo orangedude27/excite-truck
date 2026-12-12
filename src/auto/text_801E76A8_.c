@@ -17,22 +17,23 @@ extern char lbl_80339B70[]; /* "DrawList verts" */
 extern char lbl_80339B80[]; /* "DrawList idxs" */
 #define sDrawListVertsTag lbl_80339B70
 #define sDrawListIdxsTag lbl_80339B80
-void *initGenericDrawList(void *list, int vertexCapacity) {
+void *initGenericDrawList(void *drawList, int vertexCapacity) {
     #pragma scheduling invalid_target
     /* Initialize a GenericDrawList: allocate the vertex buffer (0x18-byte
      * vertices) and the triangle-strip index buffer ((capacity-2)*3 u16 indices),
-     * store their capacities, and reset both write cursors. */
-    int span;
-    int indexCapacity;
-    *(void **)list = operatorNewArray(vertexCapacity * 0x18, sDrawListVertsTag);
-    span = vertexCapacity - 2;
-    *(int *)((char *)list + 8) = vertexCapacity;
-    indexCapacity = (span * 4) - span;
-    *(int *)((char *)list + 4) = 0;
-    *(void **)((char *)list + 0xC) = operatorNewArray(indexCapacity * 2, sDrawListIdxsTag);
-    *(int *)((char *)list + 0x10) = 0;
-    *(int *)((char *)list + 0x14) = indexCapacity;
-    return list;
+     * store their capacities, and reset both write cursors.
+     * The invalid_target pragma is required to reproduce the original scheduling. */
+    int triangleCount;
+    int indexCount;
+    *(void **)drawList = operatorNewArray(vertexCapacity * 0x18, sDrawListVertsTag);
+    triangleCount = vertexCapacity - 2;
+    *(int *)((char *)drawList + 8) = vertexCapacity;
+    indexCount = (triangleCount * 4) - triangleCount;
+    *(int *)((char *)drawList + 4) = 0;
+    *(void **)((char *)drawList + 0xC) = operatorNewArray(indexCount * 2, sDrawListIdxsTag);
+    *(int *)((char *)drawList + 0x10) = 0;
+    *(int *)((char *)drawList + 0x14) = indexCount;
+    return drawList;
 }
 
 /* Destroy a PhysicsWorld-like object by releasing owned buffers at offsets 0xC
