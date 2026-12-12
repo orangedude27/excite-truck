@@ -391,20 +391,24 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 }
 
 #pragma dont_inline on
-extern "C" void *fn_802066C8(void *object, u32 shouldFree) {
-    /* Destructor-like cleanup: reset vtable to soundBaseVtable, detach/clear the handle at +0xC via lbl_8055ED80 manager helpers, and optionally free the object. */
-    if (object != 0) {
-        int handle = *(int *)((char *)object + 0xC);
-        *(void **)object = (void *)&soundBaseVtable;
-        if (handle != 0) {
-            fn_80208620(lbl_8055ED80, object);
-            Sound_releaseVoice(lbl_8055ED80, *(int *)((char *)object + 0xC));
-            *(int *)((char *)object + 0xC) = 0;
+/* Intended name: destroySoundObject (rename blocked: src/game/iy_nw4r_snd.cpp
+ * still references fn_802066C8 but is not part of the build).
+ * Deleting destructor of the sound base object: restores soundBaseVtable,
+ * detaches the voice handle at +0xC from the sound manager and releases the
+ * voice, then frees the object when deleteFlag is set. */
+extern "C" void *fn_802066C8(void *soundObject, u32 deleteFlag) {
+    if (soundObject != 0) {
+        int voiceHandle = *(int *)((char *)soundObject + 0xC);
+        *(void **)soundObject = (void *)&soundBaseVtable;
+        if (voiceHandle != 0) {
+            fn_80208620(lbl_8055ED80, soundObject);
+            Sound_releaseVoice(lbl_8055ED80, *(int *)((char *)soundObject + 0xC));
+            *(int *)((char *)soundObject + 0xC) = 0;
         }
-        if ((int)shouldFree > 0)
-            fn_80128668(object);
+        if ((int)deleteFlag > 0)
+            fn_80128668(soundObject);
     }
-    return object;
+    return soundObject;
 }
 #pragma dont_inline reset
 
