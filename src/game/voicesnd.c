@@ -78,7 +78,7 @@ typedef struct { char *callbacks; int state; } VoiceMixerDevice;
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Find a 0x24-byte voice entry by case-insensitive name in the table at voiceEntryTable; return its pointer, or a default label if not found. */
-void *fn_8020A6AC(void *name) {
+void *voiceSndFindEntryByName(void *name) {
     char *entry = voiceEntryTable;
     int index = 0;
     while (index < (int)sVoiceEntryCount) {
@@ -517,7 +517,7 @@ appended:                   ;
                         } }
                     } else Abend_Panic(lbl_8033C4A0, name);
                     *(void **)(obj + 0x14) = fn_802E5AE8(buffer);
-                    *(void **)(obj + 0x18) = fn_8020A6AC(name);
+                    *(void **)(obj + 0x18) = voiceSndFindEntryByName(name);
                     length = ((double (*)(void *))SpuSampleGetLength)(*(void **)(obj + 0x10));
                     { float scale = lbl_805632C4, base = lbl_805632C0, n = (float)length;
                     *(float *)(obj + 0x48) = length;
@@ -892,9 +892,9 @@ extern "C" void VoiceSnd_playLooping(void *arg0) {
 #pragma pop
 extern void *fn_802E5AE8(void *);
 extern void SpuSampleReleaseRef(void *);
-#pragma dont_inline fn_8020A6AC
-extern void *fn_8020A6AC(void *);
-#pragma dont_inline fn_8020A6AC
+#pragma dont_inline voiceSndFindEntryByName
+extern void *voiceSndFindEntryByName(void *);
+#pragma dont_inline voiceSndFindEntryByName
 extern void Abend_Log(const char *, ...);
 extern const char lbl_8033C4F0[];
 /* Rebind a voice object's SPU sample by name: allocate the new resource, release the old one at +0x10, store the new resource and its lookup entry at +0x18; return 1 on success, or log a failure and return 0. */ int VoiceSnd_loadByName(void *voice, void *name) {
@@ -903,7 +903,7 @@ extern const char lbl_8033C4F0[];
     if (newResource != 0) {
         SpuSampleReleaseRef(*(void **)((char *)voice + 0x10));
         *(void **)((char *)voice + 0x10) = newResource;
-        *(void **)((char *)voice + 0x18) = fn_8020A6AC(name);
+        *(void **)((char *)voice + 0x18) = voiceSndFindEntryByName(name);
         success = 1;
     } else {
         Abend_Log(lbl_8033C4F0, name);
