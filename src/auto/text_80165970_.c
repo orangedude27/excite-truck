@@ -475,7 +475,7 @@ extern float lbl_805618D4;
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" float getSpeedRatio(void) {
+/* Player-0 speed ratio: the deity slot's vehicle state gives a speed limit (max with 1.0), the registered vehicle's speed25CC is divided by it, and the result is floored at 0.7. Slot lookups chain r3 from fn_80179630(-1) into the no-argument getDeitySlot/getRegisteredObject calls. */ extern "C" float getSpeedRatio(void) {
     /* Computes a clamped ratio from a virtual object's value and a global scale. */
     class Obj {
     public:
