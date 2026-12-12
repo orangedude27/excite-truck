@@ -771,17 +771,17 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
 }
 #pragma pop
 
-long appendTaggedRecord(long *buffer, long tag, long data, long length, long arg4) {
+/* Append a one-byte tag and a payload to an EFX event-log buffer if there is room; returns the record offset, or the buffer pointer when full. */ long appendTaggedRecord(long *eventLog, long tag, long data, long length, long reservedEventType) {
     /* Append a tagged payload to a growable buffer if there is space. */
-    if ((unsigned long)(length + *buffer + 1) < 0x1000) {
-        long result;
-        *(unsigned char *)((char *)buffer + *buffer + 4) = tag;
-        memcpy((char *)buffer + *buffer + 5, (void *)data, length);
-        result = length + *buffer;
-        *buffer = result + 1;
-        return result;
+    if ((unsigned long)(length + *eventLog + 1) < 0x1000) {
+        long recordOffset;
+        *(unsigned char *)((char *)eventLog + *eventLog + 4) = tag;
+        memcpy((char *)eventLog + *eventLog + 5, (void *)data, length);
+        recordOffset = length + *eventLog;
+        *eventLog = recordOffset + 1;
+        return recordOffset;
     }
-    return (long)buffer;
+    return (long)eventLog;
 }
 
 #pragma push
