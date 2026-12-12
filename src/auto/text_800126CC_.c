@@ -287,7 +287,7 @@ extern int fn_800080E8(void *arg0);
 extern int fn_8013C9A4(void);
 extern int findChassisClassType(int arg0);
 extern void fn_800135AC(char *arg0, void *arg1, char *arg2);
-extern int fn_80008050(void);
+extern int findEventIdByName(void);
 extern float lbl_8056035C;
 extern char lbl_80558B04[];
 extern char lbl_80558B0C[];
@@ -459,7 +459,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
         if (((int (*)(void *, char *)) (*((void **) (((char *) (*((void **) ch))) + 0xC))))(ch, base + 0x244) != 0)
         {
           ((char *(*)(void *, char *)) (*((void **) (((char *) (*((void **) ch))) + 0x14))))(ch, base + 0x244);
-          temp = fn_80008050();
+          temp = findEventIdByName();
           *((int *) (entry + 8)) = temp;
           if (temp == 0)
           {

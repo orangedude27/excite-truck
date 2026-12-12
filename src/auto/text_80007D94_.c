@@ -3,7 +3,7 @@
 // Symbol guide (the project cannot rename game symbols yet): loadRaceEvents
 // (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
-// (fn_80007FF0), getEventId (fn_80008050), getRaceEventCount (fn_800080D8),
+// (fn_80007FF0), getEventId (findEventIdByName), getRaceEventCount (fn_800080D8),
 // findRaceEventIndex (fn_800080E8), getRaceEventName (fn_80008158),
 // getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
 // clearContestRef (fn_8000822C), initContestRef (fn_8000824C).
@@ -177,7 +177,7 @@ const char* fn_80007FF0(u32 eventType) {
 
 #pragma scheduling invalid_target
 /* Find the event id for an identifier string, scanning the event-name table. */
-u32 fn_80008050(const char* eventName) {
+u32 findEventIdByName(const char* eventName) {
     register u32 eventId;
     register EventNameEntry *entry;
     for (entry = lbl_802FB70C; (eventId = entry->eventId) != 0; ++entry) {

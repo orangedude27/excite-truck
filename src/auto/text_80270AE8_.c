@@ -1011,7 +1011,7 @@ int fn_80271FAC(const char *typeName) {
 }
 #pragma cplusplus on
 extern "C" void fn_80272354(void *);
-extern "C" unsigned char fn_80008050(int);
+extern "C" unsigned char findEventIdByName(int);
 extern "C" int strncmp(const char *, const char *, unsigned int);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void DBPrintf_80270B00(const char *, ...);
@@ -1066,7 +1066,7 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
     register char *s = path;
     if ((strncmp(s, &lbl_8055C5B4, 5) == 0) && (s[5] != '_'))
     {
-      bit = fn_80008050(hash);
+      bit = findEventIdByName(hash);
       if (((int) bit) < 0x20)
       {
         ((int *) output)[4] |= 1 << bit;
