@@ -28,7 +28,7 @@ extern void fn_802CA094(s32);
 extern void fn_802A93A4(void);
 extern void *fn_8000AC38(void);
 extern s32 isChallengeTaskActive(void);
-extern char lbl_80349900[];
+extern char showGroundSflineOption[];
 #pragma push
 #pragma ppc_psq_save off
 #pragma paired off
@@ -113,7 +113,7 @@ extern "C" s32 shouldShowGroundSflineDebug(void) {
     };
     char *root = (char *)fn_8000AC38();
     V30 *obj = *(V30 **)(root + 0x20);
-    s32 enabled = obj->v30((char *)&lbl_80349900, 1);
+    s32 enabled = obj->v30((char *)&showGroundSflineOption, 1);
     u32 type = *(u32 *)(root + 8);
     s32 result = 0;
     if (enabled == 0) goto done;
