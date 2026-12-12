@@ -433,7 +433,7 @@ struct F52Obj {
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
+extern "C" int decodeObjectProperty(void *self, int sourceId, int outBuf, int outMax) {
     /* If this object reports an encoded value, fetch the encoded string for sourceId
        (v14) and base64-decode it into outBuf (up to outMax bytes); 1 on success, 0 else. */
     int decoded = 0;
@@ -450,7 +450,7 @@ extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
     volatile float *outFloats = (volatile float *)setupOut;
 
     /* Loads four getter results into 0x18-byte slots of out, logging an error if
-     * any is missing, then fills out+0x60/0x64 via fn_801F52BC or defaults. */
+     * any is missing, then fills out+0x60/0x64 via decodeObjectProperty or defaults. */
     if (object->get(gPropUl) == 0 ||
         object->get(gPropUr) == 0 ||
         object->get(gPropLl) == 0 ||
@@ -463,11 +463,11 @@ extern "C" int fn_801F52BC(void *self, int sourceId, int outBuf, int outMax) {
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x30), (DummyObj_801F4F9C *)object->get(gPropLl), (const float *)context);
     ((void (*)(Vertex_801F4F9C *, DummyObj_801F4F9C *, const float *))buildClothCornerVertex)((Vertex_801F4F9C *)((char *)setupOut + 0x48), (DummyObj_801F4F9C *)object->get(gPropLr), (const float *)context);
 
-    if (((int (*)(void *, int, void *, int))fn_801F52BC)(
+    if (((int (*)(void *, int, void *, int))decodeObjectProperty)(
             getterObject, (int)(base + 0x114), (char *)setupOut + 0x60, 4) == 0) {
         outFloats[24] = lbl_80562FB8;
     }
-    if (((int (*)(void *, int, void *, int))fn_801F52BC)(
+    if (((int (*)(void *, int, void *, int))decodeObjectProperty)(
             getterObject, (int)(base + 0x120), (char *)setupOut + 0x64, 4) == 0) {
         outFloats[25] = lbl_80562FB8;
     }
@@ -1794,11 +1794,11 @@ void fn_801F7400(void *out, void *base, void *obj)
   dstF[22] = (b20 + a20) - c20;
   dstF[23] = (b24 + a24) - c24;
   dstI[21] = b1C;
-  if (((int (*)(void *, int, void *, int, int, int, void *, int, float, float, float, float, float, float, float, float)) fn_801F52BC)(obj, (int) lbl_8033AD7C, ((char *) out) + 0x60, 4, c1C, a10, recordA, b1C, sumX, sum2, sum1, sum0, t5, t6, t7, t8) == 0)
+  if (((int (*)(void *, int, void *, int, int, int, void *, int, float, float, float, float, float, float, float, float)) decodeObjectProperty)(obj, (int) lbl_8033AD7C, ((char *) out) + 0x60, 4, c1C, a10, recordA, b1C, sumX, sum2, sum1, sum0, t5, t6, t7, t8) == 0)
   {
     dstF[24] = lbl_80562FB8;
   }
-  if (!((int (*)(void *, int, void *, int)) fn_801F52BC)(obj, (int) lbl_8033AD88, ((char *) out) + 0x64, 4))
+  if (!((int (*)(void *, int, void *, int)) decodeObjectProperty)(obj, (int) lbl_8033AD88, ((char *) out) + 0x64, 4))
   {
     dstF[25] = lbl_80562FB8;
   }
