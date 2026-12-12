@@ -356,21 +356,21 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
 /* Replay playback: once this tick's audio command list has been built, hand
  * the recorded data of the current replay frame and of the next one to the
  * queue's VirtualMemory pool (its slot-0x14 method, a stub in that class). */
-extern "C" void releaseReplayFrameData(int queue, int tick) {
-    int index;
+/* Replay playback: after this tick's audio command list has been built, hand the current and next replay frame's recorded data offsets to the queue's VirtualMemory pool (slot 0x14, a stub in that class). */ extern "C" void releaseReplayFrameData(int queue, int tick) {
+    int frameIndex;
     volatile ReplayFrame *frame;
-    int dataOfs;
+    int dataOffset;
     F801B4AC4 *memory;
 
-    index = ((int (*)(int, int))findReplayFrameIndex)(queue, tick);
-    frame = ((volatile ReplayFrame *(*)(int, int))getReplayFrameAt)(queue, index);
-    dataOfs = frame->dataOfs;
+    frameIndex = ((int (*)(int, int))findReplayFrameIndex)(queue, tick);
+    frame = ((volatile ReplayFrame *(*)(int, int))getReplayFrameAt)(queue, frameIndex);
+    dataOffset = frame->dataOfs;
     memory = *(F801B4AC4 **)(queue + 4);
-    memory->f3(dataOfs);
-    frame = ((volatile ReplayFrame *(*)(int, int))getNextReplayFrame)(queue, index);
-    dataOfs = frame->dataOfs;
+    memory->f3(dataOffset);
+    frame = ((volatile ReplayFrame *(*)(int, int))getNextReplayFrame)(queue, frameIndex);
+    dataOffset = frame->dataOfs;
     memory = *(F801B4AC4 **)(queue + 4);
-    memory->f3(dataOfs);
+    memory->f3(dataOffset);
 }
 #pragma cplusplus off
 int fn_801B4B44(char *object) {
