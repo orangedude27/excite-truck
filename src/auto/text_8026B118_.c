@@ -66,7 +66,7 @@ extern "C" void deleteThreads__6SystemFv_8026B178(void *threadSlot) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Copy a 2-float pair and one float from obj's virtual getters into the current output slot. */
-extern "C" void fn_8026B1D0(void *obj_) {
+extern "C" void addJumpCamCircle(void *obj_) {
     class Object {
     public:
         virtual void v00();
@@ -163,7 +163,7 @@ extern "C" void fn_8026B260(void) {
         do {
             entry = (Entry *)it->next(index++);
             if (entry && stricmp(entry->getName(), (const char *)&lbl_8055C50C) == 0) {
-                fn_8026B1D0(entry);
+                addJumpCamCircle(entry);
                 lbl_8055F4C8++;
             }
         } while (entry);
