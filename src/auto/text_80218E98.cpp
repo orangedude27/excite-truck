@@ -6866,7 +6866,7 @@ extern "C" s32 fn_802237F0(s32 list, s32 row) {
 
 
 extern "C" int lbl_8033E458[];
-extern "C" void *fn_80223800(void *self, s32 arg1, s32 arg2, s32 arg3, void *param) {
+extern "C" void *constructMenuSoundList(void *self, s32 arg1, s32 arg2, s32 arg3, void *param) {
     /* Constructor: init base, set vtable and field +0x420, register param (if non-null) and current data source. */
     ((void (*)(void))fn_802230A4)();
     *(void **)((u8 *)self + 0x420) = param;
