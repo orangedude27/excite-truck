@@ -834,7 +834,7 @@ void expandSpectrumAroundMin(float *spectrum, float limit)
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Finds the next entry index > arg1 in a 0x40-element array of 8-byte records {f32 value, s32 type} whose value is > threshold, stopping at type 1 or returning a type-2 candidate; returns -1 if none. */
-s32 fn_8015FA44(void *records, s32 startIndex, f32 threshold) {
+s32 findNextHitAbove(void *records, s32 startIndex, f32 threshold) {
     s32 result = -1;
     s32 i;
     if (((s32 *)((char *)records + startIndex * 8))[1] != 1) {
@@ -1037,7 +1037,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             t3 = fn_8015F7A0(0x40, (char *)arg0 + 0x118, ((void *(*)(void *))fn_80160278)(sp68));
             t31 = t3 + 0x20;
             if (table[t31].x < lim) {
-                t26 = fn_8015FA44(table, t31, lim);
+                t26 = findNextHitAbove(table, t31, lim);
                 t27 = fn_8015FAB8((s32 *)table, t31, lim);
                 if ((t26 >= 0) && ((t27 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) < t29)))) {
                     fv = (f32)t26;
