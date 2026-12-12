@@ -2202,41 +2202,41 @@ extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
                                                                               user);
 }
 
-extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *self)
+/* nw4hbm::snd::SoundPlayer constructor: empties the sound list (+0x00), the priority list (+0x0C) and the player-heap list (+0x18), then sets the playable count/limit, volume, main out volume and the four FX sends to 1.0f and the state bytes to zero. */ extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *self)
 {
-  u8 *p = (u8 *)self;
-  u32 zero = 0;
-  f32 initialValue = 1.0f;
-  u32 one = 1;
-  u8 *firstList = p + 4;
-  u8 *secondList = p + 0x10;
-  u8 *thirdList = p + 0x1c;
-  *((volatile u32 *)(p + 4)) = zero;
-  *((volatile u32 *)(p + 8)) = zero;
-  *((volatile u32 *)(p + 0x10)) = zero;
-  *((volatile u32 *)(p + 0x14)) = zero;
-  *((volatile u32 *)(p + 0x1c)) = zero;
-  *((volatile u32 *)(p + 0x20)) = zero;
-  *((u32 *)p) = zero;
-  *((u32 *)(p + 4)) = (u32)firstList;
-  *((u32 *)(p + 8)) = (u32)firstList;
-  *((u32 *)(p + 0xc)) = zero;
-  *((u32 *)(p + 0x10)) = (u32)secondList;
-  *((u32 *)(p + 0x14)) = (u32)secondList;
-  *((u32 *)(p + 0x18)) = zero;
-  *((u32 *)(p + 0x1c)) = (u32)thirdList;
-  *((u32 *)(p + 0x20)) = (u32)thirdList;
-  *((u16 *)(p + 0x24)) = one;
-  *((u16 *)(p + 0x26)) = one;
-  *((u8 *)(p + 0x2d)) = zero;
-  *((f32 *)(p + 0x28)) = initialValue;
-  *((u32 *)(p + 0x30)) = one;
-  *((u8 *)(p + 0x2c)) = zero;
-  *((f32 *)(p + 0x34)) = initialValue;
-  *((f32 *)(p + 0x38)) = initialValue;
-  *((f32 *)(p + 0x3c)) = initialValue;
-  *((f32 *)(p + 0x40)) = initialValue;
-  *((f32 *)(p + 0x44)) = initialValue;
+  u8 *player = (u8 *)self;
+  u32 zero32 = 0;
+  f32 oneF = 1.0f;
+  u32 one32 = 1;
+  u8 *soundListSentinel = player + 4;
+  u8 *priorityListSentinel = player + 0x10;
+  u8 *heapListSentinel = player + 0x1c;
+  *((volatile u32 *)(player + 4)) = zero32;
+  *((volatile u32 *)(player + 8)) = zero32;
+  *((volatile u32 *)(player + 0x10)) = zero32;
+  *((volatile u32 *)(player + 0x14)) = zero32;
+  *((volatile u32 *)(player + 0x1c)) = zero32;
+  *((volatile u32 *)(player + 0x20)) = zero32;
+  *((u32 *)player) = zero32;
+  *((u32 *)(player + 4)) = (u32)soundListSentinel;
+  *((u32 *)(player + 8)) = (u32)soundListSentinel;
+  *((u32 *)(player + 0xc)) = zero32;
+  *((u32 *)(player + 0x10)) = (u32)priorityListSentinel;
+  *((u32 *)(player + 0x14)) = (u32)priorityListSentinel;
+  *((u32 *)(player + 0x18)) = zero32;
+  *((u32 *)(player + 0x1c)) = (u32)heapListSentinel;
+  *((u32 *)(player + 0x20)) = (u32)heapListSentinel;
+  *((u16 *)(player + 0x24)) = one32;
+  *((u16 *)(player + 0x26)) = one32;
+  *((u8 *)(player + 0x2d)) = zero32;
+  *((f32 *)(player + 0x28)) = oneF;
+  *((u32 *)(player + 0x30)) = one32;
+  *((u8 *)(player + 0x2c)) = zero32;
+  *((f32 *)(player + 0x34)) = oneF;
+  *((f32 *)(player + 0x38)) = oneF;
+  *((f32 *)(player + 0x3c)) = oneF;
+  *((f32 *)(player + 0x40)) = oneF;
+  *((f32 *)(player + 0x44)) = oneF;
 }
 extern "C" void fn_800F8520(void *list) {
     // Initialize an empty nw4r ut::LinkList: clear the element count at +0x00,
