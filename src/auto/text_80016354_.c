@@ -234,7 +234,7 @@ void *fn_8001675C(unsigned int mask, int matchIndex) {
 }
 #pragma scheduling on
 /* Return the DriverInfo at `index` in the fixed base-driver table. */
-void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
+void *getBaseDriver(int index) { return lbl_803577F0 + index * DRIVER_SIZE; }
 
 /* The vehicle driven by the base driver at `index`: that DriverInfo (0x5C stride, fixed
  * table lbl_803577F0) keeps the index of its VehicleInfo at +0x4C, and getVehicleByIndex
