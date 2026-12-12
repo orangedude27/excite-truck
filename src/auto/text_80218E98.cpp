@@ -9288,20 +9288,22 @@ extern "C" void *initMovieWidget(void *widget, void *layout, s32 movieId) {
     return widget;
 }
 
-/* Destructor-like teardown: release owned movie handle/resources, run base dtor, optionally free. */
-extern "C" void *destroyMovieWidget(void *obj, s32 shouldFree) {
-    if (obj) {
-        *(void **)obj = gMovieWidgetVTable;
-        unloadSw2Animation(*(s32 *)((u8 *)obj + 0x244));
-        if (*(u8 *)((u8 *)obj + 0x248))
-            deleteSw2MovieState(*(s32 *)((u8 *)obj + 0x244), 1);
-        *(s32 *)((u8 *)obj + 0x244) = 0;
-        register void *self = obj;
-        fn_8021915C(self, 0);
-        if (shouldFree > 0)
-            fn_80128668(obj);
+/* SW2 movie widget deleting destructor: unload the SWF animation, free the animation
+ * state this widget owns (+0x248 flag), then run the base Widget destructor and free
+ * the widget itself when deletingFlag > 0. */
+extern "C" void *destroyMovieWidget(void *widget, s32 deletingFlag) {
+    if (widget) {
+        *(void **)widget = gMovieWidgetVTable;
+        unloadSw2Animation(*(s32 *)((u8 *)widget + 0x244));
+        if (*(u8 *)((u8 *)widget + 0x248))
+            deleteSw2MovieState(*(s32 *)((u8 *)widget + 0x244), 1);
+        *(s32 *)((u8 *)widget + 0x244) = 0;
+        register void *self = widget;
+        Widget_dtor(self, 0);
+        if (deletingFlag > 0)
+            Mem_freeObject(widget);
     }
-    return obj;
+    return widget;
 }
 
 // Draw the current frame of the SWF animation this UI element owns (state handle at +0x244).
