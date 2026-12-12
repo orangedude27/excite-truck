@@ -618,7 +618,7 @@ extern "C" void *initDustTrailHandler(void *trailObj, DummyReceiver_802A3314 *re
     return self;
 }
 #pragma scheduling on
-extern "C" void* destroyDustTrailHandler(void* self, s32 shouldFree) {
+/* Deleting destructor: restore the vtable, destroy the owned dust ramp (+0x10) and remove-and-delete the three registered effects (+0xC/+0x8/+0x4), then operator-delete self when shouldFree > 0. */ extern "C" void* destroyDustTrailHandler(void* self, s32 shouldFree) {
     /* Destructor: reset vtable, tear down owned resources (+0x10, +0xC, +0x8, +0x4), and optionally free. */
     if (self != 0) {
         *(volatile void**)self = &s_dustTrailHandlerVtable;
