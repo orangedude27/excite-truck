@@ -915,7 +915,7 @@ block_22:
                         fn_8001BA68(&sp68);
                         fn_802B009C(&sp68, 0, (int)*(s16 *)((u8 *)(temp_r3_5) + 4), (int)*(s16 *)((u8 *)(temp_r26) + 2));
                         if (temp_r14_4 != 0) {
-                            fn_80144DAC(temp_r14_4, &sp68);
+                            vec3Copy(temp_r14_4, &sp68);
                         }
                         if (temp_f22 != temp_f21) {
                             fn_8001BA68(&sp74);

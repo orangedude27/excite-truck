@@ -1220,7 +1220,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
 extern int copyPadStateRecord(void *, int);
 extern void fn_8001BA68();
 extern void fn_8025AD88(void);
-extern void fn_80144DAC(void *, void *);
+extern void vec3Copy(void *, void *);
 extern float fn_80144CC8(float);
 extern float fn_801429D0(float, float);
 extern void fn_8025AD8C(void *, float *, float *, float *, float);
@@ -1267,7 +1267,7 @@ void fn_8025AA90(void *arg0, float farg0) {
                 fn_8001BA68(v8);
                 flags50 = *(int *)(info + 0x50);
                 if (flags50 & 0x20) {
-                    fn_80144DAC(v8, (float *)(info + 0x54));
+                    vec3Copy(v8, (float *)(info + 0x54));
                 } else {
                     GXInitLightAttnA_801BFEBC(v8,
                         *(float *)(info + 0),

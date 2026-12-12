@@ -294,7 +294,7 @@ void fn_80144D80(f32 *out, f32 sx, f32 sy, f32 sz) {
     out[8] = sz;
 }
 
-void fn_80144DAC(f32 *dst, f32 *src) {
+void vec3Copy(f32 *dst, f32 *src) {
     /* Copy a 3-component (12-byte) float vector from src into dst. */
     f32 z, y, x;
     x = src[0];

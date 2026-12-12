@@ -12,7 +12,7 @@ void fn_8001BA68(float *);
 float fn_801429D0(float, float);
 void fn_80144CD0(float *, float *, int);
 void fn_80144D64(int *, int *);
-void fn_80144DAC(void *, float *);
+void vec3Copy(void *, float *);
 float fn_8017F70C(float);
 void transformPoint(int *, float *, int);
 void fn_801C0124(int, float *, float);
@@ -1014,7 +1014,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
     if (hitPos != 0)
         fn_801C0124(hitPos, hitSum, lbl_8056290C / fn_801429D0(f30, lbl_80562944));
     if (outNormal != 0)
-        fn_80144DAC((void *)outNormal, normalSum);
+        vec3Copy((void *)outNormal, normalSum);
 }
 #pragma pop
 /* Computes out = base + delta * scale component-wise for a 3D vector (Vec3 scale-and-add). */

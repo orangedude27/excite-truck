@@ -916,7 +916,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern void fn_8001BA68(void *);
     extern void fn_801C0E60(void *,void *,void *);
     extern void fn_80144B54(void *,void *);
-    extern int fn_80144DAC();
+    extern int vec3Copy();
     extern void transformPoint(void *,void *,void *);
     extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *,int,void *,int);
@@ -960,7 +960,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         ((float *)vertices[3])[5]=v1;
         ((float *)vertices[2])[5]=v1;
         fn_80144B54(matrix,camera);
-        fn_80144DAC(matrix+9,pos);
+        vec3Copy(matrix+9,pos);
         transformPoint(vertices[0],GXInitLightAttnA_80144B44(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
         transformPoint(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
         transformPoint(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
@@ -1493,7 +1493,7 @@ void fn_801F3CAC(void *unused, void *list) {
         fn_80144DC8(buffers.sp8);
         mat33SetRotationY(buffers.sp8, scale);
         mat33Mul(buffers.sp8, buffers.sp8, (char *)node + 0x34);
-        fn_80144DAC(buffers.sp2c, (float *)((char *)node + 0x20));
+        vec3Copy(buffers.sp2c, (float *)((char *)node + 0x20));
         MRModel_SetInstanceTransform(*(int *)((char *)node + 4), buffers.sp8);
         node = *(void **)((char *)node + 0xC);
     }

@@ -57,7 +57,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
 {
   extern void fn_8001BA68(void *);
   extern void fn_80144B54(void *, int);
-  extern void fn_80144DAC(float *, float *);
+  extern void vec3Copy(float *, float *);
   extern void fn_80144DC8(void *);
   extern int fn_801602B4(int);
   char *new_var;
@@ -283,7 +283,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       int idx = 0;
       do
       {
-        fn_80144DAC(dstp, srcp);
+        vec3Copy(dstp, srcp);
         idx++;
         srcp += 5;
         dstp += 3;
@@ -877,7 +877,7 @@ int fn_801C0440(void *sceneLight) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 int fn_801C0454(void *arg0) {
-    extern void fn_80144DAC(float *, float *);
+    extern void vec3Copy(float *, float *);
     extern void fn_80144DC8(void *);
     extern void fn_8017C7C8(void *, void *, void *);
     extern int fn_801E9E78(void *, float *, float *, void *, int);
@@ -941,7 +941,7 @@ int fn_801C0454(void *arg0) {
                     frame.tmpPts[i].y += lbl_805628F8;
                 }
                 fn_80144DC8(&frame.sp100[0]);
-                fn_80144DAC(&frame.sp100[9], &frame.pts[*(int *)((char *)arg0 + 0x21C)].x);
+                vec3Copy(&frame.sp100[9], &frame.pts[*(int *)((char *)arg0 + 0x21C)].x);
                 fn_801C0E60(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
                 fn_801C0E60(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
                 fn_801C0E4C(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
