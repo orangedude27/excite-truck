@@ -163,43 +163,45 @@ s32 VFiPFCODE_CP932_OEMCharWidth(const s8* buf) {
 }
 
 u32 VFiPFCODE_CP932_isOEMMBchar(s8 cp932, u32 num) {
+    /* CP932 OEM lead-byte check: num picks which multi-byte lead ranges to test. */
 #if defined(VERSION_R4QK01)
-    u32 code;
+    u32 leadByte;
 #else
-    u8 code;
+    u8 leadByte;
 #endif
-    u32 is_mb;
+    u32 isMultiByte;
 
-    code = (u8)cp932;
-    is_mb = 0;
+    leadByte = (u8)cp932;
+    isMultiByte = 0;
 
     switch (num) {
         case 1:
-            is_mb = 0;
+            isMultiByte = 0;
 #if defined(VERSION_R4QK01)
-            if ((0x81 <= code && code <= 0x9F) || (0xE0 <= code && code <= 0xFC)) {
+            if ((0x81 <= leadByte && leadByte <= 0x9F) || (0xE0 <= leadByte && leadByte <= 0xFC)) {
 #else
-            if ((code >= 0x81 && code <= 0x9F) || (code >= 0xE0 && code <= 0xFC)) {
+            if ((leadByte >= 0x81 && leadByte <= 0x9F) || (leadByte >= 0xE0 && leadByte <= 0xFC)) {
 #endif
-                is_mb = 1;
+                isMultiByte = 1;
             }
-            return is_mb;
+            return isMultiByte;
 
         case 2:
-            is_mb = 0;
+            isMultiByte = 0;
 #if defined(VERSION_R4QK01)
-            if ((0x40 <= code && code <= 0x7E) || (0x80 <= code && code <= 0xFC)) {
+            if ((0x40 <= leadByte && leadByte <= 0x7E) || (0x80 <= leadByte && leadByte <= 0xFC)) {
 #else
-            if ((code >= 0x40 && code <= 0x7E) || (code >= 0x80 && code <= 0xFC)) {
+            if ((leadByte >= 0x40 && leadByte <= 0x7E) || (leadByte >= 0x80 && leadByte <= 0xFC)) {
 #endif
-                is_mb = 1;
+                isMultiByte = 1;
             }
-            return is_mb;
+            return isMultiByte;
     }
-    return is_mb;
+    return isMultiByte;
 }
 
 s32 VFiPFCODE_CP932_UnicodeCharWidth(const u16* buf) {
+    /* Unicode character width in CP932 OEM units (the game's build reports 1). */
 #if defined(VERSION_R4QK01)
     return 2;
 #else
@@ -216,5 +218,6 @@ s32 VFiPFCODE_CP932_UnicodeCharWidth(const u16* buf) {
 }
 
 u32 VFiPFCODE_CP932_isUnicodeMBchar(u16 uc_src, u32 num) {
+    /* CP932 never needs a multi-byte Unicode check: always reports single-byte. */
     return 0;
 }
