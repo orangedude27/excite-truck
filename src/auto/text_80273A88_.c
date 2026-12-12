@@ -96,7 +96,7 @@ void fn_80273B48(void) {
 #pragma scheduling invalid_target
 /* Applies a conditional Y-axis rotation to this object's local transform when it has a linked object. */
 #pragma dont_inline on
-void applyLinkedYawRotation(void *arg0) {
+/* Rebuild the local rotation from the Euler angles (yaw sign comes from the linked object's mirror flag at +0x260C) and multiply it into the transform at +0x58. */ void applyLinkedYawRotation(void *arg0) {
     extern void buildEulerRotationMatrix(void *, float *, float, float);
     extern void mat33Mul(void *, void *, void *);
     extern float lbl_80563FA8, lbl_80563FAC, lbl_80563FB4;
