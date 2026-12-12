@@ -1697,15 +1697,15 @@ s32 fn_800074C4(void) {
     return enabled;
 }
 
-extern s32 fn_800213DC(void);
+extern s32 handleGlobalKeyInput(void);
 s32 fn_800074EC(s32 eventCode) {
     s32 result;
     /* Dispatch an input/event code: report it handled (1) when the global key
-     * handler (fn_800213DC) or the UI popup handler (handlePopupEvent) consumes it;
+     * handler (handleGlobalKeyInput) or the UI popup handler (handlePopupEvent) consumes it;
      * otherwise find its index in the table at sContextLeagueMap (fn_80137C98) and
      * send message 0x3E8 with that index to the current player's HUD overlay
      * handler (dispatchPlayerOverlayHandler). */
-    if (fn_800213DC() != 0) {
+    if (handleGlobalKeyInput() != 0) {
         result = 1;
     } else if (handlePopupEvent(eventCode) != 0) {
         result = 1;

@@ -1031,7 +1031,7 @@ int updateResultsOverlay(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_800213DC(int keyCode) {
+int handleGlobalKeyInput(int keyCode) {
     /* Handles specific key presses when enabled and no blocking state is active. */
     int handled;
     if (lbl_8055D644) {
