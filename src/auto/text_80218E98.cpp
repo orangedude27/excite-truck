@@ -809,7 +809,7 @@ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 
   /* Base UI widget destructor: install the widget vtable, free each owned subobject
      pointer (0x10-byte slots from +0x3C, count at +0x230), and free this object when
      deletingFlag > 0. */
-extern "C" void *destroyWidgetBase(void *self, u32 deletingFlag) {
+/* Base UI widget destructor: install the widget vtable, free owned subobject slots, free the object if deletingFlag > 0. */ extern "C" void *destroyWidgetBase(void *self, u32 deletingFlag) {
     u8 *slot;
     s32 slotIndex;
 
