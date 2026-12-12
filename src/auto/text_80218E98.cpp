@@ -6616,7 +6616,7 @@ next:
 /* Deleting destructor of the gText text widget built by fn_802230A4: releases
  * the "uifnt.gtx" font block the widget holds at +0x3FC, runs the widget base
  * destructor and frees the object when called through delete. */
-extern "C" void *fn_80223208(void *self, unsigned int deletingFlag) {
+extern "C" void *destroyTextWidget(void *self, unsigned int deletingFlag) {
     #define TextWidgetVTable sTextWidgetVtable /* this widget's vtable */
     #define ReleaseFontBlock releaseFontBlock  /* gText: drop a loaded font block */
     #define WidgetBaseDtor destroyWidgetBase    /* the widget base class destructor */
@@ -9686,12 +9686,12 @@ extern "C" s32 packCellId(s32 column, s32 row) {
     return column + row * 1000;
 }
 
-extern "C" void *fn_80223208(void *, unsigned int);
+extern "C" void *destroyTextWidget(void *, unsigned int);
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80228F4C(void *archive, int shouldDelete) {
-    /* Destruct this MemorySoundArchive variant (via fn_80223208 base
+    /* Destruct this MemorySoundArchive variant (via destroyTextWidget base
      * destructor), deleting the object when shouldDelete > 0. */
     if (archive != 0) {
-        fn_80223208(archive, 0);
+        destroyTextWidget(archive, 0);
         if (shouldDelete > 0) fn_80128668(archive);
     }
     return archive;
