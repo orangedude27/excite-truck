@@ -998,7 +998,7 @@ void fn_80237E7C(char *trailName, int unused) {
     return 0;
 }
 #pragma pop
-void *fn_80237FF8(void *object, int destroyFlag) {
+void *destroyUiAnimeManager(void *object, int destroyFlag) {
     /* Destructor/reset for this object: restore its vtable, release the cached resource, clear fields, and optionally free the object. */
     int cachedResource;
     if (object != 0) {
