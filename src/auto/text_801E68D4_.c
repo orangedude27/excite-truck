@@ -84,15 +84,13 @@ void fn_801E6978(void) {
 #pragma scheduling invalid_target
 void fn_801E69EC(void) {
     /* Free every buffer in the anim streaming-buffer pool. */
-#define sAnimBufferPool lbl_80487CC0
-    s32* var_r31 = sAnimBufferPool;
+    s32* var_r31 = lbl_80487CC0;
     s32 var_r30 = 0;
     do {
         destroyResourceStream(*var_r31);
         var_r30 += 1;
         var_r31 += 1;
     } while (var_r30 < 8);
-#undef sAnimBufferPool
 }
 extern s32 *fn_801E592C(void);
 extern s32 fn_801E5990(void *);
