@@ -477,7 +477,7 @@ void startPhysicsFadeOut(void) {
  * ask the AX DSP for its init callback.  Already faded out there is nothing
  * to wait for, so the command is applied at once.  startPhysicsFadeOut is the same
  * request with a step of the ramp run right after it. */
-void armPhysicsFadeOut(void) {
+/* Arm the fader for a physics mode change: fade out, then completePhysicsFadeOut applies the pending command and fades back in. If already faded out, apply the command now. */ void armPhysicsFadeOut(void) {
     if (*(s32 *)(sFadeState + 0xC) == FADE_MODE_DONE) {
         completePhysicsFadeOut();
         return;
