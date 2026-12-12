@@ -13,7 +13,7 @@ extern void selectIdentSlot(int);
 extern void clearIdentSlots(void);
 extern void handleIdentInfoEvent(int);
 extern int lbl_8055D468;  /* IdentInfo: the allocated block the slot table lives in */
-extern unsigned char lbl_8034F650[];
+extern unsigned char identRecordTable[];
 extern void notifyIdentCallbacks(int);
 extern void *memset(void *, int, unsigned int);
 extern void fn_80247624(void);
@@ -43,7 +43,7 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int *temp;
 
     count = lbl_8055D464;
-    temp = (int *)(lbl_8034F650 + count * 0x18);
+    temp = (int *)(identRecordTable + count * 0x18);
     entry = temp;
     entry[0] = arg0;
     entry[2] = arg2;
@@ -102,7 +102,7 @@ void selectIdentSlot(int selectedIndex) {
 
     notifyIdentCallbacks(2);
     currentSlotPtr = identSlots;
-    record = (int *)lbl_8034F650;
+    record = (int *)identRecordTable;
     *currentSlotPtr = selectedIndex;
     i = 0;
     goto check;
@@ -157,8 +157,8 @@ void clearIdentSlots(void) {
     entry = (int *)((char *)identSlots + *identSlots * 0x18);
     *(volatile int *)&entry[1] = 0;
     notifyIdentCallbacks(0);
-    entry = (int *)lbl_8034F650;
-    i = (int)(entry - (int *)lbl_8034F650);
+    entry = (int *)identRecordTable;
+    i = (int)(entry - (int *)identRecordTable);
     goto check;
 loop:
     memset(**(void ***)(&entry[2]), 0, entry[3]);
