@@ -277,9 +277,10 @@ check:
 }
 #pragma cplusplus on
 #pragma dont_inline on
-/* Screen-exit pass for a UI menu group (fn_802168F0 runs it when its menu loop ends):
- * runs the group's 0x43C callback, then walks the widgets back-to-front calling each
- * widget's vtable+0x10 handler, and finally sets the UI key-sound suppression flag. */
+/* Screen-exit pass for a UI menu group (the screen's UI menu loop calls it when the
+ * menu loop ends): runs the group's 0x43C before-widgets callback, then walks the
+ * widget array back-to-front calling each widget's v2 handler (its vtable slot +0x10),
+ * and finally sets the UI key-sound suppression flag. */
 extern "C" void exitUiGroup(void *menuGroup) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     char *widgetSlot = (char *)menuGroup;
