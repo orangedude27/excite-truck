@@ -745,23 +745,23 @@ void RjoySetRumbleLevel(int controllerIndex, float level, float unused) {
     /* Sets a controller's rumble force: scale the 0..1 level to 16 bits, clamp
      * to 0..0xFFFF and store at +0xB0 of its Wiimote state record (arg 3 unused). */
     extern unsigned char gWiimoteStateTable[];
-    float scaledLevel;
-    float roundedLevel;
-    int result;
-    int truncatedValue;
-    int lowerClamped;
+    float scaled;
+    float rounded;
+    int value;
+    int trunc;
+    int clamped;
 
-    scaledLevel = (level - 0.01f) * 65535.0f;
-    if (scaledLevel < 0.0f)
-        roundedLevel = scaledLevel - 0.5f;
+    scaled = (level - 0.01f) * 65535.0f;
+    if (scaled < 0.0f)
+        rounded = scaled - 0.5f;
     else
-        roundedLevel = 0.5f + scaledLevel;
-    truncatedValue = (int)roundedLevel;
-    lowerClamped = truncatedValue & ((-truncatedValue & ~truncatedValue) >> 31);
-    result = 0xFFFF;
-    if (lowerClamped < result)
-        result = lowerClamped;
-    *(unsigned short *)(gWiimoteStateTable + controllerIndex * 0x638 + 0xB0) = result;
+        rounded = 0.5f + scaled;
+    trunc = (int)rounded;
+    clamped = trunc & ((-trunc & ~trunc) >> 31);
+    value = 0xFFFF;
+    if (clamped < value)
+        value = clamped;
+    *(unsigned short *)(gWiimoteStateTable + controllerIndex * 0x638 + 0xB0) = value;
 #undef gWiimoteStateTable
 }
 #pragma pop
