@@ -70,7 +70,7 @@ struct MenuTextContext {
    fetched by the name in the static description block (gxGetImageArt refuses
    names over 15 characters, and the block's own message is printed when the
    image is not there), then its gText font twice; the rest is cleared. */
-int initMenuTextContext(struct MenuTextContext *context) {
+/* Load the mc_status screen's image and gText font (loaded twice for two use counts) into a MenuTextContext; clear the rest. */ int initMenuTextContext(struct MenuTextContext *context) {
     char *desc = mcStatusDesc; /* the "mc_status.lyt" description block */
     int result;
     float value;
