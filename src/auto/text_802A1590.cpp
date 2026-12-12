@@ -109,7 +109,7 @@ extern "C" void createMediumTrailDustEffect(void*, s32);
 extern "C" void spawnEventDustEffect(void*, s32);
 extern "C" void createLargeDustEffect(void*, s32);
 extern "C" void *fn_802A44B8(void*, s32);
-extern "C" int lbl_80349B78[];
+extern "C" int s_dustTrailHandlerVtable[];
 extern "C" int lbl_8055F870;
 extern "C" float lbl_80564734;
 extern "C" float lbl_80564744;
@@ -605,10 +605,10 @@ extern "C" void destroyCachedTrailEffect(void) {
 }
 
 #pragma scheduling invalid_target
-/* Initialize a terrain-object instance (vtable lbl_80349B78) and load its texture/config slots by querying key "texture" (s_textureKey). */
+/* Initialize a terrain-object instance (vtable s_dustTrailHandlerVtable) and load its texture/config slots by querying key "texture" (s_textureKey). */
 extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
     register void *self = arg0;
-    *(void **)self = lbl_80349B78;
+    *(void **)self = s_dustTrailHandlerVtable;
     s32 value = arg1->v3(&s_textureKey);
     createSmallTrailDustEffect(self, value);
     createMediumTrailDustEffect(self, value);
@@ -620,7 +620,7 @@ extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
 extern "C" void* fn_802A1E80(void* self, s32 shouldFree) {
     /* Destructor: reset vtable, tear down owned resources (+0x10, +0xC, +0x8, +0x4), and optionally free. */
     if (self != 0) {
-        *(volatile void**)self = &lbl_80349B78;
+        *(volatile void**)self = &s_dustTrailHandlerVtable;
         fn_802A44B8(*(void**)((char*)self + 0x10), 1);
         fn_8028E398(*(void**)((char*)self + 0xC));
         fn_8028E398(*(void**)((char*)self + 8));
