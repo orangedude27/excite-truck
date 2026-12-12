@@ -93,7 +93,7 @@ void updateSunDirection(int resourceId) {
     }
 }
 #pragma scheduling on
-void fn_802C0F4C(void) {
+void loadSkyModelSunDirection(void) {
     /* Load the "sky.mod" resource and apply its sun direction (or defaults on failure). */
     extern char lbl_8055FB18[4];
     extern char lbl_8055CF98[4];
@@ -154,7 +154,7 @@ extern int findMRJTItemValue(char *, void **);
 extern void PSVECNormalize(float *, float *);
 extern void clampSunDirectionElevation(float *);
 extern void DrawList_setGlobalDirection(float *);
-extern void fn_802C0F4C(void);
+extern void loadSkyModelSunDirection(void);
 extern void MRModel_LoadModel(void);
 extern float lbl_80564E48;
 #pragma push
@@ -189,7 +189,7 @@ extern float lbl_80564E48;
 /* Invalidate the cached sun/light resource id, then reload the sky resource and reapply its sun direction. */
 void fn_802C10B8(void) {
     *(s32 *)gSunResourceId = -1;
-    fn_802C0F4C();
+    loadSkyModelSunDirection();
 }
 
 #pragma inline off(fn_802C1018)
