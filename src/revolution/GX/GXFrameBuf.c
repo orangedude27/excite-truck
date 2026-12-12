@@ -264,7 +264,7 @@ u32 GXSetDispCopyYScale(f32 vscale)
     return __GXGetNumXfbLines(ht, iScale);
 }
 
-void GXSetCopyClear(GXColor clear_clr, u32 clear_z)
+/* Sets the copy-clear color (r,g,b,a) and 24-bit clear Z value in the RAS registers. */ void GXSetCopyClear(GXColor clear_clr, u32 clear_z)
 {
     u32 reg;
 
