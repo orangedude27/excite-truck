@@ -333,7 +333,7 @@ void fn_80202718(int arg0) {
     i = 0;
     while ((result = fn_80202378(center, base, dir, i)) >= 0) {
         data = (int *)(gModpoolEntryTable + result * 16);
-        fn_802CE744(data[3], 0);
+        modPoolRequestModelLoad(data[3], 0);
         result = modPoolGetLoadedModelId(data[3]);
         if (result != -1) {
             fn_802C7458(result, -13);
@@ -354,7 +354,7 @@ extern int fn_80202218(void);
 extern void *fn_802023C8(void);
 extern int findNearestModPoolIndex(const Vec *);
 extern int fn_80202378(int, int, int, int);
-extern int fn_802CE744(int, int);
+extern int modPoolRequestModelLoad(int, int);
 extern int modPoolEvictOldestModel(int);
 #pragma push
 #pragma scheduling invalid_target
@@ -377,7 +377,7 @@ void refreshModPoolAroundRequestedPos(void) {
         goto test;
 loop:
         entry = (int *)(gModpoolEntryTable + (slotIndex << 4));
-        fn_802CE744(entry[3], 0);
+        modPoolRequestModelLoad(entry[3], 0);
         step++;
 test:
         slotIndex = fn_80202378(nearestIndex, searchRadius, 1, step);
