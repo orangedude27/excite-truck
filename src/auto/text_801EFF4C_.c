@@ -1196,7 +1196,7 @@ int fn_801F17DC(void *arg0) {
 }
 #pragma pop
 extern int gWheelEntryTable[64];
-extern char lbl_8033A544[];
+extern char sWheelEntryDuplicateMsg[];
 void Abend_Panic(const char *, ...);
 int wheelSlotOffset(int, int);
 #pragma push
@@ -1219,7 +1219,7 @@ void registerWheelEntry(void *entry) {
 
     if (gWheelEntryTable[slotIndex] != 0) {
         Abend_Panic(
-            lbl_8033A544,
+            sWheelEntryDuplicateMsg,
             *(int *)((char *)entry + 8),
             *(int *)((char *)entry + 0xC));
     }
