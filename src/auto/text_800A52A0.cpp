@@ -3241,9 +3241,7 @@ extern "C" s32 VFiPFCACHE_InitCaches(void *context) {
 
 extern "C" s32 VFiPFCACHE_AcquirePage(void *arg0, void **arg1, u32 arg2, void **arg3, s32 *arg4);
 #pragma scheduling on
-/* Returns a page from the volume's FAT-page cache for the requested sector. If the
- * volume has no FAT-page list, it initializes the base cache object from the cache
- * buffer and returns that object instead. */
+/* Returns a page from the volume's FAT-page cache for the requested sector; if the volume has no FAT-page list, initializes the base cache object from the cache buffer and returns that object instead. */
 extern "C" s32 vfGetFatPage(void *volume, s32 sector, void **outPage, s32 *cached) {
     struct VolumeCacheInfo {
         u8 pad0[0x162C];
