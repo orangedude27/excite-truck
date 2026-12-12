@@ -329,13 +329,13 @@ extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma inline_depth(0)
 /* Plot a 16-bit pixel at (x, y) on the active canvas: inside the clip bounds, write the low half of packedValue when the canvas format is 3, otherwise its high half. */
-void gxPlotPixel16(s32 x, s32 y, u32 packedValue) {
-    u32 halfValue;
+/* Plot a 16-bit pixel at (x, y) on the active canvas when it is inside the clip bounds, writing the low half of packedValue for format 3 and the high half otherwise. */ void gxPlotPixel16(s32 x, s32 y, u32 color) {
+    u32 halfColor;
     if (fn_802C3130((void *)lbl_8055FC00, x, y) != 0) {
-        halfValue = packedValue >> 16;
+        halfColor = color >> 16;
         if ((s8)*(u8 *)lbl_8055FC00 == 3)
-            halfValue = packedValue & 0xFFFF;
-        *(u16 *)gxCanvasGetPixelAddr((void *)lbl_8055FC00, x, y) = (u16)halfValue;
+            halfColor = color & 0xFFFF;
+        *(u16 *)gxCanvasGetPixelAddr((void *)lbl_8055FC00, x, y) = (u16)halfColor;
     }
 }
 #pragma pop
