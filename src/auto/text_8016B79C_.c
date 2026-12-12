@@ -3436,26 +3436,28 @@ extern char sObjectFileName[];
 extern char sObjectFileNumberedName[];
 extern f32 lbl_80561980;
 extern void Abend_Panic(const char *, ...);
-/* Format a status label for arg0's kind (field 0x44) and value (field 0x2C) into the output buffer; panics on unknown kinds. */
-void formatRingSetStatusText(void *source, void *buffer, s32 bufferSize) {
-    register const char *messages = gRingChallengeStrings;
-    s32 kind = *(s32 *)((u8 *)source + 0x44);
+/* Format a status label for the ring set's difficulty kind (field 0x44) and ring
+ * count (field 0x2C) into buffer: "set_%i_5" / "set_%i_10" / "set_%i_15";
+ * panics on an unknown kind with the "Unknown difficulty specification" message. */
+void formatRingSetStatusText(void *ringSet, void *buffer, s32 bufferSize) {
+    register const char *strings = gRingChallengeStrings;
+    s32 kind = *(s32 *)((u8 *)ringSet + 0x44);
 
     switch (kind) {
     case 0:
         ((void (*)(void *, s32, const char *, ...))boundedSprintf)(
-            buffer, bufferSize, messages + 0x264, *(s32 *)((u8 *)source + 0x2c));
+            buffer, bufferSize, SET_FMT_5, *(s32 *)((u8 *)ringSet + 0x2c));
         break;
     case 1:
         ((void (*)(void *, s32, const char *, ...))boundedSprintf)(
-            buffer, bufferSize, messages + 0x270, *(s32 *)((u8 *)source + 0x2c));
+            buffer, bufferSize, SET_FMT_10, *(s32 *)((u8 *)ringSet + 0x2c));
         break;
     case 2:
         ((void (*)(void *, s32, const char *, ...))boundedSprintf)(
-            buffer, bufferSize, messages + 0x27c, *(s32 *)((u8 *)source + 0x2c));
+            buffer, bufferSize, SET_FMT_15, *(s32 *)((u8 *)ringSet + 0x2c));
         break;
     default:
-        Abend_Panic(messages + 0x288);
+        Abend_Panic(SET_BAD_DIFFICULTY);
         break;
     }
 }
