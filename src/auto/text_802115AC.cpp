@@ -10,7 +10,7 @@ extern "C" void queueAndWaitForResourceSet(const char *);
 extern "C" void fn_800125C4(void);
 extern "C" void fn_800125D4(const char *, s32);
 extern "C" void startUIMusic(void);
-extern "C" void fn_8023889C(void);
+extern "C" void loadUiFont(void);
 extern "C" void fn_8022A5E4(void);
 extern "C" void fn_80216710(void);
 extern "C" s32 ArtSetGet(const char *);
@@ -321,7 +321,7 @@ extern "C" void fn_80211690(s32 arg0) {
         if (notZero != 0) fn_800125C4();
     }
     startUIMusic();
-    if (isZero == 0) fn_8023889C();
+    if (isZero == 0) loadUiFont();
     tbl = lbl_802F9E68;
     srow = tbl.v;
     drow = lbl_80490528;

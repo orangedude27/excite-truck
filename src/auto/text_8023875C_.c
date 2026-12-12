@@ -10,7 +10,7 @@ extern int fn_802344C4(int);
 extern int DrawList_ResetAndBeginMode2(int);
 extern int DrawList_RestoreNormalMode(void);
 extern int drawSolidScreenQuad(int, int, int, int, int);
-extern int lbl_8055F0D4;   /* uiFont: UI font fn_8023889C loaded, 0 until then */
+extern int lbl_8055F0D4;   /* uiFont: UI font loadUiFont loaded, 0 until then */
 extern float lbl_805636F0; /* uiTextScale: 0.4f, the scale overlay text is drawn at */
 extern float lbl_805636F4;
 extern unsigned char gTextPassActive;
@@ -59,7 +59,7 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
   drawTextLine((int) text, lbl_8055F0D4, fontSet, color, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
 }
 /* Tries candidate UI font texture names in order and loads the first one that exists. */
-void fn_8023889C(void) {
+void loadUiFont(void) {
     int values[2];
     int *var_r31;
     unsigned int var_r30;
@@ -78,7 +78,7 @@ void fn_8023889C(void) {
     } while (var_r30 < 2U);
 }
 #pragma scheduling on
-/* Release the UI font loaded by fn_8023889C: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
+/* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
 void fn_80238920(void) {
 #define uiFont lbl_8055F0D4
 #define uiFontLoaded lbl_8055F0D9
@@ -133,7 +133,7 @@ void endOverlayTextPass(void) {
  * The overlay/debug text is always drawn at the same uiTextScale (0.4f), so a
  * line is that fraction of the UI font's height.  Callers add the result to a
  * y to draw the line under another (see the debug overlay's text blocks).
- * It comes out 0 while no UI font is loaded: fn_8023889C picks the font at
+ * It comes out 0 while no UI font is loaded: loadUiFont picks the font at
  * start-up and fn_80238920 hands it back.
  */
 int fn_80238A20(void) {
