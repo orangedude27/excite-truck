@@ -536,11 +536,11 @@ extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void fn_800A53E8(void *);
 extern "C" void fn_800A53CC(void *);
-extern "C" s32 fn_800A5788(void *, s32);
+extern "C" s32 vfPollVolumeStatus(void *, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 VFiPFVOL_do_unmount(void *arg0, s32 arg1) {
-    s32 res = fn_800A5788(arg0, arg1);
+    s32 res = vfPollVolumeStatus(arg0, arg1);
     if (res != 0) {
         return res;
     }
@@ -11290,7 +11290,7 @@ done:
     }
     if (flushResult == 0 || (force & 1)) {
         VFiPFCACHE_FreeAllCaches(volume);
-        unmountResult = fn_800A5788(volume, force);
+        unmountResult = vfPollVolumeStatus(volume, force);
         switch (unmountResult) {
         case 0:
             if (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) {
@@ -11369,7 +11369,7 @@ done:
  * With media in the drive, an unmount waiting on the volume is finished first:
  * the media-change callback leaves VF_VOL_UNMOUNT_PENDING on a volume that is no
  * longer mounted, and this closes every file and directory of it, polls the
- * device (fn_800A5788) and - once the device is gone for good - drops the four
+ * device (vfPollVolumeStatus) and - once the device is gone for good - drops the four
  * page-cache slots, clears VF_VOL_MOUNTED and the pending flag, and takes one
  * off the VF instance's mounted-volume count.  A mount waiting on the volume
  * (VF_VOL_MOUNT_PENDING) is then done by fn_800B5988, which on success resets
@@ -11388,7 +11388,7 @@ extern "C" s32 VFiPFVOL_UpdateMountState(void *volume) {
         if (fn_800A53DC(volume) != 0 && (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)volume);
             VFiPFDIR_FinalizeAllDirs((u8 *)volume);
-            if (fn_800A5788(volume, 1) == 0) {
+            if (vfPollVolumeStatus(volume, 1) == 0) {
                 if (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) {
                     VF_VOLUME(volume)->cache[0].flag = 0;
                     VF_VOLUME(volume)->cache[1].flag = 0;
@@ -11428,7 +11428,7 @@ block_13:
         if (fn_800A53DC(volume) != 0 && (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)volume);
             VFiPFDIR_FinalizeAllDirs((u8 *)volume);
-            if (fn_800A5788(volume, 1) == 0) {
+            if (vfPollVolumeStatus(volume, 1) == 0) {
                 if (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) {
                     VF_VOLUME(volume)->cache[0].flag = 0;
                     VF_VOLUME(volume)->cache[1].flag = 0;
@@ -11458,7 +11458,7 @@ extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void fn_800A53E8(void *);
 extern "C" void fn_800A53CC(void *);
-extern "C" s32 fn_800A5788(void *, s32);
+extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 fn_800B5988(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
@@ -11469,7 +11469,7 @@ extern "C" s32 fn_800B6004(void *arg0) {
         if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
             VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
-            if (fn_800A5788(arg0, 1) == 0) {
+            if (vfPollVolumeStatus(arg0, 1) == 0) {
                 if (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) {
                     *(s32 *)((u8 *)arg0 + 0x1654) = 0;
                     *(s32 *)((u8 *)arg0 + 0x189C) = 0;
@@ -11509,7 +11509,7 @@ block_13:
         if (fn_800A53DC(arg0) != 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) == 0) {
             VFiPFFILE_FinalizeAllFiles((u8 *)arg0);
             VFiPFDIR_FinalizeAllDirs((u8 *)arg0);
-            if (fn_800A5788(arg0, 1) == 0) {
+            if (vfPollVolumeStatus(arg0, 1) == 0) {
                 if (*(u16 *)((u8 *)arg0 + 0x1F8C) & 8) {
                     *(s32 *)((u8 *)arg0 + 0x1654) = 0;
                     *(s32 *)((u8 *)arg0 + 0x189C) = 0;
@@ -11924,7 +11924,7 @@ extern "C" s32 unmountVolume(void *, s32);
         if ((fn_800A53DC(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
             VFiPFFILE_FinalizeAllFiles(vol);
             VFiPFDIR_FinalizeAllDirs(vol);
-            if (fn_800A5788(vol, 1) == 0) {
+            if (vfPollVolumeStatus(vol, 1) == 0) {
                 if (VF_VOLUME(vol)->flags & VF_VOL_MOUNTED) {
                     VF_VOLUME(vol)->cache[0].flag = 0;
                     VF_VOLUME(vol)->cache[1].flag = 0;
@@ -11965,7 +11965,7 @@ check_error:
         if ((fn_800A53DC(vol) != 0) && !(VF_VOLUME(vol)->flags & VF_VOL_MOUNTED)) {
             VFiPFFILE_FinalizeAllFiles(vol);
             VFiPFDIR_FinalizeAllDirs(vol);
-            if (fn_800A5788(vol, 1) == 0) {
+            if (vfPollVolumeStatus(vol, 1) == 0) {
                 if (VF_VOLUME(vol)->flags & VF_VOL_MOUNTED) {
                     VF_VOLUME(vol)->cache[0].flag = 0;
                     VF_VOLUME(vol)->cache[1].flag = 0;
@@ -26841,7 +26841,7 @@ struct VFiPFDeviceInfo {
    on result 21 reads the device status, stores it in the global at +0x44 and
    the volume at +0x1F84, and returns 0x1000; returns -1 on other errors, 0 if
    the device is not ready. */
-extern "C" s32 fn_800A5788(void *volume, s32 arg) {
+extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg) {
     s32 result;
     s32 status;
     result = processDeviceRequest(*(void **)((u8 *)volume + 0x1FBC), (arg - 1) == 0);

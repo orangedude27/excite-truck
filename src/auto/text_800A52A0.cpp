@@ -536,11 +536,11 @@ extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void fn_800A53E8(void *);
 extern "C" void fn_800A53CC(void *);
-extern "C" s32 fn_800A5788(void *, s32);
+extern "C" s32 vfPollVolumeStatus(void *, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 VFiPFVOL_do_unmount(void *arg0, s32 arg1) {
-    s32 res = fn_800A5788(arg0, arg1);
+    s32 res = vfPollVolumeStatus(arg0, arg1);
     if (res != 0) {
         return res;
     }
@@ -5131,7 +5131,7 @@ extern "C" s32 unmountVfiPFVolume(void *volume, s32 force) {
     }
     if (flushResult == 0 || (force & 1)) {
         VFiPFCACHE_FreeAllCaches(volume);
-        unmountResult = fn_800A5788(volume, force);
+        unmountResult = vfPollVolumeStatus(volume, force);
         switch (unmountResult) {
         case 0:
             if (VF_VOLUME(volume)->flags & VF_VOL_MOUNTED) {
@@ -5172,7 +5172,7 @@ extern "C" s32 fn_800A53C0(void *);
 extern "C" s32 fn_800A53DC(void *);
 extern "C" void fn_800A53E8(void *);
 extern "C" void fn_800A53CC(void *);
-extern "C" s32 fn_800A5788(void *, s32);
+extern "C" s32 vfPollVolumeStatus(void *, s32);
 extern "C" s32 fn_800B5988(void *);
 extern "C" void VFiPFDIR_FinalizeAllDirs(u8 *);
 #pragma dont_inline on
@@ -9064,7 +9064,7 @@ struct VFiPFDeviceInfo {
    on result 21 reads the device status, stores it in the global at +0x44 and
    the volume at +0x1F84, and returns 0x1000; returns -1 on other errors, 0 if
    the device is not ready. */
-extern "C" s32 fn_800A5788(void *volume, s32 arg) {
+extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg) {
     s32 result;
     s32 status;
     result = processDeviceRequest(*(void **)((u8 *)volume + 0x1FBC), (arg - 1) == 0);
