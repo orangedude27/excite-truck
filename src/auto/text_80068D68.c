@@ -2559,7 +2559,7 @@ extern void fn_80073CA8(void);
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear
  * the sync loop count.  Its descriptive name cannot be applied with rename_symbol
  * (fn_8006AC4C is referenced from 29 auto units), so the alias below carries it. */
-#define WUDStopFastSyncSimple fn_8006AC4C
+#define WUDStopSyncSimple_rom fn_8006AC4C
 s32 fn_8006AC4C(void) {
     s32 irqState;
     s32 wasRunning;
