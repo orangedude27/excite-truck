@@ -627,7 +627,7 @@ void fn_802B257C(void *arg0)
    entry but the last is swapped with one drawn at random from the entries after
    it, so the weighted list built by fn_802B257C comes out in random order.
    `entries` holds `count` 4-byte pointers; `bytePos` walks them in bytes. */
-void shuffleSpawnList(int *entries, int count) {
+/* Shuffle the emitter spawn list in place (Fisher-Yates): swap each entry but the last with a random later entry. */ void shuffleSpawnList(int *list, int count) {
 #define RandomIntInRange randomIntInRange /* random int in [min, max) of RNG slot 0 */
     int limit;
     int bytePos;
@@ -637,9 +637,9 @@ void shuffleSpawnList(int *entries, int count) {
     bytePos = 0;
     while (i < limit) {
         int swapWith = RandomIntInRange(0, i + 1, count);
-        int saved = entries[bytePos / 4];
-        entries[bytePos / 4] = entries[swapWith];
-        entries[swapWith] = saved;
+        int saved = list[bytePos / 4];
+        list[bytePos / 4] = list[swapWith];
+        list[swapWith] = saved;
         i++;
         bytePos += 4;
     }
