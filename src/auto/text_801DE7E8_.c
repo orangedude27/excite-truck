@@ -441,35 +441,31 @@ void fn_801DEF98(void) {
  * (a 64-bit value stored as two ints) has elapsed, it starts sound, applies the
  * default effects volume and clears the delay. */
 void updatePopupSoundState(void) {
+    /* Per-frame popup sound service. While a popup is up, run the AX DSP init callback
+       and mute the race mix (0.0f on the mixer volume group). Once it has closed, the
+       recorded 64-bit start time (the Hi/Lo words, -1 when nothing is pending) restarts
+       the sound, applies the default effects volume and clears the pending time. */
     extern int gPopupId;
     extern int gMixerVolumeHandle;
     extern int gSoundStartTimeHi;
     extern int gSoundStartTimeLo;
-    extern float lbl_80562BE8;
+    extern float lbl_80562BE8;      /* 0.0f: silence the race mix while a popup is up */
     extern float gDefaultEffectsVolume;
     extern void __AXDSPInitCallback_801769E0(void);
     extern void Sound_start(void);
     extern int setSoundGroupVolume(int, float);
-#define sMixerVolumeHandle gMixerVolumeHandle
-#define sSoundDelayLo      gSoundStartTimeHi
-#define sSoundDelayHi      gSoundStartTimeLo
-#define sPopupVolume       lbl_80562BE8
 
     if (gPopupId != 0) {
         __AXDSPInitCallback_801769E0();
-        setSoundGroupVolume(sMixerVolumeHandle, sPopupVolume);
+        setSoundGroupVolume(gMixerVolumeHandle, lbl_80562BE8);
         return;
     }
-    if (*(long long *)&sSoundDelayLo >= 0) {
+    if (*(long long *)&gSoundStartTimeHi >= 0) {
         Sound_start();
-        setSoundGroupVolume(sMixerVolumeHandle, gDefaultEffectsVolume);
-        sSoundDelayHi = -1;
-        sSoundDelayLo = -1;
+        setSoundGroupVolume(gMixerVolumeHandle, gDefaultEffectsVolume);
+        gSoundStartTimeLo = -1;
+        gSoundStartTimeHi = -1;
     }
-#undef sMixerVolumeHandle
-#undef sSoundDelayLo
-#undef sSoundDelayHi
-#undef sPopupVolume
 }
 
 extern int gPopupId;
