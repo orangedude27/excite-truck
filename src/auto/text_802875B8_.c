@@ -659,7 +659,7 @@ s32 getTrackNote(s32 table, s32 index) {
 }
 
 /* Looks up the per-car effect entry for the given instance pointer and forwards the request. */
-void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
+void queryCarEffectItemValue(s32 instancePtr, s32 arg1, s32 arg2) {
     s32 index = (instancePtr - gCarEffectTable) / 40;
     s32 effectId;
     if ((unsigned int)index < 8U)
