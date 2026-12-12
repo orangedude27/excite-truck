@@ -1426,22 +1426,22 @@ void HomeMenu_setFade(int arg0, signed char arg1) {
 #pragma scheduling on
 /* Set the camera near/far planes, vertical FOV and aspect width in the graphics
  * parameter block; cache tan(fovY/2) and mirror near/far into the depth record. */
-void gxSetProjectionParams(float nearZ, float farZ, float fovY, float aspectWidth)
+/* Store the camera near/far planes, vertical FOV and aspect width in the gGxParams projection block (plus cached tan(fov/2)) and mirror near/far into the fog/depth record. */ void gxSetProjectionParams(float nearZ, float farZ, float fovY, float aspectWidth)
 {
-  register unsigned char *gfxParams = gGxParams;
-  register int flagValue = 1;
+  register unsigned char *params = gGxParams;
+  register int one = 1;
   float tanHalfFov;
-  float halfFovScale = 0.5f;
-  gGxParams[0] = flagValue;
-  *((float *) (gfxParams + 8)) = farZ;
-  *((float *) (gfxParams + 0xc)) = fovY;
-  *((float *) (gfxParams + 0x14)) = aspectWidth;
-  *((float *) (gfxParams + 4)) = nearZ;
-  tanHalfFov = fn_8002EF30(fovY * halfFovScale);
+  float half = 0.5f;
+  gGxParams[0] = one;
+  *((float *) (params + 8)) = farZ;
+  *((float *) (params + 0xc)) = fovY;
+  *((float *) (params + 0x14)) = aspectWidth;
+  *((float *) (params + 4)) = nearZ;
+  tanHalfFov = fn_8002EF30(fovY * half);
   *((float *) (gGxFogState + 0x14)) = nearZ;
-  *((float *) (gfxParams + 0x10)) = tanHalfFov;
+  *((float *) (params + 0x10)) = tanHalfFov;
   *((float *) (gGxFogState + 0x18)) = farZ;
-  gGxFogState[0x1c] = flagValue;
+  gGxFogState[0x1c] = one;
 }
 
 extern unsigned long lbl_804C56C0[];
