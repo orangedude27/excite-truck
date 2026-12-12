@@ -318,26 +318,20 @@ extern void fn_80128658();
 /* Destructor of one boost-area record (BoostMan keeps up to 100 of these
  * 0x1C-byte records in its area store at +0x88; fn_801E0FC4 registers this
  * destructor with the store and destroyBoostMan runs it when BoostMan is torn
- * down).  Releases the record's outline quad and its grid of cells, then
- * frees the record itself when deleteFlag > 0. */
+ * down).  Releases the record's outline quad - which owns its grid of cells -
+ * and then frees the record itself when deleteFlag > 0. */
 void *releaseBoostAreaRecord(void *self, s32 deleteFlag) {
-#define MemFree fn_80128658        /* free a "MemAlloc" block */
-#define MemFreeArray freeNewArrayBlock   /* free a "new[]" block */
-#define MemFreeObject fn_80128668  /* free a "new" block */
     if (self != 0) {
-        s32 quad = (s32)((Rec_801E0890 *)self)->quad;
-        if (quad != 0) {
-            ((void (*)(s32))MemFree)(quad);
+        s32 outlineQuad = (s32)((Rec_801E0890 *)self)->quad;
+        if (outlineQuad != 0) {
+            ((void (*)(s32))fn_80128658)(outlineQuad);
             ((Rec_801E0890 *)self)->quad = 0;
-            MemFreeArray((s32)((Rec_801E0890 *)self)->cells);
+            freeNewArrayBlock((s32)((Rec_801E0890 *)self)->cells);
             ((Rec_801E0890 *)self)->cells = 0;
         }
         if (deleteFlag > 0)
-            MemFreeObject((s32)self);
+            fn_80128668((s32)self);
     }
-#undef MemFree
-#undef MemFreeArray
-#undef MemFreeObject
     return self;
 }
 #pragma scheduling on
