@@ -55,7 +55,7 @@ extern void getWindVector(float *);
 extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
 extern char *sAnchorStyleNames[5];
-extern char lbl_8033AD08[];
+extern char sInvalidAnchorStyleMsg[];
 extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
 extern void simulateFabricGroup(void *);
@@ -139,7 +139,7 @@ void fn_801F4DD4(void *arg0, void *arg1) {
 extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
 extern char *sAnchorStyleNames[5];
-extern char lbl_8033AD08[];
+extern char sInvalidAnchorStyleMsg[];
 extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
 extern void freeNewArrayBlock(int);
@@ -153,7 +153,7 @@ int getAnchorStyleIndex(const char *styleName) {
         }
         index++;
     }
-    Abend_Panic(lbl_8033AD08, styleName);
+    Abend_Panic(sInvalidAnchorStyleMsg, styleName);
     return 0;
 }
 
