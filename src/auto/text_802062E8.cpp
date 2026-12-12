@@ -1000,28 +1000,30 @@ extern "C" f32 fn_802072DC(void) {
     return object;
 }
 #pragma pop
-/* Updates queued mix dispatch state, then flushes two pending float commands (flags at +0x6C/+0x6D, values at +0x64/+0x68) to the owned object at +0x0C via vtable slots +0x3C/+0x40. */
-extern "C" void SoundDash_update(void *self, int arg1, int arg2) {
-    class Dispatch {
-    public:
-        virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
-        virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
-        virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11();
-        virtual void p12();
-        virtual void f0(float);
-        virtual void f1(float);
+/* SoundDash::update -- the sound's own update virtual (vtable slot +0x0C,
+ * called by Sound3D_update): run the Sound3D base update that flushes the
+ * queued volume/rate/aux values, then hand the pan and surround-pan values
+ * this class adds (dirty flags at 0x6C/0x6D) to the VoiceSnd being played. */
+extern "C" void SoundDash_update(void *soundObj, int context, int arg) {
+    struct PanValues {
+        float pan;                    /* +0x64 -> VoiceSnd::setPan */
+        float surroundPan;            /* +0x68 -> VoiceSnd::setSurroundPan */
+        unsigned char panDirty;       /* +0x6C */
+        unsigned char surroundPanDirty; /* +0x6D */
     };
-    Sound3D_flushQueuedMix(self, arg1, arg2);
-    unsigned char *p = (unsigned char *)self;
-    if (p[0x6c] != 0) {
-        void *obj = *(void **)(p + 0x0c);
-        p[0x6c] = 0;
-        ((Dispatch *)obj)->f0(*(float *)(p + 0x64));
+    Sound3D *self = (Sound3D *)soundObj;
+    PanValues *pan = (PanValues *)((char *)soundObj + 0x64);
+
+    Sound3D_flushQueuedMix(soundObj, context, arg);
+    if (pan->panDirty != 0) {
+        VoiceSnd *sound = self->sound;
+        pan->panDirty = 0;
+        sound->setPan(pan->pan);
     }
-    if (p[0x6d] != 0) {
-        void *obj = *(void **)(p + 0x0c);
-        p[0x6d] = 0;
-        ((Dispatch *)obj)->f1(*(float *)(p + 0x68));
+    if (pan->surroundPanDirty != 0) {
+        VoiceSnd *sound = self->sound;
+        pan->surroundPanDirty = 0;
+        sound->setSurroundPan(pan->surroundPan);
     }
 }
 
