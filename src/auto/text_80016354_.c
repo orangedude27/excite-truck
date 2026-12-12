@@ -348,7 +348,7 @@ void applyDriverSelection(int driverIndex, int driverId, int vehicleId, int over
     int overrideValue;
     char reserved2[0x8];
   };
-  struct DriverSlot *slots = (0, (struct DriverSlot *) sBaseDrivers);
+  struct DriverSlot *slots = (0, (struct DriverSlot *) lbl_803577F0);
   slots[driverIndex].driverId = driverId;
   slots[driverIndex].vehicleIndex = *((int *) getVehicleByNumber(vehicleId));
   slots[driverIndex].overrideValue = overrideValue;
