@@ -17,7 +17,7 @@ typedef struct {
 extern char sProgressMessage[];   // the ProgressMessage record
 extern char lbl_802FC600[];
 extern float lbl_80560350;
-extern float lbl_8056034C;
+extern float sProgressZero;
 extern char lbl_8055D4EC;
 extern char *strncpy(char *, const char *, size_t);
 extern void *memset(void *, int, size_t);
@@ -71,8 +71,8 @@ void ResetProgressMessageBlock(void) {
     progressState[0] = zero;
     memset(progressState + 1, zero, 0x80);
     *(int *)(progressState + 0x8c) = zero;
-    *(float *)(progressState + 0x88) = lbl_8056034C;
-    *(float *)(progressState + 0x84) = lbl_8056034C;
+    *(float *)(progressState + 0x88) = sProgressZero;
+    *(float *)(progressState + 0x84) = sProgressZero;
     lbl_8055D4EC = 1;
 }
 
@@ -89,7 +89,7 @@ void PostProgressMessage(const char *text, float target) {
     strncpy(record + 1, text, 0x7f);
     record[0x80] = zero;
     ((ProgressMessage *)record)->target = target;
-    ((ProgressMessage *)record)->progress = lbl_8056034C;
+    ((ProgressMessage *)record)->progress = sProgressZero;
     ((ProgressMessage *)record)->startTime = KERNEL_GetTimeMs();
     record[0] = one;
 }
@@ -140,8 +140,8 @@ void resetProgressStateBlock(void) {
     progressState[0] = zero;
     memset(progressState + 1, zero, 0x80);
     *(int *)(progressState + 0x8c) = zero;
-    *(float *)(progressState + 0x88) = lbl_8056034C;
-    *(float *)(progressState + 0x84) = lbl_8056034C;
+    *(float *)(progressState + 0x88) = sProgressZero;
+    *(float *)(progressState + 0x84) = sProgressZero;
     lbl_8055D4EC = zero;
 }
 #pragma pop
