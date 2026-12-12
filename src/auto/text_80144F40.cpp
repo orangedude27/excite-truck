@@ -314,18 +314,18 @@ extern "C" f32 legacyTextScreenY(f32 y) {
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-extern "C" float getPropertyFloat(void *propertySource, const char *propertyName) {
+/* Reads a named property string and parses it as a float, dividing numerator by denominator when the text contains '/'. */ extern "C" float getPropertyFloat(void *propertySource, const char *propertyName) {
     /* Get a property string and parse it as a float, or as a numerator/denominator fraction if it contains '/'. */
     extern char *strchr(const char *, int);
     extern double atof(const char *);
     class V { public: virtual void a(); virtual void b(); virtual void c(); virtual const char *get(const char *); };
-    double denominator;
-    const char *valueStr = ((V *)propertySource)->get(propertyName);
-    if (strchr(valueStr, '/') != 0) {
-        denominator = atof(strchr(valueStr, '/') + 1);
-        return (float)(atof(valueStr) / denominator);
+    double divisor;
+    const char *valueText = ((V *)propertySource)->get(propertyName);
+    if (strchr(valueText, '/') != 0) {
+        divisor = atof(strchr(valueText, '/') + 1);
+        return (float)(atof(valueText) / divisor);
     }
-    return (float)atof(valueStr);
+    return (float)atof(valueText);
 }
 #pragma dont_inline reset
 #pragma pop
