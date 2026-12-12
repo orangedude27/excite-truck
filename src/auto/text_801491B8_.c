@@ -1187,32 +1187,32 @@ s32 fn_8014AF58(void *it) {
     return ((s32 *)it)[1];
 }
 
-/* Initializes an iterator over a container's first (useSecond==0) or second child list entry, caching fields at offsets 0x11C and 0x120 from the selected node. */
-void initChildListIterator(void *dst, void *container, s32 useSecond) {
-    void *next;
+/* Initialize a child-list iterator: iter[0]=container, iter[1]=first or second child link, iter[2]/iter[3]=cached child->next (0x11C) and child->key (0x120), zeroed when there is no child. */
+void initChildListIterator(void *iter, void *container, s32 useSecond) {
+    void *child;
 
-    ((void **)dst)[0] = container;
+    ((void **)iter)[0] = container;
     if (useSecond == 0) {
-        next = ((void **)container)[0];
-        ((void **)dst)[1] = next;
-        if (next != 0) {
-            *(s32 *)((u8 *)dst + 8) = *(s32 *)((u8 *)next + 0x11C);
-            *(s32 *)((u8 *)dst + 0xC) = *(s32 *)((u8 *)next + 0x120);
+        child = ((void **)container)[0];
+        ((void **)iter)[1] = child;
+        if (child != 0) {
+            *(s32 *)((u8 *)iter + 8) = *(s32 *)((u8 *)child + 0x11C);
+            *(s32 *)((u8 *)iter + 0xC) = *(s32 *)((u8 *)child + 0x120);
             return;
         }
-        *(s32 *)((u8 *)dst + 0xC) = 0;
-        *(s32 *)((u8 *)dst + 8) = 0;
+        *(s32 *)((u8 *)iter + 0xC) = 0;
+        *(s32 *)((u8 *)iter + 8) = 0;
         return;
     }
-    next = ((void **)container)[1];
-    ((void **)dst)[1] = next;
-    if (next != 0) {
-        *(s32 *)((u8 *)dst + 8) = *(s32 *)((u8 *)next + 0x11C);
-        *(s32 *)((u8 *)dst + 0xC) = *(s32 *)((u8 *)next + 0x120);
+    child = ((void **)container)[1];
+    ((void **)iter)[1] = child;
+    if (child != 0) {
+        *(s32 *)((u8 *)iter + 8) = *(s32 *)((u8 *)child + 0x11C);
+        *(s32 *)((u8 *)iter + 0xC) = *(s32 *)((u8 *)child + 0x120);
         return;
     }
-    *(s32 *)((u8 *)dst + 0xC) = 0;
-    *(s32 *)((u8 *)dst + 8) = 0;
+    *(s32 *)((u8 *)iter + 0xC) = 0;
+    *(s32 *)((u8 *)iter + 8) = 0;
 }
 
 extern u8 lbl_8042FC70[];
