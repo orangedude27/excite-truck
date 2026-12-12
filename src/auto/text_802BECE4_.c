@@ -381,19 +381,21 @@ int isSplashSystemActive(void) {
 
 #pragma cplusplus on
 extern "C" void updateWaterEffect(void) {
-    /* If the current slot has an object and the feature flag is set, invoke its virtual callback with a temporary context override, then run common post-processing. */
-    class SlotObject {
+    /* Per-frame water effect: with the water-quad update flag set, run the
+     * current player's water-quad update (vtable +0x10) with the view range
+     * temporarily disabled, then draw the water surface (fn_802BF160). */
+    class WaterQuad {
     public:
-        virtual void dtor0();
-        virtual void dtor1();
+        virtual void destroy(int);
+        virtual void onChildTick();
         virtual void onUpdate();
     };
-    int slotIndex = getCurrentPlayerIndex();
-    if (s_waterQuadTable[slotIndex] != 0 && lbl_8055CF70 != 0) {
-        int previousState = setViewRangeEnabled(0);
-        SlotObject *slotObject = (SlotObject *)s_waterQuadTable[slotIndex];
-        slotObject->onUpdate();
-        setViewRangeEnabled(previousState);
+    int playerIndex = getCurrentPlayerIndex();
+    if (s_waterQuadTable[playerIndex] != 0 && lbl_8055CF70 != 0) {
+        int viewRangeState = setViewRangeEnabled(0);
+        WaterQuad *quad = (WaterQuad *)s_waterQuadTable[playerIndex];
+        quad->onUpdate();
+        setViewRangeEnabled(viewRangeState);
     }
     fn_802BF160();
 }
