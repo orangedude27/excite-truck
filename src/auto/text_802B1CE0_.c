@@ -51,7 +51,7 @@ extern void *operatorNewArray(int, const char *);
 extern void *constructNewArray(void *, void (*)(void *), void *(*)(void *, int), int, int);
 extern void fn_802B1FC0(void *);
 extern void fn_802B1F64(void);
-extern void *fn_802B1F68(void *, int);
+extern void *destroyMaterialPoolElement(void *, int);
 
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
@@ -160,7 +160,7 @@ extern "C" char fn_802B1E28(void)
     storage = operatorNewArray(0x610, (const char *) (&lbl_8055CDC0));
     do
     {
-      nodes = ((AllocArray) constructNewArray)(storage, fn_802B1FC0, fn_802B1F68, 0x10, 0x60);
+      nodes = ((AllocArray) constructNewArray)(storage, fn_802B1FC0, destroyMaterialPoolElement, 0x10, 0x60);
       pool->nodes = nodes;
       pool->capacity = 0x60;
       pool->used = 0;
@@ -198,7 +198,7 @@ extern "C" char fn_802B1E28(void)
 void fn_802B1F64(void) {
 }
 
-void *fn_802B1F68(void *object, int shouldDelete) {
+void *destroyMaterialPoolElement(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (object != 0) {
@@ -214,7 +214,7 @@ void *fn_802B1F68(void *object, int shouldDelete) {
 }
 
 /* Zero the three 32-bit fields of a pool node; used as the element initializer
- * callback passed to constructNewArray (paired with the fn_802B1F68 destructor). */
+ * callback passed to constructNewArray (paired with the destroyMaterialPoolElement destructor). */
 void fn_802B1FC0(void *node) {
     ((int *)node)[0] = 0;
     ((int *)node)[2] = 0;
@@ -291,7 +291,7 @@ void destroyMaterialRegistry(void) {
 void freeNewArrayBlock(void *);
 void releaseMaterialPoolBuffer(void *);
 void freeArrayWithCallback(int, void (*)(void));
-void *fn_802B1F68(void *, int);
+void *destroyMaterialPoolElement(void *, int);
 void fn_80128668(void *);
 void destroyMaterialPool(void **arg0);
 void releaseTextureRef(int);
@@ -309,7 +309,7 @@ void destroyMaterialPool(void **objectSlot) {
         if (object != 0) {
             releaseMaterialPoolBuffer(object);
             if ((char *)object + 4 != 0) {
-                freeArrayWithCallback(((int *)object)[4], (void (*)(void))fn_802B1F68);
+                freeArrayWithCallback(((int *)object)[4], (void (*)(void))destroyMaterialPoolElement);
                 if ((char *)object + 4 != 0) {
                     ((int *)object)[1] = 0;
                     ((int *)object)[2] = 0;
