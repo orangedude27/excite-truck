@@ -6762,7 +6762,7 @@ extern "C" void selectNextEnabledItem(void *list) {
 }
 
 #pragma opt_common_subs off
-extern "C" void selectPrevEnabledItem(void *list) {
+/* Moves the scroll list's selection to the previous enabled entry, searching backward then forward, and notifies the selection-change hook on a hit. */ extern "C" void selectPrevEnabledItem(void *list) {
     s32 step = 1;
     s32 *selectedIndexPtr = *(s32 **)((u8 *)list + 0x2CC);
     s32 selectedIndex = *selectedIndexPtr;
