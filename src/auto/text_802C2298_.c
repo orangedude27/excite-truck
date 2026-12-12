@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_804C109C[];
+extern void *boatModelList[];
 extern void MRModel_ReleaseModel(void *);
 extern char lbl_8034AFE8[];
 extern char lbl_8055CFD0;
@@ -49,7 +49,7 @@ extern "C" void fn_802C2298(void) {
     int index;
     void **entry;
 
-    *(int *)((char *)lbl_804C109C + 4) = 0;
+    *(int *)((char *)boatModelList + 4) = 0;
     manager = (void **)getQuietValueFile(lbl_8034AFE8);
     if (manager != 0) {
         iterator = ((Manager *)manager)->get((void *)&lbl_8055CFD0);
@@ -57,11 +57,11 @@ extern "C" void fn_802C2298(void) {
         boundedSprintf(query, 0x20, (void *)&lbl_8055CFD8, index++);
         entry = ((Iterator *)iterator)->find(query);
         while (entry != 0) {
-            temp_r5 = *(int *)((char *)lbl_804C109C + 4);
-            *(int *)((char *)lbl_804C109C + 4) = temp_r5 + 1;
-            record = (struct BoatModel *)((char *)*(void **)lbl_804C109C + temp_r5 * 0x14);
+            temp_r5 = *(int *)((char *)boatModelList + 4);
+            *(int *)((char *)boatModelList + 4) = temp_r5 + 1;
+            record = (struct BoatModel *)((char *)*(void **)boatModelList + temp_r5 * 0x14);
             record->modelId = mrModelCreateFromPath(
-                (int)((Entry *)entry)->create((void *)&lbl_8055CFE0, temp_r5, *(void **)lbl_804C109C),
+                (int)((Entry *)entry)->create((void *)&lbl_8055CFE0, temp_r5, *(void **)boatModelList),
                 0, 0);
             const Vec3 &values = ((Entry *)entry)->getVector((void *)&lbl_8055CFE8);
             value0 = values.x;
@@ -92,7 +92,7 @@ void destroyBoatModels(void) {
         int count;
         int capacity;
     };
-    #define boatModels    ((struct BoatModelList *)lbl_804C109C)
+    #define boatModels    ((struct BoatModelList *)boatModelList)
 
     int i = 0;
     while (i < boatModels->count) {
@@ -161,7 +161,7 @@ void fn_802C2488(void)
   register int tmpKey;
   unsigned int tmpV2;
   register unsigned char *record;
-  if ((*((int *) (((char *) lbl_804C109C) + 4))) <= 0)
+  if ((*((int *) (((char *) boatModelList) + 4))) <= 0)
   {
     return;
   }
@@ -175,13 +175,13 @@ void fn_802C2488(void)
   c25 = lbl_80564EAC;
   goto check_count;
   loop:
-  record = ((unsigned char *) lbl_804C109C[0]) + offset;
+  record = ((unsigned char *) boatModelList[0]) + offset;
 
   tmpAngle = *((float *) (record + 0x10));
   tmpV0 = *((unsigned int *) (record + 4));
   tmpV1 = *((unsigned int *) (record + 8));
   tmpV2 = *((unsigned int *) (record + 0xC));
-  scratch.key = (tmpKey = *((int *) (offset + ((int) lbl_804C109C[0]))));
+  scratch.key = (tmpKey = *((int *) (offset + ((int) boatModelList[0]))));
   angle = tmpAngle;
   scratch.values[0] = tmpV0;
   scratch.values[1] = tmpV1;
@@ -235,7 +235,7 @@ void fn_802C2488(void)
   offset += 0x14;
   index++;
   check_count:
-  if (index < (*((int *) (((char *) lbl_804C109C) + 4))))
+  if (index < (*((int *) (((char *) boatModelList) + 4))))
   {
     goto loop;
   }

@@ -9,7 +9,7 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055FB58;
-extern int lbl_804C109C[];
+extern int boatModelList[];
 extern int lbl_804C1090[];
 extern void fn_802C2698(void);
 void fn_802C2640(void);
@@ -23,10 +23,10 @@ DECL_SECTION(".ctors") funcptr_t D_802ED58C = fn_802C2640;
 /* Register static/global initialization record for this module. */
 void fn_802C2640(void) {
     fn_8000D838(&lbl_8055FB58);
-    lbl_804C109C[0] = (int)((char *)lbl_804C109C + 12);
-    lbl_804C109C[2] = 0x20;
-    lbl_804C109C[1] = 0;
-    __register_global_object((void *)lbl_804C109C, (void *)fn_802C2698, (void *)&lbl_804C1090[0]);
+    boatModelList[0] = (int)((char *)boatModelList + 12);
+    boatModelList[2] = 0x20;
+    boatModelList[1] = 0;
+    __register_global_object((void *)boatModelList, (void *)fn_802C2698, (void *)&lbl_804C1090[0]);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
