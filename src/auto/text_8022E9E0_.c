@@ -59,7 +59,7 @@ typedef struct UIContext {
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma scheduling invalid_target
-void *fn_8022E9E0(int unused0, void *unused1) {
+void *acquireCNode(int unused0, void *unused1) {
     /* Lazily allocate/initialize the "cnode::pool" (0x20 bytes, 8 entries) and
        bump its live-use count when pool acquisition succeeds. */
     void *pool;
@@ -177,7 +177,7 @@ void *getTailPredecessorNode(void) {
 
 void *fn_8022ECC0(s32 value) {
     /* Allocate a cnode for the UI context list, storing value with a null next link. */
-    void *node = ((void *(*)(s32, void *))fn_8022E9E0)(8, &lbl_8055B980);
+    void *node = ((void *(*)(s32, void *))acquireCNode)(8, &lbl_8055B980);
     ((s32 *)node)[0] = value;
     ((s32 *)node)[1] = 0;
     return node;
