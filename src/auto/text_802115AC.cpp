@@ -517,7 +517,7 @@ extern "C" void fn_80211690(s32);
 extern "C" void shutdownUISubsystem(int);
 extern "C" int KERNEL_GetTimeMs(void);
 extern "C" int HomeMenu_isActive(void);
-extern "C" int lbl_8055EF14;
+extern "C" int sLastFrameTickMs;
 extern "C" float sFrameDeltaTime;
 extern "C" int lbl_8055EF40;
 extern "C" float lbl_80563434;
@@ -548,7 +548,7 @@ extern "C" int fn_80211F54(void) {
     nowMs = KERNEL_GetTimeMs();
     if (HomeMenu_isActive() == 0) {
         deltaTime = lbl_80563444;
-        scaledDelta = lbl_80563440 * (float)(nowMs - lbl_8055EF14);
+        scaledDelta = lbl_80563440 * (float)(nowMs - sLastFrameTickMs);
         if (deltaTime < scaledDelta) {
             deltaTime = deltaTime;
         } else {
@@ -558,7 +558,7 @@ extern "C" int fn_80211F54(void) {
     } else {
         sFrameDeltaTime = lbl_80563434;
     }
-    lbl_8055EF14 = nowMs;
+    sLastFrameTickMs = nowMs;
 }
 
 #pragma scheduling invalid_target
