@@ -2557,22 +2557,22 @@ extern char lbl_80313520[];
 extern void fn_80073CA8(void);
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear the sync loop count. */
 s32 fn_8006AC4C(void) {
-    s32 interrupts;
-    s32 result;
-    register WUDSyncControlView *wudCb;
+    s32 irqState;
+    s32 wasRunning;
+    register WUDSyncControlView *syncCtl;
 
     DBPrintf_8006CFA8(lbl_80313520);
-    wudCb = (WUDSyncControlView *)wudCB;
-    result = 0;
-    interrupts = OSDisableInterrupts();
-    if (wudCb->lib_status == 3) {
-        if (wudCb->sync_state == 3)
+    syncCtl = (WUDSyncControlView *)wudCB;
+    wasRunning = 0;
+    irqState = OSDisableInterrupts();
+    if (syncCtl->lib_status == 3) {
+        if (syncCtl->sync_state == 3)
             fn_80073CA8();
-        result = 1;
-        wudCb->sync_loop_num = 0;
+        wasRunning = 1;
+        syncCtl->sync_loop_num = 0;
     }
-    OSRestoreInterrupts(interrupts);
-    return result;
+    OSRestoreInterrupts(irqState);
+    return wasRunning;
 }
 
 /* Disable a Wi-Fi channel for WUD: once the library is ready, program the Bluetooth
