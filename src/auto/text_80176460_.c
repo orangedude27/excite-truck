@@ -79,7 +79,7 @@ void stepPhysicsStateMachine(void);
 void Abend_Panic(const char *, ...);
 s32 fn_8017ED00(f32);
 void fn_80177138(void);
-extern void fn_80176E4C(void);
+extern void completeRaceRestartFadeOut(void);
 extern s32 MemStreamPtr_tell(s32);
 extern s32 MemStream_destroy(s32);
 extern s32 MemStreamPtr_destroy(s32);
@@ -335,7 +335,7 @@ void fn_8017677C(void) {
 #pragma scheduling on
 #pragma pop
 /* Public entry point for the physics fade-in: tail-call the shared fade setup
- * that arms the fade-in callback (fn_80176E4C). */
+ * that arms the fade-in callback (completeRaceRestartFadeOut). */
 void fn_80176858(void) {
     fn_80177138();
 }
@@ -506,10 +506,10 @@ void fn_801770C8(void) {
 }
 
 void fn_80177138(void) {
-    /* Configure fade state for callback fn_80176E4C (mode 2, type 7, timing from gFrameCount). */
-    *(void **)(lbl_80430558 + 0x10) = fn_80176E4C;
+    /* Configure fade state for callback completeRaceRestartFadeOut (mode 2, type 7, timing from gFrameCount). */
+    *(void **)(lbl_80430558 + 0x10) = completeRaceRestartFadeOut;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
-    *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176E4C);
+    *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)completeRaceRestartFadeOut);
     *(s32 *)lbl_80430558 = gFrameCount;
     *(s32 *)(lbl_80430558 + 8) = 7;
     *(u8 *)(lbl_80430558 + 0x14) = 0;
@@ -907,7 +907,7 @@ void armPhysicsFadeIn(void) {
  * bump the transition counter, tell the DSP the transition is through,
  * then start fading back in from black with a short hold (next step 50 ms /
  * 3 frames out) and no completion callback. */
-void fn_80176E4C(void) {
+void completeRaceRestartFadeOut(void) {
     bumpRaceStepCount();
     Sound_start();
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
