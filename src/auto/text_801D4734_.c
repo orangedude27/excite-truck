@@ -4140,7 +4140,7 @@ extern void fn_801E1F78(void); /* sets gForceWeather */
  * negative, then truncate) and compare it with the level cached at +0x18.
  * When the level changed, ask for an immediate weather refresh
  * (gForceWeather = 1) and store the new level. */
-void updateLightningLevel(void *lightning, float value) {
+/* Lightning_ASE level watcher: quantize value by the +0x14 step, round to nearest, and force a weather refresh (gForceWeather) when the +0x18 cached level changes. */ void updateLightningLevel(void *lightning, float value) {
     float quotient = value / *(float *)((char *)lightning + 0x14); /* step size */
     float rounded;
     int level;
