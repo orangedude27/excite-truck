@@ -2804,7 +2804,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
 }
 #pragma pop
 /* Play-time alarm handler: warn that a remote speaker passed 8 minutes, then flag the limit reached and clear the queued alarm. */
-extern "C" void remoteSpeakerPlayTimeAlarmHandler(void* alarm) {
+/* Warn (once) that a remote speaker passed its 8-minute play limit, flag the slot and drop the queued alarm. */ extern "C" void remoteSpeakerPlayTimeAlarmHandler(void* alarm) {
     u32 level = OSDisableInterrupts();
     alarm = OSGetAlarmUserData(alarm);
     RemoteSpeaker* speaker = (RemoteSpeaker*)alarm;
