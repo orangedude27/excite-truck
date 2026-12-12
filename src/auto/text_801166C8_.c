@@ -3931,7 +3931,7 @@ s32 fn_8011BFFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 /* Increments a refcounted object's use count under disabled interrupts.
  * If state is 1 (idle), transitions it to 2 (in-use). Returns 1 when state is 1, else 0.
  * Returns 1 for a NULL object. */
-u32 tryAcquireSyncObject(void *obj) {
+/* Try to acquire a sync object: transition idle (1) to in-use (2), bump its use count under interrupts-off; returns 1 when acquired (state was idle or object is NULL), else 0. */ u32 tryAcquireSyncObject(void *obj) {
     s32 oldInterrupts;
     s32 state;
     if (obj != NULL) {
