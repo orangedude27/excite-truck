@@ -839,29 +839,49 @@ s32 destroySnowSystem(s32 arg0, s32 arg1)
   return arg0;
 }
 #pragma pop
-/* Initialize a snow/weather particle emitter: default depth range (0.5..5.0), spread and offsets, then seed noise triplets and generate particle points. */
+/* Initialize a snow emitter: default depth range (0.5..5.0), lateral spread and cleared
+ * motion/offset params, then seed the 8 spawn offsets and generate the first particles. */
 void initSnowEmitter(void *emitter) {
+    struct SnowEmitter {
+        s32 *points;       /* +0x00 particle xyz array */
+        s32 count;         /* +0x04 live particle count */
+        s32 limit;         /* +0x08 particle capacity */
+        s32 textureA;      /* +0x0C */
+        s32 textureB;      /* +0x10 */
+        f32 offsetX;       /* +0x14 per-particle spawn offset */
+        f32 offsetZ;       /* +0x18 */
+        s32 viewId;        /* +0x1C */
+        f32 spread;        /* +0x20 lateral spread per unit depth */
+        f32 depthMin;      /* +0x24 near depth */
+        f32 depthMax;      /* +0x28 far depth */
+        f32 motion[9];     /* +0x2C..+0x4F wind/curve parameters */
+        f32 sizeMin;       /* +0x50 */
+        f32 sizeMax;       /* +0x54 */
+        f32 tilt;          /* +0x58 */
+        f32 spawn[8][3];   /* +0x5C randomised spawn offsets */
+    };
+    struct SnowEmitter *self = (struct SnowEmitter *)emitter;
     f32 zero = 0.0f;
     f32 depthMax = kDefaultRangeMax;
     f32 depthMin = 0.5f;
     f32 spread = 1.0f;
-    *(f32 *)((u8 *)emitter + 0x20) = spread;
-    *(f32 *)((u8 *)emitter + 0x24) = depthMin;
-    *(f32 *)((u8 *)emitter + 0x28) = depthMax;
-    *(f32 *)((u8 *)emitter + 0x2C) = zero;
-    *(f32 *)((u8 *)emitter + 0x30) = zero;
-    *(f32 *)((u8 *)emitter + 0x34) = zero;
-    *(f32 *)((u8 *)emitter + 0x38) = zero;
-    *(f32 *)((u8 *)emitter + 0x3C) = zero;
-    *(f32 *)((u8 *)emitter + 0x40) = zero;
-    *(f32 *)((u8 *)emitter + 0x44) = zero;
-    *(f32 *)((u8 *)emitter + 0x48) = zero;
-    *(f32 *)((u8 *)emitter + 0x4C) = zero;
-    *(f32 *)((u8 *)emitter + 0x50) = zero;
-    *(f32 *)((u8 *)emitter + 0x54) = spread;
-    *(f32 *)((u8 *)emitter + 0x58) = zero;
-    *(f32 *)((u8 *)emitter + 0x18) = zero;
-    *(f32 *)((u8 *)emitter + 0x14) = zero;
+    self->spread = spread;
+    self->depthMin = depthMin;
+    self->depthMax = depthMax;
+    self->motion[0] = zero;
+    self->motion[1] = zero;
+    self->motion[2] = zero;
+    self->motion[3] = zero;
+    self->motion[4] = zero;
+    self->motion[5] = zero;
+    self->motion[6] = zero;
+    self->motion[7] = zero;
+    self->motion[8] = zero;
+    self->sizeMin = zero;
+    self->sizeMax = spread;
+    self->tilt = zero;
+    self->offsetZ = zero;
+    self->offsetX = zero;
     randomizeSpawnPoints(emitter);
     generateParticlePoints(emitter);
 }
