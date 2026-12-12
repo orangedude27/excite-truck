@@ -122,7 +122,7 @@ int fn_80133010(void) {
     unsigned int nonzeroBits = (unsigned int)(-tablePtr) | (unsigned int)tablePtr;
     return nonzeroBits >> 31;
 }
-extern const char lbl_8032B9FC[];
+extern const char sUnknownOptionSectionMsg[];
 
 extern int optionsInited, stagedEntryCount;
 extern const char strOptionsFile[], strCantLoad[];
@@ -557,7 +557,7 @@ int optionSectionName(int sectionIndex) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Looks up an options section name (case-insensitively) among the 17 known section names (0..16),
- * or logs "Can't get section for %s" (lbl_8032B9FC) and returns 0x12 if not found. */
+ * or logs "Can't get section for %s" (sUnknownOptionSectionMsg) and returns 0x12 if not found. */
 int optionSectionFromName(char *sectionName) {
     int sectionIndex = 0;
 
@@ -567,7 +567,7 @@ int optionSectionFromName(char *sectionName) {
         }
         sectionIndex++;
     } while (sectionIndex < 0x11);
-    Abend_Log(lbl_8032B9FC, sectionName);
+    Abend_Log(sUnknownOptionSectionMsg, sectionName);
     return 0x12;
 }
 #pragma dont_inline reset
