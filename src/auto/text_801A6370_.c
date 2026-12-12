@@ -229,7 +229,7 @@ extern void freeNewArrayBlock(int);
 extern void destroyCarObject(void *, int);
 extern void fn_80265D44(void);
 /* Destructor-like cleanup: installs vtable sNetCarVTable, releases owned buffer at +0x2700, resets state, and optionally frees the object. */
-void *fn_801A669C(void *object, int shouldFree) {
+void *destroyNetCar(void *object, int shouldFree) {
     if (object != 0) {
         *(void **)object = (char *)sNetCarVTable;
         fn_80265D44();
