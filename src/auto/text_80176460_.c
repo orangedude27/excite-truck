@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
-extern u8 lbl_804303C8[12];
+extern u8 sActivePhysicsCommand[12];
 extern char physicsReadyFlag;
 extern void *lbl_8055A2F0;
 extern s32 lbl_8055E3D8;
@@ -151,7 +151,7 @@ extern void setSoundGroupVolume(s32, f32);
 extern s32 HomeMenu_isActive(void);
 
 /* Physics module command: lbl_804303D4 is the request requestPhysicsMode files,
- * lbl_804303C8 the one in effect that applyPendingPhysicsCommand copies it over on the next
+ * sActivePhysicsCommand the one in effect that applyPendingPhysicsCommand copies it over on the next
  * tick.  The mode to switch to travels in the low byte of the first argument
  * of requestPhysicsMode, the flags in its bits 0x1FF00. */
 typedef struct PhysicsCommand {
@@ -179,7 +179,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   int p1 = ((s32 *) arg0)[1];
   s32 p3 = ((s32 *) arg0)[3];
   volatile short p4 = ((s32 *) arg0)[4] & 0xFFu;
-  u8 *base = (u8 *) (&lbl_804303C8);
+  u8 *base = (u8 *) (&sActivePhysicsCommand);
   u32 *f = (u32 *) (base + 0x18);
   u32 one = 1;
   long long zero = 0;
@@ -405,15 +405,15 @@ void fn_80176948(void *chunk, s32 *outOffset) {
 }
 
 s32 fn_801769A8(void);
-extern u8 lbl_804303C8[12];
+extern u8 sActivePhysicsCommand[12];
 s32 fn_801769A8(void) {
     // Return the flags of the currently active physics command.
-    return ((PhysicsCommand*)lbl_804303C8)->flags;
+    return ((PhysicsCommand*)sActivePhysicsCommand)->flags;
 }
 
 void *fn_801769B8(void) {
     /* Return the mode word of the active physics command (callers read it as an s32 mode). */
-    return (void *)((PhysicsCommand *)lbl_804303C8)->mode;
+    return (void *)((PhysicsCommand *)sActivePhysicsCommand)->mode;
 }
 
 extern void *sRequestedPhysicsMode;
@@ -820,12 +820,12 @@ s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
 }
 #pragma scheduling on
 #pragma dont_inline on
-/* Promotes the pending PhysicsCommand (sPendingCommand / lbl_804303D4) into the active command slot (lbl_804303C8), resets the pending command to PHYS_MODE_NONE, runs physics world reset (fn_80179320), and advances the physics state machine (sPhysicsState) to state 3. */
+/* Promotes the pending PhysicsCommand (sPendingCommand / lbl_804303D4) into the active command slot (sActivePhysicsCommand), resets the pending command to PHYS_MODE_NONE, runs physics world reset (fn_80179320), and advances the physics state machine (sPhysicsState) to state 3. */
 void applyPendingPhysicsCommand(void) {
     if (*(volatile s32 *)sPendingCommand != PHYS_MODE_NONE) {
-        ((s32 *)lbl_804303C8)[0] = *(s32 *)sPendingCommand;
-        ((s32 *)lbl_804303C8)[1] = ((s32 *)sPendingCommand)[1];
-        ((u8 *)lbl_804303C8)[8] = ((u8 *)sPendingCommand)[8];
+        ((s32 *)sActivePhysicsCommand)[0] = *(s32 *)sPendingCommand;
+        ((s32 *)sActivePhysicsCommand)[1] = ((s32 *)sPendingCommand)[1];
+        ((u8 *)sActivePhysicsCommand)[8] = ((u8 *)sPendingCommand)[8];
         *(s32 *)sPendingCommand = PHYS_MODE_NONE;
         ((s32 *)sPendingCommand)[1] = 0;
         memset(sPendingCommand + 2, 0, 1);
