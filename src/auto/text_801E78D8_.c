@@ -16,7 +16,7 @@ extern void fn_8001255C(const char *, float);
 extern void fn_8000D878(void);
 extern void Abend_Log(const char *, ...);
 extern void HomeMenu_setMode(long);
-extern void fn_801E89FC(void);
+extern void randomizeWindDirection(void);
 extern void fn_801E9564(long);
 extern void KERNEL_GetTimeUs(void);
 extern void fn_802A4CA8(void);
@@ -144,7 +144,7 @@ void fn_801E7984(long arg0) {
     *(long *)(base + 0x10) = 0;
     p[1] = 0; p[2] = 0; p[3] = 0;
     p = (long *)(base + 0x10);
-    fn_801E89FC(); lbl_8055EB10 = 1;
+    randomizeWindDirection(); lbl_8055EB10 = 1;
     PumpSystemTasks(); fn_801EA2E8();
     lbl_8055EB3C = operatorNewArray(0xb40, strings + 0x10);
     lbl_8055EB40 = operatorNewArray(0xb40, strings + 0x20);
@@ -1072,7 +1072,7 @@ void setRacePhase(void *phase) {
 
 #pragma opt_propagation off
 /* Randomizes the global wind/direction vector: XYZ from bounded random ranges, normalized, and W from [0, 3). */
-void fn_801E89FC(void) {
+void randomizeWindDirection(void) {
     extern float randFloatInRange(long, float, float);
     extern float windDirection[];
     extern void PSVECNormalize(float *, float *);
