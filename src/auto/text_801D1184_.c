@@ -69,13 +69,13 @@ void fn_801D1250(float *arg0, int arg1) {
     arg0[0] = f5 * f6 - f4 * arg0[7];
 }
 #pragma scheduling on
-void fn_801D1008(void*, unsigned int);
+void destroyAudioListener(void*, unsigned int);
 void fn_80128668(void*);
 /* Destructor for nw4hbm::snd::MemorySoundArchive: runs base destruction with
  * shouldDelete=0, then if requested frees this object. Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D130C(long self, long shouldDelete) {
     if (self != 0) {
-        fn_801D1008((void *)self, 0);
+        destroyAudioListener((void *)self, 0);
         if (shouldDelete > 0) {
             fn_80128668((void *)self);
         }

@@ -25,12 +25,12 @@ void *constructAudioListener(void *object) {
    Pops the object off the listener registry, re-stamps the base vtable, unregisters
    it from the manager list, and frees it when shouldDelete is positive.
    Rename blocker: the leftover, non-build unit src/game/iy_nw4r_snd.cpp still
-   calls fn_801D1008, rename_symbol fails with ninja "unknown target
+   calls destroyAudioListener, rename_symbol fails with ninja "unknown target
    build/REXE01/src/game/iy_nw4r_snd.o", and edit_file rejects that unconfigured
    unit, so the generated name cannot be replaced.
    Read it as destroyRegisteredListener. */
-#define destroyRegisteredListener fn_801D1008
-void *fn_801D1008(void *listener, s32 shouldDelete) {
+#define destroyRegisteredListener destroyAudioListener
+void *destroyAudioListener(void *listener, s32 shouldDelete) {
     if (listener != 0) {
         s32 count = gListenerRegistryCount - 1;
         gListenerRegistryCount = count;

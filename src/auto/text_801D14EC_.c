@@ -364,12 +364,12 @@ void fn_801D183C(int arg0, int idx)
   }
 }
 #pragma pop
-void fn_801D1008(void*, unsigned int);
+void destroyAudioListener(void*, unsigned int);
 void fn_80128668(void*);
 /* Deleting destructor for nw4hbm::snd::MemorySoundArchive: run base destruction, then free storage if requested. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D1AB4(long self, long shouldDelete) {
     if (self != 0) {
-        fn_801D1008((void*)self, 0);
+        destroyAudioListener((void*)self, 0);
         if (shouldDelete > 0) {
             fn_80128668((void*)self);
         }
