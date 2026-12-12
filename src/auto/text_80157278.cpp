@@ -4568,7 +4568,7 @@ extern "C" void fn_8015E80C(ArrayTracker* group, s32 value) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 fn_8015E88C(void *container) {
+extern "C" s32 containerHasActiveEntry(void *container) {
     /* Return 1 if any entry in the container reports true via vtable slot 0x44. */
     struct Entry {
         virtual void v0();
