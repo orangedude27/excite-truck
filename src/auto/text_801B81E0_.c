@@ -159,7 +159,7 @@ int createArenaMaster(void *__restrict arg0) {
     extern int createRingChallengeMaster(void);
     extern int createCrushMaster(void);
     extern void Abend_Panic(const char *, ...);
-    extern char lbl_80336740[];
+    extern char sArenaMasterCreateErrorFormat[];
     int value = *(int *)((char *)arg0 + 0x3E8);
     switch (value) {
     case 0x180201:
@@ -171,7 +171,7 @@ int createArenaMaster(void *__restrict arg0) {
     case 0x180304:
         return createCrushMaster();
     default:
-        Abend_Panic(lbl_80336740, value);
+        Abend_Panic(sArenaMasterCreateErrorFormat, value);
         return 0;
     }
 }
