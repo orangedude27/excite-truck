@@ -6616,25 +6616,25 @@ next:
 /* Deleting destructor of the gText text widget built by fn_802230A4: releases
  * the "uifnt.gtx" font block the widget holds at +0x3FC, runs the widget base
  * destructor and frees the object when called through delete. */
-extern "C" void *destroyTextWidget(void *self, unsigned int deletingFlag) {
+/* Deleting destructor of the text widget: install its vtable, release the font block at +0x3FC, run the widget base destructor, and free the object when deletingFlag > 0. */ extern "C" void *destroyTextWidget(void *widget, unsigned int shouldDelete) {
     #define TextWidgetVTable sTextWidgetVtable /* this widget's vtable */
     #define ReleaseFontBlock releaseFontBlock  /* gText: drop a loaded font block */
     #define WidgetBaseDtor destroyWidgetBase    /* the widget base class destructor */
     #define HeapFree fn_80128668          /* operator delete */
-    if (self != 0) {
-        *(void **)self = TextWidgetVTable;
-        ReleaseFontBlock(*(void **)((u8 *)self + 0x3FC)); // the loaded font block
-        *(s32 *)((u8 *)self + 0x3FC) = 0;
-        WidgetBaseDtor(self, 0);
-        if ((s32)deletingFlag > 0) {
-            HeapFree(self);
+    if (widget != 0) {
+        *(void **)widget = TextWidgetVTable;
+        ReleaseFontBlock(*(void **)((u8 *)widget + 0x3FC)); // the loaded font block
+        *(s32 *)((u8 *)widget + 0x3FC) = 0;
+        WidgetBaseDtor(widget, 0);
+        if ((s32)shouldDelete > 0) {
+            HeapFree(widget);
         }
     }
     #undef TextWidgetVTable
     #undef ReleaseFontBlock
     #undef WidgetBaseDtor
     #undef HeapFree
-    return self;
+    return widget;
 }
 
 #pragma pop
