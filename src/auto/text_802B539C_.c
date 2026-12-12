@@ -169,7 +169,7 @@ extern "C" int findMaterialSetByName(char *);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int callWithCallback(int (*)(int), int);
 extern "C" int fn_802B2C34(void *, void *);
-extern "C" int fn_802C6DC4(void *, int, int, int);
+extern "C" int mrModelCreateInstance(void *, int, int, int);
 extern "C" int fn_802B539C(int);
 extern "C" void *MRModel_LoadModel(void *);
 extern const char lbl_8055CE20[];
@@ -225,7 +225,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
         lookupResult = 0;
     }
     if (lookupResult != 0) {
-        *(int *)((char *)outSet + 0x2C) = fn_802C6DC4((void *)modelItem, lookupResult, 0, 0);
+        *(int *)((char *)outSet + 0x2C) = mrModelCreateInstance((void *)modelItem, lookupResult, 0, 0);
     } else {
         *(int *)((char *)outSet + 0x2C) = -1;
     }

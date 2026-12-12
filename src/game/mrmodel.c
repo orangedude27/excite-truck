@@ -45,7 +45,7 @@ int MRModel_ReleaseResource(int);
 int DrawList_isOutsideScene(void);
 int Abend_Log(const char *, int);
 int MRModel_LoadModel(int);
-int fn_802C6DC4(int, int, int, int);
+int mrModelCreateInstance(int, int, int, int);
 void MRModel_ReleaseInstance(int);
 extern float *DrawList_getGlobalDrawDirection(void);
 extern float lbl_80564EF4;
@@ -1357,7 +1357,7 @@ s32 mrModelNeedsSubKeys(void *model) {
 
 extern const char lbl_8034B378[];
 extern const char lbl_8034B3A4[];
-int fn_802C6DC4(int arg0, int arg1, int arg2, int arg3) {
+int mrModelCreateInstance(int arg0, int arg1, int arg2, int arg3) {
     int count = gModelInstances[0];
     char *scan = (char *)(unsigned long)gModelInstances[2];
     char *found = 0;
@@ -1460,7 +1460,7 @@ extern void mrModelNoopGroupHook(void);
     if (DrawList_isOutsideScene() == 0) {
         Abend_warn(sModelLoadInSceneFmt, modelPath);
     }
-    fn_802C6DC4((int)modelPath, mrModelLoadResource((int)modelPath), variantIdx, createFlags);
+    mrModelCreateInstance((int)modelPath, mrModelLoadResource((int)modelPath), variantIdx, createFlags);
 }
 
 /* Thunk: release the model instance with the given id by forwarding to

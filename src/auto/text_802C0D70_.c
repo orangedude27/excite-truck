@@ -99,7 +99,7 @@ void updateSunDirection(int resourceId) {
     extern char lbl_8055CF98[4];
     extern int fn_8012C33C(char (*)[4]);
     extern int fn_802B2C34(void *, char (*)[4]);
-    extern int fn_802C6DC4(char (*)[4], int, int);
+    extern int mrModelCreateInstance(char (*)[4], int, int);
     extern void updateSunDirection(int);
     extern void MRModel_LoadModel(void);
     void *modelPath;
@@ -110,7 +110,7 @@ void updateSunDirection(int resourceId) {
         modelPath = &lbl_8055CF98;
         modelResourceId = fn_802B2C34((void *)MRModel_LoadModel, (char (*)[4])modelPath);
         if (modelResourceId != 0) {
-            modelResourceId = ((int (*)(char (*)[4], int, int, int))fn_802C6DC4)((char (*)[4])modelPath, modelResourceId, 0, 0);
+            modelResourceId = ((int (*)(char (*)[4], int, int, int))mrModelCreateInstance)((char (*)[4])modelPath, modelResourceId, 0, 0);
         } else {
             modelResourceId = -1;
         }
@@ -141,7 +141,7 @@ extern void drawSnowWeather(void);
 extern void updateSunFlarePosition(char *);
 extern int fn_8012C33C(char (*)[4]);
 extern int fn_802B2C34(void *, char (*)[4]);
-extern int fn_802C6DC4(char (*)[4], int, int);
+extern int mrModelCreateInstance(char (*)[4], int, int);
 extern char gSunResourceId[4];
 extern char lbl_8055CF98[4];
 extern float gSunDirection[3];
