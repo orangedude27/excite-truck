@@ -10,7 +10,7 @@ extern void fn_8026B11C(void **, void *);
 extern unsigned char lbl_80346988[];
 /* JumpCam config table at lbl_80346988: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
-extern int lbl_8055F4D0, lbl_8055F4CC, lbl_8055F4C8;
+extern int lbl_8055F4D0, lbl_8055F4CC, jumpCamCircleCount;
 extern float lbl_80563D68;
 extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
 extern unsigned char lbl_8049A0E8[];
@@ -88,7 +88,7 @@ extern "C" void addJumpCamCircle(void *obj_) {
         unsigned long long bits;
         float values[2];
     } pair;
-    float *dst = (float *)(jumpCamCircles + lbl_8055F4C8 * 0xC);
+    float *dst = (float *)(jumpCamCircles + jumpCamCircleCount * 0xC);
     Object *obj = (Object *)obj_;
 
     pair.bits = obj->fn3C((unsigned int)&sKeyCirclePoint);
@@ -144,7 +144,7 @@ extern "C" void fn_8026B260(void) {
     register int index;
     register Entry *entry;
     char *dot;
-    lbl_8055F4C8 = iteratorOrZero;
+    jumpCamCircleCount = iteratorOrZero;
     obj = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     nameObj = *(FileName **)((char *)obj + 0x20);
     dot = nameObj->getFileName(((Pool *)base)->ui, 0);
@@ -164,11 +164,11 @@ extern "C" void fn_8026B260(void) {
             entry = (Entry *)it->next(index++);
             if (entry && stricmp(entry->getName(), (const char *)&lbl_8055C50C) == 0) {
                 addJumpCamCircle(entry);
-                lbl_8055F4C8++;
+                jumpCamCircleCount++;
             }
         } while (entry);
         releaseValueFile(it);
-        Abend_Log(base + 0x34, lbl_8055F4C8, name);
+        Abend_Log(base + 0x34, jumpCamCircleCount, name);
         return;
     }
     Abend_Log(base + 0x5C);
@@ -226,7 +226,7 @@ extern "C" void fn_8026B260(void) {
             int j = 0;
             pos[0] = *(float *)(p + 0x60);
             pos[1] = *(float *)(p + 0x68);
-            while (j < lbl_8055F4C8 && found == 0) {
+            while (j < jumpCamCircleCount && found == 0) {
                 float dx;
                 float dz;
                 float r;
@@ -287,13 +287,13 @@ void fn_8026B644(void) {
 }
 void fn_8026B69C(void) {
     /* Tear down the thread lists: reset the active slot count and delete both thread groups. */
-    lbl_8055F4C8 = 0;
+    jumpCamCircleCount = 0;
     deleteThreads__6SystemFv_8026B178(&lbl_8055F4CC);
     deleteThreads__6SystemFv_8026B178(&lbl_8055F4D0);
 }
 
 extern unsigned char lbl_8049A0E8[];
-extern int lbl_8055F4C8;
+extern int jumpCamCircleCount;
 extern int lbl_8055F4CC, lbl_8055F4D0;
 extern void *memset(void *, int, unsigned int);
 extern int getDeitySlotCount(void);
@@ -307,9 +307,9 @@ void fn_8026B6D0(void) {
 }
 #pragma scheduling on
 /* For each player/slot, refresh its per-frame state when this subsystem is active.
- * RealName: unknown (rename_symbol disabled). lbl_8055F4C8 = active slot/player count (or >0 flag), getDeitySlotCount() = player count, updateJumpCamSlot(i) = update slot i. */
+ * RealName: unknown (rename_symbol disabled). jumpCamCircleCount = active slot/player count (or >0 flag), getDeitySlotCount() = player count, updateJumpCamSlot(i) = update slot i. */
 void fn_8026B6E4(void) {
-#define activeCount lbl_8055F4C8
+#define activeCount jumpCamCircleCount
 #define getPlayerCount getDeitySlotCount
 #define updateSlot updateJumpCamSlot
     int i;
