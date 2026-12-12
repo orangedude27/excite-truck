@@ -51,7 +51,7 @@ struct UiWidget {
     int soundMask;         /* 0x238: sound-group bits (UIGroupIdToMask); dispatchUiGroupSound dispatches on it */
 };
 
-/* One entry of a menu group's selection list.  fn_80217BD8 appends a pair and
+/* One entry of a menu group's selection list.  insertSortedPair appends a pair and
    qsorts the list by `key`, so the entries walk in the order the widgets are
    laid out; +0x498 of the group names the selected one by its key. */
 struct UiMenuEntry {
@@ -721,7 +721,7 @@ int fn_80217BC8(int *a, int *b) {
 }
 
 #pragma scheduling invalid_target
-void *fn_80217BD8(void *arg0, int key, int value) {
+void *insertSortedPair(void *arg0, int key, int value) {
     /* Append a (key, value) pair to the sorted table at +0x4A0, keep it
        ordered by key, update the cached head at +0x498, and return &head. */
 #define pairCount  0x494

@@ -2553,7 +2553,7 @@ extern "C" void *initSelectorWidget(void *widget, s32 x, s32 y, void *selector, 
 }
 
 extern "C" s32 fn_80129BC4(void);
-extern "C" void *fn_80217BD8(s32, s32, void *);
+extern "C" void *insertSortedPair(s32, s32, void *);
 extern "C" void refreshTextReadout(void *);
 extern "C" void refreshSelectorWidget(void *);
 extern "C" int sprintf(char *, const char *, ...);
@@ -2562,7 +2562,7 @@ extern "C" void localizeDecimalSeparator(char *);
 extern "C" void fn_8021BF90(void *widget) {
     void *handle;
     if (fn_80129BC4() != 0) {
-        handle = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C),
+        handle = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                              *(s32 *)((u8 *)widget + 0x2AC), widget);
         *(void **)((u8 *)widget + 0x2A8) = handle;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, handle, 4);
@@ -2751,12 +2751,12 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
 }
 
 /* If active (fn_80129BC4), inserts the pair (field +0x2C, field +0x2AC) for self
- * into the table via fn_80217BD8, stores the result at +0x2A8, and notifies via
+ * into the table via insertSortedPair, stores the result at +0x2A8, and notifies via
  * addWidgetNotifyData with tag 1 and size 4. */
 extern "C" void fn_8021C478(void *self) {
     void *value;
     if (fn_80129BC4() != 0) {
-        value = fn_80217BD8(*(s32 *)((u8 *)self + 0x2C),
+        value = insertSortedPair(*(s32 *)((u8 *)self + 0x2C),
                             *(s32 *)((u8 *)self + 0x2AC), self);
         *(void **)((u8 *)self + 0x2A8) = value;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(self, 1, value, 4);
@@ -3259,7 +3259,7 @@ extern "C" void fn_8021D154(void *widget) {
 
     /* If enabled, register (+0x2C0, +0x2C) and cache the returned entry at +0x2BC, then notify (tag 1, size 4). */
     if (fn_80129BC4() != 0) {
-        entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C),
+        entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x2C0), widget);
         *(void **)((u8 *)widget + 0x2BC) = entry;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
@@ -3340,7 +3340,7 @@ extern "C" s32 OptionWidget_handleKey(void *widget, s32 key) {
 /* The option widget built by initChoiceListWidget (vtable lbl_8033EBA0): a base widget
  * (its box at +0x04/+0x08) holding the option strings and the index of the one
  * in use, plus the screen positions of the two "blinker" arrows that flank it.
- * fn_8021D154 links the widget to the screen with fn_80217BD8, which returns
+ * fn_8021D154 links the widget to the screen with insertSortedPair, which returns
  * the slot holding the id the screen currently selects; the widget's own id is
  * packCellId(x, y), so the two are equal while this is the widget being
  * changed. */
@@ -3543,7 +3543,7 @@ extern "C" void fn_8021D878(void *widget) {
     /* If enabled, register (+0x25C, +0x2C) and cache the returned entry at +0x258, then notify (tag 1, size 4). */
     void *entry;
     if (fn_80129BC4() != 0) {
-        entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
+        entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
         *(void **)((u8 *)widget + 0x258) = entry;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
@@ -4703,7 +4703,7 @@ extern "C" void fn_8021F7EC(void *object) {
     void *handle;
 
     if (fn_80129BC4() != 0) {
-        handle = fn_80217BD8(*(s32 *)((u8 *)object + 0x2C),
+        handle = insertSortedPair(*(s32 *)((u8 *)object + 0x2C),
                              *(s32 *)((u8 *)object + 0x278), object);
         *(void **)((u8 *)object + 0x274) = handle;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(object, 1, handle, 4);
@@ -5188,7 +5188,7 @@ extern "C" void fn_8022071C(void *widget) {
     /* If enabled, register the current selection (+0x25C) with its id (+0x2C), store the returned table entry at +0x258, and notify (tag 1, size 4). */
     void *entry;
     if (fn_80129BC4() != 0) {
-        entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
+        entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
         *(void **)((u8 *)widget + 0x258) = entry;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
@@ -5246,7 +5246,7 @@ extern "C" void fn_802208EC(void *widget) {
     /* If enabled, register (+0x260, +0x2C) and cache the returned entry at +0x25C, then notify (tag 1, size 4). */
     void *entry;
     if (fn_80129BC4() != 0) {
-        entry = fn_80217BD8(*(s32 *)((u8 *)widget + 0x2C),
+        entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x260), widget);
         *(void **)((u8 *)widget + 0x25C) = entry;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
@@ -7447,7 +7447,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
 extern "C" void fn_8022455C(void *arg0) {
     /* Register the widget's notify slot (key 0x254) in its table and save its previous 4-byte value
        as a "WidgetNotify::old_data" record (tag 0) so the change can be observed/notified. */
-    void *result = (void *)fn_80217BD8(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x254), arg0);
+    void *result = (void *)insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x254), arg0);
     *(void **)((u8 *)arg0 + 0x258) = result;
     addWidgetNotifyData(arg0, 0, result, 4);
     ((Dummy2455C *)arg0)->d27(0, 0);
@@ -7592,7 +7592,7 @@ after_state_update:
 #pragma pop
 // ---------------------------------------------------------------------------
 // One handler of the menu widget that tracks an entry of the list its owner
-// holds at +0x2C (fn_80217BD8 makes the tracking object for an id and
+// holds at +0x2C (insertSortedPair makes the tracking object for an id and
 // addWidgetNotifyData links it in; fn_8022455C is what stores it here).  Of the
 // fields this handler touches:
 //
@@ -8045,7 +8045,7 @@ extern "C" void fn_802258C8(void *arg0) {
     /* Register the object at +0x280 in the table at +0x2C and append a copy of it to the entry list. */
     void *entry;
 
-    entry = fn_80217BD8(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x280), arg0);
+    entry = insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x280), arg0);
     *(void **)((u8 *)arg0 + 0x27C) = entry;
     addWidgetNotifyData(arg0, 1, entry, 4);
 }
@@ -8460,7 +8460,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802266B0(void *self, 
 // Loads an object resource and registers it with the owner at a fixed slot.
 extern "C" void fn_80226708(void *arg0) {
     void *result;
-    result = fn_80217BD8(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x260), arg0);
+    result = insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x260), arg0);
     *(void **)((u8 *)arg0 + 0x264) = result;
     addWidgetNotifyData(arg0, 1, result, 4);
 }
