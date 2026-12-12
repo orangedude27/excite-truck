@@ -21,7 +21,7 @@ extern int fn_802E8C6C(int);
 extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
 extern char strMemcardTaskName;
-extern char lbl_8055D250;
+extern char strNandResetCallbackName;
 extern char lbl_8034DEC4[];
 extern char lbl_8034DF00[];
 extern int gMemcardAsyncBuffer;
@@ -349,7 +349,7 @@ void rmemcardCorruptReset(void) {
     gMemcardAsyncBuffer = operatorNewArray(0x55730, sMemcardAsyncAllocName);
     fn_802E6B50();
     addBgCallback((void *)rmemcardPumpAsync, &strMemcardTaskName);
-    KERNEL_AddResetCallback((void *)fn_802E8C6C, &lbl_8055D250);
+    KERNEL_AddResetCallback((void *)fn_802E8C6C, &strNandResetCallbackName);
 }
 
 /* Shut down NAND save: wait for the async machine to go idle, unregister the
@@ -414,7 +414,7 @@ extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
 extern int gMemcardAsyncBuffer;
 extern char strMemcardTaskName;
-extern char lbl_8055D250;
+extern char strNandResetCallbackName;
 extern char lbl_8034DEC4[];
 extern unsigned char lbl_8055D255;
 extern int NANDRead(void *, void *, unsigned int);
