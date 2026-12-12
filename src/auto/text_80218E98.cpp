@@ -841,16 +841,16 @@ struct MovieWidgetLayout {
 #define Widget_dtor        destroyWidgetBase
 #define Mem_freeObject     fn_80128668
 
-extern "C" void moveWidgetTo(void *widget, s32 left, s32 top) {
+/* Move the widget to (left, top), updating its right/bottom edges from its width and current height. */ extern "C" void moveWidgetTo(void *widget, s32 left, s32 top) {
     /* Move the widget to (left, top), updating its right/bottom edges from its width and current height. */
-    s32 temp_r0;
-    s32 temp_r3;
-    temp_r3 = left + ((VfObj *)widget)->vf28();
+    s32 bottom;
+    s32 right;
+    right = left + ((VfObj *)widget)->vf28();
     *(s32 *)((u8 *)widget + 4) = left;
-    temp_r0 = top + (*(s32 *)((u8 *)widget + 0x10) - *(s32 *)((u8 *)widget + 8));
-    *(s32 *)((u8 *)widget + 0xC) = temp_r3;
+    bottom = top + (*(s32 *)((u8 *)widget + 0x10) - *(s32 *)((u8 *)widget + 8));
+    *(s32 *)((u8 *)widget + 0xC) = right;
     *(s32 *)((u8 *)widget + 8) = top;
-    *(s32 *)((u8 *)widget + 0x10) = temp_r0;
+    *(s32 *)((u8 *)widget + 0x10) = bottom;
 }
 
 #pragma scheduling invalid_target
