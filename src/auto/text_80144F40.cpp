@@ -787,15 +787,15 @@ extern "C" void fn_80145B50(const void *arg0, s32 arg1)
  * gameYToScreenY and screen-space X via gameXToScreenX from the entry fields, then
  * passes stored color, font, format arg, alpha, screen X, and screen Y to
  * drawScaledText to format and draw the text. */
-extern "C" void drawTextEntry(void * __restrict arg0, u32 arg1) {
-    f32 screenY = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
-    f32 logicalX = *(f32 *)((u8 *)arg0 + 4);
-    s32 justification = *(s32 *)((u8 *)arg0 + 0xC);
+extern "C" void drawTextEntry(void * __restrict entry, u32 formatArg) {
+    f32 screenY = gameYToScreenY(*(f32 *)((u8 *)entry + 8));
+    f32 logicalX = *(f32 *)((u8 *)entry + 4);
+    s32 justification = *(s32 *)((u8 *)entry + 0xC);
     f32 screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, logicalX);
-    f32 alpha = *(f32 *)((u8 *)arg0 + 0x10);
-    s32 fontId = *(s32 *)((u8 *)arg0 + 0x14);
-    s32 color = *(s32 *)((u8 *)arg0 + 0x18);
-    ((void (*)(s32, s32, s32, ...))drawScaledText)(color, fontId, (s32)arg1, alpha, screenX, screenY);
+    f32 alpha = *(f32 *)((u8 *)entry + 0x10);
+    s32 fontId = *(s32 *)((u8 *)entry + 0x14);
+    s32 color = *(s32 *)((u8 *)entry + 0x18);
+    ((void (*)(s32, s32, s32, ...))drawScaledText)(color, fontId, (s32)formatArg, alpha, screenX, screenY);
 }
 #pragma dont_inline on
 #pragma push
