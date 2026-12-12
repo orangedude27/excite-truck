@@ -348,9 +348,9 @@ char *key;
 
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-/* Return the index of the track-music path matching `name` (compared up to 63
- * bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */
-/* Return the index of the track-music path matching `name` (compared up to 63 bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */ int findTrackMusicPathIndex(void *name) {
+/* Return the index of the track-music path matching `name` (bounded strcoll via fn_8002B1D8),
+ * or the -1 no-song sentinel (trackMusicNoneSong) when absent. */
+int findTrackMusicPathIndex(void *name) {
     int entryOffset;
     int index;
     index = 0;
