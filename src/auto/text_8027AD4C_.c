@@ -1871,7 +1871,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
  * goal fails, 1 when the bracket is through; an unknown type is reported and
  * counted as passed.  The record pointer is still in r3 when the handler is
  * called, which is why the call is written as taking no argument. */
-extern "C" long isEventPathBracketCleared(long bracketName) {
+/* EventPath query for a bracket: finds the bracket's record in the manager's goal table and asks the career/challenge handler (isCareerPathCleared / isEventPathCleared) whether every "event_goal" contest of the bracket passes that mode's unlock check; 0 as soon as one goal fails, 1 when the bracket is through, unknown type panics and counts as passed. */ extern "C" long isEventPathBracketCleared(long bracketName) {
     struct EventPathRecord *record =
         (struct EventPathRecord *)fn_8027C26C((void *)gEventPathOracle, (const char *)bracketName);
     long pathType = record->goalType;
