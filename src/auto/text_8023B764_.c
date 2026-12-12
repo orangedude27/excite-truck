@@ -218,7 +218,7 @@ void MSingle_RefreshDrivers(void) {
 
 #pragma dont_inline on
 /* Runs the multiplayer event selection and race loop: repeatedly prompts for an event (MEvent_SelectMultiplayer), runs truck selection (fn_8023FF1C), and if not canceled refreshes driver slots and executes the event (MSingle_DoEvent). */
-void fn_8023BBA8(void) {
+void runMultiplayerEventLoop(void) {
 #define MRoll_Reset fn_802411C8
 #define MRoll_SelectTrucks fn_8023FF1C
 #define MSingle_PostEvent fn_8001EFC8
@@ -323,7 +323,7 @@ void fn_8023BE38(int unused, int runMultiplayerLoop) {
     loadModeResourcesThunk(0x130);
     fn_802411C8();
     if (runMultiplayerLoop != 0) {
-        fn_8023BBA8();
+        runMultiplayerEventLoop();
     } else {
         while (fn_8023FF1C(runMultiplayerLoop) != 1) {
             MSingle_RefreshDrivers();
