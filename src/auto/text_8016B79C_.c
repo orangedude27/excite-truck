@@ -68,7 +68,7 @@ extern u8 *getLocalizedText(const char *);
 extern s32 getGradeRank(s32);
 int operatorNewArray(int, int);
 extern char stopWatchArtName[];
-extern char lbl_80330B8C[];
+extern char stopWatchArtSetName[];
 extern char lbl_8055A248;
 extern char lbl_8055A268;
 extern void formatTenthsTime(void *, s32, f32);
@@ -2555,7 +2555,7 @@ void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
     f32 rawTime = *timeSeconds;
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
     formatTenthsTime(formattedTime, 0x20, clampedTime);
-    hudDrawWidgetPair(uiElement, stopWatchArtName, lbl_80330B8C, 0);
+    hudDrawWidgetPair(uiElement, stopWatchArtName, stopWatchArtSetName, 0);
     setUiTextRaw(uiElement, (const char *)&lbl_8055A248, (const char *)&lbl_8055A268, formattedTime);
 }
 #pragma cplusplus on
