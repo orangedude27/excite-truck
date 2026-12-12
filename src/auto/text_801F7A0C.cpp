@@ -2052,7 +2052,7 @@ extern "C" void clear__Q211J2DBloSaver19CTextureNameConnectFv(void **head) {
     *listHead = 0;
 }
 
-extern "C" void destroyResourceOwnerList(void **head) {
+/* Destroy a singly-linked list of resource owners (next at +4): release each node's owned value-file object at +0 via releaseValueFile, clear the slot, free the node itself, then null the head. */ extern "C" void destroyResourceOwnerList(void **head) {
     /* Walk a singly-linked list (next at +4), destroying and freeing each node.
      * Each node owns an object at +0 freed via releaseValueFile; the slot is cleared
      * and the node is freed with fn_80128668, then the head is cleared. */
