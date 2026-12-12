@@ -517,7 +517,7 @@ void fn_801EB854(void) {
 }
 
 /* Destroy all cached subsystem objects stored in the table. */
-void fn_801EB8BC(void) {
+void destroyCachedSubsystems(void) {
 #define sCachedSubsystemTable lbl_804885E8
     s32 *entry = sCachedSubsystemTable;
     u32 index;
@@ -678,7 +678,7 @@ void fn_801EBBB4(void) {
     }
     if (gEBSceneContext != 0) {
         dispatchSceneNodes(*gEBSceneContext);
-        fn_801EB8BC();
+        destroyCachedSubsystems();
         releaseResource((s32)gEBSceneContext);
         gEBSceneContext = 0;
         return;
