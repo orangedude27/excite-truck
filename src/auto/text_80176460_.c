@@ -27,7 +27,7 @@ int fn_80176F9C(void);
 void fn_80176F24(void);
 void startPhysicsFadeOut(void);
 void fn_801775EC(void);
-void fn_80177048(void);
+void armPhysicsFadeOut(void);
 
 extern void fn_80179308(void);
 extern u8 lbl_80430558[];
@@ -300,7 +300,7 @@ void fn_80176734(void) {
         Abend_Log(lbl_80331604);
     }
     lbl_804303D4[0] = 4;
-    fn_80177048();
+    armPhysicsFadeOut();
 }
 #pragma scheduling on
 /* Empty stub; called as a no-op hook from requestPhysicsMode. */
@@ -329,8 +329,8 @@ void fn_8017677C(void) {
     if (extraByte) ((PhysicsCommand *)sPendingCommand)->extra = *extraByte;
     if (flags & PHYS_FLAG_APPLY_NOW) fn_80176F24();
     else if (flags & PHYS_FLAG_FADE) startPhysicsFadeOut();
-    else if (flags & PHYS_FLAG_REFADE) { fn_801775EC(); fn_80177048(); }
-    else fn_80177048();
+    else if (flags & PHYS_FLAG_REFADE) { fn_801775EC(); armPhysicsFadeOut(); }
+    else armPhysicsFadeOut();
 }
 #pragma scheduling on
 #pragma pop
@@ -387,7 +387,7 @@ second_test:
 #pragma pop
 int fn_80176F9C(void);
 void fn_801770C8(void);
-void fn_80177048(void);
+void armPhysicsFadeOut(void);
 void startDspIfIdle(void) {
     // Start the DSP physics fader (fn_801770C8) only when no fader is active.
     if (fn_80176F9C() == 0) {
@@ -477,7 +477,7 @@ void startPhysicsFadeOut(void) {
  * ask the AX DSP for its init callback.  Already faded out there is nothing
  * to wait for, so the command is applied at once.  startPhysicsFadeOut is the same
  * request with a step of the ramp run right after it. */
-void fn_80177048(void) {
+void armPhysicsFadeOut(void) {
     if (*(s32 *)(sFadeState + 0xC) == FADE_MODE_DONE) {
         completePhysicsFadeOut();
         return;
@@ -936,7 +936,7 @@ void fn_80176F24(void) {
     fn_80176EC0();
 }
 
-/* Fade-out done handler (armed by fn_80177048 / startPhysicsFadeOut as the fader's
+/* Fade-out done handler (armed by armPhysicsFadeOut / startPhysicsFadeOut as the fader's
  * onDone): takes the pending PhysicsCommand over into the active slot and
  * starts the physics tick it was waiting for (fn_80176EC0), tells the AX DSP
  * the transition is through (Sound_start), and re-arms the fader to fade back
