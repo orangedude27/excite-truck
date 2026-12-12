@@ -255,7 +255,7 @@ void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
     OSRestoreInterrupts(savedInterruptState);
 }
 
-extern float lbl_80560AE8;
+extern float sFloat65536;
 extern unsigned int __cvt_fp2unsigned(float);
 /* Set voice tempo: store the voice's playback ratio as 16.16 fixed point
    in its parameter block's SRC ratio halves, and flag the tempo so the mixer
@@ -270,7 +270,7 @@ void AXSetVoiceTempo(void *paramBlock, float tempo) {
         unsigned short ratioLo; /* 0x1EA: SRC ratio, fraction part */
     };
     #define pb             ((struct AXPB *)paramBlock)
-    #define FP_16_16       lbl_80560AE8 /* 65536.0f: float -> 16.16 fixed point */
+    #define FP_16_16       sFloat65536 /* 65536.0f: float -> 16.16 fixed point */
     #define AXPB_TEMPO     0x40000      /* reinit bit: the SRC ratio changed */
 
     int state;
