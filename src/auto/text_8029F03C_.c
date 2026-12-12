@@ -387,7 +387,7 @@ extern "C" void initTrackEffectEmitter(void *out, unsigned char *config) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma optimization_level 2
-extern "C" void initTrackEffectChunk(void *out, unsigned char *config) {
+/* Initialize the track effect's "chunk" sub-record from a config sub-object: set the present flag at +0, select "sys_name", cache the loaded chunk system id at +4 and read the "upwards" float at +8 (default 0.0); a null config clears the id. */ extern "C" void initTrackEffectChunk(void *chunk, unsigned char *configData) {
     /* Initialize output from config object: select "sys_name", cache the loaded
        resource id at +4, and read the "upwards" float at +8 (default 0.0) if valid. */
     class Obj {
@@ -402,13 +402,13 @@ extern "C" void initTrackEffectChunk(void *out, unsigned char *config) {
         virtual void v7() = 0;
         virtual float getFloat(float, const char *) = 0;
     };
-    Obj *configObj = (Obj *)config;
-    if (((int (*)(unsigned char *, int))setPresenceFlag)((unsigned char *)out, (int)config) != 0) {
+    Obj *configObj = (Obj *)configData;
+    if (((int (*)(unsigned char *, int))setPresenceFlag)((unsigned char *)chunk, (int)configData) != 0) {
         configObj->set((const char *)&kSysName);
-        *(int *)((char *)out + 4) = getChunkSys();
-        *(float *)((char *)out + 8) = configObj->getFloat(0.0f, (const char *)&kUpwards);
+        *(int *)((char *)chunk + 4) = getChunkSys();
+        *(float *)((char *)chunk + 8) = configObj->getFloat(0.0f, (const char *)&kUpwards);
     } else {
-        *(int *)((char *)out + 4) = 0;
+        *(int *)((char *)chunk + 4) = 0;
     }
 }
 
