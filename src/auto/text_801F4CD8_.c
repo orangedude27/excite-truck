@@ -1521,7 +1521,7 @@ extern void fn_801F6880(void *);
         }
         *(int *)((char *)group + 0x120) = 0;
         if (freeGroup > 0) {
-            fn_80128668(group);
+            freeHeapRingObject(group);
         }
     }
     return group;
