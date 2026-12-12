@@ -2,7 +2,7 @@
 extern void getInputBindingName(char *, int, const char *);
 extern void findInputBindingByName(void *, const char *);
 // split_file divides it into the game's real files (file_status shows its range).
-extern const char *lbl_802F9588[];
+extern const char *gControlBindingTable[];
 struct Entry_801A75B4 { const char *name; char pad[20]; };
 /* A control binding's name text in the options code's int-sized buffer:
  * 8 words = 0x20 bytes, enough for any InputBinding display name. */
@@ -90,7 +90,7 @@ extern char lbl_8055E5C8;
 #pragma scheduling invalid_target
 /* Find the named entry in the global table (0x15 entries of 8 bytes), case-insensitively. */
 const char **findControlBindingByName(const char *name) {
-    const char **entry = (const char **)lbl_802F9588;
+    const char **entry = (const char **)gControlBindingTable;
     int index = 0;
 
     do {
@@ -1301,7 +1301,7 @@ extern void findInputBindingByName(void *, const char *);
 extern void *findInputBinding(const char *);
 extern void copyInputBinding(void *, const void *);
 extern int stricmp(const char *, const char *);
-extern const char *lbl_802F9588[];
+extern const char *gControlBindingTable[];
 extern const char **lbl_8055E5CC;
 extern int lbl_8055E5D0;
 extern char *strncpy(char *, const char *, unsigned int);
@@ -1316,7 +1316,7 @@ int fn_801A902C(void) {
 #pragma cplusplus on
 void fn_801A9050(void *arg0, int arg1) {
     volatile int zeros[8];
-    const char **table = (const char **)lbl_802F9588;
+    const char **table = (const char **)gControlBindingTable;
     const char *name = *(const char **)((char *)table + arg1 * 8);
     zeros[0] = 0; zeros[1] = 0; zeros[2] = 0; zeros[3] = 0;
     zeros[4] = 0; zeros[5] = 0; zeros[6] = 0; zeros[7] = 0;
