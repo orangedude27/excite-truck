@@ -4719,7 +4719,7 @@ extern "C" u32 fn_8014435C(void) { return 1; }
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_80144364(void) { return 0; }
 
-extern "C" s32 fn_8014436C(TObj20 *arg0, s32 arg1) {
+extern "C" s32 isArenaEventActiveForObject(TObj20 *arg0, s32 arg1) {
     /* Return 1 if the global flag from isArenaEventActive is set and the object's v20 callback returns 0. */
     s32 result = 0;
     if (isArenaEventActive() != 0 && arg0->v20(arg1) == 0)
