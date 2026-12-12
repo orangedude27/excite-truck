@@ -455,24 +455,24 @@ void fn_802B111C(void *object) {
 __declspec(section ".data") extern void *gMaterialEntryList;
 #pragma use_lmw_stmw off
 /* Find an entry in gMaterialEntryList by case-insensitively matching name against its field at 0xa3c. */
-void *findMaterialEntryByName(const char *name) {
-    int entryOffset;
-    void *foundEntry;
-    int index;
-    foundEntry = 0;
-    index = 0;
-    entryOffset = 0;
-    while (index < *(int *)((char *)&gMaterialEntryList + 4)) {
+/* Finds the material entry whose name (+0xA3C) matches entryName case-insensitively, scanning the global gMaterialEntryList pool; returns 0 when there is no match. */ void *findMaterialEntryByName(const char *entryName) {
+    int byteOffset;
+    void *found;
+    int i;
+    found = 0;
+    i = 0;
+    byteOffset = 0;
+    while (i < *(int *)((char *)&gMaterialEntryList + 4)) {
         void **entries = *(void ***)&gMaterialEntryList;
-        void *entry = *(void **)((char *)entries + entryOffset);
-        if (stricmp(name, *(const char **)((char *)entry + 0xa3c)) == 0) {
-            foundEntry = entry;
+        void *entry = *(void **)((char *)entries + byteOffset);
+        if (stricmp(entryName, *(const char **)((char *)entry + 0xa3c)) == 0) {
+            found = entry;
             break;
         }
-        entryOffset += 4;
-        index += 1;
+        byteOffset += 4;
+        i += 1;
     }
-    return foundEntry;
+    return found;
 }
 #pragma optimize_for_size on
 #pragma dont_inline on
