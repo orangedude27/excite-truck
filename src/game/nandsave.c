@@ -18,7 +18,7 @@ extern void fn_802E6B50(void);
 extern void addBgCallback(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
 extern int fn_802E8C6C(int);
-extern char lbl_8034DED4[];
+extern char strNandInitFailed[];
 extern char lbl_8034DEF4[];
 extern char lbl_8055D248;
 extern char lbl_8055D250;
@@ -342,7 +342,7 @@ void rmemcardCorruptReset(void) {
 /* Initialize the NAND-save subsystem: bring up NAND (panic on failure), set up the allocator and async buffer, then register the save-pump and reset callbacks. */ void initNandSaveSubsystem(void) {
     int nandInitResult = NANDInit();
     if (nandInitResult != 0) {
-        Abend_Panic(lbl_8034DED4, nandInitResult);
+        Abend_Panic(strNandInitFailed, nandInitResult);
     }
     fn_801282F4();
     fn_801282EC(0x80);
@@ -410,7 +410,7 @@ extern void rmemcardYield(void);
 extern void rmemcardPumpAsync(void);
 extern int fn_802E8C6C(int);
 extern char lbl_8034DF00[];
-extern char lbl_8034DED4[];
+extern char strNandInitFailed[];
 extern char lbl_8034DEF4[];
 extern int gMemcardAsyncBuffer;
 extern char lbl_8055D248;
