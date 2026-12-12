@@ -585,7 +585,7 @@ extern int fn_801E86E8(int, int);
 extern void fn_8000D000(void *, void *, int);
 extern void Sound_start(void);
 extern void fn_80206454(void);
-extern void fn_80206444(void);
+extern void pauseSoundManager(void);
 extern void fn_8000BF10(int, int);
 extern char lbl_802FBFB0[];
 #pragma push
@@ -646,7 +646,7 @@ event_50:
             fn_80206454();
         } else {
             __AXDSPInitCallback_801769E0();
-            fn_80206444();
+            pauseSoundManager();
         }
     }
     goto done;
@@ -766,7 +766,7 @@ void GameLoop_handleHomeAndKeys(void) {
                 fn_80206454();
             } else {
                 __AXDSPInitCallback_801769E0();
-                fn_80206444();
+                pauseSoundManager();
             }
         }
     }

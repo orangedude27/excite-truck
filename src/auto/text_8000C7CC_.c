@@ -62,7 +62,7 @@ extern f32 lbl_80560218;
 extern f32 getEffectiveMasterVolume(void);
 extern s32 fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
-extern void fn_80206444(void);
+extern void pauseSoundManager(void);
 extern void updateUiAnimationClock(s32);
 extern f32 lbl_80560234;
 
@@ -203,7 +203,7 @@ void pauseMenuAudio(void) {
         __AXDSPInitCallback_801769E0();
     }
 
-    fn_80206444();
+    pauseSoundManager();
     menuSelectedIndex = 0;
     ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560234);
     updateUiAnimationClock(1);

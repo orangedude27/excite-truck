@@ -66,7 +66,7 @@ extern void fn_8000C6E4(void);
 extern void setSoundGroupVolume(int, float);
 extern void fn_80206454(void);
 extern void Sound_start(void);
-extern void fn_80206444(void);
+extern void pauseSoundManager(void);
 extern float getEffectiveMasterVolume(void);
 extern float getMusicVolumeSetting(void);
 extern int fn_80265D64(void);
@@ -280,7 +280,7 @@ void openVolumeOptionsPanel(void) {
     volMusicSaved = value;
     if (fn_80265D64() == 0)
         __AXDSPInitCallback_801769E0(); /* ask the sound system to rebuild */
-    fn_80206444();                      /* sound manager: pause */
+    pauseSoundManager();                      /* sound manager: pause */
     setSoundGroupVolume(volMenuHandle, VOLUME_MIN); /* mute through "volume-dash" */
     volMenuSelection = 0;
     volTimeVolumeUp = VOLUME_MIN;

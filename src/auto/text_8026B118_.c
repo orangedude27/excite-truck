@@ -17,7 +17,7 @@ extern unsigned char lbl_8049A0E8[];
 extern void *getRegisteredObject(void);
 extern int getActiveRacerCount(void);
 extern void fn_8020C900(int);
-extern void fn_80206444(void);
+extern void pauseSoundManager(void);
 extern void fn_80206454(void);
 extern void fn_802C2C68(int, int);
 extern void fn_80176A00(int);
@@ -208,7 +208,7 @@ extern "C" void fn_8026B260(void) {
             } else {
                 unsigned char *o;
                 fn_8020C900(1);
-                fn_80206444();
+                pauseSoundManager();
                 o = (unsigned char *)lbl_8055F4D0;
                 if (o != 0) {
                     o[0x4A] = 0;

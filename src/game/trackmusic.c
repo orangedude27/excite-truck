@@ -1332,7 +1332,7 @@ extern long activateDashSoundSlot(void);
 #pragma scheduling on
 extern long fn_80265D64(void);
 extern void __AXDSPInitCallback_801769E0(void);
-extern void fn_80206444(void);
+extern void pauseSoundManager(void);
 extern void setSoundGroupVolume(long, float);
 extern long __AXFXGetLfoSinTable_801769CC(void);
 extern void *getContestSlotEntry(long);
@@ -1370,7 +1370,7 @@ void TrackMusic_initSelection(void) {
     if (fn_80265D64() == 0) {
         __AXDSPInitCallback_801769E0();
     }
-    fn_80206444();
+    pauseSoundManager();
     setSoundGroupVolume(sTrackMusicHandle, defaultVolume);
     trackMusicSelection = selOff;
     trackMusicPage = zero;

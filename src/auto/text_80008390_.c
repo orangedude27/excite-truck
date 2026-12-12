@@ -72,7 +72,7 @@ extern void setPlayerSlotState(s32, s32);
 extern s32 isFrameLimitReached(void);
 extern void __AXDSPInitCallback_801769E0(void);
 extern void fn_80206454(void);
-extern void fn_80206444(void);
+extern void pauseSoundManager(void);
 extern void Sound_start(void);
 extern s32 isInputPending(void);
 extern s32 readLatestKey(void);
@@ -586,7 +586,7 @@ void fn_80008F98(void)
       }
       else
       {
-        fn_80206444();
+        pauseSoundManager();
       }
     }
     updateFrameData();
@@ -856,7 +856,7 @@ skip16:
             if (vv == 0)
                 fn_80206454();
             else
-                fn_80206444();
+                pauseSoundManager();
         }
         vv = HomeMenu_isActive();
         if (vv != lbl_8055D39C) {
@@ -1053,7 +1053,7 @@ skip16:
         setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
         if (var22 != 0) {
             fn_80012624((float)var21 / 59.0f);
-            fn_80206444();
+            pauseSoundManager();
         }
         DrawList_drawLetterboxBars(0);
         flag31 = KERNEL_GetTimeMs();
@@ -1082,7 +1082,7 @@ skip16:
         initPadStates();
         fn_802C2B48();
     }
-    fn_80206444();
+    pauseSoundManager();
     fn_801795B0();
     fn_801E86E8(p14, 0);
     fn_8026DDD8(var18);

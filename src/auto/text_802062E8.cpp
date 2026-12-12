@@ -165,7 +165,7 @@ extern "C" int hasSoundManager(void) {
     return gSoundManager != 0;
 }
 
-extern "C" void fn_80206444(void) {
+extern "C" void pauseSoundManager(void) {
     extern int gSoundManager;
     /* Set the SoundManager's byte-5 status flag to 1 (fn_80206454 clears it). */
     struct SoundManagerFlags { u8 pad[5]; u8 statusFlag; };
