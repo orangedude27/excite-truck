@@ -8449,11 +8449,11 @@ extern "C" void moveScrollListTargets(void *self, s32 dir) {
     }
 }
 
-extern "C" void *constructCellWidget(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+/* Construct a cell widget: run the derived base constructor (vtable lbl_8033F880) with the box and id, install the cell vtable lbl_8033F7F4, cache packCellId(x, y) at +0x260 and clear +0x264. */ extern "C" void *constructCellWidget(void *self, s32 value25C, s32 x, s32 y, s32 width, s32 height, s32 id, s32 value258) {
     /* Constructor: initialize base (fn_802224B4), set vtable, cache computed value at +0x260 and clear +0x264. */
-    fn_802224B4(self, arg1, arg2, arg3, arg4, arg5, arg6, arg7, 1, 0);
+    fn_802224B4(self, value25C, x, y, width, height, id, value258, 1, 0);
     *(void **)self = (void *)&lbl_8033F7F4;
-    *(s32 *)((u8 *)self + 0x260) = packCellId(arg2, arg3);
+    *(s32 *)((u8 *)self + 0x260) = packCellId(x, y);
     *(s32 *)((u8 *)self + 0x264) = 0;
     return self;
 }
