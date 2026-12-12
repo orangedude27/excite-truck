@@ -1449,22 +1449,22 @@ extern "C" void refreshVehicleShadow(void *shadow) {
 }
 
 extern "C" void attachVehicleShadow(void*, int);
-extern "C" void updateVehicleShadow(void *arg0, int arg1, int arg2) {
+/* Attach the vehicle's shadow when requested and its pool slot is free, or release the active slot when the vehicle stops using it. */ extern "C" void updateVehicleShadow(void *vehicle, int vehicleIndex, int attach) {
     int index;
     unsigned char *entry;
     /* If arg2 is set and slot +0x40 is free (-1), assign via attachVehicleShadow(arg0,arg1).
        If arg2 is clear and arg1 matches +0x3C, release the active +0x40 slot in gTexPatternSlots. */
-    if (arg2 != 0 && *(int *)((char *)arg0 + 0x40) == -1) {
-        attachVehicleShadow(arg0, arg1);
+    if (attach != 0 && *(int *)((char *)vehicle + 0x40) == -1) {
+        attachVehicleShadow(vehicle, vehicleIndex);
         return;
     }
-    if (arg2 == 0 && arg1 == *(int *)((char *)arg0 + 0x3C)) {
-        register int activeSlot = *(int *)((char *)arg0 + 0x40);
+    if (attach == 0 && vehicleIndex == *(int *)((char *)vehicle + 0x3C)) {
+        register int activeSlot = *(int *)((char *)vehicle + 0x40);
         if (activeSlot != -1) {
             entry = (unsigned char *)gTexPatternSlots + activeSlot * 0x2C;
             if (entry[0x28] != 0)
                 ((void (*)(void *, int))fn_8029840C)(gTexPatternSlots, activeSlot);
-            *(int *)((char *)arg0 + 0x40) = -1;
+            *(int *)((char *)vehicle + 0x40) = -1;
         }
     }
 }
