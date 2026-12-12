@@ -77,7 +77,7 @@ extern s32 gSnowSystem;
 extern s32 gRainSystem;
 extern f32 lbl_8055F8A0;
 s32 fn_802A6A44(s32 *);
-void fn_802A5C1C();
+void initSnowEmitter();
 void fn_802A59E0(void);
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
@@ -235,7 +235,7 @@ extern "C" void initWeatherResources(void) {
 void fn_802A4C20(void) {
     /* Reinitialize the two active effect handles (gRainSystem / gSnowSystem) via their reset helpers, then refresh every registered object through fn_802A59E0. */
     if (gRainSystem != 0) fn_802A6A44((s32 *)gRainSystem);
-    if (gSnowSystem != 0) ((void (*)(void *))fn_802A5C1C)((void *)gSnowSystem);
+    if (gSnowSystem != 0) ((void (*)(void *))initSnowEmitter)((void *)gSnowSystem);
     fn_802A59E0();
 }
 
@@ -804,7 +804,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     *(s32 *)(__repair_addr) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
     *(s32 *)((u8 *)arg0 + 0x10) = RegisterTextureByName((void *)lbl_8055CBB8, 0);
     *(s32 *)((u8 *)arg0 + 0x1C) = arg2;
-    fn_802A5C1C(arg0);
+    initSnowEmitter(arg0);
     return arg0;
 }
 extern s32 lbl_804BCFA8[];
@@ -840,7 +840,7 @@ s32 destroySnowSystem(s32 arg0, s32 arg1)
 }
 #pragma pop
 /* Initialize a snow/weather particle emitter: default depth range (0.5..5.0), spread and offsets, then seed noise triplets and generate particle points. */
-void fn_802A5C1C(void *emitter) {
+void initSnowEmitter(void *emitter) {
     f32 zero = 0.0f;
     f32 depthMax = lbl_80564888;
     f32 depthMin = 0.5f;
