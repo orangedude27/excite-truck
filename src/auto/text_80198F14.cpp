@@ -6348,7 +6348,7 @@ extern s32 trackMesh;
 extern void fn_801CFF14(void);
 extern s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 /* Test the global object for a hit with the given parameters; on hit, store result code 0x6E and return 1. */
-extern "C" s32 fn_801A4E88(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern "C" s32 rayCastTrackMesh(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     if ((trackMesh != 0) && (MeshRayCast_801CF828(trackMesh, arg0, arg1, arg2, arg3) != 0)) {
         *arg4 = 0x6E;
         return 1;

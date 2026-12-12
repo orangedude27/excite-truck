@@ -35,7 +35,7 @@ extern f32 lbl_80562CE4;
 extern s32 gFrameCount;
 extern char lbl_8033989C[];
 void gatherPhobLists(void *, s32 *, f32 *);
-s32 fn_801A4E88(void *, f32 *, f32 *, s32, s32 *);
+s32 rayCastTrackMesh(void *, f32 *, f32 *, s32, s32 *);
 void Abend_Log(const char *, ...);
 void fn_801A47C8(void);
 void fn_801A47FC(int);
@@ -609,7 +609,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
             }
         }
     }
-    if (fn_801A4E88(arg0, normal, &dot, arg3, &finalResult)) {
+    if (rayCastTrackMesh(arg0, normal, &dot, arg3, &finalResult)) {
         found = 1;
         *arg4 = finalResult;
         *arg5 = 0;
