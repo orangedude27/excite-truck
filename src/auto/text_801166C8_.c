@@ -4017,9 +4017,8 @@ u32 binkTickTryLock(s32 lockTick, void *lockObj) {
     }
 }
 
+/* Release the manager lock at lockObj: decrement its ref count (+0x10) and clear the busy state (+0x0C -> 1/unlocked) when the count reaches zero. */
 void binkTickUnlock(s32 lockTick, void *lockObj) {
-    /* Release the manager lock at lockObj: decrement its ref count (+0x10) and
-       clear the busy state (+0x0C -> 1/unlocked) when the count reaches zero. */
     if (lockTick != 0 && lockObj != 0 &&
         *(s32 *)((u8 *)lockObj + 0x18) != 0 &&
         *(s32 *)((u8 *)lockObj + 0x14) != 0) {
