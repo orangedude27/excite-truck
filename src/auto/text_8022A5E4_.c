@@ -1443,15 +1443,15 @@ extern char styleNameTable[];
 extern int stricmp(const char *, const char *);
 /* Look up a UI/style name in the style table (name/id pairs) and return its id,
    or 0x1A if the name is not found. */
-int findStyleId(const char *styleName) {
+/* Look up a UI/style name in styleNameTable (id/name pairs) and return its id, or 0x1A if not found. */ int findStyleId(const char *styleName) {
     char *entry;
-    unsigned int index;
+    unsigned int i;
 
     entry = styleNameTable;
-    index = 0;
-    for (; index < 0x1B; index++, entry += 8) {
+    i = 0;
+    for (; i < 0x1B; i++, entry += 8) {
         if (stricmp(styleName, *(const char **)(entry + 4)) == 0)
-            return *(int *)(styleNameTable + index * 8);
+            return *(int *)(styleNameTable + i * 8);
     }
     return 0x1A;
 }
