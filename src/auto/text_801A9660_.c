@@ -2179,7 +2179,7 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
 
 extern void fn_801D0A24(void *, void *);
 extern void fn_801AC0A0();
-extern void fn_801D09A8(void *, int);
+extern void notifySoeventListenersList2(void *, int);
 extern void fn_801A9AB0(void *, void *);
 extern void fn_801D08C0(void *);
 extern void fn_801D0934(void *);
@@ -2237,7 +2237,7 @@ void fn_801AD7A4(void *object, void *unused, void *eventData, int slotIndex) {
 /* Post an obstacle event for `obstacle` (two vectors and an event code, via the
  * obstacle-event dispatcher fn_801AC0A0); when `vehicle` is one of the four
  * soevent tags (CAR/PCAR/ACAR/NCAR at +0x10), also notify the second dispatch
- * list's slot-2 listeners (fn_801D09A8) with the obstacle's notifier sub-object
+ * list's slot-2 listeners (notifySoeventListenersList2) with the obstacle's notifier sub-object
  * at +0x23C and the vehicle's record index at +0x1EC. */
 void postObstacleEventForVehicle(void *obstacle, float *vecA, float *vecB, int eventCode, void *vehicle) {
     fn_801AC0A0(obstacle, vecA, vecB, eventCode, (int)vehicle);
@@ -2254,7 +2254,7 @@ void postObstacleEventForVehicle(void *obstacle, float *vecA, float *vecB, int e
         if (isVehicle != 0) {
             s32 recordIndex = *(s32 *)((char *)vehicle + 0x1EC);
             if (obstacle != 0) obstacle = (char *)obstacle + 0x23C;
-            fn_801D09A8(obstacle, recordIndex);
+            notifySoeventListenersList2(obstacle, recordIndex);
         }
     }
 }
