@@ -403,6 +403,8 @@ static bool QuerySymbolToSingleMapFile_(MapFile* pMapFile, u32 address, u8* strB
     return false;
 }
 
+/* Look an address up in every loaded map file: return true as soon as one file can
+   resolve it into strBuf (symbol name plus offset), false if none can. */
 bool MapFile_QuerySymbol(u32 address, u8* strBuf, u32 strBufSize) {
     MapFile* pMap;
     for (pMap = sMapFileList; pMap; pMap = pMap->next) {
