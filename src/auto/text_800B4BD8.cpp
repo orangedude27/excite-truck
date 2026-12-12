@@ -14000,7 +14000,7 @@ extern "C" s32 fn_800BA160(s32 handle) {
 #pragma push
 #pragma small_data off
 extern "C" u8 lbl_8031C2B8[];
-extern "C" u32 lbl_802F3F54[];
+extern "C" u32 bitMasks[];
 /* Validate the handle, destination buffer and output pointer, then read
  * `count` sectors of the device's sector size starting at `lba` into `addr`
  * via VFiPFSD_lread (which also reports the sectors done through `outPtr`). */
@@ -17168,7 +17168,7 @@ extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4,
     temp_r26_2 = (temp_r26_2 + 1) & 0x1FFF;
     temp_r27_2 = ((const u8 *) arg2)[temp_r26_2];
     temp_r26 = (temp_r26 << 8) | temp_r27_2;
-    temp_r26 = temp_r26 & lbl_802F3F54[temp_r27];
+    temp_r26 = temp_r26 & bitMasks[temp_r27];
     temp_r0 = (temp_r26 >> (temp_r27 - 6)) & 0xFFFF;
     temp_r27_2 = lbl_8031C2E0[temp_r0];
     var_r0 = (s16) ((temp_r27_2 >> 3U) & 1);
@@ -17445,7 +17445,7 @@ u16 readBitStreamBits(u8 *arg0, s32 arg1, u32 *arg2) {
         c = arg0[index];
     }
     u32 value = ((u32)a << 16) | ((u32)b << 8) | c;
-    return (value & lbl_802F3F54[shift]) >> (shift - arg1);
+    return (value & bitMasks[shift]) >> (shift - arg1);
 }
 
 extern "C" void fn_800C2A88(volatile s32 *, volatile s32 *, volatile s32 *, volatile s32 *);
