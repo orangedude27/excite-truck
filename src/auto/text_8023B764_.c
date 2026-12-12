@@ -15,7 +15,7 @@ extern s32 fn_80137C84(s32, s32);
 extern void fn_80137C80(s32);
 extern void fn_80137C78(s32);
 
-extern void fn_802411C8(void);
+extern void MRoll_Reset(void);
 extern int MRoll_SelectTrucks(int);
 extern void MSingle_RefreshDrivers(void);
 extern void MSingle_DoEvent(int, int, int, int, int);
@@ -228,7 +228,7 @@ void runMultiplayerEventLoop(void) {
     mirrorMode = 0;
     goto select_event;
 run_event:
-    fn_802411C8();
+    MRoll_Reset();
     if (MRoll_SelectTrucks(1) != 1) {
         MSingle_RefreshDrivers();
         MSingle_DoEvent(cupIndex, eventIndex, 0, mirrorMode, 0);
@@ -315,7 +315,7 @@ void fn_8023BE38(int unused, int runMultiplayerLoop) {
     /* Run the truck-selection flow, then either the multiplayer event loop or a polling loop until selection completes. */
     unloadModeResources();
     loadModeResourcesThunk(0x130);
-    fn_802411C8();
+    MRoll_Reset();
     if (runMultiplayerLoop != 0) {
         runMultiplayerEventLoop();
     } else {

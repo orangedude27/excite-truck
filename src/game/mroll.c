@@ -988,7 +988,7 @@ void *MRollCarIcon_init(void *icon, s32 id, s32 *valuePtr, s32 owner) {
 extern void MRoll_clearPlayerSlots(void);
 /* Non-inlined wrapper that tail-calls MRoll_clearPlayerSlots to reset the
  * mroll player slots (gMRollPlayerSlots) to -1 before truck selection. */
-void fn_802411C8(void) { MRoll_clearPlayerSlots(); }
+void MRoll_Reset(void) { MRoll_clearPlayerSlots(); }
 #pragma dont_inline reset
 
 #pragma dont_inline on
