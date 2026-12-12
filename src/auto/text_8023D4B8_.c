@@ -656,18 +656,18 @@ void fn_8023E0DC(void *table, int row, int arg2) {
     }
 }
 
-void clearUITableRow(void *arg0, int arg1) {
+/* Clear a UITable row: for every column of the row, rewrite the cell with tag 0 (unselected). */ void clearUITableRow(void *table, int row) {
     /* Clear all entries in a table row by writing a 0 flag/value to each column slot. */
-    int var_r31;
-    if (arg1 < 0) {
+    int column;
+    if (row < 0) {
         return;
     }
-    if (arg1 >= *(int *)((char *)arg0 + 8)) {
+    if (row >= *(int *)((char *)table + 8)) {
         return;
     }
-    var_r31 = *(int *)((char *)arg0 + 4);
-    while (var_r31-- > 0) {
-        UITable_WriteCell(arg0, arg1, var_r31, UITable_ReadCellText(arg0, arg1, var_r31, 0), 0);
+    column = *(int *)((char *)table + 4);
+    while (column-- > 0) {
+        UITable_WriteCell(table, row, column, UITable_ReadCellText(table, row, column, 0), 0);
     }
 }
 
