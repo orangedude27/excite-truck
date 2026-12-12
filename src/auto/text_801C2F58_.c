@@ -1728,7 +1728,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
 }
 #pragma pop
 /* Return the index of the active player/object (0 <= i < lbl_8055E804, gNumPlayers) whose position vector at +0x60 is within squared distance 2.25 of arg0, or -1 if none. */
-s32 fn_801C6C28(Vec *arg0) {
+s32 findNearestObjectIndex(Vec *arg0) {
     register float distanceThresholdSq = 2.25f;
     s32 foundIndex = -1;
     s32 playerIndex = 0;
@@ -1768,7 +1768,7 @@ void fn_801C6CBC(void) {
 #define debugTextBuffer consoleLine
 #define debugTextFormat lbl_8055AA4C
 #define debugRefPosition lbl_80438268
-#define Debug_FindNearestIndex fn_801C6C28
+#define Debug_FindNearestIndex findNearestObjectIndex
 
     sprintf(debugTextBuffer, debugTextFormat, debugTextBuffer, Debug_FindNearestIndex(&debugRefPosition));
 
