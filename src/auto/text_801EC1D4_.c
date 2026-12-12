@@ -773,25 +773,25 @@ void drawVehicleParts(void *vehicleRender) {
 #pragma pop
 
 /* Updates 4 per-slot records for this object when the owner's selected entry matches the current one. */
-void drawVehicleWheels(void *arg0) {
-    long offset;
-    char *current;
-    long flagIsCurrent;
+/* Draw this vehicle's four wheels: apply the owner's draw scale (fn_801ECC70), then for each of the 4 wheel handles at +0x4D4 submit the detached-wheel instance from the record at *(vehicle+0x3C) + i*0x6C, flagged with whether the vehicle is the player's car. */ void drawVehicleWheels(void *vehicle) {
+    long recordOffset;
+    char *wheelHandlePtr;
+    long isPlayerCar;
     long i;
-    char *recordPtr;
+    char *record;
 
     ((void (*)(void))fn_801ECC70)();
-    flagIsCurrent = *(long *)((char *)arg0 + 0x40) == GetPlayerCarIndex(-1);
+    isPlayerCar = *(long *)((char *)vehicle + 0x40) == GetPlayerCarIndex(-1);
     i = 0;
-    current = (char *)arg0;
-    offset = 0;
+    wheelHandlePtr = (char *)vehicle;
+    recordOffset = 0;
     do {
-        recordPtr = (char *)*(void **)((char *)arg0 + 0x3C) + offset;
-        fn_801F131C(*(void **)(current + 0x4D4), flagIsCurrent, recordPtr,
-                    *(float *)(recordPtr + 0xB0));
+        record = (char *)*(void **)((char *)vehicle + 0x3C) + recordOffset;
+        fn_801F131C(*(void **)(wheelHandlePtr + 0x4D4), isPlayerCar, record,
+                    *(float *)(record + 0xB0));
         i++;
-        offset += 0x6C;
-        current += 4;
+        recordOffset += 0x6C;
+        wheelHandlePtr += 4;
     } while (i < 4);
 }
 
