@@ -278,13 +278,13 @@ extern void* GetMixerDevice(void);
 extern void GetSelectedMixerDevice(void);
 extern char sInvalidSoundClassName[];
 /* Returns the name for the given sound class index, or "<invalid>" if out of range. */
-extern "C" void *getSoundClassName(int soundClass) {
+/* Return the name of sound class `soundClass` from the 10-entry sound class name table, or "<invalid>" when the index is out of range. */ extern "C" void *getSoundClassName(int soundClassIndex) {
     struct SoundClassNameTable {
         int name[10];
     };
     struct SoundClassNameTable table = *(struct SoundClassNameTable *)&sSoundClassNames;
-    if (soundClass < 10)
-        return (void *)table.name[soundClass];
+    if (soundClassIndex < 10)
+        return (void *)table.name[soundClassIndex];
     return sInvalidSoundClassName;
 }
 
