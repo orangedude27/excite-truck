@@ -75,7 +75,7 @@ typedef void *FN_801F6A08_RETURN;
 extern FN_801F6A08_RETURN destroyClothGroup(void *, int);
 extern void addFabricEntry();
 extern void *initUniformClothGroup(void *);
-extern void *fn_801F6D20(void *);
+extern void *initNonUniformClothGroup(void *);
 extern void *fn_801F7090(void *);
 /* Allocate and initialize the three global cloth system pools/buffers and clear their state pointers. */
 void initClothSystems(void) {
@@ -90,7 +90,7 @@ void initClothSystems(void) {
 
     allocated = operatorNew(0x2A4, poolData + 0x5C);
     if (allocated != 0) {
-        allocated = fn_801F6D20(allocated);
+        allocated = initNonUniformClothGroup(allocated);
     }
     gNonUniformClothGroup = allocated;
 
@@ -1373,7 +1373,7 @@ extern "C" void addUniformFabric(void *group, int setup, int textureName, void *
 #pragma cplusplus reset
 #pragma dont_inline off
 
-void *fn_801F6D20(void *pool) {
+void *initNonUniformClothGroup(void *pool) {
     /* Zero the 0x2A4-byte cloth pool (0x54-byte entries) and clear its
      * entry count at +0x2A0; returns the pool pointer. */
     int zeroBytes = 0x2A0;
