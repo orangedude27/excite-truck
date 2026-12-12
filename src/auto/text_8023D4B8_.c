@@ -575,7 +575,6 @@ int fn_8023DFD4(void) {
 #define gControlTable lbl_8055F190
 #define gCursorRow lbl_8055F194
 #define UITable_ClearRow clearUITableRow  /* writes tag 0 into every cell of a row */
-#define UITable_SelectRow fn_8023E0DC /* writes tag 1 into every cell of a row */
     struct UITable {
         char *text;   /* 0x00 every cell's string */
         int columns;  /* 0x04 */
@@ -588,11 +587,10 @@ int fn_8023DFD4(void) {
     rowsUsed = ((struct UITable *)gControlTable)->rowsUsed;
     previous = (rowsUsed + gCursorRow - 1) % rowsUsed;
     gCursorRow = previous;
-    UITable_SelectRow(gControlTable, previous, rowsUsed);
+    fn_8023E0DC(gControlTable, previous, rowsUsed);
 #undef gControlTable
 #undef gCursorRow
 #undef UITable_ClearRow
-#undef UITable_SelectRow
     return 0;
 }
 
