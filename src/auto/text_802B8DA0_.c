@@ -936,7 +936,7 @@ void destroyTreeShadowListPool(void* poolSlot) {
 
 /* Destroy the roadobject[] record pool (*poolSlot, e.g. gRoadObjectPool),
  * freeing its 0x10-byte-cookie-prefixed record array and the pool header itself. */
-void destroyRoadObjectPool(void* poolSlot) {
+/* Destroy the roadobject record pool at *poolSlot: free its record array and header, then null the slot. */ void destroyRoadObjectPool(void* poolSlot) {
     RoadObjectPool* pool = *(RoadObjectPool**)poolSlot;
     if (pool != NULL) {
         if (pool != NULL) {
