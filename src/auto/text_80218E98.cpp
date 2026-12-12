@@ -379,7 +379,7 @@ extern "C" f32 getFrameDeltaTime(void);
 extern "C" f32 lbl_80563504;
 extern "C" f32 lbl_80563510;
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
-extern "C" void fn_8021D61C(void *);
+extern "C" void refreshChoiceListWidget(void *);
 extern "C" u8 memoryCardResourceVTable[];
 extern "C" char sUnknownOptionText;
 extern "C" int sprintf(char *, const char *, ...);
@@ -3249,7 +3249,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     }
 
     addWidgetNotifyData(obj, 0, (void *)selectedIndexPtr, 4);
-    fn_8021D61C(obj);
+    refreshChoiceListWidget(obj);
     *(s32 *)((u8 *)obj + 0x2BC) = 0;
     *(s32 *)((u8 *)obj + 0x2C0) = packCellId(left, top);
     return obj;
@@ -3354,7 +3354,7 @@ struct OptionWidget {
     s32 rightX;      /* 0x260: screen x of the right arrow */
     s32 arrowY;      /* 0x264: their screen y */
     u8 _268[0x2B8 - 0x268];
-    char **options;  /* 0x2B8: the option strings (fn_8021D61C copies the current one) */
+    char **options;  /* 0x2B8: the option strings (refreshChoiceListWidget copies the current one) */
     s32 *selectedId; /* 0x2BC: id the screen selects now; 0 while unlinked */
     s32 id;          /* 0x2C0: this widget's own id */
 };
@@ -3440,12 +3440,12 @@ extern "C" void fn_8021D614(void *widget, s32 x, s32 y) {
 }
 
 extern "C" void fn_8021D618(void) {
-    /* Argument-forwarding thunk: tail-branch to fn_8021D61C (refresh the selected
+    /* Argument-forwarding thunk: tail-branch to refreshChoiceListWidget (refresh the selected
        option string and layout). The no-argument call forwards r3 as the callee's `this`. */
-    ((void (*)(void))fn_8021D61C)();
+    ((void (*)(void))refreshChoiceListWidget)();
 }
 
-extern "C" void fn_8021D61C(void *self) {
+extern "C" void refreshChoiceListWidget(void *self) {
     /* Copies the currently selected option string into self+0x268 (or "???" if out of range), refreshes layout, and sets a dirty flag. */
     s32 index = *(s32 *)*(s32 **)((u8 *)self + 0x254);
     if (index >= 0 && index < *(s32 *)((u8 *)self + 0x258)) {
