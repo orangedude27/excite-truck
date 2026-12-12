@@ -9,7 +9,7 @@ extern void *operatorNew(unsigned int, void *);
 extern void *operatorNewArray(s32, void *);
 extern void initLocalizedMessage(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
-extern char sChassisListName[], lbl_80344384[], lbl_80344690[];
+extern char sChassisListName[], sChassisListVtable[], lbl_80344690[];
 extern unsigned char emptyString;
 extern unsigned int cacheGeneration;
 extern unsigned char *getUnlockableValue(unsigned char *);
@@ -1333,7 +1333,7 @@ void *constructChassisList(s32 count) {
     /* Allocate and initialize a chassis list: object storage, per-chassis entries, and event path subobject. */
     list = operatorNew(0x20, sChassisListName);
     if (list != 0) {
-        *(void **)list = lbl_80344384;
+        *(void **)list = sChassisListVtable;
         elements = operatorNewArray(count * 0x48, &lbl_8055C0E0);
         *(void **)((u8 *)list + 4) = elements;
         *(s32 *)((u8 *)list + 0xC) = count;
@@ -2482,7 +2482,7 @@ extern void initLocalizedMessage(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern char lbl_8055C0E0[];
-extern char sChassisListName[], lbl_80344384[], lbl_80344690[], lbl_803443B0[];
+extern char sChassisListName[], sChassisListVtable[], lbl_80344690[], lbl_803443B0[];
 typedef struct InitTail {
     u8 f0[0x28];
     u8 b28;
@@ -2822,12 +2822,12 @@ s32 fn_80252238(void *object, s32 inputCode) {
 
 #pragma push
 #pragma opt_common_subs off
-// ChassisList's deleting destructor (vtable lbl_80344384 slot 0, allocation tag "ChassisList").
+// ChassisList's deleting destructor (vtable sChassisListVtable slot 0, allocation tag "ChassisList").
 // Releases the chassis record array and, when deleteFlags > 0, the list object itself.
 void *fn_802522A8(void *arg0, s32 deleteFlags) {
     // ChassisList, 0x20 bytes; built by constructChassisList().
     struct ChassisList {
-        void *vptr;       // +0x00 vtable lbl_80344384
+        void *vptr;       // +0x00 vtable sChassisListVtable
         void *records;    // +0x04 chassis records, 0x48 bytes each
         s32 count;        // +0x08 records in use
         s32 capacity;     // +0x0C records allocated
