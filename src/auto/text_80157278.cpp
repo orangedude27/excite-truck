@@ -4653,15 +4653,15 @@ extern "C" void broadcastValueToTrackers(ArrayTracker* group, s32 value) {
         index += 1;
     }
 }
-extern "C" void broadcastEventToEntries(void *container, s32 arg) {
-    s32 offset = 0;
-    s32 index = 0;
+/* Hands one event value to every entry of a container's array (+4 array pointer, +8 count) through virtual slot v6. */ extern "C" void broadcastEventToEntries(void *entryList, s32 eventValue) {
+    s32 entryOffset = 0;
+    s32 entryIndex = 0;
     /* Dispatch virtual slot v6 to each entry in the container's array (+4 array ptr, +8 count). */
-    while (index < *(s32 *)((char *)container + 8)) {
-        Unk8015EA24V *entry = *(Unk8015EA24V **)((char *)*(void **)((char *)container + 4) + offset);
-        entry->v6(arg);
-        offset += 4;
-        index += 1;
+    while (entryIndex < *(s32 *)((char *)entryList + 8)) {
+        Unk8015EA24V *entry = *(Unk8015EA24V **)((char *)*(void **)((char *)entryList + 4) + entryOffset);
+        entry->v6(eventValue);
+        entryOffset += 4;
+        entryIndex += 1;
     }
 }
 
