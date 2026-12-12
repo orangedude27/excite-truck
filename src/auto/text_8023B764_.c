@@ -218,7 +218,7 @@ void MSingle_RefreshDrivers(void) {
 
 #pragma dont_inline on
 /* Runs the multiplayer event selection and race loop: repeatedly prompts for an event (MEvent_SelectMultiplayer), runs truck selection (MRoll_SelectTrucks), and if not canceled refreshes driver slots and executes the event (MSingle_DoEvent). */
-void runMultiplayerEventLoop(void) {
+/* Multiplayer event loop: prompt for an event, run truck selection, then refresh drivers and run the event unless canceled. */ void runMultiplayerEventLoop(void) {
     s32 cupIndex;
     s32 eventIndex;
     s32 mirrorMode;
