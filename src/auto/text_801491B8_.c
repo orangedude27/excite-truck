@@ -2906,7 +2906,7 @@ s32 fn_8014EFC0(s32 object, s32 deleteFlag) {
 }
 
 extern s32 fn_8014F088(s32, s32);
-void *fn_8014F000(void *object, int deleteFlag) {
+void *destroyTextEntryPool(void *object, int deleteFlag) {
     /* Destructor-like cleanup for an object with an embedded array at +0x10:
      * destroy array elements via __array_delete(..., fn_8014F088, 0xF8, 0x10),
      * clear the tracked fields at +4/+8/+C, and optionally free the object. */
