@@ -138,7 +138,7 @@ static inline void RestoreMenuFlag(int* saved) {
 }
 DECL_SECTION(".sdata") extern int lbl_80558900;
 DECL_SECTION(".sdata2") extern const f32 lbl_80560100;
-extern void fn_800125C4(void);
+extern void advanceProgressMessage(void);
 extern void resetProgressStateBlock(void);
 extern int getEveRecordCount(void);
 extern void initDriverVehicleData(void);
@@ -316,9 +316,9 @@ extern int fn_80028F94(char*, const char*, int);
     fn_80232230();
     buildLeagueTables();
     initDriverVehicleData();
-    fn_800125C4();
+    advanceProgressMessage();
     PumpSystemTasks();
-    fn_800125C4();
+    advanceProgressMessage();
     PumpSystemTasks();
     initWhiteTextureAndSphereModel();
     fn_80007F40();

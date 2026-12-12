@@ -7,7 +7,7 @@ extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_80128314(s32);
 extern "C" void initSimpleHeap(void);
 extern "C" void queueAndWaitForResourceSet(const char *);
-extern "C" void fn_800125C4(void);
+extern "C" void advanceProgressMessage(void);
 extern "C" void fn_800125D4(const char *, s32);
 extern "C" void startUIMusic(void);
 extern "C" void loadUiFont(void);
@@ -318,7 +318,7 @@ extern "C" void fn_80211690(s32 arg0) {
     lbl_8055EF08 = 1;
     if (isZero == 0) {
         queueAndWaitForResourceSet(base + 0x128);
-        if (notZero != 0) fn_800125C4();
+        if (notZero != 0) advanceProgressMessage();
     }
     startUIMusic();
     if (isZero == 0) loadUiFont();

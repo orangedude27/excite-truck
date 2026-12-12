@@ -110,7 +110,7 @@ void updateProgressMessage(const char *arg0, float farg0) {
 
 /* Advance the progress message: set its text to "ProgressUpdate" (lbl_802FC600)
    and add 100.0f (lbl_80560350) to its accumulated progress. */
-void fn_800125C4(void) {
+void advanceProgressMessage(void) {
     ((void(*)(const char *, float))updateProgressMessage)(lbl_802FC600, lbl_80560350);
 }
 
