@@ -852,7 +852,7 @@ s32 findNextHitAbove(void *records, s32 startIndex, f32 threshold) {
 }
 #pragma scheduling on
 /* Finds the previous entry index < startIndex in an array of 8-byte records {f32 value, s32 type} whose value is > threshold, stopping at type 2 or returning a type-1 candidate; returns -1 if none. */
-s32 fn_8015FAB8(s32 *records, s32 startIndex, f32 threshold) {
+s32 findPrevHitAbove(s32 *records, s32 startIndex, f32 threshold) {
     s32 result = -1;
     s32 i;
     if (records[startIndex * 2 + 1] != 2) {
@@ -1038,7 +1038,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             t31 = t3 + 0x20;
             if (table[t31].x < lim) {
                 t26 = findNextHitAbove(table, t31, lim);
-                t27 = fn_8015FAB8((s32 *)table, t31, lim);
+                t27 = findPrevHitAbove((s32 *)table, t31, lim);
                 if ((t26 >= 0) && ((t27 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) < t29)))) {
                     fv = (f32)t26;
                     fv = lbl_8055E2A4 * fv;
