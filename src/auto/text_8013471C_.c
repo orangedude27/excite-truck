@@ -197,7 +197,7 @@ extern void fn_801378D0(void);
 extern void __AXDSPInitCallback_80134770(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_8013490C(void) {
+void shutdownAiCarInfo(void) {
     register void **entries;
     register s32 index;
     register s32 zero;

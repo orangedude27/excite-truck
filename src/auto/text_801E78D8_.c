@@ -221,7 +221,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_8001255C(const char *, float);
     extern void fn_801766C4(void);
     extern void fn_802878A8(void);
-    extern void fn_8013490C(void);
+    extern void shutdownAiCarInfo(void);
     extern void fn_80265D90(void);
     extern void fn_801F4D64(void);
     extern void fn_801E9BE4(void);
@@ -276,7 +276,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801766C4();
     fn_8001255C(&MSG_EFX_END, PROGRESS_STEP);
     fn_802878A8();
-    fn_8013490C();
+    shutdownAiCarInfo();
     fn_80265D90();
     fn_801F4D64();
     fn_801E9BE4();

@@ -447,7 +447,7 @@ extern float defaultSkillRange;
 
 void fn_8013B56C(void) {
     /* Clear the flag raised by buildAiSkillSpeedTable when it builds the AI skill/speed table;
-       called during subsystem teardown (fn_8013490C). */
+       called during subsystem teardown (shutdownAiCarInfo). */
     lbl_8055E160 = 0;
 }
 
