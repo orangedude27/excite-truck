@@ -638,7 +638,7 @@ int fn_802BA580(int, float *, float);
 /* Find a tree by name in the loaded tree list: its entries are TREE_ENTRY_SIZE
    bytes each and start with the tree's name. Returns the entry, or 0 when the
    list holds no tree of that name. */
-void *findTreeByName(void *treeList, const char *name) {
+/* Find a tree by name in the loaded tree list; returns its entry or 0. */ void *findTreeByName(void *treeList, const char *name) {
     unsigned int offset;
     unsigned int entryCount = ((struct TreeList *)treeList)->entryCount;
     char *entries;
