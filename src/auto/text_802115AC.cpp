@@ -69,7 +69,7 @@ extern "C" s32 lbl_8055EF34;
 extern "C" void fn_80127A24(void);
 extern "C" void *fn_8022E4C0(void *);
 extern "C" void *loadLayout(const void *);
-extern "C" void fn_80276D3C(void *, s32);
+extern "C" void setCurrentCameraFromEntry(void *, s32);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" s32 gxGetImageArt(char *);
@@ -88,7 +88,7 @@ extern "C" void *lbl_8055EF44;
 extern "C" void *lbl_8055EF38;
 extern "C" void *fn_8022E4C0(void *);
 extern "C" void *loadLayout(const void *);
-extern "C" void fn_80276D3C(void *, s32);
+extern "C" void setCurrentCameraFromEntry(void *, s32);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" s32 gxGetImageArt(char *);
@@ -1527,7 +1527,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     *(void **)((u8 *)arg1 + 0x10) = NULL;
     if ((s8)((u8 *)node)[0x25] != 0) {
         if (lbl_8055EF40 == 0) {
-            fn_80276D3C((u8 *)node + 0x28, 1);
+            setCurrentCameraFromEntry((u8 *)node + 0x28, 1);
         } else {
             Abend_Log((const char *)(base + 0x694), (const char *)((u8 *)node + 0x28));
         }

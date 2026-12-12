@@ -566,7 +566,7 @@ void setCurrentCameraByName(char *name, int blend) {
     }
 }
 
-void fn_80276D3C(int unused, int mode) {
+void setCurrentCameraFromEntry(int unused, int mode) {
     /* Dispatch to either initialize/copy a 0x48-byte entry or apply a transformed setup. */
     unsigned char transformParams[0x38];
     float scale;
