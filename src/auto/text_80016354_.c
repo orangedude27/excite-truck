@@ -169,7 +169,7 @@ void *fn_800165DC(int id) {
     return (void *)getVehicleByIndex(*(int *)((char *)findCarDefById(id) + 0x4C));
 }
 
-int fn_80016604(const char *name) {
+int countVehiclesByName(const char *name) {
     /* Count entries in gVehicleInfoList (0xA8-byte stride) whose name at +0x2C matches (case-insensitive). */
     int offset = 0, count = 0, i = 0;
     while (i < (int)gVehicleInfoCount) {

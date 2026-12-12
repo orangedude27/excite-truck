@@ -55,7 +55,7 @@ extern int fn_80019714(void);
 extern int getMaxExcitePoints(void);
 extern Ent_8027DB40 *getUnlockableEntry(int);
 extern int getUnlockableCount(void);
-extern int fn_80016604(int);
+extern int countVehiclesByName(int);
 extern int *findRecordByName(int, int);
 extern int fn_80018FA8(int);
 extern int isUnlockableWithinLimits(int);
@@ -607,7 +607,7 @@ extern "C" void *createRecordCollection(int arg0)
   for (i = 0; i < getUnlockableCount(); i++)
   {
     e = getUnlockableEntry(i);
-    if ((((((filtered & 0xFF) == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))
+    if ((((((filtered & 0xFF) == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (countVehiclesByName(e->id) > 0))
     {
       cnt++;
     }
@@ -626,7 +626,7 @@ extern "C" void *createRecordCollection(int arg0)
   for (i = 0; i < getUnlockableCount(); i++)
   {
     e = getUnlockableEntry(i);
-    if (((((filtered == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (fn_80016604(e->id) > 0))
+    if (((((filtered == 0) || (e->val <= limit)) && (e != 0)) && (stricmp(e->name, lbl_8055C794) == 0)) && (countVehiclesByName(e->id) > 0))
     {
       info = findRecordByName(e->id, 0);
       bit1 = 1;
