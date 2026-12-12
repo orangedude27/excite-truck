@@ -1280,7 +1280,7 @@ extern "C" void swapArchiveEndian(void *unused, unsigned char *p)
   p[0x6fe] = __repair_a8_1;
 }
 #pragma pop
-extern "C" void fn_801FE708(void *container, void *entry) {
+extern "C" void addPathSpawnEntry(void *container, void *entry) {
 #define hermitePathLimitMsg lbl_8033B654
     /* Append a path entry (at entry+0x2C) to the container, filling slot fields; max 4 entries. */
     char *pathData = (char *)entry + 0x2C;
@@ -1629,7 +1629,7 @@ extern "C" void fn_801FEFBC(void *self) {
  * the deleting destructor fn_801FEFC8 and the empty complete destructor
  * fn_801FEFC4) of the drone-holder class that owns the DroneManager entry point
  * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
- * adder (fn_801FE708, vtable lbl_8033B760 slot 0x10); this variant takes no
+ * adder (addPathSpawnEntry, vtable lbl_8033B760 slot 0x10); this variant takes no
  * entries, so the handler does nothing. */
 extern "C" void fn_801FEFC0(void) {
 
@@ -1661,7 +1661,7 @@ extern "C" void *fn_801FF11C(void *object, int shouldDelete) {
     return object;
 }
 /* No-op virtual method (vtable lbl_8033B760, slot 0x20) of the path-holder class
- * whose slot 0x10 is the path-entry adder fn_801FE708.  The two drone-holder
+ * whose slot 0x10 is the path-entry adder addPathSpawnEntry.  The two drone-holder
  * classes implement this slot as the pool-reset forwarder to the DroneManager
  * at +4 (fn_801FEF90 / fn_801FF0E4); this variant owns no manager, so the
  * handler does nothing. */
