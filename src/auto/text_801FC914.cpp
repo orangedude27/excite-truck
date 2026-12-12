@@ -130,7 +130,7 @@ void addPathObjectToPool(void*, void*);
 float readFrameTime(void);
 extern float s_floatEpsilon;
 void fn_801FF6FC(void*, float);
-void fn_801FF3AC(void*, float);
+void updatePathPools(void*, float);
     float fabs(float);
     void fn_801FF770(void*);
           void* fn_801FCED8(void*, int);
@@ -700,20 +700,19 @@ extern "C" void fn_801FD320(void *arg0, float t)
 extern "C" void fn_801FD3F0(void *arg0, float farg0)
 {
   char *obj = (char *) arg0;
-  char **slot = *((char ***) (obj + 4));
   float old_pos = *((float *) (obj + 0x40));
   int index = *((int *) (obj + 0x3C));
+  char **slot = *((char ***) (obj + 4));
   float pos = old_pos + farg0;
   char *track = *((char * volatile *) slot);
   int count = *((int *) (track + 0x6D0));
   char *node = track + (((count + index) % count) * 0x24) + 0x10;
   float length = *((float *) (node + 0x20));
-  float step = length * pos;
+  float step = pos * length;
+  int temp;
   if (step < 1.0f)
   {
-    float *temp;
-    temp = (float *) (obj + 0x40);
-    *temp = pos;
+    *((float *) (obj + 0x40)) = pos;
   }
   else
   {
@@ -731,7 +730,8 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
     *((int *) (obj + 0x3C)) = index;
     char *track2 = *((char * volatile *) slot);
     int count2 = *((int *) (track2 + 0x6D0));
-    node = track2 + (((count2 + index) % count2) * 0x24) + 0x10;
+    temp = count2 + index;
+    node = track2 + ((temp % count2) * 0x24) + 0x10;
     *((float *) (obj + 0x44)) = old54;
     *((float *) (obj + 0x48)) = old58;
     *((float *) (obj + 0x4C)) = old5c;
@@ -751,8 +751,8 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
   }
   char *call_track = **((char ** volatile *) (obj + 4));
   int call_index = *((int *) (obj + 0x3C));
-  int call_count = *((int *) (call_track + 0x6D0));
   char *call_nodes = call_track + 0x10;
+  int call_count = *((int *) (call_track + 0x6D0));
   int base2 = call_count + call_index;
   char *prev = call_nodes + (((base2 - 1) % call_count) * 0x24);
   char *next = call_nodes + (((base2 + 1) % call_count) * 0x24);
@@ -1674,7 +1674,7 @@ extern "C" void fn_801FF16C(void *obj) {
     /* Apply the current delta (if nonzero) to the subobject at offset 0xE08. */
     float value = readFrameTime();
     if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
-        fn_801FF3AC((char *)obj + 0xE08, value);
+        updatePathPools((char *)obj + 0xE08, value);
     }
 }
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
@@ -1739,7 +1739,7 @@ extern "C" void* fn_801FF364(void* pool, int shouldFree) {
     return pool;
 }
 
-extern "C" void fn_801FF3AC(void* container, float arg) {
+extern "C" void updatePathPools(void* container, float arg) {
     /* Update each of the container's 0x58-sized entries (count at +0x2C0). */
     char* entry = (char*)container;
     int i = 0;
