@@ -10,7 +10,7 @@ extern int leagueNameTruck;           /* "Truck" */
 extern int leagueNameDirt;           /* "Dirt" */
 extern char leagueNameModified[];        /* "Modified" */
 extern char lbl_8032BEE4[];        /* "AIDriver: league not set!" */
-extern char lbl_8032BECC[];        /* "driver: bad league %d" */
+extern char badLeaguePanicMsg[];        /* "driver: bad league %d" */
 extern void fn_80128668(void*);    /* free */
 extern void Abend_Panic(const char *, ...); /* debug/log print */
 extern int getRecordEntryCount(void);
@@ -41,7 +41,7 @@ char *leagueNameForId(int league) {
             return (char *)&leagueNameDirt;
         default:
             badLeague = league;
-            Abend_Panic(lbl_8032BECC, badLeague);
+            Abend_Panic(badLeaguePanicMsg, badLeague);
             return (char *)0;
     }
 }
