@@ -12,7 +12,7 @@ extern void fn_802C2B78(f32, f32, f32);
 extern f32 gCachedFovRadians;
 extern f32 lbl_80562E38;
 extern f32 lbl_80562E3C;
-extern f32 lbl_80562E40;
+extern f32 fixedNearPlane;
 extern f32 lbl_80562E44;
 extern f32 lbl_80562E48;
 extern f32 lbl_80562E4C;
@@ -45,7 +45,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
         setCameraProjection(nearPlane, fn_801E8894(playerIndex), fov);
         return;
     }
-    setCameraProjection(lbl_80562E40, lbl_80562E44, gCachedFovRadians);
+    setCameraProjection(fixedNearPlane, lbl_80562E44, gCachedFovRadians);
 }
 void fn_801EA28C(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
@@ -61,7 +61,7 @@ void fn_801EA28C(s32 playerIndex, f32 fov) {
 /* Recompute the derived scale, then refresh the projection/FOV view parameters with the fixed near/far/fov constants. */
 void fn_801EA2E8(void) {
     fn_801EA1FC();
-    setCameraProjection(lbl_80562E40, lbl_80562E48, lbl_80562E4C);
+    setCameraProjection(fixedNearPlane, lbl_80562E48, lbl_80562E4C);
 }
 void fn_801EA318(void) {
     /* Empty stub (returns immediately). */
@@ -83,7 +83,7 @@ void fn_801EA31C(s32 *idPtr) {
     *(f32 *)lbl_8055EB60 = defaultScale;
     fn_8026A54C(defaultScale);
     modeFlag = (unsigned int)__cntlzw(fn_80012954(*idPtr) - 2) >> 5;
-    nearPlane = lbl_80562E40;
+    nearPlane = fixedNearPlane;
     farPlane = *(f32 *)lbl_8055EB60;
     fovAngle = lbl_80562E54;
     ((signed char *)lbl_8055EB60)[4] = (signed char)modeFlag;
