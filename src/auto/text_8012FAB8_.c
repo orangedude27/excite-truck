@@ -554,7 +554,7 @@ void formatGroupedInt(char *dst, int size, int value) {
  * text, or "???" (lbl_80559B00) when it has no entry for the key.  The copy
  * stops at the string's NUL; a buffer too small for it gets its last byte
  * turned into the NUL, so the text is cut short rather than running past it. */
-void fn_801308F8(char *dst, int size, int score) {
+void formatScoreText(char *dst, int size, int score) {
     char *src;
     unsigned char c;
     if (score < 1000)

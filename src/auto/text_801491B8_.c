@@ -35,7 +35,7 @@ extern s32 isNearlyZero(f32);
 extern int drawEntryText();
 extern u8 *__AXGetStackHead();
 extern void formatGroupedInt(void *, s32, s32);
-extern void fn_801308F8(void *, s32, s32);
+extern void formatScoreText(void *, s32, s32);
 extern u8 *getOrdinalText(s32);
 extern u8 *getLocalizedText(void *);
 extern void startArtAnim(s32, s32);
@@ -606,7 +606,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     endValue = *(s32 *)(params + 0x24);
     valueDelta = endValue - startValue;
     formatGroupedInt(self + 0x59, 0x14, valueDelta);
-    fn_801308F8(self + 0x6D, 0x14, endValue);
+    formatScoreText(self + 0x6D, 0x14, endValue);
     {
         s32 value = *(s32 *)(params + 0x1C);
         boundedSprintf(self + 0x225, 0x14, value != 0 ? lbl_80559F04 : lbl_80559F08, value);
