@@ -91,25 +91,25 @@ void *fn_802C110C(int treeIndex) {
 #undef sTreeClassNotFoundFmt
 }
 #pragma scheduling on
-void returnTreeHitPose(void *node) {
+/* Copies a hit node's cached pose to its target tree node, publishes the target in the tree list, and clears the link. */ void returnTreeHitPose(void *hitNode) {
     /* Copy this node's cached data to its target node, update the target table entry, and clear the link. */
     struct Pair { int a; int b; };
-    int *src = (int *)node;
-    int *dst = (int *)src[1];
-    struct Pair *srcPairs = (struct Pair *)src;
-    struct Pair *dstPairs = (struct Pair *)dst;
-    if (dst == 0) {
+    int *cachedNode = (int *)hitNode;
+    int *targetNode = (int *)cachedNode[1];
+    struct Pair *srcPairs = (struct Pair *)cachedNode;
+    struct Pair *dstPairs = (struct Pair *)targetNode;
+    if (targetNode == 0) {
         return;
     }
     dstPairs[0] = srcPairs[1];
     dstPairs[1] = srcPairs[2];
     dstPairs[2] = srcPairs[3];
     dstPairs[3] = srcPairs[4];
-    dst[8] = src[10];
-    *(struct Pair *)(dst + 9) = *(struct Pair *)(src + 11);
-    dst[11] = src[13];
-    ((int **)gTreeList)[src[0]] = (int *)src[1];
-    src[1] = 0;
+    targetNode[8] = cachedNode[10];
+    *(struct Pair *)(targetNode + 9) = *(struct Pair *)(cachedNode + 11);
+    targetNode[11] = cachedNode[13];
+    ((int **)gTreeList)[cachedNode[0]] = (int *)cachedNode[1];
+    cachedNode[1] = 0;
 }
 #pragma scheduling invalid_target
 /* Return the next tree hit record slot, initializing it before use. */
