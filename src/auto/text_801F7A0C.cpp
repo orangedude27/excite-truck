@@ -363,7 +363,7 @@ struct F9List {
 
 #pragma dont_inline on
 /* Model-draw gate consulted by the batched GOB draw passes; always open, so every eligible node may be submitted. */
-extern "C" u32 fn_801F7A0C(void) { return 1; }
+extern "C" u32 canSubmitStaticModels(void) { return 1; }
 
 extern "C" void PSVECCrossProduct(const f32 *, f32 *);
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
@@ -2279,7 +2279,7 @@ extern "C" void fn_80203FF8(void);
 }
 #pragma pop
 extern "C" void drawAnimNodeModel(s32, void *);
-extern "C" u32 fn_801F7A0C(void);
+extern "C" u32 canSubmitStaticModels(void);
 extern "C" void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
 extern "C" void *staticGobListDrawLast;
 extern "C" void *sStageAnimList;
@@ -2293,14 +2293,14 @@ extern "C" u8 lbl_8055EC40;
     while (gobNode != 0) {
         if (*((u8 *)gobNode + 0x41) == 0 &&
             *((u8 *)gobNode + 0x40) != 0 &&
-            fn_801F7A0C() != 0) {
+            canSubmitStaticModels() != 0) {
             MRModel_SubmitInstanceAt(*(s32 *)gobNode, *(void **)((u8 *)gobNode + 0x34) ? *(void **)((u8 *)gobNode + 0x34) : (u8 *)gobNode + 4, -1, -0xF);
         }
         gobNode = *(void **)((u8 *)gobNode + 0x44);
     }
     animNode = sStageAnimList;
     while (animNode != 0) {
-        if (fn_801F7A0C() != 0 &&
+        if (canSubmitStaticModels() != 0 &&
             *(u8 *)((u8 *)animNode + 0x58) == *((u8 *)&lbl_8055EC40 + 1)) {
             drawAnimNodeModel(*(s32 *)((u8 *)animNode + 0x30), animNode);
         }
@@ -2350,7 +2350,7 @@ struct BatchedGob {
     ModelBeginBatch();
     BatchedGob *node = (BatchedGob *)GOB_DRAW_LIST;
     while (node != 0) {
-        if (node->batchDraw != 0 && fn_801F7A0C() != 0) {
+        if (node->batchDraw != 0 && canSubmitStaticModels() != 0) {
             ModelDraw(node->gobId, node->world, -1, GOB_GROUP_MASK);
         }
         node = node->next;
@@ -2364,7 +2364,7 @@ struct BatchedGob {
 /* submitStaticGobModels - walk the staticGobList node list and submit each active, non-batched GOB node's model for plain drawing (view-culled). */ extern "C" void submitStaticGobModels(void) {
     StaticGob *node = (StaticGob *)staticGobList;
     while (node != 0) {
-        if (node->flag41 == 0 && node->flag40 != 0 && fn_801F7A0C() != 0) {
+        if (node->flag41 == 0 && node->flag40 != 0 && canSubmitStaticModels() != 0) {
             MRModel_SubmitInstanceAt(node->modelId, node->worldOverride != 0 ? node->worldOverride : node->world, -1, GOB_GROUP_MASK);
         }
         node = node->next;
@@ -2385,7 +2385,7 @@ extern "C" void drawBatchedStaticGobs(void) {
     ModelBeginBatch();
     StaticGob *node = (StaticGob *)staticGobList;
     while (node != 0) {
-        if (node->flag41 != 0 && node->flag40 != 0 && fn_801F7A0C() != 0) {
+        if (node->flag41 != 0 && node->flag40 != 0 && canSubmitStaticModels() != 0) {
             ModelDraw(node->modelId, node->worldOverride != 0 ? node->worldOverride : node->world, -1, GOB_GROUP_MASK);
         }
         node = node->next;
@@ -3508,10 +3508,10 @@ extern "C" void *destroyBatchedGob(BatchedGob *node, s32 shouldDelete) {
 
 /* Draw pass for one batched-GOB node outside the batched run: if the node is not
  * claimed by the batched pass (batchDraw clear) and the model system's draw gate
- * (fn_801F7A0C) allows it, submit its model instance at the world matrix the node
+ * (canSubmitStaticModels) allows it, submit its model instance at the world matrix the node
  * carries, keeping every draw group but the first four. */
 extern "C" void fn_801FC720(BatchedGob *node) {
-    if (node->batchDraw == 0 && fn_801F7A0C() != 0) {
+    if (node->batchDraw == 0 && canSubmitStaticModels() != 0) {
         ModelDraw(node->gobId, node->world, -1, GOB_GROUP_MASK);
     }
 }
