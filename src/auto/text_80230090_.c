@@ -5,7 +5,7 @@
 
 typedef struct { f32 a, b, c; s32 d; f32 e, f; } Pack6;
 
-extern u8 lbl_8055B998;
+extern u8 sUiAnimEnabled;
 extern f32 lbl_8055F02C;
 extern f32 lbl_8055F030;
 extern f32 lbl_80563610;
@@ -561,7 +561,7 @@ void updateUiAnimationClock(s32 useTickTime) {
 #pragma dont_inline on
 float getUiAnimPhase(long mode) {
     /* Compute a time-based value using tick count (mode 1) or the current time source, clamped by computeMirroredPhase. */
-    if (!lbl_8055B998) {
+    if (!sUiAnimEnabled) {
         return lbl_80563610;
     }
 
@@ -616,7 +616,7 @@ extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_8056366
 #pragma dont_inline reset
 /* Set the global flag that enables time-based value computation in getUiAnimPhase. */
 void fn_8023108C(u8 enabled) {
-    lbl_8055B998 = enabled;
+    sUiAnimEnabled = enabled;
 }
 
 extern s32 isWidescreenMode(void);
