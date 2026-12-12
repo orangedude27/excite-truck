@@ -574,7 +574,7 @@ void GXSetupThreeStageTevPipelineAlt(void) {
 #pragma scheduling invalid_target
 /* RealName: GXSetupOneStageKColorTevPipeline
  * TEV pipeline for the CPU-light pass when the light texture carries no extra
- * map: fn_802DC71C picks it (with fn_802DC62C) when that texture's S wrap is
+ * map: fn_802DC71C picks it (with validateCpuLightTex) when that texture's S wrap is
  * GX_REPEAT; GXSetupAltTextureTevPipeline is its two-stage twin for the extra-map case and
  * GXSetupModulateAddTevPipeline the variant used when the wrap is not GX_REPEAT.
  * One texture generator: texcoord 0 passes the vertex's texcoord0 through the
