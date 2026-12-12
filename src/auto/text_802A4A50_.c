@@ -217,7 +217,7 @@ extern "C" void initWeatherResources(void) {
     }
 }
 #pragma cplusplus reset
-void fn_802A4B90(void) {
+void shutdownWeatherResources(void) {
     /* Release tracked resources/handles and reset their globals to inactive sentinels. */
     s32 resource;
     resource = lbl_8055F898;
