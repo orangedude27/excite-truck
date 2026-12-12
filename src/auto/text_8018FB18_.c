@@ -1422,7 +1422,7 @@ extern "C" void fn_801B6660(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern "C" s32 fn_80191240(void *owner, s32 baseOffset) {
+extern "C" s32 queryChildrenTotalSize(void *owner, s32 baseOffset) {
     /* Query two child objects (at +0xC and +0x8) via virtual slot +0x20 to accumulate a size/offset; the second receives the running total, and the original base offset is removed from the final result. */
 #define childAt0C ownerField0C
 #define childAt8  ownerField8
