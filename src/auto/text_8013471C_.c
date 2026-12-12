@@ -249,11 +249,11 @@ void fn_80134998(void) {
  * "AI::AICarInfo" slots in aiCarInfoSlots (allocated by fn_8013477C, one per AI car,
  * holding its car/actor index and a reset flag), resets its entry in the global
  * "Proxer" object currentProxer (resetProxerCarEntry = fn_80136D20 update + zero its smoothed
- * values), runs the per-car hook fn_8013A200 (an empty stub) and sets the flag so the
+ * values), runs the per-car hook rearmAiCarProximityHook (an empty stub) and sets the flag so the
  * next flush (updateAIProximity) re-initializes that car again. */
 void rearmAiCarProximityRecords(void) {
     extern void resetProxerCarEntry(void *, s32);
-    extern void fn_8013A200(s32);
+    extern void rearmAiCarProximityHook(s32);
     struct AICarInfo { s32 carIndex; u8 needsReset; };
     struct AICarInfo **slots = (struct AICarInfo **)aiCarInfoSlots;
     struct AICarInfo *carInfo;
@@ -262,7 +262,7 @@ void rearmAiCarProximityRecords(void) {
         carInfo = *slots;
         if (carInfo != 0) {
             resetProxerCarEntry(currentProxer, carInfo->carIndex);
-            fn_8013A200(carInfo->carIndex);
+            rearmAiCarProximityHook(carInfo->carIndex);
             carInfo->needsReset = 1;
         }
         i++;

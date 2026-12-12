@@ -26,7 +26,7 @@ s32 fn_8013A1F8(void) {
 
 /* Per-AI-car hook run when a car's proximity record is re-armed after a restart
  * (rearmAiCarProximityRecords passes the car index): the shipped game leaves it empty. */
-void fn_8013A200(s32 carIndex) {
+void rearmAiCarProximityHook(s32 carIndex) {
 
 }
 
