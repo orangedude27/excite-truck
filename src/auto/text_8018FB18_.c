@@ -1329,7 +1329,7 @@ extern "C" void fn_80191064(void *hybrid) {
 
 #pragma cplusplus on
 /* Switches the Hybrid driver's active sub-driver at +0x10, notifying the previous driver (virtual slot 8) before detaching and the new driver (virtual slot 7) after attaching. */
-extern "C" void setHybridActiveDriver(int hybridDriver, int newDriver) {
+/* Switch the Hybrid's active sub-driver at +0x10: deactivate the old driver, attach the new one, then activate it. */ extern "C" void setHybridActiveDriver(int hybrid, int newDriver) {
     class Driver {
     public:
         virtual void f0();
@@ -1343,12 +1343,12 @@ extern "C" void setHybridActiveDriver(int hybridDriver, int newDriver) {
         virtual void onDeactivate(int);
     };
     void *oldDriver;
-    oldDriver = *(void **)((char *)hybridDriver + 0x10);
+    oldDriver = *(void **)((char *)hybrid + 0x10);
     if ((unsigned int)newDriver != (unsigned int)oldDriver) {
         if (oldDriver != 0) {
             ((Driver *)oldDriver)->onDeactivate(newDriver);
         }
-        *(void **)((char *)hybridDriver + 0x10) = (void *)newDriver;
+        *(void **)((char *)hybrid + 0x10) = (void *)newDriver;
         if (newDriver != 0) {
             ((Driver *)(void *)newDriver)->onActivate();
         }
