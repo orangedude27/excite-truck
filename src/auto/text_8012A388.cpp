@@ -2301,7 +2301,7 @@ struct ResTocMount {  // one resource set whose load is in flight, 0x50 bytes
     ResTocMount *next;
     s32 uses;         // 0x08: times this set has been asked for (queueResourceSetTocLoad)
     char name[0x40];  // 0x0C: resource set name, e.g. "tracks"
-    void *request;    // 0x4C: createStreamBuffer request reading the set (fn_8012DFE8)
+    void *request;    // 0x4C: createStreamBuffer request reading the set (initResTocMount)
 };
 
 struct ResTocMountList {
@@ -2546,7 +2546,7 @@ extern "C" void *__dt__Q34nw4r2ef6EffectFv(nw4r::ef::Effect *effect, s32 deleteF
     return effect;
 }
 
-extern "C" void fn_8012DFE8(void *, const char *, s32);
+extern "C" void initResTocMount(void *, const char *, s32);
 extern "C" void processResLoadQueue(void *);
 extern "C" void fn_8012DFCC(Unk8012DFCCList *, Unk8012DFCCNode *);
 extern "C" void *loadTocFile(void *, const char *);
@@ -2587,7 +2587,7 @@ extern "C" void queueResourceSetTocLoad(s32 setName) {
         mountNode = (ResTocMount *)fn_8012E460((ResTocNodePool *)&tocManager->pool);
     }
     if (mountNode == 0) goto check;
-    fn_8012DFE8(mountNode, (const char *)setName, (s32)loadTocFile(&tocManager->unk_0x4, (const char *)setName));
+    initResTocMount(mountNode, (const char *)setName, (s32)loadTocFile(&tocManager->unk_0x4, (const char *)setName));
     fn_8012DFCC((Unk8012DFCCList *)&tocManager->mounts, (Unk8012DFCCNode *)mountNode);
     processResLoadQueue(tocManager);
     alreadyMounted = 1;
@@ -2660,7 +2660,7 @@ extern "C" void fn_8012DFCC(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
 /* Initializes an object with the given path (copied, up to 0x40 chars, into +0xC),
    starts a read request for that path via createStreamBuffer (stored at +0x4C), and
    marks the object ready (+8 = 1). */
-extern "C" void fn_8012DFE8(void *obj, const char *path, s32 size) {
+extern "C" void initResTocMount(void *obj, const char *path, s32 size) {
     const unsigned char *src = (const unsigned char *)path;
     int count = 0x40;
     char *dst = (char *)obj + 0xc;
