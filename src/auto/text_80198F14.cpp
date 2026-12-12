@@ -4072,7 +4072,7 @@ extern "C" void setGroupTypeAndBroadcast(void *group, s32 type) {
     }
 }
 
-extern "C" void broadcastGroupChildren(void* self) {
+/* Invoke the children's slot-0x4C virtual on the primary child (+0x17C) and on each entry in the child list (+0x24, count at +0x174). */ extern "C" void broadcastGroupChildren(void* self) {
     class Dispatch {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
@@ -4083,17 +4083,17 @@ extern "C" void broadcastGroupChildren(void* self) {
         virtual void Call();
     };
     /* Invoke Call() on the primary child (+0x17C) and on each entry in the child list (+0x24, count at +0x174). */
-    void* primary = *(void**)((u8*)self + 0x17C);
-    ((Dispatch*)primary)->Call();
-    u8* cursor = (u8*)self;
-    s32 index = 0;
+    void* primaryChild = *(void**)((u8*)self + 0x17C);
+    ((Dispatch*)primaryChild)->Call();
+    u8* childCursor = (u8*)self;
+    s32 childIndex = 0;
     goto check;
 loop:
-    ((Dispatch*)*(void**)(cursor + 0x24))->Call();
-    cursor += 4;
-    index++;
+    ((Dispatch*)*(void**)(childCursor + 0x24))->Call();
+    childCursor += 4;
+    childIndex++;
 check:
-    if (index < *(s32*)((u8*)self + 0x174)) goto loop;
+    if (childIndex < *(s32*)((u8*)self + 0x174)) goto loop;
 }
 
 /* Scale the collision group: rescale its +0x170 factor into +0x178 and push each child's scaled 4-float vector (from +0x64) into the child's +0x24..0x30 fields, then scale the tail vector into the primary child. */ extern "C" void scaleCollisionGroup(void* group, f32 scale) {
