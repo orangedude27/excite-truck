@@ -6,7 +6,7 @@ extern void *sLeagueTable[4];      /* per-league data blocks (Dirt, Modified, Tr
 extern int sContextLeagueMap[4];        /* context -> league map, 4 means "not assigned" */
 extern unsigned char sLeagueTablesBuilt; /* set once the league tables have been built */
 extern int leagueNameCup;           /* "Cup" */
-extern int lbl_80559C08;           /* "Truck" */
+extern int leagueNameTruck;           /* "Truck" */
 extern int lbl_80559C10;           /* "Dirt" */
 extern char lbl_8032BEC0[];        /* "Modified" */
 extern char lbl_8032BEE4[];        /* "AIDriver: league not set!" */
@@ -36,7 +36,7 @@ char *leagueNameForId(int league) {
         case 1:
             return lbl_8032BEC0;
         case 2:
-            return (char *)&lbl_80559C08;
+            return (char *)&leagueNameTruck;
         case 0:
             return (char *)&lbl_80559C10;
         default:
