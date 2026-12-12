@@ -1848,7 +1848,7 @@ extern float lbl_80562148;
 extern float lbl_80562204;
 /* Damp the controller's forward velocity (+0x248) by a fixed traction factor
  * (lbl_80562204 ~= 0.9409). */
-void fn_801958C4(void *controller) { *(float *)((unsigned char *)controller+0x248) *= lbl_80562204; }
+void decaySteerRate(void *controller) { *(float *)((unsigned char *)controller+0x248) *= lbl_80562204; }
 
 extern char lbl_803332D8[];
 extern float lbl_805621A0;
@@ -2389,7 +2389,7 @@ void fn_801963A0(void *state) {
     delta = lbl_8056223C * value;
     lbl_8055E57C += delta;
     ((void (*)(int, int, int, float, float))setProxerRowActive)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
-    fn_801958C4(state);
+    decaySteerRate(state);
     updateDriverState(state);
     updateDriverImpactTimer(state);
 }
