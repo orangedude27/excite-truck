@@ -1554,7 +1554,7 @@ extern "C" void findObjectPropertiesNode(void *name) {
 }
 
 #pragma dont_inline on
-extern "C" void *fn_801F96C8(void *name) {
+extern "C" void *findOrCreateDynoObject(void *name) {
     /* Look up a named item in the linked list at placedObjectList (next at +0x20);
        if not found, register the name via findDynoResourceOwner and create/append one. */
 #define namedListHead placedObjectList
@@ -1646,7 +1646,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
     extern u8 lbl_8055EC42;
     register char *logBase = lbl_8033AF80;
     char *dynoName = (char *)((Lookup *)node)->get((const char *)lbl_8055B374);
-    void *dynoType = fn_801F96C8(dynoName);
+    void *dynoType = findOrCreateDynoObject(dynoName);
     u8 params[0x40];
 
     *(s32 *)(params + 0x34) = 0;
@@ -2395,7 +2395,7 @@ extern "C" void drawBatchedStaticGobs(void) {
     ModelSetCullMode((s32)prevCullMode);
 }
 
-extern "C" void *fn_801F96C8(void *);
+extern "C" void *findOrCreateDynoObject(void *);
 extern "C" void fn_801F973C(void *, void *, u32);
 #pragma use_lmw_stmw off
 extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
@@ -2442,7 +2442,7 @@ extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
   *((u32 *) (&data[11])) = t11;
   *((s32 *) (&data[13])) = arg2;
   {
-    void *obj = fn_801F96C8(arg0);
+    void *obj = findOrCreateDynoObject(arg0);
     f32 scale = *((f32 *) (((u8 *) obj) + 0x28));
     if (data || src)
     {
