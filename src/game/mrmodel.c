@@ -1453,7 +1453,7 @@ extern void mrModelNoopGroupHook(void);
 #define Abend_warn(fmt, arg) ((int (*)(const char *, ...))Abend_Log)(fmt, arg)
 #define sModelLoadInSceneFmt lbl_8034B3DC
 #define mrModelLoadResource MRModel_LoadModel
-#define mrModelCreateInstance fn_802C6DC4
+
 
 /* Loads a MODL model resource by path and creates a model instance, warning when called during an active scene render pass. */
 /* Load a MODL model by path and create an instance, warning when called during an active scene render pass. */ void mrModelCreateFromPath(void *modelPath, int variantIdx, int createFlags) {
