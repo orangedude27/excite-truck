@@ -559,7 +559,7 @@ void updateUiAnimationClock(s32 useTickTime) {
     }
 }
 #pragma dont_inline on
-float fn_80230EF4(long mode) {
+float getUiAnimPhase(long mode) {
     /* Compute a time-based value using tick count (mode 1) or the current time source, clamped by fn_80230E54. */
     if (!lbl_8055B998) {
         return lbl_80563610;
@@ -581,10 +581,10 @@ float fn_80230E54(float, float);
    (called by computeHighlightPulse). */
 void fn_80230F6C(s32 *color) { *color = -0x35BC; }
 
-extern float fn_80230EF4(long);
+extern float getUiAnimPhase(long);
 extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_80563668, lbl_8056366C;
 #pragma dont_inline on
-/* Compute the selected-item highlight pulse: a fading alpha byte (255→0) and a 0..0.4 scale float from the time phase fn_80230EF4(mode), then reset the color field at colorOut. */ void computeHighlightPulse(signed char *outByte, float *outFloat, long colorOut, long mode) {
+/* Compute the selected-item highlight pulse: a fading alpha byte (255→0) and a 0..0.4 scale float from the time phase getUiAnimPhase(mode), then reset the color field at colorOut. */ void computeHighlightPulse(signed char *outByte, float *outFloat, long colorOut, long mode) {
     float inputValue;
     float clamped;
     float normalized;
@@ -592,7 +592,7 @@ extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_8056366
     long nonNegative;
     int byteValue;
 
-    inputValue = fn_80230EF4(mode);
+    inputValue = getUiAnimPhase(mode);
 
     clamped = lbl_80563610;
     normalized = (inputValue - lbl_80563614) / lbl_80563658;
@@ -614,7 +614,7 @@ extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_8056366
     fn_80230F6C((s32 *)colorOut);
 }
 #pragma dont_inline reset
-/* Set the global flag that enables time-based value computation in fn_80230EF4. */
+/* Set the global flag that enables time-based value computation in getUiAnimPhase. */
 void fn_8023108C(u8 enabled) {
     lbl_8055B998 = enabled;
 }

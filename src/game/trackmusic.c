@@ -1036,7 +1036,7 @@ extern "C" void DrawList_loadMatrix(void *);
 extern "C" void setCameraProjection(float, float, float);
 extern "C" void drawSolidQuad(unsigned int, float, float, float, float);
 extern "C" void flushQueuedDrawing(void);
-extern "C" float fn_80230EF4(long);
+extern "C" float getUiAnimPhase(long);
 extern "C" float scaledTextWidth(char *, float);
 extern "C" void hudSetEntryText(void *, const char *, ...);
 extern "C" void drawEntryText(void *);
@@ -1116,7 +1116,7 @@ extern "C" void fn_8021095C(void) {
     flushQueuedDrawing();
     if (gTrackMusicResource != 0) {
         layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 0, layout->picture(base + 0xA0));
-        color = ((unsigned long)(long)(lbl_80563420 * fn_80230EF4(1)) << 24) | 0x00FF0000 | 0x0000FF00;
+        color = ((unsigned long)(long)(lbl_80563420 * getUiAnimPhase(1)) << 24) | 0x00FF0000 | 0x0000FF00;
         bx = lbl_80563400;
         by = lbl_80563400;
         dx = lbl_80563400;
