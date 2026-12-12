@@ -397,24 +397,18 @@ s32 formatHashLabel(s32 value, char *dst)
     extern s32 sprintf(char *, const char *, ...);
     extern char *strcpy(char *, const char *);
     extern u8 strHashNumber, strHashGst, strHashDashes;
-#define FMT_HASH_NUMBER strHashNumber
-#define STR_HASH_GST    strHashGst
-#define STR_HASH_DASHES strHashDashes
     if (value >= 0) {
-        sprintf(dst, (const char *)&FMT_HASH_NUMBER, value);
+        sprintf(dst, (const char *)&strHashNumber, value);
     } else {
         switch (value) {
         case -0x14:
-            strcpy(dst, (const char *)&STR_HASH_GST);
+            strcpy(dst, (const char *)&strHashGst);
             break;
         default:
-            strcpy(dst, (const char *)&STR_HASH_DASHES);
+            strcpy(dst, (const char *)&strHashDashes);
             break;
         }
     }
-#undef FMT_HASH_NUMBER
-#undef STR_HASH_GST
-#undef STR_HASH_DASHES
     return (s32)dst;
 }
   
