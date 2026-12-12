@@ -18,7 +18,7 @@ extern float raceSpeedScale;
 extern float raceTimeMinimum;
   extern float gRaceTimeFallback;
   extern float defaultRaceTime;
-extern float lbl_80562570;
+extern float sInvalidTimeScore;
 extern int gRecordMgr;
 extern signed char gResultsReady;
   extern int lbl_8055E62C;
@@ -347,9 +347,9 @@ int compareRaceResultsByScore(const void *a, const void *b) {
     scoreB = getCompetitorScore(idB, 0);
     adjustedB = scoreB;
     if (scoreA < raceTimeMinimum)
-        scoreA = lbl_80562570;
+        scoreA = sInvalidTimeScore;
     if (scoreB < raceTimeMinimum)
-        adjustedB = lbl_80562570;
+        adjustedB = sInvalidTimeScore;
     return compareFloatsWithEpsilon(scoreA, adjustedB);
 }
 #pragma dont_inline reset
