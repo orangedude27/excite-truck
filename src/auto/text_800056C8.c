@@ -1187,7 +1187,7 @@ void fn_80006D30(void) {
 
 extern void Tips_LoadCameraSequence(void);
 extern void reenableKeyboardInput(void);
-extern void fn_800054E0(void);
+extern void resetFrameTimeStats(void);
 extern void initUiFontHandles(void *);
 extern void fn_8000F884(void);
 extern void InitDashSoundPlayer(void);
@@ -1246,7 +1246,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
     };
     Tips_LoadCameraSequence();
     reenableKeyboardInput();
-    fn_800054E0();
+    resetFrameTimeStats();
     initUiFontHandles((u8 *)names + 0x1EC);   /* "uifnt_o.gtx": the HUD's font texture */
     fn_8000F884();
     InitDashSoundPlayer();

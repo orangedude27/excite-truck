@@ -77,7 +77,7 @@ void resetSessionModeFlags(void) {
 }
 #pragma opt_unroll_loops off
 #pragma ctrloop on
-void fn_800054E0(void) {
+void resetFrameTimeStats(void) {
     f32 *p = (f32 *)lbl_8034EC78;
     s32 i;
     for (i = 0; i < 128; i++) {
