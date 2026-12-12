@@ -6322,25 +6322,25 @@ block61:
 /* Reads a VFiPFCard's audio settings into the output record: a flag, the
  * sample rate (44.1/48/32 kHz by status mode, halved when unk4 is set), the
  * channel byte, and the two stream-size fields. */
-extern "C" void getCardAudioInfo(VFiPFCard *card, void *info) {
-    u32 rate;
-    s16 mode;
-    *(s32 *)info = card->unk4 == 0;
-    rate = 0xAC44;
-    mode = card->unk1c;
-    if (mode == 0) {
-        rate = 0xAC44;
-    } else if (mode == 1) {
-        rate = 0xBB80;
-    } else if (mode == 2) {
-        rate = 0x7D00;
+/* Read a VFiPFCard's audio settings into the output record: half-rate flag, sample rate (halved when the stream runs at half rate), channel count, and the two stream-size fields. */ extern "C" void getCardAudioInfo(VFiPFCard *card, void *audioInfo) {
+    u32 sampleRate;
+    s16 frequencyMode;
+    *(s32 *)audioInfo = card->unk4 == 0;
+    sampleRate = 0xAC44;
+    frequencyMode = card->unk1c;
+    if (frequencyMode == 0) {
+        sampleRate = 0xAC44;
+    } else if (frequencyMode == 1) {
+        sampleRate = 0xBB80;
+    } else if (frequencyMode == 2) {
+        sampleRate = 0x7D00;
     }
-    if (*(s32 *)info == 0)
-        rate = (u32)(((s32)((rate >> 31)) + (s32)rate) >> 1);
-    *(u32 *)((u8 *)info + 4) = rate;
-    *(s32 *)((u8 *)info + 8) = card->unk0;
-    *(s32 *)((u8 *)info + 0x10) = card->unkED74;
-    *(s32 *)((u8 *)info + 0xC) = card->unkED70;
+    if (*(s32 *)audioInfo == 0)
+        sampleRate = (u32)(((s32)((sampleRate >> 31)) + (s32)sampleRate) >> 1);
+    *(u32 *)((u8 *)audioInfo + 4) = sampleRate;
+    *(s32 *)((u8 *)audioInfo + 8) = card->unk0;
+    *(s32 *)((u8 *)audioInfo + 0x10) = card->unkED74;
+    *(s32 *)((u8 *)audioInfo + 0xC) = card->unkED70;
 }
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *); /* scan a bit stream for its 0xFFF sync word */
