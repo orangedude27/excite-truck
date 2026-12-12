@@ -23,7 +23,7 @@ extern void fn_802C2C68(int, int);
 extern void fn_80176A00(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int sKeyCirclePoint, sKeyCircleRadius;
-extern unsigned char lbl_8049A028[];
+extern unsigned char jumpCamCircles[];
 extern void requestCameraMode(int, int, int);
 /* No-op per-entry constructor callback for the fixed-size object pool built by fn_8026B0D4. */
 void fn_8026B118(void) {}
@@ -88,7 +88,7 @@ extern "C" void addJumpCamCircle(void *obj_) {
         unsigned long long bits;
         float values[2];
     } pair;
-    float *dst = (float *)(lbl_8049A028 + lbl_8055F4C8 * 0xC);
+    float *dst = (float *)(jumpCamCircles + lbl_8055F4C8 * 0xC);
     Object *obj = (Object *)obj_;
 
     pair.bits = obj->fn3C((unsigned int)&sKeyCirclePoint);
@@ -185,7 +185,7 @@ extern "C" void fn_8026B260(void) {
      * 16-byte entries).  If the slot is already on, either turn it off when the
      * truck has changed state enough or the slot's timer has expired, or refresh
      * its sound/visual state; if it is off, look up the player's current position
-     * in the circle table lbl_8049A028 to record which circle they are in, and
+     * in the circle table jumpCamCircles to record which circle they are in, and
      * turn the slot on when the player is in a valid circle and close enough to
      * the centre to trigger the "whosh" sound. */
     struct Ent { unsigned char on; unsigned char pad[3]; float t; float v; int idx; };
@@ -221,7 +221,7 @@ extern "C" void fn_8026B260(void) {
         } else {
             float pos[2];
             float d[2];
-            float *tab = (float *)lbl_8049A028;
+            float *tab = (float *)jumpCamCircles;
             int found = 0;
             int j = 0;
             pos[0] = *(float *)(p + 0x60);

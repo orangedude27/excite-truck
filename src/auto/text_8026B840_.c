@@ -86,7 +86,7 @@ static inline void Mtx3MultVec(f32 *m, f32 *v, f32 *out) {
 
 typedef struct Words12 { u32 w[12]; } Words12;
 /* No-op constructor callback for the array-registration helper fn_8002F53C:
- * the elements at lbl_8049A028 need no per-element initialization. */
+ * the elements at jumpCamCircles need no per-element initialization. */
 void fn_8026B840(void) {}
 
 #pragma dont_inline on
