@@ -1624,13 +1624,13 @@ extern "C" void fn_8021A744(void *widget) {
 
 extern "C" int sCursorWidgetVtable[];
 /* Construct a cursor-bound icon widget (vtable sCursorWidgetVtable) at (x, y), bound to *cursorPtr == cursorId. */
-extern "C" void *constructCursorWidget(void *self, s32 x, s32 y, s32 cursorId, s32 cursorPtr, s32 drawer) {
-    fn_80222340(self, x, y, 0, 0, 0, drawer);
-    *(s32 *)((u8 *)self + 0x254) = cursorPtr;
+/* Construct a cursor-bound icon widget at (x, y) that watches *cursorPtr for cursorId: build the base widget, install sCursorWidgetVtable, store the cursor pointer/id, and register the watched cursor value. */ extern "C" void *constructCursorWidget(void *self, s32 x, s32 y, s32 cursorIndex, s32 cursorValuePtr, s32 drawerId) {
+    fn_80222340(self, x, y, 0, 0, 0, drawerId);
+    *(s32 *)((u8 *)self + 0x254) = cursorValuePtr;
     *(void **)self = sCursorWidgetVtable;
-    *(s32 *)((u8 *)self + 0x258) = cursorId;
-    if (cursorPtr != 0) {
-        addWidgetNotifyData(self, 0, (void *)cursorPtr, 4);
+    *(s32 *)((u8 *)self + 0x258) = cursorIndex;
+    if (cursorValuePtr != 0) {
+        addWidgetNotifyData(self, 0, (void *)cursorValuePtr, 4);
     }
     return self;
 }
