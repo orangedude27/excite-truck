@@ -378,7 +378,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 
 #pragma dont_inline reset
 
-void fn_8021662C(void) {
+void runUiFrame(void) {
     /* Run one UI frame: process input, update active UI, and render if the frame state is unchanged. */
     s32 savedFrameState = lbl_8055EF78;
     updateFrameDeltaTime();
@@ -612,7 +612,7 @@ s32 fn_802168F0(void *arg0) {
         if (f31 > f28) {
             while (isInputPending() != 0) readLatestKey();
         }
-        fn_8021662C();
+        runUiFrame();
         f28 += f29 * getFrameDeltaTime();
         lbl_8055EF94 = f28 < f30 ? f28 : f30;
         if (getGamePadState() != 0) {
