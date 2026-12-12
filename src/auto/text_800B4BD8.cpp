@@ -332,7 +332,7 @@ extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
-extern "C" s32 fn_800A4A8C(s32);
+extern "C" s32 strLenBytes(s32);
 extern "C" s32 pfkCreateSemaphore(void *);
 extern "C" Fn800A4B78Ret strCopyWide(u16 *, u16 *);
 extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
@@ -13526,7 +13526,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
     u32 initCount;
     u32 i;
 
-    if ((u32)fn_800A4A8C(arg0) >= 0x4C)
+    if ((u32)strLenBytes(arg0) >= 0x4C)
         return -0x14;
     if (lbl_8055DD28 == 0) {
         vfMemset((const char *)(base + 0x40), 0, 0x1590);
@@ -26193,7 +26193,7 @@ void fn_800CF27C(void) {
 
 }
 
-extern "C" s32 fn_800A4A8C(s32);
+extern "C" s32 strLenBytes(s32);
 extern "C" s32 fn_800A4B54(s32);
 /* ASCII toupper: fold a lowercase letter ('a'-'z') to uppercase by clearing
  * 0x20; leave every other character unchanged. */
@@ -26298,7 +26298,7 @@ tail:
     return (int)dstArg;
 }
 #pragma optimize_for_size reset
-extern "C" s32 fn_800A4A8C(s32 str) {
+extern "C" s32 strLenBytes(s32 str) {
     /* strlen: return the number of bytes before the NUL terminator of str. */
     s8 *start = (s8 *)str;
     s8 *p = start;
@@ -26506,7 +26506,7 @@ extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused) {
 extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode) {
     if (mode == 1) {
         *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
-        *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + fn_800A4A8C(stringPtr));
+        *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + strLenBytes(stringPtr));
     } else if (mode == 2) {
         *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
         *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + (fn_800A4B54(stringPtr) * 2));

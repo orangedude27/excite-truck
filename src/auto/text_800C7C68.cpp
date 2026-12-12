@@ -282,7 +282,7 @@ extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
-extern "C" s32 fn_800A4A8C(s32);
+extern "C" s32 strLenBytes(s32);
 extern "C" s32 pfkCreateSemaphore(void *);
 extern "C" Fn800A4B78Ret strCopyWide(u16 *, u16 *);
 extern "C" s32 fn_800AA924(void *, void *, s32, s32, s32, s32, s32 *, s32 *);
@@ -6538,7 +6538,7 @@ extern "C" void HomeButton_shutdownSound(void *homeButton);
 extern void fn_800CF27C(void);
 
 
-extern "C" s32 fn_800A4A8C(s32);
+extern "C" s32 strLenBytes(s32);
 extern "C" s32 fn_800A4B54(s32);
 extern "C" s32 fn_800A485C(s32 c);
 
@@ -6552,7 +6552,7 @@ extern void* VFipf_memcpy(void* dst, void* src, u32 length);
 extern "C" int vfMemset(const char *dstArg, int fill, int count);
 
 #pragma optimize_for_size reset
-extern "C" s32 fn_800A4A8C(s32 str);
+extern "C" s32 strLenBytes(s32 str);
 
 #pragma pop
 extern "C" char *strCopyBytes(char *dst, char *src);
