@@ -50,7 +50,7 @@ extern float lbl_80562080;
 extern int gFrameCount;
 extern int lbl_8055E524;
 extern f32 sCurrentGameTime;
-extern f32 lbl_80562084;
+extern f32 gSteeringMin;
 extern f32 lbl_80562088;
 extern f32 lbl_80562094;
 extern f32 lbl_80562098;
@@ -788,7 +788,7 @@ extern "C" void fn_80190388(void *arg0)
         }
         ((StatusRecord *)fn_80190E00(driver))->value =
             ((unsigned short (*)(float, float, float))fn_80190D9C)(
-                driver->sub4->d0C(f30), lbl_80562084, lbl_80562088);
+                driver->sub4->d0C(f30), gSteeringMin, lbl_80562088);
         ((StatusRecord *)fn_80190E00(driver))->b3 =
             ((unsigned char (*)(float, float, float))fn_80190D38)(
                 driver->sub4->d14(), lbl_8056208C, lbl_80562090);
@@ -2856,9 +2856,9 @@ s32 fn_80192E20(void *obj) {
 #pragma scheduling on
 
 extern f64 lbl_805620B0;
-extern f32 lbl_805620B8, lbl_80562084, lbl_805620A4;
+extern f32 lbl_805620B8, gSteeringMin, lbl_805620A4;
 #pragma scheduling invalid_target
-/* Reads the u16 at offset 0 of the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-3,3] via lbl_80562084 + value*lbl_805620A4. */
+/* Reads the u16 at offset 0 of the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-3,3] via gSteeringMin + value*lbl_805620A4. */
 f32 getHalfword0AsSteering(void *object) {
     u16 rawAngle = *(u16 *)*(void **)((u8 *)object + 8);
     f32 normalized = ((f32)rawAngle - lbl_8056208C) / lbl_805620B8;
@@ -2869,7 +2869,7 @@ f32 getHalfword0AsSteering(void *object) {
         clamped = ((f32)rawAngle - lbl_8056208C) / lbl_805620B8;
     }
     clamped = clamped > lbl_8056208C ? clamped : lbl_8056208C;
-    return lbl_80562084 + clamped * lbl_805620A4;
+    return gSteeringMin + clamped * lbl_805620A4;
 }
 
 #pragma cplusplus on
