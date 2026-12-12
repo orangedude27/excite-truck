@@ -18,7 +18,7 @@ extern "C" int resetBackfireMan(void *);
 extern "C" void clearTorchFireCount(void *);
 extern "C" void fn_80299504(void *);
 extern "C" void deactivateTexPatternSlots(void *);
-extern "C" void fn_80299988(void);
+extern "C" void noopRingFireUpdate(void);
 extern "C" void fn_8029A114(void *);
 extern "C" void fn_8029A8B8(void *);
 
@@ -298,7 +298,7 @@ extern "C" void updateEffectSubsystems(void) {
         deactivateTexPatternSlots(gTexPatternSlots);
     }
     if (gRingFireEffects != 0) {
-        ((void (*)(void *))fn_80299988)(gRingFireEffects);
+        ((void (*)(void *))noopRingFireUpdate)(gRingFireEffects);
     }
     if (gVehicleShadowState != 0) {
         fn_8029A114(gVehicleShadowState);
@@ -1201,7 +1201,7 @@ extern "C" void* destroyRingFire(void*, void*);
 #pragma scheduling on
 /* No-op per-frame handler for the global subsystem at gRingFireEffects, called
    by updateEffectSubsystems alongside the other subsystem updates. */
-extern "C" void fn_80299988(void) {
+extern "C" void noopRingFireUpdate(void) {
 }
 
 /* UpdateRingFires: advance every ring fire of a set (the one at gRingFireEffects,
