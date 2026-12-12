@@ -24,13 +24,13 @@ typedef struct AnimSymbolEntry {
 /* RealName: Anim_FindSymbolEntry. Walk the animation symbol table (a list of
    12-byte { type, name, value } records ended by a zero type) and return the
    entry whose type tag and name both match, or 0 if none does. */
-void *findAnimSymbol(void *entry, const char *name, int type) {
-    if (entry == 0)
+/* Anim_FindSymbolEntry: walk the {type, name, value} symbol table (terminated by type 0) and return the entry whose type tag and name both match, or 0. */ void *findAnimSymbol(void *symbol, const char *name, int type) {
+    if (symbol == 0)
         return 0;
-    while (((AnimSymbolEntry *)entry)->type != 0) {
-        if (((AnimSymbolEntry *)entry)->type == type && strcmp(((AnimSymbolEntry *)entry)->name, name) == 0)
-            return entry;
-        entry = (char *)entry + 0xC;
+    while (((AnimSymbolEntry *)symbol)->type != 0) {
+        if (((AnimSymbolEntry *)symbol)->type == type && strcmp(((AnimSymbolEntry *)symbol)->name, name) == 0)
+            return symbol;
+        symbol = (char *)symbol + 0xC;
     }
     return 0;
 }
