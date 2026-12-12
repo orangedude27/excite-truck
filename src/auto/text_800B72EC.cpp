@@ -12108,7 +12108,7 @@ extern "C" void fn_800C7774(u8 *self)
     *(s32 *)(self + 8) = count;
     *(s32 *)(self + 0xC) = count * 3;
 }
-extern "C" void parseQuotedFieldTable(void *arg0) {
+extern "C" void parseQuotedFieldTable(void *obj) {
     /* Parse a quoted UTF-16 string in place and store pointers to each quoted field
      * into a 7-column by 6-row table embedded in the context object. */
     struct Context {
@@ -12117,18 +12117,18 @@ extern "C" void parseQuotedFieldTable(void *arg0) {
         u8 pad8[0xB0 - 8];
         u16 *table[7][6];
     };
-    Context *ctx = (Context *)arg0;
+    Context *ctx = (Context *)obj;
     s32 row = 0;
-    s32 var_r9 = 0;
+    s32 i = 0;
     s32 col = 0;
     s32 in_quote = 0;
     u16 *str = *(u16 **)((u8 *)ctx->inner + 8);
 
-    while (str[var_r9] != 0) {
-        if (str[var_r9] == 0x22) {
-            str[var_r9] = 0;
+    while (str[i] != 0) {
+        if (str[i] == 0x22) {
+            str[i] = 0;
             if (in_quote == 0) {
-                u16 *elem = &str[var_r9 + 1];
+                u16 *elem = &str[i + 1];
                 ctx->table[col][row] = elem;
                 col++;
                 in_quote = 1;
@@ -12140,7 +12140,7 @@ extern "C" void parseQuotedFieldTable(void *arg0) {
                 in_quote = 0;
             }
         }
-        var_r9++;
+        i++;
     }
 }
 
