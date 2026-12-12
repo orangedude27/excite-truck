@@ -1381,19 +1381,19 @@ extern void *memset(void *, int, unsigned int);
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
 /* Select the entry by name in this object's list, storing its index at +0x280 (or 0 if not found). */
-void selectEntryByName(void *obj, char *name) {
-    register s32 offset;
-    register s32 index;
-    *(s32 *)((char *)obj + 0x280) = 0;
-    if (name != 0) {
-        index = 0;
-        offset = 0;
-        while (index < *(s32 *)((char *)obj + 0x1C)) {
-            if (stricmp(*(char **)((char *)*(s32 **)((char *)obj + 0x18) + offset), name) == 0) {
-                *(s32 *)((char *)obj + 0x280) = index;
+void selectEntryByName(void *owner, char *entryName) {
+    register s32 entryOffset;
+    register s32 entryIndex;
+    *(s32 *)((char *)owner + 0x280) = 0;
+    if (entryName != 0) {
+        entryIndex = 0;
+        entryOffset = 0;
+        while (entryIndex < *(s32 *)((char *)owner + 0x1C)) {
+            if (stricmp(*(char **)((char *)*(s32 **)((char *)owner + 0x18) + entryOffset), entryName) == 0) {
+                *(s32 *)((char *)owner + 0x280) = entryIndex;
             }
-            offset += 8;
-            index++;
+            entryOffset += 8;
+            entryIndex++;
         }
     }
 }
