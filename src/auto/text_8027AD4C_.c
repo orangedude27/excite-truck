@@ -1575,7 +1575,7 @@ extern "C" long getGradeIndex(void);
 }
 #pragma cplusplus off
 /* Return 1 if the looked-up event entry exists and its field at +8 is zero, else 0. */
-long fn_8027CAB4(void *event) {
+long hasChallengeContestRecord(void *event) {
     long value;
     void *result;
     long flag;
@@ -1802,7 +1802,7 @@ long hasContestRecord(long name) {
     case 0:
         return hasCareerContestRecord(event);
     case 1:
-        return fn_8027CAB4(event);
+        return hasChallengeContestRecord(event);
     default:
         ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, name, pathType);
         return 1;
