@@ -540,25 +540,25 @@ extern "C" int fn_80211F54(void) {
     #undef s_uiMode
 }
 
-extern "C" void updateFrameDeltaTime(void) {
+/* Per-frame UI delta time: while the Wii Home menu is inactive, deltaTime = min(0.25, 0.001 * ms since the last frame); when it is active the delta is frozen at 0. The current tick is always saved for the next frame. */ extern "C" void updateFrameDeltaTime(void) {
     /* Update a global delta-time value from the frame timer unless paused/disabled; always store the last tick. */
     float scaledDelta;
-    float clampedDelta;
-    int currentTick;
-    currentTick = KERNEL_GetTimeMs();
+    float deltaTime;
+    int nowMs;
+    nowMs = KERNEL_GetTimeMs();
     if (HomeMenu_isActive() == 0) {
-        clampedDelta = lbl_80563444;
-        scaledDelta = lbl_80563440 * (float)(currentTick - lbl_8055EF14);
-        if (clampedDelta < scaledDelta) {
-            clampedDelta = clampedDelta;
+        deltaTime = lbl_80563444;
+        scaledDelta = lbl_80563440 * (float)(nowMs - lbl_8055EF14);
+        if (deltaTime < scaledDelta) {
+            deltaTime = deltaTime;
         } else {
-            clampedDelta = scaledDelta;
+            deltaTime = scaledDelta;
         }
-        lbl_8055EF10 = clampedDelta;
+        lbl_8055EF10 = deltaTime;
     } else {
         lbl_8055EF10 = lbl_80563434;
     }
-    lbl_8055EF14 = currentTick;
+    lbl_8055EF14 = nowMs;
 }
 
 #pragma scheduling invalid_target
