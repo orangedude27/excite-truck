@@ -14,7 +14,7 @@
 #define OPTIONS_LINE_SIZE 0x100 // line buffer readOptionsFile reads into
 
 // The "[SECTION]" an option was written under.  optionSectionFromName turns a section
-// name into one of these (the 17 names are in lbl_802F9308) and answers
+// name into one of these (the 17 names are in sOptionSectionNames) and answers
 // OPTIONS_SECTION_NONE for a name it doesn't know; readOptionsFile takes
 // OPTIONS_SECTION_NONE for its section argument to mean "every section".
 typedef enum OptionSection {
@@ -36,7 +36,7 @@ typedef enum OptionSection {
     OPTIONS_SECTION_PLAYER3 = 15,
     OPTIONS_SECTION_PLAYER_CAREER = 16,
 
-    OPTIONS_SECTION_COUNT = 17, // names in lbl_802F9308
+    OPTIONS_SECTION_COUNT = 17, // names in sOptionSectionNames
     OPTIONS_SECTION_NONE = 18   // unknown section / "any section"
 } OptionSection;
 
@@ -389,7 +389,7 @@ static inline int is_line_space(int c) {
     return (c < 0 || c >= 256) ? 0 :
         (*(unsigned short *)(*(int *)(table + 8) + c * 2) & 0x100);
 }
-extern int lbl_802F9308[];
+extern int sOptionSectionNames[];
 extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 extern int fn_8002B1D8(void *, void *, int);
@@ -535,14 +535,14 @@ extern void *memcpy(void *, const void *, unsigned long);
 #pragma optimize_for_size on
 int optionSectionName(int sectionIndex) {
     /* Returns the section name string at sectionIndex from the 17-entry options
-       name table lbl_802F9308, copied to a local buffer before indexing. */
+       name table sOptionSectionNames, copied to a local buffer before indexing. */
     int sectionNames[17];
     int *src;
     int *dst;
     int i;
 
     dst = sectionNames - 1;
-    src = lbl_802F9308 - 1;
+    src = sOptionSectionNames - 1;
     for (i = 8; i > 0; --i) {
         dst[1] = src[1];
         dst[2] = src[2];
