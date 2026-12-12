@@ -38,7 +38,7 @@ extern int sFencePostCount;
 extern int sFenceRope;
 extern char lbl_80335718[];
 extern char sDynamicObstacleVtable[];
-extern char lbl_80335808[];
+extern char sFencePostVtable[];
 extern void *sFencePostTable[];
 extern void Abend_Panic(const char *, ...);
 extern void **constructObstacleBase(void **);
@@ -1423,7 +1423,7 @@ void *fn_801AC2C8(void *object, int deleteFlag) {
 void *constructFencePost(void *object) {
     /* A fence post past the obstacle base every obstacle starts with. */
     struct FencePost {
-        void *vtable;   /* 0x000 this class's vtable, lbl_80335808 */
+        void *vtable;   /* 0x000 this class's vtable, sFencePostVtable */
         u8 pad[0x24C];
         s32 index;      /* 0x250 this post's slot in the level's post table */
         s32 pointIndex; /* 0x254 the post's first rope point, -1 until the rope is built */
@@ -1436,7 +1436,7 @@ void *constructFencePost(void *object) {
 #define fenceRope sFenceRope
 
     constructObstacleBase(object);
-    post->vtable = &lbl_80335808;
+    post->vtable = &sFencePostVtable;
     if (*(volatile int *)&fencePostCount == 0) {
         fenceRope = 0;
     }
@@ -1459,7 +1459,7 @@ extern void destroyTexPatternAnimation(void);
  * and free the post when shouldFree > 0. */
 void **destroyFencePost(void **post, int shouldFree) {
     if (post != 0) {
-        *post = lbl_80335808;
+        *post = sFencePostVtable;
         sFencePostCount = sFencePostCount - 1;
         if (sFencePostCount == 0) {
             int rope = sFenceRope;
