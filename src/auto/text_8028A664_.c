@@ -1432,9 +1432,10 @@ void *destroyEffectObject(void *object, s32 shouldDelete) {
     return object;
 }
 
-/* Empty the rotating 3-D trail emitter: reset its live entry count to zero. */
-void clearGlassShards(void *emitter) {
-    struct TrailList { void *data; s32 count; } *list = emitter;
+/* Drop every live glass shard: zero the shard list's entry count (+0x04) so the next
+ * updateGlassShards pass starts from an empty list. */
+void clearGlassShards(void *shardSystem) {
+    struct ShardList { void *data; s32 count; } *list = shardSystem;
     list->count = 0;
 }
 
