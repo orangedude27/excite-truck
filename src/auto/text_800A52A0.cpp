@@ -930,7 +930,7 @@ extern "C" s32 VFiPFSTR_StrNCmp(s32, const void*, s32, s32, s32);
 extern "C" void VFiPFSTR_ToUpperNStr(s32, u16, u8*);
 extern "C" s32 fn_800B63FC(void);
 extern "C" void *getVolumeByLetter(s8);
-extern "C" s32 lbl_80559208;
+extern "C" s32 sColonChar;
 
 extern "C" void fn_800A5954(void) {
     /* Wrapper: fn_800A6048 zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
@@ -4774,7 +4774,7 @@ extern "C" void *VFiPFFILE_GetFileInfo(void *fileObj, void *info);
 
 
 /* ":" at the front of a path introduces its drive/volume prefix. */
-#define PF_COLON lbl_80559208
+#define PF_COLON sColonChar
 #pragma optimization_level 3
 extern "C" s32 VFiPFPATH_SplitDriveAndName(s32 path, s32 outDir, s32 outName, s32 allowWildcards);
 
