@@ -730,14 +730,14 @@ s32 getNoteTrack(s32 index) {
     return lbl_8055F6C0+index*0x28;
 }
 
-extern char lbl_80348A80[];
+extern char carInfoAllocTag[];
 extern void carSnapshotNoOpConstructor(void);
 extern void initCarSnapshotPool(int);
 /* Allocates and initializes the global object pool at sCarSnapshotPool for getRealCarRecordCount() entries of 0x160 bytes each, constructing elements with carSnapshotNoOpConstructor and zeroing the storage. */
 void initCarSnapshotPool(int arg0) {
     int count = getRealCarRecordCount();
     int size = count * 0x160;
-    int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
+    int memory = operatorNewArray(size + 0x10, carInfoAllocTag, size);
     *(void **)sCarSnapshotPool = (void *)constructNewArray(memory, carSnapshotNoOpConstructor, 0, 0x160, count);
     count = getRealCarRecordCount();
     *(int *)(sCarSnapshotPool + 4) = count;
