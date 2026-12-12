@@ -7104,7 +7104,7 @@ void fn_800CF27C(void) {
 }
 
 extern "C" s32 strLenBytes(s32);
-extern "C" s32 fn_800A4B54(s32);
+extern "C" s32 strLenWide(s32);
 extern "C" s32 fn_800A485C(s32 c);
 
 
@@ -7131,7 +7131,7 @@ extern "C" s32 strCmpBytes(u8 *left, u8 *right);
 #pragma scheduling on
 #pragma push
 #pragma dont_inline on
-extern "C" s32 fn_800A4B54(s32 str);
+extern "C" s32 strLenWide(s32 str);
 
 #pragma pop
 

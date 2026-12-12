@@ -6078,7 +6078,7 @@ extern void fn_800CF27C(void);
 
 
 extern "C" s32 strLenBytes(s32);
-extern "C" s32 fn_800A4B54(s32);
+extern "C" s32 strLenWide(s32);
 extern "C" s32 fn_800A485C(s32 c);
 
 
@@ -6216,7 +6216,7 @@ extern "C" s32 fn_800A4B08(u8 *left, u8 *right, s32 count) {
 #pragma scheduling on
 #pragma push
 #pragma dont_inline on
-extern "C" s32 fn_800A4B54(s32 str) {
+extern "C" s32 strLenWide(s32 str) {
     /* Return the number of 16-bit code units in the NUL-terminated UTF-16 string at str
        (a wcslen for u16; callers multiply the result by 2 to get a byte count). */
     u8 *stringStart = (u8 *)str;
@@ -6365,7 +6365,7 @@ extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode) {
         *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + strLenBytes(stringPtr));
     } else if (mode == 2) {
         *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
-        *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + (fn_800A4B54(stringPtr) * 2));
+        *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + (strLenWide(stringPtr) * 2));
     }
         *(u32 *)((u8 *)rangeObj + 0xC) = mode;
 
