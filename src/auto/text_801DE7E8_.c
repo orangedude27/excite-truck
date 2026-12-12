@@ -436,10 +436,6 @@ void fn_801DEF98(void) {
 #undef GetSaveDataBase
 #undef LoadIntOption
 }
-/* Per-frame popup/sound service. While a popup is open it runs the AX DSP init
- * callback and applies the popup volume; otherwise, once the pending sound delay
- * (a 64-bit value stored as two ints) has elapsed, it starts sound, applies the
- * default effects volume and clears the delay. */
 void updatePopupSoundState(void) {
     /* Per-frame popup sound service. While a popup is up, run the AX DSP init callback
        and mute the race mix (0.0f on the mixer volume group). Once it has closed, the
