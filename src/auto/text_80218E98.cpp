@@ -7222,7 +7222,7 @@ extern "C" void *MovieWidget_construct(void *widget, void *descriptor, s32 movie
 /* MovieWidget deleting destructor: restore MovieWidget's vtable, destroy any
  * active movie handle at +0x254, run the base Widget destructor, and free the
  * widget when deletingFlag > 0. */
-extern "C" void* fn_80223FAC(void* self, s32 deletingFlag) {
+extern "C" void* deleteMovieWidget(void* self, s32 deletingFlag) {
     if (self != NULL) {
         s32 movieHandle = ((MovieWidgetLayout*)self)->movieHandle;
         ((MovieWidgetLayout*)self)->vtable = MovieWidget_vtable;
