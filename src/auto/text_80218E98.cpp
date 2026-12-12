@@ -6066,10 +6066,10 @@ extern "C" void *constructWidget(void *self, s32 x, s32 y, s32 flags, s32 width,
 #pragma pop
 
 #pragma scheduling invalid_target
+/* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by constructWidget):
+ * reinstall the vtable, destroy the owned column list at +0x244, run the UI
+ * widget base destructor and free the object when the delete flag is positive. */
 extern "C" RET_802223C4 destroyGridMenuWidget(void *self, s32 shouldDelete) {
-    /* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by constructWidget):
-     * reinstall the vtable, destroy the owned column list at +0x244, run the UI
-     * widget base destructor and free the object when the delete flag is positive. */
     s32 columnList;
     if (self != 0) {
         columnList = *(s32 *)((u8 *)self + 0x244);
