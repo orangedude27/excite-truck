@@ -75,13 +75,13 @@ void fn_8027D264(void) {
 }
 #pragma scheduling on
 /* Destroys two embedded element arrays (offset 0x2370, count 2, and base, count 3) and optionally frees the block. */
-void *destroyPlayerGroup(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        __array_delete((char *)arg0 + 0x2370, destroyEffectGroupList, 0xBD0, 2);
-        __array_delete(arg0, destroyEffectGroupList, 0xBD0, 3);
-        if (arg1 > 0) ((void (*)(void *))fn_80128668)(arg0);
+/* Deleting destructor of one player group in gEventPathGroups: frees its 3 career slot containers at +0 and 2 challenge slot containers at +0x2370, then the group itself when deleteFlags > 0. */ void *destroyPlayerGroup(void *group, int deleteFlags) {
+    if (group != 0) {
+        __array_delete((char *)group + 0x2370, destroyEffectGroupList, 0xBD0, 2);
+        __array_delete(group, destroyEffectGroupList, 0xBD0, 3);
+        if (deleteFlags > 0) ((void (*)(void *))fn_80128668)(group);
     }
-    return arg0;
+    return group;
 }
 #pragma scheduling on
 /* Deleting destructor of one 0xBD0-byte effect-group list (vtable sEffectGroupListVtable):
