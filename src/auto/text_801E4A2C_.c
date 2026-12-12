@@ -17,7 +17,7 @@ extern s32 stampGetOffsets(s32, s32 *, s32 *);
 extern s32 fn_802C501C(void);
 extern s32 stampGetHeight(s32);
 extern void drawFormattedText(s32, s32, s32, s32, s32, const char *, ...);
-/* "%s" in .sdata, the only format the counted-string drawer fn_801E4DBC needs.
+/* "%s" in .sdata, the only format the counted-string drawer drawCountedTextLine needs.
  * Declared scalar so its address folds into a single sda21 load. */
 extern s32 lbl_8055AEF0;
 #define STR_PERCENT_S lbl_8055AEF0
@@ -173,7 +173,7 @@ void drawFormattedText(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const c
  * formatted bitmap-font drawer drawFormattedText, which takes it as the argument of
  * its only format, "%s".  font 0 makes that drawer fall back to drawing the
  * plain string twice (shadow and foreground) instead of with glyphs. */
-void fn_801E4DBC(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const char *text, unsigned long length) {
+void drawCountedTextLine(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const char *text, unsigned long length) {
     char buf[0x100];
     strncpy(buf, text, length);
     buf[length] = 0;

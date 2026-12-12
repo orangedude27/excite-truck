@@ -825,7 +825,7 @@ void UIStyle_drawText(void *styleIndex, int x, int y, char *text, unsigned int f
     extern int gxCanvasDrawStamp(int, int, int, int, int);
     extern int gxGetImageFrameCount(void);
     extern int Abend_Panic(const char *, ...);
-    extern void fn_801E4DBC(int, int, int, int, int, const char *, unsigned long);
+    extern void drawCountedTextLine(int, int, int, int, int, const char *, unsigned long);
     extern char *strchr(const char *, int);
     extern unsigned long strlen(const char *);
     extern const char lbl_8033FC08[];
@@ -863,7 +863,7 @@ body:
     else yOffset = *(int *)((char *)style + 0x48);
     if (useEndPadding != 0) xOffset = *(int *)((char *)style + 0x4C);
     else xOffset = *(int *)((char *)style + 0x44);
-    fn_801E4DBC(*(int *)((char *)style + 4), 0, *(int *)((char *)style + 0x38),
+    drawCountedTextLine(*(int *)((char *)style + 4), 0, *(int *)((char *)style + 0x38),
                 x + xOffset, y + yOffset, text, lineLength);
     y += lineHeight;
     newline = strchr(text, 10);
