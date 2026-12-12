@@ -559,19 +559,27 @@ void updateUiAnimationClock(s32 useTickTime) {
     }
 }
 #pragma dont_inline on
-float getUiAnimPhase(long mode) {
-    /* Compute a time-based value using tick count (mode 1) or the current time source, clamped by computeMirroredPhase. */
+float getUiAnimPhase(long useTickTime) {
+#define kDisabledPhase lbl_80563610    /* 1.0f returned while the animation clock is off */
+#define kMillisPerSecond lbl_80563640  /* 1000.0f */
+#define kAnimPeriod lbl_80563648       /* 2.0f period passed to computeMirroredPhase */
+    /* Sample the UI animation clock: 1.0 while disabled, otherwise the mirrored
+     * [0,1] phase of a 2-second period, taken from tick time (mode 1) or the
+     * accumulated frame timer. */
     if (!sUiAnimEnabled) {
-        return lbl_80563610;
+        return kDisabledPhase;
     }
 
-    if (mode == 1) {
+    if (useTickTime == 1) {
         s32 ticks = KERNEL_GetTimeMs();
         f32 tickValue = ticks;
-        return computeMirroredPhase(tickValue / lbl_80563640, lbl_80563648);
+        return computeMirroredPhase(tickValue / kMillisPerSecond, kAnimPeriod);
     }
 
-    return computeMirroredPhase(getActiveTimeSeconds(), lbl_80563648);
+    return computeMirroredPhase(getActiveTimeSeconds(), kAnimPeriod);
+#undef kDisabledPhase
+#undef kMillisPerSecond
+#undef kAnimPeriod
 }
 #pragma dont_inline reset
 extern f32 lbl_80563610, lbl_80563640, lbl_80563648;
