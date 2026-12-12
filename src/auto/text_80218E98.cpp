@@ -6113,7 +6113,7 @@ extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
 }
 
 /* Constructs a derived UI widget: initializes the base widget via constructWidget with position (x, y), size (width, height), and id, installs vtable lbl_8033F880, and initializes derived fields at +0x254..+0x25C. */
-extern "C" void *fn_802224B4(void *self, s32 value25C, s32 x, s32 y,
+extern "C" void *constructDerivedWidget(void *self, s32 value25C, s32 x, s32 y,
                              s32 width, s32 height, s32 id, s32 value258,
                              u8 flag256, u8 flag257) {
     constructWidget(self, x, y, 0, width, height, id);
@@ -8416,7 +8416,7 @@ extern "C" s32 handleScrollListMessage(void *self, s32 message) {
     }
 }
 
-extern "C" void *fn_802224B4(void *, s32, s32, s32, s32, s32, s32, s32, u8, u8);
+extern "C" void *constructDerivedWidget(void *, s32, s32, s32, s32, s32, s32, s32, u8, u8);
 extern "C" char lbl_8033F7F4[];
 extern "C" s32 fn_80226528(void *arg0, s32 arg1) {
 #define selfStatePtr  (*(s32 **)((u8 *)arg0 + 0x27C))
@@ -8450,8 +8450,8 @@ extern "C" void moveScrollListTargets(void *self, s32 dir) {
 }
 
 /* Construct a cell widget: run the derived base constructor (vtable lbl_8033F880) with the box and id, install the cell vtable lbl_8033F7F4, cache packCellId(x, y) at +0x260 and clear +0x264. */ extern "C" void *constructCellWidget(void *self, s32 value25C, s32 x, s32 y, s32 width, s32 height, s32 id, s32 value258) {
-    /* Constructor: initialize base (fn_802224B4), set vtable, cache computed value at +0x260 and clear +0x264. */
-    fn_802224B4(self, value25C, x, y, width, height, id, value258, 1, 0);
+    /* Constructor: initialize base (constructDerivedWidget), set vtable, cache computed value at +0x260 and clear +0x264. */
+    constructDerivedWidget(self, value25C, x, y, width, height, id, value258, 1, 0);
     *(void **)self = (void *)&lbl_8033F7F4;
     *(s32 *)((u8 *)self + 0x260) = packCellId(x, y);
     *(s32 *)((u8 *)self + 0x264) = 0;
