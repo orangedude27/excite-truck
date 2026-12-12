@@ -3869,9 +3869,10 @@ void *createTickObject(s32 arg0) {
     return ptr;
 }
 
-/* Register a tick-listener node on a Bink tick object, linking it at the head
- * and storing its check/callback handlers. Runs with interrupts disabled. */
-/* Register a listener on a Bink tick object with interrupts disabled: fill in the node's active flag (+0xC), check and tick handlers (+0x14/+0x18), link it at the head of the tick's list (+0x30) and bump the list count (+0x38). */ void registerTickListener(void *tick, void *node, s32 checkFn, s32 tickFn) {
+/* Register a tick-listener node on a Bink tick object with interrupts disabled:
+   fill in the node's active flag (+0xC), its check and tick handlers (+0x14/+0x18),
+   link it at the head of the tick's list (+0x30) and bump the list count (+0x38). */
+void registerTickListener(void *tick, void *node, s32 checkFn, s32 tickFn) {
     s32 interruptState = OSDisableInterrupts();
     s32 one = 1;
     s32 old;
