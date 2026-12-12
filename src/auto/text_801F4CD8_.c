@@ -433,14 +433,14 @@ struct F52Obj {
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" int decodeObjectProperty(void *self, int sourceId, int outBuf, int outMax) {
+/* Decode the base64 property string identified by propertyId from the object into outData (outSize bytes max); returns 1 on success, 0 when the object has no encoded values or decoding fails. */ extern "C" int decodeObjectProperty(void *object, int propertyId, int outData, int outSize) {
     /* If this object reports an encoded value, fetch the encoded string for sourceId
        (v14) and base64-decode it into outBuf (up to outMax bytes); 1 on success, 0 else. */
-    int decoded = 0;
-    if (((F52Obj *)self)->vC()) {
-        decoded = ((int (*)(int, int, int))decodeBase64)(outBuf, outMax, (int)((F52Obj *)self)->v14(sourceId));
+    int result = 0;
+    if (((F52Obj *)object)->vC()) {
+        result = ((int (*)(int, int, int))decodeBase64)(outData, outSize, (int)((F52Obj *)object)->v14(propertyId));
     }
-    return decoded;
+    return result;
 }
 #pragma cplusplus on
 #pragma scheduling on
