@@ -1539,7 +1539,7 @@ extern "C" void fn_801587CC(void *container) {
  * mCount 0x38-byte records -- the three counters at +0x0/+0x4/+0x8 and the
  * value at +0xC -- then drops the three progress counters and the elapsed-time
  * counter and lets the player refresh itself through vtable slot 0x84. */
-extern "C" void resetBonusTrackerPlayer(Unk801577F0* player) {
+/* Reset the bonus tracker: zero every record's counters, clear the progress/time counters, then call the player's vtable slot 0x84 refresh hook. */ extern "C" void resetBonusTrackerPlayer(Unk801577F0* player) {
     f32 fzero = F32_ZERO; // 0.0f
     s32 i = 0;
     s32 offset = 0;
