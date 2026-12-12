@@ -2196,7 +2196,7 @@ void destroyDebugResources(void) {
 #pragma dont_inline on
 /* One frame of the "tedash.val" debug viewer while its UI object is up: polls the
  * UI's input events, makes the material set picked by matSetIndex the active one
- * (fn_802B0288() reloads the skagbag field caches when the set changes) and, in
+ * (setActiveMaterialSet() reloads the skagbag field caches when the set changes) and, in
  * every view but "Advanced", narrows the skagbag tables to the object selected in
  * the viewer (skipped while it is on "All Objects"). */
 void fn_802B87F4(void) {
@@ -2204,12 +2204,12 @@ void fn_802B87F4(void) {
 #define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
 #define objectIndex lbl_8055FA40 /* which object it shows; 6 is "All Objects" */
-    extern void fn_802B0288(void *matSet); /* fn_802AE588: switch to this material set */
+    extern void setActiveMaterialSet(void *matSet); /* fn_802AE588: switch to this material set */
     extern void fn_802B4E3C(s32 object);   /* fn_802B3F6C: object the skagbag tables answer for */
 
     if (uiFrame != 0) {
         fn_802B869C();
-        fn_802B0288((void *)fn_802B59A4(matSetIndex));
+        setActiveMaterialSet((void *)fn_802B59A4(matSetIndex));
         if (viewMode != 1) {
             if (objectIndex != 6) {
                 fn_802B4E3C(objectIndex);

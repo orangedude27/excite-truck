@@ -377,7 +377,7 @@ void fn_802AEA44(void) {
 #pragma scheduling on
 extern void fn_802BDC3C(void);
 extern void fn_802B59A4(int);
-extern void fn_802B0288();
+extern void setActiveMaterialSet();
 extern void fn_802BB674(int, int);
 extern void fn_802C10CC(int);
 extern int lbl_8055F974;
@@ -394,7 +394,7 @@ void applyActiveMaterialSet(void) {
     int i;
     if (gActiveMaterialSet == 0) {
         fn_802B59A4(0);
-        fn_802B0288();
+        setActiveMaterialSet();
     }
     i = 0;
     offset = 0;
@@ -1436,7 +1436,7 @@ void fn_802B0254(void) {
 #undef isDebugDrawReady
 }
 #pragma dont_inline reset
-void fn_802B0288(void *matSet) {
+void setActiveMaterialSet(void *matSet) {
     /* Switch the active material set; when it changes, reload the skagbag field caches for its data container (+8). */
 #define activeMatSet gActiveMaterialSet
     if ((void *)activeMatSet != matSet)
