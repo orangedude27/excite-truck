@@ -587,9 +587,6 @@ void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)
     return (void *)(block + 0x20);
 }
 #pragma pop
-/* Readability alias: rename_symbol is build-blocked because leftover unconfigured
- * units (src/auto/text_800F6490.cpp and siblings) still reference the generated name. */
-#define getFrameHeapFreeSize fn_800EC56C /* largest 32-byte-aligned allocatable block in a frame heap, 0 if under 0x20 remain */
 extern "C" u32 fn_800EC56C(void *__restrict soundHeapRef) {
     void **frameHeap = (void **)soundHeapRef;
     u32 allocSize;
