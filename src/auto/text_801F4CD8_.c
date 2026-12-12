@@ -76,7 +76,7 @@ extern FN_801F6A08_RETURN destroyClothGroup(void *, int);
 extern void addFabricEntry();
 extern void *initUniformClothGroup(void *);
 extern void *initNonUniformClothGroup(void *);
-extern void *fn_801F7090(void *);
+extern void *initFabricGroup(void *);
 /* Allocate and initialize the three global cloth system pools/buffers and clear their state pointers. */
 void initClothSystems(void) {
     char *poolData = lbl_8033AC68;
@@ -96,7 +96,7 @@ void initClothSystems(void) {
 
     allocated = operatorNew(0x124, poolData + 0x70);
     if (allocated != 0) {
-        allocated = fn_801F7090(allocated);
+        allocated = initFabricGroup(allocated);
     }
     gFabricGroup = allocated;
     gUniformFabricDrawEntry = 0;
@@ -1491,7 +1491,7 @@ extern int getPropertyFlags(void *);
 }
 #pragma cplusplus off
 #pragma pop
-void *fn_801F7090(void *pool) {
+void *initFabricGroup(void *pool) {
     /* Clear the third cloth-system pool: 0x120 bytes of entries plus the entry count at +0x120. */
     memset(pool, 0, 0x120);
     *(int *)((char *)pool + 0x120) = 0;
