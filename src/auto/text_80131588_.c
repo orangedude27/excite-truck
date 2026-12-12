@@ -843,7 +843,7 @@ extern "C" float getFloatProperty(void *node, s32 index) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-extern "C" s32 fn_8013284C(void *container, s32 symbolIndex) {
+extern "C" s32 invokeSymbolByIndex(void *container, s32 symbolIndex) {
     /* Look up the Nth name in the container that starts with '@' and invoke it via
      * the handler at +0x18; if not found (and no match), fall back to calling the
      * default handler at +0x14's slot 22 (or return 0 if absent). */
