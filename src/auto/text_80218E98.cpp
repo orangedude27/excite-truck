@@ -6310,7 +6310,7 @@ extern "C" void fn_80222AFC(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4
     *arg6 = *arg4 + (s32) *(f32 *)((u8 *)arg0 + 0xC);
 }
 
-extern "C" s32 isPointInsidePictureBounds(void *self, s32 unused1, s32 unused2, s32 x, s32 y) {
+/* Return 1 when the screen point (x, y) lies inside the picture widget's bounds, queried through vtable slot 3 as a half-open [left,right) x [top,bottom) rectangle. */ extern "C" s32 isPointInsidePictureBounds(void *self, s32 param1, s32 param2, s32 x, s32 y) {
     struct V {
         virtual void a0();
         virtual void a1();
@@ -6320,7 +6320,7 @@ extern "C" s32 isPointInsidePictureBounds(void *self, s32 unused1, s32 unused2, 
     s32 sp14, sp10, spC, sp8, result;
 
     /* Query bounds via virtual call and return 1 if (x,y) is inside [left,right) x [top,bottom). */
-    ((V*)self)->Call(unused1, unused2, &sp8, &spC, &sp10, &sp14);
+    ((V*)self)->Call(param1, param2, &sp8, &spC, &sp10, &sp14);
     result = 0;
     if (x >= sp8 && x < sp10 && y >= spC && y < sp14) {
         result = 1;
