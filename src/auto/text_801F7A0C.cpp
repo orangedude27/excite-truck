@@ -1345,17 +1345,18 @@ extern "C" void fn_801F92A8(void) {
 
 #pragma scheduling invalid_target
 extern "C" void *initPlacedObject(F92Obj *obj) {
-    /* Initialize an F92Obj with default fields, zeroed name buffers, and sentinel index. */
-    f32 defaultMin = gDefaultDropHeight;
-    f32 defaultMax = gZero;
+    /* Initialize a fresh placed object: install the base dispatch table and default
+     * fields, fill the two name/model buffers with 'a', and mark the index unset (-1). */
+    f32 dropHeight = gDefaultDropHeight;
+    f32 zero = gZero;
     obj->w108 = sPlacedObjInitVT;
     obj->w78 = 0;
-    obj->f7c = defaultMax;
-    obj->f80 = defaultMax;
+    obj->f7c = zero;
+    obj->f80 = zero;
     obj->w104 = 0;
     obj->f24 = 0;
     obj->f20 = 0;
-    obj->f28 = defaultMin;
+    obj->f28 = dropHeight;
     obj->b60 = 1;
     memset(obj, 0x61, 0x20);
     memset((char *)obj + 0x61, 0x61, 0x10);
