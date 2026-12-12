@@ -55,10 +55,10 @@ void initDriverVehicleData(void) {
 #pragma scheduling reset
 /* Resets/tears down the global object state used by this subsystem: clears
  * counters/handles, frees the primary buffers (gVehicleInfoList, sDriverInfoList),
- * and destroys the two auxiliary objects (sDriverValueFile, lbl_8055D53C) if set. */
+ * and destroys the two auxiliary objects (sDriverValueFile, sExtraValueFile) if set. */
 void shutdownDriverVehicleTables(void) {
     extern void *sDriverValueFile;
-    extern void *lbl_8055D53C;
+    extern void *sExtraValueFile;
     gVehicleInfoCount = 0;
     freeNewArrayBlock(gVehicleInfoList);
     gVehicleInfoList = 0;
@@ -69,9 +69,9 @@ void shutdownDriverVehicleTables(void) {
         ((void (*)(void *))releaseValueFile)(sDriverValueFile);
         sDriverValueFile = 0;
     }
-    if (lbl_8055D53C) {
-        ((void (*)(void *))releaseValueFile)(lbl_8055D53C);
-        lbl_8055D53C = 0;
+    if (sExtraValueFile) {
+        ((void (*)(void *))releaseValueFile)(sExtraValueFile);
+        sExtraValueFile = 0;
     }
 }
 
@@ -460,7 +460,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
 }
 
 extern void *sDriverValueFile;
-extern void *lbl_8055D53C;
+extern void *sExtraValueFile;
 extern char lbl_802FCEEC[];
 extern void loadCarClassObjects(void);
 extern void freeCarClassObjects(void);
@@ -482,7 +482,7 @@ extern void Abend_Panic(const char *, ...);
     sDriverInfoCount = 0;
     gVehicleInfoCount = 0;
     if (sDriverValueFile != 0) registerDriversAndVehicles(sDriverValueFile);
-    if (lbl_8055D53C != 0) registerDriversAndVehicles(lbl_8055D53C);
+    if (sExtraValueFile != 0) registerDriversAndVehicles(sExtraValueFile);
     if (gVehicleInfoCount == 0) Abend_Panic(lbl_802FCEEC);
     for (driverIndex = 0, driverOffset = 0; driverIndex < (int)sDriverInfoCount; driverOffset += 0x5C, driverIndex++) {
         vehicleCount = (int)gVehicleInfoCount;
