@@ -12,11 +12,11 @@ extern void fn_801819A0(void *, void *, void *, float, float, float);
 void fn_801D1184(void) {
     /* Allocate a 4-byte "carelmgr" object and install its vtable on success. */
     extern void *operatorNew(int, const char *);
-    extern void fn_801D0FA4(void);
+    extern void constructAudioListener(void);
     void *object;
     object = operatorNew(4, (const char *)&lbl_80338208[0]);
     if (object != 0) {
-        fn_801D0FA4();
+        constructAudioListener();
         *(void **)object = &lbl_80338214[0];
     }
 }
@@ -37,7 +37,7 @@ int fn_801D11D8(void *dstEntry, int index) {
     *(float *)((char *)dstEntry + 0x30) = *(float *)(fields + 0x64);
 }
 extern void *operatorNew(int, const char *);
-extern void fn_801D0FA4(void);
+extern void constructAudioListener(void);
 extern void *gCarTable[];
 extern void fn_801819A0(void *, void *, void *, float, float, float);
 extern float lbl_80562A4C;

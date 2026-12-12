@@ -25,11 +25,11 @@ extern char lbl_80338244[];
 // Allocates and initializes the "carelmgr" object, assigning its vtable when allocation succeeds.
 void fn_801D14EC(void) {
     extern void *operatorNew(int, const char *);
-    extern void fn_801D0FA4(void);
+    extern void constructAudioListener(void);
     void *object;
     object = operatorNew(4, (const char *)&lbl_80338238[0]);
     if (object != 0) {
-        fn_801D0FA4();
+        constructAudioListener();
         *(void **)object = &lbl_80338244[0];
     }
 }
