@@ -523,21 +523,21 @@ extern "C" void fn_802A50F8(void) {
 #pragma cplusplus reset
 #pragma scheduling invalid_target
 void spawnRainSystem(f32 intensity) {
-    /* Spawn the rain system: clamp intensity to 0..1, turn it into a drop count
-     * (0..512), allocate/init the "rain system" object, publish it to the
-     * global rain handle and build its render tracks. */
-    f32 norm;
+    /* Spawn the rain system: clamp intensity to 0..1, scale it to at most 512
+       drops, allocate and initialize the "rain system" object, publish it to
+       the global rain handle, then rebuild its particle tracks. */
+    f32 clampedIntensity;
     s32 dropCount;
-    s32 system;
+    s32 rainSystem;
 
-    norm = 1.0f < intensity ? 1.0f : intensity;
-    norm = norm > lbl_80564858 ? norm : lbl_80564858;
-    dropCount = (s32)(lbl_80564878 * norm);
-    system = operatorNew(0x44, lbl_80349C88);
-    if (system != 0) {
-        system = fn_802A6944(system, dropCount, 0);
+    clampedIntensity = 1.0f < intensity ? 1.0f : intensity;
+    clampedIntensity = clampedIntensity > lbl_80564858 ? clampedIntensity : lbl_80564858;
+    dropCount = (s32)(lbl_80564878 * clampedIntensity);
+    rainSystem = operatorNew(0x44, lbl_80349C88);
+    if (rainSystem != 0) {
+        rainSystem = fn_802A6944(rainSystem, dropCount, 0);
     }
-    gRainSystem = system;
+    gRainSystem = rainSystem;
     fn_802A50F8();
 }
 #pragma scheduling on
