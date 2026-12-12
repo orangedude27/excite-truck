@@ -1659,16 +1659,16 @@ void initCameraShakeASE(void *object) {
 
 #pragma push
 #pragma scheduling invalid_target
+/* CameraShake_ASE destructor: restore the vtable, clear the field at +4,
+ * free the owned block at +0x14 and optionally delete the object. */
 void *destroyCameraShakeASE(void *object, int shouldDelete) {
-    /* CameraShake_ASE destructor: restore the vtable, clear the field at +4,
-     * free the owned block at +0x14 and optionally delete the object. */
     s32 ownedBlock;
     if (object != 0) {
         ownedBlock = *(s32 *)((char *)object + 0x14);
         *(char **)object = gCameraShakeASEVtable;
         *(s32 *)((char *)object + 4) = 0;
-        if (ownedBlock != 0) freeOwnedHeapBlock(ownedBlock);
-        if (shouldDelete > 0) ((void (*)(void *))deleteCppObjectObj)(object);
+        if (ownedBlock != 0) fn_80128658(ownedBlock);
+        if (shouldDelete > 0) ((void (*)(void *))fn_80128668)(object);
     }
     return object;
 }
