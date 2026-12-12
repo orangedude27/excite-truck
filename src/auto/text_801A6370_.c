@@ -882,16 +882,16 @@ extern float sOneConst, sZeroConst, lbl_80562448;
 extern void fn_801A69F4(void *, float *);
 extern void fn_801A6C14(void *);
 extern void fn_801A7178(void *, float *);
-extern void fn_801A7530(void *, void *);
+extern void computeCameraBlendParams(void *, void *);
 extern void fn_801BE168(void *, void *, void *, void *);
 extern float PSVECDotProduct(void *, void *);
-/* Updates object/camera state: computes blend via fn_801A7530/fn_801A69F4/
+/* Updates object/camera state: computes blend via computeCameraBlendParams/fn_801A69F4/
    fn_801A7178, scales vector at +0x124 by (1-blend), resets direction at +0x118
    if its dot product exceeds threshold, applies transform, and clears a flag. */
 /* Updates the camera at once from the move's blend params: samples the move spline, fades the side vector at 0x124 by (1-blend), resets the up vector at 0x118 to (0,1,0) if it blew up, pushes the pose to the scene record and starts the pending next move. */ void updateCameraImmediately(void *self) {
     float blend, one, up, side;
     char *camera = (char *)self;
-    fn_801A7530(camera, &blend);
+    computeCameraBlendParams(camera, &blend);
     fn_801A69F4(camera, &blend);
     fn_801A7178(camera, &blend);
     one = sOneConst;
@@ -922,7 +922,7 @@ extern float PSVECDotProduct(void *, void *);
  * 0, or the move has just ended (the flag at 0x2741) - it is blended all the
  * way over, so all four come out 1.0; otherwise they are the four floats
  * the move's blend-parameter query points at (a stub returning null in this build). */
-void fn_801A7530(void *camera, void *blendParams) {
+void computeCameraBlendParams(void *camera, void *blendParams) {
     /* Two words moved as one aggregate: that is what makes the compiler pair
      * the loads and stores below as the original does
      * (lwz r4,4 / lwz r0,8 / stw r4,4 / stw r0,8). */
