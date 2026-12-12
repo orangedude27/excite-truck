@@ -516,7 +516,7 @@ void fn_802168DC(void) {
 /* UIWindow_DispatchToGroup: forward to the window method that calls a virtual
  * handler on each child widget belonging to the given group. */
 void fn_802168E0(void) {
-    fn_80218B88();
+    dispatchUiGroupSound();
 }
 
 extern void *sPrimaryUiGroup;

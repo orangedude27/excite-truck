@@ -48,7 +48,7 @@ struct UiWidget {
     unsigned char gap2[8];
     void *parent;          /* 0x2C: the window/group this widget was added to (UIWindow_AddChild) */
     unsigned char gap3[0x208];
-    int soundMask;         /* 0x238: sound-group bits (UIGroupIdToMask); fn_80218B88 dispatches on it */
+    int soundMask;         /* 0x238: sound-group bits (UIGroupIdToMask); dispatchUiGroupSound dispatches on it */
 };
 
 /* One entry of a menu group's selection list.  fn_80217BD8 appends a pair and
@@ -1432,7 +1432,7 @@ void UiGroup_EnableSoundGroup(void *group, int bitIndex) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Invoke a two-argument method (vslot 8) on each child object whose flag bits match the mask for the given index. */
-extern "C" void fn_80218B88(void *container, int index, int arg2, int arg3, int arg4) {
+extern "C" void dispatchUiGroupSound(void *container, int index, int arg2, int arg3, int arg4) {
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
