@@ -64,8 +64,8 @@ void objectPoolRebuildFreeList(void *pool) {
  * one instance is the "Joint Pool").  Restores this class's vtable, releases the
  * block buffer unless the caller supplied it, clears the pointer and, when
  * `deleteFlag` is set, releases the pool object itself.
- * Intended name: objectPoolDestroy (rename blocked: the stale, unconfigured unit
- * src/game/iy_nw4r_snd.cpp still declares the generated name). */
+ * (Renaming this symbol is blocked: the unconfigured unit src/game/iy_nw4r_snd.cpp
+ * still forward-declares the generated name.) */
 void *fn_8012A260(void *pool, s32 deleteFlag) {
     struct Pool {
         void **vtable;      /* +0x00 */
