@@ -2297,7 +2297,7 @@ loop_check:
 
 #pragma cplusplus off
 /* Destroys/clears two embedded subobjects at offsets 0xE0 and 0x34 and optionally finalizes. */
-void *fn_80163658(void *obj, s32 freeFlag) {
+void *destroyObjectAndFree(void *obj, s32 freeFlag) {
     if (obj != 0) {
         if (obj != 0) {
             if ((u32)obj + 0xE0 != 0) {
