@@ -248,8 +248,8 @@ void fn_802E9CF0(void) {
 }
 
 #pragma dont_inline on
+/* Report SD card unmount/detach check failures for the active card slot after shutting down the MP3 stream. */
 void reportCardCheckFailures(void) {
-    /* Report SD card unmount/detach failures for the active card slot. */
     #define sFAUnmountFailMsg lbl_8034E3E0
     #define sFADetachFailMsg lbl_8034E3F0
     #define gCardStatus lbl_805076B8
