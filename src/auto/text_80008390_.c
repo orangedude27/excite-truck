@@ -143,7 +143,7 @@ extern void fn_8027888C(int);
 extern void fn_80278894(int);
 extern void fn_8027889C(float);
 extern void fn_802788E0(float);
-extern int fn_80278924(float *, float *);
+extern int getPlaybackRangeSeconds(float *, float *);
 extern float getGameTimeSeconds(void);
 extern void fn_801E85BC(int);
 extern void fn_801E85CC(int);
@@ -599,7 +599,7 @@ void fn_80008F98(void)
     fn_802C974C(lbl_805601B8, lbl_805601D4, lbl_805601D8);
     spC = var_f27;
     sp8 = var_f27;
-    fn_80278924(&spC, &sp8);
+    getPlaybackRangeSeconds(&spC, &sp8);
     var_f1 = getGameTimeSeconds();
     var_r31 = 0;
     if ((var_f1 >= spC) && (var_f1 <= sp8))
@@ -794,7 +794,7 @@ void fn_80009534(void) {
     register s32 var26;
     register s32 *p27;
     register char *p28;
-    s32 flag31;
+    register s32 flag31;
     f32 view[3][4];
     u32 vv;
     var16 = 0;
