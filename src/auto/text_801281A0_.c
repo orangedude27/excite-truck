@@ -225,7 +225,7 @@ void *fn_801288AC(void *, s32, char *, s32);
     #undef heapPendingSize
     #undef heapUseSecondary
     #undef memAllocDisabledMsg
-    #undef internalAllocLabel
+
 }
 #pragma scheduling on
 #pragma cplusplus off
