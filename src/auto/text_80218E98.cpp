@@ -5218,38 +5218,29 @@ extern "C" void fn_8022071C(void *widget) {
 }
 
 extern "C" void *sliderBarWidgetVtable[];
-/* Deleting destructor of the slider bar widget constructSliderBar builds (vtable
- * sliderBarWidgetVtable): restore its vtable, release the two slider images it loaded,
- * run the base Widget destructor and, when the deleting flag is set (scalar
- * deleting destructor), free the object itself. */
+/* Deleting destructor of the slider bar widget that constructSliderBar builds: restore its
+ * vtable, release the groove (slider1.img) and fill (slider2.img) images it loaded, run the
+ * base widget destructor and, when the deleting flag is set, free the object itself. */
 extern "C" void *destroySliderBarWidget(void *self, s32 deletingFlag) {
-    /* The slider bar constructSliderBar builds into a 0x264-byte UI node: the groove
-       (slider1.img) drawn full size with a fill (slider2.img) scaled to
-       *value between minValue and maxValue (drawSliderBar). */
     struct SliderBarWidget {
         void *vtable;     /* +0x000 */
         u8 widget[0x240]; /* +0x004 base Widget state */
         s32 *value;       /* +0x244 index the slider moves */
-        void *trackImage; /* +0x248 slider1.img */
-        void *barImage;   /* +0x24C slider2.img */
+        void *trackImage; /* +0x248 slider1.img groove, drawn full size */
+        void *barImage;   /* +0x24C slider2.img fill, scaled to *value */
         s32 minValue;     /* +0x250 lowest index */
         s32 maxValue;     /* +0x254 one past the highest */
     };
-    #define SliderBar_vtable sliderBarWidgetVtable
-    #define Image_release    releaseImageArt
 
     if (self != NULL) {
-        ((SliderBarWidget *)self)->vtable = SliderBar_vtable;
-        Image_release(((SliderBarWidget *)self)->trackImage);
-        Image_release(((SliderBarWidget *)self)->barImage);
+        ((SliderBarWidget *)self)->vtable = sliderBarWidgetVtable;
+        releaseImageArt(((SliderBarWidget *)self)->trackImage);
+        releaseImageArt(((SliderBarWidget *)self)->barImage);
         Widget_dtor(self, 0);
         if (deletingFlag > 0) {
             Mem_freeObject(self);
         }
     }
-
-    #undef SliderBar_vtable
-    #undef Image_release
     return self;
 }
 
