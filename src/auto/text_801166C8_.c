@@ -4007,7 +4007,7 @@ u32 binkTickTryLock(s32 lockTick, void *lockObj) {
 
 /* Spins until the lock at lockObj (+0xC state, +0x10 count, +0x14/+0x18 guards)
    can be acquired via binkTickTryLock, yielding the thread between attempts. */
-void binkTickLock(s32 lockTick, void *lockObj) {
+/* Spins until the Bink tick lock (lockObj) can be acquired via binkTickTryLock, yielding the thread between attempts. */ void binkTickLock(s32 lockTick, void *lockObj) {
     if (lockTick != 0 && lockObj != 0 &&
         *(s32 *)((u8 *)lockObj + 0x18) != 0 &&
         *(s32 *)((u8 *)lockObj + 0x14) != 0) {
