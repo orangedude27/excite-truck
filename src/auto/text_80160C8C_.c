@@ -417,7 +417,7 @@ s32 fn_80160CE4(void) {
 #pragma scheduling invalid_target
 extern "C" char lbl_8032F790[];
 extern "C" void fn_80158558(void *);
-extern "C" s32 fn_80158618(s32);
+extern "C" s32 getBonusCategoryIndex(s32);
 static inline void fn_80160CF4_clear(void *p) {
     (void)p;
 }
@@ -534,7 +534,7 @@ extern "C" void buildContestEntries(void) {
                         a = c->attr((const char *)&lbl_8055A0C4);
                         ent[0] = -1;
                         for (j = 0, p = names; j < 4; j++, p++) if (stricmp(a, *p) == 0) ent[0] = j + 0x10;
-                        if (ent[0] == -1) ent[0] = fn_80158618((s32)a);
+                        if (ent[0] == -1) ent[0] = getBonusCategoryIndex((s32)a);
                         ent[1] = c->attrInt((const char *)&lbl_8055A0D4);
                     }
                     i++;

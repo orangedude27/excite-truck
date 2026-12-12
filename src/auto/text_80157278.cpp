@@ -520,7 +520,7 @@ extern "C" void *operatorNew(u32, void *);
 
 extern "C" s32 lbl_8032E540[];
 // 15 bonus-category name strings ("air", "nice_landing", ...), indexed by
-// BonusTracker::GetType(); fn_80158618 looks names up in it.
+// BonusTracker::GetType(); getBonusCategoryIndex looks names up in it.
 #define gBonusCategoryNames lbl_8032E540
 #pragma scheduling invalid_target
 extern "C" s32 hasAcarTag(s32 carIndex) {
@@ -1442,7 +1442,7 @@ found:
 }
 #pragma pop
 /* Find the index of a named event in lbl_8032E540 (15 entries), or -1 if absent. */
-extern "C" s32 fn_80158618(const char* name) {
+extern "C" s32 getBonusCategoryIndex(const char* name) {
     const char** entry = (const char**)lbl_8032E540;
     u32 index = 0;
     for (;;) {
