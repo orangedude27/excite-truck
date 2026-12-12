@@ -1739,13 +1739,13 @@ extern "C" void* fn_801FF364(void* pool, int shouldFree) {
     return pool;
 }
 
-extern "C" void updatePathPools(void* container, float arg) {
+/* Advance the in-use drones of every pool in a PathPoolTable (count at +0x2C0) by dt. */ extern "C" void updatePathPools(void* table, float dt) {
     /* Update each of the container's 0x58-sized entries (count at +0x2C0). */
-    char* entry = (char*)container;
+    char* pool = (char*)table;
     int i = 0;
-    while (i < *(int*)((char*)container + 0x2C0)) {
-        advancePoolDrones(container, entry, arg);
-        entry += 0x58;
+    while (i < *(int*)((char*)table + 0x2C0)) {
+        advancePoolDrones(table, pool, dt);
+        pool += 0x58;
         ++i;
     }
 }
