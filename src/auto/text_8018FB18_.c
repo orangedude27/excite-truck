@@ -26,7 +26,7 @@ typedef struct VObj318 { void **vtbl; } VObj318;
 typedef struct Hybrid {
     /* 0x00 */ void *vtable;
     /* 0x04 */ void *field4;
-    /* 0x08 */ void *gameDriver;  /* AI / park driver made by fn_80134E90 & co. */
+    /* 0x08 */ void *gameDriver;  /* AI / park driver made by allocAIDriver & co. */
     /* 0x0C */ void *inputDriver; /* player input driver (fn_801912B4) */
     /* 0x10 */ void *activeDriver;
     /* 0x14 */ char pad14[0x0C];
@@ -111,7 +111,7 @@ extern "C" unsigned char lbl_8055E522;
 extern "C" void *operatorNew(s32, const void *);
 extern "C" void fn_801912B4(void *);
 extern "C" void *createHybrid(void *, s32, s32);
-extern "C" void *fn_80134E90(void);
+extern "C" void *allocAIDriver(void);
 extern "C" void *getAiDriver(int);
 extern "C" void *fn_80135078(void);
 extern "C" void *fn_801A520C(void *, void *);
@@ -122,7 +122,7 @@ extern "C" char lbl_8055A470[7];
  * The current game mode's master object (getArenaMaster, one of the masters chosen by
  * createArenaMaster from the mode id in the session settings record) says which driver
  * object drives the car; when it has none, one is made here: an AI driver
- * ("AIDriver", fn_80134E90) for modes flagged 0x100 or for the 0x180201 mode,
+ * ("AIDriver", allocAIDriver) for modes flagged 0x100 or for the 0x180201 mode,
  * otherwise a park driver ("ParkDriver", fn_80135078).
  * Then, in order: the player's input driver ("PlayerDriver", fn_801912B4), the
  * "Hybrid" that ties the driver to that input driver (createHybrid) and finally the
@@ -201,7 +201,7 @@ extern "C" void createLocalPlayerCar(void) {
     if (((unsigned int *)session)[1] == 0x180304) lbl_8055E522 = 0;
     if (driver == 0) {
         unsigned int mode = ((unsigned int *)session)[1];
-        if ((mode & 0x100) != 0) driver = fn_80134E90();
+        if ((mode & 0x100) != 0) driver = allocAIDriver();
         else if (mode == 0x180201) driver = getAiDriver(mode);
         else driver = fn_80135078();
     }

@@ -19,7 +19,7 @@ extern void *getCurrentModeObject(void);
   extern f32 calcFallbackAiListLength(void);
   extern f32 getBaseAiListLength(void);
   extern s32 fn_801769A8(void);
-  extern void *fn_80134E90(void);
+  extern void *allocAIDriver(void);
       /* getAiDriver takes bits arg; see definition */
   extern void *fn_80134FF8(void);
   extern void *fn_801350C0(void);
@@ -521,7 +521,7 @@ f32 fn_80134E34(f32 value) {
 }
 #pragma scheduling on
 #pragma pop
-void *fn_80134E90(void) {
+void *allocAIDriver(void) {
     /* Allocates a 0x30C-byte "AIDriver" object, initializes it, and returns it (0 if allocation fails). */
     void *driver = operatorNew(0x30C, sAIDriverName);
     if (driver != 0) {
@@ -601,7 +601,7 @@ extern "C" void *getAiDriver(s32 arenaType)
     if (driver == 0) {
         switch (arenaType) {
         case 0x180201:
-            return fn_80134E90();
+            return allocAIDriver();
         default:
             Abend_Log(sNoArenaDriverMsg, (void *)arenaType);
             return fn_80134FF8();
@@ -626,7 +626,7 @@ s32 fn_80134F40(void) {
     if (useParkDriver) driver = fn_801350C0();
     else {
         driverBits = *((u32*)driver + 1);
-        if (driverBits & 0x100) driver = fn_80134E90();
+        if (driverBits & 0x100) driver = allocAIDriver();
         else if (driverBits & 0x200) driver = ((void *(*)(s32))getAiDriver)(driverBits);
         else driver = fn_80134FF8();
     }
