@@ -3380,7 +3380,7 @@ s32 deleteTextEntryRecord(s32, s32);
  * records when the coin_file feature is present, resets the growcoin /
  * MechaSimpleArray tables, stops the "prerace.sfx" sound and clears the
  * flag saying that sound has been started. */
-void resetBetaMaster(void *object) {
+/* Betamaster reset: clear the per-car coin records when the coin_file feature is present, reset the pickup tables, stop the "prerace.sfx" sound and clear its started flag. */ void resetBetaMaster(void *object) {
     /* One of the game's Sound objects (created by createSoundObject, pool tag
      * "Sound"); its update Sound3D_update stops the sound when +0x4A is set. */
     struct Sound {
