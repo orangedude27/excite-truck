@@ -257,15 +257,18 @@ extern void mrModelSortDisplayEntries(void);
 extern int lbl_804C1390[];
 #pragma dont_inline on
 #pragma dont_inline on
-/* Refresh model entries for one detail level (>0) or all levels, then notify the status hook. */ void MRModel_SubmitDisplayEntries(int level) {
+/* Submit the display entries of one detail level (sortGroup 1..9) or of every
+ * level (sortGroup 0) to the draw list: rebuild the sorted entry pool first, then
+ * hand each entry's node chain to fn_802C5690, and notify the status hook once. */
+void MRModel_SubmitDisplayEntries(int sortGroup) {
     int itemCount;
     void **entries;
     int index;
     mrModelSortDisplayEntries();
-    if (level > 0) {
-        void *entry = MRModel_GetDetailLevelRecord(level);
-        entries = *(void ***)entry;
-        itemCount = *(int *)((char *)entry + 4);
+    if (sortGroup > 0) {
+        void *levelRecord = MRModel_GetDetailLevelRecord(sortGroup);
+        entries = *(void ***)levelRecord;
+        itemCount = *(int *)((char *)levelRecord + 4);
     } else {
         itemCount = lbl_804C1390[0];
         entries = *(void ***)(lbl_804C1390 + 2);
