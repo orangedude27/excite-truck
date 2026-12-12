@@ -148,7 +148,7 @@ void *fn_801F1DE4(void) {
 /* Allocates and initializes a 0x40-byte "Sky" object (vtable skyVtable)
  * with a 3x3 identity matrix (stored as 12 floats starting at +0x0C),
  * flags at +0x08/+0x3C, and zeros elsewhere. */
-void createSky(void) {
+/* Allocates and initializes the 0x40-byte Sky object (vtable skyVtable, alloc tag skyAllocTag "Sky") with a 3x3 identity matrix at +0x0C, flags 1/0 at +0x08/+0x3C. */ void createSky(void) {
     void *object = operatorNew(0x40, &skyAllocTag);
     if (object != 0) {
         float zero;
