@@ -19,7 +19,7 @@ void fn_801FC8A8(void) {
  * (fn_801EBBB4), which releases the two resource handles gSoundModelHandle and
  * gParamModelHandle, then destroys the gEBContext singleton gEBSceneContext and
  * frees its block -- or, when no context is loaded, brings down the whole
- * list of engine subsystems (fn_802AE9D0) instead. */
+ * list of engine subsystems (runUIFallbackCleanup) instead. */
 void fn_801FC8D8(void) {
     fn_801EBBB4();
 }

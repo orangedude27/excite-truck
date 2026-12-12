@@ -1356,7 +1356,7 @@ void fn_80255604(s32 mode) {
 }
 
 void fn_8025567C(void) {
-    #define resetUiSubsystems  fn_802AE9D0
+    #define resetUiSubsystems  runUIFallbackCleanup
     #define resetViewState     fn_80252BC8
     #define freeStunParts      fn_802ABC2C
     #define releaseAlarmObject fn_801EFF70

@@ -169,7 +169,7 @@ extern char lbl_8034A064[];
 /* Release the wave-table workspace buffer: pass releaseBufferPointer the address of the
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
  * fn_802AE5E0), so it frees the buffer and zeroes the slot.  Called from the
- * subsystem shutdown sequence in fn_802AE9D0. */
+ * subsystem shutdown sequence in runUIFallbackCleanup. */
 void fn_802AE644(void) { releaseBufferPointer(gWaveTableWorkspace); }
 
 /* If the object holds a buffer pointer at offset 0, free it and clear the field. */
@@ -339,7 +339,7 @@ void fn_802AE7C0(void) {
 
 #pragma scheduling invalid_target
 /* Run the shutdown/cleanup sequence for the UI/view subsystems and clear their global state. */
-void fn_802AE9D0(void) {
+void runUIFallbackCleanup(void) {
     lbl_8055CD78 = (void *)-1;
     fn_802C10C4();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)

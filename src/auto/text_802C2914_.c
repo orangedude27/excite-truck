@@ -60,7 +60,7 @@ extern "C" void finalizeListNodePool(void) {
     treeShadowListCommitted = 1;
 }
 #pragma cplusplus off
-/* Clear the commit-done flag (part of the UI shutdown reset in fn_802AE9D0). */
+/* Clear the commit-done flag (part of the UI shutdown reset in runUIFallbackCleanup). */
 void fn_802C2A34(void) {
 #define sCommitDone treeShadowListCommitted
     sCommitDone = 0;
