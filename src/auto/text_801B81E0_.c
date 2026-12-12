@@ -422,53 +422,25 @@ extern "C" void fn_801B8610(void *arg0, void *arg1) {
     ((Dummy_801B8318 *)gArenaMaster)->f36(arg0, arg1);
 }
 #pragma cplusplus on
-extern "C" int amasterQueryPlacement(int arg0, int arg1, int arg2) {
-    /* Forwards three arguments to vtable slot 0xA0 of the global UI/game object
-     * (gArenaMaster), returning 1 immediately if queryContestEntryHandle indicates blocked. */
-    struct Dummy_801B8630 {
-        virtual void d0();
-        virtual void d1();
-        virtual void d2();
-        virtual void d3();
-        virtual void d4();
-        virtual void d5();
-        virtual void d6();
-        virtual void d7();
-        virtual void d8();
-        virtual void d9();
-        virtual void d10();
-        virtual void d11();
-        virtual void d12();
-        virtual void d13();
-        virtual void d14();
-        virtual void d15();
-        virtual void d16();
-        virtual void d17();
-        virtual void d18();
-        virtual void d19();
-        virtual void d20();
-        virtual void d21();
-        virtual void d22();
-        virtual void d23();
-        virtual void d24();
-        virtual void d25();
-        virtual void d26();
-        virtual void d27();
-        virtual void d28();
-        virtual void d29();
-        virtual void d30();
-        virtual void d31();
-        virtual void d32();
-        virtual void d33();
-        virtual void d34();
-        virtual void d35();
-        virtual void d36();
-        virtual void d37();
+/* If the active contest entry handles the request, report blocked (1); otherwise forward
+ * the placement args to arena-master vtable slot 0xa0 and return its result. */
+extern "C" int amasterQueryPlacement(void *placement, int slot, int startType) {
+    struct ArenaMasterPlacement {
+        virtual void d0();  virtual void d1();   virtual void d2();  virtual void d3();
+        virtual void d4();  virtual void d5();   virtual void d6();  virtual void d7();
+        virtual void d8();  virtual void d9();   virtual void d10(); virtual void d11();
+        virtual void d12(); virtual void d13();  virtual void d14(); virtual void d15();
+        virtual void d16(); virtual void d17();  virtual void d18(); virtual void d19();
+        virtual void d20(); virtual void d21();  virtual void d22(); virtual void d23();
+        virtual void d24(); virtual void d25();  virtual void d26(); virtual void d27();
+        virtual void d28(); virtual void d29();  virtual void d30(); virtual void d31();
+        virtual void d32(); virtual void d33();  virtual void d34(); virtual void d35();
+        virtual void d36(); virtual void d37();
         virtual int call(int, int, int);
     };
     extern int queryContestEntryHandle(void);
     if (queryContestEntryHandle() != 0) return 1;
-    return ((Dummy_801B8630 *)gArenaMaster)->call(arg0, arg1, arg2);
+    return ((ArenaMasterPlacement *)gArenaMaster)->call((int)placement, slot, startType);
 }
 /* Forwards an object to virtual slot f41 of the current arena-event master object. */
 extern "C" void fn_801B86A4(void *object) {
