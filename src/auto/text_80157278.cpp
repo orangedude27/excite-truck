@@ -1441,7 +1441,7 @@ found:
 }
 #pragma pop
 /* Find the index of a named event in sBonusCategoryNames (15 entries), or -1 if absent. */
-extern "C" s32 getBonusCategoryIndex(const char* name) {
+/* Index of a bonus event name in sBonusCategoryNames (15 entries) via stricmp, or -1 if absent. */ extern "C" s32 getBonusCategoryIndex(const char* name) {
     const char** entry = (const char**)sBonusCategoryNames;
     u32 index = 0;
     for (;;) {
