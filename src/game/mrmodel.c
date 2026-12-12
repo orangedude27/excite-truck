@@ -441,7 +441,7 @@ done:
 }
 
 #pragma scheduling invalid_target
-void *fn_802C5A60(int arg0, int arg1, u16 arg2) {
+void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
     struct Entry {
         s32 key0;
         u16 refs;
@@ -533,7 +533,7 @@ void ModelDisplayNode_release(int *displayNode) {
 }
 #pragma scheduling on
 extern int RegisterTextureByName(void *, int);
-extern void *fn_802C5A60(int, int, u16);
+extern void *MRModel_GetTextureNode(int, int, u16);
 #pragma push
 #pragma small_data off
 extern int lbl_8034B1F0[];
@@ -548,7 +548,7 @@ void MRModel_LinkTextureNode(int *element, int slot, int sourceItems) {
     s16 texRef = *(s16 *)((char *)sourceTexNode + 6);
     u16 nodeKey = texRef - 1;
     *(int *)((char *)element + slot * 4 + 0x14) =
-        (int)fn_802C5A60(textureHandle, baseId, nodeKey);
+        (int)MRModel_GetTextureNode(textureHandle, baseId, nodeKey);
 }
 #pragma pop
 extern int fn_8012C33C(char *);
@@ -594,7 +594,7 @@ void registerItemTexture(void *item, int slot, int subKeyKind, int suffix) {
         secondKey = TextureSlot_getWrapMode();
         subKey = packU16Key(getTextureSlotFilter(textureIndex), secondKey);
     }
-    *(int *)((char *)item + slot * 4 + 0x14) = (int)fn_802C5A60(textureIndex, baseId, subKey);
+    *(int *)((char *)item + slot * 4 + 0x14) = (int)MRModel_GetTextureNode(textureIndex, baseId, subKey);
 }
 
 /* Iterate over all 0x10-byte GroupEntry records in a model's GroupList and
