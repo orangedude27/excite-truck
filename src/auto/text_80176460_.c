@@ -820,7 +820,9 @@ s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
 }
 #pragma scheduling on
 #pragma dont_inline on
-/* Promotes the pending PhysicsCommand (sPendingCommand / lbl_804303D4) into the active command slot (sActivePhysicsCommand), resets the pending command to PHYS_MODE_NONE, runs physics world reset (fn_80179320), and advances the physics state machine (sPhysicsState) to state 3. */
+/* Promote the pending PhysicsCommand (sPendingCommand) into the active command slot
+ * (sActivePhysicsCommand), reset the pending command to PHYS_MODE_NONE, run the
+ * physics world reset (fn_80179320) and advance sPhysicsState to 3. */
 void applyPendingPhysicsCommand(void) {
     if (*(volatile s32 *)sPendingCommand != PHYS_MODE_NONE) {
         ((s32 *)sActivePhysicsCommand)[0] = *(s32 *)sPendingCommand;
