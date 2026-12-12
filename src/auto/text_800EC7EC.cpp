@@ -1084,7 +1084,7 @@ void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)
     return (void *)(block + 0x20);
 }
 #pragma pop
-extern "C" u32 fn_800EC56C(void *__restrict soundHeapRef) {
+extern "C" u32 getFrameHeapFreeSize(void *__restrict soundHeapRef) {
     void **frameHeap = (void **)soundHeapRef;
     u32 allocSize;
     /* Return the largest 32-byte-aligned block the sound archive's frame heap can
