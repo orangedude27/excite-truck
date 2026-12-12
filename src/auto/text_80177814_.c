@@ -116,7 +116,7 @@ long fn_80177988(void) {
 #pragma use_lmw_stmw off
 /* Zero-initialize the four parallel 75-entry weight tables: lbl_80430700 and
    lbl_804305D4 directly, terrainWeights / lbl_804425DC via the setters. */
-void fn_80177990(void) {
+void resetTerrainWeights(void) {
     float zero = 0.0f;
     float *weightA = &lbl_80430700[0];
     float *weightB = &lbl_804305D4[0];
@@ -1038,11 +1038,11 @@ void setMorphAudioWeight(int index, float weight) {
 }
 
 #pragma dont_inline on
-/* Tail-call wrapper for external callers of fn_80177990: zero the four parallel
+/* Tail-call wrapper for external callers of resetTerrainWeights: zero the four parallel
  * 75-entry weight tables (lbl_80430700 / lbl_804305D4 and, through the setters,
  * terrainWeights / lbl_804425DC). */
 void fn_80178DD0(void) {
-    fn_80177990();
+    resetTerrainWeights();
 }
 
 extern char sMessagePool[];
@@ -1454,7 +1454,7 @@ extern "C" void musicPreRaceInit(void);
 extern "C" void fn_801E1E30(void);
 extern "C" void fn_801D0ED4(void);
 extern "C" void fn_801777A8(void);
-extern "C" void fn_80177990(void);
+extern "C" void resetTerrainWeights(void);
 extern "C" void fn_80177814(int *);
 extern "C" void seedRngSlot(int, int, int);
 extern "C" void fn_80176A34(int);
@@ -1485,7 +1485,7 @@ extern "C" void fn_80179320(void)
   animLerpFraction = initial;
   lbl_8055E44C = 0;
   lbl_8055E458 = 0;
-  fn_80177990();
+  resetTerrainWeights();
   if (isReplayModeActive() != 0)
   {
     fn_80177814(&lbl_8055E418);
