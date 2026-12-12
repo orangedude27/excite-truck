@@ -941,7 +941,7 @@ void fn_801A7530(void *camera, void *blendParams) {
         *(float *)((char *)blendParams + 0xC) = one;
         *(float *)blendParams = one;
     } else {
-        src = getMoveBlendParams();
+        src = fn_80265D98();
         *(float *)blendParams = *src;
         *(WordPair *)((char *)blendParams + 4) = *(WordPair *)((char *)src + 4);
         *(int *)((char *)blendParams + 0xC) = *(int *)((char *)src + 0xC);
