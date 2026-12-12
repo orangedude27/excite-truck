@@ -2849,7 +2849,7 @@ extern "C" void fn_800B777C(void *object) {
     }
 }
 
-/* VFiPFLOCK_Acquire: acquire a recursive PF lock, waiting on its semaphore if unheld or held by another thread, and return the previous recursion count. */
+/* Acquire a recursive PF lock, waiting on its semaphore if unheld or held by another thread; returns the previous recursion count. */
 extern "C" s32 vfLockAcquire(void *lock) {
     u32 curThread;
     s32 prevCount;
