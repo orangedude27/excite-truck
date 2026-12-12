@@ -83,7 +83,7 @@ struct ETConfigPaths {
 extern void fn_802BE7F8(void);
 extern void fn_802B40F8(void);
 extern void fn_802B0914(void);
-extern void fn_802C26F0(void);
+extern void setupSwlMapLightmap(void);
 extern void fn_802B1E28(void);
 extern void fn_802B57B8(void);
 extern void loadMatMapLayers(void);
@@ -289,7 +289,7 @@ void fn_802AE7C0(void) {
     fn_802BE7F8();
     fn_802B40F8();
     fn_802B0914();
-    fn_802C26F0();
+    setupSwlMapLightmap();
     fn_802B1E28();
     fn_802B57B8();
     loadMatMapLayers();
