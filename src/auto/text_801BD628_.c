@@ -84,7 +84,7 @@ void massListElementCtor(void) {
  * and cc lists were carved out of allocator blocks whose header sits 0x10 below
  * the data, while the cx and a lists are plain buffers.  Clears the mass list
  * pointer, the slot index and the pool capacity. */
-void destroyVehiclePools(void) {
+/* Frees the five per-vehicle simulation pools (mass/cs/cc allocator blocks, cx/a buffers) and resets the slot index and capacity. */ void destroyVehiclePools(void) {
     if (massRecords != 0) { /* massList */
         freeNewArrayBlock(massRecords - 0x10);
     }
