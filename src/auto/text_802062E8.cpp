@@ -65,7 +65,7 @@ extern int gSoundManager;
 extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
-extern "C" void fn_802073A4(void*, int, int);
+extern "C" void SoundDash_update(void*, int, int);
 extern int lbl_8055ED8C;
 extern void *lbl_8055ED90;
 extern char lbl_8033BD3C[];
@@ -1001,7 +1001,7 @@ extern "C" f32 fn_802072DC(void) {
 }
 #pragma pop
 /* Updates queued mix dispatch state, then flushes two pending float commands (flags at +0x6C/+0x6D, values at +0x64/+0x68) to the owned object at +0x0C via vtable slots +0x3C/+0x40. */
-extern "C" void fn_802073A4(void *self, int arg1, int arg2) {
+extern "C" void SoundDash_update(void *self, int arg1, int arg2) {
     class Dispatch {
     public:
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
@@ -1058,9 +1058,9 @@ extern "C" void *initSoundDash(void *object, int soundName, int soundClass, int 
     sound->flag18 = (sound->flag18 & sound->flag6e) != 0;
 }
 extern "C" void fn_8020769C(void *self, int arg1, int arg2) {
-    /* Tail-call forward to fn_802073A4, which flushes this sound object's dirty
+    /* Tail-call forward to SoundDash_update, which flushes this sound object's dirty
      * mix values. */
-    fn_802073A4(self, arg1, arg2);
+    SoundDash_update(self, arg1, arg2);
 }
 
 /* Create a "SoundDash" sound object (0x70 bytes, pool tag soundDashTag),
