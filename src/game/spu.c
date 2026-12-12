@@ -283,11 +283,11 @@ struct SpkStream {
  * stream, and on a connect turns the remote's speaker on.  SpuSpeaker_SpeakerOnCallback is
  * answered when the speaker is on and queues the play command, whose answer
  * SpuSpeaker_MarkStreamReady uses to mark the stream ready. */
-/* WPAD connect callback for the Wii remote speaker: log connect/disconnect, close the channel's speaker stream, and on connect request WPAD_SPEAKER_ON (queued via SpuSpeaker_SpeakerOnCallback). */ void spuSpeakerConnectCallback(int chan, int status) {
-    Abend_Log(spuConnectMsg, chan,
-                 status < 0 ? spuNameDisconnect : spuNameConnect);
-    spuStreams[chan].enabled = 0;
-    if (status >= 0) fn_80060CC0(chan, WPAD_SPEAKER_ON, (void (*)())SpuSpeaker_SpeakerOnCallback);
+/* WPAD speaker connect callback: log connect/disconnect, close the channel's speaker stream, and on connect request WPAD_SPEAKER_ON. */ /* WPAD connect callback for the Wii remote speaker: log connect/disconnect, close the channel's speaker stream, and on connect request WPAD_SPEAKER_ON (queued via SpuSpeaker_SpeakerOnCallback). */ void spuSpeakerConnectCallback(int channel, int result) {
+    Abend_Log(spuConnectMsg, channel,
+                 result < 0 ? spuNameDisconnect : spuNameConnect);
+    spuStreams[channel].enabled = 0;
+    if (result >= 0) fn_80060CC0(channel, WPAD_SPEAKER_ON, (void (*)())SpuSpeaker_SpeakerOnCallback);
 }
 
 
