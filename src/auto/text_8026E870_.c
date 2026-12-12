@@ -336,7 +336,7 @@ end:
 #pragma processor 750
 /* Compute the value from selectCameraPitch for the given object and, when it exceeds
    the threshold, scale the in/out scalar by the cosine ratio of the two values. */
-f32 fn_8026ECE4(void *object, f32 *scalar) {
+f32 scaleScalarByCameraPitch(void *object, f32 *scalar) {
     f32 denom;
     f32 value;
 
@@ -643,7 +643,7 @@ f32 temp;
     sp48.x = *(f32 *)((char *)arg2 + 0xE4);
     sp48.y = *(f32 *)((char *)arg2 + 0xE8);
     sp48.z = *(f32 *)((char *)arg2 + 0xEC);
-    *(f32 *)((char *)arg2 + 0xBC) = fn_8026ECE4(arg2, &sp8);
+    *(f32 *)((char *)arg2 + 0xBC) = scaleScalarByCameraPitch(arg2, &sp8);
     f29 = fn_8026EA44(arg0);
     f1 = fn_8026EA44(*(s32 *)((char *)arg2 + 0x18));
     f0 = f29 - f1;
@@ -804,7 +804,7 @@ s32 arg1;
 void *arg2;
 {
     extern void *__AXFXGetLfoSinTable_801769CC(void);
-    extern f32 fn_8026ECE4(void *, f32 *);
+    extern f32 scaleScalarByCameraPitch(void *, f32 *);
     extern void Abend_Log(char *, ...);
     extern s32 fn_8018B06C(void *);
     extern char lbl_80346AE0[];
@@ -847,7 +847,7 @@ void *arg2;
         sp8 = 7.0f + (*(f32 *)((char *)car->sub + 0x5B4) * v);
     }
     f30 = 2.7f + *(f32 *)((char *)car->sub + 0x5B8);
-    car->unkBC = fn_8026ECE4(car, &sp8);
+    car->unkBC = scaleScalarByCameraPitch(car, &sp8);
 
     sp6C = car->vE4;
     sp6C.y += 1.5f;
@@ -1154,7 +1154,7 @@ void fn_802704E4(Car *car) {
         car->v114.z = f2;
     }
     f31 = (*(u8 *)((char *)car->sub + 0x260C) != 0) ? lbl_80563E30 : lbl_80563E78;
-    car->unkBC = fn_8026ECE4(car, &sp8);
+    car->unkBC = scaleScalarByCameraPitch(car, &sp8);
     sp48 = car->vE4;
     f0 = *(f32 *)((char *)car->sub + 0x5E4);
     f1 = cond ? lbl_80563F24 : lbl_80563E58;
