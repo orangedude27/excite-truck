@@ -23,7 +23,7 @@ __declspec(section ".sdata") extern void *lbl_8055BE68;
 __declspec(section ".sdata") extern void *lbl_8055BAC0;
 extern char lbl_80343148[];
 extern int lbl_802FA364[5];
-extern void fn_80246210(void);
+extern void syncActiveWindowGroups(void);
 __declspec(section ".sdata") extern void *lbl_8055BE70;
 __declspec(section ".sdata") extern void *lbl_8055BE78;
 extern int lbl_80498890[5];
@@ -616,7 +616,7 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
     frame.cfg[3] = 0;
     frame.cfg[4] = 0;
     frame.cfg[0] = (unsigned int)&lbl_8055BE68;
-    frame.cfg[7] = (unsigned int)&fn_80246210;
+    frame.cfg[7] = (unsigned int)&syncActiveWindowGroups;
     frame.cfg[5] = (unsigned int)&lbl_8055BAC0;
     frame.cfg[8] = 0;
     frame.cfg[6] = 8;
@@ -708,7 +708,7 @@ int fn_802461D0(int object, int deleteFlag) {
     return object;
 }
 
-void fn_80246210(void) {
+void syncActiveWindowGroups(void) {
     /* Reset the flag at +0x1E, then update slots 0..activeCount-1 and disable remaining slots up to 3,
        finally apply the value at +0x10 from the same data block. */
     int activeCount;
