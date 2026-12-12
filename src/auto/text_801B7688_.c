@@ -472,7 +472,7 @@ extern int Abend_Panic(char *, ...);
     int mode;
     memset(placement, 0, 80);
     if (fn_801796B4() == 0) {
-        if (fn_801B8630(placement, slot, startType) != 0)
+        if (amasterQueryPlacement(placement, slot, startType) != 0)
             return;
     }
     mode = deriveStartMode(startType);

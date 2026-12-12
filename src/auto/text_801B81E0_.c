@@ -422,7 +422,7 @@ extern "C" void fn_801B8610(void *arg0, void *arg1) {
     ((Dummy_801B8318 *)gArenaMaster)->f36(arg0, arg1);
 }
 #pragma cplusplus on
-extern "C" int fn_801B8630(int arg0, int arg1, int arg2) {
+extern "C" int amasterQueryPlacement(int arg0, int arg1, int arg2) {
     /* Forwards three arguments to vtable slot 0xA0 of the global UI/game object
      * (gArenaMaster), returning 1 immediately if queryContestEntryHandle indicates blocked. */
     struct Dummy_801B8630 {
