@@ -4,7 +4,7 @@
 #include <types.h>
 
 // This file's float constants, all in .sdata2 (read_data shows their values).
-extern f32 lbl_805615B8;  //  1.0f
+extern f32 sSmoothOne;  //  1.0f
 extern f32 lbl_805615BC;  //  0.0f
 extern f32 lbl_805615C0;  //  0.5f
 extern f32 lbl_805615C4;  //  3.0f
@@ -76,7 +76,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   s = sin(ax);
   {
     f32 z = lbl_805615BC;
-    f32 o = lbl_805615B8;
+    f32 o = sSmoothOne;
     m[0] = c;
     m[1] = z;
     new_var2 = 3;
@@ -92,7 +92,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   s = sin(ay);
   {
     f32 z = lbl_805615BC;
-    f32 o = lbl_805615B8;
+    f32 o = sSmoothOne;
     bp[1] = z;
     bp[0] = o;
     bp[2] = z;
@@ -109,7 +109,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   s = sin(az);
   {
     f32 z = lbl_805615BC;
-    f32 o = lbl_805615B8;
+    f32 o = sSmoothOne;
     bp[0] = c;
     bp[1] = s;
     bp[2] = z;
@@ -118,7 +118,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
     bp[5] = z;
     bp[6] = z;
     bp[7] = z;
-    bp[8] = lbl_805615B8;
+    bp[8] = sSmoothOne;
   }
   M33Cat(m, bp, m);
 }
@@ -174,7 +174,7 @@ void fn_80144B54(void *dst, void *src) {
  * (The curve is built as x*(-2x^2) +/- 3x^2 so both halves share one shape.) */
 f32 smoothStepSigned(f32 x) {
 #define SM_MINUS_ONE lbl_805615C8 /* -1.0f: lower clamp */
-#define SM_ONE       lbl_805615B8 /*  1.0f: upper clamp */
+#define SM_ONE       sSmoothOne /*  1.0f: upper clamp */
 #define SM_ZERO      lbl_805615BC /*  0.0f: which half of the curve */
 #define SM_THREE     lbl_805615C4 /*  3.0f */
 #define SM_MINUS_TWO lbl_805615CC /* -2.0f */
