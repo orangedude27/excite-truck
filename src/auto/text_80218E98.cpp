@@ -107,7 +107,7 @@ extern "C" void *lbl_8033EA90[];
 #pragma small_data on
 extern "C" char lbl_8055B880;
 #pragma pop
-extern "C" void *lbl_8033E3D4[];
+extern "C" void *sImageWidgetVtable[];
 extern "C" void *TopTabDisplayVTable[];
 extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 fn_8022D1B4(const char *);
@@ -6985,18 +6985,18 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
  * ("yes" / "message handled") without looking at the object or its arguments.
  * The base version of the same hook answers 0 (baseWidgetOnMessage) and the working
  * overrides are fn_80223760 (cursor keys) and soundListOnMessage.  It is not one of
- * the first 24 slots of the sibling vtables lbl_8033E3D4, lbl_8033E458 or
+ * the first 24 slots of the sibling vtables sImageWidgetVtable, lbl_8033E458 or
  * lbl_8033E4DC, so it overrides a later slot or is used as a plain callback. */
 extern "C" u32 fn_80223AAC(void) { return 1; }
 
 #pragma fp_contract on
-/* Constructs an image widget (class vtable lbl_8033E3D4): runs the base widget ctor,
+/* Constructs an image widget (class vtable sImageWidgetVtable): runs the base widget ctor,
  * installs the vtable, centres the widget box on the descriptor's x/y, loads the
  * picture named by the descriptor's path (+0x40) and gives it the descriptor's width
  * (+0x14) as a square draw size, starts the fade scalar at 1.0, allocates the widget's
  * own identity UI context, and records watchedId, the id the fade follows. */
 extern "C" void *ImageWidget_construct(void *widget, void *descriptor, s32 watchedId) {
-#define imageWidgetVtable   lbl_8033E3D4
+#define imageWidgetVtable   sImageWidgetVtable
 #define DESC_X              0x8   /* descriptor: widget box left  */
 #define DESC_Y              0xC   /* descriptor: widget box top   */
 #define DESC_SIZE           0x14  /* descriptor: square draw size */
@@ -7048,13 +7048,13 @@ extern "C" void *ImageWidget_construct(void *widget, void *descriptor, s32 watch
 #undef WIDGET_WATCH_ID
 }
 #pragma fp_contract off
-extern "C" void *lbl_8033E3D4[];
+extern "C" void *sImageWidgetVtable[];
 /* Destructor-like cleanup: reset vtable, release owned resources/children, run
  * base cleanup, and optionally delete the object. */
 extern "C" void *fn_80223B94(void *self, s32 deleting) {
     if (self != 0) {
         void *ownedPtr = *(void **)((u8 *)self + 0x250);
-        *(void **)self = lbl_8033E3D4;
+        *(void **)self = sImageWidgetVtable;
         if (ownedPtr != 0)
             releaseImageArt(ownedPtr);
         *(void **)((u8 *)self + 0x250) = 0;
