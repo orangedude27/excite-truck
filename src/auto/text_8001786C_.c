@@ -647,6 +647,7 @@ void fn_800187F8(void) {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling invalid_target
+/* Fisher-Yates shuffle of a {items*, count} word list: swap each word with the word at a random index. */
 void shuffleWordList(void* list) {
     extern s32 randomInt(s32);
     register s32* fields = (s32*)list;
@@ -654,7 +655,6 @@ void shuffleWordList(void* list) {
     register s32 i = 0;
     register s32 scratch;
     register s32* items;
-    /* Fisher-Yates shuffle: swap each word of the list with one at a random index. */
     goto check;
 loop:
     {
