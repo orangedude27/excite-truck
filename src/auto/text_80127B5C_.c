@@ -239,7 +239,7 @@ extern int KERNEL_GetTimeMs();
 extern void dispatchBgTasks();
 extern int gBgLastDispatchMs;
 extern int gBgTaskTable[];
-extern char lbl_80329FE8[];
+extern char bgUnfreedHookMsg[];
 extern char lbl_80329FC0[];
 extern char lbl_80329FA0[];
 extern void Abend_Log();
@@ -249,7 +249,7 @@ void reportLeakedBgHooks(void) {
     int entryIndex;
 
     for (entryIndex = 0; entryIndex < gBgTaskTable[1]; hookEntry += 4, entryIndex++) {
-        ((void (*)(const char *, ...))Abend_Log)(lbl_80329FE8, hookEntry[4]);
+        ((void (*)(const char *, ...))Abend_Log)(bgUnfreedHookMsg, hookEntry[4]);
     }
 }
 
