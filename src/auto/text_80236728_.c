@@ -55,7 +55,7 @@ extern void *operatorNew(int, char *);
 extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
-extern void *fn_80237968(void *, int);
+extern void *destroyTrailEntry(void *, int);
 extern void *fn_80237A08(void *, int);
 extern char lbl_8034095C[];
 extern char lbl_80340970[];
@@ -327,7 +327,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern void fn_80237A84(void *);
     extern void fn_80237A04(void);
     extern void fn_802379EC(void *);
-    extern void *fn_80237968(void *, int);
+    extern void *destroyTrailEntry(void *, int);
     extern void releaseValueFile(void *);
     extern void Abend_Log(const char *, ...);
     register int mode;
@@ -609,7 +609,7 @@ mode_done:
         if (trailCount > 0) {
             trailMgr->entries = (TrailEntry *)constructNewArray(
                 operatorNewArray(trailCount * 0x34 + 0x10, lbl_8055BA58),
-                fn_802379EC, (void (*)(void))fn_80237968, 0x34, trailCount);
+                fn_802379EC, (void (*)(void))destroyTrailEntry, 0x34, trailCount);
             trailMgr->count = 0;
             groupIndex = 0;
             while ((group = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, groupIndex)) != 0) {
@@ -710,7 +710,7 @@ mode_done:
  
  extern void freeNewArrayBlock(int);
 /* Destroys an object with an owned buffer at +0x24 and optionally frees the object. */
-void *fn_80237968(void *arg0, int freeFlag) {
+void *destroyTrailEntry(void *arg0, int freeFlag) {
     struct Object { unsigned char pad[0x20]; int field20; int field24; int field28; };
     struct Object *object = (struct Object *)arg0;
     if (arg0 != 0) {
@@ -1108,7 +1108,7 @@ void *fn_80238370(void *self, int deleteFlag) {
     if (self != 0) {
         ownedArray = *(int *)((char *)self + 4);
         *(void **)self = lbl_8034095C;
-        if (ownedArray != 0) freeArrayWithCallback((void *)ownedArray, (void (*)(void))fn_80237968);
+        if (ownedArray != 0) freeArrayWithCallback((void *)ownedArray, (void (*)(void))destroyTrailEntry);
         *(int *)((char *)self + 4) = 0;
         *(int *)((char *)self + 8) = 0;
         if (deleteFlag > 0) fn_80128668(self);
@@ -1230,6 +1230,6 @@ extern void fn_80236960();
 extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
-extern void *fn_80237968(void *, int);
+extern void *destroyTrailEntry(void *, int);
 extern char lbl_8034095C[];
 extern char lbl_80340970[];
