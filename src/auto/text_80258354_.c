@@ -13,8 +13,8 @@ extern float fn_80235F64(int, int);
 extern void releaseArtSet(int);
 extern void releaseFontBlock(int);
 extern void fn_80128668(void *);
-extern int lbl_80344D98;
-__declspec(section ".data") extern int lbl_80344D98;
+extern int sUIObjectsVtable;
+__declspec(section ".data") extern int sUIObjectsVtable;
 extern char lbl_80344D88[];
 extern void *operatorNew(int, void *);
 extern char sTextClassName[];
@@ -34,7 +34,7 @@ extern int loadFontTexture(void *); /* gText: font handle for a font name (used 
 void *createUIObjects(void) {
 #define Allocate operatorNew            /* size, tag -> new block named for the tag */
 #define sUIObjectsImplName lbl_80344D88 /* "UIObjects_impl" */
-#define UIObjectsVTable lbl_80344D98    /* this class's vtable */
+#define UIObjectsVTable sUIObjectsVtable    /* this class's vtable */
     struct UIObjects {
         void *vtable;                   /* +0x000 */
         void *objects;                  /* +0x004 table of 0x48-byte entries */
@@ -90,7 +90,7 @@ extern "C" void *destroyUIObjects(void *mgr, int freeManager, int arg2) {
     void *soundObj;
 
     if (mgr) {
-        *(void **)base = &lbl_80344D98;
+        *(void **)base = &sUIObjectsVtable;
         entry = 0;
         offset = 0;
         goto L_check1;
