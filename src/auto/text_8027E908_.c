@@ -2600,11 +2600,9 @@ int fn_80283A50(void) {
 }
 
 #pragma scheduling invalid_target
-typedef struct fn_80283AC8_List {
-    void **items;
-    int count;
-} fn_80283AC8_List;
-static inline int fn_80283AC8_find(void **items, int count, unsigned int value) {
+/* Linear search of the EBI entry list for value; returns the entry index or -1.
+ * Inlined into selectedEbiItemHasRecord. */
+static inline int findEbiEntryIndex(void **items, int count, unsigned int value) {
     void **p = items;
     int i;
     for (i = 0; i < count; ++i) {
@@ -2619,7 +2617,7 @@ increment:
  * live entry list (ebiEntryList) and has an associated record child at +0x60;
  * otherwise suppress UI key sounds and return 0. */
 int selectedEbiItemHasRecord(void) {
-    int selectedIndex = fn_80283AC8_find((void **)ebiEntryList[0], (int)ebiEntryList[1], (unsigned int)selectedEbiEntry);
+    int selectedIndex = findEbiEntryIndex((void **)ebiEntryList[0], (int)ebiEntryList[1], (unsigned int)selectedEbiEntry);
     if (selectedIndex >= 0 && *(int *)((char *)((void **)ebiEntryList[0])[selectedIndex] + 0x60)) {
         return 1;
     }
