@@ -62,7 +62,7 @@ extern void MRModel_ReleaseModel(long);
 extern void PumpSystemTasks(void);
 extern void buildWheelObject(void);
 extern void buildPanelObject(void);
-extern void fn_801E8E38(void);
+extern void buildMutablePartObject(void);
 extern void fn_801E8F10(long);
 extern int Abend_Panic(const char *, ...);
 extern unsigned char lbl_80339CC0[];
@@ -1254,7 +1254,7 @@ void buildPanelObject(void) {
     ((void (*)(void))fn_801E87D4)();
 }
 #pragma scheduling on
-void fn_801E8E38(void) {
+void buildMutablePartObject(void) {
     /* Builds one of the track's 0x40 mutable parts: fills its 'MUTP' creation
      * record (tag, record size and four float parameters), allocates the
      * 0x7C-byte object from the "MutableWob" pool and has fn_801EAD6C construct
@@ -1380,7 +1380,7 @@ void buildScenePhysicsObjects(long sceneData) {
     PumpSystemTasks();                            // finish pending work, run queued callbacks
     fn_801E8F10(sceneData);                   // the objects placed by the track's records
     for (i = 0; i < 0xC; i++) buildPanelObject();  // 'Panl' objects, "MutableWob" pool
-    for (i = 0; i < 0x40; i++) fn_801E8E38(); // 'MUTP' objects, "MutableWob" pool
+    for (i = 0; i < 0x40; i++) buildMutablePartObject(); // 'MUTP' objects, "MutableWob" pool
 }
 #pragma push
 #pragma processor 750
