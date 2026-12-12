@@ -23,11 +23,11 @@ extern int memcpy(void *, const void *, unsigned int);
 extern float lbl_80565038;
 extern float lbl_8056503C;
 extern void *StackAlloc_queueVec3(int, void *, int);
-extern void fn_802DAA18(void *);
+extern void StackAlloc_applyCurrent(void *);
 
 // One StackAlloc instance, "BoneHandleAlloc" (boneHandleAlloc), over a 0x19000
 // byte arena named "StackAlloc::buf".  It bump-allocates records that queue a
-// write into one of the shared bone tables; fn_802DAA18 applies the current
+// write into one of the shared bone tables; StackAlloc_applyCurrent applies the current
 // record through the copy callback selected by its elemType.
 struct StackAlloc {
     /* 0x00 */ void *vtable;    // StackAlloc_vtable, destructor at +8
@@ -745,9 +745,9 @@ void *StackAlloc_queueVec3(int index, void *data, int count) {
 /* Queues a deferred StackAlloc write of `count` 3x4 bone matrices (0x30 bytes
    each) from `data`, starting at element `index` of the shared bone matrix
    table gBoneMatrixTable.  Allocates the record from the BoneHandleAlloc arena and
-   returns it, or 0 if the arena is full; fn_802DAA18 applies it later through
+   returns it, or 0 if the arena is full; StackAlloc_applyCurrent applies it later through
    the copyMtx callback (elemType 1). */
-/* Queue a deferred matrix write: allocate a StackAllocRecord for `count` 3x4 bone matrices (elemType 1, copyMtx) starting at `index`, copy `data` in, and return the record (0 if the arena is full). The record is applied later by fn_802DAA18. */ struct StackAllocRecord *StackAlloc_queueMtx(int index, void *data, int count) {
+/* Queue a deferred matrix write: allocate a StackAllocRecord for `count` 3x4 bone matrices (elemType 1, copyMtx) starting at `index`, copy `data` in, and return the record (0 if the arena is full). The record is applied later by StackAlloc_applyCurrent. */ struct StackAllocRecord *StackAlloc_queueMtx(int index, void *data, int count) {
     struct StackAllocRecord *record;
     volatile struct StackAlloc *alloc;
     int savedInitialized;
@@ -847,7 +847,7 @@ extern char sStackAllocInsufficientMem[];
 extern void *memset(void *, int, unsigned int);
 #pragma opt_propagation off
 #pragma scheduling on
-void fn_802DAA18(void *arg0) {
+void StackAlloc_applyCurrent(void *arg0) {
     extern void *lbl_8055FE60;
     extern char sStackAllocInsufficientMem[];
     extern void Abend_Panic(char *, ...);
@@ -934,7 +934,7 @@ void fn_802DABA4(const float *arg0)
   sp[3] = s2 * a0; sp[4] = p4; sp[5] = p5;
   sp[6] = p6; sp[7] = p7; sp[8] = p8;
   sp[11] = p11; sp[9] = a3 * (-10.0f); sp[10] = a4 * (-10.0f);
-  fn_802DAA18(StackAlloc_queueVec3(0x4C, sp, 4 & 0xFFFFFFFFFFFFFFFF));
+  StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4 & 0xFFFFFFFFFFFFFFFF));
 }
 
 /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized. */ /* Mark the global BoneHandleAlloc stack allocator as initialized by setting its initialized flag to 1. */ void fn_802DAC54(void) {

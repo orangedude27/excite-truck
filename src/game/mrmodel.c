@@ -230,7 +230,7 @@ extern void DrawList_setupMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxApplyTransformRecord(int);
 extern void drRenderSurface(int);
-extern void fn_802DAA18(void);
+extern void StackAlloc_applyCurrent(void);
 extern void fn_802DB2BC(unsigned char);
 extern int gModelInstances[];
 /* Tear down this model/resource list: release its handle, destroy each node's resources, then clear the head. */
@@ -242,7 +242,7 @@ extern int gModelInstances[];
         while (resNode != 0) {
             gxApplyTransformRecord(*(int *)((char *)resNode + 8));
             if ((unsigned int)(*(int *)((char *)resNode + 12) + 0x10000) != 0xFFFF) {
-                fn_802DAA18();
+                StackAlloc_applyCurrent();
             }
             fn_802DB2BC(*(unsigned char *)((char *)resNode + 4));
             drRenderSurface(*(int *)resNode);

@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_802DAA18(void);
+extern void StackAlloc_applyCurrent(void);
 extern unsigned char gDebugAltDrawPath;
 extern int fn_802B1AF0(void *);
 extern int fn_802B1AF8(int *, int);
@@ -782,7 +782,7 @@ void fn_802B1758(void *arg0) {
         setupA[0] = lbl_80564BD0 / (lbl_80564BD4 * lbl_80564BB8);
         setupA[1] = lbl_80564BD8;
         StackAlloc_queueVec3(1, setupA, 1);
-        fn_802DAA18();
+        StackAlloc_applyCurrent();
         fn_802C28C0();
         DrawList_ResetAndBeginMode2();
         fn_802DC3C0(v_state_a1);
@@ -800,7 +800,7 @@ void fn_802B1758(void *arg0) {
             entry = (char *)*(void **)((char *)arg0 + 0x324) + offset;
             setupA[2] = *(float *)(entry + 4);
             StackAlloc_queueVec3(1, setupA, 1);
-            fn_802DAA18();
+            StackAlloc_applyCurrent();
             CpuLight_DrawFadeFans(cache, cacheCount, *(void **)entry, *(unsigned short *)*(void **)entry + 1);
             offset += 8;
             v_i_a1++;
@@ -821,7 +821,7 @@ void fn_802B1758(void *arg0) {
             setupB[1] = lbl_80564BD8;
             setupB[2] = lbl_80564BD0;
             StackAlloc_queueVec3(1, setupB, 1);
-            fn_802DAA18();
+            StackAlloc_applyCurrent();
             fn_802C28C0();
             DrawList_ResetAndBeginMode2();
             fn_802DC3C0(v_state_a2);
@@ -924,7 +924,7 @@ int fn_802B1B40(int *basePtr, int index) {
 
 extern float lbl_80564BF8;
 extern int StackAlloc_queueVec3(int, void *, int);
-extern void fn_802DAA18(void);
+extern void StackAlloc_applyCurrent(void);
 /* Queues a pair of 3D points built from the source list at offset 0xC of this
  * object into the stack allocator, then flushes the pending record. Each entry
  * contributes its values at +4 and +8 as X/Y with Z fixed to 1/2048. */
@@ -949,7 +949,7 @@ void fn_802B1B60(void *arg0) {
         index++;
     }
     StackAlloc_queueVec3(1, points, 2);
-    fn_802DAA18();
+    StackAlloc_applyCurrent();
 }
 
 /* Return the element count at +4 of a cache table (whose base pointer is at +0). */
