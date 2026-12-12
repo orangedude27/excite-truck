@@ -3,7 +3,7 @@
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat, collectMaterialSets
-// (collectUMatSets), getMaterialSet (fn_802B59A4), getGlobalParameters (fn_802B59CC).
+// (collectUMatSets), getMaterialSet (getMaterialSetAt), getGlobalParameters (fn_802B59CC).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -47,7 +47,7 @@ struct UMatSet {
 
 __declspec(section ".data") extern struct UMatList lbl_804BE4AC;
 __declspec(section ".data") extern struct UMatList s_umatArchives;
-void* fn_802B59A4(unsigned int);
+void* getMaterialSetAt(unsigned int);
 
 int fn_802B539C(int handle) {
     // If the handle is non-null and the NAND subsystem is available, close it via the texture manager; otherwise return an error.
@@ -347,7 +347,7 @@ outer_test:
 #pragma cplusplus off
 
 /* Return the material set at `index`, wrapping around the set list. */
-void *fn_802B59A4(unsigned int index) {
+void *getMaterialSetAt(unsigned int index) {
     unsigned int count = UMatSetList.count;
     struct UMatSet *entries = UMatSetList.entries;
     return &entries[index % count];

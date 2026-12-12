@@ -74,7 +74,7 @@ extern s32 lbl_8055FA3C;
 extern s32 lbl_8055FA40;
 extern s32 fn_802B5D2C(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
-extern s32 fn_802B59A4(s32);
+extern s32 getMaterialSetAt(s32);
 extern s32 getTweakers(s32, void **, s32, s32);
 extern s32 fn_802B3F0C(s32);
 extern void fn_80128668(void*);
@@ -131,7 +131,7 @@ u32 fn_802B5B18(s32 mode) {
  * at the global material-set index (callers use the tail-call's return value). */
 void fn_802B5B6C(void) {
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
-    fn_802B59A4(matSetIndex);
+    getMaterialSetAt(matSetIndex);
 #undef matSetIndex
 }
 
@@ -456,7 +456,7 @@ void fn_802B5F98(void) {
  * the memory-allocation subsystem's disable flag (clears it, then sets it). */
 void fn_802B618C(void) {
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
-    fn_802B59A4(matSetIndex);
+    getMaterialSetAt(matSetIndex);
     fn_80128684();
     fn_80128678();
 #undef matSetIndex
@@ -2209,7 +2209,7 @@ void fn_802B87F4(void) {
 
     if (uiFrame != 0) {
         fn_802B869C();
-        setActiveMaterialSet((void *)fn_802B59A4(matSetIndex));
+        setActiveMaterialSet((void *)getMaterialSetAt(matSetIndex));
         if (viewMode != 1) {
             if (objectIndex != 6) {
                 fn_802B4E3C(objectIndex);

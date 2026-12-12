@@ -376,7 +376,7 @@ void fn_802AEA44(void) {
 }
 #pragma scheduling on
 extern void fn_802BDC3C(void);
-extern void fn_802B59A4(int);
+extern void getMaterialSetAt(int);
 extern void setActiveMaterialSet();
 extern void fn_802BB674(int, int);
 extern void fn_802C10CC(int);
@@ -393,7 +393,7 @@ void applyActiveMaterialSet(void) {
     int offset;
     int i;
     if (gActiveMaterialSet == 0) {
-        fn_802B59A4(0);
+        getMaterialSetAt(0);
         setActiveMaterialSet();
     }
     i = 0;
