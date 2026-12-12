@@ -800,7 +800,7 @@ void CarSound_ResetOverheatStart(void *carSound) {
     }
 }
 #pragma scheduling off
-void fn_8020F284(void *carSound, float inputValue) {
+void CarSound_SetCarGnd1Volume(void *carSound, float inputValue) {
 #pragma scheduling invalid_target
     /* CarSound vtable handler: map the impact value from [5,20] to [0,1], scale it to [0.2,0.8], and set it as the car_gnd1.sfx volume at +8, raising +0x4D on a change, then re-arm the sound's +0x49/+0x4A/+0x4B flags. */
     float normalized;
