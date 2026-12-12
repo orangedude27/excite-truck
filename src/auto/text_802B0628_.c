@@ -220,12 +220,12 @@ void fn_802B0914(void) {
 }
 #pragma scheduling on
 extern void *fn_802B0AC0(void *, int);
-__declspec(section ".data") extern void *gEntryList;
+__declspec(section ".data") extern void *gMaterialEntryList;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_common_subs off
 void clearEntryList(void) {
-    /* Clears the global pool and destroys all entries in gEntryList, releasing nested handles/rows and freeing each object. */
+    /* Clears the global pool and destroys all entries in gMaterialEntryList, releasing nested handles/rows and freeing each object. */
     extern void __array_delete(void *, void *, int, int);
     extern void fn_802B0690(int *);
     extern void fn_802B0874(void);
@@ -241,11 +241,11 @@ void clearEntryList(void) {
     int itemOffset;
 
     fn_802B0874();
-    table = &gEntryList;
+    table = &gMaterialEntryList;
     entryIndex = 0;
     entryOffset = 0;
     for (; entryIndex < *(int *)((char *)table + 4); entryOffset += 4, entryIndex++) {
-        entry = *(void **)(*(char **)&gEntryList + entryOffset);
+        entry = *(void **)(*(char **)&gMaterialEntryList + entryOffset);
         if (entry != 0) {
             for (rowIndex = 0, rowOffset = 0; rowIndex < *(int *)((char *)entry + 0x10); rowOffset += 0x80, rowIndex++) {
                 row = *(char **)((char *)entry + 0xc) + rowOffset;
@@ -308,7 +308,7 @@ void *fn_802B0AC0(void *object, int shouldDelete) {
 
 void fn_802B0B20(void *arg0, void *arg1) {
     char *sbase = lbl_8034A078;
-    if (((int *)&gEntryList)[1] + 1 <= ((int *)&gEntryList)[2]) {
+    if (((int *)&gMaterialEntryList)[1] + 1 <= ((int *)&gMaterialEntryList)[2]) {
         char *obj = (char *)operatorNew(0xA40, sbase + 0x5C);
         if (obj != 0) {
             int idx;
@@ -419,14 +419,14 @@ void fn_802B0B20(void *arg0, void *arg1) {
             }
         }
         {
-            int c = ((int *)&gEntryList)[1];
-            ((int *)&gEntryList)[1] = c + 1;
-            ((void **)gEntryList)[c] = obj;
+            int c = ((int *)&gMaterialEntryList)[1];
+            ((int *)&gMaterialEntryList)[1] = c + 1;
+            ((void **)gMaterialEntryList)[c] = obj;
         }
     }
 }
 
-extern void *gEntryList;
+extern void *gMaterialEntryList;
 extern char lbl_8055F980;
 char isSoftWaterMapPresent(void);
 char fn_802B05EC(void);
@@ -452,9 +452,9 @@ void fn_802B111C(void *object) {
     ((int *)object)[2] = 0;
 }
 #pragma scheduling on
-__declspec(section ".data") extern void *gEntryList;
+__declspec(section ".data") extern void *gMaterialEntryList;
 #pragma use_lmw_stmw off
-/* Find an entry in gEntryList by case-insensitively matching name against its field at 0xa3c. */
+/* Find an entry in gMaterialEntryList by case-insensitively matching name against its field at 0xa3c. */
 void *findMaterialEntryByName(const char *name) {
     int entryOffset;
     void *foundEntry;
@@ -462,8 +462,8 @@ void *findMaterialEntryByName(const char *name) {
     foundEntry = 0;
     index = 0;
     entryOffset = 0;
-    while (index < *(int *)((char *)&gEntryList + 4)) {
-        void **entries = *(void ***)&gEntryList;
+    while (index < *(int *)((char *)&gMaterialEntryList + 4)) {
+        void **entries = *(void ***)&gMaterialEntryList;
         void *entry = *(void **)((char *)entries + entryOffset);
         if (stricmp(name, *(const char **)((char *)entry + 0xa3c)) == 0) {
             foundEntry = entry;
