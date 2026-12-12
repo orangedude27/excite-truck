@@ -238,7 +238,7 @@ void modPoolOnLoadComplete(int arg0, int arg1, void *arg2);
         *(int *)(slot + 0x30) = modelData;
         mrModelFixupResource(modelData, slot + 8);
         mrModelRegisterTextures(*(int *)(slot + 0x30));
-        *(int *)(slot + 0x34) = mrModelCreateInstance(slot + 8, *(int *)(slot + 0x30), 0, 0);
+        *(int *)(slot + 0x34) = fn_802C6DC4(slot + 8, *(int *)(slot + 0x30), 0, 0);
         *(int *)(slot + 0x38) = 2;
     } else {
         *(int *)(slot + 0x38) = 0;
