@@ -370,7 +370,7 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
     pointVel->z += body->velocity2.z;
 }
 extern float lbl_80561BB8, lbl_80561BBC, lbl_80561BC0, lbl_80561BC4, lbl_80561BC8, lbl_80561BCC, lbl_80561BD0, lbl_80561BD4, lbl_80561BD8;
-extern void fn_8017D0C8(void *);
+extern void relinkPhobList(void *);
 extern void fn_8017A578(void *);
 extern float dotProduct3(float, float, float, float, float, float);
 extern float PSVECMag(const void *);
@@ -753,7 +753,7 @@ float __repair_temp_f3_1;
     (*(float *)((char *)(arg0) + 0x140)) = (float) lbl_80561BA8;
     (*(float *)((char *)(arg0) + 0x144)) = (float) lbl_80561BA8;
     fn_8017A578(arg0);
-    fn_8017D0C8(arg0);
+    relinkPhobList(arg0);
 }
 #pragma pop
 #pragma ppc_psq_save reset
@@ -991,7 +991,7 @@ void fn_8017C7C8(void *arg0, void *arg1, void *arg2) {
         *(float *)((char *)temp_r29 + 0x20) = dotProduct3(*(float *)((char *)temp_r30_2 + 8), sp44, *(float *)((char *)temp_r30_2 + 0x14), sp48, *(float *)((char *)temp_r30_2 + 0x20), sp4C);
     }
     fn_8017A578(arg0);
-    fn_8017D0C8(arg0);
+    relinkPhobList(arg0);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
@@ -1064,7 +1064,7 @@ extern void fn_801B63E0(unsigned int, void *);
  * position (+0x60) and bounding radius (+0x2C), or the single bigphoblist for
  * a phob too big for a cell - and, if that is not the list it is already in
  * (+0x184), unlinks it from the old list and pushes it onto the new one. */
-void fn_8017D0C8(void *phob) {
+void relinkPhobList(void *phob) {
     struct MutablePhob {
         float _0x0[11];
         float boundRadius;    /* at 0x2C: bounding radius */
