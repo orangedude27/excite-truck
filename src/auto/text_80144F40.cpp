@@ -766,7 +766,7 @@ extern "C" f32 lbl_80561608;
 extern "C" void drawDashHelperText(s32, s32, void *, u32, f32, f32, f32);
 extern "C" f32 aspectCorrectWidth(s32, f32);
 extern "C" void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
-extern "C" s32 sTextPercentSStr;
+extern "C" s32 sPercentSStr;
 extern "C" void fn_80145B50(const void *arg0, s32 arg1)
 {
   f32 value;
@@ -838,7 +838,7 @@ extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
     f32 last = *(f32 *)((u8 *)arg0 + 0x10);
     s32 b = *(s32 *)((u8 *)arg0 + 0x14);
     s32 a = *(s32 *)((u8 *)arg0 + 0x18);
-    ((void (*)(s32, s32, s32, ...))drawDashHelperText)(a, b, (s32)&sTextPercentSStr, arg1, last, value, scale);
+    ((void (*)(s32, s32, s32, ...))drawDashHelperText)(a, b, (s32)&sPercentSStr, arg1, last, value, scale);
 }
 #pragma scheduling on
 #pragma pop
@@ -2029,7 +2029,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (strlen(text) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(text), format);
     ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(entry, (s32)fromEntry, (s32)toEntry, value);
-    hudSetEntryText(entry, (const char *)&sTextPercentSStr, text);
+    hudSetEntryText(entry, (const char *)&sPercentSStr, text);
 }
 
 /* Formats a message with vsprintf, checks for buffer overflow, builds a prefix, and emits the final log line. */
@@ -2042,7 +2042,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (strlen(text) >= 0x200)
         Abend_Panic(lbl_8032D1A4, strlen(text), format);
     ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(entry, (s32)fromEntry, (s32)toEntry, value);
-    hudDrawEntryText(entry, (const char *)&sTextPercentSStr, text);
+    hudDrawEntryText(entry, (const char *)&sPercentSStr, text);
 }
 
 /* --- a 2D icon style of the on-screen drawing code ------------------------ */
@@ -2996,7 +2996,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
         }
         for (i = 0; i < (*(TextList **)(screen + 0xC))->count; i++) {
             TextRecord *e = &(*(TextList **)(screen + 0xC))->data[i];
-            setUiText(*(ScreenHandler **)(screen + 8), e->id, (const char *)&sTextPercentSStr, e->arg);
+            setUiText(*(ScreenHandler **)(screen + 8), e->id, (const char *)&sPercentSStr, e->arg);
         }
     }
 }
