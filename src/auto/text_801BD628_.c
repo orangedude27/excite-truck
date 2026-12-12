@@ -13,7 +13,7 @@ __declspec(section ".sdata") extern char ccListTag[];
 __declspec(section ".sdata") extern char cxListTag[];
 __declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
-extern int lbl_8055E798;
+extern int csRecords;
 extern int lbl_8055E79C;
 extern int massRecords, lbl_8055E78C, lbl_8055E790, lbl_8055E7A0, lbl_8055E7A4;
 extern int freeNewArrayBlock(int);
@@ -55,7 +55,7 @@ void initializeVehiclePools(int vehicleCount) {
     massRecords = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount); /* massList */
     slotCount = lbl_8055E790;
     block = operatorNewArray(slotCount * 0x1F0 + 0x10, csListTag);
-    lbl_8055E798 = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount); /* csList */
+    csRecords = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount); /* csList */
     slotCount = lbl_8055E790;
     block = operatorNewArray(slotCount * 0x190 + 0x10, ccListTag);
     lbl_8055E79C = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount); /* ccList */
@@ -88,8 +88,8 @@ void destroyVehiclePools(void) {
     if (massRecords != 0) { /* massList */
         freeNewArrayBlock(massRecords - 0x10);
     }
-    if (lbl_8055E798 != 0) { /* csList */
-        freeNewArrayBlock(lbl_8055E798 - 0x10);
+    if (csRecords != 0) { /* csList */
+        freeNewArrayBlock(csRecords - 0x10);
     }
     if (lbl_8055E79C != 0) { /* ccList */
         freeNewArrayBlock(lbl_8055E79C - 0x10);
@@ -107,7 +107,7 @@ extern double sin(double);
 extern void invalidateIndex(void *);
 extern void fn_801BDA70(void);
 extern void fn_801BDA74(int, float *);
-extern int lbl_8055E78C, massRecords, lbl_8055E798, lbl_8055E79C, lbl_8055E7A4;
+extern int lbl_8055E78C, massRecords, csRecords, lbl_8055E79C, lbl_8055E7A4;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
 #pragma push
 #pragma processor 750
@@ -124,7 +124,7 @@ void fn_801BD808(void) {
     float z2, one;
     o30 = (float *)(massRecords + idx * 0xB0);
     lbl_8055E78C = idx + 1;
-    o29 = (float *)(lbl_8055E798 + idx * 0x1F0);
+    o29 = (float *)(csRecords + idx * 0x1F0);
     o28 = (void *)(lbl_8055E79C + idx * 0x190);
     o27 = (void *)(lbl_8055E7A4 + idx * 0x14);
     memset(o30, 0, 0xB0);
@@ -400,7 +400,7 @@ void fn_801BE400(int index, float *m, float scale)
   float s[0x70];
   float z = lbl_80562838;
   float *dst = (float *) (massRecords + (index * 0xB0));
-  float *p2 = (float *) (lbl_8055E798 + (index * 0x1F0));
+  float *p2 = (float *) (csRecords + (index * 0x1F0));
   void *p4 = (void *) (lbl_8055E7A4 + (2 * ((long) (index * 10))));
   float *p3 = (float *) (lbl_8055E79C + (4 * (index * 100)));
   float t;
@@ -592,7 +592,7 @@ void fn_801BE400(int index, float *m, float scale)
 void fn_801BEAEC(int slot, int entry, void *out) {
     float *p;
     float x, y, z;
-    p = (float *)(slot * 0x1F0 + lbl_8055E798); /* csList */
+    p = (float *)(slot * 0x1F0 + csRecords); /* csList */
     p = (float *)((char *)p + entry * 0x10);
     z = p[18];
     y = p[17];
@@ -606,7 +606,7 @@ void fn_801BEAEC(int slot, int entry, void *out) {
 #pragma pop
 void fn_801BEB1C(int slot, int *outRecord) {
     /* Write the base address of the given slot's 0x1F0-byte orientation (cs) record. */
-    *outRecord = lbl_8055E798 + slot * 0x1F0; /* csList */
+    *outRecord = csRecords + slot * 0x1F0; /* csList */
 }
 
 void fn_801BEB30(int slot, int *outRecord) {
@@ -621,9 +621,9 @@ extern void PSVECNormalize(const void *, void *);
 #pragma paired_single off
 void fn_801BEB44(int i, int j, const float *target, const float *velocity)
 {
-  unsigned char *base = ((unsigned char *) lbl_8055E798) + (62 * (i * 8));
+  unsigned char *base = ((unsigned char *) csRecords) + (62 * (i * 8));
   int off = j * 16;
-  unsigned char *p = (((unsigned char *) lbl_8055E798) + (i * 0x1F0)) + (j * 16);
+  unsigned char *p = (((unsigned char *) csRecords) + (i * 0x1F0)) + (j * 16);
   Vec801BD a;
   Vec801BD b;
   Vec801BD diff;
@@ -684,14 +684,14 @@ extern float lbl_8056283C;
 extern float lbl_805628A4;
 extern int fn_801E9E78(int, void *, void *);
 extern int massRecords;
-extern int lbl_8055E798;
+extern int csRecords;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A4;
 extern int lbl_8055E78C;
 void fn_801BEDA8(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
     /* Copy the four global parallel-array base pointers and their element count into the caller's outputs. */
     *outStates = massRecords;
-    *outAngles = lbl_8055E798;
+    *outAngles = csRecords;
     *outWheels = lbl_8055E79C;
     *outExtra = lbl_8055E7A4;
     *outCount = lbl_8055E78C;
@@ -730,17 +730,17 @@ void carPostUpdate(void) {
     for (carSlot = 0; carSlot < lbl_8055E78C; carSlot++) { /* poolIndex */
         char *mass, *cs, *cx;
         memcpy(workBuf, (char *)massRecords + carSlot * 0xB0, 0xB0); /* massList */
-        memcpy(workBuf + 0xB0, (char *)lbl_8055E798 + carSlot * 0x1F0, 0x1F0); /* csList */
+        memcpy(workBuf + 0xB0, (char *)csRecords + carSlot * 0x1F0, 0x1F0); /* csList */
         memcpy(workBuf + 0x2A0, (char *)lbl_8055E79C + carSlot * 0x190, 0x190); /* ccList */
         simSlot = carSlot;
         fn_801BA088(workBuf, 0, 0xB, 0x2A);
         simSlot = -1;
         if (((unsigned char *)lbl_8055E7A0)[carSlot] == 0) { /* aList */
             memcpy((char *)massRecords + carSlot * 0xB0, workBuf, 0xB0); /* massList */
-            memcpy((char *)lbl_8055E798 + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0); /* csList */
+            memcpy((char *)csRecords + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0); /* csList */
         }
         cx = (char *)lbl_8055E7A4 + carSlot * 0x14; /* cxList */
-        cs = (char *)lbl_8055E798 + carSlot * 0x1F0; /* csList */
+        cs = (char *)csRecords + carSlot * 0x1F0; /* csList */
         mass = (char *)massRecords + carSlot * 0xB0; /* massList */
         fn_8001BA68(massPos);
         fn_801BF198(massPos, mass);
@@ -875,14 +875,14 @@ extern float lbl_8056283C;
 extern float lbl_805628A4;
 extern int fn_801E9E78(int, void *, void *);
 extern int massRecords;
-extern int lbl_8055E798;
+extern int csRecords;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A4;
 extern int lbl_8055E78C;
 extern int lbl_8055E78C;
 extern int lbl_8055E790;
 extern int massRecords;
-extern int lbl_8055E798;
+extern int csRecords;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A0;
 extern int lbl_8055E7A4;
