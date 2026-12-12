@@ -23,9 +23,6 @@ extern char lbl_8041D4F0[];       /* global-object registry node for the char in
 extern char lbl_8041D4FC[];       /* global-object registry node for the wchar_t instance */
 extern void __register_global_object(void *, void (*)(void), void *);
 
-/* The generated symbol can't be renamed (an unconfigured leftover unit, text_801076D0.cpp,
- * still mentions it, so the build rule for its object is missing); this alias names it. */
-#define initTagProcessorGlobals fn_80116644
 void fn_80116644(void) {
     /* Lazily construct and register the global TagProcessorBase singletons. */
     if ((s8)gTagProcessorCharReady == 0) {
