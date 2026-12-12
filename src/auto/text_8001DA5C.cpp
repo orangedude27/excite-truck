@@ -534,8 +534,9 @@ extern "C" void fn_8001E544(void* overlay) {
 extern char overheatOverlayVTable[];
 #pragma push
 #pragma scheduling invalid_target
-/* Deleting destructor of the OVERHEAT HUD overlay (vtable slot +0x08): re-installs the base vtable overheatOverlayVTable, destroys the owned sound object at +0x24 with delete flag 1, and frees the overlay itself when deleteFlag > 0. */ extern "C" void* destroyOverheatOverlay(void* overlay, s32 deletingFlag) {
-    /* Destroys the owned object at +0x24, resets the vtable to overheatOverlayVTable, and optionally frees this object. */
+/* Deleting destructor of the OVERHEAT HUD overlay (vtable slot +0x08): re-installs
+   the base vtable overheatOverlayVTable, destroys the owned sound object at +0x24
+   with delete flag 1, and frees the overlay itself when deletingFlag > 0. */ extern "C" void* destroyOverheatOverlay(void* overlay, s32 deletingFlag) {
     class Entry {
     public:
         virtual void destroy(s32);
