@@ -98,7 +98,7 @@ extern "C" void fn_8029798C(void *, void *, u32, f32, f32);
 extern "C" void fn_80297988(void *);
 extern "C" void fn_802981EC(void *);
 extern "C" void fn_801F4DD4(void *, void *);
-extern "C" void fn_801EAC44(void *, void *, void *);
+extern "C" void seqHeapInit(void *, void *, void *);
 extern "C" void registerWorldObject(void *);
 extern "C" void *fn_801FC12C(void *);
 extern "C" void fn_801FC048(void *);
@@ -3018,7 +3018,7 @@ branchB:
         cnt = (flags >> 22) & 1;
         obj = (u8 *)operatorNew(0x58, (void *)(base + 0x54c));
         if (obj != 0) {
-            fn_801EAC44(obj, self + 0x10c, self + 0x61);
+            seqHeapInit(obj, self + 0x10c, self + 0x61);
             *(void **)obj = gBatchedGobVtable;
             *(s32 *)(obj + 0x44) = -1;
             *(f32 *)(obj + 0x48) = gZero;

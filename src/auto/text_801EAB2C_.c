@@ -115,7 +115,7 @@ s16 fn_801EAC3C(void* seqHeap) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Initialize a SeqHeap object: run base init, install the SeqHeap vtable, allocate its heap buffer, bind the associated sequence id, and return the object. */
-void* fn_801EAC44(void* object, s32 sequenceId, s32 heapSize) {
+void* seqHeapInit(void* object, s32 sequenceId, s32 heapSize) {
 #define SeqHeapVTable lbl_80339E3C
     fn_801EAB2C(object);
     *(u32*)object = (u32)SeqHeapVTable;
