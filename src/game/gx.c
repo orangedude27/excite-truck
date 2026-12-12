@@ -810,7 +810,7 @@ extern void GXSetTevColorOp(int, int, int, int, int, int);
 extern void GXSetZCompLoc(int);
 extern void gxSetViewportRect(int, int, int, int);
 extern void fn_802D03F4(float *, float);
-extern void fn_802D0610(int);
+extern void gxApplyTransformRecord(int);
 extern void fn_802D9230(void);
 extern void setLightmapTexture(void);
 extern unsigned int sScreenWidth;
@@ -878,7 +878,7 @@ void fn_802CF850(void) {
     extern void gxSetViewportRect(int, int, int, int);
     extern void fn_802D0368(float, float, float, float);
     extern void fn_802D03F4(float *, float);
-    extern void fn_802D0610(int);
+    extern void gxApplyTransformRecord(int);
     extern void fn_802CFF5C(void *);
     extern void fn_802CFF50(void);
     extern void setRequestedBlendMode(unsigned short);
@@ -968,7 +968,7 @@ void fn_802CF850(void) {
     sp18[4] = lbl_80564F8C; sp18[5] = lbl_80564F88; sp18[6] = lbl_80564F88; sp18[7] = lbl_80564F88;
     sp18[8] = lbl_80564F8C; sp18[9] = lbl_80564F88; sp18[10] = lbl_80564F88; sp18[11] = lbl_80564F88;
     fn_802D03F4(sp18, lbl_80564F8C);
-    fn_802D0610(0);
+    gxApplyTransformRecord(0);
     lbl_8055FD85 = 1;
     gLightingEnabled = 0;
     lbl_8055FD84 = 1;
@@ -1561,7 +1561,7 @@ int fn_802D0514(const void *source)
   return next;
 }
 #pragma pop
-void fn_802D0610(int arg0)
+void gxApplyTransformRecord(int arg0)
 {
   unsigned char *a;
   int *rec32;

@@ -9,7 +9,7 @@ extern void GXSetupCpuLightTevPipeline(void);
 extern void *lbl_8055FEB4;
 extern unsigned char lbl_8055FEB0, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
 extern unsigned char lbl_804DB480[];
-extern void fn_802D0610(int);
+extern void gxApplyTransformRecord(int);
 extern void drawFifoTriangles(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetNumChans(int);
@@ -448,7 +448,7 @@ void fn_802DBDE8(int arg0, void *arg1) {
 #pragma push
 #pragma scheduling 603
 void fn_802DBE4C(void) {
-    fn_802D0610(0);
+    gxApplyTransformRecord(0);
     drawFifoTriangles(0, 0, 0, 0);
     GXSetZMode(1, 3, 1);
     GXSetNumChans(1);
@@ -481,7 +481,7 @@ extern void GXResetTevSwapModes0To4(void);
 extern void cpulightResetGxCache(void);
 extern void gxInitRenderState(void);
 extern void GXSetTevKAlphaSel(int, int);
-extern void fn_802D0610(int);
+extern void gxApplyTransformRecord(int);
 extern void drawFifoTriangles(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetNumChans(int);

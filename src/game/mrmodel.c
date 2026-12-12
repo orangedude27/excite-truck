@@ -228,7 +228,7 @@ void mrModelSortDisplayEntries(void) {
 
 extern void DrawList_setupMode2(int);
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802D0610(int);
+extern void gxApplyTransformRecord(int);
 extern void drRenderSurface(int);
 extern void fn_802DAA18(void);
 extern void fn_802DB2BC(unsigned char);
@@ -240,7 +240,7 @@ extern int gModelInstances[];
         DrawList_setupMode2(*(int *)modelList);
         resNode = *(void **)((char *)modelList + 8);
         while (resNode != 0) {
-            fn_802D0610(*(int *)((char *)resNode + 8));
+            gxApplyTransformRecord(*(int *)((char *)resNode + 8));
             if ((unsigned int)(*(int *)((char *)resNode + 12) + 0x10000) != 0xFFFF) {
                 fn_802DAA18();
             }
@@ -1763,16 +1763,16 @@ void fn_802C7730(const float *transform) { fn_802DABA4(transform); }
 
 /* Queue the caller's 12-float model transform as a draw record, then select it
  * as the current GX state: fn_802D0514 returns the new record's handle and
- * fn_802D0610 applies that record. */
+ * gxApplyTransformRecord applies that record. */
 /* Queue the caller's 12-float model transform as a draw record, then select it as the current GX state. */ void MRModelSetTransform(void *transform) {
-    fn_802D0610(fn_802D0514(transform));
+    gxApplyTransformRecord(fn_802D0514(transform));
 }
 
 void fn_802C7758(void);
 #pragma dont_inline fn_802C7758
 /* Select the default GX material/vertex state (null record handle) instead of a transform record. */
 void fn_802C7758(void) {
-    fn_802D0610(0);
+    gxApplyTransformRecord(0);
 }
 
 /* Read the model instance's bounding box: copy the six floats at +0x2C..+0x40 of the

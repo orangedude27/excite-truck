@@ -548,7 +548,7 @@ extern char lbl_8034BBEC[];
 extern char lbl_804C1480[];
 extern void fn_801293C8(void *);
 extern void fn_801293E8(void *);
-extern void fn_802D0610(int);
+extern void gxApplyTransformRecord(int);
 extern void DrawList_setupMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int fn_802DB2A8(int);
@@ -656,7 +656,7 @@ void fn_802CDB5C(int arg0) {
         work.matrix, work.context30, work.config44, work.config40,
         work.config3C, work.config38, work.context2C, work.context28,
         lbl_80564F58);
-    fn_802D0610(handle);
+    gxApplyTransformRecord(handle);
     outerIndex = work.config38;
     fxTable = lbl_804C5480;
     record = (char *)work.context34 + outerIndex * 0x1C;
@@ -690,7 +690,7 @@ void fn_802CDB5C(int arg0) {
             handle = *(int *)(table + work.cur.state * 4 + 0x64);
             if (lastEntry != (unsigned int)handle) {
                 lastEntry = (unsigned int)handle;
-                fn_802D0610(handle);
+                gxApplyTransformRecord(handle);
                 cursor += 0x10;
                 callbackCount++;
             }
