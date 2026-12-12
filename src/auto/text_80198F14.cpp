@@ -130,7 +130,7 @@ extern f32 lbl_8056235C, lbl_80562360, lbl_80562364, lbl_80562368;
 extern f32 floatThreePointThreeFive;
 extern f32 lbl_8056232C;
 extern "C" void** getArenaMaster(void);
-extern "C" f32 fn_8018AE7C(void*);
+extern "C" f32 getLfoWaveVelocityScale(void*);
 extern "C" void cutTreeOnHit(void**, s32);
 
 extern "C" void applySphereInfluence(void*, void*);
@@ -585,7 +585,7 @@ extern "C" void fn_80199870(void* car, u32 key = 0) {
 #pragma dont_inline reset
 
 extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, s_floatOne, lbl_805622E8, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
-extern f32 fn_8018AE7C(void*);
+extern f32 getLfoWaveVelocityScale(void*);
 extern void **getArenaMaster();
 extern void cutTreeOnHit(void**, s32);
 extern "C" f32 __fabsf(f32);
@@ -1066,7 +1066,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
           ;
           if (((PSVECDotProduct((const Vec *) ((f32 *) (&sp[28])), (const Vec *) ((f32 *) (&sp[28]))) == lbl_8056230C) && ((*((f32 *) (((u8 *) temp_r29) + 0x25D4))) > lbl_80562310)) && (((Fn80199894VTab30Getter *) arg1)->Get() != NULL))
           {
-            temp_f1_6 = fn_8018AE7C(temp_r29);
+            temp_f1_6 = getLfoWaveVelocityScale(temp_r29);
             temp_f2_9 = sp[29] * temp_f1_6;
             temp_f3_5 = sp[28] * temp_f1_6;
             sp[28] = temp_f3_5;

@@ -3085,7 +3085,7 @@ char *fn_8018AE5C(void) {
 }
 
 /* Return an LFO scale factor based on the sine table state and object thresholds. */
-float fn_8018AE7C(void *object) {
+float getLfoWaveVelocityScale(void *object) {
     void *table = __AXFXGetLfoSinTable_801769CC();
     int cond;
     if (*(u32 *)((u8 *)table + 4) - 0x00180000U == 0x304U) {
