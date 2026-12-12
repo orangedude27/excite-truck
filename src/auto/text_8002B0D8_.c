@@ -1521,15 +1521,20 @@ double sin(double x) {
 #pragma pop
 #pragma push
 #pragma scheduling on
+/* tan(x) -- MSL/fdlibm s_tan.c. Tangent of x: |x| <= pi/4 goes straight to the
+   kernel with iy = 1, Inf/NaN give NaN, anything else is reduced by
+   __ieee754_rem_pio2 to y[0]+y[1] in [-pi/4, pi/4] with n = the number of
+   quarter turns; iy = 1 - 2*(n&1) is -1 for the odd ones, so the kernel
+   returns -1/tan(y) and the signs come out right for odd quadrants. */
 double __ieee754_tan(double x) {
     double y[2], z = 0.0;
     int ix, n;
     ix = __HI(x);
     ix &= 0x7fffffff;
-    if (ix <= 0x3fe921fb) return __kernel_tan(1, x, z);
-    else if (ix >= 0x7ff00000) return x - x;
+    if (ix <= trig_pio4_hi) return __kernel_tan(1, x, z);	/* |x| ~< pi/4 */
+    else if (ix >= trig_inf_hi) return x - x;			/* tan(Inf or NaN) is NaN */
     else {
-        n = __ieee754_rem_pio2(x, y);
+        n = __ieee754_rem_pio2(x, y);		/* argument reduction needed */
         return __kernel_tan(1 - ((n & 1) << 1), y[0], y[1]);
     }
 }
