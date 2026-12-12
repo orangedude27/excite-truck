@@ -81,17 +81,17 @@ extern char sProgressMessagePending;
 #pragma processor 750
 /* Start a progress message: copy its text into the ProgressMessage record, reset its
  * accumulated progress, stamp the start time and mark it pending (sProgressMessagePending = 1). */
-void PostProgressMessage(const char *text, float target) {
-    register char *record = sProgressMessage;
-    register int one = 1;
-    register int zero = 0;
-    sProgressMessagePending = one;
-    strncpy(record + 1, text, 0x7f);
-    record[0x80] = zero;
-    ((ProgressMessage *)record)->target = target;
-    ((ProgressMessage *)record)->progress = sProgressZero;
-    ((ProgressMessage *)record)->startTime = KERNEL_GetTimeMs();
-    record[0] = one;
+/* Start a progress message: copy the text into the global ProgressMessage record, reset its accumulated progress, stamp the start time and mark it active and pending. */ void PostProgressMessage(const char *text, float target) {
+    register char *message = sProgressMessage;
+    register int active = 1;
+    register int zeroByte = 0;
+    sProgressMessagePending = active;
+    strncpy(message + 1, text, 0x7f);
+    message[0x80] = zeroByte;
+    ((ProgressMessage *)message)->target = target;
+    ((ProgressMessage *)message)->progress = sProgressZero;
+    ((ProgressMessage *)message)->startTime = KERNEL_GetTimeMs();
+    message[0] = active;
 }
 #pragma pop
 
