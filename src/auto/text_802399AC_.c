@@ -1047,7 +1047,7 @@ extern "C" void fn_8023B054(void *obj) {
 }
 #pragma cplusplus reset
 #pragma pop
-extern s32 lbl_80341268[];
+extern s32 sSfxVolumeCaptionKey[];
 #pragma pop
 extern float lbl_80563730;
 extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
@@ -1066,7 +1066,7 @@ extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = getLocalizedText(&lbl_80341268[0]);
+    labelText = getLocalizedText(&sSfxVolumeCaptionKey[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, textColor, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
