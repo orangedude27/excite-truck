@@ -14,7 +14,7 @@ enum IdealResExtType {
     /* two words at +0x08/+0x0C; the float at +0x0C is a base timing
      * (fn_8013B590) -- fn_80137F30 swaps them */
     IDEAL_EXT_TIMING = 0,
-    IDEAL_EXT_POINT = 1,        /* vec3 at +0x08 -- fn_80137F74 */
+    IDEAL_EXT_POINT = 1,        /* vec3 at +0x08 -- byteSwapIdealResType1 */
     IDEAL_EXT_ROAD_OBJECTS = 2, /* int count at +0x08, float spacing at +0x10,
                                  * count 8-byte {s16 item; s16 radius; s32 path
                                  * index} records at +0x14 -- byteSwapRoadObjectsExt */
@@ -118,7 +118,7 @@ void fn_80137F30(void *arg0) {
 }
 #pragma dont_inline reset
 
-void fn_80137F74(void *data) {
+void byteSwapIdealResType1(void *data) {
     /* Byte-swaps three consecutive 32-bit words (12 bytes) in place. */
     unsigned char byte0;
     unsigned char byte4;
@@ -235,13 +235,13 @@ void fn_801380DC(void *extRecord) {
 }
 
 void fn_80137F30(void *);
-void fn_80137F74(void *);
+void byteSwapIdealResType1(void *);
 void byteSwapRoadObjectsExt(void *);
 void fn_801380DC(void *);
 extern char lbl_8032BF00[];
 void Abend_Panic(char *, ...);
 #pragma dont_inline fn_80137F30
-#pragma dont_inline fn_80137F74
+#pragma dont_inline byteSwapIdealResType1
 #pragma dont_inline byteSwapRoadObjectsExt
 #pragma dont_inline fn_801380DC
 void fn_80138144(void *arg0) {
@@ -258,7 +258,7 @@ void fn_80138144(void *arg0) {
         int type = *(int *)arg0;
         switch (type) {
         case 0: ((void (*)(void *, int))fn_80137F30)(arg0, type); break;
-        case 1: ((void (*)(void *, int))fn_80137F74)((char *)arg0 + 8, type); break;
+        case 1: ((void (*)(void *, int))byteSwapIdealResType1)((char *)arg0 + 8, type); break;
         case 2: ((void (*)(void *, int))byteSwapRoadObjectsExt)(arg0, type); break;
         case 3: ((void (*)(void *, int))fn_801380DC)(arg0, type); break;
         default: Abend_Panic(lbl_8032BF00); break;
