@@ -175,7 +175,7 @@ extern "C" void* fn_80019C68(int arg0) {
  }
  return 0;
 }
-extern "C" float fn_80019FD4(void *arg0, int arg1, float farg0) {
+extern "C" float queryFloatOrDefault(void *arg0, int arg1, float farg0) {
     /* Query a virtual object for a float value by index, or return the fallback if it reports not ready. */
     struct Dummy {
         virtual int f0();
