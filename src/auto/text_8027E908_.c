@@ -619,7 +619,7 @@ extern "C" const char lbl_80348270[];
 #pragma scheduling invalid_target
 /* Appends a fixed-size (0x1E-byte) copy of src into the string buffer managed
  * by the global state in gActiveUiListState, or reports overflow via Abend_Log. */
-extern "C" void fn_8027F204(char *src) {
+extern "C" void addAnimToWaitFor(char *src) {
     char *dst;
     int remaining;
     int count;
@@ -3098,7 +3098,7 @@ extern "C" unsigned int lbl_8055F688;
 extern "C" float lbl_80564200;
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" void fn_80236954(char *);
-extern "C" void fn_8027F204(char *);
+extern "C" void addAnimToWaitFor(char *);
 /* Per-frame update of the ring menu widget: refresh its centre, show flag and context, then fill the earned/total counter, highlighted item name and value readouts from the item list and message manager. */ extern "C" void updateRingMenuInfo(void *widget) {
     /* Per-frame update of the ring menu's information fields.  The widget owns
      * an item list (+0x60); this refreshes where the ring is drawn, whether it
@@ -3153,7 +3153,7 @@ extern "C" void fn_8027F204(char *);
              * one and queue its name (lbl_80348940 is that name table). */
             if ((*(Widget **)(p + 0x60))->isActive() != 0 && p[0xcc] == 0) {
                 fn_80236954(lbl_80348940);
-                fn_8027F204(lbl_80348940);
+                addAnimToWaitFor(lbl_80348940);
             }
             temp = 0;
             /* -1 while this is the widget the menu points at, 0 otherwise. */
@@ -3318,7 +3318,7 @@ extern "C" void fn_802849E8(void *arg0) {
     if (w != 0) {
         if (w->isActive() != 0 && p[0xcc] == 0) {
             fn_80236954(lbl_80348940);
-            fn_8027F204(lbl_80348940);
+            addAnimToWaitFor(lbl_80348940);
         }
         sel = -((unsigned int)arg0 == (unsigned)lbl_8055F688);
         *(int *)(p + 0x70) = sel + 7;
@@ -3497,7 +3497,7 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
     fn_80236954(text);
-    fn_8027F204(text);
+    addAnimToWaitFor(text);
 }
 
 #pragma push
@@ -3585,7 +3585,7 @@ void fn_802857A8(void *arg0) {
                         boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
                             fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                         fn_80236954(tmp0);
-                        fn_8027F204(tmp0);
+                        addAnimToWaitFor(tmp0);
                     }
                 }
                 if (p[0x99] == 0) {
@@ -3596,7 +3596,7 @@ void fn_802857A8(void *arg0) {
                         boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
                             fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                         fn_80236954(tmp1);
-                        fn_8027F204(tmp1);
+                        addAnimToWaitFor(tmp1);
                     }
                 }
                 c = (Child *)*(void **)(p + 0x60);
@@ -3614,14 +3614,14 @@ void fn_802857A8(void *arg0) {
                                 boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
                                     fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                                 fn_80236954(tmp2);
-                                fn_8027F204(tmp2);
+                                addAnimToWaitFor(tmp2);
                             } else {
                                 ((Drawer *)fn_8027ED70())->v12(base + 0x180);
                                 s = base + 0xb30;
                                 boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
                                     fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                                 fn_80236954(tmp3);
-                                fn_8027F204(tmp3);
+                                addAnimToWaitFor(tmp3);
                             }
                         }
                         {
@@ -3656,7 +3656,7 @@ static inline void fn_80285CB8_post(void *entry, const char *name) {
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
                 fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
     fn_80236954(text);
-    fn_8027F204(text);
+    addAnimToWaitFor(text);
 }
 
 #pragma cplusplus off
