@@ -60,7 +60,7 @@ extern int *findRecordByName(int, int);
 extern int fn_80018FA8(int);
 extern int isUnlockableWithinLimits(int);
 extern int fn_800194CC(void);
-extern int fn_80019534(void);
+extern int getAllExtremesChassisUnlocked(void);
 extern int fn_80019604(void);
 extern int fn_80019664(void);
 extern int stricmp(const char *, const char *);
@@ -654,7 +654,7 @@ extern "C" void *createRecordCollection(int arg0)
 
   if (fn_800194CC() != 0)
   {
-    obj->add(fn_80019534(), 1, 0);
+    obj->add(getAllExtremesChassisUnlocked(), 1, 0);
   }
   if (fn_80019604() != 0)
   {
@@ -1029,7 +1029,7 @@ int __repair_phase_bab1;
         }
         if ((a194CC == 0) && (fn_800194C8() != 0))
         {
-          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, fn_80019534(), 1, 0);
+          ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, getAllExtremesChassisUnlocked(), 1, 0);
           a194CC = fn_800195C0();
           ((void (*)(void *, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0x10))))(obj29, ((int (*)(void *)) (*((void **) (((char *) (*((void **) obj29))) + 0x14))))(obj29) - 1, a194CC);
         }
