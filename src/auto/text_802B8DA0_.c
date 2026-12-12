@@ -110,7 +110,7 @@ extern void *lbl_8055FA80;
 void fn_802B9DD0(void *);
 void fn_802B9E4C(void *);
 void fn_802B9EC8(void *);
-void fn_802B9F38(void **);
+void destroyRecordManager(void **);
 int releaseTextureRef(void);
 void* fn_802B8DA0(void* arg0, s32 arg1) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
@@ -910,7 +910,7 @@ void fn_802B9D08(void) {
 clear = 0;
     }
     memset(base + 0xA0, 0, 0x10);
-    fn_802B9F38(&lbl_8055FA74);
+    destroyRecordManager(&lbl_8055FA74);
 }
 #pragma pop
 /* Destroy the tree-shadow-list entry pool (*poolSlot, e.g. gTreeShadowListPool),
@@ -975,7 +975,7 @@ void fn_802B9EC8(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-void fn_802B9F38(void **managerSlot) {
+void destroyRecordManager(void **managerSlot) {
     /* Record manager built by fn_802B9B68 (the global at lbl_8055FA74). */
     struct RecordManager {
         void *dataPool;    /* 0x00: 0x10 slot words per record */
