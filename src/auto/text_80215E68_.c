@@ -19,7 +19,7 @@ extern s32 sUiFrameState;
 extern u32 lbl_8055EF7C;
 extern u32 lbl_8055EF8C;
 extern void (*sUiFrameCallback)(void);
-extern u8 lbl_8055EF70;
+extern u8 sUiFadeActive;
 extern u8 lbl_8055F024;
 extern u32 sWindowGroupTable[16];
 extern s32 DrawList_beginFrame(void);
@@ -390,7 +390,7 @@ void runUiFrame(void) {
         updateUiGroupWidgets(sPrimaryUiGroup);
     }
     if (savedFrameState == (s32)sUiFrameState) {
-        if ((s32)lbl_8055EF70 == 0) renderUiFrame();
+        if ((s32)sUiFadeActive == 0) renderUiFrame();
         fn_802E97B4();
     }
 }
@@ -475,7 +475,7 @@ void fn_8021683C(u32 windowPtr) {
 #pragma small_data on
 /* Request a fade/transition: store the requested result and signal the fade loop to proceed. */
 void requestFade(s32 result) {
-    #define s_fadeActive lbl_8055EF70
+    #define s_fadeActive sUiFadeActive
     #define s_fadeResult lbl_8055EF74
     s_fadeResult = result;
     s_fadeActive = 1;
@@ -581,7 +581,7 @@ s32 fn_802168F0(void *arg0) {
     updateUiGroupWidgetsAndNotify(arg0);
     fn_8021747C(arg0, 0, sp, lbl_80563458);
     fn_801282E8();
-    lbl_8055EF70 = 0;
+    sUiFadeActive = 0;
     if (prev != 0) lbl_8055EF74 = 0;
     UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
     updateFrameDeltaTime();
@@ -594,7 +594,7 @@ s32 fn_802168F0(void *arg0) {
     flag = 0;
     lbl_8055EF94 = f28;
     f31 = lbl_80563488;
-    while (lbl_8055EF70 == 0) {
+    while (sUiFadeActive == 0) {
         fn_80236674();
         if (sPrimaryUiGroup != 0) {
             void (*cb)(void *) = *(void (**)(void *))((u8 *)sPrimaryUiGroup + 0x434);
@@ -651,7 +651,7 @@ s32 fn_802168F0(void *arg0) {
         updateFrameDeltaTime();
     }
     fn_80216194();
-    lbl_8055EF70 = 0;
+    sUiFadeActive = 0;
     fn_802173F8(arg0);
     sPrimaryUiGroup = prev;
     if (prev != 0) {
