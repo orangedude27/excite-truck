@@ -49,7 +49,7 @@ extern void fn_802B8AE0(void *, void *);
 extern void *operatorNew(int, const char *);
 extern void *operatorNewArray(int, const char *);
 extern void *constructNewArray(void *, void (*)(void *), void *(*)(void *, int), int, int);
-extern void fn_802B1FC0(void *);
+extern void clearMaterialPoolElement(void *);
 extern void fn_802B1F64(void);
 extern void *destroyMaterialPoolElement(void *, int);
 
@@ -160,7 +160,7 @@ extern "C" char fn_802B1E28(void)
     storage = operatorNewArray(0x610, (const char *) (&lbl_8055CDC0));
     do
     {
-      nodes = ((AllocArray) constructNewArray)(storage, fn_802B1FC0, destroyMaterialPoolElement, 0x10, 0x60);
+      nodes = ((AllocArray) constructNewArray)(storage, clearMaterialPoolElement, destroyMaterialPoolElement, 0x10, 0x60);
       pool->nodes = nodes;
       pool->capacity = 0x60;
       pool->used = 0;
@@ -215,7 +215,7 @@ void *destroyMaterialPoolElement(void *object, int shouldDelete) {
 
 /* Zero the three 32-bit fields of a pool node; used as the element initializer
  * callback passed to constructNewArray (paired with the destroyMaterialPoolElement destructor). */
-void fn_802B1FC0(void *node) {
+void clearMaterialPoolElement(void *node) {
     ((int *)node)[0] = 0;
     ((int *)node)[2] = 0;
     ((int *)node)[1] = 0;
