@@ -1048,7 +1048,7 @@ extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 arg3, s32 
  * vf31() (vtable 0x84) answers with: bit 0 marks the entry the menu cursor
  * stands on and bit 1 the UI mode, which pick the drawer's colour and offset
  * pair. */
-extern "C" void drawMenuTextWidget(void *widget, s32 canvas) {
+/* Draws a menu text widget's string with UIStyle_drawText after switching to its canvas. */ extern "C" void drawMenuTextWidget(void *widget, s32 canvas) {
     gxCanvasSwitch(canvas);
     VfObj *obj = (VfObj *)widget;
     s32 style = obj->vf31();
