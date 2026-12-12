@@ -2657,13 +2657,14 @@ extern "C" void fn_8012DFCC(Unk8012DFCCList *list, Unk8012DFCCNode *node) {
     node->next = 0;
 }
 
-/* Initializes an object with the given path (copied, up to 0x40 chars, into +0xC),
-   starts a read request for that path via createStreamBuffer (stored at +0x4C), and
-   marks the object ready (+8 = 1). */
+/* Fill in a mount node for the resource set called `path`: copy the name into the node
+   (up to 0x40 characters, terminated), start a stream read of the set of `size` bytes
+   with createStreamBuffer and record it as the node's request, and mark the node in use. */
 extern "C" void initResTocMount(void *obj, const char *path, s32 size) {
+    ResTocMount *mount = (ResTocMount *)obj;
     const unsigned char *src = (const unsigned char *)path;
     int count = 0x40;
-    char *dst = (char *)obj + 0xc;
+    char *dst = mount->name;
     unsigned char c;
     goto copy;
 count_check:
@@ -2677,8 +2678,8 @@ copy:
     if ((signed char)c != 0)
         goto count_check;
 done:
-    *(s32 *)((u8 *)obj + 0x4c) = createStreamBuffer(size, (void *)path);
-    *(s32 *)((u8 *)obj + 8) = 1;
+    mount->request = (void *)createStreamBuffer(size, (void *)path);
+    mount->uses = 1;
 }
 
 extern "C" void *loadTocFile(void *unused, const char *path) {
