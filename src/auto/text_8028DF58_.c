@@ -473,7 +473,7 @@ void emitEffectEntryJittered(void *emitter, int param, float *basePos, float ang
  * indexes are the codes.  A name none of them matches is logged with
  * particleTypeNotFound and comes back as PARTICLE_TYPE_UNKNOWN.  fn_8028E654
  * stores the result as the type of the particle entry it is parsing. */
-int fn_8028E594(const char *typeName) {
+int particleTypeCodeFromName(const char *typeName) {
     char **list;
     int i;
 
@@ -521,7 +521,7 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
         virtual void v34();
         virtual void v38(void *, void *, const char *, void *);
     };
-    extern int fn_8028E594(void);
+    extern int particleTypeCodeFromName(void);
     extern char lbl_80348CE0[];
     extern float lbl_80564420, sEmitFullSpread;
     extern int lbl_8055C8F0, lbl_8055C8F8, lbl_8055C900, lbl_8055C908, lbl_8055C910;
@@ -535,7 +535,7 @@ extern "C" void fn_8028E654(void *arg0, void *arg1) {
     float extra[8];
     memset(arg0, 0, 0x8C);
     obj->v14((const char *)&lbl_8055C8F0);
-    *(int *)out = fn_8028E594();
+    *(int *)out = particleTypeCodeFromName();
     *(float *)(out + 8) = obj->v24(base + 0x7C);
     *(int *)(out + 4) = obj->v1c(base + 0x6C);
     *(float *)(out + 12) = obj->v24(base + 0x88);
