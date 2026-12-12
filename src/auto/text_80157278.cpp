@@ -301,7 +301,6 @@ public:
     virtual s32 v8(s32);
 };
 
-#define Unk8015EA24V ContainerEntryV
   class ContainerEntryV {
   public:
       virtual void v0(s32);
