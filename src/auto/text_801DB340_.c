@@ -11,7 +11,7 @@ extern float lbl_80562BB8;
 extern int lbl_80446F08[];
 extern int gGroundDesc;
 extern void (*gGroundCleanupCallback)(int);
-extern char lbl_8055E9A4;
+extern char gGroundActive;
 extern int lbl_8055E998;
 extern char lbl_80339468[];
 extern unsigned char pendingEntries[];
@@ -629,7 +629,7 @@ void initGroundData(int arg0) {
         gGroundDesc = fn_801DCA60();
         gGroundCleanupCallback = (void (*)(int))fn_801DCD24;
     }
-    lbl_8055E9A4 = 1;
+    gGroundActive = 1;
     fn_801D02B0();
 }
 #pragma scheduling on
@@ -643,7 +643,7 @@ void fn_801DCDA4(void) {
     #define heightmapData   lbl_80446F08[2]
     #define cleanupCallback gGroundCleanupCallback
     #define groundDesc      gGroundDesc
-    #define groundActive    lbl_8055E9A4
+    #define groundActive    gGroundActive
 
     if (heightmapData != 0) {
         ((void (*)(void *))freeNewArrayBlock)((void *)heightmapData);
@@ -1339,4 +1339,4 @@ extern int fn_801D049C(void);
 extern int lbl_80446F08[];
 extern int gGroundDesc;
 extern void (*gGroundCleanupCallback)(int);
-extern char lbl_8055E9A4;
+extern char gGroundActive;
