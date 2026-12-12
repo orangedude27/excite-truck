@@ -2358,23 +2358,25 @@ extern "C" void pushUIContext(void *);
 extern "C" void popUIContext(void);
 #pragma push
 #pragma small_data off
-/* Destructor for a UI/object type: install its vtable, release owned resources, run base teardown, and optionally free the object. */
-extern "C" void *destroyColumnWidget(void *object, s32 shouldDelete) {
-    if (object != 0) {
-        *(void **)object = columnWidgetVTable;
-        fn_8022A8E4(*(s32 *)((u8 *)object + 0x244));
+/* Column widget destructor (the layout factory's destroy case): reinstall columnWidgetVTable,
+ * release the widget's UI style (+0x244) and its owned ImageArt (+0x258), run the base
+ * widget destructor without a delete flag, then free the object when shouldDelete is set. */
+extern "C" void *destroyColumnWidget(void *column, s32 shouldDelete) {
+    if (column != 0) {
+        *(void **)column = columnWidgetVTable;
+        fn_8022A8E4(*(s32 *)((u8 *)column + 0x244)); /* uiStyleRelease: release the UI style record */
         {
-            void *ownedPtr = *(void **)((u8 *)object + 0x258);
-            if (ownedPtr != 0) {
-                releaseImageArt(ownedPtr);
+            void *imageArt = *(void **)((u8 *)column + 0x258);
+            if (imageArt != 0) {
+                releaseImageArt(imageArt);
             }
         }
-        fn_8021915C(object, 0);
+        fn_8021915C(column, 0); /* base widget destructor, no delete flag */
         if (shouldDelete > 0) {
-            fn_80128668(object);
+            fn_80128668(column); /* Mem_freeObject: free through the ring heap */
         }
     }
-    return object;
+    return column;
 }
 #pragma pop
 extern "C" s32 UITable_ReadCellText(void *, s32, s32, s32 *); /* read a grid cell and its tag */
