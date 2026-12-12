@@ -536,7 +536,7 @@ int randomIntInRange(int, int, int);
     }
 }
 #pragma pop
-void fn_802B28BC(int *, int);
+void shuffleSpawnList(int *, int);
 void *memset(void *, int, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
@@ -616,7 +616,7 @@ void fn_802B257C(void *arg0)
   }
   if ((*((unsigned char *) (((char *) arg0) + 4))) == 0)
   {
-    fn_802B28BC((int *) (((char *) arg0) + 0x208), 0x80 & 0xFFFFFFFF);
+    shuffleSpawnList((int *) (((char *) arg0) + 0x208), 0x80 & 0xFFFFFFFF);
   }
 }
 #pragma pop
@@ -627,7 +627,7 @@ void fn_802B257C(void *arg0)
    entry but the last is swapped with one drawn at random from the entries after
    it, so the weighted list built by fn_802B257C comes out in random order.
    `entries` holds `count` 4-byte pointers; `bytePos` walks them in bytes. */
-void fn_802B28BC(int *entries, int count) {
+void shuffleSpawnList(int *entries, int count) {
 #define RandomIntInRange randomIntInRange /* random int in [min, max) of RNG slot 0 */
     int limit;
     int bytePos;
@@ -1172,7 +1172,7 @@ int fn_802B3340(int arg)
 
     if (p[4] == 0)
     {
-      fn_802B28BC((int *) (((char *) p) + 0x208), 0x80);
+      shuffleSpawnList((int *) (((char *) p) + 0x208), 0x80);
     }
     dummy_label_928011:
     ;
@@ -1248,7 +1248,7 @@ int fn_802B3340(int arg)
 
     if (p[4] == 0)
     {
-      fn_802B28BC((int *) (((char *) p) + 0x208), 0x80);
+      shuffleSpawnList((int *) (((char *) p) + 0x208), 0x80);
     }
     {
       int ctr = 16;
