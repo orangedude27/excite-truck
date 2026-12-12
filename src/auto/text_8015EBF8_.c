@@ -96,7 +96,7 @@ extern "C" int fn_8015ED54(void **object) {
 #pragma push
 #pragma cplusplus on
 /* Count how many children of a node have the target name (via isCircleNode). */
-extern "C" int fn_8015ED90(void **node) {
+extern "C" int countCircleChildren(void **node) {
     class Node {
     public:
         virtual void unused01();
@@ -586,7 +586,7 @@ extern void *getSessionOwner(void);
 extern void **getQuietValueFile(const char *);
 extern void releaseValueFile(void **);
 extern int countUsableTubes(void **, int);
-extern int fn_8015ED90(void **);
+extern int countCircleChildren(void **);
 extern void collectTubeParamEntries(void **, int, void *);
 extern void fn_8015EF84(void **);
 extern void registerCollectionParams(void **, void *);
@@ -626,7 +626,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
     }
 
     entryCount = countUsableTubes(arg0, arg1);
-    entryCount += fn_8015ED90(itemObject);
+    entryCount += countCircleChildren(itemObject);
     if (entryCount > 0) {
         /* Build and populate the global entry record when any entries are found. */
         register const char *recordName = lbl_8032F4B8;
