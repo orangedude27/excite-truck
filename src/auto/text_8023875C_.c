@@ -93,7 +93,7 @@ void fn_80238920(void) {
 #undef uiFont
 }
 #pragma scheduling dynamic
-void beginOverlayTextPass(void) {
+/* Open the overlay/debug text pass: set the 2D projection (far clip + FOV), load a view matrix shifted by half the screen width, mark the pass active and enable text queuing. Closed by endOverlayTextPass. */ void beginOverlayTextPass(void) {
     /* Open the overlay/debug text pass: set up the 2D view matrix and depth
      * range, mark the pass active and enable text queuing. The matching closer
      * is endOverlayTextPass. */
