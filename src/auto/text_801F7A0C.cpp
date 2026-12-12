@@ -3113,14 +3113,14 @@ extern "C" s32 fn_801FBD94(void *object) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *createStaticObject(void **head, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
+/* Allocates and initializes a 0x4C-byte StaticObject, prepends it to the static-object list, and returns a pointer to its payload at +4. */ extern "C" void *createStaticObject(void **listHead, s32 objectId, s32 spareValue, s32 resource, s32 params, void *owner) {
     /* Allocate and initialize an object, prepend it to a linked list, and return a pointer to its payload (+4). */
     void *object = operatorNew(0x4C, lbl_8033B5B8);
     if (object != 0) {
-        object = fn_801A4A8C(object, arg1, arg2, arg3, arg4, arg5);
+        object = fn_801A4A8C(object, objectId, spareValue, resource, params, owner);
     }
-    *(void **)((u8 *)object + 0x44) = *head;
-    *head = object;
+    *(void **)((u8 *)object + 0x44) = *listHead;
+    *listHead = object;
     return (u8 *)object + 4;
 }
 #pragma scheduling reset
