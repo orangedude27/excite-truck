@@ -3201,7 +3201,7 @@ void fn_801C855C(void)
   lbl_8055E820 = 0;
 }
 
-void fn_801C9444(void) {
+void shutdownDebugMenuTable(void) {
     /* Free 0x21 entries (stride 0x10) from the table at sDebugMenuTable, clear each slot, then free and clear the table pointer. */
     s32 zeroValue = 0;
     s32 entryOffset = 0;
@@ -3436,9 +3436,9 @@ extern void fn_801C855C(void);
     sConsoleTextActive = 0;
 }
 #pragma scheduling on
-/* Tail-call wrapper that forwards to fn_801C9444. */
+/* Tail-call wrapper that forwards to shutdownDebugMenuTable. */
 void fn_801C98F0(void) {
-    fn_801C9444();
+    shutdownDebugMenuTable();
 }
 
 #pragma scheduling on
