@@ -167,10 +167,10 @@ extern "C" void drawPopupExtras(int arg0) {
 /* Show popup `popupId`.  The queued popup (POPUP_QUEUED) first copies the next entry
    of the run-time queue into row 8 of the popup table and stops once the queue is
    empty.  The popup is remembered as seen in the saved popups_seen mask, its id and
-   the time it was raised are kept for fn_801DEFE0/handlePopupEvent, and - when playSound
+   the time it was raised are kept for updatePopupSoundState/handlePopupEvent, and - when playSound
    is set - the level-up sound is given the effects_volume setting and started once
    without looping. */
-/* Raise popup `popupId`: for POPUP_QUEUED, first copy the next run-time queue entry into popup-table row 8 (and stop once the queue is empty); then mark the popup as seen, remember its id and the time it was raised (the 64-bit starting-time pair read by fn_801DEFE0/handlePopupEvent), and when a popup sound exists and playSound is set, apply the effects_volume setting and start it once without looping. */ void showPopup(int popupId, int playSound) {
+/* Raise popup `popupId`: for POPUP_QUEUED, first copy the next run-time queue entry into popup-table row 8 (and stop once the queue is empty); then mark the popup as seen, remember its id and the time it was raised (the 64-bit starting-time pair read by updatePopupSoundState/handlePopupEvent), and when a popup sound exists and playSound is set, apply the effects_volume setting and start it once without looping. */ void showPopup(int popupId, int playSound) {
     float volume;
     register float newVolume;
     register struct SoundObject *sound;
@@ -440,7 +440,7 @@ void fn_801DEF98(void) {
  * lbl_80562BE8 to lbl_8055E9EC. Otherwise, when the 64-bit value at
  * lbl_8055ADF0/lbl_8055ADF4 is non-negative, run Sound_start, apply
  * gDefaultEffectsVolume to lbl_8055E9EC, then clear both to -1. */
-void fn_801DEFE0(void) {
+void updatePopupSoundState(void) {
     extern int gPopupId;
     extern int lbl_8055E9EC;
     extern int lbl_8055ADF0;

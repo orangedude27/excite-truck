@@ -317,7 +317,7 @@ void fn_8026B6E4(void);
 void fn_801CEDDC(void);
 void reportSoeventSpawns(void);
 void musicPreRaceUpdate(void);
-void fn_801DEFE0(void);
+void updatePopupSoundState(void);
 void fn_801EA1F0(void);
 int isReplayMode(void);
 void DispatchAlarmEvents(void);
@@ -387,7 +387,7 @@ void fn_80177F40(void)
   fn_801CEDDC();
   reportSoeventSpawns();
   musicPreRaceUpdate();
-  fn_801DEFE0();
+  updatePopupSoundState();
   if (flag)
   {
     fn_801EA1F0();
