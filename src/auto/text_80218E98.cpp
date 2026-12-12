@@ -6227,7 +6227,7 @@ extern "C" void *fn_80222718(void *object, s32 deleting) {
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_80222788(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void drawPictureObject(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* If the object has an associated handle, convert (arg1,arg2) and forward the result with a constant scale. */
     f32 outX;
     f32 outY;
