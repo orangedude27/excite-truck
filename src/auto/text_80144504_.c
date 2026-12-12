@@ -170,20 +170,15 @@ void fn_80144B54(void *dst, void *src) {
 #pragma pop
 /* Odd smoothstep: clamps x to [-1,1] and returns sign(x) * (3x^2 - 2x^3), the
  * S-curve that eases a signed blend factor between -1 and 1.  Callers hand the
- * result to fn_80144C80(), which lerps between two values by it.
+ * result to lerpBySignedFactor(), which lerps between two values by it.
  * (The curve is built as x*(-2x^2) +/- 3x^2 so both halves share one shape.) */
 f32 smoothStepSigned(f32 x) {
-#define SM_MINUS_ONE sSmoothNegOne /* -1.0f: lower clamp */
-#define SM_ONE       sSmoothOne /*  1.0f: upper clamp */
-#define SM_ZERO      sSmoothZero /*  0.0f: which half of the curve */
-#define SM_THREE     sSmoothThree /*  3.0f */
-#define SM_MINUS_TWO sSmoothNegTwo /* -2.0f */
     f32 sq, cu; /* 3x^2 and -2x^2, built up below */
-    if (x < SM_MINUS_ONE) return SM_MINUS_ONE;
-    if (x > SM_ONE) return SM_ONE;
-    if (x > SM_ZERO) {
-        sq = SM_THREE;
-        cu = SM_MINUS_TWO;
+    if (x < sSmoothNegOne) return sSmoothNegOne;
+    if (x > sSmoothOne) return sSmoothOne;
+    if (x > sSmoothZero) {
+        sq = sSmoothThree;
+        cu = sSmoothNegTwo;
         cu *= x;
         sq *= x;
         cu *= x;
@@ -191,19 +186,14 @@ f32 smoothStepSigned(f32 x) {
         x *= cu;
         return x + sq;
     }
-    sq = SM_THREE;
-    cu = SM_MINUS_TWO;
+    sq = sSmoothThree;
+    cu = sSmoothNegTwo;
     cu *= x;
     sq *= x;
     cu *= x;
     sq *= x;
     x *= cu;
     return x - sq;
-#undef SM_MINUS_ONE
-#undef SM_ONE
-#undef SM_ZERO
-#undef SM_THREE
-#undef SM_MINUS_TWO
 }
 
 void fn_80144C54(void *voice) {
