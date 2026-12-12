@@ -112,7 +112,7 @@ extern "C" void *operatorNew(s32, const void *);
 extern "C" void fn_801912B4(void *);
 extern "C" void *createHybrid(void *, s32, s32);
 extern "C" void *fn_80134E90(void);
-extern "C" void *fn_80134EC8(int);
+extern "C" void *getAiDriver(int);
 extern "C" void *fn_80135078(void);
 extern "C" void *fn_801A520C(void *, void *);
 extern "C" char lbl_80332E70[];
@@ -202,7 +202,7 @@ extern "C" void createLocalPlayerCar(void) {
     if (driver == 0) {
         unsigned int mode = ((unsigned int *)session)[1];
         if ((mode & 0x100) != 0) driver = fn_80134E90();
-        else if (mode == 0x180201) driver = fn_80134EC8(mode);
+        else if (mode == 0x180201) driver = getAiDriver(mode);
         else driver = fn_80135078();
     }
     session = operatorNew(0x44, lbl_80332E70);

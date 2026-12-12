@@ -20,7 +20,7 @@ extern void *getCurrentModeObject(void);
   extern f32 getBaseAiListLength(void);
   extern s32 fn_801769A8(void);
   extern void *fn_80134E90(void);
-      /* fn_80134EC8 takes bits arg; see definition */
+      /* getAiDriver takes bits arg; see definition */
   extern void *fn_80134FF8(void);
   extern void *fn_801350C0(void);
   extern void *fn_801A520C(void *, void *);
@@ -532,7 +532,7 @@ void *fn_80134E90(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void *fn_80134EC8(s32 arenaType)
+extern "C" void *getAiDriver(s32 arenaType)
 {
     /* Get an arena/driver object for arenaType: query current provider's slot 57,
        return its result if nonzero; otherwise handle 0x180201 or warn and return default. */
@@ -627,7 +627,7 @@ s32 fn_80134F40(void) {
     else {
         driverBits = *((u32*)driver + 1);
         if (driverBits & 0x100) driver = fn_80134E90();
-        else if (driverBits & 0x200) driver = ((void *(*)(s32))fn_80134EC8)(driverBits);
+        else if (driverBits & 0x200) driver = ((void *(*)(s32))getAiDriver)(driverBits);
         else driver = fn_80134FF8();
     }
     {
