@@ -13,7 +13,7 @@ typedef float f32;
 enum CarType {
     CAR_TYPE_P = 0x50, /* a real car */
     CAR_TYPE_Q = 0x51, /* a real car */
-    CAR_TYPE_R = 0x52, /* real only while fn_80265D7C agrees */
+    CAR_TYPE_R = 0x52, /* real only while isRCarInPlay agrees */
     CAR_TYPE_S = 0x53, /* real while bit 0 of the car info's +0x10 is set */
     CAR_TYPE_T = 0x54  /* never a real car */
 };
@@ -41,7 +41,7 @@ struct CarMgrTail {
 extern s32 lbl_8055EB78;
 extern s32 lbl_8055EB7C;
 extern char lbl_80339E08[];
-extern s32 fn_80265D7C(void);
+extern s32 isRCarInPlay(void);
 extern void fn_80128668(s32);
 extern void *operatorNew(s32, void *);
 extern unsigned int memset(void *, int, unsigned int);
@@ -192,7 +192,7 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     active = 1;
     if (version != 0x50) {
         allow = 0;
-        if (version == 0x52 && fn_80265D7C() != 0) allow = 1;
+        if (version == 0x52 && isRCarInPlay() != 0) allow = 1;
         if (allow == 0) active = 0;
     }
     entry[0] = active;
@@ -273,7 +273,7 @@ void fn_801EA9DC(s32 arg0, void *arg1) {
 #pragma scheduling on
 /* CarMgr::info: give record `index` the car type `carType` and say whether that
    type puts the car in play at all.  A 'P' car is always in play; an 'R' car
-   only while fn_80265D7C agrees (it is a stub that always says no in this
+   only while isRCarInPlay agrees (it is a stub that always says no in this
    build, and takes the record's index); any other type leaves the record
    inactive.  fn_801EA59C does the same for a whole car definition. */
 void setCarRecordType(s32 index, s32 carType) {
@@ -285,7 +285,7 @@ void setCarRecordType(s32 index, s32 carType) {
     entry->carType = carType;
     if (carType != CAR_TYPE_P) {
         allowed = 0;
-        if (carType == CAR_TYPE_R && ((s32 (*)(s32))fn_80265D7C)(index) != 0) allowed = 1;
+        if (carType == CAR_TYPE_R && ((s32 (*)(s32))isRCarInPlay)(index) != 0) allowed = 1;
         if (allowed == 0) active = 0;
     }
     entry->active = active;
