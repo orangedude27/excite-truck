@@ -1453,36 +1453,36 @@ void fn_8024B6A8(void) {
 }
 
 /* Cache the selected entry (from getActiveWindowMenuIndex): store its index, copy up to 0x32 chars of its name into the local buffer at +0x64, and cache its value pointer at +0x98. */
-void cacheSelectedMenuEntry(void *arg0) {
-    s32 selectedIndex;
-    void **entryArray;
-    char ch;
-    char *srcText;
-    s32 remaining;
-    char *dstText;
+/* Cache the active menu selection: store its index (+0x9C), copy its name (max 0x32 chars) to +0x64 and its value pointer to +0x98. */ void cacheSelectedMenuEntry(void *menu) {
+    s32 entryIndex;
+    void **entries;
+    char character;
+    char *src;
+    s32 charsLeft;
+    char *dst;
 
-    selectedIndex = getActiveWindowMenuIndex();
-    *(s32 *)((char *)arg0 + 0x9C) = selectedIndex;
-    entryArray = *(void ***)((char *)arg0 + 0x18);
-    dstText = (char *)arg0 + 0x64;
-    remaining = 0x32;
-    srcText = *(char **)((char *)entryArray[selectedIndex] + 0x10);
+    entryIndex = getActiveWindowMenuIndex();
+    *(s32 *)((char *)menu + 0x9C) = entryIndex;
+    entries = *(void ***)((char *)menu + 0x18);
+    dst = (char *)menu + 0x64;
+    charsLeft = 0x32;
+    src = *(char **)((char *)entries[entryIndex] + 0x10);
     goto copy;
 decrement:
-    remaining--;
-    if (remaining > 0)
+    charsLeft--;
+    if (charsLeft > 0)
         goto copy;
-    dstText[-1] = 0;
+    dst[-1] = 0;
     goto done;
 copy:
-    ch = *srcText++;
-    *dstText++ = ch;
-    if ((signed char)ch != 0)
+    character = *src++;
+    *dst++ = character;
+    if ((signed char)character != 0)
         goto decrement;
 done:
-    entryArray = *(void ***)((char *)arg0 + 0x18);
-    selectedIndex = *(s32 *)((char *)arg0 + 0x9C);
-    *(s32 *)((char *)arg0 + 0x98) = *(s32 *)entryArray[selectedIndex];
+    entries = *(void ***)((char *)menu + 0x18);
+    entryIndex = *(s32 *)((char *)menu + 0x9C);
+    *(s32 *)((char *)menu + 0x98) = *(s32 *)entries[entryIndex];
 }
 
 #pragma push
