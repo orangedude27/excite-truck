@@ -48,7 +48,7 @@ extern char lbl_80347BD0[];
 extern char msgEventPathCompleted[];
 extern char msgEventPathChallengeUnlockedPath[];
 extern char sUnknownEventPathTypeMsg[];
-extern char lbl_80347C70[];
+extern char sUnknownBracketPathTypeMsg[];
 extern char *getLocalizedText(char *);
 long isEventPathCleared(void *);
 extern long gEventPathOracle;
@@ -1859,7 +1859,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
         return ((long (*)(void))challengeBracketReachedHandler)();
     default:
         /* "eventpath: bracket %s has unknown event-path type %d" */
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C70, bracketName, pathType);
+        ((void (*)(const char *, ...))Abend_Panic)(sUnknownBracketPathTypeMsg, bracketName, pathType);
         return 1;
     }
 }
@@ -1882,7 +1882,7 @@ extern "C" long fn_8027D0E0(long bracketName) {
     case 1:
         return ((long (*)(void))isEventPathCleared)();
     default:
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C70, bracketName, pathType);
+        ((void (*)(const char *, ...))Abend_Panic)(sUnknownBracketPathTypeMsg, bracketName, pathType);
         return 1;
     }
 }
