@@ -859,7 +859,7 @@ s32 fn_8024A6A4(s32 *outValue) {
 s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern int MRollBothControllersReady(void);
     extern void* buildArchiveEntryList(void*, void*, int);
-    extern void fn_8024B544(void*, char*);
+    extern void selectEntryByName(void*, char*);
     extern s32 fn_8024B5D4(void*, s32);
     extern s32 fn_8024B5F8(s32, s32);
     extern s32 fn_8024B608(s32, s32);
@@ -881,7 +881,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     s32 temp;
     if (MRollBothControllersReady() == 0) return 0;
     buildArchiveEntryList(work + 0x18, (void*)arg1, 0);
-    fn_8024B544(work + 0x18, (char*)*arg0);
+    selectEntryByName(work + 0x18, (char*)*arg0);
     temp = (s32)(work + 0x18);
     cfg[8] = temp; cfg[6] = (s32)&lbl_8055BF68; cfg[7] = 5; cfg[9] = 0; cfg[10] = 0;
     cfg[13] = fn_8024B5D4(work + 0x18, 0); cfg[12] = three; cfg[11] = (s32)(base + 0x118);
@@ -1381,7 +1381,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
 /* Select the entry by name in this object's list, storing its index at +0x280 (or 0 if not found). */
-void fn_8024B544(void *obj, char *name) {
+void selectEntryByName(void *obj, char *name) {
     register s32 offset;
     register s32 index;
     *(s32 *)((char *)obj + 0x280) = 0;
