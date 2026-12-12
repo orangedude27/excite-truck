@@ -1855,26 +1855,26 @@ extern "C" void fn_801B2910(void) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 /* Resets this object state block and notifies its resource/owner handlers. */
-void resetDeitySlot(void *obj) {
-    s32 increment;
-    f32 initial;
+/* Reset a deity slot for reuse: clear its state block, renumber it from its slot index, restore the default counter, clear its resource/participant handlers and mark it ready. */ void resetDeitySlot(void *slot) {
+    s32 slotIndex;
+    f32 defaultCounter;
     s32 resource;
 
-    memset((char *)obj + 4, 0, 0x38);
-    increment = *(s32 *)((char *)obj + 0x6C);
-    initial = lbl_805625BC;
-    *(s32 *)((char *)obj + 8) = increment + 1;
-    resource = *(s32 *)((char *)obj + 0x5C);
-    *(s32 *)((char *)obj + 0x68) = 0;
-    *(f32 *)((char *)obj + 0x70) = initial;
-    *(s32 *)((char *)obj + 0x74) = 0;
-    *(u8 *)((char *)obj + 0x78) = 0;
-    *(u8 *)((char *)obj + 0x79) = 0;
-    *(s32 *)((char *)obj + 0x7C) = 0;
-    *(s32 *)((char *)obj + 0x64) = 0;
+    memset((char *)slot + 4, 0, 0x38);
+    slotIndex = *(s32 *)((char *)slot + 0x6C);
+    defaultCounter = lbl_805625BC;
+    *(s32 *)((char *)slot + 8) = slotIndex + 1;
+    resource = *(s32 *)((char *)slot + 0x5C);
+    *(s32 *)((char *)slot + 0x68) = 0;
+    *(f32 *)((char *)slot + 0x70) = defaultCounter;
+    *(s32 *)((char *)slot + 0x74) = 0;
+    *(u8 *)((char *)slot + 0x78) = 0;
+    *(u8 *)((char *)slot + 0x79) = 0;
+    *(s32 *)((char *)slot + 0x7C) = 0;
+    *(s32 *)((char *)slot + 0x64) = 0;
     fn_8018B0D0(resource, 0);
-    fn_801CB360(*(s32 *)((char *)obj + 0x60));
-    *(s32 *)((char *)obj + 0x28) = 1;
+    fn_801CB360(*(s32 *)((char *)slot + 0x60));
+    *(s32 *)((char *)slot + 0x28) = 1;
 }
 #pragma scheduling on
 /* No operation. */
