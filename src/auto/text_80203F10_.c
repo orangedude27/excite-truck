@@ -6,7 +6,7 @@ typedef struct GlobalObject {
     int unk8;
 } GlobalObject;
 extern void fn_8000D838(void *);
-extern void fn_80203F88(void);
+extern void destroyTextureResourceList(void);
   extern int gNumberedTextureListAtexitSlot[];
     extern int gNumberedTextureList[];
   extern int gTextureModuleStaticDtor;
@@ -22,7 +22,7 @@ void initTextureResourceDefaults(void) {
     /* Static initializer (constructor) for the terrain/environment module:
      * register a static destructor for gTextureModuleStaticDtor, initialize the imap resource
      * list gNumberedTextureList (self pointer +12, count 0, capacity 0x40) and register
-     * its teardown destructor fn_80203F88. */
+     * its teardown destructor destroyTextureResourceList. */
     fn_8000D838(&gTextureModuleStaticDtor);
     lbl_8055ECF0 = 0x100;
     lbl_8055ECF2 = 0x405;
@@ -31,7 +31,7 @@ void initTextureResourceDefaults(void) {
     *(void **)&gNumberedTextureList = (char *)&gNumberedTextureList + 12;
     gNumberedTextureList[2] = 0x40;
     gNumberedTextureList[1] = 0;
-    ((void (*)(void *, void *, void *))__register_global_object)(&gNumberedTextureList, &fn_80203F88, &gNumberedTextureListAtexitSlot);
+    ((void (*)(void *, void *, void *))__register_global_object)(&gNumberedTextureList, &destroyTextureResourceList, &gNumberedTextureListAtexitSlot);
 }
 #pragma pop
 #include <types.h>

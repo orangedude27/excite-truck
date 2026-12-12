@@ -5,7 +5,7 @@ extern float lbl_80563140;
 extern float lbl_80563144;
 
 extern void fn_80128668(void*);
-void* fn_80203F88(void* object, int shouldDelete) {
+void* destroyTextureResourceList(void* object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (object != 0) {
@@ -334,7 +334,7 @@ void fn_80203FFC(void) {
 /* No-op reset hook of the terrain/environment module (the unit that owns the
  * screen-ray ground probe fn_80204054 and its "TERRAIN SYSTEM IS LYING: no
  * terrain is really at %.2f, %.2f" warning, and whose global imap resource list
- * gNumberedTextureList is torn down by fn_80203F88).  WorldBeginCommon (fn_801E7984)
+ * gNumberedTextureList is torn down by destroyTextureResourceList).  WorldBeginCommon (fn_801E7984)
  * calls it at the end of the race/world setup, between the other subsystem
  * resets and the boot-progress checkpoint PumpSystemTasks; like the other empty
  * defaults of this unit it does nothing in this build. */
