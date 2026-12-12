@@ -3322,7 +3322,7 @@ extern "C" s32 OptionWidget_handleKey(void *widget, s32 key) {
  * object itself when shouldDelete > 0.  The derived-class part is already gone
  * by here, which is why the base destructor is called with 0 and the freeing is
  * done by hand. */
-extern "C" void *fn_8021D300(void *self, s32 shouldDelete) {
+extern "C" void *destroyChoiceListWidget(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(void **)self = lbl_8033EBA0; /* back to the base widget's vtable */
         freeNewArrayBlock(*(s32 *)((u8 *)self + 0x2B8)); /* the option strings */
@@ -3492,7 +3492,7 @@ extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDele
     if (self != 0) {
         *(void **)self = memoryCardResourceVTable;
         fn_8022A8E4(*(s32 *)((u8 *)self + 0x2C4));
-        fn_8021D300(self, 0);
+        destroyChoiceListWidget(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
