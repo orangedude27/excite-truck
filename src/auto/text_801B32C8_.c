@@ -547,7 +547,7 @@ void fn_801B3C64(void* object) {
 typedef void (*Vfn2)(void*, s32);
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *fn_801B3C98(void *self, s32 shouldDelete) {
+extern "C" void *deleteCollisionSoundSlot(void *self, s32 shouldDelete) {
     /* Destructor-like cleanup: install vtable, destroy owned object at +0x1C, and
        optionally free the object when shouldDelete > 0. */
     if (self != NULL) {
