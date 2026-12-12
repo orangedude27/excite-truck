@@ -76,16 +76,16 @@ void ResetProgressMessageBlock(void) {
     lbl_8055D4EC = 1;
 }
 
-extern char lbl_80558AD0;
+extern char sProgressMessagePending;
 #pragma push
 #pragma processor 750
 /* Start a progress message: copy its text into the ProgressMessage record, reset its
- * accumulated progress, stamp the start time and mark it pending (lbl_80558AD0 = 1). */
+ * accumulated progress, stamp the start time and mark it pending (sProgressMessagePending = 1). */
 void PostProgressMessage(const char *text, float target) {
     register char *record = sProgressMessage;
     register int one = 1;
     register int zero = 0;
-    lbl_80558AD0 = one;
+    sProgressMessagePending = one;
     strncpy(record + 1, text, 0x7f);
     record[0x80] = zero;
     ((ProgressMessage *)record)->target = target;
