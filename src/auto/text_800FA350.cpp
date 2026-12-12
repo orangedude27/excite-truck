@@ -2709,7 +2709,7 @@ extern "C" s32 OSJoinThread(void *, s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326488[];
 
-extern "C" void soundThreadAxCallback(void) {
+/* SoundThread's AX mix callback: lazily construct the SoundThread singleton once, wake its message loop, then refill the stream buffers of every WavePlayer and StrmPlayer. */ extern "C" void soundThreadAxCallback(void) {
     /* nw4hbm::snd::detail::SoundThread's AX mix callback.
      * Runs on every DSP sound-mix tick; the sound thread registers it with
      * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
@@ -2726,7 +2726,7 @@ extern "C" void soundThreadAxCallback(void) {
 #define soundThreadBuilt    lbl_8055DE68        /* construction guard */
 #define msgWakeSoundThread  1
 
-    void *listSelf;     /* head node of the empty worker list, points at itself */
+    void *selfNode;     /* head node of the empty worker list, points at itself */
     s8 alreadyBuilt;
 
     alreadyBuilt = (s8)soundThreadBuilt;    /* inlined Instance(): construct once */
@@ -2734,17 +2734,17 @@ extern "C" void soundThreadAxCallback(void) {
         goto already_built;
     }
 
-    listSelf = (void *)&soundThread[0x2388];
+    selfNode = (void *)&soundThread[0x2388];
     *(volatile u32 *)&soundThread[0x2388] = 0;   /* worker list head.next */
     *(volatile u32 *)&soundThread[0x238c] = 0;   /* worker list tail */
     *(u32 *)&soundThread[0x2378] = 0;            /* AX callback list node */
     *(u32 *)&soundThread[0x237c] = 0;
     *(u32 *)&soundThread[0x2384] = 0;            /* worker count */
-    *(void **)&soundThread[0x2388] = listSelf;   /* empty list: head == tail == self */
-    *(void **)&soundThread[0x238c] = listSelf;
+    *(void **)&soundThread[0x2388] = selfNode;   /* empty list: head == tail == self */
+    *(void **)&soundThread[0x238c] = selfNode;
     *(u8 *)&soundThread[0x2394] = 0;             /* thread not running yet */
     __register_global_object((void *)soundThread, (void *)&soundThreadDtor,
-                             (void *)&soundThreadDtorLink, listSelf);
+                             (void *)&soundThreadDtorLink, selfNode);
     soundThreadBuilt = 1;
 
 already_built:
