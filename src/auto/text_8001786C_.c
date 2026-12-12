@@ -11,7 +11,7 @@ typedef struct EntryPairList {
     s32 vehicleNums[8];
 } EntryPairList;
 
-/* One driver record (stride 0x5C): the fixed base table lbl_803577F0 followed
+/* One driver record (stride 0x5C): the fixed base table sBaseDrivers followed
  * by the ones read from the DAV data (sDriverInfoList).  Only the fields this file
  * touches are named; see src/auto/text_80016354_.c for the rest. */
 typedef struct DriverInfo {
@@ -46,7 +46,7 @@ typedef struct VehicleInfo {
 /* Driver/vehicle record accessors (src/auto/text_80016354_.c) and the pairing
  * list helpers defined below in this file. */
 #define GetBaseEntryCount         getRecordEntryCount /* records in the fixed base tables */
-#define GetBaseDriver             getBaseDriver /* DriverInfo *by index in lbl_803577F0 */
+#define GetBaseDriver             getBaseDriver /* DriverInfo *by index in sBaseDrivers */
 #define GetVehicleByIndex         getVehicleByIndex /* VehicleInfo *by index */
 #define GetDynamicVehicleCount    fn_800165D4 /* number of dynamic vehicle records */
 #define GetVehicleByNumber        getVehicleByNumber /* VehicleInfo *by number */

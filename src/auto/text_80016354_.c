@@ -5,7 +5,7 @@ extern void *gBaseEntryCount;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned char lbl_803577F0[];
+extern unsigned char sBaseDrivers[];
 #define DRIVER_SIZE   0x5C
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
@@ -85,9 +85,9 @@ void *getCarDef(int index) {
     /* Find 0x5C-byte entry by id at +0x04 in primary table, then fallback table; default to primary base. */
     unsigned char *record;
     int index;
-    for (index = 0, record = lbl_803577F0; index < (int)gBaseEntryCount; record += 0x5C, index++) {
+    for (index = 0, record = sBaseDrivers; index < (int)gBaseEntryCount; record += 0x5C, index++) {
         if (carDefId == *(int *)(record + 4)) {
-            return lbl_803577F0 + index * 0x5C;
+            return sBaseDrivers + index * 0x5C;
         }
     }
     {
@@ -100,7 +100,7 @@ void *getCarDef(int index) {
                 return davBase + davIndex * 0x5C;
             }
         }
-        return lbl_803577F0;
+        return sBaseDrivers;
     }
 }
 
@@ -231,10 +231,10 @@ void *fn_8001675C(unsigned int mask, int matchIndex) {
 }
 #pragma scheduling on
 /* Return the DriverInfo at `index` in the fixed base-driver table. */
-void *getBaseDriver(int index) { return lbl_803577F0 + index * DRIVER_SIZE; }
+void *getBaseDriver(int index) { return sBaseDrivers + index * DRIVER_SIZE; }
 
 /* The vehicle driven by the base driver at `index`: that DriverInfo (0x5C stride, fixed
- * table lbl_803577F0) keeps the index of its VehicleInfo at +0x4C, and getVehicleByIndex
+ * table sBaseDrivers) keeps the index of its VehicleInfo at +0x4C, and getVehicleByIndex
  * turns such an index into the record (dynamic table first, then the fixed one). */
 void *getDriverVehicle(int index) {
 #define GetDriverByIndex  getBaseDriver /* DriverInfo *by index in the fixed table */
@@ -245,11 +245,11 @@ void *getDriverVehicle(int index) {
 }
 
 extern void *gBaseEntryCount;
-extern unsigned char lbl_803577F0[];
+extern unsigned char sBaseDrivers[];
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
 /* Return the number of registered 0x5C-byte record entries held in gBaseEntryCount
- * (the count used for the record table lbl_803577F0 and its companion tables). */
+ * (the count used for the record table sBaseDrivers and its companion tables). */
 void* getRecordEntryCount(void) {
     return gBaseEntryCount;
 }
@@ -261,7 +261,7 @@ void fn_800167FC(void *count) {
 
 int fn_80016804(int id, int index) {
 #define RecordCount gBaseEntryCount
-#define PrimaryRecords lbl_803577F0
+#define PrimaryRecords sBaseDrivers
     /* Return 1 if the primary-table record at index has id, else 0. */
     if (index < (int)RecordCount &&
         id == *(int *)(PrimaryRecords + index * 0x5C + 4)) {
@@ -272,15 +272,15 @@ int fn_80016804(int id, int index) {
 #undef PrimaryRecords
 }
 
-extern unsigned char lbl_803577F0[];
+extern unsigned char sBaseDrivers[];
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
 void setupPlayerDriver(void *arg0, int arg1) {
-    /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of lbl_803577F0 and reset its paired sBaseVehicleTable state. */
+    /* Copy two fields (0x4C, 0x50) from the entry found for arg0 into slot arg1 of sBaseDrivers and reset its paired sBaseVehicleTable state. */
     void *entry = findCarDefById((int)arg0);
-    *(void **)(lbl_803577F0 + arg1 * 0x5C + 4) = arg0;
-    *(int *)(lbl_803577F0 + arg1 * 0x5C + 0x4C) = *(int *)((char *)entry + 0x4C);
-    *(int *)(lbl_803577F0 + arg1 * 0x5C + 0x50) = *(int *)((char *)entry + 0x50);
+    *(void **)(sBaseDrivers + arg1 * 0x5C + 4) = arg0;
+    *(int *)(sBaseDrivers + arg1 * 0x5C + 0x4C) = *(int *)((char *)entry + 0x4C);
+    *(int *)(sBaseDrivers + arg1 * 0x5C + 0x50) = *(int *)((char *)entry + 0x50);
     *(int *)(sBaseVehicleTable + arg1 * 0xA8 + 4) = -1000;
 }
 #pragma pop
@@ -290,7 +290,7 @@ extern unsigned char *gVehicleInfoList;
 /* Set the vehicle override for every base driver entry with the given driver number, then the first matching dynamic DriverInfoList entry. */ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
     int baseIndex;
     unsigned char *record;
-    for (baseIndex = 0, record = lbl_803577F0; baseIndex < (int)gBaseEntryCount; baseIndex++, record += 0x5C) {
+    for (baseIndex = 0, record = sBaseDrivers; baseIndex < (int)gBaseEntryCount; baseIndex++, record += 0x5C) {
         if (driverNumber == *(int *)(record + 4))
             *(int *)(record + 0x50) = vehicleOverride;
     }
@@ -345,17 +345,17 @@ void applyDriverSelection(int driverIndex, int driverId, int vehicleId, int over
     int overrideValue;
     char reserved2[0x8];
   };
-  struct DriverSlot *slots = (0, (struct DriverSlot *) lbl_803577F0);
+  struct DriverSlot *slots = (0, (struct DriverSlot *) sBaseDrivers);
   slots[driverIndex].driverId = driverId;
   slots[driverIndex].vehicleIndex = *((int *) getVehicleByNumber(vehicleId));
   slots[driverIndex].overrideValue = overrideValue;
   *((int *) ((sBaseVehicleTable + (driverIndex * 0xA8)) + 4)) = -1000;
 }
 #pragma pop
-/* Copy a string into the name field (+0x08) of entry `entryIndex` in lbl_803577F0, truncating to 0x40 bytes. */
+/* Copy a string into the name field (+0x08) of entry `entryIndex` in sBaseDrivers, truncating to 0x40 bytes. */
 void fn_800169F8(const char *source, int entryIndex) {
     int remaining = 0x40;
-    char *dest = (char *)(lbl_803577F0 + entryIndex * 0x5C + 8);
+    char *dest = (char *)(sBaseDrivers + entryIndex * 0x5C + 8);
     while ((*dest++ = *source++) != 0) {
         if (--remaining <= 0) {
             dest[-1] = 0;
@@ -861,7 +861,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma processor 750
 void fn_8001766C(int arg0)
 {
-  unsigned char *base = lbl_803577F0;
+  unsigned char *base = sBaseDrivers;
   int offset = arg0 * 0x5C;
   unsigned char *entryBase = base;
   unsigned char *entry = entryBase + offset;
