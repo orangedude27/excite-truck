@@ -696,10 +696,10 @@ extern "C" void fn_80206BF4(void) {
 /* Lazily allocates/initializes the Sound3D pool (gSound3DPool, tag gSound3DPoolTag
    "Sound3D::pool") on first use, then takes an object from it via objectPoolAlloc
    and increments the use count gSound3DUseCount on success. */
-extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
+/* Lazily allocate the 0xC0-element Sound3D pool on first use, then take an object from it and bump the use count on success. */ extern "C" void *allocSound3DPoolObject(int size, void *tag) {
     void *pool;
-    (void)unused0;
-    (void)unused1;
+    (void)size;
+    (void)tag;
     if (gSound3DUseCount == 0) {
         pool = (void *)operatorNew(0x20, gSound3DPoolTag);
         if (pool != 0) {
