@@ -913,8 +913,8 @@ clear = 0;
     destroyRecordManager(&lbl_8055FA74);
 }
 #pragma pop
-/* Destroy the tree-shadow-list entry pool (*poolSlot, e.g. gTreeShadowListPool),
- * freeing its 0x10-byte-cookie-prefixed entry array and the pool header itself. */
+/* Destroy the tree-shadow-list entry pool (*poolSlot), freeing its
+   0x10-byte-cookie-prefixed entry array and the pool header itself. */
 void destroyTreeShadowListPool(void* poolSlot) {
     TreeShadowListPool* pool = *(TreeShadowListPool**)poolSlot;
     if (pool != NULL) {
