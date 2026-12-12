@@ -11,7 +11,7 @@ extern int fn_802B1B28(int *, int);
 extern int fn_802B1B38(void *);
 extern int fn_802B1B40(int *, int);
 extern int fn_802B1B50(int *, int);
-extern void fn_802B1B60(void *);
+extern void queueBillboardPoints(void *);
 extern int fn_802B1BE4(void *);
 extern void fn_802B1BEC(void);
 extern void fn_802B1758(void *);
@@ -686,7 +686,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
 
     fn_802B1BEC();
     if (fn_802B1BE4((char *)materialSet + 0x318) > 0) {
-        fn_802B1B60(materialSet);
+        queueBillboardPoints(materialSet);
         savedState = setViewRangeEnabled(0);
         if (gDebugAltDrawPath != 0) {
             DrawList_ResetAndBeginMode2(*(int *)((char *)materialSet + 4));
@@ -928,7 +928,7 @@ extern void StackAlloc_applyCurrent(void);
 /* Queues a pair of 3D points built from the source list at offset 0xC of this
  * object into the stack allocator, then flushes the pending record. Each entry
  * contributes its values at +4 and +8 as X/Y with Z fixed to 1/2048. */
-void fn_802B1B60(void *arg0) {
+void queueBillboardPoints(void *arg0) {
     float points[3];
     register char *sourceList;
     register int entryOffset;
