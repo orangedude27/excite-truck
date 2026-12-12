@@ -334,24 +334,24 @@ void fn_80016928(int carDefId, int value) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* Apply a driver/vehicle selection to fixed driver slot `driverIndex`: record the
- * driver id, the vehicle resolved from `vehicleId`, and the override value, then
- * reset the paired fixed-state entry's id sentinel to -1000. */
+/* Apply a driver/vehicle choice to fixed driver slot `driverIndex`: record the driver
+ * id, the vehicle record resolved from `vehicleId`, and the override value, then reset
+ * the matching base-vehicle entry's number to the -1000 "none" sentinel. */
 void applyDriverSelection(int driverIndex, int driverId, int vehicleId, int overrideValue)
 {
-  struct DriverInfo
+  struct DriverSlot
   {
-    char pad[0x4];
-    int id;
-    char pad2[0x44];
-    int vehicle;
+    char reserved0[0x4];
+    int driverId;
+    char reserved1[0x44];
+    int vehicleIndex;
     int overrideValue;
-    char rest[0x8];
+    char reserved2[0x8];
   };
-  struct DriverInfo *drivers = (0, (struct DriverInfo *) lbl_803577F0);
-  drivers[driverIndex].id = driverId;
-  drivers[driverIndex].vehicle = *((int *) getVehicleByNumber(vehicleId));
-  drivers[driverIndex].overrideValue = overrideValue;
+  struct DriverSlot *slots = (0, (struct DriverSlot *) sBaseDrivers);
+  slots[driverIndex].driverId = driverId;
+  slots[driverIndex].vehicleIndex = *((int *) getVehicleByNumber(vehicleId));
+  slots[driverIndex].overrideValue = overrideValue;
   *((int *) ((sBaseVehicleTable + (driverIndex * 0xA8)) + 4)) = -1000;
 }
 #pragma pop
