@@ -1949,24 +1949,24 @@ void applyMixParams(void *object, s16 arg1, s16 arg2, s16 arg3) {
 
 #pragma push
 #pragma scheduling invalid_target
-void applyVoiceMix(void *arg0, f32 arg1) {
+void applyVoiceMix(void *player, f32 volume) {
     /* Apply configured output parameters to the primary and secondary sub-objects, if present. */
-    void *object = arg0;
-    void *subObject = *(void **)((u8 *)object + 0x7C);
+    void *object = player;
+    void *sub = *(void **)((u8 *)object + 0x7C);
 
-    if (subObject != 0) {
+    if (sub != 0) {
         s32 mode = *(s32 *)((u8 *)object + 0x78);
         ((void (*)(void *, s32, s32, s32))applyMixParams)(
-            subObject,
+            sub,
             *(s32 *)((u8 *)object + 0xA4),
             *(s32 *)((u8 *)object + 0xA8),
             (mode == 1) ? *(s32 *)((u8 *)object + 0xAC) : 0);
     }
 
-    subObject = *(void **)((u8 *)object + 0x80);
-    if (subObject != 0) {
+    sub = *(void **)((u8 *)object + 0x80);
+    if (sub != 0) {
         ((void (*)(void *, s32, s32, s32))applyMixParams)(
-            subObject,
+            sub,
             *(s32 *)((u8 *)object + 0xA4),
             0,
             *(s32 *)((u8 *)object + 0xAC));
