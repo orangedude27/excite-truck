@@ -30,7 +30,7 @@ extern char lbl_8034AD78[];
 extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
-extern float lbl_80564D80, lbl_80564D84, sWaveHeightCenter, sWaveHeightSpan;
+extern float lbl_80564D80, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
 extern float lbl_80564D90, lbl_80564D94;
 extern void releaseTextureRef(int);
 extern char lbl_8034AE20[];
@@ -39,7 +39,7 @@ extern int sscanf(const char *, const char *, ...);
 extern float s_waterSurfaceY;
 extern float lbl_8055FAE0;
 extern int lbl_8055FAE4, lbl_8055FAE8, lbl_8055FAEC, lbl_8055FAF0;
-extern float lbl_80564D84;
+extern float sWaveRateBase;
 extern char lbl_8034ACA0[];
 #pragma small_data on
 extern char lbl_8055CF80;
@@ -148,7 +148,7 @@ float getWaterWaveRate(void) {
     limit = limit < value ? limit : value;
     limit = limit > lbl_80564D90 ? limit : lbl_80564D90;
     result = limit * lbl_80564D94;
-    return lbl_80564D84 + result;
+    return sWaveRateBase + result;
 }
 #pragma dont_inline reset
 
@@ -1456,5 +1456,5 @@ extern char lbl_8034AD78[];
 extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
-extern float lbl_80564D80, lbl_80564D84, sWaveHeightCenter, sWaveHeightSpan;
+extern float lbl_80564D80, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
 extern float lbl_80564D90, lbl_80564D94;
