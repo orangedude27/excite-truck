@@ -25,7 +25,7 @@ extern char lbl_803316B4[];
 extern char lbl_8033189C[];
 int fn_80176F9C(void);
 void fn_80176F24(void);
-void fn_80176FC4(void);
+void startPhysicsFadeOut(void);
 void fn_801775EC(void);
 void fn_80177048(void);
 
@@ -328,7 +328,7 @@ void fn_8017677C(void) {
     ((PhysicsCommand *)sPendingCommand)->flags = flags;
     if (extraByte) ((PhysicsCommand *)sPendingCommand)->extra = *extraByte;
     if (flags & PHYS_FLAG_APPLY_NOW) fn_80176F24();
-    else if (flags & PHYS_FLAG_FADE) fn_80176FC4();
+    else if (flags & PHYS_FLAG_FADE) startPhysicsFadeOut();
     else if (flags & PHYS_FLAG_REFADE) { fn_801775EC(); fn_80177048(); }
     else fn_80177048();
 }
@@ -453,7 +453,7 @@ int fn_80176F9C(void) {
 /* Request the AX DSP fade/init transition: if already in state 3 run the completion
  * callback immediately, otherwise arm state 2 with the pending callback and timing
  * fields, trigger DSP init, then run the common update step. */
-void fn_80176FC4(void) {
+void startPhysicsFadeOut(void) {
     if (*(s32 *)(lbl_80430558 + 0xC) == 3) {
         fn_80176F28();
     } else {
@@ -473,7 +473,7 @@ void fn_80176FC4(void) {
  * fn_80176F28 as its done handler (that one applies the pending command and
  * fades back in), ramp `alpha` up from 0 with 7 ticks held at the end, and
  * ask the AX DSP for its init callback.  Already faded out there is nothing
- * to wait for, so the command is applied at once.  fn_80176FC4 is the same
+ * to wait for, so the command is applied at once.  startPhysicsFadeOut is the same
  * request with a step of the ramp run right after it. */
 void fn_80177048(void) {
     if (*(s32 *)(sFadeState + 0xC) == FADE_MODE_DONE) {
@@ -934,7 +934,7 @@ void fn_80176F24(void) {
     fn_80176EC0();
 }
 
-/* Fade-out done handler (armed by fn_80177048 / fn_80176FC4 as the fader's
+/* Fade-out done handler (armed by fn_80177048 / startPhysicsFadeOut as the fader's
  * onDone): takes the pending PhysicsCommand over into the active slot and
  * starts the physics tick it was waiting for (fn_80176EC0), tells the AX DSP
  * the transition is through (Sound_start), and re-arms the fader to fade back
