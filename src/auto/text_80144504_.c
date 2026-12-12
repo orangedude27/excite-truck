@@ -9,7 +9,7 @@ extern f32 sSmoothZero;  //  0.0f
 extern f32 lbl_805615C0;  //  0.5f
 extern f32 sSmoothThree;  //  3.0f
 extern f32 sSmoothNegOne;  // -1.0f
-extern f32 lbl_805615CC;  // -2.0f
+extern f32 sSmoothNegTwo;  // -2.0f
 
 extern double cos(double);
 extern double sin(double);
@@ -177,7 +177,7 @@ f32 smoothStepSigned(f32 x) {
 #define SM_ONE       sSmoothOne /*  1.0f: upper clamp */
 #define SM_ZERO      sSmoothZero /*  0.0f: which half of the curve */
 #define SM_THREE     sSmoothThree /*  3.0f */
-#define SM_MINUS_TWO lbl_805615CC /* -2.0f */
+#define SM_MINUS_TWO sSmoothNegTwo /* -2.0f */
     f32 sq, cu; /* 3x^2 and -2x^2, built up below */
     if (x < SM_MINUS_ONE) return SM_MINUS_ONE;
     if (x > SM_ONE) return SM_ONE;
