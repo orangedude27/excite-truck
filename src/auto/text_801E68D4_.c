@@ -545,7 +545,7 @@ void fn_801E6E9C(AnimPlayer *obj, float dt)
 #pragma pop
 
 /* Draws the model for an animation node by building its world transform and submitting it. */
-void fn_801E75C8(void* node, s32 param) {
+void drawAnimNodeModel(void* node, s32 param) {
     u8 sp[0x5c];
     s32 temp_r31;
 

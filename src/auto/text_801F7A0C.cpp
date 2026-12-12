@@ -2277,7 +2277,7 @@ extern "C" void fn_80203FF8(void);
     fn_80203FF8();
 }
 #pragma pop
-extern "C" void fn_801E75C8(s32, void *);
+extern "C" void drawAnimNodeModel(s32, void *);
 extern "C" u32 fn_801F7A0C(void);
 extern "C" void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
 extern "C" void *staticGobListDrawLast;
@@ -2285,7 +2285,7 @@ extern "C" void *sStageAnimList;
 extern "C" u8 lbl_8055EC40;
 #pragma scheduling invalid_target
 /* Submit each active GOB-list node's model for drawing (view-culled), then draw the model of every animation node whose type byte matches the global flag. */ extern "C" void drawModelNodes(void) {
-    /* Iterates two global lists: for each active node in the first list triggers MRModel_SubmitInstanceAt when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls fn_801E75C8. */
+    /* Iterates two global lists: for each active node in the first list triggers MRModel_SubmitInstanceAt when enabled, and for each node in the second list matching lbl_8055EC40's second byte calls drawAnimNodeModel. */
     void *gobNode;
     void *animNode;
     gobNode = staticGobListDrawLast;
@@ -2301,7 +2301,7 @@ extern "C" u8 lbl_8055EC40;
     while (animNode != 0) {
         if (fn_801F7A0C() != 0 &&
             *(u8 *)((u8 *)animNode + 0x58) == *((u8 *)&lbl_8055EC40 + 1)) {
-            fn_801E75C8(*(s32 *)((u8 *)animNode + 0x30), animNode);
+            drawAnimNodeModel(*(s32 *)((u8 *)animNode + 0x30), animNode);
         }
         animNode = *(void **)((u8 *)animNode + 0x68);
     }
