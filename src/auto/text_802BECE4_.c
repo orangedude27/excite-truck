@@ -138,7 +138,7 @@ extern "C" void fn_802BEDFC(void) {
 #pragma cplusplus reset
 
 #pragma dont_inline on
-float fn_802BEFB4(void) {
+float getWaterWaveRate(void) {
     float value;
     float limit;
     float result;
@@ -201,7 +201,7 @@ float sampleAlphaCurve(float x, int reserved) {
 extern unsigned int lbl_802FABD8[], lbl_802FAC00[];
 extern float lbl_8055FAF8, lbl_80564D98, lbl_80564D80, lbl_80564D90, lbl_80564DA8, lbl_80564DAC;
 extern double lbl_80564DA0;
-extern float fn_802BEFB4(void);
+extern float getWaterWaveRate(void);
 extern float readFrameTime(void);
 extern double fn_8002EFB4(double, double);
 extern double cos(double);
@@ -247,7 +247,7 @@ void fn_802BF160(void)
   {
     return;
   }
-  elapsed = fn_802BEFB4();
+  elapsed = getWaterWaveRate();
   rate = readFrameTime();
   lbl_8055FAF8 += elapsed * rate;
   src = lbl_802FABD8;
