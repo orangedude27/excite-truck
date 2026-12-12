@@ -760,7 +760,7 @@ extern "C" void fn_802B676C(void) {
 #pragma scheduling on
 __declspec(section ".sdata") extern const char lbl_8055CE78[], lbl_8055CE80[];
 extern const char lbl_8034A808[], lbl_8034A814[];
-extern s32 fn_80147FF0(s32);
+extern s32 drawUiFrame(s32);
 #pragma cplusplus on
 /* Look up a draw-style object by index through the global System's virtual factory,
  * then draw its 9-slice frame using the color stored at offset 0x18. */
@@ -771,7 +771,7 @@ extern "C" void fn_802B67C8(s32 index) {
     };
     StyleFactory *system = (StyleFactory *)gDebugHandler;
     void *style = system->getStyle(index);
-    ((void (*)(void *, s32))fn_80147FF0)(style, *(s32 *)((char *)style + 0x18));
+    ((void (*)(void *, s32))drawUiFrame)(style, *(s32 *)((char *)style + 0x18));
 }
 #pragma cplusplus reset
 __declspec(section ".sdata") extern const char lbl_8055CE74[];

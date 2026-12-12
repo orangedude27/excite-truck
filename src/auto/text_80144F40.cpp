@@ -2327,7 +2327,7 @@ extern "C" void fn_80011630(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f3
  * aspect ratio when the style's 0x20 placement flag is set, and the position
  * goes through the letterbox/widescreen transforms (gameXToScreenX slides x
  * toward the screen edge, gameYToScreenY flips y to the drawer's origin). */
-extern "C" void fn_80147FF0(void * __restrict arg0, s32 color) {
+extern "C" void drawUiFrame(void * __restrict arg0, s32 color) {
     DrawStyle80147BD0 *style = (DrawStyle80147BD0 *)arg0;
     f32 screenY;
     f32 scaledWidth;
