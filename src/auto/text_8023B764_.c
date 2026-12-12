@@ -350,7 +350,7 @@ extern void fn_8023BE38(int, int);
 #pragma dont_inline on
 /* Run the context/frame sequence with the given context id, index and parameter,
  * leaving the two extra options of MSingle_DoEvent at their zero defaults. */
-void fn_8023BEB8(s32 contextId, s32 index, s32 param) {
+void MSingle_DoEventDefault(s32 contextId, s32 index, s32 param) {
     MSingle_DoEvent(contextId, index, param, 0, 0);
 }
 #pragma dont_inline reset
@@ -377,7 +377,7 @@ check:
     if (index-- > 0) {
         goto body;
     }
-    fn_8023BEB8(contextId, foundIndex, resultBuffer);
+    MSingle_DoEventDefault(contextId, foundIndex, resultBuffer);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
@@ -545,7 +545,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
             fn_80137C7C(*(s32 *)((u8 *)getCarDef(i) + 4), i);
         }
     }
-    fn_8023BEB8(eventId, contestIdx, 0);
+    MSingle_DoEventDefault(eventId, contestIdx, 0);
     {
         s32 i;
         for (i = 0; i < channelCount; i++) {
