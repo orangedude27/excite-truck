@@ -46,7 +46,7 @@ s32 objectPoolInit(void *pool, s32 name, s32 count, s32 blockSize, s32 userBuffe
 }
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Rebuild the free list of a fixed-size block pool: thread every block to the
  * next one, terminate the last with a null pointer, and reset the used count. */
 void objectPoolRebuildFreeList(void *pool) {
