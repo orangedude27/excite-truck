@@ -301,12 +301,12 @@ s32 gxCanvasClipBlitRect(void *bounds, s32 *x, s32 *y, s32 *srcX, s32 *srcY, s32
 
 extern const char lbl_8034B060[];
 extern void gxPlotPixel16(s32 x, s32 y, u32 packedValue);
-extern void fn_802C33A8(s32, s32, u32);
+extern void gxCanvasPlotPixel565(s32, s32, u32);
 extern void Abend_Panic(const char *, ...);
 /* Plot one pixel of the active canvas at (x, y): ignore NO_DRAW canvases, dispatch to the 16-bit or RGBA plotter by format, else panic on the unsupported format. */ void gxPoint(s32 x, s32 y, u32 color) {
     /* Plot one pixel of the active canvas at (x, y).  A canvas with the NO_DRAW
      * flag is left alone; a 16-bit one takes the colour's high half through
-     * gxPlotPixel16, a 4-byte (format 5) one through fn_802C33A8, and format 6
+     * gxPlotPixel16, a 4-byte (format 5) one through gxCanvasPlotPixel565, and format 6
      * (undrawable in this build) only triggers a bad-format panic. */
     GxCanvas *canvas = (GxCanvas *)lbl_8055FC00;
     u8 format;
@@ -320,7 +320,7 @@ extern void Abend_Panic(const char *, ...);
         return;
     }
     if ((s8)format == CANVAS_FORMAT_RGBA) {
-        fn_802C33A8(x, y, color);
+        gxCanvasPlotPixel565(x, y, color);
         return;
     }
     Abend_Panic(lbl_8034B060, (s32)*(volatile s8 *)canvas);
@@ -344,7 +344,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma inline_depth(0)
 /* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when that point
  * lies inside the clip rectangle; the RGB565 colour is widened to 4-byte RGBA. */
-/* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when the point is inside the clip rectangle; widen the RGB565 colour into a 4-byte pixel. */ void fn_802C33A8(s32 x, s32 y, u32 rgb565) {
+/* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when the point is inside the clip rectangle; widen the RGB565 colour into a 4-byte pixel. */ void gxCanvasPlotPixel565(s32 x, s32 y, u32 rgb565) {
     u32 *pixel;
     u32 rgba;
     if (fn_802C3130((void *)sCurrentCanvas, x, y) != 0) {
@@ -1541,7 +1541,7 @@ int fn_802C501C(void) {
 void drawCanvasChar(s32 x, s32 y, s32 glyph, s32 color) {}
 extern const char lbl_8034B060[];
 extern void gxPlotPixel16();
-extern void fn_802C33A8();
+extern void gxCanvasPlotPixel565();
 extern void Abend_Panic(const char *, ...);
 extern void gxCanvasAlphaBlit();
 extern const char lbl_8034B078[];
