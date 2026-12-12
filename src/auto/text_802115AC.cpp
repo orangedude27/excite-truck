@@ -753,7 +753,7 @@ extern "C" s32 fn_8021B0CC(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 constructSliderBar(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8022D1B4(s32);
 extern "C" s32 constructHSlider(void *, s32, s32, s32, s32, s32, s32, f32, f32);
-extern "C" s32 fn_8021AF0C(void *, s32, s32, s32, s32, s32, s32, f32, f32);
+extern "C" s32 constructFloatSliderWidget(void *, s32, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 constructFloatTextReadout(void *, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 constructIntTextReadout(void *, s32, s32, s32, s32, s32, f32, f32);
 extern "C" s32 getAbs(s32);
@@ -1098,7 +1098,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
                 s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
                 s32 state = getAbs(*(s32 *)((char *)arg1 + 0x9C));
-                node0 = (void *)fn_8021AF0C(node0,
+                node0 = (void *)constructFloatSliderWidget(node0,
                     *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC) + 1,
                     text, -1, control, state, value1, value2);
             }
@@ -1108,7 +1108,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 s32 text = child != 0 ? *(s32 *)((char *)child + 8) : lbl_8055EF50;
                 s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
                 s32 state = getAbs(*(s32 *)((char *)arg1 + 0x9C));
-                node1 = (void *)fn_8021AF0C(node1,
+                node1 = (void *)constructFloatSliderWidget(node1,
                     *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xE,
                     *(s32 *)((char *)arg1 + 0xC) + 1, text, 1, control, state,
                     value1, value2);

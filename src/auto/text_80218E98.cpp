@@ -1936,7 +1936,7 @@ extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
     }
 }
 #pragma pop
-extern "C" void *fn_8021AF0C(void *obj, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, f32 x, f32 y) {
+extern "C" void *constructFloatSliderWidget(void *obj, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, f32 x, f32 y) {
     constructAnimatedImageWidget(obj, a1, a2, a6, a4);
     *(s32 *)((u8 *)obj + 0x254) = a3;
     *(void **)obj = lbl_8033F658;
