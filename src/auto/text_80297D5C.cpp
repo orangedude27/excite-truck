@@ -378,8 +378,8 @@ extern "C" void deactivateTexPatternSlots(void *texPattern) {
     extern "C" void drawEffectSlots(void*);
 extern void* gBackfireMan;
 extern "C" void updateEmitterSlot(void*, void*, float);
+/* Updates each active (+0x28 != 0) 0x2C-byte slot in the 4-slot pool for the current frame delta time. */
 extern "C" void tickEmitterSlotPool(void *slotPool) {
-    /* Updates each active (+0x28 != 0) 0x2C-byte slot in the 4-slot pool for the current frame delta time. */
     float deltaTime = readFrameTime();
     void *slot = slotPool;
     int i = 0;
@@ -663,8 +663,8 @@ static inline void XformPoint(const float *m, XformVec *dst, const XformVec *src
 #pragma processor 750
 extern "C" void fn_80298BBC(void *arg0) {
     float v[3];
-    float now;
     float threshold;
+    float now;
     float reset;
     int offset;
     int i;
