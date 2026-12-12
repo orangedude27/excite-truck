@@ -2868,7 +2868,7 @@ extern "C" void fn_8014862C(void *arg0)
   }
 }
 
-extern "C" void *destroyBaseline(void *object, s32 deleting) {
+/* Destroy a baseline object: reset its vtable, release the three item tables at +0x14/+0x10/+0xC, delete the thread system it owns when the flag at +4 is set, and free the object when deleting. */ extern "C" void *destroyBaseline(void *object, s32 deleting) {
     /* Destroy this object: reset vtable, tear down subobjects, delete threads if owned, and optionally free. */
     if (object != 0) {
         *(void **)object = &lbl_8032D1D8;
