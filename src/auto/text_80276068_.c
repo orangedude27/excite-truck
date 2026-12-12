@@ -13,11 +13,11 @@ extern float lbl_8049FD58_float_dummy;
 #define BLEND_NONE    lbl_80564054
 extern void *findCameraEntryByName();
 extern void fn_8026A4A0(int, void *, float *);
-extern void fn_80276098(void *, void *, float, float, float, int, int);
+extern void setupCameraBlendRecord(void *, void *, float, float, float, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 #pragma dont_inline fn_80276068
 #pragma dont_inline fn_80277704
-#pragma dont_inline fn_80276098
+#pragma dont_inline setupCameraBlendRecord
 #pragma scheduling invalid_target
 /* Returns 1 when the camera mode is one of the chase/replay modes fn_80276DC8
  * keeps as-is (4, 5, 6, 9 and 23); 0 for a mode that needs the default fallback. */
@@ -47,7 +47,7 @@ extern void Abend_Log(const char *, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80276098(void *arg0, void *arg1, float arg2, float arg3, float arg4, int arg5, int arg6)
+void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, float arg4, int arg5, int arg6)
 {
   float (*a)[3] = (float (*)[3]) arg0;
   float (*b)[3] = (float (*)[3]) arg1;
@@ -399,10 +399,10 @@ struct CameraEntry {
 };
 
 /* One running blend between two cameras, of the four at lbl_8049FD58 (0x50
- * bytes each, all cleared by fn_80276B8C and started by fn_80276098). The
+ * bytes each, all cleared by fn_80276B8C and started by setupCameraBlendRecord). The
  * camera setters here only ever use the first one. */
 struct CameraBlend {
-    unsigned char active;  /* fn_80276098 sets it; a snap-to-camera clears it */
+    unsigned char active;  /* setupCameraBlendRecord sets it; a snap-to-camera clears it */
     float quatFrom[4];     /* 0x04: rotation taken from the first camera */
     float quatTo[4];       /* 0x14: rotation taken from the second camera */
     float posFrom[3];      /* 0x24 */
@@ -558,7 +558,7 @@ void setCurrentCameraByName(char *name, int blend) {
     if (entry == 0)
         entry = (struct CameraEntry *)pDefaultCamera;
     if (blend != 0) {
-        fn_80276098(&currentCamera.rot[0][0], &entry->rot[0][0],
+        setupCameraBlendRecord(&currentCamera.rot[0][0], &entry->rot[0][0],
                     currentCamera.fov, entry->fov,
                     lbl_8056404C, 0, 0x22);
     } else {
@@ -574,7 +574,7 @@ void fn_80276D3C(int unused, int mode) {
     unsigned char *entry = (unsigned char *)findCameraEntryByName((void *)unused);
     if (mode == 1) {
         fn_8026A4A0(0, transformParams, &scale);
-        fn_80276098(transformParams, entry + 4, scale, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
+        setupCameraBlendRecord(transformParams, entry + 4, scale, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
     } else {
         memcpy(lbl_8049FE98, entry, 0x48);
         *(unsigned char *)&lbl_8049FD58 = 0;
@@ -826,7 +826,7 @@ void fn_80276DC8(int arg0)
   fn_801C7254(trans);
   mat33Mul(target, target, trans);
   fn_80144CD0(((char *) target) + 0x24, ((char *) target) + 0x24, &v[0]);
-  fn_80276098(((char *) src) + 0x58, rot, src->unk_BC, lbl_80564068 * lbl_802FA818[6], lbl_80564060, arg0, 0x22);
+  setupCameraBlendRecord(((char *) src) + 0x58, rot, src->unk_BC, lbl_80564068 * lbl_802FA818[6], lbl_80564060, arg0, 0x22);
 }
 /* Return a camera blend's interpolation factor (elapsed / duration), or -1.0f if it is inactive. */
 float fn_80277704(int blendIndex) {
