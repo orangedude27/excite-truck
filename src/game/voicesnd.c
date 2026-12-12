@@ -179,23 +179,23 @@ int initVoiceMixer(void *mixer) {
 #pragma scheduling on
 /* VoiceSoundMixer::End: call the SPU teardown hook, panic on any still-unfreed sound handles
    in the 0x200-entry work buffer at +4, free that buffer, clear its slot and the global mixer. */
-void endVoiceMixer(void *mixer) {
-    int slotOffset;
-    int slotIndex;
+void endVoiceMixer(void *self) {
+    int byteOffset;
+    int slot;
     voiceSndTeardownHook();
-    slotIndex = 0;
-    slotOffset = 0;
-    while (slotIndex < 0x200) {
-        int *handleBuffer = *(int **)((char *)mixer + 4);
-        int unfreedHandle = *(int *)((char *)handleBuffer + slotOffset);
+    slot = 0;
+    byteOffset = 0;
+    while (slot < 0x200) {
+        int *handleBuffer = *(int **)((char *)self + 4);
+        int unfreedHandle = *(int *)((char *)handleBuffer + byteOffset);
         if (unfreedHandle != 0) {
             Abend_Panic(kUnfreedSoundFmt, unfreedHandle);
         }
-        slotIndex++;
-        slotOffset += 4;
+        slot++;
+        byteOffset += 4;
     }
-    freeNewArrayBlock(*(void **)((char *)mixer + 4));
-    *(int *)((char *)mixer + 4) = 0;
+    freeNewArrayBlock(*(void **)((char *)self + 4));
+    *(int *)((char *)self + 4) = 0;
     gVoiceMixerInstance = 0;
 }
 
