@@ -116,18 +116,18 @@ long fn_80177988(void) {
 #pragma use_lmw_stmw off
 /* Zero-initialize the four parallel 75-entry weight tables: lbl_80430700 and
    lbl_804305D4 directly, terrainWeights / lbl_804425DC via the setters. */
-void resetTerrainWeights(void) {
-    float zero = 0.0f;
-    float *weightA = &lbl_80430700[0];
-    float *weightB = &lbl_804305D4[0];
+/* Zeroes all four 75-entry terrain weight tables: the two weight arrays directly and the ground/height layer tables through their setters. */ void resetTerrainWeights(void) {
+    float zeroWeight = 0.0f;
+    float *groundWeights = &lbl_80430700[0];
+    float *heightWeights = &lbl_804305D4[0];
     int i;
     for (i = 0; i < 0x4b; i++) {
-        *weightA = zero;
-        *weightB = zero;
-        fn_801DCEC8(i, zero);
+        *groundWeights = zeroWeight;
+        *heightWeights = zeroWeight;
+        fn_801DCEC8(i, zeroWeight);
         fn_801DCEDC(i, lbl_80561B48);
-        weightA++;
-        weightB++;
+        groundWeights++;
+        heightWeights++;
     }
 }
 #pragma pop
