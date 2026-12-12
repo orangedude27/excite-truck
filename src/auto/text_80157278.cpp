@@ -4568,7 +4568,7 @@ extern "C" void fn_8015E80C(ArrayTracker* group, s32 value) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 containerHasActiveEntry(void *container) {
+/* Return 1 if any entry in the container reports true through vtable slot 0x44 (its "is active" predicate), otherwise 0. */ extern "C" s32 containerHasActiveEntry(void *container) {
     /* Return 1 if any entry in the container reports true via vtable slot 0x44. */
     struct Entry {
         virtual void v0();
@@ -4588,15 +4588,15 @@ extern "C" s32 containerHasActiveEntry(void *container) {
         virtual void v14();
         virtual s32 v15();
     };
-    s32 offset = 0;
-    s32 index = 0;
-    while (index < *(s32 *)((char *)container + 8)) {
-        Entry *entry = *(Entry **)((char *)*(void **)((char *)container + 4) + offset);
+    s32 entryOffset = 0;
+    s32 entryIndex = 0;
+    while (entryIndex < *(s32 *)((char *)container + 8)) {
+        Entry *entry = *(Entry **)((char *)*(void **)((char *)container + 4) + entryOffset);
         if (entry->v15() != 0) {
             return 1;
         }
-        offset += 4;
-        index += 1;
+        entryOffset += 4;
+        entryIndex += 1;
     }
     return 0;
 }
