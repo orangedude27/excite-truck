@@ -3400,7 +3400,7 @@ void fn_801D825C(void *object) {
 }
 
 #pragma cplusplus on
-extern "C" void updatePhysPathAse(void *arg0) {
+/* PhysPathAse update: once the element is running (state 2) and its delay has elapsed, fire the resolved target's vtable+0x14 callback with +1.0 (or -1.0 when the direction flag is set) and move to finished state (3). */ extern "C" void updatePhysPathAse(void *element) {
     /* If this object is in running state and its scheduled time has elapsed, invoke the target callback with +1.0 or -1.0 based on a direction flag, then advance to finished state. */
     struct Dummy {
         virtual void v0();
@@ -3411,24 +3411,24 @@ extern "C" void updatePhysPathAse(void *arg0) {
     extern int gFrameCount;
     extern float f32One;
     extern float lbl_80562AEC;
-    register void *self = arg0;
-    int state = *(int *)((char *)self + 0x40);
-    int baseTime = *(int *)((char *)self + 0x34);
-    int delay = *(int *)((char *)self + 0x30);
-    int timeRemaining = gFrameCount - (baseTime + delay);
+    register void *effect = element;
+    int state = *(int *)((char *)effect + 0x40);
+    int baseTime = *(int *)((char *)effect + 0x34);
+    int delay = *(int *)((char *)effect + 0x30);
+    int elapsed = gFrameCount - (baseTime + delay);
     Dummy *target;
     float value;
-    if (state == 2 && timeRemaining >= 0) {
-        target = *(Dummy **)((char *)self + 0x2C);
+    if (state == 2 && elapsed >= 0) {
+        target = *(Dummy **)((char *)effect + 0x2C);
         if (target != 0) {
-            if (*(int *)((char *)self + 0x38) == 0) {
+            if (*(int *)((char *)effect + 0x38) == 0) {
                 value = f32One;
             } else {
                 value = lbl_80562AEC;
             }
             target->v3(value);
         }
-        *(int *)((char *)self + 0x40) = 3;
+        *(int *)((char *)effect + 0x40) = 3;
     }
 }
 #pragma cplusplus reset
