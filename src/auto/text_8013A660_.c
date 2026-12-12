@@ -14,7 +14,7 @@ extern float lbl_80561460;
 extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
-extern float fn_8013B5DC(int, int);
+extern float getJitteredElementTime(int, int);
 extern int gameStrcat(char *, int);
 extern int getDifficultyPrefix(int);
 extern int Abend_Panic(char *, ...);
@@ -490,7 +490,7 @@ extern float lbl_8056145C;
 #pragma processor 750
 /* Compute a randomized scaled timing value for an entry: its base value divided
  * by the entry's scale, plus a small random fraction of that base. */
-float fn_8013B5DC(int entryIndex, int randomState) {
+float getJitteredElementTime(int entryIndex, int randomState) {
  void *entry = ((void *(*)(int))fn_8013B578)(entryIndex);
  float base = ((float (*)(int))fn_8013B590)(entryIndex) / *(float *)((char *)entry + 4);
  return base + base * randFloatInRange(randomState, lbl_80561458, lbl_8056145C);
@@ -506,7 +506,7 @@ float fn_8013B650(int entryIndex) {
     /* Return an AI racer's qualifying time: its randomized scaled skill value
        plus the configurable "qualify_bias" offset (default 0.0). */
     float bias = fn_80134B58((float *)qualifyBiasKey, DEFAULT_ELEMENT_VALUE);
-    float score = fn_8013B5DC(entryIndex, 3);
+    float score = getJitteredElementTime(entryIndex, 3);
     #undef qualifyBiasKey
     return score + bias;
 }
@@ -527,7 +527,7 @@ extern float lbl_80561460;
 extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
-extern float fn_8013B5DC(int, int);
+extern float getJitteredElementTime(int, int);
 extern void *fn_8013B578(int);
 void getStageTableRow(int *arg0, float *arg1, int arg2) {
     if (arg2 <= 4) {
