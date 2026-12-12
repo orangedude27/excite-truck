@@ -620,9 +620,9 @@ void freeGroundDescThunk(void) {
 
 #pragma scheduling invalid_target
 /* Initialize ground/terrain data: load track.gnd when arg0 is 0, otherwise generate terrain; set update callback and flags. */
-void initGroundData(int arg0) {
+/* Initialize ground data: load track.gnd when generate is 0, else build it procedurally; set the cleanup callback, mark active, and init surface types. */ void initGroundData(int generate) {
     lbl_8055E998 = 0;
-    if (arg0 == 0) {
+    if (generate == 0) {
         Abend_Log(sLoadGroundLogMsg, gGroundDesc = loadTrackGround());
         gGroundCleanupCallback = (void (*)(int))fn_801DCA5C;
     } else {
