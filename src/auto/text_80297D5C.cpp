@@ -287,7 +287,7 @@ extern "C" void destroyRaceEffects(void) {
 }
 
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
-extern "C" void fn_802980A0(void) {
+extern "C" void updateEffectSubsystems(void) {
     fn_80298AD8(gEffectSystem);
     fn_8029BA0C(gBackfireMan);
     fn_8029BDB8(gTorchFireMan);
@@ -1200,7 +1200,7 @@ extern "C" void* destroyRingFire(void*, void*);
 }
 #pragma scheduling on
 /* No-op per-frame handler for the global subsystem at gRingFireEffects, called
-   by fn_802980A0 alongside the other subsystem updates. */
+   by updateEffectSubsystems alongside the other subsystem updates. */
 extern "C" void fn_80299988(void) {
 }
 

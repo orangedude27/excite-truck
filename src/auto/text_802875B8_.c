@@ -33,7 +33,7 @@ extern void fn_802881D4(void);
 extern void fn_802882A0(void);
 extern void fn_802A86A4(void);
 extern void fn_8028E138(void);
-extern void fn_802980A0(void);
+extern void updateEffectSubsystems(void);
 extern void resetEffectSystems(void);
 extern void fn_8028CF50(void);
 extern void fn_8029222C(void);
@@ -281,7 +281,7 @@ void fn_802878A8(void) {
 void fn_80287914(void) {
     fn_802A86A4();
     fn_8028E138();
-    fn_802980A0();
+    updateEffectSubsystems();
     resetEffectSystems();
     fn_8028CF50();
     fn_8029222C();
@@ -343,7 +343,7 @@ extern void fn_802881D4(void);
 extern void fn_802882A0(void);
 extern void fn_802A86A4(void);
 extern void fn_8028E138(void);
-extern void fn_802980A0(void);
+extern void updateEffectSubsystems(void);
 extern void resetEffectSystems(void);
 extern void fn_8028CF50(void);
 extern void fn_8029222C(void);
