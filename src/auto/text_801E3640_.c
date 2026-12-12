@@ -230,18 +230,20 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
 }
 #pragma scheduling on
 #pragma pop
-/* Load the white texture/model resources and cache half the sphere bounds height. */
+/* Loads the white texture and sphere model used by menu drawing and caches half of the
+ * model's bounding extent (computed from the returned minZ and maxX) for scaling the
+ * sphere to a radius. */
 void initWhiteTextureAndSphereModel(void) {
-    float a, b, d, e, c, f;
-    float t;
-    int tmp;
-    tmp = RegisterTextureByName(sWhiteTextureName, 0);
-    gWhiteTextureId = tmp;
-    tmp = mrModelCreateFromPath(sSphereModelPath, 0, 0);
-    gSphereModel = tmp;
-    MRModel_GetBoundingBox((void *)tmp, &a, &b, &c, &d, &e, &f);
-    t = (float)fabs(e - b);
-    gSphereHalfHeight = t * halfFactor;
+    float minX, maxX, maxY, minZ, minY, maxZ;
+    float halfExtent;
+    int handle;
+    handle = RegisterTextureByName(sWhiteTextureName, 0);
+    gWhiteTextureId = handle;
+    handle = mrModelCreateFromPath(sSphereModelPath, 0, 0);
+    gSphereModel = handle;
+    MRModel_GetBoundingBox((void *)handle, &minX, &maxX, &minY, &maxY, &minZ, &maxZ);
+    halfExtent = (float)fabs(minZ - maxX);
+    gSphereHalfHeight = halfExtent * halfFactor;
 }
 
 /* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
