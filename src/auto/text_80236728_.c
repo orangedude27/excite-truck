@@ -77,7 +77,7 @@ extern void Abend_Panic(const char *);
 extern char lbl_80340910[];
 #pragma push
 #pragma scheduling invalid_target
-void fn_80236728(void) {
+void initUiAnime(void) {
 #define sUiAnimeHead lbl_8055F0BC
 #define sUiAnimeTail lbl_8055F0C0
 #define sUiAnimeStarted lbl_8055F0C4
