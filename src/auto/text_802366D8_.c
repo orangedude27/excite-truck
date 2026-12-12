@@ -8,7 +8,7 @@
 extern int lbl_8055F088;
 /* A record of the node-entry class findLayoutNode searches by name (+0x00) and type
  * (+0x04), 0x14 bytes wide: the name and three words, then the handle at +0x10,
- * the fields fn_80212340 releases when the entry goes away.  A record with no
+ * the fields destroyLayoutBuilder releases when the entry goes away.  A record with no
  * name and type 0x7B is an empty one, and findLayoutNode stops the table there. */
 extern unsigned int lbl_80498638[];
 /* The module's other static, brought up at 0x7F000000 (1.7e38 read as a float). */

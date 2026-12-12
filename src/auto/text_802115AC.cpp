@@ -107,7 +107,7 @@ extern "C" s32 sScreenHeight;
 extern "C" void *lbl_8055EF44;
 extern "C" void fn_802141A0(void **, void *, s32, s32, s32, s32);
 extern "C" void UiGroup_SelectWidgetById(void *, s32);
-extern "C" void fn_80212340(void *);
+extern "C" void destroyLayoutBuilder(void *);
 extern "C" s32 fn_802168F0(void *);
 extern "C" void destroyWidgetWindow(void *);
 extern "C" void fn_80236918(void *, void *, void (*)(void));
@@ -701,7 +701,7 @@ extern "C" s32 fn_80212338(void) { return 0; }
 #define isDollarTagged fn_80211678
 
 #pragma dont_inline on
-extern "C" void fn_80212340(void *__restrict builder) {
+extern "C" void destroyLayoutBuilder(void *__restrict builder) {
     /* Tear down a layout builder: release its secondary handle (+0x10), then,
      * if it holds source data, either release the node handle (+0x0C) or destroy
      * the loaded layout when that data is '$'-tagged, and clear the field. */
@@ -1749,7 +1749,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     fn_80236950();
     destroyWidgetWindow(window);
     lbl_8055EF0C = savedResultCallback;
-    fn_80212340(descriptor);
+    destroyLayoutBuilder(descriptor);
     heapAfter = fn_80128314(0);
     if (heapAfter != heapBefore) {
         Abend_Log(lbl_8033D1E0, *(void **)descriptor, heapAfter, heapBefore);
