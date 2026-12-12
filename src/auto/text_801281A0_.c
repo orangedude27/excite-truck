@@ -1,5 +1,5 @@
 #include <types.h>
-extern char lbl_8032A05C[];
+extern char internalAllocLabel[];
 
 #pragma cplusplus on
 class Dummy80128EF0 {
@@ -193,7 +193,7 @@ void *fn_801288AC(void *, s32, char *, s32);
                     padBlock = ((HeapRing *)ring)->alloc(
                         (heapPendingSize - 1) &
                             (heapPendingSize - ((ringPos + 0x80) & (heapPendingSize - 1))),
-                        lbl_8032A05C, 3);
+                        internalAllocLabel, 3);
                     *(u8 *)((u8 *)padBlock - 0x1C) = 0;
                 }
             }
@@ -205,7 +205,7 @@ void *fn_801288AC(void *, s32, char *, s32);
                 padBlock = ((HeapRing *)ring)->alloc(
                     (heapPendingSize - 1) &
                         (heapPendingSize - ((ringPos + 0x80) & (heapPendingSize - 1))),
-                                            lbl_8032A05C, 3);
+                                            internalAllocLabel, 3);
                 *(u8 *)((u8 *)padBlock - 0x1C) = 0;
             }
         }
@@ -448,7 +448,7 @@ extern "C" void fn_8012921C(void *arg0, s32 arg1) {
     sum = *(s32 *)((u8 *)queue + 0xC) + *(s32 *)((u8 *)queue + 4);
     if (((sum + 0x40) & mask) != 0) {
         offset = mask & (size - ((sum + 0x80) & mask));
-        result = ((Ring *)queue)->alloc(offset, lbl_8032A05C, 3);
+        result = ((Ring *)queue)->alloc(offset, internalAllocLabel, 3);
         *(u8 *)((u8 *)result - 0x1C) = 0;
     }
 }
@@ -830,7 +830,7 @@ extern "C" void padStackArenaToAlignment(void *allocator, s32 alignment) {
     }
 
     base = *(s32 *)((u8 *)allocator + 4);
-    ((Dummy80128EF0 *)allocator)->d2(padOffset - 0x30, &lbl_8032A05C, 3);
+    ((Dummy80128EF0 *)allocator)->d2(padOffset - 0x30, &internalAllocLabel, 3);
     *(u32 *)(base + cursor) = 0x06630216;
 }
 #pragma cplusplus off
