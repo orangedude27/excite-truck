@@ -50,7 +50,7 @@ void fn_80204008(void) {
 }
 
 /* One of this unit's run of trivial virtual-method stubs (the class whose global
- * instance fn_80203F10 registers for destruction): always answers 0/false.  No
+ * instance initTextureResourceDefaults registers for destruction): always answers 0/false.  No
  * code in the decomp calls it directly, so it is only reached through the
  * object's table of methods. */
 int fn_8020400C(void) {

@@ -18,7 +18,7 @@ extern int lbl_8055ECF8;
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_80203F10(void) {
+void initTextureResourceDefaults(void) {
     /* Static initializer (constructor) for the terrain/environment module:
      * register a static destructor for lbl_8055ECE8, initialize the imap resource
      * list lbl_8048897C (self pointer +12, count 0, capacity 0x40) and register
@@ -36,4 +36,4 @@ void fn_80203F10(void) {
 #pragma pop
 #include <types.h>
 #include <macros.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED364 = fn_80203F10;
+DECL_SECTION(".ctors") funcptr_t D_802ED364 = initTextureResourceDefaults;
