@@ -353,9 +353,6 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
     *outFraction = fn_801B4D10((int)queue, tick);
     return 1;
 }
-/* Replay playback: once this tick's audio command list has been built, hand
- * the recorded data of the current replay frame and of the next one to the
- * queue's VirtualMemory pool (its slot-0x14 method, a stub in that class). */
 /* Replay playback: after this tick's audio command list has been built, hand the current and next replay frame's recorded data offsets to the queue's VirtualMemory pool (slot 0x14, a stub in that class). */ extern "C" void releaseReplayFrameData(int queue, int tick) {
     int frameIndex;
     volatile ReplayFrame *frame;
