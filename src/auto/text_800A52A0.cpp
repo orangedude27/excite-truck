@@ -2165,19 +2165,19 @@ extern "C" s32 processDeviceRequest(void *request, s32 finalize) {
     return ret;
 }
 
-extern "C" s32 closeDeviceOperation(void *operation) {
+/* Tear down a device operation: if its ready flag (bit 2) is set, release its device bind and step the request, then clear the flag; otherwise return 0xD (not ready). */ extern "C" s32 closeDeviceOperation(void *op) {
     s32 status;
     /* Tear down an operation: if its ready flag (bit 2) is set, run the two release handlers and clear the flag; otherwise return 0xD (not ready). */
-    if ((*(u32 *)operation & 4) == 0) {
+    if ((*(u32 *)op & 4) == 0) {
         goto not_ready;
     }
 
-    status = bindRequestToDevice(*(void **)((u8 *)operation + 4), (s32)operation);
+    status = bindRequestToDevice(*(void **)((u8 *)op + 4), (s32)op);
     if (status != 0) {
         return status;
     }
 
-    status = stepRequest(*(void **)((u8 *)operation + 4));
+    status = stepRequest(*(void **)((u8 *)op + 4));
     if (status != 0) {
         return status;
     }
@@ -2187,7 +2187,7 @@ not_ready:
     return 0xD;
 
 mark_clear:
-    *(u32 *)operation &= ~4U;
+    *(u32 *)op &= ~4U;
     return 0;
 }
 
