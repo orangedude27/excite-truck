@@ -1486,7 +1486,7 @@ int fn_8014C9CC(void *it) {
  * the container and the selected next node (arg2 == 0 -> container->next0, else
  * container->next1), and copy that node's values, or clear them if there is no
  * next node. */
-void fn_8014C9D4(void *dst, void *container, s32 useSecond) {
+void initTreeIterator(void *dst, void *container, s32 useSecond) {
     void *next;
 
     ((void **)dst)[0] = container;
@@ -1582,7 +1582,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     result = fn_8026B0C0(a2);
 
     for (k = 0; k < 6; k++) shown[k] = 0;
-    fn_8014C9D4(it, p8 + 0x124C, 0);
+    initTreeIterator(it, p8 + 0x124C, 0);
     f24 = lbl_8056164C;
     f26 = lbl_8056163C;
     f25 = lbl_80561680;
