@@ -821,7 +821,7 @@ int fn_801F0F18(int arg0, int arg1) {
     WheelInstance *wheel = (WheelInstance *)arg0;
 
     if (wheel != 0) {
-        if (wheel->notRegistered == 0) fn_801F18F0();
+        if (wheel->notRegistered == 0) unregisterWheelEntry();
         if (arg1 > 0) fn_80128668(arg0);
     }
     return arg0;
@@ -1231,7 +1231,7 @@ void fn_801F1878(void *entry) {
 #pragma use_lmw_stmw off
 /* Unregister a wheel entry from the (car, wheel) slot table, panicking if its
  * slot is already empty, then clear the slot. */
-int fn_801F18F0(void *entry) {
+int unregisterWheelEntry(void *entry) {
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8),
                                 *(int *)((char *)entry + 0xC));
     if (gWheelEntryTable[slotIndex] == 0) {
