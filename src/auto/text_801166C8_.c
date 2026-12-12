@@ -2697,7 +2697,7 @@ typedef struct DvdStream {
     void *setBuffer;       /* 0x0C fn_8011AC10: give the stream its ring buffer */
     void *poll;            /* 0x10 dvdStreamPoll: pump the drive and report the stream state */
     void *close;           /* 0x14 fn_8011AC84 */
-    void *setPause;        /* 0x18 fn_8011A870 */
+    void *setPause;        /* 0x18 dvdStreamSetPause */
     char pad_1C[4];
     s32 error;             /* 0x20 set when a read came up short */
     s32 reading;           /* 0x24 an async read is in flight */
@@ -2964,7 +2964,7 @@ done:
 #pragma push
 #pragma dont_inline on
 /* Set or clear the stream pause state, optionally waiting for or pumping pending reads. */
-s32 fn_8011A870(void *stream, s32 flags) {
+s32 dvdStreamSetPause(void *stream, s32 flags) {
     register volatile s32 *p = (volatile s32 *)stream;
     register volatile s32 *reading = (volatile s32 *)((u8 *)stream + 0x24);
     register s32 result;
@@ -3161,7 +3161,7 @@ extern s32 fn_8011AC04(s32, s32);
 extern void fn_8011AC10(void*, s32, s32, s32, s32);
 extern s32 dvdStreamPoll(DVDFileInfo*);
 extern void fn_8011AC84(void*);
-extern s32 fn_8011A870(void*, s32);
+extern s32 dvdStreamSetPause(void*, s32);
 s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     s32 entry;
     memset(arg0, 0, 0x144);
@@ -3209,7 +3209,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     ((void**)arg0)[3] = fn_8011AC10;
     ((void**)arg0)[4] = dvdStreamPoll;
     ((void**)arg0)[5] = fn_8011AC84;
-    ((void**)arg0)[6] = fn_8011A870;
+    ((void**)arg0)[6] = dvdStreamSetPause;
     return 1;
 }
 
