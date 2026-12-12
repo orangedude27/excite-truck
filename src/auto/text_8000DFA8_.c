@@ -34,7 +34,7 @@ extern f64 lbl_80560268;
 extern f64 lbl_805602D8;
 extern s32 fn_8023441C(void);
 extern s32 fontGlyphHeight(s32);
-extern f32 fn_80011EDC(void);
+extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
 extern char lbl_802FC414[];
 extern s32 lbl_8055D49C;
@@ -122,7 +122,7 @@ extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern s32 bigTextFontHandle;
   extern s32 lbl_8055D49C;
   extern s32 fn_8023441C(void);
-  extern f32 fn_80011EDC(void);
+  extern f32 measureMaxDigitWidth(void);
       extern s32 GetRacerCount(void);
   extern f32 getScreenLayoutTop(void);
   extern f32 getScreenLayoutVerticalCentre(void);
@@ -285,7 +285,7 @@ extern f32 gUITextScale;
 extern f64 lbl_80560268;
 extern s32 fn_8023441C(void);
 extern s32 fontGlyphHeight(s32);
-extern f32 fn_80011EDC(void);
+extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
 extern char lbl_802FC414[];
 extern s32 lbl_8055D49C;
@@ -2084,7 +2084,7 @@ extern int sprintf(char *, const char *, ...);
 #pragma scheduling on
 #pragma dont_inline on
 /* Returns the maximum scaled width among digit glyphs '0' through '9' for the font/UI object. */
-f32 fn_80011EDC(void) {
+f32 measureMaxDigitWidth(void) {
     char digitText[0x10];
     f32 widthScale = 0.73333335f;
     f32 maxWidth = 0.0f;
@@ -2827,7 +2827,7 @@ void initUiFontHandles(void) {
     defaultUiFontHandle = fontHandle;
     fontSize = (f32)fontGlyphHeight(fontHandle);
     uiTextScaleMetric = (s32)(uiTextScaleMultiplier * fontSize);
-    *(f32 *)&uiScaleFactor = fn_80011EDC();
+    *(f32 *)&uiScaleFactor = measureMaxDigitWidth();
     bigTextFontHandle = loadFontTexture((s32)bigTextTextureName);
 #undef bigTextTextureName
 #undef uiTextScaleMultiplier
