@@ -32,7 +32,7 @@ public:
     virtual void seekRelative(int delta);         // 0x24 FileDisk_seekRelative
     virtual void flush(void);                     // 0x28 fn_802E46A0
     virtual void *getOwner(void);                 // 0x2C fn_802E4438
-    virtual void release(int freeSlot);           // 0x30 fn_802E41C4
+    virtual void release(int freeSlot);           // 0x30 FileDisk_release
     char info[0x3C];     // 0x04 DVD info block: +0x30 file address, +0x34 length, +0x38 position
     char pathText[0x40]; // 0x40 the path it was opened with, prefix stripped
     unsigned char valid; // 0x80 set once the DVD info block was filled in
@@ -251,7 +251,7 @@ extern char lbl_8034D130[];
 /* Deleting destructor for a FileDisk DVD file node: reset its vtable, close the
  * embedded DVD handle when valid (logging failures), and release the node back
  * to the pool when shouldFree > 0. */
-void *fn_802E41C4(void *dvdFile, int shouldFree) {
+void *FileDisk_release(void *dvdFile, int shouldFree) {
     void (*releaseNode)(void *);
     if (dvdFile != 0) {
         if (*((unsigned char *)dvdFile + 0x80) != 0) {
