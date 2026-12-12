@@ -22,7 +22,7 @@ extern int setCameraProjection(float, float, float);
 extern int DrawList_loadMatrix(void *, unsigned int, float);
 extern int fn_8012C33C(int);
 extern int loadFontTexture(int);
-extern unsigned char lbl_8055F0D9;
+extern unsigned char sUiFontLoaded;
 extern float lbl_8055FC88;
 extern float lbl_805636F8;
 extern float sOverlayFarClip;
@@ -65,7 +65,7 @@ void loadUiFont(void) {
     unsigned int var_r30;
     var_r31 = values;
     var_r30 = 0U;
-    lbl_8055F0D9 = 1;
+    sUiFontLoaded = 1;
     values[0] = uiFontTextureFileName;
     values[1] = uiFontTextureAltName;
     do {
@@ -81,7 +81,7 @@ void loadUiFont(void) {
 /* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
 void fn_80238920(void) {
 #define uiFont uiFontHandle
-#define uiFontLoaded lbl_8055F0D9
+#define uiFontLoaded sUiFontLoaded
 #define releaseFontTexture releaseFontBlock
     int value = *(volatile int *)&uiFont;
     uiFontLoaded = 0;
