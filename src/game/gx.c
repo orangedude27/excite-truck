@@ -31,7 +31,7 @@ extern void GXDisableBreakPt(void);
 extern void gxReportGPStatus(void);
 extern void fn_802D6C78(void);
 extern unsigned char lbl_804C5710[];
-extern unsigned char lbl_8055D0F0;
+extern unsigned char sXfbMemTag;
 extern void *gCurrentRenderMode;
 extern void *operatorNewArray(void *, void *);
 extern void *memset(void *, int, unsigned long);
@@ -221,7 +221,7 @@ extern char lbl_8055FD3C;
 void fn_802CEA34(void) {
 #define sCurrentRenderMode gCurrentRenderMode
 #define sXfbCopyInfo       gXfbBlock
-#define kXfbAllocTag       lbl_8055D0F0  /* "xfb.a" */
+#define kXfbAllocTag       sXfbMemTag  /* "xfb.a" */
     unsigned char *renderMode = (unsigned char *)sCurrentRenderMode;
     unsigned short fbWidth = *(unsigned short *)(renderMode + 4);
     unsigned short efbHeight = *(unsigned short *)(renderMode + 8);
