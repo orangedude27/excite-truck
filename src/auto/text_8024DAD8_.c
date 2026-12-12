@@ -1141,7 +1141,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern void *fn_80258354(void);
     extern unsigned char lbl_80344170[];
-    extern char lbl_803443B0[];
+    extern char sDescriptorUiVtable[];
     extern unsigned char lbl_803446B8[];
     extern unsigned char lbl_803446AC[];
     extern unsigned char lbl_803446C8[];
@@ -1169,7 +1169,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     *(volatile u8 *)(stack+0x664) = 0;
     *(volatile u8 *)(stack+0x6c8) = 0;
     *(s32 *)(stack+0x194) = 0;
-    *(void **)(stack+0x180) = lbl_803443B0;
+    *(void **)(stack+0x180) = sDescriptorUiVtable;
     *(void **)(stack+0x1a0) = stack+0x320;
     *(void **)(stack+0x1a4) = stack+0x444;
     *(s32 *)(stack+0x19c) = 0;
@@ -1288,7 +1288,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     }
     freeCarClassObjects();
     fn_80018B24();
-    *(void **)(stack+0x180)=lbl_803443B0;
+    *(void **)(stack+0x180)=sDescriptorUiVtable;
     object = *(void **)(stack+0x308);
     if (object) {
         if (object)
@@ -1302,9 +1302,9 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void *destroyDescriptorUiObject(void *object, s32 deleteFlag) {
-    /* Destroy the owned object at +0x188, reset this object's vtable to lbl_803443B0,
+    /* Destroy the owned object at +0x188, reset this object's vtable to sDescriptorUiVtable,
      * and optionally free this object. */
-    extern char lbl_803443B0[];
+    extern char sDescriptorUiVtable[];
     class Entry {
     public:
         virtual void destroy(s32);
@@ -1313,7 +1313,7 @@ extern "C" void *destroyDescriptorUiObject(void *object, s32 deleteFlag) {
 
     if (object != 0) {
         owned = *(void **)((u8 *)object + 0x188);
-        *(void **)object = (void *)lbl_803443B0;
+        *(void **)object = (void *)sDescriptorUiVtable;
         if (owned != 0) {
             if (owned != 0)
                 ((Entry *)owned)->destroy(1);
@@ -2482,7 +2482,7 @@ extern void initLocalizedMessage(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern char sChassisArrayTag[];
-extern char sChassisListName[], sChassisListVtable[], strEventPathCongratulations[], lbl_803443B0[];
+extern char sChassisListName[], sChassisListVtable[], strEventPathCongratulations[], sDescriptorUiVtable[];
 typedef struct InitTail {
     u8 f0[0x28];
     u8 b28;
