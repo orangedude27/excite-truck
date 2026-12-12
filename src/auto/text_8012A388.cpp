@@ -3656,7 +3656,7 @@ extern "C" void loadPoolReleaseObject(void *arg0) {
     }
 }
 
-extern "C" void *acquireAsyncResourceSet(void) {
+/* Lazily create the shared "AsyncResourceSet::pool" block pool, then pop one 0x20-byte block from it and bump the active-use count on success. */ extern "C" void *acquireAsyncResourceSet(void) {
     /* Lazily create the shared AsyncResourceSet pool, then pop a block from it and bump the active-use count on success. */
     if (gAsyncResourceSetUseCount == 0) {
         void *pool = operatorNew(0x20, sAsyncResourceSetPoolName);
