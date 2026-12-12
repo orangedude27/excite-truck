@@ -253,22 +253,24 @@ extern void drRenderSurface(int);
 extern void StackAlloc_applyCurrent(void);
 extern void mrModelStatusHook(unsigned char);
 extern int gModelInstances[];
-void MRModel_SubmitDisplayNode(void *modelList) {
-    void *resNode;
-    if (*(int *)((char *)modelList + 8) != 0) {
-        DrawList_setupMode2(*(int *)modelList);
-        resNode = *(void **)((char *)modelList + 8);
-        while (resNode != 0) {
-            gxApplyTransformRecord(*(int *)((char *)resNode + 8));
-            if ((unsigned int)(*(int *)((char *)resNode + 12) + 0x10000) != 0xFFFF) {
+/* Submit one model display node: select its texture slot and draw mode, apply
+ * and draw each entry of its chain, then restore normal mode and clear the chain. */
+void MRModel_SubmitDisplayNode(struct DisplayNode *displayNode) {
+    struct DisplayEntry *entry;
+    if (displayNode->entries != 0) {
+        DrawList_setupMode2(displayNode->textureSlot);
+        entry = displayNode->entries;
+        while (entry != 0) {
+            gxApplyTransformRecord(entry->transformId);
+            if ((unsigned int)(entry->entryId + 0x10000) != 0xFFFF) {
                 StackAlloc_applyCurrent();
             }
-            mrModelStatusHook(*(unsigned char *)((char *)resNode + 4));
-            drRenderSurface(*(int *)resNode);
-            resNode = *(void **)((char *)resNode + 16);
+            mrModelStatusHook(entry->status);
+            drRenderSurface(entry->surface);
+            entry = entry->next;
         }
         DrawList_RestoreNormalMode();
-        *(int *)((char *)modelList + 8) = 0;
+        displayNode->entries = 0;
     }
 }
 
