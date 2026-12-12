@@ -1026,15 +1026,15 @@ s32 nextObjectFileEntry(void *arg0) {
  * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
  * index the next one nextObjectFileEntry hands out. */
-void *initObjectFileList(void *container, s32 count, s32 allocName) {
+/* Builds the fixed "object file" entry array: allocates count 0x14-byte entries behind the runtime's 0x10-byte array header, constructs each with initObjectFileEntry, and points the operatorNew container at them. */ void *initObjectFileList(void *container, s32 count, s32 allocName) {
     List8016C768 *list = (List8016C768 *)container;
-    s32 temp;
+    s32 entries;
     s32 size = count * 0x14;
     void *buffer = (void *)operatorNewArray(size + 0x10, allocName);
-    temp = ((s32 (*)(void *, void *, void *, s32, s32))constructNewArray)(
+    entries = ((s32 (*)(void *, void *, void *, s32, s32))constructNewArray)(
         buffer, initObjectFileEntry, destroyObjectWithChildren, 0x14, count);
-    list->data = temp;
-    list->data2 = temp;
+    list->data = entries;
+    list->data2 = entries;
     list->count = count;
     list->index = 0;
     return container;
