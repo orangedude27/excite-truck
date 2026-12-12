@@ -1065,7 +1065,7 @@ s32 requireValueTableEntry(void *table, char *name) {
 
 #pragma push
 #pragma scheduling invalid_target
-s32 fn_80132D1C(void *table, char *name) {
+s32 valueTableHasEntry(void *table, char *name) {
     /* Return 1 if table contains an entry whose name matches (case-insensitively), else 0. Entries are 0x1C bytes; name pointer is at +4. */
     s32 byteOffset = 0;
     s32 index = 0;
