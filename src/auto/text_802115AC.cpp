@@ -741,7 +741,7 @@ extern "C" s32 fn_80226630(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B778[];
 extern "C" char *strstr(const char *, const char *);
 extern "C" s32 fn_8021995C(void *, s32, s32, s32, s32, s32);
-extern "C" s32 fn_80219A28(void *, void *, s32, s32);
+extern "C" s32 constructTextLabel(void *, void *, s32, s32);
 extern "C" s32 constructNamedMenuTextWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 constructCursorWidget(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B788[8];
@@ -978,7 +978,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             }
         } else {
             node = operatorNew(0x284, strings + 0x3F4);
-            if (node != 0) node = (void *)fn_80219A28(node, arg1, (s32)text, extra);
+            if (node != 0) node = (void *)constructTextLabel(node, arg1, (s32)text, extra);
         }
         results[0] = node; count = 1;
         break;

@@ -1179,12 +1179,12 @@ struct LayoutEntry {
 };
 
 /* The dynamic text-label widget's vtable (0x284-byte object; built by
-   fn_80219A28, drawn by drawArtWidget, destroyed by destroyArtWidget). */
+   constructTextLabel, drawn by drawArtWidget, destroyed by destroyArtWidget). */
 #define TextLabelVTable lbl_8033F434
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *fn_80219A28(void *label, LayoutEntry *entry, s32 text, s32 watched) {
+extern "C" void *constructTextLabel(void *label, LayoutEntry *entry, s32 text, s32 watched) {
     /* Build one dynamic text label (0x284 bytes) for a layout record: run the
        base widget constructor over the raw object, install this class's
        vtable, then let initArtWidget pick the font and the scale that fits the
@@ -1219,7 +1219,7 @@ extern char lbl_8033D8B8[];
 #pragma push
 #pragma processor 750
 /* Configure a dynamic text-label (ArtWidget): copy its string, load its font or art set, and compute the scale that fits the text in the widget's box. */ extern "C" void initArtWidget(void *widget, s32 kind, s32 text, s32 idleValue, s32 watched, s32 style, s32 ownSize) {
-    /* Set up one dynamic text label (fn_80219A28 builds the object this runs on):
+    /* Set up one dynamic text label (constructTextLabel builds the object this runs on):
      * remember what it draws -- the string `text`, the value or font name it
      * follows, where to put it -- and work out the scale to draw the string at so
      * it fits the widget.  Kinds 2, 4 and 5 draw text, so the gText font named by
@@ -1310,7 +1310,7 @@ extern char lbl_8033D8B8[];
 }
 
 extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
-    /* Destructor of the dynamic text-label widget (built by fn_80219A28): restore the
+    /* Destructor of the dynamic text-label widget (built by constructTextLabel): restore the
        class vtable, release the resource loaded at +0x248 according to the draw kind at
        +0x244 (kinds 2/4/5 are text -> gText font block, kinds 3/6/8/9 are pictures ->
        ArtSet), clear the resource slot, run the base widget destructor, and free the
@@ -1392,7 +1392,7 @@ extern "C" void updateArtWidget(void *widget) {
 
 #pragma push
 #pragma optimization_level 4
-/* Draw one frame of a dynamic text label (ArtWidget, built by fn_80219A28):
+/* Draw one frame of a dynamic text label (ArtWidget, built by constructTextLabel):
  * convert the widget box to overlay coordinates, then dispatch on the draw
  * kind at +0x244 -- 0/1 scroll a number overlay, 2/4/5 draw text scaled to
  * fit the box (x-wrap, clamped wrap, y-wrap), 3/6 draw a watched picture at
