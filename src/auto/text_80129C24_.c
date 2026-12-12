@@ -77,7 +77,7 @@ void initRngSlot(int slotIndex) {
 
 /* Draw a random integer in [0, range) from RNG slot `slot`: scale that slot's
    next [0,1) float by `range`, clamped so rounding can never reach `range`. */
-int randomInt(int slot, int range) {
+/* Draw a random integer in [0, range) from RNG slot `slot`: scale the slot's next [0,1) float by `range`, clamped so rounding never reaches `range`. */ int randomInt(int slot, int range) {
     RngState *state = (RngState *)(gRngStateBuffer + slot * RNG_STATE_SIZE);
     int value = (int)((float)range * Rng_NextFloat(state));
     if (value < range - 1)
