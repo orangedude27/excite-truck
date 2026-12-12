@@ -1007,7 +1007,7 @@ void fn_801F1378(WheelInstance *wheel) {
 #pragma scheduling invalid_target
 int fn_801F1394(int *object, int transform) {
     /* Submit the selected element's model with the given transform and default frame flags. */
-    int frameFlags = fn_801F1978(0);
+    int frameFlags = wheelStateToModelMask(0);
     int elementIndex = *(int *)((char *)object + 0x10);
     int *elementBase = *(int **)object;
     int *element = elementBase + elementIndex;
@@ -1170,7 +1170,7 @@ void drawWheelInstance(void *instance, int lodIndex, float spinAngle) {
             int sideIndex = wheel->side;
             modelIndex = lod->slowRemap[sideIndex];
         }
-        MRModel_SubmitInstanceAt(modelIndex, worldMatrix, 0, fn_801F1978(wheel->state));
+        MRModel_SubmitInstanceAt(modelIndex, worldMatrix, 0, wheelStateToModelMask(wheel->state));
     }
 }
 
@@ -1253,7 +1253,7 @@ extern char lbl_8033A5B0[];
 /* RealName: WheelMod_StateToModelMask. Convert a wheel's draw state into the mask
    passed to the model manager: strip the 0x10 fast-remap flag, then map states
    0/1/2 to 0x101/0x102/0x200; an unknown state is reported and yields -1. */
-int fn_801F1978(int wheelState) {
+int wheelStateToModelMask(int wheelState) {
     int modelMask = -1;
     int state = wheelState & ~0x10;
     switch (state) {
