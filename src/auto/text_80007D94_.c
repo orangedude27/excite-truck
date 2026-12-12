@@ -26,7 +26,7 @@ typedef struct {
 } EventNameEntry;
 
 extern RaceEventTable gRaceEvents;   /* global race-event table */
-extern EventNameEntry lbl_802FB70C[]; /* event-id/name table */
+extern EventNameEntry gEventNameTable[]; /* event-id/name table */
 extern const char lbl_802FB77C[];
 extern const char lbl_80558998[1];
 extern const char lbl_805589A0[1];
@@ -155,7 +155,7 @@ void shutdownRaceEventSubsystem(void) {
 #pragma scheduling invalid_target
 const char* getEventNameById(u32 eventId) {
     /* Look up the name string for an event ID in the event table, or return "?" if not found. */
-    EventNameEntry *entry = lbl_802FB70C;
+    EventNameEntry *entry = gEventNameTable;
     while (entry->eventId) {
         if (entry->eventId == eventId) return entry->name;
         entry++;
@@ -168,7 +168,7 @@ const char* fn_80007FF0(u32 eventType) {
     /* Look up the display name for an event type ID in the event type table, or return "unknown" if not found. */
     EventNameEntry *entry;
     u32 id;
-    for (entry = lbl_802FB70C; (id = entry->eventId) != 0; ++entry) {
+    for (entry = gEventNameTable; (id = entry->eventId) != 0; ++entry) {
         if (id == eventType) return entry->displayName;
     }
     Abend_Panic(lbl_802FB77C, eventType);
@@ -180,7 +180,7 @@ const char* fn_80007FF0(u32 eventType) {
 u32 findEventIdByName(const char* eventName) {
     register u32 eventId;
     register EventNameEntry *entry;
-    for (entry = lbl_802FB70C; (eventId = entry->eventId) != 0; ++entry) {
+    for (entry = gEventNameTable; (eventId = entry->eventId) != 0; ++entry) {
         if (strcmp(entry->name, eventName) == 0) return eventId;
     }
     Abend_Log(lbl_802FB7A4, eventName);
