@@ -888,17 +888,17 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   return status;
 }
 #pragma pop
-int samplePathNodeValue(void *follower, void *__restrict sample) {
+int samplePathNodeValue(void *follower, PathSample *__restrict sample) {
     /* Interpolate the integer value of the path node at sample's position toward
      * the next node's value (PathSample/PathNode), using the follower's default
      * end value when the next node has none. */
-    volatile void *node = *(void **)sample;
+    volatile void *node = sample->node;
     int startValue = *(int *)((char *)node + 0x10);
     int endValue = *(int *)((char *)*(void **)((char *)node + 0x14) + 0x10);
     if (endValue == 0) {
         endValue = *(int *)((char *)*(void **)((char *)follower + 0x2C) + 0x18);
     }
-    return startValue + (unsigned int)(*(float *)((char *)sample + 4) * (float)(endValue - startValue));
+    return startValue + (unsigned int)(sample->fraction * (float)(endValue - startValue));
 }
 #pragma pop
 extern float lbl_80561358;
