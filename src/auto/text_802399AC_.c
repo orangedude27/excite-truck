@@ -1316,20 +1316,20 @@ extern s32 keyRaceMusic[];
 #pragma push
 #pragma scheduling invalid_target
 /* Draws the localized "UIOptions:RACE_MUSIC" option label using the widget's layout fields (+0x04..+0x10) and selection state (+0x18). */
-void drawRaceMusicOptionCaption(void *widget) {
-    s32 param5;
+/* Draws the localized "UIOptions:RACE_MUSIC" caption at the widget's layout position (+0x04..+0x10) with its selection state (+0x18). */ void drawRaceMusicOptionCaption(void *widget) {
+    s32 width;
     s32 height;
     s32 y;
     s32 x;
     s32 labelText;
     void *p = widget;
 
-    param5 = *(s32 *)((char *)p + 0x10);
+    width = *(s32 *)((char *)p + 0x10);
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
     labelText = getLocalizedText(&keyRaceMusic[0]);
-    drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
+    drawTextIntArgs(0xC9, x, y, 0, height, width, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
 
