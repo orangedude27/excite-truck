@@ -56,7 +56,7 @@ extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *destroyTrailEntry(void *, int);
-extern void *fn_80237A08(void *, int);
+extern void *destroyUiAnimeEntry(void *, int);
 extern char sTrailMgrVtable[];
 extern char lbl_80340970[];
 
@@ -414,7 +414,7 @@ mode_done:
         if (count > 0) {
             manager->entries = (AnimEntry *)constructNewArray(
                 operatorNewArray(count * 0xC + 0x10, lbl_8055BA78),
-                fn_80237A84, fn_80237A08, 0xC, count);
+                fn_80237A84, destroyUiAnimeEntry, 0xC, count);
             manager->count = 0;
             index = 0;
             while ((node = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, index)) != 0) {
@@ -509,7 +509,7 @@ mode_done:
         if (count > 0) {
             manager->entries = (AnimEntry *)constructNewArray(
                 operatorNewArray(count * 0xC + 0x10, lbl_8055BA78),
-                fn_80237A84, fn_80237A08, 0xC, count);
+                fn_80237A84, destroyUiAnimeEntry, 0xC, count);
             manager->count = 0;
             index = 0;
             while ((node = ((void *(*)(void *, int))(*(void * volatile **)parser)[3])(parser, index)) != 0) {
@@ -749,7 +749,7 @@ void fn_80237A04(void) {
 /* Destructor for an AnimEntry (0xC bytes): frees its keyframe array allocation
    (at keys - 0x10) if allocated, resets its fields, and optionally frees the
    entry itself. */
-void *fn_80237A08(void *thisPtr, int freeFlag) {
+void *destroyUiAnimeEntry(void *thisPtr, int freeFlag) {
     struct AnimEntryRaw { int object; int keys; int keyCount; };
     struct AnimEntryRaw *entry = (struct AnimEntryRaw *)thisPtr;
     if (thisPtr != 0) {
@@ -1006,7 +1006,7 @@ void deselectTrail(char *trailName, int unused) {
     if (manager != 0) {
         entryArray = *(int *)((char *)manager + 4);
         *(void **)manager = lbl_80340970;
-        if (entryArray != 0) freeArrayWithCallback((void *)entryArray, (void (*)(void))fn_80237A08);
+        if (entryArray != 0) freeArrayWithCallback((void *)entryArray, (void (*)(void))destroyUiAnimeEntry);
         {
             float zeroTime = s_zeroTime;
             *(int *)((char *)manager + 4) = 0;
