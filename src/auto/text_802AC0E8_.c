@@ -1094,20 +1094,23 @@ void startArtAnim(int **manager, int animIndex) {
 
 /* Pause an animation entry by index, recording its pause time; warn and mark it running if it was not already started. */
 void pauseArtAnim(void *manager, int animIndex) {
-    char **entriesHolder;
-    char *entriesBase;
-    unsigned char *entry;
-    entriesHolder = *(char ***)manager;
-    entriesBase = *entriesHolder;
-    entry = (unsigned char *)entriesBase + animIndex * 0x74;
-    if (!entry[0x69]) {
-        if (!entry[0x68]) {
+    char **entries;
+    char *entryBase;
+    unsigned char *animEntry;
+    /* Pause animation cue `animIndex` of this ArtAnimManager: warn if the cue was
+       never started, then set its paused flag (+0x69) and record the manager's
+       cached game time at +0x70 (and +0x6C when it had to force-start it). */
+    entries = *(char ***)manager;
+    entryBase = *entries;
+    animEntry = (unsigned char *)entryBase + animIndex * 0x74;
+    if (!animEntry[0x69]) {
+        if (!animEntry[0x68]) {
             Abend_Log(lbl_80349FB0, animIndex, animIndex);
-            entry[0x68] = 1;
-            *(float *)(entry + 0x6c) = *(float *)((char *)manager + 4);
+            animEntry[0x68] = 1;
+            *(float *)(animEntry + 0x6c) = *(float *)((char *)manager + 4);
         }
-        entry[0x69] = 1;
-        *(float *)(entry + 0x70) = *(float *)((char *)manager + 4);
+        animEntry[0x69] = 1;
+        *(float *)(animEntry + 0x70) = *(float *)((char *)manager + 4);
     }
 }
 
