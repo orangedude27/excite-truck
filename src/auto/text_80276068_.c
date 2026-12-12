@@ -566,14 +566,14 @@ void setCurrentCameraByName(char *name, int blend) {
     }
 }
 
-void setCurrentCameraFromEntry(int unused, int mode) {
+/* Look up a camera entry by name: with blend set, start a blend from camera 0's transform/fov into the entry; otherwise copy the entry over the current camera and cancel blend record 0. */ void setCurrentCameraFromEntry(int cameraName, int blend) {
     /* Dispatch to either initialize/copy a 0x48-byte entry or apply a transformed setup. */
-    unsigned char transformParams[0x38];
-    float scale;
-    unsigned char *entry = (unsigned char *)findCameraEntryByName((void *)unused);
-    if (mode == 1) {
-        fn_8026A4A0(0, transformParams, &scale);
-        setupCameraBlendRecord(transformParams, entry + 4, scale, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
+    unsigned char camera0Transform[0x38];
+    float camera0Fov;
+    unsigned char *entry = (unsigned char *)findCameraEntryByName((void *)cameraName);
+    if (blend == 1) {
+        fn_8026A4A0(0, camera0Transform, &camera0Fov);
+        setupCameraBlendRecord(camera0Transform, entry + 4, camera0Fov, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
     } else {
         memcpy(lbl_8049FE98, entry, 0x48);
         *(unsigned char *)&lbl_8049FD58 = 0;
