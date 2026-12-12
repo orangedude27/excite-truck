@@ -6746,7 +6746,7 @@ extern "C" void selectNextEnabledItem(void *list) {
 }
 
 #pragma opt_common_subs off
-extern "C" void moveSoundListSelectionBackward(void *list) {
+extern "C" void selectPrevEnabledItem(void *list) {
     s32 step = 1;
     s32 *selectedIndexPtr = *(s32 **)((u8 *)list + 0x2CC);
     s32 selectedIndex = *selectedIndexPtr;
@@ -6781,7 +6781,7 @@ search_backward_cond:
 #pragma opt_common_subs reset
 extern "C" void notifySelectionChanged(void);
 extern "C" void selectNextEnabledItem(void *);
-extern "C" void moveSoundListSelectionBackward(void *);
+extern "C" void selectPrevEnabledItem(void *);
 /* Returns a display/color code for entry arg1: special value when disabled (0x41C), highlight when it's the selected entry (0x2CC) and the marker (0x414) matches, otherwise enabled/disabled based on flag at 0x2D0. */
 extern "C" s32 fn_802236C8(void *arg0, s32 arg1) {
     if (*(u8 *)((u8 *)arg0 + 0x41C) != 0)
@@ -6815,7 +6815,7 @@ extern "C" s32 fn_80223760(void *arg0, s32 arg1) {
         return 0;
     switch (arg1) {
     case 0x125:
-        moveSoundListSelectionBackward(arg0);
+        selectPrevEnabledItem(arg0);
         return 1;
     case 0x127:
         selectNextEnabledItem(arg0);
@@ -6939,7 +6939,7 @@ extern "C" s32 soundListOnMessage(void *object, s32 message) {
     ((void (*)(void *))selectNextEnabledItem)(object);
     return 1;
 lower:
-    ((void (*)(void *))moveSoundListSelectionBackward)(object);
+    ((void (*)(void *))selectPrevEnabledItem)(object);
     return 1;
 fallback:
     return baseWidgetOnMessage(object, message);
