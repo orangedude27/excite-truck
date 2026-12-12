@@ -72,7 +72,7 @@ void fn_8001F578();
 void addPendingNamedValue();
 void fn_8001F724();
 void fn_8001F780();
-s32 fn_8001F9A4();
+s32 computeAchievementLevel();
 s32 fn_8001FA20();
 s32 fn_8001FA8C();
 
@@ -143,7 +143,7 @@ s32 fn_8001EF9C(s32 coefIndex) {
 }
 
 /* Return the achievement level reached by a value for the given achievement counter. */ s32 getAchievementLevel(s32 counter, s32 value) {
-#define GetAchLevel fn_8001F9A4
+#define GetAchLevel computeAchievementLevel
     /* Thunk: return the achievement level reached by value for the given counter. */
     return GetAchLevel(counter, value);
 #undef GetAchLevel
@@ -558,7 +558,7 @@ void fn_8001F908(void *arg0)
  * threshold rows in rising order and stops at the first one above it, so the
  * result is the number of levels earned (all of them when none is above).
  * Counter indices run 0..7; 0 for a bad index or a counter with no rows. */
-s32 fn_8001F9A4(s32 counter, s32 value) {
+s32 computeAchievementLevel(s32 counter, s32 value) {
     volatile AchThresholdList* list;
     AchThreshold* row;
     s32 count;
