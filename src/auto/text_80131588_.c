@@ -1079,7 +1079,7 @@ s32 fn_80132D1C(void *table, char *name) {
     return 0;
 }
 #pragma cplusplus on
-extern "C" s32 computeValueTableChecksum(void *container) {
+extern "C" s32 computeValueTableChecksum(void *valueTable) {
     /* Compute a checksum over container items by summing each item's virtual hash result with a per-item salt. */
     class Item {
     public:
@@ -1089,15 +1089,15 @@ extern "C" s32 computeValueTableChecksum(void *container) {
         virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual void f21(); virtual void f22(); virtual s32 f23();
     };
-    s32 offset = 0;
+    s32 entryOffset = 0;
     s32 checksum = 0xFEEDFACE;
-    s32 index = 0;
-    while (index < *(s32 *)((u8 *)container + 4)) {
-        char *item = (char *)*(void **)((u8 *)container + 0xC) + offset;
-        checksum += ((Item *)item)->f23();
+    s32 entryIndex = 0;
+    while (entryIndex < *(s32 *)((u8 *)valueTable + 4)) {
+        char *entry = (char *)*(void **)((u8 *)valueTable + 0xC) + entryOffset;
+        checksum += ((Item *)entry)->f23();
         checksum += 0x123B;
-        offset += 0x1C;
-        index++;
+        entryOffset += 0x1C;
+        entryIndex++;
     }
     return checksum;
 }
