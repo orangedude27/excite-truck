@@ -175,22 +175,22 @@ extern "C" void* fn_80019C68(int arg0) {
  }
  return 0;
 }
-extern "C" float queryFloatOrDefault(void *arg0, int arg1, float farg0) {
+extern "C" float queryFloatOrDefault(void *obj, int index, float fallback) {
     /* Query a virtual object for a float value by index, or return the fallback if it reports not ready. */
-    struct Dummy {
+    struct ValueQuery {
         virtual int f0();
-        virtual int f1();
+        virtual int isReady();
         virtual int f2();
         virtual int f3();
         virtual int f4();
         virtual int f5();
         virtual int f6();
-        virtual float f7(int);
+        virtual float getFloat(int);
     };
-    if (((Dummy *)arg0)->f1() != 0) {
-        return ((Dummy *)arg0)->f7(arg1);
+    if (((ValueQuery *)obj)->isReady() != 0) {
+        return ((ValueQuery *)obj)->getFloat(index);
     }
-    return farg0;
+    return fallback;
 }
 
 #pragma opt_unroll_loops off
