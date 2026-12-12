@@ -1626,9 +1626,10 @@ extern "C" void fn_80191568(void *wrapper) {
 u8 fn_8019157C(void *obj) { return *((u8 *)obj + 0x14); }
 
 #pragma cplusplus on
-extern "C" void shutdownPlayerDriver(void *arg0) {
-    /* Clear several status flags on the object at +0x34, reset its companion at +0x38, and mark this state inactive. */
-    class Obj38VTable {
+extern "C" void shutdownPlayerDriver(void *driverState) {
+    /* Clear the driven car's state flags (0x2680/0x260D/0x260E/0x260C), reset the driver
+     * object at +0x38 via virtual slot 28, and mark this driver state inactive (+8 = -1). */
+    class DriverVTable {
     public:
         virtual void f0();
         virtual void f1();
@@ -1662,22 +1663,22 @@ extern "C" void shutdownPlayerDriver(void *arg0) {
     };
     extern void fn_8018AE24(void *, s32);
     register int zero = 0;
-    void *stateObj;
-    Obj38VTable *companion;
+    void *car;
+    DriverVTable *driver;
 
-    stateObj = *(void **)((char *)arg0 + 0x34);
-    *(unsigned char *)((char *)stateObj + 0x2680) = (unsigned char)zero;
-    fn_8018AE24(*(void **)((char *)arg0 + 0x34), zero);
+    car = *(void **)((char *)driverState + 0x34);
+    *(unsigned char *)((char *)car + 0x2680) = (unsigned char)zero;
+    fn_8018AE24(*(void **)((char *)driverState + 0x34), zero);
 
-    stateObj = *(void **)((char *)arg0 + 0x34);
-    *(unsigned char *)((char *)stateObj + 0x260E) = (unsigned char)zero;
+    car = *(void **)((char *)driverState + 0x34);
+    *(unsigned char *)((char *)car + 0x260E) = (unsigned char)zero;
 
-    companion = *(Obj38VTable **)((char *)arg0 + 0x38);
-    companion->f28(zero);
+    driver = *(DriverVTable **)((char *)driverState + 0x38);
+    driver->f28(zero);
 
-    stateObj = *(void **)((char *)arg0 + 0x34);
-    *(unsigned char *)((char *)stateObj + 0x260C) = (unsigned char)zero;
-    *(int *)((char *)arg0 + 8) = -1;
+    car = *(void **)((char *)driverState + 0x34);
+    *(unsigned char *)((char *)car + 0x260C) = (unsigned char)zero;
+    *(int *)((char *)driverState + 8) = -1;
 }
 #pragma cplusplus off
 
