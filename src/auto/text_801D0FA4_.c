@@ -6,7 +6,7 @@ typedef unsigned char u8;
 extern void registerManager(void *);
 extern void unregisterManager(void *);
 extern void fn_80128668(void *);
-extern s32 lbl_8055E8FC;
+extern s32 gListenerRegistryCount;
 extern u8 sNw4rEffectVTable[16];
 extern u8 lbl_803381E0[16];
 extern void *lbl_80438858[256];
@@ -17,7 +17,7 @@ void *fn_801D0FA4(void *object) {
     *(void **)object = sNw4rEffectVTable;
     registerManager(object);
     *(void **)object = lbl_803381E0;
-    lbl_80438858[lbl_8055E8FC++] = object;
+    lbl_80438858[gListenerRegistryCount++] = object;
     return object;
 }
 
@@ -25,8 +25,8 @@ void *fn_801D0FA4(void *object) {
    vtable, destroy the base, and conditionally free the object. */
 void *fn_801D1008(void *object, s32 shouldDelete) {
     if (object != 0) {
-        s32 count = lbl_8055E8FC - 1;
-        lbl_8055E8FC = count;
+        s32 count = gListenerRegistryCount - 1;
+        gListenerRegistryCount = count;
         lbl_80438858[count] = 0;
         if (object != 0) {
             *(void **)object = sNw4rEffectVTable;
@@ -52,7 +52,7 @@ public:
 /* Notify every registered listener in the table (in registration order) via
    virtual slot +0x1C that the race/level context is starting. */
 extern "C" void fn_801D108C(void *context) {
-#define gListenerCount lbl_8055E8FC
+#define gListenerCount gListenerRegistryCount
 #define gListenerTable lbl_80438858
     s32 i;
     for (i = 0; i < gListenerCount; i++) {
@@ -65,7 +65,7 @@ extern "C" void fn_801D108C(void *context) {
 /* Notify every registered listener in lbl_80438858 (in reverse registration
    order) via virtual slot +0x20 that the race/level context is being torn down. */
 extern "C" void fn_801D1100(void *context) {
-#define gListenerCount lbl_8055E8FC
+#define gListenerCount gListenerRegistryCount
 #define gListenerTable lbl_80438858
     s32 i;
     for (i = gListenerCount - 1; i >= 0; i--) {
