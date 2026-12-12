@@ -459,7 +459,7 @@ extern "C" s32 FileFindFirst(s32 path, s32 buffer, s32 bufferSize) {
     return result;
 }
 
-extern char lbl_8034CFE4[];
+extern char sFileFindNextNotSupported[];
 #pragma cplusplus on
 /* FileFindNext: advance an open directory search through the file subsystem
    (vtable slot 5), returning the native result or 0 with a "not supported"
@@ -478,7 +478,7 @@ extern "C" s32 fileFindNext(s32 findHandle, s32 pathBuffer, s32 bufferSize) {
     if (fileSubsystem != 0) {
         result = ((FileSystem *)fileSubsystem)->findNext(findHandle, pathBuffer, bufferSize);
     } else {
-        Abend_Panic(lbl_8034CFE4);
+        Abend_Panic(sFileFindNextNotSupported);
         result = 0;
     }
     return result;
