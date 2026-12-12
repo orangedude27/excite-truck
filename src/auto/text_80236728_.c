@@ -27,7 +27,7 @@ typedef struct {
     TrailKey *keys;
     int keyCount;
     unsigned char flag2C;
-    unsigned char active;   // selected: set by selectTrail, cleared by selectTrail's siblings/fn_80237E7C
+    unsigned char active;   // selected: set by selectTrail, cleared by selectTrail's siblings/deselectTrail
     float field30;          // time the trail was selected (getActiveTimeSeconds)
 } TrailEntry;
 
@@ -249,10 +249,10 @@ void fn_80236950(void) { fn_80237A9C(); }
  * selectTrail, which selects the named entry and clears the others in its group. */
 void fn_80236954(char *name, void *unused) { selectTrail(name, unused); }
 
-extern void fn_80237E7C(char *, int);
+extern void deselectTrail(char *, int);
 /* Thunk for the trail/anim "deactivate by name" hook: forwards the name to
- * fn_80237E7C, which clears the active flag of every trail entry with that name. */
-void fn_80236958(char *name, int unused) { fn_80237E7C(name, unused); }
+ * deselectTrail, which clears the active flag of every trail entry with that name. */
+void fn_80236958(char *name, int unused) { deselectTrail(name, unused); }
 
 /* Thunk for the trail/anim "status by name" hook: forwards the name to
  * getTrailStatus and passes through its 0/1/2 active status. */
@@ -780,7 +780,7 @@ extern char sValFileSuffix[];
 extern char lbl_80498664[];
 extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: fn_80236950 forwards here alongside the trail
- * activate/deactivate/status hooks (selectTrail / fn_80237E7C / getTrailStatus). */
+ * activate/deactivate/status hooks (selectTrail / deselectTrail / getTrailStatus). */
 void fn_80237A9C(void) {
 }
 
@@ -943,7 +943,7 @@ void selectTrail(char *name, void *unused) {
 #pragma use_lmw_stmw off
 /* Deselect a trail: clear the active flag of every entry in the current uiAnime
  * node's trail table whose name matches (case-insensitively). */
-void fn_80237E7C(char *trailName, int unused) {
+void deselectTrail(char *trailName, int unused) {
     TrailMgr *trailManager = *(TrailMgr **)((char *)lbl_8055F0C0 + 0x30);
     int index = 0;
     int entryOffset = 0;
