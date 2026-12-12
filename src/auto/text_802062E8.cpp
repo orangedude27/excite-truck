@@ -273,7 +273,7 @@ extern "C" void fn_8020655C(int soundData, int soundIndex) {
 }
 
 extern void* fn_80207C74(int, unsigned int);
-extern int lbl_802F9DA0[10];
+extern int sSoundClassNames[10];
 extern void* GetMixerDevice(void);
 extern void GetSelectedMixerDevice(void);
 extern char lbl_8033BD30[];
@@ -282,7 +282,7 @@ extern "C" void *getSoundClassName(int soundClass) {
     struct SoundClassNameTable {
         int name[10];
     };
-    struct SoundClassNameTable table = *(struct SoundClassNameTable *)&lbl_802F9DA0;
+    struct SoundClassNameTable table = *(struct SoundClassNameTable *)&sSoundClassNames;
     if (soundClass < 10)
         return (void *)table.name[soundClass];
     return lbl_8033BD30;

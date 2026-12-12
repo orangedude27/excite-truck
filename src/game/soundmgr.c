@@ -48,7 +48,7 @@ typedef struct SoundMgr {
 } SoundMgr;
 
 /* The nine sound classes the manager keeps a list of, plus their count; the
- * names are the ones in its assert table (lbl_802F9DA0).  SoundMgr_isPositionalClass calls
+ * names are the ones in its assert table (sSoundClassNames).  SoundMgr_isPositionalClass calls
  * ENGINE, TIRESQUEAL, CRASH, ENGINE_START and WIND the positional ones, and
  * SoundMgr_isUiClass singles out UI. */
 enum SndClass {
