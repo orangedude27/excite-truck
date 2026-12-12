@@ -328,7 +328,7 @@ extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
@@ -3611,9 +3611,9 @@ extern "C" s32 getEntryInfo(void *arg0) {
     local.value8 = 0;
     index = 0;
     if ((M2C_FIELD(arg0, u32 *, 0x14) & 1) == 1) {
-        result = fn_800A4E80(local.path, (s32)(object + 0x1C), 1);
+        result = initPathStringRange(local.path, (s32)(object + 0x1C), 1);
     } else {
-        result = fn_800A4E80(local.path, (s32)(object + 0x444), 2);
+        result = initPathStringRange(local.path, (s32)(object + 0x444), 2);
     }
     if (result != 0) {
         return result;
@@ -12299,7 +12299,7 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
         VF_LAST_ERROR = VF_ERR_BAD_REQUEST;
         return 0;
     }
-    result = fn_800A4E80(pathRange, path, 1);
+    result = initPathStringRange(pathRange, path, 1);
     if (result == 0) {
         result = ((s32 (*)(void *, s32, s32 *))VFiPFOpen)(pathRange, mode, &handle);
     } else {
@@ -12325,15 +12325,15 @@ extern "C" void fn_800B75EC(OSAlarm *alarm, OSContext *ctx) {
     vfStatusToMask((s32)((void *(*)(void *))vfSeekFile)(alarm));
 }
 
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" s32 openFileByPath(void *, s32, s32);
-/* Opens a file/path handle with fn_800A4E80 (mode 1) and, on success, performs
+/* Opens a file/path handle with initPathStringRange (mode 1) and, on success, performs
  * an additional setup/operation via openFileByPath on the local handle; on failure
  * stores the error code in vfManagerBlock's field at offset 0x40, then finalizes
  * via vfStatusToMask. */
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     s32 handle;
-    s32 result = fn_800A4E80(&handle, (s32)path, 1);
+    s32 result = initPathStringRange(&handle, (s32)path, 1);
     if (result == 0) {
         openFileByPath(&handle, arg1, arg2);
     } else {
@@ -26503,7 +26503,7 @@ extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused) {
 
 /* Initialize a path/string range object with begin/end pointers for a byte (1)
  * or wide-char (2) string, and record the selected mode. Returns 0. */
-extern "C" s32 fn_800A4E80(void *rangeObj, s32 stringPtr, u32 mode) {
+extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode) {
     if (mode == 1) {
         *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
         *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + fn_800A4A8C(stringPtr));

@@ -328,7 +328,7 @@ extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
@@ -3709,9 +3709,9 @@ extern "C" s32 getEntryInfo(void *arg0) {
     local.value8 = 0;
     index = 0;
     if ((M2C_FIELD(arg0, u32 *, 0x14) & 1) == 1) {
-        result = fn_800A4E80(local.path, (s32)(object + 0x1C), 1);
+        result = initPathStringRange(local.path, (s32)(object + 0x1C), 1);
     } else {
-        result = fn_800A4E80(local.path, (s32)(object + 0x444), 2);
+        result = initPathStringRange(local.path, (s32)(object + 0x444), 2);
     }
     if (result != 0) {
         return result;
@@ -5303,7 +5303,7 @@ extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file);
 
 extern "C" s32 vfSeekFile(void *, u32, s32);
 
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" s32 openFileByPath(void *, s32, s32);
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2);
 
@@ -8808,7 +8808,7 @@ extern "C" s32 fn_800A4D74(void *pathName, u32 selector);
 extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused);
 
 
-extern "C" s32 fn_800A4E80(void *rangeObj, s32 stringPtr, u32 mode);
+extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode);
 
 
 extern "C" u16 fn_800A4F08(void *arg0);

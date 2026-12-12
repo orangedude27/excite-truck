@@ -278,7 +278,7 @@ extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
@@ -2637,7 +2637,7 @@ extern "C" s32 fn_800B75C4(s32 buffer, s32 size, s32 count, s32 file);
 
 extern "C" s32 vfSeekFile(void *, u32, s32);
 
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" s32 openFileByPath(void *, s32, s32);
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2);
 
@@ -6359,7 +6359,7 @@ extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused) {
 
 /* Initialize a path/string range object with begin/end pointers for a byte (1)
  * or wide-char (2) string, and record the selected mode. Returns 0. */
-extern "C" s32 fn_800A4E80(void *rangeObj, s32 stringPtr, u32 mode) {
+extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode) {
     if (mode == 1) {
         *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
         *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + fn_800A4A8C(stringPtr));

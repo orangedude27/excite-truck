@@ -278,7 +278,7 @@ extern "C" s16 parseNumericPathToken(void *, u32, u32);
 extern "C" u8 lbl_80559210, lbl_80559214, lbl_80559230, lbl_80559231;
 extern "C" u16 VFiPFPATH_readNextChar(void *, s32);
 extern "C" u32 VFiPFPATH_DoMatchFileNameWithPattern(u16, s32 *, u16, s32 *, s32);
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" void fn_800A4D4C(void *, void *);
 extern "C" s32 fn_800AF530(void *, void *, s32, s32);
 extern "C" char *strCopyBytes(char *, char *);
@@ -2751,7 +2751,7 @@ extern "C" s32 VFipf2_fopen(s32 path, s32 modeStr) {
         VF_LAST_ERROR = VF_ERR_BAD_REQUEST;
         return 0;
     }
-    result = fn_800A4E80(pathRange, path, 1);
+    result = initPathStringRange(pathRange, path, 1);
     if (result == 0) {
         result = ((s32 (*)(void *, s32, s32 *))VFiPFOpen)(pathRange, mode, &handle);
     } else {
@@ -2777,15 +2777,15 @@ extern "C" void fn_800B75EC(OSAlarm *alarm, OSContext *ctx) {
     vfStatusToMask((s32)((void *(*)(void *))vfSeekFile)(alarm));
 }
 
-extern "C" s32 fn_800A4E80(void *, s32, u32);
+extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" s32 openFileByPath(void *, s32, s32);
-/* Opens a file/path handle with fn_800A4E80 (mode 1) and, on success, performs
+/* Opens a file/path handle with initPathStringRange (mode 1) and, on success, performs
  * an additional setup/operation via openFileByPath on the local handle; on failure
  * stores the error code in vfManagerBlock's field at offset 0x40, then finalizes
  * via vfStatusToMask. */
 extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
     s32 handle;
-    s32 result = fn_800A4E80(&handle, (s32)path, 1);
+    s32 result = initPathStringRange(&handle, (s32)path, 1);
     if (result == 0) {
         openFileByPath(&handle, arg1, arg2);
     } else {
@@ -12934,7 +12934,7 @@ extern "C" s32 fn_800A4D74(void *pathName, u32 selector);
 extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused);
 
 
-extern "C" s32 fn_800A4E80(void *rangeObj, s32 stringPtr, u32 mode);
+extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode);
 
 
 extern "C" u16 fn_800A4F08(void *arg0);
