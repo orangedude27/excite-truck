@@ -14,7 +14,7 @@ extern void registerIdentCallback(void *);
 extern s32 getValueFile(const char *);
 extern void memset(void *, s32, u32);
 extern void statSectionCallback(s32);
-extern void fn_8001D728(s32, s32);
+extern void statIdentityCallback(s32, s32);
 
 extern void *gStatConfigManager;
 
@@ -936,7 +936,7 @@ void initStatSaveSystem(void) {
     }
     gStatArchiveDesc = descriptor;
     MemcardRegisterChunk(0x53746174, 7, STAT_BUFFER, STAT_BUFFER_SIZE, statSectionCallback);
-    registerIdentCallback(fn_8001D728);
+    registerIdentCallback(statIdentityCallback);
     gStatConfigManager = (void *)getValueFile(strings + 0x390);
     STAT_FIRST_LOAD = 1;
 }
@@ -1487,7 +1487,7 @@ extern const char lbl_802FDB04[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Stats_onIdentityEvent: identity callback (registered via registerIdentCallback) that zeroes a player slot's statistics buffer and record count when event 0 (cleared) arrives. */
-void fn_8001D728(s32 slot, s32 event) {
+void statIdentityCallback(s32 slot, s32 event) {
 #define Debug_printf Abend_Log
 #define sStatsIdentityClearedFmt lbl_802FDB04
     switch (event) {
