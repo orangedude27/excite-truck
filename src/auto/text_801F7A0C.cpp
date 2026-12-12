@@ -2361,14 +2361,13 @@ struct BatchedGob {
 }
 
 #pragma scheduling on
-/* Walk the staticGobList node list and trigger MRModel_SubmitInstanceAt for active, unblocked nodes. */
-extern "C" void submitStaticGobModels(void) {
-    void *node = staticGobList;
+/* submitStaticGobModels - walk the staticGobList node list and submit each active, non-batched GOB node's model for plain drawing (view-culled). */ extern "C" void submitStaticGobModels(void) {
+    StaticGob *node = (StaticGob *)staticGobList;
     while (node != 0) {
-        if (*((u8 *)node + 0x41) == 0 && *((u8 *)node + 0x40) != 0 && fn_801F7A0C() != 0) {
-            MRModel_SubmitInstanceAt(*(s32 *)node, *(void **)((u8 *)node + 0x34) ? *(void **)((u8 *)node + 0x34) : (u8 *)node + 4, -1, -0xF);
+        if (node->flag41 == 0 && node->flag40 != 0 && fn_801F7A0C() != 0) {
+            MRModel_SubmitInstanceAt(node->modelId, node->worldOverride != 0 ? node->worldOverride : node->world, -1, GOB_GROUP_MASK);
         }
-        node = *(void **)((u8 *)node + 0x44);
+        node = node->next;
     }
 }
 #pragma dont_inline reset
