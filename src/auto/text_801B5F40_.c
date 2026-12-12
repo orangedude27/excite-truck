@@ -178,7 +178,7 @@ void pushOntoPhobList(void **head, s32 value) {
 #pragma dont_inline on
 /* Remove the first node storing value from a PhobList and recycle the node onto
  * the free list; log "PhobList: removing unknown phob" if no node matched. */
-void fn_801B6428(void **head, void *value) {
+void removeFromPhobList(void **head, void *value) {
     PhobNode *node = *head;
     PhobNode *prev;
     PhobNode *cur;

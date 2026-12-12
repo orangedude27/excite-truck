@@ -3,7 +3,7 @@
 
 extern float lbl_80561BA8;
 extern void *memset(void *, int, unsigned int);
-extern void fn_801B6428(unsigned int, void *);
+extern void removeFromPhobList(unsigned int, void *);
 extern void fn_801AE158(void *);
 extern int lbl_8055E490;
 extern int lbl_8055E488;
@@ -102,7 +102,7 @@ void resetObjectFully(void *object) {
         *(struct Block *)((char *)phob + 0xF4);
 
     if (oldPhobList != 0)
-        fn_801B6428((unsigned int)oldPhobList, phob);
+        removeFromPhobList((unsigned int)oldPhobList, phob);
 
     node = *(void **)((char *)phob + 0xD0);
     *(int *)((char *)phob + 0x184) = 0;
@@ -1057,7 +1057,7 @@ void setNodeTransformAndVectors(void *obj, u32 *matrix, f32 *vecA, f32 *vecB, u3
 }
 
 extern unsigned int getPhobList(void *, float);
-extern void fn_801B6428(unsigned int, void *);
+extern void removeFromPhobList(unsigned int, void *);
 extern void pushOntoPhobList(unsigned int, void *);
 /* Relinks this phob (physics object) in the world's phoblist grid: asks which
  * list covers it now - the 100x100 grid of 20-unit XZ cells for its world
@@ -1077,7 +1077,7 @@ void relinkPhobList(void *phob) {
     unsigned int list = getPhobList(self->position, self->boundRadius);
     unsigned int oldList = self->phobList;
     if (list != oldList) {
-        if (oldList != 0) fn_801B6428(oldList, phob);
+        if (oldList != 0) removeFromPhobList(oldList, phob);
         self->phobList = list;
         if (list != 0) pushOntoPhobList(list, phob);
     }
