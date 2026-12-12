@@ -3883,7 +3883,7 @@ extern "C" void fn_801D88AC(void *obj) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Resets a SurfaceChange_ASE action (state +0x18 = 1) and clears the override (-1) on each registered target in +0x24. */
-extern "C" void clearSurfaceChangeOverrides(void *surfaceChange) {
+/* Reset a SurfaceChange_ASE action (state +0x18 = 1) and clear the override (-1) on each registered target. */ extern "C" void clearSurfaceChangeOverrides(void *surfaceChange) {
     struct SurfaceTarget {
         virtual void v0();
         virtual void v1();
