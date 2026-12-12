@@ -1390,7 +1390,7 @@ extern "C" void fn_801584C4(void **outTable) {
 
 #pragma use_lmw_stmw off
 /* Notify every registered listener in lbl_8042FD34 by calling vtable slot 0 (+0x8). */
-extern "C" void fn_801584D4(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void notifyBonusListeners(s32 arg0, s32 arg1, s32 arg2) {
     struct Dummy {
         virtual void f0(s32, s32, s32);
     };
@@ -3179,7 +3179,7 @@ struct ArrayTracker {
     }
     *(f32*)(arg0->mData+offset+12)+=value;                          // record.total
     s32 index=tracker->getIndex();
-    ((void(*)(s32,s32,s32))fn_801584D4)(tracker->GetType(),arg0->m4,index);  // (category, type, record) to each listener
+    ((void(*)(s32,s32,s32))notifyBonusListeners)(tracker->GetType(),arg0->m4,index);  // (category, type, record) to each listener
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*arg1)<=BONUS_EPSILON[0]))
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
 }
@@ -3230,7 +3230,7 @@ extern "C" s32 lbl_8055A05C[1];
     }
     *(f32*)(arg0->mData+offset+12)+=value;                          // record.total
     s32 index=tracker->getIndex();
-    ((void(*)(s32,s32,s32))fn_801584D4)(tracker->GetType(),arg0->m4,index);  // (category, type, record) to each listener
+    ((void(*)(s32,s32,s32))notifyBonusListeners)(tracker->GetType(),arg0->m4,index);  // (category, type, record) to each listener
     s32 queued=*(s32*)((u8*)arg0+0x26c)*BONUS_QUEUED_STEP;          // events queued since the last frame
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*arg1)<=BONUS_EPSILON[0])) {
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT2_FMT,tracker->getCount(),queued);
@@ -3560,7 +3560,7 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
     }
     *(f32*)(arg0->mData+offset+12)+=value;                          // record.total
     s32 index=tracker->getIndex();
-    ((void(*)(s32,s32,s32))fn_801584D4)(tracker->GetType(),arg0->m4,index);
+    ((void(*)(s32,s32,s32))notifyBonusListeners)(tracker->GetType(),arg0->m4,index);
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*scoreVal)<=BONUS_EPSILON[0]))
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
     if (*(BonusDisplay**)((u8*)arg0+0x248) && !((f32)__fabs(*scoreVal)<=BONUS_EPSILON[0]))
@@ -4149,7 +4149,7 @@ extern "C" void scoreBonusValueBase(Unk801577F0* trackerObj, f32* scoreVal) {
     }
     *(f32*)(trackerObj->mData+offset+12)+=value;                          // record.total
     s32 index=tracker->getIndex();
-    ((void(*)(s32,s32,s32))fn_801584D4)(tracker->GetType(),trackerObj->m4,index);  // (category, type, record) to each listener
+    ((void(*)(s32,s32,s32))notifyBonusListeners)(tracker->GetType(),trackerObj->m4,index);  // (category, type, record) to each listener
 }
 #pragma pop
 
