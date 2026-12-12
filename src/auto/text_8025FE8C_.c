@@ -498,19 +498,18 @@ typedef struct {
 #define SELECTOR_ITEM_VTABLE lbl_80345EA0
 #pragma push
 #pragma small_data off
-/* Deleting destructor of one challenge-selector item row -- slot 0x8 of its
- * vtable, which the screen's cleanup loop calls as destroy(1).  It drops the
- * two resources the row was built with (the gArt animation and the gText font)
- * and then frees the row itself when the delete flag is set. */
+/* SelectorItem_deletingDestructor - deleting destructor of one challenge-selector item row (slot 0x8 of SELECTOR_ITEM_VTABLE, called as destroy(1) by the screen loop's cleanup): drop the two resources the row was built with (the gArt animation set and the gText font block), then free the row itself when deleteFlag is set. */
 void *SelectorItem_deletingDestructor(SelectorItem *item, s32 deleteFlag) {
     if (item != 0) {
-        *(void **)item = &SELECTOR_ITEM_VTABLE;
+        item->vtable = &SELECTOR_ITEM_VTABLE;
         /* releaseArtSet only reads its first argument; the vtable is what the
          * store above leaves in the second register. */
         releaseArtSet((s32)item->art, (s32 *)&SELECTOR_ITEM_VTABLE);
         item->art = 0;
         releaseFontBlock((s32)item->font);
         item->font = 0;
+        /* fn_80128668 has an unprototyped declaration in the shared headers, so it
+         * is called through this cast (the free-the-row step). */
         if (deleteFlag > 0) ((void (*)(void *))fn_80128668)(item);
     }
     return item;
