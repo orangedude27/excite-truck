@@ -90,7 +90,7 @@ extern void fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
 extern void destroyResourceContainer();
 extern void *memset(void *, int, unsigned int);
-extern unsigned char lbl_8055E32C;
+extern unsigned char gAutomationList;
 extern float lbl_805618F0;
 #define FRAME_TIME_STEP lbl_805618F0 /* ~0.0167s, one 60 Hz frame */
 extern float gameClock;
@@ -583,12 +583,12 @@ void fn_801663C8(int count, const void *records, const void *config)
     *((int *) (((char *) holder) + 4)) = 0;
     *((void **) (((char *) holder) + 12)) = array;
   }
-  *((void **) (&lbl_8055E32C)) = holder;
+  *((void **) (&gAutomationList)) = holder;
   *((int *) (((char *) holder) + 4)) = 0;
   for (i = 0; i < count; i++)
   {
     int type = ((Record *) records)[i].type;
-    Holder *h = (0, *((Holder **) (&lbl_8055E32C)));
+    Holder *h = (0, *((Holder **) (&gAutomationList)));
     Entry *p = &h->entries[h->used++];
     p->id = i;
     p->flag = (signed char) (type == 0x50);
@@ -643,7 +643,7 @@ int fn_801667F0(void) {
 }
 
 /* Frees and clears the global resources tracked by lbl_8055E334 and
- * lbl_8055E32C, releasing any embedded buffer before freeing the object. */
+ * gAutomationList, releasing any embedded buffer before freeing the object. */
 void shutdownAutomationSystem(void) {
     int temp_r3;
     void *temp_r31;
@@ -652,7 +652,7 @@ void shutdownAutomationSystem(void) {
         destroyResourceContainer(*(void **)&lbl_8055E334);
         *(void **)&lbl_8055E334 = 0;
     }
-    temp_r31 = *(void **)&lbl_8055E32C;
+    temp_r31 = *(void **)&gAutomationList;
     if (temp_r31 != 0) {
         temp_r3 = *(int *)((char *)temp_r31 + 0xC);
         if (temp_r3 != 0) {
@@ -665,7 +665,7 @@ void shutdownAutomationSystem(void) {
         }
         fn_80128668(temp_r31);
     }
-    *(void **)&lbl_8055E32C = 0;
+    *(void **)&gAutomationList = 0;
 }
 
 extern float lbl_805618A0, lbl_805618D0, lbl_805618E4, lbl_805618E8;
@@ -699,8 +699,8 @@ void fn_80166898(void) {
     lbl_8055E320 = zero;
     gameClock = zero;
     lbl_8055E31C = zero;
-    while (i < *(int *)((char *)*(unsigned char * volatile *)&lbl_8055E32C + 4)) {
-        holder = *(unsigned char * volatile *)&lbl_8055E32C;
+    while (i < *(int *)((char *)*(unsigned char * volatile *)&gAutomationList + 4)) {
+        holder = *(unsigned char * volatile *)&gAutomationList;
         p1 = *(unsigned char **)holder + offset;
         arg1 = lbl_805618E4;
         arg2 = lbl_805618E8;
@@ -796,9 +796,9 @@ extern "C" void fn_80166A24(void)
     {
       Abend_Log(lbl_8032FF6C);
     }
-    for (var_r28 = 0, var_r27 = 0; var_r28 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r27 += 0x88, var_r28++)
+    for (var_r28 = 0, var_r27 = 0; var_r28 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&gAutomationList)))) + 4))); var_r27 += 0x88, var_r28++)
     {
-      object = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + ((int) var_r27);
+      object = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&gAutomationList))))) + ((int) var_r27);
       time = GetRacerProgressTime((void *) ((int (*)(int)) getDeitySlot)(*((int *) object)));
       object[0x2C] = 1;
       *((float *) (object + 0x30)) = time;
@@ -810,9 +810,9 @@ extern "C" void fn_80166A24(void)
   emptyValue = lbl_805618D0;
   var_r28 = 0;
   params = (unsigned char *) (&gTuningParams);
-  for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&lbl_8055E32C)))) + 4))); var_r29 += 0x88, var_r30++)
+  for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&gAutomationList)))) + 4))); var_r29 += 0x88, var_r30++)
   {
-    temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&lbl_8055E32C))))) + var_r29;
+    temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&gAutomationList))))) + var_r29;
     object = (unsigned char *) ((int (*)(int)) getDeitySlot)(*((int *) temp_r31));
     updateEffectEntry(temp_r31, (void **) object);
     if ((*((void **) (temp_r31 + 0x58))) != 0)
@@ -1089,14 +1089,14 @@ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject
 #pragma pop
 /* RealName: Unknown_GetByte5C
  * If the global state is valid, returns the byte at offset +0x5C of the
- * arg0-th 0x88-byte entry in the array pointed to by lbl_8055E32C->items;
+ * arg0-th 0x88-byte entry in the array pointed to by gAutomationList->items;
  * otherwise returns 0. */
 unsigned char fn_801671AC(int index) {
     void *state;
     if (!((int (*)(void))fn_801667F0)()) {
         return 0;
     }
-    state = *(void **)&lbl_8055E32C;
+    state = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5C));
 }
 
@@ -1139,7 +1139,7 @@ unsigned char fn_801671AC(int index) {
     float delta;
 
     if (((int (*)(void))fn_801667F0)() != 0) {
-        record = *(void **)&lbl_8055E32C;
+        record = *(void **)&gAutomationList;
         threshold = *(float *)((char *)&gTuningParams + 0x0c) - lbl_80561900;
         offset = arg0 * 0x88;
         record = (char *)(*(void **)record) + offset;
@@ -1173,7 +1173,7 @@ unsigned char fn_801671AC(int index) {
                 delta = lbl_80561908 + f2 * lbl_8056190C;
             }
             value += delta;
-            state = *(void **)&lbl_8055E32C;
+            state = *(void **)&gAutomationList;
             *(float *)((char *)(*(void **)state) + offset + 0x74) = delta;
         } else {
             *(float *)((char *)record + 0x74) = lbl_8056189C;
@@ -1187,7 +1187,7 @@ unsigned char fn_801671AC(int index) {
 extern float lbl_805618A0, lbl_8056189C, lbl_805618D0;
 extern float lbl_805618F4, lbl_805618F8, lbl_805618FC;
 
-/* One automation entry of the effect list whose holder is lbl_8055E32C (0x88 bytes
+/* One automation entry of the effect list whose holder is gAutomationList (0x88 bytes
  * each; fn_801663C8 allocates the list, initAutomationEntry fills the fields below).
  * Only the fields read here are named. */
 typedef struct LfoEntry {
@@ -1218,7 +1218,7 @@ typedef struct LfoEntry {
     float mix, elapsed, phaseStart, period2, clock, term1, term2, lfoFrom, lfoTo, idleValue;
 
     if (((int (*)(void))fn_801667F0)()) {
-        holder = *(void **)&lbl_8055E32C;
+        holder = *(void **)&gAutomationList;
         entry = (LfoEntry *)((char *)*(void **)holder + entryIndex * 0x88);
         cycleFactor = CYCLE_FACTOR;
         clock = gameClock;
@@ -1287,7 +1287,7 @@ typedef struct LfoEntry {
 /* Returns the byte at offset 0x5D of the indexed 0x88-byte entry, or 0 if unavailable. */
 unsigned char fn_80167544(int index) {
 #define IsSystemReady fn_801667F0
-#define gSystemData lbl_8055E32C
+#define gSystemData gAutomationList
     void *base;
     if (!((int (*)(void))IsSystemReady)())
         return 0;
@@ -1302,20 +1302,20 @@ unsigned char fn_80167594(int index) {
     void *systemData;
     if (!((int (*)(void))fn_801667F0)())
         return 0;
-    systemData = *(void **)&lbl_8055E32C;
+    systemData = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)systemData + index * 0x88 + 0x5E));
 }
 
 /* RealName: Unknown_GetByte5F
  * If the global state is valid, returns the byte at offset +0x5F of the
- * arg0-th 0x88-byte entry in the array pointed to by lbl_8055E32C->items;
+ * arg0-th 0x88-byte entry in the array pointed to by gAutomationList->items;
  * otherwise returns 0. */
 unsigned char fn_801675E4(int index) {
     void *state;
     if (!((int (*)(void))fn_801667F0)()) {
         return 0;
     }
-    state = *(void **)&lbl_8055E32C;
+    state = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5F));
 }
 
@@ -1324,7 +1324,7 @@ unsigned char fn_80167634(int index) {
     void *base;
     if (!((int (*)(void))fn_801667F0)())
         return 0;
-    base = *(void **)&lbl_8055E32C;
+    base = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)base + index * 0x88 + 0x60));
 }
 
@@ -1349,10 +1349,10 @@ extern char lbl_8032FFC4[];
 }
 #pragma pop
 /* Returns whether the +0x28 float of the indexed 0x88-byte automation entry
- * (from the lbl_8055E32C effect list) is below the timing threshold at
+ * (from the gAutomationList effect list) is below the timing threshold at
  * gTuningParams+0x68. */
 int fn_80167728(int entryIndex) {
-    unsigned char **holder = *(unsigned char ***)&lbl_8055E32C;
+    unsigned char **holder = *(unsigned char ***)&gAutomationList;
     int offset = entryIndex * 0x88;
     unsigned char *items = *holder;
     return *(float *)(items + offset + 0x28) <
@@ -1376,5 +1376,5 @@ extern float gameClock;
 extern float randFloatInRange(int, float, float, float);
 extern void freeNewArrayBlock(void *);
 extern void destroyResourceContainer(void);
-extern unsigned char lbl_8055E32C;
+extern unsigned char gAutomationList;
 extern unsigned char lbl_8055E334;
