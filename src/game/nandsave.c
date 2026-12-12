@@ -24,7 +24,7 @@ extern char lbl_8055D248;
 extern char lbl_8055D250;
 extern char lbl_8034DEC4[];
 extern char lbl_8034DF00[];
-extern int lbl_80560020;
+extern int gMemcardAsyncBuffer;
 extern void MemCardShutdown(void);
 extern void removeBgCallback(void *);
 extern void freeNewArrayBlock(int);
@@ -346,7 +346,7 @@ void rmemcardCorruptReset(void) {
     }
     fn_801282F4();
     fn_801282EC(0x80);
-    lbl_80560020 = operatorNewArray(0x55730, lbl_8034DEF4);
+    gMemcardAsyncBuffer = operatorNewArray(0x55730, lbl_8034DEF4);
     fn_802E6B50();
     addBgCallback((void *)rmemcardPumpAsync, &lbl_8055D248);
     KERNEL_AddResetCallback((void *)fn_802E8C6C, &lbl_8055D250);
@@ -357,7 +357,7 @@ void rmemcardCorruptReset(void) {
  * the shared async staging buffer. */
 void NandSaveShutdown(void) {
 #define sMemCardEndOpName lbl_8034DF00
-#define sNandSaveAsyncBuffer lbl_80560020
+#define sNandSaveAsyncBuffer gMemcardAsyncBuffer
 #define removeAsyncCallback removeBgCallback
 #define memFree freeNewArrayBlock
     ((int (*)(void *, void (*)(void)))rmemcardWaitAsync)(sMemCardEndOpName, rmemcardYield);
@@ -412,7 +412,7 @@ extern int fn_802E8C6C(int);
 extern char lbl_8034DF00[];
 extern char lbl_8034DED4[];
 extern char lbl_8034DEF4[];
-extern int lbl_80560020;
+extern int gMemcardAsyncBuffer;
 extern char lbl_8055D248;
 extern char lbl_8055D250;
 extern char lbl_8034DEC4[];
@@ -459,7 +459,7 @@ u32 fn_802E8D84(void) { return 1; }
  */
 #define rmemcard_current_path   lbl_80560030
 #define rmemcard_out_of_space   lbl_8055D255
-#define rmemcard_async_buffer   lbl_80560020
+#define rmemcard_async_buffer   gMemcardAsyncBuffer
 #define rmemcard_log_strings    rmemcardLogStrings
 #define rmemcard_yield          rmemcardYield
 #define rmemcard_wait_async     rmemcardWaitAsync
@@ -907,7 +907,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #define rmemcard_log_strings  rmemcardLogStrings
 #define nandLogPrintf         Abend_Log
 #define gNandSaveInvalid      lbl_80560034
-#define rmemcard_async_buffer lbl_80560020
+#define rmemcard_async_buffer gMemcardAsyncBuffer
 #define rmemcard_async_state  lbl_80507288
 #define BANNER_RES_TAG        0x5256424E
 #define MAX_NAME_LEN          0x100
