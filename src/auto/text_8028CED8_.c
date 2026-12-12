@@ -5,7 +5,7 @@ extern unsigned char sSkidSystemActive;
 __declspec(section ".data") extern int sSkidHandlers;
 extern int sSkidHandlerCount;
 extern int sSkidSlotCount;
-extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
+extern int sSkidElements, lbl_8055F71C, lbl_8055F720;
 extern float lbl_8055F710, sSkidClipScale, sSkidWidthScale;
 extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
@@ -243,12 +243,12 @@ extern void fn_8028D49C(void);
     sSkidSlotCount = slotCount;
     recordCount = sSkidHandlerCount * slotCount;
     elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
-    lbl_8055F718 = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
+    sSkidElements = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
     lbl_8055F71C = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
     lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&sSkidSlotCount * 8, allocTags + 0x80);
 
     definition = &sSkidHandlers;
-    elementPtr = (int *)lbl_8055F718;
+    elementPtr = (int *)sSkidElements;
     recordPtr = (int *)lbl_8055F71C;
     for (defIndex = 0; defIndex < sSkidHandlerCount; defIndex++) {
         *(int **)((char *)definition + 0x14) = recordPtr;
@@ -269,18 +269,18 @@ extern void fn_8028D49C(void);
 void fn_8028D49C(void) {
 }
 
-extern int lbl_8055F718, lbl_8055F71C, lbl_8055F720;
+extern int sSkidElements, lbl_8055F71C, lbl_8055F720;
 extern int freeNewArrayBlock(int);
 void fn_8028D4A0(void) {
-    /* Release the three buffers allocated by initSkidSystemBuffers (lbl_8055F720, lbl_8055F71C, and lbl_8055F718) and clear their pointers. */
+    /* Release the three buffers allocated by initSkidSystemBuffers (lbl_8055F720, lbl_8055F71C, and sSkidElements) and clear their pointers. */
     freeNewArrayBlock(lbl_8055F720);
     lbl_8055F720 = 0;
     freeNewArrayBlock(lbl_8055F71C);
     lbl_8055F71C = 0;
-    if (lbl_8055F718 != 0) {
-        freeNewArrayBlock(lbl_8055F718 - 0x10);
+    if (sSkidElements != 0) {
+        freeNewArrayBlock(sSkidElements - 0x10);
     }
-    lbl_8055F718 = 0;
+    sSkidElements = 0;
 }
 
 extern int sSkidSlotCount;
