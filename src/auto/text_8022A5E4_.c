@@ -256,7 +256,7 @@ void fn_8022A8E4(int arg0) {
     extern void releaseImageArt(void *);
     extern void releaseArtSet(void *);
     unsigned long offset;
-    unsigned char *entry;
+    register unsigned char *entry;
     register const unsigned int *source;
     register unsigned int *destination;
     register unsigned int b, a;
@@ -876,10 +876,12 @@ check:
 #pragma scheduling reset
 #pragma dont_inline off
 extern void fn_8022BD40(int, int, int, unsigned char, float, float, float, float, float, float);
-void drawTextIntArgs(int context, int x, int y, int w, int h, int param5, int textOrSlot, int index, float scale, unsigned char flags) {
-    /* Forwards integer text/layout arguments as floats to the main text draw helper. */
-    fn_8022BD40(context, textOrSlot, index, flags,
-                (float)x, (float)y, (float)w, (float)h, (float)param5, scale);
+/* Forwards the integer text/layout arguments to the main styled-text draw helper
+   fn_8022BD40 as floats: (styleId, textOrSlot, index, flags, then x, y, depth,
+   width, height as floats and scale). */
+void drawTextIntArgs(int styleId, int x, int y, int depth, int width, int height, int textOrSlot, int index, float scale, unsigned char flags) {
+    fn_8022BD40(styleId, textOrSlot, index, flags,
+                (float)x, (float)y, (float)depth, (float)width, (float)height, scale);
 }
 
 extern void screenToCentered(float *, float *, int, int);
