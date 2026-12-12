@@ -95,20 +95,20 @@ void *fn_8012A260(void *this_, s32 flag) {
     return this_;
 }
 /* Pop and return the next free element from a fixed-size object pool, panicking if the pool is empty when it requires elements. */
-int *objectPoolAlloc(void *arg0) {
-    int *temp_r31 = *(int **)((char *)arg0 + 0x10);
-    int *temp_r3;
-    if (temp_r31 == 0) {
-        if (*((u8 *)arg0 + 4) != 0) {
-            Abend_Panic((int *)&sPanicPoolEmpty, *(int *)((char *)arg0 + 8));
+/* Pop and return the next free element from a fixed-size block pool; panic if it is empty and flagged to require elements, otherwise return null. */ int *objectPoolAlloc(void *pool) {
+    int *element = *(int **)((char *)pool + 0x10);
+    int *freeBlock;
+    if (element == 0) {
+        if (*((u8 *)pool + 4) != 0) {
+            Abend_Panic((int *)&sPanicPoolEmpty, *(int *)((char *)pool + 8));
         } else {
             return 0;
         }
     }
-    temp_r3 = *(int **)((char *)arg0 + 0x10);
-    if (temp_r3 != 0) *(int **)((char *)arg0 + 0x10) = (int *)*temp_r3;
-    *(int *)((char *)arg0 + 0x1c) += 1;
-    return temp_r31;
+    freeBlock = *(int **)((char *)pool + 0x10);
+    if (freeBlock != 0) *(int **)((char *)pool + 0x10) = (int *)*freeBlock;
+    *(int *)((char *)pool + 0x1c) += 1;
+    return element;
 }
 
 void fn_8012A364(void *pool, int *element) {
