@@ -473,19 +473,19 @@ void emitEffectEntryJittered(void *emitter, int param, float *basePos, float ang
  * indexes are the codes.  A name none of them matches is logged with
  * particleTypeNotFound and comes back as PARTICLE_TYPE_UNKNOWN.  fn_8028E654
  * stores the result as the type of the particle entry it is parsing. */
-int particleTypeCodeFromName(const char *typeName) {
-    char **list;
-    int i;
+/* Map a particle type name from the table resource onto its code (index in particleTypeNames); an unknown name panics and yields PARTICLE_TYPE_UNKNOWN. */ int particleTypeCodeFromName(const char *typeName) {
+    char **names;
+    int code;
 
-    list = particleTypeNames;
-    i = 0;
+    names = particleTypeNames;
+    code = 0;
     do {
-        if (stricmp(typeName, *list) == 0) {
-            return i;
+        if (stricmp(typeName, *names) == 0) {
+            return code;
         }
-        i++;
-        list++;
-    } while (i < PARTICLE_TYPE_COUNT);
+        code++;
+        names++;
+    } while (code < PARTICLE_TYPE_COUNT);
     Abend_Panic(particleTypeNotFound, typeName);
     return PARTICLE_TYPE_UNKNOWN;
 }
