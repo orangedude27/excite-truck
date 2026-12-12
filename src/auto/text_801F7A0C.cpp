@@ -370,7 +370,7 @@ extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
 extern const f32 lbl_80562FF4;
 /* Ensures the 3x3 basis described by the first three vectors has consistent
  * handedness: if (v0 x v1) dot v2 is negative, negates v0. */
-extern "C" void fn_801F7A14(void *basis) {
+extern "C" void fixBasisHandedness(void *basis) {
     f32 cross[3];
     ((void (*)(void *, void *, void *))PSVECCrossProduct)(basis, (u8 *)basis + 0xC, cross);
     if (PSVECDotProduct(cross, (f32 *)((u8 *)basis + 0x18)) < gZero) {
@@ -392,16 +392,16 @@ extern "C" s32 decodeEncodedRecord(void *source, s32 recordIndex, void *out, s32
     return result;
 }
 #pragma use_lmw_stmw on
-extern "C" void fn_801F7A14(void *);
+extern "C" void fixBasisHandedness(void *);
 extern "C" s32 decodeEncodedRecord(void *, s32, void *, s32);
 __declspec(section ".sdata") extern const char lbl_8055B280[];
 __declspec(section ".sdata") extern const char lbl_8055B288[];
 __declspec(section ".sdata") extern const char lbl_8055B290[];
 __declspec(section ".sdata") extern const char lbl_8055B298[];
 extern "C" s32 decodeEncodedRecord(void *, s32, void *, s32);
-extern "C" void fn_801F7A14(void *);
+extern "C" void fixBasisHandedness(void *);
 extern s32 decodeEncodedRecord(void *, s32, void *, s32);
-extern void fn_801F7A14(void *);
+extern void fixBasisHandedness(void *);
 __declspec(section ".sdata") extern const char lbl_8055B280[], lbl_8055B288[], lbl_8055B290[], lbl_8055B298[];
 #pragma use_lmw_stmw off
 extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
@@ -475,7 +475,7 @@ extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
     o[10] = d.y;
     o[11] = d.z;
   }
-  fn_801F7A14(arg0);
+  fixBasisHandedness(arg0);
 }
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80204BB4(void);
