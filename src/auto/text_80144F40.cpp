@@ -446,7 +446,7 @@ struct TextSizeEntry80145538 {
 /* Fills one on-screen text entry from a level's property set: the common
    id/x/y/justification fields by initBasicTextEntry, then the "wid"/"hit" pixel size
    and the "#rrggbb" "color" that parseColorProp parses as an integer. */
-extern "C" void initTextSizeEntry(TextSizeEntry80145538 *entry, void *propertySource) {
+/* Fills one sized on-screen text entry: id/x/y/justification by initBasicTextEntry, then the "wid"/"hit" pixel size and the parsed "#rrggbb" "color". */ extern "C" void initTextSizeEntry(TextSizeEntry80145538 *entry, void *propertySource) {
     class PropertySet {
     public:
         virtual void f0();
