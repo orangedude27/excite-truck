@@ -97,7 +97,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void freeNewArrayBlock(int);
   extern "C" void transformEffectEntryPosition(void*, void* = 0);
   extern "C" void releaseTextureRef(int);
-  extern "C" void fn_8029BDC4(void*);
+  extern "C" void spawnTorchFireEffects(void*);
   extern "C" void fn_80299544(void* = 0);
     extern "C" void tickEmitterSlotPool(void *);
     extern "C" void updateRingFires(void*);
@@ -333,7 +333,7 @@ extern "C" void fn_80298160(void) {
     float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
         fn_80298B48(lbl_8055F7C8);
-        fn_8029BDC4(gTorchFireMan);
+        spawnTorchFireEffects(gTorchFireMan);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
         if (gRingFireEffects != 0) updateRingFires(gRingFireEffects);
@@ -2633,7 +2633,7 @@ extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
 #pragma scheduling invalid_target
 /* Spawn fire effects for every active record in the TorchFireMan's fire list. */
-extern "C" void fn_8029BDC4(void* torchFireMan) {
+extern "C" void spawnTorchFireEffects(void* torchFireMan) {
     float basePos[3];
     char* fire = (char*)torchFireMan + 4;
     int index = 0;
