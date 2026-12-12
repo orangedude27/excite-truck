@@ -99,7 +99,7 @@ public:
     virtual void v4();
     virtual s32 v5(const void*);
 };
-extern "C" int lbl_8055CBB0;
+extern "C" int s_textureKey;
 extern "C" void createTrailGrassEffect(void*, s32);
 extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
@@ -605,11 +605,11 @@ extern "C" void destroyCachedTrailEffect(void) {
 }
 
 #pragma scheduling invalid_target
-/* Initialize a terrain-object instance (vtable lbl_80349B78) and load its texture/config slots by querying key "texture" (lbl_8055CBB0). */
+/* Initialize a terrain-object instance (vtable lbl_80349B78) and load its texture/config slots by querying key "texture" (s_textureKey). */
 extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
     register void *self = arg0;
     *(void **)self = lbl_80349B78;
-    s32 value = arg1->v3(&lbl_8055CBB0);
+    s32 value = arg1->v3(&s_textureKey);
     createSmallTrailDustEffect(self, value);
     createMediumTrailDustEffect(self, value);
     spawnEventDustEffect(self, value);
@@ -1151,7 +1151,7 @@ extern "C" void createLargeDustEffect(void *self, s32 value) {
 extern "C" void *fn_802A2EEC(void *effectGroup, DummyReceiver_802A3314 *receiver) {
     /* Initialize effect group vtable then create small/large trail smoke effects using receiver-provided resource. */
     *(void **)effectGroup = lbl_80349B50;
-    s32 effectRes = receiver->v3(&lbl_8055CBB0);
+    s32 effectRes = receiver->v3(&s_textureKey);
     createSmallTrailSmokeEffect(effectGroup, effectRes);
     createLargeTrailSmokeEffect(effectGroup, effectRes);
     return effectGroup;
@@ -1310,9 +1310,9 @@ extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
 #pragma scheduling invalid_target
 extern "C" void* fn_802A3314(void* object, DummyReceiver_802A3314* terrainObject) {
     /* Initializes an object with vtable lbl_80349B28: queries the terrain object's
-     * resource via lbl_8055CBB0, sets up its effect, and returns the object. */
+     * resource via s_textureKey, sets up its effect, and returns the object. */
     *(void**)object = lbl_80349B28;
-    s32 result = terrainObject->v3(&lbl_8055CBB0);
+    s32 result = terrainObject->v3(&s_textureKey);
     createTrailGrassEffect(object, result);
     return object;
 }
@@ -1432,9 +1432,9 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 textureResource) {
 extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void createSandTrailEffect(void*, s32); }
 extern "C" void* fn_802A3610(void* object, DummyReceiver_802A3314* terrainObject) {
     /* Initializes an object with vtable lbl_80349B00: queries the terrain object's
-     * resource via lbl_8055CBB0, sets up its trail-sand effect, and returns the object. */
+     * resource via s_textureKey, sets up its trail-sand effect, and returns the object. */
     *(void**)object = lbl_80349B00;
-    s32 result = terrainObject->v3(&lbl_8055CBB0);
+    s32 result = terrainObject->v3(&s_textureKey);
     createSandTrailEffect(object, result);
     return object;
 }
@@ -1565,9 +1565,9 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
 }
 
 extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
-    /* Initialize self with vtable lbl_80349AD8, query receiver for the value at lbl_8055CBB0, and set up via createWaterTrailEffect. */
+    /* Initialize self with vtable lbl_80349AD8, query receiver for the value at s_textureKey, and set up via createWaterTrailEffect. */
     *(void**)self = lbl_80349AD8;
-    s32 value = receiver->v3(&lbl_8055CBB0);
+    s32 value = receiver->v3(&s_textureKey);
     createWaterTrailEffect(self, value);
     return self;
 }
@@ -1700,7 +1700,7 @@ extern "C" void createWaterTrailEffect(void *effectGroup, s32 textureResource) {
  * key, and initialize the effect using that resource. */
 extern "C" void *fn_802A3D3C(void *self, DummyReceiver_802A3314 *receiver) {
     *(void **)self = lbl_80349AB0;
-    s32 textureResource = receiver->v3(&lbl_8055CBB0);
+    s32 textureResource = receiver->v3(&s_textureKey);
     createMudTrailEffect(self, textureResource);
     return self;
 }
