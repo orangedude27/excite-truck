@@ -935,7 +935,7 @@ void fn_801A7530(void *camera, void *blendParams) {
 
     if (*(int *)((char *)camera + 0x2610) == 0 ||
         *(unsigned char *)((char *)camera + 0x2741) != 0) {
-        one = one_f;
+        one = sOneConst;
         *(float *)((char *)blendParams + 4) = one;
         *(float *)((char *)blendParams + 8) = one;
         *(float *)((char *)blendParams + 0xC) = one;
