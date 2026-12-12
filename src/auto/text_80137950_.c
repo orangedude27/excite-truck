@@ -7,7 +7,7 @@ extern int sContextLeagueMap[4];        /* context -> league map, 4 means "not a
 extern unsigned char sLeagueTablesBuilt; /* set once the league tables have been built */
 extern int leagueNameCup;           /* "Cup" */
 extern int leagueNameTruck;           /* "Truck" */
-extern int lbl_80559C10;           /* "Dirt" */
+extern int leagueNameDirt;           /* "Dirt" */
 extern char lbl_8032BEC0[];        /* "Modified" */
 extern char lbl_8032BEE4[];        /* "AIDriver: league not set!" */
 extern char lbl_8032BECC[];        /* "driver: bad league %d" */
@@ -38,7 +38,7 @@ char *leagueNameForId(int league) {
         case 2:
             return (char *)&leagueNameTruck;
         case 0:
-            return (char *)&lbl_80559C10;
+            return (char *)&leagueNameDirt;
         default:
             badLeague = league;
             Abend_Panic(lbl_8032BECC, badLeague);
