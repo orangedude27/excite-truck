@@ -13,7 +13,7 @@ extern "C" void registerCarCallback(void*);
 extern "C" char lbl_80349408[];
 extern "C" char lbl_803494A4[];
 extern "C" char lbl_803494B8[];
-extern "C" void fn_80298AD8(void *);
+extern "C" void clearTrackNoteFlags(void *);
 extern "C" int fn_8029BA0C(void *);
 extern "C" void fn_8029BDB8(void *);
 extern "C" void fn_80299504(void *);
@@ -288,7 +288,7 @@ extern "C" void destroyRaceEffects(void) {
 
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
 extern "C" void updateEffectSubsystems(void) {
-    fn_80298AD8(gEffectSystem);
+    clearTrackNoteFlags(gEffectSystem);
     fn_8029BA0C(gBackfireMan);
     fn_8029BDB8(gTorchFireMan);
     if (gEffectDraw != 0) {
@@ -587,7 +587,7 @@ extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
     return self;
 }
 
-extern "C" void fn_80298AD8(void* arg0) {
+extern "C" void clearTrackNoteFlags(void* arg0) {
     /* Clear byte 0x19 in each 0x20-byte entry of the table pointed to by *arg0. */
     int offset = 0;
     int i = 0;
