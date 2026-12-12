@@ -9,7 +9,7 @@ extern void fn_8000D838(void *);
 extern void fn_80203F88(void);
   extern int gNumberedTextureListAtexitSlot[];
     extern int gNumberedTextureList[];
-  extern int lbl_8055ECE8;
+  extern int gTextureModuleStaticDtor;
 extern short lbl_8055ECF0;
 extern short lbl_8055ECF2;
 extern short lbl_8055ECF4;
@@ -20,10 +20,10 @@ extern int lbl_8055ECF8;
 #pragma scheduling invalid_target
 void initTextureResourceDefaults(void) {
     /* Static initializer (constructor) for the terrain/environment module:
-     * register a static destructor for lbl_8055ECE8, initialize the imap resource
+     * register a static destructor for gTextureModuleStaticDtor, initialize the imap resource
      * list gNumberedTextureList (self pointer +12, count 0, capacity 0x40) and register
      * its teardown destructor fn_80203F88. */
-    fn_8000D838(&lbl_8055ECE8);
+    fn_8000D838(&gTextureModuleStaticDtor);
     lbl_8055ECF0 = 0x100;
     lbl_8055ECF2 = 0x405;
     lbl_8055ECF4 = 0x401;
