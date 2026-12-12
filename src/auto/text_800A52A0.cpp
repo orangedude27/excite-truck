@@ -8937,10 +8937,13 @@ extern "C" s32 openVolumeDevice(void *volume) {
 
 #pragma dont_inline on
 extern "C" s32 closeVolumeDevice(void *volume) {
-    /* Issue the volume device's status/init step; on a retriable device failure
-       cache the device error and ask the caller to retry. */
+    /* Close a volume's device: drop its media-change callbacks, release the
+       device, and on a retriable device failure cache the device's error code in
+       the VF instance and the volume and answer VF_ERR_DEVICE_RETRY so the caller
+       can retry.  This is the counterpart of openVolumeDevice. */
     s32 status;
-    s32 devErr;
+    s32 deviceError;
+
     if (clearDeviceCallbacks(*(void **)((u8 *)volume + 0x1FBC)) == 0)
         goto continue_check;
     return -1;
@@ -8948,18 +8951,17 @@ continue_check:
     status = fn_800A7610(*(void **)((u8 *)volume + 0x1FBC));
     if (status == 0)
         goto done;
-    if (status != 21)
+    if (status != VF_DEV_FAILED)
         goto error;
-    devErr = getDeviceValue(*(void **)((u8 *)volume + 0x1FBC));
-    *(s32 *)((u8 *)vfManagerBlock + 0x44) = devErr;
-    *(s32 *)((u8 *)volume + 0x1F84) = devErr;
-    return 0x1000;
+    deviceError = getDeviceValue(*(void **)((u8 *)volume + 0x1FBC));
+    VF_LAST_DEVICE_ERROR = deviceError;
+    *(s32 *)((u8 *)volume + 0x1F84) = deviceError;
+    return VF_ERR_DEVICE_RETRY;
 error:
     return -1;
 done:
     return 0;
 }
-
 extern "C" s32 openDeviceForMount(void *);
 extern "C" s32 fn_800A71E0(s32, void *);
 extern "C" s32 fn_800A5AE4(void *, void *);
