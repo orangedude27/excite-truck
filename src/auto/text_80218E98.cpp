@@ -10629,7 +10629,7 @@ extern "C" void *lbl_8033E770[];
  * loaded -- the bar (vscroll/hscroll.img) at +0x248 and the thumb
  * (vthumb/hthumb.img) at +0x24C -- run the base Widget destructor, and free the
  * widget when deletingFlag > 0. */
-extern "C" void *fn_8022A054(void *self, s32 deletingFlag) {
+extern "C" void *destroyScrollBarWidget(void *self, s32 deletingFlag) {
     /* the scroll bar widget built by initPanelWidget; mode 0 is the vertical bar */
     struct ScrollBarWidget {
         void *vtable;     /* +0x00 */
