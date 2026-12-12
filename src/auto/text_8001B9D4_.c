@@ -677,18 +677,18 @@ done:
 #pragma pop
 void fn_8001C4D4(void) {
     /* No-op lock/unlock hook at the base of the statistics code's lock-hook
-     * chain (fn_8001C4DC -> fn_8001C4D8 -> here); locking is compiled out of
+     * chain (statLockHook -> fn_8001C4D8 -> here); locking is compiled out of
      * this build, so it simply returns. */
 }
 
 void fn_8001C4D8(void) {
-    /* Middle link of the statistics lock-hook chain (fn_8001C4DC -> here ->
+    /* Middle link of the statistics lock-hook chain (statLockHook -> here ->
      * fn_8001C4D4): forwards to the no-op base hook; locking is compiled out. */
     fn_8001C4D4();
     __builtin_unreachable();
 }
 
-void fn_8001C4DC(void) {
+void statLockHook(void) {
     /* Top of the statistics lock-hook chain: forwards down to fn_8001C4D8,
      * which reaches the no-op base hook; locking is compiled out of this build. */
     fn_8001C4D8();
@@ -1084,7 +1084,7 @@ s32 getStatCounterValue(s32 slot, s32 key, s32 name, s32 counterIdx, s32 default
     struct StatCountedRecord *record;
     struct StatCounter *counter;
 
-    fn_8001C4DC(); /* the stat code's lock hook, an empty stub in this build */
+    statLockHook(); /* the stat code's lock hook, an empty stub in this build */
     record = ((struct StatCountedRecord *(*)(s32, s32, s32))findStatRecord)(slot, key, name);
     if (record == 0) {
         goto fallback;
