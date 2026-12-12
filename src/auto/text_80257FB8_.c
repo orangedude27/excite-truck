@@ -8,7 +8,7 @@ extern int countChallengeElements(void);
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int fn_80257FB8(void) {
+int findTutorialContestIndex(void) {
     /* Return the tutorial contest index at which the running total of "challenge"
      * elements reaches the configured tutorial level, or 0 if it never does. */
     int tutorialLevel = getTutorialLevel();
@@ -104,13 +104,13 @@ extern void updateChallengeProgressUI(void);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-#pragma dont_inline fn_80257FB8
+#pragma dont_inline findTutorialContestIndex
 void fn_8025812C(void) {
     MenuArgs args;
     int result, previous, current;
     MenuHeader hdr, ftr;
 
-    lbl_8055F368 = fn_80257FB8();
+    lbl_8055F368 = findTutorialContestIndex();
     current = getCurrentIdentSlot();
     if (((int *)&gSavedMenuIndex)[1] != current) {
         int old = *(volatile int *)&lbl_8055F368;
@@ -168,10 +168,10 @@ void fn_8025812C(void) {
 
     do {
         result = runDescriptorUiFlow(&args.header, -999, -999, 1);
-        previous = fn_80257FB8();
+        previous = findTutorialContestIndex();
         if (result != -1) {
             fn_80161F10(result);
-            current = fn_80257FB8();
+            current = findTutorialContestIndex();
             if (current != previous) gSavedMenuIndex = current;
         }
     } while (result != -1);
