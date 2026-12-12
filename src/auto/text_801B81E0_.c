@@ -424,7 +424,7 @@ extern "C" void fn_801B8610(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" int fn_801B8630(int arg0, int arg1, int arg2) {
     /* Forwards three arguments to vtable slot 0xA0 of the global UI/game object
-     * (gArenaMaster), returning 1 immediately if fn_80161BDC indicates blocked. */
+     * (gArenaMaster), returning 1 immediately if queryContestEntryHandle indicates blocked. */
     struct Dummy_801B8630 {
         virtual void d0();
         virtual void d1();
@@ -466,8 +466,8 @@ extern "C" int fn_801B8630(int arg0, int arg1, int arg2) {
         virtual void d37();
         virtual int call(int, int, int);
     };
-    extern int fn_80161BDC(void);
-    if (fn_80161BDC() != 0) return 1;
+    extern int queryContestEntryHandle(void);
+    if (queryContestEntryHandle() != 0) return 1;
     return ((Dummy_801B8630 *)gArenaMaster)->call(arg0, arg1, arg2);
 }
 /* Forwards an object to virtual slot f41 of the current arena-event master object. */

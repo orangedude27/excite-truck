@@ -1118,8 +1118,8 @@ extern "C" int fn_80161BB8(void) {
     return 0;
 }
 #pragma cplusplus on
-#define ChallengeSubTask_Call fn_80161BDC /* forward a request to the active challenge sub-task */
-extern "C" s32 fn_80161BDC(s32 arg0, s32 arg1, s32 arg2) {
+#define ChallengeSubTask_Call queryContestEntryHandle /* forward a request to the active challenge sub-task */
+extern "C" s32 queryContestEntryHandle(s32 arg0, s32 arg1, s32 arg2) {
     /* Forward three arguments to the active challenge sub-task's virtual at vtable+0x3C and return
        its result (non-zero means the sub-task handled/blocked the request); 0 if none is active. */
     struct ChallengeSubTask {
