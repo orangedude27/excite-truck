@@ -357,8 +357,10 @@ void fn_8023BEB8(s32 contextId, s32 index, s32 param) {
 
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* Find the index whose entry (via getEventContestEntry) matches targetId by scanning downward from the count at offset 0x70, then pass context id, found index (-1 if none), and param to fn_8023BEB8. */
-void MSingle_DoEventForTarget(s32 targetId, s32 param) {
+/* Find the contest entry whose event id matches eventId (scanning the event's
+ * contest slots downward from the count at +0x70) and run that event, leaving
+ * the result in resultBuffer; index -1 (the event default) if none matches. */
+void MSingle_DoEventForTarget(s32 eventId, s32 resultBuffer) {
     s32 contextId;
     s32 foundIndex;
     s32 index;
@@ -368,14 +370,14 @@ void MSingle_DoEventForTarget(s32 targetId, s32 param) {
     index = *(s32 *)((u8 *)getEveRecord(contextId) + 0x70);
     goto check;
 body:
-    if (targetId == *getEventContestEntry(contextId, index)) {
+    if (eventId == *getEventContestEntry(contextId, index)) {
         foundIndex = index;
     }
 check:
     if (index-- > 0) {
         goto body;
     }
-    fn_8023BEB8(contextId, foundIndex, param);
+    fn_8023BEB8(contextId, foundIndex, resultBuffer);
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
