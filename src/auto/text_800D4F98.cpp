@@ -594,7 +594,7 @@ extern "C" void markEntryBusyAndNotify(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
-extern "C" s32 lbl_8055DD2C;
+extern "C" s32 s_nandInitialized;
 struct IosDevice;
 extern "C" s32 fn_800BBEA4(IosDevice *, s32, s32 *, s32);
 extern "C" s32 NANDInit(void);
@@ -2787,7 +2787,7 @@ extern "C" u8 lbl_80405D58[];
 #pragma dont_inline reset
 
 extern "C" u8 lbl_802F31F8[];
-extern "C" s32 lbl_8055DD2C;
+extern "C" s32 s_nandInitialized;
 extern "C" s32 NANDInit(void);
 extern "C" s32 NANDGetCurrentDir(char *);
 extern "C" const char lbl_8031B190[];

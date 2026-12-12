@@ -644,7 +644,7 @@ extern "C" void markEntryBusyAndNotify(s32);
 extern "C" s32 sdLibHeap;
 extern "C" u32 sdCardStatus;
 extern "C" u8 VFiPFSD_state[];
-extern "C" s32 lbl_8055DD2C;
+extern "C" s32 s_nandInitialized;
 struct IosDevice;
 extern "C" s32 fn_800BBEA4(IosDevice *, s32, s32 *, s32);
 extern "C" s32 NANDInit(void);
@@ -13165,10 +13165,10 @@ extern "C" s32 buildFATBootSector(void *fileState, u8 *bootSector, s32 *fatType,
 extern "C" s32 nandInitOnceAndSubmitEntry(s32 context) {
     /* Initialize NAND once and capture the current directory, then register the given context; returns 0 on success or a negative error. */
     if (!context) return -0x14;
-    if (!lbl_8055DD2C) {
+    if (!s_nandInitialized) {
         if (NANDInit()) return -0x15;
         if (NANDGetCurrentDir((char *)&lbl_80405D18)) return -0x15;
-        ++lbl_8055DD2C;
+        ++s_nandInitialized;
     }
     markEntryBusyAndNotify(context);
     return 0;
@@ -13507,7 +13507,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
 #pragma dont_inline reset
 
 extern "C" u8 lbl_802F31F8[];
-extern "C" s32 lbl_8055DD2C;
+extern "C" s32 s_nandInitialized;
 extern "C" s32 NANDInit(void);
 extern "C" s32 NANDGetCurrentDir(char *);
 extern "C" const char lbl_8031B190[];
