@@ -144,14 +144,14 @@ extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
 extern void freeNewArrayBlock(int);
 /* Look up an anchor style name in sAnchorStyleNames (5 entries); return 1-based index on match, or 0 after logging "mesh: invalid anchor style %s". */
-int getAnchorStyleIndex(const char *styleName) {
-    unsigned int index;
-    index = 0;
-    while (5 > index) {
-        if (stricmp(styleName, sAnchorStyleNames[index]) == 0) {
-            return index + 1;
+/* Look up an anchor style name in the 5-entry anchor style table; return its 1-based index, or panic with "mesh: invalid anchor style %s" when unknown. */ int getAnchorStyleIndex(const char *styleName) {
+    unsigned int styleIndex;
+    styleIndex = 0;
+    while (5 > styleIndex) {
+        if (stricmp(styleName, sAnchorStyleNames[styleIndex]) == 0) {
+            return styleIndex + 1;
         }
-        index++;
+        styleIndex++;
     }
     Abend_Panic(sInvalidAnchorStyleMsg, styleName);
     return 0;
