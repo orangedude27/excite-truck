@@ -102,7 +102,7 @@ extern s32 sSelectedSlot;
 extern char sConsoleTextActive;
 extern u8 sDebugTimelineFlag;
 extern u8 sSampleMusicFlag;
-extern u8 *lbl_8055E86C;
+extern u8 *sDebugMenuTable;
 extern s32 lbl_8055E870;
 extern char lbl_80337474[];
 extern char lbl_80438464[];
@@ -2612,9 +2612,9 @@ void fn_801C855C(void)
   void *cb0 = (void *) fn_801C6CB0;
   void *temp;
   root = (void *) operatorNewArray(0x210, &lbl_8055AA70);
-  lbl_8055E86C = root;
+  sDebugMenuTable = root;
   memset(root, 0, 0x210);
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x4))[0] = (void *) (base + 0x5a0);
   temp = (void *) (base + 0x5b4);
   *((s32 *) (((char *) root) + 0x8)) = 0xb;
@@ -2674,7 +2674,7 @@ void fn_801C855C(void)
   items[10].callback = cb0;
   items[10].id = 0x9;
   items[10].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x94))[0] = (void *) (base + 0x680);
   *((s32 *) (((char *) root) + 0x98)) = 0x3;
   items = (struct Entry *) operatorNewArray(0x30, &lbl_8055AA78);
@@ -2693,7 +2693,7 @@ void fn_801C855C(void)
   items[2].callback = cb0;
   items[2].id = 0x0;
   items[2].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0xa4))[0] = (void *) (base + 0x6a0);
   *((s32 *) (((char *) root) + 0xa8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2707,7 +2707,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7374;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x84))[0] = (void *) (base + 0x6b0);
   *((s32 *) (((char *) root) + 0x88)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2721,7 +2721,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) loadSelectedInterludeFile;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0xc4))[0] = (void *) (base + 0x6cc);
   *((s32 *) (((char *) root) + 0xc8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2735,7 +2735,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7374;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x14))[0] = (void *) (base + 0x6ec);
   *((s32 *) (((char *) root) + 0x18)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2749,7 +2749,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7374;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x34))[0] = (void *) (&lbl_8055AA90);
   *((s32 *) (((char *) root) + 0x38)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2763,7 +2763,7 @@ void fn_801C855C(void)
   items[1].callback = cb0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x24))[0] = (void *) (base + 0x71c);
   *((s32 *) (((char *) root) + 0x28)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2777,7 +2777,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7288;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x204))[0] = (void *) (base + 0x750);
   *((s32 *) (((char *) root) + 0x208)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2791,7 +2791,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7288;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x44))[0] = (void *) (base + 0x774);
   *((s32 *) (((char *) root) + 0x48)) = 0x7;
   items = (struct Entry *) operatorNewArray(0x70, &lbl_8055AA78);
@@ -2830,7 +2830,7 @@ void fn_801C855C(void)
   items[6].callback = cb0;
   items[6].id = 0x0;
   items[6].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x1f4))[0] = (void *) (base + 0x7ac);
   *((s32 *) (((char *) root) + 0x1f8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2844,7 +2844,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7374;
   items[1].id = 0x4;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x54))[0] = (void *) (base + 0x7c8);
   *((s32 *) (((char *) root) + 0x58)) = 0x3;
   items = (struct Entry *) operatorNewArray(0x30, &lbl_8055AA78);
@@ -2863,7 +2863,7 @@ void fn_801C855C(void)
   items[2].callback = (void *) fn_801C7BA0;
   items[2].id = 0x0;
   items[2].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0xd4))[0] = (void *) (&lbl_8055AAB0);
   *((s32 *) (((char *) root) + 0xd8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2877,7 +2877,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0xe4))[0] = (void *) (base + 0x804);
   *((s32 *) (((char *) root) + 0xe8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2891,7 +2891,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0xf4))[0] = (void *) (base + 0x814);
   *((s32 *) (((char *) root) + 0xf8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2905,7 +2905,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x104))[0] = (void *) (base + 0x820);
   *((s32 *) (((char *) root) + 0x108)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2919,7 +2919,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x114))[0] = (void *) (base + 0x830);
   *((s32 *) (((char *) root) + 0x118)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2933,7 +2933,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x124))[0] = (void *) (base + 0x840);
   *((s32 *) (((char *) root) + 0x128)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2947,7 +2947,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x134))[0] = (void *) (base + 0x854);
   *((s32 *) (((char *) root) + 0x138)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -2961,7 +2961,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x64))[0] = (void *) (base + 0x860);
   *((s32 *) (((char *) root) + 0x68)) = 0x6;
   items = (struct Entry *) operatorNewArray(0x60, &lbl_8055AA78);
@@ -2995,7 +2995,7 @@ void fn_801C855C(void)
   items[5].callback = cb0;
   items[5].id = 0x0;
   items[5].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x174))[0] = (void *) (base + 0x89c);
   *((s32 *) (((char *) root) + 0x178)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3009,7 +3009,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x1b4))[0] = (void *) (base + 0x8a8);
   *((s32 *) (((char *) root) + 0x1b8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3023,7 +3023,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x184))[0] = (void *) (&lbl_8055AAC8);
   *((s32 *) (((char *) root) + 0x188)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3037,7 +3037,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x194))[0] = (void *) (&lbl_8055AAD0);
   *((s32 *) (((char *) root) + 0x198)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3051,7 +3051,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x1a4))[0] = (void *) (&lbl_8055AAD8);
   *((s32 *) (((char *) root) + 0x1a8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3065,7 +3065,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) clearInterludeState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x74))[0] = (void *) (base + 0x8b4);
   *((s32 *) (((char *) root) + 0x78)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3079,7 +3079,7 @@ void fn_801C855C(void)
   items[1].callback = cb0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x144))[0] = (void *) (base + 0x8cc);
   *((s32 *) (((char *) root) + 0x148)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3093,7 +3093,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x154))[0] = (void *) (base + 0x8dc);
   *((s32 *) (((char *) root) + 0x158)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3107,7 +3107,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x164))[0] = (void *) (base + 0x8f0);
   *((s32 *) (((char *) root) + 0x168)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3121,7 +3121,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7BA0;
   items[1].id = 0x0;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0xb4))[0] = (void *) (base + 0x90c);
   *((s32 *) (((char *) root) + 0xb8)) = 0x6;
   items = (struct Entry *) operatorNewArray(0x60, &lbl_8055AA78);
@@ -3155,7 +3155,7 @@ void fn_801C855C(void)
   items[5].callback = (void *) fn_801C7388;
   items[5].id = 0x0;
   items[5].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x1c4))[0] = (void *) (base + 0x940);
   *((s32 *) (((char *) root) + 0x1c8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3169,7 +3169,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7394;
   items[1].id = 0xb;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x1d4))[0] = (void *) (base + 0x950);
   *((s32 *) (((char *) root) + 0x1d8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3183,7 +3183,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7374;
   items[1].id = 0xb;
   items[1].flags = 0x0;
-  root = lbl_8055E86C;
+  root = sDebugMenuTable;
   ((void **) (((char *) root) + 0x1e4))[0] = (void *) (base + 0x950);
   *((s32 *) (((char *) root) + 0x1e8)) = 0x2;
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
@@ -3202,21 +3202,21 @@ void fn_801C855C(void)
 }
 
 void fn_801C9444(void) {
-    /* Free 0x21 entries (stride 0x10) from the table at lbl_8055E86C, clear each slot, then free and clear the table pointer. */
+    /* Free 0x21 entries (stride 0x10) from the table at sDebugMenuTable, clear each slot, then free and clear the table pointer. */
     s32 zeroValue = 0;
     s32 entryOffset = 0;
     s32 index = 0;
     u8 *table;
     do {
-        table = lbl_8055E86C;
+        table = sDebugMenuTable;
         freeNewArrayBlock(*(s32 *)(table + entryOffset));
-        table = lbl_8055E86C;
+        table = sDebugMenuTable;
         index++;
         *(s32 *)(table + entryOffset) = zeroValue;
         entryOffset += 0x10;
     } while (index < 0x21);
-    freeNewArrayBlock((s32)lbl_8055E86C);
-    lbl_8055E86C = 0;
+    freeNewArrayBlock((s32)sDebugMenuTable);
+    sDebugMenuTable = 0;
 }
 
 #pragma scheduling invalid_target
@@ -3301,9 +3301,9 @@ void menuActivate(f32 arg0)
   s32 id;
   s32 prev;
   strcpy(sDebugConsoleLine, lbl_8055AA44);
-  entry = &(*((struct Entry **) (((char *) lbl_8055E86C) + (lbl_8055E81C * 0x10))))[lbl_8055E820];
+  entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (lbl_8055E81C * 0x10))))[lbl_8055E820];
   entry->callback(entry);
-  id = *((s32 *) (((int) ((*((u32 *) (((u32) lbl_8055E86C) + (lbl_8055E81C << 4)))) + (lbl_8055E820 << 4))) + 0x8));
+  id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (lbl_8055E81C << 4)))) + (lbl_8055E820 << 4))) + 0x8));
   if (id == 0x22)
   {
     lbl_8055E81C = lbl_8055E870;
@@ -3325,10 +3325,10 @@ void menuMove(s32 delta) {
     s32 newSelection = lbl_8055E820 + delta;
     lbl_8055E820 = newSelection;
     if (newSelection < 0) {
-        lbl_8055E820 = *(s32 *)((u8 *)lbl_8055E86C + lbl_8055E81C * 0x10 + 8) - 1;
+        lbl_8055E820 = *(s32 *)((u8 *)sDebugMenuTable + lbl_8055E81C * 0x10 + 8) - 1;
         return;
     }
-    if (newSelection >= *(s32 *)((u8 *)lbl_8055E86C + lbl_8055E81C * 0x10 + 8)) {
+    if (newSelection >= *(s32 *)((u8 *)sDebugMenuTable + lbl_8055E81C * 0x10 + 8)) {
         lbl_8055E820 = 0;
     }
 }
@@ -3903,7 +3903,7 @@ void fn_801CA67C(void)
             x = LIMIT_X((s32) (lbl_80562974 + timeNow * scale) + 0xa);
             drawScreenRect(x, 0x5a, x + 1, 0x69, -0x100);
         }
-        panel = (u8 *) lbl_8055E86C + lbl_8055E81C * 0x10;
+        panel = (u8 *) sDebugMenuTable + lbl_8055E81C * 0x10;
         drawScreenRect(0x18e, 8, 0x258, (lineHeight + 6) * (*(s32 *) (panel + 8) + 1) + 0xa, lbl_8055E7DC);
         drawScreenRect(0x18e, 8, 0x258, lineHeight + 0xa, 0x32000000);
         ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, 0xa, *(char **) (panel + 4), -1);
