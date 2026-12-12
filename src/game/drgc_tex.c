@@ -1019,7 +1019,7 @@ void fn_802D92B0(void) {
 /* Cache a drgc texture record as the active environment map, warn if it has a
  * CLUT, bind its primary and optional alpha GXTexObjs to TEX2/TEX4, and flag the
  * alpha stage in the render request block. */
-void setEnvMapTexture(void *texRecord) {
+/* Cache a drgc texture record as the active environment map, reject records with a CLUT, and bind its primary and optional alpha GXTexObjs to TEX2/TEX4. */ void setEnvMapTexture(void *texRecord) {
     DrTexRecord *record;
     gEnvMapTexRecord = texRecord;
     if (((DrTexRecord *)texRecord)->rgbClut != 0) Abend_Panic(lbl_8034C5F0, texRecord);
