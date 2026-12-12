@@ -559,7 +559,7 @@ free_heap:
 
 #pragma push
 #pragma small_data off
-extern u8 sndAssertFileStrings[], lbl_80322DA4[], lbl_8032301C[], lbl_80322FF8[], lbl_80322FBC[], lbl_80322F98[], lbl_80322FEC[], lbl_80322FC8[], lbl_8032304C[], lbl_80323028[];
+extern u8 sndAssertFileStrings[], sndHeapPanicMsg[], lbl_8032301C[], lbl_80322FF8[], lbl_80322FBC[], lbl_80322F98[], lbl_80322FEC[], lbl_80322FC8[], lbl_8032304C[], lbl_80323028[];
 #pragma pop
 extern "C" void *MEMAllocFromFrmHeapEx(void *, u32, s32);
 extern "C" u32 MEMGetAllocatableSizeForFrmHeapEx(void *, s32);
