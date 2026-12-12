@@ -4,7 +4,7 @@
 #pragma cplusplus on
 extern "C" f32 fn_8016FD58(void);
 extern "C" void fn_8016FD60(void *,void *);
-extern "C" void fn_8016FD9C(const f32 *,void *);
+extern "C" void updateStopwatchDisplay(const f32 *,void *);
 
 extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
@@ -2281,7 +2281,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
         notifyScoreOverlayUpdate(M2C_FIELD(temp_r4, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 0));
     }
     temp_r28 = M2C_FIELD(arg0, void ***, 0x98);
-    fn_8016FD9C((f32 *)((u8 *)arg0 + 0x38), temp_r28);
+    updateStopwatchDisplay((f32 *)((u8 *)arg0 + 0x38), temp_r28);
     temp_r21 = ((UiLayout8016 *)temp_r28)->lookup(base + 0x64C);
     temp_r22 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x65C);
     temp_r23 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x66C);
@@ -2550,7 +2550,7 @@ void fn_8016FD60(void *dst, void *srcRecord) {
 
 /* Clamp the stopwatch time at *timeSeconds to >= 0, format it to tenths of a second,
  * bind "stop_watch_art" to "stop_watch_artset", and update the "timer" UI text element. */
-void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
+void updateStopwatchDisplay(const f32 *timeSeconds, void *uiElement) {
     char formattedTime[0x20];
     f32 rawTime = *timeSeconds;
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
