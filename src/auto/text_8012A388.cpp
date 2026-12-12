@@ -98,7 +98,7 @@ extern "C" void **sAsyncResourcePool;
 extern "C" u32 lbl_805599A0;
 extern "C" u8 sAsyncResourcePoolName[];
 extern "C" s32 gAsyncResourceSetUseCount;
-extern "C" void **lbl_8055E010;
+extern "C" void **gAsyncResourceSetPool;
 extern "C" u8 lbl_8032AC88[];
 extern "C" u8 sAsyncSetQName[];
 extern "C" u8 sAsyncSetQueueName[];
@@ -3677,9 +3677,9 @@ extern "C" void *fn_8012C9C8(void) {
         void *pool = operatorNew(0x20, lbl_8032AC88);
         if (pool != 0)
             pool = fn_8012A13C(pool, lbl_8032AC88, 0x20, 0xD0);
-        lbl_8055E010 = (void **)pool;
+        gAsyncResourceSetPool = (void **)pool;
     }
-    void *item = objectPoolAlloc(lbl_8055E010);
+    void *item = objectPoolAlloc(gAsyncResourceSetPool);
     if (item != 0)
         gAsyncResourceSetUseCount += 1;
     return item;
@@ -3689,14 +3689,14 @@ extern "C" void *fn_8012C9C8(void) {
   extern "C" const char sBadReadMsg[];
   extern "C" u8 gLoadRetryFlag;
   extern "C" s32 gAsyncResourceSetUseCount;
-  extern "C" void **lbl_8055E010;
-/* Return one item to the shared pool tracked by lbl_8055E010 and destroy the pool
+  extern "C" void **gAsyncResourceSetPool;
+/* Return one item to the shared pool tracked by gAsyncResourceSetPool and destroy the pool
  * when the last outstanding reference is released. */
 extern "C" void fn_8012CA40(void *arg0) {
-    fn_8012A364(lbl_8055E010, arg0);
+    fn_8012A364(gAsyncResourceSetPool, arg0);
     if (--gAsyncResourceSetUseCount == 0) {
-        delete (Unk8012A570 *)lbl_8055E010;
-        lbl_8055E010 = 0;
+        delete (Unk8012A570 *)gAsyncResourceSetPool;
+        gAsyncResourceSetPool = 0;
     }
 }
 
