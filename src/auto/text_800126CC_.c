@@ -111,7 +111,7 @@ void *getContestSlotEntry(int index) DECOMP_DONT_INLINE {
 extern char contestEntryTable[];
 extern char sEveContestNotFoundPanicMsg[];
 extern void releaseValueFile(void *);
-extern char lbl_8035183C[];
+extern char resourceHandleTable[];
 extern char resourcesReady;
 extern int lbl_8055D514;
 #pragma scheduling invalid_target
@@ -120,7 +120,7 @@ void unloadModeResources(void) {
      * each), then empty the table, switch the game mode to 0x134 and clear the
      * resource-ready and selected-object flags. */
     HandleTable *table;
-    HandleTable *slot = (HandleTable *)&lbl_8035183C;
+    HandleTable *slot = (HandleTable *)&resourceHandleTable;
     int index = 0;
     table = slot;
     currentGameMode = 0x134;
@@ -618,7 +618,7 @@ void registerResourceObject(int object) {
     if (fn_8012C33C() == 0)
         return;
     handle = getValueFile(object);
-    table = (int *)lbl_8035183C;
+    table = (int *)resourceHandleTable;
     count = table[0x20];
     table[count] = handle;
     table[0x20] = count + 1;
