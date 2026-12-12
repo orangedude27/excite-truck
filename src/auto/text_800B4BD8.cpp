@@ -11645,7 +11645,8 @@ extern "C" s32 fn_800B63FC(void) {
 #pragma opt_propagation reset
 extern "C" s32 fn_800A485C(s32);
 extern "C" void *getVolumeByLetter(s8 driveLetter) {
-    /* Returns the volume slot for a drive letter, or NULL if out of range. */
+    /* Returns the volume slot for a drive letter ('A'-'Z' index into the 26
+     * volume slots of the VF instance), or NULL if out of range. */
     s16 index = (s16)(fn_800A485C(driveLetter) - 0x41);
     vfLockAcquire((void *)(vfManagerBlock + 0x19));
     if (index < 0 || index >= 0x1A) {
