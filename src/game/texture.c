@@ -662,8 +662,8 @@ char *getTextureSlotName(int textureIndex) {
     return slot + 4;
 }
 #pragma dont_inline on
-/* Copy a texture name into the given slot's 0x20-byte name buffer, truncating to
- * 0x1F characters and always null-terminating. Does nothing for an invalid or
+/* Copy a texture name into the given slot's 0x20-byte name buffer (at slot+4), truncating
+ * to 0x1F characters and always null-terminating.  Does nothing for an invalid or
  * unloaded slot. */
 void setTextureSlotName(int slotIndex, char *srcName) {
     int charsLeft;
