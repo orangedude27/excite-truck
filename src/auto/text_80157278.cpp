@@ -4465,14 +4465,14 @@ extern "C" void BonusGroup_updateSlotValue(ArrayTracker *group, s32 slot, f32 va
 /* Hands the value to every bonus tracker this group owns: virtual slot 0x3C of the
  * "arraytracker" group forwards it to slot 0x3C of each tracker in its array (the
  * air tracker flushes the progress it built up there; most trackers ignore it). */
-extern "C" void broadcastEventToTrackers(ArrayTracker* group, s32 value) {
-    s32 off = 0;
-    s32 i = 0;
-    while (i < group->mCount) {
-        BonusTracker* tracker = *(BonusTracker**)((u8*)group->mTrackers + off);
-        tracker->v13(value);
-        off += 4;
-        i += 1;
+/* Forwards a value to every bonus tracker this group owns: calls virtual slot 0x3C on each tracker in the array. */ extern "C" void broadcastEventToTrackers(ArrayTracker* group, s32 eventValue) {
+    s32 trackerOffset = 0;
+    s32 trackerIndex = 0;
+    while (trackerIndex < group->mCount) {
+        BonusTracker* tracker = *(BonusTracker**)((u8*)group->mTrackers + trackerOffset);
+        tracker->v13(eventValue);
+        trackerOffset += 4;
+        trackerIndex += 1;
     }
 }
 #pragma push
