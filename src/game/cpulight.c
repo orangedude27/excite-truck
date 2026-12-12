@@ -23,7 +23,7 @@ extern double mslLog2(double);
 extern double fn_8002EFBC(double, double);
 extern double ceil(double);
 extern double __fabs(double);
-extern void fn_802D3DF8(int, int, float, float);
+extern void gxSetIndirectTexture(int, int, float, float);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -1142,7 +1142,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
         }
         powResult = (float)fn_8002EFBC(lbl_80565070, (float)scaleExp);
         scale = base * lbl_80565078 / powResult;
-        fn_802D3DF8(getTextureSlotTexObj(indTexSlot), scaleExp, scale, scale);
+        gxSetIndirectTexture(getTextureSlotTexObj(indTexSlot), scaleExp, scale, scale);
         GXSetNumIndStages(1);
         GXSetTevIndirect(GX_TEVSTAGE0, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_ST, GX_ITM_0, GX_ITW_OFF,
                          GX_ITW_OFF, FALSE, FALSE, GX_ITBA_OFF);

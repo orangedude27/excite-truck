@@ -3633,7 +3633,7 @@ void fn_802D3DAC(void) {
     GXDisableBreakPt();
 }
 #pragma pop
-/* Enable the indirect/bump stage in the render request block (+0x0D), load the tex object at +0x24 into GX_TEXMAP2, and set indirect texture matrix 1 to a diagonal S/T scale with the given exponent. */ void fn_802D3DF8(int texObj, signed char exponent, float scaleS, float scaleT) {
+/* Enable the indirect/bump stage in the render request block (+0x0D), load the tex object at +0x24 into GX_TEXMAP2, and set indirect texture matrix 1 to a diagonal S/T scale with the given exponent. */ void gxSetIndirectTexture(int texObj, signed char exponent, float scaleS, float scaleT) {
     /* Set indirect texture matrix 1 from scale factors and load tex object (+0x24) into map 2. */
     float indMtx[2][3];
 
@@ -3656,7 +3656,7 @@ extern int gViFrameCount;
 extern unsigned char gFadeMode;
 extern float lbl_80564F90;
 /* Clear the indirect-texture / bump-pass request flag (render request +0x0D) so
-   buildDefaultTevPipeline leaves that stage disabled; pairs with fn_802D3DF8. */
+   buildDefaultTevPipeline leaves that stage disabled; pairs with gxSetIndirectTexture. */
 void gxClearIndTexMtxFlag(void) {
     unsigned char *indTexMtxFlag = &gRenderRequest[0xD];
     *indTexMtxFlag = 0;
