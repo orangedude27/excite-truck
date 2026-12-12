@@ -215,7 +215,7 @@ void fn_802877D0(void) {
     fn_802978E4();
     fn_8029261C();
     fn_8028E0F0();
-    fn_802AE394();
+    releaseTrackedValueFiles();
 }
 
 #pragma push
