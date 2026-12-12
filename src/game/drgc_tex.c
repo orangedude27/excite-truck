@@ -82,17 +82,20 @@ void drDebugDumpTexSlots(void) {
 #pragma scheduling invalid_target
 /* Allocate a free drgc texture-cache slot from the sDrTexRecordPool pool (0x1C2 entries of 0xF4 bytes): clear and mark the first unused slot in use, or dump the table and panic with the requester's name if none are free. */
 void *drAllocTexSlot(void *requesterName) {
-    unsigned char *texEntry;
+    /* Hand out a free slot of the drgc texture table (sDrTexRecordPool, DRTEX_SLOT_COUNT
+       slots of DRTEX_SLOT_STRIDE bytes): clear the first unused slot and mark it in use,
+       or dump the table and panic with the requester's name when none is free. */
+    unsigned char *slot;
     int index;
 
-    texEntry = (unsigned char *)sDrTexRecordPool;
+    slot = (unsigned char *)sDrTexRecordPool;
     for (index = 0; index < 0x1C2; index++) {
-        if (texEntry[0x20] == 0) {
-            memset(texEntry, 0, 0xF4);
-            texEntry[0x20] = 1;
-            return texEntry;
+        if (slot[0x20] == 0) {          /* slot not owned yet */
+            memset(slot, 0, 0xF4);
+            slot[0x20] = 1;             /* mark it in use */
+            return slot;
         }
-        texEntry += 0xF4;
+        slot += 0xF4;
     }
     drDebugDumpTexSlots();
     Abend_Panic(sDrOutOfTexturesMsg, requesterName);
