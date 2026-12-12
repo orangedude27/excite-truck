@@ -58,7 +58,7 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8000D8C8(void) {
+void initIdentInfoSystem(void) {
     /* Initialize the IdentInfo subsystem: allocate its buffer, register it, then
        run setup for each of the four initial IDs. */
     int id;
