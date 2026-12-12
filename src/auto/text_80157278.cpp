@@ -4656,7 +4656,7 @@ extern "C" void broadcastValueToTrackers(ArrayTracker* group, s32 value) {
     s32 entryIndex = 0;
     /* Dispatch virtual slot v6 to each entry in the container's array (+4 array ptr, +8 count). */
     while (entryIndex < *(s32 *)((char *)entryList + 8)) {
-        Unk8015EA24V *entry = *(Unk8015EA24V **)((char *)*(void **)((char *)entryList + 4) + entryOffset);
+        ContainerEntryV *entry = *(ContainerEntryV **)((char *)*(void **)((char *)entryList + 4) + entryOffset);
         entry->v6(eventValue);
         entryOffset += 4;
         entryIndex += 1;
