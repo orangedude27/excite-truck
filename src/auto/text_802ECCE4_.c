@@ -1,6 +1,6 @@
 #include "types.h"
 // Symbol guide (names in progress): copyMovieName (copyMovieBaseName), popSingleMovie
-// (fn_802ECDF4), playSingleMovie (fn_802ECE48), retireSingleMovie, playUiSingleMovie,
+// (fn_802ECDF4), retireSingleMovie, playUiSingleMovie,
 // hasSingleMovie (isSingleMovieMode), openMovieRecord (movieOpen), movieNameMatches
 // (movieMatchesName), playMovie (moviePlay), destroyMovie (movieDestroy),
 // setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
