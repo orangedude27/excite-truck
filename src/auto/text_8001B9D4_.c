@@ -1483,13 +1483,13 @@ extern u8 lbl_8055D5D8;
 }
 
 extern void Abend_Log(const char *, ...);
-extern const char lbl_802FDB04[];
+extern const char sStatIdentityClearedMsg[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Stats_onIdentityEvent: identity callback (registered via registerIdentCallback) that zeroes a player slot's statistics buffer and record count when event 0 (cleared) arrives. */
 void statIdentityCallback(s32 slot, s32 event) {
 #define Debug_printf Abend_Log
-#define sStatsIdentityClearedFmt lbl_802FDB04
+#define sStatsIdentityClearedFmt sStatIdentityClearedMsg
     switch (event) {
     case 0:
         Debug_printf(sStatsIdentityClearedFmt, slot);
