@@ -127,7 +127,7 @@ extern f32 sCurrentGameTime;
 #pragma small_data off
 #pragma scheduling invalid_target
 /* Clears active flags in both object/record tables and resets each record's per-entry state and timer values. */
-void deactivateAllModelEntries(void) {
+/* Clear every model entry's active flag and reset all model records: active/visited flags off, respawn timer -1.0f, last-seen time -100.0f. */ void deactivateAllModelEntries(void) {
     s32 entryIndex;
     for (entryIndex = 0; entryIndex < sModelEntryTable.unk_0x4; entryIndex++) {
         ((u8 *)sModelEntryTable.unk_0x0)[entryIndex * 0x2C + 0x28] = 0;
@@ -136,10 +136,10 @@ void deactivateAllModelEntries(void) {
         register u8 *record;
         register s32 recordOffset;
         register s32 recordIndex;
-        register f32 resetValue1;
-        register f32 resetValue2;
-        resetValue2 = sFloatMinusOne;
-        resetValue1 = lbl_8056195C;
+        register f32 lastSeenReset;
+        register f32 timerReset;
+        timerReset = sFloatMinusOne;
+        lastSeenReset = lbl_8056195C;
         recordIndex = 0;
         recordOffset = 0;
         goto check_record;
@@ -149,8 +149,8 @@ void deactivateAllModelEntries(void) {
         record[0x3C] = 0;
         recordOffset += 0x48;
         record[0x3D] = 0;
-        *(f32 *)(record + 0x40) = resetValue2;
-        *(f32 *)(record + 0x44) = resetValue1;
+        *(f32 *)(record + 0x40) = timerReset;
+        *(f32 *)(record + 0x44) = lastSeenReset;
     check_record:
         if (recordIndex < *(s32 *)(sModelRecordTable + 4))
             goto next_record;
