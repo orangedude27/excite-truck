@@ -1727,25 +1727,27 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
     return 1;
 }
 #pragma pop
-/* Return the index of the active player/object (0 <= i < lbl_8055E804, gNumPlayers) whose position vector at +0x60 is within squared distance 2.25 of arg0, or -1 if none. */
-s32 findNearestObjectIndex(Vec *arg0) {
-    register float distanceThresholdSq = 2.25f;
-    s32 foundIndex = -1;
-    s32 playerIndex = 0;
+/* Debug lookup: return the index of the registered object whose position (at
+ * +0x60) is within a squared distance of 2.25 from `position`, or -1 if no
+ * registered object is that close. */
+s32 findNearestObjectIndex(const Vec *position) {
+    register float nearSquareDistance = 2.25f;
+    s32 nearestIndex = -1;
+    s32 objectIndex = 0;
 
     goto check;
 body:
-    if (PSVECSquareDistance((Vec *)(getRegisteredObject(playerIndex) + 0x60), arg0) < distanceThresholdSq) {
-        foundIndex = playerIndex;
+    if (PSVECSquareDistance((Vec *)(getRegisteredObject(objectIndex) + 0x60), position) < nearSquareDistance) {
+        nearestIndex = objectIndex;
         goto done;
     }
-    playerIndex++;
+    objectIndex++;
 check:
-    if (playerIndex < lbl_8055E804) {
+    if (objectIndex < lbl_8055E804) {
         goto body;
     }
 done:
-    return foundIndex;
+    return nearestIndex;
 }
 #pragma paired_single reset
 #pragma paired reset
