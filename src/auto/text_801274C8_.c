@@ -34,14 +34,14 @@ struct SoundSystem {
     void (*callbacks[4])(s32);
     struct SoundGroup groups[2];
 };
-extern u8 lbl_8041D790[];
+extern u8 gProfilerChannels[];
 extern void Profiler_Update(void);
 extern void *memset(void*, int, unsigned long);
 extern u32 lbl_8055DF1C;
 extern s32 gProfilerTraceCount;
 extern const char gProfilerTaskName[];
 extern const char lbl_80329E30[];
-extern u8 lbl_8041D790[];
+extern u8 gProfilerChannels[];
 extern u8 lbl_8041DC10[];
 extern s32 lbl_8041DF30[];
 extern void addBgCallback(void (*)(void), const char*);
@@ -64,7 +64,7 @@ extern u64 KERNEL_GetTimeUs(void);
 
 #pragma dont_inline on
 s32 fn_801274C8(void) {
-    register u8 *base = lbl_8041D790;
+    register u8 *base = gProfilerChannels;
     s32 * const end = gProfilerIndexList.next + gProfilerIndexList.zero;
     s32 i = 0;
     s32 *p;
@@ -79,7 +79,7 @@ s32 profilerInit(void) {
     /* Initialize the profiler / background-task subsystem: clear the profiling
      * data regions, sample the initial time, register Profiler_Update as the
      * "ProfUpdate" background task, zero the time counters, return success. */
-    memset(lbl_8041D790, 0, 0x480);
+    memset(gProfilerChannels, 0, 0x480);
     memset(lbl_8041DC10, 0, 0x10);
     Profiler_Update();
     addBgCallback(Profiler_Update, gProfilerTaskName);
@@ -115,7 +115,7 @@ s32 profilerInit(void) {
 }
 
 void fn_8012766C(void) {
-    u8 *base = lbl_8041D790;
+    u8 *base = gProfilerChannels;
     u8 *r3 = base + 0;
     u8 *r5;
     s32 i;
@@ -265,7 +265,7 @@ extern void removeBgCallback(void (*)(void));
 extern void Abend_Log(const char*, ...);
 extern const char gProfilerTaskName[];
 extern const char lbl_80329E30[];
-extern u8 lbl_8041D790[];
+extern u8 gProfilerChannels[];
 extern u8 lbl_8041DC10[];
 extern s32 lbl_8041DF30[];
 
