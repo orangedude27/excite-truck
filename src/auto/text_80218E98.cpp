@@ -3322,7 +3322,7 @@ extern "C" s32 OptionWidget_handleKey(void *widget, s32 key) {
  * object itself when shouldDelete > 0.  The derived-class part is already gone
  * by here, which is why the base destructor is called with 0 and the freeing is
  * done by hand. */
-extern "C" void *destroyChoiceListWidget(void *self, s32 shouldDelete) {
+/* Destructor of the choice-list option widget: restores the base-widget vtable, frees the option-string table at +0x2B8, runs the base Widget destructor and frees the object when shouldDelete > 0. */ extern "C" void *destroyChoiceListWidget(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(void **)self = lbl_8033EBA0; /* back to the base widget's vtable */
         freeNewArrayBlock(*(s32 *)((u8 *)self + 0x2B8)); /* the option strings */
