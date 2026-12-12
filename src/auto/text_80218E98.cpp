@@ -10061,7 +10061,7 @@ extern "C" void fn_80229790(void *self) {
 }
 
 #pragma scheduling on
-extern "C" void fn_802297D0(void *self) {
+extern "C" void requestFadeIfAllowed(void *self) {
     /* If active/busy flags (+0x257, +0x254, +0x18) are set and the optional callback at +0x258
      * allows it, notifies via requestFade with the status value at +0x25C, then updates tracked slots via updateWidgetBindings. */
     s32 (*callback)(s32);
