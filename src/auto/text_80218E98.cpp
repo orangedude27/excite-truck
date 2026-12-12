@@ -4854,8 +4854,9 @@ extern "C" void fn_8021FA98(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma scheduling on
 #pragma pop
-/* Returns whether cursor position (x, y) lies within the slider track's
-   bounding box expanded by SLIDER_HIT_MARGIN (20 pixels) on each side. */
+/* Hit test of the horizontal slider: 1 when the cursor position (x, y) lies
+ * inside the slider track's box, widened by SLIDER_HIT_MARGIN pixels on every
+ * side.  The three nested flags keep the original's chain of early exits. */
 extern "C" s32 hitTestSliderWidget(void *widget, s32 x, s32 y) {
     SliderWidget *slider = (SliderWidget *)widget;
     s32 trackX;
