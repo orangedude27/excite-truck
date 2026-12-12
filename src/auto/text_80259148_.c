@@ -327,21 +327,23 @@ extern "C" int fn_80259224(void **arg0) {
 #pragma scheduling on
 #pragma cplusplus reset
 
-void *destroyAchievementDialog(void *obj, int shouldFree) {
+/* Deleting destructor of the achievement dialog object (vtable lbl_80345158): release
+ * its MR model resource (+0x50, -1 when none) and texture ref (+0xA8), then free the
+ * dialog itself when shouldFree is set. */
+void *destroyAchievementDialog(void *dialog, int shouldFree) {
     int resourceId;
-    /* Destructor: reset vtable, release owned resources (+0x50, +0xA8), and optionally free the object. */
-    if (obj != 0) {
-        resourceId = *(int *)((char *)obj + 0x50);
-        *(void **)obj = &lbl_80345158;
+    if (dialog != 0) {
+        resourceId = *(int *)((char *)dialog + 0x50);
+        *(void **)dialog = &lbl_80345158;
         if (resourceId != -1) {
             MRModel_ReleaseModel(resourceId);
-            *(int *)((char *)obj + 0x50) = -1;
+            *(int *)((char *)dialog + 0x50) = -1;
         }
-        releaseTextureRef(*(int *)((char *)obj + 0xA8));
+        releaseTextureRef(*(int *)((char *)dialog + 0xA8));
         if (shouldFree > 0)
-            fn_80128668(obj);
+            fn_80128668(dialog); /* Mem_freeObject: free through the ring heap */
     }
-    return obj;
+    return dialog;
 }
 
 int fn_80259700(int object, int deleteFlag) {
