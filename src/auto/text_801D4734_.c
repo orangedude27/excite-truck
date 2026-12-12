@@ -2823,28 +2823,28 @@ static inline int findEventItemIndex(void *event, unsigned int item) {
     return -1;
 }
 
-void removeEventItem(void *list, unsigned int item) {
-    int count;
+/* Remove item from the event's dynamic pointer array (+0x70, count at +0x74): find its slot, move the last entry into it, then shrink the count. */ void removeEventItem(void *event, unsigned int item) {
+    int itemCount;
     int lastIndex;
     unsigned int *items;
     /* Remove `item` from the list's pointer array (+0x70, length at +0x74):
      * find its slot, move the last element into it, then shrink the count. */
-    int index = findEventItemIndex(list, item);
+    int index = findEventItemIndex(event, item);
 
     if (index == -1)
         return;
     if (index < 0)
         return;
-    count = *(int volatile *)((char *)list + 0x74);
-    if (index >= count)
+    itemCount = *(int volatile *)((char *)event + 0x74);
+    if (index >= itemCount)
         return;
-    lastIndex = count - 1;
+    lastIndex = itemCount - 1;
     if (index != lastIndex) {
-        items = *(unsigned int **)((char *)list + 0x70);
+        items = *(unsigned int **)((char *)event + 0x70);
         items[index] = items[lastIndex];
     }
-    count = *(int volatile *)((char *)list + 0x74);
-    *(int *)((char *)list + 0x74) = count - 1;
+    itemCount = *(int volatile *)((char *)event + 0x74);
+    *(int *)((char *)event + 0x74) = itemCount - 1;
 }
 
 #pragma peephole on
