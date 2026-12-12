@@ -129,7 +129,7 @@ u32 fn_802B5B18(s32 mode) {
 
 /* Return the material set the debug viewer is currently on: the UMatSet entry
  * at the global material-set index (callers use the tail-call's return value). */
-void fn_802B5B6C(void) {
+void getCurrentMaterialSet(void) {
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
 #undef matSetIndex
@@ -147,7 +147,7 @@ s32 getSelectedDebugEntry(void *arg0) {
     workspace[0] = (s32)&workspace[3];
     workspace[2] = 0x10;
     workspace[1] = 0;
-    object = ((void *(*)(void))fn_802B5B6C)();
+    object = ((void *(*)(void))getCurrentMaterialSet)();
     ((void (*)(void *, s32, s32, s32))getTweakers)(
         workspace, 0, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
 
@@ -188,7 +188,7 @@ void selectNextDebugObject(s32 delta) {
         wrapped = sum + 7;
         debugSelectedObjectIndex = wrapped % 7;
         newIndex = debugSelectedObjectIndex;
-        materialSet = ((void *(*)(void))fn_802B5B6C)();
+        materialSet = ((void *(*)(void))getCurrentMaterialSet)();
     } while (newIndex >= fn_802B3F0C(*(s32 *)((u8 *)materialSet + 8)) && newIndex != 6);
 }
 #pragma pop
@@ -220,12 +220,12 @@ void fn_802B5CCC(void) {
     u8 *layerState;
     u8 *matSet;
 
-    matSet = (u8 *)((void *(*)(void))fn_802B5B6C)();
+    matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
     getTweakers(0, (void **)&layerState, *(s32 *)(matSet + 8), objectIndex);
     *(signed char *)layerState = (unsigned int)__cntlzw(*layerState) >> 5;
-    matSet = (u8 *)((void *(*)(void))fn_802B5B6C)();
+    matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
     fn_802B32E0(*(s32 *)(matSet + 8));
-    matSet = (u8 *)((void *(*)(void))fn_802B5B6C)();
+    matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
     refreshSkagbagFieldCache(*(s32 *)(matSet + 8));
     #undef objectIndex
 }
@@ -750,7 +750,7 @@ extern "C" void fn_802B676C(void) {
         virtual void m0();
         virtual Dummy_802B676C *m1(void *);
     };
-    s32 *state = ((s32 *(*)())fn_802B5B6C)();
+    s32 *state = ((s32 *(*)())getCurrentMaterialSet)();
     Dummy_802B676C *uiRoot = (Dummy_802B676C *)gDebugHandler;
     uiRoot = uiRoot->m1(lbl_8034A6A0);
     formatDebugTextEntry(uiRoot, lbl_8034A790, *state);
@@ -1726,7 +1726,7 @@ s32 rebuildDebugWaterLayerList(void) {
     inWindow = elapsedSeconds < kRefSeconds;
     if (inWindow != 0) {
         /* Still inside the window: list every water layer of this entry. */
-        void *entry = ((void *(*)(void))fn_802B5B6C)();
+        void *entry = ((void *(*)(void))getCurrentMaterialSet)();
         layerSet = *(s32 *)((u8 *)entry + 4);
         layerCount = fn_802B1C14(layerSet);
         if (layerCount > 0) {
@@ -1741,7 +1741,7 @@ s32 rebuildDebugWaterLayerList(void) {
         } else { hudSetEntryText(&row, kNoLayers); }
     } else {
         /* Settled: only the layer the drop-down selected. */
-        void *entry = ((void *(*)(void))fn_802B5B6C)();
+        void *entry = ((void *(*)(void))getCurrentMaterialSet)();
         hudSetEntryText(&row, kFormatS, fn_802B1C1C(*(s32 *)((u8 *)entry + 4), kSelectedLayer));
     }
 
@@ -1806,7 +1806,7 @@ extern "C" void fn_802B7D4C(void) {
         formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x32C);
         return;
     }
-    object = ((void *(*)(void))fn_802B5B6C)();
+    object = ((void *(*)(void))getCurrentMaterialSet)();
     workspace[1] = 0;
     state = 0;
     workspace[2] = 16;
@@ -1903,7 +1903,7 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
   s32 var_r0_2;
   var_r30 = 0;
   temp_r29 = fn_802B5D94(arg1);
-  temp_r3 = ((void *(*)(void)) fn_802B5B6C)();
+  temp_r3 = ((void *(*)(void)) getCurrentMaterialSet)();
   work.items = work.entries;
   work.capacity = 0x10;
   work.count = 0;
