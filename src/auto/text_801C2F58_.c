@@ -3201,20 +3201,20 @@ void fn_801C855C(void)
   lbl_8055E820 = 0;
 }
 
-void shutdownDebugMenuTable(void) {
+/* Free every debug-menu category's item array from sDebugMenuTable, clear the slots, then free and null the root table. */ void shutdownDebugMenuTable(void) {
     /* Free 0x21 entries (stride 0x10) from the table at sDebugMenuTable, clear each slot, then free and clear the table pointer. */
-    s32 zeroValue = 0;
-    s32 entryOffset = 0;
-    s32 index = 0;
+    s32 zero = 0;
+    s32 offset = 0;
+    s32 i = 0;
     u8 *table;
     do {
         table = sDebugMenuTable;
-        freeNewArrayBlock(*(s32 *)(table + entryOffset));
+        freeNewArrayBlock(*(s32 *)(table + offset));
         table = sDebugMenuTable;
-        index++;
-        *(s32 *)(table + entryOffset) = zeroValue;
-        entryOffset += 0x10;
-    } while (index < 0x21);
+        i++;
+        *(s32 *)(table + offset) = zero;
+        offset += 0x10;
+    } while (i < 0x21);
     freeNewArrayBlock((s32)sDebugMenuTable);
     sDebugMenuTable = 0;
 }
