@@ -1412,7 +1412,7 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
 #pragma scheduling on
 /* Build the X-axis (pitch) step matrix used by buildEulerRotationMatrix: a column-major
  * 3x3 rotation [1 0 0; 0 c -s; 0 s c] with c = cos(angle), s = sin(angle). */
-void mat33SetRotationX(void *outMatrix, f32 angle) {
+/* Build the X-axis (pitch) step matrix used by buildEulerRotationMatrix: a column-major 3x3 rotation [1 0 0; 0 c -s; 0 s c] with c = cos(angle), s = sin(angle). */ void mat33SetRotationX(void *outMatrix, f32 angle) {
     f32 negSine;
     f32 zero;
     f32 one;
