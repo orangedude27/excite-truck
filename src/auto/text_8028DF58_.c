@@ -93,6 +93,13 @@ typedef struct EfTableCache {
     int count; /* at 0x600 */
 } EfTableCache;
 
+/* One entry of the effect-table cache (0x18 bytes, see addCacheEntry). */
+typedef struct EfTableCacheEntry {
+    char name[0x10]; /* 0x00 resource name; the lookup compares its first 15 bytes */
+    int instance;    /* 0x10 loaded data-table instance */
+    int refCount;    /* 0x14 live references to that instance */
+} EfTableCacheEntry;
+
 /* fn_8028F040's "the two lists share no texture", which groupEmittersByTexture also takes
  * as "no group to pin to the front / back of this run". */
 #define EF_NO_TEXTURE (-2)
