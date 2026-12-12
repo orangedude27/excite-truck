@@ -229,7 +229,7 @@ void allocReplayBuffers(void) {
     Abend_Log(sReplayAllocLog, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
 }
 #pragma use_lmw_stmw reset
-void releaseHybridResources(void) {
+/* Free and clear every tracked hybrid object slot (count from fn_80137C74). */ void releaseHybridResources(void) {
     /* Release each tracked object slot (count from fn_80137C74) and clear the slot table. */
     s32 count = fn_80137C74();
     register s32 *slot = (s32 *)lbl_804349B0;
