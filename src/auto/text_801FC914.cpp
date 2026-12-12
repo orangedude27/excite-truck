@@ -1857,14 +1857,14 @@ extern "C" void* fn_801FF6B4(void* pool, int shouldFree) {
 }
 
 extern "C" void advanceDronePoolDrones(void*, void*, float);
-void updateDronePools(void* arg0, float farg0) {
-    /* Update each 0x98-byte element in the container's list (count at +0x4C0). */
-    char* entry = (char*)arg0;
+extern "C" void updateDronePools(void* table, float dt) {
+    /* Advance the in-use drones of every DronePool in a drone pool table
+     * (pool count at +0x4C0, pools at stride 0x98) by dt. */
+    char* pool = (char*)table;
     int i = 0;
-
-    while (i < *(int*)((char*)arg0 + 0x4C0)) {
-        advanceDronePoolDrones(arg0, entry, farg0);
-        entry += 0x98;
+    while (i < *(int*)((char*)table + 0x4C0)) {
+        advanceDronePoolDrones(table, pool, dt);
+        pool += 0x98;
         i++;
     }
 }
