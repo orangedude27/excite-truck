@@ -961,7 +961,7 @@ s32 fn_80190B60(void *obj) {
 
 #pragma scheduling invalid_target
 /* Read the byte at offset 3 of the buffer pointed to by arg0+8, normalize it from [0,255] to [0,1], and clamp to that range. */
-f32 fn_80190C04(void *container) {
+f32 readNormalizedByte(void *container) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)container + 8) + 3);
     f32 normalized = ((f32)rawByte - lbl_8056208C) / lbl_805620AC;
     f32 clampedValue;
