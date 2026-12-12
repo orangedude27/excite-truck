@@ -28,7 +28,7 @@ void fn_802E4C18(void) {
 /* Construct a VirtualMemory object: allocate it, install the vtable VirtualMemory_vtable,
    create a "vmem_buf" backing buffer of size bytes (+4), record the size (+8),
    and log the allocation size in KiB. */
-void *fn_802E4C1C(int size) {
+void *constructVirtualMemory(int size) {
     #pragma scheduling invalid_target
 #define kVTable         VirtualMemory_vtable
 #define kAllocTag       lbl_8055D1C8    /* "vmem" */
@@ -66,8 +66,8 @@ void *fn_802E4C1C(int size) {
 #pragma dont_inline off
 
 void *fn_802E4CA4(int size) {
-    /* Tail-call wrapper: allocate a virtual-memory block of `size` bytes via fn_802E4C1C. */
-    return fn_802E4C1C(size);
+    /* Tail-call wrapper: allocate a virtual-memory block of `size` bytes via constructVirtualMemory. */
+    return constructVirtualMemory(size);
 }
 
 /* Bounded string copy: copy bytes from src into dst until a NUL is copied, but if maxLen bytes are copied first, overwrite the last byte with a NUL so the result is always terminated within maxLen bytes. */ void fn_802E4CA8(unsigned char *dst, const signed char *src, int maxLen) {
