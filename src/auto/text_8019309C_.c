@@ -433,7 +433,7 @@ void fn_80193870(void *driver) {
     ((void (*)(void *, const char *))initLateralDirectionScaleChecked)(driver, lbl_8055A4B8);
 }
 
-void fn_80193878(void *driver) {
+void applyVehicleLaunchImpulse(void *driver) {
     register float zero = 0.0f;
     float accel[3], targetPos[3], offset[3];
     void *vehicle;
