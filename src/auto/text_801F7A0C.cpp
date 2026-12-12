@@ -381,7 +381,7 @@ extern "C" void fn_801F7A14(void *basis) {
 }
 
 #pragma use_lmw_stmw off
-extern "C" s32 fn_801F7A88(void *self, s32 sourceId, void *outBuf, s32 outMax) {
+extern "C" s32 decodeEncodedRecord(void *self, s32 sourceId, void *outBuf, s32 outMax) {
 #pragma scheduling invalid_target
     /* If this object reports an encoded value, fetch the encoded string for sourceId
        (v14) and base64-decode it into outBuf (up to outMax bytes); 1 on success, 0 else. */
@@ -393,14 +393,14 @@ extern "C" s32 fn_801F7A88(void *self, s32 sourceId, void *outBuf, s32 outMax) {
 }
 #pragma use_lmw_stmw on
 extern "C" void fn_801F7A14(void *);
-extern "C" s32 fn_801F7A88(void *, s32, void *, s32);
+extern "C" s32 decodeEncodedRecord(void *, s32, void *, s32);
 __declspec(section ".sdata") extern const char lbl_8055B280[];
 __declspec(section ".sdata") extern const char lbl_8055B288[];
 __declspec(section ".sdata") extern const char lbl_8055B290[];
 __declspec(section ".sdata") extern const char lbl_8055B298[];
-extern "C" s32 fn_801F7A88(void *, s32, void *, s32);
+extern "C" s32 decodeEncodedRecord(void *, s32, void *, s32);
 extern "C" void fn_801F7A14(void *);
-extern s32 fn_801F7A88(void *, s32, void *, s32);
+extern s32 decodeEncodedRecord(void *, s32, void *, s32);
 extern void fn_801F7A14(void *);
 __declspec(section ".sdata") extern const char lbl_8055B280[], lbl_8055B288[], lbl_8055B290[], lbl_8055B298[];
 #pragma use_lmw_stmw off
@@ -409,7 +409,7 @@ extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
   volatile u8 *dst = (volatile u8 *) arg0;
   s32 i;
   F7B10Obj *const obj = (F7B10Obj *) arg1;
-  if (fn_801F7A88(arg1, (char) arg2, arg0, 0x30) != 0)
+  if (decodeEncodedRecord(arg1, (char) arg2, arg0, 0x30) != 0)
   {
     volatile u8 *p = dst;
     for (i = 0; i < 2; i++)
