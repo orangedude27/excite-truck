@@ -63,9 +63,7 @@ void objectPoolRebuildFreeList(void *pool) {
  * allocate `count` blocks of `blockSize` bytes and thread them into a free list;
  * one instance is the "Joint Pool").  Restores this class's vtable, releases the
  * block buffer unless the caller supplied it, clears the pointer and, when
- * `deleteFlag` is set, releases the pool object itself.
- * (Renaming this symbol is blocked: the unconfigured unit src/game/iy_nw4r_snd.cpp
- * still forward-declares the generated name.) */
+ * `deleteFlag` is set, releases the pool object itself. */
 void *objectPoolDestroy(void *pool, s32 deleteFlag) {
     struct Pool {
         void **vtable;      /* +0x00 */
@@ -78,21 +76,25 @@ void *objectPoolDestroy(void *pool, s32 deleteFlag) {
         s32 count;          /* +0x18 */
         s32 usedCount;      /* +0x1C */
     };
-#define freeBuffer fn_80128658  /* freeMemAllocBlock: MemFreeRing(ptr, 1) */
-#define freePool fn_80128668    /* freeNewBlock: MemFreeRing(ptr, 3) */
+    /* Callees still carry generated names (wide renames blocked):
+     * fn_80128658 frees a "MemAlloc" heap block (allocation source id 1),
+     * fn_80128668 frees a C++ "new" object (allocation source id 3);
+     * both tail-call MemFreeRing. */
+#define freeAllocBlock fn_80128658
+#define freeCppObject fn_80128668
 
     if (pool != 0) {
         struct Pool *fields = (struct Pool *)pool;
         fields->vtable = (void **)objectPoolVtable;
         if (fields->userBuffer == 0) {
-            freeBuffer((s32)fields->buffer);
+            freeAllocBlock((s32)fields->buffer);
         }
         fields->buffer = 0;
-        if (deleteFlag > 0) freePool(pool);
+        if (deleteFlag > 0) freeCppObject(pool);
     }
 
-#undef freeBuffer
-#undef freePool
+#undef freeAllocBlock
+#undef freeCppObject
     return pool;
 }
 /* Pop and return the next free element from a fixed-size block pool; panic if it is empty and flagged to require elements, otherwise return null. */
