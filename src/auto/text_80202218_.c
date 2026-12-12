@@ -268,17 +268,17 @@ test:
     gSelectedModelIds[0x20] = 0; /* struct ModelIdList.count */
 }
 
-void drawCachedModels(void) {
+/* Draw the cached primary and secondary model handles (if set) in the cull mode selected by the current frame flags, restoring the previous mode. */ void drawCachedModels(void) {
     /* Draw the two cached model handles (if set) in the mode selected by the current frame flags, restoring the previous draw mode. */
-    int savedMode;
-    unsigned int frameFlags = *(unsigned int *)((char *)getSceneState() + 16);
-    int drawMode = 2;
-    if ((frameFlags >> 1) & 1) drawMode = 1;
-    savedMode = fn_802C9C58(drawMode);
+    int savedCullMode;
+    unsigned int sceneFrameFlags = *(unsigned int *)((char *)getSceneState() + 16);
+    int cullMode = 2;
+    if ((sceneFrameFlags >> 1) & 1) cullMode = 1;
+    savedCullMode = fn_802C9C58(cullMode);
     if (sPrimaryModelHandle != -1) { beginModelBatch(); DrawModelInstance(sPrimaryModelHandle); submitModelBatch(); }
     fn_802C9C58(0);
     if (sSecondaryModelHandle != -1) { beginModelBatch(); DrawModelInstance(sSecondaryModelHandle); submitModelBatch(); }
-    fn_802C9C58(savedMode);
+    fn_802C9C58(savedCullMode);
 }
 
 #pragma scheduling invalid_target
