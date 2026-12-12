@@ -28,7 +28,7 @@ __declspec(section ".data") extern s32 lbl_8034109C;
 #pragma pop
 extern s32 lbl_8055BB00;
 extern s32 lbl_8055F110;
-extern void *lbl_8055F10C;
+extern void *sEraseDataWidget;
 extern s32 lbl_802FA040[];
 extern s32 lbl_804986F8[];
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
@@ -275,7 +275,7 @@ extern "C" s32 fn_80239EF0(void) {
         virtual s32 isSelected(s32 *);
     };
 #define gOptionsState sOptionsState
-#define gEraseDataWidget lbl_8055F10C
+#define gEraseDataWidget sEraseDataWidget
 #define UIOptions_ApplyAudioVideo fn_80239E5C
 #define UIShowGroup showActiveWindowGroup
 #define UIHideGroup hideActiveWindowGroup
@@ -415,7 +415,7 @@ void fn_80239F74(void) {
     *(s32 *)s.desc2 = (s32)lbl_80341038;
     *(s32 *)((char *)s.desc2 + 0x1c) = 0;
     *(u8 *)((char *)s.desc2 + 0x20) = 0;
-    lbl_8055F10C = s.desc2;
+    sEraseDataWidget = s.desc2;
     p[8] = 0;
     t = getCurrentIdentSlot();
     LoadIntOptionValue(t + 0xc, base + 0x1E8, p + 8);
@@ -553,7 +553,7 @@ void fn_80239F74(void) {
                 if (fn_802E8D84() != 0) writeMemCardSaveImage();
             }
             flag = 0;
-            lbl_8055F10C = 0;
+            sEraseDataWidget = 0;
             continue;
         case 8:
             clearEventPathGroups();
@@ -605,7 +605,7 @@ extern s32 NullMixerSetSoundMode(s32);
 extern s32 setMusicVolumeSetting(float);
 extern s32 setDisplayMode(s32);
 extern s32 lbl_8055BB00;
-extern void *lbl_8055F10C;
+extern void *sEraseDataWidget;
 extern s32 fn_80128668();
 extern s32 lbl_8055F110;
 s32 fn_8023A5AC(s32 arg0, s32 arg1) {
@@ -1034,7 +1034,7 @@ extern "C" void fn_8023B054(void *obj) {
         virtual s32 f21();
         virtual s32 f22();
     };
-    if (((Dummy *)lbl_8055F10C)->f22() == 0) {
+    if (((Dummy *)sEraseDataWidget)->f22() == 0) {
         switch (getActiveWindowMenuIndex()) {
         case 1:
             *(s32 *)((char *)obj + 0x18) = 1;
@@ -1101,7 +1101,7 @@ extern "C" void UIOptions_SetEnabledForMenuState0(void *widget) {
         virtual s32 f21();
         virtual s32 isActive();
     };
-    if (((EraseDataWidget *)lbl_8055F10C)->isActive() == 0) {
+    if (((EraseDataWidget *)sEraseDataWidget)->isActive() == 0) {
         switch (getActiveWindowMenuIndex()) {
         case 0:
             *(s32 *)((char *)widget + 0x18) = 1;
@@ -1185,7 +1185,7 @@ extern "C" void fn_8023B284(void *widget) {
         virtual s32 f21();
         virtual s32 f22();
     };
-    if (((Dummy *)lbl_8055F10C)->f22() == 0) {
+    if (((Dummy *)sEraseDataWidget)->f22() == 0) {
         switch (getActiveWindowMenuIndex()) {
         case 3:
             *(s32 *)((char *)widget + 0x18) = 1;
