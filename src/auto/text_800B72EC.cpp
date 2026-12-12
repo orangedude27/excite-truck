@@ -2885,7 +2885,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void) {
     lbl_8055DD10 = 0;
 }
 
-extern "C" FN786C_RET vfWriteComplete(void *file) {
+/* Write-completion callback: release the stream's prfile2 write semaphore; when the stream has no queued write bytes and no pending work left, delete the semaphore, clear its handle and decrement the global active-semaphore count. */ extern "C" FN786C_RET vfWriteComplete(void *file) {
     /* On write completion, release the stream's prfile2 semaphore; when the stream
        has no queued write bytes or pending work left, delete the semaphore, clear
        its handle and decrement the global semaphore count. */
