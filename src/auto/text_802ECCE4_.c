@@ -164,16 +164,16 @@ s32 fn_802ECF04(void) {
  * While one "single_movie_info" record stands in for every movie, that record
  * answers for every name and nothing is allocated. */
 void *movieOpen(void *movieName, s32 mode) {
-    MoviePlayInfo *record;
+    MoviePlayInfo *movieRecord;
     if (isSingleMovieMode() != 0) {
         return (void *)sSingleMovieInfoList;
     }
-    record = operatorNew(sizeof(MoviePlayInfo), sMoviePlayInfoHeapTag);
-    if (initMovieRecord(record, movieName, mode) == 0) {
-        fn_80128668(record);
-        record = 0;
+    movieRecord = operatorNew(sizeof(MoviePlayInfo), sMoviePlayInfoHeapTag);
+    if (initMovieRecord(movieRecord, movieName, mode) == 0) {
+        fn_80128668(movieRecord);
+        movieRecord = 0;
     }
-    return record;
+    return movieRecord;
 }
 #pragma scheduling reset
 #pragma dont_inline reset
