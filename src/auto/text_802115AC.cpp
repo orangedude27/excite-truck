@@ -2738,7 +2738,7 @@ extern "C" void fn_80215828(void *self, void *arg1, void *arg2, void *arg3, void
     ((Obj *)self)->v2(arg1, arg2, arg3, arg6);
 }
 
-extern "C" s32 fn_8021583C(void *self, s32 unused1, s32 unused2, s32 x, s32 y) {
+extern "C" s32 isPointInBounds(void *self, s32 unused1, s32 unused2, s32 x, s32 y) {
     /* Query bounds via virtual call and return 1 if (x,y) is inside [left,right) x [top,bottom). */
     struct Local {
         virtual void f0();
