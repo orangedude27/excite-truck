@@ -2168,7 +2168,7 @@ int canAccessStats(void) {
 }
 #pragma dont_inline reset
 /* Deleting destructor for an effect object: releases subobjects, runs base cleanup, and optionally frees storage. */
-void *fn_801CE9A0(void *self, s32 shouldDelete) {
+void *destroyIntStatRecord(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(void **)((char *)self + 4) = &lbl_80338024[0];
         fn_801CEA28((char *)self + 8);
