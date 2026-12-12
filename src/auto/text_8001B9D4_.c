@@ -51,7 +51,7 @@ extern void ensureStatRecord(s32, s32, s32);
 extern s32 getConfigValue(s32, const char *, void *);
 extern void *initRecordValue(void *, s32, s32, s32, s32);
 extern char gEmptyStatTableSentinel[];
-extern s32 fn_8001CDB8(s32, s32, s32, s32, s32);
+extern s32 getStatCounterValue(s32, s32, s32, s32, s32);
 extern s32 fn_8001CE34(s32, s32, s32, s32);
 extern s32 fn_8001CE74(s32, s32, s32, s32);
 extern s32 lbl_80558C90;
@@ -238,7 +238,7 @@ void shutdownStatSystem(void) {
 s32 getStatValueIndex(s32 slot, s32 key, s32 contestIdx, s32 counterIdx, s32 defaultValue) {
     s32 contestName = getContestName(contestIdx);
     if (contestName != 0) {
-        return fn_8001CDB8(slot, key, contestName, counterIdx, defaultValue);
+        return getStatCounterValue(slot, key, contestName, counterIdx, defaultValue);
     }
     return defaultValue;
 }
@@ -1069,7 +1069,7 @@ void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
 /* Reads one of a stat record's three counters: finds the record filed under (key, name) in a
  * stat slot's record list and returns that counter's saved value, or the caller's default when
  * the slot holds no such record or the counter has never been written. */
-s32 fn_8001CDB8(s32 slot, s32 key, s32 name, s32 counterIdx, s32 defaultValue) {
+s32 getStatCounterValue(s32 slot, s32 key, s32 name, s32 counterIdx, s32 defaultValue) {
     /* One of the record's counters; the flag says the counter holds a value, and fn_8001C35C
      * clears all three when it adds a record. */
     struct StatCounter {
