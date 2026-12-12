@@ -76,7 +76,7 @@ extern s32 fn_802B5D2C(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
 extern s32 getMaterialSetAt(s32);
 extern s32 getTweakers(s32, void **, s32, s32);
-extern s32 fn_802B3F0C(s32);
+extern s32 getContainerEntryCount(s32);
 extern void fn_80128668(void*);
 extern const char lbl_8055CE48[];
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
@@ -189,7 +189,7 @@ void selectNextDebugObject(s32 delta) {
         debugSelectedObjectIndex = wrapped % 7;
         newIndex = debugSelectedObjectIndex;
         materialSet = ((void *(*)(void))getCurrentMaterialSet)();
-    } while (newIndex >= fn_802B3F0C(*(s32 *)((u8 *)materialSet + 8)) && newIndex != 6);
+    } while (newIndex >= getContainerEntryCount(*(s32 *)((u8 *)materialSet + 8)) && newIndex != 6);
 }
 #pragma pop
 
