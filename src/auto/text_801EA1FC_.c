@@ -23,7 +23,7 @@ extern f32 lbl_80562E58;
 extern f32 lbl_80562E5C;
 extern u8 lbl_8055EB59;
 extern u8 lbl_8055EB60[5];
-extern char lbl_8055EB58;
+extern char gFixedViewMode;
 
 #pragma dont_inline on
 /* Convert the stored field-of-view angle (lbl_80562E38, 61.5 degrees) to radians and cache it in lbl_8055AF68 for the camera projection setup. */
@@ -40,7 +40,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
      * clear, use this player's stored near/far planes and the supplied FOV; when
      * set, fall back to the fixed near/far constants and the cached FOV. */
     f32 nearPlane;
-    if ((u8)lbl_8055EB58 == 0) {
+    if ((u8)gFixedViewMode == 0) {
         nearPlane = fn_801E8874();
         setCameraProjection(nearPlane, fn_801E8894(playerIndex), fov);
         return;
@@ -88,7 +88,7 @@ void fn_801EA31C(s32 *idPtr) {
     fovAngle = lbl_80562E54;
     ((signed char *)lbl_8055EB60)[4] = (signed char)modeFlag;
     setCameraProjection(nearPlane, farPlane, fovAngle);
-    lbl_8055EB58 = 0;
+    gFixedViewMode = 0;
     lbl_8055EB59 = 1;
 }
 #pragma pop
@@ -142,11 +142,11 @@ void fn_801EA404(s32 arg0, s32 arg1) {
 }
 
 char isFixedViewMode(void) {
-    /* Returns the camera/scene mode flag byte lbl_8055EB58. When set, callers
+    /* Returns the camera/scene mode flag byte gFixedViewMode. When set, callers
      * pick the fixed projection constants and scene context [2] instead of the
      * player-driven FOV and scene context [1]; cleared by fn_801EA31C when the
      * view is reinitialized. */
-    return lbl_8055EB58;
+    return gFixedViewMode;
 }
 
 void fn_801EA478(s32 playerIndex) {
