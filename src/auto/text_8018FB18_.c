@@ -2859,7 +2859,7 @@ extern f64 lbl_805620B0;
 extern f32 lbl_805620B8, lbl_80562084, lbl_805620A4;
 #pragma scheduling invalid_target
 /* Reads the u16 at offset 0 of the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-3,3] via lbl_80562084 + value*lbl_805620A4. */
-f32 fn_80192ED0(void *object) {
+f32 getHalfword0AsSteering(void *object) {
     u16 rawAngle = *(u16 *)*(void **)((u8 *)object + 8);
     f32 normalized = ((f32)rawAngle - lbl_8056208C) / lbl_805620B8;
     f32 clamped;
