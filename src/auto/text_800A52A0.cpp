@@ -453,7 +453,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void fn_800B0748(void);
 extern "C" void fn_800B78EC(void);
 extern "C" void fn_800B78F0(void);
-extern "C" s32 fn_800B7EAC(s32 *);
+extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
 extern "C" void fn_800CF284(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
@@ -4718,7 +4718,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume);
  * waiter when the count reaches zero. */
 #define VFiPFLOCK_Acquire           vfLockAcquire
 #define VFiPFLOCK_Release           vfLockRelease
-#define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))fn_800B7EAC)(outThread)
+#define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))getCurrentTaskId)(outThread)
 
 enum {
     PF_LOCK_COUNT_OFFSET = 0x04,
@@ -5366,7 +5366,7 @@ extern "C" void fn_800B7E38(u32 status);
 
 #pragma dont_inline on
 
-extern "C" s32 fn_800B7EAC(s32 *outTaskId);
+extern "C" s32 getCurrentTaskId(s32 *outTaskId);
 
 
 extern "C" s32 pfkCreateSemaphore(void *arg0);

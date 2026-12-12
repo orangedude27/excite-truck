@@ -403,7 +403,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void fn_800B0748(void);
 extern "C" void fn_800B78EC(void);
 extern "C" void fn_800B78F0(void);
-extern "C" s32 fn_800B7EAC(s32 *);
+extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
 extern "C" void fn_800CF284(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
@@ -1991,15 +1991,15 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     extern void VFiPFPATH_getLongNameformShortName(void *, void *, s32);
     extern s32 VFiPFPATH_transformInUnicode(s16 *, s32);
     extern s32 fn_800AA4EC(void *, void *);
-    extern s32 fn_800AB378(void *, s32);
+    extern s32 VFiPFENT_ITER_seek(void *, s32);
     extern s32 fn_800AC4AC(void *, s32);
     extern s32 fn_800B3754(s32, s32 *, s32);
-    extern s32 fn_800B5070(s32, s32 *);
-    extern s32 fn_800B5324(void *, u8 *, u32, u32, u32, u32 *, s32);
+    extern s32 VFiPFFSTR_ParsePathNumber(s32, s32 *);
+    extern s32 readVolumeData(void *, u8 *, u32, u32, u32, u32 *, s32);
     extern const char lbl_805591F0[];
     extern const char lbl_805591F4[];
     u8 nameBuf[16];
-    s32 sp14;
+    volatile s32 sp14;
     u32 sp10, spC, sp8;
     s32 var_r23;
     s32 var_r30;
@@ -2028,12 +2028,12 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
     ((u8 *)arg1)[0x20C] = 0;
     *(s16 *)arg1 = 0;
     if ((*(u32 *)((const u8 *)vfManagerBlock + 0x60) & 2) == 2) {
-        var_r23 = fn_800B5070(arg2, &sp14);
+        var_r23 = VFiPFFSTR_ParsePathNumber(arg2, (s32 *)&sp14);
     }
     if ((u32)var_r23 == 1) {
-        vol = *(void **)(self + 0x3C);
         steps = sp14 - 1;
         prev = *(s32 *)self;
+        vol = *(void **)(self + 0x3C);
         *(void **)(self + 4) = vol;
         shift = *(u8 *)((u8 *)vol + 0x20) - 5;
         *(s32 *)(self + 0x40) = -1;
@@ -2041,16 +2041,16 @@ extern "C" s32 fn_800AB528(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, s
         *(u8 *)(self + 0x6C) = shift;
         *(s16 *)(self + 0x4A) = (s16)(big - 1);
         *(s32 *)self = steps;
-        attempt = fn_800AB378(self, 0);
+        attempt = VFiPFENT_ITER_seek(self, 0);
         var_r23 = attempt;
         if (attempt != 0) {
             *(s32 *)self = prev;
-            fn_800AB378(self, 0);
+            VFiPFENT_ITER_seek(self, 0);
         } else {
             if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
                 value = 0x10;
             } else {
-                value = fn_800B5324(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp10, 0);
+                value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp10, 0);
                 tmp = 0x11;
                 if (sp10 == 0x20) {
                     tmp = value;
@@ -2068,25 +2068,25 @@ loop_16:
                 return 3;
             }
             if ((self[0x4C] & 0x40) != 0) {
-                vol = *(void **)(self + 0x3C);
                 prev = *(s32 *)self;
                 *(void **)(self + 4) = vol;
+                vol = *(void **)(self + 0x3C);
                 shift = *(u8 *)((u8 *)vol + 0x20) - 5;
                 *(s32 *)(self + 0x40) = -1;
                 big = 1 << shift;
                 *(u8 *)(self + 0x6C) = shift;
                 *(s16 *)(self + 0x4A) = (s16)(big - 1);
                 *(s32 *)self = sp14;
-                attempt = fn_800AB378(self, 0);
+                attempt = VFiPFENT_ITER_seek(self, 0);
                 var_r23 = attempt;
                 if (attempt != 0) {
                     *(s32 *)self = prev;
-                    fn_800AB378(self, 0);
+                    VFiPFENT_ITER_seek(self, 0);
                 } else {
                     if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
                         value = 0x10;
                     } else {
-                        value = fn_800B5324(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &spC, 0);
+                        value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &spC, 0);
                         tmp = 0x11;
                         if (spC == 0x20) {
                             tmp = value;
@@ -2108,7 +2108,7 @@ loop_16:
                     if (((var_r27 != 0) && (var_r27 != (var_r27 & flag))) || ((var_r28 != 0) && (var_r28 == (var_r28 & flag)))) {
                         var_r23 = -1;
                     }
-                } else if ((var_r27 != 0x7F) && (flag != var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
+                } else if ((var_r27 != 0x7F) && ((u32)flag != (u32)var_r27) && ((!(flag & var_r27)) || (flag & var_r28))) {
                     var_r23 = -1;
                 }
                 if (var_r23 == -1) {
@@ -2218,16 +2218,16 @@ loop_106_body:
 block_98:
     prev = *(s32 *)self;
     *(s32 *)self = prev + 1;
-    attempt = fn_800AB378(self, 0);
+    attempt = VFiPFENT_ITER_seek(self, 0);
     if (attempt != 0) {
         *(s32 *)self = prev;
-        fn_800AB378(self, 0);
+        VFiPFENT_ITER_seek(self, 0);
         value = attempt;
     } else {
         if ((u32)(*(s32 *)(self + 0x44) + 0x10000) == 0xFFFF) {
             value = 0x10;
         } else {
-            value = fn_800B5324(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp8, 0);
+            value = readVolumeData(*(void **)(self + 4), self + 0x4C, *(u32 *)(self + 0x44), *(u16 *)(self + 0x48), 0x20, &sp8, 0);
             tmp = 0x11;
             if (sp8 == 0x20) {
                 tmp = value;
@@ -3113,7 +3113,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume);
  * waiter when the count reaches zero. */
 #define VFiPFLOCK_Acquire           vfLockAcquire
 #define VFiPFLOCK_Release           vfLockRelease
-#define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))fn_800B7EAC)(outThread)
+#define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))getCurrentTaskId)(outThread)
 
 enum {
     PF_LOCK_COUNT_OFFSET = 0x04,
@@ -3761,7 +3761,7 @@ extern "C" void fn_800B7E38(u32 status);
 
 #pragma dont_inline on
 
-extern "C" s32 fn_800B7EAC(s32 *outTaskId);
+extern "C" s32 getCurrentTaskId(s32 *outTaskId);
 
 
 extern "C" s32 pfkCreateSemaphore(void *arg0);

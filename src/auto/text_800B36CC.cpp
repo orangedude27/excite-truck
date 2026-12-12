@@ -453,7 +453,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void fn_800B0748(void);
 extern "C" void fn_800B78EC(void);
 extern "C" void fn_800B78F0(void);
-extern "C" s32 fn_800B7EAC(s32 *);
+extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
 extern "C" void fn_800CF284(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
@@ -8918,7 +8918,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume) {
  * waiter when the count reaches zero. */
 #define VFiPFLOCK_Acquire           vfLockAcquire
 #define VFiPFLOCK_Release           vfLockRelease
-#define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))fn_800B7EAC)(outThread)
+#define VFiPFTHREAD_GetCurrentThread(outThread) ((s32 (*)(u32 *))getCurrentTaskId)(outThread)
 
 enum {
     PF_LOCK_COUNT_OFFSET = 0x04,
@@ -12458,11 +12458,11 @@ void fn_800B78EC(void) {
 
 }
 
-/* Tail-call thunk to pfk_get_task_id / VFiPFTHREAD_GetCurrentThread (fn_800B7EAC),
+/* Tail-call thunk to pfk_get_task_id / VFiPFTHREAD_GetCurrentThread (getCurrentTaskId),
  * which stores the current OSThread handle through its pointer argument: the
  * caller's out-parameter passes straight through the branch. */
 void fn_800B78F0(void) {
-    ((void (*)(void))fn_800B7EAC)();
+    ((void (*)(void))getCurrentTaskId)();
 }
 
 extern "C" void getCalendarDateTime(void *dateOut, void *timeOut) {
@@ -12664,7 +12664,7 @@ extern "C" s32 fn_800B7E5C(s8 slot) {
 }
 
 /* pfk_get_task_id: store the current OSThread handle in *outTaskId, or return an error code (-2 if null, -3 if no current thread). */
-extern "C" s32 fn_800B7EAC(s32 *outTaskId) {
+extern "C" s32 getCurrentTaskId(s32 *outTaskId) {
 #define sErrInvalidParam lbl_8031B190
 #define sInfoFailedGetCurrentThread lbl_8031B1C0
     s32 currentThread;
