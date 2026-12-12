@@ -401,7 +401,7 @@ void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
 #pragma push
 #pragma processor 750
 /* Builds a 2D direction vector (sin(angle), cos(angle)) and passes it to setupGroundCameraFrame. */
-void fn_801C3AF8(s32 arg0, s32 arg1, f32 angle) {
+void setupCameraFrameFromAngle(s32 arg0, s32 arg1, f32 angle) {
     f32 direction[2];
     f32 cosine;
     f32 sine;
@@ -915,7 +915,7 @@ __repair_literal = 4;
                 case 0:
                     lane[0] = *(f32 *)(rec + 0x218) + *(f32 *)(rec + 0x224) * (f32)n;
                     lane[1] = *(f32 *)(rec + 0x21c) + *(f32 *)(rec + 0x228) * (f32)n;
-                    fn_801C3AF8((s32)pl, (s32)lane, *(f32 *)(rec + 0x220));
+                    setupCameraFrameFromAngle((s32)pl, (s32)lane, *(f32 *)(rec + 0x220));
                     break;
                 case 2:
                     ((u32 *)xz)[0] = *(u32 *)(rec + 0x218);
@@ -961,7 +961,7 @@ __repair_literal = 4;
                         angle = atan2Thunk(mtx.rot.m[6], mtx.rot.m[8]);
                         pos2[1] = mtx.trans.z;
                         pos2[0] = mtx.trans.x;
-                        fn_801C3AF8((s32)pl, (s32)pos2, angle);
+                        setupCameraFrameFromAngle((s32)pl, (s32)pos2, angle);
                     }
                     break;
                 default:
