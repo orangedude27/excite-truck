@@ -309,7 +309,7 @@ s32 fn_80131B10(s32 object, s32 deleteFlag) {
 /* RealName: ValueTable_Hash. Hash every {name, value} string pair in the table:
    start at 0xBABBA, add each signed char of the name plus 0xBAF, then each
    signed char of the value plus 0xFAC0000 minus 0x5355. */
-s32 fn_80131B50(void *arg0)
+s32 valueTableHash(void *arg0)
 {
   s32 entryCount = *((s32 *) (((char *) arg0) + 0xC));
   s32 hash;
