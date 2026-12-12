@@ -251,7 +251,7 @@ void fn_80134998(void) {
  * "Proxer" object currentProxer (resetProxerCarEntry = fn_80136D20 update + zero its smoothed
  * values), runs the per-car hook rearmAiCarProximityHook (an empty stub) and sets the flag so the
  * next flush (updateAIProximity) re-initializes that car again. */
-/* Re-arms every AI car's proximity record after a restart: resets its Proxer entry, runs the per-car hook and flags it for re-initialization. */ void rearmAiCarProximityRecords(void) {
+void rearmAiCarProximityRecords(void) {
     extern void resetProxerCarEntry(void *, s32);
     extern void rearmAiCarProximityHook(s32);
     struct AICarInfo { s32 carIndex; u8 needsReset; };
