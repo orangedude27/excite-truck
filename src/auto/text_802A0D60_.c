@@ -105,7 +105,7 @@ float fn_802A0F7C(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Return whether the ground surface line debug overlay should be shown. */
-extern "C" s32 fn_802A0FBC(void) {
+extern "C" s32 shouldShowGroundSflineDebug(void) {
     struct V30 {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -298,7 +298,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
 extern double mslLog2(double);
 extern double mslSqrt(double);
 extern void invalidateIndex(void *);
-extern s32 fn_802A0FBC(void);
+extern s32 shouldShowGroundSflineDebug(void);
 extern void findDecalTrackCrossing(float *, float *);
 extern void initZoneLiteDisplay(void);
 extern s32 DrawListWrapper_create(s32);
@@ -321,7 +321,7 @@ void fn_802A1290(void) {
     float k, sz, a, scale, lo, d, b, hi;
     float t, offsetX, offsetY;
     initZoneLiteDisplay();
-    if (fn_802A0FBC() != 0) {
+    if (shouldShowGroundSflineDebug() != 0) {
         lbl_8055F844 = RegisterTextureByName(lbl_80349914, 0);
         n = (s32)(lbl_80564704 / lbl_80564708) | 1;
         sz = lbl_80564708 * (float)n;
