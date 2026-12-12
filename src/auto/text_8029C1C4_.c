@@ -32,7 +32,7 @@ extern void DrawModelInstance(int);
 extern void fn_8029D644(void *);
 extern float DrawList_distanceToCamera(void *);
 extern void getObjectBoundingSphere(void *, float *, float *);
-extern int fn_8029D4CC(void *);
+extern int isWaterPoolNearCamera(void *);
 extern int fn_8029EAE8(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -133,7 +133,7 @@ void fn_8029C22C(void) {
     while (index < *(volatile int *)&numWaterPools) {
         void *object;
         object = (void *)*slot;
-        if (fn_8029D4CC(object)) {
+        if (isWaterPoolNearCamera(object)) {
             getObjectBoundingSphere(object, position, &spread);
             poolDistance = DrawList_distanceToCamera(position) - spread;
             if (bestObject == 0 || poolDistance < closestDistance) {
@@ -930,7 +930,7 @@ extern unsigned char lbl_80349780[];
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-int fn_8029D4CC(void *arg0) {
+int isWaterPoolNearCamera(void *arg0) {
     register void *object = arg0;
     register float temp_f31;
     register float temp_f2;
