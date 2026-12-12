@@ -555,7 +555,7 @@ extern int fn_802DB2A8(int);
 extern void fn_802DB2B0(int);
 extern void fn_802DB2A0(void);
 extern void __AXDSPInitCallback_801293D0(void);
-extern void fn_802D6B08(void *);
+extern void drRenderSurface(void *);
 extern void fn_802CC550(int, float, float);
 extern float lbl_80564F58;
 extern float lbl_80564F5C;
@@ -695,7 +695,7 @@ void fn_802CDB5C(int arg0) {
                 callbackCount++;
             }
             object = work.cur.object;
-            fn_802D6B08(object);
+            drRenderSurface(object);
             fn_802CC550(recordId, fxTable[work.cur.id],
                         *(float *)((char *)object + 8));
             cursor += 0x10;

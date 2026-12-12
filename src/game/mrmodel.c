@@ -229,7 +229,7 @@ void mrModelSortDisplayEntries(void) {
 extern void DrawList_setupMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_802D0610(int);
-extern void fn_802D6B08(int);
+extern void drRenderSurface(int);
 extern void fn_802DAA18(void);
 extern void fn_802DB2BC(unsigned char);
 extern int gModelInstances[];
@@ -245,7 +245,7 @@ extern int gModelInstances[];
                 fn_802DAA18();
             }
             fn_802DB2BC(*(unsigned char *)((char *)resNode + 4));
-            fn_802D6B08(*(int *)resNode);
+            drRenderSurface(*(int *)resNode);
             resNode = *(void **)((char *)resNode + 16);
         }
         DrawList_RestoreNormalMode();
@@ -1748,7 +1748,7 @@ void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, i
             fn_802DB2BC(local.status);
             for (i = 0; i < *(int *)groups; i++) {
                 char *group = *(char **)((char *)groups + 4) + i * 0x10;
-                fn_802D6B08(*(int *)(group + 0xC));
+                drRenderSurface(*(int *)(group + 0xC));
             }
             DrawList_RestoreNormalMode();
         }
@@ -2096,7 +2096,7 @@ void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask,
             for (i = 0; i < *(int *)groupList; i++) {
                 char *item = *(char **)((char *)groupList + 4) + i * 0x10;
                 if (groupMask & (1 << *(int *)item)) {
-                    fn_802D6B08(*(int *)(item + 0xC));
+                    drRenderSurface(*(int *)(item + 0xC));
                 }
             }
         }

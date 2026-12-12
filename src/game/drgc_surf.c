@@ -1460,7 +1460,7 @@ void drVertexFormatCacheShutdown(void) {
 }
 #pragma scheduling on
 /* Apply a surface's state command, then draw it through the CPU-lighting path when bit 3 of gxRenderStateFlags is set, otherwise through the standard vertex-layout dispatcher. */
-void fn_802D6B08(void *surface) {
+void drRenderSurface(void *surface) {
     drApplySurfStateCommand(surface);
     if (gxRenderStateFlags & 8) {
         fn_802D6170(surface);
