@@ -731,14 +731,14 @@ s32 getNoteTrack(s32 index) {
 }
 
 extern char lbl_80348A80[];
-extern void fn_8028829C(void);
+extern void carSnapshotNoOpConstructor(void);
 extern void initCarSnapshotPool(int);
-/* Allocates and initializes the global object pool at sCarSnapshotPool for getRealCarRecordCount() entries of 0x160 bytes each, constructing elements with fn_8028829C and zeroing the storage. */
+/* Allocates and initializes the global object pool at sCarSnapshotPool for getRealCarRecordCount() entries of 0x160 bytes each, constructing elements with carSnapshotNoOpConstructor and zeroing the storage. */
 void initCarSnapshotPool(int arg0) {
     int count = getRealCarRecordCount();
     int size = count * 0x160;
     int memory = operatorNewArray(size + 0x10, lbl_80348A80, size);
-    *(void **)sCarSnapshotPool = (void *)constructNewArray(memory, fn_8028829C, 0, 0x160, count);
+    *(void **)sCarSnapshotPool = (void *)constructNewArray(memory, carSnapshotNoOpConstructor, 0, 0x160, count);
     count = getRealCarRecordCount();
     *(int *)(sCarSnapshotPool + 4) = count;
     sCarSnapshotPool[8] = 0;
@@ -748,7 +748,7 @@ void initCarSnapshotPool(int arg0) {
 /* No-op element-constructor callback for constructNewArray: initCarSnapshotPool passes it
  * when allocating the 0x160-byte car snapshot records at sCarSnapshotPool, which
  * are zeroed by memset afterwards and need no per-element initialization. */
-void fn_8028829C(void) {}
+void carSnapshotNoOpConstructor(void) {}
 
 void fn_802882A0(void) {
     /* Free the object pool at sCarSnapshotPool (storage at pool-0x10) and clear
