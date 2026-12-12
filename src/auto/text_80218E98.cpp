@@ -7361,16 +7361,16 @@ extern "C" void *constructImageWidget(void *widget, void *descriptor) {
 }
 
 /* Destructor for a UI image object: restores its vtable, releases the owned image resource, resets base state, and optionally deletes the object. */
-extern "C" void *destroyImageWidget(void *self, s32 deleteFlag) {
-    s32 ownedResource;
+/* Destroy the image widget: restore its vtable, release the owned image art, clear the handle, run the base widget destructor and free the object when deleting. */ extern "C" void *destroyImageWidget(void *self, s32 deletingFlag) {
+    s32 imageArt;
     if (self) {
-        ownedResource = *(s32 *)((u8 *)self + 0x254);
+        imageArt = *(s32 *)((u8 *)self + 0x254);
         *(void ***)self = lbl_8033E2CC;
-        if (ownedResource)
-            releaseImageArt((void *)ownedResource);
+        if (imageArt)
+            releaseImageArt((void *)imageArt);
         *(s32 *)((u8 *)self + 0x254) = 0;
         fn_8021915C(self, 0);
-        if (deleteFlag > 0)
+        if (deletingFlag > 0)
             fn_80128668(self);
     }
     return self;
