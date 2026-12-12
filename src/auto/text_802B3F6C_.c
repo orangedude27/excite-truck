@@ -616,25 +616,25 @@ check_count:
 
 #pragma push
 #pragma scheduling invalid_target
-void freeSkagTableBlock(void *owner) {
+/* Free the 0x400-entry skag table block owned by *owner, destroying each entry first when the block's active flag is set, then clear *owner. */ void freeSkagTableBlock(void *owner) {
     /* Free the 0x400-entry block owned by *owner, finalizing each entry if active. */
-    unsigned int i;
-    char *entryPtr;
+    unsigned int entryIndex;
+    char *entry;
     void *block;
 
     block = *(void **)owner;
     if (block != 0) {
         if (block != 0) {
             if (*(unsigned char *)((char *)block + 0x2000) != 0) {
-                i = 0;
-                entryPtr = (char *)block;
+                entryIndex = 0;
+                entry = (char *)block;
                 do {
-                    int keep;
-                    destroySkagBlock(entryPtr);
-                    i += 1;
-                    keep = i < 0x400;
-                    entryPtr += 8;
-                    if (!keep)
+                    int hasMore;
+                    destroySkagBlock(entry);
+                    entryIndex += 1;
+                    hasMore = entryIndex < 0x400;
+                    entry += 8;
+                    if (!hasMore)
                         break;
                 } while (1);
             }
