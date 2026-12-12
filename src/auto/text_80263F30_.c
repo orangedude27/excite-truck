@@ -228,7 +228,7 @@ extern unsigned char creditsItemList[];
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
     extern void fn_8026523C(void *), fn_80265558(void *), fn_802655A4(void *);
-    extern void fn_80265268(void *, int, char *, float), fn_8026557C(void *, float), fn_80265610(void *, float);
+    extern void fillFiretextCreditsItem(void *, int, char *, float), fn_8026557C(void *, float), fn_80265610(void *, float);
     char *strings=lbl_80346338;
     char *type;
     PropertyReader802640C4 *props = (PropertyReader802640C4 *)entry;
@@ -250,7 +250,7 @@ extern unsigned char creditsItemList[];
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
         line=props->getString(lbl_8055C474);
         fontId=props->getInt(lbl_8055C47C);
-        fn_80265268(textItem,fontId,line,timer);
+        fillFiretextCreditsItem(textItem,fontId,line,timer);
         ADD_CREDITS_ITEM(textItem);
         *(char **)item=props->getString(lbl_8055C46C);
         fn_80264098(item,5);
@@ -977,7 +977,7 @@ void fn_8026523C(void *item) {
 int strlen(char *);
 /* Fill a firetext credits item: store its font id, copy at most 0x96 characters of
  * the line into its text buffer (NUL-terminating), then record the length and start time. */
-void fn_80265268(void *item, int fontId, char *line, float startTime) {
+void fillFiretextCreditsItem(void *item, int fontId, char *line, float startTime) {
     int count = 0x96;
     char *dst = (char *)item + 0x1C;
     char *src = line;
@@ -1001,7 +1001,7 @@ done:
 }
 
 /* A "firetext" credits item.  Credits_BuildItem builds it under the name "TextWoot" (0xbc bytes)
-   and fn_80265268 hands it the line to show; its class vtable is lbl_80346618 and
+   and fillFiretextCreditsItem hands it the line to show; its class vtable is lbl_80346618 and
    FireTextDraw is that vtable's slot 0x28 (draw the line). */
 typedef struct FireText {
     /* 0x00 */ void *vt;
@@ -1009,7 +1009,7 @@ typedef struct FireText {
     /* 0x08 */ int y;
     /* 0x0C */ char pad0C[0x0C];
     /* 0x18 */ int fontId;      /* the text object UIStyle_getTextBounds measures / fn_8022BD40 draws */
-    /* 0x1C */ char text[0x98]; /* the line, at most 0x96 characters (fn_80265268) */
+    /* 0x1C */ char text[0x98]; /* the line, at most 0x96 characters (fillFiretextCreditsItem) */
     /* 0xB4 */ int length;      /* strlen(text) */
     /* 0xB8 */ float startTime; /* the credits clock the line starts typing out at */
 } FireText;
