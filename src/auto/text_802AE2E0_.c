@@ -7,7 +7,7 @@ extern int valueFileObjectList[3];
 typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists802AE328;
 extern char lbl_80349FF0[];
 extern u8 valueFileListInitialized;
-extern u8 lbl_8055F959;
+extern u8 valueFileListResetFlag;
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
@@ -39,7 +39,7 @@ void fn_802AE374(void) {
     /* Reset the global object list on subsystem startup: mark it uninitialized,
      * raise its reset flag and clear the recorded entry count. */
     valueFileListInitialized = 0;
-    lbl_8055F959 = 1;
+    valueFileListResetFlag = 1;
     valueFileObjectList[1] = 0;
 }
 #pragma opt_common_subs reset
@@ -55,7 +55,7 @@ void releaseTrackedValueFiles(void) {
     }
     valueFileObjectList[1] = 0;
     valueFileListInitialized = 0;
-    lbl_8055F959 = 0;
+    valueFileListResetFlag = 0;
 }
 #pragma push
 #pragma use_lmw_stmw off
@@ -99,7 +99,7 @@ extern "C" int findParamObject(void *query) {
 #pragma cplusplus reset
 #pragma pop
 extern u8 valueFileListInitialized;
-extern u8 lbl_8055F959;
+extern u8 valueFileListResetFlag;
 extern void fn_802AE328(void);
 #pragma scheduling invalid_target
 /* Return the entry at the given index from the global object list, initializing the list on first use. */
