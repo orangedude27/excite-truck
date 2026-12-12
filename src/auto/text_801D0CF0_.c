@@ -30,12 +30,12 @@ extern "C" void destroyAllManagers(void) {
     public:
         virtual ~Manager();
     };
-    int i;
-    Manager *manager;
+    int managerIndex;
+    Manager *managerObject;
 
-    for (i = gManagerCount - 1; i >= 0; i--) {
-        manager = (Manager *)gManagerList[i];
-        delete manager;
+    for (managerIndex = gManagerCount - 1; managerIndex >= 0; managerIndex--) {
+        managerObject = (Manager *)gManagerList[managerIndex];
+        delete managerObject;
     }
     gManagerCount = 0;
 }
