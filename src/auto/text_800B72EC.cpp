@@ -3614,7 +3614,7 @@ extern "C" s32 buildFATBootSector(void *fileState, u8 *bootSector, s32 *fatType,
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" s32 fn_800B8BE8(s32 context) {
+extern "C" s32 nandInitOnceAndSubmitEntry(s32 context) {
     /* Initialize NAND once and capture the current directory, then register the given context; returns 0 on success or a negative error. */
     if (!context) return -0x14;
     if (!lbl_8055DD2C) {
