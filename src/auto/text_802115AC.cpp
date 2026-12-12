@@ -26,7 +26,7 @@ extern "C" unsigned char gUiSoundGroups[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *lbl_8055B6B0;
 extern "C" int lbl_8055EF40;
-extern "C" float lbl_8055EF10;
+extern "C" float sFrameDeltaTime;
 extern "C" float lbl_80563434;
 extern "C" void *lbl_8055EF38;
 extern "C" void *operatorNew(s32, const char *);
@@ -348,7 +348,7 @@ extern "C" void fn_80211690(s32 arg0) {
         lbl_8055EF1C = ArtSetGet(base + 0x138);
         lbl_8055EF20 = ArtSetGet(base + 0x148);
     }
-    lbl_8055EF10 = lbl_80563434;
+    sFrameDeltaTime = lbl_80563434;
     fn_8022A5E4();
     fn_80216710();
     if (isZero == 0) {
@@ -518,7 +518,7 @@ extern "C" void shutdownUISubsystem(int);
 extern "C" int KERNEL_GetTimeMs(void);
 extern "C" int HomeMenu_isActive(void);
 extern "C" int lbl_8055EF14;
-extern "C" float lbl_8055EF10;
+extern "C" float sFrameDeltaTime;
 extern "C" int lbl_8055EF40;
 extern "C" float lbl_80563434;
 extern "C" float lbl_80563440;
@@ -554,9 +554,9 @@ extern "C" int fn_80211F54(void) {
         } else {
             deltaTime = scaledDelta;
         }
-        lbl_8055EF10 = deltaTime;
+        sFrameDeltaTime = deltaTime;
     } else {
-        lbl_8055EF10 = lbl_80563434;
+        sFrameDeltaTime = lbl_80563434;
     }
     lbl_8055EF14 = nowMs;
 }
@@ -2036,7 +2036,7 @@ extern "C" s32 getActiveWindowMenuIndex(void) {
     return 0;
 }
 #pragma dont_inline reset
-#define DELTA_TIME lbl_8055EF10  /* .sbss: clamped per-frame delta time, updated by updateFrameDeltaTime */
+#define DELTA_TIME sFrameDeltaTime  /* .sbss: clamped per-frame delta time, updated by updateFrameDeltaTime */
 extern "C" f32 getFrameDeltaTime(void) {
     /* Return the current frame's clamped delta time in seconds. */
     return DELTA_TIME;
