@@ -417,7 +417,7 @@ extern "C" void *fn_802066C8(void *soundObject, u32 deleteFlag) {
  * Either way the dirty flag goes up, so the next update (Sound3D_flushQueuedMix) hands the
  * flags to the VoiceSnd, which passes them to the mixer.
  */
-extern "C" void Sound3D_setAuxGroup(void *sound, int soundIndex, int enable) {
+/* Sets a Sound3D's aux-send flags from the sound-group table slot holding its scene index; clears them when ungrouped or disabled, and marks the flags dirty either way. */ extern "C" void Sound3D_setAuxGroup(void *sound, int soundIndex, int enable) {
     /* The two Sound3D fields written here; the class is laid out below. */
     #define auxFlags (*(int *)((char *)sound + 0x14))
     #define auxFlagsDirty (*(unsigned char *)((char *)sound + 0x4F))
