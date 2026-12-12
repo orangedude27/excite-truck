@@ -1460,7 +1460,7 @@ extern "C" long isCareerPathCleared(void *pathRecord) {
 
 #pragma push
 #pragma scheduling invalid_target
-long fn_8027C850(void *arg0) {
+long careerBracketReachedHandler(void *arg0) {
     char *name;
     long index;
     name = *(char *volatile *)((char *)arg0 + 4);
@@ -1506,7 +1506,7 @@ clear_first:
         goto done;
     }
 
-    if (fn_8027C850(object) != 0) {
+    if (careerBracketReachedHandler(object) != 0) {
         source = getLocalizedText(eventGoalBase + 0x13C);
         dest = (char *)outText;
         goto copy_second;
@@ -1653,7 +1653,7 @@ extern "C" long isContestGradePassing(void *arg0);
 
 /* Challenge-path bracket-reached handler for isEventPathBracketReached: a constant "return true"
  * predicate -- challenge brackets are open from the start, paired with the career
- * handler fn_8027C850 which checks the preceding bracket. */
+ * handler careerBracketReachedHandler which checks the preceding bracket. */
 long fn_8027CBF0(void) { return 1; }
 
 #pragma push
@@ -1840,7 +1840,7 @@ extern "C" long getContestGrade(long contestName) {
  * table (gEventPathOracle + 0xAF0C, through fn_8027C26C) and asks the handler for that
  * record's event-path type (0 = career, 1 = challenge) whether the bracket has been
  * *reached*, that is whether the bracket ahead of it in the path is through.  The
- * career handler (fn_8027C850) looks this bracket up in the goal table, takes the
+ * career handler (careerBracketReachedHandler) looks this bracket up in the goal table, takes the
  * record before it and runs that path's goal check (isCareerPathCleared) on it -- a first
  * bracket of a path has nothing to clear -- while the challenge handler
  * (fn_8027CBF0) is always reached, its brackets being open from the start.
@@ -1854,7 +1854,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
     long pathType = record->goalType;
     switch (pathType) {
     case 0:
-        return ((long (*)(void))fn_8027C850)();
+        return ((long (*)(void))careerBracketReachedHandler)();
     case 1:
         return ((long (*)(void))fn_8027CBF0)();
     default:
