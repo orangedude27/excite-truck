@@ -727,7 +727,7 @@ extern "C" void fn_801785A4(void *object) {
 #define FOURCC_OBST 0x4f425354 /* 'OBST' */
 /* Classifies a sound archive/header buffer: returns 0 for known archive magics
  * (CAR, PCAR, ACAR, NCAR), 2 for an OBST header with field 0x50 == 0x14, else 1. */
-int classifyHeader(void *header) {
+/* Classify a sound-archive header buffer: 0 for known car-archive magics (CAR/PCAR/ACAR/NCAR), 2 for an OBST header with field +0x50 == 0x14, else 1. */ int classifyHeader(void *header) {
     int isKnownArchive = 0;
     unsigned int magic = *(unsigned int *)header;
     if (magic == FOURCC_CAR || magic == FOURCC_PCAR ||
