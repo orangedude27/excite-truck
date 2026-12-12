@@ -17,7 +17,7 @@ void fn_801FC8A8(void) {
 
 /* Shut the "track.grf" EB resource down: tail-call the shared EB teardown
  * (fn_801EBBB4), which releases the two resource handles lbl_8055AFBC and
- * lbl_8055AFB8, then destroys the gEBContext singleton gEBSceneContext and
+ * gParamModelHandle, then destroys the gEBContext singleton gEBSceneContext and
  * frees its block -- or, when no context is loaded, brings down the whole
  * list of engine subsystems (fn_802AE9D0) instead. */
 void fn_801FC8D8(void) {
@@ -35,7 +35,7 @@ int fn_801FC8DC(void) {
 
 /* Release the "track.grf" EB resource: the shutdown half of the pair whose init
  * is fn_801FC8A8 / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> fn_801EBBB4), which
- * releases the two resource handles lbl_8055AFBC / lbl_8055AFB8, clears the
+ * releases the two resource handles lbl_8055AFBC / gParamModelHandle, clears the
  * 24-entry cached subsystem table lbl_804885E8 and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
  * WorldEndCommon (endWorldCommon) calls this while tearing the world down. */

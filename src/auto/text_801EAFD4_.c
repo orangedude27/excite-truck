@@ -21,7 +21,7 @@ public:
 extern char lbl_8033A048[];
 extern char lbl_80339E88[];
 extern s32 *gEBSceneContext;
-extern s32 lbl_8055AFB8;
+extern s32 gParamModelHandle;
 extern s32 lbl_8055AFBC;
 extern f32 lbl_8055EBA4;
 extern f32 lbl_80562E6C;
@@ -590,7 +590,7 @@ extern "C" void fn_801EB9A4(s32 *arg0) {
 
 #define gEBContext gEBSceneContext
 #define gEBDefaultValue lbl_8055EBA4
-#define gParamHandle lbl_8055AFB8
+#define gParamHandle gParamModelHandle
 #define gSoundHandle lbl_8055AFBC
 
     gEBContext = (s32 *)((void *(*)(void *, s32, u32 *, u32 *, u8 *, u8 *))getResourceData)(
@@ -660,7 +660,7 @@ void fn_801EBB7C(void *word, s32 base) {
     if (*(s32 *)word) *(s32 *)word += base;
 }
 
-extern s32 lbl_8055AFB8;
+extern s32 gParamModelHandle;
 extern s32 lbl_8055AFBC;
 extern s32 *gEBSceneContext;
 extern s32 releaseResource(s32);
@@ -672,9 +672,9 @@ extern void MlistSort(s32);
 void fn_801EBBB4(void) {
     MRModel_ReleaseModel(lbl_8055AFBC);
     lbl_8055AFBC = -1;
-    if (lbl_8055AFB8 != -1) {
-        MRModel_ReleaseModel(lbl_8055AFB8);
-        lbl_8055AFB8 = -1;
+    if (gParamModelHandle != -1) {
+        MRModel_ReleaseModel(gParamModelHandle);
+        gParamModelHandle = -1;
     }
     if (gEBSceneContext != 0) {
         fn_801EB824(*gEBSceneContext);
@@ -871,13 +871,13 @@ extern double __fabs(double);
 #pragma cplusplus on
 /* Draw the active weather layer while EB effects are enabled: hide the UI markers, draw the scaled view-space model and the yawed, fade-tinted model; run the sun/light fallback when disabled. */ extern "C" void drawWeatherLayer(void) {
     /* Draw the active weather layer while the EB effect is enabled: hide the two
-     * UI markers, draw model lbl_8055AFB8 with the view matrix scaled by
+     * UI markers, draw model gParamModelHandle with the view matrix scaled by
      * (1 - lbl_8055EBA4), then draw model lbl_8055AFBC yawed by the entry's +0xE0
      * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback fn_802B05D8. */
     struct Locals {
         f32 rotMtx[9];           /* yaw-rotation matrix for lbl_8055AFBC */
         volatile f32 viewPos[3]; /* camera translation, stored but never read */
-        f32 modelMtx[12];        /* view matrix with scaled translation for lbl_8055AFB8 */
+        f32 modelMtx[12];        /* view matrix with scaled translation for gParamModelHandle */
     } l;
     char *entry;                 /* current 0xE0-byte weather entry */
     f32 *viewMtx;
@@ -885,7 +885,7 @@ extern double __fabs(double);
     s32 scaled, intensity;
     if (gEBSceneContext != 0) {
         ((EBF00Widget *)lbl_804885E8[3])->setVisible(0);
-        if (lbl_8055AFB8 != -1) {
+        if (gParamModelHandle != -1) {
             DrawList_copyCurrentMatrix(l.modelMtx);
             scale = lbl_80562E68 - lbl_8055EBA4;
             l.modelMtx[9] = l.modelMtx[9] * scale;
@@ -900,7 +900,7 @@ extern double __fabs(double);
             l.modelMtx[6] = lbl_80562E74;
             l.modelMtx[7] = lbl_80562E74;
             l.modelMtx[8] = lbl_80562E68;
-            MRModel_SetInstanceTransform(lbl_8055AFB8, l.modelMtx);
+            MRModel_SetInstanceTransform(gParamModelHandle, l.modelMtx);
         }
         ((EBF00Widget *)lbl_804885E8[6])->setVisible(0);
         entry = fn_801E7E34() + getCurrentPlayerIndex() * 0xE0;
