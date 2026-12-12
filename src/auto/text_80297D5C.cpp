@@ -2099,16 +2099,21 @@ struct ExhaustTorchManSheet {
     float texStep;    /* +0x1F8: 1.0 / texGridSize, one cell in UV */
 };
 
-extern "C" void getBackfireTileUV(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5) {
-    /* Compute backfire texture quad UV bounds for tile arg1 from cached grid size/step at +0x1EC/+0x1F0/+0x1F8. */
-    float minU;
-    float minV;
-    minU = *(float*)((char*)arg0 + 0x1F8) * (float)(arg1 & (*(int*)((char*)arg0 + 0x1EC) - 1));
-    *arg2 = minU;
-    *arg3 = minU + *(float*)((char*)arg0 + 0x1F8);
-    minV = *(float*)((char*)arg0 + 0x1F8) * (float)(arg1 >> *(int*)((char*)arg0 + 0x1F0));
-    *arg4 = minV;
-    *arg5 = minV - *(float*)((char*)arg0 + 0x1F8);
+/* getBackfireTileUV - UV bounds of one cell of the backfire sprite sheet, for the quad
+ * that draws tile `tile`: its column (tile & gridSize-1) gives the left U and the
+ * right U one texStep further, its row (tile >> gridShift) gives the top V and the
+ * bottom V one texStep back. The grid lives in the ExhaustTorchMan object that
+ * initBackfireTextures filled in. */
+extern "C" void getBackfireTileUV(void *torches, int tile, float *leftU, float *rightU, float *topV, float *bottomV) {
+    struct ExhaustTorchManSheet *sheet = (struct ExhaustTorchManSheet *)torches;
+    float columnU;
+    float rowV;
+    columnU = sheet->texStep * (float)(tile & (sheet->texGridSize - 1));
+    *leftU = columnU;
+    *rightU = columnU + sheet->texStep;
+    rowV = sheet->texStep * (float)(tile >> sheet->texGridShift);
+    *topV = rowV;
+    *bottomV = rowV - sheet->texStep;
 }
 
 extern "C" int RegisterTextureByName(const char*, int);
