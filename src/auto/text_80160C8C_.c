@@ -2991,7 +2991,7 @@ struct TutorialValueEntry {
         releaseValueFile(valueTable);
 }
 /* Destroy all owned objects in the list and reset its count. */
-extern "C" void fn_801647DC(void *list) {
+extern "C" void releaseTutorialValueEntries(void *list) {
     struct Object {
         virtual void method(s32);
     };
