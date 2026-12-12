@@ -94,7 +94,7 @@ struct TimedEffect {
 extern int getRegisteredObject(int);
 extern void *getDeitySlot(int);
 extern int getDeitySlotCount(void);
-  extern char lbl_80338C78[];
+  extern char gCameraShakeASEVtable[];
 extern char lbl_80338BD0[];
 /* The delete entry point: MemFreeRing(object, 3), i.e. MemFree on the object's
  * heap.  The destructor helpers below call it with no argument because the
@@ -1649,7 +1649,7 @@ threshold_test:
 void initCameraShakeASE(void *object) {
     /* CameraShake_ASE constructor: install the vtable at +0 and clear the fields at +4 and +0x14. */
     *(int *)((char *)object + 4) = 0;
-    *(char **)((char *)object + 0) = lbl_80338C78;
+    *(char **)((char *)object + 0) = gCameraShakeASEVtable;
     *(int *)((char *)object + 0x14) = 0;
 }
 
@@ -1665,7 +1665,7 @@ void *destroyCameraShakeASE(void *object, int shouldDelete) {
     s32 ownedBlock;
     if (object != 0) {
         ownedBlock = *(s32 *)((char *)object + 0x14);
-        *(char **)object = lbl_80338C78;
+        *(char **)object = gCameraShakeASEVtable;
         *(s32 *)((char *)object + 4) = 0;
         if (ownedBlock != 0) freeOwnedHeapBlock(ownedBlock);
         if (shouldDelete > 0) ((void (*)(void *))deleteCppObjectObj)(object);
