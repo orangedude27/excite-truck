@@ -1117,16 +1117,16 @@ extern "C" void *createSound3D(int soundName, int soundClass, int position, int 
 }
 
 /* Allocate and initialize a sound object; delete and return NULL if initialization produced no handle. */
-extern "C" void *createSoundObject(int soundId, int flags) {
+/* Allocates a 0x70-byte Sound object (pool tag lbl_8055B4C8), initializes it with initSoundObject; if the object has no inner voice handle at +0xC it is destroyed and NULL returned. */ extern "C" void *createSoundObject(int soundId, int flags) {
     struct Callback { virtual ~Callback(); };
-    void *obj = (void *)operatorNew(0x70, lbl_8055B4C8);
-    if (obj != 0)
-        obj = initSoundObject(obj, soundId, flags);
-    if (obj != 0 && *(int *)((char *)obj + 0xC) == 0) {
-        delete (Callback *)obj;
-        obj = 0;
+    void *sound = (void *)operatorNew(0x70, lbl_8055B4C8);
+    if (sound != 0)
+        sound = initSoundObject(sound, soundId, flags);
+    if (sound != 0 && *(int *)((char *)sound + 0xC) == 0) {
+        delete (Callback *)sound;
+        sound = 0;
     }
-    return obj;
+    return sound;
 }
 
 #pragma scheduling invalid_target
