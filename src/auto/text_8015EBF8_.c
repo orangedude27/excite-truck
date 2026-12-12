@@ -72,7 +72,7 @@ int isUsableTube(void *tube)
 #pragma push
 #pragma cplusplus on
 /* True when a named scene object's virtual name is "circle" (case-insensitive). */
-extern "C" int fn_8015ED18(void **node) {
+extern "C" int isCircleNode(void **node) {
     class NameNode {
     public:
         virtual char *getName();
@@ -95,7 +95,7 @@ extern "C" int fn_8015ED54(void **object) {
 #pragma pop
 #pragma push
 #pragma cplusplus on
-/* Count how many children of a node have the target name (via fn_8015ED18). */
+/* Count how many children of a node have the target name (via isCircleNode). */
 extern "C" int fn_8015ED90(void **node) {
     class Node {
     public:
@@ -128,7 +128,7 @@ extern "C" int fn_8015ED90(void **node) {
     void **child;
     if (node != 0) {
         for (index = 0; (child = ((Node *)node)->get_child(index)) != 0; index++) {
-            if (fn_8015ED18(child))
+            if (isCircleNode(child))
                 count++;
         }
     }
@@ -203,7 +203,7 @@ enum {
         void *item;
         s32 index = 0;
         while ((item = ((Collection *)collection)->getAt(index)) != 0) {
-            if (fn_8015ED18((void **)item) != 0) {
+            if (isCircleNode((void **)item) != 0) {
                 s32 entryCount;
                 void *entryArray;
                 int *registry = (int *)gParamRegistry;
