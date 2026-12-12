@@ -3,7 +3,7 @@
 /* Competitor table (see CompetitorTable below), inside the static race block
    that starts at lbl_80435740. */
 extern int lbl_80435780[];
-extern float fn_801AF9EC(int, float *);
+extern float getCompetitorScore(int, float *);
 extern void *getRaceResultByIndex(int);
 extern void recordPlacingCallback();
 extern int *gRaceResultTable;
@@ -337,14 +337,14 @@ int compareFloatsWithEpsilon(float a, float b) {
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-/* Compare two entry IDs by their scores (from fn_801AF9EC), treating values below 1.0 as a sentinel (10000.0). */
+/* Compare two entry IDs by their scores (from getCompetitorScore), treating values below 1.0 as a sentinel (10000.0). */
 int compareRaceResultsByScore(const void *a, const void *b) {
     float scoreA;
     float scoreB;
     float adjustedB;
     int idB = *(const int *)b;
-    scoreA = fn_801AF9EC(*(const int *)a, 0);
-    scoreB = fn_801AF9EC(idB, 0);
+    scoreA = getCompetitorScore(*(const int *)a, 0);
+    scoreB = getCompetitorScore(idB, 0);
     adjustedB = scoreB;
     if (scoreA < raceTimeMinimum)
         scoreA = lbl_80562570;
@@ -402,7 +402,7 @@ void raceResultsTeardownStub(void) {
 extern signed char lbl_8055E634;
 extern void fn_801B8778(void);
 extern void fn_801B878C(void);
-extern float fn_801AF9EC(int, float *);
+extern float getCompetitorScore(int, float *);
 extern int compareFloatsWithEpsilon(float, float);
 extern void *getRaceResultByIndex(int);
 /* Set the global arena-event flag (lbl_8055E634) to 1/true, then notify the
@@ -835,7 +835,7 @@ void fn_801AF6FC(void)
     for (finalIndex = 0; finalIndex < tbl->count; finalSorted++, finalIndex++)
     {
       int index = *finalSorted;
-      float itemValue = fn_801AF9EC(index, 0);
+      float itemValue = getCompetitorScore(index, 0);
       fn_801B3208(index, finalIndex, itemValue);
     }
 
@@ -906,7 +906,7 @@ done:
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma small_data on
-float fn_801AF9EC(int competitorId, float *spareOut) {
+float getCompetitorScore(int competitorId, float *spareOut) {
     /* Read competitorId's {score, spare} pair from the static race block: return
        its score and, when spareOut is non-null, store its spare value there. */
     if (spareOut != 0) *spareOut = *(float *)((char *)lbl_80435740 + 4 + (competitorId << 3));
