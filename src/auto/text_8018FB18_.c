@@ -22,7 +22,7 @@ extern char lbl_80332E70[];
 extern s32 s_optionFlags;
 typedef struct VObj318 { void **vtbl; } VObj318;
 /* "Hybrid" object (0x3C bytes, name lbl_8055A470, built by createHybrid): owns two
- * driver objects and keeps one of them active at +0x10 (see fn_80191084). */
+ * driver objects and keeps one of them active at +0x10 (see setHybridActiveDriver). */
 typedef struct Hybrid {
     /* 0x00 */ void *vtable;
     /* 0x04 */ void *field4;
@@ -81,7 +81,7 @@ extern f32 s_floatEpsilon;
 extern char lbl_80332EC4[];
 extern double fabs(double);
 extern double __fabs(double);
-void fn_80191084(int, int);
+void setHybridActiveDriver(int, int);
 int fn_801B89E0(void);
 extern s32 isReplayModeActive(void);
 extern void fn_801B6658(void);
@@ -597,7 +597,7 @@ extern void resetCarTableRecord(int);
 extern "C" void fn_801B6650(int);
 extern "C" void resetCarTableRecord(int);
 #pragma cplusplus on
-extern "C" void fn_80191084(int, int);
+extern "C" void setHybridActiveDriver(int, int);
 extern "C" int fn_80191100(void *);
 #pragma cplusplus on
 extern "C" void rebindHybridActiveDriver(void *hybrid) {
@@ -624,17 +624,17 @@ extern "C" void rebindHybridActiveDriver(void *hybrid) {
     VTable *obj;
     int (*getInputDriver)(void *);
 
-    fn_80191084((int)hybrid, 0);
+    setHybridActiveDriver((int)hybrid, 0);
     fn_801B6650((int)((Hybrid *)hybrid)->racerObject);
     getInputDriver = (int (*)(void *))fn_80191100;
     inputDriver = getInputDriver(hybrid);
     gameDriver = *(unsigned int *)((char *)hybrid + 8);
     if (inputDriver != gameDriver) {
-        fn_80191084((int)hybrid, gameDriver);
+        setHybridActiveDriver((int)hybrid, gameDriver);
     } else {
-        fn_80191084((int)hybrid, *(unsigned int *)((char *)hybrid + 0xC));
+        setHybridActiveDriver((int)hybrid, *(unsigned int *)((char *)hybrid + 0xC));
     }
-    fn_80191084((int)hybrid, inputDriver);
+    setHybridActiveDriver((int)hybrid, inputDriver);
     if (((Hybrid *)hybrid)->carRecordDirty != 0) {
         ((Hybrid *)hybrid)->carRecordDirty = 0;
         resetCarTableRecord(((Hybrid *)hybrid)->carIndex);
@@ -644,9 +644,9 @@ extern "C" void rebindHybridActiveDriver(void *hybrid) {
 }
 #pragma cplusplus off
 /* Deactivate the Hybrid's active driver: swaps it to null through
- * fn_80191084, which calls the outgoing driver's onDeactivate hook. */
+ * setHybridActiveDriver, which calls the outgoing driver's onDeactivate hook. */
 void fn_80190360(int hybrid) {
-    fn_80191084(hybrid, 0);
+    setHybridActiveDriver(hybrid, 0);
 }
 
 /* Return 1 when value is 0 or 1 (a valid boolean-flag value), else 0. */
@@ -833,23 +833,23 @@ extern "C" void fn_80190388(void *arg0)
         isLess = (diff < lbl_80562098) ? 1 : 0;
         if (*(int *)((char *)unit + 0x24) == 3 || lbl_8055E528 != 0 ||
             isPaHintOptionSet() != 0 || isLess != 0) {
-            fn_80191084((int)arg0, *(int *)(self + 8));
+            setHybridActiveDriver((int)arg0, *(int *)(self + 8));
         } else if (self[0x25] != 0) {
             if (self[0x26] == 0) {
-                fn_80191084((int)arg0, *(int *)(self + 0xC));
+                setHybridActiveDriver((int)arg0, *(int *)(self + 0xC));
             } else {
-                fn_80191084((int)arg0, *(int *)(self + 8));
+                setHybridActiveDriver((int)arg0, *(int *)(self + 8));
             }
         } else if (*(int *)((char *)unit + 0x24) == 1) {
-            fn_80191084((int)arg0, *(int *)(self + 8));
+            setHybridActiveDriver((int)arg0, *(int *)(self + 8));
         } else if (fn_801B851C(*(int *)(self + 0x1C)) != 0 &&
                    fn_8026B7B4(*(int *)(self + 0x1C)) != 0) {
-            fn_80191084((int)arg0, *(int *)(self + 8));
+            setHybridActiveDriver((int)arg0, *(int *)(self + 8));
         } else {
-            fn_80191084((int)arg0, *(int *)(self + 0xC));
+            setHybridActiveDriver((int)arg0, *(int *)(self + 0xC));
         }
     } else {
-        fn_80191084((int)arg0, *(int *)(self + 0xC));
+        setHybridActiveDriver((int)arg0, *(int *)(self + 0xC));
     }
     active = *(Driver **)(self + 0xC);
     if (*(void **)(self + 0x10) == (void *)active) {
@@ -1202,8 +1202,8 @@ extern "C" void fn_80190E70(void *owner) {
     *(s32 *)((s8 *)subObject + 8) = *(s32 *)((s8 *)subObject + 0x18);
     (*(VTable **)((s8 *)hybrid + 8))->f10();
     (*(VTable **)((s8 *)hybrid + 0xC))->f10();
-    fn_80191084((int)hybrid, zero);
-    fn_80191084((int)hybrid, fn_80191100(hybrid));
+    setHybridActiveDriver((int)hybrid, zero);
+    setHybridActiveDriver((int)hybrid, fn_80191100(hybrid));
     fn_801B6658();
     clearFlag = 0;
     f1 = 0.0f;
@@ -1329,7 +1329,7 @@ extern "C" void fn_80191064(void *hybrid) {
 
 #pragma cplusplus on
 /* Switches the Hybrid driver's active sub-driver at +0x10, notifying the previous driver (virtual slot 8) before detaching and the new driver (virtual slot 7) after attaching. */
-extern "C" void fn_80191084(int hybridDriver, int newDriver) {
+extern "C" void setHybridActiveDriver(int hybridDriver, int newDriver) {
     class Driver {
     public:
         virtual void f0();
