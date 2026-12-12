@@ -1048,7 +1048,7 @@ extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 arg3, s32 
  * vf31() (vtable 0x84) answers with: bit 0 marks the entry the menu cursor
  * stands on and bit 1 the UI mode, which pick the drawer's colour and offset
  * pair. */
-extern "C" void fn_802195DC(void *widget, s32 canvas) {
+extern "C" void drawMenuTextWidget(void *widget, s32 canvas) {
     gxCanvasSwitch(canvas);
     VfObj *obj = (VfObj *)widget;
     s32 style = obj->vf31();
@@ -3418,11 +3418,11 @@ checked:
 #pragma pop
 
 #pragma dont_inline on
-/* Draw a menu entry: switch to `canvas`, fill the entry's span with the text-shadow color when its linked selection id (+0x2BC) matches +0x2C0, then draw its text (fn_802195DC). */ extern "C" void drawSelectedMenuEntry(void *widget, s32 canvas) {
+/* Draw a menu entry: switch to `canvas`, fill the entry's span with the text-shadow color when its linked selection id (+0x2BC) matches +0x2C0, then draw its text (drawMenuTextWidget). */ extern "C" void drawSelectedMenuEntry(void *widget, s32 canvas) {
     /* Set the active gx canvas, then if this object's linked selection id
        (+0x2BC) matches the expected id (+0x2C0), draw the object's horizontal
        span via gxCanvasFillRect using vf28() as width and global gTextColorShadow
-       (sbss, purpose unclear). Finally forward to fn_802195DC. */
+       (sbss, purpose unclear). Finally forward to drawMenuTextWidget. */
     gxCanvasSwitch(canvas);
     s32 *selectionIdPtr = *(s32 **)((u8 *)widget + 0x2BC);
     if (selectionIdPtr != 0 && *(s32 *)((u8 *)widget + 0x2C0) == *selectionIdPtr) {
@@ -3431,7 +3431,7 @@ checked:
         s32 width = ((VfObj *)widget)->vf28();
         gxCanvasFillRect(left, top, left + width, *(s32 *)((u8 *)widget + 0x10), gTextColorShadow);
     }
-    fn_802195DC(widget, canvas);
+    drawMenuTextWidget(widget, canvas);
 }
 #pragma dont_inline reset
 extern "C" void fn_8021D614(void *widget, s32 x, s32 y) {
