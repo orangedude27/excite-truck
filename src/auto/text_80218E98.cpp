@@ -5222,7 +5222,7 @@ extern "C" void *sliderBarWidgetVtable[];
  * sliderBarWidgetVtable): restore its vtable, release the two slider images it loaded,
  * run the base Widget destructor and, when the deleting flag is set (scalar
  * deleting destructor), free the object itself. */
-extern "C" void *fn_80220874(void *self, s32 deletingFlag) {
+extern "C" void *destroySliderBarWidget(void *self, s32 deletingFlag) {
     /* The slider bar constructSliderBar builds into a 0x264-byte UI node: the groove
        (slider1.img) drawn full size with a fill (slider2.img) scaled to
        *value between minValue and maxValue (drawSliderBar). */
