@@ -383,7 +383,7 @@ void fn_8000B150(void *arg0) {
     }
 }
 /* Call the current handler at sActiveGameState, saving and restoring state via fn_80231504 when fn_8000AD2C indicates it is needed. */
-int fn_8000B210(void *unused) {
+int dispatchActiveGameState(void *unused) {
     extern int fn_80231504(int);
     if (*(void **)sActiveGameState != 0) {
         if (((int (*)(void))fn_8000AD2C)() != 0) {
@@ -396,12 +396,12 @@ int fn_8000B210(void *unused) {
     return (int)sActiveGameState;
 }
 
-extern int fn_8000B210(void *);
+extern int dispatchActiveGameState(void *);
 /* Frame callback installed while a popup is showing: run the active handler
-   (fn_8000B210) and then draw the current popup (drawPopup).  Passing the
+   (dispatchActiveGameState) and then draw the current popup (drawPopup).  Passing the
    handler's result on is a trampoline that keeps it live in r3. */
 void fn_8000B288(void* unused) {
-    drawPopup(((int (*)(void *))fn_8000B210)(unused));
+    drawPopup(((int (*)(void *))dispatchActiveGameState)(unused));
 }
 
 extern void DrawList_beginFrame(void);
@@ -415,12 +415,12 @@ extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
 extern void fn_802D08C4(int);
 extern void fn_802C2B48(void);
-/* Render and advance one game frame: begin the draw list, update the game with the popup callback (fn_8000B288) when a popup is open or the normal state callback (fn_8000B210), draw the whiteout flash, letterbox bars and fade overlay, end the draw list, then run the post-frame hooks. */ void renderGameFrame(void) {
+/* Render and advance one game frame: begin the draw list, update the game with the popup callback (fn_8000B288) when a popup is open or the normal state callback (dispatchActiveGameState), draw the whiteout flash, letterbox bars and fade overlay, end the draw list, then run the post-frame hooks. */ void renderGameFrame(void) {
     /* Main per-frame render/update step: prepares draw state, runs player updates with mode-specific callback, then finalizes rendering. */
     DrawList_beginFrame();
     updateGameFrame(1, fn_801DF060() != 0
         ? (void (*)(void *))fn_8000B288
-        : (void (*)(void *))fn_8000B210);
+        : (void (*)(void *))dispatchActiveGameState);
     drawWhiteoutFlash();
     DrawList_drawLetterboxBars(0);
     if (getOverlayFadeValue() != 0 && fn_800217AC() != 0) {
