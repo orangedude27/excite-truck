@@ -253,7 +253,7 @@ void buildVehicleList(void *vehicleList, s32 exclusions) {
 }
 extern void *getVehicleByIndex(s32);
 extern void *findCarDefById(s32);
-extern void fn_80017D5C(void *);
+extern void shuffleWordList(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -334,7 +334,7 @@ void fn_80017C18(void *arg0, s32 *arg1)
     entry++;
   }
 
-  fn_80017D5C(arg0);
+  shuffleWordList(arg0);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -647,7 +647,7 @@ void fn_800187F8(void) {
 #pragma push
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void fn_80017D5C(void* list) {
+void shuffleWordList(void* list) {
     extern s32 randomInt(s32);
     register s32* fields = (s32*)list;
     register s32 byteOffset = 0;
