@@ -667,18 +667,20 @@ void fn_8028EE28(void *table) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling off
-/* Search a table of 0x18-byte entries for one whose name matches (first 15 bytes) and return its index. */
+/* findCacheEntryByName - look one resource name up in the effect-table cache: compare
+ * it (strnicmp, first 15 bytes) with each live 0x18-byte entry and, on a hit, store
+ * the entry index and return 1; return 0 when no entry matches. */
 int findCacheEntryByName(void *table, int name, int *outIndex) {
-    char *entry;
+    EfTableCacheEntry *entry;
     int index;
-    entry = (char *)table;
+    entry = (EfTableCacheEntry *)table;
     index = 0;
-    while (index < *(int *)((char *)table + 0x600)) {
+    while (index < ((EfTableCache *)table)->count) {
         if (fn_8002B1D8(name, entry, 15) == 0) {
             *outIndex = index;
             return 1;
         }
-        entry += 0x18;
+        entry++;
         index++;
     }
     return 0;
