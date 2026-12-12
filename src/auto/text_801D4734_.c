@@ -2805,20 +2805,20 @@ void fn_801D77E8(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma peephole off
-static inline int fn_801D77EC_Find(void *arg0, unsigned int arg1) {
-    int count;
-    unsigned int byteOffset;
+static inline int findEventItemIndex(void *event, unsigned int item) {
+    int itemCount;
+    unsigned int itemOffset;
     int index;
     void **items;
 
-    count = *(int volatile *)((char *)arg0 + 0x74);
+    itemCount = *(int volatile *)((char *)event + 0x74);
     index = 0;
-    byteOffset = 0;
-    for (; index < count; index += 1) {
-        items = *(void **)((char *)arg0 + 0x70);
-        if (*(void **)((char *)items + byteOffset) == (void *)arg1)
+    itemOffset = 0;
+    for (; index < itemCount; index += 1) {
+        items = *(void **)((char *)event + 0x70);
+        if (*(void **)((char *)items + itemOffset) == (void *)item)
             return index;
-        byteOffset += 4;
+        itemOffset += 4;
     }
     return -1;
 }
@@ -2829,7 +2829,7 @@ void removeEventItem(void *list, unsigned int item) {
     unsigned int *items;
     /* Remove `item` from the list's pointer array (+0x70, length at +0x74):
      * find its slot, move the last element into it, then shrink the count. */
-    int index = fn_801D77EC_Find(list, item);
+    int index = findEventItemIndex(list, item);
 
     if (index == -1)
         return;
