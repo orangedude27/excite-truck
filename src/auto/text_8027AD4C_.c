@@ -52,7 +52,7 @@ extern char lbl_80347C70[];
 extern char *getLocalizedText(char *);
 long isEventPathCleared(void *);
 extern long gEventPathOracle;
-long fn_8027C1C8(void *, const char *);
+long findEventPathRecordByName(void *, const char *);
 void *fn_8027C258(void *, long);
 long *fn_8027C26C(void *, const char *);
 long isCareerPathCleared(void *);
@@ -1116,7 +1116,7 @@ found:
 #pragma push
 #pragma scheduling invalid_target
 extern int __cntlzw(unsigned int);
-long fn_8027C1C8(void *container, const char *name) {
+long findEventPathRecordByName(void *container, const char *name) {
     /* Returns the index of the named entry in container's 0xC-byte event-path
        table (base at +0xAF0C, count at +0xAF10), or -1 if no name matches. */
     struct EventPathTable {
@@ -1150,7 +1150,7 @@ void *fn_8027C258(void *container, long index) {
 
 /* Look up a named entry in the object's table and return a pointer to that 0xC-byte record, or 0 if not found. */
 long *fn_8027C26C(void *container, const char *name) {
-    long index = fn_8027C1C8(container, name);
+    long index = findEventPathRecordByName(container, name);
     if (index < 0)
         return 0;
     return (long *)((char *)*(void **)((char *)container + 0xAF0C) + index * 0xC);
@@ -1464,7 +1464,7 @@ long fn_8027C850(void *arg0) {
     char *name;
     long index;
     name = *(char *volatile *)((char *)arg0 + 4);
-    index = fn_8027C1C8((void *)*(volatile long *)&gEventPathOracle, name);
+    index = findEventPathRecordByName((void *)*(volatile long *)&gEventPathOracle, name);
     if (index == 0)
         return 1;
     return isCareerPathCleared(fn_8027C26C((void *)gEventPathOracle,
