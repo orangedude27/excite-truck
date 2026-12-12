@@ -978,7 +978,7 @@ block_22:
                                     *var_r25 = var_r4;
                                 } else {
                                     temp_r5_5 = *(s16 *)((u8 *)(temp_r3_5) + (4));
-                                    *var_r25 = fn_802AFFA8((s16) (temp_r5_5 + (temp_r30 * (s16) *var_r22)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)), temp_r5_5);
+                                    *var_r25 = addTerrainGridPoint((s16) (temp_r5_5 + (temp_r30 * (s16) *var_r22)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)), temp_r5_5);
                                 }
                             }
                             if (var_r27 != 0) {
@@ -998,7 +998,7 @@ block_22:
                                 temp_r4_10 = *(s16 *)((u8 *)(temp_r3_5) + (4)) + (temp_r30 * (s16) *var_r19);
                                 sp148 = temp_r0_2;
                                 if (temp_f22 == temp_f21) {
-                                    *(var_r15 + temp_r31) = fn_802AFFA8(temp_r4_10, temp_r0_2);
+                                    *(var_r15 + temp_r31) = addTerrainGridPoint(temp_r4_10, temp_r0_2);
                                 } else {
                                     fn_8001BA68(&sp8C);
                                     if ((u16) *var_r25 > -3U) {
@@ -1033,7 +1033,7 @@ block_22:
                                     *var_r24 = var_r0_6;
                                 } else {
                                     temp_r5_6 = *(s16 *)((u8 *)(temp_r3_5) + (4));
-                                    *var_r24 = fn_802AFFA8((s16) (temp_r5_6 + (temp_r30 * (s16) *var_r16)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r17)), temp_r5_6);
+                                    *var_r24 = addTerrainGridPoint((s16) (temp_r5_6 + (temp_r30 * (s16) *var_r16)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r17)), temp_r5_6);
                                 }
                             }
                             if (var_r28 < 2) {
@@ -1280,7 +1280,7 @@ void fn_802AFF80(void *list, short value) {
 /* Sample the terrain height at grid cell (gridX, gridZ), scaled by gridCellSize
  * into world space, append the (x, height, z) point to the point buffer
  * lbl_8055F974, and return the point's u16 index. */
-/* Sample the terrain height at grid cell (arg0, arg1) scaled into world space, append the (x, height, z) point to the point buffer lbl_8055F974, and return its u16 index. */ int fn_802AFFA8(int gridX, int gridZ) {
+/* Sample the terrain height at grid cell (arg0, arg1) scaled into world space, append the (x, height, z) point to the point buffer lbl_8055F974, and return its u16 index. */ int addTerrainGridPoint(int gridX, int gridZ) {
     float point[3];
     float x = (float)gridX * gridCellSize;
     float z = (float)gridZ * gridCellSize;
