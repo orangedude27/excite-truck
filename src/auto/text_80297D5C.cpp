@@ -1351,13 +1351,13 @@ extern "C" void* destroyRingFire(void* container, void* entry) {
 }
 
 extern "C" float randFloatInRange(int, float, float);
-extern "C" void fn_80288A58(void *, float *);
+extern "C" void spawnMiscEffect(void *, float *);
 extern float lbl_80564600;
 #pragma scheduling on
 extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime) {
     /* Updates a point strip over time: once its timer is near 1.0, interpolate
        between consecutive points (wrapping around) and emit segments via
-       fn_8028E584/fn_80288A58, then advance the cycle timer; otherwise step the timer. */
+       fn_8028E584/spawnMiscEffect, then advance the cycle timer; otherwise step the timer. */
     float upper = 1.0f;
     float time = *(float *)((char *)ring + 0x98);
     if (time > upper - s_floatEpsilon) {
@@ -1391,7 +1391,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
             interpolated[2] = resultZ;
             ((void (*)(int, float *, float *, float, float, float, float, float, float))fn_8028E584)(
                 *(int *)obj, interpolated, previous, resultZ, resultY, scaledZ, x, y, z);
-            fn_80288A58(interpolated, previous);
+            spawnMiscEffect(interpolated, previous);
             entry += 0xC;
             i += 1;
         }
@@ -2624,7 +2624,7 @@ extern "C" void fn_8029BDB8(void *torchFireMan) {
     *(int *)((char *)torchFireMan + 0xA4) = 0;
 }
 
-extern "C" void fn_80288A58(void*, float*);
+extern "C" void spawnMiscEffect(void*, float*);
 extern "C" void createTorchFireEffect(void *);
 extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
@@ -2642,7 +2642,7 @@ extern "C" void spawnTorchFireEffects(void* torchFireMan) {
     basePos[2] = 0.0f;
     while (index < *(int*)((char*)torchFireMan + 0xA4)) {
         if (*(unsigned char*)(fire + 0x10)) {
-            fn_80288A58(fire, basePos);
+            spawnMiscEffect(fire, basePos);
             ((void (*)(void *, void *, float *))fn_8028E584)(*(void**)torchFireMan, fire, basePos);
         }
         fire += 0x14;

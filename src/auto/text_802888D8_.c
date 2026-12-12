@@ -145,7 +145,7 @@ void fn_80288A40(int source, int target) {
     fn_8028E584(*(int *)((char *)sMiscSmokeMgr + 4), source, target);
 }
 
-void fn_80288A58(int effectArg, int paramArg) {
+void spawnMiscEffect(int effectArg, int paramArg) {
     /* Spawn an effect through the global effect manager's primary handle,
      * forwarding the two caller values to the common effect creator. */
     fn_8028E584(*(int *)sMiscSmokeMgr, effectArg, paramArg);
