@@ -48,7 +48,7 @@ extern void setControlBindingEntryName(void *);
 extern void *lbl_8055F190;
 extern int lbl_8055F194;
 extern void clearUITableRow(void *, int);
-extern void fn_8023E0DC(void *, int, int);
+extern void UITable_SelectRow(void *, int, int);
 extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
 extern void applyControlDefaults(void *, int, int);
@@ -136,7 +136,7 @@ void fn_8023D4B8(int arg0) {
     tbl[0] = lbl_802FA258[0];
     tbl[1] = (int)recs;
     lbl_8055F194 = 0;
-    ((void (*)(void *, int))fn_8023E0DC)(ctx, 0);
+    ((void (*)(void *, int))UITable_SelectRow)(ctx, 0);
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(tbl, -0x3E7, -0x3E7, 1);
     shutdownDriverInterfaces();
     fn_8023DBCC();
@@ -587,7 +587,7 @@ int fn_8023DFD4(void) {
     rowsUsed = ((struct UITable *)gControlTable)->rowsUsed;
     previous = (rowsUsed + gCursorRow - 1) % rowsUsed;
     gCursorRow = previous;
-    fn_8023E0DC(gControlTable, previous, rowsUsed);
+    UITable_SelectRow(gControlTable, previous, rowsUsed);
 #undef gControlTable
 #undef gCursorRow
 #undef UITable_ClearRow
@@ -603,7 +603,7 @@ int fn_8023E028(void) {
     incrementedRow = lbl_8055F194 + 1;
     nextRow = incrementedRow % *(int *)((char *)lbl_8055F190 + 8);
     lbl_8055F194 = nextRow;
-    fn_8023E0DC(lbl_8055F190, nextRow, incrementedRow);
+    UITable_SelectRow(lbl_8055F190, nextRow, incrementedRow);
     return 0;
 }
 
@@ -625,7 +625,7 @@ extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
 extern int lbl_8055F194;
 extern void clearUITableRow(void *, int);
-extern void fn_8023E0DC(void *, int, int);
+extern void UITable_SelectRow(void *, int, int);
 extern int lbl_80563748;
 extern void *uiCreateTable(void *, int, int, int *);
 extern int fn_80137C98(int);
@@ -641,7 +641,7 @@ void *fn_8023E078(void *object, int param) {
     return object;
 }
 
-void fn_8023E0DC(void *table, int row, int arg2) {
+void UITable_SelectRow(void *table, int row, int arg2) {
     /* Set all entries in a table row by writing a 1 flag/value to each column slot. */
     int col;
     if (row < 0)
