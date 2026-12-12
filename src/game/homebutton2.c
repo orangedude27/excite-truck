@@ -66,7 +66,7 @@ extern u8 lbl_8055D2F0;
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
 extern void fn_801282F4(void);
-extern void fn_800C64F4(void *);
+extern void initHomeButton(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
   extern char gHomeBtn2Resources[];
@@ -156,7 +156,7 @@ void initHomeButtonChannel2(void) {
     gHomeBtn2UiBuffer = (s32)buffer;
     memset(buffer, zero, 0x19000);
     gHomeBtn2UiRes = fn_802EC4E8((s32)uiResPath);
-    fn_800C64F4(resources);
+    initHomeButton(resources);
     gHomeBtn2Ready = 1;
 }
 #pragma scheduling on
@@ -171,7 +171,7 @@ extern s32 gWpadInfo[];
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
 extern void fn_801282F4(void);
-extern void fn_800C64F4(void *);
+extern void initHomeButton(void *);
 extern void *memset(void *, int, unsigned int);
 
 /* Home-button channel 2's resource block at gHomeBtn2Resources: initHomeButtonChannel2() fills it

@@ -19656,7 +19656,7 @@ extern "C" void fn_800C64E8(u32 ptr) {
 #undef s_hbmAllocator
 }
 
-extern "C" void fn_800C64F4(void *homeButtonInfo) {
+extern "C" void initHomeButton(void *homeButtonInfo) {
     void *homeButtonObj;
 
     /* Initialize the home-button heap/allocator from the provided memory block,
@@ -19908,7 +19908,7 @@ class HomeButtonResource1F0 : public Pad1F0_800C6A1C { public: virtual void dele
 class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void deleteThis(s32); };
 /*
  * Deleting destructor of the home-button overlay controller: the 0x758-byte
- * singleton in lbl_8055DD98 that fn_800C64F4 builds.  Every resource it owns is
+ * singleton in lbl_8055DD98 that initHomeButton builds.  Every resource it owns is
  * destroyed through its own deleting destructor and then handed back to the
  * home-button heap lbl_80559708:
  *
