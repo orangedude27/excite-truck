@@ -280,7 +280,7 @@ extern "C" void fn_801D0934(void *notifier) {
 #pragma cplusplus on
 /* Notify every listener in the second listener list (sDispatchList2): call virtual
  * slot 3 on each entry's dispatch sub-object with the notifier and event data. */
-extern "C" void notifyEventListenersList2(void *notifier, void *eventData) {
+/* Call virtual slot 3 (notifyEvent) of every entry in sDispatchList2 with the notifier and event data. */ extern "C" void notifyEventListenersList2(void *notifier, void *eventData) {
     struct Listener {
         virtual void f0();
         virtual void f1();
