@@ -521,7 +521,6 @@ extern "C" void *operatorNew(u32, void *);
 extern "C" s32 lbl_8032E540[];
 // 15 bonus-category name strings ("air", "nice_landing", ...), indexed by
 // BonusTracker::GetType(); getBonusCategoryIndex looks names up in it.
-#define gBonusCategoryNames lbl_8032E540
 #pragma scheduling invalid_target
 extern "C" s32 hasAcarTag(s32 carIndex) {
     /* Return nonzero if the car entry at carIndex in gCarTable has the 'ACAR' tag at offset 0x10. */
