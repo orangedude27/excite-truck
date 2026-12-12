@@ -3773,7 +3773,7 @@ void *fn_801D8720(void) {
  * parameters, updateSurfaceChangeAse steps it every frame -- after "delay" seconds it hands
  * its surface type to every target of the +0x24 list, holds it for "holdTime"
  * seconds and then gives each target its old override (-1) back -- and
- * fn_801D88BC resets it. */
+ * clearSurfaceChangeOverrides resets it. */
 struct SurfaceChangeAse {
     void *vtable;      /* 0x00 */
     int pad04;         /* 0x04 */
@@ -3789,7 +3789,7 @@ struct SurfaceChangeAse {
 };
 
 /* State getter of a SurfaceChange_ASE action: 1 = idle, 2 = running
- * (fn_801D873C starts it, fn_801D88BC resets it, updateSurfaceChangeAse steps it while 2). */
+ * (fn_801D873C starts it, clearSurfaceChangeOverrides resets it, updateSurfaceChangeAse steps it while 2). */
 int fn_801D872C(struct SurfaceChangeAse *action) {
     return action->state;
 }
@@ -3885,7 +3885,7 @@ extern "C" void fn_801D88AC(void *obj) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 /* Resets a SurfaceChange_ASE action (state +0x18 = 1) and clears the override (-1) on each registered target in +0x24. */
-extern "C" void fn_801D88BC(void *surfaceChange) {
+extern "C" void clearSurfaceChangeOverrides(void *surfaceChange) {
     struct SurfaceTarget {
         virtual void v0();
         virtual void v1();
