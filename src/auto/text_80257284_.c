@@ -165,7 +165,7 @@ void fn_80257284(void)
       fn_80012778();
     }
   }
-  fn_802574E0((int) frame.object, -1);
+  destroyProfileSelector((int) frame.object, -1);
 }
 #pragma pop
 
@@ -199,7 +199,7 @@ void *fn_80257470(void *arg0) {
    seven-row value list of the record selected there - and free the object
    itself only when the deleting flag is set (the caller above passes -1, it
    sits on the stack). */
-int fn_802574E0(int self, int deletingFlag) {
+int destroyProfileSelector(int self, int deletingFlag) {
     /* The object's three UITables, by offset; fn_80257470 builds them. */
     enum {
         PROFILE_TABLE = 0x1C, /* the profiles by name (buildProfileSelectorTable) */
