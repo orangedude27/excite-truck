@@ -47,7 +47,7 @@ extern char lbl_80341B8C[];
 extern void setControlBindingEntryName(void *);
 extern void *lbl_8055F190;
 extern int lbl_8055F194;
-extern void fn_8023E16C(void *, int);
+extern void clearUITableRow(void *, int);
 extern void fn_8023E0DC(void *, int, int);
 extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
@@ -574,7 +574,7 @@ int fn_8023DFD4(void) {
        cursor is on; fn_8023D4B8 builds both, refreshControlBindings fills the rows. */
 #define gControlTable lbl_8055F190
 #define gCursorRow lbl_8055F194
-#define UITable_ClearRow fn_8023E16C  /* writes tag 0 into every cell of a row */
+#define UITable_ClearRow clearUITableRow  /* writes tag 0 into every cell of a row */
 #define UITable_SelectRow fn_8023E0DC /* writes tag 1 into every cell of a row */
     struct UITable {
         char *text;   /* 0x00 every cell's string */
@@ -601,7 +601,7 @@ int fn_8023E028(void) {
     int nextRow;
     int incrementedRow;
 
-    fn_8023E16C(lbl_8055F190, lbl_8055F194);
+    clearUITableRow(lbl_8055F190, lbl_8055F194);
     incrementedRow = lbl_8055F194 + 1;
     nextRow = incrementedRow % *(int *)((char *)lbl_8055F190 + 8);
     lbl_8055F194 = nextRow;
@@ -626,7 +626,7 @@ extern void fn_802E8664(int);
 extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
 extern int lbl_8055F194;
-extern void fn_8023E16C(void *, int);
+extern void clearUITableRow(void *, int);
 extern void fn_8023E0DC(void *, int, int);
 extern int lbl_80563748;
 extern void *uiCreateTable(void *, int, int, int *);
@@ -656,7 +656,7 @@ void fn_8023E0DC(void *table, int row, int arg2) {
     }
 }
 
-void fn_8023E16C(void *arg0, int arg1) {
+void clearUITableRow(void *arg0, int arg1) {
     /* Clear all entries in a table row by writing a 0 flag/value to each column slot. */
     int var_r31;
     if (arg1 < 0) {
