@@ -15,7 +15,7 @@ extern float lbl_80562E98;
 extern float lbl_80562E90;
 void updateVehicleModel(void *);
 void drawVehicleParts(void *);
-void fn_801ED2D0(void *);
+void drawVehicleWheels(void *);
 void drawPlayerVehicle(void *);
 #pragma cplusplus on
 struct Unk_801EEA64Iface {
@@ -624,7 +624,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             vehicleGroup = fn_801ECC8C((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
-                fn_801ED2D0(vehicle);
+                drawVehicleWheels(vehicle);
                 if (vehicleGroup != 0) fn_802AB994();
             }
         }
@@ -773,7 +773,7 @@ void drawVehicleParts(void *vehicleRender) {
 #pragma pop
 
 /* Updates 4 per-slot records for this object when the owner's selected entry matches the current one. */
-void fn_801ED2D0(void *arg0) {
+void drawVehicleWheels(void *arg0) {
     long offset;
     char *current;
     long flagIsCurrent;
