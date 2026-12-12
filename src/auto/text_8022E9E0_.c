@@ -59,12 +59,12 @@ typedef struct UIContext {
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma scheduling invalid_target
-void *acquireCNode(int unused0, void *unused1) {
+/* Lazily builds the 8-entry cnode pool and pops one element, bumping the live count on success. */ void *acquireCNode(int size, void *heapTag) {
     /* Lazily allocate/initialize the "cnode::pool" (0x20 bytes, 8 entries) and
        bump its live-use count when pool acquisition succeeds. */
     void *pool;
-    (void)unused0;
-    (void)unused1;
+    (void)size;
+    (void)heapTag;
     if (cnodeLiveCount == 0) {
         pool = operatorNew(0x20, lbl_80340280);
         if (pool != 0) {
