@@ -8,7 +8,7 @@ typedef struct GlobalObject {
 extern void fn_8000D838(void *);
 extern void fn_80203F88(void);
   extern int lbl_80488970[];
-    extern int lbl_8048897C[];
+    extern int gNumberedTextureList[];
   extern int lbl_8055ECE8;
 extern short lbl_8055ECF0;
 extern short lbl_8055ECF2;
@@ -21,17 +21,17 @@ extern int lbl_8055ECF8;
 void initTextureResourceDefaults(void) {
     /* Static initializer (constructor) for the terrain/environment module:
      * register a static destructor for lbl_8055ECE8, initialize the imap resource
-     * list lbl_8048897C (self pointer +12, count 0, capacity 0x40) and register
+     * list gNumberedTextureList (self pointer +12, count 0, capacity 0x40) and register
      * its teardown destructor fn_80203F88. */
     fn_8000D838(&lbl_8055ECE8);
     lbl_8055ECF0 = 0x100;
     lbl_8055ECF2 = 0x405;
     lbl_8055ECF4 = 0x401;
     lbl_8055ECF8 = (int)0xFFFF0000;
-    *(void **)&lbl_8048897C = (char *)&lbl_8048897C + 12;
-    lbl_8048897C[2] = 0x40;
-    lbl_8048897C[1] = 0;
-    ((void (*)(void *, void *, void *))__register_global_object)(&lbl_8048897C, &fn_80203F88, &lbl_80488970);
+    *(void **)&gNumberedTextureList = (char *)&gNumberedTextureList + 12;
+    gNumberedTextureList[2] = 0x40;
+    gNumberedTextureList[1] = 0;
+    ((void (*)(void *, void *, void *))__register_global_object)(&gNumberedTextureList, &fn_80203F88, &lbl_80488970);
 }
 #pragma pop
 #include <types.h>

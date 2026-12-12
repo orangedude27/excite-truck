@@ -35,7 +35,7 @@ extern double fn_8002EFAC(double);
 extern void drBlendTextures(f32, s32, s32);
 typedef struct { s32 w0; s32 w1; } lbl_8048897C_entry;
 struct lbl_8048897C_t { lbl_8048897C_entry* ptr; s32 count; s32 unk_08; s32 unk_0C; };
-extern struct lbl_8048897C_t lbl_8048897C;
+extern struct lbl_8048897C_t gNumberedTextureList;
 extern s32 sShadowMapTexture;
 extern s32 lbl_8055ED00;
 extern s32 sEnvMapTexture;
@@ -185,9 +185,9 @@ void fn_80202D50(f32 *arg0) {
     arg0[2] = arg0[2] * inv;
     ny = (lo > ny) ? lo : ny;
     th = (lbl_805630DC * (f32)fn_8002EFAC(ny)) / lbl_805630E0;
-    e = lbl_8048897C.ptr + 1;
+    e = gNumberedTextureList.ptr + 1;
     i = 1;
-    n = lbl_8048897C.count;
+    n = gNumberedTextureList.count;
     loop_goto_1:
     r = 0;
     if (i < n)
@@ -195,8 +195,8 @@ void fn_80202D50(f32 *arg0) {
         if ((f32)e->w1 > th) {
             register f32 u = lbl_805630D4;
             f32 fa, fb;
-            a = lbl_8048897C.ptr + i;
-            b = lbl_8048897C.ptr + (i - 1);
+            a = gNumberedTextureList.ptr + i;
+            b = gNumberedTextureList.ptr + (i - 1);
             fa = (f32)a->w1;
             fb = (f32)b->w1;
             t = (th - fb) / (fa - fb);
@@ -215,8 +215,8 @@ void fn_80202D50(f32 *arg0) {
     }
     loop_goto_end_1:;
     if (r == 0) {
-        s32 idx = lbl_8048897C.count - 1;
-        r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8048897C.ptr[idx].w0);
+        s32 idx = gNumberedTextureList.count - 1;
+        r = ((s32 (*)(s32))getTextureSlotTexObj)(gNumberedTextureList.ptr[idx].w0);
     }
     gxSetBumpMapGfxState(r);
 }
@@ -739,9 +739,9 @@ void fn_80203C50(unsigned int arg0)
     if (fn_8012C33C(name) != 0)
     {
       resource = RegisterTextureByName(name, 0);
-      count = lbl_8048897C.count;
-      entries = lbl_8048897C.ptr;
-      lbl_8048897C.count = count + 1;
+      count = gNumberedTextureList.count;
+      entries = gNumberedTextureList.ptr;
+      gNumberedTextureList.count = count + 1;
       entries[count].w0 = resource;
       entries[count].w1 = i;
     }
@@ -788,12 +788,12 @@ void releaseTextureHandle(s32* arg0) {
     releaseTextureHandle(&lbl_8055ED0C);
     ((void (*)(void *))gxSetDrawState)(0);
     gxSetBumpMapGfxState(0);
-    resourceListUnused = (struct lbl_8048897C_t *)((s32)&lbl_8048897C - 0x8000);
+    resourceListUnused = (struct lbl_8048897C_t *)((s32)&gNumberedTextureList - 0x8000);
     numberedTextures = (struct lbl_8048897C_t *)((s32)resourceListUnused + 0x8000);
     index = 0;
     byteOffset = 0;
     while (index < numberedTextures->count) {
-        releaseTextureHandle((s32 *)((u8 *)lbl_8048897C.ptr + byteOffset));
+        releaseTextureHandle((s32 *)((u8 *)gNumberedTextureList.ptr + byteOffset));
         byteOffset += 8;
         index += 1;
     }
