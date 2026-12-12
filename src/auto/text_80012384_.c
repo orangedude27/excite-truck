@@ -14,7 +14,7 @@ typedef struct {
     unsigned int startTime;   // +0x8C: ms (KERNEL_GetTimeMs) when the message was started
     unsigned int elapsed;     // +0x90: ms between the last update and startTime
 } ProgressMessage;
-extern char lbl_80351790[];   // the ProgressMessage record
+extern char sProgressMessage[];   // the ProgressMessage record
 extern char lbl_802FC600[];
 extern float lbl_80560350;
 extern float lbl_8056034C;
@@ -64,9 +64,9 @@ void fn_800123EC(float arg0) {
 
 #pragma push
 #pragma scheduling on
-/* Reset the progress/update state block (lbl_80351790) to defaults and mark it active. */
+/* Reset the progress/update state block (sProgressMessage) to defaults and mark it active. */
 void ResetProgressMessageBlock(void) {
-    register char *progressState = lbl_80351790;
+    register char *progressState = sProgressMessage;
     register int zero = 0;
     progressState[0] = zero;
     memset(progressState + 1, zero, 0x80);
@@ -82,7 +82,7 @@ extern char lbl_80558AD0;
 /* Start a progress message: copy its text into the ProgressMessage record, reset its
  * accumulated progress, stamp the start time and mark it pending (lbl_80558AD0 = 1). */
 void PostProgressMessage(const char *text, float target) {
-    register char *record = lbl_80351790;
+    register char *record = sProgressMessage;
     register int one = 1;
     register int zero = 0;
     lbl_80558AD0 = one;
@@ -99,7 +99,7 @@ void PostProgressMessage(const char *text, float target) {
 #pragma processor 750
 void fn_8001255C(const char *arg0, float farg0) {
     /* Update the progress message text and accumulated progress, and record time since it started. */
-    register char *p = lbl_80351790;
+    register char *p = sProgressMessage;
     float f = *(float *)(p + 0x84) + farg0;
     strncpy(p + 1, arg0, 0x7f);
     *(float *)(p + 0x84) = f;
@@ -116,10 +116,10 @@ void fn_800125C4(void) {
 
 /* Clear the active progress message and replace its text. */
 void fn_800125D4(const char *message) {
-    register char *dst = lbl_80351790 + 1;
+    register char *dst = sProgressMessage + 1;
     strncpy(dst, message, 0x7f);
-    lbl_80351790[0x80] = 0;
-    lbl_80351790[0] = 0;
+    sProgressMessage[0x80] = 0;
+    sProgressMessage[0] = 0;
 }
 
 extern void fn_800123EC(float);
@@ -135,7 +135,7 @@ void fn_80012624(void) {
 #pragma scheduling on
 void resetProgressStateBlock(void) {
     /* Reset the progress state block to defaults and mark it inactive. */
-    register char *progressState = lbl_80351790;
+    register char *progressState = sProgressMessage;
     register int zero = 0;
     progressState[0] = zero;
     memset(progressState + 1, zero, 0x80);
