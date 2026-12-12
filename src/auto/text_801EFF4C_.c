@@ -17,7 +17,7 @@ extern int gWheelEntryTable[64];
 extern unsigned char lbl_80488798_u8[];
 extern char lbl_8033A51C[];
 extern void Abend_Panic(const char *, ...);
-extern char lbl_8033A578[];
+extern char sWheelEntryNotFoundMsg[];
 int wheelSlotOffset(int, int);
 extern void drawWheelInstance(void *, int, float);
 // split_file divides it into the game's real files (file_status shows its range).
@@ -1235,7 +1235,7 @@ int unregisterWheelEntry(void *entry) {
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8),
                                 *(int *)((char *)entry + 0xC));
     if (gWheelEntryTable[slotIndex] == 0) {
-        Abend_Panic(lbl_8033A578,
+        Abend_Panic(sWheelEntryNotFoundMsg,
                     *(int *)((char *)entry + 8),
                     *(int *)((char *)entry + 0xC));
     }
