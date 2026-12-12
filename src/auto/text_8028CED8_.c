@@ -5,7 +5,7 @@ extern unsigned char sSkidSystemActive;
 __declspec(section ".data") extern int sSkidHandlers;
 extern int sSkidHandlerCount;
 extern int sSkidSlotCount;
-extern int sSkidElements, sSkidGroupRecords, lbl_8055F720;
+extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
 extern float lbl_8055F710, sSkidClipScale, sSkidWidthScale;
 extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
@@ -245,7 +245,7 @@ extern void fn_8028D49C(void);
     elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
     sSkidElements = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
     sSkidGroupRecords = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
-    lbl_8055F720 = (int)operatorNewArray(*(volatile int *)&sSkidSlotCount * 8, allocTags + 0x80);
+    sSkidSlotStates = (int)operatorNewArray(*(volatile int *)&sSkidSlotCount * 8, allocTags + 0x80);
 
     definition = &sSkidHandlers;
     elementPtr = (int *)sSkidElements;
@@ -269,12 +269,12 @@ extern void fn_8028D49C(void);
 void fn_8028D49C(void) {
 }
 
-extern int sSkidElements, sSkidGroupRecords, lbl_8055F720;
+extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
 extern int freeNewArrayBlock(int);
 void fn_8028D4A0(void) {
-    /* Release the three buffers allocated by initSkidSystemBuffers (lbl_8055F720, sSkidGroupRecords, and sSkidElements) and clear their pointers. */
-    freeNewArrayBlock(lbl_8055F720);
-    lbl_8055F720 = 0;
+    /* Release the three buffers allocated by initSkidSystemBuffers (sSkidSlotStates, sSkidGroupRecords, and sSkidElements) and clear their pointers. */
+    freeNewArrayBlock(sSkidSlotStates);
+    sSkidSlotStates = 0;
     freeNewArrayBlock(sSkidGroupRecords);
     sSkidGroupRecords = 0;
     if (sSkidElements != 0) {
@@ -316,7 +316,7 @@ void fn_8028D4FC(void) {
         recordIndex = 0;
         recordOffset = 0;
         while (recordIndex < *(volatile int *)&sSkidSlotCount) {
-            SkidRecord *records = (SkidRecord *)*(volatile int *)&lbl_8055F720;
+            SkidRecord *records = (SkidRecord *)*(volatile int *)&sSkidSlotStates;
             SkidRecord *record = (SkidRecord *)((char *)records + recordOffset);
             record->flag = -1;
             record->value = resetValue;
@@ -490,7 +490,7 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
   entry = temp + (arg1 * 0x3c);
   kind = *((int *) ((temp + (arg1 * 0x3c)) + 0xa8));
   idx = arg1 + ((*((int *) (((unsigned char *) arg0) + 4))) * 4);
-  state = (int *) (((unsigned char *) ((unsigned long) (*((volatile int *) (&lbl_8055F720))))) + (idx * 8));
+  state = (int *) (((unsigned char *) ((unsigned long) (*((volatile int *) (&sSkidSlotStates))))) + (idx * 8));
   if ((*((int *) (entry + 0xa8))) >= 8)
   {
     goto clear1;
@@ -704,10 +704,10 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
                 fn_8028D89C(entry, j, result);
         } else {
             int offset = entry->index << 5;
-            *(int *)((char *)(unsigned long)lbl_8055F720 + offset) = invalid;
-            *(int *)((char *)(unsigned long)*(volatile int *)&lbl_8055F720 + offset + 8) = invalid;
-            *(int *)((char *)(unsigned long)*(volatile int *)&lbl_8055F720 + offset + 0x10) = invalid;
-            *(int *)((char *)(unsigned long)*(volatile int *)&lbl_8055F720 + offset + 0x18) = invalid;
+            *(int *)((char *)(unsigned long)sSkidSlotStates + offset) = invalid;
+            *(int *)((char *)(unsigned long)*(volatile int *)&sSkidSlotStates + offset + 8) = invalid;
+            *(int *)((char *)(unsigned long)*(volatile int *)&sSkidSlotStates + offset + 0x10) = invalid;
+            *(int *)((char *)(unsigned long)*(volatile int *)&sSkidSlotStates + offset + 0x18) = invalid;
         }
         slot[entry->index] = entry->items[0x19];
         entry++;
