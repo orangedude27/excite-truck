@@ -990,7 +990,7 @@ extern "C" void dispatchChallengeSubTask(s32 action, s32 index, s32 value) {
  * results view (slot 0x48) instead of the running one (slot 0x44).  What the
  * draw method returns comes back; with no current sub-task nothing is drawn
  * and 0 comes back. */
-extern "C" s32 drawCurrentContestSubTask(void) {
+/* Draw the current contest sub-task: results view if its challenge is over, else the running view; returns the draw result, 0 with none. */ extern "C" s32 drawCurrentContestSubTask(void) {
     /* A sub-task of the manager.  The level-select menu (vtable lbl_8032F790)
      * and a tutorial screen (vtable lbl_8032F858) share this layout.  MWCC puts
      * two empty words (offset-to-top and type info, both null with RTTI off) in
