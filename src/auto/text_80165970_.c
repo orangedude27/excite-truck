@@ -75,7 +75,7 @@ extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
 extern float lbl_8055E324;
-extern unsigned char lbl_8055E334;
+extern unsigned char gRegionContainer;
 extern char lbl_8055A190;
 extern char lbl_8032FCC0[];
 
@@ -596,7 +596,7 @@ void fn_801663C8(int count, const void *records, const void *config)
 
   lbl_8055E32A = (notDefault = (*((int *) (((char *) config) + 4))) != 0x180304);
   lbl_8055E32B = 0;
-  *((int *) (&lbl_8055E334)) = 0;
+  *((int *) (&gRegionContainer)) = 0;
 }
 #pragma processor 750
 /* Clear one 0x88-byte automation (LFO) entry, copy the tuning parameter's
@@ -642,15 +642,15 @@ int fn_801667F0(void) {
     return ready;
 }
 
-/* Frees and clears the global resources tracked by lbl_8055E334 and
+/* Frees and clears the global resources tracked by gRegionContainer and
  * gAutomationList, releasing any embedded buffer before freeing the object. */
 void shutdownAutomationSystem(void) {
     int temp_r3;
     void *temp_r31;
 
-    if (*(void **)&lbl_8055E334 != 0) {
-        destroyResourceContainer(*(void **)&lbl_8055E334);
-        *(void **)&lbl_8055E334 = 0;
+    if (*(void **)&gRegionContainer != 0) {
+        destroyResourceContainer(*(void **)&gRegionContainer);
+        *(void **)&gRegionContainer = 0;
     }
     temp_r31 = *(void **)&gAutomationList;
     if (temp_r31 != 0) {
@@ -1150,10 +1150,10 @@ unsigned char fn_801671AC(int index) {
         gate2 = (float)(f1 < f0);
         delta = lbl_8056189C;
         if (gate1 != delta && gate2 != delta) {
-            if (*(void **)&lbl_8055E334 != 0) {
+            if (*(void **)&gRegionContainer != 0) {
                 other = ((void *(*)(int))getRegisteredObject)(arg0);
-                if (*(void **)&lbl_8055E334 != 0) {
-                    result = pointInContainer(*(void **)&lbl_8055E334,
+                if (*(void **)&gRegionContainer != 0) {
+                    result = pointInContainer(*(void **)&gRegionContainer,
                                          *(float *)((char *)other + 0x60),
                                          *(float *)((char *)other + 0x68));
                     if (result != 0)
@@ -1377,4 +1377,4 @@ extern float randFloatInRange(int, float, float, float);
 extern void freeNewArrayBlock(void *);
 extern void destroyResourceContainer(void);
 extern unsigned char gAutomationList;
-extern unsigned char lbl_8055E334;
+extern unsigned char gRegionContainer;
