@@ -23,7 +23,7 @@ extern const char lbl_8033A6E0[];
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033A8F8;
 #pragma pop
-__declspec(section ".data") extern int lbl_8033A644, lbl_8033A868, lbl_8033A928;
+__declspec(section ".data") extern int lbl_8033A644, lbl_8033A868, skyVtable;
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90;
@@ -145,7 +145,7 @@ void *fn_801F1DE4(void) {
     return (void *)object;
 }
 #pragma scheduling on
-/* Allocates and initializes a 0x40-byte "Sky" object (vtable lbl_8033A928)
+/* Allocates and initializes a 0x40-byte "Sky" object (vtable skyVtable)
  * with a 3x3 identity matrix (stored as 12 floats starting at +0x0C),
  * flags at +0x08/+0x3C, and zeros elsewhere. */
 void createSky(void) {
@@ -154,7 +154,7 @@ void createSky(void) {
         float zero;
         float one;
         one = 1.0f;
-        *(void **)object = &lbl_8033A928;
+        *(void **)object = &skyVtable;
         zero = 0.0f;
         *(int *)((char *)object + 0x3C) = 0;
         *(float *)((char *)object + 0xC) = one;
