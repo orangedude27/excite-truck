@@ -1503,7 +1503,7 @@ void fn_802BAA50(void *vec) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_802BAD0C(void *, float);
+extern "C" void rotateVector2D(void *, float);
 extern "C" float fn_802BAD90(float);
 extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     class Object { public:
@@ -1552,8 +1552,8 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     fn_80160BA0(c, c, e[1]);
     k = lbl_80564CEC;
     angle = fn_802BAD90(k * ((Object *)arg0)->v8(&lbl_8055CF0C, lbl_80564CD8));
-    fn_802BAD0C(b, angle);
-    fn_802BAD0C(c, angle);
+    rotateVector2D(b, angle);
+    rotateVector2D(c, angle);
     fn_801E0F78(a, a, c, lbl_80564CDC);
     fn_801E0F78(a, a, b, lbl_80564CDC);
     fn_802BA848((float *)result, c, b, a);
@@ -1597,7 +1597,7 @@ found:
 
 #pragma push
 #pragma processor 750
-void fn_802BAD0C(void *vec, float angle) {
+void rotateVector2D(void *vec, float angle) {
     float cosAngle;
     register float x;
     float sinAngle;
@@ -1617,7 +1617,7 @@ double cos(double);
 double sin(double);
 extern float lbl_80564CF0;
 /* Convert an angle in degrees into radians (pi/180); callers feed the result to
- * the sin/cos rotation in fn_802BAD0C. */
+ * the sin/cos rotation in rotateVector2D. */
 float fn_802BAD90(float degrees) {
     #define DEG_TO_RAD lbl_80564CF0
     return DEG_TO_RAD * degrees;
