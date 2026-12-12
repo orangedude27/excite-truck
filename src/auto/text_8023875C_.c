@@ -25,7 +25,7 @@ extern int loadFontTexture(int);
 extern unsigned char lbl_8055F0D9;
 extern float lbl_8055FC88;
 extern float lbl_805636F8;
-extern float lbl_80563710;
+extern float sOverlayFarClip;
 extern float lbl_80563714;
 extern double lbl_80563700;
 extern int lbl_80563708;
@@ -101,7 +101,7 @@ void beginOverlayTextPass(void) {
 #define text_queue_enable fn_802344C4
     float viewMatrix[12];
 
-    setCameraProjection(1.0f, lbl_80563710, lbl_80563714);
+    setCameraProjection(1.0f, sOverlayFarClip, lbl_80563714);
     fn_80230B5C(&viewMatrix[0]);
     viewMatrix[11] = (float)(-((int)sScreenWidth / 2)) / lbl_8055FC88;
     ((void (*)(void *))DrawList_loadMatrix)(&viewMatrix[0]);
