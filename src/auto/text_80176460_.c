@@ -907,7 +907,7 @@ void armPhysicsFadeIn(void) {
  * bump the transition counter, tell the DSP the transition is through,
  * then start fading back in from black with a short hold (next step 50 ms /
  * 3 frames out) and no completion callback. */
-void completeRaceRestartFadeOut(void) {
+/* Fade-out done callback for a race (re)start: bump the race step counter, restart sound, then fade back in from black (no done handler, nothing held). */ void completeRaceRestartFadeOut(void) {
     bumpRaceStepCount();
     Sound_start();
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
