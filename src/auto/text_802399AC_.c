@@ -1230,7 +1230,7 @@ s32 fn_8023B36C(void) { return 0; }
 
 #pragma push
 #pragma cplusplus on
-extern "C" void syncRaceMusicOptionChild(void *widget) {
+/* Reads the current track-music mode and syncs the race-music option child widget (field 7, +0x1C): its selection state becomes 3 for custom-track mode (2) and 2 otherwise, then the mode itself is stored. */ extern "C" void syncRaceMusicOptionChild(void *widget) {
     class Base { public: char pad[0xC]; };
     class Obj : public Base {
     public:
@@ -1247,17 +1247,17 @@ extern "C" void syncRaceMusicOptionChild(void *widget) {
         virtual void setA(s32);
         virtual void setB(s32);
     };
-    void **widgetFields = (void **)widget;
-    s32 trackMusicMode = fn_80210570();
+    void **fields = (void **)widget;
+    s32 musicMode = fn_80210570();
 
     /* Sync the race-music option child (+0x1C) with the current track-music mode:
        select state 3 for custom track mode (2), otherwise 2, and store the mode. */
-    if (trackMusicMode == 2) {
-        ((Obj *)widgetFields[7])->setA(3);
+    if (musicMode == 2) {
+        ((Obj *)fields[7])->setA(3);
     } else {
-        ((Obj *)widgetFields[7])->setA(2);
+        ((Obj *)fields[7])->setA(2);
     }
-    ((Obj *)widgetFields[7])->setB(trackMusicMode);
+    ((Obj *)fields[7])->setB(musicMode);
 }
 #pragma cplusplus reset
 #pragma pop
