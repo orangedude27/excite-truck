@@ -16,7 +16,7 @@ extern const char lbl_803359A0[];
 extern char s_floatEpsilon[];
 extern float raceSpeedScale;
 extern float raceTimeMinimum;
-  extern float lbl_80562558;
+  extern float gRaceTimeFallback;
   extern float defaultRaceTime;
 extern float lbl_80562570;
 extern int gRecordMgr;
@@ -271,13 +271,13 @@ float getCompetitorRaceTime(int competitorIndex, float *outValue) {
         if (outValue != 0) *outValue = raceSpeedScale / *(float *)(entry + 8);
         return *(float *)(entry + 8);
     }
-    return lbl_80562558;
+    return gRaceTimeFallback;
 }
 
 #pragma small_data off
 extern float defaultRaceTime;
 extern float raceSpeedScale;
-extern float lbl_80562558;
+extern float gRaceTimeFallback;
 extern int lbl_8055E62C;
 extern double lbl_80562568;
 extern float raceTimeMinimum;
@@ -446,7 +446,7 @@ void fn_801AED74(void)
   {
     base = gRaceResultTable;
     i = 0;
-    value = lbl_80562558;
+    value = gRaceTimeFallback;
     offset = 0;
     for (; i < base[1]; i++)
     {
@@ -602,7 +602,7 @@ void createRaceResultTables(Src *arg0)
     float v;
     q[1] = 8;
     q[0] = operatorNewArray(q[1] * 0x1C, lbl_803359CC);
-    v = lbl_80562558;
+    v = gRaceTimeFallback;
     for (i = 0; i < q[1]; i++)
     {
       int off = i * 0x1C;
