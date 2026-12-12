@@ -1472,29 +1472,31 @@ void fn_801F3C04(void) {
 
 #pragma push
 #pragma processor 750
-void updateSpinningInstances(void *unused, void *list) {
+void updateSpinningInstances(void *param, void *list) {
     extern float getGameTimeSeconds(void);
     extern void fn_80144DC8(void *);
     extern void mat33SetRotationY(void *, float);
     extern void mat33Mul(void *, void *, void *);
     extern void MRModel_SetInstanceTransform(int, void *);
-    struct Buffers {
-        char sp8[0x24];
-        float sp2c[3];
-    } buffers;
+    struct InstanceTransform {
+        float rotation[9];  /* 0x00: the node's 3x3 orientation for this frame */
+        float offset[3];    /* 0x24: the node's offset vector (a 3x4 matrix) */
+    } transform;
     void *node;
-    float scale;
+    float angle;
 
-    /* For each node in the list, build a transform buffer from its scale/offset
-     * data and submit it for the node's id. */
+    /* Spin every rotating MR model instance of this linked list: turn the node's
+     * spin rate (+0x30) into an angle for the current game time, compose it with
+     * the node's base orientation (+0x34) and submit the transform for the
+     * node's instance id (+0x04). */
     node = list;
     while (node != 0) {
-        scale = *(float *)((char *)node + 0x30) * getGameTimeSeconds();
-        fn_80144DC8(buffers.sp8);
-        mat33SetRotationY(buffers.sp8, scale);
-        mat33Mul(buffers.sp8, buffers.sp8, (char *)node + 0x34);
-        vec3Copy(buffers.sp2c, (float *)((char *)node + 0x20));
-        MRModel_SetInstanceTransform(*(int *)((char *)node + 4), buffers.sp8);
+        angle = *(float *)((char *)node + 0x30) * getGameTimeSeconds();
+        fn_80144DC8(transform.rotation);
+        mat33SetRotationY(transform.rotation, angle);
+        mat33Mul(transform.rotation, transform.rotation, (char *)node + 0x34);
+        vec3Copy(transform.offset, (float *)((char *)node + 0x20));
+        MRModel_SetInstanceTransform(*(int *)((char *)node + 4), transform.rotation);
         node = *(void **)((char *)node + 0xC);
     }
 }
