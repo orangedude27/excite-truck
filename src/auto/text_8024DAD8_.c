@@ -1301,7 +1301,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *destroyDescriptorUiObject(void *object, s32 deleteFlag) {
+/* Deleting destructor of the descriptor UI object: reset the vtable, destroy the owned child at +0x188, and free the object itself when requested. */ extern "C" void *destroyDescriptorUiObject(void *descriptorUi, s32 freeFlag) {
     /* Destroy the owned object at +0x188, reset this object's vtable to sDescriptorUiVtable,
      * and optionally free this object. */
     extern char sDescriptorUiVtable[];
@@ -1309,19 +1309,19 @@ extern "C" void *destroyDescriptorUiObject(void *object, s32 deleteFlag) {
     public:
         virtual void destroy(s32);
     };
-    void *owned;
+    void *ownedChild;
 
-    if (object != 0) {
-        owned = *(void **)((u8 *)object + 0x188);
-        *(void **)object = (void *)sDescriptorUiVtable;
-        if (owned != 0) {
-            if (owned != 0)
-                ((Entry *)owned)->destroy(1);
+    if (descriptorUi != 0) {
+        ownedChild = *(void **)((u8 *)descriptorUi + 0x188);
+        *(void **)descriptorUi = (void *)sDescriptorUiVtable;
+        if (ownedChild != 0) {
+            if (ownedChild != 0)
+                ((Entry *)ownedChild)->destroy(1);
         }
-        if (deleteFlag > 0)
-            ((s32 (*)(void *))fn_80128668)(object);
+        if (freeFlag > 0)
+            ((s32 (*)(void *))fn_80128668)(descriptorUi);
     }
-    return object;
+    return descriptorUi;
 }
 #pragma pop
 
