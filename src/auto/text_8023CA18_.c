@@ -319,7 +319,7 @@ void fn_8023CC84(char *arg0) {
 #pragma scheduling invalid_target
 extern "C" void fn_80128668(void *);
 /* Deleting destructor for the sound-options panel: install the panel vtable, destroy the owned widget via its virtual destroy(1), clear its pointer, and free the panel when shouldDelete > 0. */
-extern "C" void *fn_8023D134(void *soundOptionsPanel, s32 shouldDelete) {
+extern "C" void *deleteSoundOptionsPanel(void *soundOptionsPanel, s32 shouldDelete) {
     struct VTable_8023D134 {
         virtual void destroy(s32);
     };
@@ -361,7 +361,7 @@ extern s32 GetMixerDeviceCount(void);
 extern void *GetMixerDevice(s32);
 extern char *strcpy(char *, const char *);
 extern u8 lbl_8055BB98;
-/* Sound-options panel (vtable lbl_803415E8: deleting destructor fn_8023D134,
+/* Sound-options panel (vtable lbl_803415E8: deleting destructor deleteSoundOptionsPanel,
  * refresh refreshSoundOptionPanel, apply-field applySoundOptionField).  Its fields 0..6 are the value
  * pointers refreshSoundOptionPanel registers with registerPanelField; applySoundOptionField pushes the field
  * the player changed into the sound code. */
