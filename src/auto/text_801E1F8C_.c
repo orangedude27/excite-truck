@@ -10,7 +10,7 @@ typedef struct VTable_801E2084 { void *unk0; void *unk4; void *unk8; void *unkC;
 typedef struct Obj_801E2084 { VTable_801E2084 *vtable; } Obj_801E2084;
 /* A collision group: solidCount solid pointers in an array that starts at +0x14
    (the walkers below step a one-word cursor over it, so slot[5] is the first
-   solid); collideSolidGroups pairs two groups up, fn_801E2084 hands one object to
+   solid); collideSolidGroups pairs two groups up, collideGroupSolidsWithObject hands one object to
    every solid of a group. */
 struct SolidGroup {
     u8 pad_0[0x24];
@@ -104,7 +104,7 @@ extern "C" void collideSolidGroups(void *group, void *other) {
  * array at +0x14 with their count at +0x24, and each one's collide method
  * (vtable +0x10) is called with `object`.  The one-sided form of collideSolidGroups,
  * which hands every solid of one group to every solid of another. */
-extern "C" void fn_801E2084(void *object, void *group) {
+extern "C" void collideGroupSolidsWithObject(void *object, void *group) {
     class Solid {
       public:
         virtual void v0();
@@ -233,7 +233,7 @@ static inline void QueryTree(void *g, void *p, f32 scale) {
                 u16 tri = *(u16 *)((char *)*(void **)((char *)g + 0x0C) + k * 2);
                 void *tobj = *(void **)((char *)*(void **)((char *)g + 4) + tri * 4);
                 if (*(u8 *)((char *)tobj + 0x40))
-                    fn_801E2084(*(void **)((char *)tobj + 0x3C), p);
+                    collideGroupSolidsWithObject(*(void **)((char *)tobj + 0x3C), p);
             }
             if (range[2] == 0)
                 break;
@@ -342,7 +342,7 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
                         u16 tri = *(u16 *)((char *)*(void **)((char *)item + 0x0C) + k * 2);
                         void *tobj = *(void **)((char *)*(void **)((char *)item + 4) + tri * 4);
                         if (*(u8 *)((char *)tobj + 0x40))
-                            fn_801E2084(*(void **)((char *)tobj + 0x3C), p);
+                            collideGroupSolidsWithObject(*(void **)((char *)tobj + 0x3C), p);
                     }
                     if (range[2] == 0)
                         break;
@@ -389,7 +389,7 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
                         u16 tri = *(u16 *)((char *)*(void **)((char *)item + 0x0C) + k * 2);
                         void *tobj = *(void **)((char *)*(void **)((char *)item + 4) + tri * 4);
                         if (*(u8 *)((char *)tobj + 0x40))
-                            fn_801E2084(*(void **)((char *)tobj + 0x3C), p);
+                            collideGroupSolidsWithObject(*(void **)((char *)tobj + 0x3C), p);
                     }
                     if (range[2] == 0)
                         break;
