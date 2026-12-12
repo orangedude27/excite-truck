@@ -262,7 +262,7 @@ void initMissingRaceResults(void) {
 #pragma dont_inline reset
 #pragma processor gekko
 
-float fn_801AE9E0(int competitorIndex, float *outValue) {
+float getCompetitorRaceTime(int competitorIndex, float *outValue) {
     /* Returns a competitor's stored lap/time value, optionally writing a derived inverse value to outValue. */
     char *entry;
     if (outValue != 0) *outValue = defaultRaceTime;
@@ -803,7 +803,7 @@ void fn_801AF6FC(void)
     value = (float *) lbl_80435740;
     for (dataIndex = 0; dataIndex < tbl->count; dataIndex++, value += 2)
     {
-      value[0] = fn_801AE9E0(dataIndex, value + 1);
+      value[0] = getCompetitorRaceTime(dataIndex, value + 1);
     }
 
   }
