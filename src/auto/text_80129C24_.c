@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80129C64(int);
+extern void initRngSlot(int);
 
 #define RNG_STATE_SIZE 0x19C
 #define InitRngState fn_80129E34       /* initialize RNG state block with two seeds */
@@ -26,7 +26,7 @@ typedef struct RngState {
 #define RNG_LAST_INDEX 96       /* last table slot; cursors wrap back to it */
 
 void fn_80129C24(void) {
-#define InitRngSlot fn_80129C64
+#define InitRngSlot initRngSlot
     int slotIndex = 0;
     /* Initialize all seven RNG state blocks with their default seed pair. */
     do {
@@ -55,7 +55,7 @@ extern int Abend_Log(const char *, int, int, int);
 extern char lbl_8032A5C0[];
 extern float nextRngFloat(void *);
 #pragma scheduling invalid_target
-void fn_80129C64(int slotIndex) {
+void initRngSlot(int slotIndex) {
     /* Initialize one RNG state slot with the default seed pair. */
     char *state = gRngStateBuffer + slotIndex * RNG_STATE_SIZE;
     InitRngState(state, 0x5AC2, 0x43DB);

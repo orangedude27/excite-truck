@@ -33,7 +33,7 @@ extern void setCameraProjection(f32, f32, f32);
 void initUIRenderer(void) {
     extern s32 sUIContext;
     extern f32 lbl_80563610, lbl_80563614;
-    extern s32 fn_80129C64(s32);
+    extern s32 initRngSlot(s32);
     extern void initUIListRecord(void);
     extern s32 uiContextNewFromTransform(f32 *, f32);
     extern void pushUIContext(void);
@@ -43,7 +43,7 @@ void initUIRenderer(void) {
     extern void initTimer(void);
     extern void initUiAnime(void);
     f32 transform[12];
-    fn_80129C64(2);
+    initRngSlot(2);
     initUIListRecord();
     transform[0]=lbl_80563610; transform[1]=lbl_80563614; transform[2]=lbl_80563614;
     transform[3]=lbl_80563614; transform[4]=lbl_80563610; transform[5]=lbl_80563614;
