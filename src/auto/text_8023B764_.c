@@ -144,7 +144,7 @@ extern void fn_8012BF28(void);
 extern void fn_801E952C(void *);
 extern void Abend_Log(const char *, ...);
 extern void fn_80129AEC(s32);
-extern s32 fn_802ECEEC(void);
+extern s32 isSingleMovieMode(void);
 extern void retireSingleMovie(void);
 extern void playUiSingleMovie(void);
 extern char lbl_80341314[];
@@ -174,7 +174,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         struct Context context;
     } frame;
     const char *eventResource;
-    s32 wasEventActive = fn_802ECEEC();
+    s32 wasEventActive = isSingleMovieMode();
     if (wasEventActive != 0)
         retireSingleMovie();
     eventResource = lbl_80341314;

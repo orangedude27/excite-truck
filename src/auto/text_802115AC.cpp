@@ -1787,7 +1787,7 @@ copy_done:
 #pragma pop
 
 #pragma scheduling on
-extern "C" s32 fn_802ECEEC(void);
+extern "C" s32 isSingleMovieMode(void);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" s32 runDescriptorUiFlow(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033CAE8[];
@@ -1802,7 +1802,7 @@ extern "C" s32 fn_8021481C(void *arg0) {
     s32 *values;
     s32 args[20];
     u8 *base = lbl_8033CAE8;
-    if (fn_802ECEEC() == 0) {
+    if (isSingleMovieMode() == 0) {
         s32 m0, m2, m3, m4;
         Abend_Log((const char *)(base + 0x72C), arg0);
         args[6] = 3;

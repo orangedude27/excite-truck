@@ -1,7 +1,7 @@
 #include "types.h"
 // Symbol guide (names in progress): copyMovieName (fn_802ECCE4), popSingleMovie
 // (fn_802ECDF4), playSingleMovie (fn_802ECE48), retireSingleMovie, playUiSingleMovie,
-// hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen), movieNameMatches
+// hasSingleMovie (isSingleMovieMode), openMovieRecord (movieOpen), movieNameMatches
 // (movieMatchesName), playMovie (moviePlay), destroyMovie (movieDestroy),
 // setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -42,7 +42,7 @@ extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted
 #pragma dont_inline fn_802ECF04
 extern void fn_802ECCE4(char *, void *, s32);
 extern s32 stricmp(const char *, const char *);
-extern s32 fn_802ECEEC(void);
+extern s32 isSingleMovieMode(void);
 // fn_802ECE48 declared at its definition below
 extern s32 fn_802ECDF4(void);
 // retireSingleMovie declared at its definition below
@@ -133,7 +133,7 @@ void playUiSingleMovie(void) {
     fn_802ECE48(lbl_8055D300);
 }
 
-s32 fn_802ECEEC(void) {
+s32 isSingleMovieMode(void) {
     /* Branchless 1 when the single-movie list head is set (one record answers every request), else 0. */
     s32 listHead = lbl_805600F8;
     u32 bits = (u32)(-listHead) | (u32)listHead;
@@ -165,7 +165,7 @@ s32 fn_802ECF04(void) {
  * answers for every name and nothing is allocated. */
 void *movieOpen(void *movieName, s32 mode) {
     MoviePlayInfo *record;
-    if (fn_802ECEEC() != 0) {
+    if (isSingleMovieMode() != 0) {
         return (void *)lbl_805600F8;
     }
     record = operatorNew(sizeof(MoviePlayInfo), lbl_8034EC18);
