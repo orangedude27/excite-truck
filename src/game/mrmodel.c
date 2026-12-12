@@ -17,7 +17,7 @@ extern void mrModelNoopGroupHook(void);
 extern void fn_802D6C4C(float);
 #pragma pop
 void VisitGroupIds(void *, void *);
-extern int lbl_8055D008;
+extern int groupDrawMask;
 void* MRModel_GetInstance(int);
 int isPointInViewVolume(void*, unsigned char*, float*, float);
 void MRModel_SubmitInstance(int, int, int, unsigned char, float);
@@ -62,7 +62,7 @@ extern int fn_802C9638(void *, unsigned char *, float);
  * keeps one display-node pointer per instance from +0x14.  MRModel_LinkDisplayEntry links a
  * display entry into a node's list and MRModel_SubmitDisplayEntries sorts those entries and
  * submits them; gModelBatchActive says whether the caller is batching the submits
- * (beginModelBatch sets it, submitModelBatch clears it), and lbl_8055D008 is the mask of
+ * (beginModelBatch sets it, submitModelBatch clears it), and groupDrawMask is the mask of
  * group bits the caller wants drawn (MRModel_SubmitInstanceAt and MRModel_SubmitInstanceWithMask set it per
  * call). */
 struct GroupList;
@@ -78,7 +78,7 @@ struct GroupList {
     char *items;              /* +0x04 count GroupEntry records, 0x10 each */
 };
 struct GroupEntry {
-    int bitIndex;             /* +0x00 this group's bit in the group mask lbl_8055D008 */
+    int bitIndex;             /* +0x00 this group's bit in the group mask groupDrawMask */
     int flags;                /* +0x04 bit 0: keep the caller's id in the entry */
     struct ElementList *elements; /* +0x08 the group's elements */
     int id;                   /* +0x0C stored in every entry made for the group */
@@ -312,7 +312,7 @@ void fn_802C57B0(void) { }
 #pragma use_lmw_stmw off
 #pragma dont_inline MRModel_LinkDisplayEntry
 /* Submit one model instance: link a display entry for every visible group element, then sort and submit unless batching. */ void MRModel_SubmitInstance(int instanceId, int transformId, int entryId, unsigned char status, float distance) {
-    extern int lbl_8055D008;
+    extern int groupDrawMask;
     extern s8 gModelBatchActive;
     extern void mrModelResetDisplayEntries(void);
     extern void MRModel_SubmitDisplayEntries(int);
@@ -341,7 +341,7 @@ void fn_802C57B0(void) { }
         int bitIndex;
         entry = (struct GroupEntry *)(groups->items + groupOffset);
         bitIndex = entry->bitIndex;
-        if (lbl_8055D008 & (1 << bitIndex)) {
+        if (groupDrawMask & (1 << bitIndex)) {
             unsigned char groupStatus = status;
             char *positions = instance->groupPositions;
             if (positions == 0 || fn_802C9638(positions + groupOffset, &groupStatus, *(float *)(positions + groupOffset + 12)) != 0) {
@@ -1511,8 +1511,8 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
 
     if (arg0 == -1)
         return;
-    previousMask = lbl_8055D008;
-    lbl_8055D008 = (int)arg3;
+    previousMask = groupDrawMask;
+    groupDrawMask = (int)arg3;
     manager = MRModel_GetInstance(arg0);
     groupHeader = *(void **)((char *)manager + 4);
     rot = (const float *)((char *)groupHeader + 0x20);
@@ -1565,7 +1565,7 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
     ok = isPointInViewVolume(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
     if (ok)
         MRModel_SubmitInstance(arg0, fn_802D0514(arg1), arg2, local.status, local.scalar);
-    lbl_8055D008 = previousMask;
+    groupDrawMask = previousMask;
 }
 extern unsigned char gModelDrawContext[];
 extern float gModelBaseRadius;
@@ -1674,13 +1674,13 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
     void *groupHeader;
 
     if (instanceId != -1) {
-        savedGroupMask = lbl_8055D008;
-        lbl_8055D008 = groupMask;
+        savedGroupMask = groupDrawMask;
+        groupDrawMask = groupMask;
         groupHeader = *(void **)((char *)MRModel_GetInstance(instanceId) + 4);
         if (isPointInViewVolume((char *)groupHeader + 0x20, &visibilityStatus, &distance, *(float *)((char *)groupHeader + 0x1C))) {
             MRModel_SubmitInstance(instanceId, 0, -1, visibilityStatus, distance);
         }
-        lbl_8055D008 = savedGroupMask;
+        groupDrawMask = savedGroupMask;
     }
 }
 
@@ -2166,8 +2166,8 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
 
     r21 = ((void *(*)(float, float, float))fn_802C7A3C)(fa, fb, fc);
     savedCull = fn_802C9C58(arg2);
-    savedMask = lbl_8055D008;
-    lbl_8055D008 = 8;
+    savedMask = groupDrawMask;
+    groupDrawMask = 8;
     instance2 = MRModel_GetInstance(arg0);
     rot = (float *)((char *)*(void **)((char *)instance2 + 4) + 0x20);
     instance = (struct ModelInstance *)instance2;
@@ -2230,7 +2230,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
             char *posBase;
             entry = (struct GroupEntry *)(groups->items + offset);
             bitIndex = entry->bitIndex;
-            if (lbl_8055D008 & (1 << bitIndex)) {
+            if (groupDrawMask & (1 << bitIndex)) {
                 entryStatus = local.status;
                 posBase = instance->groupPositions;
                 if (posBase == 0) {
@@ -2326,7 +2326,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
             MRModel_SubmitDisplayEntries(-1);
         }
     }
-    lbl_8055D008 = savedMask;
+    groupDrawMask = savedMask;
     fn_802C9C58(savedCull);
 }
 #pragma pop
@@ -2352,6 +2352,6 @@ extern void fn_802DB2B8(void);
  * (fn_802DB2B8, a no-op in this build). */
 void fn_802C8234(float amplitude) { fn_802DB2B8(); }
 
-extern int lbl_8055D008;
+extern int groupDrawMask;
 extern int fn_8012C4E4(void *, void *, int);
 
