@@ -1636,7 +1636,7 @@ void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
  * whose visibility flag at +0x38 is set, with fn_801F6880. The two cursors
  * walk the same entries; the original kept them apart. */
-void fn_801F6EC0(void *list) {
+void drawVisibleClothMeshes(void *list) {
     void *flagCursor;
     void *entry;
     int i;
@@ -1651,10 +1651,10 @@ void fn_801F6EC0(void *list) {
     }
 }
 #pragma dont_inline reset
-/* Draw the manual cloth group: fn_801F6EC0 walks the 0x54-byte ClothEntry
+/* Draw the manual cloth group: drawVisibleClothMeshes walks the 0x54-byte ClothEntry
  * array in gNonUniformClothGroup (entry count at +0x2A0) and draws each entry whose
  * active flag (+0x38, set by the simulation pass fn_801F73F0) is set. */
-void fn_801F73F8(void) { fn_801F6EC0((ClothEntry *)gNonUniformClothGroup); }
+void fn_801F73F8(void) { drawVisibleClothMeshes((ClothEntry *)gNonUniformClothGroup); }
 
 extern char lbl_8033AD7C[], lbl_8033AD88[];
 extern float lbl_80562FB8;
