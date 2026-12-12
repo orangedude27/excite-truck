@@ -500,7 +500,7 @@ extern void carStateFadeColors(int, float);
 #pragma processor 750
 #pragma dont_inline on
 /* Clamps an object's value to a random threshold when it exceeds two sampled bounds, reducing it by the second threshold. */
-void fn_80181EAC(int object) {
+void updateCarColorFade(int object) {
     float lowerBound = 0.6f;
     float upperBound = 0.85f;
     float currentValue;
@@ -557,7 +557,7 @@ extern void updateNodeTransform(int, int, int, int, int, int, int);
 extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
 extern int getRequestedPhysicsMode(void);
-extern void fn_80181EAC(int);
+extern void updateCarColorFade(int);
 extern void fn_8018F538();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
@@ -1331,7 +1331,7 @@ void syncCarStateEntry(void *arg0) {
         fn_8018F538(base, base + 0x1E44);
         CarStateCopyIn(*(int *)(base + 0x328), base + 0x1E44);
         if (getRequestedPhysicsMode() == 2 && *(unsigned int *)(base + 0x10) != 0x50434152 && (*(unsigned char *)(base + 0x260) & 4) == 0) {
-            fn_80181EAC(*(int *)(base + 0x328));
+            updateCarColorFade(*(int *)(base + 0x328));
             CarStateCopyOut(*(int *)(base + 0x328), base + 0x1E44);
         }
     }
@@ -3679,7 +3679,7 @@ extern void updateNodeTransform(int, int, int, int, int, int, int);
 extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
 extern int getRequestedPhysicsMode(void);
-extern void fn_80181EAC(int);
+extern void updateCarColorFade(int);
 extern void fn_8018F538();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
