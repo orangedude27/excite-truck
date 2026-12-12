@@ -936,7 +936,7 @@ extern s32 fn_802B6A70(s32);
 extern void *fn_802B5240(void *);
 extern void fn_802B52B4(void);
 extern s32 FileFindFirst(void *, void *, s32);
-extern s32 fn_802E3C24(s32, void *, s32);
+extern s32 fileFindNext(s32, void *, s32);
 extern void FileFind_Close(s32);
 extern char *strchr(char *, int);
 extern const char lbl_8055CE88[];
@@ -1073,7 +1073,7 @@ void fn_802B6AC0(void) {
                 }
             }
         } while ((state[1] + 1 <= state[2]) &&
-                 fn_802E3C24(result, scratch.path, 0x20) != 0);
+                 fileFindNext(result, scratch.path, 0x20) != 0);
         FileFind_Close(result);
     }
 }

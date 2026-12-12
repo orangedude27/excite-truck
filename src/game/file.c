@@ -464,7 +464,7 @@ extern char lbl_8034CFE4[];
 /* FileFindNext: advance an open directory search through the file subsystem
    (vtable slot 5), returning the native result or 0 with a "not supported"
    log when no subsystem is available. */
-extern "C" s32 fn_802E3C24(s32 findHandle, s32 pathBuffer, s32 bufferSize) {
+extern "C" s32 fileFindNext(s32 findHandle, s32 pathBuffer, s32 bufferSize) {
     class FileSystem {
     public:
         virtual void v0();

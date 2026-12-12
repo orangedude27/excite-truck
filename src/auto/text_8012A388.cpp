@@ -1444,7 +1444,7 @@ extern "C" void releaseResourceSetStub(void *resName) {
 extern "C" s32 FileFindFirst(s32, char *, s32);
 extern "C" void fileStreamSeek(s32, s32);
 extern "C" s32 readFileOrPanic(s32, void *, s32);
-extern "C" s32 fn_802E3C24(s32, char *, s32);
+extern "C" s32 fileFindNext(s32, char *, s32);
 extern "C" void FileFind_Close(s32);
 extern "C" void releaseResource(void *);
 extern "C" s32 lbl_802F8E50[3];
@@ -1549,7 +1549,7 @@ suffix_done_2:
                 } else Abend_Log(lbl_8032AEB4, filename);
 read_rest:
                 ;
-            } while (fn_802E3C24(handle, filename, 0x80) != 0);
+            } while (fileFindNext(handle, filename, 0x80) != 0);
             FileFind_Close(handle);
         }
         ++pathPtr; ++i;
