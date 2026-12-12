@@ -9,7 +9,7 @@ extern void fn_801FC908(s32);
 extern void setModelColor(s32);
 extern void setSavedFadeColor(s32);
 extern void fn_802C2B78(f32, f32, f32);
-extern f32 lbl_8055AF68;
+extern f32 gCachedFovRadians;
 extern f32 lbl_80562E38;
 extern f32 lbl_80562E3C;
 extern f32 lbl_80562E40;
@@ -26,11 +26,11 @@ extern u8 lbl_8055EB60[5];
 extern char gFixedViewMode;
 
 #pragma dont_inline on
-/* Convert the stored field-of-view angle (lbl_80562E38, 61.5 degrees) to radians and cache it in lbl_8055AF68 for the camera projection setup. */
+/* Convert the stored field-of-view angle (lbl_80562E38, 61.5 degrees) to radians and cache it in gCachedFovRadians for the camera projection setup. */
 void fn_801EA1FC(void) {
     f32 angleRadians = lbl_80562E38;
     angleRadians = lbl_80562E3C * angleRadians;
-    lbl_8055AF68 = angleRadians;
+    gCachedFovRadians = angleRadians;
 }
 
 #pragma processor 750
@@ -45,7 +45,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
         setCameraProjection(nearPlane, fn_801E8894(playerIndex), fov);
         return;
     }
-    setCameraProjection(lbl_80562E40, lbl_80562E44, lbl_8055AF68);
+    setCameraProjection(lbl_80562E40, lbl_80562E44, gCachedFovRadians);
 }
 void fn_801EA28C(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
