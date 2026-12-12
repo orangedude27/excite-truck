@@ -797,10 +797,10 @@ void selectTexture(int textureIndex) {
 }
 
 #pragma use_lmw_stmw off
-extern int lbl_8055D070;
+extern int sTextureDescAllocTag;
 /* Allocate and initialize a 0x18-byte texture descriptor with the given dimensions, format, mip count, texture id and creation flags. */ int createTextureResourceDesc(int width, int height, int format, unsigned char mipCount, unsigned short texId, unsigned char createFlags) {
     /* Allocate and initialize a 0x18-byte texture/entry record with the given fields and defaults. */
-    unsigned char *desc = (unsigned char *)operatorNew(0x18, &lbl_8055D070);
+    unsigned char *desc = (unsigned char *)operatorNew(0x18, &sTextureDescAllocTag);
     *(unsigned short *)(desc + 0) = width;
     *(unsigned short *)(desc + 2) = height;
     desc[4] = format;
