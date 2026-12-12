@@ -1390,19 +1390,19 @@ extern "C" void fn_801584C4(void **outTable) {
 
 #pragma use_lmw_stmw off
 /* Notify every registered listener in lbl_8042FD34 by calling vtable slot 0 (+0x8). */
-extern "C" void notifyBonusListeners(s32 arg0, s32 arg1, s32 arg2) {
+/* Dispatch a bonus event (type, category, record index) to every registered listener via vtable slot 0. */ extern "C" void notifyBonusListeners(s32 bonusType, s32 bonusCategory, s32 recordIndex) {
     struct Dummy {
         virtual void f0(s32, s32, s32);
     };
-    int offset;
-    int i;
-    i = 0;
-    offset = 0;
-    while (i < ((UnkFD34*)lbl_8042FD34)->count) {
-        void *obj = *(void **)((char *)((UnkFD34*)lbl_8042FD34)->items + offset);
-        ((Dummy *)obj)->f0(arg0, arg1, arg2);
-        offset += 4;
-        i++;
+    int itemOffset;
+    int index;
+    index = 0;
+    itemOffset = 0;
+    while (index < ((UnkFD34*)lbl_8042FD34)->count) {
+        void *listener = *(void **)((char *)((UnkFD34*)lbl_8042FD34)->items + itemOffset);
+        ((Dummy *)listener)->f0(bonusType, bonusCategory, recordIndex);
+        itemOffset += 4;
+        index++;
     }
 }
 #pragma use_lmw_stmw reset
