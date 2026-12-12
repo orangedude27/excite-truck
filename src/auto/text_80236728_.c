@@ -998,22 +998,22 @@ void fn_80237E7C(char *trailName, int unused) {
     return 0;
 }
 #pragma pop
-void *destroyUiAnimeManager(void *object, int destroyFlag) {
+/* Destructor of the UI animation manager: restore its vtable, release the cached AnimEntry array, reset the entry list/count/duration, and optionally free the manager itself. */ void *destroyUiAnimeManager(void *manager, int freeFlag) {
     /* Destructor/reset for this object: restore its vtable, release the cached resource, clear fields, and optionally free the object. */
-    int cachedResource;
-    if (object != 0) {
-        cachedResource = *(int *)((char *)object + 4);
-        *(void **)object = lbl_80340970;
-        if (cachedResource != 0) freeArrayWithCallback((void *)cachedResource, (void (*)(void))fn_80237A08);
+    int entryArray;
+    if (manager != 0) {
+        entryArray = *(int *)((char *)manager + 4);
+        *(void **)manager = lbl_80340970;
+        if (entryArray != 0) freeArrayWithCallback((void *)entryArray, (void (*)(void))fn_80237A08);
         {
-            float initial = s_zeroTime;
-            *(int *)((char *)object + 4) = 0;
-            *(int *)((char *)object + 8) = 0;
-            *(float *)((char *)object + 0xC) = initial;
+            float zeroTime = s_zeroTime;
+            *(int *)((char *)manager + 4) = 0;
+            *(int *)((char *)manager + 8) = 0;
+            *(float *)((char *)manager + 0xC) = zeroTime;
         }
-        if (destroyFlag > 0) fn_80128668(object);
+        if (freeFlag > 0) fn_80128668(manager);
     }
-    return object;
+    return manager;
 }
 
 float fn_80238084(void *arg0) {
