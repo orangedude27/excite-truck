@@ -153,15 +153,18 @@ struct ArenaMaster {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline createArenaMaster
-int createArenaMaster(void *__restrict arg0) {
+/* Create the master object for an arena event: dispatch on the event id at sceneData+0x3E8
+ * (0x180201 zone, 0x180302 excite, 0x180303 free-style, 0x180304 crush). The factories take
+ * the scene pointer that is still in r3, and any other id panics with the id in the message. */
+int createArenaMaster(void *__restrict sceneData) {
     extern int createZoneMaster(void);
     extern int createBetamaster(void);
     extern int createRingChallengeMaster(void);
     extern int createCrushMaster(void);
     extern void Abend_Panic(const char *, ...);
     extern char sArenaMasterCreateErrorFormat[];
-    int value = *(int *)((char *)arg0 + 0x3E8);
-    switch (value) {
+    int eventId = *(int *)((char *)sceneData + 0x3E8);
+    switch (eventId) {
     case 0x180201:
         return createZoneMaster();
     case 0x180303:
@@ -171,7 +174,7 @@ int createArenaMaster(void *__restrict arg0) {
     case 0x180304:
         return createCrushMaster();
     default:
-        Abend_Panic(sArenaMasterCreateErrorFormat, value);
+        Abend_Panic(sArenaMasterCreateErrorFormat, eventId);
         return 0;
     }
 }
