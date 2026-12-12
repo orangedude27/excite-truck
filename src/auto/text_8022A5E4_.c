@@ -223,7 +223,7 @@ void fn_8022A858(int styleIndex) {
  * from the caller's 0x58-byte parameter block through fn_8022A858 ->
  * initTextRecordFromDescriptor (the block travels in r4) and returns its index.  With every
  * slot taken it reports "UIStyle: too many styles" and returns -1. */
-int UIStyle_allocate(void *params) {
+/* Allocate a UI text style: take the first free 0x74-byte record of the 0x100-entry style table, initialize it from the caller's descriptor block and return its index, or panic with "UIStyle: too many styles" and return -1. */ int UIStyle_allocate(void *params) {
     extern int Abend_Panic(const char *, ...);
     #define StyleTable      lbl_80490968 /* the 0x100 UI text styles */
     #define UI_STYLE_COUNT  0x100
