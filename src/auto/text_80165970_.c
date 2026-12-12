@@ -889,24 +889,24 @@ extern "C" void fn_80166A24(void)
 
 }
 #pragma pop
-float evalFloatRamp(void *entry) {
-    float rangeStart;
-    float rangeEnd;
-    float outStart;
-    float outEnd;
+/* Evaluate a float ramp at the current game clock: map the clock from the entry's input range into its output range with the normalized position clamped to [0,1]; return the output start if the input range is degenerate. */ float evalFloatRamp(void *entry) {
+    float inputStart;
+    float inputEnd;
+    float outputStart;
+    float outputEnd;
     float normalized;
     float t;
     /* Remap the global input from this entry's input range into its output range, clamping t to [0,1]; a degenerate range returns outStart. */
-    rangeEnd = *(float *)((char *)entry + 0xC);
-    rangeStart = *(float *)((char *)entry + 8);
-    if ((float)__fabs(rangeStart - rangeEnd) <= s_floatEpsilon) return *(float *)entry;
-    normalized = (gameClock - rangeStart) / (rangeEnd - rangeStart);
-    outEnd = *(float *)((char *)entry + 4);
-    outStart = *(float *)entry;
+    inputEnd = *(float *)((char *)entry + 0xC);
+    inputStart = *(float *)((char *)entry + 8);
+    if ((float)__fabs(inputStart - inputEnd) <= s_floatEpsilon) return *(float *)entry;
+    normalized = (gameClock - inputStart) / (inputEnd - inputStart);
+    outputEnd = *(float *)((char *)entry + 4);
+    outputStart = *(float *)entry;
     t = lbl_805618D0;
     t = (t < normalized) ? t : normalized;
     t = (t > lbl_8056189C) ? t : lbl_8056189C;
-    return outStart + t * (outEnd - outStart);
+    return outputStart + t * (outputEnd - outputStart);
 }
 
 /* Advance this state object's elapsed time (+0xC) by one frame step. */
