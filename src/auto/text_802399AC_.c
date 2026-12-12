@@ -21,7 +21,7 @@ extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
 extern s32 getIdentSlotName(void);
-extern s32 fn_8021521C(s32, s32, s32);
+extern s32 showConfirmDialog(s32, s32, s32);
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern s32 lbl_8034109C;
@@ -86,7 +86,7 @@ extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
 extern s32 getCurrentIdentSlot(void);
 extern s32 getIdentSlotName(void);
-extern s32 fn_8021521C(s32, s32, s32);
+extern s32 showConfirmDialog(s32, s32, s32);
 extern s32 fn_8027B9EC(s32);
 extern s32 hasTrackMusicSongs(void);
 extern s32 disableActiveWindowGroup(s32);
@@ -217,7 +217,7 @@ void fn_80239AC0(void)
 s32 confirmTrackMusicChange(void) {
 #define gOptionsState sOptionsState /* settings screen state, see fn_80239F74 */
 #define MessageLookup getLocalizedText  /* message id of a "Group:NAME" text */
-#define ConfirmDialog fn_8021521C  /* message box: heading, body, flag */
+#define ConfirmDialog showConfirmDialog  /* message box: heading, body, flag */
     s32 *state = (s32 *)gOptionsState;
     if (state[6] != state[7] && hasTrackMusicSongs()) {
         s32 bodyMsg = getLocalizedText(lbl_80340C44); /* TrackMusic:CONFIRM_CHANGE_BODY */
@@ -1360,7 +1360,7 @@ s32 fn_802399DC(s32 arg0) {
     }
     bodyMsg = getLocalizedText(lbl_80340B58);
     getCurrentIdentSlot();
-    result = fn_8021521C(getIdentSlotName(), bodyMsg, 0);
+    result = showConfirmDialog(getIdentSlotName(), bodyMsg, 0);
     if (flag1D) {
         showActiveWindowGroup(0x1d);
     }

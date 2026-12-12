@@ -2324,7 +2324,7 @@ extern "C" void fn_80215214(s32 headingMsg, s32 bodyMsg, s32 param, s32 unused) 
     fn_80214FE0(headingMsg, bodyMsg, param, 1);
 }
 
-extern "C" void fn_8021521C(s32 headingMsg, s32 bodyMsg, s32 flag) {
+extern "C" void showConfirmDialog(s32 headingMsg, s32 bodyMsg, s32 flag) {
     /* Show a confirmation message box with the given heading/body message ids. */
     fn_80214FE0(headingMsg, bodyMsg, 0, flag);
 }
