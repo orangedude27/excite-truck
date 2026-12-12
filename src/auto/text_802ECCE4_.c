@@ -70,10 +70,10 @@ void fn_802ECCE4(char *dst, void *src, s32 maxLen) {
 #pragma dont_inline reset
 
 /* Initializes a 0x44-byte record with a copied name and resolves/stores its handle. */
-s32 initMovieRecord(void *record, void *name, s32 mode) {
+/* Zero a MoviePlayInfo record, copy movieName (extension-truncated) into it, and store the handle openBinkMovie returns — falling back to the "missing" movie when the wanted one fails to open; 1 if a movie opened. */ s32 initMovieRecord(void *record, void *movieName, s32 mode) {
     s32 handle;
     memset(record, 0, 0x44);
-    fn_802ECCE4((char *)record, name, 0x40);
+    fn_802ECCE4((char *)record, movieName, 0x40);
     handle = openBinkMovie(record, mode);
     if (handle == 0) {
         handle = openBinkMovie((char *)&lbl_8055D308, mode);
