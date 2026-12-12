@@ -2859,7 +2859,7 @@ extern f64 lbl_805620B0;
 extern f32 gHalfwordMax, gSteeringMin, gSteeringSpan;
 #pragma scheduling invalid_target
 /* Reads the u16 at offset 0 of the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-3,3] via gSteeringMin + value*gSteeringSpan. */
-f32 getHalfword0AsSteering(void *object) {
+/* Steering input decode: take the u16 raw angle at offset 0 of the linked input state (state+8), normalize it by gHalfwordMax to [0,1], clamp it, and map it to the steering range as gSteeringMin + value * gSteeringSpan. */ f32 getHalfword0AsSteering(void *object) {
     u16 rawAngle = *(u16 *)*(void **)((u8 *)object + 8);
     f32 normalized = ((f32)rawAngle - gConstFloatZero) / gHalfwordMax;
     f32 clamped;
