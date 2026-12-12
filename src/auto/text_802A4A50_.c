@@ -104,7 +104,7 @@ s32 fn_800216F4(void);
 f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055F8A4;
-extern f32 lbl_80564840, lbl_80564844;
+extern f32 lbl_80564840, kScalarPoint05;
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, kDefaultRangeMax;
 void randomizeSpawnPoints();
 void appendSampleVector(void *, f32 *);
@@ -177,7 +177,7 @@ f32 fn_802A4A50(void) {
     if (fn_800216F4() != 0) {
         nowMs = KERNEL_GetTimeMs();
         deltaMs = nowMs - lbl_8055F8A4;
-        clampedDelta = lbl_80564844;
+        clampedDelta = kScalarPoint05;
         lbl_8055F8A4 = nowMs;
         if ((f32)deltaMs / lbl_80564840 < clampedDelta)
             return (f32)deltaMs / lbl_80564840;
@@ -958,7 +958,7 @@ void fn_802A5CA4(void *arg0)
     }
   }
   {
-    f32 scale = lbl_80564844;
+    f32 scale = kScalarPoint05;
     obj->scaled[0] = obj->base[0] * scale;
     obj->scaled[1] = obj->base[1] * scale;
     obj->scaled[2] = obj->base[2] * scale;
@@ -1013,7 +1013,7 @@ void fn_802A5FE4(void *arg0) {
         DrawList_beginMode2Draw(o->unkC, DrawList_getCurrentMatrix());
         scaled = (s32)(lbl_80564854 * (lbl_8056485C / (lbl_80564890 * PSVECMag(o->vec))));
         t = scaled & ~(scaled >> 31);
-        if (beginPointBatch(o->count, o->vec, lbl_80564844, (u8)(t < 0xff ? t : 0xff)) != 0) {
+        if (beginPointBatch(o->count, o->vec, kScalarPoint05, (u8)(t < 0xff ? t : 0xff)) != 0) {
             s32 off, k;
             k = 0;
             off = 0;
@@ -1117,7 +1117,7 @@ void fn_802A62CC(void *arg0, s32 arg1)
   temp_f9 = lbl_80564894 * temp_f30_2;
   do
   {
-    temp_f8 = (lbl_80564860 * temp_f29) * temp_f31; temp_f6 = temp_f31 * temp_f7; temp_f29_2 = temp_f9 - temp_f8; conversion.words.high = 0x43300000; conversion.words.low = ((u32) spC) ^ 0x80000000; temp_f3 = lbl_80564844 * (((f32) (conversion.value - lbl_80564848)) * (lbl_80564890 * temp_f31)); temp_f4 = temp_f29_2 * temp_f29_2; temp_f2 = temp_f3 * (temp_f29 - temp_f31);
+    temp_f8 = (lbl_80564860 * temp_f29) * temp_f31; temp_f6 = temp_f31 * temp_f7; temp_f29_2 = temp_f9 - temp_f8; conversion.words.high = 0x43300000; conversion.words.low = ((u32) spC) ^ 0x80000000; temp_f3 = kScalarPoint05 * (((f32) (conversion.value - lbl_80564848)) * (lbl_80564890 * temp_f31)); temp_f4 = temp_f29_2 * temp_f29_2; temp_f2 = temp_f3 * (temp_f29 - temp_f31);
     *((f32 *) (((u8 *) arg0) + 0x28)) = (f32) (((-temp_f29_2) + ((f32) mslSqrt(temp_f4 - ((temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10))) * (temp_f30_2 * lbl_80564890))))) / (lbl_80564860 * temp_f30_2));
   }
   while (0);
