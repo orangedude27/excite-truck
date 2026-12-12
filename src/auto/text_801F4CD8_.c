@@ -1636,7 +1636,7 @@ void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
  * whose visibility flag at +0x38 is set, with drawClothMesh. The two cursors
  * walk the same entries; the original kept them apart. */
-void drawVisibleClothMeshes(void *list) {
+/* Draw every 0x54-byte cloth mesh entry whose visibility flag (+0x38) is set, via drawClothMesh. */ void drawVisibleClothMeshes(void *list) {
     void *flagCursor;
     void *entry;
     int i;
