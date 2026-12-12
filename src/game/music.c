@@ -258,15 +258,13 @@ void initMusicSystem(void) {
  * "Music" volume callback and free both "mus_buf" stream buffers, leaving the
  * slots empty for initMusicSystem to fill again. */
 void shutdownMusic(void) {
-#define MUSIC_CB_HANDLE  sMusicVolumeCallbackHandle
-#define MUSIC_SLOTS      gMusicSlots
     MusicSlot* musicSlot;
     s32 slotIndex;
 
     stopMusic();
-    releaseCallbackSlot(MUSIC_CB_HANDLE, reloadMusicVolumeOption);
-    MUSIC_CB_HANDLE = -1;
-    musicSlot = (MusicSlot*)MUSIC_SLOTS;
+    releaseCallbackSlot(sMusicVolumeCallbackHandle, reloadMusicVolumeOption);
+    sMusicVolumeCallbackHandle = -1;
+    musicSlot = (MusicSlot*)gMusicSlots;
     slotIndex = 0;
     do {
         freeNewArrayBlock(musicSlot->buffer);
@@ -274,8 +272,6 @@ void shutdownMusic(void) {
         musicSlot->buffer = 0;
         musicSlot = (MusicSlot*)((s32)musicSlot + 8);
     } while (slotIndex < 2);
-#undef MUSIC_SLOTS
-#undef MUSIC_CB_HANDLE
 }
 
 extern int sprintf(char*, const char*, ...);
