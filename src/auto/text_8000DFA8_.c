@@ -1186,21 +1186,21 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void *flushQueuedQuads(void *arg0) {
+/* Replays the buffered gradient quads and resets the queue count. */ void *flushQueuedQuads(void *unused) {
     /* Flush queued quad entries: replay each buffered entry through drawGradientQuad
      * and reset the entry count. */
-    Unk0x18 *entry;
-    s32 index;
+    Unk0x18 *quad;
+    s32 quadIndex;
 
     if (lbl_8055D4A8 > 0) {
         fn_80010B74();
-        entry = lbl_8034F6B0;
-        index = 0;
-        while (index < lbl_8055D4A8) {
-            drawGradientQuad(entry->unk_0x00, entry->unk_0x04, entry->unk_0x08,
-                        entry->unk_0x0C, entry->unk_0x10, entry->unk_0x14);
-            entry++;
-            index++;
+        quad = lbl_8034F6B0;
+        quadIndex = 0;
+        while (quadIndex < lbl_8055D4A8) {
+            drawGradientQuad(quad->unk_0x00, quad->unk_0x04, quad->unk_0x08,
+                        quad->unk_0x0C, quad->unk_0x10, quad->unk_0x14);
+            quad++;
+            quadIndex++;
         }
         fn_80010B7C();
         lbl_8055D4A8 = 0;
