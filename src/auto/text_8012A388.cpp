@@ -3278,7 +3278,7 @@ struct ResourceStream {
     return stream;
 }
 
-extern "C" void fn_8012ED20(void *object) {
+extern "C" void destroyResourceStream(void *object) {
     /* Release two child resource handles stored at offsets +8 and +0x18 of the
      * object (cancel/reset each if non-null, then clear), free the object's
      * owned buffer at +4, and delete the object. */

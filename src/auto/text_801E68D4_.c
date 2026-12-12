@@ -14,7 +14,7 @@ extern void fn_801E6924(s32);
 extern void fn_801E598C(s32);
 extern void MRModel_ReleaseModel(s32);
 extern void fn_80128668(s32);
-extern void fn_8012ED20(s32);
+extern void destroyResourceStream(s32);
 extern s32 createResourceStream(s32);
 /* The anim streaming-buffer pool: the 8 buffers of 0x4000 bytes fn_801E6978 asks
  * the allocator for, and the in-use flag of each (0 free, 1 taken).  fn_801E68D4
@@ -94,7 +94,7 @@ void fn_801E69EC(void) {
     s32* var_r31 = sAnimBufferPool;
     s32 var_r30 = 0;
     do {
-        fn_8012ED20(*var_r31);
+        destroyResourceStream(*var_r31);
         var_r30 += 1;
         var_r31 += 1;
     } while (var_r30 < 8);
