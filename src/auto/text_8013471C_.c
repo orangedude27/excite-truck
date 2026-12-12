@@ -27,7 +27,7 @@ extern void *getCurrentModeObject(void);
   extern void *getArenaMaster(void);
   extern void *constructAIDriver(void *);
   extern void Abend_Log(const char *, ...);
-  extern const char lbl_8032BC50[];
+  extern const char sAIDriverName[];
   extern const char sNoArenaDriverMsg[];
   
   extern s32 fn_80128668(void);
@@ -523,7 +523,7 @@ f32 fn_80134E34(f32 value) {
 #pragma pop
 void *fn_80134E90(void) {
     /* Allocates a 0x30C-byte "AIDriver" object, initializes it, and returns it (0 if allocation fails). */
-    void *driver = operatorNew(0x30C, lbl_8032BC50);
+    void *driver = operatorNew(0x30C, sAIDriverName);
     if (driver != 0) {
         driver = constructAIDriver(driver);
     }
