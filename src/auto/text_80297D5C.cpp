@@ -428,12 +428,12 @@ extern "C" int buildShadowQuad(void*, void*, void*, void*, void*, void*);
 extern "C" void initEffectEntry(void*, unsigned int);
 extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
 /* Build an item from the base entry at index and, if validation succeeds, register it. */
-extern "C" void createShadowEffect(int arg0, int arg1, void* arg2, void* arg3, void* arg4, short arg5) {
-    short value = arg5;
-    int item = arg0 + arg1 * 0x2c;
-    if (buildShadowQuad((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
-        initEffectEntry(gEffectDraw, arg1);
-        addEffectEntry(gEffectDraw, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
+/* Build a shadow quad at outBase + index*0x2C and, if it validates, register an effect entry for it. */ extern "C" void createShadowEffect(int outBase, int index, void* basePoint, void* delta1, void* delta2, short angle) {
+    short angleCopy = angle;
+    int quad = outBase + index * 0x2c;
+    if (buildShadowQuad((void*)outBase, (void*)quad, basePoint, delta1, delta2, &angleCopy) != 0) {
+        initEffectEntry(gEffectDraw, index);
+        addEffectEntry(gEffectDraw, index, (void*)quad, (void*)(quad + 0xc), (void*)(quad + 0x18), angleCopy);
     }
 }
 
