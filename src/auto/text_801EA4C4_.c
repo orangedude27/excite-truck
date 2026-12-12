@@ -276,7 +276,7 @@ void fn_801EA9DC(s32 arg0, void *arg1) {
    only while isRCarInPlay agrees (it is a stub that always says no in this
    build, and takes the record's index); any other type leaves the record
    inactive.  fn_801EA59C does the same for a whole car definition. */
-void setCarRecordType(s32 index, s32 carType) {
+/* Give CarMgr record `index` the car type `carType` and mark it active ('P' always; 'R' only if isRCarInPlay agrees; otherwise inactive). */ void setCarRecordType(s32 index, s32 carType) {
     u8 active;
     s32 allowed;
     struct CarMgrEntry *entry;
