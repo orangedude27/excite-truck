@@ -755,37 +755,36 @@ test3:
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-/* Invoke the run method (vtable slot 0x34) on each element in an action sequence.
- * When the sequence state is nonzero, iterates its element list and then sets
- * the state to ACTION_SEQ_READY (1). */
-extern "C" void resetActionSequence(void *arg0) {
-    struct Dummy {
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual void v7();
-        virtual void v8();
-        virtual void v9();
-        virtual void v10();
+/* Run every action in a sequence's element list, then mark the sequence ready.
+ * The elements are polymorphic actions; run is vtable slot 0x34. */
+extern "C" void resetActionSequence(struct ActionSequence *seq) {
+    struct ActionElement {
+        virtual void slot0();
+        virtual void slot1();
+        virtual void slot2();
+        virtual void slot3();
+        virtual void slot4();
+        virtual void slot5();
+        virtual void slot6();
+        virtual void slot7();
+        virtual void slot8();
+        virtual void slot9();
+        virtual void slot10();
         virtual void run();
     };
-    int offset;
-    int count;
-    void *obj;
-    if (*(int *)((char *)arg0 + 4) != 0) {
-        count = 0;
-        offset = 0;
-        while (count < *(int *)((char *)arg0 + 0x34)) {
-            obj = *(void **)(*(char **)((char *)arg0 + 0x30) + offset);
-            ((Dummy *)obj)->run();
-            offset += 4;
-            count += 1;
+    int elementOffset;
+    int index;
+    void *element;
+    if (seq->state != ACTION_SEQ_UNLOADED) {
+        index = 0;
+        elementOffset = 0;
+        while (index < seq->elementCount) {
+            element = *(void **)((char *)seq->elements + elementOffset);
+            ((ActionElement *)element)->run();
+            elementOffset += 4;
+            index += 1;
         }
-        *(int *)((char *)arg0 + 4) = 1;
+        seq->state = ACTION_SEQ_READY;
     }
 }
 #pragma cplusplus reset
