@@ -114,7 +114,7 @@ extern "C" void* Instance__15EmissionManagerFv(void);
 #pragma push
 #pragma small_data off
 extern u8 lbl_80323840[];
-extern u8 lbl_803238C0[];
+extern u8 sRemoteSpeakerTimeLimitMsg[];
 #pragma pop
 extern "C" u64 OSGetTime(void);
 extern "C" void OSCancelAlarm(void *);
