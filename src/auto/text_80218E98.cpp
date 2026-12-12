@@ -1180,7 +1180,6 @@ struct LayoutEntry {
 
 /* The dynamic text-label widget's vtable (0x284-byte object; built by
    constructTextLabel, drawn by drawArtWidget, destroyed by destroyArtWidget). */
-#define TextLabelVTable lbl_8033F434
 
 #pragma push
 #pragma use_lmw_stmw off
