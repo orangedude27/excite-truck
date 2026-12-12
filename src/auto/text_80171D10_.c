@@ -209,18 +209,19 @@ int fn_80171DE4(void *point) {
     return hit;
 }
 
-int isPositionClear(void *__restrict arg0) {
+int isPositionClear(void *__restrict point) {
     extern int fn_802B04D4(float *);
     extern int pointInContainer(int, float, float);
     extern int gBoundSetContainer;
-    float last = *(float *)((char *)arg0 + 4);
+    float z = *(float *)((char *)point + 4);
     float position[3];
 
-    position[0] = *(float *)arg0;
+    /* Return 1 when the 2D point (x, z) is clear: rejected if the play-area check fires or the point is inside the global bound-set container. */
+    position[0] = *(float *)point;
     position[1] = 10.0f;
-    position[2] = last;
+    position[2] = z;
     if (fn_802B04D4(position)) return 0;
-    if (gBoundSetContainer && pointInContainer(gBoundSetContainer, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
+    if (gBoundSetContainer && pointInContainer(gBoundSetContainer, *(float *)point, *(float *)((char *)point + 4))) return 0;
     return 1;
 }
 
