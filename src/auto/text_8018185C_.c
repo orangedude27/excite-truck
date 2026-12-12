@@ -556,7 +556,7 @@ extern int fn_80128668(void);
 extern void updateNodeTransform(int, int, int, int, int, int, int);
 extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
-extern int fn_801769C4(void);
+extern int getRequestedPhysicsMode(void);
 extern void fn_80181EAC(int);
 extern void fn_8018F538();
 extern void CarStateCopyOut(int, void *);
@@ -1330,7 +1330,7 @@ void syncCarStateEntry(void *arg0) {
     if (*(int *)(base + 0x328) != 0) {
         fn_8018F538(base, base + 0x1E44);
         CarStateCopyIn(*(int *)(base + 0x328), base + 0x1E44);
-        if (fn_801769C4() == 2 && *(unsigned int *)(base + 0x10) != 0x50434152 && (*(unsigned char *)(base + 0x260) & 4) == 0) {
+        if (getRequestedPhysicsMode() == 2 && *(unsigned int *)(base + 0x10) != 0x50434152 && (*(unsigned char *)(base + 0x260) & 4) == 0) {
             fn_80181EAC(*(int *)(base + 0x328));
             CarStateCopyOut(*(int *)(base + 0x328), base + 0x1E44);
         }
@@ -3678,7 +3678,7 @@ extern int fn_80128668(void);
 extern void updateNodeTransform(int, int, int, int, int, int, int);
 extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
-extern int fn_801769C4(void);
+extern int getRequestedPhysicsMode(void);
 extern void fn_80181EAC(int);
 extern void fn_8018F538();
 extern void CarStateCopyOut(int, void *);

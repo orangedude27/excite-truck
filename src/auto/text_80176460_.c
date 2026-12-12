@@ -417,7 +417,7 @@ void *fn_801769B8(void) {
 }
 
 extern void *sRequestedPhysicsMode;
-void* fn_801769C4(void) {
+void* getRequestedPhysicsMode(void) {
     /* sRequestedPhysicsMode is the requested post-race physics mode: fn_80176460 clears
      * it on init, restartPhysicsPostRace sets it, and callers such as syncCarStateEntry test it
      * for mode 2. */
