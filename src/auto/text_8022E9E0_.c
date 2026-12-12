@@ -25,7 +25,7 @@ extern void Abend_Log(char *);
 extern void fn_8022ED50(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32); /* matrix multiply-accumulate */
 extern void fn_80128668(void *);  /* free */
-extern void *fn_8022EC7C(void);
+extern void *getTailPredecessorNode(void);
 extern void *fn_8022ECC0(s32);
 
 /* One entry of the UI draw-context stack (pushed by pushUIContext, popped by
@@ -143,11 +143,11 @@ void shutdownUIContexts(void) {
 
     if (((s32 *)lbl_8055F004)[1] != 0) {
         ((void (*)(char *, ...))Abend_Log)(lbl_80340308);
-        node = fn_8022EC7C();
+        node = getTailPredecessorNode();
         goto test;
 loop:
         fn_8022ED50(((s32 *)lbl_8055F004)[1]);
-        node = fn_8022EC7C();
+        node = getTailPredecessorNode();
 test:
         if (node != 0)
             goto loop;
@@ -161,7 +161,7 @@ test:
 #pragma dont_inline off
 #pragma pop
 /* RealName: GetTailPredecessorNode_8022EC7C */
-void *fn_8022EC7C(void) {
+void *getTailPredecessorNode(void) {
     /* Return the node whose next link is the list tail, or 0 if the list is empty. */
     u32 *list = (u32 *)lbl_8055F004;
     u32 *node = (u32 *)list[0];
@@ -198,7 +198,7 @@ void fn_8022ED50(s32 arg0) {
     /* Detach the tail node's predecessor from the list in lbl_8055F004, then release arg0. */
     void *prevNode;
 
-    prevNode = fn_8022EC7C();
+    prevNode = getTailPredecessorNode();
     if (prevNode == 0) {
         ((s32 *)lbl_8055F004)[1] = 0;
         ((s32 *)lbl_8055F004)[0] = ((s32 *)lbl_8055F004)[1];
