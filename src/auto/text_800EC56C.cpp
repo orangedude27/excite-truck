@@ -587,19 +587,19 @@ void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)
     return (void *)(block + 0x20);
 }
 #pragma pop
-extern "C" u32 getFrameHeapFreeSize(void *__restrict soundHeapRef) {
+/* Largest 32-byte-aligned block a sound archive frame heap can still hand out (0 when under 0x20 bytes remain); panics on a null heap handle. */ extern "C" u32 getFrameHeapFreeSize(void *__restrict soundHeapRef) {
     void **frameHeap = (void **)soundHeapRef;
-    u32 allocSize;
+    u32 freeSize;
     /* Return the largest 32-byte-aligned block the sound archive's frame heap can
      * still allocate (0 if under 0x20 bytes remain); panic on a null heap handle. */
     if (*frameHeap == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndAssertFileStrings, 0x127, (const char *)sndHeapPanicMsg);
     }
-    allocSize = MEMGetAllocatableSizeForFrmHeapEx(*frameHeap, 0x20);
-    if (allocSize < 0x20) {
+    freeSize = MEMGetAllocatableSizeForFrmHeapEx(*frameHeap, 0x20);
+    if (freeSize < 0x20) {
         return 0;
     }
-    return (allocSize - 0x20) & ~31;
+    return (freeSize - 0x20) & ~31;
 }
 
 #pragma opt_common_subs reset
