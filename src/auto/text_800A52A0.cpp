@@ -1429,13 +1429,13 @@ extern "C" int fn_800A6048(void) {
 }
 
 extern "C" s32 fn_800B7FC4(s32);
-extern "C" s32 releaseResourceSlot(void *arg0) {
+extern "C" s32 releaseResourceSlot(void *slotEntry) {
     /* Validate and release a slot entry: return error codes if busy fields are set or fn_800B7FC4 fails, else clear in-use flag and decrement global count at resourceManagerState+2. */
-    volatile u32 *flags = (volatile u32 *)arg0;
-    if (*(s16 *)((u8 *)arg0 + 0xC) != 0) return 0x10;
-    if (*(s16 *)((u8 *)arg0 + 0xE) != 0) return 0x11;
-    if (fn_800B7FC4(*(s32 *)((u8 *)arg0 + 0x14)) != 0) return 0x13;
-    *flags &= ~1;
+    volatile u32 *slotFlags = (volatile u32 *)slotEntry;
+    if (*(s16 *)((u8 *)slotEntry + 0xC) != 0) return 0x10;
+    if (*(s16 *)((u8 *)slotEntry + 0xE) != 0) return 0x11;
+    if (fn_800B7FC4(*(s32 *)((u8 *)slotEntry + 0x14)) != 0) return 0x13;
+    *slotFlags &= ~1;
     *(volatile u16 *)((u8 *)&resourceManagerState + 2) -= 1;
     return 0;
 }
