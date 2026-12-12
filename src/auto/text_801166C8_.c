@@ -8651,45 +8651,45 @@ void fftFixed8(void *data) {
 }
 #pragma opt_propagation reset
 /* Radix-2 DIF FFT butterfly (the n==8 base case of the inverse transform): four complex samples (re/im float pairs) in `data` are replaced in place by the two-stage butterfly result. */
-/* Radix-2 DIF FFT butterfly, n==8 base case of the inverse transform: replaces four complex samples in place with the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ void fftInverseFixed8(void *data) {
-    f32 t0;
-    f32 t1;
-    f32 re3;
-    f32 re1;
-    f32 t4;
-    f32 im0;
-    f32 sumRe02;
-    f32 sumIm02;
-    f32 diffRe02;
-    f32 diffIm02;
-    f32 sumRe13;
-    f32 diffRe13;
-    f32 diffIm13;
+/* Inverse-direction twin of fftFixed8: the n==8 radix-2 DIF base case of the inverse FFT, replacing four complex samples in place. Locals reuse the pairs fftFixed8 uses, and are reused to keep the compiler's float-register mapping. */ /* Radix-2 DIF FFT butterfly, n==8 base case of the inverse transform: replaces four complex samples in place with the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ void fftInverseFixed8(void *data) {
+    f32 evenHi;
+    f32 evenLo;
+    f32 quadHi;
+    f32 quadLo;
+    f32 pairHi;
+    f32 pairLo;
+    f32 sum0;
+    f32 sum1;
+    f32 diff0;
+    f32 diff1;
+    f32 sum2;
+    f32 diff2;
+    f32 diff3;
 
-    t1 = *(f32 *)((u8 *)data + 0);
-    t0 = *(f32 *)((u8 *)data + 0x10);
-    im0 = *(f32 *)((u8 *)data + 4);
-    t4 = *(f32 *)((u8 *)data + 0x14);
-    sumRe02 = t1 + t0;
-    diffRe02 = t1 - t0;
-    re1 = *(f32 *)((u8 *)data + 8);
-    re3 = *(f32 *)((u8 *)data + 0x18);
-    sumIm02 = im0 + t4;
-    t1 = *(f32 *)((u8 *)data + 0xC);
-    t0 = *(f32 *)((u8 *)data + 0x1C);
-    diffIm02 = im0 - t4;
-    diffIm13 = t1 - t0;
-    t4 = t1 + t0;
-    sumRe13 = re1 + re3;
-    diffRe13 = re1 - re3;
-    *(f32 *)((u8 *)data + 0) = sumRe02 + sumRe13;
-    *(f32 *)((u8 *)data + 4) = sumIm02 + t4;
-    *(f32 *)((u8 *)data + 0x10) = sumRe02 - sumRe13;
-    *(f32 *)((u8 *)data + 0x14) = sumIm02 - t4;
-    *(f32 *)((u8 *)data + 8) = diffRe02 + diffIm13;
-    *(f32 *)((u8 *)data + 0xC) = diffIm02 - diffRe13;
-    *(f32 *)((u8 *)data + 0x18) = diffRe02 - diffIm13;
-    *(f32 *)((u8 *)data + 0x1C) = diffIm02 + diffRe13;
+    evenLo = *(f32 *)((u8 *)data + 0);
+    evenHi = *(f32 *)((u8 *)data + 0x10);
+    pairLo = *(f32 *)((u8 *)data + 4);
+    pairHi = *(f32 *)((u8 *)data + 0x14);
+    sum0 = evenLo + evenHi;
+    diff0 = evenLo - evenHi;
+    quadLo = *(f32 *)((u8 *)data + 8);
+    quadHi = *(f32 *)((u8 *)data + 0x18);
+    sum1 = pairLo + pairHi;
+    evenLo = *(f32 *)((u8 *)data + 0xC);
+    evenHi = *(f32 *)((u8 *)data + 0x1C);
+    diff1 = pairLo - pairHi;
+    diff3 = evenLo - evenHi;
+    pairHi = evenLo + evenHi;
+    sum2 = quadLo + quadHi;
+    diff2 = quadLo - quadHi;
+    *(f32 *)((u8 *)data + 0) = sum0 + sum2;
+    *(f32 *)((u8 *)data + 4) = sum1 + pairHi;
+    *(f32 *)((u8 *)data + 0x10) = sum0 - sum2;
+    *(f32 *)((u8 *)data + 0x14) = sum1 - pairHi;
+    *(f32 *)((u8 *)data + 8) = diff0 + diff3;
+    *(f32 *)((u8 *)data + 0xC) = diff1 - diff2;
+    *(f32 *)((u8 *)data + 0x18) = diff0 - diff3;
+    *(f32 *)((u8 *)data + 0x1C) = diff1 + diff2;
 }
 
 /* Radix-2 DIF FFT butterfly (the n==4 base case): `data` holds two complex
