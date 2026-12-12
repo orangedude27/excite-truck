@@ -1,7 +1,7 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 
-extern char lbl_80342ED8[];
+extern char unlockListVTable[];
 extern char lbl_80342E38[];
 extern char lbl_802FA338[];
 extern char lbl_80498878[];
@@ -45,7 +45,7 @@ void fn_802449A0(void) {
     int i;
     int zero = 0;
     char *base = lbl_80342E38;
-    f.p98 = lbl_80342ED8;
+    f.p98 = unlockListVTable;
     f.spAC = zero;
     f.sp148 = loadFontTexture(base + 0xC);
     f.sp14C = gxGetImageArt(base + 0x18);
@@ -100,8 +100,8 @@ void fn_802449A0(void) {
         f.hdr[4] = tbl[4];
         ((int (*)(void *, int, int, int, int, int, int, int))runDescriptorUiFlow)(f.hdr, -999, -999, 1, 2, (int)(base + 0x90), (int)f.e, tbl[4]);
     }
-    f.p98 = lbl_80342ED8;
-    releaseFontBlock(f.sp148, lbl_80342ED8);
+    f.p98 = unlockListVTable;
+    releaseFontBlock(f.sp148, unlockListVTable);
     f.sp148 = zero;
     releaseImageArt(f.sp14C);
     f.sp14C = zero;
@@ -110,8 +110,8 @@ void fn_802449A0(void) {
  * +0xB0 and +0xB4, and free the object when freeFlag > 0. Returns the object. */
 void *UnlockList_Destructor(void *obj, s32 freeFlag) {
     if (obj != 0) {
-        *(void **)obj = lbl_80342ED8;
-        releaseFontBlock(*(s32 *)((char *)obj + 0xB0), lbl_80342ED8);
+        *(void **)obj = unlockListVTable;
+        releaseFontBlock(*(s32 *)((char *)obj + 0xB0), unlockListVTable);
         *(s32 *)((char *)obj + 0xB0) = 0;
         releaseImageArt(*(s32 *)((char *)obj + 0xB4));
         *(s32 *)((char *)obj + 0xB4) = 0;
@@ -123,7 +123,7 @@ void *UnlockList_Destructor(void *obj, s32 freeFlag) {
 void loadCarClassObjects(void);
 void freeCarClassObjects(void);
 s32 KERNEL_GetTimeMs(void);
-extern char lbl_80342ED8[];
+extern char unlockListVTable[];
 /* Unlockable-list window thunk: load the car classes from "carclass.val" into
  * the class registry so car rows can resolve their display names. */
 void fn_80244C50(void) { loadCarClassObjects(); }
