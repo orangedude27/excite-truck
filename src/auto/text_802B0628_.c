@@ -29,7 +29,7 @@ extern void fn_802BB3B8(int, int);
 
 extern void *gBlockPoolManager;
 void destroyBlockPoolManager(void **arg0);
-void fn_802AE64C(void *);
+void releaseBufferPointer(void *);
 void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B0808(void *, int);
 void fn_80128668(void *);
@@ -179,13 +179,13 @@ void fn_802B0874(void) {
 #pragma opt_common_subs off
 void destroyBlockPoolManager(void **objectPtr) {
     /* Destructor for the pool-manager singleton (gBlockPoolManager): free its data buffer
-     * (field[0], via fn_802AE64C), run __vec_delete over the entry array (field[4])
+     * (field[0], via releaseBufferPointer), run __vec_delete over the entry array (field[4])
      * using element destructor fn_802B0808, clear the bookkeeping fields [1..3],
      * delete the object itself (__delete), and null the caller's pointer. */
     void *obj = *objectPtr;
     if (obj != 0) {
         if (obj != 0) {
-            fn_802AE64C(obj);
+            releaseBufferPointer(obj);
             if ((char *)obj + 4 != 0) {
                 freeArrayWithCallback(((int *)obj)[4], (void (*)(void))fn_802B0808);
                 if ((char *)obj + 4 != 0) {

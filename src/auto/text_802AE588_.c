@@ -140,7 +140,7 @@ void fn_802AE5E0(int arg0) {
     *(int *)gWaveTableWorkspace = operatorNewArray(totalSize * 2, &lbl_8055CD7C);
 }
 #pragma scheduling on
-extern void fn_802AE64C(void *);
+extern void releaseBufferPointer(void *);
 extern void setDrawListColor(int);
 extern void setLightAmbientColor(int);
 extern void fn_802C10C4(void);
@@ -166,14 +166,14 @@ extern void fn_802AE774(void);
 extern int gActiveMaterialSet;
 extern char lbl_8034A048[];
 extern char lbl_8034A064[];
-/* Release the wave-table workspace buffer: pass fn_802AE64C the address of the
+/* Release the wave-table workspace buffer: pass releaseBufferPointer the address of the
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
  * fn_802AE5E0), so it frees the buffer and zeroes the slot.  Called from the
  * subsystem shutdown sequence in fn_802AE9D0. */
-void fn_802AE644(void) { fn_802AE64C(gWaveTableWorkspace); }
+void fn_802AE644(void) { releaseBufferPointer(gWaveTableWorkspace); }
 
 /* If the object holds a buffer pointer at offset 0, free it and clear the field. */
-void fn_802AE64C(void *arg0) {
+void releaseBufferPointer(void *arg0) {
     void *buffer = *(void **)arg0;
     if (buffer != NULL) {
         freeNewArrayBlock(buffer);
