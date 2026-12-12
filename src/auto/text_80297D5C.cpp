@@ -287,7 +287,7 @@ extern "C" void destroyRaceEffects(void) {
 }
 
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
-extern "C" void updateEffectSubsystems(void) {
+/* Per-frame tick of the race effect subsystems: update the effect/backfire/torch managers, then reset each optional effect object that has been allocated. */ extern "C" void updateEffectSubsystems(void) {
     clearTrackNoteFlags(gEffectSystem);
     resetBackfireMan(gBackfireMan);
     clearTorchFireCount(gTorchFireMan);
