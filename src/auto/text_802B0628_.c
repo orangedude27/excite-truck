@@ -752,7 +752,7 @@ extern unsigned short lbl_802FAAB0[];
 extern void fn_802C28C0(void);
 extern void DrawList_ResetAndBeginMode2();
 extern void DrawList_RestoreNormalMode(void);
-extern void fn_802DC3C0(int);
+extern void cpulightSetupDrawForMode(int);
 extern void CpuLight_ResetVideoState(void);
 extern void CpuLight_DrawFadeFans();
 extern float fn_801DCF48(int, float, float);
@@ -785,7 +785,7 @@ void fn_802B1758(void *arg0) {
         StackAlloc_applyCurrent();
         fn_802C28C0();
         DrawList_ResetAndBeginMode2();
-        fn_802DC3C0(v_state_a1);
+        cpulightSetupDrawForMode(v_state_a1);
 
         cache = *(void **)((char *)arg0 + 0x318);
         cacheCount = *(int *)((char *)arg0 + 0x31C);
@@ -824,7 +824,7 @@ void fn_802B1758(void *arg0) {
             StackAlloc_applyCurrent();
             fn_802C28C0();
             DrawList_ResetAndBeginMode2();
-            fn_802DC3C0(v_state_a2);
+            cpulightSetupDrawForMode(v_state_a2);
 
             {
                 float t = lbl_80564BD4 * lbl_80564BB8;

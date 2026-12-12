@@ -626,7 +626,7 @@ void drawCpuLightIndexedMode1(int positionArray, int vertexCount, unsigned short
 /* Prepare cpulight draw state for the given light mode: reset the cached GX state and texture matrix,
    bind the mode's texture to unit 1, load the two CPU-light textures into texmaps 0 and 1, set the
    alpha compare to always-pass, and configure the two-stage TEV/blend pipeline. */
-void fn_802DC3C0(int mode) {
+void cpulightSetupDrawForMode(int mode) {
     cpulightResetGxCache();
     loadCpuLightTexMtxScaled();
     fn_802CADD0(mode, 1);
