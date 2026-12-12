@@ -20,7 +20,7 @@ extern "C" void fn_80299504(void *);
 extern "C" void deactivateTexPatternSlots(void *);
 extern "C" void noopRingFireUpdate(void);
 extern "C" void initVehicleShadowState(void *);
-extern "C" void fn_8029A8B8(void *);
+extern "C" void resetBoostFireSlots(void *);
 
 struct Fn80299A88Matrix { float v[9]; };
 struct Fn8029A4B4Vec { float v[3]; };
@@ -304,7 +304,7 @@ extern "C" void updateEffectSubsystems(void) {
         initVehicleShadowState(gVehicleShadowState);
     }
     if (gBoostFireEffects != 0) {
-        fn_8029A8B8(gBoostFireEffects);
+        resetBoostFireSlots(gBoostFireEffects);
     }
 }
 
@@ -1637,7 +1637,7 @@ extern "C" void updateShadowFromCar(void *shadow, void *__restrict car) {
 }
 
 extern "C" void* memset(void*, int, unsigned long);
-extern "C" void fn_8029A8B8(void *);
+extern "C" void resetBoostFireSlots(void *);
 extern "C" unsigned int lbl_8055CA8C; /* effect resource id */
 extern "C" char lbl_803494FC[]; /* "boost fire" effect name */
 extern float lbl_805645C0; /* 0.1f */
@@ -1652,7 +1652,7 @@ extern float lbl_8056460C; /* 2.0f */
         unsigned char desc[0x8C];
     } args;
 
-    fn_8029A8B8(manager);
+    resetBoostFireSlots(manager);
     clearEffectArgs(args.desc);
     memset(args.desc, 0, 0x8C);
 
@@ -1723,7 +1723,7 @@ extern "C" void fn_8029A8A4(void *slots, void *slotIndex) {
 }
 
 /* Resets eight 0x2C-byte slots (float at +0x24, flag byte at +0x28) to their default value and cleared state. */
-extern "C" void fn_8029A8B8(void *state) {
+extern "C" void resetBoostFireSlots(void *state) {
     float value = lbl_805645B8;
     *(unsigned char *)((char *)state + 0x28) = 0;
     *(float *)((char *)state + 0x24) = value;
