@@ -862,7 +862,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
 extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* lbl_80559708;
-extern "C" void* lbl_8055DD98;
+extern "C" void* gHomeButton;
 extern "C" void* lbl_8055DDF0;
 extern "C" const char lbl_8031F4A4[];
 extern "C" const char lbl_8031F480[];
@@ -10147,9 +10147,9 @@ extern "C" void initHomeButton(void *homeButtonInfo) {
         if (homeButtonObj != NULL) {
             homeButtonObj = constructHomeButton(homeButtonObj, homeButtonInfo);
         }
-        lbl_8055DD98 = homeButtonObj;
+        gHomeButton = homeButtonObj;
     }
-    fn_800C6CE8(lbl_8055DD98);
+    fn_800C6CE8(gHomeButton);
 }
 
 /* HBMShutdownHomeButtonManager (shutdownHomeButtonController): tears down the Home Button
@@ -10157,7 +10157,7 @@ extern "C" void initHomeButton(void *homeButtonInfo) {
  * instance from the HBM allocator, clears the singleton pointer, and destroys
  * the HBM heap. */
 extern "C" void shutdownHomeButtonController(void) {
-#define s_homeButtonInstance lbl_8055DD98
+#define s_homeButtonInstance gHomeButton
 #define s_hbmAllocator lbl_80559708
     deleteHomeButtonController(s_homeButtonInstance, -1);
     MEMFreeToAllocator(s_hbmAllocator, s_homeButtonInstance);
@@ -10169,7 +10169,7 @@ extern "C" void shutdownHomeButtonController(void) {
 
 /* Runs Home Button manager initialization on the singleton home-button instance. */
 extern "C" void fn_800C65C4(void) {
-#define s_homeButtonInstance lbl_8055DD98
+#define s_homeButtonInstance gHomeButton
     fn_800C7998(s_homeButtonInstance);
 #undef s_homeButtonInstance
 }
@@ -10178,14 +10178,14 @@ extern "C" void fn_800C81F0(void*, s32);
 extern "C" void HomeButton_applyLayoutScale(void*, s32);
 /* RealName: HBMUpdateHomeButtonManager (tentative). Updates the Home Button manager with the given input/state arg, returning the manager's result value at +0xAC when state (+0x10) is 0x12, otherwise -1. */
 extern "C" s32 fn_800C65CC(s32 updateArg) {
-    fn_800C81F0(lbl_8055DD98, updateArg);
-    if (*(s32*)((u8*)lbl_8055DD98 + 0x10) != 0x12) {
+    fn_800C81F0(gHomeButton, updateArg);
+    if (*(s32*)((u8*)gHomeButton + 0x10) != 0x12) {
         return -1;
     }
-    return *(s32*)((u8*)lbl_8055DD98 + 0xAC);
+    return *(s32*)((u8*)gHomeButton + 0xAC);
 }
 
-extern "C" void *lbl_8055DD98;
+extern "C" void *gHomeButton;
 extern "C" f32 lbl_80560DC0;
 extern "C" f32 lbl_80560DC4;
 extern "C" void setupUntexturedGxState(void);
@@ -10193,14 +10193,14 @@ extern "C" void GXSetTevColor(u32, void *);
 extern "C" void GXBegin(u8, u8, u16);
 /* drawHomeButtonOverlay: draw the home-button UI quad for the Home menu's 2D
  * overlay (called from HomeMenu_setupGXForOverlay while the menu is active).
- * Dispatches the control block's (lbl_8055DD98) draw callbacks at +0x1E0/+0x1E4
+ * Dispatches the control block's (gHomeButton) draw callbacks at +0x1E0/+0x1E4
  * with the block's +0x200 buffer, then draws a fullscreen GX quad tinted with
  * the block's RGB (+0x408..+0x40A) and an alpha of value*255/divisor
  * (+0x3FC / +0x400, clamped to a byte). */
 extern "C" void drawHomeButtonOverlay(void) {
     s32 i;
     u8 *entry;
-    u8 *base = (u8 *)lbl_8055DD98;
+    u8 *base = (u8 *)gHomeButton;
     struct Dispatch {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -10245,20 +10245,20 @@ extern "C" void drawHomeButtonOverlay(void) {
 /* Return the Home Button manager's result at +0xAC when its state (+0x10)
  * is 0x12, otherwise -1. */
 extern "C" s32 fn_800C673C(void) {
-    if (*(s32*)((u8*)lbl_8055DD98 + 0x10) != 0x12) {
+    if (*(s32*)((u8*)gHomeButton + 0x10) != 0x12) {
         return -1;
     }
-    return *(s32*)((u8*)lbl_8055DD98 + 0xAC);
+    return *(s32*)((u8*)gHomeButton + 0xAC);
 }
 
 // Applies the home-button layout scale to the HBM manager singleton via HomeButton_applyLayoutScale.
 extern "C" void fn_800C675C(u32 on) {
-    HomeButton_applyLayoutScale(lbl_8055DD98, on);
+    HomeButton_applyLayoutScale(gHomeButton, on);
 }
 
 // Returns the status/setting byte at offset 0x88 of the Home Button (HBM) manager singleton.
 extern "C" u8 fn_800C6768(void) {
-    return *(u8 *)((char *)lbl_8055DD98 + 0x88);
+    return *(u8 *)((char *)gHomeButton + 0x88);
 }
 
 extern "C" s32 AIGetDMAStatus(void);
@@ -10277,7 +10277,7 @@ extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
 
     MEMInitAllocatorForFrmHeap((MEMAllocator *)lbl_804075F0,
                                MEMCreateFrmHeapEx(arg1, arg2, 0), 0x20);
-    base = lbl_8055DD98;
+    base = gHomeButton;
     if (AIGetDMAStatus() == 0) {
         TRKPostEvent(0);
         ((s32 (*)(void))TRKMessageSend)();
@@ -10301,7 +10301,7 @@ extern "C" void fn_800C6774(s32 arg0, void *arg1, u32 arg2) {
 #pragma pop
 extern "C" void fn_800C687C(void) {
     /* Shut down the home-button sound manager, then destroy the frame heap backing its allocator. */
-    HomeButton_shutdownSound(lbl_8055DD98);
+    HomeButton_shutdownSound(gHomeButton);
     MEMDestroyFrmHeap(*(MEMiHeapHead **)(lbl_804075F0 + 1));
 }
 
@@ -10310,7 +10310,7 @@ extern "C" void fn_800C687C(void) {
 extern "C" void fn_800C68B0(void) {
     s32 index;
     u8 *manager;
-    manager = (u8 *)lbl_8055DD98;
+    manager = (u8 *)gHomeButton;
     if (*(void **)(manager + 0x5C0) != NULL) {
         Update__Q36nw4hbm3snd18SoundArchivePlayerFv(*(void **)(manager + 0x5C0));
     }
@@ -10383,7 +10383,7 @@ class HomeButtonResource1F0 : public Pad1F0_800C6A1C { public: virtual void dele
 class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void deleteThis(s32); };
 /*
  * Deleting destructor of the home-button overlay controller: the 0x758-byte
- * singleton in lbl_8055DD98 that initHomeButton builds.  Every resource it owns is
+ * singleton in gHomeButton that initHomeButton builds.  Every resource it owns is
  * destroyed through its own deleting destructor and then handed back to the
  * home-button heap lbl_80559708:
  *
@@ -12370,7 +12370,7 @@ void homebutton::HomeButton::calc_battery(int n) {
 }
 extern "C" void fn_800CA064(void) {
     u32 userData = (u32)((void *(*)(void))((void *(*)(const OSAlarm *))OSGetAlarmUserData))();
-    u8 *base = (u8 *)lbl_8055DD98;
+    u8 *base = (u8 *)gHomeButton;
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
     if (fn_80060C7C((void *)index) == 0 ||

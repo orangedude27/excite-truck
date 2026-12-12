@@ -862,7 +862,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
 extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* lbl_80559708;
-extern "C" void* lbl_8055DD98;
+extern "C" void* gHomeButton;
 extern "C" void* lbl_8055DDF0;
 extern "C" const char lbl_8031F4A4[];
 extern "C" const char lbl_8031F480[];
@@ -3373,7 +3373,7 @@ extern "C" void fn_800C64E8(u32 ptr);
 extern "C" void fn_800C81F0(void*, s32);
 extern "C" void HomeButton_applyLayoutScale(void*, s32);
 
-extern "C" void *lbl_8055DD98;
+extern "C" void *gHomeButton;
 extern "C" f32 lbl_80560DC0;
 extern "C" f32 lbl_80560DC4;
 extern "C" void setupUntexturedGxState(void);
@@ -6456,7 +6456,7 @@ void homebutton::HomeButton::calc_battery(int n) {
 }
 extern "C" void fn_800CA064(void) {
     u32 userData = (u32)((void *(*)(void))((void *(*)(const OSAlarm *))OSGetAlarmUserData))();
-    u8 *base = (u8 *)lbl_8055DD98;
+    u8 *base = (u8 *)gHomeButton;
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
     if (fn_80060C7C((void *)index) == 0 ||
@@ -7056,7 +7056,7 @@ extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
 extern "C" void ShutdownSoundSystemImpl(void);
 /* Tears down every sound object owned by the home-button manager, then shuts the nw4hbm sound system down. */ extern "C" void HomeButton_shutdownSound(void *homeButton) {
     /* ShutdownHomeButtonSound: tear down every sound object owned by the
-       home-button manager (lbl_8055DD98), then shut the nw4hbm sound system down. */
+       home-button manager (gHomeButton), then shut the nw4hbm sound system down. */
     struct HomeButtonSoundSlots {
         u8 pad[0x5C0];
         void *soundArchivePlayer; /* +0x5C0 */

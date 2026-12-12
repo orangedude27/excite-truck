@@ -862,7 +862,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
 extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* lbl_80559708;
-extern "C" void* lbl_8055DD98;
+extern "C" void* gHomeButton;
 extern "C" void* lbl_8055DDF0;
 extern "C" const char lbl_8031F4A4[];
 extern "C" const char lbl_8031F480[];
@@ -3373,7 +3373,7 @@ extern "C" void fn_800C64E8(u32 ptr);
 extern "C" void fn_800C81F0(void*, s32);
 extern "C" void HomeButton_applyLayoutScale(void*, s32);
 
-extern "C" void *lbl_8055DD98;
+extern "C" void *gHomeButton;
 extern "C" f32 lbl_80560DC0;
 extern "C" f32 lbl_80560DC4;
 extern "C" void setupUntexturedGxState(void);
@@ -5165,7 +5165,7 @@ void homebutton::HomeButton::calc_battery(int n) {
 }
 extern "C" void fn_800CA064(void) {
     u32 userData = (u32)((void *(*)(void))((void *(*)(const OSAlarm *))OSGetAlarmUserData))();
-    u8 *base = (u8 *)lbl_8055DD98;
+    u8 *base = (u8 *)gHomeButton;
     s32 index = (s32)(userData >> 16);
     u32 low = userData & 0xFFFF;
     if (fn_80060C7C((void *)index) == 0 ||
@@ -5195,7 +5195,7 @@ extern "C" void wpadStartFastSync(void);
 extern "C" void wpadStopFastSync(void);
 /* Home-button sync alarm (~100ms): start WPAD fast-simple-sync when the alarm user data is clear, stop it otherwise; re-arm while no sync is active. */ extern "C" void homeButtonSyncAlarmCallback(OSAlarm *alarm, OSContext *ctx) {
     /* OSAlarm callback: check sync state and reschedule itself after ~100ms if inactive. */
-    u8 *homeButton = (u8 *)lbl_8055DD98;
+    u8 *homeButton = (u8 *)gHomeButton;
     void *userData;
     s32 syncActive;
     u32 ticks;
@@ -5225,9 +5225,9 @@ extern "C" void wpadStopFastSync(void);
 extern "C" void fn_800CA234(s32 event, s32 value) {
     /* Home-button manager event hook: flag the +0x8a state for event 1, then forward the event to the callback registered at +0x1b8. */
     if (event == 1) {
-        *(u8 *)((u8 *)lbl_8055DD98 + 0x8a) = 1;
+        *(u8 *)((u8 *)gHomeButton + 0x8a) = 1;
     }
-    void *callback = *(void **)((u8 *)lbl_8055DD98 + 0x1b8);
+    void *callback = *(void **)((u8 *)gHomeButton + 0x1b8);
     if (callback == NULL) {
         return;
     }
