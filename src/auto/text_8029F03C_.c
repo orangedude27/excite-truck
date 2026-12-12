@@ -387,7 +387,7 @@ extern "C" void initTrackEffectEmitter(void *out, unsigned char *config) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma optimization_level 2
-extern "C" void fn_8029F5C8(void *out, unsigned char *config) {
+extern "C" void initTrackEffectChunk(void *out, unsigned char *config) {
     /* Initialize output from config object: select "sys_name", cache the loaded
        resource id at +4, and read the "upwards" float at +8 (default 0.0) if valid. */
     class Obj {
@@ -564,7 +564,7 @@ done:
     *(float *)(record + 0x58) = v3.y;
     *(float *)(record + 0x5C) = v3.z;
     initTrackEffectEmitter(record + 0x60, (unsigned char *)obj->getSub(&table[0x74]));
-    fn_8029F5C8(record + 0x6C, (unsigned char *)obj->getSub(lbl_8055CB48));
+    initTrackEffectChunk(record + 0x6C, (unsigned char *)obj->getSub(lbl_8055CB48));
     gTrackEffectCount++;
 }
 #pragma dont_inline reset
