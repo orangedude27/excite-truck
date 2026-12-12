@@ -96,7 +96,7 @@ void fn_80273B48(void) {
 #pragma scheduling invalid_target
 /* Applies a conditional Y-axis rotation to this object's local transform when it has a linked object. */
 #pragma dont_inline on
-void fn_80273B4C(void *arg0) {
+void applyLinkedYawRotation(void *arg0) {
     extern void buildEulerRotationMatrix(void *, float *, float, float);
     extern void mat33Mul(void *, void *, void *);
     extern float lbl_80563FA8, lbl_80563FAC, lbl_80563FB4;
@@ -261,7 +261,7 @@ void fn_80273BD0(void *arg0) {
             *(float *)((char *)arg0 + 0x84) = *(float *)((char *)arg0 + 0x84) + *(float *)((char *)arg0 + 0xD4) * f7;
         }
     }
-    fn_80273B4C(arg0);
+    applyLinkedYawRotation(arg0);
     local.sp48[0] = *(float *)(*(char **)((char *)arg0 + 0x140) + 0x5C0);
     local.sp48[1] = lbl_80563FB0;
     local.sp48[2] = lbl_80563FB0;
@@ -277,10 +277,10 @@ void fn_80273BD0(void *arg0) {
 }
 #pragma pop
 
-#pragma dont_inline fn_80273B4C
+#pragma dont_inline applyLinkedYawRotation
 /* Mode-2 camera placement: restore the saved rotation, offset the camera by a fixed local vector rotated into its basis, then rebuild the rotation from the current angles (or defer to mode 3 when flagged). */ void placeCameraMode2(void *cam) {
     extern void applyFlippedTransform(void *);
-    extern void fn_80273B4C(void *);
+    extern void applyLinkedYawRotation(void *);
     extern const float lbl_80563FE8, lbl_80563FE4, lbl_80563FEC;
     struct MtxWords { unsigned int word[12]; };
     struct TransformObj {
@@ -350,7 +350,7 @@ void fn_80273BD0(void *arg0) {
     *(float *)((char *)cam + 0x7C) += work.result.x;
     *(float *)((char *)cam + 0x80) += work.result.y;
     *(float *)((char *)cam + 0x84) += work.result.z;
-    fn_80273B4C(cam);
+    applyLinkedYawRotation(cam);
 }
 void fn_8027445C(void) {
     extern void placeCameraMode2();
