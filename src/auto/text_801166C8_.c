@@ -433,7 +433,7 @@ s32 binkGetTimeMs(void) {
 }
 
 extern void* fn_8011FF24(void);
-extern void *fn_8011FF2C(s32);
+extern void *axfxAllocBufferBlock(s32);
 /* Add (size + current pending allocation base) to the state's pending-size field and commit a block of `size`. */
 void fn_80116DDC(void* state, s32 size) {
     void* pendingBase = fn_8011FF24();
@@ -441,7 +441,7 @@ void fn_80116DDC(void* state, s32 size) {
     s32 pendingTotal = stateWords[0x290 / 4];
     s32 newPendingTotal = size + (s32)pendingBase + pendingTotal;
     stateWords[0x290 / 4] = newPendingTotal;
-    fn_8011FF2C(size);
+    axfxAllocBufferBlock(size);
 }
 
 // Copies a null-terminated error message into the global last-error buffer.
@@ -3646,7 +3646,7 @@ void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
     }
     fn_8011FE20(&spC, temp_r28 >> 1U);
     fn_8011FE20(&sp8, temp_r28);
-    temp_r3 = fn_8011FF2C(0x34);
+    temp_r3 = axfxAllocBufferBlock(0x34);
     if (temp_r3 == NULL) {
         return NULL;
     }
@@ -5465,7 +5465,7 @@ void* fn_8011FF24(void) {
     return lbl_8055DEF0;
 }
 
-void *fn_8011FF2C(s32 baseSize) {
+void *axfxAllocBufferBlock(s32 baseSize) {
     /* Allocate a 32-byte-aligned block and assign sub-allocations into registered pointers. */
     u32 alignedSize = (baseSize + 0x1F) & ~0x1F;
     void *block = axfxAllocBlock((s32)lbl_8055DEF0 + alignedSize);
