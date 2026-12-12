@@ -749,7 +749,7 @@ void fn_80237A04(void) {
 /* Destructor for an AnimEntry (0xC bytes): frees its keyframe array allocation
    (at keys - 0x10) if allocated, resets its fields, and optionally frees the
    entry itself. */
-void *destroyUiAnimeEntry(void *thisPtr, int freeFlag) {
+/* Destroy an AnimEntry (0xC bytes): free its keyframe array block (keys - 0x10) when allocated, reset its fields, and free the entry itself when freeFlag > 0. */ void *destroyUiAnimeEntry(void *thisPtr, int freeFlag) {
     struct AnimEntryRaw { int object; int keys; int keyCount; };
     struct AnimEntryRaw *entry = (struct AnimEntryRaw *)thisPtr;
     if (thisPtr != 0) {
