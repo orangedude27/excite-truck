@@ -24,7 +24,7 @@ extern void Abend_Panic(const char *, ...);
 extern int callWithCallback(void *, int);
 /* The tree list loaded from "treelist.trl" (its "TLST" block, held in
    lbl_8055FAB8): entryCount entries of TREE_ENTRY_SIZE bytes at `entries`,
-   every entry beginning with the tree's name (fn_802BD194 looks one up).
+   every entry beginning with the tree's name (findTreeByName looks one up).
    Each entry carries three lists: the frame list at +0x20 and two near
    lists at +0x28 and +0x30 (see fn_802BD210). */
 #define TREE_ENTRY_SIZE 0x38
@@ -638,7 +638,7 @@ int fn_802BA580(int, float *, float);
 /* Find a tree by name in the loaded tree list: its entries are TREE_ENTRY_SIZE
    bytes each and start with the tree's name. Returns the entry, or 0 when the
    list holds no tree of that name. */
-void *fn_802BD194(void *treeList, const char *name) {
+void *findTreeByName(void *treeList, const char *name) {
     unsigned int offset;
     unsigned int entryCount = ((struct TreeList *)treeList)->entryCount;
     char *entries;
@@ -686,7 +686,7 @@ int fn_802BD210(void *arg0)
         {
           register char *entry = (*((char **) (&sTreeVolumeList))) + offset;
           const char *name = *((const char **) entry);
-          void *descriptor = fn_802BD194((void *) lbl_8055FAB8, name);
+          void *descriptor = findTreeByName((void *) lbl_8055FAB8, name);
           if (descriptor != 0)
           {
             void *wrapper = operatorNew(0xC, (int) (strings + 0x9C));
