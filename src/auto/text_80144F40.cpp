@@ -801,13 +801,11 @@ extern "C" void drawTextEntry(void * __restrict entry, u32 formatArg) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-extern "C" void drawBigTextEntry(void * __restrict arg0, const char *text) {
-    // Draw one formatted line of on-screen text in the style `entry` holds:
-    // gameXToScreenX slides x into the visible area on letterbox screens and
-    // gameYToScreenY flips y to the text drawer's origin; drawBigTextf does the
-    // vsprintf and hands the string to the 2D text drawer with the scale,
-    // font and colour the entry carries.
-    TextEntry80145C08 *entry = (TextEntry80145C08 *)arg0;
+extern "C" void drawBigTextEntry(void * __restrict entryData, const char *text) {
+    /* Draw one formatted line of big text from a level text entry: convert its
+     * game-space position to screen space (y flipped, x slid per justification)
+     * and hand the colour, font, scale and position to drawBigTextf. */
+    TextEntry80145C08 *entry = (TextEntry80145C08 *)entryData;
     f32 y = gameYToScreenY(entry->y);
     f32 x = entry->x;
     s32 justification = entry->justification;
