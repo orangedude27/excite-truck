@@ -428,28 +428,28 @@ void fn_80129218(void) {
 /* Pad a ring buffer's allocation so the next block starts 0x40-byte aligned:
  * if (used + 0x40) is not aligned to the buffer size, allocate a padding block
  * through the ring's alloc vfunc and clear the flag byte at offset -0x1C. */
-extern "C" void padHeapRing(void *arg0, s32 arg1) {
+/* Pad a heap ring (as MemAllocRing does for a pending alignment) so the next block starts 0x40-byte aligned. */ extern "C" void padHeapRing(void *ring, s32 pendingSize) {
     struct Ring {
         virtual void d0();
         virtual void d1();
         virtual void *alloc(s32, void *, s32);
     };
-    void *queue;
-    void *result;
-    s32 sum;
+    void *ring2;
+    void *padBlock;
+    s32 ringPos;
     s32 mask;
     s32 size;
     s32 offset;
-    if (arg1 <= 0x40)
+    if (pendingSize <= 0x40)
         return;
-    queue = arg0;
-    size = arg1;
+    ring2 = ring;
+    size = pendingSize;
     mask = size - 1;
-    sum = *(s32 *)((u8 *)queue + 0xC) + *(s32 *)((u8 *)queue + 4);
-    if (((sum + 0x40) & mask) != 0) {
-        offset = mask & (size - ((sum + 0x80) & mask));
-        result = ((Ring *)queue)->alloc(offset, internalAllocLabel, 3);
-        *(u8 *)((u8 *)result - 0x1C) = 0;
+    ringPos = *(s32 *)((u8 *)ring2 + 0xC) + *(s32 *)((u8 *)ring2 + 4);
+    if (((ringPos + 0x40) & mask) != 0) {
+        offset = mask & (size - ((ringPos + 0x80) & mask));
+        padBlock = ((Ring *)ring2)->alloc(offset, internalAllocLabel, 3);
+        *(u8 *)((u8 *)padBlock - 0x1C) = 0;
     }
 }
 #pragma scheduling on
