@@ -14,7 +14,7 @@ int fn_80128658(int);
 int fn_80128668(void *);
 #pragma scheduling 603
 /* Construct a fixed-size block pool: install its vtable and initialize it with no caller-supplied buffer. */
-void *fn_8012A13C(void *self, int name, int count, int blockSize) {
+void *objectPoolConstruct(void *self, int name, int count, int blockSize) {
     *(int **)self = (int *)sPoolVtable;
     objectPoolInit(self, name, count, blockSize, 0);
     return self;
@@ -60,7 +60,7 @@ void objectPoolRebuildFreeList(void *pool) {
     *(int *)((char *)pool + 0x1c) = 0;
 }
 #pragma pop
-/* Destructor of the fixed-size block pool (built by fn_8012A13C/objectPoolInit, which
+/* Destructor of the fixed-size block pool (built by objectPoolConstruct/objectPoolInit, which
  * allocate `count` blocks of `blockSize` bytes and thread them into a free list;
  * one instance is the "Joint Pool").  Restores this class's vtable, releases the
  * block buffer unless the caller supplied it, clears the pointer and, when

@@ -83,7 +83,7 @@ extern float lbl_80563200;
 extern float lbl_80563204;
 extern "C" int fn_8012A364(void*, void*);
 extern "C" int operatorNew(int, void*);
-extern "C" void *fn_8012A13C(void *, void *, int, int);
+extern "C" void *objectPoolConstruct(void *, void *, int, int);
 extern "C" int objectPoolAlloc(void*);
 extern "C" float PSVECMag(void*);
 
@@ -703,7 +703,7 @@ extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
     if (lbl_8055ED8C == 0) {
         pool = (void *)operatorNew(0x20, lbl_8033BD3C);
         if (pool != 0) {
-            pool = fn_8012A13C(pool, lbl_8033BD3C, 0xC0, 0x78);
+            pool = objectPoolConstruct(pool, lbl_8033BD3C, 0xC0, 0x78);
         }
         lbl_8055ED90 = pool;
     }

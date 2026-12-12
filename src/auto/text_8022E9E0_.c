@@ -15,7 +15,7 @@ extern char lbl_80340344[]; /* "UIContext" */
 extern f32 lbl_805635E0;  /* 1.0f */
 extern f32 lbl_805635E4;
 extern void *operatorNew(u32, void *); /* named-heap allocation */
-extern void *fn_8012A13C(void *, void *, u32, u32); /* build an ObjectPool */
+extern void *objectPoolConstruct(void *, void *, u32, u32); /* build an ObjectPool */
 extern void *objectPoolAlloc(void **);     /* pop an element from a pool */
 extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
 extern void allocAsyncResource(u32, void *);
@@ -68,7 +68,7 @@ void *fn_8022E9E0(int unused0, void *unused1) {
     if (lbl_8055EFF4 == 0) {
         pool = operatorNew(0x20, lbl_80340280);
         if (pool != 0) {
-            pool = fn_8012A13C(pool, lbl_80340280, 0x20, 8);
+            pool = objectPoolConstruct(pool, lbl_80340280, 0x20, 8);
         }
         lbl_8055EFF8 = pool;
     }
@@ -100,7 +100,7 @@ int fn_8022EAB8(int unused0, void *unused1) {
     if (sUIContextLiveCount == 0) {
         uiPool = operatorNew(0x20, STR_UICONTEXT_POOL);
         if (uiPool != 0) {
-            uiPool = fn_8012A13C(uiPool, STR_UICONTEXT_POOL, 0x20, 0x3c);
+            uiPool = objectPoolConstruct(uiPool, STR_UICONTEXT_POOL, 0x20, 0x3c);
         }
         sUIContextPool = uiPool;
     }

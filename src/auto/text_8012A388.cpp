@@ -107,7 +107,7 @@ namespace nw4r { namespace ef { class Effect; } }
 extern "C" nw4r::ef::Effect *gResTocManager;
 extern "C" void addBgObject(s32, s32);
 extern "C" void *operatorNew(u32, void *);
-extern "C" void **fn_8012A13C(void *, void *, u32, u32);
+extern "C" void **objectPoolConstruct(void *, void *, u32, u32);
 extern "C" void *objectPoolAlloc(void **);
 extern "C" void fn_8012A364(void **, void *);
 extern "C" void *allocAsyncResource(u32, void *);
@@ -243,7 +243,7 @@ extern "C" void *allocAsyncResource(u32 size, void *name) {
     if (sAsyncResourcePoolRefCount == 0) {
         void *value = operatorNew(0x20, sAsyncResourcePoolName);
         if (value != 0)
-            value = fn_8012A13C(value, sAsyncResourcePoolName, 0x20, 0x18);
+            value = objectPoolConstruct(value, sAsyncResourcePoolName, 0x20, 0x18);
         sAsyncResourcePool = (void **)value;
     }
     void *element = objectPoolAlloc(sAsyncResourcePool);
@@ -3661,7 +3661,7 @@ extern "C" void loadPoolReleaseObject(void *arg0) {
     if (gAsyncResourceSetUseCount == 0) {
         void *pool = operatorNew(0x20, sAsyncResourceSetPoolName);
         if (pool != 0)
-            pool = fn_8012A13C(pool, sAsyncResourceSetPoolName, 0x20, 0xD0);
+            pool = objectPoolConstruct(pool, sAsyncResourceSetPoolName, 0x20, 0xD0);
         gAsyncResourceSetPool = (void **)pool;
     }
     void *item = objectPoolAlloc(gAsyncResourceSetPool);
