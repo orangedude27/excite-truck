@@ -1641,27 +1641,27 @@ extern "C" f32 F32_ZERO;
 /* Reset the frame-driven player: clear its four flag bytes at 0x270..0x273,
    zero the head of each 0x38-byte record, reset the progress/time counters to
    0.0f, then refresh the player through vtable slot 0x84. */
-extern "C" void resetTracker(Unk801577F0 *player) {
-    s32 zeroInt = 0;
-    *((u8 *)player + 0x273) = (u8)zeroInt;
-    f32 zeroFloat = 0.0f;
-    s32 i = 0;
-    s32 offset = 0;
-    *((u8 *)player + 0x270) = (u8)zeroInt;
-    *((u8 *)player + 0x271) = (u8)zeroInt;
-    *((u8 *)player + 0x272) = (u8)zeroInt;
-    for (; i < player->mCount; i++) {
-        *(s32 *)(player->mData + offset) = zeroInt;
-        *(s32 *)(player->mData + offset + 4) = zeroInt;
-        *(s32 *)(player->mData + offset + 8) = zeroInt;
-        *(f32 *)(player->mData + offset + 0xC) = zeroFloat;
-        offset += 0x38;
+/* Common tracker reset (vtable slot 0xC): clears the four flag bytes at 0x270, zeroes every record's three counters and value, resets the progress counters and time-since-reset to 0.0f, then refreshes through slot 0x84. */ extern "C" void resetTracker(Unk801577F0 *player) {
+    s32 zero = 0;
+    *((u8 *)player + 0x273) = (u8)zero;
+    f32 zeroValue = 0.0f;
+    s32 index = 0;
+    s32 recordOffset = 0;
+    *((u8 *)player + 0x270) = (u8)zero;
+    *((u8 *)player + 0x271) = (u8)zero;
+    *((u8 *)player + 0x272) = (u8)zero;
+    for (; index < player->mCount; index++) {
+        *(s32 *)(player->mData + recordOffset) = zero;
+        *(s32 *)(player->mData + recordOffset + 4) = zero;
+        *(s32 *)(player->mData + recordOffset + 8) = zero;
+        *(f32 *)(player->mData + recordOffset + 0xC) = zeroValue;
+        recordOffset += 0x38;
     }
-    f32 reset = F32_ZERO;
-    *(f32 *)((u8 *)player + 0x25C) = reset;
-    *(f32 *)((u8 *)player + 0x260) = reset;
-    *(f32 *)((u8 *)player + 0x258) = reset;
-    *(f32 *)((u8 *)player + 0x264) = reset;
+    f32 resetValue = F32_ZERO;
+    *(f32 *)((u8 *)player + 0x25C) = resetValue;
+    *(f32 *)((u8 *)player + 0x260) = resetValue;
+    *(f32 *)((u8 *)player + 0x258) = resetValue;
+    *(f32 *)((u8 *)player + 0x264) = resetValue;
     player->v31();
 }
 
