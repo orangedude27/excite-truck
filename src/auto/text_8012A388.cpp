@@ -99,7 +99,7 @@ extern "C" u32 lbl_805599A0;
 extern "C" u8 sAsyncResourcePoolName[];
 extern "C" s32 gAsyncResourceSetUseCount;
 extern "C" void **gAsyncResourceSetPool;
-extern "C" u8 lbl_8032AC88[];
+extern "C" u8 sAsyncResourceSetPoolName[];
 extern "C" u8 sAsyncSetQName[];
 extern "C" u8 sAsyncSetQueueName[];
 extern "C" u8 sEffectVTable[];
@@ -3644,7 +3644,7 @@ extern "C" const char sAlreadyResidentMsg[];
 }
 #pragma pop
 extern "C" void closeStreamHandle(s32);
-extern "C" u8 lbl_8032AC88[];
+extern "C" u8 sAsyncResourceSetPoolName[];
 /* Cancels the active stream read on a stream request, if any, and clears its handle and data pointer. */
 extern "C" void fn_8012C90C(void *request) {
     s32 handle = *(s32 *)((u8 *)request + 0xC);
@@ -3674,9 +3674,9 @@ extern "C" void loadPoolReleaseObject(void *arg0) {
 extern "C" void *fn_8012C9C8(void) {
     /* Lazily create the shared AsyncResourceSet pool, then pop a block from it and bump the active-use count on success. */
     if (gAsyncResourceSetUseCount == 0) {
-        void *pool = operatorNew(0x20, lbl_8032AC88);
+        void *pool = operatorNew(0x20, sAsyncResourceSetPoolName);
         if (pool != 0)
-            pool = fn_8012A13C(pool, lbl_8032AC88, 0x20, 0xD0);
+            pool = fn_8012A13C(pool, sAsyncResourceSetPoolName, 0x20, 0xD0);
         gAsyncResourceSetPool = (void **)pool;
     }
     void *item = objectPoolAlloc(gAsyncResourceSetPool);
