@@ -21,12 +21,9 @@ void *fn_801D0FA4(void *object) {
     return object;
 }
 
-/* Deleting destructor of a registered listener object; would be destroyListenerAndFree.
+/* Deleting destructor of a registered listener object.
    Pops the object off the listener registry, re-stamps the base vtable, unregisters
-   it from the manager list, and frees it when shouldDelete is positive.
-   Rename blocker: the leftover, non-build unit src/game/iy_nw4r_snd.cpp still
-   calls fn_801D1008 by this name, so rename_symbol cannot complete. */
-#define destroyListenerAndFree fn_801D1008
+   it from the manager list, and frees it when shouldDelete is positive. */
 void *fn_801D1008(void *listener, s32 shouldDelete) {
     if (listener != 0) {
         s32 count = gListenerRegistryCount - 1;
