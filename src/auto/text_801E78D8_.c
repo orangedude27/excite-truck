@@ -61,7 +61,7 @@ extern long sCourseModelHandle;
 extern void MRModel_ReleaseModel(long);
 extern void PumpSystemTasks(void);
 extern void buildWheelObject(void);
-extern void fn_801E8DD4(void);
+extern void buildPanelObject(void);
 extern void fn_801E8E38(void);
 extern void fn_801E8F10(long);
 extern int Abend_Panic(const char *, ...);
@@ -1242,7 +1242,7 @@ void buildWheelObject(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_801E8DD4(void) {
+void buildPanelObject(void) {
     /* Allocate and initialize a panel object ("Panl") in the MutableWob pool. */
     long initData[2];
     void *panelObject;
@@ -1379,7 +1379,7 @@ void buildScenePhysicsObjects(long sceneData) {
     for (i = 0; i < 5; i++) buildWheelObject();    // 'WHLP' wheel objects, "wheel" pool
     PumpSystemTasks();                            // finish pending work, run queued callbacks
     fn_801E8F10(sceneData);                   // the objects placed by the track's records
-    for (i = 0; i < 0xC; i++) fn_801E8DD4();  // 'Panl' objects, "MutableWob" pool
+    for (i = 0; i < 0xC; i++) buildPanelObject();  // 'Panl' objects, "MutableWob" pool
     for (i = 0; i < 0x40; i++) fn_801E8E38(); // 'MUTP' objects, "MutableWob" pool
 }
 #pragma push
