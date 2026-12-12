@@ -430,7 +430,7 @@ void fn_802788E0(float seconds) {
 /* Convert the playback range ticks (sPlayStartTick at playStartTick and
    sPlayEndTick at playEndTick) to seconds at ~60 ticks per second, and return
    1 only for a valid range (start >= 0 and end >= start). */
-int getPlaybackRangeSeconds(float *outStartSeconds, float *outEndSeconds) {
+/* Convert the playback range ticks (playStartTick and playEndTick) to seconds at ~60 ticks/s; returns 1 only for a valid range (start >= 0 and end >= start). */ int getPlaybackRangeSeconds(float *outStartSeconds, float *outEndSeconds) {
     int valid = 0;
     *outStartSeconds = 0.016683366149663925f * (float)playStartTick;
     *outEndSeconds = 0.016683366149663925f * (float)playEndTick;
