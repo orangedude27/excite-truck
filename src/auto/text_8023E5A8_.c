@@ -920,14 +920,14 @@ int fn_8023F91C(int *outStatus) {
 }
 
 /* Calls optional hook, tracks NAND availability, and returns whether NAND became unavailable (-2 result). */
-int updateNandBusyState(int *resultCode) {
+/* Runs the optional tick callback, then tracks NAND state: when the device is idle it records that and returns 0, and if it turns busy after having been idle it stores -2 in outStatus and returns 1. */ int updateNandBusyState(int *outStatus) {
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     if (fn_802E8D84() == 0) {
         gNandWasIdle = 1;
         return 0;
     }
     if (gNandWasIdle != 0 && fn_802E8D84() != 0) {
-        *resultCode = -2;
+        *outStatus = -2;
         return 1;
     }
     return 0;
