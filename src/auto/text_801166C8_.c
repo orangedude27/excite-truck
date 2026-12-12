@@ -2688,7 +2688,7 @@ poll_drive:
 }
 
 /* Ring-buffered DVD file stream.  fn_8011ACC4 opens the file (or takes the caller's
-   already-open DVDFileInfo, which it copies in at +0x54), fn_8011AC10 hands it the
+   already-open DVDFileInfo, which it copies in at +0x54), dvdStreamSetBuffer hands it the
    ring buffer to fill, dvdStreamQueueRead keeps queueing 32 KiB async reads into the ring
    and fn_8011A8FC drains it.  A read is padded backwards to a 32-byte boundary, so
    its data lands padSize bytes past the write pointer and the read callback (
@@ -2697,7 +2697,7 @@ typedef struct DvdStream {
     void *readAt;          /* 0x00 fn_8011A388: read at an absolute file offset */
     void *read;            /* 0x04 fn_8011A8FC: read the next bytes of the stream */
     void *roundSize;       /* 0x08 fn_8011AC04: round a read size up to a 32 KiB block */
-    void *setBuffer;       /* 0x0C fn_8011AC10: give the stream its ring buffer */
+    void *setBuffer;       /* 0x0C dvdStreamSetBuffer: give the stream its ring buffer */
     void *poll;            /* 0x10 dvdStreamPoll: pump the drive and report the stream state */
     void *close;           /* 0x14 fn_8011AC84 */
     void *setPause;        /* 0x18 dvdStreamSetPause */
@@ -2829,7 +2829,7 @@ u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     s32 remaining;
 
     size = transferSize;
-    stream = *(DvdStream **)((u8 *)fileInfo + 0x7C); /* stream->self, see fn_8011AC10 */
+    stream = *(DvdStream **)((u8 *)fileInfo + 0x7C); /* stream->self, see dvdStreamSetBuffer */
     if (stream->cancelling == 0) {
         if (transferSize != 0x8000) {
             remaining = stream->endOffset - stream->readOffset;
@@ -3128,7 +3128,7 @@ s32 fn_8011AC04(s32 stream, s32 size) {
 }
 
 /* Configure a DVD stream with its ring buffer, end offset, and read pacing rate. */
-void fn_8011AC10(void *arg0, s32 bufferStart, s32 bufferSize, s32 endOffset, s32 rate) {
+void dvdStreamSetBuffer(void *arg0, s32 bufferStart, s32 bufferSize, s32 endOffset, s32 rate) {
     s32 interruptState = OSDisableInterrupts();
     s32 bufferEnd;
     DvdStream *stream = (DvdStream *)arg0;
@@ -3161,7 +3161,7 @@ void fn_8011AC84(void *arg0) {
 extern u32 fn_8011A388(void*, s32, s32, u32);
 extern u32 fn_8011A8FC(void *, s32, s32, void *, u32);
 extern s32 fn_8011AC04(s32, s32);
-extern void fn_8011AC10(void*, s32, s32, s32, s32);
+extern void dvdStreamSetBuffer(void*, s32, s32, s32, s32);
 extern s32 dvdStreamPoll(DVDFileInfo*);
 extern void fn_8011AC84(void*);
 extern s32 dvdStreamSetPause(void*, s32);
@@ -3209,7 +3209,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     ((void**)arg0)[0] = fn_8011A388;
     ((void**)arg0)[1] = fn_8011A8FC;
     ((void**)arg0)[2] = fn_8011AC04;
-    ((void**)arg0)[3] = fn_8011AC10;
+    ((void**)arg0)[3] = dvdStreamSetBuffer;
     ((void**)arg0)[4] = dvdStreamPoll;
     ((void**)arg0)[5] = fn_8011AC84;
     ((void**)arg0)[6] = dvdStreamSetPause;
