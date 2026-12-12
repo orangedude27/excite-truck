@@ -1064,7 +1064,7 @@ extern void pushOntoPhobList(unsigned int, void *);
  * position (+0x60) and bounding radius (+0x2C), or the single bigphoblist for
  * a phob too big for a cell - and, if that is not the list it is already in
  * (+0x184), unlinks it from the old list and pushes it onto the new one. */
-void relinkPhobList(void *phob) {
+/* Move a phob between phoblists: unlink it from the list recorded at +0x184 if it no longer belongs there, then push it onto getPhobList's list for its position/radius. */ void relinkPhobList(void *phob) {
     struct MutablePhob {
         float _0x0[11];
         float boundRadius;    /* at 0x2C: bounding radius */
