@@ -356,7 +356,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
 /* Replay playback: once this tick's audio command list has been built, hand
  * the recorded data of the current replay frame and of the next one to the
  * queue's VirtualMemory pool (its slot-0x14 method, a stub in that class). */
-extern "C" void fn_801B4AC4(int queue, int tick) {
+extern "C" void releaseReplayFrameData(int queue, int tick) {
     int index;
     volatile ReplayFrame *frame;
     int dataOfs;
@@ -568,7 +568,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
             }
         }
         gReplayParsedData = (char *)frameData;
-        fn_801B4AC4((int)gReplayPacketQueue, gCurrentTick);
+        releaseReplayFrameData((int)gReplayPacketQueue, gCurrentTick);
     }
 
     if (fn_801B4C1C((int)gReplayPacketQueue, gCurrentTick) != 0)
