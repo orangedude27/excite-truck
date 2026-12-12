@@ -3069,7 +3069,7 @@ struct BonusTracker {
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void v10(s32);   // 0x30 what the group forwards (fn_8015E80C); the trackers seen here leave it empty (fn_8015E0FC)
+    virtual void v10(s32);   // 0x30 what the group forwards (broadcastValueToTrackers); the trackers seen here leave it empty (fn_8015E0FC)
     virtual void v11();
     virtual void v12();
     virtual void v13(s32);   // 0x3C what the group forwards (broadcastEventToTrackers); the air tracker flushes its progress here
@@ -3121,7 +3121,7 @@ struct BonusDisplay {
 // category -- "air", "drift", "ccall", "360", "throw", "jmpcmb", "carhit",
 // "crash" and "ring" -- and implements the tracker interface itself by handing
 // every call to the trackers in its array (fn_8015E2C8, BonusGroup_updateSlotValue, broadcastEventToChildren,
-// broadcastEventToTrackers, broadcastEventWithCounterSound, broadcastToChildren, fn_8015E80C, fn_8015EA24, fn_8015EB28).
+// broadcastEventToTrackers, broadcastEventWithCounterSound, broadcastToChildren, broadcastValueToTrackers, fn_8015EA24, fn_8015EB28).
 struct ArrayTracker {
     void* mVtable;                        // 0x00 vtable of the group (sArrayTrackerVTable variant)
     BonusTracker** mTrackers;             // 0x04 array; == &mInlineTrackers while it fits
@@ -4556,7 +4556,7 @@ extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
 /* Hands the value to every bonus tracker this group owns: virtual slot 0x30 of the
  * "arraytracker" group forwards it to slot 0x30 of each tracker in its array (the
  * trackers seen here implement that slot as the empty fn_8015E0FC). */
-extern "C" void fn_8015E80C(ArrayTracker* group, s32 value) {
+extern "C" void broadcastValueToTrackers(ArrayTracker* group, s32 value) {
     s32 off = 0;
     s32 i = 0;
     while (i < group->mCount) {
