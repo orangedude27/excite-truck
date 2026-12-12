@@ -310,7 +310,7 @@ int phobTypeFromName(const char *typeName) {
 /* Destructor for a mut_phob physics object (vtable lbl_80338400): resets its
    child count (+0x28) and fields at +0x24/+0x2C, invokes the base destructor
    fn_80179EE8, and optionally frees the object. */
-void *fn_801D3894(void *thisPtr, int shouldFree) {
+void *destroyPhobObject(void *thisPtr, int shouldFree) {
     if (thisPtr != 0) {
         float zero = lbl_80562AB8;
         *(int *)((char *)thisPtr + 0x28) = 0;
