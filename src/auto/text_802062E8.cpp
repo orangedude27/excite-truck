@@ -66,7 +66,7 @@ extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
 extern "C" void SoundDash_update(void*, int, int);
-extern int lbl_8055ED8C;
+extern int gSound3DUseCount;
 extern void *gSound3DPool;
 extern char lbl_8033BD3C[];
 extern char soundDashTag[];
@@ -685,7 +685,7 @@ extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
 /* Sound module: empty entry point that does nothing.  It sits just ahead of
  * the Sound3D object-pool helpers -- allocSound3DPoolObject lazily builds the pool and
  * takes an object from it, fn_80206C70 hands one back and tears the pool down
- * when its use count lbl_8055ED8C reaches zero -- so it is the third slot of
+ * when its use count gSound3DUseCount reaches zero -- so it is the third slot of
  * that little allocator interface (an "initialize"/"reserve" step) left
  * without a body in this build; no decompiled code calls it. */
 extern "C" void fn_80206BF4(void) {
@@ -695,12 +695,12 @@ extern "C" void fn_80206BF4(void) {
 #pragma dont_inline on
 /* Lazily allocates/initializes the Sound3D pool (gSound3DPool, tag lbl_8033BD3C
    "Sound3D::pool") on first use, then takes an object from it via objectPoolAlloc
-   and increments the use count lbl_8055ED8C on success. */
+   and increments the use count gSound3DUseCount on success. */
 extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
     void *pool;
     (void)unused0;
     (void)unused1;
-    if (lbl_8055ED8C == 0) {
+    if (gSound3DUseCount == 0) {
         pool = (void *)operatorNew(0x20, lbl_8033BD3C);
         if (pool != 0) {
             pool = objectPoolConstruct(pool, lbl_8033BD3C, 0xC0, 0x78);
@@ -708,7 +708,7 @@ extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
         gSound3DPool = pool;
     }
     if (objectPoolAlloc(gSound3DPool) != 0) {
-        lbl_8055ED8C += 1;
+        gSound3DUseCount += 1;
     }
 }
 #pragma dont_inline off
@@ -731,7 +731,7 @@ extern "C" void fn_80206C70(void *object) {
         virtual void slot0();
     };
     fn_8012A364(gSound3DPool, object);
-    if (--lbl_8055ED8C == 0) {
+    if (--gSound3DUseCount == 0) {
         if (gSound3DPool)
             ((Callback *)gSound3DPool)->slot1(1);
         gSound3DPool = 0;
