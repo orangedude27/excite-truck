@@ -477,7 +477,7 @@ extern "C" s32 sdCommandAsyncComplete(s32, void *);
   };
   }
   }
-extern "C" void fn_800B36D4(s32 arg0);
+extern "C" void getVolumeByPath(s32 arg0);
 extern "C" s32 fn_800B6004(void *);
 extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 vfLockAcquire(void *arg0);
@@ -5203,7 +5203,7 @@ extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 unusedParam /* 
     s32 result;
 
     *handleOut = 0;
-    volume = ((u8 *(*)(void))fn_800B36D4)();
+    volume = ((u8 *(*)(void))getVolumeByPath)();
     VFiPFLOCK_Acquire(VF_VOL_LOCK(volume));
     result = fn_800B6004(volume);
     if (result != 0 && (result != VF_ERR_WRITE_PROTECTED || mode != VF_MODE_WRITE)) {
@@ -5867,7 +5867,7 @@ extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir);
 extern "C" void fn_800B36CC(s32 path, s32 outDrive, s32 outDir, s32 reserved);
 
 
-extern "C" void fn_800B36D4(s32 strContext);
+extern "C" void getVolumeByPath(s32 strContext);
 
 
 extern "C" u8 lbl_80559230, lbl_80559231;

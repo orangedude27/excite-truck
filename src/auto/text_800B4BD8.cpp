@@ -527,7 +527,7 @@ extern "C" s32 sdCommandAsyncComplete(s32, void *);
   };
   }
   }
-extern "C" void fn_800B36D4(s32 arg0);
+extern "C" void getVolumeByPath(s32 arg0);
 extern "C" s32 fn_800B6004(void *);
 extern "C" void vfLockRelease(void *arg0);
 extern "C" s32 vfLockAcquire(void *arg0);
@@ -3782,7 +3782,7 @@ extern "C" s32 openFileByPath(void *arg0, s32 arg1, s32 arg2) {
     void *vol;
     s32 result;
 
-    vol = ((void *(*)(void))fn_800B36D4)();
+    vol = ((void *(*)(void))getVolumeByPath)();
     vfLockAcquire((u8 *)vol + 0x1F90);
     result = VFiPFVOL_UpdateMountState(vol);
     if (result != 0) {
@@ -8977,7 +8977,7 @@ extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused 
     s32 result;
 
     *handleOut = 0;
-    volume = ((u8 *(*)(void))fn_800B36D4)();
+    volume = ((u8 *(*)(void))getVolumeByPath)();
     VFiPFLOCK_Acquire(VF_VOL_LOCK(volume));
     result = fn_800B6004(volume);
     if (result != 0 && (result != VF_ERR_WRITE_PROTECTED || mode != VF_MODE_WRITE)) {
@@ -9992,7 +9992,7 @@ extern "C" void fn_800B36CC(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
 }
 
 /* If a string has a ':' separator at index 1, uppercase that char and apply it; otherwise reset. */
-extern "C" void fn_800B36D4(s32 strContext) {
+extern "C" void getVolumeByPath(s32 strContext) {
     u8 upperChar;
 
     if ((VFiPFSTR_StrNumChar(strContext, 1) >= 2U) &&
