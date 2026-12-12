@@ -94,7 +94,7 @@ __declspec(section ".sdata") extern char lbl_80559E14[6];
 void Abend_Log(const char *);
 extern char lbl_8032D0D0[];
 void drawScaledText(s32, s32, s32, f32, f32, f32);
-extern char lbl_8032CF48[];
+extern char sPropResourceName[];
 extern __declspec(section ".sdata") char sPropName[];
 extern __declspec(section ".sdata") char lbl_80559DD8[];
 extern __declspec(section ".sdata") char lbl_80559DDC[];
@@ -528,7 +528,7 @@ extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
     GArtSetEntry *entry = (GArtSetEntry *)outEntry;
     PropertySet *props = (PropertySet *)propertySource;
     entry->name = props->getString(sPropName);
-    entry->resourceName = props->getString(lbl_8032CF48);
+    entry->resourceName = props->getString(sPropResourceName);
     entry->resource = (void *)ArtSetGet();
 }
 
