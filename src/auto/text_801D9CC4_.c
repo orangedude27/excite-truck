@@ -107,18 +107,18 @@ void fn_801D9F84(void *catalog, int *table) {
 #pragma scheduling on
 #pragma use_lmw_stmw off
 /* Return 1 if any 0x18-byte entry (name at +4) in the table pointed to by *arg0 matches arg1. */
-int catalogContainsName(char **arg0, const char *arg1) {
+int catalogContainsName(char **catalog, const char *name) {
     register int offset;
     register int count;
     register char *base;
     register int index;
 
-    base = *arg0;
+    base = *catalog;
     count = *(int *)base;
     index = 0;
     offset = 0;
     while (index < count) {
-        if (strcmp(base + offset + 4, arg1) == 0)
+        if (strcmp(base + offset + 4, name) == 0)
             return 1;
         offset += 0x18;
         index++;
