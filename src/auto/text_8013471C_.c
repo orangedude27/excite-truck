@@ -396,10 +396,10 @@ s32 formatHashLabel(s32 value, char *dst)
      * "#GST" for -20, "#---" for any other negative value; return dst. */
     extern s32 sprintf(char *, const char *, ...);
     extern char *strcpy(char *, const char *);
-    extern u8 strHashNumber, strHashGst, lbl_80559BEC;
+    extern u8 strHashNumber, strHashGst, strHashDashes;
 #define FMT_HASH_NUMBER strHashNumber
 #define STR_HASH_GST    strHashGst
-#define STR_HASH_DASHES lbl_80559BEC
+#define STR_HASH_DASHES strHashDashes
     if (value >= 0) {
         sprintf(dst, (const char *)&FMT_HASH_NUMBER, value);
     } else {
