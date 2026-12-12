@@ -13,7 +13,7 @@ extern int fn_802C7A34(int, void *, int, float);
 extern float *DrawList_getCurrentMatrix();
 extern float lbl_80562E98;
 extern float lbl_80562E90;
-void fn_801ECF58(void *);
+void updateVehicleModel(void *);
 void drawVehicleParts(void *);
 void fn_801ED2D0(void *);
 void drawPlayerVehicle(void *);
@@ -598,7 +598,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             vehicleGroup = fn_801ECC8C((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
-                fn_801ECF58(vehicle);
+                updateVehicleModel(vehicle);
                 if (vehicleGroup != 0) fn_802AB994();
             }
         }
@@ -640,7 +640,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     setLightAmbientColor(savedAmbientColor);
     setDrawListColor(savedDrawColor);
 }
-void fn_801ECF58(void *arg0) {
+void updateVehicleModel(void *arg0) {
     long useAltFlag;
     char *entryBase;
     long ownerPtr;
@@ -811,7 +811,7 @@ extern unsigned char lbl_8055EBC4;
 /* Draws the vehicle of the picked player: submits its parts, or rebuilds the four detached wheel instances, pinning the wheels to the nearest level of detail. */ void drawPlayerVehicle(void *vehicleRender) {
     if (GetPlayerEntryFlag(-1) != 0) {
         /* The player's vehicle: hand its parts in, then submit them. */
-        fn_801ECF58(vehicleRender);
+        updateVehicleModel(vehicleRender);
         drawVehicleParts(vehicleRender);
         /* Byte 4 of the player's 8-byte entry (table +0x170, index +0x3F8): the
          * wheels are to stay on the nearest level of detail. */
