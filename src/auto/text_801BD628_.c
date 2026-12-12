@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
 extern int csRecords;
 extern int ccRecords;
-extern int massRecords, lbl_8055E78C, lbl_8055E790, aFlags, lbl_8055E7A4;
+extern int massRecords, lbl_8055E78C, lbl_8055E790, aFlags, cxBuffer;
 extern int freeNewArrayBlock(int);
 
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
@@ -60,7 +60,7 @@ void initializeVehiclePools(int vehicleCount) {
     block = operatorNewArray(slotCount * 0x190 + 0x10, ccListTag);
     ccRecords = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount); /* ccList */
     /* The cx and a lists are plain buffers, no per-element construction. */
-    lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag); /* cxList */
+    cxBuffer = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag); /* cxList */
     aFlags = (int)operatorNewArray(lbl_8055E790, aListTag); /* aList */
     vehiclePoolsReady = 1;
 }
@@ -94,7 +94,7 @@ void destroyVehiclePools(void) {
     if (ccRecords != 0) { /* ccList */
         freeNewArrayBlock(ccRecords - 0x10);
     }
-    freeNewArrayBlock(lbl_8055E7A4); /* cxList */
+    freeNewArrayBlock(cxBuffer); /* cxList */
     freeNewArrayBlock(aFlags); /* aList */
     massRecords = 0; /* massList */
     lbl_8055E78C = 0; /* poolIndex */
@@ -107,7 +107,7 @@ extern double sin(double);
 extern void invalidateIndex(void *);
 extern void fn_801BDA70(void);
 extern void fn_801BDA74(int, float *);
-extern int lbl_8055E78C, massRecords, csRecords, ccRecords, lbl_8055E7A4;
+extern int lbl_8055E78C, massRecords, csRecords, ccRecords, cxBuffer;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
 #pragma push
 #pragma processor 750
@@ -126,7 +126,7 @@ void fn_801BD808(void) {
     lbl_8055E78C = idx + 1;
     o29 = (float *)(csRecords + idx * 0x1F0);
     o28 = (void *)(ccRecords + idx * 0x190);
-    o27 = (void *)(lbl_8055E7A4 + idx * 0x14);
+    o27 = (void *)(cxBuffer + idx * 0x14);
     memset(o30, 0, 0xB0);
     memset(o29, 0, 0x1F0);
     memset(o28, 0, 0x190);
@@ -401,7 +401,7 @@ void fn_801BE400(int index, float *m, float scale)
   float z = lbl_80562838;
   float *dst = (float *) (massRecords + (index * 0xB0));
   float *p2 = (float *) (csRecords + (index * 0x1F0));
-  void *p4 = (void *) (lbl_8055E7A4 + (2 * ((long) (index * 10))));
+  void *p4 = (void *) (cxBuffer + (2 * ((long) (index * 10))));
   float *p3 = (float *) (ccRecords + (4 * (index * 100)));
   float t;
   float q;
@@ -686,14 +686,14 @@ extern int fn_801E9E78(int, void *, void *);
 extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
-extern int lbl_8055E7A4;
+extern int cxBuffer;
 extern int lbl_8055E78C;
 void fn_801BEDA8(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
     /* Copy the four global parallel-array base pointers and their element count into the caller's outputs. */
     *outStates = massRecords;
     *outAngles = csRecords;
     *outWheels = ccRecords;
-    *outExtra = lbl_8055E7A4;
+    *outExtra = cxBuffer;
     *outCount = lbl_8055E78C;
 }
 
@@ -739,7 +739,7 @@ void carPostUpdate(void) {
             memcpy((char *)massRecords + carSlot * 0xB0, workBuf, 0xB0); /* massList */
             memcpy((char *)csRecords + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0); /* csList */
         }
-        cx = (char *)lbl_8055E7A4 + carSlot * 0x14; /* cxList */
+        cx = (char *)cxBuffer + carSlot * 0x14; /* cxList */
         cs = (char *)csRecords + carSlot * 0x1F0; /* csList */
         mass = (char *)massRecords + carSlot * 0xB0; /* massList */
         fn_8001BA68(massPos);
@@ -877,7 +877,7 @@ extern int fn_801E9E78(int, void *, void *);
 extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
-extern int lbl_8055E7A4;
+extern int cxBuffer;
 extern int lbl_8055E78C;
 extern int lbl_8055E78C;
 extern int lbl_8055E790;
@@ -885,7 +885,7 @@ extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
 extern int aFlags;
-extern int lbl_8055E7A4;
+extern int cxBuffer;
 extern signed char vehiclePoolsReady;
 extern char massListTag[];
 extern char csListTag[];
