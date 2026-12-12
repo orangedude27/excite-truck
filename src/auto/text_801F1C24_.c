@@ -88,12 +88,12 @@ int *fn_801F1CE8(int params) {
     return (int *)(params + 0x2C);
 }
 
-int isObjectFacingAwayFromCamera(int arg0) {
+/* Return 1 when the camera-to-object vector (object +0x24) points against the object's direction (+0x18): dot &lt; 0.0f. */ int isObjectFacingAwayFromCamera(int object) {
     /* Return whether the vector from the camera to this object (+0x24) points against the object's direction (+0x18). */
     float delta[3];
     void *camera;
     float cz, cy, cx, z, y, x;
-    char *base = (char *)arg0;
+    char *base = (char *)object;
 
     camera = DrawList_getCurrentMatrix();
     x = *(float *)(base + 0x24);
