@@ -24,12 +24,12 @@ void fn_801BF210(void) {
 /* Allocate a 0x278-byte panel tagged "panel", run the shared base constructor
    (fn_8017B0B0), install the panel vtable, clear the fields at +0x1EC and +0x1F0,
    append the panel to the global sPanelList, and attach a "ppsys" sub-object
-   (fn_801C1BA4) at +0x214.  Returns NULL if the allocation fails. */
+   (createParticleSim) at +0x214.  Returns NULL if the allocation fails. */
 void *createPanel(void)
 {
   extern void *operatorNew(int, void *);
   extern void fn_8017B0B0(void);
-  extern int fn_801C1BA4(int, int, int, void *, int);
+  extern int createParticleSim(int, int, int, void *, int);
   extern int sPanelTag;
   extern char sPanelVtable[];
   extern char sPanelList[];
@@ -45,7 +45,7 @@ void *createPanel(void)
     index = sPanelCount;
     *((void **) (sPanelList + (index * 4))) = panel;
     sPanelCount = ++index;
-    *((int *) (((char *) panel) + 0x214)) = fn_801C1BA4(4, 6, 2, sPanelList, index);
+    *((int *) (((char *) panel) + 0x214)) = createParticleSim(4, 6, 2, sPanelList, index);
   }
   return panel;
 }

@@ -1501,7 +1501,7 @@ extern void Abend_Log(const char *, ...);
         }
     }
 }
-extern int fn_801C1BA4(int, int, int);
+extern int createParticleSim(int, int, int);
 #define fencePostCount sFencePostCount  // number of fence posts placed in the level
 #define fenceRope      sFenceRope  // shared rope ("ppsys") solver strung across them
 #pragma dont_inline on
@@ -1510,7 +1510,7 @@ extern int fn_801C1BA4(int, int, int);
 void fn_801AC508(void) {
     s32 postCount = fencePostCount;
     if (postCount > 0) {
-        fenceRope = fn_801C1BA4(postCount * 5, postCount * 5 - 1, postCount);
+        fenceRope = createParticleSim(postCount * 5, postCount * 5 - 1, postCount);
     }
 }
 

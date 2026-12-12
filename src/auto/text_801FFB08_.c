@@ -25,7 +25,7 @@ extern char lbl_8055B3E0, lbl_8055B3E8, lbl_8055B3F0, lbl_8055B3F8, lbl_8055B400
 extern float lbl_80563050, lbl_80563054;
 extern void fn_801E33E4(float *, int);
 extern void fn_801E5998(void *, void *, void *);
-extern int fn_801C1BA4();
+extern int createParticleSim();
 extern void fn_801C1CBC();
 extern char lbl_802F9C60[], lbl_802F9CC0[];
 extern int Abend_Panic(const char *, ...);
@@ -215,7 +215,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
   bufC_[12] = (int *) tc[12];
   bufC_[13] = (int *) (o + 13);
   bufC_[14] = (int *) tc[14];
-  h = fn_801C1BA4(7, 6, 5);
+  h = createParticleSim(7, 6, 5);
   fn_801C1CBC(h, 7, bufA, 6, bufB, 5, bufC_);
   ((int *) o)[0] = h;
   o[49] = 0.0f;
@@ -240,7 +240,7 @@ extern float lbl_80563060, lbl_80563064;
 extern float lbl_80563050, lbl_80563060, lbl_80563054, lbl_80563064;
 extern void fn_801E33E4(float *, int);
 extern void fn_801E5998(void *, void *, void *);
-extern int fn_801C1BA4();
+extern int createParticleSim();
 extern void fn_801C1CBC();
 extern char lbl_802F9C60[], lbl_802F9CC0[];
 #pragma push
@@ -351,7 +351,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     bufC_[13] = (int *)(o + 13);
     bufC_[14] = (int *)tc[14];
 
-    h = fn_801C1BA4(7, 6, 5);
+    h = createParticleSim(7, 6, 5);
     fn_801C1CBC(h, 7, bufA, 6, bufBPair, 5, bufC_);
     ((int *)o)[0] = h;
     o[49] = 0.0f;
@@ -391,23 +391,26 @@ void fn_802009CC(M802009CC *out, const float *verts, int *tri, int count, const 
     float axis[3];
     int *tp;
     int i = 0;
+    float temp;
+    float temp3;
     if (count <= 0) return;
     {
         float kZero = lbl_8056305C, kOne = lbl_80563058, kMagA = lbl_80563070, kMagD = lbl_8056306C, kEps = lbl_80563068;
         tp = tri;
-        for (; i < count; i++, tp += 3) {
+        for (; i < count; tp += 3, i++) {
             const float *vp = (const float *)((const unsigned char *)verts + tp[1] * 12);
             int i0 = tp[0], i2 = tp[2];
             M802009CC *o = (M802009CC *)((unsigned char *)out + i0 * 0x30);
             const float *B = (const float *)(arr + i0 * 0x38);
-            p[0] = vp[0] - M[9];
+            temp3 = vp[0] - M[9];
+            p[0] = temp3;
             p[1] = vp[1] - M[10];
             p[2] = vp[2] - M[11];
             {
                 float vx = p[0], vy = p[1], vz = p[2];
                 float px = vz * M[2] + (vx * M[0] + vy * M[1]);
                 float py = vz * M[5] + (vx * M[3] + vy * M[4]);
-                float pz = vz * M[8] + (vx * M[6] + vy * M[7]);
+                float pz = vz * M[8] + (M[6] * (&vx)[0] + vy * M[7]);
                 o->p[0] = px;
                 o->p[1] = py;
                 p[0] = px; p[1] = py; p[2] = pz;
@@ -417,8 +420,10 @@ void fn_802009CC(M802009CC *out, const float *verts, int *tri, int count, const 
                 const float *wp = (const float *)((const unsigned char *)verts + i2 * 12);
                 float wx = wp[0] - M[9], wy = wp[1] - M[10], wz = wp[2] - M[11];
                 float mag;
-                w[0] = wz * M[2] + (wx * M[0] + wy * M[1]);
-                w[1] = wz * M[5] + (wx * M[3] + wy * M[4]);
+                float temp2;
+                temp2 = wx * M[0];
+                w[0] = wz * M[2] + (temp = temp2 + wy * M[1]);
+                w[1] = wz * M[5] + (M[3] * (&wx)[0] + wy * M[4]);
                 w[2] = wz * M[8] + (wx * M[6] + wy * M[7]);
                 d[0] = w[0] - p[0];
                 d[1] = w[1] - p[1];
@@ -443,10 +448,10 @@ void fn_802009CC(M802009CC *out, const float *verts, int *tri, int count, const 
                         R[8] = cs + t * zz;
                         R[1] = ay * (t * ax) + sn * az;
                         R[3] = ay * (t * ax) - sn * az;
-                        R[2] = az * (t * ax) - sn * ay;
-                        R[6] = az * (t * ax) + sn * ay;
                         R[5] = az * (t * ay) + sn * ax;
+                        R[6] = az * (t * ax) + sn * ay;
                         R[7] = az * (t * ay) - sn * ax;
+                        R[2] = az * (t * ax) - sn * ay;
                     } else {
                         R[0] = kOne; R[1] = kZero; R[2] = kZero;
                         R[3] = kZero; R[4] = kOne; R[5] = kZero;

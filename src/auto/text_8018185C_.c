@@ -73,7 +73,7 @@ extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int fn_8017D2C8();
 extern float sCurrentGameTime;
 extern float lbl_80561D2C;
-extern int fn_801C1BA4(int, int);
+extern int createParticleSim(int, int);
 extern int fn_801C1C1C();
 extern void *loadCarMesh(void *);
 extern int destroyTexPatternAnimation(int);
@@ -2677,7 +2677,7 @@ void fn_8018A654(void *arg0, void *arg1) {
         count = *(int *)((char *)*(void **)((char *)arg0 + 0x26c0) + 0xc8);
         if (count > 0) {
             *(int *)((char *)arg0 + 0x26c8) =
-                ((int (*)(int, int, int))fn_801C1BA4)(count * 2, count, count);
+                ((int (*)(int, int, int))createParticleSim)(count * 2, count, count);
         } else {
             *(int *)((char *)arg0 + 0x26c8) = 0;
         }

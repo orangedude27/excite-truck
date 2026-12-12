@@ -506,7 +506,7 @@ extern "C" void fn_801C1B9C(void) {
 extern "C" void fn_801C1BA0(void) {
 }
 
-extern "C" int fn_801C1BA4(int arg0, int arg1, int arg2) {
+extern "C" int createParticleSim(int arg0, int arg1, int arg2) {
     /* Allocate a 0x70-byte object using the shared tag and initialize it with the given parameters. */
     int obj = operatorNew(0x70, &lbl_8055A950);
     if (obj != 0) {
