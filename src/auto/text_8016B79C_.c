@@ -101,7 +101,7 @@ extern void *fn_80128668(void *);
 extern s32 constructNewArray(void *, void *, s32, s32);
 extern void releaseModelEntryElement(void *);
 extern s32 fn_802BAA68(s32, void *);
-extern void fn_8016CDE0(void *);
+extern void initObjectFileEntry(void *);
 extern void *destroyObjectWithChildren(void *, s32);
 extern void *destroyObjectWithHandle(void *, int);
 extern int destroyObjectSimple(int, int);
@@ -1022,7 +1022,7 @@ s32 fn_8016CD4C(void *arg0) {
 
 /* Builds an "rc_object_files" set: allocates count entries of 0x14 bytes behind
  * the runtime's 0x10-byte array header and has the array constructor
- * constructNewArray build each one with fn_8016CDE0 (destroyObjectWithChildren is what takes an
+ * constructNewArray build each one with initObjectFileEntry (destroyObjectWithChildren is what takes an
  * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
  * index the next one fn_8016CD4C hands out. */
@@ -1032,7 +1032,7 @@ void *initObjectFileList(void *container, s32 count, s32 allocName) {
     s32 size = count * 0x14;
     void *buffer = (void *)operatorNewArray(size + 0x10, allocName);
     temp = ((s32 (*)(void *, void *, void *, s32, s32))constructNewArray)(
-        buffer, fn_8016CDE0, destroyObjectWithChildren, 0x14, count);
+        buffer, initObjectFileEntry, destroyObjectWithChildren, 0x14, count);
     list->data = temp;
     list->data2 = temp;
     list->count = count;
@@ -1040,7 +1040,7 @@ void *initObjectFileList(void *container, s32 count, s32 allocName) {
     return container;
 }
 
-void fn_8016CDE0(void *entry) {
+void initObjectFileEntry(void *entry) {
     /* Initialize a 0x14-byte "rc_object_files" entry: clear the in-use flag and the three pointer/word fields so it owns no children. */
     *(u8 *)((u8 *)entry + 8) = 0;
     *(s32 *)((u8 *)entry) = 0;
