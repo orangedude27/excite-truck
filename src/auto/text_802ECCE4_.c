@@ -100,7 +100,7 @@ s32 fn_802ECDF4(void) {
 }
 
 #pragma dont_inline on
-s32 playSingleMovie(char *movieName) {
+/* Push a new single-movie node for movieName onto the head of sSingleMovieInfoList; free it and return 0 if the movie cannot be opened. */ s32 playSingleMovie(char *movieName) {
     /* Play one movie by itself: make a node for it and put it at the head of the
      * single-movie list sSingleMovieInfoList, whose head record answers every movie request
      * (movieOpen hands that record out instead of opening one, and movieMatchesName
