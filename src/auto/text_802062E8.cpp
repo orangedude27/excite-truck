@@ -68,7 +68,7 @@ extern "C" int fn_80128668(void *);
 extern "C" void SoundDash_update(void*, int, int);
 extern int gSound3DUseCount;
 extern void *gSound3DPool;
-extern char lbl_8033BD3C[];
+extern char gSound3DPoolTag[];
 extern char soundDashTag[];
 extern char lbl_8055B4C0[8];
 extern char lbl_8055B4C8[8];
@@ -503,7 +503,7 @@ enum VoiceSndState {
 };
 
 /* One of the game's 3D sounds -- "Sound3D" is the name its pool allocation
- * uses (lbl_8033BD3C), with "SoundDash" (soundDashTag) beside it.  The base
+ * uses (gSound3DPoolTag), with "SoundDash" (soundDashTag) beside it.  The base
  * vtable is soundBaseVtable: +0x08 destructor, +0x0C update, +0x10 the mix-value
  * flush below (shared by every derived class), +0x14 the per-frame work.
  * Mix values are queued here with a dirty flag each (the setters set both);
@@ -693,7 +693,7 @@ extern "C" void fn_80206BF4(void) {
 }
 
 #pragma dont_inline on
-/* Lazily allocates/initializes the Sound3D pool (gSound3DPool, tag lbl_8033BD3C
+/* Lazily allocates/initializes the Sound3D pool (gSound3DPool, tag gSound3DPoolTag
    "Sound3D::pool") on first use, then takes an object from it via objectPoolAlloc
    and increments the use count gSound3DUseCount on success. */
 extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
@@ -701,9 +701,9 @@ extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
     (void)unused0;
     (void)unused1;
     if (gSound3DUseCount == 0) {
-        pool = (void *)operatorNew(0x20, lbl_8033BD3C);
+        pool = (void *)operatorNew(0x20, gSound3DPoolTag);
         if (pool != 0) {
-            pool = objectPoolConstruct(pool, lbl_8033BD3C, 0xC0, 0x78);
+            pool = objectPoolConstruct(pool, gSound3DPoolTag, 0xC0, 0x78);
         }
         gSound3DPool = pool;
     }
