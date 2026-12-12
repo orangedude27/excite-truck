@@ -218,7 +218,7 @@ extern char lbl_8055FD3C;
 }
 
 /* Allocate and clear the EFB copy buffer based on the current render mode dimensions. */
-void fn_802CEA34(void) {
+void createXfbCopyBuffer(void) {
 #define sCurrentRenderMode gCurrentRenderMode
 #define sXfbCopyInfo       gXfbBlock
 #define kXfbAllocTag       sXfbMemTag  /* "xfb.a" */
@@ -731,7 +731,7 @@ void initGraphicsSubsystem(void) {
     gxInitRenderMode();
     fn_80127468();
     VIConfigure(gCurrentRenderMode);
-    fn_802CEA34();
+    createXfbCopyBuffer();
     fn_80127468();
     fn_801282EC(0x20);
     fn_801282F4();
