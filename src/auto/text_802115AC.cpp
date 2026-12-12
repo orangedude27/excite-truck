@@ -2975,7 +2975,7 @@ extern "C" void fn_80215C18(void *widget) {
     setActiveWindowMenuIndex(*(u8 *)((char *)widget + 0x18) == 0);
 }
 
-extern "C" s32 fn_80215C28(s32 unused, s32 command) {
+extern "C" s32 handleWindowMenuCommand(s32 unused, s32 command) {
     /* Handle menu/UI command codes 0x125-0x128; returns 1 if handled, 0 otherwise. */
     switch (command) {
     case 0x125:
