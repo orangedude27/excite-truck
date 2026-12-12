@@ -16,7 +16,7 @@ extern char lbl_8055DF88;
 __declspec(section ".data") extern u32 lbl_802F8E40;
 /* lbl_80559968: the string "unknown", the name for an out-of-range source id. */
 extern u32 lbl_80559968;
-extern char lbl_8032A430[];
+extern char sMemVerifyAllFails[];
 extern char sMemBeginTag[];
 extern u8 lbl_8055DF80;
 extern s32 lbl_8055DF84;
@@ -74,7 +74,7 @@ void heapBeginHook(char *heapTag) {
 extern char sMemBeginTag[];
 extern u32 lbl_802F8E40;
 extern u32 lbl_80559968;
-extern char lbl_8032A430[];
+extern char sMemVerifyAllFails[];
 #pragma scheduling invalid_target
 int initHeapManager(void) {
     s32 mem1Base, mem2Base, mem1Size, mem2Size;
@@ -774,7 +774,7 @@ void fn_80128DCC(void *heap) {
 loop:
     entry = (s32 *)(heapWords[3] + offset);
     if ((u32)entry[0] != 0x53544B41)
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8032A430, entry);
+        ((s32 (*)(const char *, ...))Abend_Panic)(sMemVerifyAllFails, entry);
     offset = offset + entry[10] + 0x40;
 check:
     if (offset < heapWords[1])
