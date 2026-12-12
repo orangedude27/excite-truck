@@ -69,7 +69,7 @@ void *getContestSlotEntry(long);
 int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
 extern void fn_8001D8B4(void *, long);
-extern long fn_8027CEC4(long);
+extern long isContestGradeRequirementMet(long);
 extern long hasContestRecord(long);
 extern long dispatchContestEventByName(long);
 extern long getContestGrade(long);
@@ -151,7 +151,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
             return 0;
         }
         *(long *)(a0 + 0x2C) = getContestGrade((long)name);
-        *(char *)(a0 + 0x10) = fn_8027CEC4((long)name);
+        *(char *)(a0 + 0x10) = isContestGradeRequirementMet((long)name);
         *(char *)(a0 + 0x11) = dispatchContestEventByName((long)name);
         *(char *)(a0 + 0x12) = hasContestRecord((long)name);
         res = getContestRecordEntry(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
@@ -177,7 +177,7 @@ unsigned char fn_8027AF84(void *entry) {
 
 #pragma dont_inline on
 /* Return the event_goal object's +0x10 byte, which fn_8027AD4C filled from the
- * contest name via fn_8027CEC4: whether the contest's save record has reached
+ * contest name via isContestGradeRequirementMet: whether the contest's save record has reached
  * its passing grade. */
 unsigned char fn_8027AF8C(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
 /* Reset an effect entry by clearing its active/valid flag at offset 4 (Entry_reset). */
@@ -1776,7 +1776,7 @@ long dispatchContestEventByName(long contestName) {
  * answer at +0x10 of the "event_goal" object it is reading; an unknown type is
  * reported and counted as passed.  The record pointer is still in r3 when the
  * handler is called, which is why the call is written as taking no argument. */
-long fn_8027CEC4(long contestName) {
+long isContestGradeRequirementMet(long contestName) {
     struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, contestName);
     long pathType = event->eventId;
     switch (pathType) {
