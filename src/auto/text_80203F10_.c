@@ -18,7 +18,7 @@ extern int lbl_8055ECF8;
 
 #pragma push
 #pragma scheduling invalid_target
-void initTextureResourceDefaults(void) {
+/* Static constructor: seeds the shadow-map render-state defaults, points the numbered-texture list at its inline 64-entry buffer (fn_8000D838 registers this module's static destructor) and queues destroyTextureResourceList for exit. */ void initTextureResourceDefaults(void) {
     /* Static initializer (constructor) for the terrain/environment module:
      * register a static destructor for gTextureModuleStaticDtor, initialize the imap resource
      * list gNumberedTextureList (self pointer +12, count 0, capacity 0x40) and register
