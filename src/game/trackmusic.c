@@ -389,7 +389,7 @@ null_result:
 
 extern int findTrackMusicPathIndex(void *);
 #pragma scheduling invalid_target
-int fn_8020FC6C(void) {
+int getCurrentTrackMusicIndex(void) {
     void *p;
     if (gTrackMusicPathList.m_count == 0) {
         return ((int (*)(int))trackMusicNoneSong)(0);
@@ -427,9 +427,9 @@ extern "C" void trackMusicSelectSongForEvent(void) {
     scene = getContestSlotEntry(*(long *)GAME_STATE_PTR());
     sceneResource = *(struct Dummy_802113D8 **)((char *)scene + 0x20);
     eventName = (char *)sceneResource->f6(&EVENT_NAME_KEY, NO_EVENT);
-    /* fn_8020FC6C resolves the song to play now: the next shuffled track, or the
+    /* getCurrentTrackMusicIndex resolves the song to play now: the next shuffled track, or the
      * none-song sentinel when the song list is empty. */
-    songIndex = fn_8020FC6C();
+    songIndex = getCurrentTrackMusicIndex();
     if (songIndex >= 0 && songIndex < TRACK_SONGS.m_count) {
         Abend_Log(FOUND_MSG, songIndex, TRACK_SONGS.m_entries[songIndex], eventName);
     }
