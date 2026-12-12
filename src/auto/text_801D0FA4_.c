@@ -61,7 +61,7 @@ public:
 
 /* Notify every registered listener in the table (in registration order) via
    virtual slot +0x1C that the race/level context is starting. */
-extern "C" void fn_801D108C(void *context) {
+extern "C" void beginListenerContexts(void *context) {
     s32 i;
     for (i = 0; i < gListenerRegistryCount; i++) {
         ((Listener *)gListenerRegistry[i])->onContextStart(context);

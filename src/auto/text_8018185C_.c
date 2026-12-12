@@ -591,7 +591,7 @@ extern int fn_801B2EDC(int, void *);
 extern void fn_801B86BC(int, void *);
 extern void getDriverVehicleTuning(void *, int);
 extern void *getVehicleByNumber(int);
-extern void fn_801D108C(int);
+extern void beginListenerContexts(int);
 extern int fn_80209448(void *, int);
 extern int SquealSound_create(void *);
 extern int fn_8020DE74(void *);
@@ -774,7 +774,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x257C) = fn_80209448(a, *(int *)(b));
     if (isPcar) *(int *)(a + 0x2580) = SquealSound_create(a); else *(int *)(a + 0x2580) = 0;
     *(int *)(a + 0x2584) = fn_8020DE74(a);
-    fn_801D108C(*(int *)(a + 0x1EC));
+    beginListenerContexts(*(int *)(a + 0x1EC));
     releaseValueFile(cfg);
     flag = 0;
     if (isPcar && isDifficultySettingOn(lbl_803322B0 + 0x2D8) != 0) flag = 1;
