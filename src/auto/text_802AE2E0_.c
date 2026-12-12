@@ -43,7 +43,7 @@ void fn_802AE374(void) {
     valueFileObjectList[1] = 0;
 }
 #pragma opt_common_subs reset
-void releaseTrackedValueFiles(void) {
+/* Release every value-file object tracked in valueFileObjectList, then empty the list and clear the initialized/reset flags. */ void releaseTrackedValueFiles(void) {
     /* Release every object tracked in the global list (releaseValueFile drops one
        reference each), then empty the list and clear the initialized/reset flags. */
     int byteOffset = 0;
