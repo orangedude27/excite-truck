@@ -80,7 +80,7 @@ extern "C" void* s_terrainTrailHandlers[];
 extern "C" int EventUnInstallHandler(void*);
 extern "C" s32 terrainTrailEventHandler(void*);
 extern "C" void destroyCachedTrailEffect(void);
-extern "C" f32 lbl_80564728; extern "C" f32 lbl_8056472C, lbl_80564750, lbl_80564788, lbl_805647E8, lbl_805647EC, lbl_805647F0, lbl_805647C4; extern "C" char lbl_80349A40[]; 
+extern "C" f32 s_terrainTrailSpeedThreshold; extern "C" f32 lbl_8056472C, lbl_80564750, lbl_80564788, lbl_805647E8, lbl_805647EC, lbl_805647F0, lbl_805647C4; extern "C" char lbl_80349A40[]; 
 extern "C" const char lbl_80349A28[];
 extern "C" const char trailGrassEffectName[];
 extern "C" f32 lbl_80564808, lbl_8056480C, lbl_80564810, lbl_80564814;
@@ -502,7 +502,7 @@ extern "C" s32 terrainTrailEventHandler(void* arg0) {
     if (handlerIndex >= 0 && handlerIndex < 8) {
         TPlaneSubHandler* handler = (TPlaneSubHandler*)s_terrainTrailHandlers[handlerIndex];
         if (handler != 0) {
-            if (*(f32*)((char*)arg0 + 0x24) > lbl_80564728) handler->v6(arg0);
+            if (*(f32*)((char*)arg0 + 0x24) > s_terrainTrailSpeedThreshold) handler->v6(arg0);
             else handler->v7(arg0);
         }
     }
