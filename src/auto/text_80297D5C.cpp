@@ -102,7 +102,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void tickEmitterSlotPool(void *);
     extern "C" void updateRingFires(void*);
     extern "C" void animateRingFire(void *, void *, float);
-    extern "C" void fn_80299A88(void *, void *, unsigned int, float);
+    extern "C" void initRingFire(void *, void *, unsigned int, float);
     extern "C" char lbl_803494D0[];
     extern "C" void updateRingFires(void*);
     extern "C" void refreshVehicleShadow(void* = 0);
@@ -1226,12 +1226,12 @@ extern "C" void updateRingFires(void *ringFireSet) {
 }
 
 extern "C" int Abend_Panic(const char *, ...);
-/* Adds a ring-fire entry at slot index (count at +0x138, stride 0x9C), initializing it via fn_80299A88; warns and returns the previous count if the limit (2) is exceeded. */
+/* Adds a ring-fire entry at slot index (count at +0x138, stride 0x9C), initializing it via initRingFire; warns and returns the previous count if the limit (2) is exceeded. */
 extern "C" unsigned int addRingFire(void *self, unsigned int arg, float value) {
     if (*(int *)((char *)self + 0x138) >= 2) {
         Abend_Panic(lbl_803494D0);
     }
-    fn_80299A88(self, (char *)self + *(unsigned int *)((char *)self + 0x138) * 0x9C, arg, value);
+    initRingFire(self, (char *)self + *(unsigned int *)((char *)self + 0x138) * 0x9C, arg, value);
     unsigned int count = *(unsigned int *)((char *)self + 0x138);
     *(unsigned int *)((char *)self + 0x138) = count + 1;
     return count;
@@ -1278,7 +1278,7 @@ extern "C" char lbl_803494F0[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80299A88(void *arg0, void *out, unsigned int unused, float scale) {
+void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
     Fn80299A88Frame frame;
     float *q;
     float *init = (float *)((char *)&frame - 8);
