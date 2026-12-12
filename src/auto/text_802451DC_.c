@@ -139,23 +139,19 @@ struct Menu {
     struct MenuItem items[1];
 };
 
-/* MenuTextContext_release: release the layout images and gText font handles held by a menu drawing context and clear their slots. */
+/* releaseMenuTextContext: release the layout images and gText font handles held by a menu drawing context and clear their slots. */
 void releaseMenuTextContext(struct MenuTextContext *context) {
-#define Image_release releaseImageArt
-#define GText_releaseFont releaseFontBlock
     void *image;
     image = (void *)context->image;
-    if (image) Image_release(image);
+    if (image) releaseImageArt(image);
     image = (void *)context->image2;
     context->image = 0;
-    if (image) Image_release(image);
+    if (image) releaseImageArt(image);
     context->image2 = 0;
-    GText_releaseFont((void *)context->font);
-    GText_releaseFont((void *)context->font2);
+    releaseFontBlock((void *)context->font);
+    releaseFontBlock((void *)context->font2);
     context->font = 0;
     context->font2 = 0;
-#undef GText_releaseFont
-#undef Image_release
 }
 
 #pragma push
