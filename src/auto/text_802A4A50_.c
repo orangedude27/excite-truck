@@ -64,7 +64,7 @@ void *getWeatherState(void);
 void setViewRangeEnabled(s32);
 s32 setModelColor(s32);
 s32 fn_802C2B78(f32, f32, f32);
-f32 fn_802A4A50(void);
+f32 updateWeatherDeltaTime(void);
 void fn_802A6A7C();
 void fn_802A6E34(void *);
 void fn_802A6F70(void *, void *);
@@ -170,7 +170,7 @@ void DrawList_endOverlayPass(void);
 void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 
 /* Return frame delta time in seconds: when the timer mode flag is set, use the millisecond timer delta capped at 0.05s, otherwise return the fixed timestep. */
-f32 fn_802A4A50(void) {
+f32 updateWeatherDeltaTime(void) {
     f32 clampedDelta;
     s32 nowMs;
     s32 deltaMs;
@@ -186,7 +186,7 @@ f32 fn_802A4A50(void) {
     return readFrameTime();
 }
 
-/* Return the cached frame delta time in seconds, refreshed each frame by fn_802A4C60 via fn_802A4A50. */
+/* Return the cached frame delta time in seconds, refreshed each frame by fn_802A4C60 via updateWeatherDeltaTime. */
 f32 fn_802A4AD4(void) {
     return sWeatherDeltaTime;
 }
@@ -242,7 +242,7 @@ void fn_802A4C20(void) {
 #pragma dont_inline on
 /* Updates the stored time value and refreshes the active subsystems. */
 void fn_802A4C60(void) {
-    sWeatherDeltaTime = fn_802A4A50();
+    sWeatherDeltaTime = updateWeatherDeltaTime();
     if (gRainSystem != 0) fn_802A6A7C(gRainSystem);
     if (gSnowSystem != 0) fn_802A5CA4(gSnowSystem);
     fn_802A5A38();
