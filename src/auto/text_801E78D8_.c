@@ -1071,8 +1071,7 @@ void setRacePhase(void *phase) {
 }
 
 #pragma opt_propagation off
-/* Randomizes the global wind/direction vector: XYZ from bounded random ranges, normalized, and W from [0, 3). */
-/* Randomize the global wind vector: XYZ within bounded ranges around 0 (normalized afterwards), then W (strength) in [0, 3). */ void randomizeWindDirection(void) {
+  /* Randomize the global wind vector: XYZ within bounded ranges around 0 (normalized afterwards), then W (strength) in [0, 3). */ void randomizeWindDirection(void) {
     extern float randFloatInRange(long, float, float);
     extern float windDirection[];
     extern void PSVECNormalize(float *, float *);
