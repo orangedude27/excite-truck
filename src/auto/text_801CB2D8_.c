@@ -2223,21 +2223,21 @@ fail:
 
 #pragma scheduling on
 /* Destroys an object: resets its vtable/owned fields and optionally frees it. */
-void *destroyFloatStatRecord(void *object, s32 freeFlag) {
-    if (object != 0) {
-        *(void **)((char *)object + 4) = &lbl_80338010[0];
-        fn_801CEB94((char *)object + 8);
-        fn_801CEB94((char *)object + 0xC);
-        if (object != 0) {
+/* Deleting destructor of the float stat-record object: releases the record slots at +8/+0xC, switches to the base vtable, runs the base cleanup, then frees the object when deleteFlag is set. */ void *destroyFloatStatRecord(void *record, s32 deleteFlag) {
+    if (record != 0) {
+        *(void **)((char *)record + 4) = &lbl_80338010[0];
+        fn_801CEB94((char *)record + 8);
+        fn_801CEB94((char *)record + 0xC);
+        if (record != 0) {
             void (*cleanup)(void *);
             cleanup = fn_801CBD04;
-            *(void **)((char *)object + 4) = &lbl_80338038[0];
-            cleanup(object);
+            *(void **)((char *)record + 4) = &lbl_80338038[0];
+            cleanup(record);
         }
-        if (freeFlag > 0)
-            fn_80128668(object);
+        if (deleteFlag > 0)
+            fn_80128668(record);
     }
-    return object;
+    return record;
 }
 /* RealName: unknown (rename_symbol unavailable). Frees the owned buffer pointer
  * stored at *slot (if non-NULL) via fn_80128668, then clears the slot. */
