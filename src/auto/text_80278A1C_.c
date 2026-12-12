@@ -417,7 +417,7 @@ void* fn_802792E4(char* carName) {
 }
 #pragma dont_inline off
 /* Release a reference to a loaded car resource node; when its reference count
- * reaches zero, unlink it from gCarResourceList and free its model file and memory. */
+ * reaches zero, unlink it from the car-resource list and free its model file and memory. */
 void releaseCarResource(void* resource) {
     CarResourceNode* node = resource;
     s32 refCount;
@@ -426,7 +426,7 @@ void releaseCarResource(void* resource) {
     node->count = refCount;
     if (refCount == 0) {
         CarResourceNode* curr;
-        CarResourceNode** link = (CarResourceNode**)&gCarResourceList;
+        CarResourceNode** link = (CarResourceNode**)&lbl_8055F5F0;
         while ((curr = *link) != NULL) {
             if (curr == node) {
                 *link = curr->next;
@@ -434,8 +434,8 @@ void releaseCarResource(void* resource) {
             }
             link = &curr->next;
         }
-        ResourceFile_release(((CarResourceNode*)resource)->modelFile);
-        Mem_freeArray(((CarResourceNode*)resource)->boneConnections);
-        Mem_freeObject(resource);
+        releaseValueFile(node->modelFile);
+        freeNewArrayBlock(node->boneConnections);
+        fn_80128668(resource);
     }
 }
