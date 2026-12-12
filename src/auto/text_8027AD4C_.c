@@ -1795,8 +1795,8 @@ long fn_8027CEC4(long contestName) {
  * array and asks the handler for its event-path type (0 = career, 1 = challenge) whether
  * the contest has a save record whose grade is still zero.  fn_8027AD4C stores the answer
  * at +0x12 of the "event_goal" object it is reading. */
-long hasContestRecord(long name) {
-    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, name);
+/* EventPath query for a contest name: looks the contest up in the manager's contest-event array and asks the career/challenge handler (hasCareerContestRecord / hasChallengeContestRecord) whether it has a save record whose grade is still zero; fn_8027AD4C stores the answer at +0x12 of the "event_goal" object. */ long hasContestRecord(long contestName) {
+    struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, contestName);
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
@@ -1804,7 +1804,7 @@ long hasContestRecord(long name) {
     case 1:
         return hasChallengeContestRecord(event);
     default:
-        ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, name, pathType);
+        ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, contestName, pathType);
         return 1;
     }
 }
