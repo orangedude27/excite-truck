@@ -46,7 +46,7 @@ int fn_8024521C(void *object, int deleteFlag) {
 }
 
 extern char mcStatusDesc[];
-extern float lbl_80563830;
+extern float menuTextZero;
 
 // mcStatusDesc is the static description of the "mc_status" screen: its J3D
 // layout name at +0x00, the image to fetch at +0x60, the message printed when
@@ -83,7 +83,7 @@ int initMenuTextContext(struct MenuTextContext *context) {
     context->image2 = 0;
     context->font2 = loadFontTexture(desc + 0xB4); /* the font's .gtx name */
     result = loadFontTexture(desc + 0xB4);
-    value = lbl_80563830;
+    value = menuTextZero;
     context->font = result;
     context->xOffset = value;
 }
@@ -395,7 +395,7 @@ void fn_8024590C(int *a, int *b)
   x1 = lbl_80563834 + (((float) screenHeightPx) * lbl_80563844);
   if (a[1] != 0)
   {
-    gxDrawPicture(a[1], x0, x1, lbl_80563830, w, h, 0);
+    gxDrawPicture(a[1], x0, x1, menuTextZero, w, h, 0);
   }
   else
   {
@@ -408,8 +408,8 @@ void fn_8024590C(int *a, int *b)
   y = lbl_80563848;
   if (strlen(s) != 0)
   {
-    drawTextLine(s, a[3], 0xFF000000, 12, lbl_8056384C + ((float *) a)[5], y - lbl_8056384C, lbl_80563834, lbl_80563830, lbl_80563834);
-    drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, lbl_80563830, lbl_80563834);
+    drawTextLine(s, a[3], 0xFF000000, 12, lbl_8056384C + ((float *) a)[5], y - lbl_8056384C, lbl_80563834, menuTextZero, lbl_80563834);
+    drawTextLine(s, a[3], -1, 12, ((float *) a)[5], y, lbl_80563834, menuTextZero, lbl_80563834);
   }
   y -= lbl_80563850;
   strcpy(text, split);
@@ -463,8 +463,8 @@ void fn_8024590C(int *a, int *b)
     {
       split = (line + j) - 1;
     }
-    drawTextLine(line, a[3], 0xFF000000, 12, shadow + ((float *) a)[5], y - shadow, lbl_80563858, lbl_80563830, lbl_80563834);
-    drawTextLine(line, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, lbl_80563830, lbl_80563834);
+    drawTextLine(line, a[3], 0xFF000000, 12, shadow + ((float *) a)[5], y - shadow, lbl_80563858, menuTextZero, lbl_80563834);
+    drawTextLine(line, a[3], -1, 12, ((float *) a)[5], y, lbl_80563858, menuTextZero, lbl_80563834);
     if (save == 0)
     {
       line = split + 1;
@@ -911,7 +911,7 @@ struct BarWidget {
 #define BAR_PIECE_FILL_MID 4
 #define BAR_PIECE_FILL_RIGHT 5
 
-#define BAR_Z lbl_80563830      /* depth the bar quads are drawn at, 0.0f */
+#define BAR_Z menuTextZero      /* depth the bar quads are drawn at, 0.0f */
 #define BAR_TEX_V lbl_80563834  /* whole height of a piece's texture, 1.0f */
 #define BAR_HALF lbl_80563844   /* 0.5f, for centring */
 

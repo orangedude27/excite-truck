@@ -5,7 +5,7 @@ __declspec(section ".sdata") extern char lbl_8055F238[];
 extern char lbl_80498890[];
 extern char lbl_80342FD0[];
 extern char lbl_80342FEC[];
-extern float lbl_80563830;
+extern float menuTextZero;
 extern unsigned int lbl_8055F240;
 extern void *gSaveInterface;
 extern void fn_8000D838(void *);
@@ -17,7 +17,7 @@ void fn_8024512C(void) {
     base = lbl_80498890;
     fn_8000D838(lbl_8055F238);
     obj = base + 0x20;
-    *(float *)(obj + 0x18) = lbl_80563830;
+    *(float *)(obj + 0x18) = menuTextZero;
     *(int *)(base + 0x0) = 0;
     *(int *)(base + 0x8) = 0;
     *(int *)(base + 0x4) = 0x7B;
