@@ -312,7 +312,7 @@ void fn_801B49C8(void *stateMachine) {
 extern int fn_801B4B44(char *);
 extern void fn_801B4C9C(int, int);
 extern void getReplayFrameAt();
-extern void fn_801B4C60();
+extern void getNextReplayFrame();
 extern float fn_801B4D10(int, int);
 
 /* One slot of the FramePool ring the replay queue records into (the
@@ -345,7 +345,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
     if (fn_801B4C1C((int)queue, tick) != 0) {
         *outNext = *outCurrent;
     } else {
-        frame = ((volatile ReplayFrame *(*)(void *, int))fn_801B4C60)(queue, frameIndex);
+        frame = ((volatile ReplayFrame *(*)(void *, int))getNextReplayFrame)(queue, frameIndex);
         dataOffset = frame->dataOfs;
         memoryPool = *(void **)((char *)queue + 4);
         *outNext = (void *)((F801B49D4 *)memoryPool)->f1(dataOffset, 0x2200);
@@ -367,7 +367,7 @@ extern "C" void releaseReplayFrameData(int queue, int tick) {
     dataOfs = frame->dataOfs;
     memory = *(F801B4AC4 **)(queue + 4);
     memory->f3(dataOfs);
-    frame = ((volatile ReplayFrame *(*)(int, int))fn_801B4C60)(queue, index);
+    frame = ((volatile ReplayFrame *(*)(int, int))getNextReplayFrame)(queue, index);
     dataOfs = frame->dataOfs;
     memory = *(F801B4AC4 **)(queue + 4);
     memory->f3(dataOfs);
@@ -405,7 +405,7 @@ void getReplayFrameAt(int queue, int index) {
     fn_801B479C(queue + 4, index);
 }
 
-void fn_801B4C60(int queue, int index) {
+void getNextReplayFrame(int queue, int index) {
     /* Pick the replay frame after index by stepping the queue's cursor at +4 forward and indexing the FramePool; callers use the returned pointer. */
     fn_801B479C(queue + 4, fn_801B47BC(queue + 4, index));
 }
