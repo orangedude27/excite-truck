@@ -1221,7 +1221,7 @@ extern "C" void fn_801465C8(void *);
 extern "C" void releaseNamedItemTable(void *);
 extern "C" void releaseOverlayLayoutNamedItemTable(void *);
 extern "C" void releaseGartItemTable(void *);
-extern "C" void fn_801467AC(void *);
+extern "C" void destroyOverlayCacheTable(void *);
 extern "C" void freeArrayWithCallback(s32, void *);
 
 extern "C" void *fn_80146490(void *obj) {
@@ -1258,7 +1258,7 @@ extern "C" void *fn_80146490(void *obj) {
         releaseNamedItemTable((u8 *)obj + 0x2C);
         releaseOverlayLayoutNamedItemTable((u8 *)obj + 0x30);
         releaseGartItemTable((u8 *)obj + 0x34);
-        fn_801467AC((u8 *)obj + 0x3C);
+        destroyOverlayCacheTable((u8 *)obj + 0x3C);
         if (shouldDelete > 0) {
             fn_80128668(obj);
         }
@@ -1364,7 +1364,7 @@ extern "C" void fn_801465C8(void *slot) {
 /* Releases an array-holding object stored in *slot: destroys its array at +0xC
    with __dt__24J3DUMtxAnmCacheTableBaseFv_8014641C via freeArrayWithCallback, clears the
    object's fields, frees the object, and leaves the slot empty. */
-extern "C" void fn_801467AC(void *slot) {
+extern "C" void destroyOverlayCacheTable(void *slot) {
     void *object = *(void **)slot;
     if (object != 0) {
         if (object != 0) {
