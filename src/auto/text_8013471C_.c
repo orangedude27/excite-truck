@@ -192,7 +192,7 @@ extern void fn_80160AE4(void);
 extern void fn_8015F558(void);
 extern void fn_8013A1EC(void);
 extern void fn_8013B56C(void);
-extern void fn_80166814(void);
+extern void shutdownAutomationSystem(void);
 extern void fn_801378D0(void);
 extern void __AXDSPInitCallback_80134770(void);
 #pragma scheduling invalid_target
@@ -208,7 +208,7 @@ extern void __AXDSPInitCallback_80134770(void);
     fn_8015F558();
     fn_8013A1EC();
     fn_8013B56C();
-    fn_80166814();
+    shutdownAutomationSystem();
     slotPtr = aiCarInfoSlots;
     slotIndex = 0;
     nullValue = 0;
