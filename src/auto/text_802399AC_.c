@@ -1311,7 +1311,7 @@ extern "C" void updateRaceMusicOption(void *widget) {
     *(unsigned char *)((char *)widget + 0x20) = hasSongs;
 }
 #pragma cplusplus reset
-extern s32 lbl_80341228[];
+extern s32 keyRaceMusic[];
 #pragma pop
 #pragma push
 #pragma scheduling invalid_target
@@ -1328,7 +1328,7 @@ void drawRaceMusicOptionCaption(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = getLocalizedText(&lbl_80341228[0]);
+    labelText = getLocalizedText(&keyRaceMusic[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
