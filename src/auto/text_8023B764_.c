@@ -16,7 +16,7 @@ extern void fn_80137C80(s32);
 extern void fn_80137C78(s32);
 
 extern void fn_802411C8(void);
-extern int fn_8023FF1C(int);
+extern int MRoll_SelectTrucks(int);
 extern void MSingle_RefreshDrivers(void);
 extern void MSingle_DoEvent(int, int, int, int, int);
 extern void fn_8001EFC8(void);
@@ -217,7 +217,7 @@ void MSingle_RefreshDrivers(void) {
 }
 
 #pragma dont_inline on
-/* Runs the multiplayer event selection and race loop: repeatedly prompts for an event (MEvent_SelectMultiplayer), runs truck selection (fn_8023FF1C), and if not canceled refreshes driver slots and executes the event (MSingle_DoEvent). */
+/* Runs the multiplayer event selection and race loop: repeatedly prompts for an event (MEvent_SelectMultiplayer), runs truck selection (MRoll_SelectTrucks), and if not canceled refreshes driver slots and executes the event (MSingle_DoEvent). */
 void runMultiplayerEventLoop(void) {
     s32 cupIndex;
     s32 eventIndex;
@@ -229,7 +229,7 @@ void runMultiplayerEventLoop(void) {
     goto select_event;
 run_event:
     fn_802411C8();
-    if (fn_8023FF1C(1) != 1) {
+    if (MRoll_SelectTrucks(1) != 1) {
         MSingle_RefreshDrivers();
         MSingle_DoEvent(cupIndex, eventIndex, 0, mirrorMode, 0);
         fn_8001EFC8();
@@ -319,7 +319,7 @@ void fn_8023BE38(int unused, int runMultiplayerLoop) {
     if (runMultiplayerLoop != 0) {
         runMultiplayerEventLoop();
     } else {
-        while (fn_8023FF1C(runMultiplayerLoop) != 1) {
+        while (MRoll_SelectTrucks(runMultiplayerLoop) != 1) {
             MSingle_RefreshDrivers();
             fn_8023B5E0();
         }

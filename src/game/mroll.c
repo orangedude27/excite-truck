@@ -285,7 +285,7 @@ struct MRollDialogCfg {
     s32 w[5];
 };
 
-extern "C" s32 fn_8023FF1C(s32 arg0) {
+extern "C" s32 MRoll_SelectTrucks(s32 arg0) {
     MRollJoinLeaveWidget widget;
     register char *strings = lbl_803422C0;
     MRollFocusEntry *focii;
@@ -443,7 +443,7 @@ s32 fn_802407F0(s32 object, s32 deleteFlag) {
 
 /* One player's record (truck) choice, built by MRollRecordOption_constructor and destroyed by MRollRecordOption_deletingDestructor.
    Vtable sMRollRecordOptionVtable sits at +0xC (the shared base covers +0x00..+0x0B: u8 flag,
-   s32 id = -1, u8 active).  fn_8023FF1C places two of them, one per player slot
+   s32 id = -1, u8 active).  MRoll_SelectTrucks places two of them, one per player slot
    in g_MRollPlayerSlots (gMRollPlayerSlots). */
 typedef struct MRollRecordOption {
     u8 base[0xC];        /* +0x00: shared non-virtual base */
