@@ -57,7 +57,7 @@ void *fn_8027C258(void *, long);
 long *fn_8027C26C(void *, const char *);
 long isCareerPathCleared(void *);
 long *findContestEvent(long, long);
-long fn_8027C8B0(void);
+long careerEventPathHandler(void);
 void Abend_Panic(char *, long);
 extern unsigned char gEventPathInitialized;
 long isDirectToTrackOptionSet(void);
@@ -1473,7 +1473,7 @@ long fn_8027C850(void *arg0) {
 #pragma pop
 /* Career-path branch handler for dispatchContestEventByName: a constant "return true" predicate
    (the challenge-path handler fn_8027CB20 behaves the same). */
-long fn_8027C8B0(void) { return 1; }
+long careerEventPathHandler(void) { return 1; }
 
 extern void boundedSprintf(void *, int, const char *, ...);
 #pragma cplusplus on
@@ -1590,7 +1590,7 @@ long fn_8027CAB4(void *event) {
 }
 
 /* Challenge-path branch handler for dispatchContestEventByName: a constant "return true" predicate,
- * paired with the identically behaving career handler fn_8027C8B0. */
+ * paired with the identically behaving career handler careerEventPathHandler. */
 long fn_8027CB20(void) { return 1; }
 
 #pragma cplusplus on
@@ -1759,7 +1759,7 @@ long dispatchContestEventByName(long contestName) {
     long pathType = *findContestEvent(gEventPathOracle, contestName);
     switch (pathType) {
     case 0:
-        return ((long (*)(void))fn_8027C8B0)();
+        return ((long (*)(void))careerEventPathHandler)();
     case 1:
         return ((long (*)(void))fn_8027CB20)();
     default:
