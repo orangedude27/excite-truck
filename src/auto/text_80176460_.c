@@ -450,19 +450,21 @@ int fn_80176F9C(void) {
     return mode != FADE_MODE_IDLE && mode != FADE_MODE_DONE;
 }
 #pragma scheduling on
-/* Request the AX DSP fade/init transition: if already in state 3 run the completion
- * callback immediately, otherwise arm state 2 with the pending callback and timing
- * fields, trigger DSP init, then run the common update step. */
+/* Start the physics fade-out: if the fader has already finished, apply the
+ * pending command at once; otherwise arm it with fn_80176F28 as its done
+ * handler, ramp alpha up from 0 with 7 ticks held at the end, and ask the AX
+ * DSP for its init callback.  Then tell the sound driver the transition has
+ * started. */
 void startPhysicsFadeOut(void) {
-    if (*(s32 *)(lbl_80430558 + 0xC) == 3) {
+    if (((FadeState *)sFadeState)->mode == FADE_MODE_DONE) {
         fn_80176F28();
     } else {
-        *(volatile void **)(lbl_80430558 + 0x10) = (void *)fn_80176F28;
-        *(volatile s32 *)(lbl_80430558 + 0xC) = 2;
-        *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176F28);
-        *(s32 *)lbl_80430558 = gFrameCount;
-        *(s32 *)(lbl_80430558 + 8) = 7;
-        *(u8 *)(lbl_80430558 + 0x14) = 0;
+        *(volatile void **)(sFadeState + 0x10) = (void *)fn_80176F28;
+        *(volatile s32 *)(sFadeState + 0xC) = FADE_MODE_OUT;
+        *(s32 *)(sFadeState + 4) = KERNEL_GetTimeMs((void *)fn_80176F28);
+        *(s32 *)sFadeState = gFrameCount;
+        *(s32 *)(sFadeState + 8) = 7;
+        *(u8 *)(sFadeState + 0x14) = 0;
         __AXDSPInitCallback_801769E0();
     }
     Sound_start();
