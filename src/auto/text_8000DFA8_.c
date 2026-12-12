@@ -1045,7 +1045,7 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 #pragma push
 #pragma processor 750
 #pragma paired_single off
-s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
+/* Scaled text width in fixed units: measure text at scale 1.0, multiply by scaleValue, divide by gUiTextScaleDivisor. */ s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
     /* Return a scaled text width in fixed units: measure text with the default UI font and scale factor 1.0, multiply by scaleValue, and divide by gUiTextScaleDivisor. */
     f32 defaultScale = 1.0f;
     return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, defaultScale)) / (f32)gUiTextScaleDivisor);
