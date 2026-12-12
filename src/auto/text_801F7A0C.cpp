@@ -288,7 +288,7 @@ int stricmp(const char *, const char *);
   void Abend_Panic(const char *, ...);
   s32 isDynoNode(void *node);
       void *findNodeByName(void *fn, void *node);
-          void fn_801F96A8(void *node);
+          void findDynoResourceOwner(void *node);
               void *fn_801F93FC(void *node = 0);
         }
 extern "C" void *createDynoObject(void *node, s32 arg);
@@ -1544,7 +1544,7 @@ done:
 }
 
 /* Look up a named "dyno" node: search the owner list via findNodeByName, using the dyno-type predicate isDynoNode, for a node whose name matches `name`. */
-extern "C" void fn_801F96A8(void *name) {
+extern "C" void findDynoResourceOwner(void *name) {
     findNodeByName((void *)isDynoNode, name);
 }
 
@@ -1556,7 +1556,7 @@ extern "C" void findObjectPropertiesNode(void *name) {
 #pragma dont_inline on
 extern "C" void *fn_801F96C8(void *name) {
     /* Look up a named item in the linked list at placedObjectList (next at +0x20);
-       if not found, register the name via fn_801F96A8 and create/append one. */
+       if not found, register the name via findDynoResourceOwner and create/append one. */
 #define namedListHead placedObjectList
     void *node = namedListHead;
     while (node != NULL) {
@@ -1566,7 +1566,7 @@ extern "C" void *fn_801F96C8(void *name) {
         node = *(void **)((char *)node + 0x20);
     }
     if (node == NULL) {
-        fn_801F96A8(name);
+        findDynoResourceOwner(name);
         node = ((void *(*)(void))fn_801F93FC)();
     }
     return node;
