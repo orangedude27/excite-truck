@@ -1453,7 +1453,7 @@ void fn_8024B6A8(void) {
 }
 
 /* Cache the selected entry (from getActiveWindowMenuIndex): store its index, copy up to 0x32 chars of its name into the local buffer at +0x64, and cache its value pointer at +0x98. */
-void fn_8024B6AC(void *arg0) {
+void cacheSelectedMenuEntry(void *arg0) {
     s32 selectedIndex;
     void **entryArray;
     char ch;
@@ -1604,7 +1604,7 @@ void updateWindowMenuGroups(void *windowMenu) {
 
 /* Tail-call the selected-entry cache refresh, forwarding the sound-list object pointer unchanged. */
 void fn_8024B970(void *soundList) {
-    fn_8024B6AC(soundList);
+    cacheSelectedMenuEntry(soundList);
 }
 
 s32 fn_8024B974(void *selector) {
