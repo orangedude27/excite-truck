@@ -507,9 +507,11 @@ extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
 #pragma dont_inline reset
 #pragma scheduling on
 #pragma use_lmw_stmw reset
+/* Fill one 0xC-byte entry of a level's "gart_set" table (buildGartSetTable collects the
+   items named "gart_set", dumpGartSetTable dumps each as "\t%s %s"): the entry's "name" and
+   "resource_name" strings from the level element's properties, then the gArt resource
+   ArtSetGet loads for that name - the name is still in r3 from the call above. */
 extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
-    /* One 0xC-byte entry of a level's "gart_set" table (buildGartSetTable collects the
-       items named "gart_set", dumpGartSetTable dumps each as "\t%s %s"). */
     struct GArtSetEntry {
         const char *name;         /* +0x00 "name" */
         const char *resourceName; /* +0x04 "resource_name" */
@@ -522,9 +524,6 @@ extern "C" void fillGartSetEntry(void *outEntry, void *propertySource) {
         virtual void f2();
         virtual const char *getString(const char *); /* vtable slot 0x14: string property */
     };
-    /* FillGArtSetEntry: one "gart_set" entry from a level element - its "name" and
-       "resource_name" strings and the gArt resource loaded for that name (the name
-       is still in r3 for ArtSetGet, which looks a resource up by name). */
     GArtSetEntry *entry = (GArtSetEntry *)outEntry;
     PropertySet *props = (PropertySet *)propertySource;
     entry->name = props->getString(sPropName);
