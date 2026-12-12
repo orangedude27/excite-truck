@@ -84,7 +84,7 @@ void *fn_8012A260(void *pool, s32 deleteFlag) {
 
     if (pool != 0) {
         struct Pool *fields = (struct Pool *)pool;
-        fields->vtable = (void **)sPoolVtable;
+        fields->vtable = (void **)objectPoolVtable;
         if (fields->userBuffer == 0) {
             freeBuffer((s32)fields->buffer);
         }
