@@ -224,7 +224,7 @@ void fn_80291AC8(void) {
  * view matrix into the shared scratch at gSunFlareEffect (using depth), test the
  * projected point against the viewport, queue it for drawing, and record the
  * on-screen result as a byte flag in the scratch. */
-void fn_80291B14(void *worldPos, float depth)
+void projectSunFlarePoint(void *worldPos, float depth)
 {
   int ignored;
   signed char visible;
@@ -575,7 +575,7 @@ check:
         flarePos[1] = base[10] + deltaY;
         flarePos[2] = base[11] + deltaZ;
         dt = fn_80291784(deltaZ, deltaY, newX, deltaX);
-        fn_80291B14((float *)flarePos, dt);
+        projectSunFlarePoint((float *)flarePos, dt);
         fn_80291B9C(&gFlareTable, (float *)flarePos, dt);
     }
 }
