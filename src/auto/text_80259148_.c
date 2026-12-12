@@ -31,7 +31,7 @@ static inline int IsLowAndFlagged_(void *obj) {
 }
 extern void *fn_80258354(void);
 extern int lbl_80344DE0[];
-extern void *lbl_8055F394;
+extern void *achievementBanner;
 extern int MRModel_ReleaseModel(int);
 extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
@@ -55,10 +55,10 @@ extern "C" void registerAchievementSounds(void) {
         virtual void apply(void *, void *, int);
     };
     Obj *obj = (Obj *)fn_80258354();
-    lbl_8055F394 = obj;
+    achievementBanner = obj;
     obj->apply("achieve_enter\0\0", "a_achieve.sfx\0\0", 0);
-    ((Obj *)lbl_8055F394)->apply("achieve_trophy\0", "a_trophy1.sfx\0\0", 0);
-    ((Obj *)lbl_8055F394)->apply("achieve_tally\0\0", "a_tally.sfx\0\0\0\0", 1);
+    ((Obj *)achievementBanner)->apply("achieve_trophy\0", "a_trophy1.sfx\0\0", 0);
+    ((Obj *)achievementBanner)->apply("achieve_tally\0\0", "a_tally.sfx\0\0\0\0", 1);
 }
 #pragma pop
 
@@ -66,15 +66,15 @@ extern "C" void registerAchievementSounds(void) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void fn_802591D8(void) {
-    /* RealName: DestroyAchievementBannerSingleton (destroys the global banner object at lbl_8055F394 and clears it). */
+    /* RealName: DestroyAchievementBannerSingleton (destroys the global banner object at achievementBanner and clears it). */
     class AchievementBanner {
     public:
         virtual void destroy(int);
     };
-    if (lbl_8055F394 != 0) {
-        ((AchievementBanner*)lbl_8055F394)->destroy(1);
+    if (achievementBanner != 0) {
+        ((AchievementBanner*)achievementBanner)->destroy(1);
     }
-    lbl_8055F394 = 0;
+    achievementBanner = 0;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -948,7 +948,7 @@ void fn_8025A204(void) {
         s = state.selected;
         state.dialog = 1;
         if (n != s) {
-            ((void (*)(void *, void *))(*(void ***)lbl_8055F394)[14])(lbl_8055F394, lbl_80344DE0);
+            ((void (*)(void *, void *))(*(void ***)achievementBanner)[14])(achievementBanner, lbl_80344DE0);
             fn_8025978C((void **)&text);
         }
         index++;
@@ -1734,7 +1734,7 @@ typedef struct AchievementRow {
 extern char lbl_80344E20[];
 #pragma cplusplus on
 /* Reset an achievements-display row to its start value: refresh the progress, goal and rank text, clear counting state, restart the tally banner and hide the result HUD groups. */ extern "C" void resetAchievementRow(void *arg0) {
-    // The "achieve tally" banner of the results/pause screen (lbl_8055F394);
+    // The "achieve tally" banner of the results/pause screen (achievementBanner);
     // slots 12 and 14 are the ones updateAchievementRow uses as show() and setProgress().
     class AchievementBanner {
     public:
@@ -1847,8 +1847,8 @@ name_done:
     if (row->flagC4 != 0) {
         // restart the tally banner ("achieve_tally", the same name updateAchievementRow
         // fills in) from zero progress and show it again
-        ((AchievementBanner *)lbl_8055F394)->setProgress(lbl_80344E20, lbl_80563AE4);
-        ((AchievementBanner *)lbl_8055F394)->show(lbl_80344E20);
+        ((AchievementBanner *)achievementBanner)->setProgress(lbl_80344E20, lbl_80563AE4);
+        ((AchievementBanner *)achievementBanner)->show(lbl_80344E20);
     }
     hideActiveWindowGroup(0x10);  // fade the next-threshold and goal-reached elements out
     hideActiveWindowGroup(0xD);
@@ -1942,12 +1942,12 @@ shown_done:;
         float limit = lbl_8055F3A4;
         amount = lbl_80563AE0;
         amount = amount < limit ? amount : limit;
-        ((AchievementBanner *)lbl_8055F394)->setProgress(ctx + 0x40, amount);
+        ((AchievementBanner *)achievementBanner)->setProgress(ctx + 0x40, amount);
     } else if (wasDone) {
         // Just reached the goal: close the banner and play the result jingle.
-        ((AchievementBanner *)lbl_8055F394)->finish(ctx + 0x40);
+        ((AchievementBanner *)achievementBanner)->finish(ctx + 0x40);
         if (row->flagC4 && row->flagC5) {
-            ((AchievementBanner *)lbl_8055F394)->show(ctx + 0x20);
+            ((AchievementBanner *)achievementBanner)->show(ctx + 0x20);
             showActiveWindowGroup(0x10);
             row->timer = lbl_80563AE4;
         }
@@ -2199,7 +2199,7 @@ extern int MRModel_ReleaseModel(int);
 extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80344DE0[];
-extern void *lbl_8055F394;
+extern void *achievementBanner;
 extern int lbl_80345158;
 extern float lbl_80563AE4;
 extern float lbl_8055F3A4;
