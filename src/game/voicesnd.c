@@ -33,7 +33,7 @@ extern void VoiceMixer_clearSlot(void *, int, int);
 extern int lbl_8055EE0C;
 extern void *lbl_8055EE10;
 extern char lbl_8033C35C[];
-extern char lbl_8033C338[];
+extern char sDefaultVoiceEntry[];
 extern int stricmp(const char *, const char *);
 extern char lbl_8033C368[];
 extern char voiceEntryTable[];
@@ -87,7 +87,7 @@ void *voiceSndFindEntryByName(void *name) {
         entry += 0x24;
         index++;
     }
-    return lbl_8033C338;
+    return sDefaultVoiceEntry;
 }
 #pragma scheduling on
 #pragma dont_inline reset
