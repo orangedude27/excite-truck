@@ -320,22 +320,22 @@ void fn_8023CC84(char *arg0) {
 extern "C" void fn_80128668(void *);
 #define freeCppObject fn_80128668   /* release a C++ "new" object (operator delete) via MemFreeRing */
 /* Deleting destructor for the sound-options panel: install the panel vtable, destroy the owned widget via its virtual destroy(1), clear its pointer, and free the panel when shouldDelete > 0. */
-extern "C" void *deleteSoundOptionsPanel(void *soundOptionsPanel, s32 shouldDelete) {
+/* Deleting destructor for the sound-options panel: install the panel vtable, destroy the owned widget via its virtual destroy(1), clear its pointer, and free the panel when freeFlag > 0. */ extern "C" void *deleteSoundOptionsPanel(void *panel, s32 freeFlag) {
     struct WidgetVTable {
         virtual void destroy(s32);
     };
-    if (soundOptionsPanel != NULL) {
-        void *ownedWidget = *(void **)((u8 *)soundOptionsPanel + 0x38);
-        *(void **)soundOptionsPanel = (void *)gSoundOptionsVTable;
+    if (panel != NULL) {
+        void *ownedWidget = *(void **)((u8 *)panel + 0x38);
+        *(void **)panel = (void *)gSoundOptionsVTable;
         if (ownedWidget != NULL) {
             if (ownedWidget != NULL)
                 ((WidgetVTable *)ownedWidget)->destroy(1);
-            *(void **)((u8 *)soundOptionsPanel + 0x38) = NULL;
+            *(void **)((u8 *)panel + 0x38) = NULL;
         }
-        if (shouldDelete > 0)
-            freeCppObject(soundOptionsPanel);
+        if (freeFlag > 0)
+            freeCppObject(panel);
     }
-    return soundOptionsPanel;
+    return panel;
 }
 #undef freeCppObject
 #pragma scheduling on
