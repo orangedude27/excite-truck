@@ -2822,30 +2822,30 @@ s32 fn_80252238(void *object, s32 inputCode) {
 
 #pragma push
 #pragma opt_common_subs off
-// ChassisList's deleting destructor (vtable sChassisListVtable slot 0, allocation tag "ChassisList").
-// Releases the chassis record array and, when deleteFlags > 0, the list object itself.
-void *destroyChassisList(void *arg0, s32 deleteFlags) {
-    // ChassisList, 0x20 bytes; built by constructChassisList().
+/* Deleting destructor of the chassis record list constructChassisList builds (0x20 bytes):
+ * free the record block, clear the record fields, and free the list object itself when the
+ * deleting flag is set. */
+void *destroyChassisList(void *chassisList, s32 deletingFlag) {
     struct ChassisList {
         void *vptr;       // +0x00 vtable sChassisListVtable
         void *records;    // +0x04 chassis records, 0x48 bytes each
         s32 count;        // +0x08 records in use
         s32 capacity;     // +0x0C records allocated
-        void *allocation; // +0x10 the block the records were allocated in
-    } *list = arg0;
+        void *allocation; // +0x10 block the records were allocated in
+    } *self = chassisList;
 
-    if (arg0 != 0) {
-        if (&list->records != 0) {
-            freeNewArrayBlock((s32)list->allocation); // MemFree(block, "new[]")
-            if (&list->records != 0) {
-                list->records = 0;
-                list->count = 0;
-                list->capacity = 0;
+    if (chassisList != 0) {
+        if (&self->records != 0) { // always true: the record pointer is part of the object
+            freeNewArrayBlock((s32)self->allocation); // MemFree(block, "new[]")
+            if (&self->records != 0) {
+                self->records = 0;
+                self->count = 0;
+                self->capacity = 0;
             }
         }
-        if (deleteFlags > 0) fn_80128668(arg0); // MemFree(object, "new")
+        if (deletingFlag > 0) fn_80128668(chassisList); // MemFree(object, "new")
     }
-    return arg0;
+    return chassisList;
 }
 static inline void boundedStrCopy(char *src, s32 count, char *dst) {
     while ((signed char)(*dst++ = *src++) != 0) {
