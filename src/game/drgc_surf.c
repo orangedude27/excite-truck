@@ -1084,12 +1084,12 @@ void fn_802D5F88(s32 arg0) {
     }
 }
 #pragma pop
-extern void fn_802D0E48(int);
+extern void drSetPassAlphaZState(int);
 /* Draw a CPU-lit surface: set transparent draw state, rebuild its vertex format, switch to opaque state, then submit its prebuilt display list. */
 void fn_802D6170(struct SurfDraw *surface) {
-    fn_802D0E48(0);
+    drSetPassAlphaZState(0);
     drDrawSurfByLayout(surface);
-    fn_802D0E48(1);
+    drSetPassAlphaZState(1);
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 

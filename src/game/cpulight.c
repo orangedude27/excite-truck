@@ -761,7 +761,7 @@ extern void GXLoadPosMtxImm(float (*)[4], unsigned int);
 extern void GXCallDisplayList(void *, unsigned int);
 extern void PSMTXScale(float (*)[4], float, float, float);
 extern int gxAllocDisplayListBuffer();
-extern void fn_802D0E48(int);
+extern void drSetPassAlphaZState(int);
 extern void gxLoadLightPosMtx(int, int);
 extern void fn_802D2F70(int);
 extern void gxLoadTexMtx(void *, int);
@@ -1093,9 +1093,9 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
             return;
         }
         if (lbl_8055FEB0 != 0) {
-            fn_802D0E48(0);
+            drSetPassAlphaZState(0);
             GXCallDisplayList(*(void **)((unsigned char *)state + 0x30), *(unsigned int *)((unsigned char *)state + 0x2C));
-            fn_802D0E48(1);
+            drSetPassAlphaZState(1);
             GXCallDisplayList(*(void **)((unsigned char *)state + 0x30), *(unsigned int *)((unsigned char *)state + 0x2C));
         } else {
             GXCallDisplayList(*(void **)((unsigned char *)state + 0x30), *(unsigned int *)((unsigned char *)state + 0x2C));
