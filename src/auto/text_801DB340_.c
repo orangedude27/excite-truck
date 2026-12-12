@@ -1044,7 +1044,7 @@ extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float
 
 extern int loadTrackGround(void);
 extern int fn_801DCA60(void);
-void flushPendingGroundEntries(void) {
+/* For each queued 0x20-byte slot, recompute the caller's value as its base height plus the three stored layer weights times the live terrainWeights of their layers, and store it through the slot's value pointer. */ void flushPendingGroundEntries(void) {
     /* Write out computed float values for each 0x20-byte entry by combining a base
        value with three indexed terms from terrainWeights. */
     unsigned char *entry = pendingEntries;
