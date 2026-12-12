@@ -3054,33 +3054,36 @@ extern "C" s32 fn_801FBD04(void) {
     return -0xF;
 }
 
-extern "C" s32 getFacingDrawMask(void *object) {
-    /* Check whether object faces the camera (dot of forward vs camera-to-object < 0) and return flags. */
-    s32 isFacingCamera;
-    s32 flags;
-    f32 cameraZ;
-    f32 cameraY;
-    f32 cameraX;
-    f32 objectZ;
-    f32 objectY;
-    f32 objectX;
-    f32 toObject[3];
-    void *camera;
+extern "C" s32 getFacingDrawMask(void *matrix) {
+    /* Facing-test callback installed at +0x38 of a static draw object: compare the
+       placement's direction (+0x18) with its position (+0x24) relative to the
+       camera and return the model draw-group mask for behind (1 | 0x10) or in
+       front (1 | 0x20). */
+    s32 isBehind;
+    s32 drawFlags;
+    f32 camZ;
+    f32 camY;
+    f32 camX;
+    f32 posZ;
+    f32 posY;
+    f32 posX;
+    f32 delta[3];
+    void *cameraMatrix;
 
-    camera = DrawList_getCurrentMatrix();
-    objectX = *(f32 *)((u8 *)object + 0x24);
-    objectY = *(f32 *)((u8 *)object + 0x28);
-    cameraX = *(f32 *)((u8 *)camera + 0x24);
-    objectZ = *(f32 *)((u8 *)object + 0x2C);
-    toObject[0] = objectX - cameraX;
-    cameraY = *(f32 *)((u8 *)camera + 0x28);
-    toObject[1] = objectY - cameraY;
-    cameraZ = *(f32 *)((u8 *)camera + 0x2C);
-    toObject[2] = objectZ - cameraZ;
-    isFacingCamera = PSVECDotProduct(toObject, (const f32 *)((u8 *)object + 0x18)) < gZero;
-    flags = 0x20;
-    if (isFacingCamera) flags = 0x10;
-    return flags | 1;
+    cameraMatrix = DrawList_getCurrentMatrix();
+    posX = *(f32 *)((u8 *)matrix + 0x24);
+    posY = *(f32 *)((u8 *)matrix + 0x28);
+    camX = *(f32 *)((u8 *)cameraMatrix + 0x24);
+    posZ = *(f32 *)((u8 *)matrix + 0x2C);
+    delta[0] = posX - camX;
+    camY = *(f32 *)((u8 *)cameraMatrix + 0x28);
+    delta[1] = posY - camY;
+    camZ = *(f32 *)((u8 *)cameraMatrix + 0x2C);
+    delta[2] = posZ - camZ;
+    isBehind = PSVECDotProduct(delta, (const f32 *)((u8 *)matrix + 0x18)) < gZero;
+    drawFlags = 0x20;
+    if (isBehind) drawFlags = 0x10;
+    return drawFlags | 1;
 }
 
 extern "C" s32 fn_801FBD94(void *object) {
