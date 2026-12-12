@@ -1297,13 +1297,13 @@ extern "C" void fn_801465C8(void *slot) {
    (its member at +0x2C): frees the item block the table's data points into
    (the block starts 0x10 bytes behind it), clears the table's header, frees
    the table itself and leaves the slot empty. */
-extern "C" void releaseNamedItemTable(void *slot) {
-    NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)slot;
+/* Release the name-matched item table an object holds in the slot passed in (its member at +0x2C): free the item block behind table->data, clear the table, free it, and leave the slot empty. */ extern "C" void releaseNamedItemTable(void *tableSlot) {
+    NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)tableSlot;
     if (table != NULL) {
         if (table != NULL) {
-            s32 items = (s32)table->end;
-            if (items != 0) {
-                freeNewArrayBlock(items - 0x10);
+            s32 itemBlock = (s32)table->end;
+            if (itemBlock != 0) {
+                freeNewArrayBlock(itemBlock - 0x10);
             }
             if (table != NULL) {
                 table->data = NULL;
@@ -1312,7 +1312,7 @@ extern "C" void releaseNamedItemTable(void *slot) {
             }
             fn_80128668(table);
         }
-        *(void **)slot = NULL;
+        *(void **)tableSlot = NULL;
     }
 }
 
