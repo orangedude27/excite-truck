@@ -247,7 +247,7 @@ void applyAudioVideoOptions(void *__restrict arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 /* Applies pending audio/video option changes, commits display and sound modes, and shows or hides UI group 0x1E based on the Erase Data widget state. */
-extern "C" s32 fn_80239EF0(void) {
+extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
     class UIOptionsWidget {
     public:
         virtual s32 f0(s32 *);
