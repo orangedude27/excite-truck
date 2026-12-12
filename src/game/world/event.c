@@ -36,7 +36,9 @@ void Abend_Panic(const char *, ...);
 extern char sUninstallHandlerNotFoundMsg[];
 #pragma scheduling invalid_target
 /* Removes a handler from the event registry (18 event types x 4 slots);
-   panics with a "Can't find handler!" message if it was not registered. */ void EventUnInstallHandler(unsigned int handler) {
+/* Unregisters a handler from the 18-type x 4-slot event registry (gEventHandlers);
+   panics with a "Can't find handler!" message if the handler was not registered. */
+void EventUnInstallHandler(unsigned int handler) {
     unsigned int *row = (unsigned int *)gEventHandlers;
     unsigned int *slot;
     int found = 0;
