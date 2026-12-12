@@ -629,7 +629,7 @@ void registerResourceObject(int object) {
 #pragma cplusplus on
 /* qsort comparator: order records by the "display_order" attribute (default 99)
    of the child object at +0x80, read through virtual slot 6. */
-extern "C" int compareDisplayOrder(void *__restrict lhs, void *rhs) {
+/* qsort comparator: order records by their child's display_order attribute (default 99). */ extern "C" int compareDisplayOrder(void *__restrict lhs, void *rhs) {
     struct DisplayOrderProvider {
         virtual int f0();
         virtual int f1();
