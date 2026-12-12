@@ -1031,9 +1031,9 @@ int updateResultsOverlay(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int handleGlobalKeyInput(int keyCode) {
+/* Handles a global key press when the overlay is active and no blocking state is set. */ int handleGlobalKeyInput(int keyCode) {
     /* Handles specific key presses when enabled and no blocking state is active. */
-    int handled;
+    int isHandled;
     if (lbl_8055D644) {
         if (!lbl_8055D645 && !getOverlayFadeValue() && !getInputNibble()) {
             switch (keyCode) {
@@ -1045,11 +1045,11 @@ int handleGlobalKeyInput(int keyCode) {
                     break;
             }
         }
-        handled = 1;
+        isHandled = 1;
     } else {
-        handled = 0;
+        isHandled = 0;
     }
-    return handled;
+    return isHandled;
 }
 
 #pragma cplusplus on
