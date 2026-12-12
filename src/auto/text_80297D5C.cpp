@@ -570,7 +570,7 @@ extern "C" void fn_80298A48(void) {
 }
 
 extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
-    /* Deleting destructor of the note-track effect system (gEffectSystem): release the FX
+    /* Deleting destructor of the note-track effect system object: release the FX
        sequence at +8, the engine-fire particle effect at +4 and the per-track entry table at
        +0 (whose data sits 0x10 past the array-block header), then free the object itself. */
     if (self != 0) {
