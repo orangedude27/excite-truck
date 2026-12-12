@@ -15,7 +15,7 @@ extern int stricmp(const char *, const char *);
 extern int getVehicleByIndex(int);
 extern void *sVehicleSlotTable;
 extern char lbl_802FCEA8[];
-extern void *lbl_8055D538;
+extern void *sDriverValueFile;
 extern int getValueFile(void *);
 extern int operatorNewArray(int, void *);
 extern void buildDriverVehicleTables(void);
@@ -35,7 +35,7 @@ void initDriverVehicleData(void) {
     #define sRecordCount      gBaseEntryCount  /* registered base-table record count */
     int slotIndex;
 
-    lbl_8055D538 = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" driver value file */
+    sDriverValueFile = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" driver value file */
     sDriverList = (void *)operatorNewArray(0x11F8, &lbl_802FCEA8[0x18]);  /* "DriverInfoList" */
     gVehicleInfoList = (void *)operatorNewArray(0x20D0, &lbl_802FCEA8[0x28]); /* "VehicleInfoList" */
     buildDriverVehicleTables();
@@ -55,9 +55,9 @@ void initDriverVehicleData(void) {
 #pragma scheduling reset
 /* Resets/tears down the global object state used by this subsystem: clears
  * counters/handles, frees the primary buffers (gVehicleInfoList, sDriverInfoList),
- * and destroys the two auxiliary objects (lbl_8055D538, lbl_8055D53C) if set. */
+ * and destroys the two auxiliary objects (sDriverValueFile, lbl_8055D53C) if set. */
 void shutdownDriverVehicleTables(void) {
-    extern void *lbl_8055D538;
+    extern void *sDriverValueFile;
     extern void *lbl_8055D53C;
     gVehicleInfoCount = 0;
     freeNewArrayBlock(gVehicleInfoList);
@@ -65,9 +65,9 @@ void shutdownDriverVehicleTables(void) {
     sDriverInfoCount = 0;
     freeNewArrayBlock(sDriverInfoList);
     sDriverInfoList = 0;
-    if (lbl_8055D538) {
-        ((void (*)(void *))releaseValueFile)(lbl_8055D538);
-        lbl_8055D538 = 0;
+    if (sDriverValueFile) {
+        ((void (*)(void *))releaseValueFile)(sDriverValueFile);
+        sDriverValueFile = 0;
     }
     if (lbl_8055D53C) {
         ((void (*)(void *))releaseValueFile)(lbl_8055D53C);
@@ -459,7 +459,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
     return record;
 }
 
-extern void *lbl_8055D538;
+extern void *sDriverValueFile;
 extern void *lbl_8055D53C;
 extern char lbl_802FCEEC[];
 extern void loadCarClassObjects(void);
@@ -481,7 +481,7 @@ extern void Abend_Panic(const char *, ...);
     loadCarClassObjects();
     sDriverInfoCount = 0;
     gVehicleInfoCount = 0;
-    if (lbl_8055D538 != 0) registerDriversAndVehicles(lbl_8055D538);
+    if (sDriverValueFile != 0) registerDriversAndVehicles(sDriverValueFile);
     if (lbl_8055D53C != 0) registerDriversAndVehicles(lbl_8055D53C);
     if (gVehicleInfoCount == 0) Abend_Panic(lbl_802FCEEC);
     for (driverIndex = 0, driverOffset = 0; driverIndex < (int)sDriverInfoCount; driverOffset += 0x5C, driverIndex++) {
