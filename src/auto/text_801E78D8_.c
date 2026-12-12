@@ -984,7 +984,7 @@ float getPlayerNearPlane(long playerIndex) {
 
 /* Returns the float at +0x50 of a player's 0xE0-byte config record; a negative
  * index selects the current player. */
-float fn_801E8894(long playerIndex) {
+float getPlayerFarPlane(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
 #define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;

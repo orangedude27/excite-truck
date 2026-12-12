@@ -17,7 +17,7 @@ extern f32 fixedFarPlane;
 extern f32 lbl_80562E48;
 extern f32 lbl_80562E4C;
 extern f32 getPlayerNearPlane(void);
-extern f32 fn_801E8894(s32);
+extern f32 getPlayerFarPlane(s32);
 extern int setCameraProjection(f32, f32, f32);
 extern f32 lbl_80562E58;
 extern f32 lbl_80562E5C;
@@ -42,7 +42,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
     f32 nearPlane;
     if ((u8)gFixedViewMode == 0) {
         nearPlane = getPlayerNearPlane();
-        setCameraProjection(nearPlane, fn_801E8894(playerIndex), fov);
+        setCameraProjection(nearPlane, getPlayerFarPlane(playerIndex), fov);
         return;
     }
     setCameraProjection(fixedNearPlane, fixedFarPlane, gCachedFovRadians);
@@ -52,7 +52,7 @@ void fn_801EA28C(s32 playerIndex, f32 fov) {
     /* Refresh the projection/view parameters from the player's stored near/far
      * planes (config +0x4C/+0x50) and the supplied FOV value. */
     f32 nearPlane = getPlayerNearPlane();
-    f32 farPlane = fn_801E8894(playerIndex);
+    f32 farPlane = getPlayerFarPlane(playerIndex);
     setCameraProjection(nearPlane, farPlane, fov);
 }
 #pragma dont_inline off
