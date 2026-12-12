@@ -381,7 +381,7 @@ extern "C" f32 lbl_80563510;
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void fn_8021D61C(void *);
 extern "C" u8 memoryCardResourceVTable[];
-extern "C" char lbl_8055B87C;
+extern "C" char sUnknownOptionText;
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void drawFormattedText(s32, s32, s32, s32, s32, s32);
 extern "C" u8 columnWidgetVTable[];
@@ -3452,7 +3452,7 @@ extern "C" void fn_8021D61C(void *self) {
         strcpy((char *)self + 0x268,
                *(char **)(*(s32 *)((u8 *)self + 0x2B8) + index * 4));
     } else {
-        strcpy((char *)self + 0x268, (char *)&lbl_8055B87C);
+        strcpy((char *)self + 0x268, (char *)&sUnknownOptionText);
     }
     updateWidgetBounds(self);
     if (*(u8 *)((u8 *)self + 0x1A) != 0)
