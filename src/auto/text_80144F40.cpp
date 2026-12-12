@@ -1219,7 +1219,7 @@ extern "C" void releaseValueFile(void * = 0);
 extern "C" void OVEditRemoveLayout(void *);
 extern "C" void fn_80146584(void *);
 extern "C" void fn_801465C8(void *);
-extern "C" void fn_80146638(void *);
+extern "C" void releaseNamedItemTable(void *);
 extern "C" void fn_801466B4(void *);
 extern "C" void fn_80146730(void *);
 extern "C" void fn_801467AC(void *);
@@ -1256,7 +1256,7 @@ extern "C" void *fn_80146490(void *obj) {
         }
         fn_80146584((u8 *)obj + 0x4C);
         fn_801465C8((u8 *)obj + 0x48);
-        fn_80146638((u8 *)obj + 0x2C);
+        releaseNamedItemTable((u8 *)obj + 0x2C);
         fn_801466B4((u8 *)obj + 0x30);
         fn_80146730((u8 *)obj + 0x34);
         fn_801467AC((u8 *)obj + 0x3C);
@@ -1297,7 +1297,7 @@ extern "C" void fn_801465C8(void *slot) {
    (its member at +0x2C): frees the item block the table's data points into
    (the block starts 0x10 bytes behind it), clears the table's header, frees
    the table itself and leaves the slot empty. */
-extern "C" void fn_80146638(void *slot) {
+extern "C" void releaseNamedItemTable(void *slot) {
     NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)slot;
     if (table != NULL) {
         if (table != NULL) {
@@ -2884,7 +2884,7 @@ extern "C" void fn_80148DFC(void *slot) {
      * is given -- the member at +0x14 of the "baseline" object fn_80146C2C builds
      * (its "box_cmd" table), released by that object's destructor destroyBaseline.
      * The record array is the table's "end" field: unlike the tables released by
-     * fn_80146638(), it was allocated whole by operatorNewArray() instead of being
+     * releaseNamedItemTable(), it was allocated whole by operatorNewArray() instead of being
      * carved out of a block with a 0x10-byte header, so it is freed as it stands
      * (freeNewArrayBlock frees an array block).  The table's header is then cleared and
      * the table block itself (from operatorNew) is freed (fn_80128668 frees an
