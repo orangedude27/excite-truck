@@ -71,7 +71,7 @@ extern void Abend_Log(const char *, ...);
 extern void fn_8001D8B4(void *, long);
 extern long fn_8027CEC4(long);
 extern long fn_8027CF3C(long);
-extern long fn_8027CE4C(long);
+extern long dispatchContestEventByName(long);
 extern long getContestGrade(long);
 
 extern char gEventPathGroups[];
@@ -152,7 +152,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         }
         *(long *)(a0 + 0x2C) = getContestGrade((long)name);
         *(char *)(a0 + 0x10) = fn_8027CEC4((long)name);
-        *(char *)(a0 + 0x11) = fn_8027CE4C((long)name);
+        *(char *)(a0 + 0x11) = dispatchContestEventByName((long)name);
         *(char *)(a0 + 0x12) = fn_8027CF3C((long)name);
         res = getContestRecordEntry(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
         if (res != 0) {
@@ -170,7 +170,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
 #pragma cplusplus reset
 #pragma pop
 /* Return the "event_goal" entry's +0x11 flag, which fn_8027AD4C filled from the
- * contest name via fn_8027CE4C (the event-path query result). */
+ * contest name via dispatchContestEventByName (the event-path query result). */
 unsigned char fn_8027AF84(void *entry) {
     return *((unsigned char *)entry + 0x11);
 }
@@ -1471,7 +1471,7 @@ long fn_8027C850(void *arg0) {
         *(char **)((char *)fn_8027C258((void *)gEventPathOracle, index - 1) + 4)));
 }
 #pragma pop
-/* Career-path branch handler for fn_8027CE4C: a constant "return true" predicate
+/* Career-path branch handler for dispatchContestEventByName: a constant "return true" predicate
    (the challenge-path handler fn_8027CB20 behaves the same). */
 long fn_8027C8B0(void) { return 1; }
 
@@ -1589,7 +1589,7 @@ long fn_8027CAB4(void *event) {
     return flag;
 }
 
-/* Challenge-path branch handler for fn_8027CE4C: a constant "return true" predicate,
+/* Challenge-path branch handler for dispatchContestEventByName: a constant "return true" predicate,
  * paired with the identically behaving career handler fn_8027C8B0. */
 long fn_8027CB20(void) { return 1; }
 
@@ -1753,7 +1753,7 @@ __declspec(section ".rodata") extern long sEpChalVal;
 }
 
 #pragma scheduling invalid_target
-long fn_8027CE4C(long contestName) {
+long dispatchContestEventByName(long contestName) {
     /* Look up contestName in the event-path table and dispatch by its path type:
        0 -> career handler, 1 -> challenge handler; unknown types are reported and treated as handled. */
     long pathType = *findContestEvent(gEventPathOracle, contestName);
