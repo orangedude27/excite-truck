@@ -3534,7 +3534,7 @@ int fn_801D83DC(int object, int shouldFree) {
 
 /* One "EmbeddedTrackEffect_ASE" action-sequence cue (its name comes back from
  * fn_801D8504): readEmbeddedTrackEffectAse reads its parameters out of the action-sequence
- * value table, fn_801D8518 starts it and fn_801D8544 fires the effect id once
+ * value table, fn_801D8518 starts it and updateEmbeddedTrackEffectAse fires the effect id once
  * its delay has run out, until its length does. */
 struct EmbeddedTrackEffectAse {
     void *typeInfo; /* 0x00 the class's type/vtable table */
@@ -3558,7 +3558,7 @@ struct EmbeddedTrackEffectAse {
        59.94 ticks per second, then ask that table for the effect its "effect"
        key names (with the length in ticks) and look the name up in the sound
        system's emitter name table -- an unknown name (-1) refuses the cue.
-       The cue is left ready (state 1): fn_801D8518 starts it and fn_801D8544
+       The cue is left ready (state 1): fn_801D8518 starts it and updateEmbeddedTrackEffectAse
        fires that emitter id every frame from the delay until the length ends. */
     /* The action-sequence value table (actseq.val) an element reads itself
      * from; the two leading vtable entries are the destructor pair, so the
@@ -3623,7 +3623,7 @@ extern "C" void appendEventRecord(int, void *, int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801D8544(void *stream) {
+extern "C" void updateEmbeddedTrackEffectAse(void *stream) {
     int data;
     int remaining;
 
