@@ -2179,7 +2179,7 @@ typedef struct StreamPlayer {
     void *tick;         /* 0x00 updateStreamPlayer, called every frame while playing */
     void *field_04;     /* 0x04 */
     void *field_08;     /* 0x08 */
-    void *setVolume;    /* 0x0C fn_80119AB0 */
+    void *setVolume;    /* 0x0C setStreamVolume */
     void *setPan;       /* 0x10 setStreamPan */
     void *setPause;     /* 0x14 setStreamPause */
     void *setPlay;      /* 0x18 setStreamPlay */
@@ -2350,7 +2350,7 @@ s32 applyVoiceSampleRange(void *voices, s32 useMidpoint) {
 }
 
 /* Converts a volume value in 0..0x7FFF to the voice parameter scale and applies it. */
-void fn_80119AB0(void *arg0, s32 arg1) {
+void setStreamVolume(void *arg0, s32 arg1) {
     s32 value = arg1;
     f32 scaled;
     if (value < 0) value = 0;
@@ -2586,7 +2586,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(void **)(ctx + 0x00) = updateStreamPlayer;
     *(void **)(ctx + 0x04) = fn_80119994;
     *(void **)(ctx + 0x08) = fn_8011999C;
-    *(void **)(ctx + 0x0C) = fn_80119AB0;
+    *(void **)(ctx + 0x0C) = setStreamVolume;
     *(void **)(ctx + 0x10) = setStreamPan;
     *(void **)(ctx + 0x14) = setStreamPause;
     *(void **)(ctx + 0x18) = setStreamPlay;
