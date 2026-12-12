@@ -1855,7 +1855,7 @@ extern "C" void fn_801B2910(void) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 /* Resets this object state block and notifies its resource/owner handlers. */
-void fn_801B2BE8(void *obj) {
+void resetDeitySlot(void *obj) {
     s32 increment;
     f32 initial;
     s32 resource;
