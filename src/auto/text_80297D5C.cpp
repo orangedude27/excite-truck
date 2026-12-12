@@ -17,7 +17,7 @@ extern "C" void clearTrackNoteFlags(void *);
 extern "C" int resetBackfireMan(void *);
 extern "C" void clearTorchFireCount(void *);
 extern "C" void fn_80299504(void *);
-extern "C" void fn_802982A8(void *);
+extern "C" void deactivateTexPatternSlots(void *);
 extern "C" void fn_80299988(void);
 extern "C" void fn_8029A114(void *);
 extern "C" void fn_8029A8B8(void *);
@@ -295,7 +295,7 @@ extern "C" void updateEffectSubsystems(void) {
         fn_80299504(gEffectDraw);
     }
     if (gTexPatternSlots != 0) {
-        fn_802982A8(gTexPatternSlots);
+        deactivateTexPatternSlots(gTexPatternSlots);
     }
     if (gRingFireEffects != 0) {
         ((void (*)(void *))fn_80299988)(gRingFireEffects);
@@ -364,7 +364,7 @@ void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void *s
     return self;
 }
 
-extern "C" void fn_802982A8(void *texPattern) {
+extern "C" void deactivateTexPatternSlots(void *texPattern) {
     /* Deactivate all four 0x2C-byte slots of this J2DAnmTexPatternTIMGPointer's
        pool by clearing each slot's active flag byte (at +0x28 + i*0x2C). */
     *(unsigned char *)((unsigned char *)texPattern + 0x28) = 0;
