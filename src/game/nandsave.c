@@ -339,7 +339,7 @@ void rmemcardCorruptReset(void) {
 }
 
 /* Initialize NAND/save subsystem: NAND init, allocator setup, async buffer, callbacks, and handlers. */
-/* Initialize the NAND-save subsystem: bring up NAND (panic on failure), set up the allocator and async buffer, then register the save-pump and reset callbacks. */ void initNandSaveSubsystem(void) {
+/* Initialize the NAND-save subsystem: bring up NAND (panic on failure), set up the allocator and async buffer, then register the save-pump and reset callbacks. */ /* Initialize the NAND-save subsystem: bring up NAND (panic on failure), set up the allocator and async buffer, then register the save-pump and reset callbacks. */ void initNandSaveSubsystem(void) {
     int nandInitResult = NANDInit();
     if (nandInitResult != 0) {
         Abend_Panic(strNandInitFailed, nandInitResult);
