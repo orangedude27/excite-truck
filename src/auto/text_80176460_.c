@@ -36,7 +36,7 @@ extern void fn_801AED68(void);
 extern void fn_801AED5C(void);
 extern s32 isReplayModeActive(void);
 extern void fn_80176A34(s32);
-extern void fn_80176C4C(void);
+extern void applyPendingPhysicsCommand(void);
 extern s32 KERNEL_GetTimeMs();
 extern void completePhysicsFadeOut(void);
 extern void fn_80176DD4(void);
@@ -151,7 +151,7 @@ extern void setSoundGroupVolume(s32, f32);
 extern s32 HomeMenu_isActive(void);
 
 /* Physics module command: lbl_804303D4 is the request requestPhysicsMode files,
- * lbl_804303C8 the one in effect that fn_80176C4C copies it over on the next
+ * lbl_804303C8 the one in effect that applyPendingPhysicsCommand copies it over on the next
  * tick.  The mode to switch to travels in the low byte of the first argument
  * of requestPhysicsMode, the flags in its bits 0x1FF00. */
 typedef struct PhysicsCommand {
@@ -312,7 +312,7 @@ void fn_8017677C(void) {
 /* requestPhysicsMode - files a physics mode change and starts it.  The low byte of
  * `mode` is the mode to switch to and its PHYS_FLAG_MASK bits the flags for
  * the request (PHYS_FLAG_100 is dropped while lbl_8055E3E4 is set).  The
- * request goes into sPendingCommand, which fn_80176C4C takes over on the next
+ * request goes into sPendingCommand, which applyPendingPhysicsCommand takes over on the next
  * tick, and the switch is started: straight through with
  * PHYS_FLAG_APPLY_NOW, otherwise behind a fade - warning first if a fade of
  * the previous mode is still running. */
@@ -821,7 +821,7 @@ s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
 #pragma scheduling on
 #pragma dont_inline on
 /* Promotes the pending PhysicsCommand (sPendingCommand / lbl_804303D4) into the active command slot (lbl_804303C8), resets the pending command to PHYS_MODE_NONE, runs physics world reset (fn_80179320), and advances the physics state machine (sPhysicsState) to state 3. */
-void fn_80176C4C(void) {
+void applyPendingPhysicsCommand(void) {
     if (*(volatile s32 *)sPendingCommand != PHYS_MODE_NONE) {
         ((s32 *)lbl_804303C8)[0] = *(s32 *)sPendingCommand;
         ((s32 *)lbl_804303C8)[1] = ((s32 *)sPendingCommand)[1];
@@ -850,7 +850,7 @@ void fn_80176C4C(void) {
             fn_8017952C();
             break;
         case 2:
-            fn_80176C4C();
+            applyPendingPhysicsCommand();
             break;
         case 3:
             fn_80179110();
@@ -927,7 +927,7 @@ void fn_80176EC0(void) {
     if (isReplayModeActive() == 0) {
         fn_80176A34(0);
     }
-    fn_80176C4C();
+    applyPendingPhysicsCommand();
 }
 
 #pragma scheduling on
