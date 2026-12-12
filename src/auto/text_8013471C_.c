@@ -16,7 +16,7 @@ extern const char lbl_8032BD08[], lbl_8032BCC0[];
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getCurrentModeObject(void);
   extern s32 fn_80134D54(void);
-  extern f32 fn_80134D78(void);
+  extern f32 calcFallbackAiListLength(void);
   extern f32 fn_80134DF8(void);
   extern s32 fn_801769A8(void);
   extern void *fn_80134E90(void);
@@ -453,7 +453,7 @@ s32 fn_80134D54(void) {
 
 /* Number of AI cars in the fn_8013477C table (aiCarInfoSlots); kept in sync by fn_8013477C. */
 #define AI_CAR_COUNT ((s32)aiCarCount)
-/* Layout steps of fn_80134D78 / fn_80134DF8; every one of them holds 4.0f in this build. */
+/* Layout steps of calcFallbackAiListLength / fn_80134DF8; every one of them holds 4.0f in this build. */
 #define LAYOUT_BASE  lbl_80561304 /* the list's own share */
 #define LAYOUT_EXTRA lbl_80560108 /* per unit answered by fn_80134D54 */
 #define LAYOUT_PAIR  lbl_8056010C /* per pair of AI cars */
@@ -463,7 +463,7 @@ s32 fn_80134D54(void) {
    LAYOUT_BASE + LAYOUT_EXTRA * fn_80134D54() + LAYOUT_PAIR * ((carCount + 1) / 2), i.e. one
    share for the list itself plus one for every pair of AI cars.  fn_80134D54 always answers 0,
    and the two integer->float conversions go through the 2^52 / 2^52+2^31 magic doubles. */
-f32 fn_80134D78(void) {
+f32 calcFallbackAiListLength(void) {
     unsigned long countPlusOne;
     s32 carPairs;
     f32 extra;
@@ -483,10 +483,10 @@ f32 fn_80134DF8(void) {
 #pragma dont_inline reset
 
 /* Pick the list length used by fn_80134E34: when the physics command's 0x100 flag is set,
-   use the computed fallback length (fn_80134D78), otherwise the fixed base (fn_80134DF8). */
+   use the computed fallback length (calcFallbackAiListLength), otherwise the fixed base (fn_80134DF8). */
 f32 fn_80134E00(void) {
     if ((fn_801769A8() >> 8) & 1) {
-        return fn_80134D78();
+        return calcFallbackAiListLength();
     }
     return fn_80134DF8();
 }
