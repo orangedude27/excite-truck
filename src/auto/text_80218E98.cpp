@@ -1183,7 +1183,7 @@ struct LayoutEntry {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *constructTextLabel(void *label, LayoutEntry *entry, s32 text, s32 watched) {
+/* Builds a dynamic text label from a menu layout record and initializes its font, text and fit scale. */ extern "C" void *constructTextLabel(void *textLabel, LayoutEntry *entry, s32 textData, s32 watchSource) {
     /* Build one dynamic text label (0x284 bytes) for a layout record: run the
        base widget constructor over the raw object, install this class's
        vtable, then let initArtWidget pick the font and the scale that fits the
@@ -1191,10 +1191,10 @@ extern "C" void *constructTextLabel(void *label, LayoutEntry *entry, s32 text, s
        value (or font file name) the label follows; the factory picks both out
        of the record. */
     constructUiWidgetFromLayout(); /* base constructor; label and entry are still in r3/r4 */
-    *(void **)label = lbl_8033F434;
-    initArtWidget(label, entry->drawKind, text, entry->field9C, watched,
+    *(void **)textLabel = lbl_8033F434;
+    initArtWidget(textLabel, entry->drawKind, textData, entry->field9C, watchSource,
         entry->fieldA0, entry->fieldA4 != 0);
-    return label;
+    return textLabel;
 }
 
 extern "C" s32 fn_80232B70(s32);
