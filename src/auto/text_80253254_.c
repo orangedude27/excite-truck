@@ -1983,7 +1983,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     extern void fn_802C942C(int);
     extern void fn_802C8638(void *);
     extern float GetWheelTireRadius(int);
-    extern void fn_802ABFF8(int, float);
+    extern void beginCarTintDraw(int, float);
     extern void fn_802ABE50(void);
     extern void fn_802AC070(void);
     extern void DrawList_ResetAndBeginMode2(int);
@@ -2020,7 +2020,7 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     adjusted.m[7] *= lbl_80563A10;
     fn_802C8638(&adjusted);
     if (**(unsigned char **)((char *)arg0 + 8)) {
-        if (*(unsigned char *)((char *)arg0 + 0x118)) fn_802ABFF8(arg1, scale);
+        if (*(unsigned char *)((char *)arg0 + 0x118)) beginCarTintDraw(arg1, scale);
         fn_8025419C(*(void **)((char *)arg0 + 8));
         if (*(unsigned char *)((char *)arg0 + 0x118)) { fn_802AC070(); fn_802ABE50(); }
     }
@@ -2114,8 +2114,8 @@ extern u8 setViewRangeEnabled(u8);               /* global scale on/off, returns
 extern s32 setModelColor(s32);             /* model colour, returns old */
 extern void fn_802C2BB8(float *, float *, float *); /* get global scale */
 extern void fn_802C2B78(float, float, float);       /* set global scale */
-extern void fn_802ABFF8(s32, float);     /* draw tinted and scaled */
-extern void fn_802AC070(void);           /* undo fn_802ABFF8 */
+extern void beginCarTintDraw(s32, float);     /* draw tinted and scaled */
+extern void fn_802AC070(void);           /* undo beginCarTintDraw */
 extern void fn_802ABE50(void);
 extern void *memset(void *, int, unsigned long);
 extern u8 sCurrentUiView;      /* which view is being drawn (0 = plain UI) */
@@ -2220,7 +2220,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
     if (model->tinted != 0 &&
         model->stretch == 0) {
         scale = *(float *)(frame + 0x4);
-        fn_802ABFF8(*(s32 *)frame, scale);
+        beginCarTintDraw(*(s32 *)frame, scale);
     }
 
     {
