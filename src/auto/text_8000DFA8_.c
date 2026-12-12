@@ -2461,7 +2461,7 @@ s32 fn_8000E2D8(s32 colorIndex) {
 }
 
 /* HudBar_getColorForPercent: choose the ARGB fill color for a HUD percentage bar (blinking white/red at <=15%, red at <=40%, amber at <=70%, green above 70%). */
-s32 fn_8000E338(s32 percent) {
+s32 hudBarColorForPercent(s32 percent) {
     s32 barColor;
     if (percent <= BAR_BLINK_MAX_PCT) {
         if ((f32)Math_fmod(Game_getTimeSec(), sBlinkPeriodSec) > sBlinkHalfDuty)
@@ -2506,7 +2506,7 @@ int __repair_literal;
     extern f32 getPictureWidth(s32, s32);
     extern f32 fn_80011EC8(s32);
     extern s32 fn_8000E2D8(s32);
-    extern s32 fn_8000E338(s32);
+    extern s32 hudBarColorForPercent(s32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern s32 fn_800122B4(s32, s32);
     extern void drawSolidQuad(s32, f32, f32, f32, f32);
@@ -2573,17 +2573,17 @@ __repair_literal = 1;
                 drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - gUiTextInset, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
-            a = fn_8000E338(*(s32 *)(entry + 0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             break;
         case 7:
-            a = fn_8000E338(*(s32 *)(entry + 0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             q = (f32)*(u32 *)(entry + 0x34) * gHudBarWidth / gFloatHundred;
             drawSolidQuad(lbl_8055D48C, x0 + inset + q, y1 + gHudBarHeight * gFloatHalf, gHudBarWidth - q, gHudBarHeight);
             break;
         case 8:
-            a = fn_8000E338(*(s32 *)(entry + 0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             break;
         case 9:
@@ -2598,7 +2598,7 @@ __repair_literal = 1;
 extern s32 fn_8000DFA8(s32);
 extern s32 fn_8000DFC0(s32);
 extern s32 fn_8000E2D8(s32);
-extern s32 fn_8000E338(s32);
+extern s32 hudBarColorForPercent(s32);
 extern f32 fn_80011DEC(s32);
 extern f32 fn_80011E34(void);
 extern f32 fn_80011EC8(s32);
@@ -2667,16 +2667,16 @@ void fn_8000E874(s32 arg0) {
                 drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
             break;
         case 6:
-            a = fn_8000E338(*(s32 *)(entry+0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
             drawHudBarRow(entry, a, x2, y1);
             break;
         case 7:
-            a = fn_8000E338(*(s32 *)(entry+0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
             drawHudBarRow(entry, a, x2, y1);
             drawSolidQuad(lbl_8055D48C, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
             break;
         case 8:
-            a = fn_8000E338(*(s32 *)(entry+0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
             drawHudBarRow(entry, a, x2 + inset, y1);
             break;
         case 9:
