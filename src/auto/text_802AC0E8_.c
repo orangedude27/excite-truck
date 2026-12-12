@@ -989,22 +989,22 @@ void drawAnimViewerOverlay(void) {
     }
 }
 
-void *createAnimList(void *out, int count) {
-    int *obj;
-    int data;
+/* Build an animation list: 0x10-byte header {entries, 0, count, entries} plus a count*0x74 entry buffer ("anim_list"/"dsa_buf"), then write {header, current time} to outList. */ void *createAnimList(void *outList, int count) {
+    int *header;
+    int entries;
     /* Allocate a 0x10-byte header and a count*0x74 entry buffer (tags "anim_list"/"dsa_buf"),
        store {buffer, 0, count, buffer} in the header, and write {header, 0.0f} to out. */
-    obj = (int *)((void *(*)(int, void *))operatorNew)(0x10, &lbl_80349FA4);
-    if (obj) {
-        data = (int)operatorNewArray(count * 0x74, &lbl_8055CD70);
-        obj[0] = data;
-        obj[2] = count;
-        obj[1] = 0;
-        obj[3] = data;
+    header = (int *)((void *(*)(int, void *))operatorNew)(0x10, &lbl_80349FA4);
+    if (header) {
+        entries = (int)operatorNewArray(count * 0x74, &lbl_8055CD70);
+        header[0] = entries;
+        header[2] = count;
+        header[1] = 0;
+        header[3] = entries;
     }
-    *(int **)out = obj;
-    *(float *)((char *)out + 4) = sCurrentGameTime;
-    return out;
+    *(int **)outList = header;
+    *(float *)((char *)outList + 4) = sCurrentGameTime;
+    return outList;
 }
 
 extern void fn_80128668(void *);
