@@ -4529,7 +4529,7 @@ extern "C" void fn_8021F42C(void *obj) {
    staging record, drop the typed-key history and hand back the dialog result
    -2, which tells the dialog its value changed.  Returns whether a control
    was taken. */
-extern "C" s32 pollKeyBindingPrompt(s32 *result) {
+/* While the key-binding field of constructKeyBindingWidget has its dialog open, take the next control the player triggers: refresh the input state, ask the input bindings for one that is triggered (the poll writes it over the descriptor the staged binding points at), put that control's display name in the staging record, drop the typed-key history and hand back the dialog result -2, which tells the dialog its value changed.  Returns whether a control was taken. */ extern "C" s32 pollKeyBindingPrompt(s32 *dialogResult) {
     KeyPrompt *prompt;
 
     Input_Update(1);
@@ -4537,7 +4537,7 @@ extern "C" s32 pollKeyBindingPrompt(s32 *result) {
     if (Input_NextKey((s32) prompt->binding) != 0) {
         Input_KeyName(prompt->name, 0x18, (s32) prompt->binding);
         KeyHistory_Clear();
-        *result = -2;
+        *dialogResult = -2;
         return 1;
     }
     return 0;
