@@ -4121,7 +4121,7 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
 #pragma pop
 
 /* Invalidate the cached index at +0x18 (set it to -1) so the next check in
-   fn_801D8C1C sees a change and forces a refresh via gForceWeather. */
+   updateLightningLevel sees a change and forces a refresh via gForceWeather. */
 void fn_801D8C0C(void *state) {
     *(int *)((char *)state + 0x18) = -1;
 }
@@ -4140,7 +4140,7 @@ extern void fn_801E1F78(void); /* sets gForceWeather */
  * negative, then truncate) and compare it with the level cached at +0x18.
  * When the level changed, ask for an immediate weather refresh
  * (gForceWeather = 1) and store the new level. */
-void fn_801D8C1C(void *lightning, float value) {
+void updateLightningLevel(void *lightning, float value) {
     float quotient = value / *(float *)((char *)lightning + 0x14); /* step size */
     float rounded;
     int level;
