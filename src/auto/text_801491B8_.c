@@ -700,7 +700,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus on
-extern "C" void refreshSoundDebugState(void *state, const void *owner) {
+/* Refresh the betarace owner's sound-debug state: copy the timing base from the owner's race state, cache the current/maximum frame count from the racer's count provider, then update the sound debug readout. */ extern "C" void refreshSoundDebugState(void *debugState, const void *owner) {
     /* Refresh a betarace debug-state sub-object from its owner: copy the timing
      * base from the owner's +0x68 state, obtain a count via a virtual call on the
      * racer's +0x270 manager, cache it as the current/maximum entry, then hand
@@ -710,16 +710,16 @@ extern "C" void refreshSoundDebugState(void *state, const void *owner) {
         virtual void d1();
         virtual void *getCountSource();
     };
-    void *provider;
-    s32 count;
-    void *timingState = *(void * const *)((const u8 *)owner + 0x68);
-    *(f32 *)((u8 *)state + 0x28) = *(const f32 *)((const u8 *)timingState + 0x8D4);
-    provider = *(void **)((u8 *)getRegisteredObject(*(s32 *)((const u8 *)owner)) + 0x270);
-    provider = ((CountProvider *)provider)->getCountSource();
-    count = *(s32 *)((u8 *)provider + 4);
-    *(s32 *)((u8 *)state + 4) = count;
-    *(s32 *)((u8 *)state + 0x10) = count - 1;
-    updateSoundDebugReadout(state, (void *)owner, count);
+    void *countProvider;
+    s32 frameCount;
+    void *raceState = *(void * const *)((const u8 *)owner + 0x68);
+    *(f32 *)((u8 *)debugState + 0x28) = *(const f32 *)((const u8 *)raceState + 0x8D4);
+    countProvider = *(void **)((u8 *)getRegisteredObject(*(s32 *)((const u8 *)owner)) + 0x270);
+    countProvider = ((CountProvider *)countProvider)->getCountSource();
+    frameCount = *(s32 *)((u8 *)countProvider + 4);
+    *(s32 *)((u8 *)debugState + 4) = frameCount;
+    *(s32 *)((u8 *)debugState + 0x10) = frameCount - 1;
+    updateSoundDebugReadout(debugState, (void *)owner, frameCount);
 }
 #pragma pop
 #pragma dont_inline reset
