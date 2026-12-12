@@ -82,7 +82,7 @@ void fn_802A59E0(void);
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
 void scatterWeatherParticles(s32);
-extern s32 lbl_8055F894, snowModelInstance, lbl_8055F89C;
+extern s32 lbl_8055F894, snowModelInstance, snowQuadTexture;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 MRModel_ReleaseModel(void);
 s32 releaseTextureRef(s32);
@@ -208,7 +208,7 @@ extern "C" void initWeatherResources(void) {
     if (getRecordEntryCount() == 1) fn_802A5384(weatherState);
     registerCarCallback((void *)fn_802A53B0);
     collectMistChildItems();
-    lbl_8055F89C = RegisterTextureByName((char *)stringBase + 0x28, 0);
+    snowQuadTexture = RegisterTextureByName((char *)stringBase + 0x28, 0);
     {
         s32 modelPath = (s32)((char *)stringBase + 0x38);
         struct WeatherParams *params = (struct WeatherParams *)findParamObject(&lbl_8055CBC8);
@@ -222,7 +222,7 @@ void shutdownWeatherResources(void) {
     s32 resource;
     resource = snowModelInstance;
     if (resource != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(resource); snowModelInstance = -1; }
-    releaseTextureRef(lbl_8055F89C);
+    releaseTextureRef(snowQuadTexture);
     fn_802A597C();
     resource = lbl_8055F894;
     if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); lbl_8055F894 = 0; }
@@ -294,7 +294,7 @@ void drawWeatherEffects(void) {
         if (nonnegativeAlpha < 0xFF)
             alpha = nonnegativeAlpha;
 
-        DrawList_setupMode3(lbl_8055F89C);
+        DrawList_setupMode3(snowQuadTexture);
         ((void (*)(f32, f32, f32, f32, s32, s32, s32, s32, s32))drawTexturedScreenQuad)(
             lbl_80564858, lbl_80564858, lbl_8056485C, lbl_8056485C,
             0, 0, sScreenWidth, sScreenHeight,
@@ -358,7 +358,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
         clampedAlpha = scaledAlpha & ((-scaledAlpha & ~scaledAlpha) >> 31);
         if (clampedAlpha < 0xFF)
             alpha = clampedAlpha;
-        DrawList_setupMode3(lbl_8055F89C); /* start a 2D batch on the snowquad.tex texture */
+        DrawList_setupMode3(snowQuadTexture); /* start a 2D batch on the snowquad.tex texture */
         ((DrawTexturedQuad *)drawTexturedScreenQuad)(
             FLOAT_ZERO, FLOAT_ZERO, FLOAT_ONE, FLOAT_ONE,
             0, 0, RENDER_WIDTH, RENDER_HEIGHT,
