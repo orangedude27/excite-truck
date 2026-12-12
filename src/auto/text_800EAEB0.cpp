@@ -15,7 +15,7 @@ extern "C" void *MEMCreateFrmHeapEx(void *, u32, u16);
 #pragma push
 #pragma small_data off
 extern u8 lbl_80322D74[];
-extern u8 lbl_80322D60[];
+extern u8 sndAssertFileStrings[];
 #pragma pop
 extern u8 lbl_80322F38[], lbl_80322F5C[], lbl_80322F68[], lbl_80322F8C[];
 extern u8 lbl_80322F98[], lbl_80322FBC[], lbl_80322FC8[], lbl_80322FEC[];
@@ -825,7 +825,7 @@ bool nw4hbm::snd::detail::FrameHeap::Create(void *buffer, unsigned long size) {
     struct { FrameHeapDestroyListView *p; } headBox;
     FrameHeapDestroyListView *&head = headBox.p;
     if (buffer == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322D60, 0x4B, (const char *)lbl_80322D74);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndAssertFileStrings, 0x4B, (const char *)lbl_80322D74);
     }
     if (state->heap != 0) {
         if (state->heap != 0) {
@@ -910,7 +910,7 @@ struct AssertFile { char name[1]; };
 struct CallbackList { u32 unk[3]; void *head; };
 #pragma push
 #pragma small_data off
-extern u8 lbl_80322D60[];
+extern u8 sndAssertFileStrings[];
 #pragma pop
 extern u8 lbl_80322F38[], lbl_80322F5C[], lbl_80322F68[], lbl_80322F8C[];
 extern u8 lbl_80322F98[], lbl_80322FBC[], lbl_80322FC8[], lbl_80322FEC[];
@@ -969,7 +969,7 @@ extern "C" void fn_800EC1A4(void *arg0) {
         char funcClear[0x24];
         char funcAlloc[0x40];
     };
-    register const struct AssertFileStrings *file = (const struct AssertFileStrings *)lbl_80322D60;
+    register const struct AssertFileStrings *file = (const struct AssertFileStrings *)sndAssertFileStrings;
     FrameHeapDestroyView *state = (FrameHeapDestroyView *)arg0;
     if (state->heap == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(&file->file[0], 0x87, &file->funcClear[0]);
@@ -1044,7 +1044,7 @@ skip_loop:
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80322D60[], lbl_80322DA4[], lbl_8032301C[], lbl_80322FF8[], lbl_80322FBC[], lbl_80322F98[], lbl_80322FEC[], lbl_80322FC8[], lbl_8032304C[], lbl_80323028[];
+extern u8 sndAssertFileStrings[], lbl_80322DA4[], lbl_8032301C[], lbl_80322FF8[], lbl_80322FBC[], lbl_80322F98[], lbl_80322FEC[], lbl_80322FC8[], lbl_8032304C[], lbl_80323028[];
 #pragma pop
 extern "C" void *MEMAllocFromFrmHeapEx(void *, u32, s32);
 extern "C" u32 MEMGetAllocatableSizeForFrmHeapEx(void *, s32);
@@ -1055,7 +1055,7 @@ void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)
     register u32 block;
     register void *list;
     register void *link;
-    register const char *file = (const char *)lbl_80322D60;
+    register const char *file = (const char *)sndAssertFileStrings;
     if (*(void **)this == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0xA2, file + 0x44);
     block = (u32)MEMAllocFromFrmHeapEx(*(void **)this, ((size + 0x1f) & ~31UL) + 0x20, 0x20);
@@ -1090,7 +1090,7 @@ extern "C" u32 getFrameHeapFreeSize(void *__restrict soundHeapRef) {
     /* Return the largest 32-byte-aligned block the sound archive's frame heap can
      * still allocate (0 if under 0x20 bytes remain); panic on a null heap handle. */
     if (*frameHeap == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322D60, 0x127, (const char *)lbl_80322DA4);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndAssertFileStrings, 0x127, (const char *)lbl_80322DA4);
     }
     allocSize = MEMGetAllocatableSizeForFrmHeapEx(*frameHeap, 0x20);
     if (allocSize < 0x20) {

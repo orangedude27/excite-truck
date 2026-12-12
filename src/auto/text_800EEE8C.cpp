@@ -15,7 +15,7 @@ extern "C" void *MEMCreateFrmHeapEx(void *, u32, u16);
 #pragma push
 #pragma small_data off
 extern u8 lbl_80322D74[];
-extern u8 lbl_80322D60[];
+extern u8 sndAssertFileStrings[];
 #pragma pop
 extern u8 lbl_80322F38[], lbl_80322F5C[], lbl_80322F68[], lbl_80322F8C[];
 extern u8 lbl_80322F98[], lbl_80322FBC[], lbl_80322FC8[], lbl_80322FEC[];
@@ -402,7 +402,7 @@ bool nw4hbm::snd::detail::FrameHeap::Create(void *buffer, unsigned long size) {
     struct { FrameHeapDestroyListView *p; } headBox;
     FrameHeapDestroyListView *&head = headBox.p;
     if (buffer == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322D60, 0x4B, (const char *)lbl_80322D74);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndAssertFileStrings, 0x4B, (const char *)lbl_80322D74);
     }
     if (state->heap != 0) {
         if (state->heap != 0) {
@@ -487,7 +487,7 @@ struct AssertFile { char name[1]; };
 struct CallbackList { u32 unk[3]; void *head; };
 #pragma push
 #pragma small_data off
-extern u8 lbl_80322D60[];
+extern u8 sndAssertFileStrings[];
 #pragma pop
 extern u8 lbl_80322F38[], lbl_80322F5C[], lbl_80322F68[], lbl_80322F8C[];
 extern u8 lbl_80322F98[], lbl_80322FBC[], lbl_80322FC8[], lbl_80322FEC[];
@@ -547,7 +547,7 @@ free_heap:
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80322D60[], lbl_80322DA4[], lbl_8032301C[], lbl_80322FF8[], lbl_80322FBC[], lbl_80322F98[], lbl_80322FEC[], lbl_80322FC8[], lbl_8032304C[], lbl_80323028[];
+extern u8 sndAssertFileStrings[], lbl_80322DA4[], lbl_8032301C[], lbl_80322FF8[], lbl_80322FBC[], lbl_80322F98[], lbl_80322FEC[], lbl_80322FC8[], lbl_8032304C[], lbl_80323028[];
 #pragma pop
 extern "C" void *MEMAllocFromFrmHeapEx(void *, u32, s32);
 extern "C" u32 MEMGetAllocatableSizeForFrmHeapEx(void *, s32);
@@ -558,7 +558,7 @@ void *nw4hbm::snd::detail::FrameHeap::Alloc(unsigned long size, void (*callback)
     register u32 block;
     register void *list;
     register void *link;
-    register const char *file = (const char *)lbl_80322D60;
+    register const char *file = (const char *)sndAssertFileStrings;
     if (*(void **)this == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0xA2, file + 0x44);
     block = (u32)MEMAllocFromFrmHeapEx(*(void **)this, ((size + 0x1f) & ~31UL) + 0x20, 0x20);
