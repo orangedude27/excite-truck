@@ -1351,7 +1351,7 @@ extern f64 sin(f32);
 #pragma scheduling on
 /* Build the Z-axis (roll) step matrix used by buildEulerRotationMatrix: a column-major 3x3
  * rotation [c -s 0; s c 0; 0 0 1] with c = cos(angle), s = sin(angle). */
-void mat33SetRotationZ(void *outMatrix, f32 angle) {
+/* Build the Z-axis (roll) step matrix for buildEulerRotationMatrix: column-major [c -s 0; s c 0; 0 0 1] with c = cos(angle), s = sin(angle). */ void mat33SetRotationZ(void *outMatrix, f32 angle) {
     f32 one;
     f32 negSine;
     f32 zero;
