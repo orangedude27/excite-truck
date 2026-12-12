@@ -22,7 +22,7 @@ extern void fn_80206454(void);
 extern void fn_802C2C68(int, int);
 extern void fn_80176A00(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
-extern int lbl_8055C4FC, lbl_8055C500;
+extern int sKeyCirclePoint, lbl_8055C500;
 extern unsigned char lbl_8049A028[];
 extern void requestCameraMode(int, int, int);
 /* No-op per-entry constructor callback for the fixed-size object pool built by fn_8026B0D4. */
@@ -91,7 +91,7 @@ extern "C" void addJumpCamCircle(void *obj_) {
     float *dst = (float *)(lbl_8049A028 + lbl_8055F4C8 * 0xC);
     Object *obj = (Object *)obj_;
 
-    pair.bits = obj->fn3C((unsigned int)&lbl_8055C4FC);
+    pair.bits = obj->fn3C((unsigned int)&sKeyCirclePoint);
     dst[0] = pair.values[0];
     dst[1] = pair.values[1];
     dst[2] = obj->fn28((unsigned int)&lbl_8055C500, lbl_80563D68);
