@@ -2084,24 +2084,24 @@ extern int sprintf(char *, const char *, ...);
 #pragma scheduling on
 #pragma dont_inline on
 /* Returns the maximum scaled width among digit glyphs '0' through '9' for the font/UI object. */
-f32 measureMaxDigitWidth(void) {
-    char digitText[0x10];
-    f32 widthScale = 0.73333335f;
-    f32 maxWidth = 0.0f;
-    f32 glyphWidth;
-    s32 digit = 0;
+/* Measure the text width of each digit glyph '0'..'9' at the UI text scale and return the widest one. */ f32 measureMaxDigitWidth(void) {
+    char glyphString[0x10];
+    f32 digitScale = 0.73333335f;
+    f32 widestGlyph = 0.0f;
+    f32 width;
+    s32 digitIndex = 0;
 
     do {
-        sprintf(digitText, sDigitCharFormat, (char)(digit + 0x30));
-        glyphWidth = widthScale * ((f32 (*)(s32, char *, f32))getTextWidth)(
-            gDefaultUiFont, digitText, gFloatOne);
-        if (glyphWidth > maxWidth) {
-            maxWidth = glyphWidth;
+        sprintf(glyphString, sDigitCharFormat, (char)(digitIndex + 0x30));
+        width = digitScale * ((f32 (*)(s32, char *, f32))getTextWidth)(
+            gDefaultUiFont, glyphString, gFloatOne);
+        if (width > widestGlyph) {
+            widestGlyph = width;
         }
-        digit++;
-    } while (digit < 10);
+        digitIndex++;
+    } while (digitIndex < 10);
 
-    return maxWidth;
+    return widestGlyph;
 }
 #pragma pop
 
