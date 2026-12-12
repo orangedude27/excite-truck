@@ -231,7 +231,7 @@ extern "C" void notifySecondDispatchListeners(void *notifier) {
 #pragma use_lmw_stmw off
 /* Notify every listener in the second listener list (sDispatchList2): call virtual
  * slot 1 of each entry's dispatch sub-object with the notifier's sub-object. */
-extern "C" void notifySolidListenersList2(void *notifier) {
+/* Call virtual slot 1 (the solid/contact notify) of every listener in the second dispatch list (sDispatchList2) with the notifier's dispatch sub-object. */ extern "C" void notifySolidListenersList2(void *notifier) {
     struct Listener {
         virtual void f0();
         virtual void notify(void *);
@@ -241,8 +241,8 @@ extern "C" void notifySolidListenersList2(void *notifier) {
     i = 0;
     offset = 0;
     while (i < sDispatchList2[0].count) {
-        void *obj = *(void **)((char *)sDispatchList2[0].items + offset);
-        ((Listener *)obj)->notify(notifier);
+        void *listener = *(void **)((char *)sDispatchList2[0].items + offset);
+        ((Listener *)listener)->notify(notifier);
         offset += 4;
         i++;
     }
