@@ -32,12 +32,11 @@ void initDriverVehicleData(void) {
     /* Initialize the driver/vehicle subsystem: load the driver value file, allocate and
      * build the driver and vehicle tables, reset the base-record count, initialize the
      * four base-driver slots, and register the vehicle-slot colour refresh callback. */
-    #define sDriverValueFile  lbl_8055D538  /* parsed "dirt.val" driver value file */
     #define sDriverList       sDriverInfoList  /* DriverInfo[50] table ("DriverInfoList") */
     #define sRecordCount      gBaseEntryCount  /* registered base-table record count */
     int slotIndex;
 
-    sDriverValueFile = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" */
+    lbl_8055D538 = (void *)getValueFile(&lbl_802FCEA8[0xC]);          /* "dirt.val" driver value file */
     sDriverList = (void *)operatorNewArray(0x11F8, &lbl_802FCEA8[0x18]);  /* "DriverInfoList" */
     gVehicleInfoList = (void *)operatorNewArray(0x20D0, &lbl_802FCEA8[0x28]); /* "VehicleInfoList" */
     buildDriverVehicleTables();
