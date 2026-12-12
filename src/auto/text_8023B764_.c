@@ -251,7 +251,7 @@ extern int createRecordCollection(int);
 extern int fn_8024DAE0(int, int, int, int, int);
 #pragma push
 #pragma cplusplus on
-extern "C" int fn_8023BC24(int ignored, int paramA, int paramB) {
+extern "C" int runPlayerSetupMenu(int ignored, int paramA, int paramB) {
     struct Object { virtual void destroy(int); };
     /* Allocate a temporary effect object, run the fn_8024DAE0 state machine with it
      * and the caller's two parameters, then release the object and return the result. */
@@ -290,7 +290,7 @@ extern u8 lbl_8055F291;
     eventIndex = 0;
     mirrorMode = 0;
     while (fn_8024A4C4((s32)&cupIndex, (s32)&eventIndex, (s32)&mirrorMode) != 0) {
-        if (((int (*)(s32 *, s32 *, s32 *, s32))fn_8023BC24)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
+        if (((int (*)(s32 *, s32 *, s32 *, s32))runPlayerSetupMenu)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
             resetFlag = lbl_8055F291;
             getCurrentIdentSlot();
             fn_800169F8(getIdentSlotName(), 0);
