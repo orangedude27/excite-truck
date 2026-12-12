@@ -55,7 +55,7 @@ extern "C" s32 RegisterTextureByName(void *, s32);
 extern "C" char lbl_8033DC20[];
 extern f32 lbl_805634C8;
 
-extern "C" s32 fn_8022AB18(s32, s32, s32);
+extern "C" s32 UIStyle_getPadding(s32, s32, s32);
 extern "C" f32 fn_8022AAA8(void *, char *);
 extern "C" s32 fn_8022AA84(s32);
 extern "C" s32 fn_80211660(s32);
@@ -3728,11 +3728,11 @@ extern "C" void paintValueRows(u8 *self) {
     slideFade1 = (slideFade1 < slideT1) ? slideFade1 : slideT1;
     slideFade1 = (slideFade1 > zeroScalar) ? slideFade1 : zeroScalar;
     slide1 = zeroScalar + slideFade1 * lbl_805634C8;
-    s32 textPad = fn_8022AB18(*(s32 *)(self + 0x268), 0, 3);
+    s32 textPad = UIStyle_getPadding(*(s32 *)(self + 0x268), 0, 3);
     f32 textPadF = (f32)textPad;
     arrow1X = originX + textPadF;
     fn_8022AAA8(*(void **)(self + 0x268), (*(ValueSource **)(self + 0x254))->getText(textPadF));
-    textPad = fn_8022AB18(*(s32 *)(self + 0x268), 1, 3);
+    textPad = UIStyle_getPadding(*(s32 *)(self + 0x268), 1, 3);
     originY = originY - (f32)textPad;
     arrow0X = (arrow1X - getPictureWidth(row0Art, row0Style)) - slide0;
     arrow1X += slide1;
@@ -5007,6 +5007,8 @@ extern "C" f32 lbl_8056350C;
 extern "C" void fn_802200AC(void *arg0) {
     f32 *value = *(f32 **)((u8 *)arg0 + 0x244);
     f32 scale;
+    f32 temp;
+    f32 temp2;
     if (value != 0) {
         scale = (*value - *(f32 *)((u8 *)arg0 + 0x248)) / (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248));
     } else {
@@ -5070,7 +5072,9 @@ extern "C" void fn_802200AC(void *arg0) {
     f32 tB = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - zeroScalar) / highlightFadeSeconds;
     cB = (cB < tB) ? cB : tB;
     cB = (cB > zeroScalar) ? cB : zeroScalar;
-    progress = zeroScalar + cB * lbl_805634C8;
+    temp = cB * lbl_805634C8;
+    temp2 = zeroScalar + temp;
+    progress = temp2;
     height = (sp14 - getPictureWidth(a, enabled)) - height;
     step = progress + (sp14 + step);
     colorA = -1;
