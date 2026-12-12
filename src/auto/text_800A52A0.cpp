@@ -2003,23 +2003,23 @@ extern "C" s32 fn_800A71E0(s32 device, void *info) {
 
 extern "C" s32 bindRequestToDevice(void *, s32);
 extern "C" s32 stepOperation(void *);
-extern "C" s32 prepareDevice(void *device) {
+/* Bind the device's request and step its operation once, then set its ready flag (+0 word, bit 4); returns 0xB if already ready. */ extern "C" s32 prepareDevice(void *device) {
     /* Mark the device as ready: call its prepare/open handlers once if not already done. */
-    s32 status;
-    s32 status2;
+    s32 bindStatus;
+    s32 stepStatus;
 
     if ((*(u32 *)device & 4) != 0) {
         goto already_ready;
     }
 
-    status = bindRequestToDevice(*(void **)((u8 *)device + 4), (s32)device);
-    if (status != 0) {
-        return status;
+    bindStatus = bindRequestToDevice(*(void **)((u8 *)device + 4), (s32)device);
+    if (bindStatus != 0) {
+        return bindStatus;
     }
 
-    status2 = stepOperation(*(void **)((u8 *)device + 4));
-    if (status2 != 0) {
-        return status2;
+    stepStatus = stepOperation(*(void **)((u8 *)device + 4));
+    if (stepStatus != 0) {
+        return stepStatus;
     }
     goto mark_ready;
 
