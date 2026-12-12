@@ -548,7 +548,7 @@ extern f64 lbl_80561640;
 extern f64 sin(f64);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-f32 fn_801495D4(s32 arg0)
+f32 getFrameSineWave(s32 arg0)
 {
   return lbl_8056163C + (lbl_8056163C * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
 }
@@ -556,8 +556,8 @@ f32 fn_801495D4(s32 arg0)
 #pragma scheduling on
 
 /* Evaluate the shared frame-counter-driven sine oscillation with period 0x40;
- * a tail call into fn_801495D4 (callers read its f32 result from f1). */
-void fn_80149650(void) { fn_801495D4(0x40); }
+ * a tail call into getFrameSineWave (callers read its f32 result from f1). */
+void fn_80149650(void) { getFrameSineWave(0x40); }
 
 u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) {
     /* Refresh the shared "hi score target" HUD panel from the given parameter and
@@ -3916,7 +3916,7 @@ extern void fn_8016A438(void);
 extern s32 getCurrentPlayerIndex(void);
 #pragma push
 #pragma use_lmw_stmw off
-extern f32 fn_801495D4(s32);
+extern f32 getFrameSineWave(s32);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
