@@ -285,7 +285,7 @@ extern u32 lbl_8055DDE0;
 extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 extern "C" u8 lowBitMasks[];
-extern "C" void fn_800B78F4(void *, void *);
+extern "C" void getCalendarDateTime(void *, void *);
 extern "C" s32 WPADSetSamplingCallback(s32, void *);
 extern "C" s32 fn_800A4B9C(u16 *, u16 *, s32);
 extern "C" void recordRequestResult(void *, s32);
@@ -4559,7 +4559,7 @@ extern "C" u8 packCurrentDateAndTime(void *dateOut, void *timeOut, s32 unused) {
     };
     CalendarFields fields;
 
-    fn_800B78F4(&fields.date, &fields.time);
+    getCalendarDateTime(&fields.date, &fields.time);
 
     *(s16 *)dateOut = (s16)(((fields.date.day & 0x1F) |
                              ((fields.date.month << 5) & 0x1E0)) |
@@ -5494,7 +5494,7 @@ check_end:
 }
 #pragma pop
 extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-extern "C" void fn_800B78F4(void *arg0, void *arg1);
+extern "C" void getCalendarDateTime(void *arg0, void *arg1);
 extern "C" s32 fn_800ABC60(s32, s32, s32, s32, s32, s32);
 /* Resolve a VFS path into the caller's parser/state blocks via fn_800ABC60,
    forcing the short-path flag to 0 and forwarding the caller's last flag. */
@@ -12465,7 +12465,7 @@ void fn_800B78F0(void) {
     ((void (*)(void))fn_800B7EAC)();
 }
 
-extern "C" void fn_800B78F4(void *dateOut, void *timeOut) {
+extern "C" void getCalendarDateTime(void *dateOut, void *timeOut) {
     /* Get current calendar date (year, month 1-based, day) and time (hour, minute, second). */
     OSCalendarTime time;
     OSTicksToCalendarTime(OSGetTime(), &time);
