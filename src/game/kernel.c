@@ -57,7 +57,7 @@ extern void OSTicksToCalendarTime(u64, struct OSTimeCalendar *);
     return 1U << (32 - __cntlzw(value));
 }
 #pragma scheduling invalid_target
-void fn_802E1780(void *arg0, unsigned int arg1, int arg2) {
+void buildIA8LookupRows(void *arg0, unsigned int arg1, int arg2) {
     #pragma opt_strength_reduction off
     int xi;
     int ydiff;
@@ -172,7 +172,7 @@ int buildIA8LookupTexture(int imagePtr, void *texObj, void *outWidth, void *outH
     *(int *)outWidth = width;
     *(int *)outHeight = 4;
     alignedBytes = align128(width << 3);
-    fn_802E1780(linearBuf, size, width);
+    buildIA8LookupRows(linearBuf, size, width);
     fn_802E1804((void *)imagePtr, linearBuf, width, 4, 2);
     DCFlushRange((void *)imagePtr, alignedBytes);
     initGXTexObj(width, 4, 3, 1, texObj, imagePtr);
@@ -927,7 +927,7 @@ void KERNEL_PlatExitProcess(int exitCode) {
 }
 #pragma scheduling on
 extern unsigned int roundUpPow2(unsigned int);
-extern void fn_802E1780(void *, unsigned int, int);
+extern void buildIA8LookupRows(void *, unsigned int, int);
 extern int fn_802E1804(void *, void *, int, int, int);
 extern int initGXTexObj(int, int, int, int, void *, int);
 extern void DCFlushRange(void *, int);
