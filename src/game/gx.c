@@ -1955,8 +1955,10 @@ extern unsigned char gBiasTexMtx[];
 extern void GXSetAlphaCompare(int, unsigned char, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern unsigned char gAlphaCompareRef;
-/* Configure alpha compare and Z mode for a transparent (mode 0) or opaque (mode 1) drawing pass. */
-/* Set alpha compare and Z-write state for transparent (mode 0) or opaque (mode 1) passes. */ /* Configure alpha compare and Z-write state for a transparent (mode 0) or opaque (mode 1) drawing pass: the reference byte is the cached alpha-ref used by GXSetAlphaCompare. */ void drSetPassAlphaZState(int mode) {
+/* Configure alpha compare and Z-write state for a transparent (mode 0) or
+ * opaque (mode 1) drawing pass; the compare reference is the cached per-texture
+ * alpha-ref value (gAlphaCompareRef). */
+void drSetPassAlphaZState(int mode) {
     if (mode == 0) {
         GXSetAlphaCompare(3, gAlphaCompareRef, 1, 0, 0);
         GXSetZMode(1, 3, 0);
