@@ -68,7 +68,7 @@ extern int Abend_Panic(const char *, ...);
 extern unsigned char lbl_80339CC0[];
 extern char lbl_80339CFC[];
 extern void *memset(void *, int, unsigned long);
-extern float lbl_804881D8[];
+extern float windDirection[];
 extern void fn_80297984(void);
 extern void fn_802889F0(void);
 extern void fn_80287914(void);
@@ -1074,13 +1074,13 @@ void setRacePhase(void *phase) {
 /* Randomizes the global wind/direction vector: XYZ from bounded random ranges, normalized, and W from [0, 3). */
 void fn_801E89FC(void) {
     extern float randFloatInRange(long, float, float);
-    extern float lbl_804881D8[];
+    extern float windDirection[];
     extern void PSVECNormalize(float *, float *);
-    lbl_804881D8[0] = randFloatInRange(0, -1.0f, 1.0f);
-    lbl_804881D8[1] = randFloatInRange(0, -0.33f, 0.33f);
-    lbl_804881D8[2] = randFloatInRange(0, -1.0f, 1.0f);
-    PSVECNormalize(lbl_804881D8, lbl_804881D8);
-    lbl_804881D8[3] = randFloatInRange(0, 0.0f, 3.0f);
+    windDirection[0] = randFloatInRange(0, -1.0f, 1.0f);
+    windDirection[1] = randFloatInRange(0, -0.33f, 0.33f);
+    windDirection[2] = randFloatInRange(0, -1.0f, 1.0f);
+    PSVECNormalize(windDirection, windDirection);
+    windDirection[3] = randFloatInRange(0, 0.0f, 3.0f);
 }
 #pragma opt_propagation reset
 /* Advances the global wind one step of its random walk.  gWind holds the unit
@@ -1096,7 +1096,7 @@ void fn_801E89FC(void) {
  * rotates the float registers the two correction paths use. */
 /* Random-walks the global wind direction and strength each step, capping the vertical slope and renormalizing the unit direction. */ void updateWind(void)
 {
-  #define gWind          lbl_804881D8 /* unit direction [0..2], strength [3] */
+  #define gWind          windDirection /* unit direction [0..2], strength [3] */
   #define WIND_MAX_SLOPE 0.33f        /* steepest vertical the wind may point */
   #define OVERSHOOT_PUSH lbl_80562DB4 /* 0.5f: push per unit of overshoot */
   float overshoot;
@@ -1171,21 +1171,21 @@ void fn_801E89FC(void) {
   #undef WIND_MAX_SLOPE
   #undef gWind
 }
-/* Scale the global unit direction (lbl_804881D8[0..2]) by its stored magnitude
- * (lbl_804881D8[3]) and write the resulting 3D vector to outVec. */
+/* Scale the global unit direction (windDirection[0..2]) by its stored magnitude
+ * (windDirection[3]) and write the resulting 3D vector to outVec. */
 void getWindVector(float *outVec) {
-    float magnitude = lbl_804881D8[3];
-    outVec[0] = lbl_804881D8[0] * magnitude;
-    outVec[1] = lbl_804881D8[1] * magnitude;
-    outVec[2] = lbl_804881D8[2] * magnitude;
+    float magnitude = windDirection[3];
+    outVec[0] = windDirection[0] * magnitude;
+    outVec[1] = windDirection[1] * magnitude;
+    outVec[2] = windDirection[2] * magnitude;
 }
 
 void fn_801E8CB8(float *outDir, float *outMagnitude) {
-    // Copies the global unit direction (lbl_804881D8[0..2]) into outDir and its magnitude (lbl_804881D8[3]) into outMagnitude.
-    outDir[0] = lbl_804881D8[0];
-    outDir[1] = lbl_804881D8[1];
-    outDir[2] = lbl_804881D8[2];
-    outMagnitude[0] = lbl_804881D8[3];
+    // Copies the global unit direction (windDirection[0..2]) into outDir and its magnitude (windDirection[3]) into outMagnitude.
+    outDir[0] = windDirection[0];
+    outDir[1] = windDirection[1];
+    outDir[2] = windDirection[2];
+    outMagnitude[0] = windDirection[3];
 }
 
 #pragma scheduling off
