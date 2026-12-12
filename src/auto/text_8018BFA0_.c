@@ -346,7 +346,7 @@ static inline float Chan2_8018F2C0(unsigned char v, float zero, float one, float
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 /* Return the index of the entry (starting at 1) in the 0x34-byte table at +0x26C of arg0 whose field at +0x20 has the smallest PSQUATMultiply result with arg1. */
-int fn_8018C514(void *arg0, void *arg1) {
+int findNearestEntryIndex(void *arg0, void *arg1) {
     float minValue = lbl_80561F70;
     int entryOffset, bestIndex, entryIndex;
     int **tableInfo = (int **)((char *)arg0 + 0x26C);
@@ -403,7 +403,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
       v.x += m[9];
       v.y += m[10];
       v.z += m[11];
-      *((int *) (((char *) p20) + 4)) = fn_8018C514(arg0, &v);
+      *((int *) (((char *) p20) + 4)) = findNearestEntryIndex(arg0, &v);
       zero.x = f31;
       zero.y = f31;
       zero.z = f31;
@@ -412,7 +412,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
       v.x += m[9];
       v.y += m[10];
       v.z += m[11];
-      *((int *) (((char *) p20) + 8)) = fn_8018C514(arg0, &v);
+      *((int *) (((char *) p20) + 8)) = findNearestEntryIndex(arg0, &v);
       *((float *) (((char *) p20) + 0x14)) = f30;
     }
   }
@@ -489,7 +489,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
     {
       if (s4[1] == 0x57)
       {
-        *((char *) (((char *) t26) + 0x1E2C)) = fn_8018C514(arg0, (arg0 + ((s4[2] - 0x30) * 0x74)) + 0x23DC);
+        *((char *) (((char *) t26) + 0x1E2C)) = findNearestEntryIndex(arg0, (arg0 + ((s4[2] - 0x30) * 0x74)) + 0x23DC);
       }
       else
       {
@@ -498,7 +498,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
     }
     if (findMRJTItemValue(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p30) + 0)), &sp8) != 0)
     {
-      *((char *) (((char *) t26) + 0x1E2C)) = fn_8018C514(arg0, ((char *) sp8) + 0x24);
+      *((char *) (((char *) t26) + 0x1E2C)) = findNearestEntryIndex(arg0, ((char *) sp8) + 0x24);
     }
   }
 
