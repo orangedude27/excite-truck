@@ -74,7 +74,7 @@ extern u8 lbl_802F6A40[];
 extern u8 lbl_8041D508[];
 extern u32 lbl_80559950;
 extern void *gAxfxPendingSize;
-extern u32 lbl_8055DEF4;
+extern u32 gAxfxBufferCount;
 extern void **lbl_80559948;
 extern u32 *lbl_8055994C;
 extern u32 lbl_80329DA8[];
@@ -5430,7 +5430,7 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
     u32 base;
     u32 rounded;
     u32 extra;
-    if (lbl_80559950 == lbl_8055DEF4) {
+    if (lbl_80559950 == gAxfxBufferCount) {
         newBuffer = axfxAllocBlock(lbl_80559950 << 4);
         newSizes = (u8 *)newBuffer + (lbl_80559950 << 3);
         memcpy(newBuffer, lbl_80559948, lbl_80559950 << 2);
@@ -5448,14 +5448,14 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
     arg1 = rounded & ~0x1F;
     arg1 += extra << 5;
     gAxfxPendingSize = (void *)(base + arg1);
-    lbl_8055994C[lbl_8055DEF4] = arg1;
-    lbl_80559948[lbl_8055DEF4++] = arg0;
+    lbl_8055994C[gAxfxBufferCount] = arg1;
+    lbl_80559948[gAxfxBufferCount++] = arg0;
 }
 
 extern void *gAxfxPendingSize;
 extern void *gAxfxAllocHook;
 extern void *gAxfxFreeHook;
-extern u32 lbl_8055DEF4;
+extern u32 gAxfxBufferCount;
 extern void **lbl_80559948;
 extern u32 *lbl_8055994C;
 extern void *axfxAllocBlock(s32);
@@ -5473,12 +5473,12 @@ void *axfxAllocBufferBlock(s32 baseSize) {
     if (block != NULL) {
         u32 i;
         u8 *ptr = (u8*)block + alignedSize;
-        for (i = 0; i < lbl_8055DEF4; i++) {
+        for (i = 0; i < gAxfxBufferCount; i++) {
             *(void**)lbl_80559948[i] = ptr;
             ptr += lbl_8055994C[i];
         }
     }
-    lbl_8055DEF4 = 0;
+    gAxfxBufferCount = 0;
     return block;
 }
 
