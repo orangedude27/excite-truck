@@ -1121,7 +1121,7 @@ extern s32 lbl_80341250[];
 #pragma push
 #pragma scheduling invalid_target
 /* Draws the localized "UIOptions:MUSICVOLUME" option label using the widget's layout fields (+0x04..+0x10) and selection state (+0x18). */
-void fn_8023B1A0(void *widget) {
+void drawMusicVolumeCaption(void *widget) {
     s32 param5;
     s32 height;
     s32 y;
