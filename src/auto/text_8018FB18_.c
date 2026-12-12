@@ -2787,7 +2787,7 @@ f32 getNormalizedPackedByte(void *arg0) {
 #pragma scheduling invalid_target
 extern f32 lbl_8056208C, lbl_80562090, lbl_805620AC, lbl_80562094, lbl_80562138;
 #pragma scheduling invalid_target
-f32 fn_80192D10(void *object) {
+f32 getByte5AsSignedUnit(void *object) {
     /* Normalize byte 5 of the object referenced at offset 8 to [-1, 1]. */
     u8 raw = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 5);
     f32 normalized = ((f32)raw - lbl_8056208C) / lbl_805620AC;
