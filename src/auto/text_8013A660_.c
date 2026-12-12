@@ -11,7 +11,7 @@ extern const float DEFAULT_ELEMENT_VALUE;
 extern float lbl_80561440;
 extern float lbl_80561448;
 extern float lbl_80561460;
-extern float lbl_80559C98;
+extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
 extern float fn_8013B5DC(int, int);
@@ -438,8 +438,8 @@ extern float defaultSkillRange;
         out++;
     }
     fn_8013AC78(0, entryValues);
-    lbl_80559C98 = lbl_80561440;
-    fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&lbl_80559C98,
+    aiSpeedFactor = lbl_80561440;
+    fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&aiSpeedFactor,
                 lbl_80561450, lbl_80561454, defaultSkillRange);
     lbl_8055E160 = 1;
     lbl_8055E161 = 0;
@@ -524,7 +524,7 @@ extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
 extern float lbl_80561440;
 extern float lbl_80561460;
-extern float lbl_80559C98;
+extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
 extern float fn_8013B5DC(int, int);
@@ -551,7 +551,7 @@ float fn_8013B744(int index) {
         return lbl_80561440 - lbl_80561460 * (float)index;
     }
     value = *(float *)((char *)fn_8013B578(index) + 4);
-    return value * lbl_80559C98;
+    return value * aiSpeedFactor;
 }
 #pragma dont_inline reset
 
