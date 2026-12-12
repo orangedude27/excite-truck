@@ -1174,7 +1174,7 @@ int isControlValuePressed(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int inputPressedOnce(void *trigger) {
+/* Rising-edge detector: for analog input types 1-6, report 1 once when the control crosses its press threshold, latching until the input drops back. */ int inputPressedOnce(void *trigger) {
     /* Rising-edge detector: for input types 1-6, report 1 once when the monitored analog input
      * crosses its threshold (isControlValuePressed), latching the +0xC flag until the input drops back. */
     int inputType = *(int *)trigger;
