@@ -12,7 +12,7 @@ extern void resetIdentInfoTable(void);
 extern void selectIdentSlot(int);
 extern void clearIdentSlots(void);
 extern void handleIdentInfoEvent(int);
-extern int lbl_8055D468;  /* IdentInfo: the allocated block the slot table lives in */
+extern int identInfoBlock;  /* IdentInfo: the allocated block the slot table lives in */
 extern unsigned char identRecordTable[];
 extern void notifyIdentCallbacks(int);
 extern void *memset(void *, int, unsigned int);
@@ -66,9 +66,9 @@ void fn_8000D8C8(void) {
 
     *(volatile unsigned char *)&lbl_8055D470 = 1;
     MemcardRegisterChunk(0x49646E74, 2,
-        (*(volatile int *)&lbl_8055D468 = fn_801284E8(lbl_802FC240, stack)),
+        (*(volatile int *)&identInfoBlock = fn_801284E8(lbl_802FC240, stack)),
         lbl_80558A88, handleIdentInfoEvent);
-    identSlots = (int *)lbl_8055D468;
+    identSlots = (int *)identInfoBlock;
     resetIdentInfoTable();
     for (id = 3; id >= 0; id--) {
         selectIdentSlot(id);
@@ -77,7 +77,7 @@ void fn_8000D8C8(void) {
 }
 #pragma pop
 void shutdownIdentInfoSystem(void) {
-#define gIdentInfoBlock  lbl_8055D468
+#define gIdentInfoBlock  identInfoBlock
 #define gIdentInfoSlots  identSlots
 #define MemFree          fn_80128658
     /* Shut the IdentInfo subsystem down: drop its slot table, hand the block
@@ -109,7 +109,7 @@ void selectIdentSlot(int selectedIndex) {
 loop:
     currentSlotPtr = identSlots;
     i++;
-    *(int *)record[2] = record[3] * *currentSlotPtr + (lbl_8055D468 + record[5]);
+    *(int *)record[2] = record[3] * *currentSlotPtr + (identInfoBlock + record[5]);
     record += 6;
 check:
     if (i < identRecordCount) goto loop;
