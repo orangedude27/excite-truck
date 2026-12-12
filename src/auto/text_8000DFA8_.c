@@ -27,7 +27,7 @@ extern f32 gScreenLayoutBox[];
 extern f32 lbl_80350ED8[];
 
 extern s32 gDefaultUiFont;
-extern s32 lbl_80558A90;
+extern s32 gUiTextScaleDivisor;
 extern f32 gUITextScale;
 extern void queueTextDraw(char *, s32, s32, s32, f32, f32, f32);
 extern f64 lbl_80560268;
@@ -280,7 +280,7 @@ void fn_8000F40C(void) {
 
 extern s32 lbl_8055D4CC;
 extern s32 gDefaultUiFont;
-extern s32 lbl_80558A90;
+extern s32 gUiTextScaleDivisor;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
 extern s32 fn_8023441C(void);
@@ -981,7 +981,7 @@ extern f32 gFloatOne;
 extern f32 lbl_80560290;
 extern f32 lbl_805602F8;
 extern f32 lbl_805602FC;
-extern s32 lbl_80558A90;
+extern s32 gUiTextScaleDivisor;
 extern s32 dashFont;
   extern UnkF22C *saveDataObject;
   extern char lbl_802FC518[];
@@ -1002,7 +1002,7 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 #define screenRightEdge   lbl_80560320  /* 320.0f */
 #define screenBottomEdge  lbl_805602F4  /* 240.0f */
 #define centerScale       gFloatHalf  /* 0.5f */
-#define uiTextScaleMetric lbl_80558A90
+#define uiTextScaleMetric gUiTextScaleDivisor
 #define percentSFormat    lbl_80558AA4  /* "%s" */
     extern s32 scaledTextWidthFixed();
     extern s32 scaleByFontMetric(s32);
@@ -1046,9 +1046,9 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 #pragma processor 750
 #pragma paired_single off
 s32 scaledTextWidthFixed(s32 scaleValue, s32 text) {
-    /* Return a scaled text width in fixed units: measure text with the default UI font and scale factor 1.0, multiply by scaleValue, and divide by lbl_80558A90. */
+    /* Return a scaled text width in fixed units: measure text with the default UI font and scale factor 1.0, multiply by scaleValue, and divide by gUiTextScaleDivisor. */
     f32 defaultScale = 1.0f;
-    return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, defaultScale)) / (f32)lbl_80558A90);
+    return (s32)(((f32)scaleValue * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, defaultScale)) / (f32)gUiTextScaleDivisor);
 }
 #pragma pop
 /* Measures text width with the default UI font, scaled by the given factor and the UI text scale. */
@@ -1056,7 +1056,7 @@ f32 scaledTextWidth(f32 scale, s32 text) {
     return (scale * ((f32 (*)(s32, s32, f32))getTextWidth)(gDefaultUiFont, text, gFloatOne)) * gUITextScale;
 }
 #pragma pop
-extern s32 lbl_80558A90;
+extern s32 gUiTextScaleDivisor;
 #pragma push
 #pragma processor 750
 #pragma paired_single off
@@ -1073,7 +1073,7 @@ f32 scaledTextHeight(f32 value) {
  * (value * fontMetric) / scaleDivisor. Integer counterpart of scaledTextWidthFixed. */
 s32 scaleByFontMetric(s32 value) {
 #define gDefaultFont gDefaultUiFont
-#define gScaleDivisor lbl_80558A90
+#define gScaleDivisor gUiTextScaleDivisor
 #define getFontMetric fontGlyphHeight
     return (s32)(value * getFontMetric(gDefaultFont)) / (s32)gScaleDivisor;
 #undef getFontMetric
@@ -1083,13 +1083,13 @@ s32 scaleByFontMetric(s32 value) {
 
 extern s32 fontGlyphHeight(s32);
 extern s32 gDefaultUiFont;
-extern s32 lbl_80558A90;
+extern s32 gUiTextScaleDivisor;
 extern f32 gUITextScale;
 extern f64 lbl_80560268;
 /* Convert a signed integer to float divided by a fixed-point scale constant. */
 f32 metricToScale(s32 value)
 {
-    return (f32)value / (f32)lbl_80558A90;
+    return (f32)value / (f32)gUiTextScaleDivisor;
 }
 
 #pragma dont_inline drawSolidQuad
@@ -2795,14 +2795,14 @@ void fn_8000EF74(register s32 arg0) {
             entry1 += 0x40;
             i1++;
         }
-        temp_f30 *= (f32)lbl_80558A90;
+        temp_f30 *= (f32)gUiTextScaleDivisor;
         temp_f28 = getHudListTop(arg0, temp_f30);
         root2 = (u8 *)&lbl_803514A0;
         entry2 = root + 8;
         i1 = 0;
         while (i1 < *(s32 *)(root2 + 0x288)) {
             temp_f27 = getCenterItemScale(*(s32 *)(entry2 + 0x38));
-            temp_f26 = temp_f27 * (f32)lbl_80558A90;
+            temp_f26 = temp_f27 * (f32)gUiTextScaleDivisor;
             temp_f25 = temp_f28 - 0.5f * temp_f26;
             drawShadowedText(fn_8000EE54(*(s32 *)(entry2 + 0x38)), 0x14,
                         (const char *)entry2, temp_f27, temp_f29, temp_f25);
@@ -2816,7 +2816,7 @@ void fn_8000EF74(register s32 arg0) {
 /* Initialize UI font/text handles and scaling: cache the default font handle and its scaled metric, store the computed scale factor, and load the big text texture. */
 void initUiFontHandles(void) {
 #define defaultUiFontHandle   gDefaultUiFont
-#define uiTextScaleMetric     lbl_80558A90
+#define uiTextScaleMetric     gUiTextScaleDivisor
 #define uiScaleFactor         lbl_8055D49C
 #define uiTextScaleMultiplier gUITextScale
 #define bigTextTextureName    lbl_802FC414
