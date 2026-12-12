@@ -118,7 +118,7 @@ void fn_80137F30(void *arg0) {
 }
 #pragma dont_inline reset
 
-void byteSwapIdealResType1(void *data) {
+/* Endian-fix for idealres record type 1: byte-swap three consecutive 32-bit words (12 bytes) in place. */ void byteSwapIdealResType1(void *data) {
     /* Byte-swaps three consecutive 32-bit words (12 bytes) in place. */
     unsigned char byte0;
     unsigned char byte4;
