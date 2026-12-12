@@ -1325,8 +1325,8 @@ extern "C" void resetVehicleState(void *veh) {
 #pragma pop
 
 /* Sync vehicle/replay state at 0x1E44 with the object at 0x328; when in mode 2 and not a PCAR record with flag 0x4 set, apply an adjustment and copy the state back. */
-void syncCarStateEntry(void *arg0) {
-    unsigned char *base = (unsigned char *)arg0;
+/* Per-tick car-state sync: pack the physics state into the +0x1E44 buffer and copy it into the carstate entry at +0x328; in post-race mode 2, for a non-PCAR record without flag 0x4, apply the color-fade adjustment and copy the entry back into the buffer. */ void syncCarStateEntry(void *self) {
+    unsigned char *base = (unsigned char *)self;
     if (*(int *)(base + 0x328) != 0) {
         fn_8018F538(base, base + 0x1E44);
         CarStateCopyIn(*(int *)(base + 0x328), base + 0x1E44);
