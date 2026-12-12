@@ -188,27 +188,27 @@ extern void shuffleList(void *);
 }
 // Shuffles an int list (items pointer at +0, count at +4): walk each position
 // and swap its value with one chosen at random in [0, count) from RNG slot 1.
-void shuffleList(void* list) {
+/* Shuffle a counted int list (items at +0, count at +4) by swapping each slot with a random one from RNG slot 1. */ void shuffleList(void* list) {
     extern s32 randomInt(s32);
-    register s32* header = (s32*)list;
-    register s32 byteOffset = 0;
-    register s32 shuffled = 0;
-    register s32 temp;
-    register s32* values;
+    register s32* listHeader = (s32*)list;
+    register s32 offset = 0;
+    register s32 index = 0;
+    register s32 value;
+    register s32* items;
     goto check;
 loop:
     {
-        s32 swapIndex = ((s32 (*)(s32, s32))randomInt)(1, header[1]);
-        values = (s32*)header[0];
-        temp = *(s32*)((char*)values + byteOffset);
-        shuffled++;
-        *(s32*)((char*)values + byteOffset) = values[swapIndex];
-        byteOffset += 4;
-        values[swapIndex] = temp;
+        s32 swapIndex = ((s32 (*)(s32, s32))randomInt)(1, listHeader[1]);
+        items = (s32*)listHeader[0];
+        value = *(s32*)((char*)items + offset);
+        index++;
+        *(s32*)((char*)items + offset) = items[swapIndex];
+        offset += 4;
+        items[swapIndex] = value;
     }
 check:
-    temp = header[1];
-    if (shuffled < temp) goto loop;
+    value = listHeader[1];
+    if (index < value) goto loop;
 }
 
 extern s32 fn_800165D4(void);
