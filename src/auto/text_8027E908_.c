@@ -605,7 +605,7 @@ extern "C" void fn_8027F09C(int arg0) {
 #pragma dont_inline reset
 #pragma pop
 
-struct Fn8027F204State {
+struct AnimWaitList {
     char pad[0x40];
     char *buffer;
     volatile int count;
@@ -623,7 +623,7 @@ extern "C" void addAnimToWaitFor(char *src) {
     char *dst;
     int remaining;
     int count;
-    struct Fn8027F204State *state = (struct Fn8027F204State *)gActiveUiListState;
+    struct AnimWaitList *state = (struct AnimWaitList *)gActiveUiListState;
 
     if (state == 0) return;
     count = state->count;
