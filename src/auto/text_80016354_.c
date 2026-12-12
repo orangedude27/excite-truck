@@ -49,7 +49,6 @@ void initDriverVehicleData(void) {
 
     /* Register refreshVehicleSlotColors against the 0x960-byte sVehicleSlotTable ("Drvr"). */
     fn_8000D884(0x44727672, 1, &sVehicleSlotTable, 0x960, refreshVehicleSlotColors);
-    #undef sDriverValueFile
     #undef sDriverList
     #undef sRecordCount
 }
