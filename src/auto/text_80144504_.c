@@ -172,7 +172,7 @@ void fn_80144B54(void *dst, void *src) {
  * S-curve that eases a signed blend factor between -1 and 1.  Callers hand the
  * result to fn_80144C80(), which lerps between two values by it.
  * (The curve is built as x*(-2x^2) +/- 3x^2 so both halves share one shape.) */
-f32 fn_80144BD8(f32 x) {
+f32 smoothStepSigned(f32 x) {
 #define SM_MINUS_ONE lbl_805615C8 /* -1.0f: lower clamp */
 #define SM_ONE       lbl_805615B8 /*  1.0f: upper clamp */
 #define SM_ZERO      lbl_805615BC /*  0.0f: which half of the curve */

@@ -8,7 +8,7 @@ extern "C" void updateStopwatchDisplay(const f32 *,void *);
 
 extern "C" s32 fn_80141FA0(void);
 extern "C" void fn_80142B60(s32);
-extern "C" f32 fn_80144BD8(f32);
+extern "C" f32 smoothStepSigned(f32);
 extern "C" f32 fn_80144C80(f32, f32, f32);
 extern "C" void hudSetEntryText(void *, const void *, ...);
 extern "C" void drawEntryText(void *);
@@ -2335,8 +2335,8 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
                         fn_8016FD60(&s48, temp_r24);
                         if (temp_f23 < temp_f24) {
                             temp_f14 = fn_8014C8B4(temp_f16 * (f32) var_r27, temp_f17 + (temp_f16 * (f32) var_r27), lbl_80561980, lbl_80561984, temp_f23);
-                            s48.x = fn_80144C80(startX, temp_f28 + ((f32) var_r27 * s48.width), fn_80144BD8(temp_f14));
-                            s48.y = fn_80144C80(startY, temp_f29, fn_80144BD8(temp_f14));
+                            s48.x = fn_80144C80(startX, temp_f28 + ((f32) var_r27 * s48.width), smoothStepSigned(temp_f14));
+                            s48.y = fn_80144C80(startY, temp_f29, smoothStepSigned(temp_f14));
                             s48.color &= 0xFFFFFF;
 s48.color |= ((s32) (temp_f21 * temp_f14) << 0x18);
                         } else {
@@ -2434,7 +2434,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
             temp_f1 = fn_8014C8B4(lbl_80561980, lbl_805619E8, lbl_80561980, lbl_80561984, fn_8016FD58() - temp_f14);
             temp_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
-            sC0.y = fn_80144C80(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), fn_80144BD8(temp_f1));
+            sC0.y = fn_80144C80(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
         }
         fn_80147940(temp_r28, &sC0, base + 0x6CC, 0);
     }
@@ -2481,8 +2481,8 @@ sF8.color |= (temp_r3 << 0x18);
             }
             if (temp_f15_2 > lbl_80561A04) {
                 temp_f14 = fn_8014C8B4(lbl_80561A04, lbl_805619FC, lbl_80561980, lbl_80561984, temp_f15_2);
-                sF8.x = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 4), M2C_FIELD(var_r21, f32 *, 4), fn_80144BD8(temp_f14));
-                sF8.y = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 8), M2C_FIELD(var_r21, f32 *, 8), fn_80144BD8(temp_f14));
+                sF8.x = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 4), M2C_FIELD(var_r21, f32 *, 4), smoothStepSigned(temp_f14));
+                sF8.y = fn_80144C80(M2C_FIELD(temp_r22_2, f32 *, 8), M2C_FIELD(var_r21, f32 *, 8), smoothStepSigned(temp_f14));
                 temp_f1 = fn_8014C8B4(lbl_805619F4,lbl_80561A08,lbl_80561980,lbl_80561984,temp_f15_2);
                 sDC.color &= 0xFFFFFF;
                 sDC.color |= (s32)(lbl_805619D4 * (lbl_80561984 - temp_f1)) << 24;
@@ -3689,12 +3689,12 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     u32 result;
     register s32 index;
     s32 d;
-    void *data;
+    register void *data;
     register void *item;
     s32 r25;
     s32 r4v;
     s32 cond;
-    register void *info;
+    void *info;
     void *ent;
     volatile f32 sp1C, sp18, sp14, sp10, spC, sp8;
     f32 x, y, dx, dy;

@@ -159,7 +159,7 @@ extern "C" int fn_801DFF08(int);
 extern "C" float fn_8014C8B4(float, float, float, float, float);
 extern "C" void fn_8014C978(void *, void *);
 extern "C" void fn_8014C7B4(void *, void *);
-extern "C" float fn_80144BD8(float);
+extern "C" float smoothStepSigned(float);
 extern "C" float fn_801DFE94(double, double);
 extern "C" long long fn_8014C770(const float *, const float *, float);
 extern "C" void fn_8014C75C(float *, const float *);
@@ -285,7 +285,7 @@ extern "C" int fn_801DF93C(int arg0)
       {
         fn_801DFE50(*((void **) (mgr + 0xE4)), (int) (base + 0x118), *((int *) (mgr + 0xEC)));
       }
-      ease = fn_80144BD8(v);
+      ease = smoothStepSigned(v);
       obj3 = (*((Pane **) (mgr + 0xE4)))->get(base + 0x124);
       obj4 = (*((Pane **) (mgr + 0xE4)))->get(base + 0x130);
       if ((obj3 != 0) && (obj4 != 0))
@@ -302,7 +302,7 @@ extern "C" int fn_801DF93C(int arg0)
   {
     t = lbl_8055AE40 / fn_80176A2C();
     interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), lbl_80562C1C, lbl_80562C20, f31);
-    ease = fn_80144BD8(interp);
+    ease = smoothStepSigned(interp);
     obj5 = (*((Pane **) (mgr + 0xE4)))->find(base + 0xE4);
     obj6 = (*((Pane **) (mgr + 0xE4)))->find(base + 0x148);
     if ((obj5 != 0) && (obj6 != 0))
