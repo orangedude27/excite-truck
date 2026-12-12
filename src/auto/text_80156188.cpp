@@ -143,8 +143,8 @@ extern "C" char sEmptyStr;
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" s32* getSceneState();
 extern "C" void* getContestSlotEntry(s32);
-#pragma dont_inline fn_8015621C
-s32 fn_8015621C(void) {
+#pragma dont_inline getContestParamTable
+s32 getContestParamTable(void) {
     // Returns the current manager object (used as a text manager, config reader, etc.): reads a slot index
     // from the global pointed to by getSceneState, indexes the table of 0x28-byte records at contestEntryTable
     // through getContestSlotEntry, and returns the object pointer stored at offset 0x20 of that record.
@@ -164,7 +164,7 @@ s32 formatTrackDataPath(void *outBuffer, s32 bufferSize) {
         virtual void v3();
         virtual char *m4(const char *, const char *);
     };
-    Obj *textManager = (Obj *)fn_8015621C();
+    Obj *textManager = (Obj *)getContestParamTable();
     char *lineBaseName = textManager->m4((const char *)lbl_8032E238, (const char *)&sEmptyStr);
     boundedSprintf((s32)outBuffer, bufferSize, lbl_8032E248, lineBaseName);
     return (s32)outBuffer;
@@ -335,7 +335,7 @@ extern "C" void fn_801564B0(void) {
             Abend_Panic((const char *)base + 0xBC, path);
     }
 
-    reader = ((Reader *)(long)fn_8015621C())->open((const char *)base + 0xD8);
+    reader = ((Reader *)(long)getContestParamTable())->open((const char *)base + 0xD8);
     if (reader != 0) {
         resource = (Config *)operatorNew(0x124, (const char *)&lbl_80559FD4);
         if (resource != 0) {
@@ -442,7 +442,7 @@ extern "C" void fn_801564B0(void) {
         resource = (Config *)operatorNew(8, (const char *)&lbl_80559FD4);
         if (resource != 0) {
             resource->vtable = lbl_8032E448;
-            TextManager *textManager = (TextManager *)fn_8015621C();
+            TextManager *textManager = (TextManager *)getContestParamTable();
             char *value = textManager->get((const char *)base, (const char *)&sEmptyStr);
             value = textManager->get((const char *)base + 0x1A0, value);
             ((Helper *)resource)->id = loadRacingLineRes((s32)value, helper);
@@ -765,31 +765,32 @@ extern f32 lbl_80561748;
 extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
     f32 point[2];
     volatile f32 vs1;
-    volatile f32 vs0;
     f32 minimum;
+    f32 vs0;
     s32 best = -1;
     s32 offset = 0;
     s32 i = 0;
-    f32 dx;
-    f32 dy;
+    register f32 dx;
+    f32 dy_1;
+    f32 dy_2;
     f32 p1;
     f32 p0;
 
     p0 = ((f32 *)arg2)[0];
     point[0] = p0;
 
-    p1 = ((f32 *)arg2)[2];
     point[1] = p1;
+    p1 = ((f32 *)arg2)[2];
     minimum = lbl_80561748;
     while (i < *(s32 *)((u8 *)arg0 + 8)) {
         void *entry = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + offset);
         void *result = findPathStretch(point, 0, (s32)entry);
-        dy = point[1] - *(f32 *)((u8 *)result + 4);
+        dy_1 = point[1] - *(f32 *)((u8 *)result + 4);
         dx = point[0] - *(f32 *)result;
         {
-            f32 distance = dx * dx + dy * dy;
-            vs1 = dy;
-            dy = vs1;
+            f32 distance = dx * dx + dy_1 * dy_1;
+            vs1 = dy_1;
+            dy_2 = vs1;
             vs0 = dx;
             if (distance < minimum) {
                 best = i;
@@ -803,8 +804,8 @@ extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
     {
         void *tbl = *(void **)((u8 *)arg0 + 4);
         f32 base;
-        offset = *(s32 *)((u8 *)tbl + best * 8);
         base = sCurrentGameTime;
+        offset = *(s32 *)((u8 *)tbl + best * 8);
         ((f32 *)arg0)[arg1 * 2 + 0x39] = base + ((f32 (*)(s32, f32, f32))randFloatInRange)(
             4, *(f32 *)((u8 *)arg0 + 0xDC), *(f32 *)((u8 *)arg0 + 0xE0));
         *(s32 *)((u8 *)arg0 + arg1 * 8 + 0xE8) = offset;
