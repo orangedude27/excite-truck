@@ -141,7 +141,7 @@ void modPoolEvictOldestModel(void *pool, int arg1) {
 
 #pragma push
 #pragma scheduling invalid_target
-void *fn_802CE630(void *pool, const char *name, int value) {
+void *modPoolReserveSlot(void *pool, const char *name, int value) {
     /* Reserve a free 0x40-byte slot in the model pool, filling in its name and
        value, or return NULL if every slot is taken. */
     struct ModelSlot {

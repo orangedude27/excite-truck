@@ -7,7 +7,7 @@ extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, const char *);
 extern void *constructNewArray(void *, void (*)(void), void *, s32, s32);
 extern void *modPoolCreate(s32, s32, s32);
-extern s32 fn_802CE630(void *, const char *, s32);
+extern s32 modPoolReserveSlot(void *, const char *, s32);
 extern void Abend_Log(const char *, ...);
 extern void fn_802025D4(void);
 extern int sprintf(char *, const char *, ...);
@@ -190,7 +190,7 @@ void fn_802023D4(void) {
             ((f32 *)entry)[1] = position.y;
             ((f32 *)entry)[2] = position.z;
             sprintf(name2, config + 0x28, i);
-            entry[3] = fn_802CE630((void *)gModelPool, name2, 0);
+            entry[3] = modPoolReserveSlot((void *)gModelPool, name2, 0);
             offset += 0x10;
             i++;
         }
