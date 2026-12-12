@@ -519,7 +519,7 @@ int randomIntInRange(int, int, int);
 /* Shuffle an integer array in place (Fisher-Yates): swap each element except the
  * last with one drawn at random from the elements after it. `offset` walks the
  * array in bytes. */
-void shuffleIntArray(int *dst, int count) {
+/* Shuffle an int array in place (Fisher-Yates): swap each element except the last with a random later element. */ void shuffleIntArray(int *array, int count) {
     int limit;
     int offset;
     int i;
@@ -528,9 +528,9 @@ void shuffleIntArray(int *dst, int count) {
     offset = 0;
     while (i < limit) {
         int swapIndex = randomIntInRange(0, i + 1, count);
-        int saved = dst[offset / 4];
-        dst[offset / 4] = dst[swapIndex];
-        dst[swapIndex] = saved;
+        int saved = array[offset / 4];
+        array[offset / 4] = array[swapIndex];
+        array[swapIndex] = saved;
         i++;
         offset += 4;
     }
