@@ -1033,14 +1033,14 @@ extern void gxDrawSyncAlarm(void);
 extern void freeNewArrayBlock(void *);
 extern unsigned int gGxPrevDrawSyncCount;
 /* Sets the active lightmap texture, validates it (no alpha channel or LUT), and loads it into GX texture slot 3. */
-void setLightmapTexture(void *lightmap) {
-    char *lightmapBytes;
+/* Install a lightmap texture record: reject an alpha channel (+0xCC) or LUT data (+0x70), then set clamp wrap modes and load its GX texture object (+0x24) into slot 3. */ void setLightmapTexture(void *lightmap) {
+    char *texObj;
     gLightmapTexRecord = lightmap;
     if (((unsigned char *)lightmap)[0xCC]) Abend_Panic(sLightmapAlphaPanicMsg, lightmap);
     if (*(unsigned int *)((char *)lightmap + 0x70)) Abend_Panic(sLightmapLutPanicMsg, lightmap);
-    lightmapBytes = (char *)lightmap;
-    GXInitTexObjWrapMode(lightmapBytes + 0x24, 0, 0);
-    GXLoadTexObj(lightmapBytes + 0x24, 3);
+    texObj = (char *)lightmap;
+    GXInitTexObjWrapMode(texObj + 0x24, 0, 0);
+    GXLoadTexObj(texObj + 0x24, 3);
 }
 
 /* Push a freshly created drgc texture out to memory so GX can read it: flush the
