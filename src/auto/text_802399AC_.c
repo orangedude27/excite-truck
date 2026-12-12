@@ -1,7 +1,7 @@
 #include <stdarg.h>
 typedef signed long s32;
 typedef s32 (*UnkFunc)(s32);
-extern s32 lbl_8049870C[];
+extern s32 sOptionsState[];
 extern s32 SetEffectsVolume(float);
 extern s32 NullMixerSetSoundMode(s32);
 extern s32 setMusicVolumeSetting(float);
@@ -97,7 +97,7 @@ extern void *lbl_8055BAC8;
 #pragma pop
 extern char lbl_80340C44[];
 extern char lbl_80340C24[];
-extern s32 lbl_8049870C[];
+extern s32 sOptionsState[];
 void fn_80239AB8(void) {
 #define sSavedMenuIndex lbl_8055BAC8
 #define SetMenuIndex    setActiveWindowMenuIndex
@@ -215,7 +215,7 @@ void fn_80239AC0(void)
  * put up from its heading and body texts, and what it answers is returned.
  * Nothing to confirm: 1. */
 s32 fn_80239DE4(void) {
-#define gOptionsState lbl_8049870C /* settings screen state, see fn_80239F74 */
+#define gOptionsState sOptionsState /* settings screen state, see fn_80239F74 */
 #define MessageLookup getLocalizedText  /* message id of a "Group:NAME" text */
 #define ConfirmDialog fn_8021521C  /* message box: heading, body, flag */
     s32 *state = (s32 *)gOptionsState;
@@ -274,7 +274,7 @@ extern "C" s32 fn_80239EF0(void) {
         virtual s32 f21(s32 *);
         virtual s32 isSelected(s32 *);
     };
-#define gOptionsState lbl_8049870C
+#define gOptionsState sOptionsState
 #define gEraseDataWidget lbl_8055F10C
 #define UIOptions_ApplyAudioVideo fn_80239E5C
 #define UIShowGroup showActiveWindowGroup
