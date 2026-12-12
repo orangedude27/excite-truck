@@ -226,7 +226,7 @@ void initZoneLiteDisplay(void) {
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
-void fn_802A93A4(void) {
+void destroyZoneLiteDisplay(void) {
     /* Release all four active model-slot references and clear the cached texture id. */
     s32 *slot;
     s32 ref;

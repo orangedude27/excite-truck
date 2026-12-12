@@ -25,7 +25,7 @@ extern void fn_802CA0A0(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void releaseTextureRef(s32);
 extern void fn_802CA094(s32);
-extern void fn_802A93A4(void);
+extern void destroyZoneLiteDisplay(void);
 extern void *fn_8000AC38(void);
 extern s32 isChallengeTaskActive(void);
 extern char showGroundSflineOption[];
@@ -375,7 +375,7 @@ void fn_802A14F8(void) {
         fn_802CA094(sDecalDrawList);
         sDecalDrawList = 0;
     }
-    fn_802A93A4();
+    destroyZoneLiteDisplay();
 
 #undef sDecalTextureId
 #undef sDecalDrawList
