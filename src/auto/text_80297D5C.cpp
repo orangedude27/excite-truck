@@ -2475,24 +2475,24 @@ void* fn_8029B9A4(void* this_, int deletingFlag) {
 
 extern "C" int clearExhaustTorchMan(void *);
 #pragma use_lmw_stmw off
-extern "C" int resetBackfireMan(void *arg0) {
-    char *entry = (char *)arg0;
+/* Start the BackfireMan over for a new race: a track only waits for a backfire
+ * while it has notes to light one on (getNoteTrack's note count at +0x24), the
+ * note each slot was holding is dropped, and the ExhaustTorchMan the BackfireMan
+ * drives is wiped clean. */
+extern "C" int resetBackfireMan(void *backfireMan) {
+    char *entry = (char *)backfireMan;
     int trackIndex = 0;
-    char *base = (char *)arg0;
-    int off = 0;
+    char *base = (char *)backfireMan;
+    int none = 0;
     int waiting = 1;
-    /* Start the BackfireMan over for a new race: a track only waits for a
-     * backfire while it has notes to light one on (getNoteTrack's note count at
-     * +0x24), the note each slot was holding is dropped, and the ExhaustTorchMan
-     * the BackfireMan drives is wiped clean. */
     while (trackIndex < getTrackCount()) {
         struct Track *track = (struct Track *)getNoteTrack(trackIndex);
         if (track->noteCount > 0) {
             ((struct BackfireSlot *)(entry + 4))->state = waiting;
         } else {
-            ((struct BackfireSlot *)(entry + 4))->state = off;
+            ((struct BackfireSlot *)(entry + 4))->state = none;
         }
-        ((struct BackfireSlot *)(entry + 4))->note = (void *)off;
+        ((struct BackfireSlot *)(entry + 4))->note = (void *)none;
         entry += 0x14;
         trackIndex++;
     }
