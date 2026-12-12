@@ -19,7 +19,7 @@ extern char ABEND_FormatStringS;
 #pragma dont_inline on
 /* Formatted-message sink for the abnormal-end logger: `prefix` is 0 for a plain
  * message or a panic-prefix string. This build leaves the writer empty. */
-void fn_802E3028(const char *fmt, va_list args, int prefix) {}
+void writeAbendLogMessage(const char *fmt, va_list args, int prefix) {}
 
 #pragma scheduling invalid_target
 int Abend_InitLog(void) {
@@ -47,7 +47,7 @@ extern void closeFileHandle(int *);
 void Abend_Log(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
-    fn_802E3028(fmt, args, 0);
+    writeAbendLogMessage(fmt, args, 0);
     va_end(args);
 }
 
@@ -77,7 +77,7 @@ void Abend_Panic(int fmt, ...) {
     va_list args;
 
     va_start(args, fmt);
-    fn_802E3028((const char *)fmt, args, (int)&sPanicPrefix);
+    writeAbendLogMessage((const char *)fmt, args, (int)&sPanicPrefix);
     va_end(args);
     Abend_ReportFatal(&sPanicLabel);
     exit(-1);

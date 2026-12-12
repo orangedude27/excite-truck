@@ -973,7 +973,7 @@ void fn_80131368(char *arg0)
 extern int cacheGeneration;
 /* "LocaleUnXlator - really shouldn't use this in non-DEBUG mode" */
 extern char lbl_8032B328[];
-/* panic(): prints "PANIC: " + fmt (fn_802E3028), reports "PANIC" and exit(-1);
+/* panic(): prints "PANIC: " + fmt (writeAbendLogMessage), reports "PANIC" and exit(-1);
  * matched in src/game/abend.c as Abend_Panic. */
 int Abend_Panic(const char *, ...);
 
