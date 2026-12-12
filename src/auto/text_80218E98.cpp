@@ -542,7 +542,7 @@ extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" int lbl_8033F4B8[];
 extern "C" int sUiWidgetVtable[];
-extern "C" void *fn_80222340(void *, s32, s32, s32, s32, s32, s32);
+extern "C" void *constructWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void *constructUiWidgetFromLayout(void *, void *);
 extern "C" char lbl_8033E560[];
 extern "C" char lbl_8033DA60[];
@@ -1148,7 +1148,7 @@ extern "C" s32 fn_80219958(void *widget, s32 message) {
 #pragma dont_inline reset
 extern "C" void *fn_8021995C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Initialize a UI object: set up base layout, store arg5 at 0x254, install vtable lbl_8033F4B8, and optionally attach data when arg5 is nonzero. */
-    fn_80222340(arg0, arg1, arg2, arg3, 0, 0, arg4);
+    constructWidget(arg0, arg1, arg2, arg3, 0, 0, arg4);
     *(s32 *)((u8 *)arg0 + 0x254) = arg5;
     *(void **)arg0 = lbl_8033F4B8;
     if (arg5 != 0) {
@@ -1625,7 +1625,7 @@ extern "C" void fn_8021A744(void *widget) {
 extern "C" int sCursorWidgetVtable[];
 /* Construct a cursor-bound icon widget (vtable sCursorWidgetVtable) at (x, y), bound to *cursorPtr == cursorId. */
 /* Construct a cursor-bound icon widget at (x, y) that watches *cursorPtr for cursorId: build the base widget, install sCursorWidgetVtable, store the cursor pointer/id, and register the watched cursor value. */ extern "C" void *constructCursorWidget(void *self, s32 x, s32 y, s32 cursorIndex, s32 cursorValuePtr, s32 drawerId) {
-    fn_80222340(self, x, y, 0, 0, 0, drawerId);
+    constructWidget(self, x, y, 0, 0, 0, drawerId);
     *(s32 *)((u8 *)self + 0x254) = cursorValuePtr;
     *(void **)self = sCursorWidgetVtable;
     *(s32 *)((u8 *)self + 0x258) = cursorIndex;
@@ -1649,7 +1649,7 @@ extern "C" s32 fn_8021A804(void *widget, s32 message) {
 /* Cursor-bound icon widget (0x25C bytes), built by constructCursorIconWidget (vtable
  * lbl_8033F298, UI layout node types 16 and 27 in fn_80211690) and by the plain
  * constructCursorWidget (vtable sCursorWidgetVtable), which watches only the cursor.  The base
- * widget (fn_80222340) keeps its box at +0x04/+0x08, the values it watches at
+ * widget (constructWidget) keeps its box at +0x04/+0x08, the values it watches at
  * +0x30 (stride 0x10, count +0x230, added by addWidgetNotifyData), the drawer that
  * names the graphic to draw at +0x244 and where to draw it at
  * +0x248/+0x24C/+0x250.  This class adds the binding: +0x254 points at the
@@ -1672,7 +1672,7 @@ extern "C" int lbl_8033F298[];
 /* Build a cursor-bound icon widget at (x, y): the drawer names the graphic, cursor is the menu selection it is bound to and cursorId the value that selects it; watch tag 0 (the selection, when there is one) and tag 1 (the UI mode byte) so the widget is told when either changes. */ extern "C" void *constructCursorIconWidget(void *widgetObject, s32 x, s32 y, s32 cursorId, s32 *cursor, s32 drawer) {
     CursorIconWidget *widget = (CursorIconWidget *)widgetObject;
 
-    fn_80222340(widgetObject, x, y, 0, 0, 0, drawer);
+    constructWidget(widgetObject, x, y, 0, 0, 0, drawer);
     widget->cursor = cursor;
     *(void **)widgetObject = lbl_8033F298;
     widget->cursorId = cursorId;
@@ -6022,7 +6022,7 @@ fail_x:
 extern "C" void addWidgetNotifyData(void *arg0, s32 arg1, void *arg2, s32 arg3);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *fn_80222340(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+extern "C" void *constructWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     /* Initialize a UI/widget object: set up its base bounds, store its position/
        size and associated id, install its vtable, then run its Init method. */
     struct Dummy {
@@ -6072,7 +6072,7 @@ extern "C" void *fn_80222340(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 
 #pragma scheduling invalid_target
 extern "C" RET_802223C4 fn_802223C4(void *self, s32 shouldDelete) {
-    /* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by fn_80222340):
+    /* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by constructWidget):
      * reinstall the vtable, destroy the owned column list at +0x244, run the UI
      * widget base destructor and free the object when the delete flag is positive.
      * The intended name is the grid-menu widget destructor (matches confirmGridMenuSelection);
@@ -6110,11 +6110,11 @@ extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
     *(s32 *)((u8 *)widget + 0x24C) = y;
 }
 
-/* Constructs a derived UI widget: initializes the base widget via fn_80222340 with position (x, y), size (width, height), and id, installs vtable lbl_8033F880, and initializes derived fields at +0x254..+0x25C. */
+/* Constructs a derived UI widget: initializes the base widget via constructWidget with position (x, y), size (width, height), and id, installs vtable lbl_8033F880, and initializes derived fields at +0x254..+0x25C. */
 extern "C" void *fn_802224B4(void *self, s32 value25C, s32 x, s32 y,
                              s32 width, s32 height, s32 id, s32 value258,
                              u8 flag256, u8 flag257) {
-    fn_80222340(self, x, y, 0, width, height, id);
+    constructWidget(self, x, y, 0, width, height, id);
     *(void **)self = lbl_8033F880;
     *(s32 *)((u8 *)self + 0x25C) = value25C;
     *(s32 *)((u8 *)self + 0x258) = value258;
