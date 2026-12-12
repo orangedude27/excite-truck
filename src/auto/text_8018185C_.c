@@ -3227,7 +3227,7 @@ int fn_8018B084(void *car) {
     return *(int *)((unsigned char *)(lbl_8055E918 + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x20);
 }
 
-void fn_8018B09C(void *object) {
+void stampCarPhysicsTime(void *object) {
     /* Run the physics helper, then reset this object's float field at +0x26DC
        to the shared zero value held in sCurrentGameTime. */
     fn_8017D2C8();

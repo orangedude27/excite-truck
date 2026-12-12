@@ -28,7 +28,7 @@ void destroyCarObject(void *, int);
 void fn_80128668(void *); /* operator delete: MemFreeRing(ptr, 3) on a new'd object */
 void constructCarBase(void);
 void fn_80182074(void);
-void fn_8018B09C(void);
+void stampCarPhysicsTime(void);
 int fn_80265D38(void *, int);
 extern char lbl_80333C48[];
 extern float PSVECDotProduct(float *, float *);
@@ -670,7 +670,7 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     };
     float zero;
     Obj *subobj;
-    fn_8018B09C();
+    stampCarPhysicsTime();
     subobj = (Obj *)*(void **)((char *)self + 0x270C);
     subobj->f12(param1, param2, mode, param4);
     if (mode == 0x6D) {
