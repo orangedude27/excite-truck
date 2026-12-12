@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 /* Fixed-capacity list of pointers: `items` points at the `entries` storage that
  * follows the header, `count` is how many are in use and `capacity` how many fit
- * (fn_802B2384 appends, fn_802B2C98 looks an entry up by the name at +0x24). */
+ * (fn_802B2384 appends, findMaterialSetByName looks an entry up by the name at +0x24). */
 typedef struct PtrTable {
     /* 0x0 */ void **items;
     /* 0x4 */ int count;

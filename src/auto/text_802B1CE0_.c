@@ -811,9 +811,9 @@ int fn_802B2E08(int arg0)
   char *head;
   float stack[24];
   double conversion;
+  float scaleY;
   float scaleX;
   double negSine;
-  float scaleY;
   float normal;
   float scaleZ;
   float vertical;
@@ -826,9 +826,9 @@ int fn_802B2E08(int arg0)
   double sine;
   float x3;
   float product0;
+  float temp;
   float product1;
   double cosine;
-  float phase;
   float scale;
   register int arrayOffset;
   register int j;
@@ -841,6 +841,8 @@ int fn_802B2E08(int arg0)
   unsigned char *data;
   unsigned char *record;
   unsigned short selector;
+  unsigned char temp2;
+  float temp3;
   base = (char *) arg0;
   conversion = lbl_80564C28;
   scaleY = lbl_80564C10;
@@ -859,17 +861,20 @@ int fn_802B2E08(int arg0)
   head = *((char **) (obj + 0x10));
   if (head != 0)
   {
-    if ((*((unsigned char *) (obj + 0x2A0))) != 0)
+    temp2 = *((unsigned char *) (obj + 0x2A0));
+    if (temp2 != 0)
     {
       double drad = normal;
       double dvert = vertical;
+      float temp4;
+      temp4 = (float) dvert;
       entry = (float *) (obj + 0x18);
-      radial = (float) drad;
-      vertical = (float) dvert;
+      temp3 = (float) drad;
+      radial = temp3;
+      vertical = temp4;
       j = 0;
       do
       {
-        float temp;
         radius = ((float (*)(int, float, float)) randFloatInRange)(0, *((float *) (obj + 0x298)), *((float *) (obj + 0x29C)));
         entry[9] = radius;
         angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, lbl_80564C08);
@@ -891,7 +896,7 @@ int fn_802B2E08(int arg0)
         x3 = entry[9];
         entry[6] = x3 * ((float) sine);
         entry[7] = radial * x3;
-        entry[8] = ((float) cosine) * x3;
+        entry[8] = x3 * ((float) cosine);
         entry += 10;
       }
       while (((unsigned int) j) < 16U);
@@ -938,16 +943,16 @@ int fn_802B2E08(int arg0)
     else
       if ((*((float *) (obj + 8))) > normal)
     {
-      phase = getGameTimeSeconds();
+      normal = getGameTimeSeconds();
       
       entry = (float *) (obj + 0x18);
       j = 0;
       do
       {
-        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + phase, lbl_80564C18);
+        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + normal, lbl_80564C18);
         sine = (float) sin(angle);
         entry[3] = (*((float *) (obj + 8))) * ((float) sine);
-        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + (scaleZ * phase), lbl_80564C18);
+        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + (scaleZ * normal), lbl_80564C18);
         cosine = (float) cos(angle);
         j++;
         entry[5] = (*((float *) (obj + 8))) * ((float) cosine);
@@ -1003,7 +1008,7 @@ int fn_802B2E08(int arg0)
     }
     while (head != 0);
     fn_802DC8B4();
-    fn_802C8D74();
+    DrawList_RestoreNormalMode();
   }
   arrayOffset += 4;
   index++;
@@ -1511,7 +1516,7 @@ void fn_802B2C7C(void *object) {
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
 /* Look up an entry by name in lbl_804BE1FC and return it, or 0 if not found. */
-int fn_802B2C98(char *name) {
+int findMaterialSetByName(char *name) {
     void *table;
     int offset;
     int result;
