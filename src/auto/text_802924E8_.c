@@ -257,7 +257,7 @@ extern char gChunkSysNames[];
 extern void *operatorNew(int, const void *);
 extern void *createCarChunkSys(void *, void *, int);
 extern void *initTerChunkSys(void *, void *, int, int, int);
-extern void *fn_80294254(void *, void *, int, int, int);
+extern void *initWoodChunkSys(void *, void *, int, int, int);
 /* Allocates and initializes the chunk system for the given chunk type:
  * type 1/2/3 = car/ter/wood (new + its init fn); anything else panics.
  * Returns the initialized system (or 0 after the panic path is unreachable). */
@@ -281,7 +281,7 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     case 3:
         ptr = operatorNew(0x2230, str + 0x20);
         if (ptr != 0) {
-            return (int)fn_80294254(ptr, (void *)arg0, arg2, arg3, arg4);
+            return (int)initWoodChunkSys(ptr, (void *)arg0, arg2, arg3, arg4);
         }
         break;
     default:
@@ -1426,7 +1426,7 @@ void updateTerrainChunks(void *effect)
 }
 
 #pragma cplusplus on
-extern "C" void *fn_80294254(void *object, void *effectArg, int modelBase, int instance, int remapTexture) {
+extern "C" void *initWoodChunkSys(void *object, void *effectArg, int modelBase, int instance, int remapTexture) {
     class EffectArg {
     public:
         virtual void v0();
