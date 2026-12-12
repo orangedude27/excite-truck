@@ -65,7 +65,7 @@ void shutdownUIRenderer(void) {
 #define FlushArtList        fn_802350BC
 #define FreeBackgroundQuads fn_8022F294
 #define FreeFontCache       freeFontCache
-#define FreeUINodeList      fn_8022EBF0
+#define FreeUINodeList      shutdownUIContexts
     extern s32 gUIContext;
     extern void FreeCurrentUINode(void);
     extern void ReleaseUIContext(s32);

@@ -137,7 +137,7 @@ void fn_8022EB90(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_8022EBF0(void) {
+void shutdownUIContexts(void) {
     /* Shut down the node list: if any nodes remain, log, drain and free them, then free the list object. */
     void *node;
 
