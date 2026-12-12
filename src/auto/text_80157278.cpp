@@ -4438,7 +4438,7 @@ extern "C" void BonusGroup_updateSlotValue(ArrayTracker *group, s32 slot, f32 va
 
 #pragma use_lmw_stmw off
 /* Dispatch a three-argument event to each child entry in this container when it is active. */
-extern "C" void broadcastEventToChildren(Unk801577F0V* container, s32 arg1, s32 arg2, s32 arg3) {
+/* ArrayTracker's tracker-interface slot 0x24: while the group takes part in scoring, hand this three-integer bonus event to every tracker it owns through the same slot. */ extern "C" void broadcastEventToChildren(Unk801577F0V* container, s32 eventValue, s32 eventParam, s32 eventExtra) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -4450,15 +4450,15 @@ extern "C" void broadcastEventToChildren(Unk801577F0V* container, s32 arg1, s32 
         virtual void Call(s32, s32, s32);
     };
     if (container->m54 != 0) {
-        s32 offset;
-        s32 i;
-        i = 0;
-        offset = 0;
-        while (i < *(s32*)((u8*)container + 8)) {
-            void* item = *(void**)((u8*)*(void**)((u8*)container + 4) + offset);
-            ((Dummy*)item)->Call(arg1, arg2, arg3);
-            offset += 4;
-            i++;
+        s32 entryOffset;
+        s32 index;
+        index = 0;
+        entryOffset = 0;
+        while (index < *(s32*)((u8*)container + 8)) {
+            void* tracker = *(void**)((u8*)*(void**)((u8*)container + 4) + entryOffset);
+            ((Dummy*)tracker)->Call(eventValue, eventParam, eventExtra);
+            entryOffset += 4;
+            index++;
         }
     }
 }
