@@ -433,7 +433,7 @@ void fn_80193870(void *driver) {
     ((void (*)(void *, const char *))initLateralDirectionScaleChecked)(driver, lbl_8055A4B8);
 }
 
-void applyVehicleLaunchImpulse(void *driver) {
+/* Launch the driver's vehicle: apply a fixed +Z impulse of 13350 at a point 10 units ahead of the vehicle position (callback shape, one driver argument). */ void applyVehicleLaunchImpulse(void *driver) {
     register float zero = 0.0f;
     float accel[3], targetPos[3], offset[3];
     void *vehicle;
