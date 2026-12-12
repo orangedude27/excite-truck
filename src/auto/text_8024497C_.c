@@ -108,7 +108,7 @@ void fn_802449A0(void) {
 }
 /* Destructor-like cleanup: reset vtable/handlers, release owned subobjects at
  * +0xB0 and +0xB4, and free the object when freeFlag > 0. Returns the object. */
-void *fn_80244BD0(void *obj, s32 freeFlag) {
+void *UnlockList_Destructor(void *obj, s32 freeFlag) {
     if (obj != 0) {
         *(void **)obj = lbl_80342ED8;
         releaseFontBlock(*(s32 *)((char *)obj + 0xB0), lbl_80342ED8);
