@@ -33,7 +33,7 @@ extern void fn_801AD28C(void *, float *, void *, void *, float, float, float);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* __AXFXGetLfoSinTable_801769CC(void);
-extern int lbl_8055E774;
+extern int trailerCarCount;
 extern float lbl_80562764;
 extern void* trailerCarList[];
 
@@ -317,7 +317,7 @@ extern "C" void fn_801B8CC0(float *arg0, int arg1, int *arg2, float *arg3, float
 extern "C" void *createTrailerCar(void) {
     /* Allocate and initialize a "trlr_car" object (0x2760 bytes), set its vtable
        (lbl_803369D0), clear/init fields at 0x2700/0x2710/0x272C/0x2730/0x2738/0x275C,
-       assign the next global index (lbl_8055E774), store in the object table
+       assign the next global index (trailerCarCount), store in the object table
        (trailerCarList), and cache a per-object value from getRegisteredObject at 0x2754. */
     extern void *operatorNew(unsigned int, void *); /* allocate tagged memory */
     extern void constructCarBase(void *);                /* base object constructor/init */
@@ -326,7 +326,7 @@ extern "C" void *createTrailerCar(void) {
     extern char lbl_803369D0[];                     /* trlr_car vtable */
     extern void *trailerCarList[];                    /* global trlr_car object table */
     extern float lbl_80562750;                      /* 0.0f constant */
-    extern int lbl_8055E774;                        /* next trlr_car object index */
+    extern int trailerCarCount;                        /* next trlr_car object index */
     void *car;
     void *vtable;
     float zeroFloat;
@@ -344,9 +344,9 @@ extern "C" void *createTrailerCar(void) {
         *(int *)((char *)car + 0x2710) = zero;
         *(float *)((char *)car + 0x272C) = zeroFloat;
         *(float *)((char *)car + 0x2730) = zeroFloat;
-        index = lbl_8055E774;
+        index = trailerCarCount;
         *(int *)((char *)car + 0x2700) = index;
-        lbl_8055E774 = index + 1;
+        trailerCarCount = index + 1;
         trailerCarList[*(int *)((char *)car + 0x2700)] = car;
         *(int *)((char *)car + 0x2754) =
             getRegisteredObject(*(int *)((char *)car + 0x2700));
@@ -444,7 +444,7 @@ extern "C" void *createTrailerCar(void) {
         while (recordIndex < *(int *)((char *)manager + 0x394)) {
             int carIndex = *(int *)(record + 0x60);
             if (carIndex < 0) goto no_object;
-            if (carIndex >= lbl_8055E774) goto no_object;
+            if (carIndex >= trailerCarCount) goto no_object;
             carObject = objectTable[carIndex];
             goto have_object;
         no_object:
@@ -488,7 +488,7 @@ extern "C" void *createTrailerCar(void) {
 #pragma cplusplus off
 void *destroyTrailerCar(struct TrlrCar *car, s32 deleteFlag) {
 #define trlrCars trailerCarList     /* the trailer cars, by index */
-#define trlrCarCount lbl_8055E774 /* how many there are */
+#define trlrCarCount trailerCarCount /* how many there are */
     if (car != 0) {
         s32 index = car->index;
         trlrCars[index] = 0;
