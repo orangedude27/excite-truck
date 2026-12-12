@@ -1434,7 +1434,7 @@ extern "C" void fn_8029A114(void* state) {
     *(volatile int *)((char *)state + 0x40) = -1;
 }
 
-extern "C" int fn_8029A290(void*, void*);
+extern "C" int carPoseDiverged(void*, void*);
 extern "C" void updateShadowFromCar(void*, void*);
 /* If this object has a valid slot index, validate the slot is active and, when
  * it matches the target object for arg0+0x3C, apply/update via updateShadowFromCar;
@@ -1444,7 +1444,7 @@ extern "C" void refreshVehicleShadow(void* arg0) {
     if (slotIndex != -1) {
         if (*((unsigned char*)gTexPatternSlots + slotIndex * 0x2C + 0x28) != 0) {
             void* target = (void*)GetCarSnapshot(*(int*)((char*)arg0 + 0x3C));
-            if (fn_8029A290(arg0, target) != 0) {
+            if (carPoseDiverged(arg0, target) != 0) {
                 updateShadowFromCar(arg0, target);
             }
         } else {
@@ -1479,7 +1479,7 @@ extern "C" void updateVehicleShadow(void *arg0, int arg1, int arg2) {
 /* Returns nonzero when objects A and B are too far apart (the squared distance
    of their +0x24 position vectors exceeds 0.25) or their facing vectors diverge
    (dot product below 0.9659, lbl_80564604). */
-extern "C" int fn_8029A290(void* objectA, void* objectB) {
+extern "C" int carPoseDiverged(void* objectA, void* objectB) {
     extern float PSVECSquareDistance(const void*, const void*);
     extern float PSVECDotProduct(const void*, const void*);
     extern float lbl_80564604;
