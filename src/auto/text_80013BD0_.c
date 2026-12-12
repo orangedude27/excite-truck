@@ -1330,7 +1330,7 @@ void mat33SetRotationY(void *, f32);
 /* Build a 3x3 rotation matrix in outMatrix from the Euler angles in angles:
    start with the Y rotation, then multiply in an X rotation and a Z rotation,
    each built into a scratch matrix and applied with mat33Mul. */
-void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
+/* Build a 3x3 rotation matrix in outMatrix from the Euler angles in angles: start with the Y (yaw) rotation, then multiply in the X (pitch) rotation and the Z (roll) rotation, each built into a scratch matrix and applied with mat33Mul. */ void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
     f32 stepMatrix[9];
     f32 yaw = angles->y;
     f32 pitch = angles->x;
