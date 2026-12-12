@@ -511,7 +511,7 @@ void *fn_80287C80(void *object, s32 shouldFree) {
 }
 
 #pragma dont_inline on
-void fn_80287CE8(int effectSlot, void *carName, int effectId, int flags) {
+void loadCarEffectEntry(int effectSlot, void *carName, int effectId, int flags) {
     char path[0x40];
     /* Load a car's "<name>.car/efx.val" effect file into its table slot, then parse it. */
     sprintf(path, lbl_80348A20, carName);
@@ -671,7 +671,7 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
 void initCarEffectTable(void) {
     /* Build the global per-car effect table ("efx car tab"): one 0x28-byte slot per
        active car (CarMgrTail.realCount).  Each slot loads that car's effect file
-       (fn_80287CE8 parses it) using the effect-group pointer at +0x48 of the car's
+       (loadCarEffectEntry parses it) using the effect-group pointer at +0x48 of the car's
        slot object in gCarEffectIdTable (0 beyond the first 8 cars) and the flags at
        +0xB8 of the car record. */
     extern int getRealCarRecordCount(void);
@@ -702,7 +702,7 @@ void initCarEffectTable(void) {
             else
                 slotId = 0;
             effectId = fn_801EE0C8(slotId);
-            fn_80287CE8(gCarEffectTable + entryOffset,
+            loadCarEffectEntry(gCarEffectTable + entryOffset,
                         (void *)(carEntry + 0x88), effectId,
                         *(int *)(carEntry + 0xB8));
         }
