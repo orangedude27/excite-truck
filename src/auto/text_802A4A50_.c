@@ -82,7 +82,7 @@ void fn_802A59E0(void);
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
 void scatterWeatherParticles(s32);
-extern s32 lbl_8055F894, snowModelInstance, snowQuadTexture;
+extern s32 weatherParticleEffect, snowModelInstance, snowQuadTexture;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 MRModel_ReleaseModel(void);
 s32 releaseTextureRef(s32);
@@ -224,8 +224,8 @@ void shutdownWeatherResources(void) {
     if (resource != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(resource); snowModelInstance = -1; }
     releaseTextureRef(snowQuadTexture);
     fn_802A597C();
-    resource = lbl_8055F894;
-    if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); lbl_8055F894 = 0; }
+    resource = weatherParticleEffect;
+    if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); weatherParticleEffect = 0; }
     resource = gSnowSystem;
     if (resource != 0) { ((void (*)(s32, s32))fn_802A5B8C)(resource, 1); gSnowSystem = 0; }
     resource = gRainSystem;
@@ -445,7 +445,7 @@ extern "C" s32 readDropletSource(float *out, void *object) {
 #pragma scheduling on
 
 extern f32 lbl_8056485C, lbl_80564868, lbl_8056486C, lbl_80564870, lbl_80564874;
-extern s32 lbl_8055F894;
+extern s32 weatherParticleEffect;
 extern unsigned char lbl_80349BF0[];
 extern unsigned char lbl_804BCFB8[];
 extern s32 lbl_8055CBE8;
@@ -502,7 +502,7 @@ extern "C" void fn_802A50F8(void) {
     initPtr = &frame.init;
     u8 *p1c = base + 0x1c;
     u8 *p80 = base + 0x80;
-    lbl_8055F894 = createParticleEffect(initPtr, p80, p1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
+    weatherParticleEffect = createParticleEffect(initPtr, p80, p1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = lbl_804BCFB8;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
@@ -610,7 +610,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     f32 mag;
     f32 *mat;
     s32 j;
-    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&s_floatEpsilon || !lbl_8055F894) {
+    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&s_floatEpsilon || !weatherParticleEffect) {
         return;
     }
     base = (u8 *)gRainSystem;
@@ -675,7 +675,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     sp8[0] += mat[9];
                     sp8[1] += mat[10];
                     sp8[2] += mat[11];
-                    fn_8028E584(lbl_8055F894, sp8, sp20);
+                    fn_8028E584(weatherParticleEffect, sp8, sp20);
                 }
             }
         }
