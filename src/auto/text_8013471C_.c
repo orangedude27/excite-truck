@@ -21,7 +21,7 @@ extern void *getCurrentModeObject(void);
   extern s32 fn_801769A8(void);
   extern void *allocAIDriver(void);
       /* getAiDriver takes bits arg; see definition */
-  extern void *fn_80134FF8(void);
+  extern void *allocNullDriver(void);
   extern void *fn_801350C0(void);
   extern void *fn_801A520C(void *, void *);
   extern void *getArenaMaster(void);
@@ -604,7 +604,7 @@ extern "C" void *getAiDriver(s32 arenaType)
             return allocAIDriver();
         default:
             Abend_Log(sNoArenaDriverMsg, (void *)arenaType);
-            return fn_80134FF8();
+            return allocNullDriver();
         }
     }
     return (void *)driver;
@@ -628,7 +628,7 @@ s32 fn_80134F40(void) {
         driverBits = *((u32*)driver + 1);
         if (driverBits & 0x100) driver = allocAIDriver();
         else if (driverBits & 0x200) driver = ((void *(*)(s32))getAiDriver)(driverBits);
-        else driver = fn_80134FF8();
+        else driver = allocNullDriver();
     }
     {
         register const void *name = lbl_8032BC84;
@@ -639,7 +639,7 @@ s32 fn_80134F40(void) {
     return car;
 }
 #pragma scheduling invalid_target
-void *fn_80134FF8(void) {
+void *allocNullDriver(void) {
     void **object = operatorNew(4, sNullDriverName);
     /* Allocate a NullDriver instance and point it at its vtable. */
     if (object != 0) {
