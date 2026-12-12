@@ -1342,7 +1342,7 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
  * (shwenv.tex) instead of cenvmap.tex when mode is set -, resets the wheelmod
  * class table, marks that no UI view is being drawn and creates the two UI
  * cameras. */
-void fn_80255604(s32 mode) {
+void initUiCarScene(s32 mode) {
     extern char gStringPool[]; /* this file's string pool, "fwheelbuf" ... */
     extern u8 sCurrentUiView;     /* which UI view is being drawn (0 = none) */
     WaitForNamedResource(gStringPool + 0x1E0); /* wait for this resource to load */
@@ -1603,7 +1603,7 @@ __declspec(section ".sdata") extern float kUiSmoothFactor, lbl_80563A68, lbl_805
 __declspec(section ".sdata") extern char kSkyModName[];
 extern char kCcBackModName[];
 __declspec(section ".data") extern void *gActiveModelTable[];
-extern void fn_80255604(s32);
+extern void initUiCarScene(s32);
 extern void createUiCameraView(void);
 extern void stepVehicleSimulation(float);
 extern s32 mrModelCreateFromPath(void *, s32, s32);
@@ -1616,7 +1616,7 @@ extern s32 mrModelCreateFromPath(void *, s32, s32);
  * table and seed its three starting position floats. */
 void registerUICarModel(void *model) {
     if (gActiveModelCount == 0) {
-        fn_80255604(*(s32 *)((char *)model + 0x120));
+        initUiCarScene(*(s32 *)((char *)model + 0x120));
     }
     if (sCurrentUiView != 0) {
         createUiCameraView();
