@@ -78,7 +78,7 @@ extern void *fn_801F69C8(void *);
 extern void *fn_801F6D20(void *);
 extern void *fn_801F7090(void *);
 /* Allocate and initialize the three global cloth system pools/buffers and clear their state pointers. */
-void fn_801F4CD8(void) {
+void initClothSystems(void) {
     char *poolData = lbl_8033AC68;
     void *allocated;
 
