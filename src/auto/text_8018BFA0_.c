@@ -305,7 +305,7 @@ extern float lbl_80561F74;
 extern float lbl_80562050;
 extern float lbl_80561F8C;
 extern float sCurrentGameTime;
-extern float lbl_80561F70;
+extern float kMaxSearchDistance;
 extern float PSQUATMultiply(void *, void *);
 extern float lbl_80562038;
 extern float lbl_8056203C;
@@ -347,7 +347,7 @@ static inline float Chan2_8018F2C0(unsigned char v, float zero, float one, float
 #pragma use_lmw_stmw off
 /* Return the index of the entry (starting at 1) in the 0x34-byte table at +0x26C of arg0 whose field at +0x20 has the smallest PSQUATMultiply result with arg1. */
 int findNearestEntryIndex(void *arg0, void *arg1) {
-    float minValue = lbl_80561F70;
+    float minValue = kMaxSearchDistance;
     int entryOffset, bestIndex, entryIndex;
     int **tableInfo = (int **)((char *)arg0 + 0x26C);
     bestIndex = 0;
@@ -2072,7 +2072,7 @@ extern float lbl_80561F74;
 extern float lbl_80562050;
 extern float lbl_80561F8C;
 extern float sCurrentGameTime;
-extern float lbl_80561F70;
+extern float kMaxSearchDistance;
 int dispatchChallengeSubTask(int, int, int);
 int resetSlipRecord(int);
 float PSQUATMultiply(void *, void *);
