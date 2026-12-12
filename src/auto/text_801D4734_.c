@@ -1653,26 +1653,24 @@ void initCameraShakeASE(void *object) {
     *(int *)((char *)object + 0x14) = 0;
 }
 
+/* Aliases for the shared heap free entry points (project-wide renames are blocked). */
+#define freeOwnedHeapBlock    fn_80128658
+#define deleteCppObjectObj    fn_80128668
+
 #pragma push
 #pragma scheduling invalid_target
 void *destroyCameraShakeASE(void *object, int shouldDelete) {
-#define VTable_80338C78 lbl_80338C78
-#define FreeBlock       fn_80128658
-#define FreeObject      fn_80128668
     /* CameraShake_ASE destructor: restore the vtable, clear the field at +4,
      * free the owned block at +0x14 and optionally delete the object. */
     s32 ownedBlock;
     if (object != 0) {
         ownedBlock = *(s32 *)((char *)object + 0x14);
-        *(char **)object = VTable_80338C78;
+        *(char **)object = lbl_80338C78;
         *(s32 *)((char *)object + 4) = 0;
-        if (ownedBlock != 0) FreeBlock(ownedBlock);
-        if (shouldDelete > 0) ((void (*)(void *))FreeObject)(object);
+        if (ownedBlock != 0) freeOwnedHeapBlock(ownedBlock);
+        if (shouldDelete > 0) ((void (*)(void *))deleteCppObjectObj)(object);
     }
     return object;
-#undef VTable_80338C78
-#undef FreeBlock
-#undef FreeObject
 }
 #pragma pop
 #pragma cplusplus on
