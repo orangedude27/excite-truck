@@ -1,7 +1,7 @@
 #include <types.h>
 
 extern s32 cnodeLiveCount;  /* cnodes handed out */
-extern void **lbl_8055EFF8; /* the "cnode::pool" ObjectPool */
+extern void **cnodePool; /* the "cnode::pool" ObjectPool */
 extern s32 lbl_8055EFFC;  /* UIContexts handed out */
 extern void **lbl_8055F000; /* the "UIContext::pool" ObjectPool */
 extern s32 lbl_8055F004;  /* head/tail record of the UI-context list */
@@ -43,7 +43,7 @@ typedef struct UIContext {
 
 #define STR_CNODE_POOL      lbl_80340280 /* "cnode::pool" */
 #define STR_UICONTEXT_POOL  lbl_80340290 /* "UIContext::pool" */
-#define sCNodePool          lbl_8055EFF8 /* ObjectPool of 8-byte cnodes */
+#define sCNodePool          cnodePool /* ObjectPool of 8-byte cnodes */
 #define sCNodeLiveCount     cnodeLiveCount /* cnodes handed out */
 #define sUIContextPool      lbl_8055F000 /* ObjectPool of 0x3c-byte UIContexts */
 #define sUIContextLiveCount lbl_8055EFFC /* UIContexts handed out */
@@ -70,9 +70,9 @@ void *acquireCNode(int unused0, void *unused1) {
         if (pool != 0) {
             pool = objectPoolConstruct(pool, lbl_80340280, 0x20, 8);
         }
-        lbl_8055EFF8 = pool;
+        cnodePool = pool;
     }
-    if (objectPoolAlloc(lbl_8055EFF8) != 0) {
+    if (objectPoolAlloc(cnodePool) != 0) {
         cnodeLiveCount += 1;
     }
 }
@@ -81,10 +81,10 @@ void *acquireCNode(int unused0, void *unused1) {
 extern "C" void releaseCNode(void *context) {
     /* Return a context to its object pool and destroy the pool when the live count reaches zero. */
     class PoolObject { public: virtual ~PoolObject(); };
-    fn_8012A364(lbl_8055EFF8, context);
+    fn_8012A364(cnodePool, context);
     if (--cnodeLiveCount == 0) {
-        delete (PoolObject *)lbl_8055EFF8;
-        lbl_8055EFF8 = 0;
+        delete (PoolObject *)cnodePool;
+        cnodePool = 0;
     }
 }
 #pragma cplusplus reset
