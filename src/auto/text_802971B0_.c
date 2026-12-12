@@ -345,13 +345,13 @@ extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
  * It installs the destructor's vtable, releases the "FlipBook" keyframe
  * collection the element plays, and frees the element itself when the delete
  * flag says the caller allocated it. */
-void *destroyFlipBookElem(FlipBookElem *elem, s32 deleteFlag) {
-    s32 book;
+/* Deleting destructor of a FlipBookElem: installs the vtable, releases its "FlipBook" keyframe collection, and frees the element when deleteFlag > 0. */ void *destroyFlipBookElem(FlipBookElem *elem, s32 deleteFlag) {
+    s32 bookHandle;
 
     if (elem != 0) {
-        book = elem->book;
+        bookHandle = elem->book;
         elem->vtable = &FlipBookElem_vtable;
-        if (book != 0) FlipBook_release(book);
+        if (bookHandle != 0) FlipBook_release(bookHandle);
         elem->book = 0;
         if (deleteFlag > 0) Mem_freeObject(elem);
     }
