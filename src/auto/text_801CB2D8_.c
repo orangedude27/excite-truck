@@ -1629,7 +1629,7 @@ done:
 
 /* Outputs two cached state values from sStatHandler (+0x2AC, +0x2B0) into the
  * provided pointers, or 0/-1 when the current context is unavailable. */
-void fn_801CD730(s32 *outValue0, s32 *outValue1) {
+void getCachedStatValues(s32 *outValue0, s32 *outValue1) {
     if (statManagerIsUnavailable() != 0) {
         if (outValue0 != 0) *outValue0 = 0;
         if (outValue1 != 0) *outValue1 = -1;
@@ -2132,14 +2132,14 @@ extern s32 *__AXFXGetLfoSinTable_801769CC(void);
 extern int getCurrentIdentSlot(void);
 extern void *getContestRecordEntry(s32, s32, s32);
 extern int fn_80160AB4(void);
-extern void fn_801CD730(s32 *, s32 *);
+extern void getCachedStatValues(s32 *, s32 *);
 #pragma dont_inline on
 int canAccessStats(void) {
     /* Stat-access check: 1 when stats may be touched, 0 only when neither the
      * ident-slot record nor the cached stat state holds a usable index.
      * The manager-unavailable case also answers 1. The limit is the rank bound
      * from fn_80160AB4; a record's index is the word at +0x8, the cached one is
-     * the value at sStatHandler+0x2B0 (fn_801CD730). */
+     * the value at sStatHandler+0x2B0 (getCachedStatValues). */
     s32 cachedIndex;
     s32 cachedValue;
     s32 *lfoTable2;
@@ -2162,7 +2162,7 @@ int canAccessStats(void) {
 
     cachedIndex = -1;
     cachedValue = 0;
-    fn_801CD730(&cachedValue, &cachedIndex);
+    getCachedStatValues(&cachedValue, &cachedIndex);
     if ((cachedIndex >= 0) && (cachedIndex <= limit)) return 1;
     return 0;
 }
