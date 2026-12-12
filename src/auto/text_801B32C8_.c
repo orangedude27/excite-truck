@@ -547,21 +547,21 @@ void fn_801B3C64(void* object) {
 typedef void (*Vfn2)(void*, s32);
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *deleteCollisionSoundSlot(void *self, s32 shouldDelete) {
+/* Deleting destructor of the collision-sound slot (sCollisionSoundSlotVTable slot +0x8): install the vtable, destroy the Sound3D at +0x1C through its vtable, and free the slot when shouldDelete > 0. */ extern "C" void *deleteCollisionSoundSlot(void *slot, s32 shouldDelete) {
     /* Destructor-like cleanup: install vtable, destroy owned object at +0x1C, and
        optionally free the object when shouldDelete > 0. */
-    if (self != NULL) {
-        void *owned = *(void **)((u8 *)self + 0x1C);
-        *(void **)self = (void *)&sCollisionSoundSlotVTable;
-        if (owned != NULL) {
-            if (owned != NULL)
-                ((VTable_801B3C98 *)owned)->destroy(1);
-            *(void **)((u8 *)self + 0x1C) = NULL;
+    if (slot != NULL) {
+        void *ownedChild = *(void **)((u8 *)slot + 0x1C);
+        *(void **)slot = (void *)&sCollisionSoundSlotVTable;
+        if (ownedChild != NULL) {
+            if (ownedChild != NULL)
+                ((VTable_801B3C98 *)ownedChild)->destroy(1);
+            *(void **)((u8 *)slot + 0x1C) = NULL;
         }
         if (shouldDelete > 0)
-            fn_80128668(self);
+            fn_80128668(slot);
     }
-    return self;
+    return slot;
 }
 #pragma cplusplus reset
 #pragma scheduling on
