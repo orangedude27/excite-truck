@@ -29,7 +29,7 @@ extern float lbl_80562418;
 extern float lbl_8056241C;
 extern double lbl_80562420;
 extern float lbl_80562428;
-extern float *fn_80265D98(void);
+extern float *getMoveBlendParams(void);
 extern void fn_8012F57C(int, void *, void *, float);
 #pragma dont_inline on
 /* Integrate one axis of constant-acceleration motion over dt:
@@ -938,7 +938,7 @@ void fn_801A7530(void *camera, void *blendParams) {
         *(float *)((char *)blendParams + 0xC) = one;
         *(float *)blendParams = one;
     } else {
-        src = fn_80265D98();
+        src = getMoveBlendParams();
         *(float *)blendParams = *src;
         *(WordPair *)((char *)blendParams + 4) = *(WordPair *)((char *)src + 4);
         *(int *)((char *)blendParams + 0xC) = *(int *)((char *)src + 0xC);

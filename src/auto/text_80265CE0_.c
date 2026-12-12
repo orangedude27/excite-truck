@@ -104,7 +104,7 @@ void fn_80265D94(void) {}
 
 /* Camera move-follow blend-parameter query stub: returns null in this build,
  * so callers fall back to fully blending the camera with 1.0 factors. */
-float *fn_80265D98(void) {
+float *getMoveBlendParams(void) {
     return 0;
 }
 
