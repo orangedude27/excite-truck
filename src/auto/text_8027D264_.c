@@ -177,9 +177,9 @@ void *fn_8027D494(void *playerBlock) {
     return playerBlock;
 }
 
-void *fn_8027D5B8(void *);
+void *constructEffectGroupEntry(void *);
 /* Construct an object with vtable sEffectGroupListVtable and a 6-element inline array of
- * 0x1F4-byte entries at offset 0x14 (constructed with fn_8027D5B8, destroyed
+ * 0x1F4-byte entries at offset 0x14 (constructed with constructEffectGroupEntry, destroyed
  * with destroyEffectGroupEntry). */
 void *fn_8027D504(void *arg0) {
     struct Object {
@@ -195,7 +195,7 @@ void *fn_8027D504(void *arg0) {
     obj->arrayUsed = 0;
     obj->arrayBase = (char *)arg0 + (unsigned short)0x14;
     obj->arrayCapacity = 6;
-    fn_8002F53C((char *)arg0 + 0x14, fn_8027D5B8, destroyEffectGroupEntry, 0x1F4, 6);
+    fn_8002F53C((char *)arg0 + 0x14, constructEffectGroupEntry, destroyEffectGroupEntry, 0x1F4, 6);
     return arg0;
 }
 
@@ -211,7 +211,7 @@ int fn_8027D578(int object, int deleteFlag) {
 /* Default constructor for a 0x1F4-byte container entry (vtable lbl_80347CC0):
    initializes its 6-slot embedded array of 0x3C-byte elements at +0x24 and
    clears its active flag at +0x04. */
-void *fn_8027D5B8(void *thisPtr) {
+void *constructEffectGroupEntry(void *thisPtr) {
     int *elements;
     *(void **)thisPtr = lbl_80347CC0;
     elements = (int *)((char *)thisPtr + 0x24);
