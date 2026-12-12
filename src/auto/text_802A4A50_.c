@@ -105,7 +105,7 @@ f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055F8A4;
 extern f32 lbl_80564840, lbl_80564844;
-extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_80564888;
+extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, kDefaultRangeMax;
 void randomizeSpawnPoints();
 void appendSampleVector(void *, f32 *);
 f32 randFloatInRange(s32, f32, f32);
@@ -842,7 +842,7 @@ s32 destroySnowSystem(s32 arg0, s32 arg1)
 /* Initialize a snow/weather particle emitter: default depth range (0.5..5.0), spread and offsets, then seed noise triplets and generate particle points. */
 void initSnowEmitter(void *emitter) {
     f32 zero = 0.0f;
-    f32 depthMax = lbl_80564888;
+    f32 depthMax = kDefaultRangeMax;
     f32 depthMin = 0.5f;
     f32 spread = 1.0f;
     *(f32 *)((u8 *)emitter + 0x20) = spread;
@@ -1297,14 +1297,14 @@ void *destroyRainSystem(void *object, s32 deleteFlag) {
 extern f32 lbl_80564850;
 extern f32 lbl_80564858;
 extern f32 lbl_8056485C;
-extern f32 lbl_80564888;
+extern f32 kDefaultRangeMax;
 s32 generateEffectSamples(void *, f32, f32, f32);
 #pragma scheduling off
 s32 fn_802A6A44(s32 *arg0) {
     f32 zero = lbl_80564858;
     f32 unit = lbl_8056485C;
     f32 half = lbl_80564850;
-    f32 rangeMax = lbl_80564888;
+    f32 rangeMax = kDefaultRangeMax;
     f32 *config = (f32 *)arg0;
     /* Set up an effect's random-sample config (scale, primary range and
      * defaults) and generate its entries. */
