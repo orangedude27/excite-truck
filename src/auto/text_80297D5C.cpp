@@ -98,7 +98,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void transformEffectEntryPosition(void*, void* = 0);
   extern "C" void releaseTextureRef(int);
   extern "C" void spawnTorchFireEffects(void*);
-  extern "C" void fn_80299544(void* = 0);
+  extern "C" void updateEffectDrawFades(void* = 0);
     extern "C" void tickEmitterSlotPool(void *);
     extern "C" void updateRingFires(void*);
     extern "C" void animateRingFire(void *, void *, float);
@@ -334,7 +334,7 @@ extern "C" void updateRaceEffectSubsystems(void) {
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
         updateEffectSystemEntries(lbl_8055F7C8);
         spawnTorchFireEffects(gTorchFireMan);
-        if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
+        if (lbl_8055F7C4 != 0) updateEffectDrawFades(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
         if (gRingFireEffects != 0) updateRingFires(gRingFireEffects);
         if (gVehicleShadowState != 0) refreshVehicleShadow(gVehicleShadowState);
@@ -1026,7 +1026,7 @@ extern "C" void fn_80299504(void* manager) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_80299544(void *arg0)
+extern "C" void updateEffectDrawFades(void *arg0)
 {
   float dt = readFrameTime();
   float f2, f4, f5, f6;
