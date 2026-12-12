@@ -2177,7 +2177,7 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
 #pragma scheduling on
 #pragma pop
 
-extern void fn_801D0A24(void *, void *);
+extern void notifyEventListenersList2(void *, void *);
 extern void fn_801AC0A0();
 extern void notifySoeventListenersList2(void *, int);
 extern void fn_801A9AB0(void *, void *);
@@ -2227,12 +2227,12 @@ void fn_801AD750(void *arg0, void *arg1) {
     }
 }
 #pragma pop
-extern void fn_801D0A24(void *arg0, void *arg1);
+extern void notifyEventListenersList2(void *arg0, void *arg1);
 void fn_801AD7A4(void *object, void *unused, void *eventData, int slotIndex) {
     /* Forward an event notification to listeners for slot indices below 8, using the object's subobject at +0x23C when present. */
     if (slotIndex >= 8) return;
     if (object != 0) object = (char *)object + 0x23C;
-    fn_801D0A24(object, eventData);
+    notifyEventListenersList2(object, eventData);
 }
 /* Post an obstacle event for `obstacle` (two vectors and an event code, via the
  * obstacle-event dispatcher fn_801AC0A0); when `vehicle` is one of the four

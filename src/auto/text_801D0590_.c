@@ -208,7 +208,7 @@ void fn_801D0800(s32 listener) {
 #pragma use_lmw_stmw off
 /* Notify every listener in the second listener list (sDispatchList2): call the first
    virtual function of each entry's dispatch sub-object, with the notifier's own
-   sub-object as its argument.  fn_801D0934, notifySoeventListenersList2 and fn_801D0A24 walk the
+   sub-object as its argument.  fn_801D0934, notifySoeventListenersList2 and notifyEventListenersList2 walk the
    same list for the three virtual functions after this one. */
 extern "C" void fn_801D08C0(void *notifier) {
     struct Listener {
@@ -259,7 +259,7 @@ extern "C" void fn_801D0934(void *notifier) {
  * truck whose scene-object tag is one of the four soevent vehicles, passing its
  * own +0x23C sub-object and the object's record index (+0x1EC).  This is the
  * third of the four walkers of this list -- fn_801D08C0, fn_801D0934, this one
- * and fn_801D0A24 run virtual slots 0, 1, 2 and 3 of every entry. */
+ * and notifyEventListenersList2 run virtual slots 0, 1, 2 and 3 of every entry. */
 /* Call virtual slot 2 (onEvent) of every listener in sDispatchList2 with the notifier's sub-object and the event data. */ extern "C" void notifySoeventListenersList2(void *notifier, void *eventData) {
     struct Listener {
         virtual void f0();
@@ -280,7 +280,7 @@ extern "C" void fn_801D0934(void *notifier) {
 #pragma cplusplus on
 /* Notify every listener in the second listener list (sDispatchList2): call virtual
  * slot 3 on each entry's dispatch sub-object with the notifier and event data. */
-extern "C" void fn_801D0A24(void *notifier, void *eventData) {
+extern "C" void notifyEventListenersList2(void *notifier, void *eventData) {
     struct Listener {
         virtual void f0();
         virtual void f1();
