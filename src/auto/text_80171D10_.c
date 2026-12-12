@@ -197,12 +197,12 @@ void fn_80171D94(int unused) {
 #pragma dont_inline on
 int fn_80171DE4(void *point) {
     extern int pointInContainer(int, float, float);
-    extern int lbl_8055E3A4;
+    extern int gBoundSetContainer;
 
     /* Returns 1 if a global spatial container exists and the given 2D point hits it. */
     int hit = 0;
 
-    if (lbl_8055E3A4 != 0 && pointInContainer(lbl_8055E3A4, *(float *)point, *(float *)((char *)point + 4)) != 0) {
+    if (gBoundSetContainer != 0 && pointInContainer(gBoundSetContainer, *(float *)point, *(float *)((char *)point + 4)) != 0) {
         hit = 1;
     }
 
@@ -212,7 +212,7 @@ int fn_80171DE4(void *point) {
 int isPositionClear(void *__restrict arg0) {
     extern int fn_802B04D4(float *);
     extern int pointInContainer(int, float, float);
-    extern int lbl_8055E3A4;
+    extern int gBoundSetContainer;
     float last = *(float *)((char *)arg0 + 4);
     float position[3];
 
@@ -220,7 +220,7 @@ int isPositionClear(void *__restrict arg0) {
     position[1] = 10.0f;
     position[2] = last;
     if (fn_802B04D4(position)) return 0;
-    if (lbl_8055E3A4 && pointInContainer(lbl_8055E3A4, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
+    if (gBoundSetContainer && pointInContainer(gBoundSetContainer, *(float *)arg0, *(float *)((char *)arg0 + 4))) return 0;
     return 1;
 }
 
@@ -817,7 +817,7 @@ void *createCrushMaster(void) {
     extern char lbl_80330F48[];
     extern char lbl_80331018[];
     extern float lbl_80561A44, lbl_80561A80, lbl_80561A90, lbl_8055E3A8;
-    extern int lbl_8055E3A4;
+    extern int gBoundSetContainer;
     char *strings = lbl_80330F48;
     unsigned int zero = 0;
     void *master = operatorNew(0x2BC, strings + 0x2C);
@@ -863,10 +863,10 @@ void *createCrushMaster(void) {
         {
             void *zoneSetName = strings + 0x38;
             bytes[0x289] = (unsigned char)zero;
-            lbl_8055E3A4 = buildBoundSetList(zoneSetName);
+            gBoundSetContainer = buildBoundSetList(zoneSetName);
             *(int *)&lbl_8055E3A8 = RegisterTextureByName(strings + 0x48, 0);
             *(int *)(bytes + 0x198) = RegisterTextureByName(strings + 0x58, 0);
-            if (lbl_8055E3A4 != 0)
+            if (gBoundSetContainer != 0)
                 Abend_Log(strings + 0x64, zoneSetName);
             *(int *)(bytes + 0x2B4) = createSoundObject(strings + 0x8C, 1);
             bytes[0x2B8] = (unsigned char)zero;
@@ -892,7 +892,7 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
        textures, then releases the round's animation set and its six sounds and
        clears the subtask header.  deleteFlag > 0 also frees the object. */
     extern char lbl_80331018[];
-    extern int lbl_8055E3A4;
+    extern int gBoundSetContainer;
     extern float lbl_8055E3A8;
     extern void destroyResourceContainer(void *noGoZones);
     extern void releaseTextureRef(int texture);
@@ -907,9 +907,9 @@ extern "C" void *destroyCrushMaster(CrushMaster *self, int deleteFlag) {
         if (preraceSound != 0) {
             if (preraceSound != 0) preraceSound->destroy(1);
         }
-        if (lbl_8055E3A4 != 0) {
-            destroyResourceContainer((void *)lbl_8055E3A4);
-            lbl_8055E3A4 = 0;
+        if (gBoundSetContainer != 0) {
+            destroyResourceContainer((void *)gBoundSetContainer);
+            gBoundSetContainer = 0;
         }
         releaseTextureRef(*(int *)&lbl_8055E3A8);
         releaseTextureRef(self->radarTexture);
