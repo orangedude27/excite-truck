@@ -246,7 +246,7 @@ struct F92Obj {
     void *w104; // 0x104
     void *w108; // 0x108: dispatch table; its slot 8 destroys the object
 };
-extern "C" void *fn_801F92AC(F92Obj *);
+extern "C" void *initPlacedObject(F92Obj *);
 extern "C" void fn_801F92A8(void);
 extern "C" int isAllowedObstacleType(void *);
 
@@ -917,7 +917,7 @@ extern u8 sSoundDIVT[];
 #pragma scheduling invalid_target
 extern "C" void *createSoundDI(void) {
     /* Creator for "sound"-type placed objects (a row of placedObjectCreators, matched by
-     * fn_801F815C): allocate the 0x10C-byte SoundDI object, initialize it like fn_801F92AC
+     * fn_801F815C): allocate the 0x10C-byte SoundDI object, initialize it like initPlacedObject
      * (base dispatch table, default fields, 0x61-filled name/model buffers, -1 index),
      * then switch +0x108 to the sound vtable sSoundDIVT. */
     F92Obj *obj = (F92Obj *)operatorNew(0x10C, &sSoundDITag);
@@ -1011,7 +1011,7 @@ extern "C" void *createSoundDI(void) {
     void *object;
     object = operatorNew(0x1A0, (void *)OBS_TAG_OBSTACLE);
     if (object != 0) {
-        fn_801F92AC((F92Obj *)object);                 /* what every created object starts with */
+        initPlacedObject((F92Obj *)object);                 /* what every created object starts with */
         ((Obstacle *)object)->vtable = lbl_8033B440;   /* ... drawn and updated as an obstacle */
         ((void (*)(void *))fn_801F92A8)(&((Obstacle *)object)->obst);
         ((Obstacle *)object)->options = 0;
@@ -1344,7 +1344,7 @@ extern "C" void fn_801F92A8(void) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void *fn_801F92AC(F92Obj *obj) {
+extern "C" void *initPlacedObject(F92Obj *obj) {
     /* Initialize an F92Obj with default fields, zeroed name buffers, and sentinel index. */
     f32 defaultMin = gDefaultDropHeight;
     f32 defaultMax = gZero;
