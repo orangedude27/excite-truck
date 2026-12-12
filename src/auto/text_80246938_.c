@@ -1892,13 +1892,13 @@ void fn_802491A8(const void *arg0)
     return 0;
 }
 
-/* One entry of the UI group list fn_802493E8 walks. */
+/* One entry of the UI group list applyMenuGroupVisibility walks. */
 typedef struct UIGroupEntry {
     s32 groupId;           /* 0x00: group handed to UIShowGroup/UIHideGroup */
     unsigned char shown;   /* 0x04: non-zero shows the group, zero hides it */
 } UIGroupEntry;            /* 8 bytes */
 
-/* Head of such a list, as kept by the menu object fn_802493E8 is called with. */
+/* Head of such a list, as kept by the menu object applyMenuGroupVisibility is called with. */
 typedef struct UIGroupList {
     char pad00[0x18];
     UIGroupEntry *entries; /* 0x18 */
@@ -1910,7 +1910,7 @@ typedef struct UIGroupList {
 /* Show or hide every UI group of a menu: walks the list of entries and calls
  * UIShowGroup (showActiveWindowGroup) for the ones flagged shown, UIHideGroup
  * (hideActiveWindowGroup) for the rest, on the window those two pick up themselves. */
-void fn_802493E8(void *arg0) {
+void applyMenuGroupVisibility(void *arg0) {
     s32 byteOffset = 0;
     s32 i = 0;
     register UIGroupList *list = (UIGroupList *)arg0;
