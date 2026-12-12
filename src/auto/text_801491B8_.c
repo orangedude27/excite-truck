@@ -40,7 +40,7 @@ extern u8 *getOrdinalText(s32);
 extern u8 *getLocalizedText(void *);
 extern void startArtAnim(s32, s32);
 extern void pauseArtAnim(s32, s32);
-extern void fn_802AE0B8(s32, s32);
+extern void resumeArtAnim(s32, s32);
 extern void advanceAnimPlayer(s32);
 extern s32 getGradeRank(s32);
 extern s32 boundedSprintf(void *, s32, ...);
@@ -678,7 +678,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     case 2:
         if (self[0xC] != 0) {
             Abend_Log(msgTable + 0x70, msgTable + 0x10C, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
-            fn_802AE0B8(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
+            resumeArtAnim(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
             p = *(u8 **)(self + 0x18);
             if (p != 0) { p[0x49] = 1; p[0x4B] = 0; p[0x4A] = 0; }
             *(s32 *)self = 3;

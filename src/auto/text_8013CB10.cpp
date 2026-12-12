@@ -536,7 +536,7 @@ extern "C" int getGradeRank(s32);
 extern "C" char *__AXGetStackHead(void);
 extern "C" void startArtAnim(s32, s32);
 extern "C" void pauseArtAnim(s32, s32);
-extern "C" void fn_802AE0B8(s32, s32);
+extern "C" void resumeArtAnim(s32, s32);
 extern "C" void advanceAnimPlayer(s32);
 extern "C" unsigned int strlen(const char *);
 extern "C" char lbl_80559D6C, lbl_80559D84;
@@ -2675,7 +2675,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define rankIndexForScore getGradeRank
 #define animStart startArtAnim
 #define animPause pauseArtAnim
-#define animResume fn_802AE0B8
+#define animResume resumeArtAnim
 #define animAdvance advanceAnimPlayer
 #define fmtInt lbl_80559D6C
 #define emptyStr lbl_80559D80
