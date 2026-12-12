@@ -55,21 +55,21 @@ void initializeVehiclePools(int vehicleCount) {
     int slotCount;
     void *block;
 
-    poolCapacity = vehicleCount;
-    poolIndex = 0;
+    lbl_8055E790 = vehicleCount; /* poolCapacity */
+    lbl_8055E78C = 0; /* poolIndex */
     /* The mass/cs/cc records are built element by element inside a raw block; the
      * allocator header sits 0x10 below the data the pool points at. */
     block = operatorNewArray(vehicleCount * 0xB0 + 0x10, massListTag);
-    massList = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount);
-    slotCount = poolCapacity;
+    lbl_8055E794 = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount); /* massList */
+    slotCount = lbl_8055E790;
     block = operatorNewArray(slotCount * 0x1F0 + 0x10, csListTag);
-    csList = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount);
-    slotCount = poolCapacity;
+    lbl_8055E798 = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount); /* csList */
+    slotCount = lbl_8055E790;
     block = operatorNewArray(slotCount * 0x190 + 0x10, ccListTag);
-    ccList = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount);
+    lbl_8055E79C = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount); /* ccList */
     /* The cx and a lists are plain buffers, no per-element construction. */
-    cxList = (int)operatorNewArray(poolCapacity * 0x14, cxListTag);
-    aList = (int)operatorNewArray(poolCapacity, aListTag);
+    lbl_8055E7A4 = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag); /* cxList */
+    lbl_8055E7A0 = (int)operatorNewArray(lbl_8055E790, aListTag); /* aList */
     vehiclePoolsReady = 1;
 }
 #pragma pop
