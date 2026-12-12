@@ -19,7 +19,7 @@ extern void DrawList_reapplyProjection(void);
 extern float s_floatEpsilon[];
 extern float readFrameTime(void);
 extern void refreshSkidTotals(void);
-extern void fn_8028D4FC(void);
+extern void resetSkidSystem(void);
 extern void fn_8028D4A0(void);
 extern void fn_8028D25C(void);
 extern int prepareSkidSystemData(void);
@@ -58,7 +58,7 @@ void fn_8028CF18(void) {
 
 /* Reset the skid system's per-entry items and global records, but only while it is active. */
 void fn_8028CF50(void) {
-#define SkidSystem_Reset  fn_8028D4FC
+#define SkidSystem_Reset  resetSkidSystem
     if (sSkidSystemActive != 0) {
         SkidSystem_Reset();
     }
@@ -287,7 +287,7 @@ extern int sSkidSlotCount;
 extern float f32ZeroConst;
 extern void compactSkidElements(void *);
 #pragma scheduling invalid_target
-void fn_8028D4FC(void) {
+void resetSkidSystem(void) {
     /* SkidSystem_Reset: clear each group's item state (+4 of every 0xC-byte
      * item) and reset every global record (flag -1, value 0.0f). */
     typedef struct { unsigned char pad[0x14]; int *items; int total; } SkidEntry;
