@@ -468,40 +468,31 @@ s32 fn_801357A4(Unk_80135278 *self, const float *point)
   self->unk_1c = point[1] - self->unk_24;
   return 2;
 }
-/* Fill a path sample by walking the follower's circular stretch list from its
- * current node until a stretch reaches the requested distance (or the chain
- * ends), then set the sample's node and interpolation fraction. */
-void samplePathAhead(void *sample, void *follower, float distance)
-{
-  void *node;
-  void *base;
-  float initial = lbl_80561320;
-  *((void **) sample) = 0;
-  base = *((void **) (((char *) follower) + 0x2C));
-  *((s32 *) (((char *) sample) + 8)) = 0x2710;
-  *((float *) (((char *) sample) + 4)) = initial;
-  node = *((void **) (((char *) base) + 0x20));
-  *((void **) sample) = node;
-  if (node != 0)
-  {
-    for (;;)
-    {
-      node = *((void **) sample);
-      base = *((void **) (((char *) node) + 0x14));
-      if ((*((float *) (((char *) base) + 0x1C))) >= distance)
-      {
-        break;
-      }
-      if ((*(((u8 *) base) + 0x34)) != 3)
-      {
-        break;
-      }
-      *((void **) sample) = base;
+/* Place a path sample: start from the stretch the follower's path begins with and walk
+   the circular stretch list until the next stretch starts at or beyond `distance` (or the
+   stretches stop continuing, tag +0x34), then set the sample's stretch, the 0..1 fraction
+   along it and tag 0 -- with no stretch at all the tag stays PATH_SAMPLE_NOT_FOUND. */
+void samplePathAhead(PathSample *sample, void *follower, float distance) {
+    PathNode *node;
+    PathNode *next;
+    float initial = lbl_80561320;
+    sample->node = 0;
+    next = *(PathNode **)((char *)follower + 0x2C);  /* the follower's path resource */
+    sample->tag = PATH_SAMPLE_NOT_FOUND;
+    sample->fraction = initial;
+    node = *(PathNode **)((char *)next + 0x20);      /* the stretch the path starts with */
+    sample->node = node;
+    if (node != 0) {
+        for (;;) {
+            node = sample->node;
+            next = *(PathNode **)((char *)node + 0x14);
+            if (next->pathDistance >= distance) break;
+            if (*(u8 *)((char *)next + 0x34) != 3) break;
+            sample->node = next;
+        }
+        sample->fraction = (distance - node->pathDistance) / node->length;
     }
-
-    *((float *) (((char *) sample) + 4)) = (distance - (*((float *) (((char *) node) + 0x1C)))) / (*((float *) (((char *) node) + 0x18)));
-  }
-  *((s32 *) (((char *) sample) + 8)) = 0;
+    sample->tag = 0;
 }
 #pragma scheduling on
 /* Advance a path follower by `amount` world units, carrying leftover distance across stretch boundaries, and sample the resulting position, unit direction, interpolated node value and new place into whichever outputs are non-null; with no start node, outputs fall back to (0,0)/(0,1). */ void advancePathFollower(PathCursor *cursor, PathVec *posOut, PathVec *dirOut, float *valueOut, PathSample *sampleOut, float amount) {
