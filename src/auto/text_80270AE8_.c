@@ -999,7 +999,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
 }
 #pragma cplusplus reset
 /* CameraType_fromName: look up a camera mode index by its name string, returning CAM_TYPE_MAX (11) if not found. */
-int fn_80271FAC(const char *typeName) {
+int cameraTypeFromName(const char *typeName) {
     char **nameEntry = sCamTypeNames;
     int typeIdx = 0;
     do {
@@ -1624,7 +1624,7 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
     {
       *((float *) (o + 0x18)) = 0.75f * p->getFloat(lbl_8055C5C8);
     }
-    *((int *) (o + 0x58)) = fn_80271FAC(p->getString(lbl_8055C5D8));
+    *((int *) (o + 0x58)) = cameraTypeFromName(p->getString(lbl_8055C5D8));
     *((float *) (o + 0xC)) = p->getFloatDef(lbl_8055C5E0, 0.0f);
     *((float *) (o + 0x10)) = p->getFloatDef(lbl_8055C5E8, 0.0f);
     *((float *) (o + 0x14)) = p->getFloatDef(lbl_8055C5F0, 1.0f);
