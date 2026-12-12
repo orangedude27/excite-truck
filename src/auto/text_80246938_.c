@@ -1572,7 +1572,7 @@ void drawPicture(s32, s32, float, float, float);
 /* UI element that waits for a controller to become ready: a countdown it restarts
  * from 2 seconds (fn_80248BD0) and holds while that controller is ready, then runs
  * down -- showing UI group 0x1E -- until it closes the screen through requestFadeResult
- * (per-frame update fn_80248C0C, confirm handler fn_80248C94). */
+ * (per-frame update updateControllerWaitCountdown, confirm handler fn_80248C94). */
 typedef struct ControllerWait {
     char pad0[0x18];
     s32 controllerIndex;      /* +0x18: rjoy controller slot to watch */
@@ -1586,14 +1586,14 @@ typedef struct ControllerWait {
 #pragma scheduling invalid_target
 /* Restart the controller-wait countdown: put the timer back to its full two
  * seconds and sample the watched controller's ready flag (rjoy state record
- * +0x124, RjoyIsReady) once.  The per-frame update fn_80248C0C holds the timer
+ * +0x124, RjoyIsReady) once.  The per-frame update updateControllerWaitCountdown holds the timer
  * here while the controller stays ready and counts it down once it is not. */
 void fn_80248BD0(ControllerWait *wait) {
     wait->timer = COUNTDOWN_SECONDS;
     wait->ready = RjoyIsReady(wait->controllerIndex);
 }
 #pragma scheduling on
-void fn_80248C0C(void *obj) {
+void updateControllerWaitCountdown(void *obj) {
     /* Update a countdown/timer object: read a ready flag from RjoyIsReady(obj+0x18) into +0x1C.
        When ready, reset timer at +0x20 to 2.0f and disable UI element 0x1E; otherwise decrement
        the timer by frame delta and enable UI element 0x1E. If the timer goes below 0, trigger
