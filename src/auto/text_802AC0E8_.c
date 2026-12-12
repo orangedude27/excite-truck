@@ -82,7 +82,7 @@ int parseTextJustify(const char *justify, int unused) {
  * holds that key, store its value through outValue and return 1; otherwise leave
  * *outValue alone and return 0.  fn_802AC4A8 uses this to let an animation override its
  * length with its "__anim_end__" attribute. */
-extern "C" int fn_802AC2B4(void **attrs, int key, float *outValue) {
+extern "C" int readFloatAttribute(void **attrs, int key, float *outValue) {
     /* attribute set: vtable+0xC = hasEntry(key), vtable+0x24 = getFloat(key) */
     struct AttributeSet {
         virtual void v0();
@@ -221,7 +221,7 @@ int fn_802AC4A8(const char *name, int table)
     extern int sscanf(const char *, const char *, ...);
     extern int fn_802AC174(const char *);
     extern int parseTextJustify(const char *, int);
-    extern int fn_802AC2B4(void **, int, float *);
+    extern int readFloatAttribute(void **, int, float *);
     extern void *fn_802AC0E8(void *, const char *, int);
     extern void *mrModelCreateFromPath(int, int, int);
     extern void *loadFontTexture(const char *);
@@ -551,7 +551,7 @@ copied:
         float len = anim->length;
         anim->length = len > last ? len : last;
     }
-    fn_802AC2B4(root, (int)(str + 0x13C), &anim->length);
+    readFloatAttribute(root, (int)(str + 0x13C), &anim->length);
     releaseValueFile(set);
     sAnimViewerAnims[(int)sAnimViewerCount] = anim;
     sAnimViewerCount = (char *)sAnimViewerCount + 1;
