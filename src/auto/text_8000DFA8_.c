@@ -2719,7 +2719,7 @@ f32 getCenterItemScale(s32 itemKind) {
 }
 
 /* Get the center-item color value for a DCIT menu item kind; invalid kinds log and return -1. */
-s32 getCenterItemColor(s32 itemKind) {
+/* Color value for a center (DCIT_) menu item kind: 11/13 are white (-1), 12/14 are -0x5400; any other kind panics. */ s32 getCenterItemColor(s32 itemKind) {
     switch (itemKind) {
     case 12:
         return -0x5400;
