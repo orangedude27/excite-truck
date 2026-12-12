@@ -7,8 +7,8 @@ extern char lbl_8032A5FC[]; /* "Panic: out of memory in pool(%s)" */
 #define sPanicPoolEmpty lbl_8032A5FC
 extern char lbl_8032A5D8[]; /* "Unable to allocate memory for pool" */
 #define sPanicPoolAlloc lbl_8032A5D8
-extern char lbl_8032A620[]; /* this class's vtable */
-#define sPoolVtable     lbl_8032A620
+extern char objectPoolVtable[]; /* this class's vtable */
+#define sPoolVtable     objectPoolVtable
 int Abend_Panic(int *, ...);
 int fn_80128658(int);
 int fn_80128668(void *);
