@@ -149,7 +149,7 @@ extern "C" void fn_801A49FC(s32);
 extern "C" void fn_801796EC(s32, s32*, s32);
 extern "C" s32 fn_8012C4E4(void*, void*, s32);
 extern "C" s32 fn_801CFF18(s32, s32);
-extern "C" void fn_801D0650(void);
+extern "C" void notifyListeners(void);
 extern "C" void fn_801CFF14(void);
 extern "C" s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 extern s32 trackMesh;
@@ -6201,10 +6201,10 @@ void updateShapeTransform(void* instance) {
     }
 }
 
-/* If the solid/instance has a notify interface at +0x48, dispatch it to every registered listener (fn_801D0650). */
+/* If the solid/instance has a notify interface at +0x48, dispatch it to every registered listener (notifyListeners). */
 void fn_801A49E8(void* solid) {
     if (*(s32*)((u8*)solid + 0x48) != 0) {
-        fn_801D0650();
+        notifyListeners();
     }
 }
 
@@ -6343,7 +6343,7 @@ extern "C" void fn_801A4E54(void) {
     }
 }
 
-extern "C" void fn_801D0650(void);
+extern "C" void notifyListeners(void);
 extern s32 trackMesh;
 extern void fn_801CFF14(void);
 extern s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
