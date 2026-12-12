@@ -22,7 +22,7 @@ extern void updateStreamObject(void*);
 extern void resetPhobState(void*);
 extern void fn_80179D94(void);
 extern void fn_8017B2D0(void*, float, float, float, float);
-extern void fn_80179D08(void);
+extern void initStreamObject(void);
 extern char lbl_80331CC4[];
 extern void PSVECCrossProduct();
 extern float PSVECDotProduct(const void *, const void *);
@@ -32,7 +32,7 @@ typedef struct Vec { float x, y, z; } Vec;
 void *fn_8017B0B0(void *arg0) {
     /* Initialize the object: run base setup, clear state fields, and set its vtable. */
 #define vtable lbl_80331CC4
-    fn_80179D08();
+    initStreamObject();
     *(int *)((char *)arg0 + 0x184) = 0;
     *(char **)arg0 = vtable;
     *((char *)arg0 + 0x1E8) = 0;

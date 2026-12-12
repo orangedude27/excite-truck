@@ -71,7 +71,7 @@ static f32 fn_load(void) { return lbl_80561B78; }
 /* Initialize a freshly created stream object: install the vtable sStreamObjectVtable,
    clear its data-block pointer, set the identity transform matrix at +0x3C,
    then refresh the transform and initialize the subobject at +0x6C. */
-void *fn_80179D08(void *object) {
+void *initStreamObject(void *object) {
     f32 zeroF = 0.0f;
     f32 oneF = 1.0f;
     s32 noBlock;
@@ -609,7 +609,7 @@ void fn_8017B09C(void* self, signed char* outFlag) {
     *outFlag = 0;
 }
 extern int lbl_80331C28[64];
-#define SoundArchiveBaseCtor fn_80179D08
+#define SoundArchiveBaseCtor initStreamObject
 #define MemorySoundArchiveVtable lbl_80331C28
 #pragma scheduling off
 /* Construct a MemorySoundArchive: run the base initializer, then install this class's vtable. */
