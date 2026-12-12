@@ -348,7 +348,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     DrawList_resetAlpha();
 }
 #pragma scheduling reset
-void fn_801E3FC8(void *__restrict position, float radius) {
+void drawSphereAt(void *__restrict position, float radius) {
     /* Place the cached sphere model (gSphereModel) at `position`, scaling it by
      * `radius` over the cached half-height gSphereHalfHeight. Builds a 4x3 affine
      * transform (uniform scale on the diagonal, translation in the last column)

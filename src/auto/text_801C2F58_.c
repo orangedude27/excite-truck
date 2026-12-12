@@ -3808,7 +3808,7 @@ extern char lbl_8055A964[], lbl_8055A968[], lbl_8055A974[], lbl_8055A984[], lbl_
 extern void *fn_801E8718(s32);
 extern void DrawList_loadMatrix(void *);
 extern void fn_801EA478(s32);
-extern void fn_801E3FC8(void *, s32, f32);
+extern void drawSphereAt(void *, s32, f32);
 extern void invalidateIndex(void *);
 extern f32 fn_801E9DDC(void *, f32, f32);
 typedef struct DebugTimelineEntry {
@@ -3995,7 +3995,7 @@ void fn_801CA67C(void)
                 vecA[1] = lbl_80562970;
                 vecA[2] = copy.field220;
                 vecA[1] = fn_801E9DDC(&groundIndex0, vecA[0], vecA[2]);
-                fn_801E3FC8(vecA, 0xff0000ff, lbl_805629BC);
+                drawSphereAt(vecA, 0xff0000ff, lbl_805629BC);
             }
             break;
         case 5:
@@ -4006,12 +4006,12 @@ void fn_801CA67C(void)
                 vecB[1] = lbl_80562970;
                 vecB[2] = copy.field224;
                 vecB[1] = fn_801E9DDC(&groundIndex1, vecB[0], vecB[2]);
-                fn_801E3FC8(vecB, 0xff00ff00, lbl_805629BC);
+                drawSphereAt(vecB, 0xff00ff00, lbl_805629BC);
             }
             break;
         case 6:
             if (copy.mode < 7)
-                fn_801E3FC8(&copy.field218, 0xffffff00, lbl_805629BC);
+                drawSphereAt(&copy.field218, 0xffffff00, lbl_805629BC);
             break;
         }
     }

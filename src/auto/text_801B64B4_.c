@@ -4,7 +4,7 @@ extern int fn_801B64B4();
 
 #pragma scheduling off
 extern int fn_801E3CB4(void *, void *, int, float);
-extern int fn_801E3FC8(void *, int, float);
+extern int drawSphereAt(void *, int, float);
 extern int fn_801E4040(void *, void *, int, int, float);
 extern int fn_801E41E0(void *, int, float);
 extern int drawFrameAxes(void *, float, float);
@@ -33,7 +33,7 @@ int fn_801B64B4(const void *p) {
     }
     case 2: {
         float f = *(const float *)((const unsigned char *)p + 0x10);
-        fn_801E3FC8((void *)((const unsigned char *)p + 4), *(const int *)((const unsigned char *)p + 0x14), f);
+        drawSphereAt((void *)((const unsigned char *)p + 4), *(const int *)((const unsigned char *)p + 0x14), f);
         return 0x18;
     }
     case 3:
