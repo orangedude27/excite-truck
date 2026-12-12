@@ -946,7 +946,7 @@ void fn_80176F24(void) {
  * held at the end, its next step 50 ms / 3 frames out so the screen stays
  * black for a moment.  armPhysicsFadeIn arms the same fade-in without applying a
  * command first. */
-void completePhysicsFadeOut(void) {
+/* Physics fade-out done handler: apply the pending physics tick, then re-arm the fader for fade-in. */ void completePhysicsFadeOut(void) {
     fn_80176EC0();
     Sound_start();
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
