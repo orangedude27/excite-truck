@@ -11,13 +11,13 @@ extern char lbl_803408D8[];
 int KERNEL_GetTimeMs(void);
 void fn_80236674(void);
 void Abend_Log(const char *, ...);
-void fn_802365D8(void);
+void initTimer(void);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ void CheckGTimeFloatPrecision(void) {
     if (lbl_8055F09C - lbl_8055F094 > 0x989680) {
         Abend_Log(lbl_803408D8);
-        fn_802365D8();
+        initTimer();
     }
 }
 #pragma scheduling on
@@ -36,7 +36,7 @@ float getActiveTimeSeconds(void) {
 
 /* Timer auto-reset: rebase the accumulated time base to the current millisecond
  * count and refresh timing state (called when float precision is running out). */
-void fn_802365D8(void) {
+void initTimer(void) {
 #define GetCurrentTimeMs KERNEL_GetTimeMs
 #define timeBase lbl_8055F094
 #define UpdateTimerState fn_80236674
