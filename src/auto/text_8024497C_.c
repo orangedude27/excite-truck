@@ -106,18 +106,20 @@ void fn_802449A0(void) {
     releaseImageArt(f.sp14C);
     f.sp14C = zero;
 }
-/* Destructor-like cleanup: reset vtable/handlers, release owned subobjects at
- * +0xB0 and +0xB4, and free the object when freeFlag > 0. Returns the object. */
-void *UnlockList_Destructor(void *obj, s32 freeFlag) {
-    if (obj != 0) {
-        *(void **)obj = unlockListVTable;
-        releaseFontBlock(*(s32 *)((char *)obj + 0xB0), unlockListVTable);
-        *(s32 *)((char *)obj + 0xB0) = 0;
-        releaseImageArt(*(s32 *)((char *)obj + 0xB4));
-        *(s32 *)((char *)obj + 0xB4) = 0;
-        if (freeFlag > 0) fn_80128668(obj);
+/* Deleting destructor of the unlockable-list window opened by fn_802449A0:
+ * reinstall its vtable, release the row font (+0xB0, unl_font) and the lock
+ * icon (+0xB4, unl_icon_img), clear both handles, and free the window itself
+ * when freeFlag > 0.  Returns the window. */
+void *UnlockList_Destructor(void *window, s32 freeFlag) {
+    if (window != 0) {
+        *(void **)window = unlockListVTable;
+        releaseFontBlock(*(s32 *)((char *)window + 0xB0), unlockListVTable);
+        *(s32 *)((char *)window + 0xB0) = 0;
+        releaseImageArt(*(s32 *)((char *)window + 0xB4));
+        *(s32 *)((char *)window + 0xB4) = 0;
+        if (freeFlag > 0) fn_80128668(window);
     }
-    return obj;
+    return window;
 }
 
 void loadCarClassObjects(void);
