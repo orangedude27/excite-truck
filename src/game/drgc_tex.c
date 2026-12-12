@@ -32,7 +32,7 @@ extern void Abend_Log(const char *, ...);
 extern void Abend_Panic(const char *, ...);
 extern char sDumpingTexturesHeader[];
 extern char sTexSlotLogFormat[];
-extern char lbl_8034C494[];
+extern char sDrOutOfTexturesMsg[];
 extern unsigned short GXGetTexObjWrapS(void *);
 extern unsigned short GXGetTexObjWrapT(void *);
 extern void *memset(void *, int, unsigned int);
@@ -95,7 +95,7 @@ void *drAllocTexSlot(void *requesterName) {
         texEntry += 0xF4;
     }
     drDebugDumpTexSlots();
-    Abend_Panic(lbl_8034C494, requesterName);
+    Abend_Panic(sDrOutOfTexturesMsg, requesterName);
     return 0;
 }
 #pragma pop
