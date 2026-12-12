@@ -320,12 +320,12 @@ void rmemcardCorruptReset(void) {
     }
 }
 
-/* Kernel reset callback registered by fn_802E8CA8: on a reset notification (request == KERNEL_RESET_NOTIFY), block until the async NAND-save machine goes idle, pumping it once per pass. "reset hander" is the operation-name string logged if the wait times out; always returns 0. */ int fn_802E8C6C(int request) {
+/* Kernel reset callback registered by initNandSaveSubsystem: on a reset notification (request == KERNEL_RESET_NOTIFY), block until the async NAND-save machine goes idle, pumping it once per pass. "reset hander" is the operation-name string logged if the wait times out; always returns 0. */ int fn_802E8C6C(int request) {
 #define KERNEL_RESET_NOTIFY 1
 #define rmemcard_wait_async rmemcardWaitAsync
 #define rmemcard_pump_async rmemcardPumpAsync
 #define rmemcard_reset_op_name lbl_8034DEC4
-    /* Reset callback registered in fn_802E8CA8: when the reset is actually on,
+    /* Reset callback registered in initNandSaveSubsystem: when the reset is actually on,
      * block until the async NAND save machine goes idle, pumping it once per
      * pass; the "reset hander" tag is just the label it logs timeouts under. */
     if (request == KERNEL_RESET_NOTIFY) {
@@ -339,7 +339,7 @@ void rmemcardCorruptReset(void) {
 }
 
 /* Initialize NAND/save subsystem: NAND init, allocator setup, async buffer, callbacks, and handlers. */
-/* Initialize the NAND-save subsystem: bring up NAND (panic on failure), set up the allocator and async buffer, then register the save-pump and reset callbacks. */ void fn_802E8CA8(void) {
+/* Initialize the NAND-save subsystem: bring up NAND (panic on failure), set up the allocator and async buffer, then register the save-pump and reset callbacks. */ void initNandSaveSubsystem(void) {
     int nandInitResult = NANDInit();
     if (nandInitResult != 0) {
         Abend_Panic(lbl_8034DED4, nandInitResult);
@@ -436,7 +436,7 @@ u32 fn_802E8D84(void) { return 1; }
  *                         idle; the error handlers delete it when it is set.
  * rmemcard_out_of_space - flag set when a NAND operation ran out of free
  *                         blocks; the read below consumes (clears) it.
- * rmemcard_async_buffer - the shared staging buffer fn_802E8CA8 allocates
+ * rmemcard_async_buffer - the shared staging buffer initNandSaveSubsystem allocates
  *                         RMEMCARD_ASYNC_BUFFER_SIZE bytes of under the name
  *                         "mc_async", and NandSaveShutdown frees; NULL once freed.
  * rmemcard_log_strings  - this module's log strings (offsets into the block).

@@ -597,7 +597,7 @@ extern void ConfigReadSystemSettings(void);
 extern void StreamBegin(void);
 extern void fn_802E46B0(void);
 extern void initBgTasks(void);
-extern void fn_802E8CA8(void);
+extern void initNandSaveSubsystem(void);
 extern void fn_80127538(void);
 extern void fn_80129790(void);
 extern void Spu_Init(void);
@@ -654,7 +654,7 @@ int KERNEL_Init(void) {
     StreamBegin();
     fn_802E46B0();
     initBgTasks();
-    fn_802E8CA8();
+    initNandSaveSubsystem();
     fn_80127538();
     fn_80129790();
     Spu_Init();
