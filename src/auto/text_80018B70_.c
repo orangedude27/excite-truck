@@ -274,7 +274,7 @@ extern s32 lbl_8055DDF8;
 extern void *lbl_8055D58C;
 extern char lbl_802FD404[];
 extern char lbl_802FD3CC[];
-extern char lbl_802FD3A0[];
+extern char sKeyOtherUnlockables[];
 extern char lbl_802FD3B4[];
 extern char lbl_802FD434[];
 extern void *lbl_802FD2DC;
@@ -333,8 +333,8 @@ extern "C" s32 fn_80019664(void) {
         virtual s32 f4(void *, s32);
     };
     if (lbl_8055D58C != 0) {
-        if (((Dummy *)lbl_8055D58C)->f2(lbl_802FD3A0) != 0) {
-            return ((Dummy *)lbl_8055D58C)->f0(lbl_802FD3A0)->f4(lbl_802FD434, 0);
+        if (((Dummy *)lbl_8055D58C)->f2(sKeyOtherUnlockables) != 0) {
+            return ((Dummy *)lbl_8055D58C)->f0(sKeyOtherUnlockables)->f4(lbl_802FD434, 0);
         }
     }
     return 0;
@@ -362,11 +362,11 @@ struct Dummy_80019534 {
 #pragma scheduling on
 extern "C" s32 getAllExtremesChassisUnlocked(void) {
     /* Return the "all_extremes_chassis" value from the "other_unlockables" group in the
-       global unlocks/properties manager (lbl_8055D58C). Keys: lbl_802FD3A0="other_unlockables",
+       global unlocks/properties manager (lbl_8055D58C). Keys: sKeyOtherUnlockables="other_unlockables",
        lbl_802FD3B4="all_extremes_chassis". Returns 0 if unavailable. */
     if (lbl_8055D58C) {
-        if (((Dummy_80019534 *)lbl_8055D58C)->f2(lbl_802FD3A0) != 0) {
-            return ((Dummy_80019534 *)lbl_8055D58C)->f0(lbl_802FD3A0)->f4(lbl_802FD3B4, 0);
+        if (((Dummy_80019534 *)lbl_8055D58C)->f2(sKeyOtherUnlockables) != 0) {
+            return ((Dummy_80019534 *)lbl_8055D58C)->f0(sKeyOtherUnlockables)->f4(lbl_802FD3B4, 0);
         }
     }
     return 0;
