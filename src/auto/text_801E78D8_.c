@@ -1222,22 +1222,22 @@ struct WheelInitRec {
  * world object list (fn_801E87D4, which takes it in r3, where the constructor
  * call above leaves it). */
 void buildWheelObject(void) {
-    struct WheelInitRec init;
-    void *wheel;
+    struct WheelInitRec initRecord;
+    void *wheelObject;
 
-    init.tag = 0x57484C50; /* 'WHLP' */
-    init.size = sizeof(init);
-    init.p08 = 60.0f;
-    init.p0C = 90.0f;
-    init.p10 = 15.0f;
-    init.p14 = 15.0f;
-    init.p18 = 18.0f;
-    init.p1C = 500.0f;
-    init.p20 = 0.6f;
-    init.p24 = 0.8f;
-    wheel = operatorNew(0x84, &lbl_8055AF24);
-    if (wheel != 0) {
-        fn_801F19FC(wheel, &init);
+    initRecord.tag = 0x57484C50; /* 'WHLP' */
+    initRecord.size = sizeof(initRecord);
+    initRecord.p08 = 60.0f;
+    initRecord.p0C = 90.0f;
+    initRecord.p10 = 15.0f;
+    initRecord.p14 = 15.0f;
+    initRecord.p18 = 18.0f;
+    initRecord.p1C = 500.0f;
+    initRecord.p20 = 0.6f;
+    initRecord.p24 = 0.8f;
+    wheelObject = operatorNew(0x84, &lbl_8055AF24);
+    if (wheelObject != 0) {
+        fn_801F19FC(wheelObject, &initRecord);
     }
     ((void (*)(void))fn_801E87D4)();
 }
