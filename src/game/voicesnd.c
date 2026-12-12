@@ -241,7 +241,7 @@ extern void Spu_QueueSfxDirectory(void *);
 extern void Spu_CacheVoiceByPath(int, int);
 extern void spuChannelRelease(void);
 extern void spuChannelStop(void *);
-void fn_8020AA0C(void *self) {
+void VoiceSnd_releaseVoices(void *self) {
     /* VoiceSnd::releaseVoices — stop and release both AX voice handles, clear
        them, set state to stopped (3) and clear the mute flag. */
     struct VoiceSnd {
@@ -677,7 +677,7 @@ void fn_8020B344(void) {
 //     +0x14 VoiceSnd_loadByName  load another sound by name
 //     +0x18 VoiceSnd_playOnce  play once
 //     +0x1C VoiceSnd_playLooping  play, looping
-//     +0x20 fn_8020AA0C  release the voices
+//     +0x20 VoiceSnd_releaseVoices  release the voices
 //     +0x24 VoiceSnd_getState  state
 //     +0x28 VoiceSnd_mute  mute
 //     +0x2C VoiceSnd_unmute  unmute
