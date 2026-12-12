@@ -238,7 +238,7 @@ extern "C" void *getValueFile(void *);
 extern "C" int fn_801F0010(int, int);
 extern "C" float GetWheelTireRadius(int);
 extern "C" void releaseValueFile(void *, float, float, float);
-extern "C" void fn_8027A714(void *, void *);
+extern "C" void loadCarPhysics(void *, void *);
 extern "C" void fn_80253890(void *, void *);
 extern "C" char gStringPool[];
 extern "C" {
@@ -331,7 +331,7 @@ copy_done:
     *(int *)((unsigned char *)arg0 + 0x1C) =
         fn_801F0010(((Dummy *)resource)->load(labels + 0x44),
                     *(int *)((unsigned char *)arg0 + 0x24));
-    fn_8027A714((unsigned char *)arg0 + 0x45C, arg1);
+    loadCarPhysics((unsigned char *)arg0 + 0x45C, arg1);
 
     var_r30 = arg0;
     var_r28 = 0;

@@ -309,7 +309,7 @@ void fn_80279F58(void *arg0, void *arg1)
 
 #pragma scheduling invalid_target
 /* Load a car's physics.val resource by name and initialize the target with it. */
-void fn_8027A714(void *target, const char *carName) {
+void loadCarPhysics(void *target, const char *carName) {
     char path[0x100];
     void *resource;
 
