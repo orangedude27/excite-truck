@@ -67,10 +67,10 @@ extern "C" void fn_801D108C(void *context) {
 
 /* Notify every registered listener in gListenerRegistry (in reverse registration
    order) via virtual slot +0x20 that the race/level context is being torn down. */
-extern "C" void endListenerContext(void *context) {
-    s32 i;
-    for (i = gListenerRegistryCount - 1; i >= 0; i--) {
-        ((Listener *)gListenerRegistry[i])->onContextEnd(context);
+/* Notifies every registered listener, in reverse registration order, that the race/level context is ending (virtual slot +0x20). */ extern "C" void endListenerContext(void *context) {
+    s32 index;
+    for (index = gListenerRegistryCount - 1; index >= 0; index--) {
+        ((Listener *)gListenerRegistry[index])->onContextEnd(context);
     }
 }
 #pragma cplusplus off
