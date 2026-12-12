@@ -27,7 +27,7 @@ extern u8 lbl_80357E0C[12];
 #define sUnlockableMaxExcitePointsName lbl_802FD2F4
 #define sUnlockableNotFoundFmt lbl_802FD308
 #define sUnlockableTable lbl_80357E0C
-#define sUnlockManager lbl_8055D58C /* unlock/properties Manager loaded from common.res/unlock.val */
+#define sUnlockManager gUnlockableProperties /* unlock/properties Manager loaded from common.res/unlock.val */
 #define sResetRequested lbl_8055D588 /* set when a quit/reset is requested */
 #define sUnlockValPath lbl_802FD2DC  /* "common.res/unlock.val" */
 #define sCarCategoryName lbl_80558C50 /* "car" unlockable category name */
@@ -85,7 +85,7 @@ s32 compareUnlockableEntries(void *arg0, void *arg1) {
         virtual void unused4();
         virtual const char *other(const char *);
     };
-    extern void *lbl_8055D58C;
+    extern void *gUnlockableProperties;
     extern unsigned char lbl_80357E0C[12];
     extern void *sUnlockableItemNames __attribute__((section(".rodata")));
     extern int strcmp(const char *, const char *);
@@ -100,7 +100,7 @@ s32 compareUnlockableEntries(void *arg0, void *arg1) {
     Item *item;
 
     for (;;) {
-        item = (Item *)((Manager *)lbl_8055D58C)->get(itemIndex);
+        item = (Item *)((Manager *)gUnlockableProperties)->get(itemIndex);
         if (item == 0)
             break;
         if (strcmp(item->name(), (const char *)&sUnlockableItemNames) == 0) {
@@ -131,7 +131,7 @@ extern "C" void fn_80018CCC(void) {
         virtual void unused4();
         virtual const char *property(const char *);
     };
-    extern void *lbl_8055D58C;
+    extern void *gUnlockableProperties;
     extern void *sUnlockableItemNames __attribute__((section(".rodata")));
     extern void *sUnlockableLimits __attribute__((section(".data")));
     extern const char lbl_80558C48[] __attribute__((section(".sdata")));
@@ -181,7 +181,7 @@ found:
     }
     outer++;
 get_next:
-    object = (Item *)((Manager *)lbl_8055D58C)->get(outer);
+    object = (Item *)((Manager *)gUnlockableProperties)->get(outer);
     if (object != 0)
         goto check_object;
 }
@@ -271,7 +271,7 @@ s32 fn_800194C8(void) {
 
 extern char lbl_8055D588;
 extern s32 lbl_8055DDF8;
-extern void *lbl_8055D58C;
+extern void *gUnlockableProperties;
 extern char lbl_802FD404[];
 extern char lbl_802FD3CC[];
 extern char sKeyOtherUnlockables[];
@@ -332,9 +332,9 @@ extern "C" s32 getCareerCompletedChassisCount(void) {
         virtual void f3();
         virtual s32 f4(void *, s32);
     };
-    if (lbl_8055D58C != 0) {
-        if (((Dummy *)lbl_8055D58C)->f2(sKeyOtherUnlockables) != 0) {
-            return ((Dummy *)lbl_8055D58C)->f0(sKeyOtherUnlockables)->f4(lbl_802FD434, 0);
+    if (gUnlockableProperties != 0) {
+        if (((Dummy *)gUnlockableProperties)->f2(sKeyOtherUnlockables) != 0) {
+            return ((Dummy *)gUnlockableProperties)->f0(sKeyOtherUnlockables)->f4(lbl_802FD434, 0);
         }
     }
     return 0;
@@ -362,11 +362,11 @@ struct Dummy_80019534 {
 #pragma scheduling on
 extern "C" s32 getAllExtremesChassisUnlocked(void) {
     /* Return the "all_extremes_chassis" value from the "other_unlockables" group in the
-       global unlocks/properties manager (lbl_8055D58C). Keys: sKeyOtherUnlockables="other_unlockables",
+       global unlocks/properties manager (gUnlockableProperties). Keys: sKeyOtherUnlockables="other_unlockables",
        sKeyAllExtremesChassis="all_extremes_chassis". Returns 0 if unavailable. */
-    if (lbl_8055D58C) {
-        if (((Dummy_80019534 *)lbl_8055D58C)->f2(sKeyOtherUnlockables) != 0) {
-            return ((Dummy_80019534 *)lbl_8055D58C)->f0(sKeyOtherUnlockables)->f4(sKeyAllExtremesChassis, 0);
+    if (gUnlockableProperties) {
+        if (((Dummy_80019534 *)gUnlockableProperties)->f2(sKeyOtherUnlockables) != 0) {
+            return ((Dummy_80019534 *)gUnlockableProperties)->f0(sKeyOtherUnlockables)->f4(sKeyAllExtremesChassis, 0);
         }
     }
     return 0;
