@@ -927,9 +927,6 @@ void fn_801A7530(void *camera, void *blendParams) {
      * the loads and stores below as the original does
      * (lwz r4,4 / lwz r0,8 / stw r4,4 / stw r0,8). */
     typedef struct { int first; int second; } WordPair;
-    /* Names for the symbols this file declares by their original labels. */
-#define one_f              sOneConst /* 1.0f */
-#define getMoveBlendParams fn_80265D98
     float one;
     float *src;
 
