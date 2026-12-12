@@ -2181,7 +2181,7 @@ extern void notifyEventListenersList2(void *, void *);
 extern void fn_801AC0A0();
 extern void notifySoeventListenersList2(void *, int);
 extern void fn_801A9AB0(void *, void *);
-extern void fn_801D08C0(void *);
+extern void notifySecondDispatchListeners(void *);
 extern void fn_801D0934(void *);
 #pragma push
 #pragma opt_propagation off
@@ -2222,7 +2222,7 @@ void fn_801AD750(void *arg0, void *arg1) {
         if (notifier != 0) {
             notifier = (unsigned char *)notifier + 0x23C;
         }
-        fn_801D08C0(notifier);
+        notifySecondDispatchListeners(notifier);
         return;
     }
 }
