@@ -2068,7 +2068,7 @@ extern "C" char lbl_8033F20C[];
 
 #pragma dont_inline constructMenuTextWidget
 /* Constructs a dynamic text label widget: initializes the base label at (x, y), binds the watched string pointer (+0x254) and caches its initial text (+0x268), stores the state pointer (+0x264), and computes the text bounds. */
-extern "C" void *fn_8021B2B0(void *widget, s32 x, s32 y, const char *textPtr, s32 fontId, s32 statePtr, s32 align) {
+extern "C" void *constructDynamicTextWidget(void *widget, s32 x, s32 y, const char *textPtr, s32 fontId, s32 statePtr, s32 align) {
 #define UILabel_InitBase constructMenuTextWidget
 #define UILabel_UpdateBounds updateWidgetBounds
 #define gDynamicLabelVtable lbl_8033F20C
@@ -2161,7 +2161,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 zero;
     f32 one;
 
-    fn_8021B2B0(arg0, *(s32 *)((u8 *)arg1 + 8), *(s32 *)((u8 *)arg1 + 0xC),
+    constructDynamicTextWidget(arg0, *(s32 *)((u8 *)arg1 + 8), *(s32 *)((u8 *)arg1 + 0xC),
         (const char *)arg2, 8, arg3, *(s32 *)((u8 *)arg1 + 0x10));
     *(void **)arg0 = (void *)&gStyledTextWidgetVtable;
 

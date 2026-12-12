@@ -721,7 +721,7 @@ extern "C" void fn_80212340(void *__restrict builder) {
     }
 }
 #pragma dont_inline off
-extern "C" s32 fn_8021B2B0(void *, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructDynamicTextWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 initChoiceListWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void fn_802168EC(void *, void *, s32);
 extern "C" char lbl_8055B758[];
@@ -848,7 +848,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             node = operatorNew(0x368, strings + 0x2FC);
             if (node != 0) {
                 s32 value = child2 != 0 ? *(s32 *)((char *)child2 + 8) : 0;
-                node = (void *)fn_8021B2B0(node, *(s32 *)((char *)arg1 + 8),
+                node = (void *)constructDynamicTextWidget(node, *(s32 *)((char *)arg1 + 8),
                     *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)child + 8),
                     *(s32 *)((char *)arg1 + 4), value, 0);
             }
