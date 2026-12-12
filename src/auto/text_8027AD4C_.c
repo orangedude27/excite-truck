@@ -1654,7 +1654,7 @@ extern "C" long isContestGradePassing(void *arg0);
 /* Challenge-path bracket-reached handler for isEventPathBracketReached: a constant "return true"
  * predicate -- challenge brackets are open from the start, paired with the career
  * handler careerBracketReachedHandler which checks the preceding bracket. */
-long fn_8027CBF0(void) { return 1; }
+long challengeBracketReachedHandler(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
@@ -1843,7 +1843,7 @@ extern "C" long getContestGrade(long contestName) {
  * career handler (careerBracketReachedHandler) looks this bracket up in the goal table, takes the
  * record before it and runs that path's goal check (isCareerPathCleared) on it -- a first
  * bracket of a path has nothing to clear -- while the challenge handler
- * (fn_8027CBF0) is always reached, its brackets being open from the start.
+ * (challengeBracketReachedHandler) is always reached, its brackets being open from the start.
  * fn_8027AD4C stores the answer at +0x1F1 of the "event_path" object it is reading,
  * next to the "every goal cleared" answer of fn_8027D0E0; an unknown type is
  * reported and counted as reached.  The record pointer is still in r3 when the
@@ -1856,7 +1856,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
     case 0:
         return ((long (*)(void))careerBracketReachedHandler)();
     case 1:
-        return ((long (*)(void))fn_8027CBF0)();
+        return ((long (*)(void))challengeBracketReachedHandler)();
     default:
         /* "eventpath: bracket %s has unknown event-path type %d" */
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80347C70, bracketName, pathType);
