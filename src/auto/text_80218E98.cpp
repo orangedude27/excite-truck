@@ -6926,25 +6926,29 @@ extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
         list->dirty = 1;
 }
 #pragma pop
-extern "C" s32 soundListOnMessage(void *object, s32 message) {
+/* MenuSoundList message handler: while the UI mode flag (getUiModeFlag) is set, the
+ * left/right cursor keys (MENU_KEY_LEFT/MENU_KEY_RIGHT) move the list selection to the
+ * previous/next enabled entry and the key is handled (1); every other key -- and any key
+ * outside UI mode -- falls through to the base widget handler, which claims nothing. */
+extern "C" s32 soundListOnMessage(void *widget, s32 message) {
     if (*(u8 *)getUiModeFlag() == 0)
         goto fallback;
-    if (message == 0x126)
+    if (message == MENU_KEY_UP)
         goto fallback;
-    if (message < 0x126) {
-        if (message < 0x125)
+    if (message < MENU_KEY_UP) {
+        if (message < MENU_KEY_LEFT)
             goto fallback;
         goto lower;
     }
-    if (message >= 0x128)
+    if (message >= MENU_KEY_DOWN)
         goto fallback;
-    ((void (*)(void *))selectNextEnabledItem)(object);
+    ((void (*)(void *))selectNextEnabledItem)(widget);
     return 1;
 lower:
-    ((void (*)(void *))selectPrevEnabledItem)(object);
+    ((void (*)(void *))selectPrevEnabledItem)(widget);
     return 1;
 fallback:
-    return baseWidgetOnMessage(object, message);
+    return baseWidgetOnMessage(widget, message);
 }
 
 /* Row-draw override for the sound-list menu (it replaces the base class's
