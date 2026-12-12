@@ -505,21 +505,24 @@ void fn_80005364(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
+/* Look up the race event whose track name matches `trackName` case-insensitively:
+ * scan every event record of the event table and, on a match, write its index and
+ * contest 0 to the outputs and return 1; return 0 when no event matches. */
 int findEventByTrackName(int* eventIndex, int* subIndex, const char* trackName) {
-    /* Look up a '$'-prefixed scene name: find the event whose track name
-       (record +8) matches, output its index and return 1, else return 0. */
+    /* One event (a cup) of the event table, 0x88 bytes each; only the fields this
+       lookup reads are named. */
     struct EventRecord {
-        int index;        /* 0x00 */
-        int league;       /* 0x04 */
-        char track[0x20]; /* 0x08 */
+        int index;        /* +0x00: its index in the table */
+        int league;       /* +0x04: the table's "league" element */
+        char track[0x20]; /* +0x08: the table's "track" element, a NUL-terminated name */
     };
     int found = 0;
-    int i;
+    int eventId;
 
-    for (i = 0; i < getEveRecordCount(); i++) {
-        struct EventRecord *event = (struct EventRecord *)getEveRecord(i);
+    for (eventId = 0; eventId < getEveRecordCount(); eventId++) {
+        struct EventRecord *event = (struct EventRecord *)getEveRecord(eventId);
         if (stricmp(trackName, event->track) == 0) {
-            *eventIndex = i;
+            *eventIndex = eventId;
             *subIndex = 0;
             found = 1;
             break;
