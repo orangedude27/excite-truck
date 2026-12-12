@@ -6022,9 +6022,9 @@ fail_x:
 extern "C" void addWidgetNotifyData(void *arg0, s32 arg1, void *arg2, s32 arg3);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *constructWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    /* Initialize a UI/widget object: set up its base bounds, store its position/
-       size and associated id, install its vtable, then run its Init method. */
+/* Construct a UI widget: lay out its box from (x, y) and (width, height), install
+ * the widget vtable, store its position/id/drawer fields and run its Init method. */
+extern "C" void *constructWidget(void *self, s32 x, s32 y, s32 flags, s32 width, s32 height, s32 drawer) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -6059,14 +6059,14 @@ extern "C" void *constructWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
         virtual void v30();
         virtual void Init();
     };
-    constructUiWidgetBase(arg0, arg1, arg2, arg1 + arg4, arg2 + arg5, arg3);
-    *(s32 *)((u8 *)arg0 + 0x248) = arg1;
-    *(void **)arg0 = lbl_8033F90C;
-    *(s32 *)((u8 *)arg0 + 0x24C) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x250) = arg3;
-    *(s32 *)((u8 *)arg0 + 0x244) = arg6;
-    ((Dummy *)arg0)->Init();
-    return arg0;
+    constructUiWidgetBase(self, x, y, x + width, y + height, flags);
+    *(s32 *)((u8 *)self + 0x248) = x;
+    *(void **)self = lbl_8033F90C;
+    *(s32 *)((u8 *)self + 0x24C) = y;
+    *(s32 *)((u8 *)self + 0x250) = flags;
+    *(s32 *)((u8 *)self + 0x244) = drawer;
+    ((Dummy *)self)->Init();
+    return self;
 }
 #pragma pop
 
