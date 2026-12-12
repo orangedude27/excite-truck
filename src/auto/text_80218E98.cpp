@@ -7051,7 +7051,7 @@ extern "C" void *ImageWidget_construct(void *widget, void *descriptor, s32 watch
 extern "C" void *sImageWidgetVtable[];
 /* Destructor-like cleanup: reset vtable, release owned resources/children, run
  * base cleanup, and optionally delete the object. */
-extern "C" void *fn_80223B94(void *self, s32 deleting) {
+extern "C" void *ImageWidget_destroy(void *self, s32 deleting) {
     if (self != 0) {
         void *ownedPtr = *(void **)((u8 *)self + 0x250);
         *(void **)self = sImageWidgetVtable;
