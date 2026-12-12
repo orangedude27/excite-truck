@@ -674,6 +674,8 @@ void Material::GetTexture(GXTexObj* pTexObj, u8 texMapIdx) const {
     CopyGXTexObj(pTexObj, &GetTexMapAry()[texMapIdx]);
 }
 
+/* Material::SetTexture(u8, TPLPalette*): asserts the texture map index is in range,
+ * then initializes that texture map's GX texture object from the TPL palette resource. */
 void Material::SetTexture(u8 texMapIdx, TPLPalette* pTplRes) {
     NW4HBMAssert_Line(texMapIdx < mGXMemNum.texMap, 1010);
     GXTexObj* pDstTexObj = &GetTexMapAry()[texMapIdx];
