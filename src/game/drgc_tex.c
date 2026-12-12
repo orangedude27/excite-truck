@@ -194,9 +194,9 @@ typedef struct DrTexDesc {
 enum DrTexMap {
     DRTEXMAP_BASE = 0,        /* gxBindTexture: base texture */
     DRTEXMAP_BASE_ALPHA = 1,  /* gxBindTexture: its alpha plane */
-    DRTEXMAP_ENV = 2,         /* fn_802D9230: environment map */
+    DRTEXMAP_ENV = 2,         /* setEnvMapTexture: environment map */
     DRTEXMAP_LIGHTMAP = 3,    /* setLightmapTexture: lightmap */
-    DRTEXMAP_ENV_ALPHA = 4    /* fn_802D9230: the envmap's alpha plane */
+    DRTEXMAP_ENV_ALPHA = 4    /* setEnvMapTexture: the envmap's alpha plane */
 };
 
 /* Byte 0x0B of the render request block gRenderRequest (the state the setters
@@ -1010,16 +1010,16 @@ extern void DCFlushRange(void *, unsigned int);
 extern unsigned int GXGetTexObjTlut(void *);
 extern void convertPaletteToCluts(void *, void *, unsigned int, unsigned int);
 extern void GXInvalidateTexAll(void);
-extern void fn_802D9230(void *);
+extern void setEnvMapTexture(void *);
 /* Re-apply the active environment-map texture after a GX state reset: rebind
- * the cached record gEnvMapTexRecord through fn_802D9230 to reload its GX slots. */
+ * the cached record gEnvMapTexRecord through setEnvMapTexture to reload its GX slots. */
 void fn_802D92B0(void) {
-    fn_802D9230(gEnvMapTexRecord);
+    setEnvMapTexture(gEnvMapTexRecord);
 }
 /* Cache a drgc texture record as the active environment map, warn if it has a
  * CLUT, bind its primary and optional alpha GXTexObjs to TEX2/TEX4, and flag the
  * alpha stage in the render request block. */
-void fn_802D9230(void *texRecord) {
+void setEnvMapTexture(void *texRecord) {
     DrTexRecord *record;
     gEnvMapTexRecord = texRecord;
     if (((DrTexRecord *)texRecord)->rgbClut != 0) Abend_Panic(lbl_8034C5F0, texRecord);

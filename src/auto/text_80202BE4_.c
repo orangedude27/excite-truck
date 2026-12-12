@@ -23,7 +23,7 @@ extern void Texture_BindShadowMap(s32);
 extern void getTextureSlotTexObj(s32);
 extern void gxSetDrawState(s32);
 extern void gxSetBumpMapGfxState(s32);
-extern void fn_802D9230(void);
+extern void setEnvMapTexture(void);
 extern void fn_80203B20();
 extern void fn_802D050C_var(void);
 #define gxSetDrawState(...) fn_802D050C_var()
@@ -806,7 +806,7 @@ void setupCarPreviewScreen(void) {
      * normal draw mode. Arguments the callers pass are intentionally ignored. */
     #define DrawShadowMap   fn_80203B20   /* renders the shadow/SWL-map overlay; uses the caller's live registers */
     #define GetTexSlotField getTextureSlotTexObj   /* reads field +0x28 of the texture-slot record at the given index */
-    #define LoadEnvTexture  fn_802D9230   /* loads the environment texture object into GX */
+    #define LoadEnvTexture  setEnvMapTexture   /* loads the environment texture object into GX */
     #define SetDrawMode     gxSetDrawState   /* stores the current draw mode (0 = normal) */
     #define ShadowMapSlot   sShadowMapTexture  /* texture-slot index of the shadow/SWL map */
     #define EnvMapSlot      sEnvMapTexture  /* texture-slot index of the environment map */

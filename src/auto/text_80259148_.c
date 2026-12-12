@@ -1393,7 +1393,7 @@ extern void *DrawList_getGlobalDrawDirection(void);
 extern void DrawList_setGlobalDirection(void *);
 extern void fn_802D7554(int);
 extern void getTextureSlotTexObj(int);
-extern void fn_802D9230(void);
+extern void setEnvMapTexture(void);
 extern void DrawList_saveProjection(void *, float, float, float);
 extern void MRModel_SetInstanceTransform(int, void *);
 extern void DrawList_restoreProjection(void *, int);
@@ -1448,7 +1448,7 @@ void fn_8025AE18(void *arg0) {
     DrawList_setGlobalDirection(color);
     fn_802D7554(1);
     getTextureSlotTexObj(*(int *)(obj + 0xA8));
-    fn_802D9230();
+    setEnvMapTexture();
     DrawList_saveProjection(state, lbl_80563B20, lbl_80563B30, lbl_8055F39C);
     MRModel_SetInstanceTransform(*(int *)(obj + 0x50), obj + 0x54);
     fn_802D7554(0);

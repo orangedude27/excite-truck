@@ -811,7 +811,7 @@ extern void GXSetZCompLoc(int);
 extern void gxSetViewportRect(int, int, int, int);
 extern void fn_802D03F4(float *, float);
 extern void gxApplyTransformRecord(int);
-extern void fn_802D9230(void);
+extern void setEnvMapTexture(void);
 extern void setLightmapTexture(void);
 extern unsigned int sScreenWidth;
 extern unsigned int sScreenHeight;
@@ -882,7 +882,7 @@ void fn_802CF850(void) {
     extern void fn_802CFF5C(void *);
     extern void fn_802CFF50(void);
     extern void setRequestedBlendMode(unsigned short);
-    extern void fn_802D9230(void);
+    extern void setEnvMapTexture(void);
     extern void setLightmapTexture(void);
     extern int VISetNextFrameBuffer(void *);
     extern int VIFlush(void);
@@ -975,7 +975,7 @@ void fn_802CF850(void) {
     fn_802CFF5C((void *)0x17);
     fn_802CFF50();
     setRequestedBlendMode(lbl_8055FD0A);
-    if ((int)gEnvMapTexRecord != 0) fn_802D9230();
+    if ((int)gEnvMapTexRecord != 0) setEnvMapTexture();
     if (gLightmapTexRecord != 0) setLightmapTexture();
     lbl_8055FDB4 = 0;
 }
