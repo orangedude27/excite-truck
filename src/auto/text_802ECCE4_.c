@@ -1,10 +1,9 @@
 #include "types.h"
-// Symbol guide (the project cannot rename game symbols yet): copyMovieName
-// (fn_802ECCE4), initMovieRecord (fn_802ECD68), popSingleMovie (fn_802ECDF4),
-// playSingleMovie (fn_802ECE48), retireSingleMovie (stops the current movie),
-// playUiSingleMovie (playUiSingleMovie), hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen),
-// movieNameMatches (movieMatchesName), playMovie (moviePlay), destroyMovie
-// (movieDestroy), setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
+// Symbol guide (names in progress): copyMovieName (fn_802ECCE4), popSingleMovie
+// (fn_802ECDF4), playSingleMovie (fn_802ECE48), retireSingleMovie, playUiSingleMovie,
+// hasSingleMovie (fn_802ECEEC), openMovieRecord (movieOpen), movieNameMatches
+// (movieMatchesName), playMovie (moviePlay), destroyMovie (movieDestroy),
+// setupMovieDraw (fn_802ED038), movieFinished (movieHasFinished).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
