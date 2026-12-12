@@ -36,7 +36,7 @@ extern double lbl_80562450;
 extern void fn_80127A84(int *, int *, unsigned int *); /* read pointer x/y and button mask */
 extern int fn_80129AE8(void *, int); /* copy controller config at index into a 0x64-byte dst */
 extern void *memset(void *, int, unsigned int);
-extern int fn_801A8E38();
+extern int isControlValuePressed();
 
 /* Input binding table (built by initInputBindings): 0x18-byte entries mapping a
  * control's display name to the key/action bound to it. */
@@ -532,7 +532,7 @@ void fn_801A7A5C(void)
             copyInputBinding(&local, (char *)lbl_8055E5CC + offset);
             if (local.unk0 != 5 && local.unk0 != 6) {
                 if (fn_801A8EE4((unsigned int *)&local) != 0) {
-                    if (((int (*)(void *))fn_801A8E38)(&local) != 0 && fn_801A8A10(&local) == 0) {
+                    if (((int (*)(void *))isControlValuePressed)(&local) != 0 && fn_801A8A10(&local) == 0) {
                         *(int *)binding = local.unk0;
                         *((int *)binding + 1) = local.unk4;
                         *((int *)binding + 2) = local.unk8;
@@ -1103,7 +1103,7 @@ int fn_801A8A10(void *arg0)
   config->flags[0] = active->flags[0];
   config->flags[1] = active->flags[1];
   config->flags[2] = active->flags[2];
-  result = fn_801A8E38();
+  result = isControlValuePressed();
   row->floats[0] = snapshot.floats[0];
   output->floats[1] = snapshot.floats[1];
   output->floats[2] = snapshot.floats[2];
@@ -1163,9 +1163,9 @@ int fn_801A8A10(void *arg0)
 #pragma pop
 
 #pragma scheduling on
-#pragma dont_inline fn_801A8E38
+#pragma dont_inline isControlValuePressed
 /* Return 1 when the control value from fn_801A7F98 exceeds the 0.2 press threshold. */
-int fn_801A8E38(void) {
+int isControlValuePressed(void) {
 #define PRESS_THRESHOLD lbl_80562470  /* 0.2f */
     return fn_801A7F98() > PRESS_THRESHOLD;
 #undef PRESS_THRESHOLD
@@ -1176,12 +1176,12 @@ int fn_801A8E38(void) {
 #pragma dont_inline on
 int inputPressedOnce(void *trigger) {
     /* Rising-edge detector: for input types 1-6, report 1 once when the monitored analog input
-     * crosses its threshold (fn_801A8E38), latching the +0xC flag until the input drops back. */
+     * crosses its threshold (isControlValuePressed), latching the +0xC flag until the input drops back. */
     int inputType = *(int *)trigger;
     unsigned char *latched = (unsigned char *)((char *)trigger + 0xC);
     switch (inputType) {
     case 1: case 2: case 3: case 4: case 5: case 6:
-        if (fn_801A8E38() != 0) {
+        if (isControlValuePressed() != 0) {
             if (*latched == 0) {
                 *latched = 1;
                 return 1;

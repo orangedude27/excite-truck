@@ -233,7 +233,7 @@ float fn_8017F70C(float);
 extern void fn_8017F718(void *);
 extern void updatePointerState(s32);
 extern f32 fn_801A7F98(void *);
-extern int fn_801A8E38(void *);
+extern int isControlValuePressed(void *);
 extern int inputPressedOnce(void *);
 extern s32 controlExists(void *);
 extern void Abend_Log(const char *, ...);
@@ -393,7 +393,7 @@ int fn_8017ECC0(int object, int deleteFlag) {
  * changes) are latched into the object's flag bytes. */
 void fn_8017ED00(f32 dt) {
 #define InputValue        fn_801A7F98   /* a binding's value, 0..1 */
-#define InputPressed      fn_801A8E38   /* ... above the press threshold */
+#define InputPressed      isControlValuePressed   /* ... above the press threshold */
 #define InputPressedOnce  inputPressedOnce   /* ... on the frame it is pressed */
 #define InputIsDigital    fn_801A8EE4   /* the binding is a key/button, not an axis */
 #define InputIsBound      controlExists   /* the device really has that axis/button */
@@ -1124,10 +1124,10 @@ void fn_8017FF4C(f32 dt) {
                 if (player->pad0C[0] < zero) {
                     player->pad0C[0] = fn_801429E0(player->pad0C[0] + rate * dt, zero);
                 }
-                if (fn_801A8E38(&player->slot[0])) {
+                if (isControlValuePressed(&player->slot[0])) {
                     player->pad0C[0] -= fast * dt;
                 }
-                if (fn_801A8E38(&player->slot[1])) {
+                if (isControlValuePressed(&player->slot[1])) {
                     player->pad0C[0] += fast * dt;
                 }
                 if (player->pad0C[0] > one) {
@@ -1169,10 +1169,10 @@ void fn_8017FF4C(f32 dt) {
                 if (player->pad0C[1] < zero) {
                     player->pad0C[1] = fn_801429E0(player->pad0C[1] + rate * dt, zero);
                 }
-                if (fn_801A8E38(&player->slot[18])) {
+                if (isControlValuePressed(&player->slot[18])) {
                     player->pad0C[1] -= fast * dt;
                 }
-                if (fn_801A8E38(&player->slot[19])) {
+                if (isControlValuePressed(&player->slot[19])) {
                     player->pad0C[1] += fast * dt;
                 }
                 if (player->pad0C[1] > one) {
@@ -1194,7 +1194,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 up;
                 up = k64 * player->level2C[5];
                 down = k5C * up;
-                if (fn_801A8E38(activeSlot)) {
+                if (isControlValuePressed(activeSlot)) {
                     player->pad0C[5] = fn_801429E0(player->pad0C[5] + up * dt, lbl_80561C48);
                 } else {
                     player->pad0C[5] = fn_801429D0(player->pad0C[5] - down * dt, lbl_80561C4C);
@@ -1208,7 +1208,7 @@ void fn_8017FF4C(f32 dt) {
                 f32 up;
                 up = k64 * player->level2C[5];
                 down = k5C * up;
-                if (fn_801A8E38(&player->slot[7])) {
+                if (isControlValuePressed(&player->slot[7])) {
                     player->pad0C[6] = fn_801429E0(player->pad0C[6] + up * dt, lbl_80561C48);
                 } else {
                     player->pad0C[6] = fn_801429D0(player->pad0C[6] - down * dt, lbl_80561C4C);
@@ -1229,7 +1229,7 @@ void fn_8017FF4C(f32 dt) {
                 if (player->pad0C[2] > zero) {
                     player->pad0C[2] = fn_801429D0(player->pad0C[2] - down * dt, zero);
                 }
-                if (fn_801A8E38(activeSlot)) {
+                if (isControlValuePressed(activeSlot)) {
                     player->pad0C[2] += up * dt;
                 }
                 if (player->pad0C[2] > one) {
@@ -1245,7 +1245,7 @@ void fn_8017FF4C(f32 dt) {
                 if (player->pad0C[3] > zero) {
                     player->pad0C[3] = fn_801429D0(player->pad0C[3] - down * dt, zero);
                 }
-                if (fn_801A8E38(&player->slot[8])) {
+                if (isControlValuePressed(&player->slot[8])) {
                     player->pad0C[3] += up * dt;
                 }
                 if (player->pad0C[3] > one) {
@@ -1257,11 +1257,11 @@ void fn_8017FF4C(f32 dt) {
 
             player->pad0C[7] = fn_801A7F98(&player->slot[4]);
             if (!player->flag341) {
-                player->flag5A = fn_801A8E38(&player->slot[9]) || fn_801A8E38(&player->slot[10]);
+                player->flag5A = isControlValuePressed(&player->slot[9]) || isControlValuePressed(&player->slot[10]);
             }
 
             if (fn_801A8EE4(&player->slot[15])) {
-                if (fn_801A8E38(&player->slot[15])) {
+                if (isControlValuePressed(&player->slot[15])) {
                     player->pad0C[4] += k6C * dt;
                 } else if (player->pad0C[4] > zero) {
                     player->pad0C[4] = fn_801429D0(player->pad0C[4] - k70 * dt, zero);
@@ -1273,13 +1273,13 @@ void fn_8017FF4C(f32 dt) {
                 player->pad0C[4] = fn_801A7F98(&player->slot[15]);
             }
 
-            player->flag5B = fn_801A8E38(&player->slot[16]);
-            player->flag58 = fn_801A8E38(&player->slot[11]) || fn_801A8E38(&player->slot[12]);
+            player->flag5B = isControlValuePressed(&player->slot[16]);
+            player->flag58 = isControlValuePressed(&player->slot[11]) || isControlValuePressed(&player->slot[12]);
             player->flag5D = inputPressedOnce(&player->slot[2]);
             if (fn_80179300() < 40) {
                 player->flag58 = 0;
             }
-            player->flag68 = fn_801A8E38(&player->slot[17]);
+            player->flag68 = isControlValuePressed(&player->slot[17]);
 
             /* Camera/look axis is rate-limited towards the raw stick value. */
             {
@@ -1289,8 +1289,8 @@ void fn_8017FF4C(f32 dt) {
                 player->pad30C[8] += fn_8014C8F8(steerInput - player->pad30C[8], -maxStep, maxStep);
             }
 
-            player->flag338 = fn_801A8E38(&player->slot[22]);
-            if (fn_801A8E38(&player->slot[33])) {
+            player->flag338 = isControlValuePressed(&player->slot[22]);
+            if (isControlValuePressed(&player->slot[33])) {
                 player->flag338 = 1;
             }
             {
@@ -1304,14 +1304,14 @@ void fn_8017FF4C(f32 dt) {
 
             /* Gear selection via +/- keys or the sequential gear slots. */
             if (!player->flag341) {
-                if (fn_801A8E38(&player->slot[13])) {
+                if (isControlValuePressed(&player->slot[13])) {
                     if (!player->flag59) {
                         if (player->pad50[0] < player->pad50[1]) {
                             player->pad50[0]++;
                         }
                         player->flag59 = 1;
                     }
-                } else if (fn_801A8E38(&player->slot[14])) {
+                } else if (isControlValuePressed(&player->slot[14])) {
                     if (!player->flag59) {
                         if (player->pad50[0] > -1) {
                             player->pad50[0]--;
@@ -1326,11 +1326,11 @@ void fn_8017FF4C(f32 dt) {
                 player->pad50[0] = 0;
                 gearSlot = &player->slot[23];
                 for (gear = 0; gear < player->pad50[1]; gearSlot++, gear++) {
-                    if (fn_801A8E38(gearSlot)) {
+                    if (isControlValuePressed(gearSlot)) {
                         player->pad50[0] = gear + 1;
                     }
                 }
-                if (fn_801A8E38(&player->slot[29])) {
+                if (isControlValuePressed(&player->slot[29])) {
                     player->pad50[0] = -1;
                 }
             }
