@@ -1629,13 +1629,13 @@ done:
 
 /* Outputs two cached state values from sStatHandler (+0x2AC, +0x2B0) into the
  * provided pointers, or 0/-1 when the current context is unavailable. */
-void getCachedStatValues(s32 *outValue0, s32 *outValue1) {
+/* Outputs the cached stat value (+0x2AC) and cached stat index (+0x2B0) into the given pointers, or 0/-1 when the stat manager is unavailable. */ void getCachedStatValues(s32 *outValue, s32 *outIndex) {
     if (statManagerIsUnavailable() != 0) {
-        if (outValue0 != 0) *outValue0 = 0;
-        if (outValue1 != 0) *outValue1 = -1;
+        if (outValue != 0) *outValue = 0;
+        if (outIndex != 0) *outIndex = -1;
     } else {
-        if (outValue0 != 0) *outValue0 = *(s32 *)((u8 *)sStatHandler + 0x2AC);
-        if (outValue1 != 0) *outValue1 = *(s32 *)((u8 *)sStatHandler + 0x2B0);
+        if (outValue != 0) *outValue = *(s32 *)((u8 *)sStatHandler + 0x2AC);
+        if (outIndex != 0) *outIndex = *(s32 *)((u8 *)sStatHandler + 0x2B0);
     }
 }
 
