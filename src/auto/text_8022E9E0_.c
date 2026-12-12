@@ -49,6 +49,7 @@ typedef struct UIContext {
 #define sUIContextLiveCount lbl_8055EFFC /* UIContexts handed out */
 #define sUIContextList      lbl_8055F004 /* UI-context stack record: {head, tail} node links */
 #define STR_UICONTEXT       lbl_80340344 /* "UIContext": the heap tag its contexts are allocated under */
+#define STR_UICONTEXT_NOT_POPPED lbl_80340308 /* warning logged when shutdownUIContexts finds contexts left on the stack */
 
 /* operator new(0x3c, "UIContext"): take one UIContext off "UIContext::pool"
  * (fn_8022EAB8, defined below without its two arguments). */
