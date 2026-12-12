@@ -31,7 +31,7 @@ extern int loadFontTexture(void *); /* gText: font handle for a font name (used 
  *                   (addUISoundEntry adds one)
  * destroyUIObjects (vtable +8) releases what the tables hold and clears the counts.
  * The block is tagged "UIObjects_impl"; callers keep what it returns. */
-void *fn_80258354(void) {
+void *createUIObjects(void) {
 #define Allocate operatorNew            /* size, tag -> new block named for the tag */
 #define sUIObjectsImplName lbl_80344D88 /* "UIObjects_impl" */
 #define UIObjectsVTable lbl_80344D98    /* this class's vtable */

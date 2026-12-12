@@ -1139,7 +1139,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     extern void freeCarClassObjects(void);
     extern void fn_80255758(void *, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
-    extern void *fn_80258354(void);
+    extern void *createUIObjects(void);
     extern unsigned char lbl_80344170[];
     extern char sDescriptorUiVtable[];
     extern unsigned char lbl_803446B8[];
@@ -1178,7 +1178,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     *(volatile u8 *)(stack+0x1c8) = 0;
     *(volatile u8 *)(stack+0x208) = 0;
     *(volatile u8 *)(stack+0x288) = 0;
-    *(void **)(stack+0x308) = fn_80258354();
+    *(void **)(stack+0x308) = createUIObjects();
     object = *(void **)(stack+0x308);
     if (object) {
         ((Obj *)object)->count(lbl_803446C8, lbl_803446B8, 0);

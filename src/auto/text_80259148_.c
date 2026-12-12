@@ -29,7 +29,7 @@ static inline int IsLowAndFlagged_(void *obj) {
     }
     return result;
 }
-extern void *fn_80258354(void);
+extern void *createUIObjects(void);
 extern int lbl_80344DE0[];
 extern void *achievementBanner;
 extern int MRModel_ReleaseModel(int);
@@ -54,7 +54,7 @@ extern "C" void registerAchievementSounds(void) {
         virtual void f2();
         virtual void apply(void *, void *, int);
     };
-    SoundBank *bank = (SoundBank *)fn_80258354();
+    SoundBank *bank = (SoundBank *)createUIObjects();
     achievementBanner = bank;
     bank->apply("achieve_enter\0\0", "a_achieve.sfx\0\0", 0);
     ((SoundBank *)achievementBanner)->apply("achieve_trophy\0", "a_trophy1.sfx\0\0", 0);
@@ -2196,7 +2196,7 @@ done:
     *(unsigned char *)((char *)*(void **)((char *)item + 0x18) + 0x4A) = 1;
 }
 #pragma scheduling on
-extern void *fn_80258354(void);
+extern void *createUIObjects(void);
 extern int MRModel_ReleaseModel(int);
 extern int releaseTextureRef(int);
 extern int fn_80128668(void *);

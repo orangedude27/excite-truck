@@ -209,7 +209,7 @@ extern void *lbl_8055F680;
 #pragma cplusplus on
 #pragma push
 #pragma cplusplus on
-extern "C" void *fn_80258354(void);
+extern "C" void *createUIObjects(void);
 extern "C" const char *getEventNameById(unsigned int);
 extern "C" void *lbl_8055F680;
 extern "C" char lbl_80347E50[];
@@ -233,7 +233,7 @@ extern "C" void fn_8027E908(void) {
     #pragma opt_propagation off
     const char *base = lbl_80347E50;
     const char *idName;
-    lbl_8055F680 = ((void *(*)(void))fn_80258354)();
+    lbl_8055F680 = ((void *(*)(void))createUIObjects)();
     ((InitObj *)lbl_8055F680)->v1(base, base+0x14, 4);
     ((InitObj *)lbl_8055F680)->v1(base+0x24, base+0x14, 3);
     ((InitObj *)lbl_8055F680)->v1(base+0x30, base+0x14, 1);
