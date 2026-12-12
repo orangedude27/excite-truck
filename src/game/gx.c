@@ -876,7 +876,7 @@ void fn_802CF850(void) {
     extern void fn_802D007C(float);
     extern void fn_802D01B0(float *, float);
     extern void gxSetViewportRect(int, int, int, int);
-    extern void fn_802D0368(float, float, float, float);
+    extern void gxSetProjectionParams(float, float, float, float);
     extern void fn_802D03F4(float *, float);
     extern void gxApplyTransformRecord(int);
     extern void fn_802CFF5C(void *);
@@ -962,7 +962,7 @@ void fn_802CF850(void) {
     spC[2] = lbl_80564F88;
     fn_802D01B0(spC, lbl_80564F8C);
     gxSetViewportRect(0, 0, sScreenWidth, sScreenHeight);
-    fn_802D0368(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
+    gxSetProjectionParams(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
 
     sp18[0] = lbl_80564F8C; sp18[1] = lbl_80564F88; sp18[2] = lbl_80564F88; sp18[3] = lbl_80564F88;
     sp18[4] = lbl_80564F8C; sp18[5] = lbl_80564F88; sp18[6] = lbl_80564F88; sp18[7] = lbl_80564F88;
@@ -1426,7 +1426,7 @@ void HomeMenu_setFade(int arg0, signed char arg1) {
 #pragma scheduling on
 /* Set the camera near/far planes, vertical FOV and aspect width in the graphics
  * parameter block; cache tan(fovY/2) and mirror near/far into the depth record. */
-void fn_802D0368(float nearZ, float farZ, float fovY, float aspectWidth)
+void gxSetProjectionParams(float nearZ, float farZ, float fovY, float aspectWidth)
 {
   register unsigned char *gfxParams = gGxParams;
   register int flagValue = 1;
@@ -2205,7 +2205,7 @@ extern double atan(double);
 #pragma processor 750
 /* Rebuild and upload the GX perspective projection from the camera settings in
  * the graphics parameter block gGxParams (+0x00 is the one-shot "the
- * projection needs updating" flag that fn_802D0368 and gxSetViewportRect set).  The
+ * projection needs updating" flag that gxSetProjectionParams and gxSetViewportRect set).  The
  * vertical FOV in radians at +0x0C is halved, taken through tan, divided by the
  * aspect (pixel aspect * the viewport aspect at +0x18 / the caller's aspect
  * width at +0x14) and brought back to full degrees for C_MTXPerspective with

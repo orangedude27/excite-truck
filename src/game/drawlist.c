@@ -925,7 +925,7 @@ extern double fn_8002EF30(double);
 extern double atan(double);
 extern double sin(double);
 extern double cos(double);
-extern void fn_802D0368(float, float, float, float);
+extern void gxSetProjectionParams(float, float, float, float);
 #pragma scheduling invalid_target
 void fn_802C9648(float scale) {
 #define gViewBackup lbl_804C144C
@@ -1066,7 +1066,7 @@ extern int fn_802CC518();
     switch (mode) {
     case 0: aspectWidth = gFarValue / gNearValue; break;
     }
-    fn_802D0368(gNearClip, gFarClip, angle, aspectWidth);
+    gxSetProjectionParams(gNearClip, gFarClip, angle, aspectWidth);
     fn_802CC518((int)gDisplayObj, gRightSlope);
 #undef gDisplayObj
 #undef gTanDivisor
