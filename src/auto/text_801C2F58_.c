@@ -2334,7 +2334,7 @@ void fn_801C7F00(void) {
  * moved out into sWhoNotList, defaulting to "nobody" when the field was left
  * empty.  The field is cleared and closed, the menu drops back to its idle
  * action and the name-list rows stay shown. */
-void fn_801C7F64(void) {
+void commitWhoNotList(void) {
     strcpy(sWhoNotList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
     if (sWhoNotList[0] == 0) {
@@ -3104,7 +3104,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x150)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C7F64;
+  items[0].callback = (void *) commitWhoNotList;
   items[0].id = 0x16;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x150)));
