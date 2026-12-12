@@ -716,7 +716,7 @@ extern "C" void UiGroup_FocusPreviousWidget(void *menuGroup) {
 #pragma dont_inline reset
 #pragma pop
 /* Ascending qsort comparator over (key, value) int pairs, ordering by key. */
-int fn_80217BC8(int *a, int *b) {
+int compareIntPairByKey(int *a, int *b) {
     return *a - *b;
 }
 
@@ -733,7 +733,7 @@ void *insertSortedPair(void *arg0, int key, int value) {
     *(int *)(base + *(int *)(base + pairCount) * 8 + pairArray + 4) = value;
     cnt = *(int *)(base + pairCount) + 1;
     *(int *)(base + pairCount) = cnt;
-    qsort(base + pairArray, cnt, 8, fn_80217BC8);
+    qsort(base + pairArray, cnt, 8, compareIntPairByKey);
     *(int *)(base + headValue) = *(int *)(base + pairArray);
     return base + headValue;
 #undef pairCount
@@ -1574,5 +1574,5 @@ void playUiKeySound(void *menuGroup, int key) {
 
 #pragma dont_inline reset
 extern int qsort(void *, int, int, int (*)(const void *, const void *), void *);
-int fn_80217BC8(int *, int *);
+int compareIntPairByKey(int *, int *);
 typedef struct { unsigned int words[12]; float values[3]; } Fn80216D40Record;
