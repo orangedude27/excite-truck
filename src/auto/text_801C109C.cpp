@@ -30,7 +30,7 @@ extern "C" void fn_801C1B60(int);
 extern "C" int operatorNew(int, int *);
 extern int initParticleSim(int, int, int, int);
 extern "C" int fn_80128668(int);
-extern int lbl_8055A950;
+extern int sPpsysTag;
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int, int);
 extern "C" int freeNewArrayBlock(int);
 #pragma dont_inline on
@@ -508,7 +508,7 @@ extern "C" void fn_801C1BA0(void) {
 
 extern "C" int createParticleSim(int arg0, int arg1, int arg2) {
     /* Allocate a 0x70-byte object using the shared tag and initialize it with the given parameters. */
-    int obj = operatorNew(0x70, &lbl_8055A950);
+    int obj = operatorNew(0x70, &sPpsysTag);
     if (obj != 0) {
         initParticleSim(obj, arg0, arg1, arg2, 0);
     }
@@ -520,7 +520,7 @@ extern "C" int initParticleSim(int, int, int, int, int);
 /* Allocates a 0x70-byte object from the "ppsys" heap and initializes it
  * using the four 32-bit values stored at offsets 0x10-0x1C of params. */
 extern "C" int fn_801C1C1C(void *params) {
-    int obj = operatorNew(0x70, &lbl_8055A950);
+    int obj = operatorNew(0x70, &sPpsysTag);
     if (obj != 0) {
         initParticleSim(obj,
                     *(int *)((char *)params + 0x10),
