@@ -14,7 +14,7 @@ void *destroyFlipBookHolderEntry(void *, s32);
 extern char lbl_803493C0[];
 /* FlipBookElem -- the 8-byte element createFlipBookElem builds for a "FlipBookElem"
  * scene node (that string is its allocation tag).  Its vtable lbl_803493C0:
- *   0x08 fn_80297814 destructor   0x0C fn_8029788C isValid
+ *   0x08 destroyFlipBookElem destructor   0x0C fn_8029788C isValid
  *   0x10 fn_802978A8 duration     0x14 fn_802978A0 play(position, time)
  * Its only member is the named "FlipBook" keyframe collection FlipBook_create
  * hands out (refcount at +0x28, next link at +0x20, entries at +0x24). */
@@ -345,7 +345,7 @@ extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
  * It installs the destructor's vtable, releases the "FlipBook" keyframe
  * collection the element plays, and frees the element itself when the delete
  * flag says the caller allocated it. */
-void *fn_80297814(FlipBookElem *elem, s32 deleteFlag) {
+void *destroyFlipBookElem(FlipBookElem *elem, s32 deleteFlag) {
     s32 book;
 
     if (elem != 0) {
