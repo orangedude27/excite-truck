@@ -3085,7 +3085,7 @@ char *fn_8018AE5C(void) {
 }
 
 /* Return an LFO scale factor based on the sine table state and object thresholds. */
-/* Return the crash-wave velocity scale: 1.0f (lbl_80561DE0) unless the shared LFO sine-table word +4 is 0x00180304 with the object still (field 0x25bc <= epsilon) and its wave amplitude (0xd4) <= sWaveAmplitudeZ, in which case the caller's velocity is halved via 0.5f (F_0_5). */ float getLfoWaveVelocityScale(void *object) {
+/* Return the crash-wave velocity scale for the caller's velocity vector: 0.5f (F_0_5) only when the LFO sine-table word +4 is NOT 0x00180304 AND the object's field 0x25bc is <= s_floatEpsilon AND field 0xd4 is <= sWaveAmplitudeZ; otherwise 1.0f (lbl_80561DE0). */ /* Return the crash-wave velocity scale: 1.0f (lbl_80561DE0) unless the shared LFO sine-table word +4 is 0x00180304 with the object still (field 0x25bc <= epsilon) and its wave amplitude (0xd4) <= sWaveAmplitudeZ, in which case the caller's velocity is halved via 0.5f (F_0_5). */ float getLfoWaveVelocityScale(void *object) {
     void *table = __AXFXGetLfoSinTable_801769CC();
     int cond;
     if (*(u32 *)((u8 *)table + 4) - 0x00180000U == 0x304U) {
