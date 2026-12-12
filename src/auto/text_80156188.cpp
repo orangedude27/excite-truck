@@ -162,10 +162,10 @@ s32 formatTrackDataPath(void *outBuffer, s32 bufferSize) {
         virtual void v1();
         virtual void v2();
         virtual void v3();
-        virtual char *m4(const char *, const char *);
+        virtual char *getParamString(const char *key, const char *fallback);
     };
-    Obj *textManager = (Obj *)getContestParamTable();
-    char *lineBaseName = textManager->m4((const char *)sLineBasenameKey, (const char *)&sEmptyStr);
+    Obj *paramTable = (Obj *)getContestParamTable();
+    char *lineBaseName = paramTable->getParamString((const char *)sLineBasenameKey, (const char *)&sEmptyStr);
     boundedSprintf((s32)outBuffer, bufferSize, sTrackIldPathFmt, lineBaseName);
     return (s32)outBuffer;
 }
