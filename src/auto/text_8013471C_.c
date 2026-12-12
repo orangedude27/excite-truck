@@ -343,17 +343,17 @@ void fn_80134B50(void) {
 /* Returns the float value for the given config key, or the provided default if the key is absent. */
 float fn_80134B58(s32 key, float defaultValue)
 {
-    extern s32 fn_80134B9C(s32, s32);
+    extern s32 getAiConfigString(s32, s32);
     extern double atof(void);
     float value = defaultValue;
-    if (fn_80134B9C(key, 0) != 0) {
+    if (getAiConfigString(key, 0) != 0) {
         value = (float)atof();
     }
     return value;
 }
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_80134B9C(s32 key, s32 defaultValue) {
+extern "C" s32 getAiConfigString(s32 key, s32 defaultValue) {
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1(s32);
