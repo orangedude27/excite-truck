@@ -1061,7 +1061,7 @@ void fn_8029D644(void *arg0)
 extern void fn_8029E49C(int, void *, int);
 extern void fn_8029E130(void *, float *, float *, float);
 /* For a vehicle inside a 3D water pool, emit wheel splashes and place an effect at its transformed position when it is within the pool radius. */ void WaterPool_VehicleSplash(int pool, void **__restrict nearRecord) {
-    extern void fn_801EE0C8(int);
+    extern void getRenderObjectModel(int);
     extern void *mrModelGetInstanceGroupList(void);
     extern int gCarEffectIdTable[];
     extern float lbl_80564688;
@@ -1089,7 +1089,7 @@ extern void fn_8029E130(void *, float *, float *, float);
             fn_8029E49C(pool, near[0], wheelIndex);
     }
     objectIndex = *(unsigned *)(near + 1);
-    fn_801EE0C8(objectIndex < 8 ? gCarEffectIdTable[objectIndex] : 0);
+    getRenderObjectModel(objectIndex < 8 ? gCarEffectIdTable[objectIndex] : 0);
     pose = (float *)mrModelGetInstanceGroupList();
     matrix = (float *)near[0];
     if (sp == pose + 8) {

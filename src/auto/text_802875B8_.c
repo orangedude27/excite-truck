@@ -68,7 +68,7 @@ extern f32 getActiveTimeSeconds(void);
 extern s32 showActiveWindowGroup(s32);
 extern s32 gCarEffectTable;
 extern s32 gCarEffectIdTable[];
-extern s32 fn_801EE0C8(s32);
+extern s32 getRenderObjectModel(s32);
 extern s32 findMRJTItemValue(s32, s32);
 extern s32 freeArrayWithCallback(s32, void *(*)(void *, s32));
 extern void *fn_80287C80(void *, s32);
@@ -666,7 +666,7 @@ void fn_80288070(s32 instancePtr, s32 arg1, s32 arg2) {
         effectId = gCarEffectIdTable[index];
     else
         effectId = 0;
-    effectId = fn_801EE0C8(effectId);
+    effectId = getRenderObjectModel(effectId);
     ((s32 (*)(s32, s32, s32))findMRJTItemValue)(effectId, arg1, arg2);
 }
 
@@ -680,7 +680,7 @@ void initCarEffectTable(void) {
     extern int operatorNewArray(int, const char *, int);
     extern int constructNewArray(int, void *, void *, int, int);
     extern int getCarRecord(int);
-    extern int fn_801EE0C8(int);
+    extern int getRenderObjectModel(int);
     extern int gCarEffectIdTable[];
     extern int gCarEffectTable;
     extern char lbl_80348A74[]; /* "efx car tab": the array's name for the allocator */
@@ -703,7 +703,7 @@ void initCarEffectTable(void) {
                 slotId = *slotCursor;
             else
                 slotId = 0;
-            effectId = fn_801EE0C8(slotId);
+            effectId = getRenderObjectModel(slotId);
             loadCarEffectEntry(gCarEffectTable + entryOffset,
                         (void *)(carEntry + 0x88), effectId,
                         *(int *)(carEntry + 0xB8));

@@ -194,11 +194,11 @@ void updateCarEffectExtents(unsigned int index) {
        entry for this index, using the bounding box of its source model. */
     extern int gCarEffectEntries;
     extern int gCarEffectIdTable[];
-    extern int fn_801EE0C8(int);
+    extern int getRenderObjectModel(int);
     extern void MRModel_GetBoundingBoxArray(int, float *);
     float boundingBox[8];
     int *effectEntry = (int *)(gCarEffectEntries + index * 0x108);
-    int sourceObject = fn_801EE0C8(index < 8 ? gCarEffectIdTable[index] : 0);
+    int sourceObject = getRenderObjectModel(index < 8 ? gCarEffectIdTable[index] : 0);
     MRModel_GetBoundingBoxArray(sourceObject, boundingBox);
     *(float *)((char *)effectEntry + 0xF8) = boundingBox[1] - boundingBox[0];
     *(float *)((char *)effectEntry + 0x100) = boundingBox[3] - boundingBox[2];

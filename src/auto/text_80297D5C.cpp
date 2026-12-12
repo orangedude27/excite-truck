@@ -1536,7 +1536,7 @@ extern "C" void transformShadowAnchor(float *xform, float *centre, float *xEdge,
     ScaleVec3(&xform[6], zEdge, 0.75f);
 }
 #pragma scheduling on
-extern "C" int fn_801EE0C8(int);   /* render object -> its model (field +0x48) */
+extern "C" int getRenderObjectModel(int);   /* render object -> its model (field +0x48) */
 extern "C" void MRModel_GetBoundingBoxArray(int, float *); /* model -> 6 bounds: minX,maxX,minY,maxY,minZ,maxZ */
 extern "C" int gCarEffectIdTable[];     /* up to 8 live vehicle render objects, by vehicle index */
 extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot is given */
@@ -1562,7 +1562,7 @@ extern "C" float lbl_80564608;     /* 20.0f: life a freshly reserved shadow slot
         renderObject = gCarEffectIdTable[index];
     else
         renderObject = 0;
-    model = fn_801EE0C8(renderObject);
+    model = getRenderObjectModel(renderObject);
     MRModel_GetBoundingBoxArray(model, bounds);
 
     *(Fn80299A88Matrix *)dest = *(Fn80299A88Matrix *)vehicle;

@@ -1232,7 +1232,7 @@ process:
 #pragma pop
 
 /* Return the model/effect handle (long) stored at +0x48 of the given per-car object. */
-long fn_801EE0C8(void *object) {
+long getRenderObjectModel(void *object) {
     return *(long *)((char *)object + 0x48);
 }
 
