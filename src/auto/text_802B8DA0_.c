@@ -1638,7 +1638,7 @@ extern "C" void createTreeShadowListPool(s32 entryCount) {
         *(s32 *)((char *)pool + 4) = 0;
         *(void **)((char *)pool + 0xC) = items;
     }
-    gTreeShadowListPool = pool;
+    lbl_8055FA7C = pool;
 }
 #pragma cplusplus reset
 
