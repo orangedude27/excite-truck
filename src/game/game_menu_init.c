@@ -375,7 +375,7 @@ int resolveMenuEntry(const char *menuName)
         resolved = findEventByTrackName(&eventIndex, &entryIndex, selectionString);
         if (!resolved) MenuLog(logBase + 0x180, selectionString);
     } else {
-        resolved = fn_800050D0(&eventIndex, &entryIndex, menuName);
+        resolved = findEventByName(&eventIndex, &entryIndex, menuName);
         if (!resolved) MenuLog(logBase + 0x1b0, menuName);
     }
     if (resolved) {
@@ -574,7 +574,7 @@ extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char
 #pragma push
 #pragma use_lmw_stmw off
 /* Look up an event/menu entry by name: scan the registered event records (name at +0x28) case-insensitively, store the matched index and sub-index 0, and return whether a match was found. */
-int fn_800050D0(int* eventIndex, int* subIndex, const char* name) {
+int findEventByName(int* eventIndex, int* subIndex, const char* name) {
     int found = 0;
     int i;
 
