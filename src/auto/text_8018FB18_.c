@@ -2788,17 +2788,27 @@ f32 getNormalizedPackedByte(void *arg0) {
 extern f32 lbl_8056208C, lbl_80562090, lbl_805620AC, lbl_80562094, lbl_80562138;
 #pragma scheduling invalid_target
 f32 getByte5AsSignedUnit(void *object) {
-    /* Normalize byte 5 of the object referenced at offset 8 to [-1, 1]. */
+    /* Map unsigned byte +5 of the object referenced at object+8 from 0..255 to the signed range -1..+1, clamped. */
+    #define FLOAT_ZERO lbl_8056208C /* 0.0f: floor of the normalization */
+    #define FLOAT_ONE  lbl_80562090 /* 1.0f: ceiling of the normalization */
+    #define FLOAT_255  lbl_805620AC /* 255.0f: 8-bit range divisor */
+    #define NEG_ONE    lbl_80562094 /* -1.0f: floor of the signed range */
+    #define RANGE_TWO  lbl_80562138 /* 2.0f: width of the signed range */
     u8 raw = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 5);
-    f32 normalized = ((f32)raw - lbl_8056208C) / lbl_805620AC;
+    f32 normalized = ((f32)raw - FLOAT_ZERO) / FLOAT_255;
     f32 clamped;
-    if (lbl_80562090 < normalized) {
-        clamped = lbl_80562090;
+    if (FLOAT_ONE < normalized) {
+        clamped = FLOAT_ONE;
     } else {
-        clamped = ((f32)raw - lbl_8056208C) / lbl_805620AC;
+        clamped = ((f32)raw - FLOAT_ZERO) / FLOAT_255;
     }
-    clamped = clamped > lbl_8056208C ? clamped : lbl_8056208C;
-    return lbl_80562094 + clamped * lbl_80562138;
+    clamped = clamped > FLOAT_ZERO ? clamped : FLOAT_ZERO;
+    return NEG_ONE + clamped * RANGE_TWO;
+    #undef FLOAT_ZERO
+    #undef FLOAT_ONE
+    #undef FLOAT_255
+    #undef NEG_ONE
+    #undef RANGE_TWO
 }
 #pragma scheduling on
 extern f32 lbl_8056208C, lbl_80562090, lbl_80562094, lbl_805620AC, lbl_80562138;
