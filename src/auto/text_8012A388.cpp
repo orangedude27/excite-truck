@@ -110,7 +110,7 @@ extern "C" void *operatorNew(u32, void *);
 extern "C" void **fn_8012A13C(void *, void *, u32, u32);
 extern "C" void *objectPoolAlloc(void **);
 extern "C" void fn_8012A364(void **, void *);
-extern "C" void *fn_8012A570(u32, void *);
+extern "C" void *allocAsyncResource(u32, void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -240,7 +240,7 @@ extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
 #pragma scheduling invalid_target
 /* Lazily create the shared fixed-size pool object, pop one element from it and
    bump the live-user count on success (size/name are ignored; the layout is fixed). */
-extern "C" void *fn_8012A570(u32 size, void *name) {
+extern "C" void *allocAsyncResource(u32 size, void *name) {
 #define poolRefCount sAsyncResourcePoolRefCount
 #define poolObject sAsyncResourcePool
 #define Pool_NAME sAsyncResourcePoolName
@@ -272,7 +272,7 @@ extern "C" void fn_8012A5E8(void *element) {
 #pragma scheduling invalid_target
 extern "C" void fn_8012A648(void) {
     /* Prime the shared fixed-size pool: grab one 0x18-byte element (creating the pool if needed) and push it back onto its free list. */
-    void *element = fn_8012A570(0x18, &lbl_805599A0);
+    void *element = allocAsyncResource(0x18, &lbl_805599A0);
     fn_8012A364(sAsyncResourcePool, element);
 }
 #pragma pop
@@ -3527,7 +3527,7 @@ extern "C" const char STR_RESOURCE_TYPE_MISMATCH[];
         entry = (struct ResEntry *)(manager->entries + entryIndex * 0x44);
         if (entry->dataTag == (u32)typeTag) {
             *(s32 *)idOut = entry->id;
-            register void *newRequest = fn_8012A570(0x18, (void *)STR_ASYNC_RESOURCE_POOL);
+            register void *newRequest = allocAsyncResource(0x18, (void *)STR_ASYNC_RESOURCE_POOL);
             volatile s32 *fields = (volatile s32 *)newRequest;
             if (newRequest != 0) {
                 fields[ASYNC_REQ_HANDLE] = -1;

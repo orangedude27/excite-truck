@@ -18,7 +18,7 @@ extern void *operatorNew(u32, void *); /* named-heap allocation */
 extern void *fn_8012A13C(void *, void *, u32, u32); /* build an ObjectPool */
 extern void *objectPoolAlloc(void **);     /* pop an element from a pool */
 extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
-extern void fn_8012A570(u32, void *);
+extern void allocAsyncResource(u32, void *);
 extern void fn_8012A5E8(void *);
 extern void Abend_Panic(const char *);
 extern void Abend_Log(char *);
