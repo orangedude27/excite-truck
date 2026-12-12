@@ -19,7 +19,7 @@ extern void fn_802B3F6C(void);
 extern int lbl_804BE1F0[];
 #pragma pop
 /* Global list of the "umat-DLO-SetPlacer" objects buildMatListFromModel creates. */
-extern PtrTable lbl_804BE1FC;
+extern PtrTable gMaterialSetRegistry;
 /* This module's static-record (tag byte at +0, next pointer at +4) that
  * fn_8000D838 pushes onto the list headed by lbl_8055D450. */
 extern unsigned char lbl_8055F9A8;
@@ -27,15 +27,15 @@ extern unsigned char lbl_8055F9A8;
 # pragma scheduling invalid_target
 # pragma opt_propagation off
 # pragma opt_dead_assignments off
-/* Constructor of the global "umat-DLO-SetPlacer" list lbl_804BE1FC: point its item
+/* Constructor of the global "umat-DLO-SetPlacer" list gMaterialSetRegistry: point its item
  * array at the inline entries, set capacity 16 and count 0, register this module's
  * static record and chain the list's destructor onto the runtime's global-object list. */
 void fn_802B3F14(void) {
     fn_8000D838(&lbl_8055F9A8);
-    lbl_804BE1FC.items = &lbl_804BE1FC.entries[0];
-    lbl_804BE1FC.capacity = 16;
-    lbl_804BE1FC.count = 0;
-    __register_global_object((void *)&lbl_804BE1FC, (void *)fn_802B3F6C, (void *)&lbl_804BE1F0[0]);
+    gMaterialSetRegistry.items = &gMaterialSetRegistry.entries[0];
+    gMaterialSetRegistry.capacity = 16;
+    gMaterialSetRegistry.count = 0;
+    __register_global_object((void *)&gMaterialSetRegistry, (void *)fn_802B3F6C, (void *)&lbl_804BE1F0[0]);
 }
 # pragma opt_dead_assignments reset
 # pragma opt_propagation reset

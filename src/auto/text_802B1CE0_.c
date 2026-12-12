@@ -113,7 +113,7 @@ int fn_802B1DA0(void *model) {
 }
 
 extern void *lbl_8055F9BC;
-extern struct Unk802B2C98 lbl_804BE1FC;
+extern struct Unk802B2C98 gMaterialSetRegistry;
 void releaseItemResource(void **);
 void destroyMaterialPool(void **);
 void fn_80128668(void *);
@@ -225,12 +225,12 @@ void fn_802B1FC0(void *node) {
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_common_subs off
-/* Tears down the global material registry lbl_804BE1FC: for each material set,
+/* Tears down the global material registry gMaterialSetRegistry: for each material set,
  * material and owned item it releases the resource and frees the object, clears
  * the parent's array/count/capacity fields, then empties the registry count. */
 void destroyMaterialRegistry(void) {
     #pragma scheduling invalid_target
-    /* Tears down the global material registry lbl_804BE1FC: destroys the material
+    /* Tears down the global material registry gMaterialSetRegistry: destroys the material
        pool, then for every material set, every material in it and every item the
        material owns, releases the item's resource and frees the objects, clears
        each parent's array/count/capacity fields, and finally empties the registry. */
@@ -246,11 +246,11 @@ void destroyMaterialRegistry(void) {
     void *registry;
 
     destroyMaterialPool(&lbl_8055F9BC);
-    registry = &lbl_804BE1FC;
+    registry = &gMaterialSetRegistry;
     setIndex = 0;
     setOffset = 0;
     for (; setIndex < *(int *)((char *)registry + 4); setOffset += 4, setIndex++) {
-        materialSet = *(void **)(*(char **)&lbl_804BE1FC + setOffset);
+        materialSet = *(void **)(*(char **)&gMaterialSetRegistry + setOffset);
         if (materialSet != 0) {
             for (matIndex = 0, matOffset = 0; matIndex < *(int *)((char *)materialSet + 4); matOffset += 4, matIndex++) {
                 material = *(void **)(*(char **)materialSet + matOffset);
@@ -400,8 +400,8 @@ void releaseItemResource(void **arg0) {
     int listCount;
     Obj *modelObj = (Obj *)model;
 
-    listCount = *(int *)((char *)&lbl_804BE1FC + 4);
-    if (listCount + 1 > *(int *)((char *)&lbl_804BE1FC + 8))
+    listCount = *(int *)((char *)&gMaterialSetRegistry + 4);
+    if (listCount + 1 > *(int *)((char *)&gMaterialSetRegistry + 8))
         return;
 
     materials = operatorNew(0x28, lbl_8034A2C4);
@@ -423,8 +423,8 @@ void releaseItemResource(void **arg0) {
         *(void **)((char *)materials + 0x24) = modelObj->getName((const char *)&nameKeyStr);
     }
 
-    void **listTable = *(void ***)&lbl_804BE1FC;
-    int *listCountPtr = (int *)((char *)&lbl_804BE1FC + 4);
+    void **listTable = *(void ***)&gMaterialSetRegistry;
+    int *listCountPtr = (int *)((char *)&gMaterialSetRegistry + 4);
     int listIndex = (*listCountPtr)++;
     listTable[listIndex] = materials;
 }
@@ -1460,7 +1460,7 @@ typedef struct Unk802B2C98 {
     int m20;
     int m24;
 } Unk802B2C98;
-extern Unk802B2C98 lbl_804BE1FC;
+extern Unk802B2C98 gMaterialSetRegistry;
 
 extern int lbl_8055F9B8;
 extern void *lbl_8055F9BC;
@@ -1515,20 +1515,20 @@ void fn_802B2C7C(void *object) {
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-/* Look up an entry by name in lbl_804BE1FC and return it, or 0 if not found. */
+/* Look up an entry by name in gMaterialSetRegistry and return it, or 0 if not found. */
 int findMaterialSetByName(char *name) {
     void *table;
     int offset;
     int result;
     int i;
 
-    table = &lbl_804BE1FC;
+    table = &gMaterialSetRegistry;
     result = 0;
     i = 0;
     offset = 0;
     for (; i < *(int *)((char *)table + 4); offset += 4, i++) {
-        if (stricmp(name, *(char **)(*(char **)(*(char **)&lbl_804BE1FC + offset) + 0x24)) == 0) {
-            result = (int)((void **)*(char **)&lbl_804BE1FC)[i];
+        if (stricmp(name, *(char **)(*(char **)(*(char **)&gMaterialSetRegistry + offset) + 0x24)) == 0) {
+            result = (int)((void **)*(char **)&gMaterialSetRegistry)[i];
             break;
         }
     }
