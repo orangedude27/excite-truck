@@ -980,7 +980,7 @@ success:
 /* Draws this options-menu row's erase-data caption: looks up the localized
  * string "UIOptions:ERASEDATA" by name and draws it with the text renderer
  * (style 0xCB) at the row's rectangle, with page index +0x1C. */
-void drawEraseDataCaption(void *widget) {
+/* Draw the row's localized "UIOptions:ERASEDATA" caption with the styled-text renderer. */ void drawEraseDataCaption(void *widget) {
     s32 param5;
     s32 height;
     s32 y;
