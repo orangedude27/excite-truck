@@ -737,7 +737,7 @@ extern "C" s32 constructMemoryCardResource(void *, s32, s32, s32, s32, s32, s32,
 extern "C" s32 fn_8021B460(void *, void *, s32, s32);
 extern "C" void fn_802123B8(void *, void *, void *);
 extern "C" s32 fn_802224B4(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_80226630(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructCellWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B778[];
 extern "C" char *strstr(const char *, const char *);
 extern "C" s32 fn_8021995C(void *, s32, s32, s32, s32, s32);
@@ -926,7 +926,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             results[0] = node;
         } else {
             void *node = operatorNew(0x268, lbl_8055B780);
-            if (node != 0) node = (void *)fn_80226630(node, value1,
+            if (node != 0) node = (void *)constructCellWidget(node, value1,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
                 *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18),
                 (s32)inner, value3);
