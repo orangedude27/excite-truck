@@ -87,19 +87,19 @@ char *buildDifficultyElementName(char *dest, int prefixIndex, int suffix) {
 /* Return 1 if the parameter table `table` holds any of the three difficulty-
  * prefixed variants ("easy_", "medium_", "hard_", built by buildDifficultyElementName) of
  * `elementSuffix`, or 0 when none of the three exists. */
-extern "C" int hasDifficultyElement(unkVtable **table, int elementSuffix) {
+/* Returns 1 when the parameter table has any difficulty-prefixed variant of the element suffix, or 0 if none exists. */ extern "C" int hasDifficultyElement(unkVtable **parameterTable, int suffixId) {
     struct ParamTable {
         virtual int f0();
         virtual int hasElement(char *);
     };
-    char elementName[0x20];
-    int difficultyIndex = 0;
+    char candidateName[0x20];
+    int prefixIndex = 0;
     do {
-        char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(elementName, difficultyIndex, elementSuffix);
-        if (((ParamTable *)table)->hasElement(name) != 0)
+        char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(candidateName, prefixIndex, suffixId);
+        if (((ParamTable *)parameterTable)->hasElement(name) != 0)
             return 1;
-        difficultyIndex++;
-    } while (difficultyIndex < 3);
+        prefixIndex++;
+    } while (prefixIndex < 3);
     return 0;
 }
 #pragma cplusplus reset
