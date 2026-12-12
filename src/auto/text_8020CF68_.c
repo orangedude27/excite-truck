@@ -257,7 +257,7 @@ extern "C" void fn_8020D1C8(void) {
  * "volume just changed" marks are cleared before the panel's transition
  * starts.
  */
-void fn_8020D224(void) {
+void openVolumeOptionsPanel(void) {
     /* this panel's state, laid out in .sbss (see fn_8020D178/fn_8020D1C8) */
 #define volMenuHandle     lbl_8055EE74
 #define volMenuSelection  lbl_8055EE78
