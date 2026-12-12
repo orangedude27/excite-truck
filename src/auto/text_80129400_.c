@@ -122,24 +122,24 @@ void recordInputAction(s32 action, s32 controllerIndex) {
 }
 
 /* Update an input state's auto-repeat timer and repeat count. */
-void updateAutoRepeat(void *state) {
-    u8 *p = (u8 *)state;
-    s32 now = KERNEL_GetTimeMs();
-    s32 count;
-    s32 old;
-    s32 elapsed;
-    if (p[8] != 0) {
-        count = *(s32 *)(p + 4);
-        old = *(s32 *)p;
-        elapsed = now - old;
-        if (elapsed > (count != 0 ? 125 : 250)) {
-            *(s32 *)p = now;
-            *(s32 *)(p + 0x18) = 0;
-            *(s32 *)(p + 4) = *(s32 *)(p + 4) + 1;
+/* Advance an input state's auto-repeat: after the initial 250 ms delay (then every 125 ms while held), re-arm the timer and bump the repeat count; reset the timer when the input is inactive. */ void updateAutoRepeat(void *state) {
+    u8 *bytes = (u8 *)state;
+    s32 nowMs = KERNEL_GetTimeMs();
+    s32 repeatCount;
+    s32 lastTimeMs;
+    s32 elapsedMs;
+    if (bytes[8] != 0) {
+        repeatCount = *(s32 *)(bytes + 4);
+        lastTimeMs = *(s32 *)bytes;
+        elapsedMs = nowMs - lastTimeMs;
+        if (elapsedMs > (repeatCount != 0 ? 125 : 250)) {
+            *(s32 *)bytes = nowMs;
+            *(s32 *)(bytes + 0x18) = 0;
+            *(s32 *)(bytes + 4) = *(s32 *)(bytes + 4) + 1;
         }
     } else {
-        *(s32 *)p = now;
-        *(s32 *)(p + 4) = 0;
+        *(s32 *)bytes = nowMs;
+        *(s32 *)(bytes + 4) = 0;
     }
 }
 
