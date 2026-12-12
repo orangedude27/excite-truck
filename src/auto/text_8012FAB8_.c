@@ -73,7 +73,7 @@ extern void fn_8013072C(char *, int, int);
 extern int fn_801302E0(void *);
 
 __declspec(section ".sdata") extern char lbl_80559AF8;
-extern char lbl_8032B224[];
+extern char localeKeyOutOfBoundsScore[];
 __declspec(section ".sdata") extern char lbl_80559B00[];
 
 extern int sLocaleDataBlock;
@@ -550,7 +550,7 @@ void formatGroupedInt(char *dst, int size, int value) {
 /* Write a score into a text buffer of `size` bytes.  A score under 1000 is
  * spelled out as a comma-grouped number by fn_8013072C; one at or over that no
  * longer fits the field, so the localized string of the "Locale:OUT_OF_BOUNDS_SCORE"
- * key (lbl_8032B224) is copied in instead -- the current language's overflow
+ * key (localeKeyOutOfBoundsScore) is copied in instead -- the current language's overflow
  * text, or "???" (lbl_80559B00) when it has no entry for the key.  The copy
  * stops at the string's NUL; a buffer too small for it gets its last byte
  * turned into the NUL, so the text is cut short rather than running past it. */
@@ -559,7 +559,7 @@ void formatScoreText(char *dst, int size, int score) {
     unsigned char c;
     if (score < 1000)
         goto formatNumber;
-    src = (char *)getLocalizedText(lbl_8032B224);
+    src = (char *)getLocalizedText(localeKeyOutOfBoundsScore);
     goto copy;
 size_check:
     if (--size > 0)
@@ -1006,4 +1006,4 @@ done:
     return dst;
 }
 extern char lbl_80559B00[];
-extern char lbl_8032B224[];
+extern char localeKeyOutOfBoundsScore[];
