@@ -387,7 +387,7 @@ extern "C" void drawFormattedText(s32, s32, s32, s32, s32, s32);
 extern "C" u8 columnWidgetVTable[];
 extern "C" void refreshTextReadout(void *);
 #define RET_802223C4 void*
-extern "C" RET_802223C4 fn_802223C4(void *arg0, s32 arg1);
+extern "C" RET_802223C4 destroyGridMenuWidget(void *arg0, s32 arg1);
 extern f32 floatHalf;
 #pragma push
 #pragma small_data off
@@ -1165,7 +1165,7 @@ extern "C" void *fn_8021995C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802199D0(void *self, int shouldDelete) {
     /* Destroy a base subobject and optionally delete storage. */
     if (self != 0) {
-        fn_802223C4(self, 0);
+        destroyGridMenuWidget(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -6068,13 +6068,13 @@ extern "C" void *constructWidget(void *self, s32 x, s32 y, s32 flags, s32 width,
 #pragma pop
 
 #pragma scheduling invalid_target
-extern "C" RET_802223C4 fn_802223C4(void *self, s32 shouldDelete) {
+extern "C" RET_802223C4 destroyGridMenuWidget(void *self, s32 shouldDelete) {
     /* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by constructWidget):
      * reinstall the vtable, destroy the owned column list at +0x244, run the UI
      * widget base destructor and free the object when the delete flag is positive.
      * The intended name is the grid-menu widget destructor (matches confirmGridMenuSelection);
      * the rename is build-blocked: src/game/iy_nw4r_snd.cpp (unconfigured leftover)
-     * still calls fn_802223C4, so rename_symbol fails with ninja "unknown target
+     * still calls destroyGridMenuWidget, so rename_symbol fails with ninja "unknown target
      * build/REXE01/src/game/iy_nw4r_snd.o". */
     s32 columnList;
     if (self != 0) {
@@ -8456,7 +8456,7 @@ extern "C" void moveScrollListTargets(void *self, s32 dir) {
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802266B0(void *self, s32 shouldDelete) {
     /* Scalar deleting destructor: destroy contents, then free this object when requested. */
     if (self != 0) {
-        fn_802223C4(self, 0);
+        destroyGridMenuWidget(self, 0);
         if (shouldDelete > 0)
             fn_80128668(self);
     }
@@ -9854,7 +9854,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80229330(void *self, 
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80229388(void *self, int shouldDelete) {
     /* Scalar deleting destructor: destroy base/subobject, then free storage when requested. */
     if (self != 0) {
-        fn_802223C4(self, 0);
+        destroyGridMenuWidget(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -9928,7 +9928,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229550(
     void* self, s32 deletingFlag) {
     if (self) {
         if (self != NULL) {
-            fn_802223C4(self, 0);
+            destroyGridMenuWidget(self, 0);
         }
 
         if (deletingFlag > 0) {
