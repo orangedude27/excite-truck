@@ -138,7 +138,7 @@ extern "C" int initSoundSystem(void) {
         }
         if (manager != 0)
             ((Dispose *)manager)->dispose(1);
-        sSoundManager = 0;
+        gSoundManager = 0;
     }
     shutdownMixer(sRegisterBackends);
     return 0;
