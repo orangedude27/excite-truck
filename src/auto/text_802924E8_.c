@@ -24,7 +24,7 @@ extern void fn_80293EB0(void*);
 extern unsigned char gChunkCache[];
 extern void fn_80292EA8(void *);
 extern void fn_80292EB4(void *);
-extern int fn_80292FB4(unsigned char *, void *);
+extern int releaseChunkCacheRef(unsigned char *, void *);
 extern unsigned char rotationAxisTable[];
 extern float lbl_805644D8;
 extern int randomIntBelow(int, void *, float, float, float);
@@ -238,7 +238,7 @@ typedef struct ChunkSys {
 } ChunkSys;
 
 /* One row of the chunk-system cache (gChunkCache), as chunkCacheFind walks it,
- * chunkCacheInsert fills it and fn_80292FB4 releases it. */
+ * chunkCacheInsert fills it and releaseChunkCacheRef releases it. */
 typedef struct ChunkCacheEntry {
     char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
     void *system;     /* +0x10 the ChunkSys buildChunkSys built for it */
@@ -349,7 +349,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
 #pragma cplusplus on
 /* Release a cached resource from gChunkCache; when its refcount reaches zero, destroy it (vtable slot 2, arg 1). */
 extern "C" void fn_80292B48(void *resource) {
-    if (fn_80292FB4(gChunkCache, resource) != 0 && resource != 0) {
+    if (releaseChunkCacheRef(gChunkCache, resource) != 0 && resource != 0) {
         ((Dummy_80292B48 *)resource)->f0(1);
     }
 }
@@ -567,7 +567,7 @@ after_copy:
     *countPtr = slotIndex + 1;
 }
 
-int fn_80292FB4(unsigned char *bucket, void *system) {
+int releaseChunkCacheRef(unsigned char *bucket, void *system) {
     register unsigned char *entry;
     register int i;
     int count;
