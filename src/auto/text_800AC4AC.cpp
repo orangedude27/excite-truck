@@ -856,7 +856,7 @@ extern "C" void RemoteSpk_handleAction(s32, s32);
 #include "revolution/OS/OSError.h"
 extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
-  extern "C" void fn_800B7610(void *arg0, s32 arg1, s32 arg2);
+  extern "C" void findFirstFileByPath(void *arg0, s32 arg1, s32 arg2);
   typedef __va_list_struct VaList1;
 
 
@@ -6233,7 +6233,7 @@ extern "C" s32 vfSeekFile(void *, u32, s32);
 
 extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" s32 openFileByPath(void *, s32, s32);
-extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2);
+extern "C" void findFirstFileByPath(void *path, s32 arg1, s32 arg2);
 
 
 extern "C" void* openFileByInfo(void*);

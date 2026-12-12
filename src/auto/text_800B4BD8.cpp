@@ -906,7 +906,7 @@ extern "C" void RemoteSpk_handleAction(s32, s32);
 #include "revolution/OS/OSError.h"
 extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
 
-  extern "C" void fn_800B7610(void *arg0, s32 arg1, s32 arg2);
+  extern "C" void findFirstFileByPath(void *arg0, s32 arg1, s32 arg2);
   typedef __va_list_struct VaList1;
 
 
@@ -12332,7 +12332,7 @@ extern "C" s32 openFileByPath(void *, s32, s32);
  * an additional setup/operation via openFileByPath on the local handle; on failure
  * stores the error code in vfManagerBlock's field at offset 0x40, then finalizes
  * via vfStatusToMask. */
-extern "C" void fn_800B7610(void *path, s32 arg1, s32 arg2) {
+extern "C" void findFirstFileByPath(void *path, s32 arg1, s32 arg2) {
     s32 handle;
     s32 result = initPathStringRange(&handle, (s32)path, 1);
     if (result == 0) {
@@ -12569,7 +12569,7 @@ extern "C" s32 fn_800B7C64(void) {
 
 extern "C" s32 fn_800B7C90(void) {
     // Returns an all-ones mask when the handler's result is nonzero, zero otherwise.
-    s32 value = ((s32 (*)(void))fn_800B7610)();
+    s32 value = ((s32 (*)(void))findFirstFileByPath)();
     return (-value | value) >> 31;
 }
 
