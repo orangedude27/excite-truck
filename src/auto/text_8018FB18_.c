@@ -1626,7 +1626,7 @@ extern "C" void fn_80191568(void *wrapper) {
 u8 fn_8019157C(void *obj) { return *((u8 *)obj + 0x14); }
 
 #pragma cplusplus on
-extern "C" void fn_80191584(void *arg0) {
+extern "C" void shutdownPlayerDriver(void *arg0) {
     /* Clear several status flags on the object at +0x34, reset its companion at +0x38, and mark this state inactive. */
     class Obj38VTable {
     public:
