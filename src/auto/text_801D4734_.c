@@ -1065,13 +1065,12 @@ extern int strcmp(const char *, const char *);
 #pragma use_lmw_stmw off
 /* Searches the global ActionSequence list (actionSequenceList) for an entry whose name field (+0x08) matches name, returning the ActionSequence or 0 if not found. */
 void *lookupActionSequence(const char *name) {
-#define gActionSequenceList actionSequenceList
     void **sequences;
     int count;
     int i;
     char *seq;
-    sequences = (void **)gActionSequenceList[0];
-    count = gActionSequenceList[1];
+    sequences = (void **)actionSequenceList[0];
+    count = actionSequenceList[1];
     i = 0;
     while (i < count) {
         seq = (char *)*sequences;
@@ -1082,7 +1081,6 @@ void *lookupActionSequence(const char *name) {
         i++;
     }
     return 0;
-#undef gActionSequenceList
 }
 #pragma pop
 extern float lbl_80562B00;
