@@ -1215,12 +1215,12 @@ extern "C" void updateRingFires(void *ringFireSet) {
         s32 count; /* +0x138 */
     };
     float time = getGameTimeSeconds();
-    void *entry = ringFireSet;
+    void *currentRing = ringFireSet;
     int i = 0;
     RingFireSet *set = (RingFireSet *)ringFireSet;
     while (i < set->count) {
-        animateRingFire(ringFireSet, entry, time);
-        entry = (char *)entry + 0x9C;
+        animateRingFire(ringFireSet, currentRing, time);
+        currentRing = (char *)currentRing + 0x9C;
         i++;
     }
 }
