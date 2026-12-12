@@ -536,14 +536,14 @@ extern int RegisterTextureByName(void *, int);
 extern void *MRModel_GetTextureNode(int, int, u16);
 #pragma push
 #pragma small_data off
-extern int lbl_8034B1F0[];
+extern int sZOnlyTexName[];
 #pragma push
 #pragma small_data off
 #pragma scheduling invalid_target
 /* Resolve a texture-only element's "zonly.tex" reference into a model texture node handle and store it in the element's node slot. */
 void MRModel_LinkTextureNode(int *element, int slot, int sourceItems) {
     int baseId = *element;
-    int textureHandle = RegisterTextureByName(lbl_8034B1F0, 0);
+    int textureHandle = RegisterTextureByName(sZOnlyTexName, 0);
     int *sourceTexNode = *(int **)((char *)sourceItems + slot * 4 + 0x14);
     s16 texRef = *(s16 *)((char *)sourceTexNode + 6);
     u16 nodeKey = texRef - 1;
