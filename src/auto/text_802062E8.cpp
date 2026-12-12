@@ -113,7 +113,6 @@ extern "C" int initSoundSystem(void) {
         void *vtable;
         unsigned char ok;
     };
-#define sSoundManager       gSoundManager /* the game's single SoundManager */
 #define sRegisterBackends   (lbl_8055ED84 == 0) /* mixer backends are registered/freed unless another system owns them */
 #define SOUND_MANAGER_SIZE  0x118
 #define SOUND_MANAGER_TAG   lbl_8033BC68 /* "SoundManager" */
