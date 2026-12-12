@@ -1282,7 +1282,7 @@ int fn_80297988(void *);
 int memset(void *, int, unsigned int);
 extern char lbl_8033A5E8[];
 /* Initialize the object: set up base state, assign its vtable, clear the data block, and run final setup. */
-void *fn_801F19FC(void *object, int param) {
+void *initWorldObject(void *object, int param) {
     fn_801EAB2C();
     *(int **)object = (int *)lbl_8033A5E8;
     fn_801EAB80(object, param);

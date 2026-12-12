@@ -82,7 +82,7 @@ extern float lbl_8055EB14;
 extern void *operatorNew(int size, void *name);
 /* Constructor of a wheel object ("wheel" pool, 0x84 bytes): base init, install
  * the vtable, record its creation block (fn_80176948) and clear its fields. */
-extern void *fn_801F19FC(void *object, void *initRecord);
+extern void *initWorldObject(void *object, void *initRecord);
 extern float lbl_80562DA0, lbl_80562DF4, lbl_80562DF8, lbl_80562DFC;
 extern float lbl_80562DA8, lbl_80562DB0;
 extern char lbl_80339CB4[];
@@ -1199,7 +1199,7 @@ void fn_801E8CE4(void) {
     lbl_8055EB14 = lbl_80562DBC;
 }
 /* Creation record of a wheel object ('WHLP'): header plus eight wheel
- * parameters. fn_801F19FC has fn_80176948 copy `size` bytes of it into the
+ * parameters. initWorldObject has fn_80176948 copy `size` bytes of it into the
  * scene's object stream and keeps that stream offset in the object at +0x34. */
 struct WheelInitRec {
     /* 0x00 */ long tag;  /* 'WHLP' */
@@ -1217,7 +1217,7 @@ struct WheelInitRec {
 #pragma scheduling on
 /* Builds one of the truck's five wheel objects: fills its 'WHLP' creation
  * record, allocates the 0x84-byte object from the "wheel" pool and has
- * fn_801F19FC construct it from that record; the object then goes onto the
+ * initWorldObject construct it from that record; the object then goes onto the
  * world object list (registerWorldObject, which takes it in r3, where the constructor
  * call above leaves it). */
 void buildWheelObject(void) {
@@ -1236,7 +1236,7 @@ void buildWheelObject(void) {
     initRecord.p24 = 0.8f;
     wheelObject = operatorNew(0x84, &lbl_8055AF24);
     if (wheelObject != 0) {
-        fn_801F19FC(wheelObject, &initRecord);
+        initWorldObject(wheelObject, &initRecord);
     }
     ((void (*)(void))registerWorldObject)();
 }
