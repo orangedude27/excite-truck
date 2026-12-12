@@ -103,7 +103,7 @@ s32 mrModelCreateFromPath(void *, s32, s32);
 s32 fn_800216F4(void);
 f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
-extern s32 lbl_8055F8A4;
+extern s32 sLastWeatherTickMs;
 extern f32 kMillisPerSecond, kScalarPoint05;
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, kDefaultRangeMax;
 void randomizeSpawnPoints();
@@ -176,9 +176,9 @@ f32 fn_802A4A50(void) {
     s32 deltaMs;
     if (fn_800216F4() != 0) {
         nowMs = KERNEL_GetTimeMs();
-        deltaMs = nowMs - lbl_8055F8A4;
+        deltaMs = nowMs - sLastWeatherTickMs;
         clampedDelta = kScalarPoint05;
-        lbl_8055F8A4 = nowMs;
+        sLastWeatherTickMs = nowMs;
         if ((f32)deltaMs / kMillisPerSecond < clampedDelta)
             return (f32)deltaMs / kMillisPerSecond;
         return clampedDelta;
