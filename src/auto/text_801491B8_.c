@@ -700,7 +700,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80149CEC(void *state, const void *owner) {
+extern "C" void refreshSoundDebugState(void *state, const void *owner) {
     /* Refresh a betarace debug-state sub-object from its owner: copy the timing
      * base from the owner's +0x68 state, obtain a count via a virtual call on the
      * racer's +0x270 manager, cache it as the current/maximum entry, then hand
@@ -1959,7 +1959,7 @@ void fn_8014DB94(void *owner) {
     f32 f2;
     void *state;
     *(u8 *)((u8 *)owner + ownerFlagsA0) = 1;
-    fn_80149CEC((u8 *)owner + ownerSubObject6C, owner);
+    refreshSoundDebugState((u8 *)owner + ownerSubObject6C, owner);
     state = *(void **)((u8 *)owner + ownerState68);
     f2 = lbl_80561648;
     f0 = *(f32 *)((u8 *)state + stateTime8DC) - *(f32 *)((u8 *)state + stateTime8D4);
@@ -2025,7 +2025,7 @@ extern int fn_801CB648();
     }
     *(float *)((char *)owner + 0x14) += elapsed;
     *(float *)((char *)owner + 0x64) = sCurrentGameTime;
-    fn_80149CEC((char *)owner + 0x6C, owner);
+    refreshSoundDebugState((char *)owner + 0x6C, owner);
     if (!*(u8 *)((char *)owner + 0xA0)) {
         a = *(int *)((char *)owner + 0x90);
         b = *(int *)((char *)owner + 0x9C);
