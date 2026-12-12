@@ -9,7 +9,7 @@ extern void fn_80128668(void *);
 extern s32 gListenerRegistryCount;
 extern u8 sNw4rEffectVTable[16];
 extern u8 lbl_803381E0[16];
-extern void *lbl_80438858[256];
+extern void *gListenerRegistry[256];
 
 #pragma scheduling invalid_target
 /* Construct an object: set initial/base vtables, register in base and secondary lists, and return it. */
@@ -17,7 +17,7 @@ void *fn_801D0FA4(void *object) {
     *(void **)object = sNw4rEffectVTable;
     registerManager(object);
     *(void **)object = lbl_803381E0;
-    lbl_80438858[gListenerRegistryCount++] = object;
+    gListenerRegistry[gListenerRegistryCount++] = object;
     return object;
 }
 
@@ -27,7 +27,7 @@ void *fn_801D1008(void *object, s32 shouldDelete) {
     if (object != 0) {
         s32 count = gListenerRegistryCount - 1;
         gListenerRegistryCount = count;
-        lbl_80438858[count] = 0;
+        gListenerRegistry[count] = 0;
         if (object != 0) {
             *(void **)object = sNw4rEffectVTable;
             unregisterManager(object);
@@ -53,7 +53,7 @@ public:
    virtual slot +0x1C that the race/level context is starting. */
 extern "C" void fn_801D108C(void *context) {
 #define gListenerCount gListenerRegistryCount
-#define gListenerTable lbl_80438858
+#define gListenerTable gListenerRegistry
     s32 i;
     for (i = 0; i < gListenerCount; i++) {
         ((Listener *)gListenerTable[i])->onContextStart(context);
@@ -62,11 +62,11 @@ extern "C" void fn_801D108C(void *context) {
 #undef gListenerCount
 }
 
-/* Notify every registered listener in lbl_80438858 (in reverse registration
+/* Notify every registered listener in gListenerRegistry (in reverse registration
    order) via virtual slot +0x20 that the race/level context is being torn down. */
 extern "C" void fn_801D1100(void *context) {
 #define gListenerCount gListenerRegistryCount
-#define gListenerTable lbl_80438858
+#define gListenerTable gListenerRegistry
     s32 i;
     for (i = gListenerCount - 1; i >= 0; i--) {
         ((Listener *)gListenerTable[i])->onContextEnd(context);
