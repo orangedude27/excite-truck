@@ -13,7 +13,7 @@ extern char lbl_802FCB50[];
 extern int lbl_8055D51C;
 extern int savedEveCount;
 extern int savedContestCount;
-extern int lbl_8055D514;
+extern int selectedObject;
 extern int currentGameMode;
 extern int contestEntryCount;
 extern void *eveCount;
@@ -113,7 +113,7 @@ extern char sEveContestNotFoundPanicMsg[];
 extern void releaseValueFile(void *);
 extern char resourceHandleTable[];
 extern char resourcesReady;
-extern int lbl_8055D514;
+extern int selectedObject;
 #pragma scheduling invalid_target
 void unloadModeResources(void) {
     /* Release every registered resource handle (releaseValueFile drops one reference
@@ -131,7 +131,7 @@ void unloadModeResources(void) {
     }
     table->count = 0;
     resourcesReady = 0;
-    lbl_8055D514 = 0;
+    selectedObject = 0;
 }
 #pragma scheduling on
 extern char eveRecordTable[];
@@ -211,7 +211,7 @@ void loadModeResources(int modeId) {
 
     loadCarClassObjects();
     modeInfo = lookupModeInfoEntry(modeId);
-    lbl_8055D514 = 0;
+    selectedObject = 0;
     currentGameMode = *(int *)modeInfo;
     contestEntryCount = 0;
     lbl_8055D51C = 0;
@@ -584,8 +584,8 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
                     myoEveCount += 1;
                 }
-            } else if (stricmp(obj->name(), base + 0x524) == 0 && lbl_8055D514 == 0) {
-                lbl_8055D514 = (int)obj;
+            } else if (stricmp(obj->name(), base + 0x524) == 0 && selectedObject == 0) {
+                selectedObject = (int)obj;
             }
         }
     }
