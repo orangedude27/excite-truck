@@ -701,7 +701,7 @@ extern "C" s32 fn_80212338(void) { return 0; }
 #define isDollarTagged fn_80211678
 
 #pragma dont_inline on
-extern "C" void destroyLayoutBuilder(void *__restrict builder) {
+/* Tear down a layout builder: release its secondary handle (+0x10), then release or destroy its loaded layout depending on the '$' tag, and clear the field. */ extern "C" void destroyLayoutBuilder(void *__restrict builder) {
     /* Tear down a layout builder: release its secondary handle (+0x10), then,
      * if it holds source data, either release the node handle (+0x0C) or destroy
      * the loaded layout when that data is '$'-tagged, and clear the field. */
