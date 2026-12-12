@@ -10,7 +10,7 @@ extern int Abend_Panic(char *, ...);
 extern s32 fn_80296D28(s32 flipBook); /* FlipBook_release: drop one reference */
 extern s32 fn_80128668(void *);
 extern s32 freeArrayWithCallback(s32, void *);
-void *fn_80297654(void *, s32);
+void *destroyFlipBookHolderEntry(void *, s32);
 extern char lbl_803493C0[];
 /* FlipBookElem -- the 8-byte element createFlipBookElem builds for a "FlipBookElem"
  * scene node (that string is its allocation tag).  Its vtable lbl_803493C0:
@@ -230,7 +230,7 @@ extern char lbl_803493B4[];
             *(s32 *)((u8 *)sequence + 4) = seqCount;
             nodesSize = seqCount * 0x18;
             nodesStorage = operatorNewArray(nodesSize + 0x10, lbl_803493B4, nodesSize);
-            *(void **)sequence = constructNewArray(nodesStorage, (void *)fn_802976D0, (void *)fn_80297654, 0x18, seqCount);
+            *(void **)sequence = constructNewArray(nodesStorage, (void *)fn_802976D0, (void *)destroyFlipBookHolderEntry, 0x18, seqCount);
             {
                 s32 writeOffset = 0;
                 s32 allValid = 1;
@@ -250,7 +250,7 @@ extern char lbl_803493B4[];
                 if (allValid != 0)
                     *(float *)((u8 *)sequence + 8) = fn_8029748C(sequence);
                 else {
-                    freeArrayWithCallback(*(s32 *)sequence, (void *)fn_80297654);
+                    freeArrayWithCallback(*(s32 *)sequence, (void *)destroyFlipBookHolderEntry);
                     fn_80128668(sequence);
                     sequence = 0;
                 }
@@ -268,7 +268,7 @@ extern char lbl_803493B4[];
 #pragma cplusplus on
 /* Deleting destructor for a flip-book entry: destroy its owned flip-book object
  * via virtual destroy(1), clear the pointer, and optionally free the entry. */
-extern "C" void *fn_80297654(void *entry, s32 shouldDelete) {
+extern "C" void *destroyFlipBookHolderEntry(void *entry, s32 shouldDelete) {
     struct FlipBookVTable {
         virtual void destroy(s32);
     };
@@ -293,7 +293,7 @@ void fn_802976D0(void *entry) {
 /* Deleting destructor for the entry holder: destroy its array of entries, then free the holder. */
 void destroyFlipBookHolder(s32 *self) {
 #define destroyObjectArray freeArrayWithCallback
-#define destroyFlipBookEntry fn_80297654
+#define destroyFlipBookEntry destroyFlipBookHolderEntry
     destroyObjectArray(*self, &destroyFlipBookEntry);
     Mem_freeObject(self);
 #undef destroyObjectArray
