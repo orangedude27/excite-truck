@@ -572,7 +572,7 @@ extern "C" u8 lbl_8033F434[];
 extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern f32 oneScalar;
 extern "C" f32 zeroScalar;
-extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
+extern "C" void gxIsPointInsideImage(void *, s32, s32, s32, s32, void *);
 extern char sWidgetNotifyOldDataTag[];
 extern "C" void *lbl_8033E770[];
 extern char lbl_8033F768[];
@@ -10339,7 +10339,7 @@ extern "C" void fn_80229CD8(void *widget) {
     }
 }
 
-extern "C" void fn_802C5280(void *, s32, s32, s32, s32, void *);
+extern "C" void gxIsPointInsideImage(void *, s32, s32, s32, s32, void *);
 extern "C" f32 zeroScalar;
 extern "C" void fn_80229CF8(void *widget) {
     /* Show a UI widget: set its visible flag (+0x18), restart its animation
@@ -10364,10 +10364,10 @@ extern "C" void fn_80229D1C(void *widget) {
 extern "C" void fn_80229D3C(void *widget, s32 screenX, s32 screenY) {
     /* Hit-test a UI widget: translate the screen point into the image held at
      * widget+0x250 by subtracting the widget's position (+4,+8), and ask
-     * fn_802C5280 whether the resulting point lies inside that image. */
+     * gxIsPointInsideImage whether the resulting point lies inside that image. */
     void *self = widget;
     widget = *(void **)((u8 *)widget + 0x250);
-    fn_802C5280(widget,
+    gxIsPointInsideImage(widget,
                 screenX - *(s32 *)((u8 *)self + 4),
                 screenY - *(s32 *)((u8 *)self + 8),
                 0,
