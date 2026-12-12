@@ -9089,19 +9089,19 @@ extern "C" void *constructTabItemBox(void *object) {
 }
 
 /* Destructor-like cleanup: installs vtable, releases owned object at +0x244, runs base destructor, optionally frees self. */
-extern "C" void *destroyTabItemBox(void *self, s32 deleteFlag) {
-    s32 ownedObject;
-    if (self) {
-        ownedObject = *(s32 *)((u8 *)self + 0x244);
-        *(void ***)self = gTabItemBoxVtable;
-        if (ownedObject)
-            releaseArtSet((void *)ownedObject);
-        *(s32 *)((u8 *)self + 0x244) = 0;
-        fn_8021915C(self, 0);
-        if (deleteFlag > 0)
-            fn_80128668(self);
+/* TabItemBox destructor: reinstalls the class vtable, releases the owned box art set at +0x244, runs the base widget destructor, and frees the object when the delete flag is set. */ extern "C" void *destroyTabItemBox(void *widget, s32 deletingFlag) {
+    s32 artSet;
+    if (widget) {
+        artSet = *(s32 *)((u8 *)widget + 0x244);
+        *(void ***)widget = gTabItemBoxVtable;
+        if (artSet)
+            releaseArtSet((void *)artSet);
+        *(s32 *)((u8 *)widget + 0x244) = 0;
+        fn_8021915C(widget, 0);
+        if (deletingFlag > 0)
+            fn_80128668(widget);
     }
-    return self;
+    return widget;
 }
 
 #pragma scheduling reset
