@@ -390,7 +390,7 @@ s32 fn_80134C24(s32 playerIndex) {
     return -1;
 }
   
-s32 fn_80134C60(s32 value, char *dst)
+s32 formatHashLabel(s32 value, char *dst)
 {
     /* Format a "#"-prefixed label into dst: "#%3d" for a nonnegative value,
      * "#GST" for -20, "#---" for any other negative value; return dst. */
@@ -421,13 +421,13 @@ s32 fn_80134C60(s32 value, char *dst)
 #pragma dont_inline on
 s32 fn_80134CD4(s32 arg0, s32 arg1) {
     /* Format a slot/index-based text value into arg1 buffer and return it. */
-    extern s32 fn_80134C60(s32, char *);
+    extern s32 formatHashLabel(s32, char *);
     s32 result;
     if (arg0 >= 0) {
         result = fn_80134C24(arg0);
-        fn_80134C60(result, (char *)arg1);
+        formatHashLabel(result, (char *)arg1);
     } else {
-        fn_80134C60(-0x28, (char *)arg1);
+        formatHashLabel(-0x28, (char *)arg1);
     }
     return arg1;
 }
