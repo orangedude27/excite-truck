@@ -96,7 +96,7 @@ class Unk8012A570 { public: virtual ~Unk8012A570(); };
 extern "C" s32 lbl_8055E004;
 extern "C" void **lbl_8055E008;
 extern "C" u32 lbl_805599A0;
-extern "C" u8 lbl_8032A6F8[];
+extern "C" u8 sAsyncResourcePoolName[];
 extern "C" s32 lbl_8055E00C;
 extern "C" void **lbl_8055E010;
 extern "C" u8 lbl_8032AC88[];
@@ -243,7 +243,7 @@ extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
 extern "C" void *fn_8012A570(u32 size, void *name) {
 #define poolRefCount lbl_8055E004
 #define poolObject lbl_8055E008
-#define Pool_NAME lbl_8032A6F8
+#define Pool_NAME sAsyncResourcePoolName
     if (poolRefCount == 0) {
         void *value = operatorNew(0x20, Pool_NAME);
         if (value != 0)
