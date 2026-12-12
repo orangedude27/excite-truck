@@ -58,7 +58,7 @@ typedef struct PathNode {
 #define PATH_NEXT(node) ((struct PathNode *)(*(volatile struct PathNode **)&(node)->next))
 
 // A place along a path: the stretch it is on, how far along that stretch it is
-// (0..1) and a tag saying how it was found - fn_80135B24 leaves 0x2710 when it
+// (0..1) and a tag saying how it was found - samplePathAhead leaves 0x2710 when it
 // cannot place the sample and writes 0 when it can.
 typedef struct PathSample {
     /* 0x00 */ PathNode *node;
@@ -471,7 +471,7 @@ s32 fn_801357A4(Unk_80135278 *self, const float *point)
 /* Fill a path sample by walking the follower's circular stretch list from its
  * current node until a stretch reaches the requested distance (or the chain
  * ends), then set the sample's node and interpolation fraction. */
-void fn_80135B24(void *sample, void *follower, float distance)
+void samplePathAhead(void *sample, void *follower, float distance)
 {
   void *node;
   void *base;

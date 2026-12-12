@@ -114,7 +114,7 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
 }
 #pragma pop
 #pragma scheduling on
-extern void fn_80135B24(void *, float);
+extern void samplePathAhead(void *, float);
 extern void samplePathAtDistance(void *, float);
 #pragma push
 #pragma processor 750
@@ -133,7 +133,7 @@ void applyPathSample(int placement, int pathFollower, int startType, float heigh
     samples[2].tag = 0x2710;
     samples[2].fraction = 0.0f;
     if (startType != 0) {
-        ((void (*)(void *, void *, float))fn_80135B24)(&samples[1], (void *)pathFollower, distance);
+        ((void (*)(void *, void *, float))samplePathAhead)(&samples[1], (void *)pathFollower, distance);
         samples[2].node = samples[1].node;
         samples[2].fraction = samples[1].fraction;
         samples[2].tag = samples[1].tag;
