@@ -12,7 +12,7 @@ extern char lbl_8032A620[]; /* this class's vtable */
 int Abend_Panic(int *, ...);
 int fn_80128658(int);
 int fn_80128668(void *);
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Construct a fixed-size block pool: install its vtable and initialize it with no caller-supplied buffer. */
 void *fn_8012A13C(void *self, int name, int count, int blockSize) {
     *(int **)self = (int *)sPoolVtable;
