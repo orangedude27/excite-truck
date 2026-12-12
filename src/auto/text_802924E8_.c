@@ -5,7 +5,7 @@ extern int Abend_Panic(const char *, ...);
 extern unsigned char lbl_80349294[];
 extern unsigned char lbl_8034925C[];
 extern void loadWoodChunkModels(void *, int, int, int);
-extern char lbl_8055C988;
+extern char sGravFKey;
 extern float lbl_805644D4;
 extern void loadCarChunkModels(void *, void *);
 extern void *initEffectCarColors(void *);
@@ -613,7 +613,7 @@ extern "C" void *createCarChunkSys(void *effect, void *effectArg, int modelBase)
     float defaultGravity = lbl_805644D4;
     chunkSys->gravity_f = defaultGravity;
     if (effectArg != 0) {
-        chunkSys->gravity_f = ((EffectArg *)effectArg)->value((const char *)&lbl_8055C988, defaultGravity);
+        chunkSys->gravity_f = ((EffectArg *)effectArg)->value((const char *)&sGravFKey, defaultGravity);
     }
     *(int *)((char *)effect + 0x2FAC) = 0;
     return effect;
@@ -1063,7 +1063,7 @@ extern "C" void *initTerChunkSys(void *object, void *effectArg, int modelBase, i
     *(float *)((char *)object + 4) = defaultGravity;
     if (effectArg != 0) {
         *(float *)((char *)object + 4) =
-            ((EffectArg *)effectArg)->value((const char *)&lbl_8055C988, defaultGravity);
+            ((EffectArg *)effectArg)->value((const char *)&sGravFKey, defaultGravity);
     }
     *(int *)((char *)object + 0x4C2C) = 0;
     return object;
@@ -1449,7 +1449,7 @@ extern "C" void *fn_80294254(void *object, void *effectArg, int modelBase, int i
     *(float *)((char *)object + 4) = defaultGravity;
     if (effectArg != 0) {
         *(float *)((char *)object + 4) =
-            ((EffectArg *)effectArg)->value((const char *)&lbl_8055C988, defaultGravity);
+            ((EffectArg *)effectArg)->value((const char *)&sGravFKey, defaultGravity);
     }
     *(int *)((char *)object + 0x222C) = 0;
     return object;
