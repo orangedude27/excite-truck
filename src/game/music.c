@@ -257,7 +257,7 @@ void initMusicSystem(void) {
 /* Shut the music system down: clear the "music: play!" flag, unregister the
  * "Music" volume callback and free both "mus_buf" stream buffers, leaving the
  * slots empty for initMusicSystem to fill again. */
-void fn_8020A400(void) {
+void shutdownMusic(void) {
 #define MUSIC_CB_HANDLE  sMusicVolumeCallbackHandle
 #define MUSIC_SLOTS      gMusicSlots
     MusicSlot* musicSlot;

@@ -90,7 +90,7 @@ extern "C" float PSVECMag(void*);
 /* How many entries the sound-group table below is searched through; the scene
  * setup hands it its object count (setSoundGroupCount). */
 extern void *gSoundGroupCount;
-extern "C" void fn_8020A400(void);
+extern "C" void shutdownMusic(void);
 extern "C" void shutdownMixer(int);
 extern unsigned char lbl_8055ED84;
 #pragma scheduling invalid_target
@@ -151,7 +151,7 @@ extern "C" void shutdownMusicManager(void) {
     extern int gSoundManager;
     struct Callback { virtual void slot0(int); };
     /* Flush sound work, notify the active manager if present, then clear and shut it down. */
-    fn_8020A400();
+    shutdownMusic();
     if (gSoundManager)
         ((Callback *)gSoundManager)->slot0(1);
     int value = lbl_8055ED84 == 0;
