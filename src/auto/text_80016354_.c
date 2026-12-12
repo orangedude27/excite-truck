@@ -10,7 +10,7 @@ extern unsigned char lbl_803577F0[];
 #define DRIVER_SIZE   0x5C
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
-extern unsigned char *lbl_8055D540;
+extern unsigned char *sDriverInfoList;
 extern unsigned char *gVehicleInfoList;
 extern int stricmp(const char *, const char *);
 extern int getVehicleByIndex(int);
@@ -33,7 +33,7 @@ void initDriverVehicleData(void) {
      * build the driver and vehicle tables, reset the base-record count, initialize the
      * four base-driver slots, and register the vehicle-slot colour refresh callback. */
     #define sDriverValueFile  lbl_8055D538  /* parsed "dirt.val" driver value file */
-    #define sDriverList       lbl_8055D540  /* DriverInfo[50] table ("DriverInfoList") */
+    #define sDriverList       sDriverInfoList  /* DriverInfo[50] table ("DriverInfoList") */
     #define sRecordCount      gBaseEntryCount  /* registered base-table record count */
     int slotIndex;
 
@@ -57,7 +57,7 @@ void initDriverVehicleData(void) {
 }
 #pragma scheduling reset
 /* Resets/tears down the global object state used by this subsystem: clears
- * counters/handles, frees the primary buffers (gVehicleInfoList, lbl_8055D540),
+ * counters/handles, frees the primary buffers (gVehicleInfoList, sDriverInfoList),
  * and destroys the two auxiliary objects (lbl_8055D538, lbl_8055D53C) if set. */
 void shutdownDriverVehicleTables(void) {
     extern void *lbl_8055D538;
@@ -66,8 +66,8 @@ void shutdownDriverVehicleTables(void) {
     freeNewArrayBlock(gVehicleInfoList);
     gVehicleInfoList = 0;
     lbl_8055D54C = 0;
-    freeNewArrayBlock(lbl_8055D540);
-    lbl_8055D540 = 0;
+    freeNewArrayBlock(sDriverInfoList);
+    sDriverInfoList = 0;
     if (lbl_8055D538) {
         ((void (*)(void *))releaseValueFile)(lbl_8055D538);
         lbl_8055D538 = 0;
@@ -80,7 +80,7 @@ void shutdownDriverVehicleTables(void) {
 
 /* Return the DriverInfo at `index` in the DAV-loaded driver table. */
 void *getCarDef(int index) {
-    return lbl_8055D540 + index * DRIVER_SIZE;
+    return sDriverInfoList + index * DRIVER_SIZE;
 }
 
 #pragma scheduling invalid_target
@@ -97,7 +97,7 @@ void *getCarDef(int index) {
         unsigned char *davRecord;
         unsigned char *davBase;
         int davIndex = 0;
-        davRecord = davBase = lbl_8055D540;
+        davRecord = davBase = sDriverInfoList;
         for (davIndex = 0; davIndex < (int)lbl_8055D54C; davRecord += 0x5C, davIndex++) {
             if (carDefId == *(int *)(davRecord + 4)) {
                 return davBase + davIndex * 0x5C;
@@ -109,7 +109,7 @@ void *getCarDef(int index) {
 
 void* getCarDefCount(void) {
     /* Return the number of registered car definitions (sCarDefCount /
-     * lbl_8055D54C), i.e. the entry count of the lbl_8055D540 car-def table. */
+     * lbl_8055D54C), i.e. the entry count of the sDriverInfoList car-def table. */
     return lbl_8055D54C;
 }
 
@@ -287,7 +287,7 @@ void setupPlayerDriver(void *arg0, int arg1) {
     *(int *)(sBaseVehicleTable + arg1 * 0xA8 + 4) = -1000;
 }
 #pragma pop
-extern unsigned char *lbl_8055D540;
+extern unsigned char *sDriverInfoList;
 extern unsigned char *gVehicleInfoList;
 /* Set the vehicle override for all base driver entries with the given driver number, then the first matching dynamic entry. */
 void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
@@ -301,7 +301,7 @@ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
         unsigned char *entry;
         unsigned char *base;
         int j = 0;
-        entry = base = lbl_8055D540;
+        entry = base = sDriverInfoList;
         for (j = 0; j < (int)lbl_8055D54C; entry += 0x5C, j++) {
             if (driverNumber == *(int *)(entry + 4)) {
                 *(int *)(base + j * 0x5C + 0x50) = vehicleOverride;
@@ -315,7 +315,7 @@ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
 #pragma scheduling invalid_target
 /* Set field 0x50 of the car definition entry matching `carDefId`. */
 void fn_80016928(int carDefId, int value) {
-#define sCarDefList  lbl_8055D540
+#define sCarDefList  sDriverInfoList
 #define sCarDefCount lbl_8055D54C
 
     unsigned char *entry;
@@ -490,7 +490,7 @@ extern void Abend_Panic(const char *, ...);
     for (driverIndex = 0, driverOffset = 0; driverIndex < (int)lbl_8055D54C; driverOffset += 0x5C, driverIndex++) {
         vehicleCount = (int)gVehicleInfoCount;
         foundVehicle = 0;
-        driverPtr = lbl_8055D540 + driverOffset;
+        driverPtr = sDriverInfoList + driverOffset;
         vehiclePtr = gVehicleInfoList;
         for (vehicleIndex = 0; vehicleIndex < vehicleCount; vehiclePtr += 0xA8, vehicleIndex++) {
             if (*(int *)(vehiclePtr + 4) == *(int *)(driverPtr + 0x4C)) {
@@ -591,7 +591,7 @@ extern "C" void registerDriverFromNode(void *configNode) {
         int unk54;        /* +0x54 */
         void *configNode; /* +0x58 node this driver was read from */
     };
-    #define sDriverList  lbl_8055D540 /* DriverInfo[50] */
+    #define sDriverList  sDriverInfoList /* DriverInfo[50] */
     #define sDriverCount lbl_8055D54C /* entries in sDriverList */
     DriverInfo *driver;
     int number;
@@ -808,7 +808,7 @@ extern char lbl_802FD040[];
  *   VehicleInfo { int id; int number; ... char name[]; ... }  0xA8 bytes
  * The number at +4 is what the game hands out to a driver / vehicle and has to
  * be unique, which is what checkDuplicateNumbers checks. */
-#define sDriverList          lbl_8055D540 /* DriverInfo[50], "DriverInfoList" */
+#define sDriverList          sDriverInfoList /* DriverInfo[50], "DriverInfoList" */
 #define sDriverCount         lbl_8055D54C /* entries in sDriverList */
 #define STR_DUP_DRIVER_NUM   lbl_802FD00C /* "driver: Drivers %s and %s have the same number (%d)" */
 #define STR_DUP_VEHICLE_NUM  lbl_802FD040 /* "driver: two vehicles (%s and %s) have the same number (%d)" */

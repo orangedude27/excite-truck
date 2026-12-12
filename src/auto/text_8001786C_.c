@@ -12,7 +12,7 @@ typedef struct EntryPairList {
 } EntryPairList;
 
 /* One driver record (stride 0x5C): the fixed base table lbl_803577F0 followed
- * by the ones read from the DAV data (lbl_8055D540).  Only the fields this file
+ * by the ones read from the DAV data (sDriverInfoList).  Only the fields this file
  * touches are named; see src/auto/text_80016354_.c for the rest. */
 typedef struct DriverInfo {
     /* 0x00 */ s32 unk_0x00;
