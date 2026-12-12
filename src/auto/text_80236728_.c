@@ -709,26 +709,27 @@ mode_done:
 }
  
  extern void freeNewArrayBlock(int);
-/* Destroys an object with an owned buffer at +0x24 and optionally frees the object. */
-void *destroyTrailEntry(void *arg0, int freeFlag) {
-    struct Object { unsigned char pad[0x20]; int field20; int field24; int field28; };
-    struct Object *object = (struct Object *)arg0;
-    if (arg0 != 0) {
-        if ((char *)arg0 + 0x20 != 0) {
-            int ownedBuffer = object->field24;
-            if (ownedBuffer == 0) goto reset;
-            if (ownedBuffer == 0) goto reset;
-            freeNewArrayBlock(ownedBuffer - 0x10);
+/* Element destructor for the ui_anim trail arrays (constructNewArray callback):
+   frees the entry's owned TrailKey block, resets its group value / key array /
+   key count, and frees the entry itself when freeFlag > 0. */
+void *destroyTrailEntry(void *self, int freeFlag) {
+    TrailEntry *entry = (TrailEntry *)self;
+    if (self != 0) {
+        if ((char *)self + 0x20 != 0) {
+            TrailKey *ownedKeys = entry->keys;
+            if (ownedKeys == 0) goto reset;
+            if (ownedKeys == 0) goto reset;
+            freeNewArrayBlock((int)ownedKeys - 0x10);
         reset:
-            object->field20 = -1;
-            object->field28 = 0;
-            object->field24 = 0;
+            entry->field20 = -1;
+            entry->keyCount = 0;
+            entry->keys = 0;
         }
         if (freeFlag > 0) {
-            fn_80128668(arg0);
+            fn_80128668(self);
         }
     }
-    return arg0;
+    return self;
 }
 
 #pragma scheduling on
