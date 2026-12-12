@@ -321,21 +321,21 @@ int setStringOption(int section, int key, char *valueStr) {
 
 #pragma scheduling invalid_target
 /* Register a named callback in the first free slot of the 8-entry callback table, or log an error and return -1 if full. */
-int registerReloadCallback(int name, int callback) {
+/* Claim the first free entry of the 8-slot reloadCallbackSlots table, storing {name, callback} there, and return its index; panics with strTooManyCallbacks (-1) when the table is full. */ int registerReloadCallback(int nameString, int callbackFn) {
     typedef struct { int a; int b; } Pair;
-    int *slot = reloadCallbackSlots;
-    int index = 0;
-    int remaining;
-    for (remaining = 8; remaining != 0; remaining--) {
-        if (slot[1] == 0) {
-            ((Pair *)reloadCallbackSlots)[index].b = callback;
-            ((Pair *)reloadCallbackSlots)[index].a = name;
-            return index;
+    int *slotCursor = reloadCallbackSlots;
+    int slotIndex = 0;
+    int slotsLeft;
+    for (slotsLeft = 8; slotsLeft != 0; slotsLeft--) {
+        if (slotCursor[1] == 0) {
+            ((Pair *)reloadCallbackSlots)[slotIndex].b = callbackFn;
+            ((Pair *)reloadCallbackSlots)[slotIndex].a = nameString;
+            return slotIndex;
         }
-        slot += 2;
-        index++;
+        slotCursor += 2;
+        slotIndex++;
     }
-    Abend_Panic(strTooManyCallbacks, name);
+    Abend_Panic(strTooManyCallbacks, nameString);
     return -1;
 }
 
