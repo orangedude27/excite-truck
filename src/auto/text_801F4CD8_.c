@@ -1500,7 +1500,9 @@ void *fn_801F7090(void *pool) {
 
 extern void releaseClothEntry(void *);
 extern void fn_801F6880(void *);
-/* Destroy each of the count-at-+0x120 entries (stride 0x48) in this array, clear the count, and optionally free the block. */
+/* fn_80128668 is the game's C++ operator delete for ring-heap objects: it calls
+ * MemFreeRing(object, 3). Renaming the symbol would rebuild 265 units, so alias it here. */
+#define freeHeapRingObject fn_80128668
 /* Destroy the third cloth-system pool: release each of the ClothEntry records stored 0x48 bytes apart (count at +0x120), clear the count, and free the pool itself when freeGroup > 0. */ FN_801F70D0_RETURN releaseFabricGroup(void *group, int freeGroup) {
     void *entry;
     int entryIndex;
