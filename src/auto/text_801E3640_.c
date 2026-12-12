@@ -32,7 +32,7 @@ extern int releaseTextureRef(int);
 extern int MRModel_ReleaseModel(int);
 extern int gWhiteTextureId, gSphereModel;
 extern float gSphereHalfHeight, halfFactor;
-extern char lbl_80339910[], lbl_80339920[];
+extern char sWhiteTextureName[], lbl_80339920[];
 extern int RegisterTextureByName(char *, int);
 extern int mrModelCreateFromPath(char *, int, int);
 extern int MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
@@ -235,7 +235,7 @@ void initWhiteTextureAndSphereModel(void) {
     float a, b, d, e, c, f;
     float t;
     int tmp;
-    tmp = RegisterTextureByName(lbl_80339910, 0);
+    tmp = RegisterTextureByName(sWhiteTextureName, 0);
     gWhiteTextureId = tmp;
     tmp = mrModelCreateFromPath(lbl_80339920, 0, 0);
     gSphereModel = tmp;
