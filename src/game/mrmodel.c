@@ -91,6 +91,18 @@ struct ModelElement {
     unsigned int type;        /* +0x00; the instance's node slots follow at +0x14 */
 };
 
+/* One 0x14-byte display entry, linked into a model display node's chain by
+ * MRModel_LinkDisplayEntry: the surface state packet to draw, the status and
+ * transform to apply, the caller's entry id and the next entry. */
+struct DisplayEntry {
+    int surface;               /* +0x00 surface state packet, drawn by drRenderSurface */
+    unsigned char status;      /* +0x04 status byte passed to mrModelStatusHook */
+    char pad_05[3];
+    int transformId;           /* +0x08 transform record applied by gxApplyTransformRecord */
+    int entryId;               /* +0x0C caller's entry id, -1 when the group drops it */
+    struct DisplayEntry *next; /* +0x10 next entry in the chain */
+};
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
