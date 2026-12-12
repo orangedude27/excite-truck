@@ -929,7 +929,7 @@ extern "C" u16 VFiPFSTR_StrNumChar(s32, s32);
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void*, s32, s32, s32);
 extern "C" void VFiPFSTR_ToUpperNStr(s32, u16, u8*);
 extern "C" s32 fn_800B63FC(void);
-extern "C" void *fn_800B65A0(s8);
+extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 lbl_80559208;
 
 extern "C" void fn_800A5954(void) {
@@ -9998,7 +9998,7 @@ extern "C" void fn_800B36D4(s32 strContext) {
     if ((VFiPFSTR_StrNumChar(strContext, 1) >= 2U) &&
         (VFiPFSTR_StrNCmp(strContext, &lbl_80559208, 1, 1, 1) == 0)) {
         VFiPFSTR_ToUpperNStr(strContext, 1, &upperChar);
-        fn_800B65A0((s8)upperChar);
+        getVolumeByLetter((s8)upperChar);
         return;
     }
     fn_800B63FC();
@@ -11649,7 +11649,7 @@ extern "C" s32 fn_800B63FC(void) {
 }
 #pragma opt_propagation reset
 extern "C" s32 fn_800A485C(s32);
-extern "C" void *fn_800B65A0(s8 driveLetter) {
+extern "C" void *getVolumeByLetter(s8 driveLetter) {
     /* Returns the volume slot for a drive letter, or NULL if out of range. */
     s16 index = (s16)(fn_800A485C(driveLetter) - 0x41);
     vfLockAcquire((void *)(vfManagerBlock + 0x19));

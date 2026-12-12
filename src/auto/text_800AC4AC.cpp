@@ -879,7 +879,7 @@ extern "C" u16 VFiPFSTR_StrNumChar(s32, s32);
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void*, s32, s32, s32);
 extern "C" void VFiPFSTR_ToUpperNStr(s32, u16, u8*);
 extern "C" s32 fn_800B63FC(void);
-extern "C" void *fn_800B65A0(s8);
+extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 lbl_80559208;
 
 extern "C" s32 getDeviceValue(void *);
@@ -6131,7 +6131,7 @@ extern "C" s32 fn_800B63FC(void);
 
 #pragma opt_propagation reset
 extern "C" s32 fn_800A485C(s32);
-extern "C" void *fn_800B65A0(s8 driveLetter);
+extern "C" void *getVolumeByLetter(s8 driveLetter);
 
 
 
