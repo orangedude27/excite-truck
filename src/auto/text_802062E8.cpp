@@ -5,7 +5,7 @@ extern "C" void *GetMixerDevice(void);
 extern "C" void shutdownMixer(int);
 extern "C" int operatorNew(int, void *);
 extern "C" void initSoundMixer(int);
-extern int lbl_8055ED80;
+extern int gSoundManager;
 extern unsigned char lbl_8055ED84;
 extern "C" void *fn_80207990(void *, void *);
 extern "C" void initMusicSystem(void);
@@ -61,7 +61,7 @@ public:
 
 extern char soundBaseVtable;
 __declspec(section ".rodata") extern char soundBaseVtable;
-extern int lbl_8055ED80;
+extern int gSoundManager;
 extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
@@ -73,7 +73,7 @@ extern char soundDashTag[];
 extern char lbl_8055B4C0[8];
 extern char lbl_8055B4C8[8];
 extern "C" void *allocSound3DPoolObject(int, void*);
-extern int lbl_8055ED80;
+extern int gSoundManager;
 extern float lbl_805631F8;
 extern "C" void *fn_80208994(int, int, int, float);
 extern "C" void fn_802085E8(int, void *);
@@ -113,7 +113,7 @@ extern "C" int initSoundSystem(void) {
         void *vtable;
         unsigned char ok;
     };
-#define sSoundManager       lbl_8055ED80 /* the game's single SoundManager */
+#define sSoundManager       gSoundManager /* the game's single SoundManager */
 #define sRegisterBackends   (lbl_8055ED84 == 0) /* mixer backends are registered/freed unless another system owns them */
 #define SOUND_MANAGER_SIZE  0x118
 #define SOUND_MANAGER_TAG   lbl_8033BC68 /* "SoundManager" */
@@ -150,35 +150,35 @@ extern "C" int initSoundSystem(void) {
 }
 #pragma scheduling on
 extern "C" void shutdownMusicManager(void) {
-    extern int lbl_8055ED80;
+    extern int gSoundManager;
     struct Callback { virtual void slot0(int); };
     /* Flush sound work, notify the active manager if present, then clear and shut it down. */
     fn_8020A400();
-    if (lbl_8055ED80)
-        ((Callback *)lbl_8055ED80)->slot0(1);
+    if (gSoundManager)
+        ((Callback *)gSoundManager)->slot0(1);
     int value = lbl_8055ED84 == 0;
-    lbl_8055ED80 = 0;
+    gSoundManager = 0;
     shutdownMixer(value);
 }
 
 extern "C" int hasSoundManager(void) {
-    /* Returns 1 if the global status flag lbl_8055ED80 is set, 0 otherwise. */
-    extern int lbl_8055ED80;
-    return lbl_8055ED80 != 0;
+    /* Returns 1 if the global status flag gSoundManager is set, 0 otherwise. */
+    extern int gSoundManager;
+    return gSoundManager != 0;
 }
 
 extern "C" void fn_80206444(void) {
-    extern int lbl_8055ED80;
+    extern int gSoundManager;
     /* Set the SoundManager's byte-5 status flag to 1 (fn_80206454 clears it). */
     struct SoundManagerFlags { u8 pad[5]; u8 statusFlag; };
-    ((struct SoundManagerFlags *)lbl_8055ED80)->statusFlag = 1;
+    ((struct SoundManagerFlags *)gSoundManager)->statusFlag = 1;
 }
 
 extern "C" void fn_80206454(void) {
-    extern int lbl_8055ED80;
+    extern int gSoundManager;
     /* Clear the SoundManager's "paused" flag (byte +5), resuming sound. */
     struct SoundManagerFlags { char pad[5]; u8 paused; };
-    ((struct SoundManagerFlags *)lbl_8055ED80)->paused = 0;
+    ((struct SoundManagerFlags *)gSoundManager)->paused = 0;
 }
 
 extern "C" void setSoundGroupCount(void *soundGroupCount) {
@@ -259,17 +259,17 @@ extern "C" void fn_8020654C(void) {
 
 extern "C" void fn_80206550(unsigned int value) {
     /* Set the sound manager's field at +0x8C to value. */
-    #define sSoundManager lbl_8055ED80
-    extern int lbl_8055ED80; extern void* fn_80207C74(int, unsigned int);
+    #define sSoundManager gSoundManager
+    extern int gSoundManager; extern void* fn_80207C74(int, unsigned int);
     fn_80207C74(sSoundManager, value);
     #undef sSoundManager
 }
 
-extern int lbl_8055ED80;
+extern int gSoundManager;
 extern "C" int SoundMgr_setSlotData(int,int,int);
 extern "C" void fn_8020655C(int soundData, int soundIndex) {
     // Store a 12-byte sound-data block into the sound manager's record for this slot.
-    SoundMgr_setSlotData(lbl_8055ED80, soundData, soundIndex);
+    SoundMgr_setSlotData(gSoundManager, soundData, soundIndex);
 }
 
 extern void* fn_80207C74(int, unsigned int);
@@ -401,8 +401,8 @@ extern "C" void *fn_802066C8(void *soundObject, u32 deleteFlag) {
         int voiceHandle = *(int *)((char *)soundObject + 0xC);
         *(void **)soundObject = (void *)&soundBaseVtable;
         if (voiceHandle != 0) {
-            fn_80208620(lbl_8055ED80, soundObject);
-            Sound_releaseVoice(lbl_8055ED80, *(int *)((char *)soundObject + 0xC));
+            fn_80208620(gSoundManager, soundObject);
+            Sound_releaseVoice(gSoundManager, *(int *)((char *)soundObject + 0xC));
             *(int *)((char *)soundObject + 0xC) = 0;
         }
         if ((int)deleteFlag > 0)
@@ -944,10 +944,10 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
     *(char *)((char *)object + 0x64) = 1;
     *(int *)((char *)object + 0x70) = position;
     *(int *)((char *)object + 0x74) = velocity;
-    voice = (SoundVoiceIface *)SoundMgr_playSoundStub(lbl_8055ED80, soundName, soundClass, cachedValue);
+    voice = (SoundVoiceIface *)SoundMgr_playSoundStub(gSoundManager, soundName, soundClass, cachedValue);
     *(SoundVoiceIface **)((char *)object + 0xC) = voice;
     if (voice != 0)
-        SoundMgr_registerSoundStub(lbl_8055ED80, object);
+        SoundMgr_registerSoundStub(gSoundManager, object);
     voice = *(SoundVoiceIface **)((char *)object + 0xC);
     if (voice != 0)
         cachedValue = voice->get();
@@ -981,10 +981,10 @@ extern "C" f32 fn_802072DC(void) {
     *(char *)((char *)object + 0x6C) = 1;
     *(float *)((char *)object + 0x68) = 1.0f;
     *(char *)((char *)object + 0x6D) = 1;
-    voiceSnd = fn_80208994(lbl_8055ED80, soundName, soundClass, 0.0f);
+    voiceSnd = fn_80208994(gSoundManager, soundName, soundClass, 0.0f);
     *(void **)((char *)object + 0xC) = voiceSnd;
     if (voiceSnd != 0)
-        fn_802085E8(lbl_8055ED80, object);
+        fn_802085E8(gSoundManager, object);
     voiceSnd = *(void **)((char *)object + 0xC);
     if (voiceSnd != 0) {
         struct Cb {
