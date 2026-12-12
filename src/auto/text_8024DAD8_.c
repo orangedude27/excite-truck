@@ -1301,7 +1301,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *fn_8024FFF8(void *object, s32 deleteFlag) {
+extern "C" void *destroyDescriptorUiObject(void *object, s32 deleteFlag) {
     /* Destroy the owned object at +0x188, reset this object's vtable to lbl_803443B0,
      * and optionally free this object. */
     extern char lbl_803443B0[];
