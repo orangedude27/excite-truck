@@ -30,6 +30,9 @@ void *constructAudioListener(void *object) {
    unit, so the generated name cannot be replaced.
    Read it as destroyRegisteredListener. */
 #define destroyRegisteredListener destroyAudioListener
+/* Destroy an audio listener: drop it from the gListenerRegistry slot, restore its
+ * sNw4rEffectVTable vtable, unregister it from the manager, and free it through the
+ * ring heap when shouldDelete is positive. */
 void *destroyAudioListener(void *listener, s32 shouldDelete) {
     if (listener != 0) {
         s32 count = gListenerRegistryCount - 1;
