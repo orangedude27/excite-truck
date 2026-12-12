@@ -109,7 +109,7 @@ extern "C" void *createStaticObject(void **, s32, s32, s32, s32, void *);
 extern "C" void fn_801FBCF4(void **, void *);
 extern "C" s32 fn_801FBD04(void);
 extern "C" s32 getFacingDrawMask(void *);
-extern "C" s32 fn_801FBD94(void *);
+extern "C" s32 getFacingDrawMaskXAxis(void *);
 extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
 void fn_801B5D30(void *);
@@ -2919,7 +2919,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
     }
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
-    fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
+    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
     *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
     for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
     obj[0x41] = (u8)((flags >> 9) & 1);
@@ -2967,7 +2967,7 @@ needZero:
     }
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
-    fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
+    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
     *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
     for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
     obj[0x41] = (u8)((flags >> 9) & 1);
@@ -3023,7 +3023,7 @@ branchB:
             *(s32 *)(obj + 0x44) = -1;
             *(f32 *)(obj + 0x48) = gZero;
             *(f32 *)(obj + 0x4c) = gZero;
-            fp = (flags & 0x20) != 0 ? (void *)fn_801FBD94 : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
+            fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
             *(void **)(obj + 0x40) = fp;
             if (*(s32 *)(self + 0x78) != 0) {
                 *(void **)(obj + 0x44) = (void *)mrModelCreateFromPath((void *)0, 0, 0);
@@ -3086,7 +3086,7 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
     return drawFlags | 1;
 }
 
-extern "C" s32 fn_801FBD94(void *object) {
+extern "C" s32 getFacingDrawMaskXAxis(void *object) {
     /* Check whether object faces the camera (dot of its vector vs camera-to-object < 0) and return flags. */
     s32 isFacingCamera;
     s32 flags;
