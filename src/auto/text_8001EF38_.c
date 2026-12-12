@@ -220,7 +220,7 @@ void fn_8001EFC4(s32 stat, const char *objectName, s32 amount) {
     addPendingNamedValue(stat, objectName, amount);
 }
 
-void fn_8001EFC8(void) {
+void ClearAchievementBlocksThunk(void) {
 #define ClearAchievementBlocks fn_8001F578
     /* Tail-call thunk: zero the active and pending achievement statistics blocks. */
     ClearAchievementBlocks();
@@ -494,12 +494,10 @@ void fn_8001F76C(void) {
 
 extern void fn_8000DB18(void);
 void fn_8001F780(void) {
-    typedef struct { char data[ACH_BLOCK_SIZE]; } AchBlock;
-    AchBlock *base = (AchBlock *)lbl_80358698;
-    AchBlock *blk = &base[getCurrentIdentSlot()];
-    char *p = blk->data;
-    ((void (*)())fn_8001F5BC)((blk->data), base[4].data);
-    ((void (*)())fn_8001F5BC)((blk->data), base[5].data);
+    char *base = lbl_80358698;
+    char *p = base + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
+    ((void (*)())fn_8001F5BC)(p, lbl_80358698 + 0x2080);
+    ((void (*)())fn_8001F5BC)(p, base + 0x28a0);
     fn_8001F578();
     fn_8000DB18();
 }

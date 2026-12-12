@@ -153,7 +153,7 @@ extern "C" void fn_80137C84(s32, s32);
 extern "C" void *getEventContestEntry(s32, s32);
 extern "C" void fn_8023BF4C(void *);
 extern "C" void resetPlayerDriver(s32);
-extern "C" void fn_8001EFC8(void);
+extern "C" void ClearAchievementBlocksThunk(void);
 extern "C" void *fn_8027B878(s32);
 extern "C" void *operatorNew(s32, void *);
 extern "C" void *ArtSetGet(void *);
@@ -254,7 +254,7 @@ closeWidgets:
         fn_8023BF4C(st);
     }
     resetPlayerDriver(0);
-    fn_8001EFC8();
+    ClearAchievementBlocksThunk();
     lbl_8055F3E4 = fn_8027B878(parameter);
     sel = (char *)lbl_8055F420;
     *(s32 *)(sel + 8) = 0;

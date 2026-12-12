@@ -19,7 +19,7 @@ extern void MRoll_Reset(void);
 extern int MRoll_SelectTrucks(int);
 extern void MSingle_RefreshDrivers(void);
 extern void MSingle_DoEvent(int, int, int, int, int);
-extern void fn_8001EFC8(void);
+extern void ClearAchievementBlocksThunk(void);
 extern int MEvent_SelectMultiplayer(int *, int *, int *);
 extern s32 fn_80128668(void);
 extern void runGameLoop(void *);
@@ -232,7 +232,7 @@ run_event:
     if (MRoll_SelectTrucks(1) != 1) {
         MSingle_RefreshDrivers();
         MSingle_DoEvent(cupIndex, eventIndex, 0, mirrorMode, 0);
-        fn_8001EFC8();
+        ClearAchievementBlocksThunk();
     }
 select_event:
     if (MEvent_SelectMultiplayer(&cupIndex, &eventIndex, &mirrorMode) != 0) goto run_event;

@@ -1328,7 +1328,7 @@ extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
 extern s32 fn_800169F8(s32);
 extern s32 applyDriverSelection(s32, s32, s32, s32);
-extern s32 fn_8001EFC8(void);
+extern s32 ClearAchievementBlocksThunk(void);
 extern s32 fn_80137C78(s32);
 extern s32 fn_80137C80(s32);
 extern s32 fn_80137C84(s32);
@@ -1396,7 +1396,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     lbl_8055A0BC = -1;
     lbl_8055A0C0 = -1;
     fn_80137C80(0);
-    fn_8001EFC8();
+    ClearAchievementBlocksThunk();
     getTutorialLevel();
     fn_802E7128();
 }
