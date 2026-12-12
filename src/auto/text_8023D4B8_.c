@@ -280,7 +280,7 @@ void fn_8023DA2C(long section, void *key, char value, long isSet) {
     LoadBoolOptionValue(section, key, &boolValue);
 }
 
-extern char *fn_8023DCCC(char *);
+extern char *findDefaultControl(char *);
 #pragma use_lmw_stmw off
 /* Restore the default control bindings on an options object: for each control in the info table, keep the player's current binding unless it is unset, then apply the fixed extra settings and store the force-feedback flag. */ void applyControlDefaults(void *options, int forceDefault, int enableForceFeedback) {
     /* Applies name/value entries from two tables into a target object, then finalizes a field. */
@@ -300,7 +300,7 @@ extern char *fn_8023DCCC(char *);
     entry = (Entry *)gControlInfoTable;
     index = 0;
     do {
-        foundEntry = fn_8023DCCC(entry->name);
+        foundEntry = findDefaultControl(entry->name);
         if (foundEntry != 0) {
             locals.sp8 = zero;
             if (forceDefault == 0)
@@ -391,7 +391,7 @@ char *getControlInfo(char *controlName) {
 /* Look up a control action by name in the configurable-control table at gDefaultControls
    (17 rows of name + default binding) and return a pointer to its row, or 0 when the
    control is not one the player can bind. */
-char *fn_8023DCCC(char *controlName) {
+char *findDefaultControl(char *controlName) {
     DefaultControl *entry;
     s32 index;
     s32 moreEntries;
