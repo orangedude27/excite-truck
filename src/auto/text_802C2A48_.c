@@ -14,7 +14,7 @@ void fn_801E2F00(void);
 void fn_802C83CC(void);
 void setModelColor(int);
 unsigned char setViewRangeEnabled(int);
-void fn_801E6978(void);
+void initAnimBufferPool(void);
 
 /* View scale range state block: +0 start (f32), +4 end (f32), +8 steps/rate (f32), +0xC scroll enabled (u8). */
 extern unsigned char lbl_804C1328[];
@@ -47,7 +47,7 @@ void InitMenuVideoMode(void) {
 #define gZeroFloat lbl_80564ED8
 #define gOneFloat lbl_80564EDC
 #define SetViewEnable setViewRangeEnabled
-#define FinalizeSceneInit fn_801E6978
+#define FinalizeSceneInit initAnimBufferPool
     /* Initialize menu/scene video mode 2 and reset related render/state flags. */
     MenuVideoSelectMode(2);
     SetVideoParam(*(int *)((char *)GetVideoModeInfo(2) + 0x10));

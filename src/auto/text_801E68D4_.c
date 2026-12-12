@@ -16,7 +16,7 @@ extern void MRModel_ReleaseModel(s32);
 extern void fn_80128668(s32);
 extern void destroyResourceStream(s32);
 extern s32 createResourceStream(s32);
-/* The anim streaming-buffer pool: the 8 buffers of 0x4000 bytes fn_801E6978 asks
+/* The anim streaming-buffer pool: the 8 buffers of 0x4000 bytes initAnimBufferPool asks
  * the allocator for, and the in-use flag of each (0 free, 1 taken).  fn_801E68D4
  * hands out the next free one and fn_801E6924 gives one back. */
 extern s8 sAnimBufferInUse[8];
@@ -67,7 +67,7 @@ void fn_801E6924(s32 buffer) {
 extern char lbl_80339A20[0x40];
 /* Allocate 8 resource buffers (0x4000 bytes each) into sAnimBufferPool and clear
  * their corresponding in-use flags in sAnimBufferInUse. */
-void fn_801E6978(void) {
+void initAnimBufferPool(void) {
     volatile s32 *bufferSlot = sAnimBufferPool;
     volatile s8 *inUseFlag = sAnimBufferInUse;
     s32 index = 0;
