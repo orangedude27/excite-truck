@@ -336,7 +336,7 @@ end:
 #pragma processor 750
 /* Compute the value from selectCameraPitch for the given object and, when it exceeds
    the threshold, scale the in/out scalar by the cosine ratio of the two values. */
-f32 scaleScalarByCameraPitch(void *object, f32 *scalar) {
+/* Return selectCameraPitch(object); if it exceeds cameraPitchLimit, scale *scalar by cos(pitch*0.25)/cos(limit*0.25). */ f32 scaleScalarByCameraPitch(void *object, f32 *scalar) {
     f32 denom;
     f32 value;
 
