@@ -345,18 +345,20 @@ static inline float Chan2_8018F2C0(unsigned char v, float zero, float one, float
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Return the index of the entry (starting at 1) in the 0x34-byte table at +0x26C of arg0 whose field at +0x20 has the smallest PSQUATMultiply result with arg1. */
-int findNearestEntryIndex(void *arg0, void *arg1) {
-    float minValue = kMaxSearchDistance;
+/* Return the 1-based index of the entry in the 0x34-byte table at +0x26C of the owner whose
+   orientation quaternion (+0x20) is closest to `target`, or 0 when nothing beats the initial
+   sentinel distance. Entry 0 is the table's count/owner slot and is never selected. */
+int findNearestEntryIndex(void *owner, void *target) {
+    float minDistance = kMaxSearchDistance;
     int entryOffset, bestIndex, entryIndex;
-    int **tableInfo = (int **)((char *)arg0 + 0x26C);
+    int **countPtr = (int **)((char *)owner + 0x26C);
     bestIndex = 0;
     entryIndex = 1;
     entryOffset = 0x34;
-    while (entryIndex < **tableInfo) {
-        float value = PSQUATMultiply(arg1, (char *)*tableInfo + entryOffset + 0x20);
-        if (value < minValue) {
-            minValue = value;
+    while (entryIndex < **countPtr) {
+        float distance = PSQUATMultiply(target, (char *)*countPtr + entryOffset + 0x20);
+        if (distance < minDistance) {
+            minDistance = distance;
             bestIndex = entryIndex;
         }
         entryOffset += 0x34;
