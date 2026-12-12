@@ -1515,24 +1515,25 @@ void fn_802B2C7C(void *object) {
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-/* Look up an entry by name in gMaterialSetRegistry and return it, or 0 if not found. */
+/* Find the material set registered under `name` in gMaterialSetRegistry and
+   return it, or 0 if no set has that name. */
 int findMaterialSetByName(char *name) {
-    void *table;
-    int offset;
-    int result;
-    int i;
+    void *registry;
+    int setOffset;
+    int found;
+    int setIndex;
 
-    table = &gMaterialSetRegistry;
-    result = 0;
-    i = 0;
-    offset = 0;
-    for (; i < *(int *)((char *)table + 4); offset += 4, i++) {
-        if (stricmp(name, *(char **)(*(char **)(*(char **)&gMaterialSetRegistry + offset) + 0x24)) == 0) {
-            result = (int)((void **)*(char **)&gMaterialSetRegistry)[i];
+    registry = &gMaterialSetRegistry;
+    found = 0;
+    setIndex = 0;
+    setOffset = 0;
+    for (; setIndex < *(int *)((char *)registry + 4); setOffset += 4, setIndex++) {
+        if (stricmp(name, *(char **)(*(char **)(*(char **)&gMaterialSetRegistry + setOffset) + 0x24)) == 0) {
+            found = (int)((void **)*(char **)&gMaterialSetRegistry)[setIndex];
             break;
         }
     }
-    return result;
+    return found;
 }
 #pragma scheduling on
 #pragma pop
