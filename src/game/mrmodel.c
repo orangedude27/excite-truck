@@ -257,7 +257,6 @@ extern void mrModelSortDisplayEntries(void);
 extern int lbl_804C1390[];
 #pragma dont_inline on
 #pragma dont_inline on
-/* Refreshes model entries for a specific group (>0) or all groups, then notifies DB. */
 /* Refresh model entries for one detail level (>0) or all levels, then notify the status hook. */ void MRModel_SubmitDisplayEntries(int level) {
     int itemCount;
     void **entries;
