@@ -126,7 +126,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void fn_8029840C(void*, int);
     extern "C" double mslSqrt(float);
   extern "C" float randFloatInRange(int, float, float);
-    extern "C" void fn_802994C0(void*, unsigned int);
+    extern "C" void initEffectEntry(void*, unsigned int);
     extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
     extern float onePointZero;
     extern float lbl_805645B8;
@@ -419,20 +419,20 @@ extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, voi
 
 extern "C" void fn_8029840C(void *owner, int index) {
     /* Clear the given indexed slot entry and reset its associated record in the shared state. */
-    fn_802994C0(gEffectDraw, index);
+    initEffectEntry(gEffectDraw, index);
     *(char *)((char *)owner + index * 0x2c + 0x28) = 0;
 }
 
 #pragma pop
 extern "C" int buildShadowQuad(void*, void*, void*, void*, void*, void*);
-extern "C" void fn_802994C0(void*, unsigned int);
+extern "C" void initEffectEntry(void*, unsigned int);
 extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
 /* Build an item from the base entry at index and, if validation succeeds, register it. */
 extern "C" void createShadowEffect(int arg0, int arg1, void* arg2, void* arg3, void* arg4, short arg5) {
     short value = arg5;
     int item = arg0 + arg1 * 0x2c;
     if (buildShadowQuad((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
-        fn_802994C0(gEffectDraw, arg1);
+        initEffectEntry(gEffectDraw, arg1);
         addEffectEntry(gEffectDraw, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
     }
 }
@@ -990,7 +990,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   extern "C" float getGameTimeSeconds(void);
 extern "C" void* fn_802997F4(void*, int);
 /* Initializes an entry returned by fn_802997F4: clears id, sets state to 2, records current time. */
-extern "C" void fn_802994C0(void *container, unsigned int index) {
+extern "C" void initEffectEntry(void *container, unsigned int index) {
     void *entry = fn_802997F4(container, index);
     *(int *)entry = -1;
     *(int *)((char *)entry + 0x34) = 2;
