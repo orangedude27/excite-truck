@@ -28,7 +28,7 @@ extern void fn_802BB0FC(int, int);
 extern void fn_802BB3B8(int, int);
 
 extern void *gBlockPoolManager;
-void fn_802B087C(void **arg0);
+void destroyBlockPoolManager(void **arg0);
 void fn_802AE64C(void *);
 void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B0808(void *, int);
@@ -172,12 +172,12 @@ void fn_802B0860(void *record) {
 
 /* Destroy the global block-pool manager singleton, freeing all of its storage. */
 void fn_802B0874(void) {
-    fn_802B087C(&gBlockPoolManager);
+    destroyBlockPoolManager(&gBlockPoolManager);
 }
 
 #pragma push
 #pragma opt_common_subs off
-void fn_802B087C(void **objectPtr) {
+void destroyBlockPoolManager(void **objectPtr) {
     /* Destructor for the pool-manager singleton (gBlockPoolManager): free its data buffer
      * (field[0], via fn_802AE64C), run __vec_delete over the entry array (field[4])
      * using element destructor fn_802B0808, clear the bookkeeping fields [1..3],
