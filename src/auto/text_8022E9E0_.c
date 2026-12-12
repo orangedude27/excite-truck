@@ -77,7 +77,7 @@ void *fn_8022E9E0(int unused0, void *unused1) {
 }
 #pragma scheduling reset
 #pragma cplusplus on
-extern "C" void fn_8022EA58(void *context) {
+extern "C" void releaseCNode(void *context) {
     /* Return a context to its object pool and destroy the pool when the live count reaches zero. */
     class PoolObject { public: virtual ~PoolObject(); };
     fn_8012A364(lbl_8055EFF8, context);
@@ -151,7 +151,7 @@ loop:
 test:
         if (node != 0)
             goto loop;
-        fn_8022EA58((void *)((s32 *)lbl_8055F004)[1]);
+        releaseCNode((void *)((s32 *)lbl_8055F004)[1]);
         ((s32 *)lbl_8055F004)[1] = 0;
         ((s32 *)lbl_8055F004)[0] = 0;
     }
@@ -206,7 +206,7 @@ void fn_8022ED50(s32 arg0) {
         ((s32 *)prevNode)[1] = 0;
         ((s32 *)lbl_8055F004)[1] = (s32)prevNode;
     }
-    fn_8022EA58((void *)arg0);
+    releaseCNode((void *)arg0);
 }
 #pragma dont_inline reset
 
