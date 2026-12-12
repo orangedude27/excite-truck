@@ -323,7 +323,7 @@ extern "C" void *GetSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFUl(void *, u3
 extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(void *, f32);
 extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
-extern "C" void fn_800D0F78(void *);
+extern "C" void homeButtonSetupRemote(void *);
 extern "C" void fn_800D11CC(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
@@ -4896,7 +4896,7 @@ extern "C" void *fn_800D0F1C(void *object, s32 freeMode);
 
 
 extern "C" s32 WPADProbe(s32, void *);
-extern "C" void fn_800D0F78(void *controller);
+extern "C" void homeButtonSetupRemote(void *controller);
 
 
 /* Hand WPAD back the two callbacks this controller had installed: each saved
@@ -6075,7 +6075,7 @@ extern "C" void fn_800C7998(void *arg0) {
             fn_800D11CC(*(void **)(child + 0x254));
             ((void (*)(void *))fn_800D1200)(*(void **)(child + 0x254));
             fn_800D16A8((s32 *)*(void **)(child + 0x254));
-            fn_800D0F78(*(void **)(child + 0x254));
+            homeButtonSetupRemote(*(void **)(child + 0x254));
             fn_800D1300(*(void **)(child + 0x254));
             *(f32 *)(child + 0x1BC) = temp_f31;
             *(f32 *)(child + 0x1CC) = temp_f31;
@@ -6154,7 +6154,7 @@ extern "C" void *GetSoundPlayer__Q36nw4hbm3snd18SoundArchivePlayerFUl(void *, u3
 extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(void *, f32);
 extern "C" void Start__Q210homebutton9RemoteSpkFv(void *);
 extern "C" void fn_800C81F0(void *, s32);
-extern "C" void fn_800D0F78(void *);
+extern "C" void homeButtonSetupRemote(void *);
 extern "C" void fn_800D11CC(void *);
 extern "C" void fn_800D11E0(void *);
 extern "C" void fn_800D1200(void);
