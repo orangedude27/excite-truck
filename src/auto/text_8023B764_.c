@@ -251,14 +251,16 @@ extern int createRecordCollection(int);
 extern int fn_8024DAE0(int, int, int, int, int);
 #pragma push
 #pragma cplusplus on
-extern "C" int runPlayerSetupMenu(int ignored, int paramA, int paramB) {
+extern "C" int runPlayerSetupMenu(int unused, int slotA, int slotB) {
     struct Object { virtual void destroy(int); };
-    /* Allocate a temporary effect object, run the fn_8024DAE0 state machine with it
-     * and the caller's two parameters, then release the object and return the result. */
-    Object *effect = (Object *)createRecordCollection(1);
-    int result = fn_8024DAE0(paramA, paramB, 0, (int)effect, 0);
-    if (effect != 0) {
-        effect->destroy(1);
+    /* Single-player setup screen: build the selectable car collection
+     * (createRecordCollection(1)), run the setup-menu state machine
+     * fn_8024DAE0 with the caller's two selection slots and the collection,
+     * release the collection, and return the menu's result. */
+    Object *collection = (Object *)createRecordCollection(1);
+    int result = fn_8024DAE0(slotA, slotB, 0, (int)collection, 0);
+    if (collection != 0) {
+        collection->destroy(1);
     }
     return result;
 }
