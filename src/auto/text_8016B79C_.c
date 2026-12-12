@@ -36,7 +36,7 @@ extern "C" void fn_8016C55C(void *, void *);
 extern "C" void *fn_8016C598(void *, int, int);
 extern "C" s8 fn_8016C768(void *, void *, void *);
 extern "C" s32 fn_8016CD4C(void *);
-extern "C" void *fn_8016CD68(void *, s32, s32);
+extern "C" void *initObjectFileList(void *, s32, s32);
 extern "C" s32 countObjectFileEntries(void *, void *);
 extern "C" void fn_8016CE94(void *, f32);
 extern "C" int fn_8016C760(void *);
@@ -108,7 +108,7 @@ extern int destroyObjectSimple(int, int);
 extern f32 lbl_80561984;
 extern int getCurrentIdentSlot();
 typedef struct { s32 w[12]; } Blk8016C768;
-// A fixed array of same-sized entries, built by fn_8016CD68/fn_8016C768: the
+// A fixed array of same-sized entries, built by initObjectFileList/fn_8016C768: the
 // entries come from operatorNewArray(count * entrySize + 0x10) and the runtime's
 // array constructor constructNewArray, which returns the first entry (0x10 past the
 // array header it keeps there).  data/data2 both hold that pointer, count is
@@ -712,7 +712,7 @@ extern "C" void loadRingSetConfig(void *arg0) {
     boundedSprintf(buf, 0x1E, base + 0x5C);
     obj = (void *)operatorNew(0x10, base + 0x6C);
     if (obj) {
-        obj = fn_8016CD68(obj, countObjectFileEntries(arg0, cfg), (s32)(base + 0x80));
+        obj = initObjectFileList(obj, countObjectFileEntries(arg0, cfg), (s32)(base + 0x80));
     }
     *(void **)((u8 *)arg0 + 0x18) = obj;
     while (!cfg->has(buf)) {
@@ -1026,7 +1026,7 @@ s32 fn_8016CD4C(void *arg0) {
  * entry apart again), then points the 0x10-byte container operatorNew just
  * allocated at them: data/data2 the entries, count how many there are and
  * index the next one fn_8016CD4C hands out. */
-void *fn_8016CD68(void *container, s32 count, s32 allocName) {
+void *initObjectFileList(void *container, s32 count, s32 allocName) {
     List8016C768 *list = (List8016C768 *)container;
     s32 temp;
     s32 size = count * 0x14;
