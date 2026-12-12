@@ -366,16 +366,17 @@ void bindCpuLightPositionArray(int positionArray, int vertexCount) {
 }
 
 extern void setupCpuLightPositionsMode1(int,int);
-/* Sets up GX position vertex array (vtx attr 9, 3 floats, index mode) for the given
- * vertex buffer and flushes it from data cache when the cached buffer changes. */
-/* Configure GX to draw the indexed position array for the mode-1 CPU-light pass, but only when the cached array pointer changes; then flush its vertex data from the data cache. */ /* Configure GX to draw the indexed position array for the mode-1 CPU-light pass, but only when the cached array pointer changes; then flush its vertex data from the data cache. */ /* Configure GX to draw the indexed position array for the mode-1 CPU-light pass, but only when the cached array pointer changes; then flush its vertex data from the data cache. */ void setupCpuLightPositionsMode1(int positionArray, int vertexCount) {
+/* Configure GX to draw the indexed position array for the mode-1 CPU-light pass, but
+ * only when the cached array pointer changes; then flush its vertex data from the
+ * data cache. */
+void setupCpuLightPositionsMode1(int positionArray, int vertexCount) {
     if ((void *)gCpuLightCachedPositionArray != (void *)positionArray) {
         gCpuLightCachedPositionArray = (void *)positionArray;
         gCpuLightCachedVertexCount = (void *)vertexCount;
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 3);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-        GXSetArray(9, (void *)positionArray, 0xC);
+        GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+        GXSetArray(GX_VA_POS, (void *)positionArray, 0xC);
         DCFlushRange((void *)positionArray, vertexCount * 0xC);
     }
 }
