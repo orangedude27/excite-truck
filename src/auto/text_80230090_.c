@@ -29,7 +29,11 @@ extern void HomeMenu_applySavedFade(s32);
 extern void DrawList_beginFrame(void);
 extern void DrawList_loadMatrix(s32);
 extern void setCameraProjection(f32, f32, f32);
-/* Initialize the rendering/UI subsystem: set up a default transform matrix, create its context, and run dependent init routines. */
+/* Initialize the rendering/UI subsystem: seed RNG slot 2, create the global
+ * list record, build the identity transform (lbl_80563610 = 1.0f on the
+ * diagonal, lbl_80563614 = 0.0f elsewhere) and turn it into the UI context,
+ * push that context, then start the font tracker, background quad, art list,
+ * UI timer and uiAnime subsystems. */
 void initUIRenderer(void) {
     extern s32 sUIContext;
     extern f32 lbl_80563610, lbl_80563614;
@@ -42,14 +46,14 @@ void initUIRenderer(void) {
     extern void checkArtListNotStarted(void);
     extern void initTimer(void);
     extern void initUiAnime(void);
-    f32 transform[12];
+    f32 matrix[12];
     initRngSlot(2);
     initUIListRecord();
-    transform[0]=lbl_80563610; transform[1]=lbl_80563614; transform[2]=lbl_80563614;
-    transform[3]=lbl_80563614; transform[4]=lbl_80563610; transform[5]=lbl_80563614;
-    transform[6]=lbl_80563614; transform[7]=lbl_80563614; transform[8]=lbl_80563610;
-    transform[9]=lbl_80563614; transform[10]=lbl_80563614; transform[11]=lbl_80563614;
-    sUIContext=uiContextNewFromTransform(transform,lbl_80563610);
+    matrix[0]=lbl_80563610; matrix[1]=lbl_80563614; matrix[2]=lbl_80563614;
+    matrix[3]=lbl_80563614; matrix[4]=lbl_80563610; matrix[5]=lbl_80563614;
+    matrix[6]=lbl_80563614; matrix[7]=lbl_80563614; matrix[8]=lbl_80563610;
+    matrix[9]=lbl_80563614; matrix[10]=lbl_80563614; matrix[11]=lbl_80563614;
+    sUIContext=uiContextNewFromTransform(matrix,lbl_80563610);
     pushUIContext(); initTextFontTracker(); initBackgroundQuad(); checkArtListNotStarted();
     initTimer(); initUiAnime();
 }
