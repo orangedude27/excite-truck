@@ -829,16 +829,15 @@ extern "C" void drawBigTextEntry(void * __restrict arg0, const char *text) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Draw a formatted text entry from a context: scale Y, compute X by justification, then call the text drawer with "%s" and the provided text argument. */
-extern "C" void drawTextEntryRaw(void * __restrict arg0, u32 arg1) {
-    f32 scale = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
-    f32 input = *(f32 *)((u8 *)arg0 + 4);
-    s32 id = *(s32 *)((u8 *)arg0 + 0xC);
-    f32 value = ((f32 (*)(s32, f32))gameXToScreenX)(id, input);
-    f32 last = *(f32 *)((u8 *)arg0 + 0x10);
-    s32 b = *(s32 *)((u8 *)arg0 + 0x14);
-    s32 a = *(s32 *)((u8 *)arg0 + 0x18);
-    ((void (*)(s32, s32, s32, ...))drawDashHelperText)(a, b, (s32)&sPercentSStr, arg1, last, value, scale);
+/* Draw a formatted text entry: convert its game-space Y/X to screen space, then call drawDashHelperText with "%s" and the text pointer as the vararg. */ extern "C" void drawTextEntryRaw(void * __restrict entry, u32 text) {
+    f32 screenY = gameYToScreenY(*(f32 *)((u8 *)entry + 8));
+    f32 gameX = *(f32 *)((u8 *)entry + 4);
+    s32 justification = *(s32 *)((u8 *)entry + 0xC);
+    f32 screenX = ((f32 (*)(s32, f32))gameXToScreenX)(justification, gameX);
+    f32 y = *(f32 *)((u8 *)entry + 0x10);
+    s32 fontId = *(s32 *)((u8 *)entry + 0x14);
+    s32 color = *(s32 *)((u8 *)entry + 0x18);
+    ((void (*)(s32, s32, s32, ...))drawDashHelperText)(color, fontId, (s32)&sPercentSStr, text, y, screenX, screenY);
 }
 #pragma scheduling on
 #pragma pop
