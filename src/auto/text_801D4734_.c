@@ -3153,7 +3153,7 @@ int fn_801D7F5C(int object, int deleteFlag) {
 /* One "PhysPath_ASE" action-sequence element (its name table is lbl_80338928 and
  * its vtable lbl_80338CB0): PhysPathAse_initFromTable reads its parameters out of the
  * action-sequence value table, fn_801D825C resolves its two names to the object
- * it drives, startPhysPathCue starts it and fn_801D82A0 fires the target once its
+ * it drives, startPhysPathCue starts it and updatePhysPathAse fires the target once its
  * delay has run out. */
 struct PhysPathAse {
     void *typeInfo;        /* 0x00 the class's type/vtable table lbl_80338CB0 */
@@ -3400,7 +3400,7 @@ void fn_801D825C(void *object) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801D82A0(void *arg0) {
+extern "C" void updatePhysPathAse(void *arg0) {
     /* If this object is in running state and its scheduled time has elapsed, invoke the target callback with +1.0 or -1.0 based on a direction flag, then advance to finished state. */
     struct Dummy {
         virtual void v0();
