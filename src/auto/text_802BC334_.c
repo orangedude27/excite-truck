@@ -88,21 +88,21 @@ short gridCellSizeFromCoord(int coord) {
 }
 
 /* Initialize and link each 16-byte entry in a table. */
-void linkGridEntries(void *table) {
+/* Insert every 16-byte entry of gridTable ({entries at +0, count at +4}) into the spatial grid cell for its (x, y) at +4/+6. */ void linkGridEntries(void *gridTable) {
     char *entry;
-    int offset;
-    int index;
+    int byteOffset;
+    int entryIndex;
 
-    offset = 0;
-    index = 0;
+    byteOffset = 0;
+    entryIndex = 0;
     goto check;
 loop:
-    entry = *(char **)table + offset;
+    entry = *(char **)gridTable + byteOffset;
     insertGridCellNode(*(short *)(entry + 4), *(short *)(entry + 6), gridCellSizeFromCoord(*(short *)(entry + 4)), entry);
-    offset += 0x10;
-    index++;
+    byteOffset += 0x10;
+    entryIndex++;
 check:
-    if (index < *(int *)((char *)table + 4)) goto loop;
+    if (entryIndex < *(int *)((char *)gridTable + 4)) goto loop;
 }
 
 /* Fetch the model pointer held at +0xC of the resource referenced by node+4;
