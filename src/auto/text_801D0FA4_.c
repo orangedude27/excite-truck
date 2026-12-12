@@ -8,7 +8,7 @@ extern void unregisterManager(void *);
 extern void fn_80128668(void *);
 extern s32 gListenerRegistryCount;
 extern u8 sNw4rEffectVTable[16];
-extern u8 lbl_803381E0[16];
+extern u8 sListenerVTable[16];
 extern void *gListenerRegistry[256];
 
 #pragma scheduling invalid_target
@@ -16,7 +16,7 @@ extern void *gListenerRegistry[256];
 void *fn_801D0FA4(void *object) {
     *(void **)object = sNw4rEffectVTable;
     registerManager(object);
-    *(void **)object = lbl_803381E0;
+    *(void **)object = sListenerVTable;
     gListenerRegistry[gListenerRegistryCount++] = object;
     return object;
 }
