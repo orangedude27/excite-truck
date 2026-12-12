@@ -1655,7 +1655,7 @@ void initCameraShakeASE(void *object) {
 
 #pragma push
 #pragma scheduling invalid_target
-void *fn_801D62A8(void *object, int shouldDelete) {
+void *destroyCameraShakeASE(void *object, int shouldDelete) {
 #define VTable_80338C78 lbl_80338C78
 #define FreeBlock       fn_80128658
 #define FreeObject      fn_80128668
