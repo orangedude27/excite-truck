@@ -13,6 +13,9 @@ extern int fn_802E8D84(void);
 extern void fn_802E7128(void);
 void releaseFontBlock(void *);
 void fn_80128668(void *);
+/* fn_80128668 = freeNewedObject: releases an object allocated by C++ new (MemFreeRing(object, 3)).
+ * rename_symbol is blocked because 265 units still reference the generated name. */
+#define freeNewedObject fn_80128668
 int getCurrentIdentSlot(void);
 int getIdentSlotName(int);
 int isIdentSlotActive(int);
