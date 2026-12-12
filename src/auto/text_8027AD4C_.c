@@ -1116,7 +1116,7 @@ found:
 #pragma push
 #pragma scheduling invalid_target
 extern int __cntlzw(unsigned int);
-long findEventPathRecordByName(void *container, const char *name) {
+/* Find the event-path record named entryName in the registry's goal table at +0xAF0C (count at +0xAF10); returns its index or -1. */ long findEventPathRecordByName(void *registry, const char *entryName) {
     /* Returns the index of the named entry in container's 0xC-byte event-path
        table (base at +0xAF0C, count at +0xAF10), or -1 if no name matches. */
     struct EventPathTable {
@@ -1124,23 +1124,23 @@ long findEventPathRecordByName(void *container, const char *name) {
         char *entries;
         long count;
     };
-    struct EventPathTable *table = (struct EventPathTable *)container;
-    long index = 0;
-    long offset = 0;
-    while (index < table->count) {
-        unsigned int equal = (unsigned int)__cntlzw((unsigned int)stricmp(name, *(char **)(table->entries + offset + 4))) >> 5;
-        switch (equal) {
+    struct EventPathTable *pathTable = (struct EventPathTable *)registry;
+    long recordIndex = 0;
+    long recordOffset = 0;
+    while (recordIndex < pathTable->count) {
+        unsigned int nameMatched = (unsigned int)__cntlzw((unsigned int)stricmp(entryName, *(char **)(pathTable->entries + recordOffset + 4))) >> 5;
+        switch (nameMatched) {
         case 0:
-            offset += 0xC;
-            index++;
+            recordOffset += 0xC;
+            recordIndex++;
             break;
         default:
             goto found;
         }
     }
-    index = -1;
+    recordIndex = -1;
 found:
-    return index;
+    return recordIndex;
 }
 #pragma pop
 void *fn_8027C258(void *container, long index) {
