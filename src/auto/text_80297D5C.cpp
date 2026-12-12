@@ -328,7 +328,7 @@ extern "C" void fn_80298124(void) {
     }
 }
 
-extern "C" void fn_80298160(void) {
+extern "C" void updateRaceEffectSubsystems(void) {
     /* Run per-frame updates for several global subsystems when the global time delta is non-zero. */
     float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
