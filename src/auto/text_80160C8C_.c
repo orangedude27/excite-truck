@@ -1288,16 +1288,16 @@ void fn_80161DE4(void) {
     setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, dataSize + 1);
 }
 
-s32 findTutorialContest(s32 targetValue) {
-    /* Return the index of the first contest whose parameter table reads the
-     * "tutorial" element (default -999) as targetValue, or -1. */
-    s32 index;
-    struct ContestEntry *item;
-    for (index = 0; index < getContestSlotCount(); index++) {
-        item = (struct ContestEntry *)getContestSlotEntry(index);
+/* Return the index of the first contest whose parameter table reads the
+ * "tutorial" element (default -999) as tutorialId, or -1 when none does. */
+s32 findTutorialContest(s32 tutorialId) {
+    s32 contestIndex;
+    struct ContestEntry *contest;
+    for (contestIndex = 0; contestIndex < getContestSlotCount(); contestIndex++) {
+        contest = (struct ContestEntry *)getContestSlotEntry(contestIndex);
 #pragma cplusplus on
-        if (((struct ContestParamTable *)item->table)->getInt(sTutorialParamName, -999) == targetValue) {
-            return index;
+        if (((struct ContestParamTable *)contest->table)->getInt(sTutorialParamName, -999) == tutorialId) {
+            return contestIndex;
         }
 #pragma cplusplus off
     }
