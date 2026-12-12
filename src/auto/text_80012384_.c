@@ -18,7 +18,7 @@ extern char sProgressMessage[];   // the ProgressMessage record
 extern char lbl_802FC600[];
 extern float lbl_80560350;
 extern float sProgressZero;
-extern char lbl_8055D4EC;
+extern char sProgressMessageDirty;
 extern char *strncpy(char *, const char *, size_t);
 extern void *memset(void *, int, size_t);
 extern int KERNEL_GetTimeMs(void);
@@ -73,7 +73,7 @@ void ResetProgressMessageBlock(void) {
     *(int *)(progressState + 0x8c) = zero;
     *(float *)(progressState + 0x88) = sProgressZero;
     *(float *)(progressState + 0x84) = sProgressZero;
-    lbl_8055D4EC = 1;
+    sProgressMessageDirty = 1;
 }
 
 extern char sProgressMessagePending;
@@ -142,6 +142,6 @@ void resetProgressStateBlock(void) {
     *(int *)(progressState + 0x8c) = zero;
     *(float *)(progressState + 0x88) = sProgressZero;
     *(float *)(progressState + 0x84) = sProgressZero;
-    lbl_8055D4EC = zero;
+    sProgressMessageDirty = zero;
 }
 #pragma pop
