@@ -713,13 +713,13 @@ extern void fn_80128668(void *);
 extern int sPanelCount;
 extern char sPanelVtable[];
 /* Destructor-like cleanup: installs vtable, decrements ref count, tears down subobject at +0x214, runs base dtor, optionally frees. */
-void *destroyPanel(void *self, int deleteFlag) {
-    int refCount;
+/* Panel destructor: reinstalls the panel vtable, removes the panel from the global panel list, destroys the texture-pattern animation at +0x214, runs the base object destructor, and frees the panel when deleteFlag > 0. */ void *destroyPanel(void *self, int deleteFlag) {
+    int panelCount;
     if (self != 0) {
         *(void **)self = sPanelVtable;
-        refCount = sPanelCount;
-        sPanelCount = refCount - 1;
-        destroyTexPatternAnimation(*(void **)((char *)self + 0x214), refCount);
+        panelCount = sPanelCount;
+        sPanelCount = panelCount - 1;
+        destroyTexPatternAnimation(*(void **)((char *)self + 0x214), panelCount);
         if (self != 0) fn_80179EE8(self, 0);
         if (deleteFlag > 0) fn_80128668(self);
     }
