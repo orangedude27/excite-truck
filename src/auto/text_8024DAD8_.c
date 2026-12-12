@@ -2824,7 +2824,7 @@ s32 fn_80252238(void *object, s32 inputCode) {
 #pragma opt_common_subs off
 // ChassisList's deleting destructor (vtable sChassisListVtable slot 0, allocation tag "ChassisList").
 // Releases the chassis record array and, when deleteFlags > 0, the list object itself.
-void *fn_802522A8(void *arg0, s32 deleteFlags) {
+void *destroyChassisList(void *arg0, s32 deleteFlags) {
     // ChassisList, 0x20 bytes; built by constructChassisList().
     struct ChassisList {
         void *vptr;       // +0x00 vtable sChassisListVtable
