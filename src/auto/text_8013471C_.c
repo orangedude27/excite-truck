@@ -459,7 +459,7 @@ s32 fn_80134D54(void) {
 #define LAYOUT_PAIR  lbl_8056010C /* per pair of AI cars */
 
 #pragma dont_inline on
-/* Fallback list length for fn_80134E00 (taken when the physics command carries flag 0x100):
+/* Fallback list length for getAiListLength (taken when the physics command carries flag 0x100):
    LAYOUT_BASE + LAYOUT_EXTRA * fn_80134D54() + LAYOUT_PAIR * ((carCount + 1) / 2), i.e. one
    share for the list itself plus one for every pair of AI cars.  fn_80134D54 always answers 0,
    and the two integer->float conversions go through the 2^52 / 2^52+2^31 magic doubles. */
@@ -475,7 +475,7 @@ f32 calcFallbackAiListLength(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-/* Fixed AI list length used by fn_80134E00's non-flag path: just the list's
+/* Fixed AI list length used by getAiListLength's non-flag path: just the list's
  * own layout share (LAYOUT_BASE = 4.0f). Kept non-inlined for the direct call. */
 f32 getBaseAiListLength(void) {
     return LAYOUT_BASE;
@@ -484,7 +484,7 @@ f32 getBaseAiListLength(void) {
 
 /* Pick the list length used by fn_80134E34: when the physics command's 0x100 flag is set,
    use the computed fallback length (calcFallbackAiListLength), otherwise the fixed base (getBaseAiListLength). */
-f32 fn_80134E00(void) {
+f32 getAiListLength(void) {
     if ((fn_801769A8() >> 8) & 1) {
         return calcFallbackAiListLength();
     }
@@ -493,7 +493,7 @@ f32 fn_80134E00(void) {
 
 extern f32 fn_80134C1C(void);
 extern f32 fn_80134D20(void);
-extern f32 fn_80134E00(void);
+extern f32 getAiListLength(void);
 #pragma dont_inline on
 extern void *aiCarCount;
 extern f32 lbl_80560108;
@@ -509,7 +509,7 @@ f32 fn_80134E34(f32 value) {
     f32 clampedValue;
     f32 rate;
     if (value < lbl_805612F4) {
-        clampedValue = fn_80134E00();
+        clampedValue = getAiListLength();
     } else {
         clampedValue = value;
     }
