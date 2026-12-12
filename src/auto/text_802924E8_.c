@@ -256,7 +256,7 @@ typedef struct ChunkCache {
 extern char gChunkSysNames[];
 extern void *operatorNew(int, const void *);
 extern void *createCarChunkSys(void *, void *, int);
-extern void *fn_80293A00(void *, void *, int, int, int);
+extern void *initTerChunkSys(void *, void *, int, int, int);
 extern void *fn_80294254(void *, void *, int, int, int);
 /* Allocates and initializes the chunk system for the given chunk type:
  * type 1/2/3 = car/ter/wood (new + its init fn); anything else panics.
@@ -275,7 +275,7 @@ int buildChunkSys(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
     case 2:
         ptr = operatorNew(0x4C30, str + 0x10);
         if (ptr != 0) {
-            return (int)fn_80293A00(ptr, (void *)arg0, arg2, arg3, arg4);
+            return (int)initTerChunkSys(ptr, (void *)arg0, arg2, arg3, arg4);
         }
         break;
     case 3:
@@ -1039,7 +1039,7 @@ void fn_802936C4(void *arg0)
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void *fn_80293A00(void *object, void *effectArg, int modelBase, int instance, int remapTexture) {
+extern "C" void *initTerChunkSys(void *object, void *effectArg, int modelBase, int instance, int remapTexture) {
     class EffectArg {
     public:
         virtual void v0();
