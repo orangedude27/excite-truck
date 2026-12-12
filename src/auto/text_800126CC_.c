@@ -524,7 +524,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
 /* Value lookup through a virtual interface (same shape as getVirtualValue): when the
    object's +0xC predicate passes, return what its +0x1C method gives for
    `argument`; otherwise return the caller's `fallback`. */
-extern "C" int getVirtualValueWithFallback(void *object, int argument, int fallback) {
+/* Virtual lookup: when the object's isReady predicate passes, return its getValue(argument); otherwise the caller's fallback. */ extern "C" int getVirtualValueWithFallback(void *object, int argument, int fallback) {
     struct VirtualObject {
         virtual int _08();
         virtual int isReady();
