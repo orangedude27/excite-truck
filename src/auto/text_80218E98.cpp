@@ -4529,7 +4529,7 @@ extern "C" void fn_8021F42C(void *obj) {
    staging record, drop the typed-key history and hand back the dialog result
    -2, which tells the dialog its value changed.  Returns whether a control
    was taken. */
-extern "C" s32 fn_8021F478(s32 *result) {
+extern "C" s32 pollKeyBindingPrompt(s32 *result) {
     KeyPrompt *prompt;
 
     Input_Update(1);
