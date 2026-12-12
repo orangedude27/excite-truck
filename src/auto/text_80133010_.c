@@ -115,7 +115,7 @@ extern const char lbl_8032B8D0[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
 extern int setFloatOption(int, int, float);
-extern const char lbl_8032B920[];
+extern const char strTooManyCallbacks[];
 int fn_80133010(void) {
     /* Return nonzero once the options table (optionsTable) has been allocated. */
     int tablePtr = optionsTable;
@@ -335,7 +335,7 @@ int registerReloadCallback(int name, int callback) {
         slot += 2;
         index++;
     }
-    Abend_Panic(lbl_8032B920, name);
+    Abend_Panic(strTooManyCallbacks, name);
     return -1;
 }
 
@@ -827,7 +827,7 @@ void optionsRecordCallback(long stage, long unused) {
 extern const char lbl_8032BAE8[];
 extern const char strRemovingNonExistentCallback[];
 extern const char strCallbackMismatch[];
-extern const char lbl_8032B920[];
+extern const char strTooManyCallbacks[];
 extern int fn_80133F3C(int);
 extern void *memmove(void *, const void *, unsigned int);
 /* Callback invoked when an option identity is cleared; logs the cleared value and
