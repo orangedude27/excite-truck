@@ -817,7 +817,7 @@ void fn_80128ED8(void *allocator, s32 base, s32 size) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80128EF0(void *arg0, s32 arg1) {
+extern "C" void padStackArenaToAlignment(void *arg0, s32 arg1) {
     /* Advance the buffer cursor to the next aligned boundary, reserve space via the virtual callback, and write a block tag. */
     s32 basePtr;
     s32 cursor;
