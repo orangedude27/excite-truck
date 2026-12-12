@@ -284,7 +284,7 @@ void fn_8028D4A0(void) {
 }
 
 extern int sSkidSlotCount;
-extern float lbl_805643F0;
+extern float f32ZeroConst;
 extern void compactSkidElements(void *);
 #pragma scheduling invalid_target
 void fn_8028D4FC(void) {
@@ -310,7 +310,7 @@ void fn_8028D4FC(void) {
         groupIndex++;
     }
     {
-        float resetValue = lbl_805643F0;
+        float resetValue = f32ZeroConst;
         int recordOffset;
         int recordIndex;
         recordIndex = 0;
@@ -546,7 +546,7 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
       }
       gt = *((float *) (group + 0xc));
       e98 = *((float *) (entry + 0x98));
-      t = e98 - ((lbl_805643F0 > gt) ? (lbl_805643F0) : (gt));
+      t = e98 - ((f32ZeroConst > gt) ? (f32ZeroConst) : (gt));
       i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
       clamped = i & (((-i) & (~i)) >> 31);
       *((unsigned short *) (item + 0x24)) = (clamped < 0xFFFF) ? clamped : 0xFFFF;
@@ -586,7 +586,7 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
       }
       gt = *((float *) (group + 0xc));
       e98 = *((float *) (entry + 0x98));
-      t = e98 - ((lbl_805643F0 > gt) ? (lbl_805643F0) : (gt));
+      t = e98 - ((f32ZeroConst > gt) ? (f32ZeroConst) : (gt));
       i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
       clamped = i & (((-i) & (~i)) >> 31);
       *((unsigned short *) (item + 0x24)) = (clamped < 0xFFFF) ? clamped : 0xFFFF;
@@ -624,7 +624,7 @@ void fn_8028D89C(void *arg0, int arg1, float arg2)
     }
     gt = *((float *) (group + 0xc));
     e98 = *((float *) (entry + 0x98));
-    t = e98 - ((lbl_805643F0 > gt) ? (lbl_805643F0) : (gt));
+    t = e98 - ((f32ZeroConst > gt) ? (f32ZeroConst) : (gt));
     i = (int) (lbl_80564410 * ((*((float *) (group + 4))) + ((*((float *) (group + 8))) * t)));
     clamped = i & (((-i) & (~i)) >> 31);
     *((unsigned short *) (itemC + 0x24)) = (clamped < 0xFFFF) ? clamped : 0xFFFF;
