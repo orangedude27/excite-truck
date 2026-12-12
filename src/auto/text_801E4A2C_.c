@@ -173,9 +173,9 @@ void drawFormattedText(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const c
  * formatted bitmap-font drawer drawFormattedText, which takes it as the argument of
  * its only format, "%s".  font 0 makes that drawer fall back to drawing the
  * plain string twice (shadow and foreground) instead of with glyphs. */
-void drawCountedTextLine(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const char *text, unsigned long length) {
-    char buf[0x100];
-    strncpy(buf, text, length);
-    buf[length] = 0;
-    ((void (*)(s32, s32, s32, s32, s32, const char *, ...))drawFormattedText)(font, drawFlags, align, x, y, (char *)&STR_PERCENT_S, buf);
+/* Draw one line of a counted string: copy at most byteCount bytes into a local buffer, NUL-terminate it, and pass it as the %s argument of drawFormattedText. */ void drawCountedTextLine(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const char *string, unsigned long byteCount) {
+    char lineBuffer[0x100];
+    strncpy(lineBuffer, string, byteCount);
+    lineBuffer[byteCount] = 0;
+    ((void (*)(s32, s32, s32, s32, s32, const char *, ...))drawFormattedText)(font, drawFlags, align, x, y, (char *)&STR_PERCENT_S, lineBuffer);
 }
