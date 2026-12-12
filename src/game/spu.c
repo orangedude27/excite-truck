@@ -416,7 +416,7 @@ void Spu_Init(void) {
     extern unsigned char lbl_804FC690[];
     extern char lbl_8055D1E0;
     extern char lbl_8055FFA5;
-    extern void fn_801282F4(void);
+    extern void selectHeapRing(void);
     extern void fn_801282EC(int);
     extern int fn_801284E8(char *, int);
     extern void *operatorNewArray(void *, char *);
@@ -444,7 +444,7 @@ void Spu_Init(void) {
     ((void (*)(char *, ...))Abend_Log)(sBeginLogName);
     lbl_8055FF8C = (void *)1;
     gAramSize = SPU_ARAM_SIZE;
-    fn_801282F4();
+    selectHeapRing();
     /* the whole of ARAM, held under the name "aram_buf" */
     aram = fn_801284E8(sAramBufName, gAramSize);
     gMixBuffer = (void *)aram;
@@ -863,7 +863,7 @@ extern void *lbl_8055FF90;
 extern float lbl_80565128, lbl_80565148;
 extern char lbl_8034D554[], lbl_8034D578[];
 extern void fn_801282EC(int);
-extern void fn_801282F4(void);
+extern void selectHeapRing(void);
 extern void *operatorNewArray(void *, char *);
 
 /* Creates a streaming SpuSample in a free pool slot: allocates a zeroed stream
@@ -882,7 +882,7 @@ void *Spu_createStreamSample(const char *name, unsigned int bufSize, int hasAdpc
     if (freeSlot < 0) Abend_Panic(sNoStreamSamplesFmt, (int)name);
     sample = (char *)lbl_8055FF90 + freeSlot * 0xB0;
     memset(sample, 0, 0xB0);
-    fn_801282EC(0x80); fn_801282F4();
+    fn_801282EC(0x80); selectHeapRing();
     *(void **)(sample + 0x90) = operatorNewArray((void *)bufSize, sStreamBufName);
     memset(*(void **)(sample + 0x90), 0, bufSize);
     rateValue = 1.0f;

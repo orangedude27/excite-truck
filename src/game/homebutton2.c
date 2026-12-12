@@ -65,7 +65,7 @@ extern u8 gHomeBtn2Ready;
 extern u8 lbl_8055D2F0;
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
-extern void fn_801282F4(void);
+extern void selectHeapRing(void);
 extern void initHomeButton(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
@@ -150,7 +150,7 @@ void initHomeButtonChannel2(void) {
     ((f32 *)resources)[0x30 / 4] = lbl_805651E8;
     ((f32 *)resources)[0x28 / 4] = lbl_805651EC;
     fn_801282EC(0x20);
-    fn_801282F4();
+    selectHeapRing();
 
     buffer = (void *)operatorNewArray(0x19000, uiBufferName);
     gHomeBtn2UiBuffer = (s32)buffer;
@@ -170,7 +170,7 @@ extern u8 gHomeBtn2Ready;
 extern s32 gWpadInfo[];
 extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
-extern void fn_801282F4(void);
+extern void selectHeapRing(void);
 extern void initHomeButton(void *);
 extern void *memset(void *, int, unsigned int);
 

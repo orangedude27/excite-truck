@@ -698,7 +698,7 @@ void initGraphicsSubsystem(void) {
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
     extern unsigned long gGxRecordIndex;
     extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
-    extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
+    extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), selectHeapRing(void);
     extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
     extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
@@ -734,7 +734,7 @@ void initGraphicsSubsystem(void) {
     createXfbCopyBuffer();
     fn_80127468();
     fn_801282EC(0x20);
-    fn_801282F4();
+    selectHeapRing();
     gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, msgBase + 0x2A4);
     gGxDynamicOffset = zero;
     buffer = operatorNewArray((void *)0x26010, msgBase + 0x2B0);

@@ -29,7 +29,7 @@ extern int lbl_8055D208, lbl_8055D210, lbl_8055D218, lbl_8055D220;
 __declspec(section ".rodata") extern int lbl_8034D898;
 __declspec(section ".rodata") extern int lbl_8034D8A8;
 extern int fn_801282EC(int);
-extern int fn_801282F4(void);
+extern int selectHeapRing(void);
 extern int fn_801284E8(void *, int);
 extern int gWpadAllocHandles[];
 extern int wpadAllocTag;
@@ -155,7 +155,7 @@ void RjoyUpdateRumble(int arg0) {
     WPADControlMotor(player, cmd);
 }
 extern int fn_801282EC(int);
-extern int fn_801282F4(void);
+extern int selectHeapRing(void);
 extern int fn_801284E8(void *, int);
 extern int gWpadAllocHandles[];
 extern int wpadAllocTag;
@@ -167,7 +167,7 @@ extern int gWpadAllocCount;
 void wpadAlloc(int size) {
     int block;
     fn_801282EC(0x80);
-    fn_801282F4();
+    selectHeapRing();
     block = fn_801284E8(&wpadAllocTag, size);
     gWpadAllocHandles[gWpadAllocCount++] = block;
 }

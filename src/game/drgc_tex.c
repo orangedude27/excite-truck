@@ -43,7 +43,7 @@ extern char lbl_8055D118[4];
 extern void *drAllocTexSlot(void *queue);
 extern char lbl_8034C4F8[];
 extern char lbl_8034C528[];
-extern void fn_801282F4(void);
+extern void selectHeapRing(void);
 extern void *fn_801284E8(void *, int);
 extern char lbl_8034C4DC[];
 extern char lbl_8034C4E8[];
@@ -508,7 +508,7 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   size = GXGetTexBufferSize((unsigned short) width, (unsigned short) height, format, 0, 1);
   if ((*((unsigned int *) (((char *) obj) + 4))) == 3)
   {
-    fn_801282F4();
+    selectHeapRing();
     fn_801282EC(0x80);
     buf = (char *) fn_801284E8(lbl_8034C528, (int) size);
     *((char **) (((char *) texture) + 0xE8)) = buf;

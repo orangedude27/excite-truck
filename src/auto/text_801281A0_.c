@@ -127,7 +127,7 @@ void fn_801282EC(s32 size) {
     #undef heapPendingSize
 }
 
-void fn_801282F4(void) {
+void selectHeapRing(void) {
     /* Select the secondary heap ring (lbl_8055DF81 = 1) when its size word is positive.
        The bit trick (-v & ~v) >> 31 is 1 exactly when v > 0. */
     s32 secondarySize = ((s32 *)gHeapRingSecondary)[2];
@@ -159,7 +159,7 @@ void *fn_801288AC(void *, s32, char *, s32);
      * alignment on the allocator, the ring is first padded with an anonymous
      * "internal" block so that this allocation starts on one of its boundaries,
      * and the request is consumed.  The block itself comes from the secondary
-     * ring when fn_801282F4 selected it and from the primary ring otherwise;
+     * ring when selectHeapRing selected it and from the primary ring otherwise;
      * that selection goes back to the primary ring afterwards. */
     #define heapDisabled    lbl_8055DF80
     #define heapVerbose     lbl_8055DF88

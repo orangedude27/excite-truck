@@ -64,7 +64,7 @@ enum AsyncRequestField {
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" s32 lbl_80559984;
 extern "C" char lbl_805599AC[];
-extern "C" void fn_801282F4(void);
+extern "C" void selectHeapRing(void);
 extern "C" void fn_801284F0(void *, void *);
 extern "C" s32 FileLookup(void);
 extern "C" void fileStreamSeek(s32, s32);
@@ -816,7 +816,7 @@ done2:
             node[0xAD] = 0;
         }
         size = header[9];
-        fn_801282F4();
+        selectHeapRing();
         fn_801282EC(0x80);
         data = (s32)((void *(*)(void *, s32))fn_801284F0)(arg1, size);
         fileStreamSeek(handle, *(s32 *)(node + 0x80));
@@ -1061,7 +1061,7 @@ static inline u8 *GetEntry(void *self, s32 index) {
 
 /* Allocate `size` bytes for `owner`, aligned to 0x80. */
 static inline void *AllocAligned80(void *owner, s32 size) {
-    fn_801282F4();
+    selectHeapRing();
     fn_801282EC(0x80);
     return ((void *(*)(void *, s32))fn_801284F0)(owner, size);
 }
@@ -3701,7 +3701,7 @@ extern "C" void fn_8012CA40(void *arg0) {
 }
 
 extern "C" u32 lbl_805599C0;
-extern "C" void fn_801282F4(void);
+extern "C" void selectHeapRing(void);
 extern "C" void fn_801284F0(void *, void *);
 /* Allocates and initializes a 0xD0-byte object, computing an aligned size and fetching its buffer. */
 /* Create a stream buffer: pop a 0xD0-byte header from the shared pool, round the size up to 2KB, and ring-allocate the data buffer named by bufferName. */ extern "C" s32 createStreamBuffer(s32 requestedSize, void *bufferName) {
@@ -3712,7 +3712,7 @@ extern "C" void fn_801284F0(void *, void *);
         *(s32 *)((u8 *)header + 0xB8) = 1;
         *(s32 *)((u8 *)header + 0xB4) = -1;
         *(s32 *)((u8 *)header + 0xCC) = (requestedSize + 0x7FF) & ~0x7FF;
-        fn_801282F4();
+        selectHeapRing();
         fn_801282EC(0x80);
         *(s32 *)((u8 *)header + 0xC8) =
             ((s32 (*)(void *, s32))fn_801284F0)(bufferName, *(s32 *)((u8 *)header + 0xCC));
