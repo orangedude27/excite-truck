@@ -30,7 +30,7 @@ long releaseValueFile(long);
 long getContestContextValue(void);
 extern int fn_80204BB4(const char *);
 extern long fn_8027D0E0(long);
-extern long fn_8027D068(long);
+extern long isEventPathBracketReached(long);
 extern void getEventPathStatusText(long, char *, long);
 long getCurrentIdentSlot(void);
 void *getContestRecordEntry(long, long, long, long);
@@ -268,7 +268,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
             }
             if (*(long *)(a0 + 0x1C) > 0) {
                 *(char *)(a0 + 0x1F0) = fn_8027D0E0(*(long *)(a0 + 0x10));
-                *(char *)(a0 + 0x1F1) = fn_8027D068(*(long *)(a0 + 0x10));
+                *(char *)(a0 + 0x1F1) = isEventPathBracketReached(*(long *)(a0 + 0x10));
                 off = 0;
                 *(unsigned char *)(a0 + 0x1F2) = 1;
                 if (*(long *)(a0 + 0x1C) > 0) {
@@ -1651,7 +1651,7 @@ extern "C" long isContestGradePassing(void *arg0);
 }
 #pragma cplusplus reset
 
-/* Challenge-path bracket-reached handler for fn_8027D068: a constant "return true"
+/* Challenge-path bracket-reached handler for isEventPathBracketReached: a constant "return true"
  * predicate -- challenge brackets are open from the start, paired with the career
  * handler fn_8027C850 which checks the preceding bracket. */
 long fn_8027CBF0(void) { return 1; }
@@ -1848,7 +1848,7 @@ extern "C" long getContestGrade(long contestName) {
  * next to the "every goal cleared" answer of fn_8027D0E0; an unknown type is
  * reported and counted as reached.  The record pointer is still in r3 when the
  * handler is called, which is why the call is written as taking no argument. */
-extern "C" long fn_8027D068(long bracketName) {
+extern "C" long isEventPathBracketReached(long bracketName) {
     struct EventPathRecord *record =
         (struct EventPathRecord *)fn_8027C26C((void *)gEventPathOracle, (const char *)bracketName);
     long pathType = record->goalType;
