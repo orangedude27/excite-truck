@@ -262,7 +262,7 @@ void initMissingRaceResults(void) {
 #pragma dont_inline reset
 #pragma processor gekko
 
-float getCompetitorRaceTime(int competitorIndex, float *outValue) {
+/* Return the competitor's race-result time (entry+8), writing the derived speed raceSpeedScale/time through outValue; -1 speed and an 86400 s fallback time when the entry is inactive. */ float getCompetitorRaceTime(int competitorIndex, float *outValue) {
     /* Returns a competitor's stored lap/time value, optionally writing a derived inverse value to outValue. */
     char *entry;
     if (outValue != 0) *outValue = defaultRaceTime;
