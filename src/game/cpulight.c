@@ -643,7 +643,7 @@ extern int GXGetTexObjMipMap(void *);
 extern unsigned short GXGetTexObjWrapS(void *);
 extern int GXGetTexObjFmt(void *);
 extern void Abend_Panic(const char *);
-extern char lbl_8034CB00[];
+extern char sCpuLight8888PanicMsg[];
 extern char lbl_8034CB24[];
 extern unsigned int gCpuLightTexData;
   
@@ -729,7 +729,7 @@ void fn_802DC628(void) {
     volatile unsigned char *cpuLightTexObj = (volatile unsigned char *)*(void **)&gCpuLightTextures;
     /* Validate CPU-light source texture (mipmap/wrap/size expectations) and cache its GX format for lookups. */
     if (GXGetTexObjMipMap((void *)(cpuLightTexObj + 0x24)) != 6)
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_8034CB00);
+        ((void (*)(const char *, ...))Abend_Panic)(sCpuLight8888PanicMsg);
     if (GXGetTexObjWrapS((void *)(cpuLightTexObj + 0x24)) != 0x200)
         ((void (*)(const char *, ...))Abend_Panic)(lbl_8034CB24);
     gCpuLightTexData = GXGetTexObjFmt((void *)(cpuLightTexObj + 0x24)) + 0x80000000;
@@ -739,7 +739,7 @@ extern int GXGetTexObjMipMap(void *);
 extern unsigned short GXGetTexObjWrapS(void *);
 extern int GXGetTexObjFmt(void *);
 extern void Abend_Panic(const char *);
-extern char lbl_8034CB00[];
+extern char sCpuLight8888PanicMsg[];
 extern char lbl_8034CB24[];
 extern unsigned int gCpuLightTexData;
 extern unsigned int gCpuLightTexData;
