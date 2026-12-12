@@ -66,7 +66,7 @@ extern char kSysName[];
 extern char kRotating[];
 extern int gEmitterRecordAllocator[];
 extern float lbl_805646B4;
-extern int lbl_8055CAE8;
+extern int kUpwards;
 extern int gScreenRectTab;
 extern int freeNewArrayBlock(void);
 extern int EventUnInstallHandler(void *);
@@ -406,7 +406,7 @@ extern "C" void initTrackEffectChunk(void *out, unsigned char *config) {
     if (((int (*)(unsigned char *, int))setPresenceFlag)((unsigned char *)out, (int)config) != 0) {
         configObj->set((const char *)&kSysName);
         *(int *)((char *)out + 4) = getChunkSys();
-        *(float *)((char *)out + 8) = configObj->getFloat(0.0f, (const char *)&lbl_8055CAE8);
+        *(float *)((char *)out + 8) = configObj->getFloat(0.0f, (const char *)&kUpwards);
     } else {
         *(int *)((char *)out + 4) = 0;
     }
