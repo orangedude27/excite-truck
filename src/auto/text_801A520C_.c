@@ -118,28 +118,29 @@ extern "C" void resetTruckFromSetup(void *self, void *initData) {
     *(float *)((char *)self + 0x2718) = zeroState;
     *(unsigned char *)((char *)self + 0x2710) = 0;
 }
-/* Replace the subobject at +0x270C: detach the old one, attach the new one to this owner, and notify it. */
-extern "C" void setTruckSubobject(void *self, void **newSubobject) {
-    class Obj {
+/* Replace the subobject at +0x270C: detach the old one, attach the new one
+ * to this truck, and notify it. */
+extern "C" void setTruckSubobject(void *truck, void **newSubobject) {
+    class TruckSubobject {
     public:
         virtual void f0();
         virtual void f1();
-        virtual void f2(void *);
+        virtual void setOwner(void *truck);  /* vtable slot 0x10 */
         virtual void f3();
         virtual void f4();
         virtual void f5();
         virtual void f6();
-        virtual void f9();
-        virtual void f10();
+        virtual void notify();               /* vtable slot 0x24 */
+        virtual void detach();               /* vtable slot 0x28 */
     };
-    Obj *oldSubobject = *(Obj **)((char *)self + 0x270C);
+    TruckSubobject *oldSubobject = *(TruckSubobject **)((char *)truck + 0x270C);
     if (oldSubobject != 0) {
-        oldSubobject->f10();
+        oldSubobject->detach();
     }
-    *(void **)((char *)self + 0x270C) = (void *)newSubobject;
+    *(void **)((char *)truck + 0x270C) = (void *)newSubobject;
     if (newSubobject != 0) {
-        ((Obj *)newSubobject)->f2(self);
-        ((Obj *)*(void **)((char *)self + 0x270C))->f9();
+        ((TruckSubobject *)newSubobject)->setOwner(truck);
+        ((TruckSubobject *)*(void **)((char *)truck + 0x270C))->notify();
     }
 }
 #pragma push
