@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
 extern int lbl_8055E798;
 extern int lbl_8055E79C;
-extern int lbl_8055E794, lbl_8055E78C, lbl_8055E790, lbl_8055E7A0, lbl_8055E7A4;
+extern int massRecords, lbl_8055E78C, lbl_8055E790, lbl_8055E7A0, lbl_8055E7A4;
 extern int freeNewArrayBlock(int);
 
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
@@ -52,7 +52,7 @@ void initializeVehiclePools(int vehicleCount) {
     /* The mass/cs/cc records are built element by element inside a raw block; the
      * allocator header sits 0x10 below the data the pool points at. */
     block = operatorNewArray(vehicleCount * 0xB0 + 0x10, massListTag);
-    lbl_8055E794 = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount); /* massList */
+    massRecords = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount); /* massList */
     slotCount = lbl_8055E790;
     block = operatorNewArray(slotCount * 0x1F0 + 0x10, csListTag);
     lbl_8055E798 = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount); /* csList */
@@ -85,8 +85,8 @@ void massListElementCtor(void) {
  * the data, while the cx and a lists are plain buffers.  Clears the mass list
  * pointer, the slot index and the pool capacity. */
 void destroyVehiclePools(void) {
-    if (lbl_8055E794 != 0) { /* massList */
-        freeNewArrayBlock(lbl_8055E794 - 0x10);
+    if (massRecords != 0) { /* massList */
+        freeNewArrayBlock(massRecords - 0x10);
     }
     if (lbl_8055E798 != 0) { /* csList */
         freeNewArrayBlock(lbl_8055E798 - 0x10);
@@ -96,7 +96,7 @@ void destroyVehiclePools(void) {
     }
     freeNewArrayBlock(lbl_8055E7A4); /* cxList */
     freeNewArrayBlock(lbl_8055E7A0); /* aList */
-    lbl_8055E794 = 0; /* massList */
+    massRecords = 0; /* massList */
     lbl_8055E78C = 0; /* poolIndex */
     lbl_8055E790 = 0; /* poolCapacity */
 }
@@ -107,7 +107,7 @@ extern double sin(double);
 extern void invalidateIndex(void *);
 extern void fn_801BDA70(void);
 extern void fn_801BDA74(int, float *);
-extern int lbl_8055E78C, lbl_8055E794, lbl_8055E798, lbl_8055E79C, lbl_8055E7A4;
+extern int lbl_8055E78C, massRecords, lbl_8055E798, lbl_8055E79C, lbl_8055E7A4;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
 #pragma push
 #pragma processor 750
@@ -122,7 +122,7 @@ void fn_801BD808(void) {
     struct { float q[7][4]; float m[4][4]; float buf[78]; } tmp;
     float z, s, c;
     float z2, one;
-    o30 = (float *)(lbl_8055E794 + idx * 0xB0);
+    o30 = (float *)(massRecords + idx * 0xB0);
     lbl_8055E78C = idx + 1;
     o29 = (float *)(lbl_8055E798 + idx * 0x1F0);
     o28 = (void *)(lbl_8055E79C + idx * 0x190);
@@ -195,7 +195,7 @@ void fn_801BDA74(int idx, float *p)
 {
 int __repair_literal;
 
-  float *o30 = (float *) (lbl_8055E794 + (idx * 0xB0));
+  float *o30 = (float *) (massRecords + (idx * 0xB0));
   float *o28 = (float *) (lbl_8055E79C + (idx * 0x190));
   float stk[96];
   float f1;
@@ -354,14 +354,14 @@ extern double mslSqrt(float);
 extern signed char vehiclePoolsReady;
 #pragma scheduling invalid_target
 void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
-    extern int lbl_8055E794;
+    extern int massRecords;
     struct V4 { float x, y, z, w; };
     float t, out[4], q, inv;
     struct V4 pos, quat, la, lb;
     int j, k, i;
     float *o, *dst;
     float m00 = m[0][0], m11 = m[1][1], m22 = m[2][2];
-    dst = (float *)(lbl_8055E794 + index * 0xB0);
+    dst = (float *)(massRecords + index * 0xB0);
     pos.x = *(volatile float *)&m[3][0]; pos.y = *(volatile float *)&m[3][1]; pos.z = *(volatile float *)&m[3][2];
     t = m11 + m00 + m22;
     dst[0] = pos.x; dst[1] = pos.y; dst[2] = pos.z; dst[3] = pos.w;
@@ -399,7 +399,7 @@ void fn_801BE400(int index, float *m, float scale)
   float __stage_cmp_float;
   float s[0x70];
   float z = lbl_80562838;
-  float *dst = (float *) (lbl_8055E794 + (index * 0xB0));
+  float *dst = (float *) (massRecords + (index * 0xB0));
   float *p2 = (float *) (lbl_8055E798 + (index * 0x1F0));
   void *p4 = (void *) (lbl_8055E7A4 + (2 * ((long) (index * 10))));
   float *p3 = (float *) (lbl_8055E79C + (4 * (index * 100)));
@@ -683,14 +683,14 @@ extern float lbl_80562838;
 extern float lbl_8056283C;
 extern float lbl_805628A4;
 extern int fn_801E9E78(int, void *, void *);
-extern int lbl_8055E794;
+extern int massRecords;
 extern int lbl_8055E798;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A4;
 extern int lbl_8055E78C;
 void fn_801BEDA8(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
     /* Copy the four global parallel-array base pointers and their element count into the caller's outputs. */
-    *outStates = lbl_8055E794;
+    *outStates = massRecords;
     *outAngles = lbl_8055E798;
     *outWheels = lbl_8055E79C;
     *outExtra = lbl_8055E7A4;
@@ -729,19 +729,19 @@ void carPostUpdate(void) {
     int groundInfo;
     for (carSlot = 0; carSlot < lbl_8055E78C; carSlot++) { /* poolIndex */
         char *mass, *cs, *cx;
-        memcpy(workBuf, (char *)lbl_8055E794 + carSlot * 0xB0, 0xB0); /* massList */
+        memcpy(workBuf, (char *)massRecords + carSlot * 0xB0, 0xB0); /* massList */
         memcpy(workBuf + 0xB0, (char *)lbl_8055E798 + carSlot * 0x1F0, 0x1F0); /* csList */
         memcpy(workBuf + 0x2A0, (char *)lbl_8055E79C + carSlot * 0x190, 0x190); /* ccList */
         simSlot = carSlot;
         fn_801BA088(workBuf, 0, 0xB, 0x2A);
         simSlot = -1;
         if (((unsigned char *)lbl_8055E7A0)[carSlot] == 0) { /* aList */
-            memcpy((char *)lbl_8055E794 + carSlot * 0xB0, workBuf, 0xB0); /* massList */
+            memcpy((char *)massRecords + carSlot * 0xB0, workBuf, 0xB0); /* massList */
             memcpy((char *)lbl_8055E798 + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0); /* csList */
         }
         cx = (char *)lbl_8055E7A4 + carSlot * 0x14; /* cxList */
         cs = (char *)lbl_8055E798 + carSlot * 0x1F0; /* csList */
-        mass = (char *)lbl_8055E794 + carSlot * 0xB0; /* massList */
+        mass = (char *)massRecords + carSlot * 0xB0; /* massList */
         fn_8001BA68(massPos);
         fn_801BF198(massPos, mass);
         if (((int (*)(float *))fn_801BD628)(massPos) == 0) {
@@ -874,14 +874,14 @@ extern float lbl_80562838;
 extern float lbl_8056283C;
 extern float lbl_805628A4;
 extern int fn_801E9E78(int, void *, void *);
-extern int lbl_8055E794;
+extern int massRecords;
 extern int lbl_8055E798;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A4;
 extern int lbl_8055E78C;
 extern int lbl_8055E78C;
 extern int lbl_8055E790;
-extern int lbl_8055E794;
+extern int massRecords;
 extern int lbl_8055E798;
 extern int lbl_8055E79C;
 extern int lbl_8055E7A0;
