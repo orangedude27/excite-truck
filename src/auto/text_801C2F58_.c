@@ -30,9 +30,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define nth_string         fn_801C98F4  /* string blob, index -> index-th string */
 #define draw_entry_details drawEntryDetails  /* entry, x, y, line advance */
 
-#define FLOAT_TEN sTenFloat /* 10.0f: squared it is the 1/100 quantum
-                                * truncateToTwoDecimals truncates to, and a 10-unit
-                                * threshold in runPendingBannerMessages */
+
 
 /* Text field the debug menu's "set ..." items read; the strings it copies into
  * hold space-separated name lists, which parseWhoListMask turns into a player mask
