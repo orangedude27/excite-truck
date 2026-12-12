@@ -453,7 +453,7 @@ void fn_80263820(void *widget) {
 /* Draws this options-menu row's caption: looks up the localized string
  * "UIOptions:DECIDE" by name and draws it with the text renderer (style 0x12)
  * at the row's rectangle (+0x04 x, +0x08 y, +0x0C/+0x10 size), page index +0x18. */
-void fn_80263848(void *widget, s32 arg1) {
+void drawDecideOptionCaption(void *widget, s32 arg1) {
     s32 param5;
     s32 height;
     s32 y;
