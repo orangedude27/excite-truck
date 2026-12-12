@@ -88,7 +88,8 @@ typedef struct InputKeySpec {
 extern char lbl_8055E5C8;
 #pragma push
 #pragma scheduling invalid_target
-/* Find the named entry in the global table (0x15 entries of 8 bytes), case-insensitively. */
+/* Case-insensitively find a control-binding entry in gControlBindingTable
+ * (0x15 entries of 8 bytes); returns the matching entry or 0. */
 const char **findControlBindingByName(const char *name) {
     const char **entry = (const char **)gControlBindingTable;
     int index = 0;
