@@ -1686,7 +1686,7 @@ extern "C" void LoadFloatOption(s32, void *, f32 *);
 extern char lbl_8055A480;
 extern "C" void *memset(void *, int, u32);
 #pragma cplusplus on
-extern "C" void initObjectFromState(void *self, void *source) {
+/* Initialize this object from source: copy references/ids, reset transform/state fields, then compute/init field at +0x1C via source interface. */ extern "C" void initObjectFromState(void *self, void *source) {
     /* Initialize this object from source: copy references/ids, reset transform/state fields, then compute/init field at +0x1C via source interface. */
     class FirstVTable {
     public:
@@ -1732,14 +1732,14 @@ extern "C" void initObjectFromState(void *self, void *source) {
     register u8 *selfBytes = (u8 *)self;
     SecondVTable *sourceInterface;
     s32 initValue;
-    f32 zero;
+    f32 defaultScale;
     *(void **)(selfBytes + 0x34) = source;
     *(s32 *)(selfBytes + 0x3C) = *(s32 *)((u8 *)source + 0x1EC);
     ((FirstVTable *)selfBytes)->f7();
-    zero = lbl_8056208C;
-    *(f32 *)(selfBytes + 0x10) = zero;
-    *(f32 *)(selfBytes + 0x14) = zero;
-    *(f32 *)(selfBytes + 0x18) = zero;
+    defaultScale = lbl_8056208C;
+    *(f32 *)(selfBytes + 0x10) = defaultScale;
+    *(f32 *)(selfBytes + 0x14) = defaultScale;
+    *(f32 *)(selfBytes + 0x18) = defaultScale;
     memset(selfBytes + 0x20, 0, 0x10);
     *(f32 *)(selfBytes + 0x1C) = lbl_80562090;
     sourceInterface = *(SecondVTable **)(selfBytes + 0x38);
