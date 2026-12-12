@@ -424,20 +424,20 @@ extern float lbl_80561454;
 extern float defaultSkillRange;
 /* Collects per-entry values from the source data, applies them, then initializes
  * the drone-speed state/parameters. */
-void buildAiSkillSpeedTable(void *arg0) {
-    int entry_values[10];
-    char *entry = (char *)arg0;
-    int *dst = entry_values;
-    int i = 0;
-    int value;
-    while (i < *(int *)((char *)arg0 + 0x3C0)) {
-        value = *(int *)(entry + 0x68);
-        entry += 0x78;
-        i++;
-        *dst = value;
-        dst++;
+/* Collects each 0x78-byte entry's value from the contest definition, builds the AI skill/speed table from them, adds its slider row and raises the table-rebuilt flags. */ void buildAiSkillSpeedTable(void *contestDef) {
+    int entryValues[10];
+    char *entryCursor = (char *)contestDef;
+    int *out = entryValues;
+    int index = 0;
+    int entryValue;
+    while (index < *(int *)((char *)contestDef + 0x3C0)) {
+        entryValue = *(int *)(entryCursor + 0x68);
+        entryCursor += 0x78;
+        index++;
+        *out = entryValue;
+        out++;
     }
-    fn_8013AC78(0, entry_values);
+    fn_8013AC78(0, entryValues);
     lbl_80559C98 = lbl_80561440;
     fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&lbl_80559C98,
                 lbl_80561450, lbl_80561454, defaultSkillRange);
