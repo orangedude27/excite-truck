@@ -10131,23 +10131,23 @@ extern "C" void fn_800C64E8(u32 ptr) {
 #undef s_hbmAllocator
 }
 
-extern "C" void initHomeButton(void *homeButtonInfo) {
-    void *homeButtonObj;
+/* Initializes the home-button system from the HBM resource block: builds its heap allocator, allocates and constructs the home-button state object, then runs its setup. */ extern "C" void initHomeButton(void *hbmResources) {
+    void *homeButton;
 
     /* Initialize the home-button heap/allocator from the provided memory block,
        allocate and construct the 0x758-byte home-button state object, and run its setup. */
     MEMInitAllocatorForExpHeap(&gHomeButtonAllocator,
-                               MEMCreateExpHeapEx(*(void **)((u8 *)homeButtonInfo + 0x10),
-                                                  *(u32 *)((u8 *)homeButtonInfo + 0x24), 0),
+                               MEMCreateExpHeapEx(*(void **)((u8 *)hbmResources + 0x10),
+                                                  *(u32 *)((u8 *)hbmResources + 0x24), 0),
                                0x20);
     lbl_80559708 = &gHomeButtonAllocator;
     lbl_8055DDF0 = &gHomeButtonAllocator;
-    homeButtonObj = MEMAllocFromAllocator(&gHomeButtonAllocator, 0x758);
-    if (homeButtonObj != NULL) {
-        if (homeButtonObj != NULL) {
-            homeButtonObj = constructHomeButton(homeButtonObj, homeButtonInfo);
+    homeButton = MEMAllocFromAllocator(&gHomeButtonAllocator, 0x758);
+    if (homeButton != NULL) {
+        if (homeButton != NULL) {
+            homeButton = constructHomeButton(homeButton, hbmResources);
         }
-        gHomeButton = homeButtonObj;
+        gHomeButton = homeButton;
     }
     fn_800C6CE8(gHomeButton);
 }
