@@ -365,17 +365,17 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
 #pragma dont_inline on
 /* Find a camera/entry record by case-insensitively matching its name at offset
  * 0x38 in a table of 0x48-byte entries; return the matching entry or 0. */
-void *findCameraEntryByName(void *name) {
-    unsigned char *entry = &cameraEntryTable;
-    int i = 0;
+/* Find the CameraEntry record whose name (at 0x38, see struct CameraEntry) case-insensitively equals `name` in the table at cameraEntryTable (0x48-byte records, cameraEntryCount of them); return the record or 0 when absent. */ void *findCameraEntryByName(void *name) {
+    unsigned char *record = &cameraEntryTable;
+    int index = 0;
     goto check;
 loop:
-    if (stricmp((const char *)entry + 0x38, (const char *)name) == 0)
-        return &cameraEntryTable + i * 0x48;
-    entry += 0x48;
-    i++;
+    if (stricmp((const char *)record + 0x38, (const char *)name) == 0)
+        return &cameraEntryTable + index * 0x48;
+    record += 0x48;
+    index++;
 check:
-    if (i < cameraEntryCount) goto loop;
+    if (index < cameraEntryCount) goto loop;
     return 0;
 }
 #pragma dont_inline off
