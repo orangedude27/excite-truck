@@ -1919,20 +1919,17 @@ check:
 
 #pragma scheduling invalid_target
 __declspec(section ".sdata") extern unsigned char gDrawEntryPoolTag[];
-/* Allocate and initialize a small 0xC-byte object (vtable gFacingDrawEntryVTable, fields +4 and +8) and register it via MlistAddDrawEntry for the given target. */
+/* Allocate a small camera-facing draw-toggle entry (fields: +4 facing-test
+ * pointer, +8 flag id), initialize it, and append it to the material list. */
 void addFacingDrawEntry(void *unused, int target, int baseValue, int param) {
-#define mlftoTag      gDrawEntryPoolTag
-#define mlftoVTable   gFacingDrawEntryVTable
-    int adjustedValue = baseValue + 0x2C;
-    void *object = operatorNew(0xC, mlftoTag);
+    int testPointer = baseValue + 0x2C;
+    void *object = operatorNew(0xC, gDrawEntryPoolTag);
     if (object != 0) {
-        *(void **)object = (void *)mlftoVTable;
-        *(int *)((char *)object + 4) = adjustedValue;
+        *(void **)object = (void *)gFacingDrawEntryVTable;
+        *(int *)((char *)object + 4) = testPointer;
         *(int *)((char *)object + 8) = param;
     }
     MlistAddDrawEntry(target, object);
-#undef mlftoVTable
-#undef mlftoTag
 }
 /* Empty stub. */
 void fn_801F4550(void) {
