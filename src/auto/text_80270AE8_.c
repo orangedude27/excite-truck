@@ -999,7 +999,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
 }
 #pragma cplusplus reset
 /* CameraType_fromName: look up a camera mode index by its name string, returning CAM_TYPE_MAX (11) if not found. */
-int cameraTypeFromName(const char *typeName) {
+/* Look up a camera mode index by its name string, returning CAM_TYPE_MAX (11) if not found. */ int cameraTypeFromName(const char *typeName) {
     char **nameEntry = sCamTypeNames;
     int typeIdx = 0;
     do {
