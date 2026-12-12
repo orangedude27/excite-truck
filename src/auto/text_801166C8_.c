@@ -3760,31 +3760,31 @@ s32 unlinkTickNode(void *list, void *node) {
 }
 
 /* Inserts `node` into a singly-linked list at *head sorted by descending key at offset 8 (next pointer at offset 4). */
-void insertNodeSortedByPriority(void **head, void *node) {
+/* Inserts newNode into the singly-linked list at *listHead, ordered by descending priority (node layout: +4 next, +8 priority key). */ void insertNodeSortedByPriority(void **listHead, void *newNode) {
     u32 key;
-    void *cur = *head;
-    if (cur == 0) {
-        *(void **)((u8 *)node + 4) = 0;
-        *head = node;
+    void *cursor = *listHead;
+    if (cursor == 0) {
+        *(void **)((u8 *)newNode + 4) = 0;
+        *listHead = newNode;
         return;
     }
-    key = *(u32 *)((u8 *)node + 8);
-    if (key >= *(u32 *)((u8 *)cur + 8)) {
-        *(void **)((u8 *)node + 4) = cur;
-        *head = node;
+    key = *(u32 *)((u8 *)newNode + 8);
+    if (key >= *(u32 *)((u8 *)cursor + 8)) {
+        *(void **)((u8 *)newNode + 4) = cursor;
+        *listHead = newNode;
         return;
     }
-    while (*(void **)((u8 *)cur + 4) != 0) {
-        void *next = *(void **)((u8 *)cur + 4);
+    while (*(void **)((u8 *)cursor + 4) != 0) {
+        void *next = *(void **)((u8 *)cursor + 4);
         if (key >= *(u32 *)((u8 *)next + 8)) {
-            *(void **)((u8 *)node + 4) = next;
-            *(void **)((u8 *)cur + 4) = node;
+            *(void **)((u8 *)newNode + 4) = next;
+            *(void **)((u8 *)cursor + 4) = newNode;
             return;
         }
-        cur = next;
+        cursor = next;
     }
-    *(void **)((u8 *)node + 4) = 0;
-    *(void **)((u8 *)cur + 4) = node;
+    *(void **)((u8 *)newNode + 4) = 0;
+    *(void **)((u8 *)cursor + 4) = newNode;
 }
 
 /* Periodic tick driver for the work-manager object: bump the tick counter at
