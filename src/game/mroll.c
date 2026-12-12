@@ -441,7 +441,7 @@ s32 fn_802407F0(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* One player's record (truck) choice, built by MRollRecordOption_constructor and destroyed by fn_80240830.
+/* One player's record (truck) choice, built by MRollRecordOption_constructor and destroyed by MRollRecordOption_deletingDestructor.
    Vtable sMRollRecordOptionVtable sits at +0xC (the shared base covers +0x00..+0x0B: u8 flag,
    s32 id = -1, u8 active).  fn_8023FF1C places two of them, one per player slot
    in g_MRollPlayerSlots (gMRollPlayerSlots). */
@@ -488,7 +488,7 @@ extern int fn_80128668(); /* free(): releases an allocation back to the primary/
 #pragma cplusplus on
 /* Deleting destructor: reinstall this option's vtable, destroy the record
  * collection it owns, and free the object itself when shouldFree is set. */
-extern "C" void *fn_80240830(MRollRecordOption *self, s32 shouldFree) {
+extern "C" void *MRollRecordOption_deletingDestructor(MRollRecordOption *self, s32 shouldFree) {
     class RecordCollection {
     public:
         virtual void destroy(s32 deleteFlag); /* slot 0x8: its deleting destructor */
