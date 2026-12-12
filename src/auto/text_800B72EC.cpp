@@ -3111,7 +3111,7 @@ extern "C" s32 fn_800B7E5C(s8 slot) {
 }
 
 /* pfk_get_task_id: store the current OSThread handle in *outTaskId, or return an error code (-2 if null, -3 if no current thread). */
-extern "C" s32 getCurrentTaskId(s32 *outTaskId) {
+/* Store the current OSThread handle in *outTaskId; -2 if null, -3 if no current thread. */ extern "C" s32 getCurrentTaskId(s32 *outTaskId) {
 #define sErrInvalidParam lbl_8031B190
 #define sInfoFailedGetCurrentThread lbl_8031B1C0
     s32 currentThread;
