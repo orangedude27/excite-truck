@@ -337,7 +337,7 @@ float fn_8022AAA8(void *unused, char *text) {
 #pragma pop
 /* Return the UIStyle text-box padding (UIStyle_get) for the given axis (0 = horizontal: +0x44 padLeft / +0x4c padRight; 1 = vertical: +0x48 padTop / +0x50 padBottom) and side (2 = leading, other = trailing). */
 int UIStyle_getPadding(int styleIndex, int axis, int side) {
-    void *style = UIStyle_get();
+    void *style = UIStyle_get(styleIndex);
     if (axis == 0) {
         if (side == 2) return *(int *)((char *)style + 0x44);
         return *(int *)((char *)style + 0x4c);
