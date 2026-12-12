@@ -105,7 +105,7 @@ extern "C" void fn_801FC048(void *);
 extern "C" void fn_801FBFE8(void *);
 extern "C" void fn_801FBF48(void *);
 extern "C" void fn_801FBEA8(void *);
-extern "C" void *fn_801FBE1C(void **, s32, s32, s32, s32, void *);
+extern "C" void *createStaticObject(void **, s32, s32, s32, s32, void *);
 extern "C" void fn_801FBCF4(void **, void *);
 extern "C" s32 fn_801FBD04(void);
 extern "C" s32 fn_801FBD0C(void *);
@@ -2914,7 +2914,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         void **vt = *(void ***)r24;
         void (*fn)(void *, void *) = (void (*)(void *, void *))vt[0x10];
         fn(r24, *(void **)(self + 0x154));
-        r29 = fn_801FBE1C((void **)staticObjectListHead, cnt, *(s32 *)(self + 0x198), (s32)r24, (s32)par, *(void **)(par + 0x34));
+        r29 = createStaticObject((void **)staticObjectListHead, cnt, *(s32 *)(self + 0x198), (s32)r24, (s32)par, *(void **)(par + 0x34));
     }
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
@@ -3113,7 +3113,7 @@ extern "C" s32 fn_801FBD94(void *object) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void *fn_801FBE1C(void **head, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
+extern "C" void *createStaticObject(void **head, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
     /* Allocate and initialize an object, prepend it to a linked list, and return a pointer to its payload (+4). */
     void *object = operatorNew(0x4C, lbl_8033B5B8);
     if (object != 0) {
