@@ -221,7 +221,7 @@ void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
 
 #pragma push
 #pragma processor 750
-float fn_801DABD4(void *arg0) {
+float pathmanGetMaxPathEndTime(void *arg0) {
     float max = 0.0f;
     int i;
 
