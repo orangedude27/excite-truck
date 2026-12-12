@@ -2635,18 +2635,18 @@ extern "C" int fn_8029AEE8(void*);
 /* Spawn fire effects for every active record in the TorchFireMan's fire list. */
 extern "C" void spawnTorchFireEffects(void* torchFireMan) {
     float basePos[3];
-    char* fire = (char*)torchFireMan + 4;
-    int index = 0;
+    char* fireRecord = (char*)torchFireMan + 4;
+    int recordIndex = 0;
     basePos[0] = 0.0f;
     basePos[1] = 0.0f;
     basePos[2] = 0.0f;
-    while (index < *(int*)((char*)torchFireMan + 0xA4)) {
-        if (*(unsigned char*)(fire + 0x10)) {
-            spawnMiscEffect(fire, basePos);
-            ((void (*)(void *, void *, float *))fn_8028E584)(*(void**)torchFireMan, fire, basePos);
+    while (recordIndex < *(int*)((char*)torchFireMan + 0xA4)) {
+        if (*(unsigned char*)(fireRecord + 0x10)) {
+            spawnMiscEffect(fireRecord, basePos);
+            ((void (*)(void *, void *, float *))fn_8028E584)(*(void**)torchFireMan, fireRecord, basePos);
         }
-        fire += 0x14;
-        index++;
+        fireRecord += 0x14;
+        recordIndex++;
     }
 }
 #pragma scheduling on
