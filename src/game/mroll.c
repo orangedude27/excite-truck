@@ -486,8 +486,7 @@ typedef struct MRollCarIcon {
 
 extern int fn_80128668(); /* free(): releases an allocation back to the primary/secondary buffer */
 #pragma cplusplus on
-/* Deleting destructor: reinstall this option's vtable, destroy the record
- * collection it owns, and free the object itself when shouldFree is set. */
+/* MRollRecordOption_deletingDestructor - deleting destructor for MRollRecordOption: reinstall this option's vtable, destroy the record collection it owns at +0x24, and free the object itself when shouldFree is set. */
 extern "C" void *MRollRecordOption_deletingDestructor(MRollRecordOption *self, s32 shouldFree) {
     class RecordCollection {
     public:
