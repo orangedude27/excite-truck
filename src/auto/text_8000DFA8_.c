@@ -2719,7 +2719,7 @@ f32 getCenterItemScale(s32 itemKind) {
 }
 
 /* Get the center-item color value for a DCIT menu item kind; invalid kinds log and return -1. */
-s32 fn_8000EE54(s32 itemKind) {
+s32 getCenterItemColor(s32 itemKind) {
     switch (itemKind) {
     case 12:
         return -0x5400;
@@ -2767,7 +2767,7 @@ s32 fn_8000EE54(s32 itemKind) {
 #pragma use_lmw_stmw off
 void fn_8000EF74(register s32 arg0) {
     extern f32 getCenterItemScale(s32);
-    extern s32 fn_8000EE54(s32);
+    extern s32 getCenterItemColor(s32);
     extern f32 getHudListTop(s32, f32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 fn_80011E70(void);
@@ -2804,7 +2804,7 @@ void fn_8000EF74(register s32 arg0) {
             temp_f27 = getCenterItemScale(*(s32 *)(entry2 + 0x38));
             temp_f26 = temp_f27 * (f32)gUiTextScaleDivisor;
             temp_f25 = temp_f28 - 0.5f * temp_f26;
-            drawShadowedText(fn_8000EE54(*(s32 *)(entry2 + 0x38)), 0x14,
+            drawShadowedText(getCenterItemColor(*(s32 *)(entry2 + 0x38)), 0x14,
                         (const char *)entry2, temp_f27, temp_f29, temp_f25);
             temp_f28 -= temp_f26;
             entry2 += 0x40;
