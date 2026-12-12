@@ -1948,7 +1948,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus off
 /* Latches the active/replay flag, refreshes the sub-object at +0x6C from the owner's +0x68 state, then applies a clamped time offset to the object at +0x00. */
-void fn_8014DB94(void *owner) {
+void latchCarFinish(void *owner) {
 #define ownerFlagsA0      0xA0
 #define ownerSubObject6C  0x6C
 #define ownerState68      0x68
@@ -3520,7 +3520,7 @@ void fn_80150BDC(void *arg0) {
             if (fn_801B2F2C(r29) == 0) {
                 s32 over = *(f32 *)(b + 0x8D4) > *(f32 *)(b + 0x8DC);
                 if (over) {
-                    if (*(u8 *)(r28 + 0xA0) == 0) fn_8014DB94(r28);
+                    if (*(u8 *)(r28 + 0xA0) == 0) latchCarFinish(r28);
                 } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
                     played = 1;
                     if (getGradeRank((s32)*(f32 *)(r28 + 0x14)) == 0 && *(u8 *)(b + 0x8F4) != 0) {
