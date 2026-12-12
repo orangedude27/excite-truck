@@ -163,7 +163,7 @@ void fn_80252BC8(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Allocates the next camera slot, initializes its state, and marks it active. */
-void fn_80252BF0(void) {
+void createUiCameraView(void) {
     u8 scratch[0x138];
     s32 slotIndex = lbl_8055F2F8;
     lbl_8055F2F8 = slotIndex + 1;

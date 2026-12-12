@@ -1604,7 +1604,7 @@ __declspec(section ".sdata") extern char kSkyModName[];
 extern char kCcBackModName[];
 __declspec(section ".data") extern void *gActiveModelTable[];
 extern void fn_80255604(s32);
-extern void fn_80252BF0(void);
+extern void createUiCameraView(void);
 extern void stepVehicleSimulation(float);
 extern s32 mrModelCreateFromPath(void *, s32, s32);
 #pragma dont_inline on
@@ -1619,7 +1619,7 @@ void registerUICarModel(void *model) {
         fn_80255604(*(s32 *)((char *)model + 0x120));
     }
     if (sCurrentUiView != 0) {
-        fn_80252BF0();
+        createUiCameraView();
         stepVehicleSimulation(kUiSmoothFactor);
         *(s32 *)((char *)model + 0xE4) = mrModelCreateFromPath(kSkyModName, 0, 0);
     } else {
