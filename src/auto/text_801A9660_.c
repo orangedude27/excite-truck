@@ -1429,27 +1429,19 @@ void *constructFencePost(void *object) {
         s32 pointIndex; /* 0x254 the post's first rope point, -1 until the rope is built */
     };
     struct FencePost *post = (struct FencePost *)object;
-    /* The module's globals: the posts placed in the level, how many there are, and the rope
-     * solver ("ppsys") the fence strung between them is simulated by. */
-#define fencePostTable sFencePostTable
-#define fencePostCount sFencePostCount
-#define fenceRope sFenceRope
 
     constructObstacleBase(object);
     post->vtable = &sFencePostVtable;
-    if (*(volatile int *)&fencePostCount == 0) {
-        fenceRope = 0;
+    if (*(volatile int *)&sFencePostCount == 0) {
+        sFenceRope = 0;
     }
     {
-        s32 count = *(volatile int *)&fencePostCount;
+        s32 count = *(volatile int *)&sFencePostCount;
         post->index = count;
-        *(volatile int *)&fencePostCount = count + 1;
+        *(volatile int *)&sFencePostCount = count + 1;
     }
-    fencePostTable[post->index] = object;
+    sFencePostTable[post->index] = object;
     post->pointIndex = -1;
-#undef fencePostTable
-#undef fencePostCount
-#undef fenceRope
     return object;
 }
 
