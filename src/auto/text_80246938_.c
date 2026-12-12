@@ -1910,17 +1910,17 @@ typedef struct UIGroupList {
 /* Show or hide every UI group of a menu: walks the list of entries and calls
  * UIShowGroup (showActiveWindowGroup) for the ones flagged shown, UIHideGroup
  * (hideActiveWindowGroup) for the rest, on the window those two pick up themselves. */
-void applyMenuGroupVisibility(void *arg0) {
-    s32 byteOffset = 0;
+void applyMenuGroupVisibility(void *menu) {
+    s32 offset = 0;
     s32 i = 0;
-    register UIGroupList *list = (UIGroupList *)arg0;
+    register UIGroupList *list = (UIGroupList *)menu;
     while (i < list->count) {
-        UIGroupEntry *entry = (UIGroupEntry *)((char *)list->entries + byteOffset);
+        UIGroupEntry *entry = (UIGroupEntry *)((char *)list->entries + offset);
         if (entry->shown != 0)
             showActiveWindowGroup(entry->groupId);
         else
             hideActiveWindowGroup(entry->groupId);
-        byteOffset += 8;
+        offset += 8;
         i += 1;
     }
 }
