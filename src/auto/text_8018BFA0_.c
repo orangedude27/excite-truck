@@ -1140,7 +1140,7 @@ float PSVECSquareDistance(float *, float *);         /* extern */
 void *__AXFXGetLfoSinTable_801769CC();              /* extern */
 void *getRegisteredObject(int);                             /* extern */
 int appendEventRecord(int, float *, int);       /* extern */
-int fn_80189BDC(float, float, float, float, float, float);      /* extern */
+int getArenaCarState(float, float, float, float, float, float);      /* extern */
 int fn_8018A174(void *);                        /* extern */
 void fn_8018F76C(void *, int);                   /* extern */
 int fn_801B8610(int, int);                      /* extern */
@@ -1376,7 +1376,7 @@ extern float lbl_80562034;
     M2C_FIELD(arg0, float *, 0x26F0) = temp_f4;
     M2C_FIELD(arg0, float *, 0x26F4) = temp_f2;
     M2C_FIELD(arg0, float *, 0x26F8) = (float) (M2C_FIELD(arg0, float *, 0x26F8) + temp_f1);
-    if (fn_80189BDC(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6) != 0) {
+    if (getArenaCarState(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6) != 0) {
         0;
         if ((__fabsf(M2C_FIELD(arg0, float *, 0x2690)) <= s_floatEpsilon) && (((M2C_FIELD(arg0, float *, 0x4C) < lbl_80561F74) && (arg5 != 0x6D)) || (arg5 == 0x3E7))) {
             resetTruckSlipState(arg0);

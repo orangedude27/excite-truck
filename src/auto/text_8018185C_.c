@@ -2296,7 +2296,7 @@ struct ArenaMaster {
     virtual int slotCC(int) { return 0; }
 };
 #define CAR_TAG_TRAILER 0x54524C52 /* 'TRLR': the car-type FourCC at +0x10 */
-extern "C" int fn_80189BDC(void *truck) {
+extern "C" int getArenaCarState(void *truck) {
     /* Whether the arena-event master still has something to do for this truck: a
      * car that is not a trailer and whose race progress is already reset (state 1)
      * or holds every checkpoint (state 3) reports 0; anything else is the master's
