@@ -6022,7 +6022,7 @@ extern "C" void* fn_80111B64(void* writer) {
     /* 0.0f */
     extern f32 lbl_80561178;
     /* nw4hbm::ut::detail::TagProcessorBase's single global instance (ut_TagProcessorBase.cpp):
-       fn_80116644 constructs it and registers its destructor with __register_global_object */
+       initGlobalTextObjects constructs it and registers its destructor with __register_global_object */
     extern s32 lbl_8055DEB8;
 
     /* the print-layout block, laid out over the base CharWriter */
