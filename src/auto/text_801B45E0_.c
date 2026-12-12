@@ -409,7 +409,7 @@ void getNextReplayFrame(int queue, int index) {
 
 #pragma push
 #pragma scheduling invalid_target
-void findReplayFrameIndex(int arg0, int arg1) {
+void findReplayFrameIndex(int queue, int targetTick) {
     /* Advance a cursor over the queue at arg0 to reach position arg1: count
        how many 6-byte steps lie between arg1 and the queue base (fn_801B4B9C),
        seed from the start index (fn_801B47AC of the subobject at +4), then step
@@ -420,11 +420,11 @@ void findReplayFrameIndex(int arg0, int arg1) {
     int count;
     int value;
 
-    count = arg1 - ((int (*)(int))QueueBase)(arg0);
-    value = QueueStart(arg0 + 4);
+    count = targetTick - ((int (*)(int))QueueBase)(queue);
+    value = QueueStart(queue + 4);
     count /= 6;
     while (count-- != 0) {
-        value = QueueStep(arg0 + 4, value);
+        value = QueueStep(queue + 4, value);
     }
 #undef QueueBase
 #undef QueueStart
