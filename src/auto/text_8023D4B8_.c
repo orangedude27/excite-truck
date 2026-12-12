@@ -391,7 +391,7 @@ char *getControlInfo(char *controlName) {
 /* Look up a control action by name in the configurable-control table at gDefaultControls
    (17 rows of name + default binding) and return a pointer to its row, or 0 when the
    control is not one the player can bind. */
-char *findDefaultControl(char *controlName) {
+/* Find a control action's row in gDefaultControls by name (stricmp); returns the row or 0 if the control isn't player-bindable. */ char *findDefaultControl(char *controlName) {
     DefaultControl *entry;
     s32 index;
     s32 moreEntries;
