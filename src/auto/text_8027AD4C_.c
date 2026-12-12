@@ -1472,7 +1472,7 @@ long fn_8027C850(void *arg0) {
 }
 #pragma pop
 /* Career-path branch handler for dispatchContestEventByName: a constant "return true" predicate
-   (the challenge-path handler fn_8027CB20 behaves the same). */
+   (the challenge-path handler challengeEventPathHandler behaves the same). */
 long careerEventPathHandler(void) { return 1; }
 
 extern void boundedSprintf(void *, int, const char *, ...);
@@ -1591,7 +1591,7 @@ long fn_8027CAB4(void *event) {
 
 /* Challenge-path branch handler for dispatchContestEventByName: a constant "return true" predicate,
  * paired with the identically behaving career handler careerEventPathHandler. */
-long fn_8027CB20(void) { return 1; }
+long challengeEventPathHandler(void) { return 1; }
 
 #pragma cplusplus on
 extern "C" long isContestGradePassing(void *arg0);
@@ -1761,7 +1761,7 @@ long dispatchContestEventByName(long contestName) {
     case 0:
         return ((long (*)(void))careerEventPathHandler)();
     case 1:
-        return ((long (*)(void))fn_8027CB20)();
+        return ((long (*)(void))challengeEventPathHandler)();
     default:
         ((void (*)(const char *, ...))Abend_Panic)(sUnknownEventPathTypeMsg, contestName, pathType);
         return 1;
