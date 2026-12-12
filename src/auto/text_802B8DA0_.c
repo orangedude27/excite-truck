@@ -1597,18 +1597,18 @@ found:
 
 #pragma push
 #pragma processor 750
-void rotateVector2D(void *vec, float angle) {
-    float cosAngle;
-    register float x;
-    float sinAngle;
-    float *coords = (float *)vec;
+/* Rotate a 2D vector in place by angle radians: (x, y) -> (x*cos - y*sin, x*sin + y*cos). */ void rotateVector2D(void *vec, float angle) {
+    float cosine;
+    register float oldX;
+    float sine;
+    float *vector = (float *)vec;
 
     /* Rotate the 2D vector in place by angle (radians): (x, y) -> (x*c - y*s, x*s + y*c). */
-    x = coords[0];
-    cosAngle = (float)cos(angle);
-    sinAngle = (float)sin(angle);
-    coords[0] = coords[0] * cosAngle - coords[1] * sinAngle;
-    coords[1] = x * sinAngle + coords[1] * cosAngle;
+    oldX = vector[0];
+    cosine = (float)cos(angle);
+    sine = (float)sin(angle);
+    vector[0] = vector[0] * cosine - vector[1] * sine;
+    vector[1] = oldX * sine + vector[1] * cosine;
 }
 #pragma pop
 int fn_80128668(void *);
