@@ -1472,7 +1472,7 @@ void fn_801F3C04(void) {
 
 #pragma push
 #pragma processor 750
-void fn_801F3CAC(void *unused, void *list) {
+void updateSpinningInstances(void *unused, void *list) {
     extern float getGameTimeSeconds(void);
     extern void fn_80144DC8(void *);
     extern void mat33SetRotationY(void *, float);
