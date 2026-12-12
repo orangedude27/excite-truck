@@ -120,7 +120,7 @@ float randFloatInRange(int, void*, float, float);
 extern float lbl_80563034;
 extern const char lbl_8033B790[];
 void* memset(void*, int, unsigned long);
-void fn_801FF5D4(void*, void*, float);
+void advancePoolDrones(void*, void*, float);
 void initDronePathSegment(void*, int, int);
 void addDroneToPool(void*, void*);
 void initDronePool(void*, void*, int);
@@ -1744,7 +1744,7 @@ extern "C" void updatePathPools(void* container, float arg) {
     char* entry = (char*)container;
     int i = 0;
     while (i < *(int*)((char*)container + 0x2C0)) {
-        fn_801FF5D4(container, entry, arg);
+        advancePoolDrones(container, entry, arg);
         entry += 0x58;
         ++i;
     }
@@ -1812,7 +1812,7 @@ extern "C" void initPathPool(void* unused, char* slot, const char* name) {
     *(int*)(slot + 0x54) = 0;
 }
 
-void fn_801FF5D4(void* arg0, void* arg1, float farg0) {
+void advancePoolDrones(void* arg0, void* arg1, float farg0) {
     /* Calls fn_801FCF74 for each in-use entry (count at arg1+0x54) in the
      * array of object pointers starting at arg1+0x30, passing farg0. */
     char *entry = (char *)arg1;
