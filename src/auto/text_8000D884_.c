@@ -201,7 +201,7 @@ int isIdentSlotEmpty(int slot) {
 #undef gIdentInfoSlots
 }
 
-extern int lbl_8055D460;
+extern int identCallbackCount;
 extern unsigned int identCallbackTable[];
 extern char lbl_802FC264[];
 extern void Abend_Log();
@@ -212,7 +212,7 @@ void registerIdentCallback(int callback) {
     int count;
     unsigned int *entry;
 
-    count = lbl_8055D460;
+    count = identCallbackCount;
     entry = identCallbackTable;
     for (; count > 0; count--) {
         if (*entry == (unsigned int)callback) {
@@ -221,7 +221,7 @@ void registerIdentCallback(int callback) {
         }
         entry++;
     }
-    identCallbackTable[lbl_8055D460++] = callback;
+    identCallbackTable[identCallbackCount++] = callback;
 }
 /* CopyPlayerNameSlot: copies a player name string into the given slot's name
  * buffer (0x12 bytes at playerNameBase + slotIndex * 0x12 + 0x64), stopping at
@@ -326,7 +326,7 @@ void notifyIdentCallbacks(int event) {
     /* Notify every registered callback of event, passing the current context
        (*identSlots) and the event id. Callbacks are in identCallbackTable. */
 #define callbackTable identCallbackTable
-#define callbackCount lbl_8055D460
+#define callbackCount identCallbackCount
 #define currentContextPtr identSlots
     unsigned int *entry;
     int i;
@@ -345,7 +345,7 @@ void notifyIdentCallbacks(int event) {
 #pragma scheduling on
 #pragma optimization_level 4
 #pragma use_lmw_stmw on
-extern int lbl_8055D460;
+extern int identCallbackCount;
 extern unsigned int identCallbackTable[];
 extern char lbl_802FC264[];
 extern void Abend_Log();
