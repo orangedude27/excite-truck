@@ -435,22 +435,22 @@ extern void fn_802C2B48(void);
 
 #pragma cplusplus on
 extern "C" int getVirtualValueOrDefault(void *object, int argument, int fallback) {
-    /* Return a virtual-method result from the object when available, otherwise use the fallback value. */
-    struct Dummy {
-        virtual int f0();
-        virtual int f1();
-        virtual int f2();
-        virtual int f3();
-        virtual int f4();
-        virtual int f5();
-        virtual int f6();
-        virtual int f7();
-        virtual int f8();
-        virtual int f9(int);
+    /* Return the object's virtual queryValue result when canQuery passes, else the fallback. */
+    struct VirtualQuery {
+        virtual int reserved0();
+        virtual int canQuery();
+        virtual int reserved2();
+        virtual int reserved3();
+        virtual int reserved4();
+        virtual int reserved5();
+        virtual int reserved6();
+        virtual int reserved7();
+        virtual int reserved8();
+        virtual int queryValue(int);
     };
     int result;
-    if (((Dummy *)object)->f1()) {
-        result = ((Dummy *)object)->f9(argument);
+    if (((VirtualQuery *)object)->canQuery()) {
+        result = ((VirtualQuery *)object)->queryValue(argument);
     } else {
         result = fallback;
     }
