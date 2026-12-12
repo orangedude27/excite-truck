@@ -2330,10 +2330,6 @@ void fn_801C7F00(void) {
 #pragma push
 #pragma small_data off
 #pragma pop
-/* Menu item "who not" (id 0x16): the name list typed into the text field is
- * moved out into sWhoNotList, defaulting to "nobody" when the field was left
- * empty.  The field is cleared and closed, the menu drops back to its idle
- * action and the name-list rows stay shown. */
 /* Menu item "who not": saves the typed name list into sWhoNotList (defaulting to "nobody" when empty), clears and closes the text field, and returns the menu to its idle action. */ void commitWhoNotList(void) {
     strcpy(sWhoNotList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
