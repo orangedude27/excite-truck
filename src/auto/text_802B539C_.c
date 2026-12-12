@@ -164,7 +164,7 @@ void callOneArgThunk(void (*callback)(void *), void *arg) {
 
 extern "C" void fn_802B0B20(void *, void *);
 extern "C" void buildMatListFromModel(void *);
-extern "C" void *fn_802B1138(const char *);
+extern "C" void *findMaterialEntryByName(const char *);
 extern "C" int findMaterialSetByName(char *);
 extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int callWithCallback(int (*)(int), int);
@@ -204,7 +204,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     texItem = manager->getLarge(labelTable + 0x40);
     fn_802B0B20(manager, texItem);
     buildMatListFromModel(manager);
-    *(void **)((char *)outSet + 4) = fn_802B1138(*(const char **)outSet);
+    *(void **)((char *)outSet + 4) = findMaterialEntryByName(*(const char **)outSet);
     *(int *)((char *)outSet + 8) = findMaterialSetByName(*(char **)outSet);
     texParent = manager->getNamed(labelTable + 0x54, (void *)lbl_8055CE20);
     texEntry = (char *)outSet;

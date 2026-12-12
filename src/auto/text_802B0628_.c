@@ -455,7 +455,7 @@ void fn_802B111C(void *object) {
 __declspec(section ".data") extern void *gEntryList;
 #pragma use_lmw_stmw off
 /* Find an entry in gEntryList by case-insensitively matching name against its field at 0xa3c. */
-void *fn_802B1138(const char *name) {
+void *findMaterialEntryByName(const char *name) {
     int entryOffset;
     void *foundEntry;
     int index;
