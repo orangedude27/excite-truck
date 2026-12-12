@@ -43,8 +43,8 @@ extern void closeFileHandle(int *);
     #undef CloseLogFile
 }
 
-/* Forward a formatted message to the abnormal-end logger's sink with no panic prefix. */
-/* Format a message into the abnormal-end log with no panic prefix (the ordinary logging path; Abend_Panic passes the "PANIC: " prefix instead). */ void Abend_Log(const char *fmt, ...) {
+/* Format a message into the abnormal-end log with no panic prefix (the ordinary
+   logging path; Abend_Panic passes the "PANIC: " prefix instead). */ void Abend_Log(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
     writeAbendLogMessage(fmt, args, 0);
