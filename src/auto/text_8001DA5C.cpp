@@ -534,7 +534,7 @@ extern "C" void fn_8001E544(void* overlay) {
 extern char lbl_802FDC70[];
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void* fn_8001E5B0(void* object, s32 deleteFlag) {
+extern "C" void* destroyOverheatOverlay(void* object, s32 deleteFlag) {
     /* Destroys the owned object at +0x24, resets the vtable to lbl_802FDC70, and optionally frees this object. */
     class Entry {
     public:
