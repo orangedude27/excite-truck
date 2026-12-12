@@ -2613,7 +2613,7 @@ extern "C" void* fn_800EE4F0(void* self) {
 }
 /* Reset a RemoteSpeakerManager speaker slot: cancel its alarms and clear its
    state/flags and the 0x20-byte buffer at offset 9. */
-extern "C" void fn_800EE568(void *slot) {
+extern "C" void resetRemoteSpeaker(void *slot) {
     u8 *p = (u8 *)slot;
     p[2] = 0; p[3] = 0;
     OSCancelAlarm(p + 0x38);
@@ -2805,7 +2805,7 @@ void nw4hbm::snd::detail::RemoteSpeakerManager::Setup() {
         p = (u8*)this + 0x38;
         i = 0;
         do {
-            fn_800EE568(p);
+            resetRemoteSpeaker(p);
             i++;
             p += 0xA0;
         } while (i < 4);
@@ -2923,7 +2923,7 @@ extern "C" int Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqT
 
 extern "C" u64 OSGetTime(void);
 extern "C" void OSSetPeriodicAlarm(void*, u32, u32, u32, u32, u32, void*);
-extern "C" void fn_800EE568(void*);
+extern "C" void resetRemoteSpeaker(void*);
 extern "C" void fn_800EEBA8(void*, u64, u64);
 /* Cancel the OS alarm at offset 8 if active, then clear the active flag. */
 extern "C" void fn_800EEB64(u8 *alarmOwner) {

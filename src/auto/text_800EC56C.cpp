@@ -1568,7 +1568,7 @@ extern u8 lbl_80323790[];
 #pragma dont_inline on
 extern "C" void* fn_800EE4F0(void* self);
 
-extern "C" void fn_800EE568(void *slot);
+extern "C" void resetRemoteSpeaker(void *slot);
 
 
 extern "C" s32 WPADCanSendStreamData(s32);
@@ -1607,7 +1607,7 @@ void nw4hbm::snd::detail::RemoteSpeakerManager::Setup() {
         p = (u8*)this + 0x38;
         i = 0;
         do {
-            fn_800EE568(p);
+            resetRemoteSpeaker(p);
             i++;
             p += 0xA0;
         } while (i < 4);
@@ -1631,7 +1631,7 @@ void nw4hbm::snd::detail::RemoteSpeakerManager::Setup() {
 
 extern "C" u64 OSGetTime(void);
 extern "C" void OSSetPeriodicAlarm(void*, u32, u32, u32, u32, u32, void*);
-extern "C" void fn_800EE568(void*);
+extern "C" void resetRemoteSpeaker(void*);
 extern "C" void fn_800EEBA8(void*, u64, u64);
 
 extern "C" s32 AXRmtGetSamplesLeft(void);
