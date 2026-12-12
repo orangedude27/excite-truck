@@ -798,7 +798,7 @@ void selectTexture(int textureIndex) {
 
 #pragma use_lmw_stmw off
 extern int lbl_8055D070;
-/* Allocate and initialize a 0x18-byte texture descriptor with the given dimensions, format, mip count, texture id and creation flags. */ int fn_802CB2FC(int width, int height, int format, unsigned char mipCount, unsigned short texId, unsigned char createFlags) {
+/* Allocate and initialize a 0x18-byte texture descriptor with the given dimensions, format, mip count, texture id and creation flags. */ int createTextureResourceDesc(int width, int height, int format, unsigned char mipCount, unsigned short texId, unsigned char createFlags) {
     /* Allocate and initialize a 0x18-byte texture/entry record with the given fields and defaults. */
     unsigned char *desc = (unsigned char *)operatorNew(0x18, &lbl_8055D070);
     *(unsigned short *)(desc + 0) = width;
@@ -888,7 +888,7 @@ extern char rtargTextureName;
 extern unsigned short renderTargetTextureId;
 #pragma small_data off
 #pragma pop
-extern int fn_802CB2FC(int, int, int, unsigned char, unsigned short, unsigned char);
+extern int createTextureResourceDesc(int, int, int, unsigned char, unsigned short, unsigned char);
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
@@ -917,7 +917,7 @@ int createRenderTargetTexture(int width, int height, int unused, int flagsMask) 
     slot[17] = 0;
     slot[13] = 0xE;
     strcpy((char *)slot + 4, slotName);
-    slot[11] = fn_802CB2FC(width, height, 1, (unsigned char)mipCount, texId, createFlags);
+    slot[11] = createTextureResourceDesc(width, height, 1, (unsigned char)mipCount, texId, createFlags);
     slot[10] = createNamedTexture(slot[11], (int)&rtargTextureName, 1, 0, slot[13]);
     return ((char *)slot - (char *)textureSlots) / 0x4C;
 }
