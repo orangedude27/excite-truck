@@ -48,7 +48,7 @@ extern f32 QueryGroundHeightAtXZ(void *, f32, f32);
 extern s32 raycastGroundDown(Vec *, f32 *, s32, s32, s32, f32, f32);
 extern f32 fn_8026A520(s32);
 extern f32 lbl_8049A218[];
-extern f32 lbl_8055F52C;
+extern f32 cameraPitchLimit;
 extern f32 pitchCosScaleQuarter;
 extern f32 lbl_80563E30;
 extern f32 lbl_80563E38;
@@ -264,7 +264,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
     /* Pick the camera pitch to use now: when the attached object's sub-object
      * angle (sub+0x258C) is insignificant use the stored angle A (lbl_8055F534),
      * otherwise angle B (lbl_8055F530), and map it through fn_8026EAEC.  Also map
-     * the interpolated angle lbl_8055F528 + t*(lbl_8055F52C-lbl_8055F528) at
+     * the interpolated angle lbl_8055F528 + t*(cameraPitchLimit-lbl_8055F528) at
      * camera+0x13C.  A sub-object angle beyond half (0.5) sets an "elevated"
      * flag that biases the result back toward the stored value
      * (0.05/0.02-blended with the target at camera+0x194) or falls through to
@@ -291,7 +291,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
     pitch = fn_8026EAEC(storedAngle);
 
     blendBase = lbl_8055F528;
-    angleDelta = lbl_8055F52C - blendBase;
+    angleDelta = cameraPitchLimit - blendBase;
     blend = *(f32 *)((char *)camera + 0x13C);
     interpolatedPitch = fn_8026EAEC(blendBase + blend * angleDelta);
 
@@ -341,8 +341,8 @@ f32 scaleScalarByCameraPitch(void *object, f32 *scalar) {
     f32 value;
 
     value = selectCameraPitch(object);
-    if (value > lbl_8055F52C) {
-        denom = (f32)cos((double)(lbl_8055F52C * pitchCosScaleQuarter));
+    if (value > cameraPitchLimit) {
+        denom = (f32)cos((double)(cameraPitchLimit * pitchCosScaleQuarter));
         *scalar *= (f32)cos((double)(value * pitchCosScaleQuarter)) / denom;
     }
     return value;
