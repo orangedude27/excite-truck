@@ -54,7 +54,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 extern void getWindVector(float *);
 extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
-extern char *lbl_8033AC9C[5];
+extern char *sAnchorStyleNames[5];
 extern char lbl_8033AD08[];
 extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
@@ -138,17 +138,17 @@ void fn_801F4DD4(void *arg0, void *arg1) {
 #pragma scheduling on
 extern void *operatorNew(int, void *);
 extern char lbl_8033AC68[];
-extern char *lbl_8033AC9C[5];
+extern char *sAnchorStyleNames[5];
 extern char lbl_8033AD08[];
 extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
 extern void freeNewArrayBlock(int);
-/* Look up an anchor style name in lbl_8033AC9C (5 entries); return 1-based index on match, or 0 after logging "mesh: invalid anchor style %s". */
+/* Look up an anchor style name in sAnchorStyleNames (5 entries); return 1-based index on match, or 0 after logging "mesh: invalid anchor style %s". */
 int getAnchorStyleIndex(const char *styleName) {
     unsigned int index;
     index = 0;
     while (5 > index) {
-        if (stricmp(styleName, lbl_8033AC9C[index]) == 0) {
+        if (stricmp(styleName, sAnchorStyleNames[index]) == 0) {
             return index + 1;
         }
         index++;
