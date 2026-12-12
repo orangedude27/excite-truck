@@ -450,7 +450,7 @@ void **fn_802B2384(void *vec, void **__restrict pValue) {
 extern char lbl_8034A2E8[];
 extern char lbl_8055CDD8;
 extern void *operatorNew(int, const char *);
-extern void fn_802B2504(int *, int);
+extern void shuffleIntArray(int *, int);
 extern void *fn_802B2958(void *, void *);
 extern void **fn_802B2934(void *, void **__restrict);
 extern void fn_802B257C(void *);
@@ -493,7 +493,7 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
         *(int *)(p + 0x24) = val++;
         p += 0x20;
     } while (--i);
-    fn_802B2504((int *)((char *)arg0 + 8), 0x80);
+    shuffleIntArray((int *)((char *)arg0 + 8), 0x80);
     *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&lbl_8055CDD8, 1);
     *(char *)((char *)arg0 + 4) = *(char *)((char *)arg0 + 5);
     for (j = 0; (item = ((Obj *)arg1)->v22(j)) != 0; j++) {
@@ -519,7 +519,7 @@ int randomIntInRange(int, int, int);
 /* Shuffle an integer array in place (Fisher-Yates): swap each element except the
  * last with one drawn at random from the elements after it. `offset` walks the
  * array in bytes. */
-void fn_802B2504(int *dst, int count) {
+void shuffleIntArray(int *dst, int count) {
     int limit;
     int offset;
     int i;
