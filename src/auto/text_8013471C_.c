@@ -15,7 +15,7 @@ extern const char lbl_8032BC84[], lbl_8032BC94[], lbl_8032BCA0[];
 extern const char lbl_8032BD08[], lbl_8032BCC0[];
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getCurrentModeObject(void);
-  extern s32 fn_80134D54(void);
+  extern s32 getExtraAiLayoutUnits(void);
   extern f32 calcFallbackAiListLength(void);
   extern f32 getBaseAiListLength(void);
   extern s32 fn_801769A8(void);
@@ -446,7 +446,7 @@ f32 fn_80134D20(void) {
 }
   
 /* Report extra layout units: this build always answers 0; the config word read via fn_801769A8 is ignored. */
-s32 fn_80134D54(void) {
+s32 getExtraAiLayoutUnits(void) {
     fn_801769A8();
     return 0;
 }
@@ -455,19 +455,19 @@ s32 fn_80134D54(void) {
 #define AI_CAR_COUNT ((s32)aiCarCount)
 /* Layout steps of calcFallbackAiListLength / getBaseAiListLength; every one of them holds 4.0f in this build. */
 #define LAYOUT_BASE  lbl_80561304 /* the list's own share */
-#define LAYOUT_EXTRA lbl_80560108 /* per unit answered by fn_80134D54 */
+#define LAYOUT_EXTRA lbl_80560108 /* per unit answered by getExtraAiLayoutUnits */
 #define LAYOUT_PAIR  lbl_8056010C /* per pair of AI cars */
 
 #pragma dont_inline on
 /* Fallback list length for getAiListLength (taken when the physics command carries flag 0x100):
-   LAYOUT_BASE + LAYOUT_EXTRA * fn_80134D54() + LAYOUT_PAIR * ((carCount + 1) / 2), i.e. one
-   share for the list itself plus one for every pair of AI cars.  fn_80134D54 always answers 0,
+   LAYOUT_BASE + LAYOUT_EXTRA * getExtraAiLayoutUnits() + LAYOUT_PAIR * ((carCount + 1) / 2), i.e. one
+   share for the list itself plus one for every pair of AI cars.  getExtraAiLayoutUnits always answers 0,
    and the two integer->float conversions go through the 2^52 / 2^52+2^31 magic doubles. */
 f32 calcFallbackAiListLength(void) {
     unsigned long countPlusOne;
     s32 carPairs;
     f32 extra;
-    extra = (f32)((u32 (*)(void))fn_80134D54)();
+    extra = (f32)((u32 (*)(void))getExtraAiLayoutUnits)();
     countPlusOne = AI_CAR_COUNT + 1;
     carPairs = (s32)(((u32)countPlusOne >> 31) + countPlusOne) >> 1;
     return LAYOUT_BASE + (LAYOUT_EXTRA * extra) + ((f32)carPairs * LAYOUT_PAIR);
