@@ -15,7 +15,7 @@ extern "C" char lbl_803494A4[];
 extern "C" char lbl_803494B8[];
 extern "C" void clearTrackNoteFlags(void *);
 extern "C" int resetBackfireMan(void *);
-extern "C" void fn_8029BDB8(void *);
+extern "C" void clearTorchFireCount(void *);
 extern "C" void fn_80299504(void *);
 extern "C" void fn_802982A8(void *);
 extern "C" void fn_80299988(void);
@@ -290,7 +290,7 @@ extern "C" void destroyRaceEffects(void) {
 extern "C" void updateEffectSubsystems(void) {
     clearTrackNoteFlags(gEffectSystem);
     resetBackfireMan(gBackfireMan);
-    fn_8029BDB8(gTorchFireMan);
+    clearTorchFireCount(gTorchFireMan);
     if (gEffectDraw != 0) {
         fn_80299504(gEffectDraw);
     }
@@ -2614,7 +2614,7 @@ extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int fn_8029AEE8(void*);
 extern "C" int drawExhaustTorchMan(int);
-extern "C" void fn_8029BDB8(void *torchFireMan) {
+extern "C" void clearTorchFireCount(void *torchFireMan) {
     /* Clear the TorchFireMan's active fire-effect count (+0xA4) at the start of a frame. */
     *(int *)((char *)torchFireMan + 0xA4) = 0;
 }
