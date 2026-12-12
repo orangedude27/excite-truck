@@ -373,9 +373,9 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
 /* Set the one-shot career level-up flag when `selection` is 2, then refresh
  * the menu; the flag drives fn_8027EE88's unlock sound. */
 void fn_8027EE74(int selection) {
-    extern unsigned char lbl_8055F684;
+    extern unsigned char selectionMode2Flag;
     extern int fn_80236914(void);
-    *(signed char*)&lbl_8055F684 = (selection == 2);
+    *(signed char*)&selectionMode2Flag = (selection == 2);
     fn_80236914();
 }
 
@@ -400,12 +400,12 @@ struct CareerObj_8027EE88 {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" unsigned char lbl_8055F684, lbl_8055F685;
+extern "C" unsigned char selectionMode2Flag, lbl_8055F685;
 extern "C" const char lbl_80348078[];
 extern "C" void *fn_8027ED70(void);
 /* One-shot trigger to play the career level-up unlock sound. */
 extern "C" int fn_8027EE88(void) {
-    if (lbl_8055F685 == 0 && lbl_8055F684 != 0) {
+    if (lbl_8055F685 == 0 && selectionMode2Flag != 0) {
         lbl_8055F685 = 1;
         CareerObj_8027EE88 *careerObj = (CareerObj_8027EE88 *)fn_8027ED70();
         careerObj->f12(lbl_80348078);
@@ -508,7 +508,7 @@ extern "C" void fn_8027EEE4(int arg0) {
     desc[4] = d4;
     desc[0] = arr[index];
     desc[1] = (int)objects;
-    lbl_8055F684 = 0;
+    selectionMode2Flag = 0;
     lbl_8055F685 = 0;
     ((int (*)(void *, int, int, int))runDescriptorUiFlow)(desc, -999, -999, 1);
 }
@@ -2436,7 +2436,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
 
 extern int suppressUiKeySound();
 extern int fn_8025C204(int);
-extern unsigned char lbl_8055F684;
+extern unsigned char selectionMode2Flag;
 extern void *selectedEbiEntry;
 extern int gActiveUiListState;
 extern unsigned char sUiListStateVtable[];
@@ -2568,7 +2568,7 @@ extern "C" int activateSelectedEbiEntry(void) {
         virtual int next();
     };
     int value, result;
-    if (lbl_8055F684 != 0 && selectedEbiEntry != 0) {
+    if (selectionMode2Flag != 0 && selectedEbiEntry != 0) {
         Object *obj = *(Object **)((char *)selectedEbiEntry + 0x60);
         value = obj->next();
         obj = *(Object **)((char *)selectedEbiEntry + 0x60);
@@ -4190,7 +4190,7 @@ extern "C" void fn_80286A34(void *arg0) {
                     requestFade(-1);
             }
         }
-        if (lbl_8055F684 != 0) {
+        if (selectionMode2Flag != 0) {
             float dt = getFrameDeltaTime();
             Span *p = *(Span **)(self + 0x20);
             int lo = p->getCurrent();
