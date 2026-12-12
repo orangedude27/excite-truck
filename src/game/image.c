@@ -74,8 +74,9 @@ int gxGetImageHeight(void* image) {
 }
 
 #pragma dont_inline on
-/* Return nonzero if point (x, y) lies within the image bounds: 0 <= x < width and 0 <= y < height. */ int gxIsPointInsideImage(int image, int x, int y) {
-    /* Return nonzero if (x,y) lies within the image bounds (0 <= x < width, 0 <= y < height). */
+/* Return nonzero when point (x, y) lies inside the image's bounds
+ * (0 <= x < width, 0 <= y < height); a null image handle is never inside. */
+int gxIsPointInsideImage(int image, int x, int y) {
     int inside;
 
     if (image != 0) {
