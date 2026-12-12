@@ -1227,14 +1227,14 @@ extern "C" void updateRingFires(void *ringFireSet) {
 
 extern "C" int Abend_Panic(const char *, ...);
 /* Adds a ring-fire entry at slot index (count at +0x138, stride 0x9C), initializing it via initRingFire; warns and returns the previous count if the limit (2) is exceeded. */
-extern "C" unsigned int addRingFire(void *self, unsigned int arg, float value) {
-    if (*(int *)((char *)self + 0x138) >= 2) {
+/* Appends a ring-fire entry: aborts ("fire: exceeded ring fire limit") when the set already holds 2 entries, initializes the slot at count*0x9C via initRingFire, bumps the count and returns the old index. */ extern "C" unsigned int addRingFire(void *ringFires, unsigned int matrix, float scale) {
+    if (*(int *)((char *)ringFires + 0x138) >= 2) {
         Abend_Panic(lbl_803494D0);
     }
-    initRingFire(self, (char *)self + *(unsigned int *)((char *)self + 0x138) * 0x9C, arg, value);
-    unsigned int count = *(unsigned int *)((char *)self + 0x138);
-    *(unsigned int *)((char *)self + 0x138) = count + 1;
-    return count;
+    initRingFire(ringFires, (char *)ringFires + *(unsigned int *)((char *)ringFires + 0x138) * 0x9C, matrix, scale);
+    unsigned int slot = *(unsigned int *)((char *)ringFires + 0x138);
+    *(unsigned int *)((char *)ringFires + 0x138) = slot + 1;
+    return slot;
 }
 
 extern "C" double cos(double);
