@@ -31,7 +31,7 @@ extern void DrawList_loadMatrix(s32);
 extern void setCameraProjection(f32, f32, f32);
 /* Initialize the rendering/UI subsystem: set up a default transform matrix, create its context, and run dependent init routines. */
 void fn_80230090(void) {
-    extern s32 lbl_8055F028;
+    extern s32 sUIContext;
     extern f32 lbl_80563610, lbl_80563614;
     extern s32 fn_80129C64(s32);
     extern void fn_8022EB90(void);
@@ -49,7 +49,7 @@ void fn_80230090(void) {
     transform[3]=lbl_80563614; transform[4]=lbl_80563610; transform[5]=lbl_80563614;
     transform[6]=lbl_80563614; transform[7]=lbl_80563614; transform[8]=lbl_80563610;
     transform[9]=lbl_80563614; transform[10]=lbl_80563614; transform[11]=lbl_80563614;
-    lbl_8055F028=uiContextNewFromTransform(transform,lbl_80563610);
+    sUIContext=uiContextNewFromTransform(transform,lbl_80563610);
     pushUIContext(); fn_802321D8(); fn_8022F248(); fn_8023509C();
     fn_802365D8(); fn_80236728();
 }
@@ -60,7 +60,7 @@ void shutdownUIRenderer(void) {
        started flag, then flush the art, background-quad and font caches. */
 #define FreeCurrentUINode   popUIContext
 #define ReleaseUIContext    fn_8022EB30
-#define gUIContext          lbl_8055F028
+#define gUIContext          sUIContext
 #define ClearUiAnimeStarted fn_80236774
 #define FlushArtList        fn_802350BC
 #define FreeBackgroundQuads fn_8022F294
