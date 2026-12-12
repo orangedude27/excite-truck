@@ -212,7 +212,7 @@ void MSingle_RefreshDrivers(void) {
         fn_802411D0(driverIndex, &vehicleId, &overrideValue, &league);
         fn_80137C84(league, driverIndex);
         resetPlayerDriver(driverIndex);
-        fn_80016970(driverIndex, driverId, vehicleId, overrideValue);
+        applyDriverSelection(driverIndex, driverId, vehicleId, overrideValue);
     }
 }
 
@@ -294,7 +294,7 @@ extern u8 lbl_8055F291;
             resetFlag = lbl_8055F291;
             getCurrentIdentSlot();
             fn_800169F8(getIdentSlotName(), 0);
-            fn_80016970(0, driverId, vehicleParam, trackParam);
+            applyDriverSelection(0, driverId, vehicleParam, trackParam);
             MSingle_DoEvent(cupIndex, eventIndex, (s32)resultBuffer, mirrorMode, resetFlag);
             fn_80137C80(0);
         }

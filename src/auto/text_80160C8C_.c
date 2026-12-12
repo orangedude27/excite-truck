@@ -1329,7 +1329,7 @@ extern void *fn_800165DC(s32);
 extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
 extern s32 fn_800169F8(s32);
-extern s32 fn_80016970(s32, s32, s32, s32);
+extern s32 applyDriverSelection(s32, s32, s32, s32);
 extern s32 fn_8001EFC8(void);
 extern s32 fn_80137C78(s32);
 extern s32 fn_80137C80(s32);
@@ -1391,7 +1391,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     }
     getCurrentIdentSlot();
     ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), 0);
-    fn_80016970(0, (s32)manager, (s32)item, selection);
+    applyDriverSelection(0, (s32)manager, (s32)item, selection);
     lbl_8055A0BC = arg0;
     lbl_8055A0C0 = fn_801615B4(arg0);
     fn_8023BEC4(value, &pad[0]);

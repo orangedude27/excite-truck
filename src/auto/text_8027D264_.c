@@ -850,7 +850,7 @@ test:
 extern void *getCarDef(int arg0);
 extern void *getVehicleByIndex(void *arg0);
 extern void *getVehicleByNumber(int arg0);
-extern void fn_80016970(int arg0, int arg1, int arg2, int arg3);
+extern void applyDriverSelection(int arg0, int arg1, int arg2, int arg3);
 extern int getCurrentIdentSlot(void);
 extern void getIdentSlotName(void);
 extern void fn_800169F8(int arg0);
@@ -974,7 +974,7 @@ int __repair_phase_bab1;
       a194CC = fn_800194CC();
       a19604old = fn_80019604();
       fn_802840F8();
-      fn_80016970(0, spE8, sp10, spC);
+      applyDriverSelection(0, spE8, sp10, spC);
       getCurrentIdentSlot();
       ((void (*)(int, int)) fn_800169F8)(((int (*)(void)) getIdentSlotName)(), 0);
       ((void (*)(int, int)) fn_80137C84)(((int (*)(void)) getInputNibble)(), 0);

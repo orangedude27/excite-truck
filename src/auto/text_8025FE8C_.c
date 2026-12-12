@@ -144,7 +144,7 @@ extern void *lbl_8055F3E4;
 extern u8 lbl_8055F3E8;
 extern "C" void *getVehicleByNumber(void *);
 extern "C" void isUnlockableWithinLimits(void *);
-extern "C" void fn_80016970(s32, s32, s32, s32);
+extern "C" void applyDriverSelection(s32, s32, s32, s32);
 extern "C" s32 getCurrentIdentSlot(void);
 extern "C" void *getIdentSlotName(s32);
 extern "C" void fn_800169F8(const char *, s32);
@@ -232,7 +232,7 @@ closeWidgets:
         }
     }
     #pragma cplusplus reset
-    fn_80016970(0, firstVal, localC, local8);
+    applyDriverSelection(0, firstVal, localC, local8);
     fn_800169F8((const char *)getIdentSlotName(getCurrentIdentSlot()), 0);
     fn_80137C84(getInputNibble(), 0);
     {
