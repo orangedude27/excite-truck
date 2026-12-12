@@ -30,7 +30,7 @@ extern void DrawList_beginFrame(void);
 extern void DrawList_loadMatrix(s32);
 extern void setCameraProjection(f32, f32, f32);
 /* Initialize the rendering/UI subsystem: set up a default transform matrix, create its context, and run dependent init routines. */
-void fn_80230090(void) {
+void initUIRenderer(void) {
     extern s32 sUIContext;
     extern f32 lbl_80563610, lbl_80563614;
     extern s32 fn_80129C64(s32);
@@ -55,7 +55,7 @@ void fn_80230090(void) {
 }
 
 void shutdownUIRenderer(void) {
-    /* Shut down the rendering/UI subsystem built by fn_80230090: drop the
+    /* Shut down the rendering/UI subsystem built by initUIRenderer: drop the
        current UI node, return the UIContext to its pool, clear the uiAnime
        started flag, then flush the art, background-quad and font caches. */
 #define FreeCurrentUINode   popUIContext
