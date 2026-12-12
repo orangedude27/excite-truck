@@ -4581,7 +4581,7 @@ extern "C" s32 WPADProbe(s32, void *);
 /* HomeButton setup for one remote: swap in the connect sampling callback, and
  * when WPADProbe reports a connected remote also install the extension callback
  * and mark it connected; a missing remote clears the connected flag. */
-extern "C" void homeButtonSetupRemote(void *controller) {
+/* HomeButton setup for one remote: install the connect sampling callback, then probe — a connected remote gets the extension sampling callback and its connected flag set; a disconnected one clears that flag. */ extern "C" void homeButtonSetupRemote(void *controller) {
     homebutton::Controller *self = (homebutton::Controller *)controller;
     s32 deviceType;
     s32 probeResult;
