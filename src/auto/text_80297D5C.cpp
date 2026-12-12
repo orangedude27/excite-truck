@@ -2087,7 +2087,7 @@ extern "C" void updateRaceEffectSlot(void* manager, int index, void* pose) {
     }
 }
 
-extern "C" void fn_8029B138(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5) {
+extern "C" void getBackfireTileUV(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5) {
     /* Compute backfire texture quad UV bounds for tile arg1 from cached grid size/step at +0x1EC/+0x1F0/+0x1F8. */
     float minU;
     float minV;
@@ -2135,7 +2135,7 @@ extern "C" void initBackfireTextures(void* torches) {
     *(int*)(self + 0x1F4) = 0x10 - (shift << 1);
 }
 
-extern "C" void fn_8029B138(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5);
+extern "C" void getBackfireTileUV(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5);
 extern "C" void fn_802C8E00(int, int, float, float, float, float, float);
 #pragma push
 #pragma processor 750
@@ -2167,7 +2167,7 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
   float cz;
   float cx;
   float temp;
-  fn_8029B138(arg0, arg2, &sp14, &sp10, &spC, &sp8);
+  getBackfireTileUV(arg0, arg2, &sp14, &sp10, &spC, &sp8);
   temp = -f;
   neg = temp;
   cx = c[0];
@@ -2223,7 +2223,7 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   float c2;
   float temp;
   float temp2;
-  fn_8029B138(arg0, arg2, &sp14, &sp10, &spC, &sp8);
+  getBackfireTileUV(arg0, arg2, &sp14, &sp10, &spC, &sp8);
   temp = -f;
   neg = temp;
   a = p[6];
