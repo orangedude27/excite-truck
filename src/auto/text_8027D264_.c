@@ -252,7 +252,7 @@ int fn_8027D6BC(int object, int deleteFlag) {
 }
 
 #pragma cplusplus on
-extern "C" void getTrackDisplayName(void *__restrict arg0) {
+extern "C" void getTrackDisplayName(void *__restrict selection) {
 #define getEntry getContestSlotEntry
 #define getRecord getEveRecord
 #define localize getEventDisplayName
@@ -269,7 +269,7 @@ extern "C" void getTrackDisplayName(void *__restrict arg0) {
         virtual int getKey(int key);
     };
     struct SelectArgs { unsigned char pad[0xC]; int id; };
-    int id = ((struct SelectArgs *)arg0)->id;
+    int id = ((struct SelectArgs *)selection)->id;
     void *entry = getEntry(id);
     void *props = *(void **)((char *)entry + 0x20);
     if (((PropertyBag *)props)->hasKey((int)&kTrackFlagKey) != 0) {
