@@ -576,15 +576,24 @@ extern "C" int findContestEntryByName(int* eventIndex, int* subIndex, const char
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Look up an event/menu entry by name: scan the registered event records (name at +0x28) case-insensitively, store the matched index and sub-index 0, and return whether a match was found. */
+/* Look up an event/menu entry by name: scan the registered event records (menu name at +0x28)
+   case-insensitively, store the matched event index and sub-index 0, and return whether a
+   match was found. */
 int findEventByName(int* eventIndex, int* subIndex, const char* name) {
+    /* One event record of the event table; only the fields this lookup reads are named. */
+    struct EventRecord {
+        int index;        /* +0x00: its index in the table */
+        int league;       /* +0x04: the table's "league" element */
+        char track[0x20]; /* +0x08: the event's track name */
+        char name[0x5C];  /* +0x28: the event's menu name, matched case-insensitively */
+    };
     int found = 0;
-    int i;
+    int eventId;
 
-    for (i = 0; i < getEveRecordCount(); i++) {
-        u8* eventRecord = getEveRecord(i);
-        if (stricmp((const char*)(eventRecord + 0x28), name) == 0) {
-            *eventIndex = i;
+    for (eventId = 0; eventId < getEveRecordCount(); eventId++) {
+        struct EventRecord *event = (struct EventRecord *)getEveRecord(eventId);
+        if (stricmp(event->name, name) == 0) {
+            *eventIndex = eventId;
             *subIndex = 0;
             found = 1;
             break;
