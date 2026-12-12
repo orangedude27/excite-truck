@@ -600,7 +600,7 @@ void fn_801BE400(int index, float *m, float scale)
 void fn_801BEAEC(int slot, int entry, void *out) {
     float *p;
     float x, y, z;
-    p = (float *)(slot * 0x1F0 + csList);
+    p = (float *)(slot * 0x1F0 + lbl_8055E798); /* csList */
     p = (float *)((char *)p + entry * 0x10);
     z = p[18];
     y = p[17];
