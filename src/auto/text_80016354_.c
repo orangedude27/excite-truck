@@ -169,8 +169,9 @@ void *fn_800165DC(int id) {
     return (void *)getVehicleByIndex(*(int *)((char *)findCarDefById(id) + 0x4C));
 }
 
+/* Count the vehicle-info entries in the dynamic table gVehicleInfoList (0xA8-byte
+ * stride) whose name at +0x2C matches `name` case-insensitively. */
 int countVehiclesByName(const char *name) {
-    /* Count entries in gVehicleInfoList (0xA8-byte stride) whose name at +0x2C matches (case-insensitive). */
     int offset = 0, count = 0, i = 0;
     while (i < (int)gVehicleInfoCount) {
         if (stricmp((const char *)(gVehicleInfoList + offset + 0x2C), name) == 0)
