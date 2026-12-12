@@ -19993,7 +19993,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void* self, s32 dele
 }
 
 extern "C" void fn_800C7774(unsigned char *);
-extern "C" void fn_800C790C(void *);
+extern "C" void parseQuotedFieldTable(void *);
 extern "C" void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *);
 extern "C" s32 fn_800D53FC(void *, void *, const char *);
 extern "C" void *fn_800D6EEC(void *);
@@ -20012,7 +20012,7 @@ void fn_800C6CE8(void *arg0)
   p[0x8d] = 0;
   temp = (unsigned char *) arg0;
   fn_800C7774(temp);
-  fn_800C790C(arg0);
+  parseQuotedFieldTable(arg0);
   acc = MEMAllocFromAllocator(lbl_80559708, 0xb0);
   if (acc != 0)
   {
@@ -23330,7 +23330,7 @@ extern "C" void fn_800C7774(u8 *self)
     *(s32 *)(self + 8) = count;
     *(s32 *)(self + 0xC) = count * 3;
 }
-extern "C" void fn_800C790C(void *arg0) {
+extern "C" void parseQuotedFieldTable(void *arg0) {
     /* Parse a quoted UTF-16 string in place and store pointers to each quoted field
      * into a 7-column by 6-row table embedded in the context object. */
     struct Context {
