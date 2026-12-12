@@ -5837,7 +5837,7 @@ extern void fn_80125098(void *);
  * there -- fftInverseRadix4Core hands it the int `mode` and still matches. */
 extern void fn_80121400(s32, s32 *, f32 *);
 extern void reorderFFT32Result(void *);
-extern void fn_80121BF4(void *);
+extern void reorderFFT16Result(void *);
 extern void fftInverseFixed8(void *);
 extern void fn_80122518(s32, u8 *, void *);
 /* Run one inverse radix-4 complex FFT stage over count floats, recursing or using fixed-size butterflies, then permute into natural order. */ void fftInverseRadix4Core(register s32 count, register void *data, register s32 bitReverseTable, register s32 twiddleLen, register void *twiddles) {
@@ -5880,7 +5880,7 @@ extern void fn_80122518(s32, u8 *, void *);
             reorderFFT32Result(data);
         } else {
             fn_80124AD8(data, twiddles);
-            fn_80121BF4(data);
+            reorderFFT16Result(data);
         }
     } else {
         if (count == 8) {
@@ -6151,7 +6151,7 @@ void fn_80121BB0(void *arg0) {
 }
 
 /* Reorder 16 floats at arg0+0x08..0x3C: permute the 8 (re,im) pairs by index 6,2,4,0,5,1,3. */
-void fn_80121BF4(void *arg0) {
+void reorderFFT16Result(void *arg0) {
     f32 temp_8, temp_C, temp_10, temp_14, temp_18, temp_1C;
     f32 temp_20, temp_24, temp_28, temp_2C, temp_30, temp_34;
     f32 temp_38, temp_3C;
