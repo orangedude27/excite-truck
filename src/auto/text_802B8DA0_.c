@@ -34,7 +34,7 @@ typedef struct RenderNode { RenderBatch *batches; int count; int type; u8 enable
 typedef struct RenderEntry { void *name; int state; int kind; RenderNode *nodes; } RenderEntry;
 typedef struct RenderList { RenderEntry **items; int count; } RenderList;
 typedef struct RenderMatrix { int words[8]; } RenderMatrix;
-/* Pool of 0x44-byte tree-shadow-list entries ("treeshdwlst", global lbl_8055FA7C),
+/* Pool of 0x44-byte tree-shadow-list entries ("treeshdwlst", global gTreeShadowListPool),
  * allocated by createTreeShadowListPool and destroyed by destroyTreeShadowListPool. */
 typedef struct TreeShadowListPool {
     int items;     /* 0x00: base of 0x44-byte entry array */
@@ -90,7 +90,7 @@ extern char lbl_8034AA1C[];
 extern void fn_802B8AE0(void *, void *);
 extern void fn_802B9CF4(void *);
 extern void *fn_802B9C9C(void *, s32);
-extern void *lbl_8055FA7C;
+extern void *gTreeShadowListPool;
 extern char sRenderEntryList[];
 extern int lbl_8055FA6C, lbl_8055FA70;
 extern void *lbl_8055FA74;
@@ -847,7 +847,7 @@ void fn_802B9B68(void) {
         manager->index = 0;
     }
     lbl_8055FA74 = manager;
-    lbl_8055FA7C = 0;
+    gTreeShadowListPool = 0;
     lbl_8055FA78 = 0;
 }
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
@@ -882,7 +882,7 @@ void fn_802B9D08(void) {
     register int offset;
     register long i;
     base = lbl_804BFFE8;
-    destroyTreeShadowListPool(&lbl_8055FA7C);
+    destroyTreeShadowListPool(&gTreeShadowListPool);
     destroyRoadObjectPool(&lbl_8055FA78);
     list = (void **)(base + 0x0C);
     i = 0;
@@ -1354,8 +1354,8 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     int index;
     int state;
     char *name;
-    result = *(char **)lbl_8055FA7C + (*(int *)((char *)lbl_8055FA7C+4))*0x44;
-    ++*(int *)((char *)lbl_8055FA7C+4);
+    result = *(char **)gTreeShadowListPool + (*(int *)((char *)gTreeShadowListPool+4))*0x44;
+    ++*(int *)((char *)gTreeShadowListPool+4);
     fn_801602B0(a); fn_801602B0(b); fn_801602B0(c); fn_801602B0(d);
     value.bits = ((Object *)arg0)->value(&lbl_8055CF04);
     fn_80160BA0(d,&value,scale);
@@ -1538,7 +1538,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     long extra;
     register float angle;
     register float k;
-    TreeShadowListPool *pool = (TreeShadowListPool *)lbl_8055FA7C;
+    TreeShadowListPool *pool = (TreeShadowListPool *)gTreeShadowListPool;
     result = (char *)pool->items + pool->usedCount++ * 0x44;
     fn_801602B0(a); fn_801602B0(b); fn_801602B0(c);
     fn_8016029C(b, arg1 + 0x18);
@@ -1638,7 +1638,7 @@ extern "C" void createTreeShadowListPool(s32 entryCount) {
         *(s32 *)((char *)pool + 4) = 0;
         *(void **)((char *)pool + 0xC) = items;
     }
-    lbl_8055FA7C = pool;
+    gTreeShadowListPool = pool;
 }
 #pragma cplusplus reset
 
