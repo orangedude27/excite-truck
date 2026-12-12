@@ -34,7 +34,7 @@ void fn_801EA1FC(void) {
 }
 
 #pragma processor 750
-void fn_801EA210(s32 playerIndex, f32 fov) {
+void refreshCameraProjection(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
     /* Refresh the projection/view parameters: when the camera/scene mode flag is
      * clear, use this player's stored near/far planes and the supplied FOV; when
@@ -133,11 +133,11 @@ void fn_801EA404(s32 arg0, s32 arg1) {
     /* Save the current entity's progress, reset/update scene state, then
        restore progress and advance the scene with the given parameter. */
     f32 savedProgress = fn_801E8738(-1);
-    fn_801EA210(-1, savedProgress);
+    refreshCameraProjection(-1, savedProgress);
     fn_801FC904();
     fn_801EA28C(-1, savedProgress);
     drawWeatherLayer();
-    fn_801EA210(-1, savedProgress);
+    refreshCameraProjection(-1, savedProgress);
     fn_801FC908(arg1);
 }
 
@@ -152,6 +152,6 @@ char isFixedViewMode(void) {
 void fn_801EA478(s32 playerIndex) {
     /* Reads this player's current progress value (left in f1) and updates the scene state with it. */
     f32 progress = fn_801E8738(playerIndex);
-    fn_801EA210(playerIndex, progress);
+    refreshCameraProjection(playerIndex, progress);
 }
 
