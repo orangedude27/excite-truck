@@ -4437,7 +4437,6 @@ extern "C" void BonusGroup_updateSlotValue(ArrayTracker *group, s32 slot, f32 va
 }
 
 #pragma use_lmw_stmw off
-/* Dispatch a three-argument event to each child entry in this container when it is active. */
 /* ArrayTracker's tracker-interface slot 0x24: while the group takes part in scoring, hand this three-integer bonus event to every tracker it owns through the same slot. */ extern "C" void broadcastEventToChildren(Unk801577F0V* container, s32 eventValue, s32 eventParam, s32 eventExtra) {
     struct Dummy {
         virtual void v0();
