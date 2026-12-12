@@ -771,7 +771,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
 }
 #pragma pop
 
-long fn_8017873C(long *buffer, long tag, long data, long length, long arg4) {
+long appendTaggedRecord(long *buffer, long tag, long data, long length, long arg4) {
     /* Append a tagged payload to a growable buffer if there is space. */
     if ((unsigned long)(length + *buffer + 1) < 0x1000) {
         long result;
@@ -1690,7 +1690,7 @@ char fn_801796C4(void) {
 #pragma dont_inline on
 long appendEventRecord(long eventType, long payload, long size) {
     /* Append a tagged EFX event record (type + payload) to this event-log buffer; returns the offset used. */
-    #define AppendEvent fn_8017873C /* appends a tagged payload to a growable event buffer */
+    #define AppendEvent appendTaggedRecord /* appends a tagged payload to a growable event buffer */
     #define sEventBuffer lbl_80430870 /* EFX event-log buffer */
     return AppendEvent((long*)&sEventBuffer, eventType, payload, size, eventType);
     #undef sEventBuffer
@@ -1700,7 +1700,7 @@ long appendEventRecord(long eventType, long payload, long size) {
 extern int lbl_80431874[];
 long fn_801796EC(long eventType, long payload, long size) {
     /* Append a tagged EFX event record (type + payload) to the primary event-log buffer; returns the offset used. */
-    #define AppendEvent fn_8017873C /* appends a tagged payload to a growable event buffer */
+    #define AppendEvent appendTaggedRecord /* appends a tagged payload to a growable event buffer */
     #define sEventBuffer lbl_80431874 /* primary EFX event-log buffer */
     return AppendEvent((long*)&sEventBuffer, eventType, payload, size, eventType);
     #undef sEventBuffer
@@ -1978,7 +1978,7 @@ extern unsigned char lbl_8055A304;
 extern long operatorNew(long, void *);
 extern long constructNetCar(void);
 extern unsigned char lbl_8055E45E;
-extern long fn_8017873C(long *, long, long, long, long);
+extern long appendTaggedRecord(long *, long, long, long, long);
 extern long lbl_80430850[];
 extern long fn_80178C1C(long *);
 extern float animLerpScale;
