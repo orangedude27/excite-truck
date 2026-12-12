@@ -378,7 +378,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 
 #pragma dont_inline reset
 
-void runUiFrame(void) {
+/* Runs one UI frame: advance delta time, run the frame callback, poll input, update all UI groups, then render if the UI frame state was unchanged and no fade is active. */ void runUiFrame(void) {
     /* Run one UI frame: process input, update active UI, and render if the frame state is unchanged. */
     s32 savedFrameState = sUiFrameState;
     updateFrameDeltaTime();
