@@ -18,7 +18,7 @@ extern void *sPrimaryUiGroup;
 extern s32 sUiFrameState;
 extern u32 lbl_8055EF7C;
 extern u32 lbl_8055EF8C;
-extern void (*lbl_8055EF90)(void);
+extern void (*sUiFrameCallback)(void);
 extern u8 lbl_8055EF70;
 extern u8 lbl_8055F024;
 extern u32 sWindowGroupTable[16];
@@ -382,7 +382,7 @@ void runUiFrame(void) {
     /* Run one UI frame: process input, update active UI, and render if the frame state is unchanged. */
     s32 savedFrameState = sUiFrameState;
     updateFrameDeltaTime();
-    if (lbl_8055EF90 != NULL) lbl_8055EF90();
+    if (sUiFrameCallback != NULL) sUiFrameCallback();
     processUiInput();
     if (sPrimaryUiGroup != 0) initPadStates();
     updateAllUiGroups(0);
@@ -428,7 +428,7 @@ void fn_80216710(void) {
     }
     lbl_8055EF7C = 0;
     lbl_8055EF8C = 0;
-    lbl_8055EF90 = 0;
+    sUiFrameCallback = 0;
 }
 void fn_8021676C(void) {
     /* Intentional no-op: empty callback/placeholder, touches no state. */
