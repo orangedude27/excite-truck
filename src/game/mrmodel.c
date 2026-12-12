@@ -1776,15 +1776,17 @@ void fn_802C7758(void) {
     fn_802D0610(0);
 }
 
-/* Copies six float fields (offsets 0x2C-0x40) from a model entry to output parameters. */
-/* Read the six bounding-box floats at +0x2C..+0x40 of the model instance's data into the six output pointers. */ void MRModel_GetBoundingBox(void *modelId, f32 *bound0, f32 *bound1, f32 *bound2, f32 *bound3, f32 *bound4, f32 *bound5) {
+/* Read the model instance's bounding box: copy the six floats at +0x2C..+0x40 of the
+   instance's group list into the six output pointers (min/max per axis). The group-list
+   pointer is reloaded per field, matching the target. */
+void MRModel_GetBoundingBox(void *modelId, f32 *minX, f32 *maxX, f32 *minY, f32 *maxY, f32 *minZ, f32 *maxZ) {
     void *entry = MRModel_GetInstance((int)modelId);
-    *bound0 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x2C);
-    *bound1 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x30);
-    *bound2 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x34);
-    *bound3 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x38);
-    *bound4 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x3C);
-    *bound5 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x40);
+    *minX = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x2C);
+    *maxX = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x30);
+    *minY = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x34);
+    *maxY = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x38);
+    *minZ = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x3C);
+    *maxZ = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x40);
 }
 
 #pragma dont_inline MRModel_GetBoundingBox
