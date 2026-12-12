@@ -581,26 +581,17 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
     return isValid;
 }
 
-/* OpenCheckRst0 - open `name` through the engine file API (src/game/file.c) and make sure the
- * file behind that name is really the one it claims to be: read its 0x34-byte RST0 header into
- * headerBuffer, byte-swap it and check it against the name and the size the file API reports
- * for the open file (readAndValidateRst0Header).  A file whose header does not check out is closed again and
- * handed back as -1; otherwise the handle comes back still open with its header in hand. */
+/* Open `name` through the engine file API and make sure the file behind that name is
+ * really the one it claims to be: read its 0x34-byte RST0 header into headerBuffer,
+ * byte-swap it and check it against the name and the size the file API reports for the
+ * open file.  A file whose header does not check out is closed again and handed back
+ * as -1; otherwise the handle comes back still open with its header in hand. */
 extern "C" s32 openCheckedRst0File(const char *name, void *headerBuffer) {
-    /* The engine file API, as this open-check-and-maybe-close sequence uses it. */
-    #define File_open       FileLookup  /* open `name`: file handle, or -1 */
-    #define File_size       getFileSize  /* size of the file the handle has open */
-    #define File_close      closeFileHandle  /* close it; the handle goes back to -1 */
-    #define Rst0_readHeader readAndValidateRst0Header  /* read the RST0 header and validate it */
-    s32 handle = ((s32 (*)(const char *))File_open)(name);
-    if (handle != -1 && Rst0_readHeader(handle, (s32)headerBuffer, (s32)name, ((s32 (*)(s32))File_size)(handle)) == 0) {
-        File_close(&handle);
+    s32 handle = ((s32 (*)(const char *))FileLookup)(name);
+    if (handle != -1 && readAndValidateRst0Header(handle, (s32)headerBuffer, (s32)name, ((s32 (*)(s32))getFileSize)(handle)) == 0) {
+        closeFileHandle(&handle);
         handle = -1;
     }
-    #undef File_open
-    #undef File_size
-    #undef File_close
-    #undef Rst0_readHeader
     return handle;
 }
 
