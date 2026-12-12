@@ -34,7 +34,7 @@ extern void fn_801B537C(void*);
 extern s32 handleReplayCollisionEvent(void*);
 extern void fn_801B3C64(void*);
 extern void* destroyCollisionSoundManager(void*, s32);
-extern void fn_801B42D0(void*);
+extern void initSoundSlotPool(void*);
 extern s32 lbl_8055E6C0;
 extern u8 lbl_80335D3C[];
 extern s32 operatorNew(s32, void*);
@@ -72,7 +72,7 @@ typedef struct SoundPoolEntry { s32 a; s32 group; f32 c; } SoundPoolEntry;
 typedef struct SoundPoolGroup { SoundPoolEntry* p; s32 n; s32 z; } SoundPoolGroup;
 
 /* One of the 16 sound slots the manager at lbl_8055E6C0 keeps at +0x2FC (its ring
-   index is at +0x5BC).  fn_801B42D0 builds the slot's Sound3D on the two vectors
+   index is at +0x5BC).  initSoundSlotPool builds the slot's Sound3D on the two vectors
    and fn_801B3E24 fills in what it is playing: the object, that object's pair key
    and the game time it was started at (lbl_80562650 = never). */
 typedef struct SoundSlot801B3DC0 {
@@ -508,7 +508,7 @@ void *fn_801B3B70(void *self) {
     fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, destroyCollisionSoundSlot, 0x2C, 0x10);
     buildSoundPools(self);
     fn_801B4204(self);
-    fn_801B42D0(self);
+    initSoundSlotPool(self);
     return self;
 }
 #pragma scheduling reset
@@ -779,7 +779,7 @@ void fn_801B4204(void *arg0) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Initialize 16 sound/slot entries at +0x2FC and clear the count at +0x5BC. */
-void fn_801B42D0(void *owner) {
+void initSoundSlotPool(void *owner) {
     u8 *entry = (u8 *)owner + 0x2FC;
     void *context = *(void **)sSoundTable;
     f64 initialValue = lbl_80562650;
