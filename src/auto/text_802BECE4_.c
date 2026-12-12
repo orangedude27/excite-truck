@@ -31,7 +31,7 @@ extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
 extern float lbl_80564D80, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
-extern float lbl_80564D90, lbl_80564D94;
+extern float lbl_80564D90, sWaveRateRange;
 extern void releaseTextureRef(int);
 extern char lbl_8034AE20[];
 typedef unsigned int u32;
@@ -147,7 +147,7 @@ float getWaterWaveRate(void) {
     limit = lbl_80564D80;
     limit = limit < value ? limit : value;
     limit = limit > lbl_80564D90 ? limit : lbl_80564D90;
-    result = limit * lbl_80564D94;
+    result = limit * sWaveRateRange;
     return sWaveRateBase + result;
 }
 #pragma dont_inline reset
@@ -1457,4 +1457,4 @@ extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
 extern float lbl_80564D80, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
-extern float lbl_80564D90, lbl_80564D94;
+extern float lbl_80564D90, sWaveRateRange;
