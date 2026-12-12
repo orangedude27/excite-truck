@@ -216,17 +216,17 @@ extern "C" void createLocalPlayerCar(void) {
 }
 #pragma cplusplus reset
 
+/* Allocate a 0x46500-byte replay-packet buffer for every player and log the total KB allocated. */
 void allocReplayBuffers(void) {
-    /* Allocate a 0x46500-byte replay-packet buffer per player (fn_80137C74) and log total KB allocated. */
     s32 playerCount = fn_80137C74();
-    s32 *slot = (s32 *)lbl_804349B0;
-    s32 i = 0;
-    while (i < playerCount) {
-        *slot = operatorNewArray(0x46500, lbl_80332E94);
-        slot++;
-        i++;
+    s32 *bufferSlot = (s32 *)sReplayPktBuffers;
+    s32 player = 0;
+    while (player < playerCount) {
+        *bufferSlot = operatorNewArray(0x46500, sReplayPktAllocName);
+        bufferSlot++;
+        player++;
     }
-    Abend_Log(lbl_80332EA0, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
+    Abend_Log(sReplayAllocLog, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
 }
 #pragma use_lmw_stmw reset
 void releaseHybridResources(void) {
