@@ -10,7 +10,7 @@ extern float lbl_80562B70;
 extern float lbl_80562BB8;
 extern int lbl_80446F08[];
 extern int gGroundDesc;
-extern void (*lbl_8055E994)(int);
+extern void (*gGroundCleanupCallback)(int);
 extern char lbl_8055E9A4;
 extern int lbl_8055E998;
 extern char lbl_80339468[];
@@ -624,10 +624,10 @@ void initGroundData(int arg0) {
     lbl_8055E998 = 0;
     if (arg0 == 0) {
         Abend_Log(lbl_80339468, gGroundDesc = loadTrackGround());
-        lbl_8055E994 = (void (*)(int))fn_801DCA5C;
+        gGroundCleanupCallback = (void (*)(int))fn_801DCA5C;
     } else {
         gGroundDesc = fn_801DCA60();
-        lbl_8055E994 = (void (*)(int))fn_801DCD24;
+        gGroundCleanupCallback = (void (*)(int))fn_801DCD24;
     }
     lbl_8055E9A4 = 1;
     fn_801D02B0();
@@ -641,7 +641,7 @@ void fn_801DCDA0(void) {
 void fn_801DCDA4(void) {
     /* Shut down the ground: free the heightmap pixel block, run the descriptor's cleanup callback, then clear the ground state. */
     #define heightmapData   lbl_80446F08[2]
-    #define cleanupCallback lbl_8055E994
+    #define cleanupCallback gGroundCleanupCallback
     #define groundDesc      gGroundDesc
     #define groundActive    lbl_8055E9A4
 
@@ -1338,5 +1338,5 @@ extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
 extern int lbl_80446F08[];
 extern int gGroundDesc;
-extern void (*lbl_8055E994)(int);
+extern void (*gGroundCleanupCallback)(int);
 extern char lbl_8055E9A4;
