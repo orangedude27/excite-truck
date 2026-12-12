@@ -209,7 +209,7 @@ extern void fn_802B8744(void), Sound_start(void);
 extern void *memset(void *, int, unsigned int);
 extern void LoadIntOptionValue(int, void *, int *);
 extern int fn_8000AEC8(int);
-extern void fn_80265D74(void), fn_80128678(void), fn_80206454(void), fn_80127930(void);
+extern void fn_80265D74(void), fn_80128678(void), resumeSoundManager(void), fn_80127930(void);
 extern void gxResetFrameCopyState(int);
 extern void fn_8000AEC4(void);
 extern int Abend_Log();
@@ -296,7 +296,7 @@ __repair_literal = 0;
   }
   fn_80265D74();
   fn_80128678();
-  fn_80206454();
+  resumeSoundManager();
   fn_80127930();
   gxResetFrameCopyState(0);
 }
@@ -584,7 +584,7 @@ extern int isPhysicsReady(void);
 extern int fn_801E86E8(int, int);
 extern void fn_8000D000(void *, void *, int);
 extern void Sound_start(void);
-extern void fn_80206454(void);
+extern void resumeSoundManager(void);
 extern void pauseSoundManager(void);
 extern void fn_8000BF10(int, int);
 extern char lbl_802FBFB0[];
@@ -643,7 +643,7 @@ event_50:
     if (fn_80265D64() == 0 && Sound_isActive() == 0) {
         if (isPhysicsReady() != 0) {
             Sound_start();
-            fn_80206454();
+            resumeSoundManager();
         } else {
             __AXDSPInitCallback_801769E0();
             pauseSoundManager();
@@ -763,7 +763,7 @@ void GameLoop_handleHomeAndKeys(void) {
             gCurrentState == (void *)gGameStateTable) {
             if (homeState == 0) {
                 Sound_start();
-                fn_80206454();
+                resumeSoundManager();
             } else {
                 __AXDSPInitCallback_801769E0();
                 pauseSoundManager();
@@ -1002,7 +1002,7 @@ extern "C" void runGameLoop(void *arg0, int arg1) {
     }
 
 restart:
-    fn_80206454();
+    resumeSoundManager();
     sGameLoopRunning = 1;
     if (isActive == 0) {
         isDirectToTrackOptionSet();

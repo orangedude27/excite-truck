@@ -167,12 +167,12 @@ extern "C" int hasSoundManager(void) {
 
 extern "C" void pauseSoundManager(void) {
     extern int gSoundManager;
-    /* Set the SoundManager's byte-5 status flag to 1 (fn_80206454 clears it). */
+    /* Set the SoundManager's byte-5 status flag to 1 (resumeSoundManager clears it). */
     struct SoundManagerFlags { u8 pad[5]; u8 statusFlag; };
     ((struct SoundManagerFlags *)gSoundManager)->statusFlag = 1;
 }
 
-extern "C" void fn_80206454(void) {
+extern "C" void resumeSoundManager(void) {
     extern int gSoundManager;
     /* Clear the SoundManager's "paused" flag (byte +5), resuming sound. */
     struct SoundManagerFlags { char pad[5]; u8 paused; };

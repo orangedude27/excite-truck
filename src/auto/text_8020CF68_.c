@@ -64,7 +64,7 @@ extern float lbl_80563318;
 extern void fn_8020C908(float);
 extern void fn_8000C6E4(void);
 extern void setSoundGroupVolume(int, float);
-extern void fn_80206454(void);
+extern void resumeSoundManager(void);
 extern void Sound_start(void);
 extern void pauseSoundManager(void);
 extern float getEffectiveMasterVolume(void);
@@ -302,7 +302,7 @@ void fn_8020D29C(void) {
     int id = lbl_8055EE74;
     lbl_8055EE94 = 0;
     setSoundGroupVolume(id, volume);
-    fn_80206454();
+    resumeSoundManager();
     Sound_start();
 }
 

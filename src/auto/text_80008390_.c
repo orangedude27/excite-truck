@@ -71,7 +71,7 @@ extern void fn_80007210(void);
 extern void setPlayerSlotState(s32, s32);
 extern s32 isFrameLimitReached(void);
 extern void __AXDSPInitCallback_801769E0(void);
-extern void fn_80206454(void);
+extern void resumeSoundManager(void);
 extern void pauseSoundManager(void);
 extern void Sound_start(void);
 extern s32 isInputPending(void);
@@ -582,7 +582,7 @@ void fn_80008F98(void)
       var_r25 = t;
       if (t == 0)
       {
-        fn_80206454();
+        resumeSoundManager();
       }
       else
       {
@@ -854,7 +854,7 @@ skip16:
         if (vv != var23) {
             var23 = vv;
             if (vv == 0)
-                fn_80206454();
+                resumeSoundManager();
             else
                 pauseSoundManager();
         }

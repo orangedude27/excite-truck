@@ -68,7 +68,7 @@ extern f32 lbl_80560234;
 
 // Externs for resumeMenuAudio
 extern char lbl_802FC1CC[];
-extern void fn_80206454(void);
+extern void resumeSoundManager(void);
 extern void Abend_Log(const char*, ...);
 extern void Sound_start(void);
 
@@ -226,7 +226,7 @@ void pauseMenuAudio(void) {
         soundObj[0x4A] = 0;
     }
     ((void (*)(s32, f32))setSoundGroupVolume)(menuVolumeHandle, lbl_80560218);
-    fn_80206454();
+    resumeSoundManager();
     if (audioActiveFlag != 0) {
         Abend_Log(lbl_802FC1CC);
         audioActiveFlag = 0;

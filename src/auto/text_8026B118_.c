@@ -18,7 +18,7 @@ extern void *getRegisteredObject(void);
 extern int getActiveRacerCount(void);
 extern void fn_8020C900(int);
 extern void pauseSoundManager(void);
-extern void fn_80206454(void);
+extern void resumeSoundManager(void);
 extern void fn_802C2C68(int, int);
 extern void fn_80176A00(int);
 extern float QueryGroundHeightAtXZ(void *, float, float);
@@ -259,7 +259,7 @@ extern "C" void fn_8026B260(void) {
                 }
             } else {
                 fn_802C2C68(-1, 0);
-                fn_80206454();
+                resumeSoundManager();
                 fn_80176A00(1);
                 fn_8020C900(0);
                 ((struct Ent *)((char *)lbl_8049A0E8 + off))->v = lbl_80563D74;
