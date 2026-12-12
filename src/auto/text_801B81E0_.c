@@ -151,7 +151,7 @@ struct ArenaMaster {
       };
 #pragma cplusplus off
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma dont_inline createArenaMaster
 /* Create the master object for an arena event: dispatch on the event id at sceneData+0x3E8
  * (0x180201 zone, 0x180302 excite, 0x180303 free-style, 0x180304 crush). The factories take
