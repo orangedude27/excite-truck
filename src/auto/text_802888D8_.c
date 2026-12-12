@@ -126,7 +126,7 @@ void fn_802889F0(void) {
     fn_80289F54(sRadiatorSmokeMgr);
 }
 
-/* No-op per-mode reset hook: fn_80287A6C calls this among the other subsystem
+/* No-op per-mode reset hook: drawPlayerEffects calls this among the other subsystem
  * mode resets, but this build needs no action here. */
 void fn_80288A1C(void) {}
 

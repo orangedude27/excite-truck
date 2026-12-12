@@ -662,7 +662,7 @@ extern "C" void drawPlayerScene(void) {
     extern void fn_802B0218(void);
     extern void fn_80203EF4(void);
     extern void fn_80203EC4(void);
-    extern void fn_80287A6C(long);
+    extern void drawPlayerEffects(long);
     extern void *CurrentPlayerIndex;
     extern long sScreenWidth, sScreenHeight;
     extern unsigned char sDrawListBase[];
@@ -728,7 +728,7 @@ extern "C" void drawPlayerScene(void) {
     fn_802B0218();
     fn_80203EF4();
     fn_80203EC4();
-    fn_80287A6C(0);
+    drawPlayerEffects(0);
     drawCourseModel();
     {
         long i;
