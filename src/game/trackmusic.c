@@ -59,7 +59,7 @@ extern struct TrackMusicPlayOrder {
 } gTrackMusicPlayOrder;
 extern long gTrackMusicOrderCursor;
 extern long lbl_8055EED0;
-extern long lbl_8055EED4;
+extern long gTrackMusicResource;
 extern long gTrackMusicCurrentSong;
 extern long __AXFXGetLfoSinTable_801769CC();
 extern long lbl_8055B674;
@@ -769,10 +769,10 @@ extern "C" void trackMusicShutdown(void) {
     ((void (*)(float))fn_802EC1C0)(0.0f);
     fn_802EC12C();
     fn_802EC1E4();
-    if (lbl_8055EED4 != 0) {
-        ((Obj *)lbl_8055EED4)->f(1);
+    if (gTrackMusicResource != 0) {
+        ((Obj *)gTrackMusicResource)->f(1);
     }
-    lbl_8055EED4 = 0;
+    gTrackMusicResource = 0;
     gTrackMusicCurrentSong = -1;
     TrackMusic_markSongsUnloaded();
     if (lbl_8055EED0 != 0) {
@@ -976,12 +976,12 @@ struct Dummy_80210904 {
 extern long getCurrentIdentSlot(void);
 extern long lbl_8033C9BC[];
 extern long lbl_8033C9C8[];
-extern long lbl_8055EED4;
+extern long gTrackMusicResource;
 extern long lbl_8055EEF0;
 extern long gTrackMusicCurrentSong;
 /* Create the track-music overlay layout resource and open the dash sound's mixer volume handle. */
 void fn_802108C8(void) {
-#define sTrackMusicResource lbl_8055EED4
+#define sTrackMusicResource gTrackMusicResource
 #define sTrackMusicHandle lbl_8055EEF0
 #define OverlayLayoutCreate createSaveObject
 #define sound_volume_open allocMixerVolumeHandle
@@ -1001,7 +1001,7 @@ void fn_802108C8(void) {
 extern "C" void destroyTrackMusicResource(void) {
     /* Shut down track music: release the volume handle and destroy the overlay-layout resource. */
 #define sTrackMusicHandle lbl_8055EEF0
-#define sTrackMusicResource lbl_8055EED4
+#define sTrackMusicResource gTrackMusicResource
 
     releaseMixerVolumeHandle(&sTrackMusicHandle);
     struct Dummy_80210904 *musicResource = (struct Dummy_80210904 *)sTrackMusicResource;
@@ -1066,7 +1066,7 @@ extern "C" void fn_8021095C(void) {
         virtual void v2();
         virtual Record_802101F8 *picture(const char *);
     };
-#define layout ((Layout *)lbl_8055EED4)
+#define layout ((Layout *)gTrackMusicResource)
 #define COPY_ENTRY(dst, src) do { \
         (dst).f0 = (src)->f0; \
         *(long long *)&(dst).f4 = *(long long *)&(src)->f4; \
@@ -1111,7 +1111,7 @@ extern "C" void fn_8021095C(void) {
     setCameraProjection(lbl_80563404, lbl_80563408, lbl_8056340C);
     drawSolidQuad(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);
     flushQueuedDrawing();
-    if (lbl_8055EED4 != 0) {
+    if (gTrackMusicResource != 0) {
         layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 0, layout->picture(base + 0xA0));
         color = ((unsigned long)(long)(lbl_80563420 * fn_80230EF4(1)) << 24) | 0x00FF0000 | 0x0000FF00;
         bx = lbl_80563400;
