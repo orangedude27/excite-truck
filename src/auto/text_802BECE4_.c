@@ -380,7 +380,7 @@ int isSplashSystemActive(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_802BF508(void) {
+extern "C" void updateWaterEffect(void) {
     /* If the current slot has an object and the feature flag is set, invoke its virtual callback with a temporary context override, then run common post-processing. */
     class SlotObject {
     public:

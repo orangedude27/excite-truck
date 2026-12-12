@@ -656,7 +656,7 @@ extern "C" void drawPlayerScene(void) {
     extern void submitModelBatch(void);
     extern void fn_802C7AD4(void);
     extern void drawBatchedGobs(void);
-    extern void fn_802BF508(void);
+    extern void updateWaterEffect(void);
     extern void fn_802C2488(void);
     extern void fn_802B0254(void);
     extern void fn_802B0218(void);
@@ -722,7 +722,7 @@ extern "C" void drawPlayerScene(void) {
             index += 4;
         } while (i < 8);
     }
-    fn_802BF508();
+    updateWaterEffect();
     fn_802C2488();
     fn_802B0254();
     fn_802B0218();
