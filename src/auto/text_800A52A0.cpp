@@ -9124,19 +9124,22 @@ zero: return 0;
 }
 
 extern "C" s32 writeSectorsToDevice(void *, s32, u32, s32, s32, s32);
-/* Write sectors through the secondary device op (writeSectorsToDevice); on result 21,
- * cache the device's status value into the global state and the context, and
- * report 0x1000, otherwise map 0/other results to 0/-1. */
-extern "C" s32 volWriteSectors(void *ctx, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Write a run of sectors through the volume's device: hand the device, buffer,
+ * first sector, sector count, the volume's sector size (its first halfword) and
+ * the out-count to writeSectorsToDevice.  A retriable device failure
+ * (VF_DEV_FAILED) caches the device's own error code in the VF instance and in
+ * the volume at +0x1F84 and answers VF_ERR_DEVICE_RETRY so the caller can run
+ * the volume's retry handler; any other error is -1 and success is 0. */
+extern "C" s32 volWriteSectors(void *volume, s32 buffer, s32 sector, s32 sectorCount, s32 ioCount) {
     s32 result;
-    s32 value;
-    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))writeSectorsToDevice)(*(void **)((u8 *)ctx + 0x1FBC), arg1, arg2, arg3, *(u16 *)ctx, arg4);
+    s32 deviceError;
+    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))writeSectorsToDevice)(*(void **)((u8 *)volume + 0x1FBC), buffer, sector, sectorCount, *(u16 *)volume, ioCount);
     if (result == 0) goto zero;
-    if (result != 21) goto fail;
-    value = ((s32 (* volatile)(void *))getDeviceValue)(*(void **)((u8 *)ctx + 0x1FBC));
-    *(s32 *)((u8 *)vfManagerBlock + 0x44) = value;
-    *(s32 *)((u8 *)ctx + 0x1F84) = value;
-    return 0x1000;
+    if (result != VF_DEV_FAILED) goto fail;
+    deviceError = ((s32 (* volatile)(void *))getDeviceValue)(*(void **)((u8 *)volume + 0x1FBC));
+    VF_LAST_DEVICE_ERROR = deviceError;
+    VF_VOL_DEVICE_ERROR((u8 *)volume) = deviceError;
+    return VF_ERR_DEVICE_RETRY;
 fail: return -1;
 zero: return 0;
 }
