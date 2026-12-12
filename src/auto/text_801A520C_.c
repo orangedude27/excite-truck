@@ -119,7 +119,7 @@ extern "C" void resetTruckFromSetup(void *self, void *initData) {
     *(unsigned char *)((char *)self + 0x2710) = 0;
 }
 /* Replace the subobject at +0x270C: detach the old one, attach the new one to this owner, and notify it. */
-extern "C" void fn_801A5300(void *self, void **newSubobject) {
+extern "C" void setTruckSubobject(void *self, void **newSubobject) {
     class Obj {
     public:
         virtual void f0();

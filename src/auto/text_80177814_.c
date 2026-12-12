@@ -1019,10 +1019,10 @@ void* getActiveRacerCount(void) {
   field10B = *((int *) (((char *) carBObj) + 0x10));
   carBSubobject = *((int *) (((char *) carBObj) + 0x270C));
   carASubobject = *((int *) (((char *) carAObj) + 0x270C));
-  fn_801A5300(carAData, 0);
-  fn_801A5300(carBObj, 0);
-  fn_801A5300(carAObj, carBSubobject);
-  fn_801A5300(carBObj, carASubobject);
+  setTruckSubobject(carAData, 0);
+  setTruckSubobject(carBObj, 0);
+  setTruckSubobject(carAObj, carBSubobject);
+  setTruckSubobject(carBObj, carASubobject);
   *((int *) (((char *) carAObj) + 0x1F0)) = carBType;
   *((int *) (((char *) carBObj) + 0x1F0)) = carAType;
   *((int *) (((char *) carAData) + 0x10)) = field10B;
