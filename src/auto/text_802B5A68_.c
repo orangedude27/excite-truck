@@ -2103,7 +2103,7 @@ s32 redrawBrushPreview(s32 arg0)
 
 }
 /* Apply a 5-word UI configuration to the global UI state, recompute layout, apply changes, and refresh. */ 
-void fn_802B8624(void *config) {
+void applyUiEventConfig(void *config) {
     #pragma small_data off
     gDebugInputState[0] = 8;
     if (config != 0) {
@@ -2140,9 +2140,9 @@ extern "C" void fn_802B869C(void) {
     s32 event[6];
     if (((Dummy_802B869C *)gDebugHandler)->f8() == 0) {
         if (PumpAndPopPointerEvent(event) != 0) {
-            fn_802B8624(event);
+            applyUiEventConfig(event);
         } else {
-            fn_802B8624(0);
+            applyUiEventConfig(0);
         }
     }
 }
