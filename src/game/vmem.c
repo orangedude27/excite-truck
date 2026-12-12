@@ -37,9 +37,8 @@ void *constructVirtualMemory(int size) {
 #define allocObject     operatorNew
 #define createBuffer    operatorNewArray
 #define logPrint        Abend_Log
-    /* Construct a VirtualMemory object: allocate 0xC bytes, install the vtable,
-       attach a "vmem_buf" backing buffer of size bytes, record the size, and
-       log the allocation in KiB. */
+    /* Allocate a 0xC-byte VirtualMemory, install its vtable, attach a "vmem_buf"
+       backing buffer of size bytes, record the size and log it in KiB. */
     typedef struct {
         void *vtable;
         void *buffer;
