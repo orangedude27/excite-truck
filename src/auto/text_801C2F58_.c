@@ -1804,7 +1804,7 @@ void addFadeoutEntry(void) {
 }
 
 extern char sTextMessageAddedFormat[];
-void addTextMessageEntry(void) {
+/* Debug-menu callback: append a type-7 timeline entry holding the typed console text, log 'Text message added at %.2f seconds', resort the entry table and close the text entry. */ void addTextMessageEntry(void) {
     /* Initializes a race/event text entry (type 7), copies its label, formats a timestamp message, sorts the entry table, and refreshes display state. */
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 7;
