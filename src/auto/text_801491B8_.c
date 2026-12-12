@@ -2907,23 +2907,24 @@ s32 fn_8014EFC0(s32 object, s32 deleteFlag) {
 
 extern s32 fn_8014F088(s32, s32);
 void *destroyTextEntryPool(void *object, int deleteFlag) {
-    /* Destructor-like cleanup for an object with an embedded array at +0x10:
-     * destroy array elements via __array_delete(..., fn_8014F088, 0xF8, 0x10),
-     * clear the tracked fields at +4/+8/+C, and optionally free the object. */
-    struct Local {
-        int field_0;
-        int field_4;
-        int field_8;
-        int field_C;
+    /* Destructor-like cleanup of the text-entry pool owner: destroy the 16
+     * inline text-entry records (0xF8 bytes each) that follow the container
+     * bookkeeping at +4/+8/+0xC, clear that bookkeeping, and free the owner
+     * when deleteFlag > 0. */
+    struct Container {
+        int unknown_0;
+        int entries;
+        int entryCount;
+        int entryCapacity;
     };
-    struct Local *self = (struct Local *)object;
+    struct Container *self = (struct Container *)object;
     if (object != 0) {
-        if (&self->field_4 != 0) {
+        if (&self->entries != 0) {
             __array_delete((char *)self + 0x10, (void *)fn_8014F088, 0xF8, 0x10);
-            if (&self->field_4 != 0) {
-                self->field_4 = 0;
-                self->field_8 = 0;
-                self->field_C = 0;
+            if (&self->entries != 0) {
+                self->entries = 0;
+                self->entryCount = 0;
+                self->entryCapacity = 0;
             }
         }
         if (deleteFlag > 0) {
