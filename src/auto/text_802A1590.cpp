@@ -633,20 +633,20 @@ extern "C" void* fn_802A1E80(void* self, s32 shouldFree) {
 
 #pragma processor 750
 /* Initializes per-entry transform values and resets the associated subobject state. */
-extern "C" void initDustTrailEntries(void *arg0) {
+/* Seed every per-car dust entry's four accumulators (0.0, 0.5, 0.0, 0.0, stride 0x10) and reset the particle emitter owned at +0x10. */ extern "C" void initDustTrailEntries(void *dustTrail) {
     register float f31 = 0.5f;
     register float f30 = 0.0f;
-    register void *entry = arg0;
-    register int index = 0;
-    while (index < ((int (*)(void))getTrackCount)()) {
-        *(float *)((char *)entry + 0x14) = f30;
-        index++;
-        *(float *)((char *)entry + 0x18) = f31;
-        *(float *)((char *)entry + 0x1C) = f30;
-        *(float *)((char *)entry + 0x20) = f30;
-        entry = (char *)entry + 0x10;
+    register void *entryPtr = dustTrail;
+    register int carIndex = 0;
+    while (carIndex < ((int (*)(void))getTrackCount)()) {
+        *(float *)((char *)entryPtr + 0x14) = f30;
+        carIndex++;
+        *(float *)((char *)entryPtr + 0x18) = f31;
+        *(float *)((char *)entryPtr + 0x1C) = f30;
+        *(float *)((char *)entryPtr + 0x20) = f30;
+        entryPtr = (char *)entryPtr + 0x10;
     }
-    fn_802A4524(*(void **)((char *)arg0 + 0x10));
+    fn_802A4524(*(void **)((char *)dustTrail + 0x10));
 }
 #pragma processor reset
 extern "C" void* GetCarSnapshot(s32);
