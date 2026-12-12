@@ -2459,7 +2459,7 @@ void fn_801C81B8(void) {
 /* Menu item "EXCEPT?" (id 0x1A): copy the name list typed into the console input
  * line into sInterludeWhoNotList, defaulting to "nobody" when left empty, clear
  * the input line, and return the menu to its idle state. */
-void setInterludeExceptNames(void) {
+/* Menu item "EXCEPT?": copy the console input line into sInterludeWhoNotList (defaulting to "nobody" when empty), clear the line, return the menu to idle. */ void setInterludeExceptNames(void) {
     strcpy(sInterludeWhoNotList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
     if (sInterludeWhoNotList[0] == 0)
