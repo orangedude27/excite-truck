@@ -17,7 +17,7 @@ extern int operatorNewArray(int, const char *);
 extern void resetMemCardChunks(void);
 extern void addBgCallback(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
-extern int fn_802E8C6C(int);
+extern int resetNandSaveCallback(int);
 extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
 extern char strMemcardTaskName;
@@ -320,7 +320,7 @@ void rmemcardCorruptReset(void) {
     }
 }
 
-/* Kernel reset callback registered by initNandSaveSubsystem: on a reset notification (request == KERNEL_RESET_NOTIFY), block until the async NAND-save machine goes idle, pumping it once per pass. "reset hander" is the operation-name string logged if the wait times out; always returns 0. */ int fn_802E8C6C(int request) {
+/* Kernel reset callback registered by initNandSaveSubsystem: on a reset notification (request == KERNEL_RESET_NOTIFY), block until the async NAND-save machine goes idle, pumping it once per pass. "reset hander" is the operation-name string logged if the wait times out; always returns 0. */ int resetNandSaveCallback(int request) {
 #define KERNEL_RESET_NOTIFY 1
 #define rmemcard_wait_async rmemcardWaitAsync
 #define rmemcard_pump_async rmemcardPumpAsync
@@ -349,7 +349,7 @@ void rmemcardCorruptReset(void) {
     gMemcardAsyncBuffer = operatorNewArray(0x55730, sMemcardAsyncAllocName);
     resetMemCardChunks();
     addBgCallback((void *)rmemcardPumpAsync, &strMemcardTaskName);
-    KERNEL_AddResetCallback((void *)fn_802E8C6C, &strNandResetCallbackName);
+    KERNEL_AddResetCallback((void *)resetNandSaveCallback, &strNandResetCallbackName);
 }
 
 /* Shut down NAND save: wait for the async machine to go idle, unregister the
@@ -408,7 +408,7 @@ extern void KERNEL_AddResetCallback(void *, void *);
 extern int NANDInit(void);
 extern void rmemcardYield(void);
 extern void rmemcardPumpAsync(void);
-extern int fn_802E8C6C(int);
+extern int resetNandSaveCallback(int);
 extern char lbl_8034DF00[];
 extern char strNandInitFailed[];
 extern char sMemcardAsyncAllocName[];
