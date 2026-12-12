@@ -130,7 +130,7 @@ extern "C" int initSoundSystem(void) {
         GetSelectedMixerDevice();
         manager = fn_80207990(manager, GetMixerDevice()); /* construct on this mixer */
     }
-    sSoundManager = (int)manager;
+    gSoundManager = (int)manager;
     if (manager != 0) {
         if (((SoundManagerHeader *)manager)->ok != 0) {
             initMusicSystem();
