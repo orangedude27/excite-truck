@@ -96,7 +96,7 @@ extern "C" int isEraserNode(void **object) {
 #pragma push
 #pragma cplusplus on
 /* Count how many children of a node have the target name (via isCircleNode). */
-extern "C" int countCircleChildren(void **node) {
+/* Count the "circle" children of a scene node: walk the node's children through vtable slot +0x60 (get_child) until it returns null and count those isCircleNode accepts. */ extern "C" int countCircleChildren(void **node) {
     class Node {
     public:
         virtual void unused01();
@@ -123,16 +123,16 @@ extern "C" int countCircleChildren(void **node) {
         virtual void unused22();
         virtual void **get_child(int);
     };
-    int count = 0;
-    int index;
-    void **child;
+    int circleCount = 0;
+    int childIndex;
+    void **childNode;
     if (node != 0) {
-        for (index = 0; (child = ((Node *)node)->get_child(index)) != 0; index++) {
-            if (isCircleNode(child))
-                count++;
+        for (childIndex = 0; (childNode = ((Node *)node)->get_child(childIndex)) != 0; childIndex++) {
+            if (isCircleNode(childNode))
+                circleCount++;
         }
     }
-    return count;
+    return circleCount;
 }
 
 __declspec(section ".sdata") extern char lbl_8055A080[];
