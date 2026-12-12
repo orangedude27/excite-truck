@@ -17,7 +17,7 @@ extern void fn_8000D878(void);
 extern void Abend_Log(const char *, ...);
 extern void HomeMenu_setMode(long);
 extern void randomizeWindDirection(void);
-extern void fn_801E9564(long);
+extern void buildScenePhysicsObjects(long);
 extern void KERNEL_GetTimeUs(void);
 extern void fn_802A4CA8(void);
 extern void renderSwlMapFallback(void);
@@ -159,7 +159,7 @@ void fn_801E7984(long arg0) {
     fn_80136764(); fn_8013477C(arg0); initStaticGobSubsystem(arg0); fn_80265D8C(arg0);
     updateProgressMessage(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
     fn_801FC8DC(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
-    fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); fn_801E9564(arg0);
+    fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); buildScenePhysicsObjects(arg0);
     PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
@@ -1373,7 +1373,7 @@ void *fn_801E952C(void *context) {
 // Builds the scene's physics objects and registers each one (fn_801E87D4): the truck's
 // five wheels, one object per record in the track data, then the track's panels and
 // mutable parts, all created through the game's tagged MemAlloc pools.
-void fn_801E9564(long sceneData) {
+void buildScenePhysicsObjects(long sceneData) {
     long i;
 
     for (i = 0; i < 5; i++) buildWheelObject();    // 'WHLP' wheel objects, "wheel" pool
