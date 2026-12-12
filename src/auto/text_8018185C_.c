@@ -981,7 +981,7 @@ void fn_801836DC(void) {
 
 }
 
-extern void fn_801D1100(); /* tells every registered object that this one dies */
+extern void endListenerContext(); /* tells every registered object that this one dies */
 extern void fn_8018A6F4(void *);
 extern void fn_80179EE8(void *, int);
 extern void fn_802792EC(int);
@@ -991,7 +991,7 @@ extern void fn_802792EC(int);
    constructor constructCarBase installs that vtable and files the instance in the
    gCarTable[] list, of which gCarCount are alive.  Here the vtable goes
    back to this class, every registered listener is told the +0x1EC object is
-   going away (fn_801D1100), the three sub-objects owned at +0x257C..+0x2584
+   going away (endListenerContext), the three sub-objects owned at +0x257C..+0x2584
    are deleted through their own virtual destructors, the sound/effect objects
    fn_8018A6F4 knows are released, the shared node at +0x26C loses one
    reference, the instance count drops, the base-class destructor fn_80179EE8
@@ -1010,7 +1010,7 @@ extern void fn_802792EC(int);
     SubObject *child2;
     if (object != 0) {
         *(void **)object = (void *)lbl_803326F8;
-        fn_801D1100(*(void **)((char *)object + 0x1EC));
+        endListenerContext(*(void **)((char *)object + 0x1EC));
         child0 = *(SubObject **)((char *)object + 0x257C);
         if (child0 != 0 && child0 != 0) {
             child0->deleteNow(1);
