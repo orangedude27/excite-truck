@@ -1080,7 +1080,7 @@ void voiceMixerUpdate(void) {
     extern void AXSetVoiceVolumeDelta(void *, void *);
     extern void AXSetVoiceSampleAddress(void *, void *);
     extern void AXSetVoiceAdpcmParams(void *, void *);
-    extern void fn_800339B0(void *, void *);
+    extern void AXSetVoiceSrcParams(void *, void *);
     extern void fn_80033A34(void *, float);
     extern void fn_80033C8C(void *, int);
     extern void fn_80033CD8(void *, void *);
@@ -1252,7 +1252,7 @@ void voiceMixerUpdate(void) {
                         sp10[1] = 0;
                         sp10[2] = 0;
                         SetVoiceMixMode(*(void **)(v + 4), 1);
-                        fn_800339B0(*(void **)(v + 4), &sp10[0]);
+                        AXSetVoiceSrcParams(*(void **)(v + 4), &sp10[0]);
                     }
                     if (VU8(0x23) != 0) {
                         if (mixed != 0) f1 = 0.0f;

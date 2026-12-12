@@ -240,7 +240,7 @@ void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
     OSRestoreInterrupts(state);
 }
 
-void fn_800339B0(void *arg0, void *arg1) {
+void AXSetVoiceSrcParams(void *arg0, void *arg1) {
     /* Copy AXPBSRC parameters into the voice's parameter block and mark SRC sync. */
     int enabled;
     enabled = OSDisableInterrupts();

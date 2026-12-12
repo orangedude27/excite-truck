@@ -2491,7 +2491,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
 
 extern s32 TRKInitializeMessageBuffers(s32, s32, s32); /* AX message buffers */
 extern void SetVoiceMixMode(s32, s32);
-extern void fn_800339B0(s32, void *);
+extern void AXSetVoiceSrcParams(s32, void *);
 extern void fn_80033A34(s32, f32);
 extern void AXSetVoiceAdpcmParams(s32, void *);
 extern const f64 lbl_805611C8;
@@ -2567,7 +2567,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
         scratch.config[5] = 0;
         scratch.config[6] = 0;
         SetVoiceMixMode(*buffer, 1);
-        fn_800339B0(*buffer, scratch.config);
+        AXSetVoiceSrcParams(*buffer, scratch.config);
         loopSample = *(u32 *)(ctx + 0x70);
         *(volatile u32 *)(scratch.work + 0x28) = 0x43300000;
         loopBuffer = *buffer;
