@@ -273,23 +273,17 @@ extern "C" void fn_80297ED4(void) {
 }
 #pragma dont_inline reset
 extern "C" void destroyRaceEffects(void) {
-#define gEffectDraw   lbl_8055F7C4  /* effect draw-list object drawn by fn_80299628 */
-#define gBackfireMan  lbl_8055F7D8  /* "BackfireMan" exhaust-torch manager */
-#define gEffectSystem lbl_8055F7C8  /* race visual/effect subsystem */
     /* Destroy every race visual/effect subsystem object created by createRaceEffects
        and clear the global pointers. */
     if (gTorchFireEffect) { fn_8028E398(gTorchFireEffect); gTorchFireEffect = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
-    if (gEffectDraw) { fn_802992C4(gEffectDraw, 1); gEffectDraw = 0; }
+    if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
-    fn_8029B9A4(gBackfireMan, 1); gBackfireMan = 0;
-    destroyEffectSystem(gEffectSystem, 1); gEffectSystem = 0;
-#undef gEffectDraw
-#undef gBackfireMan
-#undef gEffectSystem
+    fn_8029B9A4(lbl_8055F7D8, 1); lbl_8055F7D8 = 0;
+    destroyEffectSystem(lbl_8055F7C8, 1); lbl_8055F7C8 = 0;
 }
 
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
