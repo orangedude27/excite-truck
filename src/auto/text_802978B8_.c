@@ -177,16 +177,16 @@ void fn_80297A80(void) {}
 
 /* Release every static shadow's model instance, hand the "static shadows" block
    back to the heap and leave the list empty. */
-void destroyStaticShadows(void) {
-    int offset = 0;
-    int i = 0;
+/* Release every static shadow's model instance, free the list block and clear the list. */ void destroyStaticShadows(void) {
+    int entryOffset = 0;
+    int index = 0;
     goto test;
 loop:
-    Model_releaseInstance(((StaticShadow *)((char *)gStaticShadowRecords + offset))->model);
-    offset += sizeof(StaticShadow);
-    i++;
+    Model_releaseInstance(((StaticShadow *)((char *)gStaticShadowRecords + entryOffset))->model);
+    entryOffset += sizeof(StaticShadow);
+    index++;
 test:
-    if (i < gStaticShadowCount)
+    if (index < gStaticShadowCount)
         goto loop;
     if (gStaticShadowRecords != 0)
         Mem_freeArray((char *)gStaticShadowRecords - 0x10);
