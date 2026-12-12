@@ -566,7 +566,7 @@ extern f32 getStatCurrentValue(void *);
 extern void fn_8001BB0C(int, s32, s32);
 extern char *getIdentSlotName(int);
 extern void fn_802ADFF4(s32, s32);
-extern void fn_802AE02C(s32, s32);
+extern void pauseArtAnim(s32, s32);
 extern void advanceAnimPlayer(s32);
 extern f32 lbl_805629E0;
 extern f32 lbl_805629E8;
@@ -672,7 +672,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
         if (k >= 0 && *(s32 *)(obj + 0x18) - 1 > k) {
             break;
         }
-        fn_802AE02C(*(s32 *)(obj + 8), *(s32 *)(obj + 0x1C));
+        pauseArtAnim(*(s32 *)(obj + 8), *(s32 *)(obj + 0x1C));
         o = *(u8 **)(obj + 0xC);
         if (o) {
             o[0x4A] = 1;

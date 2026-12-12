@@ -1093,7 +1093,7 @@ void fn_802ADFF4(int **manager, int animIndex) {
 }
 
 /* Pause an animation entry by index, recording its pause time; warn and mark it running if it was not already started. */
-void fn_802AE02C(void *manager, int animIndex) {
+void pauseArtAnim(void *manager, int animIndex) {
     char **entriesHolder;
     char *entriesBase;
     unsigned char *entry;

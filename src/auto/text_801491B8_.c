@@ -39,7 +39,7 @@ extern void fn_801308F8(void *, s32, s32);
 extern u8 *getOrdinalText(s32);
 extern u8 *getLocalizedText(void *);
 extern void fn_802ADFF4(s32, s32);
-extern void fn_802AE02C(s32, s32);
+extern void pauseArtAnim(s32, s32);
 extern void fn_802AE0B8(s32, s32);
 extern void advanceAnimPlayer(s32);
 extern s32 getGradeRank(s32);
@@ -671,7 +671,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
         }
         if (*(s32 *)(self + 0x24) != 0) {
             Abend_Log(msgTable + 0x70, msgTable + 0xE8, gFrameCount, *(s32 *)(self + 0x20), *(s32 *)(self + 0x24), *(s32 *)(self + 0x28));
-            fn_802AE02C(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
+            pauseArtAnim(*(s32 *)(self + 8), *(s32 *)(self + 0x1C));
             *(s32 *)self = 2;
         }
         break;

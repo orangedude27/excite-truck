@@ -250,7 +250,7 @@ extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318();
 extern "C" void fn_802ADFF4(s32, s32);
-extern "C" void fn_802AE02C(s32, s32);
+extern "C" void pauseArtAnim(s32, s32);
 extern "C" void fn_802AE0B8(s32, s32);
 extern "C" void advanceAnimPlayer(s32);
 extern "C" u8 *__AXGetStackHead(void);
@@ -463,7 +463,7 @@ typedef struct CrushRoundState8016B964 {
             if (sound != 0) { sound->play = 1; sound->loop = 0; sound->stop = 0; }
         }
         if (round->counters[2] != 0) {
-            fn_802AE02C((s32)round->animPlayer, round->animIndex); round->state = 2;
+            pauseArtAnim((s32)round->animPlayer, round->animIndex); round->state = 2;
         }
         break;
     case 2:
@@ -476,7 +476,7 @@ typedef struct CrushRoundState8016B964 {
         break;
     case 3:
         if (round->counters[3] != 0) {
-            fn_802AE02C((s32)round->animPlayer, round->animIndex); round->state = 4;
+            pauseArtAnim((s32)round->animPlayer, round->animIndex); round->state = 4;
         }
         break;
     }
