@@ -14,7 +14,7 @@ typedef struct QuadNode {
 } QuadNode;
 
 /* One link of the object list fn_801B5D30 packs into a quad tree; the same
- * list fn_801B5D10 counts and fn_801B5BDC turns into an array. */
+ * list fn_801B5D10 counts and collectObjectLinks turns into an array. */
 struct ObjectLink {
     u8 pad[0x3C];
     void *object;              /* +0x3C: the BPX object this link stands for */
@@ -410,7 +410,7 @@ extern "C" void fn_801B5B04(void *arg0, void **arg1, s32 arg2) {
 #pragma pop
 /* Copies the first `count` links of an object list, starting at `link`,
  * into the array `out` (the list fn_801B5D10 counts). */
-void fn_801B5BDC(void **out, s32 count, void *link) {
+void collectObjectLinks(void **out, s32 count, void *link) {
     void **dst = out;
     struct ObjectLink *node = link;
     for (; count > 0; count--) {
@@ -503,7 +503,7 @@ void *fn_801B5D30(s32 *arg0)
   count = fn_801B5D10((void *) (*arg0));
   size = count * 4;
   buf = operatorNewArray(size, lbl_80335EC8);
-  fn_801B5BDC(buf, count, (void *) (*arg0));
+  collectObjectLinks(buf, count, (void *) (*arg0));
   tmp1[1] = 0;
   tmp1[2] = 0;
   tmp1[0] = 0;
@@ -528,7 +528,7 @@ void *fn_801B5D30(s32 *arg0)
   obj->q = (s32) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U));
   obj->tail = (s32) (((u8 *) (((u8 *) (((u8 *) obj) + 0x18)) + (count * 4U))) + (ec * 2));
   obj->callback = (s32) destroyQuadNode;
-  fn_801B5BDC(p, count, (void *) (*arg0));
+  collectObjectLinks(p, count, (void *) (*arg0));
   tmp2[1] = 0;
   tmp2[2] = 0;
   tmp2[0] = 0;
