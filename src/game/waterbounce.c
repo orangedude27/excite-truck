@@ -800,28 +800,30 @@ void CarSound_ResetOverheatStart(void *carSound) {
     }
 }
 #pragma scheduling off
-void CarSound_SetCarGnd1Volume(void *carSound, float inputValue) {
-#pragma scheduling invalid_target
-    /* CarSound vtable handler: map the impact value from [5,20] to [0,1], scale it to [0.2,0.8], and set it as the car_gnd1.sfx volume at +8, raising +0x4D on a change, then re-arm the sound's +0x49/+0x4A/+0x4B flags. */
-    float normalized;
-    float scaled;
-    float value;
-    void *gndSound;
-    gndSound = *(void **)((char *)carSound + 0x1C);
-    if (gndSound != 0) {
-        normalized = lbl_80563368;
-        scaled = (inputValue - lbl_805633DC) / lbl_805633F4;
-        normalized = (normalized < scaled) ? normalized : scaled;
-        normalized = (normalized > lbl_80563370) ? normalized : lbl_80563370;
-        value = lbl_805633F8 + normalized * lbl_805633FC;
-        if (value != *(float *)((char *)gndSound + 8)) {
-            *(signed char *)((char *)gndSound + 0x4D) = 1;
-            *(float *)((char *)gndSound + 8) = value;
+void CarSound_SetCarGnd1Volume(void *carSound, float impactSpeed) {
+#pragma scheduling 603
+    /* Map the impact value from [5,20] to [0,1], scale it to [0.2,0.8] and
+     * write it as the car_gnd1.sfx volume at +8, raising +0x4D on a change,
+     * then re-arm that sound's +0x49/+0x4A/+0x4B flags. */
+    float clamped01;
+    float impact01;
+    float volume;
+    void *groundSound;
+    groundSound = *(void **)((char *)carSound + 0x1C);
+    if (groundSound != 0) {
+        clamped01 = lbl_80563368;
+        impact01 = (impactSpeed - lbl_805633DC) / lbl_805633F4;
+        clamped01 = (clamped01 < impact01) ? clamped01 : impact01;
+        clamped01 = (clamped01 > lbl_80563370) ? clamped01 : lbl_80563370;
+        volume = lbl_805633F8 + clamped01 * lbl_805633FC;
+        if (volume != *(float *)((char *)groundSound + 8)) {
+            *(signed char *)((char *)groundSound + 0x4D) = 1;
+            *(float *)((char *)groundSound + 8) = volume;
         }
-        gndSound = *(void **)((char *)carSound + 0x1C);
-        *(signed char *)((char *)gndSound + 0x49) = 1;
-        *(signed char *)((char *)gndSound + 0x4B) = 0;
-        *(signed char *)((char *)gndSound + 0x4A) = 0;
+        groundSound = *(void **)((char *)carSound + 0x1C);
+        *(signed char *)((char *)groundSound + 0x49) = 1;
+        *(signed char *)((char *)groundSound + 0x4B) = 0;
+        *(signed char *)((char *)groundSound + 0x4A) = 0;
     }
 }
 
