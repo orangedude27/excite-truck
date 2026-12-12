@@ -4664,8 +4664,9 @@ extern "C" void fn_8015EA24(void *container, s32 arg) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 anyChildReportsTrue(void *container) {
-    /* Return 1 if any entry in the container reports true via vtable slot 0x38. */
+extern "C" s32 anyChildReportsTrue(ArrayTracker* group) {
+    /* Return 1 if any tracker this bonus group owns answers non-zero through its
+       slot 0x38 virtual (v12), else 0. */
     struct Entry {
         virtual void v0();
         virtual void v1();
@@ -4683,9 +4684,9 @@ extern "C" s32 anyChildReportsTrue(void *container) {
     };
     s32 offset = 0;
     s32 index = 0;
-    while (index < *(s32 *)((char *)container + 8)) {
-        Entry *entry = *(Entry **)((char *)*(void **)((char *)container + 4) + offset);
-        if (entry->v12() != 0) {
+    while (index < group->mCount) {
+        Entry *tracker = *(Entry **)((u8 *)group->mTrackers + offset);
+        if (tracker->v12() != 0) {
             return 1;
         }
         offset += 4;
