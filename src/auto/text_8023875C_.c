@@ -10,7 +10,7 @@ extern int fn_802344C4(int);
 extern int DrawList_ResetAndBeginMode2(int);
 extern int DrawList_RestoreNormalMode(void);
 extern int drawSolidScreenQuad(int, int, int, int, int);
-extern int lbl_8055F0D4;   /* uiFont: UI font loadUiFont loaded, 0 until then */
+extern int uiFontHandle;   /* uiFont: UI font loadUiFont loaded, 0 until then */
 extern float lbl_805636F0; /* uiTextScale: 0.4f, the scale overlay text is drawn at */
 extern float lbl_805636F4;
 extern unsigned char gTextPassActive;
@@ -56,7 +56,7 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
   halfWidth = (int) (((unsigned int) sScreenWidth >> 31) + sScreenWidth);
   halfWidth >>= 1;
   halfHeight = ((int) sScreenHeight) / 2;
-  drawTextLine((int) text, lbl_8055F0D4, fontSet, color, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
+  drawTextLine((int) text, uiFontHandle, fontSet, color, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
 }
 /* Tries candidate UI font texture names in order and loads the first one that exists. */
 void loadUiFont(void) {
@@ -70,7 +70,7 @@ void loadUiFont(void) {
     values[1] = uiFontTextureAltName;
     do {
         if (fn_8012C33C(*var_r31) != 0) {
-            lbl_8055F0D4 = loadFontTexture(values[var_r30]);
+            uiFontHandle = loadFontTexture(values[var_r30]);
             return;
         }
         var_r30 += 1;
@@ -80,7 +80,7 @@ void loadUiFont(void) {
 #pragma scheduling on
 /* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
 void fn_80238920(void) {
-#define uiFont lbl_8055F0D4
+#define uiFont uiFontHandle
 #define uiFontLoaded lbl_8055F0D9
 #define releaseFontTexture releaseFontBlock
     int value = *(volatile int *)&uiFont;
@@ -137,7 +137,7 @@ void endOverlayTextPass(void) {
  * start-up and fn_80238920 hands it back.
  */
 int fn_80238A20(void) {
-    #define uiFont      lbl_8055F0D4 /* the UI font handle, 0 until loaded */
+    #define uiFont      uiFontHandle /* the UI font handle, 0 until loaded */
     #define uiTextScale lbl_805636F0 /* 0.4f */
     #define fontHeight  fontGlyphHeight  /* a font's height byte */
 
