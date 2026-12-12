@@ -145,7 +145,7 @@ extern "C" char lbl_8055B88C;
 
 extern "C" void *pushIdentityUIContext(void);
 
-extern "C" char lbl_8033F880[];
+extern "C" char derivedWidgetVtable[];
 extern "C" char STR_UIBIG_RES_FMT[];
 extern "C" char STR_IMAGE_LOAD_FAILED[];
 
@@ -6112,12 +6112,12 @@ extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
     *(s32 *)((u8 *)widget + 0x24C) = y;
 }
 
-/* Constructs a derived UI widget: initializes the base widget via constructWidget with position (x, y), size (width, height), and id, installs vtable lbl_8033F880, and initializes derived fields at +0x254..+0x25C. */
+/* Constructs a derived UI widget: initializes the base widget via constructWidget with position (x, y), size (width, height), and id, installs vtable derivedWidgetVtable, and initializes derived fields at +0x254..+0x25C. */
 extern "C" void *constructDerivedWidget(void *self, s32 value25C, s32 x, s32 y,
                              s32 width, s32 height, s32 id, s32 value258,
                              u8 flag256, u8 flag257) {
     constructWidget(self, x, y, 0, width, height, id);
-    *(void **)self = lbl_8033F880;
+    *(void **)self = derivedWidgetVtable;
     *(s32 *)((u8 *)self + 0x25C) = value25C;
     *(s32 *)((u8 *)self + 0x258) = value258;
     *(u8 *)((u8 *)self + 0x256) = flag256;
@@ -8449,7 +8449,7 @@ extern "C" void moveScrollListTargets(void *self, s32 dir) {
     }
 }
 
-/* Construct a cell widget: run the derived base constructor (vtable lbl_8033F880) with the box and id, install the cell vtable lbl_8033F7F4, cache packCellId(x, y) at +0x260 and clear +0x264. */ extern "C" void *constructCellWidget(void *self, s32 value25C, s32 x, s32 y, s32 width, s32 height, s32 id, s32 value258) {
+/* Construct a cell widget: run the derived base constructor (vtable derivedWidgetVtable) with the box and id, install the cell vtable lbl_8033F7F4, cache packCellId(x, y) at +0x260 and clear +0x264. */ extern "C" void *constructCellWidget(void *self, s32 value25C, s32 x, s32 y, s32 width, s32 height, s32 id, s32 value258) {
     /* Constructor: initialize base (constructDerivedWidget), set vtable, cache computed value at +0x260 and clear +0x264. */
     constructDerivedWidget(self, value25C, x, y, width, height, id, value258, 1, 0);
     *(void **)self = (void *)&lbl_8033F7F4;
