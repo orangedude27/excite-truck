@@ -2378,20 +2378,20 @@ void fn_8019639C(void) {
 }
 
 #pragma dont_inline on
-void updateActiveAIDriver(void *state) {
+/* One per-frame tick of an active AI driver: step its state, integrate speed*dt into the global speed accumulator, mark its proxer row active, decay the steer rate, then run the driver state and impact-timer updates. */ void updateActiveAIDriver(void *driver) {
     /* Trigger one state step, accumulate a scaled delta, notify, then run update helpers. */
-    void *obj;
-    float value;
-    float delta;
-    ((void (*)(void *, int))fn_801961F8)(state, 0);
-    obj = *(void **)((char *)state + 0x294);
-    value = *(float *)((char *)obj + 0x25D4);
-    delta = sSecondsPerFrame * value;
-    sAccumulatedDriverSpeed += delta;
-    ((void (*)(int, int, int, float, float))setProxerRowActive)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
-    decaySteerRate(state);
-    updateDriverState(state);
-    updateDriverImpactTimer(state);
+    void *vehicle;
+    float speed;
+    float distanceThisFrame;
+    ((void (*)(void *, int))fn_801961F8)(driver, 0);
+    vehicle = *(void **)((char *)driver + 0x294);
+    speed = *(float *)((char *)vehicle + 0x25D4);
+    distanceThisFrame = sSecondsPerFrame * speed;
+    sAccumulatedDriverSpeed += distanceThisFrame;
+    ((void (*)(int, int, int, float, float))setProxerRowActive)(defaultProxer, *(int *)((char *)driver + 0x290), 1, distanceThisFrame, speed);
+    decaySteerRate(driver);
+    updateDriverState(driver);
+    updateDriverImpactTimer(driver);
 }
 #pragma dont_inline reset
 void fn_80196414(void *arg0) {
