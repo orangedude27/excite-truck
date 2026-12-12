@@ -597,28 +597,31 @@ extern "C" void buildContestEntries(void) {
 
 #pragma pop
 
-void *destroyGateChallengeAndFree(void *object, s32 deleting) {
-    /* Destroy/clear embedded subobjects at +0xE0 and +0x34, then optionally free. */
-    if (object != 0) {
-        if ((u32)object + 0xE0 != 0) {
-            if ((u32)object + 0xE0 != 0) {
-                ((s32 *)object)[56] = 0;
-                ((s32 *)object)[57] = 0;
-                ((s32 *)object)[58] = 0;
+void *destroyGateChallengeAndFree(void *challenge, s32 deleteFlag) {
+    /* Deleting destructor of a gate-challenge object: tear down the two embedded
+       entry lists (three words each, at +0xE0 and +0x34), then free the object
+       through the game's operator delete when deleteFlag is positive.  The
+       repeated nesting is what the compiler's inline empty sub-destructors left. */
+    if (challenge != 0) {
+        if ((u32)challenge + 0xE0 != 0) {
+            if ((u32)challenge + 0xE0 != 0) {
+                ((s32 *)challenge)[56] = 0;
+                ((s32 *)challenge)[57] = 0;
+                ((s32 *)challenge)[58] = 0;
             }
         }
-        if (object != 0) {
-            if ((u32)object + 0x34 != 0) {
-                if ((u32)object + 0x34 != 0) {
-                    ((s32 *)object)[13] = 0;
-                    ((s32 *)object)[14] = 0;
-                    ((s32 *)object)[15] = 0;
+        if (challenge != 0) {
+            if ((u32)challenge + 0x34 != 0) {
+                if ((u32)challenge + 0x34 != 0) {
+                    ((s32 *)challenge)[13] = 0;
+                    ((s32 *)challenge)[14] = 0;
+                    ((s32 *)challenge)[15] = 0;
                 }
             }
         }
-        if (deleting > 0) fn_80128668(object);
+        if (deleteFlag > 0) fn_80128668(challenge);
     }
-    return object;
+    return challenge;
 }
 
 /* Clear three dwords at +0x34..+0x3C when present, optionally freeing the object. */
