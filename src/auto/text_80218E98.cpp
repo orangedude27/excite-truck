@@ -1316,7 +1316,7 @@ extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
        ArtSet), clear the resource slot, run the base widget destructor, and free the
        storage when shouldDelete > 0. */
     if (widget != 0) {
-        *(void **)widget = TextLabelVTable;
+        *(void **)widget = lbl_8033F434;
         switch (*(s32 *)((u8 *)widget + 0x244)) {
         case 3:
         case 6:
