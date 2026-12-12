@@ -659,7 +659,7 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
 }
 #pragma opt_dead_assignments reset
 /* Forward action (vslot 12) to the subobject at +0x270C; on mode 0x6D reset the local timer/state fields. */
-extern "C" void fn_801A5D80(void *self, int arg1, int arg2, int mode, int arg4) {
+extern "C" void forwardSubobjectAction12(void *self, int arg1, int arg2, int mode, int arg4) {
     class Obj {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
