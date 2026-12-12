@@ -260,7 +260,7 @@ extern "C" void fn_801D0934(void *notifier) {
  * own +0x23C sub-object and the object's record index (+0x1EC).  This is the
  * third of the four walkers of this list -- fn_801D08C0, fn_801D0934, this one
  * and fn_801D0A24 run virtual slots 0, 1, 2 and 3 of every entry. */
-extern "C" void notifySoeventListenersList2(void *notifier, void *eventData) {
+/* Call virtual slot 2 (onEvent) of every listener in sDispatchList2 with the notifier's sub-object and the event data. */ extern "C" void notifySoeventListenersList2(void *notifier, void *eventData) {
     struct Listener {
         virtual void f0();
         virtual void f1();
