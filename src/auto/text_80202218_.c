@@ -291,7 +291,7 @@ void fn_80202718(int arg0) {
     extern void *getCarRecord(void);
     extern void fn_801DCEF0(void);
     extern int modPoolGetLoadedModelId(int);
-    extern void fn_802C7458(int, int);
+    extern void MRModel_SubmitInstanceWithMask(int, int);
     int i, center, result, count, base, dir;
     int *data;
     float x, y, z;
@@ -336,7 +336,7 @@ void fn_80202718(int arg0) {
         modPoolRequestModelLoad(data[3], 0);
         result = modPoolGetLoadedModelId(data[3]);
         if (result != -1) {
-            fn_802C7458(result, -13);
+            MRModel_SubmitInstanceWithMask(result, -13);
             count = gSelectedModelIds[0x20];
             if ((unsigned int)count < 0x20) {
                 gSelectedModelIds[count] = result;

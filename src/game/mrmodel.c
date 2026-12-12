@@ -63,7 +63,7 @@ extern int fn_802C9638(void *, unsigned char *, float);
  * display entry into a node's list and MRModel_SubmitDisplayEntries sorts those entries and
  * submits them; gModelBatchActive says whether the caller is batching the submits
  * (beginModelBatch sets it, submitModelBatch clears it), and lbl_8055D008 is the mask of
- * group bits the caller wants drawn (MRModel_SubmitInstanceAt and fn_802C7458 set it per
+ * group bits the caller wants drawn (MRModel_SubmitInstanceAt and MRModel_SubmitInstanceWithMask set it per
  * call). */
 struct GroupList;
 struct ElementList;
@@ -1667,7 +1667,7 @@ void MRModel_SetInstanceTransform(int instanceId, void *transform) {
 
 /* Draw a model instance with a temporary group mask: test its stored transform
    against the view and submit it for drawing if visible, then restore the mask. */
-/* Draw one model instance under a temporary group mask: set the mask, view-cull the instance, submit it if visible, then restore the previous mask. */ void fn_802C7458(int instanceId, int groupMask) {
+/* Draw one model instance under a temporary group mask: set the mask, view-cull the instance, submit it if visible, then restore the previous mask. */ void MRModel_SubmitInstanceWithMask(int instanceId, int groupMask) {
     float distance;
     unsigned char visibilityStatus;
     int savedGroupMask;
