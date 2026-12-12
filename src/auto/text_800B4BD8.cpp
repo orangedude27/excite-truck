@@ -4541,7 +4541,7 @@ extern "C" s32 VFiPFENT_AdjustSFN(void *dir, s8 *sfn) {
 /* Pack the current date/time into FAT-style directory timestamp fields.
  * *dateOut receives year/month/day packed into 16 bits, *timeOut receives
  * hour/minute/second packed into 16 bits, and the current second is returned. */
-extern "C" u8 fn_800AB2F4(void *dateOut, void *timeOut, s32 unused) {
+extern "C" u8 packCurrentDateAndTime(void *dateOut, void *timeOut, s32 unused) {
     struct DateFields {
         s32 year;
         s32 month;
@@ -8523,7 +8523,7 @@ struct VFiPFDirEntry {
     ent->volume = volume;
     ent->reserved21B = 0;
     ent->attrs = 0x20; /* archive */
-    ent->createTenths = ((u8 (*)(void *, void *))fn_800AB2F4)(&ent->createDate, &ent->createTime);
+    ent->createTenths = ((u8 (*)(void *, void *))packCurrentDateAndTime)(&ent->createDate, &ent->createTime);
     ent->accessDate = ent->createDate;
     ent->writeTime = ent->createTime;
     ent->writeDate = ent->createDate;
@@ -8648,7 +8648,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
             return 10;
         if (frame.flags4FC & 0x10)
             return 0x17;
-        ((void (*)(u16 *, u32 *))fn_800AB2F4)(&frame.name502, &frame.value8);
+        ((void (*)(u16 *, u32 *))packCurrentDateAndTime)(&frame.name502, &frame.value8);
     } else {
         status = ((s32 (*)(s32, void *, void *))VFiPFENT_CreateFileEntry)((s32)volume, frame.entryState, frame.pathDir);
         if (status == 8) {
@@ -8691,10 +8691,10 @@ extern "C" void fn_800B36C4(s32, s32, s32);
                     ((s32 (*)(void *, u32, s32, u32))VFiPFFreeClusters)(frame.temp70 + 8, frame.output514, -1, frame.record508);
                 frame.output514 = 0;
                 frame.record508 = 0;
-                ((void (*)(u16 *, u16 *))fn_800AB2F4)(&frame.name506, &frame.name504);
+                ((void (*)(u16 *, u16 *))packCurrentDateAndTime)(&frame.name506, &frame.name504);
                 frame.name502 = frame.name506;
             } else {
-                ((void (*)(u16 *, u32 *))fn_800AB2F4)(&frame.name502, &frame.value8);
+                ((void (*)(u16 *, u32 *))packCurrentDateAndTime)(&frame.name502, &frame.value8);
             }
         } else if (status != 0) {
             return status;

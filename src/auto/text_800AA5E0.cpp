@@ -1879,7 +1879,7 @@ extern "C" s32 VFiPFENT_AdjustSFN(void *dir, s8 *sfn) {
 /* Pack the current date/time into FAT-style directory timestamp fields.
  * *dateOut receives year/month/day packed into 16 bits, *timeOut receives
  * hour/minute/second packed into 16 bits, and the current second is returned. */
-extern "C" u8 fn_800AB2F4(void *dateOut, void *timeOut, s32 unused) {
+extern "C" u8 packCurrentDateAndTime(void *dateOut, void *timeOut, s32 unused) {
     struct DateFields {
         s32 year;
         s32 month;
