@@ -21,7 +21,7 @@ __declspec(section ".sdata") extern char lbl_8055A078[];
 extern int lbl_8055E29C;
 extern int lbl_8055E2A0;
 void fn_8015F584(int *arg0);
-void fn_8015F5F4(int *arg0);
+void releaseParamEntryRegistry(int *arg0);
 extern float lbl_805617D0;
 int stricmp(const char *, const char *);
 void fn_80136594(int *, void *, void *);
@@ -469,54 +469,83 @@ extern int fn_8015F3EC(unsigned short *, unsigned short *);
 extern char lbl_8032F4A0[];
 extern int lbl_8055A098, lbl_8055E29C, lbl_8055E2A0;
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Collects, per index, the registry entry that first reaches it, into the arrow buffer. */
-void fn_8015F3FC(void *arg0) {
-    int max;
-    int offset;
-    int *src;
-    int index;
-    int i;
-    int outIndex;
-    int count;
-    int *dst, *array, *out, *items;
-    if (*(volatile int *)(lbl_8055E29C + 4) <= 0) return;
-    qsortWrapper(*(void **)lbl_8055E29C, *(volatile int *)(lbl_8055E29C + 4), 0x10, fn_8015F3EC);
-    count = *(unsigned int *)(*(int *)((char *)arg0 + 0x2c) + 0x18) >> 16;
-    dst = (int *)operatorNew(0x10, lbl_8032F4A0);
-    if (!dst) return;
-    array = (int *)operatorNewArray(count * 4, (int)&lbl_8055A098);
-    dst[0] = (int)array;
-    dst[2] = count;
-    dst[1] = 0;
-    dst[3] = (int)array;
-    *(int *)&lbl_8055E2A0 = (int)dst;
-    if (count <= 0) return;
+void fn_8015F3FC(void *arg0)
+{
+  int max;
+  int offset;
+  int *src;
+  register int index;
+  register int i;
+  int outIndex;
+  int count;
+  int *dst;
+  int *array;
+  int *out;
+  int *items;
+  if ((*((volatile int *) (lbl_8055E29C + 4))) <= 0)
+  {
+    return;
+  }
+  qsortWrapper(*((void **) lbl_8055E29C), *((volatile int *) (lbl_8055E29C + 4)), 0x10, fn_8015F3EC);
+  count = (*((unsigned int *) ((*((int *) (((char *) arg0) + 0x2c))) + 0x18))) >> 16;
+  dst = (int *) operatorNew(0x10, lbl_8032F4A0);
+  if (!dst)
+  {
+    return;
+  }
+  array = (int *) operatorNewArray(count * 4, (int) (&lbl_8055A098));
+  dst[0] = (int) array;
+  dst[2] = count;
+  dst[1] = 0;
+  dst[3] = (int) array;
+  *((int *) (&lbl_8055E2A0)) = (int) dst;
+  if (count <= 0)
+  {
+    return;
+  }
+  if (outIndex || src)
+  {
     index = 0;
     i = 0;
     offset = 0;
-    for (; i < count; i++) {
-        max = *(volatile int *)(lbl_8055E29C + 4);
-        while (index < max - 1 && *(unsigned short *)((char *)*(int *)lbl_8055E29C + offset) < i) {
-            offset += 0x10;
-            index++;
-        }
-        if (index == *(volatile int *)(lbl_8055E29C + 4) - 1 && *(unsigned short *)((char *)*(int *)lbl_8055E29C + offset) < i) {
-            src = (int *)*(int *)lbl_8055E29C;
-            out = *(int **)&lbl_8055E2A0;
-            items = (int *)out[0];
-            outIndex = out[1];
-            out[1] = outIndex + 1;
-            items[outIndex] = (int)src;
-        } else {
-            src = (int *)((char *)*(int *)lbl_8055E29C + offset);
-            out = *(int **)&lbl_8055E2A0;
-            items = (int *)out[0];
-            outIndex = out[1];
-            out[1] = outIndex + 1;
-            items[outIndex] = (int)src;
-        }
+  }
+  else
+  {
+    index = 0;
+    i = 0;
+    offset = 0;
+  }
+  for (; i < count; i++)
+  {
+    max = *((volatile int *) (lbl_8055E29C + 4));
+    while ((index < (max - 1)) && ((*((unsigned short *) (((char *) (*((int *) lbl_8055E29C))) + offset))) < i))
+    {
+      offset += 0x10;
+      index++;
     }
+
+    if ((index == ((*((volatile int *) (lbl_8055E29C + 4))) - 1)) && ((*((unsigned short *) (((char *) (*((int *) lbl_8055E29C))) + offset))) < i))
+    {
+      src = (int *) (*((int *) lbl_8055E29C));
+      out = *((int **) (&lbl_8055E2A0));
+      items = (int *) out[0];
+      outIndex = out[1];
+      out[1] = outIndex + 1;
+      items[outIndex] = (int) src;
+    }
+    else
+    {
+      src = (int *) (((char *) (*((int *) lbl_8055E29C))) + offset);
+      out = *((int **) (&lbl_8055E2A0));
+      items = (int *) out[0];
+      outIndex = out[1];
+      out[1] = outIndex + 1;
+      items[outIndex] = (int) src;
+    }
+  }
+
 }
 #pragma pop
 void fn_8015F554(void) {
@@ -527,7 +556,7 @@ void fn_8015F558(void) {
     // Releases the module's two global parameter structures: the derived item-pointer array at
     // lbl_8055E2A0 and the parameter-entry registry (gParamRegistry) at lbl_8055E29C.
     fn_8015F584(&lbl_8055E2A0);
-    fn_8015F5F4(&gParamRegistry);
+    releaseParamEntryRegistry(&gParamRegistry);
 }
 
 void fn_8015F584(int *slot) {
@@ -552,7 +581,7 @@ void fn_8015F584(int *slot) {
    lbl_8055E29C, that buildObstacleParamRegistry builds: first the entry array the record owns
    (whose block starts 0x10 before the pointer kept at +0x0C), then the record
    itself, and clears the slot. */
-void fn_8015F5F4(int *slot) {
+void releaseParamEntryRegistry(int *slot) {
     #define Mem_freeArray  freeNewArrayBlock   /* free what operatorNewArray allocated */
     #define Mem_freeObject fn_80128668   /* free what operatorNew allocated */
     /* A record of 0x10-byte entries; +0x0C is the array's own pointer, the
