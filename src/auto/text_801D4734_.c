@@ -589,7 +589,7 @@ void fn_801D5010(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Returns nonzero if any element in the list accepts the given test arguments. */
-extern "C" int fn_801D5014(void *list, int arg1, int arg2, int arg3) {
+extern "C" int testActionSequenceElements(void *list, int arg1, int arg2, int arg3) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -1190,7 +1190,7 @@ int fn_801D5A24(int sequence) {
 #pragma dont_inline on
 int fn_801D5A2C(void *actionSequence, int testArg1, int testArg2) {
 #define gActionSequenceList actionSequenceList
-#define ActionSequence_test fn_801D5014
+#define ActionSequence_test testActionSequenceElements
     /* If the action sequence is registered, test its sub-elements with the two arguments; otherwise return 0. */
     void **entries = (void **)gActionSequenceList[0];
     int count = gActionSequenceList[1];
