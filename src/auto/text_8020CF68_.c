@@ -257,7 +257,7 @@ extern "C" void fn_8020D1C8(void) {
  * "volume just changed" marks are cleared before the panel's transition
  * starts.
  */
-void openVolumeOptionsPanel(void) {
+/* Opens the options-menu volume panel: snapshots the current music/effects volumes into its editing and saved slots, mutes the game (volume-dash handle to minimum, sound manager paused, voices rebuilt), resets the selection to the first slider and starts the panel transition. */ void openVolumeOptionsPanel(void) {
     /* this panel's state, laid out in .sbss (see fn_8020D178/fn_8020D1C8) */
 #define volMenuHandle     lbl_8055EE74
 #define volMenuSelection  lbl_8055EE78
