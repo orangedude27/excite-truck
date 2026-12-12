@@ -220,7 +220,7 @@ loop:
     }
 }
 #pragma scheduling on
-extern "C" void fn_802A1660(void) {
+extern "C" void shutdownTerrainTrailHandlers(void) {
     /* Unregister the terrain callback and reset/clear all 8 terrain handler slots. */
     class Dummy {
     public:
