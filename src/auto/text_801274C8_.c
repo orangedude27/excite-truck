@@ -78,7 +78,7 @@ s32 fn_801274C8(void) {
 #pragma scheduling 603
 /* Initializes the profiler: clears the channel table and index buffer, takes the first time
  * sample and registers Profiler_Update as the periodic "ProfUpdate" background task. */
-s32 profilerInit(void) {
+/* Initializes the profiler: clears the channel table and index buffer, takes the first time sample, registers Profiler_Update as the periodic "ProfUpdate" background task and zeroes the counters. */ s32 profilerInit(void) {
     memset(gProfilerChannels, 0, 0x480);
     memset(lbl_8041DC10, 0, 0x10);
     Profiler_Update();
