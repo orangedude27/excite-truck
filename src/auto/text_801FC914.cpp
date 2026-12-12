@@ -1856,14 +1856,14 @@ extern "C" void* fn_801FF6B4(void* pool, int shouldFree) {
     return pool;
 }
 
-extern "C" void fn_801FF924(void*, void*, float);
+extern "C" void advanceDronePoolDrones(void*, void*, float);
 void updateDronePools(void* arg0, float farg0) {
     /* Update each 0x98-byte element in the container's list (count at +0x4C0). */
     char* entry = (char*)arg0;
     int i = 0;
 
     while (i < *(int*)((char*)arg0 + 0x4C0)) {
-        fn_801FF924(arg0, entry, farg0);
+        advanceDronePoolDrones(arg0, entry, farg0);
         entry += 0x98;
         i++;
     }
@@ -1932,7 +1932,7 @@ extern "C" void initDronePool(void *arg0, void *dest, int src) {
     *(int *)((char *)dest + 0x94) = 0;
 }
 
-extern "C" void fn_801FF924(void* arg0, void* arg1, float farg0) {
+extern "C" void advanceDronePoolDrones(void* arg0, void* arg1, float farg0) {
     /* For each pointer in the object's list at arg1+0x50 (count at arg1+0x94),
      * call fn_801FCAAC with the pointer and farg0. */
     char* entry = (char*)arg1;
