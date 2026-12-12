@@ -754,34 +754,34 @@ test:
  * texture.  fn_8028F0C0 calls it on a list and the next non-empty one, and
  * fn_8028F2EC uses the handle it returns to keep that texture together across
  * the two runs; EF_NO_TEXTURE means the lists share no texture. */
-int findSharedEmitterTexture(int *listA, int *listB, int excludeTexId) {
-    int outerCount;
+/* First texture the two priority-group emitter lists have in common: for every emitter of listA whose texture is not excludeTexId (the one the previous group already carried over), look for an emitter of listB drawn with the same texture and return that handle; EF_NO_TEXTURE means they share none. */ int findSharedEmitterTexture(int *listA, int *listB, int excludeTexId) {
+    int outerListCount;
     int outerIndex;
-    EfEmitter *item;
-    int innerCount;
-    int i;
-    int texId;
-    EfEmitter **cursor;
-    int found;
-    int otherTexId;
-    outerCount = ((EfList *)listA)->count;
-    for (outerIndex = 0; outerIndex < outerCount; outerIndex++) {
-        texId = ((EfEmitter *)*listA)->texHandle;
-        if (texId != excludeTexId) {
-            innerCount = ((EfList *)listB)->count;
-            cursor = (EfEmitter **)listB;
-            found = 0;
-            i = 0;
+    EfEmitter *emitter;
+    int innerListCount;
+    int innerIndex;
+    int textureId;
+    EfEmitter **innerCursor;
+    int foundSameTexture;
+    int otherTextureId;
+    outerListCount = ((EfList *)listA)->count;
+    for (outerIndex = 0; outerIndex < outerListCount; outerIndex++) {
+        textureId = ((EfEmitter *)*listA)->texHandle;
+        if (textureId != excludeTexId) {
+            innerListCount = ((EfList *)listB)->count;
+            innerCursor = (EfEmitter **)listB;
+            foundSameTexture = 0;
+            innerIndex = 0;
             goto inner_check;
 inner_body:
-            item = *cursor;
-            cursor++;
-            i++;
-            otherTexId = item->texHandle;
-            found = (texId == otherTexId);
+            emitter = *innerCursor;
+            innerCursor++;
+            innerIndex++;
+            otherTextureId = emitter->texHandle;
+            foundSameTexture = (textureId == otherTextureId);
 inner_check:
-            if (found == 0 && i < innerCount) goto inner_body;
-            if (found != 0) return texId;
+            if (foundSameTexture == 0 && innerIndex < innerListCount) goto inner_body;
+            if (foundSameTexture != 0) return textureId;
         }
         listA++;
     }
