@@ -758,7 +758,7 @@ test3:
 /* Invoke the run method (vtable slot 0x34) on each element in an action sequence.
  * When the sequence state is nonzero, iterates its element list and then sets
  * the state to ACTION_SEQ_READY (1). */
-extern "C" void fn_801D52A4(void *arg0) {
+extern "C" void resetActionSequence(void *arg0) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
@@ -979,15 +979,15 @@ fetch:
         i += 1;
     }
 }
-extern void fn_801D52A4();
-/* Calls fn_801D52A4 for each element in the global list at actionSequenceList. */
+extern void resetActionSequence();
+/* Calls resetActionSequence for each element in the global list at actionSequenceList. */
 int fn_801D56C0(void *alarm) {
     int offset;
     int index;
     offset = 0;
     index = 0;
     while (index < actionSequenceList[1]) {
-        fn_801D52A4(*(int *)((char *)actionSequenceList[0] + offset));
+        resetActionSequence(*(int *)((char *)actionSequenceList[0] + offset));
         offset += 4;
         index += 1;
     }
