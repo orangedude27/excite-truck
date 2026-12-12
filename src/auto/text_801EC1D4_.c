@@ -57,7 +57,7 @@ long fn_801ECB60();
 extern unsigned int lbl_8055EBC8;
 void fn_801F131C(void *, long, void *, float);
 void fn_801EFC90(long, long, void *);
-extern float lbl_80488668[3]; /* saved render state; [2] = draw scale */
+extern float sSavedRenderState[3]; /* saved render state; [2] = draw scale */
 extern unsigned int lbl_8055EBC8;
 long fn_801ECB60();
 extern float s_floatEpsilon[];
@@ -69,18 +69,18 @@ void fn_801EC1D4(void) {
     /* Seed the saved render state with the UI's default light colours: a muted
      * blue-gray diffuse and a warm cream ambient, applied (and later restored)
      * around the vehicle-render effect pass in drawVehiclesForPass. */
-    ((unsigned int *)lbl_80488668)[0] = UI_LIGHT_DIFFUSE_MODE0;
-    ((unsigned int *)lbl_80488668)[1] = UI_LIGHT_AMBIENT;
+    ((unsigned int *)sSavedRenderState)[0] = UI_LIGHT_DIFFUSE_MODE0;
+    ((unsigned int *)sSavedRenderState)[1] = UI_LIGHT_AMBIENT;
 }
 
 void *fn_801EC1F8(void) {
     /* Return the base of the saved UI render-state block: [0]/[1] hold the packed diffuse/ambient light colours and [2] the draw scale. */
-    return lbl_80488668;
+    return sSavedRenderState;
 }
 
-/* Pointer to the saved ambient-light colour slot (lbl_80488668[1]) of the UI render state. */
+/* Pointer to the saved ambient-light colour slot (sSavedRenderState[1]) of the UI render state. */
 void *fn_801EC204(void) {
-    return &lbl_80488668[1];
+    return &sSavedRenderState[1];
 }
 
 extern double atan2Thunk(float,float);
@@ -542,7 +542,7 @@ void updateVehicleLodIndex(void *vehicleRender) {
  * through fn_802C99E8; vehicleRender+0x3C points to that owner. */
 void fn_801ECC70(void *vehicleRender) {
     void *owner = *(void **)((char *)vehicleRender + 0x3C);
-    fn_802C99E8(owner, lbl_80488668[2] * *(float *)((char *)owner + 0x2CC));
+    fn_802C99E8(owner, sSavedRenderState[2] * *(float *)((char *)owner + 0x2CC));
 }
 #pragma dont_inline reset
 
@@ -587,9 +587,9 @@ void drawVehiclesForPass(long renderObj, long pass) {
             count++;
         }
     }
-    lbl_80488668[2] = ((float (*)(float))fn_802C99E8)(lbl_80562E90);
-    savedDrawColor = setDrawListColor(((int *)lbl_80488668)[0]);
-    savedAmbientColor = setLightAmbientColor(((int *)lbl_80488668)[1]);
+    sSavedRenderState[2] = ((float (*)(float))fn_802C99E8)(lbl_80562E90);
+    savedDrawColor = setDrawListColor(((int *)sSavedRenderState)[0]);
+    savedAmbientColor = setLightAmbientColor(((int *)sSavedRenderState)[1]);
     /* Attached effect objects of the other vehicles. */
     {
         int k;
@@ -636,7 +636,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
         drawPlayerVehicle(playerVehicle);
         if (vehicleGroup != 0) fn_802AB994();
     }
-    ((float (*)(float))fn_802C99E8)(lbl_80488668[2]);
+    ((float (*)(float))fn_802C99E8)(sSavedRenderState[2]);
     setLightAmbientColor(savedAmbientColor);
     setDrawListColor(savedDrawColor);
 }
@@ -934,8 +934,8 @@ void drawPlayerInteriorView(void *vehicleRender) {
     if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1) &&
         fn_801E89C8(-1) != 0) {
         owner = *(void **)((char *)vehicleRender + 0x3C);
-        lbl_80488668[2] = fn_802C99E8(owner, *(float *)((char *)owner + 0x2CC));
-        fn_802C99E8(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), lbl_80488668[2]);
+        sSavedRenderState[2] = fn_802C99E8(owner, *(float *)((char *)owner + 0x2CC));
+        fn_802C99E8(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), sSavedRenderState[2]);
     }
 }
 
