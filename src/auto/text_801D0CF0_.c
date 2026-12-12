@@ -6,7 +6,7 @@
  * first) and drop out again in their destructors through unregisterManager;
  * lbl_8055E8E8 is the count and lbl_80438818 holds up to 16 of them.
  * fn_801D0E0C..notifyCallbackObjects call one virtual of every manager -- init (+0xC),
- * reset (+0x10), update (+0x14) and exit (+0x18) -- and fn_801D0CFC deletes
+ * reset (+0x10), update (+0x14) and exit (+0x18) -- and destroyAllManagers deletes
  * them all at shutdown.  The common base class keeps its virtual destructor
  * at vtable +0x8 and has no data of its own beyond the vtable pointer. */
 extern int lbl_8055E8E8;
@@ -25,7 +25,7 @@ void __AXDSPInitCallback_801D0CF0(void) {
  * up to 16 fit in lbl_80438818): walk the list back to front and delete each
  * object through its virtual destructor, then reset the count.  Run at the end
  * of the game's global shutdown (globalShutdown). */
-extern "C" void fn_801D0CFC(void) {
+extern "C" void destroyAllManagers(void) {
     class Manager {
     public:
         virtual ~Manager();

@@ -1343,7 +1343,7 @@ extern "C" void fn_801B531C(void);
 extern "C" void fn_801CEFC4(void);
 extern "C" void fn_80206550(int);
 extern "C" void fn_801D0E70(void);
-extern "C" void fn_801D0CFC(void);
+extern "C" void destroyAllManagers(void);
 #pragma cplusplus on
 /* Global teardown: shuts down all subsystems, disables registered elements, frees the game state block and clears globals. */ extern "C" void globalShutdown(void) {
     class Element {
@@ -1383,7 +1383,7 @@ extern "C" void fn_801D0CFC(void);
     lbl_8055E414 = 0;
     fn_801CEFC4(); fn_80206550(1); fn_801D0E70();
     activeCarCount = 0;
-    fn_801D0CFC();
+    destroyAllManagers();
 }
 #pragma cplusplus off
 /* Tail-call thunk for external callers of fn_801E21B4, which caches its
