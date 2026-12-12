@@ -387,9 +387,9 @@ extern int lbl_8055F978;
  * loading the "TLST" data and building the per-entry state. */
 void fn_802AEAA8(void) { fn_802BDC3C(); }
 
-#pragma dont_inline fn_802AEAAC
+#pragma dont_inline applyActiveMaterialSet
 /* Initialize or refresh global UI/view state from the config object at gActiveMaterialSet and dispatch per-slot and final setup calls. */
-void fn_802AEAAC(void) {
+void applyActiveMaterialSet(void) {
     int offset;
     int i;
     if (gActiveMaterialSet == 0) {
@@ -676,7 +676,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     u8 *temp_r7_2;
 
     u8 *workspace = (u8 *)lbl_804BD8E8;
-    fn_802AEAAC();
+    applyActiveMaterialSet();
     initMaterialRenderState(lbl_8055F974);
     fn_802B2D24(lbl_8055F978);
     temp_r14 = workspace + 0x7C8;
