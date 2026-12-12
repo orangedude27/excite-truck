@@ -11,7 +11,7 @@ extern f64 lbl_80561308, lbl_80561310;
 extern void *getContestSlotEntry(s32);
 extern s32 *getSceneState(void);
 extern u32 lbl_80559BD8;
-extern const char lbl_8032BC84[], lbl_8032BC94[], lbl_8032BCA0[];
+extern const char lbl_8032BC84[], sNullDriverName[], lbl_8032BCA0[];
 extern const char NullDriverVtable[], lbl_8032BCC0[];
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *getCurrentModeObject(void);
@@ -640,7 +640,7 @@ s32 fn_80134F40(void) {
 }
 #pragma scheduling invalid_target
 void *fn_80134FF8(void) {
-    void **object = operatorNew(4, lbl_8032BC94);
+    void **object = operatorNew(4, sNullDriverName);
     /* Allocate a NullDriver instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)NullDriverVtable;
