@@ -35,7 +35,7 @@ typedef struct RenderEntry { void *name; int state; int kind; RenderNode *nodes;
 typedef struct RenderList { RenderEntry **items; int count; } RenderList;
 typedef struct RenderMatrix { int words[8]; } RenderMatrix;
 /* Pool of 0x44-byte tree-shadow-list entries ("treeshdwlst", global lbl_8055FA7C),
- * allocated by createTreeShadowListPool and destroyed by fn_802B9DD0. */
+ * allocated by createTreeShadowListPool and destroyed by destroyTreeShadowListPool. */
 typedef struct TreeShadowListPool {
     int items;     /* 0x00: base of 0x44-byte entry array */
     int usedCount; /* 0x04: number of entries allocated so far */
@@ -107,7 +107,7 @@ extern int callWithCallback(void *, char *);
 extern int Abend_Panic(const char *, ...);
 extern void *lbl_8055FA78;
 extern void *lbl_8055FA80;
-void fn_802B9DD0(void *);
+void destroyTreeShadowListPool(void *);
 void fn_802B9E4C(void *);
 void fn_802B9EC8(void *);
 void destroyRecordManager(void **);
@@ -882,7 +882,7 @@ void fn_802B9D08(void) {
     register int offset;
     register long i;
     base = lbl_804BFFE8;
-    fn_802B9DD0(&lbl_8055FA7C);
+    destroyTreeShadowListPool(&lbl_8055FA7C);
     fn_802B9E4C(&lbl_8055FA78);
     list = (void **)(base + 0x0C);
     i = 0;
@@ -915,7 +915,7 @@ clear = 0;
 #pragma pop
 /* Destroy the tree-shadow-list entry pool (*poolSlot, e.g. gTreeShadowListPool),
  * freeing its 0x10-byte-cookie-prefixed entry array and the pool header itself. */
-void fn_802B9DD0(void* poolSlot) {
+void destroyTreeShadowListPool(void* poolSlot) {
     TreeShadowListPool* pool = *(TreeShadowListPool**)poolSlot;
     if (pool != NULL) {
         if (pool != NULL) {
