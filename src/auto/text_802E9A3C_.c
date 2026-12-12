@@ -1390,7 +1390,7 @@ long fn_802EC370(Mp3Stream *stream) { return stream->length; }
 
 /* Reads count bytes from the stream's buffer at its current position (+8) into
    dst and advances the position, if the read fits within the buffer limit (+C). */
-int readMp3StreamBuffer(void *stream, void *dst, int count) {
+/* Buffered MP3-stream read: copy count bytes from the stream's data buffer at its cursor (+8) into dst and advance the cursor, if the read fits within the buffer limit (+C). */ int readMp3StreamBuffer(void *stream, void *dst, int count) {
     int pos = *(int *)((char *)stream + 8);
     if (pos >= 0 && pos + count <= *(int *)((char *)stream + 0xC)) {
         memcpy(dst, (char *)*(char **)((char *)stream + 4) + pos, count);
