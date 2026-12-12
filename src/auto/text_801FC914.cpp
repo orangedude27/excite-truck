@@ -1280,18 +1280,18 @@ extern "C" void swapArchiveEndian(void *unused, unsigned char *p)
   p[0x6fe] = __repair_a8_1;
 }
 #pragma pop
-extern "C" void addPathSpawnEntry(void *container, void *entry) {
+/* Append the trkef path record at record+0x2C as the spawner's next PathSpawnEntry (4 max, panic beyond). */ extern "C" void addPathSpawnEntry(void *spawner, void *record) {
 #define hermitePathLimitMsg lbl_8033B654
     /* Append a path entry (at entry+0x2C) to the container, filling slot fields; max 4 entries. */
-    char *pathData = (char *)entry + 0x2C;
-    int count = *(int *)((char *)container + 0x94);
+    char *pathData = (char *)record + 0x2C;
+    int count = *(int *)((char *)spawner + 0x94);
     if (count >= 4)
         Abend_Panic(hermitePathLimitMsg);
-    count = *(int *)((char *)container + 0x94);
-    char *slot = (char *)container + count * 0x24;
+    count = *(int *)((char *)spawner + 0x94);
+    char *slot = (char *)spawner + count * 0x24;
     *(char **)(slot + 4) = pathData;
-    fillPathSpawnEntry(container, slot + 4);
-    ++*(int *)((char *)container + 0x94);
+    fillPathSpawnEntry(spawner, slot + 4);
+    ++*(int *)((char *)spawner + 0x94);
 #undef hermitePathLimitMsg
 }
 
