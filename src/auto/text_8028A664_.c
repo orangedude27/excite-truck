@@ -329,7 +329,7 @@ s32 fn_8028A85C(s32 object, s32 count) {
 extern void fn_8028C92C(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_8028A89C(void) {
+extern "C" void resetEffectSystems(void) {
     /* Update global effect objects and each active slot in the 8-entry table (v1). */
     class Dummy { public: virtual void v0(); virtual void v1(); };
     resetSparkSystem(shortSparkSystem);
@@ -540,7 +540,7 @@ extern "C" void initTerrainChunks(void *arg0) {
 /* Shutdown: walks the 8 effect-spawn groups kept at terrainChunkTable (one 0x10-byte slot
  * per group type: the object pointer at +0x00, then its parameters), deletes each live
  * object through its virtual destructor and clears the slot, so the update and spawn
- * passes (fn_8028A89C, fn_8028ADF4, ...) stop seeing them. */
+ * passes (resetEffectSystems, fn_8028ADF4, ...) stop seeing them. */
 extern "C" void destroyEffectGroups(void) {
     struct Slot {
         void *object;   /* +0x00 the group's object, 0 when the slot is free */
