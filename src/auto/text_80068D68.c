@@ -2211,10 +2211,10 @@ void fn_8006A39C(u32 pAlarm, u32 pContext)
 }
 
 /* WUD substate 0x11: persist BT device info to SC when ready, advancing state 1 -> 2. */
-void wudSaveBtInfo(void)
+/* WUD substate 0x11: write the BT device info to System Configuration when it is ready, then advance the substate from 1 to 2. */ void wudSaveBtInfo(void)
 {
-    volatile u8 *wudCb = wudCB;
-    u8 substate = wudCb[0x11];
+    volatile u8 *wudControl = wudCB;
+    u8 substate = wudControl[0x11];
     switch (substate) {
     case 1:
         if (SCCheckStatus() == 0 && SCSetBtDeviceInfoArray(lbl_80393058) != 0) {
@@ -2223,7 +2223,7 @@ void wudSaveBtInfo(void)
         } else {
             substate = 1;
         }
-        wudCb[0x11] = substate;
+        wudControl[0x11] = substate;
         break;
     case 2:
         break;
