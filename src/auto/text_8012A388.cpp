@@ -93,7 +93,7 @@ extern "C" char *gameStrrchr(char *, int);
 extern "C" s32 getResourceData(s32, s32, s32, s32, s32, s32);
 class Unk8012A570 { public: virtual ~Unk8012A570(); };
 
-extern "C" s32 lbl_8055E004;
+extern "C" s32 sAsyncResourcePoolRefCount;
 extern "C" void **lbl_8055E008;
 extern "C" u32 lbl_805599A0;
 extern "C" u8 sAsyncResourcePoolName[];
@@ -241,7 +241,7 @@ extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
 /* Lazily create the shared fixed-size pool object, pop one element from it and
    bump the live-user count on success (size/name are ignored; the layout is fixed). */
 extern "C" void *fn_8012A570(u32 size, void *name) {
-#define poolRefCount lbl_8055E004
+#define poolRefCount sAsyncResourcePoolRefCount
 #define poolObject lbl_8055E008
 #define Pool_NAME sAsyncResourcePoolName
     if (poolRefCount == 0) {
@@ -262,7 +262,7 @@ extern "C" void *fn_8012A570(u32 size, void *name) {
 extern "C" void fn_8012A5E8(void *element) {
     /* Return an element to the shared pool and destroy the pool when the last user releases it. */
     fn_8012A364(lbl_8055E008, element);
-    if (--lbl_8055E004 == 0) {
+    if (--sAsyncResourcePoolRefCount == 0) {
         delete (Unk8012A570 *)lbl_8055E008;
         lbl_8055E008 = 0;
     }
@@ -280,7 +280,7 @@ extern "C" void fn_8012A648(void) {
 #pragma scheduling reset
 #pragma dont_inline on
 extern "C" void destroySharedPool(void) {
-#define poolRefCount lbl_8055E004
+#define poolRefCount sAsyncResourcePoolRefCount
 #define poolObject lbl_8055E008
     /* Clear the shared pool's reference count and destroy/release its object. */
     poolRefCount = 0;
