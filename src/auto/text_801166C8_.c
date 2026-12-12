@@ -8605,10 +8605,10 @@ void fn_80124CE8(void *arg0, void *arg1) {
 }
 
 #pragma opt_propagation off
-/* Final butterfly stage of the 8-point Ooura real FFT (forward direction): combine
- * the four pairs 0x10 apart into sums/differences, then fold those across 0x08 with
- * a sign swap on the second half to write the four complex outputs back in place.
- * Locals are reused to preserve the compiler's float-register mapping. */
+/* Fixed-size (n == 8) forward FFT, called by fftForwardTransform: combine the four
+ * +/-0x10 pairs into sums and differences, then fold those across +/-8 with a sign
+ * swap on the second half to write the eight in-place complex outputs (re/im pairs).
+ * Locals are reused on purpose to keep the compiler's float-register mapping. */
 void fftFixed8(void *data) {
     f32 evenHi;
     f32 evenLo;
