@@ -436,10 +436,10 @@ void fn_801DEF98(void) {
 #undef GetSaveDataBase
 #undef LoadIntOption
 }
-/* If enabled (gPopupId), run the AX DSP init callback and apply level
- * lbl_80562BE8 to lbl_8055E9EC. Otherwise, when the 64-bit value at
- * lbl_8055ADF0/lbl_8055ADF4 is non-negative, run Sound_start, apply
- * gDefaultEffectsVolume to lbl_8055E9EC, then clear both to -1. */
+/* Per-frame popup/sound service. While a popup is open it runs the AX DSP init
+ * callback and applies the popup volume; otherwise, once the pending sound delay
+ * (a 64-bit value stored as two ints) has elapsed, it starts sound, applies the
+ * default effects volume and clears the delay. */
 void updatePopupSoundState(void) {
     extern int gPopupId;
     extern int lbl_8055E9EC;
@@ -450,18 +450,26 @@ void updatePopupSoundState(void) {
     extern void __AXDSPInitCallback_801769E0(void);
     extern void Sound_start(void);
     extern int setSoundGroupVolume(int, float);
+#define sMixerVolumeHandle lbl_8055E9EC
+#define sSoundDelayLo      lbl_8055ADF0
+#define sSoundDelayHi      lbl_8055ADF4
+#define sPopupVolume       lbl_80562BE8
 
     if (gPopupId != 0) {
         __AXDSPInitCallback_801769E0();
-        setSoundGroupVolume(lbl_8055E9EC, lbl_80562BE8);
+        setSoundGroupVolume(sMixerVolumeHandle, sPopupVolume);
         return;
     }
-    if (*(long long *)&lbl_8055ADF0 >= 0) {
+    if (*(long long *)&sSoundDelayLo >= 0) {
         Sound_start();
-        setSoundGroupVolume(lbl_8055E9EC, gDefaultEffectsVolume);
-        lbl_8055ADF4 = -1;
-        lbl_8055ADF0 = -1;
+        setSoundGroupVolume(sMixerVolumeHandle, gDefaultEffectsVolume);
+        sSoundDelayHi = -1;
+        sSoundDelayLo = -1;
     }
+#undef sMixerVolumeHandle
+#undef sSoundDelayLo
+#undef sSoundDelayHi
+#undef sPopupVolume
 }
 
 extern int gPopupId;
