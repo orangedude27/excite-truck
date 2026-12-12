@@ -84,7 +84,7 @@ extern float lbl_80563204;
 extern "C" int fn_8012A364(void*, void*);
 extern "C" int operatorNew(int, void*);
 extern "C" void *fn_8012A13C(void *, void *, int, int);
-extern "C" int fn_8012A2D8(void*);
+extern "C" int objectPoolAlloc(void*);
 extern "C" float PSVECMag(void*);
 
 /* How many entries the sound-group table below is searched through; the scene
@@ -694,7 +694,7 @@ extern "C" void fn_80206BF4(void) {
 
 #pragma dont_inline on
 /* Lazily allocates/initializes the Sound3D pool (lbl_8055ED90, tag lbl_8033BD3C
-   "Sound3D::pool") on first use, then takes an object from it via fn_8012A2D8
+   "Sound3D::pool") on first use, then takes an object from it via objectPoolAlloc
    and increments the use count lbl_8055ED8C on success. */
 extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
     void *pool;
@@ -707,7 +707,7 @@ extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
         }
         lbl_8055ED90 = pool;
     }
-    if (fn_8012A2D8(lbl_8055ED90) != 0) {
+    if (objectPoolAlloc(lbl_8055ED90) != 0) {
         lbl_8055ED8C += 1;
     }
 }

@@ -95,7 +95,7 @@ void *fn_8012A260(void *this_, s32 flag) {
     return this_;
 }
 /* Pop and return the next free element from a fixed-size object pool, panicking if the pool is empty when it requires elements. */
-int *fn_8012A2D8(void *arg0) {
+int *objectPoolAlloc(void *arg0) {
     int *temp_r31 = *(int **)((char *)arg0 + 0x10);
     int *temp_r3;
     if (temp_r31 == 0) {

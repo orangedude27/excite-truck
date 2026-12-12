@@ -19,7 +19,7 @@ extern void gxResetDefaultState(void);
 extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern void DrawList_setViewport(int, int, int, int);
 /* Fixed-size object pool (constructed by fn_8012A13C/objectPoolInit, popped by
- * fn_8012A2D8, pushed back by fn_8012A364): `count` elements of `stride`
+ * objectPoolAlloc, pushed back by fn_8012A364): `count` elements of `stride`
  * bytes carved out of one block and threaded into a free list at +0x10. */
 struct ObjectPool {
     void *vtbl;           /* 0x00 */
@@ -55,7 +55,7 @@ struct DrawListWrapper {
 
 #define NamedAlloc  operatorNew /* void *(int size, const char *name) */
 #define Pool_Init   fn_8012A13C /* (void *pool, const char *name, int count, int stride) */
-#define Pool_Alloc  fn_8012A2D8 /* void *(void *pool): pop one element */
+#define Pool_Alloc  objectPoolAlloc /* void *(void *pool): pop one element */
 #define Pool_Free   fn_8012A364 /* (void *pool, void *element): push one back */
 
 /* Which GX render state the draw lists are drawing in.  Only 0 is read back
@@ -76,7 +76,7 @@ extern void *lbl_8055FC9C;
 extern char lbl_8034B514[];
 extern void *operatorNew(int, const char *);
 extern void *fn_8012A13C(void *, const char *, int, int);
-extern void *fn_8012A2D8(void *);
+extern void *objectPoolAlloc(void *);
 extern int sScreenHeight;
 extern float lbl_80564F18;
 extern double lbl_80564F10;

@@ -198,7 +198,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801E2FAC(long self, long shouldDe
     return self;
 }
 
-extern void *fn_8012A2D8(void *);
+extern void *objectPoolAlloc(void *);
 extern s32 fn_8012C33C(char *);
 extern s32 mrModelCreateFromPath(char *, s32, s32);
 extern void Abend_Log(const char *, ...);
@@ -220,7 +220,7 @@ extern char lbl_803398E4[];
   f32 *matrix;
   f32 other;
   f32 one;
-  handle = (s32 *) fn_8012A2D8(lbl_8055EA50);
+  handle = (s32 *) objectPoolAlloc(lbl_8055EA50);
   handle[1] = 0;
   handle[0] = -1;
   matrix = (f32 *) (handle + 2);

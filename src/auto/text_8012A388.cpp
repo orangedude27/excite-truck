@@ -108,7 +108,7 @@ extern "C" nw4r::ef::Effect *gResTocManager;
 extern "C" void addBgObject(s32, s32);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void **fn_8012A13C(void *, void *, u32, u32);
-extern "C" void *fn_8012A2D8(void **);
+extern "C" void *objectPoolAlloc(void **);
 extern "C" void fn_8012A364(void **, void *);
 extern "C" void *fn_8012A570(u32, void *);
 
@@ -250,7 +250,7 @@ extern "C" void *fn_8012A570(u32 size, void *name) {
             value = fn_8012A13C(value, Pool_NAME, 0x20, 0x18);
         poolObject = (void **)value;
     }
-    void *element = fn_8012A2D8(poolObject);
+    void *element = objectPoolAlloc(poolObject);
     if (element != 0)
         poolRefCount += 1;
     return element;
@@ -3680,7 +3680,7 @@ extern "C" void *fn_8012C9C8(void) {
             pool = fn_8012A13C(pool, lbl_8032AC88, 0x20, 0xD0);
         lbl_8055E010 = (void **)pool;
     }
-    void *item = fn_8012A2D8(lbl_8055E010);
+    void *item = objectPoolAlloc(lbl_8055E010);
     if (item != 0)
         lbl_8055E00C += 1;
     return item;

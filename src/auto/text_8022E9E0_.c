@@ -16,7 +16,7 @@ extern f32 lbl_805635E0;  /* 1.0f */
 extern f32 lbl_805635E4;
 extern void *operatorNew(u32, void *); /* named-heap allocation */
 extern void *fn_8012A13C(void *, void *, u32, u32); /* build an ObjectPool */
-extern void *fn_8012A2D8(void **);     /* pop an element from a pool */
+extern void *objectPoolAlloc(void **);     /* pop an element from a pool */
 extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
 extern void fn_8012A570(u32, void *);
 extern void fn_8012A5E8(void *);
@@ -71,7 +71,7 @@ void *fn_8022E9E0(int unused0, void *unused1) {
         }
         lbl_8055EFF8 = pool;
     }
-    if (fn_8012A2D8(lbl_8055EFF8) != 0) {
+    if (objectPoolAlloc(lbl_8055EFF8) != 0) {
         lbl_8055EFF4 += 1;
     }
 }
@@ -103,7 +103,7 @@ int fn_8022EAB8(int unused0, void *unused1) {
         }
         sUIContextPool = uiPool;
     }
-    initialized = (int)fn_8012A2D8(sUIContextPool);
+    initialized = (int)objectPoolAlloc(sUIContextPool);
     if (initialized != 0) {
         sUIContextLiveCount += 1;
     }

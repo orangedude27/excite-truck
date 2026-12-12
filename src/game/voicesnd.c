@@ -39,7 +39,7 @@ extern char lbl_8033C368[];
 extern char voiceEntryTable[];
 extern int operatorNew(int, void *);
 extern void *fn_8012A13C(void *, int, int);
-extern int fn_8012A2D8(void *);
+extern int objectPoolAlloc(void *);
 extern int fn_8012A364(void *, void *);
 extern void *operatorNewArray(unsigned int, void *);
 extern void *memset(void *, int, unsigned int);
@@ -53,7 +53,7 @@ extern void *memset(void *, int, unsigned int);
 #define VOICESOUND_OBJECT_SIZE   0x54
 #define NamedAlloc  operatorNew /* void *(int size, const char *name) */
 #define Pool_Init   fn_8012A13C /* (void *pool, const char *name, int count, int stride) */
-#define Pool_Alloc  fn_8012A2D8 /* void *(void *pool): pop one element */
+#define Pool_Alloc  objectPoolAlloc /* void *(void *pool): pop one element */
 #define Pool_Free   fn_8012A364 /* (void *pool, void *element): push one back */
 
 extern void fn_802E6B04(void);
@@ -1106,7 +1106,7 @@ extern void *lbl_8055EE10;
 extern int fn_8012A364(void *, void *);
 extern int operatorNew(int, void *);
 extern void *fn_8012A13C(void *, int, int);
-extern int fn_8012A2D8(void *);
+extern int objectPoolAlloc(void *);
 extern char lbl_8033C368[];
 extern char lbl_8033C35C[];
 extern char voiceEntryTable[];
