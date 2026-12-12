@@ -1280,7 +1280,7 @@ void fn_802AFF80(void *list, short value) {
 /* Sample the terrain height at grid cell (gridX, gridZ), scaled by gridCellSize
  * into world space, append the (x, height, z) point to the point buffer
  * lbl_8055F974, and return the point's u16 index. */
-/* Sample the terrain height at grid cell (arg0, arg1) scaled into world space, append the (x, height, z) point to the point buffer lbl_8055F974, and return its u16 index. */ int addTerrainGridPoint(int gridX, int gridZ) {
+int addTerrainGridPoint(int gridX, int gridZ) {
     float point[3];
     float x = (float)gridX * gridCellSize;
     float z = (float)gridZ * gridCellSize;
