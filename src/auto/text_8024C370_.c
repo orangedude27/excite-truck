@@ -40,27 +40,28 @@ extern double lbl_80563938;
 #pragma push
 #pragma use_lmw_stmw off
 void *destroyFontObject(void *self, int freeSelf) {
-    /* Release owned sub-objects and optionally free this object. */
-    struct Obj {
+    /* Deleting destructor: release the owned font blocks at +0x78 and +0x4C (clearing
+       them), then free this object through the C++ delete path when freeSelf > 0. */
+    struct FontObject {
         char pad0[0x18];
         char field_18;
         char pad1[0x4C - 0x19];
-        void *field_4C;
+        void *fontBlockA;
         char pad2[0x78 - 0x50];
-        void *field_78;
-    } *obj = self;
+        void *fontBlockB;
+    } *fontObject = self;
 
     if (self != 0) {
-        if (&obj->field_78 != 0) {
-            releaseFontBlock(obj->field_78);
-            obj->field_78 = 0;
+        if (&fontObject->fontBlockB != 0) {
+            releaseFontBlock(fontObject->fontBlockB);
+            fontObject->fontBlockB = 0;
         }
-        if (&obj->field_18 != 0 && &obj->field_4C != 0) {
-            releaseFontBlock(obj->field_4C);
-            obj->field_4C = 0;
+        if (&fontObject->field_18 != 0 && &fontObject->fontBlockA != 0) {
+            releaseFontBlock(fontObject->fontBlockA);
+            fontObject->fontBlockA = 0;
         }
         if (freeSelf > 0) {
-            fn_80128668(self);
+            freeNewedObject(self);
         }
     }
     return self;
