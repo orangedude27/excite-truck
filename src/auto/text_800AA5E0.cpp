@@ -1690,7 +1690,7 @@ extern "C" void fn_800AAED8(void) {
 }
 
 /* Initializes a VFiPF slot/context structure (0x248 bytes) with default state for the given owner. */
-extern "C" s32 VFiPFENT_initSlot(s32 owner, void *slot) {
+/* Initialize a VFiPF slot/context structure (0x248 bytes) with default state for the given owner. */ extern "C" s32 VFiPFENT_initSlot(s32 owner, void *slot) {
     ((s32 *)slot)[0x8B] = owner;
     ((s16 *)slot)[0] = 0x5C;
     ((s16 *)slot)[1] = 0;
