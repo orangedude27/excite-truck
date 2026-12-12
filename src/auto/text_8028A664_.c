@@ -326,7 +326,7 @@ s32 fn_8028A85C(s32 object, s32 count) {
     return object;
 }
 
-extern void fn_8028C92C(void *);
+extern void clearGlassShards(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void resetEffectSystems(void) {
@@ -334,7 +334,7 @@ extern "C" void resetEffectSystems(void) {
     class Dummy { public: virtual void v0(); virtual void v1(); };
     resetSparkSystem(shortSparkSystem);
     resetSparkSystem(longSparkSystem);
-    fn_8028C92C((void *)glassShardSystem);
+    clearGlassShards((void *)glassShardSystem);
     ((Dummy *)effectEmitter)->v1();
     void **slot = (void **)terrainChunkTable;
     s32 i = 0;
@@ -1432,7 +1432,7 @@ void *destroyEffectObject(void *object, s32 shouldDelete) {
 }
 
 /* Empty the rotating 3-D trail emitter: reset its live entry count to zero. */
-void fn_8028C92C(void *emitter) {
+void clearGlassShards(void *emitter) {
     struct TrailList { void *data; s32 count; } *list = emitter;
     list->count = 0;
 }
