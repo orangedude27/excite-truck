@@ -122,7 +122,7 @@ extern "C" void fn_801D06C4(void *listener) {
  * truck's soevent is running: for each entry's dispatch sub-object, call the
  * virtual at slot 2 with the soevent instance, the truck's slot in the
  * per-object table and the caller's extra argument.  Only the four vehicle
- * tags that carry soevents get through; fn_801A4A10 calls this right after
+ * tags that carry soevents get through; hitSoeventTrigger calls this right after
  * runVehicleSoeventInstance has run the event's class record, and only when the instance
  * has a second handler (+0x48).  The truck's position is not passed on. */
 /* Call the onSoevent virtual on every listener in the first dispatch list for CAR/PCAR/ACAR/NCAR objects, passing the soevent instance, the object's record index and the caller's extra argument. */ extern "C" void notifySoeventListeners(void *instance, Vec *position, VehicleObject *object,

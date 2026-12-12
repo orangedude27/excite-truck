@@ -255,7 +255,7 @@ public:
 };
 
 extern "C" void applyExternalImpulse(s32, s32, s32, s32, s32, s32, s32);
-extern "C" void fn_801A4A10(s32, s32, s32, s32 = 0);
+extern "C" void hitSoeventTrigger(s32, s32, s32, s32 = 0);
   extern "C" void fn_801A44D4(void*);
 extern void* lbl_8055A508;
 extern void* lbl_8055A510;
@@ -1080,7 +1080,7 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
             if ((temp_r27_2 != 0) && (var_r4 == 0))
             {
               ((Fn80199894TempVTab *) temp_r3)->Set(temp_r27_2);
-              fn_801A4A10((s32) (*((s32 *) (((u8 *) arg1) + 8))), (s32) ((f32 *) arg2_raw), (s32) temp_r29);
+              hitSoeventTrigger((s32) (*((s32 *) (((u8 *) arg1) + 8))), (s32) ((f32 *) arg2_raw), (s32) temp_r29);
               ((Fn80199894TempVTab *) temp_r3)->Set(temp_r30_2);
             }
           }
@@ -2648,7 +2648,7 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     } else {
         obj = *(s32 *)((u8 *)self + 8);
     }
-    if (obj != 0) fn_801A4A10(obj, v4, v7, v3);
+    if (obj != 0) hitSoeventTrigger(obj, v4, v7, v3);
 }
 #pragma scheduling reset
 extern "C" void fn_8019EC84(void* owner) {
@@ -6229,7 +6229,7 @@ void fn_801A49FC(s32 solid) {
  * (+0x40), runs its sound event (runVehicleSoeventInstance = SoeventTrigger_Update, which
  * takes instance/position/object straight from r3-r5) and, if it has
  * listeners (+0x48), tells them too (notifySoeventListeners). */
-extern "C" void fn_801A4A10(s32 instance, s32 position, s32 object, s32 extra) {
+extern "C" void hitSoeventTrigger(s32 instance, s32 position, s32 object, s32 extra) {
     if (*(u8*)((u8*)instance + 0x40) != 0) {
         runVehicleSoeventInstance();
         if (*(s32*)((u8*)instance + 0x48) != 0) {
