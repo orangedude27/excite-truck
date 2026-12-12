@@ -348,7 +348,7 @@ extern "C" void fn_8028A89C(void) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_8028A92C(void) {
+extern "C" void updateEffectSystems(void) {
     /* Update global effect/track objects and each active slot in the 8-entry table (v2). */
     class Dummy { public: virtual void v0(); virtual void v1(); virtual void v2(); };
     fn_8028BD5C(shortSparkSystem);
