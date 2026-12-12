@@ -2929,7 +2929,10 @@ extern "C" void endCrashBonusTracker(void *tracker, void *player) {
     }
 }
 
-extern "C" void applyCurrentRecordValue(Unk801577F0* self) {
+/* Apply the value of the tracker's currently selected record: take the record
+ * index from v21(), read its value with v18(index), hand that value to the
+ * subclass "apply" hook v33 and finish with the v31 refresh hook. */
+extern "C" void applyCurrentRecordValue(Unk801577F0* tracker) {
     class LocalVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2943,12 +2946,11 @@ extern "C" void applyCurrentRecordValue(Unk801577F0* self) {
         virtual void v32(); virtual void v33(f32*);
     };
     f32 value;
-    s32 index = self->v21();
+    s32 index = tracker->v21();
 
-    /* Fetch the selected index/value and apply it via v33/v31. */
-    value = self->v18(index);
-    ((LocalVtable*)self)->v33(&value);
-    ((LocalVtable*)self)->v31();
+    value = tracker->v18(index);
+    ((LocalVtable*)tracker)->v33(&value);
+    ((LocalVtable*)tracker)->v31();
 }
 
 extern "C" void* getRegisteredObject(s32);
