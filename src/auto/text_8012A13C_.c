@@ -66,7 +66,7 @@ void objectPoolRebuildFreeList(void *pool) {
  * `deleteFlag` is set, releases the pool object itself.
  * (Renaming this symbol is blocked: the unconfigured unit src/game/iy_nw4r_snd.cpp
  * still forward-declares the generated name.) */
-void *fn_8012A260(void *pool, s32 deleteFlag) {
+void *objectPoolDestroy(void *pool, s32 deleteFlag) {
     struct Pool {
         void **vtable;      /* +0x00 */
         u8 panicWhenEmpty;  /* +0x04: panic instead of returning 0 when exhausted */

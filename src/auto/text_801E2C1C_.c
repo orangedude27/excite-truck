@@ -19,7 +19,7 @@ extern char *strcpy(char *, const char *);
 extern char sItemNameValueFormat;
 extern const char sItemNameFormat[];
 
-void fn_8012A260(void*, unsigned int);
+void objectPoolDestroy(void*, unsigned int);
 void fn_80128668(void*);
 extern char lbl_803398D8[];
 extern char lbl_80339904[];
@@ -190,7 +190,7 @@ extern "C" void fn_801E2F68(void) {
  * shouldDelete=0, then if requested frees this object. Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801E2FAC(long self, long shouldDelete) {
     if (self != 0) {
-        fn_8012A260((void *)self, 0);
+        objectPoolDestroy((void *)self, 0);
         if (shouldDelete > 0) {
             fn_80128668((void *)self);
         }
