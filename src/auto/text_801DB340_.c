@@ -9,7 +9,7 @@ extern void initGroundData(int);
 extern float lbl_80562B70;
 extern float lbl_80562BB8;
 extern int lbl_80446F08[];
-extern int lbl_8055E990;
+extern int gGroundDesc;
 extern void (*lbl_8055E994)(int);
 extern char lbl_8055E9A4;
 extern int lbl_8055E998;
@@ -29,7 +29,7 @@ extern char sGroundGridLogMsg[];
 extern char sGroundOutOfRangeMsg[];
 extern void Abend_Panic(const char *, ...);
 
-/* The ground descriptor block lbl_8055E990 points at (0x34 bytes).  It comes
+/* The ground descriptor block gGroundDesc points at (0x34 bytes).  It comes
  * from the "track.gnd" resource, byte-swapped and rebased by byteswapGroundResource, or
  * is built procedurally by fn_801DCA60 (which leaves the tile tables empty,
  * so only the flat heightmap at lbl_80446F08 is used). */
@@ -87,7 +87,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     if (x < 0 || y < 0) {
         return 0;
     }
-    if (*(int *)((char *)lbl_8055E990 + 0x10) == 0) {
+    if (*(int *)((char *)gGroundDesc + 0x10) == 0) {
         return fn_801DB348(x, y, out_h, out_type, arg4);
     }
     divX = x / 32;
@@ -105,7 +105,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
         if (tile == 0xFFFF) {
             node = 0;
         } else {
-            node = *(char **)((char *)lbl_8055E990 + 0x18) + tile * 0x894;
+            node = *(char **)((char *)gGroundDesc + 0x18) + tile * 0x894;
         }
     }
     if (node == 0) {
@@ -114,15 +114,15 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
     h = *(float *)(node + 0) + *(float *)(node + 4) * (float)*(unsigned short *)((remX * 64 + (remZ * 2 + node)) + 8);
     next = *(int *)(node + 0x890);
     if (next >= 0) {
-        layer = *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810;
+        layer = *(char **)((char *)gGroundDesc + 0x20) + next * 0x810;
         while (layer != 0) {
             h += terrainWeights[*(int *)(layer + 0x808)] * (*(float *)(layer + 0) + *(float *)(layer + 4) * (float)*(unsigned short *)(((remX * 64 + remZ * 2) + layer) + 8));
             next = *(int *)(layer + 0x80C);
-            layer = next >= 0 ? *(char **)((char *)lbl_8055E990 + 0x20) + next * 0x810 : 0;
+            layer = next >= 0 ? *(char **)((char *)gGroundDesc + 0x20) + next * 0x810 : 0;
         }
     }
     sum = 0;
-    type_p = *(unsigned char **)((char *)lbl_8055E990 + 0x30) + *(int *)(node + 0x810 + remZ * 4);
+    type_p = *(unsigned char **)((char *)gGroundDesc + 0x30) + *(int *)(node + 0x810 + remZ * 4);
     for (;;) {
         int len = type_p[1];
         if (sum + len > remX) {
@@ -272,7 +272,7 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   }
 
   height = eval_spline(b, 1, u, &deriv_u);
-  temp = lbl_80562B70 / (*((float *) (((char *) lbl_8055E990) + 8)));
+  temp = lbl_80562B70 / (*((float *) (((char *) gGroundDesc) + 8)));
   normal[1] = temp;
   normal[2] = (0, -deriv_u);
   normal[0] = -eval_spline(a, 1, u, 0);
@@ -318,7 +318,7 @@ int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg
  * Also reports the terrain type and, when out_normal is set, the surface
  * normal.  Returns 0 when no tile covers the position. */
 /* Ground height at a world position: bicubically interpolates the 4x4 ground-tile patch around the cell containing (world_x, world_z). */ int sampleGroundHeight(float *out_height, int *out_type, void *unused, float *out_normal, float world_x, float world_z) {
-    GroundDesc *desc = (GroundDesc *)lbl_8055E990;
+    GroundDesc *desc = (GroundDesc *)gGroundDesc;
     float cellX, floorX, cellZ, floorZ;
     cellX = (world_x + desc->offsetX) * desc->scaleX;
     cellZ = (world_z + desc->offsetZ) * desc->scaleZ;
@@ -623,10 +623,10 @@ void fn_801DCD24(void) {
 void initGroundData(int arg0) {
     lbl_8055E998 = 0;
     if (arg0 == 0) {
-        Abend_Log(lbl_80339468, lbl_8055E990 = loadTrackGround());
+        Abend_Log(lbl_80339468, gGroundDesc = loadTrackGround());
         lbl_8055E994 = (void (*)(int))fn_801DCA5C;
     } else {
-        lbl_8055E990 = fn_801DCA60();
+        gGroundDesc = fn_801DCA60();
         lbl_8055E994 = (void (*)(int))fn_801DCD24;
     }
     lbl_8055E9A4 = 1;
@@ -642,7 +642,7 @@ void fn_801DCDA4(void) {
     /* Shut down the ground: free the heightmap pixel block, run the descriptor's cleanup callback, then clear the ground state. */
     #define heightmapData   lbl_80446F08[2]
     #define cleanupCallback lbl_8055E994
-    #define groundDesc      lbl_8055E990
+    #define groundDesc      gGroundDesc
     #define groundActive    lbl_8055E9A4
 
     if (heightmapData != 0) {
@@ -765,7 +765,7 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
 {
   extern float lbl_80562B84;
   extern float lbl_80562BBC;
-  char *state = (char *) lbl_8055E990;
+  char *state = (char *) gGroundDesc;
   char *layer;
   char *node;
   float sp8;
@@ -881,13 +881,13 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
     var_f7 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + otherX) + deltaZ) + 8)))));
     if ((*((int *) (node + 0x890))) >= 0)
     {
-      layer = ((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
+      layer = ((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
       while (layer != 0)
       {
         var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8))))));
         var_f7 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((otherX + deltaZ) + layer) + 8))))));
         var_f8 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + otherZ) + layer) + 8))))));
-        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
       }
     }
     var_f7 -= var_f31;
@@ -916,11 +916,11 @@ float fn_801DCF48(void *arg0, float farg0, float farg1)
     var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaZ) + deltaX) + 8)))));
     if ((*((int *) (node + 0x890))) >= 0)
     {
-      layer = ((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
+      layer = ((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
       while (layer != 0)
       {
         var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8))))));
-        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)lbl_8055E990 + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
       }
     }
   }
@@ -1150,7 +1150,7 @@ extern double lbl_80562B78;
 #pragma scheduling invalid_target
 int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
 {
-  GroundDesc *ground = (GroundDesc *) lbl_8055E990;
+  GroundDesc *ground = (GroundDesc *) gGroundDesc;
   int ix;
   int iz;
   int qz;
@@ -1252,7 +1252,7 @@ float getGroundHeight(float worldX, float worldZ)
   int cellZ;
   int tileCoordX;
   int tileCoordZ;
-  GroundDesc *ground = (GroundDesc *) lbl_8055E990;
+  GroundDesc *ground = (GroundDesc *) gGroundDesc;
   int cellInTileX;
   int cellInTileZ;
   unsigned short tileId;
@@ -1337,6 +1337,6 @@ extern float lbl_80562BB8;
 extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
 extern int lbl_80446F08[];
-extern int lbl_8055E990;
+extern int gGroundDesc;
 extern void (*lbl_8055E994)(int);
 extern char lbl_8055E9A4;
