@@ -2286,7 +2286,7 @@ done:
 
 extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
-extern f32 lbl_805611A0;
+extern f32 volumeCurveScale;
 extern f64 fn_8002EFBC(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
@@ -2356,7 +2356,7 @@ void setStreamVolume(void *arg0, s32 arg1) {
     if (value < 0) value = 0;
     if (value > 0x7fff) value = 0x7fff;
     scaled = (f32) fn_8002EFBC((f32)value, volumeCurveExponent);
-    *(s32 *)((u8 *)arg0 + 0xa4) = (s32)(lbl_805611A0 * scaled);
+    *(s32 *)((u8 *)arg0 + 0xa4) = (s32)(volumeCurveScale * scaled);
     applyVoiceMix(arg0, scaled);
 }
 
@@ -2386,7 +2386,7 @@ extern f32 lbl_805611C0;
 
 extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
-extern f32 lbl_805611A0;
+extern f32 volumeCurveScale;
 extern f64 fn_8002EFBC(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
@@ -9896,7 +9896,7 @@ void fn_8012748C(s32 exitCode) {
 }
 extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
-extern f32 lbl_805611A0;
+extern f32 volumeCurveScale;
 extern f64 fn_8002EFBC(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
