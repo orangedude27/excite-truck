@@ -2661,7 +2661,7 @@ void fn_8026A49C(int index, unsigned int selector, int *outMatrix, float *outSca
 #pragma scheduling on
 /* Copies camera `cameraIndex`'s current transform (3x3 rotation + position,
  * 12 words) to `outTransform` and its field of view to `outFov`. */
-void fn_8026A4A0(int cameraIndex, int *outTransform, float *outFov) {
+void Camera_GetTransformAndFov(int cameraIndex, int *outTransform, float *outFov) {
     struct WordPair { int a; int b; };
     Camera *cam = (Camera *)sCameras + cameraIndex;
     struct WordPair *src = (struct WordPair *)&cam->transform;

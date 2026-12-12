@@ -12,7 +12,7 @@ extern float lbl_8049FD58_float_dummy;
 #define gBlendTime    sCurrentGameTime
 #define BLEND_NONE    lbl_80564054
 extern void *findCameraEntryByName();
-extern void fn_8026A4A0(int, void *, float *);
+extern void Camera_GetTransformAndFov(int, void *, float *);
 extern void setupCameraBlendRecord(void *, void *, float, float, float, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 #pragma dont_inline fn_80276068
@@ -572,7 +572,7 @@ void setCurrentCameraByName(char *name, int blend) {
     float camera0Fov;
     unsigned char *entry = (unsigned char *)findCameraEntryByName((void *)cameraName);
     if (blend == 1) {
-        fn_8026A4A0(0, camera0Transform, &camera0Fov);
+        Camera_GetTransformAndFov(0, camera0Transform, &camera0Fov);
         setupCameraBlendRecord(camera0Transform, entry + 4, camera0Fov, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
     } else {
         memcpy(lbl_8049FE98, entry, 0x48);
