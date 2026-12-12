@@ -197,11 +197,11 @@ extern void fn_801378D0(void);
 extern void __AXDSPInitCallback_80134770(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void shutdownAiCarInfo(void) {
-    register void **entries;
-    register s32 index;
-    register s32 zero;
-    void *item;
+/* Shuts down the AI car subsystem: stops the AX/DSP drivers, frees and clears the 8 tracked AI car info slots, then resets the DSP callback and the Proxer globals. */ void shutdownAiCarInfo(void) {
+    register void **slotPtr;
+    register s32 slotIndex;
+    register s32 nullValue;
+    void *slotItem;
 
     /* Shut down AX/DSP-related subsystems, free/clear 8 tracked resource slots in aiCarInfoSlots, then reset DSP callback/state. */
     fn_80160AE4();
@@ -209,22 +209,22 @@ void shutdownAiCarInfo(void) {
     fn_8013A1EC();
     fn_8013B56C();
     fn_80166814();
-    entries = aiCarInfoSlots;
-    index = 0;
-    zero = 0;
+    slotPtr = aiCarInfoSlots;
+    slotIndex = 0;
+    nullValue = 0;
     do {
-        item = *entries;
-        if (item == 0)
+        slotItem = *slotPtr;
+        if (slotItem == 0)
             goto skip_clear;
-        if (item == 0)
+        if (slotItem == 0)
             goto clear_item;
-        ((void (*)(void *))fn_80128668)(item);
+        ((void (*)(void *))fn_80128668)(slotItem);
 clear_item:
-        *entries = (void *)zero;
+        *slotPtr = (void *)nullValue;
 skip_clear:
-        index++;
-        entries++;
-    } while (index < 8);
+        slotIndex++;
+        slotPtr++;
+    } while (slotIndex < 8);
     __AXDSPInitCallback_80134770();
     fn_801378D0();
 }
