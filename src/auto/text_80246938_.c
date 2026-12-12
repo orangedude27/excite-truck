@@ -1593,25 +1593,24 @@ void fn_80248BD0(ControllerWait *wait) {
     wait->ready = RjoyIsReady(wait->controllerIndex);
 }
 #pragma scheduling on
-void updateControllerWaitCountdown(void *obj) {
-    /* Update a countdown/timer object: read a ready flag from RjoyIsReady(obj+0x18) into +0x1C.
-       When ready, reset timer at +0x20 to 2.0f and disable UI element 0x1E; otherwise decrement
-       the timer by frame delta and enable UI element 0x1E. If the timer goes below 0, trigger
-       requestFadeResult(obj, 0). */
+/* Per-frame update of the controller-wait element: sample the watched controller's
+ * ready flag, hold the countdown at two seconds while it is ready (hiding UI group
+ * 0x1E), otherwise run the countdown down (showing the group); at zero, request the
+ * fade result that closes the screen. */
+void updateControllerWaitCountdown(ControllerWait *wait) {
     unsigned char ready;
-    float *timer = (float *)((char *)obj + 0x20);
 
-    ready = RjoyIsReady(*(s32 *)((char *)obj + 0x18));
-    *(unsigned char *)((char *)obj + 0x1C) = ready;
+    ready = RjoyIsReady(wait->controllerIndex);
+    wait->ready = ready;
     if (ready != 0) {
-        *timer = lbl_805638CC;
+        wait->timer = COUNTDOWN_SECONDS;
         hideActiveWindowGroup(0x1E);
     } else {
-        *timer -= getFrameDeltaTime();
+        wait->timer -= getFrameDeltaTime();
         showActiveWindowGroup(0x1E);
     }
-    if (*timer < s_floatEpsilon[0]) {
-        requestFadeResult(obj, 0);
+    if (wait->timer < s_floatEpsilon[0]) {
+        requestFadeResult(wait, 0);
     }
 }
 
