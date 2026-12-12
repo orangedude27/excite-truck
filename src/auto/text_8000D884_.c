@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
-extern int lbl_8055D464;  /* IdentInfo: how many entries the resource table holds */
+extern int identRecordCount;  /* IdentInfo: how many entries the resource table holds */
 extern int lbl_80558A88;
 extern unsigned char lbl_8055D470;
 extern char lbl_802FC240[];
@@ -42,14 +42,14 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int offset;
     int *temp;
 
-    count = lbl_8055D464;
+    count = identRecordCount;
     temp = (int *)(identRecordTable + count * 0x18);
     entry = temp;
     entry[0] = arg0;
     entry[2] = arg2;
     entry[3] = arg3;
     entry[4] = arg4;
-    lbl_8055D464 = count + 1;
+    identRecordCount = count + 1;
     entry[1] = arg1;
     entry[5] = lbl_80558A88;
     offset = arg3 * 4;
@@ -112,7 +112,7 @@ loop:
     *(int *)record[2] = record[3] * *currentSlotPtr + (lbl_8055D468 + record[5]);
     record += 6;
 check:
-    if (i < lbl_8055D464) goto loop;
+    if (i < identRecordCount) goto loop;
     notifyIdentCallbacks(3);
 }
 #pragma pop
@@ -167,7 +167,7 @@ loop:
     entry += 6;
     i++;
 check:
-    if (i < lbl_8055D464) goto loop;
+    if (i < identRecordCount) goto loop;
 }
 
 /* Mark the currently selected IdentInfo slot as active (state 2). */
