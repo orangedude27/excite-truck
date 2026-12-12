@@ -6762,32 +6762,35 @@ extern "C" void selectNextEnabledItem(void *list) {
 }
 
 #pragma opt_common_subs off
-/* Moves the scroll list's selection to the previous enabled entry, searching backward then forward, and notifies the selection-change hook on a hit. */ extern "C" void selectPrevEnabledItem(void *list) {
-    s32 step = 1;
+/* Moves the scroll list's selection to the previous enabled entry: scans the
+ * entries before the current index, then the ones after it, and on a hit updates
+ * the selected index (+0x2CC) and notifies the selection-change hook. */
+extern "C" void selectPrevEnabledItem(void *list) {
+    s32 searchStep = 1;
     s32 *selectedIndexPtr = *(s32 **)((u8 *)list + 0x2CC);
-    s32 selectedIndex = *selectedIndexPtr;
+    s32 currentIndex = *selectedIndexPtr;
     goto search_backward_cond;
 
 search_backward_body:
     {
-        u8 *entry = (u8 *)list + (selectedIndex - step);
-        if (entry[0x2D0] != 0) {
-            *selectedIndexPtr -= step;
+        u8 *candidate = (u8 *)list + (currentIndex - searchStep);
+        if (candidate[0x2D0] != 0) {
+            *selectedIndexPtr -= searchStep;
             ((void (*)(void *))notifySelectionChanged)(list);
             return;
         }
     }
-    step++;
+    searchStep++;
 
 search_backward_cond:
-    if (selectedIndex - step >= 0) goto search_backward_body;
+    if (currentIndex - searchStep >= 0) goto search_backward_body;
 
     s32 itemCount = *(s32 *)((u8 *)list + 0x2C8);
-    u8 *selectedEntry = (u8 *)list + selectedIndex;
-    s32 remaining = itemCount - selectedIndex;
-    for (s32 offset = remaining - 1; offset > 0; offset--) {
-        u8 *entry = (u8 *)((u32)offset + (u32)selectedEntry);
-        if (entry[0x2D0]) {
+    u8 *selectedEntry = (u8 *)list + currentIndex;
+    s32 tailCount = itemCount - currentIndex;
+    for (s32 offset = tailCount - 1; offset > 0; offset--) {
+        u8 *candidate = (u8 *)((u32)offset + (u32)selectedEntry);
+        if (candidate[0x2D0]) {
             *selectedIndexPtr += offset;
             ((void (*)(void *))notifySelectionChanged)(list);
             return;
