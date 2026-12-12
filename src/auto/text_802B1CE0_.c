@@ -334,8 +334,8 @@ void releaseMaterialPoolBuffer(void *object) {
 
 #pragma push
 #pragma opt_common_subs off
-void releaseItemResource(void **arg0) {
-    void *ptr = *arg0;
+/* Releases a material item's texture reference and model resource (if any) and frees the item, clearing the caller's slot. */ void releaseItemResource(void **itemSlot) {
+    void *ptr = *itemSlot;
     if (ptr != 0) {
         if (ptr != 0) {
             int handle = ((int *)ptr)[2];
@@ -351,7 +351,7 @@ void releaseItemResource(void **arg0) {
             }
             fn_80128668(ptr);
         }
-        *arg0 = 0;
+        *itemSlot = 0;
     }
 }
 
