@@ -79,7 +79,7 @@ static inline void DispatchList_RemoveAt1(int index) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 /* Call virtual slot 0 on every listener in the first dispatch list. */
-extern "C" void notifyListeners(void *arg0) {
+/* Call virtual slot 0 (the basic notify) on every listener in the first dispatch list, passing the notifier's object. */ extern "C" void notifyListeners(void *notifier) {
     struct Dummy {
         virtual void f0(void *);
     };
@@ -88,8 +88,8 @@ extern "C" void notifyListeners(void *arg0) {
     i = 0;
     offset = 0;
     while (i < sDispatchList[0].count) {
-        void *obj = *(void **)((char *)sDispatchList[0].items + offset);
-        ((Dummy *)obj)->f0(arg0);
+        void *listener = *(void **)((char *)sDispatchList[0].items + offset);
+        ((Dummy *)listener)->f0(notifier);
         offset += 4;
         i++;
     }
