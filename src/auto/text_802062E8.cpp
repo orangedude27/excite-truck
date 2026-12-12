@@ -67,7 +67,7 @@ extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
 extern "C" void SoundDash_update(void*, int, int);
 extern int lbl_8055ED8C;
-extern void *lbl_8055ED90;
+extern void *gSound3DPool;
 extern char lbl_8033BD3C[];
 extern char soundDashTag[];
 extern char lbl_8055B4C0[8];
@@ -693,7 +693,7 @@ extern "C" void fn_80206BF4(void) {
 }
 
 #pragma dont_inline on
-/* Lazily allocates/initializes the Sound3D pool (lbl_8055ED90, tag lbl_8033BD3C
+/* Lazily allocates/initializes the Sound3D pool (gSound3DPool, tag lbl_8033BD3C
    "Sound3D::pool") on first use, then takes an object from it via objectPoolAlloc
    and increments the use count lbl_8055ED8C on success. */
 extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
@@ -705,9 +705,9 @@ extern "C" void *allocSound3DPoolObject(int unused0, void *unused1) {
         if (pool != 0) {
             pool = objectPoolConstruct(pool, lbl_8033BD3C, 0xC0, 0x78);
         }
-        lbl_8055ED90 = pool;
+        gSound3DPool = pool;
     }
-    if (objectPoolAlloc(lbl_8055ED90) != 0) {
+    if (objectPoolAlloc(gSound3DPool) != 0) {
         lbl_8055ED8C += 1;
     }
 }
@@ -730,11 +730,11 @@ extern "C" void fn_80206C70(void *object) {
         virtual void slot1(int);
         virtual void slot0();
     };
-    fn_8012A364(lbl_8055ED90, object);
+    fn_8012A364(gSound3DPool, object);
     if (--lbl_8055ED8C == 0) {
-        if (lbl_8055ED90)
-            ((Callback *)lbl_8055ED90)->slot1(1);
-        lbl_8055ED90 = 0;
+        if (gSound3DPool)
+            ((Callback *)gSound3DPool)->slot1(1);
+        gSound3DPool = 0;
     }
 }
 
