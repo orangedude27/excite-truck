@@ -139,7 +139,7 @@ void releaseValueFile(void *);
 void getResourceValue(void **, void *, void *);
 void fn_8013A198(void **, s32);
 void *fn_8000AC38(void);
-void fn_801F9AA4(void *, s32);
+void createDynoObjectsFromResource(void *, s32);
 s32 fn_801F8988(void *, void *);
 }
 
@@ -1771,7 +1771,7 @@ extern "C" void destroyPlacedObjectList(F92Node **list) {
 
 #pragma dont_inline on
 /* Resolve a resource from arg0, and if it contains an "objects" child apply createDynoObjectsFromList to it with arg1. */
-extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
+extern "C" void createDynoObjectsFromResource(void *arg0, s32 arg1) {
     F9Resource *resource = (F9Resource *)getQuietValueFile(arg0);
     if (resource != 0) {
         if (resource->s10(&sObjectsKey) != 0) {
@@ -1786,11 +1786,11 @@ extern "C" void fn_801F9AA4(void *arg0, s32 arg1) {
     char *stringPool = lbl_8033AF80;
     getResourceValue(&objects, stringPool + 0x35C, &sObjectsKey);
     if (objects != 0) createDynoObjectsFromList(objects, 3);
-    fn_801F9AA4(stringPool + 0x368, 3);
+    createDynoObjectsFromResource(stringPool + 0x368, 3);
     F9Manager *manager = *(F9Manager **)((u8 *)fn_8000AC38() + 0x20);
     if (manager->s30(stringPool + 0x378, 0) != 0)
-        fn_801F9AA4(stringPool + 0x38C, 3);
-    fn_801F9AA4(stringPool + 0x39C, 2);
+        createDynoObjectsFromResource(stringPool + 0x38C, 3);
+    createDynoObjectsFromResource(stringPool + 0x39C, 2);
     fn_8013A198(&objects, -1);
 }
 #pragma dont_inline reset
