@@ -36,7 +36,7 @@ extern s32 fn_8023441C(void);
 extern s32 fontGlyphHeight(s32);
 extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
-extern char lbl_802FC414[];
+extern char gBigTextTextureName[];
 extern s32 lbl_8055D49C;
 extern f32 gFloatHalf;
 extern f32 gFloatHundred;
@@ -101,7 +101,7 @@ struct UnkF22C {
 extern UnkF22C *lbl_8055D4B4; /* Sound for "321low.sfx" (each countdown step) */
 extern UnkF22C *lbl_8055D4B8; /* Sound for "321high.sfx" ("GO!") */
   extern void releaseFontBlock();
-  extern char lbl_802FC414[];
+  extern char gBigTextTextureName[];
 extern s32 loadFontTexture(s32);
 extern s32 lbl_80351738[0x54];
 extern s32 dashFont;
@@ -287,7 +287,7 @@ extern s32 fn_8023441C(void);
 extern s32 fontGlyphHeight(s32);
 extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
-extern char lbl_802FC414[];
+extern char gBigTextTextureName[];
 extern s32 lbl_8055D49C;
 /* Caches the ArtSet named by the resource-name string in r3: ArtSetGet opens
  * it by name and takes a reference, released later by fn_8000F464. */
@@ -2819,7 +2819,7 @@ void initUiFontHandles(void) {
 #define uiTextScaleMetric     gUiTextScaleDivisor
 #define uiScaleFactor         lbl_8055D49C
 #define uiTextScaleMultiplier gUITextScale
-#define bigTextTextureName    lbl_802FC414
+#define bigTextTextureName    gBigTextTextureName
     s32 fontHandle;
     f32 fontSize;
 
