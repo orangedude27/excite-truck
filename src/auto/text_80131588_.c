@@ -1066,12 +1066,14 @@ s32 requireValueTableEntry(void *table, char *name) {
 #pragma push
 #pragma scheduling invalid_target
 s32 valueTableHasEntry(void *table, char *name) {
-    /* Return 1 if table contains an entry whose name matches (case-insensitively), else 0. Entries are 0x1C bytes; name pointer is at +4. */
+    /* Return 1 if the string-named value table has an entry called `name`
+     * (compared case-insensitively), else 0. */
+    Unk131588 *valueTable = (Unk131588 *)table;
     s32 byteOffset = 0;
     s32 index = 0;
-    while (index < *(s32 *)((u8 *)table + 4)) {
-        char *entry = *(char **)((u8 *)table + 0xC) + byteOffset;
-        if (stricmp(*(char **)(entry + 4), name) == 0)
+    while (index < valueTable->count) {
+        Unk131588Elem *entry = (Unk131588Elem *)((char *)valueTable->elems + byteOffset);
+        if (stricmp(entry->name, name) == 0)
             return 1;
         byteOffset += 0x1C;
         index++;
