@@ -928,23 +928,23 @@ extern void StackAlloc_applyCurrent(void);
 /* Queues a pair of 3D points built from the source list at offset 0xC of this
  * object into the stack allocator, then flushes the pending record. Each entry
  * contributes its values at +4 and +8 as X/Y with Z fixed to 1/2048. */
-void queueBillboardPoints(void *arg0) {
+/* Builds one 3D point per entry of the material set's source list (X/Y from the entry's +4/+8 floats, Z fixed at 1/2048) and queues them with the stack allocator. */ void queueBillboardPoints(void *materialSet) {
     float points[3];
-    register char *sourceList;
+    register char *entryList;
     register int entryOffset;
-    register float *dst;
+    register float *out;
     register int index;
 
-    sourceList = *(char **)((char *)arg0 + 0xC);
-    dst = points;
+    entryList = *(char **)((char *)materialSet + 0xC);
+    out = points;
     index = 0;
     entryOffset = 0;
-    while (index < *(int *)(sourceList + 8)) {
-        char *entries = *(char **)(sourceList + 4);
-        *dst = *(float *)(entries + entryOffset + 4);
-        dst[1] = *(float *)(*(char **)(sourceList + 4) + entryOffset + 8);
-        dst[2] = 0.00048828125f;
-        dst += 3;
+    while (index < *(int *)(entryList + 8)) {
+        char *entries = *(char **)(entryList + 4);
+        *out = *(float *)(entries + entryOffset + 4);
+        out[1] = *(float *)(*(char **)(entryList + 4) + entryOffset + 8);
+        out[2] = 0.00048828125f;
+        out += 3;
         entryOffset += 0x10;
         index++;
     }
