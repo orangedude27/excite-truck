@@ -841,7 +841,7 @@ struct MovieWidgetLayout {
 #define Widget_dtor        destroyWidgetBase
 #define Mem_freeObject     fn_80128668
 
-extern "C" void fn_802191F0(void *widget, s32 left, s32 top) {
+extern "C" void moveWidgetTo(void *widget, s32 left, s32 top) {
     /* Move the widget to (left, top), updating its right/bottom edges from its width and current height. */
     s32 temp_r0;
     s32 temp_r3;
@@ -6096,7 +6096,7 @@ extern "C" void fn_80222450(void *widget) {
 
 /* Repositions the widget by delegating to the base move handler, then stores the requested origin coordinates. */
 extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
-    ((void (*)(void))fn_802191F0)();
+    ((void (*)(void))moveWidgetTo)();
     *(s32 *)((u8 *)widget + 0x248) = x;
     *(s32 *)((u8 *)widget + 0x24C) = y;
 }

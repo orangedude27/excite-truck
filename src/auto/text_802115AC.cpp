@@ -192,7 +192,7 @@ public:
 };
 
 /* A widget's head, as the widget code lays it out: the vtable pointer and the
- * rectangle a move writes (fn_802191F0 keeps left, top, right and bottom
+ * rectangle a move writes (moveWidgetTo keeps left, top, right and bottom
  * here).  The wrapper methods below reach it through the widget at +0x244. */
 struct WidgetRect {
     void *vtable;  /* 0x00 */
@@ -2909,14 +2909,14 @@ extern "C" void fn_80215B44(void *wrapper) {
     widget->vf9();
 }
 
-extern "C" void fn_802191F0(void);
+extern "C" void moveWidgetTo(void);
 /* Vtable slot 0x1C of the widget wrapper (vtable lbl_8033D480): move to
  * (left, top).  The call below is the widget code's own move; the wrapper's
  * arguments are already in r3-r5, so it moves the wrapper and recomputes its
  * right and bottom edges.  The wrapper then hands the new position to the
  * widget it wraps at +0x244, which keeps its own left and top. */
 extern "C" void fn_80215B58(void *wrapper, s32 left, s32 top) {
-#define Widget_move fn_802191F0 /* move(widget, left, top) in text_80218E98.cpp */
+#define Widget_move moveWidgetTo /* move(widget, left, top) in text_80218E98.cpp */
     Widget_move();
     ((WidgetRect *)*(void **)((char *)wrapper + 0x244))->left = left;
     ((WidgetRect *)*(void **)((char *)wrapper + 0x244))->top = top;
