@@ -843,42 +843,43 @@ extern "C" float getFloatProperty(void *node, s32 index) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-extern "C" s32 invokeSymbolByIndex(void *container, s32 symbolIndex) {
-    /* Look up the Nth name in the container that starts with '@' and invoke it via
-     * the handler at +0x18; if not found (and no match), fall back to calling the
-     * default handler at +0x14's slot 22 (or return 0 if absent). */
-    class DefaultHandler {
+extern "C" s32 invokeSymbolByIndex(void *table, s32 symbolIndex) {
+    /* Value-table symbol dispatch: take the symbolIndex-th entry whose name starts
+     * with '@' and hand that entry's value to the table's symbol handler at +0x18.
+     * When the table holds no such symbol, defer to the linked table at +0x14
+     * (virtual slot 0x60), or return 0 when there is none. */
+    class LinkedTable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
         virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
         virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
         virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-        virtual void v20(); virtual void v21(); virtual s32 defaultAction();
+        virtual void v20(); virtual void v21(); virtual s32 fallbackValue();
     };
     class SymbolHandler {
     public:
-        virtual s32 invoke(void *);
+        virtual s32 invoke(void *value);
     };
-    s32 count = *(s32*)((char*)container + 0xC);
-    s32 nameOffset;
-    s32 index;
-    index = 0;
-    nameOffset = 0;
-    while (index < count) {
-        char *name = *(char**)(*(char**)((char*)container + 0x10) + nameOffset);
-        if (*name == '@') {
+    s32 entryCount = *(s32*)((char*)table + 0xC);
+    s32 entryOffset;
+    s32 entryIndex;
+    entryIndex = 0;
+    entryOffset = 0;
+    while (entryIndex < entryCount) {
+        char *entryName = *(char**)(*(char**)((char*)table + 0x10) + entryOffset);
+        if (*entryName == '@') {
             if (symbolIndex-- == 0) {
-                void *handler = *(void**)((char*)container + 0x18);
-                return ((SymbolHandler*)handler)->invoke(*(void**)(*(char**)((char*)container + 0x10) + index * 8 + 4));
+                void *handler = *(void**)((char*)table + 0x18);
+                return ((SymbolHandler*)handler)->invoke(*(void**)(*(char**)((char*)table + 0x10) + entryIndex * 8 + 4));
             }
         }
-        nameOffset += 8;
-        index++;
+        entryOffset += 8;
+        entryIndex++;
     }
     {
-        void *handler = *(void**)((char*)container + 0x14);
-        if (handler != 0) {
-            return ((DefaultHandler*)handler)->defaultAction();
+        void *linkedTable = *(void**)((char*)table + 0x14);
+        if (linkedTable != 0) {
+            return ((LinkedTable*)linkedTable)->fallbackValue();
         }
     }
     return 0;
