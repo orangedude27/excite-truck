@@ -581,7 +581,7 @@ void fn_8015F584(int *slot) {
    lbl_8055E29C, that buildObstacleParamRegistry builds: first the entry array the record owns
    (whose block starts 0x10 before the pointer kept at +0x0C), then the record
    itself, and clears the slot. */
-void releaseParamEntryRegistry(int *slot) {
+/* Release the parameter-entry record the slot points at (the module's global gParamRegistry): free the entry array behind its +0x0C pointer, clear and free the record, and empty the slot. */ void releaseParamEntryRegistry(int *slot) {
     #define Mem_freeArray  freeNewArrayBlock   /* free what operatorNewArray allocated */
     #define Mem_freeObject fn_80128668   /* free what operatorNew allocated */
     /* A record of 0x10-byte entries; +0x0C is the array's own pointer, the
