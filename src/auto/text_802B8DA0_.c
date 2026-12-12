@@ -915,7 +915,7 @@ clear = 0;
 #pragma pop
 /* Destroy the tree-shadow-list entry pool (*poolSlot), freeing its
    0x10-byte-cookie-prefixed entry array and the pool header itself. */
-void destroyTreeShadowListPool(void* poolSlot) {
+/* Destroy the tree-shadow-list entry pool pointed to by poolSlot, freeing its cookie-prefixed entry array and the pool header, then NULL the slot. */ void destroyTreeShadowListPool(void* poolSlot) {
     TreeShadowListPool* pool = *(TreeShadowListPool**)poolSlot;
     if (pool != NULL) {
         if (pool != NULL) {
