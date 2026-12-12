@@ -725,9 +725,10 @@ void fn_802DC628(void) {
 
 #pragma push
 #pragma small_data off
-/* Validate the CPU-light source GX texture (mipmap count 6, S wrap 0x200) and cache its GX format, tagged with 0x80000000, for texel lookups. */ void validateCpuLightTex(void) {
+/* Validate the CPU-light source GX texture (mipmap count 6, S wrap 0x200) and
+ * cache its GX format, tagged with 0x80000000, for texel lookups. */
+void validateCpuLightTex(void) {
     volatile unsigned char *cpuLightTexObj = (volatile unsigned char *)*(void **)&gCpuLightTextures;
-    /* Validate CPU-light source texture (mipmap/wrap/size expectations) and cache its GX format for lookups. */
     if (GXGetTexObjMipMap((void *)(cpuLightTexObj + 0x24)) != 6)
         ((void (*)(const char *, ...))Abend_Panic)(sCpuLight8888PanicMsg);
     if (GXGetTexObjWrapS((void *)(cpuLightTexObj + 0x24)) != 0x200)
