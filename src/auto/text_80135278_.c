@@ -888,7 +888,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   return status;
 }
 #pragma pop
-int fn_801363A0(void *follower, void *__restrict sample) {
+int samplePathNodeValue(void *follower, void *__restrict sample) {
     /* Interpolate the integer value of the path node at sample's position toward
      * the next node's value (PathSample/PathNode), using the follower's default
      * end value when the next node has none. */

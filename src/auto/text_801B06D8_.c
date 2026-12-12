@@ -1134,7 +1134,7 @@ extern "C" void updateDeitySlot(void *slotData) {
 #pragma pop
 M2C_UNK fn_801353C4(void *, f32 *);                 /* extern */
 s32 fn_80136068(void *, f32 *, f32 *);              /* extern */
-s32 fn_801363A0(void *);                            /* extern */
+s32 samplePathNodeValue(void *);                            /* extern */
 s32 isDeitySlotAllowed(s32);                               /* extern */
 f32 fn_801B2F90(s32, s32);                          /* extern */
 M2C_UNK memmove(void *, void *, s32);               /* extern */
@@ -1274,7 +1274,7 @@ extern "C" void fn_801B1B30(void *arg0) {
             (*(s32 *)((char *)(arg0) + 0x74)) = (s32) (*(s32 *)((char *)(arg0) + 0x60));
         }
     } else {
-        temp_r3_7 = ((s32 (*)(void *, void *))fn_801363A0)(temp_r3_6, (u8 *)temp_r3_6 + 4);
+        temp_r3_7 = ((s32 (*)(void *, void *))samplePathNodeValue)(temp_r3_6, (u8 *)temp_r3_6 + 4);
         if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {
             (*(s32 *)((char *)(arg0) + 0x74)) = temp_r3_7;
         }

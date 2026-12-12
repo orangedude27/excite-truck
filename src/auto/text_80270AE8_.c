@@ -112,7 +112,7 @@ extern const char lbl_80346DC8[];
 extern char cameraRegionDefs[];
 extern int isReplayMode(void);
 extern void fn_80136414(void *, void *, int);
-extern int fn_801363A0(void *, void *);
+extern int samplePathNodeValue(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern int scoreCameraRegion(void *, void *, float *, int);
 extern int findBestRegion(void *, int);
@@ -476,7 +476,7 @@ int fn_80270EC4(void *arg0, int arg1)
             fn_80136414(&alongRay, p, *(int *)((char *)subject + 0x2678));
             *dest = *(float *)((char *)alongRay.region + 0x1C) + *(float *)((char *)alongRay.region + 0x18) * alongRay.t;
         } else {
-            int offset = fn_801363A0(p, (char *)p + 4);
+            int offset = samplePathNodeValue(p, (char *)p + 4);
             fn_80136414(&alongPath, p, offset);
             *dest = *(float *)((char *)alongPath.region + 0x1C) + *(float *)((char *)alongPath.region + 0x18) * alongPath.t;
         }

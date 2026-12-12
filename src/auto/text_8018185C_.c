@@ -3469,7 +3469,7 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
     fn_801E9DD0((char *)arg0 + 0x6C, spC, sp8);
 }
 extern void fn_8017D274(void);
-extern int fn_801363A0(int);
+extern int samplePathNodeValue(int);
 extern float lbl_80561F54, lbl_80561F58, lbl_80561F5C, lbl_80561F60;
 extern float lbl_80561F64, lbl_80561F68, lbl_80561F6C;
 extern float lbl_80561CD0, lbl_80561CDC, lbl_80561D28, lbl_80561D34;
@@ -3554,7 +3554,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   *((signed char *) (((char *) arg1) + 0x3C)) = (0, (signed char) value3);
   obj = *((void **) (((char *) arg0) + ((0, 0x270))));
   ret = ((BA54CallObj *) obj)->method4(color, lbl_80561CDC);
-  *((int *) (((char *) arg1) + 0x40)) = ((int (*)(void *, void *)) fn_801363A0)(ret, ((char *) ret) + 4);
+  *((int *) (((char *) arg1) + 0x40)) = ((int (*)(void *, void *)) samplePathNodeValue)(ret, ((char *) ret) + 4);
   if ((*((unsigned char *) (((char *) arg1) + 0x3C))) == 0)
   {
     *((unsigned char *) (((char *) arg1) + 0x3C)) = 1;
