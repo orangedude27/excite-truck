@@ -453,20 +453,20 @@ void fn_80263820(void *widget) {
 /* Draws this options-menu row's caption: looks up the localized string
  * "UIOptions:DECIDE" by name and draws it with the text renderer (style 0x12)
  * at the row's rectangle (+0x04 x, +0x08 y, +0x0C/+0x10 size), page index +0x18. */
-void drawDecideOptionCaption(void *widget, s32 arg1) {
-    s32 param5;
+/* Draws this options-menu row's "UIOptions:DECIDE" caption via the text renderer (style 0x12) at the row's rectangle (+0x04..+0x10) with page index +0x18. */ void drawDecideOptionCaption(void *widget, s32 unused) {
+    s32 width;
     s32 height;
     s32 y;
     s32 x;
     s32 labelText;
     void *p = widget;
 
-    param5 = *(s32 *)((char *)p + 0x10);
+    width = *(s32 *)((char *)p + 0x10);
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
     labelText = getLocalizedText(keyDecide);
-    drawTextIntArgs(0x12, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
+    drawTextIntArgs(0x12, x, y, 0, height, width, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
 /* No-op virtual slot 0x64 of the menu-widget vtable lbl_80346120: this widget
