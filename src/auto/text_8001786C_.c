@@ -514,7 +514,7 @@ extern "C" void applyForceChassisOverride(void *outList, s32 contextId) {
 #pragma cplusplus reset
 /* Append all driver and vehicle number pairs from src into dst, growing each
  * half's count as entries are added. */
-void appendEntryPairs(void* dst, void* srcList) {
+/* Append all driver/vehicle number pairs from srcList into dst, growing each half's count as entries are added. */ void appendEntryPairs(void* dst, void* srcList) {
     s32 dstIndex;
     s32 value;
     s32* src;
