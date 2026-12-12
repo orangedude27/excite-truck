@@ -268,7 +268,7 @@ test:
     gSelectedModelIds[0x20] = 0; /* struct ModelIdList.count */
 }
 
-void fn_8020268C(void) {
+void drawCachedModels(void) {
     /* Draw the two cached model handles (if set) in the mode selected by the current frame flags, restoring the previous draw mode. */
     int savedMode;
     unsigned int frameFlags = *(unsigned int *)((char *)getSceneState() + 16);
@@ -306,7 +306,7 @@ void fn_80202718(int arg0) {
         return;
     }
     if (gModpoolEntryCount == 0) {
-        fn_8020268C();
+        drawCachedModels();
         return;
     }
     o = (float *)DrawList_getCurrentMatrix();
@@ -345,7 +345,7 @@ void fn_80202718(int arg0) {
         }
         i++;
     }
-    fn_8020268C();
+    drawCachedModels();
 }
 #pragma scheduling on
 extern int gModpoolNearestIndex;
