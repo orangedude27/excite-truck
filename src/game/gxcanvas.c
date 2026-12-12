@@ -300,13 +300,13 @@ s32 gxCanvasClipBlitRect(void *bounds, s32 *x, s32 *y, s32 *srcX, s32 *srcY, s32
 }
 
 extern const char lbl_8034B060[];
-extern void fn_802C3320(s32 x, s32 y, u32 packedValue);
+extern void gxPlotPixel16(s32 x, s32 y, u32 packedValue);
 extern void fn_802C33A8(s32, s32, u32);
 extern void Abend_Panic(const char *, ...);
 /* Plot one pixel of the active canvas at (x, y): ignore NO_DRAW canvases, dispatch to the 16-bit or RGBA plotter by format, else panic on the unsupported format. */ void gxPoint(s32 x, s32 y, u32 color) {
     /* Plot one pixel of the active canvas at (x, y).  A canvas with the NO_DRAW
      * flag is left alone; a 16-bit one takes the colour's high half through
-     * fn_802C3320, a 4-byte (format 5) one through fn_802C33A8, and format 6
+     * gxPlotPixel16, a 4-byte (format 5) one through fn_802C33A8, and format 6
      * (undrawable in this build) only triggers a bad-format panic. */
     GxCanvas *canvas = (GxCanvas *)lbl_8055FC00;
     u8 format;
@@ -316,7 +316,7 @@ extern void Abend_Panic(const char *, ...);
     is16Bit = 0;
     if ((s8)format != CANVAS_FORMAT_RGBA && (s8)format != CANVAS_FORMAT_NONE) is16Bit = 1;
     if (is16Bit != 0) {
-        fn_802C3320(x, y, color);
+        gxPlotPixel16(x, y, color);
         return;
     }
     if ((s8)format == CANVAS_FORMAT_RGBA) {
@@ -329,7 +329,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma inline_depth(0)
 /* Plot a 16-bit pixel at (x, y) on the active canvas: inside the clip bounds, write the low half of packedValue when the canvas format is 3, otherwise its high half. */
-void fn_802C3320(s32 x, s32 y, u32 packedValue) {
+void gxPlotPixel16(s32 x, s32 y, u32 packedValue) {
     u32 halfValue;
     if (fn_802C3130((void *)lbl_8055FC00, x, y) != 0) {
         halfValue = packedValue >> 16;
@@ -1540,7 +1540,7 @@ int fn_802C501C(void) {
 /* Draw a single canvas-font glyph at (x, y) in the given colour; a no-op in this release. */
 void drawCanvasChar(s32 x, s32 y, s32 glyph, s32 color) {}
 extern const char lbl_8034B060[];
-extern void fn_802C3320();
+extern void gxPlotPixel16();
 extern void fn_802C33A8();
 extern void Abend_Panic(const char *, ...);
 extern void gxCanvasAlphaBlit();
