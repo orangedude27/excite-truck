@@ -166,7 +166,7 @@ void *fn_801288AC(void *, s32, char *, s32);
     #define heapPendingSize gHeapPendingSize
     #define heapUseSecondary lbl_8055DF81
     #define memAllocDisabledMsg lbl_8032A034 /* "MemAlloc(%s): Subsystem is disabled." */
-    #define internalAllocLabel  lbl_8032A05C /* "internal" */
+
     /* The heap rings are C++ objects; their vtable's third slot allocates from
      * them (label and source id go along with the size). */
     struct HeapRing {
