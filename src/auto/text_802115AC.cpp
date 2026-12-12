@@ -2738,7 +2738,7 @@ extern "C" void fn_80215828(void *self, void *arg1, void *arg2, void *arg3, void
     ((Obj *)self)->v2(arg1, arg2, arg3, arg6);
 }
 
-extern "C" s32 isPointInBounds(void *self, s32 unused1, s32 unused2, s32 x, s32 y) {
+/* Return 1 if the point (x,y) lies inside the widget's bounds [left,right) x [top,bottom), queried through its virtual bounds method. */ extern "C" s32 isPointInBounds(void *self, s32 boundsArg0, s32 boundsArg1, s32 x, s32 y) {
     /* Query bounds via virtual call and return 1 if (x,y) is inside [left,right) x [top,bottom). */
     struct Local {
         virtual void f0();
@@ -2750,12 +2750,12 @@ extern "C" s32 isPointInBounds(void *self, s32 unused1, s32 unused2, s32 x, s32 
     s32 top;
     s32 right;
     s32 bottom;
-    s32 result;
-    ((Local*)self)->call(unused1, unused2, &left, &top, &right, &bottom);
-    result = 0;
+    s32 inside;
+    ((Local*)self)->call(boundsArg0, boundsArg1, &left, &top, &right, &bottom);
+    inside = 0;
     if (x >= left && x < right && y >= top && y < bottom)
-        result = 1;
-    return result;
+        inside = 1;
+    return inside;
 }
 
 extern "C" void fn_802158C8(void *wrapper) {
