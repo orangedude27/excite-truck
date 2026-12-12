@@ -231,7 +231,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void gxApplyTransformRecord(int);
 extern void drRenderSurface(int);
 extern void StackAlloc_applyCurrent(void);
-extern void fn_802DB2BC(unsigned char);
+extern void mrModelStatusHook(unsigned char);
 extern int gModelInstances[];
 /* Tear down this model/resource list: release its handle, destroy each node's resources, then clear the head. */
 /* Tear down a model/resource list: release its handle, walk the node chain at +8 (next at +0x10) releasing each node's resources, restore render state, then clear the list head. */ void fn_802C5690(void *modelList) {
@@ -244,7 +244,7 @@ extern int gModelInstances[];
             if ((unsigned int)(*(int *)((char *)resNode + 12) + 0x10000) != 0xFFFF) {
                 StackAlloc_applyCurrent();
             }
-            fn_802DB2BC(*(unsigned char *)((char *)resNode + 4));
+            mrModelStatusHook(*(unsigned char *)((char *)resNode + 4));
             drRenderSurface(*(int *)resNode);
             resNode = *(void **)((char *)resNode + 16);
         }
@@ -273,7 +273,7 @@ extern int lbl_804C1390[];
     for (index = 0; index < itemCount; index++) {
         fn_802C5690(entries[index]);
     }
-    fn_802DB2BC(1);
+    mrModelStatusHook(1);
 }
 #pragma dont_inline reset
 
@@ -1745,7 +1745,7 @@ void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, i
         } else {
             int i;
             DrawList_beginMode2Draw(slot, (void *)xform);
-            fn_802DB2BC(local.status);
+            mrModelStatusHook(local.status);
             for (i = 0; i < *(int *)groups; i++) {
                 char *group = *(char **)((char *)groups + 4) + i * 0x10;
                 drRenderSurface(*(int *)(group + 0xC));
@@ -2090,7 +2090,7 @@ void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask,
         node.vector[2] += vec[2] * scale;
         if (fn_802C9638(node.vector, &node.status, scale + *(float *)((char *)*(void **)((char *)instance + 4) + 0x1C)) != 0) {
             fn_802D6C4C(extraScale);
-            fn_802DB2BC(node.status);
+            mrModelStatusHook(node.status);
             MRModelSetTransform((void *)transform);
             groupList = mrModelGetInstanceGroupList(instanceId);
             for (i = 0; i < *(int *)groupList; i++) {

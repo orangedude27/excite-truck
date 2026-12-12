@@ -29,7 +29,7 @@ void fn_802DB2B8(void) {}
 
 /* No-op status-hook: mrmodel forwards each torn-down node's status byte
    (and a final 1 after a full refresh); this build ignores it. */
-void fn_802DB2BC(void) {}
+void mrModelStatusHook(void) {}
 
 /* No-op texture trace hook: forwarded a texture slot's +0x28 handle by
    Texture_BindRenderTarget, but this build does nothing with it. */
