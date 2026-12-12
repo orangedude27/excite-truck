@@ -715,7 +715,7 @@ void fn_80266A0C(float *fs, int unused, void *pos) {
 #pragma pop
 
 #pragma dont_inline on
-void fn_802670A0(int *cellRect, int index) {
+void computeRacerGridCell(int *cellRect, int index) {
     /* Compute grid cell origin/size for index based on player count and screen dimensions. */
     int count;
     int cols;
@@ -1192,7 +1192,7 @@ void fn_802678E8(void *arg0, int arg1)
   int i;
   float height;
   float t;
-  fn_802670A0(arg0, arg1);
+  computeRacerGridCell(arg0, arg1);
   if (fn_801C5B68(arg0, arg1))
   {
     Camera_updatePitchScales(arg0);
