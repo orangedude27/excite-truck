@@ -257,9 +257,9 @@ int setIntOption(int section, int key, int value) {
  * table yet takes the caller's *value as its default (through setBoolOption,
  * which also writes its int/float/text readings) instead of reading back 0. */
 void LoadBoolOptionValue(int section, int key, unsigned char *value) {
-    OptionEntry *entry;
-    if (findOrAddOption((void **)&entry, section, key) != 0) {
-        *value = entry->boolValue;
+    OptionEntry *option;
+    if (findOrAddOption((void **)&option, section, key) != 0) {
+        *value = option->boolValue;
     } else {
         setBoolOption(section, key, *value);
     }
