@@ -567,18 +567,19 @@ after_copy:
     *countPtr = slotIndex + 1;
 }
 
+/* Release one reference to the chunk system `system` in the chunk cache (ChunkCache);
+ * returns 1 when its refcount reaches 0, panics when the system is not in the cache. */
 int releaseChunkCacheRef(unsigned char *bucket, void *system) {
     register unsigned char *entry;
     register int i;
     int count;
     int refCount;
-    /* Decrement the refcount for a system in the bucket; returns 1 when it reaches 0, or panics if not found. */
     entry = bucket;
     i = 0;
-    count = *(int *)(bucket + 0x180);
+    count = *(int *)(bucket + 0x180); /* cache->count: slots in use */
     for (; i < count; entry += 0x18, i++) {
-        if (*(void **)(entry + 0x10) == system) {
-            refCount = *(int *)(bucket + i * 0x18 + 0x14) - 1;
+        if (*(void **)(entry + 0x10) == system) { /* entry->system */
+            refCount = *(int *)(bucket + i * 0x18 + 0x14) - 1; /* entry->refCount */
             *(int *)(bucket + i * 0x18 + 0x14) = refCount;
             return refCount == 0;
         }
