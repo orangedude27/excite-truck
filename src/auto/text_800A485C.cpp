@@ -6359,17 +6359,20 @@ extern "C" void VFiPFSTR_MoveStrPos(void *strPos, s16 charCount, s32 unused) {
 
 /* Initialize a path/string range object with begin/end pointers for a byte (1)
  * or wide-char (2) string, and record the selected mode. Returns 0. */
-extern "C" s32 initPathStringRange(void *rangeObj, s32 stringPtr, u32 mode) {
-    if (mode == 1) {
-        *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
-        *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + strLenBytes(stringPtr));
-    } else if (mode == 2) {
-        *(s32 *)((u8 *)rangeObj + 0) = stringPtr;
-        *(s32 *)((u8 *)rangeObj + 4) = (s32)(stringPtr + (strLenWide(stringPtr) * 2));
+extern "C" s32 initPathStringRange(void *strRange, s32 text, u32 codeMode) {
+    /* Fill a PF_STR path/string range: +0x00 = head pointer, +0x04 = tail
+       (head + length; doubled in Unicode mode because the length is in u16
+       units), +0x0C = code mode (1 = OEM bytes, 2 = UTF-16). Returns 0. */
+    if (codeMode == 1) {
+        *(s32 *)((u8 *)strRange + 0) = text;
+        *(s32 *)((u8 *)strRange + 4) = (s32)(text + strLenBytes(text));
+    } else if (codeMode == 2) {
+        *(s32 *)((u8 *)strRange + 0) = text;
+        *(s32 *)((u8 *)strRange + 4) = (s32)(text + (strLenWide(text) * 2));
     }
-        *(u32 *)((u8 *)rangeObj + 0xC) = mode;
+    *(u32 *)((u8 *)strRange + 0xC) = codeMode;
 
-      return 0;
+    return 0;
 }
 
 extern "C" u16 fn_800A4F08(void *arg0);
