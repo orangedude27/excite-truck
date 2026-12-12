@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 /* CarMgr keeps its per-level car table in a heap block tagged "CarMgr::info"
-   (lbl_8055EB78, 0x608 bytes, initCarInfo): eight CarMgrEntry records and then
+   (carMgrInfo, 0x608 bytes, initCarInfo): eight CarMgrEntry records and then
    the counts and the slot table at 0x5E0.  The car type stored at +0x44 is one
    of the five values CarTypeIsReal (carTypeIsReal) knows about; they spell 'P'
    to 'T'. */
@@ -38,7 +38,7 @@ struct CarMgrTail {
     s32 slots[8];   /* 0x5E8 slot -> record; initCarInfo seeds it with 0..7 */
 };                  /* 0x5E0, 0x28 bytes; the block ends at 0x608 */
 
-extern s32 lbl_8055EB78;
+extern s32 carMgrInfo;
 extern s32 lbl_8055EB7C;
 extern char lbl_80339E08[];
 extern s32 isRCarInPlay(void);
@@ -51,22 +51,22 @@ void initCarInfo(void) {
     void *infoBlock;
     lbl_8055EB7C = 1;
     infoBlock = operatorNew(0x608, lbl_80339E08);
-    lbl_8055EB78 = (s32)infoBlock;
+    carMgrInfo = (s32)infoBlock;
     memset(infoBlock, 0, 0x608);
-    *(s32 *)(lbl_8055EB78 + 0x5E8) = 0;
-    *(s32 *)(lbl_8055EB78 + 0x5EC) = 1;
-    *(s32 *)(lbl_8055EB78 + 0x5F0) = 2;
-    *(s32 *)(lbl_8055EB78 + 0x5F4) = 3;
-    *(s32 *)(lbl_8055EB78 + 0x5F8) = 4;
-    *(s32 *)(lbl_8055EB78 + 0x5FC) = 5;
-    *(s32 *)(lbl_8055EB78 + 0x600) = 6;
-    *(s32 *)(lbl_8055EB78 + 0x604) = 7;
+    *(s32 *)(carMgrInfo + 0x5E8) = 0;
+    *(s32 *)(carMgrInfo + 0x5EC) = 1;
+    *(s32 *)(carMgrInfo + 0x5F0) = 2;
+    *(s32 *)(carMgrInfo + 0x5F4) = 3;
+    *(s32 *)(carMgrInfo + 0x5F8) = 4;
+    *(s32 *)(carMgrInfo + 0x5FC) = 5;
+    *(s32 *)(carMgrInfo + 0x600) = 6;
+    *(s32 *)(carMgrInfo + 0x604) = 7;
 }
 #pragma scheduling on
 /* Tear down the car manager: free its info block and clear the two globals. */
 void fn_801EA56C(void) {
 #define freeCarInfo fn_80128668
-#define gCarInfoBlock lbl_8055EB78
+#define gCarInfoBlock carMgrInfo
 #define gCarInfoActive lbl_8055EB7C
     freeCarInfo(*(s32 *)&gCarInfoBlock);
     gCarInfoBlock = 0;
@@ -84,7 +84,7 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     s32 allow;
     u8 active;
     s32 base;
-    base = lbl_8055EB78;
+    base = carMgrInfo;
     entry = (u8 *)(base + arg0 * 0xBC);
     version = *(s32 *)arg2;
     *(s32 *)(entry + 0x44) = version;
@@ -198,31 +198,31 @@ void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
     entry[0] = active;
     *(s32 *)(entry + 8) = arg1;
     *(s32 *)(entry + 4) = arg0;
-    if (arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E0)) *(s32 *)(lbl_8055EB78 + 0x5E0) = arg0 + 1;
-    if (carTypeIsReal(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(lbl_8055EB78 + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
+    if (arg0 >= *(s32 *)(carMgrInfo + 0x5E0)) *(s32 *)(carMgrInfo + 0x5E0) = arg0 + 1;
+    if (carTypeIsReal(*(s32 *)arg2, 0) != 0 && arg0 >= *(s32 *)(carMgrInfo + 0x5E4)) *(s32 *)(base + 0x5E4) = arg0 + 1;
 }
 #pragma pop
 /* Return CarMgrTail.realCount: one past the highest car record whose type is real. */
 s32 getRealCarRecordCount(void) {
-#define gCarInfoBlock lbl_8055EB78
+#define gCarInfoBlock carMgrInfo
     return *(s32 *)((u8 *)(*(s32 *)&gCarInfoBlock) + 0x5E4);
 #undef gCarInfoBlock
 }
 
-/* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the lbl_8055EB78 table). */
+/* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the carMgrInfo table). */
 s32 getCarRecord(s32 index) {
-    return lbl_8055EB78 + (index * sizeof(struct CarMgrEntry));
+    return carMgrInfo + (index * sizeof(struct CarMgrEntry));
 }
 
 s32 fn_801EA9B0(s32 slot) {
     /* Return the address of the CarMgrEntry that the CarMgrTail slot table maps
        this slot to: slots[slot] is a record index, records are 0xBC bytes. */
-    return lbl_8055EB78 + (*(s32 *)((u8 *)lbl_8055EB78 + (slot << 2) + 0x5E8) * 0xBC);
+    return carMgrInfo + (*(s32 *)((u8 *)carMgrInfo + (slot << 2) + 0x5E8) * 0xBC);
 }
 
-/* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the lbl_8055EB78 table). */
+/* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the carMgrInfo table). */
 s32 getCarMgrEntry(s32 index) {
-    return lbl_8055EB78 + (index * sizeof(struct CarMgrEntry));
+    return carMgrInfo + (index * sizeof(struct CarMgrEntry));
 }
 
 #pragma scheduling invalid_target
@@ -237,7 +237,7 @@ void fn_801EA9DC(s32 arg0, void *arg1) {
     f32 second;
     value0 = *(volatile s32 *)arg1;
     value = *(volatile s32 *)((u8 *)arg1 + 4);
-    entry = (u8 *)*(s32 *)&lbl_8055EB78 + arg0 * 0xBC;
+    entry = (u8 *)*(s32 *)&carMgrInfo + arg0 * 0xBC;
     *(s32 *)(entry + 0x0C) = value0;
     index = value - 1;
     word = *(volatile s32 *)((u8 *)arg1 + 8);
@@ -265,10 +265,10 @@ void fn_801EA9DC(s32 arg0, void *arg1) {
     value0 = *(volatile s32 *)((u8 *)arg1 + 0x34);
     *(s32 *)(entry + 0x3C) = word;
     *(s32 *)(entry + 0x40) = value0;
-    if (index < 0) index = *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + 0x5E0) - 1;
-    value = *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + 0x5E0) - 1;
+    if (index < 0) index = *(s32 *)((u8 *)(*(s32 *)&carMgrInfo) + 0x5E0) - 1;
+    value = *(s32 *)((u8 *)(*(s32 *)&carMgrInfo) + 0x5E0) - 1;
     if (value < index) index = value;
-    *(s32 *)((u8 *)(*(s32 *)&lbl_8055EB78) + (index << 2) + 0x5E8) = arg0;
+    *(s32 *)((u8 *)(*(s32 *)&carMgrInfo) + (index << 2) + 0x5E8) = arg0;
 }
 #pragma scheduling on
 /* CarMgr::info: give record `index` the car type `carType` and say whether that
@@ -281,7 +281,7 @@ void setCarRecordType(s32 index, s32 carType) {
     s32 allowed;
     struct CarMgrEntry *entry;
     active = 1;
-    entry = (struct CarMgrEntry *)(lbl_8055EB78 + index * sizeof(struct CarMgrEntry));
+    entry = (struct CarMgrEntry *)(carMgrInfo + index * sizeof(struct CarMgrEntry));
     entry->carType = carType;
     if (carType != CAR_TYPE_P) {
         allowed = 0;
@@ -293,7 +293,7 @@ void setCarRecordType(s32 index, s32 carType) {
 
 /* Store value in the +0x08 field of CarMgr car record index. */
 void fn_801EAB10(s32 index, s32 value) {
-    struct CarMgrEntry *entry = (struct CarMgrEntry *)(*(s32 *)&lbl_8055EB78 + index * 0xBC);
+    struct CarMgrEntry *entry = (struct CarMgrEntry *)(*(s32 *)&carMgrInfo + index * 0xBC);
     entry->unk08 = value;
 }
 
