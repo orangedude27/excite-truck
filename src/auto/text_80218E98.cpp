@@ -2039,31 +2039,31 @@ extern "C" void *fn_8021B1C4(void *widget, s32 x, s32 y, s32 outputPtr, s32 rang
 
 extern "C" char lbl_8033F20C[];
 /* Steps the state object's clamped index (+8) up or down by 1 based on the direction flag at +0x254. */
-extern "C" void stepScrollOffset(void *obj) {
-    s32 limit;
-    s32 count;
-    s32 limit2;
-    s32 count2;
-    void *state;
-    void *state2;
+/* Scrolls the bound scroll state (total at +0, visible at +4, offset at +8) one line forward when the direction flag at +0x254 is 1, backward otherwise, clamping the offset to [0, total-visible]. */ extern "C" void stepScrollOffset(void *obj) {
+    s32 maxScroll;
+    s32 offsetStep;
+    s32 maxScrollNeg;
+    s32 offsetStepNeg;
+    void *scrollState;
+    void *scrollStateNeg;
     if (*(s32 *)((u8 *)obj + 0x254) == 1) {
-        state = *(void **)((u8 *)obj + 0x258);
-        count = *(s32 *)((u8 *)state + 8) + 1;
-        *(s32 *)((u8 *)state + 8) = count;
-        limit = *(s32 *)state - *(s32 *)((u8 *)state + 4);
-        if (count > limit)
-            *(s32 *)((u8 *)state + 8) = limit;
-        if (*(s32 *)((u8 *)state + 8) < 0)
-            *(s32 *)((u8 *)state + 8) = 0;
+        scrollState = *(void **)((u8 *)obj + 0x258);
+        offsetStep = *(s32 *)((u8 *)scrollState + 8) + 1;
+        *(s32 *)((u8 *)scrollState + 8) = offsetStep;
+        maxScroll = *(s32 *)scrollState - *(s32 *)((u8 *)scrollState + 4);
+        if (offsetStep > maxScroll)
+            *(s32 *)((u8 *)scrollState + 8) = maxScroll;
+        if (*(s32 *)((u8 *)scrollState + 8) < 0)
+            *(s32 *)((u8 *)scrollState + 8) = 0;
     } else {
-        state2 = *(void **)((u8 *)obj + 0x258);
-        count2 = *(s32 *)((u8 *)state2 + 8) - 1;
-        *(s32 *)((u8 *)state2 + 8) = count2;
-        limit2 = *(s32 *)state2 - *(s32 *)((u8 *)state2 + 4);
-        if (count2 > limit2)
-            *(s32 *)((u8 *)state2 + 8) = limit2;
-        if (*(s32 *)((u8 *)state2 + 8) < 0)
-            *(s32 *)((u8 *)state2 + 8) = 0;
+        scrollStateNeg = *(void **)((u8 *)obj + 0x258);
+        offsetStepNeg = *(s32 *)((u8 *)scrollStateNeg + 8) - 1;
+        *(s32 *)((u8 *)scrollStateNeg + 8) = offsetStepNeg;
+        maxScrollNeg = *(s32 *)scrollStateNeg - *(s32 *)((u8 *)scrollStateNeg + 4);
+        if (offsetStepNeg > maxScrollNeg)
+            *(s32 *)((u8 *)scrollStateNeg + 8) = maxScrollNeg;
+        if (*(s32 *)((u8 *)scrollStateNeg + 8) < 0)
+            *(s32 *)((u8 *)scrollStateNeg + 8) = 0;
     }
 }
 
