@@ -128,7 +128,7 @@ extern "C" void fn_8022EB30(void *context) {
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling invalid_target
-void fn_8022EB90(void) {
+void initUIListRecord(void) {
     /* Initialize the global list record: warn if one already exists, allocate an 8-byte {head, tail} block, and clear both links. */
     if (lbl_8055F004 != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_803402A0);
     lbl_8055F004 = (s32)operatorNew(8, lbl_803402F4);
