@@ -338,7 +338,7 @@ int compareFloatsWithEpsilon(float a, float b) {
 #pragma processor 750
 #pragma dont_inline on
 /* Compare two entry IDs by their scores (from fn_801AF9EC), treating values below 1.0 as a sentinel (10000.0). */
-int fn_801AEB58(const void *a, const void *b) {
+int compareRaceResultsByScore(const void *a, const void *b) {
     float scoreA;
     float scoreB;
     float adjustedB;
@@ -760,7 +760,7 @@ extern void fn_801AFAB4(void);
 extern void fn_801AFAB8(void);
 extern int fn_80137C4C(void);
 extern int compareRaceResultsByPlacing(const void *, const void *);
-extern int fn_801AEB58(const void *, const void *);
+extern int compareRaceResultsByScore(const void *, const void *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 extern void fn_801B3208(int, int, float);
 #pragma small_data off
@@ -809,7 +809,7 @@ void fn_801AF6FC(void)
   }
   {
     sorted = (int *) tbl->order;
-    qsort(sorted, tbl->count, 4, (mode == 1) ? (fn_801AEB58) : (compareRaceResultsByPlacing));
+    qsort(sorted, tbl->count, 4, (mode == 1) ? (compareRaceResultsByScore) : (compareRaceResultsByPlacing));
   }
   {
     rank = 0;
