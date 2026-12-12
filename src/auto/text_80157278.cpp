@@ -372,7 +372,7 @@ public:
     virtual void call(s32, s32, s32);
 };
 
-extern "C" s32 lbl_8042FD34[];
+extern "C" s32 bonusListenerList[];
 
 struct UnkFD34 {
     s32* items;
@@ -1389,7 +1389,7 @@ extern "C" void fn_801584C4(void **outTable) {
 }
 
 #pragma use_lmw_stmw off
-/* Notify every registered listener in lbl_8042FD34 by calling vtable slot 0 (+0x8). */
+/* Notify every registered listener in bonusListenerList by calling vtable slot 0 (+0x8). */
 /* Dispatch a bonus event (type, category, record index) to every registered listener via vtable slot 0. */ extern "C" void notifyBonusListeners(s32 bonusType, s32 bonusCategory, s32 recordIndex) {
     struct Dummy {
         virtual void f0(s32, s32, s32);
@@ -1398,8 +1398,8 @@ extern "C" void fn_801584C4(void **outTable) {
     int index;
     index = 0;
     itemOffset = 0;
-    while (index < ((UnkFD34*)lbl_8042FD34)->count) {
-        void *listener = *(void **)((char *)((UnkFD34*)lbl_8042FD34)->items + itemOffset);
+    while (index < ((UnkFD34*)bonusListenerList)->count) {
+        void *listener = *(void **)((char *)((UnkFD34*)bonusListenerList)->items + itemOffset);
         ((Dummy *)listener)->f0(bonusType, bonusCategory, recordIndex);
         itemOffset += 4;
         index++;
@@ -1407,8 +1407,8 @@ extern "C" void fn_801584C4(void **outTable) {
 }
 #pragma use_lmw_stmw reset
 extern "C" void fn_80158558(s32 listener) {
-    /* Append a listener to the notification list at lbl_8042FD34. */
-    s32* list = lbl_8042FD34;
+    /* Append a listener to the notification list at bonusListenerList. */
+    s32* list = bonusListenerList;
     s32* items = (s32*)list[0];
     s32 count = list[1]++;
     items[count] = listener;
@@ -1417,7 +1417,7 @@ extern "C" void fn_80158558(s32 listener) {
 #pragma scheduling invalid_target
 extern "C" void fn_8015857C(u32 arg0) {
     int index = 0;
-    UnkFD34 *l = (UnkFD34 *)lbl_8042FD34;
+    UnkFD34 *l = (UnkFD34 *)bonusListenerList;
     int count = ((volatile UnkFD34 *)l)->count;
     s32 *p = l->items;
     for (; index < count; index++) {
@@ -1434,10 +1434,10 @@ found:
         if (index >= c) return;
         last = c - 1;
         if (index != last) {
-            s32 *items = ((UnkFD34 *)lbl_8042FD34)->items;
+            s32 *items = ((UnkFD34 *)bonusListenerList)->items;
             items[index] = items[last];
         }
-        ((UnkFD34 *)lbl_8042FD34)->count = ((UnkFD34 *)lbl_8042FD34)->count - 1;
+        ((UnkFD34 *)bonusListenerList)->count = ((UnkFD34 *)bonusListenerList)->count - 1;
     }
 }
 #pragma pop
