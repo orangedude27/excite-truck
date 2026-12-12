@@ -603,15 +603,17 @@ extern "C" void *createCarChunkSys(void *effect, void *effectArg, int modelBase)
         virtual void v7();
         virtual float value(const char *, float);
     };
-    /* Construct an Effect: set its vtable, load chunk models and per-car colors, and take gravity from "grav_f" (default 1.0). */
-    *(void **)effect = lbl_80349294;
+    /* Construct a car chunk effect (nw4r::ef::Effect): set its vtable, load the
+     * chunk models and the per-car colors, take gravity from the "grav_f" effect
+     * argument (default 1.0), and start with no chunk records. */
+    ChunkSys *chunkSys = (ChunkSys *)effect;
+    chunkSys->vtable = lbl_80349294;
     loadCarChunkModels(effect, (void *)modelBase);
     initEffectCarColors(effect);
-    float initialValue = lbl_805644D4;
-    *(float *)((char *)effect + 4) = initialValue;
+    float defaultGravity = lbl_805644D4;
+    chunkSys->gravity_f = defaultGravity;
     if (effectArg != 0) {
-        *(float *)((char *)effect + 4) =
-            ((EffectArg *)effectArg)->value((const char *)&lbl_8055C988, initialValue);
+        chunkSys->gravity_f = ((EffectArg *)effectArg)->value((const char *)&lbl_8055C988, defaultGravity);
     }
     *(int *)((char *)effect + 0x2FAC) = 0;
     return effect;
