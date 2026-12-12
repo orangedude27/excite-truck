@@ -597,7 +597,7 @@ extern "C" void buildContestEntries(void) {
 
 #pragma pop
 
-void *fn_801612BC(void *object, s32 deleting) {
+void *destroyGateChallengeAndFree(void *object, s32 deleting) {
     /* Destroy/clear embedded subobjects at +0xE0 and +0x34, then optionally free. */
     if (object != 0) {
         if ((u32)object + 0xE0 != 0) {
