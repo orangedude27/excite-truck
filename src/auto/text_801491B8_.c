@@ -2951,7 +2951,7 @@ extern void updatePickups(void);
 extern void deactivateAllModelEntries(void);
 extern void *memset(void *arg0, s32 arg1, s32 arg2);
 extern s32 operatorNew(s32 arg0, void *arg1);
-extern s32 fn_802ADDD8(s32 arg0);
+extern s32 createAnimList(s32 arg0);
 extern void fn_8014F194(void *arg0);
 extern s32 createSaveObject(void *arg0);
 extern char lbl_8032DB34[];
@@ -5892,7 +5892,7 @@ void initArtAnimSlots(void *owner) {
     do {
         s32 result = operatorNew(8, &lbl_8032DB34);
         if (result != 0)
-            result = ((s32 (*)(s32, s32))fn_802ADDD8)(result, 2);
+            result = ((s32 (*)(s32, s32))createAnimList)(result, 2);
         *(s32 *)((u8 *)entry + 0x45C) = result;
         fn_8014F194(member);
         i++;

@@ -1868,7 +1868,7 @@ void fn_801CDE00(s32 arg0) {
     extern char lbl_8055AB48[4];
     extern char lbl_8055AB4C[4];
     extern s32 lbl_802FAA40[];
-    extern void *fn_802ADDD8(void *, s32);
+    extern void *createAnimList(void *, s32);
     extern s32 addAnimByName(void *, char *, s32 *);
     void *tmp;
     s32 s31;
@@ -1882,7 +1882,7 @@ void fn_801CDE00(s32 arg0) {
     f32 zero;
     base = lbl_80337AC8;
     tmp = operatorNew(8, (void *)(base + 0x348));
-    if (tmp != 0) tmp = (void *)((void *(*)(void *, s32))fn_802ADDD8)(tmp, 0x10);
+    if (tmp != 0) tmp = (void *)((void *(*)(void *, s32))createAnimList)(tmp, 0x10);
     *(void **)((char *)arg0 + 8) = tmp;
     s31 = ((s32 (*)())fn_80204CF0)();
     memset(dest, 0, sizeof(dest));

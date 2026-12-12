@@ -1976,7 +1976,7 @@ extern char lbl_80330BC8[];
 extern char lbl_80330BD8[];
 extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
-extern void *fn_802ADDD8(s32);
+extern void *createAnimList(s32);
 extern void fn_8016EA9C(void *);
 extern void resetRingChallengeRound(void *);
 extern s32 getRecordPlayerCount(void);
@@ -2020,7 +2020,7 @@ void fn_8016E918(void *owner) {
     *(void **)((u8 *)owner + 0x98) = createSaveObject(freestyleConfig);
     artAnimManager = (void *)operatorNew(8, managerTag);
     if (artAnimManager != 0) {
-        artAnimManager = ((void *(*)(void *, s32))fn_802ADDD8)(artAnimManager, 1);
+        artAnimManager = ((void *(*)(void *, s32))createAnimList)(artAnimManager, 1);
     }
     *(void **)((u8 *)owner + 0xB8) = artAnimManager;
     {
@@ -3779,7 +3779,7 @@ extern char lbl_80330BC8[];
 extern char lbl_80330BD8[];
 extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
-extern void *fn_802ADDD8(s32);
+extern void *createAnimList(s32);
 extern void fn_8016EA9C(void *);
 extern void resetRingChallengeRound(void *);
 extern s32 getRecordPlayerCount(void);

@@ -2748,7 +2748,7 @@ extern int createSaveObject(const char *);
 extern int getRealCarRecordCount(void);
 extern char *getDifficultySettingString(const char *);
 extern void *operatorNew(unsigned int, void *);
-extern void *fn_802ADDD8(void *, int);
+extern void *createAnimList(void *, int);
 extern void *memset(void *, int, unsigned long);
 extern void Abend_Log(void *, ...);
 extern char lbl_80330F48[];
@@ -2828,7 +2828,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
         }
     }
     animPlayer = operatorNew(8, (void *)(labels + 0x2DC));
-    if (animPlayer) animPlayer = fn_802ADDD8(animPlayer, 1);
+    if (animPlayer) animPlayer = createAnimList(animPlayer, 1);
     *(void **)(crush + 0x1B8) = animPlayer;
     ((void (*)(void *))fn_8017353C)(crush + 0x1AC);
     ((void (*)(void *))resetCrushRound)(crush + 0x1AC);

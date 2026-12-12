@@ -989,7 +989,7 @@ void drawAnimViewerOverlay(void) {
     }
 }
 
-void *fn_802ADDD8(void *out, int count) {
+void *createAnimList(void *out, int count) {
     int *obj;
     int data;
     /* Allocate a 0x10-byte header and a count*0x74 entry buffer (tags "anim_list"/"dsa_buf"),
