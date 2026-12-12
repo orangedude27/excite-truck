@@ -2616,8 +2616,8 @@ increment:
  * live entry list (ebiEntryList) and has an associated record child at +0x60;
  * otherwise suppress UI key sounds and return 0. */
 int selectedEbiItemHasRecord(void) {
-    int selectedIndex = findEbiEntryIndex((void **)ebiEntryList[0], (int)ebiEntryList[1], (unsigned int)selectedEbiEntry);
-    if (selectedIndex >= 0 && *(int *)((char *)((void **)ebiEntryList[0])[selectedIndex] + 0x60)) {
+    int entryIndex = findEbiEntryIndex((void **)ebiEntryList[0], (int)ebiEntryList[1], (unsigned int)selectedEbiEntry);
+    if (entryIndex >= 0 && *(int *)((char *)((void **)ebiEntryList[0])[entryIndex] + 0x60)) {
         return 1;
     }
     suppressUiKeySound();
