@@ -81,7 +81,7 @@ public:
 #pragma cplusplus reset
 typedef unsigned char u8;
 extern void *gAIDriverTable[];
-extern float lbl_8056223C, lbl_8055E57C;
+extern float sSecondsPerFrame, lbl_8055E57C;
 extern int gCarTable[];
 extern void *lbl_804349E0[];
 extern char lbl_80333390[0x10000];
@@ -2386,7 +2386,7 @@ void fn_801963A0(void *state) {
     ((void (*)(void *, int))fn_801961F8)(state, 0);
     obj = *(void **)((char *)state + 0x294);
     value = *(float *)((char *)obj + 0x25D4);
-    delta = lbl_8056223C * value;
+    delta = sSecondsPerFrame * value;
     lbl_8055E57C += delta;
     ((void (*)(int, int, int, float, float))setProxerRowActive)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
     decaySteerRate(state);
