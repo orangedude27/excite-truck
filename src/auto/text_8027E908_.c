@@ -2618,7 +2618,7 @@ increment:
 /* Return 1 if the currently selected EBI list item (lbl_8055F698) is present in the
  * live entry list (lbl_804B30D8) and has an associated record child at +0x60;
  * otherwise suppress UI key sounds and return 0. */
-int fn_80283AC8(void) {
+int selectedEbiItemHasRecord(void) {
     int selectedIndex = fn_80283AC8_find((void **)lbl_804B30D8[0], (int)lbl_804B30D8[1], (unsigned int)lbl_8055F698);
     if (selectedIndex >= 0 && *(int *)((char *)((void **)lbl_804B30D8[0])[selectedIndex] + 0x60)) {
         return 1;
