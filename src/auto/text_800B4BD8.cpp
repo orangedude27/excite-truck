@@ -928,7 +928,7 @@ extern "C" s32 VFiPFPATH_SplitDriveAndName(s32, s32, s32, s32);
 extern "C" u16 VFiPFSTR_StrNumChar(s32, s32);
 extern "C" s32 VFiPFSTR_StrNCmp(s32, const void*, s32, s32, s32);
 extern "C" void VFiPFSTR_ToUpperNStr(s32, u16, u8*);
-extern "C" s32 fn_800B63FC(void);
+extern "C" s32 getDefaultVolume(void);
 extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
@@ -10001,7 +10001,7 @@ extern "C" void getVolumeByPath(s32 strContext) {
         getVolumeByLetter((s8)upperChar);
         return;
     }
-    fn_800B63FC();
+    getDefaultVolume();
 }
 
 extern "C" u8 lbl_80559230, lbl_80559231;
@@ -11600,7 +11600,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
 #pragma unroll reset
 #pragma dont_inline on
 #pragma opt_propagation off
-extern "C" s32 fn_800B63FC(void) {
+extern "C" s32 getDefaultVolume(void) {
     s32 result, found;
     u32 i;
     s32 *p;
