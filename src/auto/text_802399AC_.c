@@ -1230,7 +1230,7 @@ s32 fn_8023B36C(void) { return 0; }
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_8023B374(void *widget) {
+extern "C" void syncRaceMusicOptionChild(void *widget) {
     class Base { public: char pad[0xC]; };
     class Obj : public Base {
     public:
