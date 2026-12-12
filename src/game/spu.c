@@ -8,7 +8,7 @@ extern float lbl_80565128;
 extern float lbl_8056512C;
 extern float lbl_80565130;
 extern float lbl_80565134;
-extern void fn_802E5264(int, int);
+extern void spuSpeakerConnectCallback(int, int);
 extern float gRemoteSpeakerVolumes[];
 extern int lbl_8055D1EC;
 extern int lbl_8055D1F0;
@@ -237,7 +237,7 @@ unsigned short fn_802E5168(float value) {
 }
 
 /* One Wii remote speaker stream per Wii remote channel, 0x2C bytes each in the
- * table at lbl_804FC800; SpuSpeaker_MarkStreamReady opens one, fn_802E5264 closes it again. */
+ * table at lbl_804FC800; SpuSpeaker_MarkStreamReady opens one, spuSpeakerConnectCallback closes it again. */
 struct SpkStream {
     unsigned char enabled;   /* +0x00: the channel's speaker stream is open */
     unsigned char enc[0x20]; /* +0x01: the WENCInfo ADPCM encoder state (wenc.h) */
@@ -246,7 +246,7 @@ struct SpkStream {
 };
 
 /* WPAD's speaker commands (WPADSpeakerCommand in WPAD.h, which this unit can't
- * include) and the words fn_802E5264 prints with its connect message. */
+ * include) and the words spuSpeakerConnectCallback prints with its connect message. */
 #define WPAD_SPEAKER_ON       1
 #define WPAD_SPEAKER_PLAY     4
 #define spuConnectMsg         lbl_8034D39C /* "spu: WPAD connect callback(%d) : %s" */
@@ -283,7 +283,7 @@ struct SpkStream {
  * stream, and on a connect turns the remote's speaker on.  SpuSpeaker_SpeakerOnCallback is
  * answered when the speaker is on and queues the play command, whose answer
  * SpuSpeaker_MarkStreamReady uses to mark the stream ready. */
-/* WPAD connect callback for the Wii remote speaker: log connect/disconnect, close the channel's speaker stream, and on connect request WPAD_SPEAKER_ON (queued via SpuSpeaker_SpeakerOnCallback). */ void fn_802E5264(int chan, int status) {
+/* WPAD connect callback for the Wii remote speaker: log connect/disconnect, close the channel's speaker stream, and on connect request WPAD_SPEAKER_ON (queued via SpuSpeaker_SpeakerOnCallback). */ void spuSpeakerConnectCallback(int chan, int status) {
     Abend_Log(spuConnectMsg, chan,
                  status < 0 ? spuNameDisconnect : spuNameConnect);
     spuStreams[chan].enabled = 0;
@@ -1372,6 +1372,6 @@ void fn_802E6B38(void* index, signed char* text) {
 #pragma dont_inline on
 /* Tail-call the WPAD speaker connect/disconnect callback, forwarding the channel and connect status. */
 void SpuSpeakerConnectThunk(int chan, int status) {
-    fn_802E5264(chan, status);
+    spuSpeakerConnectCallback(chan, status);
 }
 #pragma dont_inline reset
