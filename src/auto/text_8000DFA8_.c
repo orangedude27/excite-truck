@@ -72,7 +72,7 @@ extern void fn_80010B7C(void);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_80234AEC(void);
-extern void *fn_80010BEC(void *);
+extern void *flushQueuedQuads(void *);
 
 extern void fn_802346C8(void);
 
@@ -1151,7 +1151,7 @@ void fn_80010B74(void) {
 }
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the
- * normal GX render mode after a batched quad flush (fn_80010BEC). */
+ * normal GX render mode after a batched quad flush (flushQueuedQuads). */
 void fn_80010B7C(void) {
     DrawList_RestoreNormalMode();
 }
@@ -1186,7 +1186,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void *fn_80010BEC(void *arg0) {
+void *flushQueuedQuads(void *arg0) {
     /* Flush queued quad entries: replay each buffered entry through drawGradientQuad
      * and reset the entry count. */
     Unk0x18 *entry;
@@ -1821,13 +1821,13 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
   }
 }
 #pragma scheduling invalid_target
-/* Draw everything queued for this frame: fn_80010BEC replays the quads buffered in
+/* Draw everything queued for this frame: flushQueuedQuads replays the quads buffered in
  * lbl_8034F6B0 through drawGradientQuad and empties that queue, then fn_802346C8 draws
  * the text strings queued in the font object and empties its own.  Neither reads a
  * real argument: r3 only travels from the caller through the flush into the drawer,
  * which is why decompilers show one as the other's argument. */
 void flushQueuedDrawing(void *arg0) {
-    fn_80010BEC(arg0);
+    flushQueuedQuads(arg0);
     fn_802346C8();
 }
 
