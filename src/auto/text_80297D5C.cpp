@@ -121,7 +121,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" int updateFXSequence(void*, float*, void*, float);
     extern "C" void fn_80298BBC(void*);
   extern "C" void fn_8029BA8C(void*);
-      extern "C" void fn_80299628(void*);
+      extern "C" void drawEffectSlots(void*);
   extern "C" void updateEmitterSlot(void*, void*, float);
     extern "C" void fn_8029840C(void*, int);
     extern "C" double mslSqrt(float);
@@ -315,7 +315,7 @@ extern "C" void fn_80298124(void) {
     fn_8029BA8C(gBackfireMan);
     void* effects = gEffectDraw;
     if (effects != 0) {
-        ((void (*)(void*))fn_80299628)(effects);
+        ((void (*)(void*))drawEffectSlots)(effects);
     }
 }
 
@@ -375,7 +375,7 @@ extern "C" void fn_802982A8(void *texPattern) {
 
   extern "C" void fn_80298BBC(void*);
   extern "C" void fn_8029BA8C(void*);
-    extern "C" void fn_80299628(void*);
+    extern "C" void drawEffectSlots(void*);
 extern void* gBackfireMan;
 extern "C" void updateEmitterSlot(void*, void*, float);
 extern "C" void tickEmitterSlotPool(void *slotPool) {
@@ -1052,7 +1052,7 @@ extern "C" void updateEffectDrawFades(void *arg0)
   }
 }
 #pragma scheduling on
-extern "C" void fn_80299628(void *arg0) {
+extern "C" void drawEffectSlots(void *arg0) {
     /* Bind draw state for arg0+0x100, then (if draw-list mode 0x14 is active) draw each of the 4
        0x40-byte slots whose +0x34 value is set, finalize drawing, and tear down draw state. */
     DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0x100));
