@@ -1104,7 +1104,7 @@ void applyUiAnimeTracks(void *animSet, float progress) {
 #pragma pop
 
 /* Destructor-like cleanup: installs vtable, destroys owned array at +4, clears fields, optionally frees self. */
-void *fn_80238370(void *self, int deleteFlag) {
+void *destroyTrailMgr(void *self, int deleteFlag) {
     int ownedArray;
     if (self != 0) {
         ownedArray = *(int *)((char *)self + 4);
