@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_801EBBB4(void);
+extern void shutdownEBSceneContext(void);
 extern void fn_801EBD70(void);
 extern void stepEBScene(void);
 extern void fn_801EBEF4(float);
@@ -16,12 +16,12 @@ void fn_801FC8A8(void) {
 }
 
 /* Shut the "track.grf" EB resource down: tail-call the shared EB teardown
- * (fn_801EBBB4), which releases the two resource handles gSoundModelHandle and
+ * (shutdownEBSceneContext), which releases the two resource handles gSoundModelHandle and
  * gParamModelHandle, then destroys the gEBContext singleton gEBSceneContext and
  * frees its block -- or, when no context is loaded, brings down the whole
  * list of engine subsystems (runUIFallbackCleanup) instead. */
 void fn_801FC8D8(void) {
-    fn_801EBBB4();
+    shutdownEBSceneContext();
 }
 
 #pragma dont_inline on
@@ -34,7 +34,7 @@ int fn_801FC8DC(void) {
 }
 
 /* Release the "track.grf" EB resource: the shutdown half of the pair whose init
- * is fn_801FC8A8 / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> fn_801EBBB4), which
+ * is fn_801FC8A8 / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
  * releases the two resource handles gSoundModelHandle / gParamModelHandle, clears the
  * 24-entry cached subsystem table lbl_804885E8 and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's

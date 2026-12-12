@@ -669,7 +669,7 @@ extern void fn_802AEA44(void);
 extern void MRModel_ReleaseModel(s32);
 extern void MlistSort(s32);
 /* Shut down the EB context: stop its sound handles, tear down and free the active object if present, otherwise run fallback cleanup. */
-void fn_801EBBB4(void) {
+void shutdownEBSceneContext(void) {
     MRModel_ReleaseModel(gSoundModelHandle);
     gSoundModelHandle = -1;
     if (gParamModelHandle != -1) {
