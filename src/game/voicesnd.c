@@ -178,7 +178,8 @@ int initVoiceMixer(void *mixer) {
 }
 #pragma scheduling on
 /* VoiceSoundMixer::End: call the SPU teardown hook, panic on any still-unfreed sound handles
-   in the 0x200-entry work buffer at +4, free that buffer, clear its slot and the global mixer. */ void endVoiceMixer(void *mixer) {
+   in the 0x200-entry work buffer at +4, free that buffer, clear its slot and the global mixer. */
+void endVoiceMixer(void *mixer) {
     int slotOffset;
     int slotIndex;
     voiceSndTeardownHook();
