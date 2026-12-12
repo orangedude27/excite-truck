@@ -382,14 +382,14 @@ void fn_8000B150(void *arg0) {
         entry += 0x14;
     }
 }
-/* Call the current handler at sActiveGameState, saving and restoring state via fn_80231504 when activeModeNeedsStateSave indicates it is needed. */
+/* Call the current handler at sActiveGameState, saving and restoring state via saveOrRestoreGameState when activeModeNeedsStateSave indicates it is needed. */
 int dispatchActiveGameState(void *unused) {
-    extern int fn_80231504(int);
+    extern int saveOrRestoreGameState(int);
     if (*(void **)sActiveGameState != 0) {
         if (((int (*)(void))activeModeNeedsStateSave)() != 0) {
-            int savedState = fn_80231504(0);
+            int savedState = saveOrRestoreGameState(0);
             ((int (*)())*(void **)sActiveGameState)(savedState, sActiveGameState);
-            return fn_80231504(savedState);
+            return saveOrRestoreGameState(savedState);
         }
         return ((int (*)())*(void **)sActiveGameState)(sActiveGameState);
     }
