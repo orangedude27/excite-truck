@@ -170,18 +170,18 @@ void DrawList_endOverlayPass(void);
 void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 
 /* Return frame delta time in seconds: when the timer mode flag is set, use the millisecond timer delta capped at 0.05s, otherwise return the fixed timestep. */
-f32 updateWeatherDeltaTime(void) {
-    f32 clampedDelta;
+/* Weather/particle frame delta in seconds: while the tips overlay is up use the real-time millisecond delta (capped at 0.05 s) so effects keep animating, otherwise the game's fixed timestep. */ f32 updateWeatherDeltaTime(void) {
+    f32 cappedDelta;
     s32 nowMs;
     s32 deltaMs;
     if (isTipsOverlayActive() != 0) {
         nowMs = KERNEL_GetTimeMs();
         deltaMs = nowMs - sLastWeatherTickMs;
-        clampedDelta = kScalarPoint05;
+        cappedDelta = kScalarPoint05;
         sLastWeatherTickMs = nowMs;
-        if ((f32)deltaMs / kMillisPerSecond < clampedDelta)
+        if ((f32)deltaMs / kMillisPerSecond < cappedDelta)
             return (f32)deltaMs / kMillisPerSecond;
-        return clampedDelta;
+        return cappedDelta;
     }
     return readFrameTime();
 }
