@@ -41,7 +41,7 @@ void *fn_802C2698(void *object, s32 shouldDelete) {
 
 /* Prepare the level's swlmap light map: load "swlmap.tex" from the archive when
  * the disc has it, and otherwise make a 512x512 render target to draw it into. */
-void setupSwlMapLightmap(void) {
+/* Load swlmap.tex when the disc has it; otherwise create a 512x512 fallback render target for the light map. */ void setupSwlMapLightmap(void) {
     char *name = sSwlMapName;
     s32 fileSlot;
     s32 targetSlot;
