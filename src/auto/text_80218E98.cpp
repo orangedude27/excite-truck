@@ -6073,18 +6073,24 @@ extern "C" void *fn_80222340(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 
 #pragma scheduling invalid_target
 extern "C" RET_802223C4 fn_802223C4(void *self, s32 shouldDelete) {
-    /* Destroy this widget: release its owned child object, run the base destructor, and optionally free it. */
-    s32 ownedChild;
+    /* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by fn_80222340):
+     * reinstall the vtable, destroy the owned column list at +0x244, run the UI
+     * widget base destructor and free the object when the delete flag is positive.
+     * The intended name is destroyGridMenuWidget (matches confirmGridMenuSelection);
+     * the rename is blocked because the unconfigured leftover
+     * src/game/iy_nw4r_snd.cpp still calls fn_802223C4. */
+    s32 columnList;
     if (self != 0) {
-        ownedChild = *(s32 *)((u8 *)self + 0x244);
+        columnList = *(s32 *)((u8 *)self + 0x244);
         *(void **)self = lbl_8033F90C;
-        if (ownedChild != 0) {
-            struct Dispatch { virtual void call(s32); };
-            ((Dispatch *)ownedChild)->call(1);
+        if (columnList != 0) {
+            /* Vtable slot 0 of the column list with delete flag 1: release it. */
+            struct ColumnList { virtual void destroyDeleting(s32); };
+            ((ColumnList *)columnList)->destroyDeleting(1);
         }
-        fn_8021915C(self, 0);
+        fn_8021915C(self, 0); /* the UI widget base destructor (Widget_dtor) */
         if (shouldDelete > 0) {
-            fn_80128668(self);
+            fn_80128668(self); /* Mem_freeObject: free through the ring heap */
         }
     }
     return (RET_802223C4)self;
