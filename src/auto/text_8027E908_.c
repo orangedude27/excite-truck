@@ -3913,9 +3913,11 @@ extern "C" void fn_8028679C(void *plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v7();
 }
 #pragma cplusplus off
-/* Title plane value: return a value spec's scaled int clamped to its max, or the sub-object's v8(). */
-int getTitlePlaneValue(void *__restrict arg0) {
-    register void *valueSpec = *(void **)((char *)arg0 + 0x20);
+/* Title plane value: if the plane has a value spec at +0x20, return its
+ * value (int at +0, scaled by the float at +0x10) clamped to its max (int at +4);
+ * otherwise forward v8() to the plane's sub-object (m_sub at +0x1C). */
+int getTitlePlaneValue(void *__restrict plane) {
+    register void *valueSpec = *(void **)((char *)plane + 0x20);
     if (valueSpec != 0) {
         int scaledValue = (int)((float)*(int *)valueSpec + *(float *)((char *)valueSpec + 0x10));
         int maxValue = *(int *)((char *)valueSpec + 4);
@@ -3924,7 +3926,7 @@ int getTitlePlaneValue(void *__restrict arg0) {
         return maxValue;
     }
 #pragma cplusplus on
-    return ((ebi::title::TPlaneObj*)arg0)->m_sub->v8();
+    return ((ebi::title::TPlaneObj*)plane)->m_sub->v8();
 #pragma cplusplus reset
 }
 
