@@ -495,7 +495,7 @@ void fn_801EB820(void) {
 
 #pragma dont_inline on
 /* Walk the node tree rooted at node using a dispatch context whose vtable is lbl_8033A048. */
-void fn_801EB824(s32 node) {
+void dispatchSceneNodes(s32 node) {
     s32 dispatchVtable;
     dispatchVtable = (s32)lbl_8033A048;
     ((s32 (*)(s32, s32 *))visitSceneNodes)(node, &dispatchVtable);
@@ -677,7 +677,7 @@ void fn_801EBBB4(void) {
         gParamModelHandle = -1;
     }
     if (gEBSceneContext != 0) {
-        fn_801EB824(*gEBSceneContext);
+        dispatchSceneNodes(*gEBSceneContext);
         fn_801EB8BC();
         releaseResource((s32)gEBSceneContext);
         gEBSceneContext = 0;
