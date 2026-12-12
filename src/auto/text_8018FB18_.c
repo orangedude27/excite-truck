@@ -100,7 +100,7 @@ extern s32 fn_80137C74(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80332E94[], lbl_80332EA0[];
 #pragma use_lmw_stmw off
-#pragma inline off(fn_8018FC38)
+#pragma inline off(allocReplayBuffers)
 #pragma cplusplus on
 extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
 extern "C" void *getArenaMaster(void);
@@ -213,7 +213,7 @@ extern "C" void createLocalPlayerCar(void) {
 }
 #pragma cplusplus reset
 
-void fn_8018FC38(void) {
+void allocReplayBuffers(void) {
     /* Allocate a 0x46500-byte replay-packet buffer per player (fn_80137C74) and log total KB allocated. */
     s32 playerCount = fn_80137C74();
     s32 *slot = (s32 *)lbl_804349B0;
@@ -245,8 +245,8 @@ int isFrameLimitReached(void) {
 }
 
 extern s32 fn_801293A4(void);
-#pragma dont_inline fn_8018FC38
-extern void fn_8018FC38(void);
+#pragma dont_inline allocReplayBuffers
+extern void allocReplayBuffers(void);
 extern void fn_801B664C(void);
 extern s32 fn_801B6668();
 extern u8 hybridVtable[];
@@ -256,7 +256,7 @@ extern s32 hybridCount;
 extern u8 hybridWarnIssued, hybridWarnEnabled;
 extern f64 lbl_80562070;
 extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
-#pragma dont_inline fn_8018FC38
+#pragma dont_inline allocReplayBuffers
 #pragma scheduling invalid_target
 /* Initialize an object instance (vtable/registry/state), ensure related subsystems are ready, and seed timing/limit globals from a random value. */
 /* Initializes a Hybrid instance: installs its vtable, registers it in hybridInstances (allocating replay buffers on the first one), stores the driver and session records, and seeds the timing/limit globals from a scaled random value. */ void* createHybrid(void* hybrid, s32 driver, s32 session) {
@@ -266,7 +266,7 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
     s32 zeroInit = 0;
 
     *(void**)hybrid = hybridVtable;
-    if (hybridCount == 0) ((void (*)(void))fn_8018FC38)();
+    if (hybridCount == 0) ((void (*)(void))allocReplayBuffers)();
     hybridInstances[hybridCount++] = hybrid;
     ((u8*)hybrid)[0x38] = 1;
     hybridWarnIssued = (u8)zeroInit;
