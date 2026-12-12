@@ -108,7 +108,7 @@ typedef struct GTexCacheEntry {
     /* 0x08 */ s32 useCount;
 } GTexCacheEntry;
 
-/* The cache is one 0x16C-byte allocation (fn_802321D8): its slots, then the
+/* The cache is one 0x16C-byte allocation (initTextFontTracker): its slots, then the
  * number of them in use where the next slot would start. */
 #define GTEX_CACHE_MAX 30
 typedef struct GTexCache {
@@ -696,7 +696,7 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
 
 }
 
-void fn_802321D8(void) {
+void initTextFontTracker(void) {
     /* (Re)initialize the gText font-tracker cache: warn if a cache is already
        allocated, allocate a fresh 0x16C-byte tracker tagged "gtext:fontTracker",
        and clear it. (gTexBlockCache = cache, lbl_80340488 = double-init message,
