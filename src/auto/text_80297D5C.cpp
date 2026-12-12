@@ -92,7 +92,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void*, int);
   extern "C" void fn_80128668(void*);
   extern "C" float readFrameTime(void);
-    extern "C" void fn_80298B48(void*);
+    extern "C" void updateEffectSystemEntries(void*);
     extern "C" void destroyFlipBookHolder(void);
     extern "C" void freeNewArrayBlock(int);
   extern "C" void transformEffectEntryPosition(void*, void* = 0);
@@ -332,7 +332,7 @@ extern "C" void updateRaceEffectSubsystems(void) {
     /* Run per-frame updates for several global subsystems when the global time delta is non-zero. */
     float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
-        fn_80298B48(lbl_8055F7C8);
+        updateEffectSystemEntries(lbl_8055F7C8);
         spawnTorchFireEffects(gTorchFireMan);
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
@@ -613,7 +613,7 @@ extern "C" void fn_80298AD8(void* arg0) {
 #pragma scheduling invalid_target
 /* Applies per-entry processing (transformEffectEntryPosition) to each 0x20-byte entry in the
  * container's array whose active flag at offset 0x19 is set. */
-extern "C" void fn_80298B48(void* container) {
+extern "C" void updateEffectSystemEntries(void* container) {
     int byteOffset = 0;
     int entryIndex = 0;
     while (entryIndex < getTrackCount()) {
