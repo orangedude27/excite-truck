@@ -257,8 +257,8 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
  * scale it back, so the debug overlay's "%.2f" fields never show a digit that
  * only came from float noise. */
 f32 truncateToTwoDecimals(f32 value) {
-    f32 scale = floatPow(2, FLOAT_TEN);
-    f32 rounded = (f32)(s32)(value * floatPow(2, FLOAT_TEN));
+    f32 scale = floatPow(2, sTenFloat);
+    f32 rounded = (f32)(s32)(value * floatPow(2, sTenFloat));
     return rounded / scale;
 }
 #pragma pop
