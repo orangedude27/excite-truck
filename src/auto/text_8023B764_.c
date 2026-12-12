@@ -358,7 +358,7 @@ void fn_8023BEB8(s32 contextId, s32 index, s32 param) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Find the index whose entry (via getEventContestEntry) matches targetId by scanning downward from the count at offset 0x70, then pass context id, found index (-1 if none), and param to fn_8023BEB8. */
-void fn_8023BEC4(s32 targetId, s32 param) {
+void MSingle_DoEventForTarget(s32 targetId, s32 param) {
     s32 contextId;
     s32 foundIndex;
     s32 index;

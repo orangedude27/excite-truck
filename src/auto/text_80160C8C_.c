@@ -1336,7 +1336,7 @@ extern s32 fn_80137C80(s32);
 extern s32 fn_80137C84(s32);
 extern s32 fn_801615B4(s32);
 extern s32 getTutorialLevel(void);
-extern s32 fn_8023BEC4(s32, void *);
+extern s32 MSingle_DoEventForTarget(s32, void *);
 extern s32 getInputNibble(void);
 extern s32 fn_802E7128(void);
 #pragma cplusplus on
@@ -1394,7 +1394,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     applyDriverSelection(0, (s32)manager, (s32)item, selection);
     lbl_8055A0BC = arg0;
     lbl_8055A0C0 = fn_801615B4(arg0);
-    fn_8023BEC4(value, &pad[0]);
+    MSingle_DoEventForTarget(value, &pad[0]);
     lbl_8055A0BC = -1;
     lbl_8055A0C0 = -1;
     fn_80137C80(0);
