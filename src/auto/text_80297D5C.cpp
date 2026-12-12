@@ -113,7 +113,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* gEffectDraw;
   extern void* gTexPatternSlots;
   extern void* gVehicleShadowState;
-  extern void* lbl_8055F7D8;
+  extern void* gBackfireMan;
   extern void* gBoostFireEffects;
   extern "C" int drawExhaustTorchMan(int);
     extern "C" float getGameTimeSeconds(void);
@@ -249,7 +249,7 @@ extern "C" void fn_80297ED4(void) {
     if (obj != 0) {
         obj = (int)fn_8029B938((void *)obj);
     }
-    lbl_8055F7D8 = (void *)obj;
+    gBackfireMan = (void *)obj;
 
     obj = operatorNew(0xA8, effectNames + 0x70);
     if (obj != 0) {
@@ -282,14 +282,14 @@ extern "C" void destroyRaceEffects(void) {
     if (gEffectDraw) { fn_802992C4(gEffectDraw, 1); gEffectDraw = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
-    fn_8029B9A4(lbl_8055F7D8, 1); lbl_8055F7D8 = 0;
+    fn_8029B9A4(gBackfireMan, 1); gBackfireMan = 0;
     destroyEffectSystem(gEffectSystem, 1); gEffectSystem = 0;
 }
 
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
 extern "C" void fn_802980A0(void) {
     fn_80298AD8(gEffectSystem);
-    fn_8029BA0C(lbl_8055F7D8);
+    fn_8029BA0C(gBackfireMan);
     fn_8029BDB8(gTorchFireMan);
     if (gEffectDraw != 0) {
         fn_80299504(gEffectDraw);
@@ -312,7 +312,7 @@ extern "C" void fn_802980A0(void) {
 // active effect slots when the effect draw-list object exists.
 extern "C" void fn_80298124(void) {
     fn_80298BBC(gEffectSystem);
-    fn_8029BA8C(lbl_8055F7D8);
+    fn_8029BA8C(gBackfireMan);
     void* effects = gEffectDraw;
     if (effects != 0) {
         ((void (*)(void*))fn_80299628)(effects);
@@ -376,7 +376,7 @@ extern "C" void fn_802982A8(void *texPattern) {
   extern "C" void fn_80298BBC(void*);
   extern "C" void fn_8029BA8C(void*);
     extern "C" void fn_80299628(void*);
-extern void* lbl_8055F7D8;
+extern void* gBackfireMan;
 extern "C" void updateEmitterSlot(void*, void*, float);
 extern "C" void tickEmitterSlotPool(void *slotPool) {
     /* Updates each active (+0x28 != 0) 0x2C-byte slot in the 4-slot pool for the current frame delta time. */
@@ -2308,7 +2308,7 @@ struct BackfireSlot {
     void *note;     /* +0x10: the note the backfire is lit on */
 };
 
-/* The "BackfireMan" object (lbl_8055F7D8, 0xA4 bytes, built by fn_8029B938): the
+/* The "BackfireMan" object (gBackfireMan, 0xA4 bytes, built by fn_8029B938): the
  * "ExhaustTorchMan" it drives is at +0 and getTrackCount() backfire slots follow
  * from +4. */
 struct BackfireMan {
@@ -2768,7 +2768,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
 }
 #pragma scheduling on
 int fn_8029BFF8(void* payload) {
-#define backfireTable lbl_8055F7D8
+#define backfireTable gBackfireMan
 #define updateBackfireRecord fn_8029BA94
     /* Per-frame backfire event handler registered for event type 4 by the
      * BackfireMan constructor: interpret the payload as a backfire request and
@@ -2829,7 +2829,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
         void *ctx = gEffectSystem;
         int enabled = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xB) ? 1 : 0;
         setRaceEffectEntryEnabled(ctx, obj, enabled);
-        updateRaceEffectRecord(lbl_8055F7D8, obj, flag);
+        updateRaceEffectRecord(gBackfireMan, obj, flag);
         if (gVehicleShadowState != 0) {
             int enabled2 = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xC) ? 1 : 0;
             ((void (*)(void *, void *, int))updateVehicleShadow)(gVehicleShadowState, obj, enabled2);
