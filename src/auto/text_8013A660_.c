@@ -452,7 +452,7 @@ void fn_8013B56C(void) {
 }
 
 #pragma scheduling invalid_target
-void *fn_8013B578(int index) {
+void *getAiSkillSpeedEntry(int index) {
     /* Return the address of the index-th 8-byte entry in the AI skill/speed
        table lbl_8042F858 (an 8-byte header followed by entries of two floats:
        a skill-range value and a speed-factor value). */
@@ -491,7 +491,7 @@ extern float lbl_8056145C;
 /* Compute a randomized scaled timing value for an entry: its base value divided
  * by the entry's scale, plus a small random fraction of that base. */
 float getJitteredElementTime(int entryIndex, int randomState) {
- void *entry = ((void *(*)(int))fn_8013B578)(entryIndex);
+ void *entry = ((void *(*)(int))getAiSkillSpeedEntry)(entryIndex);
  float base = ((float (*)(int))fn_8013B590)(entryIndex) / *(float *)((char *)entry + 4);
  return base + base * randFloatInRange(randomState, lbl_80561458, lbl_8056145C);
 }
@@ -528,7 +528,7 @@ extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
 extern float getJitteredElementTime(int, int);
-extern void *fn_8013B578(int);
+extern void *getAiSkillSpeedEntry(int);
 void getStageTableRow(int *arg0, float *arg1, int arg2) {
     if (arg2 <= 4) {
         *arg0 = stageRowFractions[arg2 * 2];
@@ -550,7 +550,7 @@ float fn_8013B744(int index) {
     if ((unsigned char)lbl_8055E161 != 0) {
         return lbl_80561440 - lbl_80561460 * (float)index;
     }
-    value = *(float *)((char *)fn_8013B578(index) + 4);
+    value = *(float *)((char *)getAiSkillSpeedEntry(index) + 4);
     return value * aiSpeedFactor;
 }
 #pragma dont_inline reset

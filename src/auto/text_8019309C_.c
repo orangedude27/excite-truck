@@ -636,7 +636,7 @@ float fn_80193D20(void) {
 extern void *memset(void *, int, unsigned int);
 extern int fn_801769B8(void);
 extern void fn_8013B6A4();
-extern int fn_8013B578(int);
+extern int getAiSkillSpeedEntry(int);
 extern int fn_801667F0(void);
 extern int fn_801B8570(int);
 extern float fn_801B306C(void);
@@ -751,7 +751,7 @@ extern "C" void fn_80193D30(void *arg0)
       ((void (*)(int)) fn_8013B6A4)(*((int *) (p + 0x290)));
     }
   }
-  *((int *) (p + 0x29C)) = fn_8013B578(*((int *) (p + 0x290)));
+  *((int *) (p + 0x29C)) = getAiSkillSpeedEntry(*((int *) (p + 0x290)));
   if (fn_801667F0() != 0)
   {
     ((void (*)(int, float)) fn_8013B6A4)(*((int *) (p + 0x290)), lbl_80562140);
