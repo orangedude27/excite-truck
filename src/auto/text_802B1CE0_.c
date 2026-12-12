@@ -300,25 +300,25 @@ int randomIntInRange(int, int, int);
 
 #pragma push
 #pragma opt_common_subs off
-void destroyMaterialPool(void **objectSlot) {
+/* Destroy the material pool object sitting in *poolSlot and clear the slot: free the pool's owned data buffer, delete its element array (each element through destroyMaterialPoolElement), clear the bookkeeping words, then free the object. */ void destroyMaterialPool(void **poolSlot) {
     /* Destroy the object stored in *objectSlot and clear the slot. Frees the
      * object's owned buffer, runs the element destructor over its pool, clears
      * the object's bookkeeping fields, then deletes the object. */
-    void *object = *objectSlot;
-    if (object != 0) {
-        if (object != 0) {
-            releaseMaterialPoolBuffer(object);
-            if ((char *)object + 4 != 0) {
-                freeArrayWithCallback(((int *)object)[4], (void (*)(void))destroyMaterialPoolElement);
-                if ((char *)object + 4 != 0) {
-                    ((int *)object)[1] = 0;
-                    ((int *)object)[2] = 0;
-                    ((int *)object)[3] = 0;
+    void *pool = *poolSlot;
+    if (pool != 0) {
+        if (pool != 0) {
+            releaseMaterialPoolBuffer(pool);
+            if ((char *)pool + 4 != 0) {
+                freeArrayWithCallback(((int *)pool)[4], (void (*)(void))destroyMaterialPoolElement);
+                if ((char *)pool + 4 != 0) {
+                    ((int *)pool)[1] = 0;
+                    ((int *)pool)[2] = 0;
+                    ((int *)pool)[3] = 0;
                 }
             }
-            fn_80128668(object);
+            fn_80128668(pool);
         }
-        *objectSlot = 0;
+        *poolSlot = 0;
     }
 }
 #pragma pop
