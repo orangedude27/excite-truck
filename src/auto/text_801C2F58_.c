@@ -1796,7 +1796,7 @@ void fn_801C7288(void) {
 }
 
 /* Set the selected entry to type 2, format its fadeout timestamp, and resort the entry table. */
-void fn_801C7290(void) {
+void addFadeoutEntry(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
     sprintf(sDebugConsoleLine, lbl_80336EC8, ((f32 *)entry)[0]);
@@ -2760,7 +2760,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x30)) = items;
   items[0].name = (void *) (base + 0x710);
-  items[0].callback = (void *) fn_801C7290;
+  items[0].callback = (void *) addFadeoutEntry;
   items[0].id = 0x0;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x30)));
