@@ -105,7 +105,7 @@ float fn_802A0F7C(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Return whether the ground surface line debug overlay should be shown. */
-extern "C" s32 shouldShowGroundSflineDebug(void) {
+/* Return whether the ground surface-line debug overlay should be shown: the "show_ground_sfline" debug option must be on (queried through the root config manager), the scene must be a race track type and no challenge task may be running. */ extern "C" s32 shouldShowGroundSflineDebug(void) {
     struct V30 {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -113,16 +113,16 @@ extern "C" s32 shouldShowGroundSflineDebug(void) {
     };
     char *root = (char *)fn_8000AC38();
     V30 *obj = *(V30 **)(root + 0x20);
-    s32 enabled = obj->v30((char *)&showGroundSflineOption, 1);
-    u32 type = *(u32 *)(root + 8);
-    s32 result = 0;
-    if (enabled == 0) goto done;
-    if (type == 0x180304) goto done;
-    if ((type & 0x100) == 0) goto done;
+    s32 optionOn = obj->v30((char *)&showGroundSflineOption, 1);
+    u32 sceneType = *(u32 *)(root + 8);
+    s32 show = 0;
+    if (optionOn == 0) goto done;
+    if (sceneType == 0x180304) goto done;
+    if ((sceneType & 0x100) == 0) goto done;
     if (isChallengeTaskActive() != 0) goto done;
-    result = 1;
+    show = 1;
 done:
-    return result;
+    return show;
 }
 #pragma scheduling on
 #pragma cplusplus reset
