@@ -4244,7 +4244,7 @@ extern "C" void findClosestCharIndex(void *, s32, s32, s32, s32, s32, s32);
 extern "C" char lbl_8033E988[];
 /* Destructor-like cleanup: install this object's vtable, release resources at
    offsets 0xA5C and 0xA60, run base cleanup, and optionally free the object. */
-extern "C" void *fn_8021EB9C(void *self, s32 deletingFlag) {
+extern "C" void *destroyTextEditWidget(void *self, s32 deletingFlag) {
     if (self != 0) {
         *(void **)self = lbl_8033E988;
         releaseImageArt(*(void **)((u8 *)self + 0xA5C));
