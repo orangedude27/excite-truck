@@ -71,25 +71,25 @@ static f32 fn_load(void) { return lbl_80561B78; }
 /* Initialize a freshly created stream object: install the vtable sStreamObjectVtable,
    clear its data-block pointer, set the identity transform matrix at +0x3C,
    then refresh the transform and initialize the subobject at +0x6C. */
-void *initStreamObject(void *object) {
-    f32 zeroF = 0.0f;
-    f32 oneF = 1.0f;
-    s32 noBlock;
+/* Base initializer for a stream-loaded object: install the sStreamObjectVtable, clear the data-block pointer at +0xC, write the identity transform at +0x3C, refresh the node transform and reset the +0x6C subobject. Returns the object. */ void *initStreamObject(void *object) {
+    f32 zero = 0.0f;
+    f32 one = 1.0f;
+    s32 nullBlock;
     *(s32 *)object = (s32)&sStreamObjectVtable[0];
-    noBlock = 0;
-    *(s32 *)((u8 *)object + 0xC) = noBlock;
-    *(f32 *)((u8 *)object + 0x3C) = oneF;
-    *(f32 *)((u8 *)object + 0x40) = zeroF;
-    *(f32 *)((u8 *)object + 0x44) = zeroF;
-    *(f32 *)((u8 *)object + 0x48) = zeroF;
-    *(f32 *)((u8 *)object + 0x4C) = oneF;
-    *(f32 *)((u8 *)object + 0x50) = zeroF;
-    *(f32 *)((u8 *)object + 0x54) = zeroF;
-    *(f32 *)((u8 *)object + 0x58) = zeroF;
-    *(f32 *)((u8 *)object + 0x5C) = oneF;
-    *(f32 *)((u8 *)object + 0x60) = zeroF;
-    *(f32 *)((u8 *)object + 0x64) = zeroF;
-    *(f32 *)((u8 *)object + 0x68) = zeroF;
+    nullBlock = 0;
+    *(s32 *)((u8 *)object + 0xC) = nullBlock;
+    *(f32 *)((u8 *)object + 0x3C) = one;
+    *(f32 *)((u8 *)object + 0x40) = zero;
+    *(f32 *)((u8 *)object + 0x44) = zero;
+    *(f32 *)((u8 *)object + 0x48) = zero;
+    *(f32 *)((u8 *)object + 0x4C) = one;
+    *(f32 *)((u8 *)object + 0x50) = zero;
+    *(f32 *)((u8 *)object + 0x54) = zero;
+    *(f32 *)((u8 *)object + 0x58) = zero;
+    *(f32 *)((u8 *)object + 0x5C) = one;
+    *(f32 *)((u8 *)object + 0x60) = zero;
+    *(f32 *)((u8 *)object + 0x64) = zero;
+    *(f32 *)((u8 *)object + 0x68) = zero;
     updateNodeTransform(object);
     invalidateIndex((u8 *)object + 0x6C);
     return object;
