@@ -2517,7 +2517,7 @@ s32 WUDStartFastSyncSimple(void) {
 extern char lbl_80313520[];
 extern void fn_80073CA8(void);
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear the sync loop count. */
-s32 fn_8006AC4C(void) {
+s32 wudStopSyncSimple(void) {
     s32 interrupts;
     s32 result;
     register WUDSyncControlView *wudCb;
