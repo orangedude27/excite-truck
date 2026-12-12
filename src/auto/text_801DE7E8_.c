@@ -18,7 +18,7 @@ __declspec(section ".sdata") extern char lbl_8055AE20[];
 extern int setIntOption(int, int, int);
 extern int gPopupsSeen;
 extern int gPopupQueueIndex;
-extern int lbl_8055E9EC;
+extern int gMixerVolumeHandle;
 extern int lbl_8055E9E4;
 extern int gPopupSounds[];
 extern char gPopupQueue[];
@@ -306,7 +306,7 @@ extern "C" void fn_801DEC18(void) {
     } else {
         Abend_Log(base + 0xD8, name);
     }
-    lbl_8055E9EC = allocMixerVolumeHandle(lbl_8055AE20);
+    gMixerVolumeHandle = allocMixerVolumeHandle(lbl_8055AE20);
     gPopupSound = createSoundObject(base + 0xF8, 0);
     sp8 = gDefaultEffectsVolume;
     LoadFloatOption(4, (int *)(base + 0x4C), &sp8);
@@ -382,7 +382,7 @@ extern "C" void shutdownPopups(void) {
         rowPtr += 0x1C;
     } while (rowIndex < 9);
 
-    releaseMixerVolumeHandle((void *)&lbl_8055E9EC);
+    releaseMixerVolumeHandle((void *)&gMixerVolumeHandle);
     popupObject = (PopupObject *)gPopupSound;
     if (popupObject != 0) {
         if (popupObject != 0)
@@ -442,7 +442,7 @@ void fn_801DEF98(void) {
  * default effects volume and clears the delay. */
 void updatePopupSoundState(void) {
     extern int gPopupId;
-    extern int lbl_8055E9EC;
+    extern int gMixerVolumeHandle;
     extern int lbl_8055ADF0;
     extern int lbl_8055ADF4;
     extern float lbl_80562BE8;
@@ -450,7 +450,7 @@ void updatePopupSoundState(void) {
     extern void __AXDSPInitCallback_801769E0(void);
     extern void Sound_start(void);
     extern int setSoundGroupVolume(int, float);
-#define sMixerVolumeHandle lbl_8055E9EC
+#define sMixerVolumeHandle gMixerVolumeHandle
 #define sSoundDelayLo      lbl_8055ADF0
 #define sSoundDelayHi      lbl_8055ADF4
 #define sPopupVolume       lbl_80562BE8
@@ -474,7 +474,7 @@ void updatePopupSoundState(void) {
 
 extern int gPopupId;
 extern int gPopupsSeen;
-extern int lbl_8055E9EC;
+extern int gMixerVolumeHandle;
 extern int lbl_8055ADF0;
 extern int lbl_8055ADF4;
 extern int gPopupQueueIndex;
