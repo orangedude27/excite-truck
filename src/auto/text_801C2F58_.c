@@ -140,7 +140,7 @@ extern s32 parseInterludeWhoMask(char *);
 extern char *strcpy(char *, const char *);
 extern char sDebugConsoleLine[304];
 extern char lbl_80336EC8[];
-extern char lbl_80336EE8[];
+extern char sTextMessageAddedFormat[];
 extern char lbl_80336F0C[];
 extern s32 sTimelineEntryCount;
 extern s32 sTimelineEntryTable;
@@ -1803,13 +1803,13 @@ void addFadeoutEntry(void) {
     qsort((void *)(s32)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 
-extern char lbl_80336EE8[];
+extern char sTextMessageAddedFormat[];
 void addTextMessageEntry(void) {
     /* Initializes a race/event text entry (type 7), copies its label, formats a timestamp message, sorts the entry table, and refreshes display state. */
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 7;
     strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
-    sprintf(sDebugConsoleLine, lbl_80336EE8, (double)((f32 *)entry)[0]);
+    sprintf(sDebugConsoleLine, sTextMessageAddedFormat, (double)((f32 *)entry)[0]);
     qsort((void *)(s32)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     setDebugTextEntryActive(0);
 }
