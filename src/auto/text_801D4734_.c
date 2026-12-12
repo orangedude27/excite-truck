@@ -4033,7 +4033,7 @@ extern "C" void fn_801D8ABC(void *obj) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 initTimedEffectFromValues(void *effectPtr, void *valueReader) {
+/* Initializes a timed effect from the cue value reader: mark it ready, clear its start time, read "delay" (default 0) and "length" (default 5). Always returns 1. */ extern "C" s32 initTimedEffectFromValues(void *effectPtr, void *valueReader) {
     extern char sDelayKey;
     extern char sLengthKey;
     struct ValueReader {
