@@ -713,7 +713,7 @@ extern void fn_80128668(void *);
 extern int sPanelCount;
 extern char sPanelVtable[];
 /* Destructor-like cleanup: installs vtable, decrements ref count, tears down subobject at +0x214, runs base dtor, optionally frees. */
-void *fn_801C0180(void *self, int deleteFlag) {
+void *destroyPanel(void *self, int deleteFlag) {
     int refCount;
     if (self != 0) {
         *(void **)self = sPanelVtable;
