@@ -1200,7 +1200,7 @@ extern "C" s32 fn_800A7774(void *, void *, void *, void *, u16, void *, s32);
 
 extern "C" s32 VFiPFCACHE_AcquirePage(void *arg0, void **arg1, u32 arg2, void **arg3, s32 *arg4);
 #pragma scheduling on
-extern "C" s32 fn_800A8C90(void *volume, s32 sector, void **outPage, s32 *cached);
+extern "C" s32 vfGetFatPage(void *volume, s32 sector, void **outPage, s32 *cached);
 
 extern "C" s32 VFiPFCACHE_AcquirePage(void *, void **, u32, void **, s32 *);
 extern "C" s32 vfClaimCachePage(s32 volume, void **sector, s32 *outPage, s32 cached, s32 *unused);
@@ -2835,7 +2835,7 @@ extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
 extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0);
 
 
-extern "C" s32 fn_800A8C90(void *, s32, void **, s32 *);
+extern "C" s32 vfGetFatPage(void *, s32, void **, s32 *);
 static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
     switch (*(s32 *)((u8 *)ctx + 0x1C)) {
     case 0:

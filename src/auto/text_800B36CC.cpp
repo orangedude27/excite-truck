@@ -3149,7 +3149,7 @@ extern "C" s32 VFiPFCACHE_AcquirePage(void *arg0, void **arg1, u32 arg2, void **
 /* Returns a page from the volume's FAT-page cache for the requested sector. If the
  * volume has no FAT-page list, it initializes the base cache object from the cache
  * buffer and returns that object instead. */
-extern "C" s32 fn_800A8C90(void *volume, s32 sector, void **outPage, s32 *cached) {
+extern "C" s32 vfGetFatPage(void *volume, s32 sector, void **outPage, s32 *cached) {
     struct VolumeCacheInfo {
         u8 pad0[0x162C];
         void *cacheObject;
@@ -7172,7 +7172,7 @@ checkMax:
     return 0xD;
 }
 
-extern "C" s32 fn_800A8C90(void *, s32, void **, s32 *);
+extern "C" s32 vfGetFatPage(void *, s32, void **, s32 *);
 static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
     switch (*(s32 *)((u8 *)ctx + 0x1C)) {
     case 0:
@@ -7196,7 +7196,7 @@ static inline s32 FatSetEndMark(void *ctx, s32 idx, u32 value) {
     s32 fatType;
     u32 sector;
     u32 entryValue;
-    result = ((s32 (*)(void *, s32, void **, s32 *))fn_800A8C90)(volume, -1, &fatPage, &ignoredOut);
+    result = ((s32 (*)(void *, s32, void **, s32 *))vfGetFatPage)(volume, -1, &fatPage, &ignoredOut);
     if (result != 0) return result;
     vfMemset((const char *)*(void **)((u8 *)fatPage + 8), 0, *(u16 *)volume);
     sector = *(u16 *)((u8 *)volume + 2);
