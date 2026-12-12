@@ -183,6 +183,7 @@ bool SoundArchiveFileReader::ReadSeqSoundInfo(u32 id, SoundArchive::SeqSoundInfo
     return true;
 }
 
+// Verify the stream sound info chunk exists and return it (empty StrmSoundInfo in this NW4HBM version).
 bool SoundArchiveFileReader::ReadStrmSoundInfo(u32 id, SoundArchive::StrmSoundInfo* info) const {
     const SoundArchiveFile::StrmSoundInfo* pSrc = impl_GetStrmSoundInfo(id);
 
@@ -190,7 +191,6 @@ bool SoundArchiveFileReader::ReadStrmSoundInfo(u32 id, SoundArchive::StrmSoundIn
         return false;
     }
 
-    // StrmSoundInfo is empty in this version of NW4HBM
     return true;
 }
 
