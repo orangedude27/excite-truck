@@ -93,7 +93,7 @@ void updateSunDirection(int resourceId) {
     }
 }
 #pragma scheduling on
-void loadSkyModelSunDirection(void) {
+/* Load the "sky.mod" model resource (if registered), register it and cache its id in the sun resource handle, then apply its sun direction (or the defaults on failure). */ void loadSkyModelSunDirection(void) {
     /* Load the "sky.mod" resource and apply its sun direction (or defaults on failure). */
     extern char lbl_8055FB18[4];
     extern char lbl_8055CF98[4];
@@ -102,19 +102,19 @@ void loadSkyModelSunDirection(void) {
     extern int fn_802C6DC4(char (*)[4], int, int);
     extern void updateSunDirection(int);
     extern void MRModel_LoadModel(void);
-    void *resourceName;
-    s32 resourceId = -1;
+    void *modelPath;
+    s32 modelResourceId = -1;
 
     *(s32 *)lbl_8055FB18 = -1;
     if (fn_8012C33C(&lbl_8055CF98) != 0) {
-        resourceName = &lbl_8055CF98;
-        resourceId = fn_802B2C34((void *)MRModel_LoadModel, (char (*)[4])resourceName);
-        if (resourceId != 0) {
-            resourceId = ((int (*)(char (*)[4], int, int, int))fn_802C6DC4)((char (*)[4])resourceName, resourceId, 0, 0);
+        modelPath = &lbl_8055CF98;
+        modelResourceId = fn_802B2C34((void *)MRModel_LoadModel, (char (*)[4])modelPath);
+        if (modelResourceId != 0) {
+            modelResourceId = ((int (*)(char (*)[4], int, int, int))fn_802C6DC4)((char (*)[4])modelPath, modelResourceId, 0, 0);
         } else {
-            resourceId = -1;
+            modelResourceId = -1;
         }
-        *(s32 *)lbl_8055FB18 = resourceId;
+        *(s32 *)lbl_8055FB18 = modelResourceId;
     }
     updateSunDirection(*(s32 *)lbl_8055FB18);
 }
