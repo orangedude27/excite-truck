@@ -233,7 +233,7 @@ done:
     return;
 }
 #pragma scheduling on
-void fn_801CB648(int playerIndex, int arg1, f32 farg0) {
+void pushAwardsRaceTimeIfEnabled(int playerIndex, int arg1, f32 farg0) {
     /* Conditionally forwards to pushAwardsRaceTime when not blocked by isBootOption400Set and
      * isChallengeTaskActive indicates case 0. */
     if (isBootOption400Set() != 0) goto done;

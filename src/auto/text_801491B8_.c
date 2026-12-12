@@ -1963,7 +1963,7 @@ void fn_8014DB94(void *owner) {
     f2 = lbl_80561648;
     f0 = *(f32 *)((u8 *)state + stateTime8DC) - *(f32 *)((u8 *)state + stateTime8D4);
     if (f2 > f0) f2 = f2; else f2 = f0;
-    fn_801CB648(*(void **)owner, 0, *(f32 *)((u8 *)state + stateTime8DC) - f2);
+    pushAwardsRaceTimeIfEnabled(*(void **)owner, 0, *(f32 *)((u8 *)state + stateTime8DC) - f2);
 #undef stateTime8DC
 #undef stateTime8D4
 #undef ownerState68
@@ -1971,7 +1971,7 @@ void fn_8014DB94(void *owner) {
 #undef ownerFlagsA0
 }
 
-extern int fn_801CB648();
+extern int pushAwardsRaceTimeIfEnabled();
 #pragma cplusplus on
 /* Advance a betarace owner's task lists: run its callback, recycle finished
    nodes onto the free tail while summing their durations, then finalize the
@@ -2034,7 +2034,7 @@ extern int fn_801CB648();
         elapsed = lbl_80561648;
         timeGap = *(float *)((char *)state + 0x8DC) - *(float *)((char *)state + 0x8D4);
         elapsed = elapsed > timeGap ? elapsed : timeGap;
-        ((void (*)(void *, int, float))fn_801CB648)(*(void **)owner, 1, *(float *)((char *)state + 0x8DC) - elapsed);
+        ((void (*)(void *, int, float))pushAwardsRaceTimeIfEnabled)(*(void **)owner, 1, *(float *)((char *)state + 0x8DC) - elapsed);
     }
 }
 #pragma cplusplus reset

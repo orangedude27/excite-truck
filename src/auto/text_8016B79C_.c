@@ -2944,7 +2944,7 @@ extern "C" void formatRingSetStatusText(void *, void *, s32);
 extern "C" s32 getRecordPlayerCount(void);
 extern "C" f32 fn_801B306C(void);
 extern "C" void fn_801CB5DC(s32, s32, s32);
-extern "C" void fn_801CB648(s32, s32, f32);
+extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" u8 fn_80170E90(void *);
 extern "C" s32 fn_80170E88(void *);
 extern "C" f32 fn_80170E80(f32 *);
@@ -3253,7 +3253,7 @@ loop_80:
                 temp_f0 = (*(f32 *)((char *)(p) + 0x38));
                 temp_r23_3 = (*(s32 *)((char *)(p) + 0x60));
                 fn_801CB5DC(var_r26, temp_r23_3 + (s32) temp_f0, getGradeRank(temp_r23_3 + (s32) temp_f0));
-                fn_801CB648(var_r26, 1, (*(f32 *)((char *)(p) + 0x38)));
+                pushAwardsRaceTimeIfEnabled(var_r26, 1, (*(f32 *)((char *)(p) + 0x38)));
                 (*(u8 *)((char *)(p) + 0x9C)) = 0U;
             }
             var_r27 += 4;
