@@ -85,7 +85,7 @@ void fn_802D992C(void)
 
 extern void KERNEL_Reset(int);
 extern void Abend_Log(const char *, ...);
-extern void fn_80129AFC(void);
+extern void initPadStates(void);
 extern void voiceMixerUpdate(void);
 extern void rjoyPollControllers(void);
 extern int OSDisableInterrupts(void);
@@ -148,7 +148,7 @@ extern void shutdownDrawAndTextureState(void);
             break;
         }
 
-        fn_80129AFC();
+        initPadStates();
         voiceMixerUpdate();
         rjoyPollControllers();
         OSDisableInterrupts();

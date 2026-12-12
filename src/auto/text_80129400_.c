@@ -315,7 +315,7 @@ void fn_80129AEC(void *controllerIndex) {
     gActiveController = controllerIndex;
 }
 
-void fn_80129AFC(void) {
+void initPadStates(void) {
     /* Initialize 4 controller state entries using the default configuration template. */
     u8 *entry = lbl_80422180;
     s32 index = 0;

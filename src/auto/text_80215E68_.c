@@ -42,7 +42,7 @@ extern s32 DrawList_shutdown(void);
 extern s32 fn_802C2B48(void);
 extern s32 updateFrameDeltaTime(void);
 extern s32 processUiInput(void);
-extern s32 fn_80129AFC(void);
+extern s32 initPadStates(void);
 extern void updateUiGroupWidgets(void *);
 extern s32 fn_802E97B4(void);
 extern void fn_802166B8(void);
@@ -384,7 +384,7 @@ void runUiFrame(void) {
     updateFrameDeltaTime();
     if (lbl_8055EF90 != NULL) lbl_8055EF90();
     processUiInput();
-    if (sPrimaryUiGroup != 0) fn_80129AFC();
+    if (sPrimaryUiGroup != 0) initPadStates();
     fn_802161CC(0);
     if (sPrimaryUiGroup != 0) {
         updateUiGroupWidgets(sPrimaryUiGroup);

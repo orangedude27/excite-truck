@@ -95,7 +95,7 @@ extern const float lbl_80563834, lbl_80563838, lbl_8056383C, lbl_80563840, lbl_8
 extern const double lbl_80563880;
 extern char lbl_80343080[];
 extern char lbl_8055BE50, lbl_8055BE58, lbl_8055BE5C;
-extern int fn_80129AFC(void);
+extern int initPadStates(void);
 extern int isInputPending(void);
 extern int readLatestKey(void);
 extern int KERNEL_WaitMilliseconds(int);
@@ -309,7 +309,7 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
     DrawList_drawLetterboxBars(1);
     DrawList_shutdown();
     fn_802C2B48();
-    fn_80129AFC();
+    initPadStates();
     if (isInputPending())
     {
       switch ((unsigned short)readLatestKey())

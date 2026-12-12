@@ -9,7 +9,7 @@ typedef union { double d; float f[2]; } VtxXY;
 typedef struct { VtxXY xy; float z; int color; float u, v; } VtxU;
 typedef union { double d; float f[2]; } VtxPair;
 typedef union { int i; float f; } VtxWord;
-extern void fn_80129AFC(void);
+extern void initPadStates(void);
 extern void fn_802C2B48(void);
 extern void DrawList_beginFrame(void);
 extern void DrawList_shutdown(void);
@@ -135,7 +135,7 @@ void fn_8024BE04(void) {
         DrawList_shutdown();
         fn_802C2B48();
         if ((i & 0x3f) == 0) Abend_Log(base + 0x18, i);
-        fn_80129AFC();
+        initPadStates();
         if (isInputPending() != 0 && readLatestKey() == 0x1b) break;
     }
     releaseTextureRef(h);

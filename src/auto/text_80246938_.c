@@ -102,7 +102,7 @@ extern char lbl_8034397C[];
 extern char songIdParamName;
 extern float getMusicVolumeSetting(void);
 extern void fn_8023D704(s32);
-extern void fn_80129AFC(void);
+extern void initPadStates(void);
 extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
 extern s32 runCupTileSelectScreen(void);
@@ -475,7 +475,7 @@ extern "C" void runKioskDemoSelection(void) {
     }
     lbl_8055F260 = 1;
     fn_8023D704(0);
-    fn_80129AFC();
+    initPadStates();
     ClearKeyHistory();
     InitMenuSelectionState();
 
