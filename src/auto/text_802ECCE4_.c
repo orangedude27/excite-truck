@@ -1,5 +1,5 @@
 #include "types.h"
-// Symbol guide (names in progress): copyMovieName (fn_802ECCE4), popSingleMovie
+// Symbol guide (names in progress): copyMovieName (copyMovieBaseName), popSingleMovie
 // (fn_802ECDF4), playSingleMovie (fn_802ECE48), retireSingleMovie, playUiSingleMovie,
 // hasSingleMovie (isSingleMovieMode), openMovieRecord (movieOpen), movieNameMatches
 // (movieMatchesName), playMovie (moviePlay), destroyMovie (movieDestroy),
@@ -34,13 +34,13 @@ extern s32 sSingleMovieInfoList; /* head of the "single_movie_info" list; while 
 extern char lbl_8034EC04[]; /* "single_movie_info": heap tag of the 0x48-byte node */
 extern char sMoviePlayInfoHeapTag[]; /* "MoviePlayInfo": heap tag of the 0x44-byte record */
 extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted one is not there */
-#pragma dont_inline fn_802ECCE4
+#pragma dont_inline copyMovieBaseName
 #pragma dont_inline initMovieRecord
 #pragma dont_inline fn_802ECDF4
 #pragma dont_inline fn_802ECE48
 #pragma dont_inline retireSingleMovie
 #pragma dont_inline fn_802ECF04
-extern void fn_802ECCE4(char *, void *, s32);
+extern void copyMovieBaseName(char *, void *, s32);
 extern s32 stricmp(const char *, const char *);
 extern s32 isSingleMovieMode(void);
 // fn_802ECE48 declared at its definition below
@@ -54,7 +54,7 @@ extern unsigned char *gameStrrchr(const unsigned char *, int);
 extern void strncpy(unsigned char *, const unsigned char *, int);
 #pragma dont_inline on
 /* Copies at most arg2 bytes of src into dst, truncating at the first '.' (including it) when present, and NUL-terminates within the copied length. */
-void fn_802ECCE4(char *dst, void *src, s32 maxLen) {
+void copyMovieBaseName(char *dst, void *src, s32 maxLen) {
     s32 length = maxLen;
     unsigned char *match = gameStrrchr((const unsigned char *)src, 0x2E);
 
@@ -73,7 +73,7 @@ void fn_802ECCE4(char *dst, void *src, s32 maxLen) {
 /* Zero a MoviePlayInfo record, copy movieName (extension-truncated) into it, and store the handle openBinkMovie returns — falling back to the "missing" movie when the wanted one fails to open; 1 if a movie opened. */ s32 initMovieRecord(void *record, void *movieName, s32 mode) {
     s32 handle;
     memset(record, 0, 0x44);
-    fn_802ECCE4((char *)record, movieName, 0x40);
+    copyMovieBaseName((char *)record, movieName, 0x40);
     handle = openBinkMovie(record, mode);
     if (handle == 0) {
         handle = openBinkMovie((char *)&lbl_8055D308, mode);
@@ -188,7 +188,7 @@ s32 movieMatchesName(char *record, void *movieName) {
     if (sSingleMovieInfoList != 0) {
         return 1;
     }
-    fn_802ECCE4(baseName, movieName, 64);
+    copyMovieBaseName(baseName, movieName, 64);
     return stricmp(baseName, record) == 0;
 }
 /* Advance/play, for this frame, the movie whose handle the MoviePlayInfo record holds. */
