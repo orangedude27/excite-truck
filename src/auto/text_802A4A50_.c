@@ -550,7 +550,7 @@ void *fn_802A5AE8(void *, s32, s32);
 /* Spawn the snow system: clamp intensity to 0..1, turn it into a flake count
  * (0..512), allocate/init the "snow system" object via fn_802A5AE8 and publish
  * it to the global snow-system handle gSnowSystem. */
-void fn_802A52FC(f32 intensity) {
+void createSnowSystem(f32 intensity) {
     f32 norm;
     s32 system;
     s32 flakeCount;
@@ -564,7 +564,7 @@ void fn_802A52FC(f32 intensity) {
 }
 void spawnRainSystem(f32);
 #define SpawnRainSystem spawnRainSystem /* creates the "rain system" effect (resource 0x44) */
-#define SpawnSnowSystem fn_802A52FC /* creates the "snow system" effect (resource 0xBC) */
+#define SpawnSnowSystem createSnowSystem /* creates the "snow system" effect (resource 0xBC) */
 s32 fn_802A5384(s32 modePtr) {
     /* Select a weather effect from the mode at `modePtr`: 1 spawns the rain
      * system, 2 the snow system; any other value does nothing. */
