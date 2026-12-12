@@ -31,7 +31,7 @@ extern int gSphereModel;
 extern int releaseTextureRef(int);
 extern int MRModel_ReleaseModel(int);
 extern int gWhiteTextureId, gSphereModel;
-extern float lbl_8055EA68, lbl_80562D08;
+extern float gSphereHalfHeight, lbl_80562D08;
 extern char lbl_80339910[], lbl_80339920[];
 extern int RegisterTextureByName(char *, int);
 extern int mrModelCreateFromPath(char *, int, int);
@@ -241,7 +241,7 @@ void initWhiteTextureAndSphereModel(void) {
     gSphereModel = tmp;
     MRModel_GetBoundingBox((void *)tmp, &a, &b, &c, &d, &e, &f);
     t = (float)fabs(e - b);
-    lbl_8055EA68 = t * lbl_80562D08;
+    gSphereHalfHeight = t * lbl_80562D08;
 }
 
 /* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
@@ -348,7 +348,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
 #pragma scheduling reset
 void fn_801E3FC8(void *__restrict position, float radius) {
     /* Place the cached sphere model (gSphereModel) at `position`, scaling it by
-     * `radius` over the cached half-height lbl_8055EA68. Builds a 4x3 affine
+     * `radius` over the cached half-height gSphereHalfHeight. Builds a 4x3 affine
      * transform (uniform scale on the diagonal, translation in the last column)
      * and applies it to the model instance with MRModel_SetInstanceTransform. */
     f32 transform[12];
@@ -363,7 +363,7 @@ void fn_801E3FC8(void *__restrict position, float radius) {
     *(volatile f32 *)&transform[9] = zero;
     posX = ((f32 *)position)[0];
     posZ = ((f32 *)position)[2];
-    scale = radius / lbl_8055EA68;
+    scale = radius / gSphereHalfHeight;
     posY = ((f32 *)position)[1];
     *(volatile f32 *)&transform[10] = zero;
     sphereModel = gSphereModel;
@@ -428,7 +428,7 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     drawTransformAxisFrame(&matrix[0][0], arg2, arg3);
 }
 #pragma pop
-extern float lbl_8055EA68, lbl_80562CF4;
+extern float gSphereHalfHeight, lbl_80562CF4;
 extern int MRModel_SetInstanceTransform(int, float *);
 extern int fn_801E4040(void *, void *, int, int, float);
 #pragma dont_inline drawSolidBeam
