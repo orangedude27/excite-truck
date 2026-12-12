@@ -350,7 +350,7 @@ char *key;
 #pragma dont_inline on
 /* Return the index of the track-music path matching `name` (compared up to 63
  * bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */
-/* Return the index of the track-music path matching `name` (compared up to 63 bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */ int fn_8020FB80(void *name) {
+/* Return the index of the track-music path matching `name` (compared up to 63 bytes by fn_8002B1D8), or the -1 no-song sentinel (trackMusicNoneSong) when absent. */ int findTrackMusicPathIndex(void *name) {
     int entryOffset;
     int index;
     index = 0;
@@ -387,14 +387,14 @@ null_result:
 }
 #pragma dont_inline reset
 
-extern int fn_8020FB80(void *);
+extern int findTrackMusicPathIndex(void *);
 #pragma scheduling invalid_target
 int fn_8020FC6C(void) {
     void *p;
     if (gTrackMusicPathList.m_count == 0) {
         return ((int (*)(int))trackMusicNoneSong)(0);
     } else if ((p = getCurrentTrackMusicPath()) != 0) {
-        return fn_8020FB80(p);
+        return findTrackMusicPathIndex(p);
     } else {
         return ((int (*)(int))trackMusicNoneSong)(0);
     }
