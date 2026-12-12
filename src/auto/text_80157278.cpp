@@ -4664,7 +4664,7 @@ extern "C" void fn_8015EA24(void *container, s32 arg) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 fn_8015EAA4(void *container) {
+extern "C" s32 anyChildReportsTrue(void *container) {
     /* Return 1 if any entry in the container reports true via vtable slot 0x38. */
     struct Entry {
         virtual void v0();
