@@ -1373,7 +1373,7 @@ void *fn_801E952C(void *context) {
 // Builds the scene's physics objects and registers each one (registerWorldObject): the truck's
 // five wheels, one object per record in the track data, then the track's panels and
 // mutable parts, all created through the game's tagged MemAlloc pools.
-void buildScenePhysicsObjects(long sceneData) {
+/* Builds the scene's physics objects: the truck's five wheels, one object per track record, the track's panels and mutable parts, each registered via registerWorldObject. */ void buildScenePhysicsObjects(long sceneData) {
     long i;
 
     for (i = 0; i < 5; i++) buildWheelObject();    // 'WHLP' wheel objects, "wheel" pool
