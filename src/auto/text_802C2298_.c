@@ -81,7 +81,7 @@ extern "C" void fn_802C2298(void) {
 #pragma scheduling on
 
 /* mrModelUnload every boat model the loader put on the list, then empty the list. */
-void destroyBoatModels(void) {
+/* Releases every boat model the loader put on the stage list, then empties the list. */ void destroyBoatModels(void) {
     struct BoatModel {
         int modelId;        /* handle mrModelUnload releases */
         float position[3];  /* where the boat sits on the stage */
@@ -94,10 +94,10 @@ void destroyBoatModels(void) {
     };
     #define boatModels    ((struct BoatModelList *)boatModelList)
 
-    int i = 0;
-    while (i < boatModels->count) {
-        MRModel_ReleaseModel((void *)boatModels->models[i].modelId);
-        i++;
+    int index = 0;
+    while (index < boatModels->count) {
+        MRModel_ReleaseModel((void *)boatModels->models[index].modelId);
+        index++;
     }
     boatModels->count = 0;
 
