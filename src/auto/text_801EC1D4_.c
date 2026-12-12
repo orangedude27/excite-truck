@@ -640,26 +640,26 @@ void drawVehiclesForPass(long renderObj, long pass) {
     setLightAmbientColor(savedAmbientColor);
     setDrawListColor(savedDrawColor);
 }
-void updateVehicleModel(void *arg0) {
+/* Refresh one vehicle's model when it has an instance: derive the alternate-draw flag from the current part entry and the owner state, apply the draw scale, and rebuild the model transform. */ void updateVehicleModel(void *vehicleRender) {
     long useAltFlag;
-    char *entryBase;
-    long ownerPtr;
-    long entryIndex;
-    char *entry;
+    char *partEntries;
+    long owner;
+    long partIndex;
+    char *partEntry;
     /* If object+0x184 is set, compute a flag from the indexed entry (+0x170/+0x3F8) and owner
        state (+0x3C, bit 0x100 at +0x2C0 clear => flag 1), run fn_801ECC70, then call fn_80201018. */
-    if (*(long *)((char *)arg0 + 0x184) != 0) {
+    if (*(long *)((char *)vehicleRender + 0x184) != 0) {
         useAltFlag = 0;
-        entryIndex = *(long *)((char *)arg0 + 0x3F8);
-        entryBase = *(char **)((char *)arg0 + 0x170);
-        entry = entryBase + entryIndex * 8;
-        if (*(unsigned char *)(entry + 5) != 0) {
-            ownerPtr = *(long *)((char *)arg0 + 0x3C);
-            if ((*(long *)(ownerPtr + 0x2C0) & 0x100) == 0)
+        partIndex = *(long *)((char *)vehicleRender + 0x3F8);
+        partEntries = *(char **)((char *)vehicleRender + 0x170);
+        partEntry = partEntries + partIndex * 8;
+        if (*(unsigned char *)(partEntry + 5) != 0) {
+            owner = *(long *)((char *)vehicleRender + 0x3C);
+            if ((*(long *)(owner + 0x2C0) & 0x100) == 0)
                 useAltFlag = 1;
         }
-        fn_801ECC70(arg0);
-        fn_80201018(*(long *)((char *)arg0 + 0x184), *(void **)((char *)arg0 + 0x3C), useAltFlag);
+        fn_801ECC70(vehicleRender);
+        fn_80201018(*(long *)((char *)vehicleRender + 0x184), *(void **)((char *)vehicleRender + 0x3C), useAltFlag);
     }
 }
 
