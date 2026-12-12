@@ -9060,14 +9060,13 @@ struct VFiPFDeviceInfo {
 }
 
 #pragma dont_inline on
-/* Polls the volume's device via processDeviceRequest (arg==1 -> force-complete flag);
-   on result 21 reads the device status, stores it in the global at +0x44 and
-   the volume at +0x1F84, and returns 0x1000; returns -1 on other errors, 0 if
-   the device is not ready. */
-extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg) {
+/* Polls the volume's device via processDeviceRequest (forceComplete==1 forces completion);
+   on result 21 reads the device status, caches it in vfManagerBlock+0x44 and
+   the volume at +0x1F84, and returns 0x1000; returns -1 on other errors, 0 if the device is not ready. */
+extern "C" s32 vfPollVolumeStatus(void *volume, s32 forceComplete) {
     s32 result;
     s32 status;
-    result = processDeviceRequest(*(void **)((u8 *)volume + 0x1FBC), (arg - 1) == 0);
+    result = processDeviceRequest(*(void **)((u8 *)volume + 0x1FBC), (forceComplete - 1) == 0);
     if (result == 0)
         goto notReady;
     if (result != 21)
