@@ -2164,10 +2164,9 @@ extern void freeNewArrayBlock(long);
 #pragma cplusplus on
 extern "C" void freeNewArrayBlock(s32);
 extern "C" void fn_80128668(void *);
+/* Destroy one of the 8 per-car betarace entries: drop its bonus item list,
+ * optionally delete the object itself, and return the (dangling) pointer. */
 extern "C" void *destroyRaceEntry(void *object, s32 shouldFree) {
-    /* One of the 8 per-car race entries the betarace manager builds at
-     * +0x9E4 (createBetamaster).  initPlaceBonusEntry loads its place-bonus item list
-     * (place_bonus.val) into items/itemCount with operatorNewArray. */
     struct RaceEntry {
         char pad[0x6C];
         void *field_6C;
