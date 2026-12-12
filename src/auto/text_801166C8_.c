@@ -3128,7 +3128,7 @@ s32 fn_8011AC04(s32 stream, s32 size) {
 }
 
 /* Configure a DVD stream with its ring buffer, end offset, and read pacing rate. */
-void dvdStreamSetBuffer(void *arg0, s32 bufferStart, s32 bufferSize, s32 endOffset, s32 rate) {
+/* DvdStream setBuffer slot: give the stream its ring buffer (start/size), end offset and read pacing rate, with interrupts disabled. */ void dvdStreamSetBuffer(void *arg0, s32 bufferStart, s32 bufferSize, s32 endOffset, s32 rate) {
     s32 interruptState = OSDisableInterrupts();
     s32 bufferEnd;
     DvdStream *stream = (DvdStream *)arg0;
