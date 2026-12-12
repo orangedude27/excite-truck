@@ -59,23 +59,23 @@ void drawTextCentered(int x, int y, const char *text, int fontSet, int color)
   drawTextLine((int) text, uiFontHandle, fontSet, color, halfWidth, (float) (x - halfWidth), (float) (halfHeight - y), lbl_805636F0, lbl_805636F4, lbl_805636F8);
 }
 /* Tries candidate UI font texture names in order and loads the first one that exists. */
-void loadUiFont(void) {
-    int values[2];
-    int *var_r31;
-    unsigned int var_r30;
-    var_r31 = values;
-    var_r30 = 0U;
+/* Load the UI font: mark the font as loaded and try the primary then the alternate texture name, loading the first one that exists in the archive into uiFontHandle. */ void loadUiFont(void) {
+    int candidates[2];
+    int *cursor;
+    unsigned int index;
+    cursor = candidates;
+    index = 0U;
     sUiFontLoaded = 1;
-    values[0] = uiFontTextureFileName;
-    values[1] = uiFontTextureAltName;
+    candidates[0] = uiFontTextureFileName;
+    candidates[1] = uiFontTextureAltName;
     do {
-        if (fn_8012C33C(*var_r31) != 0) {
-            uiFontHandle = loadFontTexture(values[var_r30]);
+        if (fn_8012C33C(*cursor) != 0) {
+            uiFontHandle = loadFontTexture(candidates[index]);
             return;
         }
-        var_r30 += 1;
-        var_r31++;
-    } while (var_r30 < 2U);
+        index += 1;
+        cursor++;
+    } while (index < 2U);
 }
 #pragma scheduling on
 /* Release the UI font loaded by loadUiFont: clear the loaded flag, free the font's texture block if one was loaded, then clear the font handle. */
