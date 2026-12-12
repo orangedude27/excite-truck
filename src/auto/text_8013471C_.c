@@ -532,7 +532,7 @@ void *allocAIDriver(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void *getAiDriver(s32 arenaType)
+/* Return the AI driver for arenaType: use the arena master's driver when it has one; type 0x180201 allocates an AIDriver, any other type warns and returns a NullDriver. */ extern "C" void *getAiDriver(s32 arenaType)
 {
     /* Get an arena/driver object for arenaType: query current provider's slot 57,
        return its result if nonzero; otherwise handle 0x180201 or warn and return default. */
