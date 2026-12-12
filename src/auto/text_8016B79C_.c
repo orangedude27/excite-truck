@@ -2550,13 +2550,13 @@ void fn_8016FD60(void *dst, void *srcRecord) {
 
 /* Clamp the stopwatch time at *timeSeconds to >= 0, format it to tenths of a second,
  * bind "stop_watch_art" to "stop_watch_artset", and update the "timer" UI text element. */
-void updateStopwatchDisplay(const f32 *timeSeconds, void *uiElement) {
-    char formattedTime[0x20];
+/* Refresh the stopwatch HUD: clamp the elapsed time to >= 0, format it to tenths of a second, draw the "stop_watch_art"/"stop_watch_artset" widget pair, and push the text into the "timer" UI element with the "%s" format. */ void updateStopwatchDisplay(const f32 *timeSeconds, void *uiElement) {
+    char timeText[0x20];
     f32 rawTime = *timeSeconds;
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
-    formatTenthsTime(formattedTime, 0x20, clampedTime);
+    formatTenthsTime(timeText, 0x20, clampedTime);
     hudDrawWidgetPair(uiElement, stopWatchArtName, stopWatchArtSetName, 0);
-    setUiTextRaw(uiElement, (const char *)&timerElementName, (const char *)&sPercentSFormat, formattedTime);
+    setUiTextRaw(uiElement, (const char *)&timerElementName, (const char *)&sPercentSFormat, timeText);
 }
 #pragma cplusplus on
 extern "C" void fn_8016FE1C(void *obj) {
