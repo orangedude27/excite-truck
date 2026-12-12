@@ -588,30 +588,31 @@ void fn_801D5010(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Returns nonzero if any element in the list accepts the given test arguments. */
-extern "C" int testActionSequenceElements(void *list, int arg1, int arg2, int arg3) {
-    struct Dummy {
+/* Return nonzero if any element of the object's pointer array (+0x30, count at +0x34)
+ * accepts the two test arguments through its Test hook (vtable +0x20); 0 if none does. */
+extern "C" int testActionSequenceElements(void *elementList, int testArg1, int testArg2) {
+    struct ASElement {
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
         virtual void f4();
         virtual void f5();
-        virtual int test(int, int);
+        virtual int test(int testArg1, int testArg2);
     };
     int offset;
-    int i;
-    Dummy *element;
+    int index;
+    ASElement *element;
 
-    i = 0;
+    index = 0;
     offset = 0;
-    while (i < *(int *)((char *)list + 0x34)) {
-        element = *(Dummy **)(*(char **)((char *)list + 0x30) + offset);
-        if (element->test(arg1, arg2) != 0) {
+    while (index < *(int *)((char *)elementList + 0x34)) {
+        element = *(ASElement **)(*(char **)((char *)elementList + 0x30) + offset);
+        if (element->test(testArg1, testArg2) != 0) {
             return 1;
         }
         offset += 4;
-        i += 1;
+        index += 1;
     }
     return 0;
 }
