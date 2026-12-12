@@ -31,7 +31,7 @@ extern int gSphereModel;
 extern int releaseTextureRef(int);
 extern int MRModel_ReleaseModel(int);
 extern int gWhiteTextureId, gSphereModel;
-extern float gSphereHalfHeight, lbl_80562D08;
+extern float gSphereHalfHeight, halfFactor;
 extern char lbl_80339910[], lbl_80339920[];
 extern int RegisterTextureByName(char *, int);
 extern int mrModelCreateFromPath(char *, int, int);
@@ -241,7 +241,7 @@ void initWhiteTextureAndSphereModel(void) {
     gSphereModel = tmp;
     MRModel_GetBoundingBox((void *)tmp, &a, &b, &c, &d, &e, &f);
     t = (float)fabs(e - b);
-    gSphereHalfHeight = t * lbl_80562D08;
+    gSphereHalfHeight = t * halfFactor;
 }
 
 /* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
@@ -293,14 +293,14 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     }
     mag = PSVECMag(&vec[0]);
     if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
-        s = (scale * lbl_80562D08) / mag;
+        s = (scale * halfFactor) / mag;
         vec[0] = vec[0] * s;
         vec[1] = vec[1] * s;
         vec[2] = vec[2] * s;
     }
     mag = PSVECMag(&vec[3]);
     if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
-        s = (scale * lbl_80562D08) / mag;
+        s = (scale * halfFactor) / mag;
         vec[3] = vec[3] * s;
         vec[4] = vec[4] * s;
         vec[5] = vec[5] * s;
@@ -402,19 +402,19 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     delta[2] = b[2] - a[2];
     delta[0] = b[0] - temp;
     fn_801E3640(delta, &matrix[0][0]);
-    matrix[2][0] = delta[0] * lbl_80562D08;
-    matrix[2][1] = delta[1] * lbl_80562D08;
-    matrix[2][2] = delta[2] * lbl_80562D08;
+    matrix[2][0] = delta[0] * halfFactor;
+    matrix[2][1] = delta[1] * halfFactor;
+    matrix[2][2] = delta[2] * halfFactor;
     mag = PSVECMag(&matrix[0][0]);
     if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
-        scale = (farg0 * lbl_80562D08) / mag;
+        scale = (farg0 * halfFactor) / mag;
         matrix[0][0] *= scale;
         matrix[0][1] *= scale;
         matrix[0][2] *= scale;
     }
     mag = PSVECMag(&matrix[1][0]);
     if (!((float)__fabs((double)mag) <= s_floatEpsilon[0])) {
-        scale = (farg0 * lbl_80562D08) / mag;
+        scale = (farg0 * halfFactor) / mag;
         matrix[1][0] *= scale;
         matrix[1][1] *= scale;
         matrix[1][2] *= scale;
@@ -488,7 +488,7 @@ void fn_801E41E0(void *arg0, char arg1, float farg0)
   matrix = (float *) DrawList_getCurrentMatrix();
   temp2 = lbl_80562D28 * farg0;
   sidePositive = temp2;
-  depthNegative = (-farg0) * lbl_80562D08;
+  depthNegative = (-farg0) * halfFactor;
   sideNegative = (-farg0) * lbl_80562D28;
   temp = base[0];
   x = temp;
