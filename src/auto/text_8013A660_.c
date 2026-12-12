@@ -463,7 +463,7 @@ extern void **fn_801B2ED0(void);
 extern void *fn_80138B1C(int);
 extern float lbl_80561430;
 #pragma cplusplus on
-extern "C" float fn_8013B590(void) {
+extern "C" float getIdealExtTiming(void) {
     /* Return the base timing from the current object's IDEAL_EXT_TIMING resource extension, or 60.0 by default. */
     class Obj {
     public:
@@ -492,7 +492,7 @@ extern float lbl_8056145C;
  * by the entry's scale, plus a small random fraction of that base. */
 float getJitteredElementTime(int entryIndex, int randomState) {
  void *entry = ((void *(*)(int))getAiSkillSpeedEntry)(entryIndex);
- float base = ((float (*)(int))fn_8013B590)(entryIndex) / *(float *)((char *)entry + 4);
+ float base = ((float (*)(int))getIdealExtTiming)(entryIndex) / *(float *)((char *)entry + 4);
  return base + base * randFloatInRange(randomState, lbl_80561458, lbl_8056145C);
 }
 #pragma pop

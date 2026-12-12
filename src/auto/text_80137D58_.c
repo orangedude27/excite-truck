@@ -12,7 +12,7 @@ struct IdealResExt {
 
 enum IdealResExtType {
     /* two words at +0x08/+0x0C; the float at +0x0C is a base timing
-     * (fn_8013B590) -- fn_80137F30 swaps them */
+     * (getIdealExtTiming) -- fn_80137F30 swaps them */
     IDEAL_EXT_TIMING = 0,
     IDEAL_EXT_POINT = 1,        /* vec3 at +0x08 -- byteSwapIdealResType1 */
     IDEAL_EXT_ROAD_OBJECTS = 2, /* int count at +0x08, float spacing at +0x10,
