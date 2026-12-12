@@ -2459,7 +2459,7 @@ void fn_801C81B8(void) {
 /* Menu item "EXCEPT?" (id 0x1A): copy the name list typed into the console input
  * line into sInterludeWhoNotList, defaulting to "nobody" when left empty, clear
  * the input line, and return the menu to its idle state. */
-void fn_801C821C(void) {
+void setInterludeExceptNames(void) {
     strcpy(sInterludeWhoNotList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
     if (sInterludeWhoNotList[0] == 0)
@@ -3044,7 +3044,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x190)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C821C;
+  items[0].callback = (void *) setInterludeExceptNames;
   items[0].id = 0x1a;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x190)));
