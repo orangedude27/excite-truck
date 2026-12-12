@@ -1079,7 +1079,7 @@ s32 fn_80132D1C(void *table, char *name) {
     return 0;
 }
 #pragma cplusplus on
-extern "C" s32 fn_80132DA8(void *container) {
+extern "C" s32 computeValueTableChecksum(void *container) {
     /* Compute a checksum over container items by summing each item's virtual hash result with a per-item salt. */
     class Item {
     public:
