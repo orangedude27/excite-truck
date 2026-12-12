@@ -200,8 +200,8 @@ struct EbiListItem {
 
 /* The live entries of that list: the list at lbl_804B2FF8+0xE0, entry pointers at
    +0x00 and the count at +0x04. */
-#define EBI_ITEMS ((void **)lbl_804B30D8[0])
-#define EBI_ITEM_COUNT (lbl_804B30D8[1])
+#define EBI_ITEMS ((void **)ebiEntryList[0])
+#define EBI_ITEM_COUNT (ebiEntryList[1])
 
 extern void *lbl_8055F680;
 #pragma dont_inline on
@@ -2440,7 +2440,7 @@ extern unsigned char lbl_8055F684;
 extern void *selectedEbiEntry;
 extern int gActiveUiListState;
 extern unsigned char sUiListStateVtable[];
-extern unsigned int lbl_804B30D8[];
+extern unsigned int ebiEntryList[];
 int fn_802837D4(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
@@ -2480,7 +2480,7 @@ void *destroyEbiRecordItem(struct EbiListItem *entry, int shouldFree) {
     return entry;
 }
 
-/* Linear search of the EBI record-entry list (the list at lbl_804B30D8: entry
+/* Linear search of the EBI record-entry list (the list at ebiEntryList: entry
  * pointers at +0x00, count at +0x04): returns the index of value, or -1. */
 static inline int fn_80283814_find(void **p, void *value, int count) {
     int i = 0;
@@ -2590,10 +2590,10 @@ increment:
     }
     return -1;
 }
-/* Return 1 if selectedEbiEntry is present in the lbl_804B30D8 entry list, otherwise run fallback and return 0. */
+/* Return 1 if selectedEbiEntry is present in the ebiEntryList entry list, otherwise run fallback and return 0. */
 int fn_80283A50(void) {
     int index;
-    index = fn_80283A50_find((void **)lbl_804B30D8[0], (unsigned int)selectedEbiEntry, (int)lbl_804B30D8[1]);
+    index = fn_80283A50_find((void **)ebiEntryList[0], (unsigned int)selectedEbiEntry, (int)ebiEntryList[1]);
     if (index >= 0) return 1;
     suppressUiKeySound();
     return 0;
@@ -2616,11 +2616,11 @@ increment:
     return -1;
 }
 /* Return 1 if the currently selected EBI list item (selectedEbiEntry) is present in the
- * live entry list (lbl_804B30D8) and has an associated record child at +0x60;
+ * live entry list (ebiEntryList) and has an associated record child at +0x60;
  * otherwise suppress UI key sounds and return 0. */
 int selectedEbiItemHasRecord(void) {
-    int selectedIndex = fn_80283AC8_find((void **)lbl_804B30D8[0], (int)lbl_804B30D8[1], (unsigned int)selectedEbiEntry);
-    if (selectedIndex >= 0 && *(int *)((char *)((void **)lbl_804B30D8[0])[selectedIndex] + 0x60)) {
+    int selectedIndex = fn_80283AC8_find((void **)ebiEntryList[0], (int)ebiEntryList[1], (unsigned int)selectedEbiEntry);
+    if (selectedIndex >= 0 && *(int *)((char *)((void **)ebiEntryList[0])[selectedIndex] + 0x60)) {
         return 1;
     }
     suppressUiKeySound();
@@ -3499,7 +3499,7 @@ extern char lbl_8055C86C;
 static inline void fn_802857A8_post(void *entry, const char *name) {
     char text[0x64];
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
-                fn_80283814_find((void **)lbl_804B30D8[0], entry, lbl_804B30D8[1]) + 1);
+                fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
     fn_80236954(text);
     fn_8027F204(text);
 }
@@ -3509,7 +3509,7 @@ static inline void fn_802857A8_post(void *entry, const char *name) {
 #pragma dont_inline fn_8027ED70
 void fn_802857A8(void *arg0) {
     extern char lbl_8055C86C;
-    extern unsigned int lbl_804B30D8[];
+    extern unsigned int ebiEntryList[];
     extern char lbl_80347E50[];
     char *base = lbl_80347E50;
     unsigned char *p = (unsigned char *)arg0;
@@ -3587,7 +3587,7 @@ void fn_802857A8(void *arg0) {
                         ((Drawer *)fn_8027ED70())->v12(base + 0x1bc);
                         s = base + 0xb00;
                         boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
-                            fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
+                            fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                         fn_80236954(tmp0);
                         fn_8027F204(tmp0);
                     }
@@ -3598,7 +3598,7 @@ void fn_802857A8(void *arg0) {
                         ((Drawer *)fn_8027ED70())->v12(base + 0x1e0);
                         s = base + 0xb10;
                         boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
-                            fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
+                            fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                         fn_80236954(tmp1);
                         fn_8027F204(tmp1);
                     }
@@ -3616,14 +3616,14 @@ void fn_802857A8(void *arg0) {
                                 ((Drawer *)fn_8027ED70())->v12(base + 0x1a0);
                                 s = base + 0xb24;
                                 boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
-                                    fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
+                                    fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                                 fn_80236954(tmp2);
                                 fn_8027F204(tmp2);
                             } else {
                                 ((Drawer *)fn_8027ED70())->v12(base + 0x180);
                                 s = base + 0xb30;
                                 boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
-                                    fn_80283814_find((void **)lbl_804B30D8[0], arg0, lbl_804B30D8[1]) + 1);
+                                    fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
                                 fn_80236954(tmp3);
                                 fn_8027F204(tmp3);
                             }
@@ -3658,7 +3658,7 @@ extern char lbl_8055C86C;
 static inline void fn_80285CB8_post(void *entry, const char *name) {
     char text[0x64];
     boundedSprintf(text, 0x64, &lbl_8055C86C, name,
-                fn_80283814_find((void **)lbl_804B30D8[0], entry, lbl_804B30D8[1]) + 1);
+                fn_80283814_find((void **)ebiEntryList[0], entry, ebiEntryList[1]) + 1);
     fn_80236954(text);
     fn_8027F204(text);
 }
@@ -3666,7 +3666,7 @@ static inline void fn_80285CB8_post(void *entry, const char *name) {
 #pragma cplusplus off
 #pragma auto_inline off
 void fn_80285CB8(void *arg0) {
-    extern unsigned int lbl_804B30D8[];
+    extern unsigned int ebiEntryList[];
     extern float lbl_8056420C, lbl_80564210, lbl_80564214, lbl_80564218,
                  lbl_8056422C, lbl_80564244;
     extern int showActiveWindowGroup(int);
@@ -3843,22 +3843,22 @@ void fn_80285CB8(void *arg0) {
         v7 = (int)(lbl_80564244 * (float)lim);
         *(int *)(b + 0x48) = *(int *)(b + 0x68) + v7;
         v28 = v7 - v28;
-        fn_80214BE4(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B, v28, 0);
-        fn_80214BE4(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15, v28, 0);
+        fn_80214BE4(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B, v28, 0);
+        fn_80214BE4(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15, v28, 0);
         if (b[0x98] != 0)
-            showActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
+            showActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B);
         else
-            hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
+            hideActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B);
         if (b[0x99] != 0)
-            showActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
+            showActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15);
         else
-            hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
+            hideActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15);
         b[0x98] = (unsigned char)(*(Child **)(b + 0x60))->flagA();
         b[0x99] = (unsigned char)(*(Child **)(b + 0x60))->flagB();
         return;
     }
-    hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x0B);
-    hideActiveWindowGroup(fn_80283814_find((void **)lbl_804B30D8[0], b, lbl_804B30D8[1]) + 0x15);
+    hideActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B);
+    hideActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15);
 }
 #pragma auto_inline reset
 #pragma cplusplus on
