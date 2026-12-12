@@ -629,7 +629,7 @@ void registerResourceObject(int object) {
 #pragma cplusplus on
 /* qsort comparator: order records by the "display_order" attribute (default 99)
    of the child object at +0x80, read through virtual slot 6. */
-extern "C" int fn_80013680(void *__restrict lhs, void *rhs) {
+extern "C" int compareDisplayOrder(void *__restrict lhs, void *rhs) {
     struct DisplayOrderProvider {
         virtual int f0();
         virtual int f1();
@@ -662,8 +662,8 @@ void fn_80013724(void)
   char *base = lbl_80351828;
   if (currentGameMode == 0x133)
   {
-    qsort(base + 0x98, (int) eveCount, 0x84, (void *) fn_80013680);
-    qsort(base + 0x39B8, myoEveCount, 0x88, (void *) fn_80013680);
+    qsort(base + 0x98, (int) eveCount, 0x84, (void *) compareDisplayOrder);
+    qsort(base + 0x39B8, myoEveCount, 0x88, (void *) compareDisplayOrder);
   }
   else
     if (currentGameMode == 0x130)
