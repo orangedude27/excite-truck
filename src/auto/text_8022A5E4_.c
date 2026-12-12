@@ -16,7 +16,7 @@ __declspec(section ".sdata2") extern char lbl_8055B8FC[];
 __declspec(section ".sdata2") extern char lbl_8055B900[];
 __declspec(section ".sdata2") extern char lbl_8055B908[];
 __declspec(section ".sdata2") extern char lbl_8055B910[];
-extern int fn_8022CC8C(const char*);
+extern int findStyleId(const char*);
 extern void readTextEffectProps(int*, void*);
 extern int stricmp(const char*, const char*);
 extern void* getQuietValueFile(const char*, int, int);
@@ -1269,7 +1269,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                     continue;
                 } else {
                     char *s = node->getStr(strBase + 0x7c);
-                    styleIndex = fn_8022CC8C(s);
+                    styleIndex = findStyleId(s);
                 }
             }
             if (styleIndex < 0 || styleIndex >= 0x100) {
@@ -1443,7 +1443,7 @@ extern char styleNameTable[];
 extern int stricmp(const char *, const char *);
 /* Look up a UI/style name in the style table (name/id pairs) and return its id,
    or 0x1A if the name is not found. */
-int fn_8022CC8C(const char *styleName) {
+int findStyleId(const char *styleName) {
     char *entry;
     unsigned int index;
 
