@@ -2591,7 +2591,7 @@ increment:
     return -1;
 }
 /* Return 1 if selectedEbiEntry is present in the ebiEntryList entry list, otherwise run fallback and return 0. */
-int fn_80283A50(void) {
+int selectedEbiItemExists(void) {
     int index;
     index = fn_80283A50_find((void **)ebiEntryList[0], (unsigned int)selectedEbiEntry, (int)ebiEntryList[1]);
     if (index >= 0) return 1;
