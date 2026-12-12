@@ -47,18 +47,18 @@ extern float PSVECDotProduct();
 #pragma scheduling invalid_target
 extern "C" void registerAchievementSounds(void) {
     /* Register the achievement sound effects in the global sound bank. */
-    class Obj {
+    class SoundBank {
     public:
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void apply(void *, void *, int);
     };
-    Obj *obj = (Obj *)fn_80258354();
-    achievementBanner = obj;
-    obj->apply("achieve_enter\0\0", "a_achieve.sfx\0\0", 0);
-    ((Obj *)achievementBanner)->apply("achieve_trophy\0", "a_trophy1.sfx\0\0", 0);
-    ((Obj *)achievementBanner)->apply("achieve_tally\0\0", "a_tally.sfx\0\0\0\0", 1);
+    SoundBank *bank = (SoundBank *)fn_80258354();
+    achievementBanner = bank;
+    bank->apply("achieve_enter\0\0", "a_achieve.sfx\0\0", 0);
+    ((SoundBank *)achievementBanner)->apply("achieve_trophy\0", "a_trophy1.sfx\0\0", 0);
+    ((SoundBank *)achievementBanner)->apply("achieve_tally\0\0", "a_tally.sfx\0\0\0\0", 1);
 }
 #pragma pop
 
