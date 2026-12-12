@@ -5465,17 +5465,19 @@ void* fn_8011FF24(void) {
     return gAxfxPendingSize;
 }
 
+/* Allocate one AX block large enough for a 32-byte-aligned caller region of baseSize
+   bytes plus every AXFX sub-buffer request registered since the last call, then publish
+   each request's start pointer and clear the request list. */
 void *axfxAllocBufferBlock(s32 baseSize) {
-    /* Allocate a 32-byte-aligned block and assign sub-allocations into registered pointers. */
     u32 alignedSize = (baseSize + 0x1F) & ~0x1F;
     void *block = axfxAllocBlock((s32)gAxfxPendingSize + alignedSize);
     gAxfxPendingSize = 0;
     if (block != NULL) {
         u32 i;
-        u8 *ptr = (u8*)block + alignedSize;
+        u8 *subBuffer = (u8 *)block + alignedSize;
         for (i = 0; i < gAxfxBufferCount; i++) {
-            *(void**)gAxfxBufferPtrs[i] = ptr;
-            ptr += gAxfxBufferSizes[i];
+            *(void **)gAxfxBufferPtrs[i] = subBuffer;
+            subBuffer += gAxfxBufferSizes[i];
         }
     }
     gAxfxBufferCount = 0;
