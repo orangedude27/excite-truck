@@ -146,7 +146,6 @@ extern "C" int initSoundSystem(void) {
 #undef SOUND_MANAGER_TAG
 #undef SOUND_MANAGER_SIZE
 #undef sRegisterBackends
-#undef sSoundManager
 }
 #pragma scheduling on
 extern "C" void shutdownMusicManager(void) {
