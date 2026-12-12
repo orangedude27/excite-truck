@@ -1327,18 +1327,21 @@ extern "C" void *fn_8024FFF8(void *object, s32 deleteFlag) {
 
 #pragma push
 #pragma small_data on
-void *constructChassisList(s32 count) {
+void *constructChassisList(s32 capacity) {
+    /* Build a ChassisList (0x20 bytes): install its vtable, allocate the capacity*0x48
+       chassis record block plus its tag, record the allocated count and reset the used
+       count to 0, keep the block for freeing, and initialise the message subobject at
+       +0x14 with the "EventPath:CONGRATULATIONS" key. */
     void *list;
-    void *elements;
-    /* Allocate and initialize a chassis list: object storage, per-chassis entries, and event path subobject. */
+    void *records;
     list = operatorNew(0x20, sChassisListName);
     if (list != 0) {
         *(void **)list = sChassisListVtable;
-        elements = operatorNewArray(count * 0x48, &sChassisArrayTag);
-        *(void **)((u8 *)list + 4) = elements;
-        *(s32 *)((u8 *)list + 0xC) = count;
-        *(s32 *)((u8 *)list + 8) = 0;
-        *(void **)((u8 *)list + 0x10) = elements;
+        records = operatorNewArray(capacity * 0x48, &sChassisArrayTag);
+        *(void **)((u8 *)list + 4) = records;    /* chassis records          */
+        *(s32 *)((u8 *)list + 0xC) = capacity;   /* records allocated        */
+        *(s32 *)((u8 *)list + 8) = 0;            /* records in use           */
+        *(void **)((u8 *)list + 0x10) = records; /* block released on delete */
         initLocalizedMessage((u8 *)list + 0x14, strEventPathCongratulations);
     }
     return list;
