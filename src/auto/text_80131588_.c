@@ -309,38 +309,38 @@ s32 fn_80131B10(s32 object, s32 deleteFlag) {
 /* RealName: ValueTable_Hash. Hash every {name, value} string pair in the table:
    start at 0xBABBA, add each signed char of the name plus 0xBAF, then each
    signed char of the value plus 0xFAC0000 minus 0x5355. */
-s32 valueTableHash(void *arg0)
+/* Hash every {name, value} string pair in the value table: seed 0xBABBA, then add each signed char of the name plus 0xBAF and each signed char of the value plus 0xFAC0000 - 0x5355. */ s32 valueTableHash(void *table)
 {
-  s32 entryCount = *((s32 *) (((char *) arg0) + 0xC));
+  s32 entryCount = *((s32 *) (((char *) table) + 0xC));
   s32 hash;
-  s32 loopState[2];
+  s32 walk[2];
   hash = 0xBABBA;
-  loopState[0] = 0;
-  for (loopState[1] = 0; loopState[1] < entryCount; loopState[1]++)
+  walk[0] = 0;
+  for (walk[1] = 0; walk[1] < entryCount; walk[1]++)
   {
-    char *entries = *((char * volatile *) (((char *) arg0) + 0x10));
-    char *entry = entries + loopState[0];
-    char *p = *((char **) entry);
-    while (*p)
+    char *entryBase = *((char * volatile *) (((char *) table) + 0x10));
+    char *entryRecord = entryBase + walk[0];
+    char *cursor = *((char **) entryRecord);
+    while (*cursor)
     {
-      hash += ((s8) (*p));
+      hash += ((s8) (*cursor));
       hash += 0xBAF;
-      p++;
+      cursor++;
     }
 
-    p = *((char **) (entry + 4));
-    while ((*p) != 0)
+    cursor = *((char **) (entryRecord + 4));
+    while ((*cursor) != 0)
     {
-      hash += (s8) (*p);
+      hash += (s8) (*cursor);
       hash += (s32) 0xFAC0000;
       hash -= 0x5355;
-      p++;
+      cursor++;
       if (((!entryCount) && (!entryCount)) && (!entryCount))
       {
       }
     }
 
-    loopState[0] += 8;
+    walk[0] += 8;
   }
 
   return hash;
