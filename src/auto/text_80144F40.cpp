@@ -314,7 +314,7 @@ extern "C" f32 legacyTextScreenY(f32 y) {
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-extern "C" float fn_801452E0(void *propertySource, const char *propertyName) {
+extern "C" float getPropertyFloat(void *propertySource, const char *propertyName) {
     /* Get a property string and parse it as a float, or as a numerator/denominator fraction if it contains '/'. */
     extern char *strchr(const char *, int);
     extern double atof(const char *);
@@ -386,12 +386,12 @@ struct ArtEntry {
     f32 u1;            /* +0x20 "u1": texture UV max u */
     f32 v1;            /* +0x24 "v1": texture UV max v */
 };
-/* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via fn_801452E0. */
+/* Initializes a textured/text entry from property keys: base fields via initBasicTextEntry, width/height via virtual getter (slot 0x24), and UV bounds via getPropertyFloat. */
 extern "C" void fillArtEntry(void *outEntry, void *propertySource) {
     /* Fills one 0x28-byte "art" entry from a level element's property set: the common
        id/x/y/justification via initBasicTextEntry, then the "wid"/"hit" pixel size
        through the vtable slot 0x24 float getter, and the u0/v0/u1/v1 texture UV
-       bounds that fn_801452E0 parses (floats, or "num/den" fractions). */
+       bounds that getPropertyFloat parses (floats, or "num/den" fractions). */
     class PropertySet {
     public:
         virtual void f0();
@@ -408,10 +408,10 @@ extern "C" void fillArtEntry(void *outEntry, void *propertySource) {
     initBasicTextEntry(outEntry, propertySource);
     entry->width = props->getFloat((const char *)&keyWid);
     entry->height = props->getFloat((const char *)&keyHit);
-    entry->u0 = fn_801452E0(propertySource, (const char *)&keyU0);
-    entry->u1 = fn_801452E0(propertySource, (const char *)&keyU1);
-    entry->v0 = fn_801452E0(propertySource, (const char *)&keyV0);
-    entry->v1 = fn_801452E0(propertySource, (const char *)&keyV1);
+    entry->u0 = getPropertyFloat(propertySource, (const char *)&keyU0);
+    entry->u1 = getPropertyFloat(propertySource, (const char *)&keyU1);
+    entry->v0 = getPropertyFloat(propertySource, (const char *)&keyV0);
+    entry->v1 = getPropertyFloat(propertySource, (const char *)&keyV1);
 }
 
 #pragma push
