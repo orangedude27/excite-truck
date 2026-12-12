@@ -573,24 +573,24 @@ void appendEntryPairs(void* dst, void* srcList) {
  * below by the base entry count), otherwise, when only the single base entry
  * exists, the larger of the base entry count and the value at +0x10 of the given
  * entry; with more than one base entry, just the base entry count. */
-s32 getActiveEntryCount(void *entry) {
-    s32 value;
-    s32 best;
+/* Return the active entry count for a slot state: the forced minimum (or base count), else the larger of the base count and the slot's count when a single base entry exists. */ s32 getActiveEntryCount(void *slotState) {
+    s32 baseCount;
+    s32 count;
 
     if (gForcedEntryCount != 0) {
-        value = getRecordEntryCount();
-        best = (s32)gForcedEntryCount;
-        if (value > best) best = value;
-        return best;
+        baseCount = getRecordEntryCount();
+        count = (s32)gForcedEntryCount;
+        if (baseCount > count) count = baseCount;
+        return count;
     }
     if (hasSingleBaseEntry() != 0) {
-        value = getRecordEntryCount();
-        best = *(s32 *)((char *)entry + 0x10);
-        if (value > best) best = value;
+        baseCount = getRecordEntryCount();
+        count = *(s32 *)((char *)slotState + 0x10);
+        if (baseCount > count) count = baseCount;
     } else {
-        best = getRecordEntryCount();
+        count = getRecordEntryCount();
     }
-    return best;
+    return count;
 }
 #pragma pop
 extern void *getContestSlotEntry(s32);
