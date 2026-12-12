@@ -36,7 +36,7 @@ extern double lbl_80563938;
 
 #pragma push
 #pragma use_lmw_stmw off
-void *fn_8024C374(void *self, int freeSelf) {
+void *destroyFontObject(void *self, int freeSelf) {
     /* Release owned sub-objects and optionally free this object. */
     struct Obj {
         char pad0[0x18];
