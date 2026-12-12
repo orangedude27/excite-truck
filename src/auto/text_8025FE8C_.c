@@ -50,7 +50,7 @@ s32 fn_8025FE8C(void) {
 
 extern void fn_800167FC(s32);
 extern void *getEveRecord(s32);
-extern void *fn_8025007C(s32);
+extern void *constructChassisList(s32);
 extern s32 fn_8024DAE0(s32,s32,s32,void*,s32);
 extern void Abend_Panic(void *, ...);
 extern s32 lbl_8055C400;
@@ -126,7 +126,7 @@ extern u8 lbl_80345B40[];
 
     Handle* handle = 0;
     if (defaultChassis != 0) {
-        handle = (Handle*)fn_8025007C(1);
+        handle = (Handle*)constructChassisList(1);
         handle->vfunc_0c(defaultChassis, 1, 0);
     } else {
         Abend_Panic((void*)(base + 0x104));

@@ -2868,7 +2868,7 @@ extern "C" unsigned char lbl_8055F67C;
 extern "C" int fn_8027F958(int *, void *);
 extern "C" int fn_802812B4(int *, void *, int *, void *);
 extern "C" void fn_8027EEE4(int);
-extern "C" void *fn_8025007C(int);
+extern "C" void *constructChassisList(int);
 extern "C" int getCareerCompletedChassisCount(void);
 extern "C" int fn_800196F0(void);
 extern "C" void buildAndPlaySequenceBuffer(int, int, void *, int);
@@ -3000,7 +3000,7 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
             fn_8027EEE4(node2->state() + 1);
         }
         if (stateBytes[2] != 0) {
-            sequence = (Sequence *)fn_8025007C(1);
+            sequence = (Sequence *)constructChassisList(1);
             sequence->setup(getCareerCompletedChassisCount(), 1, 0);
             sequence->finish(0, fn_800196F0());
             buildAndPlaySequenceBuffer(0, 0, sequence, 0);
@@ -3063,7 +3063,7 @@ extern "C" void buildAndPlaySequenceBuffer(int oldPos, int newPos, void *srcSeq,
         sourceCount = 0;
     int total = getUnlockableCount();
     total += sourceCount;
-    Buffer *destination = (Buffer *)fn_8025007C(total);
+    Buffer *destination = (Buffer *)constructChassisList(total);
     if (srcSeq != 0) {
         int itemType;
         int sourceIndex = 0;

@@ -66,7 +66,7 @@ extern int getCareerCompletedChassisCount(void);
 extern int stricmp(const char *, const char *);
 extern char lbl_8055C794[8];
 void fn_8027DE68(void);
-extern void *fn_8025007C(int);
+extern void *constructChassisList(int);
 extern void fn_8027B94C(void);
 #pragma scheduling invalid_target
 void fn_8027D264(void) {
@@ -621,7 +621,7 @@ extern "C" void *createRecordCollection(int arg0)
   {
     cnt++;
   }
-  obj = (0, (Handle *) fn_8025007C(cnt));
+  obj = (0, (Handle *) constructChassisList(cnt));
   bit1Zero = !bit1;
   for (i = 0; i < getUnlockableCount(); i++)
   {
@@ -729,13 +729,13 @@ void fn_8027DED8(int arg0, void *arg1, float arg2) {
 }
 
 extern void *createRecordCollection(int);
-extern void *fn_8025007C(int);
+extern void *constructChassisList(int);
 extern int fn_8024DAE0(int, int, int, void *, int);
 extern char lbl_80347E30[];
 extern char lbl_80347E40[];
 #pragma cplusplus on
 /* Look up the "vehicle_map"/"default_vehicle" entry for the given record and pass it to fn_8024DAE0:
- * if present wrap the found vehicle id in a handle (fn_8025007C), otherwise build a default list (createRecordCollection). */
+ * if present wrap the found vehicle id in a handle (constructChassisList), otherwise build a default list (createRecordCollection). */
 /* Look up the "vehicle_map"/"default_vehicle" entry for a record and pass it on: if present wrap the found vehicle id in a handle, otherwise build a default record collection, then release the handle. */ extern "C" int resolveDefaultVehicle(int arg0, int arg1, int arg2, int arg3, int arg4) {
     extern void fn_800167FC(int);
     extern int getEveRecord(int);
@@ -800,7 +800,7 @@ extern char lbl_80347E40[];
     if (found == 0) {
         manager = createRecordCollection(0);
     } else {
-        manager = fn_8025007C(1);
+        manager = constructChassisList(1);
         ((Handle *)manager)->vfunc_0c(found, 1, 0);
     }
     int result = fn_8024DAE0(arg0, arg1, 0, manager, arg3);
@@ -1020,7 +1020,7 @@ int __repair_phase_bab1;
         z[1] = 0;
         z[2] = 0;
         fn_8001EFB0(z);
-        obj29 = fn_8025007C(2);
+        obj29 = constructChassisList(2);
         if ((flag29 == 0) && (cnt30 != 0))
         {
           ((void (*)(void *, int, int, int)) (*((void **) (((char *) (*((void **) obj29))) + 0xC))))(obj29, getUnlockableValue((char *) (info + 0x2C)), 1, 0);

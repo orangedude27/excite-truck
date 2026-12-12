@@ -86,7 +86,7 @@ extern void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2);
 extern s32 fn_8024EBE4(s32 self);
 extern s32 checkMenuActionAllowed(void);
 extern s32 updateEntryInfo(void);
-extern void *fn_8025007C(s32 count);
+extern void *constructChassisList(s32 count);
 #pragma push
 #pragma cplusplus on
 #pragma scheduling 603
@@ -242,7 +242,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.info2[2] = fn_80128314(1);
             m.info2[3] = fn_80265D58();
             rec = (u8 *)findRecordByName((s32)(m.screen + 0x60), 0);
-            list = (void **)fn_8025007C(*(s32 *)(rec + 0x98));
+            list = (void **)constructChassisList(*(s32 *)(rec + 0x98));
             for (i = 0; i < *(s32 *)(rec + 0x98); i++) {
                 ((ObjV *)list)->v3(m.screen + 0x60, 1, 0);
             }
@@ -1327,7 +1327,7 @@ extern "C" void *fn_8024FFF8(void *object, s32 deleteFlag) {
 
 #pragma push
 #pragma small_data on
-void *fn_8025007C(s32 count) {
+void *constructChassisList(s32 count) {
     void *list;
     void *elements;
     /* Allocate and initialize a chassis list: object storage, per-chassis entries, and event path subobject. */
@@ -2825,7 +2825,7 @@ s32 fn_80252238(void *object, s32 inputCode) {
 // ChassisList's deleting destructor (vtable lbl_80344384 slot 0, allocation tag "ChassisList").
 // Releases the chassis record array and, when deleteFlags > 0, the list object itself.
 void *fn_802522A8(void *arg0, s32 deleteFlags) {
-    // ChassisList, 0x20 bytes; built by fn_8025007C().
+    // ChassisList, 0x20 bytes; built by constructChassisList().
     struct ChassisList {
         void *vptr;       // +0x00 vtable lbl_80344384
         void *records;    // +0x04 chassis records, 0x48 bytes each
