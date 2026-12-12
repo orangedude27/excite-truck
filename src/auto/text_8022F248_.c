@@ -90,7 +90,7 @@ float getFrameDeltaTime(void);
 void mat33SetRotationY();
 void fn_80015E30(void *, float);
 void mat33Mul(void *, void *, void *);
-void fn_80015AA0(void *, float);
+void mat33SetRotationZ(void *, float);
 char *stricmp(const char *, const char *);
 void Abend_Panic();
 extern char lbl_80340350[];
@@ -573,7 +573,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     mat33SetRotationY(arg0, yaw);
     fn_80015E30(stepMatrix, pitch);
     mat33Mul(arg0, arg0, stepMatrix);
-    fn_80015AA0(stepMatrix, roll);
+    mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(arg0, arg0, stepMatrix);
 }
 void fn_8022FF90(void *quad) {

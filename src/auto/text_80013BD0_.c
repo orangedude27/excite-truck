@@ -1322,7 +1322,7 @@ void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
   DrawList_RestoreNormalMode();
 }
 #pragma pop
-void fn_80015AA0(void *, f32);
+void mat33SetRotationZ(void *, f32);
 void mat33SetRotationY(void *, f32);
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
@@ -1338,7 +1338,7 @@ void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
     mat33SetRotationY(outMatrix, yaw);
     fn_80015E30(stepMatrix, pitch);
     mat33Mul(outMatrix, stepMatrix, outMatrix);
-    fn_80015AA0(stepMatrix, roll);
+    mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(outMatrix, stepMatrix, outMatrix);
 }
 extern void drawEntryText(void);
@@ -1351,7 +1351,7 @@ extern f64 sin(f32);
 #pragma scheduling on
 /* Build the Z-axis (roll) step matrix used by buildEulerRotationMatrix: a column-major 3x3
  * rotation [c -s 0; s c 0; 0 0 1] with c = cos(angle), s = sin(angle). */
-void fn_80015AA0(void *outMatrix, f32 angle) {
+void mat33SetRotationZ(void *outMatrix, f32 angle) {
     f32 one;
     f32 negSine;
     f32 zero;
