@@ -1280,11 +1280,11 @@ int fn_801EAB2C(void);
 int fn_801EAB80(void *, int);
 int fn_80297988(void *);
 int memset(void *, int, unsigned int);
-extern char lbl_8033A5E8[];
+extern char gWorldObjectVTable[];
 /* Initialize the object: set up base state, assign its vtable, clear the data block, and run final setup. */
 void *initWorldObject(void *object, int param) {
     fn_801EAB2C();
-    *(int **)object = (int *)lbl_8033A5E8;
+    *(int **)object = (int *)gWorldObjectVTable;
     fn_801EAB80(object, param);
     memset((char *)object + 0x3C, 0, 0x44);
     *(int *)((char *)object + 0x80) = 0;
