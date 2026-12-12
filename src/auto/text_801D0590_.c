@@ -94,13 +94,12 @@ extern "C" void fn_801D0650(void *arg0) {
         i++;
     }
 }
-#pragma cplusplus reset
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void notifySolidListeners(void *listener) {
-    /* Call virtual slot 1 on every listener in the first dispatch list (sDispatchList). */
-    struct Dummy {
+extern "C" void notifySolidListeners(void *solid) {
+    /* Dispatch virtual slot 1 to every listener in the first dispatch list (sDispatchList). */
+    struct Listener {
         virtual void f0();
         virtual void f1(void *);
     };
@@ -110,14 +109,13 @@ extern "C" void notifySolidListeners(void *listener) {
     offset = 0;
     while (i < sDispatchList[0].count) {
         void *obj = *(void **)((char *)sDispatchList[0].items + offset);
-        ((Dummy *)obj)->f1(listener);
+        ((Listener *)obj)->f1(solid);
         offset += 4;
         i++;
     }
 }
 #pragma pop
 #pragma cplusplus reset
-#pragma cplusplus on
 /* Notify every listener in the first listener list (sDispatchList) that a
  * truck's soevent is running: for each entry's dispatch sub-object, call the
  * virtual at slot 2 with the soevent instance, the truck's slot in the
