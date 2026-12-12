@@ -424,19 +424,19 @@ void *allocMixerVolumeHandle(int name) {
 #pragma push
 #pragma inline_depth(0)
 #pragma scheduling invalid_target
-/* Releases a volume handle: frees its slot (dropping free slots from the end
- * of the table), recomputes the master volume and clears the caller's pointer
- * so releasing it twice does nothing. */
-/* Release a mixer volume handle: free its table slot, drop unused slots from the end, recompute the effective master volume, and null the caller's pointer so double-release is a no-op. */ void releaseMixerVolumeHandle(void **handle) {
-    if (*handle != 0) {
-        ((struct MixerVolumeHandle *)*handle)->name = 0;
+/* Release a mixer volume handle: free its table slot, drop unused slots from the
+ * end of the table, recompute the effective master volume, and null the caller's
+ * pointer so releasing it twice does nothing. */
+void releaseMixerVolumeHandle(void **handlePtr) {
+    if (*handlePtr != 0) {
+        ((struct MixerVolumeHandle *)*handlePtr)->name = 0;
         while (MIXER_VOLUME_HANDLE_COUNT > 0) {
             if (MIXER_VOLUME_HANDLES[MIXER_VOLUME_HANDLE_COUNT - 1].name != 0)
                 break;
             MIXER_VOLUME_HANDLE_COUNT = MIXER_VOLUME_HANDLE_COUNT - 1;
         }
         ((void (*)(void))UpdateMasterVolume)();
-        *handle = 0;
+        *handlePtr = 0;
     }
 }
 #pragma scheduling on
