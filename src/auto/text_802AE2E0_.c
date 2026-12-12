@@ -6,7 +6,7 @@ extern int getQuietValueFile(void *);
 extern int valueFileObjectList[3];
 typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists802AE328;
 extern char lbl_80349FF0[];
-extern u8 lbl_8055F958;
+extern u8 valueFileListInitialized;
 extern u8 lbl_8055F959;
 #pragma push
 #pragma scheduling invalid_target
@@ -30,7 +30,7 @@ void fn_802AE328(void) {
     fn_802AE2E0(lists->a);
     fn_802AE2E0(lists->b);
     fn_802AE2E0(lists->c);
-    lbl_8055F958 = 1;
+    valueFileListInitialized = 1;
 }
 
 #pragma push
@@ -38,7 +38,7 @@ void fn_802AE328(void) {
 void fn_802AE374(void) {
     /* Reset the global object list on subsystem startup: mark it uninitialized,
      * raise its reset flag and clear the recorded entry count. */
-    lbl_8055F958 = 0;
+    valueFileListInitialized = 0;
     lbl_8055F959 = 1;
     valueFileObjectList[1] = 0;
 }
@@ -54,13 +54,13 @@ void releaseTrackedValueFiles(void) {
         index += 1;
     }
     valueFileObjectList[1] = 0;
-    lbl_8055F958 = 0;
+    valueFileListInitialized = 0;
     lbl_8055F959 = 0;
 }
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" u8 lbl_8055F958;
+extern "C" u8 valueFileListInitialized;
 extern "C" int valueFileObjectList[3];
 extern "C" void fn_802AE328(void);
 #pragma scheduling invalid_target
@@ -80,7 +80,7 @@ extern "C" int findParamObject(void *query) {
     register int index;
     Handler *handler;
 
-    if (lbl_8055F958 == 0)
+    if (valueFileListInitialized == 0)
         fn_802AE328();
     index = 0;
     offset = 0;
@@ -98,13 +98,13 @@ extern "C" int findParamObject(void *query) {
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
 #pragma pop
-extern u8 lbl_8055F958;
+extern u8 valueFileListInitialized;
 extern u8 lbl_8055F959;
 extern void fn_802AE328(void);
 #pragma scheduling invalid_target
 /* Return the entry at the given index from the global object list, initializing the list on first use. */
 s32 getSceneObjectByIndex(s32 index) {
-#define objectListInitialized lbl_8055F958
+#define objectListInitialized valueFileListInitialized
 #define objectList valueFileObjectList
 #define InitObjectList fn_802AE328
     if ((s32)objectListInitialized == 0)
