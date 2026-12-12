@@ -2990,28 +2990,33 @@ struct TutorialValueEntry {
     if (valueTable != 0)
         releaseValueFile(valueTable);
 }
-/* Destroy all owned objects in the list and reset its count. */
-extern "C" void releaseTutorialValueEntries(void *list) {
-    struct Object {
-        virtual void method(s32);
+/* Release the value objects that buildTutorialValueEntries stored in this object's
+ * entry table: hand each non-null value to the first virtual method of its class
+ * with the release flag 1, then reset the entry count. */
+extern "C" void releaseTutorialValueEntries(void *state) {
+    struct ValueObject {
+        virtual void release(s32 flag);
     };
+    TutorialEntriesState *self = (TutorialEntriesState *)state;
+    TutorialValueEntry *entry;
     s32 offset;
     s32 index;
     void *object;
 
     offset = 0;
     index = 0;
-    while (index < *(s32 *)((char *)list + 0x38)) {
-        object = *(void **)((char *)(*(s32 *)((char *)list + 0x34)) + offset + 4);
+    while (index < self->entryCount) {
+        entry = (TutorialValueEntry *)((char *)self->entries + offset);
+        object = (void *)entry->value;
         if (object != 0) {
             if (object != 0) {
-                ((Object *)object)->method(1);
+                ((ValueObject *)object)->release(1);
             }
         }
         offset += 8;
         index += 1;
     }
-    *(s32 *)((char *)list + 0x38) = 0;
+    self->entryCount = 0;
 }
 #pragma cplusplus off
 /* Default predicate for this path/route object: it has no state to test,
