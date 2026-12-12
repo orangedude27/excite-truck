@@ -45,7 +45,7 @@ extern float PSVECDotProduct();
 #pragma pool_strings off
 #pragma optimize_for_size on
 #pragma scheduling invalid_target
-extern "C" void fn_80259148(void) {
+extern "C" void registerAchievementSounds(void) {
     /* Register the achievement sound effects in the global sound bank. */
     class Obj {
     public:
@@ -882,7 +882,7 @@ void fn_8025A204(void) {
     char *dst;
     char * volatile text;
     register int zero = 0;
-    ((void (*)(void))fn_80259148)();
+    ((void (*)(void))registerAchievementSounds)();
     base = lbl_80563AE4;
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
@@ -995,7 +995,7 @@ void fn_8025A50C(void) {
     char *dst;
     char * volatile text;
     register int zero = 0;
-    ((void (*)(void))fn_80259148)();
+    ((void (*)(void))registerAchievementSounds)();
     base = lbl_80563AE4;
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
