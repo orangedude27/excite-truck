@@ -570,15 +570,12 @@ return_true:
     return 1;
 }
 #pragma dont_inline reset
-/* Stats_nameMatches: return 1 if two stat record names match case-insensitively or if either name is the "*" wildcard (sStatWildcardName). */
+/* Return 1 if two stat record names match case-insensitively, or if either is the "*" wildcard. */
 s32 statsNameMatches(const char *nameA, const char *nameB) {
-#define sWildcardName sStatWildcardName
-    s32 isMatch = 0;
-    if (stricmp(nameA, nameB) == 0 || stricmp(nameA, &sWildcardName) == 0 || stricmp(nameB, &sWildcardName) == 0) {
-        isMatch = 1;
-    }
+    s32 isMatch = (stricmp(nameA, nameB) == 0 ||
+                   stricmp(nameA, &sStatWildcardName) == 0 ||
+                   stricmp(nameB, &sStatWildcardName) == 0);
     return isMatch;
-#undef sWildcardName
 }
 #pragma dont_inline on
 /* Stats_recordMatches: return 1 if the stat record's key equals key and its name matches name (case-insensitive or "*" wildcard, see Stats_nameMatches). */
