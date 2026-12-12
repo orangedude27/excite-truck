@@ -105,7 +105,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void fn_80299A88(void *, void *, unsigned int, float);
     extern "C" char lbl_803494D0[];
     extern "C" void updateRingFires(void*);
-    extern "C" void fn_8029A17C(void* = 0);
+    extern "C" void refreshVehicleShadow(void* = 0);
   extern void* gRingFireEffects;
   extern void* gTorchFireEffect;
   extern void* lbl_8055F7C8;
@@ -337,7 +337,7 @@ extern "C" void fn_80298160(void) {
         if (lbl_8055F7C4 != 0) fn_80299544(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
         if (gRingFireEffects != 0) updateRingFires(gRingFireEffects);
-        if (gVehicleShadowState != 0) fn_8029A17C(gVehicleShadowState);
+        if (gVehicleShadowState != 0) refreshVehicleShadow(gVehicleShadowState);
     }
 }
 
@@ -1401,7 +1401,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
     }
 }
 /* The 0x44-byte shadow record shared by the functions below (fn_8029A114,
- * fn_8029A17C, updateVehicleShadow, attachVehicleShadow, updateShadowFromCar):
+ * refreshVehicleShadow, updateVehicleShadow, attachVehicleShadow, updateShadowFromCar):
  *   +0x00 9 floats  the vehicle's 3x3 orientation, copied from its object record
  *   +0x24 3 floats  the object record's translation (transformShadowAnchor's a[9..11])
  *   +0x30 3 floats  anchor point: the model's bounding-box min corner (a[12..14])
@@ -1439,7 +1439,7 @@ extern "C" void updateShadowFromCar(void*, void*);
 /* If this object has a valid slot index, validate the slot is active and, when
  * it matches the target object for arg0+0x3C, apply/update via updateShadowFromCar;
  * otherwise clear the slot index to -1. */
-extern "C" void fn_8029A17C(void* arg0) {
+extern "C" void refreshVehicleShadow(void* arg0) {
     int slotIndex = *(int*)((char*)arg0 + 0x40);
     if (slotIndex != -1) {
         if (*((unsigned char*)gTexPatternSlots + slotIndex * 0x2C + 0x28) != 0) {
