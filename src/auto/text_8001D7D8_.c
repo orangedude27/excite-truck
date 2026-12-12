@@ -8,7 +8,7 @@ int __AXGetStackHead(int index) {
 }
 
 int strcmp(const char *, const char *);
-/* Look up a grade name ("S", "A", "B", "C", "D") in the name table and return its
+/* Look up a grade name ("S", "A", "B", "C", "D") in gradeNames and return its
    0-based index, or -1 when the name is not one of the five grades. */
 int getGradeIndex(char *gradeName) {
 #pragma scheduling invalid_target
