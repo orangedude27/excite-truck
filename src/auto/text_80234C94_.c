@@ -261,7 +261,7 @@ extern int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
 extern void releaseArtSet(void *);
 #pragma scheduling invalid_target
-void fn_8023509C(void) {
+void checkArtListNotStarted(void) {
     /* Abort with "gArt started twice" if the art-resource tracking list is
      * already non-empty, i.e. gArt was initialized more than once. */
     #define ART_TRACKER sArtList

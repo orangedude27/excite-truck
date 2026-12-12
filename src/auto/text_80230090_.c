@@ -39,7 +39,7 @@ void initUIRenderer(void) {
     extern void pushUIContext(void);
     extern void initTextFontTracker(void);
     extern void initBackgroundQuad(void);
-    extern void fn_8023509C(void);
+    extern void checkArtListNotStarted(void);
     extern void fn_802365D8(void);
     extern void fn_80236728(void);
     f32 transform[12];
@@ -50,7 +50,7 @@ void initUIRenderer(void) {
     transform[6]=lbl_80563614; transform[7]=lbl_80563614; transform[8]=lbl_80563610;
     transform[9]=lbl_80563614; transform[10]=lbl_80563614; transform[11]=lbl_80563614;
     sUIContext=uiContextNewFromTransform(transform,lbl_80563610);
-    pushUIContext(); initTextFontTracker(); initBackgroundQuad(); fn_8023509C();
+    pushUIContext(); initTextFontTracker(); initBackgroundQuad(); checkArtListNotStarted();
     fn_802365D8(); fn_80236728();
 }
 
