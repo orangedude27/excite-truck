@@ -28,7 +28,7 @@ extern char gPopupTable[];
 extern void releaseTextureRef(void);
 extern void releaseMixerVolumeHandle(void *);
 extern void releaseValueFile(void);
-extern int gSoundStartTimeHi, lbl_8055ADF4, gPopupId;
+extern int gSoundStartTimeHi, gSoundStartTimeLo, gPopupId;
 extern float gDefaultEffectsVolume;
 extern void *memcpy(void *, const void *, unsigned int);
 extern unsigned long long KERNEL_GetTimeUs(int);
@@ -191,7 +191,7 @@ extern "C" void drawPopupExtras(int arg0) {
         gPopupId = popupId;
         gPopupsSeen = seenBits | (1 << popupId);
         start = KERNEL_GetTimeUs(seenBits); /* time in us; the argument is left over */
-        lbl_8055ADF4 = (int)start;
+        gSoundStartTimeLo = (int)start;
         gSoundStartTimeHi = (int)(start >> 32);
         if (gPopupSound != 0 && playSound != 0) {
             volume = gDefaultEffectsVolume;
@@ -221,7 +221,7 @@ void closePopup(void) {
     gPopupId = 0;
     gPopupsSeen |= 1;
     result = ((unsigned long long (*)(void))KERNEL_GetTimeUs)();
-    lbl_8055ADF4 = (unsigned int)result;
+    gSoundStartTimeLo = (unsigned int)result;
     gSoundStartTimeHi = result >> 32;
 }
 #pragma dont_inline off
@@ -333,7 +333,7 @@ extern "C" void fn_801DEC18(void) {
     }
     gPopupSoundIndex = 0;
     gPopupId = 0;
-    lbl_8055ADF4 = -1;
+    gSoundStartTimeLo = -1;
     gSoundStartTimeHi = -1;
     for (unsigned int k = 0; k < 9; k++)
         loadPopupResources(k);
@@ -444,7 +444,7 @@ void updatePopupSoundState(void) {
     extern int gPopupId;
     extern int gMixerVolumeHandle;
     extern int gSoundStartTimeHi;
-    extern int lbl_8055ADF4;
+    extern int gSoundStartTimeLo;
     extern float lbl_80562BE8;
     extern float gDefaultEffectsVolume;
     extern void __AXDSPInitCallback_801769E0(void);
@@ -452,7 +452,7 @@ void updatePopupSoundState(void) {
     extern int setSoundGroupVolume(int, float);
 #define sMixerVolumeHandle gMixerVolumeHandle
 #define sSoundDelayLo      gSoundStartTimeHi
-#define sSoundDelayHi      lbl_8055ADF4
+#define sSoundDelayHi      gSoundStartTimeLo
 #define sPopupVolume       lbl_80562BE8
 
     if (gPopupId != 0) {
@@ -476,7 +476,7 @@ extern int gPopupId;
 extern int gPopupsSeen;
 extern int gMixerVolumeHandle;
 extern int gSoundStartTimeHi;
-extern int lbl_8055ADF4;
+extern int gSoundStartTimeLo;
 extern int gPopupQueueIndex;
 extern float lbl_80562BE8;
 extern float gDefaultEffectsVolume;
