@@ -24,7 +24,7 @@ extern char lbl_8041D4FC[];       /* global-object registry node for the wchar_t
 extern void __register_global_object(void *, void (*)(void), void *);
 
 /* Lazily construct and register the global TagProcessorBase singletons. */
-void initGlobalTagProcessors(void) {
+/* Lazily construct and register the global TagProcessorBase singletons for char and wchar_t (one-time, guarded). */ void initGlobalTagProcessors(void) {
     /* Lazily construct and register the global TagProcessorBase singletons. */
     if ((s8)gTagProcessorCharReady == 0) {
         fn_8010C7DC(gTagProcessorChar);
