@@ -579,17 +579,18 @@ extern "C" void fn_80298A48(void) {
 }
 
 extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
-    /* Destructor-like cleanup: destroy owned object at +8, release resource at +4,
-       free header-buffer at +0 (stored as ptr-0x10), and optionally free self. */
+    /* Deleting destructor of the note-track effect system (gEffectSystem): release the FX
+       sequence at +8, the engine-fire particle effect at +4 and the per-track entry table at
+       +0 (whose data sits 0x10 past the array-block header), then free the object itself. */
     if (self != 0) {
-        void **fields = (void **)self;
-        if (fields[2] != 0) {
-            ((void (*)(void *))destroyFlipBookHolder)(fields[2]);
-            fields[2] = 0;
+        void **owned = (void **)self;
+        if (owned[2] != 0) {
+            ((void (*)(void *))destroyFlipBookHolder)(owned[2]);
+            owned[2] = 0;
         }
-        fn_8028E398(fields[1]);
-        if (fields[0] != 0) freeNewArrayBlock((int)fields[0] - 0x10);
-        fields[0] = 0;
+        fn_8028E398(owned[1]);
+        if (owned[0] != 0) freeNewArrayBlock((int)owned[0] - 0x10);
+        owned[0] = 0;
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
