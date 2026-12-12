@@ -31,7 +31,7 @@ extern void Abend_Panic(const char *, ...);
 
 /* The ground descriptor block gGroundDesc points at (0x34 bytes).  It comes
  * from the "track.gnd" resource, byte-swapped and rebased by byteswapGroundResource, or
- * is built procedurally by fn_801DCA60 (which leaves the tile tables empty,
+ * is built procedurally by buildProceduralGround (which leaves the tile tables empty,
  * so only the flat heightmap at lbl_80446F08 is used). */
 typedef struct GroundDesc {
     /* 0x00 */ float offsetX;   /* world X added before scaling to grid cells */
@@ -510,7 +510,7 @@ extern double mslSqrt(double);
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_propagation off
-int fn_801DCA60(void)
+int buildProceduralGround(void)
 {
   float *object;
   float pi;
@@ -626,7 +626,7 @@ void initGroundData(int arg0) {
         Abend_Log(sLoadGroundLogMsg, gGroundDesc = loadTrackGround());
         gGroundCleanupCallback = (void (*)(int))fn_801DCA5C;
     } else {
-        gGroundDesc = fn_801DCA60();
+        gGroundDesc = buildProceduralGround();
         gGroundCleanupCallback = (void (*)(int))fn_801DCD24;
     }
     gGroundActive = 1;
@@ -1043,7 +1043,7 @@ extern "C" void queueGroundLayerInfluence(float *value, int flag, float x, float
 #pragma pop
 
 extern int loadTrackGround(void);
-extern int fn_801DCA60(void);
+extern int buildProceduralGround(void);
 /* For each queued 0x20-byte slot, recompute the caller's value as its base height plus the three stored layer weights times the live terrainWeights of their layers, and store it through the slot's value pointer. */ void flushPendingGroundEntries(void) {
     /* Write out computed float values for each 0x20-byte entry by combining a base
        value with three indexed terms from terrainWeights. */
