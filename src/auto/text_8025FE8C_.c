@@ -481,7 +481,7 @@ extern s32 releaseArtSet(s32, s32 *);
 /* --- one item row of the challenge-difficulty selector ------------------- */
 /* 0x28 bytes, allocated by Selector_buildWidgetLists with the vtable named below; the group
    rows (SelectorGroupRow, above) have the same shape plus their group number
-   at 0x20.  Slot 0x8 of both vtables is the destructor SelectorGroupRow_deletingDestructor/fn_802608D4,
+   at 0x20.  Slot 0x8 of both vtables is the destructor SelectorGroupRow_deletingDestructor/SelectorItem_deletingDestructor,
    which the screen's cleanup loop calls as destroy(1). */
 typedef struct {
     void *vtable;      /* 0x00 the vtable above */
@@ -502,7 +502,7 @@ typedef struct {
  * vtable, which the screen's cleanup loop calls as destroy(1).  It drops the
  * two resources the row was built with (the gArt animation and the gText font)
  * and then frees the row itself when the delete flag is set. */
-void *fn_802608D4(SelectorItem *item, s32 deleteFlag) {
+void *SelectorItem_deletingDestructor(SelectorItem *item, s32 deleteFlag) {
     if (item != 0) {
         *(void **)item = &SELECTOR_ITEM_VTABLE;
         /* releaseArtSet only reads its first argument; the vtable is what the
