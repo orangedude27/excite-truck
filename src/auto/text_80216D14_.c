@@ -1431,21 +1431,22 @@ void UiGroup_EnableSoundGroup(void *group, int bitIndex) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Invoke a two-argument method (vslot 8) on each child object whose flag bits match the mask for the given index. */
-extern "C" void dispatchUiGroupSound(void *container, int index, int arg2, int arg3, int arg4) {
-    class Obj {
+/* Send a sound event to every widget of a UI menu group whose sound mask has the
+ * bit for the given group id: call the widget's sound method with (soundId, arg). */
+extern "C" void dispatchUiGroupSound(void *group, int groupId, int soundId, int soundArg, int unused) {
+    class SoundWidget {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5();
-        virtual void v8(int, int);
+        virtual void playSound(int, int);
     };
-    int mask = UIGroupIdToMask(index);
-    void **cursor = (void **)container;
+    int mask = UIGroupIdToMask(groupId);
+    void **cursor = (void **)group;
     int i = 0;
-    for (; i < *(int *)((char *)container + 0x430); cursor++, i++) {
-        void *obj = *(void **)((char *)cursor + 0x30);
-        if (mask & *(int *)((char *)obj + 0x238)) {
-            ((Obj *)obj)->v8(arg2, arg3);
+    for (; i < *(int *)((char *)group + 0x430); cursor++, i++) {
+        void *widget = *(void **)((char *)cursor + 0x30);
+        if (mask & *(int *)((char *)widget + 0x238)) {
+            ((SoundWidget *)widget)->playSound(soundId, soundArg);
         }
     }
 }
