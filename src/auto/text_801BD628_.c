@@ -93,20 +93,20 @@ void massListElementCtor(void) {
  * the data, while the cx and a lists are plain buffers.  Clears the mass list
  * pointer, the slot index and the pool capacity. */
 void destroyVehiclePools(void) {
-    if (massList != 0) {
-        Mem_Free(massList - 0x10);
+    if (lbl_8055E794 != 0) { /* massList */
+        freeNewArrayBlock(lbl_8055E794 - 0x10);
     }
-    if (csList != 0) {
-        Mem_Free(csList - 0x10);
+    if (lbl_8055E798 != 0) { /* csList */
+        freeNewArrayBlock(lbl_8055E798 - 0x10);
     }
-    if (ccList != 0) {
-        Mem_Free(ccList - 0x10);
+    if (lbl_8055E79C != 0) { /* ccList */
+        freeNewArrayBlock(lbl_8055E79C - 0x10);
     }
-    Mem_Free(cxList);
-    Mem_Free(aList);
-    massList = 0;
-    poolIndex = 0;
-    poolCapacity = 0;
+    freeNewArrayBlock(lbl_8055E7A4); /* cxList */
+    freeNewArrayBlock(lbl_8055E7A0); /* aList */
+    lbl_8055E794 = 0; /* massList */
+    lbl_8055E78C = 0; /* poolIndex */
+    lbl_8055E790 = 0; /* poolCapacity */
 }
 
 extern void *memset(void *, int, unsigned long);
