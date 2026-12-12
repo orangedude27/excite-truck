@@ -8,7 +8,7 @@ extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
 extern int disableActiveWindowGroup(int);
 extern void *lbl_803430E8[];
-extern void *lbl_8055F244;
+extern void *gSaveInterface;
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
 extern int releaseImageArt(void *);
@@ -35,9 +35,9 @@ int fn_802451DC(void *object, int deleteFlag) {
 
 /* Destructor/teardown helper for the global menu/status object: clear the global instance pointer and optionally delete the object when deleteFlag > 0. */
 int fn_8024521C(void *object, int deleteFlag) {
-    extern void *lbl_8055F244;
+    extern void *gSaveInterface;
     if (object != 0) {
-        lbl_8055F244 = 0;
+        gSaveInterface = 0;
         if (deleteFlag > 0) {
             fn_80128668(object);
         }
@@ -716,9 +716,9 @@ void syncActiveWindowGroups(void) {
     int zeroValue;
 
     zeroValue = 0;
-    *((char *)lbl_8055F244 + 0x1E) = (char)zeroValue;
+    *((char *)gSaveInterface + 0x1E) = (char)zeroValue;
     index = 0;
-    activeCount = *(int *)((char *)*(void **)((char *)lbl_8055F244 + 0x20) + 0x14);
+    activeCount = *(int *)((char *)*(void **)((char *)gSaveInterface + 0x20) + 0x14);
     while (index < activeCount) {
         showActiveWindowGroup(index);
         index++;
@@ -728,7 +728,7 @@ void syncActiveWindowGroups(void) {
         hideActiveWindowGroup(activeCount);
         activeCount++;
     }
-    setActiveWindowMenuIndex(*(int *)((char *)*(void **)((char *)lbl_8055F244 + 0x20) + 0x10));
+    setActiveWindowMenuIndex(*(int *)((char *)*(void **)((char *)gSaveInterface + 0x20) + 0x10));
 }
 
 extern int ArtSetGet(void *);

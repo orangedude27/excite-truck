@@ -17,9 +17,9 @@ typedef struct SaveInterface {
     s32 slotCount;
 } SaveInterface;
 
-extern volatile SaveInterface* lbl_8055F244;
+extern volatile SaveInterface* gSaveInterface;
 extern s32 lbl_804988B0[];
-#define gActiveSaveInterface lbl_8055F244
+#define gActiveSaveInterface gSaveInterface
 #define gNandSaveInterfaceObj lbl_804988B0
 #ifndef NULL
 #define NULL ((void*)0)

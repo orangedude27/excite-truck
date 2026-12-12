@@ -7,7 +7,7 @@ extern char lbl_80342FD0[];
 extern char lbl_80342FEC[];
 extern float lbl_80563830;
 extern unsigned int lbl_8055F240;
-extern void *lbl_8055F244;
+extern void *gSaveInterface;
 extern void fn_8000D838(void *);
 extern void fn_8024521C(void);
 extern void __register_global_object(void *, void *, void *);
@@ -30,7 +30,7 @@ void fn_8024512C(void) {
     *(int *)(obj + 0xC) = 0;
     *(int *)(obj + 0x10) = 0;
     *(int *)(obj + 0x14) = 0;
-    lbl_8055F244 = obj;
+    gSaveInterface = obj;
     *(char *)(obj + 0x1C) = 0;
     *(char *)(obj + 0x1D) = 0;
     *(int *)(obj + 0x20) = 0;
