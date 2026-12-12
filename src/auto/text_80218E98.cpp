@@ -10671,7 +10671,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8022A0CC(void *self, 
  * initSpinningModelWidget (vtable lbl_8033DCF8): restore the object's own vtable, release
  * the mrModel instance it holds at +0x04, and free the object itself when
  * deletingFlag > 0. */
-extern "C" void *fn_8022A124(void *self, s32 deletingFlag) {
+extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
     /* the model view allocated by initSpinningModelWidget, owned by its widget at +0x268 */
     struct ModelView {
         void *vtable;   /* +0x00 */
