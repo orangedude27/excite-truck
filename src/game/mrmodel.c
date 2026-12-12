@@ -541,7 +541,7 @@ extern int lbl_8034B1F0[];
 #pragma small_data off
 #pragma scheduling invalid_target
 /* Resolve a texture-only element's "zonly.tex" reference into a model texture node handle and store it in the element's node slot. */
-void fn_802C5C40(int *element, int slot, int sourceItems) {
+void MRModel_LinkTextureNode(int *element, int slot, int sourceItems) {
     int baseId = *element;
     int textureHandle = RegisterTextureByName(lbl_8034B1F0, 0);
     int *sourceTexNode = *(int **)((char *)sourceItems + slot * 4 + 0x14);
@@ -1419,7 +1419,7 @@ int fn_802C6DC4(int arg0, int arg1, int arg2, int arg3) {
                     void **items = *(void ***)(sub + 4);
                     void *item = *(void **)((char *)items + arg2);
                     if (*(u32 *)item == 7) {
-                        fn_802C5C40((int *)item, *(int *)(empty + 8), *(int *)items);
+                        MRModel_LinkTextureNode((int *)item, *(int *)(empty + 8), *(int *)items);
                     } else {
                         registerItemTexture(item, *(int *)(empty + 8), temp, arg3);
                     }
