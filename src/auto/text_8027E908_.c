@@ -2556,7 +2556,7 @@ void *destroyUiListState(void *object, int shouldFree) {
 }
 
 #pragma cplusplus on
-extern "C" int fn_802839D0(void) {
+extern "C" int activateSelectedEbiEntry(void) {
     /* If the active UI/context object is valid, invoke its vtable slots at
      * +0x24 (next) and +0x20 (get, with selectedEbiEntry as arg), then pass the
      * results to fn_8025C204(result, value). Otherwise fall back to suppressUiKeySound. */
