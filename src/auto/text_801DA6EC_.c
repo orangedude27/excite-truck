@@ -23,7 +23,7 @@ struct PathManClientData {
 extern void *fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
 extern int lbl_80339288[];
-extern float fn_801DA6B8(int);
+extern float getPathEndTime(int);
 extern void *operatorNew(int, void *);
 extern void registerManager(void *);
 extern int sNw4rEffectVTable[];
@@ -226,7 +226,7 @@ float fn_801DABD4(void *arg0) {
     int i;
 
     for (i = 0; i < *(int *)((char *)arg0 + 8); i++) {
-        float value = fn_801DA6B8(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[i] + 0x28));
+        float value = getPathEndTime(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[i] + 0x28));
         max = (max > value) ? max : value;
     }
     return max;

@@ -377,7 +377,7 @@ int fn_801DA688(void *player) {
 }
 
 extern float sMinTimeSpan;
-float fn_801DA6B8(void *player) {
+float getPathEndTime(void *player) {
     /* Return the time held in the final keyframe (8 floats per keyframe) of the
      * player's path, or 0.0 when it has no path. */
     void *path = *(void **)((char *)player + 4);
