@@ -20,7 +20,7 @@ extern void fn_80013EDC(void *, void *, s32, char *, char *, f32, f32, f32);
 extern void drawEntryText(void);
 extern u8 lbl_80558BBC[6];
 extern u8 lbl_802FCDB4[];
-extern void fn_80015E30(void *, f32);
+extern void mat33SetRotationX(void *, f32);
 extern void mat33Mul(void *, void *, void *);
 extern f64 cos(void);
 extern f64 sin(f32);
@@ -1336,7 +1336,7 @@ void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
     f32 pitch = angles->x;
     f32 roll = angles->z;
     mat33SetRotationY(outMatrix, yaw);
-    fn_80015E30(stepMatrix, pitch);
+    mat33SetRotationX(stepMatrix, pitch);
     mat33Mul(outMatrix, stepMatrix, outMatrix);
     mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(outMatrix, stepMatrix, outMatrix);
@@ -1344,7 +1344,7 @@ void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
 extern void drawEntryText(void);
 extern u8 lbl_80558BBC[];
 extern u8 lbl_802FCDB4[];
-extern void fn_80015E30(void *, f32);
+extern void mat33SetRotationX(void *, f32);
 extern void mat33Mul(void *, void *, void *);
 extern f64 cos(void);
 extern f64 sin(f32);
@@ -1412,7 +1412,7 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
 #pragma scheduling on
 /* Build the X-axis (pitch) step matrix used by buildEulerRotationMatrix: a column-major
  * 3x3 rotation [1 0 0; 0 c -s; 0 s c] with c = cos(angle), s = sin(angle). */
-void fn_80015E30(void *outMatrix, f32 angle) {
+void mat33SetRotationX(void *outMatrix, f32 angle) {
     f32 negSine;
     f32 zero;
     f32 one;

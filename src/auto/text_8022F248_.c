@@ -88,7 +88,7 @@ extern float lbl_8056360C;
 void updateOverlayQuadWander();
 float getFrameDeltaTime(void);
 void mat33SetRotationY();
-void fn_80015E30(void *, float);
+void mat33SetRotationX(void *, float);
 void mat33Mul(void *, void *, void *);
 void mat33SetRotationZ(void *, float);
 char *stricmp(const char *, const char *);
@@ -571,7 +571,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     f32 pitch = angles->x;
     f32 roll = angles->z;
     mat33SetRotationY(arg0, yaw);
-    fn_80015E30(stepMatrix, pitch);
+    mat33SetRotationX(stepMatrix, pitch);
     mat33Mul(arg0, arg0, stepMatrix);
     mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(arg0, arg0, stepMatrix);
