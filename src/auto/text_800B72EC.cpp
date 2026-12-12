@@ -2779,17 +2779,18 @@ extern "C" void fn_800B75EC(OSAlarm *alarm, OSContext *ctx) {
 
 extern "C" s32 initPathStringRange(void *, s32, u32);
 extern "C" s32 openFileByPath(void *, s32, s32);
-/* Opens a file/path handle with initPathStringRange (mode 1) and, on success, performs
- * an additional setup/operation via openFileByPath on the local handle; on failure
- * stores the error code in vfManagerBlock's field at offset 0x40, then finalizes
- * via vfStatusToMask. */
-extern "C" void findFirstFileByPath(void *path, s32 arg1, s32 arg2) {
-    s32 handle;
-    s32 result = initPathStringRange(&handle, (s32)path, 1);
-    if (result == 0) {
-        openFileByPath(&handle, arg1, arg2);
+/* VFipf2 find-first worker: parse the wildcard path `pattern` into a string
+ * range (mode 1: an ANSI path) and open its first matching entry into the
+ * caller's find-data buffer, filtered by `attrMask`; a pattern that cannot be
+ * parsed is stored as VF_LAST_ERROR.  The status is folded into vfStatusToMask's
+ * 0/-1 mask, which the trampoline call returns through r3. */
+extern "C" void findFirstFileByPath(void *pattern, s32 attrMask, s32 findData) {
+    s32 pathRange;
+    s32 status = initPathStringRange(&pathRange, (s32)pattern, 1);
+    if (status == 0) {
+        openFileByPath(&pathRange, attrMask, findData);
     } else {
-        M2C_FIELD(vfManagerBlock, s32 *, 0x40) = result;
+        M2C_FIELD(vfManagerBlock, s32 *, 0x40) = status;
     }
     ((void (*)(void))vfStatusToMask)();
 }
