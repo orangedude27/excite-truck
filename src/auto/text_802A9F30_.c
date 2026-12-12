@@ -189,7 +189,7 @@ extern float PSVECDotProduct(const void *, const void *);
 }
 #pragma opt_propagation reset
 #pragma pop
-void fn_802AA1D0(unsigned int index) {
+void updateCarEffectExtents(unsigned int index) {
     /* Compute and store X/Y/Z extents (max-min) for the object associated with this index. */
     extern int gCarEffectEntries;
     extern int gCarEffectIdTable[];
@@ -954,12 +954,12 @@ void fn_802AB5B8(void) {
 #pragma use_lmw_stmw off
 void updateStuntCarEffects(float deltaTime) {
     /* Per-frame update pass for the stunt-car effect system: for each active object,
-       run the per-index setup (fn_802AA1D0), then update that object's effect entry
+       run the per-index setup (updateCarEffectExtents), then update that object's effect entry
        (fade amount, stun-spark emitter, entry-fade) using the object's snapshot from
        GetCarSnapshot. Per-object state lives at gCarEffectEntries + i*0x108. */
     extern int getTrackCount(void);              /* object count */
     extern int GetCarSnapshot(int);               /* object pointer/data by index */
-    extern void fn_802AA1D0(unsigned int);     /* per-index setup using gCarEffectIdTable */
+    extern void updateCarEffectExtents(unsigned int);     /* per-index setup using gCarEffectIdTable */
     extern void fn_802AA25C(void *, void *, float);
     extern void updateStunSparkEmitter(UnkAA9D4 *, void *, float);
     extern void updateEffectEntryFade(void *, void *, float);
@@ -976,7 +976,7 @@ void updateStuntCarEffects(float deltaTime) {
 loop:
     object = GetCarSnapshot(index);
     entryBase = gCarEffectEntries + entryOffset;
-    fn_802AA1D0(index);
+    updateCarEffectExtents(index);
     fn_802AA25C((void *)entryBase, (void *)object, deltaTime);
     updateStunSparkEmitter((UnkAA9D4 *)entryBase, (void *)object, deltaTime);
     updateEffectEntryFade((void *)entryBase, (void *)object, deltaTime);
