@@ -625,7 +625,7 @@ typedef void (*Unk800B7E18Callback)(u8);
 extern "C" Unk800B7E18Callback lbl_80405D00[];
 extern "C" s32 gDriveResourceHandles[];
 extern "C" s32 gDriveCacheHandles[];
-extern "C" s32 fn_800A54AC(void *);
+extern "C" s32 closeVolumeDevice(void *);
 extern "C" void fn_800B777C(void *);
 extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 releaseResourceSlotThunk(s32);
@@ -11856,7 +11856,7 @@ s32 detachDriveByLetter(s8 driveLetter) {
         return 10;
     }
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
-    result = fn_800A54AC(volume);
+    result = closeVolumeDevice(volume);
     if (result == 0) {
         goto no_result;
     }
@@ -26719,7 +26719,7 @@ extern "C" s32 openVolumeDevice(void *volume) {
 #pragma pop
 
 #pragma dont_inline on
-extern "C" s32 fn_800A54AC(void *volume) {
+extern "C" s32 closeVolumeDevice(void *volume) {
     /* Issue the volume device's status/init step; on a retriable device failure
        cache the device error and ask the caller to retry. */
     s32 status;
