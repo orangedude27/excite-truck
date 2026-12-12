@@ -226,7 +226,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801F4D64(void);
     extern void fn_801E9BE4(void);
     extern void shutdownStaticGobSubsystem(void);
-    extern void fn_801B832C(void);
+    extern void shutdownArenaMaster(void);
     extern void freeNewArrayBlock(void *);
     extern void fn_801DCE10(void);
     extern void destroyRaceResultTables(void);
@@ -281,7 +281,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801F4D64();
     fn_801E9BE4();
     shutdownStaticGobSubsystem();
-    fn_801B832C();
+    shutdownArenaMaster();
     for (index = 0, byteOffset = 0; index < objectCount; byteOffset += 4, index++) {
         obj = (WorldObject *)*(long *)((char *)objectTable + byteOffset);
         if (obj != 0)

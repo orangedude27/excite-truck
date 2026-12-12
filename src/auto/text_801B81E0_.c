@@ -4,7 +4,7 @@
 /* The current arena-event master object ("amaster"): initArenaEvent installs the one
  * createArenaMaster built for the arena event, or the "null_amaster" null object.  The
  * wrappers in this file forward to its vtable (see struct ArenaMaster); it is 0
- * between fn_801B832C (shut down) and the next event. */
+ * between shutdownArenaMaster (shut down) and the next event. */
 extern void *gArenaMaster;
 extern void *operatorNew(int, const char *);
 extern void *getContestSlotEntry(int);
@@ -239,7 +239,7 @@ extern "C" void fn_801B8318(void) {
 /* Shut down the current object: notify the system, invoke its vfunc (slot f0)
  * with 1 if present, then clear the global pointer and reset the float array at
  * lbl_80436D08 to zeroF32. */
-extern "C" void fn_801B832C(void) {
+extern "C" void shutdownArenaMaster(void) {
     extern void clearContestEntries(void);
     extern float lbl_80436D08[];
     extern float zeroF32;
