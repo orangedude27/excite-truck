@@ -4641,7 +4641,7 @@ extern "C" void fn_8015E80C(ArrayTracker* group, s32 value) {
 /* Hands the bonus display to every tracker this group owns: virtual slot 0x48 of
  * the "arraytracker" group calls slot 0x48 of each tracker in its array, which
  * writes that tracker's line into the popup the display hands out (fn_8015DD9C). */
-extern "C" void fn_8015E9A4(ArrayTracker* group, void* display) {
+extern "C" void broadcastDrawToDisplay(ArrayTracker* group, void* display) {
     s32 off = 0;
     s32 i = 0;
     while (i < group->mCount) {
