@@ -929,12 +929,12 @@ void fn_801ED694(long renderObj) {
 /* If this vehicle is the active camera target and the interior view flag is set,
    applies the vehicle's draw scale (+0x2CC), renders the interior parts via
    drawVehicleInteriorView, and restores the previous draw scale. */
-void drawPlayerInteriorView(void *vehicleRender) {
-    void *owner;
+/* Third draw pass: when this is the active camera target and the interior view is on, draws it with the vehicle's own draw scale (saved render scale at sSavedRenderState[2] is swapped in and restored). */ void drawPlayerInteriorView(void *vehicleRender) {
+    void *vehicleModel;
     if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1) &&
         fn_801E89C8(-1) != 0) {
-        owner = *(void **)((char *)vehicleRender + 0x3C);
-        sSavedRenderState[2] = fn_802C99E8(owner, *(float *)((char *)owner + 0x2CC));
+        vehicleModel = *(void **)((char *)vehicleRender + 0x3C);
+        sSavedRenderState[2] = fn_802C99E8(vehicleModel, *(float *)((char *)vehicleModel + 0x2CC));
         fn_802C99E8(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), sSavedRenderState[2]);
     }
 }
