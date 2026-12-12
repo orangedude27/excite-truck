@@ -2814,7 +2814,7 @@ void fn_8000EF74(register s32 arg0) {
 }
 #pragma pop
 /* Initialize UI font/text handles and scaling: cache the default font handle and its scaled metric, store the computed scale factor, and load the big text texture. */
-void initUiFontHandles(void) {
+/* Cache the default UI font handle and its scaled glyph height, store the digit-width scale factor, and load the big text texture. */ void initUiFontHandles(void) {
 #define defaultUiFontHandle   gDefaultUiFont
 #define uiTextScaleMetric     gUiTextScaleDivisor
 #define uiScaleFactor         gUiScaleFactor
