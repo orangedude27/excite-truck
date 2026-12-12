@@ -4557,13 +4557,13 @@ extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
  * "arraytracker" group forwards it to slot 0x30 of each tracker in its array (the
  * trackers seen here implement that slot as the empty fn_8015E0FC). */
 extern "C" void broadcastValueToTrackers(ArrayTracker* group, s32 value) {
-    s32 off = 0;
-    s32 i = 0;
-    while (i < group->mCount) {
-        BonusTracker* tracker = *(BonusTracker**)((u8*)group->mTrackers + off);
+    s32 trackerOffset = 0;
+    s32 trackerIndex = 0;
+    while (trackerIndex < group->mCount) {
+        BonusTracker* tracker = *(BonusTracker**)((u8*)group->mTrackers + trackerOffset);
         tracker->v10(value);
-        off += 4;
-        i += 1;
+        trackerOffset += 4;
+        trackerIndex += 1;
     }
 }
 
