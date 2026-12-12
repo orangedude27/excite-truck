@@ -94,7 +94,7 @@ typedef struct BallSpawnParams {
 
 /* A Vec handed to the ground query probeGroundSurface as the three words it reads. */
 typedef struct WordVec3 { s32 x, y, z; } WordVec3;
-void fn_802066C8(void*, unsigned int);
+void destroySoundObject(void*, unsigned int);
 void fn_80206C70(void*);
 #pragma push
 #pragma dont_inline on
@@ -346,11 +346,11 @@ void *fn_8017D688(void) {
 #pragma scheduling on
 #pragma cplusplus reset
 /* nw4hbm::snd::MemorySoundArchive scalar-deleting destructor: runs the base
- * destructor (fn_802066C8 with shouldFree=0) and, if deleteFlags > 0, frees
+ * destructor (destroySoundObject with shouldFree=0) and, if deleteFlags > 0, frees
  * the object storage (fn_80206C70). Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017DA34(long this_, long deleteFlags) {
     if (this_ != 0) {
-        fn_802066C8((void*)this_, 0);
+        destroySoundObject((void*)this_, 0);
         if (deleteFlags > 0) {
             fn_80206C70((void*)this_);
         }

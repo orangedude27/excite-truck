@@ -390,7 +390,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 /* Deleting destructor of the sound base object: restores soundBaseVtable,
  * detaches the voice handle at +0xC from the sound manager and releases the
  * voice, then frees the object when deleteFlag is set. */
-extern "C" void *fn_802066C8(void *soundObject, u32 deleteFlag) {
+extern "C" void *destroySoundObject(void *soundObject, u32 deleteFlag) {
     if (soundObject != 0) {
         int voiceHandle = *(int *)((char *)soundObject + 0xC);
         *(void **)soundObject = (void *)&soundBaseVtable;
@@ -1082,15 +1082,15 @@ extern "C" void *createSoundDash(int soundName, int soundClass, int soundIndex, 
 
 #pragma dont_inline reset
 
-extern "C" void *fn_802066C8(void*, u32);
+extern "C" void *destroySoundObject(void*, u32);
 /* nw4hbm::snd::detail::DisposeCallbackManager scalar deleting destructor.
- * Destroys the subobject via fn_802066C8 when non-null, then frees storage
+ * Destroys the subobject via destroySoundObject when non-null, then frees storage
  * with fn_80128668 (operator delete, mode 3) if deletingFlag > 0. */
 extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80207748(
     void* thisPtr, s32 deletingFlag) {
     if (thisPtr) {
         if (thisPtr != NULL) {
-            fn_802066C8(thisPtr, 0);
+            destroySoundObject(thisPtr, 0);
         }
 
         if (deletingFlag > 0) {

@@ -45,7 +45,7 @@ extern void **menuSoundObjectA;
 extern void **menuSoundObjectB;
 extern s32 menuVolumeHandle;
 
-void fn_802066C8(void*, u32);
+void destroySoundObject(void*, u32);
 void fn_80128668(void*);
 s32 fn_8000CCB8(void);
 void releaseMixerVolumeHandle(s32);
@@ -81,7 +81,7 @@ extern s32 fn_80137C74(void);
 s32 fn_8000CFA8(s32 object, s32 shouldDelete) {
     /* Destroys an object and optionally deletes it. */
     if (object != 0) {
-        fn_802066C8((void*)object, 0);
+        destroySoundObject((void*)object, 0);
         if (shouldDelete > 0) {
             fn_80128668((void*)object);
         }
