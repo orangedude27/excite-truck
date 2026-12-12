@@ -348,21 +348,23 @@ extern "C" void resetEffectSystems(void) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
+/* Per-frame update pass for the effect subsystem: age the short/long spark
+   particle lists and the glass shards, advance the chunk emitter, then tick
+   every active terrain-chunk effect through virtual slot 2. */
 extern "C" void updateEffectSystems(void) {
-    /* Update global effect/track objects and each active slot in the 8-entry table (v2). */
     class Dummy { public: virtual void v0(); virtual void v1(); virtual void v2(); };
     fn_8028BD5C(shortSparkSystem);
     fn_8028BD5C(longSparkSystem);
     updateGlassShards(glassShardSystem);
     ((Dummy *)effectEmitter)->v2();
-    void **slot = (void **)terrainChunkTable;
-    s32 i = 0;
+    void **slotPointer = (void **)terrainChunkTable;
+    s32 slotIndex = 0;
     do {
-        void *obj = *slot;
-        if (obj) ((Dummy *)obj)->v2();
-        i++;
-        slot = (void **)((u8 *)slot + 0x10);
-    } while (i < 8);
+        void *chunkEffect = *slotPointer;
+        if (chunkEffect) ((Dummy *)chunkEffect)->v2();
+        slotIndex++;
+        slotPointer = (void **)((u8 *)slotPointer + 0x10);
+    } while (slotIndex < 8);
 }
 #pragma scheduling on
 #pragma cplusplus off
