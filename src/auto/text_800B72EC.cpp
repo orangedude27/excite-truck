@@ -3614,15 +3614,18 @@ extern "C" s32 buildFATBootSector(void *fileState, u8 *bootSector, s32 *fatType,
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" s32 nandInitOnceAndSubmitEntry(s32 context) {
-    /* Initialize NAND once and capture the current directory, then register the given context; returns 0 on success or a negative error. */
-    if (!context) return -0x14;
+/* Start a NAND command entry: bring the NAND library up on first use (saving its
+ * current directory with NANDGetCurrentDir), then mark the entry busy and notify its
+ * listeners. Returns 0 on success, -0x14 for a null entry, -0x15 if NANDInit or
+ * NANDGetCurrentDir fails. */
+extern "C" s32 nandInitOnceAndSubmitEntry(s32 commandEntry) {
+    if (!commandEntry) return -0x14;
     if (!s_nandInitialized) {
         if (NANDInit()) return -0x15;
         if (NANDGetCurrentDir((char *)&s_nandCurrentDir)) return -0x15;
         ++s_nandInitialized;
     }
-    markEntryBusyAndNotify(context);
+    markEntryBusyAndNotify(commandEntry);
     return 0;
 }
 
