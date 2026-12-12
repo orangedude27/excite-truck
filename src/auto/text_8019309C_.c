@@ -2357,7 +2357,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
   extern void setTruckSteerValue(void *, float);
   extern void fn_8018AE24(int, int);
   extern void fn_80136EA4(int, int);
-  extern void fn_80136E8C(int, int, int);
+  extern void setProxerRowActive(int, int, int);
 #pragma scheduling invalid_target
 /* Clear truck control fields and deactivate its proximity-table row for an inactive racer controller. */
 /* Deactivate an inactive AI driver: reset its truck's physics/steer/control fields and clear its proximity-table row. */ void deactivateAIDriver(void *controller) {
@@ -2366,7 +2366,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
     setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
     fn_8018AE24(*(int *)((char *)controller + 0x294), 0);
     fn_80136EA4(defaultProxer, *(int *)((char *)controller + 0x290));
-    fn_80136E8C(defaultProxer, *(int *)((char *)controller + 0x290), 0);
+    setProxerRowActive(defaultProxer, *(int *)((char *)controller + 0x290), 0);
 }
       extern int getDeitySlotCount(void);
     extern void fn_801B2F40(int);
@@ -2388,7 +2388,7 @@ void fn_801963A0(void *state) {
     value = *(float *)((char *)obj + 0x25D4);
     delta = lbl_8056223C * value;
     lbl_8055E57C += delta;
-    ((void (*)(int, int, int, float, float))fn_80136E8C)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
+    ((void (*)(int, int, int, float, float))setProxerRowActive)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
     fn_801958C4(state);
     updateDriverState(state);
     updateDriverImpactTimer(state);
@@ -4214,7 +4214,7 @@ void fn_80198EA0(int slotIndex) {
   extern void fn_8018ADB4(int, float);
   extern void fn_8018AE24(int, int);
   extern void fn_80136EA4(int, int);
-  extern void fn_80136E8C(int, int, int);
+  extern void setProxerRowActive(int, int, int);
 /* Stub: always reports 0 (no value / unsupported) for its interface. */
 int fn_80198EA4(void) { return 0; }
 extern void fn_801958D8();

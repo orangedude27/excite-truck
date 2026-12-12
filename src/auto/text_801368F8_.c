@@ -273,7 +273,7 @@ extern "C" void fn_80136D20(void *arg0, s32 arg1) {
 }
 #pragma pop
 
-void fn_80136E8C(void *proxer, s32 carIndex, signed char active) {
+void setProxerRowActive(void *proxer, s32 carIndex, signed char active) {
     /* Set the ProxRow.active flag (+0x15) of car carIndex's row in the proxer table. */
     *(signed char *)((char *)*(s32 *)((char *)proxer + 0x10) + carIndex * *(s32 *)((char *)proxer + 0xC) + 0x15) = active;
 }
