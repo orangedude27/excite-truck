@@ -1875,7 +1875,7 @@ extern "C" void buildStaticGobTable(void) {
  * write the record's byte into that GOB's +0x40 active flag (submitStaticGobModels only draws a GOB
  * with the flag set, and activateStageAnimations starts every GOB with it set).  Always reports the
  * 8 payload bytes as consumed. */
-extern "C" s32 applyStaticGobActiveEvent(void *payload) {
+/* Event 0xC handler: binary-search the GOB id table and set the named GOB's +0x40 active flag; always consumes 8 payload bytes. */ extern "C" s32 applyStaticGobActiveEvent(void *payload) {
     /* The event record: a GOB id and the flag value to give it. */
     struct GobFlagEvent {
         s32 gobId;  /* +0x00 GOB id to look up */
