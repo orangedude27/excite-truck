@@ -1776,7 +1776,7 @@ long dispatchContestEventByName(long contestName) {
  * answer at +0x10 of the "event_goal" object it is reading; an unknown type is
  * reported and counted as passed.  The record pointer is still in r3 when the
  * handler is called, which is why the call is written as taking no argument. */
-long isContestGradeRequirementMet(long contestName) {
+/* Whether the contest named by contestName has reached its event-path grade requirement (career handler checks the grade table, challenge handler the "passing_grade" attribute); an unknown path type is reported and counted as passed. */ long isContestGradeRequirementMet(long contestName) {
     struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, contestName);
     long pathType = event->eventId;
     switch (pathType) {
