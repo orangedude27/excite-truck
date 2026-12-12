@@ -35,10 +35,10 @@ extern void fn_801AD28C(void *, float *, void *, void *, float, float, float);
 extern void* __AXFXGetLfoSinTable_801769CC(void);
 extern int lbl_8055E774;
 extern float lbl_80562764;
-extern void* lbl_80436D28[];
+extern void* trailerCarList[];
 
 /* The trailer cars.  One "trlr_car" (alloc tag lbl_803369C0, vtable
-   lbl_803369D0, 0x2760 bytes) per player index, kept in lbl_80436D28 next to
+   lbl_803369D0, 0x2760 bytes) per player index, kept in trailerCarList next to
    the player it trails (lbl_80430830, handed out by getRegisteredObject).
    updateTrailerCar places one every frame and resetTrailerCar (vtable+0x10) resets it;
    both hand the pose they work out to fn_80189CB4 at vtable+0x54. */
@@ -318,13 +318,13 @@ extern "C" void *createTrailerCar(void) {
     /* Allocate and initialize a "trlr_car" object (0x2760 bytes), set its vtable
        (lbl_803369D0), clear/init fields at 0x2700/0x2710/0x272C/0x2730/0x2738/0x275C,
        assign the next global index (lbl_8055E774), store in the object table
-       (lbl_80436D28), and cache a per-object value from getRegisteredObject at 0x2754. */
+       (trailerCarList), and cache a per-object value from getRegisteredObject at 0x2754. */
     extern void *operatorNew(unsigned int, void *); /* allocate tagged memory */
     extern void constructCarBase(void *);                /* base object constructor/init */
     extern int getRegisteredObject(int);                    /* lookup/init by object index */
     extern char lbl_803369C0[];                     /* alloc tag string "trlr_car" */
     extern char lbl_803369D0[];                     /* trlr_car vtable */
-    extern void *lbl_80436D28[];                    /* global trlr_car object table */
+    extern void *trailerCarList[];                    /* global trlr_car object table */
     extern float lbl_80562750;                      /* 0.0f constant */
     extern int lbl_8055E774;                        /* next trlr_car object index */
     void *car;
@@ -347,7 +347,7 @@ extern "C" void *createTrailerCar(void) {
         index = lbl_8055E774;
         *(int *)((char *)car + 0x2700) = index;
         lbl_8055E774 = index + 1;
-        lbl_80436D28[*(int *)((char *)car + 0x2700)] = car;
+        trailerCarList[*(int *)((char *)car + 0x2700)] = car;
         *(int *)((char *)car + 0x2754) =
             getRegisteredObject(*(int *)((char *)car + 0x2700));
         *(unsigned char *)((char *)car + 0x275C) = zero;
@@ -372,7 +372,7 @@ extern "C" void *createTrailerCar(void) {
     f32 offset[3];
     f32 anchorZ;
     f32 forwardSpeed;
-    struct TrlrCar *car = (struct TrlrCar *)lbl_80436D28[playerIndex];
+    struct TrlrCar *car = (struct TrlrCar *)trailerCarList[playerIndex];
     ((void (*)(void *))fn_80189C64)(car); /* drop its pending flag and zero +0x26A8 */
     offset[0] = car->carPos.x - car->anchorPos.x;
     offset[1] = car->carPos.y - car->anchorPos.y;
@@ -437,7 +437,7 @@ extern "C" void *createTrailerCar(void) {
     float slotFrequency;
     if (((int *)__AXFXGetLfoSinTable_801769CC())[1] & 0x400) {
         record = (char *)manager + 4;
-        objectTable = lbl_80436D28;
+        objectTable = trailerCarList;
         slotFrequency = lbl_80562764;
         recordIndex = 0;
         emptyId = -1;
@@ -487,7 +487,7 @@ extern "C" void *createTrailerCar(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus off
 void *destroyTrailerCar(struct TrlrCar *car, s32 deleteFlag) {
-#define trlrCars lbl_80436D28     /* the trailer cars, by index */
+#define trlrCars trailerCarList     /* the trailer cars, by index */
 #define trlrCarCount lbl_8055E774 /* how many there are */
     if (car != 0) {
         s32 index = car->index;
