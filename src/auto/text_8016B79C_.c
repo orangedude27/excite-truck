@@ -70,7 +70,7 @@ int operatorNewArray(int, int);
 extern char stopWatchArtName[];
 extern char stopWatchArtSetName[];
 extern char timerElementName;
-extern char lbl_8055A268;
+extern char sPercentSFormat;
 extern void formatTenthsTime(void *, s32, f32);
 extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
 extern void setUiTextRaw(void *, const char *, const char *, ...);
@@ -2556,7 +2556,7 @@ void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
     formatTenthsTime(formattedTime, 0x20, clampedTime);
     hudDrawWidgetPair(uiElement, stopWatchArtName, stopWatchArtSetName, 0);
-    setUiTextRaw(uiElement, (const char *)&timerElementName, (const char *)&lbl_8055A268, formattedTime);
+    setUiTextRaw(uiElement, (const char *)&timerElementName, (const char *)&sPercentSFormat, formattedTime);
 }
 #pragma cplusplus on
 extern "C" void fn_8016FE1C(void *obj) {
