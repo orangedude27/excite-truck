@@ -52,8 +52,8 @@ typedef struct UIContext {
 #define STR_UICONTEXT_NOT_POPPED lbl_80340308 /* warning logged when shutdownUIContexts finds contexts left on the stack */
 
 /* operator new(0x3c, "UIContext"): take one UIContext off "UIContext::pool"
- * (fn_8022EAB8, defined below without its two arguments). */
-#define UIContext_New() ((void *(*)(int, void *))fn_8022EAB8)(0x3C, (void *)&STR_UICONTEXT)
+ * (acquireUIContext, defined below without its two arguments). */
+#define UIContext_New() ((void *(*)(int, void *))acquireUIContext)(0x3C, (void *)&STR_UICONTEXT)
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -90,7 +90,7 @@ extern "C" void releaseCNode(void *context) {
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling invalid_target
-int fn_8022EAB8(int unused0, void *unused1) {
+int acquireUIContext(int unused0, void *unused1) {
     /* Lazily create the "UIContext::pool" of 0x3c-byte UIContexts, then bump the
      * live-use count when a context is successfully taken from it. */
     void *uiPool;
