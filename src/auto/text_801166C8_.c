@@ -2349,15 +2349,17 @@ s32 applyVoiceSampleRange(void *voices, s32 useMidpoint) {
     }
 }
 
-/* Converts a volume value in 0..0x7FFF to the voice parameter scale and applies it. */
-void setStreamVolume(void *arg0, s32 arg1) {
-    s32 value = arg1;
+/* StreamPlayer setVolume callback: clamp the volume to 0..0x7FFF, map it through the
+ * pow(v, 5/3) curve scaled by volumeCurveScale into the player's volume field (+0xA4),
+ * and apply the resulting voice mix. */
+void setStreamVolume(void *player, s32 volume) {
+    s32 value = volume;
     f32 scaled;
     if (value < 0) value = 0;
     if (value > 0x7fff) value = 0x7fff;
     scaled = (f32) fn_8002EFBC((f32)value, volumeCurveExponent);
-    *(s32 *)((u8 *)arg0 + 0xa4) = (s32)(volumeCurveScale * scaled);
-    applyVoiceMix(arg0, scaled);
+    *(s32 *)((u8 *)player + 0xa4) = (s32)(volumeCurveScale * scaled);
+    applyVoiceMix(player, scaled);
 }
 
 extern f32 lbl_805611B0;
