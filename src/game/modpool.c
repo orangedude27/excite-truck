@@ -243,7 +243,6 @@ void modPoolOnLoadComplete(int arg0, int arg1, void *arg2);
         *(int *)(slot + 0x38) = 0;
         *(int *)(slot + 0x2C) = -1;
     }
-#undef mrModelCreateInstance
 }
 
 /* Return the load state of this ModPool slot (0 = unused, 1 = loading, 2 = loaded). */
