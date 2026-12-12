@@ -9983,20 +9983,34 @@ extern "C" void fn_80229628(void *widget) {
 }
 
 extern "C" void releaseWidgetPress(void *self) {
-    /* Update via vf31, clear busy flag (+0x254), and if enabled (+0x18) and the
-     * value at +0x25C is not the sentinel (value + 0x20000 == 0xFB96), invoke an
-     * optional callback at +0x258 (returning nonzero to proceed) then notify with
-     * requestFade(+0x25C). */
+    /* Base-widget override for vtable slot 0x40, "pointer released on me": run the
+       widget's update virtual (slot 0x84), drop the busy flag its press hook raised
+       (+0x254), and then, while the widget is enabled (+0x18) and holds a pending
+       result id (+0x25C, any value but the -66666 "no request" sentinel), ask the
+       optional veto callback (+0x258) and hand the id to the UI fade loop through
+       requestFade. */
+    class PendingResultWidget {
+    public:
+        VfObj obj;              /* 0x00: vtable; slot 0x84 runs the widget update */
+        u8 pad_0x04[0x14];
+        u8 enabled;             /* 0x18: nonzero while the widget is turned on */
+        u8 pad_0x19[0x254 - 0x19];
+        u8 busy;                /* 0x254: raised by the press hook, cleared here */
+        s32 (*veto)();          /* 0x258: optional veto callback, NULL when unused */
+        s32 requestId;          /* 0x25C: pending result id, -66666 when none */
+    };
+    PendingResultWidget *widget = (PendingResultWidget *)self;
     s32 (*callback)();
-    ((VfObj *)self)->vf31();
-    *(u8 *)((u8 *)self + 0x254) = 0;
-    if (*(u8 *)((u8 *)self + 0x18) == 0) return;
-    if ((u32)(*(s32 *)((u8 *)self + 0x25C) + 0x20000) == 0xFB96) return;
-    callback = *(s32 (**)())((u8 *)self + 0x258);
+
+    widget->obj.vf31();
+    widget->busy = 0;
+    if (widget->enabled == 0) return;
+    if ((u32)(widget->requestId + 0x20000) == 0xFB96) return;
+    callback = widget->veto;
     if (callback != 0) {
         if (callback() == 0) return;
     }
-    requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
+    requestFade((void *)widget->requestId);
 }
 
 /* Default widget callback: return the widget's display state (0 inactive, 1 sentinel id at +0x25C, 2 idle, 3 busy), downgrading busy to 1 when the object linked at +0x244 reports state 3. */ extern "C" s32 getWidgetDisplayState(void *widget) {
