@@ -434,7 +434,7 @@ extern void fn_802C2B48(void);
 }
 
 #pragma cplusplus on
-extern "C" int fn_8000B33C(void *object, int argument, int fallback) {
+extern "C" int getVirtualValueOrDefault(void *object, int argument, int fallback) {
     /* Return a virtual-method result from the object when available, otherwise use the fallback value. */
     struct Dummy {
         virtual int f0();
