@@ -1920,7 +1920,7 @@ check:
 #pragma scheduling invalid_target
 __declspec(section ".sdata") extern unsigned char lbl_8055B140[];
 /* Allocate and initialize a small 0xC-byte object (vtable lbl_8033AA48, fields +4 and +8) and register it via MlistAddDrawEntry for the given target. */
-void fn_801F44DC(void *unused, int target, int baseValue, int param) {
+void addFacingDrawEntry(void *unused, int target, int baseValue, int param) {
 #define mlftoTag      lbl_8055B140
 #define mlftoVTable   lbl_8033AA48
     int adjustedValue = baseValue + 0x2C;
