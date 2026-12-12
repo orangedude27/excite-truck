@@ -440,7 +440,7 @@ extern void fn_801EEC68(void *);
 extern void fn_801EFFF8(long);
 extern void destroyXrayContext(long, long);
 extern void fn_8020095C(long);
-extern void fn_802792EC(long);
+extern void releaseCarResource(long);
 extern long __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448(long, long);
 #pragma dont_inline on
 /* Destroy a vehicle render object: release its owned handles and subobjects, clear it from the global slot table, and free the object itself when shouldDelete > 0. */
@@ -481,7 +481,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
 
         gCarEffectIdTable[*(long *)((char *)renderObject + 0x40)] = 0;
         destroyXrayContext(*(long *)((char *)renderObject + 0x3F0), 1);
-        fn_802792EC(*(long *)((char *)renderObject + 0x188));
+        releaseCarResource(*(long *)((char *)renderObject + 0x188));
         *(long *)((char *)renderObject + 0x188) = 0;
         if (lbl_8055EBC8 == (unsigned int)renderObject) lbl_8055EBC8 = 0;
 

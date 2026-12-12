@@ -418,7 +418,7 @@ void* fn_802792E4(char* carName) {
 #pragma dont_inline off
 /* Release a reference to a loaded car resource node; when its reference count
  * reaches zero, unlink it from gCarResourceList and free its model file and memory. */
-void fn_802792EC(void* resource) {
+void releaseCarResource(void* resource) {
     CarResourceNode* node = resource;
     s32 refCount;
 

@@ -984,7 +984,7 @@ void fn_801836DC(void) {
 extern void endListenerContext(); /* tells every registered object that this one dies */
 extern void fn_8018A6F4(void *);
 extern void fn_80179EE8(void *, int);
-extern void fn_802792EC(int);
+extern void releaseCarResource(int);
 #pragma push
 #pragma cplusplus on
 /* Destructor of the car/game object whose vtable is lbl_803326F8: the
@@ -1024,7 +1024,7 @@ extern void fn_802792EC(int);
             child2->deleteNow(1);
         }
         fn_8018A6F4(object);
-        fn_802792EC(*(int *)((char *)object + 0x26C));
+        releaseCarResource(*(int *)((char *)object + 0x26C));
         gCarCount--;
         if (object != 0) {
             fn_80179EE8(object, 0);
