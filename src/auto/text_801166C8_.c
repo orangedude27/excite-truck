@@ -5779,7 +5779,7 @@ extern void fn_80123E98(void *, void *);
 extern void bitReverseFFTBuffer(void *);
 extern void fn_80124AD8(void *, void *);
 extern void fn_80121BB0(void *);
-extern void fn_80124F90(void *);
+extern void fftFixed8(void *);
 extern void fn_80125098(void *);
 /* Run the forward radix-4 complex FFT over `length` floats in `samples` (in place): prepare twiddles, pick a bulk or fixed-size stage path by length, then bit-reverse the result through scratch table `ip`. */ void fftForwardTransform(register s32 length, register void *samples, register s32 ip, register s32 nw, register void *w) {
     /* Dispatches to size-specific transform/copy helpers based on element count:
@@ -5811,7 +5811,7 @@ extern void fn_80125098(void *);
         }
     } else {
         if (length == 8) {
-            fn_80124F90(samples);
+            fftFixed8(samples);
         } else if (length == 4) {
             fn_80125098(samples);
         }
@@ -8608,7 +8608,7 @@ void fn_80124CE8(void *arg0, void *arg1) {
  * the four pairs 0x10 apart into sums/differences, then fold those across 0x08 with
  * a sign swap on the second half to write the four complex outputs back in place.
  * Locals are reused to preserve the compiler's float-register mapping. */
-void fn_80124F90(void *data) {
+void fftFixed8(void *data) {
     f32 evenHi;
     f32 evenLo;
     f32 quadHi;
