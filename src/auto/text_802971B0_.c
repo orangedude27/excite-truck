@@ -268,7 +268,7 @@ extern char lbl_803493B4[];
 #pragma cplusplus on
 /* Deleting destructor for a flip-book entry: destroy its owned flip-book object
  * via virtual destroy(1), clear the pointer, and optionally free the entry. */
-extern "C" void *destroyFlipBookHolderEntry(void *entry, s32 shouldDelete) {
+/* Deleting destructor for a flip-book holder entry: destroy its owned flip-book object via virtual destroy(1), clear the pointer, and optionally free the entry. */ extern "C" void *destroyFlipBookHolderEntry(void *entry, s32 shouldDelete) {
     struct FlipBookVTable {
         virtual void destroy(s32);
     };
