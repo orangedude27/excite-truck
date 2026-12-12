@@ -1534,7 +1534,7 @@ void updateTextElementMotion(void *element) {
 #pragma scheduling invalid_target
 /* Ramp a UI element's local X scroll offset by 200 units/s once it passes 370,
  * otherwise by 50 units/s, scaled by the current frame's delta time. */
-void advanceScrolledPictureOffset(void *element) {
+/* Ramp a UI element's local X scroll offset by 200 units/s once it passes 370, otherwise by 50 units/s, scaled by the current frame's delta time. */ void advanceScrolledPictureOffset(void *element) {
 #define SCROLL_FAST_THRESHOLD 370.0f
 #define SCROLL_FAST_RATE      0xC8 /* 200 units/s */
 #define SCROLL_SLOW_RATE      0x32 /* 50 units/s */
