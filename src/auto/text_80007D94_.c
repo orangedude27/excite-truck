@@ -42,7 +42,7 @@ const char* fn_80008158(s32);
 void unloadModeResources(void);
 void fn_80279488(void);
 void Abend_Log(const char*, ...);
-extern const char lbl_802FB7A4[];
+extern const char sNoSuchEventIdentifierFmt[];
 /* qsort comparator for race-event names: compares the two name pointers case-insensitively. */
 void compareRaceEventNames(const char** lhs, const char** rhs) {
     stricmp(*lhs, *rhs);
@@ -183,7 +183,7 @@ u32 findEventIdByName(const char* eventName) {
     for (entry = gEventNameTable; (eventId = entry->eventId) != 0; ++entry) {
         if (strcmp(entry->name, eventName) == 0) return eventId;
     }
-    Abend_Log(lbl_802FB7A4, eventName);
+    Abend_Log(sNoSuchEventIdentifierFmt, eventName);
     return 0;
 }
 #pragma scheduling on
