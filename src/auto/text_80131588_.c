@@ -1002,7 +1002,7 @@ typedef signed long s32;
 /* ValueTable real32 accessor: returns the float value the table holds for `key`,
  * or the caller's default when the table has no such entry.
  * ValueTable's vtable is dispatched through here: hasEntry at +0x0C, getReal32 at +0x4C. */
-extern "C" f32 fn_80132BD0(void *table, s32 key, f32 defaultValue) {
+extern "C" f32 getValueTableReal32(void *table, s32 key, f32 defaultValue) {
     class ValueTable {
     public:
         virtual void unknown0x08();
