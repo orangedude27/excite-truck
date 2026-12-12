@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
 extern int csRecords;
 extern int ccRecords;
-extern int massRecords, lbl_8055E78C, lbl_8055E790, aFlags, cxBuffer;
+extern int massRecords, vehicleSlotIndex, lbl_8055E790, aFlags, cxBuffer;
 extern int freeNewArrayBlock(int);
 
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
@@ -48,7 +48,7 @@ void initializeVehiclePools(int vehicleCount) {
     void *block;
 
     lbl_8055E790 = vehicleCount; /* poolCapacity */
-    lbl_8055E78C = 0; /* poolIndex */
+    vehicleSlotIndex = 0; /* poolIndex */
     /* The mass/cs/cc records are built element by element inside a raw block; the
      * allocator header sits 0x10 below the data the pool points at. */
     block = operatorNewArray(vehicleCount * 0xB0 + 0x10, massListTag);
@@ -97,7 +97,7 @@ void destroyVehiclePools(void) {
     freeNewArrayBlock(cxBuffer); /* cxList */
     freeNewArrayBlock(aFlags); /* aList */
     massRecords = 0; /* massList */
-    lbl_8055E78C = 0; /* poolIndex */
+    vehicleSlotIndex = 0; /* poolIndex */
     lbl_8055E790 = 0; /* poolCapacity */
 }
 
@@ -107,14 +107,14 @@ extern double sin(double);
 extern void invalidateIndex(void *);
 extern void fn_801BDA70(void);
 extern void fn_801BDA74(int, float *);
-extern int lbl_8055E78C, massRecords, csRecords, ccRecords, cxBuffer;
+extern int vehicleSlotIndex, massRecords, csRecords, ccRecords, cxBuffer;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 void fn_801BD808(void) {
-    int idx = lbl_8055E78C;
+    int idx = vehicleSlotIndex;
     float *o30;
     float *o29;
     void *o28;
@@ -123,7 +123,7 @@ void fn_801BD808(void) {
     float z, s, c;
     float z2, one;
     o30 = (float *)(massRecords + idx * 0xB0);
-    lbl_8055E78C = idx + 1;
+    vehicleSlotIndex = idx + 1;
     o29 = (float *)(csRecords + idx * 0x1F0);
     o28 = (void *)(ccRecords + idx * 0x190);
     o27 = (void *)(cxBuffer + idx * 0x14);
@@ -687,14 +687,14 @@ extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
 extern int cxBuffer;
-extern int lbl_8055E78C;
+extern int vehicleSlotIndex;
 void fn_801BEDA8(int *outStates, int *outAngles, int *outWheels, int *outExtra, int *outCount) {
     /* Copy the four global parallel-array base pointers and their element count into the caller's outputs. */
     *outStates = massRecords;
     *outAngles = csRecords;
     *outWheels = ccRecords;
     *outExtra = cxBuffer;
-    *outCount = lbl_8055E78C;
+    *outCount = vehicleSlotIndex;
 }
 
 extern char lbl_80436D48[];
@@ -727,7 +727,7 @@ void carPostUpdate(void) {
     char wheelPos4[16], normal4[16], cs4[16], attn2[16], pos4[16], attn1[16];
     float normal[3], wheelPos[3], localAxis[3], massPos[3];
     int groundInfo;
-    for (carSlot = 0; carSlot < lbl_8055E78C; carSlot++) { /* poolIndex */
+    for (carSlot = 0; carSlot < vehicleSlotIndex; carSlot++) { /* poolIndex */
         char *mass, *cs, *cx;
         memcpy(workBuf, (char *)massRecords + carSlot * 0xB0, 0xB0); /* massList */
         memcpy(workBuf + 0xB0, (char *)csRecords + carSlot * 0x1F0, 0x1F0); /* csList */
@@ -878,8 +878,8 @@ extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
 extern int cxBuffer;
-extern int lbl_8055E78C;
-extern int lbl_8055E78C;
+extern int vehicleSlotIndex;
+extern int vehicleSlotIndex;
 extern int lbl_8055E790;
 extern int massRecords;
 extern int csRecords;
