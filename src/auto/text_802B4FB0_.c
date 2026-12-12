@@ -73,14 +73,14 @@ extern char lbl_8034A4E0[];
  * as `pixelCount` pixels?  Its image type must be true-color, its bits-per-
  * pixel one of the supported depths, and its width * height must be exactly
  * `pixelCount`. */
-int checkTgaHeader(const void *header, int pixelCount) {
-    int result = 0;
+/* Return 1 if header is an uncompressed true-color TGA whose width*height equals pixelCount. */ int checkTgaHeader(const void *header, int pixelCount) {
+    int ok = 0;
     if (*(const unsigned char *)((const char *)header + TGA_IMAGE_TYPE) != TGA_TYPE_TRUECOLOR) goto out;
     if (isSupportedTgaDepth(*(const unsigned char *)((const char *)header + TGA_DEPTH)) == 0) goto out;
     if (pixelCount != *(const unsigned short *)((const char *)header + TGA_WIDTH) * *(const unsigned short *)((const char *)header + TGA_HEIGHT)) goto out;
-    result = 1;
+    ok = 1;
 out:
-    return result;
+    return ok;
 }
 /* Reads a count of values from an open file into output, using 32-bit or 24-bit entries based on the header. */
 /* Read a TGA file's pixel data into a buffer, using one 32-bit read for 32-bit images or 24-bit entries expanded to 32 bits otherwise. */ int readTgaPixelData(int unused, int pixels, int pixelCount) {
