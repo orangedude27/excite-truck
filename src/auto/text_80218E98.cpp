@@ -10572,7 +10572,7 @@ extern "C" s32 fn_80229F60(void *widget) {
  * images it loaded -- the track (slider1.img) at +0x25C and the fill
  * (slider2.img) at +0x260 -- run the base Widget destructor, and free the
  * widget when deletingFlag > 0. */
-extern "C" void *destroySliderWidget(void *self, s32 deletingFlag) {
+/* Deleting destructor of the horizontal slider widget: restore the widget vtable, release the track and fill images, run the base Widget destructor, and free the object when deletingFlag > 0. */ extern "C" void *destroySliderWidget(void *self, s32 deletingFlag) {
     #define Slider_vtable lbl_8033E878
     #define Image_release releaseImageArt
 
