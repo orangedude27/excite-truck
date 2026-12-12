@@ -487,19 +487,15 @@ extern "C" void *createTrailerCar(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus off
 void *destroyTrailerCar(struct TrlrCar *car, s32 deleteFlag) {
-#define trlrCars trailerCarList     /* the trailer cars, by index */
-#define trlrCarCount trailerCarCount /* how many there are */
     if (car != 0) {
         s32 index = car->index;
-        trlrCars[index] = 0;
-        trlrCarCount--;
+        trailerCarList[index] = 0;
+        trailerCarCount--;
         destroyCarObject(car, 0); /* the car object underneath, not freed here */
         if (deleteFlag > 0) {
             fn_80128668(car); /* operator delete */
         }
     }
-#undef trlrCars
-#undef trlrCarCount
     return car;
 }
 #pragma cplusplus reset
