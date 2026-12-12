@@ -289,7 +289,7 @@ void destroyMaterialRegistry(void) {
 #pragma pop
 
 void freeNewArrayBlock(void *);
-void fn_802B218C(void *);
+void releaseMaterialPoolBuffer(void *);
 void freeArrayWithCallback(int, void (*)(void));
 void *fn_802B1F68(void *, int);
 void fn_80128668(void *);
@@ -307,7 +307,7 @@ void destroyMaterialPool(void **objectSlot) {
     void *object = *objectSlot;
     if (object != 0) {
         if (object != 0) {
-            fn_802B218C(object);
+            releaseMaterialPoolBuffer(object);
             if ((char *)object + 4 != 0) {
                 freeArrayWithCallback(((int *)object)[4], (void (*)(void))fn_802B1F68);
                 if ((char *)object + 4 != 0) {
@@ -323,7 +323,7 @@ void destroyMaterialPool(void **objectSlot) {
 }
 #pragma pop
 /* Free the owned buffer stored at *object (allocated with a header at -0x10) and clear the pointer. */
-void fn_802B218C(void *object) {
+void releaseMaterialPoolBuffer(void *object) {
     void *buffer = *(void **)object;
     if (buffer != 0) {
         if (buffer != 0) {
