@@ -2940,7 +2940,7 @@ extern "C" s32 fn_8016A878(void *);
 extern "C" void refreshRingSetMapMarker(void *);
 extern "C" void resetChallengeSetEntry(void *, s32);
 extern "C" f32 fn_8016FD58(void);
-extern "C" void fn_80170E98(void *, void *, s32);
+extern "C" void formatRingSetStatusText(void *, void *, s32);
 extern "C" s32 getRecordPlayerCount(void);
 extern "C" f32 fn_801B306C(void);
 extern "C" void fn_801CB5DC(s32, s32, s32);
@@ -3071,7 +3071,7 @@ extern "C" void fn_80170414(void *arg0) {
                     (*(f32 *)((char *)(temp_r3_2) + 0xC)) = (f32) ((*(f32 *)((char *)(temp_r3_2) + 0xC)) + temp_f29_2);
                 }
                 temp_r23 = *(s32 *)(*(u8 **)((u8 *)arg0 + 4) + (u32)var_r27);
-                fn_80170E98((u8 *)arg0 + 0x30, &sp8, 0x1E);
+                formatRingSetStatusText((u8 *)arg0 + 0x30, &sp8, 0x1E);
                 if ((fn_80170E90((void *)temp_r23) == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0)) {
                     temp_r22 = fn_80170E88((void *)temp_r23);
                     temp_f30 = fn_80170E80((f32 *)((u8 *)arg0 + 0x38));
@@ -3437,7 +3437,7 @@ extern char sObjectFileNumberedName[];
 extern f32 lbl_80561980;
 extern void Abend_Panic(const char *, ...);
 /* Format a status label for arg0's kind (field 0x44) and value (field 0x2C) into the output buffer; panics on unknown kinds. */
-void fn_80170E98(void *source, void *buffer, s32 bufferSize) {
+void formatRingSetStatusText(void *source, void *buffer, s32 bufferSize) {
     register const char *messages = gRingChallengeStrings;
     s32 kind = *(s32 *)((u8 *)source + 0x44);
 
