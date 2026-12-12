@@ -975,8 +975,7 @@ void fn_8026523C(void *item) {
 }
 
 int strlen(char *);
-/* Fill a firetext credits item: store its font id, copy at most 0x96 characters of
- * the line into its text buffer (NUL-terminating), then record the length and start time. */
+/* fillFiretextCreditsItem - fill a firetext credits item: store its font id (+0x18), copy at most 0x96 characters of the line into its text buffer (+0x1C, NUL-terminating), then record the string length (+0xB4) and start time (+0xB8). */
 void fillFiretextCreditsItem(void *item, int fontId, char *line, float startTime) {
     int count = 0x96;
     char *dst = (char *)item + 0x1C;
