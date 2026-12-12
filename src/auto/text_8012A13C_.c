@@ -94,8 +94,8 @@ void *fn_8012A260(void *pool, s32 deleteFlag) {
 #undef freePool
     return pool;
 }
-/* Pop and return the next free element from a fixed-size object pool, panicking if the pool is empty when it requires elements. */
-/* Pop and return the next free element from a fixed-size block pool; panic if it is empty and flagged to require elements, otherwise return null. */ int *objectPoolAlloc(void *pool) {
+/* Pop and return the next free element from a fixed-size block pool; panic if it is empty and flagged to require elements, otherwise return null. */
+int *objectPoolAlloc(void *pool) {
     int *element = *(int **)((char *)pool + 0x10);
     int *freeBlock;
     if (element == 0) {
