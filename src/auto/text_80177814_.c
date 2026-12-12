@@ -1027,8 +1027,8 @@ void* getActiveRacerCount(void) {
   *((int *) (((char *) carBObj) + 0x1F0)) = carAType;
   *((int *) (((char *) carAData) + 0x10)) = field10B;
   *((int *) (((char *) carBObj) + 0x10)) = field10A;
-  fn_801EAA94((int) carA, carBType);
-  fn_801EAA94((int) carB, carAType);
+  setCarRecordType((int) carA, carBType);
+  setCarRecordType((int) carB, carAType);
 }
 /* Stores weight at index in both parallel tables: lbl_804305D4 here and
    terrainWeights through fn_801DCEC8. */
