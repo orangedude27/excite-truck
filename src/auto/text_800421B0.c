@@ -4967,42 +4967,42 @@ void *GXSetTlutRegionCallback(void *callback) {
     return old;
 }
 
-void __SetSURegs(s32 arg0, s32 arg1) {
-    unsigned int *su;
-    unsigned int *tex;
-    unsigned int *data;
+/* Load one texture channel's size into the SU registers for a texcoord and push them: store width-1/height-1 from the TEX2 image word into the high half of the SU S/T size words, set each mirror bit from the TEX0 wrap mode, write both words to the BP FIFO and release the FIFO write lock. */ void __SetSURegs(s32 texMap, s32 texCoord) {
+    unsigned int *suChannel;
+    unsigned int *texChannel;
+    unsigned int *gx;
     unsigned int value;
-    unsigned int v1;
-    unsigned int v2;
-    unsigned int su1;
-    unsigned int su2;
-    unsigned int mode;
+    unsigned int sSize;
+    unsigned int tSize;
+    unsigned int sSizeReg;
+    unsigned int tSizeReg;
+    unsigned int tex0;
     union { unsigned int v; struct { unsigned int lo : 16; unsigned int hi : 16; } f; } u;
-    data = __GXData;
-    tex = data + arg0;
-    su = data + arg1;
-    v1 = (tex[0x564 / 4]) & 0x3FF;
-    v2 = ((tex[0x564 / 4]) >> 10) & 0x3FF;
-    su1 = su[0x108 / 4];
-    u.v = su1;
-    u.f.hi = v1;
-    su1 = u.v;
-    (data + arg1)[0x108 / 4] = su1;
-    su2 = su[0x128 / 4];
-    u.v = su2;
-    u.f.hi = v2;
-    su2 = u.v;
-    su[0x128 / 4] = su2;
-    mode = tex[0x584 / 4];
-    su1 = __rlwimi(su1, __cntlzw((mode & 3) - 1), 11, 15, 15);
-    su[0x108 / 4] = su1;
-    su2 = __rlwimi(su2, __cntlzw(((mode >> 2) & 3) - 1), 11, 15, 15);
-    su[0x128 / 4] = su2;
+    gx = __GXData;
+    texChannel = gx + texMap;
+    suChannel = gx + texCoord;
+    sSize = (texChannel[0x564 / 4]) & 0x3FF;
+    tSize = ((texChannel[0x564 / 4]) >> 10) & 0x3FF;
+    sSizeReg = suChannel[0x108 / 4];
+    u.v = sSizeReg;
+    u.f.hi = sSize;
+    sSizeReg = u.v;
+    (gx + texCoord)[0x108 / 4] = sSizeReg;
+    tSizeReg = suChannel[0x128 / 4];
+    u.v = tSizeReg;
+    u.f.hi = tSize;
+    tSizeReg = u.v;
+    suChannel[0x128 / 4] = tSizeReg;
+    tex0 = texChannel[0x584 / 4];
+    sSizeReg = __rlwimi(sSizeReg, __cntlzw((tex0 & 3) - 1), 11, 15, 15);
+    suChannel[0x108 / 4] = sSizeReg;
+    tSizeReg = __rlwimi(tSizeReg, __cntlzw(((tex0 >> 2) & 3) - 1), 11, 15, 15);
+    suChannel[0x128 / 4] = tSizeReg;
     *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = su[0x108 / 4];
+    *(volatile unsigned int *)0xCC008000 = suChannel[0x108 / 4];
     *(volatile unsigned char *)0xCC008000 = 0x61;
-    *(volatile unsigned int *)0xCC008000 = su[0x128 / 4];
-    *((unsigned short *)((char *)data + 2)) = 0;
+    *(volatile unsigned int *)0xCC008000 = suChannel[0x128 / 4];
+    *((unsigned short *)((char *)gx + 2)) = 0;
 }
 
 /* Pushes dirty texture stage unit (SU) registers to the GPU: first the indirect
