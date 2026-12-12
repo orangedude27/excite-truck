@@ -99,6 +99,9 @@ extern s32 operatorNewArray(s32, void *);
 extern s32 fn_80137C74(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80332E94[], lbl_80332EA0[];
+#define sReplayPktAllocName lbl_80332E94 /* "replaypkt": allocation name for the replay buffers */
+#define sReplayAllocLog     lbl_80332EA0 /* "playcar: allocating %dK for replay" */
+#define sReplayPktBuffers   lbl_804349B0 /* one replay-packet buffer per player */
 #pragma use_lmw_stmw off
 #pragma inline off(allocReplayBuffers)
 #pragma cplusplus on
