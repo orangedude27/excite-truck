@@ -2360,7 +2360,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
   extern void fn_80136E8C(int, int, int);
 #pragma scheduling invalid_target
 /* Clear truck control fields and deactivate its proximity-table row for an inactive racer controller. */
-void fn_80196328(void *controller) {
+void deactivateAIDriver(void *controller) {
     fn_8018ADBC(*(int *)((char *)controller + 0x294), 1.0f);
     fn_8018ADB4(*(int *)((char *)controller + 0x294), 0.0f);
     setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
@@ -2672,7 +2672,7 @@ extern "C" void fn_8019684C(void) {
     }
     for (i = 0; i < inactive.count; i++) ((void (*)(void *))fn_8019639C)(inactive.entry[i]);
     for (i = 0; i < active.count; i++) ((void (*)(void *))fn_8019639C)(active.entry[i]);
-    for (i = 0; i < inactive.count; i++) fn_80196328(inactive.entry[i]);
+    for (i = 0; i < inactive.count; i++) deactivateAIDriver(inactive.entry[i]);
     for (i = 0; i < active.count; i++) fn_801963A0(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196418(active.entry[i]);
