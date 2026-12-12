@@ -88,7 +88,7 @@ int *fn_801F1CE8(int params) {
     return (int *)(params + 0x2C);
 }
 
-int fn_801F1CF0(int arg0) {
+int isObjectFacingAwayFromCamera(int arg0) {
     /* Return whether the vector from the camera to this object (+0x24) points against the object's direction (+0x18). */
     float delta[3];
     void *camera;
@@ -1172,68 +1172,81 @@ void fn_801F34C4(void *dest, int sourceIndex) {
 
 #pragma push
 #pragma processor 750
-void fn_801F3514(void *arg0) {
-  extern float lbl_80562F74, lbl_80562F78, lbl_80562F7C, lbl_80562F80, lbl_80562F84, lbl_80562F88, lbl_80562F8C, lbl_80562F64, lbl_8055EC04, lbl_80562F48;
-  extern char lbl_8033ABC4[], lbl_8033ABF0[], lbl_8033AC18[];
+void fn_801F3514(void *arg0)
+{
+  extern float lbl_80562F74;
+  extern float lbl_80562F78;
+  extern float lbl_80562F7C;
+  extern float lbl_80562F80;
+  extern float lbl_80562F84;
+  extern float lbl_80562F88;
+  extern float lbl_80562F8C;
+  extern float lbl_80562F64;
+  extern float lbl_8055EC04;
+  extern float lbl_80562F48;
+  extern char lbl_8033ABC4[];
+  extern char lbl_8033ABF0[];
+  extern char lbl_8033AC18[];
   extern int *getWeatherState();
-  extern int fn_802C9994();
+  extern int setLightAmbientColor();
   extern int fn_802923C4();
-  extern int fn_802C9A1C();
-  extern void fn_802E30C8(const char *, ...);
+  extern int DrawList_setGlobalDirection();
+  extern void Abend_Log(const char *, ...);
   extern double mslSqrt(float);
   extern double atan(double);
   extern double sin(double);
   extern double cos(double);
   float v[3];
-  float f30, f31, sq;
-  struct {
-    int unk0;
-    float x;
-    float y;
-    float z;
-    int color;
-  } *s = arg0;
-  if (s->color == 0)
+  float f31;
+  float f30;
+  float sq;
+  char *p = (char *) arg0;
+  if ((*((int *) (p + 0x10))) == 0)
   {
-    float c, b, a;
+    float c;
+    float b;
+    float a;
     a = lbl_80562F40;
     b = lbl_80562F74;
+    lbl_80562F74 = b;
     c = lbl_80562F78;
-    s->color = 0xFDFEE7;
-    s->x = a;
-    s->y = b;
-    s->z = c;
-    fn_802E30C8(lbl_8033ABC4);
+    *((int *) (p + 0x10)) = 0xFDFEE7;
+    *((float *) (p + 4)) = a;
+    *((float *) (p + 8)) = b;
+    *((float *) (p + 0xC)) = c;
+    Abend_Log(lbl_8033ABC4);
   }
-  if (*getWeatherState() == 1)
+  if ((*getWeatherState()) == 1)
   {
-    float c, b, a;
+    float c;
+    float b;
+    float a;
     b = lbl_80562F7C;
     a = lbl_80562F40;
     c = lbl_80562F80;
-    s->color = 0x75889B;
-    s->x = a;
-    s->y = b;
-    s->z = c;
+    *((int *) (p + 0x10)) = 0x75889B;
+    *((float *) (p + 4)) = a;
+    *((float *) (p + 8)) = b;
+    *((float *) (p + 0xC)) = c;
   }
-  fn_802C9994(s->color);
-  fn_802923C4(s->color);
-  v[0] = s->x * lbl_80562F48;
-  v[1] = s->y * lbl_80562F48;
-  v[2] = s->z * lbl_80562F48;
+  setLightAmbientColor(*((int *) (((char *) arg0) + 0x10)));
+  fn_802923C4(*((int *) (((char *) arg0) + 0x10)));
+  v[0] = (*((float *) (((char *) arg0) + 4))) * lbl_80562F48;
+  v[1] = (*((float *) (((char *) arg0) + 8))) * lbl_80562F48;
+  v[2] = (*((float *) (((char *) arg0) + 0xC))) * lbl_80562F48;
   PSVECNormalize(v, v);
   sq = v[2] * v[2];
-  f30 = (float)mslSqrt(v[0] * v[0] + sq);
+  f30 = (float) mslSqrt((v[0] * v[0]) + sq);
   f31 = -v[1];
-  if ((float)atan(f31 / f30) < lbl_8055EC04)
+  if (((float) atan(f31 / f30)) < lbl_8055EC04)
   {
-    fn_802E30C8(lbl_8033AC18, (lbl_80562F84 * (float)atan(f31 / f30)) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
-    v[0] = v[0] * ((float)cos(lbl_8055EC04) / f30);
-    v[1] = -(float)sin(lbl_8055EC04);
-    v[2] = v[2] * ((float)cos(lbl_8055EC04) / f30);
+    Abend_Log(lbl_8033AC18, (lbl_80562F84 * ((float) atan(f31 / f30))) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
+    v[0] = v[0] * (((float) cos(lbl_8055EC04)) / f30);
+    v[1] = -((float) sin(lbl_8055EC04));
+    v[2] = v[2] * (((float) cos(lbl_8055EC04)) / f30);
   }
-  fn_802E30C8(lbl_8033ABF0, lbl_80562F64 + (lbl_80562F8C * -v[0]) / (lbl_80562F44 + -v[1]), lbl_80562F64 + (lbl_80562F8C * -v[2]) / (lbl_80562F44 + -v[1]));
-  fn_802C9A1C(v);
+  Abend_Log(lbl_8033ABF0, lbl_80562F64 + ((lbl_80562F8C * (-v[0])) / (lbl_80562F44 + ((0, -v[1])))), lbl_80562F64 + ((lbl_80562F8C * (-v[2])) / (lbl_80562F44 + (-v[1]))));
+  DrawList_setGlobalDirection(v);
 }
 #pragma pop
 /* Advance the sun/flare position by the velocity vector stored at +4 of the object (tail-call into updateSunFlarePosition). */
@@ -1883,7 +1896,7 @@ void fn_801F447C(void) {
 }
 
 /* For each node in a linked list starting at head: if the object at node+0x2C passes
- * fn_801F1CF0 (camera-facing / dot-product test), call DrawModelInstance on the node's
+ * isObjectFacingAwayFromCamera (camera-facing / dot-product test), call DrawModelInstance on the node's
  * value at +4. Node layout used: +4 value, +0xC next, +0x2C test object. */
 void fn_801F4480(int unused, void *head)
 {
@@ -1894,7 +1907,7 @@ void fn_801F4480(int unused, void *head)
     goto check;
 loop:
     value = *(int *)((char *)node + 4);
-    if (fn_801F1CF0((int)((char *)node + 0x2C))) {
+    if (isObjectFacingAwayFromCamera((int)((char *)node + 0x2C))) {
         DrawModelInstance(value);
     }
     node = *(void **)((char *)node + 0xC);
@@ -2179,13 +2192,13 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
 }
 #pragma pop
 
-extern int fn_801F1CF0(int);
+extern int isObjectFacingAwayFromCamera(int);
 extern int MlistClearObjectFlag(int, int);
 extern int MlistIsObjectFlagged(int, int);
 void fn_801F4C34(void *entryPtr, int drawContext) {
     /* Clear an object's per-object draw flag when it is no longer facing the camera. */
     int *entry = (int *)entryPtr;
-    if (MlistIsObjectFlagged(drawContext, entry[2]) != 0 && fn_801F1CF0(entry[1]) == 0) {
+    if (MlistIsObjectFlagged(drawContext, entry[2]) != 0 && isObjectFacingAwayFromCamera(entry[1]) == 0) {
         MlistClearObjectFlag(drawContext, entry[2]);
     }
 }
