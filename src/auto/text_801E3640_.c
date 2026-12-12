@@ -231,7 +231,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
 #pragma scheduling on
 #pragma pop
 /* Load the white texture/model resources and cache half the sphere bounds height. */
-void fn_801E3C04(void) {
+void initWhiteTextureAndSphereModel(void) {
     float a, b, d, e, c, f;
     float t;
     int tmp;
@@ -244,7 +244,7 @@ void fn_801E3C04(void) {
     lbl_8055EA68 = t * lbl_80562D08;
 }
 
-/* Release the white_zr.tex texture and sphere.mod model handles cached by fn_801E3C04. */
+/* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
 void releaseWhiteTextureAndSphereModel(void) {
 #define s_whiteTex    lbl_8055EA6C
 #define s_sphereModel lbl_8055EA64
