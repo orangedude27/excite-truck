@@ -154,7 +154,7 @@ struct ArenaMaster {
 #pragma scheduling invalid_target
 #pragma dont_inline createArenaMaster
 int createArenaMaster(void *__restrict arg0) {
-    extern int fn_8014145C(void);
+    extern int createZoneMaster(void);
     extern int createBetamaster(void);
     extern int createRingChallengeMaster(void);
     extern int createCrushMaster(void);
@@ -163,7 +163,7 @@ int createArenaMaster(void *__restrict arg0) {
     int value = *(int *)((char *)arg0 + 0x3E8);
     switch (value) {
     case 0x180201:
-        return fn_8014145C();
+        return createZoneMaster();
     case 0x180303:
         return createRingChallengeMaster();
     case 0x180302:
