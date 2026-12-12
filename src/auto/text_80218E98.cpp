@@ -2039,7 +2039,7 @@ extern "C" void *fn_8021B1C4(void *widget, s32 x, s32 y, s32 outputPtr, s32 rang
 
 extern "C" char lbl_8033F20C[];
 /* Steps the state object's clamped index (+8) up or down by 1 based on the direction flag at +0x254. */
-extern "C" void fn_8021B224(void *obj) {
+extern "C" void stepScrollOffset(void *obj) {
     s32 limit;
     s32 count;
     s32 limit2;
