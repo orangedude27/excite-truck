@@ -573,7 +573,7 @@ void appendEntryPairs(void* dst, void* srcList) {
  * below by the base entry count), otherwise, when only the single base entry
  * exists, the larger of the base entry count and the value at +0x10 of the given
  * entry; with more than one base entry, just the base entry count. */
-s32 fn_800183C0(void *entry) {
+s32 getActiveEntryCount(void *entry) {
     s32 value;
     s32 best;
 
@@ -598,14 +598,14 @@ extern void *getContestSlotEntry(s32);
 /* Build a reversed copy of a driver/vehicle pairing list: clear the destination,
  * then copy up to `count` pairs from the end of the source list towards its front
  * (last driver/vehicle first). The entry count comes from the per-slot state via
- * fn_800183C0. */
+ * getActiveEntryCount. */
 /* Build a reversed copy of a driver/vehicle pairing list: clear the destination, then copy up to the active entry count of pairs from the source list's end toward its front. */ void buildReversedEntryPairs(EntryPairList *dst, s32 slotIndex, const EntryPairList *src)
 {
   s32 count;
   s32 i;
   s32 srcDriverCount;
   s32 listSize;
-  count = fn_800183C0(getContestSlotEntry(slotIndex));
+  count = getActiveEntryCount(getContestSlotEntry(slotIndex));
   listSize = 0x48;
   memset(dst, 0, listSize);
   for (i = 0; i < count; i++)
