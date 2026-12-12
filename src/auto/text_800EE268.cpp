@@ -2594,9 +2594,7 @@ extern "C" void* memset(void*, int, u32);
 extern u8 lbl_80323770[];
 extern u8 lbl_80323790[];
 #pragma dont_inline on
-/* nw4r::snd::RemoteSpeaker::Init(): clear one speaker slot's state and create
- * the two OSAlarms it streams with, each tagged with the slot itself as user
- * data so their handlers (remoteSpeakerPlayTimeAlarmHandler, IntervalAlarmHandler) find it back. */
+/* nw4r::snd::RemoteSpeaker::Init(): clear one speaker slot's state and create the two OSAlarms it streams with, each tagged with the slot itself as user data so their handlers find it back. */
 extern "C" void* initRemoteSpeaker(void* self) {
     RemoteSpeaker* speaker = (RemoteSpeaker*)self;
 
