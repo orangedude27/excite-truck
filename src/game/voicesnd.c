@@ -92,8 +92,8 @@ void *fn_8020A6AC(void *name) {
 #pragma scheduling on
 #pragma dont_inline reset
 
-/* Allocate and construct the voice-mixer device, then register it with the mixer device registry (mode 0). */ void fn_8020A72C(void) {
-    /* Create the voice-sound mixer object and register it as a sound device. */
+/* Allocate and construct the voice-mixer device, then register it with the mixer device registry (mode 0). */
+void fn_8020A72C(void) {
     void *mixer = (void *)operatorNew(0xC, lbl_8033C35C);
     if (mixer != 0)
         mixer = ((void *(*)(void *))VoiceMixerDevice_Init)(mixer);
