@@ -169,7 +169,6 @@ s32 DrawList_setupMode3(s32);
 void DrawList_endOverlayPass(void);
 void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 
-/* Return frame delta time in seconds: when the timer mode flag is set, use the millisecond timer delta capped at 0.05s, otherwise return the fixed timestep. */
 /* Weather/particle frame delta in seconds: while the tips overlay is up use the real-time millisecond delta (capped at 0.05 s) so effects keep animating, otherwise the game's fixed timestep. */ f32 updateWeatherDeltaTime(void) {
     f32 cappedDelta;
     s32 nowMs;
