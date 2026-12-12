@@ -24,7 +24,7 @@ extern void fn_8000D884(int, int, void *, int, void *);
 extern void refreshVehicleSlotColors(void);
 extern void *getVehicleSlotRecord(void *, int);
 
-extern void *lbl_8055D54C;
+extern void *sDriverInfoCount;
 extern void freeNewArrayBlock(void *);
 extern void releaseValueFile(void);
 #pragma scheduling invalid_target
@@ -65,7 +65,7 @@ void shutdownDriverVehicleTables(void) {
     gVehicleInfoCount = 0;
     freeNewArrayBlock(gVehicleInfoList);
     gVehicleInfoList = 0;
-    lbl_8055D54C = 0;
+    sDriverInfoCount = 0;
     freeNewArrayBlock(sDriverInfoList);
     sDriverInfoList = 0;
     if (lbl_8055D538) {
@@ -98,7 +98,7 @@ void *getCarDef(int index) {
         unsigned char *davBase;
         int davIndex = 0;
         davRecord = davBase = sDriverInfoList;
-        for (davIndex = 0; davIndex < (int)lbl_8055D54C; davRecord += 0x5C, davIndex++) {
+        for (davIndex = 0; davIndex < (int)sDriverInfoCount; davRecord += 0x5C, davIndex++) {
             if (carDefId == *(int *)(davRecord + 4)) {
                 return davBase + davIndex * 0x5C;
             }
@@ -109,8 +109,8 @@ void *getCarDef(int index) {
 
 void* getCarDefCount(void) {
     /* Return the number of registered car definitions (sCarDefCount /
-     * lbl_8055D54C), i.e. the entry count of the sDriverInfoList car-def table. */
-    return lbl_8055D54C;
+     * sDriverInfoCount), i.e. the entry count of the sDriverInfoList car-def table. */
+    return sDriverInfoCount;
 }
 
 #pragma dont_inline on
@@ -302,7 +302,7 @@ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
         unsigned char *base;
         int j = 0;
         entry = base = sDriverInfoList;
-        for (j = 0; j < (int)lbl_8055D54C; entry += 0x5C, j++) {
+        for (j = 0; j < (int)sDriverInfoCount; entry += 0x5C, j++) {
             if (driverNumber == *(int *)(entry + 4)) {
                 *(int *)(base + j * 0x5C + 0x50) = vehicleOverride;
                 return;
@@ -316,7 +316,7 @@ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
 /* Set field 0x50 of the car definition entry matching `carDefId`. */
 void fn_80016928(int carDefId, int value) {
 #define sCarDefList  sDriverInfoList
-#define sCarDefCount lbl_8055D54C
+#define sCarDefCount sDriverInfoCount
 
     unsigned char *entry;
     unsigned char *base;
@@ -482,12 +482,12 @@ extern void Abend_Panic(const char *, ...);
     int vehicleCount;
 
     loadCarClassObjects();
-    lbl_8055D54C = 0;
+    sDriverInfoCount = 0;
     gVehicleInfoCount = 0;
     if (lbl_8055D538 != 0) registerDriversAndVehicles(lbl_8055D538);
     if (lbl_8055D53C != 0) registerDriversAndVehicles(lbl_8055D53C);
     if (gVehicleInfoCount == 0) Abend_Panic(lbl_802FCEEC);
-    for (driverIndex = 0, driverOffset = 0; driverIndex < (int)lbl_8055D54C; driverOffset += 0x5C, driverIndex++) {
+    for (driverIndex = 0, driverOffset = 0; driverIndex < (int)sDriverInfoCount; driverOffset += 0x5C, driverIndex++) {
         vehicleCount = (int)gVehicleInfoCount;
         foundVehicle = 0;
         driverPtr = sDriverInfoList + driverOffset;
@@ -592,7 +592,7 @@ extern "C" void registerDriverFromNode(void *configNode) {
         void *configNode; /* +0x58 node this driver was read from */
     };
     #define sDriverList  sDriverInfoList /* DriverInfo[50] */
-    #define sDriverCount lbl_8055D54C /* entries in sDriverList */
+    #define sDriverCount sDriverInfoCount /* entries in sDriverList */
     DriverInfo *driver;
     int number;
     char *name;
@@ -809,7 +809,7 @@ extern char lbl_802FD040[];
  * The number at +4 is what the game hands out to a driver / vehicle and has to
  * be unique, which is what checkDuplicateNumbers checks. */
 #define sDriverList          sDriverInfoList /* DriverInfo[50], "DriverInfoList" */
-#define sDriverCount         lbl_8055D54C /* entries in sDriverList */
+#define sDriverCount         sDriverInfoCount /* entries in sDriverList */
 #define STR_DUP_DRIVER_NUM   lbl_802FD00C /* "driver: Drivers %s and %s have the same number (%d)" */
 #define STR_DUP_VEHICLE_NUM  lbl_802FD040 /* "driver: two vehicles (%s and %s) have the same number (%d)" */
 #define debug_print          Abend_Panic  /* debug console print */
