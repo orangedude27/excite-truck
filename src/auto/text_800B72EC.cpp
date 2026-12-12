@@ -7898,27 +7898,27 @@ extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *ar
   }
 }
 #pragma unroll reset
-u16 readBitStreamBits(u8 *arg0, s32 arg1, u32 *arg2) {
-    u8 a;
-    u8 b;
-    u8 c;
-    u32 bits = *arg2;
-    u32 index = (bits >> 3) & 0x1FFF;
-    s32 shift = 0x18 - (bits & 7);
-    *arg2 = bits + arg1;
-    if (index < 0x1FFE) {
-        a = arg0[index++];
-        b = arg0[index++];
-        c = arg0[index];
+/* Read a field of the given bit width from a byte buffer at the bit cursor *bitCursor: mask off the bits below the field, shift it down, and advance the cursor. */ u16 readBitStreamBits(u8 *buffer, s32 bitCount, u32 *bitCursor) {
+    u8 byte0;
+    u8 byte1;
+    u8 byte2;
+    u32 cursor = *bitCursor;
+    u32 byteIndex = (cursor >> 3) & 0x1FFF;
+    s32 maskShift = 0x18 - (cursor & 7);
+    *bitCursor = cursor + bitCount;
+    if (byteIndex < 0x1FFE) {
+        byte0 = buffer[byteIndex++];
+        byte1 = buffer[byteIndex++];
+        byte2 = buffer[byteIndex];
     } else {
-        a = arg0[index++];
-        index &= 0x1FFF;
-        b = arg0[index++];
-        index &= 0x1FFF;
-        c = arg0[index];
+        byte0 = buffer[byteIndex++];
+        byteIndex &= 0x1FFF;
+        byte1 = buffer[byteIndex++];
+        byteIndex &= 0x1FFF;
+        byte2 = buffer[byteIndex];
     }
-    u32 value = ((u32)a << 16) | ((u32)b << 8) | c;
-    return (value & bitMasks[shift]) >> (shift - arg1);
+    u32 rawValue = ((u32)byte0 << 16) | ((u32)byte1 << 8) | byte2;
+    return (rawValue & bitMasks[maskShift]) >> (maskShift - bitCount);
 }
 
 extern "C" void fn_800C2A88(volatile s32 *, volatile s32 *, volatile s32 *, volatile s32 *);
