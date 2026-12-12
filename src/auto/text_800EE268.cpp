@@ -2616,15 +2616,15 @@ extern "C" void* fn_800EE4F0(void* self) {
 }
 /* Reset a RemoteSpeakerManager speaker slot: cancel its alarms and clear its
    state/flags and the 0x20-byte buffer at offset 9. */
-extern "C" void resetRemoteSpeaker(void *slot) {
-    u8 *p = (u8 *)slot;
-    p[2] = 0; p[3] = 0;
-    OSCancelAlarm(p + 0x38);
-    p[7] = 0;
-    OSCancelAlarm(p + 0x68);
-    p[8] = 0; p[2] = 0; p[3] = 1;
-    memset(p + 9, 0, 0x20);
-    p[6] = 0; p[7] = 0; p[8] = 0; p[5] = 0;
+/* Reset one RemoteSpeaker speaker slot: cancel both alarms and clear its state/flags and the 0x20-byte buffer at offset 9. */ extern "C" void resetRemoteSpeaker(void *speaker) {
+    u8 *bytes = (u8 *)speaker;
+    bytes[2] = 0; bytes[3] = 0;
+    OSCancelAlarm(bytes + 0x38);
+    bytes[7] = 0;
+    OSCancelAlarm(bytes + 0x68);
+    bytes[8] = 0; bytes[2] = 0; bytes[3] = 1;
+    memset(bytes + 9, 0, 0x20);
+    bytes[6] = 0; bytes[7] = 0; bytes[8] = 0; bytes[5] = 0;
 }
 
 extern "C" s32 WPADCanSendStreamData(s32);
