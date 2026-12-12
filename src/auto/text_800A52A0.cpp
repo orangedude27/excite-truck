@@ -650,7 +650,7 @@ extern "C" s32 fn_800BBEA4(IosDevice *, s32, s32 *, s32);
 extern "C" s32 NANDInit(void);
 extern "C" s32 NANDGetCurrentDir(char *);
 struct Fn800B94ECInitArgs { s32 initialized; s32 mode; void *callback; };
-extern "C" char lbl_80405D18[];
+extern "C" char s_nandCurrentDir[];
 extern "C" s32 VFiPFSD_lread(s32, s32, s32, s32, s32 *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
@@ -5462,7 +5462,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1);
 
 
 /* One entry of the prfile2 file-state table: 0x17 slots of 0xF0 bytes at
- * lbl_80405D58 (the table inside the prfile2 control block at lbl_80405D18,
+ * lbl_80405D58 (the table inside the prfile2 control block at s_nandCurrentDir,
  * which fn_800B94EC clears and puts its semaphore on).  Each slot holds one
  * NAND file opened to carry a FAT image, tagged with the file handle that
  * owns it; the table is walked by handle under the sNandSlotLock semaphore. */
