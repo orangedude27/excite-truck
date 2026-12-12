@@ -32,7 +32,7 @@ extern "C" void OVEditPushLayout(void *);
 
 extern "C" f32 lbl_805615D0;
 extern "C" s32 lerpColorChannel(u32, u32, f32);
-extern "C" void fn_80147DC0(void *, s32, s32, f32);
+extern "C" void interpolateDrawStyle(void *, s32, s32, f32);
 extern "C" void drawArtPanel(void *, s32, s32);
 extern "C" s32 lerpPackedColor(u32, u32, f32);
 
@@ -2047,7 +2047,7 @@ extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* --- a 2D icon style of the on-screen drawing code ------------------------ */
-/* 0x28 bytes.  fn_80147DC0 interpolates one of these toward another (every
+/* 0x28 bytes.  interpolateDrawStyle interpolates one of these toward another (every
    field but the word at 0x00), and drawArtPanel draws one: it maps the
    position through the screen-edge placement modes gameXToScreenX knows about
    and hands the four corners of the box to the draw list. */
@@ -2065,14 +2065,14 @@ struct DrawStyle80147BD0 {
 };
 
 /* Draws one icon whose style is part-way between two: fills a temporary style
- * by interpolating the one at style toward the one at target by t (fn_80147DC0
+ * by interpolating the one at style toward the one at target by t (interpolateDrawStyle
  * copies the word at 0x00 and lerps the rest), interpolates the packed colour
  * from color toward targetColor by the same t, and draws the result into the
  * draw list given by drawList. */
 extern "C" void drawLerpedIcon(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
                             u32 color, u32 targetColor, s32 drawList, f32 t) {
-    s32 record[12]; /* the style fn_80147DC0 fills in and drawArtPanel draws */
-    ((void (*)(void *, s32, s32))fn_80147DC0)((u32 *)record, (s32)style, (s32)target);
+    s32 record[12]; /* the style interpolateDrawStyle fills in and drawArtPanel draws */
+    ((void (*)(void *, s32, s32))interpolateDrawStyle)((u32 *)record, (s32)style, (s32)target);
     drawArtPanel((u32 *)record, lerpPackedColor(color, targetColor, t), drawList);
 }
 
@@ -2143,7 +2143,7 @@ extern "C" void interpolateHudEntry(void *arg0, s32 arg1, s32 arg2, f32 arg3)
   *((f32 *) (dst + 0x10)) = z;
   d[6] = lerpPackedColor(w18, other18, factor);
 }
-extern "C" void fn_80147DC0(void *dst, s32 srcArg, s32 endArg, f32 t)
+extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 {
   struct State
   {
