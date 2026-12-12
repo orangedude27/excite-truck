@@ -2359,7 +2359,7 @@ extern "C" void popUIContext(void);
 #pragma push
 #pragma small_data off
 /* Destructor for a UI/object type: install its vtable, release owned resources, run base teardown, and optionally free the object. */
-extern "C" void *fn_8021BBA0(void *object, s32 shouldDelete) {
+extern "C" void *destroyColumnWidget(void *object, s32 shouldDelete) {
     if (object != 0) {
         *(void **)object = columnWidgetVTable;
         fn_8022A8E4(*(s32 *)((u8 *)object + 0x244));
