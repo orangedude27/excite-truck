@@ -238,23 +238,23 @@ extern "C" void fn_801B8318(void) {
 #pragma cplusplus on
 /* Shut down the current object: notify the system, invoke its vfunc (slot f0)
  * with 1 if present, then clear the global pointer and reset the float array at
- * lbl_80436D08 to zeroF32. */
+ * sArenaSharedFloats to zeroF32. */
 extern "C" void shutdownArenaMaster(void) {
     extern void clearContestEntries(void);
-    extern float lbl_80436D08[];
+    extern float sArenaSharedFloats[];
     extern float zeroF32;
     clearContestEntries();
     if (gArenaMaster != 0)
         ((Dummy_801B8318 *)gArenaMaster)->f0(1);
-    lbl_80436D08[0] = zeroF32;
+    sArenaSharedFloats[0] = zeroF32;
     gArenaMaster = 0;
-    lbl_80436D08[1] = zeroF32;
-    lbl_80436D08[2] = zeroF32;
-    lbl_80436D08[3] = zeroF32;
-    lbl_80436D08[4] = zeroF32;
-    lbl_80436D08[5] = zeroF32;
-    lbl_80436D08[6] = zeroF32;
-    lbl_80436D08[7] = zeroF32;
+    sArenaSharedFloats[1] = zeroF32;
+    sArenaSharedFloats[2] = zeroF32;
+    sArenaSharedFloats[3] = zeroF32;
+    sArenaSharedFloats[4] = zeroF32;
+    sArenaSharedFloats[5] = zeroF32;
+    sArenaSharedFloats[6] = zeroF32;
+    sArenaSharedFloats[7] = zeroF32;
 }
 #pragma cplusplus off
 void* getArenaMaster(void) {
@@ -270,7 +270,7 @@ extern "C" void fn_801B83A8(void) {
     /* Reset the global object's state via its vtable, clear the shared float array and status flag,
      * run the global update step, and reset the associated timer to zero. */
     #define gGlobalObject gArenaMaster
-    #define gSharedFloats lbl_80436D08
+    #define gSharedFloats sArenaSharedFloats
     #define gStatusFlag arenaEventActive
     #define gTimer modeTimer
     #define gZeroFloat zeroF32
@@ -673,16 +673,16 @@ extern "C" void fn_801B8928(void *slotIndex, void *request, void *flags) {
 }
 #pragma scheduling on
 #pragma cplusplus off
-/* Returns element @p index of the shared float array at lbl_80436D08. */
+/* Returns element @p index of the shared float array at sArenaSharedFloats. */
 float fn_801B8950(int index) {
-    extern float lbl_80436D08[];
-    return lbl_80436D08[index];
+    extern float sArenaSharedFloats[];
+    return sArenaSharedFloats[index];
 }
 
-extern float lbl_80436D08[];
-/* Sets element @p index of the shared float array at lbl_80436D08 to @p value. */
+extern float sArenaSharedFloats[];
+/* Sets element @p index of the shared float array at sArenaSharedFloats to @p value. */
 void fn_801B8964(int index, float value) {
-    lbl_80436D08[index] = value;
+    sArenaSharedFloats[index] = value;
 }
 
 #pragma cplusplus on
