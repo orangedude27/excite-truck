@@ -209,25 +209,18 @@ void fn_80239AC0(void)
 #pragma small_data off
 /* Asks the player to confirm a change of the track-music setting.
  *
- * gOptionsState[6] is the music-slot state fn_80210570() read for the settings
+ * sOptionsState[6] is the music-slot state fn_80210570() read for the settings
  * screen and [7] the copy taken with it (fn_80239F74); while they differ and at
  * least one song is available (hasTrackMusicSongs), the "confirm change" message box is
  * put up from its heading and body texts, and what it answers is returned.
  * Nothing to confirm: 1. */
 s32 confirmTrackMusicChange(void) {
-#define gOptionsState sOptionsState /* settings screen state, see fn_80239F74 */
-#define MessageLookup getLocalizedText  /* message id of a "Group:NAME" text */
-#define ConfirmDialog showConfirmDialog  /* message box: heading, body, flag */
-    s32 *state = (s32 *)gOptionsState;
+    s32 *state = (s32 *)sOptionsState;
     if (state[6] != state[7] && hasTrackMusicSongs()) {
         s32 bodyMsg = getLocalizedText(lbl_80340C44); /* TrackMusic:CONFIRM_CHANGE_BODY */
         s32 headMsg = getLocalizedText(lbl_80340C24); /* TrackMusic:CONFIRM_CHANGE_HEAD */
-        return ConfirmDialog(headMsg, bodyMsg, 0);
+        return showConfirmDialog(headMsg, bodyMsg, 0);
     }
-
-#undef ConfirmDialog
-#undef MessageLookup
-#undef gOptionsState
     return 1;
 }
 #pragma pop
