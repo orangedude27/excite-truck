@@ -3931,7 +3931,7 @@ s32 fn_8011BFFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 /* Increments a refcounted object's use count under disabled interrupts.
  * If state is 1 (idle), transitions it to 2 (in-use). Returns 1 when state is 1, else 0.
  * Returns 1 for a NULL object. */
-u32 fn_8011C06C(void *obj) {
+u32 tryAcquireSyncObject(void *obj) {
     s32 oldInterrupts;
     s32 state;
     if (obj != NULL) {
@@ -3948,12 +3948,12 @@ u32 fn_8011C06C(void *obj) {
 }
 
 s32 fn_8011C0E0(s32 syncObj) {
-    /* Yield the thread until the refcounted state object at syncObj can be acquired (fn_8011C06C succeeds). */
+    /* Yield the thread until the refcounted state object at syncObj can be acquired (tryAcquireSyncObject succeeds). */
     goto check;
 yield:
     OSYieldThread();
 check:
-    if (fn_8011C06C((void*)syncObj) == 0)
+    if (tryAcquireSyncObject((void*)syncObj) == 0)
         goto yield;
 }
 
