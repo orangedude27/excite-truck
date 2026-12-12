@@ -205,11 +205,11 @@ void fn_801CB518(void) {
 }
 
 /* Queue an award event for a player if awards are active and the player entry is valid. */
-void queuePlayerAward(int playerIndex, int param) {
+/* Queue an award event for a player if awards are active and the player entry is valid. */ void queuePlayerAward(int playerIndex, int awardValue) {
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     if (fn_801CE874(playerIndex)) {
-        pushAwardsStatInt(0x22205, playerIndex, param);
-        queueAwardPlace(playerIndex, param);
+        pushAwardsStatInt(0x22205, playerIndex, awardValue);
+        queueAwardPlace(playerIndex, awardValue);
     }
 }
 
