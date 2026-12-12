@@ -52,7 +52,7 @@ extern float menuTextZero;
 // layout name at +0x00, the image to fetch at +0x60, the message printed when
 // that image is missing at +0x78 and the gText font file to load at +0xB4.
 
-// The drawing context initMenuTextContext builds from that block and fn_802452E4
+// The drawing context initMenuTextContext builds from that block and releaseMenuTextContext
 // releases; fn_80245360 draws a menu title, description and items through it.
 struct MenuTextContext {
     int unused0;    /* +0x00 */
@@ -140,7 +140,7 @@ struct Menu {
 };
 
 /* MenuTextContext_release: release the layout images and gText font handles held by a menu drawing context and clear their slots. */
-void fn_802452E4(struct MenuTextContext *context) {
+void releaseMenuTextContext(struct MenuTextContext *context) {
 #define Image_release releaseImageArt
 #define GText_releaseFont releaseFontBlock
     void *image;
