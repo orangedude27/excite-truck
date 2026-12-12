@@ -108,7 +108,7 @@ extern "C" void createSmallTrailDustEffect(void*, s32);
 extern "C" void createMediumTrailDustEffect(void*, s32);
 extern "C" void spawnEventDustEffect(void*, s32);
 extern "C" void createLargeDustEffect(void*, s32);
-extern "C" void *fn_802A44B8(void*, s32);
+extern "C" void *destroyDustRamp(void*, s32);
 extern "C" int s_dustTrailHandlerVtable[];
 extern "C" int lbl_8055F870;
 extern "C" float lbl_80564734;
@@ -622,7 +622,7 @@ extern "C" void* destroyDustTrailHandler(void* self, s32 shouldFree) {
     /* Destructor: reset vtable, tear down owned resources (+0x10, +0xC, +0x8, +0x4), and optionally free. */
     if (self != 0) {
         *(volatile void**)self = &s_dustTrailHandlerVtable;
-        fn_802A44B8(*(void**)((char*)self + 0x10), 1);
+        destroyDustRamp(*(void**)((char*)self + 0x10), 1);
         fn_8028E398(*(void**)((char*)self + 0xC));
         fn_8028E398(*(void**)((char*)self + 8));
         fn_8028E398(*(void**)((char*)self + 4));
@@ -1970,7 +1970,7 @@ extern "C" void releaseTextureRef(s32);
 extern "C" void freeNewArrayBlock(s32);
 #pragma scheduling on
 /* Destroys the particle/emitter owner at arg0: releases the texture handle at +0x60, frees the owned buffer stored at +0 (allocated with 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
-extern "C" void *fn_802A44B8(void *arg0, s32 arg1) {
+extern "C" void *destroyDustRamp(void *arg0, s32 arg1) {
     s32 ownedBuffer;
     if (arg0 != 0) {
         ((void (*)(s32))releaseTextureRef)(*(s32 *)((u8 *)arg0 + 0x60));
