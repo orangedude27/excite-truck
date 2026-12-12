@@ -1771,11 +1771,11 @@ extern "C" void destroyPlacedObjectList(F92Node **list) {
 
 #pragma dont_inline on
 /* Resolve a resource from arg0, and if it contains an "objects" child apply createDynoObjectsFromList to it with arg1. */
-extern "C" void createDynoObjectsFromResource(void *arg0, s32 arg1) {
-    F9Resource *resource = (F9Resource *)getQuietValueFile(arg0);
+/* Resolves the value file at resourcePath and, if it holds an "objects" list, creates dyno objects from that list with objectType and releases the file. */ extern "C" void createDynoObjectsFromResource(void *resourcePath, s32 objectType) {
+    F9Resource *resource = (F9Resource *)getQuietValueFile(resourcePath);
     if (resource != 0) {
         if (resource->s10(&sObjectsKey) != 0) {
-            createDynoObjectsFromList(resource->s8(&sObjectsKey), arg1);
+            createDynoObjectsFromList(resource->s8(&sObjectsKey), objectType);
         }
         releaseValueFile(resource);
     }
