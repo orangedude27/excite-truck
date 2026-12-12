@@ -4072,7 +4072,7 @@ extern "C" void setGroupTypeAndBroadcast(void *group, s32 type) {
     }
 }
 
-extern "C" void fn_801A13F4(void* self) {
+extern "C" void broadcastGroupChildren(void* self) {
     class Dispatch {
     public:
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
