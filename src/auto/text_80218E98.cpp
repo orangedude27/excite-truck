@@ -7051,19 +7051,26 @@ extern "C" void *ImageWidget_construct(void *widget, void *descriptor, s32 watch
 extern "C" void *sImageWidgetVtable[];
 /* Destructor-like cleanup: reset vtable, release owned resources/children, run
  * base cleanup, and optionally delete the object. */
-extern "C" void *ImageWidget_destroy(void *self, s32 deleting) {
-    if (self != 0) {
-        void *ownedPtr = *(void **)((u8 *)self + 0x250);
-        *(void **)self = sImageWidgetVtable;
-        if (ownedPtr != 0)
-            releaseImageArt(ownedPtr);
-        *(void **)((u8 *)self + 0x250) = 0;
-        uiContextRelease(*(void **)((u8 *)self + 0x260));
-        fn_8021915C(self, 0);
-        if (deleting > 0)
-            fn_80128668(self);
+extern "C" void *ImageWidget_destroy(void *widget, s32 deletingFlag) {
+    /* Deleting destructor of an image widget (sImageWidgetVtable slot +0x8): drop the
+       picture art at +0x250 and the UI context at +0x260 it owns, run the base widget
+       destructor, and free the widget itself when deletingFlag > 0. */
+    #define WIDGET_IMAGE    0x250 /* picture handle */
+    #define WIDGET_CONTEXT  0x260 /* UI context     */
+    if (widget != 0) {
+        void *image = *(void **)((u8 *)widget + WIDGET_IMAGE);
+        *(void **)widget = sImageWidgetVtable;
+        if (image != 0)
+            releaseImageArt(image);
+        *(void **)((u8 *)widget + WIDGET_IMAGE) = 0;
+        uiContextRelease(*(void **)((u8 *)widget + WIDGET_CONTEXT));
+        fn_8021915C(widget, 0);
+        if (deletingFlag > 0)
+            fn_80128668(widget);
     }
-    return self;
+    return widget;
+    #undef WIDGET_IMAGE
+    #undef WIDGET_CONTEXT
 }
 
 #pragma processor 750
