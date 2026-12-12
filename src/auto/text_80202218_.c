@@ -471,25 +471,25 @@ int countLoadingModPoolEntries(void) {
     extern int gModpoolEntryCount;
     extern int gModpoolEntryTable;
     extern int fn_802CE850(int);
-    int byteOffset;
-    int matchCount;
-    int index;
+    int entryOffset;
+    int loadingCount;
+    int entryIndex;
 
     if (gModpoolEntryCount <= 0)
         goto return_zero;
-    matchCount = 0;
-    index = 0;
-    byteOffset = 0;
+    loadingCount = 0;
+    entryIndex = 0;
+    entryOffset = 0;
     goto test;
 loop:
-    if (fn_802CE850(*(int *)((char *)gModpoolEntryTable + byteOffset + 12)) == 1)
-        matchCount++;
-    byteOffset += 16;
-    index++;
+    if (fn_802CE850(*(int *)((char *)gModpoolEntryTable + entryOffset + 12)) == 1)
+        loadingCount++;
+    entryOffset += 16;
+    entryIndex++;
 test:
-    if (index < gModpoolEntryCount)
+    if (entryIndex < gModpoolEntryCount)
         goto loop;
-    return matchCount;
+    return loadingCount;
 return_zero:
     return 0;
 }
