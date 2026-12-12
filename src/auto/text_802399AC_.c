@@ -214,7 +214,7 @@ void fn_80239AC0(void)
  * least one song is available (hasTrackMusicSongs), the "confirm change" message box is
  * put up from its heading and body texts, and what it answers is returned.
  * Nothing to confirm: 1. */
-s32 fn_80239DE4(void) {
+s32 confirmTrackMusicChange(void) {
 #define gOptionsState sOptionsState /* settings screen state, see fn_80239F74 */
 #define MessageLookup getLocalizedText  /* message id of a "Group:NAME" text */
 #define ConfirmDialog fn_8021521C  /* message box: heading, body, flag */
@@ -484,7 +484,7 @@ void fn_80239F74(void) {
     s.s228 = 5;
     s.s23C = 5;
     s.s238 = (s32 *)&lbl_8055BB20;
-    s.s268 = (s32 *)fn_80239DE4;
+    s.s268 = (s32 *)confirmTrackMusicChange;
     s.s240 = (s32 *)s.desc2;
     s.s1C = (s32 *)*(s32 *)((char *)lbl_802FA054 + 4);
     s.s24C = (s32 *)&lbl_8055BB28;
