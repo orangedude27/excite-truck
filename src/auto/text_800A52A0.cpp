@@ -910,7 +910,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
   typedef __va_list_struct VaList1;
 
 
-extern "C" MEMAllocator lbl_804075E0;
+extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* lbl_80559708;
 extern "C" void* lbl_8055DD98;
 extern "C" void* lbl_8055DDF0;

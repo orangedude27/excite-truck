@@ -910,7 +910,7 @@ extern "C" s32 fn_800D1EA8(void *arg0, s32 arg1);
   typedef __va_list_struct VaList1;
 
 
-extern "C" MEMAllocator lbl_804075E0;
+extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* lbl_80559708;
 extern "C" void* lbl_8055DD98;
 extern "C" void* lbl_8055DDF0;
@@ -19661,13 +19661,13 @@ extern "C" void initHomeButton(void *homeButtonInfo) {
 
     /* Initialize the home-button heap/allocator from the provided memory block,
        allocate and construct the 0x758-byte home-button state object, and run its setup. */
-    MEMInitAllocatorForExpHeap(&lbl_804075E0,
+    MEMInitAllocatorForExpHeap(&gHomeButtonAllocator,
                                MEMCreateExpHeapEx(*(void **)((u8 *)homeButtonInfo + 0x10),
                                                   *(u32 *)((u8 *)homeButtonInfo + 0x24), 0),
                                0x20);
-    lbl_80559708 = &lbl_804075E0;
-    lbl_8055DDF0 = &lbl_804075E0;
-    homeButtonObj = MEMAllocFromAllocator(&lbl_804075E0, 0x758);
+    lbl_80559708 = &gHomeButtonAllocator;
+    lbl_8055DDF0 = &gHomeButtonAllocator;
+    homeButtonObj = MEMAllocFromAllocator(&gHomeButtonAllocator, 0x758);
     if (homeButtonObj != NULL) {
         if (homeButtonObj != NULL) {
             homeButtonObj = constructHomeButton(homeButtonObj, homeButtonInfo);
