@@ -1402,7 +1402,7 @@ void releaseEventPathOracle(void) {
 }
 #pragma cplusplus reset
 /* Return 1 if the looked-up event record exists and its status field at +8 is zero, otherwise 0. */
-long fn_8027C71C(void *event) {
+long hasCareerContestRecord(void *event) {
     long contextValue;
     void *result;
     long flag;
@@ -1800,7 +1800,7 @@ long hasContestRecord(long name) {
     long pathType = event->eventId;
     switch (pathType) {
     case 0:
-        return fn_8027C71C(event);
+        return hasCareerContestRecord(event);
     case 1:
         return fn_8027CAB4(event);
     default:
