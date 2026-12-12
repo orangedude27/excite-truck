@@ -16950,7 +16950,7 @@ extern "C" s32 fn_800C083C(s32, s32, s32*);
 extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
 extern "C" void fn_800C08A8(void*, s32, s32, s16*, s32, s32, s16*);
 extern "C" void fn_800C0B68(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
-extern "C" u16 fn_800C0DF8(u8*, s32, u32*);
+extern "C" u16 readBitStreamBits(u8*, s32, u32*);
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800C0440(
@@ -17031,7 +17031,7 @@ maxForPass = maxOutput;
 }
 
 while (outputIndex < maxForPass) {
-raw = (u32)fn_800C0DF8((u8*)arg1, 0x10, (u32*)&ctx->bitIndex) << 16;
+raw = (u32)readBitStreamBits((u8*)arg1, 0x10, (u32*)&ctx->bitIndex) << 16;
 if (type == 0xD || type == 0x10) {
 bits = ctx->bitIndex;
 ctx->bitIndex = bits + 4;
@@ -17425,7 +17425,7 @@ extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *ar
   }
 }
 #pragma unroll reset
-u16 fn_800C0DF8(u8 *arg0, s32 arg1, u32 *arg2) {
+u16 readBitStreamBits(u8 *arg0, s32 arg1, u32 *arg2) {
     u8 a;
     u8 b;
     u8 c;

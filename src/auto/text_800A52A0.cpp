@@ -5829,7 +5829,7 @@ extern "C" s32 fn_800C083C(s32, s32, s32*);
 extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
 extern "C" void fn_800C08A8(void*, s32, s32, s16*, s32, s32, s16*);
 extern "C" void fn_800C0B68(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
-extern "C" u16 fn_800C0DF8(u8*, s32, u32*);
+extern "C" u16 readBitStreamBits(u8*, s32, u32*);
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800C0440(
@@ -5857,7 +5857,7 @@ extern "C" s32 readBitsMSBFirst(const u8 *, s32, u32 *);
 extern "C" void fn_800C0B68(Fn800C0B68Context *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6);
 
 #pragma unroll reset
-extern u16 fn_800C0DF8(u8 *arg0, s32 arg1, u32 *arg2);
+extern u16 readBitStreamBits(u8 *arg0, s32 arg1, u32 *arg2);
 
 
 extern "C" void fn_800C2A88(volatile s32 *, volatile s32 *, volatile s32 *, volatile s32 *);
