@@ -44,7 +44,7 @@ typedef struct TreeShadowListPool {
 } TreeShadowListPool;
 #define gTreeShadowListPool lbl_8055FA7C
 /* Pool of 0x54-byte "roadobject[]" records (global lbl_8055FA78), built by
- * fn_802BA348, filled by fn_802BA010 and destroyed by fn_802B9E4C. */
+ * fn_802BA348, filled by fn_802BA010 and destroyed by destroyRoadObjectPool. */
 typedef struct RoadObjectPool {
     int items;     /* 0x00: base of the 0x54-byte record array */
     int usedCount; /* 0x04: number of records handed out so far */
@@ -55,7 +55,7 @@ typedef struct RoadObjectPool {
 /* One record of the "roadobject[]" pool (0x54 bytes): a racing-line road piece.
  * fn_802BA348 (XLAddRacingLines) builds the pool, fn_802BA010 hands the records
  * out in order and links each into the texture entry's list at +0xC through the
- * record's own +0x10 link; fn_802B9E4C destroys the pool. */
+ * record's own +0x10 link; destroyRoadObjectPool destroys the pool. */
 typedef struct RoadObject {
     volatile int unused00;          /* 0x00: cleared by the ctor */
     volatile int unused04;          /* 0x04: cleared by the ctor */
@@ -108,7 +108,7 @@ extern int Abend_Panic(const char *, ...);
 extern void *lbl_8055FA78;
 extern void *lbl_8055FA80;
 void destroyTreeShadowListPool(void *);
-void fn_802B9E4C(void *);
+void destroyRoadObjectPool(void *);
 void fn_802B9EC8(void *);
 void destroyRecordManager(void **);
 int releaseTextureRef(void);
@@ -883,7 +883,7 @@ void fn_802B9D08(void) {
     register long i;
     base = lbl_804BFFE8;
     destroyTreeShadowListPool(&lbl_8055FA7C);
-    fn_802B9E4C(&lbl_8055FA78);
+    destroyRoadObjectPool(&lbl_8055FA78);
     list = (void **)(base + 0x0C);
     i = 0;
     offset = 0;
@@ -936,7 +936,7 @@ void destroyTreeShadowListPool(void* poolSlot) {
 
 /* Destroy the roadobject[] record pool (*poolSlot, e.g. gRoadObjectPool),
  * freeing its 0x10-byte-cookie-prefixed record array and the pool header itself. */
-void fn_802B9E4C(void* poolSlot) {
+void destroyRoadObjectPool(void* poolSlot) {
     RoadObjectPool* pool = *(RoadObjectPool**)poolSlot;
     if (pool != NULL) {
         if (pool != NULL) {
