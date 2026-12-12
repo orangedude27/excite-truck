@@ -82,6 +82,9 @@ void SoundArchiveFileReader::SetStringChunk(const void* stringChunk, u32 size) {
         GetPtrConst(mStringBase, pStringBlock->stringChunk.bankTreeOffset));
 }
 
+/* Points this reader's info block at the INFO chunk of the archive: assert the
+   chunk exists and carries the INFO signature, then keep the block after its
+   header. */
 void SoundArchiveFileReader::SetInfoChunk(const void* infoChunk, u32 size) {
     NW4HBMAssertPointerNonnull_Line(infoChunk, 120);
     const SoundArchiveFile::InfoBlock* infoBlock = static_cast<const SoundArchiveFile::InfoBlock*>(infoChunk);
