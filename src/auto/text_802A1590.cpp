@@ -220,34 +220,34 @@ loop:
     }
 }
 #pragma scheduling on
-extern "C" void shutdownTerrainTrailHandlers(void) {
+/* Uninstall the terrain-trail event handler and destroy the cached trail effect, then reset every live handler slot via its virtual reset(1) and clear all 8 slots. */ extern "C" void shutdownTerrainTrailHandlers(void) {
     /* Unregister the terrain callback and reset/clear all 8 terrain handler slots. */
     class Dummy {
     public:
         virtual void reset(int);
     };
-    register void **slot;
-    register int slotIndex;
-    register int nullSlot = 0;
+    register void **handlerSlot;
+    register int terrainIndex;
+    register int nullValue = 0;
     EventUnInstallHandler((void *)terrainTrailEventHandler);
     destroyCachedTrailEffect();
-    slot = s_terrainTrailHandlers;
-    slotIndex = 0;
+    handlerSlot = s_terrainTrailHandlers;
+    terrainIndex = 0;
     goto loop;
 loop:
     {
-        void *handler = *slot;
+        void *handler = *handlerSlot;
         if (handler == 0)
             goto next;
         if (handler == 0)
             goto clear;
         ((Dummy *)handler)->reset(1);
 clear:
-        *slot = (void *)nullSlot;
+        *handlerSlot = (void *)nullValue;
 next:
-        slotIndex++;
-        slot++;
-        if (slotIndex < 8)
+        terrainIndex++;
+        handlerSlot++;
+        if (terrainIndex < 8)
             goto loop;
     }
 }
