@@ -233,8 +233,7 @@ extern void drRenderSurface(int);
 extern void StackAlloc_applyCurrent(void);
 extern void mrModelStatusHook(unsigned char);
 extern int gModelInstances[];
-/* Tear down this model/resource list: release its handle, destroy each node's resources, then clear the head. */
-/* Tear down a model/resource list: release its handle, walk the node chain at +8 (next at +0x10) releasing each node's resources, restore render state, then clear the list head. */ void MRModel_SubmitDisplayNode(void *modelList) {
+void MRModel_SubmitDisplayNode(void *modelList) {
     void *resNode;
     if (*(int *)((char *)modelList + 8) != 0) {
         DrawList_setupMode2(*(int *)modelList);
