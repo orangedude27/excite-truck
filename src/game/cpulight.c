@@ -626,10 +626,10 @@ void drawCpuLightIndexedMode1(int positionArray, int vertexCount, unsigned short
 /* Prepare cpulight draw state for the given light mode: reset the cached GX state and texture matrix,
    bind the mode's texture to unit 1, load the two CPU-light textures into texmaps 0 and 1, set the
    alpha compare to always-pass, and configure the two-stage TEV/blend pipeline. */
-void cpulightSetupDrawForMode(int mode) {
+/* Prepare the CPU-light draw state for one draw mode: reset the cached GX state and texture matrix, bind the mode's texture to unit 1, load the two CPU-light textures into texmaps 0/1, set alpha compare to always-pass, and configure the two-stage TEV/blend pipeline. */ void cpulightSetupDrawForMode(int drawMode) {
     cpulightResetGxCache();
     loadCpuLightTexMtxScaled();
-    fn_802CADD0(mode, 1);
+    fn_802CADD0(drawMode, 1);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, GX_TEXMAP0);
     GXLoadTexObj((unsigned char *)gCpuLightTextures[1] + 0x24, GX_TEXMAP1);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
