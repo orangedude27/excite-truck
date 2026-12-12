@@ -81,7 +81,7 @@ extern "C" void fn_802C2298(void) {
 #pragma scheduling on
 
 /* mrModelUnload every boat model the loader put on the list, then empty the list. */
-void fn_802C2410(void) {
+void destroyBoatModels(void) {
     struct BoatModel {
         int modelId;        /* handle mrModelUnload releases */
         float position[3];  /* where the boat sits on the stage */

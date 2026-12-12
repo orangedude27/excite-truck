@@ -146,7 +146,7 @@ extern void setLightAmbientColor(int);
 extern void fn_802C10C4(void);
 extern char isSoftWaterMapPresent(void);
 extern void shutdownWaterSystem(void);
-extern void fn_802C2410(void);
+extern void destroyBoatModels(void);
 extern void fn_802BDC60(void);
 extern void fn_802B9D08(void);
 extern void fn_802C2A34(void);
@@ -344,7 +344,7 @@ void runUIFallbackCleanup(void) {
     fn_802C10C4();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)
         shutdownWaterSystem();
-    fn_802C2410();
+    destroyBoatModels();
     fn_802BDC60();
     fn_802B9D08();
     fn_802C2A34();
