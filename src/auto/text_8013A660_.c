@@ -484,7 +484,7 @@ extern "C" float getIdealExtTiming(void) {
 }
 
 extern "C" float randFloatInRange(int, float, float);
-extern float lbl_80561458;
+extern float timingJitterMin;
 extern float lbl_8056145C;
 #pragma push
 #pragma processor 750
@@ -493,7 +493,7 @@ extern float lbl_8056145C;
 float getJitteredElementTime(int entryIndex, int randomState) {
  void *entry = ((void *(*)(int))getAiSkillSpeedEntry)(entryIndex);
  float base = ((float (*)(int))getIdealExtTiming)(entryIndex) / *(float *)((char *)entry + 4);
- return base + base * randFloatInRange(randomState, lbl_80561458, lbl_8056145C);
+ return base + base * randFloatInRange(randomState, timingJitterMin, lbl_8056145C);
 }
 #pragma pop
 
