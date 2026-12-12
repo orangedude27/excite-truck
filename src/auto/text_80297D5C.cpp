@@ -108,7 +108,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void refreshVehicleShadow(void* = 0);
   extern void* gRingFireEffects;
   extern void* gTorchFireEffect;
-  extern void* lbl_8055F7C8;
+  extern void* gEffectSystem;
   extern void* gTorchFireMan;
   extern void* lbl_8055F7C4;
   extern void* gTexPatternSlots;
@@ -243,7 +243,7 @@ extern "C" void fn_80297ED4(void) {
     if (obj != 0) {
         obj = (int)fn_802988A4((void *)obj);
     }
-    lbl_8055F7C8 = (void *)obj;
+    gEffectSystem = (void *)obj;
 
     obj = operatorNew(0xA4, effectNames + 0x64);
     if (obj != 0) {
@@ -283,12 +283,12 @@ extern "C" void destroyRaceEffects(void) {
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
     fn_8029B9A4(lbl_8055F7D8, 1); lbl_8055F7D8 = 0;
-    destroyEffectSystem(lbl_8055F7C8, 1); lbl_8055F7C8 = 0;
+    destroyEffectSystem(gEffectSystem, 1); gEffectSystem = 0;
 }
 
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
 extern "C" void fn_802980A0(void) {
-    fn_80298AD8(lbl_8055F7C8);
+    fn_80298AD8(gEffectSystem);
     fn_8029BA0C(lbl_8055F7D8);
     fn_8029BDB8(gTorchFireMan);
     if (lbl_8055F7C4 != 0) {
@@ -311,7 +311,7 @@ extern "C" void fn_802980A0(void) {
 // Per-frame tick of the race visual/effect and backfire systems, then draw the
 // active effect slots when the effect draw-list object exists.
 extern "C" void fn_80298124(void) {
-    fn_80298BBC(lbl_8055F7C8);
+    fn_80298BBC(gEffectSystem);
     fn_8029BA8C(lbl_8055F7D8);
     void* effects = lbl_8055F7C4;
     if (effects != 0) {
@@ -323,7 +323,7 @@ extern "C" void updateRaceEffectSubsystems(void) {
     /* Run per-frame updates for several global subsystems when the global time delta is non-zero. */
     float timeDelta = readFrameTime();
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
-        updateEffectSystemEntries(lbl_8055F7C8);
+        updateEffectSystemEntries(gEffectSystem);
         spawnTorchFireEffects(gTorchFireMan);
         if (lbl_8055F7C4 != 0) updateEffectDrawFades(lbl_8055F7C4);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
@@ -1043,7 +1043,8 @@ extern "C" void updateEffectDrawFades(void *arg0)
       val = (f5 < val) ? (f5) : (val);
       val = (val > f4) ? (val) : (f4);
       *((float *) (p + 0x3C)) = val;
-      if (((int) (f2 * ((float) val))) < 1)
+      float fv = val;
+      if (((int) (f2 * fv)) < 1)
       {
         *((int *) (p + 0x34)) = 0;
       }
@@ -2825,7 +2826,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
         void *data = *(void **)entries;
         void *obj = *(void **)((char *)entries + 4);
         unsigned char flag = *(unsigned char *)((char *)entries + 0xC);
-        void *ctx = lbl_8055F7C8;
+        void *ctx = gEffectSystem;
         int enabled = (flag != 0 && *(int *)((char *)data + 0x5C) == 0xB) ? 1 : 0;
         setRaceEffectEntryEnabled(ctx, obj, enabled);
         updateRaceEffectRecord(lbl_8055F7D8, obj, flag);
