@@ -1332,7 +1332,7 @@ void initInlineItemList(void *list) {
 }
 
 /* Count gem records in all ring sets that are not yet built (record+0xC == 0). */
-s32 countUnbuiltGemRecords(void *arg0) {
+s32 countUnbuiltGemRecords(void *ringSets) {
     void **setEntries;
     s32 unbuiltCount;
     s32 setCount;
@@ -1343,7 +1343,7 @@ s32 countUnbuiltGemRecords(void *arg0) {
     s32 total;
     s32 gemCount;
     s32 gemIndex;
-    setList = *(s32 **)((u8 *)arg0 + 0x18);
+    setList = *(s32 **)((u8 *)ringSets + 0x18);
     total = 0;
     setIndex = 0;
     setCount = *(s32 *)((u8 *)setList + 4);
