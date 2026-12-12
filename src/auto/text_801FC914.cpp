@@ -129,7 +129,7 @@ void fn_801FCF18(void*, int, int);
 void addPathObjectToPool(void*, void*);
 float readFrameTime(void);
 extern float s_floatEpsilon;
-void fn_801FF6FC(void*, float);
+void updateDronePools(void*, float);
 void updatePathPools(void*, float);
     float fabs(float);
     void fn_801FF770(void*);
@@ -1701,7 +1701,7 @@ extern double __fabs(double);
 extern "C" void fn_801FF260(void *obj) {
     float value = readFrameTime();
     if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
-        fn_801FF6FC((char *)obj + 0x1008, value);
+        updateDronePools((char *)obj + 0x1008, value);
     }
 }
 #pragma pop
@@ -1857,7 +1857,7 @@ extern "C" void* fn_801FF6B4(void* pool, int shouldFree) {
 }
 
 extern "C" void fn_801FF924(void*, void*, float);
-void fn_801FF6FC(void* arg0, float farg0) {
+void updateDronePools(void* arg0, float farg0) {
     /* Update each 0x98-byte element in the container's list (count at +0x4C0). */
     char* entry = (char*)arg0;
     int i = 0;
