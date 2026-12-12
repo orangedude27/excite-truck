@@ -10,7 +10,7 @@ extern void *createModelHandle(void *, const char *, int);
 extern void *fn_801E31D8(void *, const char *, int);
 extern int fn_801E3534(void *);
 extern float fn_801EF190(int);
-extern void fn_802C7760(void *, float *, float *, float *, float *, float *, float *);
+extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 extern float lbl_80562EE0;
 extern float lbl_80562EE4;
 extern char lbl_8033A380[];
@@ -33,7 +33,7 @@ float fn_801EF190(int boundsId) {
     }
     out3 = lbl_80562EE4;
     out4 = lbl_80562EE4;
-    fn_802C7760((void *)boundsId, &out1, &out2, &out3, &out4, &out5, &out6);
+    MRModel_GetBoundingBox((void *)boundsId, &out1, &out2, &out3, &out4, &out5, &out6);
     return out4 - out3;
 }
 #pragma scheduling on

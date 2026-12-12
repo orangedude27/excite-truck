@@ -35,7 +35,7 @@ extern float lbl_8055EA68, lbl_80562D08;
 extern char lbl_80339910[], lbl_80339920[];
 extern int RegisterTextureByName(char *, int);
 extern int mrModelCreateFromPath(char *, int, int);
-extern int fn_802C7760(void *, float *, float *, float *, float *, float *, float *);
+extern int MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -239,7 +239,7 @@ void fn_801E3C04(void) {
     lbl_8055EA6C = tmp;
     tmp = mrModelCreateFromPath(lbl_80339920, 0, 0);
     lbl_8055EA64 = tmp;
-    fn_802C7760((void *)tmp, &a, &b, &c, &d, &e, &f);
+    MRModel_GetBoundingBox((void *)tmp, &a, &b, &c, &d, &e, &f);
     t = (float)fabs(e - b);
     lbl_8055EA68 = t * lbl_80562D08;
 }

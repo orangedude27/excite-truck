@@ -1777,7 +1777,7 @@ void fn_802C7758(void) {
 }
 
 /* Copies six float fields (offsets 0x2C-0x40) from a model entry to output parameters. */
-/* Read the six bounding-box floats at +0x2C..+0x40 of the model instance's data into the six output pointers. */ void fn_802C7760(void *modelId, f32 *bound0, f32 *bound1, f32 *bound2, f32 *bound3, f32 *bound4, f32 *bound5) {
+/* Read the six bounding-box floats at +0x2C..+0x40 of the model instance's data into the six output pointers. */ void MRModel_GetBoundingBox(void *modelId, f32 *bound0, f32 *bound1, f32 *bound2, f32 *bound3, f32 *bound4, f32 *bound5) {
     void *entry = MRModel_GetInstance((int)modelId);
     *bound0 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x2C);
     *bound1 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x30);
@@ -1787,10 +1787,10 @@ void fn_802C7758(void) {
     *bound5 = *(f32 *)((u8 *)*(void **)((u8 *)entry + 4) + 0x40);
 }
 
-#pragma dont_inline fn_802C7760
+#pragma dont_inline MRModel_GetBoundingBox
 /* Read a model instance's six bounding-box floats (min/max per axis) into out[0..5]. */
 void MRModel_GetBoundingBoxArray(void *model, f32 *out) {
-    fn_802C7760(model, out, out + 1, out + 2, out + 3, out + 4, out + 5);
+    MRModel_GetBoundingBox(model, out, out + 1, out + 2, out + 3, out + 4, out + 5);
 }
 
 /* Return the model instance's view tolerance (+0x1C of its group list) - the

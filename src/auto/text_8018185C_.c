@@ -785,7 +785,7 @@ void fn_80182074(void *arg0, void *arg1) {
 }
 
 extern void *operatorNew(int, const char *);
-extern void fn_802C7760(void *, float *, float *, float *, float *, float *, float *);
+extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 extern void *createModelHandle(void *, const char *, int);
 extern float *fn_801E3630(void *);
 extern void fn_801E323C(void *);
@@ -843,7 +843,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     float z27, y26, x25, x24, y23, hy, hz, z20, y19, x18, z17, y16, x15, z14;
     float x, y, z, m, half, zero, off;
 
-    fn_802C7760(self->model, &minX, &maxX, &minY, &maxY, &minZ, &maxZ);
+    MRModel_GetBoundingBox(self->model, &minX, &maxX, &minY, &maxY, &minZ, &maxZ);
     handle = createModelHandle(self->model, lbl_8055A3E8, -1);
     if (handle != 0) {
         v = fn_801E3630(handle);
