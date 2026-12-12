@@ -1404,7 +1404,7 @@ extern "C" void drawArtWidget(void *widget)
      below the 0x244-byte base widget; see initArtWidget's comment for their
      meaning. */
   struct ArtWidget {
-      void *vtable;     /* 0x00 class vtable (TextLabelVTable) */
+      void *vtable;     /* 0x00 class vtable (lbl_8033F434) */
       s32 x;            /* 0x04 box left (screen x) */
       s32 y;            /* 0x08 box top (screen y) */
       s32 padC;         /* 0x0C unused here */
