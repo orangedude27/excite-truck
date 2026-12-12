@@ -287,7 +287,7 @@ extern int sSkidSlotCount;
 extern float f32ZeroConst;
 extern void compactSkidElements(void *);
 #pragma scheduling invalid_target
-void resetSkidSystem(void) {
+/* Reset the skid system: clear the per-slot item state of every group and set every slot state back to key -1 with value 0.0f. */ void resetSkidSystem(void) {
     /* SkidSystem_Reset: clear each group's item state (+4 of every 0xC-byte
      * item) and reset every global record (flag -1, value 0.0f). */
     typedef struct { unsigned char pad[0x14]; int *items; int total; } SkidEntry;
@@ -310,7 +310,7 @@ void resetSkidSystem(void) {
         groupIndex++;
     }
     {
-        float resetValue = f32ZeroConst;
+        float zeroValue = f32ZeroConst;
         int recordOffset;
         int recordIndex;
         recordIndex = 0;
@@ -319,7 +319,7 @@ void resetSkidSystem(void) {
             SkidRecord *records = (SkidRecord *)*(volatile int *)&sSkidSlotStates;
             SkidRecord *record = (SkidRecord *)((char *)records + recordOffset);
             record->flag = -1;
-            record->value = resetValue;
+            record->value = zeroValue;
             recordIndex++;
             recordOffset += 8;
         }
