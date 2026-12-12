@@ -417,10 +417,10 @@ extern "C" void resetRaceSubsystems(void) {
 }
 
 /* Runs the virtual method 3 update pass over both global object collections:
-   fn_80292864 walks the main object list, fn_8028A9F4 handles the effect object
+   fn_80292864 walks the main object list, drawEffectSystems handles the effect object
    and the 8-slot table. The forwarded argument is unused by both callees. */
 void fn_80287AF0(void* unused) {
-    fn_8028A9F4(fn_80292864(unused));
+    drawEffectSystems(fn_80292864(unused));
 }
 
 s32 getTrackCount(void) {
