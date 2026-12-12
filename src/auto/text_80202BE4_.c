@@ -164,27 +164,34 @@ void drawShadowMapPasses(s32 shadowMapTexSlot) {
 #pragma scheduling invalid_target
 void fn_80202D50(f32 *arg0) {
     f32 y, mag, inv, ny, lo, t, th;
-    s32 i, n, r;
     register lbl_8048897C_entry *e;
+    s32 i, n, r;
     lbl_8048897C_entry *a;
     lbl_8048897C_entry *b;
     s32 ha, hb;
+    f32 temp;
+    f32 temp2;
 
     mag = PSVECMag(arg0);
     mag = (mag > lbl_805630D8) ? mag : lbl_805630D8;
     inv = lbl_805630D4 / mag;
+    temp = arg0[0] * inv;
     lo = lbl_805630CC;
     y = arg0[1] * inv;
-    ny = -y;
-    arg0[0] = arg0[0] * inv;
+    arg0[0] = temp;
+    temp2 = -y;
+    ny = temp2;
     arg0[1] = y;
     arg0[2] = arg0[2] * inv;
     ny = (lo > ny) ? lo : ny;
     th = (lbl_805630DC * (f32)fn_8002EFAC(ny)) / lbl_805630E0;
     e = lbl_8048897C.ptr + 1;
+    i = 1;
     n = lbl_8048897C.count;
+    loop_goto_1:
     r = 0;
-    for (i = 1; i < n; i++, e++) {
+    if (i < n)
+    {
         if ((f32)e->w1 > th) {
             register f32 u = lbl_805630D4;
             f32 fa, fb;
@@ -201,9 +208,12 @@ void fn_80202D50(f32 *arg0) {
             ((void (*)(s32, s32, s32, f32))drBlendTextures)(
                 ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C), hb, ha, t);
             r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C);
-            break;
+            goto loop_goto_end_1;
         }
+        i++, e++;
+        goto loop_goto_1;
     }
+    loop_goto_end_1:;
     if (r == 0) {
         s32 idx = lbl_8048897C.count - 1;
         r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8048897C.ptr[idx].w0);
@@ -697,7 +707,7 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 extern s32 fn_8012C33C(char *);
 extern void boundedSprintf(char *, s32, const char *, ...);
 extern s32 RegisterTextureByName(const char *, s32);
-extern s32 fn_802CAE98(s32, const char *);
+extern s32 setTextureSlotName(s32, const char *);
 extern s32 TextureSlot_setModes(s32, s32, s32);
 extern s32 createRenderTargetTexture(s32, s32, s32, s32);
 extern const char lbl_8033BA88[];
@@ -739,8 +749,8 @@ void fn_80203C50(unsigned int arg0)
 
   resource = createRenderTargetTexture(0x100, 0x100, 0, 1);
   sShadowMapTexture = resource;
-  fn_802CAE98(resource, first);
-  fn_802CAE98(lbl_8055ED00, base + 0x3C);
+  setTextureSlotName(resource, first);
+  setTextureSlotName(lbl_8055ED00, base + 0x3C);
   TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
   fn_80202BE4();
   lbl_8055ED08 = 1;

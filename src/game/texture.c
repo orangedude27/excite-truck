@@ -665,7 +665,7 @@ char *getTextureSlotName(int textureIndex) {
 /* Copy a texture name into the given slot's 0x20-byte name buffer, truncating to
  * 0x1F characters and always null-terminating. Does nothing for an invalid or
  * unloaded slot. */
-void fn_802CAE98(int slotIndex, char *srcName) {
+void setTextureSlotName(int slotIndex, char *srcName) {
     int charsLeft;
     char *nameDst;
     unsigned char ch;
