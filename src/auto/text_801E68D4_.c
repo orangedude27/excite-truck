@@ -67,18 +67,18 @@ void fn_801E6924(s32 buffer) {
 extern char lbl_80339A20[0x40];
 /* Allocate 8 resource buffers (0x4000 bytes each) into sAnimBufferPool and clear
  * their corresponding in-use flags in sAnimBufferInUse. */
-void initAnimBufferPool(void) {
-    volatile s32 *bufferSlot = sAnimBufferPool;
-    volatile s8 *inUseFlag = sAnimBufferInUse;
-    s32 index = 0;
+/* Fill the anim buffer pool: 8 resource streams of 0x4000 bytes into sAnimBufferPool, all in-use flags in sAnimBufferInUse cleared. */ void initAnimBufferPool(void) {
+    volatile s32 *slot = sAnimBufferPool;
+    volatile s8 *inUse = sAnimBufferInUse;
+    s32 i = 0;
 
     do {
-        *bufferSlot = createResourceStream(0x4000);
-        index += 1;
-        *inUseFlag = 0;
-        bufferSlot += 1;
-        inUseFlag += 1;
-    } while (index < 8);
+        *slot = createResourceStream(0x4000);
+        i += 1;
+        *inUse = 0;
+        slot += 1;
+        inUse += 1;
+    } while (i < 8);
 }
 
 #pragma scheduling invalid_target
