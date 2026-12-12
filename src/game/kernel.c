@@ -57,25 +57,26 @@ extern void OSTicksToCalendarTime(u64, struct OSTimeCalendar *);
     return 1U << (32 - __cntlzw(value));
 }
 #pragma scheduling invalid_target
-void buildIA8LookupRows(void *arg0, unsigned int arg1, int arg2) {
+/* Fill a 4-row IA8 lookup texture: each row is a diagonal gradient of
+ * (x, y) bytes biased by 0x80, with rowStride entries per row. */
+void buildIA8LookupRows(void *dest, unsigned int size, int rowStride) {
     #pragma opt_strength_reduction off
-    int xi;
-    int ydiff;
-    int rowoff;
-    unsigned char *p;
-    register unsigned int count = arg1 >> 3;
+    int xOffset;
+    int rowOffset;
+    unsigned char *out;
+    register unsigned int count = size >> 3;
     register int x = 0;
     register int y = 0;
     int i;
     register int row;
 
     for (row = 0; row < 4; row++) {
-        rowoff = row * arg2;
+        rowOffset = row * rowStride;
         for (i = 0; i < count; i++) {
-            xi = x - i;
-            p = (unsigned char *)arg0 + (i + rowoff) * 2;
-            p[0] = (unsigned char)(xi + 0x80);
-            p[1] = (unsigned char)((y - row) + 0x80);
+            xOffset = x - i;
+            out = (unsigned char *)dest + (i + rowOffset) * 2;
+            out[0] = (unsigned char)(xOffset + 0x80);
+            out[1] = (unsigned char)((y - row) + 0x80);
             y++;
             if (y == 4) {
                 y = 0;
