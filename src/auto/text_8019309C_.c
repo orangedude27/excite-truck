@@ -81,7 +81,7 @@ public:
 #pragma cplusplus reset
 typedef unsigned char u8;
 extern void *gAIDriverTable[];
-extern float sSecondsPerFrame, lbl_8055E57C;
+extern float sSecondsPerFrame, sAccumulatedDriverSpeed;
 extern int gCarTable[];
 extern void *lbl_804349E0[];
 extern char lbl_80333390[0x10000];
@@ -647,7 +647,7 @@ extern float sCurrentGameTime, lbl_80562140, lbl_80562144, lbl_8056215C, lbl_805
 extern float lbl_805621A0, lbl_805621A4, lbl_805621A8, lbl_805621AC;
 extern int gFrameCount;
 extern unsigned char lbl_8055E574;
-extern float lbl_8055E57C;
+extern float sAccumulatedDriverSpeed;
 extern char lbl_80333284[], lbl_80333294[];
 #pragma push
 #pragma processor 750
@@ -662,7 +662,7 @@ extern "C" void fn_80193D30(void *arg0)
   int flag = 0;
   int temp;
   float limit;
-  lbl_8055E57C = lbl_80562144;
+  sAccumulatedDriverSpeed = lbl_80562144;
   limit = sCurrentGameTime;
   {
     int eq = (fn_801769B8() == 2);
@@ -2387,7 +2387,7 @@ void fn_801963A0(void *state) {
     obj = *(void **)((char *)state + 0x294);
     value = *(float *)((char *)obj + 0x25D4);
     delta = sSecondsPerFrame * value;
-    lbl_8055E57C += delta;
+    sAccumulatedDriverSpeed += delta;
     ((void (*)(int, int, int, float, float))setProxerRowActive)(defaultProxer, *(int *)((char *)state + 0x290), 1, delta, value);
     decaySteerRate(state);
     updateDriverState(state);
