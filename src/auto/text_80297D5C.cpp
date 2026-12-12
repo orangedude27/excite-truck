@@ -1473,18 +1473,18 @@ extern "C" void attachVehicleShadow(void*, int);
 #pragma processor 750
 /* Returns nonzero when objects A and B are too far apart (the squared distance
    of their +0x24 position vectors exceeds 0.25) or their facing vectors diverge
-   (dot product below 0.9659, lbl_80564604). */
+   (dot product below 0.9659, minFacingDotProduct). */
 extern "C" int carPoseDiverged(void* objectA, void* objectB) {
     extern float PSVECSquareDistance(const void*, const void*);
     extern float PSVECDotProduct(const void*, const void*);
-    extern float lbl_80564604;
+    extern float minFacingDotProduct;
     float threshold = 0.25f;
     int result = 1;
     if (PSVECSquareDistance((char*)objectA + 0x24, (char*)objectB + 0x24) > threshold) {
         goto done;
     }
     {
-    int below = PSVECDotProduct(objectA, objectB) < lbl_80564604;
+    int below = PSVECDotProduct(objectA, objectB) < minFacingDotProduct;
     if (below == 0) {
         result = 0;
     }
