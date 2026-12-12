@@ -416,7 +416,7 @@ extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, voi
     *(float *)((char *)slot + 0x24) = value;
     *(char *)((char *)slot + 0x28) = 1;
     slotIndex = ((char *)slot - (char *)slotPool) / 44;
-    addEffectEntry(gEffectDraw, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
+    addEffectEntry(lbl_8055F7C4, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
     return slotIndex;
 }
 
