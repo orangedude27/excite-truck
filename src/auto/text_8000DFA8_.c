@@ -2461,7 +2461,7 @@ s32 fn_8000E2D8(s32 colorIndex) {
 }
 
 /* HudBar_getColorForPercent: choose the ARGB fill color for a HUD percentage bar (blinking white/red at <=15%, red at <=40%, amber at <=70%, green above 70%). */
-s32 hudBarColorForPercent(s32 percent) {
+/* ARGB fill color for a HUD percentage bar: blinking white/red at <=15%, red at <=40%, amber at <=70%, green above. */ s32 hudBarColorForPercent(s32 percent) {
     s32 barColor;
     if (percent <= BAR_BLINK_MAX_PCT) {
         if ((f32)Math_fmod(Game_getTimeSec(), sBlinkPeriodSec) > sBlinkHalfDuty)
