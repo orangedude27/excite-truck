@@ -2,7 +2,7 @@
 
 extern void Abend_Log(const char *, ...);
 extern void fn_801D02B0(void);
-extern void fn_801DCD28(int);
+extern void initGroundData(int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -620,7 +620,7 @@ void fn_801DCD24(void) {
 
 #pragma scheduling invalid_target
 /* Initialize ground/terrain data: load track.gnd when arg0 is 0, otherwise generate terrain; set update callback and flags. */
-void fn_801DCD28(int arg0) {
+void initGroundData(int arg0) {
     lbl_8055E998 = 0;
     if (arg0 == 0) {
         Abend_Log(lbl_80339468, lbl_8055E990 = loadTrackGround());
@@ -663,7 +663,7 @@ void fn_801DCDA4(void) {
 
 /* Wrapper that calls the ground/collision init routine with no explicit argument. */
 void fn_801DCE0C(void) {
-    ((void (*)(void))fn_801DCD28)();
+    ((void (*)(void))initGroundData)();
 }
 
 /* No-op stub. */
