@@ -982,25 +982,25 @@ int Abend_Panic(const char *, ...);
  * the terminator.  The copy is dead code in this build: the function first
  * panics with "LocaleUnXlator - really shouldn't use this in non-DEBUG mode"
  * (Abend_Panic prints and exits), so reverse translation only exists in DEBUG. */
-char *localeUnXlator(char *dst, const char *src) {
-    const unsigned char *s = (const unsigned char *)src;
-    int count;
-    char *out;
-    unsigned char c;
+/* nw4hbm's LocaleUnXlator, only reached in DEBUG builds: panic, then copy src into dst (at most 0x12C bytes, terminating early when the limit runs out) and return dst. In this non-DEBUG build the panic ends the process, so the copy is dead code. */ char *localeUnXlator(char *dst, const char *src) {
+    const unsigned char *srcCursor = (const unsigned char *)src;
+    int remaining;
+    char *dstCursor;
+    unsigned char ch;
 
     Abend_Panic(lbl_8032B328);
-    out = dst;
-    count = 0x12c;
+    dstCursor = dst;
+    remaining = 0x12c;
     goto copy;
 count_check:
-    if (--count > 0)
+    if (--remaining > 0)
         goto copy;
-    out[-1] = 0;
+    dstCursor[-1] = 0;
     goto done;
 copy:
-    c = *s++;
-    *out++ = c;
-    if ((signed char)c != 0)
+    ch = *srcCursor++;
+    *dstCursor++ = ch;
+    if ((signed char)ch != 0)
         goto count_check;
 done:
     return dst;
