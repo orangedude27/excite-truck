@@ -1107,7 +1107,7 @@ void fn_80136768(void) {
 }
 
 /* Destructor for a dlatlong CenterLine tracker: frees the per-segment times array at +0x50, runs the base CenterLine destructor, and frees the object when deleteFlag > 0. */
-void *fn_8013676C(void *self, s32 deleteFlag) {
+void *destroyDlatLongCenterLineTracker(void *self, s32 deleteFlag) {
 #define Mem_Free freeNewArrayBlock
 #define CenterLine_Destroy fn_8013530C
 #define OperatorDelete fn_80128668
