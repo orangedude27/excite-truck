@@ -126,13 +126,13 @@ extern "C" long *openMp3StreamFile(long path) {
  * plays from, and clears the "stream open" flag when the delete flag is set;
  * the stream is the static object at lbl_80507600, so there is nothing to
  * free here. */
-void *destroyMp3StreamFile(Mp3Stream *stream, long deleteFlag) {
-    long file;
+/* Deleting destructor of the file-backed MP3 stream: installs the destructor vtable, closes the VF file, and clears the stream-open flag when deleting. */ void *destroyMp3StreamFile(Mp3Stream *stream, long deleteFlag) {
+    long fileHandle;
     if (stream != 0) {
-        file = stream->file;
+        fileHandle = stream->file;
         stream->vtable = &mp3StreamFile_vtable;
-        if (file != 0) {
-            VFCloseFile(file);
+        if (fileHandle != 0) {
+            VFCloseFile(fileHandle);
             stream->file = 0;
         }
         if (deleteFlag > 0) mp3StreamOpen = 0;
