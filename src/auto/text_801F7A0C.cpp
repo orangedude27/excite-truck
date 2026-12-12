@@ -1718,7 +1718,7 @@ get_cur:
 /* Destroy the chain of objects linked through the +0x24 child link of `parent`,
  * starting with its first child; the chain itself is left linked, only its
  * members are destroyed. */
-extern "C" void fn_801F99CC(F92Obj *parent) {
+extern "C" void destroyPlacedObjectChildren(F92Obj *parent) {
     /* The same dispatch table as in destroyPlacedObjectList: it is kept at +0x108, so a base
      * class of that size reaches it, and its first declared virtual is the table's
      * slot 8 - the destructor, called with the delete flag set. */
@@ -1742,7 +1742,7 @@ extern "C" void fn_801F99CC(F92Obj *parent) {
 }
 #pragma scheduling on
 /* Destroy every placed object on the list whose head is *list: an object first
- * loses the child chain hanging off its +0x24 link (fn_801F99CC), then itself,
+ * loses the child chain hanging off its +0x24 link (destroyPlacedObjectChildren), then itself,
  * and the list head is cleared once the walk is done. */
 extern "C" void destroyPlacedObjectList(F92Node **list) {
     /* A placed object keeps its dispatch table at +0x108; MWCC reaches it through
@@ -1759,7 +1759,7 @@ extern "C" void destroyPlacedObjectList(F92Node **list) {
     F92Node *node = *list;
     F92Node *next;
     while (node != 0) {
-        fn_801F99CC((F92Obj *)node);
+        destroyPlacedObjectChildren((F92Obj *)node);
         next = node->next;
         if (node != 0) {
             ((Destroyable *)node)->destroy(1);
