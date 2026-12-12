@@ -75,7 +75,7 @@ void fn_802A5A38(void);
 void generateParticlePoints(void *);
 extern s32 gSnowSystem;
 extern s32 gRainSystem;
-extern f32 lbl_8055F8A0;
+extern f32 sWeatherDeltaTime;
 s32 fn_802A6A44(s32 *);
 void initSnowEmitter();
 void fn_802A59E0(void);
@@ -188,7 +188,7 @@ f32 fn_802A4A50(void) {
 
 /* Return the cached frame delta time in seconds, refreshed each frame by fn_802A4C60 via fn_802A4A50. */
 f32 fn_802A4AD4(void) {
-    return lbl_8055F8A0;
+    return sWeatherDeltaTime;
 }
 
 #pragma cplusplus on
@@ -242,7 +242,7 @@ void fn_802A4C20(void) {
 #pragma dont_inline on
 /* Updates the stored time value and refreshes the active subsystems. */
 void fn_802A4C60(void) {
-    lbl_8055F8A0 = fn_802A4A50();
+    sWeatherDeltaTime = fn_802A4A50();
     if (gRainSystem != 0) fn_802A6A7C(gRainSystem);
     if (gSnowSystem != 0) fn_802A5CA4(gSnowSystem);
     fn_802A5A38();
