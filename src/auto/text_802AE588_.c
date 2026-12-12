@@ -215,7 +215,7 @@ extern void fn_802C9648(float);
 extern void resetRaceSubsystems(int);
 extern void DrawList_reapplyProjection(void);
 extern void fn_802879E4(int);
-extern void fn_801FA6B8(void);
+extern void submitStaticGobModels(void);
 extern void submitModelBatch(void);
 extern void DrawList_resetAlpha(void);
 extern void drawBatchedStaticGobs(void);
@@ -227,7 +227,7 @@ void fn_802AE728(void) {
     resetRaceSubsystems(0);
     DrawList_reapplyProjection();
     fn_802879E4(0);
-    fn_801FA6B8();
+    submitStaticGobModels();
     submitModelBatch();
     DrawList_resetAlpha();
     drawBatchedStaticGobs();

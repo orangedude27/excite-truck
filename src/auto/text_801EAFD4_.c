@@ -776,7 +776,7 @@ void fn_801EBD70(void) {
 extern s32 isFixedViewMode(void);
 extern void buildCameraBasis(void *);
 extern void drawClothEntries(void);
-extern void fn_801FA6B8(void);
+extern void submitStaticGobModels(void);
 extern void fn_80202718(void);
 extern void fn_802879E4(s32);
 extern void resetRaceSubsystems(s32);
@@ -824,7 +824,7 @@ extern f32 gClipPlaneScale;
             fn_802879E4(0);
             fn_802C7A94(4);
         }
-        fn_801FA6B8();
+        submitStaticGobModels();
         fn_802C7730(&cameraBasis[0]);
         fn_802CDB5C(3);
         submitModelBatch();

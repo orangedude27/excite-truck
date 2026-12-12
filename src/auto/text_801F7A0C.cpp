@@ -1872,7 +1872,7 @@ extern "C" void buildStaticGobTable(void) {
 /* EventSetStaticGobActive - event-handler registry (src/game/world/event.c) callback for
  * event type 0xC, registered by initStaticGobSubsystem.  The script hands over a payload record;
  * binary-search the GOB id table buildStaticGobTable built for the GOB id it names and, on a hit,
- * write the record's byte into that GOB's +0x40 active flag (fn_801FA6B8 only draws a GOB
+ * write the record's byte into that GOB's +0x40 active flag (submitStaticGobModels only draws a GOB
  * with the flag set, and activateStageAnimations starts every GOB with it set).  Always reports the
  * 8 payload bytes as consumed. */
 extern "C" s32 applyStaticGobActiveEvent(void *payload) {
@@ -2362,7 +2362,7 @@ struct BatchedGob {
 
 #pragma scheduling on
 /* Walk the staticGobList node list and trigger MRModel_SubmitInstanceAt for active, unblocked nodes. */
-extern "C" void fn_801FA6B8(void) {
+extern "C" void submitStaticGobModels(void) {
     void *node = staticGobList;
     while (node != 0) {
         if (*((u8 *)node + 0x41) == 0 && *((u8 *)node + 0x40) != 0 && fn_801F7A0C() != 0) {
