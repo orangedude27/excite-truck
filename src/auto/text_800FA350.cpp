@@ -311,7 +311,7 @@ extern "C" u64 impl_GetSoundInfoOffset__Q46nw4hbm3snd6detail22SoundArchiveFileRe
 extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(s32, u32, void*);
 extern "C" const char lbl_80324CB0[];
 extern "C" char lbl_805598A0;
-extern "C" void fn_800FA6E8(void);
+extern "C" void soundThreadAxCallback(void);
 extern "C" void fn_800FA7E0(void*);
 extern "C" void OSInitMessageQueue(void*, void*, s32);
 extern "C" void RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(void*, void*, void (*)(void));
@@ -2709,7 +2709,7 @@ extern "C" s32 OSJoinThread(void *, s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326488[];
 
-extern "C" void fn_800FA6E8(void) {
+extern "C" void soundThreadAxCallback(void) {
     /* nw4hbm::snd::detail::SoundThread's AX mix callback.
      * Runs on every DSP sound-mix tick; the sound thread registers it with
      * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
@@ -2763,7 +2763,7 @@ extern "C" s32 fn_800FA77C(s32 arg0) {
     OSInitMessageQueue((void*)(arg0 + 0x2338), (void*)(arg0 + 0x2358), 8);
     void* manager = Instance__15EmissionManagerFv();
     RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(
-        manager, (void*)(arg0 + 0x2378), fn_800FA6E8);
+        manager, (void*)(arg0 + 0x2378), soundThreadAxCallback);
     fn_800FA7E0((void*)arg0);
     manager = Instance__15EmissionManagerFv();
     UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNode(

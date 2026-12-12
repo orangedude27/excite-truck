@@ -311,7 +311,7 @@ extern "C" u64 impl_GetSoundInfoOffset__Q46nw4hbm3snd6detail22SoundArchiveFileRe
 extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(s32, u32, void*);
 extern "C" const char lbl_80324CB0[];
 extern "C" char lbl_805598A0;
-extern "C" void fn_800FA6E8(void);
+extern "C" void soundThreadAxCallback(void);
 extern "C" void fn_800FA7E0(void*);
 extern "C" void OSInitMessageQueue(void*, void*, s32);
 extern "C" void RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(void*, void*, void (*)(void));
@@ -2500,7 +2500,7 @@ extern "C" s32 OSJoinThread(void *, s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326488[];
 
-extern "C" void fn_800FA6E8(void);
+extern "C" void soundThreadAxCallback(void);
 
 
 extern "C" s32 fn_800FA77C(s32 arg0);
