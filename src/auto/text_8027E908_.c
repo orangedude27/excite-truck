@@ -2557,9 +2557,9 @@ void *destroyUiListState(void *object, int shouldFree) {
 
 #pragma cplusplus on
 extern "C" int activateSelectedEbiEntry(void) {
-    /* If the active UI/context object is valid, invoke its vtable slots at
-     * +0x24 (next) and +0x20 (get, with selectedEbiEntry as arg), then pass the
-     * results to fn_8025C204(result, value). Otherwise fall back to suppressUiKeySound. */
+    /* Key handler: when the selection-mode-2 flag and selectedEbiEntry are set,
+     * call the entry object's next() and get() (vtable slots +0x24 and +0x20)
+     * and pass both results to fn_8025C204; otherwise suppress the UI key sound. */
     class Object {
     public:
         virtual void v0(); virtual void v1(); virtual void v2();
@@ -2569,10 +2569,10 @@ extern "C" int activateSelectedEbiEntry(void) {
     };
     int value, result;
     if (selectionMode2Flag != 0 && selectedEbiEntry != 0) {
-        Object *obj = *(Object **)((char *)selectedEbiEntry + 0x60);
-        value = obj->next();
-        obj = *(Object **)((char *)selectedEbiEntry + 0x60);
-        result = obj->get(selectedEbiEntry);
+        Object *entryObj = *(Object **)((char *)selectedEbiEntry + 0x60);
+        value = entryObj->next();
+        entryObj = *(Object **)((char *)selectedEbiEntry + 0x60);
+        result = entryObj->get(selectedEbiEntry);
         ((int (*)(int, int))fn_8025C204)(result, value);
     } else {
         suppressUiKeySound();
