@@ -1446,7 +1446,7 @@ extern "C" void Camera_ResetSlots(void);
 extern "C" int cameraSetWantedSubject(int, int);
 extern "C" void fn_80265D60(void *);
 extern "C" void resetDamageCarInfoTable(void);
-extern "C" void fn_801349C4(int);
+extern "C" void rearmAiCarProximityRecords(int);
 extern "C" void fn_801CB320(void);
 extern "C" void fn_801D481C(void);
 extern "C" void initDebugActionTimeline(void);
@@ -1562,7 +1562,7 @@ extern "C" void fn_80179320(void)
   }
   old = raceStepCount;
   raceStepCount = old + 1;
-  fn_801349C4(old);
+  rearmAiCarProximityRecords(old);
   fn_801CB320();
   fn_801D481C();
   initDebugActionTimeline();
