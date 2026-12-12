@@ -344,7 +344,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma inline_depth(0)
 /* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when that point
  * lies inside the clip rectangle; the RGB565 colour is widened to 4-byte RGBA. */
-/* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when the point is inside the clip rectangle; widen the RGB565 colour into a 4-byte pixel. */ void gxCanvasPlotPixel565(s32 x, s32 y, u32 rgb565) {
+/* Plot one opaque RGB565 pixel at (x, y) on the current GxCanvas when inside the clip rect, widened to a 4-byte RGBA pixel. */ /* Plot one opaque RGBA pixel on the current GxCanvas at (x, y) when the point is inside the clip rectangle; widen the RGB565 colour into a 4-byte pixel. */ void gxCanvasPlotPixel565(s32 x, s32 y, u32 rgb565) {
     u32 *pixel;
     u32 rgba;
     if (fn_802C3130((void *)sCurrentCanvas, x, y) != 0) {
