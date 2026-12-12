@@ -431,7 +431,7 @@ extern "C" s32 parseColorProp(void *propertySource, const char *propertyName) {
 #pragma pop
 
 // One line of on-screen text given an explicit pixel size instead of a scale:
-// the 0x1C-byte entries collectNamedTextSizeEntries collects and fn_80145538 fills from the
+// the 0x1C-byte entries collectNamedTextSizeEntries collects and initTextSizeEntry fills from the
 // level's "name", "x", "y", "elem_just", "wid", "hit" and "color" keys.
 struct TextSizeEntry80145538 {
     s32 id;            /* +0x00 "name" */
@@ -446,7 +446,7 @@ struct TextSizeEntry80145538 {
 /* Fills one on-screen text entry from a level's property set: the common
    id/x/y/justification fields by initBasicTextEntry, then the "wid"/"hit" pixel size
    and the "#rrggbb" "color" that parseColorProp parses as an integer. */
-extern "C" void fn_80145538(TextSizeEntry80145538 *entry, void *propertySource) {
+extern "C" void initTextSizeEntry(TextSizeEntry80145538 *entry, void *propertySource) {
     class PropertySet {
     public:
         virtual void f0();
@@ -1110,7 +1110,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
             void *data = result->data;
             s32 offset = count * 0x1C;
             result->count = count + 1;
-            fn_80145538((TextSizeEntry80145538 *)((char *)data + offset), item);
+            initTextSizeEntry((TextSizeEntry80145538 *)((char *)data + offset), item);
         }
         i++;
     }
@@ -1122,7 +1122,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
 /* Per-element constructor for the 0x1C-byte on-screen text entries
  * (TextSizeEntry80145538) whose array collectNamedTextSizeEntries() builds: it is handed to the
  * runtime's array constructor constructNewArray(), which calls it as ctor(entry, 1)
- * for every element.  Empty because the entry is plain data -- fn_80145538()
+ * for every element.  Empty because the entry is plain data -- initTextSizeEntry()
  * fills each one in from the level's properties afterwards. */
 extern "C" void fn_8014630C(void) {
 }
