@@ -1486,21 +1486,17 @@ extern void Abend_Log(const char *, ...);
 extern const char sStatIdentityClearedMsg[];
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Stats_onIdentityEvent: identity callback (registered via registerIdentCallback) that zeroes a player slot's statistics buffer and record count when event 0 (cleared) arrives. */
+/* Identity callback (registered via registerIdentCallback): event 0 means a slot was cleared, so drop its records. */
 void statIdentityCallback(s32 slot, s32 event) {
-#define Debug_printf Abend_Log
-#define sStatsIdentityClearedFmt sStatIdentityClearedMsg
     switch (event) {
     case 0:
-        Debug_printf(sStatsIdentityClearedFmt, slot);
+        Abend_Log(sStatIdentityClearedMsg, slot);
         memset(STAT_BUFFER + slot * STAT_SLOT_SIZE, 0, STAT_SLOT_SIZE);
         STAT_SLOTS[slot]->recordCount = 0;
         break;
     default:
         break;
     }
-#undef sStatsIdentityClearedFmt
-#undef Debug_printf
 }
 void fn_8001D7A4(void) {
     /* One-time statistics initialization hook, called by the 'Stat' memory-card
