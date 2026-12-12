@@ -2565,7 +2565,7 @@ s32 fn_8006AC4C(void) {
     s32 wasRunning;
     register WUDSyncControlView *syncCtl;
 
-    DBPrintf_8006CFA8(lbl_80313520);
+    DBPrintf_8006CFA8(STR_WUD_STOP_SYNC_SIMPLE);
     syncCtl = (WUDSyncControlView *)wudCB;
     wasRunning = 0;
     irqState = OSDisableInterrupts();
