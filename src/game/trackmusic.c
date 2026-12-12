@@ -763,20 +763,23 @@ void fn_802103B8(void) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-/* Shut down track music: fade out/stop playback, destroy the track-music resource and goalline SFX objects if present, clear current song state, and mark load slots unloaded. */
+/* Shut down track music: silence the master volume, clear the pending song
+ * request and wait for the MP3 stream to abort, then release the track-music
+ * overlay-layout resource and the goalline SFX objects, clear the current song
+ * and mark all three song slots unloaded. */
 extern "C" void trackMusicShutdown(void) {
-    class Obj { public: virtual void f(long); };
+    class ReleaseableObject { public: virtual void release(long); };
     ((void (*)(float))fn_802EC1C0)(0.0f);
     fn_802EC12C();
     fn_802EC1E4();
     if (gTrackMusicResource != 0) {
-        ((Obj *)gTrackMusicResource)->f(1);
+        ((ReleaseableObject *)gTrackMusicResource)->release(1);
     }
     gTrackMusicResource = 0;
     gTrackMusicCurrentSong = -1;
     TrackMusic_markSongsUnloaded();
     if (gGoallineSfx != 0) {
-        ((Obj *)gGoallineSfx)->f(1);
+        ((ReleaseableObject *)gGoallineSfx)->release(1);
     }
     gGoallineSfx = 0;
 }
