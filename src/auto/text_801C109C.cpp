@@ -28,7 +28,7 @@ extern "C" void fn_801C1364(int);
 extern "C" void fn_801C1320(void*);
 extern "C" void fn_801C1B60(int);
 extern "C" int operatorNew(int, int *);
-extern int fn_801C109C(int, int, int, int);
+extern int initParticleSim(int, int, int, int);
 extern "C" int fn_80128668(int);
 extern int lbl_8055A950;
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int, int);
@@ -37,7 +37,7 @@ extern "C" int freeNewArrayBlock(int);
 extern "C" int operatorNewArray(int, const char *);
 extern "C" char lbl_80336AF0[];
 extern "C" float lbl_80562908;
-extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
+extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int *base = (int *)arg0;
     register float a, b, c, d;
     int size1 = arg2 * 0x14;
@@ -95,7 +95,7 @@ extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
 
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
  * -- CodeWarrior's deleting destructor.  fn_801C1C1C allocates the 0x70-byte
- * object and fn_801C109C stores at +0 the one block operatorNewArray made for all
+ * object and initParticleSim stores at +0 the one block operatorNewArray made for all
  * of its arrays; this frees that block (freeNewArrayBlock is the free routine for
  * operatorNewArray blocks) and, when the destructor was called through delete
  * (flag > 0), the object itself (fn_80128668).  destroyTexPatternAnimation is the release
@@ -510,19 +510,19 @@ extern "C" int createParticleSim(int arg0, int arg1, int arg2) {
     /* Allocate a 0x70-byte object using the shared tag and initialize it with the given parameters. */
     int obj = operatorNew(0x70, &lbl_8055A950);
     if (obj != 0) {
-        fn_801C109C(obj, arg0, arg1, arg2, 0);
+        initParticleSim(obj, arg0, arg1, arg2, 0);
     }
     return obj;
 }
 
-extern "C" int fn_801C109C(int, int, int, int);
-extern "C" int fn_801C109C(int, int, int, int, int);
+extern "C" int initParticleSim(int, int, int, int);
+extern "C" int initParticleSim(int, int, int, int, int);
 /* Allocates a 0x70-byte object from the "ppsys" heap and initializes it
  * using the four 32-bit values stored at offsets 0x10-0x1C of params. */
 extern "C" int fn_801C1C1C(void *params) {
     int obj = operatorNew(0x70, &lbl_8055A950);
     if (obj != 0) {
-        fn_801C109C(obj,
+        initParticleSim(obj,
                     *(int *)((char *)params + 0x10),
                     *(int *)((char *)params + 0x14),
                     *(int *)((char *)params + 0x18),
