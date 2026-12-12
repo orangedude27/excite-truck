@@ -24,7 +24,7 @@ extern int getMemCardSaveImageSize(void);
 extern int findMemCardChunk(unsigned int, unsigned int, int);
 extern int rmemcardReadFile(void *, void *, int);
 extern unsigned int sBadChunkFormatMsg[];
-void fn_802E6B50(void) {
+void resetMemCardChunks(void) {
     #pragma scheduling invalid_target
     #define gChunkTable   gMemCardChunkTable
     #define gChunkCount   gMemCardChunkCount
@@ -42,7 +42,7 @@ void fn_802E6B50(void) {
     #undef gChunkTable
 }
 #pragma scheduling on
-/* Memory-card module shutdown hook, the counterpart of fn_802E6B50 (run from the
+/* Memory-card module shutdown hook, the counterpart of resetMemCardChunks (run from the
  * NAND-save teardown NandSaveShutdown).  The module owns no allocation, so there is
  * nothing to release here. */
 void MemCardShutdown(void) {}

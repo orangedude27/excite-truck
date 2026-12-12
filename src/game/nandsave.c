@@ -14,7 +14,7 @@ extern void Abend_Panic(const char *, ...);
 extern void fn_801282F4(void);
 extern void fn_801282EC(int);
 extern int operatorNewArray(int, const char *);
-extern void fn_802E6B50(void);
+extern void resetMemCardChunks(void);
 extern void addBgCallback(void *, void *);
 extern void KERNEL_AddResetCallback(void *, void *);
 extern int fn_802E8C6C(int);
@@ -347,7 +347,7 @@ void rmemcardCorruptReset(void) {
     fn_801282F4();
     fn_801282EC(0x80);
     gMemcardAsyncBuffer = operatorNewArray(0x55730, sMemcardAsyncAllocName);
-    fn_802E6B50();
+    resetMemCardChunks();
     addBgCallback((void *)rmemcardPumpAsync, &strMemcardTaskName);
     KERNEL_AddResetCallback((void *)fn_802E8C6C, &strNandResetCallbackName);
 }
@@ -397,7 +397,7 @@ extern int HomeMenu_isActive(void);
 extern char lbl_8034E130[];
 extern void Abend_Panic(const char *, ...);
 extern void MemCardShutdown(void);
-extern void fn_802E6B50(void);
+extern void resetMemCardChunks(void);
 extern void removeBgCallback(void *);
 extern void freeNewArrayBlock(int);
 extern void fn_801282F4(void);
