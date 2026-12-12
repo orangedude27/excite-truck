@@ -637,9 +637,9 @@ extern "C" void fn_801B885C(void *obj) {
 extern "C" int fn_801B8874(void) {
     /* If a certain system state is active, run its handler and report handled; otherwise forward to slot 0x88 of gArenaMaster. */
     extern int isChallengeTaskActive(void);
-    extern void fn_80161A70(void);
+    extern void drawCurrentContestSubTask(void);
     if (isChallengeTaskActive() != 0) {
-        fn_80161A70();
+        drawCurrentContestSubTask();
         return 1;
     }
     return ((Dummy_801B8874 *)gArenaMaster)->d32();

@@ -1555,7 +1555,7 @@ extern f32 lbl_80560198;
 extern s32 fn_80161C18(void);
 extern s32 updateResultsOverlay(void);
 extern s32 drawPopup(void);
-extern s32 fn_80161A70(void);
+extern s32 drawCurrentContestSubTask(void);
 extern s32 drawAllPlayerHuds(void);
 extern s32 reservedNoOp0(void);
 extern s32 reservedNoOp1(void);
@@ -1590,7 +1590,7 @@ void runSceneUpdate(void) {
     fn_80161C18();
     if (updateResultsOverlay() != 0) goto done;
     if (drawPopup() != 0) goto done;
-    if (fn_80161A70() != 0) goto done;
+    if (drawCurrentContestSubTask() != 0) goto done;
     drawAllPlayerHuds();
 
 done:
