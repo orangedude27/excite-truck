@@ -2284,7 +2284,7 @@ done:
     return 0;
 }
 
-extern f64 lbl_80561198;
+extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
@@ -2355,7 +2355,7 @@ void setStreamVolume(void *arg0, s32 arg1) {
     f32 scaled;
     if (value < 0) value = 0;
     if (value > 0x7fff) value = 0x7fff;
-    scaled = (f32) fn_8002EFBC((f32)value, lbl_80561198);
+    scaled = (f32) fn_8002EFBC((f32)value, volumeCurveExponent);
     *(s32 *)((u8 *)arg0 + 0xa4) = (s32)(lbl_805611A0 * scaled);
     applyVoiceMix(arg0, scaled);
 }
@@ -2384,7 +2384,7 @@ extern f32 lbl_805611C0;
     applyVoiceMix(player, rightGain);
 }
 
-extern f64 lbl_80561198;
+extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
@@ -9894,7 +9894,7 @@ void fn_8012748C(s32 exitCode) {
     runExitCallbackGroup(exitCode);
     KERNEL_PlatExitProcess(exitCode);
 }
-extern f64 lbl_80561198;
+extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
 extern f32 lbl_805611A0;
 extern f64 fn_8002EFBC(f32, f64);
