@@ -5881,7 +5881,7 @@ s32 fn_8014F0C8(s32 object, s32 deleteFlag) {
 
 s32 fn_8014F088(s32 arg0, s32 arg1);
 /* Initialize two art-anim manager slots and load the bonanza config. */
-void fn_8014F108(void *owner) {
+void initArtAnimSlots(void *owner) {
     void *base = owner;
     void *entry = base;
     u8 *member = (u8 *)base + 0x454;
