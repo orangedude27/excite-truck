@@ -743,7 +743,6 @@ extern void Abend_Panic(const char *);
 extern char sCpuLight8888PanicMsg[];
 extern char sCpuLight512PanicMsg[];
 extern unsigned int gCpuLightTexData;
-extern unsigned int gCpuLightTexData;
 /* Sample two vertically adjacent 16-bit CPU-light texels at (x,y) and pack them
  * as (lower texel << 16) | upper texel. */
 int sampleCpuLightTexelPair(int x, unsigned int y) {
