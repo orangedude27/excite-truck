@@ -383,7 +383,7 @@ void fn_8000B150(void *arg0) {
     }
 }
 /* Call the current handler at sActiveGameState, saving and restoring state via saveOrRestoreGameState when activeModeNeedsStateSave indicates it is needed. */
-int dispatchActiveGameState(void *unused) {
+/* Call the active game mode's handler; snapshot/restore state via saveOrRestoreGameState when activeModeNeedsStateSave says so. */ int dispatchActiveGameState(void *unused) {
     extern int saveOrRestoreGameState(int);
     if (*(void **)sActiveGameState != 0) {
         if (((int (*)(void))activeModeNeedsStateSave)() != 0) {
