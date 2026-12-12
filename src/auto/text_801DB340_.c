@@ -613,7 +613,7 @@ int buildProceduralGround(void)
 }
 #pragma opt_propagation reset
 
-void fn_801DCD24(void) {
+void freeGroundDescThunk(void) {
     /* Thunk: calls the shared free/deallocate helper. */
     fn_80128668();
 }
@@ -627,7 +627,7 @@ void initGroundData(int arg0) {
         gGroundCleanupCallback = (void (*)(int))fn_801DCA5C;
     } else {
         gGroundDesc = buildProceduralGround();
-        gGroundCleanupCallback = (void (*)(int))fn_801DCD24;
+        gGroundCleanupCallback = (void (*)(int))freeGroundDescThunk;
     }
     gGroundActive = 1;
     fn_801D02B0();
