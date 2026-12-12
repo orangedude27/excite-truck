@@ -682,7 +682,7 @@ extern "C" void fn_801A5D80(void *self, int arg1, int arg2, int mode, int arg4) 
 }
 
 #pragma cplusplus on
-extern "C" void fn_801A5E0C(void *self, int param1, int param2, int mode, int param4) {
+extern "C" void forwardSubobjectAction13(void *self, int param1, int param2, int mode, int param4) {
     /* Forward action to the subobject at +0x270C (vslot 13); on mode 0x6D reset timer/state. */
     class Subobject {
     public:
