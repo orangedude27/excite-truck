@@ -28,7 +28,7 @@ void Abend_Log(const char *, const char *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern s32 batchVertexCount, batchIndexCount, lbl_8055F2F8;
+extern s32 batchVertexCount, batchIndexCount, gNextUiCameraSlot;
 void destroyVehiclePools(void);
 #pragma push
 #pragma processor 750
@@ -153,7 +153,7 @@ void fn_80252B88(s32 slotIndex) {
  * camera slot index to zero. */
 void fn_80252BC8(void) {
 #define FreeCameraPools destroyVehiclePools
-#define nextCameraSlot lbl_8055F2F8
+#define nextCameraSlot gNextUiCameraSlot
     FreeCameraPools();
     nextCameraSlot = 0;
 #undef FreeCameraPools
@@ -165,8 +165,8 @@ void fn_80252BC8(void) {
 /* Allocates the next camera slot, initializes its state, and marks it active. */
 void createUiCameraView(void) {
     u8 scratch[0x138];
-    s32 slotIndex = lbl_8055F2F8;
-    lbl_8055F2F8 = slotIndex + 1;
+    s32 slotIndex = gNextUiCameraSlot;
+    gNextUiCameraSlot = slotIndex + 1;
     fn_801BD808();
     fn_801BDA70(scratch);
     fn_801BDA74(slotIndex, scratch);
@@ -181,7 +181,7 @@ void fn_80252C78(void) {
     /* Release the most recently allocated camera slot: flag the camera state
      * dirty and rewind the next-slot index by one. */
     #define camerasDirty lbl_8055F308
-    #define nextCameraSlot lbl_8055F2F8
+    #define nextCameraSlot gNextUiCameraSlot
     camerasDirty = 1;
     nextCameraSlot -= 1;
     #undef camerasDirty
