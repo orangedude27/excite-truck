@@ -610,7 +610,7 @@ extern f32 minusOneScalar;
 extern f32 timerExpireThreshold;
 extern f32 oneScalar;
 extern f32 lbl_805634B0;
-extern f32 lbl_805634B4;
+extern f32 fadeOutTimerFloor;
 extern s32 screenWidthPx;
 extern s32 screenHeightPx;
 extern "C" s32 lbl_8055FBDC;
@@ -914,7 +914,7 @@ extern "C" void fn_80219354(void) { ((void (*)(void))updateWidgetFadeTimers)(); 
 extern f32 minusOneScalar;
 extern f32 oneScalar;
 extern f32 lbl_805634B0;
-extern f32 lbl_805634B4;
+extern f32 fadeOutTimerFloor;
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void UIWindow_FadeInSlot(void *obj, f32 value) {
@@ -928,7 +928,7 @@ extern "C" void UIWindow_FadeInSlot(void *obj, f32 value) {
         return;
     }
     if (*(u8 *)((u8 *)obj + 0x1A) == 0) {
-        if (*(f32 *)((u8 *)obj + 0x20) < lbl_805634B4) {
+        if (*(f32 *)((u8 *)obj + 0x20) < fadeOutTimerFloor) {
             f32 divisor;
             *(f32 *)((u8 *)obj + 0x20) = oneScalar;
             if (value > threshold)
@@ -954,7 +954,7 @@ extern "C" void UIWindow_FadeOutSlot(void *obj, f32 value) {
         return;
     }
     if (*(u8 *)((u8 *)obj + 0x1A) != 0) {
-        if (*(f32 *)((u8 *)obj + 0x1C) < lbl_805634B4) {
+        if (*(f32 *)((u8 *)obj + 0x1C) < fadeOutTimerFloor) {
             *(f32 *)((u8 *)obj + 0x1C) = oneScalar;
             *(f32 *)((u8 *)obj + 0x24) = oneScalar / MAX(value, threshold);
         }
