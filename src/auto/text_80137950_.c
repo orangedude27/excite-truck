@@ -5,7 +5,7 @@ extern void *sSelectedLeague;         /* index of the selected AI league, or -1 
 extern void *sLeagueTable[4];      /* per-league data blocks (Dirt, Modified, Truck, Cup) */
 extern int sContextLeagueMap[4];        /* context -> league map, 4 means "not assigned" */
 extern unsigned char sLeagueTablesBuilt; /* set once the league tables have been built */
-extern int lbl_80559C04;           /* "Cup" */
+extern int leagueNameCup;           /* "Cup" */
 extern int lbl_80559C08;           /* "Truck" */
 extern int lbl_80559C10;           /* "Dirt" */
 extern char lbl_8032BEC0[];        /* "Modified" */
@@ -32,7 +32,7 @@ char *leagueNameForId(int league) {
     int badLeague;
     switch (league) {
         case 3:
-            return (char *)&lbl_80559C04;
+            return (char *)&leagueNameCup;
         case 1:
             return lbl_8032BEC0;
         case 2:
