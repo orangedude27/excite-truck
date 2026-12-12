@@ -6866,16 +6866,15 @@ extern "C" s32 fn_802237F0(s32 list, s32 row) {
 
 
 extern "C" int lbl_8033E458[];
-extern "C" void *constructMenuSoundList(void *self, s32 arg1, s32 arg2, s32 arg3, void *param) {
-    /* Constructor: init base, set vtable and field +0x420, register param (if non-null) and current data source. */
+/* constructMenuSoundList - MenuSoundList widget constructor: builds the base sound-row list (fn_802230A4), installs the MenuSoundList vtable lbl_8033E458, stores the data source at +0x420, and registers notify watches for it (when non-null) and the current UI-mode flag. */ extern "C" void *constructMenuSoundList(void *widget, s32 left, s32 top, s32 stringList, void *dataSource) {
     ((void (*)(void))fn_802230A4)();
-    *(void **)((u8 *)self + 0x420) = param;
-    *(void **)self = lbl_8033E458;
-    if (param != 0) {
-        addWidgetNotifyData(self, 0, param, 4);
+    *(void **)((u8 *)widget + 0x420) = dataSource;
+    *(void **)widget = lbl_8033E458;
+    if (dataSource != 0) {
+        addWidgetNotifyData(widget, 0, dataSource, 4);
     }
-    addWidgetNotifyData(self, 1, getUiModeFlag(), 1);
-    return self;
+    addWidgetNotifyData(widget, 1, getUiModeFlag(), 1);
+    return widget;
 }
 
 extern "C" void fn_802237DC(void *);
