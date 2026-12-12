@@ -98,7 +98,7 @@ extern "C" int fn_801C109C(int arg0, int arg1, int arg2, int arg3, int arg4) {
  * object and fn_801C109C stores at +0 the one block operatorNewArray made for all
  * of its arrays; this frees that block (freeNewArrayBlock is the free routine for
  * operatorNewArray blocks) and, when the destructor was called through delete
- * (flag > 0), the object itself (fn_80128668).  fn_801C1C7C is the release
+ * (flag > 0), the object itself (fn_80128668).  destroyTexPatternAnimation is the release
  * helper that passes 0 here and frees the object itself afterwards. */
 extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int self, int shouldDelete) {
     if (self != 0) {
@@ -532,7 +532,7 @@ extern "C" int fn_801C1C1C(void *params) {
 }
 
 /* Destroys a J2DAnmTexPatternTIMGPointer object and frees its storage. */
-extern "C" void fn_801C1C7C(int object) {
+extern "C" void destroyTexPatternAnimation(int object) {
     if (object != 0) {
         __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(object, 0);
         fn_80128668(object);

@@ -1453,7 +1453,7 @@ void *constructFencePost(void *object) {
     return object;
 }
 
-extern void fn_801C1C7C(void);
+extern void destroyTexPatternAnimation(void);
 /* Fence post destructor: reset the vtable, decrement the shared post count and
  * release the fence rope when the last post goes, run the obstacle-base cleanup,
  * and free the post when shouldFree > 0. */
@@ -1464,7 +1464,7 @@ void **destroyFencePost(void **post, int shouldFree) {
         if (sFencePostCount == 0) {
             int rope = sFenceRope;
             if (rope != 0) {
-                ((void (*)(int))fn_801C1C7C)(rope);
+                ((void (*)(int))destroyTexPatternAnimation)(rope);
                 sFenceRope = 0;
             }
         }

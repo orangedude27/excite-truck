@@ -707,7 +707,7 @@ float fn_801C0178(void) {
     return sCurrentGameTime;
 }
 
-extern void fn_801C1C7C(void *, int);
+extern void destroyTexPatternAnimation(void *, int);
 extern void fn_80179EE8(void *, int);
 extern void fn_80128668(void *);
 extern int sPanelCount;
@@ -719,7 +719,7 @@ void *destroyPanel(void *self, int deleteFlag) {
         *(void **)self = sPanelVtable;
         refCount = sPanelCount;
         sPanelCount = refCount - 1;
-        fn_801C1C7C(*(void **)((char *)self + 0x214), refCount);
+        destroyTexPatternAnimation(*(void **)((char *)self + 0x214), refCount);
         if (self != 0) fn_80179EE8(self, 0);
         if (deleteFlag > 0) fn_80128668(self);
     }

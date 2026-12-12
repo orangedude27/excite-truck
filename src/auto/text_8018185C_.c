@@ -76,7 +76,7 @@ extern float lbl_80561D2C;
 extern int fn_801C1BA4(int, int);
 extern int fn_801C1C1C();
 extern void *loadCarMesh(void *);
-extern int fn_801C1C7C(int);
+extern int destroyTexPatternAnimation(int);
 extern void fn_801D21B4();
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void initializeVehiclePools(int, signed char);
@@ -2691,8 +2691,8 @@ void fn_8018A654(void *arg0, void *arg1) {
 /* Release texture-pattern/animation resources owned by this object, if present. */
 void fn_8018A6F4(void *object) {
     int texPattern = *(int *)((unsigned char *)object + 0x26c8);
-    if (texPattern != 0) fn_801C1C7C(texPattern);
-    if (*(int *)((unsigned char *)object + 0x26c4) != 0) fn_801C1C7C(*(int *)((unsigned char *)object + 0x26c4));
+    if (texPattern != 0) destroyTexPatternAnimation(texPattern);
+    if (*(int *)((unsigned char *)object + 0x26c4) != 0) destroyTexPatternAnimation(*(int *)((unsigned char *)object + 0x26c4));
     if (*(int *)((unsigned char *)object + 0x26c0) != 0) fn_801D21B4(*(int *)((unsigned char *)object + 0x26c0));
 }
 
