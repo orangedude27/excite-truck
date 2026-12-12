@@ -37,7 +37,7 @@ extern s32 fontGlyphHeight(s32);
 extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
 extern char gBigTextTextureName[];
-extern s32 lbl_8055D49C;
+extern s32 gUiScaleFactor;
 extern f32 gFloatHalf;
 extern f32 gFloatHundred;
 extern f32 gSplitTopBlendLow;
@@ -120,7 +120,7 @@ extern s32 lbl_80558A94;
 extern s32 mrModelCreateFromPath(s32, s32, s32);
   extern void fn_80234470(void);
   extern s32 bigTextFontHandle;
-  extern s32 lbl_8055D49C;
+  extern s32 gUiScaleFactor;
   extern s32 fn_8023441C(void);
   extern f32 measureMaxDigitWidth(void);
       extern s32 GetRacerCount(void);
@@ -288,7 +288,7 @@ extern s32 fontGlyphHeight(s32);
 extern f32 measureMaxDigitWidth(void);
 extern s32 loadFontTexture(s32);
 extern char gBigTextTextureName[];
-extern s32 lbl_8055D49C;
+extern s32 gUiScaleFactor;
 /* Caches the ArtSet named by the resource-name string in r3: ArtSetGet opens
  * it by name and takes a reference, released later by fn_8000F464. */
 void fn_8000F440(const char *resourceName) {
@@ -2817,7 +2817,7 @@ void fn_8000EF74(register s32 arg0) {
 void initUiFontHandles(void) {
 #define defaultUiFontHandle   gDefaultUiFont
 #define uiTextScaleMetric     gUiTextScaleDivisor
-#define uiScaleFactor         lbl_8055D49C
+#define uiScaleFactor         gUiScaleFactor
 #define uiTextScaleMultiplier gUITextScale
 #define bigTextTextureName    gBigTextTextureName
     s32 fontHandle;
