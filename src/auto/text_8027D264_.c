@@ -26,7 +26,7 @@ extern void *destroyEffectGroupEntry(void *, int);
 extern void fn_8027AF94(void*);
 extern void fn_8001D868(int*);
 extern char sEffectGroupListVtable[];
-extern char lbl_80347CC0[];
+extern char effectGroupEntryVtable[];
 extern char lbl_80347CF8[];
 extern char gEventPathGroups[];
 extern void *destroyValueFileTable(void *);
@@ -113,7 +113,7 @@ void *destroyEffectGroupList(void *self, int deleteFlags) {
 }
 
 void resetContainerEntries(void *);
-/* Deleting destructor of one 0x1F4-byte effect-group entry (vtable lbl_80347CC0):
+/* Deleting destructor of one 0x1F4-byte effect-group entry (vtable effectGroupEntryVtable):
  * resets the embedded effects, deletes its 6 nw4r::ef::Effect elements at +0x24,
  * clears the entry's state fields, and optionally frees the entry itself. */
 void *destroyEffectGroupEntry(void *self, int deleteFlags) {
@@ -126,7 +126,7 @@ void *destroyEffectGroupEntry(void *self, int deleteFlags) {
     };
     struct EffectGroupEntry *entry = (struct EffectGroupEntry *)self;
     if (self != 0) {
-        entry->vtable = lbl_80347CC0;
+        entry->vtable = effectGroupEntryVtable;
         resetContainerEntries(entry);
         if (&entry->effectArray != 0) {
             __array_delete((char *)entry + 0x24, __dt__Q34nw4r2ef6EffectFv_8027D434, 0x3C, 6);
@@ -208,12 +208,12 @@ int fn_8027D578(int object, int deleteFlag) {
 }
 
 #pragma scheduling invalid_target
-/* Default constructor for a 0x1F4-byte container entry (vtable lbl_80347CC0):
+/* Default constructor for a 0x1F4-byte container entry (vtable effectGroupEntryVtable):
    initializes its 6-slot embedded array of 0x3C-byte elements at +0x24 and
    clears its active flag at +0x04. */
 void *constructEffectGroupEntry(void *thisPtr) {
     int *elements;
-    *(void **)thisPtr = lbl_80347CC0;
+    *(void **)thisPtr = effectGroupEntryVtable;
     elements = (int *)((char *)thisPtr + 0x24);
     *(int **)((char *)thisPtr + 0x18) = elements;
     *(int *)((char *)thisPtr + 0x20) = 6;
