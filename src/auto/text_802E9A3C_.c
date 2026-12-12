@@ -157,7 +157,7 @@ extern "C" void fn_802E9BCC(void *obj) {
 #pragma scheduling invalid_target
 /* Returns the name of an MP3 decoder error code, for log messages
  * ("NO_ERR", "SYNC_ERR", ... or "???" for codes it doesn't know). */
-void *fn_802E9BEC(long errorCode) {
+void *mp3ErrorName(long errorCode) {
 #define mp3Strings   lbl_8034E260 /* the mp3 module's string block */
 #define strNoError   lbl_8055D278 /* "NO_ERR" */
 #define strUnknown   lbl_8055D280 /* "???" */
@@ -630,7 +630,7 @@ void fn_802EAB28(void) {
     extern void fn_802EA7E0(void);
     extern int KERNEL_GetTimeMs(void);
     extern void fn_802E9BCC(void *);
-    extern void *fn_802E9BEC(long);
+    extern void *mp3ErrorName(long);
     extern void fn_802EAA08(void);
     extern int validateMp3StreamInfo(int *, int);
     extern void fn_800C3D9C(long);
@@ -908,7 +908,7 @@ void fn_802EAB28(void) {
                                             continue;
                                         }
                                         retries++;
-                                        ((long (*)(char *, ...))Abend_Log)(base + 0x5a0, res, fn_802E9BEC(res), sp8);
+                                        ((long (*)(char *, ...))Abend_Log)(base + 0x5a0, res, mp3ErrorName(res), sp8);
                                         if (sp8 == 0 || retries > 0x1e) {
                                             r27 = 1;
                                         } else {
