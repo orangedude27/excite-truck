@@ -779,19 +779,19 @@ void fn_801B4204(void *arg0) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Initialize 16 sound/slot entries at +0x2FC and clear the count at +0x5BC. */
-void initSoundSlotPool(void *owner) {
-    u8 *entry = (u8 *)owner + 0x2FC;
-    void *context = *(void **)sSoundTable;
-    f64 initialValue = lbl_80562650;
+void initSoundSlotPool(void *manager) {
+    u8 *slot = (u8 *)manager + 0x2FC;
+    void *soundContext = *(void **)sSoundTable;
+    f64 neverTime = lbl_80562650;
     s32 i;
-    s32 zero = 0;
-    for (i = 0; i < 0x10; i++, entry += 0x2C) {
-        *(s32 *)(entry + 0x1C) = createSound3D(context, 5, entry + 0x10, entry + 4);
-        *(s32 *)(entry + 0x20) = 0;
-        *(s32 *)(entry + 0x24) = 0;
-        *(f32 *)(entry + 0x28) = initialValue;
+    s32 unusedZero = 0;
+    for (i = 0; i < 0x10; i++, slot += 0x2C) {
+        *(s32 *)(slot + 0x1C) = createSound3D(soundContext, 5, slot + 0x10, slot + 4);
+        *(s32 *)(slot + 0x20) = 0;
+        *(s32 *)(slot + 0x24) = 0;
+        *(f32 *)(slot + 0x28) = neverTime;
     }
-    *(s32 *)((u8 *)owner + 0x5BC) = 0;
+    *(s32 *)((u8 *)manager + 0x5BC) = 0;
 }
 #pragma pop
 /* Clear the 16 recent-collision records at collisionManager+0x31C: object, key, and play time (-5.0f = never). */
