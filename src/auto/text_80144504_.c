@@ -8,7 +8,7 @@ extern f32 sSmoothOne;  //  1.0f
 extern f32 sSmoothZero;  //  0.0f
 extern f32 lbl_805615C0;  //  0.5f
 extern f32 sSmoothThree;  //  3.0f
-extern f32 lbl_805615C8;  // -1.0f
+extern f32 sSmoothNegOne;  // -1.0f
 extern f32 lbl_805615CC;  // -2.0f
 
 extern double cos(double);
@@ -173,7 +173,7 @@ void fn_80144B54(void *dst, void *src) {
  * result to fn_80144C80(), which lerps between two values by it.
  * (The curve is built as x*(-2x^2) +/- 3x^2 so both halves share one shape.) */
 f32 smoothStepSigned(f32 x) {
-#define SM_MINUS_ONE lbl_805615C8 /* -1.0f: lower clamp */
+#define SM_MINUS_ONE sSmoothNegOne /* -1.0f: lower clamp */
 #define SM_ONE       sSmoothOne /*  1.0f: upper clamp */
 #define SM_ZERO      sSmoothZero /*  0.0f: which half of the curve */
 #define SM_THREE     sSmoothThree /*  3.0f */
