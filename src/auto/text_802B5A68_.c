@@ -174,9 +174,9 @@ s32 getSelectedDebugEntry(void *arg0) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Advance the debug viewer's selected-object index (debugSelectedObjectIndex) by `delta` modulo 7,
- * skipping indices past the current material set's object count until it is valid
- * or reaches the index-6 sentinel. */
+/* Advance the debug viewer's selected-object index (debugSelectedObjectIndex) by
+ * `delta` modulo 7, skipping indices past the current material set's entry count
+ * until the index is valid or reaches the index-6 "nothing selected" sentinel. */
 void selectNextDebugObject(s32 delta) {
     s32 newIndex;
     s32 sum;
