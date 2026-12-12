@@ -10629,7 +10629,7 @@ extern "C" void *lbl_8033E770[];
  * loaded -- the bar (vscroll/hscroll.img) at +0x248 and the thumb
  * (vthumb/hthumb.img) at +0x24C -- run the base Widget destructor, and free the
  * widget when deletingFlag > 0. */
-extern "C" void *destroyScrollBarWidget(void *self, s32 deletingFlag) {
+/* Scrollbar widget deleting destructor: restore its vtable, free the bar and thumb images, run the base Widget destructor, and free the widget when deleteFlag > 0. */ extern "C" void *destroyScrollBarWidget(void *scrollBar, s32 deleteFlag) {
     /* the scroll bar widget built by initPanelWidget; mode 0 is the vertical bar */
     struct ScrollBarWidget {
         void *vtable;     /* +0x00 */
@@ -10642,19 +10642,19 @@ extern "C" void *destroyScrollBarWidget(void *self, s32 deletingFlag) {
     #define ScrollBar_vtable lbl_8033E770
     #define Image_release    releaseImageArt
 
-    if (self != NULL) {
-        ((ScrollBarWidget *)self)->vtable = ScrollBar_vtable;
-        Image_release(((ScrollBarWidget *)self)->barImage);
-        Image_release(((ScrollBarWidget *)self)->thumbImage);
-        Widget_dtor(self, 0);
-        if (deletingFlag > 0) {
-            Mem_freeObject(self);
+    if (scrollBar != NULL) {
+        ((ScrollBarWidget *)scrollBar)->vtable = ScrollBar_vtable;
+        Image_release(((ScrollBarWidget *)scrollBar)->barImage);
+        Image_release(((ScrollBarWidget *)scrollBar)->thumbImage);
+        Widget_dtor(scrollBar, 0);
+        if (deleteFlag > 0) {
+            Mem_freeObject(scrollBar);
         }
     }
 
     #undef ScrollBar_vtable
     #undef Image_release
-    return self;
+    return scrollBar;
 }
 
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8022A0CC(void *self, int shouldDelete) {
