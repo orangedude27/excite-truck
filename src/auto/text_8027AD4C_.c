@@ -507,14 +507,14 @@ extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
 #pragma push
 #pragma scheduling invalid_target
 /* Destroy all elements in the container, free its storage handle, and reset it. */
-void destroyValueFileTable(void *container) {
-    int elementOffset;
-    int index;
+/* Destroy a value-file table: reset each of its 0x1F4-byte records, release the parsed value file, and clear the table. */ void destroyValueFileTable(void *container) {
+    int recordOffset;
+    int recordIndex;
     if (*(int *)((char *)container + 4) != 0) {
-        for (index = 0, elementOffset = 0; index < *(int *)((char *)container + 0xC); elementOffset += 0x1F4, index++) {
-            resetContainerEntries((char *)*(void **)((char *)container + 8) + elementOffset);
+        for (recordIndex = 0, recordOffset = 0; recordIndex < *(int *)((char *)container + 0xC); recordOffset += 0x1F4, recordIndex++) {
+            resetContainerEntries((char *)*(void **)((char *)container + 8) + recordOffset);
         }
-        elementOffset = 0;
+        recordOffset = 0;
         *(int *)((char *)container + 0xC) = 0;
         releaseValueFile(*(int *)((char *)container + 4));
         *(int *)((char *)container + 4) = 0;
