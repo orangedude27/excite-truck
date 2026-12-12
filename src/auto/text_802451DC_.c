@@ -52,7 +52,7 @@ extern float lbl_80563830;
 // layout name at +0x00, the image to fetch at +0x60, the message printed when
 // that image is missing at +0x78 and the gText font file to load at +0xB4.
 
-// The drawing context fn_80245264 builds from that block and fn_802452E4
+// The drawing context initMenuTextContext builds from that block and fn_802452E4
 // releases; fn_80245360 draws a menu title, description and items through it.
 struct MenuTextContext {
     int unused0;    /* +0x00 */
@@ -70,7 +70,7 @@ struct MenuTextContext {
    fetched by the name in the static description block (gxGetImageArt refuses
    names over 15 characters, and the block's own message is printed when the
    image is not there), then its gText font twice; the rest is cleared. */
-int fn_80245264(struct MenuTextContext *context) {
+int initMenuTextContext(struct MenuTextContext *context) {
     char *desc = lbl_80342FC0; /* the "mc_status.lyt" description block */
     int result;
     float value;
