@@ -977,12 +977,10 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     register const char *label = (const char *)arg1;
     s32 result;
 
-    if (fn_802411D4() == 0) return 0;
+    if (MRollBothControllersReady() == 0) return 0;
     initSoundSearchResult((char *)config.words + 0x18, label, work);
     fn_8024B830((char *)config.words + 0x18, *output);
-    config.words[49] = zero;
-    work = (char *)config.words + 0x18;
-    config.words[46] = (s32)&lbl_8055BF68;
+    config.words[46] = (s32)&lbl_8055BF68; work = (char *)config.words + 0x18; config.words[49] = zero;
     config.words[48] = (s32)work;
     config.words[47] = five;
     config.words[50] = zero;
@@ -1076,7 +1074,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.parts.header = *(const ConfigTemplate *)lbl_802FA4FC;
     config.words[1] = (s32)&config.words[46];
 
-    result = fn_802146BC(config.words, -0x3E7, -0x3E7, 1,
+    result = runDescriptorUiFlow(config.words, -0x3E7, -0x3E7, 1,
                          config.words[4], config.words[3],
                          config.words[2], config.words[0]);
     if (result != -1) {
@@ -1427,7 +1425,7 @@ s32 fn_8024B618(s32 base, s32 index) {
     return base + index * 0x68 + 0xDC;
 }
 
-void fn_8024B628(void *obj) {
+void updateWindowMenuSelection(void *obj) {
     s32 index;
     /* Update menu/UI selection state from object fields and refresh display (via fn_8024B260). */
     setActiveWindowMenuIndex(*(s32 *)((char *)obj + 0x280));
