@@ -615,7 +615,7 @@ struct AnimWaitList {
 #pragma cplusplus on
 extern "C" void Abend_Log(const char *, ...);
 extern "C" int gActiveUiListState;
-extern "C" const char lbl_80348270[];
+extern "C" const char sAnimWaitListFullMsg[];
 #pragma scheduling invalid_target
 /* Appends a fixed-size (0x1E-byte) copy of src into the string buffer managed
  * by the global state in gActiveUiListState, or reports overflow via Abend_Log. */
@@ -642,7 +642,7 @@ extern "C" void addAnimToWaitFor(char *src) {
             }
         }
     }
-    Abend_Log(lbl_80348270, count);
+    Abend_Log(sAnimWaitListFullMsg, count);
 }
 
 extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
