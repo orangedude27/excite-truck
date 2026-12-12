@@ -193,7 +193,7 @@ void *fn_801288AC(void *, s32, char *, s32);
                     padBlock = ((HeapRing *)ring)->alloc(
                         (heapPendingSize - 1) &
                             (heapPendingSize - ((ringPos + 0x80) & (heapPendingSize - 1))),
-                        internalAllocLabel, 3);
+                        lbl_8032A05C, 3);
                     *(u8 *)((u8 *)padBlock - 0x1C) = 0;
                 }
             }
