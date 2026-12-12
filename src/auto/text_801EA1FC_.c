@@ -35,7 +35,7 @@ void fn_801EA1FC(void) {
 
 #pragma processor 750
 void refreshCameraProjection(s32 playerIndex, f32 fov) {
-    #pragma scheduling invalid_target
+    #pragma scheduling 603
     /* Refresh the projection/view parameters: when the camera/scene mode flag is
      * clear, use this player's stored near/far planes and the supplied FOV; when
      * set, fall back to the fixed near/far constants and the cached FOV. */
