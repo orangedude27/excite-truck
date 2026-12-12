@@ -221,15 +221,17 @@ void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
 
 #pragma push
 #pragma processor 750
-float pathmanGetMaxPathEndTime(void *arg0) {
-    float max = 0.0f;
+/* Return the longest path end time among this path group's entries, i.e. the
+ * time at which the whole group's paths have finished (0.0 for an empty group). */
+float pathmanGetMaxPathEndTime(struct PathManClientData *group) {
+    float maxEndTime = 0.0f;
     int i;
 
-    for (i = 0; i < *(int *)((char *)arg0 + 8); i++) {
-        float value = getPathEndTime(*(int *)((char *)(*(void ***)((char *)arg0 + 4))[i] + 0x28));
-        max = (max > value) ? max : value;
+    for (i = 0; i < group->count; i++) {
+        float endTime = getPathEndTime(*(int *)((char *)group->items[i] + 0x28));
+        maxEndTime = (maxEndTime > endTime) ? maxEndTime : endTime;
     }
-    return max;
+    return maxEndTime;
 }
 #pragma pop
 float fn_801DAC5C(void *arg0)
