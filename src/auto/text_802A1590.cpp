@@ -605,15 +605,16 @@ extern "C" void destroyCachedTrailEffect(void) {
 }
 
 #pragma scheduling invalid_target
-/* Initialize a terrain-object instance (vtable s_dustTrailHandlerVtable) and load its texture/config slots by querying key "texture" (s_textureKey). */
-extern "C" void *initDustTrailHandler(void *arg0, DummyReceiver_802A3314 *arg1) {
-    register void *self = arg0;
+/* Trail-type-1 constructor: install the dust-handler vtable, look up the "texture" resource
+   on the terrain receiver, and build the small/medium/event/large trail dust effects. */
+extern "C" void *initDustTrailHandler(void *trailObj, DummyReceiver_802A3314 *receiver) {
+    register void *self = trailObj;
     *(void **)self = s_dustTrailHandlerVtable;
-    s32 value = arg1->v3(&s_textureKey);
-    createSmallTrailDustEffect(self, value);
-    createMediumTrailDustEffect(self, value);
-    spawnEventDustEffect(self, value);
-    createLargeDustEffect(self, value);
+    s32 textureRes = receiver->v3(&s_textureKey);
+    createSmallTrailDustEffect(self, textureRes);
+    createMediumTrailDustEffect(self, textureRes);
+    spawnEventDustEffect(self, textureRes);
+    createLargeDustEffect(self, textureRes);
     return self;
 }
 #pragma scheduling on
