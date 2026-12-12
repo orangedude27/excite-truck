@@ -619,30 +619,30 @@ extern "C" const char sAnimWaitListFullMsg[];
 #pragma scheduling invalid_target
 /* Appends a fixed-size (0x1E-byte) copy of src into the string buffer managed
  * by the global state in gActiveUiListState, or reports overflow via Abend_Log. */
-extern "C" void addAnimToWaitFor(char *src) {
-    char *dst;
-    int remaining;
-    int count;
+/* Copies an animation name (at most 0x1E bytes) into the pending wait list's string buffer, logging an overflow message when the list is full. */ extern "C" void addAnimToWaitFor(char *animName) {
+    char *out;
+    int remainingChars;
+    int pendingCount;
     struct AnimWaitList *state = (struct AnimWaitList *)gActiveUiListState;
 
     if (state == 0) return;
-    count = state->count;
-    if (count + 1 <= state->max) {
-        remaining = 0x1e;
-        dst = state->buffer + state->count++ * 0x1e;
+    pendingCount = state->count;
+    if (pendingCount + 1 <= state->max) {
+        remainingChars = 0x1e;
+        out = state->buffer + state->count++ * 0x1e;
         goto enter;
         for (;;) {
-            if (--remaining <= 0) {
-                dst[-1] = 0;
+            if (--remainingChars <= 0) {
+                out[-1] = 0;
                 return;
             }
         enter:
-            if ((*dst++ = *src++) == 0) {
+            if ((*out++ = *animName++) == 0) {
                 return;
             }
         }
     }
-    Abend_Log(sAnimWaitListFullMsg, count);
+    Abend_Log(sAnimWaitListFullMsg, pendingCount);
 }
 
 extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
