@@ -3671,7 +3671,7 @@ extern "C" void loadPoolReleaseObject(void *arg0) {
     }
 }
 
-extern "C" void *fn_8012C9C8(void) {
+extern "C" void *acquireAsyncResourceSet(void) {
     /* Lazily create the shared AsyncResourceSet pool, then pop a block from it and bump the active-use count on success. */
     if (gAsyncResourceSetUseCount == 0) {
         void *pool = operatorNew(0x20, sAsyncResourceSetPoolName);
@@ -3705,7 +3705,7 @@ extern "C" void selectHeapRing(void);
 extern "C" void fn_801284F0(void *, void *);
 /* Allocates and initializes a 0xD0-byte object, computing an aligned size and fetching its buffer. */
 /* Create a stream buffer: pop a 0xD0-byte header from the shared pool, round the size up to 2KB, and ring-allocate the data buffer named by bufferName. */ extern "C" s32 createStreamBuffer(s32 requestedSize, void *bufferName) {
-    void *header = ((void *(*)(s32, void *))fn_8012C9C8)(0xD0, &lbl_805599C0);
+    void *header = ((void *(*)(s32, void *))acquireAsyncResourceSet)(0xD0, &lbl_805599C0);
     if (header != 0) {
         s32 zero = 0;
         *(u8 *)((u8 *)header + 0xB0) = zero;
