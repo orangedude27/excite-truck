@@ -2035,7 +2035,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume);
 #define VF_STREAM_READ_ONLY         4U  /* opened read-only */
 
 /* VF_STREAM_WRITE_STATE: a write goes to a thread of its own, which the
- * handle wakes up once its bytes are queued (fn_800B786C). */
+ * handle wakes up once its bytes are queued (vfWriteComplete). */
 #define VF_WRITE_RUNNING            0x0001 /* the thread is writing now */
 #define VF_WRITE_QUEUED             0x0002 /* a write is waiting for it */
 #define VF_WRITE_STATE_CLEAR        0xFFFC /* both write bits of a u16 cleared */
@@ -2105,7 +2105,7 @@ extern "C" s32 VFiPFOpen(s32 path, s32 mode, s32 *handleOut, s32 arg3 /* unused 
 
 extern "C" s32 fn_800B6004(void *);
 #define FN786C_RET s32
-extern "C" FN786C_RET fn_800B786C(void *);
+extern "C" FN786C_RET vfWriteComplete(void *);
 extern "C" void *VFiPFFILE_p_fclose(void *file);
 
 
@@ -2880,12 +2880,12 @@ extern "C" void vfLockRelease(void *lock) {
 }
 
 extern void *lbl_8055DD10;
-/* DSP-init callback: reset the global count of active file-write semaphores (decremented by fn_800B786C as writes complete) to zero. */
+/* DSP-init callback: reset the global count of active file-write semaphores (decremented by vfWriteComplete as writes complete) to zero. */
 extern "C" void __AXDSPInitCallback_800B7860(void) {
     lbl_8055DD10 = 0;
 }
 
-extern "C" FN786C_RET fn_800B786C(void *file) {
+extern "C" FN786C_RET vfWriteComplete(void *file) {
     /* On write completion, release the stream's prfile2 semaphore; when the stream
        has no queued write bytes or pending work left, delete the semaphore, clear
        its handle and decrement the global semaphore count. */

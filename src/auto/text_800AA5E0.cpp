@@ -3088,7 +3088,7 @@ extern "C" void VFiPFFILE_FinalizeAllFiles(u8 *volume);
 #define VF_STREAM_READ_ONLY         4U  /* opened read-only */
 
 /* VF_STREAM_WRITE_STATE: a write goes to a thread of its own, which the
- * handle wakes up once its bytes are queued (fn_800B786C). */
+ * handle wakes up once its bytes are queued (vfWriteComplete). */
 #define VF_WRITE_RUNNING            0x0001 /* the thread is writing now */
 #define VF_WRITE_QUEUED             0x0002 /* a write is waiting for it */
 #define VF_WRITE_STATE_CLEAR        0xFFFC /* both write bits of a u16 cleared */
@@ -3155,7 +3155,7 @@ enum {
 
 extern "C" s32 fn_800B6004(void *);
 #define FN786C_RET s32
-extern "C" FN786C_RET fn_800B786C(void *);
+extern "C" FN786C_RET vfWriteComplete(void *);
 extern "C" void *VFiPFFILE_p_fclose(void *file);
 
 
@@ -3731,7 +3731,7 @@ extern void *lbl_8055DD10;
 extern "C" void __AXDSPInitCallback_800B7860(void);
 
 
-extern "C" FN786C_RET fn_800B786C(void *file);
+extern "C" FN786C_RET vfWriteComplete(void *file);
 
 
 extern void fn_800B78EC(void);
