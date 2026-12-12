@@ -1332,7 +1332,7 @@ void initInlineItemList(void *list) {
 }
 
 /* Count gem records in all ring sets that are not yet built (record+0xC == 0). */
-s32 fn_8016D544(void *arg0) {
+s32 countUnbuiltGemRecords(void *arg0) {
     void **setEntries;
     s32 unbuiltCount;
     s32 setCount;
