@@ -809,7 +809,7 @@ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 
   /* Base UI widget destructor: install the widget vtable, free each owned subobject
      pointer (0x10-byte slots from +0x3C, count at +0x230), and free this object when
      deletingFlag > 0. */
-extern "C" void *fn_8021915C(void *self, u32 deletingFlag) {
+extern "C" void *destroyWidgetBase(void *self, u32 deletingFlag) {
     u8 *slot;
     s32 slotIndex;
 
@@ -838,7 +838,7 @@ struct MovieWidgetLayout {
 };
 #define MovieWidget_vtable lbl_8033E350
 #define Movie_destroy      movieDestroy
-#define Widget_dtor        fn_8021915C
+#define Widget_dtor        destroyWidgetBase
 #define Mem_freeObject     fn_80128668
 
 extern "C" void fn_802191F0(void *widget, s32 left, s32 top) {
@@ -1135,7 +1135,7 @@ extern "C" void screenToViewportRect(s32, s32, s32, s32, s32 *, s32 *, s32 *, s3
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80219900(void *self, int shouldDelete) {
     /* Destroys a MemorySoundArchive instance and optionally deletes it. */
     if (self != 0) {
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -1335,7 +1335,7 @@ extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
             break;
         }
         *(void **)((u8 *)widget + 0x248) = 0;
-        fn_8021915C(widget, 0);
+        destroyWidgetBase(widget, 0);
         if (shouldDelete > 0)
             fn_80128668(widget);
     }
@@ -1588,11 +1588,11 @@ extern "C" void *constructOverlayQuadWidget(void *object, s32 label, u8 flagA, u
     return object;
 }
 
-/* Destroys a nw4hbm::snd::MemorySoundArchive variant (base subobject via fn_8021915C)
+/* Destroys a nw4hbm::snd::MemorySoundArchive variant (base subobject via destroyWidgetBase)
  * and, if shouldDelete > 0, frees the storage. */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021A650(void *self, int shouldDelete) {
     if (self != 0) {
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -1952,7 +1952,7 @@ extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021AF9C(void *self, int shouldDelete) {
     /* Scalar deleting destructor: destroy contents, then free this object when requested. */
     if (self != 0) {
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -2113,12 +2113,12 @@ extern "C" void fn_8021B3BC(void *object, s32 canvasState) {
 
 extern "C" s32 fn_80128668(void*);
 /* DisposeCallbackManager destructor helper: if object is non-null, run base
- * destructor logic via fn_8021915C(object, 0), and if shouldDelete > 0, free it. */
+ * destructor logic via destroyWidgetBase(object, 0), and if shouldDelete > 0, free it. */
 extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8021B404(
     void* object, s32 shouldDelete) {
     if (object) {
         if (object != NULL) {
-            fn_8021915C(object, 0);
+            destroyWidgetBase(object, 0);
         }
 
         if (shouldDelete > 0) {
@@ -2243,7 +2243,7 @@ extern "C" void *destroyStyledTextWidget(void *widget, s32 shouldDelete) {
         uiStyleRelease(*(s32 *)((u8 *)widget + 0x368));
         if (widget != 0) {
             if (widget != 0) {
-                fn_8021915C(widget, 0);
+                destroyWidgetBase(widget, 0);
             }
         }
         if (shouldDelete > 0) {
@@ -2368,7 +2368,7 @@ extern "C" void *destroyColumnWidget(void *column, s32 shouldDelete) {
                 releaseImageArt(imageArt);
             }
         }
-        fn_8021915C(column, 0); /* base widget destructor, no delete flag */
+        destroyWidgetBase(column, 0); /* base widget destructor, no delete flag */
         if (shouldDelete > 0) {
             fn_80128668(column); /* Mem_freeObject: free through the ring heap */
         }
@@ -4154,11 +4154,11 @@ extern "C" s32 OptionList_handleKey(void *widget, s32 key) {
 
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_, int flag) {
     /* nw4hbm::snd::MemorySoundArchive scalar-deleting destructor (8021E884):
-       if non-null, run the base destructor fn_8021915C(this_, 0), then free
+       if non-null, run the base destructor destroyWidgetBase(this_, 0), then free
        storage with the deleting operator fn_80128668 when flag > 0. Returns
-       this_. (Mirrors __dt__...Fv_80111BB8 but with base fn_8021915C.) */
+       this_. (Mirrors __dt__...Fv_80111BB8 but with base destroyWidgetBase.) */
     if (this_ != 0) {
-        fn_8021915C(this_, 0);
+        destroyWidgetBase(this_, 0);
         if (flag > 0) fn_80128668(this_);
     }
     return this_;
@@ -4249,7 +4249,7 @@ extern "C" char textEditWidgetVTable[];
         releaseImageArt(*(void **)((u8 *)self + 0xA5C));
         if (*(void **)((u8 *)self + 0xA60) != 0)
             releaseImageArt(*(void **)((u8 *)self + 0xA60));
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (deletingFlag > 0)
             fn_80128668(self);
     }
@@ -4996,7 +4996,7 @@ extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_8022003C(void* self, s32 s
     if (self != 0) {
         *(void**)self = lbl_8033E7F4;
         releaseImageArt(*(void**)((u8*)self + 0x254));
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -6083,7 +6083,7 @@ extern "C" RET_802223C4 destroyGridMenuWidget(void *self, s32 shouldDelete) {
             struct ColumnList { virtual void destroyDeleting(s32); };
             ((ColumnList *)columnList)->destroyDeleting(1);
         }
-        fn_8021915C(self, 0); /* the UI widget base destructor (Widget_dtor) */
+        destroyWidgetBase(self, 0); /* the UI widget base destructor (Widget_dtor) */
         if (shouldDelete > 0) {
             fn_80128668(self); /* Mem_freeObject: free through the ring heap */
         }
@@ -6375,11 +6375,11 @@ extern f64 lbl_80563520;
 extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80222C8C(void *arg0, s32 arg1) {
     /* Deleting destructor for the object using vtable lbl_8033E560: reset the
        vtable, destroy the owned object at +0x248 (releaseFontBlock), run the base
-       destructor (fn_8021915C), and delete if arg1 > 0. */
+       destructor (destroyWidgetBase), and delete if arg1 > 0. */
     if (arg0 != 0) {
         *(void **)arg0 = lbl_8033E560;
         releaseFontBlock((void *)*(s32 *)((u8 *)arg0 + 0x248));
-        fn_8021915C(arg0, 0);
+        destroyWidgetBase(arg0, 0);
         if (arg1 > 0) fn_80128668(arg0);
     }
     return arg0;
@@ -6623,7 +6623,7 @@ next:
 extern "C" void *fn_80223208(void *self, unsigned int deletingFlag) {
     #define TextWidgetVTable sTextWidgetVtable /* this widget's vtable */
     #define ReleaseFontBlock releaseFontBlock  /* gText: drop a loaded font block */
-    #define WidgetBaseDtor fn_8021915C    /* the widget base class destructor */
+    #define WidgetBaseDtor destroyWidgetBase    /* the widget base class destructor */
     #define HeapFree fn_80128668          /* operator delete */
     if (self != 0) {
         *(void **)self = TextWidgetVTable;
@@ -7069,7 +7069,7 @@ extern "C" void *ImageWidget_destroy(void *widget, s32 deletingFlag) {
             releaseImageArt(image);
         *(void **)((u8 *)widget + WIDGET_IMAGE) = 0;
         uiContextRelease(*(void **)((u8 *)widget + WIDGET_CONTEXT));
-        fn_8021915C(widget, 0);
+        destroyWidgetBase(widget, 0);
         if (deletingFlag > 0)
             fn_80128668(widget);
     }
@@ -7366,7 +7366,7 @@ extern "C" void *constructImageWidget(void *widget, void *descriptor) {
         if (imageArt)
             releaseImageArt((void *)imageArt);
         *(s32 *)((u8 *)self + 0x254) = 0;
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (deletingFlag > 0)
             fn_80128668(self);
     }
@@ -7441,7 +7441,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
         *(void **)((u8 *)self + 0x280) = 0;
         uiContextRelease(*(void **)((u8 *)self + 0x288));
         uiContextRelease(*(void **)((u8 *)self + 0x284));
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (deletingFlag > 0)
             fn_80128668(self);
     }
@@ -8037,7 +8037,7 @@ typedef struct MenuDesc {
         }
         list->fontRes = 0;
         list->rowTable = 0;
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (deleting > 0) {
             fn_80128668(self);
         }
@@ -8734,7 +8734,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" void releaseArtSet(void *);
 extern "C" void *destroyPictureWidget(void *self, s32 shouldDelete) {
-    /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (uiContextRelease), release object at +0x244 (releaseArtSet) and clear it, run base destructor fn_8021915C, then free if shouldDelete > 0. */
+    /* Deleting destructor: restore vtable lbl_8033E038, release optional resource at +0x25C when flag +0x260 is set (uiContextRelease), release object at +0x244 (releaseArtSet) and clear it, run base destructor destroyWidgetBase, then free if shouldDelete > 0. */
     if (self != 0) {
         *(void **)self = &lbl_8033E038;
         if (*(u8 *)((u8 *)self + 0x260) != 0)
@@ -8743,7 +8743,7 @@ extern "C" void *destroyPictureWidget(void *self, s32 shouldDelete) {
         if (artSet != 0)
             releaseArtSet(artSet);
         *(volatile s32 *)((u8 *)self + 0x244) = 0;
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0)
             fn_80128668(self);
     }
@@ -8890,7 +8890,7 @@ next:
         if (textureHandle != -2 && textureHandle != -1)
             ((void (*)(int))releaseTextureRef)(textureHandle);
         *(s32 *)((u8 *)widget + 0x254) = -1;
-        fn_8021915C(widget, 0);
+        destroyWidgetBase(widget, 0);
         if (freeWidget > 0)
             fn_80128668(widget);
     }
@@ -9094,7 +9094,7 @@ extern "C" void *constructTabItemBox(void *object) {
         if (artSet)
             releaseArtSet((void *)artSet);
         *(s32 *)((u8 *)widget + 0x244) = 0;
-        fn_8021915C(widget, 0);
+        destroyWidgetBase(widget, 0);
         if (deletingFlag > 0)
             fn_80128668(widget);
     }
@@ -9170,7 +9170,7 @@ extern "C" void drawTabItemBox(void *self) {
             releaseArtSet((void *)tabBoxArt);
         }
         *(s32 *)((u8 *)self + 0x258) = 0;
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (deleteFlag > 0) {
             fn_80128668(self);
         }
@@ -9457,7 +9457,7 @@ extern "C" void *__dt__10J2DTextBoxFv(void *self, s32 shouldDelete) {
             if (subObject != 0) ((VfObjCall *)subObject)->vf2(1);
             *(void **)((u8 *)self + 0x268) = 0;
         }
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;
@@ -9701,32 +9701,32 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80228F4C(void *archiv
     return archive;
 }
 
-/* nw4hbm::snd::MemorySoundArchive deleting destructor: tears down base sound-archive state via fn_8021915C, then frees storage when deletingFlag > 0. (rename_symbol unavailable for mangled/game symbols) */
+/* nw4hbm::snd::MemorySoundArchive deleting destructor: tears down base sound-archive state via destroyWidgetBase, then frees storage when deletingFlag > 0. (rename_symbol unavailable for mangled/game symbols) */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80228FA4(void *object, int deletingFlag) {
     if (object != 0) {
-        fn_8021915C(object, 0);
+        destroyWidgetBase(object, 0);
         if (deletingFlag > 0) fn_80128668(object);
     }
     return object;
 }
 
 /* Scalar deleting destructor for nw4hbm::snd::MemorySoundArchive: runs the base
- * subobject destructor (fn_8021915C, deletingFlag 0) and, when deletingFlag > 0,
+ * subobject destructor (destroyWidgetBase, deletingFlag 0) and, when deletingFlag > 0,
  * frees the object (fn_80128668 = operator delete, mode 3). Returns this_. */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80228FFC(void *this_, int deletingFlag) {
     if (this_ != 0) {
-        fn_8021915C(this_, 0);
+        destroyWidgetBase(this_, 0);
         if (deletingFlag > 0) fn_80128668(this_);
     }
     return this_;
 }
 
-/* Destroys a DisposeCallbackManager's base list (via fn_8021915C) and, if requested, frees the object storage. */
+/* Destroys a DisposeCallbackManager's base list (via destroyWidgetBase) and, if requested, frees the object storage. */
 extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229054(
     void* this_, s32 deleteFlag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (deleteFlag > 0) {
@@ -9741,7 +9741,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_802290B0(
     void* this_, s32 deletingFlag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (deletingFlag > 0) {
@@ -9756,7 +9756,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8022910C(
     void* this_, s32 deletingFlag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (deletingFlag > 0) {
@@ -9772,7 +9772,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229168(
     void* this_, s32 flag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (flag > 0) {
@@ -9788,7 +9788,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_802291C4(
     void* object, s32 shouldDelete) {
     if (object) {
         if (object != NULL) {
-            fn_8021915C(object, 0);
+            destroyWidgetBase(object, 0);
         }
 
         if (shouldDelete > 0) {
@@ -9802,7 +9802,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229220(v
     /* nw4hbm::snd::detail::DisposeCallbackManager deleting destructor: run cleanup, then free storage if requested. */
     if (self) {
         if (self != NULL) {
-            fn_8021915C(self, 0);
+            destroyWidgetBase(self, 0);
         }
 
         if (deletingFlag > 0) {
@@ -9818,7 +9818,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8022927C(
     void* this_, s32 flag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (flag > 0) {
@@ -9829,11 +9829,11 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8022927C(
 }
 
 /* Scalar deleting destructor for nw4hbm::snd::MemorySoundArchive: runs the base
- * subobject destructor (fn_8021915C, deletingFlag 0) and, when deletingFlag > 0,
+ * subobject destructor (destroyWidgetBase, deletingFlag 0) and, when deletingFlag > 0,
  * frees the object (fn_80128668 = operator delete, mode 3). Returns this_. */
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802292D8(void *this_, int deletingFlag) {
     if (this_ != 0) {
-        fn_8021915C(this_, 0);
+        destroyWidgetBase(this_, 0);
         if (deletingFlag > 0) fn_80128668(this_);
     }
     return this_;
@@ -9859,13 +9859,13 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80229388(void *self, 
 }
 
 /* nw4hbm::snd::detail::DisposeCallbackManager scalar deleting destructor.
- * Destroys the subobject via fn_8021915C when non-null, then frees storage
+ * Destroys the subobject via destroyWidgetBase when non-null, then frees storage
  * with fn_80128668 (operator delete, mode 3) if deletingFlag > 0. */
 extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_802293E0(
     void* thisPtr, s32 deletingFlag) {
     if (thisPtr) {
         if (thisPtr != NULL) {
-            fn_8021915C(thisPtr, 0);
+            destroyWidgetBase(thisPtr, 0);
         }
 
         if (deletingFlag > 0) {
@@ -9881,7 +9881,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8022943C(
     void* this_, s32 flag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (flag > 0) {
@@ -9895,7 +9895,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229498(v
     /* nw4hbm::snd::detail::DisposeCallbackManager deleting destructor: run cleanup, then free storage if requested. */
     if (self) {
         if (self != NULL) {
-            fn_8021915C(self, 0);
+            destroyWidgetBase(self, 0);
         }
 
         if (deletingFlag > 0) {
@@ -9910,7 +9910,7 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_802294F4(
     void* this_, s32 deletingFlag) {
     if (this_) {
         if (this_ != NULL) {
-            fn_8021915C(this_, 0);
+            destroyWidgetBase(this_, 0);
         }
 
         if (deletingFlag > 0) {
@@ -9938,11 +9938,11 @@ extern "C" void* __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229550(
 #pragma dont_inline reset
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802295AC(void *this_, int flag) {
     /* nw4hbm::snd::MemorySoundArchive scalar-deleting destructor (802295AC):
-       if non-null, run the base destructor fn_8021915C(this_, 0), then free
+       if non-null, run the base destructor destroyWidgetBase(this_, 0), then free
        storage with the deleting operator fn_80128668 when flag > 0. Returns
        this_. */
     if (this_ != 0) {
-        fn_8021915C(this_, 0);
+        destroyWidgetBase(this_, 0);
         if (flag > 0) fn_80128668(this_);
     }
     return this_;
@@ -10285,11 +10285,11 @@ extern "C" s32 fn_801E4A2C(s32, const char *);
 extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void *arg0, s32 arg1) {
     /* Deleting destructor for the object using vtable lbl_8033EFF4: reset the
        vtable, release the resource handle at +0x348 (fn_801E4A2C), run the base
-       destructor (fn_8021915C), and delete if arg1 > 0. */
+       destructor (destroyWidgetBase), and delete if arg1 > 0. */
     if (arg0 != 0) {
         *(void **)arg0 = lbl_8033EFF4;
         fn_801E4A2C(*(s32 *)((u8 *)arg0 + 0x348), lbl_8033EFF4);
-        fn_8021915C(arg0, 0);
+        destroyWidgetBase(arg0, 0);
         if (arg1 > 0) fn_80128668(arg0);
     }
     return arg0;
@@ -10416,7 +10416,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229D64(v
     /* nw4hbm::snd::detail::DisposeCallbackManager deleting destructor: run cleanup, then free storage if requested. */
     if (self) {
         if (self != NULL) {
-            fn_8021915C(self, 0);
+            destroyWidgetBase(self, 0);
         }
 
         if (deletingFlag > 0) {
@@ -10659,7 +10659,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8022A0CC(void *self, 
     /* nw4hbm::snd::MemorySoundArchive scalar deleting destructor: run the base
      * teardown, then free the storage when shouldDelete > 0. */
     if (self != 0) {
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
     return self;

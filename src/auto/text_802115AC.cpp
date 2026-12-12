@@ -202,7 +202,7 @@ struct WidgetRect {
     s32 bottom;    /* 0x10 */
 };
 
-extern "C" void fn_8021915C(void *, unsigned int);
+extern "C" void destroyWidgetBase(void *, unsigned int);
 
 extern "C" void fn_80221E7C(void);
 extern "C" s32 fn_80215270(s32, s32);
@@ -2391,7 +2391,7 @@ extern "C" s32 fn_802152CC(void) {
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802152F0(void *self, int shouldDelete) {
     /* Deleting destructor for nw4hbm::snd::MemorySoundArchive: run base destructor, optionally free storage. */
     if (self != 0) {
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) ((s32 (*)(void *))fn_80128668)(self);
     }
     return self;
@@ -2401,7 +2401,7 @@ extern "C" s32 __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80215348(void *self, s3
     /* nw4hbm::snd::MemorySoundArchive destructor variant: run base teardown, then
      * free the object when requested (shouldDelete > 0). */
     if (self != 0) {
-        fn_8021915C(self, 0);
+        destroyWidgetBase(self, 0);
         if (shouldDelete > 0) {
             ((s32 (*)(void *))fn_80128668)(self);
         }
@@ -2415,7 +2415,7 @@ extern "C" void fn_802153A0(void) {
 }
 
 extern "C" s32 requestFade(s32);
-extern "C" void fn_8021915C(void *, unsigned int);
+extern "C" void destroyWidgetBase(void *, unsigned int);
 extern "C" s32 fn_802153A4(void) {
     /* Stub predicate in the nw4hbm::snd sound-archive group: always reports failure/zero. */
     return 0;
