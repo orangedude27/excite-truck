@@ -105,9 +105,9 @@ extern f64 lbl_80560468;
 #define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse getSinePulse(0x40) */
 #pragma push
 #pragma scheduling invalid_target
-extern "C" f32 getSinePulse(s32 arg0)
-{
-  return sFloatHalf + (sFloatHalf * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
+/* 0..1 sine pulse over `period` frames: 0.5 + 0.5 * sin(2*pi*(frameCount % period)/period). */
+extern "C" f32 getSinePulse(s32 period) {
+    return sFloatHalf + (sFloatHalf * ((f32)sin((f64)((6.2831855f * ((f32)(gFrameCount % period))) / ((f32)period)))));
 }
 #pragma pop
 extern "C" void fn_8001DAD8(void) {
