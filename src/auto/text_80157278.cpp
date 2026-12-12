@@ -1753,7 +1753,7 @@ extern "C" s32 getBonusTrackerRecordCount(void* tracker) {
 /* One step of a bonus tracker on a frame that emits nothing: once the progress
  * counted for the award type at 0x268 (held in 0x260) has passed the level at
  * 0x24C, that award is given to this tracker's player through pushAwardsStat and
- * the progress is cleared.  fn_801590A8 takes the same step at a frame end. */
+ * the progress is cleared.  tickBonusTrackerIdle takes the same step at a frame end. */
 extern "C" void stepBonusTrackerAward(void* arg0) {
     if (((Fn8015889C*)arg0)->mProgress260 > ((Fn8015889C*)arg0)->mLevel24C) {
         s32 instance = ((Fn8015889C*)arg0)->mInstance268;
@@ -1883,7 +1883,7 @@ extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
    told about this tracker through pushAwardsStat and its progress is cleared -
    the step stepBonusTrackerAward takes on its own, plus the counters emitBonusTrackerValue would
    have reset after emitting. */
-extern "C" void fn_801590A8(void* self) {
+extern "C" void tickBonusTrackerIdle(void* self) {
     f32 frameTime;
     f32 zero;
     ((Unk801577F0*)self)->v31();
@@ -4749,7 +4749,7 @@ extern "C" s32 fn_80159338(void) {
 /* Reset a bonus tracker's progress: run its own reset hook (v31), clear the
  * main progress counter, hand the progress counted for the instance at 0x268 to
  * pushAwardsStat once it has passed the level at 0x24C, restart the time and
- * second counter, then ask the tracker's sound (0x278) to stop.  fn_801590A8
+ * second counter, then ask the tracker's sound (0x278) to stop.  tickBonusTrackerIdle
  * takes the same step without the sound. */
 extern "C" void resetBonusTrackerProgress(Unk801577F0* self) {
     f32 frameTime;
