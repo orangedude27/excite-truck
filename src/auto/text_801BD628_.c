@@ -614,7 +614,7 @@ void fn_801BEAEC(int slot, int entry, void *out) {
 #pragma pop
 void fn_801BEB1C(int slot, int *outRecord) {
     /* Write the base address of the given slot's 0x1F0-byte orientation (cs) record. */
-    *outRecord = csList + slot * 0x1F0;
+    *outRecord = lbl_8055E798 + slot * 0x1F0; /* csList */
 }
 
 void fn_801BEB30(int slot, int *outRecord) {
