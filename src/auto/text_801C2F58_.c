@@ -1804,7 +1804,7 @@ void fn_801C7290(void) {
 }
 
 extern char lbl_80336EE8[];
-void fn_801C72F0(void) {
+void addTextMessageEntry(void) {
     /* Initializes a race/event text entry (type 7), copies its label, formats a timestamp message, sorts the entry table, and refreshes display state. */
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 7;
@@ -2746,7 +2746,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x10)) = items;
   items[0].name = (void *) (base + 0x704);
-  items[0].callback = (void *) fn_801C72F0;
+  items[0].callback = (void *) addTextMessageEntry;
   items[0].id = 0x0;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x10)));
