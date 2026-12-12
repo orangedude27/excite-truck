@@ -4640,9 +4640,6 @@ extern "C" void broadcastValueToTrackers(ArrayTracker* group, s32 value) {
 }
 
 #pragma scheduling invalid_target
-/* Hands the bonus display to every tracker this group owns: virtual slot 0x48 of
- * the "arraytracker" group calls slot 0x48 of each tracker in its array, which
- * writes that tracker's line into the popup the display hands out (fn_8015DD9C). */
 /* ArrayTracker's virtual drawToDisplay (slot 0x48): hands the bonus display to every tracker the group owns so each writes its own line into the popup. */ extern "C" void broadcastDrawToDisplay(ArrayTracker* group, void* display) {
     s32 offset = 0;
     s32 index = 0;
