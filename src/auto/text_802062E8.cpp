@@ -276,7 +276,7 @@ extern void* fn_80207C74(int, unsigned int);
 extern int sSoundClassNames[10];
 extern void* GetMixerDevice(void);
 extern void GetSelectedMixerDevice(void);
-extern char lbl_8033BD30[];
+extern char sInvalidSoundClassName[];
 /* Returns the name for the given sound class index, or "<invalid>" if out of range. */
 extern "C" void *getSoundClassName(int soundClass) {
     struct SoundClassNameTable {
@@ -285,7 +285,7 @@ extern "C" void *getSoundClassName(int soundClass) {
     struct SoundClassNameTable table = *(struct SoundClassNameTable *)&sSoundClassNames;
     if (soundClass < 10)
         return (void *)table.name[soundClass];
-    return lbl_8033BD30;
+    return sInvalidSoundClassName;
 }
 
 extern "C" char *strncpy(char *, const char *, unsigned int);
