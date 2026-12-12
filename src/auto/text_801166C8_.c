@@ -73,7 +73,7 @@ extern void* exitCallbackGroups[];
 extern u8 lbl_802F6A40[];
 extern u8 lbl_8041D508[];
 extern u32 lbl_80559950;
-extern void *lbl_8055DEF0;
+extern void *gAxfxPendingSize;
 extern u32 lbl_8055DEF4;
 extern void **lbl_80559948;
 extern u32 *lbl_8055994C;
@@ -5442,17 +5442,17 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
         lbl_80559948 = (void **)newBuffer;
         lbl_8055994C = (u32 *)newSizes;
     }
-    base = (u32)lbl_8055DEF0;
+    base = (u32)gAxfxPendingSize;
     rounded = arg1 + 0x1F;
     extra = (0x21 + ((base >> 5) & 0x1F) - ((rounded >> 5) & 0x1F)) & 0x1F;
     arg1 = rounded & ~0x1F;
     arg1 += extra << 5;
-    lbl_8055DEF0 = (void *)(base + arg1);
+    gAxfxPendingSize = (void *)(base + arg1);
     lbl_8055994C[lbl_8055DEF4] = arg1;
     lbl_80559948[lbl_8055DEF4++] = arg0;
 }
 
-extern void *lbl_8055DEF0;
+extern void *gAxfxPendingSize;
 extern void *gAxfxAllocHook;
 extern void *gAxfxFreeHook;
 extern u32 lbl_8055DEF4;
@@ -5460,16 +5460,16 @@ extern void **lbl_80559948;
 extern u32 *lbl_8055994C;
 extern void *axfxAllocBlock(s32);
 void* fn_8011FF24(void) {
-    /* Return the current pending allocation base (global lbl_8055DEF0): the
+    /* Return the current pending allocation base (global gAxfxPendingSize): the
      * running byte offset into the next 32-byte-aligned sub-allocation block. */
-    return lbl_8055DEF0;
+    return gAxfxPendingSize;
 }
 
 void *axfxAllocBufferBlock(s32 baseSize) {
     /* Allocate a 32-byte-aligned block and assign sub-allocations into registered pointers. */
     u32 alignedSize = (baseSize + 0x1F) & ~0x1F;
-    void *block = axfxAllocBlock((s32)lbl_8055DEF0 + alignedSize);
-    lbl_8055DEF0 = 0;
+    void *block = axfxAllocBlock((s32)gAxfxPendingSize + alignedSize);
+    gAxfxPendingSize = 0;
     if (block != NULL) {
         u32 i;
         u8 *ptr = (u8*)block + alignedSize;
