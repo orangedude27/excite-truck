@@ -94,7 +94,7 @@ extern "C" s32 getResourceData(s32, s32, s32, s32, s32, s32);
 class Unk8012A570 { public: virtual ~Unk8012A570(); };
 
 extern "C" s32 sAsyncResourcePoolRefCount;
-extern "C" void **lbl_8055E008;
+extern "C" void **sAsyncResourcePool;
 extern "C" u32 lbl_805599A0;
 extern "C" u8 sAsyncResourcePoolName[];
 extern "C" s32 lbl_8055E00C;
@@ -242,7 +242,7 @@ extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
    bump the live-user count on success (size/name are ignored; the layout is fixed). */
 extern "C" void *fn_8012A570(u32 size, void *name) {
 #define poolRefCount sAsyncResourcePoolRefCount
-#define poolObject lbl_8055E008
+#define poolObject sAsyncResourcePool
 #define Pool_NAME sAsyncResourcePoolName
     if (poolRefCount == 0) {
         void *value = operatorNew(0x20, Pool_NAME);
@@ -261,10 +261,10 @@ extern "C" void *fn_8012A570(u32 size, void *name) {
 #pragma pop
 extern "C" void fn_8012A5E8(void *element) {
     /* Return an element to the shared pool and destroy the pool when the last user releases it. */
-    fn_8012A364(lbl_8055E008, element);
+    fn_8012A364(sAsyncResourcePool, element);
     if (--sAsyncResourcePoolRefCount == 0) {
-        delete (Unk8012A570 *)lbl_8055E008;
-        lbl_8055E008 = 0;
+        delete (Unk8012A570 *)sAsyncResourcePool;
+        sAsyncResourcePool = 0;
     }
 }
 
@@ -273,7 +273,7 @@ extern "C" void fn_8012A5E8(void *element) {
 extern "C" void fn_8012A648(void) {
     /* Prime the shared fixed-size pool: grab one 0x18-byte element (creating the pool if needed) and push it back onto its free list. */
     void *element = fn_8012A570(0x18, &lbl_805599A0);
-    fn_8012A364(lbl_8055E008, element);
+    fn_8012A364(sAsyncResourcePool, element);
 }
 #pragma pop
 #pragma dont_inline reset
@@ -281,7 +281,7 @@ extern "C" void fn_8012A648(void) {
 #pragma dont_inline on
 extern "C" void destroySharedPool(void) {
 #define poolRefCount sAsyncResourcePoolRefCount
-#define poolObject lbl_8055E008
+#define poolObject sAsyncResourcePool
     /* Clear the shared pool's reference count and destroy/release its object. */
     poolRefCount = 0;
     delete (Unk8012A570 *)poolObject;
