@@ -360,13 +360,20 @@ struct Dummy_80019534 {
 };
 #pragma cplusplus on
 #pragma scheduling on
+/* Read the "all_extremes_chassis" counter from the "other_unlockables" group of the
+   global unlocks/properties manager; 0 when the manager or that group/key is missing. */
 extern "C" s32 getAllExtremesChassisUnlocked(void) {
-    /* Return the "all_extremes_chassis" value from the "other_unlockables" group in the
-       global unlocks/properties manager (gUnlockableProperties). Keys: sKeyOtherUnlockables="other_unlockables",
-       sKeyAllExtremesChassis="all_extremes_chassis". Returns 0 if unavailable. */
-    if (gUnlockableProperties) {
-        if (((Dummy_80019534 *)gUnlockableProperties)->f2(sKeyOtherUnlockables) != 0) {
-            return ((Dummy_80019534 *)gUnlockableProperties)->f0(sKeyOtherUnlockables)->f4(sKeyAllExtremesChassis, 0);
+    class PropertyManager {
+    public:
+        virtual PropertyManager *getGroup(void *key);
+        virtual void unused1();
+        virtual s32 hasKey(void *key);
+        virtual void unused3();
+        virtual s32 getInt(void *key, s32 defaultValue);
+    };
+    if (sUnlockManager != 0) {
+        if (((PropertyManager *)sUnlockManager)->hasKey(sKeyOtherUnlockables) != 0) {
+            return ((PropertyManager *)sUnlockManager)->getGroup(sKeyOtherUnlockables)->getInt(sKeyAllExtremesChassis, 0);
         }
     }
     return 0;
