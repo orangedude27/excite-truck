@@ -48,7 +48,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define STR_EMPTY      lbl_8055AA44 /* "" - clears a text field */
 #define STR_NOBODY     lbl_8055A95C /* "nobody" - default for a name list */
 #define STR_ALL        lbl_8055A964 /* "all" - default for a name list */
-#define set_text_entry fn_801C957C  /* (1) clear the line and edit it, (0) close it */
+#define set_text_entry setDebugTextEntryActive  /* (1) clear the line and edit it, (0) close it */
 #define menu_action_idle fn_801C6CB0 /* the menu's do-nothing action, back to it once an item ran */
 #define menu_action_active fn_801C6CBC /* the action installed while the text field is being edited */
 #define FLOAT_ZERO lbl_80562970 /* 0.0f */
@@ -1758,8 +1758,8 @@ void fn_801C6CB0(void) {
 }
 
 void fn_801C6CB4(void) {
-#define setEnabled fn_801C957C
-    /* Callback that switches on the feature controlled by fn_801C957C (enabled = 1). */
+#define setEnabled setDebugTextEntryActive
+    /* Callback that switches on the feature controlled by setDebugTextEntryActive (enabled = 1). */
     setEnabled(1);
 #undef setEnabled
 }
@@ -1811,13 +1811,13 @@ void addTextMessageEntry(void) {
     strncpy((char *)entry + 0x10C, consoleLine, 0x1FF);
     sprintf(sDebugConsoleLine, lbl_80336EE8, (double)((f32 *)entry)[0]);
     qsort((void *)(s32)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
-    fn_801C957C(0);
+    setDebugTextEntryActive(0);
 }
 
 void fn_801C7374(void);
 /* Menu "Cancel" callback: aborts the pending debug-timeline action by clearing its active state. */
 void fn_801C7374(void) {
-    fn_801C957C(0);
+    setDebugTextEntryActive(0);
 }
 
 void fn_801C737C(void) {
@@ -2067,7 +2067,7 @@ void fn_801C77AC(void) {
 void fn_801C77C0(void) {
     sSampleNumber = atoi(sInputLine);
     sSampleRandom = 0;
-    fn_801C957C(0);
+    setDebugTextEntryActive(0);
 }
 
 extern u8 sDebugTimelineFlag;
@@ -2108,7 +2108,7 @@ void addSoundSampleToTimeline(void) {
 /* Enable the debug text/menu mode and install fn_801C6CBC as the active handler. */
 void fn_801C78D8(void) {
     lbl_8055E83C = 1;
-    fn_801C957C(1);
+    setDebugTextEntryActive(1);
     lbl_8055E83A = 1;
     lbl_8055E868 = fn_801C6CBC;
 }
@@ -2259,7 +2259,7 @@ void fn_801C7C04(void) {
     f32 *q, *p;
     f32 len, scale;
     lbl_8055E84C = sTimelineTimeScale * (f32)atof(base + 0x368);
-    fn_801C957C(0);
+    setDebugTextEntryActive(0);
     obj = appendTimelineEntry();
     *(s32 *)(obj + 8) = 4;
     *(s32 *)(obj + 0x210) = lbl_8055E848;
@@ -2524,7 +2524,7 @@ void fn_801C83D0(void) {
     f32 value = (f32)atof(sInterludeDurationText);
     sInterludeDuration = value;
     sprintf(sInterludeDurationLabel, sInterludeDurationFmt, value);
-    fn_801C957C(0);
+    setDebugTextEntryActive(0);
 
 #undef sInterludeDurationText
 #undef sInterludeDurationLabel
@@ -3277,7 +3277,7 @@ void fn_801C9514(void) {
 
 /* Opens (nonzero) or closes (zero) the debug text entry: clears the input line and marks the
  * selected character slot active, or marks it inactive, and records the active state. */
-int fn_801C957C(int enabled)
+int setDebugTextEntryActive(int enabled)
 {
     u8 *table;
     if (enabled != 0) {
@@ -4292,7 +4292,7 @@ void fn_801C6E40(void) {
     }
     sprintf(base + 0x238, lbl_80336EA8, obj->f00);
     qsort((void *)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
-    fn_801C957C(0);
+    setDebugTextEntryActive(0);
 }
 #pragma pop
 void fn_801C7254(void *matrix) {
