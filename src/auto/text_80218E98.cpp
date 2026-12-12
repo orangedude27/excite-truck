@@ -10667,38 +10667,31 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8022A0CC(void *self, 
     return self;
 }
 
-/* Deleting destructor of the spinning 3D model view a text widget builds in
- * initSpinningModelWidget (vtable modelViewVtable): restore the object's own vtable, release
- * the mrModel instance it holds at +0x04, and free the object itself when
- * deletingFlag > 0. */
+/* Deleting destructor of the spinning-model view that initSpinningModelWidget allocates
+ * and keeps at widget+0x268: restore its own vtable, release the mrModel handle at +0x04
+ * and free the object itself when deletingFlag > 0. */
 extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
-    /* the model view allocated by initSpinningModelWidget, owned by its widget at +0x268 */
+    /* the model view allocated by initSpinningModelWidget (0x40 bytes) */
     struct ModelView {
         void *vtable;   /* +0x00 */
         s32 modelId;    /* +0x04 mrModel instance id, -1 when none */
         f32 matrix[12]; /* +0x08 3x4 transform plus translation */
         f32 spinAngle;  /* +0x38 advanced by spinSpeed every frame */
-        f32 spinSpeed;  /* +0x3C */
+        f32 spinSpeed;  /* +0x3C radians per frame */
     };
-    #define ModelView_vtable       modelViewVtable
-    #define mrModelReleaseInstance MRModel_ReleaseModel
-
     s32 modelId;
 
     if (self != NULL) {
         modelId = ((ModelView *)self)->modelId;
-        ((ModelView *)self)->vtable = ModelView_vtable;
+        ((ModelView *)self)->vtable = modelViewVtable;
         if (modelId != -1) {
-            mrModelReleaseInstance(modelId);
+            MRModel_ReleaseModel(modelId);
             ((ModelView *)self)->modelId = -1;
         }
         if (deletingFlag > 0) {
             Mem_freeObject(self);
         }
     }
-
-    #undef ModelView_vtable
-    #undef mrModelReleaseInstance
     return self;
 }
 
