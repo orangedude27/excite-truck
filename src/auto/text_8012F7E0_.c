@@ -28,24 +28,24 @@ unsigned char base64CharValue(signed char arg0) {
 /* Decodes one block of four base64 characters into the 24 bits they hold, six
  * bits to a character; returns 0xFF000000 if the block holds a character the
  * alphabet does not (base64CharValue answers 0xFF for those). */
-int decodeBase64Block(unsigned char *block) {
-    unsigned char *p = block;
-    int bits = 0;
-    int i = 0;
+/* Decode one base64 block of four characters into the 24 bits they carry, six bits each; returns 0xFF000000 as soon as a character is outside the alphabet (base64CharValue answers 0xFF for those). */ int decodeBase64Block(unsigned char *block) {
+    unsigned char *cursor = block;
+    int accumulator = 0;
+    int charIndex = 0;
     do {
         unsigned char value;
-        bits <<= 6;
-        value = base64CharValue((signed char)*p);
+        accumulator <<= 6;
+        value = base64CharValue((signed char)*cursor);
         if (!(value & 0xC0)) {
-            bits |= value;
+            accumulator |= value;
         } else {
-            bits = 0xFF000000;
+            accumulator = 0xFF000000;
             break;
         }
-        i++;
-        p++;
-    } while (i < 4);
-    return bits;
+        charIndex++;
+        cursor++;
+    } while (charIndex < 4);
+    return accumulator;
 }
 
 extern int strlen(const char *);
