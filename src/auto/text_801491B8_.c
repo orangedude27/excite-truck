@@ -548,9 +548,9 @@ extern f64 lbl_80561640;
 extern f64 sin(f64);
 #pragma scheduling invalid_target
 #pragma dont_inline on
-f32 getFrameSineWave(s32 arg0)
+/* Frame-driven sine oscillation: 0.5 + 0.5 * sin(2*pi*(gFrameCount % period)/period) using the sdata constant 0.5. */ f32 getFrameSineWave(s32 period)
 {
-  return lbl_8056163C + (lbl_8056163C * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
+  return lbl_8056163C + (lbl_8056163C * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % period))) / ((f32) period)))));
 }
 #pragma dont_inline off
 #pragma scheduling on
