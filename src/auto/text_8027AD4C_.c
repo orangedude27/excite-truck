@@ -70,7 +70,7 @@ int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
 extern void fn_8001D8B4(void *, long);
 extern long fn_8027CEC4(long);
-extern long fn_8027CF3C(long);
+extern long hasContestRecord(long);
 extern long dispatchContestEventByName(long);
 extern long getContestGrade(long);
 
@@ -153,7 +153,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         *(long *)(a0 + 0x2C) = getContestGrade((long)name);
         *(char *)(a0 + 0x10) = fn_8027CEC4((long)name);
         *(char *)(a0 + 0x11) = dispatchContestEventByName((long)name);
-        *(char *)(a0 + 0x12) = fn_8027CF3C((long)name);
+        *(char *)(a0 + 0x12) = hasContestRecord((long)name);
         res = getContestRecordEntry(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
         if (res != 0) {
             *(long *)(a0 + 0x34) = *(long *)((char *)res + 4);
@@ -295,7 +295,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
 #pragma pop
 
 /* Return the event_goal object's +0x12 byte, which fn_8027AD4C filled from the
- * contest name via fn_8027CF3C (the event-path / grade-derived flag). */
+ * contest name via hasContestRecord (the event-path / grade-derived flag). */
 unsigned char fn_8027B280(void *goal) {
     return *((unsigned char *)goal + 0x12);
 }
@@ -1795,7 +1795,7 @@ long fn_8027CEC4(long contestName) {
  * array and asks the handler for its event-path type (0 = career, 1 = challenge) whether
  * the contest has a save record whose grade is still zero.  fn_8027AD4C stores the answer
  * at +0x12 of the "event_goal" object it is reading. */
-long fn_8027CF3C(long name) {
+long hasContestRecord(long name) {
     struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, name);
     long pathType = event->eventId;
     switch (pathType) {
