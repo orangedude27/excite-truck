@@ -11,7 +11,7 @@ extern u8 sNw4rEffectVTable[16];
 extern u8 sListenerVTable[16];
 extern void *gListenerRegistry[256];
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Construct an object: set initial/base vtables, register in base and secondary lists, and return it. */
 void *fn_801D0FA4(void *object) {
     *(void **)object = sNw4rEffectVTable;
