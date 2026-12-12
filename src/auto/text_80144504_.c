@@ -5,7 +5,7 @@
 
 // This file's float constants, all in .sdata2 (read_data shows their values).
 extern f32 sSmoothOne;  //  1.0f
-extern f32 lbl_805615BC;  //  0.0f
+extern f32 sSmoothZero;  //  0.0f
 extern f32 lbl_805615C0;  //  0.5f
 extern f32 lbl_805615C4;  //  3.0f
 extern f32 lbl_805615C8;  // -1.0f
@@ -75,7 +75,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   c = cos(ax);
   s = sin(ax);
   {
-    f32 z = lbl_805615BC;
+    f32 z = sSmoothZero;
     f32 o = sSmoothOne;
     m[0] = c;
     m[1] = z;
@@ -91,7 +91,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   c = cos(ay);
   s = sin(ay);
   {
-    f32 z = lbl_805615BC;
+    f32 z = sSmoothZero;
     f32 o = sSmoothOne;
     bp[1] = z;
     bp[0] = o;
@@ -108,7 +108,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
   c = cos(az);
   s = sin(az);
   {
-    f32 z = lbl_805615BC;
+    f32 z = sSmoothZero;
     f32 o = sSmoothOne;
     bp[0] = c;
     bp[1] = s;
@@ -175,7 +175,7 @@ void fn_80144B54(void *dst, void *src) {
 f32 smoothStepSigned(f32 x) {
 #define SM_MINUS_ONE lbl_805615C8 /* -1.0f: lower clamp */
 #define SM_ONE       sSmoothOne /*  1.0f: upper clamp */
-#define SM_ZERO      lbl_805615BC /*  0.0f: which half of the curve */
+#define SM_ZERO      sSmoothZero /*  0.0f: which half of the curve */
 #define SM_THREE     lbl_805615C4 /*  3.0f */
 #define SM_MINUS_TWO lbl_805615CC /* -2.0f */
     f32 sq, cu; /* 3x^2 and -2x^2, built up below */
@@ -282,7 +282,7 @@ void fn_80144D64(s32 *dst, s32 *src) {
 
 void fn_80144D80(f32 *out, f32 sx, f32 sy, f32 sz) {
     /* Build a 3x3 diagonal (scale) matrix: sx, sy, sz on the diagonal, zero elsewhere. */
-    f32 zero = lbl_805615BC;
+    f32 zero = sSmoothZero;
     out[0] = sx;
     out[1] = zero;
     out[2] = zero;
