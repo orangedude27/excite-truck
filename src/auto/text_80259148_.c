@@ -1232,7 +1232,7 @@ extern void GXInitLightAttnA_80144B44(void *, float, float, float);
 extern void fn_801C0E4C(void *, void *, void *);
 extern float fn_8014C8B4(float, float, float, float, float);
 extern void fn_8025AD3C(float *, float *, float *, float);
-extern void fn_80015EB0(void *, float);
+extern void mat33SetRotationY(void *, float);
 extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
 extern float lbl_8055F398;
@@ -1300,7 +1300,7 @@ void fn_8025AA90(void *arg0, float farg0) {
                 fn_801F3198((char *)arg0 + 0x9C);
                 fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
             }
-            fn_80015EB0(rot, lbl_8055F398);
+            mat33SetRotationY(rot, lbl_8055F398);
             mat33Mul((char *)arg0 + 0x84, rot, (char *)arg0 + 0x84);
             mat33Mul((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
         }

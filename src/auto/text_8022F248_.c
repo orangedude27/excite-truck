@@ -87,7 +87,7 @@ extern float lbl_805635FC;
 extern float lbl_8056360C;
 void updateOverlayQuadWander();
 float getFrameDeltaTime(void);
-void fn_80015EB0();
+void mat33SetRotationY();
 void fn_80015E30(void *, float);
 void mat33Mul(void *, void *, void *);
 void fn_80015AA0(void *, float);
@@ -570,7 +570,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     f32 yaw = angles->y;
     f32 pitch = angles->x;
     f32 roll = angles->z;
-    fn_80015EB0(arg0, yaw);
+    mat33SetRotationY(arg0, yaw);
     fn_80015E30(stepMatrix, pitch);
     mat33Mul(arg0, arg0, stepMatrix);
     fn_80015AA0(stepMatrix, roll);

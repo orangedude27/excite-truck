@@ -1475,7 +1475,7 @@ void fn_801F3C04(void) {
 void fn_801F3CAC(void *unused, void *list) {
     extern float getGameTimeSeconds(void);
     extern void fn_80144DC8(void *);
-    extern void fn_80015EB0(void *, float);
+    extern void mat33SetRotationY(void *, float);
     extern void mat33Mul(void *, void *, void *);
     extern void MRModel_SetInstanceTransform(int, void *);
     struct Buffers {
@@ -1491,7 +1491,7 @@ void fn_801F3CAC(void *unused, void *list) {
     while (node != 0) {
         scale = *(float *)((char *)node + 0x30) * getGameTimeSeconds();
         fn_80144DC8(buffers.sp8);
-        fn_80015EB0(buffers.sp8, scale);
+        mat33SetRotationY(buffers.sp8, scale);
         mat33Mul(buffers.sp8, buffers.sp8, (char *)node + 0x34);
         fn_80144DAC(buffers.sp2c, (float *)((char *)node + 0x20));
         MRModel_SetInstanceTransform(*(int *)((char *)node + 4), buffers.sp8);

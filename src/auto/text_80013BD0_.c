@@ -1323,7 +1323,7 @@ void fn_80015770(void *arg0, f64 x, f64 y, f32 a, f32 b, f32 c)
 }
 #pragma pop
 void fn_80015AA0(void *, f32);
-void fn_80015EB0(void *, f32);
+void mat33SetRotationY(void *, f32);
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 #pragma scheduling on
@@ -1335,7 +1335,7 @@ void buildEulerRotationMatrix(void *outMatrix, const Vec3_80015A20 *angles) {
     f32 yaw = angles->y;
     f32 pitch = angles->x;
     f32 roll = angles->z;
-    fn_80015EB0(outMatrix, yaw);
+    mat33SetRotationY(outMatrix, yaw);
     fn_80015E30(stepMatrix, pitch);
     mat33Mul(outMatrix, stepMatrix, outMatrix);
     fn_80015AA0(stepMatrix, roll);
@@ -1436,7 +1436,7 @@ void fn_80015E30(void *outMatrix, f32 angle) {
 #pragma scheduling on
 /* Build the Y-axis (yaw) step matrix used by buildEulerRotationMatrix: a column-major 3x3
  * rotation [c 0 s; 0 1 0; -s 0 c] with c = cos(angle), s = sin(angle). */
-void fn_80015EB0(void *outMatrix, f32 angle) {
+void mat33SetRotationY(void *outMatrix, f32 angle) {
     f32 one;
     f32 negSine;
     f32 zero;
