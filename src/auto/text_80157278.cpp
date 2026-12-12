@@ -3120,7 +3120,7 @@ struct BonusDisplay {
 // BonusGroup_create and kept at contest-entry+0x9F4).  It owns one tracker per bonus
 // category -- "air", "drift", "ccall", "360", "throw", "jmpcmb", "carhit",
 // "crash" and "ring" -- and implements the tracker interface itself by handing
-// every call to the trackers in its array (fn_8015E2C8, BonusGroup_updateSlotValue, fn_8015E568,
+// every call to the trackers in its array (fn_8015E2C8, BonusGroup_updateSlotValue, broadcastEventToChildren,
 // fn_8015E5F4, broadcastEventWithCounterSound, broadcastToChildren, fn_8015E80C, fn_8015EA24, fn_8015EB28).
 struct ArrayTracker {
     void* mVtable;                        // 0x00 vtable of the group (sArrayTrackerVTable variant)
@@ -4438,7 +4438,7 @@ extern "C" void BonusGroup_updateSlotValue(ArrayTracker *group, s32 slot, f32 va
 
 #pragma use_lmw_stmw off
 /* Dispatch a three-argument event to each child entry in this container when it is active. */
-extern "C" void fn_8015E568(Unk801577F0V* container, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void broadcastEventToChildren(Unk801577F0V* container, s32 arg1, s32 arg2, s32 arg3) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
