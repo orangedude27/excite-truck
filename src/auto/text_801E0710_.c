@@ -804,42 +804,42 @@ void fn_801E1688(void) {
 }
 
 #pragma scheduling safe_target
-void initBoostManSlots(const void *status) {
+/* Initialize BoostMan's four player boost slots (areaId -1, on-area flag 0, speed -1.0, glow timer at its initial value, arrow/line colors 0) and the parallel slotArea[4] car-id array to -1. */ void initBoostManSlots(const void *boost) {
     f32 initialTimer;
     f32 initialValue = lbl_80562C78;
     s32 zero = 0;
     s32 invalidId = -1;
     /* Initialize four per-item status rows (id, flag, value, timer, colors at +0xC..+0x20, stride 0x18)
        and their parallel id array at +0x6C to default / no-item values. */
-    *(s32 *)((u8 *)status + 0x6C) = invalidId;
-    *(s32 *)((u8 *)status + 0x0C) = invalidId;
-    *(u8 *)((u8 *)status + 0x10) = zero;
-    *(s32 *)((u8 *)status + 0x1C) = zero;
-    *(s32 *)((u8 *)status + 0x20) = zero;
-    *(f32 *)((u8 *)status + 0x14) = initialValue;
+    *(s32 *)((u8 *)boost + 0x6C) = invalidId;
+    *(s32 *)((u8 *)boost + 0x0C) = invalidId;
+    *(u8 *)((u8 *)boost + 0x10) = zero;
+    *(s32 *)((u8 *)boost + 0x1C) = zero;
+    *(s32 *)((u8 *)boost + 0x20) = zero;
+    *(f32 *)((u8 *)boost + 0x14) = initialValue;
     initialTimer = lbl_80562C7C;
-    *(f32 *)((u8 *)status + 0x18) = initialTimer;
-    *(s32 *)((u8 *)status + 0x70) = invalidId;
-    *(s32 *)((u8 *)status + 0x24) = invalidId;
-    *(u8 *)((u8 *)status + 0x28) = zero;
-    *(s32 *)((u8 *)status + 0x34) = zero;
-    *(s32 *)((u8 *)status + 0x38) = zero;
-    *(f32 *)((u8 *)status + 0x2C) = initialValue;
-    *(f32 *)((u8 *)status + 0x30) = initialTimer;
-    *(s32 *)((u8 *)status + 0x74) = invalidId;
-    *(s32 *)((u8 *)status + 0x3C) = invalidId;
-    *(u8 *)((u8 *)status + 0x40) = zero;
-    *(s32 *)((u8 *)status + 0x4C) = zero;
-    *(s32 *)((u8 *)status + 0x50) = zero;
-    *(f32 *)((u8 *)status + 0x44) = initialValue;
-    *(f32 *)((u8 *)status + 0x48) = initialTimer;
-    *(s32 *)((u8 *)status + 0x78) = invalidId;
-    *(s32 *)((u8 *)status + 0x54) = invalidId;
-    *(u8 *)((u8 *)status + 0x58) = zero;
-    *(s32 *)((u8 *)status + 0x64) = zero;
-    *(s32 *)((u8 *)status + 0x68) = zero;
-    *(f32 *)((u8 *)status + 0x5C) = initialValue;
-    *(f32 *)((u8 *)status + 0x60) = initialTimer;
+    *(f32 *)((u8 *)boost + 0x18) = initialTimer;
+    *(s32 *)((u8 *)boost + 0x70) = invalidId;
+    *(s32 *)((u8 *)boost + 0x24) = invalidId;
+    *(u8 *)((u8 *)boost + 0x28) = zero;
+    *(s32 *)((u8 *)boost + 0x34) = zero;
+    *(s32 *)((u8 *)boost + 0x38) = zero;
+    *(f32 *)((u8 *)boost + 0x2C) = initialValue;
+    *(f32 *)((u8 *)boost + 0x30) = initialTimer;
+    *(s32 *)((u8 *)boost + 0x74) = invalidId;
+    *(s32 *)((u8 *)boost + 0x3C) = invalidId;
+    *(u8 *)((u8 *)boost + 0x40) = zero;
+    *(s32 *)((u8 *)boost + 0x4C) = zero;
+    *(s32 *)((u8 *)boost + 0x50) = zero;
+    *(f32 *)((u8 *)boost + 0x44) = initialValue;
+    *(f32 *)((u8 *)boost + 0x48) = initialTimer;
+    *(s32 *)((u8 *)boost + 0x78) = invalidId;
+    *(s32 *)((u8 *)boost + 0x54) = invalidId;
+    *(u8 *)((u8 *)boost + 0x58) = zero;
+    *(s32 *)((u8 *)boost + 0x64) = zero;
+    *(s32 *)((u8 *)boost + 0x68) = zero;
+    *(f32 *)((u8 *)boost + 0x5C) = initialValue;
+    *(f32 *)((u8 *)boost + 0x60) = initialTimer;
 }
 
 extern void *getRegisteredObject(s32);
