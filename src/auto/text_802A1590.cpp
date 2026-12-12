@@ -161,7 +161,7 @@ extern "C" void *findParamObject(void *);
 extern "C" void boundedSprintf(void *, s32, const char *, s32);
 extern "C" void *createTerrainTrailHandler(void *);
 extern "C" void *operatorNew(u32, void *);
-extern "C" void *fn_802A1DF4(void *, DummyReceiver_802A3314 *);
+extern "C" void *initDustTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A2EEC(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3314(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
@@ -405,7 +405,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     case 1:
         result = operatorNew(0x94, nameStrings + 0x40);
         if (result != 0)
-            return fn_802A1DF4(result, (DummyReceiver_802A3314 *)terrainObj);
+            return initDustTrailHandler(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 2:
         result = operatorNew(0x0C, nameStrings + 0x50);
@@ -606,7 +606,7 @@ extern "C" void destroyCachedTrailEffect(void) {
 
 #pragma scheduling invalid_target
 /* Initialize a terrain-object instance (vtable s_dustTrailHandlerVtable) and load its texture/config slots by querying key "texture" (s_textureKey). */
-extern "C" void *fn_802A1DF4(void *arg0, DummyReceiver_802A3314 *arg1) {
+extern "C" void *initDustTrailHandler(void *arg0, DummyReceiver_802A3314 *arg1) {
     register void *self = arg0;
     *(void **)self = s_dustTrailHandlerVtable;
     s32 value = arg1->v3(&s_textureKey);
@@ -2178,7 +2178,7 @@ extern "C" void fn_802A4A04(void* plane) {
 }
 
 /* getType() implementation for the type-1 terrain item handler: returns its fixed type id, 1
- * (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 1 selects the fn_802A1DF4 handler). */
+ * (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 1 selects the initDustTrailHandler handler). */
 extern "C" u32 fn_802A4A18(void) { return 1; }
 
 // getType() implementation for the type-2 terrain item handler (vtable lbl_80349B50):
