@@ -35,7 +35,7 @@ extern char lbl_8034EC04[]; /* "single_movie_info": heap tag of the 0x48-byte no
 extern char lbl_8034EC18[]; /* "MoviePlayInfo": heap tag of the 0x44-byte record */
 extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted one is not there */
 #pragma dont_inline fn_802ECCE4
-#pragma dont_inline fn_802ECD68
+#pragma dont_inline initMovieRecord
 #pragma dont_inline fn_802ECDF4
 #pragma dont_inline fn_802ECE48
 #pragma dont_inline retireSingleMovie
@@ -48,7 +48,7 @@ extern s32 fn_802ECDF4(void);
 // retireSingleMovie declared at its definition below
 extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none was asked for */
 extern void *operatorNew(s32, const char *);
-extern s32 fn_802ECD68(void *, void *, s32);
+extern s32 initMovieRecord(void *, void *, s32);
 #pragma scheduling reset
 extern unsigned char *gameStrrchr(const unsigned char *, int);
 extern void strncpy(unsigned char *, const unsigned char *, int);
@@ -70,7 +70,7 @@ void fn_802ECCE4(char *dst, void *src, s32 maxLen) {
 #pragma dont_inline reset
 
 /* Initializes a 0x44-byte record with a copied name and resolves/stores its handle. */
-s32 fn_802ECD68(void *record, void *name, s32 mode) {
+s32 initMovieRecord(void *record, void *name, s32 mode) {
     s32 handle;
     memset(record, 0, 0x44);
     fn_802ECCE4((char *)record, name, 0x40);
@@ -109,7 +109,7 @@ s32 fn_802ECE48(char *movieName) {
     SingleMovieInfo *node;
 
     node = operatorNew(sizeof(SingleMovieInfo), lbl_8034EC04);
-    if (fn_802ECD68(node, movieName, 1) != 0) {
+    if (initMovieRecord(node, movieName, 1) != 0) {
         node->next = (SingleMovieInfo *)lbl_805600F8;
         lbl_805600F8 = (s32)node;
         return 1;
@@ -158,7 +158,7 @@ s32 fn_802ECF04(void) {
 #pragma scheduling invalid_target
 /* Open a movie and keep it for the caller: allocate a MoviePlayInfo record (heap
  * tag "MoviePlayInfo") for the movie file `movieName`, resolve it through
- * fn_802ECD68 (which opens "<name>.bik" with @p mode) and return the record, or
+ * initMovieRecord (which opens "<name>.bik" with @p mode) and return the record, or
  * NULL when the movie could not be opened. Unlike fn_802ECE48 the record is not
  * chained into the movie list, so the caller owns it (movieDestroy destroys it).
  * While one "single_movie_info" record stands in for every movie, that record
@@ -169,7 +169,7 @@ void *movieOpen(void *movieName, s32 mode) {
         return (void *)lbl_805600F8;
     }
     record = operatorNew(sizeof(MoviePlayInfo), lbl_8034EC18);
-    if (fn_802ECD68(record, movieName, mode) == 0) {
+    if (initMovieRecord(record, movieName, mode) == 0) {
         fn_80128668(record);
         record = 0;
     }
