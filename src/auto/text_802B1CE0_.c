@@ -300,10 +300,9 @@ int randomIntInRange(int, int, int);
 
 #pragma push
 #pragma opt_common_subs off
-/* Destroy the material pool object sitting in *poolSlot and clear the slot: free the pool's owned data buffer, delete its element array (each element through destroyMaterialPoolElement), clear the bookkeeping words, then free the object. */ void destroyMaterialPool(void **poolSlot) {
-    /* Destroy the object stored in *objectSlot and clear the slot. Frees the
-     * object's owned buffer, runs the element destructor over its pool, clears
-     * the object's bookkeeping fields, then deletes the object. */
+/* Destroy the material pool object sitting in *poolSlot and clear the slot: free the
+   pool's owned data buffer, delete its element array (each element through
+   destroyMaterialPoolElement) and clear the bookkeeping words, then free the object. */ void destroyMaterialPool(void **poolSlot) {
     void *pool = *poolSlot;
     if (pool != 0) {
         if (pool != 0) {
