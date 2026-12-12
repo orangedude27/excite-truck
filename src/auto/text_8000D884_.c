@@ -95,24 +95,24 @@ void shutdownIdentInfoSystem(void) {
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling invalid_target
-void selectIdentSlot(int selectedIndex) {
-    int *record;
-    int *currentSlotPtr;
-    int i;
+/* Make selectedIndex the active IdentInfo slot, then recompute every registered record's target pointer (block + offset + stride * slot). */ void selectIdentSlot(int selectedIndex) {
+    int *slotRecord;
+    int *slotPtr;
+    int recordIndex;
 
     notifyIdentCallbacks(2);
-    currentSlotPtr = identSlots;
-    record = (int *)identRecordTable;
-    *currentSlotPtr = selectedIndex;
-    i = 0;
+    slotPtr = identSlots;
+    slotRecord = (int *)identRecordTable;
+    *slotPtr = selectedIndex;
+    recordIndex = 0;
     goto check;
 loop:
-    currentSlotPtr = identSlots;
-    i++;
-    *(int *)record[2] = record[3] * *currentSlotPtr + (identInfoBlock + record[5]);
-    record += 6;
+    slotPtr = identSlots;
+    recordIndex++;
+    *(int *)slotRecord[2] = slotRecord[3] * *slotPtr + (identInfoBlock + slotRecord[5]);
+    slotRecord += 6;
 check:
-    if (i < identRecordCount) goto loop;
+    if (recordIndex < identRecordCount) goto loop;
     notifyIdentCallbacks(3);
 }
 #pragma pop
