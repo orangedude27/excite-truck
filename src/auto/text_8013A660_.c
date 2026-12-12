@@ -106,12 +106,12 @@ char *buildDifficultyElementName(char *dest, int prefixIndex, int suffix) {
 #pragma push
 #pragma scheduling invalid_target
 /* Try three name variants derived from arg1 and report via reportMissingElement for each. */
-void reportMissingDifficultyElements(unkVtable **arg0, char *arg1, char *arg2) {
+/* Report each of the three difficulty name variants (easy_/medium_/hard_ + nameSuffix) of elementName as missing from the AI table. */ void reportMissingDifficultyElements(unkVtable **aiTable, char *nameSuffix, char *elementName) {
     char buffer[0x20];
     int i = 0;
     do {
-        char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(buffer, i, (int)arg1);
-        ((void (*)(unkVtable **, char *, char *))reportMissingElement)(arg0, name, arg2);
+        char *name = ((char *(*)(char *, int, int))buildDifficultyElementName)(buffer, i, (int)nameSuffix);
+        ((void (*)(unkVtable **, char *, char *))reportMissingElement)(aiTable, name, elementName);
         i++;
     } while (i < 3);
 }
