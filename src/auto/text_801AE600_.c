@@ -338,7 +338,7 @@ int compareFloatsWithEpsilon(float a, float b) {
 #pragma processor 750
 #pragma dont_inline on
 /* Compare two entry IDs by their scores (from getCompetitorScore), treating values below 1.0 as a sentinel (10000.0). */
-int compareRaceResultsByScore(const void *a, const void *b) {
+/* qsort comparator: orders two result IDs by score; scores below raceTimeMinimum count as sInvalidTimeScore. */ int compareRaceResultsByScore(const void *a, const void *b) {
     float scoreA;
     float scoreB;
     float adjustedB;
