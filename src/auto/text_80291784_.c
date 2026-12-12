@@ -224,22 +224,22 @@ void fn_80291AC8(void) {
  * view matrix into the shared scratch at gSunFlareEffect (using depth), test the
  * projected point against the viewport, queue it for drawing, and record the
  * on-screen result as a byte flag in the scratch. */
-void projectSunFlarePoint(void *worldPos, float depth)
+/* Projects a world-space point into the shared sun-flare scratch, tests it against the viewport, and stores whether it is on screen. */ void projectSunFlarePoint(void *worldPos, float depth)
 {
   int ignored;
-  signed char visible;
+  signed char isOnScreen;
   fn_802C8E70((int *) worldPos, (int *) gSunFlareEffect);
   *((float *) (gSunFlareEffect + 8)) = depth;
   ;
-  visible = 0;
+  isOnScreen = 0;
   if ((fn_802C8FF4((int *) gSunFlareEffect, *((float *) (gSunFlareEffect + 0x1C))) != 0) && (fn_802D3A5C(*((int *) (gSunFlareEffect + 0x10)), (int *) gSunFlareEffect) != 0))
   {
-    visible = 1;
+    isOnScreen = 1;
   }
   if (gSunFlareEffect)
   {
   }
-      *((unsigned char *) (gSunFlareEffect + 0x14)) = visible;
+      *((unsigned char *) (gSunFlareEffect + 0x14)) = isOnScreen;
   }
 #pragma scheduling on
 #pragma opt_common_subs off
