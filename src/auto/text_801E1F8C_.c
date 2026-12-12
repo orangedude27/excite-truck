@@ -121,7 +121,7 @@ extern "C" void fn_801E2084(void *object, void *group) {
     }
 }
 #pragma pop
-void fn_801E2100(void *solid, void *query) {
+void testQueryAgainstSolid(void *solid, void *query) {
     /* Test ray/direction query `query` (E2640Query) against `solid`: if `query`'s
      * optional collision-type filter (+0x20) accepts `solid`'s type (+0x20) and
      * `solid`'s virtual intersection test (vtable +0x18) hits, set `query->found` (+0x1C). */
@@ -552,7 +552,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
                         u16 tri = *(u16 *)((char *)*(void **)((char *)mesh + 0x0C) + k * 2);
                         void *tobj = *(void **)((char *)*(void **)((char *)mesh + 4) + tri * 4);
                         if (*(u8 *)((char *)tobj + 0x40))
-                            fn_801E2100(*(void **)((char *)tobj + 0x3C), &queryStorage);
+                            testQueryAgainstSolid(*(void **)((char *)tobj + 0x3C), &queryStorage);
                     }
                     if (range[2] == 0) break;
                     {
