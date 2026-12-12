@@ -248,7 +248,7 @@ void fn_802E9CF0(void) {
 }
 
 #pragma dont_inline on
-void fn_802E9DDC(void) {
+void reportCardCheckFailures(void) {
     /* Report SD card unmount/detach failures for the active card slot. */
     #define sFAUnmountFailMsg lbl_8034E3E0
     #define sFADetachFailMsg lbl_8034E3F0
@@ -1194,7 +1194,7 @@ extern void spuChannelRelease(int);
 extern void Spu_freeStreamBuffer(int);
 extern void fn_802E9EB8(void);
 extern void removeBgCallback(void (*)(void));
-extern void fn_802E9DDC(void);
+extern void reportCardCheckFailures(void);
 extern void freeNewArrayBlock(int);
 /* Shut down the MP3 music subsystem (counterpart of initMp3Music): stop and
  * release the two SPU stream channels, free their stream buffers, drop the bg
@@ -1221,7 +1221,7 @@ void shutdownMp3Music(void) {
     } while (i < 2);
     removeBgCallback(fn_802E9EB8);
     fn_802EBD40();
-    fn_802E9DDC();
+    reportCardCheckFailures();
     freeNewArrayBlock(mp3DecodeBuffer);
     mp3DecodeBuffer = 0;
     freeNewArrayBlock(pcmSampleBuffer);
