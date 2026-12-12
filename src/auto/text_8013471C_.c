@@ -353,21 +353,24 @@ float fn_80134B58(s32 key, float defaultValue)
 }
 #pragma push
 #pragma cplusplus on
-extern "C" s32 getAiConfigString(s32 key, s32 defaultValue) {
-    struct Dummy {
+/* Look up a config key in the AI service interface cached in lbl_8055E0AC (set by
+ * fn_8013472C): hasConfig() reports whether the key exists and getConfig() returns
+ * its value string; the fallback is returned when the service is missing or the
+ * key is unknown. */
+extern "C" s32 getAiConfigString(s32 configKey, s32 fallback) {
+    struct AIServiceInterface {
         virtual s32 f0();
-        virtual s32 f1(s32);
+        virtual s32 hasConfig(s32);
         virtual s32 f2();
-        virtual s32 f3(s32);
+        virtual s32 getConfig(s32);
     };
-    s32 result;
-    /* Look up key via global interface lbl_8055E0AC (f1 tests, f3 retrieves); return defaultValue if unavailable. */
-    if (lbl_8055E0AC != 0 && ((Dummy *)lbl_8055E0AC)->f1(key) != 0) {
-        result = ((Dummy *)lbl_8055E0AC)->f3(key);
+    s32 value;
+    if (lbl_8055E0AC != 0 && ((AIServiceInterface *)lbl_8055E0AC)->hasConfig(configKey) != 0) {
+        value = ((AIServiceInterface *)lbl_8055E0AC)->getConfig(configKey);
     } else {
-        result = defaultValue;
+        value = fallback;
     }
-    return result;
+    return value;
 }
 #pragma cplusplus reset
 #pragma pop
