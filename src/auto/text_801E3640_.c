@@ -27,10 +27,10 @@ typedef struct {
 } Vec3;
 
 extern int gWhiteTextureId;
-extern int lbl_8055EA64;
+extern int gSphereModel;
 extern int releaseTextureRef(int);
 extern int MRModel_ReleaseModel(int);
-extern int gWhiteTextureId, lbl_8055EA64;
+extern int gWhiteTextureId, gSphereModel;
 extern float lbl_8055EA68, lbl_80562D08;
 extern char lbl_80339910[], lbl_80339920[];
 extern int RegisterTextureByName(char *, int);
@@ -238,7 +238,7 @@ void initWhiteTextureAndSphereModel(void) {
     tmp = RegisterTextureByName(lbl_80339910, 0);
     gWhiteTextureId = tmp;
     tmp = mrModelCreateFromPath(lbl_80339920, 0, 0);
-    lbl_8055EA64 = tmp;
+    gSphereModel = tmp;
     MRModel_GetBoundingBox((void *)tmp, &a, &b, &c, &d, &e, &f);
     t = (float)fabs(e - b);
     lbl_8055EA68 = t * lbl_80562D08;
@@ -247,7 +247,7 @@ void initWhiteTextureAndSphereModel(void) {
 /* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
 void releaseWhiteTextureAndSphereModel(void) {
 #define s_whiteTex    gWhiteTextureId
-#define s_sphereModel lbl_8055EA64
+#define s_sphereModel gSphereModel
     releaseTextureRef(s_whiteTex);
     MRModel_ReleaseModel(s_sphereModel);
 #undef s_sphereModel
@@ -347,7 +347,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
 }
 #pragma scheduling reset
 void fn_801E3FC8(void *__restrict position, float radius) {
-    /* Place the cached sphere model (lbl_8055EA64) at `position`, scaling it by
+    /* Place the cached sphere model (gSphereModel) at `position`, scaling it by
      * `radius` over the cached half-height lbl_8055EA68. Builds a 4x3 affine
      * transform (uniform scale on the diagonal, translation in the last column)
      * and applies it to the model instance with MRModel_SetInstanceTransform. */
@@ -366,7 +366,7 @@ void fn_801E3FC8(void *__restrict position, float radius) {
     scale = radius / lbl_8055EA68;
     posY = ((f32 *)position)[1];
     *(volatile f32 *)&transform[10] = zero;
-    sphereModel = lbl_8055EA64;
+    sphereModel = gSphereModel;
     transform[0] = scale;
     transform[1] = zero;
     transform[2] = zero;
