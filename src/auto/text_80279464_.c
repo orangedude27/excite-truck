@@ -22,7 +22,7 @@ extern char lbl_803477F0[]; // "CarTypeIsReal: Unrecognized CarType"
 /* Return whether the given car type is considered "real"/valid (1) or not (0).
  * For type 0x53, checks bit 0 of the flag word at offset 0x10 in carInfo;
  * if carInfo is NULL, uses the default context from getSceneState(). */
-int carTypeIsReal(int carType, void *carInfo) {
+/* Return 1 when `carType` is a real vehicle type (0x50, 0x51, 0x52), 0 for 0x54 and for a 0x53 whose flag word (carInfo+0x10, or the scene state when carInfo is 0) has bit 0 clear; any other type panics. */ int carTypeIsReal(int carType, void *carInfo) {
     switch (carType) {
     case 0x50:
     case 0x51:
