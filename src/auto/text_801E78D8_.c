@@ -163,7 +163,7 @@ void fn_801E7984(long arg0) {
     PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
-    fn_802023D4(); PumpSystemTasks(); fn_800125D4(strings + 0x4c, 1);
+    fn_802023D4(); PumpSystemTasks(); dropProgressMessage(strings + 0x4c, 1);
     fn_8000D878(); fn_802C2C60(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log(strings + 0x60, KERNEL_GetTimeMs() - start);
     HomeMenu_setMode(1); PumpSystemTasks();

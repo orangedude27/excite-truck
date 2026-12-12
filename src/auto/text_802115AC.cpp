@@ -8,7 +8,7 @@ extern "C" s32 fn_80128314(s32);
 extern "C" void initSimpleHeap(void);
 extern "C" void queueAndWaitForResourceSet(const char *);
 extern "C" void advanceProgressMessage(void);
-extern "C" void fn_800125D4(const char *, s32);
+extern "C" void dropProgressMessage(const char *, s32);
 extern "C" void startUIMusic(void);
 extern "C" void loadUiFont(void);
 extern "C" void fn_8022A5E4(void);
@@ -423,7 +423,7 @@ extern "C" void fn_80211690(s32 arg0) {
     }
     lbl_8055EF3C = -1;
     lbl_8055EF38 = (void *)-1;
-    if (notZero != 0) fn_800125D4(base + 0x274, 0);
+    if (notZero != 0) dropProgressMessage(base + 0x274, 0);
     {
         const char *src = lbl_8055B6B0;
         char *dst = (char *)base;
