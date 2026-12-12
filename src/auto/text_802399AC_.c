@@ -1201,7 +1201,7 @@ extern "C" void fn_8023B284(void *widget) {
 
 #pragma push
 #pragma small_data off
-extern s32 lbl_80341240[];
+extern s32 keyOptionIcons[];
 #pragma push
 #pragma scheduling invalid_target
 /* Draws the localized "UIOptions:ICONS" option label using the widget's layout fields (+0x04..+0x10) and selection state (+0x18). */
@@ -1217,7 +1217,7 @@ void drawOptionIconsCaption(void *widget) {
     height = *(s32 *)((char *)p + 0xC);
     y = *(s32 *)((char *)p + 8);
     x = *(s32 *)((char *)p + 4);
-    labelText = getLocalizedText(&lbl_80341240[0]);
+    labelText = getLocalizedText(&keyOptionIcons[0]);
     drawTextIntArgs(0xC9, x, y, 0, height, param5, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
