@@ -402,7 +402,7 @@ extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, voi
     /* Reserve a shadow slot for a vehicle's world-space quad (centre plus two edge
        vectors): find a free 0x2C-byte slot in the pool, build the quad in it
        (buildShadowQuad), store `value` at +0x24, mark the slot in use (+0x28), add
-       the matching entry to the effect draw list (gEffectDraw) and return the slot
+       the matching entry to the effect draw list and return the slot
        index, or -1 if no slot is free or the quad fails to build. */
     register int slotIndex;
     short localAngle = angle;
