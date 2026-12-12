@@ -401,7 +401,7 @@ void applyYOffsetAndZRotation(s32 target, f32 yOffset, f32 zRotation) {
 #pragma push
 #pragma processor 750
 /* Builds a 2D direction vector (sin(angle), cos(angle)) and passes it to setupGroundCameraFrame. */
-void setupCameraFrameFromAngle(s32 arg0, s32 arg1, f32 angle) {
+/* Build a 2D direction (sin(angle), cos(angle)) and pass it to setupGroundCameraFrame. */ void setupCameraFrameFromAngle(s32 camera, s32 target, f32 angle) {
     f32 direction[2];
     f32 cosine;
     f32 sine;
@@ -409,7 +409,7 @@ void setupCameraFrameFromAngle(s32 arg0, s32 arg1, f32 angle) {
     sine = (f32)((f64 (*)(f32))sin)(angle);
     direction[0] = sine;
     direction[1] = cosine;
-    setupGroundCameraFrame(arg0, arg1, &direction[0]);
+    setupGroundCameraFrame(camera, target, &direction[0]);
 }
 #pragma pop
 s32 *__AXFXGetLfoSinTable_801769CC(void);
