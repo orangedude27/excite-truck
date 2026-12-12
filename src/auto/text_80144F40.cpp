@@ -2069,7 +2069,7 @@ struct DrawStyle80147BD0 {
  * copies the word at 0x00 and lerps the rest), interpolates the packed colour
  * from color toward targetColor by the same t, and draws the result into the
  * draw list given by drawList. */
-extern "C" void fn_80147BD0(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
+extern "C" void drawLerpedIcon(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
                             u32 color, u32 targetColor, s32 drawList, f32 t) {
     s32 record[12]; /* the style fn_80147DC0 fills in and drawArtPanel draws */
     ((void (*)(void *, s32, s32))fn_80147DC0)((u32 *)record, (s32)style, (s32)target);

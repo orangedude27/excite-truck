@@ -1869,7 +1869,7 @@ extern "C" void drawScreenSpaceLines(unsigned long, s32, s32, f32, f32, f32, f32
 extern "C" void *lerpPackedColor(u32, s32, f32);
 extern "C" void drawArtPanel(void *, void *, s32);
 extern "C" void fn_80147EE0(void *, f32);
-extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
+extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
 extern "C" void hudPrintFormatted(void *, void *, const char *, f64, ...);
 extern "C" f32 lbl_8056154C;
 extern "C" void drawEntryText(void *arg0);
@@ -2053,7 +2053,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
                 scaledSize = draw.size * lbl_80561498;
                 *(f32 *)&draw.b[0] -= scaledSize * (f32)*(s32 *)(other + 0x74);
                 for (i = 0; i < *(s32 *)(other + 0x74); ++i) {
-                    fn_80147BD0((s32)&draw, (s32)icon, -1, -1, *(s32 *)(self + 0xAC), opacity);
+                    drawLerpedIcon((s32)&draw, (s32)icon, -1, -1, *(s32 *)(self + 0xAC), opacity);
                     *(f32 *)&draw.b[0] += draw.size;
                 }
             }
@@ -2314,7 +2314,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
                 else if (f2 > f26) val = f2 * (-2.0f * f2 * f2) + 3.0f * f2 * f2;
                 else val = f2 * (-2.0f * f2 * f2) - 3.0f * f2 * f2;
                 np = (void **)((char *)nodes + off);
-                fn_80147BD0((s32)np[-1], (s32)np[0], -1, mask, *(s32 *)(a + 0xAC), val);
+                drawLerpedIcon((s32)np[-1], (s32)np[0], -1, mask, *(s32 *)(a + 0xAC), val);
                 k++;
             loop_cond:
                 head = *(s32 *)(a + 0xCC);
@@ -2389,7 +2389,7 @@ extern "C" char lbl_8032CA58[];
 #pragma push
 #pragma optimize level=4
 #pragma scheduling invalid_target
-extern void fn_80147BD0(s32, s32, s32, s32, s32, f32);
+extern void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
 extern f32 lbl_805614C4;
 extern f32 getTimerFraction(f32 *);
 extern f32 getCurrentGameTime(void);
@@ -2468,7 +2468,7 @@ extern f32 getCurrentGameTime(void);
                 f32 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
                 v = (v > lbl_805614A4) ? v : lbl_805614A4;
-                fn_80147BD0((s32)sp58, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
+                drawLerpedIcon((s32)sp58, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
                 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 x = *(f32 *)((u8 *)item + 0xD8);
                 scaled = x * lbl_80561498;
@@ -2476,13 +2476,13 @@ extern f32 getCurrentGameTime(void);
                 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
                 v = (v > lbl_805614A4) ? v : lbl_805614A4;
-                fn_80147BD0((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
+                drawLerpedIcon((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
             } else {
                 f32 ratio = lbl_805614C4 * getTimerFraction((f32 *)((u8 *)item + 0xD8));
                 f32 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
                 v = (v > lbl_805614A4) ? v : lbl_805614A4;
-                fn_80147BD0((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), v);
+                drawLerpedIcon((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), v);
             }
         }
     }
@@ -4786,7 +4786,7 @@ struct S3FAC4 { s32 a, b, c, d; f32 e, f, g, h, i, j; };
 struct S32_80140728 { s32 v[8]; f32 f[6]; };
 extern "C" f32 lbl_805614C4;
 extern "C" u8 zoneHudLayout[0x500];
-extern "C" void fn_80147BD0(s32, s32, s32, s32, s32, f32);
+extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
 
 #pragma processor 750
 #pragma push
