@@ -1471,10 +1471,10 @@ extern "C" void attachVehicleShadow(void*, int);
 
 #pragma push
 #pragma processor 750
-/* Returns nonzero when objects A and B are too far apart (the squared distance
-   of their +0x24 position vectors exceeds 0.25) or their facing vectors diverge
-   (dot product below 0.9659, minFacingDotProduct). */
-/* Nonzero when car pose B has drifted from the pose A was captured at: the +0x24 position vectors are more than 0.5 units apart (squared distance over 0.25) or their facing vectors differ by more than 15 degrees. */ extern "C" int carPoseDiverged(void* objectA, void* objectB) {
+/* Nonzero when car pose B has drifted from the pose A was captured at: the +0x24
+   position vectors are more than 0.5 units apart (squared distance over 0.25) or
+   their facing vectors differ by more than 15 degrees (dot product under
+   minFacingDotProduct, 0.9659). */extern "C" int carPoseDiverged(void* objectA, void* objectB) {
     extern float PSVECSquareDistance(const void*, const void*);
     extern float PSVECDotProduct(const void*, const void*);
     extern float minFacingDotProduct;
