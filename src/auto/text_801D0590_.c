@@ -208,7 +208,7 @@ void fn_801D0800(s32 listener) {
    virtual function of each entry's dispatch sub-object, with the notifier's own
    sub-object as its argument.  notifySolidListenersList2, notifySoeventListenersList2 and notifyEventListenersList2 walk the
    same list for the three virtual functions after this one. */
-extern "C" void notifySecondDispatchListeners(void *notifier) {
+/* Call virtual slot 0 (the basic notify) of every listener in the second dispatch list (sDispatchList2) with the notifier's dispatch sub-object; the list's other walkers use slots 1-3. */ extern "C" void notifySecondDispatchListeners(void *notifier) {
     struct Listener {
         virtual void notify(void *);
     };
@@ -217,8 +217,8 @@ extern "C" void notifySecondDispatchListeners(void *notifier) {
     i = 0;
     offset = 0;
     while (i < sDispatchList2[0].count) {
-        void *obj = *(void **)((char *)sDispatchList2[0].items + offset);
-        ((Listener *)obj)->notify(notifier);
+        void *listener = *(void **)((char *)sDispatchList2[0].items + offset);
+        ((Listener *)listener)->notify(notifier);
         offset += 4;
         i++;
     }
