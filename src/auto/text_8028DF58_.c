@@ -100,7 +100,7 @@ typedef struct EfTableCacheEntry {
     int refCount;    /* 0x14 live references to that instance */
 } EfTableCacheEntry;
 
-/* fn_8028F040's "the two lists share no texture", which groupEmittersByTexture also takes
+/* findSharedEmitterTexture's "the two lists share no texture", which groupEmittersByTexture also takes
  * as "no group to pin to the front / back of this run". */
 #define EF_NO_TEXTURE (-2)
 
@@ -754,7 +754,7 @@ test:
  * texture.  fn_8028F0C0 calls it on a list and the next non-empty one, and
  * fn_8028F2EC uses the handle it returns to keep that texture together across
  * the two runs; EF_NO_TEXTURE means the lists share no texture. */
-int fn_8028F040(int *listA, int *listB, int excludeTexId) {
+int findSharedEmitterTexture(int *listA, int *listB, int excludeTexId) {
     int outerCount;
     int outerIndex;
     EfEmitter *item;
@@ -790,7 +790,7 @@ inner_check:
 #pragma pop
 /* First texture the priority group `index` shares with the next non-empty group:
  * scans groups index+1..8 for the first that holds any emitter and asks
- * fn_8028F040 for a texture common to group `index` and that group, excluding
+ * findSharedEmitterTexture for a texture common to group `index` and that group, excluding
  * `excludeTexId` (the texture the previous group already carried over).  Returns
  * EF_NO_TEXTURE when no later group holds an emitter.  `lists` is the base of the
  * nine EfList groups (0x104 bytes each); nextList walks them for the count test
@@ -802,7 +802,7 @@ int fn_8028F0C0(int *lists, int index, int excludeTexId) {
     nextList = (int *)((char *)lists + next * 0x104);
     for (; next < 9; nextList = (int *)((char *)nextList + 0x104), next++) {
         if (((EfList *)nextList)->count > 0)
-            return fn_8028F040((int *)((char *)lists + index * 0x104), (int *)((char *)lists + next * 0x104), excludeTexId);
+            return findSharedEmitterTexture((int *)((char *)lists + index * 0x104), (int *)((char *)lists + next * 0x104), excludeTexId);
     }
     return EF_NO_TEXTURE;
 }
