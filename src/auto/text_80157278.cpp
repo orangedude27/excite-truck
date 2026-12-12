@@ -3121,7 +3121,7 @@ struct BonusDisplay {
 // category -- "air", "drift", "ccall", "360", "throw", "jmpcmb", "carhit",
 // "crash" and "ring" -- and implements the tracker interface itself by handing
 // every call to the trackers in its array (fn_8015E2C8, BonusGroup_updateSlotValue, broadcastEventToChildren,
-// broadcastEventToTrackers, broadcastEventWithCounterSound, broadcastToChildren, broadcastValueToTrackers, fn_8015EA24, fn_8015EB28).
+// broadcastEventToTrackers, broadcastEventWithCounterSound, broadcastToChildren, broadcastValueToTrackers, broadcastEventToEntries, fn_8015EB28).
 struct ArrayTracker {
     void* mVtable;                        // 0x00 vtable of the group (sArrayTrackerVTable variant)
     BonusTracker** mTrackers;             // 0x04 array; == &mInlineTrackers while it fits
@@ -4651,7 +4651,7 @@ extern "C" void broadcastDrawToDisplay(ArrayTracker* group, void* display) {
         i += 1;
     }
 }
-extern "C" void fn_8015EA24(void *container, s32 arg) {
+extern "C" void broadcastEventToEntries(void *container, s32 arg) {
     s32 offset = 0;
     s32 index = 0;
     /* Dispatch virtual slot v6 to each entry in the container's array (+4 array ptr, +8 count). */
