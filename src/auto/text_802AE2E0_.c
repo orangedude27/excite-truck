@@ -3,7 +3,7 @@
 #include <types.h>
 
 extern int getQuietValueFile(void *);
-extern int lbl_804BD8CC[3];
+extern int valueFileObjectList[3];
 typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists802AE328;
 extern char lbl_80349FF0[];
 extern u8 lbl_8055F958;
@@ -16,8 +16,8 @@ extern u8 lbl_8055F959;
 void fn_802AE2E0(void *arg) {
     int object = getQuietValueFile(arg);
     if (object) {
-        int *items = (int *)lbl_804BD8CC[0];
-        int index = lbl_804BD8CC[1]++;
+        int *items = (int *)valueFileObjectList[0];
+        int index = valueFileObjectList[1]++;
         items[index] = object;
     }
 }
@@ -40,7 +40,7 @@ void fn_802AE374(void) {
      * raise its reset flag and clear the recorded entry count. */
     lbl_8055F958 = 0;
     lbl_8055F959 = 1;
-    lbl_804BD8CC[1] = 0;
+    valueFileObjectList[1] = 0;
 }
 #pragma opt_common_subs reset
 void releaseTrackedValueFiles(void) {
@@ -48,12 +48,12 @@ void releaseTrackedValueFiles(void) {
        reference each), then empty the list and clear the initialized/reset flags. */
     int byteOffset = 0;
     int index = 0;
-    while (index < lbl_804BD8CC[1]) {
-        releaseValueFile((void *)(*(int *)((char *)lbl_804BD8CC[0] + byteOffset)));
+    while (index < valueFileObjectList[1]) {
+        releaseValueFile((void *)(*(int *)((char *)valueFileObjectList[0] + byteOffset)));
         byteOffset += 4;
         index += 1;
     }
-    lbl_804BD8CC[1] = 0;
+    valueFileObjectList[1] = 0;
     lbl_8055F958 = 0;
     lbl_8055F959 = 0;
 }
@@ -61,7 +61,7 @@ void releaseTrackedValueFiles(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" u8 lbl_8055F958;
-extern "C" int lbl_804BD8CC[3];
+extern "C" int valueFileObjectList[3];
 extern "C" void fn_802AE328(void);
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
@@ -84,10 +84,10 @@ extern "C" int findParamObject(void *query) {
         fn_802AE328();
     index = 0;
     offset = 0;
-    while (index < lbl_804BD8CC[1]) {
-        handler = *(Handler * volatile *)((char *)lbl_804BD8CC[0] + offset);
+    while (index < valueFileObjectList[1]) {
+        handler = *(Handler * volatile *)((char *)valueFileObjectList[0] + offset);
         if (handler->Accepts(query)) {
-            handler = ((Handler **)lbl_804BD8CC[0])[index];
+            handler = ((Handler **)valueFileObjectList[0])[index];
             return handler->Handle(query);
         }
         offset += 4;
@@ -105,7 +105,7 @@ extern void fn_802AE328(void);
 /* Return the entry at the given index from the global object list, initializing the list on first use. */
 s32 getSceneObjectByIndex(s32 index) {
 #define objectListInitialized lbl_8055F958
-#define objectList lbl_804BD8CC
+#define objectList valueFileObjectList
 #define InitObjectList fn_802AE328
     if ((s32)objectListInitialized == 0)
         InitObjectList();
