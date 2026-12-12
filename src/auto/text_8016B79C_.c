@@ -1500,7 +1500,7 @@ extern s32 fn_8016E1A4(s32 *, s32);
 extern void resetChallengeSetEntry(void *, s32);
 extern void fn_8016E314(void *);
 extern void fn_80144C54(s32);
-extern void fn_8016A0D4(void);
+extern void deactivateAllModelEntries(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80330AA4[];
 #pragma scheduling invalid_target
@@ -1526,7 +1526,7 @@ extern void fn_8016E15C();
         M2C_FIELD(p, s8 *, 8) = 0;
         M2C_FIELD(p, f32 *, 0xC) = 0.0f;
     }
-    fn_8016A0D4();
+    deactivateAllModelEntries();
     if (M2C_FIELD(obj, s32 *, 0x70) == 0) {
         M2C_FIELD(obj, s32 *, 0x74) = 0;
     } else {

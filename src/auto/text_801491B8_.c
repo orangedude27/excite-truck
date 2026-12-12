@@ -2947,7 +2947,7 @@ s32 fn_8014F088(s32 object, s32 deleteFlag) {
 extern void fn_8016783C(void *arg0);
 extern void fn_801688FC(s32 arg0);
 extern void updatePickups(void);
-extern void fn_8016A0D4(void);
+extern void deactivateAllModelEntries(void);
 extern void *memset(void *arg0, s32 arg1, s32 arg2);
 extern s32 operatorNew(s32 arg0, void *arg1);
 extern s32 fn_802ADDD8(s32 arg0);
@@ -3407,7 +3407,7 @@ void fn_80150B60(void *object) {
         fn_801688FC(1);
         updatePickups();
     }
-    fn_8016A0D4();
+    deactivateAllModelEntries();
     preraceSfx = master->preraceSfx;
     if (preraceSfx != 0) {
         preraceSfx->stopRequested = 1;

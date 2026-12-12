@@ -127,7 +127,7 @@ extern f32 sCurrentGameTime;
 #pragma small_data off
 #pragma scheduling invalid_target
 /* Clears active flags in both object/record tables and resets each record's per-entry state and timer values. */
-void fn_8016A0D4(void) {
+void deactivateAllModelEntries(void) {
     s32 entryIndex;
     for (entryIndex = 0; entryIndex < sModelEntryTable.unk_0x4; entryIndex++) {
         ((u8 *)sModelEntryTable.unk_0x0)[entryIndex * 0x2C + 0x28] = 0;
