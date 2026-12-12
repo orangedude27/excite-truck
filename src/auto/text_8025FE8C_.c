@@ -460,10 +460,7 @@ typedef struct {
 
 #pragma push
 #pragma small_data off
-/* Deleting destructor of one challenge-selector group row -- slot 0x8 of its
- * vtable, which the screen loop's cleanup calls as destroy(1).  It drops the
- * two resources the row was built with (the gArt animation and the gText
- * font) and then frees the row itself when the delete flag is set. */
+/* SelectorGroupRow_deletingDestructor - deleting destructor of one challenge-selector group row (slot 0x8 of SELECTOR_GROUP_VTABLE, called as destroy(1) by the screen loop's cleanup): drop the two resources the row was built with (the gArt animation set and the gText font block), then free the row itself when deleteFlag is set. */
 void *SelectorGroupRow_deletingDestructor(SelectorGroupRow *row, s32 deleteFlag) {
     if (row != 0) {
         row->vtable = &SELECTOR_GROUP_VTABLE;
