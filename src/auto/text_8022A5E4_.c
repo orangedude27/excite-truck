@@ -103,7 +103,7 @@ __declspec(section ".sdata") extern char sSampleCharX[];
 extern int fontAscent(int *);
 extern int fn_801E4B48(int *);
 extern int fontDescent(int);
-extern char lbl_8033FF98[];
+extern char styleNameTable[];
 extern int stricmp(const char *, const char *);
 extern void initTextRecordFromDescriptor();
 extern float lbl_80563588;
@@ -1439,7 +1439,7 @@ float fn_8022CA40(void *obj) {
 
 extern double lbl_80563590;
 extern int fontGlyphHeight(int);
-extern char lbl_8033FF98[];
+extern char styleNameTable[];
 extern int stricmp(const char *, const char *);
 /* Look up a UI/style name in the style table (name/id pairs) and return its id,
    or 0x1A if the name is not found. */
@@ -1447,11 +1447,11 @@ int fn_8022CC8C(const char *styleName) {
     char *entry;
     unsigned int index;
 
-    entry = lbl_8033FF98;
+    entry = styleNameTable;
     index = 0;
     for (; index < 0x1B; index++, entry += 8) {
         if (stricmp(styleName, *(const char **)(entry + 4)) == 0)
-            return *(int *)(lbl_8033FF98 + index * 8);
+            return *(int *)(styleNameTable + index * 8);
     }
     return 0x1A;
 }
