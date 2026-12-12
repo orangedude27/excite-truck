@@ -31,7 +31,7 @@ extern char lbl_80347CF8[];
 extern char gEventPathGroups[];
 extern void *destroyValueFileTable(void *);
 extern void __array_delete(void *, void *, int, int);
-extern void *fn_8027D280(void *, int);
+extern void *destroyPlayerGroup(void *, int);
 extern int getGameMode(void);
 extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(int);
@@ -70,12 +70,12 @@ extern void *constructChassisList(int);
 extern void fn_8027B94C(void);
 #pragma scheduling invalid_target
 void fn_8027D264(void) {
-    /* Tear down the array at gEventPathGroups: 4 player blocks of 0x3B10 bytes each, run through the per-block deleting destructor fn_8027D280 (MSL runtime array_delete). */
-    __array_delete(gEventPathGroups, fn_8027D280, 0x3B10, 4);
+    /* Tear down the array at gEventPathGroups: 4 player blocks of 0x3B10 bytes each, run through the per-block deleting destructor destroyPlayerGroup (MSL runtime array_delete). */
+    __array_delete(gEventPathGroups, destroyPlayerGroup, 0x3B10, 4);
 }
 #pragma scheduling on
 /* Destroys two embedded element arrays (offset 0x2370, count 2, and base, count 3) and optionally frees the block. */
-void *fn_8027D280(void *arg0, int arg1) {
+void *destroyPlayerGroup(void *arg0, int arg1) {
     if (arg0 != 0) {
         __array_delete((char *)arg0 + 0x2370, destroyEffectGroupList, 0xBD0, 2);
         __array_delete(arg0, destroyEffectGroupList, 0xBD0, 3);
@@ -161,7 +161,7 @@ void *fn_8027D494(void *playerBlock) {
      * Each list is built by fn_8027D504 (a header plus 6 inline 0x1F4-byte
      * entries, each holding 6 items) and destroyed by destroyEffectGroupList.  The static
      * initializer fn_8027D204 runs this over the 4 blocks through fn_8002F53C,
-     * the runtime's "construct an array of objects" helper; fn_8027D280 is this
+     * the runtime's "construct an array of objects" helper; destroyPlayerGroup is this
      * block's matching destructor. */
 #define ConstructArray fn_8002F53C /* runtime/array.s: ctor(elem, 1) per element */
 #define ListCtor fn_8027D504
