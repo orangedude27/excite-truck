@@ -107,7 +107,7 @@ void fn_801D9F84(void *catalog, int *table) {
 #pragma scheduling on
 #pragma use_lmw_stmw off
 /* Return 1 if any 0x18-byte entry (name at +4) in the table pointed to by *arg0 matches arg1. */
-int fn_801D9FC4(char **arg0, const char *arg1) {
+int catalogContainsName(char **arg0, const char *arg1) {
     register int offset;
     register int count;
     register char *base;

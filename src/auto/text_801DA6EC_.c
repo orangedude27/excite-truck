@@ -135,7 +135,7 @@ finished:
     attachObjectToNamedEmitters(name, value);
 }
 #pragma pop
-extern int fn_801D9FC4(char **, const char *);
+extern int catalogContainsName(char **, const char *);
 extern void *operatorNewArray(int, void *);
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055ADB0[];
@@ -164,7 +164,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
         if (matchAll == 0) {
             if (strcmp(entry, name) != 0) goto next;
         }
-        if (fn_801D9FC4((char **)*(void **)((char *)entry + 0x28), text) != 0) {
+        if (catalogContainsName((char **)*(void **)((char *)entry + 0x28), text) != 0) {
             stack[count++] = entry;
         }
     next:
