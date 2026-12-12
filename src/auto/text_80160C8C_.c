@@ -1202,26 +1202,26 @@ extern "C" s32 fn_80161C70(void) {
     }
     return 1;
 }
-extern "C" void **createChallengeSubTaskManager(void) {
-    struct ContestEntry *contest;
-    struct ContestParamTable *table;
-    s32 result;
-    void **manager;
+/* Builds the challenge sub-task manager for the contest being raced: only when the contest's parameter table holds a "challenge" element is a 4-byte manager (the chalsubtaskmgr vtable) allocated; otherwise 0. */ extern "C" void **createChallengeSubTaskManager(void) {
+    struct ContestEntry *contestEntry;
+    struct ContestParamTable *paramTable;
+    s32 element;
+    void **subTaskManager;
 
     /* Build the challenge sub-task manager for the contest being raced: its
      * parameter table has to hold a "challenge" element for the manager -- a
      * four-byte object that is nothing but the "chalsubtaskmgr" vtable -- to be
      * allocated; without that element there is nothing to manage and 0 comes
      * back. */
-    contest = (struct ContestEntry *)getContestSlotEntry(current_contest_index);
-    table = (struct ContestParamTable *)contest->table;
-    result = table->findElement(challenge_element);
-    if (((u32)(-result | result) >> 31) != 0) {
-        manager = (void **)operatorNew(4, chalsubtaskmgr_tag);
-        if (manager != 0) {
-            *manager = chalsubtaskmgr_vtable;
+    contestEntry = (struct ContestEntry *)getContestSlotEntry(current_contest_index);
+    paramTable = (struct ContestParamTable *)contestEntry->table;
+    element = paramTable->findElement(challenge_element);
+    if (((u32)(-element | element) >> 31) != 0) {
+        subTaskManager = (void **)operatorNew(4, chalsubtaskmgr_tag);
+        if (subTaskManager != 0) {
+            *subTaskManager = chalsubtaskmgr_vtable;
         }
-        return manager;
+        return subTaskManager;
     }
     return 0;
 }
