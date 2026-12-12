@@ -930,29 +930,29 @@ extern unsigned char lbl_80349780[];
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-int isWaterPoolNearCamera(void *arg0) {
-    register void *object = arg0;
+/* True when a water pool is closer than (kWaterPoolMinSeparation + the pool's radius) given the player's speed and its position is inside the view volume. */ int isWaterPoolNearCamera(void *pool) {
+    register void *object = pool;
     register float temp_f31;
     register float temp_f2;
     register float temp_f0;
     register float temp_f1;
-    register int result;
-    float temp;
+    register int visible;
+    float distanceSquared;
     temp_f31 = GetPlayerSpeed(-1);
     temp_f31 = temp_f31 * temp_f31;
     temp_f2 = DrawList_squaredDistanceToCamera((char *)object + 0x54);
-    temp = temp_f2 * temp_f31;
-    temp_f2 = temp;
+    distanceSquared = temp_f2 * temp_f31;
+    temp_f2 = distanceSquared;
     temp_f0 = kWaterPoolMinSeparation;
     temp_f1 = *(float *)((char *)object + 0x60);
-    result = 0;
+    visible = 0;
     temp_f0 = temp_f0 + temp_f1;
     temp_f0 = temp_f0 * temp_f0;
     if (temp_f2 < temp_f0 &&
         fn_802C9640((void *)((unsigned int)object + 0x54)) != 0) {
-        result = 1;
+        visible = 1;
     }
-    return result;
+    return visible;
 }
 #pragma pop
 /* Read an object's bounding sphere: its center (x/y/z at +0x54/+0x58/+0x5C)
