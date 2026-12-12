@@ -104,7 +104,7 @@ s32 fn_800216F4(void);
 f32 readFrameTime(void);
 s32 KERNEL_GetTimeMs(void);
 extern s32 lbl_8055F8A4;
-extern f32 lbl_80564840, kScalarPoint05;
+extern f32 kMillisPerSecond, kScalarPoint05;
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, kDefaultRangeMax;
 void randomizeSpawnPoints();
 void appendSampleVector(void *, f32 *);
@@ -179,8 +179,8 @@ f32 fn_802A4A50(void) {
         deltaMs = nowMs - lbl_8055F8A4;
         clampedDelta = kScalarPoint05;
         lbl_8055F8A4 = nowMs;
-        if ((f32)deltaMs / lbl_80564840 < clampedDelta)
-            return (f32)deltaMs / lbl_80564840;
+        if ((f32)deltaMs / kMillisPerSecond < clampedDelta)
+            return (f32)deltaMs / kMillisPerSecond;
         return clampedDelta;
     }
     return readFrameTime();
