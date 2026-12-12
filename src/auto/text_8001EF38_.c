@@ -558,28 +558,28 @@ void fn_8001F908(void *arg0)
  * threshold rows in rising order and stops at the first one above it, so the
  * result is the number of levels earned (all of them when none is above).
  * Counter indices run 0..7; 0 for a bad index or a counter with no rows. */
-s32 computeAchievementLevel(s32 counter, s32 value) {
-    volatile AchThresholdList* list;
-    AchThreshold* row;
-    s32 count;
-    s32 n;
+/* Count how many threshold levels of lifetime counter counterIndex a value reaches: walk the counter's rows in rising order and stop at the first threshold above it (all rows when none is above), 0 for a bad index or a counter with no rows. */ s32 computeAchievementLevel(s32 counterIndex, s32 counterValue) {
+    volatile AchThresholdList* thresholds;
+    AchThreshold* thresholdRow;
+    s32 rowCount;
+    s32 remaining;
     s32 levels;
-    if (counter < 0) goto no_coef;
-    if ((u32)counter >= 8) goto no_coef;
-    list = (volatile AchThresholdList*)sSrcCoefTable[counter].unkC;
-    if (list == 0) goto no_coef;
-    row = list->rows;
-    if (row != 0) goto have_data;
+    if (counterIndex < 0) goto no_coef;
+    if ((u32)counterIndex >= 8) goto no_coef;
+    thresholds = (volatile AchThresholdList*)sSrcCoefTable[counterIndex].unkC;
+    if (thresholds == 0) goto no_coef;
+    thresholdRow = thresholds->rows;
+    if (thresholdRow != 0) goto have_data;
     return 0;
 have_data:
-    count = list->count;
+    rowCount = thresholds->count;
     levels = 0;
-    for (n = count; n > 0; n--) {
-        if (row->threshold > value) return levels;
-        row++;
+    for (remaining = rowCount; remaining > 0; remaining--) {
+        if (thresholdRow->threshold > counterValue) return levels;
+        thresholdRow++;
         levels++;
     }
-    return list->count;
+    return thresholds->count;
 no_coef:
     return 0;
 }
