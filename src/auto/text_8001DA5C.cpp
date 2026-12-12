@@ -84,7 +84,7 @@ extern f32 lbl_80560484;
 extern f32 lbl_80560488;
 extern f32 lbl_8056048C;
 extern f32 lbl_80560460;
-extern f32 lbl_80560464;
+extern f32 sFloatHalf;
 extern f64 lbl_80560468;
 
 /* ---- the overheat overlay (updateOverheatOverlay) ----
@@ -107,7 +107,7 @@ extern f64 lbl_80560468;
 #pragma scheduling invalid_target
 extern "C" f32 getSinePulse(s32 arg0)
 {
-  return lbl_80560464 + (lbl_80560464 * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
+  return sFloatHalf + (sFloatHalf * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
 }
 #pragma pop
 extern "C" void fn_8001DAD8(void) {
@@ -167,7 +167,7 @@ extern "C" void fn_8001DB54(void) {
         f32 initial_value = lbl_80560478;
         *(void**)object = overheatOverlayVTable;
         setFloatField((f32*)((u8*)object + 0x28), initial_value);
-        setFloatField((f32*)((u8*)object + 0x30), lbl_80560464);
+        setFloatField((f32*)((u8*)object + 0x30), sFloatHalf);
         *(void**)((u8*)object + 0x24) = createSoundObject(base + 0x88, 1);
         *(s32*)((u8*)object + 4) = -1;
         *(s32*)((u8*)object + 8) = -1;
@@ -650,13 +650,13 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 }
                 if (fadingIn != 0) {
                     stringTable = (char *)((s32 (*)(s32))__AXGetStackHead)(value);
-                    if (getTimerFraction(&slot->startTime) > lbl_80560464) {
+                    if (getTimerFraction(&slot->startTime) > sFloatHalf) {
                         t = (getTimerFraction(&slot->startTime) - lbl_80560470) / lbl_80560498;
                         t = (lbl_80560470 < t) ? lbl_80560470 : t;
                         t = (t > lbl_80560474) ? t : lbl_80560474;
                         textPane.f10 *= lbl_80560470 + t * lbl_8056049C;
                     } else {
-                        t = (getTimerFraction(&slot->startTime) - lbl_80560464) / lbl_80560498;
+                        t = (getTimerFraction(&slot->startTime) - sFloatHalf) / lbl_80560498;
                         t = (lbl_80560470 < t) ? lbl_80560470 : t;
                         t = (t > lbl_80560474) ? t : lbl_80560474;
                         textPane.f10 *= lbl_805604A0 + t * lbl_805604A4;
