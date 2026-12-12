@@ -139,25 +139,26 @@ void fn_8022EB90(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void shutdownUIContexts(void) {
-    /* Shut down the node list: if any nodes remain, log, drain and free them, then free the list object. */
+    /* Shut down the UI-context list: if nodes remain, log the warning, drain every
+       node back to the cnode pool, clear the list record, then free the record itself. */
     void *node;
 
-    if (((s32 *)lbl_8055F004)[1] != 0) {
-        ((void (*)(char *, ...))Abend_Log)(lbl_80340308);
+    if (((s32 *)sUIContextList)[1] != 0) {
+        ((void (*)(char *, ...))Abend_Log)(STR_UICONTEXT_NOT_POPPED);
         node = getTailPredecessorNode();
         goto test;
 loop:
-        removeTailNode(((s32 *)lbl_8055F004)[1]);
+        removeTailNode(((s32 *)sUIContextList)[1]);
         node = getTailPredecessorNode();
 test:
         if (node != 0)
             goto loop;
-        releaseCNode((void *)((s32 *)lbl_8055F004)[1]);
-        ((s32 *)lbl_8055F004)[1] = 0;
-        ((s32 *)lbl_8055F004)[0] = 0;
+        releaseCNode((void *)((s32 *)sUIContextList)[1]);
+        ((s32 *)sUIContextList)[1] = 0;
+        ((s32 *)sUIContextList)[0] = 0;
     }
-    fn_80128668((void *)lbl_8055F004);
-    lbl_8055F004 = 0;
+    fn_80128668((void *)sUIContextList);
+    sUIContextList = 0;
 }
 #pragma dont_inline off
 #pragma pop
