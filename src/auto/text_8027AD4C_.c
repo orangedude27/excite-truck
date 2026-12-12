@@ -1753,9 +1753,9 @@ __declspec(section ".rodata") extern long sEpChalVal;
 }
 
 #pragma scheduling invalid_target
+/* Look up contestName in the event-path table and dispatch by its path type:
+ * 0 -> career handler, 1 -> challenge handler; unknown types are reported and treated as handled. */
 long dispatchContestEventByName(long contestName) {
-    /* Look up contestName in the event-path table and dispatch by its path type:
-       0 -> career handler, 1 -> challenge handler; unknown types are reported and treated as handled. */
     long pathType = *findContestEvent(gEventPathOracle, contestName);
     switch (pathType) {
     case 0:
