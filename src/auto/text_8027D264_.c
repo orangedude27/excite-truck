@@ -252,7 +252,7 @@ int fn_8027D6BC(int object, int deleteFlag) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8027D6FC(void *__restrict arg0) {
+extern "C" void getTrackDisplayName(void *__restrict arg0) {
 #define getEntry getContestSlotEntry
 #define getRecord getEveRecord
 #define localize getEventDisplayName
