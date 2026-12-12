@@ -682,7 +682,7 @@ extern "C" void forwardSubobjectAction12(void *self, int arg1, int arg2, int mod
 }
 
 #pragma cplusplus on
-extern "C" void forwardSubobjectAction13(void *self, int param1, int param2, int mode, int param4) {
+extern "C" void forwardSubobjectAction13(void *vehicle, int param1, int param2, int mode, int param4) {
     /* Forward action to the subobject at +0x270C (vslot 13); on mode 0x6D reset timer/state. */
     class Subobject {
     public:
@@ -695,14 +695,14 @@ extern "C" void forwardSubobjectAction13(void *self, int param1, int param2, int
     float zero;
     Subobject *subobj;
     fn_8018956C();
-    subobj = (Subobject *)*(void **)((char *)self + 0x270C);
+    subobj = (Subobject *)*(void **)((char *)vehicle + 0x270C);
     subobj->f13(param1, param2, mode, param4);
     if (mode == 0x6D) {
         zero = lbl_805623C8;
-        *(int *)((char *)self + 0x2714) = 1;
-        *(int *)((char *)self + 0x2720) = 0;
-        *(float *)((char *)self + 0x271C) = zero;
-        *(float *)((char *)self + 0x2718) = zero;
+        *(int *)((char *)vehicle + 0x2714) = 1;
+        *(int *)((char *)vehicle + 0x2720) = 0;
+        *(float *)((char *)vehicle + 0x271C) = zero;
+        *(float *)((char *)vehicle + 0x2718) = zero;
     }
 }
 struct Dummy_801A5E98 {
