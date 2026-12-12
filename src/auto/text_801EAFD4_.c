@@ -22,7 +22,7 @@ extern char lbl_8033A048[];
 extern char lbl_80339E88[];
 extern s32 *gEBSceneContext;
 extern s32 gParamModelHandle;
-extern s32 lbl_8055AFBC;
+extern s32 gSoundModelHandle;
 extern f32 lbl_8055EBA4;
 extern f32 lbl_80562E6C;
 extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
@@ -591,7 +591,7 @@ extern "C" void fn_801EB9A4(s32 *arg0) {
 #define gEBContext gEBSceneContext
 #define gEBDefaultValue lbl_8055EBA4
 #define gParamHandle gParamModelHandle
-#define gSoundHandle lbl_8055AFBC
+#define gSoundHandle gSoundModelHandle
 
     gEBContext = (s32 *)((void *(*)(void *, s32, u32 *, u32 *, u8 *, u8 *))getResourceData)(
         resourceMgr, 0x47524146, &version, &spareSize, &spare8, &hasExtraSetup);
@@ -661,7 +661,7 @@ void fn_801EBB7C(void *word, s32 base) {
 }
 
 extern s32 gParamModelHandle;
-extern s32 lbl_8055AFBC;
+extern s32 gSoundModelHandle;
 extern s32 *gEBSceneContext;
 extern s32 releaseResource(s32);
 extern void fn_802AE9D0(void);
@@ -670,8 +670,8 @@ extern void MRModel_ReleaseModel(s32);
 extern void MlistSort(s32);
 /* Shut down the EB context: stop its sound handles, tear down and free the active object if present, otherwise run fallback cleanup. */
 void fn_801EBBB4(void) {
-    MRModel_ReleaseModel(lbl_8055AFBC);
-    lbl_8055AFBC = -1;
+    MRModel_ReleaseModel(gSoundModelHandle);
+    gSoundModelHandle = -1;
     if (gParamModelHandle != -1) {
         MRModel_ReleaseModel(gParamModelHandle);
         gParamModelHandle = -1;
@@ -872,10 +872,10 @@ extern double __fabs(double);
 /* Draw the active weather layer while EB effects are enabled: hide the UI markers, draw the scaled view-space model and the yawed, fade-tinted model; run the sun/light fallback when disabled. */ extern "C" void drawWeatherLayer(void) {
     /* Draw the active weather layer while the EB effect is enabled: hide the two
      * UI markers, draw model gParamModelHandle with the view matrix scaled by
-     * (1 - lbl_8055EBA4), then draw model lbl_8055AFBC yawed by the entry's +0xE0
+     * (1 - lbl_8055EBA4), then draw model gSoundModelHandle yawed by the entry's +0xE0
      * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback fn_802B05D8. */
     struct Locals {
-        f32 rotMtx[9];           /* yaw-rotation matrix for lbl_8055AFBC */
+        f32 rotMtx[9];           /* yaw-rotation matrix for gSoundModelHandle */
         volatile f32 viewPos[3]; /* camera translation, stored but never read */
         f32 modelMtx[12];        /* view matrix with scaled translation for gParamModelHandle */
     } l;
@@ -930,7 +930,7 @@ extern double __fabs(double);
             l.rotMtx[8] = cosine;
             tmp = lbl_80562E7C * *(f32 *)(entry + 0xD8);
             DrawList_setAlpha(lbl_80562E68 < tmp ? lbl_80562E68 : tmp);
-            MRModel_SetInstanceTransform(lbl_8055AFBC, l.rotMtx);
+            MRModel_SetInstanceTransform(gSoundModelHandle, l.rotMtx);
             DrawList_resetAlpha();
         }
     } else {
