@@ -74,11 +74,11 @@ s32 fn_801274C8(void) {
     }
     return (s32)p;
 }
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
+/* Initializes the profiler: clears the channel table and index buffer, takes the first time
+ * sample and registers Profiler_Update as the periodic "ProfUpdate" background task. */
 s32 profilerInit(void) {
-    /* Initialize the profiler / background-task subsystem: clear the profiling
-     * data regions, sample the initial time, register Profiler_Update as the
-     * "ProfUpdate" background task, zero the time counters, return success. */
     memset(gProfilerChannels, 0, 0x480);
     memset(lbl_8041DC10, 0, 0x10);
     Profiler_Update();
@@ -89,6 +89,7 @@ s32 profilerInit(void) {
     lbl_8055DF34 = 0;
     return 1;
 }
+#pragma pop
 
 #pragma scheduling invalid_target
 /* Stop the profiler's elapsed-time callback and print the accumulated profiler counters report,
