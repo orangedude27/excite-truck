@@ -26,7 +26,7 @@ public:
 #pragma cplusplus off
 extern void copyTransformFields(void *, void *);
 extern void fn_801EAB80(void*, s32);
-extern u8 lbl_80339E3C[];
+extern u8 gSeqHeapVTable[];
 
 extern int fn_80128668();
 extern void MRModel_SetInstanceTransform();
@@ -116,7 +116,7 @@ s16 fn_801EAC3C(void* seqHeap) {
 #pragma scheduling invalid_target
 /* Initialize a SeqHeap object: run base init, install the SeqHeap vtable, allocate its heap buffer, bind the associated sequence id, and return the object. */
 void* seqHeapInit(void* object, s32 sequenceId, s32 heapSize) {
-#define SeqHeapVTable lbl_80339E3C
+#define SeqHeapVTable gSeqHeapVTable
     fn_801EAB2C(object);
     *(u32*)object = (u32)SeqHeapVTable;
     *(s32*)((u8*)object + 0x3C) = mrModelCreateFromPath(heapSize, 0, 0);
@@ -137,7 +137,7 @@ s32 fn_801EACB8(s32 object, s32 deleteFlag) {
 /* PSSystem::SeqHeap::~SeqHeap (scalars deleting): restore vtable, free heap buffer, and optionally delete. */
 void* __dt__Q28PSSystem7SeqHeapFv_801EACF8(void* this_, s32 flag) {
     if (this_) {
-        *(u32*)this_ = (u32)lbl_80339E3C;
+        *(u32*)this_ = (u32)gSeqHeapVTable;
         MRModel_ReleaseModel(*(s32*)((u8*)this_ + 0x3C));
 
         if (flag > 0) {
@@ -261,4 +261,4 @@ extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void fn_801EAB2C(void*);
 extern void fn_801EAB80(void*, s32);
-extern u8 lbl_80339E3C[];
+extern u8 gSeqHeapVTable[];
