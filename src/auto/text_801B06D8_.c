@@ -29,7 +29,7 @@ extern char sDeitySlotVtable[];
 extern f32 lbl_80562604;
 extern f32 s_unrankedSentinel;
 extern void *memset(void *, int, unsigned long);
-extern void *sDeitySlotCount; /* count (s32) of deity slot indices in the order table lbl_80435C30 */
+extern void *sDeitySlotCount; /* count (s32) of deity slot indices in the order table sDeitySlotOrderTable */
 extern u8 sDeadlineArmed;
 extern f32 sDeadline;
 extern s32 sDeityScheduleBaseTime;
@@ -39,7 +39,7 @@ extern void *sDeitySlotCutoff;
 extern void *sDeitySlotTable; /* base of the deity (AI truck) slot table; one 0x80-byte slot per index */
 extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
-extern s32 lbl_80435C30[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (sortDeitySlotsByRank) */
+extern s32 sDeitySlotOrderTable[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (sortDeitySlotsByRank) */
 extern s32 sDeityUpdateQueue[];
 extern void *lbl_8055E694;
 extern f32 lbl_805625F0;
@@ -463,7 +463,7 @@ extern s32 fn_801B0DF0(s32);
      * slot's own rank up to the last entry, fail (0) if any slot holds a 'PCAR'
      * (player car) object. Otherwise walk down from the rank below to *minRank
      * and, at the first player-car slot, push *minRank just past it; succeed
-     * with 1. fn_801B2F40(rank - 1) reads the order table (lbl_80435C30) and its
+     * with 1. fn_801B2F40(rank - 1) reads the order table (sDeitySlotOrderTable) and its
      * result stays in r3 as fn_801B0DF0's slot index -- the cast-call keeps that
      * (a normal call would let the compiler inline the test). */
     void *slotTable = sDeitySlotTable;
@@ -685,7 +685,7 @@ extern s32 compareDeitySlotRank(const void *, const void *);
 extern void qsort(void *, unsigned long, unsigned long, s32 (*)(const void *, const void *));
 #pragma dont_inline on
 void sortDeitySlotsByRank(void) {
-#define deitySlotOrderTable lbl_80435C30
+#define deitySlotOrderTable sDeitySlotOrderTable
 #define deitySlotCount sDeitySlotCount
 #define deitySlotBase sDeitySlotTable
 #define CompareDeitySlotRanks compareDeitySlotRank
@@ -732,7 +732,7 @@ extern "C" void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
             slotRank = *(s32 *)((u8 *)result + 4) - 1;
         }
         slotRank = ((s32)sDeitySlotCount + offset + slotRank) % (s32)sDeitySlotCount;
-        cameraSetWantedSubject(lbl_80435C30[slotRank], trackIndex);
+        cameraSetWantedSubject(sDeitySlotOrderTable[slotRank], trackIndex);
     }
 }
 
@@ -1756,7 +1756,7 @@ extern "C" void fn_801B265C(void) {
     sDeadline = lbl_805625BC;
     lbl_8055E69C = 0;
     sDeadlineArmed = 0;
-    memset(lbl_80435C30, -1, 0x20);
+    memset(sDeitySlotOrderTable, -1, 0x20);
     ((Mgr *)getSceneCallbackSingleton())->v6();
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         updateDeitySlot((u8 *)sDeitySlotTable + j);
@@ -1817,7 +1817,7 @@ extern "C" void fn_801B2910(void) {
     }
     for (s32 m = 0; m < (s32)sDeitySlotCount; m++) {
         u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (m << 7) + 8) - 1;
-        lbl_80435C30[idx] = m;
+        sDeitySlotOrderTable[idx] = m;
     }
     if (sSubtaskManager != 0) {
         ((Obj *)sSubtaskManager)->v7();
@@ -1834,7 +1834,7 @@ extern "C" void fn_801B2910(void) {
     } else {
         f30 = lbl_805625B8;
     }
-    p = lbl_80435C30;
+    p = sDeitySlotOrderTable;
     a = 0;
     b = 0;
     for (i = 0; i < (s32)sDeitySlotCount; i++, p++) {
@@ -2041,7 +2041,7 @@ s32 fn_801B2EDC(s32 arg0, s32 arg1) {
 
 void* getDeitySlotCount(void) {
 #define deitySlotCount sDeitySlotCount
-    /* Return the number of deity slot indices held in the order table lbl_80435C30. */
+    /* Return the number of deity slot indices held in the order table sDeitySlotOrderTable. */
     return deitySlotCount;
 #undef deitySlotCount
 }
@@ -2056,7 +2056,7 @@ u8 fn_801B2F2C(s32 slotIndex) {
 s32 fn_801B2F40(s32 rankIndex) {
     /* Return the deity (AI truck) slot index stored at the given 0-based rank
        in the rank-sorted order table; callers pass rank - 1. */
-#define deitySlotOrderTable lbl_80435C30
+#define deitySlotOrderTable sDeitySlotOrderTable
     return deitySlotOrderTable[rankIndex];
 #undef deitySlotOrderTable
 }
