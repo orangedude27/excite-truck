@@ -18,7 +18,7 @@ extern char lbl_8055F5C8;
 extern int gFrameCount;
 extern int lbl_8055F5B4;
 extern int lbl_8055F5BC;
-extern int lbl_8055F5C0;
+extern int playStartTick;
 extern char lbl_8055F5B8;
 extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
@@ -104,7 +104,7 @@ void fn_802782C4(void) {
 #define sPlayPending     lbl_8055F5B9 /* a movie is queued to play back */
 #define sPlayingBack     lbl_8055F5BA /* 1 while the captured movie plays */
 #define sPlayEndTick     lbl_8055F5BC /* playback range end, -1 = unset */
-#define sPlayStartTick   lbl_8055F5C0 /* playback range start, -1 = unset */
+#define sPlayStartTick   playStartTick /* playback range start, -1 = unset */
 #define sCurrentTick     gFrameCount /* global tick/frame counter */
 #define sMsgBeginRecord  lbl_80347590 /* "script: begin recording on tick %d" */
 
@@ -292,17 +292,17 @@ void fn_8027847C(void *arg0) {
         nextvalue=next->value;
         v=first->value;
         *(float *)(obj+0xbc)=v+fraction*(nextvalue-v);
-        if (*(unsigned char *)&lbl_8055F5B9 && !*(unsigned char *)&lbl_8055F5BA && gFrameCount>=lbl_8055F5C0 && gFrameCount<lbl_8055F5C0+10) {
+        if (*(unsigned char *)&lbl_8055F5B9 && !*(unsigned char *)&lbl_8055F5BA && gFrameCount>=playStartTick && gFrameCount<playStartTick+10) {
             lbl_8055F5B9=0; lbl_8055F5BA=1; lbl_8055F5C4=-1;
-            Abend_Log(base+0x70,lbl_8055F5C0,lbl_8055F5BC);
+            Abend_Log(base+0x70,playStartTick,lbl_8055F5BC);
         } else if (*(unsigned char *)&lbl_8055F5BA && gFrameCount>((struct Key *)lbl_8055F5B0)[lbl_8055F5B4-1].frame) {
             lbl_8055F5BA=0;
             Abend_Log(base+0x90);
         }
         if (*(unsigned char *)&lbl_8055F5BA && gFrameCount!=lbl_8055F5C4) {
             lbl_8055F5C4=gFrameCount;
-            frame=gFrameCount-lbl_8055F5C0;
-            if (frame>=0 && frame<=lbl_8055F5BC-lbl_8055F5C0 && lbl_8055F5C0<=lbl_8055F5BC && frame%2==0) {
+            frame=gFrameCount-playStartTick;
+            if (frame>=0 && frame<=lbl_8055F5BC-playStartTick && playStartTick<=lbl_8055F5BC && frame%2==0) {
                 Abend_Log(base+0xa8,frame);
                 boundedSprintf(buffer,256,base+0xd0,lbl_804A15D0,frame/2);
                 gxSetTileGrid(2,2,1);
@@ -370,9 +370,9 @@ int fn_802787FC(void) {
 
 int fn_80278820(void) {
     /* If the current scene/object from fn_802678E4(0) is type 0x19, flag lbl_8055F5B9
-       is set, and gFrameCount < lbl_8055F5C0, return 1. Otherwise return 0 when
+       is set, and gFrameCount < playStartTick, return 1. Otherwise return 0 when
        lbl_8055F5BA is set, else return flag lbl_8055F5C8. */
-    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)lbl_8055F5B9 != 0 && gFrameCount < lbl_8055F5C0) {
+    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)lbl_8055F5B9 != 0 && gFrameCount < playStartTick) {
         return 1;
     }
     return (unsigned char)lbl_8055F5BA != 0 ? 0 : (unsigned char)lbl_8055F5C8;
@@ -383,7 +383,7 @@ extern char lbl_8055F5B9;
 extern char lbl_8055F5C8;
 extern int gFrameCount;
 extern char lbl_8055F5C8;
-extern int lbl_8055F5C0;
+extern int playStartTick;
 extern int gFrameCount;
 extern float lbl_805640A8;
 extern float lbl_805640B8;
@@ -396,7 +396,7 @@ extern double lbl_805640B0;
 void fn_8027889C(float seconds) {
     /* Set the scripted-movie playback range's start tick: convert a time in seconds
        to the nearest ~60 Hz tick, rounding with +/- half a tick. */
-#define sPlayStartTick lbl_8055F5C0
+#define sPlayStartTick playStartTick
     float ticks;
     float rounded;
     ticks = seconds / 0.016683366149663925f;
@@ -427,14 +427,14 @@ void fn_802788E0(float seconds) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* Convert the playback range ticks (sPlayStartTick at lbl_8055F5C0 and
+/* Convert the playback range ticks (sPlayStartTick at playStartTick and
    sPlayEndTick at lbl_8055F5BC) to seconds at ~60 ticks per second, and return
    1 only for a valid range (start >= 0 and end >= start). */
 int getPlaybackRangeSeconds(float *outStartSeconds, float *outEndSeconds) {
     int valid = 0;
-    *outStartSeconds = 0.016683366149663925f * (float)lbl_8055F5C0;
+    *outStartSeconds = 0.016683366149663925f * (float)playStartTick;
     *outEndSeconds = 0.016683366149663925f * (float)lbl_8055F5BC;
-    if (lbl_8055F5C0 >= 0 && lbl_8055F5BC >= lbl_8055F5C0) valid = 1;
+    if (playStartTick >= 0 && lbl_8055F5BC >= playStartTick) valid = 1;
     return valid;
 }
 #pragma pop
