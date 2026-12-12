@@ -2991,7 +2991,7 @@ extern "C" s32 fn_80128668(void *);
 /* Deleting destructor of the slider/tab widget constructSliderTabWidget builds: restore its vtable,
  * release the two images it loaded, run the base Widget destructor and, when the deleting
  * flag is set (scalar deleting destructor), free the object itself. */
-extern "C" void *fn_8021CAD4(void *self, s32 deletingFlag) {
+extern "C" void *destroySliderTabWidget(void *self, s32 deletingFlag) {
     /* The slider/tab widget constructSliderTabWidget builds into a 0x25C-byte UI node. */
     struct SliderWidget {
         void *vtable;      /* +0x000 */
