@@ -741,15 +741,15 @@ int findTrackEffectRecord(int arg0) {
 }
 
 #pragma pop
-int findTrackEffectIdByName(const char *name) {
+/* Case-insensitive lookup of a track effect id by name: walks gEffectNameTable's gTrackEffectCount 0x24-byte entries and returns the id at +0x20, or -1 when the name is not registered. */ int findTrackEffectIdByName(const char *name) {
     /* Look up a 0x24-byte named entry in gEffectNameTable (count gTrackEffectCount) by case-insensitive name; return its field at +0x20, or -1 if not found. */
-    unsigned char *entry = gEffectNameTable;
+    unsigned char *entryName = gEffectNameTable;
     int index = 0;
     goto check;
 loop:
-    if (stricmp((const char *)entry, name) == 0)
+    if (stricmp((const char *)entryName, name) == 0)
         return *(int *)(gEffectNameTable + index * 0x24 + 0x20);
-    entry += 0x24;
+    entryName += 0x24;
     index++;
 check:
     if (index < gTrackEffectCount) goto loop;
