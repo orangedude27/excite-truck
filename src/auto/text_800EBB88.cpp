@@ -1573,14 +1573,14 @@ extern "C" s32 WPADCanSendStreamData(s32);
 extern "C" s32 WENCGetEncodeData(void*, u32, const s16*, s32, void*);
 extern "C" s32 WPADiSendSpeakerStreamData(s32, void*, s32);
 extern "C" void OSSetAlarm(void*, u32, u32, u32, void (*)(void));
-extern "C" void fn_800EE910(void*);
+extern "C" void remoteSpeakerPlayTimeAlarmHandler(void*);
 extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(void*, void*);
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void* fn_800EE5E8(void* arg0, void* arg1);
 
 #pragma pop
-extern "C" void fn_800EE910(void* alarm);
+extern "C" void remoteSpeakerPlayTimeAlarmHandler(void* alarm);
 
 
 #pragma push

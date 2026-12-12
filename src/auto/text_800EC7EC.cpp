@@ -2593,7 +2593,7 @@ extern u8 lbl_80323790[];
 #pragma dont_inline on
 /* nw4r::snd::RemoteSpeaker::Init(): clear one speaker slot's state and create
  * the two OSAlarms it streams with, each tagged with the slot itself as user
- * data so their handlers (fn_800EE910, IntervalAlarmHandler) find it back. */
+ * data so their handlers (remoteSpeakerPlayTimeAlarmHandler, IntervalAlarmHandler) find it back. */
 extern "C" void* fn_800EE4F0(void* self) {
     RemoteSpeaker* speaker = (RemoteSpeaker*)self;
 
@@ -2628,7 +2628,7 @@ extern "C" s32 WPADCanSendStreamData(s32);
 extern "C" s32 WENCGetEncodeData(void*, u32, const s16*, s32, void*);
 extern "C" s32 WPADiSendSpeakerStreamData(s32, void*, s32);
 extern "C" void OSSetAlarm(void*, u32, u32, u32, void (*)(void));
-extern "C" void fn_800EE910(void*);
+extern "C" void remoteSpeakerPlayTimeAlarmHandler(void*);
 extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(void*, void*);
 #pragma push
 #pragma use_lmw_stmw off
@@ -2709,7 +2709,7 @@ scanDone:
                     u64 scaled = ticks * 0x1E0;
                     ((void (*)(void*, u32, u64, void (*)(void)))OSSetAlarm)(
                         state + 0x38, (u32)0, scaled,
-                        (void (*)(void))fn_800EE910);
+                        (void (*)(void))remoteSpeakerPlayTimeAlarmHandler);
                     {
                         u64 time = OSGetTime();
                         *(u32*)(state + 0x9C) = (u32)time;
@@ -2738,7 +2738,7 @@ scanDone:
 }
 #pragma pop
 /* Play-time alarm handler: warn that a remote speaker passed 8 minutes, then flag the limit reached and clear the queued alarm. */
-extern "C" void fn_800EE910(void* alarm) {
+extern "C" void remoteSpeakerPlayTimeAlarmHandler(void* alarm) {
     u32 level = OSDisableInterrupts();
     alarm = OSGetAlarmUserData(alarm);
     RemoteSpeaker* speaker = (RemoteSpeaker*)alarm;
