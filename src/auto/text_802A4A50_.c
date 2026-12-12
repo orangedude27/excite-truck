@@ -91,7 +91,7 @@ extern s32 fn_80128668(void *);
 s32 fn_802A597C(void);
 s32 fn_8028E398(void);
 s32 destroySnowSystem(s32, s32);
-void *fn_802A69D8(void *, s32);
+void *destroyRainSystem(void *, s32);
 s32 getRecordEntryCount(void);
 s32 fn_802A5384(s32);
 void fn_802A53B0(void *, s32);
@@ -229,7 +229,7 @@ void shutdownWeatherResources(void) {
     resource = gSnowSystem;
     if (resource != 0) { ((void (*)(s32, s32))destroySnowSystem)(resource, 1); gSnowSystem = 0; }
     resource = gRainSystem;
-    if (resource != 0) { fn_802A69D8((void *)resource, 1); gRainSystem = 0; }
+    if (resource != 0) { destroyRainSystem((void *)resource, 1); gRainSystem = 0; }
 }
 
 void fn_802A4C20(void) {
@@ -1281,7 +1281,7 @@ s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
     fn_802A6A44(object);
     return arg0;
 }
-void *fn_802A69D8(void *object, s32 deleteFlag) {
+void *destroyRainSystem(void *object, s32 deleteFlag) {
     /* Destroying destructor: release the texture handle at +0xC, free the owned
      * buffer at +0 (allocated with a 0x10-byte header), and optionally delete the object. */
     s32 buffer;
