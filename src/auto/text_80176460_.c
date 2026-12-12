@@ -38,7 +38,7 @@ extern s32 isReplayModeActive(void);
 extern void fn_80176A34(s32);
 extern void fn_80176C4C(void);
 extern s32 KERNEL_GetTimeMs();
-extern void fn_80176F28(void);
+extern void completePhysicsFadeOut(void);
 extern void fn_80176DD4(void);
 extern f32 lbl_8055A2F4;
 extern s32 gFrameCount;
@@ -451,17 +451,17 @@ int fn_80176F9C(void) {
 }
 #pragma scheduling on
 /* Start the physics fade-out: if the fader has already finished, apply the
- * pending command at once; otherwise arm it with fn_80176F28 as its done
+ * pending command at once; otherwise arm it with completePhysicsFadeOut as its done
  * handler, ramp alpha up from 0 with 7 ticks held at the end, and ask the AX
  * DSP for its init callback.  Then tell the sound driver the transition has
  * started. */
 void startPhysicsFadeOut(void) {
     if (((FadeState *)sFadeState)->mode == FADE_MODE_DONE) {
-        fn_80176F28();
+        completePhysicsFadeOut();
     } else {
-        *(volatile void **)(sFadeState + 0x10) = (void *)fn_80176F28;
+        *(volatile void **)(sFadeState + 0x10) = (void *)completePhysicsFadeOut;
         *(volatile s32 *)(sFadeState + 0xC) = FADE_MODE_OUT;
-        *(s32 *)(sFadeState + 4) = KERNEL_GetTimeMs((void *)fn_80176F28);
+        *(s32 *)(sFadeState + 4) = KERNEL_GetTimeMs((void *)completePhysicsFadeOut);
         *(s32 *)sFadeState = gFrameCount;
         *(s32 *)(sFadeState + 8) = 7;
         *(u8 *)(sFadeState + 0x14) = 0;
@@ -472,17 +472,17 @@ void startPhysicsFadeOut(void) {
 #pragma push
 #pragma opt_common_subs off
 /* Start the fade a physics mode change waits behind: arm the fader with
- * fn_80176F28 as its done handler (that one applies the pending command and
+ * completePhysicsFadeOut as its done handler (that one applies the pending command and
  * fades back in), ramp `alpha` up from 0 with 7 ticks held at the end, and
  * ask the AX DSP for its init callback.  Already faded out there is nothing
  * to wait for, so the command is applied at once.  startPhysicsFadeOut is the same
  * request with a step of the ramp run right after it. */
 void fn_80177048(void) {
     if (*(s32 *)(sFadeState + 0xC) == FADE_MODE_DONE) {
-        fn_80176F28();
+        completePhysicsFadeOut();
         return;
     }
-    *(void **)(sFadeState + 0x10) = (void *)fn_80176F28;
+    *(void **)(sFadeState + 0x10) = (void *)completePhysicsFadeOut;
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_OUT;
     *(s32 *)(sFadeState + 4) = KERNEL_GetTimeMs();
     *(s32 *)sFadeState = gFrameCount;
@@ -944,7 +944,7 @@ void fn_80176F24(void) {
  * held at the end, its next step 50 ms / 3 frames out so the screen stays
  * black for a moment.  armPhysicsFadeIn arms the same fade-in without applying a
  * command first. */
-void fn_80176F28(void) {
+void completePhysicsFadeOut(void) {
     fn_80176EC0();
     Sound_start();
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
