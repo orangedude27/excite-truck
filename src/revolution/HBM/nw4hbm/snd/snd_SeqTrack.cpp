@@ -7,6 +7,7 @@ namespace snd {
 namespace detail {
 
 void SeqTrack::SetPlayerTrackNo(int playerTrackNo) {
+    // specifically not the source variant
     NW4HBMAssertHeaderClampedLRValue_Line(playerTrackNo, 0, 16, 37);
     mPlayerTrackNo = playerTrackNo;
 }
