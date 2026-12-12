@@ -6131,7 +6131,7 @@ extern "C" s32 loadFontTexture(s32);
 #pragma scheduling invalid_target
 /* Constructs a gText display item: loads the font file named by fontName through
  * the gText loader, remembers the string to draw with it, and installs the text
- * item's vtable (draw fn_802225E8, measure fn_8022264C, dtor fn_80222584). */
+ * item's vtable (draw fn_802225E8, measure measureTextItemBounds, dtor fn_80222584). */
 extern "C" void *fn_80222530(void *self, const char *fontName, const char *text) {
     #define GTextItemVTable lbl_8033F9E0 /* this item's vtable */
     #define GTexLoadFont loadFontTexture     /* gText: load a font by archive file name */
@@ -6175,7 +6175,7 @@ extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
                 *(s32 *)((u8 *)obj + 8));
 }
 
-extern "C" void fn_8022264C(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 *outTop, s32 *outRight, s32 *outBottom) {
+extern "C" void measureTextItemBounds(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 *outTop, s32 *outRight, s32 *outBottom) {
     /* gText item measure method: report the item's screen bounds from its grid
      * position, the measured text width and the font's size. */
     f32 textScale = 1.0f;
