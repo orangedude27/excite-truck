@@ -1213,7 +1213,7 @@ int getWheelEntry(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma small_data off
-void registerWheelEntry(void *entry) {
+/* Register a wheel entry in the (car, wheel) slot table gWheelEntryTable, panicking if the slot is already occupied. */ void registerWheelEntry(void *entry) {
     /* Register a wheel entry in the (car, wheel) slot table, warning if the slot is already occupied. */
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
 
