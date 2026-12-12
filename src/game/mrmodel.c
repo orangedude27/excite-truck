@@ -234,7 +234,7 @@ extern void StackAlloc_applyCurrent(void);
 extern void mrModelStatusHook(unsigned char);
 extern int gModelInstances[];
 /* Tear down this model/resource list: release its handle, destroy each node's resources, then clear the head. */
-/* Tear down a model/resource list: release its handle, walk the node chain at +8 (next at +0x10) releasing each node's resources, restore render state, then clear the list head. */ void fn_802C5690(void *modelList) {
+/* Tear down a model/resource list: release its handle, walk the node chain at +8 (next at +0x10) releasing each node's resources, restore render state, then clear the list head. */ void MRModel_SubmitDisplayNode(void *modelList) {
     void *resNode;
     if (*(int *)((char *)modelList + 8) != 0) {
         DrawList_setupMode2(*(int *)modelList);
@@ -259,7 +259,7 @@ extern int lbl_804C1390[];
 #pragma dont_inline on
 /* Submit the display entries of one detail level (sortGroup 1..9) or of every
  * level (sortGroup 0) to the draw list: rebuild the sorted entry pool first, then
- * hand each entry's node chain to fn_802C5690, and notify the status hook once. */
+ * hand each entry's node chain to MRModel_SubmitDisplayNode, and notify the status hook once. */
 void MRModel_SubmitDisplayEntries(int sortGroup) {
     int itemCount;
     void **entries;
@@ -274,7 +274,7 @@ void MRModel_SubmitDisplayEntries(int sortGroup) {
         entries = *(void ***)(lbl_804C1390 + 2);
     }
     for (index = 0; index < itemCount; index++) {
-        fn_802C5690(entries[index]);
+        MRModel_SubmitDisplayNode(entries[index]);
     }
     mrModelStatusHook(1);
 }
