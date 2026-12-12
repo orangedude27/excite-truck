@@ -460,7 +460,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 }
 #pragma small_data off
 /* Remove a window pointer from the managed window table and destroy it, or log an error if it is not found. */
-void fn_8021683C(u32 windowPtr) {
+void destroyWidgetWindow(u32 windowPtr) {
     s32 slotIndex;
     for (slotIndex = 0; slotIndex < 16; slotIndex++) {
         u32 value = sWindowGroupTable[slotIndex];

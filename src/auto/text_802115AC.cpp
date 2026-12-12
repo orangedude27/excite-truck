@@ -109,7 +109,7 @@ extern "C" void fn_802141A0(void **, void *, s32, s32, s32, s32);
 extern "C" void UiGroup_SelectWidgetById(void *, s32);
 extern "C" void fn_80212340(void *);
 extern "C" s32 fn_802168F0(void *);
-extern "C" void fn_8021683C(void *);
+extern "C" void destroyWidgetWindow(void *);
 extern "C" void fn_80236918(void *, void *, void (*)(void));
 extern "C" void fn_80236950(void);
 extern "C" void fn_802D08C4(s32);
@@ -1747,7 +1747,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     flowResult = fn_802168F0(window);
     if (lbl_8055EF40 != 0) fn_802E3D00();
     fn_80236950();
-    fn_8021683C(window);
+    destroyWidgetWindow(window);
     lbl_8055EF0C = savedResultCallback;
     fn_80212340(descriptor);
     heapAfter = fn_80128314(0);
