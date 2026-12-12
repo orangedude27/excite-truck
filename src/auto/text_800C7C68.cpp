@@ -136,7 +136,7 @@ extern "C" const char lbl_8031E83C[];
 
 static inline s32 fn_800C2DBC_mul20(s32 a, s32 b) { return (s32)(((s64)a * b) >> 20); }
 /* The audio-stream context initAudioStream allocates (0xED78 bytes); these are the
- * fields the stream-header reader (parseAudioStreamHeader) fills and getCardAudioInfo reports. */
+ * fields the stream-header reader (parseAudioStreamHeader) fills and the audio-info reader reports. */
 struct VFiPFCard {
     s8 unk0;      /* channels: 1 mono, 2 stereo */
     u8 pad1[3];
