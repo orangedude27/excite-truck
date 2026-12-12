@@ -2034,7 +2034,7 @@ void resumeVoicePair(void *voices) {
 
 /* Combines the voice's split 16-bit read position (+0x1BC high, +0x1BE low)
    into one 32-bit sample offset. */
-s32 fn_801194D0(void *voice) {
+s32 getVoiceReadPosition(void *voice) {
     return *(u16 *)((u8 *)voice + 0x1BE) + (*(u16 *)((u8 *)voice + 0x1BC) << 16);
 }
 
@@ -2044,9 +2044,9 @@ s32 fn_801194E4(void *voiceState) {
     s32 current;
     s32 result;
     do {
-        first = fn_801194D0(*(void **)voiceState);
-        fn_801194D0(*(void **)voiceState);
-        result = fn_801194D0(*(void **)voiceState);
+        first = getVoiceReadPosition(*(void **)voiceState);
+        getVoiceReadPosition(*(void **)voiceState);
+        result = getVoiceReadPosition(*(void **)voiceState);
     } while ((u32)(result - first) >= 0x400);
     current = result * 2 - *(s32 *)((u8 *)voiceState + 0x10);
     if (*(s32 *)((u8 *)voiceState + 4) != 0)
