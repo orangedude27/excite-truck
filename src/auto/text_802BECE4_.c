@@ -139,13 +139,13 @@ extern "C" void fn_802BEDFC(void) {
 
 #pragma dont_inline on
 float getWaterWaveRate(void) {
-    float value;
+    float heightFraction;
     float limit;
     float result;
     GetPlayerCarIndex(-1);
-    value = (*(float *)((char *)*(void **)((char *)getCarRecord() + 8) + 0x64) - sWaveHeightCenter) / sWaveHeightSpan;
+    heightFraction = (*(float *)((char *)*(void **)((char *)getCarRecord() + 8) + 0x64) - sWaveHeightCenter) / sWaveHeightSpan;
     limit = lbl_80564D80;
-    limit = limit < value ? limit : value;
+    limit = limit < heightFraction ? limit : heightFraction;
     limit = limit > lbl_80564D90 ? limit : lbl_80564D90;
     result = limit * sWaveRateRange;
     return sWaveRateBase + result;
