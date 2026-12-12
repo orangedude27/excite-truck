@@ -2964,25 +2964,25 @@ done:
 #pragma push
 #pragma dont_inline on
 /* Set or clear the stream pause state, optionally waiting for or pumping pending reads. */
-s32 dvdStreamSetPause(void *stream, s32 flags) {
-    register volatile s32 *p = (volatile s32 *)stream;
-    register volatile s32 *reading = (volatile s32 *)((u8 *)stream + 0x24);
-    register s32 result;
+/* Set or clear the stream's pause flag (+0x50): bit 0 pauses, bit 2 unpauses, and bit 31 also waits for (pause) or pumps (unpause) the pending async read. Returns the pause flag. */ s32 dvdStreamSetPause(void *stream, s32 flags) {
+    register volatile s32 *streamWords = (volatile s32 *)stream;
+    register volatile s32 *readingFlag = (volatile s32 *)((u8 *)stream + 0x24);
+    register s32 pauseState;
     if (flags & 1) {
-        if (p[0x50 / 4] == 0)
-            p[0x50 / 4] = 1;
+        if (streamWords[0x50 / 4] == 0)
+            streamWords[0x50 / 4] = 1;
         if (flags & 0x80000000) {
             do {
-            } while (*reading != 0);
+            } while (*readingFlag != 0);
         }
     } else if (flags & 2) {
-        if ((u32)p[0x50 / 4] == 1U)
-            p[0x50 / 4] = 0;
+        if ((u32)streamWords[0x50 / 4] == 1U)
+            streamWords[0x50 / 4] = 0;
         if (flags & 0x80000000)
             dvdStreamPoll(stream);
     }
-    result = p[0x50 / 4];
-    return result;
+    pauseState = streamWords[0x50 / 4];
+    return pauseState;
 }
 #pragma pop
 extern u32 dvdReadSync(void *, u32, s32, u32);
