@@ -308,18 +308,18 @@ void fn_80279F58(void *arg0, void *arg1)
 #pragma pop
 
 #pragma scheduling invalid_target
-/* Load a car's physics.val resource by name and initialize the target with it. */
-void loadCarPhysics(void *target, const char *carName) {
+/* Load a car's physics.val resource by name and initialize the car setup with it. */
+void loadCarPhysics(void *carSetup, const char *carName) {
     char path[0x100];
-    void *resource;
+    void *physics;
 
     sprintf(path, carPhysicsPathFormat, carName);
-    resource = (void *)getValueFile(path);
-    if (resource == 0) {
+    physics = (void *)getValueFile(path);
+    if (physics == 0) {
         ((void (*)(const char *, ...))Abend_Panic)(carSetupMissingMsg, path);
     }
-    fn_80279F58(target, resource);
-    releaseValueFile(resource);
+    fn_80279F58(carSetup, physics);
+    releaseValueFile(physics);
 }
 
 extern int strcmp(const char *, const char *);
