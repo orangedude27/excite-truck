@@ -644,26 +644,26 @@ int fn_801667F0(void) {
 
 /* Frees and clears the global resources tracked by gRegionContainer and
  * gAutomationList, releasing any embedded buffer before freeing the object. */
-void shutdownAutomationSystem(void) {
-    int temp_r3;
-    void *temp_r31;
+/* Release the AI effect system: destroy the course region container, then free the automation list's entry array and the list holder itself, clearing both globals. */ void shutdownAutomationSystem(void) {
+    int entryArray;
+    void *holder;
 
     if (*(void **)&gRegionContainer != 0) {
         destroyResourceContainer(*(void **)&gRegionContainer);
         *(void **)&gRegionContainer = 0;
     }
-    temp_r31 = *(void **)&gAutomationList;
-    if (temp_r31 != 0) {
-        temp_r3 = *(int *)((char *)temp_r31 + 0xC);
-        if (temp_r3 != 0) {
-            freeNewArrayBlock((char *)(temp_r3 - 0x10));
+    holder = *(void **)&gAutomationList;
+    if (holder != 0) {
+        entryArray = *(int *)((char *)holder + 0xC);
+        if (entryArray != 0) {
+            freeNewArrayBlock((char *)(entryArray - 0x10));
         }
-        if (temp_r31 != 0) {
-            *(int *)((char *)temp_r31 + 0) = 0;
-            *(int *)((char *)temp_r31 + 4) = 0;
-            *(int *)((char *)temp_r31 + 8) = 0;
+        if (holder != 0) {
+            *(int *)((char *)holder + 0) = 0;
+            *(int *)((char *)holder + 4) = 0;
+            *(int *)((char *)holder + 8) = 0;
         }
-        fn_80128668(temp_r31);
+        fn_80128668(holder);
     }
     *(void **)&gAutomationList = 0;
 }
