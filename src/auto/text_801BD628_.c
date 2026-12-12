@@ -619,7 +619,7 @@ void fn_801BEB1C(int slot, int *outRecord) {
 
 void fn_801BEB30(int slot, int *outRecord) {
     /* Write the base address of the given slot's 0x190-byte wheel (cc) record. */
-    *outRecord = ccList + (slot * 0x190);
+    *outRecord = lbl_8055E79C + (slot * 0x190); /* ccList */
 }
 
 extern float lbl_80562838, lbl_8056283C, lbl_805628A8, lbl_805628AC, lbl_805628B0;
