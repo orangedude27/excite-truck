@@ -13,7 +13,7 @@ extern int gGroundDesc;
 extern void (*gGroundCleanupCallback)(int);
 extern char gGroundActive;
 extern int lbl_8055E998;
-extern char lbl_80339468[];
+extern char sLoadGroundLogMsg[];
 extern unsigned char pendingEntries[];
 extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
@@ -623,7 +623,7 @@ void fn_801DCD24(void) {
 void initGroundData(int arg0) {
     lbl_8055E998 = 0;
     if (arg0 == 0) {
-        Abend_Log(lbl_80339468, gGroundDesc = loadTrackGround());
+        Abend_Log(sLoadGroundLogMsg, gGroundDesc = loadTrackGround());
         gGroundCleanupCallback = (void (*)(int))fn_801DCA5C;
     } else {
         gGroundDesc = fn_801DCA60();
