@@ -4033,7 +4033,7 @@ extern "C" void fn_801D8ABC(void *obj) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_801D8ACC(void *effectPtr, void *valueReader) {
+extern "C" s32 initTimedEffectFromValues(void *effectPtr, void *valueReader) {
     extern char sDelayKey;
     extern char sLengthKey;
     struct ValueReader {
@@ -4066,7 +4066,7 @@ extern "C" s32 fn_801D8ACC(void *effectPtr, void *valueReader) {
 
 /* No-op stub: the first of a run of four empty callbacks (fn_801D8B50,
  * fn_801D8B54, fn_801D8B58, fn_801D8B5C) between the timed-effect
- * initializers fn_801D8ACC and initTimedEffectWithInterval; does nothing in this build. */
+ * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
 void fn_801D8B50(void) {
 }
 
@@ -4080,7 +4080,7 @@ void fn_801D8B58(void) {
 
 /* No-op stub: the last of the run of four empty callbacks (fn_801D8B50,
  * fn_801D8B54, fn_801D8B58, fn_801D8B5C) between the timed-effect
- * initializers fn_801D8ACC and initTimedEffectWithInterval; does nothing in this build. */
+ * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
 void fn_801D8B5C(void) {
 }
 
