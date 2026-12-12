@@ -558,7 +558,7 @@ int optionSectionName(int sectionIndex) {
 #pragma dont_inline on
 /* Looks up an options section name (case-insensitively) among the 17 known section names (0..16),
  * or logs "Can't get section for %s" (sUnknownOptionSectionMsg) and returns 0x12 if not found. */
-int optionSectionFromName(char *sectionName) {
+/* Case-insensitive lookup of an options-file section name; returns 0..16, or 0x12 after logging "Can't get section for %s" when the name is unknown. */ int optionSectionFromName(char *sectionName) {
     int sectionIndex = 0;
 
     do {
