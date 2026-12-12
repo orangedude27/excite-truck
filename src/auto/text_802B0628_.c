@@ -177,26 +177,26 @@ void fn_802B0874(void) {
 
 #pragma push
 #pragma opt_common_subs off
-void destroyBlockPoolManager(void **objectPtr) {
+/* Destroy the block-pool manager singleton: release its block buffer and entry array, clear its bookkeeping fields, free it and null the caller's pointer. */ void destroyBlockPoolManager(void **managerPtr) {
     /* Destructor for the pool-manager singleton (gBlockPoolManager): free its data buffer
      * (field[0], via releaseBufferPointer), run __vec_delete over the entry array (field[4])
      * using element destructor fn_802B0808, clear the bookkeeping fields [1..3],
      * delete the object itself (__delete), and null the caller's pointer. */
-    void *obj = *objectPtr;
-    if (obj != 0) {
-        if (obj != 0) {
-            releaseBufferPointer(obj);
-            if ((char *)obj + 4 != 0) {
-                freeArrayWithCallback(((int *)obj)[4], (void (*)(void))fn_802B0808);
-                if ((char *)obj + 4 != 0) {
-                    ((int *)obj)[1] = 0;
-                    ((int *)obj)[2] = 0;
-                    ((int *)obj)[3] = 0;
+    void *pool = *managerPtr;
+    if (pool != 0) {
+        if (pool != 0) {
+            releaseBufferPointer(pool);
+            if ((char *)pool + 4 != 0) {
+                freeArrayWithCallback(((int *)pool)[4], (void (*)(void))fn_802B0808);
+                if ((char *)pool + 4 != 0) {
+                    ((int *)pool)[1] = 0;
+                    ((int *)pool)[2] = 0;
+                    ((int *)pool)[3] = 0;
                 }
             }
-            fn_80128668(obj);
+            fn_80128668(pool);
         }
-        *objectPtr = 0;
+        *managerPtr = 0;
     }
 }
 #pragma pop
