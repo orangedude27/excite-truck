@@ -184,7 +184,7 @@ void fn_8000F1E0(void) {
  * objects it made from "321low.sfx" and "321high.sfx".  Each destroy is the
  * virtual destructor (vtable slot 0x8) called with the delete flag, behind
  * the usual double null check. */
-extern "C" void shutdownCountdown(void) {
+/* Release the countdown file handle and destroy the two 3-2-1 Sound objects. */ extern "C" void shutdownCountdown(void) {
     struct Sound { virtual void destroy(int); };
 #define countdownFileHandle lbl_8055D4BC
 #define lowSound lbl_8055D4B4
