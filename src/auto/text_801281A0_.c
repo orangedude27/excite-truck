@@ -765,7 +765,7 @@ void fn_80128C5C(void *arg0, int arg1, int arg2) {
     }
 }
 #pragma pop
-void fn_80128DCC(void *heap) {
+void MemVerifyAll(void *heap) {
     /* Walk heap entries and report any whose signature is not 'STKA'. */
     register s32 *heapWords = (s32 *)heap;
     register s32 offset = 0;
