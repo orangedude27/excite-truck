@@ -2599,7 +2599,6 @@ int fn_80283A50(void) {
     return 0;
 }
 
-#pragma scheduling invalid_target
 /* Linear search of the EBI entry list for value; returns the entry index or -1.
  * Inlined into selectedEbiItemHasRecord. */
 static inline int findEbiEntryIndex(void **items, int count, unsigned int value) {
