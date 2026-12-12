@@ -2223,7 +2223,7 @@ fail:
 
 #pragma scheduling on
 /* Destroys an object: resets its vtable/owned fields and optionally frees it. */
-void *fn_801CEB0C(void *object, s32 freeFlag) {
+void *destroyFloatStatRecord(void *object, s32 freeFlag) {
     if (object != 0) {
         *(void **)((char *)object + 4) = &lbl_80338010[0];
         fn_801CEB94((char *)object + 8);
