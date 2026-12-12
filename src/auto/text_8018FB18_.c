@@ -1686,7 +1686,7 @@ extern "C" void LoadFloatOption(s32, void *, f32 *);
 extern char lbl_8055A480;
 extern "C" void *memset(void *, int, u32);
 #pragma cplusplus on
-extern "C" void fn_801915FC(void *self, void *source) {
+extern "C" void initObjectFromState(void *self, void *source) {
     /* Initialize this object from source: copy references/ids, reset transform/state fields, then compute/init field at +0x1C via source interface. */
     class FirstVTable {
     public:
