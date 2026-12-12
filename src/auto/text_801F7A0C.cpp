@@ -1555,22 +1555,21 @@ extern "C" void findObjectPropertiesNode(void *name) {
 
 #pragma dont_inline on
 extern "C" void *findOrCreateDynoObject(void *name) {
-    /* Look up a named item in the linked list at placedObjectList (next at +0x20);
-       if not found, register the name via findDynoResourceOwner and create/append one. */
-#define namedListHead placedObjectList
-    void *node = namedListHead;
+    /* Look up a placed object named "name" in the linked list at placedObjectList
+       (next at +0x20); if not found, register the name via findDynoResourceOwner
+       and create/append one. */
+    F92Node *node = (F92Node *)placedObjectList;
     while (node != NULL) {
         if (stricmp((char *)name, (char *)node) == 0) {
             break;
         }
-        node = *(void **)((char *)node + 0x20);
+        node = node->next;
     }
     if (node == NULL) {
         findDynoResourceOwner(name);
-        node = ((void *(*)(void))createAndLinkPlacedObject)();
+        node = (F92Node *)((void *(*)(void))createAndLinkPlacedObject)();
     }
     return node;
-#undef namedListHead
 }
 #pragma dont_inline reset
 extern "C" void transformPoint(void *, void *, void *);
