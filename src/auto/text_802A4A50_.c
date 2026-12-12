@@ -217,19 +217,19 @@ extern "C" void initWeatherResources(void) {
     }
 }
 #pragma cplusplus reset
-void shutdownWeatherResources(void) {
+/* Release everything initWeatherResources loaded: the snow model, the snow quad texture, the registered effect objects, the weather particle effect and the rain/snow systems, clearing each handle. */ void shutdownWeatherResources(void) {
     /* Release tracked resources/handles and reset their globals to inactive sentinels. */
-    s32 resource;
-    resource = snowModelInstance;
-    if (resource != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(resource); snowModelInstance = -1; }
+    s32 handle;
+    handle = snowModelInstance;
+    if (handle != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(handle); snowModelInstance = -1; }
     releaseTextureRef(snowQuadTexture);
     fn_802A597C();
-    resource = weatherParticleEffect;
-    if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); weatherParticleEffect = 0; }
-    resource = gSnowSystem;
-    if (resource != 0) { ((void (*)(s32, s32))destroySnowSystem)(resource, 1); gSnowSystem = 0; }
-    resource = gRainSystem;
-    if (resource != 0) { destroyRainSystem((void *)resource, 1); gRainSystem = 0; }
+    handle = weatherParticleEffect;
+    if (handle != 0) { ((s32 (*)(s32))fn_8028E398)(handle); weatherParticleEffect = 0; }
+    handle = gSnowSystem;
+    if (handle != 0) { ((void (*)(s32, s32))destroySnowSystem)(handle, 1); gSnowSystem = 0; }
+    handle = gRainSystem;
+    if (handle != 0) { destroyRainSystem((void *)handle, 1); gRainSystem = 0; }
 }
 
 void fn_802A4C20(void) {
