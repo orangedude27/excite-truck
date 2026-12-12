@@ -354,13 +354,17 @@ void setCpuLightBlendMode(int replaceFramebuffer) {
 
 /* Bind the CPU-light position vertex array: when the cached buffer changes, reset the vertex descriptor, set GX attribute 9 to three floats, point GX at the buffer and flush it from the data cache. */
 void bindCpuLightPositionArray(int positionArray, int vertexCount) {
+    /* Bind the CPU-light position vertex array: only when the cached buffer changes,
+       reset the vertex descriptor, describe attribute GX_VA_POS as 3 floats indexed
+       16-bit, point GX at the buffer and flush its vertexCount * 12 bytes from the
+       data cache. */
     if ((void *)gCpuLightCachedPositionArray != (void *)positionArray) {
         gCpuLightCachedPositionArray = (void *)positionArray;
         gCpuLightCachedVertexCount = (void *)vertexCount;
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 3);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-        GXSetArray(9, (void *)positionArray, 0xC);
+        GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+        GXSetArray(GX_VA_POS, (void *)positionArray, 0xC);
         DCFlushRange((void *)positionArray, vertexCount * 0xC);
     }
 }
