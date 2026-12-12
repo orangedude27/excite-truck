@@ -27,7 +27,9 @@ void *constructAudioListener(void *object) {
    Rename blocker: the leftover, non-build unit src/game/iy_nw4r_snd.cpp still
    calls fn_801D1008, rename_symbol fails with ninja "unknown target
    build/REXE01/src/game/iy_nw4r_snd.o", and edit_file rejects that unconfigured
-   unit, so the generated name cannot be replaced. */
+   unit, so the generated name cannot be replaced.
+   Read it as destroyRegisteredListener. */
+#define destroyRegisteredListener fn_801D1008
 void *fn_801D1008(void *listener, s32 shouldDelete) {
     if (listener != 0) {
         s32 count = gListenerRegistryCount - 1;
