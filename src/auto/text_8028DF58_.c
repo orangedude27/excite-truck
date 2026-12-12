@@ -698,15 +698,16 @@ void addCacheEntry(void *cache, int instance, const char *name) {
     ++*(int *)((char *)cache + 0x600);
 }
 #pragma scheduling on
-int releaseTableCacheRef(void *bucket, unsigned int systemId) {
-    /* Release one reference to the particle system matching systemId in a bucket; returns 1 when its refcount reaches 0, panics if the system is absent. */
-    char *base = (char *)bucket;
+/* Release one reference to the effect-table instance systemId in the effect-table
+ * cache (EfTableCache); returns 1 when its refcount reaches 0, panics when absent. */
+int releaseTableCacheRef(void *cache, unsigned int systemId) {
+    char *base = (char *)cache;
     char *entry = base;
     int entryIndex = 0;
-    int entryCount = *(int *)(base + 0x600);
+    int entryCount = *(int *)(base + 0x600); /* cache->count: live entries */
     while (entryCount > 0) {
-        if (*(unsigned int *)(entry + 0x10) == systemId) {
-            int *refCount = (int *)(base + entryIndex * 0x18 + 0x14);
+        if (*(unsigned int *)(entry + 0x10) == systemId) { /* entry->instance */
+            int *refCount = (int *)(base + entryIndex * 0x18 + 0x14); /* entry->refCount */
             *refCount -= 1;
             return *refCount == 0;
         }
