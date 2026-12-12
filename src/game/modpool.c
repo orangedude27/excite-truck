@@ -142,42 +142,40 @@ void modPoolEvictOldestModel(void *pool, int arg1) {
 #pragma push
 #pragma scheduling invalid_target
 void *modPoolReserveSlot(void *pool, const char *name, int value) {
-    /* Reserve a free 0x40-byte slot in the model pool, filling in its name and
-       value, or return NULL if every slot is taken. */
+    /* Reserve a free model-pool slot (not in use, state 0), bind it to the
+       pool, copy in the model name and store the caller value; returns NULL
+       when every slot is busy. */
     struct ModelSlot {
         unsigned char inUse;      /* 0x00 */
         unsigned char pad0[3];    /* 0x01 */
         void *manager;            /* 0x04 */
         char name[0x20];          /* 0x08 */
         int value;                /* 0x28 */
-        unsigned char pad2[0x0C]; /* 0x2C */
+        int loadRequest;          /* 0x2C */
+        int modelData;            /* 0x30 */
+        int modelHandle;          /* 0x34 */
         int state;                /* 0x38 */
     };
-    struct ModelPool {
-        struct ModelSlot *slots;  /* 0x00 */
-        void *loadPool;           /* 0x04 */
-        int slotCount;            /* 0x08 */
-    };
-    struct ModelPool *mgr = (struct ModelPool *)pool;
-    int remaining = mgr->slotCount;
-    int offset = 0;
-    struct ModelSlot *entry;
+    struct ModelPoolManager *manager = (struct ModelPoolManager *)pool;
+    int slotsLeft = manager->slotCount;
+    int slotOffset = 0;
+    struct ModelSlot *slot;
 
-    while (remaining > 0) {
-        entry = (struct ModelSlot *)((char *)mgr->slots + offset);
-        if (entry->inUse == 0 && entry->state == 0) {
-            entry->inUse = 1;
-            entry->manager = mgr;
-            strcpy(entry->name, name);
-            entry->value = value;
+    while (slotsLeft > 0) {
+        slot = (struct ModelSlot *)((char *)manager->slots + slotOffset);
+        if (slot->inUse == 0 && slot->state == 0) {
+            slot->inUse = 1;
+            slot->manager = manager;
+            strcpy(slot->name, name);
+            slot->value = value;
             goto done;
         }
-        offset += 0x40;
-        remaining--;
+        slotOffset += 0x40;
+        slotsLeft--;
     }
-    entry = 0;
+    slot = 0;
 done:
-    return entry;
+    return slot;
 }
 #pragma pop
 /* Release a loaded model-pool slot (state 2): drop its model data and instance, reset both handles to their none values, set state 3 (finished, awaiting reclaim), and clear its in-use flag. */ void modPoolReleaseLoadedSlot(void *modelSlot) {
