@@ -253,7 +253,7 @@ extern "C" void fn_8001DF04(void) {
 
 /* Notifies the ScoreOverlay and GradeOverlay HUD widgets of a score/star update
    for the given player. */
-extern "C" void notifyScoreOverlayUpdate(s32 playerIndex, s32 stars) {
+/* Forward a player's score/star count to the score and grade HUD overlays so both start their update animations. */ extern "C" void notifyScoreOverlayUpdate(s32 playerIndex, s32 stars) {
     ((CollisionEntry*)hudOverlays[OVERLAY_SCORE])->apply(playerIndex, stars);
     ((CollisionEntry*)hudOverlays[OVERLAY_GRADE])->apply(playerIndex, stars);
 }
