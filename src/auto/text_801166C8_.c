@@ -3852,21 +3852,34 @@ void workManagerAlarmHandler(s32 alarmPtr) {
     }
 }
 
-void *createTickObject(s32 arg0) {
-    void *ptr;
+/* Creates the shared Bink "tick" object: a 0x40-byte zeroed block whose alarm
+ * state/ref count (+0x00/+0x04) are reset, whose TickListener list is emptied,
+ * and whose periodic OS alarm is set to run every |periodMs| milliseconds.
+ * Returns the object, or NULL when the allocation fails. */
+void *createTickObject(s32 periodMs) {
+    struct TickObject {
+        s32 state;          /* +0x00: 0 = idle, 1 = alarm armed */
+        s32 refCount;       /* +0x04 */
+        u8 alarm[0x28];     /* +0x08: OSAlarm driven by OSSetPeriodicAlarm */
+        void *listeners;    /* +0x30: head of the TickListener list */
+        s32 tickCount;      /* +0x34 */
+        s32 listenerCount;  /* +0x38 */
+        u32 periodMs;       /* +0x3C: alarm period in milliseconds */
+    };
+    struct TickObject *tick;
 
-    ptr = axfxAllocBlock(0x40);
-    if (ptr != NULL) {
-        memset(ptr, 0, 0x40);
-        *(s32 *)((u8 *)ptr + 0x00) = 0;
-        *(s32 *)((u8 *)ptr + 0x04) = 1;
-        *(s32 *)((u8 *)ptr + 0x30) = 0;
-        *(s32 *)((u8 *)ptr + 0x34) = 1;
-        *(s32 *)((u8 *)ptr + 0x38) = 0;
-        if (arg0 < 0) arg0 = -arg0;
-        *(s32 *)((u8 *)ptr + 0x3C) = arg0;
+    tick = axfxAllocBlock(0x40);
+    if (tick != NULL) {
+        memset(tick, 0, 0x40);
+        tick->state = 0;
+        tick->refCount = 1;
+        tick->listeners = NULL;
+        tick->tickCount = 1;
+        tick->listenerCount = 0;
+        if (periodMs < 0) periodMs = -periodMs;
+        tick->periodMs = periodMs;
     }
-    return ptr;
+    return tick;
 }
 
 /* Register a tick-listener node on a Bink tick object with interrupts disabled:
