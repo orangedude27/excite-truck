@@ -259,10 +259,8 @@ extern "C" void fn_8020654C(void) {
 
 extern "C" void fn_80206550(unsigned int value) {
     /* Set the sound manager's field at +0x8C to value. */
-    #define sSoundManager gSoundManager
     extern int gSoundManager; extern void* fn_80207C74(int, unsigned int);
-    fn_80207C74(sSoundManager, value);
-    #undef sSoundManager
+    fn_80207C74(gSoundManager, value);
 }
 
 extern int gSoundManager;
