@@ -372,7 +372,7 @@ int resolveMenuEntry(const char *menuName)
         resolved = findContestEntryByName(&eventIndex, &entryIndex, selectionString + 1);
         if (!resolved) MenuLog(logBase + 0x150, selectionString + 1);
     } else if (selectionPrefix != '\0') {
-        resolved = fn_80005044(&eventIndex, &entryIndex, selectionString);
+        resolved = findEventByTrackName(&eventIndex, &entryIndex, selectionString);
         if (!resolved) MenuLog(logBase + 0x180, selectionString);
     } else {
         resolved = fn_800050D0(&eventIndex, &entryIndex, menuName);
@@ -505,7 +505,7 @@ void fn_80005364(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-int fn_80005044(int* eventIndex, int* subIndex, const char* trackName) {
+int findEventByTrackName(int* eventIndex, int* subIndex, const char* trackName) {
     /* Look up a '$'-prefixed scene name: find the event whose track name
        (record +8) matches, output its index and return 1, else return 0. */
     struct EventRecord {
