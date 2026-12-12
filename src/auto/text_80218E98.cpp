@@ -2036,7 +2036,7 @@ extern "C" void *fn_8021B1C4(void *widget, s32 x, s32 y, s32 outputPtr, s32 rang
 }
 #pragma dont_inline reset
 
-extern "C" char lbl_8033F20C[];
+extern "C" char dynamicLabelVtable[];
 /* Steps the state object's clamped index (+8) up or down by 1 based on the direction flag at +0x254. */
 /* Scrolls the bound scroll state (total at +0, visible at +4, offset at +8) one line forward when the direction flag at +0x254 is 1, backward otherwise, clamping the offset to [0, total-visible]. */ extern "C" void stepScrollOffset(void *obj) {
     s32 maxScroll;
@@ -2071,7 +2071,7 @@ extern "C" char lbl_8033F20C[];
 extern "C" void *constructDynamicTextWidget(void *widget, s32 x, s32 y, const char *textPtr, s32 fontId, s32 statePtr, s32 align) {
 #define UILabel_InitBase constructMenuTextWidget
 #define UILabel_UpdateBounds updateWidgetBounds
-#define gDynamicLabelVtable lbl_8033F20C
+#define gDynamicLabelVtable dynamicLabelVtable
     ((void *(*)(void *, s32, s32, s32, s32, s32, s32))UILabel_InitBase)(widget, x, y, align, fontId, 0, 0);
     *(s32 *)((u8 *)widget + 0x254) = (s32)textPtr;
     *(void **)widget = gDynamicLabelVtable;
