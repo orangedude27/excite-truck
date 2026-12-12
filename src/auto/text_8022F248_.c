@@ -98,7 +98,7 @@ extern char gCurrentQuad[];
 extern char lbl_8055B988;
 #pragma scheduling invalid_target
 /* gBack init: warn if started twice, then reset the current quad's name to empty. */
-void fn_8022F248(void) {
+void initBackgroundQuad(void) {
     if (gBackQuadList != 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80340350);
     }
