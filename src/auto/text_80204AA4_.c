@@ -25,9 +25,9 @@ extern void fn_80128668(void *);
 #pragma dont_inline fn_80204B2C
 int fn_80204B2C(const char *);
 /* Return the contest-name string for the current scene's type, or 0 if unknown. */
-int *getSceneContestName(void) {
-    int value = *(int *)((char *)getContestSlotEntry() + 8);
-    switch (value) {
+/* Return the contest-name string for the current scene's type ("excite"/"zone"/"fs"), or 0 if unknown. */ int *getSceneContestName(void) {
+    int sceneType = *(int *)((char *)getContestSlotEntry() + 8);
+    switch (sceneType) {
     case 0x180302: return &sContestNameExcite; /* "excite" */
     case 0x180201: return &sContestNameZone; /* "zone" */
     case 0x180303: return &sContestNameFs; /* "fs" */
