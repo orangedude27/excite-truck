@@ -115,7 +115,7 @@ extern char resourceHandleTable[];
 extern char resourcesReady;
 extern int selectedObject;
 #pragma scheduling invalid_target
-void unloadModeResources(void) {
+/* Release every registered resource handle, empty the table, set game mode 0x134 and clear ready/selected flags. */ void unloadModeResources(void) {
     /* Release every registered resource handle (releaseValueFile drops one reference
      * each), then empty the table, switch the game mode to 0x134 and clear the
      * resource-ready and selected-object flags. */
