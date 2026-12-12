@@ -2,7 +2,7 @@
 #include "revolution/BTE/stack/btm/btm_int.h"
 extern char lbl_803415CC[0xC0];
 extern s32 lbl_8055BB68;
-extern char lbl_803415E8[];
+extern char gSoundOptionsVTable[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -157,7 +157,7 @@ void fn_8023CC84(char *arg0) {
     p7c = base + 0x7C;
     p90 = base + 0x90;
     fr.result = GetSelectedMixerDevice();
-    fr.obj.a5c = (s32)lbl_803415E8;
+    fr.obj.a5c = (s32)gSoundOptionsVTable;
     fr.obj.a70[3] = fr.result;
     fr.obj.a70[1] = (s32)&lbl_8055F16C;
     fr.obj.a70[0] = 0;
@@ -308,7 +308,7 @@ void fn_8023CC84(char *arg0) {
     setFloatOption(4, lbl_803414D0 + 0x4C, lbl_8055F174);
     setIntOption(4, lbl_803414D0 + 0x5C, lbl_8055F178);
     stringListDestroy(fr.obj.a48, -1);
-    fr.obj.a5c = (s32)lbl_803415E8;
+    fr.obj.a5c = (s32)gSoundOptionsVTable;
     if (fr.obj.a70[9] != 0) {
         ((void (*)(void *, s32))((void ***)fr.obj.a70[9])[0][2])((void *)fr.obj.a70[9], 1);
         fr.obj.a70[9] = 0;
@@ -325,7 +325,7 @@ extern "C" void *deleteSoundOptionsPanel(void *soundOptionsPanel, s32 shouldDele
     };
     if (soundOptionsPanel != NULL) {
         void *ownedWidget = *(void **)((u8 *)soundOptionsPanel + 0x38);
-        *(void **)soundOptionsPanel = (void *)lbl_803415E8;
+        *(void **)soundOptionsPanel = (void *)gSoundOptionsVTable;
         if (ownedWidget != NULL) {
             if (ownedWidget != NULL)
                 ((VTable_8023D134 *)ownedWidget)->destroy(1);
@@ -352,7 +352,7 @@ void fn_8023D1C0(void) {
     #undef CreateSoundMenu
 }
 
-/* Empty no-op method in the SoundOptions panel vtable (lbl_803415E8 slot +0x24):
+/* Empty no-op method in the SoundOptions panel vtable (gSoundOptionsVTable slot +0x24):
  * this slot has no behaviour for the sound-options panel. */
 void fn_8023D1F8(void) {}
 
@@ -361,7 +361,7 @@ extern s32 GetMixerDeviceCount(void);
 extern void *GetMixerDevice(s32);
 extern char *strcpy(char *, const char *);
 extern u8 lbl_8055BB98;
-/* Sound-options panel (vtable lbl_803415E8: deleting destructor deleteSoundOptionsPanel,
+/* Sound-options panel (vtable gSoundOptionsVTable: deleting destructor deleteSoundOptionsPanel,
  * refresh refreshSoundOptionPanel, apply-field applySoundOptionField).  Its fields 0..6 are the value
  * pointers refreshSoundOptionPanel registers with registerPanelField; applySoundOptionField pushes the field
  * the player changed into the sound code. */
@@ -416,7 +416,7 @@ extern void setMusicVolumeSetting(float *, float);
 #define speaker_mode_set    SetSoundQuality /* 0..2, else 0 */
 #define music_volume_set    setMusicVolumeSetting /* f32 music volume */
 #define STR_N_A             lbl_8055BB98 /* "N/A" */
-/* Sound-options panel's "field changed" method (vtable lbl_803415E8 slot 0x18):
+/* Sound-options panel's "field changed" method (vtable gSoundOptionsVTable slot 0x18):
  * pushes the value of the field the player moved into the sound code.  Field 2
  * is the sound device: its index is clamped to the device list, selected, and
  * the device's name (or "N/A") is copied into the panel's name buffer. */
