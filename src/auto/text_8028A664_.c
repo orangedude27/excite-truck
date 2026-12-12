@@ -542,7 +542,7 @@ extern "C" void initTerrainChunks(void *arg0) {
  * per group type: the object pointer at +0x00, then its parameters), deletes each live
  * object through its virtual destructor and clears the slot, so the update and spawn
  * passes (resetEffectSystems, fn_8028ADF4, ...) stop seeing them. */
-extern "C" void destroyEffectGroups(void) {
+/* Shutdown: delete each live effect-spawn group object in the 8-slot sEffectGroupTable through its virtual destructor and clear the slot. */ extern "C" void destroyEffectGroups(void) {
     struct Slot {
         void *object;   /* +0x00 the group's object, 0 when the slot is free */
         u8 params[0xC]; /* +0x04 its parameters (spawn scale, chance, flag) */
