@@ -522,7 +522,7 @@ extern "C" void fn_802A50F8(void) {
 }
 #pragma cplusplus reset
 #pragma scheduling invalid_target
-void fn_802A5270(f32 intensity) {
+void spawnRainSystem(f32 intensity) {
     /* Spawn the rain system: clamp intensity to 0..1, turn it into a drop count
      * (0..512), allocate/init the "rain system" object, publish it to the
      * global rain handle and build its render tracks. */
@@ -562,8 +562,8 @@ void fn_802A52FC(f32 intensity) {
     if (system != 0) system = (s32)fn_802A5AE8((void *)system, flakeCount, 0);
     gSnowSystem = system;
 }
-void fn_802A5270(f32);
-#define SpawnRainSystem fn_802A5270 /* creates the "rain system" effect (resource 0x44) */
+void spawnRainSystem(f32);
+#define SpawnRainSystem spawnRainSystem /* creates the "rain system" effect (resource 0x44) */
 #define SpawnSnowSystem fn_802A52FC /* creates the "snow system" effect (resource 0xBC) */
 s32 fn_802A5384(s32 modePtr) {
     /* Select a weather effect from the mode at `modePtr`: 1 spawns the rain
