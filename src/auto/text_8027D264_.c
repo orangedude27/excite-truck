@@ -62,7 +62,7 @@ extern int isUnlockableWithinLimits(int);
 extern int fn_800194CC(void);
 extern int getAllExtremesChassisUnlocked(void);
 extern int fn_80019604(void);
-extern int fn_80019664(void);
+extern int getCareerCompletedChassisCount(void);
 extern int stricmp(const char *, const char *);
 extern char lbl_8055C794[8];
 void fn_8027DE68(void);
@@ -658,7 +658,7 @@ extern "C" void *createRecordCollection(int arg0)
   }
   if (fn_80019604() != 0)
   {
-    obj->add(fn_80019664(), 1, 0);
+    obj->add(getCareerCompletedChassisCount(), 1, 0);
   }
   return obj;
 }

@@ -2870,7 +2870,7 @@ extern "C" int fn_8027F958(int *, void *);
 extern "C" int fn_802812B4(int *, void *, int *, void *);
 extern "C" void fn_8027EEE4(int);
 extern "C" void *fn_8025007C(int);
-extern "C" int fn_80019664(void);
+extern "C" int getCareerCompletedChassisCount(void);
 extern "C" int fn_800196F0(void);
 extern "C" void buildAndPlaySequenceBuffer(int, int, void *, int);
 extern "C" int startCredits(int, int, int);
@@ -3002,7 +3002,7 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
         }
         if (stateBytes[2] != 0) {
             sequence = (Sequence *)fn_8025007C(1);
-            sequence->setup(fn_80019664(), 1, 0);
+            sequence->setup(getCareerCompletedChassisCount(), 1, 0);
             sequence->finish(0, fn_800196F0());
             buildAndPlaySequenceBuffer(0, 0, sequence, 0);
             if (sequence) {
