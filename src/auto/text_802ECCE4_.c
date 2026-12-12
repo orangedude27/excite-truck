@@ -32,7 +32,7 @@ extern s32 sSingleMovieInfoList; /* head of the "single_movie_info" list; while 
                           * one record answers every request, so nothing is allocated,
                           * freed or compared against */
 extern char lbl_8034EC04[]; /* "single_movie_info": heap tag of the 0x48-byte node */
-extern char lbl_8034EC18[]; /* "MoviePlayInfo": heap tag of the 0x44-byte record */
+extern char sMoviePlayInfoHeapTag[]; /* "MoviePlayInfo": heap tag of the 0x44-byte record */
 extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted one is not there */
 #pragma dont_inline fn_802ECCE4
 #pragma dont_inline initMovieRecord
@@ -168,7 +168,7 @@ void *movieOpen(void *movieName, s32 mode) {
     if (isSingleMovieMode() != 0) {
         return (void *)sSingleMovieInfoList;
     }
-    record = operatorNew(sizeof(MoviePlayInfo), lbl_8034EC18);
+    record = operatorNew(sizeof(MoviePlayInfo), sMoviePlayInfoHeapTag);
     if (initMovieRecord(record, movieName, mode) == 0) {
         fn_80128668(record);
         record = 0;
