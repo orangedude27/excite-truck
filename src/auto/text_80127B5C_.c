@@ -244,12 +244,12 @@ extern char lbl_80329FC0[];
 extern char lbl_80329FA0[];
 extern void Abend_Log();
 /* Log each hook that was not freed before shutdown. */
-void reportLeakedBgHooks(void) {
-    int *hookEntry = gBgTaskTable;
+/* Log each bg hook still on the task table (unfreed) at shutdown. */ void reportLeakedBgHooks(void) {
+    int *entry = gBgTaskTable;
     int entryIndex;
 
-    for (entryIndex = 0; entryIndex < gBgTaskTable[1]; hookEntry += 4, entryIndex++) {
-        ((void (*)(const char *, ...))Abend_Log)(bgUnfreedHookMsg, hookEntry[4]);
+    for (entryIndex = 0; entryIndex < gBgTaskTable[1]; entry += 4, entryIndex++) {
+        ((void (*)(const char *, ...))Abend_Log)(bgUnfreedHookMsg, entry[4]);
     }
 }
 
