@@ -26,11 +26,11 @@ typedef struct {
     float x, y, z;
 } Vec3;
 
-extern int lbl_8055EA6C;
+extern int gWhiteTextureId;
 extern int lbl_8055EA64;
 extern int releaseTextureRef(int);
 extern int MRModel_ReleaseModel(int);
-extern int lbl_8055EA6C, lbl_8055EA64;
+extern int gWhiteTextureId, lbl_8055EA64;
 extern float lbl_8055EA68, lbl_80562D08;
 extern char lbl_80339910[], lbl_80339920[];
 extern int RegisterTextureByName(char *, int);
@@ -90,7 +90,7 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
   float c;
   float half;
   int i;
-  DrawList_ResetAndBeginMode2(lbl_8055EA6C);
+  DrawList_ResetAndBeginMode2(gWhiteTextureId);
   if (beginDrawListPass(0x11) != 0)
   {
     out = outbuf;
@@ -236,7 +236,7 @@ void initWhiteTextureAndSphereModel(void) {
     float t;
     int tmp;
     tmp = RegisterTextureByName(lbl_80339910, 0);
-    lbl_8055EA6C = tmp;
+    gWhiteTextureId = tmp;
     tmp = mrModelCreateFromPath(lbl_80339920, 0, 0);
     lbl_8055EA64 = tmp;
     MRModel_GetBoundingBox((void *)tmp, &a, &b, &c, &d, &e, &f);
@@ -246,7 +246,7 @@ void initWhiteTextureAndSphereModel(void) {
 
 /* Release the white_zr.tex texture and sphere.mod model handles cached by initWhiteTextureAndSphereModel. */
 void releaseWhiteTextureAndSphereModel(void) {
-#define s_whiteTex    lbl_8055EA6C
+#define s_whiteTex    gWhiteTextureId
 #define s_sphereModel lbl_8055EA64
     releaseTextureRef(s_whiteTex);
     MRModel_ReleaseModel(s_sphereModel);
@@ -340,7 +340,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
             frame[i] = *up++;
         }
     }
-    DrawList_ResetAndBeginMode2(lbl_8055EA6C);
+    DrawList_ResetAndBeginMode2(gWhiteTextureId);
     DrawList_SubmitTriangles(pts, 5, frame, 6);
     DrawList_RestoreNormalMode();
     DrawList_resetAlpha();
@@ -509,7 +509,7 @@ void fn_801E41E0(void *arg0, char arg1, float farg0)
   ((TrailPt *) ((void *) local.points))[2].x += matrix[0] * sideNegative;
   ((TrailPt *) ((void *) local.points))[2].y += matrix[1] * sideNegative;
   ((TrailPt *) ((void *) local.points))[2].z += matrix[2] * sideNegative;
-  DrawList_ResetAndBeginMode2(lbl_8055EA6C);
+  DrawList_ResetAndBeginMode2(gWhiteTextureId);
   DrawList_SubmitTriangles((void *) local.points, 3, (void *) local.frame, 3);
   DrawList_RestoreNormalMode();
   DrawList_resetAlpha();
