@@ -35,7 +35,7 @@ struct SubArray8013D2C4 {
 };
 /* Circular queue of 12-byte records (ZoneMaster::rb, ZoneMaster+0xC0): the
  * read index is `tail`, the write index `head`, and both wrap at `cap`.
- * fn_80141EB0 pops the oldest record, fn_80141F28 looks `n` records ahead. */
+ * ringBufPop pops the oldest record, fn_80141F28 looks `n` records ahead. */
 struct RingBuf8013D2C4 {
     void *ptr;
     s32 cap;
@@ -2929,7 +2929,7 @@ extern "C" f32 fn_80141C9C(f32);
 extern "C" void setChallengeCompleteTexts(char *);
 extern "C" void setChallengeTimedOutText(char *);
 extern "C" s32 fn_80141E90(f32 *, f32);
-extern "C" void *fn_80141EB0(RingBuf8013D2C4 *);
+extern "C" void *ringBufPop(RingBuf8013D2C4 *);
 extern "C" s32 isNearlyZero(f32);
 extern "C" u8 fn_80141FA0(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
@@ -3081,7 +3081,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 if (fn_80141E90((f32 *)rr, f30) != 0) {
                                     f32 add = *(f32 *)((u8 *)rr + 4);
                                     *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + add;
-                                    fn_80141EB0((RingBuf8013D2C4 *)(self + 0xC0));
+                                    ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
                                 }
                                 rr = (u32)fn_80141F28((RingBuf8013D2C4 *)(self + 0xC0), 0);
                             }
@@ -3300,7 +3300,7 @@ extern "C" s32 fn_80141E90(f32 *baseline, f32 value) {
  * 12-byte records oldest first: this takes the one at the read index and steps
  * the read index on. It returns 0 once head has caught up with tail, which is
  * how the caller knows the buffer has run dry (fn_80141574 loops on it). */
-extern "C" void *fn_80141EB0(RingBuf8013D2C4 *rb) {
+extern "C" void *ringBufPop(RingBuf8013D2C4 *rb) {
     s32 capacity = rb->cap;
     void *entry;
     if ((capacity + (rb->head - rb->tail)) % capacity <= 0) {
@@ -3318,7 +3318,7 @@ extern "C" void *fn_80141EB0(RingBuf8013D2C4 *rb) {
 /* ZoneMaster's ring buffer peek (ZoneMaster::rb, at ZoneMaster+0xC0): hands back
  * a pointer to the 12-byte record `n` places ahead of the read index `tail`,
  * wrapping at `cap`, or 0 once n reaches the number of queued records
- * ((cap + head - tail) % cap).  Unlike fn_80141EB0 it does not step the read
+ * ((cap + head - tail) % cap).  Unlike ringBufPop it does not step the read
  * index, so a caller can look at the oldest queued record without consuming it. */
 extern "C" s32 fn_80141F28(RingBuf8013D2C4 *rb, s32 n) {
     s32 tail = rb->tail;
