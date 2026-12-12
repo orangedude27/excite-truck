@@ -217,29 +217,29 @@ extern char lbl_8055FD3C;
         (unsigned char)(argbColor >> 24));
 }
 
-/* Allocate and clear the EFB copy buffer based on the current render mode dimensions. */
+/* Allocate and clear the EFB copy (XFB) buffer for the current render mode.
+ * gXfbBlock holds [0] base of the buffer, [1] buffer drawn into and shown,
+ * [2] width in pixels, [3] height in rows and [4] bytes per pixel: the size is
+ * the mode's width with 16-byte-aligned rows times its EFB height, and twice
+ * that is allocated and zeroed so both buffer slots start on the new memory. */
 void createXfbCopyBuffer(void) {
-#define sCurrentRenderMode gCurrentRenderMode
-#define sXfbCopyInfo       gXfbBlock
-#define kXfbAllocTag       sXfbMemTag  /* "xfb.a" */
-    unsigned char *renderMode = (unsigned char *)sCurrentRenderMode;
+    unsigned char *renderMode = (unsigned char *)gCurrentRenderMode;
     unsigned short fbWidth = *(unsigned short *)(renderMode + 4);
     unsigned short efbHeight = *(unsigned short *)(renderMode + 8);
     int rowBytes = (fbWidth + 0xF) & 0xFFF0;
     int bufferSize = rowBytes * efbHeight;
     void *copyBuffer;
 
-    sXfbCopyInfo[2] = fbWidth;
-    sXfbCopyInfo[3] = *(unsigned short *)(renderMode + 8);
-    sXfbCopyInfo[4] = 2;
+    gXfbBlock[2] = fbWidth;
+    gXfbBlock[3] = *(unsigned short *)(renderMode + 8);
+    gXfbBlock[4] = 2;
+    /* The five-argument cast is what keeps size, width and the display pointer in
+     * r5/r6/r7 for MWCC's allocator call. */
     copyBuffer = ((void *(*)(int, void *, int, unsigned short, void *))operatorNewArray)(
-        bufferSize * 2, &kXfbAllocTag, bufferSize, fbWidth, renderMode);
-    sXfbCopyInfo[0] = (int)copyBuffer;
+        bufferSize * 2, &sXfbMemTag, bufferSize, fbWidth, renderMode);
+    gXfbBlock[0] = (int)copyBuffer;
     memset(copyBuffer, 0, bufferSize * 2);
-    sXfbCopyInfo[1] = sXfbCopyInfo[0];
-#undef kXfbAllocTag
-#undef sXfbCopyInfo
-#undef sCurrentRenderMode
+    gXfbBlock[1] = gXfbBlock[0];
 }
 
 #pragma dont_inline reset
