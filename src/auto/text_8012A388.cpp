@@ -345,7 +345,7 @@ extern "C" s32 KERNEL_WaitMilliseconds(s32);
 extern "C" s32 readFileExact(s32, s32);
 extern "C" void byteSwapRst0Header(s32);
 extern "C" s32 validateRst0Header(s32, s32, s32);
-extern "C" s32 fn_8012AB34(s32, s32, s32, s32);
+extern "C" s32 readAndValidateRst0Header(s32, s32, s32, s32);
 extern "C" s32 FileLookup(void);
 extern "C" s32 getFileSize(void);
 extern "C" void closeFileHandle(s32 *);
@@ -572,7 +572,7 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
 #pragma pop
 /* Read a 0x34-byte RST0 header from fileHandle into headerBuffer, byte-swap
  * its fields in place, and validate the header against fileName and expectedField. */
-extern "C" s32 fn_8012AB34(s32 fileHandle, s32 headerBuffer, s32 fileName, s32 expectedField) {
+extern "C" s32 readAndValidateRst0Header(s32 fileHandle, s32 headerBuffer, s32 fileName, s32 expectedField) {
     s32 isValid = 0;
     if (((s32 (*)(s32, s32, s32))File_readExact)(fileHandle, headerBuffer, RST0_HEADER_SIZE) != 0) {
         Rst0Header_byteSwap(headerBuffer);
@@ -584,14 +584,14 @@ extern "C" s32 fn_8012AB34(s32 fileHandle, s32 headerBuffer, s32 fileName, s32 e
 /* OpenCheckRst0 - open `name` through the engine file API (src/game/file.c) and make sure the
  * file behind that name is really the one it claims to be: read its 0x34-byte RST0 header into
  * headerBuffer, byte-swap it and check it against the name and the size the file API reports
- * for the open file (fn_8012AB34).  A file whose header does not check out is closed again and
+ * for the open file (readAndValidateRst0Header).  A file whose header does not check out is closed again and
  * handed back as -1; otherwise the handle comes back still open with its header in hand. */
 extern "C" s32 fn_8012ABB0(const char *name, void *headerBuffer) {
     /* The engine file API, as this open-check-and-maybe-close sequence uses it. */
     #define File_open       FileLookup  /* open `name`: file handle, or -1 */
     #define File_size       getFileSize  /* size of the file the handle has open */
     #define File_close      closeFileHandle  /* close it; the handle goes back to -1 */
-    #define Rst0_readHeader fn_8012AB34  /* read the RST0 header and validate it */
+    #define Rst0_readHeader readAndValidateRst0Header  /* read the RST0 header and validate it */
     s32 handle = ((s32 (*)(const char *))File_open)(name);
     if (handle != -1 && Rst0_readHeader(handle, (s32)headerBuffer, (s32)name, ((s32 (*)(s32))File_size)(handle)) == 0) {
         File_close(&handle);
