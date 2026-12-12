@@ -2913,7 +2913,7 @@ void fn_800B78F0(void) {
     ((void (*)(void))getCurrentTaskId)();
 }
 
-extern "C" void getCalendarDateTime(void *dateOut, void *timeOut) {
+/* Get the current calendar date (year, 1-based month, day) and time (hour, minute, second) from the system clock. */ extern "C" void getCalendarDateTime(void *dateOut, void *timeOut) {
     /* Get current calendar date (year, month 1-based, day) and time (hour, minute, second). */
     OSCalendarTime time;
     OSTicksToCalendarTime(OSGetTime(), &time);
