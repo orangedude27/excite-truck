@@ -2868,7 +2868,7 @@ extern "C" void fn_8014862C(void *arg0)
   }
 }
 
-extern "C" void *fn_80148D74(void *object, s32 deleting) {
+extern "C" void *destroyBaseline(void *object, s32 deleting) {
     /* Destroy this object: reset vtable, tear down subobjects, delete threads if owned, and optionally free. */
     if (object != 0) {
         *(void **)object = &lbl_8032D1D8;
@@ -2887,7 +2887,7 @@ extern "C" void fn_80148DFC(void *);
 extern "C" void fn_80148DFC(void *slot) {
     /* ReleaseItemTable: tears down the item table an object holds in the slot it
      * is given -- the member at +0x14 of the "baseline" object fn_80146C2C builds
-     * (its "box_cmd" table), released by that object's destructor fn_80148D74.
+     * (its "box_cmd" table), released by that object's destructor destroyBaseline.
      * The record array is the table's "end" field: unlike the tables released by
      * fn_80146638(), it was allocated whole by operatorNewArray() instead of being
      * carved out of a block with a 0x10-byte header, so it is freed as it stands
