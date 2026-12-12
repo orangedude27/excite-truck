@@ -5825,7 +5825,7 @@ extern void fn_80125098(void *);
 extern void fn_80121400(s32, s32 *, f32 *);
 extern void reorderFFT32Result(void *);
 extern void fn_80121BF4(void *);
-extern void fn_80125014(void *);
+extern void fftInverseFixed8(void *);
 extern void fn_80122518(s32, u8 *, void *);
 /* Run one inverse radix-4 complex FFT stage over count floats, recursing or using fixed-size butterflies, then permute into natural order. */ void fftInverseRadix4Core(register s32 count, register void *data, register s32 bitReverseTable, register s32 twiddleLen, register void *twiddles) {
     /* Inverse-direction half of the recursive radix-4 complex FFT (Ooura-style)
@@ -5844,7 +5844,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * back in natural order.
      * n == 32 and n == 16: their fixed butterfly (fn_80123E98, fn_80124AD8)
      * followed by the fixed permutation that orders it.
-     * n == 8 and n == 4: a single stage of four (fn_80125014) or two
+     * n == 8 and n == 4: a single stage of four (fftInverseFixed8) or two
      * (fn_80125098) samples. */
     register s32 m;
     if (count > 0x20) {
@@ -5871,7 +5871,7 @@ extern void fn_80122518(s32, u8 *, void *);
         }
     } else {
         if (count == 8) {
-            fn_80125014(data);
+            fftInverseFixed8(data);
         } else if (count == 4) {
             fn_80125098(data);
         }
@@ -8651,7 +8651,7 @@ void fftFixed8(void *data) {
 }
 #pragma opt_propagation reset
 /* Radix-2 DIF FFT butterfly (the n==8 base case of the inverse transform): four complex samples (re/im float pairs) in `data` are replaced in place by the two-stage butterfly result. */
-/* Radix-2 DIF FFT butterfly, n==8 base case of the inverse transform: replaces four complex samples in place with the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ void fn_80125014(void *data) {
+/* Radix-2 DIF FFT butterfly, n==8 base case of the inverse transform: replaces four complex samples in place with the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ /* Radix-2 DIF FFT butterfly (n==8 base case of the inverse transform): four complex samples (re/im float pairs) in arg0 are replaced in place by the two-stage butterfly result. */ void fftInverseFixed8(void *data) {
     f32 t0;
     f32 t1;
     f32 re3;
