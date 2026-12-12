@@ -2213,7 +2213,7 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
 #pragma push
 #pragma processor 750
 /* Log deity-stuff qualify info for entryIndex and store id/float into the entry table at sDeitySlotTable. */
-void fn_801B3208(s32 entryIndex, s32 id, f32 qualifyValue) {
+void logDeityStuffQualifyInfo(s32 entryIndex, s32 id, f32 qualifyValue) {
     ((void (*)(const char *, ...))Abend_Panic)(lbl_80335BD8, entryIndex, id, qualifyValue);
     *(s32 *)((u8 *)sDeitySlotTable + (entryIndex << 7) + 0x6C) = id;
     *(f32 *)((u8 *)sDeitySlotTable + (entryIndex << 7) + 0x24) = qualifyValue;

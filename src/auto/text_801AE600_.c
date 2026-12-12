@@ -762,7 +762,7 @@ extern int fn_80137C4C(void);
 extern int compareRaceResultsByPlacing(const void *, const void *);
 extern int compareRaceResultsByScore(const void *, const void *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
-extern void fn_801B3208(int, int, float);
+extern void logDeityStuffQualifyInfo(int, int, float);
 #pragma small_data off
 #pragma dont_inline on
 void fn_801AF6FC(void)
@@ -836,7 +836,7 @@ void fn_801AF6FC(void)
     {
       int index = *finalSorted;
       float itemValue = getCompetitorScore(index, 0);
-      fn_801B3208(index, finalIndex, itemValue);
+      logDeityStuffQualifyInfo(index, finalIndex, itemValue);
     }
 
   }
