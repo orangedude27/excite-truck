@@ -157,7 +157,7 @@ extern "C" void localizeDecimalSeparator(char *);
 #pragma small_data off
 extern "C" char lbl_8033DC4C[];
 extern "C" char lbl_8033DC58[];
-extern "C" void *lbl_8033DEAC[];
+extern "C" void *gTabItemBoxVtable[];
 #pragma pop
 
 extern "C" void drawBoxFill(s32, f32, f32, f32, f32);
@@ -9079,9 +9079,9 @@ extern "C" void *constructTabItemBox(void *object) {
     void *vtable;
 
     constructUiWidgetFromLayout();
-    vtable = lbl_8033DEAC;
+    vtable = gTabItemBoxVtable;
     *(void **)object = vtable;
-    result = ((s32 (*)(void *, void *))ArtSetGet)(lbl_8033DC4C, lbl_8033DEAC);
+    result = ((s32 (*)(void *, void *))ArtSetGet)(lbl_8033DC4C, gTabItemBoxVtable);
     *(s32 *)((u8 *)object + 0x244) = result;
     if (result == 0)
         Abend_Log(lbl_8033DC58);
@@ -9093,7 +9093,7 @@ extern "C" void *destroyTabItemBox(void *self, s32 deleteFlag) {
     s32 ownedObject;
     if (self) {
         ownedObject = *(s32 *)((u8 *)self + 0x244);
-        *(void ***)self = lbl_8033DEAC;
+        *(void ***)self = gTabItemBoxVtable;
         if (ownedObject)
             releaseArtSet((void *)ownedObject);
         *(s32 *)((u8 *)self + 0x244) = 0;
@@ -9108,7 +9108,7 @@ extern "C" void *destroyTabItemBox(void *self, s32 deleteFlag) {
 /* Draw the TabItemBox widget: convert its on-screen rectangle to centred draw
  * coordinates, then fill and border it with its box art set (+0x244). */
 extern "C" void drawTabItemBox(void *self) {
-    /* vtable shape of the TabItemBox class (lbl_8033DEAC); slot 0x78 gives the box width. */
+    /* vtable shape of the TabItemBox class (gTabItemBoxVtable); slot 0x78 gives the box width. */
     class TabItemBoxVtable {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -9287,7 +9287,7 @@ extern "C" void drawTabItemSlider(void *arg0)
 #pragma small_data off
 extern "C" char lbl_8033DC4C[];
 extern "C" char lbl_8033DC58[];
-extern "C" void *lbl_8033DEAC[];
+extern "C" void *gTabItemBoxVtable[];
 #pragma pop
 
 /* Constructs the SW2 movie widget: runs the base layout constructor, installs
@@ -10215,7 +10215,7 @@ extern "C" s32 fn_802299B0(void *arg0) {
 }
 
 extern "C" void *TopTabDisplayVTable[];
-extern "C" void *lbl_8033DEAC[];
+extern "C" void *gTabItemBoxVtable[];
 extern "C" void releaseFontBlock(void *);
 extern "C" void drawBoxBackground(s32, f32, f32, f32, f32);
 extern "C" f64 lbl_805634B8;
