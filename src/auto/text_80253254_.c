@@ -1342,7 +1342,7 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
  * (shwenv.tex) instead of cenvmap.tex when mode is set -, resets the wheelmod
  * class table, marks that no UI view is being drawn and creates the two UI
  * cameras. */
-void initUiCarScene(s32 mode) {
+/* One-time UI car setup on the first frame: waits for its resources, builds the environment/shadow map textures, resets the wheelmod table, clears the UI view and creates the UI cameras. */ void initUiCarScene(s32 mode) {
     extern char gStringPool[]; /* this file's string pool, "fwheelbuf" ... */
     extern u8 sCurrentUiView;     /* which UI view is being drawn (0 = none) */
     WaitForNamedResource(gStringPool + 0x1E0); /* wait for this resource to load */
