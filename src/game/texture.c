@@ -798,6 +798,25 @@ void selectTexture(int textureIndex) {
 
 #pragma use_lmw_stmw off
 extern int sTextureDescAllocTag;
+/* The 0x18-byte resource descriptor a texture slot keeps at +0x2C: the GX texture
+   description (size, format, mips, id) plus the filter/wrap mode bytes read back by
+   getTextureSlotFilter / TextureSlot_getWrapMode and the GPU texture object handle. */
+typedef struct TextureResourceDesc {
+    unsigned short width;      /* +0x00 */
+    unsigned short height;     /* +0x02 */
+    unsigned char format;      /* +0x04 */
+    unsigned char mipCount;    /* +0x05 */
+    unsigned char reserved6;   /* +0x06 */
+    unsigned char createFlags; /* +0x07 */
+    unsigned char filter;      /* +0x08: default 5 (GX_LINEAR) */
+    unsigned char wrapMode;    /* +0x09: default 0x32 (GX_CLAMP) */
+    unsigned char fieldA;      /* +0x0A */
+    unsigned char mipFlag;     /* +0x0B: 2 as built */
+    unsigned short texId;      /* +0x0C */
+    unsigned short reservedE;  /* +0x0E */
+    int reserved10;            /* +0x10 */
+    int gpuTexObj;             /* +0x14 */
+} TextureResourceDesc;
 /* Allocate and initialize a 0x18-byte texture descriptor with the given dimensions, format, mip count, texture id and creation flags. */ int createTextureResourceDesc(int width, int height, int format, unsigned char mipCount, unsigned short texId, unsigned char createFlags) {
     /* Allocate and initialize a 0x18-byte texture/entry record with the given fields and defaults. */
     unsigned char *desc = (unsigned char *)operatorNew(0x18, &sTextureDescAllocTag);
