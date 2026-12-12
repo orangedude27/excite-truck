@@ -29,7 +29,7 @@ void startPhysicsFadeOut(void);
 void fn_801775EC(void);
 void armPhysicsFadeOut(void);
 
-extern void fn_80179308(void);
+extern void bumpRaceStepCount(void);
 extern u8 lbl_80430558[];
 extern s32 lbl_804303D4[];
 extern void fn_801AED68(void);
@@ -908,7 +908,7 @@ void armPhysicsFadeIn(void) {
  * then start fading back in from black with a short hold (next step 50 ms /
  * 3 frames out) and no completion callback. */
 void fn_80176E4C(void) {
-    fn_80179308();
+    bumpRaceStepCount();
     Sound_start();
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
     *(s32 *)(sFadeState + 0x10) = 0;

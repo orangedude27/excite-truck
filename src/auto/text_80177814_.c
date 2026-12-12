@@ -1418,7 +1418,7 @@ void* fn_80179300(void) {
     #undef sSceneFrameCount
 }
 
-void fn_80179308(void) {
+void bumpRaceStepCount(void) {
     #define gStepCount raceStepCount
     /* Advance the audio subsystem's global step counter by one. */
     gStepCount += 1;
@@ -1427,7 +1427,7 @@ void fn_80179308(void) {
 
 void* fn_80179318(void) {
     /* raceStepCount is the global step counter advanced by the audio update
-     * hooks (fn_80179110 / fn_80179308); return its current value. */
+     * hooks (fn_80179110 / bumpRaceStepCount); return its current value. */
     #define gStepCount raceStepCount
     return (void *)gStepCount;
     #undef gStepCount
