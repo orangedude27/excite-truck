@@ -249,7 +249,7 @@ extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
 extern "C" void fn_80131318();
-extern "C" void fn_802ADFF4(s32, s32);
+extern "C" void startArtAnim(s32, s32);
 extern "C" void pauseArtAnim(s32, s32);
 extern "C" void fn_802AE0B8(s32, s32);
 extern "C" void advanceAnimPlayer(s32);
@@ -434,7 +434,7 @@ typedef struct CrushRoundState8016B964 {
     case 0:
         /* start the round's cue, ask for the jingle that fits the result, and
            for the time-bonus jingle only when there was one to count up */
-        fn_802ADFF4((s32)round->animPlayer, round->animIndex);
+        startArtAnim((s32)round->animPlayer, round->animIndex);
         if (strlen(round->textDA) != 0) {
             Sound8016B964 *sound = round->sound2C;
             if (sound != 0 && sound->active == 0) {

@@ -1079,7 +1079,7 @@ copied:
     return -1;
 }
 #pragma scheduling on
-void fn_802ADFF4(int **manager, int animIndex) {
+void startArtAnim(int **manager, int animIndex) {
 #define CurrentGameTime sCurrentGameTime
     unsigned char *entry = *(unsigned char **)*manager + animIndex * 0x74;
     /* ArtAnimManager::StartAnim: if animation `animIndex` has not started yet,

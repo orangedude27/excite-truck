@@ -535,7 +535,7 @@ void boundedSprintf(void *, int, void *, float); /* extern */
 void buildMessageEntry(void **, int, int, char *, double, ...);
 void hudSetEntryText(void *, const char *, ...);
 int getGradeRank(int);                               /* extern */
-/* fn_802ADFF4/pauseArtAnim/fn_802AE0B8 (ArtAnimManager start/pause/resume) are
+/* startArtAnim/pauseArtAnim/fn_802AE0B8 (ArtAnimManager start/pause/resume) are
    declared where they are used, with their real (manager, cue) signature. */
 void advanceAnimPlayer(void *);                           /* extern */
 unsigned int strlen(const char *); /* extern */
@@ -571,7 +571,7 @@ extern void fn_801CB648(int, int, float);
    start, pause, resume, pause again - asking the round's sounds to play as it
    goes, and the animation player is advanced at the end. */
 /* Refresh every text cell of the crush-mode results overlay (bonus, counting time bonus, caption, totals and grade), drive the round's results animation cue sequence and sounds, then advance the animation player. */ void updateCrushRoundResults(CrushRoundState *round, int totalScore, int bonusScore, int timeBonus, int scale) {
-    extern void fn_802ADFF4(void *, int);  /* ArtAnimManager::StartAnim(manager, cue) */
+    extern void startArtAnim(void *, int);  /* ArtAnimManager::StartAnim(manager, cue) */
     extern void pauseArtAnim(void *, int);  /* ArtAnimManager::PauseAnim(manager, cue) */
     extern void fn_802AE0B8(void *, int);  /* ArtAnimManager::ResumeAnim(manager, cue) */
     extern int lbl_8055A2A0;               /* "%d" */
@@ -728,7 +728,7 @@ extern void fn_801CB648(int, int, float);
         case 4:
             break;
         case 0:
-            fn_802ADFF4(round->animPlayer, round->animIndex);
+            startArtAnim(round->animPlayer, round->animIndex);
             if (strlen(round->textDA) != 0) {
                 sound = round->sound2C;
                 if ((sound != 0) && (sound->active == 0)) {

@@ -565,7 +565,7 @@ extern char *__AXGetStackHead(s32);
 extern f32 getStatCurrentValue(void *);
 extern void fn_8001BB0C(int, s32, s32);
 extern char *getIdentSlotName(int);
-extern void fn_802ADFF4(s32, s32);
+extern void startArtAnim(s32, s32);
 extern void pauseArtAnim(s32, s32);
 extern void advanceAnimPlayer(s32);
 extern f32 lbl_805629E0;
@@ -653,7 +653,7 @@ void fn_801CBD48(void *arg0, void *arg1) {
     }
     switch (*(s32 *)obj) {
     case 0:
-        fn_802ADFF4(*(s32 *)(obj + 8), *(s32 *)(obj + 0x1C));
+        startArtAnim(*(s32 *)(obj + 8), *(s32 *)(obj + 0x1C));
         *(s32 *)obj = 1;
         break;
     case 1: {
