@@ -320,7 +320,7 @@ void fn_8023CC84(char *arg0) {
 extern "C" void fn_80128668(void *);
 /* Deleting destructor for the sound-options panel: install the panel vtable, destroy the owned widget via its virtual destroy(1), clear its pointer, and free the panel when shouldDelete > 0. */
 extern "C" void *deleteSoundOptionsPanel(void *soundOptionsPanel, s32 shouldDelete) {
-    struct VTable_8023D134 {
+    struct WidgetVTable {
         virtual void destroy(s32);
     };
     if (soundOptionsPanel != NULL) {
@@ -328,7 +328,7 @@ extern "C" void *deleteSoundOptionsPanel(void *soundOptionsPanel, s32 shouldDele
         *(void **)soundOptionsPanel = (void *)gSoundOptionsVTable;
         if (ownedWidget != NULL) {
             if (ownedWidget != NULL)
-                ((VTable_8023D134 *)ownedWidget)->destroy(1);
+                ((WidgetVTable *)ownedWidget)->destroy(1);
             *(void **)((u8 *)soundOptionsPanel + 0x38) = NULL;
         }
         if (shouldDelete > 0)
