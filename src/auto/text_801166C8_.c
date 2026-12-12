@@ -332,7 +332,7 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r8;
-    register u32 temp_r10;
+    u32 temp_r10;
     u32 temp_r9_2;
     u32 temp_r0;
     u32 temp_r0_2;
@@ -345,9 +345,10 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     u32 var_r3;
     u32 var_r4;
     u32 var_r7;
+    u32 sep_var_r7;
 
-    temp_r8 = (s32)(((u64)(u32)arg0 * (u32)arg1) >> 32);
     temp_r9 = (u32)arg0 * (u32)arg1;
+    temp_r8 = (s32)(((u64)(u32)arg0 * (u32)arg1) >> 32);
     if ((((u32)arg2 & ((u32)arg2 - 1)) == 0)) {
         temp_r4 = __cntlzw((u32)arg2);
         return ((u32)temp_r8 << (temp_r4 + 1)) | (temp_r9 >> (0x1F - temp_r4));
@@ -369,7 +370,7 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     temp_r0 = var_r4 * temp_r6;
     var_r7 = (var_r7 & 0xFFFF) | (((u32)temp_r8 - temp_r0_2) << 16);
     if (var_r7 < temp_r0) {
-        var_r7 += temp_r10;
+        sep_var_r7 = (var_r7) + (temp_r10); var_r7 = sep_var_r7;
         var_r4 -= 1;
         if ((var_r7 >= temp_r10) && (var_r7 < temp_r0)) {
             var_r7 += temp_r10;
@@ -2492,7 +2493,7 @@ s32 setStreamPause(StreamPlayer *player, s32 pause) {
 extern s32 TRKInitializeMessageBuffers(s32, s32, s32); /* AX message buffers */
 extern void SetVoiceMixMode(s32, s32);
 extern void AXSetVoiceSrcParams(s32, void *);
-extern void fn_80033A34(s32, f32);
+extern void AXSetVoiceTempo(s32, f32);
 extern void AXSetVoiceAdpcmParams(s32, void *);
 extern const f64 lbl_805611C8;
 extern const f64 lbl_805611D0;
@@ -2572,7 +2573,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
         *(volatile u32 *)(scratch.work + 0x28) = 0x43300000;
         loopBuffer = *buffer;
         *(volatile u32 *)(scratch.work + 0x2C) = loopSample;
-        fn_80033A34(loopBuffer, (f32)((*(volatile f64 *)(scratch.work + 0x28) - lbl_805611D0) / lbl_805611C8));
+        AXSetVoiceTempo(loopBuffer, (f32)((*(volatile f64 *)(scratch.work + 0x28) - lbl_805611D0) / lbl_805611C8));
         AXSetVoiceAdpcmParams(*buffer, scratch.work);
         ++buffer;
     }

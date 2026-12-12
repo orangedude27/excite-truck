@@ -1081,7 +1081,7 @@ void voiceMixerUpdate(void) {
     extern void AXSetVoiceSampleAddress(void *, void *);
     extern void AXSetVoiceAdpcmParams(void *, void *);
     extern void AXSetVoiceSrcParams(void *, void *);
-    extern void fn_80033A34(void *, float);
+    extern void AXSetVoiceTempo(void *, float);
     extern void fn_80033C8C(void *, int);
     extern void fn_80033CD8(void *, void *);
     extern int fn_802D9BF0(void);
@@ -1257,7 +1257,7 @@ void voiceMixerUpdate(void) {
                     if (VU8(0x23) != 0) {
                         if (mixed != 0) f1 = 0.0f;
                         else f1 = *(float *)(*(unsigned char **)(v + 0x1C) + 0xA8) * (0.6890625f * VF(0x10));
-                        fn_80033A34(*(void **)(v + 4), f1);
+                        AXSetVoiceTempo(*(void **)(v + 4), f1);
                         memset(&sp8[0], 0, 4);
                         f0 = VF(8);
                         if (1.0f < f0) f0 = 1.0f;

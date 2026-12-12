@@ -121,7 +121,7 @@ extern "C" float CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" float CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" float CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" void AXSetVoiceSrcParams(void *, short *);
-extern "C" void fn_80033A34(void *, float);
+extern "C" void AXSetVoiceTempo(void *, float);
 extern const char lbl_803227EC[];
 extern "C" void detail_RemovePriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
 extern "C" void detail_InsertPriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
@@ -3254,7 +3254,7 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
       v.channel = v.self + v.offset;
       for (v.j = 0; v.j < (*((int *) (v.self + 0x104))); v.j++)
       {
-        fn_80033A34(*((void **) (v.channel + 0xc)), ratio * volume);
+        AXSetVoiceTempo(*((void **) (v.channel + 0xc)), ratio * volume);
         v.channel += 0x10;
       }
 

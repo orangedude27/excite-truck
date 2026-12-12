@@ -261,7 +261,7 @@ extern unsigned int __cvt_fp2unsigned(float);
    in its parameter block's SRC ratio halves, and flag the tempo so the mixer
    re-applies it; the block is shared with the audio thread, so interrupts are
    disabled for the whole update. */
-void fn_80033A34(void *paramBlock, float tempo) {
+void AXSetVoiceTempo(void *paramBlock, float tempo) {
     struct AXPB {
         char header[0x1C];      /* voice state, sample address, ... */
         unsigned int reinit;    /* 0x1C: which parameters to re-apply */
