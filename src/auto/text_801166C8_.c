@@ -2040,18 +2040,18 @@ s32 getVoiceReadPosition(void *voice) {
 
 s32 getVoicePairReadPos(void *voiceState) {
     /* Sample the voice read position until two samples are within 0x400, then derive the adjusted byte offset. */
-    s32 first;
-    s32 current;
-    s32 result;
+    s32 sampleA;
+    s32 offset;
+    s32 sampleC;
     do {
-        first = getVoiceReadPosition(*(void **)voiceState);
+        sampleA = getVoiceReadPosition(*(void **)voiceState);
         getVoiceReadPosition(*(void **)voiceState);
-        result = getVoiceReadPosition(*(void **)voiceState);
-    } while ((u32)(result - first) >= 0x400);
-    current = result * 2 - *(s32 *)((u8 *)voiceState + 0x10);
+        sampleC = getVoiceReadPosition(*(void **)voiceState);
+    } while ((u32)(sampleC - sampleA) >= 0x400);
+    offset = sampleC * 2 - *(s32 *)((u8 *)voiceState + 0x10);
     if (*(s32 *)((u8 *)voiceState + 4) != 0)
-        current *= 2;
-    return current;
+        offset *= 2;
+    return offset;
 }
 
 /* Start the voice pair and record the initial read position/time in its owning
