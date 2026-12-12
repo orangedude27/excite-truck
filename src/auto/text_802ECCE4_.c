@@ -10,7 +10,7 @@
 /* Movie play records (src/game/video.c is the movie player they drive).
  * A record is 0x44 bytes: char name[0x40] holding the movie's file name without
  * extension, then the movie handle openBinkMovie opened for that name at +0x40.
- * fn_802ECE48 builds 0x48-byte "single_movie_info" nodes: the same record plus a
+ * playSingleMovie builds 0x48-byte "single_movie_info" nodes: the same record plus a
  * next pointer at +0x44, chained into sSingleMovieInfoList. */
 typedef struct MoviePlayInfo {
     char name[0x40]; /* 0x00 movie file name, without its extension */
@@ -19,7 +19,7 @@ typedef struct MoviePlayInfo {
 
 /* One entry of the "single_movie_info" list: the movie record plus the link into
  * that list, whose head sSingleMovieInfoList answers every movie request with.
- * fn_802ECE48 pushes an entry, fn_802ECDF4 pops the head again. */
+ * playSingleMovie pushes an entry, fn_802ECDF4 pops the head again. */
 typedef struct SingleMovieInfo {
     MoviePlayInfo info;           /* 0x00 the movie's name and its opened handle */
     struct SingleMovieInfo *next; /* 0x44 the entry this one pushes off the head */
@@ -37,13 +37,13 @@ extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted
 #pragma dont_inline copyMovieBaseName
 #pragma dont_inline initMovieRecord
 #pragma dont_inline fn_802ECDF4
-#pragma dont_inline fn_802ECE48
+#pragma dont_inline playSingleMovie
 #pragma dont_inline retireSingleMovie
 #pragma dont_inline fn_802ECF04
 extern void copyMovieBaseName(char *, void *, s32);
 extern s32 stricmp(const char *, const char *);
 extern s32 isSingleMovieMode(void);
-// fn_802ECE48 declared at its definition below
+// playSingleMovie declared at its definition below
 extern s32 fn_802ECDF4(void);
 // retireSingleMovie declared at its definition below
 extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none was asked for */
@@ -100,7 +100,7 @@ s32 fn_802ECDF4(void) {
 }
 
 #pragma dont_inline on
-s32 fn_802ECE48(char *movieName) {
+s32 playSingleMovie(char *movieName) {
     /* Play one movie by itself: make a node for it and put it at the head of the
      * single-movie list sSingleMovieInfoList, whose head record answers every movie request
      * (movieOpen hands that record out instead of opening one, and movieMatchesName
@@ -130,7 +130,7 @@ s32 retireSingleMovie(void) {
 /* Stop the current single movie, then play the "uisingle" movie on its own. */
 void playUiSingleMovie(void) {
     retireSingleMovie();
-    fn_802ECE48(lbl_8055D300);
+    playSingleMovie(lbl_8055D300);
 }
 
 s32 isSingleMovieMode(void) {
@@ -140,10 +140,10 @@ s32 isSingleMovieMode(void) {
     return (s32)(bits >> 31);
 }
 
-/* Tail-call forward to fn_802ECE48: enqueue movieName as the head of the
+/* Tail-call forward to playSingleMovie: enqueue movieName as the head of the
    single-movie list, passing its success/failure result straight back. */
 void fn_802ECF00(char *movieName) {
-    fn_802ECE48(movieName);
+    playSingleMovie(movieName);
 }
 
 #pragma dont_inline on
@@ -159,7 +159,7 @@ s32 fn_802ECF04(void) {
 /* Open a movie and keep it for the caller: allocate a MoviePlayInfo record (heap
  * tag "MoviePlayInfo") for the movie file `movieName`, resolve it through
  * initMovieRecord (which opens "<name>.bik" with @p mode) and return the record, or
- * NULL when the movie could not be opened. Unlike fn_802ECE48 the record is not
+ * NULL when the movie could not be opened. Unlike playSingleMovie the record is not
  * chained into the movie list, so the caller owns it (movieDestroy destroys it).
  * While one "single_movie_info" record stands in for every movie, that record
  * answers for every name and nothing is allocated. */
