@@ -15,7 +15,7 @@ extern void releaseFontBlock(int);
 extern void fn_80128668(void *);
 extern int sUIObjectsVtable;
 __declspec(section ".data") extern int sUIObjectsVtable;
-extern char lbl_80344D88[];
+extern char sUIObjectsImplTag[];
 extern void *operatorNew(int, void *);
 extern char sTextClassName[];
 __declspec(section ".sdata") extern char sTextClassName[];
@@ -33,7 +33,7 @@ extern int loadFontTexture(void *); /* gText: font handle for a font name (used 
  * The block is tagged "UIObjects_impl"; callers keep what it returns. */
 void *createUIObjects(void) {
 #define Allocate operatorNew            /* size, tag -> new block named for the tag */
-#define sUIObjectsImplName lbl_80344D88 /* "UIObjects_impl" */
+#define sUIObjectsImplName sUIObjectsImplTag /* "UIObjects_impl" */
 #define UIObjectsVTable sUIObjectsVtable    /* this class's vtable */
     struct UIObjects {
         void *vtable;                   /* +0x000 */
