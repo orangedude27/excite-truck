@@ -734,15 +734,15 @@ extern char carInfoAllocTag[];
 extern void carSnapshotNoOpConstructor(void);
 extern void initCarSnapshotPool(int);
 /* Allocates and initializes the global object pool at sCarSnapshotPool for getRealCarRecordCount() entries of 0x160 bytes each, constructing elements with carSnapshotNoOpConstructor and zeroing the storage. */
-void initCarSnapshotPool(int arg0) {
-    int count = getRealCarRecordCount();
-    int size = count * 0x160;
-    int memory = operatorNewArray(size + 0x10, carInfoAllocTag, size);
-    *(void **)sCarSnapshotPool = (void *)constructNewArray(memory, carSnapshotNoOpConstructor, 0, 0x160, count);
-    count = getRealCarRecordCount();
-    *(int *)(sCarSnapshotPool + 4) = count;
+/* Allocates the global car snapshot pool (base at sCarSnapshotPool) for getRealCarRecordCount() 0x160-byte records, then stores the record count, clears the dirty flag byte and zeroes the storage. */ void initCarSnapshotPool(int initOptions) {
+    int carCount = getRealCarRecordCount();
+    int poolBytes = carCount * 0x160;
+    int storage = operatorNewArray(poolBytes + 0x10, carInfoAllocTag, poolBytes);
+    *(void **)sCarSnapshotPool = (void *)constructNewArray(storage, carSnapshotNoOpConstructor, 0, 0x160, carCount);
+    carCount = getRealCarRecordCount();
+    *(int *)(sCarSnapshotPool + 4) = carCount;
     sCarSnapshotPool[8] = 0;
-    memset(*(void **)sCarSnapshotPool, 0, count * 0x160);
+    memset(*(void **)sCarSnapshotPool, 0, carCount * 0x160);
 }
 
 /* No-op element-constructor callback for constructNewArray: initCarSnapshotPool passes it
