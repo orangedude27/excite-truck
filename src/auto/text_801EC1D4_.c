@@ -49,7 +49,7 @@ void drawVehiclesForPass(long, long);
 long GetPlayerCarIndex(long);
 long fn_801E89C8(long);
 float fn_802C99E8(void *, float);
-void fn_801ED718(void *);
+void drawVehicleInteriorView(void *);
 void fn_801ECC70(void *);
 float GetWheelTireRadius(long);
 long fn_80201018(long, void *, long);
@@ -928,14 +928,14 @@ void fn_801ED694(long renderObj) {
 
 /* If this vehicle is the active camera target and the interior view flag is set,
    applies the vehicle's draw scale (+0x2CC), renders the interior parts via
-   fn_801ED718, and restores the previous draw scale. */
+   drawVehicleInteriorView, and restores the previous draw scale. */
 void drawPlayerInteriorView(void *vehicleRender) {
     void *owner;
     if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1) &&
         fn_801E89C8(-1) != 0) {
         owner = *(void **)((char *)vehicleRender + 0x3C);
         lbl_80488668[2] = fn_802C99E8(owner, *(float *)((char *)owner + 0x2CC));
-        fn_802C99E8(((void *(*)(void *))fn_801ED718)(vehicleRender), lbl_80488668[2]);
+        fn_802C99E8(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), lbl_80488668[2]);
     }
 }
 
@@ -963,7 +963,7 @@ struct DPair_1ED718 {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801ED718(void *arg0)
+void drawVehicleInteriorView(void *arg0)
 {
   char *o = (char *) arg0;
   struct Vec3_1ED718 big[23];
