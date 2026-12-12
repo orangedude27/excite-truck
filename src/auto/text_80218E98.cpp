@@ -6075,7 +6075,7 @@ extern "C" RET_802223C4 fn_802223C4(void *self, s32 shouldDelete) {
     /* Grid-menu widget destructor (its vtable is lbl_8033F90C, built by fn_80222340):
      * reinstall the vtable, destroy the owned column list at +0x244, run the UI
      * widget base destructor and free the object when the delete flag is positive.
-     * The intended name is destroyGridMenuWidget (matches confirmGridMenuSelection);
+     * The intended name is the grid-menu widget destructor (matches confirmGridMenuSelection);
      * the rename is build-blocked: src/game/iy_nw4r_snd.cpp (unconfigured leftover)
      * still calls fn_802223C4, so rename_symbol fails with ninja "unknown target
      * build/REXE01/src/game/iy_nw4r_snd.o". */
