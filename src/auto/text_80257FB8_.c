@@ -8,7 +8,7 @@ extern int countChallengeElements(void);
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-int findTutorialContestIndex(void) {
+/* Return the tutorial contest index at which the running total of "challenge" elements reaches the configured tutorial level, or 0 if it never does. */ int findTutorialContestIndex(void) {
     /* Return the tutorial contest index at which the running total of "challenge"
      * elements reaches the configured tutorial level, or 0 if it never does. */
     int tutorialLevel = getTutorialLevel();
