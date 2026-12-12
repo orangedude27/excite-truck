@@ -599,7 +599,7 @@ extern void StreamBegin(void);
 extern void fn_802E46B0(void);
 extern void initBgTasks(void);
 extern void initNandSaveSubsystem(void);
-extern void fn_80127538(void);
+extern void profilerInit(void);
 extern void fn_80129790(void);
 extern void Spu_Init(void);
 extern void initStrmBank(void);
@@ -656,7 +656,7 @@ int KERNEL_Init(void) {
     fn_802E46B0();
     initBgTasks();
     initNandSaveSubsystem();
-    fn_80127538();
+    profilerInit();
     fn_80129790();
     Spu_Init();
     initStrmBank();

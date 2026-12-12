@@ -75,7 +75,7 @@ s32 fn_801274C8(void) {
     return (s32)p;
 }
 #pragma scheduling invalid_target
-s32 fn_80127538(void) {
+s32 profilerInit(void) {
     /* Initialize the profiler / background-task subsystem: clear the profiling
      * data regions, sample the initial time, register Profiler_Update as the
      * "ProfUpdate" background task, zero the time counters, return success. */
