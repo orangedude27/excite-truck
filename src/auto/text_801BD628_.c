@@ -15,7 +15,7 @@ __declspec(section ".sdata") extern char aListTag[];
 extern float lbl_80562848;
 extern int csRecords;
 extern int ccRecords;
-extern int massRecords, vehicleSlotIndex, lbl_8055E790, aFlags, cxBuffer;
+extern int massRecords, vehicleSlotIndex, vehicleSlotCapacity, aFlags, cxBuffer;
 extern int freeNewArrayBlock(int);
 
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
@@ -47,21 +47,21 @@ void initializeVehiclePools(int vehicleCount) {
     int slotCount;
     void *block;
 
-    lbl_8055E790 = vehicleCount; /* poolCapacity */
+    vehicleSlotCapacity = vehicleCount; /* poolCapacity */
     vehicleSlotIndex = 0; /* poolIndex */
     /* The mass/cs/cc records are built element by element inside a raw block; the
      * allocator header sits 0x10 below the data the pool points at. */
     block = operatorNewArray(vehicleCount * 0xB0 + 0x10, massListTag);
     massRecords = (int)constructNewArray(block, massListElementCtor, 0, 0xB0, vehicleCount); /* massList */
-    slotCount = lbl_8055E790;
+    slotCount = vehicleSlotCapacity;
     block = operatorNewArray(slotCount * 0x1F0 + 0x10, csListTag);
     csRecords = (int)constructNewArray(block, csListElementCtor, 0, 0x1F0, slotCount); /* csList */
-    slotCount = lbl_8055E790;
+    slotCount = vehicleSlotCapacity;
     block = operatorNewArray(slotCount * 0x190 + 0x10, ccListTag);
     ccRecords = (int)constructNewArray(block, ccListElementCtor, 0, 0x190, slotCount); /* ccList */
     /* The cx and a lists are plain buffers, no per-element construction. */
-    cxBuffer = (int)operatorNewArray(lbl_8055E790 * 0x14, cxListTag); /* cxList */
-    aFlags = (int)operatorNewArray(lbl_8055E790, aListTag); /* aList */
+    cxBuffer = (int)operatorNewArray(vehicleSlotCapacity * 0x14, cxListTag); /* cxList */
+    aFlags = (int)operatorNewArray(vehicleSlotCapacity, aListTag); /* aList */
     vehiclePoolsReady = 1;
 }
 #pragma pop
@@ -98,7 +98,7 @@ void destroyVehiclePools(void) {
     freeNewArrayBlock(aFlags); /* aList */
     massRecords = 0; /* massList */
     vehicleSlotIndex = 0; /* poolIndex */
-    lbl_8055E790 = 0; /* poolCapacity */
+    vehicleSlotCapacity = 0; /* poolCapacity */
 }
 
 extern void *memset(void *, int, unsigned long);
@@ -880,7 +880,7 @@ extern int ccRecords;
 extern int cxBuffer;
 extern int vehicleSlotIndex;
 extern int vehicleSlotIndex;
-extern int lbl_8055E790;
+extern int vehicleSlotCapacity;
 extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
