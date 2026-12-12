@@ -3279,20 +3279,19 @@ struct ResourceStream {
 }
 
 extern "C" void destroyResourceStream(void *object) {
-    /* Release two child resource handles stored at offsets +8 and +0x18 of the
-     * object (cancel/reset each if non-null, then clear), free the object's
-     * owned buffer at +4, and delete the object. */
-    u8 *slot;
+    /* Delete a ResourceStream: cancel and release the async read of each of the
+       two prefetch slots, free the shared read-ahead buffer, then free the object. */
+    ResourceStream *stream = (ResourceStream *)object;
     s32 index;
-    struct OwnedBuffer { s32 _pad; s32 buffer; };
-    for (index = 0, slot = (u8 *)object + 4; index < 2; index++, slot += 0x10) {
-        if (*(s32 *)(slot + 4)) {
-            fn_8012C90C((void *)*(s32 *)(slot + 4));
-            loadPoolReleaseObject((void *)*(s32 *)(slot + 4));
-            *(s32 *)(slot + 4) = 0;
+    for (index = 0; index < STREAM_SLOT_COUNT; index++) {
+        ResourceStreamEntry *entry = &stream->entries[index];
+        if (entry->request) {
+            fn_8012C90C(entry->request);
+            loadPoolReleaseObject(entry->request);
+            entry->request = 0;
         }
     }
-    freeNewArrayBlock(((struct OwnedBuffer *)object)->buffer);
+    freeNewArrayBlock(stream->entries[0].buffer);
     fn_80128668(object);
 }
 
