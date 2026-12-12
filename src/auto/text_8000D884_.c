@@ -324,22 +324,17 @@ extern void boundedSprintf(char *, int, const char *, ...);
 #pragma use_lmw_stmw reset
 void notifyIdentCallbacks(int event) {
     /* Notify every registered callback of event, passing the current context
-       (*identSlots) and the event id. Callbacks are in identCallbackTable. */
-#define callbackTable identCallbackTable
-#define callbackCount identCallbackCount
-#define currentContextPtr identSlots
+       (*identSlots) and the event id. */
     unsigned int *entry;
     int i;
+
     i = 0;
-    entry = callbackTable;
-    while (i < callbackCount) {
-        ((void (*)(int, int))*entry)(*currentContextPtr, event);
+    entry = identCallbackTable;
+    while (i < identCallbackCount) {
+        ((void (*)(int, int))*entry)(*identSlots, event);
         entry++;
         i++;
     }
-#undef callbackTable
-#undef callbackCount
-#undef currentContextPtr
 }
 
 #pragma scheduling on
