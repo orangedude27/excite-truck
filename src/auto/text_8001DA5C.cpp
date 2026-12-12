@@ -68,7 +68,7 @@ extern "C" s32 GetRacerCount(void);
 extern "C" void fn_80232928(s32);
 extern "C" void fn_80232930(void);
 
-extern char lbl_802FDB68[], lbl_802FDC70[];
+extern char lbl_802FDB68[], overheatOverlayVTable[];
 extern f32 lbl_80560478;
 extern char lbl_802FDC84[], lbl_802FDC5C[], lbl_802FDC48[], lbl_802FDC34[];
 extern "C" int lbl_802FDC98[];
@@ -165,7 +165,7 @@ extern "C" void fn_8001DB54(void) {
     object = operatorNew(0x38, base + 0x78);
     if (object != 0) {
         f32 initial_value = lbl_80560478;
-        *(void**)object = lbl_802FDC70;
+        *(void**)object = overheatOverlayVTable;
         setFloatField((f32*)((u8*)object + 0x28), initial_value);
         setFloatField((f32*)((u8*)object + 0x30), lbl_80560464);
         *(void**)((u8*)object + 0x24) = createSoundObject(base + 0x88, 1);
@@ -531,11 +531,11 @@ extern "C" void fn_8001E544(void* overlay) {
     ((f32*)overlay)[24] = zeroValue;
 }
 #pragma scheduling on
-extern char lbl_802FDC70[];
+extern char overheatOverlayVTable[];
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void* destroyOverheatOverlay(void* object, s32 deleteFlag) {
-    /* Destroys the owned object at +0x24, resets the vtable to lbl_802FDC70, and optionally frees this object. */
+    /* Destroys the owned object at +0x24, resets the vtable to overheatOverlayVTable, and optionally frees this object. */
     class Entry {
     public:
         virtual void destroy(s32);
@@ -544,7 +544,7 @@ extern "C" void* destroyOverheatOverlay(void* object, s32 deleteFlag) {
 
     if (object != 0) {
         owned = *(void**)((u8*)object + 0x24);
-        *(void**)object = (void*)lbl_802FDC70;
+        *(void**)object = (void*)overheatOverlayVTable;
         if (owned != 0) {
             if (owned != 0)
                 ((Entry*)owned)->destroy(1);
