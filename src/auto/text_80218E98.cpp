@@ -1936,15 +1936,15 @@ extern "C" void updateAnimWidgetClock(AnimClock_8021AE18 *clock) {
     }
 }
 #pragma pop
-extern "C" void *constructFloatSliderWidget(void *obj, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, f32 x, f32 y) {
-    constructAnimatedImageWidget(obj, a1, a2, a6, a4);
-    *(s32 *)((u8 *)obj + 0x254) = a3;
-    *(void **)obj = sFloatSliderWidgetVtable;
-    *(f32 *)((u8 *)obj + 0x258) = x;
-    *(f32 *)((u8 *)obj + 0x25C) = y;
-    *(s32 *)((u8 *)obj + 0x260) = a4;
-    *(s32 *)((u8 *)obj + 0x264) = a5;
-    return obj;
+/* Construct a float range-slider widget: build the animated image base, install this class' vtable, then bind the watched value (+0x254), the range bounds (+0x258/+0x25C), the segment count (+0x260) and the step scale (+0x264). */ extern "C" void *constructFloatSliderWidget(void *widget, s32 left, s32 top, s32 valuePtr, s32 segmentCount, s32 stepScale, s32 imageId, f32 rangeMin, f32 rangeMax) {
+    constructAnimatedImageWidget(widget, left, top, imageId, segmentCount);
+    *(s32 *)((u8 *)widget + 0x254) = valuePtr;
+    *(void **)widget = sFloatSliderWidgetVtable;
+    *(f32 *)((u8 *)widget + 0x258) = rangeMin;
+    *(f32 *)((u8 *)widget + 0x25C) = rangeMax;
+    *(s32 *)((u8 *)widget + 0x260) = segmentCount;
+    *(s32 *)((u8 *)widget + 0x264) = stepScale;
+    return widget;
 }
 #pragma dont_inline reset
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021AF9C(void *self, int shouldDelete) {
