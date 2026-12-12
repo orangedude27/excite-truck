@@ -6108,7 +6108,7 @@ extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
 }
 
 /* Constructs a derived UI widget: initializes the base widget via constructWidget with position (x, y), size (width, height), and id, installs vtable derivedWidgetVtable, and initializes derived fields at +0x254..+0x25C. */
-extern "C" void *constructDerivedWidget(void *self, s32 value25C, s32 x, s32 y,
+/* Construct a derived UI widget: initialize the base via constructWidget, install derivedWidgetVtable, store the extra fields at +0x254..+0x25C and clear the two bytes below them. */ extern "C" void *constructDerivedWidget(void *self, s32 value25C, s32 x, s32 y,
                              s32 width, s32 height, s32 id, s32 value258,
                              u8 flag256, u8 flag257) {
     constructWidget(self, x, y, 0, width, height, id);
