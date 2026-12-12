@@ -23,9 +23,8 @@ extern char lbl_8041D4F0[];       /* global-object registry node for the char in
 extern char lbl_8041D4FC[];       /* global-object registry node for the wchar_t instance */
 extern void __register_global_object(void *, void (*)(void), void *);
 
-/* The name can't be replaced with initTagProcessorGlobals: the unconfigured leftover unit
- * src/auto/text_801076D0.cpp still mentions fn_80116644, so renaming breaks ninja with a
- * missing build rule for text_801076D0.o. */
+/* TODO(readability): give this function a descriptive name once the app excludes the
+ * unconfigured leftover unit src/auto/text_801076D0.cpp from rename rebuilds. */
 void fn_80116644(void) {
     /* Lazily construct and register the global TagProcessorBase singletons. */
     if ((s8)gTagProcessorCharReady == 0) {
