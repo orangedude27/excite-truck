@@ -280,7 +280,7 @@ void fn_801D4908(void) {
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char gTextDisplayBuffer[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, lbl_80562AE4, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, sHalfFloat, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma scheduling 603
@@ -298,7 +298,7 @@ void fn_801D490C(void) {
     right = x + width;
     if (limit < right) {
         float alpha = f32One;
-        if (width > lbl_80562AE4) {
+        if (width > sHalfFloat) {
             t = limit - x;
             if (t < lbl_80562AE8) {
                 t = t / ((lbl_80562AE8 + x) - x);
@@ -1697,7 +1697,7 @@ struct Dummy6320 {
 extern "C" int fn_801D6320(void *out, void *object) {
     extern char lbl_80338460;
     extern char sLengthKey, sDelayKey, lbl_8055ACC0, lbl_8055ACC8;
-    extern float f32Zero, lbl_80562AE4, lbl_80562B0C;
+    extern float f32Zero, sHalfFloat, lbl_80562B0C;
     extern int fn_801399FC(void);
     extern void fn_802E30C8(const char *, const char *);
     char *messages = &lbl_80338460;
@@ -1714,7 +1714,7 @@ extern "C" int fn_801D6320(void *out, void *object) {
         *(int *)((char *)out + 8) = (int)(lbl_80562B0C * o->getFloatArg(&sDelayKey, threshold));
     }
     if (o->getBool(&lbl_8055ACC0) == 0) { LOG(messages + 0x2A4); return 0; }
-    b = o->getFloatArg(&lbl_8055ACC0, lbl_80562AE4);
+    b = o->getFloatArg(&lbl_8055ACC0, sHalfFloat);
     *(float *)((char *)out + 0x10) = b;
     if (b < (double)f32Zero) { LOG(messages + 0x2E8, (float)b); return 0; }
     *(int *)((char *)out + 0x14) = 0;
@@ -4130,9 +4130,9 @@ void fn_801D8C18(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
-extern float lbl_80562AE4;
+extern float sHalfFloat;
 extern void fn_801E1F78(void);
-extern float lbl_80562AE4; /* 0.5f: the round-to-nearest offset */
+extern float sHalfFloat; /* 0.5f: the round-to-nearest offset */
 extern void fn_801E1F78(void); /* sets gForceWeather */
 #pragma scheduling invalid_target
 /* Lightning_ASE level watcher: divide value by the step size kept at +0x14,
@@ -4145,9 +4145,9 @@ void updateLightningLevel(void *lightning, float value) {
     float rounded;
     int level;
     if (quotient < 0.0f) {
-        rounded = quotient - lbl_80562AE4;
+        rounded = quotient - sHalfFloat;
     } else {
-        rounded = lbl_80562AE4 + quotient;
+        rounded = sHalfFloat + quotient;
     }
     level = (int)rounded;
     if (level != *(int *)((char *)lightning + 0x18)) { /* cached level */
