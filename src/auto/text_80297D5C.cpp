@@ -1052,16 +1052,16 @@ extern "C" void updateEffectDrawFades(void *arg0)
   }
 }
 #pragma scheduling on
-extern "C" void drawEffectSlots(void *arg0) {
+/* Draw the effect-draw object's four 0x40-byte slots: bind its texture slot (+0x100), draw every slot whose state (+0x34) is set, then end the mesh pass and restore draw state. */ extern "C" void drawEffectSlots(void *effects) {
     /* Bind draw state for arg0+0x100, then (if draw-list mode 0x14 is active) draw each of the 4
        0x40-byte slots whose +0x34 value is set, finalize drawing, and tear down draw state. */
-    DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0x100));
+    DrawList_ResetAndBeginMode2(*(int *)((char *)effects + 0x100));
     if (beginDrawListPass(0x14) != 0) {
-        void *slotPtr = arg0;
+        void *slot = effects;
         int slotIndex = 0;
         do {
-            if (*(int *)((char *)slotPtr + 0x34) != 0) drawEffectSlotElements(arg0, slotIndex);
-            slotPtr = (char *)slotPtr + 0x40;
+            if (*(int *)((char *)slot + 0x34) != 0) drawEffectSlotElements(effects, slotIndex);
+            slot = (char *)slot + 0x40;
             slotIndex++;
         } while (slotIndex < 4);
         DrawList_endMeshPass();
