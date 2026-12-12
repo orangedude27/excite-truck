@@ -1054,7 +1054,7 @@ extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 #pragma push
 #pragma scheduling invalid_target
 /* Draws the localized "UIOptions:SFXVOLUME" option label using the widget's layout fields (+0x04..+0x10) and selection state (+0x18). */
-void fn_8023B0BC(void *widget) {
+void drawSfxVolumeCaption(void *widget) {
     s32 param5;
     s32 height;
     s32 y;
