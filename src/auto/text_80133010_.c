@@ -111,7 +111,7 @@ extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
 extern const char lbl_8032B8B0[];
 extern int reloadCallbackSlots[];
-extern const char lbl_8032B8D0[];
+extern const char optCallbackNeverRemovedMsg[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
 extern int setFloatOption(int, int, float);
@@ -167,13 +167,13 @@ void fn_801330E8(int section) {
 void shutdownOptionsTable(void) {
     /* Shut down the options table: warn about any of the 8 reload-callback
      * slots in reloadCallbackSlots ({name, callback}) that were never removed
-     * ("opt: callback %s (%x) was never removed", lbl_8032B8D0), then free and
+     * ("opt: callback %s (%x) was never removed", optCallbackNeverRemovedMsg), then free and
      * clear the OptionTable at optionsTable. */
     int *callbackSlot = &reloadCallbackSlots[0];
     int slotIndex;
     for (slotIndex = 0; slotIndex < 8; slotIndex++) {
         if (callbackSlot[1] != 0)
-            Abend_Panic(lbl_8032B8D0, callbackSlot[0], callbackSlot[1]);
+            Abend_Panic(optCallbackNeverRemovedMsg, callbackSlot[0], callbackSlot[1]);
         callbackSlot += 2;
     }
     fn_80128668(optionsTable);
@@ -851,7 +851,7 @@ extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
 extern const char lbl_8032B8B0[];
 extern int reloadCallbackSlots[];
-extern const char lbl_8032B8D0[];
+extern const char optCallbackNeverRemovedMsg[];
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
 extern int setFloatOption(int, int, float);
