@@ -92,7 +92,7 @@ int fn_8000AD24(void) { return 0; }
 
 /* Returns 0 for game modes that should not save/restore state on dispatch
  * (entries 0, 1, and 0x12 in the 0x14-byte mode table at gGameModeTable), 1 otherwise. */
-int fn_8000AD2C(void) {
+int activeModeNeedsStateSave(void) {
     int index = ((char *)sActiveGameState - gGameModeTable) / 0x14;
     switch (index) {
     case 0:
@@ -382,11 +382,11 @@ void fn_8000B150(void *arg0) {
         entry += 0x14;
     }
 }
-/* Call the current handler at sActiveGameState, saving and restoring state via fn_80231504 when fn_8000AD2C indicates it is needed. */
+/* Call the current handler at sActiveGameState, saving and restoring state via fn_80231504 when activeModeNeedsStateSave indicates it is needed. */
 int dispatchActiveGameState(void *unused) {
     extern int fn_80231504(int);
     if (*(void **)sActiveGameState != 0) {
-        if (((int (*)(void))fn_8000AD2C)() != 0) {
+        if (((int (*)(void))activeModeNeedsStateSave)() != 0) {
             int savedState = fn_80231504(0);
             ((int (*)())*(void **)sActiveGameState)(savedState, sActiveGameState);
             return fn_80231504(savedState);
