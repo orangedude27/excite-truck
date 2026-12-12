@@ -2636,7 +2636,6 @@ increment:
     return -1;
 }
 
-#pragma scheduling reset
 #pragma cplusplus on
 extern "C" int getCurrentIdentSlot(void);
 extern "C" int statValueIsSet(void *);
