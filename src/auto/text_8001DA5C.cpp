@@ -534,25 +534,25 @@ extern "C" void fn_8001E544(void* overlay) {
 extern char overheatOverlayVTable[];
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void* destroyOverheatOverlay(void* object, s32 deleteFlag) {
+/* Deleting destructor of the OVERHEAT HUD overlay (vtable slot +0x08): re-installs the base vtable overheatOverlayVTable, destroys the owned sound object at +0x24 with delete flag 1, and frees the overlay itself when deleteFlag > 0. */ extern "C" void* destroyOverheatOverlay(void* overlay, s32 deletingFlag) {
     /* Destroys the owned object at +0x24, resets the vtable to overheatOverlayVTable, and optionally frees this object. */
     class Entry {
     public:
         virtual void destroy(s32);
     };
-    void* owned;
+    void* soundObject;
 
-    if (object != 0) {
-        owned = *(void**)((u8*)object + 0x24);
-        *(void**)object = (void*)overheatOverlayVTable;
-        if (owned != 0) {
-            if (owned != 0)
-                ((Entry*)owned)->destroy(1);
+    if (overlay != 0) {
+        soundObject = *(void**)((u8*)overlay + 0x24);
+        *(void**)overlay = (void*)overheatOverlayVTable;
+        if (soundObject != 0) {
+            if (soundObject != 0)
+                ((Entry*)soundObject)->destroy(1);
         }
-        if (deleteFlag > 0)
-            ((s32 (*)(void*))fn_80128668)(object);
+        if (deletingFlag > 0)
+            ((s32 (*)(void*))fn_80128668)(overlay);
     }
-    return object;
+    return overlay;
 }
 
 extern "C" s32 __AXGetStackHead(s32, s32);
