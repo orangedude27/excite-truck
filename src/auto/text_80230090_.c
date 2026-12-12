@@ -528,7 +528,7 @@ float fn_80230DF4(float a, float b) {
 /* Compute a mirrored [0,1] time phase: clamp the period to a small minimum,
  * return the elapsed-period count directly for the first half, and delegate to
  * the wrap-around calculation for the second half. */
-float fn_80230E54(float currentTime, float period) {
+float computeMirroredPhase(float currentTime, float period) {
 #define kMinPeriod lbl_80563660
 #define kHalf lbl_8056365C
 #define sTimeBase lbl_8055F030
@@ -560,7 +560,7 @@ void updateUiAnimationClock(s32 useTickTime) {
 }
 #pragma dont_inline on
 float getUiAnimPhase(long mode) {
-    /* Compute a time-based value using tick count (mode 1) or the current time source, clamped by fn_80230E54. */
+    /* Compute a time-based value using tick count (mode 1) or the current time source, clamped by computeMirroredPhase. */
     if (!lbl_8055B998) {
         return lbl_80563610;
     }
@@ -568,15 +568,15 @@ float getUiAnimPhase(long mode) {
     if (mode == 1) {
         s32 ticks = KERNEL_GetTimeMs();
         f32 tickValue = ticks;
-        return fn_80230E54(tickValue / lbl_80563640, lbl_80563648);
+        return computeMirroredPhase(tickValue / lbl_80563640, lbl_80563648);
     }
 
-    return fn_80230E54(getActiveTimeSeconds(), lbl_80563648);
+    return computeMirroredPhase(getActiveTimeSeconds(), lbl_80563648);
 }
 #pragma dont_inline reset
 extern f32 lbl_80563610, lbl_80563640, lbl_80563648;
 extern u32 screenWidthPx, screenHeightPx;
-float fn_80230E54(float, float);
+float computeMirroredPhase(float, float);
 /* Reset a selected-item color field to the default highlight color 0xFFFFCA44
    (called by computeHighlightPulse). */
 void fn_80230F6C(s32 *color) { *color = -0x35BC; }
