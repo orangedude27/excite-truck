@@ -114,15 +114,14 @@ s16 fn_801EAC3C(void* seqHeap) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Initialize a SeqHeap object: run base init, install the SeqHeap vtable, allocate its heap buffer, bind the associated sequence id, and return the object. */
+/* PSSystem::SeqHeap constructor: run base init, install the SeqHeap vtable,
+ * allocate the heap buffer of heapSize bytes, bind sequenceId, return the object. */
 void* seqHeapInit(void* object, s32 sequenceId, s32 heapSize) {
-#define SeqHeapVTable gSeqHeapVTable
     fn_801EAB2C(object);
-    *(u32*)object = (u32)SeqHeapVTable;
+    *(u32*)object = (u32)gSeqHeapVTable;
     *(s32*)((u8*)object + 0x3C) = mrModelCreateFromPath(heapSize, 0, 0);
     fn_801EAB80(object, sequenceId);
     return object;
-#undef SeqHeapVTable
 }
 #pragma scheduling on
 #pragma dont_inline off
