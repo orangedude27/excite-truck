@@ -388,20 +388,20 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
 #pragma cplusplus reset
 
 /* Find a loaded car resource by name, incrementing its refcount; load/create it if missing. */
-void* acquireCarResource(s32 name, s32 arg1) {
-    CarResourceNode* node = gCarResourceList;
+void* acquireCarResource(s32 name, s32 loadArg) {
+    CarResourceNode* resource = gCarResourceList;
 
-    while (node != NULL) {
-        if (stricmp(node->name, (char*)name) == 0) {
-            node->count = node->count + 1;
+    while (resource != NULL) {
+        if (stricmp(resource->name, (char*)name) == 0) {
+            resource->count = resource->count + 1;
             break;
         }
-        node = node->next;
+        resource = resource->next;
     }
-    if (node == NULL) {
-        node = loadCarResource(name, arg1);
+    if (resource == NULL) {
+        resource = loadCarResource(name, loadArg);
     }
-    return node;
+    return resource;
 }
 
 void releaseValueFile(void*);
