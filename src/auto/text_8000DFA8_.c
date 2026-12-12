@@ -2077,7 +2077,7 @@ f32 fn_80011EC8(s32 regionId) {
     return lbl_80350ED8[regionId * 5];
 }
 
-__declspec(section ".sdata") extern char lbl_80558ACC[];
+__declspec(section ".sdata") extern char sDigitCharFormat[];
 extern int sprintf(char *, const char *, ...);
 #pragma push
 #pragma processor 750
@@ -2092,7 +2092,7 @@ f32 measureMaxDigitWidth(void) {
     s32 digit = 0;
 
     do {
-        sprintf(digitText, lbl_80558ACC, (char)(digit + 0x30));
+        sprintf(digitText, sDigitCharFormat, (char)(digit + 0x30));
         glyphWidth = widthScale * ((f32 (*)(s32, char *, f32))getTextWidth)(
             gDefaultUiFont, digitText, gFloatOne);
         if (glyphWidth > maxWidth) {
