@@ -486,7 +486,7 @@ extern "C" void *createTrailerCar(void) {
    memory is freed too. */
 #pragma scheduling invalid_target
 #pragma cplusplus off
-void *fn_801B9274(struct TrlrCar *car, s32 deleteFlag) {
+void *destroyTrailerCar(struct TrlrCar *car, s32 deleteFlag) {
 #define trlrCars lbl_80436D28     /* the trailer cars, by index */
 #define trlrCarCount lbl_8055E774 /* how many there are */
     if (car != 0) {
