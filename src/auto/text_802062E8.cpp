@@ -387,9 +387,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 }
 
 #pragma dont_inline on
-/* Intended name: destroySoundObject (rename blocked: src/game/iy_nw4r_snd.cpp
- * still references fn_802066C8 but is not part of the build).
- * Deleting destructor of the sound base object: restores soundBaseVtable,
+/* Deleting destructor of the sound base object: restores soundBaseVtable,
  * detaches the voice handle at +0xC from the sound manager and releases the
  * voice, then frees the object when deleteFlag is set. */
 extern "C" void *fn_802066C8(void *soundObject, u32 deleteFlag) {
