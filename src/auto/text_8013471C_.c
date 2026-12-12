@@ -28,7 +28,7 @@ extern void *getCurrentModeObject(void);
   extern void *constructAIDriver(void *);
   extern void Abend_Log(const char *, ...);
   extern const char lbl_8032BC50[];
-  extern const char lbl_8032BC5C[];
+  extern const char sNoArenaDriverMsg[];
   
   extern s32 fn_80128668(void);
   extern f32 lbl_805612F4;
@@ -603,7 +603,7 @@ extern "C" void *getAiDriver(s32 arenaType)
         case 0x180201:
             return fn_80134E90();
         default:
-            Abend_Log(lbl_8032BC5C, (void *)arenaType);
+            Abend_Log(sNoArenaDriverMsg, (void *)arenaType);
             return fn_80134FF8();
         }
     }
