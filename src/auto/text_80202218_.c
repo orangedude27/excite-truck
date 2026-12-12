@@ -466,7 +466,7 @@ void setRequestedPos(const float *position) {
     sRequestedPosPending = 1;
 }
 #pragma pop
-int fn_80202B00(void) {
+int countLoadingModPoolEntries(void) {
     /* Count entries in the 16-byte table at gModpoolEntryTable (count gModpoolEntryCount) whose field at +0xC passes fn_802CE850. */
     extern int gModpoolEntryCount;
     extern int gModpoolEntryTable;

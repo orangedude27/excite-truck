@@ -723,7 +723,7 @@ void fn_801C4B74(void) {
 extern float lbl_8055A958;
 extern void fn_80176A00(s32);
 extern s32 getOverlayFadeValue(void);
-extern s32 fn_80202B00(void);
+extern s32 countLoadingModPoolEntries(void);
 extern s32 requestPhysicsMode(s32, s32);
 extern float lbl_8055A958, lbl_805629B0, lbl_805629AC;
 extern s32 fn_80179318(void);
@@ -801,7 +801,7 @@ int __repair_literal;
     wait = 0;
 __repair_literal = 4;
 
-    if ((u8)lbl_8055E7FC != 0 && lbl_8055E800 > __repair_literal && fn_80202B00() == 0) {
+    if ((u8)lbl_8055E7FC != 0 && lbl_8055E800 > __repair_literal && countLoadingModPoolEntries() == 0) {
         Abend_Log(str + 0x2cc);
         lbl_8055E7FC = 0;
     }
