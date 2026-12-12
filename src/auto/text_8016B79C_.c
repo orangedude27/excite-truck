@@ -2936,7 +2936,7 @@ extern "C" s32 getGradeRank(s32);
 extern "C" s32 isChallengeTaskActive(void);
 extern "C" s32 activateNearbyRecords(void);
 extern "C" s32 countGroupEntriesPassed(void *, s32);
-extern "C" s32 fn_8016A878(void *);
+extern "C" s32 countMatchingModelEntries(void *);
 extern "C" void refreshRingSetMapMarker(void *);
 extern "C" void resetChallengeSetEntry(void *, s32);
 extern "C" f32 fn_8016FD58(void);
@@ -3086,7 +3086,7 @@ extern "C" void fn_80170414(void *arg0) {
                     if (((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0) && ((s32) (*(s32 *)((char *)(arg0) + 0x54)) == -1)) {
                         refreshRingSetMapMarker((u8 *)arg0 + 0x30);
                     }
-                    if (((0 < temp_r23_2) || (temp_r3_3 == fn_8016A878(&sp8)) || ((temp_r3_3 > 0) && (fn_8015A404(temp_r22) > 1))) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0)) {
+                    if (((0 < temp_r23_2) || (temp_r3_3 == countMatchingModelEntries(&sp8)) || ((temp_r3_3 > 0) && (fn_8015A404(temp_r22) > 1))) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0)) {
                         temp_f30_2 = fn_8016FD58();
                         *(f32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 2) = temp_f30_2;
                         resetChallengeSetEntry((u8 *)arg0 + 0x30, (*(s32 *)((char *)(arg0) + 0x5C)));
