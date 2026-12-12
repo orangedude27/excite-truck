@@ -765,19 +765,22 @@ void fn_80128C5C(void *arg0, int arg1, int arg2) {
     }
 }
 #pragma pop
-void MemVerifyAll(void *heap) {
-    /* Walk heap entries and report any whose signature is not 'STKA'. */
-    register s32 *heapWords = (s32 *)heap;
+/* Verify every block of a ring heap: from offset 0 step by (the block's size
+ * word at +0x28) + a 0x40 header while offset stays below the ring's limit at
+ * +4, panicking with 'MemVerifyAll fails %x' if any block's signature word is
+ * not 'STKA' (0x53544B41). */
+void MemVerifyAll(void *ring) {
+    register s32 *ringWords = (s32 *)ring;
     register s32 offset = 0;
-    register s32 *entry;
+    register s32 *block;
     goto check;
 loop:
-    entry = (s32 *)(heapWords[3] + offset);
-    if ((u32)entry[0] != 0x53544B41)
-        ((s32 (*)(const char *, ...))Abend_Panic)(sMemVerifyAllFails, entry);
-    offset = offset + entry[10] + 0x40;
+    block = (s32 *)(ringWords[3] + offset);
+    if ((u32)block[0] != 0x53544B41) /* 'STKA' */
+        ((s32 (*)(const char *, ...))Abend_Panic)(sMemVerifyAllFails, block);
+    offset = offset + block[10] + 0x40;
 check:
-    if (offset < heapWords[1])
+    if (offset < ringWords[1])
         goto loop;
 }
 
