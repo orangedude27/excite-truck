@@ -15,7 +15,7 @@ int fn_80128668(void *);
 #pragma scheduling 603
 /* Construct a fixed-size block pool: install its vtable and initialize it with no caller-supplied buffer. */
 void *objectPoolConstruct(void *self, int name, int count, int blockSize) {
-    *(int **)self = (int *)sPoolVtable;
+    *(int **)self = (int *)objectPoolVtable;
     objectPoolInit(self, name, count, blockSize, 0);
     return self;
 }
