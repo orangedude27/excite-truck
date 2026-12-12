@@ -167,7 +167,7 @@ struct Fn8027F958Global {
  
 
 /* One entry of the ebi UI's record list: it shows the record its +0x60 child points at
-   and carries the flags the list walks to move the selection (lbl_8055F698) over it.
+   and carries the flags the list walks to move the selection (selectedEbiEntry) over it.
    Built by fn_802812B4, destroyed by destroyEbiRecordListItem. */
 struct EbiListItem {
     void *vtable;            /* 0x00 */
@@ -1877,7 +1877,7 @@ extern "C" int lbl_804B2FF8;
 extern "C" float lbl_80564204, lbl_805641FC, lbl_80564200, lbl_80564208;
 extern "C" unsigned char lbl_80348738[];
 extern "C" char lbl_8055C818[8];
-extern "C" void *lbl_8055F698;
+extern "C" void *selectedEbiEntry;
 extern "C" void formatGroupedInt(char *, int, const char *);
 extern "C" void *__AXGetStackHead(void);
 extern "C" void *operatorNew(int, const char *);
@@ -2021,7 +2021,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                 while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } }
             }
         }
-        rec->selected = (lbl_8055F698 == (void *)o);
+        rec->selected = (selectedEbiEntry == (void *)o);
     }
 
     {
@@ -2080,7 +2080,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                 while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } }
             }
         }
-        rec->selected = (lbl_8055F698 == (void *)o);
+        rec->selected = (selectedEbiEntry == (void *)o);
     }
 
     {
@@ -2139,7 +2139,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                 while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } }
             }
         }
-        rec->selected = (lbl_8055F698 == (void *)o);
+        rec->selected = (selectedEbiEntry == (void *)o);
     }
 
     {
@@ -2198,7 +2198,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                 while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } }
             }
         }
-        rec->selected = (lbl_8055F698 == (void *)o);
+        rec->selected = (selectedEbiEntry == (void *)o);
     }
 
     {
@@ -2257,7 +2257,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                 while ((*d++ = *s++) != 0) { if (--n <= 0) { d[-1] = 0; break; } }
             }
         }
-        rec->selected = (lbl_8055F698 == (void *)o);
+        rec->selected = (selectedEbiEntry == (void *)o);
     }
 
     int limit = ((int (*)(void *))item->vtable[6])(item);
@@ -2345,7 +2345,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
                     while ((*d++ = *srcHead++) != 0) { if (--n <= 0) { d[-1] = 0; break; } }
                 }
             }
-            rec->selected = (lbl_8055F698 == (void *)rec);
+            rec->selected = (selectedEbiEntry == (void *)rec);
             ((void (*)(void *))cv[8])(child);
         }
         *(volatile int *)(sp + 0x34) = state;
@@ -2356,7 +2356,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
-        if (lbl_8055F698 == object) lbl_8055F698 = 0;
+        if (selectedEbiEntry == object) selectedEbiEntry = 0;
         for (; i < count; ++i) if (pool[i] == object) break;
         if (i < count) {
             if (i < count - 1) pool[i] = pool[count - 1];
@@ -2369,7 +2369,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
-        if (lbl_8055F698 == object) lbl_8055F698 = 0;
+        if (selectedEbiEntry == object) selectedEbiEntry = 0;
         for (; i < count; ++i) if (pool[i] == object) break;
         if (i < count) {
             if (i < count - 1) pool[i] = pool[count - 1];
@@ -2382,7 +2382,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
-        if (lbl_8055F698 == object) lbl_8055F698 = 0;
+        if (selectedEbiEntry == object) selectedEbiEntry = 0;
         for (; i < count; ++i) if (pool[i] == object) break;
         if (i < count) {
             if (i < count - 1) pool[i] = pool[count - 1];
@@ -2395,7 +2395,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
-        if (lbl_8055F698 == object) lbl_8055F698 = 0;
+        if (selectedEbiEntry == object) selectedEbiEntry = 0;
         for (; i < count; ++i) if (pool[i] == object) break;
         if (i < count) {
             if (i < count - 1) pool[i] = pool[count - 1];
@@ -2408,7 +2408,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
         int count = *(int *)(base + 0xE4);
         void **pool = *(void ***)(base + 0xE0);
         int i = 0;
-        if (lbl_8055F698 == object) lbl_8055F698 = 0;
+        if (selectedEbiEntry == object) selectedEbiEntry = 0;
         for (; i < count; ++i) if (pool[i] == object) break;
         if (i < count) {
             if (i < count - 1) pool[i] = pool[count - 1];
@@ -2437,7 +2437,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
 extern int suppressUiKeySound();
 extern int fn_8025C204(int);
 extern unsigned char lbl_8055F684;
-extern void *lbl_8055F698;
+extern void *selectedEbiEntry;
 extern int gActiveUiListState;
 extern unsigned char sUiListStateVtable[];
 extern unsigned int lbl_804B30D8[];
@@ -2455,7 +2455,7 @@ int fn_802837D4(int object, int deleteFlag) {
    when shouldFree is above 0, hand the entry's memory back to the allocator. */
 void *destroyEbiRecordItem(struct EbiListItem *entry, int shouldFree) {
 #define sDestructorVtable lbl_80348738 /* destructor vtable of a record-list entry */
-#define sSelectedEntry lbl_8055F698 /* the entry the list currently shows as selected */
+#define sSelectedEntry selectedEbiEntry /* the entry the list currently shows as selected */
     int index;
     int count;
     if (entry != 0) {
@@ -2502,7 +2502,7 @@ void *destroyEbiRecordEntry(struct EbiListItem *entry, int shouldFree) {
     int count;
     if (entry != 0) {
         *(void **)entry = lbl_80348738;
-        if (lbl_8055F698 == entry) lbl_8055F698 = 0;
+        if (selectedEbiEntry == entry) selectedEbiEntry = 0;
         index = fn_80283814_find(EBI_ITEMS, entry, (int)EBI_ITEM_COUNT);
         if (index != -1 && index >= 0 && index < (count = *(volatile int *)&EBI_ITEM_COUNT)) {
             if (index != count - 1)
@@ -2558,7 +2558,7 @@ void *destroyUiListState(void *object, int shouldFree) {
 #pragma cplusplus on
 extern "C" int fn_802839D0(void) {
     /* If the active UI/context object is valid, invoke its vtable slots at
-     * +0x24 (next) and +0x20 (get, with lbl_8055F698 as arg), then pass the
+     * +0x24 (next) and +0x20 (get, with selectedEbiEntry as arg), then pass the
      * results to fn_8025C204(result, value). Otherwise fall back to suppressUiKeySound. */
     class Object {
     public:
@@ -2568,11 +2568,11 @@ extern "C" int fn_802839D0(void) {
         virtual int next();
     };
     int value, result;
-    if (lbl_8055F684 != 0 && lbl_8055F698 != 0) {
-        Object *obj = *(Object **)((char *)lbl_8055F698 + 0x60);
+    if (lbl_8055F684 != 0 && selectedEbiEntry != 0) {
+        Object *obj = *(Object **)((char *)selectedEbiEntry + 0x60);
         value = obj->next();
-        obj = *(Object **)((char *)lbl_8055F698 + 0x60);
-        result = obj->get(lbl_8055F698);
+        obj = *(Object **)((char *)selectedEbiEntry + 0x60);
+        result = obj->get(selectedEbiEntry);
         ((int (*)(int, int))fn_8025C204)(result, value);
     } else {
         suppressUiKeySound();
@@ -2590,10 +2590,10 @@ increment:
     }
     return -1;
 }
-/* Return 1 if lbl_8055F698 is present in the lbl_804B30D8 entry list, otherwise run fallback and return 0. */
+/* Return 1 if selectedEbiEntry is present in the lbl_804B30D8 entry list, otherwise run fallback and return 0. */
 int fn_80283A50(void) {
     int index;
-    index = fn_80283A50_find((void **)lbl_804B30D8[0], (unsigned int)lbl_8055F698, (int)lbl_804B30D8[1]);
+    index = fn_80283A50_find((void **)lbl_804B30D8[0], (unsigned int)selectedEbiEntry, (int)lbl_804B30D8[1]);
     if (index >= 0) return 1;
     suppressUiKeySound();
     return 0;
@@ -2615,11 +2615,11 @@ increment:
     }
     return -1;
 }
-/* Return 1 if the currently selected EBI list item (lbl_8055F698) is present in the
+/* Return 1 if the currently selected EBI list item (selectedEbiEntry) is present in the
  * live entry list (lbl_804B30D8) and has an associated record child at +0x60;
  * otherwise suppress UI key sounds and return 0. */
 int selectedEbiItemHasRecord(void) {
-    int selectedIndex = fn_80283AC8_find((void **)lbl_804B30D8[0], (int)lbl_804B30D8[1], (unsigned int)lbl_8055F698);
+    int selectedIndex = fn_80283AC8_find((void **)lbl_804B30D8[0], (int)lbl_804B30D8[1], (unsigned int)selectedEbiEntry);
     if (selectedIndex >= 0 && *(int *)((char *)((void **)lbl_804B30D8[0])[selectedIndex] + 0x60)) {
         return 1;
     }
@@ -2672,7 +2672,7 @@ extern "C" int fn_80283B58(void) {
     Obj *obj;
     count = list.count;
     items = list.items;
-    value = (unsigned int)lbl_8055F698;
+    value = (unsigned int)selectedEbiEntry;
     idx = fn_80283B58_find((struct Fn80283E28List *)&list, value);
     if (idx >= 0) {
         i = idx;
@@ -2681,9 +2681,9 @@ extern "C" int fn_80283B58(void) {
             if (i >= count) i = 0;
         } while (items[i]->sub == 0 && i != idx);
         if (i >= 0 && i < list.count && items[i]->sub != 0) {
-            lbl_8055F698 = (void *)items[i];
+            selectedEbiEntry = (void *)items[i];
         } else {
-            lbl_8055F698 = 0;
+            selectedEbiEntry = 0;
         }
         if (i >= 0 && i < list.count && items[i]->sub != 0) {
             obj = items[i];
@@ -2773,7 +2773,7 @@ extern "C" int fn_80283E28(void) {
     Obj *obj;
     count = list.count;
     items = list.items;
-    value = (unsigned int)lbl_8055F698;
+    value = (unsigned int)selectedEbiEntry;
     idx = fn_80283B58_find((struct Fn80283E28List *)&list, value);
     if (idx >= 0) {
         i = idx;
@@ -2782,9 +2782,9 @@ extern "C" int fn_80283E28(void) {
             if (i < 0) i += count;
         } while (items[i]->sub == 0 && i != idx);
         if (i >= 0 && i < list.count && items[i]->sub != 0) {
-            lbl_8055F698 = (void *)items[i];
+            selectedEbiEntry = (void *)items[i];
         } else {
-            lbl_8055F698 = 0;
+            selectedEbiEntry = 0;
         }
         if (i >= 0 && i < list.count && items[i]->sub != 0) {
             obj = items[i];
@@ -3637,7 +3637,7 @@ void fn_802857A8(void *arg0) {
                         }
                     }
                 }
-                *(int *)(p + 0x94) = (arg0 == lbl_8055F698);
+                *(int *)(p + 0x94) = (arg0 == selectedEbiEntry);
             } else {
                 p[0x6c] = 0;
                 p[0x8a] = 0;
@@ -3677,7 +3677,7 @@ void fn_80285CB8(void *arg0) {
     extern void *fn_8027ED70(void);
     extern void *__AXGetStackHead(void);
     extern int stricmp(const char *, ...);
-    extern void *lbl_8055F698;
+    extern void *selectedEbiEntry;
     extern char lbl_8055C818[8];
     extern char lbl_80347E50[];
     unsigned char *b = (unsigned char *)arg0;
@@ -3823,7 +3823,7 @@ void fn_80285CB8(void *arg0) {
                     if (--count <= 0) { d[-1] = 0; break; }
                 }
             }
-            *(int *)(b + 0x94) = ((void *)b == lbl_8055F698);
+            *(int *)(b + 0x94) = ((void *)b == selectedEbiEntry);
         } else {
             b[0x6C] = 0;
             b[0x8A] = 0;
@@ -3833,7 +3833,7 @@ void fn_80285CB8(void *arg0) {
         }
         v28 = (int)(lbl_80564244 * *(float *)(b + 0x64));
         dt = getFrameDeltaTime() / lbl_8056422C;
-        dt = ((void *)b == lbl_8055F698) ? dt : -dt;
+        dt = ((void *)b == selectedEbiEntry) ? dt : -dt;
         lim = *(float *)(b + 0x64) + dt;
         lim = (lbl_805641FC < lim) ? lbl_805641FC : lim;
         lim = (lim > lbl_80564200) ? lim : lbl_80564200;
@@ -4110,9 +4110,9 @@ extern "C" void fn_80286A34(void *arg0) {
                 if (idx >= 0) {
                     Obj *obj;
                     if (idx >= 0 && idx < fn_80286A34_size((struct Fn80283E28List *)(base + 0xE0)) && ((List *)(base + 0xE0))->items[idx]->sub != 0)
-                        lbl_8055F698 = (void *)((List *)(base + 0xE0))->items[idx];
+                        selectedEbiEntry = (void *)((List *)(base + 0xE0))->items[idx];
                     else
-                        lbl_8055F698 = 0;
+                        selectedEbiEntry = 0;
                     if (idx >= 0 && idx < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx]->sub != 0) {
                         obj = ((List *)(base + 0xE0))->items[idx];
                         if (obj != 0) {
@@ -4148,9 +4148,9 @@ extern "C" void fn_80286A34(void *arg0) {
                     int idx2 = *(int *)(self + 0x24);
                     Obj *obj;
                     if (idx2 >= 0 && idx2 < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx2]->sub != 0)
-                        lbl_8055F698 = (void *)((List *)(base + 0xE0))->items[idx2];
+                        selectedEbiEntry = (void *)((List *)(base + 0xE0))->items[idx2];
                     else
-                        lbl_8055F698 = 0;
+                        selectedEbiEntry = 0;
                     if (idx2 >= 0 && idx2 < ((List *)(base + 0xE0))->size() && ((List *)(base + 0xE0))->items[idx2]->sub != 0) {
                         obj = ((List *)(base + 0xE0))->items[idx2];
                         if (obj != 0) {
@@ -4237,9 +4237,9 @@ static inline void fn_80286A34_select(int idx) {
     struct Fn80283E28Obj **items = *(struct Fn80283E28Obj ***)(base + 0xE0);
     struct Fn80283E28Obj *obj;
     if (idx >= 0 && idx < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx]->sub != 0)
-        lbl_8055F698 = (void *)items[idx];
+        selectedEbiEntry = (void *)items[idx];
     else
-        lbl_8055F698 = 0;
+        selectedEbiEntry = 0;
     if (idx >= 0 && idx < ((struct Fn80283E28List *)(base + 0xE0))->count && items[idx]->sub != 0) {
         obj = items[idx];
         if (obj != 0) {
