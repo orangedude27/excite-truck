@@ -12,7 +12,7 @@ extern s32 gTimedActionEndMs;
 extern s32 gTimedActionStartMs;
 extern u8 gTimedActionComplete;
 extern s32 gTickCallback;
-extern u8 lbl_8055F1C4;
+extern u8 gNandWasIdle;
 extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
 extern u8 lbl_80341CC8[];
@@ -376,7 +376,7 @@ void fn_8023ED30(void)
   values[47] = c2;
   values[48] = c3;
   values[49] = c4;
-  lbl_8055F1C4 = 0;
+  gNandWasIdle = 0;
   args[0] = a0;
   args[1] = a1;
   args[2] = a2;
@@ -459,7 +459,7 @@ extern "C" int fn_8023EEF8(void)
   a4 = *source++;
   args[0] = a0;
   args[1] = a1;
-  lbl_8055F1C4 = 0;
+  gNandWasIdle = 0;
   args[2] = a2;
   args[3] = a3;
   args[4] = a4;
@@ -923,10 +923,10 @@ int fn_8023F91C(int *outStatus) {
 int updateNandBusyState(int *resultCode) {
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
     if (fn_802E8D84() == 0) {
-        lbl_8055F1C4 = 1;
+        gNandWasIdle = 1;
         return 0;
     }
-    if (lbl_8055F1C4 != 0 && fn_802E8D84() != 0) {
+    if (gNandWasIdle != 0 && fn_802E8D84() != 0) {
         *resultCode = -2;
         return 1;
     }
@@ -948,6 +948,6 @@ extern s32 gTimedActionEndMs;
 extern s32 gTimedActionStartMs;
 extern u8 gTimedActionComplete;
 extern s32 gTickCallback;
-extern u8 lbl_8055F1C4;
+extern u8 gNandWasIdle;
 extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
