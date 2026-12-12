@@ -126,7 +126,7 @@ extern "C" long *openMp3StreamFile(long path) {
  * plays from, and clears the "stream open" flag when the delete flag is set;
  * the stream is the static object at lbl_80507600, so there is nothing to
  * free here. */
-void *fn_802E9B54(Mp3Stream *stream, long deleteFlag) {
+void *destroyMp3StreamFile(Mp3Stream *stream, long deleteFlag) {
     long file;
     if (stream != 0) {
         file = stream->file;
