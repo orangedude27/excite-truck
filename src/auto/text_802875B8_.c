@@ -658,16 +658,20 @@ s32 getTrackNote(s32 table, s32 index) {
     return *(s32 *)(table + (index << 2) + 4);
 }
 
-/* Looks up the per-car effect entry for the given instance pointer and forwards the request. */
-void queryCarEffectItemValue(s32 instancePtr, s32 arg1, s32 arg2) {
-    s32 index = (instancePtr - gCarEffectTable) / 40;
-    s32 effectId;
-    if ((unsigned int)index < 8U)
-        effectId = gCarEffectIdTable[index];
+/* Look up the per-car effect object for an entry of the per-car effect table and
+ * forward a sound-archive item query to it: the entry pointer gives the car slot
+ * ((entry - table base) / 0x28), the slot gives the live render object (0 beyond the
+ * first 8 cars), the render object gives its model, and findMRJTItemValue is asked
+ * for `name`'s value, stored through `outValue`. */
+void queryCarEffectItemValue(s32 effectEntry, s32 name, s32 outValue) {
+    s32 carSlot = (effectEntry - gCarEffectTable) / 40;
+    s32 renderObject;
+    if ((unsigned int)carSlot < 8U)
+        renderObject = gCarEffectIdTable[carSlot];
     else
-        effectId = 0;
-    effectId = getRenderObjectModel(effectId);
-    ((s32 (*)(s32, s32, s32))findMRJTItemValue)(effectId, arg1, arg2);
+        renderObject = 0;
+    renderObject = getRenderObjectModel(renderObject);
+    ((s32 (*)(s32, s32, s32))findMRJTItemValue)(renderObject, name, outValue);
 }
 
 void initCarEffectTable(void) {
