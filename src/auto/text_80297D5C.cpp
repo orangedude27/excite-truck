@@ -110,7 +110,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern void* gTorchFireEffect;
   extern void* gEffectSystem;
   extern void* gTorchFireMan;
-  extern void* lbl_8055F7C4;
+  extern void* gEffectDraw;
   extern void* gTexPatternSlots;
   extern void* gVehicleShadowState;
   extern void* lbl_8055F7D8;
@@ -279,7 +279,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
-    if (lbl_8055F7C4) { fn_802992C4(lbl_8055F7C4, 1); lbl_8055F7C4 = 0; }
+    if (gEffectDraw) { fn_802992C4(gEffectDraw, 1); gEffectDraw = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
     fn_8029B9A4(lbl_8055F7D8, 1); lbl_8055F7D8 = 0;
@@ -291,8 +291,8 @@ extern "C" void fn_802980A0(void) {
     fn_80298AD8(gEffectSystem);
     fn_8029BA0C(lbl_8055F7D8);
     fn_8029BDB8(gTorchFireMan);
-    if (lbl_8055F7C4 != 0) {
-        fn_80299504(lbl_8055F7C4);
+    if (gEffectDraw != 0) {
+        fn_80299504(gEffectDraw);
     }
     if (gTexPatternSlots != 0) {
         fn_802982A8(gTexPatternSlots);
@@ -313,7 +313,7 @@ extern "C" void fn_802980A0(void) {
 extern "C" void fn_80298124(void) {
     fn_80298BBC(gEffectSystem);
     fn_8029BA8C(lbl_8055F7D8);
-    void* effects = lbl_8055F7C4;
+    void* effects = gEffectDraw;
     if (effects != 0) {
         ((void (*)(void*))fn_80299628)(effects);
     }
@@ -325,7 +325,7 @@ extern "C" void updateRaceEffectSubsystems(void) {
     if (!((float)__fabs((double)timeDelta) <= s_floatEpsilon)) {
         updateEffectSystemEntries(gEffectSystem);
         spawnTorchFireEffects(gTorchFireMan);
-        if (lbl_8055F7C4 != 0) updateEffectDrawFades(lbl_8055F7C4);
+        if (gEffectDraw != 0) updateEffectDrawFades(gEffectDraw);
         if (gTexPatternSlots != 0) tickEmitterSlotPool(gTexPatternSlots);
         if (gRingFireEffects != 0) updateRingFires(gRingFireEffects);
         if (gVehicleShadowState != 0) refreshVehicleShadow(gVehicleShadowState);
@@ -395,7 +395,7 @@ extern "C" void tickEmitterSlotPool(void *slotPool) {
 extern "C" void *findFreeShadowSlot(void *);
 extern "C" int buildShadowQuad(void *, void *, void *, void *, void *, void *);
 extern "C" void addEffectEntry(void *, unsigned int, void *, void *, void *, short);
-extern void *lbl_8055F7C4;
+extern void *gEffectDraw;
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, void *zEdge, short angle, float value) {
@@ -413,13 +413,13 @@ extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, voi
     *(float *)((char *)slot + 0x24) = value;
     *(char *)((char *)slot + 0x28) = 1;
     slotIndex = ((char *)slot - (char *)slotPool) / 44;
-    addEffectEntry(lbl_8055F7C4, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
+    addEffectEntry(gEffectDraw, slotIndex, slot, (char *)slot + 0xC, (char *)slot + 0x18, localAngle);
     return slotIndex;
 }
 
 extern "C" void fn_8029840C(void *owner, int index) {
     /* Clear the given indexed slot entry and reset its associated record in the shared state. */
-    fn_802994C0(lbl_8055F7C4, index);
+    fn_802994C0(gEffectDraw, index);
     *(char *)((char *)owner + index * 0x2c + 0x28) = 0;
 }
 
@@ -432,8 +432,8 @@ extern "C" void fn_80298458(int arg0, int arg1, void* arg2, void* arg3, void* ar
     short value = arg5;
     int item = arg0 + arg1 * 0x2c;
     if (buildShadowQuad((void*)arg0, (void*)item, arg2, arg3, arg4, &value) != 0) {
-        fn_802994C0(lbl_8055F7C4, arg1);
-        addEffectEntry(lbl_8055F7C4, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
+        fn_802994C0(gEffectDraw, arg1);
+        addEffectEntry(gEffectDraw, arg1, (void*)item, (void*)(item + 0xc), (void*)(item + 0x18), value);
     }
 }
 
