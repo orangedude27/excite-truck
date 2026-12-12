@@ -226,23 +226,23 @@ void initZoneLiteDisplay(void) {
 #pragma dont_inline reset
 
 #pragma scheduling invalid_target
-void destroyZoneLiteDisplay(void) {
+/* Release the four active Zone-Lite model slots and the registered texture, marking the texture id as unloaded (-2); the teardown counterpart of initZoneLiteDisplay. */ void destroyZoneLiteDisplay(void) {
     /* Release all four active model-slot references and clear the cached texture id. */
-    s32 *slot;
-    s32 ref;
-    u32 i;
+    s32 *modelSlot;
+    s32 model;
+    u32 slotIndex;
     if (gZoneLiteActive != 0) {
-        slot = (s32 *)gZoneLiteModelSlots;
-        i = 0;
+        modelSlot = (s32 *)gZoneLiteModelSlots;
+        slotIndex = 0;
         do {
-            ref = slot[1];
-            if (ref != -1) {
-                MRModel_ReleaseModel(ref);
-                slot[1] = -1;
+            model = modelSlot[1];
+            if (model != -1) {
+                MRModel_ReleaseModel(model);
+                modelSlot[1] = -1;
             }
-            i++;
-            slot += 2;
-        } while (i < 4);
+            slotIndex++;
+            modelSlot += 2;
+        } while (slotIndex < 4);
         releaseTextureRef(gZoneLiteTextureId);
         gZoneLiteTextureId = -2;
     }
