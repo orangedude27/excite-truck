@@ -138,7 +138,7 @@ extern "C" void stripFileExtension(u8 *path) {
 }
 
 extern "C" u8 sLineBasenameKey[];
-extern "C" char lbl_8032E248[];
+extern "C" char sTrackIldPathFmt[];
 extern "C" char sEmptyStr;
 extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" s32* getSceneState();
@@ -166,7 +166,7 @@ s32 formatTrackDataPath(void *outBuffer, s32 bufferSize) {
     };
     Obj *textManager = (Obj *)getContestParamTable();
     char *lineBaseName = textManager->m4((const char *)sLineBasenameKey, (const char *)&sEmptyStr);
-    boundedSprintf((s32)outBuffer, bufferSize, lbl_8032E248, lineBaseName);
+    boundedSprintf((s32)outBuffer, bufferSize, sTrackIldPathFmt, lineBaseName);
     return (s32)outBuffer;
 }
 #pragma dont_inline off
