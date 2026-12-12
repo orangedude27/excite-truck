@@ -5,11 +5,11 @@ typedef unsigned int size_t;
 
 // The one progress/loading message the game shows (its own name string is
 // "ProgressUpdate", lbl_802FC600). ResetProgressMessageBlock/resetProgressStateBlock clear it,
-// PostProgressMessage starts one, fn_8001255C advances it and fn_800125D4 drops it.
+// PostProgressMessage starts one, updateProgressMessage advances it and fn_800125D4 drops it.
 typedef struct {
     unsigned char active;     // +0x00: a message is set
     char message[0x80];       // +0x01: text, strncpy'd 0x7f chars with the last byte forced to NUL
-    float progress;           // +0x84: accumulated progress (fn_8001255C adds to it)
+    float progress;           // +0x84: accumulated progress (updateProgressMessage adds to it)
     float target;             // +0x88: value the message was started with
     unsigned int startTime;   // +0x8C: ms (KERNEL_GetTimeMs) when the message was started
     unsigned int elapsed;     // +0x90: ms between the last update and startTime
@@ -22,7 +22,7 @@ extern char sProgressMessageDirty;
 extern char *strncpy(char *, const char *, size_t);
 extern void *memset(void *, int, size_t);
 extern int KERNEL_GetTimeMs(void);
-      void fn_8001255C(const char *, float);
+      void updateProgressMessage(const char *, float);
 extern float lbl_80560348;
 extern int screenWidthPx;
 extern int screenHeightPx;
@@ -97,7 +97,7 @@ extern char sProgressMessagePending;
 
 #pragma push
 #pragma processor 750
-void fn_8001255C(const char *arg0, float farg0) {
+void updateProgressMessage(const char *arg0, float farg0) {
     /* Update the progress message text and accumulated progress, and record time since it started. */
     register char *p = sProgressMessage;
     float f = *(float *)(p + 0x84) + farg0;
@@ -111,7 +111,7 @@ void fn_8001255C(const char *arg0, float farg0) {
 /* Advance the progress message: set its text to "ProgressUpdate" (lbl_802FC600)
    and add 100.0f (lbl_80560350) to its accumulated progress. */
 void fn_800125C4(void) {
-    ((void(*)(const char *, float))fn_8001255C)(lbl_802FC600, lbl_80560350);
+    ((void(*)(const char *, float))updateProgressMessage)(lbl_802FC600, lbl_80560350);
 }
 
 /* Clear the active progress message and replace its text. */

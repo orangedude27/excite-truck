@@ -12,7 +12,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern int getContestSlotEntry(long);
 extern long KERNEL_GetTimeMs(void);
 extern long *operatorNewArray(long, void *);
-extern void fn_8001255C(const char *, float);
+extern void updateProgressMessage(const char *, float);
 extern void fn_8000D878(void);
 extern void Abend_Log(const char *, ...);
 extern void HomeMenu_setMode(long);
@@ -137,7 +137,7 @@ void fn_801E7984(long arg0) {
     lbl_8055EB12 = 1;
     lbl_8055EB30 = (void *)getRecordEntryCount();
     lbl_8055EB2C = (void *)-1;
-    fn_8001255C(lbl_8055AF14, lbl_80562DA0);
+    updateProgressMessage(lbl_8055AF14, lbl_80562DA0);
     fn_80204460(); PumpSystemTasks();
     lbl_8055EB0C = -1; lbl_8055EB04 = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
     memset(base, 0, 0x10);
@@ -149,7 +149,7 @@ void fn_801E7984(long arg0) {
     lbl_8055EB3C = operatorNewArray(0xb40, strings + 0x10);
     lbl_8055EB40 = operatorNewArray(0xb40, strings + 0x20);
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
-    fn_8001255C(lbl_8055AF18, lbl_80562DA4);
+    updateProgressMessage(lbl_8055AF18, lbl_80562DA4);
     Event_ClearAllHandlers(); memset(&sp8, 0, 4); sp8 = *(long *)(arg0 + 0x3e0);
     PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); fn_801EFF4C(); initCarInfo();
     createRaceResultTables(arg0); PumpSystemTasks(); fn_80176460(arg0 + 0x3e4, arg0, &sp8);
@@ -157,12 +157,12 @@ void fn_801E7984(long arg0) {
     fn_801EA1D8(); fn_80287780(arg0); initClothSystems(); fn_801EA31C(arg0 + 0x3e4);
     fn_801EA394(); fn_801FFB6C(); fn_8000A868(); initArenaEvent(arg0);
     fn_80136764(); fn_8013477C(arg0); initStaticGobSubsystem(arg0); fn_80265D8C(arg0);
-    fn_8001255C(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
+    updateProgressMessage(strings + 0x34, lbl_80562DA0); fn_801DCE0C(0);
     fn_801FC8DC(arg0); getContestSlotEntry(*(long *)(arg0 + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     fn_801FA298(arg0); fn_801E96D8(arg0); fn_801EC11C(); fn_801E9564(arg0);
     PumpSystemTasks(); initGameSubsystems(arg0); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
-    fn_8001255C(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
+    updateProgressMessage(strings + 0x40, lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); fn_800125D4(strings + 0x4c, 1);
     fn_8000D878(); fn_802C2C60(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log(strings + 0x60, KERNEL_GetTimeMs() - start);
@@ -218,7 +218,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_802C2C6C(void);
     extern void PostProgressMessage(const char *, long, long, float);
     extern void fn_801EA390(void);
-    extern void fn_8001255C(const char *, float);
+    extern void updateProgressMessage(const char *, float);
     extern void fn_801766C4(void);
     extern void fn_802878A8(void);
     extern void shutdownAiCarInfo(void);
@@ -272,9 +272,9 @@ void fn_801E7C1C(long sceneData) {
     fn_802C2C6C();
     PostProgressMessage(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
     fn_801EA390();
-    fn_8001255C(strings + MSG_PHYSICS_STOP, PROGRESS_STEP);
+    updateProgressMessage(strings + MSG_PHYSICS_STOP, PROGRESS_STEP);
     fn_801766C4();
-    fn_8001255C(&MSG_EFX_END, PROGRESS_STEP);
+    updateProgressMessage(&MSG_EFX_END, PROGRESS_STEP);
     fn_802878A8();
     shutdownAiCarInfo();
     fn_80265D90();
@@ -289,7 +289,7 @@ void fn_801E7C1C(long sceneData) {
     }
     freeNewArrayBlock(objectTable);
     objectTable = 0;
-    fn_8001255C(strings + MSG_DEL_WOBJECT, PROGRESS_STEP);
+    updateProgressMessage(strings + MSG_DEL_WOBJECT, PROGRESS_STEP);
     freeNewArrayBlock(wobjectTable);
     wobjectTable = 0;
     fn_801DCE10();
@@ -299,7 +299,7 @@ void fn_801E7C1C(long sceneData) {
     frameData = 0;
     worldStarted = 0;
     sceneEntryCount = 0;
-    fn_8001255C(strings + MSG_GHOST_SAVE, PROGRESS_STEP);
+    updateProgressMessage(strings + MSG_GHOST_SAVE, PROGRESS_STEP);
     destroyRaceResultTables();
     fn_801EA56C();
     fn_801EA3B8();
@@ -313,10 +313,10 @@ void fn_801E7C1C(long sceneData) {
         fn_8000D7F4(sceneData);
     }
     fn_80136768();
-    fn_8001255C(strings + MSG_PHYSICS_END_AGAIN, PROGRESS_STEP);
+    updateProgressMessage(strings + MSG_PHYSICS_END_AGAIN, PROGRESS_STEP);
     fn_801765B8();
     fn_80205208();
-    fn_8001255C(strings + MSG_PHYSICS_END, PHYSICS_END_TARGET);
+    updateProgressMessage(strings + MSG_PHYSICS_END, PHYSICS_END_TARGET);
     fn_801EF184();
     fn_801EA318();
     fn_801EA1DC();
@@ -1328,7 +1328,7 @@ void fn_801E8F10(long arg0) {
     for (i = 0; i < *(long *)(cnt + 0x3C0); p++, i++) {
         sprintf(lbl_804881E8, lbl_80339BA0 + 0x1B0, i);
         PumpSystemTasks();
-        fn_8001255C(lbl_804881E8, lbl_80562DA0);
+        updateProgressMessage(lbl_804881E8, lbl_80562DA0);
         X(1a)
         X(1c) X(1d) X(1e) X(1f) Y2 Y3 X(40) X(41) X(42) X(43)
         loc.r.tag = p->tag;
