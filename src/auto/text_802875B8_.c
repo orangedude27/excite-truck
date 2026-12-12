@@ -511,14 +511,16 @@ void *fn_80287C80(void *object, s32 shouldFree) {
 }
 
 #pragma dont_inline on
-void loadCarEffectEntry(int effectSlot, void *carName, int effectId, int flags) {
+void loadCarEffectEntry(int effectEntry, void *carName, int effectId, int flags) {
     char path[0x40];
-    /* Load a car's "<name>.car/efx.val" effect file into its table slot, then parse it. */
+    /* Load a car's "<name>.car/efx.val" effect value file into its 0x28-byte
+     * effect-table slot when the path resolves, then fill the slot's effect ids
+     * from the MRJT value table. */
     sprintf(path, kCarEffectPathFormat, carName);
     if (fn_8012C33C(path) != 0) {
-        *(void **)effectSlot = (void *)getValueFile(path);
+        *(void **)effectEntry = (void *)getValueFile(path);
     }
-    fn_80287D70((void *)effectSlot, effectId, flags);
+    fn_80287D70((void *)effectEntry, effectId, flags);
 }
 #pragma dont_inline reset
   
