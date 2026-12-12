@@ -3623,16 +3623,19 @@ extern "C" void appendEventRecord(int, void *, int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void updateEmbeddedTrackEffectAse(void *stream) {
-    int data;
+/* EmbeddedTrackEffectAse::Update: once the cue is running and its delay has
+ * elapsed, fire its emitter event every frame; when its length has run out
+ * too, mark it finished. */
+extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
+    int effectId;
     int remaining;
 
-    remaining = gFrameCount - (*(int *)((char *)stream + 0x10) + *(int *)((char *)stream + 0xC));
-    if (*(int *)((char *)stream + 4) == 2 && remaining > 0) {
-        data = *(int *)((char *)stream + 0x14);
-        appendEventRecord(0xB, &data, 4);
-        if (remaining >= *(int *)((char *)stream + 8)) {
-            *(int *)((char *)stream + 4) = 3;
+    remaining = gFrameCount - (effect->startTime + effect->delay);
+    if (effect->state == TIMED_EFFECT_RUNNING && remaining > 0) {
+        effectId = effect->effectId;
+        appendEventRecord(0xB, &effectId, 4);
+        if (remaining >= effect->length) {
+            effect->state = TIMED_EFFECT_FINISHED;
         }
     }
 }
