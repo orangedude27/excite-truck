@@ -35,7 +35,7 @@ extern void fn_80273978(void);
  * PSVECNormalize), +0x88 the eye offset from the target, +0xC0 the field of view in
  * degrees (fn_80275B00 turns it into radians with lbl_80563FC0), +0x1B8/+0x1BC the
  * orbit distance and azimuth the eye offset is rebuilt from, and +0x35C/+0x360 a
- * saved field of view and view matrix that fn_80275FC0 copies back over the live ones. */
+ * saved field of view and view matrix that applyCameraViewMatrix copies back over the live ones. */
 typedef struct CamState {
     /* 0x00 */ char pad000[0x58];
     /* 0x58 */ float viewMatrix[12];
@@ -1302,7 +1302,7 @@ void fn_80275D0C(void *arg0, void *arg1)
 }
 #pragma pop
 #pragma pop
-void fn_80275FC0(void *camera) {
+void applyCameraViewMatrix(void *camera) {
     /* Camera mode 21: make the view transform and angle an outside system stored
      * for this camera (0x1A4/0x1D4) the ones in use (0x058/0x0BC), for fn_80276044
      * to hand to the renderer.  See the Camera struct in src/auto/text_80265DD8_.c. */

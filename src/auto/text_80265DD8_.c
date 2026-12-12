@@ -2066,7 +2066,7 @@ extern void applyFlippedTransform(void *);
 extern void fn_8027847C(void *);
 extern void fn_8026DAA8(void *);
 extern void placeCameraMode18(void *);
-extern void fn_80275FC0(void *);
+extern void applyCameraViewMatrix(void *);
 extern void fn_80276044(void *);
 extern void fn_80276054(void *);
 extern int fn_801769A8(void);
@@ -2224,7 +2224,7 @@ void fn_802693F4(char *p, unsigned char *flag, int arg)
         break;
 
       case 21:
-        fn_80275FC0(p);
+        applyCameraViewMatrix(p);
         m = lbl_80563C20;
         *((float *) (p + 0x120)) = m;
         *((float *) (p + 0x124)) = m;
