@@ -90,7 +90,7 @@ extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
 s32 fn_802A597C(void);
 s32 fn_8028E398(void);
-s32 fn_802A5B8C(s32, s32);
+s32 destroySnowSystem(s32, s32);
 void *fn_802A69D8(void *, s32);
 s32 getRecordEntryCount(void);
 s32 fn_802A5384(s32);
@@ -227,7 +227,7 @@ void shutdownWeatherResources(void) {
     resource = weatherParticleEffect;
     if (resource != 0) { ((s32 (*)(s32))fn_8028E398)(resource); weatherParticleEffect = 0; }
     resource = gSnowSystem;
-    if (resource != 0) { ((void (*)(s32, s32))fn_802A5B8C)(resource, 1); gSnowSystem = 0; }
+    if (resource != 0) { ((void (*)(s32, s32))destroySnowSystem)(resource, 1); gSnowSystem = 0; }
     resource = gRainSystem;
     if (resource != 0) { fn_802A69D8((void *)resource, 1); gRainSystem = 0; }
 }
@@ -811,7 +811,7 @@ extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
 #pragma push
 #pragma scheduling 604
-s32 fn_802A5B8C(s32 arg0, s32 arg1)
+s32 destroySnowSystem(s32 arg0, s32 arg1)
 {
   s32 temp;
   s32 v3;
