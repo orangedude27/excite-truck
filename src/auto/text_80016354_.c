@@ -6,7 +6,6 @@ extern void *gBaseEntryCount;
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char lbl_803577F0[];
-#define sBaseDrivers  lbl_803577F0 /* fixed DriverInfo table */
 #define DRIVER_SIZE   0x5C
 extern unsigned char sBaseVehicleTable[];
 extern void *findCarDefById();
