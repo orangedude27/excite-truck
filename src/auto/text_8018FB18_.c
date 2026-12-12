@@ -44,7 +44,7 @@ extern void resetCarTableRecord(int);
 extern int fn_80191100(void *);
 
 extern float gConstFloatZero;
-extern float lbl_80562090;
+extern float gConstFloatOne;
 extern float lbl_805620AC;
 extern float lbl_80562080;
 extern int gFrameCount;
@@ -791,16 +791,16 @@ extern "C" void fn_80190388(void *arg0)
                 driver->sub4->d0C(f30), gSteeringMin, lbl_80562088);
         ((StatusRecord *)fn_80190E00(driver))->b3 =
             ((unsigned char (*)(float, float, float))fn_80190D38)(
-                driver->sub4->d14(), gConstFloatZero, lbl_80562090);
+                driver->sub4->d14(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->b2 =
             ((unsigned char (*)(float, float, float))fn_80190D38)(
-                driver->sub4->d10(), gConstFloatZero, lbl_80562090);
+                driver->sub4->d10(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->nib.high =
             ((unsigned char (*)(float, float, float))fn_80190CD0)(
-                driver->sub4->d18(), gConstFloatZero, lbl_80562090);
+                driver->sub4->d18(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->nib.low =
             ((unsigned char (*)(float, float, float))fn_80190CD0)(
-                driver->sub4->d1C(), gConstFloatZero, lbl_80562090);
+                driver->sub4->d1C(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->flags.carType =
             (unsigned char)(driver->sub4->d20() + 1);
         ((StatusRecord *)fn_80190E00(driver))->flags.flag27 =
@@ -815,10 +815,10 @@ extern "C" void fn_80190388(void *arg0)
             (unsigned char)driver->sub4->d30();
         ((StatusRecord *)fn_80190E00(driver))->b4 =
             ((unsigned char (*)(float, float, float))fn_80190D38)(
-                driver->sub4->d44(), lbl_80562094, lbl_80562090);
+                driver->sub4->d44(), lbl_80562094, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->b5 =
             ((unsigned char (*)(float, float, float))fn_80190D38)(
-                driver->sub4->d48(), lbl_80562094, lbl_80562090);
+                driver->sub4->d48(), lbl_80562094, gConstFloatOne);
     }
     if (isReplayPlayback() != 0 && idx >= driver->count - 1) {
         __AXDSPInitCallback_801769E0();
@@ -891,7 +891,7 @@ extern "C" void fn_80190388(void *arg0)
             *(f32 *)(self + 0x2C) = (*(f32 *)(self + 0x2C) > limit) ? limit : *(f32 *)(self + 0x2C);
             self[0x34] = 1;
         } else if ((limit - *(f32 *)(self + 0x2C)) > gSteeringSpan) {
-            f32 v2c = lbl_80562090 + (limit - gSteeringSpan);
+            f32 v2c = gConstFloatOne + (limit - gSteeringSpan);
             f32 v30 = lbl_805620A8 + (newF30 - lbl_8056209C);
             self[0x34] = 0;
             *(f32 *)(self + 0x2C) = v2c;
@@ -950,13 +950,13 @@ s32 fn_80190B60(void *obj) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)container + 8) + 2);
     f32 normalized = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
     f32 clampedValue;
-    if (lbl_80562090 < normalized) {
-        clampedValue = lbl_80562090;
+    if (gConstFloatOne < normalized) {
+        clampedValue = gConstFloatOne;
     } else {
         clampedValue = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
     }
     clampedValue = clampedValue > gConstFloatZero ? clampedValue : gConstFloatZero;
-    return gConstFloatZero + clampedValue * lbl_80562090;
+    return gConstFloatZero + clampedValue * gConstFloatOne;
 }
 
 #pragma scheduling invalid_target
@@ -965,13 +965,13 @@ s32 fn_80190B60(void *obj) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)container + 8) + 3);
     f32 normalized = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
     f32 clampedValue;
-    if (lbl_80562090 < normalized) {
-        clampedValue = lbl_80562090;
+    if (gConstFloatOne < normalized) {
+        clampedValue = gConstFloatOne;
     } else {
         clampedValue = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
     }
     clampedValue = clampedValue > gConstFloatZero ? clampedValue : gConstFloatZero;
-    return gConstFloatZero + clampedValue * lbl_80562090;
+    return gConstFloatZero + clampedValue * gConstFloatOne;
 }
 #pragma scheduling on
 
@@ -1741,7 +1741,7 @@ extern "C" void *memset(void *, int, u32);
     *(f32 *)(selfBytes + 0x14) = defaultScale;
     *(f32 *)(selfBytes + 0x18) = defaultScale;
     memset(selfBytes + 0x20, 0, 0x10);
-    *(f32 *)(selfBytes + 0x1C) = lbl_80562090;
+    *(f32 *)(selfBytes + 0x1C) = gConstFloatOne;
     sourceInterface = *(SecondVTable **)(selfBytes + 0x38);
     initValue = sourceInterface->g26();
     LoadFloatOption(initValue, &lbl_8055A480, (f32 *)(selfBytes + 0x1C));
@@ -1835,7 +1835,7 @@ extern unsigned char gCarRecordTable[];
 /* Global table of 0xA0-byte car records this function fills from a car. */
 #define sCarTable gCarRecordTable
 #define kInitZero gConstFloatZero  /* 0.0f */
-#define kInitOne  lbl_80562090  /* 1.0f */
+#define kInitOne  gConstFloatOne  /* 1.0f */
 #pragma scheduling invalid_target
 /* Fill this car's 0xA0-byte record in the global car table: copy its name from
  * the racer object, then initialise the four groups of float parameters to
@@ -1958,7 +1958,7 @@ extern "C" void fn_80191860(void *arg0, void *arg1) {
     f32 dot;
     if (*(s32 *)((u8 *)ctrl + 0x30) == 0)
         return;
-    if (*(f32 *)((u8 *)*(void **)((u8 *)ctrl + 0x34) + 0x2618) > lbl_80562090) {
+    if (*(f32 *)((u8 *)*(void **)((u8 *)ctrl + 0x34) + 0x2618) > gConstFloatOne) {
         *(s32 *)((u8 *)ctrl + 0x30) = 4;
         return;
     }
@@ -2016,7 +2016,7 @@ extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADBC(void *, f32);
 extern volatile f32 lbl_8055E51C;
 extern int defaultProxer;
-extern f32 gConstFloatZero, lbl_80562090, lbl_80562094, lbl_805620D0;
+extern f32 gConstFloatZero, gConstFloatOne, lbl_80562094, lbl_805620D0;
 extern f32 lbl_805620D4, lbl_805620D8;
 extern u8 lbl_8055E52A;
 extern void applyForceAtPoint(void *, f32 *, f32 *);
@@ -2222,7 +2222,7 @@ void fn_80191AB4(void *arg0) {
     if ((*(s32 *)((char *)(__AXFXGetLfoSinTable_801769CC()) + 0x10)) & 2) {
         var_f29 = lbl_80562094;
     } else {
-        var_f29 = lbl_80562090;
+        var_f29 = gConstFloatOne;
     }
     temp_r3_2 = (*(void ***)((char *)(arg0) + 0x38));
     (*(s32 (**)(void **, s32))((char *)(*temp_r3_2) + 8))(temp_r3_2, fn_8018B084((*(void **)((char *)(arg0) + 0x34))));
@@ -2242,14 +2242,14 @@ void fn_80191AB4(void *arg0) {
     temp_r4_3 = (*(void **)((char *)(arg0) + 0x34));
     (*(s8 *)((char *)(temp_r4_3) + 0x260E)) = (*(s8 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x30))((*(void ***)((char *)(arg0) + 0x38)));
     if ((*(s32 *)((char *)(__AXFXGetLfoSinTable_801769CC()) + 4)) & 0x20000) {
-        var_f28 = lbl_80562090;
+        var_f28 = gConstFloatOne;
     } else {
         var_f28 = lbl_80562080;
     }
     if ((s32) (gFrameCount - (*(s32 *)((char *)(arg0) + 0xC))) > 0xA) {
         temp_r4_4 = (*(void **)((char *)(arg0) + 0x34));
         if (((*(f32 *)((char *)(temp_r4_4) + 0x25F4)) > lbl_805620D4) && (temp_f31 < lbl_805620D8) && ((s32) (*(s32 *)((char *)(temp_r4_4) + 0x2620)) >= 3) && ((s32) lbl_8055E52A == 0)) {
-            var_f0 = lbl_80562090;
+            var_f0 = gConstFloatOne;
             vectors.vecA[0] = (*(f32 *)((char *)(temp_r4_4) + 0x54)) + ((*(f32 *)((char *)(temp_r4_4) + 0x48)) * gConstFloatZero);
             vectors.vecA[1] = (*(f32 *)((char *)(temp_r4_4) + 0x58)) + ((*(f32 *)((char *)(temp_r4_4) + 0x4C)) * gConstFloatZero);
             vectors.vecA[2] = (*(f32 *)((char *)(temp_r4_4) + 0x5C)) + ((*(f32 *)((char *)(temp_r4_4) + 0x50)) * gConstFloatZero);
@@ -2257,15 +2257,15 @@ void fn_80191AB4(void *arg0) {
             temp_f1 = (*(f32 *)((char *)(temp_r3_7) + 0x25F0));
             if (var_f0 >= temp_f1) var_f0 = temp_f1;
             if (var_f0 <= lbl_80562094) var_f0 = lbl_80562094;
-            if (lbl_80562090 < (((*(f32 *)((char *)(temp_r3_7) + 0x25D4)) - lbl_805620DC) / lbl_805620E0)) {
+            if (gConstFloatOne < (((*(f32 *)((char *)(temp_r3_7) + 0x25D4)) - lbl_805620DC) / lbl_805620E0)) {
 
             }
-            var_f4 = lbl_80562090;
+            var_f4 = gConstFloatOne;
             temp_f2 = var_f4 - gConstFloatZero;
             temp_f1_2 = lbl_805620E4 * (var_f0 * -(*(f32 *)((char *)(temp_r3_7) + 0x128)));
             if (var_f4 >= temp_f1_2) var_f4 = temp_f1_2;
             if (var_f4 <= gConstFloatZero) var_f4 = gConstFloatZero;
-            var_f8 = lbl_80562090;
+            var_f8 = gConstFloatOne;
             temp_f5 = var_f8 - (temp_f2 * var_f4 * (var_f0 * var_f0));
             vectors.vecA[0] *= temp_f5;
             vectors.vecA[1] *= temp_f5;
@@ -2322,7 +2322,7 @@ void fn_80191AB4(void *arg0) {
             vectors.vecC[2] = temp_f0_4;
             temp_r3_9 = (*(void ***)((char *)(arg0) + 0x38));
             temp_f1_6 = (*(f32 (**)(void **, f32, f32, f32, f32, f32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x14))((*(void ***)((char *)(arg0) + 0x38)), temp_f1_5, temp_f2_2, temp_f3_2, temp_f4_2, gConstFloatZero);
-            temp_f7_2 = lbl_80562090 - (temp_f30 * temp_f30);
+            temp_f7_2 = gConstFloatOne - (temp_f30 * temp_f30);
             vectors.vecC[0] = vectors.vecC[0] * temp_f1_6 * temp_f7_2;
             vectors.vecC[1] = vectors.vecC[1] * temp_f1_6 * temp_f7_2;
             vectors.vecC[2] = temp_f0_4 * temp_f1_6 * temp_f7_2;
@@ -2358,16 +2358,16 @@ void fn_80191AB4(void *arg0) {
         if ((PSVECDotProduct(((u8 *)temp_r4_5 + 0x118), ((u8 *)temp_r4_5 + 0x54)) < lbl_805620FC) || (temp_r3_16 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > lbl_80562100) != 0))) {
             temp_r3_17 = (*(void ***)((char *)(arg0) + 0x38));
             temp_f1_7 = (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38)));
-            var_f0_2 = lbl_80562090;
+            var_f0_2 = gConstFloatOne;
             if (var_f0_2 <= temp_f1_7) var_f0_2 = temp_f1_7;
             fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), var_f0_2);
         } else {
-            fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), lbl_80562090);
+            fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
             var_f24 = gConstFloatZero;
             if ((*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x25D0)) < lbl_80562104) {
                 temp_r3_18 = (*(void ***)((char *)(arg0) + 0x38));
                 temp_f1_8 = (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38)));
-                var_f0_3 = lbl_80562090;
+                var_f0_3 = gConstFloatOne;
                 if (var_f0_3 <= temp_f1_8) var_f0_3 = temp_f1_8;
                 fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), var_f0_3);
             }
@@ -2383,7 +2383,7 @@ void fn_80191AB4(void *arg0) {
         (*(s32 (**)(void **, s32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x24))((*(void ***)((char *)(arg0) + 0x38)), fn_8018B06C((*(void **)((char *)(arg0) + 0x34))));
     }
     temp_r3_22 = (*(void ***)((char *)(arg0) + 0x38));
-    temp_f0_5 = lbl_80562090 - (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x1C))((*(void ***)((char *)(arg0) + 0x38)));
+    temp_f0_5 = gConstFloatOne - (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x1C))((*(void ***)((char *)(arg0) + 0x38)));
     if (var_f24 <= temp_f0_5) var_f24 = temp_f0_5;
     fn_8018ADC4((*(void **)((char *)(arg0) + 0x34)), var_f24);
     if (((s32) lbl_8055E52B != 0) && (temp_r3_23 = (*(void ***)((char *)(arg0) + 0x38)), (((*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x3C))((*(void ***)((char *)(arg0) + 0x38))) == 0) == 0))) {
@@ -2398,7 +2398,7 @@ void fn_80191AB4(void *arg0) {
     temp_r3_24 = (*(void ***)((char *)(arg0) + 0x38));
     temp_r29 = (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x2C))((*(void ***)((char *)(arg0) + 0x38)));
     if ((fn_801796B4() != 0) || (fn_801796C4() != 0)) {
-        fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), lbl_80562090);
+        fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
         fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         fn_8018ADA4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         if ((s32) (*(u8 *)((char *)(arg0) + 4)) == 0) {
@@ -2428,14 +2428,14 @@ void fn_80191AB4(void *arg0) {
     }
     temp_r3_29 = (*(void ***)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x270));
     if ((s32) (*(u8 *)((char *)((*(void *(**)(void **))((char *)(*temp_r3_29) + 0x10))(temp_r3_29)) + 0x28)) != 0) {
-        fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), lbl_80562090);
+        fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
         fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         fn_8018ADA4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
     }
     temp_f24_2 = -PSVECDotProduct(((u8 *)arg0 + 0x10), ((u8 *)(*(void **)((char *)(arg0) + 0x34)) + 0x3C));
     temp_f1_9 = (f32) __fabsf(PSVECDotProduct(((u8 *)arg0 + 0x10), ((u8 *)(*(void **)((char *)(arg0) + 0x34)) + 0x54)));
     if (temp_f24_2 >= gConstFloatZero) {
-        var_f2 = lbl_80562090;
+        var_f2 = gConstFloatOne;
     } else {
         var_f2 = lbl_80562094;
     }
@@ -2448,7 +2448,7 @@ void fn_80191AB4(void *arg0) {
     temp_f5_6 = (*(f32 *)((char *)(arg0) + 0x2C));
     temp_f4_3 = gConstFloatZero + (f32) __fabsf(temp_f5_3) + (f32) __fabsf(temp_f5_4) + (f32) __fabsf(temp_f5_5) + (f32) __fabsf(temp_f5_6);
     if ((gConstFloatZero + temp_f5_3 + temp_f5_4 + temp_f5_5 + temp_f5_6) > gConstFloatZero) {
-        var_f0_4 = lbl_80562090;
+        var_f0_4 = gConstFloatOne;
     } else {
         var_f0_4 = lbl_80562094;
     }
@@ -2458,10 +2458,10 @@ void fn_80191AB4(void *arg0) {
     temp_f28 = temp_f4_3 * var_f0_4 * (*(f32 *)((char *)(arg0) + 0x1C)) * lbl_80562108;
     temp_f24_3 = temp_f2_3 + temp_f1_10;
     temp_f1_11 = ((f32 (*)(void *, void *, f32, f32))PSVECMag)((u8 *)((u8 *)temp_r4_6 + 0x26B4), temp_r4_6, temp_f1_10, temp_f2_3);
-    var_f5 = lbl_80562090;
+    var_f5 = gConstFloatOne;
     temp_f0_6 = lbl_805620BC * (*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x264C));
     if (var_f5 >= temp_f0_6) var_f5 = temp_f0_6;
-    var_f3 = lbl_80562090;
+    var_f3 = gConstFloatOne;
     temp_f27 = (lbl_8056210C * temp_f1_11) + var_f5;
     (*(f32 *)((char *)(arg0) + 0x40)) = (f32) ((lbl_80562110 * (*(f32 *)((char *)(arg0) + 0x40))) + (lbl_80562114 * temp_f1_11));
     if (var_f3 >= temp_f24_3) var_f3 = temp_f24_3;
@@ -2475,7 +2475,7 @@ void fn_80191AB4(void *arg0) {
         if (temp_r29 != 0) {
             var_f2_2 = lbl_80562094;
         } else {
-            var_f2_2 = lbl_80562090;
+            var_f2_2 = gConstFloatOne;
         }
         temp_f1_13 = lbl_805620D0 * temp_f27;
         temp_f24_4 = (temp_f1_13 + (lbl_805620D0 * temp_f26)) * var_f2_2;
@@ -2483,23 +2483,23 @@ void fn_80191AB4(void *arg0) {
         (*(s32 (**)(void **, f32, f32, f32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x50))((*(void ***)((char *)(arg0) + 0x38)), gConstFloatZero, lbl_805620D0 * fn_8018AE4C(temp_r30_3, temp_f1_13), temp_f28 + temp_f24_4);
         temp_r30_4 = (*(void **)((char *)(arg0) + 0x34));
         var_f1 = (*(f32 *)((char *)(temp_r30_4) + 0x25D4)) / lbl_805620D8;
-        if (lbl_80562090 < var_f1) {
-            var_f1 = lbl_80562090;
+        if (gConstFloatOne < var_f1) {
+            var_f1 = gConstFloatOne;
         }
         if (var_f1 <= gConstFloatZero) var_f1 = gConstFloatZero;
-        temp_f25 = lbl_80562090 * var_f1;
+        temp_f25 = gConstFloatOne * var_f1;
         vectors.vecE[0] = (*(f32 *)((char *)(temp_r30_4) + 0x124)) * lbl_80562128;
         vectors.vecE[1] = (*(f32 *)((char *)(temp_r30_4) + 0x128)) * lbl_80562128;
         vectors.vecE[2] = (*(f32 *)((char *)(temp_r30_4) + 0x12C)) * lbl_80562128;
         temp_f1_14 = PSVECMag(&vectors.vecE[0]);
         if (temp_f1_14 > lbl_8056212C) {
-            temp_f4_4 = lbl_80562090 / temp_f1_14;
+            temp_f4_4 = gConstFloatOne / temp_f1_14;
             temp_f30_2 = temp_f4_4 * vectors.vecE[1];
             temp_f29 = temp_f4_4 * vectors.vecE[0];
             temp_f31_2 = temp_f4_4 * vectors.vecE[2];
             temp_f28_2 = (f32) sin(vectors.vecE[1], vectors.vecE[0], temp_f4_4);
             temp_f9 = (f32) cos(temp_f1_14);
-            temp_f0_7 = lbl_80562090 - temp_f9;
+            temp_f0_7 = gConstFloatOne - temp_f9;
             temp_f3_3 = temp_f28_2 * temp_f31_2;
             temp_f6_2 = temp_f0_7 * temp_f29;
             temp_f4_5 = temp_f30_2 * temp_f6_2;
@@ -2518,14 +2518,14 @@ void fn_80191AB4(void *arg0) {
             sp88 = temp_f9 + (temp_f0_7 * (temp_f31_2 * temp_f31_2));
         } else {
             sp6C = gConstFloatZero;
-            sp68 = lbl_80562090;
+            sp68 = gConstFloatOne;
             sp70 = gConstFloatZero;
             sp74 = gConstFloatZero;
-            sp78 = lbl_80562090;
+            sp78 = gConstFloatOne;
             sp7C = gConstFloatZero;
             sp80 = gConstFloatZero;
             sp84 = gConstFloatZero;
-            sp88 = lbl_80562090;
+            sp88 = gConstFloatOne;
         }
         temp_r3_32 = (*(void **)((char *)(arg0) + 0x34));
         temp_r3_33 = ((u8 *)temp_r3_32 + 0x3C);
@@ -2542,7 +2542,7 @@ void fn_80191AB4(void *arg0) {
             sp20[2] = ((*(f32 *)((char *)(temp_r3_33) + 8)) * sp88) + (((*(f32 *)((char *)(temp_r3_32) + 0x3C)) * sp70) + ((*(f32 *)((char *)(temp_r3_33) + 4)) * sp7C));
         }
         var_f3_2 = gConstFloatZero;
-        temp_f0_10 = lbl_80562090 - (lbl_80562080 * ((*(f32 *)((char *)(temp_r30_4) + 0x2414)) + (*(f32 *)((char *)(temp_r30_4) + 0x2488))));
+        temp_f0_10 = gConstFloatOne - (lbl_80562080 * ((*(f32 *)((char *)(temp_r30_4) + 0x2414)) + (*(f32 *)((char *)(temp_r30_4) + 0x2488))));
         if (var_f3_2 <= temp_f0_10) var_f3_2 = temp_f0_10;
         temp_r3_34 = (*(void **)((char *)(arg0) + 0x34));
         var_f24_2 = lbl_805620C0;
@@ -2553,7 +2553,7 @@ void fn_80191AB4(void *arg0) {
         if (var_f2_3 >= temp_f0_12) var_f2_3 = temp_f0_12;
         if (var_f2_3 <= lbl_80562130) var_f2_3 = lbl_80562130;
         temp_r3_35 = (*(void **)((char *)(arg0) + 0x34));
-        var_f3_3 = lbl_80562090;
+        var_f3_3 = gConstFloatOne;
         temp_f0_13 = (f32) __fabsf((*(f32 *)((char *)(temp_r3_35) + 0x25F0))) / lbl_805620D0;
         if (var_f3_3 >= temp_f0_13) var_f3_3 = temp_f0_13;
         if (var_f3_3 <= gConstFloatZero) var_f3_3 = gConstFloatZero;
@@ -2562,7 +2562,7 @@ void fn_80191AB4(void *arg0) {
         var_f4_2 = (*(f32 *)((char *)(temp_r3_35) + 0x23B8));
         if (var_f4_2 <= gConstFloatZero) var_f4_2 = gConstFloatZero;
         var_f1_3 = lbl_80562134 * (var_f4_2 + var_f1_2);
-        if (var_f1_3 >= lbl_80562090) var_f1_3 = lbl_80562090;
+        if (var_f1_3 >= gConstFloatOne) var_f1_3 = gConstFloatOne;
         temp_r3_36 = (*(void ***)((char *)(arg0) + 0x38));
         (*(s32 (**)(void **, f32, f32, f32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x54))((*(void ***)((char *)(arg0) + 0x38)), temp_f25 * var_f3_2 * var_f1_3, var_f2_3 * var_f3_3, lbl_805620D4);
         temp_r3_37 = (*(void ***)((char *)(arg0) + 0x38));
@@ -2758,12 +2758,12 @@ int fn_80192C68(void *obj) {
 }
 
 #pragma scheduling invalid_target
-extern f32 gConstFloatZero, lbl_80562090, lbl_805620AC;
+extern f32 gConstFloatZero, gConstFloatOne, lbl_805620AC;
 #pragma scheduling invalid_target
 /* Reads a packed byte at +6 in the object's linked data (+8), normalizes it to [0,1], and returns the scaled value. */
 f32 getNormalizedPackedByte(void *arg0) {
     #define FLOAT_ZERO gConstFloatZero /* 0.0f: floor of the normalization */
-    #define FLOAT_ONE  lbl_80562090 /* 1.0f: ceiling of the normalization */
+    #define FLOAT_ONE  gConstFloatOne /* 1.0f: ceiling of the normalization */
     #define FLOAT_255  lbl_805620AC /* 255.0f: 8-bit range divisor */
     u8 packed = *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 8) + 6);
     u8 raw;
@@ -2785,12 +2785,12 @@ f32 getNormalizedPackedByte(void *arg0) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-extern f32 gConstFloatZero, lbl_80562090, lbl_805620AC, lbl_80562094, lbl_80562138;
+extern f32 gConstFloatZero, gConstFloatOne, lbl_805620AC, lbl_80562094, lbl_80562138;
 #pragma scheduling invalid_target
 f32 getByte5AsSignedUnit(void *object) {
     /* Map unsigned byte +5 of the object referenced at object+8 from 0..255 to the signed range -1..+1, clamped. */
     #define FLOAT_ZERO gConstFloatZero /* 0.0f: floor of the normalization */
-    #define FLOAT_ONE  lbl_80562090 /* 1.0f: ceiling of the normalization */
+    #define FLOAT_ONE  gConstFloatOne /* 1.0f: ceiling of the normalization */
     #define FLOAT_255  lbl_805620AC /* 255.0f: 8-bit range divisor */
     #define NEG_ONE    lbl_80562094 /* -1.0f: floor of the signed range */
     #define RANGE_TWO  lbl_80562138 /* 2.0f: width of the signed range */
@@ -2811,15 +2811,15 @@ f32 getByte5AsSignedUnit(void *object) {
     #undef RANGE_TWO
 }
 #pragma scheduling on
-extern f32 gConstFloatZero, lbl_80562090, lbl_80562094, lbl_805620AC, lbl_80562138;
+extern f32 gConstFloatZero, gConstFloatOne, lbl_80562094, lbl_805620AC, lbl_80562138;
 #pragma scheduling invalid_target
 /* Reads byte +4 from the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-1,1] via lbl_80562094 + value*lbl_80562138. */
 /* Map byte +4 of the linked data object (state+8) from [0,255] to [-1,1]: normalize by 255.0f, clamp to [0,1], then return -1.0f + 2.0f * value. */ f32 getByte4AsSignedUnit(void *object) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 4);
     f32 normalized = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
     f32 clamped;
-    if (lbl_80562090 < normalized) {
-        clamped = lbl_80562090;
+    if (gConstFloatOne < normalized) {
+        clamped = gConstFloatOne;
     } else {
         clamped = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
     }
@@ -2845,13 +2845,13 @@ s32 fn_80192E20(void *obj) {
     swappedNibbleByte = packedByte & 0x0F;
     swappedNibbleByte = __rlwimi(swappedNibbleByte, packedByte, 4, 24, 27);
     scaled = ((f32)swappedNibbleByte - gConstFloatZero) / lbl_805620AC;
-    if (lbl_80562090 < scaled) {
-        value = lbl_80562090;
+    if (gConstFloatOne < scaled) {
+        value = gConstFloatOne;
     } else {
         value = ((f32)(u8)swappedNibbleByte - gConstFloatZero) / lbl_805620AC;
     }
     value = value > gConstFloatZero ? value : gConstFloatZero;
-    return gConstFloatZero + value * lbl_80562090;
+    return gConstFloatZero + value * gConstFloatOne;
 }
 #pragma scheduling on
 
@@ -2863,8 +2863,8 @@ f32 getHalfword0AsSteering(void *object) {
     u16 rawAngle = *(u16 *)*(void **)((u8 *)object + 8);
     f32 normalized = ((f32)rawAngle - gConstFloatZero) / gHalfwordMax;
     f32 clamped;
-    if (lbl_80562090 < normalized) {
-        clamped = lbl_80562090;
+    if (gConstFloatOne < normalized) {
+        clamped = gConstFloatOne;
     } else {
         clamped = ((f32)rawAngle - gConstFloatZero) / gHalfwordMax;
     }
