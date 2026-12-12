@@ -120,7 +120,7 @@ void fn_801F4DC4(void) {
     simulateFabricGroup(gFabricGroup);
 }
 
-/* Draw every 0x48-byte ClothEntry in the global cloth group (fn_801F7220 calls fn_801F6880 on each). */
+/* Draw every 0x48-byte ClothEntry in the global cloth group (fn_801F7220 calls drawClothMesh on each). */
 void drawClothEntries(void) {
     fn_801F7220(gFabricGroup);
 }
@@ -1152,7 +1152,7 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
 }
 #pragma push
 #pragma processor 750
-void fn_801F6880(void *rawArg) {
+void drawClothMesh(void *rawArg) {
     typedef struct {
         float x, y, z;
     } ClothVec_801F6880;
@@ -1312,7 +1312,7 @@ void fn_801F6B98(void *container) {
     entry = container;
     while (i < *(int *)((char *)container + 0x900)) {
         if (*(unsigned char *)((char *)entry + 0x38) != 0) {
-            fn_801F6880(entry);
+            drawClothMesh(entry);
         }
         entry = (char *)entry + 0x48;
         i++;
@@ -1499,7 +1499,7 @@ void *initFabricGroup(void *pool) {
 }
 
 extern void releaseClothEntry(void *);
-extern void fn_801F6880(void *);
+extern void drawClothMesh(void *);
 /* fn_80128668 is the game's C++ operator delete for ring-heap objects: it calls
  * MemFreeRing(object, 3). Renaming the symbol would rebuild 265 units, so alias it here. */
 #define freeHeapRingObject fn_80128668
@@ -1565,13 +1565,13 @@ void simulateFabricGroup(void *clothGroup) {
 
 #pragma dont_inline on
 void fn_801F7220(void *arg0) {
-    /* Call fn_801F6880 for each 0x48-byte entry in the container (count at +0x120). */
+    /* Call drawClothMesh for each 0x48-byte entry in the container (count at +0x120). */
     void *entry;
     int i;
     i = 0;
     entry = arg0;
     while (i < *(int *)((char *)arg0 + 0x120)) {
-        fn_801F6880(entry);
+        drawClothMesh(entry);
         entry = (char *)entry + 0x48;
         i++;
     }
@@ -1634,7 +1634,7 @@ void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 
 #pragma dont_inline on
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
- * whose visibility flag at +0x38 is set, with fn_801F6880. The two cursors
+ * whose visibility flag at +0x38 is set, with drawClothMesh. The two cursors
  * walk the same entries; the original kept them apart. */
 void drawVisibleClothMeshes(void *list) {
     void *flagCursor;
@@ -1644,7 +1644,7 @@ void drawVisibleClothMeshes(void *list) {
     flagCursor = list;
     entry = list;
     while (i < *(int *)((char *)list + 0x2A0)) {
-        if (*(unsigned char *)((char *)flagCursor + 0x38) != 0) fn_801F6880(entry);
+        if (*(unsigned char *)((char *)flagCursor + 0x38) != 0) drawClothMesh(entry);
         flagCursor = (char *)flagCursor + 0x54;
         entry = (char *)entry + 0x54;
         i++;
