@@ -55,7 +55,7 @@ extern "C" float lbl_805645B8;
 extern "C" void createEngineFireEffect(void*);
 extern "C" void* createFXSequence(char*);
 extern "C" int Event_RegisterHandler(void*, int);
-extern "C" int fn_8029AEE8(void*);
+extern "C" int clearExhaustTorchMan(void*);
 extern "C" float lbl_805645C8;
 extern "C" float lbl_805645E8;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -1955,7 +1955,7 @@ extern "C" char attrExhaustTorchSize[];
 /* Initializes the "ExhaustTorchMan" object: loads the backfire textures (initBackfireTextures),
  * then sets each note track's exhaust/torch size slot (at +0x1C0, stride 4) to 1.0,
  * overriding it with the engine object's "exhaust_torch_size" when the track has an
- * "engine" property, and finally clears the object's base storage (fn_8029AEE8). */
+ * "engine" property, and finally clears the object's base storage (clearExhaustTorchMan). */
 extern "C" int ExhaustTorchMan_init(void *torches) {
     /* The engine property object: slot 0x20 applies a named float property. */
     class EngineObject {
@@ -1990,7 +1990,7 @@ extern "C" int ExhaustTorchMan_init(void *torches) {
         sizeSlot = (char *)sizeSlot + 4;
         trackIndex += 1;
     }
-    fn_8029AEE8(torches);
+    clearExhaustTorchMan(torches);
     return (int)torches;
 }
 #pragma pop
@@ -2008,7 +2008,7 @@ extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void* this_, int deleteFl
 }
 
 /* Clear an ExhaustTorchMan object: zero its per-slot storage (0x1C0 bytes) and its trailing count field at +0x1E0. */
-extern "C" int fn_8029AEE8(void *torches) {
+extern "C" int clearExhaustTorchMan(void *torches) {
     memset(torches, 0, 0x1C0);
     *(int *)((char *)torches + 0x1E0) = 0;
 }
@@ -2473,7 +2473,7 @@ void* fn_8029B9A4(void* this_, int deletingFlag) {
     return this_;
 }
 
-extern "C" int fn_8029AEE8(void *);
+extern "C" int clearExhaustTorchMan(void *);
 #pragma use_lmw_stmw off
 extern "C" int resetBackfireMan(void *arg0) {
     char *entry = (char *)arg0;
@@ -2496,7 +2496,7 @@ extern "C" int resetBackfireMan(void *arg0) {
         entry += 0x14;
         trackIndex++;
     }
-    return fn_8029AEE8(((struct BackfireMan *)base)->torches);
+    return clearExhaustTorchMan(((struct BackfireMan *)base)->torches);
 }
 #pragma use_lmw_stmw reset
 extern "C" void fn_8029BA8C(void* backfireMan) {
@@ -2629,7 +2629,7 @@ extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
-extern "C" int fn_8029AEE8(void*);
+extern "C" int clearExhaustTorchMan(void*);
 extern "C" int drawExhaustTorchMan(int);
 extern "C" void clearTorchFireCount(void *torchFireMan) {
     /* Clear the TorchFireMan's active fire-effect count (+0xA4) at the start of a frame. */
@@ -2642,7 +2642,7 @@ extern "C" int Event_RegisterHandler(void*, int);
 extern "C" int fn_8029C190(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
-extern "C" int fn_8029AEE8(void*);
+extern "C" int clearExhaustTorchMan(void*);
 #pragma scheduling invalid_target
 /* Spawn fire effects for every active record in the TorchFireMan's fire list. */
 extern "C" void spawnTorchFireEffects(void* torchFireMan) {
