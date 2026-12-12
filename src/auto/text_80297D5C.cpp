@@ -19,7 +19,7 @@ extern "C" void clearTorchFireCount(void *);
 extern "C" void fn_80299504(void *);
 extern "C" void deactivateTexPatternSlots(void *);
 extern "C" void noopRingFireUpdate(void);
-extern "C" void fn_8029A114(void *);
+extern "C" void initVehicleShadowState(void *);
 extern "C" void fn_8029A8B8(void *);
 
 struct Fn80299A88Matrix { float v[9]; };
@@ -301,7 +301,7 @@ extern "C" void updateEffectSubsystems(void) {
         ((void (*)(void *))noopRingFireUpdate)(gRingFireEffects);
     }
     if (gVehicleShadowState != 0) {
-        fn_8029A114(gVehicleShadowState);
+        initVehicleShadowState(gVehicleShadowState);
     }
     if (gBoostFireEffects != 0) {
         fn_8029A8B8(gBoostFireEffects);
@@ -1393,7 +1393,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
         *(float *)((char *)ring + 0x98) = time + lbl_80564594;
     }
 }
-/* The 0x44-byte shadow record shared by the functions below (fn_8029A114,
+/* The 0x44-byte shadow record shared by the functions below (initVehicleShadowState,
  * refreshVehicleShadow, updateVehicleShadow, attachVehicleShadow, updateShadowFromCar):
  *   +0x00 9 floats  the vehicle's 3x3 orientation, copied from its object record
  *   +0x24 3 floats  the object record's translation (transformShadowAnchor's a[9..11])
@@ -1401,7 +1401,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
  *   +0x3C int       vehicle index this shadow follows, -1 when free
  *   +0x40 int       the shadow-pool (gTexPatternSlots) slot it holds, -1 when none
  * Initialize a 0x44-byte transform/state block to identity-like floats and invalid indices (-1). */
-extern "C" void fn_8029A114(void* state) {
+extern "C" void initVehicleShadowState(void* state) {
     float zero = lbl_8056459C;
     float one = onePointZero;
     volatile float scratch[3];
