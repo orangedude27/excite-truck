@@ -1625,13 +1625,13 @@ s32 fn_80262160(void) {
     return 0;
 }
 
-void updateUiWindowGroup(void *obj) {
+/* Per-frame UI update: resets the animation clock and clears the widget's pending flag, then shows window group 0x1E or hides it. */ void updateUiWindowGroup(void *widget) {
     /* If the object's flag at +0x1E is set while lbl_8055F3E9 is set and lbl_8055F3EA is clear,
        clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with showActiveWindowGroup if
        lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with hideActiveWindowGroup. */
-    if (*(u8 *)((u8 *)obj + 0x1E) && lbl_8055F3E9 && !lbl_8055F3EA) {
+    if (*(u8 *)((u8 *)widget + 0x1E) && lbl_8055F3E9 && !lbl_8055F3EA) {
         updateUiAnimationClock(0);
-        *(u8 *)((u8 *)obj + 0x1E) = 0;
+        *(u8 *)((u8 *)widget + 0x1E) = 0;
     }
     if (lbl_8055F3EB && !lbl_8055F3EA) {
         showActiveWindowGroup(0x1E);
