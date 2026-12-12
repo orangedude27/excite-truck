@@ -240,19 +240,19 @@ void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
     OSRestoreInterrupts(state);
 }
 
-void AXSetVoiceSrcParams(void *arg0, void *arg1) {
+/* Copy an AXPBSRC parameter block into the voice's SRC fields (0x1E8) with interrupts disabled, then flag the voice's SRC for re-sync (bit 0x20000). */ void AXSetVoiceSrcParams(void *vpb, void *src) {
     /* Copy AXPBSRC parameters into the voice's parameter block and mark SRC sync. */
-    int enabled;
-    enabled = OSDisableInterrupts();
-    *(unsigned short *)((char *)arg0 + 0x1E8) = *(unsigned short *)arg1;
-    *(unsigned short *)((char *)arg0 + 0x1EA) = *(unsigned short *)((char *)arg1 + 2);
-    *(unsigned short *)((char *)arg0 + 0x1EC) = *(unsigned short *)((char *)arg1 + 4);
-    *(unsigned short *)((char *)arg0 + 0x1EE) = *(unsigned short *)((char *)arg1 + 6);
-    *(unsigned short *)((char *)arg0 + 0x1F0) = *(unsigned short *)((char *)arg1 + 8);
-    *(unsigned short *)((char *)arg0 + 0x1F2) = *(unsigned short *)((char *)arg1 + 0xA);
-    *(unsigned short *)((char *)arg0 + 0x1F4) = *(unsigned short *)((char *)arg1 + 0xC);
-    *(unsigned int *)((char *)arg0 + 0x1C) = (*(unsigned int *)((char *)arg0 + 0x1C) & 0xFFFBFFFF) | 0x20000;
-    OSRestoreInterrupts(enabled);
+    int savedInterruptState;
+    savedInterruptState = OSDisableInterrupts();
+    *(unsigned short *)((char *)vpb + 0x1E8) = *(unsigned short *)src;
+    *(unsigned short *)((char *)vpb + 0x1EA) = *(unsigned short *)((char *)src + 2);
+    *(unsigned short *)((char *)vpb + 0x1EC) = *(unsigned short *)((char *)src + 4);
+    *(unsigned short *)((char *)vpb + 0x1EE) = *(unsigned short *)((char *)src + 6);
+    *(unsigned short *)((char *)vpb + 0x1F0) = *(unsigned short *)((char *)src + 8);
+    *(unsigned short *)((char *)vpb + 0x1F2) = *(unsigned short *)((char *)src + 0xA);
+    *(unsigned short *)((char *)vpb + 0x1F4) = *(unsigned short *)((char *)src + 0xC);
+    *(unsigned int *)((char *)vpb + 0x1C) = (*(unsigned int *)((char *)vpb + 0x1C) & 0xFFFBFFFF) | 0x20000;
+    OSRestoreInterrupts(savedInterruptState);
 }
 
 extern float lbl_80560AE8;
