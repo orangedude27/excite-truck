@@ -2182,7 +2182,7 @@ extern void fn_801AC0A0();
 extern void notifySoeventListenersList2(void *, int);
 extern void fn_801A9AB0(void *, void *);
 extern void notifySecondDispatchListeners(void *);
-extern void fn_801D0934(void *);
+extern void notifySolidListenersList2(void *);
 #pragma push
 #pragma opt_propagation off
 /* Destructor for a "DynamicObstacle": reset the primary and +0x23C embedded notifier vtables,
@@ -2197,7 +2197,7 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
         if (notifier != 0) {
             notifier = (u8 *)notifier + 0x23C;
         }
-        fn_801D0934(notifier);
+        notifySolidListenersList2(notifier);
         *(int *)((u8 *)obstacle + 0x240) = 0;
         if (obstacle != 0) {
             lbl_8055E5E4 = 0;
