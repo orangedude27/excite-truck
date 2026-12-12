@@ -637,7 +637,7 @@ void fn_802EAB28(void) {
     extern long Abend_Log(char *, long);
     extern long *fn_802EA834(long, long *);
     extern long initAudioStream(void *, long, long, long);
-    extern void fn_800BEDE0(long, void *);
+    extern void getCardAudioInfo(long, void *);
     extern long fn_800BDF4C(long, long, void *, long, long, long *, long);
     extern int strncmp(const char *, const char *, unsigned long);
     extern char *strncpy(char *, const char *, unsigned long);
@@ -832,7 +832,7 @@ void fn_802EAB28(void) {
                             }
                             if (lbl_80560098 != 0) {
                                 memset(info, 0, 0x14);
-                                fn_800BEDE0(lbl_80560098, info);
+                                getCardAudioInfo(lbl_80560098, info);
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x438, info[0]);
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x450, info[1]);
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x460, info[2]);

@@ -136,7 +136,7 @@ extern "C" const char lbl_8031E83C[];
 
 static inline s32 fn_800C2DBC_mul20(s32 a, s32 b) { return (s32)(((s64)a * b) >> 20); }
 /* The audio-stream context initAudioStream allocates (0xED78 bytes); these are the
- * fields the stream-header reader (parseAudioStreamHeader) fills and fn_800BEDE0 reports. */
+ * fields the stream-header reader (parseAudioStreamHeader) fills and getCardAudioInfo reports. */
 struct VFiPFCard {
     s8 unk0;      /* channels: 1 mono, 2 stereo */
     u8 pad1[3];
@@ -6322,7 +6322,7 @@ block61:
 /* Reads a VFiPFCard's audio settings into the output record: a flag, the
  * sample rate (44.1/48/32 kHz by status mode, halved when unk4 is set), the
  * channel byte, and the two stream-size fields. */
-extern "C" void fn_800BEDE0(VFiPFCard *card, void *info) {
+extern "C" void getCardAudioInfo(VFiPFCard *card, void *info) {
     u32 rate;
     s16 mode;
     *(s32 *)info = card->unk4 == 0;
