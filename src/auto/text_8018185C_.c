@@ -500,17 +500,17 @@ extern void carStateFadeColors(int, float);
 #pragma processor 750
 #pragma dont_inline on
 /* Clamps an object's value to a random threshold when it exceeds two sampled bounds, reducing it by the second threshold. */
-void updateCarColorFade(int object) {
-    float lowerBound = 0.6f;
-    float upperBound = 0.85f;
-    float currentValue;
-    float randomUpper;
-    float randomLower;
-    randomUpper = randFloatInRange(4, lowerBound, upperBound);
-    randomLower = randFloatInRange(4, lbl_80561D0C, lbl_80561CFC);
-    currentValue = fn_802798E8(object);
-    if ((currentValue > randomUpper) && (currentValue > randomLower))
-        carStateFadeColors(object, currentValue - randomLower);
+/* Fades the car's palette colors by the overshoot when its state value at +0x294 exceeds both a random high and a random low threshold. */ void updateCarColorFade(int carState) {
+    float highThresholdMin = 0.6f;
+    float highThresholdMax = 0.85f;
+    float stateValue;
+    float highThreshold;
+    float lowThreshold;
+    highThreshold = randFloatInRange(4, highThresholdMin, highThresholdMax);
+    lowThreshold = randFloatInRange(4, lbl_80561D0C, lbl_80561CFC);
+    stateValue = fn_802798E8(carState);
+    if ((stateValue > highThreshold) && (stateValue > lowThreshold))
+        carStateFadeColors(carState, stateValue - lowThreshold);
 }
 /* Car-system init: clear the car count, store the AXFX LFO mode, initialize the vehicle pools and car tables, then reset the related flags. */ void initVehicleAndAudioState(void) {
     /* Reset vehicle/audio state, read AXFX LFO config mode, and initialize related subsystems. */
