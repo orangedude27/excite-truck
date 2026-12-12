@@ -2168,7 +2168,7 @@ int canAccessStats(void) {
 }
 #pragma dont_inline reset
 /* Deleting destructor for an effect object: releases subobjects, runs base cleanup, and optionally frees storage. */
-void *destroyIntStatRecord(void *self, s32 shouldDelete) {
+/* Deleting destructor for the int stat-record object (vtable lbl_80338024): release its two record items at +8/+0xC, switch to the base vtable, run the base cleanup (frees the owned buffer at +0), and free the object when shouldDelete. */ void *destroyIntStatRecord(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(void **)((char *)self + 4) = &lbl_80338024[0];
         fn_801CEA28((char *)self + 8);
