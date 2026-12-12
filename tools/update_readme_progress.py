@@ -19,9 +19,31 @@ DEFAULT_API = "http://127.0.0.1:6464/api/projects"
 PROJECT = "excite-truck"
 START = "<!-- BEGIN AUTO-GENERATED PROGRESS -->"
 END = "<!-- END AUTO-GENERATED PROGRESS -->"
-TIMEOUT_SECONDS = 8
+TIMEOUT_SECONDS = 15
 GIT_CONTAINER = "decompdecomp"
 CONTAINER_PROJECT = Path("/data/excite-truck")
+
+
+def _fetch_projects_via_container() -> list:
+    """Query the local decompdecomp API from inside the Docker container using server.json."""
+    script = (
+        "import json, urllib.request; "
+        f"s = json.load(open('{CONTAINER_PROJECT}/.decomp/server.json')); "
+        "req = urllib.request.Request("
+        "f'http://127.0.0.1:{s[\"port\"]}/api/projects', "
+        "headers={'User-Agent': f'decompdecomp-window/{s[\"secret\"]}'}); "
+        f"print(urllib.request.urlopen(req, timeout={TIMEOUT_SECONDS}).read().decode())"
+    )
+    result = subprocess.run(
+        ["docker", "exec", GIT_CONTAINER, "python3", "-c", script],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=TIMEOUT_SECONDS + 5,
+    )
+    if result.returncode != 0:
+        raise OSError(result.stderr.strip() or "docker exec failed")
+    return json.loads(result.stdout)
 
 
 def live_project() -> dict:
@@ -29,8 +51,11 @@ def live_project() -> dict:
     try:
         with urlopen(DEFAULT_API, timeout=TIMEOUT_SECONDS) as response:
             projects = json.load(response)
-    except (OSError, ValueError) as error:
-        raise ValueError("could not read valid JSON from the local API") from error
+    except (OSError, ValueError):
+        try:
+            projects = _fetch_projects_via_container()
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            raise ValueError("could not read valid JSON from the local API") from error
     if not isinstance(projects, list):
         raise ValueError("the local API did not return a project list")
     project = next((item for item in projects if isinstance(item, dict) and item.get("slug") == PROJECT), None)
