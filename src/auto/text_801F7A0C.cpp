@@ -381,15 +381,15 @@ extern "C" void fn_801F7A14(void *basis) {
 }
 
 #pragma use_lmw_stmw off
-extern "C" s32 decodeEncodedRecord(void *self, s32 sourceId, void *outBuf, s32 outMax) {
+extern "C" s32 decodeEncodedRecord(void *source, s32 recordIndex, void *out, s32 outSize) {
 #pragma scheduling invalid_target
-    /* If this object reports an encoded value, fetch the encoded string for sourceId
-       (v14) and base64-decode it into outBuf (up to outMax bytes); 1 on success, 0 else. */
-    s32 decoded = 0;
-    if (((F7A88Class *)self)->vC()) {
-        decoded = decodeBase64(outBuf, outMax, ((F7A88Class *)self)->v14(sourceId));
+    /* Decode the source object's encoded string for recordIndex (v14) into out
+       (at most outSize bytes); 1 on success, 0 when nothing is encoded or decoding fails. */
+    s32 result = 0;
+    if (((F7A88Class *)source)->vC()) {
+        result = decodeBase64(out, outSize, ((F7A88Class *)source)->v14(recordIndex));
     }
-    return decoded;
+    return result;
 }
 #pragma use_lmw_stmw on
 extern "C" void fn_801F7A14(void *);
