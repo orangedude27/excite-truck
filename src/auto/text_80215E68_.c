@@ -460,13 +460,13 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 }
 #pragma small_data off
 /* Remove a window pointer from the managed window table and destroy it, or log an error if it is not found. */
-void destroyWidgetWindow(u32 windowPtr) {
-    s32 slotIndex;
-    for (slotIndex = 0; slotIndex < 16; slotIndex++) {
-        u32 value = sWindowGroupTable[slotIndex];
-        if (value == windowPtr) {
-            ((void (*)(u32, s32))destroyUiGroup)(windowPtr, 1);
-            sWindowGroupTable[slotIndex] = 0;
+/* Removes a window from the 16-entry window table and destroys it; panics when the window is not registered. */ void destroyWidgetWindow(u32 window) {
+    s32 slot;
+    for (slot = 0; slot < 16; slot++) {
+        u32 entry = sWindowGroupTable[slot];
+        if (entry == window) {
+            ((void (*)(u32, s32))destroyUiGroup)(window, 1);
+            sWindowGroupTable[slot] = 0;
             return;
         }
     }
