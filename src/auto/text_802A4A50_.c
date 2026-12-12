@@ -1066,7 +1066,7 @@ void randomizeSpawnPoints(void *emitter) {
 }
 extern double fn_8002EF30(f32);
 extern f32 fn_801E8738(s32);
-extern f32 fn_801E8874(s32);
+extern f32 getPlayerNearPlane(s32);
 extern f32 fn_801E8894(s32);
 extern void getPlayerViewportRect(f32 *, f32 *, s32 *, f32 *, s32);
 extern f32 lbl_80564860;
@@ -1105,7 +1105,7 @@ void fn_802A62CC(void *arg0, s32 arg1)
   f32 temp_f9;
   f32 temp_f10;
   temp_f30 = lbl_80564850 * fn_801E8738(*((s32 *) (((u8 *) arg0) + 0x1C)));
-  temp_f31 = fn_801E8874(*((s32 *) (((u8 *) arg0) + 0x1C)));
+  temp_f31 = getPlayerNearPlane(*((s32 *) (((u8 *) arg0) + 0x1C)));
   temp_f29 = (0, fn_801E8894(*((s32 *) (((u8 *) arg0) - (-0x1C)))));
   getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *((s32 *) (((u8 *) arg0) + 0x1C)));
   temp_f30_2 = temp_f29 + temp_f31;
@@ -1501,7 +1501,7 @@ void fn_802A6E34(void *arg0)
   s32 *temp;
   temp = (s32 *) (((u8 *) arg0) + 0x10);
   temp_f30 = fn_801E8738(*temp) * lbl_80564850;
-  temp_f31 = fn_801E8874(*((s32 *) (((u8 *) arg0) + 0x10)));
+  temp_f31 = getPlayerNearPlane(*((s32 *) (((u8 *) arg0) + 0x10)));
   temp_f29 = fn_801E8894(*((s32 *) (((u8 *) arg0) + 0x10)));
   getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *((s32 *) (((u8 *) arg0) + 0x10)));
   temp_f30_2 = temp_f29 + temp_f31;

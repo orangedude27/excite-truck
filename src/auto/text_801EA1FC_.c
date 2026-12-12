@@ -16,7 +16,7 @@ extern f32 fixedNearPlane;
 extern f32 fixedFarPlane;
 extern f32 lbl_80562E48;
 extern f32 lbl_80562E4C;
-extern f32 fn_801E8874(void);
+extern f32 getPlayerNearPlane(void);
 extern f32 fn_801E8894(s32);
 extern int setCameraProjection(f32, f32, f32);
 extern f32 lbl_80562E58;
@@ -41,7 +41,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
      * set, fall back to the fixed near/far constants and the cached FOV. */
     f32 nearPlane;
     if ((u8)gFixedViewMode == 0) {
-        nearPlane = fn_801E8874();
+        nearPlane = getPlayerNearPlane();
         setCameraProjection(nearPlane, fn_801E8894(playerIndex), fov);
         return;
     }
@@ -51,7 +51,7 @@ void fn_801EA28C(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
     /* Refresh the projection/view parameters from the player's stored near/far
      * planes (config +0x4C/+0x50) and the supplied FOV value. */
-    f32 nearPlane = fn_801E8874();
+    f32 nearPlane = getPlayerNearPlane();
     f32 farPlane = fn_801E8894(playerIndex);
     setCameraProjection(nearPlane, farPlane, fov);
 }
