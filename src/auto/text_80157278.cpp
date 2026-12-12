@@ -2056,7 +2056,7 @@ extern "C" void BonusTracker_updateStandalone(void* tracker) {
     self->mTime258 = elapsedTime + frameDelta;
 }
 
-extern "C" void fn_80159BB4(Unk801577F0* self) {
+extern "C" void BonusTracker_reset(Unk801577F0* self) {
     // Reset a bonus tracker: clear the head of every record (its three counters
     // and the value at +0xC), drop both event counts and the bonus timer, put
     // the multiplier back at full and let the tracker refresh itself.
