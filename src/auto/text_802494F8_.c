@@ -1096,7 +1096,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
  * member, so it is not freed), drops the entry-array descriptor at +0x18
  * (array pointer, count and capacity), and frees the object itself only when
  * deleteFlag > 0 (the scalar-deleting-destructor case). */
-void *destroySoundArchiveSelector(void *object, s32 deleteFlag) {
+/* Destructor of the sound-archive selector: destroys its embedded memory sound archive, clears the entry-array descriptor, and frees the object when deleteFlag > 0. */ void *destroySoundArchiveSelector(void *object, s32 deleteFlag) {
     struct ArchiveSelector {
         void* vtable;                // at 0x00
         s32 field_4;                 // at 0x04
