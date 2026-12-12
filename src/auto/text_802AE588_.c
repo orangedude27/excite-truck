@@ -388,24 +388,39 @@ extern int lbl_8055F978;
 void fn_802AEAA8(void) { fn_802BDC3C(); }
 
 #pragma dont_inline applyActiveMaterialSet
-/* Initialize or refresh global UI/view state from the config object at gActiveMaterialSet and dispatch per-slot and final setup calls. */
+/* Apply the active unified material set (struct UMatSet, 0x30 bytes): with no set
+ * active yet, make set 0 the active one; then cache its texture list (+4) and the
+ * id of its name (+8) for the draw passes, (re)load its four ground/road1..3
+ * textures into their render slots and select the model built from them (+0x2C,
+ * -1 meaning none). */
 void applyActiveMaterialSet(void) {
-    int offset;
-    int i;
-    if (gActiveMaterialSet == 0) {
+#define activeMatSet      gActiveMaterialSet  /* struct UMatSet * currently applied */
+#define matTexList        lbl_8055F974        /* activeMatSet +0x04: its texture list */
+#define matNameId         lbl_8055F978        /* activeMatSet +0x08: id of its name */
+#define bindRenderTexture fn_802BB674         /* cache a texture path in render slot N */
+#define selectModel       fn_802C10CC         /* -1 resolves to the default model id */
+    int texByteOffset;
+    int texSlot;
+    if (activeMatSet == 0) {
+        /* setActiveMaterialSet() consumes the set getMaterialSetAt() returns in r3. */
         getMaterialSetAt(0);
         setActiveMaterialSet();
     }
-    i = 0;
-    offset = 0;
-    lbl_8055F974 = *(int *)(gActiveMaterialSet + 4);
-    lbl_8055F978 = *(int *)(gActiveMaterialSet + 8);
-    while (i < 4) {
-        fn_802BB674(*(int *)((char *)gActiveMaterialSet + offset + 0xC), i);
-        i++;
-        offset += 8;
+    texSlot = 0;
+    texByteOffset = 0;
+    matTexList = *(int *)(activeMatSet + 4);
+    matNameId = *(int *)(activeMatSet + 8);
+    while (texSlot < 4) {
+        bindRenderTexture(*(int *)((char *)activeMatSet + texByteOffset + 0xC), texSlot);
+        texSlot++;
+        texByteOffset += 8;
     }
-    fn_802C10CC(*(int *)(gActiveMaterialSet + 0x2C));
+    selectModel(*(int *)(activeMatSet + 0x2C));
+#undef selectModel
+#undef bindRenderTexture
+#undef matNameId
+#undef matTexList
+#undef activeMatSet
 }
 
 extern char lbl_804BD8E8[];
