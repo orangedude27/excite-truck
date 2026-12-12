@@ -119,12 +119,12 @@ extern u8 sRemoteSpeakerTimeLimitMsg[];
 extern "C" u64 OSGetTime(void);
 extern "C" void OSCancelAlarm(void *);
 extern "C" void* OSGetAlarmUserData(void*);
-extern "C" void* fn_800EE4F0(void*);
+extern "C" void* initRemoteSpeaker(void*);
 extern u8 lbl_804127A8[];
 extern u8 lbl_8055DE40;
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void* OSGetAlarmUserData(void*);
-extern "C" void* fn_800EE4F0(void*);
+extern "C" void* initRemoteSpeaker(void*);
 extern u8 lbl_804127A8[];
 extern u8 lbl_8055DE40;
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
@@ -1566,7 +1566,7 @@ extern "C" void* memset(void*, int, u32);
 extern u8 lbl_80323770[];
 extern u8 lbl_80323790[];
 #pragma dont_inline on
-extern "C" void* fn_800EE4F0(void* self);
+extern "C" void* initRemoteSpeaker(void* self);
 
 extern "C" void resetRemoteSpeaker(void *slot);
 
@@ -1592,13 +1592,13 @@ extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSCo
 #pragma pop
 extern "C" void* OSGetAlarmUserData(void*);
 extern "C" void OSCancelAlarm(void*);
-extern "C" void* fn_800EE4F0(void*);
+extern "C" void* initRemoteSpeaker(void*);
 #pragma push
 #pragma small_data off
 extern u8 lbl_804127A8[];
 #pragma pop
 extern u8 lbl_8055DE40;
-#pragma dont_inline fn_800EE4F0
+#pragma dont_inline initRemoteSpeaker
 
 void nw4hbm::snd::detail::RemoteSpeakerManager::Setup() {
     u8* p;

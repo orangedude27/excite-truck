@@ -119,12 +119,12 @@ extern u8 sRemoteSpeakerTimeLimitMsg[];
 extern "C" u64 OSGetTime(void);
 extern "C" void OSCancelAlarm(void *);
 extern "C" void* OSGetAlarmUserData(void*);
-extern "C" void* fn_800EE4F0(void*);
+extern "C" void* initRemoteSpeaker(void*);
 extern u8 lbl_804127A8[];
 extern u8 lbl_8055DE40;
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void* OSGetAlarmUserData(void*);
-extern "C" void* fn_800EE4F0(void*);
+extern "C" void* initRemoteSpeaker(void*);
 extern u8 lbl_804127A8[];
 extern u8 lbl_8055DE40;
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
@@ -2597,7 +2597,7 @@ extern u8 lbl_80323790[];
 /* nw4r::snd::RemoteSpeaker::Init(): clear one speaker slot's state and create
  * the two OSAlarms it streams with, each tagged with the slot itself as user
  * data so their handlers (remoteSpeakerPlayTimeAlarmHandler, IntervalAlarmHandler) find it back. */
-extern "C" void* fn_800EE4F0(void* self) {
+extern "C" void* initRemoteSpeaker(void* self) {
     RemoteSpeaker* speaker = (RemoteSpeaker*)self;
 
     speaker->byte_00 = 0;
@@ -2832,13 +2832,13 @@ extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSCo
 #pragma pop
 extern "C" void* OSGetAlarmUserData(void*);
 extern "C" void OSCancelAlarm(void*);
-extern "C" void* fn_800EE4F0(void*);
+extern "C" void* initRemoteSpeaker(void*);
 #pragma push
 #pragma small_data off
 extern u8 lbl_804127A8[];
 #pragma pop
 extern u8 lbl_8055DE40;
-#pragma dont_inline fn_800EE4F0
+#pragma dont_inline initRemoteSpeaker
 extern "C" void* GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void) {
     if ((s8)lbl_8055DE40 == 0) {
         /* Lazily initialize singleton RemoteSpeakerManager and its speaker slots. */
@@ -2851,7 +2851,7 @@ extern "C" void* GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void)
         speaker = instance + 0x38;
         end = instance + 0x2B8;
         do {
-            fn_800EE4F0(speaker);
+            initRemoteSpeaker(speaker);
             speaker += 0xA0;
         } while (speaker < end);
 
@@ -3020,7 +3020,7 @@ extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2) {
         state[0] = 0;
         channel = state + 0x38;
         end = state + 0x2B8;
-        do { fn_800EE4F0(channel); channel += 0xA0; } while (channel < end);
+        do { initRemoteSpeaker(channel); channel += 0xA0; } while (channel < end);
         *(s32*)(state + 0x64) = 0;
         *(s32*)(state + 0x104) = 1;
         *(s32*)(state + 0x1A4) = 2;
