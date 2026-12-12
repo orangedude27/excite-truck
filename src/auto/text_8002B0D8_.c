@@ -1423,22 +1423,22 @@ double floor(double x) {
     return u.d;
 }
 
-double frexp(double x, int *eptr) {
+/* Split x into a normalized fraction in [0.5, 1) and a power of two stored in *exponent (MSL/fdlibm s_frexp.c); zero, inf and NaN are returned unchanged with exponent 0. */ double frexp(double x, int *exponent) {
     int hx, ix, lx;
     hx = __HI(x);
     ix = 0x7fffffff & hx;
     lx = __LO(x);
-    *eptr = 0;
+    *exponent = 0;
     if (ix >= 0x7ff00000 || ((ix | lx) == 0))
         return x;
     if (ix < 0x00100000) {
         const double two54 = 1.8014398509481984e16;
-        *eptr = -54;
+        *exponent = -54;
         x *= two54;
         hx = __HI(x);
         ix = hx & 0x7fffffff;
     }
-    *eptr += (ix >> 20) - 1022;
+    *exponent += (ix >> 20) - 1022;
     hx = (hx & 0x800fffff) | 0x3fe00000;
     __HI(x) = hx;
     return x;
