@@ -913,34 +913,34 @@ extern float PSVECDotProduct(void *, void *);
 }
 
 #pragma scheduling reset
-/* Blend parameters of the camera's move-following update.
- *
- * The camera (the object constructNetCar builds) is updated with four blend
- * parameters that updateCameraImmediately reads back from here, the first of them the
- * factor between the camera's own pose and the pose the move record hands
- * back.  When the camera has no move to follow - the game state at 0x2610 is
- * 0, or the move has just ended (the flag at 0x2741) - it is blended all the
- * way over, so all four come out 1.0; otherwise they are the four floats
- * the move's blend-parameter query points at (a stub returning null in this build). */
+/* Computes the camera's four move-follow blend parameters for
+ * updateCameraImmediately: element 0 is the factor between the camera's own pose
+ * and the pose the move record hands back, elements 1-3 the per-axis lerp
+ * weights.  When there is no move to follow - the game state at 0x2610 is 0, or
+ * the move has just ended (the flag at 0x2741) - it is blended all the way over,
+ * so all four come out 1.0; otherwise they are the four floats
+ * getMoveBlendParams() points at (a stub returning null in this build). */
 void computeCameraBlendParams(void *camera, void *blendParams) {
     /* Two words moved as one aggregate: that is what makes the compiler pair
      * the loads and stores below as the original does
      * (lwz r4,4 / lwz r0,8 / stw r4,4 / stw r0,8). */
     typedef struct { int first; int second; } WordPair;
+    char *cam = (char *)camera;
+    float *out = (float *)blendParams;
     float one;
-    float *src;
+    float *moveParams;
 
-    if (*(int *)((char *)camera + 0x2610) == 0 ||
-        *(unsigned char *)((char *)camera + 0x2741) != 0) {
+    if (*(int *)(cam + 0x2610) == 0 ||
+        *(unsigned char *)(cam + 0x2741) != 0) {
         one = sOneConst;
-        *(float *)((char *)blendParams + 4) = one;
-        *(float *)((char *)blendParams + 8) = one;
-        *(float *)((char *)blendParams + 0xC) = one;
-        *(float *)blendParams = one;
+        out[1] = one;
+        out[2] = one;
+        out[3] = one;
+        out[0] = one;
     } else {
-        src = getMoveBlendParams();
-        *(float *)blendParams = *src;
-        *(WordPair *)((char *)blendParams + 4) = *(WordPair *)((char *)src + 4);
-        *(int *)((char *)blendParams + 0xC) = *(int *)((char *)src + 0xC);
+        moveParams = getMoveBlendParams();
+        out[0] = *moveParams;
+        *(WordPair *)(out + 1) = *(WordPair *)(moveParams + 1);
+        *(int *)(out + 3) = *(int *)(moveParams + 3);
     }
 }
