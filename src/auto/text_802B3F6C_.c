@@ -646,22 +646,22 @@ check_count:
 #pragma pop
 /* Destroy the object pointed to by *owner (freeing its buffer at offset 0xC,
    clearing its first three fields, and freeing the object), then clear *owner. */
-void destroySkagBlock(void *owner) {
-    void *p = *(void **)owner;
-    if (p != NULL) {
-        if (p != NULL) {
-            if (p != NULL) {
-                int x = ((int *)p)[3];
-                if (x != 0) {
-                    freeNewArrayBlock(x - 0x10);
+/* Free *owner's skag block: release its buffer (offset 0xC) when nonzero, clear its first three fields, free the block, then null *owner. */ void destroySkagBlock(void *owner) {
+    void *block = *(void **)owner;
+    if (block != NULL) {
+        if (block != NULL) {
+            if (block != NULL) {
+                int bufferSize = ((int *)block)[3];
+                if (bufferSize != 0) {
+                    freeNewArrayBlock(bufferSize - 0x10);
                 }
-                if (p != NULL) {
-                    ((int *)p)[0] = 0;
-                    ((int *)p)[1] = 0;
-                    ((int *)p)[2] = 0;
+                if (block != NULL) {
+                    ((int *)block)[0] = 0;
+                    ((int *)block)[1] = 0;
+                    ((int *)block)[2] = 0;
                 }
             }
-            fn_80128668(p);
+            fn_80128668(block);
         }
         *(void **)owner = NULL;
     }
