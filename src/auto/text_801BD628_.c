@@ -735,21 +735,21 @@ void carPostUpdate(void) {
     char wheelPos4[16], normal4[16], cs4[16], attn2[16], pos4[16], attn1[16];
     float normal[3], wheelPos[3], localAxis[3], massPos[3];
     int groundInfo;
-    for (carSlot = 0; carSlot < poolIndex; carSlot++) {
+    for (carSlot = 0; carSlot < lbl_8055E78C; carSlot++) { /* poolIndex */
         char *mass, *cs, *cx;
-        memcpy(workBuf, (char *)massList + carSlot * 0xB0, 0xB0);
-        memcpy(workBuf + 0xB0, (char *)csList + carSlot * 0x1F0, 0x1F0);
-        memcpy(workBuf + 0x2A0, (char *)ccList + carSlot * 0x190, 0x190);
+        memcpy(workBuf, (char *)lbl_8055E794 + carSlot * 0xB0, 0xB0); /* massList */
+        memcpy(workBuf + 0xB0, (char *)lbl_8055E798 + carSlot * 0x1F0, 0x1F0); /* csList */
+        memcpy(workBuf + 0x2A0, (char *)lbl_8055E79C + carSlot * 0x190, 0x190); /* ccList */
         simSlot = carSlot;
         fn_801BA088(workBuf, 0, 0xB, 0x2A);
         simSlot = -1;
-        if (((unsigned char *)aList)[carSlot] == 0) {
-            memcpy((char *)massList + carSlot * 0xB0, workBuf, 0xB0);
-            memcpy((char *)csList + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0);
+        if (((unsigned char *)lbl_8055E7A0)[carSlot] == 0) { /* aList */
+            memcpy((char *)lbl_8055E794 + carSlot * 0xB0, workBuf, 0xB0); /* massList */
+            memcpy((char *)lbl_8055E798 + carSlot * 0x1F0, workBuf + 0xB0, 0x1F0); /* csList */
         }
-        cx = (char *)cxList + carSlot * 0x14;
-        cs = (char *)csList + carSlot * 0x1F0;
-        mass = (char *)massList + carSlot * 0xB0;
+        cx = (char *)lbl_8055E7A4 + carSlot * 0x14; /* cxList */
+        cs = (char *)lbl_8055E798 + carSlot * 0x1F0; /* csList */
+        mass = (char *)lbl_8055E794 + carSlot * 0xB0; /* massList */
         fn_8001BA68(massPos);
         fn_801BF198(massPos, mass);
         if (((int (*)(float *))fn_801BD628)(massPos) == 0) {
