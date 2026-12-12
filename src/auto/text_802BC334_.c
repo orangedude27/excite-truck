@@ -88,7 +88,7 @@ short gridCellSizeFromCoord(int coord) {
 }
 
 /* Initialize and link each 16-byte entry in a table. */
-void fn_802BC44C(void *table) {
+void linkGridEntries(void *table) {
     char *entry;
     int offset;
     int index;
@@ -737,8 +737,8 @@ int fn_802BD210(void *arg0)
                 }
 
               }
-              fn_802BC44C(*((void **) (((char *) wrapper) + 4)));
-              fn_802BC44C(*((void **) (((char *) wrapper) + 8)));
+              linkGridEntries(*((void **) (((char *) wrapper) + 4)));
+              linkGridEntries(*((void **) (((char *) wrapper) + 8)));
             }
             *((void **) (entry + 0x58)) = wrapper;
           }
