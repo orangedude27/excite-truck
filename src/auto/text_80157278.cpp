@@ -1883,7 +1883,7 @@ extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
    told about this tracker through pushAwardsStat and its progress is cleared -
    the step stepBonusTrackerAward takes on its own, plus the counters emitBonusTrackerValue would
    have reset after emitting. */
-extern "C" void tickBonusTrackerIdle(void* self) {
+/* Idle frame of a bonus tracker: run the update at vtable+0x84, clear the main progress (0x25C) and second counter (0x264), advance time (0x258) by one frame, and award the instance at 0x268 via pushAwardsStat once its progress (0x260) passes mLevel24C. */ extern "C" void tickBonusTrackerIdle(void* self) {
     f32 frameTime;
     f32 zero;
     ((Unk801577F0*)self)->v31();
