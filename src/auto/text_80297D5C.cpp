@@ -2087,6 +2087,18 @@ extern "C" void updateRaceEffectSlot(void* manager, int index, void* pose) {
     }
 }
 
+/* Tail of the ExhaustTorchMan object (0x1FC bytes) that the backfire sprite sheet
+ * needs: filled in by initBackfireTextures just below and read by getBackfireTileUV. */
+struct ExhaustTorchManSheet {
+    char pad_0[0x1E4];
+    int faceTexture;  /* +0x1E4: "bfface.tex" handle */
+    int edgeTexture;  /* +0x1E8: "bfedge.tex" handle */
+    int texGridSize;  /* +0x1EC: cells per side of the sheet, a power of two */
+    int texGridShift; /* +0x1F0: log2 of texGridSize, to turn a tile into a row */
+    int texRowSpan;   /* +0x1F4: 16 - 2*shift */
+    float texStep;    /* +0x1F8: 1.0 / texGridSize, one cell in UV */
+};
+
 extern "C" void getBackfireTileUV(void* arg0, int arg1, float* arg2, float* arg3, float* arg4, float* arg5) {
     /* Compute backfire texture quad UV bounds for tile arg1 from cached grid size/step at +0x1EC/+0x1F0/+0x1F8. */
     float minU;
