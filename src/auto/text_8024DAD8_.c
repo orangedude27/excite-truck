@@ -8,7 +8,7 @@ typedef int M2C_UNK;
 extern void *operatorNew(unsigned int, void *);
 extern void *operatorNewArray(s32, void *);
 extern void initLocalizedMessage(void *, void *);
-__declspec(section ".sdata") extern char lbl_8055C0E0[];
+__declspec(section ".sdata") extern char sChassisArrayTag[];
 extern char sChassisListName[], sChassisListVtable[], strEventPathCongratulations[];
 extern unsigned char emptyString;
 extern unsigned int cacheGeneration;
@@ -1334,7 +1334,7 @@ void *constructChassisList(s32 count) {
     list = operatorNew(0x20, sChassisListName);
     if (list != 0) {
         *(void **)list = sChassisListVtable;
-        elements = operatorNewArray(count * 0x48, &lbl_8055C0E0);
+        elements = operatorNewArray(count * 0x48, &sChassisArrayTag);
         *(void **)((u8 *)list + 4) = elements;
         *(s32 *)((u8 *)list + 0xC) = count;
         *(s32 *)((u8 *)list + 8) = 0;
@@ -2481,7 +2481,7 @@ extern void *operatorNewArray(s32, void *);
 extern void initLocalizedMessage(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
 __declspec(section ".data") extern f32 s_floatEpsilon;
-extern char lbl_8055C0E0[];
+extern char sChassisArrayTag[];
 extern char sChassisListName[], sChassisListVtable[], strEventPathCongratulations[], lbl_803443B0[];
 typedef struct InitTail {
     u8 f0[0x28];
