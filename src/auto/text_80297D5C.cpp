@@ -86,7 +86,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" int EventUnInstallHandler(void*);
   extern "C" void* destroyRingFireSet(void*, int);
   extern "C" void* fn_802992C4(void*, int);
-  extern "C" void* fn_80298A4C(void*, int);
+  extern "C" void* destroyEffectSystem(void*, int);
   extern "C" void* fn_8029BD54(void*, int);
   extern "C" void* fn_8029B9A4(void*, int);
   extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void*, int);
@@ -286,7 +286,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
     fn_8029B9A4(gBackfireMan, 1); gBackfireMan = 0;
-    fn_80298A4C(gEffectSystem, 1); gEffectSystem = 0;
+    destroyEffectSystem(gEffectSystem, 1); gEffectSystem = 0;
 #undef gEffectDraw
 #undef gBackfireMan
 #undef gEffectSystem
@@ -578,7 +578,7 @@ extern float lbl_80564618;
 extern "C" void fn_80298A48(void) {
 }
 
-extern "C" void* fn_80298A4C(void* self, int shouldDelete) {
+extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
     /* Destructor-like cleanup: destroy owned object at +8, release resource at +4,
        free header-buffer at +0 (stored as ptr-0x10), and optionally free self. */
     if (self != 0) {
