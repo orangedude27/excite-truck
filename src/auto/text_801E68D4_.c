@@ -19,7 +19,7 @@ extern s32 createResourceStream(s32);
 /* The anim streaming-buffer pool: the 8 buffers of 0x4000 bytes fn_801E6978 asks
  * the allocator for, and the in-use flag of each (0 free, 1 taken).  fn_801E68D4
  * hands out the next free one and fn_801E6924 gives one back. */
-extern s8 lbl_8055EAC8[8];
+extern s8 sAnimBufferInUse[8];
 extern s32 sAnimBufferPool[8];
 
 extern s32 fn_801E5E24(s32, void*, s32, void*);
@@ -35,10 +35,10 @@ s32 fn_801E68D4(void) {
     s32 buffer;
     u8 *inUsePtr;
 
-    for (i = 0, inUsePtr = (u8 *)lbl_8055EAC8; i < 8; ++inUsePtr, ++i) {
+    for (i = 0, inUsePtr = (u8 *)sAnimBufferInUse; i < 8; ++inUsePtr, ++i) {
         if (*inUsePtr == 0) {
             buffer = sAnimBufferPool[i];
-            lbl_8055EAC8[i] = 1;
+            sAnimBufferInUse[i] = 1;
             return buffer;
         }
     }
@@ -55,7 +55,7 @@ void fn_801E6924(s32 buffer) {
 
     for (i = 0; i < 8; i++) {
         if ((unsigned int)*slot == (unsigned int)buffer) {
-            lbl_8055EAC8[i] = 0;
+            sAnimBufferInUse[i] = 0;
             return;
         }
         slot++;
@@ -66,10 +66,10 @@ void fn_801E6924(s32 buffer) {
 
 extern char lbl_80339A20[0x40];
 /* Allocate 8 resource buffers (0x4000 bytes each) into sAnimBufferPool and clear
- * their corresponding in-use flags in lbl_8055EAC8. */
+ * their corresponding in-use flags in sAnimBufferInUse. */
 void fn_801E6978(void) {
     volatile s32 *bufferSlot = sAnimBufferPool;
-    volatile s8 *inUseFlag = lbl_8055EAC8;
+    volatile s8 *inUseFlag = sAnimBufferInUse;
     s32 index = 0;
 
     do {
