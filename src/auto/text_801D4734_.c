@@ -3917,7 +3917,7 @@ void fn_801D8938(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801D893C(void *list, unsigned int id) {
+extern "C" void removeSurfaceChangeAseTarget(void *list, unsigned int id) {
     int count;
     int byteOffset;
     unsigned char *entry;

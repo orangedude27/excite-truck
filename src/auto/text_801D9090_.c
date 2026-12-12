@@ -147,9 +147,9 @@ void fn_801D9100(s32 userData) {
 void fn_801D9108(s32 userData) { fn_801D8938(userData - 4); }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8): back the
- * handed +0x4 pointer up to the group's start before calling fn_801D893C,
+ * handed +0x4 pointer up to the group's start before calling removeSurfaceChangeAseTarget,
  * which removes the 12-byte entry with this id from the group's list. */
-void fn_801D9110(s32 userData) { fn_801D893C(userData - 4); }
+void fn_801D9110(s32 userData) { removeSurfaceChangeAseTarget(userData - 4); }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8): the
  * callback is handed the group's +0x4 field, so back the pointer up to the
