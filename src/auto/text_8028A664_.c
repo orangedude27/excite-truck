@@ -330,20 +330,19 @@ extern void clearGlassShards(void *);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Reset the effect subsystems: reset both spark systems, drop all glass shards, then reset the global effect emitter and each live one of the 8 effect groups (virtual slot v1). */ extern "C" void resetEffectSystems(void) {
-    /* Update global effect objects and each active slot in the 8-entry table (v1). */
     class Dummy { public: virtual void v0(); virtual void v1(); };
     resetSparkSystem(shortSparkSystem);
     resetSparkSystem(longSparkSystem);
     clearGlassShards((void *)glassShardSystem);
     ((Dummy *)effectEmitter)->v1();
-    void **slot = (void **)terrainChunkTable;
-    s32 i = 0;
+    void **groupSlot = (void **)terrainChunkTable;
+    s32 groupIndex = 0;
     do {
-        void *obj = *slot;
-        if (obj) ((Dummy *)obj)->v1();
-        i++;
-        slot = (void **)((u8 *)slot + 0x10);
-    } while (i < 8);
+        void *group = *groupSlot;
+        if (group) ((Dummy *)group)->v1();
+        groupIndex++;
+        groupSlot = (void **)((u8 *)groupSlot + 0x10);
+    } while (groupIndex < 8);
 }
 
 #pragma cplusplus on
