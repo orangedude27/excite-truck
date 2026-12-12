@@ -1482,10 +1482,9 @@ int fn_8014C9CC(void *it) {
     return ((int *)it)[1];
 }
 
-/* Copy a linked node's pair of values (at +0x11C/+0x120) into a record: store
- * the container and the selected next node (arg2 == 0 -> container->next0, else
- * container->next1), and copy that node's values, or clear them if there is no
- * next node. */
+/* Initialize an iterator over a two-child container: store the container and the
+ * selected first child (useSecond == 0) or second child, and cache that node's
+ * values at +0x11C/+0x120, or clear the cached pair when there is no child. */
 void initTreeIterator(void *dst, void *container, s32 useSecond) {
     void *next;
 
