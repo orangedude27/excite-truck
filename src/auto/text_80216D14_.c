@@ -1034,7 +1034,7 @@ void fn_8021818C(void *group) {
 
 #pragma cplusplus on
 /* UiMenuGroup_setCurrentWidget: change the menu group's currently selected widget (+0x450), notifying the previous widget via OnDeselected (+0x38) and the new widget via OnSelected (+0x34). */
-extern "C" void UiGroup_SetCurrentWidget(void *menuGroup, void **widget) {
+/* Change the menu group's current widget (+0x450), notifying the previous widget via OnDeselected and the new one via OnSelected. */ extern "C" void UiGroup_SetCurrentWidget(void *menuGroup, void **widget) {
     void *prevWidget = ((struct UiMenuGroup *)menuGroup)->current;
     if (widget != prevWidget) {
         if (prevWidget != 0) {
