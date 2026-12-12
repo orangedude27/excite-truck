@@ -1121,7 +1121,7 @@ extern s32 keyMusicVolume[];
 #pragma push
 #pragma scheduling invalid_target
 /* Draws the localized "UIOptions:MUSICVOLUME" option label using the widget's layout fields (+0x04..+0x10) and selection state (+0x18). */
-void drawMusicVolumeCaption(void *widget) {
+/* Draw the widget row's localized "UIOptions:MUSICVOLUME" label with the styled-text renderer. */ void drawMusicVolumeCaption(void *widget) {
     s32 param5;
     s32 height;
     s32 y;
