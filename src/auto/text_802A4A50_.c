@@ -82,7 +82,7 @@ void fn_802A59E0(void);
 extern s32 lbl_804BCFA8[];
 extern s32 lbl_8055F890;
 void scatterWeatherParticles(s32);
-extern s32 lbl_8055F894, lbl_8055F898, lbl_8055F89C;
+extern s32 lbl_8055F894, snowModelInstance, lbl_8055F89C;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
 s32 MRModel_ReleaseModel(void);
 s32 releaseTextureRef(s32);
@@ -213,15 +213,15 @@ extern "C" void initWeatherResources(void) {
         s32 modelPath = (s32)((char *)stringBase + 0x38);
         struct WeatherParams *params = (struct WeatherParams *)findParamObject(&lbl_8055CBC8);
         if (params != 0) modelPath = params->resolveModelPath((void *)((char *)stringBase + 0x48), (void *)modelPath);
-        lbl_8055F898 = mrModelCreateFromPath((void *)modelPath, 0, 0);
+        snowModelInstance = mrModelCreateFromPath((void *)modelPath, 0, 0);
     }
 }
 #pragma cplusplus reset
 void shutdownWeatherResources(void) {
     /* Release tracked resources/handles and reset their globals to inactive sentinels. */
     s32 resource;
-    resource = lbl_8055F898;
-    if (resource != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(resource); lbl_8055F898 = -1; }
+    resource = snowModelInstance;
+    if (resource != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(resource); snowModelInstance = -1; }
     releaseTextureRef(lbl_8055F89C);
     fn_802A597C();
     resource = lbl_8055F894;
@@ -332,7 +332,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
 /* Draw the snow weather pass: a tinted full-screen quad plus the spinning, camera-centred snow model. */ void drawSnowWeather(void) {
     /* Draw the snow weather pass for the entry being rendered: a full-screen
      * snowquad.tex quad tinted pale blue with the entry's +0xDC alpha, then the
-     * snow model (lbl_8055F898) centred on the camera, spun about Y by the +0xE0
+     * snow model (snowModelInstance) centred on the camera, spun about Y by the +0xE0
      * angle and lit by min(1, 2 * the +0xD8 fade). */
     register s32 alpha;
     SnowLayer *layer;
@@ -366,7 +366,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
         DrawList_endOverlayPass();
     }
     magnitude = (f32)__fabs((double)layer->modelFade);
-    if (!(magnitude <= FLOAT_EPSILON) && lbl_8055F898 != -1) {
+    if (!(magnitude <= FLOAT_EPSILON) && snowModelInstance != -1) {
         viewMtx = (const f32 *)DrawList_getCurrentMatrix();
         modelMtx[9] = viewMtx[9];
         modelMtx[10] = viewMtx[10];
@@ -387,7 +387,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
         fadeBrightness = FADE_TO_BRIGHTNESS * layer->modelFade;
         brightness = (brightness < fadeBrightness) ? brightness : fadeBrightness;
         DrawList_setAlpha(brightness); /* model brightness */
-        MRModel_SetInstanceTransform(lbl_8055F898, modelMtx);
+        MRModel_SetInstanceTransform(snowModelInstance, modelMtx);
         DrawList_resetAlpha();
     }
 }
