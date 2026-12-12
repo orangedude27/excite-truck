@@ -518,7 +518,7 @@ extern "C" __declspec(section ".data") char lbl_8032E4E0[];
 extern "C" void *lbl_8055A064;
 extern "C" void *operatorNew(u32, void *);
 
-extern "C" s32 lbl_8032E540[];
+extern "C" s32 sBonusCategoryNames[];
 // 15 bonus-category name strings ("air", "nice_landing", ...), indexed by
 // BonusTracker::GetType(); getBonusCategoryIndex looks names up in it.
 #pragma scheduling invalid_target
@@ -775,7 +775,7 @@ extern "C" void loadBonusStuntTable(VObj *tracker) {
 }
 // Return the bonus-category name string for a tracker, indexed by its GetType() category.
 extern "C" s32 fn_801577F0(Unk801577F0* tracker) {
-    return lbl_8032E540[tracker->GetType()];
+    return sBonusCategoryNames[tracker->GetType()];
 }
 
 extern "C" s32 fn_8015782C(s32* arrayBase, s32 index) {
@@ -1440,9 +1440,9 @@ found:
     }
 }
 #pragma pop
-/* Find the index of a named event in lbl_8032E540 (15 entries), or -1 if absent. */
+/* Find the index of a named event in sBonusCategoryNames (15 entries), or -1 if absent. */
 extern "C" s32 getBonusCategoryIndex(const char* name) {
-    const char** entry = (const char**)lbl_8032E540;
+    const char** entry = (const char**)sBonusCategoryNames;
     u32 index = 0;
     for (;;) {
         if (stricmp(*entry, name) == 0) return index;
@@ -2427,7 +2427,7 @@ extern "C" void fn_8015A7D8(void* tracker, void* player) {
 }
 
 // GetType()-style category identifier for the "car_throw" bonus tracker:
-// returns bonus-category index 9, used to index the category name table (lbl_8032E540).
+// returns bonus-category index 9, used to index the category name table (sBonusCategoryNames).
 extern "C" s32 fn_8015A814(void) {
     return 9;
 }
@@ -3031,7 +3031,7 @@ extern "C" void updateBonusSlotValue(void* tracker, s32 slot, f32 value) {
 // Bonus (trick) scoring.  One tracker object exists per bonus category; the
 // category names ("air", "nice_landing", "offroad", "drift", "close_call",
 // "turbo_close_call", "high_speed", "360", "roll", "car_throw", "jump_combo",
-// "car_hit_car", "crash", "ring") are in the table at lbl_8032E540, indexed by
+// "car_hit_car", "crash", "ring") are in the table at sBonusCategoryNames, indexed by
 // the tracker's GetType().  A tracker owns mCount (tracker+0xC) records of
 // 0x38 bytes at tracker+0x8, filled in by BonusGroup_create from the bonus config
 // ("rank", "adj", "thresh" and a value):
@@ -3678,7 +3678,7 @@ extern "C" void fn_8015CDDC(Unk801577F0 *player, void *context, s32 id, f32 gain
 #pragma scheduling on
 /* Bonus-tracker type getter: returns category index 14 (0xE), the "ring"
  * entry a tracker's GetType() uses to index the bonus-category name tables
- * (gBonusCategoryNames / lbl_8032E540). */
+ * (gBonusCategoryNames / sBonusCategoryNames). */
 extern "C" s32 fn_8015CE48(void) {
     return 0xE;
 }
