@@ -89,7 +89,7 @@ extern char lbl_8055E5C8;
 #pragma push
 #pragma scheduling invalid_target
 /* Find the named entry in the global table (0x15 entries of 8 bytes), case-insensitively. */
-const char **fn_801A75B4(const char *name) {
+const char **findControlBindingByName(const char *name) {
     const char **entry = (const char **)lbl_802F9588;
     int index = 0;
 
@@ -583,7 +583,7 @@ extern "C" void writeControlBindingText(char *dst, int len, const char *keySpec)
     void *binding = findInputBinding(keySpec);
 
     if (binding != 0) {
-        const char **mapping = fn_801A75B4(*(const char **)binding);
+        const char **mapping = findControlBindingByName(*(const char **)binding);
         if (mapping != 0) {
             const char *str = mapping[1];
             int remaining;
