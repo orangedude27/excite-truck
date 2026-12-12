@@ -238,25 +238,18 @@ extern "C" s32 verifyResEntryCrc(void *arg0, s32 arg1, void *arg2, void *arg3) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* Lazily create the shared fixed-size pool object, pop one element from it and
-   bump the live-user count on success (size/name are ignored; the layout is fixed). */
+/* Lazily create the shared AsyncResource block pool, pop one element from it and bump the live-user count on success (size/name are ignored; the layout is fixed). */
 extern "C" void *allocAsyncResource(u32 size, void *name) {
-#define poolRefCount sAsyncResourcePoolRefCount
-#define poolObject sAsyncResourcePool
-#define Pool_NAME sAsyncResourcePoolName
-    if (poolRefCount == 0) {
-        void *value = operatorNew(0x20, Pool_NAME);
+    if (sAsyncResourcePoolRefCount == 0) {
+        void *value = operatorNew(0x20, sAsyncResourcePoolName);
         if (value != 0)
-            value = fn_8012A13C(value, Pool_NAME, 0x20, 0x18);
-        poolObject = (void **)value;
+            value = fn_8012A13C(value, sAsyncResourcePoolName, 0x20, 0x18);
+        sAsyncResourcePool = (void **)value;
     }
-    void *element = objectPoolAlloc(poolObject);
+    void *element = objectPoolAlloc(sAsyncResourcePool);
     if (element != 0)
-        poolRefCount += 1;
+        sAsyncResourcePoolRefCount += 1;
     return element;
-#undef poolRefCount
-#undef poolObject
-#undef Pool_NAME
 }
 #pragma pop
 extern "C" void fn_8012A5E8(void *element) {
