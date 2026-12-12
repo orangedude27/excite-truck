@@ -2038,7 +2038,7 @@ s32 getVoiceReadPosition(void *voice) {
     return *(u16 *)((u8 *)voice + 0x1BE) + (*(u16 *)((u8 *)voice + 0x1BC) << 16);
 }
 
-s32 fn_801194E4(void *voiceState) {
+s32 getVoicePairReadPos(void *voiceState) {
     /* Sample the voice read position until two samples are within 0x400, then derive the adjusted byte offset. */
     s32 first;
     s32 current;
@@ -2060,7 +2060,7 @@ s32 fn_801194E4(void *voiceState) {
 void startVoicePair(void *voices) {
     *(s32 *)((u8 *)voices + 0x34) = 1;
     resumeVoicePair(voices);
-    *(s32 *)((u8 *)voices + 0x48) = fn_801194E4(voices);
+    *(s32 *)((u8 *)voices + 0x48) = getVoicePairReadPos(voices);
     *(s32 *)((u8 *)voices + 0x50) = binkGetTimeMs();
 }
 
@@ -2235,7 +2235,7 @@ typedef struct StreamPlayer {
     readPos = player->readPos;
     if ((u32)(binkGetTimeMs() - player->readPosTime) > 0xC) {
     resample:
-        readPos = fn_801194E4(&player->voices);
+        readPos = getVoicePairReadPos(&player->voices);
         now = binkGetTimeMs();
         sinceSample = now - player->readPosTime;
         player->readPos = readPos;
