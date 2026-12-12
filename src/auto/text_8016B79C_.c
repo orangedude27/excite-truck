@@ -69,7 +69,7 @@ extern s32 getGradeRank(s32);
 int operatorNewArray(int, int);
 extern char stopWatchArtName[];
 extern char stopWatchArtSetName[];
-extern char lbl_8055A248;
+extern char timerElementName;
 extern char lbl_8055A268;
 extern void formatTenthsTime(void *, s32, f32);
 extern void hudDrawWidgetPair(void *, const char *, const char *, s32);
@@ -1882,7 +1882,7 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #define fadeOut1Dur lbl_805619AC
 #define fadeIn1Dur lbl_805619B0
 #define fadeOut2Dur lbl_805619B4
-#define dataLabel lbl_8055A248
+#define dataLabel timerElementName
  struct Rect { int a; float b; int c,d; float e; int f,g,h; };
  struct Manager { virtual void *unused(); virtual void *get(const char *); };
  struct Frame { Rect rect2; char text2[24]; Rect rect1; char text1[20]; } frame;
@@ -2556,7 +2556,7 @@ void fn_8016FD9C(const f32 *timeSeconds, void *uiElement) {
     f32 clampedTime = (0.0f > rawTime) ? 0.0f : rawTime;
     formatTenthsTime(formattedTime, 0x20, clampedTime);
     hudDrawWidgetPair(uiElement, stopWatchArtName, stopWatchArtSetName, 0);
-    setUiTextRaw(uiElement, (const char *)&lbl_8055A248, (const char *)&lbl_8055A268, formattedTime);
+    setUiTextRaw(uiElement, (const char *)&timerElementName, (const char *)&lbl_8055A268, formattedTime);
 }
 #pragma cplusplus on
 extern "C" void fn_8016FE1C(void *obj) {
