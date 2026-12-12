@@ -157,7 +157,7 @@ extern "C" void fn_802E9BCC(void *obj) {
 #pragma scheduling invalid_target
 /* Returns the name of an MP3 decoder error code, for log messages
  * ("NO_ERR", "SYNC_ERR", ... or "???" for codes it doesn't know). */
-void *mp3ErrorName(long errorCode) {
+/* Name of an MP3 decoder error code for log messages ("NO_ERR", "SYNC_ERR", ... or "???" when unknown). */ void *mp3ErrorName(long errorCode) {
 #define mp3Strings   lbl_8034E260 /* the mp3 module's string block */
 #define strNoError   lbl_8055D278 /* "NO_ERR" */
 #define strUnknown   lbl_8055D280 /* "???" */
