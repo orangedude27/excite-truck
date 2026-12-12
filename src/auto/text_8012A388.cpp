@@ -586,7 +586,7 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
  * headerBuffer, byte-swap it and check it against the name and the size the file API reports
  * for the open file (readAndValidateRst0Header).  A file whose header does not check out is closed again and
  * handed back as -1; otherwise the handle comes back still open with its header in hand. */
-extern "C" s32 fn_8012ABB0(const char *name, void *headerBuffer) {
+extern "C" s32 openCheckedRst0File(const char *name, void *headerBuffer) {
     /* The engine file API, as this open-check-and-maybe-close sequence uses it. */
     #define File_open       FileLookup  /* open `name`: file handle, or -1 */
     #define File_size       getFileSize  /* size of the file the handle has open */
@@ -761,7 +761,7 @@ extern "C" void *loadResourceNode(void *arg0, void *arg1) {
     s32 var_r31;
     s32 parseResult;
 
-    handle = ((s32 (*)(void *, void *))fn_8012ABB0)(arg0, header);
+    handle = ((s32 (*)(void *, void *))openCheckedRst0File)(arg0, header);
     if (handle != -1) {
         node = (u8 *)operatorNew(0xB0, (void *)lbl_8032A8E8);
         if (node != 0) {
