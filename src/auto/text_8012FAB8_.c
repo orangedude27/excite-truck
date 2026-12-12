@@ -554,26 +554,26 @@ void formatGroupedInt(char *dst, int size, int value) {
  * text, or "???" (lbl_80559B00) when it has no entry for the key.  The copy
  * stops at the string's NUL; a buffer too small for it gets its last byte
  * turned into the NUL, so the text is cut short rather than running past it. */
-void formatScoreText(char *dst, int size, int score) {
-    char *src;
-    unsigned char c;
+/* Write a score into a text buffer: comma-grouped digits when below 1000, otherwise the localized "Locale:OUT_OF_BOUNDS_SCORE" text, truncated with a NUL if the buffer is too small. */ void formatScoreText(char *cursor, int remaining, int score) {
+    char *source;
+    unsigned char ch;
     if (score < 1000)
         goto formatNumber;
-    src = (char *)getLocalizedText(localeKeyOutOfBoundsScore);
+    source = (char *)getLocalizedText(localeKeyOutOfBoundsScore);
     goto copy;
 size_check:
-    if (--size > 0)
+    if (--remaining > 0)
         goto copy;
-    dst[-1] = 0;
+    cursor[-1] = 0;
     goto done;
 copy:
-    c = *src++;
-    *dst++ = c;
-    if ((signed char)c != 0)
+    ch = *source++;
+    *cursor++ = ch;
+    if ((signed char)ch != 0)
         goto size_check;
     goto done;
 formatNumber:
-    fn_8013072C(dst, size, score);
+    fn_8013072C(cursor, remaining, score);
 done:
     ;
 }
