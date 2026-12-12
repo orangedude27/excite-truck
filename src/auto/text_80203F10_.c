@@ -7,7 +7,7 @@ typedef struct GlobalObject {
 } GlobalObject;
 extern void fn_8000D838(void *);
 extern void fn_80203F88(void);
-  extern int lbl_80488970[];
+  extern int gNumberedTextureListAtexitSlot[];
     extern int gNumberedTextureList[];
   extern int lbl_8055ECE8;
 extern short lbl_8055ECF0;
@@ -31,7 +31,7 @@ void initTextureResourceDefaults(void) {
     *(void **)&gNumberedTextureList = (char *)&gNumberedTextureList + 12;
     gNumberedTextureList[2] = 0x40;
     gNumberedTextureList[1] = 0;
-    ((void (*)(void *, void *, void *))__register_global_object)(&gNumberedTextureList, &fn_80203F88, &lbl_80488970);
+    ((void (*)(void *, void *, void *))__register_global_object)(&gNumberedTextureList, &fn_80203F88, &gNumberedTextureListAtexitSlot);
 }
 #pragma pop
 #include <types.h>
