@@ -644,7 +644,7 @@ extern unsigned short GXGetTexObjWrapS(void *);
 extern int GXGetTexObjFmt(void *);
 extern void Abend_Panic(const char *);
 extern char sCpuLight8888PanicMsg[];
-extern char lbl_8034CB24[];
+extern char sCpuLight512PanicMsg[];
 extern unsigned int gCpuLightTexData;
   
 /* Clear the cached CPU-light state (CpuLight_ClearState), then restore the video TEV swap selectors and blend state. */ void CpuLight_ResetVideoState(void) {
@@ -731,7 +731,7 @@ void fn_802DC628(void) {
     if (GXGetTexObjMipMap((void *)(cpuLightTexObj + 0x24)) != 6)
         ((void (*)(const char *, ...))Abend_Panic)(sCpuLight8888PanicMsg);
     if (GXGetTexObjWrapS((void *)(cpuLightTexObj + 0x24)) != 0x200)
-        ((void (*)(const char *, ...))Abend_Panic)(lbl_8034CB24);
+        ((void (*)(const char *, ...))Abend_Panic)(sCpuLight512PanicMsg);
     gCpuLightTexData = GXGetTexObjFmt((void *)(cpuLightTexObj + 0x24)) + 0x80000000;
 }
 #pragma pop
@@ -740,7 +740,7 @@ extern unsigned short GXGetTexObjWrapS(void *);
 extern int GXGetTexObjFmt(void *);
 extern void Abend_Panic(const char *);
 extern char sCpuLight8888PanicMsg[];
-extern char lbl_8034CB24[];
+extern char sCpuLight512PanicMsg[];
 extern unsigned int gCpuLightTexData;
 extern unsigned int gCpuLightTexData;
 /* Sample two vertically adjacent 16-bit CPU-light texels at (x,y) and pack them
