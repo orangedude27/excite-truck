@@ -85,7 +85,7 @@ extern void releaseArtSet();
 __declspec(section ".data") extern s32 lbl_80350F88;
 __declspec(section ".data") extern s32 lbl_80351214;
 /* 3-2-1 countdown state: file handle opened by fn_8000F1E0 and released by
- * fn_8000F22C (releaseArtSet drops one reference to it). */
+ * shutdownCountdown (releaseArtSet drops one reference to it). */
 extern s32 lbl_8055D4BC;
 /* Any object whose vtable begins with the two destructor slots; the first
  * declared method therefore sits at vtable+0x8. */
@@ -184,7 +184,7 @@ void fn_8000F1E0(void) {
  * objects it made from "321low.sfx" and "321high.sfx".  Each destroy is the
  * virtual destructor (vtable slot 0x8) called with the delete flag, behind
  * the usual double null check. */
-extern "C" void fn_8000F22C(void) {
+extern "C" void shutdownCountdown(void) {
     struct Sound { virtual void destroy(int); };
 #define countdownFileHandle lbl_8055D4BC
 #define lowSound lbl_8055D4B4
@@ -623,7 +623,7 @@ extern "C" void shutdownUiModule(void) {
     fn_8000F384();  /* free the interlude banner resources */
     fn_8000F1B4();  /* unload the arrow model */
     fn_8000F2EC();  /* release the two sound file handles */
-    fn_8000F22C();  /* shut down the 3-2-1 countdown */
+    shutdownCountdown();  /* shut down the 3-2-1 countdown */
     fn_8000F4BC();  /* release the UI frame art set */
 }
 #pragma cplusplus reset
