@@ -54,18 +54,18 @@ extern unsigned char *gameStrrchr(const unsigned char *, int);
 extern void strncpy(unsigned char *, const unsigned char *, int);
 #pragma dont_inline on
 /* Copies at most arg2 bytes of src into dst, truncating at the first '.' (including it) when present, and NUL-terminates within the copied length. */
-void copyMovieBaseName(char *dst, void *src, s32 maxLen) {
-    s32 length = maxLen;
-    unsigned char *match = gameStrrchr((const unsigned char *)src, 0x2E);
+/* Copy a movie file name into a record, dropping the extension at the first '.' and NUL-terminating within the copied bytes. */ void copyMovieBaseName(char *dst, void *src, s32 maxLen) {
+    s32 copyLen = maxLen;
+    unsigned char *extensionPos = gameStrrchr((const unsigned char *)src, 0x2E);
 
-    if (match != 0) {
-        s32 matchLength = (s32)((match + 1) - (unsigned char *)src);
-        if (matchLength < length) {
-            length = matchLength;
+    if (extensionPos != 0) {
+        s32 baseNameLen = (s32)((extensionPos + 1) - (unsigned char *)src);
+        if (baseNameLen < copyLen) {
+            copyLen = baseNameLen;
         }
     }
-    strncpy((unsigned char *)dst, (const unsigned char *)src, length);
-    *((unsigned char *)dst + length - 1) = 0;
+    strncpy((unsigned char *)dst, (const unsigned char *)src, copyLen);
+    *((unsigned char *)dst + copyLen - 1) = 0;
 }
 #pragma dont_inline reset
 
