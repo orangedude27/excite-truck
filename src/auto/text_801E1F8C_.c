@@ -104,7 +104,7 @@ extern "C" void collideSolidGroups(void *group, void *other) {
  * array at +0x14 with their count at +0x24, and each one's collide method
  * (vtable +0x10) is called with `object`.  The one-sided form of collideSolidGroups,
  * which hands every solid of one group to every solid of another. */
-extern "C" void collideGroupSolidsWithObject(void *object, void *group) {
+/* Calls the collide method of every solid in a collision group with the given object. */ extern "C" void collideGroupSolidsWithObject(void *object, void *group) {
     class Solid {
       public:
         virtual void v0();
