@@ -54,7 +54,7 @@ extern char gEmptyStatTableSentinel[];
 extern s32 getStatCounterValue(s32, s32, s32, s32, s32);
 extern s32 fn_8001CE34(s32, s32, s32, s32);
 extern s32 fn_8001CE74(s32, s32, s32, s32);
-extern s32 lbl_80558C90;
+extern s32 sStatWildcardName;
 
 /* --- the "Stat" memory-card section ---------------------------------------
  * initStatSaveSystem allocates the 0x3E7D0-byte statistics buffer (gStatBuffer) and
@@ -570,9 +570,9 @@ return_true:
     return 1;
 }
 #pragma dont_inline reset
-/* Stats_nameMatches: return 1 if two stat record names match case-insensitively or if either name is the "*" wildcard (lbl_80558C90). */
+/* Stats_nameMatches: return 1 if two stat record names match case-insensitively or if either name is the "*" wildcard (sStatWildcardName). */
 s32 statsNameMatches(const char *nameA, const char *nameB) {
-#define sWildcardName lbl_80558C90
+#define sWildcardName sStatWildcardName
     s32 isMatch = 0;
     if (stricmp(nameA, nameB) == 0 || stricmp(nameA, &sWildcardName) == 0 || stricmp(nameB, &sWildcardName) == 0) {
         isMatch = 1;
