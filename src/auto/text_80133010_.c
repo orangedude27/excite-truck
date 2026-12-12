@@ -164,17 +164,17 @@ void fn_801330E8(int section) {
     }
 }
 
-void shutdownOptionsTable(void) {
+/* Shut down the options table: panic on any of the 8 reload-callback slots that were never removed, then free and clear the options table. */ void shutdownOptionsTable(void) {
     /* Shut down the options table: warn about any of the 8 reload-callback
      * slots in reloadCallbackSlots ({name, callback}) that were never removed
      * ("opt: callback %s (%x) was never removed", optCallbackNeverRemovedMsg), then free and
      * clear the OptionTable at optionsTable. */
-    int *callbackSlot = &reloadCallbackSlots[0];
-    int slotIndex;
-    for (slotIndex = 0; slotIndex < 8; slotIndex++) {
-        if (callbackSlot[1] != 0)
-            Abend_Panic(optCallbackNeverRemovedMsg, callbackSlot[0], callbackSlot[1]);
-        callbackSlot += 2;
+    int *slot = &reloadCallbackSlots[0];
+    int index;
+    for (index = 0; index < 8; index++) {
+        if (slot[1] != 0)
+            Abend_Panic(optCallbackNeverRemovedMsg, slot[0], slot[1]);
+        slot += 2;
     }
     fn_80128668(optionsTable);
     optionsTable = 0;
