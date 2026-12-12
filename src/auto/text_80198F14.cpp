@@ -3407,9 +3407,9 @@ extern "C" void tickGroupChildren(void* group) {
      * frame counter (gFrameCount) it last ran on; on a new frame it stores the
      * counter and calls the children's per-frame virtual (vtable slot 0xC) for
      * every child pointer at +0x24 (count at +0x174). */
-    s32 frame = gFrameCount;
-    if (frame != *(s32*)((u8*)group + 0x180)) {
-        *(s32*)((u8*)group + 0x180) = frame;
+    s32 currentFrame = gFrameCount;
+    if (currentFrame != *(s32*)((u8*)group + 0x180)) {
+        *(s32*)((u8*)group + 0x180) = currentFrame;
         class Child {
         public:
             virtual void v08();
@@ -3417,16 +3417,16 @@ extern "C" void tickGroupChildren(void* group) {
             virtual void v10();
             virtual void v14();
         };
-        register u8* cursor = (u8*)group;
-        register s32 index = 0;
+        register u8* childCursor = (u8*)group;
+        register s32 childIndex = 0;
         goto check;
     loop:
-        Child* child = *(Child**)(cursor + 0x24);
+        Child* child = *(Child**)(childCursor + 0x24);
         child->Tick();
-        cursor += 4;
-        index++;
+        childCursor += 4;
+        childIndex++;
     check:
-        if (index < *(s32*)((u8*)group + 0x174))
+        if (childIndex < *(s32*)((u8*)group + 0x174))
             goto loop;
     }
 }
