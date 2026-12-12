@@ -727,7 +727,7 @@ int releaseTableCacheRef(void *cache, unsigned int systemId) {
  * is appended to the EfList at buckets + (priority - 1) * 0x104, the emitter's
  * priority (+0x44) being 1..9.  fn_8028F2EC does this before grouping each
  * bucket by texture, so emitters sharing a texture end up drawn together. */
-void fn_8028EFC4(int buckets, int *srcList) {
+void sortEmittersByPriority(int buckets, int *srcList) {
     int *base;
     int *cursor;
     int i;
@@ -940,7 +940,7 @@ void fn_8028F2EC(int *arg0)
 
     }
   }
-  fn_8028EFC4((int) records, arg0);
+  sortEmittersByPriority((int) records, arg0);
   block = records[0];
   last = -2;
   index = 0;
