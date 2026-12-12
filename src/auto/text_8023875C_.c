@@ -13,7 +13,7 @@ extern int drawSolidScreenQuad(int, int, int, int, int);
 extern int lbl_8055F0D4;   /* uiFont: UI font fn_8023889C loaded, 0 until then */
 extern float lbl_805636F0; /* uiTextScale: 0.4f, the scale overlay text is drawn at */
 extern float lbl_805636F4;
-extern unsigned char lbl_8055F0D8;
+extern unsigned char gTextPassActive;
 __declspec(section ".sdata") extern unsigned int sScreenWidth;
 __declspec(section ".sdata") extern unsigned int sScreenHeight;
 extern int releaseFontBlock(void);
@@ -97,7 +97,7 @@ void beginOverlayTextPass(void) {
     /* Open the overlay/debug text pass: set up the 2D view matrix and depth
      * range, mark the pass active and enable text queuing. The matching closer
      * is endOverlayTextPass. */
-#define text_pass_active lbl_8055F0D8
+#define text_pass_active gTextPassActive
 #define text_queue_enable fn_802344C4
     float viewMatrix[12];
 
@@ -115,7 +115,7 @@ void beginOverlayTextPass(void) {
  * The matching opener is beginOverlayTextPass. */
 #define text_queue_has_lines fn_802344B0
 #define text_queue_flush     fn_802346C8
-#define text_pass_active     lbl_8055F0D8
+#define text_pass_active     gTextPassActive
 #define text_queue_enable    fn_802344C4
 void endOverlayTextPass(void) {
     if (text_queue_has_lines())
