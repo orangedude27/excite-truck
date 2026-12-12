@@ -1343,13 +1343,13 @@ extern "C" void fn_801465C8(void *slot) {
    (its member at +0x34): frees the item block the table's data points into
    (the block starts 0x10 bytes behind it), clears the table's header, frees
    the table itself and leaves the slot empty. */
-extern "C" void releaseGartItemTable(void *slot) {
-    NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)slot;
+/* Release the "gart" text-size item table an OverlayLayout object holds at +0x34: free the entry block 0x10 bytes behind table->data, clear the table header, free the table, and empty the slot. */ extern "C" void releaseGartItemTable(void *tableSlot) {
+    NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)tableSlot;
     if (table != NULL) {
         if (table != NULL) {
-            s32 items = (s32)table->end;
-            if (items != 0) {
-                freeNewArrayBlock(items - 0x10);
+            s32 itemBlock = (s32)table->end;
+            if (itemBlock != 0) {
+                freeNewArrayBlock(itemBlock - 0x10);
             }
             if (table != NULL) {
                 table->data = NULL;
@@ -1358,7 +1358,7 @@ extern "C" void releaseGartItemTable(void *slot) {
             }
             fn_80128668(table);
         }
-        *(void **)slot = NULL;
+        *(void **)tableSlot = NULL;
     }
 }
 
