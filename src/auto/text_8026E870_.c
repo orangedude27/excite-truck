@@ -49,7 +49,7 @@ extern s32 raycastGroundDown(Vec *, f32 *, s32, s32, s32, f32, f32);
 extern f32 fn_8026A520(s32);
 extern f32 lbl_8049A218[];
 extern f32 lbl_8055F52C;
-extern f32 lbl_80563E68;
+extern f32 pitchCosScaleQuarter;
 extern f32 lbl_80563E30;
 extern f32 lbl_80563E38;
 extern f32 lbl_80563E3C;
@@ -342,8 +342,8 @@ f32 scaleScalarByCameraPitch(void *object, f32 *scalar) {
 
     value = selectCameraPitch(object);
     if (value > lbl_8055F52C) {
-        denom = (f32)cos((double)(lbl_8055F52C * lbl_80563E68));
-        *scalar *= (f32)cos((double)(value * lbl_80563E68)) / denom;
+        denom = (f32)cos((double)(lbl_8055F52C * pitchCosScaleQuarter));
+        *scalar *= (f32)cos((double)(value * pitchCosScaleQuarter)) / denom;
     }
     return value;
 }
@@ -464,7 +464,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
         if (raycastGroundDown(&sp18, &sp8, 0, 0, (s32)fn_8026F408, lbl_80563E84 + sp48.x, lbl_80563E84) != 0) {
             f26 = f26 > sp8 ? f26 : sp8;
         }
-        f2 = lbl_80563E68 * ((f27 + f26) + f28 + f29);
+        f2 = pitchCosScaleQuarter * ((f27 + f26) + f28 + f29);
         if (flag != 0) {
             entry[0] = f2 - sp48.y;
             entry[2] = lbl_80563E78;
@@ -698,7 +698,7 @@ f32 temp;
     sp24.z = lbl_80563E78;
     fn_8026E870((Vec *)((char *)arg2 + 0x7C), &sp48, arg2, &sp24);
     if (arg0 == 8) {
-        f28 = lbl_80563E30 - lbl_80563E68 * *(f32 *)((char *)arg2 + 0x13C);
+        f28 = lbl_80563E30 - pitchCosScaleQuarter * *(f32 *)((char *)arg2 + 0x13C);
     } else {
         f28 = lbl_80563E30 - lbl_80563ED0 * *(f32 *)((char *)arg2 + 0x13C);
     }
