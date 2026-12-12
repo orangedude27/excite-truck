@@ -343,7 +343,7 @@ failed:
 
 extern "C" s32 KERNEL_WaitMilliseconds(s32);
 extern "C" s32 readFileExact(s32, s32);
-extern "C" void fn_8012A80C(s32);
+extern "C" void byteSwapRst0Header(s32);
 extern "C" s32 validateRst0Header(s32, s32, s32);
 extern "C" s32 fn_8012AB34(s32, s32, s32, s32);
 extern "C" s32 FileLookup(void);
@@ -364,7 +364,7 @@ static inline void Swap4(u8 *q) {
     t = q[1]; q[1] = q[2]; q[2] = t;
 }
 
-extern "C" void fn_8012A80C(s32 arg0)
+extern "C" void byteSwapRst0Header(s32 arg0)
 {
   u8 *p = (u8 *) arg0;
   s32 s48;
@@ -522,7 +522,7 @@ extern "C" void fn_8012A80C(s32 arg0)
 #pragma scheduling reset
 enum { RST0_HEADER_SIZE = 0x34 };
 #define File_readExact      readFileExact
-#define Rst0Header_byteSwap fn_8012A80C
+#define Rst0Header_byteSwap byteSwapRst0Header
 #define Rst0Header_validate validateRst0Header
 extern "C" s32 byteSwapResEntry(void *);
 extern "C" s32 streamCloseThunk(s32);
@@ -1639,7 +1639,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
         closeStreamHandle(*(s32 *)(self + 0xB4));
         *(s32 *)(self + 0xB4) = -1;
         fn_8012D33C((u32 *)(self + 0x6C), (u32 *)*(void **)(self + 0xC8));
-        fn_8012A80C((s32)(self + 0x6C));
+        byteSwapRst0Header((s32)(self + 0x6C));
         sum = *(s32 *)(self + 0x90) + *(s32 *)(self + 0x84);
         *(s32 *)(self + 0xA4) = 0;
         if (sum > *(s32 *)(self + 0xCC))
@@ -2119,7 +2119,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         *(s32 *)(self + 0x94) = *(s32 *)(data + 40);
         *(s32 *)(self + 0x98) = *(s32 *)(data + 44);
         *(s32 *)(self + 0x9C) = *(s32 *)(data + 48);
-        fn_8012A80C((s32)(self + 0x6C));
+        byteSwapRst0Header((s32)(self + 0x6C));
         {
             s32 sum = object[0x90 / 4] + object[0x84 / 4];
             object[0xA4 / 4] = 0;
