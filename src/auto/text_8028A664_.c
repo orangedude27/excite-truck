@@ -378,7 +378,7 @@ void fn_8028A9BC(void) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void drawEffectSystems(void) {
+/* Effect draw pass: run virtual slot 3 on the global effect emitter and on each live entry of the 8-slot effect-group table. */ extern "C" void drawEffectSystems(void) {
     /* Invoke virtual method v3 on the global effect object and on each active entry in the 8-slot table. */
     class Dummy {
     public:
