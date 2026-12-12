@@ -102,18 +102,18 @@ extern f64 lbl_80560468;
 #define FLOAT_EPS         s_floatEpsilon  /* 2^-23: "has this float moved at all" */
 #define sOverlayTime      sCurrentGameTime  /* the overlay module's clock, getGameElapsedSeconds() */
 #define STR_PERCENT_S     lbl_80558D08  /* "%s" */
-#define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse fn_8001DA5C(0x40) */
+#define overlayPulse      fn_8001DAD8   /* the 0..1 sine pulse getSinePulse(0x40) */
 #pragma push
 #pragma scheduling invalid_target
-extern "C" f32 fn_8001DA5C(s32 arg0)
+extern "C" f32 getSinePulse(s32 arg0)
 {
   return lbl_80560464 + (lbl_80560464 * ((f32) sin((f64) ((6.2831855f * ((f32) (gFrameCount % arg0))) / ((f32) arg0)))));
 }
 #pragma pop
 extern "C" void fn_8001DAD8(void) {
     /* Return the overlay's 0..1 sine pulse (period 64 frames) from the global clock. */
-    extern int fn_8001DA5C(int period);
-    fn_8001DA5C(0x40);
+    extern int getSinePulse(int period);
+    getSinePulse(0x40);
 }
 
 extern "C" void setFloatField(f32* dest, f32 value) {
@@ -496,7 +496,7 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
     }
 }
 #pragma pop
-extern "C" f32 fn_8001DA5C(s32);
+extern "C" f32 getSinePulse(s32);
 extern f32 lbl_80560490;
 #pragma scheduling off
 /* Initializes eight 3-float overlay slots (indices 1-24) to (sentinel, zero, zero). */
