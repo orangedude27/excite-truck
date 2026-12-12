@@ -547,11 +547,10 @@ void getCurrentCameraTransform(u32 *outTransform, f32 *outFov) {
     *outFov = *(f32 *)((unsigned char *)&currentCamera + 0x34);
 }
 
-/* Points the current camera at the record named `name` - at the "rddefault"
- * camera when the table holds no such record. With `blend` it starts a blend
- * from the current camera into that one (blend record 0, mode 0x22, its own
- * fov as the target scale); without, it copies the record over the current
- * camera and cancels whatever blend record 0 was running. */
+/* Make the camera record named `name` the current camera, falling back to the "rddefault"
+ * record when the table has no such name. With `blend` it starts a blend from the current
+ * camera into that record (blend record 0, mode 0x22, lbl_8056404C as the target scale);
+ * without it, it copies the record over the current camera and cancels blend record 0. */
 void setCurrentCameraByName(char *name, int blend) {
     struct CameraEntry *entry = (struct CameraEntry *)findCameraEntryByName(name);
 
@@ -559,8 +558,8 @@ void setCurrentCameraByName(char *name, int blend) {
         entry = (struct CameraEntry *)pDefaultCamera;
     if (blend != 0) {
         setupCameraBlendRecord(&currentCamera.rot[0][0], &entry->rot[0][0],
-                    currentCamera.fov, entry->fov,
-                    lbl_8056404C, 0, 0x22);
+                               currentCamera.fov, entry->fov,
+                               lbl_8056404C, 0, 0x22);
     } else {
         memcpy(&currentCamera, entry, sizeof(struct CameraEntry));
         blendRecord0.active = 0;
