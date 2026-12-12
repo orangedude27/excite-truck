@@ -485,7 +485,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     }
 }
 
-extern "C" s32 terrainTrailEventHandler(void* arg0) {
+/* Terrain-trail event handler (registered for event type 5): looks up the terrain handler by event->terrainIndex and calls its fast/slow trail update depending on event->speed vs the 200.0 threshold; returns 0x30. */ extern "C" s32 terrainTrailEventHandler(void* event) {
     /* Dispatch to a plane-sub handler selected by arg0+0x2C; call slot 6 or 7 based on
        whether the value at arg0+0x24 exceeds the threshold, then return 0x30. */
     struct TPlaneSubHandler {
@@ -498,12 +498,12 @@ extern "C" s32 terrainTrailEventHandler(void* arg0) {
         virtual void v6(void*);
         virtual void v7(void*);
     };
-    s32 handlerIndex = *(s32*)((char*)arg0 + 0x2C);
+    s32 handlerIndex = *(s32*)((char*)event + 0x2C);
     if (handlerIndex >= 0 && handlerIndex < 8) {
         TPlaneSubHandler* handler = (TPlaneSubHandler*)s_terrainTrailHandlers[handlerIndex];
         if (handler != 0) {
-            if (*(f32*)((char*)arg0 + 0x24) > s_terrainTrailSpeedThreshold) handler->v6(arg0);
-            else handler->v7(arg0);
+            if (*(f32*)((char*)event + 0x24) > s_terrainTrailSpeedThreshold) handler->v6(event);
+            else handler->v7(event);
         }
     }
     return 0x30;
