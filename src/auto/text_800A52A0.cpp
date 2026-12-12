@@ -9109,15 +9109,15 @@ extern "C" s32 clearDeviceCallbacks(void *);
 /* Read from the volume's device and, on a 0x15 (partial/OK) result, record the
  * device status in the global at vfManagerBlock+0x44 and in the volume at 0x1F84.
  * Returns 0x1000 on that result, -1 on other non-zero results, or 0 on zero. */
-extern "C" s32 volReadSectors(void *arg0, s32 a, s32 b, s32 c, s32 d) {
+extern "C" s32 volReadSectors(void *volume, s32 buffer, s32 offset, s32 length, s32 blocksRead) {
     s32 result;
     s32 value;
-    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))VFipdm_device_read)(*(void **)((u8 *)arg0 + 0x1FBC), a, b, c, *(u16 *)arg0, d);
+    result = ((s32 (*)(void *, s32, s32, s32, u16, s32))VFipdm_device_read)(*(void **)((u8 *)volume + 0x1FBC), buffer, offset, length, *(u16 *)volume, blocksRead);
     if (result == 0) goto zero;
     if (result != 21) goto fail;
-    value = ((s32 (* volatile)(void *))getDeviceValue)(*(void **)((u8 *)arg0 + 0x1FBC));
+    value = ((s32 (* volatile)(void *))getDeviceValue)(*(void **)((u8 *)volume + 0x1FBC));
     *(s32 *)((u8 *)vfManagerBlock + 0x44) = value;
-    *(s32 *)((u8 *)arg0 + 0x1F84) = value;
+    *(s32 *)((u8 *)volume + 0x1F84) = value;
     return 0x1000;
 fail: return -1;
 zero: return 0;
