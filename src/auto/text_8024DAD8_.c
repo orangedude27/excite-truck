@@ -9,7 +9,7 @@ extern void *operatorNew(unsigned int, void *);
 extern void *operatorNewArray(s32, void *);
 extern void initLocalizedMessage(void *, void *);
 __declspec(section ".sdata") extern char lbl_8055C0E0[];
-extern char lbl_80344378[], lbl_80344384[], lbl_80344690[];
+extern char sChassisListName[], lbl_80344384[], lbl_80344690[];
 extern unsigned char emptyString;
 extern unsigned int cacheGeneration;
 extern unsigned char *getUnlockableValue(unsigned char *);
@@ -1331,7 +1331,7 @@ void *constructChassisList(s32 count) {
     void *list;
     void *elements;
     /* Allocate and initialize a chassis list: object storage, per-chassis entries, and event path subobject. */
-    list = operatorNew(0x20, lbl_80344378);
+    list = operatorNew(0x20, sChassisListName);
     if (list != 0) {
         *(void **)list = lbl_80344384;
         elements = operatorNewArray(count * 0x48, &lbl_8055C0E0);
@@ -2482,7 +2482,7 @@ extern void initLocalizedMessage(void *, void *);
 extern f32 lbl_80563960, lbl_805639C0;
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern char lbl_8055C0E0[];
-extern char lbl_80344378[], lbl_80344384[], lbl_80344690[], lbl_803443B0[];
+extern char sChassisListName[], lbl_80344384[], lbl_80344690[], lbl_803443B0[];
 typedef struct InitTail {
     u8 f0[0x28];
     u8 b28;
