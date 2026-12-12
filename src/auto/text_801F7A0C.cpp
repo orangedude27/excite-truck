@@ -99,7 +99,7 @@ extern "C" void fn_80297988(void *);
 extern "C" void fn_802981EC(void *);
 extern "C" void fn_801F4DD4(void *, void *);
 extern "C" void fn_801EAC44(void *, void *, void *);
-extern "C" void fn_801E87D4(void *);
+extern "C" void registerWorldObject(void *);
 extern "C" void *fn_801FC12C(void *);
 extern "C" void fn_801FC048(void *);
 extern "C" void fn_801FBFE8(void *);
@@ -3038,7 +3038,7 @@ branchB:
             } else {
                 *(s32 *)(obj + 0x54) = 0;
             }
-            fn_801E87D4(obj);
+            registerWorldObject(obj);
         }
     }
 }

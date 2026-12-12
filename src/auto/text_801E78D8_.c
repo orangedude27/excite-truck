@@ -197,7 +197,7 @@ void fn_801E7C1C(long sceneData) {
     #define MSG_EFX_END         lbl_8055AF1C  /*   "EfxEnd" */
     #define objectTable         lbl_8055EB3C  /* world:objects[], appended by fn_801E87B8 */
     #define objectCount         lbl_8055EB34  /*   entries in use */
-    #define wobjectTable        lbl_8055EB40  /* world:wobjects[], appended by fn_801E87D4 */
+    #define wobjectTable        lbl_8055EB40  /* world:wobjects[], appended by registerWorldObject */
     #define wobjectCount        lbl_8055EB38  /*   entries in use */
     #define frameData           lbl_8055EB04  /* current frame's per-player array */
     #define worldReady          lbl_8055EB10  /* the world is usable */
@@ -920,7 +920,7 @@ void fn_801E87B8(long object) {
     /* Append a world object handle to the global object table (lbl_8055EB3C), advancing its count (lbl_8055EB34). */
     lbl_8055EB3C[lbl_8055EB34++] = object;
 }
-void fn_801E87D4(long element) {
+void registerWorldObject(long element) {
     /* Records an element into the global registry list and appends it to the
      * registry array, advancing the element count. */
     fn_801E87B8(element);
@@ -1218,7 +1218,7 @@ struct WheelInitRec {
 /* Builds one of the truck's five wheel objects: fills its 'WHLP' creation
  * record, allocates the 0x84-byte object from the "wheel" pool and has
  * fn_801F19FC construct it from that record; the object then goes onto the
- * world object list (fn_801E87D4, which takes it in r3, where the constructor
+ * world object list (registerWorldObject, which takes it in r3, where the constructor
  * call above leaves it). */
 void buildWheelObject(void) {
     struct WheelInitRec initRecord;
@@ -1238,7 +1238,7 @@ void buildWheelObject(void) {
     if (wheelObject != 0) {
         fn_801F19FC(wheelObject, &initRecord);
     }
-    ((void (*)(void))fn_801E87D4)();
+    ((void (*)(void))registerWorldObject)();
 }
 
 #pragma scheduling invalid_target
@@ -1251,7 +1251,7 @@ void buildPanelObject(void) {
     initData[1] = 8;
     panelObject = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4);
     if (panelObject != 0) fn_801EAD6C(panelObject, (long)initData);
-    ((void (*)(void))fn_801E87D4)();
+    ((void (*)(void))registerWorldObject)();
 }
 #pragma scheduling on
 void buildMutablePartObject(void) {
@@ -1259,7 +1259,7 @@ void buildMutablePartObject(void) {
      * record (tag, record size and four float parameters), allocates the
      * 0x7C-byte object from the "MutableWob" pool and has fn_801EAD6C construct
      * it from that record (which appends the record to the object's parameter
-     * stream); the object then goes onto the world object list (fn_801E87D4,
+     * stream); the object then goes onto the world object list (registerWorldObject,
      * which takes it in r3, where the constructor call above leaves it). */
     struct MutableWobInitRec {
         long tag;   /* 'MUTP' */
@@ -1279,7 +1279,7 @@ void buildMutablePartObject(void) {
     data.p0C = 1000.0f;
     object = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4 /* "MutableWob" pool */);
     if (object != 0) fn_801EAD6C(object, (long)&data);
-    ((void (*)(void))fn_801E87D4)();
+    ((void (*)(void))registerWorldObject)();
 }
 /* Find the mapping-table row whose CarType field matches carType; on a miss, log "world: Can't map CarType %d" and return the terminating (zero) row. */
 void *fn_801E8EA4(long carType) {
@@ -1354,7 +1354,7 @@ void fn_801E8F10(long arg0) {
             res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1D0);
             if (res) ((void (*)(int, void *, void *))fn_801EC750)(res, (void *)&ctx, p);
         }
-        ((void (*)(void))fn_801E87D4)();
+        ((void (*)(void))registerWorldObject)();
     }
 #undef Y5
 #undef Y3
@@ -1370,7 +1370,7 @@ void *fn_801E952C(void *context) {
     return context;
 }
 #pragma scheduling on
-// Builds the scene's physics objects and registers each one (fn_801E87D4): the truck's
+// Builds the scene's physics objects and registers each one (registerWorldObject): the truck's
 // five wheels, one object per record in the track data, then the track's panels and
 // mutable parts, all created through the game's tagged MemAlloc pools.
 void buildScenePhysicsObjects(long sceneData) {
