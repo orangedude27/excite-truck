@@ -24,7 +24,7 @@ typedef struct AnimSymbolEntry {
 /* RealName: Anim_FindSymbolEntry. Walk the animation symbol table (a list of
    12-byte { type, name, value } records ended by a zero type) and return the
    entry whose type tag and name both match, or 0 if none does. */
-void *fn_802AC0E8(void *entry, const char *name, int type) {
+void *findAnimSymbol(void *entry, const char *name, int type) {
     if (entry == 0)
         return 0;
     while (((AnimSymbolEntry *)entry)->type != 0) {
@@ -222,7 +222,7 @@ int fn_802AC4A8(const char *name, int table)
     extern int fn_802AC174(const char *);
     extern int parseTextJustify(const char *, int);
     extern int readFloatAttribute(void **, int, float *);
-    extern void *fn_802AC0E8(void *, const char *, int);
+    extern void *findAnimSymbol(void *, const char *, int);
     extern void *mrModelCreateFromPath(int, int, int);
     extern void *loadFontTexture(const char *);
     extern void Abend_Log(const char *, ...);
@@ -310,7 +310,7 @@ copied:
             int model;
             rec->type = 2;
             model = (int)((StrFn)(*(void ***)e)[5])(e, lbl_8055CCE0);
-            ent = fn_802AC0E8((void *)table, (char *)model, 4);
+            ent = findAnimSymbol((void *)table, (char *)model, 4);
             if (ent != 0)
                 model = ((int *)ent)[2];
             rec->ptr = mrModelCreateFromPath(model, 0, 0);
@@ -331,13 +331,13 @@ copied:
             rec->w[5].i = 0;
             sub = ((StrDefFn)(*(void ***)e)[6])(e, str + 0x30, 0);
             if (sub != 0) {
-                ent = fn_802AC0E8((void *)table, sub, 3);
+                ent = findAnimSymbol((void *)table, sub, 3);
                 if (ent != 0)
                     rec->f4 = ((int *)ent)[2];
-                ent = fn_802AC0E8((void *)table, sub, 5);
+                ent = findAnimSymbol((void *)table, sub, 5);
                 if (ent != 0)
                     rec->f8 = ((int *)ent)[2];
-                ent = fn_802AC0E8((void *)table, sub, 2);
+                ent = findAnimSymbol((void *)table, sub, 2);
                 if (ent != 0)
                     rec->w[5].i = ((int *)ent)[2];
                 else
@@ -356,13 +356,13 @@ copied:
             rec->w[0].i = parseTextJustify(((StrDefFn)(*(void ***)e)[6])(e, lbl_8055CD20, str + 0x78), 0);
             rec->w[3].s = ((StrFn)(*(void ***)e)[5])(e, lbl_8055CD04);
             if (*rec->w[3].s == '#') {
-                ent = fn_802AC0E8((void *)table, rec->w[3].s + 1, 3);
+                ent = findAnimSymbol((void *)table, rec->w[3].s + 1, 3);
                 if (ent != 0)
                     rec->f4 = ((int *)ent)[2];
-                ent = fn_802AC0E8((void *)table, rec->w[3].s + 1, 5);
+                ent = findAnimSymbol((void *)table, rec->w[3].s + 1, 5);
                 if (ent != 0)
                     rec->f8 = ((int *)ent)[2];
-                ent = fn_802AC0E8((void *)table, rec->w[3].s + 1, 1);
+                ent = findAnimSymbol((void *)table, rec->w[3].s + 1, 1);
                 if (ent != 0)
                     rec->w[3].i = ((int *)ent)[2];
                 else
