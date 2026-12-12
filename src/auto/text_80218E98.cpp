@@ -1192,7 +1192,7 @@ extern "C" void *constructTextLabel(void *label, LayoutEntry *entry, s32 text, s
        value (or font file name) the label follows; the factory picks both out
        of the record. */
     constructUiWidgetFromLayout(); /* base constructor; label and entry are still in r3/r4 */
-    *(void **)label = TextLabelVTable;
+    *(void **)label = lbl_8033F434;
     initArtWidget(label, entry->drawKind, text, entry->field9C, watched,
         entry->fieldA0, entry->fieldA4 != 0);
     return label;
