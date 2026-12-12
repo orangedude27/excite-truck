@@ -190,18 +190,19 @@ extern float PSVECDotProduct(const void *, const void *);
 #pragma opt_propagation reset
 #pragma pop
 void updateCarEffectExtents(unsigned int index) {
-    /* Compute and store X/Y/Z extents (max-min) for the object associated with this index. */
+    /* Compute and store the X/Y/Z extents (max minus min) of the car effect
+       entry for this index, using the bounding box of its source model. */
     extern int gCarEffectEntries;
     extern int gCarEffectIdTable[];
     extern int fn_801EE0C8(int);
     extern void MRModel_GetBoundingBoxArray(int, float *);
-    float bounds[8];
-    int *entry = (int *)(gCarEffectEntries + index * 0x108);
+    float boundingBox[8];
+    int *effectEntry = (int *)(gCarEffectEntries + index * 0x108);
     int sourceObject = fn_801EE0C8(index < 8 ? gCarEffectIdTable[index] : 0);
-    MRModel_GetBoundingBoxArray(sourceObject, bounds);
-    *(float *)((char *)entry + 0xF8) = bounds[1] - bounds[0];
-    *(float *)((char *)entry + 0x100) = bounds[3] - bounds[2];
-    *(float *)((char *)entry + 0xFC) = bounds[5] - bounds[4];
+    MRModel_GetBoundingBoxArray(sourceObject, boundingBox);
+    *(float *)((char *)effectEntry + 0xF8) = boundingBox[1] - boundingBox[0];
+    *(float *)((char *)effectEntry + 0x100) = boundingBox[3] - boundingBox[2];
+    *(float *)((char *)effectEntry + 0xFC) = boundingBox[5] - boundingBox[4];
 }
 
 extern void PSVECNormalize(void *, void *);
