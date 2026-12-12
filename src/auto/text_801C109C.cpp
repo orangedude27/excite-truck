@@ -506,11 +506,11 @@ extern "C" void fn_801C1B9C(void) {
 extern "C" void fn_801C1BA0(void) {
 }
 
-extern "C" int createParticleSim(int arg0, int arg1, int arg2) {
+/* Allocates a 0x70-byte ppsys object and initializes it as a particle simulation with the three counts (no fourth group). */ extern "C" int createParticleSim(int count1, int count2, int count3) {
     /* Allocate a 0x70-byte object using the shared tag and initialize it with the given parameters. */
     int obj = operatorNew(0x70, &sPpsysTag);
     if (obj != 0) {
-        initParticleSim(obj, arg0, arg1, arg2, 0);
+        initParticleSim(obj, count1, count2, count3, 0);
     }
     return obj;
 }
