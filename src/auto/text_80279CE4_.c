@@ -69,7 +69,7 @@ extern void releaseValueFile(void *);
 extern void fn_80279F58(void *, void *);
 extern void Abend_Panic(const char *, const char *);
 extern int sprintf(char *, const char *, ...);
-extern const char lbl_80347A08[];
+extern const char carPhysicsPathFormat[];
 extern const char lbl_80347A1C[];
 extern const float lbl_80564120;
 /* Clear the 32-entry race-event name/data table (sCarSetupTweakTable, 0x44 bytes per entry). */
@@ -313,7 +313,7 @@ void loadCarPhysics(void *target, const char *carName) {
     char path[0x100];
     void *resource;
 
-    sprintf(path, lbl_80347A08, carName);
+    sprintf(path, carPhysicsPathFormat, carName);
     resource = (void *)getValueFile(path);
     if (resource == 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80347A1C, path);
