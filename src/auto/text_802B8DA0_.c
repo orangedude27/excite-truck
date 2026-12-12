@@ -42,7 +42,7 @@ typedef struct TreeShadowListPool {
     int capacity;  /* 0x08: total entry capacity */
     int itemArray; /* 0x0C: __construct_new_array pointer (cookie at itemArray - 0x10) */
 } TreeShadowListPool;
-#define gTreeShadowListPool lbl_8055FA7C
+
 /* Pool of 0x54-byte "roadobject[]" records (global lbl_8055FA78), built by
  * fn_802BA348, filled by fn_802BA010 and destroyed by destroyRoadObjectPool. */
 typedef struct RoadObjectPool {
