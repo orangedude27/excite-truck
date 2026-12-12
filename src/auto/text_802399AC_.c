@@ -274,25 +274,15 @@ extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
         virtual s32 f21(s32 *);
         virtual s32 isSelected(s32 *);
     };
-#define gOptionsState sOptionsState
-#define gEraseDataWidget sEraseDataWidget
-#define UIOptions_ApplyAudioVideo applyAudioVideoOptions
-#define UIShowGroup showActiveWindowGroup
-#define UIHideGroup hideActiveWindowGroup
-    UIOptions_ApplyAudioVideo(gOptionsState, 0);
-    gOptionsState[1] = gOptionsState[0];
-    gOptionsState[3] = gOptionsState[2];
-    if (((UIOptionsWidget *)gEraseDataWidget)->isSelected(gOptionsState) != 0) {
-        UIShowGroup(0x1E);
+    applyAudioVideoOptions(sOptionsState, 0);
+    sOptionsState[1] = sOptionsState[0];
+    sOptionsState[3] = sOptionsState[2];
+    if (((UIOptionsWidget *)sEraseDataWidget)->isSelected(sOptionsState) != 0) {
+        showActiveWindowGroup(0x1E);
     } else {
-        UIHideGroup(0x1E);
+        hideActiveWindowGroup(0x1E);
     }
     return 0;
-#undef UIHideGroup
-#undef UIShowGroup
-#undef UIOptions_ApplyAudioVideo
-#undef gEraseDataWidget
-#undef gOptionsState
 }
 #pragma cplusplus reset
 #pragma pop
