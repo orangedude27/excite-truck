@@ -2515,7 +2515,7 @@ extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
  * slot 0x3C.  The base widget ignores the release.  Widgets that track a press
  * override it to finish theirs, each clearing the flag its slot-0x3C press
  * handler raised: the slider's fn_8021CEAC runs its update virtual (slot 0x4C)
- * and clears its pending flag at +0x244, and fn_80229640 runs its update
+ * and clears its pending flag at +0x244, and releaseWidgetPress runs its update
  * (slot 0x84), clears its busy flag at +0x254 and notifies the value through
  * its callback at +0x258.  The layout wrapper forwards its own slot 0x48 to
  * the widget held at +0x244 (fn_802159C0). */

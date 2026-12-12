@@ -9982,7 +9982,7 @@ extern "C" void fn_80229628(void *widget) {
     ((VfObj *)widget)->vf31();
 }
 
-extern "C" void fn_80229640(void *self) {
+extern "C" void releaseWidgetPress(void *self) {
     /* Update via vf31, clear busy flag (+0x254), and if enabled (+0x18) and the
      * value at +0x25C is not the sentinel (value + 0x20000 == 0xFB96), invoke an
      * optional callback at +0x258 (returning nonzero to proceed) then notify with
