@@ -1085,7 +1085,7 @@ int fn_80190D38(float value, float rangeMin, float rangeMax) {
     return (int)(lbl_80562080 + (lbl_8056208C + (clamped * lbl_805620AC)));
 }
 
-extern float lbl_805620B8;
+extern float gHalfwordMax;
 #pragma scheduling reset
 /* Map a value within [start, end] to a 0-65535 range, clamped to [0, 1]. */
 int fn_80190D9C(float value, float start, float end) {
@@ -1093,7 +1093,7 @@ int fn_80190D9C(float value, float start, float end) {
     float t = (value - start) / (end - start);
     if (lower < t) { lower = lower; } else { lower = t; }
     if (lower > lbl_8056208C) { lower = lower; } else { lower = lbl_8056208C; }
-    return (int)(lbl_80562080 + (lbl_8056208C + (lower * lbl_805620B8)));
+    return (int)(lbl_80562080 + (lbl_8056208C + (lower * gHalfwordMax)));
 }
 /* Return the record pointer kept at +0x8 of the audio object (base + index*8). */
 int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
@@ -2856,17 +2856,17 @@ s32 fn_80192E20(void *obj) {
 #pragma scheduling on
 
 extern f64 lbl_805620B0;
-extern f32 lbl_805620B8, gSteeringMin, gSteeringSpan;
+extern f32 gHalfwordMax, gSteeringMin, gSteeringSpan;
 #pragma scheduling invalid_target
 /* Reads the u16 at offset 0 of the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-3,3] via gSteeringMin + value*gSteeringSpan. */
 f32 getHalfword0AsSteering(void *object) {
     u16 rawAngle = *(u16 *)*(void **)((u8 *)object + 8);
-    f32 normalized = ((f32)rawAngle - lbl_8056208C) / lbl_805620B8;
+    f32 normalized = ((f32)rawAngle - lbl_8056208C) / gHalfwordMax;
     f32 clamped;
     if (lbl_80562090 < normalized) {
         clamped = lbl_80562090;
     } else {
-        clamped = ((f32)rawAngle - lbl_8056208C) / lbl_805620B8;
+        clamped = ((f32)rawAngle - lbl_8056208C) / gHalfwordMax;
     }
     clamped = clamped > lbl_8056208C ? clamped : lbl_8056208C;
     return gSteeringMin + clamped * gSteeringSpan;
