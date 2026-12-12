@@ -261,7 +261,7 @@ void fn_80216194(void) {
 #define sPrimaryGroup     sPrimaryUiGroup
 #define updateGroup       fn_80218464
 #pragma dont_inline on
-void updateAllUiGroups(s32 includePrimary) {
+/* Run the per-group update on every registered window group, skipping the primary group unless includePrimary is set and skipping empty slots. */ void updateAllUiGroups(s32 includePrimary) {
     /* Run the per-group update on every registered window group, skipping the
      * primary group unless includePrimary is set and skipping empty slots. */
     s32 slot;
