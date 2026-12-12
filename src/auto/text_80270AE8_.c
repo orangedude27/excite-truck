@@ -59,8 +59,8 @@ extern "C" static inline void *callGetCamera(void *manager) {
 
 extern void fn_80271624(int, void *);
 extern int stricmp(const char *, const char *);
-extern char *lbl_80346B54[];
-#define sCamTypeNames lbl_80346B54
+extern char *camTypeNames[];
+#define sCamTypeNames camTypeNames
 
 enum CamType {
     CAM_TYPE_FIXED = 0,
@@ -1106,7 +1106,7 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
 #pragma cplusplus reset
 
 extern int stricmp(const char *, const char *);
-extern char *lbl_80346B54[];
+extern char *camTypeNames[];
 extern float lbl_80563F48;
 extern float lbl_80563F88;
 extern void *memset(void *, int, unsigned int);
@@ -2047,7 +2047,7 @@ extern unsigned char gRegionGroups[];
 extern int cameraSlotCount;
 extern f32 lbl_80563E78;
 extern int stricmp(const char *, const char *);
-extern char *lbl_80346B54[];
+extern char *camTypeNames[];
 extern float lbl_80563F48;
 extern float lbl_80563F88;
 extern void *memset(void *, int, unsigned int);
