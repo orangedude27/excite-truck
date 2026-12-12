@@ -68,7 +68,7 @@ struct UiMenuGroup {
     int widgetCount;   /* 0x430 */
     unsigned char gap2[4];
     void (*afterUpdateCb)(void);      /* 0x438: run by updateUiGroupWidgetsAndNotify after updating every widget */
-    void (*beforeWidgetsCb)(void);    /* 0x43C: run by fn_802173F8 before its widget walk */
+    void (*beforeWidgetsCb)(void);    /* 0x43C: run by exitUiGroup before its widget walk */
     void (*notifyCb)(void *, void *); /* 0x440: fn_8021747C calls it with two arguments */
     unsigned char gap3[4];
     void *hovered;     /* 0x448: widget the pointer is over (UiGroup_PointerMove) */
@@ -280,7 +280,7 @@ check:
 /* Screen-exit pass for a UI menu group (fn_802168F0 runs it when its menu loop ends):
  * runs the group's 0x43C callback, then walks the widgets back-to-front calling each
  * widget's vtable+0x10 handler, and finally sets the UI key-sound suppression flag. */
-extern "C" void fn_802173F8(void *menuGroup) {
+extern "C" void exitUiGroup(void *menuGroup) {
     UiMenuGroup *group = (UiMenuGroup *)menuGroup;
     char *widgetSlot = (char *)menuGroup;
     int index;

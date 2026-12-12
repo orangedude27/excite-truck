@@ -547,7 +547,7 @@ extern void updateUiAnimationClock(s32);
 extern f32 getFrameDeltaTime(void);
 extern void fn_80236900(void);
 extern void fn_802368D0(void);
-extern void fn_802173F8(void *);
+extern void exitUiGroup(void *);
 extern void fn_80217478(void *);
 extern void fn_80236848(void);
 extern void fn_80236600(void);
@@ -652,7 +652,7 @@ s32 fn_802168F0(void *arg0) {
     }
     fn_80216194();
     sUiFadeActive = 0;
-    fn_802173F8(arg0);
+    exitUiGroup(arg0);
     sPrimaryUiGroup = prev;
     if (prev != 0) {
         UiGroup_PointerMove(prev, sPointerScreenX, sPointerScreenY);
