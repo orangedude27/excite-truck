@@ -10061,19 +10061,19 @@ extern "C" void fn_80229790(void *self) {
 }
 
 #pragma scheduling on
-extern "C" void requestFadeIfAllowed(void *self) {
+/* If the widget's active/busy flags are set and its optional callback allows it, request a fade for its status value; then update widget bindings. */ extern "C" void requestFadeIfAllowed(void *widget) {
     /* If active/busy flags (+0x257, +0x254, +0x18) are set and the optional callback at +0x258
      * allows it, notifies via requestFade with the status value at +0x25C, then updates tracked slots via updateWidgetBindings. */
     s32 (*callback)(s32);
-    if (*(u8 *)((u8 *)self + 0x257) != 0 &&
-        *(u8 *)((u8 *)self + 0x254) != 0 &&
-        *(u8 *)((u8 *)self + 0x18) != 0) {
-        callback = *(s32 (**)(s32))((u8 *)self + 0x258);
-        if (callback == 0 || callback(*(s32 *)((u8 *)self + 0x25C)) != 0) {
-            requestFade((void *)*(s32 *)((u8 *)self + 0x25C));
+    if (*(u8 *)((u8 *)widget + 0x257) != 0 &&
+        *(u8 *)((u8 *)widget + 0x254) != 0 &&
+        *(u8 *)((u8 *)widget + 0x18) != 0) {
+        callback = *(s32 (**)(s32))((u8 *)widget + 0x258);
+        if (callback == 0 || callback(*(s32 *)((u8 *)widget + 0x25C)) != 0) {
+            requestFade((void *)*(s32 *)((u8 *)widget + 0x25C));
         }
     }
-    updateWidgetBindings(self);
+    updateWidgetBindings(widget);
 }
 extern "C" void fn_8022984C(void *widget) {
     /* Toggle the boolean flag this widget points to through its +0x254 field:
