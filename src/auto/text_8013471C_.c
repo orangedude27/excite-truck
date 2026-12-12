@@ -102,7 +102,7 @@ extern char lbl_8032BBE8[];
 extern f32 lbl_805612E8, lbl_805612EC, lbl_805612F0, lbl_805612F8, lbl_805612FC, lbl_80561300;
 extern f32 lbl_8055E0A0, lbl_8055E0A4;
 extern f32 fn_80134B58(s32, f32);
-extern void fn_8013B4E0(void*, void*);
+extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
 extern void fn_80137884(s32);
 extern void fn_80139044(void);
@@ -143,7 +143,7 @@ void fn_8013477C(void *arg0) {
         end -= 0x78;
     }
 #pragma scheduling on
-    fn_8013B4E0(obj, arg0);
+    buildAiSkillSpeedTable(obj, arg0);
     value = fn_80134B58((s32)(strings + 0x0C), lbl_805612F0);
     lbl_8055E0A0 = value;
     if (value < lbl_805612F4) {

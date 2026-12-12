@@ -424,7 +424,7 @@ extern float lbl_80561454;
 extern float defaultSkillRange;
 /* Collects per-entry values from the source data, applies them, then initializes
  * the drone-speed state/parameters. */
-void fn_8013B4E0(void *arg0) {
+void buildAiSkillSpeedTable(void *arg0) {
     int entry_values[10];
     char *entry = (char *)arg0;
     int *dst = entry_values;
@@ -446,7 +446,7 @@ void fn_8013B4E0(void *arg0) {
 }
 
 void fn_8013B56C(void) {
-    /* Clear the flag raised by fn_8013B4E0 when it builds the AI skill/speed table;
+    /* Clear the flag raised by buildAiSkillSpeedTable when it builds the AI skill/speed table;
        called during subsystem teardown (fn_8013490C). */
     lbl_8055E160 = 0;
 }
