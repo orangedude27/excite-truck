@@ -2220,13 +2220,14 @@ void fn_801C7AC4(void) {
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A95C);
 }
 void applyWhoNotList(void) {
-    /* Save the current console input line, clear it, default the saved line to "nobody" if empty, and reset the menu action state. */
-    strcpy(lbl_80438380, consoleLine);
-    strcpy(consoleLine, lbl_8055AA44);
-    if (lbl_80438380[0] == 0)
-        strcpy(lbl_80438380, lbl_8055A95C);
-    lbl_8055E868 = fn_801C6CB0;
-    lbl_8055E83A = 0;
+    /* Save the console line as the "who not" name list (defaulting to "nobody" when empty),
+       clear the text field and return the debug menu to its idle state. */
+    strcpy(sWhoNotList, sInputLine);
+    strcpy(sInputLine, STR_EMPTY);
+    if (sWhoNotList[0] == 0)
+        strcpy(sWhoNotList, STR_NOBODY);
+    sMenuAction = menu_action_idle;
+    sTextFieldFlag = 0;
 }
 
 #pragma push
