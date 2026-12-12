@@ -250,7 +250,7 @@ typedef struct WheelModRecord {
 
 /* One wheel of a car, as the module above attaches it (0x4C bytes, createWheelObject
  * allocates them).  fn_801F0DC0 and initDetachedWheelInstance fill one in for a car's wheel
- * slot, fn_801F1878 registers it in the (car, wheel) table gWheelEntryTable, and
+ * slot, registerWheelEntry registers it in the (car, wheel) table gWheelEntryTable, and
  * fn_801F0F78 writes its world matrix and spin angle every frame; drawWheelInstance
  * below hands the model to the model manager. */
 typedef struct WheelInstance {
@@ -754,7 +754,7 @@ int freeWheelMods(int unused) {
 }
 #pragma pop
 int getOrCreateWheelMod(const char *);
-void fn_801F1878(void *);
+void registerWheelEntry(void *);
 #pragma dont_inline on
 int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
     int result = getOrCreateWheelMod((const char *)arg1);
@@ -779,7 +779,7 @@ int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
         *(float *)(arg0 + 0x3C) = z;
         *(float *)(arg0 + 0x40) = z;
         *(float *)(arg0 + 0x44) = z;
-        fn_801F1878((void *)arg0);
+        registerWheelEntry((void *)arg0);
     }
     return arg0;
 }
@@ -1213,7 +1213,7 @@ int getWheelEntry(void) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma small_data off
-void fn_801F1878(void *entry) {
+void registerWheelEntry(void *entry) {
     /* Register a wheel entry in the (car, wheel) slot table, warning if the slot is already occupied. */
     int slotIndex = wheelSlotOffset(*(int *)((char *)entry + 8), *(int *)((char *)entry + 0xC));
 
