@@ -292,21 +292,21 @@ extern void compactSkidElements(void *);
      * item) and reset every global record (flag -1, value 0.0f). */
     typedef struct { unsigned char pad[0x14]; int *items; int total; } SkidEntry;
     typedef struct { int flag; float value; } SkidRecord;
-    SkidEntry *entry = (SkidEntry *)&sSkidHandlers;
+    SkidEntry *group = (SkidEntry *)&sSkidHandlers;
     int itemOffset;
     int groupIndex, itemIndex;
-    int *item;
+    int *slotItem;
     groupIndex = 0;
     while (groupIndex < *(volatile int *)&sSkidHandlerCount) {
         itemIndex = 0;
         itemOffset = 0;
         while (itemIndex < *(volatile int *)&sSkidSlotCount) {
-            item = (int *)((char *)entry->items + itemOffset);
-            *(int *)((char *)item + 4) = 0;
+            slotItem = (int *)((char *)group->items + itemOffset);
+            *(int *)((char *)slotItem + 4) = 0;
             itemIndex++;
             itemOffset += 0xC;
         }
-        entry++;
+        group++;
         groupIndex++;
     }
     {
