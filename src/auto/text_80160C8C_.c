@@ -1208,11 +1208,6 @@ extern "C" s32 fn_80161C70(void) {
     s32 element;
     void **subTaskManager;
 
-    /* Build the challenge sub-task manager for the contest being raced: its
-     * parameter table has to hold a "challenge" element for the manager -- a
-     * four-byte object that is nothing but the "chalsubtaskmgr" vtable -- to be
-     * allocated; without that element there is nothing to manage and 0 comes
-     * back. */
     contestEntry = (struct ContestEntry *)getContestSlotEntry(current_contest_index);
     paramTable = (struct ContestParamTable *)contestEntry->table;
     element = paramTable->findElement(challenge_element);
