@@ -141,7 +141,7 @@ extern char sCenterItemScaleAssertMsg[];
 extern f64 lbl_80560278;
 extern f64 fn_8002EFB4(f64);
 extern void getGameTimeSeconds(void);
-extern char lbl_802FC3DC[];
+extern char centerItemColorPanicMsg[];
 extern s32 Abend_Panic(void *, ...);
 extern char lbl_802FC420[];
 extern char lbl_802FC42C[];
@@ -2728,7 +2728,7 @@ s32 getCenterItemColor(s32 itemKind) {
     case 14:
         return -0x5400;
     default:
-        Abend_Panic(lbl_802FC3DC, itemKind);
+        Abend_Panic(centerItemColorPanicMsg, itemKind);
     case 11:
         return -1;
     }
