@@ -2814,14 +2814,14 @@ f32 getByte5AsSignedUnit(void *object) {
 extern f32 lbl_8056208C, lbl_80562090, lbl_80562094, lbl_805620AC, lbl_80562138;
 #pragma scheduling invalid_target
 /* Reads byte +4 from the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-1,1] via lbl_80562094 + value*lbl_80562138. */
-f32 getByte4AsSignedUnit(void *object) {
-    u8 raw = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 4);
-    f32 normalized = ((f32)raw - lbl_8056208C) / lbl_805620AC;
+/* Map byte +4 of the linked data object (state+8) from [0,255] to [-1,1]: normalize by 255.0f, clamp to [0,1], then return -1.0f + 2.0f * value. */ f32 getByte4AsSignedUnit(void *object) {
+    u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 4);
+    f32 normalized = ((f32)rawByte - lbl_8056208C) / lbl_805620AC;
     f32 clamped;
     if (lbl_80562090 < normalized) {
         clamped = lbl_80562090;
     } else {
-        clamped = ((f32)raw - lbl_8056208C) / lbl_805620AC;
+        clamped = ((f32)rawByte - lbl_8056208C) / lbl_805620AC;
     }
     clamped = clamped > lbl_8056208C ? clamped : lbl_8056208C;
     return lbl_80562094 + clamped * lbl_80562138;
