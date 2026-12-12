@@ -77,8 +77,8 @@ void *fn_8012A260(void *pool, s32 deleteFlag) {
         s32 count;          /* +0x18 */
         s32 usedCount;      /* +0x1C */
     };
-#define freeBuffer fn_80128658  /* MemFree(ptr, 1) */
-#define freePool fn_80128668    /* MemFree(ptr, 3) */
+#define freeBuffer fn_80128658  /* freeMemAllocBlock: MemFreeRing(ptr, 1) */
+#define freePool fn_80128668    /* freeNewBlock: MemFreeRing(ptr, 3) */
 
     if (pool != 0) {
         struct Pool *fields = (struct Pool *)pool;
