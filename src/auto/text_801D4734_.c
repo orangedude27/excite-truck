@@ -3917,11 +3917,11 @@ void fn_801D8938(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void removeSurfaceChangeAseTarget(void *list, unsigned int id) {
-    int count;
+/* Removes the 12-byte SurfaceTargetEntry whose target field matches targetId from a SurfaceChange_ASE action's +0x24 target list (+0x28 count), swapping in the last entry (sibling of addSurfaceChangeAseTarget). */ extern "C" void removeSurfaceChangeAseTarget(void *action, unsigned int targetId) {
+    int recordCount;
     int byteOffset;
     unsigned char *entry;
-    unsigned char *base;
+    unsigned char *entries;
     int index;
 
     /* Remove the 12-byte entry whose first word matches id from the list at +0x24/+0x28 by swapping in the last entry. */
@@ -3929,26 +3929,26 @@ extern "C" void removeSurfaceChangeAseTarget(void *list, unsigned int id) {
     byteOffset = 0;
     goto test;
 loop:
-    base = *(unsigned char **)((unsigned char *)list + 0x24);
-    entry = base + byteOffset;
-    if (*(unsigned int *)entry == id) {
+    entries = *(unsigned char **)((unsigned char *)action + 0x24);
+    entry = entries + byteOffset;
+    if (*(unsigned int *)entry == targetId) {
         if (index >= 0) {
-            count = *(volatile int *)((unsigned char *)list + 0x28);
-            if (index < count) {
-                int lastIndex = count - 1;
+            recordCount = *(volatile int *)((unsigned char *)action + 0x28);
+            if (index < recordCount) {
+                int lastIndex = recordCount - 1;
                 if (index != lastIndex) {
-                    *(unsigned int *)entry = *(unsigned int *)(base + lastIndex * 0xC);
-                    *(unsigned int *)(entry + 4) = *(unsigned int *)(base + lastIndex * 0xC + 4);
-                    *(unsigned int *)(entry + 8) = *(unsigned int *)(base + lastIndex * 0xC + 8);
+                    *(unsigned int *)entry = *(unsigned int *)(entries + lastIndex * 0xC);
+                    *(unsigned int *)(entry + 4) = *(unsigned int *)(entries + lastIndex * 0xC + 4);
+                    *(unsigned int *)(entry + 8) = *(unsigned int *)(entries + lastIndex * 0xC + 8);
                 }
-                *(int *)((unsigned char *)list + 0x28) = *(int *)((unsigned char *)list + 0x28) - 1;
+                *(int *)((unsigned char *)action + 0x28) = *(int *)((unsigned char *)action + 0x28) - 1;
             }
         }
     }
     byteOffset += 0xC;
     index++;
 test:
-    if (index < *(int *)((unsigned char *)list + 0x28)) {
+    if (index < *(int *)((unsigned char *)action + 0x28)) {
         goto loop;
     }
 }
