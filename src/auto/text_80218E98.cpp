@@ -568,7 +568,7 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" void *constructMenuTextWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void updateWidgetBounds(void *);
 extern "C" u8 lbl_8033F3B0[];
-extern "C" u8 lbl_8033F434[];
+extern "C" u8 TextLabelVTable[];
 extern "C" void addWidgetNotifyData(void *, s32, void *, s32);
 extern f32 oneScalar;
 extern "C" f32 zeroScalar;
@@ -1191,7 +1191,7 @@ struct LayoutEntry {
        value (or font file name) the label follows; the factory picks both out
        of the record. */
     constructUiWidgetFromLayout(); /* base constructor; label and entry are still in r3/r4 */
-    *(void **)textLabel = lbl_8033F434;
+    *(void **)textLabel = TextLabelVTable;
     initArtWidget(textLabel, entry->drawKind, textData, entry->field9C, watchSource,
         entry->fieldA0, entry->fieldA4 != 0);
     return textLabel;
@@ -1315,7 +1315,7 @@ extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
        ArtSet), clear the resource slot, run the base widget destructor, and free the
        storage when shouldDelete > 0. */
     if (widget != 0) {
-        *(void **)widget = lbl_8033F434;
+        *(void **)widget = TextLabelVTable;
         switch (*(s32 *)((u8 *)widget + 0x244)) {
         case 3:
         case 6:
@@ -1404,7 +1404,7 @@ extern "C" void drawArtWidget(void *widget)
      below the 0x244-byte base widget; see initArtWidget's comment for their
      meaning. */
   struct ArtWidget {
-      void *vtable;     /* 0x00 class vtable (lbl_8033F434) */
+      void *vtable;     /* 0x00 class vtable (TextLabelVTable) */
       s32 x;            /* 0x04 box left (screen x) */
       s32 y;            /* 0x08 box top (screen y) */
       s32 padC;         /* 0x0C unused here */
@@ -1568,7 +1568,7 @@ extern "C" void drawArtWidget(void *widget)
 }
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" u8 lbl_8033F3B0[];
-extern "C" u8 lbl_8033F434[];
+extern "C" u8 TextLabelVTable[];
 /* Construct the overlay-quad label widget (0x258 bytes, vtable lbl_8033F3B0, the
    handler for UI layout node type 34): build the base widget, then bind the widget's
    text/drawable key (+0x248), its height (+0x24C), the two enable bytes (+0x250/+0x251),
