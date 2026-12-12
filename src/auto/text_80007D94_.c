@@ -177,7 +177,7 @@ const char* fn_80007FF0(u32 eventType) {
 
 #pragma scheduling invalid_target
 /* Find the event id for an identifier string, scanning the event-name table. */
-u32 findEventIdByName(const char* eventName) {
+/* Return the id of the event named by `eventName`, scanning gEventNameTable; log and return 0 when absent. */ u32 findEventIdByName(const char* eventName) {
     register u32 eventId;
     register EventNameEntry *entry;
     for (entry = gEventNameTable; (eventId = entry->eventId) != 0; ++entry) {
