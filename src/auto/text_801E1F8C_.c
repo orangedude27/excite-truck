@@ -121,17 +121,18 @@ extern "C" void fn_801E2084(void *object, void *group) {
     }
 }
 #pragma pop
-void testQueryAgainstSolid(void *solid, void *query) {
-    /* Test ray/direction query `query` (E2640Query) against `solid`: if `query`'s
-     * optional collision-type filter (+0x20) accepts `solid`'s type (+0x20) and
-     * `solid`'s virtual intersection test (vtable +0x18) hits, set `query->found` (+0x1C). */
+void testQueryAgainstSolid(void *solid, E2640Query *query) {
+    /* Test the ray/collision query `query` (an E2640Query) against `solid`: if
+     * the query's optional collision-type filter (+0x20) accepts the solid's
+     * type (+0x20) and the solid's virtual intersection test (vtable +0x18)
+     * reports a hit, set query->found. */
     int hit;
-    int (*filter)(int);
-    filter = *(int (**)(int))((char *)query + 0x20);
+    s32 (*filter)(s32);
+    filter = query->filter;
     if (filter == 0 || filter(*(int *)((char *)solid + 0x20)) != 0) {
-        hit = ((struct Dummy_801E2100 *)solid)->f6(query, (char *)query + 0xC, *(int *)((char *)query + 0x18), &hit);
+        hit = ((struct Dummy_801E2100 *)solid)->f6(query, &query->direction, *(int *)((char *)query + 0x18), &hit);
         if (hit != 0)
-            *((unsigned char *)query + 0x1C) = 1;
+            query->found = 1;
     }
 }
 #pragma dont_inline reset
