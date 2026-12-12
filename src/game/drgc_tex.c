@@ -1324,7 +1324,7 @@ void *drCreateCmprI4Texture(void *arg0, void *arg1)
 #pragma scheduling invalid_target
 /* Allocate the drgc texture cache's "texture_list" pool of DRTEX_SLOT_COUNT
  * DrTexRecord slots, zero every slot, and clear the bound-texture globals. */
-void fn_802D8D1C(void) {
+void drTexRecordPoolInit(void) {
     int byteOffset;
     int entryIndex;
 

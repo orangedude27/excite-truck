@@ -699,7 +699,7 @@ void initGraphicsSubsystem(void) {
     extern unsigned long gGxRecordIndex;
     extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void fn_80127468(void), initializeVI(void), fn_801282EC(int), fn_801282F4(void);
-    extern void fn_802D8D1C(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
+    extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), fn_802DACD4(void), fn_802D9C18(void), BoneHandleAlloc_init(void);
     extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
@@ -740,7 +740,7 @@ void initGraphicsSubsystem(void) {
     buffer = operatorNewArray((void *)0x26010, msgBase + 0x2B0);
     gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
     gGxRecordIndex = zero;
-    fn_802D8D1C();
+    drTexRecordPoolInit();
     fn_80127468();
     buffer = operatorNewArray((void *)0x300000, msgBase + 0x2BC);
     gGxWorkMemory = buffer;
