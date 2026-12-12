@@ -290,21 +290,21 @@ void setupPlayerDriver(void *arg0, int arg1) {
 extern unsigned char *sDriverInfoList;
 extern unsigned char *gVehicleInfoList;
 /* Set the vehicle override for all base driver entries with the given driver number, then the first matching dynamic entry. */
-void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
-    int i;
-    unsigned char *p;
-    for (i = 0, p = lbl_803577F0; i < (int)gBaseEntryCount; i++, p += 0x5C) {
-        if (driverNumber == *(int *)(p + 4))
-            *(int *)(p + 0x50) = vehicleOverride;
+/* Set the vehicle override for every base driver entry with the given driver number, then the first matching dynamic DriverInfoList entry. */ void setDriverVehicleOverride(int driverNumber, int vehicleOverride) {
+    int baseIndex;
+    unsigned char *record;
+    for (baseIndex = 0, record = lbl_803577F0; baseIndex < (int)gBaseEntryCount; baseIndex++, record += 0x5C) {
+        if (driverNumber == *(int *)(record + 4))
+            *(int *)(record + 0x50) = vehicleOverride;
     }
     {
-        unsigned char *entry;
-        unsigned char *base;
-        int j = 0;
-        entry = base = sDriverInfoList;
-        for (j = 0; j < (int)sDriverInfoCount; entry += 0x5C, j++) {
-            if (driverNumber == *(int *)(entry + 4)) {
-                *(int *)(base + j * 0x5C + 0x50) = vehicleOverride;
+        unsigned char *driver;
+        unsigned char *tableBase;
+        int listIndex = 0;
+        driver = tableBase = sDriverInfoList;
+        for (listIndex = 0; listIndex < (int)sDriverInfoCount; driver += 0x5C, listIndex++) {
+            if (driverNumber == *(int *)(driver + 4)) {
+                *(int *)(tableBase + listIndex * 0x5C + 0x50) = vehicleOverride;
                 return;
             }
         }
