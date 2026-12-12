@@ -327,7 +327,7 @@ extern "C" int fn_80259224(void **arg0) {
 #pragma scheduling on
 #pragma cplusplus reset
 
-void *fn_80259680(void *obj, int shouldFree) {
+void *destroyAchievementDialog(void *obj, int shouldFree) {
     int resourceId;
     /* Destructor: reset vtable, release owned resources (+0x50, +0xA8), and optionally free the object. */
     if (obj != 0) {
