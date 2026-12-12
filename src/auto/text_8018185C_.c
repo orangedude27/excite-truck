@@ -2296,23 +2296,23 @@ struct ArenaMaster {
     virtual int slotCC(int) { return 0; }
 };
 #define CAR_TAG_TRAILER 0x54524C52 /* 'TRLR': the car-type FourCC at +0x10 */
-extern "C" int getArenaCarState(void *truck) {
+/* The arena-event master's state for this truck; 0 when a non-trailer car is already reset or has collected every checkpoint. */ extern "C" int getArenaCarState(void *truck) {
     /* Whether the arena-event master still has something to do for this truck: a
      * car that is not a trailer and whose race progress is already reset (state 1)
      * or holds every checkpoint (state 3) reports 0; anything else is the master's
      * answer for the truck's element index. */
     if ((unsigned int)*(int *)((char *)truck + 0x10) != CAR_TAG_TRAILER) {
-        void *progress = *(void **)((char *)truck + 0x270);
-        void *record = ((CarProgress *)progress)->getRecord();
-        if (record != 0) {
-            int state = *(int *)((char *)record + 0x24);
-            if (state == 1 || state == 3) {
+        void *carProgress = *(void **)((char *)truck + 0x270);
+        void *progressRecord = ((CarProgress *)carProgress)->getRecord();
+        if (progressRecord != 0) {
+            int carState = *(int *)((char *)progressRecord + 0x24);
+            if (carState == 1 || carState == 3) {
                 return 0;
             }
         }
     }
-    void *amaster = (void *)getArenaMaster();
-    return ((ArenaMaster *)amaster)->slotCC(*(int *)((char *)truck + 0x1EC));
+    void *arenaMaster = (void *)getArenaMaster();
+    return ((ArenaMaster *)arenaMaster)->slotCC(*(int *)((char *)truck + 0x1EC));
 }
 #undef CAR_TAG_TRAILER
 #pragma cplusplus reset
