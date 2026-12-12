@@ -289,7 +289,7 @@ s32 fn_80231504(s32 state) {
 #pragma push
 #pragma scheduling invalid_target
 /* Look up a texture block by name in the global block table and return its index, or -1 if not found. */
-s32 fn_8023150C(const char *name) {
+s32 findFontBlockIndex(const char *name) {
     s32 offset = 0;
     s32 i = 0;
     while (i < *(s32 *)(gTexBlockCache + 0x168)) {
@@ -830,7 +830,7 @@ extern u32 lbl_8055B9D4;
     u8 swapByte;
     u32 value;        /* the slot's use count, then the "_ol_" block it points at */
 
-    index = fn_8023150C(name);
+    index = findFontBlockIndex(name);
     if (index >= 0) {
         /* Already loaded: bump the slot's use count and refresh its outline variant. */
         offset = index * 0xC;
