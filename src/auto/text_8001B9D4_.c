@@ -235,7 +235,7 @@ void shutdownStatSystem(void) {
  * contest's name, which getContestName takes from the contest's table entry; when the
  * contest has no name, or its record holds no value for counterIdx, the caller's
  * defaultValue comes back instead. */
-s32 getStatValueIndex(s32 slot, s32 key, s32 contestIdx, s32 counterIdx, s32 defaultValue) {
+/* Read one counter of a contest's stat record; returns defaultValue when the contest has no name. */ s32 getStatValueIndex(s32 slot, s32 key, s32 contestIdx, s32 counterIdx, s32 defaultValue) {
     s32 contestName = getContestName(contestIdx);
     if (contestName != 0) {
         return getStatCounterValue(slot, key, contestName, counterIdx, defaultValue);
