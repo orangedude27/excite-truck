@@ -834,21 +834,21 @@ void expandSpectrumAroundMin(float *spectrum, float limit)
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Finds the next entry index > arg1 in a 0x40-element array of 8-byte records {f32 value, s32 type} whose value is > threshold, stopping at type 1 or returning a type-2 candidate; returns -1 if none. */
-s32 findNextHitAbove(void *records, s32 startIndex, f32 threshold) {
-    s32 result = -1;
+/* Scan forward from startIndex for the next hit whose value exceeds threshold, stopping at a type-1 hit; a type-2 hit is kept as a fallback candidate. */ s32 findNextHitAbove(void *hits, s32 startIndex, f32 threshold) {
+    s32 found = -1;
     s32 i;
-    if (((s32 *)((char *)records + startIndex * 8))[1] != 1) {
+    if (((s32 *)((char *)hits + startIndex * 8))[1] != 1) {
         for (i = startIndex + 1; i < 0x40; i++) {
-            void *p = (char *)records + i * 8;
-            if (*(f32 *)p > threshold) {
-                result = i;
+            void *hit = (char *)hits + i * 8;
+            if (*(f32 *)hit > threshold) {
+                found = i;
                 break;
             }
-            if (((s32 *)p)[1] == 1) break;
-            if (((s32 *)p)[1] == 2) result = i;
+            if (((s32 *)hit)[1] == 1) break;
+            if (((s32 *)hit)[1] == 2) found = i;
         }
     }
-    return result;
+    return found;
 }
 #pragma scheduling on
 /* Finds the previous entry index < startIndex in an array of 8-byte records {f32 value, s32 type} whose value is > threshold, stopping at type 2 or returning a type-1 candidate; returns -1 if none. */
