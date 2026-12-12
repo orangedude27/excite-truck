@@ -350,7 +350,7 @@ char *key;
 #pragma dont_inline on
 /* Return the index of the track-music path matching `name` (bounded strcoll via fn_8002B1D8),
  * or the -1 no-song sentinel (trackMusicNoneSong) when absent. */
-int findTrackMusicPathIndex(void *name) {
+/* Return the index of the track-music path matching `name` (bounded strcoll), or the -1 no-song sentinel when absent. */ int findTrackMusicPathIndex(void *name) {
     int entryOffset;
     int index;
     index = 0;
