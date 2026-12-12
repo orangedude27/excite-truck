@@ -704,7 +704,7 @@ struct ValueObject {
 };
 
 /* One 0x38-byte stunt record of a bonus tracker's table: loadBonusStuntTable loads it
-   from a stunt value entry, fn_80158824 / resetTracker clear it again, and
+   from a stunt value entry, resetBonusTrackerPlayer / resetTracker clear it again, and
    getScaledRecordValue reads the points back out of it. */
 struct StuntRecord {
     s32 counter0;    /* 0x00: the three counters a played record keeps */
@@ -1539,7 +1539,7 @@ extern "C" void fn_801587CC(void *container) {
  * mCount 0x38-byte records -- the three counters at +0x0/+0x4/+0x8 and the
  * value at +0xC -- then drops the three progress counters and the elapsed-time
  * counter and lets the player refresh itself through vtable slot 0x84. */
-extern "C" void fn_80158824(Unk801577F0* player) {
+extern "C" void resetBonusTrackerPlayer(Unk801577F0* player) {
     f32 fzero = F32_ZERO; // 0.0f
     s32 i = 0;
     s32 offset = 0;
