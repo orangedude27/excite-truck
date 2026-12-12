@@ -45,10 +45,10 @@ int fn_8024521C(void *object, int deleteFlag) {
     return (int)object;
 }
 
-extern char lbl_80342FC0[];
+extern char mcStatusDesc[];
 extern float lbl_80563830;
 
-// lbl_80342FC0 is the static description of the "mc_status" screen: its J3D
+// mcStatusDesc is the static description of the "mc_status" screen: its J3D
 // layout name at +0x00, the image to fetch at +0x60, the message printed when
 // that image is missing at +0x78 and the gText font file to load at +0xB4.
 
@@ -71,7 +71,7 @@ struct MenuTextContext {
    names over 15 characters, and the block's own message is printed when the
    image is not there), then its gText font twice; the rest is cleared. */
 int initMenuTextContext(struct MenuTextContext *context) {
-    char *desc = lbl_80342FC0; /* the "mc_status.lyt" description block */
+    char *desc = mcStatusDesc; /* the "mc_status.lyt" description block */
     int result;
     float value;
 
@@ -566,7 +566,7 @@ extern "C" void fn_80245D74(void *arg0, void *arg1) {
     };
     register void *a0 = arg0;
     register void *a1 = arg1;
-    char *base = (char *)lbl_80342FC0;
+    char *base = (char *)mcStatusDesc;
     struct Frame frame;
     unsigned count;
     register int i;
