@@ -200,18 +200,20 @@ char *UITable_ReadCellText(void *arg0, int row, int column, int *outTag) {
 }
 
 #pragma scheduling reset
-/* Write a string cell in a fixed-stride table: store the tag byte, copy the text, update the used row count, and bump the modification count. */
-void UITable_WriteCell(void *arg0, int arg1, int arg2, const char *arg3, signed char arg4) {
-    char *ptr = fn_8022D82C(arg0, arg1, arg2);
-    int next = arg1 + 1;
-    int len;
-    if (next > *(int *)((char *)arg0 + 8)) *(int *)((char *)arg0 + 8) = next;
-    len = (*(int **)((char *)arg0 + 0x18))[arg2];
-    *ptr = arg4;
-    strncpy(ptr + 1, arg3, len);
-    ptr += len;
-    *ptr = 0;
-    *(int *)((char *)arg0 + 0x24) += 1;
+/* Write a string cell in a fixed-stride text table: store the tag byte, copy the
+   text up to the column's capacity, grow the used row count, and bump the change
+   counter so readers know the table was modified. */
+void UITable_WriteCell(UITable *table, int row, int column, const char *text, signed char tag) {
+    char *cell = fn_8022D82C(table, row, column);
+    int nextRow = row + 1;
+    int capacity;
+    if (nextRow > table->rowsUsed) table->rowsUsed = nextRow;
+    capacity = table->columnSizes[column];
+    *cell = tag;
+    strncpy(cell + 1, text, capacity);
+    cell += capacity;
+    *cell = 0;
+    table->updates += 1;
 }
 #pragma scheduling on
 void fn_8022D924(volatile int *p, int arg1) {
