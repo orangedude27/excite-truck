@@ -7739,20 +7739,20 @@ extern "C" void *destroyTextBoxWidget(void *self, s32 deleteFlags) {
     return self;
 }
 #pragma scheduling on
-/* Give the TextBox widget a 3D rotation: mark its UI context (+0x29C) as owned
- * (+0x299), create an identity context, convert the Euler angles from degrees to
- * radians, build the rotation matrix and multiply it into the context. */
-extern "C" void applyTextBoxRotation(void *widget, f32 x, f32 y, f32 z) {
-    f32 matrix[11];
-    f32 radians[3];
+/* Rotate the "TextBox" widget's own 3D UI context by the given Euler angles in
+   degrees: take ownership of the context (+0x299), create it, convert the angles to
+   radians and left-multiply the widget's context by the resulting rotation matrix. */
+extern "C" void applyTextBoxRotation(void *widget, f32 xDeg, f32 yDeg, f32 zDeg) {
+    f32 result[11];
+    f32 angles[3];
     *(u8 *)((u8 *)widget + 0x299) = 1;
     *(void **)((u8 *)widget + 0x29C) = pushIdentityUIContext();
-    radians[0] = 0.017453292f * x;  /* degrees to radians (pi / 180) */
-    radians[1] = 0.017453292f * y;
-    radians[2] = 0.017453292f * z;
+    angles[0] = 0.017453292f * xDeg;
+    angles[1] = 0.017453292f * yDeg;
+    angles[2] = 0.017453292f * zDeg;
     void *context = *(void **)((u8 *)widget + 0x29C);
-    ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&matrix[0], &radians[0], radians[0], radians[1]);
-    mat33Mul(context, &matrix[0], context);
+    ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)(&result[0], &angles[0], angles[0], angles[1]);
+    mat33Mul(context, &result[0], context);
 }
 #pragma scheduling invalid_target
 extern "C" f32 lbl_80563544;
