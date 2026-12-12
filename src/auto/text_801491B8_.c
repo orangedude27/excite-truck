@@ -188,7 +188,7 @@ typedef struct {
     u8 flags;
 } Obj8014ACD8;
 
-extern s32 fn_80161C94(void);
+extern s32 createChallengeSubTaskManager(void);
 extern void fn_801B8A84(s32);
 extern s32 getDeitySlotCount(void);
 extern s32 isArenaEventActive(void);
@@ -4867,7 +4867,7 @@ extern "C" s32 isArenaActiveWithNoRacerMatch(void *arg0) {
 #pragma cplusplus off
 void fn_801546D4(s32 arg0) {
     /* When the current contest has no challenge sub-task manager, create the default one. */
-    switch (fn_80161C94()) {
+    switch (createChallengeSubTaskManager()) {
         case 0:
             fn_801B8A84(arg0);
             break;

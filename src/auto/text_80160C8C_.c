@@ -1202,7 +1202,7 @@ extern "C" s32 fn_80161C70(void) {
     }
     return 1;
 }
-extern "C" void **fn_80161C94(void) {
+extern "C" void **createChallengeSubTaskManager(void) {
     struct ContestEntry *contest;
     struct ContestParamTable *table;
     s32 result;
