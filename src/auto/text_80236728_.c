@@ -1104,17 +1104,17 @@ void applyUiAnimeTracks(void *animSet, float progress) {
 #pragma pop
 
 /* Destructor-like cleanup: installs vtable, destroys owned array at +4, clears fields, optionally frees self. */
-void *destroyTrailMgr(void *self, int deleteFlag) {
-    int ownedArray;
-    if (self != 0) {
-        ownedArray = *(int *)((char *)self + 4);
-        *(void **)self = sTrailMgrVtable;
-        if (ownedArray != 0) freeArrayWithCallback((void *)ownedArray, (void (*)(void))destroyTrailEntry);
-        *(int *)((char *)self + 4) = 0;
-        *(int *)((char *)self + 8) = 0;
-        if (deleteFlag > 0) fn_80128668(self);
+/* Trail manager destructor: install the class vtable, free the owned trail-entry array through its element destructor, clear the array fields, and free the object itself when requested. */ void *destroyTrailMgr(void *trailMgr, int freeFlag) {
+    int trailEntries;
+    if (trailMgr != 0) {
+        trailEntries = *(int *)((char *)trailMgr + 4);
+        *(void **)trailMgr = sTrailMgrVtable;
+        if (trailEntries != 0) freeArrayWithCallback((void *)trailEntries, (void (*)(void))destroyTrailEntry);
+        *(int *)((char *)trailMgr + 4) = 0;
+        *(int *)((char *)trailMgr + 8) = 0;
+        if (freeFlag > 0) fn_80128668(trailMgr);
     }
-    return self;
+    return trailMgr;
 }
 
 /* Constant getter: returns 0.0f (s_zeroTime), a zero value used by the
