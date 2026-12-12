@@ -517,18 +517,18 @@ void fn_80292EB4(void *cache) {
 /* Finds the cache row whose name matches `name` (case-insensitive, at most the
  * 15 characters a row holds), stores its index in *outIndex and returns 1;
  * returns 0 when the cache holds no such system. */
-int chunkCacheFind(void *cache, const char *name, s32 *outIndex, s32 unused) {
-    ChunkCacheEntry *entry;
-    int i;
-    entry = ((ChunkCache *)cache)->entry;
-    i = 0;
-    while (i < ((ChunkCache *)cache)->count) {
-        if (fn_8002B1D8(name, entry->name, 15) == 0) { /* strnicmp */
-            *outIndex = i;
+/* chunkCacheFind - find the chunk-system cache row whose name matches (strnicmp, the 15 characters a row holds), store its index and return 1; return 0 when no row matches. The fourth parameter is not read: callers reach this entry through a three-argument function-pointer cast, so it only captures the leftover register. */ int chunkCacheFind(void *cache, const char *name, s32 *outIndex, s32 unused) {
+    ChunkCacheEntry *row;
+    int index;
+    row = ((ChunkCache *)cache)->entry;
+    index = 0;
+    while (index < ((ChunkCache *)cache)->count) {
+        if (fn_8002B1D8(name, row->name, 15) == 0) { /* strnicmp */
+            *outIndex = index;
             return 1;
         }
-        entry++;
-        i++;
+        row++;
+        index++;
     }
     return 0;
 }
