@@ -4352,7 +4352,7 @@ extern "C" void fn_800AAED8(void) {
 }
 
 /* Initializes a VFiPF slot/context structure (0x248 bytes) with default state for the given owner. */
-extern "C" s32 fn_800AAEFC(s32 owner, void *slot) {
+extern "C" s32 VFiPFENT_initSlot(s32 owner, void *slot) {
     ((s32 *)slot)[0x8B] = owner;
     ((s16 *)slot)[0] = 0x5C;
     ((s16 *)slot)[1] = 0;
@@ -4975,7 +4975,7 @@ extern "C" s32 fn_800ABC60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         ((void (*)(void *, s32))VFiPFSTR_MoveStrPos)(p3, 2);
     }
     if ((VFiPFSTR_StrNCmp(arg3, &lbl_805591FC, 1, 0, 1) == 0) || (VFiPFSTR_StrNCmp(arg3, &lbl_80559200, 1, 0, 1) == 0)) {
-        temp_r3_5 = fn_800AAEFC(arg2, p1);
+        temp_r3_5 = VFiPFENT_initSlot(arg2, p1);
         if (temp_r3_5 != 0) {
             return temp_r3_5;
         }
@@ -11249,7 +11249,7 @@ extern "C" s32 fn_800B5988(void *arg0) {
             }
             slot = (u8 *)arg0 + 0x165C;
             for (i = 0; i < 4; i++, slot += 0x248) {
-                s32 rr = fn_800AAEFC((s32)arg0, slot);
+                s32 rr = VFiPFENT_initSlot((s32)arg0, slot);
                 s32 proceed = (rr == 0);
                 if (proceed) {
                     n = 0;
