@@ -232,7 +232,7 @@ s32 fn_80239DE4(void) {
 }
 #pragma pop
 #pragma dont_inline on
-void fn_80239E5C(void *__restrict arg0, s32 arg1) {
+void applyAudioVideoOptions(void *__restrict arg0, s32 arg1) {
     s32 *p = (s32 *)arg0;
     SetEffectsVolume(*(float *)((char *)arg0 + 0x14));
     setMusicVolumeSetting(*(float *)((char *)arg0 + 0x10));
@@ -276,7 +276,7 @@ extern "C" s32 fn_80239EF0(void) {
     };
 #define gOptionsState sOptionsState
 #define gEraseDataWidget sEraseDataWidget
-#define UIOptions_ApplyAudioVideo fn_80239E5C
+#define UIOptions_ApplyAudioVideo applyAudioVideoOptions
 #define UIShowGroup showActiveWindowGroup
 #define UIHideGroup hideActiveWindowGroup
     UIOptions_ApplyAudioVideo(gOptionsState, 0);
