@@ -239,7 +239,7 @@ extern "C" void fn_801B8318(void) {
 /* Shut down the current object: notify the system, invoke its vfunc (slot f0)
  * with 1 if present, then clear the global pointer and reset the float array at
  * sArenaSharedFloats to zeroF32. */
-extern "C" void shutdownArenaMaster(void) {
+/* Shut down the arena-event master: clear the contest entries, invoke the master's vtable slot f0(1) if one exists, then drop the global pointer and zero the shared float block. */ extern "C" void shutdownArenaMaster(void) {
     extern void clearContestEntries(void);
     extern float sArenaSharedFloats[];
     extern float zeroF32;
