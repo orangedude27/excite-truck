@@ -79,7 +79,7 @@ extern "C" int lbl_80349B28[];
 extern "C" void* s_terrainTrailHandlers[];
 extern "C" int EventUnInstallHandler(void*);
 extern "C" s32 terrainTrailEventHandler(void*);
-extern "C" void fn_802A1DC0(void);
+extern "C" void destroyCachedTrailEffect(void);
 extern "C" f32 lbl_80564728; extern "C" f32 lbl_8056472C, lbl_80564750, lbl_80564788, lbl_805647E8, lbl_805647EC, lbl_805647F0, lbl_805647C4; extern "C" char lbl_80349A40[]; 
 extern "C" const char lbl_80349A28[];
 extern "C" const char trailGrassEffectName[];
@@ -230,7 +230,7 @@ extern "C" void shutdownTerrainTrailHandlers(void) {
     register int slotIndex;
     register int nullSlot = 0;
     EventUnInstallHandler((void *)terrainTrailEventHandler);
-    fn_802A1DC0();
+    destroyCachedTrailEffect();
     slot = s_terrainTrailHandlers;
     slotIndex = 0;
     goto loop;
@@ -597,7 +597,7 @@ extern "C" void fn_802A1CC4(void) {
 }
 /* Destroy the effect emitter cached in lbl_8055F870 (created earlier by
  * createParticleEffect) if one is live, then clear the global so it is not freed twice. */
-extern "C" void fn_802A1DC0(void) {
+extern "C" void destroyCachedTrailEffect(void) {
     if (lbl_8055F870 != 0) {
         fn_8028E398((void *)lbl_8055F870);
         lbl_8055F870 = 0;
