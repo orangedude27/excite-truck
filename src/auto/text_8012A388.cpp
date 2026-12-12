@@ -572,11 +572,11 @@ extern "C" s32 validateResToc(void *resource, s32 avail, s32 unusedOffset) {
 #pragma pop
 /* Read a 0x34-byte RST0 header from fileHandle into headerBuffer, byte-swap
  * its fields in place, and validate the header against fileName and expectedField. */
-extern "C" s32 readAndValidateRst0Header(s32 fileHandle, s32 headerBuffer, s32 fileName, s32 expectedField) {
+/* Read a 0x34-byte RST0 resource header from fileHandle into headerBuffer, byte-swap it in place, then validate it against fileName and expectedField; 1 when the header is valid. */ extern "C" s32 readAndValidateRst0Header(s32 fileHandle, s32 headerBuffer, s32 resourceName, s32 expectedTag) {
     s32 isValid = 0;
     if (((s32 (*)(s32, s32, s32))File_readExact)(fileHandle, headerBuffer, RST0_HEADER_SIZE) != 0) {
         Rst0Header_byteSwap(headerBuffer);
-        isValid = Rst0Header_validate(headerBuffer, fileName, expectedField);
+        isValid = Rst0Header_validate(headerBuffer, resourceName, expectedTag);
     }
     return isValid;
 }
