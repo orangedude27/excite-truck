@@ -715,23 +715,23 @@ void fn_80266A0C(float *fs, int unused, void *pos) {
 #pragma pop
 
 #pragma dont_inline on
-void computeRacerGridCell(int *cellRect, int index) {
+void computeRacerGridCell(int *cellOut, int cellIndex) {
     /* Compute grid cell origin/size for index based on player count and screen dimensions. */
-    int count;
-    int cols;
-    int div;
+    int racerCount;
+    int columnCount;
+    int rowCount;
     int cellWidth;
     int cellHeight;
 
-    count = getActiveRacerCount();
-    cols = (count > 1) ? 2 : 1;
-    div = (count + cols - 1) / cols;
-    cellWidth = sScreenWidth / cols;
-    cellHeight = sScreenHeight / div;
-    cellRect[16] = cellWidth;
-    cellRect[17] = cellHeight;
-    cellRect[14] = cellWidth * (index / div);
-    cellRect[15] = cellHeight * (index % div);
+    racerCount = getActiveRacerCount();
+    columnCount = (racerCount > 1) ? 2 : 1;
+    rowCount = (racerCount + columnCount - 1) / columnCount;
+    cellWidth = sScreenWidth / columnCount;
+    cellHeight = sScreenHeight / rowCount;
+    cellOut[16] = cellWidth;
+    cellOut[17] = cellHeight;
+    cellOut[14] = cellWidth * (cellIndex / rowCount);
+    cellOut[15] = cellHeight * (cellIndex % rowCount);
 }
 
 #pragma opt_propagation off
