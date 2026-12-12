@@ -45,7 +45,7 @@ extern s32 processUiInput(void);
 extern s32 initPadStates(void);
 extern void updateUiGroupWidgets(void *);
 extern s32 fn_802E97B4(void);
-extern void fn_802166B8(void);
+extern void renderUiFrame(void);
 /* Vtable for the 0x18-byte objects in the 16-element pool at base+0x200:
  * fn_80215EC4 (delete) and the fn_80215Cxx methods. */
 extern char lbl_8033D690[];
@@ -254,7 +254,7 @@ void fn_80216194(void) {
     s32 pass = 1;
     /* Run the shared update/draw pass three times. */
     do {
-        fn_802166B8();
+        renderUiFrame();
     } while (pass++ < 3);
 }
 
@@ -390,13 +390,13 @@ void runUiFrame(void) {
         updateUiGroupWidgets(sPrimaryUiGroup);
     }
     if (savedFrameState == (s32)lbl_8055EF78) {
-        if ((s32)lbl_8055EF70 == 0) fn_802166B8();
+        if ((s32)lbl_8055EF70 == 0) renderUiFrame();
         fn_802E97B4();
     }
 }
 
 // Renders one UI frame: run render/update steps, optionally the frame callback and extra update pass.
-void fn_802166B8(void) {
+void renderUiFrame(void) {
     DrawList_beginFrame();
     fn_80216244();
     fn_802160AC();
@@ -645,7 +645,7 @@ s32 fn_802168F0(void *arg0) {
             if (sPrimaryUiGroup != 0) fn_8021747C(sPrimaryUiGroup, 3, sp, f30);
         }
         fn_802161CC(1);
-        fn_802166B8();
+        renderUiFrame();
         if (f28 == f30) break;
         f30 -= f31 * getFrameDeltaTime();
         updateFrameDeltaTime();

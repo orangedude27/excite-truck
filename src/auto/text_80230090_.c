@@ -484,7 +484,7 @@ void wrapSpanIntoRange(float *valueA, float *valueB, float min, float max, float
     *valueB = value1;
 }
 
-/* No-op UI hook: called once per UI-render frame (via fn_800057BC and fn_802166B8)
+/* No-op UI hook: called once per UI-render frame (via fn_800057BC and renderUiFrame)
    while the gate flag lbl_8055F024 is set; empty in this build. */
 void fn_80230DA0(void) {}
 
