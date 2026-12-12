@@ -3914,7 +3914,7 @@ extern "C" void fn_8028679C(void *plane) {
 }
 #pragma cplusplus off
 /* Title plane value: return a value spec's scaled int clamped to its max, or the sub-object's v8(). */
-int fn_802867B0(void *__restrict arg0) {
+int getTitlePlaneValue(void *__restrict arg0) {
     register void *valueSpec = *(void **)((char *)arg0 + 0x20);
     if (valueSpec != 0) {
         int scaledValue = (int)((float)*(int *)valueSpec + *(float *)((char *)valueSpec + 0x10));
