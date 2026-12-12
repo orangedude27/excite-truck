@@ -103,6 +103,14 @@ struct DisplayEntry {
     struct DisplayEntry *next; /* +0x10 next entry in the chain */
 };
 
+/* One model display node: the texture slot it draws with and the chain of
+ * display entries linked into it by MRModel_LinkDisplayEntry. */
+struct DisplayNode {
+    int textureSlot;             /* +0x00 texture slot selected for the draw */
+    int field_04;                /* +0x04 not used here */
+    struct DisplayEntry *entries;/* +0x08 head of the display entry chain */
+};
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
