@@ -875,7 +875,7 @@ void fn_801BF1B4(void) {
 void fn_801BF1B8(int slot, char flag) {
     /* Set the per-slot flag byte in the vehicle pool's aList (one flag per slot). */
     extern int lbl_8055E7A0;
-    ((char *)aList)[slot] = flag;
+    ((char *)lbl_8055E7A0)[slot] = flag; /* aList */
 }
 
 extern float lbl_80562838;
