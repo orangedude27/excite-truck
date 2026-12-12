@@ -3262,27 +3262,30 @@ extern "C" s32 vfGetFatPage(void *volume, s32 sector, void **outPage, s32 *cache
     return result & ((s32)(-result | result) >> 31);
 }
 extern "C" s32 VFiPFCACHE_AcquirePage(void *, void **, u32, void **, s32 *);
-/* Returns a page from the volume's data-page cache for the requested sector. If the
- * volume has no data-page list, it initializes the base cache object from the cache
- * buffer and returns that object instead. */
+/* Take a page of the volume's file-data cache covering `sector` (the page list head
+ * is at volume+0x1634) and hand it back in *outPage; *cachedFlagPtr tells whether a
+ * page already covered the sector.  A volume with no data-page list has not set its
+ * cache up yet: the base cache object's links are seeded from the cache buffer, that
+ * object is returned as the page and the call succeeds.  Otherwise the result of the
+ * acquire is passed through unchanged. */
 extern "C" s32 vfClaimCachePage(s32 volume, void **sector, s32 *outPage, s32 cached, s32 *unused) {
     struct VolumeCacheInfo {
         u8 pad0[0x162C];
-        void *cacheObject;
-        s32 fatPageList;
-        s32 dataPageList;
-        void *cacheBuffer;
+        void *cacheObject;  /* the volume's base cache object */
+        s32 fatPageList;    /* head of the FAT-page list */
+        s32 dataPageList;   /* head of the file-data page list */
+        void *cacheBuffer;  /* memory the cache pages live in */
     };
     struct VolumeCacheInfo *vol = (struct VolumeCacheInfo *)volume;
-    s32 result;
+    s32 pageResult;
     if (vol->dataPageList == 0) {
         *(s32 *)((u8 *)vol->cacheObject + 4) = (s32)vol->cacheBuffer;
         *(s32 *)((u8 *)vol->cacheObject + 8) = (s32)vol->cacheBuffer;
         *outPage = (s32)vol->cacheObject;
         return 0;
     }
-    result = VFiPFCACHE_AcquirePage((void *)volume, (void **)&vol->dataPageList, (u32)sector, (void **)outPage, (s32 *)cached);
-    return result & ((s32)(-result | result) >> 31);
+    pageResult = VFiPFCACHE_AcquirePage((void *)volume, (void **)&vol->dataPageList, (u32)sector, (void **)outPage, (s32 *)cached);
+    return pageResult & ((s32)(-pageResult | pageResult) >> 31);
 }
 
 extern "C" void VFiPFCACHE_FreeFATPage(void *cache, void *pagePtr) {
