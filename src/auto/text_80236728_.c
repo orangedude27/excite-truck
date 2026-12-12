@@ -57,7 +57,7 @@ extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *destroyTrailEntry(void *, int);
 extern void *fn_80237A08(void *, int);
-extern char lbl_8034095C[];
+extern char sTrailMgrVtable[];
 extern char lbl_80340970[];
 
 extern int lbl_8055F0B0;
@@ -316,7 +316,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern char lbl_8055BA38[], lbl_8055BA70[], lbl_8055BA78[], lbl_8055BA80[], lbl_8055BAAC[];
     extern char lbl_8055BAA4[], lbl_8055BAA0[], lbl_8055BA98[], lbl_8055BA90[], lbl_8055BA88[];
     extern char lbl_8055BA68[], lbl_8055BA60[], lbl_8055BA50[], lbl_8055BA48[], lbl_8055BA40[], lbl_8055BA58[];
-    extern char lbl_80340930[], lbl_80340940[], lbl_8034095C[], lbl_80340970[], lbl_803409DC[], lbl_803409E8[], lbl_80340A44[], lbl_80340A50[], lbl_80340A74[], lbl_80340AA4[], lbl_80340A18[], lbl_803409F4[], lbl_803409A8[], lbl_80340984[];
+    extern char lbl_80340930[], lbl_80340940[], sTrailMgrVtable[], lbl_80340970[], lbl_803409DC[], lbl_803409E8[], lbl_80340A44[], lbl_80340A50[], lbl_80340A74[], lbl_80340AA4[], lbl_80340A18[], lbl_803409F4[], lbl_803409A8[], lbl_80340984[];
     extern char lbl_8055F0C6;
     extern float s_zeroTime, s_one;
     extern void *getQuietValueFile(char *);
@@ -589,7 +589,7 @@ mode_done:
 
     trailMgr = operatorNew(0xC, lbl_80340930);
     if (trailMgr != 0) {
-        *(void **)trailMgr = lbl_8034095C;
+        *(void **)trailMgr = sTrailMgrVtable;
         trailMgr->entries = 0;
         trailMgr->count = 0;
         if (parser != 0) {
@@ -1108,7 +1108,7 @@ void *destroyTrailMgr(void *self, int deleteFlag) {
     int ownedArray;
     if (self != 0) {
         ownedArray = *(int *)((char *)self + 4);
-        *(void **)self = lbl_8034095C;
+        *(void **)self = sTrailMgrVtable;
         if (ownedArray != 0) freeArrayWithCallback((void *)ownedArray, (void (*)(void))destroyTrailEntry);
         *(int *)((char *)self + 4) = 0;
         *(int *)((char *)self + 8) = 0;
@@ -1232,5 +1232,5 @@ extern float s_zeroTime;
 extern void freeArrayWithCallback(void *, void (*)(void));
 extern void fn_80128668(void *);
 extern void *destroyTrailEntry(void *, int);
-extern char lbl_8034095C[];
+extern char sTrailMgrVtable[];
 extern char lbl_80340970[];
