@@ -17,7 +17,7 @@ extern f32 lbl_80560118;
 #define kMarkScaleY lbl_80560118
 extern u32 lbl_8034EEB8[];
 extern f32 lbl_8056011C;
-extern u8 lbl_8034EC78[];
+extern u8 sFrameTimeStats[];
 extern u8 *lbl_8055D350;
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
@@ -78,14 +78,14 @@ void resetSessionModeFlags(void) {
 #pragma opt_unroll_loops off
 #pragma ctrloop on
 void resetFrameTimeStats(void) {
-    f32 *p = (f32 *)lbl_8034EC78;
+    f32 *p = (f32 *)sFrameTimeStats;
     s32 i;
     for (i = 0; i < 128; i++) {
         p[i] = 0.0f;
     }
-    *(s32 *)(lbl_8034EC78 + 0x200) = 0;
-    *(s32 *)(lbl_8034EC78 + 0x204) = KERNEL_GetTimeMs();
-    *(s32 *)(lbl_8034EC78 + 0x208) = 0;
+    *(s32 *)(sFrameTimeStats + 0x200) = 0;
+    *(s32 *)(sFrameTimeStats + 0x204) = KERNEL_GetTimeMs();
+    *(s32 *)(sFrameTimeStats + 0x208) = 0;
 }
 /* Nonzero while the arena overlay is active (state flag at offset 0x50). */
 s32 hasArenaOverlay(void) {
@@ -117,7 +117,7 @@ extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void);
 extern s32 fn_801B8570(s32);
 extern f32 lbl_8056011C;
-extern u8 lbl_8034EC78[];
+extern u8 sFrameTimeStats[];
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);
 extern u8 *lbl_8055D350;
