@@ -6304,7 +6304,7 @@ extern "C" void fn_80222AFC(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4
     *arg6 = *arg4 + (s32) *(f32 *)((u8 *)arg0 + 0xC);
 }
 
-extern "C" s32 fn_80222B48(void *self, s32 unused1, s32 unused2, s32 x, s32 y) {
+extern "C" s32 isPointInsidePictureBounds(void *self, s32 unused1, s32 unused2, s32 x, s32 y) {
     struct V {
         virtual void a0();
         virtual void a1();
