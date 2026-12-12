@@ -251,7 +251,7 @@ float fn_801DAC5C(void *arg0)
     return maxValue;
 }
 #pragma scheduling on
-extern void findNamedTableEntry(int, void *);
+extern void catalogSelectEntry(int, void *);
 extern void seekPathCursor(int, float);
 extern void Abend_Log(char *, int, void *);
 extern char sPathmanAlreadyActiveMsg[];
@@ -278,7 +278,7 @@ void pathmanActivateClient(void *client, float pathTime) {
             ((void (*)(char *, ...))Abend_Log)((char *)sPathmanAlreadyActiveMsg, index, data->name);
         *((unsigned char *)entry + 0x18) = 1;
         *((float *)((char *)entry + 0x1C)) = pathTime;
-        findNamedTableEntry(*(int *)((char *)entry + 0x28), data->name);
+        catalogSelectEntry(*(int *)((char *)entry + 0x28), data->name);
         seekPathCursor(*(int *)((char *)entry + 0x28), seekTime);
         entryOffset += 4;
         index += 1;
@@ -451,7 +451,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         one = 1;
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, key) == 0) &&
-                ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
+                ((int (*)(int, void *))catalogSelectEntry)(*(int *)(entry + 0x28), text) != 0) {
                 seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
@@ -480,7 +480,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         one = 1;
         while (i < *(int *)((char *)arg0 + 0x5808)) {
             if ((matchAll != 0 || strcmp(entry, empty) == 0) &&
-                ((int (*)(int, void *))findNamedTableEntry)(*(int *)(entry + 0x28), text) != 0) {
+                ((int (*)(int, void *))catalogSelectEntry)(*(int *)(entry + 0x28), text) != 0) {
                 seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
                 *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;

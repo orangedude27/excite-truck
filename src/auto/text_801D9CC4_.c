@@ -137,7 +137,7 @@ void *fn_801DA03C(int **catalog, int index) {
 }
 
 #pragma use_lmw_stmw off
-int findNamedTableEntry(void *lookup, const char *name, int unused) {
+int catalogSelectEntry(void *lookup, const char *name, int unused) {
     /* Find a named entry (0x18-byte stride) in a table at lookup[0] and store its address in lookup[1]. */
     register int offset;
     register int count;
