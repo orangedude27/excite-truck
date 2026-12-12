@@ -1355,27 +1355,27 @@ void findInputBindingByName(void *outBinding, const char *name) {
 }
 #pragma pop
 /* Copy an input binding (type at +8, payload at +0xC) from src into dst; type 1 stores payload as a byte, other handled types store it as an int. */
-void copyInputBinding(void *dst, const void *src) {
-    int type = *(const int *)((const char *)src + 8);
-    *(int *)dst = type;
+/* Copies an InputBinding's type (+0x8) and bound value (+0xC) from entry into outEntry; type 1 (key) stores the value as a byte, the other handled types (2..6) as a word. Used to snapshot a table entry into a local. */ void copyInputBinding(void *outEntry, const void *entry) {
+    int type = *(const int *)((const char *)entry + 8);
+    *(int *)outEntry = type;
     switch (type) {
     case 2:
-        *(int *)((char *)dst + 8) = *(const int *)((const char *)src + 0xC);
+        *(int *)((char *)outEntry + 8) = *(const int *)((const char *)entry + 0xC);
         return;
     case 3:
-        *(int *)((char *)dst + 8) = *(const int *)((const char *)src + 0xC);
+        *(int *)((char *)outEntry + 8) = *(const int *)((const char *)entry + 0xC);
         return;
     case 5:
-        *(int *)((char *)dst + 8) = *(const int *)((const char *)src + 0xC);
+        *(int *)((char *)outEntry + 8) = *(const int *)((const char *)entry + 0xC);
         return;
     case 6:
-        *(int *)((char *)dst + 8) = *(const int *)((const char *)src + 0xC);
+        *(int *)((char *)outEntry + 8) = *(const int *)((const char *)entry + 0xC);
         return;
     case 4:
-        *(int *)((char *)dst + 8) = *(const int *)((const char *)src + 0xC);
+        *(int *)((char *)outEntry + 8) = *(const int *)((const char *)entry + 0xC);
         return;
     case 1:
-        *(unsigned char *)((char *)dst + 8) = *(const int *)((const char *)src + 0xC);
+        *(unsigned char *)((char *)outEntry + 8) = *(const int *)((const char *)entry + 0xC);
         return;
     }
 }
