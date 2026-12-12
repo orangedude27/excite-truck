@@ -65,7 +65,7 @@ void objectPoolRebuildFreeList(void *pool) {
  * one instance is the "Joint Pool").  Restores this class's vtable, releases the
  * block buffer unless the caller supplied it, clears the pointer and, when `flag`
  * is set, releases the pool object itself. */
-void *fn_8012A260(void *this_, s32 flag) {
+void *fn_8012A260(void *pool, s32 deleteFlag) {
     struct Pool {
         void **vtable;      /* +0x00 */
         u8 panicWhenEmpty;  /* +0x04: panic instead of returning 0 when exhausted */
@@ -80,19 +80,19 @@ void *fn_8012A260(void *this_, s32 flag) {
 #define freeBuffer fn_80128658  /* MemFree(ptr, 1) */
 #define freePool fn_80128668    /* MemFree(ptr, 3) */
 
-    if (this_ != 0) {
-        struct Pool *pool = (struct Pool *)this_;
-        pool->vtable = (void **)sPoolVtable;
-        if (pool->userBuffer == 0) {
-            freeBuffer((s32)pool->buffer);
+    if (pool != 0) {
+        struct Pool *fields = (struct Pool *)pool;
+        fields->vtable = (void **)sPoolVtable;
+        if (fields->userBuffer == 0) {
+            freeBuffer((s32)fields->buffer);
         }
-        pool->buffer = 0;
-        if (flag > 0) freePool(this_);
+        fields->buffer = 0;
+        if (deleteFlag > 0) freePool(pool);
     }
 
 #undef freeBuffer
 #undef freePool
-    return this_;
+    return pool;
 }
 /* Pop and return the next free element from a fixed-size object pool, panicking if the pool is empty when it requires elements. */
 /* Pop and return the next free element from a fixed-size block pool; panic if it is empty and flagged to require elements, otherwise return null. */ int *objectPoolAlloc(void *pool) {
