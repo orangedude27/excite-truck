@@ -2,7 +2,7 @@
 #include <revolution/MTX.h>
 
 // MSL tan() lives in an unnamed MSL translation unit (auto_03_8002B0D8_text).
-extern double fn_8002EF30(double x);
+extern double __ieee754_tan(double x);
 
 #define DEG_TO_RAD 0.017453292f
 
@@ -43,7 +43,7 @@ void C_MTXPerspective(Mtx44 mtx, f32 fovy, f32 aspect, f32 n, f32 f) {
 
     rad = 0.5f * fovy;
     rad = DEG_TO_RAD * rad;
-    cot = 1.0f / (f32)fn_8002EF30((double)rad);
+    cot = 1.0f / (f32)__ieee754_tan((double)rad);
 
     mtx[0][0] = cot / aspect;
     mtx[0][1] = 0.0f;

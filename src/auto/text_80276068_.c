@@ -994,7 +994,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern void buildEulerRotationMatrix(void *, const void *);
     extern void mat33Mul(void *, void *, void *);
     extern void buildTipsViewMatrix(void *, void *);
-    extern double fn_8002EF30(double);
+    extern double __ieee754_tan(double);
     extern double atan2Thunk(double, double);
     extern int getActiveRacerCount(void);
     extern void *getRegisteredObject(int);
@@ -1156,7 +1156,7 @@ void fn_80277A14(void *arg0, int arg1) {
         f3 = f31 * -0.35000002f;
         f1 = fov / 2.0f;
         fov = 1.0f + f3;
-        fov = 2.0f * (float)atan(fov * (float)fn_8002EF30(f1));
+        fov = 2.0f * (float)atan(fov * (float)__ieee754_tan(f1));
     }
 
     ((struct CamPose *)((char *)arg0 + 0x58))->rot = spC0.rot;

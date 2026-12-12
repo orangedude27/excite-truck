@@ -895,7 +895,7 @@ extern void DrawList_shutdown(void);
 
 extern void Texture_BindRenderTarget(int);
 extern void selectViewTexture(int, int);
-extern double fn_8002EF30(float);
+extern double __ieee754_tan(float);
 extern void DrawList_saveProjection(float *, float, float, float, float);
 extern void DrawList_saveViewport(int *, int, int, int, int);
 extern void fn_802C88CC(int);
@@ -931,7 +931,7 @@ void bakeTrackMarkerTexture(void *obj) {
     Texture_BindRenderTarget(*(int *)((char *)obj + 4));
     selectViewTexture(*(int *)((char *)obj + 4), 0);
     angleRad = MARKER_FOV;
-    tanHalf = (float)fn_8002EF30((float)angleRad * MARKER_HALF);
+    tanHalf = (float)__ieee754_tan((float)angleRad * MARKER_HALF);
     aspectRatio = (MARKER_HALF * *(float *)((char *)obj + 0x28)) / tanHalf;
     DrawList_saveProjection(frame.projParams, aspectRatio - MARKER_ONE, MARKER_ONE + aspectRatio, (float)angleRad, tanHalf);
     tanHalf = *(float *)((char *)obj + 0x1C);

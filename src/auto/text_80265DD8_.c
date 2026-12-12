@@ -1159,13 +1159,13 @@ extern void fn_8026B768(int, int), fn_80268E94(void *, int), fn_8020655C(void *,
 extern void *getRegisteredObject(int);
 extern int isPhysicsReady(void), fn_8026B734(int, float *);
 extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
-extern double fn_8002EF30(float), fabs(double);
+extern double __ieee754_tan(float), fabs(double);
 extern int gFrameCount;
 extern char lbl_8055F480;
 extern float animLerpFraction, lbl_80563C68, lbl_80563C70, lbl_80563C74, lbl_80563C78, lbl_80563C7C;
  #pragma push
  #pragma inline auto
- extern double fn_8002EF30(float), __fabs(double);
+ extern double __ieee754_tan(float), __fabs(double);
 #pragma push
 #pragma opt_unroll_loops off
 void fn_802678E8(void *arg0, int arg1)
@@ -1262,7 +1262,7 @@ void fn_802678E8(void *arg0, int arg1)
     *((V3_80267EF8 *) (((char *) arg0) + 0x24)) = *((V3_80267EF8 *) (p + 0x7c));
   }
   *((float *) (((char *) arg0) + 0x30)) = *((float *) (p + 0xbc));
-  *((float *) (((char *) arg0) + 0x34)) = fn_8002EF30(0.5f * (*((float *) (p + 0xbc))));
+  *((float *) (((char *) arg0) + 0x34)) = __ieee754_tan(0.5f * (*((float *) (p + 0xbc))));
   if (isPhysicsReady() == 0)
   {
     if (fn_8026B734(*((int *) (p + 0x20)), &frame.height))

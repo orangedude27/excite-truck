@@ -86,7 +86,7 @@ extern f32 selectCameraPitch(void *);
 extern s32 getActiveRacerCount(void);
 extern double cos(double);
 extern double atan(double);
-extern double fn_8002EF30(f32);
+extern double __ieee754_tan(f32);
 extern void fn_8026FCFC();
 extern f32 fn_8026EA8C(s32, void *, f32);
 
@@ -240,7 +240,7 @@ f32 fn_8026EA8C(s32 arg0, void *arg1, f32 farg0) {
 f32 fn_8026EAEC(f32 angle) {
     f32 result;
     if (getActiveRacerCount() > 1) {
-        result = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)fn_8002EF30(angle * lbl_80563E50));
+        result = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * lbl_80563E50));
     } else {
         result = angle;
     }

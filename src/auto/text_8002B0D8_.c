@@ -1521,7 +1521,7 @@ double sin(double x) {
 #pragma pop
 #pragma push
 #pragma scheduling on
-double fn_8002EF30(double x) {
+double __ieee754_tan(double x) {
     double y[2], z = 0.0;
     int ix, n;
     ix = __HI(x);

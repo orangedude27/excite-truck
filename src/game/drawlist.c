@@ -921,7 +921,7 @@ extern float lbl_8055FC40;
 extern float lbl_804C144C[];
 extern float lbl_80564F24, lbl_80564F28, lbl_8055FC88;
 extern float lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
-extern double fn_8002EF30(double);
+extern double __ieee754_tan(double);
 extern double atan(double);
 extern double sin(double);
 extern double cos(double);
@@ -1040,7 +1040,7 @@ extern int fn_802CC518();
         float diff = gFarValue - gOne;
         float abs = (float)__fabs((double)diff);
         if (!(abs <= (*(float *)&gEpsilon))) {
-            atan_value = (float)atan((float)fn_8002EF30(gRadPerDeg * fov) / gFarValue);
+            atan_value = (float)atan((float)__ieee754_tan(gRadPerDeg * fov) / gFarValue);
             angle = gRadInv * atan_value;
         }
     }

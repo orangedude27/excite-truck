@@ -46,7 +46,7 @@ extern int transformToGXPosMtx(void *, void *);
 extern int gBoundTexObj;
 extern unsigned char gGxParams[];
 extern double lbl_80564FB0;
-extern double fn_8002EF30(double);
+extern double __ieee754_tan(double);
 extern unsigned long tileCaptureIndex;
 extern int gTileGridWidth;
 extern int gTileGridHeight;
@@ -1437,7 +1437,7 @@ void HomeMenu_setFade(int arg0, signed char arg1) {
   *((float *) (params + 0xc)) = fovY;
   *((float *) (params + 0x14)) = aspectWidth;
   *((float *) (params + 4)) = nearZ;
-  tanHalfFov = fn_8002EF30(fovY * half);
+  tanHalfFov = __ieee754_tan(fovY * half);
   *((float *) (gGxFogState + 0x14)) = nearZ;
   *((float *) (params + 0x10)) = tanHalfFov;
   *((float *) (gGxFogState + 0x18)) = farZ;
@@ -2239,7 +2239,7 @@ void gxRebuildProjection(void) {
     aspect = pixelAspect / *(float *)(params + 0x14);
     aspect = *(float *)(params + 0x18) * aspect;
     halfAngle = lbl_80564F94 * *(float *)(params + 0x0C); /* half the vertical FOV, in radians */
-    tanHalfAngle = fn_8002EF30((double)halfAngle);        /* tan() */
+    tanHalfAngle = __ieee754_tan((double)halfAngle);        /* tan() */
     halfFovRad = (float)atan((float)tanHalfAngle / aspect);
     fovDegrees = (lbl_80564FCC * halfFovRad) / lbl_80564FD0; /* 2 * rad / (pi/180): full FOV in degrees */
     aspectArg = aspect;

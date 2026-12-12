@@ -9,7 +9,7 @@ extern void *operatorNew(int, const char *);
 extern int createRenderTargetTexture(int, int, int, int);
 extern char lbl_8055CF84[4];
 extern int GetRacerCount(void);
-extern double atan(double), fn_8002EF30(float);
+extern double atan(double), __ieee754_tan(float);
 extern void DrawTreeVolumeCpuLights_802BDD8C(float);
 extern void fn_802BFE48(void *, void *, float), fn_802C0054(void *, const void *), fn_802C00A0(void);
 extern void vec3Copy(void *, void *), fn_80144DC8(void *);
@@ -823,7 +823,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
     Texture_BindRenderTarget(self->target); selectViewTexture(self->target, 1);
     up[0] = kZero; up[1] = kOne; up[2] = kZero;
     ((ViewBuilder *)arg0)->buildView(viewMtx, worldMtx, up);
-    fovAngle = kTwo * (float)atan(self->fovFactor * (float)fn_8002EF30(kHalf * angle));
+    fovAngle = kTwo * (float)atan(self->fovFactor * (float)__ieee754_tan(kHalf * angle));
     DrawList_saveProjection(savedView, kOne, kViewFar, fovAngle);
     DrawList_saveViewport(savedViewport, 0, 0, 0x100, 0x100);
     DrawList_copyCurrentMatrix(savedMtx); DrawList_loadMatrix(viewMtx); HomeMenu_applySavedFade(2);

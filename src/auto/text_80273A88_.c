@@ -491,7 +491,7 @@ void placeCameraMode10And16(void *mode, void *cam) {
 extern float PSQUATMultiply(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
-extern double atan(double), fn_8002EF30(float), fabs(double);
+extern double atan(double), __ieee754_tan(float), fabs(double);
 extern float s_floatEpsilon[];
 extern float  lbl_80563FC4, lbl_80563FD8, lbl_80563FFC, lbl_80564000, lbl_80564004, lbl_80564008, lbl_8056400C;
 extern float s_floatEpsilon[];
@@ -530,7 +530,7 @@ int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
     lower=lbl_80563FFC; angle=lbl_80564000; v=lbl_80564004;
     if (arg3>lbl_80564008) ratio=lbl_80563FAC/arg3; else ratio=lbl_80563FAC;
     speed=lbl_8056400C*ratio;
-    v=lbl_80563FD8*(float)atan((speed/dist)*(float)fn_8002EF30(v*lbl_80563FC4));
+    v=lbl_80563FD8*(float)atan((speed/dist)*(float)__ieee754_tan(v*lbl_80563FC4));
     angle=angle<v?angle:v;
     angle=angle>lower?angle:lower;
     if(arg1>lbl_80563FB0) { (*(float *)(p+0xbc))=arg1; (*(float *)(p+0x194))=arg1; }
