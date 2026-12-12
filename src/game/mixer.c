@@ -13,7 +13,7 @@ extern void *operatorNew(int, void *);
 extern void registerIdentCallback(void *);
 extern int ConfigGetSCSoundMode(void); /* config.c: the cached SCSoundMode */
 extern void fn_8020A72C(void);
-extern int fn_8013365C(int, int);
+extern int registerReloadCallback(int, int);
 extern void *memset(void *, int, unsigned int);
 
 extern float lbl_8055B4D0;
@@ -208,7 +208,7 @@ void initSoundMixer(int initBackends) {
     }
     setFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, DEFAULT_EFFECTS_VOLUME);
     ReloadMixerSettings();
-    gMixerReloadSlot = fn_8013365C((int)&MIXER_CALLBACK_NAME, (int)ReloadMixerSettings);
+    gMixerReloadSlot = registerReloadCallback((int)&MIXER_CALLBACK_NAME, (int)ReloadMixerSettings);
     registerIdentCallback((void *)identEventCallback);
 }
 #pragma pop

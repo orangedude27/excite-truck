@@ -137,7 +137,7 @@ extern const char sMusicVolumeKey[];
 extern f32 sMusicDefaultVolume;
 s32 operatorNewArray(s32, void*);
 s32 setFloatOption(s32, void*, f32);
-s32 fn_8013365C(void*, void*);
+s32 registerReloadCallback(void*, void*);
 s32 registerIdentCallback(void*);
 extern void handleMusicVolumeEvent(s32, s32);
 extern void LoadFloatOption(int, void *, f32 *);
@@ -250,7 +250,7 @@ void initMusicSystem(void) {
     gMusicVolumeSetting = defaultVolume;
     setFloatOption(4, (void *)sMusicVolumeKey, defaultVolume);
     volumeCallback = (void *)reloadMusicVolumeOption;
-    sMusicVolumeCallbackHandle = fn_8013365C((void *)&sMusicCallbackName, volumeCallback);
+    sMusicVolumeCallbackHandle = registerReloadCallback((void *)&sMusicCallbackName, volumeCallback);
     registerIdentCallback((void *)handleMusicVolumeEvent);
 }
 

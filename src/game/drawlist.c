@@ -10,7 +10,7 @@ extern float lbl_80564F04;
 extern float lbl_80564F08;
 extern void fn_802C5F48();
 extern void LoadIntOptionValue(int, void *, int *);
-extern int fn_8013365C(int, int);
+extern int registerReloadCallback(int, int);
 extern int fn_802C9C58(int);
 extern void setCameraProjection(float, float, float);
 extern float lbl_8055FC6C;
@@ -245,7 +245,7 @@ void fn_802C83CC(void) {
     fn_802C9C58(0);
     if (fn_80133010() != 0) {
         LoadIntOptionValue(1, lbl_8034B498, (int *)&lbl_8055FC90);
-        sDrawlistCallbackId = fn_8013365C((int)&lbl_8055D02C, (int)fn_802C82C0);
+        sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)fn_802C82C0);
     }
 }
 extern int fn_80133010(void);

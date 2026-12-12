@@ -84,7 +84,7 @@ typedef struct OptionTable {
 //   lbl_8042F558 - up to 8 OptionEntry values held back from the save file and
 //                  copied back over the table after the card's data is loaded
 //   stagedEntryCount - how many of those entries there are (optionsInit zeroes it)
-//   reloadCallbackSlots - 8 {name, call-back} slots (fn_8013365C adds one,
+//   reloadCallbackSlots - 8 {name, call-back} slots (registerReloadCallback adds one,
 //                  releaseCallbackSlot clears one, shutdownOptionsTable complains about the ones
 //                  still set at shutdown); each call-back is run after the
 //                  options have been reloaded so its module reads them again
@@ -321,7 +321,7 @@ int setStringOption(int section, int key, char *valueStr) {
 
 #pragma scheduling invalid_target
 /* Register a named callback in the first free slot of the 8-entry callback table, or log an error and return -1 if full. */
-int fn_8013365C(int name, int callback) {
+int registerReloadCallback(int name, int callback) {
     typedef struct { int a; int b; } Pair;
     int *slot = reloadCallbackSlots;
     int index = 0;
