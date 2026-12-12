@@ -1837,7 +1837,7 @@ extern "C" long getContestGrade(long contestName) {
 }
 
 /* EventPath query for a bracket: finds the bracket's record in the manager's goal
- * table (gEventPathOracle + 0xAF0C, through fn_8027C26C) and asks the handler for that
+ * table (gEventPathOracle + 0xAF0C, through findEventPathRecord) and asks the handler for that
  * record's event-path type (0 = career, 1 = challenge) whether the bracket has been
  * *reached*, that is whether the bracket ahead of it in the path is through.  The
  * career handler (careerBracketReachedHandler) looks this bracket up in the goal table, takes the
@@ -1858,7 +1858,6 @@ extern "C" long isEventPathBracketReached(long bracketName) {
     case 1:
         return ((long (*)(void))challengeBracketReachedHandler)();
     default:
-        /* "eventpath: bracket %s has unknown event-path type %d" */
         ((void (*)(const char *, ...))Abend_Panic)(sUnknownBracketPathTypeMsg, bracketName, pathType);
         return 1;
     }
