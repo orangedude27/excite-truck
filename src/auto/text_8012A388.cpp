@@ -3097,19 +3097,19 @@ extern "C" s32 fn_8012E938(s32 name) {
 }
 
 /* Ensures the resource named by arg0 is loaded via the external-TOC manager: locates its owning set/mount, then waits for that resource to become ready. */
-extern "C" void ensureResourceLoaded(s32 arg0) {
-    s32 sp8;
-    s32 result;
-    s32 arg = arg0;
+/* Ensures the resource named by resourcePath is loaded through the external-TOC manager: looks its entry up, finds its owning set/mount on a miss, then waits until the resource is ready. */ extern "C" void ensureResourceLoaded(s32 resourcePath) {
+    s32 entryIndex;
+    s32 foundEntry;
+    s32 arg = resourcePath;
     nw4r::ef::Effect *entry = gResTocManager;
     if (entry != 0) {
-        result = ((s32 (*)(s32, s32 *, s32))findResourceEntry)(arg0, &sp8, 3);
-        if (result == 0) {
-            result = findResourceOwningMount((s32)entry, arg);
-            if (result != 0)
-                waitForResourceLoad((s32)entry, result + 0xC);
+        foundEntry = ((s32 (*)(s32, s32 *, s32))findResourceEntry)(resourcePath, &entryIndex, 3);
+        if (foundEntry == 0) {
+            foundEntry = findResourceOwningMount((s32)entry, arg);
+            if (foundEntry != 0)
+                waitForResourceLoad((s32)entry, foundEntry + 0xC);
         } else {
-            waitForResourceLoad((s32)entry, result);
+            waitForResourceLoad((s32)entry, foundEntry);
         }
     }
 }
