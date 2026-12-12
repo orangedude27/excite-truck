@@ -139,7 +139,7 @@ int fn_80270B50(void) {
 
 #pragma push
 #pragma small_data off
-void clearCameraSlotTable(void) {
+/* Clear the region pointer of all 32 camera slot table entries (stride 0x1C) and reset the slot count. */ void clearCameraSlotTable(void) {
     /* Clear all 32 slot pointers in the global table (stride 0x1C) and reset its entry count. */
     volatile int *table = (volatile int *)cameraSlotTable;
 
