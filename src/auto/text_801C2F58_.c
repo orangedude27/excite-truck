@@ -254,7 +254,7 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
  * floatPow(n, x) is x to the n), cut it to a whole number toward zero and
  * scale it back, so the debug overlay's "%.2f" fields never show a digit that
  * only came from float noise. */
-f32 truncateToTwoDecimals(f32 value) {
+/* Truncates a value to two decimal places via scale/truncate/rescale by 100. */ f32 truncateToTwoDecimals(f32 value) {
     f32 scale = floatPow(2, sTenFloat);
     f32 rounded = (f32)(s32)(value * floatPow(2, sTenFloat));
     return rounded / scale;
