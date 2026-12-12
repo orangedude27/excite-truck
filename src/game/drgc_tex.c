@@ -1001,7 +1001,7 @@ extern void *gEnvMapTexRecord;
 extern void *gLightmapTexRecord;
 extern char lbl_8034C5F0[];
 extern char sLightmapAlphaPanicMsg[];
-extern char lbl_8034C650[];
+extern char sLightmapLutPanicMsg[];
 extern unsigned char gRenderRequest[12];
 extern void Abend_Panic(const char *, ...);
 extern void GXInitTexObjWrapMode(void *, int, int);
@@ -1037,7 +1037,7 @@ void setLightmapTexture(void *lightmap) {
     char *lightmapBytes;
     gLightmapTexRecord = lightmap;
     if (((unsigned char *)lightmap)[0xCC]) Abend_Panic(sLightmapAlphaPanicMsg, lightmap);
-    if (*(unsigned int *)((char *)lightmap + 0x70)) Abend_Panic(lbl_8034C650, lightmap);
+    if (*(unsigned int *)((char *)lightmap + 0x70)) Abend_Panic(sLightmapLutPanicMsg, lightmap);
     lightmapBytes = (char *)lightmap;
     GXInitTexObjWrapMode(lightmapBytes + 0x24, 0, 0);
     GXLoadTexObj(lightmapBytes + 0x24, 3);
