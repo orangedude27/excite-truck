@@ -1011,26 +1011,28 @@ void fn_8014ACD4(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 isRacerStillRacing(void *arg0, s32 arg1) {
-    /* Return 1 when the racer for arg1 is active (state != 3, flags == 0) and arg0's float at +0x8D4 is not greater than at +0x8DC. */
+extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
+    /* Return 1 while the car `carIndex` is still racing: its racer object is
+     * active (state != 3 and no flags set) and the race's elapsed time (+0x8D4)
+     * has not yet passed its time limit (+0x8DC). */
     class Obj {
     public:
         virtual void *v0();
         virtual void *v1();
-        virtual void *v2();
+        virtual void *getRacer(); /* vtable +0x10: this slot's racer object */
         u8 pad[0x20];
-        s32 state;
-        u8 flags;
+        s32 state;                /* +0x24: 3 = finished/retired */
+        u8 flags;                 /* +0x28: 0 = still active */
     };
-    Obj *racer = (Obj *)fn_801B2ED0(arg1);
-    racer = (Obj *)racer->v2();
+    Obj *racer = (Obj *)fn_801B2ED0(carIndex);
+    racer = (Obj *)racer->getRacer();
     register s32 result = 0;
     register s32 isActive = 0;
     if (racer->state != 3 && racer->flags == 0)
         isActive = 1;
     if (isActive != 0) {
-        s32 isHigher = *(f32 *)((u8 *)arg0 + 0x8D4) > *(f32 *)((u8 *)arg0 + 0x8DC);
-        if (isHigher == 0)
+        s32 hasTimedOut = *(f32 *)((u8 *)raceState + 0x8D4) > *(f32 *)((u8 *)raceState + 0x8DC);
+        if (hasTimedOut == 0)
             result = 1;
     }
     return result;
