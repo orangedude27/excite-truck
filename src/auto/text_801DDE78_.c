@@ -29,7 +29,7 @@ typedef struct TunableParam {
 } TunableParam;
 s32 createSaveObject(void*);
 extern u32 gCarTable[];
-s32 fn_80179630(s32);
+s32 getVehicleSlotIndex(s32);
 s32 fn_801DDE78(void);
 void fn_801DDED0(s32, f32*, s32, f32, f32, f32);
 s32 KERNEL_GetTimeMs(void);
@@ -38,10 +38,10 @@ typedef s32 (*UnkFunc2)(void*, s32);
 typedef struct UnkObj { UnkFunc2 *vtable; } UnkObj;
 #pragma dont_inline on
 /* Return the currently selected value from the gCarTable table, using the
-   index that fn_80179630 reports for slot 0; callers treat it as the active
+   index that getVehicleSlotIndex reports for slot 0; callers treat it as the active
    vehicle identifier when gathering the garage's tunable parameters. */
 s32 fn_801DDE78(void) {
-    return gCarTable[fn_80179630(0)];
+    return gCarTable[getVehicleSlotIndex(0)];
 }
 
 /**

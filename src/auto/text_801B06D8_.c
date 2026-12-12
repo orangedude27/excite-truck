@@ -496,8 +496,8 @@ extern s32 fn_801B0DF0(s32);
 #pragma cplusplus reset
 s32 fn_801B0F18(void) {
     /* Return the +0x4C value field of the deity/AI-truck slot selected by
-     * fn_80179630() out of the 0x80-byte-slot table sDeitySlotTable. */
-    return *(s32 *)((u8 *)sDeitySlotTable + (fn_80179630() << 7) + 0x4C);
+     * getVehicleSlotIndex() out of the 0x80-byte-slot table sDeitySlotTable. */
+    return *(s32 *)((u8 *)sDeitySlotTable + (getVehicleSlotIndex() << 7) + 0x4C);
 }
 
 #pragma dont_inline on

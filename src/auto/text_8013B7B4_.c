@@ -80,7 +80,7 @@ error:
 #pragma pop
 
 #pragma cplusplus on
-extern "C" int fn_80179630(int);
+extern "C" int getVehicleSlotIndex(int);
 extern "C" int getDeitySlotCount(void);
 extern "C" int fn_801B2F40(int);
 extern "C" void *fn_801B2ED0(int);
@@ -105,7 +105,7 @@ void fn_8013B950(void) {
     float rounded;
 
     *((volatile u8 *)lbl_8042F8A8 + 4) = 0;
-    selected = fn_80179630(0);
+    selected = getVehicleSlotIndex(0);
     if (selected >= 0) {
         remaining = lbl_8055E170;
         bestItem = 0;

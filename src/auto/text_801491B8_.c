@@ -3423,7 +3423,7 @@ extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
 extern f32 fn_801B306C(void);
-extern s32 fn_801B2F2C(s32), fn_80179630(s32), activateNearbyRecords(s32);
+extern s32 fn_801B2F2C(s32), getVehicleSlotIndex(s32), activateNearbyRecords(s32);
 extern void updatePickupGroups(void), fn_80167840(void), warnPlayerCannotFinish(f32);
 extern void fn_801688B4(s32);
 extern void *getSceneState(void);
@@ -3535,7 +3535,7 @@ void fn_80150BDC(void *arg0) {
             } else if (*(s32 *)((char *)getRegisteredObject(r29) + 0x1F0) == 0x50) {
                 char *r24 = b + 0x454, *r23p = b;
                 for (r22 = 0; r22 < getRecordPlayerCount(); r22++, r24 += 0x240, r23p += 0x240) {
-                    if (r29 == fn_80179630(r22)) {
+                    if (r29 == getVehicleSlotIndex(r22)) {
                         if (*(u8 *)(r28 + 0xA0) == 0) showTargetScorePanel(r28, (s32)r24);
                         if (*(s32 *)(r23p + 0x454) == 2 && getRecordPlayerCount() > 1) {
                             s32 flag;

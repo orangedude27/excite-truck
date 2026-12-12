@@ -3293,7 +3293,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
     #define MSG_CAR_KILL_BOUND lbl_80339018
     #define STR_INSIDE &lbl_8055AD34
     #define STR_OUTSIDE &lbl_8055AD40
-    extern int fn_80179630(int);
+    extern int getVehicleSlotIndex(int);
     extern int getRegisteredObject(int);
     extern int getRecordPlayerCount(void);
     extern int fn_80139B5C(int, int);
@@ -3366,7 +3366,7 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
         if (ase->killBound != 0) {
             playerSlot = 0;
             while (playerSlot < getRecordPlayerCount()) {
-                objectIndex = fn_80179630(playerSlot);
+                objectIndex = getVehicleSlotIndex(playerSlot);
                 insideKillBound = fn_80139B5C(getRegisteredObject(objectIndex), (int)ase->killBound);
                 if (insideKillBound != 0) {
                     deitySlot = (DeitySlot *)getDeitySlot(objectIndex);

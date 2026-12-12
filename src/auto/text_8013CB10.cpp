@@ -9,7 +9,7 @@ struct VC_8013FAC4 { virtual void d0(); virtual void vC(void *); };
 extern "C" void *memset(void *, s32, u32);
 extern "C" f32 fn_801B306C(void);
 extern "C" s32 isSceneActive(void);
-extern "C" s32 fn_80179630(s32);
+extern "C" s32 getVehicleSlotIndex(s32);
 extern "C" void fn_801CB5DC(s32, s32, s32);
 extern "C" void fn_801CB648(s32, s32, f32);
 extern "C" f32 lbl_8056158C, lbl_80561590;
@@ -3120,7 +3120,7 @@ extern "C" void fn_80141574(char *arg0) {
         v = v < f0 ? f0 : v;
         *(f32 *)(self + 0x250) = v;
         if ((f32)__fabs((f64)v) <= s_floatEpsilon[0]) {
-            updateResultsOverlayRow(self + 0x134, (void *)(*(u8 **)(self + 0xB8) + fn_80179630(0) * 0x12C));
+            updateResultsOverlayRow(self + 0x134, (void *)(*(u8 **)(self + 0xB8) + getVehicleSlotIndex(0) * 0x12C));
         }
     }
 }

@@ -107,9 +107,9 @@ extern float lbl_8056189C;
 extern double lbl_80561890;
 extern float lbl_8055E320;
 extern float getPathProgress(int);
-extern int fn_80179630(int);
+extern int getVehicleSlotIndex(int);
 extern int getDeitySlot();
-extern int fn_80179630(int);
+extern int getVehicleSlotIndex(int);
 extern int getDeitySlot();
 extern float getPathProgress(int);
 extern float lbl_8056189C;
@@ -371,7 +371,7 @@ void *claimFreeRoleEntry(int id) {
 #pragma dont_inline reset
 #pragma pop
 void GetPlayerRacerObject(void) {
-#define GetPlayerVehicleIndex fn_80179630
+#define GetPlayerVehicleIndex getVehicleSlotIndex
 #define GetRacerObject        getDeitySlot
     /* Fetch the reference racer object used for relative progress: resolve
      * player 0's vehicle index (-1 clamps to 0), then index the 0x80-byte
@@ -475,7 +475,7 @@ extern float lbl_805618D4;
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-/* Player-0 speed ratio: the deity slot's vehicle state gives a speed limit (max with 1.0), the registered vehicle's speed25CC is divided by it, and the result is floored at 0.7. Slot lookups chain r3 from fn_80179630(-1) into the no-argument getDeitySlot/getRegisteredObject calls. */ extern "C" float getSpeedRatio(void) {
+/* Player-0 speed ratio: the deity slot's vehicle state gives a speed limit (max with 1.0), the registered vehicle's speed25CC is divided by it, and the result is floored at 0.7. Slot lookups chain r3 from getVehicleSlotIndex(-1) into the no-argument getDeitySlot/getRegisteredObject calls. */ extern "C" float getSpeedRatio(void) {
     /* Computes a clamped ratio from a virtual object's value and a global scale. */
     class Obj {
     public:
@@ -488,10 +488,10 @@ extern float lbl_805618D4;
     };
     Obj *object;
     void *data;
-    fn_80179630(-1);
+    getVehicleSlotIndex(-1);
     object = (Obj *)getDeitySlot();
     data = object->get();
-    fn_80179630(-1);
+    getVehicleSlotIndex(-1);
     {
         void *scaleData = getRegisteredObject();
         float limit = *(float *)((char *)*(void **)((char *)data + 4) + 0x20);
@@ -1044,7 +1044,7 @@ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject
         return;
     }
 
-    fn_80179630(-1);
+    getVehicleSlotIndex(-1);
     if (fn_801B8570() == 0) {
         slot = entry->unk58;
         if (slot != 0) {

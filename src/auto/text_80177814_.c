@@ -1639,7 +1639,7 @@ int getRegisteredObject(int objIndex) {
 
 /* Return the object-table index of the vehicle registered for a split-screen
  * player slot (lbl_80430590), treating a negative slot as slot 0. */
-int fn_80179630(int playerSlot) {
+int getVehicleSlotIndex(int playerSlot) {
     if (playerSlot < 0) playerSlot = 0;
     return lbl_80430590[playerSlot];
 }

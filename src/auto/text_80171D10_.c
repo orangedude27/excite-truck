@@ -556,7 +556,7 @@ extern void *getLocalizedText(const char *);
 extern float getGameElapsedSeconds(void *);
 extern float fn_801B306C(void);
 extern int isChallengeTaskActive(void);
-extern int fn_80179630(int);
+extern int getVehicleSlotIndex(int);
 extern int getRecordPlayerCount(void);
 extern int isSceneActive(void);
 extern void fn_801CB5DC(int, int, int);
@@ -1379,7 +1379,7 @@ extern "C" void fn_80173ACC(void *arg0) {
         int ok = 0;
         if (x >= lbl_80561A44 && x < *(float *)(p + 0x17C)) ok = 1;
         if (ok == 0) {
-            char *r = p + fn_80179630(0) * 0x1C;
+            char *r = p + getVehicleSlotIndex(0) * 0x1C;
             int a = *(int *)(r + 0x94);
             int b = *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(r + 0x98) + *(int *)(r + 0x9C));
             updateCrushRoundResults((CrushRoundState *)(p + 0x1AC), a + b, b, a, *(int *)((char *)lbl_8043038C + 0x14));

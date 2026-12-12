@@ -931,7 +931,7 @@ extern int fn_8019321C(void *, void *, void *);
 extern int fn_8014C75C(int, void *);
 extern void fn_8001BA68(void *);
 extern int getRecordPlayerCount(void);
-extern void fn_80179630(int);
+extern void getVehicleSlotIndex(int);
 extern void getRegisteredObject(void);
 #pragma scheduling invalid_target
 s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
@@ -977,7 +977,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             n++;
         } while (n < 0x32);
         for (n = 0; n < getRecordPlayerCount(); n++) {
-            fn_80179630(n);
+            getVehicleSlotIndex(n);
             getRegisteredObject();
             t27 = ((int (*)(void))fn_801602B4)() + 0x24;
             ((void (*)(void *))fn_801602B0)(sp10);

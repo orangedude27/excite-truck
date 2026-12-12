@@ -303,7 +303,7 @@ s32 parseInterludeWhoMask(char *who) {
     extern char lbl_8055A98C[4];  // "odd"
     extern char lbl_80336BCC[];   // "interlude: bad who %s"
     extern void Abend_Log(const char *, ...);
-    extern s32 fn_80179630(s32);
+    extern s32 getVehicleSlotIndex(s32);
     extern s32 lbl_8055E804;      // number of players in the game
     extern s32 lbl_8055E808;      // player bit of the Eve leader
 
@@ -311,7 +311,7 @@ s32 parseInterludeWhoMask(char *who) {
     if (strcmp(who, lbl_8055A964) == 0) return -1;
     if (strcmp(who, lbl_8055A968) == 0) return 1 << (lbl_8055E804 - 1);
     if (strcmp(who, lbl_8055A970) == 0 || strcmp(who, lbl_8055A974) == 0) return 1;
-    if (strcmp(who, lbl_8055A97C) == 0) return 1 << fn_80179630(0);
+    if (strcmp(who, lbl_8055A97C) == 0) return 1 << getVehicleSlotIndex(0);
     if (strcmp(who, lbl_80336BC0) == 0) return 1 << lbl_8055E808;
     if (strcmp(who, lbl_8055A984) == 0) {
         s32 playerMask = 0;
@@ -608,7 +608,7 @@ extern s32 lbl_8055E800, lbl_8055E7F4, sTimelineEntryCount;
 extern char lbl_8055E7FC, lbl_8055E7E8, lbl_8055E7E9, lbl_8055E7E3;
 extern f32 lbl_805629A8;
 extern u32 fn_801769A8(void);
-extern s32 fn_80179630(s32);
+extern s32 getVehicleSlotIndex(s32);
 extern void fn_8020C8FC(void);
 extern void fn_8020C8F8(void);
 void fn_801C4B10(void) {
@@ -702,7 +702,7 @@ void fn_801C4B74(void) {
     sDebugEnabled = debugFlag;
     if (debugFlag != 0) {
         memset(sActionBuffer, zeroValue, 0xA0);
-        getRegisteredObject(fn_80179630(0));
+        getRegisteredObject(getVehicleSlotIndex(0));
     }
 #undef sActionBuffer
 #undef sPendingTimer
@@ -1275,7 +1275,7 @@ extern s32 lbl_8055E800;
 extern u8 lbl_8055E818, lbl_8055E819;
 extern f32 lbl_805629A0, lbl_805629AC, lbl_805629C0, lbl_805629C4;
 extern char lbl_80336E88[];
-extern s32 fn_80179630(s32);
+extern s32 getVehicleSlotIndex(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32);
 extern void transformPoint(void *, void *, void *);
 extern void fn_8020655C(void *, s32);
@@ -1395,7 +1395,7 @@ s32 fn_801C5B68(char *arg0, s32 arg1) {
         lbl_8055E819 = 1;
     }
     memset(arg0, 0, 0xE0);
-    var_r29 = fn_80179630(arg1);
+    var_r29 = getVehicleSlotIndex(arg1);
     if ((s32) (*(s32 *)((char *)(state) + 0x58)) >= 0) {
         var_r29 = (*(s32 *)((char *)(state) + 0x58));
     }
