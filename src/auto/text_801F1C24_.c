@@ -1805,7 +1805,7 @@ extern int DrawModelInstance(int);
 extern int MlistAddDrawEntry(int, void *);
 extern unsigned char lbl_8033AAB8[];
 extern unsigned char gFacingDrawEntryVTable[];
-extern unsigned char lbl_8055B140[];
+extern unsigned char gDrawEntryPoolTag[];
 int fn_801F4334(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
@@ -1918,10 +1918,10 @@ check:
 }
 
 #pragma scheduling invalid_target
-__declspec(section ".sdata") extern unsigned char lbl_8055B140[];
+__declspec(section ".sdata") extern unsigned char gDrawEntryPoolTag[];
 /* Allocate and initialize a small 0xC-byte object (vtable gFacingDrawEntryVTable, fields +4 and +8) and register it via MlistAddDrawEntry for the given target. */
 void addFacingDrawEntry(void *unused, int target, int baseValue, int param) {
-#define mlftoTag      lbl_8055B140
+#define mlftoTag      gDrawEntryPoolTag
 #define mlftoVTable   gFacingDrawEntryVTable
     int adjustedValue = baseValue + 0x2C;
     void *object = operatorNew(0xC, mlftoTag);
