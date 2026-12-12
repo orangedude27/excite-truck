@@ -14,7 +14,7 @@ extern "C" char lbl_80349408[];
 extern "C" char lbl_803494A4[];
 extern "C" char lbl_803494B8[];
 extern "C" void clearTrackNoteFlags(void *);
-extern "C" int fn_8029BA0C(void *);
+extern "C" int resetBackfireMan(void *);
 extern "C" void fn_8029BDB8(void *);
 extern "C" void fn_80299504(void *);
 extern "C" void fn_802982A8(void *);
@@ -289,7 +289,7 @@ extern "C" void destroyRaceEffects(void) {
 /* Tick/update several global subsystems (driving their per-frame handlers) and, if allocated, run cleanup handlers on the remaining subsystem objects. */
 extern "C" void updateEffectSubsystems(void) {
     clearTrackNoteFlags(gEffectSystem);
-    fn_8029BA0C(gBackfireMan);
+    resetBackfireMan(gBackfireMan);
     fn_8029BDB8(gTorchFireMan);
     if (gEffectDraw != 0) {
         fn_80299504(gEffectDraw);
@@ -2105,7 +2105,7 @@ extern "C" int singleBitIndex(void*, int);
 extern "C" int Abend_Panic(const char*, ...);
 extern "C" int operatorNew(int, const char*);
 extern "C" int ExhaustTorchMan_init(void*);
-extern "C" int fn_8029BA0C(void*);
+extern "C" int resetBackfireMan(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" void* getTrackNote(void*, int);
 extern "C" int EventUnInstallHandler(void*);
@@ -2270,7 +2270,7 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   fn_802C8E00(0xC0FFFFFF, 1, v[9], v[10], v[11], sp10, sp8);
 }
 /* One 0x38-byte drawing slot per track of the note renderer: the object the
- * drawNoteSprites / fn_8029B824 / fn_8029BA0C family walks starts with an array
+ * drawNoteSprites / fn_8029B824 / resetBackfireMan family walks starts with an array
  * of these, getTrackCount() of them, one per track. */
 struct NoteSlot {
     Vec3f xAxis;          /* 0x00 transform, the note's with the track's applied */
@@ -2434,7 +2434,7 @@ extern "C" void* fn_8029B938(void* arg0) {
     }
     *(int*)arg0 = result;
     Event_RegisterHandler((void*)fn_8029BFF8, 4);
-    fn_8029BA0C(arg0);
+    resetBackfireMan(arg0);
     return arg0;
 }
 
@@ -2458,7 +2458,7 @@ void* fn_8029B9A4(void* this_, int deletingFlag) {
 
 extern "C" int fn_8029AEE8(void *);
 #pragma use_lmw_stmw off
-extern "C" int fn_8029BA0C(void *arg0) {
+extern "C" int resetBackfireMan(void *arg0) {
     char *entry = (char *)arg0;
     int trackIndex = 0;
     char *base = (char *)arg0;
