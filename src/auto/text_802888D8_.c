@@ -210,7 +210,7 @@ int getTrackCount(void);
 int destroyEffect(int);
 int fn_80128668(void *);
 /* Releases the three owned objects at +0x60/+0x64/+0x68 and optionally frees this object (arg1 > 0). */
-void *destroyEngineSmokeMgr(void *object, int shouldFree) {
+/* Destroy the engine smoke manager: release its three owned effects (+0x60/+0x64/+0x68) and free it when shouldFree > 0. */ void *destroyEngineSmokeMgr(void *object, int shouldFree) {
     if (object != 0) {
         destroyEffect(*(int *)((char *)object + 0x68));
         destroyEffect(*(int *)((char *)object + 0x64));
