@@ -893,12 +893,12 @@ void completeSceneChangeFade(void) {
 
 /* Arms a fade-in without applying a pending physics command, starting the ramp from black on the next step. */
 void armPhysicsFadeIn(void) {
-    *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
-    *(s32 *)(sFadeState + 0x10) = 0;
-    *(s32 *)(sFadeState + 4) = ((s32 (*)(void))KERNEL_GetTimeMs)() + 0x32;
-    *(s32 *)sFadeState = gFrameCount + 3;
-    *(s32 *)(sFadeState + 8) = 0;
-    *(u8 *)(sFadeState + 0x14) = 0;
+    fader.mode = FADE_MODE_IN;
+    fader.onDone = 0;
+    fader.lastTick = KERNEL_GetTimeMs() + 0x32;
+    fader.lastTime = gFrameCount + 3;
+    fader.hold = 0;
+    fader.alpha = 0;
 }
 
 #pragma dont_inline on
