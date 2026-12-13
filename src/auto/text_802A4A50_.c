@@ -1435,7 +1435,7 @@ void fn_802A6A7C(void *arg0)
   while (0);
   obj->pos[2] = m[11];
 }
-extern float lbl_8055F884;
+extern float particleLog2Two;
 extern float lbl_805648B4;
 extern float fn_802C9A4C(float);
 extern int DrawList_getCurrentMatrix(void);
@@ -1453,7 +1453,7 @@ void drawRainParticles(void *system) {
     RainSystem *rain = (RainSystem *)system;
     f32 savedLodBias;
     if (rain->count >= 1) {
-        savedLodBias = fn_802C9A4C(lbl_8055F884);
+        savedLodBias = fn_802C9A4C(particleLog2Two);
         DrawList_beginMode2Draw(rain->texHandle, DrawList_getCurrentMatrix());
         if (beginPointBatch(rain->count, rain->vec, lbl_805648B4, 0xFF) != 0) {
             s32 offset;
