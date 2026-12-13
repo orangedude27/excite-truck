@@ -170,7 +170,7 @@ extern char lbl_8034A064[];
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
  * fn_802AE5E0), so it frees the buffer and zeroes the slot.  Called from the
  * subsystem shutdown sequence in runUIFallbackCleanup. */
-void fn_802AE644(void) { releaseBufferPointer(gWaveTableWorkspace); }
+void releaseWaveTableWorkspace(void) { releaseBufferPointer(gWaveTableWorkspace); }
 
 /* If the object holds a buffer pointer at offset 0, free it and clear the field. */
 void releaseBufferPointer(void *arg0) {
@@ -356,7 +356,7 @@ void runUIFallbackCleanup(void) {
     freeSkagbagTables();
     releaseMatMapLayerTextures();
     freeAllFanGridCells();
-    ((void (*)(void))fn_802AE644)();
+    ((void (*)(void))releaseWaveTableWorkspace)();
     gActiveMaterialSet = 0;
 }
 #pragma scheduling invalid_target
