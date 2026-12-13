@@ -12,10 +12,11 @@ extern void *destroyPlayerGroup(void *, int);
 extern void destroyEventPathGroups(void);
 #pragma push
 #pragma scheduling invalid_target
+/* File-static initializer (run from .ctors): queue this unit's static-destructor
+ * record, construct the 4 player blocks of gEventPathGroups (0x3B10 bytes each)
+ * with constructPlayerGroup, and register destroyEventPathGroups so the array is
+ * destroyed at shutdown. */
 void initEventPathGroupStatics(void) {
-    /* Static initializer: register the per-player/car state block table
-     * (gEventPathGroups, 4 entries of 0x3B10 bytes) with ctor constructPlayerGroup and
-     * dtor destroyPlayerGroup, and register its global destructor destroyEventPathGroups. */
     fn_8000D838(&sEventPathGroupDtorRecord);
     fn_8002F53C(gEventPathGroups, constructPlayerGroup, destroyPlayerGroup, 0x3B10, 4);
     __register_global_object(0, destroyEventPathGroups, sEventPathGroupArrayDtorRecord);
