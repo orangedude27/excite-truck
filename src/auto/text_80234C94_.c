@@ -270,7 +270,7 @@ void checkArtListNotStarted(void) {
     #undef ART_TRACKER
 }
 #pragma scheduling on
-void fn_802350BC(void) {
+void releaseAllArt(void) {
     /* Flush the remaining art-resource list, logging each removal and freeing the entries. */
     if (sArtList != 0)
         Abend_Log(lbl_80340724);
