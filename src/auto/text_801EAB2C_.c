@@ -156,13 +156,13 @@ void fn_801EAD5C(void* obj) {
 /* Constructs an object: runs base initialization, installs vtable gModelInstanceVTable,
  * initializes the embedded subobject at +0x34, clears the 0x40-byte payload at
  * +0x3C, and marks the handle at +0x70 as invalid (-1). */
-void *initModelInstanceObject(void *arg0, s32 arg1) {
-    initBaseObject(arg0);
-    *(void **)arg0 = gModelInstanceVTable;
-    appendInitRecord(arg0, arg1);
-    memset((u8 *)arg0 + 0x3C, 0, 0x40);
-    *(s32 *)((u8 *)arg0 + 0x70) = -1;
-    return arg0;
+/* Construct a model-instance scene object: run base init, install the class vtable, append the creation record to the descriptor stream at +0x34, clear the 0x40-byte descriptor block and mark the model instance handle (+0x70) invalid (-1). */ void *initModelInstanceObject(void *object, s32 initRecord) {
+    initBaseObject(object);
+    *(void **)object = gModelInstanceVTable;
+    appendInitRecord(object, initRecord);
+    memset((u8 *)object + 0x3C, 0, 0x40);
+    *(s32 *)((u8 *)object + 0x70) = -1;
+    return object;
 }
 /* Dispatch a model/command request: if enabled (+0x70 != -1), build an optional parameter pair from +0x78 and submit via MRModel_SubmitInstanceAt. */
 void submitObjectModelInstance(void *object) {
