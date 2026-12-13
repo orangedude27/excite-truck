@@ -162,12 +162,11 @@ done:
 }
 
 void refreshAllParticipantFlags(void) {
-    /* Refresh per-participant flags by iterating all active participants,
-       unless the relevant global pause/block flag or another guard is set. */
-    int participantCount, participantIndex;
+    /* Unless a boot option or challenge task blocks it, refresh the racer flag (setRacerFlag) for every real car record. */
+    int carCount, carIndex;
     if (isBootOption400Set() || isChallengeTaskActive()) return;
-    participantCount = getRealCarRecordCount();
-    for (participantIndex = 0; participantIndex < participantCount; participantIndex++) setRacerFlag(participantIndex);
+    carCount = getRealCarRecordCount();
+    for (carIndex = 0; carIndex < carCount; carIndex++) setRacerFlag(carIndex);
 }
 
 void fn_801CB464(void) {
