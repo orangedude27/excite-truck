@@ -1740,21 +1740,23 @@ status_done:
     axfxFreeBlock(bink);
 }
 
-/* Updates recorded interval durations for an object: when a start tick at +0x274 is set, computes (endTick - startTick), clears the start, and promotes it into the longest (+0x278/+0x27C tag from +0xC) or second-longest (+0x280/+0x284) slot as needed. */
-void binkTrackFrameInterval(void *object, s32 endTick) {
-    s32 startTick = *(s32*)((u8*)object + 0x274);
-    if (startTick != 0) {
-        u32 longestDuration = *(u32*)((u8*)object + 0x278);
-        u32 duration = endTick - startTick;
-        *(s32*)((u8*)object + 0x274) = 0;
-        if (duration > longestDuration) {
-            *(u32*)((u8*)object + 0x280) = longestDuration;
-            *(s32*)((u8*)object + 0x284) = *(s32*)((u8*)object + 0x27C);
-            *(u32*)((u8*)object + 0x278) = duration;
-            *(s32*)((u8*)object + 0x27C) = *(s32*)((u8*)object + 0xC);
-        } else if (duration > *(u32*)((u8*)object + 0x280)) {
-            *(u32*)((u8*)object + 0x280) = duration;
-            *(s32*)((u8*)object + 0x284) = *(s32*)((u8*)object + 0xC);
+/* Track how long a movie frame took: when a frame interval is open, take the
+ * elapsed ticks, close the interval and keep the two longest intervals seen
+ * together with the frame each one ended on. */
+void binkTrackFrameInterval(Bink *bink, s32 endTick) {
+    s32 intervalStart = bink->frameIntervalStart;
+    if (intervalStart != 0) {
+        u32 longest = bink->longestFrameTicks;
+        u32 elapsed = endTick - intervalStart;
+        bink->frameIntervalStart = 0;
+        if (elapsed > longest) {
+            bink->secondLongestFrameTicks = longest;
+            bink->secondLongestFrameTicksAt = bink->longestFrameTicksAt;
+            bink->longestFrameTicks = elapsed;
+            bink->longestFrameTicksAt = bink->frame;
+        } else if (elapsed > bink->secondLongestFrameTicks) {
+            bink->secondLongestFrameTicks = elapsed;
+            bink->secondLongestFrameTicksAt = bink->frame;
         }
     }
 }
