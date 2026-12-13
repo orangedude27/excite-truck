@@ -3966,7 +3966,7 @@ extern "C" void fn_802868C0(void* plane) {
     ((ebi::title::TPlaneObj*)plane)->m_sub->v13();
 }
 #pragma cplusplus on
-extern "C" int isPlaneSubBelowLimit13(void *object) {
+/* TPlaneSub predicate: nonzero if virtual v13 (vtable+0x3c) is <= the value of virtual v8 (vtable+0x28); v17 variant is fn_80286950. */ extern "C" int isPlaneSubBelowLimit13(void *plane) {
     /* Returns nonzero if the object's virtual method at slot 13 returns a value <= the value returned by the virtual method at slot 8. */
     class Dummy {
     public:
@@ -3985,7 +3985,7 @@ extern "C" int isPlaneSubBelowLimit13(void *object) {
         virtual void v12();
         virtual int v13();
     };
-    Dummy *o = (Dummy *)object;
+    Dummy *o = (Dummy *)plane;
     int value13 = o->v13();
     return value13 <= o->v8();
 }
