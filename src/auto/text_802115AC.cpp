@@ -146,7 +146,7 @@ extern "C" s32 fn_802168D4(s32);
 extern "C" s32 fn_802168CC(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
 extern "C" char lbl_8033D2E0[];
-extern "C" char lbl_8033D328[];
+extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
 extern "C" char lbl_8033D274[];
 
@@ -158,7 +158,7 @@ extern "C" s32 fn_802168D4(s32);
 extern "C" s32 fn_802168CC(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
 extern "C" char lbl_8033D2E0[];
-extern "C" char lbl_8033D328[];
+extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
 extern "C" char lbl_8033D274[];
 
@@ -1994,7 +1994,7 @@ extern "C" void UIMoveGroup(s32 arg0, s32 arg1, s32 arg2) {
     if (obj != 0) {
         ((void (*)(s32, s32, s32, s32))fn_802168E0)(obj, arg0, arg1, arg2);
     } else {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D328);
+        ((s32 (*)(const char *, ...))Abend_Panic)(sUIMoveGroupNoActiveWindowMsg);
     }
 }
 
