@@ -1972,7 +1972,7 @@ f32 fn_8016E878(void) {
     return lbl_805619C0;
 }
 
-extern char lbl_80330BC8[];
+extern char gFreestyleValName[];
 extern char lbl_80330BD8[];
 extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
@@ -2013,7 +2013,7 @@ check:
 // into +0x98, construct an ArtAnim manager into +0xB8, and initialize/reset the
 // embedded subobject at +0xAC.
 void createFreestyleSystem(void *owner) {
-#define freestyleConfig lbl_80330BC8
+#define freestyleConfig gFreestyleValName
 #define managerTag      lbl_80330BD8
 
     void *artAnimManager;
@@ -3777,7 +3777,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     }
     return result;
 }
-extern char lbl_80330BC8[];
+extern char gFreestyleValName[];
 extern char lbl_80330BD8[];
 extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
