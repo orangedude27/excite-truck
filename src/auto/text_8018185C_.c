@@ -2468,16 +2468,14 @@ void fn_8018A08C(void *object) {
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-/* Mark this object dirty and update its scaled value at +0x258C by blending a base factor with the given interpolation factor. */
-void updateTruckDirtySpeed(void *object, float blendFactor) {
-#define interpolatedValue sDirtyTruckParams
+/* Set the truck's dirty flag (+0x259D) and rewrite its speed (+0x258C) by blending the dirty-table base scale (truck[+0x2CC] * sDirtyTruckParams[3], times truck[+0x3A0]) toward sDirtyTruckParams[0] with the given factor. */
+void updateTruckDirtySpeed(void *truck, float blend) {
     float baseValue;
-    *((unsigned char *)object + 0x259d) = 1;
-    baseValue = *(float *)((unsigned char *)object + 0x2cc) * fn_80181AEC();
-    *(float *)((unsigned char *)object + 0x258c) =
-        *(float *)((unsigned char *)object + 0x3a0) *
-        (baseValue + blendFactor * (interpolatedValue[0] - baseValue));
-#undef interpolatedValue
+    *((unsigned char *)truck + 0x259d) = 1;
+    baseValue = *(float *)((unsigned char *)truck + 0x2cc) * fn_80181AEC();
+    *(float *)((unsigned char *)truck + 0x258c) =
+        *(float *)((unsigned char *)truck + 0x3a0) *
+        (baseValue + blend * (sDirtyTruckParams[0] - baseValue));
 }
 #pragma dont_inline reset
 #pragma pop
