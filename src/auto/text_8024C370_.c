@@ -67,18 +67,20 @@ void *destroyFontObject(void *self, int freeSelf) {
     return self;
 }
 #pragma pop
-void *destroyMessageWidget(void *object, int deleteFlag) {
-    /* Deleting-destructor-like helper: releases the owned object at +0x34 when present, frees this object if requested, and returns it. */
-    struct Local { char pad[0x34]; void *owned; } *obj = object;
-    if (object != 0) {
-        if (&obj->owned != 0) {
-            releaseFontBlock(obj->owned);
-            obj->owned = 0;
+void *destroyMessageWidget(void *self, int freeSelf) {
+    /* Deleting destructor of a message widget: release the owned font block at
+       +0x34 (clearing it), then free the object through the C++ delete path
+       when freeSelf > 0, and return the object. */
+    struct MessageWidgetHolder { char pad[0x34]; void *font; } *widget = self;
+    if (self != 0) {
+        if (&widget->font != 0) {
+            releaseFontBlock(widget->font);
+            widget->font = 0;
         }
-        if (deleteFlag > 0)
-            fn_80128668(object);
+        if (freeSelf > 0)
+            freeNewedObject(self);
     }
-    return object;
+    return self;
 }
 
 #pragma push
