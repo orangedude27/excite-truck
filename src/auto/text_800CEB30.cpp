@@ -4564,17 +4564,17 @@ extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
 }
 
 /* Destroy helper: detach the nw4r::snd::SoundHandle at offset 0x20, then optionally free the object. */
-extern "C" void *deleteHbController(void *object, s32 freeMode) {
-    if (object != 0) {
-        s32 soundHandle = (s32)object + 0x20;
+/* Deleting-destructor helper for homebutton::Controller: detach its nw4hbm::snd::SoundHandle at +0x20, and free the controller with MemFree when the deleting flag is positive. */ extern "C" void *deleteHbController(void *controller, s32 deleteFlag) {
+    if (controller != 0) {
+        s32 soundHandle = (s32)controller + 0x20;
         if (soundHandle != 0) {
             ((void (*)(void *))DetachSound__Q34nw4r3snd11SoundHandleFv)((void *)soundHandle);
         }
-        if (freeMode > 0) {
-            ((void (*)(void *))fn_80128668)(object);
+        if (deleteFlag > 0) {
+            ((void (*)(void *))fn_80128668)(controller);
         }
     }
-    return object;
+    return controller;
 }
 
 extern "C" s32 WPADProbe(s32, void *);
