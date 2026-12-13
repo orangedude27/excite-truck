@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8055E2D0;
+extern int sItemRegistryDtorNode;
 extern int lbl_8055E2D8;
 extern int sItemRegistry[];
 extern int gItemRegistryDtorLink[];
@@ -12,7 +12,7 @@ extern void destroyItemRegistryObject(void);
 #pragma scheduling invalid_target
 void initItemRegistry(void) {
     /* Initialize a global object (setting its storage pointer, capacity, and count) and register its destructor. */
-    fn_8000D838(&lbl_8055E2D0);
+    fn_8000D838(&sItemRegistryDtorNode);
     lbl_8055E2D8 = 0x7F000000;
     *(void **)&sItemRegistry = (char *)&sItemRegistry + 12;
     *(int *)((char *)&sItemRegistry + 8) = 0x10;
