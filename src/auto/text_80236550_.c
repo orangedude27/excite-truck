@@ -9,7 +9,7 @@ extern float lbl_805636D0;
 extern double lbl_805636D8;
 extern char lbl_803408D8[];
 int KERNEL_GetTimeMs(void);
-void fn_80236674(void);
+void updateTimerState(void);
 void Abend_Log(const char *, ...);
 void initTimer(void);
 #pragma dont_inline on
@@ -39,7 +39,7 @@ float getActiveTimeSeconds(void) {
 void initTimer(void) {
 #define GetCurrentTimeMs KERNEL_GetTimeMs
 #define timeBase gTimerBaseMs
-#define UpdateTimerState fn_80236674
+#define UpdateTimerState updateTimerState
     timeBase = GetCurrentTimeMs();
     UpdateTimerState();
 #undef GetCurrentTimeMs
@@ -61,7 +61,7 @@ void fn_8023660C(void) {
 #define timeBase gTimerBaseMs
 #define pauseTime gTimerSampleMs
 #define GetCurrentTimeMs KERNEL_GetTimeMs
-#define UpdateTimerState fn_80236674
+#define UpdateTimerState updateTimerState
     int adjustedTime;
 
     timerActiveFlag = 0;
@@ -87,7 +87,7 @@ void CheckGTimeFloatPrecision(void);
 extern int gTimerBaseMs, gTimerLastUpdateMs, gTimerSampleMs;
 /* Updates timer state while unpaused: clamps overflow, samples current time,
  * advances the base by elapsed time when timing is active, and stores the sample. */
-void fn_80236674(void) {
+void updateTimerState(void) {
     int currentTime;
 
     if (gTimerPaused == 0) {

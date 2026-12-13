@@ -542,7 +542,7 @@ extern void fn_801282E8(void);
 extern void appendUiAnimeNode(void);
 extern void updateUiGroupWidgetsAndNotify(void *);
 extern void fn_8021747C(void *, s32, f32 *, f32);
-extern void fn_80236674(void);
+extern void updateTimerState(void);
 extern void updateUiAnimationClock(s32);
 extern f32 getFrameDeltaTime(void);
 extern void fn_80236900(void);
@@ -595,7 +595,7 @@ s32 fn_802168F0(void *arg0) {
     lbl_8055EF94 = f28;
     f31 = lbl_80563488;
     while (sUiFadeActive == 0) {
-        fn_80236674();
+        updateTimerState();
         if (sPrimaryUiGroup != 0) {
             void (*cb)(void *) = *(void (**)(void *))((u8 *)sPrimaryUiGroup + 0x434);
             if (cb != 0) cb(sPrimaryUiGroup);
@@ -641,7 +641,7 @@ s32 fn_802168F0(void *arg0) {
             break;
         }
         if (sp[1] > f28) {
-            fn_80236674();
+            updateTimerState();
             if (sPrimaryUiGroup != 0) fn_8021747C(sPrimaryUiGroup, 3, sp, f30);
         }
         updateAllUiGroups(1);
