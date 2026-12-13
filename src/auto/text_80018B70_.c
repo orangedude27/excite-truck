@@ -532,19 +532,19 @@ s32 CheckCarUnlockStatus(void) {
 }
 #pragma pop
 
-s32 isUnlockSubsystemBusy(void) {
+/* Nonzero when a quit/reset is requested (sResetRequested) or a pending reset/car-unlock/quit check requires attention. */ s32 isUnlockSubsystemBusy(void) {
     /* Returns nonzero when a quit/reset is requested (sResetRequested) or a pending
      * reset/car-unlock/quit check (isResetPending, isCarUnlockPending, isQuitOrResetRequested) requires attention. */
-    s32 result;
+    s32 busy;
     if ((s32)(u8)sResetRequested != 0) {
-        result = 1;
+        busy = 1;
     } else {
-        result = 0;
+        busy = 0;
         if ((isResetPending() != 0) || (isCarUnlockPending() != 0) || (isQuitOrResetRequested() != 0)) {
-            result = 1;
+            busy = 1;
         }
     }
-    return result;
+    return busy;
 }
 
 #pragma push
