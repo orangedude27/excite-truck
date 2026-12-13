@@ -1086,7 +1086,6 @@ int handleEffectEvent(EffectEventParams *request) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* For each registered 0x34-byte entry whose id matches arg0[0], dispatch dispatchEffectRecord on it. */
 /* Effect-system event handler (event 11): for every registered 0x34-byte effect record whose id equals *requestId, build its parameters and run its effect; returns 4 to say the event was handled. */ int triggerEmittersById(int *requestId, int eventValue) {
     int byteOffset;
     int entryIndex;
