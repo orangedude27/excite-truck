@@ -1361,36 +1361,36 @@ __declspec(section ".data") extern char lbl_8032F744[];
 __declspec(section ".data") extern char lbl_8032F750[];
 extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     s32 pad[0x2e];
-    register const char *label1;
-    register const char *label2;
-    register s32 value;
+    s32 value;
     void *obj;
-    s32 *manager;
-    s32 *item;
-    s32 selection;
-    s32 index;
+    s32 i;
 
     getTutorialLevel();
     value = findTutorialContest(arg0);
     obj = getContestSlotEntry();
     fn_80137C78(1);
-    label1 = lbl_8032F744;
-    label2 = lbl_8032F750;
-    ((void (*)(s32, s32))fn_80137C84)(getInputNibble(), 0);
-    manager = *(s32 **)((char *)getCarDef(0) + 4);
-    item = *(s32 **)((char *)fn_800165DC((s32)manager) + 4);
-    if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label1)) {
-        item = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
-            ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(label1), 0) + 4);
+    for (i = 0; i < 1; i++) {
+        s32 *manager;
+        s32 *item;
+        s32 selection;
+        s32 index;
+
+        ((void (*)(s32, s32))fn_80137C84)(getInputNibble(), i);
+        manager = *(s32 **)((char *)getCarDef(i) + 4);
+        item = *(s32 **)((char *)fn_800165DC((s32)manager) + 4);
+        if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(lbl_8032F744)) {
+            item = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
+                ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(lbl_8032F744), 0) + 4);
+        }
+        selection = *(s32 *)((char *)getCarDef((s32)manager) + 0x50);
+        if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(lbl_8032F750)) {
+            index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(lbl_8032F750);
+            selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);
+        }
+        getCurrentIdentSlot();
+        ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), i);
+        applyDriverSelection(i, (s32)manager, (s32)item, selection);
     }
-    selection = *(s32 *)((char *)getCarDef((s32)manager) + 0x50);
-    if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(label2)) {
-        index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(label2);
-        selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);
-    }
-    getCurrentIdentSlot();
-    ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), 0);
-    applyDriverSelection(0, (s32)manager, (s32)item, selection);
     lbl_8055A0BC = arg0;
     lbl_8055A0C0 = fn_801615B4(arg0);
     MSingle_DoEventForTarget(value, &pad[0]);
