@@ -2489,7 +2489,7 @@ int __repair_literal;
     extern f32 lbl_80560290;
     extern f64 lbl_80560298;
     extern f32 lbl_805602A0;
-    extern s32 lbl_8055D48C;
+    extern s32 sHudColorGray;
     extern s32 lbl_80558AA4;
     extern char lbl_80558AA8;
     extern char lbl_80558AAC;
@@ -2580,7 +2580,7 @@ __repair_literal = 1;
             a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             q = (f32)*(u32 *)(entry + 0x34) * gHudBarWidth / gFloatHundred;
-            drawSolidQuad(lbl_8055D48C, x0 + inset + q, y1 + gHudBarHeight * gFloatHalf, gHudBarWidth - q, gHudBarHeight);
+            drawSolidQuad(sHudColorGray, x0 + inset + q, y1 + gHudBarHeight * gFloatHalf, gHudBarWidth - q, gHudBarHeight);
             break;
         case 8:
             a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
@@ -2602,7 +2602,7 @@ extern s32 hudBarColorForPercent(s32);
 extern f32 fn_80011DEC(s32);
 extern f32 fn_80011E34(void);
 extern f32 fn_80011EC8(s32);
-extern s32 sScreenWidth, lbl_8055D48C;
+extern s32 sScreenWidth, sHudColorGray;
 extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, lbl_805602B0, lbl_805602B4;
 extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
@@ -2673,7 +2673,7 @@ void fn_8000E874(s32 arg0) {
         case 7:
             a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
             drawHudBarRow(entry, a, x2, y1);
-            drawSolidQuad(lbl_8055D48C, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
+            drawSolidQuad(sHudColorGray, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
             break;
         case 8:
             a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
