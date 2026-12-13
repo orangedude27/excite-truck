@@ -448,13 +448,18 @@ static inline s32 sqabs(s32 d) {
 
 #pragma optimization_level 4
 #pragma opt_propagation on
+/* Default sMakeStatusFn (used for PAD specs 2..5): decode the two raw SI poll words
+ * into `status` following the analog mode selected in sPadConfig bits 8..10, subtract
+ * the 0x80 stick center, apply the channel's origin calibration, and when the reading
+ * differs enough from the previous one, poke the video layer (fn_8005B01C) and cache
+ * it in Prev. */
 void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
     status->button = (data[0] >> 16) & 0x3fff;
     status->stickX = data[0] >> 8;
     status->stickY = data[0];
 
     switch (sPadConfig & 0x700) {
-    case 0x000:
+    case 0x000: // mode 0/5/6/7: 8 bits per channel
     case 0x500:
     case 0x600:
     case 0x700:
@@ -465,7 +470,7 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
         status->analogA = data[1] & 0xf0;
         status->analogB = data[1] * 0x10;
         break;
-    case 0x100:
+    case 0x100: // mode 1: sub-stick 4-bit, triggers 8-bit
         status->substickX = (data[1] >> 24) & 0xf0;
         status->substickY = (data[1] >> 20) & 0xf0;
         status->triggerLeft = data[1] >> 16;
@@ -473,7 +478,7 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
         status->analogA = data[1] & 0xf0;
         status->analogB = data[1] * 0x10;
         break;
-    case 0x200:
+    case 0x200: // mode 2: 4 bits per channel
         status->substickX = (data[1] >> 24) & 0xf0;
         status->substickY = (data[1] >> 20) & 0xf0;
         status->triggerLeft = (data[1] >> 16) & 0xf0;
@@ -481,7 +486,7 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
         status->analogA = data[1] >> 8;
         status->analogB = data[1];
         break;
-    case 0x300:
+    case 0x300: // mode 3: sub-stick and triggers 8-bit, no A/B
         status->substickX = data[1] >> 24;
         status->substickY = data[1] >> 16;
         status->triggerLeft = data[1] >> 8;
@@ -489,7 +494,7 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
         status->analogA = 0;
         status->analogB = 0;
         break;
-    case 0x400:
+    case 0x400: // mode 4: sub-stick and A/B 8-bit, no triggers
         status->substickX = data[1] >> 24;
         status->substickY = data[1] >> 16;
         status->triggerLeft = 0;
@@ -504,9 +509,11 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
     status->substickX -= 0x80;
     status->substickY -= 0x80;
 
+    /* GC "zeroed stick" state: the controller reports its sticks as centered while
+     * the C-stick is held down, so report the sticks as zero and remember it. */
     if ((Type[chan] & 0xffff0000u) == 0x09000000u &&
         ((status->button & 0x80) ^ 0x80) != 0) {
-        sStickZeroedMask |= 0x80000000 >> chan;
+        sStickZeroedMask |= PAD_CHAN0_BIT >> chan;
         status->stickX = 0;
         status->stickY = 0;
         status->substickX = 0;
@@ -514,28 +521,32 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
         return;
     }
 
-    sStickZeroedMask &= ~(0x80000000 >> chan);
+    sStickZeroedMask &= ~(PAD_CHAN0_BIT >> chan);
 
     {
         PADStatus* origin = &Origin[chan];
-        u8 org;
-        u8 v;
+        u8 originTrig;
+        u8 value;
 
+        /* Calibrate the sticks against the channel's origin and shift the triggers
+         * so that they read 0 at the origin. */
         status->stickX = ClampS8(status->stickX, origin->stickX);
         status->stickY = ClampS8(status->stickY, origin->stickY);
         status->substickX = ClampS8(status->substickX, origin->substickX);
         status->substickY = ClampS8(status->substickY, origin->substickY);
 
-        org = origin->triggerLeft;
-        v = status->triggerLeft;
-        if (v < org) v = org;
-        status->triggerLeft = v - org;
+        originTrig = origin->triggerLeft;
+        value = status->triggerLeft;
+        if (value < originTrig) value = originTrig;
+        status->triggerLeft = value - originTrig;
 
-        org = origin->triggerRight;
-        v = status->triggerRight;
-        if (v < org) v = org;
-        status->triggerRight = v - org;
+        originTrig = origin->triggerRight;
+        value = status->triggerRight;
+        if (value < originTrig) value = originTrig;
+        status->triggerRight = value - originTrig;
 
+        /* A stick squared moved by 9 or more counts, or any button change, counts as
+         * a real change: tell the video layer and remember this reading. */
         if (sqabs((s32)status->stickX * status->stickX - (s32)Prev[chan].stickX * Prev[chan].stickX) >= 9 ||
             sqabs((s32)status->stickY * status->stickY - (s32)Prev[chan].stickY * Prev[chan].stickY) >= 9 ||
             sqabs((s32)status->substickX * status->substickX - (s32)Prev[chan].substickX * Prev[chan].substickX) >= 9 ||
@@ -545,7 +556,7 @@ void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
             status->button != Prev[chan].button) {
             fn_8005B01C();
         }
-        memcpy(&Prev[chan], status, 0xc);
+        memcpy(&Prev[chan], status, sizeof(PADStatus));
     }
 }
 #pragma optimization_level 3
