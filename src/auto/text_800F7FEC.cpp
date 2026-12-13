@@ -2178,13 +2178,13 @@ extern "C" void fn_800F83D0(void* soundHeap) {
     Destroy__Q46nw4hbm3snd6detail9FrameHeapFv((u8*)soundHeap + 0x1C);
 }
 
-extern "C" void* soundHeapAlloc(void* arg0, unsigned long arg1) {
+/* Allocate `size` bytes from a SoundHeap's frame heap under its mutex, registering the SoundHeap dispose callback. */ extern "C" void* soundHeapAlloc(void* heap, unsigned long size) {
     /* Allocate `arg1` bytes from this SoundHeap's frame heap (at +0x1C) under
        the mutex (at +0x04), registering the SoundHeap dispose callback. */
-    void* mutex = (u8*)arg0 + 4;
+    void* mutex = (u8*)heap + 4;
     OSLockMutex(mutex);
     void* result = Alloc__Q46nw4hbm3snd6detail9FrameHeapFUlPFPvUlPv_vPv(
-        (u8*)arg0 + 0x1C, arg1, DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv, 0);
+        (u8*)heap + 0x1C, size, DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv, 0);
     OSUnlockMutex(mutex);
     return result;
 }
