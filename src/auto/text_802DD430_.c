@@ -8,7 +8,7 @@ extern short lbl_8055FE98;
 extern short lbl_8055FE9A;
 extern short lbl_8055FE9C;
 extern int gCpuLightBillboardBatch[];
-extern int lbl_804DB474[];
+extern int gCpuLightBillboardBatchAtexitSlot[];
 extern void destroyCpuLightBillboardBatch(void);
 #include <types.h>
 #include <macros.h>
@@ -27,6 +27,6 @@ void fn_802DD430(void) {
     *(void **)&gCpuLightBillboardBatch = (char *)&gCpuLightBillboardBatch + 12;
     gCpuLightBillboardBatch[2] = 0xA;
     gCpuLightBillboardBatch[1] = 0;
-    ((void (*)(void *, void *, void *))__register_global_object)(&gCpuLightBillboardBatch, &destroyCpuLightBillboardBatch, &lbl_804DB474);
+    ((void (*)(void *, void *, void *))__register_global_object)(&gCpuLightBillboardBatch, &destroyCpuLightBillboardBatch, &gCpuLightBillboardBatchAtexitSlot);
 }
 #pragma pop
