@@ -39,7 +39,7 @@ extern void fn_80176A34(s32);
 extern void applyPendingPhysicsCommand(void);
 extern s32 KERNEL_GetTimeMs();
 extern void completePhysicsFadeOut(void);
-extern void fn_80176DD4(void);
+extern void completeSceneChangeFade(void);
 extern f32 lbl_8055A2F4;
 extern s32 gFrameCount;
 extern f32 sCurrentGameTime;
@@ -491,13 +491,13 @@ void startPhysicsFadeOut(void) {
     __AXDSPInitCallback_801769E0();
 }
 #pragma pop
-/* Initializes the fade/state block in lbl_80430558 for a fade-out using fn_80176DD4
+/* Initializes the fade/state block in lbl_80430558 for a fade-out using completeSceneChangeFade
  * as completion callback: sets callback/time/state fields, latches time values,
  * clears alpha, then marks fade active. */
 void startSceneChangeFadeOut(void) {
-    *(void **)(lbl_80430558 + 0x10) = fn_80176DD4;
+    *(void **)(lbl_80430558 + 0x10) = completeSceneChangeFade;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
-    *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176DD4);
+    *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)completeSceneChangeFade);
     *(s32 *)lbl_80430558 = gFrameCount;
     *(s32 *)(lbl_80430558 + 8) = 7;
     *(u8 *)(lbl_80430558 + 0x14) = 0;
@@ -886,7 +886,7 @@ check_flags:
     }
 }
 extern char lbl_8055E3D4;
-void fn_80176DD4(void) {
+void completeSceneChangeFade(void) {
     /* Fade-out completion callback: flag that the pending scene change can run. */
     lbl_8055E3D4 = 1;
 }
