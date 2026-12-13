@@ -295,26 +295,30 @@ void fn_801B8418(void) {
 }
 
 #pragma cplusplus on
+/* Per-frame arena event tick: run the master's update (vtable slot 0x0C), advance the
+ * screen's contest sub-task, then step modeTimer by frameTimeStep while the master's
+ * slot-0x24 timing check says timing is on, and hold modeTimer at zero otherwise. */
 extern "C" void updateArenaEventMode(void) {
     extern void advanceContestSubTask(void);
     extern float modeTimer;
     extern float zeroF32;
     extern float frameTimeStep;
-    struct Dummy {
+    /* Arena-master slots used here; MWCC keeps two hidden vtable entries, so update
+     * sits at vtable+0x0C and the timing check at vtable+0x24. */
+    struct ArenaMasterTick {
         virtual void d0();
-        virtual void d1();
+        virtual void update();
         virtual void d2();
         virtual void d3();
         virtual void d4();
         virtual void d5();
         virtual void d6();
-        virtual int d7();
+        virtual int isTimingOn();
     };
 
-    /* Run the global object's per-frame update, then advance or reset its timer. */
-    ((Dummy *)gArenaMaster)->d1();
+    ((ArenaMasterTick *)gArenaMaster)->update();
     advanceContestSubTask();
-    if (((Dummy *)gArenaMaster)->d7() != 0)
+    if (((ArenaMasterTick *)gArenaMaster)->isTimingOn() != 0)
         modeTimer += frameTimeStep;
     else
         modeTimer = zeroF32;
