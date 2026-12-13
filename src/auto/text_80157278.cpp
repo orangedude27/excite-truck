@@ -2609,25 +2609,25 @@ extern "C" s32 fn_8015ADA4(void) {
     return 10;
 }
 
-extern "C" void* clearObjectFieldsAndFree(void* arg0, s32 arg1) {
+/* CodeWarrior's deleting destructor idiom: zero the object's three 32-bit fields at +0x8/+0xC/+0x10, then hand it to operator delete (fn_80128668) when shouldFree > 0; the object pointer is returned for `delete` chaining. */ extern "C" void* clearObjectFieldsAndFree(void* object, s32 shouldFree) {
     /* Clear the object's fields at +8/+C/+10 and, when requested, free it. */
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            if (arg0 != 0) {
-                if ((u32)arg0 + 8 != 0) {
-                    if ((u32)arg0 + 8 != 0) {
-                        if ((u32)arg0 + 8 != 0) {
-                            *(u32*)((u8*)arg0 + 8) = 0;
-                            *(u32*)((u8*)arg0 + 0xC) = 0;
-                            *(u32*)((u8*)arg0 + 0x10) = 0;
+    if (object != 0) {
+        if (object != 0) {
+            if (object != 0) {
+                if ((u32)object + 8 != 0) {
+                    if ((u32)object + 8 != 0) {
+                        if ((u32)object + 8 != 0) {
+                            *(u32*)((u8*)object + 8) = 0;
+                            *(u32*)((u8*)object + 0xC) = 0;
+                            *(u32*)((u8*)object + 0x10) = 0;
                         }
                     }
                 }
             }
         }
-        if (arg1 > 0) fn_80128668(arg0);
+        if (shouldFree > 0) fn_80128668(object);
     }
-    return arg0;
+    return object;
 }
 
 extern f32 lbl_805617A8;
