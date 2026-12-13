@@ -213,9 +213,9 @@ return_null:
 
 extern float lbl_80565130;
 extern float lbl_80565134;
-#pragma dont_inline fn_802E5168
+#pragma dont_inline volumeToSample
 /* Convert a normalized value to an unsigned 16-bit sample value by scaling to 32768, rounding to nearest, and clamping to [0, 0x8000]. */
-unsigned short fn_802E5168(float value) {
+unsigned short volumeToSample(float value) {
     float scaledValue = 32768.0f * value;
     float roundedValue;
     int truncatedValue;
@@ -1285,12 +1285,12 @@ void voiceMixerUpdate(void) {
                         else fn_80033C8C(*(void **)(v + 4), 0);
                         memset(&sp60[0], 0, 0x20);
                         if (r16 & 1) {
-                            short t = ((unsigned short (*)(float))fn_802E5168)(gRemoteSpeakerVolumes[0] * VF(8));
+                            short t = ((unsigned short (*)(float))volumeToSample)(gRemoteSpeakerVolumes[0] * VF(8));
                             sp60[0] = t;
                             sp60[2] = t;
                         }
                         if (r16 & 2) {
-                            short t = ((unsigned short (*)(float))fn_802E5168)(gRemoteSpeakerVolumes[1] * VF(8));
+                            short t = ((unsigned short (*)(float))volumeToSample)(gRemoteSpeakerVolumes[1] * VF(8));
                             sp60[4] = t;
                             sp60[6] = t;
                         }
