@@ -12,7 +12,7 @@ extern s32 operatorNewArray(s32 size, s32 *tag);       /* new[]    */
 /* Heap tag strings: cursors are tagged "MemStreamPtr"; stream objects and
    their backing buffers are both tagged "MemStream". */
 extern char lbl_8032AFC4[]; /* "MemStreamPtr" */
-extern char lbl_8032AFB8[]; /* "MemStream"    */
+extern char memStreamTagName[]; /* "MemStream"    */
 extern char lbl_8032AFD4[]; /* "MemStream"    */
 
 /* A byte buffer of the given size allocated off the heap (heap tag
@@ -34,7 +34,7 @@ typedef struct MemStreamPtr {
    store the requested buffer size at +4 and allocate the backing buffer at +0.
    Returns NULL on allocation failure. */
 void *MemStream_create(s32 bufferSize) {
-    MemStream *stream = operatorNew(8, lbl_8032AFB8);
+    MemStream *stream = operatorNew(8, memStreamTagName);
     if (stream != 0) {
         stream->size = bufferSize;
         stream->buffer = (u8 *)operatorNewArray(bufferSize, (s32 *)lbl_8032AFD4);
