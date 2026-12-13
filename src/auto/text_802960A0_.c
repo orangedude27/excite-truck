@@ -6,9 +6,9 @@ extern float lbl_80564560;
 extern float lbl_80564564;
 extern float lbl_80564568;
 extern float lbl_8056456C;
-extern void *lbl_8055F788;
+extern void *gFlipBookList;
 int stricmp(const char *, const char *);
-extern void *lbl_8055F788;
+extern void *gFlipBookList;
 int stricmp(const char *, const char *);
 __declspec(section ".sdata") extern char lbl_8055C9B8[];
 __declspec(section ".sdata") extern char lbl_8055C9C0[];
@@ -332,8 +332,8 @@ void fn_802968E8(void *object) {
     int count = *(int *)((char *)object + 0x28);
     *(int *)((char *)object + 0x28) = count + 1;
     if (count == 0) {
-        *(void **)((char *)object + 0x20) = lbl_8055F788;
-        lbl_8055F788 = object;
+        *(void **)((char *)object + 0x20) = gFlipBookList;
+        gFlipBookList = object;
     }
 }
 
@@ -343,7 +343,7 @@ void fn_8029690C(arg0)
 void *arg0;
 {
     /* Decrement refcount; when it hits zero, unlink from list and destroy. */
-    #define gObjectListHead lbl_8055F788
+    #define gObjectListHead gFlipBookList
 
     int count;
     void **link;
@@ -367,10 +367,10 @@ void *arg0;
 }
 #pragma pop
 
-/* Find a node in the lbl_8055F788 linked list whose name (at offset 0)
+/* Find a node in the gFlipBookList linked list whose name (at offset 0)
  * matches the given string case-insensitively; return NULL if not found. */
 void *FlipBook_findByName(const char *name) {
-    void *node = lbl_8055F788;
+    void *node = gFlipBookList;
     while (node != 0) {
         if (stricmp(name, (const char *)node) == 0) return node;
         node = *(void **)((char *)node + 0x20);
