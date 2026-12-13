@@ -17,7 +17,7 @@ extern float lbl_80564D14;
 extern float lbl_80564D18;
 int RegisterTextureByName(int, int);
 void releasePointerTable(void *);
-int fn_802BD070(void *);
+int releaseEntryObject(void *);
 void fn_80128668(void *);
 extern int ResourceEntry_GetName(int);
 extern void Abend_Panic(const char *, ...);
@@ -569,7 +569,7 @@ extern "C" void finalizeTreeVolumes(void) {
 }
 #pragma pop
 /* Release and clear the object pointer stored at *slot: if non-null, destroy
- * the subobjects held at +8 and +4, run fn_802BD070 on the object, free it
+ * the subobjects held at +8 and +4, run releaseEntryObject on the object, free it
  * with fn_80128668, and set *slot to null. */
 void releaseTreeListWrapper(int *slot) {
     int object;
@@ -578,7 +578,7 @@ void releaseTreeListWrapper(int *slot) {
         if (object != 0) {
             releasePointerTable((char *)object + 8);
             releasePointerTable((char *)object + 4);
-            fn_802BD070((void *)object);
+            releaseEntryObject((void *)object);
             fn_80128668((void *)object);
         }
         *slot = 0;
@@ -1109,7 +1109,7 @@ void releasePointerTable(void *slot) {
     }
 }
 
-int fn_802BD070(void *slot) {
+int releaseEntryObject(void *slot) {
     /* Clear the 3-word object stored at *slot, free it (mode 3), and clear the slot. */
     void *obj = *(void **)slot;
     if (obj) {
