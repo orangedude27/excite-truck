@@ -368,7 +368,7 @@ int fn_802787FC(void) {
     return ((unsigned char)sPlayingBack != 0) || ((unsigned char)sDemoActive != 0);
 }
 
-int fn_80278820(void) {
+int checkScriptedMovieGate(void) {
     /* If the current scene/object from fn_802678E4(0) is type 0x19, flag lbl_8055F5B9
        is set, and gFrameCount < playStartTick, return 1. Otherwise return 0 when
        lbl_8055F5BA is set, else return flag lbl_8055F5C8. */

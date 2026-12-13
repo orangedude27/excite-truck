@@ -794,7 +794,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
 int fn_801787B4(void *arg0)
 {
     extern int fn_80019B78(void);
-    extern int fn_80278820(void);
+    extern int checkScriptedMovieGate(void);
     extern int fn_802787FC(void);
     extern int getGameFlowState(void);
     extern float fn_80176A2C(void);
@@ -829,7 +829,7 @@ int fn_801787B4(void *arg0)
     if (fn_80019B78() != 0) {
         return 1;
     }
-    if (fn_80278820() != 0) {
+    if (checkScriptedMovieGate() != 0) {
         return 10;
     }
     if (fn_802787FC() != 0) {
