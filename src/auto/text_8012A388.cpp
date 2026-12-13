@@ -3642,18 +3642,22 @@ extern "C" void cancelAsyncRequestStream(void *request) {
 }
 
 /* Releases an active load if present, resets the load request fields, and tags it as freed. */
-extern "C" void loadPoolReleaseObject(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0xC) != -1) {
-        cancelAsyncRequestStream(arg0);
+extern "C" void loadPoolReleaseObject(void *object) {
+    /* Free an async resource request: cancel the stream read it still owns, then clear its
+     * entry/manager/handle/data fields, re-stamp the free signature and hand the block back
+     * to the shared async-resource pool; a NULL request is ignored. */
+    s32 *fields = (s32 *)object;
+    if (fields[ASYNC_REQ_HANDLE] != -1) {
+        cancelAsyncRequestStream(object);
     }
-    if (arg0 != NULL) {
-        *(s32 *)((u8 *)arg0 + 0x10) = 0;
-        *(s32 *)((u8 *)arg0 + 0xC) = -1;
-        *(s32 *)((u8 *)arg0 + 4) = 0;
-        *(s32 *)((u8 *)arg0 + 8) = 0;
-        *(s32 *)((u8 *)arg0 + 0x14) = 0;
-        *(u32 *)arg0 = 0x19AFEE2A;
-        releaseAsyncResource(arg0);
+    if (object != NULL) {
+        fields[ASYNC_REQ_DATA] = 0;
+        fields[ASYNC_REQ_HANDLE] = -1;
+        fields[ASYNC_REQ_ENTRY] = 0;
+        fields[ASYNC_REQ_MANAGER] = 0;
+        fields[ASYNC_REQ_UNUSED] = 0;
+        fields[ASYNC_REQ_MAGIC] = ASYNC_RESOURCE_MAGIC;
+        releaseAsyncResource(object);
     }
 }
 
