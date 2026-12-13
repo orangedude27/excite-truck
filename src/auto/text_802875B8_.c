@@ -372,12 +372,30 @@ void fn_80287978(void) {
 #undef endParticlePass
 }
 
-/* Initializes game subsystems in order (counterpart to the shutdown sequence in shutdownGameSubsystems). */
+/* Secondary startup sequence: initialize the game's subsystems in order (car
+ * snapshot pool, model movement, race effects, effect systems, water pools,
+ * stunt-car effects, car distance sort, ...); counterpart to the teardown
+ * order in shutdownGameSubsystems. */
 void startupGameSubsystems(void) {
-    CarSnapshotPool_rebuild(); updateModelGroupMovement(); updateRaceEffectSubsystems(); fn_80288A20(); fn_802A1794();
-    updateEffectSystems(); fn_8028CF64(); fn_80297980(); fn_80294CC4(); WaterPool_StepAll();
-    updateEffectRecords(); fn_80292698(); fn_802A0B50(); fn_802A4C60(); readFrameTime();
-    updateStuntCarEffects(); sortCarsByPlayerDistance(); fn_802887EC(); fn_802885C0();
+    CarSnapshotPool_rebuild();
+    updateModelGroupMovement();
+    updateRaceEffectSubsystems();
+    fn_80288A20();
+    fn_802A1794();
+    updateEffectSystems();
+    fn_8028CF64();
+    fn_80297980();
+    fn_80294CC4();
+    WaterPool_StepAll();
+    updateEffectRecords();
+    fn_80292698();
+    fn_802A0B50();
+    fn_802A4C60();
+    readFrameTime();
+    updateStuntCarEffects();
+    sortCarsByPlayerDistance();
+    fn_802887EC();
+    fn_802885C0();
 }
 
 /* Runs shutdown/cleanup steps for this subsystem; mode 1 only does a conditional part. */
