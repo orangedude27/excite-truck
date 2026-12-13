@@ -484,7 +484,7 @@ void fn_8020C910(f32 fadeTarget) {
 }
 
 /* Pre-race music module entry point, empty in this build.  The only call in
- * the recovered game is the secret key-code handler fn_802485FC: after it has
+ * the recovered game is the secret key-code handler checkSecretKeyCodes: after it has
  * silenced the music with fn_80246CAC(0.0f) (which scales the saved demo
  * volume into setMusicVolumeSetting) it asks this module to mute its own tracks too by
  * calling it with 1; the retail build ignores the request, like the debug
