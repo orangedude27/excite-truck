@@ -1977,30 +1977,35 @@ void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
 #pragma push
 #pragma use_lmw_stmw off
 void fn_802569DC(void *arg0, int arg1, float scale) {
-    struct Matrix { float m[12]; };
-    struct Vertex { float x,y,z; unsigned int color; float u,v; };
-    extern void *fn_802C86DC(void);
-    extern void fn_802C942C(int);
-    extern void fn_802C8638(void *);
+    struct Matrix {
+        struct { float m[9]; } rot;
+        struct { float v[3]; } pos;
+    };
+    struct Vertex { float x, y, z; unsigned int color; float u, v; };
+    extern void *DrawList_getCurrentMatrix(void);
+    extern void drawFullscreenQuad(int);
+    extern void DrawList_loadMatrix(void *);
     extern float GetWheelTireRadius(int);
     extern void beginCarTintDraw(int, float);
     extern void fn_802ABE50(void);
     extern void fn_802AC070(void);
     extern void DrawList_ResetAndBeginMode2(int);
-    extern void fn_802C8DB8(void *, int, void *, int);
-    extern void fn_802C8D74(void);
+    extern void DrawList_SubmitTriangles(void *, int, void *, int);
+    extern void DrawList_RestoreNormalMode(void);
+    extern void UpdateMenuPreviewDrawState(void *);
     extern double cos(double), sin(double);
     struct Matrix original, adjusted;
-    extern float lbl_80563A04, lbl_80563A10, lbl_80563A8C, lbl_80563A90, lbl_80563A94, lbl_80563A98, lbl_80563A9C;
     struct Vertex vertices[301];
     unsigned short indices[1350];
     char *obj;
-    float outer, inner, factor, step;
     float height;
     int i, j;
-    register unsigned long n;
-    fn_802C942C(-1);
-    original = *(struct Matrix *)fn_802C86DC();
+    drawFullscreenQuad(-1);
+    {
+        struct Matrix *src = (struct Matrix *)DrawList_getCurrentMatrix();
+        original.rot = src->rot;
+        original.pos = src->pos;
+    }
     ((double *)&adjusted)[0] = ((double *)&original)[0];
     ((double *)&adjusted)[1] = ((double *)&original)[1];
     ((double *)&adjusted)[2] = ((double *)&original)[2];
@@ -2008,66 +2013,71 @@ void fn_802569DC(void *arg0, int arg1, float scale) {
     ((unsigned int *)&adjusted)[8] = ((unsigned int *)&original)[8];
     ((double *)((char *)&adjusted + 0x24))[0] = ((double *)((char *)&original + 0x24))[0];
     ((unsigned int *)&adjusted)[11] = ((unsigned int *)&original)[11];
-    adjusted.m[10] *= lbl_80563A10;
+    adjusted.pos.v[1] *= -1.0f;
     obj = *(char **)((char *)arg0 + 8);
     if (*(unsigned char *)obj) {
-        register float old = *(float *)(obj + 0x594);
+        float old = *(float *)(obj + 0x594);
         float y = GetWheelTireRadius(*(int *)(obj + 0x18));
-        adjusted.m[10] += (*(float *)(obj + 0x600) + (*(float *)(obj + 0x5c0) - old)) - y - lbl_80563A90;
+        adjusted.pos.v[1] += (*(float *)(obj + 0x600) + (*(float *)(obj + 0x5c0) - old)) - y - 0.03f;
     }
-    adjusted.m[1] *= lbl_80563A10;
-    adjusted.m[4] *= lbl_80563A10;
-    adjusted.m[7] *= lbl_80563A10;
-    fn_802C8638(&adjusted);
+    adjusted.rot.m[1] *= -1.0f;
+    adjusted.rot.m[4] *= -1.0f;
+    adjusted.rot.m[7] *= -1.0f;
+    DrawList_loadMatrix(&adjusted);
     if (**(unsigned char **)((char *)arg0 + 8)) {
         if (*(unsigned char *)((char *)arg0 + 0x118)) beginCarTintDraw(arg1, scale);
-        fn_8025419C(*(void **)((char *)arg0 + 8));
+        UpdateMenuPreviewDrawState(*(void **)((char *)arg0 + 8));
         if (*(unsigned char *)((char *)arg0 + 0x118)) { fn_802AC070(); fn_802ABE50(); }
     }
-    fn_802C8638(&original);
-    fn_802C942C(0x40ffffff);
+    DrawList_loadMatrix(&original);
+    drawFullscreenQuad(0x40ffffff);
     obj = *(char **)((char *)arg0 + 8);
     if (*(unsigned char *)obj) height = *(float *)(obj + 0x600) - GetWheelTireRadius(*(int *)(obj + 0x18));
-    else height = lbl_80563A04;
+    else height = 0.0f;
     vertices[0].y = height;
-    vertices[0].x = lbl_80563A04;
-    vertices[0].z = lbl_80563A04;
-    vertices[0].u = lbl_80563A04;
-    vertices[0].v = lbl_80563A04;
+    vertices[0].x = 0.0f;
+    vertices[0].z = 0.0f;
+    vertices[0].u = 0.0f;
+    vertices[0].v = 0.0f;
     vertices[0].color = 0x20ffffff;
-    { step = lbl_80563A94; factor = lbl_80563A98; inner = lbl_80563A8C; outer = lbl_80563A9C;
+    {
+        float step = 0.041887902f;
+        for (i = 0; i < 150; i++) {
+            float fi = (float)i;
+            float x = 1.333f * (float)cos(fi * step);
+            float z = 1.333f * (float)sin(fi * step);
+            vertices[1 + i * 2].x = 2.5f * x;
+            vertices[1 + i * 2].y = height;
+            vertices[1 + i * 2].z = 2.5f * z;
+            vertices[1 + i * 2].u = 1.333f * (2.5f * x);
+            vertices[1 + i * 2].v = 1.333f * (2.5f * z);
+            vertices[1 + i * 2].color = 0x20ffffff;
+            vertices[2 + i * 2].x = 5.0f * x;
+            vertices[2 + i * 2].y = height;
+            vertices[2 + i * 2].z = 5.0f * z;
+            vertices[2 + i * 2].u = 1.333f * (5.0f * x);
+            vertices[2 + i * 2].v = 1.333f * (5.0f * z);
+            vertices[2 + i * 2].color = 0x00ffffff;
+        }
+    }
     for (i = 0; i < 150; i++) {
-        float fi = (float)i;
-        register float x = factor * (float)cos(fi * step);
-        register float z = factor * (float)sin(fi * step);
-        float x1 = inner * x;
-        float z1 = inner * z;
-        vertices[1+i*2].x = x1;
-        vertices[1+i*2].y = height;
-        vertices[1+i*2].z = z1;
-        vertices[1+i*2].u = factor * x1;
-        vertices[1+i*2].v = factor * z1;
-        vertices[1+i*2].color = 0x20ffffff;
-        x1 = outer * x;
-        z1 = outer * z;
-        vertices[2+i*2].x = x1;
-        vertices[2+i*2].y = height;
-        vertices[2+i*2].z = z1;
-        vertices[2+i*2].u = factor * x1;
-        vertices[2+i*2].v = factor * z1;
-        vertices[2+i*2].color = 0x00ffffff;
-    }
-    }
-    for (i = 0, n = 1; i < 150; i++, n += 2) {
-        unsigned short *p = &indices[i*9];
-        long b = n + 1, c = b + 1;
-        p[0]=0; p[1]=n; p[2]=c; p[3]=n; p[4]=b;
-        p[5]=c; p[6]=c; p[7]=b; p[8]=b+2;
-        for (j=0; j<9; j++) if (p[j] > 300) p[j] -= 300;
+        int idx = i * 9;
+        indices[idx + 0] = 0;
+        indices[idx + 1] = i * 2 + 1;
+        indices[idx + 2] = i * 2 + 3;
+        indices[idx + 3] = i * 2 + 1;
+        indices[idx + 4] = i * 2 + 2;
+        indices[idx + 5] = i * 2 + 3;
+        indices[idx + 6] = i * 2 + 3;
+        indices[idx + 7] = i * 2 + 2;
+        indices[idx + 8] = i * 2 + 4;
+        for (j = 0; j < 9; j++) {
+            if (indices[idx + j] > 300) indices[idx + j] -= 300;
+        }
     }
     DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0xe8));
-    fn_802C8DB8(vertices, 301, indices, 1350);
-    fn_802C8D74();
+    DrawList_SubmitTriangles(vertices, 301, indices, 1350);
+    DrawList_RestoreNormalMode();
 }
 #pragma pop
 
