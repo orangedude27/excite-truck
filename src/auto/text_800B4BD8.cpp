@@ -19894,7 +19894,7 @@ extern "C" void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
     return homeButton;
 }
 
-extern "C" void *fn_800D0F1C(void *, s32);
+extern "C" void *deleteHbController(void *, s32);
 extern "C" s32 fn_800D67B8(s32, s32);
 /* Resources owned by the home-button controller (deleteHomeButtonController).  This ABI puts
    the first declared virtual at vtable +0x8 with four bytes per slot, so a
@@ -19921,7 +19921,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
  *   +0x298[0x4A]     the second the larger of the two
  *   +0x1FC           a plain buffer, freed without a destructor
  *   +0x1F8           the sound control updateTrigPane() plays through
- *   +0x254[4]        resources released by fn_800D0F1C
+ *   +0x254[4]        resources released by deleteHbController
  *   +0x264           a resource whose vtable pointer sits at +0x1F0; cleared after
  *   +0xA4, +0xA8     two more plain buffers
  *   +0x200           a sub-object embedded in this one, destroyed by fn_800D67B8
@@ -19965,7 +19965,7 @@ class HomeButtonSoundControl { public: virtual void d0(); virtual void d1(); vir
         MEMFreeToAllocator(lbl_80559708, *(void **)(self + 0x1F8));
         resourceSlot = self;
         for (index = 0; index < 4; index++, resourceSlot += 4) {
-            fn_800D0F1C(*(void **)(resourceSlot + 0x254), -1);
+            deleteHbController(*(void **)(resourceSlot + 0x254), -1);
             MEMFreeToAllocator(lbl_80559708, *(void **)(resourceSlot + 0x254));
         }
         ((HomeButtonResource1F0 *)*(void **)(self + 0x264))->deleteThis(-1);
@@ -21215,7 +21215,7 @@ extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
 }
 
 /* Destroy helper: detach the nw4r::snd::SoundHandle at offset 0x20, then optionally free the object. */
-extern "C" void *fn_800D0F1C(void *object, s32 freeMode) {
+extern "C" void *deleteHbController(void *object, s32 freeMode) {
     if (object != 0) {
         s32 soundHandle = (s32)object + 0x20;
         if (soundHandle != 0) {

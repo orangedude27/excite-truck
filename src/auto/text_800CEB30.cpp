@@ -3396,7 +3396,7 @@ extern "C" void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
 extern "C" void *constructHomeButton(void *obj, void *owner);
 
 
-extern "C" void *fn_800D0F1C(void *, s32);
+extern "C" void *deleteHbController(void *, s32);
 extern "C" s32 fn_800D67B8(s32, s32);
 /* Resources owned by the home-button controller (deleteHomeButtonController).  This ABI puts
    the first declared virtual at vtable +0x8 with four bytes per slot, so a
@@ -4564,7 +4564,7 @@ extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
 }
 
 /* Destroy helper: detach the nw4r::snd::SoundHandle at offset 0x20, then optionally free the object. */
-extern "C" void *fn_800D0F1C(void *object, s32 freeMode) {
+extern "C" void *deleteHbController(void *object, s32 freeMode) {
     if (object != 0) {
         s32 soundHandle = (s32)object + 0x20;
         if (soundHandle != 0) {
