@@ -507,7 +507,7 @@ extern char lbl_80333198[];
  * error with the car index; otherwise marks it connected, copies the vehicle's
  * initial value at +0x5B0 into +0x24C, forces the vehicle enable state, and resets
  * driver state. */
-void fn_801939C8(void *driver) {
+void connectAiDriver(void *driver) {
     void *vehicle;
     if (*(unsigned char *)((unsigned char *)driver + 0x2A4)) {
         Abend_Log(lbl_80333198, *(int *)((unsigned char *)driver + 0x290));
@@ -521,7 +521,7 @@ void fn_801939C8(void *driver) {
 }
 
 /* Disconnect this AI driver: clear its connected flag at +0x2A4 and restore the
- * vehicle's value at +0x24 from its saved value at +0x28 (inverse of fn_801939C8). */
+ * vehicle's value at +0x24 from its saved value at +0x28 (inverse of connectAiDriver). */
 void fn_80193A38(void *driver) {
     void *vehicle = *(void **)((unsigned char *)driver + 0x294);
     *(unsigned char *)((unsigned char *)driver + 0x2A4) = 0;
