@@ -6789,18 +6789,18 @@ extern "C" void notifySelectionChanged(void);
 extern "C" void selectNextEnabledItem(void *);
 extern "C" void selectPrevEnabledItem(void *);
 /* Returns a display/color code for entry arg1: special value when disabled (0x41C), highlight when it's the selected entry (0x2CC) and the marker (0x414) matches, otherwise enabled/disabled based on flag at 0x2D0. */
-extern "C" s32 getRowTextColor(void *arg0, s32 arg1) {
-    if (*(u8 *)((u8 *)arg0 + 0x41C) != 0)
+/* ARGB text color for row `row` of a row list: dim 0xE6969696 when the whole list is disabled (+0x41C), gold 0xFFFFD03F for the selected row (+0x2CC) whose highlight marker (+0x414) is 1.0, white for an enabled row and gray 0xFF9F9F9F for a disabled one (+0x2D0 per-row flags). */ extern "C" s32 getRowTextColor(void *list, s32 row) {
+    if (*(u8 *)((u8 *)list + 0x41C) != 0)
         return (s32)0xE6969696;
-    u8 *entry = (u8 *)arg0 + arg1;
-    u8 enabledFlag = entry[0x2D0];
-    s32 result = (s32)0xFF9F9F9F;
-    if (enabledFlag != 0)
-        result = -1;
-    if (arg1 == *(s32 *)*(s32 **)((u8 *)arg0 + 0x2CC) &&
-        oneScalar == *(f32 *)((u8 *)arg0 + 0x414))
-        result = -0x2FC1;
-    return result;
+    u8 *rowStart = (u8 *)list + row;
+    u8 rowEnabled = rowStart[0x2D0];
+    s32 color = (s32)0xFF9F9F9F;
+    if (rowEnabled != 0)
+        color = -1;
+    if (row == *(s32 *)*(s32 **)((u8 *)list + 0x2CC) &&
+        oneScalar == *(f32 *)((u8 *)list + 0x414))
+        color = -0x2FC1;
+    return color;
 }
 
 extern "C" void fn_80223728(void *menu) {
