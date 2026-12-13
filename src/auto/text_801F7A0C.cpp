@@ -368,15 +368,17 @@ extern "C" u32 canSubmitStaticModels(void) { return 1; }
 extern "C" void PSVECCrossProduct(const f32 *, f32 *);
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
 extern const f32 gNegativeOne;
-/* Ensures the 3x3 basis described by the first three vectors has consistent
- * handedness: if (v0 x v1) dot v2 is negative, negates v0. */
+/* Make the packed 3x3 rotation basis in `basis` consistently handed: if
+ * (row0 x row1) . row2 is negative the axes are flipped, so negate row0 to
+ * restore the same orientation. */
 extern "C" void fixBasisHandedness(void *basis) {
+    f32 (*rows)[3] = (f32 (*)[3])basis;
     f32 cross[3];
-    ((void (*)(void *, void *, void *))PSVECCrossProduct)(basis, (u8 *)basis + 0xC, cross);
-    if (PSVECDotProduct(cross, (f32 *)((u8 *)basis + 0x18)) < gZero) {
-        ((f32 *)basis)[0] *= gNegativeOne;
-        ((f32 *)basis)[1] *= gNegativeOne;
-        ((f32 *)basis)[2] *= gNegativeOne;
+    ((void (*)(const f32 *, const f32 *, f32 *))PSVECCrossProduct)(rows[0], rows[1], cross);
+    if (PSVECDotProduct(cross, rows[2]) < gZero) {
+        rows[0][0] *= gNegativeOne;
+        rows[0][1] *= gNegativeOne;
+        rows[0][2] *= gNegativeOne;
     }
 }
 
