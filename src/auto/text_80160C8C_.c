@@ -1341,7 +1341,7 @@ extern s32 saveGameNow(void);
 /* A contest's parameter table (ContestEntry+0x20) seen through the slots the
  * tutorial start needs: 0x0C "has element named X", 0x14 "string value of X",
  * 0x1C "index of X" (both used for the "player_car"/"player_color" entries). */
-struct Obj_80161F10 {
+struct TutorialParamTable {
     virtual void unused0();
     virtual s32 has(const char *);
     virtual void unused2();
@@ -1381,13 +1381,13 @@ __declspec(section ".data") extern char sPlayerColorParamName[];
         ((void (*)(s32, s32))initLeagueEntry)(getInputNibble(), driverIndex);
         driverId = *(s32 **)((char *)getCarDef(driverIndex) + 4);
         vehicleNumber = *(s32 **)((char *)findRecordById((s32)driverId) + 4);
-        if (((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->has(sPlayerCarParamName)) {
+        if (((TutorialParamTable *)*(void **)((char *)contest + 0x20))->has(sPlayerCarParamName)) {
             vehicleNumber = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
-                ((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->set(sPlayerCarParamName), 0) + 4);
+                ((TutorialParamTable *)*(void **)((char *)contest + 0x20))->set(sPlayerCarParamName), 0) + 4);
         }
         overrideValue = *(s32 *)((char *)getCarDef((s32)driverId) + 0x50);
-        if (((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->has(sPlayerColorParamName)) {
-            colorIndex = ((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->index(sPlayerColorParamName);
+        if (((TutorialParamTable *)*(void **)((char *)contest + 0x20))->has(sPlayerColorParamName)) {
+            colorIndex = ((TutorialParamTable *)*(void **)((char *)contest + 0x20))->index(sPlayerColorParamName);
             overrideValue = *(s32 *)((char *)getVehicleByNumber((s32)vehicleNumber) + colorIndex * 4 + 0x64);
         }
         getCurrentIdentSlot();
