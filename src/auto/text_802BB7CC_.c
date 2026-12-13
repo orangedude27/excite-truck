@@ -341,7 +341,7 @@ extern int fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);
 extern int dumpMatMapLayers(void *, int);
-extern int lbl_8055CF20;
+extern int sMatMapFileName;
 extern int lbl_8055CF28;
 #pragma push
 #pragma scheduling invalid_target
@@ -355,7 +355,7 @@ void setupMaterialMapImages(void) {
     isEnabled = (unsigned char)savedState;
     if (isEnabled == 0)
         fn_80128684();
-    dumpMatMapLayers(&lbl_8055CF20, 0);
+    dumpMatMapLayers(&sMatMapFileName, 0);
     dumpMatMapLayers(&lbl_8055CF28, 3);
     isEnabled = (unsigned char)savedState;
     if (isEnabled == 0)
