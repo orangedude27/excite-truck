@@ -14,7 +14,7 @@ extern int fn_802C9C8C(void *);
 extern void fn_802C7ADC(int);
 extern void *getSceneState(void);
 extern void fn_802979A4(void);
-extern void fn_80297AFC(void);
+extern void drawShadowVolumeRecords(void);
 extern void DrawList_EndAlphaOverlay(void);
 extern void Abend_Log(void *, ...);
 
@@ -23,7 +23,7 @@ extern void Abend_Log(void *, ...);
 #define Model_releaseInstance MRModel_ReleaseModel /* mrmodel: drop one model instance */
 #define Mem_freeArray        freeNewArrayBlock  /* free a block operatorNewArray allocated */
 
-/* One entry of the static-shadow list (addStaticShadow appends, fn_80297AFC draws,
+/* One entry of the static-shadow list (addStaticShadow appends, drawShadowVolumeRecords draws,
  * destroyStaticShadows releases): the mrmodel instance made from the caller's model, the
  * group mask and 4x3 matrix (3x3 rotation, then the world position at +0x2C)
  * it is drawn with, and the two floats of the per-frame cull. */
@@ -77,7 +77,7 @@ void drawShadowVolumes(void) {
 #define shadowVolumeFailMessage lbl_803493D8
     if (fn_802C9C8C(shadowVolumeHandle)) {
         fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
-        fn_80297AFC();
+        drawShadowVolumeRecords();
         fn_802979A4();
         DrawList_EndAlphaOverlay();
     } else if (shadowVolumeFailLogged == 0) {
@@ -207,7 +207,7 @@ extern char s_floatEpsilon[];
 extern double __fabs(double);
 #pragma push
 #pragma processor 750
-void fn_80297AFC(void) {
+void drawShadowVolumeRecords(void) {
     typedef struct { int x, y, z; } TmpVec;
     TmpVec cameraPosition;
     void *camera;
