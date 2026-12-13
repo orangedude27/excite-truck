@@ -383,17 +383,20 @@ void releaseCarTextureCache(void) {
 
 #pragma dont_inline reset
 void drawSplitScreenOverlay(void) {
-    /* Run the post-race update sequence when more than one participant is active. */
-    unsigned char previousState;
+    /* Draw the two-player split-screen chrome: temporarily disable view-range culling, draw the
+       center shading bands, and - while at least one racer is still in the race - the divider and
+       the start/finish texts, then the per-racer progress markers, and restore the view ranges. */
+    unsigned char viewRangesWereEnabled;
+
     if (GetRacerCount() > 1) {
-        previousState = setViewRangeEnabled(0);
+        viewRangesWereEnabled = setViewRangeEnabled(0);
         drawSplitScreenCenterBands();
         if (anyRacerRacing() != 0) {
             drawSplitScreenDivider();
             drawSplitScreenStartFinishText();
         }
         drawSplitScreenRacerProgress();
-        setViewRangeEnabled(previousState);
+        setViewRangeEnabled(viewRangesWereEnabled);
     }
 }
 
