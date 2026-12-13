@@ -25,7 +25,7 @@ struct GroupEntry {
 };
 
 /* One entry of the static pickup-type table at sPickupTypeInfoTable: the five types
- * 0..4 followed by a terminator whose type is 6.  fn_80167874 looks a type up
+ * 0..4 followed by a terminator whose type is 6.  getPickupTypeInfo looks a type up
  * in it, fn_801679F0 loads every type's model and measures it, and the
  * placement code counts the pickups it spawns of each type in placedCount. */
 struct PickupTypeInfo {
@@ -227,7 +227,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma dont_inline on
 /* Look up the pickup type info entry for the given type id and return it.
    Logs an error and returns the first entry if the type is not found. */
-s32 *fn_80167874(s32 type) {
+s32 *getPickupTypeInfo(s32 type) {
     s32 *entry;
     s32 entryType;
     for (entry = (s32 *)sPickupTypeInfoTable; (entryType = *entry) != 6; entry += 8) {
@@ -1114,7 +1114,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 sel = type;
             rec = &arg2->records[arg2->recordCount++];
             rec->obj = 0;
-            rec->obj = (DummyRecordObj *)fn_80167874(sel);
+            rec->obj = (DummyRecordObj *)getPickupTypeInfo(sel);
             rec->x = p.x;
             rec->y = zero;
             rec->z = p.y;
@@ -1126,7 +1126,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             }
             rec->flag = 0;
             fn_801EA1E0(&rec->y, 1, rec->x, rec->z);
-            (*(s32 *)((u8 *)fn_80167874(sel) + 0x1C))++;
+            (*(s32 *)((u8 *)getPickupTypeInfo(sel) + 0x1C))++;
             if (arg2->flag1E158 != 0) {
                 entry = &arg2->entries[arg2->entryCount - 1];
                 entry->recordCount += 1;
@@ -1272,7 +1272,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 s32 selVal = selector(j, i, innerCount, outerCount);
                 DummyRecord *rec = &arg2->records[arg2->recordCount++];
                 rec->obj = 0;
-                rec->obj = (DummyRecordObj *)fn_80167874(selVal);
+                rec->obj = (DummyRecordObj *)getPickupTypeInfo(selVal);
                 rec->x = p.x;
                 rec->y = 0.0f;
                 rec->z = p.y;
@@ -1284,7 +1284,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
                 }
                 rec->flag = 0;
                 fn_801EA1E0(&rec->y, 1, rec->x, rec->z);
-                (*(s32 *)((u8 *)fn_80167874(selVal) + 0x1C))++;
+                (*(s32 *)((u8 *)getPickupTypeInfo(selVal) + 0x1C))++;
                 if (arg2->flag1E158 != 0) {
                     s32 lastIdx = arg2->entryCount - 1;
                     (*(s32 *)((u8 *)arg2->entries + lastIdx * 0x20 + 0x18))++;
@@ -1446,7 +1446,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
     for (; placementIndex < *placements; placementIndex++) {
         register DummyRecord *pickup = &manager->records[manager->recordCount++];
         pickup->obj = 0;
-        pickup->obj = (DummyRecordObj *)fn_80167874(pickupType);
+        pickup->obj = (DummyRecordObj *)getPickupTypeInfo(pickupType);
         pickup->x = placement[2];
         pickup->y = zero;
         pickup->z = placement[3];
@@ -1458,7 +1458,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
         }
         pickup->flag = 0;
         fn_801EA1E0(&pickup->y, 1, pickup->x, pickup->z);
-        (*(s32 *)((u8 *)fn_80167874(pickupType) + 0x1C))++;
+        (*(s32 *)((u8 *)getPickupTypeInfo(pickupType) + 0x1C))++;
 
         if (manager->flag1E158 != 0) {
             group = &manager->entries[manager->entryCount - 1];
@@ -1547,7 +1547,7 @@ extern "C" s32 placePoopGroup(void *unused, DummyArg1 *table, DummyManager *mana
         DummyRecord *pickup = &manager->records[manager->recordCount++];
         f32 sum;
         pickup->obj = 0;
-        pickup->obj = (DummyRecordObj *)fn_80167874(1); /* the coin pickup type */
+        pickup->obj = (DummyRecordObj *)getPickupTypeInfo(1); /* the coin pickup type */
         pickup->x = loc.x;
         pickup->y = zero;
         pickup->z = loc.y;
@@ -1558,7 +1558,7 @@ extern "C" s32 placePoopGroup(void *unused, DummyArg1 *table, DummyManager *mana
         pickup->flag = 0;
         fn_801EA1E0(&pickup->y, 1, pickup->x, pickup->z);
         /* count the placed pickup on the type info */
-        *(s32 *)((u8 *)fn_80167874(1) + 0x1C) += 1;
+        *(s32 *)((u8 *)getPickupTypeInfo(1) + 0x1C) += 1;
 
         if (manager->flag1E158 != 0) {
             /* still the group opened above: one more record in it */
