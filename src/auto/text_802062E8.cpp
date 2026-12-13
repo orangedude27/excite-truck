@@ -738,7 +738,7 @@ extern "C" void fn_80206C70(void *object) {
 
 #pragma push
 #pragma processor 750
-extern "C" float fn_80206CD0(void* arg0, float arg1) {
+extern "C" float Sound3D_distanceScale(void* arg0, float arg1) {
     /* Returns arg1 clamped by (vector magnitude minus max(0, 0.75*z)): computes
      * arg1 / max(arg1, |arg0| - max(0, 0.75 * arg0.z)). */
     float minOffset = lbl_805631FC;
@@ -799,7 +799,7 @@ extern "C" void fn_80206D3C(void *self, void *list, int count)
         float value = *((float *) (p + 8));
         p[0x64] = 1;
         value = (value < threshold) ? (value) : (threshold);
-        float scaled = (0, value * fn_80206CD0(vec, *((float *) (p + 0x6C))));
+        float scaled = (0, value * Sound3D_distanceScale(vec, *((float *) (p + 0x6C))));
         *((float *) (p + 0x68)) = ((*((float *) (p + 0x68))) > scaled) ? (*((float *) (p + 0x68))) : (scaled);
       }
     }
