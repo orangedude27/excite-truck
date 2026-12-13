@@ -100,7 +100,7 @@ void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 }
 #pragma pop
 /* Increase *value toward 1.0 over time (by delta/0.35 per frame while delta > 0), clamping at 1.0. */
-void fn_80013C98(f32 *value) {
+void fadeInLapInfoHudValue(f32 *value) {
     f32 step;
     if (readFrameTime() > lbl_80560360) {
         step = readFrameTime() / gFadeDuration;
@@ -691,7 +691,7 @@ s32 fn_80014AE4(void) {
     return result;
 }
 
-extern void fn_80013C98(f32 *);
+extern void fadeInLapInfoHudValue(f32 *);
 extern void fadeOutValue(f32 *);
 extern void buildLapInfoHudLine(void *);
 extern void buildTimedLapHudLine(void *);
@@ -735,7 +735,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
             if (obj->value > lbl_80560360) fadeOutValue(&obj->value);
             buildTimedLapHudLine(obj);
         } else {
-            fn_80013C98(&obj->value);
+            fadeInLapInfoHudValue(&obj->value);
             buildTimedLapHudLine(obj);
             if (lbl_80560368 == obj->value) obj->state = 0;
         }
@@ -744,7 +744,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
             if (obj->value > lbl_80560360) fadeOutValue(&obj->value);
             buildLapInfoHudLine(obj);
         } else {
-            fn_80013C98(&obj->value);
+            fadeInLapInfoHudValue(&obj->value);
             buildLapInfoHudLine(obj);
             if (lbl_80560368 == obj->value) obj->state = 0;
         }
