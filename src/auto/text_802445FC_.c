@@ -138,7 +138,7 @@ void fn_802447C4(void *fadeState) {
         requestFadeResult(fade, 0);
     }
 }
-void drawFadeInOverlay(void *fadeState) {
+/* Redraw the tips overlay, then draw a black full-screen quad whose alpha ramps from opaque down to clear over (duration - 50) ms, revealing the scene. +0x20 is the fade start time and +0x24 the duration, both in ms. */ void drawFadeInOverlay(void *fade) {
     /* Redraw the tips overlay, then draw a black full-screen quad whose alpha
      * ramps from opaque down to clear over (duration - 50) ms, revealing the
      * scene. +0x20 is the fade start time and +0x24 the duration, both in ms. */
@@ -147,9 +147,9 @@ void drawFadeInOverlay(void *fadeState) {
     int alpha;
     unsigned char result;
     fn_80021680();
-    elapsedMs = KERNEL_GetTimeMs() - *(int *)((char *)fadeState + 0x20);
+    elapsedMs = KERNEL_GetTimeMs() - *(int *)((char *)fade + 0x20);
     scaled = (elapsedMs << 8) - elapsedMs;
-    alpha = 0xFF - scaled / (*(int *)((char *)fadeState + 0x24) - 0x32);
+    alpha = 0xFF - scaled / (*(int *)((char *)fade + 0x24) - 0x32);
     result = alpha & ((-alpha & ~alpha) >> 31);
     if (result != 0) drawFullscreenQuad(result << 24);
 }
