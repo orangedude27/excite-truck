@@ -4346,17 +4346,6 @@ extern "C" void drawTextBox(void *self) {
 
 #pragma pop
 
-extern "C" void fn_8021EFE0(void *self, s32 x, s32 y) {
-    /* Set the text caret index (at +0x250) to the character position nearest the given point,
-     * computed relative to this object's position, and mark it dirty if it is active. */
-    s32 dx = x - *(s32 *)((u8 *)self + 4);
-    s32 dy = y - *(s32 *)((u8 *)self + 8);
-    *(s32 *)((u8 *)self + 0x250) = ((s32 (*)(s32, s32, s32, s32))findClosestCharIndex)(
-        *(s32 *)((u8 *)self + 0xA58), *(s32 *)((u8 *)self + 0xA54), dx, dy);
-    if (*(u8 *)((u8 *)self + 0x1A) != 0)
-        *(u8 *)((u8 *)self + 0x234) = 1;
-}
-
 /* The text-edit widget this unit's key handlers work on (its members sit in
    the object's own tail; the widget base class ends around 0x234).  Only the
    fields the key handler touches are named. */
@@ -4373,6 +4362,17 @@ typedef struct TextField {
     char pad254[0xA54 - 0x254];
     char *text;   /* 0xA54 the editable string (0xA58 font, 0xA5C ibeam.img) */
 } TextField;
+
+extern "C" void fn_8021EFE0(void *self, s32 x, s32 y) {
+    /* Set the text caret index (at +0x250) to the character position nearest the given point,
+     * computed relative to this object's position, and mark it dirty if it is active. */
+    s32 dx = x - *(s32 *)((u8 *)self + 4);
+    s32 dy = y - *(s32 *)((u8 *)self + 8);
+    *(s32 *)((u8 *)self + 0x250) = ((s32 (*)(s32, s32, s32, s32))findClosestCharIndex)(
+        *(s32 *)((u8 *)self + 0xA58), *(s32 *)((u8 *)self + 0xA54), dx, dy);
+    if (*(u8 *)((u8 *)self + 0x1A) != 0)
+        *(u8 *)((u8 *)self + 0x234) = 1;
+}
 
 /* Mark a text widget dirty when it is active, then forward a dispatch call
  * (code 0) through the widget's virtual table. */
