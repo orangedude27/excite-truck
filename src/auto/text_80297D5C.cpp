@@ -1401,30 +1401,30 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
  *   +0x3C int       vehicle index this shadow follows, -1 when free
  *   +0x40 int       the shadow-pool (gTexPatternSlots) slot it holds, -1 when none
  * Initialize a 0x44-byte transform/state block to identity-like floats and invalid indices (-1). */
-extern "C" void initVehicleShadowState(void* state) {
+/* Reset a vehicle shadow record: identity orientation, zero translation and anchor point, and free-vehicle / no-pool-slot markers (-1). */ extern "C" void initVehicleShadowState(void* shadow) {
     float zero = zeroConstantFloat;
     float one = onePointZero;
     volatile float scratch[3];
-    *(volatile float *)((char *)state + 4) = zero;
-    *(volatile float *)((char *)state + 0) = one;
-    *(volatile float *)((char *)state + 8) = zero;
-    *(volatile float *)((char *)state + 0xC) = zero;
-    *(volatile float *)((char *)state + 0x10) = one;
-    *(volatile float *)((char *)state + 0x14) = zero;
-    *(volatile float *)((char *)state + 0x18) = zero;
-    *(volatile float *)((char *)state + 0x1C) = zero;
-    *(volatile float *)((char *)state + 0x20) = one;
-    *(volatile float *)((char *)state + 0x24) = zero;
-    *(volatile float *)((char *)state + 0x28) = zero;
-    *(volatile float *)((char *)state + 0x2C) = zero;
+    *(volatile float *)((char *)shadow + 4) = zero;
+    *(volatile float *)((char *)shadow + 0) = one;
+    *(volatile float *)((char *)shadow + 8) = zero;
+    *(volatile float *)((char *)shadow + 0xC) = zero;
+    *(volatile float *)((char *)shadow + 0x10) = one;
+    *(volatile float *)((char *)shadow + 0x14) = zero;
+    *(volatile float *)((char *)shadow + 0x18) = zero;
+    *(volatile float *)((char *)shadow + 0x1C) = zero;
+    *(volatile float *)((char *)shadow + 0x20) = one;
+    *(volatile float *)((char *)shadow + 0x24) = zero;
+    *(volatile float *)((char *)shadow + 0x28) = zero;
+    *(volatile float *)((char *)shadow + 0x2C) = zero;
     scratch[0] = zero;
     scratch[1] = zero;
     scratch[2] = zero;
-    *(volatile float *)((char *)state + 0x30) = zero;
-    *(volatile float *)((char *)state + 0x34) = zero;
-    *(volatile float *)((char *)state + 0x38) = zero;
-    *(volatile int *)((char *)state + 0x3C) = -1;
-    *(volatile int *)((char *)state + 0x40) = -1;
+    *(volatile float *)((char *)shadow + 0x30) = zero;
+    *(volatile float *)((char *)shadow + 0x34) = zero;
+    *(volatile float *)((char *)shadow + 0x38) = zero;
+    *(volatile int *)((char *)shadow + 0x3C) = -1;
+    *(volatile int *)((char *)shadow + 0x40) = -1;
 }
 
 extern "C" int carPoseDiverged(void*, void*);
