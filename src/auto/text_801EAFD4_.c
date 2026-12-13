@@ -503,7 +503,7 @@ void dispatchSceneNodes(s32 node) {
 
 extern s32 fn_801EB96C(s32 *, s32);
 /* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
-void fn_801EB854(void) {
+void cacheEBValues(void) {
 #define descriptorTable lbl_802F9A08
 #define cachedValues lbl_804885E8
     s32 *descriptor = descriptorTable;
@@ -601,7 +601,7 @@ extern "C" void fn_801EB9A4(s32 *arg0) {
         goto bad_resource;
 
     fn_801EB128();
-    fn_801EB854();
+    cacheEBValues();
     if (hasExtraSetup != 0) {
         fn_801EB634(gEBContext, (s32)gEBContext);
         fixupDisplayList(*gEBContext, (s32)gEBContext);
