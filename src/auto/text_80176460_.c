@@ -78,7 +78,7 @@ extern void fn_801B235C(void);
 void stepPhysicsStateMachine(void);
 void Abend_Panic(const char *, ...);
 s32 fn_8017ED00(f32);
-void fn_80177138(void);
+void startRaceRestartFadeOut(void);
 extern void completeRaceRestartFadeOut(void);
 extern s32 MemStreamPtr_tell(s32);
 extern s32 MemStream_destroy(s32);
@@ -337,7 +337,7 @@ void fn_8017677C(void) {
 /* Public entry point for the physics fade-in: tail-call the shared fade setup
  * that arms the fade-in callback (completeRaceRestartFadeOut). */
 void fn_80176858(void) {
-    fn_80177138();
+    startRaceRestartFadeOut();
 }
 
 #pragma push
@@ -505,7 +505,7 @@ void startSceneChangeFadeOut(void) {
     Sound_start();
 }
 
-void fn_80177138(void) {
+void startRaceRestartFadeOut(void) {
     /* Configure fade state for callback completeRaceRestartFadeOut (mode 2, type 7, timing from gFrameCount). */
     *(void **)(lbl_80430558 + 0x10) = completeRaceRestartFadeOut;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
