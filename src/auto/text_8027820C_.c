@@ -324,7 +324,7 @@ void fn_8027847C(void *arg0) {
 
 #pragma pop
 /* Copies a movie name into the pending buffer, or reports if recording is active. */
-void fn_80278778(char *name) {
+void queueMoviePlayback(char *name) {
     int remaining;
     char *dst;
     if ((unsigned char)lbl_8055F5B8 != 0) {

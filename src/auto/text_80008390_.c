@@ -137,7 +137,7 @@ extern float lbl_805601E4;
 extern void fn_802782C4(void);
 extern void fn_80278318(void);
 extern int fn_80278358(void);
-extern void fn_80278778(char *);
+extern void queueMoviePlayback(char *);
 extern void fn_802787E4(void);
 extern void fn_8027888C(int);
 extern void fn_80278894(int);
@@ -674,7 +674,7 @@ void fn_80008F98(void)
           int v = lbl_8055D398;
           lbl_8055D398 = v + 1;
           sprintf(buf, lbl_805589FC, v);
-          fn_80278778(buf);
+          queueMoviePlayback(buf);
           Abend_Log((void *) (p27 + 0x218), buf);
         }
         else
