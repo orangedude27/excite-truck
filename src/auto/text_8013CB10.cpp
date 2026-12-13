@@ -774,9 +774,9 @@ extern "C" u32 fn_8013D148(u8 *arg0, f32 arg1) {
     #undef itemBase
 }
 
-extern "C" u32 getZoneEffectColor(u32 arg0) {
+/* Return the effect color for a zone index: gZoneEffectColors[zoneIndex % 6]. */ extern "C" u32 getZoneEffectColor(u32 zoneIndex) {
     /* Return one of six constant values selected by the given index (modulo 6). */
-    u32 index = arg0 % 6;
+    u32 index = zoneIndex % 6;
     s32 values[6];
     s32 *src = gZoneEffectColors;
     values[0] = *src++;
