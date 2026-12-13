@@ -19,5 +19,5 @@ void fn_8017EB0C(void)
   *((volatile int *) (&lbl_804348C0[4])) = 0;
   *((volatile int *) (&lbl_8055E4A0)) = 0xFFFF0000;
   *((volatile int *) (&lbl_8055E4A4)) = 0xFFFF0000;
-  *((volatile int *) (&lbl_8055E4A8)) = 0x7F000000 & 0xFFu;
+  *((volatile int *) (&lbl_8055E4A8)) = 0x7F000000;
 }
