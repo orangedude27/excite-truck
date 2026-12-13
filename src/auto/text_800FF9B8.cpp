@@ -50,11 +50,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8(void *self, 
 /* Construct a WaveSound: initialize its BasicSound base, set vtable lbl_803275EC,
  * construct the embedded WsdPlayer at +0xD8, store the owner/player pointer at +0x1B0,
  * and clear the field at +0x1AC. */
-extern "C" void *constructWaveSound(void *sound, int owner) {
+/* Construct a nw4hbm::snd::detail::WaveSound: initialize the BasicSound base, install the WaveSound vtable, construct the embedded WsdPlayer at +0xD8, and store the owning instance manager (+0x1B0) with the field at +0x1AC cleared. */ extern "C" void *constructWaveSound(void *sound, int instanceManager) {
     __ct__Q44nw4r3snd6detail10BasicSoundFv(sound);
     *(void **)sound = lbl_803275EC;
     __ct__Q46nw4hbm3snd6detail9WsdPlayerFv((char *)sound + 0xD8, lbl_803275EC);
-    *(int *)((char *)sound + 0x1B0) = owner;
+    *(int *)((char *)sound + 0x1B0) = instanceManager;
     *(int *)((char *)sound + 0x1AC) = 0;
     return sound;
 }
