@@ -474,7 +474,7 @@ extern u8 lbl_802EEB60[];
 extern u8 lbl_802EEC40[];
 extern u8 fn_8009504C(u16, u8 *);
 extern u8 lbl_803C3740[];
-extern void fn_800826D4(void);
+
 extern void fn_800833E8(void *);
 extern void fn_800833F4(void *);
 extern u8 lbl_802EEBD8[];
