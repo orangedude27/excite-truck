@@ -6819,7 +6819,7 @@ extern "C" void fn_80223728(void *menu) {
 extern "C" void notifySelectionChanged(void) {
 }
 
-extern "C" s32 fn_80223760(void *arg0, s32 arg1) {
+extern "C" s32 rowListOnCursorKey(void *arg0, s32 arg1) {
     /* Handles left/right key input for this menu item unless it is disabled;
        returns 1 if the key was handled. */
     if (*(u8 *)((u8 *)arg0 + 0x41C) != 0)
@@ -6986,7 +6986,7 @@ extern "C" void fn_80223A58(MenuSoundList *list) {
 /* Always-true stub of the menu-list class family implemented here: reports 1
  * ("yes" / "message handled") without looking at the object or its arguments.
  * The base version of the same hook answers 0 (baseWidgetOnMessage) and the working
- * overrides are fn_80223760 (cursor keys) and soundListOnMessage.  It is not one of
+ * overrides are rowListOnCursorKey (cursor keys) and soundListOnMessage.  It is not one of
  * the first 24 slots of the sibling vtables sImageWidgetVtable, lbl_8033E458 or
  * sTextWidgetVtable, so it overrides a later slot or is used as a plain callback. */
 extern "C" u32 fn_80223AAC(void) { return 1; }
