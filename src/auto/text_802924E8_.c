@@ -106,7 +106,7 @@ void fn_8029261C(void) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Calls virtual method 1 on the object stored in each 0x18-byte entry of the global object list. */
-extern "C" void fn_80292628(void) {
+extern "C" void resetAllChunkSystems(void) {
     class EntryObject {
     public:
         virtual void v0();
