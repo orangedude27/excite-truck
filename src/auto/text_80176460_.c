@@ -798,15 +798,17 @@ void fn_80176BA8(void) {
 
 #pragma push
 #pragma processor 750
+/* Clamp this frame's elapsed time to [0.01, 0.25] seconds and feed it to the
+ * driver-control update. */
 void updatePhysDriver(void) {
     f32 now = sCurrentGameTime;
-    f32 delta = now - sPrevPhysFrameTime;
-    f32 upper = kMaxPhysFrameDelta;
-    f32 lower;
-    upper = upper < delta ? upper : delta;
-    lower = kMinPhysFrameDelta;
-    lower = lower > upper ? lower : upper;
-    updateDriverControls(lower);
+    f32 frameDelta = now - sPrevPhysFrameTime;
+    f32 clamped = kMaxPhysFrameDelta;
+    f32 dt;
+    clamped = clamped < frameDelta ? clamped : frameDelta;
+    dt = kMinPhysFrameDelta;
+    dt = dt > clamped ? dt : clamped;
+    updateDriverControls(dt);
     sPrevPhysFrameTime = now;
 }
 #pragma pop
