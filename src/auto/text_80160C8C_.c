@@ -2057,7 +2057,7 @@ done:
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" s32 isChallengeOver(const void *subTask) {
+/* Virtual isOver: cleared challenges are over once the finish-delay timer passes; otherwise the state flag at +8 decides. */ extern "C" s32 isChallengeOver(const void *subTask) {
     /* A cleared challenge draws results once its finish-delay timer passes:
      * isCompleted() (vtable+0x28) is the cleared flag, +0x5B4 counts up each
      * frame and is compared with the +0x5B8 delay threshold; otherwise the
