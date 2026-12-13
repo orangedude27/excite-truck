@@ -9,7 +9,7 @@ extern short lbl_8055FE9A;
 extern short lbl_8055FE9C;
 extern int lbl_804DB480[];
 extern int lbl_804DB474[];
-extern void fn_802DD4A0(void);
+extern void destroyCpuLightBillboardBatch(void);
 #include <types.h>
 #include <macros.h>
 void fn_802DD430(void);
@@ -19,7 +19,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED5DC = fn_802DD430;
 void fn_802DD430(void) {
     /* Static initializer: register a destructor for lbl_8055FE90, initialize the
      * global object lbl_804DB480 (self pointer +12, capacity 10, count 0) and
-     * register its destructor fn_802DD4A0. */
+     * register its destructor destroyCpuLightBillboardBatch. */
     fn_8000D838(&lbl_8055FE90);
     lbl_8055FE98 = 0x100;
     lbl_8055FE9A = 0x405;
@@ -27,6 +27,6 @@ void fn_802DD430(void) {
     *(void **)&lbl_804DB480 = (char *)&lbl_804DB480 + 12;
     lbl_804DB480[2] = 0xA;
     lbl_804DB480[1] = 0;
-    ((void (*)(void *, void *, void *))__register_global_object)(&lbl_804DB480, &fn_802DD4A0, &lbl_804DB474);
+    ((void (*)(void *, void *, void *))__register_global_object)(&lbl_804DB480, &destroyCpuLightBillboardBatch, &lbl_804DB474);
 }
 #pragma pop

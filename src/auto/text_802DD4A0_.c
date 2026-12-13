@@ -12,7 +12,7 @@ extern void *cachedBlurTexture;
 extern float splitRegionTable[];
 /* Scalar deleting-style helper: zero the first three fields when non-null,
  * then free storage via fn_80128668 (operator delete, mode 3) if deletingFlag > 0. */
-void *fn_802DD4A0(void *object, int deletingFlag) {
+void *destroyCpuLightBillboardBatch(void *object, int deletingFlag) {
     void *result = object;
     if (object != (void *)0) {
         if ((object != (void *)0) && (object != (void *)0)) {
