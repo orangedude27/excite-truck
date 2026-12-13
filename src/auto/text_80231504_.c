@@ -1827,9 +1827,8 @@ void queueTextDraw(s32 text, s32 fontSet, s32 color, s32 fontId, f32 x, f32 y, f
 }
 #pragma dont_inline off
 #pragma pop
-/* Returns the total number of characters in all queued string entries
- * (each entry is 0x58 bytes, string at offset 0; count at lbl_8055F058+4,
- * entries base at lbl_8055F06C). */
+/* Total number of characters in all queued text draw entries (each entry holds its
+ * string at offset 0 and is TEXTQ_STRIDE bytes apart). */
 s32 getQueuedTextTotalLength(void) {
     char *entryString;
     s32 entryCount;
@@ -1837,11 +1836,11 @@ s32 getQueuedTextTotalLength(void) {
     s32 i;
     totalChars = 0;
     i = 0;
-    entryString = (char *)lbl_8055F06C;
-    entryCount = *(s32 *)((u8 *)&lbl_8055F058 + 4);
+    entryString = (char *)gTextQueue;
+    entryCount = *(s32 *)((u8 *)&gActiveFont + 4);
     for (; i < entryCount; i++) {
         totalChars += strlen(entryString);
-        entryString += 0x58;
+        entryString += TEXTQ_STRIDE;
     }
     return totalChars;
 }
