@@ -4,7 +4,7 @@
 // (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
 // (fn_80007FF0), getEventId (findEventIdByName), fn_800080D8,
-// fn_800080E8, fn_80008158,
+// findRaceEventIndex, fn_80008158,
 // getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
 // clearContestRef (fn_8000822C), initContestRef (fn_8000824C).
 #include <types.h>
@@ -194,7 +194,7 @@ u32 fn_800080D8(void) {
 
 #pragma dont_inline on
 /* Returns the index of the named entry in the gRaceEvents table, or -1 if not found. */
-s32 fn_800080E8(arg0)
+s32 findRaceEventIndex(arg0)
 const char* arg0;
 {
     s32 i = 0;
@@ -229,13 +229,13 @@ done:
 
 /* Returns the display-string field (offset 4) of the race-event table entry selected by the caller's name lookup. */
 const char* getEventDisplayName(void) {
-    return *(const char**)((u8*)&gRaceEvents + fn_800080E8() * 0xC + 4);
+    return *(const char**)((u8*)&gRaceEvents + findRaceEventIndex() * 0xC + 4);
 }
 
 /* Returns the "environ" field (offset 8) of the race-event table entry whose name
- * matches; the caller's name argument is forwarded in r3 to the lookup fn_800080E8. */
+ * matches; the caller's name argument is forwarded in r3 to the lookup findRaceEventIndex. */
 s32 getEventEnvironName(void) {
-    return *(s32 *)((u8 *)&gRaceEvents + fn_800080E8() * 0xC + 8);
+    return *(s32 *)((u8 *)&gRaceEvents + findRaceEventIndex() * 0xC + 8);
 }
 
 s32 fn_800081F0(void *arg0) {

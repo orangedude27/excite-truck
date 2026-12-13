@@ -283,7 +283,7 @@ extern "C" char *strstr(const char *, const char *);
 extern void fn_8022D0D8(void *arg0, int arg1);
 extern void appendSuffixToStringList(void *arg0, int arg1, int arg2);
 extern int fn_80137C54(int arg0);
-extern int fn_800080E8(void *arg0);
+extern int findRaceEventIndex(void *arg0);
 extern int fn_8013C9A4(void);
 extern int findChassisClassType(int arg0);
 extern void fn_800135AC(char *arg0, void *arg1, char *arg2);
@@ -376,7 +376,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
     goto copy_dec;
   }
   copy_done:
-  if (fn_800080E8(obj + 8) == (-1))
+  if (findRaceEventIndex(obj + 8) == (-1))
   {
     Abend_Panic(base + 0x168, a3, obj + 8);
   }
