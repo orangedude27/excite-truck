@@ -3902,7 +3902,7 @@ extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* bonus) {
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
 extern "C" u32 fn_8015D498(void) { return 1; }
 
-extern "C" f32 fn_8015D4A0(Unk801577F0* arg0, s32 index) {
+extern "C" f32 getRecordValue(Unk801577F0* arg0, s32 index) {
     /* Return the float at offset 0x10 of the index-th 0x38-byte entry, or 0.0 if below the bound from slot 19. */
     class LocalVtable {
     public:
