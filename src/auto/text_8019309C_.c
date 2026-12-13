@@ -1418,7 +1418,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
 #pragma cplusplus reset
 extern float lbl_8055A488, lbl_8056215C;
 extern float PSVECDotProduct(const void *, const void *);
-extern void fn_8013B744(int);
+extern void getAiSpeedFactor(int);
 /* `axis` dotted with the vector from `origin` to `point`: the difference of the
  * two points is built on the stack and handed to PSVECDotProduct, which leaves
  * the product in f1 -- the caller reads it there, so this stays void-returning. */
@@ -1437,7 +1437,7 @@ void fn_80194FC4(void) {
 
 /* Fetch the per-car scale for this driver's car index (+0x290); the float result is left in f1 for callers, which cast this to Fn94FC8. */
 void fn_80194FC8(void *driver) {
-    fn_8013B744(*(int *)((unsigned char *)driver + 0x290));
+    getAiSpeedFactor(*(int *)((unsigned char *)driver + 0x290));
 }
 
 #pragma cplusplus on

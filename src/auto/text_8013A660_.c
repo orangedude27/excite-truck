@@ -544,7 +544,7 @@ void getStageTableRow(int *arg0, float *arg1, int arg2) {
 }
 
 #pragma dont_inline on
-float fn_8013B744(int index) {
+float getAiSpeedFactor(int index) {
     /* Return a per-index scale: if lbl_8055E161 is set, compute 1.0 - 0.01*index, otherwise read the table entry's value and scale it. */
     float value;
     if ((unsigned char)lbl_8055E161 != 0) {
