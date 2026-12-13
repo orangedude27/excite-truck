@@ -46,7 +46,7 @@ extern s32 lbl_8034EEB8[0x100];
 extern void resetHudOverlays(void);
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 hudFrameTickMs;
-extern f32 lbl_8055D34C;
+extern f32 hudFrameDeltaSeconds;
 extern void updateHudFrameDelta(void);
 extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
@@ -426,7 +426,7 @@ extern "C" void drawPaTimingHint(void) {
     }
 }
 /* Hud_UpdateFrameDelta: sample the frame timer, compute delta seconds since the
- * last HUD tick (clamped to >= 0), store it in lbl_8055D34C, and save the
+ * last HUD tick (clamped to >= 0), store it in hudFrameDeltaSeconds, and save the
  * current tick in hudFrameTickMs. lbl_80560124 is 1000.0f (ticks-per-second). */
 void updateHudFrameDelta(void) {
     f32 deltaSeconds;
@@ -437,7 +437,7 @@ void updateHudFrameDelta(void) {
     clampedDeltaSeconds = lbl_8056011C;
     deltaSeconds = (f32)(currentTickMs - hudFrameTickMs) / lbl_80560124;
     clampedDeltaSeconds = (clampedDeltaSeconds > deltaSeconds) ? clampedDeltaSeconds : deltaSeconds;
-    lbl_8055D34C = clampedDeltaSeconds;
+    hudFrameDeltaSeconds = clampedDeltaSeconds;
     hudFrameTickMs = currentTickMs;
 }
 
