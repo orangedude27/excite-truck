@@ -13,14 +13,14 @@ extern void fn_8001BA68(void);
 #define noopVecCtor fn_8001BA68      /* no-op ctor for 0xC-byte vec elements */
 
 #pragma scheduling invalid_target
-/* Initializes subsystem state: links gBoneLightDtorRecord into the list managed by
- * fn_8000D838, then constructs the fixed-size element arrays at gBoneMatrixTable
- * (0x30-byte elements, 0x16 entries) and cpuLightParams (0xC-byte elements,
- * 0x51 entries) using fn_8002F53C with their respective callbacks. */
+/* .ctors initializer for the bone/light tables: register the module's static
+   dtor record, then construct gBoneMatrixTable (0x30-byte matrix elements,
+   0x16 entries) and cpuLightParams (0xC-byte vec elements, 0x51 entries)
+   with no-op element constructors. */
 void initBoneAndLightTables(void) {
-    fn_8000D838(&gBoneLightDtorRecord);
-    fn_8002F53C(gBoneMatrixTable, fn_80144DC8, 0, 0x30, 0x16);
-    fn_8002F53C(cpuLightParams, fn_8001BA68, 0, 0xC, 0x51);
+    pushStaticDtorRecord(&gBoneLightDtorRecord);
+    constructArrayElements(gBoneMatrixTable, noopMatrixCtor, 0, 0x30, 0x16);
+    constructArrayElements(cpuLightParams, noopVecCtor, 0, 0xC, 0x51);
 }
 #pragma scheduling on
 
