@@ -515,17 +515,17 @@ void *fn_80287C30(void *arg0) {
     return arg0;
 }
 /* If the object is non-null, release its owned resource handle at offset 0, clear it, and optionally free the object when arg1 > 0. */
-void *destroyCarEffectEntry(void *object, s32 shouldFree) {
-    if (object != 0) {
-        if (*(s32 *)object != 0) {
-            releaseValueFile(*(s32 *)object);
-            *(s32 *)object = 0;
+/* Car-effect-table entry destructor: release the entry's parsed effect-file table (offset 0), clear it, and delete the entry when freeEntry > 0. */ void *destroyCarEffectEntry(void *entry, s32 freeEntry) {
+    if (entry != 0) {
+        if (*(s32 *)entry != 0) {
+            releaseValueFile(*(s32 *)entry);
+            *(s32 *)entry = 0;
         }
-        if (shouldFree > 0) {
-            fn_80128668(object);
+        if (freeEntry > 0) {
+            fn_80128668(entry);
         }
     }
-    return object;
+    return entry;
 }
 
 #pragma dont_inline on
