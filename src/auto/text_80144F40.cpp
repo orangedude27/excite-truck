@@ -1999,7 +1999,7 @@ extern "C" void fn_801478E0(void *widget, s32 unused, s32 resource, s32 flags) {
 #pragma pop
 #pragma dont_inline on
 #pragma push
-extern "C" void hudDrawWidgetArt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Resolve an art set via the owner's vtable (slot 4, key artSetIndex) and, if both the entry and the set are non-null, draw the widget art with drawArtEntry. */ extern "C" void hudDrawWidgetArt(void *owner, s32 artEntry, s32 artSetIndex, s32 pictureIndex) {
     /* Look up an object via arg0's vtable (slot f(arg2)); if arg1 and the result are non-null, forward them to drawArtEntry. */
     class V {
     public:
@@ -2009,9 +2009,9 @@ extern "C" void hudDrawWidgetArt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         virtual void d();
         virtual s32 f(s32);
     };
-    s32 result = ((V *)arg0)->f(arg2);
-    if (arg1 != 0 && result != 0)
-        drawArtEntry((void *)arg1, (void *)result, (u32)arg3);
+    s32 artSet = ((V *)owner)->f(artSetIndex);
+    if (artEntry != 0 && artSet != 0)
+        drawArtEntry((void *)artEntry, (void *)artSet, (u32)pictureIndex);
 }
 #pragma dont_inline reset
 #pragma pop
