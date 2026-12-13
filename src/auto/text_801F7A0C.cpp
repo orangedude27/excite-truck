@@ -3174,7 +3174,7 @@ extern "C" void fn_801FBF48(void *arg0) {
 /* Spawn a "polyvol" special effect: allocate a 0xE0-byte object tagged "ewcv:polyvol"
  * and construct its POLY records from the tag list at spawn+0x58, passing 50000.0f
  * and the effect's +0x4C float to the constructor. */
-extern "C" void spawnPolyvolEffect(void* spawn) {
+/* Allocate the 0xE0-byte "ewcv:polyvol" effect for the given spawn point and construct its POLY records from the tag list at spawn+0x58. */ extern "C" void spawnPolyvolEffect(void* spawn) {
     register f32 value = 50000.0f;
     void* effect = operatorNew(0xE0, lbl_8033B53C);
     if (effect != 0) fn_801A324C(effect, 0, (char*)spawn + 0x58, value, *(f32*)((char*)spawn + 0x4C));
