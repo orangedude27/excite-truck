@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 fn_802B32E0(s32);
+extern s32 rebuildLayerSpawnLists(s32);
 extern s32 refreshSkagbagFieldCache(s32);
 extern float lbl_8055FA10;
 extern s32 boundedSprintf(char *, s32, const char *, s32);
@@ -231,7 +231,7 @@ void fn_802B5CCC(void) {
     getTweakers(0, (void **)&layerState, *(s32 *)(matSet + 8), objectIndex);
     *(signed char *)layerState = (unsigned int)__cntlzw(*layerState) >> 5;
     matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
-    fn_802B32E0(*(s32 *)(matSet + 8));
+    rebuildLayerSpawnLists(*(s32 *)(matSet + 8));
     matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
     refreshSkagbagFieldCache(*(s32 *)(matSet + 8));
     #undef objectIndex
@@ -293,7 +293,7 @@ extern s32 PumpAndPopPointerEvent(void *);
 extern s32 lbl_8055FA28;
 extern float lbl_8055FA08;
 extern float lbl_80564C5C;
-extern s32 fn_802B32E0(s32);
+extern s32 rebuildLayerSpawnLists(s32);
 extern s32 refreshSkagbagFieldCache(s32);
 extern s32 sscanf(const char *, const char *, ...);
 typedef s32 (*Fn802B83CCPredicate)(const char *);
@@ -1936,7 +1936,7 @@ s32 fn_802B8110(u32 arg0, s32 arg1)
       var_r0_2 = temp_r3_3;
     }
     *temp_r6 = var_r0_2;
-    fn_802B32E0(*new_var);
+    rebuildLayerSpawnLists(*new_var);
     refreshSkagbagFieldCache(*((s32 *) (((u8 *) temp_r3) + 8)));
     var_r30 = 1;
   }

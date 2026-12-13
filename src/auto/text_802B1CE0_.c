@@ -1074,7 +1074,7 @@ int buildLayerSpawnList(int);
 #pragma dont_inline on
 #pragma dont_inline reset
 /* Applies buildLayerSpawnList to each element in the container. */
-void fn_802B32E0(int *arg0) {
+void rebuildLayerSpawnLists(int *arg0) {
     int *container = arg0;
     int i = 0;
     goto check;
