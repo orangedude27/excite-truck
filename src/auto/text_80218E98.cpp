@@ -2495,22 +2495,19 @@ extern "C" void *constructFloatTextReadout(void *widgetObj, s32 x, s32 y, void *
 }
 
 #pragma dont_inline on
-/* Format the text readout widget's display string from its watched value
- * (value = *ptr@0x25C, formatted as offset@0x258 + value*scale@0x254 using
- * format@0x260 into buffer@0x264), normalize the buffer, refresh layout, and
- * mark it dirty if active (flag@0x1A / dirty@0x234). */
-extern "C" void refreshTextReadout(void *widget) {
-    f32 value = *(f32 *)*(void **)((u8 *)widget + 0x25C);
-    volatile char *buf = (char *)widget + 0x264;
-    sprintf((char *)buf,
-            *(const char **)((u8 *)widget + 0x260),
-            *(f32 *)((u8 *)widget + 0x258) +
-                value * *(f32 *)((u8 *)widget + 0x254),
-            value);
-    localizeDecimalSeparator((char *)widget + 0x264);
-    updateWidgetBounds(widget);
-    if (*(u8 *)((u8 *)widget + 0x1A) != 0)
-        *(u8 *)((u8 *)widget + 0x234) = 1;
+/* Reformat this readout's text from the value it watches: print
+ * offset + value * scale with the widget's sprintf format into its text buffer,
+ * localize the decimal separator, refresh the widget bounds, and ask for a redraw
+ * when the widget is live. */
+extern "C" void refreshTextReadout(void *widgetObj) {
+    TextReadoutWidget *widget = (TextReadoutWidget *)widgetObj;
+    f32 value = *(f32 *)widget->value;
+    volatile char *buf = widget->text;
+    sprintf((char *)buf, widget->format, widget->offset + value * widget->scale, value);
+    localizeDecimalSeparator(widget->text);
+    updateWidgetBounds(widgetObj);
+    if (widget->live != 0)
+        widget->redraw = 1;
 }
 #pragma dont_inline reset
 
