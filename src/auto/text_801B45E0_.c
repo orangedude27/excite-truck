@@ -278,7 +278,7 @@ int fn_801B4818(void) { return 0x100000; }
 
 #pragma push
 #pragma scheduling invalid_target
-int constructReplayStateMachine(int self) {
+/* Construct the replay state machine at self: reset the embedded frame pool at +4, take the 1 MiB record size, derive base/offset via logReplayAllocation, init the frame pool, clear the state byte, and return self. */ int constructReplayStateMachine(int self) {
     int base;
     int offset;
     int size;
