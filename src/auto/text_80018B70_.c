@@ -259,7 +259,7 @@ void fn_80018FA8(s32 itemName) {
 #pragma dont_inline on
 s32 isResetPending(void) {
     /* Stubbed reset check: always reports "no pending reset", so the exit/busy
-     * tests that call it (fn_80019604, isUnlockSubsystemBusy) never trigger on it here. */
+     * tests that call it (isQuitOrResetRequested, isUnlockSubsystemBusy) never trigger on it here. */
     return 0;
 }
 
@@ -304,7 +304,7 @@ void fn_800196F0(void) {
 }
 
 #pragma dont_inline on
-s32 fn_80019604(void) {
+s32 isQuitOrResetRequested(void) {
     /* True if a quit/reset has been requested, a simple reset was triggered,
      * or the display manager reports a pending fatal/display-reset (kind 2). */
     s32 shouldExit;
@@ -539,7 +539,7 @@ s32 isUnlockSubsystemBusy(void) {
         result = 1;
     } else {
         result = 0;
-        if ((isResetPending() != 0) || (isCarUnlockPending() != 0) || (fn_80019604() != 0)) {
+        if ((isResetPending() != 0) || (isCarUnlockPending() != 0) || (isQuitOrResetRequested() != 0)) {
             result = 1;
         }
     }

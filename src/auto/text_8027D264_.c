@@ -61,7 +61,7 @@ extern int fn_80018FA8(int);
 extern int isUnlockableWithinLimits(int);
 extern int isUnlockSubsystemBusy(void);
 extern int getAllExtremesChassisUnlocked(void);
-extern int fn_80019604(void);
+extern int isQuitOrResetRequested(void);
 extern int getCareerCompletedChassisCount(void);
 extern int stricmp(const char *, const char *);
 extern char lbl_8055C794[8];
@@ -617,7 +617,7 @@ extern "C" void *createRecordCollection(int arg0)
   {
     cnt++;
   }
-  if (fn_80019604() != 0)
+  if (isQuitOrResetRequested() != 0)
   {
     cnt++;
   }
@@ -656,7 +656,7 @@ extern "C" void *createRecordCollection(int arg0)
   {
     obj->add(getAllExtremesChassisUnlocked(), 1, 0);
   }
-  if (fn_80019604() != 0)
+  if (isQuitOrResetRequested() != 0)
   {
     obj->add(getCareerCompletedChassisCount(), 1, 0);
   }
@@ -972,7 +972,7 @@ int __repair_phase_bab1;
         flag29 = 1;
       }
       a194CC = isUnlockSubsystemBusy();
-      a19604old = fn_80019604();
+      a19604old = isQuitOrResetRequested();
       fn_802840F8();
       applyDriverSelection(0, spE8, sp10, spC);
       getCurrentIdentSlot();
@@ -1069,7 +1069,7 @@ int __repair_phase_bab1;
             }
           }
 
-          a19604new = fn_80019604();
+          a19604new = isQuitOrResetRequested();
           diff = chain28_2 - chain28_1;
           *((int *) (frame + 4)) = diff;
           frame[0] = (diff > 0) ? (1) : (0);
