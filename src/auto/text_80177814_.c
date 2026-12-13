@@ -1319,7 +1319,7 @@ void fn_801791A4(void) {
 extern "C" void fn_801B537C(long (*)(void *));
 extern "C" void releaseWeatherSounds(void);
 extern "C" void fn_8026785C(void);
-extern "C" void fn_8017D334(void);
+extern "C" void destroyExtImpTabPool(void);
 extern "C" void fn_80128658(int);
 extern "C" void freeNewArrayBlock(void *);
 extern "C" void fn_801AE50C(void);
@@ -1367,7 +1367,7 @@ extern "C" void destroyAllManagers(void);
     /* Global shutdown/teardown: stops subsystems, frees arrays/objects, and clears related globals. */
     centerAllControllerSteering();
     fn_801B537C(fn_80178C4C);
-    releaseWeatherSounds(); fn_8026785C(); fn_8017D334();
+    releaseWeatherSounds(); fn_8026785C(); destroyExtImpTabPool();
     fn_80128658(gameStateBlock);
     gameStateBlock = 0;
     elementIndex = 0;

@@ -1199,7 +1199,7 @@ void fn_8017D330(void) {
  * count and capacity, then free the backing storage (pointing one 0x10-byte
  * heap header before the entry array).
  */
-void fn_8017D334(void) {
+void destroyExtImpTabPool(void) {
     int storage = gExtImpTabPool;
     gExtImpTabCount = 0;
     gExtImpTabCapacity = 0;
