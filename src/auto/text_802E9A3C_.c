@@ -1278,7 +1278,7 @@ void fn_802EC138(void) {
 
 /* Clear the sound/music state flags and reset each of the two sound handles to
    the default volume. */
-void fn_802EC158(void) {
+void muteTrackMusic(void) {
     int *handle;
     int index;
 

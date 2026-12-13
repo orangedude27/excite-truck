@@ -954,7 +954,7 @@ void trackMusicUpdate(unsigned char mute) {
         }
         if ((unsigned char)gTrackMusicMuted != mute) {
             if (mute != 0) {
-                fn_802EC158();
+                muteTrackMusic();
             } else {
                 fn_802EC138();
             }
