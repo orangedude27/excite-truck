@@ -13,12 +13,12 @@ extern void *gListenerRegistry[256];
 
 #pragma scheduling 603
 /* Construct an object: set initial/base vtables, register in base and secondary lists, and return it. */
-void *constructAudioListener(void *object) {
-    *(void **)object = sNw4rEffectVTable;
-    registerManager(object);
-    *(void **)object = sListenerVTable;
-    gListenerRegistry[gListenerRegistryCount++] = object;
-    return object;
+/* Construct an audio listener: set its base then listener vtables, register it with the boot manager list and the listener registry, and return it. */ void *constructAudioListener(void *listener) {
+    *(void **)listener = sNw4rEffectVTable;
+    registerManager(listener);
+    *(void **)listener = sListenerVTable;
+    gListenerRegistry[gListenerRegistryCount++] = listener;
+    return listener;
 }
 
 /* Deleting destructor of a registered listener object.
