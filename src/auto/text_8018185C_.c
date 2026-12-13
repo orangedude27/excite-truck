@@ -2323,7 +2323,7 @@ typedef unsigned int u32;
 typedef float f32;
 extern int lbl_8055E918;
 extern f32 lbl_80561CD0;
-int fn_801C2BF8(int, f32 *);
+int drawMeshWireframe(int, f32 *);
 void **getArenaMaster(void);
 int fn_801BF1B8(int, int);
 extern f32 lbl_80561CAC;
@@ -3610,7 +3610,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
 #pragma cplusplus reset
 /* Build an identity 3x4 transform (identity rotation, zero translation) and,
  * if the object has a debug-draw handle at +0x26C4, draw its wireframe through
- * that transform with fn_801C2BF8. */
+ * that transform with drawMeshWireframe. */
 void fn_8018BDEC(void *object) {
     f32 matrixData[12];
     f32 *matrix = matrixData;
@@ -3619,7 +3619,7 @@ void fn_8018BDEC(void *object) {
     matrixData[4]=1.0f; matrixData[5]=0.0f; matrixData[6]=0.0f; matrixData[7]=0.0f;
     matrixData[8]=1.0f; matrixData[9]=0.0f; matrixData[10]=0.0f; matrixData[11]=0.0f;
     debugHandle=*(int *)((u8 *)object+0x26C4);
-    if(debugHandle) fn_801C2BF8(debugHandle,matrix);
+    if(debugHandle) drawMeshWireframe(debugHandle,matrix);
 }
 
 extern float __fabsf(float);

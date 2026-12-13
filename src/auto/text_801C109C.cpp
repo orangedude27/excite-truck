@@ -1067,7 +1067,7 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
 }
 #pragma push
 #pragma opt_common_subs off
-extern "C" void fn_801C2BF8(void *arg0, const float *arg1) {
+extern "C" void drawMeshWireframe(void *arg0, const float *arg1) {
     int color;
     int count = *(int *)((char *)arg0 + 0x18);
     int i = 0;
