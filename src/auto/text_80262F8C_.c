@@ -473,6 +473,15 @@ void fn_80263820(void *widget) {
  * leaves this method as an empty stub. */
 void fn_802638C4(void) {}
 
+/* Input codes the menu widgets handle: Windows virtual-key codes with a 0x100 base,
+ * as in the other menu files (text_80243460_.c, text_80218E98.cpp). */
+enum {
+    MENU_KEY_LEFT = 0x125,
+    MENU_KEY_UP = 0x126,
+    MENU_KEY_RIGHT = 0x127,
+    MENU_KEY_DOWN = 0x128
+};
+
 #pragma scheduling on
 /* Handle input for this object: id 0x125 sets flag at +0x28 when +0x29 is set
  * and the flag is clear, id 0x127 clears it when set; returns 0. */
