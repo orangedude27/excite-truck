@@ -46,7 +46,7 @@ extern int fn_80191100(void *);
 extern float gConstFloatZero;
 extern float gConstFloatOne;
 extern float lbl_805620AC;
-extern float lbl_80562080;
+extern float gConstFloatHalf;
 extern int gFrameCount;
 extern int lbl_8055E524;
 extern f32 sCurrentGameTime;
@@ -258,7 +258,7 @@ extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
 extern u8 hybridWarnIssued, hybridWarnEnabled;
 extern f64 lbl_80562070;
-extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
+extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
 #pragma dont_inline allocReplayBuffers
 #pragma scheduling invalid_target
 /* Initialize an object instance (vtable/registry/state), ensure related subsystems are ready, and seed timing/limit globals from a random value. */
@@ -282,7 +282,7 @@ extern f32 lbl_80562078, lbl_8056207C, lbl_80562080;
     if (fn_801B6668() == 0) fn_801B664C();
     randScaled = lbl_80562078 * (f32)fn_801293A4();
     adjusted = randScaled - lbl_8056207C;
-    minLimit = lbl_80562080;
+    minLimit = gConstFloatHalf;
     lbl_8055A46C = randScaled;
     minLimit = (minLimit > adjusted) ? minLimit : adjusted;
     lbl_8055A468 = minLimit;
@@ -1073,7 +1073,7 @@ int fn_80190CD0(float value, float min, float max) {
     float t = (value - min) / (max - min);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
     if (clamped > gConstFloatZero) { clamped = clamped; } else { clamped = gConstFloatZero; }
-    return (((int)(lbl_80562080 + (gConstFloatZero + (clamped * lbl_805620AC)))) >> 4) & 0xF;
+    return (((int)(gConstFloatHalf + (gConstFloatZero + (clamped * lbl_805620AC)))) >> 4) & 0xF;
 }
 #pragma scheduling on
 /* Normalize a value from [rangeMin, rangeMax] to [0, 1], clamp it, then scale and round to a 0..255 integer. */
@@ -1082,7 +1082,7 @@ int fn_80190D38(float value, float rangeMin, float rangeMax) {
     float t = (value - rangeMin) / (rangeMax - rangeMin);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
     if (clamped > gConstFloatZero) { clamped = clamped; } else { clamped = gConstFloatZero; }
-    return (int)(lbl_80562080 + (gConstFloatZero + (clamped * lbl_805620AC)));
+    return (int)(gConstFloatHalf + (gConstFloatZero + (clamped * lbl_805620AC)));
 }
 
 extern float gHalfwordMax;
@@ -1093,7 +1093,7 @@ int fn_80190D9C(float value, float start, float end) {
     float t = (value - start) / (end - start);
     if (lower < t) { lower = lower; } else { lower = t; }
     if (lower > gConstFloatZero) { lower = lower; } else { lower = gConstFloatZero; }
-    return (int)(lbl_80562080 + (gConstFloatZero + (lower * gHalfwordMax)));
+    return (int)(gConstFloatHalf + (gConstFloatZero + (lower * gHalfwordMax)));
 }
 /* Return the record pointer kept at +0x8 of the audio object (base + index*8). */
 int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
@@ -2245,7 +2245,7 @@ void fn_80191AB4(void *arg0) {
     if ((*(s32 *)((char *)(__AXFXGetLfoSinTable_801769CC()) + 4)) & 0x20000) {
         var_f28 = gConstFloatOne;
     } else {
-        var_f28 = lbl_80562080;
+        var_f28 = gConstFloatHalf;
     }
     if ((s32) (gFrameCount - (*(s32 *)((char *)(arg0) + 0xC))) > 0xA) {
         temp_r4_4 = (*(void **)((char *)(arg0) + 0x34));
@@ -2374,7 +2374,7 @@ void fn_80191AB4(void *arg0) {
             }
         }
     } else if ((s32) (*(u8 *)((char *)(arg0) + 4)) != 0) {
-        if (((*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x25CC)) > gConstFloatZero) || (fn_8018B06C() > 0) || (temp_r3_19 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > lbl_80562080) != 0))) {
+        if (((*(f32 *)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x25CC)) > gConstFloatZero) || (fn_8018B06C() > 0) || (temp_r3_19 = (*(void ***)((char *)(arg0) + 0x38)), (((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38))) > gConstFloatHalf) != 0))) {
             fn_8018ADEC((*(void **)((char *)(arg0) + 0x34)));
         }
     } else {
@@ -2543,7 +2543,7 @@ void fn_80191AB4(void *arg0) {
             sp20[2] = ((*(f32 *)((char *)(temp_r3_33) + 8)) * sp88) + (((*(f32 *)((char *)(temp_r3_32) + 0x3C)) * sp70) + ((*(f32 *)((char *)(temp_r3_33) + 4)) * sp7C));
         }
         var_f3_2 = gConstFloatZero;
-        temp_f0_10 = gConstFloatOne - (lbl_80562080 * ((*(f32 *)((char *)(temp_r30_4) + 0x2414)) + (*(f32 *)((char *)(temp_r30_4) + 0x2488))));
+        temp_f0_10 = gConstFloatOne - (gConstFloatHalf * ((*(f32 *)((char *)(temp_r30_4) + 0x2414)) + (*(f32 *)((char *)(temp_r30_4) + 0x2488))));
         if (var_f3_2 <= temp_f0_10) var_f3_2 = temp_f0_10;
         temp_r3_34 = (*(void **)((char *)(arg0) + 0x34));
         var_f24_2 = lbl_805620C0;
