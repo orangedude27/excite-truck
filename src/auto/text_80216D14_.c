@@ -1014,7 +1014,7 @@ void fn_802180E0(void *menu, int index) {
 /* Finds the index of the selected menu entry (+0x498) in the 8-byte entry table
  * starting at +0x4A0 (count at +0x494); logs and returns 0 if not found. */
 int findWindowMenuIndex(void *arg0) {
-    extern char lbl_8033D860[];
+    extern char getMenuIndexFailMsg[];
     extern void Abend_Log(const char *, ...);
     char *base = (char *)arg0;
     char *entry = (char *)arg0;
@@ -1023,7 +1023,7 @@ int findWindowMenuIndex(void *arg0) {
     for (i = 0; i < count; entry += 8, i++) {
         if (*(int *)(base + 0x498) == *(int *)(entry + 0x4A0)) return i;
     }
-    Abend_Log(lbl_8033D860);
+    Abend_Log(getMenuIndexFailMsg);
     return 0;
 }
 
