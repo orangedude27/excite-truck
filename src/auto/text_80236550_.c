@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char lbl_8055F0A0;
-extern char lbl_8055BA00;
+extern char gTimerActive;
 extern int lbl_8055F094;
 extern int lbl_8055F09C;
 extern float lbl_805636D0;
@@ -56,7 +56,7 @@ void fn_80236600(void) {
 
 /* Unpause/update the timer accumulator: when the paused flag is set, fold elapsed time since pause into the base and clamp it above 1, then refresh timing state. */
 void fn_8023660C(void) {
-#define timerActiveFlag lbl_8055BA00
+#define timerActiveFlag gTimerActive
 #define timerPausedFlag lbl_8055F0A0
 #define timeBase lbl_8055F094
 #define pauseTime lbl_8055F09C
