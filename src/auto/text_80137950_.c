@@ -200,12 +200,12 @@ void initLeagueEntry(int unused, int context) {
 }
 
 /* Searches the first getRecordEntryCount() entries of sContextLeagueMap for value and returns its index, or -1 if not found. */
-int findContextLeagueIndex(int value) {
-    int count = getRecordEntryCount();
-    int i;
-    for (i = 0; i < count; i++) {
-        if (value == sContextLeagueMap[i])
-            return i;
+/* Return the index of value in the first entryCount entries of sContextLeagueMap, or -1 if absent. */ int findContextLeagueIndex(int value) {
+    int entryCount = getRecordEntryCount();
+    int index;
+    for (index = 0; index < entryCount; index++) {
+        if (value == sContextLeagueMap[index])
+            return index;
     }
     return -1;
 }
