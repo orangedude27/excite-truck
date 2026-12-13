@@ -1972,7 +1972,7 @@ extern "C" f32 lbl_805614A4, lbl_805614AC, lbl_80561530, lbl_80561538, lbl_80561
 #pragma scheduling on
 #pragma dont_inline on
 /* Remap value from [0.2, 0.8] into [0,1], clamp it there, then scale into [-200,200]. */
-extern "C" s32 fn_8013F438(f32 value) {
+extern "C" s32 timerFractionToAlpha(f32 value) {
     f32 normalized = (value - 0.2f) / 0.6f;
     f32 clamped = (1.0f < normalized) ? 1.0f : normalized;
     clamped = (clamped > 0.0f) ? clamped : 0.0f;
@@ -2078,7 +2078,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
         }
     }
 }
-extern "C" s32 fn_8013F438(f32);
+extern "C" s32 timerFractionToAlpha(f32);
 extern "C" void fn_8013F498(void *, void *, f32);
 extern "C" f32 fn_8013EFBC(f32);
 extern "C" void drawScaledText(s32, s32, void *, f32, f32, f32);
@@ -2099,7 +2099,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   if (flag != 0)
   {
     f32 v = getTimerFraction((f32 *) (b + 0xA8));
-    s32 c = fn_8013F438(v);
+    s32 c = timerFractionToAlpha(v);
     s32 col = (c << 24) | 0xFF7F00;
     fn_8013F498(outA, outB, v);
     f32 t = (v - lbl_805614E4) / lbl_80561554;
