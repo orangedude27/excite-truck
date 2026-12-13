@@ -250,7 +250,7 @@ f32 fn_8026EAEC(f32 angle) {
 extern f32 lbl_80563E5C;
 extern f32 lbl_8055F530;
 extern f32 lbl_8055F534;
-extern f32 lbl_8055F528;
+extern f32 cameraPitchBlendBase;
 extern f32 lbl_80563E60;
 extern f32 lbl_80563E64;
 extern f32 fn_8026EAEC(f32);
@@ -264,7 +264,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
     /* Pick the camera pitch to use now: when the attached object's sub-object
      * angle (sub+0x258C) is insignificant use the stored angle A (lbl_8055F534),
      * otherwise angle B (lbl_8055F530), and map it through fn_8026EAEC.  Also map
-     * the interpolated angle lbl_8055F528 + t*(cameraPitchLimit-lbl_8055F528) at
+     * the interpolated angle cameraPitchBlendBase + t*(cameraPitchLimit-cameraPitchBlendBase) at
      * camera+0x13C.  A sub-object angle beyond half (0.5) sets an "elevated"
      * flag that biases the result back toward the stored value
      * (0.05/0.02-blended with the target at camera+0x194) or falls through to
@@ -290,7 +290,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
     storedAngle = !(*(f32 *)(attachedObj + 0x258C) > 0.001f) ? lbl_8055F534 : lbl_8055F530;
     pitch = fn_8026EAEC(storedAngle);
 
-    blendBase = lbl_8055F528;
+    blendBase = cameraPitchBlendBase;
     angleDelta = cameraPitchLimit - blendBase;
     blend = *(f32 *)((char *)camera + 0x13C);
     interpolatedPitch = fn_8026EAEC(blendBase + blend * angleDelta);
