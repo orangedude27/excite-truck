@@ -1179,15 +1179,17 @@ void fn_8017D2C8(void *body, float *force, float *point) {
 }
 #pragma dont_inline reset
 
-void initExtImpTabPool(int arg0) {
-    /* Initialize an ext_imp_tab pool (0x28-byte entries): allocate storage and construct arg0 entries. */
+void initExtImpTabPool(int count) {
+    /* Allocate storage for `count` ext_imp_tab entries (0x28 bytes each, named
+       "ext_imp_tab") and construct the pool: capacity = count, used count = 0,
+       entries built by constructNewArray with the no-op entry callback. */
     int (*create)(void *, void *, int, int, int) =
         (int (*)(void *, void *, int, int, int))constructNewArray;
     void *(*prepare)(void *, void *) = (void *(*)(void *, void *))operatorNewArray;
-    gExtImpTabCapacity = arg0;
+    gExtImpTabCapacity = count;
     gExtImpTabCount = 0;
-    gExtImpTabPool = create(prepare((char *)(arg0 * 0x28 + 0x10), lbl_80331CB8),
-                          noopPoolEntryCallback, 0, 0x28, arg0);
+    gExtImpTabPool = create(prepare((char *)(count * 0x28 + 0x10), lbl_80331CB8),
+                            noopPoolEntryCallback, 0, 0x28, count);
 }
 
 /* No-op pool object destructor/constructor callback (empty). */
