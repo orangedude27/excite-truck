@@ -73,7 +73,7 @@ void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
 void teardownTrackResources(void* arg0) DECOMP_DONT_INLINE;
 void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void releaseCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
-void fn_8000AAE4(void* arg0) DECOMP_DONT_INLINE;
+void releaseTrackCarEffectSets(void* arg0) DECOMP_DONT_INLINE;
 void setupRaceEntryState(void* arg0, s32 arg1);
 void fn_8000ABE0(void* arg0);
 u32 fn_8000AC38(void);
@@ -330,7 +330,7 @@ void fn_8000AAE0(void* arg0) {
 #pragma push
 #pragma scheduling invalid_target
 /* Call releaseCarEffectSet for each 0x78-byte entry in the container (count at +0x3E0). */
-void fn_8000AAE4(void* arg0) {
+void releaseTrackCarEffectSets(void* arg0) {
     s8* p = (s8*)arg0 + 0x64;
     s32 i;
     for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
@@ -369,7 +369,7 @@ void fn_8000ABE0(void *object) {
 #define sOverlaysResource sOverlaysResName
 
     releaseResourceSet(&sOverlaysResource);
-    fn_8000AAE4(object);
+    releaseTrackCarEffectSets(object);
     fn_8000AAE0(object);
     teardownTrackResources(object);
 
