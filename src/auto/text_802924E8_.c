@@ -245,7 +245,7 @@ typedef struct ChunkSys {
 typedef struct ChunkCacheEntry {
     char name[0x10];  /* +0x00 the name it was requested under (getChunkSys) */
     void *system;     /* +0x10 the ChunkSys buildChunkSys built for it */
-    s32 refCount;     /* +0x14 how many hold it; 0 frees it (fn_80292B48) */
+    s32 refCount;     /* +0x14 how many hold it; 0 frees it (releaseCachedChunk) */
 } ChunkCacheEntry;
 
 /* The cache: CHUNK_CACHE_SLOTS rows, then the number in use at +0x180
@@ -351,7 +351,7 @@ extern "C" int getChunkSys(const char *name, int unused) {
 
 #pragma cplusplus on
 /* Release a cached resource from gChunkCache; when its refcount reaches zero, destroy it (vtable slot 2, arg 1). */
-extern "C" void fn_80292B48(void *resource) {
+extern "C" void releaseCachedChunk(void *resource) {
     if (releaseChunkCacheRef(gChunkCache, resource) != 0 && resource != 0) {
         ((Dummy_80292B48 *)resource)->f0(1);
     }
