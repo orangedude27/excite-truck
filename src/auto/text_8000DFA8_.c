@@ -230,7 +230,7 @@ void fn_8000F2EC(void) {
 }
 
 /* Load the resources the two bottom-of-screen banners are drawn from, the same
- * ones fn_8000F384 releases again: the sprite sheet drawValueBanner and drawInterludeBanner
+ * ones releaseInterludeBannerResources releases again: the sprite sheet drawValueBanner and drawInterludeBanner
  * draw as their end caps, opened as a refcounted archive file handle
  * (ArtSetGet; getPictureWidth / getPictureHeight give one of its frames' size), and the
  * gText font taken twice, once per banner, so each holds a reference of its own
@@ -252,7 +252,7 @@ void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
 }
 
 /* Free the interlude banner resources (art set and two font objects) loaded by fn_8000F330. */
-void fn_8000F384(void) {
+void releaseInterludeBannerResources(void) {
     if (lbl_8055D4C0 != 0) {
         releaseArtSet(lbl_8055D4C0);
         lbl_8055D4C0 = 0;
@@ -622,7 +622,7 @@ extern "C" void shutdownUiModule(void) {
     saveDataObject = 0;
     fn_8000F40C();  /* release the global ArtSet */
     fn_8000F464();  /* release the cached ArtSet */
-    fn_8000F384();  /* free the interlude banner resources */
+    releaseInterludeBannerResources();  /* free the interlude banner resources */
     fn_8000F1B4();  /* unload the arrow model */
     fn_8000F2EC();  /* release the two sound file handles */
     shutdownCountdown();  /* shut down the 3-2-1 countdown */
