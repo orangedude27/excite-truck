@@ -11,7 +11,7 @@ extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, int, int, int);
 
 #pragma scheduling invalid_target
-void fn_8016A040(void) {
+void initSpinMatrixTables(void) {
     fn_8000D838(&lbl_8055E348);
     lbl_8055E350 = 0xFFFF0000;
     fn_8002F53C(gSpinMatrixTable, fn_80144DC8, 0, 0x30, 0x10);
@@ -19,4 +19,4 @@ void fn_8016A040(void) {
 }
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED1EC = fn_8016A040;
+DECL_SECTION(".ctors") funcptr_t D_802ED1EC = initSpinMatrixTables;
