@@ -134,7 +134,7 @@ void fn_8029F0D0(void) {
     unregisterEventHandler((void *)triggerEmitters);
     unregisterEventHandler((void *)emitEffectBurst);
     resetEmitterTable();
-    destroyTrackEffectObjects();
+    fn_8029FFBC();
 #undef screenRectTab
 #undef freeHeapBlock
 #undef unregisterEventHandler
