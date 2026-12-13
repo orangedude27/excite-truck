@@ -578,7 +578,7 @@ int applyAudioHookState(int arg0) {
 
 extern int fn_80137C98(int);
 extern int handlePopupEvent(int);
-extern int fn_800075A0(int);
+extern int isGameplayOverlayActive(int);
 extern int fn_80265D64(void);
 extern int isPhysicsReady(void);
 extern int fn_801E86E8(int, int);
@@ -633,7 +633,7 @@ check_124:
 event_1b:
     if (Sound_isActive() == 0 &&
         getOverlayFadeValue() == 0 &&
-        fn_800075A0(playerIndex) != 0) {
+        isGameplayOverlayActive(playerIndex) != 0) {
         fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
         setActiveGameState(1);
     }

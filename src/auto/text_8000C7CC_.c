@@ -73,7 +73,7 @@ extern void Abend_Log(const char*, ...);
 extern void Sound_start(void);
 
 // Externs for findOpenPlayerIndex
-extern s32 fn_800075A0(s32);
+extern s32 isGameplayOverlayActive(s32);
 extern u32 __AXGetStackHead_80137CFC(s32);
 extern s32 RjoyIsPadConnected(void);
 extern s32 getPlayerEntryCount(void);
@@ -596,7 +596,7 @@ s32 findOpenPlayerIndex(void) {
     s32 index = 0;
     goto compare;
 body:
-    if (fn_800075A0(index) != 0) {
+    if (isGameplayOverlayActive(index) != 0) {
         __AXGetStackHead_80137CFC(index);
         if (RjoyIsPadConnected() == 0) {
             return index;

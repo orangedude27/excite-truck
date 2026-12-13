@@ -1746,7 +1746,7 @@ extern "C" s32 dispatchPlayerOverlayHandler(s32 playerIndex, s32 param, s32 cont
 #pragma scheduling on
 #pragma cplusplus off
 /* Returns 1 if the active overlay for the given player is not the closure, post-race, or results overlay. */
-s32 fn_800075A0(s32 playerIndex) {
+s32 isGameplayOverlayActive(s32 playerIndex) {
     u32 activeOverlay = *(u32 *)((u8 *)&lbl_8034EEB8 + playerIndex * 0x10 + 0x10);
     s32 result = 0;
     if (activeOverlay != *(u32 *)((u8 *)&lbl_8034EEB8 + 0x58)) {
