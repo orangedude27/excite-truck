@@ -113,7 +113,7 @@ void fn_801D32DC(void) {
 int acquirePhobObject(void);
 void fn_801D3FA4();
 #pragma use_lmw_stmw off
-int spawnPhobObject(int configName, int typeId, int position, int orientation, int spawnParams, int initData) {
+/* Take a free phob object from the global pool and initialize it from the spawn data (configName, typeId, position matrix, orientation, spawnParams, initData); return the object. */ int spawnPhobObject(int configName, int typeId, int position, int orientation, int spawnParams, int initData) {
     int object;
 
     object = acquirePhobObject();
