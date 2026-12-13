@@ -853,7 +853,7 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
 #pragma dont_inline reset
 #pragma auto_inline reset
 /* Conditional destructor/cleanup helper: clears embedded fields and optionally frees the object. */
-extern "C" void* fn_80157928(void* object, s32 shouldFree) {
+extern "C" void* freeRingObject(void* object, s32 shouldFree) {
  if (object != 0) {
  if (object != 0) {
  if ((u32)object + 8 != 0) {
