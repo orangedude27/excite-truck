@@ -595,7 +595,7 @@ void fn_801B3DBC(void* collisionManager) {
    half a second (lbl_80562630) ago, sCurrentGameTime being the running game time.
    The impact handler uses this to keep one collision from retriggering its
    sound every frame. */
-s32 isSoundSlotRecentlyPlayed(void* owner, u32 object, u32 key) {
+/* TRUE if one of the manager's 16 sound slots is already playing for (object, key) within the last half second, so the impact handler does not retrigger the sound every frame. */ s32 isSoundSlotRecentlyPlayed(void* owner, u32 object, u32 key) {
     SoundSlot801B3DC0* slot = (SoundSlot801B3DC0*)((u8*)owner + 0x2FC);
     s32 found = 0;
     s32 i = 0;
