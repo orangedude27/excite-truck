@@ -138,33 +138,40 @@ void getCurrentMaterialSet(void) {
 extern void *gDebugEntryIndex;
 s32 getSelectedDebugEntry(void *arg0) {
 #pragma push
-#pragma opt_propagation on
-    s32 workspace[51];
+#pragma scheduling 603
+    struct {
+        s32 *data;
+        s32 count;
+        s32 capacity;
+        s32 buf[48];
+    } workspace;
     s32 result;
     s32 index;
     void *object;
 
-    workspace[0] = (s32)&workspace[3];
-    workspace[2] = 0x10;
-    workspace[1] = 0;
+    workspace.data = workspace.buf;
+    workspace.capacity = 0x10;
+    workspace.count = 0;
     object = ((void *(*)(void))getCurrentMaterialSet)();
     ((void (*)(void *, s32, s32, s32))getTweakers)(
-        workspace, 0, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
+        &workspace, 0, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
 
     result = 0;
     index = (s32)gDebugEntryIndex;
-    if (index >= 0 && index < workspace[1]) {
-        result = 1;
+    if (index >= 0) {
+        if (index < workspace.count) {
+            result = 1;
+        }
     }
     if (result != 0) {
-        s32 *entry = (s32 *)workspace[0] + index * 3;
+        s32 *entry = workspace.data + index * 3;
         ((s32 *)arg0)[0] = entry[0];
         ((s32 *)arg0)[1] = entry[1];
         ((s32 *)arg0)[2] = entry[2];
     }
-    workspace[0] = 0;
-    workspace[1] = 0;
-    workspace[2] = 0;
+    workspace.data = 0;
+    workspace.count = 0;
+    workspace.capacity = 0;
     return result;
 #pragma pop
 #pragma opt_propagation off
@@ -1487,12 +1494,16 @@ extern "C" void fn_802B7884(void *arg0) {
         virtual void v0();
         virtual void *call(const char *);
     };
-    register char *base = lbl_8034A598;
     register void *saved = arg0;
+    register char *base = lbl_8034A598;
     Dummy *obj = (Dummy *)gDebugHandler;
     void *result = obj->call(base + 0x144);
     formatDebugTextEntry(result, (const char *)saved);
-    char *selection = fn_802B6270() ? base + 0x288 : base + 0x294;
+    s32 flag = fn_802B6270();
+    char *selection = base + 0x294;
+    if (flag) {
+        selection = base + 0x288;
+    }
     obj = (Dummy *)gDebugHandler;
     result = obj->call(base + 0x150);
     formatDebugTextEntry(result, selection);
