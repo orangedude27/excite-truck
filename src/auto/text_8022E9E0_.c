@@ -117,7 +117,7 @@ typedef struct UIContext {
 // Releases one UIContext: pushes it back onto the "UIContext::pool" free list
 // (objectPoolFree) and, once the last context handed out is back, deletes the pool
 // itself through its virtual destructor and forgets it.
-extern "C" void fn_8022EB30(void *context) {
+extern "C" void releaseUIContext(void *context) {
     class PoolObject { public: virtual ~PoolObject(); };
     objectPoolFree(sUIContextPool, context);
     if (--sUIContextLiveCount == 0) {
@@ -271,9 +271,9 @@ void *uiContextNewFromTransform(f32 *templateCtx, f32 brightness) {
 }
 #pragma pop
 
-/* Tail-call wrapper: release the given UIContext back to the shared pool via fn_8022EB30. */
+/* Tail-call wrapper: release the given UIContext back to the shared pool via releaseUIContext. */
 void uiContextRelease(void *context) {
-    fn_8022EB30(context);
+    releaseUIContext(context);
 }
 
 void pushIdentityUIContext(void) {

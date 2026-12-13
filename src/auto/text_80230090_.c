@@ -63,7 +63,7 @@ void shutdownUIRenderer(void) {
        current UI node, return the UIContext to its pool, clear the uiAnime
        started flag, then flush the art, background-quad and font caches. */
 #define FreeCurrentUINode   popUIContext
-#define ReleaseUIContext    fn_8022EB30
+#define ReleaseUIContext    releaseUIContext
 #define gUIContext          sUIContext
 #define ClearUiAnimeStarted fn_80236774
 #define FlushArtList        releaseAllArt
