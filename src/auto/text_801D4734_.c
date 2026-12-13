@@ -2313,15 +2313,15 @@ void fn_801D6FA0(int elem) {
 /* If this element has not yet triggered, looks up the named object (+8) via
  * activateModelEntry and, on success, sets flags 0x49=1, 0x4B=0, 0x4A=0 on the
  * target object stored at +0x38, then marks the element as triggered (+0x34). */
-void triggerRingMasterASE(int self) {
-    if (*(unsigned char *)(self + 0x34) == 0) {
-        if (activateModelEntry((char *)self + 8) != 0) {
-            int target = ((int *)self)[0x38 / 4];
-            *(char *)(target + 0x49) = 1;
-            *(char *)(target + 0x4B) = 0;
-            *(char *)(target + 0x4A) = 0;
+/* One-shot trigger for a ring-master ASE element: activate its named model entry and flag the linked target object, then latch as triggered. */ void triggerRingMasterASE(int element) {
+    if (*(unsigned char *)(element + 0x34) == 0) {
+        if (activateModelEntry((char *)element + 8) != 0) {
+            int targetObject = ((int *)element)[0x38 / 4];
+            *(char *)(targetObject + 0x49) = 1;
+            *(char *)(targetObject + 0x4B) = 0;
+            *(char *)(targetObject + 0x4A) = 0;
         }
-        *(char *)(self + 0x34) = 1;
+        *(char *)(element + 0x34) = 1;
     }
 }
 
