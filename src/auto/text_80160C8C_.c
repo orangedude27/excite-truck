@@ -625,7 +625,7 @@ void *destroyGateChallengeAndFree(void *challenge, s32 deleteFlag) {
 }
 
 /* Clear three dwords at +0x34..+0x3C when present, optionally freeing the object. */
-void *fn_80161340(void *obj, s32 freeFlag) {
+void *clearGateChallengeEntryList(void *obj, s32 freeFlag) {
     if (obj != 0) {
         if ((u32)obj + 0x34 != 0) {
             if ((u32)obj + 0x34 != 0) {
