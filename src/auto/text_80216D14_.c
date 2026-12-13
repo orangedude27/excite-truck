@@ -347,34 +347,25 @@ extern "C" void UiGroup_PointerDown(void *menuGroup, int screenX, int screenY) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-/* Delivers a pointer-release event (v14) to the held widget at group-local coordinates, then clears the held-widget slot. */
+/* Delivers a pointer release at group-local coordinates to the widget the press was
+   taken on, then forgets it. */
 extern "C" void UiGroup_PointerUp(void *menuGroup, int screenX, int screenY) {
     class HeldWidget {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual void v7();
-        virtual void v8();
-        virtual void v9();
-        virtual void v10();
-        virtual void v11();
-        virtual void v12();
-        virtual void v13();
-        virtual void v14(int, int);
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+        virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+        virtual void v12(); virtual void v13();
+        virtual void OnPointerUp(int, int); /* 0x40: handler at group-local (x, y) */
     };
-    char *groupBase = (char *)menuGroup;
-    void *heldWidget = *(void **)(groupBase + 0x44C);
-    int localX = screenX - *(int *)(groupBase + 0x454);
-    int localY = screenY - *(int *)(groupBase + 0x458);
+    struct UiMenuGroup *group = (struct UiMenuGroup *)menuGroup;
+    void *heldWidget = group->pressed;
+    int localX = screenX - group->originX;
+    int localY = screenY - group->originY;
     if (heldWidget != 0) {
-        ((HeldWidget *)heldWidget)->v14(localX, localY);
+        ((HeldWidget *)heldWidget)->OnPointerUp(localX, localY);
     }
-    *(void **)(groupBase + 0x44C) = 0;
+    group->pressed = 0;
 }
 #pragma cplusplus off
 void UiGroup_SetCurrentWidget(void *, void **);
