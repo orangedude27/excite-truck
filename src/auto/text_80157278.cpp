@@ -1474,7 +1474,7 @@ extern "C" void* fn_8015868C(void* self, s32 shouldDelete) {
 }
 
 extern "C" s32 stricmp(const char *, const char *);
-extern "C" void* destroyEmbeddedObject(void* object, s32 shouldDelete) {
+/* Destructor-like cleanup: clear the object's three u32 fields at +0x8/+0xC/+0x10, then free the object (ring alloc source 3) when shouldDelete > 0. */ extern "C" void* destroyEmbeddedObject(void* object, s32 shouldDelete) {
     /* Destructor-like cleanup: clear three u32 fields at +0x8/+0xC/+0x10
        when present, then optionally free the object (delete flag > 0). */
     if (object != 0) {
