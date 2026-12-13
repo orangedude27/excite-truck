@@ -13,7 +13,7 @@ extern float lbl_8055EAFC;
 extern int lbl_8055EB00;
 extern float lbl_80562E24;
 #pragma scheduling invalid_target
-void initCarPreviewSubsystem(void) {
+/* Static ctor: registers a destructor node, sets default preview parameters, builds the 4 per-player draw-list entries, and zeroes the preview state block. */ void initCarPreviewSubsystem(void) {
     /* Initializes the subsystem state: clears/reset state, sets default parameters, creates 4 fixed-size entries in the pool, and initializes the related object. */
     fn_8000D838(&lbl_8055EAF0);
     lbl_8055EAF8 = 0xFFFF0000;
