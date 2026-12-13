@@ -936,7 +936,7 @@ void fn_802AB500(void) {}
 
 #pragma dont_inline on
 /* Initialize all 8 entries in the per-object effect state table (0x108 bytes each). */
-void initCarEffectEntries(void) {
+/* Initialize all 8 entries of the gCarEffectEntries state table (0x108 bytes each): record the index, clear the state, and reset the trail and stun blocks. */ void initCarEffectEntries(void) {
     extern int gCarEffectEntries;
     int offset = 0;
     int index = 0;
