@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 
-extern float lbl_80564560;
+extern float kDefaultFrameUnit;
 extern float lbl_80564564;
 extern float lbl_80564568;
 extern float lbl_8056456C;
@@ -408,7 +408,7 @@ void FlipBookFrame_initDefaults(void *arg0) {
     register float value60;
 
     memset(arg0, 0, 0x30);
-    value60 = lbl_80564560;
+    value60 = kDefaultFrameUnit;
     value64 = lbl_80564564;
     value68 = lbl_80564568;
     *(float *)((char *)arg0 + 0x10) = value60;
@@ -515,7 +515,7 @@ void fn_80296D28(void) { fn_8029690C(); }
 extern void fn_802960A0(float *, unsigned int, int, float, double, double, double, double);
 extern int lerpColorRGBA(unsigned int, unsigned int, float);
 extern int lerpScalar(unsigned int, unsigned int, float);
-extern float lbl_80564548, lbl_80564560, lbl_8056456C, lbl_80564570, lbl_80564574;
+extern float lbl_80564548, kDefaultFrameUnit, lbl_8056456C, lbl_80564570, lbl_80564574;
 struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3]; int flags; };
 #pragma push
 #pragma dont_inline on
