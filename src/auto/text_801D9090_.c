@@ -603,7 +603,7 @@ void fn_801D9A08(void) {
 }
 
 /* Finds the morph-group node in the morphGroupList whose name matches name. */
-void *findMorphGroupByName(const char *name) {
+/* Finds the morph-group node in the morphGroupList whose name matches name; returns NULL when no node matches. */ void *findMorphGroupByName(const char *name) {
     void *node = morphGroupList;
     while (node != 0) {
         if (strcmp(name, (const char *)node) == 0)
