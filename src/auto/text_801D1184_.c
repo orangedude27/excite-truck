@@ -26,15 +26,15 @@ void fn_801D11D4(void) {
 }
 
 #pragma scheduling on
-int fillCarEntry(void *dstEntry, int index) {
+/* Fill one 0x34-byte entry from gCarTable[carIndex]: scaled 6-float bundle via fn_801819A0 plus the source float at +0x390. */ int fillCarEntry(void *entry, int carIndex) {
     /* Fill one 0x34-byte entry of lbl_8055E908 from the object pointed to by
      * gCarTable[index]: build the entry's embedded 6-float bundle with
      * fn_801819A0 using a 1.25x-scaled value (lbl_80562A48) and two more floats
      * from the source, then copy the float at source+0x390 into the entry's +0x30. */
-    char *source = (char *)gCarTable[index];
+    char *source = (char *)gCarTable[carIndex];
     char *fields = source + 0x32c;
-    fn_801819A0((char *)dstEntry + 4, fields, source, lbl_80562A48 * *(float *)(source + 0x2dc), *(float *)(source + 0x2e4), *(float *)(source + 0x2e8));
-    *(float *)((char *)dstEntry + 0x30) = *(float *)(fields + 0x64);
+    fn_801819A0((char *)entry + 4, fields, source, lbl_80562A48 * *(float *)(source + 0x2dc), *(float *)(source + 0x2e4), *(float *)(source + 0x2e8));
+    *(float *)((char *)entry + 0x30) = *(float *)(fields + 0x64);
 }
 extern void *operatorNew(int, const char *);
 extern void constructAudioListener(void);
