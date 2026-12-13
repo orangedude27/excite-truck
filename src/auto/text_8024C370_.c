@@ -667,7 +667,7 @@ void fn_8024CFB4(void) {
 extern double lbl_80563938;
 int fontGlyphHeight(int);
 #pragma scheduling invalid_target
-void fn_8024CFE8(void *arg0) {
+void updateMessageWidgetScale(void *arg0) {
     /* Computes and stores a scale ratio at +0x40 from the count at +0x10 and the size from the object at +0x34. */
     int denominator = fontGlyphHeight(*(int *)((char *)arg0 + 0x34));
     int numerator = *(int *)((char *)arg0 + 0x10);
@@ -677,7 +677,7 @@ void fn_8024CFE8(void *arg0) {
 /* One on-screen message widget, drawn by drawMessageWidget.
  * Its screen position is turned into overlay coordinates (origin at the
  * screen centre) by screenToCentered; height is the text box height and the
- * numerator of the horizontal scale fn_8024CFE8 works out for the font. */
+ * numerator of the horizontal scale updateMessageWidgetScale works out for the font. */
 struct MessageWidget {
     int pad0;
     int screenX;           /* raw screen position, from the UI layout */
