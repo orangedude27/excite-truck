@@ -3565,24 +3565,24 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
 }
 #pragma pop
 /* Destructor-like cleanup for an object with three u32 fields at offsets 0x8, 0xC, 0x10: clears them if present, and frees the object when shouldDelete > 0. */
-extern "C" void* destroyRecordPlayer(void* self, s32 shouldDelete) {
-    if (self != 0) {
-        if (self != 0) {
-            if (self != 0) {
-                if ((u32)self + 8 != 0) {
-                    if ((u32)self + 8 != 0) {
-                        if ((u32)self + 8 != 0) {
-                            *(u32*)((u8*)self + 8) = 0;
-                            *(u32*)((u8*)self + 0xC) = 0;
-                            *(u32*)((u8*)self + 0x10) = 0;
+/* Clears the record player's list header fields (+0x8/0xC/0x10), then frees the object through the ring allocator when deleteFlag > 0; returns the object. */ extern "C" void* destroyRecordPlayer(void* obj, s32 deleteFlag) {
+    if (obj != 0) {
+        if (obj != 0) {
+            if (obj != 0) {
+                if ((u32)obj + 8 != 0) {
+                    if ((u32)obj + 8 != 0) {
+                        if ((u32)obj + 8 != 0) {
+                            *(u32*)((u8*)obj + 8) = 0;
+                            *(u32*)((u8*)obj + 0xC) = 0;
+                            *(u32*)((u8*)obj + 0x10) = 0;
                         }
                     }
                 }
             }
         }
-        if (shouldDelete > 0) fn_80128668(self);
+        if (deleteFlag > 0) fn_80128668(obj);
     }
-    return self;
+    return obj;
 }
 
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
