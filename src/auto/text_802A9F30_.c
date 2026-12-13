@@ -60,7 +60,7 @@ extern void clearEffectArgs(void *);
 extern void *constructNewArray(void *, void (*)(void), void *, int, int);
 extern int RegisterTextureByName(const char *, int);
 extern void fn_802AB500(void);
-extern void fn_802AB5B8(void);
+extern void initCarEffectEntries(void);
 extern void Event_RegisterHandler(void *, int);
 extern void *getSceneState(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
@@ -880,7 +880,7 @@ void fn_802AB21C(void) {
         r29[1] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
     }
     lbl_8055F924 = r29;
-    fn_802AB5B8();
+    initCarEffectEntries();
     lbl_8055CC60 = fn_802CAC28(base->name3, 0);
     lbl_8055CC64 = fn_802CAC28(base->name4, 0);
     fn_801EEFDC(fn_802A9F30, 0xF);
@@ -936,7 +936,7 @@ void fn_802AB500(void) {}
 
 #pragma dont_inline on
 /* Initialize all 8 entries in the per-object effect state table (0x108 bytes each). */
-void fn_802AB5B8(void) {
+void initCarEffectEntries(void) {
     extern int gCarEffectEntries;
     int offset = 0;
     int index = 0;

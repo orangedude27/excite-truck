@@ -44,7 +44,7 @@ extern void resetAllChunkSystems(void);
 extern void fn_802A172C(void);
 extern void fn_802A4C20(void);
 extern void fn_802A7C64(void);
-extern void fn_802AB5B8(void);
+extern void initCarEffectEntries(void);
 extern void fn_802A9574(void);
 extern void CarSnapshotPool_rebuild(void);
 extern void *lbl_8055F6C8;
@@ -292,7 +292,7 @@ void fn_80287914(void) {
     fn_802A172C();
     fn_802A4C20();
     fn_802A7C64();
-    fn_802AB5B8();
+    initCarEffectEntries();
     fn_802A9574();
     setRandomSeed(0);
 }
@@ -354,7 +354,7 @@ extern void resetAllChunkSystems(void);
 extern void fn_802A172C(void);
 extern void fn_802A4C20(void);
 extern void fn_802A7C64(void);
-extern void fn_802AB5B8(void);
+extern void initCarEffectEntries(void);
 extern void fn_802A9574(void);
 extern void setRandomSeed(void *);
 extern void fn_8028E1A4(void);
