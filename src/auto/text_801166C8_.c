@@ -1655,7 +1655,13 @@ typedef struct Bink {
     /* +0x1F4 */ BinkTickNode localNode;
     /* +0x210 */ u8 pad210[0x24];
     /* +0x234 */ void *fileData;
-    /* +0x238 */ u8 pad238[0xB0];
+    /* +0x238 */ u8 pad238[0x3C];
+    /* +0x274 */ s32 frameIntervalStart;      /* tick interval tracking starts at */
+    /* +0x278 */ u32 longestFrameTicks;       /* longest frame interval seen */
+    /* +0x27C */ s32 longestFrameTicksAt;     /* frame that interval belonged to */
+    /* +0x280 */ u32 secondLongestFrameTicks;
+    /* +0x284 */ s32 secondLongestFrameTicksAt;
+    /* +0x288 */ u8 pad288[0x60];
     /* +0x2E8 */ u32 frameCount;
     /* +0x2EC */ u8 pad2EC[0x4];
     /* +0x2F0 */ BinkFrame *frames;
