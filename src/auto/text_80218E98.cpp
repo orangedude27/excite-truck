@@ -9069,17 +9069,17 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
     drawBoxBorder(imageSet, x, y, width, height);
 }
 
-extern "C" void *constructTabItemBox(void *object) {
+/* Construct a TabItemBox: run the base widget layout init, install its vtable, load the tab_box.art artwork set, and log an error if it is missing. */ extern "C" void *constructTabItemBox(void *object) {
     /* Construct a TabItemBox object: run base init, install its vtable, load box artwork, and warn on failure. */
-    s32 result;
+    s32 artSet;
     void *vtable;
 
     constructUiWidgetFromLayout();
     vtable = gTabItemBoxVtable;
     *(void **)object = vtable;
-    result = ((s32 (*)(void *, void *))ArtSetGet)(sTabBoxArtName, gTabItemBoxVtable);
-    *(s32 *)((u8 *)object + 0x244) = result;
-    if (result == 0)
+    artSet = ((s32 (*)(void *, void *))ArtSetGet)(sTabBoxArtName, gTabItemBoxVtable);
+    *(s32 *)((u8 *)object + 0x244) = artSet;
+    if (artSet == 0)
         Abend_Log(sTabBoxArtLoadFailMsg);
     return object;
 }
