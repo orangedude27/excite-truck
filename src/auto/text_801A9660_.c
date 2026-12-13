@@ -1097,7 +1097,11 @@ extern void fn_8017C7C8(void *, float *, float *);
 extern float lbl_805624AC, lbl_805624DC, lbl_805624E0, lbl_805624E4;
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void updateObstacle(void *arg0) {
+/* Advance one obstacle for this frame: restart it when it is thrown fast enough,
+ * relax or freeze its motion while it is active (a static obstacle snaps back to
+ * its initial matrix), emit a type-9 event record with the transformed local point,
+ * and clear the collider counter used by the physics step. */
+extern "C" void updateObstacle(void *obstacle) {
     extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
     extern void appendEventRecord(int, void *, int);
     struct Mtx48 {
@@ -1116,19 +1120,19 @@ extern "C" void updateObstacle(void *arg0) {
         Vec vel;
         Vec angVel;
         u8 pad_130[0xb4];
-        s32 field_1e4;
+        s32 colliderCount;
         u8 pad_1e8;
-        u8 field_1e9;
+        u8 colliderEnabled;
         u8 pad_1ea[2];
         Mtx48 initMtx;
         f32 activateTime;
         u8 isActive;
-        u8 field_221;
-        u8 field_222;
+        u8 useStaticTransform;
+        u8 externalUpdate;
         u8 pad_223[5];
         Vec localPt;
-        u8 field_234;
-        u8 field_235;
+        u8 eventActive;
+        u8 sendEvents;
         u8 pad_236[2];
         f32 timer;
     };
@@ -1139,30 +1143,30 @@ extern "C" void updateObstacle(void *arg0) {
         void *object;
         u8 flag;
     } work;
-    Obstacle *obj = (Obstacle *)arg0;
-    char *p = (char *)arg0;
-    if (obj->field_222 != 0) {
-        obj->field_1e9 = 0;
-        fn_8017C7C8(arg0, work.second, work.first);
+    Obstacle *obj = (Obstacle *)obstacle;
+    char *p = (char *)obstacle;
+    if (obj->externalUpdate != 0) {
+        obj->colliderEnabled = 0;
+        fn_8017C7C8(obstacle, work.second, work.first);
         return;
     }
     if (PSVECDotProduct(&obj->vel, &obj->vel) > lbl_805624DC ||
         PSVECDotProduct(&obj->angVel, &obj->angVel) > lbl_805624DC) {
         if (*(float *)(p + 0x64) > lbl_805624E0)
-            activateObstacle(arg0);
+            activateObstacle(obstacle);
     }
     if (obj->isActive != 0) {
         if (gFrameCount == 1 ||
             sCurrentGameTime > lbl_805624AC + obj->activateTime) {
-            fn_801AC254(arg0);
+            fn_801AC254(obstacle);
             obj->angVel.x = 0.0f;
             obj->angVel.y = 0.0f;
             obj->angVel.z = 0.0f;
             obj->vel.x = 0.0f;
             obj->vel.y = 0.0f;
             obj->vel.z = 0.0f;
-        } else if (obj->field_221 == 0) {
-            fn_8017B81C(arg0);
+        } else if (obj->useStaticTransform == 0) {
+            fn_8017B81C(obstacle);
             obj->vel.x *= 0.99983317f;
             obj->vel.y *= 0.99983317f;
             obj->vel.z *= 0.99983317f;
@@ -1170,10 +1174,10 @@ extern "C" void updateObstacle(void *arg0) {
             obj->angVel.y *= 0.99983317f;
             obj->angVel.z *= 0.99983317f;
             if (obj->timer > 0.0f)
-                clampObstacleAxisVelocity(arg0);
-            obj->field_234 = (obj->field_234 != 0 && *(float *)(p + 0x4c) > lbl_80562478);
+                clampObstacleAxisVelocity(obstacle);
+            obj->eventActive = (obj->eventActive != 0 && *(float *)(p + 0x4c) > lbl_80562478);
         } else {
-            fn_8017B81C(arg0);
+            fn_8017B81C(obstacle);
             obj->angVel.x = 0.0f;
             obj->angVel.y = 0.0f;
             obj->angVel.z = 0.0f;
@@ -1181,13 +1185,13 @@ extern "C" void updateObstacle(void *arg0) {
             obj->vel.y = 0.0f;
             obj->vel.z = 0.0f;
             obj->mtx = obj->initMtx;
-            ((void (*)(void *))updateNodeTransform)(arg0);
+            ((void (*)(void *))updateNodeTransform)(obstacle);
         }
         if (*(float *)(p + 0x64) < lbl_805624E0) {
             obj->d2();
         }
     }
-    if (obj->field_235 != 0) {
+    if (obj->sendEvents != 0) {
         if (&work.output == &obj->localPt) {
             f32 x, y, z;
             f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
@@ -1224,11 +1228,11 @@ extern "C" void updateObstacle(void *arg0) {
         work.output.x += obj->worldPos.x;
         work.output.y += obj->worldPos.y;
         work.output.z += obj->worldPos.z;
-        work.object = arg0;
-        work.flag = obj->field_234;
+        work.object = obstacle;
+        work.flag = obj->eventActive;
         appendEventRecord(9, &work.output, 0x14);
     }
-    obj->field_1e4 = 0;
+    obj->colliderCount = 0;
 }
 #pragma cplusplus reset
 
