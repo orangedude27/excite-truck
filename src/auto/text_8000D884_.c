@@ -203,7 +203,7 @@ int isIdentSlotEmpty(int slot) {
 
 extern int identCallbackCount;
 extern unsigned int identCallbackTable[];
-extern char lbl_802FC264[];
+extern char duplicateCallbackWarning[];
 extern void Abend_Log();
 #pragma push
 #pragma scheduling invalid_target
@@ -216,7 +216,7 @@ void registerIdentCallback(int callback) {
     entry = identCallbackTable;
     for (; count > 0; count--) {
         if (*entry == (unsigned int)callback) {
-            ((void (*)(const char *, ...))Abend_Log)(lbl_802FC264, callback);
+            ((void (*)(const char *, ...))Abend_Log)(duplicateCallbackWarning, callback);
             return;
         }
         entry++;
@@ -342,5 +342,5 @@ void notifyIdentCallbacks(int event) {
 #pragma use_lmw_stmw on
 extern int identCallbackCount;
 extern unsigned int identCallbackTable[];
-extern char lbl_802FC264[];
+extern char duplicateCallbackWarning[];
 extern void Abend_Log();
