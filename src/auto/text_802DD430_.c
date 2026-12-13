@@ -16,7 +16,7 @@ void initCpuLightBillboardBatch(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED5DC = initCpuLightBillboardBatch;
 #pragma push
 #pragma scheduling invalid_target
-void initCpuLightBillboardBatch(void) {
+/* cpulight module static constructor (.ctors): push this module's static-destructor record, seed the shared render defaults (0x100/0x405/0x401), then point the global billboard batch at its 10-record inline buffer (capacity 10, count 0) and register destroyCpuLightBillboardBatch for exit. */ void initCpuLightBillboardBatch(void) {
     /* Static initializer: register a destructor for gCpuLightStaticDtor, initialize the
      * global object gCpuLightBillboardBatch (self pointer +12, capacity 10, count 0) and
      * register its destructor destroyCpuLightBillboardBatch. */
