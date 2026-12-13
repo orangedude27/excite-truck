@@ -22,7 +22,7 @@ void rjoyInitFieldOffsets(void *);
 void removeBgCallback(void *);
 void RjoyShutdown(void);
 
-extern u8 lbl_80422380[0x20];
+extern u8 gPadConfig[0x20];
 extern void *gActiveController;
 #pragma scheduling invalid_target
 void fn_80129400(void) {
@@ -42,13 +42,13 @@ void fn_80129400(void) {
 #pragma push
 #pragma scheduling 603
 void fn_80129458(void) {
-    lbl_80422380[0] = 1;
-    *(u16 *)(lbl_80422380 + 6) = 0x58;
-    *(u16 *)(lbl_80422380 + 4) = 0x54;
-    lbl_80422380[2] = 0;
-    *(u16 *)(lbl_80422380 + 12) = 0x1B;
-    *(u16 *)(lbl_80422380 + 8) = 0x43;
-    *(u16 *)(lbl_80422380 + 10) = 0x53;
+    gPadConfig[0] = 1;
+    *(u16 *)(gPadConfig + 6) = 0x58;
+    *(u16 *)(gPadConfig + 4) = 0x54;
+    gPadConfig[2] = 0;
+    *(u16 *)(gPadConfig + 12) = 0x1B;
+    *(u16 *)(gPadConfig + 8) = 0x43;
+    *(u16 *)(gPadConfig + 10) = 0x53;
     lbl_804223A0[0] = 1;
     lbl_804223A0[2] = 1;
     lbl_804223A0[1] = 0;
@@ -326,13 +326,13 @@ void fn_80129AEC(void *controllerIndex) {
     } while (controllerIndex < 4);
 }
 
-/* Apply controller config table lbl_80422380 to all four 0x80-byte input state
+/* Apply controller config table gPadConfig to all four 0x80-byte input state
  * entries. */
 void updateAllPadStates(void) {
     u8 *entry = sPadStateRecords;
     s32 index = 0;
     do {
-        updatePadState(entry, index, lbl_80422380);
+        updatePadState(entry, index, gPadConfig);
         index++;
         entry += 0x80;
     } while (index < 4);
