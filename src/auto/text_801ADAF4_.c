@@ -5,7 +5,7 @@
 
 extern s32 operatorNew(s32, void *);
 extern void fn_80128668(void *);
-extern void *lbl_8055E604;
+extern void *sNodeListHead;
 extern char lbl_8033596C[];
 extern void *lbl_8055A8B8;
 extern const f32 floatZeroPointZero;
@@ -310,7 +310,7 @@ void *fn_801AE180(void) {
     void *temp_r3_2, *temp_r5;
     u8 *temp_r3_3, *temp_r5_2, *temp_r7, *temp_r8, *var_r6;
 
-    temp_r31 = lbl_8055E604;
+    temp_r31 = sNodeListHead;
     temp_r3_2 = *temp_r31;
     if ((temp_r3_2 == 0) || (*(s32 *)((u8 *)temp_r3_2 + 4) == 0x40)) {
         temp_r3_3 = (u8 *)operatorNew(0xA08, *(void **)((u8 *)temp_r31 + 4));
@@ -409,16 +409,16 @@ void fn_801AE4C4(void) {
     if (result != NULL) {
         *(s32 *)result = 0;
         *(void **)((u8 *)result + 4) = &lbl_8055A8B8;
-        lbl_8055E604 = result;
+        sNodeListHead = result;
     }
 }
 
 #pragma scheduling off
-/* Frees all nodes in the singly linked list whose head is stored in lbl_8055E604,
+/* Frees all nodes in the singly linked list whose head is stored in sNodeListHead,
  * then frees the list head and clears the global pointer. */
 void fn_801AE50C(void) {
     struct { void *listHead; void *nextNode; void *node; } locals;
-    locals.listHead = lbl_8055E604;
+    locals.listHead = sNodeListHead;
     if (locals.listHead != 0) {
         while ((locals.node = *(void *volatile *)locals.listHead) != 0) {
             locals.nextNode = *(void **)locals.node;
@@ -427,6 +427,6 @@ void fn_801AE50C(void) {
         }
         fn_80128668(locals.listHead);
     }
-    lbl_8055E604 = 0;
+    sNodeListHead = 0;
 }
 #pragma scheduling on
