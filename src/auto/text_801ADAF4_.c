@@ -416,7 +416,7 @@ void fn_801AE4C4(void) {
 #pragma scheduling off
 /* Frees all nodes in the singly linked list whose head is stored in sNodeListHead,
  * then frees the list head and clears the global pointer. */
-void fn_801AE50C(void) {
+void freeNodeList(void) {
     struct { void *listHead; void *nextNode; void *node; } locals;
     locals.listHead = sNodeListHead;
     if (locals.listHead != 0) {
