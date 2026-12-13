@@ -33,16 +33,16 @@ extern void releaseArtSet(void *);
 extern void fn_80128668(void *);
 #pragma scheduling invalid_target
 /* Destructor-like cleanup: release the owned resource at offset 0x50, clear it, and optionally free the object when arg1 > 0. */
-void *deleteArtSetHolder(void *object, int shouldFree) {
-    if (object != 0) {
-        void *resource = *(void **)((char *)object + 0x50);
+/* Destroying-destructor for an art set holder: release and clear its art set ref at +0x50, and optionally delete the object */ void *deleteArtSetHolder(void *self, int deleteFlag) {
+    if (self != 0) {
+        void *resource = *(void **)((char *)self + 0x50);
         if (resource != 0) {
             releaseArtSet(resource);
         }
-        *(void **)((char *)object + 0x50) = 0;
-        if (shouldFree > 0) fn_80128668(object);
+        *(void **)((char *)self + 0x50) = 0;
+        if (deleteFlag > 0) fn_80128668(self);
     }
-    return object;
+    return self;
 }
 #pragma push
 #pragma processor 750
