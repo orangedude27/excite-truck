@@ -311,7 +311,7 @@ extern "C" s32 fn_80149274(Dummy_80149274 *colorSource) {
 }
 #pragma cplusplus off
 /* Adjusts the byte field at offset 0x18 of an indexed sub-object by a delta and clamps it to [0, 255]. */
-void fn_801492AC(void *arg0, f32 *arg1, s32 arg2) {
+void adjustByteFieldClamped(void *arg0, f32 *arg1, s32 arg2) {
     u8 *obj = (u8 *)(arg2 + ((s32 *)arg0)[1]);
     f32 clampedValue = sByteClampMax;
     f32 delta = *arg1;
