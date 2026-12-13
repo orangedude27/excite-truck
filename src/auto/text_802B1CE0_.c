@@ -1073,16 +1073,17 @@ extern int gDebugTriangleCount;
 int buildLayerSpawnList(int);
 #pragma dont_inline on
 #pragma dont_inline reset
-/* Applies buildLayerSpawnList to each element in the container. */
-void rebuildLayerSpawnLists(int *arg0) {
-    int *container = arg0;
+/* Rebuild the spawn list of every layer in a material set (base pointer at +0,
+ * layer count at +4); run by the debug material viewer when the selection changes. */
+void rebuildLayerSpawnLists(int *layerSet) {
+    int *set = layerSet;
     int i = 0;
     goto check;
 loop:
-    buildLayerSpawnList(*getMaterialGroupAt(container, i));
+    buildLayerSpawnList(*getMaterialGroupAt(set, i));
     i++;
 check:
-    if (i < getMaterialGroupCount(container)) {
+    if (i < getMaterialGroupCount(set)) {
         goto loop;
     }
 }
