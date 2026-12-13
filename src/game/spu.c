@@ -966,7 +966,7 @@ __declspec(section ".sdata") extern unsigned char *lbl_8055FF94;
     return 0;
 }
 #pragma scheduling on
-/* Release an SPU voice channel: warn if still playing, drop the sample's active-channel count, clear the in-use flag, decrement the global active voice count. */ void spuChannelRelease(void *channel) {
+/* Release an SPU voice channel: panic if it was still marked playing, drop the sample's active-channel count, clear the in-use flag, and decrement the global active voice count. */ /* Release an SPU voice channel: warn if still playing, drop the sample's active-channel count, clear the in-use flag, decrement the global active voice count. */ void spuChannelRelease(void *channel) {
     /* Release an SPU voice channel: if it was still marked playing, log the
        channel and sample; drop the sample's active-channel count, clear the
        channel's in-use flag, and decrement the global active voice count. */
