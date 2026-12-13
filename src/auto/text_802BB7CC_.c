@@ -33,10 +33,10 @@ void *fn_802BB824(void *object, int shouldDelete) {
 
 #pragma push
 #pragma dont_inline on
-int loadTextureByPath(int path) {
+/* Load a texture slot by name (used by loadMatMapLayers): register the texture by name (type 0) when the path is valid and its resource resolves, else return -2. */ int loadTextureByPath(int texturePath) {
     int isReady = 0;
-    if (path != 0 && fn_8012C33C() != 0) isReady = 1;
-    if (isReady != 0) return RegisterTextureByName(path, 0);
+    if (texturePath != 0 && fn_8012C33C() != 0) isReady = 1;
+    if (isReady != 0) return RegisterTextureByName(texturePath, 0);
     return -2;
 }
 #pragma pop
