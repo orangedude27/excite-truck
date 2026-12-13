@@ -3095,7 +3095,7 @@ void *nw4hbm::snd::detail::SeqFileReader::GetBaseAddress() const {
 extern "C" void OSCancelAlarm(void *);
 /* Construct a nw4hbm::snd::detail::SeqPlayer: install its primary and secondary
  * vtables and clear its state, registration flag and link-list node. */
-extern "C" void fn_800EEE8C(void *arg0) {
+extern "C" void constructSeqPlayer(void *arg0) {
     u8 *player = (u8 *)arg0;
     *(s32 *)(player + 4) = -1;
     *(s32 *)(player + 8) = 0;
