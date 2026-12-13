@@ -1010,7 +1010,8 @@ void getPlayerViewportRect(long *outLeft, long *outTop, long *outRight, long *ou
 #undef sPlayerConfigs
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 float GetPlayerSpeed(long playerIndex) {
     /* Multiply the player's speed field (+0x38 of the 0xE0-byte config entry, negative
        index selects the current player) by a scale factor from {1,1,2,2} chosen by
