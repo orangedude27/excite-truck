@@ -177,7 +177,7 @@ extern void buildContestEntries(void);
 extern s32 sTutorialLevelName;
 extern s32 lbl_8055A0B4;
 extern s32 sTutorialLevelValue;
-extern s32 lbl_8055A0C0;
+extern s32 gTutorialChallengeCount;
 extern u8 lbl_8055E2DC;
 
 extern s32 findTutorialContest(s32);
@@ -404,7 +404,7 @@ void* fn_80160C8C(void* arg0, s32 arg1) {
  * level-select menu uses this as its highest selectable entry. */
 s32 fn_80160CE4(void) {
 #define challenge_step_max sTutorialLevelValue
-#define challenge_step_base lbl_8055A0C0
+#define challenge_step_base gTutorialChallengeCount
     return challenge_step_max - challenge_step_base;
 #undef challenge_step_max
 #undef challenge_step_base
@@ -1350,7 +1350,7 @@ struct Obj_80161F10 {
 extern char sPlayerCarParamName[];
 extern char sPlayerColorParamName[];
 extern s32 gTutorialValue;
-extern s32 lbl_8055A0C0;
+extern s32 gTutorialChallengeCount;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma pool_strings off
@@ -1392,10 +1392,10 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
         applyDriverSelection(i, (s32)manager, (s32)item, selection);
     }
     gTutorialValue = arg0;
-    lbl_8055A0C0 = fn_801615B4(arg0);
+    gTutorialChallengeCount = fn_801615B4(arg0);
     MSingle_DoEventForTarget(value, &pad[0]);
     gTutorialValue = -1;
-    lbl_8055A0C0 = -1;
+    gTutorialChallengeCount = -1;
     fn_80137C80(0);
     ClearAchievementBlocksThunk();
     getTutorialLevel();
