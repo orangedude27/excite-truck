@@ -1107,7 +1107,7 @@ extern void fn_801DF6FC(void);
 extern void fn_801E0710(void);
 extern void fn_801E1D38(void *, int);
 extern void fn_801E2188(void);
-extern void fn_801E21BC(void);
+extern void initCollisionSystem(void);
 extern void fn_801FA978(void);
 extern void fn_8020C41C(void);
 extern void Camera_Init(void);
@@ -1235,7 +1235,7 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   MemStreamPtr_destroy((void *) var_r26_2);
   fn_801B52CC();
-  fn_801E21BC();
+  initCollisionSystem();
   PumpSystemTasks();
   fn_8017D2CC(0x200);
   raceStepCount = var_r31;
