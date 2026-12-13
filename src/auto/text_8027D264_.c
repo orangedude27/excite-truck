@@ -855,7 +855,7 @@ extern int getCurrentIdentSlot(void);
 extern void getIdentSlotName(void);
 extern void setIdentSlotName(int arg0);
 extern void getInputNibble(void);
-extern void fn_80137C84(int arg0);
+extern void initLeagueEntry(int arg0);
 extern void fn_8001FD4C(int arg0);
 extern void resetPlayerDriver(int arg0);
 extern void fn_802840F4(void);
@@ -977,7 +977,7 @@ int __repair_phase_bab1;
       applyDriverSelection(0, spE8, sp10, spC);
       getCurrentIdentSlot();
       ((void (*)(int, int)) setIdentSlotName)(((int (*)(void)) getIdentSlotName)(), 0);
-      ((void (*)(int, int)) fn_80137C84)(((int (*)(void)) getInputNibble)(), 0);
+      ((void (*)(int, int)) initLeagueEntry)(((int (*)(void)) getInputNibble)(), 0);
       fn_8001FD4C(((int (*)(int)) fn_8027DE68)(0) == 0);
       t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
       if (((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0) != 0)

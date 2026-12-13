@@ -106,7 +106,7 @@ void fn_8023D4B8(int arg0) {
     lbl_8055F19C = (void *)arg0;
     fn_8023DB68();
     fn_80137C78(1);
-    fn_80137C84(arg0, 0);
+    initLeagueEntry(arg0, 0);
     initDriverSystem();
     fn_80137C98(arg0);
     lbl_8055F198 = (void *)getOrCreateDriverInterface();
@@ -346,7 +346,7 @@ void fn_8023DBCC(void) {
 #define g_savedHeadCount lbl_8055BC54
 #define g_savedHeads lbl_804987D0
 #define PrepareHeadRestore fn_80137C78
-#define RestoreHead fn_80137C84
+#define RestoreHead initLeagueEntry
     long *dst;
     long i;
 

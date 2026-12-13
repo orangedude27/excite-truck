@@ -1331,7 +1331,7 @@ extern s32 applyDriverSelection(s32, s32, s32, s32);
 extern s32 ClearAchievementBlocksThunk(void);
 extern s32 fn_80137C78(s32);
 extern s32 fn_80137C80(s32);
-extern s32 fn_80137C84(s32);
+extern s32 initLeagueEntry(s32);
 extern s32 fn_801615B4(s32);
 extern s32 getTutorialLevel(void);
 extern s32 MSingle_DoEventForTarget(s32, void *);
@@ -1375,7 +1375,7 @@ extern "C" void startTutorialChallenge(s32 arg0, s32 arg1) {
         s32 selection;
         s32 index;
 
-        ((void (*)(s32, s32))fn_80137C84)(getInputNibble(), i);
+        ((void (*)(s32, s32))initLeagueEntry)(getInputNibble(), i);
         manager = *(s32 **)((char *)getCarDef(i) + 4);
         item = *(s32 **)((char *)findRecordById((s32)manager) + 4);
         if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(sPlayerCarParamName)) {

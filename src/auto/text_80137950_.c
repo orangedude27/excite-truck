@@ -14,7 +14,7 @@ extern char badLeaguePanicMsg[];        /* "driver: bad league %d" */
 extern void fn_80128668(void*);    /* free */
 extern void Abend_Panic(const char *, ...); /* debug/log print */
 extern int getRecordEntryCount(void);
-void fn_80137C84(int, int);
+void initLeagueEntry(int, int);
 extern void *getValueFile(void *);       /* load a .val file */
 extern void releaseValueFile(void *);        /* close a .val file */
 extern int sprintf(char *, const char *, ...);
@@ -194,7 +194,7 @@ void fn_80137C80(int index) {
     resetPlayerDriver();
 }
 
-void fn_80137C84(int unused, int context) {
+void initLeagueEntry(int unused, int context) {
     /* Initialize one entry of the per-context league map to the identity: context 'context' maps to league 'context'. */
     sContextLeagueMap[context] = context;
 }
@@ -216,10 +216,10 @@ int __AXGetStackHead_80137CFC(int slot) {
 }
 
 void initControlSlotMap(void) {
-    /* Initialize the 4-entry table by setting each slot's mapping to its own index (via fn_80137C84). */
+    /* Initialize the 4-entry table by setting each slot's mapping to its own index (via initLeagueEntry). */
     int index = 0;
     do {
-        fn_80137C84(index, index);
+        initLeagueEntry(index, index);
         index++;
     } while (index < 4);
 }

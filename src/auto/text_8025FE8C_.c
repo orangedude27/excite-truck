@@ -149,7 +149,7 @@ extern "C" s32 getCurrentIdentSlot(void);
 extern "C" void *getIdentSlotName(s32);
 extern "C" void setIdentSlotName(const char *, s32);
 extern "C" s32 getInputNibble(void);
-extern "C" void fn_80137C84(s32, s32);
+extern "C" void initLeagueEntry(s32, s32);
 extern "C" void *getEventContestEntry(s32, s32);
 extern "C" void fn_8023BF4C(void *);
 extern "C" void resetPlayerDriver(s32);
@@ -234,7 +234,7 @@ closeWidgets:
     #pragma cplusplus reset
     applyDriverSelection(0, firstVal, localC, local8);
     setIdentSlotName((const char *)getIdentSlotName(getCurrentIdentSlot()), 0);
-    fn_80137C84(getInputNibble(), 0);
+    initLeagueEntry(getInputNibble(), 0);
     {
         char buf[0xB0];
         s32 st[4];

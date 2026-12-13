@@ -11,7 +11,7 @@ typedef struct { s32 pad; s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Dst8023C
 typedef struct { s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Src8023C210;
 extern s32 getCarDef(s32);
 extern s32 getInputNibble(void);
-extern s32 fn_80137C84(s32, s32);
+extern s32 initLeagueEntry(s32, s32);
 extern void fn_80137C80(s32);
 extern void fn_80137C78(s32);
 
@@ -210,7 +210,7 @@ void MSingle_RefreshDrivers(void) {
     for (driverIndex = 0; driverIndex < driverCount; driverIndex++) {
         driverId = *(s32 *)((u8 *)getCarDef(driverIndex) + 4);
         fn_802411D0(driverIndex, &vehicleId, &overrideValue, &league);
-        fn_80137C84(league, driverIndex);
+        initLeagueEntry(league, driverIndex);
         resetPlayerDriver(driverIndex);
         applyDriverSelection(driverIndex, driverId, vehicleId, overrideValue);
     }
@@ -278,7 +278,7 @@ extern u8 lbl_8055F291;
     s32 mirrorMode;
     u8 resetFlag;
     fn_80137C78(1);
-    fn_80137C84(getInputNibble(), 0);
+    initLeagueEntry(getInputNibble(), 0);
     driverId = *(s32 *)((u8 *)getCarDef(0) + 4);
     vehicleParam = *(s32 *)((u8 *)getVehicleByIndex(*(s32 *)((u8 *)getCarDef(0) + 0x4C)) + 4);
     trackParam = *(s32 *)((u8 *)getCarDef(0) + 0x50);
@@ -534,9 +534,9 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
         s32 i;
         for (i = 0; i < channelCount; i++) {
             if (player_count >= 0) {
-                fn_80137C84(getInputNibble(), i);
+                initLeagueEntry(getInputNibble(), i);
             } else {
-                fn_80137C84(i, i);
+                initLeagueEntry(i, i);
             }
             fn_80137C7C(*(s32 *)((u8 *)getCarDef(i) + 4), i);
         }

@@ -571,7 +571,7 @@ extern void writeMemCardSaveImage(void), fn_80137C78(int);
 extern char *getIdentName(int);
 extern void setIdentSlotName(const char *, int);
 extern s32 getInputNibble(void);
-extern void fn_80137C84(int, int), runSingleEventSelection(void);
+extern void initLeagueEntry(int, int), runSingleEventSelection(void);
 extern void fn_8025812C(void), fn_8025C054(void), fn_800196FC(void), fn_80161DE4(void);
 extern void fn_8027DE6C(void), startCredits(int,int,int);
 extern void Abend_Panic(const char *, ...);
@@ -715,7 +715,7 @@ s32 fn_80246AE8(void) {
             case 9: /* hand the current profile slot over to player 1 */
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
                 setIdentSlotName(getIdentName(0), 0); fn_80137C78(1);
-                priorSlot = getCurrentIdentSlot(); fn_80137C84(getInputNibble(), priorSlot);
+                priorSlot = getCurrentIdentSlot(); initLeagueEntry(getInputNibble(), priorSlot);
                 fn_80129AEC(getInputNibble()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
