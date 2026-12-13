@@ -8,6 +8,8 @@ extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float cameraPitchBlendBase, cameraPitchLimit, cameraPitchAngleB, cameraPitchAngleA;
 extern float cameraPitchBlendBaseDefault, cameraPitchLimitDefault, cameraPitchAngleBDefault, cameraPitchAngleADefault;
+#define pushStaticDtorRecord fn_8000D838
+#define constructArrayElements fn_8002F53C
 #pragma scheduling invalid_target
 /* Static initializer: resets gCameraPitchDtorRecord state, copies default float
    parameters into cameraPitchBlendBase..cameraPitchAngleA, and constructs the 4-entry
