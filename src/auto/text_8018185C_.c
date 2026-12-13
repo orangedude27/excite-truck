@@ -905,17 +905,17 @@ extern "C" void fn_80182DF4(void *arg0) {
     x25 = maxX - lbl_80561D78;
     y26 = lbl_80561D78 + minY;
     z27 = maxZ - lbl_80561D78;
-    x24 = 0.8f * x25;
-    y23 = 0.36f + minY;
-    hy = 0.5f * (maxY - minY);
-    hz = 0.5f * (minZ + maxZ);
+    x24 = lbl_80561D7C * x25;
+    y23 = lbl_80561D80 + minY;
+    hy = lbl_80561CDC * (maxY - minY);
+    hz = lbl_80561CDC * (minZ + maxZ);
     x18 = maxX - hy;
     y19 = minY + hy;
-    z20 = 0.5f * (z27 + hz);
+    z20 = lbl_80561CDC * (z27 + hz);
     x15 = maxX - lbl_80561D88;
     y16 = lbl_80561D88 + minY;
     z17 = lbl_80561D88 + minZ;
-    z14 = 0.5f * (z17 + hz);
+    z14 = lbl_80561CDC * (z17 + hz);
 
     q0.x = -x24; q0.y = lbl_80561D8C + y23; q0.z = z27;
     d0.x = q0.x - self->pos.x; d0.y = q0.y - self->pos.y; d0.z = q0.z - self->pos.z;
