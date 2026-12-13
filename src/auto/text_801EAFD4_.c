@@ -110,7 +110,7 @@ s32 isKnownModelType(s32 modelType) {
 #pragma dont_inline off
 
 #pragma dont_inline on
-s32 fn_801EB110(void *node) {
+s32 getCachedModelSystem(void *node) {
     /* Look up the cached subsystem object for this node's model-type id (word 4) in the 24-entry cache table. */
     return lbl_804885E8[((u32 *)node)[4]];
 }
@@ -160,7 +160,7 @@ extern "C" void fn_801EB634(void *, s32);
 extern "C" void fn_801EB66C(void *, s32);
 extern "C" void fn_801EB13C(void *, s32);
 extern "C" s32 isKnownModelType(s32);
-extern "C" s32 fn_801EB110(void *);
+extern "C" s32 getCachedModelSystem(void *);
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" char sGrafUnrecognizedModelType[];
@@ -325,7 +325,7 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
             modelNode = (u8 *)*(u32 *)NODE->data;
             if (modelNode != 0 && *(s32 *)modelNode == 1) {
                 if (isKnownModelType(((struct GrafModel *)modelNode)->type) != 0) {
-                    modelSystem = (void *)fn_801EB110(modelNode);
+                    modelSystem = (void *)getCachedModelSystem(modelNode);
                     struct ModelSystem { virtual void f0(); virtual void f1(void *); };
                     ((ModelSystem *)modelSystem)->f1(modelNode);
                 } else {
@@ -448,10 +448,10 @@ state4:
             child[1] = mrModelCreateInstance((const char *)&lbl_8055AFC0, child[2], 0, 0);
             mrModelRegisterTextures(child[2]);
             if (child[0] == 1) {
-                FirstDispatch *first = (FirstDispatch *)fn_801EB110(child);
+                FirstDispatch *first = (FirstDispatch *)getCachedModelSystem(child);
                 first->dispatch(child);
                 context = gEBSceneContext;
-                SecondDispatch *second = (SecondDispatch *)fn_801EB110(child);
+                SecondDispatch *second = (SecondDispatch *)getCachedModelSystem(child);
                 second->dispatch(child, context[1], child[7], context[2], child[6]);
             }
         }
@@ -965,13 +965,13 @@ extern "C" void releaseModelInstance(s32);
 extern "C" void fn_801EC130(s32 unused, void *arg1, s32 arg2) {
     /* If arg1 has a valid secondary id (offset +4 != -1), update it via
        mrModelUnregisterTextures(arg2) and releaseModelInstance(arg1[1]). If arg1's type (offset +0)
-       is 1, look up its object via fn_801EB110 and invoke virtual f3(arg1). */
+       is 1, look up its object via getCachedModelSystem and invoke virtual f3(arg1). */
     if (((s32 *)arg1)[1] != -1) {
         mrModelUnregisterTextures(arg2);
         releaseModelInstance(((s32 *)arg1)[1]);
     }
     if (*(s32 *)arg1 == 1) {
-        s32 (*lookup)(void *) = fn_801EB110;
+        s32 (*lookup)(void *) = getCachedModelSystem;
         void *obj = (void *)lookup(arg1);
         struct Dummy {
             virtual void f0();
