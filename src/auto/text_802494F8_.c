@@ -586,24 +586,24 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(long this_, long deletin
  * this drops the current selection, re-initialises that record, and frees the
  * object when deleteFlag > 0. The guard tests the record's own address -- an
  * inlined member call's `this != NULL` check, so it can never fail. */
-void *raceMovieListDeletingDestructor(void *self, s32 deleteFlag) {
+/* Race-movie list deleting destructor: clear the selection index at 0x11C, re-zero the {items, count, flag} record at 0x10, and free the object when shouldFree > 0. */ void *raceMovieListDeletingDestructor(void *listObj, s32 shouldFree) {
     char *base;
     unsigned int offset;
     s32 zero = 0;
-    if (self != 0) {
-        base = (char *)self;
+    if (listObj != 0) {
+        base = (char *)listObj;
         *(s32 *)(base + 0x11C) = zero;
-        if ((base + 0x10 != 0) && ((char *)self + 0x10 != 0)) {
+        if ((base + 0x10 != 0) && ((char *)listObj + 0x10 != 0)) {
             offset = 0x10;
-            *(s32 *)((char *)self + offset) = zero;
-            *(s32 *)((char *)self + 0x14) = zero;
-            *(s32 *)((char *)self + 0x18) = zero;
+            *(s32 *)((char *)listObj + offset) = zero;
+            *(s32 *)((char *)listObj + 0x14) = zero;
+            *(s32 *)((char *)listObj + 0x18) = zero;
         }
-        if (deleteFlag > 0) {
-            fn_80128668(self);
+        if (shouldFree > 0) {
+            fn_80128668(listObj);
         }
     }
-    return self;
+    return listObj;
 }
 #pragma scheduling reset
 /* Deleting-destructor helper: reset fields at +0x10, +0x18, and +0x1C, then free the
