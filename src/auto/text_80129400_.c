@@ -315,15 +315,15 @@ void fn_80129AEC(void *controllerIndex) {
     gActiveController = controllerIndex;
 }
 
-void initPadStates(void) {
+/* Initialize the 4 controller state slots (0x80 bytes each) from the default config template at lbl_804223A0. */ void initPadStates(void) {
     /* Initialize 4 controller state entries using the default configuration template. */
-    u8 *entry = sPadStateRecords;
-    s32 index = 0;
+    u8 *controllerStates = sPadStateRecords;
+    s32 controllerIndex = 0;
     do {
-        updatePadState(entry, index, lbl_804223A0);
-        index++;
-        entry += 0x80;
-    } while (index < 4);
+        updatePadState(controllerStates, controllerIndex, lbl_804223A0);
+        controllerIndex++;
+        controllerStates += 0x80;
+    } while (controllerIndex < 4);
 }
 
 /* Apply controller config table lbl_80422380 to all four 0x80-byte input state
