@@ -2829,19 +2829,21 @@ extern "C" void fn_8021C6CC(void) {
     ((void (*)())refreshScrollListWidget)();
 }
 
-extern "C" void refreshScrollListWidget(void *arg0) {
-    /* Invoke a virtual method on the object at +0x2A4 for the buffer at +0x254, refresh layout, and flag when active (+0x1A). */
-    class Local {
+/* Refresh a scrollable list/selector widget's label: have the selector callback
+   (+0x2A4) format its current value into the widget's 0x50-byte text buffer (+0x254),
+   then recompute the layout and mark the widget dirty when it is showing. */
+extern "C" void refreshScrollListWidget(void *widget) {
+    class SelectorCallback {
     public:
-        virtual void vf0();
-        virtual void vf4();
-        virtual void apply(void *target, s32 value);
+        virtual void v0();
+        virtual void v1();
+        virtual void FormatText(char *, s32); /* vtable 0x10: writes the value text */
     };
-    void *object = *(void **)((u8 *)arg0 + 0x2A4);
-    ((Local *)object)->apply((u8 *)arg0 + 0x254, 0x50);
-    updateWidgetBounds(arg0);
-    if (*(u8 *)((u8 *)arg0 + 0x1A) != 0)
-        *(u8 *)((u8 *)arg0 + 0x234) = 1;
+    SelectorCallback *selector = (SelectorCallback *)*(void **)((u8 *)widget + 0x2A4);
+    selector->FormatText((char *)widget + 0x254, 0x50);
+    updateWidgetBounds(widget);
+    if (*(u8 *)((u8 *)widget + 0x1A) != 0)
+        *(u8 *)((u8 *)widget + 0x234) = 1;
 }
 
 /* The screen a menu item belongs to.  Its items are kept in a sorted list of
