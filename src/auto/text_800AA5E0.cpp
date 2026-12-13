@@ -1524,7 +1524,7 @@ extern "C" void fn_800AABE0(void) {
 }
 
 extern "C" s32 fn_800AE620(s32, s32, s32, s32);
-extern "C" s32 fn_800B4D00(s32);
+extern "C" s32 isReservedName(s32);
 
 /* ---------------------------------------------------------------------
  * VFiPFENT: the directory entries of a FAT volume.
@@ -1566,7 +1566,7 @@ extern "C" s32 fn_800B4D00(s32);
 #define VF_NAME_UNICODE        2U
 
 /* What looking for room to create an entry can give up with: the name is one
- * the volume will not create (fn_800B4D00), the directory holds no run of free
+ * the volume will not create (isReservedName), the directory holds no run of free
  * entries long enough, or an entry of that name is already there. */
 #define VF_ERR_NAME_NOT_ALLOWED 1
 #define VF_ERR_NO_FREE_ENTRIES  5
@@ -1584,7 +1584,7 @@ extern "C" s32 fn_800B4D00(s32);
  * entry held along the way is compared with the name; one that matches is
  * copied into outEntry and answers VF_ERR_NAME_EXISTS.  A directory that runs
  * out of sectors while it is walked is grown by fn_800AE620, and a name the
- * volume will not create (fn_800B4D00) is refused before anything is read.
+ * volume will not create (isReservedName) is refused before anything is read.
  * Nothing left long enough is VF_ERR_NO_FREE_ENTRIES; 0 is room found.
  */
 /* Scan a directory for a run of free entries long enough for a new entry's name; answer with the run's sectors and position, or VF_ERR_NAME_EXISTS if the name is already present. */ extern "C" s32 VFiPFENT_findFreeEntries(void *outEntry, u32 neededEntries, void *dir, void *freeSectors, s32 name, s32 *outPosition) {
@@ -1605,7 +1605,7 @@ extern "C" s32 fn_800B4D00(s32);
     s32 newRun;
 
     if (((VF_NAME_FLAGS & VF_NAME_UNICODE) == VF_NAME_UNICODE) &&
-        ((u32)((s32 (*)(s32))fn_800B4D00)(name) == 1U)) return VF_ERR_NAME_NOT_ALLOWED;
+        ((u32)((s32 (*)(s32))isReservedName)(name) == 1U)) return VF_ERR_NAME_NOT_ALLOWED;
 
     sectorSize = (u16 *)VF_DIR_VOLUME(dir);
     firstFreeSector = -1;
@@ -3359,7 +3359,7 @@ extern "C" void getNamesFromPathToken(char *arg0, u16 *arg1, void *arg2);
 #pragma opt_lifetimes reset
 extern "C" u8 lbl_80559230;
 extern "C" u8 lbl_80559231;
-extern "C" s32 fn_800B4D00(s32 name);
+extern "C" s32 isReservedName(s32 name);
 
 
 extern "C" s32 fn_800A4D74(void *, u32);

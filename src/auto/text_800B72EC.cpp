@@ -1348,7 +1348,7 @@ extern "C" s32 findVFiPDirectoryEntry(void *dir, void *entryInfo, s32 entryName,
 #pragma pop
 
 extern "C" s32 fn_800AE620(s32, s32, s32, s32);
-extern "C" s32 fn_800B4D00(s32);
+extern "C" s32 isReservedName(s32);
 
 /* ---------------------------------------------------------------------
  * VFiPFENT: the directory entries of a FAT volume.
@@ -1390,7 +1390,7 @@ extern "C" s32 fn_800B4D00(s32);
 #define VF_NAME_UNICODE        2U
 
 /* What looking for room to create an entry can give up with: the name is one
- * the volume will not create (fn_800B4D00), the directory holds no run of free
+ * the volume will not create (isReservedName), the directory holds no run of free
  * entries long enough, or an entry of that name is already there. */
 #define VF_ERR_NAME_NOT_ALLOWED 1
 #define VF_ERR_NO_FREE_ENTRIES  5
@@ -2349,7 +2349,7 @@ extern "C" void getNamesFromPathToken(char *shortName, u16 *longName, void *toke
 #pragma opt_lifetimes reset
 extern "C" u8 lbl_80559230;
 extern "C" u8 lbl_80559231;
-extern "C" s32 fn_800B4D00(s32 name);
+extern "C" s32 isReservedName(s32 name);
 
 
 extern "C" s32 fn_800A4D74(void *, u32);
