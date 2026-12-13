@@ -1951,16 +1951,16 @@ check:
 }
 
 #pragma dont_inline on
-extern "C" void drawDronePoolObjects(void* arg0, void* arg1) {
+/* Draw every drone in the pool's pointer list (+0x50, count at +0x94) via drawActiveDrone. */ extern "C" void drawDronePoolObjects(void* table, void* pool) {
     /* For each pointer in the list at arg1+0x50 (count at arg1+0x94), invoke drawActiveDrone. */
-    void* entry;
-    int index;
-    index = 0;
-    entry = arg1;
-    while (index < *(int*)((char*)arg1 + 0x94)) {
-        drawActiveDrone(*(void**)((char*)entry + 0x50));
-        entry = (char*)entry + 4;
-        index++;
+    void* slot;
+    int i;
+    i = 0;
+    slot = pool;
+    while (i < *(int*)((char*)pool + 0x94)) {
+        drawActiveDrone(*(void**)((char*)slot + 0x50));
+        slot = (char*)slot + 4;
+        i++;
     }
 }
 #pragma dont_inline reset
