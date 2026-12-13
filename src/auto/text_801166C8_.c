@@ -1642,7 +1642,9 @@ typedef struct BinkFrame {
 
 /* The movie object fn_8011770C (BinkOpen) returns; 0x388 bytes. */
 typedef struct Bink {
-    /* +0x00 */ u8 pad00[0x20];
+    /* +0x00 */ u8 pad00[0xC];
+    /* +0x0C */ s32 frame;                /* frame the movie is showing */
+    /* +0x10 */ u8 pad10[0x10];
     /* +0x20 */ u32 flags;
     /* +0x24 */ u8 pad24[0xC4];
     /* +0xE8 */ void *fileBuffer;
