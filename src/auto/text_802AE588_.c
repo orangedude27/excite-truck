@@ -339,7 +339,7 @@ void fn_802AE7C0(void) {
 
 #pragma scheduling invalid_target
 /* Run the shutdown/cleanup sequence for the UI/view subsystems and clear their global state. */
-void runUIFallbackCleanup(void) {
+/* UI/world shutdown sequence: clear the water_layer config mode, release the sky model, shut down the water system (only when the soft-water map texture is absent), then the boat models, tree subsystem, shadow list, UMat/material registries, entry lists, skagbag tables, material-map layers, fan grid cells and the wave-table workspace, and finally drop the active material set. */ void runUIFallbackCleanup(void) {
     gWaterLayerMode = (void *)-1;
     releaseSkyModelHandle();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)
