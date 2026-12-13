@@ -12,7 +12,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, int);
 
 #pragma scheduling invalid_target
-void fn_80160C2C(void) {
+void initGlobalBufferObject(void) {
 #define RegisterStaticDestructor fn_8000D838
 #define StaticDtorRecord lbl_8055E2C0
 #define CapacitySentinel lbl_8055E2C8
@@ -35,4 +35,4 @@ void fn_80160C2C(void) {
 #undef ObjectRegistry
 #undef DestroyGlobalObject
 }
-DECL_SECTION(".ctors") funcptr_t D_802ED1DC = fn_80160C2C;
+DECL_SECTION(".ctors") funcptr_t D_802ED1DC = initGlobalBufferObject;
