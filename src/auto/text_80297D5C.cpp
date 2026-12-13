@@ -50,7 +50,7 @@ extern "C" void updateRaceEffectEntries(void*, int);
 extern "C" u32 attrEngine;
 extern "C" u32 lbl_8055CA98;
 extern "C" u32 lbl_8055CA9C;
-extern "C" float lbl_8056459C;
+extern "C" float zeroConstantFloat;
 extern "C" float lbl_805645B8;
 extern "C" void createEngineFireEffect(void*);
 extern "C" void* createFXSequence(char*);
@@ -131,7 +131,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern float onePointZero;
     extern float lbl_805645B8;
     extern float lbl_805645BC;
-    extern float lbl_8056459C;
+    extern float zeroConstantFloat;
     extern float lbl_80564594;
     extern float lbl_80564598;
     extern float lbl_805645A0;
@@ -175,7 +175,7 @@ extern "C" void fn_80297DC8(void *arg0)
   float f3 = lbl_805645A8;
   float f4 = lbl_805645A4;
   float f5 = lbl_805645A0;
-  float f6 = lbl_8056459C;
+  float f6 = zeroConstantFloat;
   float f7 = lbl_80564598;
   float f8 = lbl_80564594;
   float f9 = onePointZero;
@@ -671,7 +671,7 @@ extern "C" void fn_80298BBC(void *arg0) {
     now = getGameTimeSeconds();
     reset = lbl_805645B8;
     i = 0;
-    threshold = lbl_8056459C;
+    threshold = zeroConstantFloat;
     offset = 0;
     goto test;
     do {
@@ -856,7 +856,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     effectDesc.spreadZ = onePointZero;
     effectDesc.spawnScale = lbl_805645CC;
     effectDesc.gravity = lbl_805645D0;
-    effectDesc.drag = lbl_8056459C;
+    effectDesc.drag = zeroConstantFloat;
     effectDesc.sizeSpeed = lbl_80564594;
     effectDesc.size = lbl_80564598;
     effectDesc.alphaFade = lbl_805645B8;
@@ -896,7 +896,7 @@ extern void fn_801E9DD8(void);
 extern void probeGroundSurface(short *, float *);
 extern int fn_802996B0(int *);
 extern int lbl_8055CA70, lbl_8055CA7C;
-extern float lbl_8056459C, lbl_805645D8, lbl_805645DC;
+extern float zeroConstantFloat, lbl_805645D8, lbl_805645DC;
 extern "C" int fn_802996B0(void *, int *);
 #pragma push
 #pragma processor 750
@@ -943,7 +943,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   *((float *) (dst + 0x38)) = result;
   y = y + ((float *) arg4)[1];
   z += ((float *) arg4)[2];
-  *((float *) (dst + 0x3C)) = lbl_8056459C;
+  *((float *) (dst + 0x3C)) = zeroConstantFloat;
   x4 = x + (((float *) arg4)[0] * lbl_805645D8);
   z3 = z + (((float *) arg3)[2] * lbl_805645D8);
   x3 = x + (((float *) arg3)[0] * lbl_805645D8);
@@ -1001,7 +1001,7 @@ extern "C" void fn_80299504(void* manager) {
     /* RealName: ResetAnimationEntries (symbols can't be renamed yet).
      * Reset the four 0x40-byte animation entries to id = -1, state = 0
      * and a start time of 0.0f. */
-    float value = lbl_8056459C; /* 0.0f */
+    float value = zeroConstantFloat; /* 0.0f */
     *(int*)manager = -1;
     *(int*)((char*)manager + 0x34) = 0;
     *(float*)((char*)manager + 0x38) = value;
@@ -1023,7 +1023,7 @@ extern "C" void updateEffectDrawFades(void *arg0)
   float f2, f4, f5, f6;
   char *p = (char *) arg0;
   f5 = onePointZero;
-  f4 = lbl_8056459C;
+  f4 = zeroConstantFloat;
   f6 = lbl_80564594;
   f2 = lbl_805645E0;
   for (int i = 0; i < 4; i++, p += 0x40)
@@ -1148,7 +1148,7 @@ extern "C" void *fn_802997F4(void *slots, int id) {
 
 extern "C" void fn_802C8E00(int arg0, int arg1, float farg0, float farg1, float farg2, float farg3, float farg4);
 extern float lbl_805645E0;
-extern float onePointZero, lbl_8056459C, lbl_805645E0;
+extern float onePointZero, zeroConstantFloat, lbl_805645E0;
 /* Draw up to four 0xC-byte elements of one 0x40-byte effect slot when the slot's
  * +0x3C alpha scaled by 255 is >= 1: each element's three floats go to fn_802C8E00
  * with the slot color (alpha << 24), a mirror sign that is -1 for elements 2-3,
@@ -1163,8 +1163,8 @@ extern "C" void drawEffectSlotElements(void *effects, int slotIndex) {
             float flagA;
             float flagB;
             if (i & 1) flagA = onePointZero;
-            else flagA = lbl_8056459C;
-            if (i & 2) flagB = lbl_8056459C;
+            else flagA = zeroConstantFloat;
+            if (i & 2) flagB = zeroConstantFloat;
             else flagB = onePointZero;
             int flip = i ^ 1;
             int flipHalf = flip >> 1;
@@ -1293,7 +1293,7 @@ void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
     init[0x78/4] = lbl_805645E4; init[0x7c/4] = lbl_805645E4; init[0x80/4] = lbl_805645E4;
     init[8/4] = onePointZero; init[0xc/4] = onePointZero; init[0x10/4] = onePointZero;
     init[0x84/4] = onePointZero; init[0x88/4] = onePointZero; init[0x8c/4] = onePointZero;
-    init[0x90/4] = lbl_8056459C; init[0x98/4] = lbl_805645A0;
+    init[0x90/4] = zeroConstantFloat; init[0x98/4] = lbl_805645A0;
     init[0xb8/4] = lbl_805645E8; init[0xbc/4] = lbl_805645EC;
     init[0xc0/4] = lbl_805645A8; init[0xc4/4] = lbl_805645AC;
     init[0xd8/4] = lbl_805645B0; init[0xd0/4] = lbl_805645B0; init[0xc8/4] = lbl_805645B0;
@@ -1309,7 +1309,7 @@ void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
     float one, neg, zero, s;
     s = (float)sin((double)(lbl_805645F4 / (float)count));
     neg = -s;
-    zero = lbl_8056459C; one = onePointZero;
+    zero = zeroConstantFloat; one = onePointZero;
     float *p=(float*)unused;
     u32 *w = (u32 *)p;
     u32 w8,w7,w6,w5,w4,w3,w2,w1,w0;
@@ -1332,7 +1332,7 @@ void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
             MatrixMul801FD5E8(frame.matrix.v, frame.matrix.v, q);
         }
     }
-    float endzero=lbl_8056459C;
+    float endzero=zeroConstantFloat;
     *(int*)((char*)out+0x94)=count;
     *(float*)((char*)out+0x98)=endzero;
 }
@@ -1359,11 +1359,11 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
         register int i = 0;
         float previous[3];
         float interpolated[3];
-        previous[0] = lbl_8056459C;
-        previous[1] = lbl_8056459C;
-        previous[2] = lbl_8056459C;
+        previous[0] = zeroConstantFloat;
+        previous[1] = zeroConstantFloat;
+        previous[2] = zeroConstantFloat;
         while (i < *(int *)((char *)obj + 0x94)) {
-            float amount = randFloatInRange(0, lbl_8056459C, onePointZero);
+            float amount = randFloatInRange(0, zeroConstantFloat, onePointZero);
             int count = *(int *)((char *)obj + 0x94);
             int nextIndex = (i + 1) % count;
             char *next = (char *)obj + nextIndex * 0xC;
@@ -1402,7 +1402,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
  *   +0x40 int       the shadow-pool (gTexPatternSlots) slot it holds, -1 when none
  * Initialize a 0x44-byte transform/state block to identity-like floats and invalid indices (-1). */
 extern "C" void initVehicleShadowState(void* state) {
-    float zero = lbl_8056459C;
+    float zero = zeroConstantFloat;
     float one = onePointZero;
     volatile float scratch[3];
     *(volatile float *)((char *)state + 4) = zero;
@@ -1595,7 +1595,7 @@ extern "C" void updateShadowFromCar(void *shadow, void *__restrict car) {
     volatile float vectors[9];
     volatile unsigned int *words = (volatile unsigned int *)car;
     unsigned int m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
-    float zero = lbl_8056459C;
+    float zero = zeroConstantFloat;
 
     m0 = words[0];
     vectors[6] = zero;
@@ -1660,12 +1660,12 @@ extern float lbl_8056460C; /* 2.0f */
     *(int *)(args.desc + 0x04) = 0x1F4;
     *(float *)(args.desc + 0x08) = lbl_80564598;
     *(float *)(args.desc + 0x0C) = onePointZero;
-    args.scratch[3] = lbl_8056459C;
-    args.scratch[4] = lbl_8056459C;
-    args.scratch[5] = lbl_8056459C;
-    *(float *)(args.desc + 0x10) = lbl_8056459C;
-    *(float *)(args.desc + 0x14) = lbl_8056459C;
-    *(float *)(args.desc + 0x18) = lbl_8056459C;
+    args.scratch[3] = zeroConstantFloat;
+    args.scratch[4] = zeroConstantFloat;
+    args.scratch[5] = zeroConstantFloat;
+    *(float *)(args.desc + 0x10) = zeroConstantFloat;
+    *(float *)(args.desc + 0x14) = zeroConstantFloat;
+    *(float *)(args.desc + 0x18) = zeroConstantFloat;
     args.scratch[0] = onePointZero;
     args.scratch[1] = onePointZero;
     args.scratch[2] = onePointZero;
@@ -1767,7 +1767,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
         entry[0x28] = 0;
         *(float*)(((unsigned char*)arg0 + arg1 * 0x2C) + 0x24) = 0.0f;
     }
-    if (entry[0x28] != 0 || *(float*)(entry + 0x24) > lbl_8056459C) {
+    if (entry[0x28] != 0 || *(float*)(entry + 0x24) > zeroConstantFloat) {
         if (farg1 < lbl_80564610) {
             transformTwoPoints((int)arg0, arg1, arg2);
             velocity = (float*)((char*)arg2 + 0x34);
@@ -2578,7 +2578,7 @@ extern "C" void fn_8029BA94(void *__restrict arg0, void *__restrict arg1) {
     }
     if ((state & 0xF) != 2) goto done;
     float deltaTime = readFrameTime();
-    float threshold = lbl_8056459C;
+    float threshold = zeroConstantFloat;
     float currentTime = *(float *)(record + 0xC);
     float elapsed = currentTime - deltaTime;
     *(float *)(record + 0xC) = elapsed;
@@ -2744,7 +2744,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     size2 = 0x40;
     c = lbl_80564598;
     count = 2;
-    d = lbl_8056459C;
+    d = zeroConstantFloat;
     e = lbl_805645A0;
     f = lbl_805645A8;
     g = lbl_805645AC;
@@ -2901,7 +2901,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     count = getTrackCount();
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
     *(void**)arg0 = constructNewArray(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
-    f30v = lbl_8056459C;
+    f30v = zeroConstantFloat;
     f31v = lbl_805645B8;
     srcPtr = (int*)(void*)&frame.sp14;
     for (off = 0, i = 0; i < count; i++, off += 0x20) {
