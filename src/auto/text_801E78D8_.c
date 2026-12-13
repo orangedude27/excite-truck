@@ -31,7 +31,7 @@ extern void fn_801E83D4(void);
 extern void drawPlayerScene(void);
 extern int modeTimerPastIntro(void);
 extern void getPlayerViewportRect(long *, long *, long *, long *, long);
-extern void fn_8020625C(void);
+extern void drawSplitScreenOverlay(void);
 extern void drawLensFlares(void);
 extern void drawWeatherEffects(void);
 extern int isPaHintOptionSet(void);
@@ -582,7 +582,7 @@ second_check:
     if (modeTimerPastIntro() == 0 && (long)lbl_8055EB2C > 1) {
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         getPlayerViewportRect(&values[3], &values[2], &values[1], &values[0], 1);
-        fn_8020625C();
+        drawSplitScreenOverlay();
     }
     if ((long)lbl_8055EB2C == 1) {
         drawLensFlares();

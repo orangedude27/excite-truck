@@ -84,31 +84,30 @@ extern double lbl_805631B0;
 #pragma processor 750
 void fn_802059C0(void)
 {
-  double sp18;
   double sp20;
+  double sp18;
   double bias;
   float temp_f14;
   float temp_f15;
+  float kD4;
   float temp_f16;
   float temp_f19;
   float temp_f21;
   float f1;
   float f0;
   float f2;
-  float f18;
-  float f20;
   float k0;
   float k1;
+  float f18;
   float kC4;
+  float f20;
+  float kD8;
   float kC8;
   float kCC;
-  float kD4;
   float kD0;
-  float kD8;
   float kDC;
   float kE0;
   int n;
-  int idx;
   int i;
   int col;
   int col2;
@@ -127,20 +126,24 @@ void fn_802059C0(void)
     double d;
   } conv;
   temp_f21 = getPathProgress();
-  temp_f19 = temp_f21 * ((float) (*((int *) (((char *) getGameStateSub()) + 8))));
+  temp_f19 = temp_f21 * ((float) (*((int *) (((char *) getGameStateSub()) + ((8 & 0xFFu) & 0xFFu)))));
   n = GetRacerCount();
   sp18 = lbl_805631E8; k0 = lbl_805631A8; i = 0;
   sp20 = lbl_805631E4; k1 = lbl_805631B8; bias = lbl_805631B0;
-  kC4 = lbl_805631C4; kC8 = lbl_805631C8; kCC = lbl_805631CC; kD4 = lbl_805631D4;
+  kC4 = lbl_805631C4;
+  if (1)
+  {
+    kC8 = lbl_805631C8; kCC = lbl_805631CC; kD4 = lbl_805631D4;
+  }
   kD0 = lbl_805631D0; kD8 = lbl_805631D8; kDC = lbl_805631DC; kE0 = lbl_805631E0;
   for (; i < n; i++)
   {
-    idx = ((int (*)(int)) GetPlayerCarIndex)(i);
+    col = ((int (*)(int)) GetPlayerCarIndex)(i);
     if (fn_801B8570() == 0)
     {
       continue;
     }
-    obj = getCarRecord(idx);
+    obj = getCarRecord(col);
     cnt = *((int *) (((char *) obj) + 0x1C));
     f1 = *((float *) (((char *) (*((void **) (((char *) obj) + 8)))) + 0x2C8));
     if (cnt == 0)
@@ -166,12 +169,13 @@ void fn_802059C0(void)
       f0 = k0;
     }
     c4 = (int) (k0 + (f0 * kC8));
-    c24 = (c4 << 24) | ((i == 0) ? (0xFFFF0000) : (0xFF0000FF)); c23 = c24 & 0xFF7F7F7F;
+    c24 = (c4 << 24) | (((i == 0) ? (0xFFFF0000) : (0xFF0000FF)) & 0xFFFF); c23 = c24 & 0xFF7F7F7F;
     if (i == 0)
     {
       f18 = lbl_80563194;
     }
     else
+      if (1)
     {
       f18 = lbl_805631B8;
     }
@@ -182,7 +186,7 @@ void fn_802059C0(void)
     {
       f2 = k1;
     }
-    if (f2 < k0)
+    if (k0 > f2)
     {
       f2 = k0;
     }
@@ -192,7 +196,7 @@ void fn_802059C0(void)
       DrawList_beginProjection(-1);
       beginDrawListPass(6);
       col = c24 & 0xFFFFFF; col2 = c23 & 0xFFFFFF;
-      drawSplitScreenVertex(col, 0, f18, temp_f14, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(c24 & 0xFFFFFF, 0, f18, temp_f14, lbl_805631A8, lbl_805631A8);
       drawSplitScreenVertex(col2, 0, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631A8);
       f20 = temp_f14 - kD8;
       if (k0 > f20)
@@ -216,7 +220,7 @@ void fn_802059C0(void)
         f20 = k0;
       }
       drawSplitScreenVertex(col, 1, f18, f20, lbl_805631A8, lbl_805631A8);
-      drawSplitScreenVertex(col2, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
+      drawSplitScreenVertex(c23 & 0xFFFFFF, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
       DrawList_endMeshPass();
       DrawList_RestoreNormalMode();
     }
@@ -378,7 +382,7 @@ void releaseCarTextureCache(void) {
 }
 
 #pragma dont_inline reset
-void fn_8020625C(void) {
+void drawSplitScreenOverlay(void) {
     /* Run the post-race update sequence when more than one participant is active. */
     unsigned char previousState;
     if (GetRacerCount() > 1) {
