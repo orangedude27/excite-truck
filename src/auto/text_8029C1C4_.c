@@ -41,7 +41,7 @@ extern void fn_8029CB3C(void);
 extern void fn_8029C934(void);
 extern void fn_8029C650(void);
 extern void fn_8029C3EC(void);
-extern void *fn_8029D464(void *, int);
+extern void *destroyWaterPool(void *, int);
 extern int waterSplashEmitter;
 extern int numWaterPools;
 extern int waterPools[];
@@ -430,7 +430,7 @@ void fn_8029C934(void) {
     int *poolSlot = (int *)waterPools;
     int index = 0;
     while (index < numWaterPools) {
-        fn_8029D464((void *)*poolSlot, 1);
+        destroyWaterPool((void *)*poolSlot, 1);
         ++poolSlot;
         ++index;
     }
@@ -911,7 +911,7 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     return arg0;
 }
 #pragma pop
-void *fn_8029D464(void *self, int deleteSelf) {
+void *destroyWaterPool(void *self, int deleteSelf) {
     /* Release owned allocations/buffers held by self (+0x74 via releaseTextureRef, +0x70 and +0x00 via freeNewArrayBlock); if deleteSelf > 0 also free self. */
     if (self) {
         releaseTextureRef(*(int *)((char *)self + 0x74));
