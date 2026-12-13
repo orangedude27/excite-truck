@@ -56,7 +56,7 @@ static u8 lbl_80558FD0[8] = { 0xFF };
 // Forward declarations
 typedef struct VITiming VITiming;
 typedef struct SomeVIStruct SomeVIStruct;
-s32 fn_80058A00(s32 final, s32 event);
+s32 viShutdownCallback(s32 final, s32 event);
 extern u8 lbl_80311B50[];
 
 // --- .sbss (0x8055DB38 - 0x8055DBF8) ---
@@ -291,7 +291,7 @@ static inline VITiming *getTiming(VITVMode mode)
 }
 
 /* VI shutdown callback: handle shutdown/power-off events, resetting VI state for reset transitions. */
-s32 fn_80058A00(s32 final, s32 event)
+s32 viShutdownCallback(s32 final, s32 event)
 {
     if (final == 0) {
         switch (event) {
@@ -313,7 +313,7 @@ s32 fn_80058A00(s32 final, s32 event)
 }
 
 static OSShutdownFunctionInfo lbl_80311910 = {
-    (OSShutdownFunction)fn_80058A00,
+    (OSShutdownFunction)viShutdownCallback,
     127,
     NULL,
     NULL
