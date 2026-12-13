@@ -1537,25 +1537,29 @@ int findMaterialSetByName(char *name) {
 #pragma scheduling on
 #pragma pop
 /* Resets per-entry state for all entries in every group of the container and clears the pool's active count and global flag. */
-void resetMaterialQueues(void *arg0) {
-    int i = 0;
-    int j;
-    int index = 0;
+void resetMaterialQueues(void *container) {
+    /* Reset the material system's particle-queue state (called from the material
+     * render init in fn_802AEB3C): for every group of the container, clear the
+     * queue head/tail fields (+0x10/+0x14) of each item in its +0x408 array and
+     * reset the node pool's used count; finally clear the queue-overflow counter. */
+    int setIndex = 0;
+    int itemIndex;
+    int offset = 0;
     int innerIndex;
-    while (i < ((int *)arg0)[1]) {
-        void *cur = *(void **)((char *)*(void **)arg0 + index);
+    while (setIndex < ((int *)container)[1]) {
+        void *group = *(void **)((char *)*(void **)container + offset);
         ((int *)gMaterialNodePool)[2] = 0;
-        j = 0;
+        itemIndex = 0;
         innerIndex = 0;
-        while (j < ((int *)cur)[0x103]) {
-            void *entry = *(void **)((char *)*(void **)((char *)cur + 0x408) + innerIndex);
-            ((int *)entry)[5] = 0;
-            ((int *)entry)[4] = 0;
-            j++;
+        while (itemIndex < ((int *)group)[0x103]) {
+            void *item = *(void **)((char *)*(void **)((char *)group + 0x408) + innerIndex);
+            ((int *)item)[5] = 0;
+            ((int *)item)[4] = 0;
+            itemIndex++;
             innerIndex += 4;
         }
-        index += 4;
-        i++;
+        offset += 4;
+        setIndex++;
     }
     gMaterialQueueOverflowCount = 0;
 }
