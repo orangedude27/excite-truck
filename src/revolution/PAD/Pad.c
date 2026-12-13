@@ -28,7 +28,7 @@ BOOL padStartProbe(u32 chanMask);
 BOOL fn_800569D0(void);
 void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void SPEC1_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
-void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]);
+void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 BOOL padShutdown(BOOL final, u32 event);
 void SamplingHandler(s16 intr, OSContext* ctx);
 BOOL __PADDisableRecalibration(BOOL disable);
@@ -65,7 +65,7 @@ s32 sProbeChan = 32;
 u32 lbl_80558F78 = PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT;
 static u32 sPadConfig = 0x00000300;
 u32 sPadSpec = 5;
-void (*sMakeStatusFn)(s32 chan, PADStatus* status, u32 data[2]) = fn_80056D5C;
+void (*sMakeStatusFn)(s32 chan, PADStatus* status, u32 data[2]) = PADMakeStatus;
 char sProbeCmdA[4] = "A";
 char sProbeCmdB[4] = "B";
 
@@ -329,7 +329,7 @@ BOOL fn_800569D0(void) {
         case 3:
         case 4:
         case 5:
-            sMakeStatusFn = fn_80056D5C;
+            sMakeStatusFn = PADMakeStatus;
             break;
         }
         sPadSpec = spec;
@@ -448,7 +448,7 @@ static inline s32 sqabs(s32 d) {
 
 #pragma optimization_level 4
 #pragma opt_propagation on
-void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
+void PADMakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
     status->button = (data[0] >> 16) & 0x3fff;
     status->stickX = data[0] >> 8;
     status->stickY = data[0];
