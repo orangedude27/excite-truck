@@ -1349,13 +1349,19 @@ extern "C" s32 releaseResourceRef(void *ownerPtr, void *onRelease, s32 releaseAr
     }
     return entry->useCount == 0;
 }
-/* Finds and returns the first entry in a linked list (next at offset 0xA8) whose name matches (case-insensitive), or NULL if not found. */
+/* Search the resource-set list for the first entry whose name matches `name`
+ * case-insensitively, and return that entry, or NULL when the list ends. */
 extern "C" void *findResourceSetByName(void *listHead, const char *name) {
-    void *entry = listHead;
+    /* A resource-set node: name string at offset 0, intrusive next link at +0xA8. */
+    struct ResourceSetNode {
+        u8 nameAndBody[0xA8];
+        struct ResourceSetNode *next; /* 0xA8 */
+    };
+    struct ResourceSetNode *entry = (struct ResourceSetNode *)listHead;
     goto test;
 body:
     if (stricmp(name, (const char *)entry) == 0) goto done;
-    entry = *(void **)((char *)entry + 0xA8);
+    entry = entry->next;
 test:
     if (entry != 0) goto body;
 done:
