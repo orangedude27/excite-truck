@@ -11,7 +11,7 @@ extern f32 s_floatEpsilon[]; /* [0] = 2^-23: "outside the triangle" tolerance */
 extern f32 lbl_80562A38, lbl_80562A3C; /* 0.0f and 0.001f */
 extern float PSVECSquareDistance(const float *, const float *);
 
-/* 'PMSh' triangle mesh, read from "track.msh" by fn_801CFEAC; fn_801CFA48
+/* 'PMSh' triangle mesh, read from "track.msh" by loadTrackMesh; fn_801CFA48
  * byte-swaps this header and the three arrays it points at in place. */
 typedef struct MeshNode {
     /* 0x00 */ Vec center;   /* bounding sphere centre */
@@ -432,7 +432,7 @@ extern s32 getResourceData(s32, s32 *, s32, s32, u8 *);
 extern void fn_801CFA48(void *);
 #pragma scheduling invalid_target
 /* Load a 'PMsh' mesh resource via getResourceData and byte-swap its header/arrays in place if a swap is requested. */
-void *fn_801CFEAC(void *path) {
+void *loadTrackMesh(void *path) {
     s32 outValue;
     u8 needsSwap;
     void *mesh;

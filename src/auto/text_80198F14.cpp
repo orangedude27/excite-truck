@@ -153,7 +153,7 @@ extern "C" void notifyListeners(void);
 extern "C" void fn_801CFF14(void);
 extern "C" s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
 extern s32 trackMesh;
-extern "C" s32 fn_801CFEAC(void*);
+extern "C" s32 loadTrackMesh(void*);
 extern s32 lbl_803336EC[];
 extern "C" void updateShapeTransform(void*);
 extern "C" void runVehicleSoeventInstance(void);
@@ -5718,7 +5718,7 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(volatile s32 *)((u8 *)arg0 + 0x20) = 100;
     *(volatile s32 *)((u8 *)arg0 + 0x1C) = 0;
     *(volatile void **)arg0 = &lbl_80333728;
-    object = (void *)fn_801CFEAC((void *)arg2);
+    object = (void *)loadTrackMesh((void *)arg2);
     *(volatile void **)((u8 *)arg0 + 0x24) = object;
     vectors = (Vec *)*(void **)((u8 *)object + 0x08);
     i = 1;
@@ -6323,7 +6323,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
 #pragma pop
 extern "C" void fn_801A4E28(void) {
     /* Static initializer: load the "track.msh" mesh resource and cache its pointer in trackMesh. */
-    trackMesh = fn_801CFEAC(&lbl_803336EC[0]);
+    trackMesh = loadTrackMesh(&lbl_803336EC[0]);
 }
 #pragma pop
 /* Release the global subsystem handle trackMesh if set, then clear it. */
