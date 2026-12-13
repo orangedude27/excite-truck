@@ -81,7 +81,7 @@ __declspec(section ".rodata") extern char soundVtable;
 extern float lbl_805631FC;
 extern float lbl_80563200;
 extern float lbl_80563204;
-extern "C" int fn_8012A364(void*, void*);
+extern "C" int objectPoolFree(void*, void*);
 extern "C" int operatorNew(int, void*);
 extern "C" void *objectPoolConstruct(void *, void *, int, int);
 extern "C" int objectPoolAlloc(void*);
@@ -728,7 +728,7 @@ extern "C" void fn_80206C70(void *object) {
         virtual void slot1(int);
         virtual void slot0();
     };
-    fn_8012A364(gSound3DPool, object);
+    objectPoolFree(gSound3DPool, object);
     if (--gSound3DUseCount == 0) {
         if (gSound3DPool)
             ((Callback *)gSound3DPool)->slot1(1);

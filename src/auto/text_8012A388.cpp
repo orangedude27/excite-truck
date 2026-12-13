@@ -109,7 +109,7 @@ extern "C" void addBgObject(s32, s32);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void **objectPoolConstruct(void *, void *, u32, u32);
 extern "C" void *objectPoolAlloc(void **);
-extern "C" void fn_8012A364(void **, void *);
+extern "C" void objectPoolFree(void **, void *);
 extern "C" void *allocAsyncResource(u32, void *);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -254,7 +254,7 @@ extern "C" void *allocAsyncResource(u32 size, void *name) {
 #pragma pop
 extern "C" void releaseAsyncResource(void *element) {
     /* Return an element to the shared pool and destroy the pool when the last user releases it. */
-    fn_8012A364(sAsyncResourcePool, element);
+    objectPoolFree(sAsyncResourcePool, element);
     if (--sAsyncResourcePoolRefCount == 0) {
         delete (Unk8012A570 *)sAsyncResourcePool;
         sAsyncResourcePool = 0;
@@ -266,7 +266,7 @@ extern "C" void releaseAsyncResource(void *element) {
 extern "C" void fn_8012A648(void) {
     /* Prime the shared fixed-size pool: grab one 0x18-byte element (creating the pool if needed) and push it back onto its free list. */
     void *element = allocAsyncResource(0x18, &lbl_805599A0);
-    fn_8012A364(sAsyncResourcePool, element);
+    objectPoolFree(sAsyncResourcePool, element);
 }
 #pragma pop
 #pragma dont_inline reset
@@ -3683,7 +3683,7 @@ extern "C" void loadPoolReleaseObject(void *object) {
 /* Return one item to the shared pool tracked by gAsyncResourceSetPool and destroy the pool
  * when the last outstanding reference is released. */
 extern "C" void fn_8012CA40(void *arg0) {
-    fn_8012A364(gAsyncResourceSetPool, arg0);
+    objectPoolFree(gAsyncResourceSetPool, arg0);
     if (--gAsyncResourceSetUseCount == 0) {
         delete (Unk8012A570 *)gAsyncResourceSetPool;
         gAsyncResourceSetPool = 0;

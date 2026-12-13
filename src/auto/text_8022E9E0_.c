@@ -17,7 +17,7 @@ extern f32 lbl_805635E4;
 extern void *operatorNew(u32, void *); /* named-heap allocation */
 extern void *objectPoolConstruct(void *, void *, u32, u32); /* build an ObjectPool */
 extern void *objectPoolAlloc(void **);     /* pop an element from a pool */
-extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
+extern void objectPoolFree(void **, void *); /* push an element back onto a pool */
 extern void allocAsyncResource(u32, void *);
 extern void releaseAsyncResource(void *);
 extern void Abend_Panic(const char *);
@@ -81,7 +81,7 @@ typedef struct UIContext {
 extern "C" void releaseCNode(void *context) {
     /* Return a context to its object pool and destroy the pool when the live count reaches zero. */
     class PoolObject { public: virtual ~PoolObject(); };
-    fn_8012A364(cnodePool, context);
+    objectPoolFree(cnodePool, context);
     if (--cnodeLiveCount == 0) {
         delete (PoolObject *)cnodePool;
         cnodePool = 0;
@@ -115,11 +115,11 @@ extern "C" void releaseCNode(void *context) {
 #pragma dont_inline on
 #pragma cplusplus on
 // Releases one UIContext: pushes it back onto the "UIContext::pool" free list
-// (fn_8012A364) and, once the last context handed out is back, deletes the pool
+// (objectPoolFree) and, once the last context handed out is back, deletes the pool
 // itself through its virtual destructor and forgets it.
 extern "C" void fn_8022EB30(void *context) {
     class PoolObject { public: virtual ~PoolObject(); };
-    fn_8012A364(sUIContextPool, context);
+    objectPoolFree(sUIContextPool, context);
     if (--sUIContextLiveCount == 0) {
         delete (PoolObject *)sUIContextPool;
         sUIContextPool = 0;

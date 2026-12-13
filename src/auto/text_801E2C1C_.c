@@ -303,7 +303,7 @@ void fn_801E323C(s32 *handle) {
     if (resource != -1) {
         MRModel_ReleaseModel(resource);
     }
-    fn_8012A364((s32)gJointPool, handle);
+    objectPoolFree((s32)gJointPool, handle);
 }
 
 #pragma push

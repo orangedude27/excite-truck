@@ -19,7 +19,7 @@ extern void gxResetDefaultState(void);
 extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 extern void DrawList_setViewport(int, int, int, int);
 /* Fixed-size object pool (constructed by objectPoolConstruct/objectPoolInit, popped by
- * objectPoolAlloc, pushed back by fn_8012A364): `count` elements of `stride`
+ * objectPoolAlloc, pushed back by objectPoolFree): `count` elements of `stride`
  * bytes carved out of one block and threaded into a free list at +0x10. */
 struct ObjectPool {
     void *vtbl;           /* 0x00 */
@@ -56,7 +56,7 @@ struct DrawListWrapper {
 #define NamedAlloc  operatorNew /* void *(int size, const char *name) */
 #define Pool_Init   objectPoolConstruct /* (void *pool, const char *name, int count, int stride) */
 #define Pool_Alloc  objectPoolAlloc /* void *(void *pool): pop one element */
-#define Pool_Free   fn_8012A364 /* (void *pool, void *element): push one back */
+#define Pool_Free   objectPoolFree /* (void *pool, void *element): push one back */
 
 /* Which GX render state the draw lists are drawing in.  Only 0 is read back
  * (DrawList_isOutsideScene asks whether the module is shut down); the other values record
@@ -1385,7 +1385,7 @@ void DrawList_EndAlphaOverlay(void) {
     return element;
 }
 
-extern int fn_8012A364(void *, int);
+extern int objectPoolFree(void *, int);
 extern void *fn_801E7840(int);
 #pragma dont_inline on
 #pragma push
