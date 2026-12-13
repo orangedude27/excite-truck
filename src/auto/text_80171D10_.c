@@ -1489,18 +1489,21 @@ extern void resetAnimPlayer(void);
 /* Returns nonzero if the indexed entry at +0x90 is active and the clamped
  * difference (state->field_19C - sCurrentGameTime) exceeds s_floatEpsilon[0]. */
 int isCrushRecordFinished(void *state, int index) {
+    /* Return the record's enabled byte at +0x90; when enabled, report whether the
+       timer field at +0x19C minus the current game time has elapsed past epsilon
+       (clamped at zero), else 0. */
     extern float s_floatEpsilon[];
     extern float sCurrentGameTime;
-    extern float lbl_80561A44;
-    int result = *((unsigned char *)state + index * 0x1C + 0x90);
-    if (result != 0) {
-        float one = sCurrentGameTime;
-        float value = *(float *)((char *)state + 0x19C) - one;
-        float limit = lbl_80561A44;
-        limit = limit > value ? limit : value;
-        result = !((float)__fabs(limit) <= s_floatEpsilon[0]);
+    extern float lbl_80561A44;  /* 0.0f */
+    int active = *((unsigned char *)state + index * 0x1C + 0x90);
+    if (active != 0) {
+        float gameTime = sCurrentGameTime;
+        float elapsed = *(float *)((char *)state + 0x19C) - gameTime;
+        float clamped = lbl_80561A44;
+        clamped = clamped > elapsed ? clamped : elapsed;
+        active = !((float)__fabs(clamped) <= s_floatEpsilon[0]);
     }
-    return result;
+    return active;
 }
 
 int fn_801742FC(void *state) {
