@@ -1012,16 +1012,26 @@ void getPlayerViewportRect(long *outLeft, long *outTop, long *outRight, long *ou
 
 #pragma scheduling invalid_target
 float GetPlayerSpeed(long playerIndex) {
-    /* Return a scaled per-player float field, defaulting to the current player and selecting a scale factor by mode. */
+    /* Multiply the player's speed field (+0x38 of the 0xE0-byte config entry, negative
+       index selects the current player) by a scale factor from {1,1,2,2} chosen by
+       racer count - 1. */
+#define CurrentPlayerIndex lbl_8055AF0C
+#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sRacerCount lbl_8055EB2C /* racer count cached from the active race object at +0x394 */
+#define sSpeedScaleTable lbl_802F99F8 /* per-racer-count speed scales: 1, 1, 2, 2 */
     long index = playerIndex;
-    long scaleWords[4];
+    long scaleWords[4]; /* copy of sSpeedScaleTable, indexed below */
     long scaleIndex;
     char *playerBase;
-    if (index < 0) index = (long)lbl_8055AF0C;
-    *(struct FourLongs *)scaleWords = *(struct FourLongs *)lbl_802F99F8;
-    scaleIndex = (long)lbl_8055EB2C - 1;
-    playerBase = (char *)lbl_8055EB04 + index * 0xE0;
+    if (index < 0) index = (long)CurrentPlayerIndex;
+    *(struct FourLongs *)scaleWords = *(struct FourLongs *)sSpeedScaleTable;
+    scaleIndex = (long)sRacerCount - 1;
+    playerBase = (char *)sPlayerConfigs + index * 0xE0;
     return *(float *)(playerBase + 0x38) * ((float *)scaleWords)[scaleIndex];
+#undef CurrentPlayerIndex
+#undef sPlayerConfigs
+#undef sRacerCount
+#undef sSpeedScaleTable
 }
 #pragma scheduling on
 long GetPlayerEntryFlag(long playerIndex) {
