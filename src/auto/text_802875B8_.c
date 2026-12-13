@@ -71,7 +71,7 @@ extern s32 gCarEffectIdTable[];
 extern s32 getRenderObjectModel(s32);
 extern s32 findMRJTItemValue(s32, s32);
 extern s32 freeArrayWithCallback(s32, void *(*)(void *, s32));
-extern void *fn_80287C80(void *, s32);
+extern void *destroyCarEffectEntry(void *, s32);
 extern void Abend_Panic(const char *, ...);
 extern const char sModelNoFeatureMsg[];
 #pragma cplusplus on
@@ -515,7 +515,7 @@ void *fn_80287C30(void *arg0) {
     return arg0;
 }
 /* If the object is non-null, release its owned resource handle at offset 0, clear it, and optionally free the object when arg1 > 0. */
-void *fn_80287C80(void *object, s32 shouldFree) {
+void *destroyCarEffectEntry(void *object, s32 shouldFree) {
     if (object != 0) {
         if (*(s32 *)object != 0) {
             releaseValueFile(*(s32 *)object);
@@ -708,7 +708,7 @@ void initCarEffectTable(void) {
     extern char lbl_80348A74[]; /* "efx car tab": the array's name for the allocator */
     int entryCount = getRealCarRecordCount();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
-    gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, fn_80287C80, 0x28, entryCount);
+    gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, destroyCarEffectEntry, 0x28, entryCount);
     {
         int *slotCursor = gCarEffectIdTable;
         int entryOffset;
@@ -742,8 +742,8 @@ void initCarEffectTable(void) {
 
 void fn_802881D4(void) {
     /* Tear down the global per-car effect table: run the entry destructor
-       (fn_80287C80) over every element and free the array, then clear it. */
-    freeArrayWithCallback(gCarEffectTable, fn_80287C80);
+       (destroyCarEffectEntry) over every element and free the array, then clear it. */
+    freeArrayWithCallback(gCarEffectTable, destroyCarEffectEntry);
     gCarEffectTable = 0;
 }
 
