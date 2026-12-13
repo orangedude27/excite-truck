@@ -1365,8 +1365,6 @@ void drSwapSurfaceExt1A(void *arg0) {
 extern const char lbl_8034C3B4[];
 extern f32 lbl_80565010;
 extern f32 lbl_80565014;
-#pragma push
-#pragma processor 750
 void fn_802D65F8(s32 arg0, s32 arg1) {
     struct {
         u8 pad0[8];
@@ -1423,7 +1421,6 @@ void fn_802D65F8(s32 arg0, s32 arg1) {
     }
 done: ;
 }
-#pragma pop
 
 #pragma push
 #pragma small_data off
