@@ -32,7 +32,7 @@ typedef double f64;
 typedef int BOOL;
 extern "C" int CheckPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFiPQ46nw4hbm3snd6detail19ExternalSoundPlayer(void *self, int priority, void *external);
 extern "C" void* AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void*);
-extern "C" void* fn_800FFA10(void*, void*);
+extern "C" void* constructWaveSound(void*, void*);
 extern "C" void fn_800EC1A4(void*);
 extern "C" void fn_800E9B74(void*, void*, s32, void*, s32);
 // nw4hbm::snd ids.  A label string the archive does not know, or a sound the archive
