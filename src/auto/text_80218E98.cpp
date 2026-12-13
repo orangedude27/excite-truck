@@ -1031,14 +1031,14 @@ __repair_addr = (char *)((u8*)target + 0x454);
         *(s32*)((u8*)target + 0x458) = posY + deltaY;
     }
 }
-extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 arg3, s32 arg4, s32 width, s32 height, s32 arg7) {
+/* Construct a menu text widget: base bounds, the menu-text vtable, scroll offsets zeroed, and the cursor/style fields at 0x24C-0x250. */ extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 flags, s32 drawArg, s32 width, s32 height, s32 unused) {
     /* Initialize a menu text widget: set up base bounds, vtable, and fields at 0x244-0x250. */
-    constructUiWidgetBase(obj, x, y, x + width, y + height, arg3);
+    constructUiWidgetBase(obj, x, y, x + width, y + height, flags);
     *(s32 *)((u8 *)obj + 0x244) = 0;
     *(void **)obj = sMenuTextWidgetVtable;
     *(s32 *)((u8 *)obj + 0x248) = 0;
-    *(s32 *)((u8 *)obj + 0x24C) = arg3;
-    *(s32 *)((u8 *)obj + 0x250) = arg4;
+    *(s32 *)((u8 *)obj + 0x24C) = flags;
+    *(s32 *)((u8 *)obj + 0x250) = drawArg;
     return obj;
 }
 
