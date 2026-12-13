@@ -80,7 +80,7 @@ int parseColorOrDefault(const char *str, int defaultValue) {
 }
 #pragma dont_inline reset
 #pragma scheduling on
-void normalizeVector(float *vec) {
+/* Normalize a 3D vector to unit length, clamping the magnitude to sNormMinMag to avoid dividing by zero. */ void normalizeVector(float *vec) {
     /* Normalize a 3D vector to unit length, clamping very small magnitudes to avoid division by zero. */
     float mag = PSVECMag(vec);
     float scale;
