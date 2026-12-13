@@ -3463,7 +3463,7 @@ void formatRingSetStatusText(void *ringSet, void *buffer, s32 bufferSize) {
 }
 
 /* Return whether the global scene flag is set and the object is active but not in its disabled state. */
-s32 fn_80170F1C(void *obj) {
+s32 isRingChallengeRoundOver(void *obj) {
     s32 result = 0;
     if (isArenaEventActive() != 0 && *((u8 *)obj + 0x79) != 0 && *((u8 *)obj + 0x9C) == 0) {
         result = 1;
