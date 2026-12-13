@@ -790,8 +790,6 @@ extern "C" void registerTrackEffectObjects(void) {
 #pragma cplusplus off
 #pragma pop
 /* Destroy the objects owned by every active track-effect record: the emitter at +0x64 and the chunk resource at +0x70 (entries are 0x78 bytes). */ void destroyTrackEffectObjects(void) {
-    /* For each active entry in the gTrackEffectTable table, destroy the objects at
-     * offsets 0x64 and 0x70 if present (0x78-byte entries). */
     unsigned char *entry = gTrackEffectTable;
     int entryIndex = 0;
     int object;
