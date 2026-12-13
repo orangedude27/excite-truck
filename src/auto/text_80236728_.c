@@ -155,7 +155,7 @@ extern char *constructUiAnimeNode(void);
 #undef sUiAnimeHead
 }
 extern void destroyUiAnimeNode(void *);
-void removeUiAnimeTailNode(void) {
+/* Remove and destroy the tail node of the uiAnime queue (or the only node), updating head/tail links. */ void removeUiAnimeTailNode(void) {
     QueueNode_80236848 *end = (QueueNode_80236848 *)uiAnimeQueueTail;
     QueueNode_80236848 *node = (QueueNode_80236848 *)uiAnimeQueueHead;
 
