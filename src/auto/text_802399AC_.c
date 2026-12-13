@@ -68,7 +68,7 @@ extern s32 drawTextIntArgs(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
 extern void* lbl_8055BAC8;
 s32 getActiveWindowMenuIndex(void);
 /* Return nonzero when the current player's secondary list (index 1) is valid. */
-s32 fn_802399AC(void) {
+s32 isSecondaryEventListValid(void) {
     return fn_8027B9EC(1) != 0;
 }
 
@@ -1129,9 +1129,9 @@ void fn_8023B21C(void) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* If fn_802399AC() is nonzero or this object's flag at +0x1C is set, disable UI slot 6; otherwise enable it. */
+/* If isSecondaryEventListValid() is nonzero or this object's flag at +0x1C is set, disable UI slot 6; otherwise enable it. */
 void updateEventListWindowGroup(void *object) {
-    if ((fn_802399AC() != 0) || (*(unsigned char *)((char *)object + 0x1C) != 0)) {
+    if ((isSecondaryEventListValid() != 0) || (*(unsigned char *)((char *)object + 0x1C) != 0)) {
         enableActiveWindowGroup(6);
         showActiveWindowGroup(6);
         return;

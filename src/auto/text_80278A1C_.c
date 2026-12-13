@@ -141,7 +141,7 @@ struct CarObject {
     return 0;
 }
 
-/* No-op menu action handler: the UI-command dispatch in fn_802399AC calls this
+/* No-op menu action handler: the UI-command dispatch in isSecondaryEventListValid calls this
  * for one of its commands, which does nothing in this build. */
 void fn_80278A24(void) {
 }
