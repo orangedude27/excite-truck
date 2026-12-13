@@ -1305,18 +1305,18 @@ check:
 }
 #pragma pop
 
-void drawClothGroupEntries(void *container) {
+/* Draws each active cloth entry in a cloth group container. */ void drawClothGroupEntries(void *group) {
     /* Draw each active cloth entry in the container's 0x48-byte entry array. */
-    void *entry;
-    int i;
-    i = 0;
-    entry = container;
-    while (i < *(int *)((char *)container + 0x900)) {
-        if (*(unsigned char *)((char *)entry + 0x38) != 0) {
-            drawClothMesh(entry);
+    void *cloth;
+    int index;
+    index = 0;
+    cloth = group;
+    while (index < *(int *)((char *)group + 0x900)) {
+        if (*(unsigned char *)((char *)cloth + 0x38) != 0) {
+            drawClothMesh(cloth);
         }
-        entry = (char *)entry + 0x48;
-        i++;
+        cloth = (char *)cloth + 0x48;
+        index++;
     }
 }
 
