@@ -576,7 +576,7 @@ extern f32 lbl_805629F8;
 extern f32 lbl_80562A00;
 #pragma push
 #pragma processor 750
-void fn_801CBD48(void *arg0, void *arg1) {
+void fillResultPanelText(void *arg0, void *arg1) {
     extern char lbl_8055AB30[4];
     extern f32 lbl_80558DC0[];
     extern char lbl_8055AB34[4];
@@ -2038,7 +2038,7 @@ void fn_801CE6CC(void) {
 
 extern unsigned char *getCarRecord();
 extern s32 *sStatHandler;
-extern void fn_801CBD48(void *, void *);
+extern void fillResultPanelText(void *, void *);
 extern void applyEffectTimeline(void *);
 extern void showContinueMenu(void);
 // Initializes a 3-word descriptor with a fixed kind tag (3) and two caller values.
@@ -2055,7 +2055,7 @@ void updateAwardsResultPanel(void) {
     s32 *state;
     if (statManagerIsUnavailable() != 0) return;
     state = sStatHandler;
-    fn_801CBD48((void *)(state + 0x2C0 / 4), (void *)state);
+    fillResultPanelText((void *)(state + 0x2C0 / 4), (void *)state);
     if (state[0x2C8 / 4] != 0)
         ((void (*)(void *, void *))applyEffectTimeline)((void *)state[0x2C8 / 4], (void *)(state + 0x608 / 4));
     if (state[0x2C0 / 4] == 3)
