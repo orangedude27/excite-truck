@@ -211,7 +211,7 @@ void fn_802BE7F8(void) {
 void freeAllFanGridCells(void) { fn_802BE72C(); }
 
 /* Returns a pointer to the cell entry for (x, y) in the grid for the given cell size, or a fallback entry if out of range. */
-void *findGridCell(s32 x, s32 y, s32 cellSize) {
+/* Return the FanInfo cell entry for world position (x, y) in the grid of the given cell size, or the fallback entry when out of range. */ void *findGridCell(s32 x, s32 y, s32 cellSize) {
     if (x < -0x200 || x >= 0x200 || y < -0x200 || y >= 0x200)
         return &gFallbackFanCell;
     return (char *)gFanInfoGrids[cellSize] + fanGridCellIndex(x, y, cellSize) * 0xC;
