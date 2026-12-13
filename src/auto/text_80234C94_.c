@@ -731,15 +731,15 @@ typedef struct DynoTexPool {
 extern void *operatorNewArray(int, void *, int);
 extern char sDynoTexVtable[];
 extern int sDynoTexTag;
-/* Initializes an object with vtable sDynoTexVtable: stores the element count, allocates an array of arg1 entries (0x2C bytes each, tagged "dynotex"), and sets the initial size/state/flag fields. */
-void *constructDynoTexPool(void *arg0, int arg1, int arg2) {
-    *(int *)((char *)arg0 + 8) = arg1;
-    *(void **)arg0 = sDynoTexVtable;
-    *(void **)((char *)arg0 + 4) = operatorNewArray(arg1 * 0x2C, &sDynoTexTag, arg2);
-    *(int *)((char *)arg0 + 0xC) = 0;
-    *(int *)((char *)arg0 + 0x10) = -2;
-    *((char *)arg0 + 0x14) = arg2;
-    return arg0;
+/* Initialize a DynoTexPool: set the vtable, allocate `capacity` 0x2C-byte entries, and reset count/heldTextureId (-2 = none) and flag. */
+void *constructDynoTexPool(DynoTexPool *pool, int capacity, int flag) {
+    *(int *)((char *)pool + 8) = capacity;
+    *(void **)pool = sDynoTexVtable;
+    *(void **)((char *)pool + 4) = operatorNewArray(capacity * 0x2C, &sDynoTexTag, flag);
+    *(int *)((char *)pool + 0xC) = 0;
+    *(int *)((char *)pool + 0x10) = -2;
+    *((char *)pool + 0x14) = flag;
+    return (void *)pool;
 }
 
 /* Destroy a dynotex pool: release the texture ref held by each entry and the entry
