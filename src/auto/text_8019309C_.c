@@ -1116,7 +1116,7 @@ extern float *fn_8013A604(void *aiExceptionConfig, float lon); /* AI params cove
 }
 
 /* Initializes per-run state from the linked context and resets runtime timers/flags. */
-void fn_80194844(void *obj) {
+void resetAndPlaceAIDriver(void *obj) {
     extern void fn_801958D8();
     extern void fn_80195F6C(void *, void *);
     extern void updateAiTuningBlend(void *);
@@ -2371,10 +2371,10 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
       extern int getDeitySlotCount(void);
     extern void fn_801B2F40(int);
           extern int isPlayerCar();
-      void fn_80194844();
-/* Tail-call wrapper: forwards the current controller/driver object to fn_80194844. */
+      void resetAndPlaceAIDriver();
+/* Tail-call wrapper: forwards the current controller/driver object to resetAndPlaceAIDriver. */
 void fn_8019639C(void) {
-    fn_80194844();
+    resetAndPlaceAIDriver();
 }
 
 #pragma dont_inline on
