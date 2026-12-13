@@ -172,7 +172,7 @@ extern "C" void applyPictureEulerRotation(void *, f32, f32, f32);
 extern "C" s32 createOverlayQuad(s32, s32, s32, s32, f32);
 extern f32 lbl_805634E4;
 
-extern "C" void *fn_8021525C(void);
+extern "C" void *getCurrentItemIndex(void);
 extern "C" void initUiWidgetFields(void *, s32, s32, s32, s32, s32);
 
 extern "C" s32 drawOverlayQuad(s32);
@@ -693,7 +693,7 @@ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right,
     /* Construct a UI/widget object: install its vtable, initialize base fields, cache a shared object, and clear its state. */
     *(void **)object = sUiWidgetVtable;
     initUiWidgetFields(object, left, top, right, bottom, flags);
-    *(void **)((u8 *)object + 0x23C) = fn_8021525C();
+    *(void **)((u8 *)object + 0x23C) = getCurrentItemIndex();
     *(s32 *)((u8 *)object + 0x240) = 0;
     return (s32)object;
 }
@@ -703,7 +703,7 @@ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right,
 #pragma scheduling invalid_target
 extern "C" void *constructUiWidgetFromLayout(void *arg0, void *arg1) {
     /* Constructs an object: installs vtable sUiWidgetVtable, initializes its bounds
-     * from arg1 (x, y, w, h, flags), sets field +0x23C from fn_8021525C(), and
+     * from arg1 (x, y, w, h, flags), sets field +0x23C from getCurrentItemIndex(), and
      * clears field +0x240. */
     *(void **)arg0 = sUiWidgetVtable;
     register void *bounds = arg1;
@@ -713,7 +713,7 @@ extern "C" void *constructUiWidgetFromLayout(void *arg0, void *arg1) {
                 x + *(s32 *)((u8 *)bounds + 0x14),
                 y + *(s32 *)((u8 *)bounds + 0x18),
                 *(s32 *)((u8 *)bounds + 0x10));
-    *(void **)((u8 *)arg0 + 0x23C) = fn_8021525C();
+    *(void **)((u8 *)arg0 + 0x23C) = getCurrentItemIndex();
     *(s32 *)((u8 *)arg0 + 0x240) = 0;
     return arg0;
 }

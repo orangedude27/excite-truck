@@ -2336,7 +2336,7 @@ extern "C" s32 fn_80215228(void) {
 
 extern void *lbl_8055EF38;
 #define gCurrentItemIndex lbl_8055EF38 // scratch item index handed to widget constructors
-extern "C" void* fn_8021525C(void) {
+extern "C" void* getCurrentItemIndex(void) {
     /* Return the current item index that widget constructors copy into field +0x23C. */
     return gCurrentItemIndex;
 }
