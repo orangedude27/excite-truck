@@ -552,17 +552,17 @@ void recomputeLineNodeLayout(void *lineObject, int resource) {
 #pragma scheduling on
 void recomputeLineNodeLayout();
 int deformIdealLineAtPoint(void *, float, float, float);
-void fn_80138958(void *, float *);
+void applyIdealLineExtPoint(void *, float *);
 #pragma dont_inline deformIdealLineExtPoints
 #pragma dont_inline computeIdealLineWeight
 void deformIdealLineExtPoints(void *object) {
-    /* Walk the object's entry list at +0x24; for each type-1 entry, apply its vec3 at +0x8 via fn_80138958. */
+    /* Walk the object's entry list at +0x24; for each type-1 entry, apply its vec3 at +0x8 via applyIdealLineExtPoint. */
     void *entry;
 
     entry = *(void **)((char *)object + 0x24);
     while (entry != 0) {
         if (*(unsigned int *)entry == 1) {
-            fn_80138958(object, (float *)((char *)entry + 8));
+            applyIdealLineExtPoint(object, (float *)((char *)entry + 8));
         }
         entry = *(void **)((char *)entry + 4);
     }
@@ -765,7 +765,7 @@ int fn_801388F4(void *arg0) {
 #pragma pop
 /* Forwards an object and the three components of a vec3 (an IDEAL_EXT_POINT's
  * data at +0x8) to deformIdealLineAtPoint, which applies them to the object's line nodes. */
-void fn_80138958(void *object, float *vec) { deformIdealLineAtPoint(object, vec[0], vec[1], vec[2]); }
+void applyIdealLineExtPoint(void *object, float *vec) { deformIdealLineAtPoint(object, vec[0], vec[1], vec[2]); }
 
 /* The two 32-bit words at the start of an IdealLineRes ('ILIN') resource.
  * They are byte-swapped in place when the resource came from a big-endian
