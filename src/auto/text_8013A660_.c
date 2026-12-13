@@ -12,7 +12,7 @@ extern float aiDefaultSpeedBase;
 extern float lbl_80561448;
 extern float aiDefaultSpeedStep;
 extern float aiSpeedFactor;
-extern char lbl_8055E161;
+extern char aiSpeedUseFallback;
 extern float fn_80134B58(float *, float);
 extern float getJitteredElementTime(int, int);
 extern int gameStrcat(char *, int);
@@ -442,7 +442,7 @@ extern float defaultSkillRange;
     fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&aiSpeedFactor,
                 lbl_80561450, lbl_80561454, defaultSkillRange);
     lbl_8055E160 = 1;
-    lbl_8055E161 = 0;
+    aiSpeedUseFallback = 0;
 }
 
 void fn_8013B56C(void) {
@@ -525,7 +525,7 @@ extern char lbl_8032C364[];
 extern float aiDefaultSpeedBase;
 extern float aiDefaultSpeedStep;
 extern float aiSpeedFactor;
-extern char lbl_8055E161;
+extern char aiSpeedUseFallback;
 extern float fn_80134B58(float *, float);
 extern float getJitteredElementTime(int, int);
 extern void *getAiSkillSpeedEntry(int);
@@ -545,9 +545,9 @@ void getStageTableRow(int *arg0, float *arg1, int arg2) {
 
 #pragma dont_inline on
 float getAiSpeedFactor(int index) {
-    /* Return a per-index scale: if lbl_8055E161 is set, compute 1.0 - 0.01*index, otherwise read the table entry's value and scale it. */
+    /* Return a per-index scale: if aiSpeedUseFallback is set, compute 1.0 - 0.01*index, otherwise read the table entry's value and scale it. */
     float value;
-    if ((unsigned char)lbl_8055E161 != 0) {
+    if ((unsigned char)aiSpeedUseFallback != 0) {
         return aiDefaultSpeedBase - aiDefaultSpeedStep * (float)index;
     }
     value = *(float *)((char *)getAiSkillSpeedEntry(index) + 4);
