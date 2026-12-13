@@ -162,7 +162,7 @@ typedef struct PhysicsCommand {
 
 #define PHYS_MODE_NONE      4       /* no command pending */
 #define PHYS_FLAG_100       0x100   /* dropped while lbl_8055E3E4 is set */
-#define PHYS_FLAG_200       0x200   /* fn_80176EC0 also calls fn_801AED5C */
+#define PHYS_FLAG_200       0x200   /* commitPendingPhysicsCommand also calls fn_801AED5C */
 #define PHYS_FLAG_APPLY_NOW 0x1000  /* take the command through at once */
 #define PHYS_FLAG_FADE      0x8000  /* fade, unless one is already running */
 #define PHYS_FLAG_REFADE    0x10000 /* mark the fade done, then fade again */
@@ -918,7 +918,7 @@ void armPhysicsFadeIn(void) {
     *(u8 *)(sFadeState + 0x14) = 0;
 }
 
-void fn_80176EC0(void) {
+void commitPendingPhysicsCommand(void) {
     /* Run the pending physics tick if active, then start or clear the next tick as needed. */
     if (sPendingCommand[0] != PHYS_MODE_NONE) {
         fn_801AED68();
@@ -935,19 +935,19 @@ void fn_80176EC0(void) {
 #pragma scheduling on
 /* Apply the pending physics command immediately. */
 void fn_80176F24(void) {
-    fn_80176EC0();
+    commitPendingPhysicsCommand();
 }
 
 /* Fade-out done handler (armed by armPhysicsFadeOut / startPhysicsFadeOut as the fader's
  * onDone): takes the pending PhysicsCommand over into the active slot and
- * starts the physics tick it was waiting for (fn_80176EC0), tells the AX DSP
+ * starts the physics tick it was waiting for (commitPendingPhysicsCommand), tells the AX DSP
  * the transition is through (Sound_start), and re-arms the fader to fade back
  * in -- FADE_MODE_IN with the ramp restarted at 0, no done handler and nothing
  * held at the end, its next step 50 ms / 3 frames out so the screen stays
  * black for a moment.  armPhysicsFadeIn arms the same fade-in without applying a
  * command first. */
 /* Physics fade-out done handler: apply the pending physics tick, then re-arm the fader for fade-in. */ void completePhysicsFadeOut(void) {
-    fn_80176EC0();
+    commitPendingPhysicsCommand();
     Sound_start();
     *(s32 *)(sFadeState + 0xC) = FADE_MODE_IN;
     *(s32 *)(sFadeState + 0x10) = 0;
