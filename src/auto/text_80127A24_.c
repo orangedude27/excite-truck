@@ -10,7 +10,7 @@ extern int pointerEventRing[][5];
 extern int pointerEventRingIsEmpty(void);
 extern int PumpSystemTasks(int);
 extern int popPointerEvent(void *);
-void fn_80127A24(void) {
+void pumpAndResetPointerEvents(void) {
     typedef int (*FlushFn)(void);
     // Flush pending system work through PumpSystemTasks, then clear the 16-entry record ring (pointerEventRing)
     // by resetting its read (pointerEventReadIndex) and write (pointerEventWriteIndex) indices.

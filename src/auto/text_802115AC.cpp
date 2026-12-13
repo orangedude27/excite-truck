@@ -66,7 +66,7 @@ extern "C" s32 lbl_8055EF28;
 extern "C" s32 lbl_8055EF2C;
 extern "C" s32 lbl_8055EF30;
 extern "C" s32 lbl_8055EF34;
-extern "C" void fn_80127A24(void);
+extern "C" void pumpAndResetPointerEvents(void);
 extern "C" void *fn_8022E4C0(void *);
 extern "C" void *loadLayout(const void *);
 extern "C" void setCurrentCameraFromEntry(void *, s32);
@@ -1733,7 +1733,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     fn_802D08C4(1);
     heapBefore = fn_80128314(0);
     fn_802141A0(&window, descriptor, arg1, arg2, arg3, 0);
-    fn_80127A24();
+    pumpAndResetPointerEvents();
     ClearKeyHistory();
     savedResultCallback = lbl_8055EF0C;
     UiGroup_SelectWidgetById(window, 0);

@@ -34,7 +34,7 @@ extern void runKioskDemoSelection(void);
 extern void fn_80012778(void);
 extern void setActiveController(int);
 extern void ClearKeyHistory(void);
-extern void fn_80127A24(void);
+extern void pumpAndResetPointerEvents(void);
 extern void initPlayerGroupEventEntries(void);
 extern int getGamePadState(void);
 extern void fn_80127434(void);
@@ -71,7 +71,7 @@ void fn_8023B670(void) {
 void runMenuLoopFrame(void) {
     setActiveController(0);
     ClearKeyHistory();
-    fn_80127A24();
+    pumpAndResetPointerEvents();
     fn_8023B618();
     initPlayerGroupEventEntries();
     if (getGamePadState() != 0) {
