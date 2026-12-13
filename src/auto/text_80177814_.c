@@ -17,7 +17,7 @@ extern int lbl_80430590[];
 extern int lbl_804305A0[];
 extern int lbl_80430830[];
 
-extern long fn_80178C1C(long *);
+extern long getCountdownWholeUnits(long *);
 extern float animLerpScale;
 void fn_80179EE8(void*, unsigned int);
 void fn_80128668(void*);
@@ -939,7 +939,7 @@ s64 getCountdownRemainingUs(s32 *entry) {
     s64 scaled = *(s64 *)&entry[2] + (s64)delta * 0x412b;
     return KERNEL_GetTimeUs() - scaled;
 }
-s32 fn_80178C1C(s32 *entry) {
+s32 getCountdownWholeUnits(s32 *entry) {
     /* Convert an entry's remaining tick count into whole time units:
      * getCountdownRemainingUs returns ticks, and 0x412b ticks make one unit. */
     s64 ticksRemaining = getCountdownRemainingUs(entry);
@@ -1718,7 +1718,7 @@ float fn_8017970C(void) {
 #define sGlobalObject lbl_80430850
 #define sCounterToTimeScale animLerpScale
 
-    return sCounterToTimeScale * (float)fn_80178C1C((long *)sGlobalObject);
+    return sCounterToTimeScale * (float)getCountdownWholeUnits((long *)sGlobalObject);
 
 #undef sGlobalObject
 #undef sCounterToTimeScale
@@ -1986,7 +1986,7 @@ extern long constructNetCar(void);
 extern unsigned char lbl_8055E45E;
 extern long appendTaggedRecord(long *, long, long, long, long);
 extern long lbl_80430850[];
-extern long fn_80178C1C(long *);
+extern long getCountdownWholeUnits(long *);
 extern float animLerpScale;
 extern double lbl_80561B70;
 extern char *findObjectProvider(long);
