@@ -993,7 +993,7 @@ void fn_8023B050(void) {
 #pragma cplusplus on
 extern "C" s32 getActiveWindowMenuIndex(void);
 /* Updates this object's mode flag from the current device state unless the global handler reports busy. */
-extern "C" void UIOptions_SetEnabledForMenuState1(void *obj) {
+/* Set this option row's selection flag from menu state 1, unless the erase-data widget is active. */ extern "C" void UIOptions_SetEnabledForMenuState1(void *widget) {
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1();
@@ -1022,10 +1022,10 @@ extern "C" void UIOptions_SetEnabledForMenuState1(void *obj) {
     if (((Dummy *)sEraseDataWidget)->f22() == 0) {
         switch (getActiveWindowMenuIndex()) {
         case 1:
-            *(s32 *)((char *)obj + 0x18) = 1;
+            *(s32 *)((char *)widget + 0x18) = 1;
             break;
         default:
-            *(s32 *)((char *)obj + 0x18) = 0;
+            *(s32 *)((char *)widget + 0x18) = 0;
             break;
         }
     }
