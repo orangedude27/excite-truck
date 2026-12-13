@@ -1349,7 +1349,7 @@ void startLogoMover(void)
 }
 #pragma pop
 /* Destructor-like helper: reset key fields and optionally free the object. */
-void* fn_8024859C(void *object, s32 shouldDelete) {
+void* destroyUiGroupObject(void *object, s32 shouldDelete) {
     if (object != 0) {
         *(unsigned char *)((unsigned char *)object + 0x18) = 0;
         *(unsigned char *)((unsigned char *)object + 0x50) = 0;
