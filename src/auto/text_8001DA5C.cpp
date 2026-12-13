@@ -892,7 +892,7 @@ extern "C" s32 fn_8001ED78(s32 object, s32 deleteFlag) {
 }
 
 extern "C" s32 GetRacerCount(void);
-extern "C" char lbl_802FDE38[];
+extern "C" char sContinuePromptKey[];
 extern "C" char sTimedOutText[];
 extern "C" char sDisqualifiedText[];
 extern "C" void** betaresLayout;
@@ -901,7 +901,7 @@ extern "C" void** betares2Layout;
 extern "C" void showContinuePrompt(void) {
     /* Notify the active continue-prompt UI object with the "continue_prompt" data. */
     struct Obj { virtual void v0(); virtual void v1(void *); };
-    void *data = lbl_802FDE38;
+    void *data = sContinuePromptKey;
     void *target;
     if (GetRacerCount() == 2) {
         target = betares2Layout;
