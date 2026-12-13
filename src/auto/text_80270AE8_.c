@@ -1272,11 +1272,13 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
 #pragma ppc_psq_save reset
 #pragma ppc_psq_save reset
 extern char lbl_8034705C[];
-/* Log a debug sample: parameter value and the 2D point evaluated on the curve at that parameter. */
-void debugPrintPathSample(int label, void *curve, float param) {
-    float point;
-    ((void (*)(void *, void *, float))samplePathPosition)(curve, &point, param);
-    DBPrintf_80270B00(lbl_8034705C, label, param, point, *(float *)((char *)&point + 4));
+/* Debug trace of a path sample: print the given curve parameter and the 2D point
+ * the follower sits at, as "  %s: %.3f  (%.3f, %.3f)".  `label` is the address
+ * of the sample's name string, passed as an int by the callers. */
+void debugPrintPathSample(int label, void *follower, float param) {
+    float point[2];
+    samplePathPosition(follower, point);
+    DBPrintf_80270B00(lbl_8034705C, label, param, point[0], point[1]);
 }
 
 #pragma dont_inline on
