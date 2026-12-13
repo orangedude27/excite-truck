@@ -1972,11 +1972,11 @@ extern "C" f32 lbl_805614A4, lbl_805614AC, lbl_80561530, lbl_80561538, kHudAlpha
 #pragma scheduling on
 #pragma dont_inline on
 /* Remap value from [0.2, 0.8] into [0,1], clamp it there, then scale into [-200,200]. */
-extern "C" s32 timerFractionToAlpha(f32 value) {
-    f32 normalized = (value - 0.2f) / 0.6f;
-    f32 clamped = (1.0f < normalized) ? 1.0f : normalized;
-    clamped = (clamped > 0.0f) ? clamped : 0.0f;
-    return (s32)(kHudAlphaMax + clamped * kHudAlphaSlope);
+extern "C" s32 timerFractionToAlpha(f32 fraction) {
+    f32 remapped = (fraction - 0.2f) / 0.6f;
+    f32 fade01 = (1.0f < remapped) ? 1.0f : remapped;
+    fade01 = (fade01 > 0.0f) ? fade01 : 0.0f;
+    return (s32)(kHudAlphaMax + fade01 * kHudAlphaSlope);
 }
 #pragma dont_inline reset
 #pragma pop
