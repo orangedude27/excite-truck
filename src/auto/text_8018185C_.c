@@ -872,7 +872,7 @@ extern "C" void fn_80182DF4(void *arg0) {
         node->values[1] = nodeB.y;
         half = lbl_80561CDC;
         node->values[2] = nodeB.z;
-        zero = 0.0f;
+        zero = lbl_80561CAC;
         node->values[3] = m;
         node->values[4] = half;
         node->values[6] = zero; node->values[7] = zero; node->values[8] = zero;
