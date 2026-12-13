@@ -57,7 +57,7 @@ extern char lbl_80331604[];
 extern void Abend_Log(const char *, ...);
 extern char lbl_803316EC[];
 extern char lbl_8033170C[];
-extern f32 lbl_8055E3FC;
+extern f32 sPrevPhysFrameTime;
 extern f32 kMaxPhysFrameDelta;
 extern f32 kMinPhysFrameDelta;
 s32 MemStreamPtr_writeWord(s32, s32);
@@ -800,14 +800,14 @@ void fn_80176BA8(void) {
 #pragma processor 750
 void updatePhysDriver(void) {
     f32 now = sCurrentGameTime;
-    f32 delta = now - lbl_8055E3FC;
+    f32 delta = now - sPrevPhysFrameTime;
     f32 upper = kMaxPhysFrameDelta;
     f32 lower;
     upper = upper < delta ? upper : delta;
     lower = kMinPhysFrameDelta;
     lower = lower > upper ? lower : upper;
     fn_8017ED00(lower);
-    lbl_8055E3FC = now;
+    sPrevPhysFrameTime = now;
 }
 #pragma pop
 s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
