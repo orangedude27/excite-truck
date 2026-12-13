@@ -74,7 +74,7 @@ extern void fn_802889F0(void);
 extern void fn_80287914(void);
 extern void activateStageAnimations(void);
 extern void fn_802C1A08(void);
-extern void *lbl_8055EB24;
+extern void *sShutdownHook;
 extern float lbl_80562DBC;
 extern float lbl_8055EB18;
 extern float lbl_8055EB14;
@@ -927,16 +927,16 @@ void registerWorldObject(long element) {
     lbl_8055EB40[lbl_8055EB38++] = element;
 }
 
-extern void *lbl_8055EB24;
+extern void *sShutdownHook;
 /* Register the per-frame shutdown/reset hook (a void(void) function pointer)
    called by resetFrameSubsystems; clearShutdownHook clears it. */
 void fn_801E8818(void* hook) {
-    lbl_8055EB24 = hook;
+    sShutdownHook = hook;
 }
 
 /* Unregister the per-frame shutdown/reset hook installed by fn_801E8818. */
 void clearShutdownHook(void) {
-    lbl_8055EB24 = 0;
+    sShutdownHook = 0;
 }
 
 extern char lbl_8055EB08;
@@ -1201,7 +1201,7 @@ void fn_801E8CB8(float *outDir, float *outMagnitude) {
  * state. */
 void resetFrameSubsystems(void) {
     fn_80297984(); fn_802889F0();
-    if (lbl_8055EB24 != 0) ((void (*)(void))lbl_8055EB24)();
+    if (sShutdownHook != 0) ((void (*)(void))sShutdownHook)();
     fn_80287914(); activateStageAnimations(); fn_802C1A08();
     memset(lbl_80487CE0, 0, 0x10);
     lbl_8055EB18 = lbl_80562DBC;
