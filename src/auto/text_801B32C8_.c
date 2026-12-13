@@ -40,7 +40,7 @@ extern u8 lbl_80335D3C[];
 extern s32 operatorNew(s32, void*);
 extern s32 fn_801B5364(s32, void*);
 extern s32 handleReplayCollisionEvent(void*);
-void* fn_801B3B70(void*);
+void* initCollisionManager(void*);
 extern void* memset(void*, s32, u32);
 extern u8 lbl_80435C50[0x20];
 
@@ -210,7 +210,7 @@ s32 handleReplayCollisionEvent(void *payload) {
 void fn_801B3448(void) {
     void *check = (void *)operatorNew(0x5C0, &lbl_80335D3C);
     if (check != 0) {
-        check = fn_801B3B70(check);
+        check = initCollisionManager(check);
     }
     *(void **)&lbl_8055E6C0 = check;
     fn_801B5364(1, fn_801B3390);
@@ -504,7 +504,7 @@ void fn_801B3B28(void) {
 
 #pragma scheduling invalid_target
 /* Initialize this object, including the pool at offset 0x2FC and its subsystems. */
-void *fn_801B3B70(void *self) {
+void *initCollisionManager(void *self) {
     fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, destroyCollisionSoundSlot, 0x2C, 0x10);
     buildSoundPools(self);
     fn_801B4204(self);
