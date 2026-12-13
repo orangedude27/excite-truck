@@ -20,7 +20,7 @@ extern char lbl_80331CB8[16];
 extern void fn_8017D330(void);
 extern void updateStreamObject(void*);
 extern void resetPhobState(void*);
-extern void fn_80179D94(void);
+extern void initBodyStateBlock(void);
 extern void fn_8017B2D0(void*, float, float, float, float);
 extern void initStreamObject(void);
 extern char lbl_80331CC4[];
@@ -43,7 +43,7 @@ void *fn_8017B0B0(void *arg0) {
 #pragma scheduling invalid_target
 /* Initializes this object: runs base init, clears state fields, applies config values at offsets +8/+C/+10/+14, then resets runtime data. */
 void initPhobBody(void *self, float *config) {
-    fn_80179D94();
+    initBodyStateBlock();
     *(int *)((char *)self + 0xD0) = 0;
     fn_8017B2D0(self, config[2], config[3], config[4], config[5]);
     *(int *)((char *)self + 0x184) = 0;

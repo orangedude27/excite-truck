@@ -97,11 +97,11 @@ static f32 fn_load(void) { return lbl_80561B78; }
 #pragma scheduling on
 /* Head of a stream-loaded object (vtable sStreamObjectVtable).  createStreamObject creates one
  * through its provider, records the size of the data block it came from and calls
- * the first virtual method, fn_80179D94, which reads the block and stores its
+ * the first virtual method, initBodyStateBlock, which reads the block and stores its
  * pointer at +0x0C. */
 struct StreamObjectHeader {
     void *vtable;    /* 0x00: sStreamObjectVtable */
-    s32 unk04;       /* 0x04: cleared by fn_80179D94 and updateStreamObject */
+    s32 unk04;       /* 0x04: cleared by initBodyStateBlock and updateStreamObject */
     s32 blockSize;   /* 0x08: size of the data block the object was loaded from */
     void *block;     /* 0x0C: the data block itself */
 };
@@ -114,7 +114,7 @@ void setObjectBlockSize(void *object, s32 blockSize) {
 }
 
 /* Initializes an object state block from a source descriptor: stores source pointer/id, clears counters/flags, sets float fields to defaults (0 or 1), and initializes a subobject at +0x6C. */
-void fn_80179D94(void *arg0, void *arg1) {
+void initBodyStateBlock(void *arg0, void *arg1) {
 #define InitSubObject_0x6C invalidateIndex
     f32 b;
     f32 a;
@@ -646,7 +646,7 @@ void setupBoxCollisionVolume(void *volume, void *descriptor) {
     int zero = 0;
     float x, y, z;
 
-    ((void (*)(void *))fn_80179D94)(volume);
+    ((void (*)(void *))initBodyStateBlock)(volume);
 
     *(Pair8 *)(dstBytes + 0x3C) = *(Pair8 *)(srcBytes + 8);
     *(Pair8 *)(dstBytes + 0x44) = *(Pair8 *)(srcBytes + 0x10);
