@@ -17,16 +17,16 @@ void fn_802C2914(void *node) {
 
 /* Unlink `node` from the treeShadowNodeList list if present, optionally free it,
    and return the original pointer. */
-int unlinkAndFreeNode(void *node, int shouldFree) {
-    void *cur;
-    void **link;
+/* Unlink `node` from the treeShadowNodeList list if present, free it when shouldFree > 0, and return it (destructor unlink/free helper). */ int unlinkAndFreeNode(void *node, int deleteFlag) {
+    void *current;
+    void **linkPtr;
     if (node != 0) {
-        link = (void **)&treeShadowNodeList;
-        while ((cur = *link) != 0) {
-            if (cur == node) { *link = *(void **)cur; break; }
-            link = (void **)cur;
+        linkPtr = (void **)&treeShadowNodeList;
+        while ((current = *linkPtr) != 0) {
+            if (current == node) { *linkPtr = *(void **)current; break; }
+            linkPtr = (void **)current;
         }
-        if (shouldFree > 0) fn_80128668(node);
+        if (deleteFlag > 0) fn_80128668(node);
     }
     return (int)node;
 }
