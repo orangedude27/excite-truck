@@ -198,7 +198,7 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
 }
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
  * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
-void fn_80129790(void) {
+void initPadSystem(void) {
     RjoyInit();
     addBgCallback(fn_80129400, lbl_8032A5B0);
     fn_80129458();
@@ -208,7 +208,7 @@ void fn_80129790(void) {
 }
 
 // Returns a pointer to the global 14-entry s32 offset table used by the audio/session
-// field lookups (reset to -1 by fn_80129790).
+// field lookups (reset to -1 by initPadSystem).
 void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 
 /* Load a 0x70-byte record for the given id and return the byte at fieldOffset[fieldIndex] within its payload, or 0 when unavailable. */

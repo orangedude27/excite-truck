@@ -600,7 +600,7 @@ extern void fn_802E46B0(void);
 extern void initBgTasks(void);
 extern void initNandSaveSubsystem(void);
 extern void profilerInit(void);
-extern void fn_80129790(void);
+extern void initPadSystem(void);
 extern void Spu_Init(void);
 extern void initStrmBank(void);
 extern void initMp3Music(void);
@@ -657,7 +657,7 @@ int KERNEL_Init(void) {
     initBgTasks();
     initNandSaveSubsystem();
     profilerInit();
-    fn_80129790();
+    initPadSystem();
     Spu_Init();
     initStrmBank();
     initMp3Music();
