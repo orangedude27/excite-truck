@@ -8,7 +8,7 @@ extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
 extern unsigned char setViewRangeEnabled(unsigned char);
-extern void fn_80205D5C(void);
+extern void drawSplitScreenCenterBands(void);
 extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void fn_80205FCC(void);
@@ -245,7 +245,7 @@ extern float lbl_805631D4, lbl_805631EC;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-void fn_80205D5C(void)
+void drawSplitScreenCenterBands(void)
 {
   int rawr[4];
   float off[4];
@@ -387,7 +387,7 @@ void drawSplitScreenOverlay(void) {
     unsigned char previousState;
     if (GetRacerCount() > 1) {
         previousState = setViewRangeEnabled(0);
-        fn_80205D5C();
+        drawSplitScreenCenterBands();
         if (anyRacerRacing() != 0) {
             drawSplitScreenDivider();
             fn_80205FCC();
@@ -403,7 +403,7 @@ extern int RegisterTextureByName(const char *, int);
 extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
 extern unsigned char setViewRangeEnabled(unsigned char);
-extern void fn_80205D5C(void);
+extern void drawSplitScreenCenterBands(void);
 extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void fn_80205FCC(void);
