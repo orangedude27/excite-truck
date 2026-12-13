@@ -11,7 +11,7 @@ extern unsigned char shadowVolumeFailLogged;
 extern void *s_logFormatString;
 extern const char s_shadowVolumesFailedMessage[];
 extern int DrawList_BeginAlphaOverlay(void *);
-extern void fn_802C7ADC(int);
+extern void drForwardCullModeSwap(int);
 extern void *getSceneState(void);
 extern void notifySceneListeners(void);
 extern void drawShadowVolumeRecords(void);
@@ -72,7 +72,7 @@ void fn_802978E4(void) {
 /* If the shadow volume handle is ready, apply the current camera flag, draw the shadow volume records and notify listeners, then finish the alpha overlay; otherwise log the failure once. */
 void drawShadowVolumes(void) {
     if (DrawList_BeginAlphaOverlay(s_shadowVolumeTint)) {
-        fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
+        drForwardCullModeSwap((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         drawShadowVolumeRecords();
         notifySceneListeners();
         DrawList_EndAlphaOverlay();

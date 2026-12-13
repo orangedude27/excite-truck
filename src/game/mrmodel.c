@@ -2036,7 +2036,7 @@ void fn_802C7AD4(void) {
 #pragma dont_inline reset
 void drSetCullModeSwap(void);
 /* Tail-call alias: forwards the game-mode flag bit (in r3) to drSetCullModeSwap, which stores it to a global. */
-void fn_802C7ADC(void) { drSetCullModeSwap(); }
+void drForwardCullModeSwap(void) { drSetCullModeSwap(); }
 
 #pragma push
 #pragma processor 750
