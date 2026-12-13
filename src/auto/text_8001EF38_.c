@@ -585,21 +585,21 @@ no_coef:
 }
 #pragma scheduling on
 /* Get the threshold value for a lifetime counter level (1-based); returns -1 if invalid, 0 if counter unavailable. */
-s32 getCounterLevelValue(s32 counter, s32 level) {
-    s32 *list;
-    s32 rows;
-    if (counter < 0) goto no_coef;
-    if ((u32)counter >= 8) goto no_coef;
-    list = sSrcCoefTable[counter].unkC;
-    if (list == 0) goto no_coef;
-    rows = list[0];
-    if (rows == 0) goto invalid;
-    if (list[1] < level) goto invalid;
+/* Return the value a lifetime counter has to reach to be at a given level (1-based); -1 for a level outside its threshold list, 0 for a bad counter index or one without a list. */ s32 getCounterLevelValue(s32 coefSet, s32 level) {
+    s32 *thresholdList;
+    s32 thresholds;
+    if (coefSet < 0) goto no_coef;
+    if ((u32)coefSet >= 8) goto no_coef;
+    thresholdList = sSrcCoefTable[coefSet].unkC;
+    if (thresholdList == 0) goto no_coef;
+    thresholds = thresholdList[0];
+    if (thresholds == 0) goto invalid;
+    if (thresholdList[1] < level) goto invalid;
     if (level > 0) goto get_value;
 invalid:
     return -1;
 get_value:
-    return *(s32 *)(rows + ((level - 1) * 8));
+    return *(s32 *)(thresholds + ((level - 1) * 8));
 no_coef:
     return 0;
 }
