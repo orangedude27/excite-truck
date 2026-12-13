@@ -1102,7 +1102,7 @@ int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_80190E08(void) {
+extern "C" void notifyAllHybrids(void) {
     /* Call virtual method 16 (vtable offset 0x48) on each registered object in hybridInstances. */
     class Dummy_80190E08 {
     public:
@@ -1133,10 +1133,10 @@ extern "C" void fn_80190E08(void) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-/* Thunk: forwards to fn_80190E08, which calls virtual method m16 on every
+/* Thunk: forwards to notifyAllHybrids, which calls virtual method m16 on every
  * object registered in the listener list at hybridInstances. */
 void fn_80190E6C(void) {
-    fn_80190E08();
+    notifyAllHybrids();
 }
 
 #pragma cplusplus on
