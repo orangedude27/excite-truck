@@ -3415,14 +3415,14 @@ extern "C" ZoneState28 fn_80142118(ZoneState28 state) {
     return state;
 }
 
-extern "C" s32 advanceToNextZone(void *arg0) {
+/* Advances the race manager to the next zone if one remains: bumps the index, refreshes the timer and cached value, returns 1 if it advanced. */ extern "C" s32 advanceToNextZone(void *mgr) {
     s32 result = 0;
     /* Advance to the next zone/item group if one remains: bump the current index, refresh its timer
        and cached value, and report success. */
-    if (*(s32 *)((u8 *)arg0 + 0x68) < *(s32 *)(*(s32 **)((u8 *)arg0 + 0x64)) - 1) {
-        *(s32 *)((u8 *)arg0 + 0x68) += 1;
-        *(f32 *)((u8 *)arg0 + 0x70) = getGameElapsedSeconds((u8 *)arg0 + 0x6C);
-        *(s32 *)((u8 *)arg0 + 0x288) = fn_8013D18C(*(s32 *)((u8 *)arg0 + 0x68));
+    if (*(s32 *)((u8 *)mgr + 0x68) < *(s32 *)(*(s32 **)((u8 *)mgr + 0x64)) - 1) {
+        *(s32 *)((u8 *)mgr + 0x68) += 1;
+        *(f32 *)((u8 *)mgr + 0x70) = getGameElapsedSeconds((u8 *)mgr + 0x6C);
+        *(s32 *)((u8 *)mgr + 0x288) = fn_8013D18C(*(s32 *)((u8 *)mgr + 0x68));
         result = 1;
     }
     return result;
