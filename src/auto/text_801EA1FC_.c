@@ -126,7 +126,7 @@ void fn_801EA3B8(void) {
 
 /* Thunk: update all active scene objects in the context. */
 void fn_801EA400(void) {
-    fn_801EBCAC();
+    frameCachedSubsystems();
 }
 
 /* Per-frame scene step: save the player's view value (config +0x34), refresh the camera projection, step the UI-only scene case (fn_801FC904), refresh projection again, draw the weather layer, refresh projection, then step the EB scene (fn_801FC908) with param. */ void stepSceneFrame(s32 drawList, s32 param) {
