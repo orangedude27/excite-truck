@@ -170,7 +170,7 @@ void fn_80257284(void)
 #pragma pop
 
 #pragma scheduling invalid_target
-void *constructProfileSelector(void *arg0) {
+/* Constructor of the profile/record selector: sets its vtable and creates the profile-list (0x1C, 0x28-wide rows), record-list (0x54, 0x40-wide) and record-value (0x18C) UITables. */ void *constructProfileSelector(void *selector) {
     /* Initialize the object's vtable and sub-tables at +0x1C, +0x54, and +0x18C. */
     #define kVTable lbl_80344CF0
     #define kSubTableSizesA lbl_80563AA8
@@ -178,12 +178,12 @@ void *constructProfileSelector(void *arg0) {
     #define InitSubTable uiCreateTable
     #define InitValueTable fn_80257B7C
 
-    *(int *)arg0 = (int)&kVTable;
-    *(int *)((char *)arg0 + 0x14) = 0;
-    ((void (*)(int, int, int, int *))InitSubTable)((int)((char *)arg0 + 0x1C), 0x28, 2, &kSubTableSizesA);
-    ((void (*)(int, int, int, int *))InitSubTable)((int)((char *)arg0 + 0x54), 0x40, 2, &kSubTableSizesB);
-    InitValueTable((int)((char *)arg0 + 0x18C));
-    return arg0;
+    *(int *)selector = (int)&kVTable;
+    *(int *)((char *)selector + 0x14) = 0;
+    ((void (*)(int, int, int, int *))InitSubTable)((int)((char *)selector + 0x1C), 0x28, 2, &kSubTableSizesA);
+    ((void (*)(int, int, int, int *))InitSubTable)((int)((char *)selector + 0x54), 0x40, 2, &kSubTableSizesB);
+    InitValueTable((int)((char *)selector + 0x18C));
+    return selector;
 
     #undef kVTable
     #undef kSubTableSizesA
