@@ -493,7 +493,7 @@ extern int fn_8012C33C(void *, void *);
 extern int playUiSound(int);
 extern char lbl_8034308C[];
 #pragma cplusplus on
-extern "C" void initDialogLayout(void *object) {
+/* Mark the dialog object active (0x1C), record whether the mc_dialog.lyt resource exists (0x1D), fall back to the embedded subobject's first virtual call when it does not, then mark ready (0x1E). */ extern "C" void initDialogLayout(void *dialogObj) {
     /* Initialize dialog/layout state: mark active, test/load mc_dialog.lyt, invoke subobject slot 0 if missing, then mark ready. */
     unsigned char layoutLoaded;
     struct Dummy {
@@ -502,13 +502,13 @@ extern "C" void initDialogLayout(void *object) {
         virtual void f2();
         virtual void f3();
     };
-    *(unsigned char *)((char *)object + 0x1C) = 1;
+    *(unsigned char *)((char *)dialogObj + 0x1C) = 1;
     layoutLoaded = ((int (*)(void *))fn_8012C33C)(lbl_8034308C);
-    *(unsigned char *)((char *)object + 0x1D) = layoutLoaded;
+    *(unsigned char *)((char *)dialogObj + 0x1D) = layoutLoaded;
     if (layoutLoaded == 0) {
-        ((Dummy *)((char *)object + 4))->f0();
+        ((Dummy *)((char *)dialogObj + 4))->f0();
     }
-    *(unsigned char *)((char *)object + 0x1E) = 1;
+    *(unsigned char *)((char *)dialogObj + 0x1E) = 1;
 }
 #pragma cplusplus reset
 
