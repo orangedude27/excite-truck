@@ -33,7 +33,7 @@ extern void fn_8029D644(void *);
 extern float DrawList_distanceToCamera(void *);
 extern void getObjectBoundingSphere(void *, float *, float *);
 extern int isWaterPoolNearCamera(void *);
-extern int fn_8029EAE8(void *);
+extern int isShallowWaterAreaNearCamera(void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8029CD14(void);
@@ -153,7 +153,7 @@ void fn_8029C22C(void) {
         slot = shallowWaterAreas;
         j = 0;
         while (j < *(volatile int *)&numShallowWaterAreas) {
-            if (fn_8029EAE8((void *)*slot))
+            if (isShallowWaterAreaNearCamera((void *)*slot))
                 ((void (*)(void *))fn_8029E8E0)((void *)*slot);
             slot++;
             j++;
@@ -1711,7 +1711,7 @@ extern float lbl_805646A8;
 #pragma scheduling on
 /* Returns nonzero when this object's world position is within 150 units of the
  * reference point and passes the view-volume test at its stored tolerance. */
-int fn_8029EAE8(void *object) {
+int isShallowWaterAreaNearCamera(void *object) {
     register float maxDistanceSq = 22500.0f;
     int inView = 0;
 
