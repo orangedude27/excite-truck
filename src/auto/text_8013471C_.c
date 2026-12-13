@@ -501,17 +501,17 @@ extern f64 lbl_80561310;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-f32 aiCountToDistance(f32 value) {
+/* Turn an AI count into a distance from the AI base distance: base - count * rate scale, with a negative count standing for "one default AI list length". */ f32 aiCountToDistance(f32 count) {
     /* Compute a base amount minus value scaled by a rate; uses a fallback value when below zero. */
-    f32 clampedValue;
-    f32 rate;
-    if (value < lbl_805612F4) {
-        clampedValue = getAiListLength();
+    f32 effectiveCount;
+    f32 rateScale;
+    if (count < lbl_805612F4) {
+        effectiveCount = getAiListLength();
     } else {
-        clampedValue = value;
+        effectiveCount = count;
     }
-    rate = getAiRateScale();
-    return getAiBaseDistance() - clampedValue * rate;
+    rateScale = getAiRateScale();
+    return getAiBaseDistance() - effectiveCount * rateScale;
 }
 #pragma scheduling on
 #pragma pop
