@@ -1364,7 +1364,7 @@ extern "C" void fn_80191064(void *hybrid) {
 int fn_80191100(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
 
 #pragma cplusplus on
-extern "C" s32 queryChildrenCombinedSize(void *container, s32 offset) {
+/* Query two child objects (at +0xC and +0x8) via virtual slot 0x18: add the first result to offset for the second call, and return the sum of both results. */ extern "C" s32 queryChildrenCombinedSize(void *container, s32 offset) {
     /* Query two child objects (at +0xC and +0x8) via virtual slot 4: add the first
      * result to offset for the second call, and return the sum of both results. */
     class ChildAt0C {
