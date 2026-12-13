@@ -342,7 +342,7 @@ extern "C" s32 readAndValidateRst0Header(s32, s32, s32, s32);
 extern "C" s32 FileLookup(void);
 extern "C" s32 getFileSize(void);
 extern "C" void closeFileHandle(s32 *);
-extern "C" s32 fn_802E4CA8(void *, s32, s32);
+extern "C" s32 boundedStringCopy(void *, s32, s32);
 extern "C" s32 findOrAddStreamEntry(void *);
 extern "C" s32 getStreamEntryInfo(s32, s32 *, s32 *);
 #pragma scheduling off
@@ -598,7 +598,7 @@ extern "C" s32 getStreamStartSector(s32 parser, s32 outSize) {
     s32 size;
     s32 streamIndex;
     startSector = -1;
-    fn_802E4CA8(&name[0], parser, 0x104);
+    boundedStringCopy(&name[0], parser, 0x104);
     streamIndex = findOrAddStreamEntry(&name[0]);
     if (streamIndex != -1) {
         getStreamEntryInfo(streamIndex, &startSector, &size);
