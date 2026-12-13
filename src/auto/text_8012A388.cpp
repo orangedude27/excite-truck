@@ -72,7 +72,7 @@ extern "C" s32 readFileOrPanic(s32, void *, s32);
 extern "C" void closeFileHandle(s32 *);
 extern "C" s8 gResourceSystemActive;
 extern "C" u8 sTocLibName;
-extern "C" const char lbl_8032AE9C[];
+extern "C" const char sTocResFileName[];
 extern "C" void queueAndWaitForResourceSet(s32);
 extern "C" void initResTocManager(void);
 extern "C" s32 gTocLibObject;
@@ -1401,7 +1401,7 @@ extern "C" s32 initTocLibSubsystem(void) {
     gResourceSystemActive = 1;
     void *allocatedObject = operatorNew(1, &sTocLibName);
     if (allocatedObject)
-        queueAndWaitForResourceSet((s32)lbl_8032AE9C);
+        queueAndWaitForResourceSet((s32)sTocResFileName);
     gTocLibObject = (s32)allocatedObject;
     initResTocManager();
     return 1;
