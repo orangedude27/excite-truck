@@ -343,30 +343,22 @@ void saveStackHeads(void) {
 
 #pragma scheduling invalid_target
 void restoreStackHeads(void) {
-#define g_savedHeadCount gSavedStackHeadCount
-#define g_savedHeads gSavedStackHeads
-#define PrepareHeadRestore setBaseEntryCount
-#define RestoreHead initLeagueEntry
-    long *dst;
-    long i;
+    long *savedHead;
+    long index;
 
-    /* Restore all saved per-slot heads, then mark the saved-head list as empty. */
-    PrepareHeadRestore(g_savedHeadCount);
-    dst = &g_savedHeads[0];
-    i = 0;
+    /* Restore all saved per-slot stack heads, then mark the saved-head list empty. */
+    setBaseEntryCount(gSavedStackHeadCount);
+    savedHead = &gSavedStackHeads[0];
+    index = 0;
     goto check;
 loop:
-    RestoreHead(*dst, i);
-    dst++;
-    i++;
+    initLeagueEntry(*savedHead, index);
+    savedHead++;
+    index++;
 check:
-    if (i < g_savedHeadCount)
+    if (index < gSavedStackHeadCount)
         goto loop;
-    g_savedHeadCount = -1;
-#undef g_savedHeadCount
-#undef g_savedHeads
-#undef PrepareHeadRestore
-#undef RestoreHead
+    gSavedStackHeadCount = -1;
 }
 #pragma scheduling on
 char *getControlInfo(char *controlName) {
