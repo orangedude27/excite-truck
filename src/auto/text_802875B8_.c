@@ -57,9 +57,9 @@ extern void sortCarsByPlayerDistance(void);
 extern void fn_802887EC(void);
 extern f32 sDistanceSortScale;
 extern f32 lbl_80564248;
-extern f32 lbl_80564250;
-#define RNG_SCALE lbl_80564250 /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
-#define RNG_SCALE lbl_80564250 /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
+extern f32 randomMaxFloat;
+#define RNG_SCALE randomMaxFloat /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
+#define RNG_SCALE randomMaxFloat /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
 extern double lbl_80564258;
 extern u8 sCarSnapshotPool[12];
 extern s32 lbl_804B31E0[];
@@ -492,14 +492,14 @@ s32 fn_80287B94(s32 min, s32 max) {
 #pragma scheduling 603
 f32 randFloatBetween(f32 min, f32 max) {
     /* Return a pseudo-random float in [min, max]: take a 17-bit sample of the
-     * global RNG, scale it to [0,1] with lbl_80564250 (131071.0f), and
+     * global RNG, scale it to [0,1] with randomMaxFloat (131071.0f), and
      * interpolate between the two bounds. */
     unsigned int random;
     f32 span;
     f32 fraction;
     random = ((unsigned int (*)(void))nextRandom)() & 0x1FFFF;
     span = max - min;
-    fraction = (f32)random / lbl_80564250;
+    fraction = (f32)random / randomMaxFloat;
     return min + span * fraction;
 }
 #pragma pop
