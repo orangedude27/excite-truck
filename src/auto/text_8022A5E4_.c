@@ -101,7 +101,7 @@ extern int fontStringWidthN(int, char *, int);
 extern char *strchr(const char *, int);
 __declspec(section ".sdata") extern char sSampleCharX[];
 extern int fontAscent(int *);
-extern int fn_801E4B48(int *);
+extern int getFontBaseline(int *);
 extern int fontDescent(int);
 extern char styleNameTable[];
 extern int stricmp(const char *, const char *);
@@ -747,7 +747,7 @@ int UIStyle_getTextOffsetX(int unused, const char *text)
             } else {
                 int t;
                 if (align & UI_VALIGN_BASELINE) {
-                    t = fn_801E4B48(style->bitmapFont);
+                    t = getFontBaseline(style->bitmapFont);
                 } else {
                     t = 0;
                 }

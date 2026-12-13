@@ -80,7 +80,7 @@ s32 fontAscent(s32 *fontObject) {
 #pragma scheduling on
 /* Returns the baseline offset of a bitmap font: its image height minus the
  * glyph advance reported by stampGetOffsets, or 0 when no font is supplied. */
-s32 fn_801E4B48(s32 *fontObject) {
+s32 getFontBaseline(s32 *fontObject) {
     s32 scratch;
     s32 advance;
     s32 baseline;
@@ -97,7 +97,7 @@ s32 fn_801E4B48(s32 *fontObject) {
 /* Returns the full line height of a bitmap font: baseline offset plus the
  * glyph/advance width (original name BitmapFont_GetLineHeight). */
 s32 fontLineHeight(s32 *fontObject) {
-    s32 baseline = fn_801E4B48(fontObject);
+    s32 baseline = getFontBaseline(fontObject);
     s32 lineHeight = fontAscent(fontObject);
     lineHeight += baseline;
     return lineHeight;
@@ -140,13 +140,13 @@ void drawFormattedText(s32 font, s32 drawFlags, s32 align, s32 x, s32 y, const c
         y += fontAscent((s32 *)font);
     } else if (align & VALIGN_MIDDLE) {
         value = fontAscent((s32 *)font);
-        half = fn_801E4B48((s32 *)font);
+        half = getFontBaseline((s32 *)font);
         half = value - half;
         half = ((unsigned int)half >> 31) + half;
         half >>= 1;
         y += half;
     } else if (align & VALIGN_BOTTOM) {
-        y -= fn_801E4B48((s32 *)font);
+        y -= getFontBaseline((s32 *)font);
     }
     if (font) {
         p = (u8 *)text;
