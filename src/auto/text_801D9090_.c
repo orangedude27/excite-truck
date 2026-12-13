@@ -603,7 +603,7 @@ void fn_801D9A08(void) {
 }
 
 /* Finds the morph-group node in the lbl_8055E96C list whose name matches arg0. */
-void *fn_801D9A54(const char *arg0) {
+void *findMorphGroupByName(const char *arg0) {
     void *node = lbl_8055E96C;
     while (node != 0) {
         if (strcmp(arg0, (const char *)node) == 0)

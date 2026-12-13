@@ -2920,7 +2920,7 @@ int fn_801D7924(int arg0, int arg1) {
     return 0;
 }
 
-extern void *fn_801D9A54(const char *);
+extern void *findMorphGroupByName(const char *);
 extern char sLengthKey, sDelayKey, lbl_8055AD10, lbl_8055AD18;
 extern float lbl_80562AEC, lbl_80562B0C;
 #pragma cplusplus on
@@ -2941,7 +2941,7 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
     *(int *)((char *)arg0 + 8) = -1;
     if (obj->has(base + 0x994)) {
         name = obj->name(base + 0x994);
-        *(void **)((char *)arg0 + 4) = fn_801D9A54(name);
+        *(void **)((char *)arg0 + 4) = findMorphGroupByName(name);
         if (*(void **)((char *)arg0 + 4) == 0) {
             ((void (*)(const char *, ...))Abend_Log)(base + 0x9A0, name);
             return 0;
