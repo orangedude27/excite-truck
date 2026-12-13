@@ -2867,7 +2867,7 @@ extern "C" void fn_80215A48(void *wrapper) {
 
 #pragma dont_inline on
 #pragma dont_inline reset
-extern "C" s32 fn_80215AA4(void *, s32);
+extern "C" s32 widgetWrapperOnMessage(void *, s32);
 #pragma scheduling invalid_target
 extern "C" s32 fn_80215A74(void *arg0, s32 arg1) {
     /* Widget wrapper: clear the +0x19 flag, propagate +0x1A into +0x234, then
@@ -2884,7 +2884,7 @@ extern "C" s32 fn_80215A74(void *arg0, s32 arg1) {
  * call to the wrapped widget at +0x244 through its vtable slot 0x58, and report
  * 1 when that answers nonzero; otherwise fall back on the base handler
  * baseWidgetOnMessage, which answers 0. */
-extern "C" s32 fn_80215AA4(void *wrapper, s32 arg1) {
+extern "C" s32 widgetWrapperOnMessage(void *wrapper, s32 arg1) {
     VfObj *widget = *(VfObj **)((u8 *)wrapper + 0x244);
     if (widget->vf20() != 0) return 1;
     return baseWidgetOnMessage(wrapper, arg1);
