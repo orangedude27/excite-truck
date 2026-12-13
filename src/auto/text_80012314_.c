@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern s32 lbl_8055D478;
 extern s32 lbl_8055D48C;
-extern s32 lbl_8055D484;
+extern s32 sHudColorWhite64;
 extern s32 lbl_8055D480;
 extern s32 lbl_8055D488;
 extern s32 lbl_80351738[0x54];
@@ -18,7 +18,7 @@ extern s32 lbl_8035172C[];
 /* Initializes global UI color/state values and registers the associated global object. */
 void fn_80012314(void) {
     fn_8000D838(&lbl_8055D478);
-    lbl_8055D484 = 0x64FFFFFF;
+    sHudColorWhite64 = 0x64FFFFFF;
     lbl_8055D48C = 0xFFA70000 - 0x4C4D;
     lbl_8055D480 = 0x7F000000;
     lbl_8055D488 = 0x64000000;
