@@ -2078,8 +2078,7 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
     ((void (*)(s32, f32, f32, f32, f32, f32, s32, s32))drawPictureScaled)(*(s32 *)(self + 0x24), x, y, lbl_80563960, w, h, selected && active, flag);
     time = getScreenFadeFactor();
     if (active) {
-        f32 zero = lbl_80563960, half = lbl_80563980, one = lbl_80563964;
-        f32 factor = (anim - zero) / one;
+        f32 zero = lbl_80563960, half = lbl_80563980, one = lbl_80563964, factor = (anim - zero) / one;
         f32 alpha = lbl_80563984 * time;
         f32 center = x + half * w;
         s32 i;
@@ -2114,10 +2113,10 @@ extern "C" void fn_80251078(void *arg0, s32 index, s32 selected, f32 x, f32 y, f
         s32 red, green, blue, ma, mr, mg, mb;
         which = positive < 1 ? positive : 1;
         item = *(char **)(*(char **)(self + 0xC8)) + *(s32 *)(entry + which * 4) * 0x38;
+        v1 = *(f32 *)(item + 0x34);
         u0 = *(f32 *)(item + 0x28);
         v0 = *(f32 *)(item + 0x2C);
         u1 = *(f32 *)(item + 0x30);
-        v1 = *(f32 *)(item + 0x34);
         ma = ((disabled ? 0xFF000000U : 0xFFFFFFFFU) >> 24) & 0xff;
         mr = ((disabled ? 0xFF000000U : 0xFFFFFFFFU) >> 16) & 0xff;
         mg = ((disabled ? 0xFF000000U : 0xFFFFFFFFU) >> 8) & 0xff;
@@ -2502,7 +2501,7 @@ typedef struct InitTail {
 /* Reset the tail of an object: forward its +0x20 handle through fn_80255904,
  * clear flag bytes at +0x28/+0x48/+0x88/+0x108 and +0x19C, set +0x190 to -1,
  * initialize +0x194/+0x198 to 0.0/20.0, and hide UI group 0x1F. */
-void fn_80251D0C(void *__restrict object) {
+void resetMenuScreenState(void *__restrict object) {
 #pragma scheduling on
     float zeroValue;
     int zero;
