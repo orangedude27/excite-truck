@@ -65,7 +65,7 @@ extern void buildPanelObject(void);
 extern void buildMutablePartObject(void);
 extern void fn_801E8F10(long);
 extern int Abend_Panic(const char *, ...);
-extern unsigned char lbl_80339CC0[];
+extern unsigned char sCarTypeMap[];
 extern char lbl_80339CFC[];
 extern void *memset(void *, int, unsigned long);
 extern float windDirection[];
@@ -1285,7 +1285,7 @@ void buildMutablePartObject(void) {
 void *getCarTypeMapEntry(long carType) {
     unsigned char *entry;
     long sentinel;
-    entry = lbl_80339CC0;
+    entry = sCarTypeMap;
     goto load_sentinel;
 check_key:
     if (*(long *)(entry + 4) == carType) goto done;
