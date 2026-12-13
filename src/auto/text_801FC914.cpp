@@ -1753,18 +1753,18 @@ extern "C" void* fn_801FF364(void* pool, int shouldFree) {
 extern "C" void drawDroneGroup(void*, void*);
 void drawDroneGroup(void*, void*);
 extern "C" void drawDronePoolGroups(void*);
-extern "C" void drawDronePoolGroups(void* arg0) {
-    char* entry;
-    int i;
+/* DroneManager draw pass: iterates the pool's groups (count at +0x2C0, stride 0x58) and calls drawDroneGroup on each. */ extern "C" void drawDronePoolGroups(void* pool) {
+    char* group;
+    int n;
 
     /* Iterates over the pool entries at arg0 (count at +0x2C0) and applies
      * drawDroneGroup to each 0x58-byte entry. */
-    i = 0;
-    entry = (char*)arg0;
-    while (i < *(int*)((char*)arg0 + 0x2C0)) {
-        drawDroneGroup(arg0, entry);
-        entry += 0x58;
-        i++;
+    n = 0;
+    group = (char*)pool;
+    while (n < *(int*)((char*)pool + 0x2C0)) {
+        drawDroneGroup(pool, group);
+        group += 0x58;
+        n++;
     }
 }
 
