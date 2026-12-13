@@ -66,7 +66,7 @@ extern float f_0_8, f_0_5, f_neg_0_5, lbl_805642B0, lbl_80564300, lbl_80564314, 
 extern void *sMiscSmokeMgr;
 extern int sRadiatorSmokeMgr;
 extern int fn_80289554(int);
-extern int fn_80289F54(int);
+extern int resetSmokeObjects(int);
 extern int randomIntBelow(void);
 extern int getTrackCount(void);
 extern int emitRadiatorSmokeTrack(int *, int);
@@ -121,9 +121,9 @@ void fn_80288988(void) {
 void fn_802889F0(void) {
     // Reset the global smoke/effect subsystem managers: rebuild the percussion
     // table (fn_80289554/sExhaustSmokeMgr) and clear field 0x64 of each effect-table
-    // entry (fn_80289F54/sRadiatorSmokeMgr).
+    // entry (resetSmokeObjects/sRadiatorSmokeMgr).
     fn_80289554(sExhaustSmokeMgr);
-    fn_80289F54(sRadiatorSmokeMgr);
+    resetSmokeObjects(sRadiatorSmokeMgr);
 }
 
 /* No-op per-mode reset hook: drawPlayerEffects calls this among the other subsystem
@@ -1184,11 +1184,11 @@ int initRadiatorSmokeMgr(int manager) {
      * radiator smoke effect and keeps its handle at +4 - it is written to take
      * no argument but still builds it for the manager left in r3; buildRadiatorSmokeTracks
      * allocates the per-track table of emitter positions kept at +0; and
-     * fn_80289F54 clears the +0x64 field of every entry of that table.
+     * resetSmokeObjects clears the +0x64 field of every entry of that table.
      * destroySmokeEffectObject is the matching destructor. */
     createRadiatorSmoke();
     buildRadiatorSmokeTracks(manager);
-    fn_80289F54(manager);
+    resetSmokeObjects(manager);
     return manager;
 }
 
@@ -1208,7 +1208,7 @@ int initRadiatorSmokeMgr(int manager) {
 
 #pragma push
 #pragma scheduling invalid_target
-int fn_80289F54(int arg0) {
+int resetSmokeObjects(int arg0) {
     /* Clears field 0x64 in each 0x68-byte entry of the table pointed to by
      * arg0, for the number of entries returned by getTrackCount(). */
     int offset = 0;
@@ -1380,7 +1380,7 @@ typedef struct RadiatorArm {
 
 /* One row of the "smoke car tab" table, per car-effect slot: the truck's
  * radiator nozzles, how many there are, and the nozzle currently emitting
- * (fn_80289F54 clears that field, updateRadiatorSmokeTrack hands out one of the arms). */
+ * (resetSmokeObjects clears that field, updateRadiatorSmokeTrack hands out one of the arms). */
 typedef struct RadiatorSmokeTrack {
     RadiatorArm arms[4];    /* +0x00 */
     int armCount;           /* +0x60 */
