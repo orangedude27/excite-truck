@@ -22,7 +22,7 @@ extern void *sRequestedPhysicsMode;
 extern void __AXDSPInitCallback_801769E0(void);
 extern u8 lbl_8055E3E4;
 extern char lbl_803316B4[];
-extern char lbl_8033189C[];
+extern char msgUnregisterNotRegistered[];
 int fn_80176F9C(void);
 void fn_80176F24(void);
 void startPhysicsFadeOut(void);
@@ -1066,7 +1066,7 @@ void removePhysicsListener(u32 listener) {
             return;
         }
     }
-    Abend_Panic(lbl_8033189C);
+    Abend_Panic(msgUnregisterNotRegistered);
 }
 
 extern void fn_80177658(void *);
@@ -1101,7 +1101,7 @@ void fn_801777CC(u32 listener) {
     fn_801776C4(listener);
 }
 
-extern char lbl_8033189C[];
+extern char msgUnregisterNotRegistered[];
 void unregisterPhysicsListener(u32 listener) {
     /* Unregister a physics state listener (tail-call into the removal routine). */
     removePhysicsListener(listener);
