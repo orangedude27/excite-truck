@@ -73,7 +73,7 @@ extern void staticShadowFrameTeardown(void);
 extern void resetSmokeEffectManagers(void);
 extern void resetAllEffectSystems(void);
 extern void activateStageAnimations(void);
-extern void fn_802C1A08(void);
+extern void treeHitResetHook(void);
 extern void *sShutdownHook;
 extern float lbl_80562DBC;
 extern float sLastFrameTime;
@@ -1202,7 +1202,7 @@ void fn_801E8CB8(float *outDir, float *outMagnitude) {
 void resetFrameSubsystems(void) {
     staticShadowFrameTeardown(); resetSmokeEffectManagers();
     if (sShutdownHook != 0) ((void (*)(void))sShutdownHook)();
-    resetAllEffectSystems(); activateStageAnimations(); fn_802C1A08();
+    resetAllEffectSystems(); activateStageAnimations(); treeHitResetHook();
     memset(sSlotConfigIdCache, 0, 0x10);
     sLastFrameTime = lbl_80562DBC;
     sDeltaTimeSeconds = lbl_80562DBC;

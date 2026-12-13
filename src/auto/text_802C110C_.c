@@ -15,7 +15,7 @@ extern void fn_801D0590(void *);
 extern void fn_801D0800(void *);
 extern void *memset(void *, int, unsigned int);
 void updateTreeHits(void);
-void fn_802C1A08(void);
+void treeHitResetHook(void);
 extern void freeNewArrayBlock(int);
 extern void removeFromDispatchList(void *);
 extern void removeFromSecondDispatchList(void *);
@@ -200,7 +200,7 @@ name_copied:
     } while (recordIndex < 8);
     hitIndex = 0;
     updateTreeHits(); /* hand every queued hit back and clear the recent-hit table */
-    fn_802C1A08();
+    treeHitResetHook();
 
 #undef treeHandleBase
 #undef treeList
@@ -559,7 +559,7 @@ void updateTreeHits(void) {
 #pragma pop
 /* Empty no-op reset hook: invoked by tree-hit init (initTreeHit) and by the
  * per-frame shutdown pass (resetFrameSubsystems), but currently has no behaviour. */
-void fn_802C1A08(void) {}
+void treeHitResetHook(void) {}
 
 /* ---- treehit: the trees the trucks drive into ------------------------------
  * gTreeClasses  the tree classes (addTreeClass adds one per level object,
