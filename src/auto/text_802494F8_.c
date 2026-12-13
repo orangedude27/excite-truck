@@ -586,7 +586,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(long this_, long deletin
  * this drops the current selection, re-initialises that record, and frees the
  * object when deleteFlag > 0. The guard tests the record's own address -- an
  * inlined member call's `this != NULL` check, so it can never fail. */
-void *fn_8024A204(void *self, s32 deleteFlag) {
+void *raceMovieListDeletingDestructor(void *self, s32 deleteFlag) {
     char *base;
     unsigned int offset;
     s32 zero = 0;
