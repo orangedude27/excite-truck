@@ -397,52 +397,60 @@ void setMatrix3ToIdentity(float *matrix) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_8027A8B4(float *arg0, const float *arg1) {
-    float pF8, pD4, pF4, pF0, pD0, pAC, pCC, pB0, pA8, p8C, p88, p84;
-    float p114, p30, p50, p54, p8, p4, p0, p110;
-
-    p0 = arg0[0] * arg1[0];
-    p4 = arg1[1] * arg0[1];
-    p8 = arg0[2] * arg1[1];
-    p50 = arg0[0x50/4] * arg1[2];
-    p54 = arg0[0x54/4] * arg1[2];
-    p30 = arg0[0x30/4] * arg1[3];
-    p114 = arg0[0x114/4] * arg1[8];
-    p110 = arg0[0x110/4] * arg1[7];
-    pAC = arg0[0xAC/4] * arg1[4];
-    pA8 = arg0[0xA8/4] * arg1[6];
-    p84 = arg0[0x84/4] * arg1[6];
-    pCC = arg0[0xCC/4] * arg1[6];
-    p88 = arg0[0x88/4] * arg1[4];
-    pD0 = arg0[0xD0/4] * arg1[4];
-    pF0 = arg0[0xF0/4] * arg1[6];
-    pF4 = arg0[0xF4/4] * arg1[4];
-    p8C = arg0[0x8C/4] * arg1[5];
-    pB0 = arg0[0xB0/4] * arg1[5];
-    pD4 = arg0[0xD4/4] * arg1[5];
-    pF8 = arg0[0xF8/4] * arg1[5];
-    arg0[3] = (arg0[3] * arg1[1]);
-    arg0[2] = p8;
-    arg0[0] = p0;
-    arg0[1] = p4;
-    arg0[0x50/4] = p50;
-    arg0[0x54/4] = p54;
-    arg0[0x30/4] = p30;
-    arg0[0x110/4] = p110;
-    arg0[0x114/4] = p114;
-    arg0[0x84/4] = p84;
-    arg0[0x88/4] = p88;
-    arg0[0x8C/4] = p8C;
-    arg0[0xA8/4] = pA8;
-    arg0[0xAC/4] = pAC;
-    arg0[0xB0/4] = pB0;
-    arg0[0xCC/4] = pCC;
-    arg0[0xD0/4] = pD0;
-    arg0[0xD4/4] = pD4;
-    arg0[0xF0/4] = pF0;
-    arg0[0xF4/4] = pF4;
-    arg0[0xF8/4] = pF8;
-}
 #pragma scheduling on
+#pragma cplusplus on
+extern "C" void fn_8027A8B4(float *arg0, const float *arg1) {
+    struct Wheel {
+        u8 pad0[4];
+        f32 x;
+        f32 y;
+        f32 z;
+        u8 pad1[0x14];
+    };
+    struct CarParams {
+        f32 f00;
+        f32 f04;
+        f32 f08;
+        f32 f0C;
+        u8 pad10[0x20];
+        f32 f30;
+        u8 pad34[0x1C];
+        f32 f50;
+        f32 f54;
+        u8 pad58[0x28];
+        Wheel wheels[4];
+        f32 f110;
+        f32 f114;
+    };
+    struct ScaleParams {
+        f32 s00;
+        f32 s04;
+        f32 s08;
+        f32 s0C;
+        f32 s10;
+        f32 s14;
+        f32 s18;
+        f32 s1C;
+        f32 s20;
+    };
+    CarParams *a = (CarParams *)arg0;
+    const ScaleParams *b = (const ScaleParams *)arg1;
+    s32 i;
+
+    a->f00 *= b->s00;
+    a->f04 *= b->s04;
+    a->f08 *= b->s04;
+    a->f0C *= b->s04;
+    a->f54 *= b->s08;
+    a->f50 *= b->s08;
+    a->f30 *= b->s0C;
+    a->f110 *= b->s1C;
+    a->f114 *= b->s20;
+    for (i = 0; i < 4; i++) {
+        a->wheels[i].x *= b->s18;
+        a->wheels[i].y *= b->s10;
+        a->wheels[i].z *= b->s14;
+    }
+}
+#pragma cplusplus reset
 #pragma pop
