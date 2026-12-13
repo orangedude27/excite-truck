@@ -10872,7 +10872,7 @@ extern "C" const u8 lbl_80560D9D;
     #undef PATH_END_INDEX
 }
 #pragma pop
-/* Encode a number into the 8.3 short name: add its decimal digits into short-name bytes 7 down to 1 (most significant first), stopping after 6 digits or when the number runs out. */ /* Encode a number into the 8.3 short name: add the number's decimal digits (most significant first) into short-name bytes 7 down to 1, stopping after 6 digits or when the number runs out. */ extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *shortName, s32 number)
+/* Add a number's decimal digits (most significant first) into the 8.3 short-name bytes, stopping after 6 digits or when the number runs out. */ /* Encode a number into the 8.3 short name: add its decimal digits into short-name bytes 7 down to 1 (most significant first), stopping after 6 digits or when the number runs out. */ /* Encode a number into the 8.3 short name: add the number's decimal digits (most significant first) into short-name bytes 7 down to 1, stopping after 6 digits or when the number runs out. */ extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *shortName, s32 number)
 {
   s8 *digitPtr = shortName + 7;
   s8 byteValue;
