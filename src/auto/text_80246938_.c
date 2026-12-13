@@ -647,7 +647,7 @@ s32 fn_80246AE8(void) {
     return 1;
 }
 
-/* The attract/demo main loop, which fn_8023B640 runs when the game comes up in
+/* The attract/demo main loop, which enterDemoMode runs when the game comes up in
  * demo main mode: it turns the music on, puts the "uisingle" movie on screen and
  * then keeps asking fn_80247C18 -- which shows the attract menu and waits for the
  * demo's (or a waiting player's) choice -- what to do next.  Every code is one

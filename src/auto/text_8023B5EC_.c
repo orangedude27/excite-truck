@@ -47,7 +47,7 @@ extern char lbl_803412EC[];
 #pragma scheduling invalid_target
 /* Demo main mode: log entry, then run the demo/attract loop (runAttractMenu).
  * Abend_Log prints "mmain: demo mode!". */
-void fn_8023B640(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
+void enterDemoMode(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
 #pragma scheduling on
 #pragma push
 #pragma scheduling invalid_target
@@ -80,7 +80,7 @@ void runMenuLoopFrame(void) {
     if (isBootOption400Set() != 0) {
         fn_8023B670();
     } else {
-        fn_8023B640();
+        enterDemoMode();
     }
     clearEventPathGroups();
     retireSingleMovie();
