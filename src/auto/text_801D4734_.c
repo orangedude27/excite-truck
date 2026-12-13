@@ -190,7 +190,7 @@ void fn_801D47F4(void) {
 void tickGlobalEffectTimer(void);
 /* Periodic tick callback: advance all action sequences, then update the global effect timer. */
 void fn_801D47F8(void *alarm) {
-    fn_801D5650(alarm);
+    updateAllActionSequences(alarm);
     tickGlobalEffectTimer();
 }
 
@@ -965,7 +965,7 @@ fetch:
 
               extern int actionSequenceList[];
 #pragma scheduling invalid_target
-                int fn_801D5650(void *alarm) {
+                int updateAllActionSequences(void *alarm) {
     /* Tick every action sequence in the global list (actionSequenceList). */
     int offset;
     int i;
