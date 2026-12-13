@@ -13,7 +13,7 @@ extern void *constructNewArray(void *, void *, int, int, int);
 extern void fn_80278284(void);
 extern char lbl_8055F5BA;
 extern char lbl_8055F5BB;
-extern char lbl_8055F5B9;
+extern char moviePlayPending;
 extern char lbl_8055F5C8;
 extern int gFrameCount;
 extern int lbl_8055F5B4;
@@ -54,7 +54,7 @@ void fn_80278210(void) {}
 #define sPlayFlag     lbl_8055F5C8
 #define sDemoActive   lbl_8055F5BB
 #define sPlayingBack  lbl_8055F5BA
-#define sPlayPending  lbl_8055F5B9
+#define sPlayPending  moviePlayPending
 #define sPlayEndTick  playEndTick
 #define sLastPlayTick lbl_8055F5C4
 #define sRecording    lbl_8055F5B8
@@ -101,7 +101,7 @@ void fn_80278288(void) {
 void fn_802782C4(void) {
 #define sRecording       lbl_8055F5B8 /* 1 while keyframes are being captured */
 #define sKeyCount        lbl_8055F5B4 /* keyframes captured so far */
-#define sPlayPending     lbl_8055F5B9 /* a movie is queued to play back */
+#define sPlayPending     moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack     lbl_8055F5BA /* 1 while the captured movie plays */
 #define sPlayEndTick     playEndTick /* playback range end, -1 = unset */
 #define sPlayStartTick   playStartTick /* playback range start, -1 = unset */
@@ -130,7 +130,7 @@ void fn_802782C4(void) {
 #pragma scheduling invalid_target
 void fn_80278318(void) {
 #define sRecording       lbl_8055F5B8 /* 1 while keyframes are being captured */
-#define sPlayPending     lbl_8055F5B9 /* a movie is queued to play back */
+#define sPlayPending     moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack     lbl_8055F5BA /* 1 while the captured movie plays */
 #define sCurrentTick     gFrameCount /* global tick/frame counter */
 #define sMsgEndRecord    lbl_803475B4 /* "script: end recording on tick %d" */
@@ -292,8 +292,8 @@ void fn_8027847C(void *arg0) {
         nextvalue=next->value;
         v=first->value;
         *(float *)(obj+0xbc)=v+fraction*(nextvalue-v);
-        if (*(unsigned char *)&lbl_8055F5B9 && !*(unsigned char *)&lbl_8055F5BA && gFrameCount>=playStartTick && gFrameCount<playStartTick+10) {
-            lbl_8055F5B9=0; lbl_8055F5BA=1; lbl_8055F5C4=-1;
+        if (*(unsigned char *)&moviePlayPending && !*(unsigned char *)&lbl_8055F5BA && gFrameCount>=playStartTick && gFrameCount<playStartTick+10) {
+            moviePlayPending=0; lbl_8055F5BA=1; lbl_8055F5C4=-1;
             Abend_Log(base+0x70,playStartTick,playEndTick);
         } else if (*(unsigned char *)&lbl_8055F5BA && gFrameCount>((struct Key *)lbl_8055F5B0)[lbl_8055F5B4-1].frame) {
             lbl_8055F5BA=0;
@@ -339,15 +339,15 @@ void queueMoviePlayback(char *name) {
         dst[-1] = '\0';
         break;
     }
-    lbl_8055F5B9 = 1;
+    moviePlayPending = 1;
     lbl_8055F5BA = 0;
 }
 #pragma opt_propagation reset
-extern char lbl_8055F5B9;
+extern char moviePlayPending;
 /* Clear scripted-movie playback state: stop any playback and drop the queued movie. */
 void fn_802787E4(void) {
     #define sPlayingBack lbl_8055F5BA /* 1 while the captured movie plays */
-    #define sPlayPending lbl_8055F5B9 /* a movie is queued to play back */
+    #define sPlayPending moviePlayPending /* a movie is queued to play back */
     sPlayingBack = 0;
     sPlayPending = 0;
     #undef sPlayingBack
@@ -369,17 +369,17 @@ int fn_802787FC(void) {
 }
 
 int checkScriptedMovieGate(void) {
-    /* If the current scene/object from fn_802678E4(0) is type 0x19, flag lbl_8055F5B9
+    /* If the current scene/object from fn_802678E4(0) is type 0x19, flag moviePlayPending
        is set, and gFrameCount < playStartTick, return 1. Otherwise return 0 when
        lbl_8055F5BA is set, else return flag lbl_8055F5C8. */
-    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)lbl_8055F5B9 != 0 && gFrameCount < playStartTick) {
+    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)moviePlayPending != 0 && gFrameCount < playStartTick) {
         return 1;
     }
     return (unsigned char)lbl_8055F5BA != 0 ? 0 : (unsigned char)lbl_8055F5C8;
 }
 
 extern char lbl_8055F5BB;
-extern char lbl_8055F5B9;
+extern char moviePlayPending;
 extern char lbl_8055F5C8;
 extern int gFrameCount;
 extern char lbl_8055F5C8;
