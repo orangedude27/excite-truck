@@ -24,7 +24,7 @@ struct GroupEntry {
     u8 pad_1E[2];
 };
 
-/* One entry of the static pickup-type table at lbl_80330020: the five types
+/* One entry of the static pickup-type table at sPickupTypeInfoTable: the five types
  * 0..4 followed by a terminator whose type is 6.  fn_80167874 looks a type up
  * in it, fn_801679F0 loads every type's model and measures it, and the
  * placement code counts the pickups it spawns of each type in placedCount. */
@@ -219,7 +219,7 @@ extern s32 sCoinName;
 extern s32 gPickupManager;
 extern s32 gObjectPrevPositions[];
 extern s32 fn_80128668(void);
-extern char lbl_80330020[];
+extern char sPickupTypeInfoTable[];
 extern char lbl_803300E0[];
 extern void Abend_Panic(const char *, ...);
 #pragma optimization_level 2
@@ -230,12 +230,12 @@ extern void Abend_Panic(const char *, ...);
 s32 *fn_80167874(s32 type) {
     s32 *entry;
     s32 entryType;
-    for (entry = (s32 *)lbl_80330020; (entryType = *entry) != 6; entry += 8) {
+    for (entry = (s32 *)sPickupTypeInfoTable; (entryType = *entry) != 6; entry += 8) {
         if (entryType == type)
             return entry;
     }
     Abend_Panic(lbl_803300E0, type);
-    return (s32 *)lbl_80330020;
+    return (s32 *)sPickupTypeInfoTable;
 }
 #pragma scheduling on
 #pragma optimization_level reset
@@ -538,14 +538,14 @@ void MRModel_ReleaseModel(s32);
 extern "C" void teardownPickupManager(void) {
     /* Tear down the pickup manager (gPickupManager, the block fn_801679F0 made):
      * forget every placed pickup, reset the placed count of the five pickup
-     * types (lbl_80330020), release their models, destroy the record array the
+     * types (sPickupTypeInfoTable), release their models, destroy the record array the
      * manager holds inline at +0xC and free the manager itself. */
     PickupTypeInfo *typeInfo;
     PickupTypeInfo *typeTable;
     s32 index;
     DummyManager *manager = (DummyManager *)(u32)gPickupManager;
     if (manager != 0) {
-        typeTable = (PickupTypeInfo *)lbl_80330020;
+        typeTable = (PickupTypeInfo *)sPickupTypeInfoTable;
         typeTable[0].placedCount = 0;
         typeTable[1].placedCount = 0;
         typeTable[2].placedCount = 0;
@@ -558,7 +558,7 @@ extern "C" void teardownPickupManager(void) {
         manager->recordCount = 0;
         manager->entryCount = 0;
         manager->flag1E158 = 0;
-        typeInfo = (PickupTypeInfo *)lbl_80330020;
+        typeInfo = (PickupTypeInfo *)sPickupTypeInfoTable;
         index = 0;
         for (; index < 5; index++, typeInfo++) {
             if (typeInfo->modelHandle != -1) {
@@ -1241,12 +1241,12 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         entry->f10 = 0.0f;
     }
     entry->recordStart = arg2->recordCount;
-    outerRem = 0.5f * outerRem_1;
     entry->recordCount = 0;
     entry->byte1D = 0;
     entry->id = -1;
     entry->active = 1;
     arg2->flag1E158 = 1;
+    outerRem = 0.5f * outerRem_1;
     {
         s32 idx1 = (off + 1) % 4;
         s32 idx3 = (off + 3) % 4;
