@@ -33,7 +33,7 @@ extern void fn_80179EE8(void *, unsigned int);
 extern void fn_80128668(void *);
 extern void *getCurrentModeObject(void);
 extern void *operatorNew(int, ...);
-extern int lbl_8055E5E4;
+extern int sObstacleListHead;
 extern int sFencePostCount;
 extern int sFenceRope;
 extern char lbl_80335718[];
@@ -1018,7 +1018,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         *(unsigned int *)(p + 0x224) = 0;
         if (flags & 1) {
             unsigned int bit = flags & 2;
-            void *head = (void *)lbl_8055E5E4;
+            void *head = (void *)sObstacleListHead;
             if (head != 0 && bit == (unsigned int)lbl_8055E5E8) {
                 *(void **)(p + 0x224) = head;
                 node = head;
@@ -1029,9 +1029,9 @@ void fn_801A9AB0(void *self, void *cfg) {
                 *(void **)(p + 0x224) = self;
             }
             lbl_8055E5E8 = (int)bit;
-            lbl_8055E5E4 = (int)self;
+            sObstacleListHead = (int)self;
         } else {
-            lbl_8055E5E4 = 0;
+            sObstacleListHead = 0;
         }
         if (*(void **)(c + 0x80) != 0) {
             void *iface = *(void **)(c + 0x80);
@@ -1409,7 +1409,7 @@ void *createDynamicObstacle(void) {
 void *destroyObstacle(void *object, int deleteFlag) {
     /* Deleting-destructor-like helper: clears global state, runs cleanup on the object if present, frees when deleteFlag > 0, and returns the object. */
     if (object != 0) {
-        lbl_8055E5E4 = 0;
+        sObstacleListHead = 0;
         if (object != 0 && object != 0) fn_80179EE8(object, 0);
         if (deleteFlag > 0) fn_80128668(object);
     }
@@ -1461,7 +1461,7 @@ void **destroyFencePost(void **post, int shouldFree) {
             }
         }
         if (post != 0) {
-            lbl_8055E5E4 = 0;
+            sObstacleListHead = 0;
             if (post != 0 && post != 0) fn_80179EE8(post, 0);
         }
         if (shouldFree > 0) fn_80128668(post);
@@ -2185,7 +2185,7 @@ extern void notifySolidListenersList2(void *);
 #pragma push
 #pragma opt_propagation off
 /* Destructor for a "DynamicObstacle": reset the primary and +0x23C embedded notifier vtables,
- * notify the notifier's listeners, clear +0x240 and the obstacle list head lbl_8055E5E4, run the
+ * notify the notifier's listeners, clear +0x240 and the obstacle list head sObstacleListHead, run the
  * obstacle-base cleanup, and free the object when shouldFree > 0. */
 void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
     void *notifier;
@@ -2199,7 +2199,7 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
         notifySolidListenersList2(notifier);
         *(int *)((u8 *)obstacle + 0x240) = 0;
         if (obstacle != 0) {
-            lbl_8055E5E4 = 0;
+            sObstacleListHead = 0;
             if (obstacle != 0) {
                 if (obstacle != 0) {
                     fn_80179EE8(obstacle, 0);
