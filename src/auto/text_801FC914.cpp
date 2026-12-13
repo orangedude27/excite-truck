@@ -1750,19 +1750,19 @@ extern "C" void* fn_801FF364(void* pool, int shouldFree) {
     }
 }
 
-extern "C" void fn_801FF644(void*, void*);
-void fn_801FF644(void*, void*);
+extern "C" void drawDroneGroup(void*, void*);
+void drawDroneGroup(void*, void*);
 extern "C" void fn_801FF420(void*);
 extern "C" void fn_801FF420(void* arg0) {
     char* entry;
     int i;
 
     /* Iterates over the pool entries at arg0 (count at +0x2C0) and applies
-     * fn_801FF644 to each 0x58-byte entry. */
+     * drawDroneGroup to each 0x58-byte entry. */
     i = 0;
     entry = (char*)arg0;
     while (i < *(int*)((char*)arg0 + 0x2C0)) {
-        fn_801FF644(arg0, entry);
+        drawDroneGroup(arg0, entry);
         entry += 0x58;
         i++;
     }
@@ -1826,7 +1826,7 @@ void advancePoolDrones(void* table, void* pool, float dt) {
 }
 
 #pragma dont_inline on
-void fn_801FF644(void* arg0, void* arg1) {
+void drawDroneGroup(void* arg0, void* arg1) {
     /* Call drawDroneObject for each in-use entry's object pointer (entries at +0x30, stride 4, count at +0x54). */
     void* entry;
     int i;
