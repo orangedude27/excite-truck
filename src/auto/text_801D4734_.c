@@ -997,7 +997,7 @@ extern void resetActionSequence();
 #pragma dont_inline on
 #pragma cplusplus on
 /* Iterates the container's entry list (items at +0x30, count at +0x34) and invokes virtual slot v4 on each entry. */
-extern "C" void fn_801D4F2C(void *container) {
+extern "C" void releaseActionSequenceElementResources(void *container) {
     struct Entry {
         virtual void v0();
         virtual void v1();
@@ -1026,7 +1026,7 @@ extern "C" void fn_801D4F2C(void *container) {
     goto check;
 loop:
     sequence = ((void **)actionSequenceList[0])[sequenceCount];
-    fn_801D4F2C(sequence);
+    releaseActionSequenceElementResources(sequence);
     if (sequenceCount >= 0 && sequenceCount < actionSequenceList[1]) {
         if (sequenceCount != actionSequenceList[1] - 1) {
             ((void **)actionSequenceList[0])[sequenceCount] = ((void **)actionSequenceList[0])[actionSequenceList[1] - 1];
