@@ -288,18 +288,18 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #undef Square_Destroy
 }
 #pragma scheduling on
-void *destroyQuadSquare(void *self, s32 deleteFlag) {
+/* QuadSquare array destroy callback: recursively destroys every child square in the array at offset 8, then frees this square's block when the array asks for it (deleteFlag &gt; 0). */ void *destroyQuadSquare(void *square, s32 deleteFlag) {
     /* Recursively destroy the child array stored at offset 8, then optionally free this node. */
-    if (self != NULL) {
-        s32 child = *(s32 *)((u8 *)self + 8);
+    if (square != NULL) {
+        s32 child = *(s32 *)((u8 *)square + 8);
         if (child != 0) {
             ((void (*)(void *, void *(*)(void *, s32)))freeArrayWithCallback)((void *)child, destroyQuadSquare);
         }
         if (deleteFlag > 0) {
-            fn_80128668(self);
+            fn_80128668(square);
         }
     }
-    return self;
+    return square;
 }
 
 extern s32 lbl_8055E6E8;
