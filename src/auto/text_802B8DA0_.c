@@ -1041,7 +1041,7 @@ extern "C" void Abend_Log(void *, ...);
 extern "C" void *lbl_8055FA78;
 extern "C" void *lbl_8055FA84;
 extern "C" char lbl_8034A9C0[];
-extern "C" char lbl_8034A064[];
+extern "C" char s_tookMsFormat[];
 extern "C" double lbl_80564CD0;
 extern "C" float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 extern void constructPathFollower(void *);
@@ -1056,7 +1056,7 @@ extern double mslSqrt(void *, void *, short, float, float, float);
 extern double fn_8002EFB4(void *, float, double, float);
 extern void *lbl_8055FA78;
 extern char lbl_8034A9C0[];
-extern char lbl_8034A064[];
+extern char s_tookMsFormat[];
 extern double lbl_80564CD0;
 extern float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 #pragma push
@@ -1119,7 +1119,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
         ~ScopedTimer() {
             int elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
             if (elapsed > 500) {
-                Abend_Log(lbl_8034A064, name, elapsed);
+                Abend_Log(s_tookMsFormat, name, elapsed);
             }
         }
     };
@@ -1296,7 +1296,7 @@ extern "C" void fn_802BA348(void) {
     s.cap = 0;
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - s.start;
     if (elapsed > 0x1F4)
-        Abend_Log(lbl_8034A064, s.name, elapsed);
+        Abend_Log(s_tookMsFormat, s.name, elapsed);
 }
 #pragma scheduling 750
 
@@ -1705,7 +1705,7 @@ void initObjectGridPool(void) {
                 (int (**)(int **, int **))fn_802B9B50);
     elapsed = ((int (*)(void))KERNEL_GetTimeMs)() - start;
     if (elapsed > 0x1F4)
-        Abend_Log(&lbl_8034A064, name, elapsed);
+        Abend_Log(&s_tookMsFormat, name, elapsed);
 }
 
 typedef signed char s8;

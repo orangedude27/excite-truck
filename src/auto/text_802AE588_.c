@@ -165,7 +165,7 @@ extern int Abend_Log(char *, char *, ...);
 extern void fn_802AE774(void);
 extern int gActiveMaterialSet;
 extern char s_fanInfoTaskName[];
-extern char lbl_8034A064[];
+extern char s_tookMsFormat[];
 /* Release the wave-table workspace buffer: pass releaseBufferPointer the address of the
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
  * allocWaveTableWorkspace), so it frees the buffer and zeroes the slot.  Called from the
@@ -370,7 +370,7 @@ void initEnvironmentSystems(void) {
     fn_802BEB70();
     elapsedMs = KERNEL_GetTimeMs() - startTime;
     if (elapsedMs > 0x1F4)
-        Abend_Log(lbl_8034A064, name, elapsedMs);
+        Abend_Log(s_tookMsFormat, name, elapsedMs);
     fn_802AE774();
 }
 #pragma scheduling on
