@@ -874,20 +874,20 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 extern const char kStatInvalidIndexMsg[];
 /* Look up a record/stat entry by index in gStatTypeTable (3-word entries, id in low byte), returning the entry's first word or 0 and reporting invalid indices. */
-int getStatFromIndex(u32 index) {
-    volatile s32 *entry;
-    s32 entryId;
+/* Find the stat-type entry whose packed code has `index` in its low byte and return that code; panic and return 0 when no entry matches. */ int getStatFromIndex(u32 index) {
+    volatile s32 *statEntry;
+    s32 statTypeCode;
 
-    entry = gStatTypeTable;
+    statEntry = gStatTypeTable;
     goto check;
 loop:
-    if ((u8)entryId == index) {
-        return *entry;
+    if ((u8)statTypeCode == index) {
+        return *statEntry;
     }
-    entry += 3;
+    statEntry += 3;
 check:
-    entryId = *entry;
-    if (entryId != 0) {
+    statTypeCode = *statEntry;
+    if (statTypeCode != 0) {
         goto loop;
     }
     ((s32 (*)(const char *, ...))Abend_Panic)(kStatInvalidIndexMsg, index);
