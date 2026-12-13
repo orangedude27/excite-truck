@@ -326,7 +326,7 @@ extern char *findDefaultControl(char *);
 }
 #pragma use_lmw_stmw on
 
-void saveStackHeads(void) {
+/* Snapshot the AX stack head of every player entry into gSavedStackHeads (count from getPlayerEntryCount). */ void saveStackHeads(void) {
     /* Snapshot each stack head into the saved-heads array. */
     long *savedHead;
     long index;
