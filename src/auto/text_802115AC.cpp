@@ -2421,7 +2421,7 @@ extern "C" s32 fn_802153A4(void) {
     return 0;
 }
 
-extern "C" s32 fn_802153AC(void *obj, u32 expectedId) {
+extern "C" s32 confirmPendingPrompt(void *obj, u32 expectedId) {
     /* If the object's pending id matches expectedId, optionally invoke its callback on the stored value; on success/free path notify requestFade(value) and return 1. */
     s32 (*callback)(s32);
     if (expectedId == *(u16 *)((char *)obj + 0x244)) {
