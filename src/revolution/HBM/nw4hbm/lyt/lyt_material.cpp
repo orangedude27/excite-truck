@@ -598,6 +598,8 @@ TexSRT* Material::GetIndTexSRTAry() {
 }
 
 const TevStage* Material::GetTevStageAry() const {
+    // Array of TEV stages inside this material's GX memory block; its offset
+    // follows the earlier GX data blocks counted by mGXMemCap.
     return detail::ConvertOffsToPtr<TevStage>(mpGXMem, CalcOffsetTevStageAry(mGXMemCap));
 }
 
