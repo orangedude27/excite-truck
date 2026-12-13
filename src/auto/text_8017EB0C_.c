@@ -7,9 +7,6 @@ extern int lbl_804348C0[];
 extern int lbl_8055E4A0;
 extern int lbl_8055E4A4;
 extern int lbl_8055E4A8;
-#pragma scheduling invalid_target
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 void fn_8017EB0C(void)
 {
   int v;
@@ -24,6 +21,3 @@ void fn_8017EB0C(void)
   *((volatile int *) (&lbl_8055E4A4)) = 0xFFFF0000;
   *((volatile int *) (&lbl_8055E4A8)) = 0x7F000000 & 0xFFu;
 }
-#pragma opt_dead_assignments reset
-#pragma opt_propagation reset
-#pragma scheduling on
