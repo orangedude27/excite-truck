@@ -577,7 +577,7 @@ void *constructCarBase(void *object) {
 }
 
 extern int fn_802792E4(char *);
-extern void *fn_80279874(int);
+extern void *findCarStateEntry(int);
 extern int fn_8027AA48(void);
 extern void boundedSprintf(char *, long, char *, ...);
 extern void *getValueFile(void *);
@@ -663,7 +663,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x2B8) = *(int *)(b + 0x5C);
     *(int *)(a + 0x2BC) = *(int *)(b + 0x60);
     *(int *)(a + 0x2C0) = *(int *)(b + 0x64);
-    *(int *)(a + 0x328) = (int)fn_80279874(*(int *)(a + 0x25C));
+    *(int *)(a + 0x328) = (int)findCarStateEntry(*(int *)(a + 0x25C));
     if (fn_8027AA48() == 0) *(int *)(a + 0x328) = 0;
     boundedSprintf(path, 0x50, lbl_803322B0 + 0x1D8, (char *)(a + 0x234));
     cfg = getValueFile(path);

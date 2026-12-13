@@ -154,7 +154,7 @@ void fn_80279848(void) {
 }
 
 #pragma scheduling invalid_target
-void *fn_80279874(s32 vehicleId) {
+void *findCarStateEntry(s32 vehicleId) {
     /* CarStateFind(): look a vehicle up in the carstate table (the "cs_block"
        allocation of gCarStateCount entries at gCarStateTable) by its number and
        return its entry, or NULL once the game has complained that the vehicle
