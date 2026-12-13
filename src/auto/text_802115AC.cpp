@@ -749,7 +749,7 @@ extern "C" char lbl_8055B790[];
 extern "C" char lbl_8055B798[];
 extern "C" s32 lbl_8055EF48;
 extern "C" s32 lbl_8055EF4C;
-extern "C" s32 fn_8021B0CC(void *, s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 constructValueStepperWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 constructSliderBar(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 fn_8022D1B4(s32);
 extern "C" s32 constructHSlider(void *, s32, s32, s32, s32, s32, s32, f32, f32);
@@ -1047,7 +1047,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *node = operatorNew(0x264, strings + 0x428);
         if (node != 0) {
             s32 control = ((s32 (*)(s32, s32))fn_80215270)(0, 1);
-            node = (void *)fn_8021B0CC(node,
+            node = (void *)constructValueStepperWidget(node,
                 *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC) + 1,
                 text, value, flags, -1, control);
         }
@@ -1064,7 +1064,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         node = operatorNew(0x264, strings + 0x428);
         if (node != 0) {
             s32 control = ((s32 (*)(s32, s32))fn_80215270)(1, 1);
-            node = (void *)fn_8021B0CC(node,
+            node = (void *)constructValueStepperWidget(node,
                 *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0xE,
                 *(s32 *)((char *)arg1 + 0xC) + 1,
                 text, value, flags, 1, control);
