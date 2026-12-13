@@ -2181,7 +2181,6 @@ extern char lbl_8055E83D;
 void fn_801C7A28(void) {
     #define sMenuPosition     lbl_80438498
     #define debugRefPosition  lbl_80438268
-    #define sDebugMenuFlag    lbl_8055E83D
     #define enterDebugMenuMode fn_801C78D8
     /* Reset the debug menu position to the reference position, clear text-entry
      * state, select the idle menu action, then enter debug menu mode. */
