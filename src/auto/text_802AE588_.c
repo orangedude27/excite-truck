@@ -162,7 +162,7 @@ extern void reloadSunDirection(void);
 extern int KERNEL_GetTimeMs();
 extern void initFanInfoVisibilityMasks(void);
 extern int Abend_Log(char *, char *, ...);
-extern void fn_802AE774(void);
+extern void initWorldGrids(void);
 extern int gActiveMaterialSet;
 extern char s_fanInfoTaskName[];
 extern char s_tookMsFormat[];
@@ -243,7 +243,7 @@ void initObjectGridPool(void);
  * grid-entry list when the "swlmap.tex" present flag (isSoftWaterMapPresent) is clear,
  * then finish node accounting (finalizeListNodePool) and build/sort the water list
  * (initObjectGridPool). */
-void fn_802AE774(void) {
+void initWorldGrids(void) {
     fn_802BA004();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0) {
         fn_802BA348();
@@ -371,7 +371,7 @@ void initEnvironmentSystems(void) {
     elapsedMs = KERNEL_GetTimeMs() - startTime;
     if (elapsedMs > 0x1F4)
         Abend_Log(s_tookMsFormat, name, elapsedMs);
-    fn_802AE774();
+    initWorldGrids();
 }
 #pragma scheduling on
 extern void fn_802BDC3C(void);
