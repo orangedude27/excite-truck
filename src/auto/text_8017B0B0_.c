@@ -1203,9 +1203,9 @@ void fn_8017D330(void) {
  * heap header before the entry array).
  */
 void fn_8017D334(void) {
-    int storage = gExtImpTabPool;
-    gExtImpTabCount = 0;
-    gExtImpTabCapacity = 0;
+    int storage = lbl_8055E490;
+    lbl_8055E488 = 0;
+    lbl_8055E48C = 0;
     if (storage != 0) freeHeapBlock((char*)storage - 0x10);
 }
 
