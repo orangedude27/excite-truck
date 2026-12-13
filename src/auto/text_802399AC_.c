@@ -1130,7 +1130,7 @@ void fn_8023B21C(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* If fn_802399AC() is nonzero or this object's flag at +0x1C is set, disable UI slot 6; otherwise enable it. */
-void fn_8023B220(void *object) {
+void updateEventListWindowGroup(void *object) {
     if ((fn_802399AC() != 0) || (*(unsigned char *)((char *)object + 0x1C) != 0)) {
         enableActiveWindowGroup(6);
         showActiveWindowGroup(6);
