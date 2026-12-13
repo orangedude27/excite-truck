@@ -1268,17 +1268,17 @@ void buildMutablePartObject(void) {
         float p0C;
         float p10;
         float p14;
-    } data;
-    void *object;
+    } initRecord;
+    void *partObject;
 
-    data.tag = 0x4D555450; /* 'MUTP' */
-    data.size = 0x18;
-    data.p08 = 100.0f;
-    data.p14 = 1000.0f;
-    data.p10 = 1000.0f;
-    data.p0C = 1000.0f;
-    object = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4 /* "MutableWob" pool */);
-    if (object != 0) fn_801EAD6C(object, (long)&data);
+    initRecord.tag = 0x4D555450; /* 'MUTP' */
+    initRecord.size = 0x18;
+    initRecord.p08 = 100.0f;
+    initRecord.p14 = 1000.0f;
+    initRecord.p10 = 1000.0f;
+    initRecord.p0C = 1000.0f;
+    partObject = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4 /* "MutableWob" pool */);
+    if (partObject != 0) fn_801EAD6C(partObject, (long)&initRecord);
     ((void (*)(void))registerWorldObject)();
 }
 /* Find the mapping-table row whose CarType field matches carType; on a miss, log "world: Can't map CarType %d" and return the terminating (zero) row. */
