@@ -164,7 +164,7 @@ void shutdownRaceEventSubsystem(void) {
     return lbl_80558998;
 }
 #pragma scheduling on
-const char* getRaceEventDisplayName(u32 eventType) {
+/* Returns the display name for a race event type id from gEventNameTable; panics ("can't find event type") if the id is absent, falling back to "unknown". */ const char* getRaceEventDisplayName(u32 eventType) {
     /* Look up the display name for an event type ID in the event type table, or return "unknown" if not found. */
     EventNameEntry *entry;
     u32 id;
