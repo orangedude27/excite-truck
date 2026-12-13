@@ -158,7 +158,7 @@ extern void clearEntryList(void);
 extern void freeSkagbagTables(void);
 extern void releaseMatMapLayerTextures(void);
 extern void freeAllFanGridCells(void);
-extern void fn_802C10B8(void);
+extern void reloadSunDirection(void);
 extern int KERNEL_GetTimeMs();
 extern void initFanInfoVisibilityMasks(void);
 extern int Abend_Log(char *, char *, ...);
@@ -365,7 +365,7 @@ void initEnvironmentSystems(void) {
     char *volatile name;
     int elapsedMs;
 
-    fn_802C10B8();
+    reloadSunDirection();
     startTime = KERNEL_GetTimeMs(name = s_fanInfoTaskName);
     initFanInfoVisibilityMasks();
     elapsedMs = KERNEL_GetTimeMs() - startTime;
