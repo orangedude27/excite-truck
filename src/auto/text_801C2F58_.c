@@ -43,6 +43,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define sMenuAction          lbl_8055E868 /* action run by the selected item; no-op when idle */
 #define sTextFieldFlag       lbl_8055E83A /* text field in use: gates the (empty) fn_801C9830 draw */
 #define sInterludeMenuFlag   lbl_8055E83C /* AI-think interlude submenu active flag */
+#define sDebugMenuFlag       lbl_8055E83D /* debug menu active flag */
 #define STR_EMPTY      emptyLineString /* "" - clears a text field */
 #define STR_NOBODY     lbl_8055A95C /* "nobody" - default for a name list */
 #define STR_ALL        lbl_8055A964 /* "all" - default for a name list */
