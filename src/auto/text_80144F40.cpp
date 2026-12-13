@@ -67,7 +67,7 @@ extern "C" void drawUiFrameAlt(s32, f32, f32, f32, f32);
 extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void releaseBoxCmdTable(void *);
-  extern "C" void fn_80148E6C(void *);
+  extern "C" void releaseItemList1(void *);
   extern "C" void fn_80148EDC(void *);
   extern "C" void releaseArtSet();
   extern "C" void fn_80128668(void *);
@@ -2864,7 +2864,7 @@ extern "C" void fn_8014862C(void *arg0)
     if (object != 0) {
         *(void **)object = &lbl_8032D1D8;
         releaseBoxCmdTable((u8 *)object + 0x14);
-        fn_80148E6C((u8 *)object + 0x10);
+        releaseItemList1((u8 *)object + 0x10);
         fn_80148EDC((u8 *)object + 0xC);
         if (*((u8 *)object + 4) != 0)
             deleteThreads__6SystemFv((u8 *)object + 8);
@@ -2900,8 +2900,8 @@ extern "C" void releaseBoxCmdTable(void *slot) {
     }
 }
 
-extern "C" void fn_80148E6C(void *);
-extern "C" void fn_80148E6C(void *arg0) {
+extern "C" void releaseItemList1(void *);
+extern "C" void releaseItemList1(void *arg0) {
     /* Release the object stored at *arg0: free its resource handle, clear its
        header fields, free the object, and null the slot. */
     void *object = *(void **)arg0;
