@@ -1349,7 +1349,7 @@ struct Obj_80161F10 {
 #pragma cplusplus off
 extern char sPlayerCarParamName[];
 extern char sPlayerColorParamName[];
-extern s32 lbl_8055A0BC;
+extern s32 gTutorialValue;
 extern s32 lbl_8055A0C0;
 #pragma push
 #pragma use_lmw_stmw off
@@ -1391,10 +1391,10 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
         ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), i);
         applyDriverSelection(i, (s32)manager, (s32)item, selection);
     }
-    lbl_8055A0BC = arg0;
+    gTutorialValue = arg0;
     lbl_8055A0C0 = fn_801615B4(arg0);
     MSingle_DoEventForTarget(value, &pad[0]);
-    lbl_8055A0BC = -1;
+    gTutorialValue = -1;
     lbl_8055A0C0 = -1;
     fn_80137C80(0);
     ClearAchievementBlocksThunk();
