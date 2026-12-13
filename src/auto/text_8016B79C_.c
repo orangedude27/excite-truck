@@ -2012,7 +2012,7 @@ check:
 // Initializes the freestyle system on `owner`: load its "freestyle.val" config
 // into +0x98, construct an ArtAnim manager into +0xB8, and initialize/reset the
 // embedded subobject at +0xAC.
-void fn_8016E918(void *owner) {
+void createFreestyleSystem(void *owner) {
 #define freestyleConfig lbl_80330BC8
 #define managerTag      lbl_80330BD8
 
