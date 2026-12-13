@@ -616,19 +616,19 @@ void *fn_801D9A54(const char *arg0) {
 #pragma push
 #pragma processor 750
 /* Applies the given blend weight to each morph region in the group, unless morph updates are frozen. */
-void applyMorphGroupWeight(void *arg0, float weight) {
-    void *node;
+/* Blends the group's stored weight (+0x20) into each morph region node and updates its audio weight, unless morph updates are frozen. */ void applyMorphGroupWeight(void *group, float weight) {
+    void *region;
     float start;
     float end;
     if (lbl_8055E968 != 0)
         return;
-    *(float *)((char *)arg0 + 0x20) = weight;
-    node = *(void **)((char *)arg0 + 0x24);
-    while (node != 0) {
-        end = *(float *)((char *)node + 4);
-        start = *(float *)node;
-        setMorphAudioWeight(*(int *)((char *)node + 8), start + weight * (end - start));
-        node = *(void **)((char *)node + 0xC);
+    *(float *)((char *)group + 0x20) = weight;
+    region = *(void **)((char *)group + 0x24);
+    while (region != 0) {
+        end = *(float *)((char *)region + 4);
+        start = *(float *)region;
+        setMorphAudioWeight(*(int *)((char *)region + 8), start + weight * (end - start));
+        region = *(void **)((char *)region + 0xC);
     }
 }
 #pragma pop
