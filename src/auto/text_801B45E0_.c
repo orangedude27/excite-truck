@@ -161,7 +161,7 @@ extern void resetFramePool(int);
 #pragma push
 #pragma small_data off
 /* Initialize a FramePool: set frame count, allocate its frame records and backing buffer, then reset state. */
-void initFramePool(void *framePool, int frameCount, int bufferSize) {
+/* Initialize a replay FramePool: store the frame count (+0x1C), allocate the frame records (+0x18, 12 bytes each), keep the backing buffer size (+4), allocate the vmem buffer object at +0, then reset the pool. */ void initFramePool(void *framePool, int frameCount, int bufferSize) {
     *(int *)((char *)framePool + 0x1C) = frameCount;
     *(int *)((char *)framePool + 0x18) = operatorNewArray(frameCount * 0xC, &lbl_80335DB8);
     *(int *)((char *)framePool + 4) = bufferSize;
