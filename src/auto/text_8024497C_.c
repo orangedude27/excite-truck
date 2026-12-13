@@ -193,14 +193,14 @@ s32 UnlockList_ScrollMessage(void *window, s32 command)
  * scroll auto-repeat flags.  Each direction counts as still held while the
  * clock is within SCROLL_REPEAT_MS of the time UnlockList_ScrollMessage stamped for its
  * last message (+0xA8 up, +0xAC down). */
-void UnlockList_UpdateScrollRepeat(void *window) {
-    int now = KERNEL_GetTimeMs(); /* milliseconds since the clock started */
-    int *repeat = (int *)((char *)window + 0xA0); /* [0]/[1]: up/down held, [2]/[3]: last pressed */
+/* Window update (vtable slot 0x1C) of the unlockable list: mark each scroll direction as still held while the clock is within SCROLL_REPEAT_MS of the timestamp UnlockList_ScrollMessage left at +0xA8 (up) / +0xAC (down), writing the flags at +0xA0 (up) / +0xA4 (down). */ void UnlockList_UpdateScrollRepeat(void *window) {
+    int nowMs = KERNEL_GetTimeMs(); /* milliseconds since the clock started */
+    int *repeatFlags = (int *)((char *)window + 0xA0); /* [0]/[1]: up/down held, [2]/[3]: last pressed */
     int deadline;
-    deadline = repeat[2] + SCROLL_REPEAT_MS;
-    repeat[0] = now <= deadline;
-    deadline = repeat[3] + SCROLL_REPEAT_MS;
-    repeat[1] = now <= deadline;
+    deadline = repeatFlags[2] + SCROLL_REPEAT_MS;
+    repeatFlags[0] = nowMs <= deadline;
+    deadline = repeatFlags[3] + SCROLL_REPEAT_MS;
+    repeatFlags[1] = nowMs <= deadline;
 }
 #pragma scheduling reset
 extern void screenToCentered(float *, float *, int, int);
