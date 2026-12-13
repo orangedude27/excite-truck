@@ -21,7 +21,7 @@ typedef struct TailBlock {
 } TailBlock;
 long isPlayerGroupValid(void *, long);
 void *getPlayerGroupSlot(void *);
-long fn_8027B984(void *, long);
+long isPlayerSecondaryListValid(void *, long);
 long areAllGroupEntriesValid(void *);
 long areAllListEntriesValid(void *);
 void resetEffectEntry(void *);
@@ -698,7 +698,7 @@ void fn_8027B94C(void *groupIndex) {
 // (the sub-table at +0x2370 within that player's block) is valid, else 0.
 // Temporarily makes `player` the current player so the list pointer resolves
 // against it, runs the validity check, then restores the previously current player.
-long fn_8027B984(void *listIndex, long player) {
+long isPlayerSecondaryListValid(void *listIndex, long player) {
     long savedPlayer;
     long allValid;
     savedPlayer = getCurrentIdentSlot();
@@ -711,7 +711,7 @@ long fn_8027B984(void *listIndex, long player) {
 
 void fn_8027B9EC(void *listIndex) {
 #define CurrentPlayer getCurrentIdentSlot
-#define AreAllPlayerEntriesValid fn_8027B984
+#define AreAllPlayerEntriesValid isPlayerSecondaryListValid
     /* Validate every entry of the current player's secondary list at listIndex (result passes through r3 to callers). */
     AreAllPlayerEntriesValid(listIndex, CurrentPlayer());
 #undef AreAllPlayerEntriesValid

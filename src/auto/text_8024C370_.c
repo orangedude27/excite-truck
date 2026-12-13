@@ -175,7 +175,7 @@ int fn_8024C550(void) {
 #pragma push
 #pragma use_lmw_stmw off
 int isPlayerGroupValid(int, int);
-int fn_8027B984(int, int);
+int isPlayerSecondaryListValid(int, int);
 int hideActiveWindowGroup(int);
 extern int setActiveWindowMenuIndex();
 #pragma scheduling 603
@@ -202,7 +202,7 @@ extern int setActiveWindowMenuIndex();
         {
             int groupIndex;
             for (groupIndex = 0; groupIndex < 2; ++groupIndex)
-                if (fn_8027B984(groupIndex, playerIndex) == 0)
+                if (isPlayerSecondaryListValid(groupIndex, playerIndex) == 0)
                     allComplete = 0;
         }
         if (allComplete)
