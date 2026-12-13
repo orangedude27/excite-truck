@@ -4,7 +4,7 @@
 // (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
 // (fn_80007FF0), getEventId (findEventIdByName), getRaceEventCount,
-// findRaceEventIndex, fn_80008158,
+// findRaceEventIndex, getRaceEventName,
 // getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
 // clearContestRef (fn_8000822C), initContestRef (fn_8000824C).
 #include <types.h>
@@ -38,7 +38,7 @@ void Abend_Panic(const char*, ...);
 
 int stricmp(const char*, const char*);
 extern void qsort(void *, u32, u32, int (*)(const void *, const void *));
-const char* fn_80008158(s32);
+const char* getRaceEventName(s32);
 void unloadModeResources(void);
 void fn_80279488(void);
 void Abend_Log(const char*, ...);
@@ -200,7 +200,7 @@ const char* arg0;
     s32 i = 0;
     goto compare;
 body:
-    if (stricmp(arg0, fn_80008158(i)) == 0) {
+    if (stricmp(arg0, getRaceEventName(i)) == 0) {
         return i;
     }
     i++;
@@ -214,7 +214,7 @@ compare:
 
 /* Return the name string of the race-event table entry at index (0xC-byte records,
  * count at offset 0x1E0), or "invalid" if the index is out of range. */
-const char* fn_80008158(s32 index) {
+const char* getRaceEventName(s32 index) {
     if (index < 0) {
         goto done;
     }
