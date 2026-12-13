@@ -313,7 +313,7 @@ extern int fn_801B4B44(char *);
 extern void findReplayFrameIndex(int, int);
 extern void getReplayFrameAt();
 extern void getNextReplayFrame();
-extern float fn_801B4D10(int, int);
+extern float replayFrameFraction(int, int);
 
 /* One slot of the FramePool ring the replay queue records into (the
  * "FramePool::mFrames" array, fn_801B479C gives the slot of an index): the
@@ -350,7 +350,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
         memoryPool = *(void **)((char *)queue + 4);
         *outNext = (void *)((F801B49D4 *)memoryPool)->f1(dataOffset, 0x2200);
     }
-    *outFraction = fn_801B4D10((int)queue, tick);
+    *outFraction = replayFrameFraction((int)queue, tick);
     return 1;
 }
 /* Replay playback: after this tick's audio command list has been built, hand the current and next replay frame's recorded data offsets to the queue's VirtualMemory pool (slot 0x14, a stub in that class). */ extern "C" void releaseReplayFrameData(int queue, int tick) {
@@ -433,7 +433,7 @@ void findReplayFrameIndex(int queue, int targetTick) {
 #pragma pop
 extern float lbl_80562660;
 extern float lbl_80562658;
-float fn_801B4D10(int queue, int tick) {
+float replayFrameFraction(int queue, int tick) {
     /* Return the interpolation fraction (0..1) of tick within the replay
        queue's current 6-tick frame: ticks elapsed past the frame's base tick,
        modulo 6, divided by 6.0. */
