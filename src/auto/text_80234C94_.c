@@ -322,9 +322,10 @@ void *ArtSetGet(const char *resourceName) {
     return artSet;
 }
 
-/* Releases one reference to an art set: frees its picture list, texture handle,
- * and tracker entry, then frees the set itself when the refcount reaches zero. */
+/* Releases one reference to an art set: frees its picture list, its texture handle and
+ * its entry in the art tracker, then frees the set itself when the refcount reaches zero. */
 void releaseArtSet(void *artSet) {
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
     int refCount;
     ArtPicture *picture;
     ArtPicture *nextPicture;
@@ -335,13 +336,14 @@ void releaseArtSet(void *artSet) {
         picture = ((ArtSet *)artSet)->pictures;
         while (picture != 0) {
             nextPicture = picture->next;
-            fn_80128668(picture);
+            freeCppObject(picture);
             picture = nextPicture;
         }
         releaseTextureRef(((ArtSet *)artSet)->drawHandle);
         forgetArt((unsigned int)artSet);
-        fn_80128668(artSet);
+        freeCppObject(artSet);
     }
+#undef freeCppObject
 }
 
 /* A draw-list vertex: x, y, z, an RGBA colour packed by applyGlobalBrightness and the
