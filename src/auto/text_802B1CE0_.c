@@ -35,7 +35,7 @@ int *fn_802B320C(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
 int fn_802B3340(int);
-extern int lbl_8055F9B4;
+extern int gDebugObjectCount;
 extern int lbl_8055F9B0;
 extern float lbl_80564C00, lbl_80564C04, lbl_80564C08;
 typedef struct { float x, y, z; } ParticleVec3;
@@ -152,7 +152,7 @@ extern "C" char fn_802B1E28(void)
   int offset;
   int i;
   s32 index;
-  fn_802B8AE0(lbl_8034A288 + 0xC, &lbl_8055F9B4);
+  fn_802B8AE0(lbl_8034A288 + 0xC, &gDebugObjectCount);
   fn_802B8AE0(lbl_8034A288 + 0x18, &lbl_8055F9B0);
   pool = (Pool *) operatorNew(0x14, lbl_8034A288 + 0x28);
   if (pool != 0)
@@ -763,7 +763,7 @@ void fn_802B2C34(void (*callback)(void *), void *arg) {
 void fn_802B2D94(int *arg0) {
     int *container = arg0;
     int i;
-    lbl_8055F9B4 = 0;
+    gDebugObjectCount = 0;
     lbl_8055F9B0 = 0;
     i = 0;
     goto check;
@@ -1068,7 +1068,7 @@ int fn_802B2E00(void *);
 int *fn_802B320C(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
-extern int lbl_8055F9B4;
+extern int gDebugObjectCount;
 extern int lbl_8055F9B0;
 int fn_802B3340(int);
 #pragma dont_inline on
