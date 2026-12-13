@@ -1970,19 +1970,19 @@ extern "C" void releaseTextureRef(s32);
 extern "C" void freeNewArrayBlock(s32);
 #pragma scheduling on
 /* Destroys the particle/emitter owner at arg0: releases the texture handle at +0x60, frees the owned buffer stored at +0 (allocated with 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
-extern "C" void *destroyDustRamp(void *arg0, s32 arg1) {
-    s32 ownedBuffer;
-    if (arg0 != 0) {
-        ((void (*)(s32))releaseTextureRef)(*(s32 *)((u8 *)arg0 + 0x60));
-        ownedBuffer = *(s32 *)arg0;
-        if (ownedBuffer != 0) {
-            ((void (*)(s32))freeNewArrayBlock)(ownedBuffer - 0x10);
+/* Destroy a dust-ramp object: release its texture ref at +0x60, free the owned buffer (header at -0x10), and delete the object when destroyObject > 0. */ extern "C" void *destroyDustRamp(void *ramp, s32 destroyObject) {
+    s32 buffer;
+    if (ramp != 0) {
+        ((void (*)(s32))releaseTextureRef)(*(s32 *)((u8 *)ramp + 0x60));
+        buffer = *(s32 *)ramp;
+        if (buffer != 0) {
+            ((void (*)(s32))freeNewArrayBlock)(buffer - 0x10);
         }
-        if (arg1 > 0) {
-            ((void (*)(void *))fn_80128668)(arg0);
+        if (destroyObject > 0) {
+            ((void (*)(void *))fn_80128668)(ramp);
         }
     }
-    return arg0;
+    return ramp;
 }
 extern "C" void fn_802A4524(void *emitter) {
     f32 value = lbl_80564744;
