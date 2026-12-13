@@ -1616,8 +1616,6 @@ padding:
 
 #pragma push
 #pragma scheduling invalid_target
-/* Releases every loaded model handle in the object's model table, setting each
- * slot back to -1. */
 /* Release every loaded model handle in the wood-chunk effect's model table (count at +0x28) and set each slot back to -1. */ void releaseWoodEffectModels(void *effect) {
 #define ModelTable_releaseHandle MRModel_ReleaseModel
     u8 *cursor = (u8 *)effect;
