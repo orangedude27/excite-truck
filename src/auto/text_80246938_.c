@@ -763,34 +763,28 @@ s32 fn_8024762C(void) {
 }
 
 #pragma scheduling invalid_target
-/* Selects the current menu entry's default item, enables each selectable child
- * item (count from the menu config table at gMenuConfigTable[menuIndex].count),
- * then moves focus to item 0x14. */
+/* Selects the current menu entry's default item, then walks the selectable child
+ * item indices (count from the menu config table at gMenuConfigTable[menuIndex].count)
+ * toggling each group's state, and finally hides group 0x14. */
 void applyMenuDefaults(void) {
 #define gSelectedMenuItem lbl_8055BEAC
 #define gMenuConfigTable lbl_802FA3B4
 #define gCurrentMenuIndex lbl_8055F26C
-#define UI_SetSelectedItem setActiveWindowMenuIndex
-#define UI_EnableItem disableActiveWindowGroup
-#define UI_FocusItem hideActiveWindowGroup
     s32 itemIndex;
 
-    UI_SetSelectedItem((s32)gSelectedMenuItem);
+    setActiveWindowMenuIndex((s32)gSelectedMenuItem);
     itemIndex = 1;
     goto check;
 loop:
-    UI_EnableItem(itemIndex);
+    disableActiveWindowGroup(itemIndex);
     itemIndex += 1;
 check:
     if (itemIndex < *(s32 *)((char *)gMenuConfigTable + gCurrentMenuIndex * 0xC + 8))
         goto loop;
-    UI_FocusItem(0x14);
+    hideActiveWindowGroup(0x14);
 #undef gSelectedMenuItem
 #undef gMenuConfigTable
 #undef gCurrentMenuIndex
-#undef UI_SetSelectedItem
-#undef UI_EnableItem
-#undef UI_FocusItem
 }
 #pragma scheduling on
 s32 fn_802476FC(void) {
