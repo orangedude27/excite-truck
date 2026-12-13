@@ -142,10 +142,10 @@ void* fn_802B8DF8(void* arg0, s32 arg1) {
 
 /* Load a texture from the given path when the DVD/file system is available.
  * Returns the texture handle, or -2 if the path is null or unavailable. */
-int loadTextureFromPath(int path) {
-    int valid = 0;
-    if (path != 0 && fn_8012C33C() != 0) valid = 1;
-    if (valid != 0) return RegisterTextureByName(path, 0);
+/* Load the texture named by path once its resource is ready; returns the texture handle, or -2 if path is null/not ready. */ int loadTextureFromPath(int path) {
+    int isReady = 0;
+    if (path != 0 && fn_8012C33C() != 0) isReady = 1;
+    if (isReady != 0) return RegisterTextureByName(path, 0);
     return -2;
 }
 
