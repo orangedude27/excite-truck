@@ -278,7 +278,7 @@ void initGameSubsystems(s32 initOptions) {
 
 // Initializes game subsystems in sequence (counterpart to shutdown in shutdownGameSubsystems),
 // then passes 0 to setRandomSeed.
-void resetAllEffectSystems(void) {
+/* Reset every effect/track subsystem in the order initGameSubsystems brought them up (the reverse of shutdownGameSubsystems), then reseed the RNG; called from the per-frame subsystem reset. */ void resetAllEffectSystems(void) {
     fn_802A86A4();
     resetPrimaryEmitterPlayback();
     updateEffectSubsystems();
