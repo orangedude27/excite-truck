@@ -114,36 +114,36 @@ void setObjectBlockSize(void *object, s32 blockSize) {
 }
 
 /* Initializes an object state block from a source descriptor: stores source pointer/id, clears counters/flags, sets float fields to defaults (0 or 1), and initializes a subobject at +0x6C. */
-void initBodyStateBlock(void *arg0, void *arg1) {
+/* Base initializer: stores the descriptor pointer/first word, zeroes counters/flags, sets float fields to 1.0, and resets the subobject at +0x6C. */ void initBodyStateBlock(void *self, void *descriptor) {
 #define InitSubObject_0x6C invalidateIndex
     f32 b;
     f32 a;
     s32 zero;
     a = lbl_80561B7C;
     zero = 0;
-    *(s32 *)((u8 *)arg0 + 0xC) = (s32)arg1;
+    *(s32 *)((u8 *)self + 0xC) = (s32)descriptor;
     b = lbl_80561B78;
-    *(f32 *)((u8 *)arg0 + 0x30) = a;
-    *(f32 *)((u8 *)arg0 + 0x34) = a;
-    *(f32 *)((u8 *)arg0 + 0x38) = a;
-    *(s32 *)((u8 *)arg0 + 0x24) = zero;
-    *(s32 *)((u8 *)arg0 + 0x28) = zero;
-    *(f32 *)((u8 *)arg0 + 0x2C) = a;
-    *(s32 *)((u8 *)arg0 + 0x10) = *(s32 *)arg1;
-    *(s32 *)((u8 *)arg0 + 0x4) = zero;
-    *(f32 *)((u8 *)arg0 + 0x3C) = b;
-    *(f32 *)((u8 *)arg0 + 0x40) = a;
-    *(f32 *)((u8 *)arg0 + 0x44) = a;
-    *(f32 *)((u8 *)arg0 + 0x48) = a;
-    *(f32 *)((u8 *)arg0 + 0x4C) = b;
-    *(f32 *)((u8 *)arg0 + 0x50) = a;
-    *(f32 *)((u8 *)arg0 + 0x54) = a;
-    *(f32 *)((u8 *)arg0 + 0x58) = a;
-    *(f32 *)((u8 *)arg0 + 0x5C) = b;
-    *(f32 *)((u8 *)arg0 + 0x60) = a;
-    *(f32 *)((u8 *)arg0 + 0x64) = a;
-    *(f32 *)((u8 *)arg0 + 0x68) = a;
-    InitSubObject_0x6C((u8 *)arg0 + 0x6C);
+    *(f32 *)((u8 *)self + 0x30) = a;
+    *(f32 *)((u8 *)self + 0x34) = a;
+    *(f32 *)((u8 *)self + 0x38) = a;
+    *(s32 *)((u8 *)self + 0x24) = zero;
+    *(s32 *)((u8 *)self + 0x28) = zero;
+    *(f32 *)((u8 *)self + 0x2C) = a;
+    *(s32 *)((u8 *)self + 0x10) = *(s32 *)descriptor;
+    *(s32 *)((u8 *)self + 0x4) = zero;
+    *(f32 *)((u8 *)self + 0x3C) = b;
+    *(f32 *)((u8 *)self + 0x40) = a;
+    *(f32 *)((u8 *)self + 0x44) = a;
+    *(f32 *)((u8 *)self + 0x48) = a;
+    *(f32 *)((u8 *)self + 0x4C) = b;
+    *(f32 *)((u8 *)self + 0x50) = a;
+    *(f32 *)((u8 *)self + 0x54) = a;
+    *(f32 *)((u8 *)self + 0x58) = a;
+    *(f32 *)((u8 *)self + 0x5C) = b;
+    *(f32 *)((u8 *)self + 0x60) = a;
+    *(f32 *)((u8 *)self + 0x64) = a;
+    *(f32 *)((u8 *)self + 0x68) = a;
+    InitSubObject_0x6C((u8 *)self + 0x6C);
 #undef InitSubObject_0x6C
 }
 
