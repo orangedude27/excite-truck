@@ -822,7 +822,7 @@ void fn_800063A4(void) {
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_800063A8(void) {
+extern "C" void updateHudForCurrentPlayer(void) {
     s32 *sessionState = (s32 *)lbl_8055D350;
     s32 playerIndex = sessionState[7];
     s32 *overlayEntry;
