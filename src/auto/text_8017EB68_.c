@@ -298,7 +298,7 @@ void fn_8017EB78(void *child) {
     updateTriggerState((char *)child - 0x1EC);
 }
 
-float fn_8017EB80(float input, float deadSpot, float overshoot) {
+float shapeAnalogAxis(float input, float deadSpot, float overshoot) {
     /* Shape a signed analog input into a signed [-1,1] response: clamp
      * (1 + deadSpot + overshoot)*|input| - deadSpot into [0,1]
      * (lbl_80561C48 = 1.0f, lbl_80561C4C = 0.0f), then reapply the sign. */
@@ -397,7 +397,7 @@ void fn_8017ED00(f32 dt) {
 #define InputPressedOnce  inputPressedOnce   /* ... on the frame it is pressed */
 #define InputIsDigital    isSupportedBindingType   /* the binding is a key/button, not an axis */
 #define InputIsBound      controlExists   /* the device really has that axis/button */
-#define ShapeResponse     fn_8017EB80   /* rescale past the dead spot, keep the sign */
+#define ShapeResponse     shapeAnalogAxis   /* rescale past the dead spot, keep the sign */
 #define AbsFloat          fn_8017F70C
 #define FloatMax          fn_801429D0
 #define FloatMin          fn_801429E0
@@ -1144,9 +1144,9 @@ void fn_8017FF4C(f32 dt) {
                 f32 leftAxis = fn_801A7F98(&player->slot[0]);
                 f32 steerInput = -leftAxis + rightAxis;
                 if (player->flag344) {
-                    player->pad0C[0] = fn_8017EB80(steerInput, player->level2C[0], player->level2C[1]);
+                    player->pad0C[0] = shapeAnalogAxis(steerInput, player->level2C[0], player->level2C[1]);
                 } else if (!player->flag343) {
-                    player->pad0C[0] = fn_8017EB80(steerInput, player->level2C[0], player->level2C[1]);
+                    player->pad0C[0] = shapeAnalogAxis(steerInput, player->level2C[0], player->level2C[1]);
                     player->pad0C[0] *= (one + player->pad60 * fn_8017F70C(player->pad0C[0])) - player->pad60;
                     player->pad0C[0] *= (one + player->pad64 * fn_8017F70C(player->pad0C[0])) - player->pad64;
                 } else {
@@ -1202,7 +1202,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[5] = fn_801429D0(player->pad0C[5] - down * dt, lbl_80561C4C);
                 }
             } else {
-                player->pad0C[5] = fn_8017EB80(fn_801A7F98(activeSlot), player->level2C[3], player->level2C[4]);
+                player->pad0C[5] = shapeAnalogAxis(fn_801A7F98(activeSlot), player->level2C[3], player->level2C[4]);
             }
 
             if (player->flag340 || isSupportedBindingType(&player->slot[7])) {
@@ -1216,7 +1216,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[6] = fn_801429D0(player->pad0C[6] - down * dt, lbl_80561C4C);
                 }
             } else {
-                player->pad0C[6] = fn_8017EB80(fn_801A7F98(&player->slot[7]), player->level2C[3], player->level2C[4]);
+                player->pad0C[6] = shapeAnalogAxis(fn_801A7F98(&player->slot[7]), player->level2C[3], player->level2C[4]);
             }
 
             activeSlot = &player->slot[3];
@@ -1238,7 +1238,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[2] = one;
                 }
             } else {
-                player->pad0C[2] = fn_8017EB80(fn_801A7F98(activeSlot), player->level2C[6], player->level2C[7]);
+                player->pad0C[2] = shapeAnalogAxis(fn_801A7F98(activeSlot), player->level2C[6], player->level2C[7]);
             }
 
             if (player->flag340 || isSupportedBindingType(&player->slot[8])) {
@@ -1254,7 +1254,7 @@ void fn_8017FF4C(f32 dt) {
                     player->pad0C[3] = one;
                 }
             } else {
-                player->pad0C[3] = fn_8017EB80(fn_801A7F98(&player->slot[8]), player->level2C[6], player->level2C[7]);
+                player->pad0C[3] = shapeAnalogAxis(fn_801A7F98(&player->slot[8]), player->level2C[6], player->level2C[7]);
             }
 
             player->pad0C[7] = fn_801A7F98(&player->slot[4]);
@@ -1286,7 +1286,7 @@ void fn_8017FF4C(f32 dt) {
             /* Camera/look axis is rate-limited towards the raw stick value. */
             {
                 f32 leftAxis = fn_801A7F98(&player->slot[20]);
-                f32 steerInput = fn_8017EB80(-leftAxis + fn_801A7F98(&player->slot[21]), lbl_80561C60, lbl_80561C74);
+                f32 steerInput = shapeAnalogAxis(-leftAxis + fn_801A7F98(&player->slot[21]), lbl_80561C60, lbl_80561C74);
                 f32 maxStep = k78 * dt;
                 player->pad30C[8] += fn_8014C8F8(steerInput - player->pad30C[8], -maxStep, maxStep);
             }
