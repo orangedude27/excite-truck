@@ -671,7 +671,7 @@ float getPictureWidth(int resourceSet, int index) {
     return picture->width;
 }
 #pragma dont_inline reset
-extern const char lbl_80340878[];
+extern const char STR_ART_HEIGHT_MISSING[];
 #pragma dont_inline on
 float getPictureHeight(int resourceSet, int index) {
     /* Return the float height at +0x10 for the looked-up art node, or 0.0f if missing. */
@@ -681,7 +681,7 @@ float getPictureHeight(int resourceSet, int index) {
         return s_zeroFloat;
     node = getArtPicture((void *)resourceSet, index);
     if (node == 0) {
-        Abend_Log(lbl_80340878, resourceSet, index);
+        Abend_Log(STR_ART_HEIGHT_MISSING, resourceSet, index);
         return s_zeroFloat;
     }
     return *(float *)((char *)node + 0x10);
