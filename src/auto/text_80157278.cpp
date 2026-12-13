@@ -870,7 +870,7 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
 }
 
 /* Destroy/clear embedded fields at offsets 0x08, 0x0C, 0x10 when present, then optionally free the object. */
-extern "C" void* fn_80157990(void* self, s32 shouldDelete) {
+extern "C" void* clearAndFreeBonusTracker(void* self, s32 shouldDelete) {
  if (self != 0) {
  
  if ((u32)self + 8 != 0) {
