@@ -445,7 +445,7 @@ extern "C" s32 fn_801B0DF0(s32 arg0) {
     return *(u32 *)((u8 *)resource + 0x10) == 0x50434152;
 }
 #pragma cplusplus reset
-extern s32 fn_801B2F40(s32);
+extern s32 getDeitySlotForRank(s32);
 extern s32 fn_801B0DF0(s32);
 #pragma cplusplus on
 /* Reserve a deity slot's rank: fail if a player car blocks from this rank up, otherwise lower the request rank past the first player-car slot and succeed. */ extern "C" s32 reserveDeityRank(s32 slotIndex, s32 *minRank) {
@@ -463,7 +463,7 @@ extern s32 fn_801B0DF0(s32);
      * slot's own rank up to the last entry, fail (0) if any slot holds a 'PCAR'
      * (player car) object. Otherwise walk down from the rank below to *minRank
      * and, at the first player-car slot, push *minRank just past it; succeed
-     * with 1. fn_801B2F40(rank - 1) reads the order table (sDeitySlotOrderTable) and its
+     * with 1. getDeitySlotForRank(rank - 1) reads the order table (sDeitySlotOrderTable) and its
      * result stays in r3 as fn_801B0DF0's slot index -- the cast-call keeps that
      * (a normal call would let the compiler inline the test). */
     void *slotTable = sDeitySlotTable;
@@ -474,7 +474,7 @@ extern s32 fn_801B0DF0(s32);
     rank = *(s32 *)((u8 *)rankNode + 4);
     forwardRank = rank;
     while (forwardRank <= (s32)sDeitySlotCount) {
-        fn_801B2F40(forwardRank - 1);
+        getDeitySlotForRank(forwardRank - 1);
         if (((s32 (*)(void))fn_801B0DF0)() != 0) return 0;
         forwardRank++;
     }
@@ -484,7 +484,7 @@ extern s32 fn_801B0DF0(s32);
     if (requestedRank > 1)
         floorRank = requestedRank;
     while (backRank >= floorRank) {
-        fn_801B2F40(backRank - 1);
+        getDeitySlotForRank(backRank - 1);
         if (((s32 (*)(void))fn_801B0DF0)() != 0) {
             *minRank = backRank + 1;
             break;
@@ -1925,7 +1925,7 @@ s32 buildCompetitorResultTable(void *outTable) {
 #pragma opt_propagation reset
 typedef struct { u32 a, b; } WordPair_801B2D28;
 #pragma cplusplus on
-extern "C" s32 fn_801B2F40(s32);
+extern "C" s32 getDeitySlotForRank(s32);
 extern "C" f32 fn_801B306C(void);
 extern "C" void *fn_801B307C(void);
 /* Fill the global race-state buffer (gameStateBlock) with a snapshot of the race:
@@ -1951,7 +1951,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
 
     memset((u8 *)raceState + 0x560, 0, 0x1C);
     ((Header *)raceState)->progressSnapshot = fn_801B307C();
-    *(s32 *)((u8 *)raceState + 0x564) = fn_801B2F40(0);
+    *(s32 *)((u8 *)raceState + 0x564) = getDeitySlotForRank(0);
     raceActiveFlag = sRaceActiveFlag;
     if (sArenaEventEnabled)
         raceActiveFlag = 0;
@@ -2046,7 +2046,7 @@ u8 fn_801B2F2C(s32 slotIndex) {
 #undef sDeitySlotBase
 }
 
-s32 fn_801B2F40(s32 rankIndex) {
+s32 getDeitySlotForRank(s32 rankIndex) {
     /* Return the deity (AI truck) slot index stored at the given 0-based rank
        in the rank-sorted order table; callers pass rank - 1. */
 #define deitySlotOrderTable sDeitySlotOrderTable

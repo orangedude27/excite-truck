@@ -2370,7 +2370,7 @@ void fn_80196250(float *arg0, float *arg1, int *arg2, float farg0, float farg1, 
     setProxerRowActive(defaultProxer, *(int *)((char *)controller + 0x290), 0);
 }
       extern int getDeitySlotCount(void);
-    extern void fn_801B2F40(int);
+    extern void getDeitySlotForRank(int);
           extern int isPlayerCar();
       void resetAndPlaceAIDriver();
 /* Tail-call wrapper: forwards the current controller/driver object to resetAndPlaceAIDriver. */
@@ -2428,14 +2428,14 @@ int isPlayerCar(int carIndex) {
 
 #pragma dont_inline reset
       extern int getDeitySlotCount(void);
-    extern void fn_801B2F40(int);
+    extern void getDeitySlotForRank(int);
     extern int isPlayerCar();
 /* Iterate entries from startIndex to end and return 1 if any checked entry matches the target type. */
 int anyPlayerCarFromRank(int startIndex) {
       int end = getDeitySlotCount();
       int i = startIndex;
       while (i <= end) {
-          fn_801B2F40(i - 1);
+          getDeitySlotForRank(i - 1);
           if (isPlayerCar() != 0) return 1;
           i++;
       }

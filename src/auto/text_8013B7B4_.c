@@ -82,7 +82,7 @@ error:
 #pragma cplusplus on
 extern "C" int getVehicleSlotIndex(int);
 extern "C" int getDeitySlotCount(void);
-extern "C" int fn_801B2F40(int);
+extern "C" int getDeitySlotForRank(int);
 extern "C" void *fn_801B2ED0(int);
 extern "C" double fn_801B2F90(int, int);
 extern "C" u8 fn_8013BC70(float *);
@@ -112,7 +112,7 @@ void fn_8013B950(void) {
         bestIndex = -1;
         index = getDeitySlotCount() - 1;
         while (index >= 0) {
-            bestIndex = fn_801B2F40(index);
+            bestIndex = getDeitySlotForRank(index);
             bestItem = ((struct Dummy *)fn_801B2ED0(bestIndex))->get();
             remaining--;
             if (remaining <= 0) break;
