@@ -796,7 +796,7 @@ check:
         goto loop;
 }
 
-s32 fn_80128E58(void *heap, s32 size) {
+s32 allocHeapBlockFromTop(void *heap, s32 size) {
     /* Return an aligned allocation address from the end of heap space, or 0 if not enough room. */
     s32 alignedSize = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     s32 used = *(s32 *)((u8 *)heap + 8);
