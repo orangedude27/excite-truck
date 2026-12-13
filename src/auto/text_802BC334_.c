@@ -1423,7 +1423,10 @@ static inline int mapBlockContains(void *p, char *block) {
     return found;
 }
 
-void *findTreeVolumeForGroup(void *arg0) {
+/* Given a pointer to a TreeGroup, returns the TreeVolume entry whose treelist
+ * wrapper's near-list group array (+0x08: groups pointer + count) contains that
+ * pointer (each group is 0x10 bytes); 0 if no volume owns it. */
+void *findTreeVolumeForGroup(void *groupPtr) {
     int count = *(int *)((char *)&sTreeVolumeList + 4);
     int found;
     char *entry = *(char **)&sTreeVolumeList;
@@ -1436,7 +1439,7 @@ void *findTreeVolumeForGroup(void *arg0) {
             item = *(unsigned **)((char *)item + 8);
             found = 0;
             start = item[0];
-            if ((unsigned)arg0 >= start && (unsigned)arg0 < start + item[1] * 0x10) {
+            if ((unsigned)groupPtr >= start && (unsigned)groupPtr < start + item[1] * 0x10) {
                 found = 1;
             }
             if (found != 0) {
