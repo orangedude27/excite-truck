@@ -816,6 +816,7 @@ extern "C" void queryTruckOffset(void *truck, int inX, int inY, int *outX, int *
     *outX = baseX + childX;
     *outY = baseY + childY;
 }
+#pragma use_lmw_stmw on
 extern "C" int queryTruckSize(void *truck, int baseOffset) {
     class Child {
     public:
