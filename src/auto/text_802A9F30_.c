@@ -69,7 +69,7 @@ void drawEmittersByTexture(int);
 int setViewRangeEnabled(int);
 int setModelColor(int);
 void fn_802C2BB8(int *, int *, int *);
-void fn_802C2B78(float, float, float);
+void setViewScaleRange(float, float, float);
 extern int lbl_804BD7B0[4];
 extern unsigned char lbl_8055F92D;
 extern float lbl_805649FC;
@@ -1033,7 +1033,7 @@ void fn_802AB770(int arg0) {
     extern int setViewRangeEnabled(int);
     extern int setModelColor(int);
     extern void fn_802C2BB8(int *, int *, int *);
-    extern void fn_802C2B78(float, float, float);
+    extern void setViewScaleRange(float, float, float);
     char *state;
     int obj;
     unsigned char green;
@@ -1079,14 +1079,14 @@ void fn_802AB770(int arg0) {
     lbl_8055F92D = setViewRangeEnabled(1);
     lbl_804BD7B0[0] = setModelColor(obj);
     fn_802C2BB8(&lbl_804BD7B0[1], &lbl_804BD7B0[2], &lbl_804BD7B0[3]);
-    fn_802C2B78(result, lbl_80564AAC + result, lbl_805649FC);
+    setViewScaleRange(result, lbl_80564AAC + result, lbl_805649FC);
 }
 #pragma opt_lifetimes reset
 // Restore the draw state saved by fn_802AB770: model colour,
 // global scale parameters, and the global-scale-on flag.
 void fn_802AB994(void) {
     setModelColor(lbl_804BD7B0[0]);
-    ((void (*)(void *, float, float, float))fn_802C2B78)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
+    ((void (*)(void *, float, float, float))setViewScaleRange)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
     setViewRangeEnabled(lbl_8055F92D);
 }
 
@@ -1342,7 +1342,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 #define Scale_SetOn setViewRangeEnabled       /* turn the global scale on/off, old state */
 #define Color_Set setModelColor         /* model colour, old colour */
 #define Scale_Get fn_802C2BB8         /* reads back (start, end, rate) */
-#define Scale_Set fn_802C2B78         /* sets (start, end, rate) */
+#define Scale_Set setViewScaleRange         /* sets (start, end, rate) */
 #define TINT_SCALE_RANGE lbl_80564AAC /* 1000.0f: how far above scale it ramps */
 #define TINT_SCALE_RATE lbl_805649FC  /* 1.0f */
 
@@ -1365,7 +1365,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
  * global scale parameters, and the global-scale-on flag. */
 void fn_802AC070(void) {
     setModelColor(lbl_804BD7B0[0]);
-    ((void (*)(void *, float, float, float))fn_802C2B78)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
+    ((void (*)(void *, float, float, float))setViewScaleRange)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
     setViewRangeEnabled(lbl_8055F92D);
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };

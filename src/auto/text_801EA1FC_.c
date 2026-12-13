@@ -8,7 +8,7 @@ extern void drawWeatherLayer(void);
 extern void fn_801FC908(s32);
 extern void setModelColor(s32);
 extern void setSavedFadeColor(s32);
-extern void fn_802C2B78(f32, f32, f32);
+extern void setViewScaleRange(f32, f32, f32);
 extern f32 gCachedFovRadians;
 extern f32 lbl_80562E38;
 extern f32 lbl_80562E3C;
@@ -117,7 +117,7 @@ void fn_801EA3B8(void) {
 #define uiActive gViewActive
     setModelColor(0xC9C9EB);
     setSavedFadeColor(0xFF000000);
-    fn_802C2B78(uiScaleZero, uiScaleDefault, uiScaleZero);
+    setViewScaleRange(uiScaleZero, uiScaleDefault, uiScaleZero);
     uiActive = 0;
 #undef uiScaleZero
 #undef uiScaleDefault

@@ -2113,7 +2113,7 @@ extern void DrawList_EndAlphaOverlay(void);           /* and show it */
 extern u8 setViewRangeEnabled(u8);               /* global scale on/off, returns old */
 extern s32 setModelColor(s32);             /* model colour, returns old */
 extern void fn_802C2BB8(float *, float *, float *); /* get global scale */
-extern void fn_802C2B78(float, float, float);       /* set global scale */
+extern void setViewScaleRange(float, float, float);       /* set global scale */
 extern void beginCarTintDraw(s32, float);     /* draw tinted and scaled */
 extern void fn_802AC070(void);           /* undo beginCarTintDraw */
 extern void fn_802ABE50(void);
@@ -2212,7 +2212,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
         *(s32 *)(frame + 0x8) = setModelColor(0xFF000000);
         fn_802C2BB8((float *)(frame + 0xc), (float *)(frame + 0x10),
                     (float *)(frame + 0x14));
-        fn_802C2B78(lbl_80563A14, lbl_80563AA4 /* 1.01f */, lbl_80563A14);
+        setViewScaleRange(lbl_80563A14, lbl_80563AA4 /* 1.01f */, lbl_80563A14);
     } else {
         memset(frame + 0x8, 0, 0x14);
     }
@@ -2234,7 +2234,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 
     if (model->stretch != 0) {
         setModelColor(*(s32 *)(frame + 0x8));
-        fn_802C2B78(*(float *)(frame + 0xc), *(float *)(frame + 0x10),
+        setViewScaleRange(*(float *)(frame + 0xc), *(float *)(frame + 0x10),
                     *(float *)(frame + 0x14));
         setViewRangeEnabled(*(u8 *)(frame + 0x18));
     }

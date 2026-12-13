@@ -18,7 +18,7 @@ void initAnimBufferPool(void);
 
 /* View scale range state block: +0 start (f32), +4 end (f32), +8 steps/rate (f32), +0xC scroll enabled (u8). */
 extern unsigned char lbl_804C1328[];
-void fn_802C2B78(float, float, float);
+void setViewScaleRange(float, float, float);
 #pragma dont_inline on
 void selectVideoMode(int videoModeId) {
     /* Cache the selected video mode's dimensions/format and set the default viewport size. */
@@ -43,7 +43,7 @@ void InitMenuVideoMode(void) {
 #define InitSomeStateA initJointPool
 #define InitSomeStateB fn_802C83CC
 #define SetDrawColor setModelColor
-#define SetViewFloats fn_802C2B78
+#define SetViewFloats setViewScaleRange
 #define gZeroFloat lbl_80564ED8
 #define gOneFloat lbl_80564EDC
 #define SetViewEnable setViewRangeEnabled
@@ -105,7 +105,7 @@ void fn_802C2B48(void) {
 #undef VmemHook
 }
 
-void fn_802C2B78(float startValue, float endValue, float steps) {
+void setViewScaleRange(float startValue, float endValue, float steps) {
 #define gViewScaleRange lbl_804C1328
 #define gZeroFloat lbl_80564ED8
 #define SetupFloatInterpolation fn_802D0014

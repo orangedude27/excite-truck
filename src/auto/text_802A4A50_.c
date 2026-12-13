@@ -63,7 +63,7 @@ void setViewRangeEnabled(s32);
 void *getWeatherState(void);
 void setViewRangeEnabled(s32);
 s32 setModelColor(s32);
-s32 fn_802C2B78(f32, f32, f32);
+s32 setViewScaleRange(f32, f32, f32);
 f32 updateWeatherDeltaTime(void);
 void fn_802A6A7C();
 void fn_802A6E34(void *);
@@ -253,7 +253,7 @@ void fn_802A4CA8(void) {
     if (weather[0x18] != 0) {
         setViewRangeEnabled(1);
         setModelColor(*(s32 *)(weather + 8));
-        fn_802C2B78(*(f32 *)(weather + 0xC), *(f32 *)(weather + 0x10), *(f32 *)(weather + 0x14));
+        setViewScaleRange(*(f32 *)(weather + 0xC), *(f32 *)(weather + 0x10), *(f32 *)(weather + 0x14));
     }
 }
 
@@ -1969,7 +1969,7 @@ void fn_802A775C(void *arg0)
     new_var2 = obj;
     fn_802C990C(new_var2->unk34);
   }
-  fn_802C2B78(lbl_80564850, lbl_805648D4, f29);
+  setViewScaleRange(lbl_80564850, lbl_805648D4, f29);
   obj->unk3C = f29;
 }
 s32 drawSnowQuadBillboards(s32 arg0)
