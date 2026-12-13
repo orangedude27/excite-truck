@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned char gCameraPitchState;
+extern unsigned char gCameraPitchDtorRecord;
 extern unsigned char cameraPitchCurveTable[];
 extern void zeroVec4(void);
 extern void fn_8000D838(void *);
@@ -9,11 +9,11 @@ extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float cameraPitchBlendBase, cameraPitchLimit, cameraPitchAngleB, cameraPitchAngleA;
 extern float cameraPitchBlendBaseDefault, cameraPitchLimitDefault, cameraPitchAngleBDefault, cameraPitchAngleADefault;
 #pragma scheduling invalid_target
-/* Static initializer: resets gCameraPitchState state, copies default float
+/* Static initializer: resets gCameraPitchDtorRecord state, copies default float
    parameters into cameraPitchBlendBase..cameraPitchAngleA, and constructs the 4-entry
    cameraPitchCurveTable array (0x10 bytes each) using zeroVec4. */
 void initCameraPitchStatics(void) {
-    fn_8000D838(&gCameraPitchState);
+    fn_8000D838(&gCameraPitchDtorRecord);
     cameraPitchBlendBase = cameraPitchBlendBaseDefault;
     cameraPitchLimit = cameraPitchLimitDefault;
     cameraPitchAngleB = cameraPitchAngleBDefault;
