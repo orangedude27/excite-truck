@@ -2018,7 +2018,7 @@ extern char lbl_8055E83C;
 extern void (*lbl_8055E868)(void);
 extern s32 lbl_8055E848;
 extern int atoi(const char *);
-extern char lbl_8055E83B;
+extern char sDebugPosFlag;
 extern char lbl_8055E83D;
 extern Vec lbl_80438250;
 #ifndef UNK_80437D88_DEFINED
@@ -2151,7 +2151,7 @@ funcptr_t fn_801C7990(void) {
     dst1->x = src->x;
     dst1->y = src->y;
     dst1->z = src->z;
-    lbl_8055E83B = 1;
+    sDebugPosFlag = 1;
     dst2->x = src->x;
     dst2->y = src->y;
     dst2->z = src->z;
@@ -2166,7 +2166,7 @@ void fn_801C79E0(void) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
-    lbl_8055E83B = 0;
+    sDebugPosFlag = 0;
     lbl_8055E868 = fn_801C6CB0;
     sDebugMenuFlag = 1;
 }
@@ -2239,7 +2239,7 @@ void resetDebugMenuState(void) {
     void (*callback)(void) = menu_action_idle;
     sDebugMenuFlag = 0;
     sInterludeMenuFlag = 0;
-    lbl_8055E83B = 0;
+    sDebugPosFlag = 0;
     sTextFieldFlag = 0;
     sMenuAction = callback;
     strcpy(sWhoList, STR_EMPTY);
