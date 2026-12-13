@@ -1110,14 +1110,15 @@ s32 fn_8001CE34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 getContestSubEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Return a pointer to the indexed sub-entry (0x14 bytes, at +8) in the named record, or 0 if missing/out of range. */
-    void *record;
-    if (arg1 != 0) {
-        record = findOrCreateContestRecord(arg0, arg1, arg2, 0);
+s32 getContestSubEntry(s32 archiveId, s32 recordName, s32 recordValue, s32 subIndex) {
+    /* Return a pointer to the indexed sub-entry (0x14 bytes, starting at +8) in the
+       named contest record, or 0 if the record is missing or the index is out of range. */
+    u8 *record;
+    if (recordName != 0) {
+        record = (u8 *)findOrCreateContestRecord(archiveId, recordName, recordValue, 0);
         if (record != 0) {
-            if (arg3 < *(s32 *)((u8 *)record + 0x6C)) {
-                return (s32)((u8 *)record + arg3 * 0x14 + 8);
+            if (subIndex < *(s32 *)(record + 0x6C)) {
+                return (s32)(record + subIndex * 0x14 + 8);
             }
         }
     }
