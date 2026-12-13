@@ -872,7 +872,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return a2;
 }
-extern const char lbl_802FD9E8[];
+extern const char kStatInvalidIndexMsg[];
 /* Look up a record/stat entry by index in gStatTypeTable (3-word entries, id in low byte), returning the entry's first word or 0 and reporting invalid indices. */
 int getStatFromIndex(u32 index) {
     volatile s32 *entry;
@@ -890,7 +890,7 @@ check:
     if (entryId != 0) {
         goto loop;
     }
-    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD9E8, index);
+    ((s32 (*)(const char *, ...))Abend_Panic)(kStatInvalidIndexMsg, index);
     return 0;
 }
 
