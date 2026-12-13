@@ -111,19 +111,17 @@ void *stringListDestroy(StringList *list, int freeObject) {
     }
 }
 
-char *stringListGetEntry(void *arg0, int arg1, int *arg2) {
-    /* Look up entry arg1 in the container's table at +0x10 (count at +0x08).
-     * If in range, store the signed byte at [entry][+0x04 offset] in *arg2
-     * (when non-null) and return the entry pointer; otherwise store 0 and
-     * return null. */
-    if (arg1 >= 0 && arg1 < *(int *)((char *)arg0 + 8)) {
-        if (arg2 != 0) {
-            *arg2 = ((signed char *)(*(char ***)((char *)arg0 + 0x10))[arg1])[
-                *(int *)((char *)arg0 + 4)];
+/* Look up entry `index` of a StringList: return its text buffer and, when `tagOut` is
+ * non-null, hand back the per-entry tag byte stringListAppend stored just past the text
+ * (entry[entrySize]). Out-of-range indexes yield a null entry and a 0 tag. */
+char *stringListGetEntry(StringList *list, int index, int *tagOut) {
+    if (index >= 0 && index < list->count) {
+        if (tagOut != 0) {
+            *tagOut = ((signed char *)list->entries[index])[list->entrySize];
         }
-        return (*(char ***)((char *)arg0 + 0x10))[arg1];
+        return list->entries[index];
     }
-    if (arg2 != 0) *arg2 = 0;
+    if (tagOut != 0) *tagOut = 0;
     return 0;
 }
 
