@@ -938,12 +938,12 @@ void updateEraseDataPageFromMenu(void *row) {
     }
 }
 
-s32 handleEraseDataCommand(void *context, s32 command) {
+/* Menu command 0xD: if the erase-data context flag (offset 0x20) is set and confirmEraseData(0) returns yes, start a fade (6) and return 1; otherwise return 0. */ s32 handleEraseDataCommand(void *menuContext, s32 commandId) {
     /* Handles command 0xD by triggering an event action when context flag at
        offset 0x20 is set and confirmEraseData(0) allows it; returns 1 if handled. */
-    switch (command) {
+    switch (commandId) {
     case 0xD:
-        if (*(unsigned char *)((char *)context + 0x20) == 0)
+        if (*(unsigned char *)((char *)menuContext + 0x20) == 0)
             goto zero_a;
         if (confirmEraseData(0) == 0)
             goto zero_a;
