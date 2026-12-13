@@ -37,7 +37,7 @@ void *getContestRecordEntry(long, long, long, long);
 long operatorNew(long, char *);
 void *initEventPathRegistry(void *, long);
 long fn_8027C4B4(long, long);
-extern long lbl_8055F658;
+extern long gEventPathOracleUsers;
 extern char sGradeTableProp[];
 long readGradeInfo(void *, long);
 long getArrayElement(void *, long);
@@ -79,7 +79,7 @@ extern char gEventPathGroups[];
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
-#pragma scheduling 603
+#pragma scheduling invalid_target
     extern char lbl_80347A50[];
     class First {
     public:
@@ -120,7 +120,7 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
 
     *(void **)(a0 + 8) = arg1;
     *(unsigned char *)(a0 + 4) = 1;
-    if (stricmp(((First *)arg1)->m0(), &(base)[0]) == 0) {
+    if (stricmp(((First *)arg1)->m0(), &lbl_80347A50[0]) == 0) {
         name = ((First *)arg1)->m3(base + 0xC);
         *(long *)(a0 + 0x30) = getContestContextValue();
         found = 0;
@@ -1342,9 +1342,9 @@ void acquireEventPathOracle(long context) {
         if (oracle != 0)
             oracle = ((long (*)(long, long))initEventPathRegistry)(oracle, context);
         gEventPathOracle = oracle;
-        lbl_8055F658 = 1;
+        gEventPathOracleUsers = 1;
     } else {
-        lbl_8055F658 += 1;
+        gEventPathOracleUsers += 1;
     }
 }
 
@@ -1352,7 +1352,7 @@ void acquireEventPathOracle(long context) {
 // on the last release, destroy the oracle and clear the shared pointer.
 void releaseEventPathOracle(void) {
 #define oracle   gEventPathOracle
-#define refCount lbl_8055F658
+#define refCount gEventPathOracleUsers
 
     long remaining = refCount - 1;
     refCount = remaining;
