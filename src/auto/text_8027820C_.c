@@ -23,7 +23,7 @@ extern char lbl_8055F5B8;
 extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
-extern const char lbl_80347660[];
+extern const char strCantMakeMovieWhileRecording[];
 extern char sPendingMovieName[];
 
 // Script-movie keyframe capture: the captured key list (0x38-byte records) and its length.
@@ -328,7 +328,7 @@ void fn_80278778(char *name) {
     int remaining;
     char *dst;
     if ((unsigned char)lbl_8055F5B8 != 0) {
-        Abend_Log(lbl_80347660);
+        Abend_Log(strCantMakeMovieWhileRecording);
         return;
     }
     dst = sPendingMovieName;
@@ -456,7 +456,7 @@ extern char lbl_8055F5B8;
 extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
-extern const char lbl_80347660[];
+extern const char strCantMakeMovieWhileRecording[];
 extern char sPendingMovieName[];
 extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
