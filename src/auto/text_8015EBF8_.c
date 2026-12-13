@@ -41,10 +41,10 @@ void* fn_8015EBF8(void* arg0, s32 arg1) {
 
 #pragma dont_inline on
 /* Convert a sample offset from a stream position into frames (1/60 s) relative to the stream base. */
-void streamFrameAtPoint(unsigned short *out, void *stream) {
+/* Project the point at entry+4 onto the stream and store the frame number (1/60 s) relative to the stream's base sample in entry[0]. */ void streamFrameAtPoint(unsigned short *entry, void *stream) {
     int sample;
-    fn_80136594(&sample, stream, (char *)out + 4);
-    *out = (sample - ((int *)((void **)stream)[11])[7]) / 60;
+    fn_80136594(&sample, stream, (char *)entry + 4);
+    *entry = (sample - ((int *)((void **)stream)[11])[7]) / 60;
 }
 
 #define TUBE_TAG 0x54554245          /* little-endian fourcc "TUBE" */
