@@ -2988,7 +2988,7 @@ void *fn_801D7C6C(void) {
 
 /* A WorldMorph_ASE action-sequence element.  startWorldMorphAse starts the blend by
  * stamping startTime and copying fromValue/toValue; stepWorldMorphAse steps it;
- * fn_801D7E54 restores it.  Values blend from fromValue to toValue over
+ * restoreWorldMorphAse restores it.  Values blend from fromValue to toValue over
  * duration ticks after a delay, and go to a terrain morph group or an
  * indexed audio parameter. */
 struct WorldMorphAse {
@@ -2997,7 +2997,7 @@ struct WorldMorphAse {
     int audioParam;     /* 0x08 index passed to SetAudioParam */
     int duration;       /* 0x0C blend length in ticks */
     int delay;          /* 0x10 ticks to wait before the blend starts */
-    float baseValue;    /* 0x14 weight restored by fn_801D7E54 */
+    float baseValue;    /* 0x14 weight restored by restoreWorldMorphAse */
     float secondValue;  /* 0x18 second blend value (swapped with baseValue when direction is 1) */
     int startTime;      /* 0x1C frame tick the blend was started at */
     float fromValue;    /* 0x20 blend start value */
@@ -3093,7 +3093,7 @@ extern void applyMorphGroupWeight(void *, float);
 extern void setMorphAudioWeight(int, float);
 /* Restores an audio/parameter binding to its saved base value if the slot is active,
  * not already applied, and has a value to restore. */
-void fn_801D7E54(void *arg0) {
+void restoreWorldMorphAse(void *arg0) {
 #define ApplyGroupWeight applyMorphGroupWeight
 #define SetAudioParam setMorphAudioWeight
     void *targetGroup;
