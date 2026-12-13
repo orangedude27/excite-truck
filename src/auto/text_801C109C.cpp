@@ -94,7 +94,7 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
 }
 
 /* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::~J2DAnmTexPatternTIMGPointer()
- * -- CodeWarrior's deleting destructor.  fn_801C1C1C allocates the 0x70-byte
+ * -- CodeWarrior's deleting destructor.  createParticleSimFromParams allocates the 0x70-byte
  * object and initParticleSim stores at +0 the one block operatorNewArray made for all
  * of its arrays; this frees that block (freeNewArrayBlock is the free routine for
  * operatorNewArray blocks) and, when the destructor was called through delete
@@ -519,7 +519,7 @@ extern "C" int initParticleSim(int, int, int, int);
 extern "C" int initParticleSim(int, int, int, int, int);
 /* Allocates a 0x70-byte object from the "ppsys" heap and initializes it
  * using the four 32-bit values stored at offsets 0x10-0x1C of params. */
-extern "C" int fn_801C1C1C(void *params) {
+extern "C" int createParticleSimFromParams(void *params) {
     int obj = operatorNew(0x70, &sPpsysTag);
     if (obj != 0) {
         initParticleSim(obj,

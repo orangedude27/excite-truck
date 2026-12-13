@@ -74,7 +74,7 @@ extern int fn_8017D2C8();
 extern float sCurrentGameTime;
 extern float lbl_80561D2C;
 extern int createParticleSim(int, int);
-extern int fn_801C1C1C();
+extern int createParticleSimFromParams();
 extern void *loadCarMesh(void *);
 extern int destroyTexPatternAnimation(int);
 extern void releaseCarMeshResource();
@@ -2668,7 +2668,7 @@ void fn_8018A654(void *arg0, void *arg1) {
         result = loadCarMesh((char *)arg1 + 0xec);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
-            *(int *)((char *)arg0 + 0x26c4) = fn_801C1C1C();
+            *(int *)((char *)arg0 + 0x26c4) = createParticleSimFromParams();
         } else {
             *(int *)((char *)arg0 + 0x26c4) = 0;
         }
