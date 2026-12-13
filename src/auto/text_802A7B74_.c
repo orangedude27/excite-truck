@@ -18,11 +18,13 @@ extern double doubleTen, doubleTwo;
 #define pushStaticDtorRecord fn_8000D838
 #define constructArrayElements fn_8002F53C
 #pragma scheduling invalid_target
+/* .ctors initializer for the weather-particle module: register the module's static
+   dtor record, cache the log2 constants used by the particle draw paths, and
+   build the 8-entry 0xC4-byte particle-effect entry pool (no-op ctor). */
 void initWeatherParticleStatics(void) {
-    /* Initialize module state, cache converted float constants, and register the callback table. */
-    fn_8000D838(&gWeatherParticleDtorRecord);
+    pushStaticDtorRecord(&gWeatherParticleDtorRecord);
     particleLog2Ten = (float) mslLog2(doubleTen);
     particleLog2Two = (float) mslLog2(doubleTwo);
-    fn_8002F53C(particleEffectEntryPool, unusedParticleEntryCtor, 0, 0xC4, 8);
+    constructArrayElements(particleEffectEntryPool, unusedParticleEntryCtor, 0, 0xC4, 8);
 }
 #pragma scheduling on
