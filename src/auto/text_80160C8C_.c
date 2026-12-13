@@ -625,7 +625,8 @@ void *destroyGateChallengeAndFree(void *challenge, s32 deleteFlag) {
 }
 
 /* Clear three dwords at +0x34..+0x3C when present, optionally freeing the object. */
-/* Clear the three-word entry list embedded at +0x34 of a gate-challenge object, then free the object through operator delete when deleteFlag is positive; returns the object. */ void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
+/* Clear the three-word entry list embedded at +0x34 of a gate-challenge object, then free the object through operator delete when deleteFlag is positive; returns the object. */ #define freeCppObject fn_80128668 /* the game's operator delete: MemFreeRing(obj, 3) */
+void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
     if (challenge != 0) {
         if ((u32)challenge + 0x34 != 0) {
             if ((u32)challenge + 0x34 != 0) {
@@ -635,11 +636,12 @@ void *destroyGateChallengeAndFree(void *challenge, s32 deleteFlag) {
             }
         }
         if (deleteFlag > 0) {
-            fn_80128668(challenge);
+            freeCppObject(challenge);
         }
     }
     return challenge;
 }
+#undef freeCppObject
 
 s32 fn_801613A0(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
