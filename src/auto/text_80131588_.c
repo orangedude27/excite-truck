@@ -4,7 +4,7 @@
 #include "revolution/MTX/mtxtypes.h"
 
 #pragma small_data off
-__declspec(section ".sdata") extern char strTrueKeyword[], lbl_80559B18[];
+__declspec(section ".sdata") extern char strTrueKeyword[], strYesKeyword[];
 __declspec(section ".sdata") extern char strFormatFloatPair[7];
 extern char strBadScaleValue[], strValueTableNotFound[];
 extern int sscanf(const char*, ...);
@@ -639,7 +639,7 @@ extern "C" f32 fn_801321EC(void **valueNode) {
 }
 #pragma cplusplus on
 extern "C" s32 fn_80132220(void **node) {
-    #define BOOL_YES_STR lbl_80559B18
+    #define BOOL_YES_STR strYesKeyword
     #define BOOL_TRUE_STR strTrueKeyword
     /* Returns 1 when this value node's string is "yes" or "true" (case-insensitive), else 0. */
     class ValueNode {
