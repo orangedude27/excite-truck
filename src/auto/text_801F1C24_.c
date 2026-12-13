@@ -188,9 +188,9 @@ void fn_801F1EA8(void) {
 #pragma pop
 extern int RegisterTextureByName(void *, int);
 extern void *DrawList_getCurrentMatrix(void);
-extern int lbl_8033A628, lbl_8033A8C8, lbl_8033A660, lbl_8033AC58;
+extern int lbl_8033A628, lbl_8033A8C8, lbl_8033A660, sTurnTextureName;
 __declspec(section ".data") extern int lbl_8033A660;
-__declspec(section ".data") extern int lbl_8033AC58;
+__declspec(section ".data") extern int sTurnTextureName;
 extern char lbl_8033A808[];
 __declspec(section ".data") extern int gCollisionSpaceVtable;
 extern int lbl_8055B128;
@@ -263,7 +263,7 @@ void fn_801F2020(void) {
 void *fn_801F2064(void) {
     /* Allocate an 8-byte CollisionSpace object: set its vtable and load "turn.tex". */
     void *object = operatorNew(8, &lbl_8033A660);
-    if (object) { *(void **)object = &gCollisionSpaceVtable; *(int *)((char *)object + 4) = RegisterTextureByName(&lbl_8033AC58, 0); }
+    if (object) { *(void **)object = &gCollisionSpaceVtable; *(int *)((char *)object + 4) = RegisterTextureByName(&sTurnTextureName, 0); }
     return object;
 }
 #pragma pop
