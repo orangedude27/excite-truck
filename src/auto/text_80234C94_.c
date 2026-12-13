@@ -256,7 +256,7 @@ void *getArtPicture(ArtSet *artSet, int index) {
 
 extern const char lbl_803406FC[];
 extern const char artCleanupLogMsg[];
-extern const char lbl_80340760[];
+extern const char artRemovingLogMsg[];
 extern int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
 extern void releaseArtSet(void *);
@@ -275,7 +275,7 @@ void releaseAllArt(void) {
     if (sArtList != 0)
         Abend_Log(artCleanupLogMsg);
     while (sArtList != 0) {
-        Abend_Log(lbl_80340760, *(unsigned int *)sArtList);
+        Abend_Log(artRemovingLogMsg, *(unsigned int *)sArtList);
         releaseArtSet(*(void **)sArtList);
     }
 }
