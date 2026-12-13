@@ -604,7 +604,7 @@ extern "C" void clearTrackNoteFlags(void* arg0) {
 #pragma scheduling invalid_target
 /* Applies per-entry processing (transformEffectEntryPosition) to each 0x20-byte entry in the
  * container's array whose active flag at offset 0x19 is set. */
-extern "C" void updateEffectSystemEntries(void* container) {
+/* For each 0x20-byte entry in the effect container's array, apply transformEffectEntryPosition to entries whose active flag at offset 0x19 is set. */ extern "C" void updateEffectSystemEntries(void* container) {
     int byteOffset = 0;
     int entryIndex = 0;
     while (entryIndex < getTrackCount()) {
