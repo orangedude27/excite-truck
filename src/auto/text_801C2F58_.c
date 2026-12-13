@@ -2168,7 +2168,7 @@ void fn_801C79E0(void) {
     dst->z = src->z;
     lbl_8055E83B = 0;
     lbl_8055E868 = fn_801C6CB0;
-    lbl_8055E83D = 1;
+    sDebugMenuFlag = 1;
 }
 
 extern char lbl_80438280[];
