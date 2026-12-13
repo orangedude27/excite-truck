@@ -43,7 +43,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define sMenuAction          lbl_8055E868 /* action run by the selected item; no-op when idle */
 #define sTextFieldFlag       lbl_8055E83A /* text field in use: gates the (empty) fn_801C9830 draw */
 #define sInterludeMenuFlag   lbl_8055E83C /* AI-think interlude submenu active flag */
-#define STR_EMPTY      lbl_8055AA44 /* "" - clears a text field */
+#define STR_EMPTY      emptyLineString /* "" - clears a text field */
 #define STR_NOBODY     lbl_8055A95C /* "nobody" - default for a name list */
 #define STR_ALL        lbl_8055A964 /* "all" - default for a name list */
 #define set_text_entry setDebugTextEntryActive  /* (1) clear the line and edit it, (0) close it */
@@ -92,7 +92,7 @@ static inline void fn_801C7C04_load2(f32 *out, Vec *v) {
     out[0] = v->x;
     out[1] = v->z;
 }
-extern char lbl_8055AA44[4];
+extern char emptyLineString[4];
 
 extern char lbl_8055E839;
 extern s32 lbl_8055E828;
@@ -2173,7 +2173,7 @@ void fn_801C79E0(void) {
 extern char lbl_80438280[];
 extern char lbl_80438380[];
 extern char lbl_8055A95C[7];
-extern char lbl_8055AA44[4];
+extern char emptyLineString[4];
 extern s32 sInterludeIndex;
 extern Vec lbl_80438498;
 extern char lbl_8055E83D;
@@ -2205,7 +2205,7 @@ void fn_801C7A6C(void) {
     lbl_80438498.x = lbl_80562970;
     lbl_80438498.y = lbl_80562970;
     lbl_80438498.z = value;
-    strcpy(consoleLine, lbl_8055AA44);
+    strcpy(consoleLine, emptyLineString);
 }
 
 #pragma push
@@ -2216,7 +2216,7 @@ extern Vec lbl_8043848C;
    and default the "who" buffer to "nobody" if it ended up empty. */
 void fn_801C7AC4(void) {
     strcpy(lbl_80438280, consoleLine);
-    strcpy(consoleLine, lbl_8055AA44);
+    strcpy(consoleLine, emptyLineString);
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A95C);
 }
 void applyWhoNotList(void) {
@@ -2322,7 +2322,7 @@ extern char lbl_8055A964[7];
  * current buffer, and defaults the saved buffer to "all" if it is empty. */
 void fn_801C7F00(void) {
     strcpy(lbl_80438280, consoleLine);
-    strcpy(consoleLine, lbl_8055AA44);
+    strcpy(consoleLine, emptyLineString);
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A964);
 }
 
@@ -3276,7 +3276,7 @@ int setDebugTextEntryActive(int enabled)
 {
     u8 *table;
     if (enabled != 0) {
-        strcpy(consoleLine, lbl_8055AA44);
+        strcpy(consoleLine, emptyLineString);
         table = (u8 *)debugTypeTable;
         table[sSelectedSlot] = 0x1E;
     } else {
@@ -3300,7 +3300,7 @@ void menuActivate(f32 arg0)
   struct Entry *entry;
   s32 id;
   s32 prev;
-  strcpy(sDebugConsoleLine, lbl_8055AA44);
+  strcpy(sDebugConsoleLine, emptyLineString);
   entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (lbl_8055E81C * 0x10))))[lbl_8055E820];
   entry->callback(entry);
   id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (lbl_8055E81C << 4)))) + (lbl_8055E820 << 4))) + 0x8));
