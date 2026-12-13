@@ -74,7 +74,7 @@ extern void fn_8029FDDC(void);
 extern void destroyTrackEffectObjects(void);
 extern int triggerEmittersById(int *, int);
 extern int handleEffectEvent(EffectEventParams *);
-extern void fn_802A002C(void);
+extern void updateTrackEffects(void);
 extern int GetRacerCount(void);
 extern void registerTrackEffectObjects(void);
 extern void sortTrackEffectRecords(void);
@@ -151,7 +151,7 @@ void fn_8029F124(void) {
     int byteOffset;
     int entryIndex;
 
-    fn_802A002C();
+    updateTrackEffects();
     entryIndex = 0;
     byteOffset = 0;
     clearValue = 0;
@@ -806,7 +806,7 @@ check:
 }
 
 #pragma cplusplus on
-extern "C" void fn_802A002C(void) {
+extern "C" void updateTrackEffects(void) {
     /* Update each active track-effect entry by invoking virtual method 1 on the
      * object stored at offset 0x70 in the 0x78-byte entry table. */
 #define trackEffectTable gTrackEffectTable
