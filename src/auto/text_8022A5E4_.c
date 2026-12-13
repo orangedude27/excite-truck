@@ -1349,7 +1349,7 @@ void *UIStyle_get(int styleIndex) {
 }
 
 /* Returns 1.0 if the stored value is below 1.0, otherwise scales it by the byte count from the related object. */
-float UIStyle_getFontScale(void *obj) {
+/* Return the style's font scale (obj+0x34): 1.0 when below 1.0, otherwise divided by the font's glyph height. */ float UIStyle_getFontScale(void *obj) {
     if (*(float *)((char *)obj + 0x34) < 1.0f)
         return 1.0f;
     else {
