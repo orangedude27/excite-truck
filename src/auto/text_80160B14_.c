@@ -1,5 +1,5 @@
 #include <revolution/MTX/mtxtypes.h>
-extern float lbl_80561830;
+extern float sOneF32;
 extern double mslSqrt(float);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -19,7 +19,7 @@ void fn_80160B18(float *arg0) {
     float temp_f2;
     temp_f0 = arg0[1];
     temp_f1 = arg0[0];
-    temp_f2 = lbl_80561830 / (float) mslSqrt((temp_f1 * temp_f1) + (temp_f0 * temp_f0));
+    temp_f2 = sOneF32 / (float) mslSqrt((temp_f1 * temp_f1) + (temp_f0 * temp_f0));
     arg0[0] = arg0[0] * temp_f2;
     arg0[1] = arg0[1] * temp_f2;
 }
