@@ -4023,16 +4023,34 @@ class Fn86A34Draw { public:
 extern "C" int showActiveWindowGroup(int);
 extern "C" int getLocalizedText(int);
 #pragma cplusplus off
-/* Handles control request 13 by storing the span length of the linked object as a float. */
-int handleTallyPanelControl(void *obj, int request) {
-    void *span;
-    int length;
+/* Tally panel control handler: request 13 skips the score-up animation by snapping
+ * the rolling counter to its final value (the counter's whole span end - start),
+ * unless the panel already skipped the tally. Returns 1 when the request was
+ * handled, 0 otherwise. */
+int handleTallyPanelControl(void *tally, int request) {
+    struct Panel {
+        char _pad00[0x20];
+        void *counterWidget;         /* +0x20: rolling score counter */
+        unsigned char _pad24[0x04];
+        unsigned char style;         /* +0x28 */
+        unsigned char skipped;       /* +0x29 */
+    };
+    struct Counter {
+        int start;                   /* +0x00: value the count-up starts from */
+        int end;                     /* +0x04: value the count-up ends at */
+        unsigned char _pad08[0x08];
+        float shown;                 /* +0x10: value currently displayed */
+    };
+    struct Panel *panel = (struct Panel *)tally;
+    struct Counter *counter;
+    int span;
+
     switch (request) {
     case 13:
-        span = *(void **)((char *)obj + 0x20);
-        if (span != 0 && *(unsigned char *)((char *)obj + 0x29) == 0) {
-            length = *(int *)((char *)span + 4) - *(int *)span;
-            *(float *)((char *)span + 0x10) = (float)length;
+        counter = (struct Counter *)panel->counterWidget;
+        if (counter != 0 && panel->skipped == 0) {
+            span = counter->end - counter->start;
+            counter->shown = (float)span;
             return 1;
         }
         break;
