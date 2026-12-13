@@ -17,7 +17,7 @@ typedef struct { s32 pad; s32 v[9]; } Words9;
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma scheduling invalid_target
-s32 *fn_801E592C(void) {
+s32 *findMRBNGroup(void) {
     s32 i;
     s32 count;
     void *tableBase;

@@ -92,7 +92,7 @@ void fn_801E69EC(void) {
         var_r31 += 1;
     } while (var_r30 < 8);
 }
-extern s32 *fn_801E592C(void);
+extern s32 *findMRBNGroup(void);
 extern s32 fn_801E5990(void *);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void *operatorNew(s32, const char *);
@@ -116,7 +116,7 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
 
     result = (void *)arg0;
     handle = mrModelCreateFromPath(arg0, arg2, 0);
-    entry = fn_801E592C();
+    entry = findMRBNGroup();
     if (entry == 0) {
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80339A48, result, (void *)handle);
     }
