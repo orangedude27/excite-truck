@@ -1913,7 +1913,7 @@ extern float sZeroF32;
 /* Initialize a spring: store the world target and the local anchor, the second
    body (or zero for a fixed point), strength and range; derive damping as a
    fixed fraction of strength; zero the rest length and stretch. */
-void initSpring(void *spring, void *target, void *other, void *anchor, float strength, float range) {
+/* Initialize a Spring: store world target, second body (0 for fixed point), local anchor, strength and range; damping = sTenthF32 * (sSpringDampingBase * strength); zero restLength and stretch. */ void initSpring(void *spring, void *target, void *other, void *anchor, float strength, float range) {
     float damping, scaledStrength, anchorZ, anchorY, anchorX, targetZ, targetY, targetX, zeroFloat;
     int zeroInt;
     damping = sSpringDampingBase;
