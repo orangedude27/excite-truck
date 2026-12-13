@@ -1795,15 +1795,15 @@ extern s32 releaseTextureRef(s32);
 extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
 /* Destructor-like cleanup: release texture ref at +0x2C, free array block at *obj-0x10 if set, and free object if doDelete > 0. */
-void *destroyMistItem(void *obj, s32 doDelete) {
-    s32 allocPtr;
-    if (obj != 0) {
-        releaseTextureRef(*(s32 *)((u8 *)obj + 0x2C));
-        allocPtr = *(s32 *)obj;
-        if (allocPtr != 0) freeNewArrayBlock(allocPtr - 0x10);
-        if (doDelete > 0) fn_80128668(obj);
+/* Destroying-destructor for a mist item: release its texture ref, free its owned buffer, and optionally delete the object */ void *destroyMistItem(void *self, s32 deleteFlag) {
+    s32 buffer;
+    if (self != 0) {
+        releaseTextureRef(*(s32 *)((u8 *)self + 0x2C));
+        buffer = *(s32 *)self;
+        if (buffer != 0) freeNewArrayBlock(buffer - 0x10);
+        if (deleteFlag > 0) fn_80128668(self);
     }
-    return obj;
+    return self;
 }
 
 extern f32 lbl_80564858, lbl_805648C8;
