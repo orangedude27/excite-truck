@@ -388,11 +388,11 @@ extern char sAchievementsClearedLog[];
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 /* Identity callback: clear one profile's achievements statistics block when notified of event 0. */
-void clearAchievementProfileStats(s32 profileIndex, s32 event) {
+/* Clear one profile's achievements statistics block when notified of event 0. */ void clearAchievementProfileStats(s32 profile, s32 event) {
     switch (event) {
     case 0:
-        Abend_Log(sAchievementsClearedLog, profileIndex);
-        memset(gAchievementProfileCounters + profileIndex * ACH_BLOCK_SIZE, 0, ACH_BLOCK_SIZE);
+        Abend_Log(sAchievementsClearedLog, profile);
+        memset(gAchievementProfileCounters + profile * ACH_BLOCK_SIZE, 0, ACH_BLOCK_SIZE);
         break;
     default:
         break;
