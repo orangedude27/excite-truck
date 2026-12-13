@@ -3663,7 +3663,7 @@ extern "C" void fn_8015CDD8(void) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void setPendingRecordGain(Unk801577F0 *player, void *context, s32 id, f32 gain) {
+/* Stage a bonus gain: if the player's pending record id (+0x24C) equals the context's id (+0x1EC) and id matches the tracker's own v35() state, store gain into the pending-gain slot (+0x250) for applyPendingRecordGain. */ extern "C" void setPendingRecordGain(Unk801577F0 *player, void *context, s32 id, f32 gain) {
     /* If this context's id matches the player's pending id (+0x24C) and the
        requested id matches the player's v35() state, store the gain at +0x250. */
     if (*(s32 *)((u8 *)player + 0x24C) == *(s32 *)((u8 *)context + 0x1EC) && id == player->v35()) {
