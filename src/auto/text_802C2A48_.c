@@ -135,16 +135,16 @@ void fn_802C2BB8(float *outStart, float *outEnd, float *outRate) {
 }
 
 /* Sets the stored view-range enabled flag and reapplies the current range values, returning the previous flag. */
-unsigned char setViewRangeEnabled(int enableFlag) {
+/* Enable or disable the view-scale range scrolling and reapply the current range: while enabled the interpolation advances at the stored step count, otherwise it snaps straight to the end value. Returns the previous enabled flag. */ unsigned char setViewRangeEnabled(int enabled) {
     unsigned char previousFlag = gViewScaleRange[0xC];
-    float zValue;
-    gViewScaleRange[0xC] = enableFlag;
-    if ((enableFlag & 0xFF) != 0) {
-        zValue = *(float *)(gViewScaleRange + 8);
+    float rangeRate;
+    gViewScaleRange[0xC] = enabled;
+    if ((enabled & 0xFF) != 0) {
+        rangeRate = *(float *)(gViewScaleRange + 8);
     } else {
-        zValue = sViewRangeZero;
+        rangeRate = sViewRangeZero;
     }
-    setupViewRangeInterpolation(*(float *)gViewScaleRange, *(float *)(gViewScaleRange + 4), zValue);
+    setupViewRangeInterpolation(*(float *)gViewScaleRange, *(float *)(gViewScaleRange + 4), rangeRate);
     return previousFlag;
 }
 
