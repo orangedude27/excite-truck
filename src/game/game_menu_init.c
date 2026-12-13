@@ -59,7 +59,7 @@ extern void initSoundSystem(void);
 
 extern void shutdownUiCompletely(void);
 extern void fn_80211F44(void);
-extern void fn_8021031C(void);
+extern void TrackMusic_initBuffer(void);
 
 extern void fn_802789A8(void);
 extern void fn_802789AC(void);
@@ -328,7 +328,7 @@ extern int fn_80028F94(char*, const char*, int);
     __AXDSPInitCallback();
     fn_80141454();
     fn_8027DAF4();
-    fn_8021031C();
+    TrackMusic_initBuffer();
     fn_801AED54();
     fn_80019864();
     fn_80018F40();

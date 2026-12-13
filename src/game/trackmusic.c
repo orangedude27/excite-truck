@@ -716,7 +716,7 @@ extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, lon
  
 /* Set up the track-music buffer: zero its 0x6400 bytes, register it as the
  * 'Tmus' memcard chunk, and install the clear-context broadcast callback. */
-void fn_8021031C(void) {
+void TrackMusic_initBuffer(void) {
 #define TMUS_TAG    0x546D7573
 #define BUFFER_SIZE 0x6400
     long resourceTag;
