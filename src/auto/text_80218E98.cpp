@@ -1981,7 +1981,7 @@ extern "C" char lbl_8033F5D0[];
 /* Initialize a UI object that steps/clamps an integer value: set up the base
    widget state, install this type's vtable, and store the value pointer, range
    bounds, and step amount. */
-extern "C" void *constructValueStepperWidget(void *obj, s32 x, s32 y, s32 valuePtr, s32 rangeMin, s32 rangeMax, s32 step, s32 resourceId, s32 unused) {
+/* Construct an animated-image widget that steps a value (at valuePtr) within [rangeMin, rangeMax] by step; returns the object. */ extern "C" void *constructValueStepperWidget(void *obj, s32 x, s32 y, s32 valuePtr, s32 rangeMin, s32 rangeMax, s32 step, s32 resourceId, s32 unused) {
     constructAnimatedImageWidget(obj, x, y, resourceId, rangeMin);
     *(void **)obj = lbl_8033F5D0;
     *(s32 *)((u8 *)obj + 0x254) = valuePtr;
