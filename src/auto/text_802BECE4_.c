@@ -80,7 +80,7 @@ int parseColorOrDefault(const char *str, int defaultValue) {
 }
 #pragma dont_inline reset
 #pragma scheduling on
-void fn_802BED90(float *vec) {
+void normalizeVector(float *vec) {
     /* Normalize a 3D vector to unit length, clamping very small magnitudes to avoid division by zero. */
     float mag = PSVECMag(vec);
     float scale;
@@ -1105,7 +1105,7 @@ extern unsigned int fn_802C9C50(void);
 extern unsigned int fn_802C9C40(void);
 extern unsigned int fn_802C9C38(void);
 extern unsigned int fn_802C9C48(void);
-extern void fn_802BED90(float *);
+extern void normalizeVector(float *);
 extern int lerpPackedColor(int, int, float);
 extern void fn_802C8E70(void *, float *, float, float, float, float);
 extern void PSVECCrossProduct(float *, float *, float *);
@@ -1256,7 +1256,7 @@ extern void fn_802C03F0(void *arg0)
     s[48] = t3_2;
     s[49] = t2_2;
     s[50] = t1_4;
-    fn_802BED90(&s[48]);
+    normalizeVector(&s[48]);
     v1 = lbl_80564D80 - (-s[49]);
     if (lbl_80564D80 < v1)
     {
