@@ -1363,7 +1363,7 @@ void DrawList_EndAlphaOverlay(void) {
  * DRAWLIST_WRAPPER_SIZE bytes, named "DrawListWrapper::pool") the first time
  * one is wanted.  The requested size and name (DrawListWrapper_create passes 0x18 and
  * "mrDrawList") go unused: every element of this pool is the same.  Returns 0
- * when the pool is empty; fn_802C9D88 hands elements back and tears the pool
+ * when the pool is empty; DrawListWrapper_free hands elements back and tears the pool
  * down once no DrawListWrapper is live any more. */
 /* Allocate a DrawListWrapper from the lazily built static pool, ignoring size/name, and bump the live count. */ void *DrawListWrapper_alloc(int size, const char *name) {
     struct ObjectPool *pool;
@@ -1390,7 +1390,7 @@ extern void *fn_801E7840(int);
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_802C9D88(int element) {
+extern "C" void DrawListWrapper_free(int element) {
     /* Return a DrawListWrapper to its pool and, once none remain live, destroy
      * the pool through its vtable and clear the static pool pointer. */
     class ObjectPoolView {
@@ -1429,7 +1429,7 @@ int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *sel
     /* Deleting destructor for J2DAnmTexPatternTIMGPointer: release owned data, optionally free storage. */
     if (self != 0) {
         fn_801E7888(*self);
-        if (shouldDelete > 0) fn_802C9D88((int)self);
+        if (shouldDelete > 0) DrawListWrapper_free((int)self);
     }
     return self;
 }
