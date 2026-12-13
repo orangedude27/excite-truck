@@ -2443,7 +2443,9 @@ void drawHudList1Bar(const void *entry, s32 barColor, f32 x, f32 y) {
         gFloatOne, gUiTextInset + x, y);
 }
 #pragma pop
-/* Returns an ARGB color value for the given color index. */
+/* ARGB text color for a HUD entry color index: white (0xFFFFFFFF) for the
+ * default/0, then red (0xFFD6003C) for 1, green (0xFF2DC82D) for 2,
+ * blue (0xFF2D2DC8) for 3 and yellow (0xFFFFFF00) for 4. */
 s32 hudTextColorForIndex(s32 colorIndex) {
     switch (colorIndex) {
     default:
