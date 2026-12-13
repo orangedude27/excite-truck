@@ -179,7 +179,7 @@ call_four:
     fn_8000C730();
 }
 
-void fn_8020D06C(void) {
+void applyVolumeSettings(void) {
     /* Apply current music/effects volume settings and refresh/persist them. */
     setMusicVolumeSetting(lbl_8055EE8C);
     fn_8020C908(lbl_8055EE8C);
@@ -696,14 +696,14 @@ int volumeMenuHandleMessage(int msg) {
     case 0xD:
         if (menuCallback != 0 && menuSelection == 2) {
             ((void (*)(int, int))menuCallback)(menuSelection, msg);
-            fn_8020D06C();
+            applyVolumeSettings();
             break;
         }
         return 0;
     case 0x53:
         if (menuCallback != 0) {
             ((void (*)(int, int))menuCallback)(menuSelection, msg);
-            fn_8020D06C();
+            applyVolumeSettings();
         }
         break;
     case 0x1B:
