@@ -1987,12 +1987,12 @@ extern "C" void enableActiveWindowGroup(s32 group) {
 #undef sNoActiveWindowMsg
 }
 
-extern "C" void UIMoveGroup(s32 arg0, s32 arg1, s32 arg2) {
-    /* Forwards (arg0,arg1,arg2) to the active UI window object via
-     * fn_802168E0, or reports "no active window" if none is set. */
-    s32 obj = fn_802168E4();
-    if (obj != 0) {
-        ((void (*)(s32, s32, s32, s32))fn_802168E0)(obj, arg0, arg1, arg2);
+extern "C" void UIMoveGroup(s32 groupId, s32 deltaX, s32 deltaY) {
+    /* Move the given child group of the active UI window by (deltaX, deltaY),
+     * or report when no window is active. */
+    s32 window = fn_802168E4();
+    if (window != 0) {
+        ((void (*)(s32, s32, s32, s32))fn_802168E0)(window, groupId, deltaX, deltaY);
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(sUIMoveGroupNoActiveWindowMsg);
     }
