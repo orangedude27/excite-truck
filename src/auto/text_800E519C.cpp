@@ -3536,7 +3536,7 @@ extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
 
 extern "C" void AXGetLpfCoefs(unsigned short, unsigned short *, unsigned short *);
 extern "C" unsigned short CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(float);
-extern "C" void fn_80033B0C(void *, short *);
+extern "C" void axUpdateLpfCoefficients(void *, short *);
 extern "C" void fn_80033B74(void *, unsigned short, unsigned short);
 extern "C" void UpdateAxLpf__Q46nw4hbm3snd6detail7AxVoiceFv(char *self) {
     /* Update per-channel AX LPF settings from the voice's base and channel LPF frequencies. */
@@ -3564,7 +3564,7 @@ extern "C" void UpdateAxLpf__Q46nw4hbm3snd6detail7AxVoiceFv(char *self) {
             localCoefs[8] = 0;
             localCoefs[9] = 0;
             for (int outIdx = 0; outIdx < voice->voiceOutCount; outIdx++)
-                fn_80033B0C(voice->vpb[outIdx][channel], (short *)&localCoefs[8]);
+                axUpdateLpfCoefficients(voice->vpb[outIdx][channel], (short *)&localCoefs[8]);
         } else if (*(unsigned short *)((char *)voice->vpb[0][0] + 0x1fc) == 1) {
             AXGetLpfCoefs(rate, &localCoefs[1], &localCoefs[0]);
             for (int outIdx = 0; outIdx < voice->voiceOutCount; outIdx++)
@@ -3574,7 +3574,7 @@ extern "C" void UpdateAxLpf__Q46nw4hbm3snd6detail7AxVoiceFv(char *self) {
             localCoefs[5] = 0;
             AXGetLpfCoefs(rate, &localCoefs[6], &localCoefs[7]);
             for (int outIdx = 0; outIdx < voice->voiceOutCount; outIdx++)
-                fn_80033B0C(voice->vpb[outIdx][channel], (short *)&localCoefs[4]);
+                axUpdateLpfCoefficients(voice->vpb[outIdx][channel], (short *)&localCoefs[4]);
         }
     }
 #undef voice
