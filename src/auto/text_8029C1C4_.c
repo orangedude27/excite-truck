@@ -425,7 +425,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 #pragma pop
 
-void destroyWaterPools(void) {
+/* Tear down all water pools: destroy each live pool object (deleting it too), then reset the pool count to zero. */ void destroyWaterPools(void) {
     /* Destroy and free every active 3D water pool object, then reset the pool count. */
     int *poolSlot = (int *)waterPools;
     int index = 0;
