@@ -2,7 +2,7 @@
 #pragma ppc_psq_save off
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
-extern const char lbl_80340834[];
+extern const char STR_ART_WIDTH_MISSING[];
 extern float lbl_805636B8;
 extern int fn_8012C33C(const char *);
 extern int RegisterTextureByName(const char *, int);
@@ -664,7 +664,7 @@ float getPictureWidth(int resourceSet, int index) {
         return lbl_805636B8;
     node = getArtPicture((void *)resourceSet, index);
     if (node == 0) {
-        Abend_Log(lbl_80340834, resourceSet, index);
+        Abend_Log(STR_ART_WIDTH_MISSING, resourceSet, index);
         return lbl_805636B8;
     }
     return *(float *)((char *)node + 0x14);
@@ -772,7 +772,7 @@ void *destroyDynoTexPool(DynoTexPool *pool, int freeObject) {
 #pragma dont_inline reset
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
-extern const char lbl_80340834[];
+extern const char STR_ART_WIDTH_MISSING[];
 extern float lbl_805636B8;
 extern int fn_8012C33C(const char *);
 extern int RegisterTextureByName(const char *, int);
@@ -886,7 +886,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
 #pragma scheduling on
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
-extern const char lbl_80340834[];
+extern const char STR_ART_WIDTH_MISSING[];
 extern float lbl_805636B8;
 extern int fn_8012C33C(const char *);
 extern int RegisterTextureByName(const char *, int);
