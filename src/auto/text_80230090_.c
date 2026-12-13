@@ -514,11 +514,13 @@ float updateTimePhase(float currentTime, float period) {
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
-float computeWrappedMirroredPhase(float a, float b) {
-    /* Compute a normalized [0,1] phase/wrap value from (a + lbl_8055F02C) over period b, mirrored around 0.5. */
-    float value = (float)fn_8002EFB4(a + lbl_8055F02C);
-    if (value < lbl_80563614) value += b;
-    value /= b;
+/* Wrapped, mirrored phase in [0,1] for time `time` on `period`: take fmod of the time
+ * plus the global phase base, bias a negative remainder up into [0,period), normalize
+ * by the period and mirror around 0.5 (the first half returns 1 - value). */
+float computeWrappedMirroredPhase(float time, float period) {
+    float value = (float)fn_8002EFB4(time + lbl_8055F02C);
+    if (value < lbl_80563614) value += period;
+    value /= period;
     if (value < lbl_8056365C) value = lbl_80563610 - value;
     return value;
 }
