@@ -925,14 +925,26 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     }
     return 0;
 }
+/* Destructor of the archive entry-list object (vtable ArchiveList_vtable): drops
+ * the entry-array descriptor at +0x18 (array pointer, count and capacity; the
+ * entries themselves live in the inline buffer at +0x24, so nothing is freed),
+ * then frees the object itself only when shouldDelete > 0. */
 void *destroyArchiveList(void *object, int shouldDelete) {
-    /* Destructor helper: clear embedded fields at offsets 0x18-0x20, then optionally free the object. */
+    struct ArchiveList {
+        void *vtable;             /* 0x00 */
+        char pad04[0x14];
+        void **entries;           /* 0x18: sorted unique (name, flag) entries */
+        s32 entryCount;           /* 0x1C */
+        s32 entryCapacity;        /* 0x20: 10 while the inline array is used */
+    };
+    struct ArchiveList *list = (struct ArchiveList *)object;
+
     if (object != 0) {
-        if ((unsigned int)object + 0x18 != 0) {
-            if ((unsigned int)object + 0x18 != 0) {
-                *(int *)((char *)object + 0x18) = 0;
-                *(int *)((char *)object + 0x1C) = 0;
-                *(int *)((char *)object + 0x20) = 0;
+        if (&list->entries != 0) {
+            if (&list->entries != 0) {
+                list->entries = 0;
+                list->entryCount = 0;
+                list->entryCapacity = 0;
             }
         }
         if (shouldDelete > 0) fn_80128668(object);
