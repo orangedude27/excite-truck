@@ -711,7 +711,7 @@ void fn_801BF150(void *arg0, float farg0, float farg1, float farg2, float farg3)
 void fn_801BF164(float *arg0, float *arg1);
 void GXInitLightAttnA_801BF188(void *arg0, float farg0, float farg1, float farg2);
 void fn_801BF198(void *arg0, void *arg1);
-void fn_801BF0C4(void *arg0, void *arg1, int arg2);
+void queryWheelGroundContact(void *arg0, void *arg1, int arg2);
 /* CarPostUpdate: for each active car slot, copy its simulation records into a
  * scratch area and run the physics post-step, write the mass/orientation data
  * back unless the slot is flagged, then validate the mass position (logging and
@@ -765,7 +765,7 @@ void carPostUpdate(void) {
                 fn_801BF198(wheelPos, wheelSrc);
                 groundInfo = 0xFF;
                 GXInitLightAttnA_80144B44(normal, zeroF, oneF, zeroF);
-                ((void (*)(void *, void *, void *, void *))fn_801BF0C4)(wheelPos, normal, cx, &groundInfo);
+                ((void (*)(void *, void *, void *, void *))queryWheelGroundContact)(wheelPos, normal, cx, &groundInfo);
                 ((int *)infoDst)[1] = groundInfo;
                 ((void *(*)(void *, void *))fn_801BF12C)(normalDst, ((void *(*)(void *, float, float, float, float))fn_801BF150)(normal4, normal[0], normal[1], normal[2], wheelPos[1]));
                 ((void *(*)(void *, void *))fn_801BF164)(posDst, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(wheelPos4, wheelPos[0], wheelPos[1], wheelPos[2]));
@@ -783,7 +783,7 @@ void carPostUpdate(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801BF0C4(void *arg0, void *arg1, int arg2) {
+void queryWheelGroundContact(void *arg0, void *arg1, int arg2) {
     /* If fn_801E9E78 fails for arg2, output default vector (0,1,0) and set arg0 Y to -100. */
     float d;
     float b;
