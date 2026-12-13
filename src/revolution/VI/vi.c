@@ -254,7 +254,7 @@ static u16 taps[25] = {
 };
 
 static u32 getCurrentFieldEvenOdd(void);
-void fn_8005CC68(void);
+void viSetEncoderMode3(void);
 
 static inline u32 getEncoderType(void)
 {
