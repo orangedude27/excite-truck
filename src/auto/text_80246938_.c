@@ -1134,8 +1134,11 @@ int fn_80247C18() {
 #pragma pop
 
 #pragma pop
+/* Deleting destructor of a UI object: zeroes the three member words at +0x18,
+ * +0x1C and +0x20, frees the object through the ring allocator when
+ * shouldDelete is set, and returns the object.  The two identical self-checks
+ * are the null checks of the inlined sub-object destructors; keep them. */
 void *destroyUiObject(void *object, int shouldDelete) {
-    /* Destructor helper: clear embedded fields at offsets +0x18, +0x1C, +0x20, then optionally free the object. */
     if (object != 0) {
         if ((unsigned int)object + 0x18 != 0) {
             if ((unsigned int)object + 0x18 != 0) {
