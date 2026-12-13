@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int sScreenWidth, sScreenHeight, lbl_8055FB98, screenWidthPx, screenHeightPx, lbl_8055FBA4;
+extern unsigned int sScreenWidth, sScreenHeight, lbl_8055FB98, screenWidthPx, screenHeightPx, gSelectedVideoModeId;
 extern unsigned char gDefaultPixelFormat;
 extern float lbl_80564ED8;
 extern float lbl_80564EDC;
@@ -23,7 +23,7 @@ void setViewScaleRange(float, float, float);
 void selectVideoMode(int videoModeId) {
     /* Cache the selected video mode's dimensions/format and set the default viewport size. */
     unsigned int *videoMode;
-    lbl_8055FBA4 = videoModeId;
+    gSelectedVideoModeId = videoModeId;
     videoMode = Vid_GetVideoModeInfo(videoModeId);
     sScreenWidth = videoMode[0];
     sScreenHeight = videoMode[1];
