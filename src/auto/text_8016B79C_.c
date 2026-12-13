@@ -1488,7 +1488,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
  #pragma cplusplus off
 
 
-extern s32 fn_8016DD98(void *);
+extern s32 ringChallengePointValue(void *);
 extern s32 fn_8016DE08(void *);
 extern s32 fn_8016DE10(s32 *, s32);
 extern void activateSelectedRingSet(void *);
@@ -1559,7 +1559,7 @@ extern void fn_8016E15C();
         M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 8) = -100.0f;
         M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 0xC) = -100.0f;
     }
-    n = fn_8016DD98((u8 *) obj + 0x30);
+    n = ringChallengePointValue((u8 *) obj + 0x30);
     M2C_FIELD((void *) fn_8016DE10((s32 *) M2C_FIELD(obj, void **, 0x4C), M2C_FIELD(obj, s32 *, 0x5C)), s32 *, 4) = n;
     if (M2C_FIELD(obj, s32 *, 0x7C)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x7C));
     if (M2C_FIELD(obj, s32 *, 0x84)) fn_80144C54(M2C_FIELD(obj, s32 *, 0x84));
@@ -1602,7 +1602,7 @@ extern void fn_8016E15C();
 #pragma opt_loop_invariants on
 #pragma pop
 /* Returns the point value for a ring challenge spec (0->5, 1->10, 2->15); panics on unknown. */
-s32 fn_8016DD98(void *arg0) {
+s32 ringChallengePointValue(void *arg0) {
     s32 value = *(s32 *)((u8 *)arg0 + 0x44);
     switch (value) {
         case 0: return 5;
@@ -3126,7 +3126,7 @@ extern "C" void fn_80170414(void *arg0) {
                         if (temp_r4 < (s32) ((*(s32 *)((char *)(arg0) + 0x68)) - 1)) {
                             (*(u8 *)((char *)(arg0) + 0x7A)) = 0U;
                             (*(s32 *)((char *)(arg0) + 0x5C)) = (s32) (temp_r4 + 1);
-                            temp_r24 = fn_8016DD98((u8 *)arg0 + 0x30);
+                            temp_r24 = ringChallengePointValue((u8 *)arg0 + 0x30);
                             *(s32 *)(fn_8016DE10((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 1) = temp_r24;
                             activateSelectedRingSet((u8 *)arg0 + 0x30);
                         } else {
