@@ -673,7 +673,7 @@ void readProxPairDelta(void *pair, s32 carIndex, void *out) {
 
 /* Write a proximity pair's speed/velocity deltas into out, flipping the sign when the
  * pair points away from carIndex (that car's row flag inverts the test). */
-void readProxPairSpeedDelta(void *pair, s32 carIndex, void *out) {
+/* Write a proximity pair's dSpeed/dVelocity into out, flipping the sign when the pair points away from carIndex (that car's row flag inverts the test). Twin of readProxPairDelta. */ void readProxPairSpeedDelta(void *pair, s32 carIndex, void *out) {
     extern f32 sNegativeOne;
     s32 proxer;
     s32 rowStride;
