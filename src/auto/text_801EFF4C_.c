@@ -50,10 +50,10 @@ void fn_801EFF4C(void *alarm) {
     fn_801F17C8(fn_801F0AA0(alarm));
 }
 
-/* Shutdown alarm: reports any leftover entries (fn_801F17DC), then frees
+/* Shutdown alarm: reports any leftover entries (assertWheelModsReleased), then frees
  * resources and clears the global pools (freeWheelMods). */
 void fn_801EFF70(void* alarm) {
-    freeWheelMods(fn_801F17DC(alarm));
+    freeWheelMods(assertWheelModsReleased(alarm));
 }
 
 #pragma scheduling invalid_target
@@ -1184,7 +1184,7 @@ void fn_801F17C8(int unused) {
 #pragma push
 #pragma scheduling invalid_target
 /* Panic if any of the 64 wheel-module slots in gWheelEntryTable are still allocated. */
-int fn_801F17DC(void *arg0) {
+int assertWheelModsReleased(void *arg0) {
     int *entry = gWheelEntryTable;
     int i = 0;
     do {
