@@ -92,7 +92,7 @@ extern int lbl_8055B860;
 extern int getOrCreateDriverInterface(void);
 extern int fn_80137C98(int);
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
-extern void fn_8023DB68(void);
+extern void saveStackHeads(void);
 extern void fn_8023DBCC(void);
 extern void UITable_WriteCell(void *, int, int, long, int);
 #pragma scheduling invalid_target
@@ -104,7 +104,7 @@ void fn_8023D4B8(int arg0) {
     int i;
     int r7;
     lbl_8055F19C = (void *)arg0;
-    fn_8023DB68();
+    saveStackHeads();
     setBaseEntryCount(1);
     initLeagueEntry(arg0, 0);
     initDriverSystem();
@@ -326,7 +326,7 @@ extern char *findDefaultControl(char *);
 }
 #pragma use_lmw_stmw on
 
-void fn_8023DB68(void) {
+void saveStackHeads(void) {
     /* Snapshot each stack head into the saved-heads array. */
     long *savedHead;
     long index;
