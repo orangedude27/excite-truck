@@ -457,7 +457,7 @@ s32 applyGlobalBrightness(u32 packedColor) {
 }
 #pragma dont_inline reset
 #pragma scheduling on
-void screenToCentered(float *outX, float *outY, s32 screenX, s32 screenY) {
+/* Convert screen-space coordinates to coordinates centered on the screen middle (Y flipped). */ void screenToCentered(float *outX, float *outY, s32 screenX, s32 screenY) {
     /* Convert screen-space coordinates to coordinates centered at the screen middle. */
     *outX = (float)(screenX - (s32)screenWidthPx / 2);
     *outY = (float)((s32)screenHeightPx / 2 - screenY);
