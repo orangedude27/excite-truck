@@ -283,7 +283,7 @@ void AXSetVoiceTempo(void *paramBlock, float tempo) {
 }
 
 /* Copy three 16-bit values into the voice parameter block and set reinit flag, with interrupts disabled. */
-void fn_80033AAC(void *paramBlock, void *values) {
+void axSetVoiceAdpcmLoop(void *paramBlock, void *values) {
     int intsDisabled;
     unsigned short *v = (unsigned short *)values;
 

@@ -140,7 +140,7 @@ return_null:
     extern char lbl_8055FFB4;
     extern int OSEnableInterrupts(int);
     extern int fn_802D9BF0(void);
-    extern void fn_80033AAC(void *, void *);
+    extern void axSetVoiceAdpcmLoop(void *, void *);
     register int channelOffset;
     register int interruptState;
     register int channelIndex;
@@ -194,7 +194,7 @@ return_null:
                         initialSamples[0] = (short)*((unsigned char *)*(void **)(sample + 0x90));
                         initialSamples[1] = 0;
                         initialSamples[2] = 0;
-                        fn_80033AAC(*(void **)(channel + 4), initialSamples);
+                        axSetVoiceAdpcmLoop(*(void **)(channel + 4), initialSamples);
                     }
                     DCFlushRange(*(void **)(sample + 0x90), halfBufferSize);
                 }

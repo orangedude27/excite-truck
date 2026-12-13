@@ -52,7 +52,7 @@ extern float lbl_80560F88, lbl_80560F8C, lbl_80560F90;
 extern double lbl_80560F98, lbl_80560FA0;
 extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *);
 extern "C" void fn_800E6A44(void *, int, int, void *);
-extern "C" void fn_80033AAC(void *, void *);
+extern "C" void axSetVoiceAdpcmLoop(void *, void *);
 extern "C" void fn_80033538(unsigned short);
 extern "C" void *AIRegisterDMACallback(void *);
 extern "C" void AXRegisterAuxACallback(int, int);
@@ -3349,7 +3349,7 @@ extern "C" void fn_800E6A44(void *arg0, int arg1, int arg2, void *arg3) {
     i = 0;
     voice = (unsigned char *)arg0 + (arg1 << 4);
     while (i < *(int *)((unsigned char *)arg0 + 0x108)) {
-        fn_80033AAC(*(void **)(voice + 0xC), mix);
+        axSetVoiceAdpcmLoop(*(void **)(voice + 0xC), mix);
         voice += 4;
         i++;
     }
