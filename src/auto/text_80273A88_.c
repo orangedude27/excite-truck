@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { float x, y, z; } Vec;
-extern void fn_80272354(void);
+extern void initCameraTypeRecord(void);
 extern void __array_delete(void *, void *, int, int);
 extern void mat33Mul(void *, void *, void *);
 extern void transformPoint(void *, void *, void *);
@@ -68,8 +68,8 @@ void fn_80273AA4(PoolRecord *record) {
 }
 #pragma scheduling on
 int fn_80273ABC(int object) {
-    /* Pool constructor callback: initialize the object in place via fn_80272354, then return it. */
-    fn_80272354();
+    /* Pool constructor callback: initialize the object in place via initCameraTypeRecord, then return it. */
+    initCameraTypeRecord();
     return object;
 }
 

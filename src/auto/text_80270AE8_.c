@@ -1010,7 +1010,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
     return CAM_TYPE_MAX;
 }
 #pragma cplusplus on
-extern "C" void fn_80272354(void *);
+extern "C" void initCameraTypeRecord(void *);
 extern "C" unsigned char findEventIdByName(int);
 extern "C" int strncmp(const char *, const char *, unsigned int);
 extern "C" int sprintf(char *, const char *, ...);
@@ -1034,7 +1034,7 @@ extern "C" int fn_80272028(void *arg0, Parser72028 *arg1, int arg_sp0)
   name = lbl_80346B00;
   parser = arg1;
   output = arg0;
-  fn_80272354(arg0);
+  initCameraTypeRecord(arg0);
   if (parser->has(name + 0x424) == 0)
   {
     DBPrintf_80270B00(name + 0x430, name + 0x424);
@@ -1113,7 +1113,7 @@ extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 /* Initializes a camera-like object: zeros its position, sets the fourth float
  * to 10.0f, clears an 8-byte region at offset 0x10, and sets fields at 0x58/0x5C. */
-void fn_80272354(void *obj) {
+void initCameraTypeRecord(void *obj) {
     float other = 10.0f;
     float value = 0.0f;
     *(float *)((char *)obj + 0x0) = value;
