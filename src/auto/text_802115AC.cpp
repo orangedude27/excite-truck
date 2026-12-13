@@ -2884,10 +2884,10 @@ extern "C" s32 fn_80215A74(void *arg0, s32 arg1) {
  * call to the wrapped widget at +0x244 through its vtable slot 0x58, and report
  * 1 when that answers nonzero; otherwise fall back on the base handler
  * baseWidgetOnMessage, which answers 0. */
-extern "C" s32 widgetWrapperOnMessage(void *wrapper, s32 arg1) {
+/* Widget-wrapper vtable slot 0x64: forward the message to the wrapped widget at +0x244 (vtable slot 0x58) and return 1 if it handles it, else fall back on baseWidgetOnMessage. */ extern "C" s32 widgetWrapperOnMessage(void *wrapper, s32 message) {
     VfObj *widget = *(VfObj **)((u8 *)wrapper + 0x244);
     if (widget->vf20() != 0) return 1;
-    return baseWidgetOnMessage(wrapper, arg1);
+    return baseWidgetOnMessage(wrapper, message);
 }
 
 /* Forward to the wrapped widget at +0x244 and invoke its vtable slot 0x5C (vf21). */
