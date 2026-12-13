@@ -935,7 +935,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     q5.x = lbl_80561D7C * -x18; q5.y = lbl_80561D8C + y19; q5.z = hz;
     d5.x = q5.x - self->pos.x; d5.y = q5.y - self->pos.y; d5.z = q5.z - self->pos.z;
     fn_801A0258(self->group, &d5, &sizeB, hy, mass, f30, f29, f28);
-    q6.x = 0.8f * x18; q6.y = lbl_80561D8C + y19; q6.z = hz;
+    q6.x = lbl_80561D7C * x18; q6.y = lbl_80561D8C + y19; q6.z = hz;
     d6.x = q6.x - self->pos.x; d6.y = q6.y - self->pos.y; d6.z = q6.z - self->pos.z;
     fn_801A0258(self->group, &d6, &sizeB, hy, mass, f30, f29, f28);
     q7.x = -x15; q7.y = lbl_80561D8C + y16; q7.z = z14;
