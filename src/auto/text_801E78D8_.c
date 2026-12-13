@@ -1252,15 +1252,15 @@ void buildWheelObject(void) {
 }
 
 #pragma scheduling invalid_target
-void buildPanelObject(void) {
+/* Build the race's panel object: fill its 'Panl' creation record (tag 'Panl', record size 8), allocate 0x7C bytes from the "MutableWob" pool, construct the object from that record and put it on the world object list. */ void buildPanelObject(void) {
     /* Allocate and initialize a panel object ("Panl") in the MutableWob pool. */
-    long initData[2];
+    long panelRecord[2];
     void *panelObject;
-    memset(initData, 0, 8);
-    initData[0] = 0x50616E6C;
-    initData[1] = 8;
+    memset(panelRecord, 0, 8);
+    panelRecord[0] = 0x50616E6C;
+    panelRecord[1] = 8;
     panelObject = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4);
-    if (panelObject != 0) initModelInstanceObject(panelObject, (long)initData);
+    if (panelObject != 0) initModelInstanceObject(panelObject, (long)panelRecord);
     ((void (*)(void))registerWorldObject)();
 }
 #pragma scheduling on
