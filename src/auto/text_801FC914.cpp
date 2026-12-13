@@ -1295,7 +1295,7 @@ extern "C" void swapArchiveEndian(void *unused, unsigned char *p)
 #undef hermitePathLimitMsg
 }
 
-extern "C" void fn_801FE77C(void* container) {
+extern "C" void updateContinuousPathSpawns(void* container) {
     /* Update unspawned path-spawn entries in a container by spawning their pool objects. */
     char* entry = (char*)container + 4;
     int index = 0;
