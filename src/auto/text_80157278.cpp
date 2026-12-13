@@ -3429,16 +3429,17 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
 #pragma scheduling on
 extern f32 F32_HALF;
 extern "C" void forwardMatchedVehicleMessage(void* controller, void* vehicle, s32 messageId, f32 value) {
-    /* Forward a matched vehicle message value to the controller, converting type 7 into an integer offset. */
+    /* If the controller's id (+0x270) matches the vehicle's id (+0x1ec), store the message value;
+       type 7 also rounds the value into an integer offset at +0x274. */
     if (*(s32*)((u8*)controller + 0x270) == *(s32*)((u8*)vehicle + 0x1ec)) {
         if (messageId == 7 || messageId == 9) {
             *(f32*)((u8*)controller + 0x278) = value;
             if (messageId == 7) {
                 f64 d = value;
-                f32 value = (f32)d;
+                f32 truncated = (f32)d;
                 f32 offset;
-                if (value < F32_ZERO) offset = value - F32_HALF;
-                else offset = F32_HALF + value;
+                if (truncated < F32_ZERO) offset = truncated - F32_HALF;
+                else offset = F32_HALF + truncated;
                 *(s32*)((u8*)controller + 0x274) = (s32)offset;
             }
         }
