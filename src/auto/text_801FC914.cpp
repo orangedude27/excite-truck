@@ -132,7 +132,7 @@ extern float s_floatEpsilon;
 void updateDronePools(void*, float);
 void updatePathPools(void*, float);
     float fabs(float);
-    void fn_801FF770(void*);
+    void drawDronePoolTable(void*);
           void* fn_801FCED8(void*, int);
     void* operatorNew(int, const char*);
     void fn_8002F53C(void*, void*, void*, int, int);
@@ -1614,8 +1614,8 @@ extern "C" void fn_801FEF90(void* holder) {
 }
 
 extern "C" void fn_801FEFB4(void* object) {
-    /* Process the entry pool held at offset 0x1008 of object via fn_801FF770. */
-    fn_801FF770((char*)object + 0x1008);
+    /* Process the entry pool held at offset 0x1008 of object via drawDronePoolTable. */
+    drawDronePoolTable((char*)object + 0x1008);
 }
 
 /* No-op virtual method (vtable lbl_8033B730, slot 0x1C) of the drone-holder class
@@ -1873,7 +1873,7 @@ extern "C" void updateDronePools(void* table, float dt) {
 extern "C" void fn_801FF994(void*, void*);
 extern "C" void advanceActiveDrone(void*, float);
 void fn_801FCAC0(void*);
-void fn_801FF770(void* container) {
+void drawDronePoolTable(void* container) {
     void* entry;
     int index;
 
