@@ -82,7 +82,7 @@ extern s32 *sStatHandler;
 extern unsigned char *getCarRecord();
 extern int getRealCarRecordCount(void);
 extern void fn_801CCBA4(void);
-extern void fn_801CCAEC(int);
+extern void setRacerFlag(int);
 extern void fn_801CCB48(int);
 extern void destroyStatHandler(void);
 extern int fn_801CE874(int);
@@ -141,7 +141,7 @@ void fn_801CB360(int participantIndex) {
         goto done;
     }
 action:
-    fn_801CCAEC(participantIndex);
+    setRacerFlag(participantIndex);
 done:
     return;
 }
@@ -167,7 +167,7 @@ void refreshAllParticipantFlags(void) {
     int participantCount, participantIndex;
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     participantCount = getRealCarRecordCount();
-    for (participantIndex = 0; participantIndex < participantCount; participantIndex++) fn_801CCAEC(participantIndex);
+    for (participantIndex = 0; participantIndex < participantCount; participantIndex++) setRacerFlag(participantIndex);
 }
 
 void fn_801CB464(void) {
@@ -1061,7 +1061,7 @@ void fn_801CC8FC(void *object) {
 }
 #pragma scheduling on
 // Enables a per-racer flag byte (offset +0x11) in the race UI/state block for the current racer slot.
-void fn_801CCAEC(int arg0) {
+void setRacerFlag(int arg0) {
     int racerIndex;
     unsigned char *raceMgr;
     char *uiStateBase;
@@ -1081,7 +1081,7 @@ void fn_801CCAEC(int arg0) {
 /* Clears the award handler's flag for the player driving car playerIndex: the byte
  * the handler keeps per player slot, at StatHandler+0x11+slot, where the slot is
  * the low two bits of the car record's +0xB4.  Nothing happens for a car that is
- * not in play.  fn_801CCAEC is the matching set. */
+ * not in play.  setRacerFlag is the matching set. */
 void fn_801CCB48(int playerIndex) {
     int slotIndex;
     u8 *entry;
