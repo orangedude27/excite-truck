@@ -2421,13 +2421,16 @@ extern "C" s32 fn_802153A4(void) {
     return 0;
 }
 
-extern "C" s32 confirmPendingPrompt(void *obj, u32 expectedId) {
-    /* If the object's pending id matches expectedId, optionally invoke its callback on the stored value; on success/free path notify requestFade(value) and return 1. */
+extern "C" s32 confirmPendingPrompt(void *prompt, u32 expectedId) {
+    /* Confirms a pending UI prompt by id: if the record's pending id (+0x244)
+     * matches expectedId, run its confirm callback (+0x248) on the stored value
+     * (+0x24C).  Unless the callback vetoes by returning 0, request a fade for
+     * that value and report handled (1); a non-matching id reports 0. */
     s32 (*callback)(s32);
-    if (expectedId == *(u16 *)((char *)obj + 0x244)) {
-        callback = *(s32 (**)(s32))((char *)obj + 0x248);
-        if (callback == 0 || callback(*(s32 *)((char *)obj + 0x24C)) != 0) {
-            requestFade(*(s32 *)((char *)obj + 0x24C));
+    if (expectedId == *(u16 *)((char *)prompt + 0x244)) {
+        callback = *(s32 (**)(s32))((char *)prompt + 0x248);
+        if (callback == 0 || callback(*(s32 *)((char *)prompt + 0x24C)) != 0) {
+            requestFade(*(s32 *)((char *)prompt + 0x24C));
         }
         return 1;
     }
