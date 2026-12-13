@@ -66,7 +66,7 @@ extern s32 isPaHintOptionSet(void);
 extern s32 setGameFrameCount(s32);
 extern void __AXDSPInitCallback_801769E0(void);
 extern s32 isReplayPlayback(void);
-extern int fn_80190D9C(float, float, float);
+extern int quantizeToHalfwordLevel(float, float, float);
 extern void DBPrintf_801797A8(const char *, ...);
 extern int quantizeTo4BitLevel(float, float, float);
 extern int quantizeToByteLevel(float, float, float);
@@ -787,7 +787,7 @@ extern "C" void fn_80190388(void *arg0)
             lbl_8055E524 = nw;
         }
         ((StatusRecord *)fn_80190E00(driver))->value =
-            ((unsigned short (*)(float, float, float))fn_80190D9C)(
+            ((unsigned short (*)(float, float, float))quantizeToHalfwordLevel)(
                 driver->sub4->d0C(f30), gSteeringMin, lbl_80562088);
         ((StatusRecord *)fn_80190E00(driver))->b3 =
             ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
@@ -1090,7 +1090,7 @@ int quantizeToByteLevel(float value, float rangeMin, float rangeMax) {
 extern float gHalfwordMax;
 #pragma scheduling reset
 /* Map a value within [start, end] to a 0-65535 range, clamped to [0, 1]. */
-int fn_80190D9C(float value, float start, float end) {
+int quantizeToHalfwordLevel(float value, float start, float end) {
     float lower = 1.0f;
     float t = (value - start) / (end - start);
     if (lower < t) { lower = lower; } else { lower = t; }
