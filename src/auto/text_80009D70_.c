@@ -522,7 +522,7 @@ void loadTrackResources(void* track)
 }
 #pragma pop
 
-void teardownTrackResources(void* arg0) {
+/* Release and clear the sound/UI state block and its three string slots. */ void teardownTrackResources(void* arg0) {
     /* Release and clear the sound/UI state block and its three string slots. */
     char* base = (char*)&lbl_8034F4C8;
     unloadStreamBank(speechBankId);
