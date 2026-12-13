@@ -9879,7 +9879,7 @@ char getModeExitRequest(void) {
     return lbl_8055DF08;
 }
 
-void fn_80127434(void) {
+void clearModeExitRequest(void) {
     /* Clear the global mode-exit request flag read by getModeExitRequest; mode loops poll
        it to break out and tear down, so this resets it before starting a new mode. */
     lbl_8055DF08 = 0;

@@ -92,7 +92,7 @@ extern void PrepareMenuSelectionLookup(void);
 extern void gameDoEvent(int, int);
 extern void WaitForNamedResource(void*);
 extern void PumpSystemTasks(void);
-extern void fn_80127434(void);
+extern void clearModeExitRequest(void);
 
 extern void fn_801303A8(void);
 extern void shutdownLocaleData(void);
@@ -361,7 +361,7 @@ int resolveMenuEntry(const char *menuName)
     int eventIndex;
     char selectionPrefix;
     /* Resolve a menu selection string by contest ('$'/'@'), track name, or menu name, then launch the matched entry. */
-    fn_80127434();
+    clearModeExitRequest();
     InitMenuSelectionState();
     PrepareMenuSelectionLookup();
     SaveMenuFlag(&savedMenuActiveFlag);

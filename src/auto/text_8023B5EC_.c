@@ -37,7 +37,7 @@ extern void ClearKeyHistory(void);
 extern void pumpAndResetPointerEvents(void);
 extern void initPlayerGroupEventEntries(void);
 extern int getGamePadState(void);
-extern void fn_80127434(void);
+extern void clearModeExitRequest(void);
 extern int isBootOption400Set(void);
 extern void clearEventPathGroups(void);
 extern void retireSingleMovie(void);
@@ -75,7 +75,7 @@ void runMenuLoopFrame(void) {
     fn_8023B618();
     initPlayerGroupEventEntries();
     if (getGamePadState() != 0) {
-        fn_80127434();
+        clearModeExitRequest();
     }
     if (isBootOption400Set() != 0) {
         fn_8023B670();
