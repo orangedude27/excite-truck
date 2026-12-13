@@ -198,7 +198,7 @@ extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Contain
 
 /* Frees the AIException list whose head pointer is stored at *listHead (next at +0x24); when
    doDelete > 0 it also frees the head storage itself, i.e. the config the list head lives in. */
-void **destroyNodeList(void **listHead, s32 doDelete) {
+/* Free every node of a linked list whose head pointer is at *listHead (next at node +0x24), unlinking as it frees; if doDelete > 0 also free the head storage itself. Returns listHead. */ void **destroyNodeList(void **listHead, s32 doDelete) {
     if (listHead != 0) {
         while (*listHead != 0) {
             *listHead = *(void **)((u8 *)*listHead + 0x24);
