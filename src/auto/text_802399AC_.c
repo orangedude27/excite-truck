@@ -55,7 +55,7 @@ extern s32 fn_802449A0(void);
 extern s32 fn_8024C070(void);
 extern s32 fn_8024C370(void);
 extern s32 fn_80257284(void);
-extern s32 fn_802399DC(s32);
+extern s32 confirmEraseData(s32);
 extern void fn_80236914(void);
 extern s32 Abend_Panic(const char *, ...);
 
@@ -136,7 +136,7 @@ void fn_80239AC0(void)
         vals[40] = (s32)&lbl_8055BAE8; vals[41] = 0; vals[42] = 0; vals[43] = 0x10; vals[44] = 0;
         vals[45] = (s32)(lbl_80340B58 + 0x44); vals[46] = 0; vals[47] = 0; vals[48] = 4; vals[49] = 0;
         vals[50] = (s32)(lbl_80340B58 + 0x50); vals[51] = 0; vals[52] = 0; vals[53] = 5; vals[54] = 0;
-        vals[55] = (s32)(lbl_80340B58 + 0x60); vals[56] = 0; vals[57] = (s32)fn_802399DC; vals[58] = 6; vals[59] = 0;
+        vals[55] = (s32)(lbl_80340B58 + 0x60); vals[56] = 0; vals[57] = (s32)confirmEraseData; vals[58] = 6; vals[59] = 0;
         vals[60] = (s32)&lbl_8055BAF0; vals[61] = 0; vals[62] = 0; vals[63] = 0xc; vals[64] = 0;
         vals[65] = (s32)&lbl_8055BAF8; vals[66] = 0; vals[67] = 0; vals[68] = 0xd; vals[69] = 0;
         vals[70] = (s32)&lbl_8055BAB8; vals[71] = 8; vals[72] = (s32)fn_80236914; vals[73] = 2; vals[74] = 0;
@@ -940,12 +940,12 @@ void updateEraseDataPageFromMenu(void *row) {
 
 s32 fn_8023AF6C(void *context, s32 command) {
     /* Handles command 0xD by triggering an event action when context flag at
-       offset 0x20 is set and fn_802399DC(0) allows it; returns 1 if handled. */
+       offset 0x20 is set and confirmEraseData(0) allows it; returns 1 if handled. */
     switch (command) {
     case 0xD:
         if (*(unsigned char *)((char *)context + 0x20) == 0)
             goto zero_a;
-        if (fn_802399DC(0) == 0)
+        if (confirmEraseData(0) == 0)
             goto zero_a;
         requestFade(6);
         goto success;
@@ -1339,7 +1339,7 @@ void fn_8023B574(void *option) {
 #pragma dont_inline on
 /* Menu action 0x1e/0x1d: when either list is active, mute it, then put up the
  * confirm message box for the secondary list and restore the list states. */
-s32 fn_802399DC(s32 arg0) {
+s32 confirmEraseData(s32 arg0) {
     s32 flag1D;
     s32 flag1E;
     s32 result;
