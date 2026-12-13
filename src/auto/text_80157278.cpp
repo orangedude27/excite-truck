@@ -4689,7 +4689,7 @@ extern "C" s32 anyChildReportsTrue(ArrayTracker* group) {
 #pragma scheduling on
 
 #pragma scheduling on
-extern "C" void broadcastLogRecordsToTrackers(void *arg0) {
+/* Call each tracker's log-records hook (vtable slot 0x18) on every tracker in the group's array. */ extern "C" void broadcastLogRecordsToTrackers(void *group) {
     /* Calls dispatch() (vtable slot 4) on each entry in the container's
      * array (entries at arg0+0x4, count at arg0+0x8). */
     struct Entry {
@@ -4700,8 +4700,8 @@ extern "C" void broadcastLogRecordsToTrackers(void *arg0) {
         virtual void dispatch();
     };
     int i;
-    for (i = 0; i < *(int *)((char *)arg0 + 0x8); i++) {
-        Entry *entry = *(Entry **)((char *)*(void **)((char *)arg0 + 0x4) + i * 0x4);
+    for (i = 0; i < *(int *)((char *)group + 0x8); i++) {
+        Entry *entry = *(Entry **)((char *)*(void **)((char *)group + 0x4) + i * 0x4);
         entry->dispatch();
     }
 }
