@@ -485,7 +485,7 @@ extern "C" void *memset(void *, int, unsigned int);
 #pragma pop
 extern void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_8029E888(void *, int);
 extern int shallowWaterAreas[];
-void destroyShallowWaterAreas(void) {
+/* Tear down the shallow water areas: destroy (and delete) each stored texture-pattern animation object, then reset the area count to zero. */ void destroyShallowWaterAreas(void) {
     /* Destroy all stored texture-pattern animation pointer objects and clear the count. */
     int *objectSlot = (int *)shallowWaterAreas;
     int index = 0;
