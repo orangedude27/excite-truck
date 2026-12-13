@@ -1282,7 +1282,7 @@ void buildMutablePartObject(void) {
     ((void (*)(void))registerWorldObject)();
 }
 /* Find the mapping-table row whose CarType field matches carType; on a miss, log "world: Can't map CarType %d" and return the terminating (zero) row. */
-void *getCarTypeMapEntry(long carType) {
+/* Return the CarType mapping-table row (tag, carType, value) whose carType key matches; panic with "world: Can't map CarType %d" if the table ends first. */ void *getCarTypeMapEntry(long carType) {
     unsigned char *entry;
     long sentinel;
     entry = sCarTypeMap;
