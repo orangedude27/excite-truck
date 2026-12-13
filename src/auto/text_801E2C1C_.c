@@ -23,7 +23,7 @@ void objectPoolDestroy(void*, unsigned int);
 void fn_80128668(void*);
 extern char lbl_803398D8[];
 extern char lbl_80339904[];
-extern void *lbl_8055EA50;
+extern void *gJointPool;
 extern void *operatorNew(s32, void *);
 extern void objectPoolConstruct(void *, s32, s32);
 void *createModelHandle();
@@ -162,13 +162,13 @@ extern const char sItemNameFormat[3];
 
 #pragma pop
 void initJointPool(void) {
-    /* Allocate and initialize the global "Joint Pool" object and store it in lbl_8055EA50. */
+    /* Allocate and initialize the global "Joint Pool" object and store it in gJointPool. */
     void *jointPool = operatorNew(0x20, lbl_803398D8);
     if (jointPool != 0) {
         ((void (*)(void *, void *, s32, s32))objectPoolConstruct)(jointPool, lbl_803398D8, 0x128, 0x68);
         *(void **)jointPool = lbl_80339904;
     }
-    lbl_8055EA50 = jointPool;
+    gJointPool = jointPool;
 }
 
 #pragma push
@@ -179,10 +179,10 @@ extern "C" void fn_801E2F68(void) {
     public:
         virtual void destroy(int);
     };
-    if (lbl_8055EA50 != 0) {
-        ((Obj*)lbl_8055EA50)->destroy(1);
+    if (gJointPool != 0) {
+        ((Obj*)gJointPool)->destroy(1);
     }
-    lbl_8055EA50 = 0;
+    gJointPool = 0;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -220,7 +220,7 @@ extern char lbl_803398E4[];
   f32 *matrix;
   f32 other;
   f32 one;
-  handle = (s32 *) objectPoolAlloc(lbl_8055EA50);
+  handle = (s32 *) objectPoolAlloc(gJointPool);
   handle[1] = 0;
   handle[0] = -1;
   matrix = (f32 *) (handle + 2);
@@ -303,7 +303,7 @@ void fn_801E323C(s32 *handle) {
     if (resource != -1) {
         MRModel_ReleaseModel(resource);
     }
-    fn_8012A364((s32)lbl_8055EA50, handle);
+    fn_8012A364((s32)gJointPool, handle);
 }
 
 #pragma push
