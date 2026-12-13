@@ -19,7 +19,7 @@ enum IdealResExtType {
                                  * count 8-byte {s16 item; s16 radius; s32 path
                                  * index} records at +0x14 -- byteSwapRoadObjectsExt */
     IDEAL_EXT_MATRIX = 3        /* int size at +0x08, size*size words at +0x0C
-                                 * -- fn_801380DC */
+                                 * -- byteSwapIdealResMatrixExt */
 };
 
 #define IDEAL_RES_EXT_LIST 0x24  /* IdealLineRes: first extension record */
@@ -199,7 +199,7 @@ void byteSwapRoadObjectsExt(void *arg0) {
     }
 }
 
-void fn_801380DC(void *extRecord) {
+void byteSwapIdealResMatrixExt(void *extRecord) {
     /* idealres ext type 3 (square-matrix extension): byte-swap the record in
        place.  The 32-bit side length at +0x8 is swapped first (so the loop
        bound is read in this machine's byte order), then each of the
@@ -237,13 +237,13 @@ void fn_801380DC(void *extRecord) {
 void byteSwapIdealResTimingExt(void *);
 void byteSwapIdealResType1(void *);
 void byteSwapRoadObjectsExt(void *);
-void fn_801380DC(void *);
+void byteSwapIdealResMatrixExt(void *);
 extern char s_idealResUnhandledExtTypeMessage[];
 void Abend_Panic(char *, ...);
 #pragma dont_inline byteSwapIdealResTimingExt
 #pragma dont_inline byteSwapIdealResType1
 #pragma dont_inline byteSwapRoadObjectsExt
-#pragma dont_inline fn_801380DC
+#pragma dont_inline byteSwapIdealResMatrixExt
 void byteSwapIdealResExt(void *arg0) {
     /* Byte-swap the 4-byte type field at the start of an "idealres" record,
        then dispatch to the type-specific endian-fix routine; panic on an
@@ -260,7 +260,7 @@ void byteSwapIdealResExt(void *arg0) {
         case 0: ((void (*)(void *, int))byteSwapIdealResTimingExt)(arg0, type); break;
         case 1: ((void (*)(void *, int))byteSwapIdealResType1)((char *)arg0 + 8, type); break;
         case 2: ((void (*)(void *, int))byteSwapRoadObjectsExt)(arg0, type); break;
-        case 3: ((void (*)(void *, int))fn_801380DC)(arg0, type); break;
+        case 3: ((void (*)(void *, int))byteSwapIdealResMatrixExt)(arg0, type); break;
         default: Abend_Panic(s_idealResUnhandledExtTypeMessage); break;
         }
     }
