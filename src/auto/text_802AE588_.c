@@ -360,17 +360,18 @@ void fn_802AE7C0(void) {
 }
 #pragma scheduling invalid_target
 void initEnvironmentSystems(void) {
-    /* Reset fan-info draw state, refresh visibility masks, and log if it takes too long. */
+    /* Startup: reload the sun/sky direction, build the fan-info visibility masks
+       (logging the task name if they take >500ms), then build the world grids. */
     volatile int startTime;
-    char *volatile name;
+    char *volatile taskName;
     int elapsedMs;
 
     reloadSunDirection();
-    startTime = KERNEL_GetTimeMs(name = s_fanInfoTaskName);
+    startTime = KERNEL_GetTimeMs(taskName = s_fanInfoTaskName);
     initFanInfoVisibilityMasks();
     elapsedMs = KERNEL_GetTimeMs() - startTime;
     if (elapsedMs > 0x1F4)
-        Abend_Log(s_tookMsFormat, name, elapsedMs);
+        Abend_Log(s_tookMsFormat, taskName, elapsedMs);
     initWorldGrids();
 }
 #pragma scheduling on
