@@ -11,7 +11,7 @@ extern const u8 lbl_803462A8[];
 extern const u8 lbl_80346048[];
 extern s32 activeMenuPage;
 extern s32 lbl_8055C440;
-extern f32 lbl_80563BC8;
+extern f32 gUiGroupTimeoutSeconds;
 extern s32 updateUiAnimationClock(s32);
 extern f32 getActiveTimeSeconds(void);
 extern s32 showActiveWindowGroup(s32);
@@ -37,14 +37,14 @@ void fn_80262FCC(void *arg0) {
     hideActiveWindowGroup(0x1D);
 }
 
-/* If the current time is before the stored start time or more than lbl_80563BC8
+/* If the current time is before the stored start time or more than gUiGroupTimeoutSeconds
  * seconds after it, marks this object expired (+0x1C) and signals event 0x1D. */
 void tickTimedUiGroup(void *arg0) {
     f32 temp_f0;
     f32 temp_f1;
     temp_f1 = getActiveTimeSeconds();
     temp_f0 = *(f32 *)((u8 *)arg0 + 0x18);
-    if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > lbl_80563BC8)) {
+    if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > gUiGroupTimeoutSeconds)) {
         *((u8 *)arg0 + 0x1C) = 1;
     }
     if (*((u8 *)arg0 + 0x1C) != 0) {
