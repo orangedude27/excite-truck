@@ -60,7 +60,7 @@ extern "C" float lbl_805645C8;
 extern "C" float lbl_805645E8;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern "C" int fn_8029C190(void*);
+extern "C" int torchFireManEventHandler(void*);
 
   extern "C" int getTrackCount(void);
   extern "C" void drawEffectSlotElements(void*, int);
@@ -2126,7 +2126,7 @@ extern "C" int resetBackfireMan(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" void* getTrackNote(void*, int);
 extern "C" int EventUnInstallHandler(void*);
-extern "C" int fn_8029C190(void*);
+extern "C" int torchFireManEventHandler(void*);
 extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void*, int);
 extern "C" int fn_8029BFF8(void*);
 extern const char* sBffaceTexName;
@@ -2456,7 +2456,7 @@ extern "C" void fn_8029B824(void *arg0)
 }
 
 extern "C" void createTorchFireEffect(void *);
-extern "C" int fn_8029C190(void*);
+extern "C" int torchFireManEventHandler(void*);
 extern "C" int Event_RegisterHandler(void*, int);
 
 /* Destroy the BackfireMan object: unregister the per-frame backfire callback,
@@ -2607,17 +2607,17 @@ done:
 #pragma scheduling off
 extern "C" int fn_8029BD14(int object) {
     /* Construct a TorchFireMan: build the "torch fire" effect it owns, register
-       fn_8029C190 as the event-9 callback, and return the object. */
+       torchFireManEventHandler as the event-9 callback, and return the object. */
     createTorchFireEffect((void*)object);
-    Event_RegisterHandler((void*)fn_8029C190, 9);
+    Event_RegisterHandler((void*)torchFireManEventHandler, 9);
     return object;
 }
 #pragma scheduling reset
 extern "C" void* destroyTorchFireMan(void* object, int deletingFlag) {
-    /* Destructor-like cleanup: unregister callback fn_8029C190, destroy the owned
+    /* Destructor-like cleanup: unregister callback torchFireManEventHandler, destroy the owned
        child object at offset 0, and optionally free this object. */
     if (object != 0) {
-        EventUnInstallHandler((void*)fn_8029C190);
+        EventUnInstallHandler((void*)torchFireManEventHandler);
         destroyEffect(*(void**)object);
         if (deletingFlag > 0) fn_80128668(object);
     }
@@ -2626,7 +2626,7 @@ extern "C" void* destroyTorchFireMan(void* object, int deletingFlag) {
 
 extern "C" void createTorchFireEffect(void *);
 extern "C" int Event_RegisterHandler(void*, int);
-extern "C" int fn_8029C190(void*);
+extern "C" int torchFireManEventHandler(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int clearExhaustTorchMan(void*);
@@ -2639,7 +2639,7 @@ extern "C" void clearTorchFireCount(void *torchFireMan) {
 extern "C" void spawnMiscEffect(void*, float*);
 extern "C" void createTorchFireEffect(void *);
 extern "C" int Event_RegisterHandler(void*, int);
-extern "C" int fn_8029C190(void*);
+extern "C" int torchFireManEventHandler(void*);
 extern "C" void* getNoteTrack(int);
 extern "C" int getTrackCount(void);
 extern "C" int clearExhaustTorchMan(void*);
@@ -2859,7 +2859,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
     }
 }
 #pragma pop
-int fn_8029C190(void* entry) {
+int torchFireManEventHandler(void* entry) {
     // Add or update a 0x14-byte record (keyed by entry+0xC) in the UI state table
     // gTorchFireMan via fn_8029BE54, then report that record size to the caller.
     fn_8029BE54(gTorchFireMan, entry);
