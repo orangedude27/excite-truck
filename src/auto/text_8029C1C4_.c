@@ -72,7 +72,7 @@ extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern int isPointInViewVolumeNoStatus(void *);
 
-void fn_8029C1C4(void) {
+void initWaterSubsystems(void) {
     /* Reset per-frame water state, run water subsystem updates, and register the
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
@@ -193,7 +193,7 @@ typedef struct NearObject {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-/* Per-frame water callback: fn_8029C1C4 registers it with registerCarCallback and
+/* Per-frame water callback: initWaterSubsystems registers it with registerCarCallback and
    fn_802887EC runs it over the sorted list of objects near the players
        (records = the NearObject array, recordCount = its count).  Every object that is
    close enough (distance < 2500.0), moving fast enough (speed at +0x50 > 2.5)
