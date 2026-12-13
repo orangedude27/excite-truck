@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8000A7A8(void);
 extern void checkWeatherMatch(void) DECOMP_DONT_INLINE;
-extern void fn_8000A808(void);
+extern void releaseTrackEffectResources(void);
 extern void fn_80128668(void*);
 extern void fn_80009DC8(void*);
 extern char *findCarDefById(s32);
@@ -323,8 +323,8 @@ void queueTrackEffectResources(void* arg0) {
 
 void fn_8000AAE0(void* arg0) {
     /* Tail-call thunk: leave the track, releasing the effect sets that queueTrackEffectResources's
-     * load pass queued (fn_8000A808 does the work; the object pointer is unused). */
-    fn_8000A808();
+     * load pass queued (releaseTrackEffectResources does the work; the object pointer is unused). */
+    releaseTrackEffectResources();
 }
 
 #pragma push
@@ -409,7 +409,7 @@ void fn_8000A7A8(void) {
 
 // Leaves a track: shuts the ground down and releases the three track effect
 // sets whose names loadTrackResources built in the block at gTrackEffectNames.
-void fn_8000A808(void) {
+void releaseTrackEffectResources(void) {
     /* shutdownGround frees the ground heightmap block lbl_80446F08 and clears the
      * ground update callback; releaseResourceSet releases one effect set by name and
      * frees its resource once nothing uses it any more. */
