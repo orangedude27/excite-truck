@@ -77,7 +77,7 @@ extern void fn_802C1A08(void);
 extern void *sShutdownHook;
 extern float lbl_80562DBC;
 extern float sLastFrameTime;
-extern float lbl_8055EB14;
+extern float sDeltaTimeSeconds;
 /* Object allocator: allocate `size` bytes of the pool named by `name`. */
 extern void *operatorNew(int size, void *name);
 /* Constructor of a wheel object ("wheel" pool, 0x84 bytes): base init, install
@@ -377,8 +377,8 @@ float getGameTimeSeconds(void) {
 }
 
 /* Returns the current frame's delta time in seconds (fw::Frame::getFrameTime / getDeltaTime),
-   held in lbl_8055EB14 and refreshed each frame by updateFrameData. */
-float readFrameTime(void) { extern float lbl_8055EB14; return lbl_8055EB14; }
+   held in sDeltaTimeSeconds and refreshed each frame by updateFrameData. */
+float readFrameTime(void) { extern float sDeltaTimeSeconds; return sDeltaTimeSeconds; }
 
 /* Constant getter in the frame/player code: always returns -1 (the "none" sentinel). */
 long fn_801E7E2C(void) {
@@ -439,7 +439,7 @@ void updateFrameData(void) {
     if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
     h = (float)(double)g;
     if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
-    lbl_8055EB14 = h;
+    sDeltaTimeSeconds = h;
     temp2 = (float *)obj;
     sLastFrameTime = *temp2;
     lbl_8055EB04 = temp2;
@@ -1205,7 +1205,7 @@ void resetFrameSubsystems(void) {
     fn_80287914(); activateStageAnimations(); fn_802C1A08();
     memset(sSlotConfigIdCache, 0, 0x10);
     sLastFrameTime = lbl_80562DBC;
-    lbl_8055EB14 = lbl_80562DBC;
+    sDeltaTimeSeconds = lbl_80562DBC;
 }
 /* Creation record of a wheel object ('WHLP'): header plus eight wheel
  * parameters. initWorldObject has fn_80176948 copy `size` bytes of it into the
