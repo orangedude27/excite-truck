@@ -2081,7 +2081,7 @@ extern "C" void *constructDynamicTextWidget(void *widget, s32 x, s32 y, const ch
     return widget;
 }
 extern "C" int strcmp(const char *, const char *);
-extern "C" void fn_8021B32C(void *widget) {
+extern "C" void refreshWatchedTextWidget(void *widget) {
     /* Refresh a dynamic text label: if the watched string changed, copy it into the cache, recompute bounds, and mark dirty when active. */
     s32 textPtr;
     updateWidgetBindings(widget);
