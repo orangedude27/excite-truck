@@ -253,7 +253,7 @@ void initGameSubsystems(s32 initOptions) {
 #pragma pop
 /* Shut down all game subsystems in order during world teardown. */ void shutdownGameSubsystems(void) {
     /* Shut down all game subsystems in order during teardown (counterpart to the init sequences
-       in fn_80287914/fn_8028797C). */
+       in fn_80287914/startupGameSubsystems). */
     shutdownStuntCarEffects();
     fn_8029F0D0();
     fn_802A7C24();
@@ -373,7 +373,7 @@ void fn_80287978(void) {
 }
 
 /* Initializes game subsystems in order (counterpart to the shutdown sequence in shutdownGameSubsystems). */
-void fn_8028797C(void) {
+void startupGameSubsystems(void) {
     CarSnapshotPool_rebuild(); updateModelGroupMovement(); updateRaceEffectSubsystems(); fn_80288A20(); fn_802A1794();
     updateEffectSystems(); fn_8028CF64(); fn_80297980(); fn_80294CC4(); WaterPool_StepAll();
     updateEffectRecords(); fn_80292698(); fn_802A0B50(); fn_802A4C60(); readFrameTime();
@@ -884,7 +884,7 @@ void fn_802882A0(void) {
 #pragma pop
 
 /* No-op subsystem initializer: called last in the global init sequence
- * (fn_8028797C); this build leaves it empty. */
+ * (startupGameSubsystems); this build leaves it empty. */
 void fn_802885C0(void) {}
 
 #pragma push

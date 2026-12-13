@@ -400,7 +400,7 @@ long getGameStateSub(void) {
 extern void *waitForPhysicsInit(void);
 extern void fn_80176BA8(void);
 extern void fn_80287974(void);
-extern void fn_8028797C(void);
+extern void startupGameSubsystems(void);
 extern void fn_801EA400(void);
 extern void EventRunScript(void *);
 extern void updateStageDistanceAnims(void);
@@ -477,7 +477,7 @@ void updateFrameData(void) {
         fn_801EA9DC(i, (char *)lbl_8055EB04 + j + 0x3a0);
     fn_80176BA8();
     fn_80287974();
-    fn_8028797C();
+    startupGameSubsystems();
     fn_801EA400();
     EventRunScript((char *)obj + 0xee0);
     EventRunScript((char *)obj + 0x1ee4);

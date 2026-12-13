@@ -154,7 +154,7 @@ void fn_80294CC0(void) {
 }
 
 /* No-op subsystem-init hook called from the secondary startup sequence
- * (fn_8028797C). */
+ * (startupGameSubsystems). */
 void fn_80294CC4(void) {
 
 }
