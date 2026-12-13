@@ -949,7 +949,7 @@ extern int fn_80128668();
 void shutdownStatSaveSystem(void) {
     /* fn_80128668 is C++ operator delete (MemFreeRing(object, 3)); the symbol is used by
      * 265 units, so it can't be renamed project-wide yet. */
-#define operatorDelete fn_80128668
+
     StatSlot **slotCursor;
     s32 slotIndex;
 
