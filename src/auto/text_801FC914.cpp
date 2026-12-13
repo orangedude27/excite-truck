@@ -256,7 +256,7 @@ extern "C" void advanceActiveDrone(void* drone, float dt) {
 }
 #pragma dont_inline reset
 
-extern "C" void fn_801FCAC0(void* object) {
+extern "C" void drawActiveDrone(void* object) {
     /* For an active path drone (state pointer at +4), submit the model handle at
      * +8 for drawing with the embedded transform matrix at +0xC. */
     if (*(void**)((char*)object + 4) != 0) {
@@ -1872,7 +1872,7 @@ extern "C" void updateDronePools(void* table, float dt) {
 
 extern "C" void drawDronePoolObjects(void*, void*);
 extern "C" void advanceActiveDrone(void*, float);
-void fn_801FCAC0(void*);
+void drawActiveDrone(void*);
 void drawDronePoolTable(void* container) {
     void* entry;
     int index;
@@ -1952,13 +1952,13 @@ check:
 
 #pragma dont_inline on
 extern "C" void drawDronePoolObjects(void* arg0, void* arg1) {
-    /* For each pointer in the list at arg1+0x50 (count at arg1+0x94), invoke fn_801FCAC0. */
+    /* For each pointer in the list at arg1+0x50 (count at arg1+0x94), invoke drawActiveDrone. */
     void* entry;
     int index;
     index = 0;
     entry = arg1;
     while (index < *(int*)((char*)arg1 + 0x94)) {
-        fn_801FCAC0(*(void**)((char*)entry + 0x50));
+        drawActiveDrone(*(void**)((char*)entry + 0x50));
         entry = (char*)entry + 4;
         index++;
     }
