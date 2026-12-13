@@ -660,7 +660,7 @@ void fn_801B5364(int eventCode, int handler) {
 #pragma push
 #pragma scheduling invalid_target
 /* Remove a physics replay event handler by handle; panics if the handle is not registered. */
-void uninstallReplayEventHandler(int handler) {
+/* Clears the given handler's slot in the replay command block's 16-entry table; panics if the handle is not registered. */ void uninstallReplayEventHandler(int handler) {
     unsigned int *entry;
     int i;
 
