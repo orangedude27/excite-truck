@@ -9,7 +9,7 @@ static u32 SavedRegionStart;
 /* Disable interrupts, pin the MEM1 arena to the reserved 0x81280000-0x812F0000
  * range, and hand restartCode (flagged with 0x80000000) and a DOL at dolOffset
  * to __OSBootDol. argvDummy supplies an empty argv list. */
-void bootDolFromOffset(u32 restartCode, u32 dolOffset) {
+/* Disables interrupts, pins the MEM1 arena to 0x81280000-0x812F0000, and boots the DOL at dolOffset via __OSBootDol with restartCode | 0x80000000 and empty argv. */ void bootDolFromOffset(u32 restartCode, u32 dolOffset) {
     u32 argvDummy;
 
     OSDisableInterrupts();
