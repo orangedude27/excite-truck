@@ -7,7 +7,7 @@
 extern f32 sCurrentGameTime;
 extern f32 lbl_80560470;
 extern f32 lbl_80560474;
-extern f32 lbl_80560490;
+extern f32 gOverheatNotStartedTime;
 
 extern "C" s32 fn_80128668(void);
 extern void* hudOverlays[];
@@ -497,13 +497,13 @@ extern "C" s32 fn_8001E26C(s32 object, s32 deleteFlag) {
 }
 #pragma pop
 extern "C" f32 getSinePulse(s32);
-extern f32 lbl_80560490;
+extern f32 gOverheatNotStartedTime;
 #pragma scheduling off
 /* Initializes eight 3-float overlay slots (indices 1-24) to (sentinel, zero, zero). */
 extern "C" void resetOverheatOverlaySlots(void* overlay) {
     f32 zeroValue;
     f32 sentinelValue;
-    sentinelValue = lbl_80560490;
+    sentinelValue = gOverheatNotStartedTime;
     zeroValue = lbl_80560474;
     ((f32*)overlay)[1] = sentinelValue;
     ((f32*)overlay)[2] = zeroValue;
@@ -676,7 +676,7 @@ done:
     *(s32 *)((u8 *)slot + playerIndex * 4 + 4) = value;
 }
 extern "C" void fn_8001E964(void* object) {
-    #define INVALID_VALUE lbl_80560490 /* -999.0f */
+    #define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Reset the two float fields at +0x2C and +0x34 to the invalid sentinel. */
     f32 value = INVALID_VALUE;
     *(f32*)((u8*)object + 0x34) = value;
@@ -860,7 +860,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
 }
 #pragma scheduling invalid_target
 extern "C" void fn_8001ED2C(void* arg0) {
-#define INVALID_VALUE lbl_80560490 /* -999.0f */
+#define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Initialize eight (int, float) pairs at offsets 0x04..0x40 to (0, -999.0f). */
     f32 value = INVALID_VALUE;
     *(s32*)((u8*)arg0 + 0x04) = 0;
