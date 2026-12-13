@@ -478,7 +478,6 @@ void fn_802B111C(void *object) {
     ((int *)object)[2] = 0;
 }
 #pragma scheduling on
-__declspec(section ".data") extern void *gMaterialEntryList;
 #pragma use_lmw_stmw off
 /* Find an entry in gMaterialEntryList by case-insensitively matching name against its field at 0xa3c. */
 /* Finds the material entry whose name (+0xA3C) matches entryName case-insensitively, scanning the global gMaterialEntryList pool; returns 0 when there is no match. */ void *findMaterialEntryByName(const char *entryName) {
