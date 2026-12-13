@@ -5522,7 +5522,7 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
 }
 #pragma fp_contract on
 #pragma scheduling invalid_target
-extern "C" f32 getMaxBasisVectorLength(s32 self) {
+/* Return the length of the larger of the two basis vectors at offsets 0x30 and 0x24. */ extern "C" f32 getMaxBasisVectorLength(s32 self) {
     /* Return the length of the larger of the two basis vectors at offsets 0x30 and 0x24. */
     f32 sqLen1 = PSVECDotProduct((Vec *)(self + 0x30), (Vec *)(self + 0x30));
     f32 sqLen2 = PSVECDotProduct((Vec *)(self + 0x24), (Vec *)(self + 0x24));
