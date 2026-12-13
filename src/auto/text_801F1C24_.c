@@ -2192,7 +2192,7 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
 extern int isObjectFacingAwayFromCamera(int);
 extern int MlistClearObjectFlag(int, int);
 extern int MlistIsObjectFlagged(int, int);
-void fn_801F4C34(void *entryPtr, int drawContext) {
+void clearDrawFlagIfFacingCamera(void *entryPtr, int drawContext) {
     /* Clear an object's per-object draw flag when it is no longer facing the camera. */
     int *entry = (int *)entryPtr;
     if (MlistIsObjectFlagged(drawContext, entry[2]) != 0 && isObjectFacingAwayFromCamera(entry[1]) == 0) {
