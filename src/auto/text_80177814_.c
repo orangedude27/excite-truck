@@ -1286,7 +1286,7 @@ extern int fn_801787B4(void *);
 extern void fn_80177F40(void);
 extern long lbl_80430850[];
 #pragma cplusplus on
-extern "C" void fn_80179140(void) {
+extern "C" void runPostRaceObjectUpdates(void) {
     /* Post-race physics step (flagged by sPostRacePhysicsPending, cleared by stepPhysicsStateMachine):
      * run each registered object's vtable+0x14 hook. */
     class Element {
@@ -1309,7 +1309,7 @@ extern "C" void fn_80179140(void) {
 #pragma cplusplus off
 
 /* No-op hook of the scene/system manager, placed between the object-table
- * update fn_80179140 and the global shutdown globalShutdown.  It compiles to a
+ * update runPostRaceObjectUpdates and the global shutdown globalShutdown.  It compiles to a
  * bare blr and no caller has shown up in the decompiled code yet. */
 void fn_801791A4(void) {
 

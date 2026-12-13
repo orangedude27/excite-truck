@@ -73,7 +73,7 @@ extern void fn_80178DD4(void);
 extern void fn_8017952C(void);
 extern void fn_80179110(void);
 extern void globalShutdown(void);
-extern void fn_80179140(void);
+extern void runPostRaceObjectUpdates(void);
 extern void fn_801B235C(void);
 void stepPhysicsStateMachine(void);
 void Abend_Panic(const char *, ...);
@@ -881,7 +881,7 @@ check_flags:
         lbl_8055E3D4 = 0;
     }
     if (sPostRacePhysicsPending != 0) {
-        fn_80179140();
+        runPostRaceObjectUpdates();
         sPostRacePhysicsPending = 0;
     }
 }
