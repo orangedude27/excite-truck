@@ -348,7 +348,7 @@ void fn_80177F40(void)
   extern int lbl_8055A300;
   extern long gFrameCount;
   extern float sCurrentGameTime;
-  extern int lbl_8055E488;
+  extern int gExtImpTabCount;
   extern float lbl_80561B50;
   extern float lbl_80561B54;
   extern float lbl_80561B58;
@@ -461,7 +461,7 @@ void fn_80177F40(void)
       __repair_phase_i++;
     }
 
-    lbl_8055E488 = 0;
+    gExtImpTabCount = 0;
     fn_801E1E64();
   }
   else
