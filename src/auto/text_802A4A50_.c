@@ -80,7 +80,7 @@ s32 fn_802A6A44(s32 *);
 void initSnowEmitter();
 void fn_802A59E0(void);
 extern s32 mistItemTable[];
-extern s32 lbl_8055F890;
+extern s32 mistItemCount;
 void scatterWeatherParticles(s32);
 extern s32 weatherParticleEffect, snowModelInstance, snowQuadTexture;
 extern u8 lbl_80349BF0[], lbl_8055CBC8;
@@ -691,7 +691,7 @@ extern char lbl_8055CBF0;
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" s32 collectMistChildItems(void) {
-    /* Collect "spar" child items from each list: allocate/init an entry per match and append its handle to mistItemTable, tracking count in lbl_8055F890. */
+    /* Collect "spar" child items from each list: allocate/init an entry per match and append its handle to mistItemTable, tracking count in mistItemCount. */
     struct Item {
         virtual const char *name();
         virtual void *child(s32);
@@ -704,7 +704,7 @@ extern "C" s32 collectMistChildItems(void) {
     s32 mistItem;
     s32 itemCount;
 
-    lbl_8055F890 = 0;
+    mistItemCount = 0;
     if (getRecordEntryCount() > 1) {
         goto done;
     }
@@ -719,9 +719,9 @@ extern "C" s32 collectMistChildItems(void) {
                 if (mistItem != 0) {
                     mistItem = initMistItemFromObject(mistItem, childItem);
                 }
-                itemCount = lbl_8055F890;
+                itemCount = mistItemCount;
                 handleTable[itemCount] = mistItem;
-                lbl_8055F890 = itemCount + 1;
+                mistItemCount = itemCount + 1;
             }
             childIndex++;
         }
@@ -744,12 +744,12 @@ loop:
     objectSlot++;
     index++;
 check:
-    if (index < lbl_8055F890) goto loop;
-    lbl_8055F890 = 0;
+    if (index < mistItemCount) goto loop;
+    mistItemCount = 0;
 }
 
 void fn_802A59E0(void) {
-    /* Call scatterWeatherParticles for each registered object handle in mistItemTable (count lbl_8055F890). */
+    /* Call scatterWeatherParticles for each registered object handle in mistItemTable (count mistItemCount). */
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
@@ -758,11 +758,11 @@ loop:
     objectSlot++;
     index++;
 check:
-    if (index < lbl_8055F890) goto loop;
+    if (index < mistItemCount) goto loop;
 }
 
 void fn_802A775C(void *);
-/* Calls fn_802A775C for each registered "spar" object handle in mistItemTable (count lbl_8055F890). */
+/* Calls fn_802A775C for each registered "spar" object handle in mistItemTable (count mistItemCount). */
 void fn_802A5A38(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
@@ -772,12 +772,12 @@ loop:
     objectSlot++;
     index++;
 check:
-    if (index < lbl_8055F890) goto loop;
+    if (index < mistItemCount) goto loop;
 }
 
 void fn_802A5A90(void);
 s32 drawSnowQuadBillboards(s32);
-/* Calls drawSnowQuadBillboards for each registered "spar" object handle in mistItemTable (count lbl_8055F890). */
+/* Calls drawSnowQuadBillboards for each registered "spar" object handle in mistItemTable (count mistItemCount). */
 void fn_802A5A90(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
@@ -787,7 +787,7 @@ loop:
     objectSlot++;
     index++;
 check:
-    if (index < lbl_8055F890) goto loop;
+    if (index < mistItemCount) goto loop;
 }
 
 #pragma scheduling on
@@ -807,7 +807,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     return arg0;
 }
 extern s32 mistItemTable[];
-extern s32 lbl_8055F890;
+extern s32 mistItemCount;
 #pragma push
 #pragma scheduling 604
 s32 destroySnowSystem(s32 arg0, s32 arg1)
