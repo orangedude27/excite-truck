@@ -330,12 +330,12 @@ void fn_8000AAE0(void* arg0) {
 #pragma push
 #pragma scheduling invalid_target
 /* Call releaseCarEffectSet for each 0x78-byte entry in the container (count at +0x3E0). */
-void releaseTrackCarEffectSets(void* arg0) {
-    s8* p = (s8*)arg0 + 0x64;
+/* Release each track entry's car effect set: 0x78-byte entries at +0x64, count at +0x3E0. */ void releaseTrackCarEffectSets(void* track) {
+    s8* entry = (s8*)track + 0x64;
     s32 i;
-    for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
-        releaseCarEffectSet(p);
-        p += 0x78;
+    for (i = 0; i < ((s32*)track)[0x3E0 / 4]; i++) {
+        releaseCarEffectSet(entry);
+        entry += 0x78;
     }
 }
 #pragma pop
