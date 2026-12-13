@@ -1004,7 +1004,7 @@ extern "C" void dispatchChallengeSubTask(s32 action, s32 index, s32 value) {
         virtual void m18();
         virtual void m1C();
         virtual void m20();  /* resetTutorialLevel: reset */
-        virtual s32 isOver();  /* fn_80162FE8: over, and its finish delay past */
+        virtual s32 isOver();  /* isChallengeOver: over, and its finish delay past */
         virtual void m28();
         virtual void m2C();
         virtual void m30();
@@ -2057,7 +2057,7 @@ done:
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" s32 fn_80162FE8(const void *subTask) {
+extern "C" s32 isChallengeOver(const void *subTask) {
     /* A cleared challenge draws results once its finish-delay timer passes:
      * isCompleted() (vtable+0x28) is the cleared flag, +0x5B4 counts up each
      * frame and is compared with the +0x5B8 delay threshold; otherwise the
