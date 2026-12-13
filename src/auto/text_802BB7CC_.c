@@ -108,7 +108,7 @@ extern int saveSimpleTga(int, void *);
 extern char *strchr(const char *, int);
 extern char lbl_8055CF18;
 #pragma scheduling off
-int fn_802BBA08(void *arg0, int arg1) {
+int dumpMatMapLayers(void *arg0, int arg1) {
 #pragma scheduling invalid_target
     struct Image {
         int width;
@@ -340,7 +340,7 @@ extern char kFmtAtCoordSum[];
 extern int fn_80128690(void);
 extern void fn_80128684(void);
 extern void fn_80128678(void);
-extern int fn_802BBA08(void *, int);
+extern int dumpMatMapLayers(void *, int);
 extern int lbl_8055CF20;
 extern int lbl_8055CF28;
 #pragma push
@@ -355,8 +355,8 @@ void setupMaterialMapImages(void) {
     isEnabled = (unsigned char)savedState;
     if (isEnabled == 0)
         fn_80128684();
-    fn_802BBA08(&lbl_8055CF20, 0);
-    fn_802BBA08(&lbl_8055CF28, 3);
+    dumpMatMapLayers(&lbl_8055CF20, 0);
+    dumpMatMapLayers(&lbl_8055CF28, 3);
     isEnabled = (unsigned char)savedState;
     if (isEnabled == 0)
         fn_80128678();
