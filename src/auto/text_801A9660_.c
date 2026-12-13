@@ -1406,7 +1406,7 @@ void *createDynamicObstacle(void) {
     return obj;
 }
 
-void *fn_801AC2C8(void *object, int deleteFlag) {
+void *destroyObstacle(void *object, int deleteFlag) {
     /* Deleting-destructor-like helper: clears global state, runs cleanup on the object if present, frees when deleteFlag > 0, and returns the object. */
     if (object != 0) {
         lbl_8055E5E4 = 0;
