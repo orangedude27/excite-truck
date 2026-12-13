@@ -189,7 +189,7 @@ void forgetArt(unsigned int artSet) {
 }
 
 /* Find a linked list node by case-insensitive name and return its stored pointer, or 0 if not found. */
-void *findArtSetByName(const char *name) {
+/* Return the tracked art set whose name matches (case-insensitively), or 0 when no entry of the sArtList chain matches. */ void *findArtSetByName(const char *name) {
     void *node = sArtList;
     while (node != 0 && stricmp(name, *(const char **)node) != 0)
         node = *(void **)((char *)node + 4);
