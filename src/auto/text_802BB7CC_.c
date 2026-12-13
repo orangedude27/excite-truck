@@ -243,7 +243,7 @@ void loadMatMapLayers(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma inline_depth(0)
-void releaseMatMapLayerTextures(void) {
+/* Release up to 6 tracked material-map layer texture handles and clear their flags in sMatMapLayerTextures. */ void releaseMatMapLayerTextures(void) {
     /* Release up to 6 tracked resource handles in sMatMapLayerHandles and clear their corresponding flags in sMatMapLayerTextures. */
     extern int sMatMapLayerHandles[];
     extern int sMatMapLayerTextures[];
