@@ -820,7 +820,7 @@ int getOrdinalText(int value) {
 /* Format an ordinal ("21st", "3rd", ...) into buffer: "%d%s" of the number and
    the localized ordinal suffix getOrdinalText gives for it.  That function's
    strings carry the digit first ("21st"), so +1 skips down to the suffix. */
-void fn_801310B4(char *buffer, int bufferSize, int number) {
+void formatOrdinalText(char *buffer, int bufferSize, int number) {
 #define ordinalFormat (&lbl_80559AF8)
     char *suffix = (char *)getOrdinalText(number);
     boundedSprintf(buffer, bufferSize, ordinalFormat, number, suffix + 1);
