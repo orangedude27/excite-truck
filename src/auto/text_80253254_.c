@@ -1790,7 +1790,7 @@ struct CarUIModelRec {
     u8 tinted;             /* 0x118: draw in the level's colour and scale */
     u8 pad119[3];          /* 0x119 */
     float level;           /* 0x11C: grows with time; drives that scale/colour */
-    s32 mode;              /* 0x120: 0 = to the screen, 1 = fn_802569DC path */
+    s32 mode;              /* 0x120: 0 = to the screen, 1 = drawCarPreviewMode1 path */
 };
 
 /* The 0x78-byte view setup getUiCameraView copies out of the camera table
@@ -1976,7 +1976,7 @@ void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802569DC(void *arg0, int arg1, float scale) {
+void drawCarPreviewMode1(void *arg0, int arg1, float scale) {
     struct Matrix {
         struct { float m[9]; } rot;
         struct { float v[3]; } pos;
@@ -2113,7 +2113,7 @@ extern void buildCameraBasis(void *);         /* camera-relative orthonormal bas
 extern void fn_802C7730(void *);
 extern void fn_802ABE58(void *, float *, s32 *, float); /* level -> scale + colour */
 extern void fn_80253CA4(void *, void *, float *, void *); /* the four wheels */
-extern void fn_802569DC(void *, s32, float);
+extern void drawCarPreviewMode1(void *, s32, float);
 extern void MRModel_SetInstanceTransform(s32, void *);    /* set a model's transform */
 extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32); /* set a model's transform */
 extern void fn_802AEB3C(void *);
@@ -2175,7 +2175,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 
     if (model->mode == 1) {
         scale = *(float *)(frame + 0x4);
-        fn_802569DC(model, *(s32 *)frame, scale);
+        drawCarPreviewMode1(model, *(s32 *)frame, scale);
     }
 
     if (model->modelIndex != -1) {
