@@ -12,7 +12,7 @@ typedef struct { s32 a, b, c; u8 d, e, f, g; Tail8023C210 t; } Src8023C210;
 extern s32 getCarDef(s32);
 extern s32 getInputNibble(void);
 extern s32 initLeagueEntry(s32, s32);
-extern void fn_80137C80(s32);
+extern void resetDriverSlot(s32);
 extern void setBaseEntryCount(s32);
 
 extern void MRoll_Reset(void);
@@ -292,18 +292,18 @@ extern u8 lbl_8055F291;
             setIdentSlotName(getIdentSlotName(), 0);
             applyDriverSelection(0, driverId, vehicleParam, trackParam);
             MSingle_DoEvent(cupIndex, eventIndex, (s32)resultBuffer, mirrorMode, resetFlag);
-            fn_80137C80(0);
+            resetDriverSlot(0);
         }
     }
 }
 #pragma opt_propagation reset
 extern int fn_80137C74(void);
-/* Call fn_80137C80 for each index from 0 up to (but not including) fn_80137C74(), then call setBaseEntryCount(1). */
+/* Call resetDriverSlot for each index from 0 up to (but not including) fn_80137C74(), then call setBaseEntryCount(1). */
 void fn_8023BDEC(void) {
     int index = 0;
     goto check;
 body:
-    fn_80137C80(index);
+    resetDriverSlot(index);
     index++;
 check:
     if (index < fn_80137C74()) goto body;
@@ -545,7 +545,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
     {
         s32 i;
         for (i = 0; i < channelCount; i++) {
-            fn_80137C80(i);
+            resetDriverSlot(i);
         }
     }
 }

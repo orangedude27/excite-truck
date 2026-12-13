@@ -190,7 +190,7 @@ void fn_80137C7C(void) {
  * through in r3, to reset base-table driver slot `index` to a fresh default
  * "Player-(index+1)" record: zeroed, id cleared to -1000, name/bounds set, and the
  * two lookup bytes cleared. Callers reset each player slot before binding a real driver. */
-void fn_80137C80(int index) {
+void resetDriverSlot(int index) {
     resetPlayerDriver();
 }
 
