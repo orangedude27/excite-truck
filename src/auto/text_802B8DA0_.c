@@ -1028,7 +1028,7 @@ void fn_802BA004(void) {
 #pragma cplusplus on
 extern "C" int KERNEL_GetTimeMs(void *);
 extern "C" void constructPathFollower(void *);
-extern "C" void fn_80135D60(void *, void *);
+extern "C" void setPathFollowerResource(void *, void *);
 extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void *acquireRoadRecord(int);
 extern "C" void *fn_80138B4C(void *, void *);
@@ -1045,7 +1045,7 @@ extern "C" char lbl_8034A064[];
 extern "C" double lbl_80564CD0;
 extern "C" float lbl_80564CCC, lbl_80564CC4, lbl_80564CD8;
 extern void constructPathFollower(void *);
-extern void fn_80135D60(void *, void *);
+extern void setPathFollowerResource(void *, void *);
 extern void *getSceneCallbackSingleton(void);
 extern void *acquireRoadRecord(int);
 extern void *fn_80138B4C(void *, void *);
@@ -1179,7 +1179,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
         arg0 = ((Dummy *)getSceneCallbackSingleton())->v1(0);
     }
     Follower follower;
-    fn_80135D60(&follower, arg0);
+    setPathFollowerResource(&follower, arg0);
 
     RoadObj *record;
     RoadEntry *entry;

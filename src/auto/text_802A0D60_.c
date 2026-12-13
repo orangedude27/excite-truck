@@ -209,7 +209,7 @@ void fn_802A1584(void) {
 #pragma scheduling on
 extern void *getSceneCallbackSingleton(void);
 extern void constructPathFollower(void *);
-extern s32 fn_80135D60(void *, s32);
+extern s32 setPathFollowerResource(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
 extern void *fn_802A1040(void *, void *, void *);
 extern void fn_8013530C(void *, s32);
@@ -267,7 +267,7 @@ extern "C" inline void *fn_802A1120_getSecond(void) {
     outNormal[1] = *(float *)((char *)plane + 0xC);
     constructPathFollower(tracker);
     node = ((ResourceManager *)getSceneCallbackSingleton())->getStartNode(0);
-    fn_80135D60(tracker, (s32)node);
+    setPathFollowerResource(tracker, (s32)node);
     projection.node = 0;
     projection.max = 0x2710;
     projection.fraction = kSegStart;

@@ -88,7 +88,7 @@ typedef struct WorldVec {
     /* 0x08 */ float z;
 } WorldVec;
 
-s32 fn_80135D60(Unk_80135278 *, s32);
+s32 setPathFollowerResource(Unk_80135278 *, s32);
 void fn_80135390(Unk_80135278 *);
 void fn_801355C0(void *, s32, s32, void *, s32);
 s32 fn_801357A4();
@@ -584,7 +584,7 @@ void samplePathAhead(PathSample *sample, void *follower, float distance) {
  * current one, reset the follower state, store the new resource, and report whether
  * a resource was selected (0 -> cleared/success, nonzero -> selected). If unchanged,
  * return 2 to indicate no update was needed. */
-s32 fn_80135D60(Unk_80135278 *follower, s32 resourceId) {
+s32 setPathFollowerResource(Unk_80135278 *follower, s32 resourceId) {
     if ((unsigned long)resourceId != (unsigned long)follower->unk_2c) {
         fn_80135354(follower);
         follower->unk_2c = resourceId;
@@ -658,7 +658,7 @@ void fn_80135EA8(void *entry, s32 baseCount, s32 extraCount) {
 /* Applies a resource to the follower; on success (res == 1) resets progress/counter fields and, if a path table is set, loads the initial step count from the resource (+0x18 >> 16). */
 s32 fn_80135EF0(void *arg0, s32 resourceId) {
     Unk_80135278 *follower = (Unk_80135278 *)arg0;
-    s32 res = fn_80135D60(follower, resourceId);
+    s32 res = setPathFollowerResource(follower, resourceId);
     if (res == 1) {
         follower->unk_34 = 0;
         follower->unk_5c = 0;

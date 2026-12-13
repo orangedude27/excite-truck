@@ -766,7 +766,7 @@ void fn_8001B450(int index) {
 }
 
 extern void constructPathFollower(void *);
-extern int fn_80135D60(void *, int);
+extern int setPathFollowerResource(void *, int);
 extern void fn_8013530C(void *, int);
 extern void beginDrawListPass(int);
 extern void fn_802C8E00(int, int, float, float, float, float, float);
@@ -787,7 +787,7 @@ void drawTrackMarkerPath(int arg0, float farg0) {
     void *node;
     void *head;
     constructPathFollower(sp20);
-    if (fn_80135D60(sp20, arg0) == 0) {
+    if (setPathFollowerResource(sp20, arg0) == 0) {
         fn_8013530C(sp20, -1);
         return;
     }

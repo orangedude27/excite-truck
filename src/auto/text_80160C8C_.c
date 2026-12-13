@@ -3112,7 +3112,7 @@ struct Mgr_648 {
 extern void *constructPathFollower(void *);
 extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
-extern s32 fn_80135D60(void *, s32);
+extern s32 setPathFollowerResource(void *, s32);
 extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
@@ -3124,7 +3124,7 @@ extern float lbl_8056186C;
 extern void *constructPathFollower(void *);
 extern void *fn_8013530C(void *, s32);
 extern void fn_801355C0(void *, void *, s32, void *, s32);
-extern s32 fn_80135D60(void *, s32);
+extern s32 setPathFollowerResource(void *, s32);
 extern void *getSceneCallbackSingleton(void);
 extern void setupGroundCameraFrame(void *, void *, void *);
 extern char STR_PLACE_FORMAT[];
@@ -3205,7 +3205,7 @@ extern "C" s32 setupCameraAtPlace(void *manager, void *camera, s32 placeIndex)
       if (((Obj2_648 *) place)->o10(STR_ON_RACINGLINE, 1) != 0)
       {
         constructPathFollower(pathFollower);
-        fn_80135D60(pathFollower, ((Mgr_648 *) getSceneCallbackSingleton())->m1(0));
+        setPathFollowerResource(pathFollower, ((Mgr_648 *) getSceneCallbackSingleton())->m1(0));
         state.node = 0;
         state.id = 0x2710;
         state.frac = lbl_80561848;

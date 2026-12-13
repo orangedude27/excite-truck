@@ -2714,7 +2714,7 @@ extern "C" double mslSqrt(float, float, float, float, float);
 extern "C" void constructPathFollower(void *);
 extern "C" void fn_8013530C(void *, int, float, float, float);
 extern "C" void fn_801355C0(void *, void *, int, void *, int);
-extern "C" int fn_80135D60(void *, int);
+extern "C" int setPathFollowerResource(void *, int);
 extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void setupGroundCameraFrame(void *, float *, float *);
 extern "C" char str_on_racingline[];
@@ -2898,7 +2898,7 @@ extern "C" s32 setupStartPosCamera(void *unusedRoot, void *camFrame, s32 startPo
       if (((Obj2_FFEC *) startPosObj)->o10(str_on_racingline, 1) != 0)
       {
         constructPathFollower(followerObj);
-        fn_80135D60(followerObj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
+        setPathFollowerResource(followerObj, ((Mgr_FFEC *) getSceneCallbackSingleton())->m1(0));
         state.node = 0;
         state.id = 0x2710;
         state.frac = lbl_80561980;
