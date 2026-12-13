@@ -71,7 +71,7 @@ extern int gScreenRectTab;
 extern int freeNewArrayBlock(void);
 extern int EventUnInstallHandler(void *);
 extern void fn_8029FDDC(void);
-extern void fn_8029FFBC(void);
+extern void destroyTrackEffectObjects(void);
 extern int triggerEmittersById(int *, int);
 extern int handleEffectEvent(EffectEventParams *);
 extern void fn_802A002C(void);
@@ -134,7 +134,7 @@ void fn_8029F0D0(void) {
     unregisterEventHandler((void *)triggerEmitters);
     unregisterEventHandler((void *)emitEffectBurst);
     resetEmitterTable();
-    fn_8029FFBC();
+    destroyTrackEffectObjects();
 #undef screenRectTab
 #undef freeHeapBlock
 #undef unregisterEventHandler
@@ -789,7 +789,7 @@ extern "C" void registerTrackEffectObjects(void) {
 }
 #pragma cplusplus off
 #pragma pop
-void fn_8029FFBC(void) {
+void destroyTrackEffectObjects(void) {
     /* For each active entry in the gTrackEffectTable table, destroy the objects at
      * offsets 0x64 and 0x70 if present (0x78-byte entries). */
     unsigned char *current = gTrackEffectTable;
