@@ -767,7 +767,7 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
   return (((u32) var_r8) >> 31) ^ 1;
 }
 
-extern long lbl_8055E2A8;
+extern long sSpectrumBinCount;
 extern float lbl_8056180C;
 /* Finds the smallest magnitude across the interleaved spectrum of 64 {x,y} bins
  * (seeded by limit), then pushes every bin away from that minimum by the 1.5x
@@ -782,7 +782,7 @@ void expandSpectrumAroundMin(float *spectrum, float limit)
   float minValue;
   float candidate;
   float *scan;
-  size = *(volatile long *)&lbl_8055E2A8;
+  size = *(volatile long *)&sSpectrumBinCount;
   i = 0;
   binCount = (size / 2) + 1;
   minValue = limit;
@@ -1059,7 +1059,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             } else {
                 t29 = absInt(0);
                 t29 = 0x20 - t29;
-                t3 = fn_8016024C(t29, ((s32)(((u32)lbl_8055E2A8 >> 31) + lbl_8055E2A8) >> 1) + absInt(t3) + 1);
+                t3 = fn_8016024C(t29, ((s32)(((u32)sSpectrumBinCount >> 31) + sSpectrumBinCount) >> 1) + absInt(t3) + 1);
                 ctr = t3 - 1;
                 j = 1;
                 fp = (f32 *)((char *)table + t31 * 8 + 8);
