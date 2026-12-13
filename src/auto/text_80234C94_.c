@@ -189,7 +189,7 @@ void forgetArt(unsigned int artSet) {
 }
 
 /* Find a linked list node by case-insensitive name and return its stored pointer, or 0 if not found. */
-void *fn_80234E88(const char *name) {
+void *findArtSetByName(const char *name) {
     void *node = sArtList;
     while (node != 0 && stricmp(name, *(const char **)node) != 0)
         node = *(void **)((char *)node + 4);
@@ -297,7 +297,7 @@ void *ArtSetGet(const char *resourceName) {
         Abend_Log(tbl + 0x120, resourceName);
         CopyStrI_8023512C(tbl + 0x140, 0x80, fullName);
     }
-    artSet = ((void *(*)(char *))fn_80234E88)(fullName);
+    artSet = ((void *(*)(char *))findArtSetByName)(fullName);
     if (artSet != 0) {
         artSet->refCount += 1;
         return artSet;
