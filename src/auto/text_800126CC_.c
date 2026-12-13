@@ -593,7 +593,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName) {
+/* Panics with "Eve: <owner> shouldn't have a <field> field" if the checker accepts fieldName. */ extern "C" void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName) {
     /* Reports an error if the checker accepts fieldName: ownerName should not have that field. */
     struct FieldCheckerVTable {
         virtual int f0();
