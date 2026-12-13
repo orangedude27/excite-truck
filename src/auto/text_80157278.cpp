@@ -1497,7 +1497,7 @@ extern "C" s32 stricmp(const char *, const char *);
 }
 
 /* Destructor-like cleanup for an object with three u32 fields at offsets 0x8, 0xC, 0x10: clears them if present, and frees the object when shouldDelete > 0. */
-extern "C" void* destroyEntryList(void* self, s32 shouldDelete) {
+/* Clears the entry-list fields at +0x8/+0xC/+0x10, then frees the object through the ring allocator when deleteFlag > 0. */ extern "C" void* destroyEntryList(void* self, s32 deleteFlag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
@@ -1512,7 +1512,7 @@ extern "C" void* destroyEntryList(void* self, s32 shouldDelete) {
                 }
             }
         }
-        if (shouldDelete > 0) fn_80128668(self);
+        if (deleteFlag > 0) fn_80128668(self);
     }
     return self;
 }
