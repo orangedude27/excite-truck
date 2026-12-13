@@ -503,28 +503,28 @@ void fn_8025CE78(void)
 
 /* Destructor-like cleanup: clears a global state, zeroes fields at +0x18..+0x20
  * when present, and optionally deletes the object. */
-void *destroyRecordDisplay(void *self, int shouldDelete)
+/* Destructor for the record-display object: clears the active UI descriptor, zeroes the +0x18..+0x20 fields, and frees the object when deleteFlag > 0. */ void *destroyRecordDisplay(void *display, int deleteFlag)
 {
-  char *basePtr;
-  unsigned int offset;
-  if (self)
+  char *base;
+  unsigned int off;
+  if (display)
   {
     int zero = 0;
-    basePtr = (char *) self;
+    base = (char *) display;
     gRecordUiDescriptor = 0;
-    if (((basePtr + 0x18) != 0) && ((((char *) self) + 0x18) != 0))
+    if (((base + 0x18) != 0) && ((((char *) display) + 0x18) != 0))
     {
-      offset = 0x18;
-      *((int *) (((char *) self) + offset)) = zero;
-      *((int *) (((char *) self) + 0x1c)) = zero;
-      *((int *) (((char *) self) + 0x20)) = zero;
+      off = 0x18;
+      *((int *) (((char *) display) + off)) = zero;
+      *((int *) (((char *) display) + 0x1c)) = zero;
+      *((int *) (((char *) display) + 0x20)) = zero;
     }
-    if (shouldDelete > 0)
+    if (deleteFlag > 0)
     {
-      fn_80128668(self);
+      fn_80128668(display);
     }
   }
-  return self;
+  return display;
 }
 
 /* Record-display constructor (consumed by selectBestRecordDisplay): clears the status and
