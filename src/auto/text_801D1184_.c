@@ -20,13 +20,13 @@ void fn_801D1184(void) {
         *(void **)object = &lbl_80338214[0];
     }
 }
-/* Tail-call trampoline into fn_801D11D8. */
+/* Tail-call trampoline into fillCarEntry. */
 void fn_801D11D4(void) {
-    fn_801D11D8();
+    fillCarEntry();
 }
 
 #pragma scheduling on
-int fn_801D11D8(void *dstEntry, int index) {
+int fillCarEntry(void *dstEntry, int index) {
     /* Fill one 0x34-byte entry of lbl_8055E908 from the object pointed to by
      * gCarTable[index]: build the entry's embedded 6-float bundle with
      * fn_801819A0 using a 1.25x-scaled value (lbl_80562A48) and two more floats
@@ -133,7 +133,7 @@ void fn_801D1458(void *arg0, int entryIndex) {
 #define sEntries lbl_8055E908
 #define processEntry fn_801D11D4
     /* Process the 0x34-byte entry at entryIndex in the entry array through the
-       per-entry trampoline (which tail-calls into fn_801D11D8). */
+       per-entry trampoline (which tail-calls into fillCarEntry). */
     ((void (*)(int))processEntry)(sEntries + entryIndex * 0x34);
 #undef processEntry
 #undef sEntries

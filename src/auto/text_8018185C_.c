@@ -101,7 +101,7 @@ extern int fn_8018AF04(void *);
 extern void fn_8017A57C(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801BDA74(int, void *, float);
-extern void fn_801D11D8();
+extern void fillCarEntry();
 extern void fn_801D1540();
 extern void Abend_Log(const char *, ...);
 extern int lbl_8055E908, lbl_8055E918;
@@ -2558,7 +2558,7 @@ extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, flo
     x = *(float *)((char *)arg0 + 0x32C);
     *(float *)((char *)arg0 + 0xE4) = lbl_80561CD0 / (*(float *)((char *)arg0 + 0xD4) = x);
     fn_801BDA74(*(int *)((char *)arg0 + 0x1EC), (void *)((unsigned int)arg0 + 0x32C), x);
-    fn_801D11D8((char *)lbl_8055E908 + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
+    fillCarEntry((char *)lbl_8055E908 + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
     fn_801D1540((char *)lbl_8055E918 + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
 }
 #pragma cplusplus reset
