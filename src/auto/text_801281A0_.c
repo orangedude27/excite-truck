@@ -796,16 +796,16 @@ check:
         goto loop;
 }
 
-s32 allocHeapBlockFromTop(void *heap, s32 size) {
+/* Reserve a 64-byte-aligned block of `size` bytes at the top (end) of a heap arena and return its address, or 0 when there is not enough room. */ s32 allocHeapBlockFromTop(void *heap, s32 size) {
     /* Return an aligned allocation address from the end of heap space, or 0 if not enough room. */
     s32 alignedSize = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
-    s32 used = *(s32 *)((u8 *)heap + 8);
-    s32 result;
-    if (*(s32 *)((u8 *)heap + 4) < used - alignedSize)
-        result = *(s32 *)((u8 *)heap + 0xC) + used - alignedSize;
+    s32 top = *(s32 *)((u8 *)heap + 8);
+    s32 block;
+    if (*(s32 *)((u8 *)heap + 4) < top - alignedSize)
+        block = *(s32 *)((u8 *)heap + 0xC) + top - alignedSize;
     else
-        result = 0;
-    return result;
+        block = 0;
+    return block;
 }
 
 #define STKA_SIGNATURE 0x53544B41
