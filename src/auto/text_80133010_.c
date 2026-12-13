@@ -363,7 +363,7 @@ int fn_80133780(void *arg0, void *arg1)
   switch (result)
   {
     case 0:
-      result = fn_8002B1D8(((0, (char *) arg0)) + 0x24, ((char *) arg1) + 0x24, 0x13);
+      result = strcollThunk(((0, (char *) arg0)) + 0x24, ((char *) arg1) + 0x24, 0x13);
       break;
 
     default:
@@ -392,7 +392,7 @@ static inline int is_line_space(int c) {
 extern int sOptionSectionNames[];
 extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
-extern int fn_8002B1D8(void *, void *, int);
+extern int strcollThunk(void *, void *, int);
 extern int atoi(const char *);
 extern int stricmp(const char *, const char *);
 #pragma peephole on
@@ -696,7 +696,7 @@ int findOrAddOption(void **outEntry, int section, int key) {
 loop:
     candidate = (char *)options + entryOffset;
     if (section == *(int *)(candidate + 0xC) &&
-        fn_8002B1D8((void *)key, candidate + 0x2C, 0x13) == 0) {
+        strcollThunk((void *)key, candidate + 0x2C, 0x13) == 0) {
         *outEntry = (void *)((char *)optionsTable + entryIndex * 0x38 + 8);
         return 1;
     }

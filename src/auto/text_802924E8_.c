@@ -502,7 +502,7 @@ struct ChunkType {
 
 typedef unsigned char u8;
 typedef signed char s8;
-extern int fn_8002B1D8(const char *, const char *, int);
+extern int strcollThunk(const char *, const char *, int);
 extern int strcmp(const char *, const char *);
 extern int Abend_Panic(const char *, ...);
 extern int gChunkTypes[];
@@ -529,7 +529,7 @@ void fn_80292EB4(void *cache) {
     row = ((ChunkCache *)cache)->entry;
     index = 0;
     while (index < ((ChunkCache *)cache)->count) {
-        if (fn_8002B1D8(name, row->name, 15) == 0) { /* strnicmp */
+        if (strcollThunk(name, row->name, 15) == 0) { /* strnicmp */
             *outIndex = index;
             return 1;
         }

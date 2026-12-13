@@ -209,7 +209,7 @@ long fn_8020F6F8(void) {
 }
 #pragma dont_inline reset
 
-#pragma use_lmw_stmw off
+#pragma scheduling 603
 void trackMusicShufflePlayOrder(void)
 {
   long count = gTrackMusicPathList.m_count;
@@ -235,7 +235,7 @@ void trackMusicShufflePlayOrder(void)
     gTrackMusicOrderCursor = 0;
   }
 }
-#pragma use_lmw_stmw on
+#pragma scheduling on
 /* Rebuild the track-music list from the dash's scanned music table - one
    path per scanned song, as many as the list's buffer holds - and rebuild
    the shuffled play order from the new count. */
@@ -344,7 +344,7 @@ char *key;
 
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-/* Return the index of the track-music path matching `name` (bounded strcoll via fn_8002B1D8),
+/* Return the index of the track-music path matching `name` (bounded strcoll via strcollThunk),
  * or the -1 no-song sentinel (trackMusicNoneSong) when absent. */
 /* Return the index of the track-music path matching `name` (bounded strcoll), or the -1 no-song sentinel when absent. */ int findTrackMusicPathIndex(void *name) {
     int entryOffset;
@@ -352,7 +352,7 @@ char *key;
     index = 0;
     entryOffset = 0;
     while (index < gTrackMusicPathList.m_count) {
-        if (fn_8002B1D8(*(char **)((char *)gTrackMusicPathList.m_entries + entryOffset), (char *)name, 0x3F) == 0) {
+        if (strcollThunk(*(char **)((char *)gTrackMusicPathList.m_entries + entryOffset), (char *)name, 0x3F) == 0) {
             return index;
         }
         entryOffset += 4;
@@ -1425,4 +1425,4 @@ extern signed char gTrackMusicSongLoaded2;
 extern void trackMusicShufflePlayOrder(void);
 extern long findFreeTrackMusicSlot(void);
 extern int stricmp(const char *, const char *);
-extern int fn_8002B1D8(const char *, const char *, int);
+extern int strcollThunk(const char *, const char *, int);

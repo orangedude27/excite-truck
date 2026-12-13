@@ -677,7 +677,7 @@ int findCacheEntryByName(void *table, int name, int *outIndex) {
     entry = (EfTableCacheEntry *)table;
     index = 0;
     while (index < ((EfTableCache *)table)->count) {
-        if (fn_8002B1D8(name, entry, 15) == 0) {
+        if (strcollThunk(name, entry, 15) == 0) {
             *outIndex = index;
             return 1;
         }
@@ -687,7 +687,7 @@ int findCacheEntryByName(void *table, int name, int *outIndex) {
     return 0;
 }
 #pragma pop
-extern int fn_8002B1D8(int, void *, int);
+extern int strcollThunk(int, void *, int);
 extern char *strncpy(char *, const char *, unsigned int);
 #pragma scheduling invalid_target
 /* Append a 0x18-byte cache entry to the table: name (16 bytes), instance value at +0x10, refcount 1 at +0x14, then advance the entry count at +0x600. */

@@ -62,7 +62,7 @@ extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
 extern void *ArtSetGet(const char *);
 extern void *RegisterTextureByName(const char *, s32);
-extern s32 fn_8002B1D8(const char *, const char *, s32);
+extern s32 strcollThunk(const char *, const char *, s32);
 extern f32 getPictureWidth(s32, s32);
 extern f32 getPictureHeight(s32, s32);
 
@@ -225,7 +225,7 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
         for (i = 0; i < table->count; i++) {
             Fn80231AF0_Entry *e;
             const char *name = table->entries[i].name;
-            if (fn_8002B1D8(text + 1, name, strlen(name)) == 0) {
+            if (strcollThunk(text + 1, name, strlen(name)) == 0) {
                 e = &table->entries[i];
                 if (e->unkC != 0) {
                     f32 r = w / getPictureHeight(e->unkC, e->unk10);
@@ -250,7 +250,7 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
         i = 0;
         while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
             Fn80231AF0_Entry *e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
-            if (fn_8002B1D8(text + 1, e->name, strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo))) == 0) {
+            if (strcollThunk(text + 1, e->name, strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo))) == 0) {
                 Fn80231D84_Rec *r;
                 f32 extra = lbl_8056368C;
                 r = &((Fn80231D84_Table *)lbl_8049846C)->recs[((Fn80231D84_Table *)lbl_8049846C)->count++];
@@ -515,7 +515,7 @@ void fn_80231AF0(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
             while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
                 Fn80231AF0_Entry *e;
                 const char *name = *(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
-                if (fn_8002B1D8(curText + 1, name, strlen(name)) == 0) {
+                if (strcollThunk(curText + 1, name, strlen(name)) == 0) {
                     e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
                     if (e->unkC != 0) {
                         f32 r = w / getPictureHeight(e->unkC, e->unk10);
@@ -983,7 +983,7 @@ char_body:
         character = (u8 *)text + index + 1;
         for (tokenIndex = 0, tokenOffset = 0; tokenIndex < *(s32 *)recordCount; tokenOffset += 0x1C, tokenIndex++) {
             token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
-            if (fn_8002B1D8((const char *)character, token, strlen(token)) == 0) {
+            if (strcollThunk((const char *)character, token, strlen(token)) == 0) {
                 entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
                 if (*(s32 *)(entry + 0xC) != 0) {
                     escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
@@ -1612,7 +1612,7 @@ char_body:
         character = (u8 *)text + index + 1;
         for (tokenIndex = 0, tokenOffset = 0; tokenIndex < *(s32 *)recordCount; tokenOffset += 0x1C, tokenIndex++) {
             token = *(const char **)(*(u8 **)gArtSetRecords + tokenOffset);
-            if (fn_8002B1D8((const char *)character, token, strlen(token)) == 0) {
+            if (strcollThunk((const char *)character, token, strlen(token)) == 0) {
                 entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
                 if (*(s32 *)(entry + 0xC) != 0) {
                     escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
@@ -1845,7 +1845,7 @@ s32 getQueuedTextTotalLength(void) {
     return totalChars;
 }
 
-extern s32 fn_8002B1D8(const char *, const char *, s32);
+extern s32 strcollThunk(const char *, const char *, s32);
 extern f32 getPictureWidth(s32, s32);
 extern f32 getPictureHeight(s32, s32);
 extern void DrawList_ResetAndBeginMode2(s32);
@@ -1940,7 +1940,7 @@ void fn_802346C8(void)
       name_body:
       glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
 
-      if (fn_8002B1D8((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
+      if (strcollThunk((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
       {
         queue = (s32 *) lbl_8049846C;
         f24 = lbl_8056368C;

@@ -882,7 +882,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma processor reset
 #pragma pop
-extern s32 fn_8002B1D8(s32, s32 *, s32);
+extern s32 strcollThunk(s32, s32 *, s32);
 extern char lbl_803301B8[];
 extern s32 gPickupManager;
 extern s32 lbl_80430260[];
@@ -924,7 +924,7 @@ s32 fn_80168944(s32 unused, s32 name) {
     /* Returns nonzero if the given name starts with the "coin_strip" prefix. */
     s32 prefix = (s32)lbl_803301B8;
     s32 len = strlen((char *)prefix);
-    s32 cmp = fn_8002B1D8(name, (s32 *)prefix, len);
+    s32 cmp = strcollThunk(name, (s32 *)prefix, len);
     return (u32)__cntlzw(cmp) >> 5;
 }
 
@@ -1008,7 +1008,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         pats = lbl_802F94B8;
         pat = pats.p;
         while (pat->type != 6) {
-            if (fn_8002B1D8((s32)arg1->getName(), (s32 *)pat->prefix, strlen(pat->prefix)) == 0)
+            if (strcollThunk((s32)arg1->getName(), (s32 *)pat->prefix, strlen(pat->prefix)) == 0)
                 break;
             pat++;
         }
@@ -1156,7 +1156,7 @@ extern char lbl_80330364[];
 s32 fn_80169108(s32 unused, s32 name) {
     s32 prefix = (s32)lbl_80330364;
     s32 len = strlen((char *)prefix);
-    s32 cmp = fn_8002B1D8(name, (s32 *)prefix, len);
+    s32 cmp = strcollThunk(name, (s32 *)prefix, len);
     return (u32)__cntlzw(cmp) >> 5;
 }
 
@@ -1371,7 +1371,7 @@ extern s32 lbl_8055A1A0;
 /* Returns 1 if the given name matches "star" or "coin", 0 otherwise. */
 s32 isStarOrCoinName(s32 unused, s32 name) {
     s32 matches = 0;
-    if (fn_8002B1D8(name, &lbl_8055A198, 4) == 0 || fn_8002B1D8(name, &lbl_8055A1A0, 4) == 0) {
+    if (strcollThunk(name, &lbl_8055A198, 4) == 0 || strcollThunk(name, &lbl_8055A1A0, 4) == 0) {
         matches = 1;
     }
     return matches;
@@ -1410,9 +1410,9 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
         return 0;
     }
 
-    if (fn_8002B1D8((s32)&lbl_8055A198, (s32 *)table->getName(), 4) == 0) {
+    if (strcollThunk((s32)&lbl_8055A198, (s32 *)table->getName(), 4) == 0) {
         pickupType = 4;
-    } else if (fn_8002B1D8((s32)&lbl_8055A1A0, (s32 *)table->getName(), 4) == 0) {
+    } else if (strcollThunk((s32)&lbl_8055A1A0, (s32 *)table->getName(), 4) == 0) {
         pickupType = 1;
     } else {
         Abend_Log(lbl_80330420, table->getName());
@@ -1507,7 +1507,7 @@ s32 fn_80169D64(s32 unused, s32 name) {
      * the names of the "poop_%d" objects placePoopGroup places. */
     s32 prefix = (s32)&lbl_8055A1B8; /* "poop" */
     s32 len = strlen((char *)prefix);
-    s32 cmp = fn_8002B1D8(name, (s32 *)prefix, len); /* strncmp */
+    s32 cmp = strcollThunk(name, (s32 *)prefix, len); /* strncmp */
     return (u32)__cntlzw(cmp) >> 5;
 }
 #pragma push

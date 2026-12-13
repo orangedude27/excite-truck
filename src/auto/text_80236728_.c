@@ -320,7 +320,7 @@ void fn_80236A5C(void *arg0, int arg1) {
     extern char lbl_8055F0C6;
     extern float s_zeroTime, s_one;
     extern void *getQuietValueFile(char *);
-    extern int fn_8002B1D8(const char *, const char *, int);
+    extern int strcollThunk(const char *, const char *, int);
     extern void *operatorNew(int, char *);
     extern void *operatorNewArray(int, char *);
     extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
@@ -383,7 +383,7 @@ void fn_80236A5C(void *arg0, int arg1) {
             list = ((void *(*)(void *, const char *))(*(void * volatile **)parser)[2])(parser, lbl_8055BA1C);
             index = 0;
             while (((int (*)(void *, int, char **, char **))(*(void * volatile **)list)[4])(list, index, &elementName, &elementText) != 0) {
-                if (fn_8002B1D8(elementName, lbl_8055BA24, 6) == 0) {
+                if (strcollThunk(elementName, lbl_8055BA24, 6) == 0) {
                     if ((stricmp(elementText, lbl_8055BA2C) == 0) ||
                         (stricmp(elementText, filename) == 0)) {
                         mode = 0;

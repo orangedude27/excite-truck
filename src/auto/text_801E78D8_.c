@@ -1443,7 +1443,7 @@ void drawCourseModel(void) {
 #pragma pop
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
-extern int fn_8002B1D8(const char *, const char *, int);
+extern int strcollThunk(const char *, const char *, int);
 extern double fn_801DCF48(long, float, float);
 extern double mslSqrt(float);
 extern void createStaticObjectInstance(void *, void *, long);
@@ -1504,8 +1504,8 @@ void fn_801E96D8(long arg0)
         node = ((void **(*)(void *, long))(*(void ***)valueFile)[3])(valueFile, 0);
         while (node != 0)
         {
-            isRight = fn_8002B1D8(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF2C, 5) == 0;
-            fn_8002B1D8(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF34, 4);
+            isRight = strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF2C, 5) == 0;
+            strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF34, 4);
             hasLine = strstr(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF3C) != 0;
             if (strcmp(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF44) != 0 &&
                 ((long (*)(void *, void *))(*(void ***)node)[3])(node, lbl_8055AF4C) != 0)

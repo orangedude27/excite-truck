@@ -929,7 +929,7 @@ void fn_80131318(int *arg0) {
 __declspec(section ".data") extern int __current_locale;
 extern int atoi(const char *);
 extern int strlen(const char *);
-extern int fn_8002B1D8(const char *, const char *, int);
+extern int strcollThunk(const char *, const char *, int);
 #pragma scheduling on
 void fn_80131368(char *arg0)
 {
@@ -961,7 +961,7 @@ void fn_80131368(char *arg0)
   i = 0;
   do
   {
-    if (fn_8002B1D8(arg0, (const char *) (((char *) localeLanguages) + (i * 3))[0], strlen(arg0)) == 0)
+    if (strcollThunk(arg0, (const char *) (((char *) localeLanguages) + (i * 3))[0], strlen(arg0)) == 0)
     {
       lbl_8055E04C = i;
       return;

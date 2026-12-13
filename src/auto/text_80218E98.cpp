@@ -1342,7 +1342,7 @@ extern "C" void *destroyArtWidget(void *widget, s32 shouldDelete) {
     return widget;
 }
 
-extern "C" void fn_8002B1D8(void);
+extern "C" void strcollThunk(void);
 /* Per-frame update of a dynamic text-label widget: refresh the watched fields,
  * then -- for picture kinds 3/6/8/9 only -- reload the ArtSet at +0x248 when the
  * source string at +0x258 differs from the cached copy at +0x25C. */
@@ -1368,7 +1368,7 @@ extern "C" void updateArtWidget(void *widget) {
         return;
     }
 
-    if (((s32 (*)(char *, char *, s32))fn_8002B1D8)(
+    if (((s32 (*)(char *, char *, s32))strcollThunk)(
             w->text, w->source, 0x1F) == 0)
         return;
     if (w->artSet != 0)
