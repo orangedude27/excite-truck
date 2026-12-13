@@ -8,7 +8,7 @@ extern float lbl_80564EDC;
 extern unsigned char lbl_8055FBA8;
 void *Vid_GetVideoModeInfo(int);
 void selectVideoMode(int);
-void fn_802CF5F8(int);
+void setVideoParam(int);
 void initTextureState(void);
 void initJointPool(void);
 void fn_802C83CC(void);
@@ -37,7 +37,7 @@ void selectVideoMode(int videoModeId) {
 void InitMenuVideoMode(void) {
 #define MenuVideoSelectMode selectVideoMode
 #define GetVideoModeInfo Vid_GetVideoModeInfo
-#define SetVideoParam fn_802CF5F8
+#define SetVideoParam setVideoParam
 #define InitTextureState initTextureState
 #define gMenuSceneFlag lbl_8055FBA8
 #define InitSomeStateA initJointPool

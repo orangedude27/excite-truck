@@ -678,7 +678,7 @@ void gxResetAlphaCompare(void) {
 #pragma dont_inline reset
 #pragma scheduling on
 
-void fn_802CF5F8(void) {
+void setVideoParam(void) {
     /* No-op SetVideoParam hook called during menu video-mode setup; video parameters are not programmed on this platform. */
 }
 
