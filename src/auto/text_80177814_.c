@@ -934,10 +934,10 @@ extern s64 __div2i(s64, s64);
 extern u8 lbl_804305C0[];
 #pragma dont_inline on
 /* Compute remaining time (ticks/units) from an entry's base time and offset against the current timer. */
-s64 getCountdownRemainingUs(s32 *entry) {
-    s32 delta = gFrameCount - entry[0];
-    s64 scaled = *(s64 *)&entry[2] + (s64)delta * 0x412b;
-    return KERNEL_GetTimeUs() - scaled;
+/* Countdown remaining microseconds: now minus the entry's projected time (start us + frames since start * 16683 us/frame). */ s64 getCountdownRemainingUs(s32 *entry) {
+    s32 framesSinceStart = gFrameCount - entry[0];
+    s64 projectedNowUs = *(s64 *)&entry[2] + (s64)framesSinceStart * 0x412b;
+    return KERNEL_GetTimeUs() - projectedNowUs;
 }
 s32 getCountdownWholeUnits(s32 *entry) {
     /* Convert an entry's remaining tick count into whole time units:
