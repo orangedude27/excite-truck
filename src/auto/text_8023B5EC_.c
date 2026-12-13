@@ -44,7 +44,7 @@ extern void retireSingleMovie(void);
 extern char lbl_803412D8[];
 extern char lbl_803412EC[];
 #pragma dont_inline on
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* Demo main mode: log entry, then run the demo/attract loop (runAttractMenu).
  * Abend_Log prints "mmain: demo mode!". */
 void enterDemoMode(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
