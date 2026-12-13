@@ -2068,16 +2068,16 @@ extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
    shipped game never blocks at that gate. */
 extern "C" u32 fn_8012D3D0(void) { return 1; }
 
-extern "C" void fn_8012D40C(s32);
+extern "C" void pumpResourceSetLoad(s32);
 extern "C" void fn_8012D1A8(s32 arg0);
 extern "C" void releaseStreamObject(s32 object) {
     /* Advance the object: process pending data, then clean up finished state. */
-    fn_8012D40C(object);
+    pumpResourceSetLoad(object);
     fn_8012D1A8(object);
 }
 
 #pragma scheduling on
-extern "C" void fn_8012D40C(s32 arg0) {
+extern "C" void pumpResourceSetLoad(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 *object = (s32 *)self;
     s32 state, value, result, index, count, limit, done;
@@ -2256,7 +2256,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
 extern "C" s32 getLoadState(s32 obj) {
     /* Refresh state if needed, then map the object's state (+0xB8) to a simple status code. */
     s32 state;
-    fn_8012D40C(obj);
+    pumpResourceSetLoad(obj);
     state = *(s32 *)((u8 *)obj + 0xB8);
     switch (state) {
     case 1:
@@ -2273,7 +2273,7 @@ extern "C" s32 getLoadState(s32 obj) {
 /* Destroys the resource/object handle: refreshes and tears down its state, frees its data buffer, clears state, resets parser linkage, and releases the handle. */
 extern "C" void fn_8012D8A8(s32 arg0) {
     if (arg0 != 0) {
-        fn_8012D40C(arg0);
+        pumpResourceSetLoad(arg0);
         fn_8012D1A8(arg0);
         freePhysBlock(*(s32 *)((char *)arg0 + 0xC8));
         *(s32 *)((char *)arg0 + 0xB8) = 0;
@@ -2842,7 +2842,7 @@ extern "C" void *popQueueFront(void *queue) {
 }
 
 /* (Re)starts a queued resource request -- the handle a loader's queue node keeps
- * at +0x4C.  Runs the request's state machine once (fn_8012D40C), releases
+ * at +0x4C.  Runs the request's state machine once (pumpResourceSetLoad), releases
  * whatever it holds right now (fn_8012D1A8), rewinds its cursor into the
  * candidate-name list (+0xBC) and starts loading from nameList again
  * (loadResourceFromNameList), which opens the first candidate that resolves.  The loader
@@ -2851,7 +2851,7 @@ extern "C" void *popQueueFront(void *queue) {
 extern "C" void restartQueuedResourceLoad(void *request, s32 nameList) {
 #define REQ_NAME_INDEX 0xBC /* which candidate of the name list the request is on */
     void *self = request;
-    fn_8012D40C((s32)self);
+    pumpResourceSetLoad((s32)self);
     fn_8012D1A8((s32)self);
     *(s32 *)((u8 *)self + REQ_NAME_INDEX) = 0;
     /* loadResourceFromNameList is prototyped with a third, unused argument; called with the
