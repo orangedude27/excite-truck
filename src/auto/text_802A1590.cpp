@@ -310,22 +310,23 @@ extern "C" void fn_802A17F8(void) {
 }
 
 extern "C" void drawTerrainTrailHandlers(void) {
-    /* Call virtual slot 4 on each non-null object in the 8-entry s_terrainTrailHandlers table. */
-    void ***entry = (void ***)&s_terrainTrailHandlers;
-    s32 index = 0;
-    struct Dispatch {
+    /* Draws every non-null terrain trail handler in the 8-slot table via its draw virtual (slot 0x18). */
+    class TrailHandler {
+    public:
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void f3();
-        virtual void call();
+        virtual void draw();
     };
+    void ***entry = (void ***)&s_terrainTrailHandlers;
+    s32 slotIndex = 0;
     do {
-        void **obj = *entry;
-        if (obj != 0) ((Dispatch *)obj)->call();
-        index++;
+        void **handler = *entry;
+        if (handler != 0) ((TrailHandler *)handler)->draw();
+        slotIndex++;
         entry++;
-    } while (index < 8);
+    } while (slotIndex < 8);
 }
 
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
