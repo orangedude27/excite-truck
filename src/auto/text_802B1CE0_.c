@@ -33,7 +33,7 @@ extern char nameKeyStr;
 int getMaterialGroupCount(void *);
 int *getMaterialGroupAt(int *, int);
 #pragma dont_inline reset
-int fn_802B2E08(int);
+int drawMaterialGroup(int);
 int fn_802B3340(int);
 extern int gDebugObjectCount;
 extern int gDebugTriangleCount;
@@ -768,7 +768,7 @@ void drawMaterialSetGroups(int *arg0) {
     i = 0;
     goto check;
 loop:
-    fn_802B2E08(*getMaterialGroupAt(container, i));
+    drawMaterialGroup(*getMaterialGroupAt(container, i));
     i++;
 check:
     if (i < getMaterialGroupCount(container)) {
@@ -801,7 +801,7 @@ extern float lbl_80564C0C, lbl_80564C10, lbl_80564C20;
 extern double lbl_80564C18, lbl_80564C28;
 #pragma push
 #pragma processor 750
-int fn_802B2E08(int arg0)
+int drawMaterialGroup(int arg0)
 {
   char *base;
   char *obj;
@@ -1067,7 +1067,7 @@ extern void Abend_Log(const char *, ...);
 int getMaterialGroupCount(void *);
 int *getMaterialGroupAt(int *, int);
 #pragma dont_inline reset
-int fn_802B2E08(int);
+int drawMaterialGroup(int);
 extern int gDebugObjectCount;
 extern int gDebugTriangleCount;
 int fn_802B3340(int);
