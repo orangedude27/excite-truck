@@ -8418,7 +8418,7 @@ extern "C" s32 VFiPFFILE_Read(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg
 extern "C" s32 VFiPFPATH_parseShortName(void *, void *);
 
 typedef s8 fn_800B51FC_arg_t;
-extern "C" s32 fn_800B51FC(fn_800B51FC_arg_t *, s32);
+extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *, s32);
 
 /* A file's entry as the file code holds it (0x240 bytes, VFiPFEntryCopy240
  * copies one).  The FAT directory entry it stands for starts at +0x20E:
@@ -8541,7 +8541,7 @@ struct VFiPFDirEntry {
         }
         nameFlags = (u32 *)vfManagerBlock;
         if ((nameFlags[0x60 / 4] & VF_NAME_UNICODE) == VF_NAME_UNICODE) {
-            fn_800B51FC(ent->shortName, *(s32 *)frame.prefix); /* the 8.3 name takes the place in the directory */
+            encodeNumberInShortName(ent->shortName, *(s32 *)frame.prefix); /* the 8.3 name takes the place in the directory */
         }
         ent->lfnCount = lfnEntries;
         sector = ent->entrySector;
@@ -10883,7 +10883,7 @@ extern "C" const u8 lbl_80560D9D;
     #undef PATH_END_INDEX
 }
 #pragma pop
-/* Encode a number into the 8.3 short name: add its decimal digits into short-name bytes 7 down to 1 (most significant first), stopping after 6 digits or when the number runs out. */ /* Encode a number into the 8.3 short name: add the number's decimal digits (most significant first) into short-name bytes 7 down to 1, stopping after 6 digits or when the number runs out. */ extern "C" s32 fn_800B51FC(fn_800B51FC_arg_t *shortName, s32 number)
+/* Encode a number into the 8.3 short name: add its decimal digits into short-name bytes 7 down to 1 (most significant first), stopping after 6 digits or when the number runs out. */ /* Encode a number into the 8.3 short name: add the number's decimal digits (most significant first) into short-name bytes 7 down to 1, stopping after 6 digits or when the number runs out. */ extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *shortName, s32 number)
 {
   s8 *digitPtr = shortName + 7;
   s8 byteValue;

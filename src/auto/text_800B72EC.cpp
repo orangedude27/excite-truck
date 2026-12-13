@@ -1913,7 +1913,7 @@ extern "C" s32 VFiPFFILE_Read(void *arg0, s32 arg1, u32 arg2, s32 *arg3, s32 arg
 extern "C" s32 VFiPFPATH_parseShortName(void *, void *);
 
 typedef s8 fn_800B51FC_arg_t;
-extern "C" s32 fn_800B51FC(fn_800B51FC_arg_t *, s32);
+extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *, s32);
 
 /* A file's entry as the file code holds it (0x240 bytes, VFiPFEntryCopy240
  * copies one).  The FAT directory entry it stands for starts at +0x20E:
@@ -2370,7 +2370,7 @@ extern "C" const u8 lbl_80560D9D;
 extern "C" s32 VFiPFFSTR_ParsePathNumber(s32 path, s32 *outValue);
 
 #pragma pop
-extern "C" s32 fn_800B51FC(fn_800B51FC_arg_t *shortName, s32 number);
+extern "C" s32 encodeNumberInShortName(fn_800B51FC_arg_t *shortName, s32 number);
 
 
 extern "C" s32 fn_800A8EA0(void *, u32, void **);
