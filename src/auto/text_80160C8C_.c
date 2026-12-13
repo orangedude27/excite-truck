@@ -381,7 +381,7 @@ extern unsigned char sUiNamePool[];
 extern void *createSaveObject(void *);
 extern void *RegisterTextureByName(void *, int);
 extern void *ArtSetGet(void *);
-void* fn_80160C8C(void* arg0, s32 arg1) {
+void* destroyGlobalBufferObject(void* arg0, s32 arg1) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
     if (arg0 != 0) {
         if (arg0 != 0) {

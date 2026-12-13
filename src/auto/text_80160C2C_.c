@@ -7,7 +7,7 @@ extern int lbl_8055E2C0;
 extern int lbl_8055E2C8;
 extern int gGlobalBufferDtorLink[];
 extern int gGlobalBufferObject[];
-extern void fn_80160C8C(void);
+extern void destroyGlobalBufferObject(void);
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, int);
 
@@ -18,7 +18,7 @@ void initGlobalBufferObject(void) {
 #define CapacitySentinel lbl_8055E2C8
 #define GlobalObject gGlobalBufferObject
 #define ObjectRegistry gGlobalBufferDtorLink
-#define DestroyGlobalObject fn_80160C8C
+#define DestroyGlobalObject destroyGlobalBufferObject
     /* Global constructor: register a static-destructor record, set a capacity sentinel,
      * initialize a small inline-storage object (data -> +12, count = 0, capacity = 0x14),
      * and register its destructor DestroyGlobalObject via __register_global_object. */
