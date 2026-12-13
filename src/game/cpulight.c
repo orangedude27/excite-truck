@@ -93,7 +93,7 @@ int CpuLight_GetTevColorInput(int mode, int textureIndex) {
     return color;
 }
 
-void fn_802DB394(void) {
+void setupCpuLightTevReplace(void) {
     /* Configure a minimal two-stage TEV setup for CPU-light draws: both stages replace colour, stage 1 with APREV/ZERO alpha inputs. */
     GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
     GXSetTevOp(GX_TEVSTAGE1, GX_REPLACE);
@@ -243,7 +243,7 @@ int cpulightLoadTexObjsAndSetTev(void **texObjs, int mode) {
         numTevStages = cpulightLoadTexObjsAndSetTev(texObjs, mode);
         switch (mode) {
         case 0:
-            fn_802DB394();
+            setupCpuLightTevReplace();
             break;
         case 1:
             cpulightSetupTevForMode1();
