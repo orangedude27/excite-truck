@@ -24,7 +24,7 @@ extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
 extern const char lbl_80347660[];
-extern char lbl_804A15D0[];
+extern char sPendingMovieName[];
 
 // Script-movie keyframe capture: the captured key list (0x38-byte records) and its length.
 #define gKeyframeList  lbl_8055F5B0
@@ -304,7 +304,7 @@ void fn_8027847C(void *arg0) {
             frame=gFrameCount-playStartTick;
             if (frame>=0 && frame<=playEndTick-playStartTick && playStartTick<=playEndTick && frame%2==0) {
                 Abend_Log(base+0xa8,frame);
-                boundedSprintf(buffer,256,base+0xd0,lbl_804A15D0,frame/2);
+                boundedSprintf(buffer,256,base+0xd0,sPendingMovieName,frame/2);
                 gxSetTileGrid(2,2,1);
                 requestScreenshot(buffer,1);
             }
@@ -331,7 +331,7 @@ void fn_80278778(char *name) {
         Abend_Log(lbl_80347660);
         return;
     }
-    dst = lbl_804A15D0;
+    dst = sPendingMovieName;
     remaining = 0x100;
     while ((*dst++ = *name++) != '\0') {
         if (--remaining > 0)
@@ -457,7 +457,7 @@ extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
 extern const char lbl_80347660[];
-extern char lbl_804A15D0[];
+extern char sPendingMovieName[];
 extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
 extern const char lbl_80347580[];
