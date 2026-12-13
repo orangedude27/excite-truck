@@ -181,10 +181,10 @@ extern "C" void fn_801D4734(void) {
 }
 #pragma pop
 
-/* Thunk: forwards to fn_801D57F0, which invokes resolveAseElementLinks on every action
+/* Thunk: forwards to resolveAllAseElementLinks, which invokes resolveAseElementLinks on every action
  * sequence registered in the global list at actionSequenceList. */
 void fn_801D47F4(void) {
-    fn_801D57F0();
+    resolveAllAseElementLinks();
 }
 
 void tickGlobalEffectTimer(void);
@@ -1047,7 +1047,7 @@ check:
 #pragma cplusplus on
 extern "C" void resolveAseElementLinks(void *);
 #pragma cplusplus reset
-int fn_801D57F0(void *alarm) {
+int resolveAllAseElementLinks(void *alarm) {
     /* Call resolveAseElementLinks for each entry in the global object list at actionSequenceList. */
     int offset;
     int i;
