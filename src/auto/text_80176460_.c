@@ -918,7 +918,7 @@ void armPhysicsFadeIn(void) {
     *(u8 *)(sFadeState + 0x14) = 0;
 }
 
-void commitPendingPhysicsCommand(void) {
+/* Commit the pending PhysicsCommand at once: stop the arena event (restart it when the request carries PHYS_FLAG_200), reset the frame clock unless a replay is running, then promote the command into the active slot. */ void commitPendingPhysicsCommand(void) {
     /* Run the pending physics tick if active, then start or clear the next tick as needed. */
     if (sPendingCommand[0] != PHYS_MODE_NONE) {
         fn_801AED68();
