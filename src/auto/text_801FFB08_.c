@@ -366,16 +366,16 @@ extern int fn_801E598C(int);
 extern int MRModel_ReleaseModel(int);
 extern int fn_80128668(void *);
 /* Destroys/releases the resources owned by an object and then frees the object itself. */
-void destroyDriverObject(int *object) {
-    if (object != 0) {
-        fn_801E323C(object[7]);
-        fn_801E323C(object[8]);
-        fn_801E323C(object[9]);
-        fn_801E323C(object[10]);
-        destroyTexPatternAnimation(object[0]);
-        fn_801E598C(object[3]);
-        MRModel_ReleaseModel(object[2]);
-        fn_80128668(object);
+/* Destroys the driver visual's owned resources (helper handles, model, texture-pattern animation) and frees the object. */ void destroyDriverObject(int *driver) {
+    if (driver != 0) {
+        fn_801E323C(driver[7]);
+        fn_801E323C(driver[8]);
+        fn_801E323C(driver[9]);
+        fn_801E323C(driver[10]);
+        destroyTexPatternAnimation(driver[0]);
+        fn_801E598C(driver[3]);
+        MRModel_ReleaseModel(driver[2]);
+        fn_80128668(driver);
     }
 }
 
