@@ -1976,7 +1976,11 @@ void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
 
 #pragma push
 #pragma use_lmw_stmw off
-void drawCarPreviewMode1(void *arg0, int arg1, float scale) {
+void drawCarPreviewMode1(void *arg0, int tint, float scale) {
+    /* The car preview's mode==1 path: draw the vehicle mirrored (Y-flipped matrix,
+     * dropped onto the ground) with the level's tint, then draw a 150-segment
+     * two-ring ground disc (fan from a centre vertex) at the vehicle's ground
+     * height, fading from 0x20ffffff inside to transparent outside. */
     struct Matrix {
         struct { float m[9]; } rot;
         struct { float v[3]; } pos;
@@ -1994,11 +1998,12 @@ void drawCarPreviewMode1(void *arg0, int arg1, float scale) {
     extern void DrawList_RestoreNormalMode(void);
     extern void UpdateMenuPreviewDrawState(void *);
     extern double cos(double), sin(double);
+    struct CarUIModelRec *model = (struct CarUIModelRec *)arg0;
     struct Matrix original, adjusted;
     struct Vertex vertices[301];
     unsigned short indices[1350];
-    char *obj;
-    float height;
+    char *vehicle;
+    float groundY;
     int i, j;
     drawFullscreenQuad(-1);
     {
@@ -2014,27 +2019,27 @@ void drawCarPreviewMode1(void *arg0, int arg1, float scale) {
     ((double *)((char *)&adjusted + 0x24))[0] = ((double *)((char *)&original + 0x24))[0];
     ((unsigned int *)&adjusted)[11] = ((unsigned int *)&original)[11];
     adjusted.pos.v[1] *= -1.0f;
-    obj = *(char **)((char *)arg0 + 8);
-    if (*(unsigned char *)obj) {
-        float old = *(float *)(obj + 0x594);
-        float y = GetWheelTireRadius(*(int *)(obj + 0x18));
-        adjusted.pos.v[1] += (*(float *)(obj + 0x600) + (*(float *)(obj + 0x5c0) - old)) - y - 0.03f;
+    vehicle = *(char **)((char *)model + 8);
+    if (*(unsigned char *)vehicle) {
+        float old = *(float *)(vehicle + 0x594);
+        float tireRadius = GetWheelTireRadius(*(int *)(vehicle + 0x18));
+        adjusted.pos.v[1] += (*(float *)(vehicle + 0x600) + (*(float *)(vehicle + 0x5c0) - old)) - tireRadius - 0.03f;
     }
     adjusted.rot.m[1] *= -1.0f;
     adjusted.rot.m[4] *= -1.0f;
     adjusted.rot.m[7] *= -1.0f;
     DrawList_loadMatrix(&adjusted);
-    if (**(unsigned char **)((char *)arg0 + 8)) {
-        if (*(unsigned char *)((char *)arg0 + 0x118)) beginCarTintDraw(arg1, scale);
-        UpdateMenuPreviewDrawState(*(void **)((char *)arg0 + 8));
-        if (*(unsigned char *)((char *)arg0 + 0x118)) { fn_802AC070(); fn_802ABE50(); }
+    if (**(unsigned char **)((char *)model + 8)) {
+        if (model->tinted) beginCarTintDraw(tint, scale);
+        UpdateMenuPreviewDrawState(model->vehicle);
+        if (model->tinted) { fn_802AC070(); fn_802ABE50(); }
     }
     DrawList_loadMatrix(&original);
     drawFullscreenQuad(0x40ffffff);
-    obj = *(char **)((char *)arg0 + 8);
-    if (*(unsigned char *)obj) height = *(float *)(obj + 0x600) - GetWheelTireRadius(*(int *)(obj + 0x18));
-    else height = 0.0f;
-    vertices[0].y = height;
+    vehicle = *(char **)((char *)model + 8);
+    if (*(unsigned char *)vehicle) groundY = *(float *)(vehicle + 0x600) - GetWheelTireRadius(*(int *)(vehicle + 0x18));
+    else groundY = 0.0f;
+    vertices[0].y = groundY;
     vertices[0].x = 0.0f;
     vertices[0].z = 0.0f;
     vertices[0].u = 0.0f;
@@ -2047,13 +2052,13 @@ void drawCarPreviewMode1(void *arg0, int arg1, float scale) {
             float x = 1.333f * (float)cos(fi * step);
             float z = 1.333f * (float)sin(fi * step);
             vertices[1 + i * 2].x = 2.5f * x;
-            vertices[1 + i * 2].y = height;
+            vertices[1 + i * 2].y = groundY;
             vertices[1 + i * 2].z = 2.5f * z;
             vertices[1 + i * 2].u = 1.333f * (2.5f * x);
             vertices[1 + i * 2].v = 1.333f * (2.5f * z);
             vertices[1 + i * 2].color = 0x20ffffff;
             vertices[2 + i * 2].x = 5.0f * x;
-            vertices[2 + i * 2].y = height;
+            vertices[2 + i * 2].y = groundY;
             vertices[2 + i * 2].z = 5.0f * z;
             vertices[2 + i * 2].u = 1.333f * (5.0f * x);
             vertices[2 + i * 2].v = 1.333f * (5.0f * z);
@@ -2075,7 +2080,7 @@ void drawCarPreviewMode1(void *arg0, int arg1, float scale) {
             if (indices[idx + j] > 300) indices[idx + j] -= 300;
         }
     }
-    DrawList_ResetAndBeginMode2(*(int *)((char *)arg0 + 0xe8));
+    DrawList_ResetAndBeginMode2(model->resId);
     DrawList_SubmitTriangles(vertices, 301, indices, 1350);
     DrawList_RestoreNormalMode();
 }
