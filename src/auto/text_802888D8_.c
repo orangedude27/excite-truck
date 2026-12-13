@@ -766,9 +766,9 @@ int fn_80289558(int arg0, int arg1)
 }
 
 /* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by getNoteTrack() for getTrackCount() items. */
-int initPercussionTable(int arg0) {
+/* Clear the 0xA0-byte percussion table of 0x14-byte entries and seed each entry's count field from the note track at that index. */ int initPercussionTable(int table) {
     int index;
-    int *entry = (int *)arg0;
+    int *entry = (int *)table;
     memset(entry, 0, 0xA0);
     for (index = 0; index < getTrackCount(); index++) {
         entry[2] = *(int *)((char *)getNoteTrack(index) + 0x24);
