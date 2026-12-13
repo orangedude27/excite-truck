@@ -30,7 +30,7 @@ extern char matNameFmtStr;
 extern char nameKeyStr;
 
 #pragma dont_inline on
-int fn_802B2E00(void *);
+int getMaterialGroupCount(void *);
 int *fn_802B320C(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
@@ -771,7 +771,7 @@ loop:
     fn_802B2E08(*fn_802B320C(container, i));
     i++;
 check:
-    if (i < fn_802B2E00(container)) {
+    if (i < getMaterialGroupCount(container)) {
         goto loop;
     }
 }
@@ -779,7 +779,7 @@ check:
 #pragma push
 #pragma dont_inline on
 /* Return the element count at +4 of a container (whose base pointer is at +0). */
-int fn_802B2E00(void *container) {
+int getMaterialGroupCount(void *container) {
     return ((int *)container)[1];
 }
 #pragma pop
@@ -1064,7 +1064,7 @@ extern void Abend_Log(const char *, ...);
     }
     Abend_Log(lbl_8034A3BC, layerIndex, 0, layers[1]);
 }
-int fn_802B2E00(void *);
+int getMaterialGroupCount(void *);
 int *fn_802B320C(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
@@ -1082,7 +1082,7 @@ loop:
     fn_802B3340(*fn_802B320C(container, i));
     i++;
 check:
-    if (i < fn_802B2E00(container)) {
+    if (i < getMaterialGroupCount(container)) {
         goto loop;
     }
 }
