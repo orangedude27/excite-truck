@@ -56,13 +56,13 @@ static inline void xformv(float *v, float *m, float *out) {
 /* Look up a drivmod helper entry and return a pointer to its data, or a fallback buffer on failure. */
 #pragma push
 #pragma dont_inline on
-char *getDrivmodHelper(int arg0, int helperId) {
-    char *helperEntry;
-    if (findMRJTItemValue(arg0, helperId, &helperEntry) == 0) {
-        Abend_Log(gDrivmodMessages, helperId, gDrivmodName);
+char *getDrivmodHelper(int drivmod, int helperName) {
+    char *entry;
+    if (findMRJTItemValue(drivmod, helperName, &entry) == 0) {
+        Abend_Log(gDrivmodMessages, helperName, gDrivmodName);
         return gEmptyHelper;
     }
-    return helperEntry + 0x24;
+    return entry + 0x24;
 }
 #pragma scheduling on
 #pragma pop
