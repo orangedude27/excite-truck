@@ -111,13 +111,13 @@ void fadeInLapInfoHudValue(f32 *value) {
 }
 
 /* Decay a value toward 0 by delta-time (readFrameTime / 0.35), clamping at 0 when dt > 0. */
-void fadeOutValue(f32 *valuePtr) {
+/* Decay a fade value toward 0 by delta time (dt/0.35 per frame) while dt > 0, clamping at 0. */ void fadeOutValue(f32 *value) {
     f32 step;
     if (readFrameTime() > lbl_80560360) {
         step = readFrameTime() / gFadeDuration;
-        step = *valuePtr - step;
+        step = *value - step;
         step = step > lbl_80560360 ? step : lbl_80560360;
-        *valuePtr = step;
+        *value = step;
     }
 }
 
