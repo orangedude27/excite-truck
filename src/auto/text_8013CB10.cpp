@@ -336,7 +336,7 @@ extern "C" s32 freeNewArrayBlock(s32);
 extern "C" void fn_80128668(void);
 extern "C" f32 getGameElapsedSeconds(void *);
 extern "C" void fn_8001DAE8_2(void *, f32);
-extern "C" s32 lbl_802F9398[6];
+extern "C" s32 gZoneEffectColors[6];
 struct S6_8013D18C { s32 v[6]; };
 extern "C" void **operatorNew(s32, void *);
 extern "C" f32 lbl_80561498;
@@ -778,7 +778,7 @@ extern "C" u32 getZoneEffectColor(u32 arg0) {
     /* Return one of six constant values selected by the given index (modulo 6). */
     u32 index = arg0 % 6;
     s32 values[6];
-    s32 *src = lbl_802F9398;
+    s32 *src = gZoneEffectColors;
     values[0] = *src++;
     values[1] = *src++;
     values[2] = *src++;
