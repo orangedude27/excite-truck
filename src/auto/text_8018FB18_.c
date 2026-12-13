@@ -45,7 +45,7 @@ extern int fn_80191100(void *);
 
 extern float gConstFloatZero;
 extern float gConstFloatOne;
-extern float lbl_805620AC;
+extern float gByteMax;
 extern float gConstFloatHalf;
 extern int gFrameCount;
 extern int lbl_8055E524;
@@ -948,12 +948,12 @@ s32 fn_80190B60(void *obj) {
 /* Read the byte at offset 2 of the buffer pointed to by arg0+8, normalize it from [0,255] to [0,1], and clamp to that range. */
 /* Normalize byte 2 of the object referenced at offset 8 to [0,1] and clamp. */ f32 getByte2AsUnit(void *container) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)container + 8) + 2);
-    f32 normalized = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
+    f32 normalized = ((f32)rawByte - gConstFloatZero) / gByteMax;
     f32 clampedValue;
     if (gConstFloatOne < normalized) {
         clampedValue = gConstFloatOne;
     } else {
-        clampedValue = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
+        clampedValue = ((f32)rawByte - gConstFloatZero) / gByteMax;
     }
     clampedValue = clampedValue > gConstFloatZero ? clampedValue : gConstFloatZero;
     return gConstFloatZero + clampedValue * gConstFloatOne;
@@ -963,12 +963,12 @@ s32 fn_80190B60(void *obj) {
 /* Read the byte at offset 3 of the buffer pointed to by arg0+8, normalize it from [0,255] to [0,1], and clamp to that range. */
 /* Read the byte at offset 3 of the buffer owned by `container`, normalize it from 0..255 to 0..1 and clamp to that range. */ f32 readNormalizedByte(void *container) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)container + 8) + 3);
-    f32 normalized = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
+    f32 normalized = ((f32)rawByte - gConstFloatZero) / gByteMax;
     f32 clampedValue;
     if (gConstFloatOne < normalized) {
         clampedValue = gConstFloatOne;
     } else {
-        clampedValue = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
+        clampedValue = ((f32)rawByte - gConstFloatZero) / gByteMax;
     }
     clampedValue = clampedValue > gConstFloatZero ? clampedValue : gConstFloatZero;
     return gConstFloatZero + clampedValue * gConstFloatOne;
@@ -1073,7 +1073,7 @@ int fn_80190CD0(float value, float min, float max) {
     float t = (value - min) / (max - min);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
     if (clamped > gConstFloatZero) { clamped = clamped; } else { clamped = gConstFloatZero; }
-    return (((int)(gConstFloatHalf + (gConstFloatZero + (clamped * lbl_805620AC)))) >> 4) & 0xF;
+    return (((int)(gConstFloatHalf + (gConstFloatZero + (clamped * gByteMax)))) >> 4) & 0xF;
 }
 #pragma scheduling on
 /* Normalize a value from [rangeMin, rangeMax] to [0, 1], clamp it, then scale and round to a 0..255 integer. */
@@ -1082,7 +1082,7 @@ int fn_80190D38(float value, float rangeMin, float rangeMax) {
     float t = (value - rangeMin) / (rangeMax - rangeMin);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
     if (clamped > gConstFloatZero) { clamped = clamped; } else { clamped = gConstFloatZero; }
-    return (int)(gConstFloatHalf + (gConstFloatZero + (clamped * lbl_805620AC)));
+    return (int)(gConstFloatHalf + (gConstFloatZero + (clamped * gByteMax)));
 }
 
 extern float gHalfwordMax;
@@ -2759,13 +2759,13 @@ int fn_80192C68(void *obj) {
 }
 
 #pragma scheduling invalid_target
-extern f32 gConstFloatZero, gConstFloatOne, lbl_805620AC;
+extern f32 gConstFloatZero, gConstFloatOne, gByteMax;
 #pragma scheduling invalid_target
 /* Reads a packed byte at +6 in the object's linked data (+8), normalizes it to [0,1], and returns the scaled value. */
 f32 getNormalizedPackedByte(void *arg0) {
     #define FLOAT_ZERO gConstFloatZero /* 0.0f: floor of the normalization */
     #define FLOAT_ONE  gConstFloatOne /* 1.0f: ceiling of the normalization */
-    #define FLOAT_255  lbl_805620AC /* 255.0f: 8-bit range divisor */
+    #define FLOAT_255  gByteMax /* 255.0f: 8-bit range divisor */
     u8 packed = *(u8 *)((u8 *)*(void **)((u8 *)arg0 + 8) + 6);
     u8 raw;
     f32 normalized;
@@ -2786,13 +2786,13 @@ f32 getNormalizedPackedByte(void *arg0) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-extern f32 gConstFloatZero, gConstFloatOne, lbl_805620AC, lbl_80562094, lbl_80562138;
+extern f32 gConstFloatZero, gConstFloatOne, gByteMax, lbl_80562094, lbl_80562138;
 #pragma scheduling invalid_target
 f32 getByte5AsSignedUnit(void *object) {
     /* Map unsigned byte +5 of the object referenced at object+8 from 0..255 to the signed range -1..+1, clamped. */
     #define FLOAT_ZERO gConstFloatZero /* 0.0f: floor of the normalization */
     #define FLOAT_ONE  gConstFloatOne /* 1.0f: ceiling of the normalization */
-    #define FLOAT_255  lbl_805620AC /* 255.0f: 8-bit range divisor */
+    #define FLOAT_255  gByteMax /* 255.0f: 8-bit range divisor */
     #define NEG_ONE    lbl_80562094 /* -1.0f: floor of the signed range */
     #define RANGE_TWO  lbl_80562138 /* 2.0f: width of the signed range */
     u8 raw = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 5);
@@ -2812,17 +2812,17 @@ f32 getByte5AsSignedUnit(void *object) {
     #undef RANGE_TWO
 }
 #pragma scheduling on
-extern f32 gConstFloatZero, gConstFloatOne, lbl_80562094, lbl_805620AC, lbl_80562138;
+extern f32 gConstFloatZero, gConstFloatOne, lbl_80562094, gByteMax, lbl_80562138;
 #pragma scheduling invalid_target
 /* Reads byte +4 from the object referenced at arg0+8, normalizes it to [0,1], and maps it to [-1,1] via lbl_80562094 + value*lbl_80562138. */
 /* Map byte +4 of the linked data object (state+8) from [0,255] to [-1,1]: normalize by 255.0f, clamp to [0,1], then return -1.0f + 2.0f * value. */ f32 getByte4AsSignedUnit(void *object) {
     u8 rawByte = *(u8 *)((u8 *)*(void **)((u8 *)object + 8) + 4);
-    f32 normalized = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
+    f32 normalized = ((f32)rawByte - gConstFloatZero) / gByteMax;
     f32 clamped;
     if (gConstFloatOne < normalized) {
         clamped = gConstFloatOne;
     } else {
-        clamped = ((f32)rawByte - gConstFloatZero) / lbl_805620AC;
+        clamped = ((f32)rawByte - gConstFloatZero) / gByteMax;
     }
     clamped = clamped > gConstFloatZero ? clamped : gConstFloatZero;
     return lbl_80562094 + clamped * lbl_80562138;
@@ -2845,11 +2845,11 @@ s32 fn_80192E20(void *obj) {
     packedByte = *(u8 *)((u8 *)*(void **)((u8 *)state + 8) + 6);
     swappedNibbleByte = packedByte & 0x0F;
     swappedNibbleByte = __rlwimi(swappedNibbleByte, packedByte, 4, 24, 27);
-    scaled = ((f32)swappedNibbleByte - gConstFloatZero) / lbl_805620AC;
+    scaled = ((f32)swappedNibbleByte - gConstFloatZero) / gByteMax;
     if (gConstFloatOne < scaled) {
         value = gConstFloatOne;
     } else {
-        value = ((f32)(u8)swappedNibbleByte - gConstFloatZero) / lbl_805620AC;
+        value = ((f32)(u8)swappedNibbleByte - gConstFloatZero) / gByteMax;
     }
     value = value > gConstFloatZero ? value : gConstFloatZero;
     return gConstFloatZero + value * gConstFloatOne;
