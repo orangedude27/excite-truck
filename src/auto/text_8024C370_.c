@@ -394,12 +394,12 @@ unsigned int fn_8024C768(void)
   return ((unsigned int) (((-1) - (var_r16 & 0xFFFF)) | (var_r16 + 1))) >> 0x1FU;
 }
 /* Initialize the 4 player/slot display entries: for each slot copy a localized resource name (max 0x12 bytes) and either clear its data or format a score string, setting the per-slot flag. */ void initPlayerSlotNames(int arg0) {
-    /* Initialize 4 player/slot entries: copy a resource name (0x12 bytes) into lbl_80498A58, fill/clear per-slot data in lbl_80498AA0, and set the per-slot flag in lbl_8055F2D0. */
+    /* Initialize 4 player/slot entries: copy a resource name (0x12 bytes) into lbl_80498A58, fill/clear per-slot data in lbl_80498AA0, and set the per-slot flag in gPlayerSlotInUseFlags. */
     extern char lbl_80498A58[];
     extern char lbl_80498AA0[];
     extern const char lbl_80343FA0[];
     extern const char lbl_80343FB4[];
-    extern unsigned char lbl_8055F2D0;
+    extern unsigned char gPlayerSlotInUseFlags;
     extern int fn_8001EF98(int, int);
     extern void formatGroupedInt(void *, int, int);
     extern void *memset(void *, int, unsigned int);
@@ -411,7 +411,7 @@ unsigned int fn_8024C768(void)
     int slotIndex;
 
     slotIndex = 0;
-    flagDest = &lbl_8055F2D0;
+    flagDest = &gPlayerSlotInUseFlags;
 
     do {
         if (isIdentSlotEmpty(slotIndex) != 0) {
@@ -462,13 +462,13 @@ unsigned int fn_8024C768(void)
 
 #pragma dont_inline reset
 #pragma scheduling on
-extern unsigned char lbl_8055F2D0;
+extern unsigned char gPlayerSlotInUseFlags;
 int disableActiveWindowGroup(int);
 int setActiveWindowMenuIndex(void);
-// For each of the 4 per-slot flags in lbl_8055F2D0, if clear calls disableActiveWindowGroup(slot+1),
+// For each of the 4 per-slot flags in gPlayerSlotInUseFlags, if clear calls disableActiveWindowGroup(slot+1),
 // then calls getCurrentIdentSlot and setActiveWindowMenuIndex.
 void fn_8024CBF4(void) {
-    unsigned char *p = &lbl_8055F2D0;
+    unsigned char *p = &gPlayerSlotInUseFlags;
     int i = 0;
     do {
         if (*p == 0)
