@@ -584,7 +584,7 @@ extern "C" s32 fn_800A71A0(s32 *);
 extern "C" void dispatchFirstStatusCallback(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback sdCardStatusCallback2;
-  extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
+  extern "C" s32 setSdCardStatusCallbacks(Unk800B7E18Callback, Unk800B7E18Callback);
 extern "C" s32 openSdCardDevice(s32, void**);
 extern "C" s32 readSdCardStatus(void*, u32*);
 extern "C" s32 setupSdCard(void*);
@@ -2864,7 +2864,7 @@ extern "C" s32 getSdCardCapacity(u32 *, u16 *);
 
 extern "C" u8 lbl_802F3218[];
 
-extern "C" s32 fn_800BA3F4(Unk800B7E18Callback callback0, Unk800B7E18Callback callback1);
+extern "C" s32 setSdCardStatusCallbacks(Unk800B7E18Callback callback0, Unk800B7E18Callback callback1);
 
 
 extern "C" s32 pollSdCardStatus(void);
