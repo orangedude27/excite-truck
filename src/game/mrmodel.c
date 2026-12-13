@@ -164,7 +164,7 @@ void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
 
 #pragma scheduling on
 /* qsort comparator for model display entries: sort by detail level (short at +6), breaking ties by case-insensitive texture name. */
-int fn_802C544C(void **leftEntryPtr, void **__restrict rightEntryPtr) {
+int mrModelCompareDisplayEntries(void **leftEntryPtr, void **__restrict rightEntryPtr) {
     void *rightEntry = *rightEntryPtr;
     void *leftEntry = *leftEntryPtr;
     short rightDetail = *(short *)((char *)rightEntry + 6);
@@ -216,7 +216,7 @@ void mrModelSortDisplayEntries(void) {
 
     list = lbl_804C1390;
     count = lbl_804C1390[0];
-    qsort((void *)list[2], count, 4, (int (*)(void *, void *))fn_802C544C);
+    qsort((void *)list[2], count, 4, (int (*)(void *, void *))mrModelCompareDisplayEntries);
     level = 1;
     table = MRModel_GetDetailLevelRecord(level);
     *(void **)table = (void *)list[2];
