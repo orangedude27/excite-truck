@@ -1370,11 +1370,11 @@ void *getSkagbagFieldData(void *container, int slot, int index) {
 
 #pragma opt_propagation off
 void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
-    extern int lbl_8055F9B8;
+    extern int gMaterialQueueOverflowCount;
     extern void *gMaterialNodePool;
     /* Append a {value,x,y,z,weight} record to a per-object queue: take a 0x14-byte
      * slot from the tail block, linking in a fresh block from the global node pool
-     * (gMaterialNodePool) when the tail is full; bump lbl_8055F9B8 if no block is free. */
+     * (gMaterialNodePool) when the tail is full; bump gMaterialQueueOverflowCount if no block is free. */
     typedef struct Entry {
         short value; unsigned short padding; float x; float y; float z; float weight;
     } Entry;
@@ -1412,7 +1412,7 @@ void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
         record->x = x;
         { float z = ((float *)pos)[2]; record->y = y; record->z = z; }
         record->value = value; record->weight = weight;
-    } else lbl_8055F9B8 += 1;
+    } else gMaterialQueueOverflowCount += 1;
 }
 #pragma opt_propagation reset
 /* Return the element count at +4 of a container (whose base pointer is at +0). */
@@ -1461,7 +1461,7 @@ typedef struct Unk802B2C98 {
 } Unk802B2C98;
 extern Unk802B2C98 gMaterialSetRegistry;
 
-extern int lbl_8055F9B8;
+extern int gMaterialQueueOverflowCount;
 extern void *gMaterialNodePool;
 
 #pragma push
@@ -1557,5 +1557,5 @@ void fn_802B2D24(void *arg0) {
         index += 4;
         i++;
     }
-    lbl_8055F9B8 = 0;
+    gMaterialQueueOverflowCount = 0;
 }
