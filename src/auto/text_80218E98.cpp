@@ -4363,15 +4363,17 @@ typedef struct TextField {
     char *text;   /* 0xA54 the editable string (0xA58 font, 0xA5C ibeam.img) */
 } TextField;
 
-extern "C" void setTextFieldCaretFromPoint(void *self, s32 x, s32 y) {
-    /* Set the text caret index (at +0x250) to the character position nearest the given point,
-     * computed relative to this object's position, and mark it dirty if it is active. */
-    s32 dx = x - *(s32 *)((u8 *)self + 4);
-    s32 dy = y - *(s32 *)((u8 *)self + 8);
-    *(s32 *)((u8 *)self + 0x250) = ((s32 (*)(s32, s32, s32, s32))findClosestCharIndex)(
-        *(s32 *)((u8 *)self + 0xA58), *(s32 *)((u8 *)self + 0xA54), dx, dy);
-    if (*(u8 *)((u8 *)self + 0x1A) != 0)
-        *(u8 *)((u8 *)self + 0x234) = 1;
+/* Move the text field's caret to the character whose position is nearest the
+   given point (offsets from the widget's top-left); a change marks the widget
+   dirty when it is active. */
+extern "C" void setTextFieldCaretFromPoint(void *widget, s32 x, s32 y) {
+    TextField *field = (TextField *)widget;
+    s32 dx = x - *(s32 *)((u8 *)widget + 4);
+    s32 dy = y - *(s32 *)((u8 *)widget + 8);
+    field->cursor = ((s32 (*)(s32, s32, s32, s32))findClosestCharIndex)(
+        *(s32 *)((u8 *)widget + 0xA58), (s32)field->text, dx, dy);
+    if (field->active != 0)
+        field->dirty = 1;
 }
 
 /* Mark a text widget dirty when it is active, then forward a dispatch call
