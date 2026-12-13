@@ -1115,7 +1115,7 @@ void fn_80293AF4(ChunkSys *effect) {
 #undef ChunkSys_ter_update
 }
 
-void fn_80293B44(void *arg0) {
+void drawTerrainChunks(void *arg0) {
     /* For each active terrain-effect record, dispatch it with MRModel_SetInstanceTransform
      * using the per-record slot byte to select the base object pointer. */
     u8 *record = (u8 *)arg0 + 0x2C;
