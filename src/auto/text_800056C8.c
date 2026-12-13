@@ -161,7 +161,7 @@ void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
 #pragma push
 #pragma dont_inline on
 /* Set the active HUD overlay to `overlay` for every player slot in use. */
-void setAllPlayerHudOverlays(s32 overlay) {
+/* Set the active HUD overlay for every in-use player slot via setPlayerHudOverlay. */ void setAllPlayerHudOverlays(s32 overlay) {
     s32 playerCount = SESSION->playerCount;
     s32 playerIndex = 0;
     for (; playerIndex < playerCount; playerIndex++) {
