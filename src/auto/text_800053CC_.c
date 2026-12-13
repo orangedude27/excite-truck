@@ -16,7 +16,7 @@ extern f32 lbl_80560118;
 #define kMarkScaleX lbl_80560114
 #define kMarkScaleY lbl_80560118
 extern u32 lbl_8034EEB8[];
-extern f32 lbl_8056011C;
+extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
 extern u8 *lbl_8055D350;
 extern void *getSceneState(void);
@@ -121,7 +121,7 @@ extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void);
 extern s32 fn_801B8570(s32);
-extern f32 lbl_8056011C;
+extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);

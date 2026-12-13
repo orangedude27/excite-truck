@@ -27,7 +27,7 @@ extern s32 fn_80128668(void);
 extern s32 hasArenaOverlay(void); /* nonzero while the arena overlay is active */
 extern void *getArenaMaster(void); /* the global arena-event master object */
 extern void *lbl_8055D350; /* session state: [7] player index, +0x10 time window, +0x30 HUD object */
-extern f32 lbl_8056011C; /* zero, pooled as a read-only float constant */
+extern f32 constFloatZero; /* zero, pooled as a read-only float constant */
 extern s32 GetPlayerCarIndex(void);
 extern void *getCarRecord(void);
 extern s32 fn_801B84D8(s32, s32);
@@ -434,7 +434,7 @@ void updateHudFrameDelta(void) {
     s32 currentTickMs;
 
     currentTickMs = KERNEL_GetTimeMs();
-    clampedDeltaSeconds = lbl_8056011C;
+    clampedDeltaSeconds = constFloatZero;
     deltaSeconds = (f32)(currentTickMs - hudFrameTickMs) / constFloat1000;
     clampedDeltaSeconds = (clampedDeltaSeconds > deltaSeconds) ? clampedDeltaSeconds : deltaSeconds;
     hudFrameDeltaSeconds = clampedDeltaSeconds;
@@ -957,7 +957,7 @@ extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void hudDrawWidgetPair(void *, void *, s32);
 extern f32 sin(f32);
 extern f64 lbl_80560128;
-extern f32 lbl_8056011C, lbl_80560130, lbl_8056013C;
+extern f32 constFloatZero, lbl_80560130, lbl_8056013C;
 extern f32 lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C;
 extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
@@ -1007,20 +1007,20 @@ extern "C" void fn_800066B4(void *arg0) {
     else now = KERNEL_GetTimeMs();
     f = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
     if (f < lbl_8056015C) updateUiAnimationClock(1);
-    t0 = (f - lbl_8056011C) / lbl_80560158;
+    t0 = (f - constFloatZero) / lbl_80560158;
     *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
     t0 = lbl_80560130 < t0 ? lbl_80560130 : t0;
-    t0 = t0 > lbl_8056011C ? t0 : lbl_8056011C;
+    t0 = t0 > constFloatZero ? t0 : constFloatZero;
     *(f32 *)&table[1] = lbl_80560160 + t0 * lbl_80560164;
     t1 = (f - lbl_80560168) / lbl_80560158;
     t1 = lbl_80560130 < t1 ? lbl_80560130 : t1;
-    t1 = t1 > lbl_8056011C ? t1 : lbl_8056011C;
+    t1 = t1 > constFloatZero ? t1 : constFloatZero;
     *(f32 *)&table[5] = lbl_80560160 + t1 * lbl_80560164;
     t2 = (f - lbl_8056016C) / lbl_80560158;
     t2 = lbl_80560130 < t2 ? lbl_80560130 : t2;
-    t2 = t2 > lbl_8056011C ? t2 : lbl_8056011C;
+    t2 = t2 > constFloatZero ? t2 : constFloatZero;
     *(f32 *)&table[9] = lbl_80560160 + t2 * lbl_80560164;
-    { f32 zero = lbl_8056011C, one = lbl_80560130, half = lbl_8056013C;
+    { f32 zero = constFloatZero, one = lbl_80560130, half = lbl_8056013C;
     for (i = 0; i < 3; i++) {
         s32 *entry = (s32 *)(table + i * 4);
         u32 item[8];
@@ -1131,7 +1131,7 @@ void drawAwardsList(void *screen) {
     carSlot = 0;
     rowGap = lbl_80560178;
     textLift = lbl_8056017C;
-    zero = lbl_8056011C;
+    zero = constFloatZero;
     hundred = lbl_80560188;
     for (; carSlot < getRealCarRecordCount(); carSlot++) {
         awardCar = fn_801EA9B0(carSlot);
@@ -1180,7 +1180,7 @@ void drawAwardsList(void *screen) {
     char message[0x48];
     if (((s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x2C) + 0x2C0))[0] & 0x10) {
         sprintf(message, (const char *)pressToResetText, resetButtonName);
-        ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&percentSStr, message, resetTextSize, lbl_8056011C, resetTextY);
+        ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&percentSStr, message, resetTextSize, constFloatZero, resetTextY);
     }
 }
 #pragma scheduling on
