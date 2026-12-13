@@ -52,7 +52,7 @@ extern void releaseFontBlock();
 
 extern s32 lbl_8055D4A8;
 extern s32 sHudColorWhite64;
-extern s32 lbl_8055D488;
+extern s32 sHudColorBlack64;
 extern s32 lbl_802ED758[4];
 extern s32 lbl_802ED770[4];
 extern f32 gLayoutRegionTops[][6];
@@ -1228,7 +1228,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
         temp_f0 = *(volatile f32 *)&gFloatOne;
         temp_f8 = (f32)(double)farg0;
         temp = *(volatile s32 *)&sHudColorWhite64;
-        value488 = *(volatile s32 *)&lbl_8055D488;
+        value488 = *(volatile s32 *)&sHudColorBlack64;
         value484 = temp;
         base = lbl_8034F6B0;
         temp_f7 = (f32)(double)farg1;
@@ -1290,7 +1290,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
 extern u32 lbl_802ED788[];
 extern u32 lbl_802ED7A0[];
 extern s32 sHudColorWhite64;
-extern s32 lbl_8055D488;
+extern s32 sHudColorBlack64;
 #pragma scheduling invalid_target
 void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
     volatile s32 sp34, sp30;
@@ -1321,7 +1321,7 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         offset = index * 0x18;
         word = configA[2];
         temp_f5 = (f32)farg1;
-        value488 = *(volatile s32 *)&lbl_8055D488;
+        value488 = *(volatile s32 *)&sHudColorBlack64;
         base = lbl_8034F6B0;
         temp_f6 = (f32)farg2;
         *(volatile u32 *)&sp28 = word;
