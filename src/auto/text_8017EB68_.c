@@ -114,7 +114,7 @@ struct Di718Slot {
 };
 
 /* The control values the bindings drive (object +0x0C), written every frame by
- * PhysDriverUpdate (fn_8017ED00) and read by the physics driver. */
+ * PhysDriverUpdate (updateDriverControls) and read by the physics driver. */
 enum DriverControl {
     CTRL_STEER,      /* 0 steering, -1..1 */
     CTRL_STEER2,     /* 1 the second steering axis (steer2_*) */
@@ -180,7 +180,7 @@ enum DriverBinding {
  * getOrCreateDriverInterface and kept in driverInterfaces[].  Its vtable is lbl_80331E78
  * (fn_80181428 is the base constructor).  fn_8017F718 fills one from the
  * player's options - the bindings, the response levels and the option bytes
- * below - and PhysDriverUpdate (fn_8017ED00) turns those bindings into the
+ * below - and PhysDriverUpdate (updateDriverControls) turns those bindings into the
  * control values each frame.  Only the fields this file's code touches are
  * named; struct DriverInterface further down is an alias for this tag. */
 struct Di718 {
@@ -391,7 +391,7 @@ int fn_8017ECC0(int object, int deleteFlag) {
  * wheel produces - is instead ramped toward +-1 at the level's speed.  The
  * buttons the game only needs an edge for (horn, reverse, help, airlift, gear
  * changes) are latched into the object's flag bytes. */
-void fn_8017ED00(f32 dt) {
+void updateDriverControls(f32 dt) {
 #define InputValue        fn_801A7F98   /* a binding's value, 0..1 */
 #define InputPressed      isControlValuePressed   /* ... above the press threshold */
 #define InputPressedOnce  inputPressedOnce   /* ... on the frame it is pressed */

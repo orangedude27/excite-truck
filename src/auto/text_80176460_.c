@@ -77,7 +77,7 @@ extern void runPostRaceObjectUpdates(void);
 extern void fn_801B235C(void);
 void stepPhysicsStateMachine(void);
 void Abend_Panic(const char *, ...);
-s32 fn_8017ED00(f32);
+s32 updateDriverControls(f32);
 void startRaceRestartFadeOut(void);
 extern void completeRaceRestartFadeOut(void);
 extern s32 MemStreamPtr_tell(s32);
@@ -806,7 +806,7 @@ void updatePhysDriver(void) {
     upper = upper < delta ? upper : delta;
     lower = kMinPhysFrameDelta;
     lower = lower > upper ? lower : upper;
-    fn_8017ED00(lower);
+    updateDriverControls(lower);
     sPrevPhysFrameTime = now;
 }
 #pragma pop
