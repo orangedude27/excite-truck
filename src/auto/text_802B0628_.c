@@ -63,12 +63,12 @@ void callWithCallback(void (*)(void *), void *);
 extern char isSoftWaterMapPresent(void);
 void fn_802B8AE0(void *, void *);
 void fn_802B0710(void);
-int loadTextureByName(int arg0) {
+/* Register texture `name` (scene id 0) when it resolves to a registered resource; otherwise return the invalid handle -2. */ int loadTextureByName(int name) {
     /* If arg0 is non-null and fn_8012C33C() is active, load via RegisterTextureByName(arg0, 0);
        otherwise return -2. */
     int valid = 0;
-    if (arg0 != 0 && fn_8012C33C() != 0) valid = 1;
-    if (valid != 0) return RegisterTextureByName(arg0, 0);
+    if (name != 0 && fn_8012C33C() != 0) valid = 1;
+    if (valid != 0) return RegisterTextureByName(name, 0);
     return -2;
 }
 
