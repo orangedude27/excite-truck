@@ -1324,7 +1324,7 @@ void fn_801A9050(void *arg0, int arg1) {
     ((void (*)(void *, const char *, int *))findInputBindingByName)(arg0, name, (int *)zeros);
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
-void getInputBindingName(char *outName, int maxLen, const char *keySpec) {
+/* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */ void getInputBindingName(char *outName, int maxLen, const char *keySpec) {
     const InputBinding *entry = (const InputBinding *)findInputBinding(keySpec);
     if (entry != 0)
         strncpy(outName, entry->name, maxLen);
