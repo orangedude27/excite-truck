@@ -102,12 +102,12 @@ struct StatEntry {
 };
 
 /* One contest's statistics record: 0xF0 of them per slot from +0x6E04 (stride
- * 0x74), found by name with fn_8001C540.  Its ranking list of up to five
+ * 0x74), found by name with findOrCreateContestRecord.  Its ranking list of up to five
  * entries starts at +0x08, so the list is full at five and the record ends at
  * the count itself. */
 struct StatRecord {
     char *name;                /* +0x00: the contest's name, into the string archive */
-    s32 id;                    /* +0x04: fn_8001C540 matches the caller's id with it */
+    s32 id;                    /* +0x04: findOrCreateContestRecord matches the caller's id with it */
     struct StatEntry entries[5]; /* +0x08: the ranked entries, best first */
     s32 entryCount;            /* +0x6C: how many of them the record holds */
     u8 inUse;                  /* +0x70: the record holds a contest */
@@ -717,7 +717,7 @@ extern const char lbl_802FD894[];
 extern const char lbl_802FD8C4[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_8001C540(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 char *__repair_addr;
 
     s32 *descriptor;
@@ -1102,7 +1102,7 @@ s32 fn_8001CE34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Find the named contest's stat record (without creating it) and return its ranked-entry count, or 0. */
     struct StatRecord *record;
     if (arg1 != 0) {
-        record = (struct StatRecord *)fn_8001C540(arg0, arg1, arg2, 0);
+        record = (struct StatRecord *)findOrCreateContestRecord(arg0, arg1, arg2, 0);
         if (record != 0) {
             return record->entryCount;
         }
@@ -1114,7 +1114,7 @@ s32 getContestSubEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Return a pointer to the indexed sub-entry (0x14 bytes, at +8) in the named record, or 0 if missing/out of range. */
     void *record;
     if (arg1 != 0) {
-        record = fn_8001C540(arg0, arg1, arg2, 0);
+        record = findOrCreateContestRecord(arg0, arg1, arg2, 0);
         if (record != 0) {
             if (arg3 < *(s32 *)((u8 *)record + 0x6C)) {
                 return (s32)((u8 *)record + arg3 * 0x14 + 8);
@@ -1161,7 +1161,7 @@ double score;
     s32 contestName = getContestName(contestIdx);
     void *statRecord;
     if (contestName != 0) {
-        statRecord = fn_8001C540(slot, contestName, recordId, 1);
+        statRecord = findOrCreateContestRecord(slot, contestName, recordId, 1);
         return ((int (*)(void *, s32, s32, double))findContestRankInsertIndex)(statRecord, contestIdx, key, score);
     }
     return 5;
@@ -1194,7 +1194,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
     volatile struct SavedValues saved;
     temp = getContestName(arg1);
     if (temp != 0) {
-        record = fn_8001C540(arg0, temp, arg2, 1);
+        record = findOrCreateContestRecord(arg0, temp, arg2, 1);
         count = findContestRankInsertIndex(record, arg1, arg4, arg6);
         if (5 > count) {
             pool = gStatArchiveDesc;
