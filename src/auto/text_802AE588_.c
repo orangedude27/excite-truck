@@ -126,16 +126,16 @@ void* fn_802AE588(void* object, s32 shouldDelete) {
 }
 
 #pragma scheduling invalid_target
-void allocWaveTableWorkspace(int arg0) {
+/* Fill waveBucketOffsets[1..] with per-level offsets for a gridSize pyramid and allocate the gWaveTableWorkspace buffer sized for it. */ void allocWaveTableWorkspace(int gridSize) {
     /* Build a bucket offset table and allocate a wave table buffer sized for it. */
-    int *offsetPtr = &waveBucketOffsets[1];
+    int *levelOffset = &waveBucketOffsets[1];
     int totalSize = 0;
-    int bucket = 2;
-    while (bucket <= arg0) {
-        *offsetPtr = totalSize;
-        totalSize += (bucket + 1) * 4;
-        offsetPtr++;
-        bucket *= 2;
+    int levelSize = 2;
+    while (levelSize <= gridSize) {
+        *levelOffset = totalSize;
+        totalSize += (levelSize + 1) * 4;
+        levelOffset++;
+        levelSize *= 2;
     }
     *(int *)gWaveTableWorkspace = operatorNewArray(totalSize * 2, &lbl_8055CD7C);
 }
