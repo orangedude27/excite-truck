@@ -1752,8 +1752,8 @@ extern "C" void* fn_801FF364(void* pool, int shouldFree) {
 
 extern "C" void drawDroneGroup(void*, void*);
 void drawDroneGroup(void*, void*);
-extern "C" void fn_801FF420(void*);
-extern "C" void fn_801FF420(void* arg0) {
+extern "C" void drawDronePoolGroups(void*);
+extern "C" void drawDronePoolGroups(void* arg0) {
     char* entry;
     int i;
 
@@ -2053,11 +2053,11 @@ extern "C" void fn_801FF0E4(void* holder) {
 }
 
 /* Draw pass of the DroneManager object (vtable lbl_8033B898, slot 0x14):
- * tail-calls fn_801FF420 on the object pool held inline at +0xE08, which walks
+ * tail-calls drawDronePoolGroups on the object pool held inline at +0xE08, which walks
  * the pool's groups and draws every object pointer in each of them
  * (drawDroneObject draws one object: model handle at +8, transform at +0xC). */
 extern "C" void fn_801FF108(void* manager) {
-    fn_801FF420((char*)manager + 0xE08);
+    drawDronePoolGroups((char*)manager + 0xE08);
 }
 
 /* No-op DroneManager hook: retained as an empty function (its body does nothing
