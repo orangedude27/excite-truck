@@ -220,7 +220,7 @@ extern f32 lbl_80562A98;
 extern f32 lbl_80562A9C;
 extern f32 s_floatEpsilon[];
 extern f32 randFloatInRange(s32, f32, f32);
-extern void *fn_801D32E0(s32, s32, f32 *, f32 *, void *, void *);
+extern void *spawnPhobObject(s32, s32, f32 *, f32 *, void *, void *);
 extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
 extern f32 fabs(f32);
@@ -287,7 +287,7 @@ extern "C" void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
             sp5C[2] += arg1[12];
             if (*e != 0) { r7 = e + 4; } else { r7 = arg0 + 8; }
             if (*e != 0) { r24 = *(s32 *)(e + 0x20); } else { r24 = *(s32 *)(arg0 + 0x24); }
-            obj = (u8 *)fn_801D32E0(*(s32 *)(arg0 + 0x3C), *(s32 *)(e + 0x58), (f32 *)sp38, sp20, r7, arg1);
+            obj = (u8 *)spawnPhobObject(*(s32 *)(arg0 + 0x3C), *(s32 *)(e + 0x58), (f32 *)sp38, sp20, r7, arg1);
             d = *(f32 *)(e + 0x50);
             sp14[0] = sp2C[0] * d; sp14[1] = sp2C[1] * d; sp14[2] = sp2C[2] * d;
             sp8[0] = arg2[0]; sp8[1] = arg2[1]; sp8[2] = arg2[2];
@@ -593,27 +593,34 @@ void readSpawnEffects(void *arg0, void *arg1) {
         virtual void f20();
         virtual void *fn5C(u32);
     };
+    struct EffectList {
+        u8 enabled;
+        f32 minSpeed;
+        struct { s32 id; f32 delay; } effects[4];
+        s32 count;
+    };
     char name[0x20];
     Dummy *item;
     s32 index;
     f32 value;
-    s32 i;
+    EffectList *list = (EffectList *)arg0;
     if (((s32 (*)(void))readSpawnMinSpeed)() != 0) {
-        *(s32 *)((char *)arg0 + 8) = -1;
-        i = 0;
-        *(s32 *)((char *)arg0 + 0x28) = i + 1;
-        while (*(s32 *)((char *)arg0 + 0x28) < 4) {
-            boundedSprintf(name, 0x20, lbl_8033830C, *(s32 *)((char *)arg0 + 0x28));
+        for (s32 j = 0; j < 1; j++) {
+            list->effects[j].id = -1;
+            list->count = j + 1;
+        }
+        while (list->count < 4) {
+            boundedSprintf(name, 0x20, lbl_8033830C, list->count);
             item = (Dummy *)((Dummy *)arg1)->fn5C((u32)name);
             if (item == 0) {
                 break;
             }
             index = item->fn1C((u32)&lbl_8055ABE0);
             value = lbl_80562A90;
-            *(s32 *)((char *)arg0 + *(s32 *)((char *)arg0 + 0x28) * 8 + 8) = index;
+            list->effects[list->count].id = index;
             value = item->fn28((void *)&lbl_8055ABE4, value);
-            *(f32 *)((char *)arg0 + *(s32 *)((char *)arg0 + 0x28) * 8 + 0xC) = value;
-            *(s32 *)((char *)arg0 + 0x28) = *(s32 *)((char *)arg0 + 0x28) + 1;
+            list->effects[list->count].delay = value;
+            list->count++;
         }
     }
 }

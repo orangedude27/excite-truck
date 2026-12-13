@@ -113,7 +113,7 @@ void fn_801D32DC(void) {
 int acquirePhobObject(void);
 void fn_801D3FA4();
 #pragma use_lmw_stmw off
-int fn_801D32E0(int configName, int typeId, int position, int orientation, int spawnParams, int initData) {
+int spawnPhobObject(int configName, int typeId, int position, int orientation, int spawnParams, int initData) {
     int object;
 
     object = acquirePhobObject();
