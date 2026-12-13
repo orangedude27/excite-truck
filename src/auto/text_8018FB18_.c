@@ -96,7 +96,7 @@ extern void *getDeitySlot(s32);
 extern s32 fn_80019B78(void);
 #pragma scheduling invalid_target
 extern s32 operatorNewArray(s32, void *);
-extern s32 fn_80137C74(void);
+extern s32 getPlayerEntryCount(void);
 extern void Abend_Log(const char *, ...);
 extern char lbl_80332E94[], lbl_80332EA0[];
 #define sReplayPktAllocName lbl_80332E94 /* "replaypkt": allocation name for the replay buffers */
@@ -218,7 +218,7 @@ extern "C" void createLocalPlayerCar(void) {
 
 /* Allocate a 0x46500-byte replay-packet buffer for every player and log the total KB allocated. */
 void allocReplayBuffers(void) {
-    s32 playerCount = fn_80137C74();
+    s32 playerCount = getPlayerEntryCount();
     s32 *bufferSlot = (s32 *)sReplayPktBuffers;
     s32 player = 0;
     while (player < playerCount) {
@@ -229,9 +229,9 @@ void allocReplayBuffers(void) {
     Abend_Log(sReplayAllocLog, ((u32)(playerCount * 0x8CA0) >> 7) & 0x3FFFFF);
 }
 #pragma use_lmw_stmw reset
-/* Free and clear every tracked hybrid object slot (count from fn_80137C74). */ void releaseHybridResources(void) {
-    /* Release each tracked object slot (count from fn_80137C74) and clear the slot table. */
-    s32 count = fn_80137C74();
+/* Free and clear every tracked hybrid object slot (count from getPlayerEntryCount). */ void releaseHybridResources(void) {
+    /* Release each tracked object slot (count from getPlayerEntryCount) and clear the slot table. */
+    s32 count = getPlayerEntryCount();
     register s32 *slot = (s32 *)lbl_804349B0;
     register s32 index;
     for (index = 0; index < count; slot++, index++) {
@@ -410,7 +410,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
         mode = *(s32 *)((u8 *)self + 0x28);
         *(void **)replDi = lbl_80332F40;
         *(s32 *)((u8 *)replDi + 0x20) = mode;
-        fn_80137C74();
+        getPlayerEntryCount();
         *(s32 *)((u8 *)replDi + 0x1C) = 0x8CA0;
         replayPkt = ((s32 *)lbl_804349B0)[mode];
         *(s32 *)((u8 *)replDi + 0x18) = replayPkt;

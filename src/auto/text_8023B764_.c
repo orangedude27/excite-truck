@@ -297,8 +297,8 @@ extern u8 lbl_8055F291;
     }
 }
 #pragma opt_propagation reset
-extern int fn_80137C74(void);
-/* Call resetDriverSlot for each index from 0 up to (but not including) fn_80137C74(), then call setBaseEntryCount(1). */
+extern int getPlayerEntryCount(void);
+/* Call resetDriverSlot for each index from 0 up to (but not including) getPlayerEntryCount(), then call setBaseEntryCount(1). */
 void fn_8023BDEC(void) {
     int index = 0;
     goto check;
@@ -306,7 +306,7 @@ body:
     resetDriverSlot(index);
     index++;
 check:
-    if (index < fn_80137C74()) goto body;
+    if (index < getPlayerEntryCount()) goto body;
     setBaseEntryCount(1);
 }
 

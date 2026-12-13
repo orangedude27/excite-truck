@@ -23,7 +23,7 @@ extern void addBgCallback(void *, const char *);
 extern void *operatorNew(s32, const char *);
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
-extern s32 fn_80137C74(void);
+extern s32 getPlayerEntryCount(void);
 extern void *createSound3D(void *, s32, void *, void *);
 extern void *createSoundObject(void *, s32);
 extern void Abend_Log(const char *, ...);
@@ -86,7 +86,7 @@ if (M2C_FIELD(obj, s32 *, 0x1F0) != 0x50) { entry = createSound3D(text, 3, (u8 *
 else {
 entry = createSoundObject(text, 2);
 if (entry != 0) {
-if (fn_80137C74() == 2) {
+if (getPlayerEntryCount() == 2) {
 if ((M2C_FIELD(result->arg0, u8 *, 0x260) & 3) == 0) {
 if (height != M2C_FIELD(entry, f32 *, 0x64)) { M2C_FIELD(entry, u8 *, 0x6C) = 1; M2C_FIELD(entry, f32 *, 0x64) = height; }
 } else if (scale != M2C_FIELD(entry, f32 *, 0x64)) { M2C_FIELD(entry, u8 *, 0x6C) = 1; M2C_FIELD(entry, f32 *, 0x64) = scale; }

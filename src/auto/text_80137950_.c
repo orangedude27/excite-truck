@@ -172,11 +172,11 @@ void* fn_80137C54(int league) {
 }
 
 /* RealName: getBaseEntryCount. Forwards to getRecordEntryCount (the base-table entry count, gBaseEntryCount), whose return value passes through this tail call; callers use it as the player/record count. */
-void fn_80137C74(void) {
+void getPlayerEntryCount(void) {
     getRecordEntryCount();
 }
 
-/* Tail-call thunk: forwards to the setter (fn_800167FC) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by fn_80137C74. */
+/* Tail-call thunk: forwards to the setter (fn_800167FC) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by getPlayerEntryCount. */
 void setBaseEntryCount(void) {
     fn_800167FC();
 }

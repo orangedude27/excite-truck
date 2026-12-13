@@ -56,7 +56,7 @@ static inline s32 get_diff_8(void *ptr) {
 }
 extern s32 getRecordEntryCount(void);
 extern void fn_801CEFD4(s32);
-extern void fn_80137C74(void);
+extern void getPlayerEntryCount(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern void fn_80129AEC(void);
 extern void *getPlayerConfigLong(s32);
@@ -803,7 +803,7 @@ void fn_80009534(void) {
     p24 = lbl_802FB8F0;
     ((u8 *)&lbl_8055D378)[1] = var16;
     fn_801CEFD4(0);
-    fn_80137C74();
+    getPlayerEntryCount();
     __AXGetStackHead_80137CFC(0);
     fn_80129AEC();
     p14 = getPlayerConfigLong(0);

@@ -1069,7 +1069,7 @@ extern int MemStreamPtr_create(int);
 extern void MemStreamPtr_rewind(void *);
 extern void MemStreamPtr_destroy(void *);
 extern int initLineSampler(int, int, int);
-extern int fn_80137C74(void);
+extern int getPlayerEntryCount(void);
 extern int loadStreamObjectOfType(void *, void **, int);
 extern void fn_80179320(void);
 extern void fn_8017D2CC(int);
@@ -1164,7 +1164,7 @@ void fn_80178DD4(int arg0)
     var_r28 += 4;
   }
   while (var_r26_1 < 4);
-  lbl_8055E430 = (void *) fn_80137C74();
+  lbl_8055E430 = (void *) getPlayerEntryCount();
   var_r31 = 0;
   gRotationSweepIndex = var_r31;
   PumpSystemTasks();
@@ -1654,7 +1654,7 @@ extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char lbl_80331B40[];
 extern unsigned char *fourCCToString(long);
-/* Return the cached snapshot of the registered-record count (captured from fn_80137C74 at init), used as the race's record/player count. */
+/* Return the cached snapshot of the registered-record count (captured from getPlayerEntryCount at init), used as the race's record/player count. */
 void* getRecordPlayerCount(void) {
     return lbl_8055E430;
 }

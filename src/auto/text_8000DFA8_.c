@@ -917,7 +917,7 @@ void drawWordWrappedText(s32 color, s32 flags, f32 scale, f32 x, f32 y, f32 widt
  * or more selects the highlighted style, then the panel, its border strips and
  * the scaled text are drawn. */
 void drawUiLabel(s32 message, s32 regionId, s32 unused) {
-    extern s32 fn_80137C74(void);
+    extern s32 getPlayerEntryCount(void);
     extern f32 scaledTextWidth(f32, s32);
     extern f32 fn_80011E04(s32);
     extern f32 getLayoutRegionSplitTop(s32);
@@ -943,7 +943,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     f32 baseX;
     f32 textY;
 
-    entryCount = fn_80137C74();
+    entryCount = getPlayerEntryCount();
     temp = entryCount ^ 2;
     mask = temp >> 1;
     temp &= entryCount;

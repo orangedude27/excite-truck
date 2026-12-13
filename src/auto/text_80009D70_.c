@@ -10,7 +10,7 @@ extern char *findCarDefById(s32);
 extern char *getVehicleByNumber(s32);
 extern s32 *fn_8001675C(s32, s32);
 extern s32 fn_80016804(s32, s32);
-extern s32 fn_80137C74(void);
+extern s32 getPlayerEntryCount(void);
 extern char lbl_80558A08[8];
 extern char lbl_80558A10[1];
 extern f32 lbl_805601F0;
@@ -181,7 +181,7 @@ extern "C" void fn_80009DC8(void *arg0) {
         p->f64.f = zero;
         p->setLabel(b + 0x2C);
         p->kind = 0x51;
-        for (n = 0; n < fn_80137C74(); n++) {
+        for (n = 0; n < getPlayerEntryCount(); n++) {
             if (fn_80016804(p->key, n) != 0) {
                 p->kind = 0x50;
                 p->bits.raw = (p->bits.raw & 0xFC) | (n & 3);

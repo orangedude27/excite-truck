@@ -152,7 +152,7 @@ void* getControlScheme(void) {
 
 extern void LoadBoolOptionValue(long, void *, char *);
 extern void setBoolOption(void);
-extern long fn_80137C74(void);
+extern long getPlayerEntryCount(void);
 extern unsigned long __AXGetStackHead_80137CFC(long);
 extern char gControlOptions[0x400];
 extern long lbl_8055BC54;
@@ -331,7 +331,7 @@ void fn_8023DB68(void) {
     long *savedHead;
     long index;
 
-    lbl_8055BC54 = fn_80137C74();
+    lbl_8055BC54 = getPlayerEntryCount();
     savedHead = &lbl_804987D0[0];
     index = 0;
     while (index < lbl_8055BC54) {
