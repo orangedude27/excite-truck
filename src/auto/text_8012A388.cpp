@@ -2273,14 +2273,14 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
 }
 
 /* Destroys the resource/object handle: refreshes and tears down its state, frees its data buffer, clears state, resets parser linkage, and releases the handle. */
-extern "C" void destroyResourceHandle(s32 arg0) {
-    if (arg0 != 0) {
-        pumpResourceSetLoad(arg0);
-        fn_8012D1A8(arg0);
-        freePhysBlock(*(s32 *)((char *)arg0 + 0xC8));
-        *(s32 *)((char *)arg0 + 0xB8) = 0;
-        destroyResourceSet((void *)(arg0 + 4), -1);
-        releaseAsyncResourceSet((void *)arg0);
+/* Destroy a resource handle: pump pending set loads, tear down its state (fn_8012D1A8), free the +0xC8 data block, clear +0xB8, destroy the resource-set node embedded at +4, and return the handle to the async pool. */ extern "C" void destroyResourceHandle(s32 handle) {
+    if (handle != 0) {
+        pumpResourceSetLoad(handle);
+        fn_8012D1A8(handle);
+        freePhysBlock(*(s32 *)((char *)handle + 0xC8));
+        *(s32 *)((char *)handle + 0xB8) = 0;
+        destroyResourceSet((void *)(handle + 4), -1);
+        releaseAsyncResourceSet((void *)handle);
     }
 }
 
