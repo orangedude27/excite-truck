@@ -428,7 +428,7 @@ extern "C" void drawPaTimingHint(void) {
 /* Hud_UpdateFrameDelta: sample the frame timer, compute delta seconds since the
  * last HUD tick (clamped to >= 0), store it in hudFrameDeltaSeconds, and save the
  * current tick in hudFrameTickMs. constFloat1000 is 1000.0f (ticks-per-second). */
-void updateHudFrameDelta(void) {
+/* Sample the frame timer, store the clamped delta seconds since the last HUD tick, and save the current tick. */ void updateHudFrameDelta(void) {
     f32 deltaSeconds;
     f32 clampedDeltaSeconds;
     s32 currentTickMs;
