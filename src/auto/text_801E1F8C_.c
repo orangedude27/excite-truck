@@ -27,7 +27,7 @@ struct Dummy_801E2100 {
 #pragma cplusplus off
 extern void *secondaryCollisionGroup;
 extern void *primaryCollisionGroup;
-extern char lbl_8055EA38;
+extern char collisionGroupsReady;
 extern f32 lbl_80562CD8;
 extern f32 lbl_80562CDC;
 extern f32 lbl_80562CE0;
@@ -157,7 +157,7 @@ void fn_801E21B4(void *collisionGroup) {
 /* Submits the two active collision-group resources for processing and marks the
  * collision system as initialized. */
 void fn_801E21BC(void) {
-#define gCollisionGroupsReady lbl_8055EA38
+#define gCollisionGroupsReady collisionGroupsReady
 #define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup secondaryCollisionGroup
 #define CollisionGroup_prepare fn_801A47FC
@@ -185,7 +185,7 @@ void fn_801E21BC(void) {
 }
 /* Clears collision-group readiness and tears down both active collision groups (vtable slot at +0x14), then clears their pointers. */
 void fn_801E222C(void) {
-    lbl_8055EA38 = 0;
+    collisionGroupsReady = 0;
     if (primaryCollisionGroup != 0) {
         ((void (*)(void))(*(void **)((char *)primaryCollisionGroup + 0x14)))();
         primaryCollisionGroup = 0;
