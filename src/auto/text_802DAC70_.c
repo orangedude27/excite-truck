@@ -13,7 +13,7 @@ extern void fn_8001BA68(void);
  * fn_8000D838, then constructs the fixed-size element arrays at gBoneMatrixTable
  * (0x30-byte elements, 0x16 entries) and cpuLightParams (0xC-byte elements,
  * 0x51 entries) using fn_8002F53C with their respective callbacks. */
-void fn_802DAC70(void) {
+void initBoneAndLightTables(void) {
     fn_8000D838(&lbl_8055FE50);
     fn_8002F53C(gBoneMatrixTable, fn_80144DC8, 0, 0x30, 0x16);
     fn_8002F53C(cpuLightParams, fn_8001BA68, 0, 0xC, 0x51);
@@ -21,5 +21,5 @@ void fn_802DAC70(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802DAC70_0)(void) = fn_802DAC70;
+__declspec(section ".ctors") void (* const _ctor_fn_802DAC70_0)(void) = initBoneAndLightTables;
 #pragma force_active reset

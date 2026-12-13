@@ -1,6 +1,6 @@
 // stackalloc — stack allocator (StackAlloc::buf, BoneHandleAlloc).
 // Recovered TU window 0x802D9C5C..0x802DAC70+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_802DAC70 (+ .ctors slot 0x802ED5D0) remains in
+// Static-init thunk initBoneAndLightTables (+ .ctors slot 0x802ED5D0) remains in
 // auto/text_802DAC70_.c pending a promotion pass.
 extern void *boneHandleAlloc;
 extern void *operatorNew(int, void *);
