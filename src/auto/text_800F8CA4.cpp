@@ -1460,7 +1460,7 @@ static inline void SoundPlayer_InsertPriorityList_Str(s32 player, void *sound) {
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((u8 *)(player + 0xC), &it, (u8 *)sound + 0xC8);
 }
 #pragma pop
-extern "C" void* fn_800F07EC(void*, void*);
+extern "C" void* constructSeqSound(void*, void*);
 struct BasicSoundVirtualsEarly {
     virtual void v0();
     virtual void v1();
@@ -1518,7 +1518,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
 #define LIST_INSERT Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode
 #define LIST_ERASE Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator
 #define POOL_ALLOC AllocImpl__Q44nw4r3snd6detail8PoolImplFv
-#define NEW_STRM_SOUND fn_800F07EC            /* SeqSound::SeqSound() */
+#define NEW_STRM_SOUND constructSeqSound            /* SeqSound::SeqSound() */
 #define CHECK_PLAYABLE CheckPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFiPQ46nw4hbm3snd6detail19ExternalSoundPlayer
 #define EXTERNAL_INSERT_SOUND InsertSoundList__Q46nw4hbm3snd6detail19ExternalSoundPlayerFPQ46nw4hbm3snd6detail10BasicSound
 #define FRAME_HEAP_CLEAR fn_800EC1A4          /* FrameHeap::Clear() */

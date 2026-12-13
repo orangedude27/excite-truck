@@ -2419,7 +2419,7 @@ static inline void SoundPlayer_InsertPriorityList_Str(s32 player, void *sound) {
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((u8 *)(player + 0xC), &it, (u8 *)sound + 0xC8);
 }
 #pragma pop
-extern "C" void* fn_800F07EC(void*, void*);
+extern "C" void* constructSeqSound(void*, void*);
 struct BasicSoundVirtualsEarly {
     virtual void v0();
     virtual void v1();

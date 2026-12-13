@@ -101,7 +101,7 @@ extern "C" void fn_800F07E4(s32 derivedThis) {
 /* Construct a nw4r::snd::detail::SeqSound: initialize the base BasicSound,
  * install the SeqSound vtable, initialize the embedded SeqPlayer at +0xD8,
  * and set up the initial instance-manager/state fields. */
-extern "C" void *fn_800F07EC(void *sound, s32 instanceManager) {
+extern "C" void *constructSeqSound(void *sound, s32 instanceManager) {
     __ct__Q44nw4r3snd6detail10BasicSoundFv();
     *(void **)sound = sSeqSoundVtable;
     constructSeqPlayer((u8 *)sound + 0xD8, sSeqSoundVtable);
