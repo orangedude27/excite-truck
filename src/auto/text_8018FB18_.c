@@ -1076,13 +1076,15 @@ extern "C" void fn_80190CBC(void *container) {
     return (((int)(gConstFloatHalf + (gConstFloatZero + (clamped * gByteMax)))) >> 4) & 0xF;
 }
 #pragma scheduling on
-/* Normalize a value from [rangeMin, rangeMax] to [0, 1], clamp it, then scale and round to a 0..255 integer. */
+/* Map `value` from [rangeMin, rangeMax] onto 0..255: normalize it, clamp the
+ * result to [0, 1], scale by 255 and round.  Same shape as quantizeTo4BitLevel
+ * but a whole byte; fills the replay driver status bytes. */
 int quantizeToByteLevel(float value, float rangeMin, float rangeMax) {
-    float clamped = 1.0f;
-    float t = (value - rangeMin) / (rangeMax - rangeMin);
-    if (clamped < t) { clamped = clamped; } else { clamped = t; }
-    if (clamped > gConstFloatZero) { clamped = clamped; } else { clamped = gConstFloatZero; }
-    return (int)(gConstFloatHalf + (gConstFloatZero + (clamped * gByteMax)));
+    float upper = 1.0f;
+    float ratio = (value - rangeMin) / (rangeMax - rangeMin);
+    if (upper < ratio) { upper = upper; } else { upper = ratio; }
+    if (upper > gConstFloatZero) { upper = upper; } else { upper = gConstFloatZero; }
+    return (int)(gConstFloatHalf + (gConstFloatZero + (upper * gByteMax)));
 }
 
 extern float gHalfwordMax;
