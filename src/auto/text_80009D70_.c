@@ -439,7 +439,6 @@ void queueTrackEffectSetLoads(void) {
 }
 
 /* Block until the three track effect sets loadTrackResources queued (track name, resource variant, weather variant) have finished loading. */ void waitForTrackEffectResources(void) {
-    /* Wait until the track effect sets whose names are stored in gTrackEffectNames (+0x18 always, +0x58 when hasResourceVariant, +0x98 when hasWeatherVariant) have finished loading. */
     typedef struct TrackEffectNames {
         char unused_00[0x18];
         char trackName[0x40];    /* 0x18 */
