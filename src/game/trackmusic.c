@@ -210,7 +210,6 @@ long fn_8020F6F8(void) {
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 void trackMusicShufflePlayOrder(void)
 {
   long count = gTrackMusicPathList.m_count;
@@ -238,7 +237,6 @@ void trackMusicShufflePlayOrder(void)
   }
   gTrackMusicOrderCursor = 0;
 }
-#pragma scheduling on
 #pragma use_lmw_stmw on
 /* Rebuild the track-music list from the dash's scanned music table - one
    path per scanned song, as many as the list's buffer holds - and rebuild
