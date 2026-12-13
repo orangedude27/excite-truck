@@ -2758,16 +2758,16 @@ already_built:
 #undef msgWakeSoundThread
 }
 
-extern "C" s32 soundThreadRun(s32 arg0) {
+/* SoundThread's OSThread entry: init its message queue (+0x2338), register the AX mix callback node (+0x2378), run the message loop, then unregister and return 0. */ extern "C" s32 soundThreadRun(s32 self) {
     /* Sound thread entry: set up message queue and AX callback, run thread loop, then clean up. */
-    OSInitMessageQueue((void*)(arg0 + 0x2338), (void*)(arg0 + 0x2358), 8);
-    void* manager = Instance__15EmissionManagerFv();
+    OSInitMessageQueue((void*)(self + 0x2338), (void*)(self + 0x2358), 8);
+    void* axManager = Instance__15EmissionManagerFv();
     RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(
-        manager, (void*)(arg0 + 0x2378), soundThreadAxCallback);
-    fn_800FA7E0((void*)arg0);
-    manager = Instance__15EmissionManagerFv();
+        axManager, (void*)(self + 0x2378), soundThreadAxCallback);
+    fn_800FA7E0((void*)self);
+    axManager = Instance__15EmissionManagerFv();
     UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNode(
-        manager, (void*)(arg0 + 0x2378));
+        axManager, (void*)(self + 0x2378));
     return 0;
 }
 
