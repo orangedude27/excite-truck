@@ -46,7 +46,7 @@ extern void fn_80128668(void *);
 }
 #pragma push
 #pragma processor 750
-void fn_800123EC(float arg0) {
+void drawScreenFade(float arg0) {
     int color;
     fn_802C92D0();
     color = ((int)(lbl_80560348 * arg0) > 0) ? (int)(lbl_80560348 * arg0) : 0;
@@ -116,13 +116,13 @@ void dropProgressMessage(const char *message) {
     sProgressMessage[0] = 0;
 }
 
-extern void fn_800123EC(float);
+extern void drawScreenFade(float);
 /* Tail-call thunk: forwards the per-frame fade fraction (arriving in f1) straight to
- * the fade renderer (fn_800123EC), which clamps 255*opacity into an alpha and draws a
+ * the fade renderer (drawScreenFade), which clamps 255*opacity into an alpha and draws a
  * screen-filling quad. The void-function cast avoids argument setup so the call emits
  * a bare tail branch instead of a call/return pair. */
 void fn_80012624(void) {
-    ((void(*)(void))fn_800123EC)();
+    ((void(*)(void))drawScreenFade)();
 }
 
 #pragma push
