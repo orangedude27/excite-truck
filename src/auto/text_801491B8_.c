@@ -25,7 +25,7 @@ extern f32 fn_8014AEC8(void *);
 extern f32 fn_8014AED8(void *);
 extern u8 fn_8014AEE0(void *);
 extern u8 fn_8014AEE8(void *);
-extern void fn_8014AEF0(void *);
+extern void advanceActiveTimer(void *);
 extern s32 fn_8014AF58(void *);
 extern void initChildListIterator(void *, void *, s32);
 extern s32 fn_8014AD64(void *);
@@ -873,7 +873,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
     while (fn_8014ADD0(it) != 0)
     {
       fn_8014AF58(it);
-      fn_8014AEF0(it);
+      advanceActiveTimer(it);
       fn_8014AF58(it);
       if (fn_8014AEE8(it) == 0)
       {
@@ -1168,7 +1168,7 @@ u8 fn_8014AEE8(void *object) {
 }
 
 /* If active, advance the timer at offset 0xC by lbl_80561650 scaled by fn_80176A2C() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
-void fn_8014AEF0(void *object) {
+void advanceActiveTimer(void *object) {
     f32 deltaScale;
     if (*((u8 *)object + 4) != 0) {
         s32 state = getGameFlowState() - 2;
