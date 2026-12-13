@@ -1100,166 +1100,135 @@ extern float lbl_805624AC, lbl_805624DC, lbl_805624E0, lbl_805624E4;
 extern "C" void updateObstacle(void *arg0) {
     extern void updateNodeTransform(void *, int, int, int, int, int, int, int);
     extern void appendEventRecord(int, void *, int);
+    struct Mtx48 {
+        s32 w[12];
+    };
+    struct Obstacle {
+        virtual void d0();
+        virtual void d1();
+        virtual void d2();
+        u8 pad_04[0x38];
+        Mtx48 mtx;
+        u8 pad_6c[0x04];
+        f32 rot[9];
+        Vec worldPos;
+        u8 pad_a0[0x78];
+        Vec vel;
+        Vec angVel;
+        u8 pad_130[0xb4];
+        s32 field_1e4;
+        u8 pad_1e8;
+        u8 field_1e9;
+        u8 pad_1ea[2];
+        Mtx48 initMtx;
+        f32 activateTime;
+        u8 isActive;
+        u8 field_221;
+        u8 field_222;
+        u8 pad_223[5];
+        Vec localPt;
+        u8 field_234;
+        u8 field_235;
+        u8 pad_236[2];
+        f32 timer;
+    };
     struct Work {
         float first[3];
         float second[3];
         Vec output;
         void *object;
-        s32 flag;
+        u8 flag;
     } work;
+    Obstacle *obj = (Obstacle *)arg0;
     char *p = (char *)arg0;
-    register unsigned int flag;
-    register int t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    float scale, first;
-    if (*(unsigned char *)(p + 0x222) != 0) {
-        *(unsigned char *)(p + 0x1e9) = 0;
+    if (obj->field_222 != 0) {
+        obj->field_1e9 = 0;
         fn_8017C7C8(arg0, work.second, work.first);
         return;
     }
-    if (PSVECDotProduct((Vec *)(p + 0x118), (Vec *)(p + 0x118)) > lbl_805624DC ||
-        PSVECDotProduct((Vec *)(p + 0x124), (Vec *)(p + 0x124)) > lbl_805624DC) {
+    if (PSVECDotProduct(&obj->vel, &obj->vel) > lbl_805624DC ||
+        PSVECDotProduct(&obj->angVel, &obj->angVel) > lbl_805624DC) {
         if (*(float *)(p + 0x64) > lbl_805624E0)
             activateObstacle(arg0);
     }
-    if (*(unsigned char *)(p + 0x220) != 0) {
+    if (obj->isActive != 0) {
         if (gFrameCount == 1 ||
-            sCurrentGameTime > lbl_805624AC + *(float *)(p + 0x21c)) {
+            sCurrentGameTime > lbl_805624AC + obj->activateTime) {
             fn_801AC254(arg0);
-            scale = sZeroF32;
-            *(float *)(p + 0x124) = scale;
-            *(float *)(p + 0x128) = scale;
-            *(float *)(p + 0x12c) = scale;
-            *(float *)(p + 0x118) = scale;
-            *(float *)(p + 0x11c) = scale;
-            *(float *)(p + 0x120) = scale;
-        } else if (*(unsigned char *)(p + 0x221) == 0) {
+            obj->angVel.x = 0.0f;
+            obj->angVel.y = 0.0f;
+            obj->angVel.z = 0.0f;
+            obj->vel.x = 0.0f;
+            obj->vel.y = 0.0f;
+            obj->vel.z = 0.0f;
+        } else if (obj->field_221 == 0) {
             fn_8017B81C(arg0);
-            {
-                float check, r5, r4, r3, r2, r1, r0;
-                float f, e, d, c, b, a;
-                float s;
-                register s32 needCall;
-                a = *(volatile float *)(p + 0x118);
-                s = *(volatile float *)&lbl_805624E4;
-                r0 = a * s;
-                b = *(volatile float *)(p + 0x11c);
-                c = *(volatile float *)(p + 0x120);
-                r1 = b * s;
-                d = *(volatile float *)(p + 0x124);
-                r2 = c * s;
-                e = *(volatile float *)(p + 0x128);
-                r3 = d * s;
-                f = *(volatile float *)(p + 0x12c);
-                r4 = e * s;
-                r5 = f * s;
-                check = *(volatile float *)(p + 0x238);
-                *(float *)(p + 0x118) = r0;
-                needCall = check > sZeroF32;
-                *(float *)(p + 0x12c) = r5;
-                *(float *)(p + 0x11c) = r1;
-                *(float *)(p + 0x120) = r2;
-                *(float *)(p + 0x124) = r3;
-                *(float *)(p + 0x128) = r4;
-                if (needCall)
-                    clampObstacleAxisVelocity(arg0);
-            }
-            flag = 0;
-            if (*(unsigned char *)(p + 0x234) != 0 &&
-                *(float *)(p + 0x4c) > lbl_80562478)
-                flag = 1;
-            *(unsigned char *)(p + 0x234) = (unsigned char)flag;
+            obj->vel.x *= 0.99983317f;
+            obj->vel.y *= 0.99983317f;
+            obj->vel.z *= 0.99983317f;
+            obj->angVel.x *= 0.99983317f;
+            obj->angVel.y *= 0.99983317f;
+            obj->angVel.z *= 0.99983317f;
+            if (obj->timer > 0.0f)
+                clampObstacleAxisVelocity(arg0);
+            obj->field_234 = (obj->field_234 != 0 && *(float *)(p + 0x4c) > lbl_80562478);
         } else {
             fn_8017B81C(arg0);
-            t0 = *(int *)(p + 0x1ec);
-            t1 = *(int *)(p + 0x1f0);
-            t2 = *(int *)(p + 0x1f4);
-            t3 = *(int *)(p + 0x1f8);
-            t4 = *(int *)(p + 0x1fc);
-            t5 = *(int *)(p + 0x200);
-            t6 = *(int *)(p + 0x204);
-            t7 = *(int *)(p + 0x208);
-            t8 = *(int *)(p + 0x20c);
-            t9 = *(int *)(p + 0x210);
-            t10 = *(int *)(p + 0x214);
-            t11 = *(int *)(p + 0x218);
-            scale = sZeroF32;
-            *(float *)(p + 0x124) = scale;
-            *(float *)(p + 0x128) = scale;
-            *(float *)(p + 0x12c) = scale;
-            *(float *)(p + 0x118) = scale;
-            *(float *)(p + 0x11c) = scale;
-            *(float *)(p + 0x120) = scale;
-            *(int *)(p + 0x3c) = t0;
-            *(int *)(p + 0x40) = t1;
-            *(int *)(p + 0x44) = t2;
-            *(int *)(p + 0x48) = t3;
-            *(int *)(p + 0x4c) = t4;
-            *(int *)(p + 0x50) = t5;
-            *(int *)(p + 0x54) = t6;
-            *(int *)(p + 0x58) = t7;
-            *(int *)(p + 0x5c) = t8;
-            *(int *)(p + 0x60) = t9;
-            *(int *)(p + 0x64) = t10;
-            *(int *)(p + 0x68) = t11;
+            obj->angVel.x = 0.0f;
+            obj->angVel.y = 0.0f;
+            obj->angVel.z = 0.0f;
+            obj->vel.x = 0.0f;
+            obj->vel.y = 0.0f;
+            obj->vel.z = 0.0f;
+            obj->mtx = obj->initMtx;
             ((void (*)(void *))updateNodeTransform)(arg0);
         }
         if (*(float *)(p + 0x64) < lbl_805624E0) {
-            struct Dummy { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); };
-            ((Dummy *)arg0)->d2();
+            obj->d2();
         }
     }
-    if (*(unsigned char *)(p + 0x235) != 0) {
-        if ((char *)&work.output == p + 0x228) {
-            register float f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12;
-            f0 = *(volatile float *)(p + 0x7c);
-            f6 = *(volatile float *)(p + 0x22c);
-            f2 = *(volatile float *)(p + 0x80);
-            f4 = f6 * f0;
-            f11 = *(volatile float *)(p + 0x84);
-            f1 = *(volatile float *)(p + 0x70);
-            f2 = f6 * f2;
-            f0 = *(volatile float *)(p + 0x228);
-            f3 = *(volatile float *)(p + 0x74);
-            f5 = f0 * f1;
-            f10 = *(volatile float *)(p + 0x78);
-            f3 = f0 * f3;
-            f8 = *(volatile float *)(p + 0x88);
-            f1 = f0 * f10;
-            f0 = f6 * f11;
-            f7 = *(volatile float *)(p + 0x230);
-            f9 = *(volatile float *)(p + 0x8c);
-            f5 = f5 + f4;
-            f6 = f7 * f8;
-            f12 = *(volatile float *)(p + 0x90);
-            f3 = f3 + f2;
-            f4 = f7 * f9;
-            f2 = f7 * f12;
-            f0 = f1 + f0;
-            f5 = f6 + f5;
-            f1 = f4 + f3;
-            f0 = f2 + f0;
-            work.output.x = f5;
-            work.output.y = f1;
-            work.output.z = f0;
+    if (obj->field_235 != 0) {
+        if (&work.output == &obj->localPt) {
+            f32 x, y, z;
+            f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
+            m3 = obj->rot[3];
+            m4 = obj->rot[4];
+            m5 = obj->rot[5];
+            m0 = obj->rot[0];
+            m1 = obj->rot[1];
+            m2 = obj->rot[2];
+            m6 = obj->rot[6];
+            m7 = obj->rot[7];
+            m8 = obj->rot[8];
+            x = obj->localPt.x;
+            y = obj->localPt.y;
+            z = obj->localPt.z;
+            work.output.x = z * m6 + (x * m0 + y * m3);
+            work.output.y = z * m7 + (x * m1 + y * m4);
+            work.output.z = z * m8 + (x * m2 + y * m5);
         } else {
-            work.output.x = *(float *)(p + 0x7c) * *(float *)(p + 0x22c) +
-                *(float *)(p + 0x70) * *(float *)(p + 0x228) +
-                *(float *)(p + 0x88) * *(float *)(p + 0x230);
-            work.output.y = *(float *)(p + 0x80) * *(float *)(p + 0x22c) +
-                *(float *)(p + 0x74) * *(float *)(p + 0x228) +
-                *(float *)(p + 0x8c) * *(float *)(p + 0x230);
-            work.output.z = *(float *)(p + 0x84) * *(float *)(p + 0x22c) +
-                *(float *)(p + 0x78) * *(float *)(p + 0x228) +
-                *(float *)(p + 0x90) * *(float *)(p + 0x230);
+            f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+            m10 = obj->rot[3];
+            m00 = obj->rot[0];
+            m20 = obj->rot[6];
+            work.output.x = obj->localPt.z * m20 + (obj->localPt.x * m00 + obj->localPt.y * m10);
+            m11 = obj->rot[4];
+            m01 = obj->rot[1];
+            m21 = obj->rot[7];
+            work.output.y = obj->localPt.z * m21 + (obj->localPt.x * m01 + obj->localPt.y * m11);
+            m12 = obj->rot[5];
+            m02 = obj->rot[2];
+            m22 = obj->rot[8];
+            work.output.z = obj->localPt.z * m22 + (obj->localPt.x * m02 + obj->localPt.y * m12);
         }
-        work.output.x += *(float *)(p + 0x94);
-        work.output.y += *(float *)(p + 0x98);
-        work.output.z += *(float *)(p + 0x9c);
+        work.output.x += obj->worldPos.x;
+        work.output.y += obj->worldPos.y;
+        work.output.z += obj->worldPos.z;
         work.object = arg0;
-        work.flag = *(unsigned char *)(p + 0x234);
+        work.flag = obj->field_234;
         appendEventRecord(9, &work.output, 0x14);
     }
-    *(int *)(p + 0x1e4) = 0;
+    obj->field_1e4 = 0;
 }
 #pragma cplusplus reset
 
