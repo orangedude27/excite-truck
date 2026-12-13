@@ -920,19 +920,21 @@ void fn_8023AEEC(void *selector) {
 }
 
 s32 updateUiAnimationClock(s32);
-/* If the current mode (getActiveWindowMenuIndex) being 4 differs from the stored flag, updates the flag and sets state at offset 0x1C accordingly. */
-void updateEraseDataPageFromMenu(void *obj) {
-    unsigned int temp_r31;
+/* Show page 1 of the erase-data options row while that row is the selected menu
+ * entry (menu index 4) and page 0 otherwise; restart the UI animation clock and
+ * remember the state in +0x20 so this only runs when the state changes. */
+void updateEraseDataPageFromMenu(void *row) {
+    unsigned int selected;
 
-    temp_r31 = getActiveWindowMenuIndex() == 4;
-    if (*((unsigned char *)obj + 0x20) != temp_r31) {
+    selected = getActiveWindowMenuIndex() == 4;
+    if (*((unsigned char *)row + 0x20) != selected) {
         updateUiAnimationClock(0);
-        if (temp_r31 != 0) {
-            *(s32 *)((char *)obj + 0x1C) = 1;
+        if (selected != 0) {
+            *(s32 *)((char *)row + 0x1C) = 1;
         } else {
-            *(s32 *)((char *)obj + 0x1C) = 0;
+            *(s32 *)((char *)row + 0x1C) = 0;
         }
-        *((unsigned char *)obj + 0x20) = temp_r31;
+        *((unsigned char *)row + 0x20) = selected;
     }
 }
 
