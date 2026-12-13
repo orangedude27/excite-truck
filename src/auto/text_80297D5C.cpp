@@ -5,7 +5,7 @@ extern "C" int operatorNew(int, const char*);
     extern "C" void fn_80298A48(void);
     extern "C" void* getNoteTrack(int);
     extern "C" void* fn_802988A4(void*);
-    extern "C" void* fn_8029B938(void*);
+    extern "C" void* constructBackfireMan(void*);
 extern "C" int fn_8029BD14(int);
 extern "C" void* setupBoostFireEffects(void*);
 extern "C" void* getSceneState(void);
@@ -247,7 +247,7 @@ extern "C" void fn_80297ED4(void) {
 
     obj = operatorNew(0xA4, effectNames + 0x64);
     if (obj != 0) {
-        obj = (int)fn_8029B938((void *)obj);
+        obj = (int)constructBackfireMan((void *)obj);
     }
     gBackfireMan = (void *)obj;
 
@@ -2325,7 +2325,7 @@ struct BackfireSlot {
     void *note;     /* +0x10: the note the backfire is lit on */
 };
 
-/* The "BackfireMan" object (gBackfireMan, 0xA4 bytes, built by fn_8029B938): the
+/* The "BackfireMan" object (gBackfireMan, 0xA4 bytes, built by constructBackfireMan): the
  * "ExhaustTorchMan" it drives is at +0 and getTrackCount() backfire slots follow
  * from +4. */
 struct BackfireMan {
@@ -2444,7 +2444,7 @@ extern "C" void fn_8029B824(void *arg0)
 }
 #pragma pop
 /* Allocates and constructs the BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): initializes its ExhaustTorchMan, stores it, registers fn_8029BFF8 on event slot 4, resets per-track backfire state, and returns the BackfireMan. */
-extern "C" void* fn_8029B938(void* arg0) {
+extern "C" void* constructBackfireMan(void* arg0) {
     int result = operatorNew(0x1FC, lbl_80349550);
     if (result != 0) {
         result = ExhaustTorchMan_init((void*)result);
