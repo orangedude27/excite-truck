@@ -264,27 +264,27 @@ extern "C" void drawActiveDrone(void* object) {
     }
 }
 
-extern "C" void initSpawnedDrone(void* arg0, void* arg1) {
+/* Initializes a drone path/transform slot: binds it to source, resets the index, writes an identity matrix, and copies the source position. */ extern "C" void initSpawnedDrone(void* slot, void* source) {
     /* Initialize a path/transform slot: bind it to source, reset index, set identity matrix, and copy source position. */
     float zero = lbl_80563034;
     float one = lbl_80563030;
-    *(void**)((char*)arg0 + 4) = arg1;
-    *(int*)((char*)arg0 + 0x3C) = 0;
-    *(float*)((char*)arg0 + 0xC) = one;
-    *(float*)((char*)arg0 + 0x10) = zero;
-    *(float*)((char*)arg0 + 0x14) = zero;
-    *(float*)((char*)arg0 + 0x18) = zero;
-    *(float*)((char*)arg0 + 0x1C) = one;
-    *(float*)((char*)arg0 + 0x20) = zero;
-    *(float*)((char*)arg0 + 0x24) = zero;
-    *(float*)((char*)arg0 + 0x28) = zero;
-    *(float*)((char*)arg0 + 0x2C) = one;
-    *(float*)((char*)arg0 + 0x30) = zero;
-    *(float*)((char*)arg0 + 0x34) = zero;
-    *(float*)((char*)arg0 + 0x38) = zero;
-    *(float*)((char*)arg0 + 0x30) = *(float*)((char*)arg1 + 0x10);
-    *(float*)((char*)arg0 + 0x34) = *(float*)((char*)arg1 + 0x14);
-    *(float*)((char*)arg0 + 0x38) = *(float*)((char*)arg1 + 0x18);
+    *(void**)((char*)slot + 4) = source;
+    *(int*)((char*)slot + 0x3C) = 0;
+    *(float*)((char*)slot + 0xC) = one;
+    *(float*)((char*)slot + 0x10) = zero;
+    *(float*)((char*)slot + 0x14) = zero;
+    *(float*)((char*)slot + 0x18) = zero;
+    *(float*)((char*)slot + 0x1C) = one;
+    *(float*)((char*)slot + 0x20) = zero;
+    *(float*)((char*)slot + 0x24) = zero;
+    *(float*)((char*)slot + 0x28) = zero;
+    *(float*)((char*)slot + 0x2C) = one;
+    *(float*)((char*)slot + 0x30) = zero;
+    *(float*)((char*)slot + 0x34) = zero;
+    *(float*)((char*)slot + 0x38) = zero;
+    *(float*)((char*)slot + 0x30) = *(float*)((char*)source + 0x10);
+    *(float*)((char*)slot + 0x34) = *(float*)((char*)source + 0x14);
+    *(float*)((char*)slot + 0x38) = *(float*)((char*)source + 0x18);
 }
 
 #pragma push
