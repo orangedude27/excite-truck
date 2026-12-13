@@ -2739,7 +2739,7 @@ int fn_801D770C(int object, int deleteFlag) {
 }
 
 /* Destructor-like helper: clear embedded state at offsets +0x24, +0x28, +0x2C, then optionally free the object. */
-void *clearFieldsAndFreeObject(void *object, int shouldDelete) {
+/* Element destructor helper: zeroes the embedded ints at +0x24/+0x28/+0x2C, then frees the object via the delete entry point when shouldDelete > 0; returns the object. */ void *clearFieldsAndFreeObject(void *object, int shouldDelete) {
     if (object != 0) {
         if (((int)object + 0x24) != 0) {
             if (((int)object + 0x24) != 0) {
