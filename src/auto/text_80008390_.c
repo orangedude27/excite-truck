@@ -77,7 +77,7 @@ extern void Sound_start(void);
 extern s32 isInputPending(void);
 extern s32 readLatestKey(void);
 extern void getInputNibble(void);
-extern s32 fn_80137C98(void);
+extern s32 findContextLeagueIndex(void);
 extern s32 Abend_Log(void *, ...);
 extern void fn_80008F98(void);
 extern void updateUiAnimationClock(s32);
@@ -877,7 +877,7 @@ skip16:
             if (HomeMenu_isActive() != 0)
                 goto do_print;
             getInputNibble();
-            if (fn_80137C98() >= 0)
+            if (findContextLeagueIndex() >= 0)
                 goto check54;
         do_print:
             Abend_Log(p24 + 0x268);

@@ -1702,7 +1702,7 @@ s32 dispatchInputEvent(s32 eventCode) {
     s32 result;
     /* Dispatch an input/event code: report it handled (1) when the global key
      * handler (handleGlobalKeyInput) or the UI popup handler (handlePopupEvent) consumes it;
-     * otherwise find its index in the table at sContextLeagueMap (fn_80137C98) and
+     * otherwise find its index in the table at sContextLeagueMap (findContextLeagueIndex) and
      * send message 0x3E8 with that index to the current player's HUD overlay
      * handler (dispatchPlayerOverlayHandler). */
     if (handleGlobalKeyInput() != 0) {
@@ -1711,7 +1711,7 @@ s32 dispatchInputEvent(s32 eventCode) {
         result = 1;
     } else {
         getInputNibble();
-        result = fn_80137C98();
+        result = findContextLeagueIndex();
         return dispatchPlayerOverlayHandler(result, 0x3e8, eventCode);
     }
     return result;

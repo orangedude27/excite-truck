@@ -576,7 +576,7 @@ extern char lbl_802FBF80[];
     return menuSelection == 5;
 }
 
-extern int fn_80137C98(int);
+extern int findContextLeagueIndex(int);
 extern int handlePopupEvent(int);
 extern int isGameplayOverlayActive(int);
 extern int fn_80265D64(void);
@@ -596,7 +596,7 @@ void dispatchGameLoopKey(int key, int inputNibble) {
     int (*eventFilter)(int);
     int selection;
 
-    playerIndex = fn_80137C98(inputNibble);
+    playerIndex = findContextLeagueIndex(inputNibble);
     if (playerIndex < 0) goto done;
     if (handlePopupEvent(key) != 0) goto done;
     if (fn_8000AD84() != 0 && inputNibble != gLastInputNibble) goto done;
