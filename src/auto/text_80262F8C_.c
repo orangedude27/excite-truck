@@ -476,7 +476,7 @@ void fn_802638C4(void) {}
 #pragma scheduling on
 /* Handle input for this object: id 0x125 sets flag at +0x28 when +0x29 is set
  * and the flag is clear, id 0x127 clears it when set; returns 0. */
-s32 fn_802638C8(void *obj, s32 inputId) {
+s32 optionItemOnKey(void *obj, s32 inputId) {
     if (*((u8 *)obj + 0x29) == 0) goto done;
     if (inputId == 0x126) goto done;
     if (inputId < 0x126) {
