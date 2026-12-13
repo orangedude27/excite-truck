@@ -3902,19 +3902,19 @@ extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* bonus) {
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
 extern "C" u32 fn_8015D498(void) { return 1; }
 
-extern "C" f32 getRecordValue(Unk801577F0* arg0, s32 index) {
-    /* Return the float at offset 0x10 of the index-th 0x38-byte entry, or 0.0 if below the bound from slot 19. */
-    class LocalVtable {
-    public:
+/* Returns the raw f32 value (+0x10) of record `recordIndex`, or F32_ZERO (0.0f)
+   when the index is out of range.  The unscaled twin of getScaledRecordValue. */
+extern "C" f32 getRecordValue(Unk801577F0* player, s32 recordIndex) {
+    struct RecordVtable {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-        virtual void v16(); virtual s32 v17();
+        virtual void v16();
+        virtual s32 GetRecordCount(s32);  /* vtable slot 0x4c: records held by the player */
     };
-    if (index >= ((LocalVtable*)arg0)->v17()) {
-        return *(f32*)((u8*)arg0->mData + index * 0x38 + 0x10);
-    }
+    if (recordIndex >= ((RecordVtable*)player)->GetRecordCount(recordIndex))
+        return *(f32*)(player->mData + recordIndex * 0x38 + 0x10);
     return F32_ZERO;
 }
 
