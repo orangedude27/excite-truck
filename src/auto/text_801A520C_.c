@@ -816,9 +816,8 @@ extern "C" void queryTruckOffset(void *truck, int inX, int inY, int *outX, int *
     *outX = baseX + childX;
     *outY = baseY + childY;
 }
-#pragma use_lmw_stmw on
-extern "C" int queryTruckSize(void *arg0, int arg1) {
-    class Obj {
+extern "C" int queryTruckSize(void *truck, int baseOffset) {
+    class Child {
     public:
         virtual void v0();
         virtual void v1();
@@ -826,14 +825,15 @@ extern "C" int queryTruckSize(void *arg0, int arg1) {
         virtual void v3();
         virtual void v4();
         virtual void v5();
-        virtual int v6(int);
+        virtual int querySize(int);
     };
-    /* Computes the size contributed beyond arg1 by combining fn_8018BA54()
-     * with a query on the child object at +0x270C (vtable slot 0x20). */
-    int base = arg1 + fn_8018BA54();
-    Obj *obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
-    base += obj->v6(base);
-    return base - arg1;
+    /* Size the truck and its subobject at +0x270C add on top of baseOffset:
+     * fn_8018BA54 contributes the truck's own size, then the subobject's
+     * virtual slot 0x20 is asked for its size given that running total. */
+    int total = baseOffset + fn_8018BA54();
+    Child *child = (Child *)*(void **)((char *)truck + 0x270C);
+    total += child->querySize(total);
+    return total - baseOffset;
 }
 #pragma cplusplus off
   void fn_80188E2C(void);
