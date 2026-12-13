@@ -38,7 +38,7 @@ extern int isShallowWaterAreaNearCamera(void *);
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8029CD14(void);
 extern void fn_8029CB3C(void);
-extern void fn_8029C934(void);
+extern void destroyWaterPools(void);
 extern void fn_8029C650(void);
 extern void fn_8029C3EC(void);
 extern void *destroyWaterPool(void *, int);
@@ -83,12 +83,12 @@ extern int isPointInViewVolumeNoStatus(void *);
 
 /* Subsystem teardown step during game shutdown: release the cached water effect
  * (fn_8029CD14), the texture-pattern animation pointers (fn_8029CB3C), the 3D
- * water pools (fn_8029C934), then the remaining resource (fn_8029C650).
+ * water pools (destroyWaterPools), then the remaining resource (fn_8029C650).
  * fn_8029C3EC is an empty placeholder. */
 void fn_8029C22C(void) {
     fn_8029CD14();
     fn_8029CB3C();
-    fn_8029C934();
+    destroyWaterPools();
     fn_8029C650();
     fn_8029C3EC();
 }
@@ -425,7 +425,7 @@ extern "C" void *memset(void *, int, unsigned int);
 
 #pragma pop
 
-void fn_8029C934(void) {
+void destroyWaterPools(void) {
     /* Destroy and free every active 3D water pool object, then reset the pool count. */
     int *poolSlot = (int *)waterPools;
     int index = 0;
