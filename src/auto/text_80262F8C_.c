@@ -409,7 +409,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern s32 RjoySetRumbleLevel(s32, f32, f32);
 /* Destroys this object: installs its vtable, releases the owned resource at +0x18,
  * clears it, and optionally deletes the object; returns this. */
-void *fn_80263740(void *this, s32 deleting) {
+void *destroyBaseMenuWidget(void *this, s32 deleting) {
     if (this != 0) {
         if (this != 0) {
             *(const u8 **)this = lbl_80346120;
