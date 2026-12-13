@@ -48,7 +48,7 @@ void fn_80278210(void) {}
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_80278214(void) {
+void initCscriptMovieCapture(void) {
     /* Initialize the cscript movie-capture subsystem: allocate the empty 2-slot
      * keyframe list and reset the recording, playback and tick-range globals. */
 #define sPlayFlag     lbl_8055F5C8
@@ -84,7 +84,7 @@ void fn_80278214(void) {
 #pragma scheduling on
 #pragma pop
 /* No-op element constructor: the cscript-movie keyframe array builder
- * constructNewArray calls it once per 0x38-byte record when fn_80278214 allocates
+ * constructNewArray calls it once per 0x38-byte record when initCscriptMovieCapture allocates
  * the captured keyframe list. */
 void fn_80278284(void) {}
 
