@@ -359,7 +359,7 @@ void fn_802AE7C0(void) {
     gActiveMaterialSet = 0;
 }
 #pragma scheduling invalid_target
-void fn_802AEA44(void) {
+void initEnvironmentSystems(void) {
     /* Reset fan-info draw state, refresh visibility masks, and log if it takes too long. */
     volatile int startTime;
     char *volatile name;

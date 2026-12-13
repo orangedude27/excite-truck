@@ -665,7 +665,7 @@ extern s32 gSoundModelHandle;
 extern s32 *gEBSceneContext;
 extern s32 releaseResource(s32);
 extern void runUIFallbackCleanup(void);
-extern void fn_802AEA44(void);
+extern void initEnvironmentSystems(void);
 extern void MRModel_ReleaseModel(s32);
 extern void MlistSort(s32);
 /* Shut down the EB context: stop its sound handles, tear down and free the active object if present, otherwise run fallback cleanup. */
@@ -692,7 +692,7 @@ void fn_801EBC2C(void) {
         MlistSort(((s32 *)gEBSceneContext)[2]);
         return;
     }
-    fn_802AEA44();
+    initEnvironmentSystems();
 }
 
 typedef struct {
