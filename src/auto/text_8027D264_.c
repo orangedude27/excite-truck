@@ -153,7 +153,7 @@ void *__dt__Q34nw4r2ef6EffectFv_8027D434(void *this, int deleteFlag) {
     return this;
 }
 
-void *fn_8027D494(void *playerBlock) {
+void *constructPlayerGroup(void *playerBlock) {
     /* Constructor of one player's 0x3B10-byte block in the global list array
      * gEventPathGroups (4 blocks; the selected player's is at
      * gEventPathGroups + getCurrentIdentSlot() * 0x3B10): builds the block's 3 main lists at
