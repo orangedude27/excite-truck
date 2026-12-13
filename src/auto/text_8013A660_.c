@@ -43,14 +43,14 @@ typedef struct { int pad[7]; int (*m_fn)(void); } unkVtable7;
 typedef struct { int pad[9]; float (*m_float)(char *); } unkVtableFloat;
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void reportMissingElement(void *arg0, char *arg1, char *arg2) {
+/* Warn (Abend_Panic) that table tableName has no element elementName when the AI table's f1 vslot check returns 0. */ extern "C" void reportMissingElement(void *aiTable, char *elementName, char *tableName) {
     struct Dummy {
         virtual int f0();
         virtual int f1();
     };
     /* Reports an error if the vtable check fails (f1 returns 0). */
-    if (((Dummy *)arg0)->f1() == 0) {
-        Abend_Panic(STR_AI_TABLE_MISSING_ELEMENT, arg2, arg1);
+    if (((Dummy *)aiTable)->f1() == 0) {
+        Abend_Panic(STR_AI_TABLE_MISSING_ELEMENT, tableName, elementName);
     }
 }
 #pragma cplusplus reset
