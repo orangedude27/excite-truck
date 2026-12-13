@@ -51,18 +51,18 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-void submitEventScreenRect(void) {
+/* Submit the event screen's GX region (640-wide pixel x/y/width/height, widescreen-dependent) to fn_802CED50. */ void submitEventScreenRect(void) {
     /* Compute a horizontal scissor/rect region and submit it; values depend on isWidescreenMode(). */
-    s32 left;
-    s32 right;
+    s32 leftEdge;
+    s32 rightEdge;
 
-    left = 0x129;
-    right = 0x18D;
+    leftEdge = 0x129;
+    rightEdge = 0x18D;
     if (isWidescreenMode() == 0) {
-        left = 0x136;
-        right = 0x1BC;
+        leftEdge = 0x136;
+        rightEdge = 0x1BC;
     }
-    fn_802CED50((left * 0x280) / 512, 0x188, ((right - left) * 0x280) / 512, 0x1F);
+    fn_802CED50((leftEdge * 0x280) / 512, 0x188, ((rightEdge - leftEdge) * 0x280) / 512, 0x1F);
 }
 #pragma scheduling on
 #pragma dont_inline reset
