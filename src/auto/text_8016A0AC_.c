@@ -545,7 +545,7 @@ extern "C" s32 fn_8016A8F8(void* alarm) {
 void fn_8016AC18(u8* entry) { *entry = 0; }
 
 /* Destroy/cleanup helper: if the object is live, release its owned resource at +0x20 and mark it dead, then optionally free the object. */
-void* destroyModelInstanceElement(void* self, s32 shouldDelete) {
+/* Destroy a model instance element: release its owned MRModel (+0x20) and clear its live flag if live; if shouldDelete > 0, free the element to memory ring 3 (fn_80128668). Returns self. */ void* destroyModelInstanceElement(void* self, s32 shouldDelete) {
     if (self != 0) {
         if (*(u8*)self != 0) {
             MRModel_ReleaseModel(*(void**)((u8*)self + 0x20));
