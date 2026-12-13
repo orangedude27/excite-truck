@@ -60,7 +60,7 @@ extern s32 destroyProxerTable(s32, s32);
 extern s32 operatorNew(s32, s32*);
 /* buildProxerTable (the proxer constructor) is defined below with its real types. */
 extern f32 f_zero;
-extern f32 lbl_8056136C;
+extern f32 sNegativeOne;
 extern f32 lbl_80561370;
 extern f32 lbl_80561374;
 extern s32 lbl_8032BEB4[];
@@ -247,7 +247,7 @@ extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
         f2 = *(float*)((char*)entry + 0xC);
         *(float*)((char*)entry + 0xC) = *(float*)((char*)obj + 0x4C);
         if (*(unsigned char*)((char*)entry + 0x14) != 0) {
-            *(float*)((char*)entry + 0xC) *= lbl_8056136C;
+            *(float*)((char*)entry + 0xC) *= sNegativeOne;
         }
         f0 = *(float*)((char*)entry + 0xC);
         f1 = (f0 - f2) / lbl_80561370;
@@ -449,7 +449,7 @@ void fn_801371E0(void *arg0) {
         yb = F(b, 4);
         dy = yb - ya;
         if ((float)__fabs(dy) > F(arg0, 0x14) * c78 && !((B(a, 0x16) | B(b, 0x16)) & 8)) {
-            sign = dy > c68 ? lbl_8056137C : lbl_8056136C;
+            sign = dy > c68 ? lbl_8056137C : sNegativeOne;
             dy += F(arg0, 0x14) * -sign;
         }
         flag = 0;
@@ -463,7 +463,7 @@ void fn_801371E0(void *arg0) {
             if (!B(pair, 0)) {
                 limit = c88 * radius;
                 if (fn_8013705C(F(a, 0xc), F(b, 0xc))) {
-                    sign = F(a, 0xc) > c68 ? lbl_8056137C : lbl_8056136C;
+                    sign = F(a, 0xc) > c68 ? lbl_8056137C : sNegativeOne;
                     if (sign * F(pair, 0x20) > c68) {
                         B(pair, 0x10) = 0;
                         if (sign * F(pair, 0x28) < c8c) {
@@ -629,7 +629,7 @@ void fn_8013776C(void *arg0) {
 }
 
 void readProxPairDelta(void *pair, s32 carIndex, void *out) {
-    extern f32 lbl_8056136C;
+    extern f32 sNegativeOne;
     s32 proxer;
     s32 rowStride;
     long pairIndexB;
@@ -654,7 +654,7 @@ void readProxPairDelta(void *pair, s32 carIndex, void *out) {
     if ((isPairB ^ rowFlag) != 0) {
         f32 flip;
         dx = *(f32 *)((char *)pair + 0x1C);
-        flip = lbl_8056136C;
+        flip = sNegativeOne;
         dx = dx * flip;
         dz = *(f32 *)((char *)pair + 0x20) * flip;
         *(f32 *)out = dx;
@@ -674,7 +674,7 @@ void readProxPairDelta(void *pair, s32 carIndex, void *out) {
 /* Write a proximity pair's speed/velocity deltas into out, flipping the sign when the
  * pair points away from carIndex (that car's row flag inverts the test). */
 void fn_801377EC(void *pair, s32 carIndex, void *out) {
-    extern f32 lbl_8056136C;
+    extern f32 sNegativeOne;
     s32 proxer;
     s32 rowStride;
     s32 rows;
@@ -697,7 +697,7 @@ void fn_801377EC(void *pair, s32 carIndex, void *out) {
     if ((isPairB ^ rowFlag) != 0) {
         f32 flip;
         dSpeed = *(f32 *)((char *)pair + 0x24);
-        flip = lbl_8056136C;
+        flip = sNegativeOne;
         dSpeed = dSpeed * flip;
         dVelocity = *(f32 *)((char *)pair + 0x28) * flip;
         *(f32 *)out = dSpeed;
