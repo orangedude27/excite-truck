@@ -97,7 +97,7 @@ extern "C" void *DrawList_getGlobalDrawDirection(void);
 extern "C" void fn_8029798C(void *, void *, u32, f32, f32);
 extern "C" void fn_80297988(void *);
 extern "C" void fn_802981EC(void *);
-extern "C" void fn_801F4DD4(void *, void *);
+extern "C" void addManualFabricEntry(void *, void *);
 extern "C" void seqHeapInit(void *, void *, void *);
 extern "C" void registerWorldObject(void *);
 extern "C" void *fn_801FC12C(void *);
@@ -3008,7 +3008,7 @@ tails:
     if ((flags & 0x80) != 0) fn_801FBCF4((void **)staticGobListDrawLast, obj);
     else fn_801FBCF4((void **)staticGobList, obj);
     if ((flags & 2) != 0) fn_802981EC(par);
-    if ((flags & 0x40) != 0) fn_801F4DD4(*(void **)(self + 0x194), par);
+    if ((flags & 0x40) != 0) addManualFabricEntry(*(void **)(self + 0x194), par);
     return;
 branchB:
     {

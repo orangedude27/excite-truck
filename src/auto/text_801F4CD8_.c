@@ -126,7 +126,7 @@ void drawClothEntries(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_801F4DD4(void *arg0, void *arg1) {
+void addManualFabricEntry(void *arg0, void *arg1) {
     /* Register the current mesh table (findParamObject) into gFabricGroup via addManualFabric; log if missing. */
     void *temp_r3;
     temp_r3 = findParamObject();
