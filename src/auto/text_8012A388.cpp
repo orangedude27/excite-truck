@@ -591,18 +591,19 @@ extern "C" s32 openCheckedRst0File(const char *name, void *headerBuffer) {
 #pragma push
 #pragma scheduling invalid_target
 extern "C" s32 getStreamStartSector(s32 parser, s32 outSize) {
-    /* Copy the stream name out of the parser, then return the stream's start sector
-     * (2048-byte units) or -1; optionally write its byte size to outSize. */
-    u8 name[0x104];
+    /* Copy the stream name out of `parser`, resolve (or register) its stream entry, and
+     * return that stream's start sector in 2048-byte units, or -1 when the file is
+     * missing; outSize, when non-null, receives the stream's byte size. */
+    u8 streamName[0x104];
     s32 startSector;
-    s32 size;
-    s32 streamIndex;
+    s32 byteSize;
+    s32 entryIndex;
     startSector = -1;
-    boundedStringCopy(&name[0], parser, 0x104);
-    streamIndex = findOrAddStreamEntry(&name[0]);
-    if (streamIndex != -1) {
-        getStreamEntryInfo(streamIndex, &startSector, &size);
-        if (outSize != 0) *(s32 *)outSize = size;
+    boundedStringCopy(&streamName[0], parser, 0x104);
+    entryIndex = findOrAddStreamEntry(&streamName[0]);
+    if (entryIndex != -1) {
+        getStreamEntryInfo(entryIndex, &startSector, &byteSize);
+        if (outSize != 0) *(s32 *)outSize = byteSize;
     }
     return startSector;
 }
