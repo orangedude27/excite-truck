@@ -503,7 +503,7 @@ void fn_8027D96C(int event) {
   extern char sCareerSlotClearedLog[];
   extern void Abend_Log(char *, ...);
 /* Handles a per-slot career/path event; for event 0 logs the cleared slot and zeroes its 8-byte state entry. */
-void careerSlotClearedCallback(int slotIndex, int event) {
+/* Career (PCRR) identity-clear callback: for event 0 log that slot `slotIndex` was cleared and zero that slot's 8-byte record in gCareerResults. */ void careerSlotClearedCallback(int slotIndex, int event) {
     switch (event) {
     case 0:
         Abend_Log(sCareerSlotClearedLog, slotIndex);
