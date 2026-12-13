@@ -610,7 +610,7 @@ extern u32 fn_801769A8(void);
 extern s32 getVehicleSlotIndex(s32);
 extern void fn_8020C8FC(void);
 extern void fn_8020C8F8(void);
-void initDebugTimeline(void) {
+/* Count registered objects into sPlayerCount, allocate the 0xC300-byte "action_list" timeline table, and seed it from the intrlude.val value file (fn_801C3D88). */ void initDebugTimeline(void) {
     /* Count active player slots, allocate the action list buffer, and initialize it. */
     for (sPlayerCount = 0; getRegisteredObject(sPlayerCount); sPlayerCount++) {
     }
