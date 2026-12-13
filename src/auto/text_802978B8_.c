@@ -88,7 +88,7 @@ void fn_80297980(void) {
 
 /* Empty no-op hook called by the per-frame shutdown pass (resetFrameSubsystems);
  * the static-shadow module has no per-frame teardown work to do. */
-void fn_80297984(void) {
+void staticShadowFrameTeardown(void) {
 }
 
 void fn_80297A08();

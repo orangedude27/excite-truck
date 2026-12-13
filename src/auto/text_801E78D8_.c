@@ -69,7 +69,7 @@ extern unsigned char sCarTypeMap[];
 extern char msgCantMapCarType[];
 extern void *memset(void *, int, unsigned long);
 extern float windDirection[];
-extern void fn_80297984(void);
+extern void staticShadowFrameTeardown(void);
 extern void resetSmokeEffectManagers(void);
 extern void resetAllEffectSystems(void);
 extern void activateStageAnimations(void);
@@ -1200,7 +1200,7 @@ void fn_801E8CB8(float *outDir, float *outMagnitude) {
 /* Run per-frame shutdown/reset steps for several subsystems and clear related
  * state. */
 void resetFrameSubsystems(void) {
-    fn_80297984(); resetSmokeEffectManagers();
+    staticShadowFrameTeardown(); resetSmokeEffectManagers();
     if (sShutdownHook != 0) ((void (*)(void))sShutdownHook)();
     resetAllEffectSystems(); activateStageAnimations(); fn_802C1A08();
     memset(sSlotConfigIdCache, 0, 0x10);
