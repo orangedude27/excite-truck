@@ -61,7 +61,7 @@ void createWheelObject(int arg0, int arg1, int arg2) {
     /* Allocate a 0x4C-byte "wheel" object and initialize it if allocation succeeds. */
     int result = operatorNew(0x4C, &lbl_8055B0B8);
     if (result != 0) {
-        fn_801F0DC0(result, arg0, arg1, arg2);
+        constructWheelInstance(result, arg0, arg1, arg2);
     }
 }
 /* WheelInstance deleting destructor: unregister the wheel and free the object
@@ -73,7 +73,7 @@ void fn_801EFFF8(int wheel) {
 int destroyWheelInstance(int, int);
 int initDetachedWheelInstance(int, int);
 int operatorNew(int, void *);
-int fn_801F0DC0(int, int, int, int);
+int constructWheelInstance(int, int, int, int);
 float GetPlayerSpeed(int);
 float DrawList_squaredDistanceToCamera(int);
 extern int lbl_8055B0B8;
@@ -249,7 +249,7 @@ typedef struct WheelModRecord {
 } WheelModRecord;
 
 /* One wheel of a car, as the module above attaches it (0x4C bytes, createWheelObject
- * allocates them).  fn_801F0DC0 and initDetachedWheelInstance fill one in for a car's wheel
+ * allocates them).  constructWheelInstance and initDetachedWheelInstance fill one in for a car's wheel
  * slot, registerWheelEntry registers it in the (car, wheel) table gWheelEntryTable, and
  * fn_801F0F78 writes its world matrix and spin angle every frame; drawWheelInstance
  * below hands the model to the model manager. */
@@ -756,7 +756,7 @@ int freeWheelMods(int unused) {
 int getOrCreateWheelMod(const char *);
 void registerWheelEntry(void *);
 #pragma dont_inline on
-int fn_801F0DC0(int arg0, int arg1, int arg2, int arg3) {
+int constructWheelInstance(int arg0, int arg1, int arg2, int arg3) {
     int result = getOrCreateWheelMod((const char *)arg1);
     *(int *)(arg0 + 4) = 0;
     *(int *)(arg0 + 0) = result;
