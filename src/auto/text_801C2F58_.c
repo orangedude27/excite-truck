@@ -3272,19 +3272,19 @@ void fn_801C9514(void) {
 
 /* Opens (nonzero) or closes (zero) the debug text entry: clears the input line and marks the
  * selected character slot active, or marks it inactive, and records the active state. */
-int setDebugTextEntryActive(int enabled)
+/* Open (nonzero) or close (zero) the debug text entry: clear the input line and mark the selected type-table slot busy (0x1E) or free (0xFF), record the active state, and return the table pointer. */ int setDebugTextEntryActive(int enabled)
 {
-    u8 *table;
+    u8 *typeTable;
     if (enabled != 0) {
         strcpy(consoleLine, emptyLineString);
-        table = (u8 *)debugTypeTable;
-        table[sSelectedSlot] = 0x1E;
+        typeTable = (u8 *)debugTypeTable;
+        typeTable[sSelectedSlot] = 0x1E;
     } else {
-        table = (u8 *)debugTypeTable;
-        table[sSelectedSlot] = 0xFF;
+        typeTable = (u8 *)debugTypeTable;
+        typeTable[sSelectedSlot] = 0xFF;
     }
     sConsoleTextActive = enabled;
-    return (int)table;
+    return (int)typeTable;
 }
 
 #pragma pop
