@@ -1272,9 +1272,9 @@ extern "C" void fn_80146584(void *object) {
         *(void **)object = NULL;
     }
 }
-extern "C" void destroyOverlayCacheEntry(void *slot) {
+/* Free the OverlayLayout cache entry in *entrySlot: release its owned block (+0xC), clear fields 0..2, delete the C++ object, NULL the slot. */ extern "C" void destroyOverlayCacheEntry(void *entrySlot) {
     /* Free and clear the heap object stored in *slot (frees its field at +0xC, resets fields, frees it). */
-    void *obj = *(void **)slot;
+    void *obj = *(void **)entrySlot;
     if (obj != NULL) {
         if (obj != NULL) {
             freeNewArrayBlock(((s32 *)obj)[3]);
@@ -1285,7 +1285,7 @@ extern "C" void destroyOverlayCacheEntry(void *slot) {
             }
             fn_80128668(obj);
         }
-        *(void **)slot = NULL;
+        *(void **)entrySlot = NULL;
     }
 }
 
