@@ -16,7 +16,7 @@ extern void MRModel_GetBoundingBoxArray(void *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
 extern void fn_80128668(void*);
-void *fn_802A8F94(void *obj, s32 shouldFree) {
+void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
     /* Clear a 3-word object and optionally free it. */
     if (obj != 0) {
         if (obj != 0) {
