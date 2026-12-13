@@ -171,7 +171,7 @@ extern void fn_8002F53C(void *, void *, void *, s32, s32);
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *operatorNew(s32, void *);
 extern void fn_801E1038(void **);
-extern void *fn_801E0FC4(void *);
+extern void *constructBoostAreaList(void *);
 extern void fn_801E0890(void *);
 extern void fn_801E0864(void *);
 extern s32 RegisterTextureByName(void *, s32);
@@ -298,7 +298,7 @@ void fn_801E0710(void) {
         if (obj != 0) {
             fn_801E1038((void **)obj);
             *(void **)obj = lbl_80339818;
-            fn_801E0FC4((u8 *)obj + 0x7C);
+            constructBoostAreaList((u8 *)obj + 0x7C);
             *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(ref + 0xC, 0);
             *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(ref + 0x1C, 0);
             fn_801E0890(obj);
@@ -316,7 +316,7 @@ void fn_801E0710(void) {
 }
 extern void fn_80128658();
 /* Destructor of one boost-area record (BoostMan keeps up to 100 of these
- * 0x1C-byte records in its area store at +0x88; fn_801E0FC4 registers this
+ * 0x1C-byte records in its area store at +0x88; constructBoostAreaList registers this
  * destructor with the store and destroyBoostMan runs it when BoostMan is torn
  * down).  Releases the record's outline quad - which owns its grid of cells -
  * and then frees the record itself when deleteFlag > 0. */
@@ -521,7 +521,7 @@ f32 fn_801E0FA4(f32 *lhs, f32 *rhs) {
 #pragma pop
 /* Initializes the embedded array at +0x7C: points it at inline storage,
  * clears the count, sets capacity to 0x64, and constructs 0x64 0x1C-byte elements. */
-void *fn_801E0FC4(void *array) {
+void *constructBoostAreaList(void *array) {
     void *storage = (u8 *)array + 0xC;
     ((s32 *)array)[2] = 0x64;
     ((void **)array)[0] = storage;
