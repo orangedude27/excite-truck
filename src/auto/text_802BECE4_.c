@@ -406,7 +406,7 @@ float getWaterSurfaceY(void) { return s_waterSurfaceY; }
 
 #pragma cplusplus on
 /* Invoke virtual method 1 on the current slot's object, if one is present. */
-extern "C" void fn_802BF598(int param, float value) {
+extern "C" void renderWaterReflection(int param, float value) {
     class Dummy {
     public:
         virtual void f0();

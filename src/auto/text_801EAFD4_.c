@@ -711,7 +711,7 @@ typedef struct {
 extern void MlistClear(s32);
 extern void fn_801E8718(s32);
 extern f32 fn_801E8738(s32);
-extern void fn_802BF598(f32);
+extern void renderWaterReflection(f32);
 extern s32 GetRacerCount(void);
 extern void fn_802B0144(void);
 void fn_801EBC70(void) {
@@ -755,7 +755,7 @@ void fn_801EBD18(s32 playerIndex) {
     if (GetRacerCount() > 1) {
         value = fn_801E8738(playerIndex);
         fn_801E8718(playerIndex);
-        fn_802BF598(value);
+        renderWaterReflection(value);
     }
 }
 
@@ -768,7 +768,7 @@ void fn_801EBD70(void) {
         if (GetRacerCount() == 1) {
             value = fn_801E8738(-1);
             fn_801E8718(-1);
-            fn_802BF598(value);
+            renderWaterReflection(value);
         }
     }
 }
