@@ -117,9 +117,9 @@ typedef struct UIContext {
 // Releases one UIContext: pushes it back onto the "UIContext::pool" free list
 // (objectPoolFree) and, once the last context handed out is back, deletes the pool
 // itself through its virtual destructor and forgets it.
-extern "C" void releaseUIContext(void *context) {
+/* Release one UIContext: push it back onto the "UIContext::pool" free list and, once the last context handed out is back, delete the pool itself through its virtual destructor and forget it. */ extern "C" void releaseUIContext(void *uiContext) {
     class PoolObject { public: virtual ~PoolObject(); };
-    objectPoolFree(sUIContextPool, context);
+    objectPoolFree(sUIContextPool, uiContext);
     if (--sUIContextLiveCount == 0) {
         delete (PoolObject *)sUIContextPool;
         sUIContextPool = 0;
