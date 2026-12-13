@@ -762,7 +762,7 @@ struct Dummy_801A5ED8 {
   #pragma cplusplus off
   
 #pragma cplusplus on
-extern "C" void fn_801A5ED8(void *arg0) {
+extern "C" void resetTruckAndSubobject(void *arg0) {
     /* Resets the subobject at +0x270C: marks active, invokes vtable slot f15,
      * and clears the eight per-slot state words from +0x2744 onward. */
     fn_80189CB4();
