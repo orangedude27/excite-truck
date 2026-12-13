@@ -18,20 +18,20 @@ extern const double lbl_805649E0;
 extern void MRModel_ReleaseModel(int);
 extern void fn_80128668(void*);
 #pragma scheduling invalid_target
-void* destroyModelRefObject(void* arg0, s32 arg1) {
+void* destroyModelRefObject(void* self, s32 deleteFlag) {
     /* Destroy/cleanup helper: release the handle stored at +0x4 if set, then
        optionally free the object itself when arg1 > 0. Returns the object. */
-    if (arg0 != 0) {
-        s32 handle = *(s32 *)((u8 *)arg0 + 4);
+    if (self != 0) {
+        s32 handle = *(s32 *)((u8 *)self + 4);
         if (handle != -1) {
             MRModel_ReleaseModel(handle);
-            *(s32 *)((u8 *)arg0 + 4) = -1;
+            *(s32 *)((u8 *)self + 4) = -1;
         }
-        if (arg1 > 0) {
-            fn_80128668(arg0);
+        if (deleteFlag > 0) {
+            fn_80128668(self);
         }
     }
-    return arg0;
+    return self;
 }
 extern void *DrawList_getCurrentMatrix(void);
 extern s32 beginDrawListPass(s32);
