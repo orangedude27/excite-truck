@@ -199,7 +199,7 @@ void byteSwapRoadObjectsExt(void *arg0) {
     }
 }
 
-void byteSwapIdealResMatrixExt(void *extRecord) {
+/* In-place byte swap of an ideal-resource type-3 (square matrix) extension record: reverses the 32-bit side length at +0x8 first, then each of its size*size 32-bit matrix entries at +0xC. */ void byteSwapIdealResMatrixExt(void *extRecord) {
     /* idealres ext type 3 (square-matrix extension): byte-swap the record in
        place.  The 32-bit side length at +0x8 is swapped first (so the loop
        bound is read in this machine's byte order), then each of the
