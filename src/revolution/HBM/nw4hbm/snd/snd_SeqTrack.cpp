@@ -364,6 +364,7 @@ void SeqTrack::SetVolume(f32 volume) {
     mExtVolume = volume;
 }
 
+// Sets the sequence track's playback pitch (asserts pitch >= 0) under an interrupt lock.
 void SeqTrack::SetPitch(f32 pitch) {
     NW4HBMAssert_Line(pitch >= 0.0f, 603);
     ut::AutoInterruptLock lock;
