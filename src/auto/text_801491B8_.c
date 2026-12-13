@@ -4485,7 +4485,7 @@ void *fn_801538E4(void *entry) {
 }
 #pragma cplusplus reset
 #pragma pop
-void fn_801539C0(s32 owner, s32 playerIndex) {
+void drawPlayerScoreEntry(s32 owner, s32 playerIndex) {
     /* Locate the player's 0xC0-byte entry at owner+0x9E4 (indexed by the player's
        car-manager index); if present, pick one of two shared managers by game mode
        and draw the entry via fn_8014CA48. */
