@@ -194,18 +194,18 @@ u32 getRaceEventCount(void) {
 
 #pragma dont_inline on
 /* Returns the index of the named entry in the gRaceEvents table, or -1 if not found. */
-s32 findRaceEventIndex(arg0)
-const char* arg0;
+/* Finds the index of the gRaceEvents entry with the given event name (case-insensitive), or -1 if absent. */ s32 findRaceEventIndex(eventName)
+const char* eventName;
 {
-    s32 i = 0;
+    s32 index = 0;
     goto compare;
 body:
-    if (stricmp(arg0, getRaceEventName(i)) == 0) {
-        return i;
+    if (stricmp(eventName, getRaceEventName(index)) == 0) {
+        return index;
     }
-    i++;
+    index++;
 compare:
-    if (i < (s32)getRaceEventCount()) {
+    if (index < (s32)getRaceEventCount()) {
         goto body;
     }
     return -1;
