@@ -693,7 +693,7 @@ void createLightExhaustSmoke(void *);
 int initExhaustSmokeMgr(int manager) {
     /* Construct the "exhaust smoke man" manager (name at lbl_80348A90+0x30).
      * createLightExhaustSmoke and createDarkExhaustSmoke create its "light exhaust" and "dark exhaust"
-     * effects, storing their handles at +0xA0/+0xA4; fn_80289554 (-> fn_8028967C)
+     * effects, storing their handles at +0xA0/+0xA4; fn_80289554 (-> initPercussionTable)
      * clears and fills the 0xA0-byte emitter table. Returns the manager. */
     createLightExhaustSmoke((void *)manager);
     createDarkExhaustSmoke(manager);
@@ -714,8 +714,8 @@ void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *self, int shouldDelete) {
 
 int fn_80289554(int table) {
     /* Reset the 0xA0-byte emitter/percussion table at `table` by forwarding to
-     * the implementation in fn_8028967C. */
-    return fn_8028967C(table);
+     * the implementation in initPercussionTable. */
+    return initPercussionTable(table);
 }
 
 extern float f_0_5, f_1_0, lbl_805642B0, lbl_805642C0, lbl_805642F0;
@@ -766,7 +766,7 @@ int fn_80289558(int arg0, int arg1)
 }
 
 /* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by getNoteTrack() for getTrackCount() items. */
-int fn_8028967C(int arg0) {
+int initPercussionTable(int arg0) {
     int index;
     int *entry = (int *)arg0;
     memset(entry, 0, 0xA0);
