@@ -10,7 +10,7 @@ extern f32 lbl_8055F02C;
 extern f32 lbl_8055F030;
 extern f32 lbl_80563610;
 extern f64 lbl_80563638;
-extern f32 lbl_80563640;
+extern f32 sMillisPerSecond;
 extern f32 lbl_80563648;
 extern u32 screenWidthPx;
 extern u32 screenHeightPx;
@@ -23,7 +23,7 @@ extern void unpackColor(u32, u8 *, u8 *, u8 *, u8 *);
 extern void *getCurrentUIContext(void);
 extern f64 lbl_80563650;
 extern s32 sScreenWidth, sScreenHeight;
-extern f32 lbl_80563640, lbl_80563644;
+extern f32 sMillisPerSecond, lbl_80563644;
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void HomeMenu_applySavedFade(s32);
 extern void DrawList_beginFrame(void);
@@ -409,7 +409,7 @@ void fn_80230AD8(s32 displayListIndex) {
     HomeMenu_applySavedFade(3);
     DrawList_beginFrame();
     DrawList_loadMatrix(displayListIndex);
-    setCameraProjection(lbl_80563610, lbl_80563640, lbl_80563644);
+    setCameraProjection(lbl_80563610, sMillisPerSecond, lbl_80563644);
 }
 
 void fn_80230B38(void* alarm) {
@@ -553,7 +553,7 @@ void updateUiAnimationClock(s32 useTickTime) {
     if (useTickTime == 1) {
         s32 ticks = KERNEL_GetTimeMs();
         f32 tickSeconds = ticks;
-        updateTimePhase(tickSeconds / lbl_80563640, lbl_80563648);
+        updateTimePhase(tickSeconds / sMillisPerSecond, lbl_80563648);
     } else {
         updateTimePhase(getActiveTimeSeconds(), lbl_80563648);
     }
@@ -561,7 +561,7 @@ void updateUiAnimationClock(s32 useTickTime) {
 #pragma dont_inline on
 float getUiAnimPhase(long useTickTime) {
 #define kDisabledPhase lbl_80563610    /* 1.0f returned while the animation clock is off */
-#define kMillisPerSecond lbl_80563640  /* 1000.0f */
+#define kMillisPerSecond sMillisPerSecond  /* 1000.0f */
 #define kAnimPeriod lbl_80563648       /* 2.0f period passed to computeMirroredPhase */
     /* Sample the UI animation clock: 1.0 while disabled, otherwise the mirrored
      * [0,1] phase of a 2-second period, taken from tick time (mode 1) or the
@@ -582,7 +582,7 @@ float getUiAnimPhase(long useTickTime) {
 #undef kAnimPeriod
 }
 #pragma dont_inline reset
-extern f32 lbl_80563610, lbl_80563640, lbl_80563648;
+extern f32 lbl_80563610, sMillisPerSecond, lbl_80563648;
 extern u32 screenWidthPx, screenHeightPx;
 float computeMirroredPhase(float, float);
 /* Reset a selected-item color field to the default highlight color 0xFFFFCA44
