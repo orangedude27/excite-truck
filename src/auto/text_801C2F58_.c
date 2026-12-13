@@ -2215,9 +2215,11 @@ extern Vec lbl_8043848C;
 /* Save the current string buffer into the "who" buffer, clear the current buffer,
    and default the "who" buffer to "nobody" if it ended up empty. */
 void applyWhoList(void) {
-    strcpy(lbl_80438280, consoleLine);
-    strcpy(consoleLine, emptyLineString);
-    if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A95C);
+    /* Save the current string buffer into sWhoList, clear sInputLine,
+       and default sWhoList to "nobody" if it ended up empty. */
+    strcpy(sWhoList, sInputLine);
+    strcpy(sInputLine, STR_EMPTY);
+    if (sWhoList[0] == 0) strcpy(sWhoList, STR_NOBODY);
 }
 void applyWhoNotList(void) {
     /* Save the console line as the "who not" name list (defaulting to "nobody" when empty),
