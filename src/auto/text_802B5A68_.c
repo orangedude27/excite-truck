@@ -384,34 +384,31 @@ extern void fn_802C21C0(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void exportSceneCallbackEntries(s32 arg0) {
-    /* Collect up to 10 non-null items from the current source object and add each to arg0. */
-    class V {
+extern "C" void exportSceneCallbackEntries(s32 collection) {
+    /* Append up to 10 non-null entries from the PSSystem scene-callback wrapper's vtable method to the export collection, suspending the heap flag around the loop. */
+    class SceneCallback {
     public:
-        virtual void a();
-        virtual s32 b(s32);
+        virtual void unusedSlot();
+        virtual s32 getEntry(s32 index);
     };
-    s32 count;
-    s32 item;
-    V *source;
+    s32 itemCount;
+    s32 entry;
+    SceneCallback *callback;
 
     fn_80128684();
-    count = 0;
+    itemCount = 0;
     do {
-        source = (V *)getSceneCallbackSingleton();
-        item = source->b(0);
-        if (item == 0)
+        callback = (SceneCallback *)getSceneCallbackSingleton();
+        entry = callback->getEntry(0);
+        if (entry == 0)
             break;
-        fn_802A7BDC(arg0, item);
-        count++;
-    } while (count < 10);
+        fn_802A7BDC(collection, entry);
+        itemCount++;
+    } while (itemCount < 10);
     fn_80128678();
 }
 #pragma cplusplus reset
 #pragma pop
-#pragma push
-#pragma use_lmw_stmw off
-#pragma processor 750
 void fn_802B5F98(void) {
     register char *base = lbl_8034A598;
     s32 index, i, j;
