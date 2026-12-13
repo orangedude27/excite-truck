@@ -237,7 +237,7 @@ void fn_801EAF60(void) {
 
 void *DrawList_getCurrentMatrix(void);
 float PSVECDotProduct(float *, float *, float);
-float getCameraDepth(void *obj) {
+/* Return the camera-space depth of obj's position (+0x28): dot((obj.pos - camera.pos), camera.forward). */ float getCameraDepth(void *obj) {
     /* Return the camera-space depth of obj's position (+0x28): dot((obj.pos - camera.pos), camera.forward). */
     float delta[3];
     void *camera;
