@@ -39,7 +39,7 @@ void fn_80262FCC(void *arg0) {
 
 /* If the current time is before the stored start time or more than lbl_80563BC8
  * seconds after it, marks this object expired (+0x1C) and signals event 0x1D. */
-void fn_8026300C(void *arg0) {
+void tickTimedUiGroup(void *arg0) {
     f32 temp_f0;
     f32 temp_f1;
     temp_f1 = getActiveTimeSeconds();
@@ -52,7 +52,7 @@ void fn_8026300C(void *arg0) {
     }
 }
 
-/* Return nonzero while this timed object's flag at +0x1C is clear (it has not expired); fn_8026300C sets that flag when the timer at +0x18 runs out. */
+/* Return nonzero while this timed object's flag at +0x1C is clear (it has not expired); tickTimedUiGroup sets that flag when the timer at +0x18 runs out. */
 s32 fn_80263070(void *obj) {
     return *((u8 *)obj + 0x1C) == 0;
 }
