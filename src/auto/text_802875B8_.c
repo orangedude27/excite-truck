@@ -145,7 +145,7 @@ void fn_802876A8(void *obj) {
     hideActiveWindowGroup(0x1D);
 }
 
-void tickTimedUiGroupCopy(void *arg0) {
+/* Expiry tick of the timed UI-group controller (second copy): mark the group expired (+0x1C) once the start time at +0x18 is older than the 1.5 s limit, then show window group 0x1D while it is expired. */ void tickTimedUiGroupCopy(void *controller) {
 #define startTime field_18
 #define expired field_1C
     /* Mark this timer expired once the elapsed time exceeds the 1.5s threshold, then stop the associated sound. */
@@ -154,14 +154,14 @@ void tickTimedUiGroupCopy(void *arg0) {
         f32 field_18;
         u8 field_1C;
     } TimerObj;
-    f32 temp_f0;
-    f32 temp_f1;
-    temp_f1 = getActiveTimeSeconds();
-    temp_f0 = ((TimerObj *)arg0)->startTime;
-    if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > sUiGroupTimeoutSecondsCopy)) {
-        ((TimerObj *)arg0)->expired = 1;
+    f32 beginTime;
+    f32 now;
+    now = getActiveTimeSeconds();
+    beginTime = ((TimerObj *)controller)->startTime;
+    if ((now < beginTime) || ((now - beginTime) > sUiGroupTimeoutSecondsCopy)) {
+        ((TimerObj *)controller)->expired = 1;
     }
-    if (((TimerObj *)arg0)->expired != 0) {
+    if (((TimerObj *)controller)->expired != 0) {
         showActiveWindowGroup(0x1D);
     }
 #undef startTime
