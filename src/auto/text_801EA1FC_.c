@@ -21,7 +21,7 @@ extern f32 getPlayerFarPlane(s32);
 extern int setCameraProjection(f32, f32, f32);
 extern f32 lbl_80562E58;
 extern f32 lbl_80562E5C;
-extern u8 lbl_8055EB59;
+extern u8 gViewActive;
 extern u8 lbl_8055EB60[5];
 extern char gFixedViewMode;
 
@@ -89,7 +89,7 @@ void resetViewToDefaults(s32 *idPtr) {
     ((signed char *)lbl_8055EB60)[4] = (signed char)modeFlag;
     setCameraProjection(nearPlane, farPlane, fovAngle);
     gFixedViewMode = 0;
-    lbl_8055EB59 = 1;
+    gViewActive = 1;
 }
 #pragma pop
 /* Prepare the EB context subordinate resource lists, or run the fallback cleanup. */
@@ -114,7 +114,7 @@ void fn_801EA3B8(void) {
     /* Set a UI draw color/alpha and scale, and clear the active flag. */
 #define uiScaleZero lbl_80562E58
 #define uiScaleDefault lbl_80562E5C
-#define uiActive lbl_8055EB59
+#define uiActive gViewActive
     setModelColor(0xC9C9EB);
     setSavedFadeColor(0xFF000000);
     fn_802C2B78(uiScaleZero, uiScaleDefault, uiScaleZero);
