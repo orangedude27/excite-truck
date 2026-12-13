@@ -142,11 +142,11 @@ void fn_801659C8(int subObject) {
 #pragma scheduling invalid_target
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Returns the product of the object's float value and its associated count. */
-float computeContestTotalTime(int obj) {
-    float value;
-    value = getPathProgress(obj);
-    return value * (float)getContestLapCount(obj);
+/* Estimated total time of a contest: the course's per-lap time times its lap count. */
+float computeContestTotalTime(int contestConfig) {
+    float lapTime;
+    lapTime = getPathProgress(contestConfig);
+    return lapTime * (float)getContestLapCount(contestConfig);
 }
 #pragma pop
 extern int strcmp(const char *, const char *);
