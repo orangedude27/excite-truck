@@ -1369,21 +1369,21 @@ extern "C" void pathNodeElementCtor(void) {
 
 }
 
-extern "C" void *destroyPathGroup(void *object, s32 deleteFlag) {
+/* Destroying destructor of one PathGroup: free its node array (allocated 0x10 bytes into the MSL heap block) and, when deleteFlag > 0, the group itself (fn_80128668 is operator delete). */ extern "C" void *destroyPathGroup(void *group, s32 deleteFlag) {
     /* Destroying destructor for a path/group object: free its owned buffer at +4
      * (allocated with a 0x10-byte header) and optionally delete the object. */
-    void *buffer;
-    if (object != 0) {
-        buffer = *(void **)((u8 *)object + 4);
-        if (buffer != 0) {
-            freeNewArrayBlock((s32)buffer - 0x10);
+    void *nodeArray;
+    if (group != 0) {
+        nodeArray = *(void **)((u8 *)group + 4);
+        if (nodeArray != 0) {
+            freeNewArrayBlock((s32)nodeArray - 0x10);
         }
-        *(void **)((u8 *)object + 4) = 0;
+        *(void **)((u8 *)group + 4) = 0;
         if (deleteFlag > 0) {
-            ((void (*)(void *))fn_80128668)(object);
+            ((void (*)(void *))fn_80128668)(group);
         }
     }
-    return object;
+    return group;
 }
 
 /* The game's one global time-bonus / race-rule block (the .bss block
