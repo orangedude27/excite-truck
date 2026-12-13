@@ -1057,22 +1057,22 @@ unsigned int nextRandom(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 sceneObjectMatchesName(void ***arg0, s32 arg1) {
-    /* Look up the stored object and, if present, invoke its virtual method at
-     * vtable slot 2 with a 0x40-byte name buffer copied from arg1 (via
-     * copyLookupName). Returns the method's result, or 0 if no object is stored. */
-    class Obj {
+extern "C" s32 sceneObjectMatchesName(void ***slotPtr, s32 name) {
+    /* True when the scene object held in the car-effect slot answers to name
+     * (its virtual at vtable +0x10); the name is copied into a 64-byte buffer
+     * with spaces turned into '_' first. Returns 0 when the slot is empty. */
+    class SceneObject {
     public:
         virtual void f0(void *);
         virtual void f1(void *);
-        virtual s32 f2(void *);
+        virtual s32 matchesName(void *);
     };
-    char name[0x40];
-    Obj *obj;
+    char lookupName[0x40];
+    SceneObject *obj;
 
-    copyLookupName(name, 0x40, arg1);
-    obj = (Obj *)*arg0;
-    if (obj != 0) return obj->f2(name);
+    copyLookupName(lookupName, 0x40, name);
+    obj = (SceneObject *)*slotPtr;
+    if (obj != 0) return obj->matchesName(lookupName);
     return 0;
 }
 #pragma cplusplus reset
