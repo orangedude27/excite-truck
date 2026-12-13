@@ -625,20 +625,20 @@ void *destroyGateChallengeAndFree(void *challenge, s32 deleteFlag) {
 }
 
 /* Clear three dwords at +0x34..+0x3C when present, optionally freeing the object. */
-void *clearGateChallengeEntryList(void *obj, s32 freeFlag) {
-    if (obj != 0) {
-        if ((u32)obj + 0x34 != 0) {
-            if ((u32)obj + 0x34 != 0) {
-                ((s32 *)obj)[13] = 0;
-                ((s32 *)obj)[14] = 0;
-                ((s32 *)obj)[15] = 0;
+/* Clear the three-word entry list embedded at +0x34 of a gate-challenge object, then free the object through operator delete when deleteFlag is positive; returns the object. */ void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
+    if (challenge != 0) {
+        if ((u32)challenge + 0x34 != 0) {
+            if ((u32)challenge + 0x34 != 0) {
+                ((s32 *)challenge)[13] = 0;
+                ((s32 *)challenge)[14] = 0;
+                ((s32 *)challenge)[15] = 0;
             }
         }
-        if (freeFlag > 0) {
-            fn_80128668(obj);
+        if (deleteFlag > 0) {
+            fn_80128668(challenge);
         }
     }
-    return obj;
+    return challenge;
 }
 
 s32 fn_801613A0(s32 object, s32 deleteFlag) {
