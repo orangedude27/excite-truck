@@ -3,12 +3,12 @@
 
 extern void fn_8000D838(void *);
 extern unsigned char lbl_8055ECA0;
-extern float lbl_804888A8[3];
+extern float gEmptyHelper[3];
 extern float lbl_8056305C;
 /* Register the tracked static node and clear the global direction vector to zero. */
 void fn_802021DC(void) {
 #define trackedNode     lbl_8055ECA0
-#define globalDirection lbl_804888A8
+#define globalDirection gEmptyHelper
 #define zeroFloat       lbl_8056305C
 #define RegisterNode    fn_8000D838
 

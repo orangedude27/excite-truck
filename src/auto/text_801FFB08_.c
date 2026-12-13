@@ -10,7 +10,7 @@ extern int findMRJTItemValue();
 extern int Abend_Log(const char *, ...);
 extern int gDrivmodName;
 extern char lbl_8033B938[];
-extern char lbl_804888A8[];
+extern char gEmptyHelper[];
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_801E320C(int, void *);
@@ -60,7 +60,7 @@ char *getDrivmodHelper(int arg0, int helperId) {
     char *helperEntry;
     if (findMRJTItemValue(arg0, helperId, &helperEntry) == 0) {
         Abend_Log(lbl_8033B938, helperId, gDrivmodName);
-        return lbl_804888A8;
+        return gEmptyHelper;
     }
     return helperEntry + 0x24;
 }
