@@ -1214,7 +1214,7 @@ extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(void * = 0);
 extern "C" void OVEditRemoveLayout(void *);
 extern "C" void fn_80146584(void *);
-extern "C" void fn_801465C8(void *);
+extern "C" void destroyOverlayCacheEntry(void *);
 extern "C" void releaseNamedItemTable(void *);
 extern "C" void releaseOverlayLayoutNamedItemTable(void *);
 extern "C" void releaseGartItemTable(void *);
@@ -1251,7 +1251,7 @@ extern "C" void *fn_80146490(void *obj) {
             *(void **)((u8 *)obj + 0x28) = NULL;
         }
         fn_80146584((u8 *)obj + 0x4C);
-        fn_801465C8((u8 *)obj + 0x48);
+        destroyOverlayCacheEntry((u8 *)obj + 0x48);
         releaseNamedItemTable((u8 *)obj + 0x2C);
         releaseOverlayLayoutNamedItemTable((u8 *)obj + 0x30);
         releaseGartItemTable((u8 *)obj + 0x34);
@@ -1272,7 +1272,7 @@ extern "C" void fn_80146584(void *object) {
         *(void **)object = NULL;
     }
 }
-extern "C" void fn_801465C8(void *slot) {
+extern "C" void destroyOverlayCacheEntry(void *slot) {
     /* Free and clear the heap object stored in *slot (frees its field at +0xC, resets fields, frees it). */
     void *obj = *(void **)slot;
     if (obj != NULL) {
