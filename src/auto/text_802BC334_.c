@@ -1516,7 +1516,7 @@ extern int sTreeVolumeList;
 #pragma push
 #pragma use_lmw_stmw off
 /* Sum getTreeVolumeFirstPointValue over each 0x60-byte entry in the list at sTreeVolumeList. */
-int fn_802BE1D8(void) {
+int sumTreeVolumeFirstPointValues(void) {
     int entryOffset;
     int total;
     int index;
