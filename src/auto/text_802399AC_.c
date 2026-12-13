@@ -993,7 +993,7 @@ void fn_8023B050(void) {
 #pragma cplusplus on
 extern "C" s32 getActiveWindowMenuIndex(void);
 /* Updates this object's mode flag from the current device state unless the global handler reports busy. */
-extern "C" void fn_8023B054(void *obj) {
+extern "C" void UIOptions_SetEnabledForMenuState1(void *obj) {
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1();
