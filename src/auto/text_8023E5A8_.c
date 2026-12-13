@@ -16,7 +16,7 @@ extern u8 gNandWasIdle;
 extern void *gTimedActionTarget;
 extern s32 fn_802E8D84(void);
 extern u8 lbl_80341CC8[];
-extern u8 lbl_8055F1AC;
+extern u8 gMemoryUiGroupFlags;
 extern s32 lbl_8055F1C8;
 extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
@@ -135,13 +135,13 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
 
 extern unsigned char lbl_80341CC8[];
 extern unsigned char lbl_8055BCA8, lbl_8055BCB0, lbl_8055BCB8;
-extern unsigned char lbl_8055F1AC;
+extern unsigned char gMemoryUiGroupFlags;
 extern int lbl_8055F1C8;
 extern unsigned char lbl_8055BAC0, lbl_8055BCA0, lbl_8055BCC0, lbl_8055BCC8, lbl_8055BCD0, lbl_8055BCD8, lbl_8055BCE0, lbl_8055BCE8, lbl_8055BCF0, lbl_8055BCF8, lbl_8055BD00, lbl_8055BD08;
 extern int lbl_804987E0[5];
 extern unsigned char lbl_802FA294[];
 extern unsigned char lbl_80341CF0[];
-extern unsigned char lbl_8055F1AC;
+extern unsigned char gMemoryUiGroupFlags;
 extern int KERNEL_GetTimeMs(void);
 extern void Abend_Log(const char *, ...);
 extern int runDescriptorUiFlow(void *, int, int, int);
@@ -195,9 +195,9 @@ void fn_8023E7A8(int mode) {
         strcpy(c, base + 0x238);
         break;
     }
-    lbl_8055F1AC = 0;
-    *((char *)&lbl_8055F1AC + 2) = 0;
-    *((char *)&lbl_8055F1AC + 1) = 0;
+    gMemoryUiGroupFlags = 0;
+    *((char *)&gMemoryUiGroupFlags + 2) = 0;
+    *((char *)&gMemoryUiGroupFlags + 1) = 0;
     hdr[2] = 1; hdr[1] = 0; hdr[0] = 0;
     switch (mode) {
     case 2:
@@ -206,9 +206,9 @@ void fn_8023E7A8(int mode) {
     case 1:
         hdr[1] = 1;
     case 10:
-        lbl_8055F1AC = 1;
-        *((char *)&lbl_8055F1AC + 2) = 1;
-        *((char *)&lbl_8055F1AC + 1) = 1;
+        gMemoryUiGroupFlags = 1;
+        *((char *)&gMemoryUiGroupFlags + 2) = 1;
+        *((char *)&gMemoryUiGroupFlags + 1) = 1;
         break;
     case 5:
         hdr[0] = 1;
@@ -217,14 +217,14 @@ void fn_8023E7A8(int mode) {
     case 6:
         hdr[1] = 1;
         hdr[2] = 0;
-        *((char *)&lbl_8055F1AC + 2) = 1;
-        *((char *)&lbl_8055F1AC + 1) = 1;
+        *((char *)&gMemoryUiGroupFlags + 2) = 1;
+        *((char *)&gMemoryUiGroupFlags + 1) = 1;
         break;
     case 9:
         hdr[1] = 1;
     case 7:
     case 8:
-        lbl_8055F1AC = 1;
+        gMemoryUiGroupFlags = 1;
         lbl_8055F1C8 = KERNEL_GetTimeMs() + 100;
         break;
     }
@@ -269,7 +269,7 @@ void fn_8023EC94(void) {
     /* Show or hide each of the three UI groups based on its visibility flag. */
     u8 *flag;
     s32 index;
-    flag = &lbl_8055F1AC;
+    flag = &gMemoryUiGroupFlags;
     index = 0;
     do {
         if (*flag != 0) {
