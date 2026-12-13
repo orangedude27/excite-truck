@@ -208,18 +208,18 @@ extern void Abend_Log();
 #pragma push
 #pragma scheduling invalid_target
 /* Registers an identity callback if not already present; warns on duplicates. */
-void registerIdentCallback(int callback) {
-    int count;
-    unsigned int *entry;
+/* Adds callback to the identity-callback table (identCallbackTable) if absent; on a duplicate it logs duplicateCallbackWarning via Abend_Log and returns. */ void registerIdentCallback(int callback) {
+    int registeredCount;
+    unsigned int *slot;
 
-    count = identCallbackCount;
-    entry = identCallbackTable;
-    for (; count > 0; count--) {
-        if (*entry == (unsigned int)callback) {
+    registeredCount = identCallbackCount;
+    slot = identCallbackTable;
+    for (; registeredCount > 0; registeredCount--) {
+        if (*slot == (unsigned int)callback) {
             ((void (*)(const char *, ...))Abend_Log)(duplicateCallbackWarning, callback);
             return;
         }
-        entry++;
+        slot++;
     }
     identCallbackTable[identCallbackCount++] = callback;
 }
