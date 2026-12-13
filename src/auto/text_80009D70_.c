@@ -59,7 +59,7 @@ extern u8 lbl_8055D3B4;
 extern u8 lbl_8055D3B5;
 extern char lbl_8034F4C8[];
 extern void WaitForNamedResource(void*);
-extern void fn_80129324(s32);
+extern void unloadStreamBank(s32);
 extern void fn_80206518(void);
 extern u32 lbl_8055D3B0;
 extern u32 sTrackRoot;
@@ -525,7 +525,7 @@ void loadTrackResources(void* track)
 void teardownTrackResources(void* arg0) {
     /* Release and clear the sound/UI state block and its three string slots. */
     char* base = (char*)&lbl_8034F4C8;
-    fn_80129324(lbl_8055D3B0);
+    unloadStreamBank(lbl_8055D3B0);
     lbl_8055D3B0 = 0;
     fn_80206518();
     fn_8020CA38();
