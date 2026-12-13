@@ -454,7 +454,7 @@ f32 getEventElapsed(void) {
 /* Removes the timeline entry at the given index: clears it, marks its time as
  * the -999 sentinel so qsort moves it past valid entries, re-sorts, then
  * decrements the entry count. */
-void fn_801C3C14(s32 arg0) {
+void removeTimelineEntry(s32 arg0) {
     s32 offset = arg0 * 0x30C;
     memset((void *)(sTimelineEntryTable + offset), 0, 0x30C);
     *(f32 *)(sTimelineEntryTable + offset) = lbl_80562994;
@@ -1841,7 +1841,7 @@ void fn_801C7394(void) {
     s32 lastIndex;
 
     if (sTimelineCount > 0) {
-        fn_801C3C14(sTimelineSelection);
+        removeTimelineEntry(sTimelineSelection);
         lastIndex = sTimelineCount - 1;
         if (sTimelineSelection > lastIndex) {
             sTimelineSelection = lastIndex;
