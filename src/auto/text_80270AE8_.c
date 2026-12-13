@@ -1111,15 +1111,18 @@ extern float lbl_80563F48;
 extern float lbl_80563F88;
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
-/* Initializes a camera-like object: zeros its position, sets the fourth float
- * to 10.0f, clears an 8-byte region at offset 0x10, and sets fields at 0x58/0x5C. */
+/* Default-initialize a camera type record (0x60 bytes; the entries of the table
+ * initialized here are the ones cameraTypeFromName looks up, e.g. "TV Set 1"):
+ * zero the three offset floats, set the default radius of 10, clear the two
+ * event-id mask words at +0x10, zero the count at +0x58 and give the option at
+ * +0x5C its default of 2.  Runs before the .txt parser fills the record in. */
 void initCameraTypeRecord(void *obj) {
-    float other = 10.0f;
-    float value = 0.0f;
-    *(float *)((char *)obj + 0x0) = value;
-    *(float *)((char *)obj + 0x4) = value;
-    *(float *)((char *)obj + 0x8) = value;
-    *(float *)((char *)obj + 0xC) = other;
+    float radius = 10.0f;
+    float zero = 0.0f;
+    *(float *)((char *)obj + 0x0) = zero;
+    *(float *)((char *)obj + 0x4) = zero;
+    *(float *)((char *)obj + 0x8) = zero;
+    *(float *)((char *)obj + 0xC) = radius;
     memset((char *)obj + 0x10, 0, 8);
     *(int *)((char *)obj + 0x58) = 0;
     *(int *)((char *)obj + 0x5C) = 2;
