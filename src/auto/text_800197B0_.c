@@ -7,7 +7,7 @@ extern s32 lbl_803582B0[];
 void MemcardRegisterChunk(s32, s32, void*, s32, void*);
 void *fn_80128668(void *);
 /* Resets three 32-bit fields of an object to zero and, when shouldFree is positive, frees it via fn_80128668. */
-void *fn_800197B0(void *object, s32 shouldFree) {
+void *destroyStaticGlobalObject(void *object, s32 shouldFree) {
     void *local = object;
     if (object != (void*)0) {
         if ((object != (void*)0) && (object != (void*)0)) {
