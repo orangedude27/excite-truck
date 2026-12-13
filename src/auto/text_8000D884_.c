@@ -125,7 +125,7 @@ int getCurrentIdentSlot(void) {
 
 #pragma push
 #pragma optimization_level 2
-void nameCurrentIdentSlot(const char *name) {
+/* Mark the current IdentInfo slot in use (status 2) and copy `name` into its 0x12-byte name field, NUL-terminated. */ void nameCurrentIdentSlot(const char *name) {
     /* Mark the current IdentInfo slot in use (status 2) and copy a name into its 0x12-byte name field. */
     #define gIdentInfoSlots identSlots
     register int remaining;
