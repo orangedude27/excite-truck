@@ -6,7 +6,7 @@
 extern int lbl_8055E2C0;
 extern int lbl_8055E2C8;
 extern int lbl_8042FD78[];
-extern int lbl_8042FD84[];
+extern int gGlobalBufferObject[];
 extern void fn_80160C8C(void);
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, int);
@@ -16,7 +16,7 @@ void initGlobalBufferObject(void) {
 #define RegisterStaticDestructor fn_8000D838
 #define StaticDtorRecord lbl_8055E2C0
 #define CapacitySentinel lbl_8055E2C8
-#define GlobalObject lbl_8042FD84
+#define GlobalObject gGlobalBufferObject
 #define ObjectRegistry lbl_8042FD78
 #define DestroyGlobalObject fn_80160C8C
     /* Global constructor: register a static-destructor record, set a capacity sentinel,
