@@ -47,7 +47,7 @@ extern void* trailerCarList[];
 #pragma cplusplus on
 
 /* What ties a body's point to a target point; see the Spring note in
-   src/auto/text_801A9660_.c, whose fn_801AD0E0/fn_801AD148/fn_801AD28C set one
+   src/auto/text_801A9660_.c, whose initSpring/fn_801AD148/fn_801AD28C set one
    up and applySpringForce measures it and applies the force it gives. */
 struct Spring {
     Vec target;       /* 0x00 the point the anchor is pulled towards */

@@ -1888,7 +1888,7 @@ extern void appendEventRecord(int, void *, int);
 }
 /* A spring between a point of a rigid body (+0x34) and a target point: a fixed
    world point (+0x00) when there is no second body (+0x0C == 0), or that body's
-   world position of +0x00.  fn_801AD0E0/fn_801AD148/fn_801AD28C set one up and
+   world position of +0x00.  initSpring/fn_801AD148/fn_801AD28C set one up and
    applySpringForce measures it and feeds the force it produces into the bodies. */
 typedef struct Spring {
     Vec target;                 /* +0x00: point to pull the anchor towards */
@@ -1913,7 +1913,7 @@ extern float sZeroF32;
 /* Initialize a spring: store the world target and the local anchor, the second
    body (or zero for a fixed point), strength and range; derive damping as a
    fixed fraction of strength; zero the rest length and stretch. */
-void fn_801AD0E0(void *spring, void *target, void *other, void *anchor, float strength, float range) {
+void initSpring(void *spring, void *target, void *other, void *anchor, float strength, float range) {
     float damping, scaledStrength, anchorZ, anchorY, anchorX, targetZ, targetY, targetX, zeroFloat;
     int zeroInt;
     damping = lbl_80562514;
@@ -1971,9 +1971,9 @@ void fn_801AD148(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
         sp8.y = sp14.y;
         sp8.z = sp14.z;
     }
-    fn_801AD0E0(arg0, &sp8, arg2, arg1, farg0, farg1);
+    initSpring(arg0, &sp8, arg2, arg1, farg0, farg1);
 }
-extern void fn_801AD0E0(void *, void *, void *, void *, f32, f32);
+extern void initSpring(void *, void *, void *, void *, f32, f32);
 #pragma scheduling on
 void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 farg0) {
     Vec sp20;
@@ -1997,7 +1997,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     delta.z = sp14.z - sp20.z;
     distance = PSVECMag(&delta);
     *(f32 *)((char *)arg0 + 0x28) = distance;
-    fn_801AD0E0(arg0, arg3, arg2, arg1, farg1, farg0);
+    initSpring(arg0, arg3, arg2, arg1, farg1, farg0);
     *(f32 *)((char *)arg0 + 0x28) = distance;
 }
 
