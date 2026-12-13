@@ -244,7 +244,7 @@ void Abend_Panic(char *, ...);
 #pragma dont_inline byteSwapIdealResType1
 #pragma dont_inline byteSwapRoadObjectsExt
 #pragma dont_inline byteSwapIdealResMatrixExt
-void byteSwapIdealResExt(void *arg0) {
+/* Endian-fix an idealres ext record: swap its 4-byte type field, then dispatch to the type-specific swap routine and panic on an unknown type. */ void byteSwapIdealResExt(void *arg0) {
     /* Byte-swap the 4-byte type field at the start of an "idealres" record,
        then dispatch to the type-specific endian-fix routine; panic on an
        unhandled ext type. */
