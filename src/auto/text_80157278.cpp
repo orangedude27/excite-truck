@@ -977,26 +977,30 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
 }
 extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2);
 #pragma opt_peephole off
-extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2) {
-    u8* ptr = (u8*)arg0 + 0x14;
-    *(void**)((u8*)arg0 + 8) = ptr;
-    *(void**)arg0 = s_bonusTrackerBaseVtable;
-    *(s32*)((u8*)arg0 + 0x10) = 10;
-    *(s32*)((u8*)arg0 + 0xC) = 0;
+extern "C" void* JumpComboTracker_create(void* self, s32 config, s32 courseIndex) {
+    /* Constructor for the 0x27C-byte jump-combo tracker (built as jumpComboTracker
+       by BonusGroup_create): install the base tracker vtable, zero the ten
+       0x38-byte records, store the config/course values, set the value gain to
+       999.0 and install the jump-combo vtable. */
+    u8* record = (u8*)self + 0x14;
+    *(void**)((u8*)self + 8) = record;
+    *(void**)self = s_bonusTrackerBaseVtable;
+    *(s32*)((u8*)self + 0x10) = 10;
+    *(s32*)((u8*)self + 0xC) = 0;
     do {
-        memset(ptr, 0, 4);
-        ptr += 0x38;
-    } while (ptr < (u8*)arg0 + 0x244);
-    f32 initialLimit = 999.0f;
-    *(s32*)((u8*)arg0 + 0xC) = 0;
-    *(s32*)((u8*)arg0 + 4) = arg2;
-    ((Fn80157CF0Obj*)arg0)->unk244 = arg1;
-    *(s32*)((u8*)arg0 + 0x258) = 0;
-    *(f32*)((u8*)arg0 + 0x250) = initialLimit;
-    *(s32*)((u8*)arg0 + 0x268) = 0;
-    *(s32*)((u8*)arg0 + 0x248) = 0;
-    *(void**)arg0 = s_jumpComboTrackerVtable;
-    return arg0;
+        memset(record, 0, 4);
+        record += 0x38;
+    } while (record < (u8*)self + 0x244);
+    f32 valueGain = 999.0f;
+    *(s32*)((u8*)self + 0xC) = 0;
+    *(s32*)((u8*)self + 4) = courseIndex;
+    ((JumpComboTracker*)self)->config = config;
+    *(s32*)((u8*)self + 0x258) = 0;
+    *(f32*)((u8*)self + 0x250) = valueGain;
+    *(s32*)((u8*)self + 0x268) = 0;
+    *(s32*)((u8*)self + 0x248) = 0;
+    *(void**)self = s_jumpComboTrackerVtable;
+    return self;
 }
 extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
 {
@@ -3586,15 +3590,13 @@ extern "C" void* fn_8015CBBC(void* self, s32 shouldDelete) {
 extern "C" u32 fn_8015CC28(void) { return 1; }
 
 #pragma push
-#pragma opt_peephole on
-#pragma processor gekko
-#pragma scheduling on
+#pragma scheduling 603
 extern "C" s32 fn_8015CC30(void* arg0) {
     f32 val = *(f32*)((u8*)arg0 + 0x250);
-    if (val < 0.0f) {
-        val = val - 0.5f;
+    if (val < F32_ZERO) {
+        val = val - F32_HALF;
     } else {
-        val = 0.5f + val;
+        val = F32_HALF + val;
     }
     return (s32)val;
 }
