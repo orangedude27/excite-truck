@@ -68,7 +68,7 @@ void fn_802978E4(void) {
 #undef gListenerCount
 
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* If the shadow volume handle is ready, apply the current camera flag, draw the shadow volume records and notify listeners, then finish the alpha overlay; otherwise log the failure once. */
 void drawShadowVolumes(void) {
     if (DrawList_BeginAlphaOverlay(s_shadowVolumeTint)) {
