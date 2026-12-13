@@ -294,12 +294,12 @@ float fn_8022DAB0(void *gauge) {
     return (**(float **)((char *)gauge + 0x18) - min) / (*(float *)((char *)gauge + 0x10) - min);
 }
 
-void setFloatGaugeValueQuantized(void *params, float t) {
+/* FloatGauge value setter: interpolate minValue + t*(maxValue-minValue), snap to the gauge's step (0x14) with round-to-nearest, and store through the +0x18 value pointer. */ void setFloatGaugeValueQuantized(void *gauge, float t) {
     /* Quantize an interpolated value (low + t*(high-low)) to step increments and store it. */
-    float high = *(float *)((char *)params + 0x10);
-    float low = *(float *)((char *)params + 0x0C);
-    float step = *(float *)((char *)params + 0x14);
-    **(float **)((char *)params + 0x18) = step * (float)(int)(sRoundingHalf + ((low + t * (high - low)) / step));
+    float high = *(float *)((char *)gauge + 0x10);
+    float low = *(float *)((char *)gauge + 0x0C);
+    float step = *(float *)((char *)gauge + 0x14);
+    **(float **)((char *)gauge + 0x18) = step * (float)(int)(sRoundingHalf + ((low + t * (high - low)) / step));
 }
 
 #pragma push
