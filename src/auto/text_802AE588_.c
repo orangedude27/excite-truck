@@ -219,7 +219,7 @@ extern void submitStaticGobModels(void);
 extern void submitModelBatch(void);
 extern void DrawList_resetAlpha(void);
 extern void drawBatchedStaticGobs(void);
-void fn_802AE728(void) {
+void applyPostRaceUiState(void) {
     /* Apply post-race/reset UI/view state: enable drawlist, scale camera by 1.1
        (lbl_80564B3C), toggle HUD/input modes, and run finalizers. */
     beginModelBatch();
@@ -1402,7 +1402,7 @@ void drawFallbackScene(void) {
     drawLitBillboardPass(lbl_8055F974);
     setCachedCullMode(temp);
     disableCpuLighting();
-    fn_802AE728();
+    applyPostRaceUiState();
     fn_80202718();
     drawShadowVolumes(0);
     fn_802AE7C0();
