@@ -640,7 +640,7 @@ void UpdateMenuPreviewDrawState(void *arg0) {
     extern float getActiveTimeSeconds(void);
     extern s32 lerpPackedColor(s32, s32, float);
     extern void fn_8018BF44(s32 *);
-    extern void fn_801F1394(s32, void *);
+    extern void submitSelectedWheelModel(s32, void *);
     extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
     extern s32 fn_802C7A40(s32, void *, s32, s32, s32 *, s32);
     extern void *memset(void *, int, unsigned long);
@@ -696,9 +696,9 @@ void UpdateMenuPreviewDrawState(void *arg0) {
     do {
         useFirstPreview = slotIndex == 0 || slotIndex == 1;
         if (useFirstPreview) {
-            fn_801F1394(*(s32 *)((u8 *)arg0 + 0x18), (void *)previewHandle);
+            submitSelectedWheelModel(*(s32 *)((u8 *)arg0 + 0x18), (void *)previewHandle);
         } else {
-            fn_801F1394(*(s32 *)((u8 *)arg0 + 0x1C), (void *)previewHandle);
+            submitSelectedWheelModel(*(s32 *)((u8 *)arg0 + 0x1C), (void *)previewHandle);
         }
         slotIndex++;
         previewHandle += 0x30;
