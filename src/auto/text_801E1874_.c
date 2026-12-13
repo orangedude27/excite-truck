@@ -20,7 +20,7 @@ extern const float lbl_80562CD0;  /* 0.1f: rain-spell scale on the rain volume *
 extern const float lbl_80562CD4;  /* 0.15f: thunder scale on the rain volume */
 void stepWeatherSounds(void);
 extern const char gRainSfxName[];
-extern const char lbl_80339884[];
+extern const char gThunderSfxName[];
 int *getWeatherState(void);
 void *createSoundObject(const char *, int);
 #pragma scheduling invalid_target
@@ -243,7 +243,7 @@ void loadWeatherSounds(void) {
        load rain and thunder sound effects into lbl_804874B8 slots at +0x14/+0x18. */
     if (*getWeatherState() == 1) {
         *(void **)(lbl_804874B8 + 0x14) = createSoundObject(gRainSfxName, 2);
-        *(void **)(lbl_804874B8 + 0x18) = createSoundObject(lbl_80339884, 2);
+        *(void **)(lbl_804874B8 + 0x18) = createSoundObject(gThunderSfxName, 2);
     }
 }
 
