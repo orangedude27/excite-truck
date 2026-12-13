@@ -10701,17 +10701,17 @@ extern "C" void getNamesFromPathToken(char *shortName, u16 *longName, void *toke
 #pragma opt_lifetimes reset
 extern "C" u8 lbl_80559230;
 extern "C" u8 lbl_80559231;
-extern "C" s32 isReservedName(s32 name) {
+/* Answer 1 when the Unicode entry name is exactly the reserved two-byte marker (0x01,0x02), the name the volume refuses to create (VF_ERR_NAME_NOT_ALLOWED). */ extern "C" s32 isReservedName(s32 name) {
     /* Return 1 if the Unicode 'name' equals the reserved two-character sequence in lbl_80559230/31 (0x01, 0x02). */
-    u8 pattern[2];
-    s32 disallowed = 0;
+    u8 reserved[2];
+    s32 isReserved = 0;
 
-    pattern[0] = lbl_80559230;
-    pattern[1] = lbl_80559231;
-    if (VFiPFSTR_StrNCmp(name, pattern, 1, 0, 2) == 0) {
-        disallowed = 1;
+    reserved[0] = lbl_80559230;
+    reserved[1] = lbl_80559231;
+    if (VFiPFSTR_StrNCmp(name, reserved, 1, 0, 2) == 0) {
+        isReserved = 1;
     }
-    return disallowed;
+    return isReserved;
 }
 
 extern "C" s32 fn_800A4D74(void *, u32);
