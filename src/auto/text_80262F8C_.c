@@ -613,14 +613,14 @@ void updateControllerSpeakerMenuItem(void *self) {
 extern const u8 controllerSpeakerOptionName[];
 #pragma push
 #pragma scheduling invalid_target
-void selectControllerSpeakerChannel(void *object, s32 index) {
+/* Points a controller/speaker menu entry at controller `channel`: stores the channel at +0x24, its menu page id 2*channel+1 at +0x20, loads that controller's saved "controller_speaker" option into +0x28, and adds the channel to the enabled-channels bitmask at +0x2C. */ void selectControllerSpeakerChannel(void *item, s32 channel) {
     /* Stores controller/speaker selection index and updates related fields/bitmask. */
-    s32 selectedIndex;
-    *(s32 *)((u8 *)object + 0x24) = index;
-    *(s32 *)((u8 *)object + 0x20) = (index * 2) + 1;
-    ((void (*)(s32, const u8 *, u8 *))LoadBoolOptionValue)(index + 8, controllerSpeakerOptionName, (u8 *)object + 0x28);
-    selectedIndex = *(s32 *)((u8 *)object + 0x24);
-    *(s32 *)((u8 *)object + 0x2C) |= 1 << selectedIndex;
+    s32 storedChannel;
+    *(s32 *)((u8 *)item + 0x24) = channel;
+    *(s32 *)((u8 *)item + 0x20) = (channel * 2) + 1;
+    ((void (*)(s32, const u8 *, u8 *))LoadBoolOptionValue)(channel + 8, controllerSpeakerOptionName, (u8 *)item + 0x28);
+    storedChannel = *(s32 *)((u8 *)item + 0x24);
+    *(s32 *)((u8 *)item + 0x2C) |= 1 << storedChannel;
 }
 #pragma pop
 extern const u8 lbl_80346294[];
