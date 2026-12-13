@@ -2637,19 +2637,23 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     return previousCallback;
 }
 
-s32 fn_8006AE20(s32 arg0)
+/* WUD HID-connection callback setter - the SDK's WUDSetHidConnCallback (its debug
+ * string is "WUDSetHidConnCallback()\n"). Installs the callback at wudCB+0x670 with
+ * interrupts disabled and returns the previous one. The descriptive symbol name can't
+ * be applied yet: this function is also referenced from src/auto/text_8008B31C.c,
+ * which has no build target. */
+s32 fn_8006AE20(s32 connCallback)
 {
-    /* Set the HID connection callback in the WUD control block and return the previous one. */
     extern void DBPrintf_8006CFA8(const char *, ...);
     extern const char lbl_803135A0[];
-    s32 prev;
-    s32 enabled;
+    s32 previousCallback;
+    s32 interruptState;
     DBPrintf_8006CFA8(lbl_803135A0);
-    enabled = OSDisableInterrupts();
-    prev = *(s32 *)(wudCB + 0x670);
-    *(s32 *)(wudCB + 0x670) = arg0;
-    OSRestoreInterrupts(enabled);
-    return prev;
+    interruptState = OSDisableInterrupts();
+    previousCallback = *(s32 *)(wudCB + 0x670);
+    *(s32 *)(wudCB + 0x670) = connCallback;
+    OSRestoreInterrupts(interruptState);
+    return previousCallback;
 }
 
 /* Sets the Bluetooth device manager visibility flags (discoverable/connectable): stores them into the WUD state under interrupt lock, then forwards them to BTA_DmSetVisibility. (rename_symbol unavailable for game symbols/fields) */
