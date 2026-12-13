@@ -3401,7 +3401,7 @@ extern "C" void fn_801A014C(void* parent) {
     child->Call();
 }
 
-extern s32 gFrameCount;  // current frame counter; fn_80176A34 sets it (and its seconds form sCurrentGameTime) once per frame
+extern s32 gFrameCount;  // current frame counter; setGameFrameCount sets it (and its seconds form sCurrentGameTime) once per frame
 extern "C" void tickGroupChildren(void* group) {
     /* Tick the group's children once per frame.  The group keeps at +0x180 the
      * frame counter (gFrameCount) it last ran on; on a new frame it stores the

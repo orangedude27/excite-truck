@@ -35,7 +35,7 @@ extern s32 lbl_804303D4[];
 extern void fn_801AED68(void);
 extern void fn_801AED5C(void);
 extern s32 isReplayModeActive(void);
-extern void fn_80176A34(s32);
+extern void setGameFrameCount(s32);
 extern void applyPendingPhysicsCommand(void);
 extern s32 KERNEL_GetTimeMs();
 extern void completePhysicsFadeOut(void);
@@ -202,7 +202,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3D8 = one;
   lbl_8055A2F0 = (void *) one;
   lbl_8055A2F4 = lbl_80561B18;
-  fn_80176A34(0);
+  setGameFrameCount(0);
   fn_801E1D20();
   fn_80178DD0();
   blk = (u32 *) base;
@@ -728,7 +728,7 @@ f32 getGlobalTimeScale(void) {
 #define sFrameTime    sCurrentGameTime /* that count expressed in seconds */
 #define FRAME_SECONDS lbl_80561B20 /* ~1/59.94 s: one NTSC frame in seconds */
 /* Set the global frame counter and update its equivalent elapsed time in seconds. */
-void fn_80176A34(s32 frameCount) {
+void setGameFrameCount(s32 frameCount) {
     sFrameCount = frameCount;
     sFrameTime = FRAME_SECONDS * (f32)frameCount;
 }
@@ -927,7 +927,7 @@ void armPhysicsFadeIn(void) {
         }
     }
     if (isReplayModeActive() == 0) {
-        fn_80176A34(0);
+        setGameFrameCount(0);
     }
     applyPendingPhysicsCommand();
 }

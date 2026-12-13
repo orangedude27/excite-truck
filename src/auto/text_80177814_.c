@@ -305,7 +305,7 @@ void fn_80177EE4(void) {
 #pragma dont_inline off
 
 void fn_80176A6C(void);
-void fn_80176A34(int);
+void setGameFrameCount(int);
 void fn_8026C014(int);
 void expireReplayHistory(int, int);
 void fn_801777B4(void);
@@ -473,7 +473,7 @@ void fn_80177F40(void)
   if (flag == 0)
   {
     fn_801777B4();
-    fn_80176A34(gFrameCount + 1);
+    setGameFrameCount(gFrameCount + 1);
   }
   fn_801279D0();
   if (active != 0)
@@ -1462,7 +1462,7 @@ extern "C" void fn_801777A8(void);
 extern "C" void resetTerrainWeights(void);
 extern "C" void fn_80177814(int *);
 extern "C" void seedRngSlot(int, int, int);
-extern "C" void fn_80176A34(int);
+extern "C" void setGameFrameCount(int);
 extern "C" int fn_80265D64(void);
 extern "C" int isReplayModeActive(void);
 extern "C" void fn_80179320(void)
@@ -1500,7 +1500,7 @@ extern "C" void fn_80179320(void)
   seedRngSlot(4, lbl_8055E418, *((int *) (((char *) (&lbl_8055E418)) + 4)));
   seedRngSlot(3, lbl_8055E420, *((int *) (((char *) (&lbl_8055E420)) + 4)));
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
-  fn_80176A34(0);
+  setGameFrameCount(0);
   fn_801D9A08();
   __AXDSPInitCallback_801B8BE8();
   fn_801DEF98();

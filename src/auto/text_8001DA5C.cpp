@@ -122,7 +122,7 @@ extern "C" void setFloatField(f32* dest, f32 value) {
 }
 
 /* Getter for the game-wide elapsed time in seconds (the frame counter scaled
- * by one NTSC frame, written by fn_80176A34).  Callers subtract the value they
+ * by one NTSC frame, written by setGameFrameCount).  Callers subtract the value they
  * stored last frame to get the time step. */
 extern "C" f32 getGameElapsedSeconds(void) {
     #define sFrameTime sCurrentGameTime /* global clock, in seconds */

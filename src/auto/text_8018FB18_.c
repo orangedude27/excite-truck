@@ -63,7 +63,7 @@ extern f32 getFramePlayerSpeed(void *);
 extern s32 fn_801B851C(s32);
 extern s32 fn_8026B7B4(s32);
 extern s32 isPaHintOptionSet(void);
-extern s32 fn_80176A34(s32);
+extern s32 setGameFrameCount(s32);
 extern void __AXDSPInitCallback_801769E0(void);
 extern s32 isReplayPlayback(void);
 extern int fn_80190D9C(float, float, float);
@@ -822,7 +822,7 @@ extern "C" void fn_80190388(void *arg0)
     }
     if (isReplayPlayback() != 0 && idx >= driver->count - 1) {
         __AXDSPInitCallback_801769E0();
-        fn_80176A34(gFrameCount);
+        setGameFrameCount(gFrameCount);
     }
     (*(Driver **)(self + 4))->d74();
     if (*(int *)((char *)*(void **)(self + 0x20) + 0x2620) != 0) {
