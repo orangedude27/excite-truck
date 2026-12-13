@@ -2496,7 +2496,7 @@ extern "C" s32 fn_8012DCC0(s32 object, s32 deleteFlag) {
 extern "C" void removeBgObject(void *);
 extern "C" void freePhysBlock(s32);
 extern "C" void freeNewArrayBlock(s32);
-extern "C" void fn_8012C90C(void *);
+extern "C" void cancelAsyncRequestStream(void *);
 extern "C" void loadPoolReleaseObject(void *);
 extern "C" void *memcpy(void *, const void *, u32);
 extern "C" u8 sEffectVTable[];
@@ -3272,7 +3272,7 @@ extern "C" void destroyResourceStream(void *object) {
     for (index = 0; index < STREAM_SLOT_COUNT; index++) {
         ResourceStreamEntry *entry = &stream->entries[index];
         if (entry->request) {
-            fn_8012C90C(entry->request);
+            cancelAsyncRequestStream(entry->request);
             loadPoolReleaseObject(entry->request);
             entry->request = 0;
         }
@@ -3293,7 +3293,7 @@ extern "C" s32 startResourceStream(void *arg0, s32 path, s32 typeTag, s32 *idOut
     s32 handle;
     for (slot = slots, initIndex = 0; initIndex < 2; initIndex++, slot += 4) {
         if (slot[1]) {
-            fn_8012C90C((void *)slot[1]);
+            cancelAsyncRequestStream((void *)slot[1]);
             loadPoolReleaseObject((void *)slot[1]);
             slot[1] = 0;
             slot[3] = 0;
@@ -3632,7 +3632,7 @@ extern "C" const char sAlreadyResidentMsg[];
 extern "C" void closeStreamHandle(s32);
 extern "C" u8 sAsyncResourceSetPoolName[];
 /* Cancels the active stream read on a stream request, if any, and clears its handle and data pointer. */
-extern "C" void fn_8012C90C(void *request) {
+extern "C" void cancelAsyncRequestStream(void *request) {
     s32 handle = *(s32 *)((u8 *)request + 0xC);
     if (handle != -1) {
         closeStreamHandle(handle);
@@ -3644,7 +3644,7 @@ extern "C" void fn_8012C90C(void *request) {
 /* Releases an active load if present, resets the load request fields, and tags it as freed. */
 extern "C" void loadPoolReleaseObject(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0xC) != -1) {
-        fn_8012C90C(arg0);
+        cancelAsyncRequestStream(arg0);
     }
     if (arg0 != NULL) {
         *(s32 *)((u8 *)arg0 + 0x10) = 0;

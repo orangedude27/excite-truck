@@ -1163,7 +1163,7 @@ extern char sFreeListHeader;
 }
 #pragma opt_propagation reset
 
-extern void fn_8012C90C(int);
+extern void cancelAsyncRequestStream(int);
 extern void fn_802D915C(void *);
 extern void TexRequestMoveToFront(int **, int, int *);
 extern char lbl_8034B9F4;
@@ -1240,7 +1240,7 @@ void fn_802CB82C(int arg0) {
                     other = *(char **)(other + 0x10);
                 }
                 if (*(int *)(temp_r30 + 0x10) == -1)
-                    fn_8012C90C(*(int *)temp_r30);
+                    cancelAsyncRequestStream(*(int *)temp_r30);
                 loadPoolReleaseObject(*(int *)temp_r30);
                 *(int *)temp_r30 = 0;
                 fn_802D915C(*(void **)(temp_r30 + 0xC));
