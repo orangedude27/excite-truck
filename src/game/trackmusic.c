@@ -716,15 +716,15 @@ extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, lon
  
 /* Set up the track-music buffer: zero its 0x6400 bytes, register it as the
  * 'Tmus' memcard chunk, and install the clear-context broadcast callback. */
-void TrackMusic_initBuffer(void) {
+/* Set up the shared track-music buffer: zero its 0x6400 bytes, register it with the memcard chunk table under the 'Tmus' tag, and install the clear-context identity callback. */ void TrackMusic_initBuffer(void) {
 #define TMUS_TAG    0x546D7573
 #define BUFFER_SIZE 0x6400
     long resourceTag;
-    char *trackMusicBuffer;
+    char *buffer;
     resourceTag = TMUS_TAG;
-    trackMusicBuffer = gTrackMusicBuffers;
+    buffer = gTrackMusicBuffers;
     memset(&gTrackMusicBuffers, 0, BUFFER_SIZE);
-    MemcardRegisterChunk(resourceTag, 0, trackMusicBuffer, BUFFER_SIZE, 0);
+    MemcardRegisterChunk(resourceTag, 0, buffer, BUFFER_SIZE, 0);
     registerIdentCallback(&TrackMusic_onIdentityEvent);
 #undef BUFFER_SIZE
 #undef TMUS_TAG
