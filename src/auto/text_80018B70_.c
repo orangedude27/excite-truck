@@ -263,7 +263,7 @@ s32 fn_80019430(void) {
     return 0;
 }
 
-s32 fn_800194C8(void) {
+s32 isCarUnlockPending(void) {
     /* Tail-call thunk forwarding to the CAR-unlockable status check (0 = satisfied, 1 = otherwise). */
     return CheckCarUnlockStatus();
 }
@@ -539,7 +539,7 @@ s32 isUnlockSubsystemBusy(void) {
         result = 1;
     } else {
         result = 0;
-        if ((fn_80019430() != 0) || (fn_800194C8() != 0) || (fn_80019604() != 0)) {
+        if ((fn_80019430() != 0) || (isCarUnlockPending() != 0) || (fn_80019604() != 0)) {
             result = 1;
         }
     }
