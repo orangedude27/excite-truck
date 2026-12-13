@@ -64,7 +64,7 @@ extern int lbl_8055F0B0;
 extern int lbl_8055F0B4;
 extern int lbl_8055F0B8;
 extern char *uiAnimeQueueHead;
-extern char *lbl_8055F0C0;
+extern char *uiAnimeQueueTail;
 extern char lbl_8055F0C4;
 extern char lbl_8055F0C5;
 extern char lbl_8055F0C6;
@@ -79,7 +79,7 @@ extern char lbl_80340910[];
 #pragma scheduling invalid_target
 void initUiAnime(void) {
 #define sUiAnimeHead uiAnimeQueueHead
-#define sUiAnimeTail lbl_8055F0C0
+#define sUiAnimeTail uiAnimeQueueTail
 #define sUiAnimeStarted lbl_8055F0C4
 #define sUiAnimeStartedTwiceMsg lbl_80340910
 #define Panic_802E317C Abend_Panic
@@ -108,7 +108,7 @@ extern char *constructUiAnimeNode(void);
 #pragma scheduling priority
 /* Append a fresh AnimeSetStack node to the uiAnime queue: link it at the tail, snapshot the pending animation managers and force-active/mode flags into it, then reset those pending globals for the next node. */ void appendUiAnimeNode(void) {
 #define sUiAnimeHead        uiAnimeQueueHead
-#define sUiAnimeTail        lbl_8055F0C0
+#define sUiAnimeTail        uiAnimeQueueTail
 #define sUiAnimeManager0    lbl_8055F0B0
 #define sUiAnimeManager1    lbl_8055F0B4
 #define sUiAnimeManager2    lbl_8055F0B8
@@ -156,27 +156,27 @@ extern char *constructUiAnimeNode(void);
 }
 extern void destroyUiAnimeNode(void *);
 void removeUiAnimeTailNode(void) {
-    QueueNode_80236848 *end = (QueueNode_80236848 *)lbl_8055F0C0;
+    QueueNode_80236848 *end = (QueueNode_80236848 *)uiAnimeQueueTail;
     QueueNode_80236848 *node = (QueueNode_80236848 *)uiAnimeQueueHead;
 
     /* Remove and destroy the queue's tail node (or the only node), updating head/tail links. */
     if (node == end) {
         destroyUiAnimeNode(end);
         uiAnimeQueueHead = 0;
-        lbl_8055F0C0 = 0;
+        uiAnimeQueueTail = 0;
         return;
     }
     while (node->next != end) {
         node = node->next;
     }
     destroyUiAnimeNode(end);
-    lbl_8055F0C0 = (char *)node;
+    uiAnimeQueueTail = (char *)node;
     node->next = 0;
 }
 
 void markUiAnimeFlag(int flagIndex) {
     /* Set the indexed flag byte on the current uiAnime tail node if it is clear. */
-#define sUiAnimeTail lbl_8055F0C0
+#define sUiAnimeTail uiAnimeQueueTail
     if (((unsigned char *)sUiAnimeTail)[flagIndex] == 0) {
         sUiAnimeTail[flagIndex] = 1;
     }
@@ -185,7 +185,7 @@ void markUiAnimeFlag(int flagIndex) {
 
 void fn_802368D0(void) {
     /* Set the +0x21 direction flag on the current uiAnime tail node. */
-#define sUiAnimeTail lbl_8055F0C0
+#define sUiAnimeTail uiAnimeQueueTail
     sUiAnimeTail[0x21] = 1;
 #undef sUiAnimeTail
 }
@@ -201,7 +201,7 @@ void fn_802368E0(void) {
 
 int fn_802368EC(void) {
     /* Return whether the current uiAnime node's +0x21 direction flag is clear. */
-#define sUiAnimeTail lbl_8055F0C0
+#define sUiAnimeTail uiAnimeQueueTail
     return (unsigned char)sUiAnimeTail[0x21] == 0;
 #undef sUiAnimeTail
 }
@@ -209,10 +209,10 @@ int fn_802368EC(void) {
 extern int fn_80215264(void);
 extern void fn_80236A5C(void*, int);
 extern void fn_80236960();
-extern char *lbl_8055F0C0;
+extern char *uiAnimeQueueTail;
 void fn_80236900(void) {
     /* Clear the +0x21 direction flag on the current uiAnime tail node. */
-#define sUiAnimeTail lbl_8055F0C0
+#define sUiAnimeTail uiAnimeQueueTail
     sUiAnimeTail[0x21] = 0;
 #undef sUiAnimeTail
 }
@@ -812,35 +812,35 @@ void uiAnime_scriptGetSetValue(int channel, float *valuesOut, float valueIn)
     float firstValue, secondValue;
     void *manager;
     if (channel == 0) {
-        manager = *(void **)(lbl_8055F0C0 + 0x28);
+        manager = *(void **)(uiAnimeQueueTail + 0x28);
         if (manager) firstValue = call_get_37AA0(manager);
         else firstValue = s_zeroTime;
         valuesOut[0] = firstValue;
-        manager = *(void **)(lbl_8055F0C0 + 0x2C);
+        manager = *(void **)(uiAnimeQueueTail + 0x2C);
         if (manager) secondValue = call_get_37AA0(manager);
         else secondValue = s_zeroTime;
         valuesOut[1] = secondValue;
-        if ((unsigned char)lbl_8055F0C0[0x21] == 0) {
+        if ((unsigned char)uiAnimeQueueTail[0x21] == 0) {
             double swapTemp = secondValue;
             valuesOut[1] = valuesOut[0];
             valuesOut[0] = swapTemp;
         }
-        if ((unsigned char)lbl_8055F0C0[0x1F] != 0) valuesOut[0] = s_zeroTime;
-        if ((unsigned char)lbl_8055F0C0[0x20] != 0) valuesOut[1] = s_zeroTime;
+        if ((unsigned char)uiAnimeQueueTail[0x1F] != 0) valuesOut[0] = s_zeroTime;
+        if ((unsigned char)uiAnimeQueueTail[0x20] != 0) valuesOut[1] = s_zeroTime;
     } else {
         if (channel == 3) {
-            if ((unsigned char)lbl_8055F0C0[0x21] != 0) value = s_one - valueIn;
+            if ((unsigned char)uiAnimeQueueTail[0x21] != 0) value = s_one - valueIn;
         } else {
-            if ((unsigned char)lbl_8055F0C0[0x21] == 0) value = s_one - valueIn;
+            if ((unsigned char)uiAnimeQueueTail[0x21] == 0) value = s_one - valueIn;
         }
-        if ((unsigned int)(channel == 3) == (unsigned char)lbl_8055F0C0[0x21]) {
-            manager = *(void **)(lbl_8055F0C0 + 0x2C);
+        if ((unsigned int)(channel == 3) == (unsigned char)uiAnimeQueueTail[0x21]) {
+            manager = *(void **)(uiAnimeQueueTail + 0x2C);
             if (manager) call_set_37AA0(manager, value);
         } else {
-            manager = *(void **)(lbl_8055F0C0 + 0x28);
+            manager = *(void **)(uiAnimeQueueTail + 0x28);
             if (manager) call_set_37AA0(manager, value);
         }
-        manager = *(void **)(lbl_8055F0C0 + 0x30);
+        manager = *(void **)(uiAnimeQueueTail + 0x30);
         if (manager) call_set_37AA0(manager, value);
     }
 }
@@ -903,7 +903,7 @@ extern float getActiveTimeSeconds();
 /* Trail activation hook: marks the named ui_anim trail entry active (recording the
  * selection time) and clears the active flag of the other entries in its group. */
 void selectTrail(char *name, void *unused) {
-    char *context = lbl_8055F0C0;
+    char *context = uiAnimeQueueTail;
     register unsigned char zero = 0;
     register unsigned char one = 1;
     register TrailMgr *trailManager;
@@ -944,7 +944,7 @@ void selectTrail(char *name, void *unused) {
 /* Deselect a trail: clear the active flag of every entry in the current uiAnime
  * node's trail table (its +0x30 pointer) whose name matches (case-insensitively). */
 void deselectTrail(char *trailName, int unused) {
-    char *animeNode = lbl_8055F0C0; /* sUiAnimeTail: tail of the uiAnime node queue */
+    char *animeNode = uiAnimeQueueTail; /* sUiAnimeTail: tail of the uiAnime node queue */
     TrailMgr *trailManager = *(TrailMgr **)(animeNode + 0x30);
     int index = 0;
     int entryOffset = 0;
@@ -967,7 +967,7 @@ void deselectTrail(char *trailName, int unused) {
     register int entryOffset;
     float currentTime;
     found = 0;
-    trailManager = *(TrailMgr **)((char *)lbl_8055F0C0 + 0x30);
+    trailManager = *(TrailMgr **)((char *)uiAnimeQueueTail + 0x30);
     isActive = 0;
     currentTime = getActiveTimeSeconds();
     index = 0;
