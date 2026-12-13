@@ -80,7 +80,7 @@ extern void fn_802346C8(void);
 
 extern s32 lbl_8055D4D0;
 extern s32 gInterludeArtFile;
-extern s32 lbl_8055D4C4;
+extern s32 gValueBannerFont;
 extern s32 lbl_8055D4C8;
 extern s32 ArtSetGet();
 extern void releaseArtSet();
@@ -241,7 +241,7 @@ void fn_8000F2EC(void) {
  * DashHelper_LoadBannerResources only lives in this comment.) */
 void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
 #define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
-#define VALUE_FONT lbl_8055D4C4 /* font of the value banner drawValueBanner */
+#define VALUE_FONT gValueBannerFont /* font of the value banner drawValueBanner */
 #define INTERLUDE_FONT lbl_8055D4C8 /* font of the interlude banner drawInterludeBanner */
     INTERLUDE_ART = ArtSetGet(artName);
     VALUE_FONT = loadFontTexture((s32)fontName);
@@ -257,9 +257,9 @@ void releaseInterludeBannerResources(void) {
         releaseArtSet(gInterludeArtFile);
         gInterludeArtFile = 0;
     }
-    if (lbl_8055D4C4 != 0) {
-        releaseFontBlock(lbl_8055D4C4);
-        lbl_8055D4C4 = 0;
+    if (gValueBannerFont != 0) {
+        releaseFontBlock(gValueBannerFont);
+        gValueBannerFont = 0;
     }
     if (lbl_8055D4C8 != 0) {
         releaseFontBlock(lbl_8055D4C8);
@@ -688,7 +688,7 @@ void drawValueBanner(s32 value, s32 arg1) {
 
     /* Draw the value banner: a centered value string with a black shadow, flanked
      * by two frames from the interlude-art sheet when that sheet is present. */
-    temp_f1 = (f32)fontGlyphHeight(lbl_8055D4C4);
+    temp_f1 = (f32)fontGlyphHeight(gValueBannerFont);
     textScale = lbl_80560300 / temp_f1;
     baseX = fn_80011E70();
     baseY = getScreenLayoutTop();
@@ -700,10 +700,10 @@ void drawValueBanner(s32 value, s32 arg1) {
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gInterludeArtFile, 0, iconX, iconY, gFloatZero, gFloatZero);
         ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gInterludeArtFile, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
     }
-    drawFormattedTextLine(lbl_805602B0 + baseX, lbl_8055D4C4, baseY - lbl_805602B0,
+    drawFormattedTextLine(lbl_805602B0 + baseX, gValueBannerFont, baseY - lbl_805602B0,
                 0xFF000000, gFloatZero, textScale, 0xC, gFloatOne,
                 (const char *)&lbl_80558AA4, value);
-    drawFormattedTextLine(baseX, lbl_8055D4C4, baseY, -1,
+    drawFormattedTextLine(baseX, gValueBannerFont, baseY, -1,
                 gFloatZero, textScale, 0xC, gFloatOne,
                 (const char *)&lbl_80558AA4, value);
 }
