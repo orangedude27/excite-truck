@@ -7580,7 +7580,7 @@ fn_800C0B68((struct Fn800C0B68Context*)arg0, *(s16*)((u8*)arg0 + 0x288), (s32)ar
 return 0;
 }
 
-s32 decodeHuffmanSymbol(s32 codeBits, s32 maxNodes, s32 *nodeTables) {
+/* Decode one Huffman-style symbol from the 4-bit groups of codeBits: walk the compressed 16-way trie in nodeTables for up to maxNodes levels; a branch entry's high bit marks a terminal (low 15 bits = symbol), otherwise its low byte is the branch length (next mask from huffmanLengthMasks) and bits 8-15 the next node index. Returns 0 if no terminal within maxNodes levels. */ s32 decodeHuffmanSymbol(s32 codeBits, s32 maxNodes, s32 *nodeTables) {
     /* Decode a Huffman-style symbol from the 4-bit groups of `codeBits` by walking
      * a compressed 16-way trie for at most `maxNodes` levels. A node entry's high
      * bit marks a terminal (low 15 bits = symbol); otherwise it holds the next
