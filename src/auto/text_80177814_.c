@@ -1438,7 +1438,7 @@ extern int isReplayModeActive(void);
 extern "C" void fn_801D9A08(void);
 extern "C" void __AXDSPInitCallback_801B8BE8(void);
 extern "C" void fn_801DEF98(void);
-extern "C" void fn_801B83A8(void);
+extern "C" void resetArenaEventState(void);
 extern "C" void fn_801B34A4(void);
 extern "C" void fn_8026B6D0(void);
 extern "C" void updateTreeHits(void);
@@ -1504,7 +1504,7 @@ extern "C" void fn_80179320(void)
   fn_801D9A08();
   __AXDSPInitCallback_801B8BE8();
   fn_801DEF98();
-  fn_801B83A8();
+  resetArenaEventState();
   fn_801B34A4();
   fn_8026B6D0();
   updateTreeHits();

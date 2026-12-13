@@ -266,7 +266,7 @@ void* getArenaMaster(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B83A8(void) {
+extern "C" void resetArenaEventState(void) {
     /* Reset the global object's state via its vtable, clear the shared float array and status flag,
      * run the global update step, and reset the associated timer to zero. */
     #define gGlobalObject gArenaMaster
