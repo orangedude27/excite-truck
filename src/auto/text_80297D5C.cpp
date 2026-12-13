@@ -87,7 +87,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void* destroyRingFireSet(void*, int);
   extern "C" void* destroyEffectDrawObject(void*, int);
   extern "C" void* destroyEffectSystem(void*, int);
-  extern "C" void* fn_8029BD54(void*, int);
+  extern "C" void* destroyTorchFireMan(void*, int);
   extern "C" void* destroyBackfireMan(void*, int);
   extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void*, int);
   extern "C" void fn_80128668(void*);
@@ -281,7 +281,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
     if (gEffectDraw) { destroyEffectDrawObject(gEffectDraw, 1); gEffectDraw = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
-    fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
+    destroyTorchFireMan(gTorchFireMan, 1); gTorchFireMan = 0;
     destroyBackfireMan(gBackfireMan, 1); gBackfireMan = 0;
     destroyEffectSystem(gEffectSystem, 1); gEffectSystem = 0;
 }
@@ -2613,7 +2613,7 @@ extern "C" int fn_8029BD14(int object) {
     return object;
 }
 #pragma scheduling reset
-extern "C" void* fn_8029BD54(void* object, int deletingFlag) {
+extern "C" void* destroyTorchFireMan(void* object, int deletingFlag) {
     /* Destructor-like cleanup: unregister callback fn_8029C190, destroy the owned
        child object at offset 0, and optionally free this object. */
     if (object != 0) {
