@@ -3,8 +3,8 @@
 // Symbol guide (the project cannot rename game symbols yet): loadRaceEvents
 // (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
-// (fn_80007FF0), getEventId (findEventIdByName), getRaceEventCount (fn_800080D8),
-// findRaceEventIndex (fn_800080E8), getRaceEventName (fn_80008158),
+// (fn_80007FF0), getEventId (findEventIdByName), fn_800080D8,
+// fn_800080E8, fn_80008158,
 // getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
 // clearContestRef (fn_8000822C), initContestRef (fn_8000824C).
 #include <types.h>
