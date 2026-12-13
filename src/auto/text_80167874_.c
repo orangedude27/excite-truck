@@ -215,7 +215,7 @@ void fn_801EA1E0(f32 *, s32, f32, f32);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern s32 sStarName;
-extern s32 lbl_8055A1A0;
+extern s32 sCoinName;
 extern s32 gPickupManager;
 extern s32 gObjectPrevPositions[];
 extern s32 fn_80128668(void);
@@ -1367,11 +1367,11 @@ s32 fn_80169928(s32 x, s32 y, s32 xSize, s32 ySize) {
 }
 
 extern s32 sStarName;
-extern s32 lbl_8055A1A0;
+extern s32 sCoinName;
 /* Returns 1 if the given name matches "star" or "coin", 0 otherwise. */
 s32 isStarOrCoinName(s32 unused, s32 name) {
     s32 matches = 0;
-    if (strcollThunk(name, &sStarName, 4) == 0 || strcollThunk(name, &lbl_8055A1A0, 4) == 0) {
+    if (strcollThunk(name, &sStarName, 4) == 0 || strcollThunk(name, &sCoinName, 4) == 0) {
         matches = 1;
     }
     return matches;
@@ -1412,7 +1412,7 @@ extern "C" char lbl_803303EC[], lbl_80330420[];
 
     if (strcollThunk((s32)&sStarName, (s32 *)table->getName(), 4) == 0) {
         pickupType = 4;
-    } else if (strcollThunk((s32)&lbl_8055A1A0, (s32 *)table->getName(), 4) == 0) {
+    } else if (strcollThunk((s32)&sCoinName, (s32 *)table->getName(), 4) == 0) {
         pickupType = 1;
     } else {
         Abend_Log(lbl_80330420, table->getName());
