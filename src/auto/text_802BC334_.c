@@ -1532,7 +1532,7 @@ int fn_802BE1D8(void) {
 }
 #pragma pop
 /* Calls refreshTreePointValues for each 0x60-byte entry in the global list at sTreeVolumeList. */
-void refreshAllTreeVolumes(void) {
+/* Recompute the cached frame-point values of every 0x60-byte entry in the tree volume list. */ void refreshAllTreeVolumes(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < *(int *)((char *)&sTreeVolumeList + 4)) {
