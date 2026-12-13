@@ -1126,7 +1126,7 @@ extern f32 lbl_80564894, lbl_80564898;
 f32 fn_802A4AD4(void);
 f32 randFloatBetween(f32, f32);
 extern f32 lbl_805648A4, lbl_805648A8;
-void randomizeWeatherParticleOffsets(void *self) {
+/* Randomize this weather particle's X/Z offsets (+0x14, +0x18) in [min, max] when the frame delta time is nonzero. */ void randomizeWeatherParticleOffsets(void *self) {
     /* If fn_802A4AD4 returns non-zero, randomize this object's X/Z offsets (+0x14, +0x18) in [lbl_805648A4, lbl_805648A8]. */
     f32 value = ((f32 (*)(void))fn_802A4AD4)();
     f32 abs = (f32)__fabs((double)value);
