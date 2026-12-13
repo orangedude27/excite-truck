@@ -3680,10 +3680,10 @@ extern "C" void loadPoolReleaseObject(void *object) {
   extern "C" u8 gLoadRetryFlag;
   extern "C" s32 gAsyncResourceSetUseCount;
   extern "C" void **gAsyncResourceSetPool;
-/* Return one item to the shared pool tracked by gAsyncResourceSetPool and destroy the pool
- * when the last outstanding reference is released. */
-extern "C" void releaseAsyncResourceSet(void *arg0) {
-    objectPoolFree(gAsyncResourceSetPool, arg0);
+/* Counterpart of acquireAsyncResourceSet: return one block to the shared
+ * AsyncResourceSet pool and destroy the pool once the last block is released. */
+extern "C" void releaseAsyncResourceSet(void *block) {
+    objectPoolFree(gAsyncResourceSetPool, block);
     if (--gAsyncResourceSetUseCount == 0) {
         delete (Unk8012A570 *)gAsyncResourceSetPool;
         gAsyncResourceSetPool = 0;
