@@ -9535,15 +9535,16 @@ extern "C" void fn_80228A80(void) {
        Does nothing; compiles to a bare 'blr'. */
 }
 
-/* Set a draw/color state from this object's parameters, invoke a virtual
-   callback on its child object, then restore the previous state. */
-extern "C" void renderTextBox(void *object) {
-    s32 mode = *(s32 *)((u8 *)object + 0x270);
+/* J2DTextBox draw routine: save the draw viewport from the widget's params
+ * (mode +0x270, viewport +0x274..0x27C), apply the saved fade, draw the child
+ * display subobject (+0x268, vf5), then restore the viewport. */
+extern "C" void renderTextBox(void *textBox) {
+    s32 mode = *(s32 *)((u8 *)textBox + 0x270);
     s32 savedState[2];
-    DrawList_saveViewport(savedState, mode, *(s32 *)((u8 *)object + 0x274),
-        *(s32 *)((u8 *)object + 0x278), *(s32 *)((u8 *)object + 0x27C));
+    DrawList_saveViewport(savedState, mode, *(s32 *)((u8 *)textBox + 0x274),
+        *(s32 *)((u8 *)textBox + 0x278), *(s32 *)((u8 *)textBox + 0x27C));
     HomeMenu_applySavedFade(2);
-    ((VfObj *)*(void **)((u8 *)object + 0x268))->vf5();
+    ((VfObj *)*(void **)((u8 *)textBox + 0x268))->vf5();
     DrawList_restoreViewport(savedState, -1);
 }
 
