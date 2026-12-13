@@ -1005,7 +1005,7 @@ void fn_801F1378(WheelInstance *wheel) {
 
 #pragma push
 #pragma scheduling invalid_target
-int submitSelectedWheelModel(int *object, int transform) {
+/* Submit the selected wheel element's model (element index at +0x10, model handle at +0x28) with the given transform and default frame flags. */ int submitSelectedWheelModel(int *object, int transform) {
     /* Submit the selected element's model with the given transform and default frame flags. */
     int frameFlags = wheelStateToModelMask(0);
     int elementIndex = *(int *)((char *)object + 0x10);
