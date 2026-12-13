@@ -70,7 +70,7 @@ extern float lbl_8056469C;
 extern double lbl_80564680;
 extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
-extern int fn_802C9640(void *);
+extern int isPointInViewVolumeNoStatus(void *);
 
 void fn_8029C1C4(void) {
     /* Reset per-frame water state, run water subsystem updates, and register the
@@ -924,7 +924,7 @@ void *fn_8029D464(void *self, int deleteSelf) {
 
 extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
-extern int fn_802C9640(void *);
+extern int isPointInViewVolumeNoStatus(void *);
 extern float kWaterPoolMinSeparation;
 extern unsigned char lbl_80349780[];
 #pragma push
@@ -949,7 +949,7 @@ extern unsigned char lbl_80349780[];
     temp_f0 = temp_f0 + temp_f1;
     temp_f0 = temp_f0 * temp_f0;
     if (temp_f2 < temp_f0 &&
-        fn_802C9640((void *)((unsigned int)object + 0x54)) != 0) {
+        isPointInViewVolumeNoStatus((void *)((unsigned int)object + 0x54)) != 0) {
         visible = 1;
     }
     return visible;
@@ -1719,7 +1719,7 @@ int fn_8029EAE8(void *object) {
         void *position = (char *)object + 0x18;
         float tolerance = *(float *)((char *)object + 0x3C);
         position = (char *)position + 0x18;
-        if (((int (*)(void *, float))fn_802C9640)(position, tolerance) != 0) {
+        if (((int (*)(void *, float))isPointInViewVolumeNoStatus)(position, tolerance) != 0) {
             inView = 1;
         }
     }
