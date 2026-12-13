@@ -656,21 +656,19 @@ copy3_done:;
 #pragma pop
 
 extern void appendTextPlaceholder(char *, char *);
-/* Finalizes a menu text field: strips a trailing '_' marker, removes the last character, and appends the '_' placeholder suffix. */
-void backspaceMenuTextEntry(void *arg0) {
-#define MenuList_TrimTrailingMarker trimTrailingPlaceholder
-#define MenuList_AppendPlaceholderSuffix appendTextPlaceholder
+extern void trimTrailingPlaceholder(char *);
+/* Backspace a menu text field: drop a trailing '_' placeholder marker, remove the
+ * last character and re-append the placeholder suffix. */
+void backspaceMenuTextEntry(void *menu) {
     char *text;
-    MenuList_TrimTrailingMarker(*(char **)((char *)arg0 + 0x18));
-    text = *(char **)((char *)arg0 + 0x18);
+    trimTrailingPlaceholder(*(char **)((char *)menu + 0x18));
+    text = *(char **)((char *)menu + 0x18);
     if (strlen(text) != 0) {
         int length = strlen(text);
         char *end = (char *)(length + (int)text);
         *(end - 1) = 0;
     }
-    MenuList_AppendPlaceholderSuffix(*(char **)((char *)arg0 + 0x18), *(char **)((char *)arg0 + 0x1C));
-#undef MenuList_TrimTrailingMarker
-#undef MenuList_AppendPlaceholderSuffix
+    appendTextPlaceholder(*(char **)((char *)menu + 0x18), *(char **)((char *)menu + 0x1C));
 }
 
 void fn_8024442C(void *menu) {
