@@ -241,19 +241,19 @@ int fn_80270D1C(int sourceType) {
 }
 
 #pragma peephole on
-int compareCameraSlotsByValue(void *leftEntry, const void *rightEntry) {
+/* qsort comparator: order sort entries by the float in each record chosen by the entry's "special" flag at +4 (offset 0xC when set, 0x4 otherwise). */ int compareCameraSlotsByValue(void *left, const void *right) {
     /* qsort comparator: order sort entries by the float in each record selected by the entry's "special" flag at +4. */
     float *rightValue;
     float *leftValue;
-    if (*((const unsigned char *)rightEntry + 4) != 0) {
-        rightValue = (float *)(*(char * const *)((const char *)rightEntry) + 0xC);
+    if (*((const unsigned char *)right + 4) != 0) {
+        rightValue = (float *)(*(char * const *)((const char *)right) + 0xC);
     } else {
-        rightValue = (float *)(*(char * const *)((const char *)rightEntry) + 4);
+        rightValue = (float *)(*(char * const *)((const char *)right) + 4);
     }
-    if (*((unsigned char *)leftEntry + 4) != 0) {
-        leftValue = (float *)(*(char **)leftEntry + 0xC);
+    if (*((unsigned char *)left + 4) != 0) {
+        leftValue = (float *)(*(char **)left + 0xC);
     } else {
-        leftValue = (float *)(*(char **)leftEntry + 4);
+        leftValue = (float *)(*(char **)left + 4);
     }
     return (int)(*leftValue - *rightValue);
 }
