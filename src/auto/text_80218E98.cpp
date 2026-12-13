@@ -165,7 +165,7 @@ extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_80563514;
 extern "C" { __declspec(section ".data") extern char lbl_8033E038; }
 extern "C" u8 lbl_8055EFBC;
-extern "C" char lbl_8055B8A4[4];
+extern "C" char sGTextFormat[4];
 extern "C" s32 countArtSetEntries(s32);
 extern "C" void applyPictureEulerRotation(void *, f32, f32, f32);
 
@@ -6155,7 +6155,7 @@ extern "C" void* __dt__14CollisionSpaceFv_80222584(void* self, s32 shouldDelete)
     return self;
 }
 extern "C" void drawTextFormatted(s32, s32, s32, const char *, f32, f32, f32, ...);
-extern "C" char lbl_8055B8A4[4];
+extern "C" char sGTextFormat[4];
 extern "C" void drawGTextItem(void *obj, s32 gridX, s32 gridY) {
     /* Convert grid coordinates to world position and draw the object's text at offset +4 with format "%s". */
     f32 worldX;
@@ -6163,7 +6163,7 @@ extern "C" void drawGTextItem(void *obj, s32 gridX, s32 gridY) {
 
     screenToCentered(&worldX, &worldY, gridX, gridY);
     f32 z = zeroScalar;
-    drawTextFormatted(*(s32 *)((u8 *)obj + 4), -1, 9, lbl_8055B8A4, worldX, worldY, z,
+    drawTextFormatted(*(s32 *)((u8 *)obj + 4), -1, 9, sGTextFormat, worldX, worldY, z,
                 *(s32 *)((u8 *)obj + 8));
 }
 
@@ -8705,7 +8705,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     if (*(s32 *)(self + 0x258) == 0 || *(s32 *)(self + 0x258) == 1) {
         if (!lbl_8055EFBC) {
             lbl_8055EFBC = 1;
-            Abend_Log(lbl_8055B8A4, base + 0x2D0);
+            Abend_Log(sGTextFormat, base + 0x2D0);
         }
         if (*(s32 *)(self + 0x258) == 0) *(s32 *)(self + 0x258) = 4;
         else *(s32 *)(self + 0x258) = 7;
