@@ -399,7 +399,7 @@ void setMatrix3ToIdentity(float *matrix) {
 #pragma use_lmw_stmw off
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void fn_8027A8B4(float *arg0, const float *arg1) {
+extern "C" void applyCarSetupTweaks(float *arg0, const float *arg1) {
     struct Wheel {
         u8 pad0[4];
         f32 x;
