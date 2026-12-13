@@ -64,9 +64,9 @@ void enterE3DemoMode(void) {
     loadMainMenuResources();
 }
 #pragma pop
-/* Main-mode dispatcher: reset the mode, prepare the menus and controls, then
-   run either the E3 demo or the regular demo depending on the build, and finally
-   tear the mode down. */
+/* Main-mode dispatcher: reset the controller/key state, pump pending tasks and
+   reload the memcard save, set up menu selections, then run either the E3 demo
+   (boot option 0x400 set) or the regular demo/attract menu, and tear down. */
 void runMenuLoopFrame(void) {
     setActiveController(0);
     ClearKeyHistory();
