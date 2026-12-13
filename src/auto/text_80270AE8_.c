@@ -241,7 +241,7 @@ int fn_80270D1C(int sourceType) {
 }
 
 #pragma peephole on
-int fn_80270D4C(void *leftEntry, const void *rightEntry) {
+int compareCameraSlotsByValue(void *leftEntry, const void *rightEntry) {
     /* qsort comparator: order sort entries by the float in each record selected by the entry's "special" flag at +4. */
     float *rightValue;
     float *leftValue;
@@ -398,7 +398,7 @@ int fn_80270EC4(void *arg0, int arg1)
       {
         int j;
         int last;
-        qsort(entries, count, 8, (int (*)(const void *, const void *)) fn_80270D4C);
+        qsort(entries, count, 8, (int (*)(const void *, const void *)) compareCameraSlotsByValue);
         last = count - 1;
         {
           float threshold = *((float *) ((((char *) (*((void **) (((char *) arg0) + 0x2C)))) + groupOffset) + 8));
