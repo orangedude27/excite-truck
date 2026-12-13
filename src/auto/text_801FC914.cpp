@@ -247,7 +247,7 @@ extern "C" void initDronePathSegment(void* arg0, int arg1, int arg2) {
 
 extern "C" void fn_801FCB40(void*, float);
 #pragma dont_inline on
-extern "C" void fn_801FCAAC(void* drone, float dt) {
+extern "C" void advanceActiveDrone(void* drone, float dt) {
     /* Advance an active path drone along its path by dt; do nothing when it
        has no path (the state pointer at +4 is null). */
     if (*(void**)((char*)drone + 4) != 0) {
@@ -1871,7 +1871,7 @@ extern "C" void updateDronePools(void* table, float dt) {
 }
 
 extern "C" void fn_801FF994(void*, void*);
-extern "C" void fn_801FCAAC(void*, float);
+extern "C" void advanceActiveDrone(void*, float);
 void fn_801FCAC0(void*);
 void fn_801FF770(void* container) {
     void* entry;
@@ -1942,7 +1942,7 @@ extern "C" void advanceDronePoolDrones(void* table, void* pool, float dt) {
     int index = 0;
     goto check;
 body:
-    fn_801FCAAC(*(void**)(entry + 0x50), dt);
+    advanceActiveDrone(*(void**)(entry + 0x50), dt);
     entry += 4;
     index++;
 check:
