@@ -3244,7 +3244,7 @@ extern "C" s32 lbl_8055A05C[1];
 extern "C" s32 fn_8015C074(void) { return 0; }
 
 /* Destroys an object: clears its embedded list header fields and optionally frees it (operator delete). */
-extern "C" void* fn_8015C07C(void* arg0, s32 arg1) {
+extern "C" void* destroyListHolder(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg0 != 0) {
             if (arg0 != 0) {
