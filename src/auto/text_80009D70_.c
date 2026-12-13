@@ -72,7 +72,7 @@ void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
 void teardownTrackResources(void* arg0) DECOMP_DONT_INLINE;
 void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
-void fn_8000AABC(void* arg0) DECOMP_DONT_INLINE;
+void releaseCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE4(void* arg0) DECOMP_DONT_INLINE;
 void setupRaceEntryState(void* arg0, s32 arg1);
 void fn_8000ABE0(void* arg0);
@@ -329,12 +329,12 @@ void fn_8000AAE0(void* arg0) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* Call fn_8000AABC for each 0x78-byte entry in the container (count at +0x3E0). */
+/* Call releaseCarEffectSet for each 0x78-byte entry in the container (count at +0x3E0). */
 void fn_8000AAE4(void* arg0) {
     s8* p = (s8*)arg0 + 0x64;
     s32 i;
     for (i = 0; i < ((s32*)arg0)[0x3E0 / 4]; i++) {
-        fn_8000AABC(p);
+        releaseCarEffectSet(p);
         p += 0x78;
     }
 }
@@ -539,7 +539,7 @@ void loadTrackResources(void* track)
 
 void loadCarEffectSet(void* carName) {
     /* If carName is a non-empty car-name string, load the effect set named by
-     * it with ".car" appended (the load twin of fn_8000AABC). */
+     * it with ".car" appended (the load twin of releaseCarEffectSet). */
     s8 firstChar = ((u8*)carName)[0];
     if (firstChar == 0) {
         return;
@@ -549,7 +549,7 @@ void loadCarEffectSet(void* carName) {
 
 /* If carName is a non-empty car-name string, release the effect loaded under
  * that name with ".car" appended (the unload twin of loadCarEffectSet). */
-void fn_8000AABC(void* carName) {
+void releaseCarEffectSet(void* carName) {
     s8 firstChar = ((u8*)carName)[0];
     if (firstChar == 0) {
         return;
