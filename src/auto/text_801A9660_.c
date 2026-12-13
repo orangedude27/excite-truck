@@ -1707,7 +1707,7 @@ void updateFencePost(void *post) {
        +0x124 by 0.9x, zero +0x118, twist the sway by 0.1 * cross(+0x48, +0x1F8)
        while the factor at +0x4C is below 0.92, and copy +0x210 to +0x60. */
     extern void updateObstacle(void *);
-    extern float sZeroF32 /* 0.0 */, lbl_805624CC /* 0.9 */, lbl_80562508 /* 0.92 */, lbl_8056250C /* 0.1 */;
+    extern float sZeroF32 /* 0.0 */, lbl_805624CC /* 0.9 */, lbl_80562508 /* 0.92 */, sTenthF32 /* 0.1 */;
     float dampedX, dampedY, dampedZ;
     float damping, zero, swayX;
     float posZ, posY, posX;
@@ -1730,7 +1730,7 @@ void updateFencePost(void *post) {
         PSVECCrossProduct((Vec *)(postBytes + 0x48), (Vec *)(postBytes + 0x1F8), &cross);
         if (*(float *)(postBytes + 0x4C) < lbl_80562508) {
             float crossX = cross.x;
-            float twist = lbl_8056250C;
+            float twist = sTenthF32;
             *(float *)(postBytes + 0x124) = *(float *)(postBytes + 0x124) + crossX * twist;
             *(float *)(postBytes + 0x128) = *(float *)(postBytes + 0x128) + cross.y * twist;
             *(float *)(postBytes + 0x12C) = *(float *)(postBytes + 0x12C) + cross.z * twist;
@@ -1905,7 +1905,7 @@ typedef struct Spring {
 
 #pragma scheduling 750
 
-extern float lbl_8056250C;
+extern float sTenthF32;
 extern float sSpringDampingBase;
 extern float sZeroF32;
 #pragma scheduling off
@@ -1920,7 +1920,7 @@ void initSpring(void *spring, void *target, void *other, void *anchor, float str
     zeroInt = 0;
     zeroFloat = sZeroF32;
     scaledStrength = damping * strength;
-    damping = lbl_8056250C;
+    damping = sTenthF32;
     *(int *)&((Spring *)spring)->other = zeroInt;
     targetX = ((Vec *)target)->x;
     damping = damping * scaledStrength;
