@@ -156,7 +156,7 @@ extern int lbl_8055F748;
 void fn_8028DF58(void);
 void fn_8028ED74(void *);
 void fn_8028EE1C(void *);
-void fn_8028F8C4(int);
+void resetEffectPlayback(int);
 float getGameTimeSeconds(void);
 void fn_8028DFFC(void) {
 #define initEffectEmitters fn_8028DF58
@@ -243,7 +243,7 @@ void fn_8028E0F0(void) {
 #pragma pop
 extern void fn_8028ED74(void *);
 extern void fn_8028EE1C(void *);
-extern void fn_8028F8C4(int);
+extern void resetEffectPlayback(int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
@@ -258,7 +258,7 @@ void fn_8028E138(void) {
     i = 0;
     goto test;
 body:
-    fn_8028F8C4(*emitter);
+    resetEffectPlayback(*emitter);
     emitter++;
     i++;
 test:
@@ -1111,7 +1111,7 @@ int fn_8028F858(int object, int shouldDelete) {
     return object;
 }
 
-void fn_8028F8C4(int playbackState) {
+void resetEffectPlayback(int playbackState) {
     /* Reset an effect's timed playback cursor: index (-1) and count (0) at +0x90/+0x94, phase (0.0) at +0x9C. */
     volatile int *fields = (volatile int *)playbackState;
     float initialPhase = lbl_80564420;
@@ -1313,7 +1313,7 @@ extern double lbl_80564440;
  * fresh effect object field by field, cache 1.0f / period at +0xA0, clamp the
  * blend float at +0x34 to [0.0f, 1.0f], and for effect type 1 turn the
  * power-of-4 count at +0x84 into its square root at +0xA8 with 1.0f/it at
- * +0xAC.  The timed playback cursor is reset last (fn_8028F8C4).  Called by
+ * +0xAC.  The timed playback cursor is reset last (resetEffectPlayback).  Called by
  * fn_8028F7AC, which allocates the particle array right afterwards. */
 void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
     volatile EfEffect *args = (volatile EfEffect *)createArgs;
@@ -1448,7 +1448,7 @@ void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
         clamped = (clamped > lbl_80564420) ? clamped : lbl_80564420;
         effect->blend = clamped;
     }
-    fn_8028F8C4((int)effectOut);
+    resetEffectPlayback((int)effectOut);
 }
 
 extern int randomIntBelow(int);
