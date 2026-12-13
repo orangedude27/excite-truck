@@ -81,7 +81,7 @@ extern void fn_802346C8(void);
 extern s32 lbl_8055D4D0;
 extern s32 gInterludeArtFile;
 extern s32 gValueBannerFont;
-extern s32 lbl_8055D4C8;
+extern s32 gInterludeBannerFont;
 extern s32 ArtSetGet();
 extern void releaseArtSet();
 __declspec(section ".data") extern s32 lbl_80350F88;
@@ -242,7 +242,7 @@ void fn_8000F2EC(void) {
 void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
 #define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
 #define VALUE_FONT gValueBannerFont /* font of the value banner drawValueBanner */
-#define INTERLUDE_FONT lbl_8055D4C8 /* font of the interlude banner drawInterludeBanner */
+#define INTERLUDE_FONT gInterludeBannerFont /* font of the interlude banner drawInterludeBanner */
     INTERLUDE_ART = ArtSetGet(artName);
     VALUE_FONT = loadFontTexture((s32)fontName);
     INTERLUDE_FONT = loadFontTexture(otherFontName);
@@ -261,9 +261,9 @@ void releaseInterludeBannerResources(void) {
         releaseFontBlock(gValueBannerFont);
         gValueBannerFont = 0;
     }
-    if (lbl_8055D4C8 != 0) {
-        releaseFontBlock(lbl_8055D4C8);
-        lbl_8055D4C8 = 0;
+    if (gInterludeBannerFont != 0) {
+        releaseFontBlock(gInterludeBannerFont);
+        gInterludeBannerFont = 0;
     }
 }
 
@@ -715,7 +715,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 /* Resources fn_8000F330 loads for the interlude banner (names from the string
  * table at lbl_802FC2A8: "interlude.art" and the "uifnt.gtx" UI font). */
 #define INTERLUDE_ART gInterludeArtFile /* "interlude.art" sprite sheet, 0 when absent */
-#define INTERLUDE_FONT lbl_8055D4C8 /* "uifnt.gtx" */
+#define INTERLUDE_FONT gInterludeBannerFont /* "uifnt.gtx" */
 #define INTERLUDE_END_CAP 2 /* its frame drawn at both ends of the banner */
 
 /* Layout of the banner, all .sdata2 floats: the text is scaled to
