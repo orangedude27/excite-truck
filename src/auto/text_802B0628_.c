@@ -510,27 +510,31 @@ __declspec(section ".data") extern void *gMaterialEntryList;
 }
 #pragma dont_inline reset
 #pragma optimize_for_size off
-int appendPointToBuffer(const void *arg0, const Vec3_802B *src) {
-    volatile int *self = (volatile int *)arg0;
-    int next;
-    int i;
+/* Append a point to the render state's 12-byte-stride point array
+ * ({ void *points @0x318; int count @0x31C; int capacity @0x320; }) and return
+ * the point's index; returns 0 for a null state and clamps to the last index
+ * when the array is full. */
+int appendPointToBuffer(const void *owner, const Vec3_802B *point) {
+    volatile int *state = (volatile int *)owner;
+    int nextCount;
+    int index;
     float z, y, x;
-    float *base, *dst;
-    if (self == 0) return 0;
-    next = self[0x31C / 4] + 1;
-    if (next <= self[0x320 / 4]) {
-        i = self[0x31C / 4];
-        x = src->x;
-        y = src->y;
-        z = src->z;
-        base = (float *)self[0x318 / 4];
-        self[0x31C / 4] = i + 1;
-        dst = (float *)((char *)base + i * 12);
+    float *points, *dst;
+    if (state == 0) return 0;
+    nextCount = state[0x31C / 4] + 1;
+    if (nextCount <= state[0x320 / 4]) {
+        index = state[0x31C / 4];
+        x = point->x;
+        y = point->y;
+        z = point->z;
+        points = (float *)state[0x318 / 4];
+        state[0x31C / 4] = index + 1;
+        dst = (float *)((char *)points + index * 12);
         dst[0] = x;
         dst[1] = y;
         dst[2] = z;
     }
-    return (unsigned short)(self[0x31C / 4] - 1);
+    return (unsigned short)(state[0x31C / 4] - 1);
 }
 
 /* Reserves 0x18 units from the global block pool for one record: picks the chain at
