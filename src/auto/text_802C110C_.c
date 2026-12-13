@@ -68,7 +68,7 @@ struct TreeHitRecord {
 };                     /* 0x48 */
 
 #pragma scheduling invalid_target
-void *fn_802C110C(int treeIndex) {
+void *findTreeClass(int treeIndex) {
     /* Look up the tree class (0x60-byte TreeClass in gTreeClasses) whose
        [firstTree, lastTree] range contains treeIndex. Panics if none matches. */
 #define treeClassTable gTreeClasses
@@ -564,7 +564,7 @@ void fn_802C1A08(void) {}
 /* ---- treehit: the trees the trucks drive into ------------------------------
  * gTreeClasses  the tree classes (addTreeClass adds one per level object,
  *               fn_802C1550 fills them in from the object's parameters,
- *               count gTreeClassCount, looked up by tree index in fn_802C110C)
+ *               count gTreeClassCount, looked up by tree index in findTreeClass)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
  *               count gTreeCount; fn_802C1500 appends a tree to it
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
@@ -667,7 +667,7 @@ extern void fn_801796EC(int, void *, int);
         goto done;
     if (treeIndex >= gTreeCount)
         goto done;
-    classEntry = (int *)fn_802C110C(treeIndex); /* the tree's class */
+    classEntry = (int *)findTreeClass(treeIndex); /* the tree's class */
     base = (char *)gTreeList;                /* the tree list */
     tree = (struct TreeObject *)*(void **)(base + treeIndex * 4);
     if (tree->pos[1] > treeCutGroundY) { /* still above the ground, so: cut it */
