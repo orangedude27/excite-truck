@@ -12,7 +12,7 @@ struct IdealResExt {
 
 enum IdealResExtType {
     /* two words at +0x08/+0x0C; the float at +0x0C is a base timing
-     * (getIdealExtTiming) -- fn_80137F30 swaps them */
+     * (getIdealExtTiming) -- byteSwapIdealResTimingExt swaps them */
     IDEAL_EXT_TIMING = 0,
     IDEAL_EXT_POINT = 1,        /* vec3 at +0x08 -- byteSwapIdealResType1 */
     IDEAL_EXT_ROAD_OBJECTS = 2, /* int count at +0x08, float spacing at +0x10,
@@ -97,7 +97,7 @@ void fn_80137F2C(void) {
 
 #pragma dont_inline on
 /* Byte-swaps the two 32-bit fields at offsets 0x08 and 0x0C of an IDEAL_EXT_TIMING record. */
-void fn_80137F30(void *arg0) {
+void byteSwapIdealResTimingExt(void *arg0) {
     unsigned char *base = (unsigned char *)arg0;
     unsigned char byte8;
     unsigned char byteC;
@@ -234,13 +234,13 @@ void fn_801380DC(void *extRecord) {
     }
 }
 
-void fn_80137F30(void *);
+void byteSwapIdealResTimingExt(void *);
 void byteSwapIdealResType1(void *);
 void byteSwapRoadObjectsExt(void *);
 void fn_801380DC(void *);
 extern char s_idealResUnhandledExtTypeMessage[];
 void Abend_Panic(char *, ...);
-#pragma dont_inline fn_80137F30
+#pragma dont_inline byteSwapIdealResTimingExt
 #pragma dont_inline byteSwapIdealResType1
 #pragma dont_inline byteSwapRoadObjectsExt
 #pragma dont_inline fn_801380DC
@@ -257,7 +257,7 @@ void byteSwapIdealResExt(void *arg0) {
     {
         int type = *(int *)arg0;
         switch (type) {
-        case 0: ((void (*)(void *, int))fn_80137F30)(arg0, type); break;
+        case 0: ((void (*)(void *, int))byteSwapIdealResTimingExt)(arg0, type); break;
         case 1: ((void (*)(void *, int))byteSwapIdealResType1)((char *)arg0 + 8, type); break;
         case 2: ((void (*)(void *, int))byteSwapRoadObjectsExt)(arg0, type); break;
         case 3: ((void (*)(void *, int))fn_801380DC)(arg0, type); break;
