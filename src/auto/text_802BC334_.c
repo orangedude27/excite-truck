@@ -16,7 +16,7 @@ int fn_8012C33C(void);
 extern float lbl_80564D14;
 extern float lbl_80564D18;
 int RegisterTextureByName(int, int);
-void fn_802BD018(void *);
+void releasePointerTable(void *);
 int fn_802BD070(void *);
 void fn_80128668(void *);
 extern int ResourceEntry_GetName(int);
@@ -576,8 +576,8 @@ void releaseTreeListWrapper(int *slot) {
     object = *slot;
     if (object != 0) {
         if (object != 0) {
-            fn_802BD018((char *)object + 8);
-            fn_802BD018((char *)object + 4);
+            releasePointerTable((char *)object + 8);
+            releasePointerTable((char *)object + 4);
             fn_802BD070((void *)object);
             fn_80128668((void *)object);
         }
@@ -1091,7 +1091,7 @@ void unlinkAndFreeNode(void*, unsigned int);
 /* Release the pointer list stored at *slot (an owner's +4 / +8 subobject slot, see
  * releaseTreeListWrapper): clear its { item array, count, capacity } header, free it with
  * fn_80128668 and set the slot to null. */
-void fn_802BD018(void *slot) {
+void releasePointerTable(void *slot) {
     struct PtrTable {
         /* 0x0 */ void **items;
         /* 0x4 */ int count;
