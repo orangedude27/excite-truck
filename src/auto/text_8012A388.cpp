@@ -263,7 +263,7 @@ extern "C" void releaseAsyncResource(void *element) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_8012A648(void) {
+extern "C" void primeAsyncResourcePool(void) {
     /* Prime the shared fixed-size pool: grab one 0x18-byte element (creating the pool if needed) and push it back onto its free list. */
     void *element = allocAsyncResource(0x18, &lbl_805599A0);
     objectPoolFree(sAsyncResourcePool, element);
@@ -1397,7 +1397,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
 #pragma pop
 extern "C" s32 initTocLibSubsystem(void) {
     /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
-    fn_8012A648();
+    primeAsyncResourcePool();
     gResourceSystemActive = 1;
     void *allocatedObject = operatorNew(1, &sTocLibName);
     if (allocatedObject)
