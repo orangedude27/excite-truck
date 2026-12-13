@@ -106,7 +106,7 @@ extern void updateCarSmokeEffects(void **, int);
     registerCarCallback(updateCarSmokeEffects);
 }
 
-void fn_80288988(void) {
+void shutdownSmokeSystems(void) {
     /* Destroy the global smoke/effect subsystem managers and clear their pointers. */
     destroySmokeEffectObject((void *)sRadiatorSmokeMgr, 1);
     sRadiatorSmokeMgr = 0;
