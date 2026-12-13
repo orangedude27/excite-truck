@@ -156,7 +156,7 @@ void fn_801E21B4(void *collisionGroup) {
 #pragma scheduling invalid_target
 /* Submits the two active collision-group resources for processing and marks the
  * collision system as initialized. */
-void initCollisionSystem(void) {
+/* Marks the collision groups ready, prepares both active groups and commits them to the obstacle parameter registry. */ void initCollisionSystem(void) {
 #define gCollisionGroupsReady collisionGroupsReady
 #define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup secondaryCollisionGroup
