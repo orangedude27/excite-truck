@@ -536,7 +536,7 @@ void fn_80292EB4(void *cache) {
 /* Adds a named entry to a table: copies up to 16 bytes of the name into the
  * next 0x18-byte slot (count at offset 0x180), stores the associated pointer
  * and sets the slot flag to 1, then increments the count. */
-void chunkCacheInsert(void *table, void *object, const char *name) {
+/* Insert a named chunk into the cache table: copy up to 16 name bytes into the next 0x18-byte slot, store the object pointer, flag the slot used, and bump the count at 0x180. */ void chunkCacheInsert(void *table, void *object, const char *name) {
     volatile s32 *countPtr = (volatile s32 *)((u8 *)table + 0x180);
     s32 slotIndex;
     s32 charsLeft;
