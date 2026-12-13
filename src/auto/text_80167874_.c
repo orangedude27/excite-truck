@@ -217,7 +217,7 @@ void fn_801EA1E0(f32 *, s32, f32, f32);
 extern s32 lbl_8055A198;
 extern s32 lbl_8055A1A0;
 extern s32 gPickupManager;
-extern s32 lbl_80430260[];
+extern s32 gObjectPrevPositions[];
 extern s32 fn_80128668(void);
 extern char lbl_80330020[];
 extern char lbl_803300E0[];
@@ -637,7 +637,7 @@ group_check:
 
     {
         register s32 sentinel = -1;
-        register s32 *spinTable = lbl_80430260 + 1;
+        register s32 *spinTable = gObjectPrevPositions + 1;
         *--spinTable = sentinel;
         spinTable[4] = sentinel;
         spinTable[8] = sentinel;
@@ -760,7 +760,7 @@ void updatePickupGroups(void)
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801683F4(void *arg0, s32 arg1) {
-    extern s32 lbl_80430260[];
+    extern s32 gObjectPrevPositions[];
     extern s32 gPickupManager;
     extern f32 lbl_80561924;
     extern f32 lbl_80561950;
@@ -803,7 +803,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
     memset(&result, 0, sizeof(result));
     object = getRegisteredObject(arg1);
     tableIndex = arg1 * 4;
-    if (lbl_80430260[tableIndex] == gFrameCount - 1) {
+    if (gObjectPrevPositions[tableIndex] == gFrameCount - 1) {
         pos.x = *(f32 *)((u8 *)object + 0x60);
         num = 0;
         pos.z = *(f32 *)((u8 *)object + 0x68);
@@ -814,9 +814,9 @@ void fn_801683F4(void *arg0, s32 arg1) {
         radius = lbl_80561924;
         bounds = *(s32 *)((u8 *)object + 0x24) > 0 ? *(void **)((u8 *)object + 0x14) : 0;
         if (bounds != 0) {
-            delta.x = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 4) - *(f32 *)((u8 *)object + 0x60);
-            delta.y = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 8) - *(f32 *)((u8 *)object + 0x64);
-            delta.z = *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 0xC) - *(f32 *)((u8 *)object + 0x68);
+            delta.x = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 4) - *(f32 *)((u8 *)object + 0x60);
+            delta.y = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 8) - *(f32 *)((u8 *)object + 0x64);
+            delta.z = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 0xC) - *(f32 *)((u8 *)object + 0x68);
             tx = delta.x * *(f32 *)((u8 *)object + 0x3C) + delta.y * *(f32 *)((u8 *)object + 0x40) + delta.z * *(f32 *)((u8 *)object + 0x44);
             ty = delta.x * *(f32 *)((u8 *)object + 0x48) + delta.y * *(f32 *)((u8 *)object + 0x4C) + delta.z * *(f32 *)((u8 *)object + 0x50);
             tz = delta.x * *(f32 *)((u8 *)object + 0x54) + delta.y * *(f32 *)((u8 *)object + 0x58) + delta.z * *(f32 *)((u8 *)object + 0x5C);
@@ -873,10 +873,10 @@ void fn_801683F4(void *arg0, s32 arg1) {
         }
         result.num = num;
     }
-    *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 4) = *(f32 *)((u8 *)object + 0x60);
-    *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 8) = *(f32 *)((u8 *)object + 0x64);
-    *(f32 *)((u8 *)lbl_80430260 + tableIndex * 4 + 0xC) = *(f32 *)((u8 *)object + 0x68);
-    lbl_80430260[tableIndex] = gFrameCount;
+    *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 4) = *(f32 *)((u8 *)object + 0x60);
+    *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 8) = *(f32 *)((u8 *)object + 0x64);
+    *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 0xC) = *(f32 *)((u8 *)object + 0x68);
+    gObjectPrevPositions[tableIndex] = gFrameCount;
     *(struct Result *)arg0 = result;
 }
 #pragma use_lmw_stmw reset
@@ -885,7 +885,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
 extern s32 strcollThunk(s32, s32 *, s32);
 extern char lbl_803301B8[];
 extern s32 gPickupManager;
-extern s32 lbl_80430260[];
+extern s32 gObjectPrevPositions[];
 void fn_801688B4(s32 groupId) {
     /* Switch on every group of the scene object manager (gPickupManager) whose
      * id matches groupId: set the active byte (+4) of each matching 0x20-byte
