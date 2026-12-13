@@ -720,7 +720,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
 #pragma scheduling on
 
 /* Sum the number of "challenge" elements across contest entries [0, count). */
-s32 fn_801615B4(s32 count) {
+s32 sumChallengeElements(s32 count) {
     s32 total = 0;
     s32 index = 0;
     goto test;
@@ -1280,7 +1280,7 @@ extern const char sTutorialParamName[];
 /* Compute the total data size for all valid tutorial levels and store it in the "tutorial_level" setting. */
 void fn_80161DE4(void) {
     s32 dataSize;
-    dataSize = fn_801615B4(countTutorialContests() - 1);
+    dataSize = sumChallengeElements(countTutorialContests() - 1);
     findTutorialContest(countTutorialContests() - 1);
     dataSize = (s32)((char *)countChallengeElements() + dataSize);
     setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, dataSize + 1);
@@ -1332,7 +1332,7 @@ extern s32 ClearAchievementBlocksThunk(void);
 extern s32 fn_80137C78(s32);
 extern s32 fn_80137C80(s32);
 extern s32 initLeagueEntry(s32);
-extern s32 fn_801615B4(s32);
+extern s32 sumChallengeElements(s32);
 extern s32 getTutorialLevel(void);
 extern s32 MSingle_DoEventForTarget(s32, void *);
 extern s32 getInputNibble(void);
@@ -1392,7 +1392,7 @@ extern "C" void startTutorialChallenge(s32 arg0, s32 arg1) {
         applyDriverSelection(i, (s32)manager, (s32)item, selection);
     }
     gTutorialValue = arg0;
-    gTutorialChallengeCount = fn_801615B4(arg0);
+    gTutorialChallengeCount = sumChallengeElements(arg0);
     MSingle_DoEventForTarget(value, &pad[0]);
     gTutorialValue = -1;
     gTutorialChallengeCount = -1;
