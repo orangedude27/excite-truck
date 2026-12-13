@@ -125,7 +125,7 @@ public:
 }
 
 extern "C" s32 gCarTable[];
-extern "C" char lbl_8032F2BC[];
+extern "C" char s_bonusTrackerBaseVtable[];
 extern "C" char lbl_8032EBF8[];
 extern "C" char s_jumpComboTrackerVtable[];
 extern "C" f32 lbl_8056175C;
@@ -502,7 +502,7 @@ extern "C" void *createSoundDash(void *, s32, s32, s32);
 extern "C" f32 lbl_80561768;
 #pragma push
 #pragma small_data off
-extern char lbl_8032F2BC[];
+extern char s_bonusTrackerBaseVtable[];
 extern "C" char lbl_8032EAFC[];
 extern char lbl_8032EFA8[];
 #pragma pop
@@ -819,7 +819,7 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
     };
     register u8* record = (u8*)self + 0x14;
     *(void**)((u8*)self + 8) = record;
-    *(void**)self = &lbl_8032F2BC;
+    *(void**)self = &s_bonusTrackerBaseVtable;
     *(s32*)((u8*)self + 0x10) = 10;
     *(s32*)((u8*)self + 0xC) = 0;
     do {
@@ -901,7 +901,7 @@ extern "C" void* CrashTracker_create(void* self, s32 config, s32 courseIndex) {
     };
     u8* record = (u8*)self + 0x14;
     *(void**)((u8*)self + 8) = record;
-    *(void**)self = &lbl_8032F2BC;
+    *(void**)self = &s_bonusTrackerBaseVtable;
     *(s32*)((u8*)self + 0x10) = 10;
     *(s32*)((u8*)self + 0xC) = 0;
     do {
@@ -944,7 +944,7 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
     u8 *temp;
     u8 *temp2;
     *(void**)((u8*)arg0 + 8) = ptr;
-    *(void**)arg0 = &lbl_8032F2BC;
+    *(void**)arg0 = &s_bonusTrackerBaseVtable;
     *(s32*)((u8*)arg0 + 0x10) = 10;
     *(s32*)((u8*)arg0 + 0xC) = 0;
     do {
@@ -978,7 +978,7 @@ extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2);
 extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2) {
     u8* ptr = (u8*)arg0 + 0x14;
     *(void**)((u8*)arg0 + 8) = ptr;
-    *(void**)arg0 = lbl_8032F2BC;
+    *(void**)arg0 = s_bonusTrackerBaseVtable;
     *(s32*)((u8*)arg0 + 0x10) = 10;
     *(s32*)((u8*)arg0 + 0xC) = 0;
     do {
@@ -1000,7 +1000,7 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
 {
   extern void *lbl_8032EF08;
   extern float F32_HALF;
-  extern char lbl_8032F2BC[];
+  extern char s_bonusTrackerBaseVtable[];
   char *base = (char *) self;
   char *p;
   char *q;
@@ -1019,7 +1019,7 @@ extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
   u32 ctr2;
   p = base + 0x14;
   *((void **) (base + 8)) = p;
-  *((void **) base) = lbl_8032F2BC;
+  *((void **) base) = s_bonusTrackerBaseVtable;
   *((int *) (base + 0x10)) = 10;
   *((int *) (base + 0xc)) = 0;
   do
@@ -1135,7 +1135,7 @@ extern "C" char lbl_8032EC98[];
      * 0x38-byte records, then store the owner/initial values and final vtable. */
     u8* record = (u8*)self + 0x14;
     *(void**)((u8*)self + 8) = record;
-    *(void**)self = lbl_8032F2BC;
+    *(void**)self = s_bonusTrackerBaseVtable;
     *(s32*)((u8*)self + 0x10) = 10;
     *(s32*)((u8*)self + 0xC) = 0;
     do {
@@ -1168,7 +1168,7 @@ extern "C" void *fn_80158054(void *arg0, s32 arg1, s32 arg2, void *arg3)
   };
   u8 *end = ((u8 *) arg0) + 0x244;
   u8 *ptr = ((u8 *) arg0) + 0x14;
-  *((void **) arg0) = lbl_8032F2BC;
+  *((void **) arg0) = s_bonusTrackerBaseVtable;
   *((void **) (((u8 *) arg0) + 8)) = ptr;
   *((s32 *) (((u8 *) arg0) + 0x10)) = 10;
   *((s32 *) (((u8 *) arg0) + 0x0C)) = 0;
@@ -1217,7 +1217,7 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     u8 *ptr = (u8 *)arg0 + 0x14;
     s32 zero = 0;
     *(void **)((u8 *)arg0 + 8) = ptr;
-    *(void **)arg0 = &lbl_8032F2BC;
+    *(void **)arg0 = &s_bonusTrackerBaseVtable;
     *(s32 *)((u8 *)arg0 + 0x10) = 10;
     *(s32 *)((u8 *)arg0 + 0x0C) = 0;
     do {
@@ -1288,7 +1288,7 @@ extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
     };
     u8* p = (u8*)self + 0x14;
     *(void**)((u8*)self + 8) = p;
-    *(void**)self = &lbl_8032F2BC;
+    *(void**)self = &s_bonusTrackerBaseVtable;
     *(s32*)((u8*)self + 0x10) = 10;
     *(s32*)((u8*)self + 0xC) = 0;
     loop_goto_1:
