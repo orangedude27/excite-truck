@@ -251,11 +251,11 @@ void fn_8001BB0C(s32 arg0, s32 contestIdx, s32 arg2) {
     s32 savedArg0 = arg0;
     ((void (*)(s32, s32, s32))fn_8001CE34)(savedArg0, getContestName(contestIdx), savedArg2);
 }
-void getContestRecordEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Fetch a contest name via getContestName(arg1) and return the indexed sub-entry from its record (getContestSubEntry). */
-    register s32 a = arg3;
-    register s32 b = arg2;
-    getContestSubEntry(arg0, getContestName(arg1), b, a);
+/* Return the indexed sub-entry of the contest record named by contestIdx, or 0 when the record is absent. */
+void *getContestRecordEntry(s32 identSlot, s32 contestIdx, s32 recordValue, s32 subIndex) {
+    register s32 index = subIndex;
+    register s32 value = recordValue;
+    return (void *)getContestSubEntry(identSlot, getContestName(contestIdx), value, index);
 }
 #pragma scheduling reset
 s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 sortKey, s32 value, f32 score) {
