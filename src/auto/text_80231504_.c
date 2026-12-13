@@ -308,7 +308,7 @@ s32 findFontBlockIndex(const char *name) {
 /* File a freshly loaded 'GETX' font block in the gText block cache: append a
  * slot for it and file it under a new 0x40-byte copy of the file name it was
  * loaded from, with a use count of 1 (releaseFontBlockUse takes it back again). */
-void addFontBlockToCache(GTexBlock *block, const char *name) {
+/* File a freshly loaded 'GETX' font block in the gText block cache: append a slot and file it under a new 0x40-byte copy of the file name, with a use count of 1 (releaseFontBlockUse takes it back again). */ void addFontBlockToCache(GTexBlock *block, const char *name) {
     u8 *base;
     s32 count;
     s32 offset;
