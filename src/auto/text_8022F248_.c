@@ -369,7 +369,7 @@ void fn_8022F824(void *quad) {
 
 /* Copy/configure the transform/related block at +0x24 from src to dst using the
  * current context from getCurrentUIContext, then run the follow-up step mat33Mul. */
-void composeQuadTransform(void *dst, void *src) {
+/* Compose a quad's local transform with the current UI context's: transform the translation row (+0x24) and multiply the basis parts (mat33Mul) into dst. */ void composeQuadTransform(void *dst, void *src) {
     int context = getCurrentUIContext();
     transformPoint((char *)dst + 0x24, (char *)src + 0x24, context);
     mat33Mul(dst, src, (void *)context);
