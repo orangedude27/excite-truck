@@ -962,17 +962,18 @@ void fn_801EC11C(void) {
 #pragma cplusplus on
 extern "C" void mrModelUnregisterTextures(s32);
 extern "C" void releaseModelInstance(s32);
-extern "C" void releaseEBModelNode(s32 unused, void *arg1, s32 arg2) {
-    /* If arg1 has a valid secondary id (offset +4 != -1), update it via
-       mrModelUnregisterTextures(arg2) and releaseModelInstance(arg1[1]). If arg1's type (offset +0)
-       is 1, look up its object via getCachedModelSystem and invoke virtual f3(arg1). */
-    if (((s32 *)arg1)[1] != -1) {
-        mrModelUnregisterTextures(arg2);
-        releaseModelInstance(((s32 *)arg1)[1]);
+extern "C" void releaseEBModelNode(s32 unused, void *node, s32 textureId) {
+    /* Release side of the EB scene loader: when the model node has a valid
+       instance id (word 4 != -1) unregister its textures (textureId) and
+       release the model instance; when the node's type (word 0) is 1, notify
+       the cached model system (virtual slot 3) that the node is going away. */
+    if (((s32 *)node)[1] != -1) {
+        mrModelUnregisterTextures(textureId);
+        releaseModelInstance(((s32 *)node)[1]);
     }
-    if (*(s32 *)arg1 == 1) {
+    if (*(s32 *)node == 1) {
         s32 (*lookup)(void *) = getCachedModelSystem;
-        void *obj = (void *)lookup(arg1);
+        void *modelSystem = (void *)lookup(node);
         struct Dummy {
             virtual void f0();
             virtual void f1();
@@ -981,7 +982,7 @@ extern "C" void releaseEBModelNode(s32 unused, void *arg1, s32 arg2) {
             virtual void f4();
             virtual void f5(void *);
         };
-        ((Dummy *)obj)->f3(arg1);
+        ((Dummy *)modelSystem)->f3(node);
     }
 }
 #pragma cplusplus reset
