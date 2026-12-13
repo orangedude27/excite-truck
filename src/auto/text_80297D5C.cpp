@@ -1699,16 +1699,16 @@ extern float lbl_8056460C; /* 2.0f */
 }
 #pragma scheduling on
 /* Destructor-like cleanup: unregisters handlers, releases owned subobject, and optionally frees the object. */
-extern "C" void* destroyBoostFireEffects(void *object, int shouldFree) {
-    if (object != 0) {
+/* Destructor for the boost-fire effects object: uninstalls its 0xD/0xE event handlers, destroys the sub-effect at +0x160 and optionally frees it. */ extern "C" void* destroyBoostFireEffects(void *effects, int shouldFree) {
+    if (effects != 0) {
         EventUnInstallHandler((void *)fn_8029C024);
         EventUnInstallHandler((void *)fn_8029C054);
-        destroyEffect(*(void **)((char *)object + 0x160));
+        destroyEffect(*(void **)((char *)effects + 0x160));
         if (shouldFree > 0) {
-            fn_80128668(object);
+            fn_80128668(effects);
         }
     }
-    return object;
+    return effects;
 }
 
 /* Reset the float field (+0x24) of one 0x2C-byte slot in the global animation
