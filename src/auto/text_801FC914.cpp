@@ -1933,18 +1933,20 @@ extern "C" void initDronePool(void *arg0, void *dest, int src) {
     *(int *)((char *)dest + 0x94) = 0;
 }
 
-extern "C" void advanceDronePoolDrones(void* arg0, void* arg1, float farg0) {
-    /* For each pointer in the object's list at arg1+0x50 (count at arg1+0x94),
-     * call fn_801FCAAC with the pointer and farg0. */
-    char* entry = (char*)arg1;
+extern "C" void advanceDronePoolDrones(void* table, void* pool, float dt) {
+    /* Advance every in-use drone of one drone pool by dt (table is the whole
+     * manager's table, passed through unused).  Walks the pool's inUse[] list
+     * (DMGR_POOL_INUSE at +0x50, count at DMGR_POOL_INUSE_COUNT +0x94) and
+     * steps each drone along its path. */
+    char* entry = (char*)pool;
     int index = 0;
     goto check;
 body:
-    fn_801FCAAC(*(void**)(entry + 0x50), farg0);
+    fn_801FCAAC(*(void**)(entry + 0x50), dt);
     entry += 4;
     index++;
 check:
-    if (index < *(int*)((char*)arg1 + 0x94))
+    if (index < *(int*)((char*)pool + 0x94))
         goto body;
 }
 
