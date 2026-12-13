@@ -955,10 +955,10 @@ clear = 0;
     }
 }
 
-void destroyRenderEntry(void *arg0) {
+/* Destroy the object stored at `slot`: free its owned array field, clear its first three words, delete it, and clear the slot. */ void destroyRenderEntry(void *slot) {
     /* Destroys the object stored at *arg0: frees its owned array field,
        clears its first three words, frees the object, and clears the slot. */
-    void *object = *(void **)arg0;
+    void *object = *(void **)slot;
     if (object != 0) {
         if (object != 0) {
             freeNewArrayBlock(((s32 *)object)[3]);
@@ -969,7 +969,7 @@ void destroyRenderEntry(void *arg0) {
             }
             fn_80128668(object);
         }
-        *(void **)arg0 = 0;
+        *(void **)slot = 0;
     }
 }
 
