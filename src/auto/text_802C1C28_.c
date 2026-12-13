@@ -215,7 +215,7 @@ void addDropModelToTreeClass();
 void fn_802C206C(int userData) { addDropModelToTreeClass(userData - 4); }
 
 /* Returns a handle for the given resource path if valid and initialized, or -2 on failure. */
-int fn_802C2074(void *path) {
+int getTextureSlotForPath(void *path) {
     int valid = 0;
     if (path != 0 && fn_8012C33C() != 0) valid = 1;
     if (valid != 0) return RegisterTextureByName((int)path, 0);
@@ -253,10 +253,10 @@ short coordToRoadTexelIndex(int coord) {
 /* Load the road opacity texture, falling back to an alternate texture if the preferred one is unavailable. */
 void fn_802C2138(void) {
     int handle;
-    handle = fn_802C2074(sRoadOpacityTexName);
+    handle = getTextureSlotForPath(sRoadOpacityTexName);
     gRoadOpacityTexHandle = (void *)handle;
     if (handle == -2) {
-        gRoadOpacityTexHandle = (void *)fn_802C2074(sRoadOpacityTexFallbackName);
+        gRoadOpacityTexHandle = (void *)getTextureSlotForPath(sRoadOpacityTexFallbackName);
     }
 }
 
