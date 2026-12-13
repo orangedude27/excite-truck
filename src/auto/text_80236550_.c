@@ -54,32 +54,23 @@ void pauseTimer(void) {
 #undef timerPausedFlag
 }
 
-/* Unpause/update the timer accumulator: when the paused flag is set, fold elapsed time since pause into the base and clamp it above 1, then refresh timing state. */
+/* Resume the game timer after pauseTimer: clear the active flag and, if the timer
+ * was paused, rebase the accumulated time so the paused interval is not counted
+ * (the 0x10 ms guard keeps the base positive, clamped to at least 1 ms), then
+ * unpause and refresh the timer state. */
 void resumeTimer(void) {
-#define timerActiveFlag gTimerActive
-#define timerPausedFlag gTimerPaused
-#define timeBase gTimerBaseMs
-#define pauseTime gTimerSampleMs
-#define GetCurrentTimeMs KERNEL_GetTimeMs
-#define UpdateTimerState updateTimerState
     int adjustedTime;
 
-    timerActiveFlag = 0;
-    if (timerPausedFlag != 0) {
+    gTimerActive = 0;
+    if (gTimerPaused != 0) {
         adjustedTime = 1;
-        adjustedTime = GetCurrentTimeMs() - pauseTime;
-        adjustedTime += timeBase;
+        adjustedTime = KERNEL_GetTimeMs() - gTimerSampleMs;
+        adjustedTime += gTimerBaseMs;
         adjustedTime -= 0x10;
-        if (adjustedTime > 1) timeBase = adjustedTime; else timeBase = 1;
-        timerPausedFlag = 0;
+        if (adjustedTime > 1) gTimerBaseMs = adjustedTime; else gTimerBaseMs = 1;
+        gTimerPaused = 0;
     }
-    UpdateTimerState();
-#undef timerActiveFlag
-#undef timerPausedFlag
-#undef timeBase
-#undef pauseTime
-#undef GetCurrentTimeMs
-#undef UpdateTimerState
+    updateTimerState();
 }
 
 int HomeMenu_isActive(void);
