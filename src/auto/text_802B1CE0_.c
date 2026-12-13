@@ -31,7 +31,7 @@ extern char nameKeyStr;
 
 #pragma dont_inline on
 int getMaterialGroupCount(void *);
-int *fn_802B320C(int *, int);
+int *getMaterialGroupAt(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
 int fn_802B3340(int);
@@ -768,7 +768,7 @@ void fn_802B2D94(int *arg0) {
     i = 0;
     goto check;
 loop:
-    fn_802B2E08(*fn_802B320C(container, i));
+    fn_802B2E08(*getMaterialGroupAt(container, i));
     i++;
 check:
     if (i < getMaterialGroupCount(container)) {
@@ -1022,7 +1022,7 @@ int fn_802B2E08(int arg0)
 #pragma push
 #pragma dont_inline on
 /* Pointer to the 32-bit element at `index` in the array whose base pointer is stored at `basePtr`. */
-int *fn_802B320C(int *basePtr, int index) {
+int *getMaterialGroupAt(int *basePtr, int index) {
     return (int *)((char *)*basePtr + index * 4);
 }
 #pragma pop
@@ -1065,7 +1065,7 @@ extern void Abend_Log(const char *, ...);
     Abend_Log(lbl_8034A3BC, layerIndex, 0, layers[1]);
 }
 int getMaterialGroupCount(void *);
-int *fn_802B320C(int *, int);
+int *getMaterialGroupAt(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
 extern int gDebugObjectCount;
@@ -1079,7 +1079,7 @@ void fn_802B32E0(int *arg0) {
     int i = 0;
     goto check;
 loop:
-    fn_802B3340(*fn_802B320C(container, i));
+    fn_802B3340(*getMaterialGroupAt(container, i));
     i++;
 check:
     if (i < getMaterialGroupCount(container)) {
