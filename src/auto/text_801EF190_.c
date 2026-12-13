@@ -9,7 +9,7 @@ extern void *mrModelCreateFromPath(void *, int, int);
 extern void *createModelHandle(void *, const char *, int);
 extern void *fn_801E31D8(void *, const char *, int);
 extern int fn_801E3534(void *);
-extern float fn_801EF190(int);
+extern float getBoundingBoxHeight(int);
 extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 extern float lbl_80562EE0;
 extern float lbl_80562EE4;
@@ -26,7 +26,7 @@ typedef struct { Vec801EF x, y, z, pos; } Matrix801EF;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Returns the span between the queried bounds' fourth and third values, or a default for invalid id. */
-float fn_801EF190(int boundsId) {
+float getBoundingBoxHeight(int boundsId) {
     float out1, out3, out5, out2, out4, out6;
     if (boundsId == -1) {
         return lbl_80562EE0;
@@ -50,7 +50,7 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((void **)*arg0 + 4) = fn_801E31D8(*((void **)*arg0 + 3), lbl_8055B0A0, -1);
     *((void **)*arg0 + 5) = createModelHandle(**(void ***)arg0, L->s40, -1);
     *((void **)*arg0 + 7) = createModelHandle(**(void ***)arg0, lbl_8055B0A8, -1);
-    *((float *)*arg0 + 8) = fn_801EF190(fn_801E3534(*((void **)*arg0 + 4)));
+    *((float *)*arg0 + 8) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 4)));
     *((float *)*arg0 + 18) = 1.0f;
     *((void **)*arg0 + 11) = createModelHandle(**(void ***)arg0, L->s4C, -1);
     *((void **)*arg0 + 12) = createModelHandle(**(void ***)arg0, L->s58, -1);
@@ -58,7 +58,7 @@ void **createXrayContext(void **arg0, void *arg1) {
     *((void **)*arg0 + 13) = fn_801E31D8(*((void **)*arg0 + 12), lbl_8055B0A0, -1);
     *((void **)*arg0 + 14) = createModelHandle(**(void ***)arg0, L->s64, -1);
     *((void **)*arg0 + 16) = createModelHandle(**(void ***)arg0, lbl_8055B0B0, -1);
-    *((float *)*arg0 + 17) = fn_801EF190(fn_801E3534(*((void **)*arg0 + 13)));
+    *((float *)*arg0 + 17) = getBoundingBoxHeight(fn_801E3534(*((void **)*arg0 + 13)));
     return arg0;
 }
 /* Destroy the xray_context object referenced by *contextPtr: release all of its
