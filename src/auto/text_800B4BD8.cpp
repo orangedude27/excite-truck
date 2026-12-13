@@ -16946,7 +16946,7 @@ block_233:
 #pragma pop
 extern "C" u8 lbl_802F3D60[];
 extern "C" s32 lbl_80559270[];
-extern "C" s32 fn_800C083C(s32, s32, s32*);
+extern "C" s32 decodeHuffmanSymbol(s32, s32, s32*);
 extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
 extern "C" void fn_800C08A8(void*, s32, s32, s16*, s32, s32, s16*);
 extern "C" void fn_800C0B68(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
@@ -17047,7 +17047,7 @@ raw |= ((val & 0xF) << 12);
 ctx->bitIndex -= 0x10;
 }
 
-decoded = (s16)fn_800C083C(raw, decodeTable[type], (s32*)(sp20 + type * 4));
+decoded = (s16)decodeHuffmanSymbol(raw, decodeTable[type], (s32*)(sp20 + type * 4));
 x = (s16)((decoded & 0xF0) >> 4);
 y = (s16)(decoded & 0xF);
 ctx->bitIndex += (s16)decoded >> 8;
@@ -17108,7 +17108,7 @@ fn_800C0B68((struct Fn800C0B68Context*)arg0, *(s16*)((u8*)arg0 + 0x288), (s32)ar
 return 0;
 }
 
-s32 fn_800C083C(s32 codeBits, s32 maxNodes, s32 *nodeTables) {
+s32 decodeHuffmanSymbol(s32 codeBits, s32 maxNodes, s32 *nodeTables) {
     /* Decode a Huffman-style symbol from the 4-bit groups of `codeBits` by walking
      * a compressed 16-way trie for at most `maxNodes` levels. A node entry's high
      * bit marks a terminal (low 15 bits = symbol); otherwise it holds the next

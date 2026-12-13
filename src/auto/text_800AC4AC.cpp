@@ -6753,7 +6753,7 @@ extern void fn_800BF048(void *arg0, u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *
 #pragma pop
 extern "C" u8 lbl_802F3D60[];
 extern "C" s32 lbl_80559270[];
-extern "C" s32 fn_800C083C(s32, s32, s32*);
+extern "C" s32 decodeHuffmanSymbol(s32, s32, s32*);
 extern "C" s32 readBitsMSBFirst(const u8*, s32, u32*);
 extern "C" void fn_800C08A8(void*, s32, s32, s16*, s32, s32, s16*);
 extern "C" void fn_800C0B68(struct Fn800C0B68Context*, s32, s32, s16*, s32, s32, s16*);
@@ -6767,7 +6767,7 @@ s32 arg8, s16* arg9, s16* arg10
 );
 
 
-extern s32 fn_800C083C(s32 codeBits, s32 maxNodes, s32 *nodeTables);
+extern s32 decodeHuffmanSymbol(s32 codeBits, s32 maxNodes, s32 *nodeTables);
 
 
 #pragma pop
