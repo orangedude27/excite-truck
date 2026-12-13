@@ -23,7 +23,7 @@ extern void *fn_8027D674(void*);
 extern void *constructEffectGroupList(void*);
 extern void *destroyEffectGroupList(void*, int);
 extern void *destroyEffectGroupEntry(void *, int);
-extern void fn_8027AF94(void*);
+extern void resetEffectEntry(void*);
 extern void fn_8001D868(int*);
 extern char sEffectGroupListVtable[];
 extern char effectGroupEntryVtable[];
@@ -147,7 +147,7 @@ void *destroyEffectGroupEntry(void *self, int deleteFlags) {
 void *__dt__Q34nw4r2ef6EffectFv_8027D434(void *this, int deleteFlag) {
     if (this) {
         *(void **)this = lbl_80347CF8;
-        fn_8027AF94(this);
+        resetEffectEntry(this);
         if (deleteFlag > 0) ((void (*)(void *))fn_80128668)(this);
     }
     return this;

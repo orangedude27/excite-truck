@@ -24,7 +24,7 @@ void *getPlayerGroupSlot(void *);
 long fn_8027B984(void *, long);
 long areAllGroupEntriesValid(void *);
 long areAllListEntriesValid(void *);
-void fn_8027AF94(void *);
+void resetEffectEntry(void *);
 void resetContainerEntries(void *);
 long releaseValueFile(long);
 long getContestContextValue(void);
@@ -181,7 +181,7 @@ unsigned char fn_8027AF84(void *entry) {
  * its passing grade. */
 unsigned char fn_8027AF8C(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
 /* Reset an effect entry by clearing its active/valid flag at offset 4 (Entry_reset). */
-void fn_8027AF94(void *entry) { ((unsigned char *)entry)[4] = 0; }
+void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -303,7 +303,7 @@ unsigned char fn_8027B280(void *goal) {
 /* Resets all entries in a container's object array and clears its count/state
  * fields. */
 void resetContainerEntries(void *container) {
-#define Entry_reset fn_8027AF94
+#define Entry_reset resetEffectEntry
     long entryOffset = 0;
     long entryIndex = 0;
 
