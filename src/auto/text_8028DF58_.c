@@ -635,7 +635,7 @@ extern int Abend_Panic(const char *, ...);
 extern char lbl_80348CF8[];
 extern char lbl_80348D28[];
 extern int stricmp(const char *, const char *);
-extern char lbl_80348F4C[];
+extern char couldNotFindSystemInBucketMsg[];
   #pragma push
   #pragma scheduling invalid_target
   #pragma scheduling on
@@ -650,7 +650,7 @@ int removeParticleSystemFromBucket(unsigned int *list, unsigned int emitter) {
             return 1;
         }
     }
-    Abend_Panic(lbl_80348F4C);
+    Abend_Panic(couldNotFindSystemInBucketMsg);
     return 0;
 }
 #pragma pop
@@ -715,7 +715,7 @@ int releaseTableCacheRef(void *cache, unsigned int systemId) {
         entryIndex++;
         entryCount--;
     }
-    Abend_Panic(lbl_80348F4C);
+    Abend_Panic(couldNotFindSystemInBucketMsg);
     return 0;
 }
 
