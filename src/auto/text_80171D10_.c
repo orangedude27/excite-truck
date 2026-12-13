@@ -1488,7 +1488,7 @@ extern void resetAnimPlayer(void);
 #pragma pop
 /* Returns nonzero if the indexed entry at +0x90 is active and the clamped
  * difference (state->field_19C - sCurrentGameTime) exceeds s_floatEpsilon[0]. */
-int fn_80174298(void *state, int index) {
+int isCrushRecordFinished(void *state, int index) {
     extern float s_floatEpsilon[];
     extern float sCurrentGameTime;
     extern float lbl_80561A44;
