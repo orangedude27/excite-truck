@@ -2462,15 +2462,15 @@ extern "C" int Event_RegisterHandler(void*, int);
 /* Destroy the BackfireMan object: unregister the per-frame backfire callback,
    delete the owned ExhaustTorchMan at offset 0, then free this object when the
    deleting-destructor flag is set. */
-void* destroyBackfireMan(void* this_, int deletingFlag) {
-    if (this_ != 0) {
+void* destroyBackfireMan(void* backfireMan, int deletingFlag) {
+    if (backfireMan != 0) {
         EventUnInstallHandler((void*)fn_8029BFF8);
-        ((void (*)(void*, int))__dt__Q210JASDrumSet5TPercFv_8029AE88)(*(void**)this_, 1);
+        ((void (*)(void*, int))__dt__Q210JASDrumSet5TPercFv_8029AE88)(*(void**)backfireMan, 1);
         if (deletingFlag > 0) {
-            fn_80128668(this_);
+            fn_80128668(backfireMan);
         }
     }
-    return this_;
+    return backfireMan;
 }
 
 extern "C" int clearExhaustTorchMan(void *);
