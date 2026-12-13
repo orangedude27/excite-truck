@@ -248,7 +248,7 @@ extern void resetEffectPlayback(int);
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Reset the playback cursor for every effect in the primary emitter list. */
-void fn_8028E138(void) {
+void resetPrimaryEmitterPlayback(void) {
     struct Table { int entries[64]; int count; } *list;
     int *emitter;
     int i;
