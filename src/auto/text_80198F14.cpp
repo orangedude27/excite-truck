@@ -6107,9 +6107,9 @@ extern "C" void fn_801A47C8(void* group) {
     }
 }
 #pragma pop
-extern "C" void prepareCollisionGroup(void* group) {
+/* Prepares each entry pointer in a collision group's list (count at +0, entries at +4) by calling the per-entry prepare stub on it; no-op for a null group. */ extern "C" void prepareCollisionGroup(void* groupInfo) {
     /* Iterates a group's entries and calls fn_801A49E8 on each, if the group is non-null. */
-    register s32* groupData = (s32*)group;
+    register s32* groupData = (s32*)groupInfo;
     if (groupData == 0) {
         return;
     }
