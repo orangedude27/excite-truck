@@ -282,17 +282,20 @@ void AXSetVoiceTempo(void *paramBlock, float tempo) {
     #undef pb
 }
 
-/* Copy three 16-bit values into the voice parameter block and set reinit flag, with interrupts disabled. */
-void axSetVoiceAdpcmLoop(void *paramBlock, void *values) {
-    int intsDisabled;
-    unsigned short *v = (unsigned short *)values;
+/* axSetVoiceAdpcmLoop: copy the ADPCM loop restart state (loop_pred_scale,
+ * loop_yn1, loop_yn2 - the AXPBADPCMLOOP block at +0x1F6) into the voice's
+ * parameter block and flag that block for re-sync (0x80000). Interrupts are
+ * disabled because the DSP reads the block. */
+void axSetVoiceAdpcmLoop(void *paramBlock, void *loopState) {
+    int savedInterruptState;
+    unsigned short *loop = (unsigned short *)loopState;
 
-    intsDisabled = OSDisableInterrupts();
-    *(unsigned short *)((char *)paramBlock + 0x1F6) = v[0];
-    *(unsigned short *)((char *)paramBlock + 0x1F8) = v[1];
-    *(unsigned short *)((char *)paramBlock + 0x1FA) = v[2];
+    savedInterruptState = OSDisableInterrupts();
+    *(unsigned short *)((char *)paramBlock + 0x1F6) = loop[0];
+    *(unsigned short *)((char *)paramBlock + 0x1F8) = loop[1];
+    *(unsigned short *)((char *)paramBlock + 0x1FA) = loop[2];
     *(unsigned int *)((char *)paramBlock + 0x1C) |= 0x80000;
-    OSRestoreInterrupts(intsDisabled);
+    OSRestoreInterrupts(savedInterruptState);
 }
 
 /* Copy four filter coefficient halfwords into the AX voice parameter block and
