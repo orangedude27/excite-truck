@@ -505,7 +505,7 @@ void startSceneChangeFadeOut(void) {
     Sound_start();
 }
 
-void startRaceRestartFadeOut(void) {
+/* Fade out before a race (re)start: arm the fader with completeRaceRestartFadeOut as its done handler, ramp alpha from 0 holding 7 ticks, then kick the DSP/sound init. */ void startRaceRestartFadeOut(void) {
     /* Configure fade state for callback completeRaceRestartFadeOut (mode 2, type 7, timing from gFrameCount). */
     *(void **)(lbl_80430558 + 0x10) = completeRaceRestartFadeOut;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
