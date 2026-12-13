@@ -27,6 +27,8 @@ extern void fn_8000D838(void *);
 extern void destroyModelGroupRegistry(void);
 extern void __register_global_object(void *, void (*)(void), void *, int);
 
+#pragma push
+#pragma small_data off
 #pragma scheduling invalid_target
 void initModelGroupRegistry(void) {
     /* Static initializer for the model-group registry: register its
