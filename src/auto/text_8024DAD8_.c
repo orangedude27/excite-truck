@@ -51,7 +51,7 @@ extern s32 lbl_8055F2E8;
  * sMenuScreenVtbl owns the resource at +0xCC, sMenuEntityVtbl the art set at
  * +0x24 and the object at +0x20. */
 #define sMenuScreenVtbl  lbl_803444D8
-#define sMenuEntityVtbl  lbl_8034453C
+#define sMenuEntityVtbl  s_menuArtObjectVtable
 /* The record table every live menu object shares, and how many objects are still
  * using it: the last destructor runs CleanupEntries over it and drops it. */
 #define sMenuRecords     lbl_8055F2E4
@@ -99,7 +99,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern unsigned char lbl_80344170[];
     extern unsigned char lbl_80344410[];
     extern unsigned char lbl_80344474[];
-    extern unsigned char lbl_8034453C[];
+    extern unsigned char s_menuArtObjectVtable[];
     extern Tbl3 lbl_802FA560;
     extern Dlg lbl_802FA56C;
     extern Dlg lbl_802FA580;
@@ -296,7 +296,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                     CleanupEntries(lbl_8055F2E4);
                     lbl_8055F2E4 = 0;
                 }
-                *(void **)m.sub = lbl_8034453C;
+                *(void **)m.sub = s_menuArtObjectVtable;
                 freeNewArrayBlock(*(s32 *)(m.sub + 0x18));
                 releaseArtSet(*(s32 *)(m.sub + 0x24));
                 releaseTextureRef(*(s32 *)(m.sub + 0x20));
@@ -313,7 +313,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 CleanupEntries(lbl_8055F2E4);
                 lbl_8055F2E4 = 0;
             }
-            *(void **)m.sub = lbl_8034453C;
+            *(void **)m.sub = s_menuArtObjectVtable;
             freeNewArrayBlock(*(s32 *)(m.sub + 0x18));
             releaseArtSet(*(s32 *)(m.sub + 0x24));
             releaseTextureRef(*(s32 *)(m.sub + 0x20));
@@ -331,7 +331,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
         CleanupEntries(lbl_8055F2E4);
         lbl_8055F2E4 = 0;
     }
-    *(void **)m.screen = lbl_8034453C;
+    *(void **)m.screen = s_menuArtObjectVtable;
     freeNewArrayBlock(*(s32 *)(m.screen + 0x18));
     releaseArtSet(*(s32 *)(m.screen + 0x24));
     releaseTextureRef(*(s32 *)(m.screen + 0x20));
@@ -349,7 +349,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
 #pragma scheduling invalid_target
 extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
     extern unsigned char lbl_80344410[];
-    extern unsigned char lbl_8034453C[];
+    extern unsigned char s_menuArtObjectVtable[];
     extern s32 freeNewArrayBlock(s32);
     extern s32 releaseArtSet(s32);
     extern s32 releaseTextureRef(s32);
@@ -366,7 +366,7 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
             freeNewArrayBlock(*(s32 *)((u8 *)list + 0xCC));
             if (--lbl_8055F2E8 == 0) { CleanupEntries(lbl_8055F2E4); lbl_8055F2E4 = 0; }
             if (list != 0) {
-                *(void **)list = lbl_8034453C;
+                *(void **)list = s_menuArtObjectVtable;
                 freeNewArrayBlock(*(s32 *)((u8 *)list + 0x18));
                 releaseArtSet(*(s32 *)((u8 *)list + 0x24));
                 releaseTextureRef(*(s32 *)((u8 *)list + 0x20));
@@ -812,7 +812,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     typedef signed char s8;
     extern f32 lbl_80563960;
     extern unsigned char lbl_80344170[];
-    extern unsigned char lbl_8034453C[];
+    extern unsigned char s_menuArtObjectVtable[];
     extern unsigned char lbl_80344720[];
     extern unsigned char lbl_80344730[];
     extern unsigned char lbl_80344740[];
@@ -872,7 +872,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     void *var_r18; void *var_r20; void *var_r21; void *var_r24;
     temp_r3 = ((s32 (*)(void *))(*(void ***)v_arg1)[5])(v_arg1);
     M2C_FIELD(this_obj, s32, 0x1C) = temp_r3;
-    M2C_FIELD(this_obj, void *, 0) = lbl_8034453C;
+    M2C_FIELD(this_obj, void *, 0) = s_menuArtObjectVtable;
     M2C_FIELD(this_obj, s32, 0x14) = 0;
     M2C_FIELD(this_obj, void *, 0x18) = operatorNewArray(temp_r3 * 0xC, &lbl_8055C0C8);
     for (var_r4 = 0, var_r5 = 0; var_r4 < M2C_FIELD(this_obj, s32, 0x1C); var_r4++, var_r5 += 0xC) {
@@ -1100,7 +1100,7 @@ loop_76:
 }
 #pragma pop
 typedef unsigned int u32;
-extern unsigned char lbl_8034453C[];
+extern unsigned char s_menuArtObjectVtable[];
 extern s32 freeNewArrayBlock(s32);
 extern s32 releaseArtSet(s32);
 extern s32 releaseTextureRef(s32);
@@ -1108,7 +1108,7 @@ extern s32 fn_80128668(void *);
 void *destroyMenuArtObject(void *this_, s32 shouldFree) {
     /* Destructor-like cleanup: reset vtable, release owned resources, optionally free storage. */
     if (this_ != 0) {
-        *(void **)this_ = lbl_8034453C;
+        *(void **)this_ = s_menuArtObjectVtable;
         freeNewArrayBlock(*(s32 *)((u8 *)this_ + 0x18));
         releaseArtSet(*(s32 *)((u8 *)this_ + 0x24));
         releaseTextureRef(*(s32 *)((u8 *)this_ + 0x20));
