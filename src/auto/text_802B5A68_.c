@@ -1488,13 +1488,13 @@ void fn_802B773C(void) {
 #pragma pop
 extern s32 fn_802B6270(void);
 #pragma cplusplus on
-extern "C" void buildSavePanelTextEntries(void *arg0) {
+/* Build the two text entries of a Save debug panel: create a widget from the format at base+0x144 filled with the panel title, then one from base+0x150 filled with the object-mode status string (base+0x288 when the selected-object index is the sentinel, else base+0x294). */ extern "C" void buildSavePanelTextEntries(void *titleText) {
     class Dummy {
     public:
         virtual void v0();
         virtual void *call(const char *);
     };
-    register void *saved = arg0;
+    register void *saved = titleText;
     register char *base = lbl_8034A598;
     Dummy *obj = (Dummy *)gDebugHandler;
     void *result = obj->call(base + 0x144);
