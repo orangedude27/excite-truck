@@ -47,7 +47,7 @@ extern int NANDWriteAsync(void *, void *, int, void *, void *);
 extern int NANDPrivateOpenAsync(const char *, void *, int, void *, void *);
 extern char lbl_8037B640[], lbl_80302368[];
 extern void fn_80039F3C(int);
-extern void fn_80039F68(int);
+extern void cbForNandWriteFile(int);
 extern void fn_80039FC4(int);
 
 #define sNandDvderrorCmdBlock lbl_8037B6D0
@@ -59,7 +59,7 @@ extern void fn_80039FC4(int);
 void fn_80039F3C(int result) { if (sNandErrorReportCallback != 0) { sNandErrorReportCallback(result == 0 ? 1 : 2, 0); } }
 
 /* NAND async step after writing dvderror.dat: close the file and report failure. */
-void fn_80039F68(int result) {
+void cbForNandWriteFile(int result) {
     if (NANDCloseAsync(sNandDvderrorFileInfo, fn_80039F3C, sNandDvderrorCmdBlock) != 0 &&
         sNandErrorReportCallback != 0) {
         sNandErrorReportCallback(2, 0);
@@ -69,7 +69,7 @@ void fn_80039F68(int result) {
 void fn_80039FC4(int arg0) {
  char *base = lbl_8037B640;
  if (arg0 == 0) {
-  if (NANDWriteAsync(base, base+0x160, 0x80, fn_80039F68, base+0x90) != 0 &&
+  if (NANDWriteAsync(base, base+0x160, 0x80, cbForNandWriteFile, base+0x90) != 0 &&
       NANDCloseAsync(base, fn_80039F3C, base+0x90) != 0 && lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
  } else if (lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
 }
