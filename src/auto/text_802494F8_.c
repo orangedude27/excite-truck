@@ -169,7 +169,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void *operatorNew(int, void *);
     extern void *operatorNewArray(int, void *);
     extern void freeNewArrayBlock(void *);
-    extern void fn_801286A0(void *, int);
+    extern void shrinkRingBlock(void *, int);
     extern void LoadIntOptionValue(s32, s32, s32 *);
     extern s32 setIntOption(s32, s32, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
@@ -333,7 +333,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     {
         SlotList *s = slotList;
         if (s->count < s->cap) {
-            fn_801286A0(s->raw, (s->cap - s->count) * 8);
+            shrinkRingBlock(s->raw, (s->cap - s->count) * 8);
             s->cap = s->count;
         }
     }

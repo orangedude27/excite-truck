@@ -483,7 +483,7 @@ void freeNewArrayBlock(s32 block) {
 }
 
 #pragma scheduling invalid_target
-void fn_801286A0(void *block, s32 size) {
+void shrinkRingBlock(void *block, s32 size) {
     /* Shrink a primary-heap block by a 64-byte-aligned amount and stamp a "STKA" marker at its new end. */
     s32 *header = (s32 *)block;
     s32 alignedSize = size & ~0x3F;

@@ -1657,7 +1657,7 @@ extern int lbl_8055CEF0;
 extern void *lbl_8055FA80;
 extern int KERNEL_GetTimeMs(void *);
 extern void fn_802B9108(short);
-extern void fn_801286A0(void *, int);
+extern void shrinkRingBlock(void *, int);
 extern void qsortWrapper(void *, void *, int, int (**)(int **, int **));
 extern void Abend_Log(void *, ...);
 /* Build the global object-grid pool (lbl_8055FA80, "gpobject"): size it for
@@ -1698,7 +1698,7 @@ void initObjectGridPool(void) {
     table = lbl_8055FA80;
     if (((int *)table)[1] < ((int *)table)[2]) {
         n = ((int *)table)[2] - ((int *)table)[1];
-        fn_801286A0(((void **)table)[3], n * 4);
+        shrinkRingBlock(((void **)table)[3], n * 4);
         ((int *)table)[2] = ((int *)table)[1];
     }
     qsortWrapper(*(void **)sRenderEntryList, *((void **)sRenderEntryList + 1), 4,

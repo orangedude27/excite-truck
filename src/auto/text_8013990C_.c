@@ -55,7 +55,7 @@ extern "C" int countBoundEntries(void *boundTable) {
 #pragma dont_inline reset
 
 extern "C" void *fn_801284E8(void *, int);
-extern "C" void fn_801286A0(void *, int);
+extern "C" void shrinkRingBlock(void *, int);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" __declspec(section ".data") int lbl_8032C108;
 extern "C" const char lbl_8032C064[];
@@ -107,7 +107,7 @@ extern "C" void *readNumberedIntPairs(void *namedObject) {
     {
         char *oldEnd = (char *)result + (*(int *)result * 8 + 8);
         char *newEnd = (char *)result + (pairCount * 8 + 8);
-        fn_801286A0(result, oldEnd - newEnd);
+        shrinkRingBlock(result, oldEnd - newEnd);
     }
     *(int *)((char *)result + 4) = pairCount;
     *(int *)result = pairCount;
