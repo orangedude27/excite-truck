@@ -57,11 +57,11 @@ void fn_801EFF70(void* alarm) {
 }
 
 #pragma scheduling invalid_target
-void createWheelObject(int arg0, int arg1, int arg2) {
+/* Allocate a 0x4C-byte WheelInstance from the "wheel" pool and construct it for a wheel class, its car and its wheel slot (0..3). */ void createWheelObject(int wheelClass, int carIndex, int wheelIndex) {
     /* Allocate a 0x4C-byte "wheel" object and initialize it if allocation succeeds. */
     int result = operatorNew(0x4C, &lbl_8055B0B8);
     if (result != 0) {
-        constructWheelInstance(result, arg0, arg1, arg2);
+        constructWheelInstance(result, wheelClass, carIndex, wheelIndex);
     }
 }
 /* WheelInstance deleting destructor: unregister the wheel and free the object
