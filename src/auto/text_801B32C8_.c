@@ -862,13 +862,12 @@ void *findCollisionNode(void *tree, u32 *node, u32 key) {
     return node;
 }
 #pragma scheduling invalid_target
-/* Next collision-row pick for an object pair: search the balanced tree built at
- * +0x2F8 (buildCollisionTree over the sorted pair nodes of fn_801B4204) for the node
- * with this packed pair key, take its cursor (stored at node+4) and return the
- * row the cursor points at, advancing the cursor round-robin
- * (index = (index + 1) % count) so repeated collisions between the same pair
- * walk through the pair's rows.  With no node for the key the object's own
- * header cursor is used.  fn_801B3E24 scales the collision sound by the
+/* Round-robin pick of the next collision-sound row for an object pair: find the
+ * pair's cursor in the collision tree at +0x2F8 (buildCollisionTree over the sorted
+ * pair nodes of fn_801B4204), take the row its index points at, and advance the
+ * index (index = (index + 1) % count) so repeated collisions between the same pair
+ * walk through the pair's rows.  Falls back to the object's own header cursor when
+ * the tree has no node for the key.  fn_801B3E24 scales the collision sound by the
  * returned row's value. */
 void* pickCollisionRow(void* collide, u32 key) {
     Cursor801B4570 *cursor;
