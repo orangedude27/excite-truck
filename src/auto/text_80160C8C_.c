@@ -720,7 +720,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
 #pragma scheduling on
 
 /* Sum the number of "challenge" elements across contest entries [0, count). */
-s32 sumChallengeElements(s32 count) {
+/* Sum the "challenge" element counts of every contest whose tutorial id is in [0, tutorialIdLimit); used for gTutorialChallengeCount in startTutorialChallenge. */ s32 sumChallengeElements(s32 tutorialIdLimit) {
     s32 total = 0;
     s32 index = 0;
     goto test;
@@ -729,7 +729,7 @@ body:
     total = total + countChallengeElements();
     index = index + 1;
 test:
-    if (index < count) goto body;
+    if (index < tutorialIdLimit) goto body;
     return total;
 }
 
