@@ -353,7 +353,7 @@ void fn_801DAEF8(void) {
 }
 
 /* Copies each entry's pending flag to its active flag and resets its timer. */
-void fn_801DAEFC(void *container) {
+void pathmanSyncPendingFlags(void *container) {
     unsigned char *entry = (unsigned char *)container + 8;
     int index;
     for (index = 0; index < *(int *)((char *)container + 0x5808); index++) {
