@@ -1359,41 +1359,41 @@ extern s32 gTutorialChallengeCount;
 #pragma cplusplus on
 __declspec(section ".data") extern char sPlayerCarParamName[];
 __declspec(section ".data") extern char sPlayerColorParamName[];
-extern "C" void startTutorialChallenge(s32 arg0, s32 arg1) {
-    s32 pad[0x2e];
-    s32 value;
-    void *obj;
-    s32 i;
+/* Start tutorial challenge `tutorialId`: configure the player's driver and vehicle from the current contest's "player_car"/"player_color" parameters, publish the tutorial id and its challenge count, run the contest's event, then reset the tutorial state and save the memcard image. */ extern "C" void startTutorialChallenge(s32 tutorialId, s32 unused) {
+    s32 resultBuffer[0x2e];
+    s32 contestIndex;
+    void *contest;
+    s32 driverIndex;
 
     getTutorialLevel();
-    value = findTutorialContest(arg0);
-    obj = getContestSlotEntry();
+    contestIndex = findTutorialContest(tutorialId);
+    contest = getContestSlotEntry();
     fn_80137C78(1);
-    for (i = 0; i < 1; i++) {
-        s32 *manager;
-        s32 *item;
-        s32 selection;
-        s32 index;
+    for (driverIndex = 0; driverIndex < 1; driverIndex++) {
+        s32 *driverId;
+        s32 *vehicleNumber;
+        s32 overrideValue;
+        s32 colorIndex;
 
-        ((void (*)(s32, s32))initLeagueEntry)(getInputNibble(), i);
-        manager = *(s32 **)((char *)getCarDef(i) + 4);
-        item = *(s32 **)((char *)findRecordById((s32)manager) + 4);
-        if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(sPlayerCarParamName)) {
-            item = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
-                ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(sPlayerCarParamName), 0) + 4);
+        ((void (*)(s32, s32))initLeagueEntry)(getInputNibble(), driverIndex);
+        driverId = *(s32 **)((char *)getCarDef(driverIndex) + 4);
+        vehicleNumber = *(s32 **)((char *)findRecordById((s32)driverId) + 4);
+        if (((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->has(sPlayerCarParamName)) {
+            vehicleNumber = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
+                ((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->set(sPlayerCarParamName), 0) + 4);
         }
-        selection = *(s32 *)((char *)getCarDef((s32)manager) + 0x50);
-        if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(sPlayerColorParamName)) {
-            index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(sPlayerColorParamName);
-            selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);
+        overrideValue = *(s32 *)((char *)getCarDef((s32)driverId) + 0x50);
+        if (((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->has(sPlayerColorParamName)) {
+            colorIndex = ((Obj_80161F10 *)*(void **)((char *)contest + 0x20))->index(sPlayerColorParamName);
+            overrideValue = *(s32 *)((char *)getVehicleByNumber((s32)vehicleNumber) + colorIndex * 4 + 0x64);
         }
         getCurrentIdentSlot();
-        ((s32 (*)(s32, s32))setIdentSlotName)(getIdentSlotName(), i);
-        applyDriverSelection(i, (s32)manager, (s32)item, selection);
+        ((s32 (*)(s32, s32))setIdentSlotName)(getIdentSlotName(), driverIndex);
+        applyDriverSelection(driverIndex, (s32)driverId, (s32)vehicleNumber, overrideValue);
     }
-    gTutorialValue = arg0;
-    gTutorialChallengeCount = sumChallengeElements(arg0);
-    MSingle_DoEventForTarget(value, &pad[0]);
+    gTutorialValue = tutorialId;
+    gTutorialChallengeCount = sumChallengeElements(tutorialId);
+    MSingle_DoEventForTarget(contestIndex, &resultBuffer[0]);
     gTutorialValue = -1;
     gTutorialChallengeCount = -1;
     fn_80137C80(0);
