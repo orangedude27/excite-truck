@@ -59,7 +59,7 @@ extern char lbl_803316EC[];
 extern char lbl_8033170C[];
 extern f32 lbl_8055E3FC;
 extern f32 kMaxPhysFrameDelta;
-extern f32 lbl_80561B3C;
+extern f32 kMinPhysFrameDelta;
 s32 MemStreamPtr_writeWord(s32, s32);
 s32 MemStreamPtr_write(s32, void *, s32);
 s32 fn_80179658(s32);
@@ -804,7 +804,7 @@ void updatePhysDriver(void) {
     f32 upper = kMaxPhysFrameDelta;
     f32 lower;
     upper = upper < delta ? upper : delta;
-    lower = lbl_80561B3C;
+    lower = kMinPhysFrameDelta;
     lower = lower > upper ? lower : upper;
     fn_8017ED00(lower);
     lbl_8055E3FC = now;
