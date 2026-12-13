@@ -740,7 +740,7 @@ extern "C" s32 constructDerivedWidget(void *, s32, s32, s32, s32, s32, s32, s32,
 extern "C" s32 constructCellWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B778[];
 extern "C" char *strstr(const char *, const char *);
-extern "C" s32 fn_8021995C(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructWidgetWithWatch(void *, s32, s32, s32, s32, s32);
 extern "C" s32 constructTextLabel(void *, void *, s32, s32);
 extern "C" s32 constructNamedMenuTextWidget(void *, s32, s32, s32, s32, s32);
 extern "C" s32 constructCursorWidget(void *, s32, s32, s32, s32, s32);
@@ -972,7 +972,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
                 void *child = operatorNew(0x10, lbl_8055B790);
                 if (child != 0) child = constructCollisionSpace(child, (s32)text,
                     *(s32 *)((char *)arg1 + 0x14), *(s32 *)((char *)arg1 + 0x18));
-                node = (void *)fn_8021995C(node, *(s32 *)((char *)arg1 + 8),
+                node = (void *)constructWidgetWithWatch(node, *(s32 *)((char *)arg1 + 8),
                     *(s32 *)((char *)arg1 + 0xC), *(s32 *)((char *)arg1 + 0x10),
                     (s32)child, extra);
             }

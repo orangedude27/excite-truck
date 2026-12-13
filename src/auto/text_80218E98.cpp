@@ -1149,7 +1149,7 @@ extern "C" s32 fn_80219958(void *widget, s32 message) {
     return baseWidgetOnMessage(widget, message);
 }
 #pragma dont_inline reset
-extern "C" void *fn_8021995C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" void *constructWidgetWithWatch(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Initialize a UI object: set up base layout, store arg5 at 0x254, install vtable lbl_8033F4B8, and optionally attach data when arg5 is nonzero. */
     constructWidget(arg0, arg1, arg2, arg3, 0, 0, arg4);
     *(s32 *)((u8 *)arg0 + 0x254) = arg5;
