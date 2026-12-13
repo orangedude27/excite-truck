@@ -898,9 +898,9 @@ extern "C" void fn_80182DF4(void *arg0) {
     }
     self->group = (CollisionGroupObj *)obj;
 
-    sizeB.x = 0.7f; sizeB.y = 0.1f; sizeB.z = 1.0f;
-    sizeA.x = 0.7f; sizeA.y = 0.1f; sizeA.z = 1.0f;
-    sizeC.x = 0.7f; sizeC.y = 0.1f; sizeC.z = 1.0f;
+    sizeB.x = lbl_80561D84; sizeB.y = lbl_80561D00; sizeB.z = lbl_80561CD0;
+    sizeA.x = lbl_80561D84; sizeA.y = lbl_80561D00; sizeA.z = lbl_80561CD0;
+    sizeC.x = lbl_80561D84; sizeC.y = lbl_80561D00; sizeC.z = lbl_80561CD0;
 
     x25 = maxX - 0.45f;
     y26 = 0.45f + minY;
