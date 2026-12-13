@@ -49,7 +49,7 @@ extern void *getValueFile(void *, int, int);
 extern int releaseValueFile(void *);
 #pragma dont_inline parseColorOrDefault
 extern int parseColorOrDefault(const char *, int);
-extern float lbl_80564D7C;
+extern float sNormMinMag;
 extern float lbl_80564D80;
 extern float PSVECMag(void *);
 extern char argbColorFormat[];
@@ -84,7 +84,7 @@ void normalizeVector(float *vec) {
     /* Normalize a 3D vector to unit length, clamping very small magnitudes to avoid division by zero. */
     float mag = PSVECMag(vec);
     float scale;
-    mag = lbl_80564D7C > mag ? lbl_80564D7C : mag;
+    mag = sNormMinMag > mag ? sNormMinMag : mag;
     scale = lbl_80564D80 / mag;
     vec[0] *= scale;
     vec[1] *= scale;
@@ -1323,7 +1323,7 @@ extern void fn_802C03F0(void *arg0)
   disableCpuLighting();
   DrawList_copyCurrentMatrix(&s[72]);
   ((void (*)(float *, float *, float *, float *)) DrawList_getViewParams)(&s[0], &s[1], &s[0], &s[0]);
-  f8 = lbl_80564D7C;
+  f8 = sNormMinMag;
   s[1] = s[1] + f8;
   s[36] = s[81] + (s[78] * s[1]);
   s[37] = s[82] + (s[79] * s[1]);
