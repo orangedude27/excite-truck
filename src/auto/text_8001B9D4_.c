@@ -42,7 +42,7 @@ extern s32 fn_8001BA10(s32, s32);
 extern s32 compareStats(s32, s32, s32, s32);
 extern void *gStatSlots[];
 extern s32 gStatTypeTable[];
-extern const char lbl_802FD85C[];
+extern const char s_invalidStatTypeMsg[];
 extern s32 Abend_Panic(const char *);
 extern void initStatSaveSystem(void);
 extern void shutdownStatSaveSystem(void);
@@ -696,7 +696,7 @@ void statLockHook(void) {
 
 extern void *gStatSlots[];
 extern s32 gStatTypeTable[];
-extern const char lbl_802FD85C[];
+extern const char s_invalidStatTypeMsg[];
 extern s32 Abend_Panic(const char *);
 #pragma scheduling invalid_target
 #pragma scheduling on
@@ -709,7 +709,7 @@ s32 *getStatTypeInfo(s32 statType) {
             return entry;
         }
     }
-    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD85C, statType);
+    ((s32 (*)(const char *, ...))Abend_Panic)(s_invalidStatTypeMsg, statType);
     return 0;
 }
 
