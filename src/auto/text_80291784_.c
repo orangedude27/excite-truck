@@ -157,16 +157,16 @@ finish:
 
 #pragma scheduling invalid_target
 /* Release texture references for each entry in the list and mark slots as invalid. */
-void releaseFlareTable(void *list) {
-    void *base = list;
-    void *entry = base;
-    int index = 0;
+/* Release the texture reference of every populated lens-flare entry (0x24 bytes apart, id at +0xC) and mark each slot unused (-1). */ void releaseFlareTable(void *flareTable) {
+    void *table = flareTable;
+    void *entryPtr = table;
+    int entryIndex = 0;
 
-    while (index < *((int *)((char *)base + 0x120))) {
-        releaseTextureRef(*((int *)((char *)entry + 0xC)));
-        *((int *)((char *)entry + 0xC)) = -1;
-        entry = (char *)entry + 0x24;
-        index++;
+    while (entryIndex < *((int *)((char *)table + 0x120))) {
+        releaseTextureRef(*((int *)((char *)entryPtr + 0xC)));
+        *((int *)((char *)entryPtr + 0xC)) = -1;
+        entryPtr = (char *)entryPtr + 0x24;
+        entryIndex++;
     }
 }
 #pragma push
