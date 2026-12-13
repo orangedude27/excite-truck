@@ -2724,7 +2724,7 @@ extern char sBaseShapeVtable[];
  
  
  
-extern "C" void* fn_8019EDB8(void* shape, void* owner, s32 byteSwap) {
+extern "C" void* initSphereShape(void* shape, void* owner, s32 byteSwap) {
     ((void(*)(void*,s32,s32))initBaseShape)(shape, (s32)owner, byteSwap);
     *(void**)shape = &sSphrShapeVtable;
     if (byteSwap != 0) {
@@ -6275,7 +6275,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x53504852:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))fn_8019EDB8)(arg2, arg0, arg1);
+        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initSphereShape)(arg2, arg0, arg1);
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x54554245:
