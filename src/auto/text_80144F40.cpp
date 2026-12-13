@@ -2369,7 +2369,7 @@ extern "C" void fn_80148100(void *pane) {
 }
 
 #pragma dont_inline on
-extern "C" void gameToScreenPosition(f32 *outX, f32 *outY, s32 mode, f32 inputX, f32 inputY) {
+/* Converts a game-space point to screen space, writing the results into whichever of the two output pointers is non-null (X through gameXToScreenX with the entry's justification mode, Y through gameYToScreenY). */ extern "C" void gameToScreenPosition(f32 *outX, f32 *outY, s32 mode, f32 inputX, f32 inputY) {
     /* Computes screen-space X/Y outputs into the provided pointers when non-null, using helpers for axis conversion. */
     if (outX == 0) goto computeY;
     *outX = ((f32 (*)(s32, f32))gameXToScreenX)(mode, inputX);
