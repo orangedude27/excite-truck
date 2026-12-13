@@ -1286,7 +1286,7 @@ int addTerrainGridPoint(int gridX, int gridZ) {
     point[0] = x;
     point[2] = z;
     point[1] = fn_801DCF48(0, x, z);
-    return (unsigned short)fn_802B127C(lbl_8055F974, (int)point);
+    return (unsigned short)appendPointToBuffer(lbl_8055F974, (int)point);
 }
 #pragma pop
 /* Reset a bounded short list { short* items; u16 count; u16 capacity; },
@@ -1309,14 +1309,14 @@ void fn_802B0024(void *list, short value) {
     }
 }
 
-extern int fn_802B127C(int, int);
+extern int appendPointToBuffer(int, int);
 extern float fn_801DCF48(int, float, float);
 extern double lbl_80564B70;
 typedef union { double d; u32 u[2]; } Cvt802B;
 unsigned short fn_802B0070(int point) {
     /* Append the 3-float point at `point` to the global object lbl_8055F974's
-     * point array (fn_802B127C) and return the new entry's 16-bit index. */
-    return fn_802B127C(lbl_8055F974, point);
+     * point array (appendPointToBuffer) and return the new entry's 16-bit index. */
+    return appendPointToBuffer(lbl_8055F974, point);
 }
 
 #pragma scheduling on

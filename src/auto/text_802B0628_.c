@@ -510,7 +510,7 @@ __declspec(section ".data") extern void *gMaterialEntryList;
 }
 #pragma dont_inline reset
 #pragma optimize_for_size off
-int fn_802B127C(const void *arg0, const Vec3_802B *src) {
+int appendPointToBuffer(const void *arg0, const Vec3_802B *src) {
     volatile int *self = (volatile int *)arg0;
     int next;
     int i;
