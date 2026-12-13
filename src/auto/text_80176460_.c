@@ -1053,16 +1053,16 @@ void fn_801776C4(u32 listener) {
     physicsListenerCount++;
 }
 
-void removePhysicsListener(u32 listener) {
+/* Remove a physics state listener handle from the listener table, compacting the remaining entries; panics if it was never registered. */ void removePhysicsListener(u32 listener) {
     /* Unregister a physics state listener: drop its handle from the registered array and shift the rest down, or abort if it was never registered. */
-    s32 i;
-    u32 *entry = (u32 *)physicsListenerTable;
-    u32 *dest;
-    for (i = 0; i < physicsListenerCount; entry++, i++) {
-        if (listener == *entry) {
+    s32 index;
+    u32 *scan = (u32 *)physicsListenerTable;
+    u32 *slot;
+    for (index = 0; index < physicsListenerCount; scan++, index++) {
+        if (listener == *scan) {
             physicsListenerCount--;
-            dest = (u32 *)physicsListenerTable + i;
-            memmove(dest, dest + 1, (physicsListenerCount - i) * 4);
+            slot = (u32 *)physicsListenerTable + index;
+            memmove(slot, slot + 1, (physicsListenerCount - index) * 4);
             return;
         }
     }
