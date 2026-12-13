@@ -1373,14 +1373,14 @@ void sunIntensityByteSwap(void *self, int params) {
     tmp = data[13]; data[13] = data[14]; data[14] = tmp;
 }
 
-void loadSunFlareIntensity(void *arg0, int arg1) {
+/* SunIntensityTMH load method: take the intensity byte from the source param block's raw value field, normalize to 0..1 at +8, and mark the value loaded for fn_801F3A94. */ void loadSunFlareIntensity(void *self, int source) {
     extern int *getTMHParamValueField(int);
     unsigned char byte;
     float value;
-    byte = (unsigned char)*getTMHParamValueField(arg1);
+    byte = (unsigned char)*getTMHParamValueField(source);
     value = (float)byte;
-    *(unsigned char *)((char *)arg0 + 4) = 1;
-    *(float *)((char *)arg0 + 8) = value / 255.0f;
+    *(unsigned char *)((char *)self + 4) = 1;
+    *(float *)((char *)self + 8) = value / 255.0f;
 }
 
 float fn_801F3A94(void *params) {
