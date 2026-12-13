@@ -1348,14 +1348,17 @@ void startLogoMover(void)
   frame.object.unk44 = 0;
 }
 #pragma pop
-/* Destructor-like helper: reset key fields and optionally free the object. */
+/* Deleting destructor of the UI group object (vtable lbl_803437E0): clears the
+ * active flag at +0x18 and the state bytes at +0x50/+0x5C, puts the group id at
+ * +0x20 and the mode words at +0x24/+0x44 back to their idle values (1/0), then
+ * frees the object through the ring allocator when shouldDelete is set. */
 void* destroyUiGroupObject(void *object, s32 shouldDelete) {
     if (object != 0) {
-        *(unsigned char *)((unsigned char *)object + 0x18) = 0;
+        *(unsigned char *)((unsigned char *)object + 0x18) = 0; /* active flag */
         *(unsigned char *)((unsigned char *)object + 0x50) = 0;
         *(unsigned char *)((unsigned char *)object + 0x5C) = 0;
         *(s32 *)((unsigned char *)object + 0x24) = 1;
-        *(s32 *)((unsigned char *)object + 0x20) = 0;
+        *(s32 *)((unsigned char *)object + 0x20) = 0; /* group id */
         *(unsigned char *)((unsigned char *)object + 0x44) = 0;
         if (shouldDelete > 0) fn_80128668(object);
     }
