@@ -738,15 +738,15 @@ extern "C" void fn_80206C70(void *object) {
 
 #pragma push
 #pragma processor 750
-extern "C" float Sound3D_distanceScale(void* arg0, float arg1) {
+/* Distance-attenuation scale: returns scale / max(scale, |vec| - max(0, 0.75 * vec.z)). */ extern "C" float Sound3D_distanceScale(void* vec, float scale) {
     /* Returns arg1 clamped by (vector magnitude minus max(0, 0.75*z)): computes
      * arg1 / max(arg1, |arg0| - max(0, 0.75 * arg0.z)). */
     float minOffset = lbl_805631FC;
-    float zTerm = lbl_80563204 * *(float*)((char*)arg0 + 8);
+    float zTerm = lbl_80563204 * *(float*)((char*)vec + 8);
     minOffset = (minOffset > zTerm) ? minOffset : zTerm;
-    float dist = PSVECMag(arg0) - minOffset;
-    dist = (dist > arg1) ? dist : arg1;
-    return arg1 / dist;
+    float dist = PSVECMag(vec) - minOffset;
+    dist = (dist > scale) ? dist : scale;
+    return scale / dist;
 }
 #pragma pop
 extern "C" float PSVECDotProduct(const void*, const void*);
