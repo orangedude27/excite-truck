@@ -57,13 +57,15 @@ extern s32 lbl_802ED758[4];
 extern s32 lbl_802ED770[4];
 extern f32 gLayoutRegionTops[][6];
 
+/* Buffered HUD gradient-quad entry (0x18 bytes): left, top, width, height and two
+ * corner colours (top, bottom); replayed by flushQueuedQuads via drawGradientQuad. */
 typedef struct Unk0x18 {
-    f32 unk_0x00;
-    f32 unk_0x04;
-    f32 unk_0x08;
-    f32 unk_0x0C;
-    s32 unk_0x10;
-    s32 unk_0x14;
+    f32 unk_0x00; /* left */
+    f32 unk_0x04; /* top */
+    f32 unk_0x08; /* width */
+    f32 unk_0x0C; /* height */
+    s32 unk_0x10; /* colorTop */
+    s32 unk_0x14; /* colorBottom */
 } Unk0x18;
 extern Unk0x18 gQueuedQuadEntries[0x100];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
