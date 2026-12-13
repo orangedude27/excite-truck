@@ -9429,7 +9429,7 @@ extern "C" s32 fn_8022882C(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void *constructJ2DTextBox(void *textBox, s32 unused, s32 modelView, s32 field244) {
+/* Construct a J2DTextBox widget: base layout, the text-box vtable, model view at 0x268 and state cleared. */ extern "C" void *constructJ2DTextBox(void *textBox, s32 unused, s32 modelView, s32 field244) {
     /* Initialize a J2DTextBox-derived widget with its model view and default state. */
     constructUiWidgetFromLayout();
     *(s32 *)((u8 *)textBox + 0x244) = field244;
