@@ -3,7 +3,7 @@
 
 /* The "IdealLineRes" resource (magic 'ILIN', the "ideal:"/"idealres:" messages)
  * keeps a singly-linked list of typed extension records, first at +0x24.
- * byteSwapIdealResExt endian-swaps one record by type; fn_80138594, fn_80138B1C and
+ * byteSwapIdealResExt endian-swaps one record by type; deformIdealLineExtPoints, fn_80138B1C and
  * fn_80138B4C look records of a given type up in that list. */
 struct IdealResExt {
     unsigned int type;         /* +0x00 enum IdealResExtType */
@@ -553,9 +553,9 @@ void recomputeLineNodeLayout(void *lineObject, int resource) {
 void recomputeLineNodeLayout();
 int deformIdealLineAtPoint(void *, float, float, float);
 void fn_80138958(void *, float *);
-#pragma dont_inline fn_80138594
+#pragma dont_inline deformIdealLineExtPoints
 #pragma dont_inline computeIdealLineWeight
-void fn_80138594(void *object) {
+void deformIdealLineExtPoints(void *object) {
     /* Walk the object's entry list at +0x24; for each type-1 entry, apply its vec3 at +0x8 via fn_80138958. */
     void *entry;
 
@@ -796,7 +796,7 @@ typedef struct IdealResLoadInfo {
 extern void *getResourceData(int, int, unsigned int *, int *, void **, unsigned char *);
 extern void releaseResource(void *);
 extern void fn_801381B4(void *);
-extern void fn_80138594(void *);
+extern void deformIdealLineExtPoints(void *);
 extern int lookupLineInfo(int resourceName);
 extern void Abend_Log(char *, ...);
 extern char lbl_8032BF20[];
@@ -833,7 +833,7 @@ extern char lbl_8032BF70[];
                 if (info.header.ilsegSize == IDEAL_RES_ILSEG_SIZE && info.header.resSize == IDEAL_RES_RES_SIZE) {
                     if (info.swapEndian) {
                         fn_801381B4(res);
-                        fn_80138594(res);
+                        deformIdealLineExtPoints(res);
                     }
                     *(int *)((char *)res + 0x28) = lookupLineInfo(resourceName);
                     accepted = 1;
