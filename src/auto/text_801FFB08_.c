@@ -366,7 +366,7 @@ extern int fn_801E598C(int);
 extern int MRModel_ReleaseModel(int);
 extern int fn_80128668(void *);
 /* Destroys/releases the resources owned by an object and then frees the object itself. */
-void fn_8020095C(int *object) {
+void destroyDriverObject(int *object) {
     if (object != 0) {
         fn_801E323C(object[7]);
         fn_801E323C(object[8]);

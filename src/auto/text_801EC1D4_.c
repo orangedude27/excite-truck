@@ -439,7 +439,7 @@ extern char lbl_8033A300[];
 extern void fn_801EEC68(void *);
 extern void fn_801EFFF8(long);
 extern void destroyXrayContext(long, long);
-extern void fn_8020095C(long);
+extern void destroyDriverObject(long);
 extern void releaseCarResource(long);
 extern long __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448(long, long);
 #pragma dont_inline on
@@ -469,7 +469,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
         MRModel_ReleaseModel(*(long *)((char *)renderObject + 0x178));
         ((void (*)(long))fn_801E323C)(*(long *)((char *)renderObject + 0x17C));
         ((void (*)(long))fn_801E323C)(*(long *)((char *)renderObject + 0x180));
-        fn_8020095C(*(long *)((char *)renderObject + 0x184));
+        destroyDriverObject(*(long *)((char *)renderObject + 0x184));
 
         cursor = renderObject;
         for (index = 0; index < 4; index++) {
