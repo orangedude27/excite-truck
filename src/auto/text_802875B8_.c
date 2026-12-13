@@ -1057,7 +1057,7 @@ unsigned int nextRandom(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_80287E20(void ***arg0, s32 arg1) {
+extern "C" s32 sceneObjectMatchesName(void ***arg0, s32 arg1) {
     /* Look up the stored object and, if present, invoke its virtual method at
      * vtable slot 2 with a 0x40-byte name buffer copied from arg1 (via
      * copyLookupName). Returns the method's result, or 0 if no object is stored. */

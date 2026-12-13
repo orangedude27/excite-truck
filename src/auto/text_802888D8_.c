@@ -410,7 +410,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
     }
 }
 
-extern int fn_80287E20();
+extern int sceneObjectMatchesName();
 extern void getModelEffectVector(float *, void *, int, int);
 extern int lbl_8055C884, lbl_8055C88C;
 extern float f_0_0, lbl_80564278;
@@ -426,7 +426,7 @@ extern float f_0_0, lbl_80564278;
     int trackIndex = 0;
     while (trackIndex < getTrackCount()) {
         void *track = (void *)getNoteTrack(trackIndex);
-        if (fn_80287E20(track, &lbl_8055C884)) {
+        if (sceneObjectMatchesName(track, &lbl_8055C884)) {
             getModelEffectVector(armVec, track, (int)&lbl_8055C884, (int)&lbl_8055C88C);
             out[0] = armVec[0];
             out[1] = armVec[1];
@@ -1321,7 +1321,7 @@ int createRadiatorSmoke(int smokeSlot) {
 #pragma scheduling on
 #pragma pop
 extern int getNoteTrack(int);
-extern int fn_80287E20(void *slot, const char *name);
+extern int sceneObjectMatchesName(void *slot, const char *name);
 extern void *fn_80287E80(int slot, const char *name);
 extern void *operatorNewArray(int, void *, int);
 extern void *constructNewArray(int, void (*)(void), int, int, int);
@@ -1340,7 +1340,7 @@ static inline void *fn_8028A1A4_newArray(int count) {
 #pragma cplusplus on
 typedef struct Vec3 { float x, y, z; } Vec3;
 
-/* One of the track's named scene objects.  fn_80287E20 asks the object in a
+/* One of the track's named scene objects.  sceneObjectMatchesName asks the object in a
  * car-effect slot whether it answers to a name (its second virtual) and
  * fn_80287E80 fetches it through the first; the object also answers for its
  * attributes by name.  The first virtual sits at vtable +0x08, so the two
@@ -1348,7 +1348,7 @@ typedef struct Vec3 { float x, y, z; } Vec3;
 struct SceneObject {
     virtual void v0() = 0; /* +0x08: fn_80287E80's lookup by name */
     virtual void v1() = 0;
-    virtual void v2() = 0; /* +0x10: fn_80287E20's name check */
+    virtual void v2() = 0; /* +0x10: sceneObjectMatchesName's name check */
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual int intAttribute(const char *name) = 0; /* +0x1C */
@@ -1407,7 +1407,7 @@ int buildRadiatorSmokeTracks(int smokeMan) {
     for (i = 0; i < getTrackCount(); i++) {
         cursor = (RadiatorArm *)getNoteTrack(i); /* the i-th car-effect slot */
         track = (RadiatorSmokeTrack *)((char *)*(void **)smokeMan + i * 0x68);
-        if (fn_80287E20(cursor, kNameRadiator)) {
+        if (sceneObjectMatchesName(cursor, kNameRadiator)) {
             radiator = (SceneObject *)fn_80287E80((int)cursor, kNameRadiator);
             track->armCount = radiator->intAttribute(kAttrCount);
             cursor = (RadiatorArm *)track; /* same register: now the arm cursor */

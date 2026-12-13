@@ -23,7 +23,7 @@ extern char lbl_80349338[];
 extern char lbl_8055C998[8], lbl_8055C9A0[4], lbl_8055C9A4[8], lbl_8055C9AC[4];
 extern float lbl_8056451C, lbl_80564520, lbl_80564544;
 extern int queryCarEffectItemValue(int, int, int *);
-extern int fn_80287E20(int, int);
+extern int sceneObjectMatchesName(int, int);
 extern void *fn_80287E80(int, int);
 int getTrackCount(void);
 int releaseTextureRef(int);
@@ -772,7 +772,7 @@ extern "C" void fn_80295CC4(void *self, int a, int b, const Vec80295 *input, int
     float base, sx, sy;
     Props *obj;
     if (queryCarEffectItemValue(a,b,&id)) {
-        if (fn_80287E20(a,b)) {
+        if (sceneObjectMatchesName(a,b)) {
             Vec80295 result;
             unsigned char r,g,bl;
             int t;

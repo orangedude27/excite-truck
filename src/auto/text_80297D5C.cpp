@@ -77,7 +77,7 @@ extern "C" void transformTwoPoints(int, int, void*);
       extern "C" void destroyEffect(void*);
     extern "C" void* destroyBoostFireEffects(void*, int);
     extern "C" int fn_8029C024(int*);
-    extern "C" int fn_80287E20(void *, const char *);
+    extern "C" int sceneObjectMatchesName(void *, const char *);
     extern "C" void* getModelEffectVector(float*, s32, const char*, const char*);
     extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
     extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
@@ -1946,7 +1946,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
 extern "C" int ExhaustTorchMan_init(void *arg0);
 extern "C" void initBackfireTextures(void *);
 extern "C" void *getNoteTrack(int);
-extern "C" int fn_80287E20(void *, const char *);
+extern "C" int sceneObjectMatchesName(void *, const char *);
 extern "C" void *fn_80287E80(void *, const char *);
 extern "C" char attrExhaustTorchSize[];
 #pragma push
@@ -1983,7 +1983,7 @@ extern "C" int ExhaustTorchMan_init(void *torches) {
     while (trackIndex < trackCount) {
         trackObj = getNoteTrack(trackIndex);
         *(float *)((char *)sizeSlot + 0x1C0) = defaultSize;
-        if (fn_80287E20(trackObj, (const char *)&attrEngine) != 0) {
+        if (sceneObjectMatchesName(trackObj, (const char *)&attrEngine) != 0) {
             trackObj = fn_80287E80(trackObj, (const char *)&attrEngine);
             *(float *)((char *)sizeSlot + 0x1C0) = ((EngineObject *)trackObj)->apply(attrExhaustTorchSize, *(float *)((char *)sizeSlot + 0x1C0));
         }
@@ -2909,7 +2909,7 @@ extern "C" void* fn_802988A4(void* arg0) {
         int tSpC;
         int tSp8;
         info = getNoteTrack(i);
-        if (fn_80287E20(info, (const char*)&attrEngine) != 0) {
+        if (sceneObjectMatchesName(info, (const char*)&attrEngine) != 0) {
             float t2C;
             float t30;
             float t34;

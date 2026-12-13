@@ -450,7 +450,7 @@ extern unsigned char particleEffectEntryPool[];
 extern s32 lbl_8055CBE8;
 s32 getTrackCount(void);
 void *getNoteTrack(s32);
-s32 fn_80287E20(void *, s32);
+s32 sceneObjectMatchesName(void *, s32);
 void *fn_80287E80(void *, s32);
 void clearEffectArgs(void *);
 s32 createParticleEffect(void *, void *, void *, f32, f32, f32, f32);
@@ -506,7 +506,7 @@ extern "C" void fn_802A50F8(void) {
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
         *(s32 *)(entry + 0xC0) = 0;
-        if (((s32 (*)(void *, s32))fn_80287E20)(track, (s32)&lbl_8055CBE8)) {
+        if (((s32 (*)(void *, s32))sceneObjectMatchesName)(track, (s32)&lbl_8055CBE8)) {
             section = fn_80287E80(track, (s32)&lbl_8055CBE8);
             *(s32 *)(entry + 0xC0) = 0;
             while (*(s32 *)(entry + 0xC0) < 4) {
