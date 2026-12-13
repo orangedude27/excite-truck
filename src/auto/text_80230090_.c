@@ -404,7 +404,7 @@ void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *out
 #pragma dont_inline reset
 
 /* Configure the 2D UI/camera state for the given display list index. */
-void fn_80230AD8(s32 displayListIndex) {
+void beginUIFrame(s32 displayListIndex) {
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(3);
     DrawList_beginFrame();

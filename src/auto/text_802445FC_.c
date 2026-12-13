@@ -83,7 +83,7 @@ void fn_80244738(void) {
 
     __AXDSPInitCallback_800216B8();
     fn_80230B5C(displayListBuffer);
-    fn_80230AD8(displayListBuffer);
+    beginUIFrame(displayListBuffer);
     drawFullscreenQuad(0xFF000000);
     fn_800216C8();
     fn_80230B38();
