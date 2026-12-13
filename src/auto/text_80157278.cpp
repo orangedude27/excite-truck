@@ -1454,7 +1454,7 @@ found:
     }
 }
 
-extern "C" void* destroyEmbeddedTracker(void* self, s32 shouldDelete) {
+/* Destructor-like cleanup: clear the tracker's u32 fields at +0x8/+0xC/+0x10, then delete the object when shouldDelete > 0. */ extern "C" void* destroyEmbeddedTracker(void* self, s32 shouldDelete) {
     // Destroy/clear an embedded object: zero its pointer/count fields, then optionally free it.
     if (self != 0) {
         if (self != 0) {
