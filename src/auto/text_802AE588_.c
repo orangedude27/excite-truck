@@ -157,7 +157,7 @@ extern void releaseSwlMapTextureSlots(void);
 extern void clearEntryList(void);
 extern void freeSkagbagTables(void);
 extern void releaseMatMapLayerTextures(void);
-extern void fn_802BE840(void);
+extern void freeAllFanGridCells(void);
 extern void fn_802C10B8(void);
 extern int KERNEL_GetTimeMs();
 extern void fn_802BEB70(void);
@@ -355,7 +355,7 @@ void runUIFallbackCleanup(void) {
     clearEntryList();
     freeSkagbagTables();
     releaseMatMapLayerTextures();
-    fn_802BE840();
+    freeAllFanGridCells();
     ((void (*)(void))fn_802AE644)();
     gActiveMaterialSet = 0;
 }
