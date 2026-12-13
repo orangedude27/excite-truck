@@ -234,7 +234,7 @@ int fn_801D5A68(void *);
 #pragma push
 #pragma scheduling invalid_target
 /* Applies a state change to a registered handle and, when requested and active, updates its position. */
-void applyActionSequenceState(int handle, int state, int updatePosition, float *position) {
+/* Apply a state change to a registered action sequence and, when requested and it has rumble, update the effect position. */ void applyActionSequenceState(int handle, int state, int updatePosition, float *position) {
     fn_801D597C((void *)handle, state);
     if (updatePosition != 0 && fn_801D5A68((void *)handle) != 0) {
         fn_801D5454((void *)handle, (void *)position);
