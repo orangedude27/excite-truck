@@ -72,12 +72,12 @@ void *fn_802B1CE0(void *this_, int deletingFlag) {
     return this_;
 }
 
-int registerTextureSlotByName(int handle) {
-    // If the handle is non-null and the NAND subsystem is available, close it via the texture manager; otherwise return an error.
+int registerTextureSlotByName(int textureName) {
+    /* Register the named texture when the name resolves to a resource entry (fn_8012C33C takes its path in r3, so the name rides along); otherwise return -2. */
     int isValid = 0;
 
-    if (handle != 0 && fn_8012C33C() != 0) isValid = 1;
-    if (isValid != 0) return RegisterTextureByName(handle, 0);
+    if (textureName != 0 && fn_8012C33C() != 0) isValid = 1;
+    if (isValid != 0) return RegisterTextureByName(textureName, 0);
     return -2;
 }
 
