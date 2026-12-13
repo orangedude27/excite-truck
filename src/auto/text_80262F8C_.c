@@ -409,7 +409,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern s32 RjoySetRumbleLevel(s32, f32, f32);
 /* Destroys this object: installs its vtable, releases the owned resource at +0x18,
  * clears it, and optionally deletes the object; returns this. */
-void *destroyBaseMenuWidget(void *this, s32 deleting) {
+/* Full deleting destructor of the base menu widget: re-install the base vtable, release and clear the owned font block at +0x18, optionally free the object, and return it (the duplicated null check mirrors the target's two branches). */ void *destroyBaseMenuWidget(void *this, s32 deleting) {
     if (this != 0) {
         if (this != 0) {
             *(const u8 **)this = baseMenuWidgetVtable;
