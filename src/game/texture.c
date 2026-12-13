@@ -1772,7 +1772,9 @@ extern double lbl_80564F38;
 void fn_802CC518(int arg0, float arg1) {
     lbl_8055FCC4 = (2.0f * arg1) / (float)arg0;
 }
-/* Clamp a texture slot's keep-alive weight (+0x38) to a scaled minimum; ignore invalid indices, a disabled texture system, or unused slots. */
+/* Clamp a texture slot's keep-alive weight (+0x38) to at most
+   scale * texelScale * max(1.0f, minWeight); ignore invalid indices, a disabled
+   texture system, or unused slots. */
 void clampTextureSlotWeight(int textureIndex, float minWeight, float scale) {
     #pragma scheduling invalid_target
     int slotOffset;
