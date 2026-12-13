@@ -17,7 +17,7 @@ unsigned char setViewRangeEnabled(int);
 void initAnimBufferPool(void);
 
 /* View scale range state block: +0 start (f32), +4 end (f32), +8 steps/rate (f32), +0xC scroll enabled (u8). */
-extern unsigned char lbl_804C1328[];
+extern unsigned char gViewScaleRange[];
 void setViewScaleRange(float, float, float);
 #pragma dont_inline on
 /* Select a video mode: cache its id, copy the mode's width/height/pixel format into the screen globals and its scanline stride into gFrameBufferStride, then set the default viewport to 640x480. */ void selectVideoMode(int modeId) {
@@ -108,43 +108,43 @@ void setViewScaleRange(float startValue, float endValue, float steps) {
     /* Stores the view scale range (start, end, steps) and starts interpolating from start to end over that many steps when range scrolling is enabled, otherwise snapping straight to end. */
     float delta;
     double stepsDouble;
-    *(float *)lbl_804C1328 = startValue;
-    *(float *)(lbl_804C1328 + 4) = endValue;
-    *(float *)(lbl_804C1328 + 8) = steps;
-    if (lbl_804C1328[0xC] != 0) {
+    *(float *)gViewScaleRange = startValue;
+    *(float *)(gViewScaleRange + 4) = endValue;
+    *(float *)(gViewScaleRange + 8) = steps;
+    if (gViewScaleRange[0xC] != 0) {
         stepsDouble = steps;
         delta = stepsDouble;
     } else {
         delta = lbl_80564ED8;
     }
-    SetupFloatInterpolation(*(float *)lbl_804C1328, *(float *)(lbl_804C1328 + 4), delta);
+    SetupFloatInterpolation(*(float *)gViewScaleRange, *(float *)(gViewScaleRange + 4), delta);
 #undef SetupFloatInterpolation
 }
 
 /* Gets the stored view scale range values (start, end, rate). */
 void fn_802C2BB8(float *outStart, float *outEnd, float *outRate) {
     if (outStart != 0) {
-        *outStart = *(float *)lbl_804C1328;
+        *outStart = *(float *)gViewScaleRange;
     }
     if (outEnd != 0) {
-        *outEnd = *(float *)(lbl_804C1328 + 4);
+        *outEnd = *(float *)(gViewScaleRange + 4);
     }
     if (outRate != 0) {
-        *outRate = *(float *)(lbl_804C1328 + 8);
+        *outRate = *(float *)(gViewScaleRange + 8);
     }
 }
 
 /* Sets the stored view-range enabled flag and reapplies the current range values, returning the previous flag. */
 unsigned char setViewRangeEnabled(int enableFlag) {
-    unsigned char previousFlag = lbl_804C1328[0xC];
+    unsigned char previousFlag = gViewScaleRange[0xC];
     float zValue;
-    lbl_804C1328[0xC] = enableFlag;
+    gViewScaleRange[0xC] = enableFlag;
     if ((enableFlag & 0xFF) != 0) {
-        zValue = *(float *)(lbl_804C1328 + 8);
+        zValue = *(float *)(gViewScaleRange + 8);
     } else {
         zValue = lbl_80564ED8;
     }
-    setupViewRangeInterpolation(*(float *)lbl_804C1328, *(float *)(lbl_804C1328 + 4), zValue);
+    setupViewRangeInterpolation(*(float *)gViewScaleRange, *(float *)(gViewScaleRange + 4), zValue);
     return previousFlag;
 }
 
