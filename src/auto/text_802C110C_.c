@@ -68,7 +68,7 @@ struct TreeHitRecord {
 };                     /* 0x48 */
 
 #pragma scheduling invalid_target
-void *findTreeClass(int treeIndex) {
+/* Finds the TreeClass whose [firstTree, lastTree] range contains a tree index; panics if no class covers it. */ void *findTreeClass(int index) {
     /* Look up the tree class (0x60-byte TreeClass in gTreeClasses) whose
        [firstTree, lastTree] range contains treeIndex. Panics if none matches. */
 #define treeClassTable gTreeClasses
@@ -78,12 +78,12 @@ void *findTreeClass(int treeIndex) {
     char *entry = treeClassTable;
     int count = treeClassCount;
     for (; count > 0; --count, entry += 0x60) {
-        if (treeIndex < *(int *)entry)
+        if (index < *(int *)entry)
             continue;
-        if (treeIndex <= *(int *)(entry + 4))
+        if (index <= *(int *)(entry + 4))
             return entry;
     }
-    ((int (*)(const char *, ...))Panic)(sTreeClassNotFoundFmt, treeIndex);
+    ((int (*)(const char *, ...))Panic)(sTreeClassNotFoundFmt, index);
     return 0;
 #undef treeClassTable
 #undef treeClassCount
