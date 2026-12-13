@@ -3093,22 +3093,20 @@ extern void applyMorphGroupWeight(void *, float);
 extern void setMorphAudioWeight(int, float);
 /* Restores an audio/parameter binding to its saved base value if the slot is active,
  * not already applied, and has a value to restore. */
-void restoreWorldMorphAse(void *arg0) {
-#define ApplyGroupWeight applyMorphGroupWeight
-#define SetAudioParam setMorphAudioWeight
-    void *targetGroup;
+void restoreWorldMorphAse(struct WorldMorphAse *element) {
+    /* If the element's state is nonzero and its delay is 0, restore its saved base
+     * value to its morph group or audio parameter, then mark it idle (state 1). */
+    void *group;
     float baseValue;
-    if (*(int *)((char *)arg0 + 0x28) != 0) {
-        if (*(int *)((char *)arg0 + 0x10) == 0) {
-            targetGroup = *(void **)((char *)arg0 + 4);
-            baseValue = *(float *)((char *)arg0 + 0x14);
-            if (targetGroup != 0) ApplyGroupWeight(targetGroup, baseValue);
-            else SetAudioParam(*(int *)((char *)arg0 + 8), baseValue);
+    if (element->state != 0) {
+        if (element->delay == 0) {
+            group = element->morphGroup;
+            baseValue = element->baseValue;
+            if (group != 0) applyMorphGroupWeight(group, baseValue);
+            else setMorphAudioWeight(element->audioParam, baseValue);
         }
-        *(int *)((char *)arg0 + 0x28) = 1;
+        element->state = 1;
     }
-#undef ApplyGroupWeight
-#undef SetAudioParam
 }
 
 #pragma cplusplus on
