@@ -26,7 +26,7 @@ struct Dummy_801E2100 {
 };
 #pragma cplusplus off
 extern void *lbl_8055EA40;
-extern void *lbl_8055EA3C;
+extern void *primaryCollisionGroup;
 extern char lbl_8055EA38;
 extern f32 lbl_80562CD8;
 extern f32 lbl_80562CDC;
@@ -141,8 +141,8 @@ void *fn_801A4548(void *);
 extern void *lbl_80339890[];
 void fn_801E2188(void) {
     /* Static initializer: load the "track.sol" collision-group resource and cache
-     * the resulting pointer as the primary collision group in lbl_8055EA3C. */
-    lbl_8055EA3C = fn_801A4548(&lbl_80339890[0]);
+     * the resulting pointer as the primary collision group in primaryCollisionGroup. */
+    primaryCollisionGroup = fn_801A4548(&lbl_80339890[0]);
 }
 
 void fn_801E21B4(void *collisionGroup) {
@@ -158,7 +158,7 @@ void fn_801E21B4(void *collisionGroup) {
  * collision system as initialized. */
 void fn_801E21BC(void) {
 #define gCollisionGroupsReady lbl_8055EA38
-#define gPrimaryCollisionGroup lbl_8055EA3C
+#define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup lbl_8055EA40
 #define CollisionGroup_prepare fn_801A47FC
 #define CollisionSystem_commit buildObstacleParamRegistry
@@ -186,9 +186,9 @@ void fn_801E21BC(void) {
 /* Clears collision-group readiness and tears down both active collision groups (vtable slot at +0x14), then clears their pointers. */
 void fn_801E222C(void) {
     lbl_8055EA38 = 0;
-    if (lbl_8055EA3C != 0) {
-        ((void (*)(void))(*(void **)((char *)lbl_8055EA3C + 0x14)))();
-        lbl_8055EA3C = 0;
+    if (primaryCollisionGroup != 0) {
+        ((void (*)(void))(*(void **)((char *)primaryCollisionGroup + 0x14)))();
+        primaryCollisionGroup = 0;
     }
     if (lbl_8055EA40 != 0) {
         ((void (*)(void))(*(void **)((char *)lbl_8055EA40 + 0x14)))();
@@ -198,7 +198,7 @@ void fn_801E222C(void) {
 
 /* Enables every solid in both active collision groups by marking each entry active. */
 void fn_801E2294(void) {
-#define gPrimaryCollisionGroup lbl_8055EA3C
+#define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup lbl_8055EA40
 #define CollisionGroup_enableAll fn_801A47C8
     if (gPrimaryCollisionGroup != 0)
@@ -210,7 +210,7 @@ void fn_801E2294(void) {
 #undef CollisionGroup_enableAll
 }
 
-/* Descends one quadtree (lbl_8055EA3C / lbl_8055EA40) towards p's x/z cell and
+/* Descends one quadtree (primaryCollisionGroup / lbl_8055EA40) towards p's x/z cell and
    tests p against every enabled entry of each node on the way down. */
 static inline void QueryTree(void *g, void *p, f32 scale) {
     if (g != 0) {
@@ -324,7 +324,7 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
                     node = *(void ***)((char *)node + 4);
                 }
             }
-            item = lbl_8055EA3C;
+            item = primaryCollisionGroup;
             if (item) {
                 minX = -0x2625A00;
                 maxX = 0x2625A00;
@@ -523,7 +523,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
         dirX = normal[0];
         dirY = normal[1];
         dirZ = normal[2];
-        meshLists[0] = lbl_8055EA3C;
+        meshLists[0] = primaryCollisionGroup;
         meshLists[1] = lbl_8055EA40;
         rangeScale = lbl_80562CD8;
         queryStorage.position.x = posX;
@@ -591,7 +591,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
                 }
             }
         }
-        objLists[0] = lbl_8055EA3C;
+        objLists[0] = primaryCollisionGroup;
         objLists[1] = lbl_8055EA40;
         for (meshIndex = 0; meshIndex != 2; meshIndex++) {
             if (objLists[meshIndex]) {
