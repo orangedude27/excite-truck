@@ -1048,8 +1048,24 @@ extern "C" int playNextDashSound(void);
 /* If the current subtask exists and reports completion (f10), clear the active flag
    (triggering playNextDashSound once on the transition) and report that it is done. */
 extern "C" s32 checkContestSubTaskFinished(void) {
+    /* If the active challenge sub-task exists and reports completion (virtual slot
+       0x30), play the next dash sound once (while flag lbl_8055E2DD is clear),
+       clear that flag and report it is done; otherwise report 0. */
+    struct ChallengeSubTask {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual void v8();
+        virtual void v9();
+        virtual s32 isFinished();  /* vtable slot 0x30: challenge complete */
+    };
     if (sCurrentContestEntry != 0 &&
-        ((Dummy_801638A0 *)sCurrentContestEntry)->f10() != 0) {
+        ((ChallengeSubTask *)sCurrentContestEntry)->isFinished() != 0) {
         if (lbl_8055E2DD == 0) {
             playNextDashSound();
         }
