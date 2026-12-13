@@ -276,7 +276,7 @@ loop_test:
 #pragma scheduling on
 extern char lbl_803315E8[];
 extern s32 releaseMixerVolumeHandle(s32 *);
-void fn_801766C4(void) {
+void stopPhysicsModule(void) {
     /* Pump the physics/scene state machine until it reaches state 8, then release sPhysicsMixerHandle. */
     s32 i = 0;
     sPhysicsState = 7;
