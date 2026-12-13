@@ -980,15 +980,15 @@ fetch:
 }
 extern void resetActionSequence();
 /* Calls resetActionSequence for each element in the global list at actionSequenceList. */
-int resetAllActionSequences(void *alarm) {
-    int offset;
-    int index;
-    offset = 0;
-    index = 0;
-    while (index < actionSequenceList[1]) {
-        resetActionSequence(*(int *)((char *)actionSequenceList[0] + offset));
-        offset += 4;
-        index += 1;
+/* Reset every action sequence in the global list (actionSequenceList), the reset-side twin of updateAllActionSequences. */ int resetAllActionSequences(void *alarm) {
+    int byteOffset;
+    int sequenceIndex;
+    byteOffset = 0;
+    sequenceIndex = 0;
+    while (sequenceIndex < actionSequenceList[1]) {
+        resetActionSequence(*(int *)((char *)actionSequenceList[0] + byteOffset));
+        byteOffset += 4;
+        sequenceIndex += 1;
     }
 }
 
