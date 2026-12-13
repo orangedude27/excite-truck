@@ -834,7 +834,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     float mass = lbl_80561D68;
     float f30 = lbl_80561CB8;
     float f29 = lbl_80561D6C;
-    float f28 = 0.5f / f29;
+    float f28 = lbl_80561CDC / f29;
     void *handle;
     float *v;
     PushNode *node;
