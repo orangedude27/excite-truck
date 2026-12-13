@@ -143,7 +143,7 @@ s32 fn_802A9FB0(void *args) {
 /* Reset the trail-state block (0xDC..0xE8) of a per-object effect entry: clear
  * the active byte at 0xDC, zero the amount at 0xE0, seed the phase at 0xE4 with
  * 0.5, and set the color word at 0xE8 to -1. */
-void fn_802AA0C8(void *entry) {
+void resetEffectTrailState(void *entry) {
     extern float sFloatZero;
     extern float lbl_805649F4;
     float initialPhase;
@@ -944,7 +944,7 @@ void initCarEffectEntries(void) {
         char *entry = (char *)gCarEffectEntries + offset;
         *(int *)(entry + 0x104) = index;
         clearEffectEntryState(entry);
-        fn_802AA0C8(entry);
+        resetEffectTrailState(entry);
         fn_802AA0EC(entry);
         index++;
         offset += 0x108;
