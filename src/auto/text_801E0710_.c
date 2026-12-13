@@ -519,15 +519,16 @@ f32 fn_801E0FA4(f32 *lhs, f32 *rhs) {
     return xProduct + yProduct;
 }
 #pragma pop
-/* Initializes the embedded array at +0x7C: points it at inline storage,
- * clears the count, sets capacity to 0x64, and constructs 0x64 0x1C-byte elements. */
-void *constructBoostAreaList(void *array) {
-    void *storage = (u8 *)array + 0xC;
-    ((s32 *)array)[2] = 0x64;
-    ((void **)array)[0] = storage;
-    ((s32 *)array)[1] = 0;
-    fn_8002F53C(storage, NWC24Data_Init_801E1028, releaseBoostAreaRecord, 0x1C, 0x64);
-    return array;
+/* Default-construct BoostMan's boost-area list (+0x7C): its inline storage of
+ * 100 Rec_801E0890 slots (right after the three list words) becomes the data
+ * pointer, the count starts at 0 and the capacity is 100. */
+void *constructBoostAreaList(void *list) {
+    void *slots = (u8 *)list + 0xC;
+    ((s32 *)list)[2] = 0x64;
+    ((void **)list)[0] = slots;
+    ((s32 *)list)[1] = 0;
+    fn_8002F53C(slots, NWC24Data_Init_801E1028, releaseBoostAreaRecord, 0x1C, 0x64);
+    return list;
 }
 
 void NWC24Data_Init_801E1028(void *data) {
