@@ -3,7 +3,7 @@
 // Symbol guide (the project cannot rename game symbols yet): loadRaceEvents
 // (loadRaceEventTable), freeRaceEventConfig (fn_80007F04), initRaceEvents (fn_80007F40),
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
-// (fn_80007FF0), getEventId (findEventIdByName), fn_800080D8,
+// (fn_80007FF0), getEventId (findEventIdByName), getRaceEventCount,
 // findRaceEventIndex, fn_80008158,
 // getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
 // clearContestRef (fn_8000822C), initContestRef (fn_8000824C).
@@ -188,7 +188,7 @@ const char* fn_80007FF0(u32 eventType) {
 }
 #pragma scheduling on
 /* Returns the number of populated race-event entries in the global event table. */
-u32 fn_800080D8(void) {
+u32 getRaceEventCount(void) {
     return gRaceEvents.count;
 }
 
@@ -205,7 +205,7 @@ body:
     }
     i++;
 compare:
-    if (i < (s32)fn_800080D8()) {
+    if (i < (s32)getRaceEventCount()) {
         goto body;
     }
     return -1;
