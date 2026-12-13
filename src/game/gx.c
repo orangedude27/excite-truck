@@ -1406,13 +1406,13 @@ void gxSetViewportRect(int viewportX, int viewportY, int viewportWidth, int view
 #pragma pop
 
 #pragma scheduling on
-void HomeMenu_setFade(int arg0, signed char arg1) {
+/* Set the home menu's screen fade: store the enable flag at gGxParams+0x2C/+0x2D and the ARGB color converted to RGBA bytes at +0x2E..+0x31. */ void HomeMenu_setFade(int argbColor, signed char fadeEnabled) {
     typedef struct { unsigned char r, g, b, a; } Color4;
     extern unsigned char gGxParams[];
     Color4 c;
-    gGxParams[0x2d] = arg1;
+    gGxParams[0x2d] = fadeEnabled;
     gGxParams[0x2c] = 1;
-    c = ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)arg0);
+    c = ((Color4 (*)(unsigned int))gxArgbToRgba)((unsigned int)argbColor);
     gGxParams[0x31] = c.a;
     gGxParams[0x2e] = c.r;
     gGxParams[0x2f] = c.g;
