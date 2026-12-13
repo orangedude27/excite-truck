@@ -140,7 +140,7 @@ extern "C" void removeNodeToFreeList(void *, void *);
 extern "C" void destroyMountRequest(void *);
 extern "C" s32 inUseListHead(void *);
 extern "C" void releaseStreamObject(s32);
-extern "C" void fn_8012D8A8(s32);
+extern "C" void destroyResourceHandle(s32);
 extern "C" void *setHeapPendingSize(u32);
 extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *memset(void *, s32, u32);
@@ -2271,7 +2271,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
 }
 
 /* Destroys the resource/object handle: refreshes and tears down its state, frees its data buffer, clears state, resets parser linkage, and releases the handle. */
-extern "C" void fn_8012D8A8(s32 arg0) {
+extern "C" void destroyResourceHandle(s32 arg0) {
     if (arg0 != 0) {
         pumpResourceSetLoad(arg0);
         fn_8012D1A8(arg0);
@@ -2954,7 +2954,7 @@ extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
 /* Tear down the resource handle at +0x4C and clear the node's handle/state fields. */
 extern "C" void destroyMountRequest(void *node) {
     releaseStreamObject(*(s32 *)((u8 *)node + 0x4C));
-    fn_8012D8A8(*(s32 *)((u8 *)node + 0x4C));
+    destroyResourceHandle(*(s32 *)((u8 *)node + 0x4C));
     *(s32 *)((u8 *)node + 0x4C) = 0;
     *((u8 *)node + 0xC) = 0;
 }

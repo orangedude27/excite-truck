@@ -30,7 +30,7 @@ extern void *gCarStreamRecords[];
 extern float lbl_80498E18[3];
 extern s32 gCarStreamRecordCount;
 extern s32 getLoadState(s32);
-extern void fn_8012D8A8(s32);
+extern void destroyResourceHandle(s32);
 extern int __cntlzw(unsigned int);
 extern void Abend_Panic(const char *, ...);
 extern void *memmove(void *, const void *, unsigned long);
@@ -44,7 +44,7 @@ static inline void removeDeadEntry(void) {
             void **slot = &gCarStreamRecords[index];
             void *obj = *slot;
             if (obj) {
-                fn_8012D8A8(*(s32 *)((u8 *)obj + 0x20));
+                destroyResourceHandle(*(s32 *)((u8 *)obj + 0x20));
                 ((s32 (*)(void *))fn_80128668)(obj);
             }
             gCarStreamRecordCount--;
@@ -1404,7 +1404,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
     extern void *gCarStreamRecords[]; extern s32 gCarStreamRecordCount;
     extern void fn_80255B5C(void *);
     extern void releaseTextureRef(s32);
-    extern s32 getLoadState(s32); extern void fn_8012D8A8(s32);
+    extern s32 getLoadState(s32); extern void destroyResourceHandle(s32);
     extern int __cntlzw(unsigned int);
     extern void *memmove(void *, const void *, unsigned long);
     extern void Abend_Panic(const char *, ...);
@@ -1426,7 +1426,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
                     void **slot = &gCarStreamRecords[index];
                     obj = *slot;
                     if (obj) {
-                        fn_8012D8A8(*(s32 *)((u8 *)obj + 0x20));
+                        destroyResourceHandle(*(s32 *)((u8 *)obj + 0x20));
                         ((s32 (*)(void *))fn_80128668)(obj);
                     }
                     gCarStreamRecordCount--;
@@ -1451,7 +1451,7 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
                     void **slot2 = &gCarStreamRecords[index2];
                     obj2 = *slot2;
                     if (obj2) {
-                        fn_8012D8A8(*(s32 *)((u8 *)obj2 + 0x20));
+                        destroyResourceHandle(*(s32 *)((u8 *)obj2 + 0x20));
                         ((s32 (*)(void *))fn_80128668)(obj2);
                     }
                     gCarStreamRecordCount--;
