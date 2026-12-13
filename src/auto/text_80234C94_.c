@@ -732,7 +732,7 @@ extern void *operatorNewArray(int, void *, int);
 extern char sDynoTexVtable[];
 extern int sDynoTexTag;
 /* Initializes an object with vtable sDynoTexVtable: stores the element count, allocates an array of arg1 entries (0x2C bytes each, tagged "dynotex"), and sets the initial size/state/flag fields. */
-void *fn_80236008(void *arg0, int arg1, int arg2) {
+void *constructDynoTexPool(void *arg0, int arg1, int arg2) {
     *(int *)((char *)arg0 + 8) = arg1;
     *(void **)arg0 = sDynoTexVtable;
     *(void **)((char *)arg0 + 4) = operatorNewArray(arg1 * 0x2C, &sDynoTexTag, arg2);

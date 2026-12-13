@@ -1882,7 +1882,7 @@ extern "C" void formatGroupedInt(char *, int, const char *);
 extern "C" void *__AXGetStackHead(void);
 extern "C" void *operatorNew(int, const char *);
 extern "C" char lbl_8055C818[8], lbl_8055C820[];
-extern "C" void fn_80236008(void *, int, int);
+extern "C" void constructDynoTexPool(void *, int, int);
 extern "C" int Difficulty_ReadBool(void *, int, int);
 extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
     struct Item { void **vtable; };
@@ -2262,7 +2262,7 @@ extern "C" int fn_802812B4(int *arg0, void *arg1, int *arg2, void *arg3) {
 
     int limit = ((int (*)(void *))item->vtable[6])(item);
     if (limit >= 5) limit = 5;
-    fn_80236008((void *)(sp + 0xD8), limit,
+    constructDynoTexPool((void *)(sp + 0xD8), limit,
         Difficulty_ReadBool(p26 + 0x658, ((int (*)(void *))item->vtable[5])(item), -1));
     selectedIndex = *arg0;
     int state = -1;

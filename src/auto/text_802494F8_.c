@@ -174,7 +174,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 setIntOption(s32, s32, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern void fn_8022D7C4(void *, unsigned int);
-    extern void fn_80236008(void *, s32, s32);
+    extern void constructDynoTexPool(void *, s32, s32);
     extern void addDynoTexEntry(void *, s32, s32);
     extern void fn_80236914(void);
     extern int filterExciteContestSoundEntry(int *);
@@ -397,7 +397,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     p = soundEntryTable;
     {
         u8 *arch = archiveBuf;
-        fn_80236008(arch, *(s32 *)((char *)p + 4), 0);
+        constructDynoTexPool(arch, *(s32 *)((char *)p + 4), 0);
         *(void **)arch = lbl_80343C30;
         *(s32 *)(arch + 0x2C) = 0;
         *(void **)(arch + 0x18) = &lbl_80343C30[3];
@@ -1490,7 +1490,7 @@ done:
 #pragma opt_common_subs off
 /* Build a sound-archive search result: set up its vtable, match array (capacity 10) and name pool, record every entry whose name equals searchName, then clear the current-selection fields. */ void *initSoundSearchResult(void *result, const char *searchName, void *entryTable) {
     extern char lbl_80343B70[];
-    void fn_80236008(void *, s32, s32);
+    void constructDynoTexPool(void *, s32, s32);
     void addDynoTexEntry(void *, s32, s32);
     s32 fn_8024B178(s32);
     char *entry;
@@ -1503,7 +1503,7 @@ done:
     *(void **)((char *)result + 0x18) = (char *)result + 0x24;
     *(s32 *)((char *)result + 0x20) = 10;
     *(s32 *)((char *)result + 0x1C) = 0;
-    fn_80236008((char *)result + 0x4C, 10, 0);
+    constructDynoTexPool((char *)result + 0x4C, 10, 0);
     index = 0;
     byteOffset = 0;
     while (index < *(s32 *)((char *)entryTable + 4)) {
