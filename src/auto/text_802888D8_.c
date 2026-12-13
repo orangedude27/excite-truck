@@ -106,7 +106,7 @@ extern void updateCarSmokeEffects(void **, int);
     registerCarCallback(updateCarSmokeEffects);
 }
 
-void shutdownSmokeSystems(void) {
+/* Destroy the four global smoke/effect subsystem managers (radiator, misc, exhaust, engine) and clear their pointers. */ void shutdownSmokeSystems(void) {
     /* Destroy the global smoke/effect subsystem managers and clear their pointers. */
     destroySmokeEffectObject((void *)sRadiatorSmokeMgr, 1);
     sRadiatorSmokeMgr = 0;
