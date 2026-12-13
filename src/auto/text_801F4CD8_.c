@@ -1305,7 +1305,7 @@ check:
 }
 #pragma pop
 
-void fn_801F6B98(void *container) {
+void drawClothGroupEntries(void *container) {
     /* Draw each active cloth entry in the container's 0x48-byte entry array. */
     void *entry;
     int i;
@@ -1623,10 +1623,10 @@ void fn_801F73E0(void) {
     simulateClothGroup(gUniformClothGroup);
 }
 
-extern void fn_801F6B98(void *);
+extern void drawClothGroupEntries(void *);
 /* Draw the active entries of the global uniform cloth group (gUniformClothGroup)
- * via fn_801F6B98; fn_801F73E0 is its simulation twin. */
-void fn_801F73E8(void) { fn_801F6B98(gUniformClothGroup); }
+ * via drawClothGroupEntries; fn_801F73E0 is its simulation twin. */
+void fn_801F73E8(void) { drawClothGroupEntries(gUniformClothGroup); }
 
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
