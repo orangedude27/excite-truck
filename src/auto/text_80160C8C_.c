@@ -3651,7 +3651,7 @@ int fn_80165848(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags)
 #pragma dont_inline off
 
 #pragma cplusplus on
-extern "C" int fn_80165894(s32 unused0, s32 unused1, float *outValue, s32 index) {
+extern "C" int getChallengeSlotValue(s32 unused0, s32 unused1, float *outValue, s32 index) {
     /* If the slot at index is active, writes a default value and dispatches to
      * a cached object's virtual method (slot 12). Always returns 0. */
 #define cacheSlotActive gCarTable
