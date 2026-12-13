@@ -1369,7 +1369,7 @@ s32 fn_80169928(s32 x, s32 y, s32 xSize, s32 ySize) {
 extern s32 lbl_8055A198;
 extern s32 lbl_8055A1A0;
 /* Returns 1 if the given name matches "star" or "coin", 0 otherwise. */
-s32 fn_80169978(s32 unused, s32 name) {
+s32 isStarOrCoinName(s32 unused, s32 name) {
     s32 matches = 0;
     if (fn_8002B1D8(name, &lbl_8055A198, 4) == 0 || fn_8002B1D8(name, &lbl_8055A1A0, 4) == 0) {
         matches = 1;
