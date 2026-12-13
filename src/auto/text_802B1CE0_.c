@@ -112,7 +112,7 @@ int fn_802B1DA0(void *model) {
 #undef TAG_NDL2
 }
 
-extern void *lbl_8055F9BC;
+extern void *gMaterialNodePool;
 extern struct Unk802B2C98 gMaterialSetRegistry;
 void releaseItemResource(void **);
 void destroyMaterialPool(void **);
@@ -188,7 +188,7 @@ extern "C" char fn_802B1E28(void)
     while (i < pool->capacity);
     pool->used = 0;
   }
-  lbl_8055F9BC = pool;
+  gMaterialNodePool = pool;
 }
 
 #pragma cplusplus reset
@@ -245,7 +245,7 @@ void destroyMaterialRegistry(void) {
     int setIndex;
     void *registry;
 
-    destroyMaterialPool(&lbl_8055F9BC);
+    destroyMaterialPool(&gMaterialNodePool);
     registry = &gMaterialSetRegistry;
     setIndex = 0;
     setOffset = 0;
@@ -1371,10 +1371,10 @@ void *getSkagbagFieldData(void *container, int slot, int index) {
 #pragma opt_propagation off
 void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
     extern int lbl_8055F9B8;
-    extern void *lbl_8055F9BC;
+    extern void *gMaterialNodePool;
     /* Append a {value,x,y,z,weight} record to a per-object queue: take a 0x14-byte
      * slot from the tail block, linking in a fresh block from the global node pool
-     * (lbl_8055F9BC) when the tail is full; bump lbl_8055F9B8 if no block is free. */
+     * (gMaterialNodePool) when the tail is full; bump lbl_8055F9B8 if no block is free. */
     typedef struct Entry {
         short value; unsigned short padding; float x; float y; float z; float weight;
     } Entry;
@@ -1385,7 +1385,7 @@ void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
     typedef struct Pool { void *buffer; Node *nodes; volatile int used; int capacity; } Pool;
     Queue *queue = (Queue *)queueArg;
     Node *tail = queue->tail;
-    Pool *pool = (Pool *)lbl_8055F9BC;
+    Pool *pool = (Pool *)gMaterialNodePool;
     Entry *record = 0;
     int slotIndex; char *blockData; Node *node;
     if (tail == 0 || tail->count + 1 > tail->capacity) {
@@ -1462,7 +1462,7 @@ typedef struct Unk802B2C98 {
 extern Unk802B2C98 gMaterialSetRegistry;
 
 extern int lbl_8055F9B8;
-extern void *lbl_8055F9BC;
+extern void *gMaterialNodePool;
 
 #pragma push
 #pragma cplusplus on
@@ -1544,7 +1544,7 @@ void fn_802B2D24(void *arg0) {
     int innerIndex;
     while (i < ((int *)arg0)[1]) {
         void *cur = *(void **)((char *)*(void **)arg0 + index);
-        ((int *)lbl_8055F9BC)[2] = 0;
+        ((int *)gMaterialNodePool)[2] = 0;
         j = 0;
         innerIndex = 0;
         while (j < ((int *)cur)[0x103]) {
