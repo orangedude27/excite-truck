@@ -155,7 +155,7 @@ extern char *constructUiAnimeNode(void);
 #undef sUiAnimeHead
 }
 extern void destroyUiAnimeNode(void *);
-void fn_80236848(void) {
+void removeUiAnimeTailNode(void) {
     QueueNode_80236848 *end = (QueueNode_80236848 *)lbl_8055F0C0;
     QueueNode_80236848 *node = (QueueNode_80236848 *)lbl_8055F0BC;
 

@@ -549,7 +549,7 @@ extern void fn_80236900(void);
 extern void fn_802368D0(void);
 extern void exitUiGroup(void *);
 extern void fn_80217478(void *);
-extern void fn_80236848(void);
+extern void removeUiAnimeTailNode(void);
 extern void fn_80236600(void);
 extern f32 lbl_80563484, lbl_80563488;
 extern f32 s_floatEpsilon;
@@ -658,7 +658,7 @@ s32 fn_802168F0(void *arg0) {
         UiGroup_PointerMove(prev, sPointerScreenX, sPointerScreenY);
         if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(sPrimaryUiGroup);
     }
-    fn_80236848();
+    removeUiAnimeTailNode();
     if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80236600();
     return lbl_8055EF74;
 }
