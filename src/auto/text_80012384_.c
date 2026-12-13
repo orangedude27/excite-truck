@@ -46,10 +46,10 @@ extern void fn_80128668(void *);
 }
 #pragma push
 #pragma processor 750
-void drawScreenFade(float arg0) {
+/* Draw a screen-filling fade quad: set the fade blend, clamp 255*opacity into an alpha byte and cover the screen with it, then restore the normal draw mode. */ void drawScreenFade(float opacity) {
     int color;
     fn_802C92D0();
-    color = ((int)(lbl_80560348 * arg0) > 0) ? (int)(lbl_80560348 * arg0) : 0;
+    color = ((int)(lbl_80560348 * opacity) > 0) ? (int)(lbl_80560348 * opacity) : 0;
     color = (color >= 0xff ? 0xff : color);
     drawSolidScreenQuad(-0x14, -0x14, screenWidthPx + 0x14, screenHeightPx + 0x14, color << 24);
     fn_802C92D8();
