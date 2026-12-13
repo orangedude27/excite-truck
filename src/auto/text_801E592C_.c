@@ -17,19 +17,19 @@ typedef struct { s32 pad; s32 v[9]; } Words9;
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma scheduling invalid_target
-s32 *findMRBNGroup(void) {
+/* Return the first 'MRBN'-tagged group of the model instance passed implicitly in r3, or NULL if none. */ s32 *findMRBNGroup(void) {
     s32 i;
     s32 count;
-    void *tableBase;
-    s32 *entry;
+    void *groupList;
+    s32 *group;
 
     /* Find the first table entry whose tag dword is 'MRBN' (0x4D52424E). */
-    tableBase = mrModelGetInstanceGroupList();
-    count = *(s32 *)((s8 *)tableBase + 0x10);
+    groupList = mrModelGetInstanceGroupList();
+    count = *(s32 *)((s8 *)groupList + 0x10);
     for (i = 0; i < count; i++) {
-        entry = ((s32 ***)tableBase)[5][i];
-        if ((u32)(entry[0] + 0xB2AE0000U) == 0x424EU) {
-            return entry;
+        group = ((s32 ***)groupList)[5][i];
+        if ((u32)(group[0] + 0xB2AE0000U) == 0x424EU) {
+            return group;
         }
     }
     return NULL;
