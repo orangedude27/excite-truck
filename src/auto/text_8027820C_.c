@@ -323,11 +323,16 @@ void fn_8027847C(void *arg0) {
 #pragma pop
 
 #pragma pop
-/* Copies a movie name into the pending buffer, or reports if recording is active. */
+/* Queue a captured scripted movie for playback: refuse while keyframe recording is
+ * still active, otherwise copy the movie name into the pending buffer (0x100 bytes)
+ * and raise the play-pending flag. */
 void queueMoviePlayback(char *name) {
+#define sRecording   lbl_8055F5B8 /* 1 while keyframes are being captured */
+#define sPlayPending moviePlayPending /* a movie is queued to play back */
+#define sPlayingBack lbl_8055F5BA /* 1 while the captured movie plays */
     int remaining;
     char *dst;
-    if ((unsigned char)lbl_8055F5B8 != 0) {
+    if ((unsigned char)sRecording != 0) {
         Abend_Log(strCantMakeMovieWhileRecording);
         return;
     }
@@ -339,8 +344,11 @@ void queueMoviePlayback(char *name) {
         dst[-1] = '\0';
         break;
     }
-    moviePlayPending = 1;
-    lbl_8055F5BA = 0;
+    sPlayPending = 1;
+    sPlayingBack = 0;
+#undef sRecording
+#undef sPlayPending
+#undef sPlayingBack
 }
 #pragma opt_propagation reset
 extern char moviePlayPending;
