@@ -112,7 +112,6 @@ struct TreeHitRecord {
     cachedNode[1] = 0;
 }
 #pragma scheduling invalid_target
-/* Return the next tree hit record slot, initializing it before use. */
 void *allocTreeHitRecord(void) {
     /* Take the next of the 8 queued tree-hit records (0x48 bytes each): recycle
      * the hit still queued in that slot, advance the ring index and return the
