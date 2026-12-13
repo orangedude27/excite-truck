@@ -483,24 +483,25 @@ enum {
 };
 
 #pragma scheduling on
-/* Handle input for this object: id 0x125 sets flag at +0x28 when +0x29 is set
- * and the flag is clear, id 0x127 clears it when set; returns 0. */
-s32 optionItemOnKey(void *obj, s32 inputId) {
-    if (*((u8 *)obj + 0x29) == 0) goto done;
-    if (inputId == 0x126) goto done;
-    if (inputId < 0x126) {
-        if (inputId < 0x125) goto done;
+/* Options-menu item key handler: while the item is active (+0x29), LEFT sets the
+ * option flag (+0x28) to 1 when it is clear and RIGHT clears it when set; UP and
+ * all other keys are ignored. Always returns 0. */
+s32 optionItemOnKey(void *item, s32 key) {
+    if (*((u8 *)item + 0x29) == 0) goto done;
+    if (key == MENU_KEY_UP) goto done;
+    if (key < MENU_KEY_UP) {
+        if (key < MENU_KEY_LEFT) goto done;
         goto set_flag;
     }
-    if (inputId < 0x128) goto clear_flag;
+    if (key < MENU_KEY_DOWN) goto clear_flag;
     goto done;
 set_flag:
-    if (*((u8 *)obj + 0x28) != 0) goto done;
-    *((u8 *)obj + 0x28) = 1;
+    if (*((u8 *)item + 0x28) != 0) goto done;
+    *((u8 *)item + 0x28) = 1;
     goto done;
 clear_flag:
-    if (*((u8 *)obj + 0x28) == 0) goto done;
-    *((u8 *)obj + 0x28) = 0;
+    if (*((u8 *)item + 0x28) == 0) goto done;
+    *((u8 *)item + 0x28) = 0;
 done:
     return 0;
 }
