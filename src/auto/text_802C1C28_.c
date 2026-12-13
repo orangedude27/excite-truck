@@ -215,7 +215,7 @@ void addDropModelToTreeClass();
 void fn_802C206C(int userData) { addDropModelToTreeClass(userData - 4); }
 
 /* Returns a handle for the given resource path if valid and initialized, or -2 on failure. */
-int getTextureSlotForPath(void *path) {
+/* Returns the texture slot handle for the named resource path when the path resolves to a registered entry (fn_8012C33C takes its path in r3), otherwise -2. */ int getTextureSlotForPath(void *path) {
     int valid = 0;
     if (path != 0 && fn_8012C33C() != 0) valid = 1;
     if (valid != 0) return RegisterTextureByName((int)path, 0);
