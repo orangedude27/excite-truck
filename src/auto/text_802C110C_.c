@@ -558,7 +558,7 @@ void updateTreeHits(void) {
 }
 #pragma pop
 /* Empty no-op reset hook: invoked by tree-hit init (initTreeHit) and by the
- * per-frame shutdown pass (fn_801E8CE4), but currently has no behaviour. */
+ * per-frame shutdown pass (resetFrameSubsystems), but currently has no behaviour. */
 void fn_802C1A08(void) {}
 
 /* ---- treehit: the trees the trucks drive into ------------------------------

@@ -413,7 +413,7 @@ extern void fn_801EAB90(long, void *);
 extern long getRealCarRecordCount(void);
 extern void fn_801EA9DC(long, void *);
 extern void *getSceneState(void);
-extern void fn_801E8CE4(void);
+extern void resetFrameSubsystems(void);
 extern void updateWind(void);
 #pragma processor 750
 #pragma paired_single off
@@ -469,7 +469,7 @@ void updateFrameData(void) {
     }
     if (lbl_8055EB0C != *(long *)((char *)lbl_8055EB04 + 0x398)) {
         lbl_8055EB0C = *(long *)((char *)lbl_8055EB04 + 0x398);
-        fn_801E8CE4();
+        resetFrameSubsystems();
     }
     for (i = 0; i < lbl_8055EB38; i++)
         fn_801EAB90(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
@@ -929,7 +929,7 @@ void registerWorldObject(long element) {
 
 extern void *lbl_8055EB24;
 /* Register the per-frame shutdown/reset hook (a void(void) function pointer)
-   called by fn_801E8CE4; clearShutdownHook clears it. */
+   called by resetFrameSubsystems; clearShutdownHook clears it. */
 void fn_801E8818(void* hook) {
     lbl_8055EB24 = hook;
 }
@@ -1199,7 +1199,7 @@ void fn_801E8CB8(float *outDir, float *outMagnitude) {
 #pragma scheduling off
 /* Run per-frame shutdown/reset steps for several subsystems and clear related
  * state. */
-void fn_801E8CE4(void) {
+void resetFrameSubsystems(void) {
     fn_80297984(); fn_802889F0();
     if (lbl_8055EB24 != 0) ((void (*)(void))lbl_8055EB24)();
     fn_80287914(); activateStageAnimations(); fn_802C1A08();
