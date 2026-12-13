@@ -456,7 +456,7 @@ void fn_8022DD9C(void *gauge, int *valuePtrOut, int *typeOut) {
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling invalid_target
-void snapGaugeValueDown(void *gauge) {
+/* Round a float gauge value down to a multiple of its step, clamped to the gauge minimum. */ void snapGaugeValueDown(void *gauge) {
     /* Snap a float gauge's value down to a multiple of its step (rounding via
      * 0.5), then clamp it so it does not fall below the gauge's minimum at +0x0C. */
     float *value = *(float **)((char *)gauge + 0x18);
