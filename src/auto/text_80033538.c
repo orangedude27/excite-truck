@@ -310,11 +310,12 @@ void axSetVoiceAdpcmLoop(void *paramBlock, void *loopState) {
     OSRestoreInterrupts(state);
 }
 
-/* Set the AX voice LPF state (on/yn1) and flag LPF sync. */
-void axSetVoiceLpfCoefs(void *vpb, short on, short yn1) {
+/* Set the AX voice's LPF coefficients (a0, b0 at +0x200/+0x202 of the parameter
+ * block) and flag them for re-sync; interrupts are off because the DSP reads it. */
+void axSetVoiceLpfCoefs(void *vpb, short a0, short b0) {
     int state = OSDisableInterrupts();
-    *(short *)((char *)vpb + 0x200) = on;
-    *(short *)((char *)vpb + 0x202) = yn1;
+    *(short *)((char *)vpb + 0x200) = a0;
+    *(short *)((char *)vpb + 0x202) = b0;
     *(unsigned int *)((char *)vpb + 0x1C) |= 0x00200000;
     OSRestoreInterrupts(state);
 }
