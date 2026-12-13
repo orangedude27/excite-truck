@@ -844,7 +844,7 @@ void fn_8024778C(void) {
     }
     var_r31 = 0;
     do {
-        if (fn_8027B94C(var_r31) == 0) {
+        if (isCurrentPlayerGroupListValid(var_r31) == 0) {
             hideActiveWindowGroup(var_r31 + 0xB);
         }
         var_r31 += 1;

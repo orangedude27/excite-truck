@@ -67,7 +67,7 @@ extern int stricmp(const char *, const char *);
 extern char lbl_8055C794[8];
 void fn_8027DE68(void);
 extern void *constructChassisList(int);
-extern void fn_8027B94C(void);
+extern void isCurrentPlayerGroupListValid(void);
 #pragma scheduling invalid_target
 void fn_8027D264(void) {
     /* Tear down the array at gEventPathGroups: 4 player blocks of 0x3B10 bytes each, run through the per-block deleting destructor destroyPlayerGroup (MSL runtime array_delete). */
@@ -687,9 +687,9 @@ extern "C" void *createRecordCollection(int arg0)
 }
 
 void fn_8027DE68(void) {
-    /* Alias that forwards to fn_8027B94C: validates every entry of the current
+    /* Alias that forwards to isCurrentPlayerGroupListValid: validates every entry of the current
      * player's primary group list (the group index is passed through in r3). */
-    fn_8027B94C();
+    isCurrentPlayerGroupListValid();
 }
 
 void fn_8027DE6C(void) {
