@@ -2857,7 +2857,7 @@ extern "C" s32 probeSdCard(s32);
 
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_8031C2B8[];
+extern "C" u8 huffmanLengthMasks[];
 extern "C" u32 bitMasks[];
 
 extern "C" s32 VFiPFSD_readSectors(void *, s32, s32, s32, s32 *);

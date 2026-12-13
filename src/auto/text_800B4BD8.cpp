@@ -13999,7 +13999,7 @@ extern "C" s32 fn_800BA160(s32 handle) {
 }
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_8031C2B8[];
+extern "C" u8 huffmanLengthMasks[];
 extern "C" u32 bitMasks[];
 /* Validate the handle, destination buffer and output pointer, then read
  * `count` sectors of the device's sector size starting at `lba` into `addr`
@@ -17126,7 +17126,7 @@ s32 decodeHuffmanSymbol(s32 codeBits, s32 maxNodes, s32 *nodeTables) {
         if (branch & 0x8000) {
             return branch & 0x7FFF;
         }
-        branchMask = *(u32 *)(lbl_8031C2B8 + ((branch * 4) & 0x3C));
+        branchMask = *(u32 *)(huffmanLengthMasks + ((branch * 4) & 0x3C));
         nodeIndex = (u32)(branch >> 8);
         bitShift -= branch & 0xF;
     }
