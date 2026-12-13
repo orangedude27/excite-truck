@@ -15,8 +15,8 @@ extern s32 sArtSetHolderDtorVtable[];
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma scheduling invalid_target
-/* Initializes global UI color/state values and registers the associated global object. */
-/* Startup ctor: seeds the four HUD colors, zeroes the art-set holder's slot, and registers that global object for deletion at exit. */ void initHudStaticState(void) {
+/* Startup ctor: seeds the four HUD colors, zeroes the art-set holder's slot, and registers that global object for deletion at exit. */
+void initHudStaticState(void) {
     /* HUD module static constructor (.ctors): register the static-destructor
        record, seed the HUD row/marker colors, clear the global picture
        object's art-set handle and register that object for shutdown cleanup. */
