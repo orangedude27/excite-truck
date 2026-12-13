@@ -156,7 +156,7 @@ extern void destroyMaterialRegistry(void);
 extern void fn_802C2874(void);
 extern void clearEntryList(void);
 extern void freeSkagbagTables(void);
-extern void fn_802BBCC4(void);
+extern void releaseMatMapLayerTextures(void);
 extern void fn_802BE840(void);
 extern void fn_802C10B8(void);
 extern int KERNEL_GetTimeMs();
@@ -354,7 +354,7 @@ void runUIFallbackCleanup(void) {
     fn_802C2874();
     clearEntryList();
     freeSkagbagTables();
-    fn_802BBCC4();
+    releaseMatMapLayerTextures();
     fn_802BE840();
     ((void (*)(void))fn_802AE644)();
     gActiveMaterialSet = 0;
