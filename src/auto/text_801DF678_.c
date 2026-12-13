@@ -147,7 +147,7 @@ extern "C" int isNearlyZero(float);
 extern "C" void *GetRacerCount(void);
 extern "C" void fn_8014C72C(void *, void *);
 extern "C" float fn_8014C8F8(float, float, float);
-extern "C" float fn_80176A2C(void);
+extern "C" float getGlobalTimeScale(void);
 extern "C" float getGameTimeSeconds(void);
 extern "C" float fn_801429D0(float, float);
 extern "C" int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
@@ -230,7 +230,7 @@ extern "C" int fn_801DF93C(int arg0)
   entry = mgr + (subject * 0x1C);
   (*((Pane **) (mgr + 0xE4)))->update();
   opacity = fn_8014C8F8(*((float *) (entry + 4)), lbl_80562C1C, lbl_80562C20);
-  f27 = lbl_8055AE40 / fn_80176A2C();
+  f27 = lbl_8055AE40 / getGlobalTimeScale();
   f30 = f27 / lbl_80562C24;
   now = getGameTimeSeconds();
   f31 = fn_801429D0(lbl_80562C1C, f27 - (now - (*((float *) (entry + 8)))));
@@ -265,7 +265,7 @@ extern "C" int fn_801DF93C(int arg0)
     }
     if (isNearlyZero(f31) != 0)
     {
-      rem = fn_801DFE94((lbl_80562C2C * getGameTimeSeconds()) * fn_80176A2C(), lbl_80562C20);
+      rem = fn_801DFE94((lbl_80562C2C * getGameTimeSeconds()) * getGlobalTimeScale(), lbl_80562C20);
       if (rem < lbl_80562C30)
       {
         v = fn_8014C8B4(lbl_80562C1C, lbl_80562C30, lbl_80562C1C, lbl_80562C20, rem);
@@ -300,7 +300,7 @@ extern "C" int fn_801DF93C(int arg0)
   }
   if ((isNearlyZero(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))
   {
-    t = lbl_8055AE40 / fn_80176A2C();
+    t = lbl_8055AE40 / getGlobalTimeScale();
     interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), lbl_80562C1C, lbl_80562C20, f31);
     ease = smoothStepSigned(interp);
     obj5 = (*((Pane **) (mgr + 0xE4)))->find(base + 0xE4);

@@ -797,7 +797,7 @@ int fn_801787B4(void *arg0)
     extern int checkScriptedMovieGate(void);
     extern int fn_802787FC(void);
     extern int getGameFlowState(void);
-    extern float fn_80176A2C(void);
+    extern float getGlobalTimeScale(void);
     extern void KERNEL_WaitMilliseconds(int);
     extern void Abend_Log(const char *, ...);
     extern int fn_80265D64(void);
@@ -837,7 +837,7 @@ int fn_801787B4(void *arg0)
     }
     if (getGameFlowState() == 2) {
         float limit;
-        f31 = fn_80176A2C();
+        f31 = getGlobalTimeScale();
         now = KERNEL_GetTimeUs();
         delta = (s32)(now - *(s64 *)(p + 6));
         delta = delta > 0 ? delta : 0;

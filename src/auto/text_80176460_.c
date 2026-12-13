@@ -145,7 +145,7 @@ typedef struct FadeState {
 #define FADE_TO_VOLUME  lbl_80561B44 /* 255.0f: divides a fade level into a mixer volume */
 #define sFaderVolume    sPhysicsMixerHandle /* mixer volume handle the fader drives (allocMixerVolumeHandle/setSoundGroupVolume) */
 extern void *getGameFlowState(void);
-extern f32 fn_80176A2C(void);
+extern f32 getGlobalTimeScale(void);
 extern f32 lbl_80561B44;
 extern void setSoundGroupVolume(s32, f32);
 extern s32 HomeMenu_isActive(void);
@@ -542,7 +542,7 @@ void startSceneChangeFadeOut(void) {
         } else if ((u8)sPhysicsFlag == 0) {
             s32 n, cur, step, frame, last;
             if ((s32)getGameFlowState() == 2) {
-                speed = fn_80176A2C();
+                speed = getGlobalTimeScale();
             } else {
                 speed = lbl_80561B1C; /* 1.0: no time scaling outside gameplay */
             }
@@ -623,7 +623,7 @@ s32 stepFaderAndApplyVolume(void) {
             /* Physics not up yet: ramp by frames, scaled by the game's time scale. */
             s32 n, cur, step, frame, last;
             if ((s32)getGameFlowState() == 2) {
-                speed = fn_80176A2C();
+                speed = getGlobalTimeScale();
             } else {
                 speed = TIME_SCALE_NONE;
             }
@@ -713,13 +713,13 @@ void* getGameFlowState(void) {
 }
 #pragma dont_inline reset
 
-/* Sets the global time-scale factor read by fn_80176A2C (default 3.0f), used to scale timer deltas. */
+/* Sets the global time-scale factor read by getGlobalTimeScale (default 3.0f), used to scale timer deltas. */
 void fn_80176A24(f32 scale) {
     lbl_8055A2F4 = scale;
 }
 
-extern f32 fn_80176A2C(void);
-f32 fn_80176A2C(void) {
+extern f32 getGlobalTimeScale(void);
+f32 getGlobalTimeScale(void) {
     #define sTimeScale lbl_8055A2F4
     return sTimeScale;
     #undef sTimeScale

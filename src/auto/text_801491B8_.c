@@ -1047,7 +1047,7 @@ f32 fn_8014AD6C(void *object) {
 }
 
 extern s32 getGameFlowState(void);
-extern f32 fn_80176A2C(void);
+extern f32 getGlobalTimeScale(void);
 extern f32 lbl_8056164C;
 extern f32 sTimerStep;
 extern void fn_8001DFF0(void);
@@ -1059,7 +1059,7 @@ void fn_8014AD74(void *obj) {
     f32 step;
     s32 state = getGameFlowState() - 2;
     if (((u32)__cntlzw((u32)state) >> 5) != 0) {
-        step = fn_80176A2C();
+        step = getGlobalTimeScale();
     } else {
         step = lbl_8056164C;
     }
@@ -1167,13 +1167,13 @@ u8 fn_8014AEE8(void *object) {
     return ((u8 *)object)[4];
 }
 
-/* If active, advance the timer at offset 0xC by sTimerStep scaled by fn_80176A2C() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
+/* If active, advance the timer at offset 0xC by sTimerStep scaled by getGlobalTimeScale() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
 void advanceActiveTimer(void *object) {
     f32 deltaScale;
     if (*((u8 *)object + 4) != 0) {
         s32 state = getGameFlowState() - 2;
         if (((u32)__cntlzw((u32)state) >> 5) != 0) {
-            deltaScale = fn_80176A2C();
+            deltaScale = getGlobalTimeScale();
         } else {
             deltaScale = lbl_8056164C;
         }
@@ -1629,7 +1629,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     p8 = *(u8 **)(p8 + 0x1254);
     if (p8 != 0) {
         f25 = getGameTimeSeconds();
-        f24 = (getGameFlowState() == 2) ? fn_80176A2C() : lbl_8056164C;
+        f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : lbl_8056164C;
         f25 = (f25 - fn_8014C838(p8)) * f24;
         f27 = fn_8014C8B4(lbl_8056163C, lbl_80561684, lbl_80561648, lbl_8056164C, f25);
         f30 = fn_8014C8B4(lbl_80561684, lbl_8056165C, lbl_80561648, lbl_8056164C, f25);
@@ -6767,7 +6767,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
 extern unsigned long lbl_80559E94;
 extern unsigned long lbl_80559E9C;
 extern s32 getGameFlowState(void);
-extern f32 fn_80176A2C(void);
+extern f32 getGlobalTimeScale(void);
 extern f32 lbl_8056164C;
 extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
