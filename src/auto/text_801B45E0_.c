@@ -72,7 +72,7 @@ struct ReplaySoundObject {
 #pragma cplusplus off
 #pragma push
 #pragma small_data off
-extern char lbl_80435C70[];
+extern char replayCommandBlock[];
 #pragma pop
 extern char lbl_80335E48[];
 extern int gFrameCount;
@@ -86,7 +86,7 @@ extern char *lbl_8055E6DC;
 #define gReplayRate        lbl_8055E6D4
 #define gReplayParsedData  lbl_8055E6DC
 #define gCurrentTick       gFrameCount
-/* The replay command block at lbl_80435C70: two header words at +0x200/+0x204
+/* The replay command block at replayCommandBlock: two header words at +0x200/+0x204
  * and, from +0x208, the 16 command handlers indexed by the opcode byte. */
 #define REPLAY_CMD_HANDLERS 0x208
 extern void __AXDSPInitCallback_801769E0(void);
@@ -557,7 +557,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
 
                 if (opcode >= 0x10)
                     break;
-                handlerSlot = (char *)lbl_80435C70 + ((opcode * 4) & 0x3FC);
+                handlerSlot = (char *)replayCommandBlock + ((opcode * 4) & 0x3FC);
                 handler = *(int (**)(unsigned char *, int))((char *)handlerSlot + REPLAY_CMD_HANDLERS);
                 if (handler == 0)
                     break;
@@ -586,13 +586,13 @@ extern int memset(void *, int, unsigned int);
 extern int lbl_8055E6D4;
 #pragma push
 #pragma small_data off
-/* Reset replay state: clear the 16-entry command callback table (lbl_80435C70+0x208) and its two header words, drop the replay packet queue and mode flag, and restore the default replay rate. */
+/* Reset replay state: clear the 16-entry command callback table (replayCommandBlock+0x208) and its two header words, drop the replay packet queue and mode flag, and restore the default replay rate. */
 void fn_801B5274(void) {
     #pragma scheduling invalid_target
     int tableBytes = 0x40;
-    memset((char *)&lbl_80435C70 + 0x208, 0, tableBytes);
-    *(int *)((char *)&lbl_80435C70 + 0x200) = 0;
-    *(int *)((char *)&lbl_80435C70 + 0x204) = 0;
+    memset((char *)&replayCommandBlock + 0x208, 0, tableBytes);
+    *(int *)((char *)&replayCommandBlock + 0x200) = 0;
+    *(int *)((char *)&replayCommandBlock + 0x204) = 0;
     lbl_8055E6D8 = 0;
     lbl_8055E6D0 = 0;
     lbl_8055E6D4 = 3;
@@ -655,7 +655,7 @@ void fn_801B5360(void) {
 #pragma scheduling invalid_target
 void fn_801B5364(int eventCode, int handler) {
     /* Register a replay-event handler pointer in slot eventCode (0-15) of the dispatch table. */
-    *(int *)((char *)lbl_80435C70 + 0x208 + eventCode * 4) = handler;
+    *(int *)((char *)replayCommandBlock + 0x208 + eventCode * 4) = handler;
 }
 #pragma push
 #pragma scheduling invalid_target
@@ -664,10 +664,10 @@ void uninstallReplayEventHandler(int handler) {
     unsigned int *entry;
     int i;
 
-    entry = (unsigned int *)lbl_80435C70;
+    entry = (unsigned int *)replayCommandBlock;
     for (i = 0; i < 16; i++) {
         if ((unsigned int)entry[0x82] == (unsigned int)handler) {
-            *(unsigned int *)((char *)lbl_80435C70 + 0x208 + i * 4) = 0;
+            *(unsigned int *)((char *)replayCommandBlock + 0x208 + i * 4) = 0;
             return;
         }
         entry++;
