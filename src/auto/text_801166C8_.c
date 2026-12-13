@@ -1664,7 +1664,7 @@ typedef struct Bink {
 } Bink;
 
 extern s32 binkChangePause(void*, s32);
-extern s32 fn_8011BFFC(s32, s32, s32, s32, s32);
+extern s32 binkUnregisterTickListeners(s32, s32, s32, s32, s32);
 extern void fn_8011BC48();
 void fn_80118DC0(Bink *bink) {
     s32 offset;
@@ -1684,7 +1684,7 @@ void fn_80118DC0(Bink *bink) {
         tick = 0;
     /* Unlink both tick nodes; bit 1 is set when the shared tick, having no
      * listener left, cancelled its alarm and freed itself. */
-    status = fn_8011BFFC(zero, localNode, tick, (s32)&bink->tickNode, 1);
+    status = binkUnregisterTickListeners(zero, localNode, tick, (s32)&bink->tickNode, 1);
     switch (status) {
     case 2:
         goto status2;
@@ -3920,7 +3920,7 @@ void binkTickFree(s32);
     }
     return removed;
 }
-s32 fn_8011BFFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 binkUnregisterTickListeners(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     /* Combines two unregisterTickListener results into a 2-bit status: bit 0 from
        (arg0, arg1, arg4) and bit 1 from (arg2, arg3, arg4). */
     s32 temp = unregisterTickListener(arg2, arg3, arg4) << 1;
