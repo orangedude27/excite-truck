@@ -151,7 +151,7 @@ extern void shutdownTreeSystem(void);
 extern void fn_802B9D08(void);
 extern void resetTreeShadowListCommitFlag(void);
 extern void shutdownUMat(void);
-extern void fn_802C217C(void);
+extern void releaseRoadOpacityTexture(void);
 extern void destroyMaterialRegistry(void);
 extern void fn_802C2874(void);
 extern void clearEntryList(void);
@@ -349,7 +349,7 @@ void runUIFallbackCleanup(void) {
     fn_802B9D08();
     resetTreeShadowListCommitFlag();
     shutdownUMat();
-    fn_802C217C();
+    releaseRoadOpacityTexture();
     destroyMaterialRegistry();
     fn_802C2874();
     clearEntryList();

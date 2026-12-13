@@ -262,7 +262,7 @@ void fn_802C2138(void) {
 
 void fn_802B52B4(void *);
 #pragma dont_inline on
-void fn_802C217C(void) {
+void releaseRoadOpacityTexture(void) {
     /* RealName: ReleaseRoadOpacity - release the road opacity texture handle and
      * free the texture descriptor object, clearing the descriptor global. */
     fn_802C20DC((int *)&gRoadOpacityTexHandle);
