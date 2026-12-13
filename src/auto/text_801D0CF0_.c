@@ -112,7 +112,7 @@ extern "C" void exitAllManagers(void) {
         obj->m2();
     }
 }
-extern "C" void notifyCallbackObjects(void) {
+/* Per-frame hook from updateSoundAndEffects: run each registered manager's vtable+0x10 notify virtual. */ extern "C" void notifyCallbackObjects(void) {
     class Dummy_801D0F38 {
     public:
         virtual void m0();
