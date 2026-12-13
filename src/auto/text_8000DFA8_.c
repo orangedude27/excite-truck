@@ -68,7 +68,7 @@ typedef struct Unk0x18 {
 extern Unk0x18 lbl_8034F6B0[0x100];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
 extern void beginQuadDrawBatch(void);
-extern void fn_80010B7C(void);
+extern void restoreNormalRenderMode(void);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_80234AEC(void);
@@ -1110,7 +1110,7 @@ f32 metricToScale(s32 value)
     sp1C = color;
     beginQuadDrawBatch();
     drawGradientQuad(left, top, width, height, color, color);
-    fn_80010B7C();
+    restoreNormalRenderMode();
 }
 
 extern void fillVertex(void *, s32, f32, f32, f32, f32, f32);
@@ -1152,7 +1152,7 @@ void beginQuadDrawBatch(void) {
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the
  * normal GX render mode after a batched quad flush (flushQueuedQuads). */
-void fn_80010B7C(void) {
+void restoreNormalRenderMode(void) {
     DrawList_RestoreNormalMode();
 }
 
@@ -1202,7 +1202,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
             quad++;
             quadIndex++;
         }
-        fn_80010B7C();
+        restoreNormalRenderMode();
         lbl_8055D4A8 = 0;
     }
 }
