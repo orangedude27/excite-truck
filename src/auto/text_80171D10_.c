@@ -514,7 +514,7 @@ float fn_801725C8(float arg0) {
 }
 
 /* Allocate and initialize a 0x12C-byte object with vtable, runtime value, and owner pointer. */
-void *createCarRecordSubtask(void *owner) {
+/* Allocate a 0x12C-byte car-record subtask from the "subtaskmgr" ring: install the vtable, cache the real car record count at +0x124 and the owner pointer at +0x128; returns NULL on failure. */ void *createCarRecordSubtask(void *owner) {
     extern void *operatorNew(unsigned int, void *);
     extern char sSubtaskMgrStrings[];
     extern char sCarRecordSubtaskVtable[];
