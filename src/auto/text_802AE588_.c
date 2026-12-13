@@ -143,7 +143,7 @@ void fn_802AE5E0(int arg0) {
 extern void releaseBufferPointer(void *);
 extern void setDrawListColor(int);
 extern void setLightAmbientColor(int);
-extern void fn_802C10C4(void);
+extern void releaseSkyModelHandle(void);
 extern char isSoftWaterMapPresent(void);
 extern void shutdownWaterSystem(void);
 extern void destroyBoatModels(void);
@@ -341,7 +341,7 @@ void fn_802AE7C0(void) {
 /* Run the shutdown/cleanup sequence for the UI/view subsystems and clear their global state. */
 void runUIFallbackCleanup(void) {
     gWaterLayerMode = (void *)-1;
-    fn_802C10C4();
+    releaseSkyModelHandle();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)
         shutdownWaterSystem();
     destroyBoatModels();
