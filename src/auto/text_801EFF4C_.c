@@ -65,7 +65,7 @@ void createWheelObject(int arg0, int arg1, int arg2) {
     }
 }
 /* WheelInstance deleting destructor: unregister the wheel and free the object
- * via the destructor with doDelete = 1 (see fn_801F0000 for the keep-allocated form). */
+ * via the destructor with doDelete = 1 (see destroyWheelInstanceKeepAllocated for the keep-allocated form). */
 void fn_801EFFF8(int wheel) {
     destroyWheelInstance(wheel, 1);
 }
@@ -77,7 +77,7 @@ int fn_801F0DC0(int, int, int, int);
 float GetPlayerSpeed(int);
 float DrawList_squaredDistanceToCamera(int);
 extern int lbl_8055B0B8;
-void fn_801F0000(int wheel) {
+void destroyWheelInstanceKeepAllocated(int wheel) {
 #define KEEP_ALLOCATED -1
     /* Unregister a WheelInstance via its destructor while keeping the object allocated (doDelete = -1 is not > 0). */
     destroyWheelInstance(wheel, KEEP_ALLOCATED);

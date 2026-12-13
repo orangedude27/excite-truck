@@ -402,7 +402,7 @@ copy_done:
 }
 #pragma pop
 extern "C" void MRModel_ReleaseModel(s32);
-extern "C" void fn_801F0000(s32);
+extern "C" void destroyWheelInstanceKeepAllocated(s32);
 extern "C" void fn_80253C48(void *);
 extern "C" void resetUiCarObject(void *);
 #pragma dont_inline on
@@ -412,8 +412,8 @@ extern "C" void destroyUiCarObject(void *object) {
         *(u8 *)object = 0;
         MRModel_ReleaseModel(*(s32 *)((u8 *)object + 0x10));
         MRModel_ReleaseModel(*(s32 *)((u8 *)object + 0x14));
-        fn_801F0000(*(s32 *)((u8 *)object + 0x18));
-        fn_801F0000(*(s32 *)((u8 *)object + 0x1C));
+        destroyWheelInstanceKeepAllocated(*(s32 *)((u8 *)object + 0x18));
+        destroyWheelInstanceKeepAllocated(*(s32 *)((u8 *)object + 0x1C));
         fn_80253C48(object);
         resetUiCarObject(object);
     }
