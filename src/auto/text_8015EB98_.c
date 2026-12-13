@@ -11,7 +11,7 @@ extern int lbl_8055E288;
 // Global constructor for callback/list object bonusListenerList: initializes lbl_8055E280,
 // sets sentinel lbl_8055E288, sets up inline storage {data,count,capacity}, and registers
 // destructor destroyBonusListenerList via __register_global_object.
-void initializeBonusListenerList(void) {
+/* Global ctor: links a static dtor record, stamps sentinel 0x7F000000, sets bonusListenerList to {inline items,count=0,capacity=8} and registers its destructor */ void initializeBonusListenerList(void) {
     fn_8000D838(&lbl_8055E280);
     lbl_8055E288 = 0x7F000000;
     *(void **)&bonusListenerList = (char *)&bonusListenerList + 12;
