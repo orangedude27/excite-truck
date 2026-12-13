@@ -143,7 +143,7 @@ void fn_801659C8(int subObject) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 /* Returns the product of the object's float value and its associated count. */
-float fn_801659D0(int obj) {
+float computeContestTotalTime(int obj) {
     float value;
     value = getPathProgress(obj);
     return value * (float)fn_800081F0(obj);
@@ -568,7 +568,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   int i;
   float value;
   int notDefault;
-  lbl_8055E324 = fn_801659D0((int) config);
+  lbl_8055E324 = computeContestTotalTime((int) config);
   loadOrbitTuning();
   obj = *((void **) (((char *) getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC())) + 0x20));
   value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&gTuningParams)) + 0xC)));
