@@ -103,7 +103,7 @@ void initClothSystems(void) {
     gNonUniformFabricDrawEntry = 0;
 }
 
-void destroyClothSystems(void) {
+/* Tears down the cloth subsystem: frees the fabric, non-uniform and uniform cloth groups and clears their global pointers and draw-entry state. */ void destroyClothSystems(void) {
     /* Destroy the cloth subsystem pools/buffers and clear their global pointers/state. */
     releaseFabricGroup(gFabricGroup, 1);
     gFabricGroup = 0;
