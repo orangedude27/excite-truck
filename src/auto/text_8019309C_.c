@@ -2877,7 +2877,7 @@ extern int considerDriverTargetCandidate(void *, void *);
 extern int considerMovingTruckTarget(void *, void *);
 extern int fn_80197FE4(void *, void *);
 extern int readProxPairDelta(void *, int, float *);
-extern int fn_801377EC(void *, int, float *);
+extern int readProxPairSpeedDelta(void *, int, float *);
 extern int lbl_802F9578[3];
 #pragma scheduling invalid_target
 void fn_80196DC4(void *arg0)
@@ -2979,7 +2979,7 @@ void fn_80196DC4(void *arg0)
     if (e != 0)
     {
       readProxPairDelta(e, s, &L.info.f[0]);
-      fn_801377EC(e, s, &L.info.f[2]);
+      readProxPairSpeedDelta(e, s, &L.info.f[2]);
       L.info.b = (s == e->w0C) ? (e->b8) : (e->b10);
       L.info.w = (s == e->w0C) ? (e->w14) : (e->w0C);
     }
