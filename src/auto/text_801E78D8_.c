@@ -81,7 +81,7 @@ extern float sDeltaTimeSeconds;
 /* Object allocator: allocate `size` bytes of the pool named by `name`. */
 extern void *operatorNew(int size, void *name);
 /* Constructor of a wheel object ("wheel" pool, 0x84 bytes): base init, install
- * the vtable, record its creation block (fn_80176948) and clear its fields. */
+ * the vtable, record its creation block (writePhysicsDebugChunk) and clear its fields. */
 extern void *initWorldObject(void *object, void *initRecord);
 extern float lbl_80562DA0, lbl_80562DF4, lbl_80562DF8, lbl_80562DFC;
 extern float lbl_80562DA8, lbl_80562DB0;
@@ -1208,7 +1208,7 @@ void fn_801E8CB8(float *outDir, float *outMagnitude) {
     sDeltaTimeSeconds = lbl_80562DBC;
 }
 /* Creation record of a wheel object ('WHLP'): header plus eight wheel
- * parameters. initWorldObject has fn_80176948 copy `size` bytes of it into the
+ * parameters. initWorldObject has writePhysicsDebugChunk copy `size` bytes of it into the
  * scene's object stream and keeps that stream offset in the object at +0x34. */
 struct WheelInitRec {
     /* 0x00 */ long tag;  /* 'WHLP' */

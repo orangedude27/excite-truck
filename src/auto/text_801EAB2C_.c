@@ -30,7 +30,7 @@ extern u8 gSeqHeapVTable[];
 
 extern int fn_80128668();
 extern void MRModel_SetInstanceTransform();
-extern int fn_80176948(int, int, int);
+extern int writePhysicsDebugChunk(int, int, int);
 extern float lbl_80562E60;
 extern float lbl_80562E64;
 extern short lbl_80562E28;
@@ -63,9 +63,9 @@ void initBaseObject(void * __restrict object) {
     *(short *)((char *)object + 0x38) = kField38Init;
 }
 
-/* Trampoline during SeqHeap setup: forward (id, object+0x34, object) to fn_80176948. */
+/* Trampoline during SeqHeap setup: forward (id, object+0x34, object) to writePhysicsDebugChunk. */
 void appendInitRecord(void *object, long id) {
-    fn_80176948(id, (long)object + 0x34, (long)object);
+    writePhysicsDebugChunk(id, (long)object + 0x34, (long)object);
 }
 
 #pragma cplusplus on
