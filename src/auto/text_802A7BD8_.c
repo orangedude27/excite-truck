@@ -4,7 +4,7 @@
 /* No-op per-entry constructor for the 8-entry, 0xC4-byte pool set up at
  * particleEffectEntryPool by the initWeatherParticleStatics module initialiser; entries need no
  * initialisation in this build. */
-void fn_802A7BD8(void) {
+void unusedParticleEntryCtor(void) {
 }
 
 /* No-op "add item to collection" hook called by exportSceneCallbackEntries for each item it
