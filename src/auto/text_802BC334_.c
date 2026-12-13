@@ -571,17 +571,17 @@ extern "C" void finalizeTreeVolumes(void) {
 /* Release and clear the object pointer stored at *slot: if non-null, destroy
  * the subobjects held at +8 and +4, run releaseEntryObject on the object, free it
  * with fn_80128668, and set *slot to null. */
-void releaseTreeListWrapper(int *slot) {
-    int object;
-    object = *slot;
-    if (object != 0) {
-        if (object != 0) {
-            releasePointerTable((char *)object + 8);
-            releasePointerTable((char *)object + 4);
-            releaseEntryObject((void *)object);
-            fn_80128668((void *)object);
+/* If *wrapperSlot is non-null, release its +8 and +4 pointer tables and +0 entry object via the ring heap, then null the slot. */ void releaseTreeListWrapper(int *wrapperSlot) {
+    int wrapper;
+    wrapper = *wrapperSlot;
+    if (wrapper != 0) {
+        if (wrapper != 0) {
+            releasePointerTable((char *)wrapper + 8);
+            releasePointerTable((char *)wrapper + 4);
+            releaseEntryObject((void *)wrapper);
+            fn_80128668((void *)wrapper);
         }
-        *slot = 0;
+        *wrapperSlot = 0;
     }
 }
 
