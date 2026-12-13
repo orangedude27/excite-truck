@@ -267,19 +267,19 @@ void startMemoryUiFlow(int mode) {
 #pragma scheduling invalid_target
 void refreshMemoryUiWindowGroups(void) {
     /* Show or hide each of the three UI groups based on its visibility flag. */
-    u8 *flag;
-    s32 index;
-    flag = &gMemoryUiGroupFlags;
-    index = 0;
+    u8 *flags;
+    s32 i;
+    flags = &gMemoryUiGroupFlags;
+    i = 0;
     do {
-        if (*flag != 0) {
-            showActiveWindowGroup(index + 1);
+        if (*flags != 0) {
+            showActiveWindowGroup(i + 1);
         } else {
-            hideActiveWindowGroup(index + 1);
+            hideActiveWindowGroup(i + 1);
         }
-        index++;
-        flag++;
-    } while (index < 3);
+        i++;
+        flags++;
+    } while (i < 3);
 }
 #pragma scheduling on
 s32 fn_8023ECF8(void) {
