@@ -1962,7 +1962,7 @@ int fn_801F45D4(int object, int deleteFlag) {
 
 #pragma push
 #pragma small_data off
-void *fn_801F4614(void *object, int shouldDelete) {
+void *destroySpinList(void *object, int shouldDelete) {
     /* Destructor-like cleanup: restore the base vtable, free the owned buffer if present, and optionally delete the object. */
     extern int freeNewArrayBlock(int);
 #define vtable lbl_8033AA90
@@ -2014,7 +2014,7 @@ static inline void CombineMtx_801F4684(float *dst, const float *left, const floa
 }
 extern void MlistSetObjectDraw(int, int, float *);
 /* Virtual method (slot +0xC of the vtable lbl_8033AA90 this class is constructed
- * with; its deleting destructor is fn_801F4614).  For every entry of the spin
+ * with; its deleting destructor is destroySpinList).  For every entry of the spin
  * list -- {vtable, entries, count} with 0x18-byte entries -- build a rotation
  * about Y by spinRate * game-time, combine it with the entry's own 3x3 matrix,
  * append the entry's position and submit the 3x4 transform as that object's
