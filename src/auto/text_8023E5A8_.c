@@ -145,7 +145,7 @@ extern unsigned char gMemoryUiGroupFlags;
 extern int KERNEL_GetTimeMs(void);
 extern void Abend_Log(const char *, ...);
 extern int runDescriptorUiFlow(void *, int, int, int);
-extern void fn_8023EC94(void);
+extern void refreshMemoryUiWindowGroups(void);
 extern void fn_80236914(void);
 void fn_8023E7A8(int mode) {
 #pragma use_lmw_stmw off
@@ -228,7 +228,7 @@ void fn_8023E7A8(int mode) {
         lbl_8055F1C8 = KERNEL_GetTimeMs() + 100;
         break;
     }
-    table[0] = (int)&lbl_8055BAC0; table[1] = 8; table[2] = (int)fn_8023EC94;
+    table[0] = (int)&lbl_8055BAC0; table[1] = 8; table[2] = (int)refreshMemoryUiWindowGroups;
     table[3] = 0; table[4] = 0;
     table[5] = (int)&lbl_8055BCC0; table[6] = 2;
     table[7] = (int)&hdr[2]; table[8] = 0; table[9] = 0;
@@ -265,7 +265,7 @@ void fn_8023E7A8(int mode) {
 }
 
 #pragma scheduling invalid_target
-void fn_8023EC94(void) {
+void refreshMemoryUiWindowGroups(void) {
     /* Show or hide each of the three UI groups based on its visibility flag. */
     u8 *flag;
     s32 index;
