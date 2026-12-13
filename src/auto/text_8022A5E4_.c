@@ -320,7 +320,7 @@ int fn_8022AA84(int styleIndex) {
     return *(int *)((char *)UIStyle_get(styleIndex) + UI_STYLE_ALIGN);
 }
 
-extern float fn_8022CA40(void *);
+extern float UIStyle_getFontScale(void *);
 extern float lbl_8056358C;
 #pragma push
 #pragma processor 750
@@ -328,7 +328,7 @@ float UIStyle_getTextWidth(void *unused, char *text) {
     /* Return the measured text width for the current style, scaled by that style's size factor, or 0 if no font is set. */
     void *style = UIStyle_get();
     if (*(int *)((char *)style + 8) != 0) {
-        float scale = fn_8022CA40(style);
+        float scale = UIStyle_getFontScale(style);
         float width = ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)style + 8), text, lbl_80563588);
         return width * scale;
     }
@@ -1064,7 +1064,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             sp20 -= (*(float *)((char *)gLocaleInfo + 0x70) + getPictureWidth(base->pic6C, i30)) / 2.0f;
         } else if ((fl & 2) && i19 != 0 && base->font != 0) {
             float tw;
-            f29v = fn_8022CA40(base);
+            f29v = UIStyle_getFontScale(base);
             tw = ((float (*)(void *, char *, float))getTextWidth)((void *)base->font, i19, 1.0f);
             sp20 -= tw * f29v;
         }
@@ -1169,7 +1169,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             case 2:
                 i20 = 1;
             default:
-                f26v = fn_8022CA40(base);
+                f26v = UIStyle_getFontScale(base);
                 if (i20 != 0) {
                     drawTextLine(sp38, base->font, 0xFF000000, i22, 2.0f + sp10, spC - 2.0f, f26v, zero, 1.0f);
                 }
@@ -1177,14 +1177,14 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
                 break;
             case 1:
             case 4:
-                drawTextLine(sp38, base->font, sp2C, i22, sp10, spC, fn_8022CA40(base), zero, 1.0f);
+                drawTextLine(sp38, base->font, sp2C, i22, sp10, spC, UIStyle_getFontScale(base), zero, 1.0f);
                 break;
             case 5:
             case 6:
                 if (first == 5) {
                     fn_80232928(-1);
                 }
-                drawTextLine(sp38, base->font, i25, i22, sp10, spC, fn_8022CA40(base), zero, 1.0f);
+                drawTextLine(sp38, base->font, i25, i22, sp10, spC, UIStyle_getFontScale(base), zero, 1.0f);
                 if (first == 5) {
                     fn_80232930();
                 }
@@ -1343,7 +1343,7 @@ void *UIStyle_get(int styleIndex) {
 }
 
 /* Returns 1.0 if the stored value is below 1.0, otherwise scales it by the byte count from the related object. */
-float fn_8022CA40(void *obj) {
+float UIStyle_getFontScale(void *obj) {
     if (*(float *)((char *)obj + 0x34) < 1.0f)
         return 1.0f;
     else {
