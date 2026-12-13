@@ -534,7 +534,7 @@ extern "C" void fn_8023976C(s32);
 extern "C" void requestFade(void *);
 extern "C" void *gridMenuEntryAt(s32);
 extern "C" void *lbl_8033F90C[];
-extern "C" int lbl_8033FA28[];
+extern "C" int sMenuTextWidgetVtable[];
 extern "C" void releaseTextureRef(int);
 extern "C" char lbl_8033DFB4[];
 extern "C" s32 fn_80128668(void *);
@@ -1035,7 +1035,7 @@ extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 arg3, s32 
     /* Initialize a menu text widget: set up base bounds, vtable, and fields at 0x244-0x250. */
     constructUiWidgetBase(obj, x, y, x + width, y + height, arg3);
     *(s32 *)((u8 *)obj + 0x244) = 0;
-    *(void **)obj = lbl_8033FA28;
+    *(void **)obj = sMenuTextWidgetVtable;
     *(s32 *)((u8 *)obj + 0x248) = 0;
     *(s32 *)((u8 *)obj + 0x24C) = arg3;
     *(s32 *)((u8 *)obj + 0x250) = arg4;
@@ -1043,7 +1043,7 @@ extern "C" void *constructMenuTextWidget(void *obj, s32 x, s32 y, s32 arg3, s32 
 }
 
 /* Draw this menu text widget (its draw method, vtable slot 0x24 of the widget
- * vtables lbl_8033F768 and lbl_8033FA28): first make arg1 the canvas drawing
+ * vtables lbl_8033F768 and sMenuTextWidgetVtable): first make arg1 the canvas drawing
  * happens on -- gxCanvasSwitch swaps it into gxcanvas' current-canvas global
  * lbl_8055FC00 -- then hand the text drawer UIStyle_drawText the widget's +0x250
  * field (an argument the drawer no longer uses), its own offsets +0x244 and

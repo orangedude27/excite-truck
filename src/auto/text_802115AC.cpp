@@ -164,7 +164,7 @@ extern "C" char lbl_8033D274[];
 
 /* The widget interface the wrapper methods below forward to. CodeWarrior keeps
  * two slots at the head of the vtable (both null in lbl_8033D480 and
- * lbl_8033FA28), so vfN sits at vtable offset 0x8 + 4*N. */
+ * sMenuTextWidgetVtable), so vfN sits at vtable offset 0x8 + 4*N. */
 class VfObj {
 public:
     virtual void vf0();
@@ -2473,7 +2473,7 @@ extern "C" void fn_80215420(void *widget) {
  * 0x30, between the draw slot 0x28 and the pair at 0x34/0x38 that set and clear
  * the widget's flag byte at +0x19.  The layout wrapper forwards its own slot
  * 0x30 to the object at +0x244 (fn_80215B44), but no widget class gives this
- * hook a body: lbl_8033FA28, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
+ * hook a body: sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44 and lbl_8033EF68 all still point here, so the
  * default is to do nothing. */
 extern "C" void fn_80215424(void *widget) {
@@ -2537,7 +2537,7 @@ extern "C" void fn_8021546C(void) {
  * the way in.  The layout wrapper dispatches it when disabling the widget held
  * at +0x244: its slot 0x5C handler fn_80215A2C clears that widget's enable
  * flag at +0x18 and then calls its slot 0x48.  No widget class gives this hook
- * a body -- lbl_8033FA28, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
+ * a body -- sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44, lbl_8033EF68 and lbl_8033ECB8 all still point
  * here -- so the default is to do nothing. */
 extern "C" void fn_80215470(void *widget) {
