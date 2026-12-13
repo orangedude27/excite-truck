@@ -129,7 +129,7 @@ extern int gSelectedIdentSlotName;
 extern char lbl_80343F78[];
 extern char lbl_80343F68[];
 int getLocalizedText(const char *);
-int fn_80215214(void *, void *, int);
+int showConfirmBox(void *, void *, int);
 #pragma dont_inline on
 int fn_8024C550(void) {
     /* Menu "save" action: write the save image to the memory card, then rebuild the per-slot name/state arrays shown in the menu. */
@@ -219,7 +219,7 @@ extern int setActiveWindowMenuIndex();
 int confirmProfileCreate(void) {
     int confirmId;
     int needsCreate = 0;
-    if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))fn_80215214)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
+    if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))showConfirmBox)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
         needsCreate = 1;
     }
     return needsCreate;
@@ -619,7 +619,7 @@ extern char lbl_80343FF0[];
 int fn_8024CEF0(void) {
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
-    return ((int (*)(void *, void *, int))fn_80215214)(lbl_80343FF0 + 0, lbl_80343FC4 + 0, 0);
+    return ((int (*)(void *, void *, int))showConfirmBox)(lbl_80343FF0 + 0, lbl_80343FC4 + 0, 0);
 }
 int fn_8024CF38(int *selectedSlot) {
     /* "New profile" action of the player-select menu: run the slot-select

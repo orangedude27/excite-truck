@@ -935,13 +935,13 @@ int fn_8023F91C(int *outStatus) {
 
 extern unsigned char lbl_80342238[];
 extern unsigned char lbl_80342248[];
-extern void fn_80215214(void *, void *, int);
+extern void showConfirmBox(void *, void *, int);
 #pragma scheduling invalid_target
 /* Opens the "Are you sure?" confirmation dialog for the "Don't Ever Save" option. */
 void fn_8023F9E8(void) {
     void *choiceLabel = lbl_80342238;
     void *prompt = lbl_80342248;
-    fn_80215214(choiceLabel, prompt, 0);
+    showConfirmBox(choiceLabel, prompt, 0);
 }
 #pragma scheduling on
 extern s32 gTimedActionEndMs;
