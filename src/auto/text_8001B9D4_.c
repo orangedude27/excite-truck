@@ -967,7 +967,7 @@ void shutdownStatSaveSystem(void) {
                 statSlot->recordCount = 0;
                 statSlot->maxRecords = 0;
             }
-            operatorDelete();
+            fn_80128668();
         }
         slotIndex++;
         slotCursor++;
