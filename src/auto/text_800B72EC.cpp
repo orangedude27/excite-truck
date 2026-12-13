@@ -572,7 +572,7 @@ extern "C" f32 lbl_80560E3C;
 extern "C" s32 fn_80060C7C(void*);
 class D0BA4Dispatch { public: virtual ~D0BA4Dispatch(); virtual void vf1(); virtual void vf2(); virtual void vf3(D0BA4Dispatch *); };
 typedef void (*Unk800B7E18Callback)(u8);
-extern "C" Unk800B7E18Callback lbl_80405D00[];
+extern "C" Unk800B7E18Callback sStatusCallbacks[];
 extern "C" s32 gDriveResourceHandles[];
 extern "C" s32 gDriveCacheHandles[];
 extern "C" s32 closeVolumeDevice(void *);
@@ -3071,8 +3071,8 @@ extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback call
     s32 result;
     switch (subsystemId) {
     case 0:
-        lbl_80405D00[0] = callback0;
-        lbl_80405D00[1] = callback1;
+        sStatusCallbacks[0] = callback0;
+        sStatusCallbacks[1] = callback1;
         result = fn_800BA3F4((Unk800B7E18Callback)fn_800B7E18, (Unk800B7E18Callback)fn_800B7E38);
         break;
     default:
@@ -3082,16 +3082,16 @@ extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback call
 }
 
 /* Dispatch a status byte to the first installed status callback (slot 0 of
- * the lbl_80405D00 table) when one has been registered. */
+ * the sStatusCallbacks table) when one has been registered. */
 extern "C" void fn_800B7E18(u32 status) {
-    if (lbl_80405D00[0]) lbl_80405D00[0]((u8)status);
+    if (sStatusCallbacks[0]) sStatusCallbacks[0]((u8)status);
 }
 
 /* Dispatch a status byte to the second installed status callback (slot 1 of
- * the lbl_80405D00 table) when one has been registered. */
+ * the sStatusCallbacks table) when one has been registered. */
 extern "C" void fn_800B7E38(u32 status) {
-    if (lbl_80405D00[1] != 0)
-        lbl_80405D00[1]((u8)status);
+    if (sStatusCallbacks[1] != 0)
+        sStatusCallbacks[1]((u8)status);
 }
 
 #pragma dont_inline on
