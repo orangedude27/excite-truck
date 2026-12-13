@@ -29,7 +29,7 @@ void prepareMenuSelection(void) {
 extern int Abend_Log(const char *, ...);
 extern void runAttractMenu(void);
 extern void unloadModeResources(void);
-extern void fn_80012788(void);
+extern void loadKioskDemoResources(void);
 extern void runKioskDemoSelection(void);
 extern void fn_80012778(void);
 extern void setActiveController(int);
@@ -55,11 +55,11 @@ void enterDemoMode(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
 /* E3 demo main mode: log entry, clear the model list, load setup 0x132,
    run the attract/demo selection flow, clear again, then load setup 0x12F.
    (Abend_Log prints "mmain: e3 demo mode!"; unloadModeResources flushes models;
-   fn_80012788 / fn_80012778 load modes 0x132 / 0x12F.) */
+   loadKioskDemoResources / fn_80012778 load modes 0x132 / 0x12F.) */
 void enterE3DemoMode(void) {
     Abend_Log(lbl_803412EC);
     unloadModeResources();
-    fn_80012788();
+    loadKioskDemoResources();
     runKioskDemoSelection();
     unloadModeResources();
     fn_80012778();
