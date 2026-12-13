@@ -238,12 +238,12 @@ void fn_801E1D2C(void) {
     gWeatherLoaded = 0;
 }
 
+/* If the level's weather is rain, load the rain loop and the thunder one-shot
+ * into the level's weather-sound block. */
 void loadWeatherSounds(void) {
-    /* If the weather parameters (getWeatherState) indicate precip type 1 (rain),
-       load rain and thunder sound effects into lbl_804874B8 slots at +0x14/+0x18. */
-    if (*getWeatherState() == 1) {
-        *(void **)(lbl_804874B8 + 0x14) = createSoundObject(gRainSfxName, 2);
-        *(void **)(lbl_804874B8 + 0x18) = createSoundObject(gThunderSfxName, 2);
+    if (((WeatherState *)getWeatherState())->precipType == PRECIP_RAIN) {
+        ((WeatherSound *)gWeatherSound)->rain = createSoundObject(gRainSfxName, 2);
+        ((WeatherSound *)gWeatherSound)->thunder = createSoundObject(gThunderSfxName, 2);
     }
 }
 
