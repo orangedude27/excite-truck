@@ -1670,12 +1670,12 @@ extern "C" void computeAIDriverTargetPoint(AIDriver *driver, float *target, floa
 }
 #pragma cplusplus reset
 /* Compute a trajectory sample position and offset it by the object's local translation scaled by its current scale. */
-void applyScaledTranslationToTargetPoint(void *obj, float *outPos) {
+/* Sample the AI driver's target trajectory point and offset it by the actor's local translation scaled by its size factor. */ void applyScaledTranslationToTargetPoint(void *actor, float *outPos) {
     float scale;
-    ((void (*)(void *, float *))computeAIDriverTargetPoint)(obj, outPos);
-    scale = *(float *)((unsigned char *)obj + 0x2B8);
-    outPos[0] += *(float *)((unsigned char *)obj + 0x58) * scale;
-    outPos[1] += *(float *)((unsigned char *)obj + 0x5C) * scale;
+    ((void (*)(void *, float *))computeAIDriverTargetPoint)(actor, outPos);
+    scale = *(float *)((unsigned char *)actor + 0x2B8);
+    outPos[0] += *(float *)((unsigned char *)actor + 0x58) * scale;
+    outPos[1] += *(float *)((unsigned char *)actor + 0x5C) * scale;
 }
 
 extern void easeAIDriverOutputPoint(void *, void *);
