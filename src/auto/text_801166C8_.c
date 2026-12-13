@@ -3920,11 +3920,11 @@ void binkTickFree(s32);
     }
     return removed;
 }
-s32 binkUnregisterTickListeners(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Unregister two tick-listener nodes and pack the results into a 2-bit status: bit 0 from (tick1, listener1), bit 1 from (tick2, listener2); both use destroyFlag. */ s32 binkUnregisterTickListeners(s32 tick1, s32 listener1, s32 tick2, s32 listener2, s32 destroyFlag) {
     /* Combines two unregisterTickListener results into a 2-bit status: bit 0 from
        (arg0, arg1, arg4) and bit 1 from (arg2, arg3, arg4). */
-    s32 temp = unregisterTickListener(arg2, arg3, arg4) << 1;
-    s32 result = unregisterTickListener(arg0, arg1, arg4);
+    s32 temp = unregisterTickListener(tick2, listener2, destroyFlag) << 1;
+    s32 result = unregisterTickListener(tick1, listener1, destroyFlag);
     return result | temp;
 }
 
