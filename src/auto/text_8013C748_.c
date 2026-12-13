@@ -36,7 +36,7 @@ void resetCarClassEntries(void) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Finds the 12-byte registry entry in sCarClassRegistry whose name matches (case-insensitive), returning a pointer to the entry (or the null terminator entry if not found). */
+/* Finds the 12-byte entry in sCarClassRegistry {name, classType, cachedObject} whose name matches (case-insensitive); returns the entry, or the null terminator entry if not found. */
 void *findCarClassEntryByName(const char *name) {
     int *entry;
 
