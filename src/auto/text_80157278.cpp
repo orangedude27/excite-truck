@@ -127,7 +127,7 @@ public:
 extern "C" s32 gCarTable[];
 extern "C" char lbl_8032F2BC[];
 extern "C" char lbl_8032EBF8[];
-extern "C" char lbl_8032EE68[];
+extern "C" char s_jumpComboTrackerVtable[];
 extern "C" f32 lbl_8056175C;
 extern "C" void* memset(void*, s32, u32);
 class Item8015E338 {
@@ -993,7 +993,7 @@ extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2) {
     *(f32*)((u8*)arg0 + 0x250) = initialLimit;
     *(s32*)((u8*)arg0 + 0x268) = 0;
     *(s32*)((u8*)arg0 + 0x248) = 0;
-    *(void**)arg0 = lbl_8032EE68;
+    *(void**)arg0 = s_jumpComboTrackerVtable;
     return arg0;
 }
 extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
