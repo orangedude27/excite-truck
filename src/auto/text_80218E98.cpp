@@ -76,7 +76,7 @@ extern "C" char lbl_8033DCE8[];
 extern "C" s32 fn_8012C33C(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 
-extern "C" void fn_8021C6D0(void *);
+extern "C" void refreshScrollListWidget(void *);
 extern "C" s32 fn_8021165C(s32, s32);
 extern "C" s32 UIStyle_getTextOffsetX(s32, s32);
 extern "C" char lbl_8033EE50[];
@@ -2747,7 +2747,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
     if (textLen > 0) {
         addWidgetNotifyData(self, 0, (void *)textPtr, textLen);
     }
-    fn_8021C6D0(self);
+    refreshScrollListWidget(self);
     *(s32 *)((u8 *)self + 0x2A8) = 0;
     *(s32 *)((u8 *)self + 0x2AC) = packCellId(x, y);
     return self;
@@ -2819,17 +2819,17 @@ extern "C" void fn_8021C478(void *self) {
     }
 }
 
-extern "C" void fn_8021C6D0(void *);
+extern "C" void refreshScrollListWidget(void *);
 extern "C" void uiContextRelease(void *);
 extern "C" void *gIntensityFadeVtable[];
 extern "C" u8 rotImageVtable[];
 extern "C" void fn_8021C6CC(void) {
-    /* Argument-forwarding thunk: tail-branch to fn_8021C6D0. The no-argument call
+    /* Argument-forwarding thunk: tail-branch to refreshScrollListWidget. The no-argument call
        keeps the incoming r3 (the object pointer) intact as the callee's `this`. */
-    ((void (*)())fn_8021C6D0)();
+    ((void (*)())refreshScrollListWidget)();
 }
 
-extern "C" void fn_8021C6D0(void *arg0) {
+extern "C" void refreshScrollListWidget(void *arg0) {
     /* Invoke a virtual method on the object at +0x2A4 for the buffer at +0x254, refresh layout, and flag when active (+0x1A). */
     class Local {
     public:
