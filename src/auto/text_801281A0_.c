@@ -251,8 +251,13 @@ void operatorNewArray(void *size, void *name) {
     MemAllocRing(name, size, 0);
 }
 
+/* Readability alias (rename_symbol is build-blocked: 16 units reference the generated name). */
+#define operatorNewDefault fn_80128520
 #pragma opt_propagation off
-s32 fn_80128520(s32 arg0) {
+/* operator new(size): allocate `size` bytes from the debug heap ring, tagged with
+   the pending allocation label (gNewAllocLabel, "<unknown>" when unset) and source
+   id 3; with the heap subsystem disabled, log the request and return the fallback. */
+s32 operatorNewDefault(s32 size) {
     if (lbl_8055DF80 == 0)
         goto do_log;
     {
@@ -265,10 +270,10 @@ s32 fn_80128520(s32 arg0) {
             tag = (void *)gNewAllocLabel;
             break;
         }
-        return ((s32 (*)(void *, void *, s32))MemAllocRing)(tag, (void *)arg0, 3);
+        return ((s32 (*)(void *, void *, s32))MemAllocRing)(tag, (void *)size, 3);
     }
 do_log:
-    ((s32 (*)(const char *, ...))Abend_Panic)(kNewNoNameMsg, arg0);
+    ((s32 (*)(const char *, ...))Abend_Panic)(kNewNoNameMsg, size);
     return lbl_8055DF98;
 }
 #pragma opt_propagation reset
