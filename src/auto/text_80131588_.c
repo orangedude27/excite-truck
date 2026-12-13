@@ -638,7 +638,7 @@ extern "C" f32 fn_801321EC(void **valueNode) {
     return (f32) atof(((ValueNode *)valueNode)->getString());
 }
 #pragma cplusplus on
-extern "C" s32 fn_80132220(void **node) {
+extern "C" s32 valueNodeGetBool(void **node) {
     #define BOOL_YES_STR strYesKeyword
     #define BOOL_TRUE_STR strTrueKeyword
     /* Returns 1 when this value node's string is "yes" or "true" (case-insensitive), else 0. */
