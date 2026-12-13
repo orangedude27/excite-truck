@@ -1751,9 +1751,10 @@ enum {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8023441C(const char *arg0) {
-    lbl_8055F06C = (s32)((void *(*)(s32, const char *))operatorNewArray)(0x2100, lbl_80340614);
-    *(u64 *)&lbl_8055F058 = (u64)(u32)loadFontTexture(arg0);
+void fn_8023441C(const char *arg0)
+{
+  lbl_8055F06C = (s32) ((void *(*)(s32, const char *)) operatorNewArray)(0x2100, lbl_80340614);
+  *((u64 *) (&lbl_8055F058)) = (u64) ((u32) (loadFontTexture(arg0) & 0xFF));
 }
 #pragma pop
 void fn_80234470(void) {
@@ -1829,7 +1830,7 @@ void queueTextDraw(s32 text, s32 fontSet, s32 color, s32 fontId, f32 x, f32 y, f
 /* Returns the total number of characters in all queued string entries
  * (each entry is 0x58 bytes, string at offset 0; count at lbl_8055F058+4,
  * entries base at lbl_8055F06C). */
-s32 fn_80234654(void) {
+s32 getQueuedTextTotalLength(void) {
     char *entryString;
     s32 entryCount;
     s32 totalChars;
@@ -1902,7 +1903,7 @@ void fn_802346C8(void)
   }
 
   DrawList_ResetAndBeginMode2(*((s32 *) object));
-  totalChars = fn_80234654();
+  totalChars = getQueuedTextTotalLength();
   totalChars <<= 2;
   if ((totalChars > 0) && (beginDrawListPass(totalChars) != 0))
   {
