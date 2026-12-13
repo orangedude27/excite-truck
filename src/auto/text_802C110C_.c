@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int gTreeClassCount, gTreeCount, gTreeList, lbl_8055FB34, lbl_8055CFA0;
+extern int gTreeClassCount, gTreeCount, gTreeList, gNextTreeHitRecord, lbl_8055CFA0;
 extern int gTreeHitListener;
 extern char gTreeClasses[];
 extern char gTreeHitRecords[];
@@ -116,9 +116,9 @@ struct TreeHitRecord {
 void *allocTreeHitRecord(void) {
     int slotIndex;
     void *record;
-    slotIndex = lbl_8055FB34;
+    slotIndex = gNextTreeHitRecord;
     record = (char *)&gTreeHitRecords + slotIndex * 0x48;
-    lbl_8055FB34 = (slotIndex + 1) % 8;
+    gNextTreeHitRecord = (slotIndex + 1) % 8;
     returnTreeHitPose(record);
     return record;
 }
@@ -135,7 +135,7 @@ void *allocTreeHitRecord(void) {
 #define treeClassTable gTreeClasses /* the TreeClass table */
 #define treeClassCount gTreeClassCount /* classes in it */
 #define hitRecords     gTreeHitRecords /* the TreeHitRecord ring */
-#define hitIndex       lbl_8055FB34 /* next slot of that ring */
+#define hitIndex       gNextTreeHitRecord /* next slot of that ring */
 #define hitTime        lbl_8055FB38 /* time of the hit being applied */
 #define listener       gTreeHitListener /* this subsystem's dispatch object */
 #define arenaAlloc     fn_801FB1F4  /* take size bytes off the scratch arena */
@@ -570,7 +570,7 @@ void treeHitResetHook(void) {}
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
  *               the index in the tree list, which is what the level objects
  *               report when something hits them
- * gTreeHitRecords  the eight queued hits (ring, next slot lbl_8055FB34); fn_802C1C34
+ * gTreeHitRecords  the eight queued hits (ring, next slot gNextTreeHitRecord); fn_802C1C34
  *               queues one, returnTreeHitPose hands its pose back to the tree and
  *               updateTreeHitSwings swings the tree about the hit axis (time lbl_8055FB38)
  * lbl_80564E50 / lbl_80564E54  0.0f / 1.0f
