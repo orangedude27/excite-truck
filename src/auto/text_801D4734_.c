@@ -2479,7 +2479,7 @@ int fn_801D7214(int self) {
 
 /* Reset this object's state: clear its timer data, mark it idle, clear the linked
    object's active flags if present, and clear the running flag. */
-void fn_801D72D0(void *self) {
+void resetRingMasterASE(void *self) {
     char *linked;
     deactivateModelEntry((char *)self + 8);
     linked = *(char **)((char *)self + 0x38);
