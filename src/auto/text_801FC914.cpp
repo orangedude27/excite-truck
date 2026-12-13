@@ -445,7 +445,7 @@ extern "C" void advanceDroneAlongPath(void *drone, float dt) {
 
 #pragma push
 #pragma processor 750
-extern "C" void fn_801FCFC8(void *obj) {
+extern "C" void drawDroneObject(void *obj) {
     /* If the object is active, save its float field, apply its transform, then restore it. */
     if (*(int *)((char *)obj + 4) != 0) {
         float savedValue = fn_802C99E8(*(float *)((char *)obj + 0x6C));
@@ -1827,13 +1827,13 @@ void advancePoolDrones(void* table, void* pool, float dt) {
 
 #pragma dont_inline on
 void fn_801FF644(void* arg0, void* arg1) {
-    /* Call fn_801FCFC8 for each in-use entry's object pointer (entries at +0x30, stride 4, count at +0x54). */
+    /* Call drawDroneObject for each in-use entry's object pointer (entries at +0x30, stride 4, count at +0x54). */
     void* entry;
     int i;
     i = 0;
     entry = arg1;
     while (i < *(int*)((char*)arg1 + 0x54)) {
-        fn_801FCFC8(*(void**)((char*)entry + 0x30));
+        drawDroneObject(*(void**)((char*)entry + 0x30));
         entry = (char*)entry + 4;
         i++;
     }
@@ -2055,7 +2055,7 @@ extern "C" void fn_801FF0E4(void* holder) {
 /* Draw pass of the DroneManager object (vtable lbl_8033B898, slot 0x14):
  * tail-calls fn_801FF420 on the object pool held inline at +0xE08, which walks
  * the pool's groups and draws every object pointer in each of them
- * (fn_801FCFC8 draws one object: model handle at +8, transform at +0xC). */
+ * (drawDroneObject draws one object: model handle at +8, transform at +0xC). */
 extern "C" void fn_801FF108(void* manager) {
     fn_801FF420((char*)manager + 0xE08);
 }
