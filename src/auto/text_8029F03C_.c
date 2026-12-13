@@ -141,7 +141,6 @@ void fn_8029F0D0(void) {
 #undef triggerEmitters
 #undef emitEffectBurst
 #undef resetEmitterTable
-#undef destroyTrackEffectObjects
 }
 
 #pragma push
