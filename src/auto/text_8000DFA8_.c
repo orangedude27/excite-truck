@@ -67,7 +67,7 @@ typedef struct Unk0x18 {
 } Unk0x18;
 extern Unk0x18 lbl_8034F6B0[0x100];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
-extern void fn_80010B74(void);
+extern void beginQuadDrawBatch(void);
 extern void fn_80010B7C(void);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
@@ -1108,7 +1108,7 @@ f32 metricToScale(s32 value)
     sp14 = height;
     sp18 = color;
     sp1C = color;
-    fn_80010B74();
+    beginQuadDrawBatch();
     drawGradientQuad(left, top, width, height, color, color);
     fn_80010B7C();
 }
@@ -1146,7 +1146,7 @@ void drawGradientQuad(f32 left, f32 top, f32 width, f32 height, s32 colorTop, s3
 }
 #pragma pop
 /* Reset the draw list with no texture slot selected (-1) before drawing a quad. */
-void fn_80010B74(void) {
+void beginQuadDrawBatch(void) {
     DrawList_ResetAndBeginMode2(-1);
 }
 
@@ -1193,7 +1193,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
     s32 quadIndex;
 
     if (lbl_8055D4A8 > 0) {
-        fn_80010B74();
+        beginQuadDrawBatch();
         quad = lbl_8034F6B0;
         quadIndex = 0;
         while (quadIndex < lbl_8055D4A8) {
