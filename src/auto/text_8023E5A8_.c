@@ -147,7 +147,7 @@ extern void Abend_Log(const char *, ...);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void refreshMemoryUiWindowGroups(void);
 extern void fn_80236914(void);
-void fn_8023E7A8(int mode) {
+void startMemoryUiFlow(int mode) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
     register char *base = (char *)lbl_80341CC8;

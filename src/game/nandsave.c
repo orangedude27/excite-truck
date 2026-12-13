@@ -990,7 +990,7 @@ void fn_802E97B4(void) {
     }
 }
 #pragma pop
-/* No-op NAND-save hook: game-menu init passes this a callback pointer (fn_8023E7A8), but this build discards it. */
+/* No-op NAND-save hook: game-menu init passes this a callback pointer (startMemoryUiFlow), but this build discards it. */
 void fn_802E986C(void) {}
 
 /* No-op callback-registration hook: startup passes it a menu-handler function
