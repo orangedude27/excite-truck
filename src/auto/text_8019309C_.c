@@ -2431,13 +2431,13 @@ int isPlayerCar(int carIndex) {
     extern void getDeitySlotForRank(int);
     extern int isPlayerCar();
 /* Iterate entries from startIndex to end and return 1 if any checked entry matches the target type. */
-int anyPlayerCarFromRank(int startIndex) {
-      int end = getDeitySlotCount();
-      int i = startIndex;
-      while (i <= end) {
-          getDeitySlotForRank(i - 1);
+/* Return 1 if any car ranked at or after startRank is a player car, scanning the rank-sorted deity slot table. */ int anyPlayerCarFromRank(int startRank) {
+      int lastRank = getDeitySlotCount();
+      int rank = startRank;
+      while (rank <= lastRank) {
+          getDeitySlotForRank(rank - 1);
           if (isPlayerCar() != 0) return 1;
-          i++;
+          rank++;
       }
       return 0;
   }
