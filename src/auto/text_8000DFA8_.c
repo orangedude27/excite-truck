@@ -1094,7 +1094,7 @@ f32 metricToScale(s32 value)
 
 #pragma dont_inline drawSolidQuad
 /* Sets up and draws an axis-aligned colored quad using the same color for all corners. */
-void drawSolidQuad(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+/* Draw an axis-aligned single-colour quad: reset the draw list, draw it via drawGradientQuad with the same colour on all four corners, then restore the render mode. */ void drawSolidQuad(s32 color, f32 left, f32 top, f32 width, f32 height) {
     f32 sp8;
     f32 spC;
     f32 sp10;
@@ -1102,14 +1102,14 @@ void drawSolidQuad(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 sp18;
     s32 sp1C;
 
-    sp8 = arg1;
-    spC = arg2;
-    sp10 = arg3;
-    sp14 = arg4;
-    sp18 = arg0;
-    sp1C = arg0;
+    sp8 = left;
+    spC = top;
+    sp10 = width;
+    sp14 = height;
+    sp18 = color;
+    sp1C = color;
     fn_80010B74();
-    drawGradientQuad(arg1, arg2, arg3, arg4, arg0, arg0);
+    drawGradientQuad(left, top, width, height, color, color);
     fn_80010B7C();
 }
 
