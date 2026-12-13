@@ -311,7 +311,7 @@ check:
 }
 
 #pragma dont_inline on
-void runTruckSelectionMode(int unused, int runMultiplayerLoop) {
+/* Run the truck-selection flow for mode 0x130: reload mode resources, reset MRoll, then the multiplayer event loop or a polling loop until selection completes. */ void runTruckSelectionMode(int unused, int runMultiplayerLoop) {
     /* Run the truck-selection flow, then either the multiplayer event loop or a polling loop until selection completes. */
     unloadModeResources();
     loadModeResourcesThunk(0x130);
