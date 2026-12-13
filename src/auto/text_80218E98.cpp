@@ -1149,15 +1149,15 @@ extern "C" s32 fn_80219958(void *widget, s32 message) {
     return baseWidgetOnMessage(widget, message);
 }
 #pragma dont_inline reset
-extern "C" void *constructWidgetWithWatch(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+/* Construct a widget like constructWidget, then store a watched 4-byte value pointer at +0x254, install the derived vtable, and register a notify watch on it when nonzero. */ extern "C" void *constructWidgetWithWatch(void *self, s32 x, s32 y, s32 flags, s32 drawer, s32 watched) {
     /* Initialize a UI object: set up base layout, store arg5 at 0x254, install vtable lbl_8033F4B8, and optionally attach data when arg5 is nonzero. */
-    constructWidget(arg0, arg1, arg2, arg3, 0, 0, arg4);
-    *(s32 *)((u8 *)arg0 + 0x254) = arg5;
-    *(void **)arg0 = lbl_8033F4B8;
-    if (arg5 != 0) {
-        addWidgetNotifyData(arg0, 0, (void *)arg5, 4);
+    constructWidget(self, x, y, flags, 0, 0, drawer);
+    *(s32 *)((u8 *)self + 0x254) = watched;
+    *(void **)self = lbl_8033F4B8;
+    if (watched != 0) {
+        addWidgetNotifyData(self, 0, (void *)watched, 4);
     }
-    return arg0;
+    return self;
 }
 
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802199D0(void *self, int shouldDelete) {
