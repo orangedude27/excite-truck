@@ -216,21 +216,21 @@ backward_check:
 #pragma scheduling on
 #pragma pop
 
-void seekPathCursor(void *pathCursor, float value) {
+/* Seek a path-follower cursor to time `value` (cursor +0xC) and reset its keyframe segment index (+8) to 0, then walk the index forward while the next keyframe's entry time is at or below the value, stopping at the curve's last segment. */ void seekPathCursor(void *cursor, float time) {
     /* Seek a path-follower cursor to `value`: store it as the current value (+0xC), reset the
        segment index (+8) to 0, then advance that index while the next keyframe's time (the
        second float, +8, of each 0x20-byte keyframe in the curve's array at curve+0x14) is
        at or below the value. */
-    float *keyframes;
-    int segment;
-    *(float *)((char *)pathCursor + 0xC) = value;
-    *(int *)((char *)pathCursor + 8) = 0;
-    if (*(void **)((char *)pathCursor + 4) == 0) return;
-    while (*(int *)((char *)pathCursor + 8) + 1 < *(int *)((char *)*(void **)((char *)pathCursor + 4) + 0x10)) {
-        segment = *(int *)((char *)pathCursor + 8);
-        keyframes = *(float **)((char *)*(void **)((char *)pathCursor + 4) + 0x14);
-        if (keyframes[segment * 8 + 8] > *(float *)((char *)pathCursor + 0xC)) return;
-        *(int *)((char *)pathCursor + 8) = *(int *)((char *)pathCursor + 8) + 1;
+    float *keyframeTimes;
+    int segmentIndex;
+    *(float *)((char *)cursor + 0xC) = time;
+    *(int *)((char *)cursor + 8) = 0;
+    if (*(void **)((char *)cursor + 4) == 0) return;
+    while (*(int *)((char *)cursor + 8) + 1 < *(int *)((char *)*(void **)((char *)cursor + 4) + 0x10)) {
+        segmentIndex = *(int *)((char *)cursor + 8);
+        keyframeTimes = *(float **)((char *)*(void **)((char *)cursor + 4) + 0x14);
+        if (keyframeTimes[segmentIndex * 8 + 8] > *(float *)((char *)cursor + 0xC)) return;
+        *(int *)((char *)cursor + 8) = *(int *)((char *)cursor + 8) + 1;
     }
 }
 
