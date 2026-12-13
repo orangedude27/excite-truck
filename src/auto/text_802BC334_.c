@@ -422,7 +422,7 @@ extern void MRModel_LoadModel(void);
 extern void *callOneArgThunk(void *, const char *);
 extern void *fn_802B2C34(void *, int);
 extern int fn_802BC4E0(void *);
-void fn_802BCFB0(int *);
+void releaseTreeListWrapper(int *);
 void releaseTextureRef(int);
 int MRModel_ReleaseResource(int);
 void releaseValueFile();
@@ -551,7 +551,7 @@ extern "C" void finalizeTreeVolumes(void) {
     offset = 0;
     for (; i < *count; i++) {
         entry = *(char **)&sTreeVolumeList + offset;
-        fn_802BCFB0((int *)(entry + 0x58));
+        releaseTreeListWrapper((int *)(entry + 0x58));
         releaseTextureRef(*(int *)(entry + 0x20));
         MRModel_ReleaseResource(*(int *)(entry + 0x18));
         *(int *)(entry + 0x18) = 0;
@@ -571,7 +571,7 @@ extern "C" void finalizeTreeVolumes(void) {
 /* Release and clear the object pointer stored at *slot: if non-null, destroy
  * the subobjects held at +8 and +4, run fn_802BD070 on the object, free it
  * with fn_80128668, and set *slot to null. */
-void fn_802BCFB0(int *slot) {
+void releaseTreeListWrapper(int *slot) {
     int object;
     object = *slot;
     if (object != 0) {
@@ -1089,7 +1089,7 @@ void unlinkAndFreeNode(void*, unsigned int);
 #pragma push
 #pragma scheduling invalid_target
 /* Release the pointer list stored at *slot (an owner's +4 / +8 subobject slot, see
- * fn_802BCFB0): clear its { item array, count, capacity } header, free it with
+ * releaseTreeListWrapper): clear its { item array, count, capacity } header, free it with
  * fn_80128668 and set the slot to null. */
 void fn_802BD018(void *slot) {
     struct PtrTable {
@@ -1190,7 +1190,7 @@ struct TreeVolume {
 };
 
 /* The treelist.trl wrapper allocated by fn_802BD210: the tree's frame-list
- * points and the two near-list groups built over them (fn_802BCFB0 releases
+ * points and the two near-list groups built over them (releaseTreeListWrapper releases
  * all three lists). */
 struct TreeLightObject {
     /* 0x00 */ struct TreePointList *frames;
