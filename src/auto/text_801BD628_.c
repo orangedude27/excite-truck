@@ -12,7 +12,7 @@ __declspec(section ".sdata") extern char csListTag[];
 __declspec(section ".sdata") extern char ccListTag[];
 __declspec(section ".sdata") extern char cxListTag[];
 __declspec(section ".sdata") extern char aListTag[];
-extern float lbl_80562848;
+extern float massPosBoundHi;
 extern int csRecords;
 extern int ccRecords;
 extern int massRecords, vehicleSlotIndex, vehicleSlotCapacity, aFlags, cxBuffer;
@@ -25,9 +25,9 @@ int isMassPositionValid(float *arg0) {
     /* Return 1 if all three components are within the finite bounds
        [-100000, 100000], else 0. */
     int result = 0;
-    if (arg0[0] >= massPosBound && arg0[0] <= lbl_80562848 &&
-        arg0[1] >= massPosBound && arg0[1] <= lbl_80562848 &&
-        arg0[2] >= massPosBound && arg0[2] <= lbl_80562848) {
+    if (arg0[0] >= massPosBound && arg0[0] <= massPosBoundHi &&
+        arg0[1] >= massPosBound && arg0[1] <= massPosBoundHi &&
+        arg0[2] >= massPosBound && arg0[2] <= massPosBoundHi) {
         result = 1;
     }
     return result;
