@@ -536,7 +536,7 @@ extern "C" s32 fn_8015782C(s32*, s32);
 extern "C" void* RingTracker_create(void*, s32, s32);
 extern "C" void* CrashTracker_create(void*, s32, s32);
 extern "C" void* fn_80157B00(void*, s32, s32);
-extern "C" void* fn_80157CF0(void*, s32, s32);
+extern "C" void* JumpComboTracker_create(void*, s32, s32);
 extern "C" void* fn_80157DA0(void*, s32, s32);
 extern "C" void* SpinTracker_create(void*, s32, s32);
 extern "C" void* fn_80158054(void*, s32, s32, void*);
@@ -603,7 +603,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&throwTracker);
         tracker = operatorNew(0x27C, (void*)(allocLabels + 0x5B8));
         if (tracker != 0) {
-            tracker = fn_80157CF0(tracker, configPtr, courseIndex);
+            tracker = JumpComboTracker_create(tracker, configPtr, courseIndex);
         }
         jumpComboTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&jumpComboTracker);
@@ -973,9 +973,9 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
     }
     return arg0;
 }
-extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2);
+extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2);
 #pragma opt_peephole off
-extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2) {
+extern "C" void* JumpComboTracker_create(void* arg0, s32 arg1, s32 arg2) {
     u8* ptr = (u8*)arg0 + 0x14;
     *(void**)((u8*)arg0 + 8) = ptr;
     *(void**)arg0 = lbl_8032F2BC;
