@@ -2214,17 +2214,12 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
     return obstacle;
 }
 void fn_801AD750(void *arg0, void *arg1) {
-    void *notifier;
     fn_801A9AB0(arg0, arg1);
     *(int *)((char *)arg0 + 0x240) = *(int *)((char *)arg1 + 0x80);
     if (arg0 != 0) {
-        notifier = arg0;
-        if (notifier != 0) {
-            notifier = (unsigned char *)notifier + 0x23C;
-        }
-        notifySecondDispatchListeners(notifier);
-        return;
+        arg0 = (unsigned char *)arg0 + 0x23C;
     }
+    notifySecondDispatchListeners(arg0);
 }
 #pragma pop
 extern void notifyEventListenersList2(void *arg0, void *arg1);
