@@ -15,6 +15,8 @@ extern double mslLog2(double);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float particleLog2Ten, particleLog2Two;
 extern double doubleTen, doubleTwo;
+#define pushStaticDtorRecord fn_8000D838
+#define constructArrayElements fn_8002F53C
 #pragma scheduling invalid_target
 void initWeatherParticleStatics(void) {
     /* Initialize module state, cache converted float constants, and register the callback table. */
