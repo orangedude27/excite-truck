@@ -9531,13 +9531,13 @@ extern "C" void fn_80228A6C(void *container) {
 
 extern "C" void fn_80228A80(void) {
     /* Empty no-op virtual method in the J2DTextBox widget group, sitting between
-       the vf4-forwarding fn_80228A6C and the vf5-invoking fn_80228A84.
+       the vf4-forwarding fn_80228A6C and the vf5-invoking renderTextBox.
        Does nothing; compiles to a bare 'blr'. */
 }
 
 /* Set a draw/color state from this object's parameters, invoke a virtual
    callback on its child object, then restore the previous state. */
-extern "C" void fn_80228A84(void *object) {
+extern "C" void renderTextBox(void *object) {
     s32 mode = *(s32 *)((u8 *)object + 0x270);
     s32 savedState[2];
     DrawList_saveViewport(savedState, mode, *(s32 *)((u8 *)object + 0x274),
