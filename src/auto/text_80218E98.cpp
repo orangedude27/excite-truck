@@ -70,7 +70,7 @@ extern "C" char sTextWidgetVtable[];
 extern "C" f32 lbl_8056352C;
 extern "C" f32 lbl_80563530;
 
-extern "C" void *lbl_8033DD20[];
+extern "C" void *sJ2DTextBoxVtable[];
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" char lbl_8033DCE8[];
 extern "C" s32 fn_8012C33C(void *);
@@ -9381,7 +9381,7 @@ extern "C" void drawSwfElement(void *element) {
     constructUiWidgetFromLayout();
     *(s32 *)((u8 *)widget + 0x244) = field244;
     *(void **)((u8 *)widget + 0x268) = 0;
-    *(void **)widget = lbl_8033DD20;
+    *(void **)widget = sJ2DTextBoxVtable;
     *(u8 *)((u8 *)widget + 0x26C) = 0;
     memset((u8 *)widget + 0x248, 0, 0x20);
 
@@ -9425,7 +9425,7 @@ extern "C" void drawSwfElement(void *element) {
 }
 #pragma pop
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void *lbl_8033DD20[];
+extern "C" void *sJ2DTextBoxVtable[];
 extern "C" s32 fn_8022882C(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) fn_80128668((void *)object);
@@ -9436,7 +9436,7 @@ extern "C" void *fn_8022886C(void *textBox, s32 unused, s32 modelView, s32 field
     /* Initialize a J2DTextBox-derived widget with its model view and default state. */
     constructUiWidgetFromLayout();
     *(s32 *)((u8 *)textBox + 0x244) = field244;
-    *(s32 *)textBox = (s32)lbl_8033DD20;
+    *(s32 *)textBox = (s32)sJ2DTextBoxVtable;
     *(s32 *)((u8 *)textBox + 0x268) = modelView;
     *(u8 *)((u8 *)textBox + 0x26C) = 0;
     memset((u8 *)textBox + 0x248, 0, 0x20);
@@ -9447,7 +9447,7 @@ extern "C" void *__dt__10J2DTextBoxFv(void *self, s32 shouldDelete) {
     /* J2DTextBox destructor: release owned subobject (+0x268) if flagged (+0x26C), chain to base destructor, and optionally delete. */
     if (self != 0) {
         u8 ownsSubObject = *(u8 *)((u8 *)self + 0x26C);
-        *(void ***)self = (void **)&lbl_8033DD20;
+        *(void ***)self = (void **)&sJ2DTextBoxVtable;
         if (ownsSubObject != 0) {
             void *subObject = *(void **)((u8 *)self + 0x268);
             if (subObject != 0) ((VfObjCall *)subObject)->vf2(1);
