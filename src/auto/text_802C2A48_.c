@@ -20,15 +20,15 @@ void initAnimBufferPool(void);
 extern unsigned char lbl_804C1328[];
 void setViewScaleRange(float, float, float);
 #pragma dont_inline on
-void selectVideoMode(int videoModeId) {
+/* Select a video mode: cache its id, copy the mode's width/height/pixel format into the screen globals and its scanline stride into gFrameBufferStride, then set the default viewport to 640x480. */ void selectVideoMode(int modeId) {
     /* Cache the selected video mode's dimensions/format and set the default viewport size. */
-    unsigned int *videoMode;
-    gSelectedVideoModeId = videoModeId;
-    videoMode = Vid_GetVideoModeInfo(videoModeId);
-    sScreenWidth = videoMode[0];
-    sScreenHeight = videoMode[1];
-    gDefaultPixelFormat = *(unsigned char *)(videoMode + 3);
-    gFrameBufferStride = (videoMode[2] >> 3) * videoMode[0];
+    unsigned int *modeInfo;
+    gSelectedVideoModeId = modeId;
+    modeInfo = Vid_GetVideoModeInfo(modeId);
+    sScreenWidth = modeInfo[0];
+    sScreenHeight = modeInfo[1];
+    gDefaultPixelFormat = *(unsigned char *)(modeInfo + 3);
+    gFrameBufferStride = (modeInfo[2] >> 3) * modeInfo[0];
     screenWidthPx = 0x280;
     screenHeightPx = 0x1E0;
 }
