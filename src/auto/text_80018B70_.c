@@ -305,10 +305,10 @@ void fn_800196F0(void) {
 
 #pragma dont_inline on
 s32 isQuitOrResetRequested(void) {
-    /* True if a quit/reset has been requested, a simple reset was triggered,
-     * or the display manager reports a pending fatal/display-reset (kind 2). */
+    /* True if a quit/reset has been requested (sResetRequested), a reset is pending,
+     * or the display/menu group-list check for slot 2 reports a pending state. */
     s32 shouldExit;
-    if ((s32)(u8)lbl_8055D588 != 0) {
+    if ((s32)(u8)sResetRequested != 0) {
         shouldExit = 1;
     } else {
         shouldExit = 0;
