@@ -887,7 +887,7 @@ extern "C" void fn_800A5954(void);
 
 extern "C" s32 getDeviceValue(void *);
 extern "C" s32 VFipdm_device_read(void *, s32, u32, s32, s32, s32);
-extern "C" s32 fn_800A7338(void *, s32 = 0);
+extern "C" s32 sendDeviceRequest(void *, s32 = 0);
 extern "C" s32 processDeviceRequest(void *, s32);
 extern "C" s32 acquireResourceSlot(void *, s32 *);
 #pragma dont_inline on
@@ -1075,7 +1075,7 @@ extern "C" s32 fn_800A6B74(void *);
 extern "C" s32 openDeviceForMount(void *device);
 
 
-extern "C" s32 fn_800A7338(void *object, s32 param);
+extern "C" s32 sendDeviceRequest(void *object, s32 param);
 
 
 #pragma push
