@@ -1072,7 +1072,7 @@ extern int initLineSampler(int, int, int);
 extern int getPlayerEntryCount(void);
 extern int loadStreamObjectOfType(void *, void **, int);
 extern void fn_80179320(void);
-extern void fn_8017D2CC(int);
+extern void initExtImpTabPool(int);
 extern void fn_80181FEC(void);
 extern void initVehicleAndAudioState(void);
 extern void fn_801A4E28(void);
@@ -1237,7 +1237,7 @@ void fn_80178DD4(int arg0)
   fn_801B52CC();
   initCollisionSystem();
   PumpSystemTasks();
-  fn_8017D2CC(0x200);
+  initExtImpTabPool(0x200);
   raceStepCount = var_r31;
   value = 1;
   version = (int) lbl_8055E430;

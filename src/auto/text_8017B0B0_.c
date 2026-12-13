@@ -1179,7 +1179,7 @@ void fn_8017D2C8(void *body, float *force, float *point) {
 }
 #pragma dont_inline reset
 
-void fn_8017D2CC(int arg0) {
+void initExtImpTabPool(int arg0) {
     /* Initialize an ext_imp_tab pool (0x28-byte entries): allocate storage and construct arg0 entries. */
     int (*create)(void *, void *, int, int, int) =
         (int (*)(void *, void *, int, int, int))constructNewArray;
@@ -1195,7 +1195,7 @@ void fn_8017D330(void) {
 }
 
 /**
- * Destroys the ext_imp_tab pool created by fn_8017D2CC: reset its allocation
+ * Destroys the ext_imp_tab pool created by initExtImpTabPool: reset its allocation
  * count and capacity, then free the backing storage (pointing one 0x10-byte
  * heap header before the entry array).
  */
