@@ -54,7 +54,7 @@ extern u8 lbl_80558A14;
 extern void queueResourceSetTocLoad(void*);
 extern void releaseResourceSet(void*);
 extern void fn_801DCDA0(void);
-extern void fn_801DCDA4(void);
+extern void shutdownGround(void);
 extern u8 lbl_8055D3B4;
 extern u8 lbl_8055D3B5;
 extern char lbl_8034F4C8[];
@@ -410,7 +410,7 @@ void fn_8000A7A8(void) {
 // Leaves a track: shuts the ground down and releases the three track effect
 // sets whose names loadTrackResources built in the block at lbl_8034F4C8.
 void fn_8000A808(void) {
-    /* fn_801DCDA4 frees the ground heightmap block lbl_80446F08 and clears the
+    /* shutdownGround frees the ground heightmap block lbl_80446F08 and clears the
      * ground update callback; releaseResourceSet releases one effect set by name and
      * frees its resource once nothing uses it any more. */
     typedef struct TrackEffectNames {
@@ -421,7 +421,7 @@ void fn_8000A808(void) {
     } TrackEffectNames;
     TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
 
-    fn_801DCDA4();
+    shutdownGround();
     releaseResourceSet(names->trackName);
     if (lbl_8055D3B4 != 0) {
         releaseResourceSet(names->resourceName);

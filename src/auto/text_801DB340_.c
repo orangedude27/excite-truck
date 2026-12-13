@@ -638,7 +638,7 @@ void fn_801DCDA0(void) {
 
 }
 
-void fn_801DCDA4(void) {
+void shutdownGround(void) {
     /* Shut down the ground: free the heightmap pixel block, run the descriptor's cleanup callback, then clear the ground state. */
     #define heightmapData   lbl_80446F08[2]
     #define cleanupCallback gGroundCleanupCallback
