@@ -1,18 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-/* fn_80129C24 seeds the seven RNG state blocks; fn_8012BE90 initializes the
+/* fn_80129C24 seeds the seven RNG state blocks; initTocLibSubsystem initializes the
  * TOC/resource subsystem; shutdownResourceSystem tears it down; fn_80129C60 is an empty
  * completion hook. */
 extern void fn_80129C24(void);
-extern int fn_8012BE90(void);
+extern int initTocLibSubsystem(void);
 extern void shutdownResourceSystem();
 extern void fn_80129C60(void);
 
 /* Startup step of AppMain: seed the seven RNG state blocks, then initialize the TOC/resource subsystem. */
 void initRandomAndResources(void) {
     fn_80129C24();
-    fn_8012BE90();
+    initTocLibSubsystem();
 }
 
 /* Shutdown step of AppMain: release the TOC/resource subsystem, then run its completion hook. */

@@ -1395,7 +1395,7 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
     return p;
 }
 #pragma pop
-extern "C" s32 fn_8012BE90(void) {
+extern "C" s32 initTocLibSubsystem(void) {
     /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
     fn_8012A648();
     gResourceSystemActive = 1;
