@@ -1271,18 +1271,18 @@ void setRequestedBlendMode(unsigned short blendMode) {
 }
 
 #pragma scheduling on
-void gxSetFogColor(int arg0, int arg1, int arg2)
+/* Set the global fog color from its red, green and blue components (alpha 0 byte) and mark the fog state dirty. */
+void gxSetFogColor(int red, int green, int blue)
 {
     typedef struct { unsigned char r, g, b, a; } Color4;
-    extern unsigned long fn_802CE9FC(unsigned long);
-    extern unsigned char lbl_804C97B0[];
-    Color4 c;
-    c = ((Color4 (*)(int, int, int, int))fn_802CE9FC)(arg0, arg1, arg2, 0);
-    lbl_804C97B0[1] = c.r;
-    lbl_804C97B0[2] = c.g;
-    lbl_804C97B0[3] = c.b;
-    lbl_804C97B0[4] = c.a;
-    lbl_804C97B0[0x1C] = 1;
+    extern unsigned char gGxFogState[];
+    Color4 color;
+    color = ((Color4 (*)(int, int, int, int))gxPackRGBA)(red, green, blue, 0);
+    gGxFogState[1] = color.r;
+    gGxFogState[2] = color.g;
+    gGxFogState[3] = color.b;
+    gGxFogState[4] = color.a;
+    gGxFogState[0x1C] = 1;
 }
 /* Set up a float interpolation in the GX state block (start +8, step +0x10, per-step increment +0xC), active only when |delta| exceeds the jitter threshold. */
 void fn_802D0014(float startValue, float endValue, float delta) {
