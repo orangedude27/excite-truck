@@ -10,7 +10,7 @@ extern s32 sHudColorBlack50;
 extern s32 sHudColorBlack64;
 extern s32 sArtSetHolderObject[0x54];
 extern void fn_80012384(void);
-extern s32 lbl_8035172C[];
+extern s32 sArtSetHolderDtorVtable[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -23,7 +23,7 @@ void fn_80012314(void) {
     sHudColorBlack50 = 0x7F000000;
     sHudColorBlack64 = 0x64000000;
     sArtSetHolderObject[0x14] = 0;
-    __register_global_object(&sArtSetHolderObject[0], &fn_80012384, &lbl_8035172C[0]);
+    __register_global_object(&sArtSetHolderObject[0], &fn_80012384, &sArtSetHolderDtorVtable[0]);
 }
 #pragma scheduling on
 
