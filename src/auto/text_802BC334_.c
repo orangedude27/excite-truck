@@ -34,10 +34,10 @@ struct TreeList {
 };
 __declspec(section ".data") extern int lbl_8034AB38;
 /* Returns a handle for the given resource path if valid and initialized, or -2 on failure. */
-int loadTreeTextureByName(int path) {
+/* Register texture `name` (scene id 0) when it resolves to a registered resource; otherwise return the invalid handle -2. */ int loadTreeTextureByName(int name) {
     int valid = 0;
-    if (path != 0 && fn_8012C33C() != 0) valid = 1;
-    if (valid != 0) return RegisterTextureByName(path, 0);
+    if (name != 0 && fn_8012C33C() != 0) valid = 1;
+    if (valid != 0) return RegisterTextureByName(name, 0);
     return -2;
 }
 
