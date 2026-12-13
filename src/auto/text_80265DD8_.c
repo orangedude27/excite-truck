@@ -1108,7 +1108,7 @@ void Camera_ResetSlots(void) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void shutdownSoundSystem(void) {
+/* Shut down the sound subsystem: unregister the event handler, free the captured keyframe list, destroy and null the sound object, and release the mixer volume handle. */ extern "C" void shutdownSoundSystem(void) {
     /* Shut down sound subsystems, unregister the event handler, and release the sound object. */
     extern void EventUnInstallHandler(void *);
     extern void fn_80278288(void);
