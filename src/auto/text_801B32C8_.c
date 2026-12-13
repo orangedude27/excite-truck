@@ -30,7 +30,7 @@ extern f32 lbl_80562624;
 extern void fn_8002F53C(void*, void*, void*, s32, s32);
 extern void buildSoundPools(void*);
 extern void fn_801B4204(void*);
-extern void fn_801B537C(void*);
+extern void uninstallReplayEventHandler(void*);
 extern s32 handleReplayCollisionEvent(void*);
 extern void fn_801B3C64(void*);
 extern void* destroyCollisionSoundManager(void*, s32);
@@ -496,8 +496,8 @@ void fn_801B3B24(void) {
 void fn_801B3B28(void) {
     /* Shut down this subsystem: unregister handlers fn_801B3390/handleReplayCollisionEvent, destroy the
        global object at lbl_8055E6C0, and clear the global pointer. */
-    fn_801B537C(fn_801B3390);
-    fn_801B537C(handleReplayCollisionEvent);
+    uninstallReplayEventHandler(fn_801B3390);
+    uninstallReplayEventHandler(handleReplayCollisionEvent);
     destroyCollisionSoundManager((void*)lbl_8055E6C0, 1);
     lbl_8055E6C0 = 0;
 }
