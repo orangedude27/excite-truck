@@ -25,7 +25,7 @@ struct Dummy_801E2100 {
     virtual int f6(void *a1, void *a2, int a3, int *a4);
 };
 #pragma cplusplus off
-extern void *lbl_8055EA40;
+extern void *secondaryCollisionGroup;
 extern void *primaryCollisionGroup;
 extern char lbl_8055EA38;
 extern f32 lbl_80562CD8;
@@ -148,7 +148,7 @@ void fn_801E2188(void) {
 void fn_801E21B4(void *collisionGroup) {
     /* Cache `collisionGroup` as the active secondary collision group, paired
      * with the primary group cached by fn_801E2188. */
-    #define gSecondaryCollisionGroup lbl_8055EA40
+    #define gSecondaryCollisionGroup secondaryCollisionGroup
     gSecondaryCollisionGroup = collisionGroup;
     #undef gSecondaryCollisionGroup
 }
@@ -159,7 +159,7 @@ void fn_801E21B4(void *collisionGroup) {
 void fn_801E21BC(void) {
 #define gCollisionGroupsReady lbl_8055EA38
 #define gPrimaryCollisionGroup primaryCollisionGroup
-#define gSecondaryCollisionGroup lbl_8055EA40
+#define gSecondaryCollisionGroup secondaryCollisionGroup
 #define CollisionGroup_prepare fn_801A47FC
 #define CollisionSystem_commit buildObstacleParamRegistry
     int resourceHandles[2];
@@ -190,16 +190,16 @@ void fn_801E222C(void) {
         ((void (*)(void))(*(void **)((char *)primaryCollisionGroup + 0x14)))();
         primaryCollisionGroup = 0;
     }
-    if (lbl_8055EA40 != 0) {
-        ((void (*)(void))(*(void **)((char *)lbl_8055EA40 + 0x14)))();
-        lbl_8055EA40 = 0;
+    if (secondaryCollisionGroup != 0) {
+        ((void (*)(void))(*(void **)((char *)secondaryCollisionGroup + 0x14)))();
+        secondaryCollisionGroup = 0;
     }
 }
 
 /* Enables every solid in both active collision groups by marking each entry active. */
 void fn_801E2294(void) {
 #define gPrimaryCollisionGroup primaryCollisionGroup
-#define gSecondaryCollisionGroup lbl_8055EA40
+#define gSecondaryCollisionGroup secondaryCollisionGroup
 #define CollisionGroup_enableAll fn_801A47C8
     if (gPrimaryCollisionGroup != 0)
         ((void (*)(void *))CollisionGroup_enableAll)(gPrimaryCollisionGroup);
@@ -210,7 +210,7 @@ void fn_801E2294(void) {
 #undef CollisionGroup_enableAll
 }
 
-/* Descends one quadtree (primaryCollisionGroup / lbl_8055EA40) towards p's x/z cell and
+/* Descends one quadtree (primaryCollisionGroup / secondaryCollisionGroup) towards p's x/z cell and
    tests p against every enabled entry of each node on the way down. */
 static inline void QueryTree(void *g, void *p, f32 scale) {
     if (g != 0) {
@@ -371,7 +371,7 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
                     }
                 }
             }
-            item = lbl_8055EA40;
+            item = secondaryCollisionGroup;
             if ((s32)item != 0) {
                 minX = -0x2625A00;
                 maxX = 0x2625A00;
@@ -524,7 +524,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
         dirY = normal[1];
         dirZ = normal[2];
         meshLists[0] = primaryCollisionGroup;
-        meshLists[1] = lbl_8055EA40;
+        meshLists[1] = secondaryCollisionGroup;
         rangeScale = lbl_80562CD8;
         queryStorage.position.x = posX;
         queryStorage.position.y = posY;
@@ -592,7 +592,7 @@ extern "C" s32 fn_801E2640(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
             }
         }
         objLists[0] = primaryCollisionGroup;
-        objLists[1] = lbl_8055EA40;
+        objLists[1] = secondaryCollisionGroup;
         for (meshIndex = 0; meshIndex != 2; meshIndex++) {
             if (objLists[meshIndex]) {
                 for (j = 0; j < *(s32 *)objLists[meshIndex]; j++) {
