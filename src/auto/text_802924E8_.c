@@ -353,10 +353,16 @@ extern "C" int getChunkSys(const char *name, int unused) {
 #pragma pop
 
 #pragma cplusplus on
-/* Release a cached resource from gChunkCache; when its refcount reaches zero, destroy it (vtable slot 2, arg 1). */
+/* Drop one reference to a chunk system cached in gChunkCache; on the last
+ * reference run its deleting destructor (vtable +0x08) with the "delete" flag. */
 extern "C" void releaseCachedChunk(void *resource) {
+    class CachedChunkSystem {
+    public:
+        virtual void destroy(int deleting);
+    };
+
     if (releaseChunkCacheRef(gChunkCache, resource) != 0 && resource != 0) {
-        ((Dummy_80292B48 *)resource)->f0(1);
+        ((CachedChunkSystem *)resource)->destroy(1);
     }
 }
 #pragma cplusplus off
