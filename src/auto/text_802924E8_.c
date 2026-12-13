@@ -1496,18 +1496,20 @@ void fn_80294348(void* effect) {
 }
 
 #pragma scheduling invalid_target
-void drawWoodChunks(void *arg0) {
-    /* For each active record, dispatch it with MRModel_SetInstanceTransform using the per-record slot byte
-     * to select the base object pointer from the container. */
-    u8 *record = (u8 *)arg0 + 0x2C;
+void drawWoodChunks(void *effect) {
+    /* Wood chunk Effect's slot +0x14 virtual (the draw slot, as drawCarChunks is for
+     * the car vtable): for every active record, point the model instance at the
+     * record's transform -- the slot byte at record +0x40 picks which of the model
+     * handles at effect +0x08 it uses. */
+    u8 *record = (u8 *)effect + 0x2C;
     s32 index = 0;
     goto check;
 body:
-    MRModel_SetInstanceTransform(*(void **)((u8 *)arg0 + (*(u8 *)(record + 0x40) * 4) + 8), record);
+    MRModel_SetInstanceTransform(*(void **)((u8 *)effect + (*(u8 *)(record + 0x40) * 4) + 8), record);
     record += 0x44;
     index++;
 check:
-    if (index < *(s32 *)((u8 *)arg0 + 0x222C)) goto body;
+    if (index < *(s32 *)((u8 *)effect + 0x222C)) goto body;
 }
 #pragma scheduling on
 extern int randomIntBelow(int, void *, float, float, float);
