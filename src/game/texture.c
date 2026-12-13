@@ -750,7 +750,7 @@ DECL_SECTION(".sdata") extern char gTextureManager[];
 DECL_SECTION(".sdata") extern int gTextureSlotTable;
 #pragma small_data off
 #pragma pop
-extern float lbl_80564F40; /* 1.0f: floor for the scale fn_802CC550 weighs a slot by */
+extern float lbl_80564F40; /* 1.0f: floor for the scale clampTextureSlotWeight weighs a slot by */
 extern float lbl_80564F44; /* 1e-5f: weight a slot is raised to when it is just used */
 extern float lbl_8055FCC4; /* texel scale, set by fn_802CC518 */
       extern unsigned short lbl_8055FCA8; /* expected value (0x100) compared against a texture's referenced-object field at +0xC */
@@ -765,7 +765,7 @@ int fn_802CAF8C(int slot) {
     expected = lbl_8055FCA8;
     return *(unsigned short *)(*(slotEntry + 11) + 0xC) != expected;
 }
-void fn_802CC550(int, float, float);
+void clampTextureSlotWeight(int, float, float);
 /* Bind a texture slot as a render target: forward the slot's +0x28 GPU handle to the (no-op) texture trace hook. */ int Texture_BindRenderTarget(int textureSlot) {
     /* Forward a texture slot's +0x28 handle to the no-op trace hook fn_802DB2C0. */
     int *slotEntry = (int *)(gTextureSlotTable + textureSlot * 0x4C);
@@ -1773,7 +1773,7 @@ void fn_802CC518(int arg0, float arg1) {
     lbl_8055FCC4 = (2.0f * arg1) / (float)arg0;
 }
 /* Clamp a texture slot's keep-alive weight (+0x38) to a scaled minimum; ignore invalid indices, a disabled texture system, or unused slots. */
-void fn_802CC550(int textureIndex, float minWeight, float scale) {
+void clampTextureSlotWeight(int textureIndex, float minWeight, float scale) {
     #pragma scheduling invalid_target
     int slotOffset;
     char *textureSlot;
@@ -1797,7 +1797,7 @@ void fn_802CC550(int textureIndex, float minWeight, float scale) {
 }
 #pragma dont_inline off
 /* Marks a texture slot as used this pass: raises its keep-alive weight (+0x38)
- * to the floor fn_802CC550 keeps (the 1.0f / 1e-5f pair in .sdata2) and stamps
+ * to the floor clampTextureSlotWeight keeps (the 1.0f / 1e-5f pair in .sdata2) and stamps
  * its use count (+0x48) with 1000000, so the eviction pass fn_802CC770 - which
  * only weighs slots whose count is positive - leaves it resident.
  * The slot index -1 (no texture) is ignored. */
@@ -1807,7 +1807,7 @@ void fn_802CC550(int textureIndex, float minWeight, float scale) {
     int slotOffset;
     if (textureIndex == -1)
         return;
-    fn_802CC550(textureIndex, lbl_80564F40, lbl_80564F44);
+    clampTextureSlotWeight(textureIndex, lbl_80564F40, lbl_80564F44);
     slotOffset = textureIndex * 0x4C;
     *(int *)((char *)gTextureSlots + slotOffset + 0x48) = TEX_KEEP_USE_COUNT;
 #undef gTextureSlots

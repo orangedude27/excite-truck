@@ -556,7 +556,7 @@ extern void fn_802DB2B0(int);
 extern void fn_802DB2A0(void);
 extern void __AXDSPInitCallback_801293D0(void);
 extern void drRenderSurface(void *);
-extern void fn_802CC550(int, float, float);
+extern void clampTextureSlotWeight(int, float, float);
 extern float lbl_80564F58;
 extern float lbl_80564F5C;
 extern float lbl_804C5480[];
@@ -696,7 +696,7 @@ void fn_802CDB5C(int arg0) {
             }
             object = work.cur.object;
             drRenderSurface(object);
-            fn_802CC550(recordId, fxTable[work.cur.id],
+            clampTextureSlotWeight(recordId, fxTable[work.cur.id],
                         *(float *)((char *)object + 8));
             cursor += 0x10;
             callbackCount++;

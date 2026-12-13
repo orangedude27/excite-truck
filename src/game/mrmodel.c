@@ -3,7 +3,7 @@
 // Static-init thunk fn_802C8238 (+ .ctors slot 0x802ED5A4) remains in
 // auto/text_802C8238_.c pending a promotion pass.
 #include "types.h"
-extern void fn_802CC550(int, void *, float, float);
+extern void clampTextureSlotWeight(int, void *, float, float);
 extern void *getResourceData(int, int, u32 *, int *, u8 *, u8 *);
 extern void Abend_Panic(const char *, ...);
 extern void DCStoreRangeNoSync(const void *, u32);
@@ -304,7 +304,7 @@ void MRModel_SubmitDisplayEntries(int sortGroup) {
 /* No-op default lookup hook for model-element display data, called through a
  * (void *(*)(void *)) cast with a group entry's id at the MRModel_SubmitInstance /
  * fn_802C58FC submit paths. It returns without touching any register, so the id
- * passes straight through as the data pointer handed to fn_802CC550. */
+ * passes straight through as the data pointer handed to clampTextureSlotWeight. */
 void fn_802C57B0(void) { }
 
 #pragma push
@@ -317,7 +317,7 @@ void fn_802C57B0(void) { }
     extern void mrModelResetDisplayEntries(void);
     extern void MRModel_SubmitDisplayEntries(int);
     extern void fn_802C57B0(void);
-    extern void fn_802CC550(int, void *, float, float);
+    extern void clampTextureSlotWeight(int, void *, float, float);
     extern int fn_802C9638(void *, unsigned char *, float);
 
     struct ModelInstance *instance;
@@ -372,7 +372,7 @@ void fn_802C57B0(void) { }
                         void *lookupData;
                         ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, displayNode, transformId, entryId, entryStatus);
                         lookupData = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
-                        fn_802CC550(*(int *)displayNode, lookupData, distance, *(float *)((char *)lookupData + 0x18));
+                        clampTextureSlotWeight(*(int *)displayNode, lookupData, distance, *(float *)((char *)lookupData + 0x18));
                     }
                 }
             }
@@ -1571,7 +1571,7 @@ extern unsigned char gModelDrawContext[];
 extern float gModelBaseRadius;
 extern float PSVECSquareDistance(const float *, const float *);
 /* For each type-2 group of the model, cull it by SPHL sphere distance and submit
- * its eligible elements through MRModel_LinkDisplayEntry / fn_802CC550 using the global context. */
+ * its eligible elements through MRModel_LinkDisplayEntry / clampTextureSlotWeight using the global context. */
 /* Cull each type-2 group of a model instance by its SPHL bounding-sphere distance from the camera, then link a display entry for every eligible element and update that element's texture-slot weight. */ /* Submit eligible elements of the model's type-2 groups for display, culling groups by SPHL sphere distance first. */ void MRModel_SubmitType2Groups(int instanceId, float viewDistance) {
     char *group;
     int transformId;
@@ -1653,7 +1653,7 @@ extern float PSVECSquareDistance(const float *, const float *);
                 MRModel_LinkDisplayEntry(group, node, transformId, -1, 0);
                 lookupData = ((void *(*)(void *))fn_802C57B0)(
                     *(void **)(group + 0xC));
-                fn_802CC550(*(int *)node, lookupData, baseRadius,
+                clampTextureSlotWeight(*(int *)node, lookupData, baseRadius,
                             *(float *)((char *)lookupData + 0x18));
             }
         }
@@ -2317,7 +2317,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
                         node = *(void **)(nodeSlotOffset + (int)elem + 0x14);
                         ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, node, r20, (int)r21, entryStatus);
                         r4 = ((void *(*)(void *))fn_802C57B0)((void *)entry->id);
-                        fn_802CC550(*(int *)node, r4, savedScalar, *(float *)((char *)r4 + 0x18));
+                        clampTextureSlotWeight(*(int *)node, r4, savedScalar, *(float *)((char *)r4 + 0x18));
                     }
                 }
             }
