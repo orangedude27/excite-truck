@@ -1105,16 +1105,16 @@ extern s32 freeNewArrayBlock(s32);
 extern s32 releaseArtSet(s32);
 extern s32 releaseTextureRef(s32);
 extern s32 fn_80128668(void *);
-void *destroyMenuArtObject(void *this_, s32 shouldFree) {
+/* Virtual destructor: restore the base vtable, release the owned new[] block, art set and texture, and free the object itself when shouldFree is set. */ void *destroyMenuArtObject(void *obj, s32 shouldFree) {
     /* Destructor-like cleanup: reset vtable, release owned resources, optionally free storage. */
-    if (this_ != 0) {
-        *(void **)this_ = s_menuArtObjectVtable;
-        freeNewArrayBlock(*(s32 *)((u8 *)this_ + 0x18));
-        releaseArtSet(*(s32 *)((u8 *)this_ + 0x24));
-        releaseTextureRef(*(s32 *)((u8 *)this_ + 0x20));
-        if (shouldFree > 0) fn_80128668(this_);
+    if (obj != 0) {
+        *(void **)obj = s_menuArtObjectVtable;
+        freeNewArrayBlock(*(s32 *)((u8 *)obj + 0x18));
+        releaseArtSet(*(s32 *)((u8 *)obj + 0x24));
+        releaseTextureRef(*(s32 *)((u8 *)obj + 0x20));
+        if (shouldFree > 0) fn_80128668(obj);
     }
-    return this_;
+    return obj;
 }
 
 #pragma cplusplus on
