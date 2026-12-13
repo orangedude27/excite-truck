@@ -109,7 +109,7 @@ extern void *lbl_8055FA78;
 extern void *lbl_8055FA80;
 void destroyTreeShadowListPool(void *);
 void destroyRoadObjectPool(void *);
-void fn_802B9EC8(void *);
+void destroyRenderEntry(void *);
 void destroyRecordManager(void **);
 int releaseTextureRef(void);
 void* fn_802B8DA0(void* arg0, s32 arg1) {
@@ -906,7 +906,7 @@ void fn_802B9D08(void) {
     {
         char *clear = base + 0x64;
         *(int *)(clear + 4) = zero;
-        ((void (*)(void *, void *))fn_802B9EC8)(&lbl_8055FA80, clear);
+        ((void (*)(void *, void *))destroyRenderEntry)(&lbl_8055FA80, clear);
 clear = 0;
     }
     memset(base + 0xA0, 0, 0x10);
@@ -955,7 +955,7 @@ clear = 0;
     }
 }
 
-void fn_802B9EC8(void *arg0) {
+void destroyRenderEntry(void *arg0) {
     /* Destroys the object stored at *arg0: frees its owned array field,
        clears its first three words, frees the object, and clears the slot. */
     void *object = *(void **)arg0;
