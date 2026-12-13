@@ -1390,14 +1390,14 @@ extern void *fn_801E7840(int);
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus on
-extern "C" void DrawListWrapper_free(int element) {
+/* DrawListWrapper::free: return a wrapper to the static pool, and when no wrapper is live any more destroy the pool object through its vtable and clear the pool pointer. */ extern "C" void DrawListWrapper_free(int wrapper) {
     /* Return a DrawListWrapper to its pool and, once none remain live, destroy
      * the pool through its vtable and clear the static pool pointer. */
     class ObjectPoolView {
     public:
         virtual void release(int);
     };
-    Pool_Free(sDrawListPool, element);
+    Pool_Free(sDrawListPool, wrapper);
     if (--sDrawListLiveCount == 0) {
         if (sDrawListPool != 0)
             ((ObjectPoolView *)sDrawListPool)->release(1);
