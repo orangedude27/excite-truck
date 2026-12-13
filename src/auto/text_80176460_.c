@@ -58,7 +58,7 @@ extern void Abend_Log(const char *, ...);
 extern char lbl_803316EC[];
 extern char lbl_8033170C[];
 extern f32 lbl_8055E3FC;
-extern f32 lbl_80561B38;
+extern f32 kMaxPhysFrameDelta;
 extern f32 lbl_80561B3C;
 s32 MemStreamPtr_writeWord(s32, s32);
 s32 MemStreamPtr_write(s32, void *, s32);
@@ -801,7 +801,7 @@ void fn_80176BA8(void) {
 void updatePhysDriver(void) {
     f32 now = sCurrentGameTime;
     f32 delta = now - lbl_8055E3FC;
-    f32 upper = lbl_80561B38;
+    f32 upper = kMaxPhysFrameDelta;
     f32 lower;
     upper = upper < delta ? upper : delta;
     lower = lbl_80561B3C;
