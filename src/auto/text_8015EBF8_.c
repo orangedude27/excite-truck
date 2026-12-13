@@ -559,7 +559,7 @@ void fn_8015F558(void) {
     releaseParamEntryRegistry(&gParamRegistry);
 }
 
-void releaseParamObject(int *slot) {
+/* Destroys the param object stored at *slot: frees its owned array field, clears its first three words, ring-frees the object and clears the slot. */ void releaseParamObject(int *slot) {
     /* Destroys the object stored at *slot: frees its owned array field,
        clears its first three words, frees the object, and clears the slot. */
     void *object = *(void **)slot;
