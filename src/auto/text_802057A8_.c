@@ -9,13 +9,13 @@ extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
 extern unsigned char setViewRangeEnabled(unsigned char);
 extern void fn_80205D5C(void);
-extern int fn_80205964(void);
+extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void fn_80205FCC(void);
 extern void fn_802059C0(void);
 extern int fn_801B8570(void);
 extern void GetPlayerCarIndex(int);
-#pragma inline no fn_80205964
+#pragma inline no anyRacerRacing
 extern void DrawList_beginProjection(int);
 extern void beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
@@ -64,7 +64,7 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
 }
 
 #pragma dont_inline
-int fn_80205964(void) {
+int anyRacerRacing(void) {
     /* Check all players/entries: select each by index and return 1 if any passes fn_801B8570. */
     int index = 0;
     while (index < GetRacerCount()) {
@@ -388,7 +388,7 @@ void drawSplitScreenOverlay(void) {
     if (GetRacerCount() > 1) {
         previousState = setViewRangeEnabled(0);
         fn_80205D5C();
-        if (fn_80205964() != 0) {
+        if (anyRacerRacing() != 0) {
             drawSplitScreenDivider();
             fn_80205FCC();
         }
@@ -404,7 +404,7 @@ extern char lbl_8033BC40[];
 extern int GetRacerCount(void);
 extern unsigned char setViewRangeEnabled(unsigned char);
 extern void fn_80205D5C(void);
-extern int fn_80205964(void);
+extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void fn_80205FCC(void);
 extern void fn_802059C0(void);
