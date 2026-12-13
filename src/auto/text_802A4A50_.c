@@ -88,7 +88,7 @@ s32 MRModel_ReleaseModel(void);
 s32 releaseTextureRef(s32);
 extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
-s32 fn_802A597C(void);
+s32 destroyAllMistItems(void);
 s32 destroyEffect(void);
 s32 destroySnowSystem(s32, s32);
 void *destroyRainSystem(void *, s32);
@@ -222,7 +222,7 @@ extern "C" void initWeatherResources(void) {
     handle = snowModelInstance;
     if (handle != -1) { ((s32 (*)(s32))MRModel_ReleaseModel)(handle); snowModelInstance = -1; }
     releaseTextureRef(snowQuadTexture);
-    fn_802A597C();
+    destroyAllMistItems();
     handle = weatherParticleEffect;
     if (handle != 0) { ((s32 (*)(s32))destroyEffect)(handle); weatherParticleEffect = 0; }
     handle = gSnowSystem;
@@ -735,7 +735,7 @@ done:
 
 void *destroyMistItem(void *, s32);
 /* Destroys every registered effect object and resets the list count. */
-s32 fn_802A597C(void) {
+s32 destroyAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
