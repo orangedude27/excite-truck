@@ -506,7 +506,7 @@ void fn_801E8144(void) {
 extern void fn_80287AF0(void *);
 extern void drawModelNodes(void);
 #pragma cplusplus on
-extern "C" void fn_801E8148(void) {
+extern "C" void drawSceneObjects(void) {
     /* Call virtual method 2 on each object in the global object table, then run cleanup. */
     class VObj_801E8148 {
     public:
@@ -636,7 +636,7 @@ extern "C" void drawPlayerScene(void) {
 #define ReadPlayerViewportRect getPlayerViewportRect  /* per-player viewport rect out of the camera configs */
 #define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
 #define ApplySurfaceAngleTable fn_801E837C /* per-entry surface-angle table setup */
-#define DrawSceneObjects fn_801E8148       /* virtual method 2 on every scene object */
+#define DrawSceneObjects drawSceneObjects       /* virtual method 2 on every scene object */
 #define sDrawListBase lbl_80487D00         /* 0x38-byte draw-list block, one per player slot */
 #define sCarEntries gCarEffectIdTable          /* 8 car-manager slots */
 #define sSceneObjectCount lbl_8055EB34    /* registered scene objects */
