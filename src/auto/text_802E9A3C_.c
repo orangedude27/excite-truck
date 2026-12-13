@@ -221,7 +221,7 @@ void fn_802E9CAC(int eventArg) {
 #pragma scheduling on
 #pragma pop
 extern long initVfSystem(long, void *, void *);
-extern long fn_800B7DB0(long, void (*)(long), void (*)(int));
+extern long registerStatusCallbacks(long, void (*)(long), void (*)(int));
 extern long dispatchVfDriveRequest(long, long, long, void *);
 extern void Abend_Panic(const char *, ...);
 #pragma push
@@ -240,7 +240,7 @@ void fn_802E9CF0(void) {
     *(void *volatile *)(state + 4) = config;
     if (initVfSystem(0x20000, state, config) != 0)
         Abend_Panic(strings + 0x14C);
-    if (fn_800B7DB0(0, fn_802E9C68, fn_802E9CAC) != 0)
+    if (registerStatusCallbacks(0, fn_802E9C68, fn_802E9CAC) != 0)
         Abend_Panic(strings + 0x15C);
     if (dispatchVfDriveRequest(0, 0, 0, base + 0xB8) != 0)
         Abend_Panic(strings + 0x170);

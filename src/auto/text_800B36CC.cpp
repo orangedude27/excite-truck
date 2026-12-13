@@ -12619,7 +12619,7 @@ extern "C" s32 initVfSystem(s32 arg0) {
 extern "C" void fn_800B7E38(u32);
 /* Install status callback handlers for the requested subsystem and return 0 on
  * success or -1 on failure; returns -2 for an unknown subsystem id. */
-extern "C" s32 fn_800B7DB0(s32 subsystemId, Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
+extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
     s32 result;
     switch (subsystemId) {
     case 0:
