@@ -507,8 +507,8 @@ extern void fn_80287AF0(void *);
 extern void drawModelNodes(void);
 #pragma cplusplus on
 extern "C" void drawSceneObjects(void) {
-    /* Call virtual method 2 on each object in the global object table, then run cleanup. */
-    class VObj_801E8148 {
+    /* Draw hook pass: call every registered scene object's slot-0x10 method, then draw the effect systems and the model nodes. */
+    class SceneObject {
     public:
         virtual void m0();
         virtual void m1();
@@ -516,17 +516,17 @@ extern "C" void drawSceneObjects(void) {
         virtual void m3();
         virtual void m4();
     };
-    long offset;
-    long i;
-    VObj_801E8148 *obj;
+    long byteOffset;
+    long objectIndex;
+    SceneObject *object;
 
-    offset = 0;
-    i = 0;
-    while (i < lbl_8055EB34) {
-        obj = (VObj_801E8148 *)*(long *)((char *)lbl_8055EB3C + offset);
-        obj->m2();
-        offset += 4;
-        i++;
+    byteOffset = 0;
+    objectIndex = 0;
+    while (objectIndex < lbl_8055EB34) {
+        object = (SceneObject *)*(long *)((char *)lbl_8055EB3C + byteOffset);
+        object->m2();
+        byteOffset += 4;
+        objectIndex++;
     }
     fn_80287AF0(0);
     drawModelNodes();
