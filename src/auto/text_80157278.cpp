@@ -2696,39 +2696,38 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     }
     return result;
 }
-extern "C" volatile long long fn_8015B0A4(Unk801577F0 *arg0)
-{
-  f32 f;
-  s32 count = *((s32 *) (((u8 *) arg0) + 0x260));
-  *((s32 *) (((u8 *) arg0) + 0x264)) = 0;
-  if (count > 0)
-  {
-    void *r3 = *((void **) (((u8 *) arg0) + 0x258));
-    if (r3 != 0)
-    {
-      pushAwardStatEvent(r3, *((s32 *) (((u8 *) arg0) + 4)));
+extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
+char *__repair_addr;
+
+    f32 f;
+    s32 count = arg0->m260;
+    arg0->m264 = 0;
+    if (count > 0) {
+        void* r3 = *(void**)((u8*)arg0 + 0x258);
+        if (r3 != 0) {
+            ((void (*)(void*, s32, s32))pushAwardStatEvent)(r3, arg0->m4, count);
+        }
+        arg0->m260 = 0;
+        f32 a = F32_ZERO;
+        Unk801577F0* self = arg0;
+        f = F32_ONE;
+        self->m254 = a;
+        self->m25c = f;
+        self->v31();
     }
-    *((s32 *) (((u8 *) arg0) + 0x260)) = 0;
-    f32 a = F32_ZERO;
-    Unk801577F0 *self = arg0;
-    f = F32_ONE;
-    self->m254 = a;
-    self->m25c = f;
-    self->v31();
-  }
-  s32 zero = 0;
-  count = *((s32 *) (((u8 *) arg0) + 0x278));
-  f = F32_ZERO;
-  *((u8 *) (((u8 *) arg0) + 0x26C)) = zero;
-  *((f32 *) (((u8 *) arg0) + 0x270)) = f;
-  *((s32 *) (((u8 *) arg0) + 0x274)) = zero;
-  if (count > 0)
-  {
-    pushAwardStatEvent((void *) 0x50204, *((s32 *) (((u8 *) arg0) + 4)));
-    *((s32 *) (((u8 *) arg0) + 0x278)) = zero;
-  }
+    s32 zero = 0;
+__repair_addr = (char *)((u8*)arg0 + 0x278);
+
+    count = *(s32*)(__repair_addr);
+    f = F32_ZERO;
+    *(u8*)((u8*)arg0 + 0x26C) = zero;
+    *(f32*)((u8*)arg0 + 0x270) = f;
+    *(s32*)((u8*)arg0 + 0x274) = zero;
+    if (count > 0) {
+        ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x50204, arg0->m4, count);
+        *(s32*)((u8*)arg0 + 0x278) = zero;
+    }
 }
-#pragma scheduling on
 /* Resets per-entry state for this object and clears its aggregate/tail fields. */
 extern "C" void RingTracker_reset(Unk801577F0* tracker) {
     /* Reset the ring tracker: zero each record's three counters and value field,
@@ -3291,36 +3290,31 @@ extern "C" void resetTimedBonusTracker(Unk801577F0* tracker) {
 }
 #pragma push
 #pragma scheduling invalid_target
-extern "C" unsigned long long fn_8015C1B0(Unk801577F0 *arg0)
-{
-  s32 count = arg0->m260;
-  s32 zero = 0;
-  arg0->m264 = zero;
-  if (count > 0)
-  {
-    void *resource = *((void **) (((u8 *) arg0) + 0x258));
-    if (resource != 0)
-    {
-      pushAwardStatEvent(resource, *((s32 *) (((u8 *) arg0) + 4)));
+extern "C" void fn_8015C1B0(Unk801577F0* arg0) {
+    f32 f;
+    s32 count = arg0->m260;
+    arg0->m264 = 0;
+    if (count > 0) {
+        void* r3 = *(void**)((u8*)arg0 + 0x258);
+        if (r3 != 0) {
+            ((void (*)(void*, s32, s32))pushAwardStatEvent)(r3, arg0->m4, count);
+        }
+        arg0->m260 = 0;
+        f32 a = F32_ZERO;
+        f = F32_ONE;
+        arg0->m254 = a;
+        arg0->m25c = f;
+        arg0->v31();
     }
-    arg0->m260 = 0;
-    f32 z5c;
-    f32 z54;
-    z54 = F32_ZERO;
-    z5c = F32_ONE;
-    arg0->m254 = z54;
-    arg0->m25c = z5c;
-    arg0->v31();
-  }
-  if ((*((s32 *) (((u8 *) arg0) + 0x26c))) > 0)
-  {
-    pushAwardStatEvent((void *) 0x48203, *((s32 *) (((u8 *) arg0) + 4)));
-    *((s32 *) (((u8 *) arg0) + 0x26c)) = 0;
-  }
-  f32 tail = F32_ZERO;
-  *((s32 *) (((u8 *) arg0) + 0x274)) = zero;
-  *((f32 *) (((u8 *) arg0) + 0x278)) = tail;
-  *((f32 *) (((u8 *) arg0) + 0x27c)) = tail;
+    s32 count2 = *(s32*)((u8*)arg0 + 0x26C);
+    if (count2 > 0) {
+        ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, arg0->m4, count2);
+        *(s32*)((u8*)arg0 + 0x26C) = 0;
+    }
+    f = F32_ZERO;
+    *(s32*)((u8*)arg0 + 0x274) = 0;
+    *(f32*)((u8*)arg0 + 0x278) = f;
+    *(f32*)((u8*)arg0 + 0x27C) = f;
 }
 #pragma pop
 /* Per-frame update of a timed bonus tracker: book the value collected since the last frame
@@ -3591,17 +3585,14 @@ extern "C" void* fn_8015CBBC(void* self, s32 shouldDelete) {
 extern "C" u32 fn_8015CC28(void) { return 1; }
 
 #pragma scheduling reset
-s32 fn_8015CC30(void *arg0) {
-    f32 temp_f1;
-    f32 var_f0;
-
-    temp_f1 = *(f32 *)((u8 *)arg0 + 0x250);
-    if (temp_f1 < F32_ZERO) {
-        var_f0 = temp_f1 - F32_HALF;
+extern "C" s32 fn_8015CC30(void* arg0) {
+    f32 val = *(f32*)((u8*)arg0 + 0x250);
+    if (val < 0.0f) {
+        val = val - 0.5f;
     } else {
-        var_f0 = F32_HALF + temp_f1;
+        val = 0.5f + val;
     }
-    return (s32) var_f0;
+    return (s32)val;
 }
 /* Set the gain applied to a record's value (field at +0x250) on this record player. */
 extern "C" void fn_8015CC6C(void* player, f32 gain) {
