@@ -93,7 +93,7 @@ void *stringListDestroy(StringList *list, int freeObject) {
             index++;
         }
         freeNewArrayBlock(list->entries);
-        if (freeObject > 0) ((void (*)(void *))operatorDelete)(list);
+        if (freeObject > 0) ((void (*)(void *))fn_80128668)(list);
     }
     return list;
 }
