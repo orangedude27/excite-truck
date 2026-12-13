@@ -921,7 +921,7 @@ void fn_8023AEEC(void *selector) {
 
 s32 updateUiAnimationClock(s32);
 /* If the current mode (getActiveWindowMenuIndex) being 4 differs from the stored flag, updates the flag and sets state at offset 0x1C accordingly. */
-void fn_8023AEF8(void *obj) {
+void updateEraseDataPageFromMenu(void *obj) {
     unsigned int temp_r31;
 
     temp_r31 = getActiveWindowMenuIndex() == 4;
