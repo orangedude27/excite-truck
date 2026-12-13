@@ -42,7 +42,7 @@ extern int waveBucketOffsets[8];
 extern int lbl_8055CD7C;
 extern int operatorNewArray(int, void *);
 extern double mslSqrt(float, float, float);
-extern void *lbl_8055CD78;
+extern void *gWaterLayerMode;
 extern void fn_80128668(void*);
 extern char lbl_8055F981;
 extern int lbl_8055F97C;
@@ -274,7 +274,7 @@ void fn_802AE7C0(void) {
  * texture is in the archive (lbl_8055F980, read back by isSoftWaterMapPresent), builds the
  * grid pyramid's per-level offsets and allocates its buffer (fn_802AE5E0),
  * starts the subsystems, then takes the "water_layer" handle from the game
- * config (lbl_8055CD78, -1 when there is none) and the "crystal_mode" flag
+ * config (gWaterLayerMode, -1 when there is none) and the "crystal_mode" flag
  * (lbl_8055F981).  Last it lays out lbl_804BE090[1..7]: the running sum of the
  * eight tile footings below, i.e. where each level starts in the tile list.
  * The lbl_80564B40..f32Half globals are the .sdata2 copies of the
@@ -302,7 +302,7 @@ void fn_802AE7C0(void) {
     collectUMatSets();
     {
         ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
-        lbl_8055CD78 = config->lookup(lbl_8034A02C, -1); /* "water_layer" */
+        gWaterLayerMode = config->lookup(lbl_8034A02C, -1); /* "water_layer" */
     }
     {
         ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
@@ -340,7 +340,7 @@ void fn_802AE7C0(void) {
 #pragma scheduling invalid_target
 /* Run the shutdown/cleanup sequence for the UI/view subsystems and clear their global state. */
 void runUIFallbackCleanup(void) {
-    lbl_8055CD78 = (void *)-1;
+    gWaterLayerMode = (void *)-1;
     fn_802C10C4();
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)
         shutdownWaterSystem();
@@ -1577,7 +1577,7 @@ s32 fn_802B04D4(void *arg0) {
     if ((u8)lbl_8055F981 != 0) {
         return fn_801EA0E8(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
     }
-    modePtr = lbl_8055CD78;
+    modePtr = gWaterLayerMode;
     if ((s32)modePtr >= 0) {
         var_r0 = 0;
         temp_f2 = playAreaHalfExtent;
@@ -1607,9 +1607,9 @@ extern void fn_802C10C8(void);
  * fn_802C10C8 to run the sun/light per-frame tick (updateSunLightEffects) instead. */
 void fn_802B05D8(void) { fn_802C10C8(); }
 
-/* Get the "water_layer" handle from game config (lbl_8055CD78, -1 if none). */
+/* Get the "water_layer" handle from game config (gWaterLayerMode, -1 if none). */
 void* fn_802B05DC(void) {
-    return lbl_8055CD78;
+    return gWaterLayerMode;
 }
 
 char isSoftWaterMapPresent(void) {
