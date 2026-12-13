@@ -125,7 +125,7 @@ void *fn_802B51E4(int width, int height) {
     *(void **)(buffer + 8) = buffer + 0xC;
     return buffer;
 }
-void *fn_802B5240(void *path) {
+void *loadSimpleTga(void *path) {
     /* Open a 2D image (TGA-like) at path, allocate a width/height/pixels buffer,
        read its pixel data into it, and return the buffer (or NULL on failure). */
     int width;

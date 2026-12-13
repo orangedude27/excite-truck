@@ -933,7 +933,7 @@ s32 fn_802B6A70(s32 mode) {
 #pragma pop
 extern float lbl_8055FA18;
 extern s32 fn_802B6A70(s32);
-extern void *fn_802B5240(void *);
+extern void *loadSimpleTga(void *);
 extern void fn_802B52B4(void);
 extern s32 FileFindFirst(void *, void *, s32);
 extern s32 fileFindNext(s32, void *, s32);
@@ -1018,7 +1018,7 @@ void fn_802B6AC0(void) {
             exists = fn_80128690();
             if ((u8)exists == 0) fn_80128684();
             ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.formatBuffer, 0x40, lbl_8055CE90, mode, scratch.path);
-            texture = (struct Texture *)fn_802B5240(scratch.formatBuffer);
+            texture = (struct Texture *)loadSimpleTga(scratch.formatBuffer);
             if (texture != 0) {
                 width = texture->width;
                 entry->width = width;
