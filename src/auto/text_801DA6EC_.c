@@ -301,7 +301,7 @@ int fn_801DAD7C(void *ctx) {
 }
 #pragma scheduling on
 /* Reset each entry's path-follower cursor in the collection to time 0. */
-void pathmanResetCursors(void *collection) {
+/* For every entry in the pathman collection, seek its follower cursor (entry+0x28) back to time 0. */ void pathmanResetCursors(void *collection) {
     register int *list = (int *)collection;
     register int entryOffset = 0;
     register int index = 0;
