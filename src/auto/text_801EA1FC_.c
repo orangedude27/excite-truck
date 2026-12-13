@@ -73,7 +73,7 @@ extern f32 lbl_80562E54;
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-void fn_801EA31C(s32 *idPtr) {
+void resetViewToDefaults(s32 *idPtr) {
     /* Initialize the EB scene context when the view is reset: store the default
      * 2250.0 scale, derive a mode flag from the event-id query, configure the
      * projection (near/far/fov) and set the camera-mode/active flags. */
@@ -144,7 +144,7 @@ void fn_801EA404(s32 arg0, s32 arg1) {
 char isFixedViewMode(void) {
     /* Returns the camera/scene mode flag byte gFixedViewMode. When set, callers
      * pick the fixed projection constants and scene context [2] instead of the
-     * player-driven FOV and scene context [1]; cleared by fn_801EA31C when the
+     * player-driven FOV and scene context [1]; cleared by resetViewToDefaults when the
      * view is reinitialized. */
     return gFixedViewMode;
 }
