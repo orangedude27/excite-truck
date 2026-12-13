@@ -1572,19 +1572,19 @@ extern "C" long getGradeIndex(void);
     return gradeMet;
 }
 #pragma cplusplus off
-/* Return 1 if the looked-up event entry exists and its field at +8 is zero, else 0. */
-long hasChallengeContestRecord(void *event) {
-    long value;
-    void *result;
-    long flag;
+/* Return 1 if the looked-up challenge contest record exists and its grade field (+8) is still zero. */
+long hasChallengeContestRecord(struct ContestEvent *contestEvent) {
+    long contextValue;
+    void *contestRecord;
+    long gradeMet;
 
-    value = getContestContextValue();
-    result = getContestRecordEntry(getCurrentIdentSlot(), *(long *)((char *)event + 4), value, 0);
-    flag = 0;
-    if (result != 0 && *(long *)((char *)result + 8) == 0) {
-        flag = 1;
+    contextValue = getContestContextValue();
+    contestRecord = getContestRecordEntry(getCurrentIdentSlot(), contestEvent->contestId, contextValue, 0);
+    gradeMet = 0;
+    if (contestRecord != 0 && *(long *)((char *)contestRecord + 8) == 0) {
+        gradeMet = 1;
     }
-    return flag;
+    return gradeMet;
 }
 
 /* Challenge-path branch handler for dispatchContestEventByName: a constant "return true" predicate,
