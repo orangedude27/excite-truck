@@ -11,7 +11,7 @@ extern void *memset(void *, int, unsigned int);
 
 extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
-extern void fn_801EAB2C(void*);
+extern void initBaseObject(void*);
 #pragma cplusplus on
 class Dummy_801EAB90 {
 public:
@@ -37,7 +37,7 @@ extern short lbl_80562E28;
 extern u8 lbl_80339E60[];
 #define kBaseVTable lbl_80339E60
 #define kField38Init lbl_80562E28 /* -2 */
-void fn_801EAB2C(void * __restrict object) {
+void initBaseObject(void * __restrict object) {
     /* Initialize a base sound object: install the base vtable, set the embedded
      * transform to the identity-like pattern [1,0,0,0]*3, and default +0x38 to -2. */
     float b;
@@ -117,7 +117,7 @@ s16 fn_801EAC3C(void* seqHeap) {
 /* PSSystem::SeqHeap constructor: run base init, install the SeqHeap vtable,
  * allocate the heap buffer of heapSize bytes, bind sequenceId, return the object. */
 void* seqHeapInit(void* object, s32 sequenceId, s32 heapSize) {
-    fn_801EAB2C(object);
+    initBaseObject(object);
     *(u32*)object = (u32)gSeqHeapVTable;
     *(s32*)((u8*)object + 0x3C) = mrModelCreateFromPath(heapSize, 0, 0);
     fn_801EAB80(object, sequenceId);
@@ -157,7 +157,7 @@ void fn_801EAD5C(void* obj) {
  * initializes the embedded subobject at +0x34, clears the 0x40-byte payload at
  * +0x3C, and marks the handle at +0x70 as invalid (-1). */
 void *initModelInstanceObject(void *arg0, s32 arg1) {
-    fn_801EAB2C(arg0);
+    initBaseObject(arg0);
     *(void **)arg0 = gModelInstanceVTable;
     fn_801EAB80(arg0, arg1);
     memset((u8 *)arg0 + 0x3C, 0, 0x40);
@@ -258,6 +258,6 @@ extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
-extern void fn_801EAB2C(void*);
+extern void initBaseObject(void*);
 extern void fn_801EAB80(void*, s32);
 extern u8 gSeqHeapVTable[];

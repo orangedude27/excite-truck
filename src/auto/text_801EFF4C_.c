@@ -1276,7 +1276,7 @@ extern char sWheelModInvalidStatePanic[];
 }
 #pragma pop
 short fn_801EAC3C(void);
-int fn_801EAB2C(void);
+int initBaseObject(void);
 int fn_801EAB80(void *, int);
 int fn_80297988(void *);
 int memset(void *, int, unsigned int);
@@ -1285,7 +1285,7 @@ extern char gWorldObjectVTable[];
  * copy the creation record into the object stream (offset kept at +0x34),
  * clear its data block, and register it as a listener. */
 void *initWorldObject(void *object, int initRecord) {
-    fn_801EAB2C();
+    initBaseObject();
     *(int **)object = (int *)gWorldObjectVTable;
     fn_801EAB80(object, initRecord);
     memset((char *)object + 0x3C, 0, 0x44);

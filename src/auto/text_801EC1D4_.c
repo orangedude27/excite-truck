@@ -298,7 +298,7 @@ void fn_801EC714(void *arg0, float *outX, float *outY) {
     *outY = curve->interceptY + (*curve->input * curve->slopeY);
 }
 
-extern void *fn_801EAB2C(void);
+extern void *initBaseObject(void);
 extern void WaitForNamedResource(char *);
 extern int fn_802792E4(char *);
 extern void fn_801EA59C(int, int, void *);
@@ -323,7 +323,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   int var;
   int t;
   int idx;
-  fn_801EAB2C();
+  initBaseObject();
   *((int *) (a0 + 0x18C)) = 0;
   *((void **) a0) = lbl_8033A300;
   *((int *) (a0 + 0x1DC)) = 0;
