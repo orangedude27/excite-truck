@@ -72,7 +72,7 @@ extern s32 rebuildDebugWaterLayerList(void);
 extern char lbl_8055FA31;
 extern s32 lbl_8055FA3C;
 extern s32 debugSelectedObjectIndex;
-extern s32 fn_802B5D2C(const char *, s32);
+extern s32 parseTaggedInt(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
 extern s32 getMaterialSetAt(s32);
 extern s32 getTweakers(s32, void **, s32, s32);
@@ -241,7 +241,7 @@ void fn_802B5CCC(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Formats a "%s:%%d" pattern for the given name and parses one integer from the input string, or -1 on failure. */
-s32 fn_802B5D2C(const char *name, s32 input) {
+s32 parseTaggedInt(const char *name, s32 input) {
     char formatBuf[0x40];
     s32 value;
     ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(formatBuf, 0x40, lbl_8055CE38, name);
@@ -254,10 +254,10 @@ s32 fn_802B5D2C(const char *name, s32 input) {
 
 #pragma push
 #pragma dont_inline on
-/* Parse the "object:"-tagged integer from a text line via fn_802B5D2C; returns -1 when absent. */
+/* Parse the "object:"-tagged integer from a text line via parseTaggedInt; returns -1 when absent. */
 s32 fn_802B5D94(s32 text) {
 #define TAG_OBJECT lbl_8055CE40
-    return fn_802B5D2C(TAG_OBJECT, text);
+    return parseTaggedInt(TAG_OBJECT, text);
 #undef TAG_OBJECT
 }
 
@@ -272,9 +272,9 @@ u32 fn_802B5DA0(void) {
 
 extern s32 boundedSprintf(char *, s32, const char *, s32);
 extern s32 fn_802B05DC(void);
-extern s32 fn_802B5D2C(const char *, s32);
+extern s32 parseTaggedInt(const char *, s32);
 __declspec(section ".sdata") extern const char lbl_8055CE38[];
-__declspec(section ".sdata") extern const char lbl_8055CE48[]; /* "layer" -- tag parsed by fn_802B5D2C */
+__declspec(section ".sdata") extern const char lbl_8055CE48[]; /* "layer" -- tag parsed by parseTaggedInt */
 __declspec(section ".sdata") extern const char lbl_8055CE50[];
 typedef struct {
     s32 w[5];
@@ -309,7 +309,7 @@ extern Fn802B83CCEntry lbl_8034A95C[];
 #pragma scheduling on
 /* Predicate for the "layer" tag: true when `text` (a string passed as a number,
  * the way these tag helpers take it) carries a "layer:<n>" value naming a water
- * layer other than the one in use.  fn_802B5D2C parses the tag and answers -1
+ * layer other than the one in use.  parseTaggedInt parses the tag and answers -1
  * when it is absent; fn_802B05DC returns the "water_layer" index taken from the
  * game config (gWaterLayerMode, -1 when there is none).
  * Proposed name: IsLayerChangeRequested */
@@ -317,7 +317,7 @@ s32 fn_802B5DD0(s32 text) {
     s32 parsedLayer;
     s32 waterLayer;
     s32 result;
-    parsedLayer = fn_802B5D2C(lbl_8055CE48 /* "layer" */, text);
+    parsedLayer = parseTaggedInt(lbl_8055CE48 /* "layer" */, text);
     waterLayer = fn_802B05DC();
     result = 0;
     if ((parsedLayer != -1) && (parsedLayer != waterLayer)) {
@@ -332,22 +332,22 @@ extern s32 KERNEL_GetTimeMs(void);
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Parse the "layer" tag from `text` (a string passed as a number) into the
- * selected-layer global lbl_8055FA28; fn_802B5D2C returns -1 when absent.
+ * selected-layer global lbl_8055FA28; parseTaggedInt returns -1 when absent.
  * Then reset the reference time lbl_8055FA08 to -100.0f (lbl_80564C5C). */
 void fn_802B5E24(s32 text) {
-    lbl_8055FA28 = fn_802B5D2C(lbl_8055CE48, text);
+    lbl_8055FA28 = parseTaggedInt(lbl_8055CE48, text);
     lbl_8055FA08 = lbl_80564C5C;
 }
 
 /* Parses the "brush" tag from `text` (a string passed as a number) into
- * lbl_8055FA2C, via fn_802B5D2C which returns -1 when the tag is absent, then
+ * lbl_8055FA2C, via parseTaggedInt which returns -1 when the tag is absent, then
  * resets lbl_8055FA10 to -100.0f (the constant lbl_80564C5C). */
 void fn_802B5E58(s32 text) {
     extern s32 lbl_8055FA2C;
     extern float lbl_8055FA10;
     extern float lbl_80564C5C;
     extern const char lbl_8055CE50[];
-    lbl_8055FA2C = fn_802B5D2C(lbl_8055CE50, text);
+    lbl_8055FA2C = parseTaggedInt(lbl_8055CE50, text);
     lbl_8055FA10 = lbl_80564C5C;
 }
 
@@ -355,8 +355,8 @@ void fn_802B5E58(s32 text) {
 #pragma processor 750
 #pragma scheduling invalid_target
 u32 fn_802B5E8C(s32 text) {
-    /* Returns a nonzero mask if the "brush" value in text parses (fn_802B5D2C did not return -1), else 0. */
-    s32 parsedValue = fn_802B5D2C(lbl_8055CE50, text);
+    /* Returns a nonzero mask if the "brush" value in text parses (parseTaggedInt did not return -1), else 0. */
+    s32 parsedValue = parseTaggedInt(lbl_8055CE50, text);
     return (u32)((-1 - parsedValue) | (parsedValue + 1)) >> 31;
 }
 #pragma pop
