@@ -1692,7 +1692,7 @@ extern "C" s32 UIStyle_allocate(void *);
 extern "C" void clearMenuGroupSelection(s32);
 extern "C" void UiGroup_SetCurrentWidget(s32, void *);
 /* Notify this widget of a state change, clear its bound value, and if its cursor still selects it, mark this widget as the current selection. */
-extern "C" void resetWidgetSelection(void *widget) {
+/* Dispatch widget action 2, clear its menu group's selection key, and re-mark this widget current if the cursor still selects it. */ extern "C" void resetWidgetSelection(void *widget) {
     struct Dispatch {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
