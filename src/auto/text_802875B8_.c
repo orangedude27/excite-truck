@@ -145,7 +145,7 @@ void fn_802876A8(void *obj) {
     hideActiveWindowGroup(0x1D);
 }
 
-void fn_802876E8(void *arg0) {
+void tickTimedUiGroupCopy(void *arg0) {
 #define startTime field_18
 #define expired field_1C
     /* Mark this timer expired once the elapsed time exceeds the 1.5s threshold, then stop the associated sound. */
