@@ -117,7 +117,7 @@ extern void Abend_Log(const char *, ...);
 extern int scoreCameraRegion(void *, void *, float *, int);
 extern int findBestRegion(void *, int);
 /* Zero all four components of vec (a 4-float vector). lbl_80563E78 is 0.0f. */
-void fn_80270AE8(void *vec) {
+void zeroVec4(void *vec) {
     float zero = lbl_80563E78;
     ((float *)vec)[0] = zero;
     ((float *)vec)[1] = zero;

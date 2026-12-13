@@ -3,7 +3,7 @@
 
 extern unsigned char gCameraPitchState;
 extern unsigned char lbl_8049A218[];
-extern void fn_80270AE8(void);
+extern void zeroVec4(void);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float lbl_8055F528, cameraPitchLimit, lbl_8055F530, lbl_8055F534;
@@ -11,14 +11,14 @@ extern float lbl_80563F2C, lbl_80563F30, lbl_80563F34, lbl_80563F38;
 #pragma scheduling invalid_target
 /* Static initializer: resets gCameraPitchState state, copies default float
    parameters into lbl_8055F528..lbl_8055F534, and constructs the 4-entry
-   lbl_8049A218 array (0x10 bytes each) using fn_80270AE8. */
+   lbl_8049A218 array (0x10 bytes each) using zeroVec4. */
 void initCameraPitchStatics(void) {
     fn_8000D838(&gCameraPitchState);
     lbl_8055F528 = lbl_80563F2C;
     cameraPitchLimit = lbl_80563F30;
     lbl_8055F530 = lbl_80563F34;
     lbl_8055F534 = lbl_80563F38;
-    fn_8002F53C(lbl_8049A218, fn_80270AE8, 0, 0x10, 4);
+    fn_8002F53C(lbl_8049A218, zeroVec4, 0, 0x10, 4);
 }
 #pragma scheduling on
 #include <types.h>
