@@ -386,12 +386,12 @@ second_test:
 #pragma scheduling on
 #pragma pop
 int fn_80176F9C(void);
-void fn_801770C8(void);
+void startSceneChangeFadeOut(void);
 void armPhysicsFadeOut(void);
 void startDspIfIdle(void) {
-    // Start the DSP physics fader (fn_801770C8) only when no fader is active.
+    // Start the DSP physics fader (startSceneChangeFadeOut) only when no fader is active.
     if (fn_80176F9C() == 0) {
-        fn_801770C8();
+        startSceneChangeFadeOut();
     }
 }
 
@@ -494,7 +494,7 @@ void startPhysicsFadeOut(void) {
 /* Initializes the fade/state block in lbl_80430558 for a fade-out using fn_80176DD4
  * as completion callback: sets callback/time/state fields, latches time values,
  * clears alpha, then marks fade active. */
-void fn_801770C8(void) {
+void startSceneChangeFadeOut(void) {
     *(void **)(lbl_80430558 + 0x10) = fn_80176DD4;
     *(s32 *)(lbl_80430558 + 0xC) = 2;
     *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)fn_80176DD4);
