@@ -403,8 +403,8 @@ char *skipLeadingWhitespace(char *str) {
     char *p = str;
     unsigned char byte;
     int c;
-    int ctypeTable = *(int *)((char *)&__current_locale + 0x38);
-    while ((byte = *p, c = (signed char)byte) && ((c < 0 || c >= 0x100) ? 0 : (*(unsigned short *)(*(int *)(ctypeTable + 8) + c * 2) & 0x100)))
+    int ctypeMap = *(int *)((char *)&__current_locale + 0x38);
+    while ((byte = *p, c = (signed char)byte) && ((c < 0 || c >= 0x100) ? 0 : (*(unsigned short *)(*(int *)(ctypeMap + 8) + c * 2) & 0x100)))
         p++;
     return p;
 }
