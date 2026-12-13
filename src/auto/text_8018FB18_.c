@@ -68,7 +68,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 extern s32 isReplayPlayback(void);
 extern int fn_80190D9C(float, float, float);
 extern void DBPrintf_801797A8(const char *, ...);
-extern int fn_80190CD0(float, float, float);
+extern int quantizeTo4BitLevel(float, float, float);
 extern int fn_80190D38(float, float, float);
 extern int fn_80190E00(void *);
 extern void *getArenaMaster(void);
@@ -796,10 +796,10 @@ extern "C" void fn_80190388(void *arg0)
             ((unsigned char (*)(float, float, float))fn_80190D38)(
                 driver->sub4->d10(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->nib.high =
-            ((unsigned char (*)(float, float, float))fn_80190CD0)(
+            ((unsigned char (*)(float, float, float))quantizeTo4BitLevel)(
                 driver->sub4->d18(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->nib.low =
-            ((unsigned char (*)(float, float, float))fn_80190CD0)(
+            ((unsigned char (*)(float, float, float))quantizeTo4BitLevel)(
                 driver->sub4->d1C(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->flags.carType =
             (unsigned char)(driver->sub4->d20() + 1);
@@ -1068,7 +1068,7 @@ extern "C" void fn_80190CBC(void *container) {
 
 #pragma scheduling invalid_target
 /* Returns a 4-bit quantized level (0-15) for value interpolated between min and max. */
-int fn_80190CD0(float value, float min, float max) {
+int quantizeTo4BitLevel(float value, float min, float max) {
     float clamped = 1.0f;
     float t = (value - min) / (max - min);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
