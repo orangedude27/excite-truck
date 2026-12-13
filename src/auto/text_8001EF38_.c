@@ -528,7 +528,7 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
 extern char lbl_802FE0A0[];
 extern char gAchievementProfileCounters[];
 extern char gAchievementGlobalCounters[];
-s32 getAchievementCounterValue(s32 counterId, s32 profileIndex) {
+/* Returns the global counter plus the profile's counter for counterId in profile 0-3, or logs an error and returns 0 for a bad profile. */ s32 getAchievementCounterValue(s32 counterId, s32 profileIndex) {
     /* Return the stored achievements value for a counter in the given profile block. */
     if (profileIndex >= 0 && (u32)profileIndex < 4) {
         return *(s32 *)(gAchievementGlobalCounters + counterId * 4)
