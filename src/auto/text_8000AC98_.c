@@ -1137,7 +1137,7 @@ int flushQueuedDrawing(void);
 int DrawList_resetAlpha(void);
 extern int lbl_80558A48;
 extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
-void queuePlayerGameOverride(int value, int playerIndex) {
+/* Set the queued one-shot player override for one player, or for all four players when playerIndex is -1. */ void queuePlayerGameOverride(int value, int playerIndex) {
     /* Set the queued one-shot override for one player, or for all four when index is -1. */
     int i;
     if (playerIndex == -1) {
