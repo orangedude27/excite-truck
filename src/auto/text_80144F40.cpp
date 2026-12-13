@@ -2875,7 +2875,7 @@ extern "C" void fn_8014862C(void *arg0)
 }
 
 extern "C" void releaseBoxCmdTable(void *);
-extern "C" void releaseBoxCmdTable(void *slot) {
+/* Release the box_cmd item table an object holds at the given slot (+0x14 of the baseline object): free its record array, clear the header, free the table block, empty the slot. */ extern "C" void releaseBoxCmdTable(void *slot) {
     /* ReleaseItemTable: tears down the item table an object holds in the slot it
      * is given -- the member at +0x14 of the "baseline" object fn_80146C2C builds
      * (its "box_cmd" table), released by that object's destructor destroyBaseline.
