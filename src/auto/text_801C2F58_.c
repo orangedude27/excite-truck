@@ -2319,12 +2319,12 @@ void fn_801C7EF4(void) {
 }
 
 extern char lbl_8055A964[7];
-/* Saves the current string buffer (consoleLine) into lbl_80438280, clears the
- * current buffer, and defaults the saved buffer to "all" if it is empty. */
+/* Debug-menu action "who": save the name list typed into the text field as
+ * sWhoList (empty means every player, i.e. "all"), then clear the field. */
 void applyWhoListAll(void) {
-    strcpy(lbl_80438280, consoleLine);
-    strcpy(consoleLine, emptyLineString);
-    if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A964);
+    strcpy(sWhoList, sInputLine);
+    strcpy(sInputLine, STR_EMPTY);
+    if (sWhoList[0] == 0) strcpy(sWhoList, STR_ALL);
 }
 
 #pragma push
