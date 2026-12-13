@@ -698,7 +698,7 @@ void fn_8027B94C(void *groupIndex) {
 // (the sub-table at +0x2370 within that player's block) is valid, else 0.
 // Temporarily makes `player` the current player so the list pointer resolves
 // against it, runs the validity check, then restores the previously current player.
-long isPlayerSecondaryListValid(void *listIndex, long player) {
+/* Returns 1 when every entry of player's secondary event list at slot `listIndex` (the +0x2370 sub-table) reports valid, restoring the previously current player afterwards. */ long isPlayerSecondaryListValid(void *listIndex, long player) {
     long savedPlayer;
     long allValid;
     savedPlayer = getCurrentIdentSlot();
