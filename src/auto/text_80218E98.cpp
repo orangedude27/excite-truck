@@ -1726,23 +1726,24 @@ extern "C" void updateCursorIconSelection(void *widget, s32 mode) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 getCursorIconState(void *arg0) {
-    unsigned char *base = (unsigned char *)arg0;
-    unsigned int flag = *(unsigned char *)getUiModeFlag();
-    s32 first, second;
-    s32 *p;
-    s32 *temp;
-    s32 temp2;
-    first = 0;
-    if (flag != 0)
-        first = 2;
-    second = 0;
-    temp = *(s32 **)(base + 0x254);
-    p = temp;
-    if (p != 0 && *p == *(s32 *)(base + 0x258))
-        second = 1;
-    temp2 = (s32)(((unsigned int)((-second) | second)) >> 31);
-    return temp2 | first;
+extern "C" s32 getCursorIconState(void *widgetObject) {
+    /* Menu state for this cursor-bound widget: -1 while the menu cursor selects
+     * this entry, 2 when the UI mode flag byte is set, otherwise 0. */
+    CursorIconWidget *widget = (CursorIconWidget *)widgetObject;
+    unsigned int uiModeFlag = *(unsigned char *)getUiModeFlag();
+    s32 modeState;
+    s32 selected;
+    s32 *cursor;
+    s32 selectedMask;
+    modeState = 0;
+    if (uiModeFlag != 0)
+        modeState = 2;
+    selected = 0;
+    cursor = widget->cursor;
+    if (cursor != 0 && *cursor == widget->cursorId)
+        selected = 1;
+    selectedMask = (s32)(((unsigned int)((-selected) | selected)) >> 31);
+    return selectedMask | modeState;
 }
 #pragma dont_inline off
 /* Draw a cursor-bound icon: copy the current UI transform, damp its X translation while the entry is unselected (or the UI mode byte is clear), apply it, then pass the graphic and its box to the widget's drawer callback. */ extern "C" void drawCursorIcon(void *widget) {
