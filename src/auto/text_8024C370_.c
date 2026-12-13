@@ -10,7 +10,7 @@ extern void clearIdentSlots(void);
 extern char *getIdentName(int); /* per-slot display name, 0x12 bytes */
 extern void nameCurrentIdentSlot(void *);
 extern int fn_802E8D84(void);
-extern void fn_802E7128(void);
+extern void saveGameNow(void);
 void releaseFontBlock(void *);
 void fn_80128668(void *);
 /* fn_80128668 = freeNewedObject: releases an object allocated by C++ new (MemFreeRing(object, 3)).
@@ -654,7 +654,7 @@ void fn_8024CF60(void) {
         clearIdentSlots();                  /* clear its registered save blocks */
         nameCurrentIdentSlot(getIdentName(slot)); /* mark it in use, named after the slot */
         if (fn_802E8D84() != 0)
-            fn_802E7128();              /* build and write the memory-card image */
+            saveGameNow();              /* build and write the memory-card image */
     }
 }
 #pragma dont_inline reset

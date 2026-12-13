@@ -1336,7 +1336,7 @@ extern s32 sumChallengeElements(s32);
 extern s32 getTutorialLevel(void);
 extern s32 MSingle_DoEventForTarget(s32, void *);
 extern s32 getInputNibble(void);
-extern s32 fn_802E7128(void);
+extern s32 saveGameNow(void);
 #pragma cplusplus on
 struct Obj_80161F10 {
     virtual void unused0();
@@ -1399,7 +1399,7 @@ extern "C" void startTutorialChallenge(s32 arg0, s32 arg1) {
     fn_80137C80(0);
     ClearAchievementBlocksThunk();
     getTutorialLevel();
-    fn_802E7128();
+    saveGameNow();
 }
 #pragma cplusplus off
 #pragma dont_inline reset

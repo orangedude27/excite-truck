@@ -329,7 +329,7 @@ loop_check:
 
 /* Public "save now" entry point: builds the MCSH memory-card image from the
  * registered save records and writes it to the card (writeMemCardSaveImage). */
-void fn_802E7128(void) { writeMemCardSaveImage(); }
+void saveGameNow(void) { writeMemCardSaveImage(); }
 
 /* Hook run before every read of the save image from the memory card (with
  * fn_802E6CA8) and once during bootstrap: there is nothing to flush or cancel

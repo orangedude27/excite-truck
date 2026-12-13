@@ -160,7 +160,7 @@ extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
 extern "C" void *createSoundObject(void *, s32);
 extern "C" s32 fn_802E8D84(void);
-extern "C" void fn_802E7128(void);
+extern "C" void saveGameNow(void);
 extern void *memset(void *, int, unsigned int);
 #pragma cplusplus reset
 void fn_8026003C(void) {
@@ -383,7 +383,7 @@ outerCheck:
         ok = 1;
     }
 checkRefresh:
-    if (fn_802E8D84() != 0) fn_802E7128();
+    if (fn_802E8D84() != 0) saveGameNow();
     if (wasReady == 0 && ok != 0) lbl_8055F3E8 = 1;
 }
 void fn_802607C4(void *widget) {

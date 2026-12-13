@@ -870,7 +870,7 @@ extern void fn_8001EFB0(int *arg0);
 extern void buildAndPlaySequenceBuffer(int arg0, int arg1, void *arg2, int *arg3);
 extern void fn_8025A204(void);
 extern void fn_8001EFBC(void);
-extern void fn_802E7128(void);
+extern void saveGameNow(void);
 #pragma dont_inline on
 void fn_8027E0C8(void *arg0, int arg1)
 {
@@ -1083,7 +1083,7 @@ int __repair_phase_bab1;
           frame[0x12] = ((a19604old == 0) && (a19604new != 0)) ? (1) : (0);
         }
       }
-      fn_802E7128();
+      saveGameNow();
     }
   }
 
