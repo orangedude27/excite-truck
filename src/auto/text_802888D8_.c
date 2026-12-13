@@ -1193,17 +1193,17 @@ int initRadiatorSmokeMgr(int manager) {
 }
 
 /* Destroy a two-field object: free its buffer (stored as ptr+0x10), tear down the sub-object at +4, and optionally delete self. */
-void *destroySmokeEffectObject(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        int temp = *(int *)arg0;
+/* Destroy the smoke-effect object: free its buffer, tear down its effect, optionally delete self. */ void *destroySmokeEffectObject(void *obj, int deleteFlag) {
+    if (obj != 0) {
+        int temp = *(int *)obj;
         if (temp != 0)
             freeNewArrayBlock(temp - 0x10);
-        *(int *)arg0 = 0;
-        destroyEffect(*(int *)((char *)arg0 + 4));
-        if (arg1 > 0)
-            fn_80128668(arg0);
+        *(int *)obj = 0;
+        destroyEffect(*(int *)((char *)obj + 4));
+        if (deleteFlag > 0)
+            fn_80128668(obj);
     }
-    return arg0;
+    return obj;
 }
 
 #pragma push
