@@ -701,21 +701,21 @@ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right,
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *constructUiWidgetFromLayout(void *arg0, void *arg1) {
+/* Base UI widget constructor taking a layout/bounds record: install the widget vtable and initialize the widget's bounds from the record's x, y, width, height and flags, then cache the current item index and clear the linked-item field. */ extern "C" void *constructUiWidgetFromLayout(void *widget, void *layoutRecord) {
     /* Constructs an object: installs vtable sUiWidgetVtable, initializes its bounds
      * from arg1 (x, y, w, h, flags), sets field +0x23C from getCurrentItemIndex(), and
      * clears field +0x240. */
-    *(void **)arg0 = sUiWidgetVtable;
-    register void *bounds = arg1;
-    s32 y = *(s32 *)((u8 *)arg1 + 0xC);
-    s32 x = *(s32 *)((u8 *)arg1 + 8);
-    initUiWidgetFields(arg0, x, y,
+    *(void **)widget = sUiWidgetVtable;
+    register void *bounds = layoutRecord;
+    s32 y = *(s32 *)((u8 *)layoutRecord + 0xC);
+    s32 x = *(s32 *)((u8 *)layoutRecord + 8);
+    initUiWidgetFields(widget, x, y,
                 x + *(s32 *)((u8 *)bounds + 0x14),
                 y + *(s32 *)((u8 *)bounds + 0x18),
                 *(s32 *)((u8 *)bounds + 0x10));
-    *(void **)((u8 *)arg0 + 0x23C) = getCurrentItemIndex();
-    *(s32 *)((u8 *)arg0 + 0x240) = 0;
-    return arg0;
+    *(void **)((u8 *)widget + 0x23C) = getCurrentItemIndex();
+    *(s32 *)((u8 *)widget + 0x240) = 0;
+    return widget;
 }
 #pragma pop
 #define constructUiWidgetFromLayout() ((void (*)(void))constructUiWidgetFromLayout)()
