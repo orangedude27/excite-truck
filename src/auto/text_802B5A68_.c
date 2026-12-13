@@ -241,11 +241,11 @@ void fn_802B5CCC(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Formats a "%s:%%d" pattern for the given name and parses one integer from the input string, or -1 on failure. */
-s32 parseTaggedInt(const char *name, s32 input) {
+/* Builds "tag:%d" via boundedSprintf and sscanf-parses one int from text; returns -1 on failure. */ s32 parseTaggedInt(const char *tag, s32 text) {
     char formatBuf[0x40];
     s32 value;
-    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(formatBuf, 0x40, tagScanfFormat, name);
-    if (sscanf((const char *)input, formatBuf, &value) != 1) {
+    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(formatBuf, 0x40, tagScanfFormat, tag);
+    if (sscanf((const char *)text, formatBuf, &value) != 1) {
         value = -1;
     }
     return value;
