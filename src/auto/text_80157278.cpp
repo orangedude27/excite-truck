@@ -870,20 +870,20 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
 }
 
 /* Destroy/clear embedded fields at offsets 0x08, 0x0C, 0x10 when present, then optionally free the object. */
-extern "C" void* clearAndFreeBonusTracker(void* self, s32 shouldDelete) {
- if (self != 0) {
+/* Bonus-tracker destructor: clear the record fields at +8/+C/+10, then delete the tracker when shouldFree > 0. */ extern "C" void* clearAndFreeBonusTracker(void* tracker, s32 shouldFree) {
+ if (tracker != 0) {
  
- if ((u32)self + 8 != 0) {
- if ((u32)self + 8 != 0) {
- if ((u32)self + 8 != 0) {
- *(u32*)((char*)self + 8) = 0;
- *(u32*)((char*)self + 0xC) = 0;
- *(u32*)((char*)self + 0x10) = 0;
+ if ((u32)tracker + 8 != 0) {
+ if ((u32)tracker + 8 != 0) {
+ if ((u32)tracker + 8 != 0) {
+ *(u32*)((char*)tracker + 8) = 0;
+ *(u32*)((char*)tracker + 0xC) = 0;
+ *(u32*)((char*)tracker + 0x10) = 0;
  }}}
  
- if (shouldDelete > 0) fn_80128668(self);
+ if (shouldFree > 0) fn_80128668(tracker);
  }
- return self;
+ return tracker;
 }
 
 #pragma small_data off
