@@ -2724,58 +2724,37 @@ extern char sBaseShapeVtable[];
  
  
  
-extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
-    s32 copyFlag = arg2;
-    void *self = arg0;
-    u8 second, first, opposite, other;
-    ((void(*)(void*,s32,s32))initBaseShape)(self, (s32)arg1, copyFlag);
-    *(void **)self = &sSphrShapeVtable;
-    if (copyFlag != 0) {
-        first = *(volatile u8 *)((u8 *)self + 0x24);
-        opposite = *(volatile u8 *)((u8 *)self + 0x27);
-        second = *(volatile u8 *)((u8 *)self + 0x25);
-        other = *(volatile u8 *)((u8 *)self + 0x26);
-        *(volatile u8 *)((u8 *)self + 0x24) = opposite;
-        *(volatile u8 *)((u8 *)self + 0x27) = first;
-        *(volatile u8 *)((u8 *)self + 0x25) = other;
-        *(volatile u8 *)((u8 *)self + 0x26) = second;
-        opposite = *(volatile u8 *)((u8 *)self + 0x28);
-        other = *(volatile u8 *)((u8 *)self + 0x2b);
-        *(volatile u8 *)((u8 *)self + 0x28) = other;
-        *(volatile u8 *)((u8 *)self + 0x2b) = opposite;
-        opposite = *(volatile u8 *)((u8 *)self + 0x29);
-        other = *(volatile u8 *)((u8 *)self + 0x2a);
-        *(volatile u8 *)((u8 *)self + 0x29) = other;
-        *(volatile u8 *)((u8 *)self + 0x2a) = opposite;
-        opposite = *(volatile u8 *)((u8 *)self + 0x2c);
-        other = *(volatile u8 *)((u8 *)self + 0x2f);
-        *(volatile u8 *)((u8 *)self + 0x2c) = other;
-        *(volatile u8 *)((u8 *)self + 0x2f) = opposite;
-        opposite = *(volatile u8 *)((u8 *)self + 0x2d);
-        other = *(volatile u8 *)((u8 *)self + 0x2e);
-        *(volatile u8 *)((u8 *)self + 0x2d) = other;
-        *(volatile u8 *)((u8 *)self + 0x2e) = opposite;
-        opposite = *(volatile u8 *)((u8 *)self + 0x30);
-        other = *(volatile u8 *)((u8 *)self + 0x33);
-        *(volatile u8 *)((u8 *)self + 0x30) = other;
-        *(volatile u8 *)((u8 *)self + 0x33) = opposite;
-        opposite = *(volatile u8 *)((u8 *)self + 0x31);
-        other = *(volatile u8 *)((u8 *)self + 0x32);
-        *(volatile u8 *)((u8 *)self + 0x31) = other;
-        *(volatile u8 *)((u8 *)self + 0x32) = opposite;
-        if (*(volatile s32 *)((u8 *)self + 0x20) == 0x3eb)
-            *(f32 *)((u8 *)self + 0x24) += floatThreePointThreeFive;
+extern "C" void* fn_8019EDB8(void* shape, void* owner, s32 byteSwap) {
+    ((void(*)(void*,s32,s32))initBaseShape)(shape, (s32)owner, byteSwap);
+    *(void**)shape = &sSphrShapeVtable;
+    if (byteSwap != 0) {
+        u8 *p = (u8 *)shape + 0x24;
+        u8 b0 = p[0];
+        u8 b1 = p[1];
+        p[0] = p[3];
+        p[3] = b0;
+        p[1] = p[2];
+        p[2] = b1;
+        for (s32 i = 0; i < 3; i++) {
+            u8 *q = (u8 *)shape + 0x28 + i * 4;
+            for (s32 j = 0; j < 2; j++) {
+                u8 t = q[j];
+                q[j] = q[3 - j];
+                q[3 - j] = t;
+            }
+        }
+        if (*(s32*)((u8*)shape + 0x20) == 0x3EB)
+            *(f32*)((u8*)shape + 0x24) += floatThreePointThreeFive;
     }
-    f32 zero = s_floatZero;
-    *(f32 *)((u8 *)self + 0x34) = zero;
-    *(volatile u8 *)((u8 *)self + 0x4c) = 0;
-    *(f32 *)((u8 *)self + 0x38) = zero;
-    *(f32 *)((u8 *)self + 0x3c) = zero;
-    *(f32 *)((u8 *)self + 0x40) = zero;
-    *(f32 *)((u8 *)self + 0x44) = zero;
-    *(f32 *)((u8 *)self + 0x48) = zero;
-    *(f32 *)((u8 *)self + 0x50) = zero;
-    return self;
+    *(u8*)((u8*)shape + 0x4C) = 0;
+    *(f32*)((u8*)shape + 0x34) = 0.0f;
+    *(f32*)((u8*)shape + 0x38) = 0.0f;
+    *(f32*)((u8*)shape + 0x3C) = 0.0f;
+    *(f32*)((u8*)shape + 0x40) = 0.0f;
+    *(f32*)((u8*)shape + 0x44) = 0.0f;
+    *(f32*)((u8*)shape + 0x48) = 0.0f;
+    *(f32*)((u8*)shape + 0x50) = 0.0f;
+    return shape;
 }
 /* Add the translation vector held in source (+0x30) into the destination Vec,
  * component by component. */
