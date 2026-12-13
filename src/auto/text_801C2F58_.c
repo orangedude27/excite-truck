@@ -3258,7 +3258,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 /* Advance game time by a short fixed step (lbl_805629AC seconds, ~0.1s) by
    running the simulation tick loop until the global time reaches the target,
    then fire the AX DSP init callback. (Proposed name: fast_forward_time) */
-void fn_801C9514(void) {
+void fastForwardTime(void) {
     f32 targetTime;
     f32 startTime;
     startTime = sCurrentGameTime;
@@ -4025,7 +4025,7 @@ extern char lbl_8055E80C;
 extern char lbl_8033701C[]; /* "intrlude.txt" */
 s32 consoleTextKey();
 s32 requestPhysicsMode(s32, s32);
-void fn_801C9514(void);
+void fastForwardTime(void);
 
 /* State of the debug interlude overlay that the key handler below drives; the
  * overlay itself is fn_801CA67C and its help text the "%c - ..." strings of the
@@ -4042,7 +4042,7 @@ void fn_801C9514(void);
 #define console_text_key  consoleTextKey  /* edits the console line consoleLine */
 #define physics_switch    requestPhysicsMode  /* new mode + PHYS_FLAG_* bits, extra byte */
 #define save_interlude    saveInterludeTableFile  /* writes the timeline table to a file */
-#define fast_forward_time fn_801C9514  /* ticks the game on by 0.1 s */
+#define fast_forward_time fastForwardTime  /* ticks the game on by 0.1 s */
 #define menu_move         menuMove  /* steps the menu item selection, wrapping */
 #define timeline_page     fn_801C96E4  /* entry list page = selection / 10 */
 #define menu_activate     menuActivate  /* runs the selected menu entry */
