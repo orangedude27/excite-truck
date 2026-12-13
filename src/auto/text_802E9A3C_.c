@@ -4,7 +4,7 @@ extern char lbl_80560060;
 extern char gScannedSongTable[0x610];
 extern int spuChannelSlots;
 extern char gSoundEnabled;
-extern char lbl_805600D1;
+extern char gSoundStartPending;
 extern float lbl_805651C4;
 extern float lbl_8055D270;
 extern int spuSetVoiceRate(int, float);
@@ -314,7 +314,7 @@ void fn_802E9EB8(void) {
     extern int lbl_805600BC;
     extern char lbl_805600C9;
     extern char lbl_805600D2;
-    extern char lbl_805600D1;
+    extern char gSoundStartPending;
     extern char lbl_805584A0;
     extern char lbl_80508818[];
     extern int lbl_8055D264;
@@ -363,8 +363,8 @@ void fn_802E9EB8(void) {
         OSUnlockMutex(&lbl_805584A0);
     }
 
-    if ((unsigned char)lbl_805600D1 != 0 || lbl_8055D264 != lbl_8055D260) {
-        if (lbl_805600BC >= 0x23FE0 || (unsigned char)lbl_805600D1 == 0) {
+    if ((unsigned char)gSoundStartPending != 0 || lbl_8055D264 != lbl_8055D260) {
+        if (lbl_805600BC >= 0x23FE0 || (unsigned char)gSoundStartPending == 0) {
             int *songId = (int *)&pcmReadPos;
             int song;
             int i;
@@ -377,7 +377,7 @@ void fn_802E9EB8(void) {
                 songId[i] = song;
                 lbl_805600D2 = 1;
             }
-            lbl_805600D1 = 0;
+            gSoundStartPending = 0;
             {
                 float scale = lbl_805651B8;
                 for (i = 0; i < 2; i++)
@@ -406,7 +406,7 @@ void fn_802E9EB8(void) {
             for (i = 0; i < 2; i++) {
                 float vol;
                 int en = 0;
-                if ((unsigned char)gSoundEnabled != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
+                if ((unsigned char)gSoundEnabled != 0 && (unsigned char)gSoundStartPending == 0) en = 1;
                 vol = en ? lbl_8055D270 * f : lbl_805651C4;
                 spuSetVoiceVolume((&spuChannelSlots)[i], vol);
                 spuSetVoiceSurroundPan((&spuChannelSlots)[i], lbl_805651D0);
@@ -860,13 +860,13 @@ void fn_802EAB28(void) {
                             lbl_8055D268 = info[2];
                             if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != pcmChannelCount || (unsigned char)lbl_805600C9 != 0) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x504);
-                                while (*(int *)((char *)&pcmUnderrunCount + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)gSoundEnabled != 0) {
+                                while (*(int *)((char *)&pcmUnderrunCount + 4) < 4 && (unsigned char)gSoundStartPending == 0 && (unsigned char)gSoundEnabled != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 pcmChannelCount = lbl_8055D268;
                                 lbl_8055D264 = lbl_8055D25C;
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x528);
-                                while (lbl_8055D260 != lbl_8055D264 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)gSoundEnabled != 0) {
+                                while (lbl_8055D260 != lbl_8055D264 && (unsigned char)gSoundStartPending == 0 && (unsigned char)gSoundEnabled != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x54c);
@@ -1267,11 +1267,11 @@ void fn_802EC12C(void) {
 
 #pragma dont_inline fn_802EC138
 /* Mark the sound/music state as enabled (gSoundEnabled). On the first enable,
-   while that flag was still clear, also set lbl_805600D1 — the pending-start
+   while that flag was still clear, also set gSoundStartPending — the pending-start
    flag the mixer uses to hold the volume at its default until it is cleared. */
 void fn_802EC138(void) {
     if ((unsigned char)gSoundEnabled == 0) {
-        lbl_805600D1 = 1;
+        gSoundStartPending = 1;
     }
     gSoundEnabled = 1;
 }
@@ -1283,7 +1283,7 @@ void muteTrackMusic(void) {
     int index;
 
     gSoundEnabled = 0;
-    lbl_805600D1 = 0;
+    gSoundStartPending = 0;
     handle = &spuChannelSlots;
     index = 0;
     do {
