@@ -67,7 +67,7 @@ void enterE3DemoMode(void) {
 /* Main-mode dispatcher: reset the controller/key state, pump pending tasks and
    reload the memcard save, set up menu selections, then run either the E3 demo
    (boot option 0x400 set) or the regular demo/attract menu, and tear down. */
-void runMenuLoopFrame(void) {
+/* Main-mode dispatcher: reset controller/key state, reload memcard save and menu selections, run E3 demo (boot option 0x400) or regular attract demo, then tear down. */ void runMenuLoopFrame(void) {
     setActiveController(0);
     ClearKeyHistory();
     pumpAndResetPointerEvents();
