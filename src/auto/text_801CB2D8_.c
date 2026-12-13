@@ -232,7 +232,7 @@ done:
     return;
 }
 #pragma scheduling on
-void pushAwardsRaceTimeIfEnabled(int playerIndex, int arg1, f32 farg0) {
+/* Forward a player's race time to pushAwardsRaceTime when the boot option allows and the challenge task is inactive. */ void pushAwardsRaceTimeIfEnabled(int playerIndex, int pushEnabled, f32 raceTime) {
     /* Conditionally forwards to pushAwardsRaceTime when not blocked by isBootOption400Set and
      * isChallengeTaskActive indicates case 0. */
     if (isBootOption400Set() != 0) goto done;
@@ -243,7 +243,7 @@ void pushAwardsRaceTimeIfEnabled(int playerIndex, int arg1, f32 farg0) {
         goto done;
     }
 action:
-    pushAwardsRaceTime(playerIndex, arg1, farg0);
+    pushAwardsRaceTime(playerIndex, pushEnabled, raceTime);
 done:
     return;
 }
