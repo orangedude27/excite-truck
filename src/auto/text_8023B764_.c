@@ -289,7 +289,7 @@ extern u8 lbl_8055F291;
         if (((int (*)(s32 *, s32 *, s32 *, s32))runPlayerSetupMenu)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
             resetFlag = lbl_8055F291;
             getCurrentIdentSlot();
-            fn_800169F8(getIdentSlotName(), 0);
+            setIdentSlotName(getIdentSlotName(), 0);
             applyDriverSelection(0, driverId, vehicleParam, trackParam);
             MSingle_DoEvent(cupIndex, eventIndex, (s32)resultBuffer, mirrorMode, resetFlag);
             fn_80137C80(0);

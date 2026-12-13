@@ -1326,7 +1326,7 @@ extern void *getCarDef(s32);
 extern void *findRecordById(s32);
 extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
-extern s32 fn_800169F8(s32);
+extern s32 setIdentSlotName(s32);
 extern s32 applyDriverSelection(s32, s32, s32, s32);
 extern s32 ClearAchievementBlocksThunk(void);
 extern s32 fn_80137C78(s32);
@@ -1388,7 +1388,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
             selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);
         }
         getCurrentIdentSlot();
-        ((s32 (*)(s32, s32))fn_800169F8)(getIdentSlotName(), i);
+        ((s32 (*)(s32, s32))setIdentSlotName)(getIdentSlotName(), i);
         applyDriverSelection(i, (s32)manager, (s32)item, selection);
     }
     gTutorialValue = arg0;

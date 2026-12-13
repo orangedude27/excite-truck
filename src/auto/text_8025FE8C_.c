@@ -147,7 +147,7 @@ extern "C" void isUnlockableWithinLimits(void *);
 extern "C" void applyDriverSelection(s32, s32, s32, s32);
 extern "C" s32 getCurrentIdentSlot(void);
 extern "C" void *getIdentSlotName(s32);
-extern "C" void fn_800169F8(const char *, s32);
+extern "C" void setIdentSlotName(const char *, s32);
 extern "C" s32 getInputNibble(void);
 extern "C" void fn_80137C84(s32, s32);
 extern "C" void *getEventContestEntry(s32, s32);
@@ -233,7 +233,7 @@ closeWidgets:
     }
     #pragma cplusplus reset
     applyDriverSelection(0, firstVal, localC, local8);
-    fn_800169F8((const char *)getIdentSlotName(getCurrentIdentSlot()), 0);
+    setIdentSlotName((const char *)getIdentSlotName(getCurrentIdentSlot()), 0);
     fn_80137C84(getInputNibble(), 0);
     {
         char buf[0xB0];
