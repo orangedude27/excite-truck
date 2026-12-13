@@ -1024,7 +1024,7 @@ void sparkElementCtor(void) {
 
 /* Destructor for the 0x1C-byte texture/pool object: releases its texture handle,
  * frees the backing pool block, and optionally frees the object itself. */
-s32 destroyTextureObject(s32 arg0, s32 arg1) {
+/* Destructor for the effect texture/pool object: release its texture handle at +0x14, free the backing pool block (header at +0), and free the object itself when deleting; returns self. */ s32 destroyTextureObject(s32 self, s32 deleting) {
 #define TextureRelease releaseTextureRef
 #define MemFreeArray  freeNewArrayBlock
 #define MemFreeObject fn_80128668
@@ -1032,16 +1032,16 @@ s32 destroyTextureObject(s32 arg0, s32 arg1) {
     extern void MemFreeArray(s32);
     s32 pool;
 
-    if (arg0 != 0) {
-        TextureRelease(((s32 *)arg0)[5]);
-        pool = *(s32 *)arg0;
+    if (self != 0) {
+        TextureRelease(((s32 *)self)[5]);
+        pool = *(s32 *)self;
         if (pool != 0) MemFreeArray(pool - 0x10);
-        if (arg1 > 0) ((s32 (*)(void *))MemFreeObject)((void *)arg0);
+        if (deleting > 0) ((s32 (*)(void *))MemFreeObject)((void *)self);
     }
 #undef TextureRelease
 #undef MemFreeArray
 #undef MemFreeObject
-    return arg0;
+    return self;
 }
 
 extern f32 kScalarOne;
