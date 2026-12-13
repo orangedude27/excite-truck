@@ -62,7 +62,7 @@ void releaseValueFile(s32);
 s32 getAchievementCounterValue();
 s32 releaseAchievementAttachments();
 s32 fn_8001F388();
-s32 fn_8001F3AC();
+s32 getCounterLevelModelName();
 s32 stricmp(const char*, const char*);
 extern void* memset(void*, int, unsigned long);
 extern char lbl_80358698[0x2080];
@@ -167,7 +167,7 @@ void fn_8001EFA8(void) {
  * Thunk for the achievements UI: the model (rank) name string of threshold
  * `level` (1-based) of lifetime counter `coefSet`, or 0 when it has none. */
 /* Return the display name of a given level of the achievement counter. */ const char *getAchievementLevelName(s32 coefSet, s32 level) {
-#define GetAchCoefName fn_8001F3AC
+#define GetAchCoefName getCounterLevelModelName
     /* Achievement thunk: return the source-coefficient name for coefSet/level,
        reinterpreting the id from GetAchCoefName as a string pointer. */
     return (const char *)GetAchCoefName(coefSet, level);
@@ -340,7 +340,7 @@ s32 fn_8001F388(s32 arg) {
 }
 
 /* Returns the second field of the (index - 1)'th 8-byte entry in the source-coefficient table for the given coef set, or 0 if missing/out of range. */
-s32 fn_8001F3AC(s32 coefSet, s32 index) {
+s32 getCounterLevelModelName(s32 coefSet, s32 index) {
     s32 *coefData = *(s32 **)((s32 *)__AXFXGetSrcCoef(coefSet) + 3);
     if (coefData == 0) goto null_result;
     if (index <= 0) goto bad_index;
