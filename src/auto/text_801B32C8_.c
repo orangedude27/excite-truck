@@ -696,6 +696,7 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
     }
 }
 #pragma cplusplus reset
+#pragma pop
 /* Query stub: always answers 0 (false) in this build. */
 s32 fn_801B3FD0(void) {
     return 0;
