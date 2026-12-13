@@ -10,7 +10,7 @@ extern int lbl_8042FDE0[];
 extern void fn_80165970(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_80165910(void) {
+void initItemRegistry(void) {
     /* Initialize a global object (setting its storage pointer, capacity, and count) and register its destructor. */
     fn_8000D838(&lbl_8055E2D0);
     lbl_8055E2D8 = 0x7F000000;
@@ -22,5 +22,5 @@ void fn_80165910(void) {
 #pragma pop
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80165910_0)(void) = fn_80165910;
+__declspec(section ".ctors") void (* const _ctor_fn_80165910_0)(void) = initItemRegistry;
 #pragma force_active reset
