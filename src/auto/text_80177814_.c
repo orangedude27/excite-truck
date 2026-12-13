@@ -1287,7 +1287,8 @@ extern void fn_80177F40(void);
 extern long lbl_80430850[];
 #pragma cplusplus on
 extern "C" void fn_80179140(void) {
-    /* Dispatch the 4th virtual method for each object in the global object table. */
+    /* Post-race physics step (flagged by sPostRacePhysicsPending, cleared by stepPhysicsStateMachine):
+     * run each registered object's vtable+0x14 hook. */
     class Element {
     public:
         virtual void f0();
