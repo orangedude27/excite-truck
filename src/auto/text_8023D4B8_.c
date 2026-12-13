@@ -624,13 +624,13 @@ extern int findContextLeagueIndex(int);
 extern int getOrCreateDriverInterface(void);
 extern void refreshControlBindings(void *);
 /* Initialize a request/context object: run the base initializer, store the parameter, cache the related object, and finish setup. */
-void *createContextControlTable(void *object, int param) {
-    uiCreateTable(object, 0x12, 2, &lbl_80563748);
-    *(int *)((char *)object + 0x30) = param;
-    findContextLeagueIndex(param);
-    *(int *)((char *)object + 0x34) = getOrCreateDriverInterface();
-    refreshControlBindings(object);
-    return object;
+/* Create a context's control table: base UI table of 2 rows, remember the context id at 0x30, cache the driver interface at 0x34, and rebuild the bindings list. */ void *createContextControlTable(void *controlTable, int contextId) {
+    uiCreateTable(controlTable, 0x12, 2, &lbl_80563748);
+    *(int *)((char *)controlTable + 0x30) = contextId;
+    findContextLeagueIndex(contextId);
+    *(int *)((char *)controlTable + 0x34) = getOrCreateDriverInterface();
+    refreshControlBindings(controlTable);
+    return controlTable;
 }
 
 /* Select a UITable row: rewrite every cell of the row with tag 1 (selected),
