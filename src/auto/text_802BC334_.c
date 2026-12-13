@@ -538,7 +538,7 @@ extern "C" void fn_802BCBDC(void) {
 #pragma push
 #pragma scheduling off
 extern "C" void finalizeTreeVolumes(void) {
-    /* Tree-volume subsystem finalizer (the Subsystem_Finalize step of fn_802BDC60):
+    /* Tree-volume subsystem finalizer (the Subsystem_Finalize step of shutdownTreeSystem):
        release every TreeVolume's treelist wrapper (+0x58), far model (+0x18) and its
        light texture (+0x20), near model (+8) and its texture (+0x10), then clear the
        list count and release the tree value file fn_802BCBDC loaded. */
@@ -1031,7 +1031,7 @@ void finalizeTreeVolumes(void);
 void releaseResource(void);
 void shutdownTreeHit(void);
 void deleteThreads__6SystemFv_802BDCA4(void **);
-void fn_802BDC60(void) {
+void shutdownTreeSystem(void) {
     /* Shuts down the subsystem: finalizes it, releases the active handle if set, performs cleanup, and deletes the system thread object. */
 #define activeHandle lbl_8055FAB8
 #define systemThreadSlot lbl_8055FABC

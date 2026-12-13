@@ -147,7 +147,7 @@ extern void releaseSkyModelHandle(void);
 extern char isSoftWaterMapPresent(void);
 extern void shutdownWaterSystem(void);
 extern void destroyBoatModels(void);
-extern void fn_802BDC60(void);
+extern void shutdownTreeSystem(void);
 extern void fn_802B9D08(void);
 extern void fn_802C2A34(void);
 extern void shutdownUMat(void);
@@ -345,7 +345,7 @@ void runUIFallbackCleanup(void) {
     if (((int (*)(void))isSoftWaterMapPresent)() == 0)
         shutdownWaterSystem();
     destroyBoatModels();
-    fn_802BDC60();
+    shutdownTreeSystem();
     fn_802B9D08();
     fn_802C2A34();
     shutdownUMat();
