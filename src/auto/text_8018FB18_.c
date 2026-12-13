@@ -1105,7 +1105,7 @@ int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void notifyAllHybrids(void) {
-    /* Call virtual method 16 (vtable offset 0x48) on each registered object in hybridInstances. */
+    /* Run virtual slot 0x48 on every hybrid registered in hybridInstances. */
     class Dummy_80190E08 {
     public:
         virtual void m0();
@@ -1126,10 +1126,10 @@ extern "C" void notifyAllHybrids(void) {
         virtual void m15();
         virtual void m16();
     };
-    int index;
-    for (index = 0; index < hybridCount; index++) {
-        Dummy_80190E08 *object = (Dummy_80190E08 *)hybridInstances[index];
-        object->m16();
+    int hybridIndex;
+    for (hybridIndex = 0; hybridIndex < hybridCount; hybridIndex++) {
+        Dummy_80190E08 *hybrid = (Dummy_80190E08 *)hybridInstances[hybridIndex];
+        hybrid->m16();
     }
 }
 #pragma cplusplus reset
