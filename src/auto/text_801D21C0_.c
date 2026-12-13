@@ -104,11 +104,11 @@ s32 fn_801D2C20(s32 arg0) {
 extern u8 lbl_80438898[];
 extern f32 sCurrentGameTime;
 extern void appendEventRecord(s32, f32 *, s32);
-#pragma scheduling invalid_target
+#pragma push
+#pragma processor 750
+#pragma use_lmw_stmw off
 void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {
-int __repair_literal;
-
   struct Temp
   {
     f32 position[3];
@@ -143,79 +143,81 @@ int __repair_literal;
   active = 1;
   for (; i < (*((s32 *) (((u8 *) arg0) + 0x28))); entry += 8, i++)
   {
-__repair_literal = 0;
-
-    if ((*((s32 *) (entry + 8))) < __repair_literal)
+    s32 itemId = *((s32 *) (entry + 8));
+    if (itemId < 0)
     {
-      temp.id = id;
-      appendEventRecord(10, (f32 *) (&temp), 0x20);
+      itemId = id;
+    }
+    temp.id = itemId;
+    appendEventRecord(10, (f32 *) (&temp), 0x20);
+    {
+      s32 isType = 0;
+      u32 type = *((u32 *) (object + 0x10));
+      if (type == 0x43415220)
       {
-        s32 isType = 0;
-        u32 type = *((u32 *) (object + 0x10));
-        if (type == 0x43415220)
-        {
-          goto valid_type;
-        }
-        if (type == 0x50434152)
-        {
-          goto valid_type;
-        }
-        if (type == 0x41434152)
-        {
-          goto valid_type;
-        }
-        if (type == 0x4E434152)
-        {
-          goto valid_type;
-        }
-        goto done_type;
-        valid_type:
-        isType = 1;
+        goto valid_type;
+      }
+      if (type == 0x50434152)
+      {
+        goto valid_type;
+      }
+      if (type == 0x41434152)
+      {
+        goto valid_type;
+      }
+      if (type == 0x4E434152)
+      {
+        goto valid_type;
+      }
+      goto done_type;
+      valid_type:
+      isType = 1;
 
-        done_type:
-        if (isType != 0)
+      done_type:
+      if (isType != 0)
+      {
+        u8 *record;
+        f32 f8val;
+        f32 curTime = sCurrentGameTime;
+        f8val = (*((f32 *) (entry + 0xC))) + curTime;
+        index = (*((s32 *) (object + 0x1EC))) * 0x18;
+        record = (u8 *) (lbl_80438898 + index);
+        *(record++) = (u8) active;
+        *((s32 *) (record + 3)) = temp.id;
+        *((f32 *) ((lbl_80438898 + index) + 8)) = f8val;
         {
-          f32 vy = vec[1];
-          u8 *record;
-          f32 f8val;
-          f8val = (sCurrentGameTime) + ((*((f32 *) (entry + 0xC))));
-          index = (*((s32 *) (object + 0x1EC))) * 0x18;
-          record = (u8 *) (lbl_80438898 + index);
-          *(record++) = (u8) active;
-          *((s32 *) (record + 3)) = temp.id;
-          *((f32 *) ((lbl_80438898 + index) + 8)) = f8val;
-          {
-            f32 vz = vec[2];
-            f32 vx = vec[0];
-            x = vx - (*((f32 *) (object + 0x60)));
-            *((f32 *) (record + 0xB)) = x;
-            y = vy - (*((f32 *) (object + 0x64)));
-            *((f32 *) (record + 0xF)) = y;
-            z = vz - (*((f32 *) (object + 0x68)));
-            *((f32 *) (record + 0x13)) = z;
-          }
-          {
-            f32 m40 = *((f32 *) (object + 0x40));
-            f32 m3c = *((f32 *) (object + 0x3C));
-            f32 m48 = *((f32 *) (object + 0x48));
-            f32 m44 = *((f32 *) (object + 0x44));
-            f32 m4c = *((f32 *) (object + 0x4C));
-            f32 m50 = *((f32 *) (object + 0x50));
-            f32 m54 = *((f32 *) (object + 0x54));
-            f32 m58 = *((f32 *) (object + 0x58));
-            f32 m5c = *((f32 *) (object + 0x5C));
-            *((f32 *) (record + 0xB)) = (z * m44) + ((x * m3c) + (y * m40));
-            *((f32 *) (record + 0xF)) = (z * m50) + ((x * m48) + (y * m4c));
-            *((f32 *) (record + 0x13)) = (z * m5c) + ((x * m54) + (y * m58));
-          }
+          f32 vz;
+          f32 vy;
+          f32 vx;
+          vx = vec[0];
+          vy = vec[1];
+          vz = vec[2];
+          x = vx - (*((f32 *) (object + 0x60)));
+          *((f32 *) (record + 0xB)) = x;
+          y = vy - (*((f32 *) (object + 0x64)));
+          *((f32 *) (record + 0xF)) = y;
+          z = vz - (*((f32 *) (object + 0x68)));
+          *((f32 *) (record + 0x13)) = z;
         }
-
+        {
+          f32 m40 = *((f32 *) (object + 0x40));
+          f32 m3c = *((f32 *) (object + 0x3C));
+          f32 m48 = *((f32 *) (object + 0x48));
+          f32 m44 = *((f32 *) (object + 0x44));
+          f32 m4c = *((f32 *) (object + 0x4C));
+          f32 m50 = *((f32 *) (object + 0x50));
+          f32 m54 = *((f32 *) (object + 0x54));
+          f32 m58 = *((f32 *) (object + 0x58));
+          f32 m5c = *((f32 *) (object + 0x5C));
+          *((f32 *) (record + 0xB)) = (z * m44) + ((x * m3c) + (y * m40));
+          *((f32 *) (record + 0xF)) = (z * m50) + ((x * m48) + (y * m4c));
+          *((f32 *) (record + 0x13)) = (z * m5c) + ((x * m54) + (y * m58));
+        }
       }
     }
   }
-
 }
-
+#pragma pop
 extern f32 lbl_80562A98;
 extern f32 lbl_80562A9C;
 extern f32 s_floatEpsilon[];
@@ -463,7 +465,7 @@ void reportSoeventSpawns(void) {
 }
 #pragma pop
 extern f32 PSVECMag(void*);
-extern void fn_801A4868(void*, int);
+extern void setSoeventInstanceActive(void*, int);
 extern void fn_801D2C70(void*, s32, void*, s32);
 extern void fn_801D2E38(void*, void*, s32, void*, f32);
 extern void Abend_Panic(const char*, ...);
@@ -476,7 +478,7 @@ typedef struct SoeventInstance {
     /* 0x34 */ s32 classId;     /* SoeventClass to run, -1 when unbound */
     /* 0x38 */ s32 instanceId;  /* reported when the state below changes */
     /* 0x3C */ void *owner;
-    /* 0x40 */ u8 active;       /* fn_801A4868 clears it and posts the change */
+    /* 0x40 */ u8 active;       /* setSoeventInstanceActive clears it and posts the change */
     /* 0x41 */ u8 pad41[7];
     /* 0x48 */ s32 extra;       /* second handler, run by notifySoeventListeners */
 } SoeventInstance;
@@ -509,8 +511,8 @@ typedef struct SoeventClass {
 /* Run one vehicle's soevent instance against its class record: once the truck's
  * speed passes a group's threshold, take a free spawn slot for it (fn_801D2C70)
  * or run the class' particle emitters around the vehicle and switch the instance
- * off (fn_801A4868). A class id with no record is fatal. */
-/* Run one vehicle's soevent instance against its class record: once the truck's speed passes a group's threshold, take a free spawn slot for it (fn_801D2C70) or run the class' particle emitters around the vehicle and switch the instance off (fn_801A4868). A class id with no record is fatal. */ void runVehicleSoeventInstance(SoeventInstance *instance, Vec *position, VehicleObject *object) {
+ * off (setSoeventInstanceActive). A class id with no record is fatal. */
+/* Run one vehicle's soevent instance against its class record: once the truck's speed passes a group's threshold, take a free spawn slot for it (fn_801D2C70) or run the class' particle emitters around the vehicle and switch the instance off (setSoeventInstanceActive). A class id with no record is fatal. */ void runVehicleSoeventInstance(SoeventInstance *instance, Vec *position, VehicleObject *object) {
     u32 fourcc = object->fourcc;
     s32 isVehicle = 0; /* reused below as the class id of the error message */
     SoeventClass *classEntry;
@@ -532,7 +534,7 @@ typedef struct SoeventClass {
                 if (speed > classEntry->emitMinSpeed) {
                     fn_801D2E38(&classEntry->emitActive, instance, (s32)position,
                                 &object->velocity, object->scale);
-                    fn_801A4868(instance, 0);
+                    setSoeventInstanceActive(instance, 0);
                 }
             }
         } else {

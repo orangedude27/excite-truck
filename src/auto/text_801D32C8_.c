@@ -588,7 +588,7 @@ struct Vec3 {
 struct Mtx48 {
     int w[12];
 };
-extern void fn_801A4868(void *, int);
+extern void setSoeventInstanceActive(void *, int);
 extern void fn_8017A57C(void *);
 extern void updateNodeTransform();
 extern void fn_8017B2D0(void *, float, float, float, float);
@@ -743,7 +743,7 @@ void fn_801D3FA4(void *arg0, int arg1, int arg2, void *arg3, void *arg4, void *a
     float sp10;
     float spc;
     if (*(int *)(self + 0x230) == 2 && *(void **)(self + 0x228) != 0) {
-        fn_801A4868(*(void **)(self + 0x228), 1);
+        setSoeventInstanceActive(*(void **)(self + 0x228), 1);
     }
     {
         register float defaultZ;
@@ -972,7 +972,7 @@ extern void PSVECCrossProduct(const void *, const void *, float *);
 extern float PSVECSquareDistance(const void *, const void *);
 extern void updateNodeTransform(void *);
 extern void fn_8017A57C(void *);
-extern void fn_801A4868(void *, int);
+extern void setSoeventInstanceActive(void *, int);
 extern float lbl_80562AAC, lbl_80562AB8, lbl_80562ABC, lbl_80562AC8, lbl_80562ACC, lbl_80562AD0, lbl_80562AD4;
 #pragma push
 #pragma processor 750

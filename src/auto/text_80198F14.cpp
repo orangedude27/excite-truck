@@ -6127,7 +6127,7 @@ check:
 }
 
 #pragma opt_tail_call on
-extern "C" void fn_801A4868(void* instance, u8 state) {
+extern "C" void setSoeventInstanceActive(void* instance, u8 state) {
     /* If the instance's active/state byte at +0x40 changes, post an event (id 12) carrying its value at +0x38 and the new state, then store it. */
     if (*(u8*)((u8*)instance + 0x40) != state) {
         struct Local {
@@ -6468,13 +6468,13 @@ extern "C" s32 fn_801A517C(s32 object) {
 /* Getter: return the byte flag at offset 0x40 of the given object. */
 extern "C" u8 fn_801A5184(void *object) { return *((u8*)object + 0x40); }
 
-extern "C" void fn_801A4868(void*, u8);
+extern "C" void setSoeventInstanceActive(void*, u8);
 
-/* Zero-argument forwarder to the instance-state change function fn_801A4868.
+/* Zero-argument forwarder to the instance-state change function setSoeventInstanceActive.
  * The original calls it through a void(*)() cast, so the instance/state
  * arguments are whatever the caller left in the argument registers. */
 extern "C" void fn_801A518C(void) {
-    ((void (*)(void))fn_801A4868)();
+    ((void (*)(void))setSoeventInstanceActive)();
 }
 
 extern "C" void fn_801A5190(void* owner) {
