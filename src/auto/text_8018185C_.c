@@ -902,9 +902,9 @@ extern "C" void fn_80182DF4(void *arg0) {
     sizeA.x = lbl_80561D84; sizeA.y = lbl_80561D00; sizeA.z = lbl_80561CD0;
     sizeC.x = lbl_80561D84; sizeC.y = lbl_80561D00; sizeC.z = lbl_80561CD0;
 
-    x25 = maxX - 0.45f;
-    y26 = 0.45f + minY;
-    z27 = maxZ - 0.45f;
+    x25 = maxX - lbl_80561D78;
+    y26 = lbl_80561D78 + minY;
+    z27 = maxZ - lbl_80561D78;
     x24 = 0.8f * x25;
     y23 = 0.36f + minY;
     hy = 0.5f * (maxY - minY);
