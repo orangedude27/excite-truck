@@ -78,10 +78,10 @@ typedef struct UIContext {
 }
 #pragma scheduling reset
 #pragma cplusplus on
-extern "C" void releaseCNode(void *context) {
+/* Return a cnode to the "cnode::pool" object pool and, once the pool's live count drops to 0, destroy the pool itself and clear the pointer. */ extern "C" void releaseCNode(void *node) {
     /* Return a context to its object pool and destroy the pool when the live count reaches zero. */
     class PoolObject { public: virtual ~PoolObject(); };
-    objectPoolFree(cnodePool, context);
+    objectPoolFree(cnodePool, node);
     if (--cnodeLiveCount == 0) {
         delete (PoolObject *)cnodePool;
         cnodePool = 0;
