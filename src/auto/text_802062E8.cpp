@@ -682,7 +682,7 @@ extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
 #pragma dont_inline reset
 /* Sound module: empty entry point that does nothing.  It sits just ahead of
  * the Sound3D object-pool helpers -- allocSound3DPoolObject lazily builds the pool and
- * takes an object from it, fn_80206C70 hands one back and tears the pool down
+ * takes an object from it, freeSound3DPoolObject hands one back and tears the pool down
  * when its use count gSound3DUseCount reaches zero -- so it is the third slot of
  * that little allocator interface (an "initialize"/"reserve" step) left
  * without a body in this build; no decompiled code calls it. */
@@ -723,7 +723,7 @@ extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
 /* Returns an object to the Sound3D pool and destroys the pool when its use count reaches zero. */
-extern "C" void fn_80206C70(void *object) {
+extern "C" void freeSound3DPoolObject(void *object) {
     struct Callback {
         virtual void slot1(int);
         virtual void slot0();
