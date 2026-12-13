@@ -563,15 +563,15 @@ extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
 extern void fn_8017B0B0(void);
 extern void fn_801BD808(void *);
-extern char lbl_803326F8[];
+extern char sCarBaseVTable[];
 extern int gCarCount;
 /* Construct/init an object: initialize base state, install vtable, initialize per-instance data, and register it in the global instance list. */
 void *constructCarBase(void *object) {
     unsigned char *objectBytes = (unsigned char *)object;
     fn_8017B0B0();
-    *(int **)objectBytes = (int *)lbl_803326F8;
+    *(int **)objectBytes = (int *)sCarBaseVTable;
     *(short *)(objectBytes + 0x2B4) = -1;
-    fn_801BD808(lbl_803326F8);
+    fn_801BD808(sCarBaseVTable);
     ((void **)gCarTable)[gCarCount++] = object;
     return object;
 }
@@ -987,7 +987,7 @@ extern void fn_80179EE8(void *, int);
 extern void releaseCarResource(int);
 #pragma push
 #pragma cplusplus on
-/* Destructor of the car/game object whose vtable is lbl_803326F8: the
+/* Destructor of the car/game object whose vtable is sCarBaseVTable: the
    constructor constructCarBase installs that vtable and files the instance in the
    gCarTable[] list, of which gCarCount are alive.  Here the vtable goes
    back to this class, every registered listener is told the +0x1EC object is
@@ -1009,7 +1009,7 @@ extern void releaseCarResource(int);
     SubObject *child1;
     SubObject *child2;
     if (object != 0) {
-        *(void **)object = (void *)lbl_803326F8;
+        *(void **)object = (void *)sCarBaseVTable;
         endListenerContext(*(void **)((char *)object + 0x1EC));
         child0 = *(SubObject **)((char *)object + 0x257C);
         if (child0 != 0 && child0 != 0) {
