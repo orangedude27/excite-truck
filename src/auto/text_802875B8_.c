@@ -381,7 +381,7 @@ void startupGameSubsystems(void) {
     updateModelGroupMovement();
     updateRaceEffectSubsystems();
     fn_80288A20();
-    fn_802A1794();
+    updateTerrainTrailHandlers();
     updateEffectSystems();
     fn_8028CF64();
     fn_80297980();
