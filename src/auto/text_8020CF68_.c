@@ -179,7 +179,7 @@ call_four:
     fn_8000C730();
 }
 
-void applyVolumeSettings(void) {
+/* Apply the current music and effects volume settings: push them to the music mixer and effects engine, persist them under the "music_volume"/"effects_volume" option keys, and refresh the effect voices. */ void applyVolumeSettings(void) {
     /* Apply current music/effects volume settings and refresh/persist them. */
     setMusicVolumeSetting(sMusicVolume);
     setMusicMixerVolume(sMusicVolume);
