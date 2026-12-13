@@ -1795,7 +1795,7 @@ void fn_801C7288(void) {
 }
 
 /* Set the selected entry to type 2, format its fadeout timestamp, and resort the entry table. */
-void addFadeoutEntry(void) {
+/* Adds a timeline entry of type 2 (fadeout), formats its timestamp into the debug console line, and resorts the entry table by time/rank */ void addFadeoutEntry(void) {
     void *entry = appendTimelineEntry();
     ((s32 *)entry)[2] = 2;
     sprintf(sDebugConsoleLine, sFadeoutAddedFormat, ((f32 *)entry)[0]);
