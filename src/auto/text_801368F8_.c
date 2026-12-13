@@ -628,7 +628,7 @@ void fn_8013776C(void *arg0) {
     pair->distSq = dx * dx + dz * dz;
 }
 
-void readProxPairDelta(void *pair, s32 carIndex, void *out) {
+/* Copy a proximity pair's dx/dz into out, flipping the sign when the pair points away from carIndex (that car's row flag inverts the test). */ void readProxPairDelta(void *pair, s32 carIndex, void *out) {
     extern f32 sNegativeOne;
     s32 proxer;
     s32 rowStride;
