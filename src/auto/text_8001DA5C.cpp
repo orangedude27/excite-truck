@@ -899,16 +899,17 @@ extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
 // The array label, typed virtual call, and fixed-arity cleanup call preserve the target instructions.
 extern "C" void showContinuePrompt(void) {
-    /* Notify the active continue-prompt UI object with the "continue_prompt" data. */
+    /* Show the race continue prompt: set the "continue_prompt" text key on the betares
+     * overlay layout (the 2-player variant when two racers are active), then redraw it. */
     struct Obj { virtual void v0(); virtual void v1(void *); };
-    void *data = sContinuePromptKey;
-    void *target;
+    void *promptKey = sContinuePromptKey;
+    void *promptLayout;
     if (GetRacerCount() == 2) {
-        target = betares2Layout;
+        promptLayout = betares2Layout;
     } else {
-        target = betaresLayout;
+        promptLayout = betaresLayout;
     }
-    ((Obj *)target)->v1(data);
+    ((Obj *)promptLayout)->v1(promptKey);
     ((void (*)(void))drawEntryText)();
 }
 
