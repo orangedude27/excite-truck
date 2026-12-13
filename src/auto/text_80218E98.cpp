@@ -6650,7 +6650,7 @@ next:
 #pragma pop
 extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
 
-extern "C" s32 fn_802236C8(void *, s32);
+extern "C" s32 getRowTextColor(void *, s32);
 extern "C" void notifySelectionChanged(void);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_805634F4;
@@ -6690,7 +6690,7 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
         } else {
             drawTextLine(self->labels[i], self->font, 0xFF000000, 0xC,
                          curX + 2.0f, baseY - 2.0f, self->scale, 0.0f, 1.0f);
-            drawTextLine(self->labels[i], self->font, fn_802236C8(self, i), 0xC,
+            drawTextLine(self->labels[i], self->font, getRowTextColor(self, i), 0xC,
                          curX, baseY, self->scale, 0.0f, 1.0f);
             curX += self->padX + self->widths[i] / 2.0f;
             if (i + 1 < self->count) {
@@ -6719,7 +6719,7 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
 
     drawTextLine(self->labels[i], self->font, 0xFF000000, 0xC,
                  selX + 4.0f, baseY - 4.0f, self->scale, 0.0f, 1.0f);
-    drawTextLine(self->labels[i], self->font, fn_802236C8(self, i), 0xC,
+    drawTextLine(self->labels[i], self->font, getRowTextColor(self, i), 0xC,
                  selX + 2.0f, baseY - 2.0f, self->scale, 0.0f, 1.0f);
 }
 #pragma pop
@@ -6789,7 +6789,7 @@ extern "C" void notifySelectionChanged(void);
 extern "C" void selectNextEnabledItem(void *);
 extern "C" void selectPrevEnabledItem(void *);
 /* Returns a display/color code for entry arg1: special value when disabled (0x41C), highlight when it's the selected entry (0x2CC) and the marker (0x414) matches, otherwise enabled/disabled based on flag at 0x2D0. */
-extern "C" s32 fn_802236C8(void *arg0, s32 arg1) {
+extern "C" s32 getRowTextColor(void *arg0, s32 arg1) {
     if (*(u8 *)((u8 *)arg0 + 0x41C) != 0)
         return (s32)0xE6969696;
     u8 *entry = (u8 *)arg0 + arg1;
