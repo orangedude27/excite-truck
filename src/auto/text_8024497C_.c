@@ -148,7 +148,7 @@ void fn_80244C54(void) { freeCarClassObjects(); }
 
 /* Scroll-message handler of the unlockable-list window: command 0x126 moves the
  * top row up and 0x128 down, stamping KERNEL_GetTimeMs() at +0xA8 (up) / +0xAC
- * (down) so fn_80244D0C's auto-repeat keeps the list scrolling while a direction
+ * (down) so UnlockList_UpdateScrollRepeat's auto-repeat keeps the list scrolling while a direction
  * is held.  The top index is then clamped into [0, count - UNLOCK_ROWS] so a
  * full screen of rows always stays on screen.  Returns 1 when the command was
  * handled, 0 otherwise. */
@@ -193,7 +193,7 @@ s32 UnlockList_ScrollMessage(void *window, s32 command)
  * scroll auto-repeat flags.  Each direction counts as still held while the
  * clock is within SCROLL_REPEAT_MS of the time UnlockList_ScrollMessage stamped for its
  * last message (+0xA8 up, +0xAC down). */
-void fn_80244D0C(void *window) {
+void UnlockList_UpdateScrollRepeat(void *window) {
     int now = KERNEL_GetTimeMs(); /* milliseconds since the clock started */
     int *repeat = (int *)((char *)window + 0xA0); /* [0]/[1]: up/down held, [2]/[3]: last pressed */
     int deadline;
