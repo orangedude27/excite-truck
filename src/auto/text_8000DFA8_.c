@@ -50,7 +50,7 @@ extern s32 bigTextFontHandle;
 extern void fn_80234470(void);
 extern void releaseFontBlock();
 
-extern s32 lbl_8055D4A8;
+extern s32 gQueuedQuadCount;
 extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack64;
 extern s32 lbl_802ED758[4];
@@ -1165,7 +1165,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
     volatile float spill_top;
     volatile float spill_left;
     register s32 index;
-    index = lbl_8055D4A8;
+    index = gQueuedQuadCount;
     spill_left = left;
     spill_top = top;
     spill_width = width;
@@ -1179,7 +1179,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
         entry->unk_0x08 = (float)(double)width;
         entry->unk_0x0C = (float)(double)height;
         entry->unk_0x10 = color;
-        lbl_8055D4A8 = index + 1;
+        gQueuedQuadCount = index + 1;
         entry->unk_0x14 = color;
     }
 }
@@ -1192,18 +1192,18 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
     Unk0x18 *quad;
     s32 quadIndex;
 
-    if (lbl_8055D4A8 > 0) {
+    if (gQueuedQuadCount > 0) {
         beginQuadDrawBatch();
         quad = lbl_8034F6B0;
         quadIndex = 0;
-        while (quadIndex < lbl_8055D4A8) {
+        while (quadIndex < gQueuedQuadCount) {
             drawGradientQuad(quad->unk_0x00, quad->unk_0x04, quad->unk_0x08,
                         quad->unk_0x0C, quad->unk_0x10, quad->unk_0x14);
             quad++;
             quadIndex++;
         }
         restoreNormalRenderMode();
-        lbl_8055D4A8 = 0;
+        gQueuedQuadCount = 0;
     }
 }
 #pragma scheduling on
@@ -1221,7 +1221,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
     register s32 value484, value488;
     s32 temp;
 
-    index = lbl_8055D4A8;
+    index = gQueuedQuadCount;
     if (index < 0xFF) {
         u32 *temp2;
         offset = index * 0x18;
@@ -1282,7 +1282,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
         sp10 = farg2;
         sp18 = value488;
         sp1C = value488;
-        lbl_8055D4A8 = count;
+        gQueuedQuadCount = count;
         following->unk_0x14 = value488;
     }
 }
@@ -1312,7 +1312,7 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
     f32 temp_f4_1;
     u32 word;
 
-    index = lbl_8055D4A8;
+    index = gQueuedQuadCount;
     if (index < 0xFF) {
         f32 temp;
         configA = (u32 *)&lbl_802ED788;
@@ -1362,7 +1362,7 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         sp14 = farg2;
         sp18 = value488;
         sp1C = value488;
-        lbl_8055D4A8 = next + 1;
+        gQueuedQuadCount = next + 1;
         following->unk_0x14 = value488;
     }
 }
@@ -1833,7 +1833,7 @@ void flushQueuedDrawing(void *arg0) {
 
 /* Discard everything queued for drawing this frame: empty the quad queue and
  * then reset the on-screen text draw queue. */
-#define s_quadCount lbl_8055D4A8
+#define s_quadCount gQueuedQuadCount
 void resetMessageState(void) {
     /* 0 = no quads buffered. */
     s_quadCount = 0;
