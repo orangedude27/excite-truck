@@ -76,7 +76,7 @@ extern void activateStageAnimations(void);
 extern void fn_802C1A08(void);
 extern void *sShutdownHook;
 extern float lbl_80562DBC;
-extern float lbl_8055EB18;
+extern float sLastFrameTime;
 extern float lbl_8055EB14;
 /* Object allocator: allocate `size` bytes of the pool named by `name`. */
 extern void *operatorNew(int size, void *name);
@@ -435,13 +435,13 @@ void updateFrameData(void) {
     unsigned long idx;
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
     obj = (char *)waitForPhysicsInit();
-    if (lbl_80562DB4 < ((*(float *)obj) - lbl_8055EB18)) g = ((*(float *)obj) - lbl_8055EB18); else g = lbl_80562DB4;
+    if (lbl_80562DB4 < ((*(float *)obj) - sLastFrameTime)) g = ((*(float *)obj) - sLastFrameTime); else g = lbl_80562DB4;
     if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
     h = (float)(double)g;
     if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
     lbl_8055EB14 = h;
     temp2 = (float *)obj;
-    lbl_8055EB18 = *temp2;
+    sLastFrameTime = *temp2;
     lbl_8055EB04 = temp2;
     if ((long)lbl_8055EB2C != *(long *)(obj + 0x394)) {
         fn_802C2C60();
@@ -1204,7 +1204,7 @@ void resetFrameSubsystems(void) {
     if (sShutdownHook != 0) ((void (*)(void))sShutdownHook)();
     fn_80287914(); activateStageAnimations(); fn_802C1A08();
     memset(sSlotConfigIdCache, 0, 0x10);
-    lbl_8055EB18 = lbl_80562DBC;
+    sLastFrameTime = lbl_80562DBC;
     lbl_8055EB14 = lbl_80562DBC;
 }
 /* Creation record of a wheel object ('WHLP'): header plus eight wheel
