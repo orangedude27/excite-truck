@@ -3651,7 +3651,7 @@ int fn_80165848(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags)
 #pragma dont_inline off
 
 #pragma cplusplus on
-extern "C" int getChallengeSlotValue(s32 unused0, s32 unused1, float *outValue, s32 index) {
+/* If the challenge slot at slotIndex is active, writes the default 0.0f and calls the cached object's virtual method 12 with (outValue, slotIndex); always returns 0. */ extern "C" int getChallengeSlotValue(s32 unused0, s32 unused1, float *outValue, s32 slotIndex) {
     /* If the slot at index is active, writes a default value and dispatches to
      * a cached object's virtual method (slot 12). Always returns 0. */
 #define cacheSlotActive gCarTable
@@ -3673,9 +3673,9 @@ extern "C" int getChallengeSlotValue(s32 unused0, s32 unused1, float *outValue, 
         virtual void f11();
         virtual void invoke(float *, s32);
     };
-    if (cacheSlotActive[index]) {
+    if (cacheSlotActive[slotIndex]) {
         *outValue = cacheDefaultValue;
-        ((CacheObject **)(*(char **)cacheTableBase))[cacheObjectIndex]->invoke(outValue, index);
+        ((CacheObject **)(*(char **)cacheTableBase))[cacheObjectIndex]->invoke(outValue, slotIndex);
     }
     return 0;
 #undef cacheSlotActive
