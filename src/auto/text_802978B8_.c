@@ -8,7 +8,7 @@ extern void *constructNewArray(void (*)(void), int, int, int);
 extern int lbl_804B4F10[];
 void fn_80297998(void);
 extern unsigned char shadowVolumeFailLogged;
-extern void *lbl_8055CA60;
+extern void *s_logFormatString;
 extern const char lbl_803493D8[];
 extern int DrawList_BeginAlphaOverlay(void *);
 extern void fn_802C7ADC(int);
@@ -78,7 +78,7 @@ void drawShadowVolumes(void) {
         DrawList_EndAlphaOverlay();
     } else if (shadowVolumeFailLogged == 0) {
         shadowVolumeFailLogged = 1;
-        Abend_Log(&lbl_8055CA60, lbl_803493D8);
+        Abend_Log(&s_logFormatString, lbl_803493D8);
     }
 }
 #pragma pop
