@@ -589,7 +589,7 @@ void fn_802BCFB0(int *slot) {
 
 /* Returns the cached value at +4 of the first item in the container held at entry+0x58,
  * or 0 when the entry's context (+4) or the container is null. */
-int fn_802BD0C8(void *entry) {
+int getTreeVolumeFirstPointValue(void *entry) {
     int value = 0;
     if (*(int *)((char *)entry + 4) != 0) {
         void **container = *(void ***)((char *)entry + 0x58);
@@ -1515,7 +1515,7 @@ void queryNearbyMapMeshes(void *position, float (*meshCallback)(int, int, int, s
 extern int sTreeVolumeList;
 #pragma push
 #pragma use_lmw_stmw off
-/* Sum fn_802BD0C8 over each 0x60-byte entry in the list at sTreeVolumeList. */
+/* Sum getTreeVolumeFirstPointValue over each 0x60-byte entry in the list at sTreeVolumeList. */
 int fn_802BE1D8(void) {
     int entryOffset;
     int total;
@@ -1524,7 +1524,7 @@ int fn_802BE1D8(void) {
     index = 0;
     entryOffset = 0;
     while (index < *(int *)((char *)&sTreeVolumeList + 4)) {
-        total += fn_802BD0C8(*(char **)&sTreeVolumeList + entryOffset);
+        total += getTreeVolumeFirstPointValue(*(char **)&sTreeVolumeList + entryOffset);
         entryOffset += 0x60;
         index++;
     }
