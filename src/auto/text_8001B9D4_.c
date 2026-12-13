@@ -677,11 +677,11 @@ done:
 #pragma pop
 void fn_8001C4D4(void) {
     /* No-op lock/unlock hook at the base of the statistics code's lock-hook
-     * chain (statLockHook -> fn_8001C4D8 -> here); locking is compiled out of
+     * chain (statLockHook -> statLockHookMiddle -> here); locking is compiled out of
      * this build, so it simply returns. */
 }
 
-void fn_8001C4D8(void) {
+void statLockHookMiddle(void) {
     /* Middle link of the statistics lock-hook chain (statLockHook -> here ->
      * fn_8001C4D4): forwards to the no-op base hook; locking is compiled out. */
     fn_8001C4D4();
@@ -689,9 +689,9 @@ void fn_8001C4D8(void) {
 }
 
 void statLockHook(void) {
-    /* Top of the statistics lock-hook chain: forwards down to fn_8001C4D8,
+    /* Top of the statistics lock-hook chain: forwards down to statLockHookMiddle,
      * which reaches the no-op base hook; locking is compiled out of this build. */
-    fn_8001C4D8();
+    statLockHookMiddle();
 }
 
 extern void *gStatSlots[];
@@ -1056,7 +1056,7 @@ extern void *gLocaleInfo;
 #pragma dont_inline reset
 /* Ensures an entry exists for the given key: looks it up, and creates it if not found. */
 void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
-    fn_8001C4D8();
+    statLockHookMiddle();
     if (((s32 (*)(s32, s32, s32))findStatRecord)(arg0, arg1, arg2) == 0) {
         createStatRecord(arg0, arg1, arg2);
     }
