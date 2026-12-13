@@ -2253,11 +2253,11 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
         object[0xBC / 4]++;
     } while (!done);
 }
-extern "C" s32 getLoadState(s32 obj) {
+/* Pump the resource-set load request, then map its state word (+0xB8) to a status code: 1=idle/failed->0, 2=open->1, 3=loaded->2. */ extern "C" s32 getLoadState(s32 request) {
     /* Refresh state if needed, then map the object's state (+0xB8) to a simple status code. */
     s32 state;
-    pumpResourceSetLoad(obj);
-    state = *(s32 *)((u8 *)obj + 0xB8);
+    pumpResourceSetLoad(request);
+    state = *(s32 *)((u8 *)request + 0xB8);
     switch (state) {
     case 1:
         return 0;
