@@ -1458,7 +1458,7 @@ extern "C" void fn_801D481C(void);
 extern "C" void initDebugActionTimeline(void);
 extern "C" void musicPreRaceInit(void);
 extern "C" void fn_801E1E30(void);
-extern "C" void fn_801D0ED4(void);
+extern "C" void updateAllManagers(void);
 extern "C" void fn_801777A8(void);
 extern "C" void resetTerrainWeights(void);
 extern "C" void fn_80177814(int *);
@@ -1574,7 +1574,7 @@ extern "C" void fn_80179320(void)
   initDebugActionTimeline();
   musicPreRaceInit();
   fn_801E1E30();
-  fn_801D0ED4();
+  updateAllManagers();
   fn_801777A8();
 }
 #pragma cplusplus off

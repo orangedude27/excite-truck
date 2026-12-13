@@ -97,7 +97,7 @@ extern "C" void fn_801D0E70(void) {
     }
 }
 #pragma cplusplus on
-extern "C" void fn_801D0ED4(void) {
+extern "C" void updateAllManagers(void) {
     class Dummy_801D0ED4 {
     public:
         virtual void m0();
