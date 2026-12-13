@@ -55,7 +55,7 @@ extern void *operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, void *, s32, s32);
 extern void Abend_Panic(const char *, ...);
 extern void *fn_801B5984(void *);
-extern void *fn_801B591C(void *, s32);
+extern void *destroyQuadSquare(void *, s32);
 extern void freeArrayWithCallback(void *(*)(void *, s32));
 extern void fn_80128668(void *);
 
@@ -203,7 +203,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #define NewArray       constructNewArray  /* an array of items with init/destroy callbacks */
     #define AllocBlock     operatorNewArray  /* the block an array is carved from */
     #define Square_Init    fn_801B5984  /* a fresh square: no objects, no children */
-    #define Square_Destroy fn_801B591C  /* a square, its children and its objects */
+    #define Square_Destroy destroyQuadSquare  /* a square, its children and its objects */
 
     typedef void (*AddObject)(void *, s32, void *, s32, f32, f32, f32, f32);
     /* One object hung on a square: the ObjectLink it stands for, its place in
@@ -288,12 +288,12 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
     #undef Square_Destroy
 }
 #pragma scheduling on
-void *fn_801B591C(void *self, s32 deleteFlag) {
+void *destroyQuadSquare(void *self, s32 deleteFlag) {
     /* Recursively destroy the child array stored at offset 8, then optionally free this node. */
     if (self != NULL) {
         s32 child = *(s32 *)((u8 *)self + 8);
         if (child != 0) {
-            ((void (*)(void *, void *(*)(void *, s32)))freeArrayWithCallback)((void *)child, fn_801B591C);
+            ((void (*)(void *, void *(*)(void *, s32)))freeArrayWithCallback)((void *)child, destroyQuadSquare);
         }
         if (deleteFlag > 0) {
             fn_80128668(self);
@@ -516,7 +516,7 @@ void *fn_801B5D30(s32 *arg0)
   lbl_8055E6F4 = NULL;
   if (tmp1[2] != 0)
   {
-    ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], fn_801B591C);
+    ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], destroyQuadSquare);
   }
   obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((lbl_8055E6EC * 2) + (lbl_8055E6E8 * 8)) + size) + 0x18);
   obj->count = count;
@@ -548,7 +548,7 @@ void *fn_801B5D30(s32 *arg0)
   *arg0 = 0;
   if (tmp2[2] != 0)
   {
-    ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp2[2], fn_801B591C);
+    ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp2[2], destroyQuadSquare);
   }
   return obj;
 }
