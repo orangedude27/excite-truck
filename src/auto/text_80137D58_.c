@@ -238,7 +238,7 @@ void fn_80137F30(void *);
 void byteSwapIdealResType1(void *);
 void byteSwapRoadObjectsExt(void *);
 void fn_801380DC(void *);
-extern char lbl_8032BF00[];
+extern char s_idealResUnhandledExtTypeMessage[];
 void Abend_Panic(char *, ...);
 #pragma dont_inline fn_80137F30
 #pragma dont_inline byteSwapIdealResType1
@@ -261,7 +261,7 @@ void fn_80138144(void *arg0) {
         case 1: ((void (*)(void *, int))byteSwapIdealResType1)((char *)arg0 + 8, type); break;
         case 2: ((void (*)(void *, int))byteSwapRoadObjectsExt)(arg0, type); break;
         case 3: ((void (*)(void *, int))fn_801380DC)(arg0, type); break;
-        default: Abend_Panic(lbl_8032BF00); break;
+        default: Abend_Panic(s_idealResUnhandledExtTypeMessage); break;
         }
     }
 }
