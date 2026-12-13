@@ -201,7 +201,7 @@ extern s32 releaseFontBlockUse(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
 extern void *operatorNew(s32, const char *);
-extern char lbl_8034044C[];
+extern char fontNotFoundLogMsg[];
 extern char lbl_80340488[];
 extern char lbl_803404C0[];
 extern s32 stricmp(const char *, const char *);
@@ -365,7 +365,7 @@ s32 releaseFontBlockByPointer(void *block) {
         entry += 0xC;
         index++;
     }
-    ((void (*)(const char *, ...))Abend_Log)(lbl_8034044C, block);
+    ((void (*)(const char *, ...))Abend_Log)(fontNotFoundLogMsg, block);
     return 0;
 }
 #pragma scheduling on
@@ -2100,7 +2100,7 @@ extern s32 releaseFontBlockUse(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
 extern void *operatorNew(s32, const char *);
-extern char lbl_8034044C[];
+extern char fontNotFoundLogMsg[];
 extern char lbl_80340488[];
 extern char lbl_803404C0[];
 typedef struct { const char *name; f32 scale; u8 pad[4]; s32 font; s32 glyph; f32 offset; } GlyphCommand;
