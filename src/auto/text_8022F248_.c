@@ -132,7 +132,7 @@ void deallocateRemainingBackgrounds(void) {
 /* Find and return the overlay-quad list node whose quad's texture name matches
    the given name (case-insensitive), or NULL if none is found.
    (Proposed name: FindOverlayQuadByName) */
-void *findOverlayQuadByName(char *name) {
+/* Find the overlay-quad list node whose quad texture name matches (case-insensitive), or NULL if none. */ void *findOverlayQuadByName(char *name) {
     void *node = lbl_8055F014;
     while (node != 0) {
         if (stricmp((char *)*(void **)node + 0x3c, name) == 0) return node;
