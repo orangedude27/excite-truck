@@ -159,7 +159,7 @@ extern int beginPointBatch(int, void *, float, int);
 extern void fn_801E5174(void *, float, float, float);
 extern void endPointBatch(void);
 extern void DrawList_RestoreNormalMode(void);
-extern f32 lbl_8055F880;
+extern f32 particleLog2Ten;
 extern f32 lbl_80564884;
 extern f32 lbl_80564890;
 extern double lbl_80564848;
@@ -1008,7 +1008,7 @@ void fn_802A5FE4(void *arg0) {
     s32 scaled, t;
     s32 i, j;
     if (o->count >= 1) {
-        saved = fn_802C9A4C(lbl_8055F880);
+        saved = fn_802C9A4C(particleLog2Ten);
         DrawList_beginMode2Draw(o->unkC, DrawList_getCurrentMatrix());
         scaled = (s32)(lbl_80564854 * (lbl_8056485C / (lbl_80564890 * PSVECMag(o->vec))));
         t = scaled & ~(scaled >> 31);
