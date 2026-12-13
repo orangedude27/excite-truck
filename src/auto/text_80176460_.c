@@ -1053,7 +1053,7 @@ void fn_801776C4(u32 listener) {
     lbl_8055E400++;
 }
 
-void fn_80177720(u32 listener) {
+void removePhysicsListener(u32 listener) {
     /* Unregister a physics state listener: drop its handle from the registered array and shift the rest down, or abort if it was never registered. */
     s32 i;
     u32 *entry = (u32 *)lbl_80430570;
@@ -1104,7 +1104,7 @@ void fn_801777CC(u32 listener) {
 extern char lbl_8033189C[];
 void unregisterPhysicsListener(u32 listener) {
     /* Unregister a physics state listener (tail-call into the removal routine). */
-    fn_80177720(listener);
+    removePhysicsListener(listener);
 }
 
 
