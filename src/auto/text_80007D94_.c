@@ -29,7 +29,7 @@ extern RaceEventTable gRaceEvents;   /* global race-event table */
 extern EventNameEntry gEventNameTable[]; /* event-id/name table */
 extern const char s_cantFindEventTypeMsg[];
 extern const char lbl_80558998[1];
-extern const char lbl_805589A0[1];
+extern const char s_unknownString[1];
 extern const char lbl_805589A8[1];
 void fn_80279464(void);
 void loadMainMenuResources(void);
@@ -172,7 +172,7 @@ const char* fn_80007FF0(u32 eventType) {
         if (id == eventType) return entry->displayName;
     }
     Abend_Panic(s_cantFindEventTypeMsg, eventType);
-    return lbl_805589A0;
+    return s_unknownString;
 }
 
 #pragma scheduling invalid_target
