@@ -68,7 +68,7 @@ extern int sprintf(char *, const char *, ...);
 extern u8 pressToResetText[];
 extern s32 resetButtonName;
 extern s32 lbl_80558948;
-extern f32 lbl_80560134;
+extern f32 resetTextSize;
 extern f32 lbl_80560190;
 extern u8 lbl_802FB0C8[];
 extern s32 dashboardVolumeHandle;
@@ -1180,7 +1180,7 @@ void drawResetPrompt(void) {
     char message[0x48];
     if (((s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x2C) + 0x2C0))[0] & 0x10) {
         sprintf(message, (const char *)pressToResetText, resetButtonName);
-        ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&lbl_80558948, message, lbl_80560134, lbl_8056011C, lbl_80560190);
+        ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&lbl_80558948, message, resetTextSize, lbl_8056011C, lbl_80560190);
     }
 }
 #pragma scheduling on
