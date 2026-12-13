@@ -500,7 +500,7 @@ test:
 extern void freeNewArrayBlock(s32);
 extern s32 operatorNewArray(s32, void *);
 extern void fn_801C3D88(void *);
-extern char lbl_80336D84[];
+extern char sActionListAllocTag[];
 extern char lbl_80336D90[];
 extern char lbl_8055E7E8;
 extern char lbl_8055E7E9;
@@ -613,7 +613,7 @@ void fn_801C4B10(void) {
     /* Count active player slots, allocate the action list buffer, and initialize it. */
     for (lbl_8055E804 = 0; getRegisteredObject(lbl_8055E804); lbl_8055E804++) {
     }
-    sTimelineEntryTable = operatorNewArray(0xC300, lbl_80336D84);
+    sTimelineEntryTable = operatorNewArray(0xC300, sActionListAllocTag);
     fn_801C3D88(lbl_80336D90);
 }
 
