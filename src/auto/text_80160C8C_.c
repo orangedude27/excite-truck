@@ -1362,7 +1362,7 @@ extern s32 gTutorialChallengeCount;
 #pragma cplusplus on
 __declspec(section ".data") extern char sPlayerCarParamName[];
 __declspec(section ".data") extern char sPlayerColorParamName[];
-/* Start tutorial challenge `tutorialId`: configure the player's driver and vehicle from the current contest's "player_car"/"player_color" parameters, publish the tutorial id and its challenge count, run the contest's event, then reset the tutorial state and save the memcard image. */ extern "C" void startTutorialChallenge(s32 tutorialId, s32 unused) {
+/* Start tutorial challenge `tutorialId`: configure the player's driver and vehicle from the contest's "player_car"/"player_color" parameters, publish the tutorial id and challenge count, run the event, then reset state and save. */ /* Start tutorial challenge `tutorialId`: configure the player's driver and vehicle from the current contest's "player_car"/"player_color" parameters, publish the tutorial id and its challenge count, run the contest's event, then reset the tutorial state and save the memcard image. */ extern "C" void startTutorialChallenge(s32 tutorialId, s32 unused) {
     s32 resultBuffer[0x2e];
     s32 contestIndex;
     void *contest;
