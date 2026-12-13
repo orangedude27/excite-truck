@@ -369,11 +369,11 @@ void *arg0;
 
 /* Find a node in the gFlipBookList linked list whose name (at offset 0)
  * matches the given string case-insensitively; return NULL if not found. */
-void *FlipBook_findByName(const char *name) {
-    void *node = gFlipBookList;
-    while (node != 0) {
-        if (stricmp(name, (const char *)node) == 0) return node;
-        node = *(void **)((char *)node + 0x20);
+/* Find the FlipBook node whose name (offset 0) matches case-insensitively, walking the gFlipBookList next pointers at 0x20; NULL if absent. */ void *FlipBook_findByName(const char *name) {
+    void *entry = gFlipBookList;
+    while (entry != 0) {
+        if (stricmp(name, (const char *)entry) == 0) return entry;
+        entry = *(void **)((char *)entry + 0x20);
     }
     return 0;
 }
