@@ -997,7 +997,7 @@ extern void resetActionSequence();
 #pragma dont_inline on
 #pragma cplusplus on
 /* Iterates the container's entry list (items at +0x30, count at +0x34) and invokes virtual slot v4 on each entry. */
-extern "C" void releaseActionSequenceElementResources(void *container) {
+/* Call each ActionSequence element's resource-release hook (vtable slot 0x10) for every entry in the sequence's element array. */ extern "C" void releaseActionSequenceElementResources(void *container) {
     struct Entry {
         virtual void v0();
         virtual void v1();
