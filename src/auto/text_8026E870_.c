@@ -237,14 +237,18 @@ f32 fn_8026EA8C(s32 arg0, void *arg1, f32 farg0) {
 
 #pragma push
 #pragma processor 750
+/* Camera pitch remap: while more than one racer is active (split-screen) the
+ * stored pitch angle is warped through tan/atan so each player keeps a fair
+ * view - 2 * atan(0.4 * tan(0.5 * angle)); with a single racer the angle is
+ * returned unchanged. */
 f32 adjustCameraPitchForSplitScreen(f32 angle) {
-    f32 result;
+    f32 pitch;
     if (getActiveRacerCount() > 1) {
-        result = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * lbl_80563E50));
+        pitch = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * lbl_80563E50));
     } else {
-        result = angle;
+        pitch = angle;
     }
-    return result;
+    return pitch;
 }
 #pragma pop
 extern f32 lbl_80563E5C;
