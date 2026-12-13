@@ -96,11 +96,11 @@ extern float s_ninetyNineThousand;
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-float randFloatInRange(int rngSlot, float minValue, float maxValue) {
+/* Returns a random float in [minValue, maxValue) from RNG slot rngSlot, scaled by the 99999 divisor randomInt(slot, 100000) clamps to. */ float randFloatInRange(int rngSlot, float minValue, float maxValue) {
     /* Returns a random float in [minValue, maxValue) using the given RNG slot. */
-    float f = randomInt(rngSlot, 100000);
-    float diff = maxValue - minValue;
-    return minValue + diff * (f / s_ninetyNineThousand);
+    float value = randomInt(rngSlot, 100000);
+    float range = maxValue - minValue;
+    return minValue + range * (value / s_ninetyNineThousand);
 }
 #pragma dont_inline off
 #pragma pop
