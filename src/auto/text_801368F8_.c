@@ -65,7 +65,7 @@ extern f32 lbl_80561370;
 extern f32 lbl_80561374;
 extern s32 lbl_8032BEB4[];
 extern void fn_801376A8(s32, s32 *, s32, s32, s32 *);
-extern void fn_80136D20(void *, s32);
+extern void updateProxerCarEntry(void *, s32);
 extern s32 getRegisteredObject(s32);
 extern s32 mrModelGetInstanceGroupList(s32);
 extern void *fn_801B2ED0(s32);
@@ -199,7 +199,7 @@ void linkProxerRows(void *g)
 void resetProxerCarEntry(void *table, s32 index) {
     s32 entryBase;
     f32 zeroValue;
-    fn_80136D20(table, index);
+    updateProxerCarEntry(table, index);
     zeroValue = f_zero;
     entryBase = *(s32 *)((char *)table + 0x10) + index * *(s32 *)((char *)table + 0xC);
     *(f32 *)((char *)entryBase + 8) = zeroValue;
@@ -212,7 +212,7 @@ void resetProxerCarEntry(void *table, s32 index) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-extern "C" void fn_80136D20(void *arg0, s32 arg1) {
+extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
