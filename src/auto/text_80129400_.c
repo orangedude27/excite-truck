@@ -198,7 +198,7 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
 }
 /* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
  * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
-void initPadSystem(void) {
+/* Initialize controller input: RjoyInit, register the per-frame JoyUpdate bg callback, load default pad state, set the analog-input-enabled flag, and fill the pad field-offset table. */ void initPadSystem(void) {
     RjoyInit();
     addBgCallback(fn_80129400, lbl_8032A5B0);
     fn_80129458();
