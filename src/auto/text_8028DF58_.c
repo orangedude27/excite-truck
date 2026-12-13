@@ -200,7 +200,7 @@ __declspec(section ".data") extern int gPrimaryEmitterList;
 #pragma scheduling invalid_target
 /* End a particle update pass: advance every effect in the primary emitter list by
  * the frame time, then disallow further particle adds. */
-void endParticleUpdatePass(void) {
+/* End the particle update pass: advance every effect in the primary emitter list by the frame time, then disallow further particle adds. */ void endParticleUpdatePass(void) {
 #define gParticleTime lbl_8055F738
 #define gAllowParticleAdd lbl_8055F73C
     EfList *list;
