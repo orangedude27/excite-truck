@@ -755,7 +755,7 @@ char fn_80247624(void) {
     return lbl_8055F260;
 }
 
-s32 fn_8024762C(void) {
+s32 blinkWindowGroup1(void) {
     /* Periodically toggles a UI state flag on/off based on the millisecond timer (on for 2/3 of each 1500ms cycle). */
     if (KERNEL_GetTimeMs() % 1500 > 500) showActiveWindowGroup(1);
     else hideActiveWindowGroup(1);
