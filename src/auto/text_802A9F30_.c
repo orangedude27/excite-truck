@@ -156,7 +156,7 @@ void resetEffectTrailState(void *entry) {
     *(int *)((char *)entry + 0xE8) = -1;
 }
 #pragma scheduling on
-void fn_802AA0EC(void *entry) {
+void resetStunEntryState(void *entry) {
     extern float sFloatZero;
     float value = sFloatZero;
     /* Reset the stun-part entry: clear the flag at +0xEC and zero its
@@ -945,7 +945,7 @@ void initCarEffectEntries(void) {
         *(int *)(entry + 0x104) = index;
         clearEffectEntryState(entry);
         resetEffectTrailState(entry);
-        fn_802AA0EC(entry);
+        resetStunEntryState(entry);
         index++;
         offset += 0x108;
     } while (index < 8);
