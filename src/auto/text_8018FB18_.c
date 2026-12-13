@@ -1068,7 +1068,7 @@ extern "C" void fn_80190CBC(void *container) {
 
 #pragma scheduling invalid_target
 /* Returns a 4-bit quantized level (0-15) for value interpolated between min and max. */
-int quantizeTo4BitLevel(float value, float min, float max) {
+/* Normalize value between min and max to [0,1], then return the 4-bit level (int)(gConstFloatHalf + t * gByteMax) >> 4 & 0xF. */ int quantizeTo4BitLevel(float value, float min, float max) {
     float clamped = 1.0f;
     float t = (value - min) / (max - min);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
