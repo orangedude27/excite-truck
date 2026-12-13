@@ -592,19 +592,19 @@ DrawList_resetAlpha();
 }
 #pragma cplusplus reset
 /* Returns the index of the first active, unoccupied AX stack entry, or -1 if none is available. */
-s32 findOpenPlayerIndex(void) {
-    s32 index = 0;
+/* Returns the index of the first player whose active overlay is gameplay and whose controller pad is connected, or -1 if none. */ s32 findOpenPlayerIndex(void) {
+    s32 playerSlot = 0;
     goto compare;
 body:
-    if (isGameplayOverlayActive(index) != 0) {
-        __AXGetStackHead_80137CFC(index);
+    if (isGameplayOverlayActive(playerSlot) != 0) {
+        __AXGetStackHead_80137CFC(playerSlot);
         if (RjoyIsPadConnected() == 0) {
-            return index;
+            return playerSlot;
         }
     }
-    index++;
+    playerSlot++;
 compare:
-    if (index < getPlayerEntryCount()) {
+    if (playerSlot < getPlayerEntryCount()) {
         goto body;
     }
     return -1;
