@@ -56,7 +56,7 @@ extern void fn_802885C0(void);
 extern void sortCarsByPlayerDistance(void);
 extern void fn_802887EC(void);
 extern f32 sDistanceSortScale;
-extern f32 lbl_80564248;
+extern f32 sUiGroupTimeoutSecondsCopy;
 extern f32 randomMaxFloat;
 #define RNG_SCALE randomMaxFloat /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
 #define RNG_SCALE randomMaxFloat /* 0x1FFFF: normalises a 17-bit RNG sample to [0,1] */
@@ -158,7 +158,7 @@ void fn_802876E8(void *arg0) {
     f32 temp_f1;
     temp_f1 = getActiveTimeSeconds();
     temp_f0 = ((TimerObj *)arg0)->startTime;
-    if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > lbl_80564248)) {
+    if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > sUiGroupTimeoutSecondsCopy)) {
         ((TimerObj *)arg0)->expired = 1;
     }
     if (((TimerObj *)arg0)->expired != 0) {
