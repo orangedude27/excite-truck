@@ -10,7 +10,7 @@ extern float lbl_80561800;
 extern float lbl_80561804;
 extern float lbl_80561808;
 extern float lbl_80561828;
-void fn_801606BC(void) {
+void initSpectrumEffectState(void) {
     /* Initialize a small state node and precompute spatial bin/range parameters from configuration floats. */
     fn_8000D838(&lbl_8055E290);
     lbl_8055E298 = 0xFFFF0000;
@@ -19,5 +19,5 @@ void fn_801606BC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801606BC_0)(void) = fn_801606BC;
+__declspec(section ".ctors") void (* const _ctor_fn_801606BC_0)(void) = initSpectrumEffectState;
 #pragma force_active reset
