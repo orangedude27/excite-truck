@@ -104,7 +104,7 @@ volatile u32 lbl_8055DBE0;
 u32 lbl_8055DBE4;
 s32 lbl_8055DBE8;
 u32 lbl_8055DBEC;
-u32 lbl_8055DBF0;
+u32 viEncoderSignalMode;
 u32 gap_10_8055DBF4_sbss;
 
 #define changed lbl_8055DB68
@@ -1863,20 +1863,20 @@ void __VISetYUVSEL(u8 value)
     switch ((s32)OS_TV_FORMAT) {
     case 1:
     case 5:
-        lbl_8055DBF0 = 2;
+        viEncoderSignalMode = 2;
         break;
     case 2:
-        lbl_8055DBF0 = 1;
+        viEncoderSignalMode = 1;
         break;
     case 0:
-        lbl_8055DBF0 = 0;
+        viEncoderSignalMode = 0;
         break;
     default:
-        lbl_8055DBF0 = 0;
+        viEncoderSignalMode = 0;
         break;
     }
     data[0] = 1;
-    data[1] = (value << 5) | lbl_8055DBF0;
+    data[1] = (value << 5) | viEncoderSignalMode;
     __VISendI2CData(0xE0, data, 2);
     WaitMicroTime(2);
 }
@@ -2062,7 +2062,7 @@ void __VISetRGBOverDrive(void)
     /* Configure AVE RGB overdrive via I2C register 0x0A. */
     u8 cmd[2];
 
-    if ((s32)lbl_8055DBF0 == 3) {
+    if ((s32)viEncoderSignalMode == 3) {
         cmd[0] = 10;
         cmd[1] = (lbl_8055DBE4 * 2) | 1;
         __VISendI2CData(0xE0, cmd, 2);
@@ -2081,7 +2081,7 @@ void fn_8005CC68(void)
     /* Set encoder mode 3 and send the corresponding I2C control packet. */
     u8 data[2];
 
-    lbl_8055DBF0 = 3;
+    viEncoderSignalMode = 3;
     data[0] = 1;
     data[1] = 3;
     __VISendI2CData(0xE0, data, 2);
@@ -2190,7 +2190,7 @@ void __VISetRevolutionModeSimple(void)
     lbl_8055DBE4 = 1;
     lbl_8055DBE0 |= 0x40;
   }
-  if (((s32) lbl_8055DBF0) == 3)
+  if (((s32) viEncoderSignalMode) == 3)
   {
     j[0] = 10;
     j[1] = (lbl_8055DBE4 << 1) | 1;
