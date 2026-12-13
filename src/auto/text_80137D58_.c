@@ -3,7 +3,7 @@
 
 /* The "IdealLineRes" resource (magic 'ILIN', the "ideal:"/"idealres:" messages)
  * keeps a singly-linked list of typed extension records, first at +0x24.
- * fn_80138144 endian-swaps one record by type; fn_80138594, fn_80138B1C and
+ * byteSwapIdealResExt endian-swaps one record by type; fn_80138594, fn_80138B1C and
  * fn_80138B4C look records of a given type up in that list. */
 struct IdealResExt {
     unsigned int type;         /* +0x00 enum IdealResExtType */
@@ -244,7 +244,7 @@ void Abend_Panic(char *, ...);
 #pragma dont_inline byteSwapIdealResType1
 #pragma dont_inline byteSwapRoadObjectsExt
 #pragma dont_inline fn_801380DC
-void fn_80138144(void *arg0) {
+void byteSwapIdealResExt(void *arg0) {
     /* Byte-swap the 4-byte type field at the start of an "idealres" record,
        then dispatch to the type-specific endian-fix routine; panic on an
        unhandled ext type. */
@@ -430,7 +430,7 @@ void fn_801381B4(void *arg0)
   node = *((unsigned char **) (p - 0xC));
   while (node != 0)
   {
-    fn_80138144(node);
+    byteSwapIdealResExt(node);
     node = *((unsigned char **) (node + 4));
   }
 
