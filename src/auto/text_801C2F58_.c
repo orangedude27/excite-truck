@@ -120,8 +120,8 @@ extern char lbl_8055AA54[5];
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char sDebugModeEnabled;
-extern s32 lbl_8055E804;
-#define gNumPlayers lbl_8055E804
+extern s32 sPlayerCount;
+#define gNumPlayers sPlayerCount
 extern f32 lbl_805629CC;
 extern u8* getRegisteredObject(s32);
 extern Vec lbl_80438268;
@@ -303,31 +303,31 @@ s32 parseInterludeWhoMask(char *who) {
     extern char lbl_80336BCC[];   // "interlude: bad who %s"
     extern void Abend_Log(const char *, ...);
     extern s32 getVehicleSlotIndex(s32);
-    extern s32 lbl_8055E804;      // number of players in the game
+    extern s32 sPlayerCount;      // number of players in the game
     extern s32 lbl_8055E808;      // player bit of the Eve leader
 
     if (strcmp(who, lbl_8055A95C) == 0) return 0;
     if (strcmp(who, lbl_8055A964) == 0) return -1;
-    if (strcmp(who, lbl_8055A968) == 0) return 1 << (lbl_8055E804 - 1);
+    if (strcmp(who, lbl_8055A968) == 0) return 1 << (sPlayerCount - 1);
     if (strcmp(who, lbl_8055A970) == 0 || strcmp(who, lbl_8055A974) == 0) return 1;
     if (strcmp(who, lbl_8055A97C) == 0) return 1 << getVehicleSlotIndex(0);
     if (strcmp(who, lbl_80336BC0) == 0) return 1 << lbl_8055E808;
     if (strcmp(who, lbl_8055A984) == 0) {
         s32 playerMask = 0;
         s32 player;
-        for (player = 0; player < lbl_8055E804; player += 2) playerMask |= 1 << player;
+        for (player = 0; player < sPlayerCount; player += 2) playerMask |= 1 << player;
         return playerMask;
     }
     if (strcmp(who, lbl_8055A98C) == 0) {
         s32 playerMask = 0;
         s32 player;
-        for (player = 1; player < lbl_8055E804; player += 2) playerMask |= 1 << player;
+        for (player = 1; player < sPlayerCount; player += 2) playerMask |= 1 << player;
         return playerMask;
     }
     {
         s32 playerNumber = (s32) atoi(who);
         if (playerNumber > 0) return 1 << playerNumber;
-        if (playerNumber < 0) return 1 << (lbl_8055E804 - playerNumber);
+        if (playerNumber < 0) return 1 << (sPlayerCount - playerNumber);
     }
     Abend_Log(lbl_80336BCC, who);
     return 0;
@@ -579,7 +579,7 @@ void fn_801C4AD0(void) {
     sDebugModeEnabled = 0;
     lbl_8055E7E3 = 0;
     sTimelineCount = 0;
-    lbl_8055E804 = 0;
+    sPlayerCount = 0;
     lbl_8055E808 = 0;
     lbl_8055E7E4 = lbl_80562970;
     *(f32 *)&sPendingBannerState[2] = lbl_80562994;
@@ -612,7 +612,7 @@ extern void fn_8020C8FC(void);
 extern void fn_8020C8F8(void);
 void initDebugTimeline(void) {
     /* Count active player slots, allocate the action list buffer, and initialize it. */
-    for (lbl_8055E804 = 0; getRegisteredObject(lbl_8055E804); lbl_8055E804++) {
+    for (sPlayerCount = 0; getRegisteredObject(sPlayerCount); sPlayerCount++) {
     }
     sTimelineEntryTable = operatorNewArray(0xC300, sActionListAllocTag);
     fn_801C3D88(sInterludeValFileName);
@@ -820,7 +820,7 @@ __repair_literal = 4;
             switch (*(s32 *)(rec + 0xc)) {
             case 0:
                 wait = 1;
-                for (j = 0; j < lbl_8055E804; j++) {
+                for (j = 0; j < sPlayerCount; j++) {
                     if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0x10), j) != 0) {
                         p = getRegisteredObject(j);
                         if (p != 0) {
@@ -891,7 +891,7 @@ __repair_literal = 4;
             break;
         case 4:
             n = 0;
-            for (j = 0; j < lbl_8055E804; j++) {
+            for (j = 0; j < sPlayerCount; j++) {
                 if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0xc), j) == 0) continue;
                 if (carTypeIsReal(*(s32 *)(getRegisteredObject(j) + 0x1f0), 0) == 0) continue;
                 p = getRegisteredObject(j);
@@ -982,7 +982,7 @@ __repair_literal = 4;
             break;
         case 5: {
             u8 *slot = dst + 0xa8;
-            for (j = 0; j < lbl_8055E804; j++) {
+            for (j = 0; j < sPlayerCount; j++) {
                 if (((s32 (*)(s32, s32))fn_801C3508)(*(s32 *)(rec + 0xc), j) != 0) {
                     *(u32 *)(slot + 0x0) = *(u32 *)(rec + 0x210);
                     *(u32 *)(slot + 0x4) = *(u32 *)(rec + 0x214);
@@ -1095,7 +1095,7 @@ void fn_801C56AC(void)
       buf[5] = c70;
       if (cfg4 > 1)
       {
-        idx = ((i + lbl_8055E804) - cfg4) % lbl_8055E804;
+        idx = ((i + sPlayerCount) - cfg4) % sPlayerCount;
       }
       obj2 = getRegisteredObject(idx);
       if ((*((s32 *) (cfg + 0))) == 2)
@@ -1742,7 +1742,7 @@ body:
     }
     objectIndex++;
 check:
-    if (objectIndex < lbl_8055E804) {
+    if (objectIndex < sPlayerCount) {
         goto body;
     }
 done:
