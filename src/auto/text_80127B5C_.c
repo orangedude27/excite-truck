@@ -117,30 +117,30 @@ void addBgCallback(int callback, int name) {
     if (available == 0)
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80329FA0);
 }
-void addBgObject(int arg0, int arg1) {
+/* Add an object task (callback slot 0, object at +0xC, name at +0x10) to the 10-entry bg task table; panic "bg: too many task objects" when full. */ void addBgObject(int object, int name) {
     /* Register an object task in the bg task table if space is available; log overflow otherwise. */
-    int count;
-    int *base;
-    int masked;
-    int shifted;
-    int value;
-    unsigned int available;
-    char *entry;
-    base = gBgTaskTable;
-    count = base[1];
-    value = count ^ 10;
-    masked = value & 10;
-    shifted = value >> 1;
-    available = (unsigned int)(shifted - masked) >> 31;
-    if (available != 0) {
-        base[1] = count + 1;
-        entry = (char *)base + count * 16;
-        *(int *)(entry + 8) = 0;
-        *(int *)(entry + 12) = arg0;
-        *(int *)(entry + 16) = arg1;
-        entry[20] = 0;
+    int taskCount;
+    int *table;
+    int andTerm;
+    int shiftTerm;
+    int xorTerm;
+    unsigned int hasSpace;
+    char *taskEntry;
+    table = gBgTaskTable;
+    taskCount = table[1];
+    xorTerm = taskCount ^ 10;
+    andTerm = xorTerm & 10;
+    shiftTerm = xorTerm >> 1;
+    hasSpace = (unsigned int)(shiftTerm - andTerm) >> 31;
+    if (hasSpace != 0) {
+        table[1] = taskCount + 1;
+        taskEntry = (char *)table + taskCount * 16;
+        *(int *)(taskEntry + 8) = 0;
+        *(int *)(taskEntry + 12) = object;
+        *(int *)(taskEntry + 16) = name;
+        taskEntry[20] = 0;
     }
-    if (available == 0)
+    if (hasSpace == 0)
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80329FC0);
 }
 /* Remove the callback task whose callback pointer matches `callback` and whose object
