@@ -34,7 +34,7 @@ struct TreeList {
 };
 __declspec(section ".data") extern int lbl_8034AB38;
 /* Returns a handle for the given resource path if valid and initialized, or -2 on failure. */
-int fn_802BC334(int path) {
+int loadTreeTextureByName(int path) {
     int valid = 0;
     if (path != 0 && fn_8012C33C() != 0) valid = 1;
     if (valid != 0) return RegisterTextureByName(path, 0);
@@ -113,11 +113,11 @@ void *fn_802BC4D4(void *node) {
 
 #pragma scheduling on
 int fn_802BC4E0(void *__restrict node) {
-    /* Resolve a texture handle for node+4; warn if missing, then invoke callback fn_802BC334 with it. */
+    /* Resolve a texture handle for node+4; warn if missing, then invoke callback loadTreeTextureByName with it. */
     int texture = ResourceEntry_GetName(*(int *)((char *)node + 4));
     if (fn_8012C33C() == 0)
         Abend_Panic((const char *)&lbl_8034AB38, texture);
-    return callWithCallback(&fn_802BC334, texture);
+    return callWithCallback(&loadTreeTextureByName, texture);
 }
 double mslSqrt(float, float);
 #pragma push
