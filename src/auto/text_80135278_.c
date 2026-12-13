@@ -656,9 +656,9 @@ void fn_80135EA8(void *entry, s32 baseCount, s32 extraCount) {
 
 #pragma scheduling invalid_target
 /* Applies a resource to the follower; on success (res == 1) resets progress/counter fields and, if a path table is set, loads the initial step count from the resource (+0x18 >> 16). */
-s32 applyPathFollowerResource(void *arg0, s32 resourceId) {
-    Unk_80135278 *follower = (Unk_80135278 *)arg0;
-    s32 res = setPathFollowerResource(follower, resourceId);
+/* Give the path follower a new resource: when it actually changed (setPathFollowerResource answers 1), clear the elapsed distance and step counters and, if a sample table is already allocated, set its count from the path resource's node count at data+0x18. */ s32 applyPathFollowerResource(void *self, s32 resource) {
+    Unk_80135278 *follower = (Unk_80135278 *)self;
+    s32 res = setPathFollowerResource(follower, resource);
     if (res == 1) {
         follower->unk_34 = 0;
         follower->unk_5c = 0;
