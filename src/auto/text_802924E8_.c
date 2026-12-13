@@ -782,10 +782,10 @@ padding:
 #pragma push
 #pragma scheduling invalid_target
 /* Releases each loaded model handle in the object's model array (count at +0x28, handles starting at +0x08, stepped by 4) and marks each slot as -1. */
-void releaseEffectModels(void* arg0) {
-    u8 *entry = (u8*)arg0;
+/* Effect destructor helper: release every model handle in the effect's model array (count at +0x28) and reset each slot to -1. */ void releaseEffectModels(void* effect) {
+    u8 *entry = (u8*)effect;
     s32 index = 0;
-    while (index < *(s32*)((u8*)arg0 + 0x28)) {
+    while (index < *(s32*)((u8*)effect + 0x28)) {
         MRModel_ReleaseModel(*(s32*)(entry + 8));
         *(s32*)(entry + 8) = -1;
         entry += 4;
