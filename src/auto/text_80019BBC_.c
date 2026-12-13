@@ -776,7 +776,7 @@ extern float lbl_80560418, lbl_80560420, lbl_80560424, lbl_80560440;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma push
-void fn_8001B478(int arg0, float farg0) {
+void drawTrackMarkerPath(int arg0, float farg0) {
     unsigned char sp20[0x38];
     int n, result, i;
     float y, x, t, step, texscale2, angle, ratio, inv, ratio2;
@@ -858,7 +858,7 @@ extern "C" int drawTrackMarkers(float arg0) {
     int i = 0;
     int result;
     while ((result = ((Callback *)getSceneCallbackSingleton())->invoke(i)) != 0) {
-        fn_8001B478(result, arg0);
+        drawTrackMarkerPath(result, arg0);
         i++;
     }
     return result;
