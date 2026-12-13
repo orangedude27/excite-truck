@@ -1168,16 +1168,16 @@ u8 fn_8014AEE8(void *object) {
 }
 
 /* If active, advance the timer at offset 0xC by sTimerStep scaled by getGlobalTimeScale() when getGameFlowState() == 2, otherwise by sOneScale. */
-void advanceActiveTimer(void *object) {
-    f32 deltaScale;
-    if (*((u8 *)object + 4) != 0) {
+/* If the object's active flag (+4) is set, advance its timer at +0xC by sTimerStep, scaled by getGlobalTimeScale() in game-flow state 2, else by 1.0. */ void advanceActiveTimer(void *obj) {
+    f32 timeScale;
+    if (*((u8 *)obj + 4) != 0) {
         s32 state = getGameFlowState() - 2;
         if (((u32)__cntlzw((u32)state) >> 5) != 0) {
-            deltaScale = getGlobalTimeScale();
+            timeScale = getGlobalTimeScale();
         } else {
-            deltaScale = sOneScale;
+            timeScale = sOneScale;
         }
-        *(f32 *)((u8 *)object + 0xC) += sTimerStep * deltaScale;
+        *(f32 *)((u8 *)obj + 0xC) += sTimerStep * timeScale;
     }
 }
 
