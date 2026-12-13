@@ -1317,7 +1317,7 @@ void *mrModelGetInstanceGroupList(int instanceId) { return (void *)MRModel_GetIn
     }
 }
 /* Release a loaded model instance: if the handle is MODEL_INVALID (-1), log a warning; otherwise fetch its group list, drop the instance reference, then release the group-list resource. */
-void MRModel_ReleaseModel(int modelHandle) {
+/* Release a loaded model instance by handle: warn via the abnormal-end log if the handle is MODEL_INVALID (-1), else release the instance's group list. */ void MRModel_ReleaseModel(int modelHandle) {
     int groupList;
     if (modelHandle == -1) {
         ((int (*)(const char *, ...))Abend_Log)(lbl_8034B34C);
