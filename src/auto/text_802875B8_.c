@@ -251,7 +251,7 @@ void initGameSubsystems(s32 initOptions) {
     setRandomSeed(0);
 }
 #pragma pop
-void shutdownGameSubsystems(void) {
+/* Shut down all game subsystems in order during world teardown. */ void shutdownGameSubsystems(void) {
     /* Shut down all game subsystems in order during teardown (counterpart to the init sequences
        in fn_80287914/fn_8028797C). */
     shutdownStuntCarEffects();
