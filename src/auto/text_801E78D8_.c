@@ -1199,7 +1199,7 @@ void fn_801E8CB8(float *outDir, float *outMagnitude) {
 #pragma scheduling off
 /* Run per-frame shutdown/reset steps for several subsystems and clear related
  * state. */
-void resetFrameSubsystems(void) {
+/* Reset subsystems between scenes: shadow/smoke/effect resets, optional shutdown hook, stage-animation and tree-hit hooks, clear slot-config id cache and zero frame timing. */ void resetFrameSubsystems(void) {
     staticShadowFrameTeardown(); resetSmokeEffectManagers();
     if (sShutdownHook != 0) ((void (*)(void))sShutdownHook)();
     resetAllEffectSystems(); activateStageAnimations(); treeHitResetHook();
