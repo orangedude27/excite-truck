@@ -41,7 +41,7 @@ void* fn_8015EBF8(void* arg0, s32 arg1) {
 
 #pragma dont_inline on
 /* Convert a sample offset from a stream position into frames (1/60 s) relative to the stream base. */
-void fn_8015EC50(unsigned short *out, void *stream) {
+void streamFrameAtPoint(unsigned short *out, void *stream) {
     int sample;
     fn_80136594(&sample, stream, (char *)out + 4);
     *out = (sample - ((int *)((void **)stream)[11])[7]) / 60;
@@ -216,7 +216,7 @@ enum {
                 packed.bits = ((Item *)item)->getPacked((const char *)PARAM_KEY_PACKED);
                 *(f32 *)((char *)entry + PARAM_FLOAT_A_OFF) = packed.floats[0];
                 *(f32 *)((char *)entry + PARAM_FLOAT_B_OFF) = packed.floats[1];
-                fn_8015EC50((unsigned short *)entry, stream);
+                streamFrameAtPoint((unsigned short *)entry, stream);
                 {
                     const char *name = ((NamedItem *)item)->getName((const char *)PARAM_KEY_NAME1, (const char *)PARAM_KEY_NAME2);
                     if (strcmp(name, PARAM_NAME_LEFT) == 0) {
@@ -421,7 +421,7 @@ void fillTubeParamEntry(void *out, void * __restrict candidate)
 }
 void fillTubeParamEntry();
 extern f64 mslSqrt(f32, f32, f32);
-void fn_8015EC50(unsigned short *, void *);
+void streamFrameAtPoint(unsigned short *, void *);
 int isUsableTube(void *);
 void fillTubeParamEntry(void *, void *);
 #pragma scheduling invalid_target
@@ -449,7 +449,7 @@ void fillTubeParamEntry(void *, void *);
                     entryIndex = entryRecord[1]++;
                     node = (char *)entryArray + entryIndex * 0x10;
                     fillTubeParamEntry(node, candidate);
-                    fn_8015EC50((unsigned short *)node, stream);
+                    streamFrameAtPoint((unsigned short *)node, stream);
                 }
             }
         }
