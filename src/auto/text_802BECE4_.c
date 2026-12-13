@@ -405,17 +405,18 @@ extern "C" void updateWaterEffect(void) {
 float getWaterSurfaceY(void) { return s_waterSurfaceY; }
 
 #pragma cplusplus on
-/* Invoke virtual method 1 on the current slot's object, if one is present. */
+/* Forward (param, value) to the current player's water surface, whose virtual slot 1
+ * (+0xC) renders the shared reflection environment map for that surface. */
 extern "C" void renderWaterReflection(int param, float value) {
-    class Dummy {
+    class WaterSurface {
     public:
-        virtual void f0();
-        virtual void f1(int, float);
+        virtual void destroy(int shouldFree);
+        virtual void renderReflection(int, float);
     };
-    int slotIndex = getCurrentPlayerIndex();
-    Dummy *slotObject = (Dummy *)s_waterQuadTable[slotIndex];
-    if (slotObject != 0) {
-        slotObject->f1(param, value);
+    int playerIndex = getCurrentPlayerIndex();
+    WaterSurface *quad = (WaterSurface *)s_waterQuadTable[playerIndex];
+    if (quad != 0) {
+        quad->renderReflection(param, value);
     }
 }
 
