@@ -422,14 +422,14 @@ extern s32 RjoySetRumbleLevel(s32, f32, f32);
 }
 
 /* Destroying destructor: reset vtable, release owned resource at +0x18, and optionally delete. */
-void *deleteBaseMenuWidget(void *obj, s32 doDelete) {
-    if (obj != 0) {
-        *(const u8 **)obj = baseMenuWidgetVtable;
-        releaseFontBlock(*(s32 *)((u8 *)obj + 0x18));
-        *(s32 *)((u8 *)obj + 0x18) = 0;
-        if (doDelete > 0) ((s32 (*)(void *))fn_80128668)(obj);
+/* Deleting destructor of the base menu widget: re-install the base vtable, release and clear the owned font block at +0x18, free the object when deleting, return it. */ void *deleteBaseMenuWidget(void *self, s32 doDelete) {
+    if (self != 0) {
+        *(const u8 **)self = baseMenuWidgetVtable;
+        releaseFontBlock(*(s32 *)((u8 *)self + 0x18));
+        *(s32 *)((u8 *)self + 0x18) = 0;
+        if (doDelete > 0) ((s32 (*)(void *))fn_80128668)(self);
     }
-    return obj;
+    return self;
 }
 
 /* Virtual slot 0x10 of the unified-control menu widget's vtable lbl_80346188:
