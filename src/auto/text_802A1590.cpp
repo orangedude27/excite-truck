@@ -1149,7 +1149,7 @@ extern "C" void createLargeDustEffect(void *self, s32 value) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *initTrailSmokeEffectGroup(void *effectGroup, DummyReceiver_802A3314 *receiver) {
+/* Initialize a trail-smoke effect group: set its vtable, resolve the shared trail texture through the receiver, then create the small and large trail smoke effects. */ extern "C" void *initTrailSmokeEffectGroup(void *effectGroup, DummyReceiver_802A3314 *receiver) {
     /* Initialize effect group vtable then create small/large trail smoke effects using receiver-provided resource. */
     *(void **)effectGroup = lbl_80349B50;
     s32 effectRes = receiver->v3(&s_textureKey);
