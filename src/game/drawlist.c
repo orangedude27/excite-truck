@@ -1105,18 +1105,18 @@ extern int fn_802CC518();
     *outSin = sSine;
 }
 
-void fn_802D007C(float);
-/* Tail-call wrapper: forward the alpha/brightness value to fn_802D007C, which sets the TEV color. */
+void gxSetGlobalAlpha(float);
+/* Tail-call wrapper: forward the alpha/brightness value to gxSetGlobalAlpha, which sets the TEV color. */
 void DrawList_setAlpha(float value) {
-    fn_802D007C(value);
+    gxSetGlobalAlpha(value);
 }
 
 #pragma dont_inline off
 extern float lbl_80564EF8;
-extern void fn_802D007C(float);
-/* Reset the TEV color to full strength: call fn_802D007C with lbl_80564EF8 (1.0f). */
+extern void gxSetGlobalAlpha(float);
+/* Reset the TEV color to full strength: call gxSetGlobalAlpha with lbl_80564EF8 (1.0f). */
 void DrawList_resetAlpha(void) {
-    fn_802D007C(lbl_80564EF8);
+    gxSetGlobalAlpha(lbl_80564EF8);
 }
 
 /* Set the current packed model color, forward its RGB components to the GX color setter, and return the previous packed color. */ int setModelColor(int packedColor) {

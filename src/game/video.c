@@ -1142,7 +1142,7 @@ extern void GXSetZMode(GXBool, GXCompare, GXBool);
 extern void DrawList_beginOrthoProjection(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_SubmitTriangles(void *, s32, u16 *, s32, u16, u16, u16, u16);
-extern void fn_802D007C(f32);
+extern void gxSetGlobalAlpha(f32);
 extern void gxInitRenderState(void);
 extern void KERNEL_GetTimeMs(void);
 extern void fn_802E1DA4(void *, u32, u32, f32, f32, f32, f32, f32);
@@ -1299,7 +1299,7 @@ void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
     GXSetAlphaCompare(7, 0, 1, 0, 0);
     temp_r3 = *((u32 **) (((u8 *) temp_r31) + 4));
     fn_802E1DA4(((u8 *) temp_r31) + 0x50, temp_r3[0], temp_r3[1], v31, v28, v30, v29, lbl_805650D8);
-    fn_802D007C(lbl_805650D8);
+    gxSetGlobalAlpha(lbl_805650D8);
     GXSetTevSwapMode(0, 0, 0);
     GXSetTevSwapMode(1, 0, 0);
     GXSetTevSwapMode(2, 0, 0);

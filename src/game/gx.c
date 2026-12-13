@@ -873,7 +873,7 @@ void fn_802CF850(void) {
     extern unsigned long fn_802CE9FC(unsigned long);
     extern void fn_802D0188(unsigned char, unsigned char, unsigned char);
     extern void fn_802D0160(unsigned char, unsigned char, unsigned char);
-    extern void fn_802D007C(float);
+    extern void gxSetGlobalAlpha(float);
     extern void fn_802D01B0(float *, float);
     extern void gxSetViewportRect(int, int, int, int);
     extern void gxSetProjectionParams(float, float, float, float);
@@ -956,7 +956,7 @@ void fn_802CF850(void) {
         0xFF, 0xFF, 0xFF, (void *)sBssA0_802CF850, (void *)sViewTo_802D18E8, (void *)sViewFrom_802D18E8, lbl_80564F8C);
 
     fn_802D0160(0x20, 0x20, 0x20);
-    fn_802D007C(lbl_80564F8C);
+    gxSetGlobalAlpha(lbl_80564F8C);
     spC[0] = lbl_80564F88;
     spC[1] = lbl_80564F90;
     spC[2] = lbl_80564F88;
@@ -1304,7 +1304,7 @@ void fn_802D0014(float startValue, float endValue, float delta) {
 #pragma small_data off
 extern __declspec(section ".data") char lbl_804C97D0[0x60];
 #pragma opt_deadstores off
-void fn_802D007C(float arg0) {
+void gxSetGlobalAlpha(float arg0) {
     extern float lbl_80564FA8;
     extern float lbl_80564F88;
     extern char lbl_804C97D0[0x60];
