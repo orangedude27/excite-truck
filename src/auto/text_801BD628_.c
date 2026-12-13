@@ -21,7 +21,7 @@ extern int freeNewArrayBlock(int);
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
  * per list from the ring-buffer allocator, every list indexed by slot.  The
  * names are the game's own allocation tags ("masslist", "cslist", ...). */
-int fn_801BD628(float *arg0) {
+int isMassPositionValid(float *arg0) {
     /* Return 1 if all three components are within the finite bounds
        [-100000, 100000], else 0. */
     int result = 0;
@@ -744,7 +744,7 @@ void carPostUpdate(void) {
         mass = (char *)massRecords + carSlot * 0xB0; /* massList */
         fn_8001BA68(massPos);
         fn_801BF198(massPos, mass);
-        if (((int (*)(float *))fn_801BD628)(massPos) == 0) {
+        if (((int (*)(float *))isMassPositionValid)(massPos) == 0) {
             Abend_Log(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
             ((void *(*)(void *, void *))fn_801BF164)(mass, ((void *(*)(void *, float, float, float))GXInitLightAttnA_801BF188)(attn1, zeroF, lbl_805628B4, zeroF));
             ((void *(*)(void *, void *))fn_801BF12C)(mass + 0x40, ((void *(*)(void *, float, float, float, float))fn_801BF150)(pos4, zeroF, zeroF, zeroF, oneF));
