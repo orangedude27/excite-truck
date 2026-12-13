@@ -5,7 +5,10 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int sItemRegistryDtorNode;
 extern int lbl_8055E2D8;
-extern int sItemRegistry[];
+/* Global item-list object: three-word header (entries pointer, count, capacity in bytes)
+   followed by its inline entry storage. */
+typedef struct { void *entries; int count; int capacity; } ItemListHeader;
+extern ItemListHeader sItemRegistry;
 extern int gItemRegistryDtorLink[];
 extern void destroyItemRegistryObject(void);
 #pragma push
