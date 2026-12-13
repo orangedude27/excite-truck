@@ -356,7 +356,7 @@ s32 releaseFontBlockUse(s32 index) {
 }
 #pragma scheduling invalid_target
 /* Finds the texture/font block in the global texture block table by pointer and releases it (decrements its refcount), logging a warning if not found. */
-s32 fn_802316A4(void *block) {
+s32 releaseFontBlockByPointer(void *block) {
     u8 *entry = gTexBlockCache;
     s32 index = 0;
     s32 count = *(s32 *)(gTexBlockCache + 0x168);
@@ -922,15 +922,15 @@ extern u32 lbl_8055B9D4;
 #pragma dont_inline on
 /* Give a loaded 'GETX' font block back to the gText block cache: first the
  * outline variant linked at +8, dropping that link once the cache has really
- * released it, then the block itself (fn_802316A4 releases one block and
+ * released it, then the block itself (releaseFontBlockByPointer releases one block and
  * answers 0 when it is not filed in the cache). */
 void releaseFontBlock(s32 arg0) {
     GTexBlock *block = (GTexBlock *)arg0;
     GTexBlock *outline = block->outline;
-    if (outline != 0 && fn_802316A4(outline) != 0) {
+    if (outline != 0 && releaseFontBlockByPointer(outline) != 0) {
         block->outline = 0;
     }
-    fn_802316A4(block);
+    releaseFontBlockByPointer(block);
 }
 #pragma dont_inline off
 
