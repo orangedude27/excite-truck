@@ -802,7 +802,7 @@ int fn_801787B4(void *arg0)
     extern void Abend_Log(const char *, ...);
     extern int fn_80265D64(void);
     extern u64 KERNEL_GetTimeUs(void);
-    extern s64 fn_80178BBC(s32 *);
+    extern s64 getCountdownRemainingUs(s32 *);
     extern s32 gFrameCount;
     extern s32 s_optionFlags;
     extern float lbl_80561B5C;
@@ -886,7 +886,7 @@ int fn_801787B4(void *arg0)
             *((u8 *)p + 0x14) = 0;
             *(s64 *)(p + 2) = (t + 0x2000) & ~(s64)0x3FFF;
         } else {
-            result = ((s32)fn_80178BBC(p) + 0x2095) / 16683;
+            result = ((s32)getCountdownRemainingUs(p) + 0x2095) / 16683;
             if (isReplayMode() != 0) {
                 if ((result < 0 ? -result : result) > 10) {
                     *((u8 *)p + 0x14) = 1;
@@ -906,7 +906,7 @@ int fn_801787B4(void *arg0)
                         s64 t2;
                         s64 t3;
                         Abend_Log(tbl + 0x14C, result);
-                        t2 = fn_80178BBC(p);
+                        t2 = getCountdownRemainingUs(p);
                         Abend_Log(tbl + 0x178, (s32)t2, (s32)(t2 >> 32), (s32)t2);
                         {
                             u32 diff = gFrameCount - p[0];
@@ -934,15 +934,15 @@ extern s64 __div2i(s64, s64);
 extern u8 lbl_804305C0[];
 #pragma dont_inline on
 /* Compute remaining time (ticks/units) from an entry's base time and offset against the current timer. */
-s64 fn_80178BBC(s32 *entry) {
+s64 getCountdownRemainingUs(s32 *entry) {
     s32 delta = gFrameCount - entry[0];
     s64 scaled = *(s64 *)&entry[2] + (s64)delta * 0x412b;
     return KERNEL_GetTimeUs() - scaled;
 }
 s32 fn_80178C1C(s32 *entry) {
     /* Convert an entry's remaining tick count into whole time units:
-     * fn_80178BBC returns ticks, and 0x412b ticks make one unit. */
-    s64 ticksRemaining = fn_80178BBC(entry);
+     * getCountdownRemainingUs returns ticks, and 0x412b ticks make one unit. */
+    s64 ticksRemaining = getCountdownRemainingUs(entry);
     return (s32)__div2i(ticksRemaining, 0x412b);
 }
 
