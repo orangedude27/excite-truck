@@ -609,7 +609,7 @@ extern "C" void *lbl_8033ED44[];
 extern f32 minusOneScalar;
 extern f32 timerExpireThreshold;
 extern f32 oneScalar;
-extern f32 lbl_805634B0;
+extern f32 fadeIdleLevel;
 extern f32 fadeOutTimerFloor;
 extern s32 screenWidthPx;
 extern s32 screenHeightPx;
@@ -911,13 +911,13 @@ extern "C" void fn_80219354(void) { ((void (*)(void))updateWidgetFadeTimers)(); 
 
 extern f32 minusOneScalar;
 extern f32 oneScalar;
-extern f32 lbl_805634B0;
+extern f32 fadeIdleLevel;
 extern f32 fadeOutTimerFloor;
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void UIWindow_FadeInSlot(void *obj, f32 value) {
     /* Update fade flags/timers based on a threshold: mark active when below it, otherwise initialize/reset fade timing. */
-    register f32 threshold = lbl_805634B0;
+    register f32 threshold = fadeIdleLevel;
     if (value < threshold) {
         if (*(u8 *)((u8 *)obj + 0x1A) != 0)
             return;
@@ -5845,18 +5845,21 @@ extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 si
 }
 #pragma dont_inline reset
 extern "C" char lbl_8033DA2C[];
-#pragma opt_common_subs off
+#pragma push
+#pragma scheduling 603
 extern "C" s32 fn_80221EA8(void *arg0) {
-    u32 value = *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 0x14) + 0x238);
+    extern char lbl_8033DA2C[];
+    void *sub = *(void**)((u8*)arg0 + 0x14);
     for (s32 i = 0; i < 32; i++) {
-        if (value == (1u << i)) {
+        u32 mask = 1u << i;
+        if (*(u32*)((u8*)sub + 0x238) == mask) {
             return i;
         }
     }
     Abend_Panic(lbl_8033DA2C);
     return 0;
 }
-#pragma opt_common_subs reset
+#pragma pop
 extern "C" void requestFadeResult(void *context, s32 result) {
     /* Callback thunk: ignore the context and request a fade with the given result. */
     requestFade((void *)result);
@@ -7399,7 +7402,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
 
     u32 mode = *(u32 *)(resource + 0x9c) >> 31;
     *(u32 *)(self + 0x248) = mode;
-    f32 restValue = (mode == 0) ? zeroScalar : lbl_805634B0;
+    f32 restValue = (mode == 0) ? zeroScalar : fadeIdleLevel;
     *(f32 *)(self + 0x26c) = restValue;  /* startValue */
     *(f32 *)(self + 0x268) = restValue;  /* value */
 
@@ -7476,7 +7479,7 @@ typedef struct IntensityFade {
 
 extern f32 lbl_8056353C, lbl_80563540;
 #define FADE_OFF     zeroScalar  /* 0.0f: where mode 0 rests */
-#define FADE_IDLE    lbl_805634B0  /* 0.1f: where mode 1 rests */
+#define FADE_IDLE    fadeIdleLevel  /* 0.1f: where mode 1 rests */
 #define FADE_HALF    floatHalf  /* 0.5f: mode 0 wave centre and swing */
 #define FADE_DONE_0  lbl_80563518  /* 0.005f: mode 0 is done fading out below this */
 #define FADE_SWING_1 lbl_8056353C  /* 0.45f: mode 1 wave swing */
@@ -7834,7 +7837,7 @@ extern "C" void fn_80224E74(void *this_) {
         f32 y = (f32)H * half - ((f32)f31 + (f32)row * (TB(0x254, f32) * (f32)fn_80232B70(TB(0x248, s32))));
         row++;
         if (TB(0x258, u8) == 0 && y < (f32)H * half - (hf + (f32)TB(8, s32))) {
-            drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - lbl_805634B0, zeroScalar, oneScalar);
+            drawTextLine((char *)this_ + 0x259, TB(0x248, s32), TB(0x24C, s32), 10, x + hh, y, TB(0x254, f32) - fadeIdleLevel, zeroScalar, oneScalar);
             break;
         }
         u32 flags = TB(0x250, u32);
