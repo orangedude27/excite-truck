@@ -547,19 +547,19 @@ typedef struct SoeventClass {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" u8 readSpawnMinSpeed(void *arg0, void *arg1) {
+/* Read the scene object's "min_speed" config: set out->present and out->minSpeed (default 0.0f) when configured, and return the present flag. */ extern "C" u8 readSpawnMinSpeed(void *out, void *sceneObj) {
     struct Dummy {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
         virtual f32 fn28(void *, f32);
     };
-    if (arg1 != NULL) {
-        *(u8 *)arg0 = 1;
-        *(f32 *)((u8 *)arg0 + 4) = ((Dummy *)arg1)->fn28(lbl_80338300, 0.0f);
+    if (sceneObj != NULL) {
+        *(u8 *)out = 1;
+        *(f32 *)((u8 *)out + 4) = ((Dummy *)sceneObj)->fn28(lbl_80338300, 0.0f);
     } else {
-        *(u8 *)arg0 = 0;
+        *(u8 *)out = 0;
     }
-    return *(u8 *)arg0;
+    return *(u8 *)out;
 }
 #pragma scheduling on
 #pragma cplusplus reset
