@@ -22,7 +22,7 @@ extern int setCameraProjection(f32, f32, f32);
 extern f32 lbl_80562E58;
 extern f32 lbl_80562E5C;
 extern u8 gViewActive;
-extern u8 lbl_8055EB60[5];
+extern u8 gViewSettings[5];
 extern char gFixedViewMode;
 
 #pragma dont_inline on
@@ -80,13 +80,13 @@ void resetViewToDefaults(s32 *idPtr) {
     f32 defaultScale = 2250.0f;
     f32 nearPlane, farPlane, fovAngle;
     s32 modeFlag;
-    *(f32 *)lbl_8055EB60 = defaultScale;
+    *(f32 *)gViewSettings = defaultScale;
     setCameraScaleMultiplier(defaultScale);
     modeFlag = (unsigned int)__cntlzw(fn_80012954(*idPtr) - 2) >> 5;
     nearPlane = fixedNearPlane;
-    farPlane = *(f32 *)lbl_8055EB60;
+    farPlane = *(f32 *)gViewSettings;
     fovAngle = fixedFovRadians;
-    ((signed char *)lbl_8055EB60)[4] = (signed char)modeFlag;
+    ((signed char *)gViewSettings)[4] = (signed char)modeFlag;
     setCameraProjection(nearPlane, farPlane, fovAngle);
     gFixedViewMode = 0;
     gViewActive = 1;
@@ -103,8 +103,8 @@ void fn_801EA390(void) {
 }
 
 void fn_801EA394(void) {
-    /* Set the UI fill color: opaque black when the flag at lbl_8055EB60+4 is set, otherwise opaque light lavender (0xFFC9C9EA). */
-    if (lbl_8055EB60[4] != 0)
+    /* Set the UI fill color: opaque black when the flag at gViewSettings+4 is set, otherwise opaque light lavender (0xFFC9C9EA). */
+    if (gViewSettings[4] != 0)
         setSavedFadeColor(0xFF000000);
     else
         setSavedFadeColor(0xFFC9C9EA);
