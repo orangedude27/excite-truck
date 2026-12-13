@@ -100,7 +100,7 @@ void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 }
 #pragma pop
 /* Increase *value toward 1.0 over time (by delta/0.35 per frame while delta > 0), clamping at 1.0. */
-void fadeInLapInfoHudValue(f32 *value) {
+/* Fade a HUD value in: while frame delta > 0, add delta/0.35 and clamp at 1.0 (lbl_80560368). */ void fadeInLapInfoHudValue(f32 *value) {
     f32 step;
     if (readFrameTime() > lbl_80560360) {
         step = readFrameTime() / gFadeDuration;
