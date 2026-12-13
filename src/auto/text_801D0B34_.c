@@ -4,7 +4,7 @@
 extern int lbl_8055E8D8;
 extern int lbl_8055E8DC;
 struct Entry { int first; int second; int value; };
-extern struct Entry lbl_80438758[];
+extern struct Entry sEntryTable[];
 extern void fn_80128668(void *);
 void *fn_801D0B34(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
@@ -36,7 +36,7 @@ void *fn_801D0B8C(void *object, int shouldDelete) {
     return object;
 }
 
-/* Reset the global key/value entry registry (table lbl_80438758, live count lbl_8055E8D8) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
+/* Reset the global key/value entry registry (table sEntryTable, live count lbl_8055E8D8) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
 void fn_801D0BE4(void) {
     lbl_8055E8D8 = 0;
     lbl_8055E8DC = 0;
@@ -51,28 +51,28 @@ void fn_801D0BF4(void) {
 /* Look up the global entry registry for an entry whose (first, second) key pair
    matches, returning its value, or 0 if no entry matches. */
 int findEntryValue(int first, int second) {
-    struct Entry *entry = lbl_80438758;
+    struct Entry *entry = sEntryTable;
     int count = lbl_8055E8D8;
     int i;
     for (i = 0; i < count; entry++, i++) {
         if (first == entry->first && second == entry->second)
-            return lbl_80438758[i].value;
+            return sEntryTable[i].value;
     }
     return 0;
 }
 #pragma scheduling on
 void fn_801D0C58(int arg0, int arg1, int arg2)
 {
-    lbl_80438758[lbl_8055E8D8].second = arg2;
-    lbl_80438758[lbl_8055E8D8].first = arg1;
-    lbl_80438758[lbl_8055E8D8].value = arg0;
+    sEntryTable[lbl_8055E8D8].second = arg2;
+    sEntryTable[lbl_8055E8D8].first = arg1;
+    sEntryTable[lbl_8055E8D8].value = arg0;
     lbl_8055E8D8++;
 }
 void fn_801D0C84(unsigned int arg0)
 {
   int i;
   int count;
-  struct Entry *entry = lbl_80438758;
+  struct Entry *entry = sEntryTable;
   struct Entry *base = entry;
   for (i = 0; i < (count = lbl_8055E8D8);)
   {
