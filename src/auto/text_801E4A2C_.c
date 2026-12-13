@@ -80,7 +80,7 @@ s32 fontAscent(s32 *fontObject) {
 #pragma scheduling on
 /* Returns the baseline offset of a bitmap font: its image height minus the
  * glyph advance reported by stampGetOffsets, or 0 when no font is supplied. */
-s32 getFontBaseline(s32 *fontObject) {
+/* Baseline offset of a bitmap font: stamp height (stampGetHeight) minus the glyph advance stampGetOffsets reports; 0 when no font is supplied */ s32 getFontBaseline(s32 *fontObject) {
     s32 scratch;
     s32 advance;
     s32 baseline;
