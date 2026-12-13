@@ -48,7 +48,7 @@ void fn_80278210(void) {}
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void initCscriptMovieCapture(void) {
+/* Initialize the cscript movie-capture subsystem: allocate the 2-slot keyframe list and reset the recording/playback/tick-range globals. */ void initCscriptMovieCapture(void) {
     /* Initialize the cscript movie-capture subsystem: allocate the empty 2-slot
      * keyframe list and reset the recording, playback and tick-range globals. */
 #define sPlayFlag     lbl_8055F5C8
