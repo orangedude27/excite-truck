@@ -75,7 +75,7 @@ extern "C" int fn_8029C190(void*);
 extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_80288A40(void*, float*);
       extern "C" void destroyEffect(void*);
-    extern "C" void* fn_8029A820(void*, int);
+    extern "C" void* destroyBoostFireEffects(void*, int);
     extern "C" int fn_8029C024(int*);
     extern "C" int fn_80287E20(void *, const char *);
     extern "C" void* getModelEffectVector(float*, s32, const char*, const char*);
@@ -276,7 +276,7 @@ extern "C" void destroyRaceEffects(void) {
     /* Destroy every race visual/effect subsystem object created by createRaceEffects
        and clear the global pointers. */
     if (gTorchFireEffect) { destroyEffect(gTorchFireEffect); gTorchFireEffect = 0; }
-    if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
+    if (gBoostFireEffects) { destroyBoostFireEffects(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
     if (gEffectDraw) { destroyEffectDrawObject(gEffectDraw, 1); gEffectDraw = 0; }
@@ -1699,7 +1699,7 @@ extern float lbl_8056460C; /* 2.0f */
 }
 #pragma scheduling on
 /* Destructor-like cleanup: unregisters handlers, releases owned subobject, and optionally frees the object. */
-extern "C" void* fn_8029A820(void *object, int shouldFree) {
+extern "C" void* destroyBoostFireEffects(void *object, int shouldFree) {
     if (object != 0) {
         EventUnInstallHandler((void *)fn_8029C024);
         EventUnInstallHandler((void *)fn_8029C054);
