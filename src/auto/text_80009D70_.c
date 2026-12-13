@@ -392,17 +392,24 @@ u32 fn_8000AC38(void) {
 #undef sGlobalRoot
 }
 
-// Enters a track: queues the track effect sets whose names loadTrackResources built in
-// the block at gTrackEffectNames (+0x18 always, +0x58 while hasResourceVariant, +0x98 while
-// hasWeatherVariant); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
+/* Track entry: queue for loading the track effect resource sets whose names
+ * loadTrackResources built in gTrackEffectNames (always the track set, plus the
+ * resource and weather variants when they apply), then run the post-queue hook. */
 void queueTrackEffectSetLoads(void) {
-    char* base = (char*)&gTrackEffectNames;
+    typedef struct TrackEffectNames {
+        char unused_00[0x18];
+        char trackName[0x40];    /* 0x18 "%s.trk" of the track name */
+        char resourceName[0x40]; /* 0x58 "%s_%s.trk", set while hasResourceVariant */
+        char weatherName[0x40];  /* 0x98 "%s_%s.trk", set while hasWeatherVariant */
+    } TrackEffectNames;
+    TrackEffectNames* names = (TrackEffectNames*)&gTrackEffectNames;
+
     if (hasResourceVariant != 0) {
-        queueResourceSetTocLoad(base + 0x58);
+        queueResourceSetTocLoad(names->resourceName);
     }
-    queueResourceSetTocLoad(base + 0x18);
+    queueResourceSetTocLoad(names->trackName);
     if (hasWeatherVariant != 0) {
-        queueResourceSetTocLoad(base + 0x98);
+        queueResourceSetTocLoad(names->weatherName);
     }
     fn_801DCDA0();
 }
