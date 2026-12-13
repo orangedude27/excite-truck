@@ -1406,7 +1406,7 @@ void *createDynamicObstacle(void) {
     return obj;
 }
 
-void *destroyObstacle(void *object, int deleteFlag) {
+/* Obstacle deleting-destructor: clears the obstacle list head, runs the stream-object cleanup, and frees the obstacle when deleteFlag > 0. */ void *destroyObstacle(void *object, int deleteFlag) {
     /* Deleting-destructor-like helper: clears global state, runs cleanup on the object if present, frees when deleteFlag > 0, and returns the object. */
     if (object != 0) {
         sObstacleListHead = 0;
