@@ -247,13 +247,14 @@ extern void resetEffectPlayback(int);
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-/* Reset the playback cursor for every effect in the primary emitter list. */
+/* Reset the playback cursor of every emitter in the primary emitter list and
+ * clear the particle frame time (gParticleTime). */
 void resetPrimaryEmitterPlayback(void) {
-    struct Table { int entries[64]; int count; } *list;
+    EfList *list;
     int *emitter;
     int i;
     emitter = (int *)&gPrimaryEmitterList;
-    list = (struct Table *)emitter;
+    list = (EfList *)emitter;
     lbl_8055F738 = 0.0f;
     i = 0;
     goto test;
