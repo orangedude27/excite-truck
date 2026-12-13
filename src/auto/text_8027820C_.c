@@ -376,7 +376,7 @@ int fn_802787FC(void) {
     return ((unsigned char)sPlayingBack != 0) || ((unsigned char)sDemoActive != 0);
 }
 
-int checkScriptedMovieGate(void) {
+/* Return 1 when the cinematic camera mode (record type 0x19) has a queued movie (moviePlayPending) and playback hasn't started yet; otherwise return 0 while the movie plays back, else the moviePlayFlag. */ int checkScriptedMovieGate(void) {
     /* If the current scene/object from fn_802678E4(0) is type 0x19, flag moviePlayPending
        is set, and gFrameCount < playStartTick, return 1. Otherwise return 0 when
        moviePlayingBack is set, else return flag moviePlayFlag. */
