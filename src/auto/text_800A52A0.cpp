@@ -2059,12 +2059,12 @@ markOpen:
 
 /* Bind the object to its underlying device handle, then perform a control step
    on it; return 0 on success or a negative-clamped nonzero status. */
-extern "C" s32 sendDeviceRequest(void *object, s32 param) {
-    s32 result = bindRequestToDevice(*(void **)((u8 *)object + 4), (s32)object);
+/* Bind the request to the device it belongs to, run the device's control operation, and normalize the status to 0 or itself */ extern "C" s32 sendDeviceRequest(void *request, s32 command) {
+    s32 result = bindRequestToDevice(*(void **)((u8 *)request + 4), (s32)request);
     if (result != 0) {
         return result;
     }
-    result = runDeviceOperation(*(void **)((u8 *)object + 4), param);
+    result = runDeviceOperation(*(void **)((u8 *)request + 4), command);
     return result & ((s32)(-result | result) >> 31);
 }
 
