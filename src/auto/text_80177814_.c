@@ -1095,7 +1095,7 @@ extern void initDebugTimeline(void);
 extern void fn_801CB2D8(void);
 extern void fn_801CEC80(void);
 extern void fn_801CEFAC(void);
-extern void fn_801D0E0C(void);
+extern void initAllManagers(void);
 extern void fn_801D21C0(void);
 extern void fn_801D4734(void);
 extern void fn_801D47F4(void);
@@ -1134,7 +1134,7 @@ void fn_80178DD4(int arg0)
   fn_80181FEC();
   fn_801DF6FC();
   pathmanCreate();
-  fn_801D0E0C();
+  initAllManagers();
   PumpSystemTasks();
   fn_801CEFAC();
   fn_80177814(&lbl_8055E418);

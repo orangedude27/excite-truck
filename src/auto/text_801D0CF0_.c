@@ -5,7 +5,7 @@
  * with registerManager (their constructors store the base vtable sNw4rEffectVTable
  * first) and drop out again in their destructors through unregisterManager;
  * lbl_8055E8E8 is the count and lbl_80438818 holds up to 16 of them.
- * fn_801D0E0C..notifyCallbackObjects call one virtual of every manager -- init (+0xC),
+ * initAllManagers..notifyCallbackObjects call one virtual of every manager -- init (+0xC),
  * reset (+0x10), update (+0x14) and exit (+0x18) -- and destroyAllManagers deletes
  * them all at shutdown.  The common base class keeps its virtual destructor
  * at vtable +0x8 and has no data of its own beyond the vtable pointer. */
@@ -64,7 +64,7 @@ void unregisterManager(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801D0E0C(void) {
+extern "C" void initAllManagers(void) {
     /* Call the second virtual method on each registered object. */
     class Dummy_801D0E0C {
     public:
