@@ -7,7 +7,7 @@ typedef int M2C_UNK;
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
-extern f32 lbl_80561648, lbl_8056164C, lbl_80561650;
+extern f32 lbl_80561648, lbl_8056164C, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 fn_80141C9C(f32);
@@ -832,22 +832,22 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
       c60 = d78;
       if (lbl_80561648 < (f0 = *((f32 *) (r30 + 8))))
       {
-        *((f32 *) (r30 + 8)) = f0 - lbl_80561650;
+        *((f32 *) (r30 + 8)) = f0 - sTimerStep;
       }
       f0 = *((f32 *) (r30 + 0xC));
       if (lbl_80561648 < f0)
       {
-        *((f32 *) (r30 + 0xC)) = f0 - lbl_80561650;
+        *((f32 *) (r30 + 0xC)) = f0 - sTimerStep;
       }
       f0 = *((f32 *) (r30 + 0x10));
       if (lbl_80561648 < f0)
       {
-        *((f32 *) ((r30 + 8) + 8)) = f0 - lbl_80561650;
+        *((f32 *) ((r30 + 8) + 8)) = f0 - sTimerStep;
       }
       f0 = *((f32 *) ((r30 + 8) + 0xC));
       if (lbl_80561648 < f0)
       {
-        *((f32 *) ((r30 + 8) + 0xC)) = f0 - lbl_80561650;
+        *((f32 *) ((r30 + 8) + 0xC)) = f0 - sTimerStep;
       }
       count = ((int *) (&c50))[1];
       *((s32 *) (r30 + 4)) += count * (*((s32 *) (r20 + 0xE8)));
@@ -941,31 +941,31 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
   {
     f32 v;
     f32 __repair_v_1;
-    v = (*((f32 *) (base + 0x40))) - lbl_80561650;
+    v = (*((f32 *) (base + 0x40))) - sTimerStep;
     if (v < lbl_80561648)
     {
       __repair_v_1 = lbl_80561648;
     }
     *((f32 *) (base + 0x40)) = __repair_v_1;
-    v = (*((f32 *) (base + 0x44))) - lbl_80561650;
+    v = (*((f32 *) (base + 0x44))) - sTimerStep;
     if (v < lbl_80561648)
     {
       v = lbl_80561648;
     }
     *((f32 *) (base + 0x44)) = v;
-    v = (*((f32 *) (base + 0x48))) - lbl_80561650;
+    v = (*((f32 *) (base + 0x48))) - sTimerStep;
     if (v < lbl_80561648)
     {
       v = lbl_80561648;
     }
     *((f32 *) (base + 0x48)) = v;
-    v = (*((f32 *) (base + 0x4C))) - lbl_80561650;
+    v = (*((f32 *) (base + 0x4C))) - sTimerStep;
     if ((v + 1) < (lbl_80561648 + 1))
     {
       v = lbl_80561648;
     }
     *((f32 *) (base + 0x4C)) = v;
-    v = (*((f32 *) (base + 0x50))) - lbl_80561650;
+    v = (*((f32 *) (base + 0x50))) - sTimerStep;
     if ((lbl_80561648 - 1) >= v)
     {
       v = lbl_80561648;
@@ -1049,7 +1049,7 @@ f32 fn_8014AD6C(void *object) {
 extern s32 getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_8056164C;
-extern f32 lbl_80561650;
+extern f32 sTimerStep;
 extern void fn_8001DFF0(void);
 extern u32 updateTargetScorePanel(s32, void *, void *, s32);
 extern unsigned long lbl_80559E94;
@@ -1063,7 +1063,7 @@ void fn_8014AD74(void *obj) {
     } else {
         step = lbl_8056164C;
     }
-    *(f32 *)((u8 *)obj + 8) += lbl_80561650 * step;
+    *(f32 *)((u8 *)obj + 8) += sTimerStep * step;
 }
 
 s32 fn_8014ADD0(void *arg0) {
@@ -1167,7 +1167,7 @@ u8 fn_8014AEE8(void *object) {
     return ((u8 *)object)[4];
 }
 
-/* If active, advance the timer at offset 0xC by lbl_80561650 scaled by fn_80176A2C() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
+/* If active, advance the timer at offset 0xC by sTimerStep scaled by fn_80176A2C() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
 void advanceActiveTimer(void *object) {
     f32 deltaScale;
     if (*((u8 *)object + 4) != 0) {
@@ -1177,7 +1177,7 @@ void advanceActiveTimer(void *object) {
         } else {
             deltaScale = lbl_8056164C;
         }
-        *(f32 *)((u8 *)object + 0xC) += lbl_80561650 * deltaScale;
+        *(f32 *)((u8 *)object + 0xC) += sTimerStep * deltaScale;
     }
 }
 
@@ -3434,7 +3434,7 @@ static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
 #pragma dont_inline on
 void fn_80150BDC(void *arg0) {
     char *b = (char *)arg0;
-    f32 f29 = lbl_80561650, f30 = lbl_8056164C, f31 = lbl_80561648;
+    f32 f29 = sTimerStep, f30 = lbl_8056164C, f31 = lbl_80561648;
     f32 f28 = lbl_805616E0, f27 = lbl_80561638;
     s32 r30, r31, played;
     void *r25, *r23, *r26;
@@ -3619,7 +3619,7 @@ void fn_80150BDC(void *arg0) {
     if (*(u8 *)(b + 0x8E4) != 0) {
         void *p, *r4;
         s32 done;
-        f0 = *(f32 *)(b + 0x8D4) + lbl_80561650;
+        f0 = *(f32 *)(b + 0x8D4) + sTimerStep;
         *(f32 *)(b + 0x8D4) = f0;
         done = f0 > *(f32 *)(b + 0x8DC);
         if (done) {
@@ -6769,7 +6769,7 @@ extern unsigned long lbl_80559E9C;
 extern s32 getGameFlowState(void);
 extern f32 fn_80176A2C(void);
 extern f32 lbl_8056164C;
-extern f32 lbl_80561650;
+extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80559EB8;
