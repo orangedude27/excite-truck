@@ -1172,19 +1172,19 @@ struct Dummy80218464 {
 struct VTab80218464 { void *pad[32]; void (*f32)(void *); };
 struct VObj80218464 { struct VTab80218464 *vt; };
 #pragma cplusplus on
-extern "C" void updateUiGroup(void *group) {
+/* Run the group's update pass: call virtual slot 0x80 on every widget in the group's array (count at +0x430). */ extern "C" void updateUiGroup(void *group) {
     /* Calls virtual slot 0x80 on each object pointer in the array at offset 0x30
      * of the group (count stored at offset 0x430). */
-    char *cursor;
-    int i = 0;
-    char *base;
-    base = (char *)group;
-    cursor = base;
-    while (i < *(int *)(base + 0x430)) {
-        Dummy80218464 *obj = *(Dummy80218464 **)(cursor + 0x30);
+    char *widget;
+    int n = 0;
+    char *grp;
+    grp = (char *)group;
+    widget = grp;
+    while (n < *(int *)(grp + 0x430)) {
+        Dummy80218464 *obj = *(Dummy80218464 **)(widget + 0x30);
         obj->f30();
-        cursor += 4;
-        i++;
+        widget += 4;
+        n++;
     }
 }
 #pragma cplusplus off
