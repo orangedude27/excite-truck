@@ -20,7 +20,7 @@ extern char sMemVerifyAllFails[];
 extern char sMemBeginTag[];
 extern u8 gHeapDisabled;
 extern s32 gNewAllocLabel;
-extern s32 lbl_8055DF98;
+extern s32 kNewAllocFallback;
 extern char gHeapRingPrimary[];
 extern s32 lbl_8041E140_s32[];
 extern char gMemDebugStrings[];
@@ -274,7 +274,7 @@ s32 operatorNewDefault(s32 size) {
     }
 do_log:
     ((s32 (*)(const char *, ...))Abend_Panic)(kNewNoNameMsg, size);
-    return lbl_8055DF98;
+    return kNewAllocFallback;
 }
 #pragma opt_propagation reset
 extern char lbl_8032A0A0[];
