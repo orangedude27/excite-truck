@@ -27,7 +27,7 @@ typedef struct {
 
 extern RaceEventTable gRaceEvents;   /* global race-event table */
 extern EventNameEntry gEventNameTable[]; /* event-id/name table */
-extern const char lbl_802FB77C[];
+extern const char s_cantFindEventTypeMsg[];
 extern const char lbl_80558998[1];
 extern const char lbl_805589A0[1];
 extern const char lbl_805589A8[1];
@@ -160,7 +160,7 @@ void shutdownRaceEventSubsystem(void) {
         if (entry->eventId == eventId) return entry->name;
         entry++;
     }
-    Abend_Panic(lbl_802FB77C, eventId);
+    Abend_Panic(s_cantFindEventTypeMsg, eventId);
     return lbl_80558998;
 }
 #pragma scheduling on
@@ -171,7 +171,7 @@ const char* fn_80007FF0(u32 eventType) {
     for (entry = gEventNameTable; (id = entry->eventId) != 0; ++entry) {
         if (id == eventType) return entry->displayName;
     }
-    Abend_Panic(lbl_802FB77C, eventType);
+    Abend_Panic(s_cantFindEventTypeMsg, eventType);
     return lbl_805589A0;
 }
 
