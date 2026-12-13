@@ -789,22 +789,22 @@ extern "C" void registerTrackEffectObjects(void) {
 }
 #pragma cplusplus off
 #pragma pop
-void destroyTrackEffectObjects(void) {
+/* Destroy the objects owned by every active track-effect record: the emitter at +0x64 and the chunk resource at +0x70 (entries are 0x78 bytes). */ void destroyTrackEffectObjects(void) {
     /* For each active entry in the gTrackEffectTable table, destroy the objects at
      * offsets 0x64 and 0x70 if present (0x78-byte entries). */
-    unsigned char *current = gTrackEffectTable;
-    int i = 0;
-    int temp;
+    unsigned char *entry = gTrackEffectTable;
+    int entryIndex = 0;
+    int object;
     goto check;
 loop:
-    temp = *(int *)(current + 0x64);
-    if (temp != 0) ((void (*)(int))fn_8028E528)(temp);
-    temp = *(int *)(current + 0x70);
-    if (temp != 0) ((void (*)(void *))fn_80292B48)((void *)temp);
-    current += 0x78;
-    i++;
+    object = *(int *)(entry + 0x64);
+    if (object != 0) ((void (*)(int))fn_8028E528)(object);
+    object = *(int *)(entry + 0x70);
+    if (object != 0) ((void (*)(void *))fn_80292B48)((void *)object);
+    entry += 0x78;
+    entryIndex++;
 check:
-    if (i < gTrackEffectCount) goto loop;
+    if (entryIndex < gTrackEffectCount) goto loop;
 }
 
 #pragma cplusplus on
