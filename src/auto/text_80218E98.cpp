@@ -6200,7 +6200,7 @@ extern "C" char pictureObjectVTable[];
 /* Destructor-like cleanup: saves the owned resource handle at +4, resets the
  * vtable to pictureObjectVTable, releases the previous handle via releaseArtSet if set,
  * and optionally frees the object when deleting > 0. */
-extern "C" void *destroyPictureObject(void *object, s32 deleting) {
+/* Picture-object destructor: reset the vtable to pictureObjectVTable, release the owned art set, and free the object when deleting > 0. */ extern "C" void *destroyPictureObject(void *object, s32 deleting) {
     s32 ownedHandle;
     if (object != 0) {
         ownedHandle = *(s32 *)((char *)object + 4);
