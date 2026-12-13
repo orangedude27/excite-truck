@@ -487,14 +487,14 @@ static inline long clampTrackDigit(long value, long limit) {
 /* Resolve the track-music menu selection into the song id now playing: cancel
  * the pending song request and abort the old MP3, then choose no song (OFF), the
  * next track of the shuffled order (RANDOM), or the selected row on its page. */
-void resolveTrackMusicSelection(void) {
+/* Resolve the track-music menu selection into the song now playing: cancel the pending request and abort the old MP3, then pick OFF (none), RANDOM (next of the shuffled order) or the selected row of the current page. */ void resolveTrackMusicSelection(void) {
 #define SELECTION     gTrackMusicSelection   /* -2 OFF, -1 RANDOM, >= 0 row on the page */
 #define PAGE          gTrackMusicPage
 #define SONG          gTrackMusicCurrentSong
 #define OFF           (-2)
 #define RANDOM        (-1)
 #define ROWS_PER_PAGE 10
-    long track;
+    long song;
 
     clearTrackMusicRequest();
     requestMp3Abort();
@@ -503,11 +503,11 @@ void resolveTrackMusicSelection(void) {
         return;
     }
     if (SELECTION == RANDOM) {
-        track = getNextTrackMusicIndex();
+        song = getNextTrackMusicIndex();
     } else {
-        track = SELECTION + (PAGE * ROWS_PER_PAGE);
+        song = SELECTION + (PAGE * ROWS_PER_PAGE);
     }
-    SONG = track;
+    SONG = song;
 #undef ROWS_PER_PAGE
 #undef RANDOM
 #undef OFF
