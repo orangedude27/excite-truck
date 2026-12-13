@@ -4,8 +4,8 @@
 #include <types.h>
 #include <macros.h>
 
-void fn_802A7B74(void);
-DECL_SECTION(".ctors") funcptr_t D_802ED528 = fn_802A7B74;
+void initWeatherParticleStatics(void);
+DECL_SECTION(".ctors") funcptr_t D_802ED528 = initWeatherParticleStatics;
 
 extern unsigned char lbl_8055F878;
 extern unsigned char lbl_804BCFB8[];
@@ -16,7 +16,7 @@ extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float lbl_8055F880, lbl_8055F884;
 extern double lbl_805648E0, lbl_805648E8;
 #pragma scheduling invalid_target
-void fn_802A7B74(void) {
+void initWeatherParticleStatics(void) {
     /* Initialize module state, cache converted float constants, and register the callback table. */
     fn_8000D838(&lbl_8055F878);
     lbl_8055F880 = (float) mslLog2(lbl_805648E0);
