@@ -2681,7 +2681,7 @@ int stampGetHeight(int);
 extern "C" char lbl_8033D504[];
 extern "C" s32 fn_802C2FC4(s32);
 extern "C" /* Deleting destructor: installs lbl_8033D504 vtable, releases the owned handle at +4 via fn_802C2FC4, and optionally frees the object. */
-void *fn_80215738(void *object, s32 deleteFlag) {
+void *destroyCanvasImage(void *object, s32 deleteFlag) {
     s32 ownedHandle;
     if (object != 0) {
         ownedHandle = *(s32 *)((char *)object + 4);
