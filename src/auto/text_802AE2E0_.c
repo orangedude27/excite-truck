@@ -13,7 +13,7 @@ extern u8 valueFileListResetFlag;
 #pragma opt_common_subs off
 #pragma dont_inline on
 /* Append the object created for the given argument to the global object list. */
-void fn_802AE2E0(void *arg) {
+void appendValueFileObject(void *arg) {
     int object = getQuietValueFile(arg);
     if (object) {
         int *items = (int *)valueFileObjectList[0];
@@ -27,9 +27,9 @@ void fn_802AE2E0(void *arg) {
 void initValueFileObjectList(void) {
     typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists;
     Lists *lists = (Lists *)lbl_80349FF0;
-    fn_802AE2E0(lists->a);
-    fn_802AE2E0(lists->b);
-    fn_802AE2E0(lists->c);
+    appendValueFileObject(lists->a);
+    appendValueFileObject(lists->b);
+    appendValueFileObject(lists->c);
     valueFileListInitialized = 1;
 }
 
