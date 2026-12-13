@@ -152,7 +152,7 @@ enum {
 #pragma push
 #pragma dont_inline on
 /* Set the active HUD overlay pointer for one player slot in the session table. */
-void fn_800056C8(s32 playerIndex, s32 overlay) {
+void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
     lbl_8034EEB8[playerIndex * 4 + 4] = overlay;
 }
 #pragma pop
@@ -165,7 +165,7 @@ void fn_800056E0(s32 overlay) {
     s32 playerCount = SESSION->playerCount;
     s32 playerIndex = 0;
     for (; playerIndex < playerCount; playerIndex++) {
-        fn_800056C8(playerIndex, overlay);
+        setPlayerHudOverlay(playerIndex, overlay);
     }
 }
 #pragma pop
@@ -254,9 +254,9 @@ extern "C" void selectPlayerHudOverlays(void) {
     for (player = 0; player < playerCount;
          entryCursor = (OverlayCursor *)((u8 *)entryCursor + sizeof(OverlayEntry)), player++) {
         if (isPlayerOutOfRace(player) != 0) { /* this player is out of the race */
-            fn_800056C8(player, (s32)overlayManager->closure);
+            setPlayerHudOverlay(player, (s32)overlayManager->closure);
         } else {
-            fn_800056C8(player, (s32)entryCursor->fallback);
+            setPlayerHudOverlay(player, (s32)entryCursor->fallback);
         }
     }
 }
