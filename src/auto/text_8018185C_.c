@@ -919,7 +919,7 @@ extern "C" void fn_80182DF4(void *arg0) {
 
     q0.x = -x24; q0.y = lbl_80561D8C + y23; q0.z = z27;
     d0.x = q0.x - self->pos.x; d0.y = q0.y - self->pos.y; d0.z = q0.z - self->pos.z;
-    fn_801A0258(self->group, &d0, &sizeA, 0.36f, mass, f30, f29, f28);
+    fn_801A0258(self->group, &d0, &sizeA, lbl_80561D80, mass, f30, f29, f28);
     q1.x = 0.0f; q1.y = lbl_80561D8C + y23; q1.z = z27;
     d1.x = q1.x - self->pos.x; d1.y = q1.y - self->pos.y; d1.z = q1.z - self->pos.z;
     fn_801A0258(self->group, &d1, &sizeA, 0.36f, mass, f30, f29, f28);
