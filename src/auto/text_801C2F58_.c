@@ -2193,7 +2193,6 @@ void fn_801C7A28(void) {
     enterDebugMenuMode();
     #undef sMenuPosition
     #undef debugRefPosition
-    #undef sDebugMenuFlag
     #undef enterDebugMenuMode
 }
 
