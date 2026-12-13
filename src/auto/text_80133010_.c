@@ -156,7 +156,7 @@ extern void *memmove(void *, const void *, unsigned int);
 }
 #pragma scheduling on
 /* Load default options for a section, or report failure with the section name. */
-void fn_801330E8(int section) {
+void loadDefaultOptionsForSection(int section) {
     if (!readOptionsFile(defaultOptionsPath, 0, section)) {
         const char *fmt = sOptionsDefaultCantLoadFmt;
         int sectionName = optionSectionName(section);

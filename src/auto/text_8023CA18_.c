@@ -68,7 +68,7 @@ s32 fn_8023CB54(void) {
     // Initializes sound options: parses the [SOUND] (section 4) block of the BOPT options file
     // (warning if it fails), then registers the sound debug variables.
 #define OPTIONS_SECTION_SOUND 4
-    fn_801330E8(OPTIONS_SECTION_SOUND);
+    loadDefaultOptionsForSection(OPTIONS_SECTION_SOUND);
 #undef OPTIONS_SECTION_SOUND
     fn_8023CA54();
     return 0;
