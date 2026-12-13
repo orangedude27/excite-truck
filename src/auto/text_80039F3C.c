@@ -58,8 +58,9 @@ extern void cbForNandOpenFile(int);
 /* NAND close callback: report success (1) or failure (2) through the registered error-report callback, if any. */
 void cbForNandCloseFile(int result) { if (sNandErrorReportCallback != 0) { sNandErrorReportCallback(result == 0 ? 1 : 2, 0); } }
 
-/* NAND async step after writing dvderror.dat: close the file and report failure. */
-void cbForNandWriteFile(int result) {
+/* Completion callback for the NANDWriteAsync of /shared2/test/dvderror.dat: close the
+ * file and, if that fails, report failure (2) through the registered error callback. */
+void cbForNandWriteFile(int writeResult) {
     if (NANDCloseAsync(sNandDvderrorFileInfo, cbForNandCloseFile, sNandDvderrorCmdBlock) != 0 &&
         sNandErrorReportCallback != 0) {
         sNandErrorReportCallback(2, 0);
