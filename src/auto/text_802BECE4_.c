@@ -872,7 +872,7 @@ extern void DrawList_beginMode2Draw(int, float *);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 603
 void fn_802BFE48(void *arg0, void *arg1, float arg2) {
     if (*(int *)((char *)arg0 + 0x18) != -2) {
         struct V { float x, y, z; int color; float u, v; } v[4];
