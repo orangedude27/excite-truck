@@ -584,11 +584,11 @@ void samplePathAhead(PathSample *sample, void *follower, float distance) {
  * current one, reset the follower state, store the new resource, and report whether
  * a resource was selected (0 -> cleared/success, nonzero -> selected). If unchanged,
  * return 2 to indicate no update was needed. */
-s32 setPathFollowerResource(Unk_80135278 *follower, s32 resourceId) {
-    if ((unsigned long)resourceId != (unsigned long)follower->unk_2c) {
+/* Set the path follower's active resource; on change, reset follower state, store the resource, and return 0/1 (cleared/selected), or 2 when unchanged. */ s32 setPathFollowerResource(Unk_80135278 *follower, s32 resource) {
+    if ((unsigned long)resource != (unsigned long)follower->unk_2c) {
         fn_80135354(follower);
-        follower->unk_2c = resourceId;
-        switch (resourceId) {
+        follower->unk_2c = resource;
+        switch (resource) {
         default:
             return 1;
         case 0:
