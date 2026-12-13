@@ -109,7 +109,7 @@ void fn_8029261C(void) {
 extern "C" void resetAllChunkSystems(void) {
     /* Each cached ChunkCacheEntry holds a chunk system whose vtable slot 0xC clears
      * its chunk records (fn_8029311C zeroes the record count); call it for every
-     * system in gChunkCache. Part of the game reset sequence (fn_80287914). */
+     * system in gChunkCache. Part of the game reset sequence (resetAllEffectSystems). */
     class ChunkSystem {
     public:
         virtual void dtor();         /* vtable +0x08 */

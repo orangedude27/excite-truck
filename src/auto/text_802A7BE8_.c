@@ -42,7 +42,7 @@ void fn_802A7C24(void) {
     #undef sRankFont
 }
 
-/* Empty subsystem init hook, called from fn_80287914's start-up sequence
+/* Empty subsystem init hook, called from resetAllEffectSystems's start-up sequence
  * (between fn_802A4C20 and initCarEffectEntries); does nothing in this build. */
 void fn_802A7C64(void) {
 }

@@ -253,7 +253,7 @@ void initGameSubsystems(s32 initOptions) {
 #pragma pop
 /* Shut down all game subsystems in order during world teardown. */ void shutdownGameSubsystems(void) {
     /* Shut down all game subsystems in order during teardown (counterpart to the init sequences
-       in fn_80287914/startupGameSubsystems). */
+       in resetAllEffectSystems/startupGameSubsystems). */
     shutdownStuntCarEffects();
     fn_8029F0D0();
     fn_802A7C24();
@@ -278,7 +278,7 @@ void initGameSubsystems(s32 initOptions) {
 
 // Initializes game subsystems in sequence (counterpart to shutdown in shutdownGameSubsystems),
 // then passes 0 to setRandomSeed.
-void fn_80287914(void) {
+void resetAllEffectSystems(void) {
     fn_802A86A4();
     resetPrimaryEmitterPlayback();
     updateEffectSubsystems();

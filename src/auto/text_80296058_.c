@@ -13,7 +13,7 @@ void fn_8029605C(void) {
 }
 
 /* No-op subsystem init hook, called during the global startup sequence
- * (fn_80287914); does nothing in this build. */
+ * (resetAllEffectSystems); does nothing in this build. */
 void fn_80296060(void) {
 }
 

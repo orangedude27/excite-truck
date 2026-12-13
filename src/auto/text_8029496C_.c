@@ -147,7 +147,7 @@ void fn_80294C68(void) {
     }
 }
 #pragma scheduling on
-/* No-op subsystem-init hook called from the startup sequence (fn_80287914);
+/* No-op subsystem-init hook called from the startup sequence (resetAllEffectSystems);
  * the truck-effects setup it stands in for actually runs in fn_80294970. */
 void fn_80294CC0(void) {
 
