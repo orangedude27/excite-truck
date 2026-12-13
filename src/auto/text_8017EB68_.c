@@ -251,7 +251,7 @@ extern f32 lbl_80561C6C;
 extern f32 lbl_80561C70;
 extern f32 lbl_80561C74;
 extern f32 lbl_80561C78;
-extern int fn_801A8EE4(void *);
+extern int isSupportedBindingType(void *);
 extern int fn_80128668(void);
 extern double fabs(double);
 extern float lbl_80561C48;
@@ -395,7 +395,7 @@ void fn_8017ED00(f32 dt) {
 #define InputValue        fn_801A7F98   /* a binding's value, 0..1 */
 #define InputPressed      isControlValuePressed   /* ... above the press threshold */
 #define InputPressedOnce  inputPressedOnce   /* ... on the frame it is pressed */
-#define InputIsDigital    fn_801A8EE4   /* the binding is a key/button, not an axis */
+#define InputIsDigital    isSupportedBindingType   /* the binding is a key/button, not an axis */
 #define InputIsBound      controlExists   /* the device really has that axis/button */
 #define ShapeResponse     fn_8017EB80   /* rescale past the dead spot, keep the sign */
 #define AbsFloat          fn_8017F70C
@@ -1016,13 +1016,13 @@ void fn_8017F718(void *arg0) {
     }
 }
 extern int fn_80128668(void);
-extern int fn_801A8EE4(void *);
-/* Return 1 if the object's flag at 0x340 is set or if either of the checked subobjects at offsets 0x6C or 0x7C reports active via fn_801A8EE4. */
+extern int isSupportedBindingType(void *);
+/* Return 1 if the object's flag at 0x340 is set or if either of the checked subobjects at offsets 0x6C or 0x7C reports active via isSupportedBindingType. */
 int isSteeringActive(void *object) {
     int isActive = 0;
     if (*(unsigned char *)((char *)object + 0x340) != 0 ||
-        fn_801A8EE4((char *)object + 0x6C) != 0 ||
-        fn_801A8EE4((char *)object + 0x7C) != 0) {
+        isSupportedBindingType((char *)object + 0x6C) != 0 ||
+        isSupportedBindingType((char *)object + 0x7C) != 0) {
         isActive = 1;
     }
     return isActive;
@@ -1114,7 +1114,7 @@ void fn_8017FF4C(f32 dt) {
             }
 
             /* Steering: digital left/right or the analog axis difference. */
-            if (player->flag340 || fn_801A8EE4(&player->slot[0]) || fn_801A8EE4(&player->slot[1])) {
+            if (player->flag340 || isSupportedBindingType(&player->slot[0]) || isSupportedBindingType(&player->slot[1])) {
                 f32 base = k54 * player->level2C[2];
                 f32 rate = k50 * base;
                 f32 fast = rate + base;
@@ -1189,7 +1189,7 @@ void fn_8017FF4C(f32 dt) {
             } else if (useAltA && controlExists(&player->slot[5])) {
                 activeSlot = &player->slot[5];
             }
-            if (player->flag340 || useAltA || fn_801A8EE4(activeSlot)) {
+            if (player->flag340 || useAltA || isSupportedBindingType(activeSlot)) {
                 f32 down;
                 f32 up;
                 up = k64 * player->level2C[5];
@@ -1203,7 +1203,7 @@ void fn_8017FF4C(f32 dt) {
                 player->pad0C[5] = fn_8017EB80(fn_801A7F98(activeSlot), player->level2C[3], player->level2C[4]);
             }
 
-            if (player->flag340 || fn_801A8EE4(&player->slot[7])) {
+            if (player->flag340 || isSupportedBindingType(&player->slot[7])) {
                 f32 down;
                 f32 up;
                 up = k64 * player->level2C[5];
@@ -1223,7 +1223,7 @@ void fn_8017FF4C(f32 dt) {
             } else if (useAltB && controlExists(&player->slot[6])) {
                 activeSlot = &player->slot[6];
             }
-            if (player->flag340 || useAltB || fn_801A8EE4(activeSlot)) {
+            if (player->flag340 || useAltB || isSupportedBindingType(activeSlot)) {
                 f32 up = k68 * player->level2C[8];
                 f32 down = k64 * player->level2C[8];
                 if (player->pad0C[2] > zero) {
@@ -1239,7 +1239,7 @@ void fn_8017FF4C(f32 dt) {
                 player->pad0C[2] = fn_8017EB80(fn_801A7F98(activeSlot), player->level2C[6], player->level2C[7]);
             }
 
-            if (player->flag340 || fn_801A8EE4(&player->slot[8])) {
+            if (player->flag340 || isSupportedBindingType(&player->slot[8])) {
                 f32 up = k68 * player->level2C[8];
                 f32 down = k64 * player->level2C[8];
                 if (player->pad0C[3] > zero) {
@@ -1260,7 +1260,7 @@ void fn_8017FF4C(f32 dt) {
                 player->flag5A = isControlValuePressed(&player->slot[9]) || isControlValuePressed(&player->slot[10]);
             }
 
-            if (fn_801A8EE4(&player->slot[15])) {
+            if (isSupportedBindingType(&player->slot[15])) {
                 if (isControlValuePressed(&player->slot[15])) {
                     player->pad0C[4] += k6C * dt;
                 } else if (player->pad0C[4] > zero) {
@@ -2066,22 +2066,22 @@ float fn_801817A4(void *object) { return *(float *)((char *)object + 0x334); }
 /* Return the unsigned control-flag byte flag338 (offset 0x338) of this audio-driver object. */
 unsigned char fn_801817AC(void *object) { return ((struct Di718 *)object)->flag338; }
 
-/* RealName: IsSubobjectActiveAt9C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x9C is active per fn_801A8EE4, else 0. */
+/* RealName: IsSubobjectActiveAt9C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x9C is active per isSupportedBindingType, else 0. */
 int fn_801817B4(void *object) {
     int isActive = 0;
 
-    if (*(unsigned char *)((char *)object + 0x340) != 0 || fn_801A8EE4((char *)object + 0x9C) != 0) {
+    if (*(unsigned char *)((char *)object + 0x340) != 0 || isSupportedBindingType((char *)object + 0x9C) != 0) {
         isActive = 1;
     }
 
     return isActive;
 }
 
-/* RealName: IsSubobjectActiveAt8C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x8C is active per fn_801A8EE4, else 0. */
+/* RealName: IsSubobjectActiveAt8C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x8C is active per isSupportedBindingType, else 0. */
 int fn_80181800(void *object) {
     int isActive = 0;
 
-    if (*(unsigned char *)((char *)object + 0x340) != 0 || fn_801A8EE4((char *)object + 0x8C) != 0) {
+    if (*(unsigned char *)((char *)object + 0x340) != 0 || isSupportedBindingType((char *)object + 0x8C) != 0) {
         isActive = 1;
     }
 

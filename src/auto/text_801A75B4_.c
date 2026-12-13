@@ -511,7 +511,7 @@ void fn_801A7A5C(void)
     extern const float lbl_80562468;
     extern void initInputBindings(void);
     extern void copyInputBinding(void *, const void *);
-    extern int fn_801A8EE4(unsigned int *);
+    extern int isSupportedBindingType(unsigned int *);
     extern int fn_801A8A10(void *);
     extern float fn_801A85E8(void *);
     extern double __fabs(double);
@@ -532,7 +532,7 @@ void fn_801A7A5C(void)
             local.unkC = 0;
             copyInputBinding(&local, (char *)lbl_8055E5CC + offset);
             if (local.unk0 != 5 && local.unk0 != 6) {
-                if (fn_801A8EE4((unsigned int *)&local) != 0) {
+                if (isSupportedBindingType((unsigned int *)&local) != 0) {
                     if (((int (*)(void *))isControlValuePressed)(&local) != 0 && fn_801A8A10(&local) == 0) {
                         *(int *)binding = local.unk0;
                         *((int *)binding + 1) = local.unk4;
@@ -1199,7 +1199,7 @@ int isControlValuePressed(void) {
 #pragma dont_inline reset
 #pragma pop
 #define SUPPORTED_TYPE_MASK 0x2D /* bit (type-1) set for each supported binding/subobject type: 1, 3, 4, 6 */
-int fn_801A8EE4(unsigned int *type) {
+int isSupportedBindingType(unsigned int *type) {
     /* Return 1 if the 1-based input/subobject type at `type` is one of the
      * supported types selected by SUPPORTED_TYPE_MASK; 0 otherwise. */
     unsigned int typeIndex = *type - 1;
