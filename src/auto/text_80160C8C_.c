@@ -1359,7 +1359,7 @@ extern s32 gTutorialChallengeCount;
 #pragma cplusplus on
 __declspec(section ".data") extern char sPlayerCarParamName[];
 __declspec(section ".data") extern char sPlayerColorParamName[];
-extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
+extern "C" void startTutorialChallenge(s32 arg0, s32 arg1) {
     s32 pad[0x2e];
     s32 value;
     void *obj;

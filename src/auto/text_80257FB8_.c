@@ -92,7 +92,7 @@ typedef struct {
 } MenuArgs;
 
 extern int getCurrentIdentSlot(void);
-extern int fn_80161F10(int);
+extern int startTutorialChallenge(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_8055F368;
 extern MenuHeader lbl_80498E68;
@@ -170,7 +170,7 @@ void fn_8025812C(void) {
         result = runDescriptorUiFlow(&args.header, -999, -999, 1);
         previous = findTutorialContestIndex();
         if (result != -1) {
-            fn_80161F10(result);
+            startTutorialChallenge(result);
             current = findTutorialContestIndex();
             if (current != previous) gSavedMenuIndex = current;
         }
