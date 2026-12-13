@@ -328,7 +328,7 @@ void fn_80129AEC(void *controllerIndex) {
 
 /* Apply controller config table gPadConfig to all four 0x80-byte input state
  * entries. */
-void updateAllPadStates(void) {
+/* Refresh all four controller pad states from the shared pad config table gPadConfig. */ void updateAllPadStates(void) {
     u8 *entry = sPadStateRecords;
     s32 index = 0;
     do {
