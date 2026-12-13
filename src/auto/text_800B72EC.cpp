@@ -3067,7 +3067,7 @@ extern "C" s32 gResMgrInitialized;
 extern "C" void dispatchSecondStatusCallback(u32);
 /* Install status callback handlers for the requested subsystem and return 0 on
  * success or -1 on failure; returns -2 for an unknown subsystem id. */
-extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
+/* Registers the two callbacks that receive a subsystem's status notifications and points the SD-card driver at the dispatchers that forward them; returns 0 on success, -1 if the driver rejected the callbacks, and -2 for an unknown subsystem id. */ extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
     s32 result;
     switch (subsystemId) {
     case 0:
