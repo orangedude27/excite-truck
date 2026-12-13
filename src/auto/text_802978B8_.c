@@ -47,12 +47,12 @@ struct Obj {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055F7B0;
+extern void *s_shadowVolumeTint;
 void destroyStaticShadows(void);
 extern void fn_80297A30(void);
 /* Initialize the static-shadow module: clear the listener list, allocate the shadow record array, and seed the shadow-volume handle with its sentinel. */
 void fn_802978B8(void) {
-#define shadowVolumeHandle lbl_8055F7B0
+#define shadowVolumeHandle s_shadowVolumeTint
     fn_80297998();
     fn_80297A30();
     shadowVolumeHandle = (void*)0x50000000;
@@ -71,7 +71,7 @@ void fn_802978E4(void) {
 #pragma scheduling invalid_target
 /* If the shadow volume handle is ready, apply the current camera flag, draw the shadow volume records and notify listeners, then finish the alpha overlay; otherwise log the failure once. */
 void drawShadowVolumes(void) {
-    if (DrawList_BeginAlphaOverlay(lbl_8055F7B0)) {
+    if (DrawList_BeginAlphaOverlay(s_shadowVolumeTint)) {
         fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         drawShadowVolumeRecords();
         notifySceneListeners();
@@ -107,7 +107,7 @@ void fn_8029798C(void *modelSource, void *sourceMatrix, int groupMask, float fad
 
 /* Set the static-shadow module's shadow-volume handle (0x50000000 sentinel at init, 0 to clear). */
 void fn_80297990(void* shadowVolumeHandle) {
-    lbl_8055F7B0 = shadowVolumeHandle;
+    s_shadowVolumeTint = shadowVolumeHandle;
 }
 
 
