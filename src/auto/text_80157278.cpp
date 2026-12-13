@@ -1251,23 +1251,23 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     return arg0;
 }
 #pragma pop
-extern "C" void* clearRecordsAndFreeTracker(void* self, s32 shouldDelete) {
+/* Bonus-tracker destructor variant: clear the embedded record-list fields (+8/+C/+10), then free the tracker via the C++ free path when shouldDelete > 0; returns the object. */ extern "C" void* clearRecordsAndFreeTracker(void* tracker, s32 shouldDelete) {
     // Destroy/clear an embedded object: zero its pointer/count fields, then optionally free it.
-    if (self != 0) {
-        if (self != 0) {
-            if ((u32)self + 8 != 0) {
-                if ((u32)self + 8 != 0) {
-                    if ((u32)self + 8 != 0) {
-                        *(u32*)((char*)self + 8) = 0;
-                        *(u32*)((char*)self + 0xC) = 0;
-                        *(u32*)((char*)self + 0x10) = 0;
+    if (tracker != 0) {
+        if (tracker != 0) {
+            if ((u32)tracker + 8 != 0) {
+                if ((u32)tracker + 8 != 0) {
+                    if ((u32)tracker + 8 != 0) {
+                        *(u32*)((char*)tracker + 8) = 0;
+                        *(u32*)((char*)tracker + 0xC) = 0;
+                        *(u32*)((char*)tracker + 0x10) = 0;
                     }
                 }
             }
         }
-        if (shouldDelete > 0) fn_80128668(self);
+        if (shouldDelete > 0) fn_80128668(tracker);
     }
-    return self;
+    return tracker;
 }
 
 /* Append *pValue to the integer vector's data array, advance its count, and
