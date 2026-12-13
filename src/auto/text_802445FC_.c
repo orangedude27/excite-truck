@@ -138,7 +138,7 @@ void fn_802447C4(void *fadeState) {
         requestFadeResult(fade, 0);
     }
 }
-void fn_802448BC(void *fadeState) {
+void drawFadeInOverlay(void *fadeState) {
     /* Redraw the tips overlay, then draw a black full-screen quad whose alpha
      * ramps from opaque down to clear over (duration - 50) ms, revealing the
      * scene. +0x20 is the fade start time and +0x24 the duration, both in ms. */
