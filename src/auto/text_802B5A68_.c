@@ -887,7 +887,7 @@ loop_test:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_802B69FC(void) {
+extern "C" void setupAdvancedDebugView(void) {
     /* Configure two UI elements via the global manager using offsets from a string/data base. */
     class Dummy_802B69FC {
     public:
@@ -2227,7 +2227,7 @@ extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), fn_80230B5C(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), fn_802B86F8(void), fn_802B676C(void), fn_802B6804(void);
-extern void fn_802B7D4C(void), fn_802B69FC(void), fn_802B7D1C(void), fn_802B7CF0(void);
+extern void fn_802B7D4C(void), setupAdvancedDebugView(void), fn_802B7D1C(void), fn_802B7CF0(void);
 extern void fn_8001123C(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
@@ -2253,7 +2253,7 @@ extern "C" void updateDebugViewer(void) {
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         fn_802B86F8(); fn_802B676C();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
-        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: fn_802B69FC(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
+        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
         modeName = fn_802B5B18(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
         ((UiFrame *)uiFrame)->finishFrame();
