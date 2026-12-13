@@ -1396,13 +1396,15 @@ extern "C" void *fn_8012BD98(const char *arg0, void **arg1, s32 arg2) {
 }
 #pragma pop
 extern "C" s32 initTocLibSubsystem(void) {
-    /* Initialize the TOC library/resources subsystem and its async effect queue; returns success. */
+    /* Initialize the TOC library subsystem: prime the async resource pool, allocate the
+       1-byte "toclib" object, asynchronously load "tocres.res" for it, then init the
+       TOC manager. Returns 1. */
     primeAsyncResourcePool();
     gResourceSystemActive = 1;
-    void *allocatedObject = operatorNew(1, &sTocLibName);
-    if (allocatedObject)
+    void *tocLibObject = operatorNew(1, &sTocLibName);
+    if (tocLibObject)
         queueAndWaitForResourceSet((s32)sTocResFileName);
-    gTocLibObject = (s32)allocatedObject;
+    gTocLibObject = (s32)tocLibObject;
     initResTocManager();
     return 1;
 }
