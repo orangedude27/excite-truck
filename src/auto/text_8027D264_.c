@@ -500,13 +500,13 @@ void fn_8027D96C(int event) {
 
   extern char gCareerResults[];
   extern int memset(void *, int, unsigned int);
-  extern char lbl_80347DF8[];
+  extern char sCareerSlotClearedLog[];
   extern void Abend_Log(char *, ...);
 /* Handles a per-slot career/path event; for event 0 logs the cleared slot and zeroes its 8-byte state entry. */
 void careerSlotClearedCallback(int slotIndex, int event) {
     switch (event) {
     case 0:
-        Abend_Log(lbl_80347DF8, slotIndex);
+        Abend_Log(sCareerSlotClearedLog, slotIndex);
         memset(gCareerResults + slotIndex * 8, 0, 8);
         break;
     default:
