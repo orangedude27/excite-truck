@@ -8,7 +8,7 @@ extern void fn_802CADD0(int, int);
 extern void GXSetupCpuLightTevPipeline(void);
 extern void *lbl_8055FEB4;
 extern unsigned char lbl_8055FEB0, lbl_8055FEB9, lbl_8055FEBB, gAlphaCompareRef;
-extern unsigned char lbl_804DB480[];
+extern unsigned char gCpuLightBillboardBatch[];
 extern void gxApplyTransformRecord(int);
 extern void drawFifoTriangles(int, int, int, int);
 extern void GXSetZMode(int, int, int);
@@ -818,9 +818,9 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     }
     GXSetAlphaCompare(4, *((unsigned char *)tex1 + 0xE4), 1, 0, 0);
     gAlphaCompareRef = *((unsigned char *)tex1 + 0xE4);
-    *(unsigned int *)(lbl_804DB480 + 4) = 0;
-    *(unsigned int *)(lbl_804DB480 + 0x214) = 0;
-    *(unsigned char *)(lbl_804DB480 + 0x218) = 1;
+    *(unsigned int *)(gCpuLightBillboardBatch + 4) = 0;
+    *(unsigned int *)(gCpuLightBillboardBatch + 0x214) = 0;
+    *(unsigned char *)(gCpuLightBillboardBatch + 0x218) = 1;
     GXSetBlendMode(1, 4, 5, 5);
 }
 #pragma pop
@@ -842,7 +842,7 @@ void fn_802DC8B4(void)
   float temp_f31;
   float temp_f30;
   float temp_f29;
-  g = lbl_804DB480;
+  g = gCpuLightBillboardBatch;
   if ((*((int *) (g + 4))) > 0)
   {
     colors = (unsigned int *) gxAllocDisplayListBuffer(0x28);
@@ -853,8 +853,8 @@ void fn_802DC8B4(void)
       {
         drUpdateDisplayList(*((void **) (g + 0x214)));
       }
-      data = ((void *(*)(void *)) fn_802DC628)(*((void **) (lbl_804DB480 + 0x214)));
-      n = *((int *) (lbl_804DB480 + 4));
+      data = ((void *(*)(void *)) fn_802DC628)(*((void **) (gCpuLightBillboardBatch + 0x214)));
+      n = *((int *) (gCpuLightBillboardBatch + 4));
       temp_f29 = lbl_80565040;
       colorOut = colors;
       temp_f30 = lbl_8056504C;
@@ -864,7 +864,7 @@ void fn_802DC8B4(void)
       byteOffset = 0;
       while (i < n)
       {
-        unsigned char *r = (*((unsigned char **) lbl_804DB480)) + byteOffset;
+        unsigned char *r = (*((unsigned char **) gCpuLightBillboardBatch)) + byteOffset;
         int v = (int) (temp_f29 * (*((float *) (r + 0x30))));
         int c = 0xFF;
         v = (unsigned char) v;
@@ -896,7 +896,7 @@ void fn_802DC8B4(void)
         }
 
       }
-      if ((*((unsigned char *) (lbl_804DB480 + 0x218))) != 0)
+      if ((*((unsigned char *) (gCpuLightBillboardBatch + 0x218))) != 0)
       {
         GXSetArray(9, *((void **) (((unsigned char *) data) + ((char) 0x20))), 0xC);
         GXSetArray(0xD, *((void **) (((unsigned char *) data) + 0x28)), 4);
@@ -904,10 +904,10 @@ void fn_802DC8B4(void)
       GXSetArray(0xB, colors, 4);
       GXSetArray(0xE, coords, 8);
       GXCallDisplayList(*((void **) (((unsigned char *) data) + 0x30)), *((unsigned int *) (((unsigned char *) data) + 0x2C)));
-      *((unsigned char *) (lbl_804DB480 + 0x218)) = 0;
+      *((unsigned char *) (gCpuLightBillboardBatch + 0x218)) = 0;
     }
-    *((int *) (lbl_804DB480 + 4)) = 0;
-    *((void **) (lbl_804DB480 + 0x214)) = 0;
+    *((int *) (gCpuLightBillboardBatch + 4)) = 0;
+    *((void **) (gCpuLightBillboardBatch + 0x214)) = 0;
   }
   fn_802CADD0(-1, 1);
   CpuLight_InvalidatePositionArray();
@@ -920,7 +920,7 @@ extern void *lbl_8055FEB4;
 extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
 #pragma small_data off
-extern unsigned char lbl_804DB480[];
+extern unsigned char gCpuLightBillboardBatch[];
 #pragma optimization_level 3
 void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
     unsigned char *g;
@@ -948,7 +948,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
     state = arg0;
     alpha = farg0;
     if (lbl_8055FEBB != 0) {
-        g = lbl_804DB480;
+        g = gCpuLightBillboardBatch;
         srcWords = (unsigned int *)input;
         first = srcWords[0];
         dstWords = *(unsigned int **)g;
@@ -969,14 +969,14 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
         dstWords[10] = srcWords[10];
         dstWords[11] = srcWords[11];
         *(float *)(dstWords + 12) = alpha;
-        if (*(int *)(lbl_804DB480 + 4) + 1 > *(int *)(lbl_804DB480 + 8)) {
+        if (*(int *)(gCpuLightBillboardBatch + 4) + 1 > *(int *)(gCpuLightBillboardBatch + 8)) {
             colors = (unsigned int *)gxAllocDisplayListBuffer(0x28);
             coords = (float *)gxAllocDisplayListBuffer(0x50);
             if (colors != 0 && coords != 0) {
-                if (*(unsigned char *)(lbl_804DB480 + 0x218) != 0)
-                    drUpdateDisplayList(*(void **)(lbl_804DB480 + 0x214));
-                data = ((void *(*)(void *))fn_802DC628)(*(void **)(lbl_804DB480 + 0x214));
-                n = *(int *)(lbl_804DB480 + 4);
+                if (*(unsigned char *)(gCpuLightBillboardBatch + 0x218) != 0)
+                    drUpdateDisplayList(*(void **)(gCpuLightBillboardBatch + 0x214));
+                data = ((void *(*)(void *))fn_802DC628)(*(void **)(gCpuLightBillboardBatch + 0x214));
+                n = *(int *)(gCpuLightBillboardBatch + 4);
                 temp_f29 = lbl_80565040;
                 colorOut = colors;
                 temp_f30 = lbl_8056504C;
@@ -985,7 +985,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                 i = 0;
                 byteOffset = 0;
                 while (i < n) {
-                    unsigned char *r = *(unsigned char **)lbl_804DB480 + byteOffset;
+                    unsigned char *r = *(unsigned char **)gCpuLightBillboardBatch + byteOffset;
                     int v = (int)(temp_f29 * *(float *)(r + 0x30));
                     int c = 0xFF;
                     v = (unsigned char)v;
@@ -1010,17 +1010,17 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                         i++;
                     }
                 }
-                if (*(unsigned char *)(lbl_804DB480 + 0x218) != 0) {
+                if (*(unsigned char *)(gCpuLightBillboardBatch + 0x218) != 0) {
                     GXSetArray(9, *(void **)((unsigned char *)data + 0x20), 0xC);
                     GXSetArray(0xD, *(void **)((unsigned char *)data + 0x28), 4);
                 }
                 GXSetArray(0xB, colors, 4);
                 GXSetArray(0xE, coords, 8);
                 GXCallDisplayList(*(void **)((unsigned char *)data + 0x30), *(unsigned int *)((unsigned char *)data + 0x2C));
-                *(unsigned char *)(lbl_804DB480 + 0x218) = 0;
+                *(unsigned char *)(gCpuLightBillboardBatch + 0x218) = 0;
             }
-            *(int *)(lbl_804DB480 + 4) = 0;
-            *(void **)(lbl_804DB480 + 0x214) = 0;
+            *(int *)(gCpuLightBillboardBatch + 4) = 0;
+            *(void **)(gCpuLightBillboardBatch + 0x214) = 0;
         }
     } else {
         if (lbl_8055FEB9 != 0) {
