@@ -1366,17 +1366,17 @@ void* fn_8024859C(void *object, s32 shouldDelete) {
  * fn_80246CAC scales its argument by the volume saved when the demo mode
  * started, so 0.0 is silence - and the pre-race music hook is called.
  * Always returns 0. */
-s32 checkSecretKeyCodes(void) {
+/* If the stored secret key sequence was entered last (MatchKeySequence), silence the music and notify the pre-race music hook; returns 0. */ s32 checkSecretKeyCodes(void) {
 #define keySequence lbl_802FA48C /* the key codes that trigger this */
 #define silenceVolume lbl_805638B0 /* 0.0f */
     unsigned short sequence[5];
-    unsigned short *next = keySequence;
+    unsigned short *src = keySequence;
 
-    sequence[0] = *next++;
-    sequence[1] = *next++;
-    sequence[2] = *next++;
-    sequence[3] = *next++;
-    sequence[4] = *next++;
+    sequence[0] = *src++;
+    sequence[1] = *src++;
+    sequence[2] = *src++;
+    sequence[3] = *src++;
+    sequence[4] = *src++;
     if (MatchKeySequence(sequence, sequence[3], sequence[2], sequence[1], sequence[0]) != 0) {
         fn_80246CAC(silenceVolume);
         fn_8020C918(1);
