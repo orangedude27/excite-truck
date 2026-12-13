@@ -38,7 +38,7 @@ extern const char lbl_8032C414[];
 typedef struct CacheResource {
     unsigned char name[0x40];   // at 0x00: the name the entry is filed under
     unsigned char blocks[0x20]; // at 0x40: block list head and line parameters;
-                                //        initLineBlocks defaults them, fn_8013A598
+                                //        initLineBlocks defaults them, destroyNodeList
                                 //        frees the list with the resource
     float params[5];            // at 0x60: min_t, max_t, min_dist, curv_t and
                                 //        curv_dist; setDefaultLineParamsTail sets the
@@ -402,7 +402,7 @@ typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
 #pragma cplusplus off
 extern void fn_80128658(int);
 extern void fn_80128668(void *);
-extern void fn_8013A598(void *, int);
+extern void destroyNodeList(void *, int);
 extern unsigned char lineInfoCache[];
 
 // The resource cache: CACHE_ENTRY_MAX entries with the number in use right
@@ -466,7 +466,7 @@ typedef struct CacheTable {
                     volatile unsigned char *src;
                     if (((CacheResource *)obj)->buffer != 0) fn_80128658(((CacheResource *)obj)->buffer);
                     if (obj != 0) {
-                        fn_8013A598(&((CacheResource *)obj)->blocks, -1); // free the blocks, but not the list head
+                        destroyNodeList(&((CacheResource *)obj)->blocks, -1); // free the blocks, but not the list head
                         fn_80128668(obj);                                 // ... nor the resource itself, until now
                     }
                     n = CACHE_COUNT - 1;

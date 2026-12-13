@@ -119,10 +119,10 @@ f32 fn_80134B58(f32 *, f32);                     /* value set for this key, or t
 
 #pragma scheduling on
 void *initLineBlocks(void *arg0) {
-    u8 *base = (u8 *)lbl_8032C118;
-    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58((f32 *)(base + 0u), 1.0f);
-    *(f32 *)((u8 *)arg0 + 8) = fn_80134B58((f32 *)(base + 0x10), 1.0f);
-    *(f32 *)((u8 *)arg0 + 0x10) = fn_80134B58((f32 *)(base + 0x20), 1.0f);
+    f32 *base = (f32 *)lbl_8032C118;
+    *(f32 *)((u8 *)arg0 + 0xC) = fn_80134B58(base + 0, 1.0f);
+    *(f32 *)((u8 *)arg0 + 8) = fn_80134B58(base + 4, 1.0f);
+    *(f32 *)((u8 *)arg0 + 0x10) = fn_80134B58(base + 8, 1.0f);
     {
         f32 r4, w, v;
         r4 = fn_80134B58(&lbl_80559C60, 10.0f);
@@ -198,7 +198,7 @@ extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Contain
 
 /* Frees the AIException list whose head pointer is stored at *listHead (next at +0x24); when
    doDelete > 0 it also frees the head storage itself, i.e. the config the list head lives in. */
-void **fn_8013A598(void **listHead, s32 doDelete) {
+void **destroyNodeList(void **listHead, s32 doDelete) {
     if (listHead != 0) {
         while (*listHead != 0) {
             *listHead = *(void **)((u8 *)*listHead + 0x24);
