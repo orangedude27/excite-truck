@@ -206,7 +206,7 @@ void fn_802532BC(void *arg0) {
 }
 #pragma scheduling invalid_target
 /* Initializes a wheel buffer object: sets up base state, captures a timing value, and creates front/rear wheel buffers. */
-void *fn_8025343C(void *obj) {
+void *initCarWheelBufferObject(void *obj) {
     extern void fn_802532BC(void *);
     extern float getActiveTimeSeconds(void);
     extern int fn_801F0008(void);
@@ -1235,7 +1235,7 @@ loop_27:
     gCarStreamRecords[count] = record;
     gCarStreamRecordCount = count + 1;
     record = operatorNew(0x698, &lbl_8055C190);
-    if (record) record = fn_8025343C(record); /* the front/rear wheel buffers */
+    if (record) record = initCarWheelBufferObject(record); /* the front/rear wheel buffers */
     *(void **)(base + 8) = record;
     registerUICarModel(car);
 }
