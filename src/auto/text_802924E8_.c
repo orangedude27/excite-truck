@@ -20,7 +20,7 @@ extern char lbl_80349224[];
 extern unsigned char lbl_80349278[];
 extern float lbl_8056450C;
 extern void loadTerrainChunkModels(void*, int, int, int);
-extern void fn_80293EB0(void*);
+extern void releaseTerEffectModels(void*);
 extern unsigned char gChunkCache[];
 extern void fn_80292EA8(void *);
 extern void fn_80292EB4(void *);
@@ -1078,12 +1078,12 @@ void fn_802936C4(void *arg0)
 extern unsigned char lbl_80349278[];
 extern float lbl_8056450C;
 extern void loadTerrainChunkModels(void*, int, int, int);
-extern void fn_80293EB0(void*);
+extern void releaseTerEffectModels(void*);
 void *__dt__Q34nw4r2ef6EffectFv_80293A88(void *this, int shouldDelete) {
     /* Destructor for nw4r::ef::Effect: restore vtable, release owned resources, and optionally delete. */
     if (this) {
         *(void **)this = lbl_80349278;
-        fn_80293EB0(this);
+        releaseTerEffectModels(this);
         if (shouldDelete > 0) fn_80128668(this);
     }
     return this;
@@ -1232,7 +1232,7 @@ padding:
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_80293EB0(void* arg0) {
+void releaseTerEffectModels(void* arg0) {
     /* Releases every loaded model handle in the object's model table,
        setting each slot back to -1. */
     u8 *cursor = (u8*)arg0;
