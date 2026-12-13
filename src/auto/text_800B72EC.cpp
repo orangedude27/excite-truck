@@ -398,7 +398,7 @@ extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
 extern "C" s16 fn_800B7200(s32);
 extern "C" s16 fn_800B72B0(s32);
 extern "C" s32 fn_800B72E4(void);
-extern "C" void fn_800B7710(void *);
+extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void fn_800B0748(void);
 extern "C" void fn_800B78EC(void);
@@ -2581,7 +2581,7 @@ struct VFiPFDriverParams {
 #define VF_ERR_IN_USE      0x13 /* files or directories are still open */
 
 extern "C" s32 fn_800B94EC(s32, s32);
-extern "C" void fn_800B7710(void *);
+extern "C" void initVolumeLock(void *);
 extern "C" s32 openVolumeDevice(void *);
 #pragma push
 #pragma use_lmw_stmw off
@@ -2826,7 +2826,7 @@ extern "C" s32 fn_800B76E8(s8 drive) {
     return ((StatusFn)fn_800B73E4)();
 }
 
-extern "C" void fn_800B7710(void *state) {
+extern "C" void initVolumeLock(void *state) {
     /* Lazily initialize a counter/semaphore state block on first use. */
     extern s32 pfkCreateSemaphore(void *);
     struct Args { s32 a; s32 b; void *c; } args;
