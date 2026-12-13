@@ -1313,23 +1313,21 @@ void fn_802D007C(float arg0) {
     float temp_f0;
     float var_f3;
     unsigned char temp_r6;
-    volatile unsigned char scratch[4];
-    int color;
+    GXColor color;
 
     temp_f0 = 255.5f * arg0;
-    var_f3 = lbl_80564FA8;
+    var_f3 = 255.0f;
     var_f3 = (var_f3 < (float)(int)temp_f0) ? var_f3 : (float)(int)temp_f0;
     var_f3 = (var_f3 > lbl_80564F88) ? var_f3 : lbl_80564F88;
-    scratch[2] = 0xFF;
-    scratch[1] = 0xFF;
-    scratch[0] = 0xFF;
+    color.b = 0xFF;
+    color.g = 0xFF;
+    color.r = 0xFF;
     temp_r6 = (unsigned char)var_f3;
-    scratch[3] = temp_r6;
-    color = *(int *)scratch;
+    color.a = temp_r6;
     tev = (unsigned char *)&lbl_804C97D0;
     tev[8] = temp_r6;
     tev[0x5C] = 1;
-    ((void (*)(int, void *))GXSetTevColor)(1, &color);
+    ((void (*)(int, GXColor))GXSetTevColor)(1, color);
     gRenderRequest[0] = 1;
 }
 #pragma push
