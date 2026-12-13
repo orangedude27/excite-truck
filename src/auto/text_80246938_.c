@@ -1055,7 +1055,7 @@ void fn_80247AD0(void) {
     runDescriptorUiFlow(header.v, -999, -999, 1);
 }
 extern s32 countMandatoryChallengeGoals(void), getTutorialLevel(void), fn_80019714(void);
-extern s32 fn_8027DE68(s32);
+extern s32 checkPlayerGroupListValid(s32);
 extern s32 lbl_8055BEC0;
 extern unsigned char lbl_8055F270, lbl_8055F271;
 extern char lbl_803435A0[], lbl_802FA418[], lbl_8055BEC4, lbl_8055BEA0, lbl_8055BED0, lbl_8055BED8, lbl_8055BEE0, lbl_8055BEE8;
@@ -1071,9 +1071,9 @@ int fn_80247C18() {
  b = getTutorialLevel();
  { s32 d = b ^ a; s32 half = d >> 1; s32 masked = d & b; s32 diff = half - masked; if ((unsigned long)diff >> 31) {
    currentMenuIndex = 1;
-   if (fn_8027DE68(0)) {
+   if (checkPlayerGroupListValid(0)) {
      currentMenuIndex = 2;
-     if (fn_8027DE68(1)) currentMenuIndex = 3;
+     if (checkPlayerGroupListValid(1)) currentMenuIndex = 3;
    }
  }
  }
@@ -1083,7 +1083,7 @@ int fn_80247C18() {
  table = lbl_802FA3B4 + currentMenuIndex * 3;
  frame.zero = 0; frame.count = 0; frame.title = (s32)lbl_803435A0;
  frame.entries = frame.data; frame.capacity = 10;
- b = fn_8027DE68(2); flag = 0;
+ b = checkPlayerGroupListValid(2); flag = 0;
  missing = (b == 0); if (missing && currentMenuIndex >= 2) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 11; entry->enabled = flag;
  flag = 0; if (missing && currentMenuIndex >= 3) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 12; entry->enabled = flag;
  entry = &frame.entries[frame.count++]; entry->id = 13; entry->enabled = (int)b;

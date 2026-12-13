@@ -6,7 +6,7 @@ void *getUnlockableEntry(s32);
 s32 getUnlockableCount(void);
 s32 getUnlockableValue(s32);
 s32 isUnlockableWithinLimits(s32);
-s32 fn_8027DE68(s32);
+s32 checkPlayerGroupListValid(s32);
 void getLocalizedText(void *);
 void releaseValueFile(s32);
 s32 isUnlockableAllowed(const char *, s32);
@@ -312,7 +312,7 @@ s32 isQuitOrResetRequested(void) {
         shouldExit = 1;
     } else {
         shouldExit = 0;
-        if (((volatile s32)isResetPending() != 0) || (fn_8027DE68(2) != 0)) {
+        if (((volatile s32)isResetPending() != 0) || (checkPlayerGroupListValid(2) != 0)) {
             shouldExit = 1;
         }
     }

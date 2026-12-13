@@ -65,7 +65,7 @@ extern int isQuitOrResetRequested(void);
 extern int getCareerCompletedChassisCount(void);
 extern int stricmp(const char *, const char *);
 extern char lbl_8055C794[8];
-void fn_8027DE68(void);
+void checkPlayerGroupListValid(void);
 extern void *constructChassisList(int);
 extern void isCurrentPlayerGroupListValid(void);
 #pragma scheduling invalid_target
@@ -599,7 +599,7 @@ extern "C" void *createRecordCollection(int arg0)
   }
   limit = getMaxExcitePoints();
   filtered = 0;
-  if ((flagA == 0) && (((int (*)(int)) fn_8027DE68)(0) == 0))
+  if ((flagA == 0) && (((int (*)(int)) checkPlayerGroupListValid)(0) == 0))
   {
     filtered = 1;
   }
@@ -686,7 +686,7 @@ extern "C" void *createRecordCollection(int arg0)
     }
 }
 
-void fn_8027DE68(void) {
+void checkPlayerGroupListValid(void) {
     /* Alias that forwards to isCurrentPlayerGroupListValid: validates every entry of the current
      * player's primary group list (the group index is passed through in r3). */
     isCurrentPlayerGroupListValid();
@@ -978,7 +978,7 @@ int __repair_phase_bab1;
       getCurrentIdentSlot();
       ((void (*)(int, int)) setIdentSlotName)(((int (*)(void)) getIdentSlotName)(), 0);
       ((void (*)(int, int)) initLeagueEntry)(((int (*)(void)) getInputNibble)(), 0);
-      fn_8001FD4C(((int (*)(int)) fn_8027DE68)(0) == 0);
+      fn_8001FD4C(((int (*)(int)) checkPlayerGroupListValid)(0) == 0);
       t0 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) list))) + 0x10))))(list, idx14);
       if (((int (*)(void *)) (*((void **) (((char *) (*((void **) t0))) + 0x20))))(t0) != 0)
       {
