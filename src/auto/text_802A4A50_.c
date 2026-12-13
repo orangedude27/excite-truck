@@ -892,7 +892,7 @@ extern s32 fn_801E8758(s32);
 extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void fn_802A6470(void *, f32 *, f32 *, f32);
 extern void fn_802A6838(void *);
-extern void fn_802A6408(void *);
+extern void randomizeWeatherParticleOffsets(void *);
 extern void generateParticlePoints(void *);
 #pragma scheduling invalid_target
 void fn_802A5CA4(void *arg0)
@@ -986,7 +986,7 @@ void fn_802A5CA4(void *arg0)
     PSVECCrossProduct((f32 *) (&w.matrix[6]), obj->axis, w.cross);
     fn_802A6470(obj, m, w.transformed, PSVECDotProduct((f32 *) (&w.matrix[3]), w.cross));
     fn_802A6838(obj);
-    fn_802A6408(obj);
+    randomizeWeatherParticleOffsets(obj);
   }
   else
   {
@@ -1126,7 +1126,7 @@ extern f32 lbl_80564894, lbl_80564898;
 f32 fn_802A4AD4(void);
 f32 randFloatBetween(f32, f32);
 extern f32 lbl_805648A4, lbl_805648A8;
-void fn_802A6408(void *self) {
+void randomizeWeatherParticleOffsets(void *self) {
     /* If fn_802A4AD4 returns non-zero, randomize this object's X/Z offsets (+0x14, +0x18) in [lbl_805648A4, lbl_805648A8]. */
     f32 value = ((f32 (*)(void))fn_802A4AD4)();
     f32 abs = (f32)__fabs((double)value);
