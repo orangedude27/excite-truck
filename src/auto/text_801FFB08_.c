@@ -9,7 +9,7 @@ extern float dotProduct3(float, float, float, float, float, float);
 extern int findMRJTItemValue();
 extern int Abend_Log(const char *, ...);
 extern int gDrivmodName;
-extern char lbl_8033B938[];
+extern char gDrivmodMessages[];
 extern char gEmptyHelper[];
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -59,7 +59,7 @@ static inline void xformv(float *v, float *m, float *out) {
 char *getDrivmodHelper(int arg0, int helperId) {
     char *helperEntry;
     if (findMRJTItemValue(arg0, helperId, &helperEntry) == 0) {
-        Abend_Log(lbl_8033B938, helperId, gDrivmodName);
+        Abend_Log(gDrivmodMessages, helperId, gDrivmodName);
         return gEmptyHelper;
     }
     return helperEntry + 0x24;
@@ -109,7 +109,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
   float a;
   float b;
   float c;
-  char *base = lbl_8033B938;
+  char *base = gDrivmodMessages;
   gDrivmodName = arg0;
   if (fn_801E320C(arg1, &lbl_8055B3E0) == 0)
   {
@@ -260,7 +260,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     int *tc;
     float *o;
     char *p;
-    char *base = lbl_8033B938;
+    char *base = gDrivmodMessages;
     int i;
     int h;
 
