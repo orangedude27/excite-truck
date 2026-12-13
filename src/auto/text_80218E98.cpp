@@ -2027,15 +2027,18 @@ extern "C" void updateIntValueStep(void *arg0) {
 }
 #pragma scheduling on
 #pragma pop
-/* Initializes this widget with a base image widget, sets its vtable, and stores the range and output pointers. */
-extern "C" void *constructArrowButtonWidget(void *widget, s32 x, s32 y, s32 outputPtr, s32 rangeMin, s32 resourceId) {
+/* Constructs a small arrow button beside a panel's label: builds the animated arrow
+   image at (x, y) from imageId, installs the arrow-button vtable, and remembers the
+   direction the arrow steps in (+0x254: -1 back, +1 forward) and the panel's label
+   text (+0x258). */
+extern "C" void *constructArrowButtonWidget(void *widget, s32 x, s32 y, s32 label, s32 step, s32 imageId) {
     void *vtable;
 
-    constructAnimatedImageWidget(widget, x, y, resourceId, rangeMin);
+    constructAnimatedImageWidget(widget, x, y, imageId, step);
     vtable = lbl_8033F548;
-    *(s32 *)((u8 *)widget + 0x254) = rangeMin;
+    *(s32 *)((u8 *)widget + 0x254) = step;
     *(void **)widget = vtable;
-    *(s32 *)((u8 *)widget + 0x258) = outputPtr;
+    *(s32 *)((u8 *)widget + 0x258) = label;
     return widget;
 }
 #pragma dont_inline reset
@@ -6692,12 +6695,9 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
         }
     }
 
-    struct ScreenSize {
-        f32 w;
-        f32 h;
-    };
     i = *self->selPtr;
-    ScreenSize ss = { (f32)screenWidthPx, (f32)screenHeightPx };
+    f32 sw = (f32)(*(volatile s32 *)&screenWidthPx);
+    f32 sh = (f32)(*(volatile s32 *)&screenHeightPx);
     f32 left = selX - self->widths[i] / 2.0f - self->padX / 2.0f + 4.0f;
     f32 boxH = self->scale * (f32)fontGlyphHeight((void *)self->font) + 2.0f;
     f32 boxW = self->padX + self->widths[i];
