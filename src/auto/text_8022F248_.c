@@ -111,7 +111,7 @@ void initBackgroundQuad(void) {
  * loop and the loop's test variable is cleared in the body, so only the first
  * node is deallocated and the head is left on the node after it.
  * (Proposed name: DeallocateRemainingBackgrounds) */
-void deallocateRemainingBackgrounds(void) {
+/* Shutdown check: if the background-quad list still holds nodes, log the leak and free the first one (a quirk of the original loop). */ void deallocateRemainingBackgrounds(void) {
     QuadNode *remaining;
     QuadNode *node;
     if (fn_80230020() != 0) {
