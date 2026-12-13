@@ -88,7 +88,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void* destroyEffectDrawObject(void*, int);
   extern "C" void* destroyEffectSystem(void*, int);
   extern "C" void* fn_8029BD54(void*, int);
-  extern "C" void* fn_8029B9A4(void*, int);
+  extern "C" void* destroyBackfireMan(void*, int);
   extern "C" void* __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void*, int);
   extern "C" void fn_80128668(void*);
   extern "C" float readFrameTime(void);
@@ -282,7 +282,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gEffectDraw) { destroyEffectDrawObject(gEffectDraw, 1); gEffectDraw = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
-    fn_8029B9A4(gBackfireMan, 1); gBackfireMan = 0;
+    destroyBackfireMan(gBackfireMan, 1); gBackfireMan = 0;
     destroyEffectSystem(gEffectSystem, 1); gEffectSystem = 0;
 }
 
@@ -2462,7 +2462,7 @@ extern "C" int Event_RegisterHandler(void*, int);
 /* Destroy the BackfireMan object: unregister the per-frame backfire callback,
    delete the owned ExhaustTorchMan at offset 0, then free this object when the
    deleting-destructor flag is set. */
-void* fn_8029B9A4(void* this_, int deletingFlag) {
+void* destroyBackfireMan(void* this_, int deletingFlag) {
     if (this_ != 0) {
         EventUnInstallHandler((void*)fn_8029BFF8);
         ((void (*)(void*, int))__dt__Q210JASDrumSet5TPercFv_8029AE88)(*(void**)this_, 1);
