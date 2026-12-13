@@ -147,7 +147,7 @@ struct ContestEntry {
 
 
 
-extern void fn_8001C4D4(void);
+extern void statLockHookBase(void);
 // Reset words 0-3, 5 and 6 of the seven-word array in *values to -2 ("unset");
 // word 4 is deliberately left untouched.
 void fn_8001B9D4(void *values) {
@@ -675,7 +675,7 @@ done:
     return (s32)entry;
 }
 #pragma pop
-void fn_8001C4D4(void) {
+void statLockHookBase(void) {
     /* No-op lock/unlock hook at the base of the statistics code's lock-hook
      * chain (statLockHook -> statLockHookMiddle -> here); locking is compiled out of
      * this build, so it simply returns. */
@@ -683,8 +683,8 @@ void fn_8001C4D4(void) {
 
 void statLockHookMiddle(void) {
     /* Middle link of the statistics lock-hook chain (statLockHook -> here ->
-     * fn_8001C4D4): forwards to the no-op base hook; locking is compiled out. */
-    fn_8001C4D4();
+     * statLockHookBase): forwards to the no-op base hook; locking is compiled out. */
+    statLockHookBase();
     __builtin_unreachable();
 }
 
