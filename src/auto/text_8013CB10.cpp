@@ -2936,7 +2936,7 @@ extern "C" s32 suddenDeathAdjustLevel(void *, f32);
 extern "C" s32 fn_801420D4(void *);
 extern "C" void fn_80142104(void *);
 extern "C" ZoneState28 fn_80142118(ZoneState28);
-extern "C" s32 fn_80142154(void *);
+extern "C" s32 advanceToNextZone(void *);
 extern "C" void fn_80142650(void *);
 extern "C" s32 fn_801427DC(void *, s32);
 extern "C" s32 getTimeBonusScore(void *, void *);
@@ -3040,7 +3040,7 @@ extern "C" void fn_80141574(char *arg0) {
                                     s32 base = *(s32 *)(fn_801421C0(self) + 4);
                                     void *cur = *(void **)(e + 0x104);
                                     s32 n = (s32)((u8 *)cur - (u8 *)base) / 36;
-                                    flag = fn_80142154(self) == 0;
+                                    flag = advanceToNextZone(self) == 0;
                                     if (*(s32 *)(e + 0x100) == *(s32 *)(cfg + 4)) {
                                         s32 fc = *(s32 *)(e + 0xFC);
                                         *(s32 *)(e + 0xFC) = fc + 1;
@@ -3415,7 +3415,7 @@ extern "C" ZoneState28 fn_80142118(ZoneState28 state) {
     return state;
 }
 
-extern "C" s32 fn_80142154(void *arg0) {
+extern "C" s32 advanceToNextZone(void *arg0) {
     s32 result = 0;
     /* Advance to the next zone/item group if one remains: bump the current index, refresh its timer
        and cached value, and report success. */
@@ -3429,7 +3429,7 @@ extern "C" s32 fn_80142154(void *arg0) {
 }
 #pragma dont_inline off
 /* Return a pointer to the current 0x14-byte entry in the active group's table,
- * selected by the manager's current index (see fn_80142154 for advancing it). */
+ * selected by the manager's current index (see advanceToNextZone for advancing it). */
 extern "C" u8 *fn_801421C0(u8 *state) {
     s32 index = *(s32 *)(state + 0x68);
     u8 *group = *(u8 **)(state + 0x64);
