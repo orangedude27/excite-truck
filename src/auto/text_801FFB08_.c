@@ -56,7 +56,7 @@ static inline void xformv(float *v, float *m, float *out) {
 /* Look up a drivmod helper entry and return a pointer to its data, or a fallback buffer on failure. */
 #pragma push
 #pragma dont_inline on
-char *fn_801FFB08(int arg0, int helperId) {
+char *getDrivmodHelper(int arg0, int helperId) {
     char *helperEntry;
     if (findMRJTItemValue(arg0, helperId, &helperEntry) == 0) {
         Abend_Log(lbl_8033B938, helperId, lbl_8055ECA8);
@@ -277,13 +277,13 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     ((int *)o)[2] = mrModelCreateFromPath(base + 0x4C, 0, 0);
     ((int *)o)[3] = fn_801E592C();
 
-    v60 = *(struct Vec3 *)fn_801FFB08(arg1, (int)(base + 0x84));
+    v60 = *(struct Vec3 *)getDrivmodHelper(arg1, (int)(base + 0x84));
     fn_801E3488((float *)&v54, ((int *)o)[8]);
     v48.x = v54.x / 2.0f + v60.x / 2.0f;
     v48.z = v54.z / 2.0f + v60.z / 2.0f;
     v48.y = v54.y / 2.0f + v60.y / 2.0f - 0.2032f;
 
-    v3C = *(struct Vec3 *)fn_801FFB08(arg1, (int)(base + 0x90));
+    v3C = *(struct Vec3 *)getDrivmodHelper(arg1, (int)(base + 0x90));
     fn_801E3488((float *)&v30, ((int *)o)[9]);
     sp8.Q.x = v30.x / 2.0f + v3C.x / 2.0f;
     sp8.Q.z = v30.z / 2.0f + v3C.z / 2.0f;
