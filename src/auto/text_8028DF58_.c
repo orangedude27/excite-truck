@@ -67,7 +67,7 @@ typedef struct EfEffect {
 /* One of the nine emitter lists the effect sorter keeps at gPrimaryEmitterList
  * (0x104 bytes each): up to 64 emitter pointers with the number held at
  * +0x100.  appendToList appends an emitter, fn_8028ED74 empties the list and
- * fn_8028EDA8 drops one by identity. */
+ * removeParticleSystemFromBucket drops one by identity. */
 typedef struct EfList {
     void *item[64]; /* at 0x00 */
     int count;      /* at 0x100 */
@@ -374,10 +374,10 @@ extern int fn_8028F858(int, int);
 #pragma push
 #pragma small_data off
 void destroyEffect(int arg0) {
-    /* Remove arg0 from the list at gCreatedEffectList (fn_8028EDA8); if found, also remove it
+    /* Remove arg0 from the list at gCreatedEffectList (removeParticleSystemFromBucket); if found, also remove it
      * from lbl_804B34B0_arr and destroy it via fn_8028F858(arg0, 1). */
-    if (fn_8028EDA8(&gCreatedEffectList[0], arg0) != 0) {
-        fn_8028EDA8((unsigned int *)lbl_804B34B0_arr, arg0);
+    if (removeParticleSystemFromBucket(&gCreatedEffectList[0], arg0) != 0) {
+        removeParticleSystemFromBucket((unsigned int *)lbl_804B34B0_arr, arg0);
         fn_8028F858(arg0, 1);
     }
 }
@@ -640,7 +640,7 @@ extern char lbl_80348F4C[];
   #pragma scheduling invalid_target
   #pragma scheduling on
 /* Remove the given emitter from the list by clearing its slot; warn and return 0 if not found. */
-int fn_8028EDA8(unsigned int *list, unsigned int emitter) {
+int removeParticleSystemFromBucket(unsigned int *list, unsigned int emitter) {
     unsigned int *entry = list;
     int count = *(int *)((char *)list + 0x100);
     int index = 0;
