@@ -478,7 +478,7 @@ void setAudioHooksEnabled(unsigned char enabled) {
 }
 
 extern int fn_8016212C(void), fn_80265D64(void), fn_80265D6C(void), fn_80265D50(void);
-extern int fn_80265D54(int), fn_80176734(void), fn_801CB3F8(void), fn_8001EFB8(void);
+extern int fn_80265D54(int), fn_80176734(void), refreshAllParticipantFlags(void), fn_8001EFB8(void);
 extern int Abend_Log(void *);
 extern void setAudioHooksEnabled(unsigned char);
 extern void setActiveGameState(int);
@@ -517,7 +517,7 @@ extern char lbl_802FBF80[];
             if (MpClientWantsRestart() == 0) fn_80176734();
             else if (MpClientIsRunning() != 0) fn_80265D54(2);
             else ((int (*)(char *, ...))Abend_Log)(kIgnoreRestartMsg);
-            fn_801CB3F8();
+            refreshAllParticipantFlags();
             fn_8001EFB8();
             break;
         case MENU_STOP:

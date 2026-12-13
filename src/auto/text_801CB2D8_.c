@@ -105,7 +105,7 @@ void fn_801CE698(void);
 void fn_801CE670(Struct_801CE670*, s32, s32);
 void fn_801CE6A4(Struct_801CE670*, s32, s32);
 void fn_801CE6D0(Struct_801CE670*, s32, s32);
-extern void fn_801CB3F8(void);
+extern void refreshAllParticipantFlags(void);
 extern void fn_801CC470(void);
 extern void resetAwardHandler(void);
 void fn_801CB2D8(void) {
@@ -115,7 +115,7 @@ void fn_801CB2D8(void) {
         case 0:
             lbl_8055E880 = 1;
             fn_801CC470();
-            fn_801CB3F8();
+            refreshAllParticipantFlags();
             break;
         default:
             break;
@@ -128,7 +128,7 @@ void fn_801CB320(void) {
        and refresh the flags of every active participant. */
     if (isBootOption400Set() || isChallengeTaskActive()) return;
     resetAwardHandler();
-    fn_801CB3F8();
+    refreshAllParticipantFlags();
 }
 
 void fn_801CB360(int participantIndex) {
@@ -161,7 +161,7 @@ done:
     return;
 }
 
-void fn_801CB3F8(void) {
+void refreshAllParticipantFlags(void) {
     /* Refresh per-participant flags by iterating all active participants,
        unless the relevant global pause/block flag or another guard is set. */
     int participantCount, participantIndex;
