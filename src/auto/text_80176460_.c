@@ -48,7 +48,7 @@ extern f32 animLerpFraction;
 extern f32 lbl_80561B1C;
 extern s32 lbl_8055E3C0;
 void fn_8013A208(void);
-extern s32 lbl_8055E3CC;
+extern s32 physicsDebugStreamOffset;
 extern u32 lbl_8055E3F8;
 extern s32 sPhysicsDebugStream;
 extern s32 sPhysicsState;
@@ -222,7 +222,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   }
   lbl_8055E3E4 = 1;
   lbl_8055A3A0 = lbl_80561B1C;
-  lbl_8055E3CC = zero;
+  physicsDebugStreamOffset = zero;
   lbl_8055E3DC = MemStream_create(0x10000);
   sPhysicsDebugStream = MemStreamPtr_create();
   MemStreamPtr_rewind();
@@ -397,11 +397,11 @@ void startDspIfIdle(void) {
 
 /* Record current stream offset, write chunk bytes, then advance the offset by the chunk's padded size. */
 void fn_80176948(void *chunk, s32 *outOffset) {
-    s32 offset = lbl_8055E3CC;
+    s32 offset = physicsDebugStreamOffset;
     *outOffset = offset;
     MemStreamPtr_writeWord(sPhysicsDebugStream, offset);
     MemStreamPtr_write(sPhysicsDebugStream, chunk, *(s32 *)((char *)chunk + 4));
-    lbl_8055E3CC += fn_80179658(*(s32 *)chunk);
+    physicsDebugStreamOffset += fn_80179658(*(s32 *)chunk);
 }
 
 s32 fn_801769A8(void);

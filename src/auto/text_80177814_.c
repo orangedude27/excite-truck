@@ -1051,7 +1051,7 @@ void fn_80178DD0(void) {
 }
 
 extern char sMessagePool[];
-extern int lbl_8055E3CC;
+extern int physicsDebugStreamOffset;
 extern int lbl_8055E418;
 extern int lbl_8055E420;
 extern int lbl_8055E428;
@@ -1248,7 +1248,7 @@ void fn_80178DD4(int arg0)
   raceCarCount = value;
   activeRacerCount = (void *) value;
   Camera_Init();
-  gameStateBlock = fn_801284E8(table + 0x23C, lbl_8055E3CC + 0x2EE8);
+  gameStateBlock = fn_801284E8(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
   fn_801AD5EC();
   PumpSystemTasks();
   fn_801B2320();
