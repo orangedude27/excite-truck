@@ -7,7 +7,7 @@ static inline void Vec801BD_Copy(Vec801BD *dst, const Vec801BD *src) {
     dst->x = x; dst->y = y; dst->z = z;
 }
 typedef struct { float x, y, z, w; } V4_801BDA74;
-extern float lbl_80562844;
+extern float massPosBound;
 __declspec(section ".sdata") extern char csListTag[];
 __declspec(section ".sdata") extern char ccListTag[];
 __declspec(section ".sdata") extern char cxListTag[];
@@ -25,9 +25,9 @@ int isMassPositionValid(float *arg0) {
     /* Return 1 if all three components are within the finite bounds
        [-100000, 100000], else 0. */
     int result = 0;
-    if (arg0[0] >= lbl_80562844 && arg0[0] <= lbl_80562848 &&
-        arg0[1] >= lbl_80562844 && arg0[1] <= lbl_80562848 &&
-        arg0[2] >= lbl_80562844 && arg0[2] <= lbl_80562848) {
+    if (arg0[0] >= massPosBound && arg0[0] <= lbl_80562848 &&
+        arg0[1] >= massPosBound && arg0[1] <= lbl_80562848 &&
+        arg0[2] >= massPosBound && arg0[2] <= lbl_80562848) {
         result = 1;
     }
     return result;
