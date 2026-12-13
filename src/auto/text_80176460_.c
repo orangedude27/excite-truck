@@ -396,7 +396,7 @@ void startDspIfIdle(void) {
 }
 
 /* Record current stream offset, write chunk bytes, then advance the offset by the chunk's padded size. */
-void writePhysicsDebugChunk(void *chunk, s32 *outOffset) {
+/* Appends one debug record: writes the current stream offset word, then the chunk's bytes, and advances the offset by the chunk type's padded data size. */ void writePhysicsDebugChunk(void *chunk, s32 *outOffset) {
     s32 offset = physicsDebugStreamOffset;
     *outOffset = offset;
     MemStreamPtr_writeWord(sPhysicsDebugStream, offset);
