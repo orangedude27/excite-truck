@@ -1883,7 +1883,7 @@ extern "C" void fn_802149FC(s32 fileName) {
 #pragma pop
 
 #pragma scheduling invalid_target
-extern "C" s32 fn_80214A38(s32 groupId) {
+extern "C" s32 UIIsGroupVisible(s32 groupId) {
     /* Return whether the given UI group is visible in the active window, or 0 if there is none. */
     s32 isVisible = 0;
     s32 window = fn_802168E4();

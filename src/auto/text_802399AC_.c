@@ -15,7 +15,7 @@ extern char lbl_80340B58[];
 #pragma pop
 extern s32 fn_8027B9EC(s32);
 extern s32 setActiveWindowMenuIndex(void *);
-extern s32 fn_80214A38(s32);
+extern s32 UIIsGroupVisible(s32);
 extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
@@ -80,7 +80,7 @@ void fn_80239A94(void) {
 }
 
 extern s32 setActiveWindowMenuIndex(void *);
-extern s32 fn_80214A38(s32);
+extern s32 UIIsGroupVisible(s32);
 extern s32 hideActiveWindowGroup(s32);
 extern s32 showActiveWindowGroup(s32);
 extern s32 getLocalizedText(void *);
@@ -1345,8 +1345,8 @@ s32 fn_802399DC(s32 arg0) {
     s32 result;
     s32 bodyMsg;
 
-    flag1E = fn_80214A38(0x1e);
-    flag1D = fn_80214A38(0x1d);
+    flag1E = UIIsGroupVisible(0x1e);
+    flag1D = UIIsGroupVisible(0x1d);
     if (flag1E) {
         hideActiveWindowGroup(0x1e);
     }
