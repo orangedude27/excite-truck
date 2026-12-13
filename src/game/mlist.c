@@ -121,7 +121,7 @@ struct MListEntry {
     virtual int getSortKey();
 };
 
-/* qsort comparator for the draw-entry pointers in the array at mlist+0x90: orders the entries by their virtual sort key. */ extern "C" int MlistCompareDrawEntries(void *** __restrict itemA, void *** __restrict itemB) {
+/* qsort comparator for the draw-entry pointers in the array at mlist+0x90: orders the entries by their virtual sort key. */ /* qsort comparator for the draw-entry pointers in the array at mlist+0x90: orders the entries by their virtual sort key. */ extern "C" int MlistCompareDrawEntries(void *** __restrict itemA, void *** __restrict itemB) {
     MListEntry *entryA = (MListEntry *)*itemA;
     MListEntry *entryB = (MListEntry *)*itemB;
     return entryA->getSortKey() - entryB->getSortKey();
