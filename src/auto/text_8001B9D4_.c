@@ -205,9 +205,9 @@ void fn_8001BA70(void) {
 }
 
 void lookupStatTypeById(void) {
-    /* Tail-call the stat-type lookup: fn_8001C960 scans the stat-type table for
+    /* Tail-call the stat-type lookup: getStatFromIndex scans the stat-type table for
      * the entry whose id low byte matches the incoming index and returns its code. */
-#define lookupStatType fn_8001C960
+#define lookupStatType getStatFromIndex
     lookupStatType();
 #undef lookupStatType
 }
@@ -874,7 +874,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 extern const char lbl_802FD9E8[];
 /* Look up a record/stat entry by index in gStatTypeTable (3-word entries, id in low byte), returning the entry's first word or 0 and reporting invalid indices. */
-int fn_8001C960(u32 index) {
+int getStatFromIndex(u32 index) {
     volatile s32 *entry;
     s32 entryId;
 
