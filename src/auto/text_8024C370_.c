@@ -667,11 +667,11 @@ void fn_8024CFB4(void) {
 extern double lbl_80563938;
 int fontGlyphHeight(int);
 #pragma scheduling invalid_target
-void updateMessageWidgetScale(void *arg0) {
+/* Set the widget's horizontal text scale to its box height divided by its font's glyph height. */ void updateMessageWidgetScale(void *widget) {
     /* Computes and stores a scale ratio at +0x40 from the count at +0x10 and the size from the object at +0x34. */
-    int denominator = fontGlyphHeight(*(int *)((char *)arg0 + 0x34));
-    int numerator = *(int *)((char *)arg0 + 0x10);
-    *(float *)((char *)arg0 + 0x40) = (float)numerator / (float)denominator;
+    int glyphHeight = fontGlyphHeight(*(int *)((char *)widget + 0x34));
+    int height = *(int *)((char *)widget + 0x10);
+    *(float *)((char *)widget + 0x40) = (float)height / (float)glyphHeight;
 }
 #pragma scheduling on
 /* One on-screen message widget, drawn by drawMessageWidget.
