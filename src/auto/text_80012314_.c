@@ -8,7 +8,7 @@ extern s32 sHudColorGray;
 extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack50;
 extern s32 sHudColorBlack64;
-extern s32 lbl_80351738[0x54];
+extern s32 sArtSetHolderObject[0x54];
 extern void fn_80012384(void);
 extern s32 lbl_8035172C[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -22,8 +22,8 @@ void fn_80012314(void) {
     sHudColorGray = 0xFFA70000 - 0x4C4D;
     sHudColorBlack50 = 0x7F000000;
     sHudColorBlack64 = 0x64000000;
-    lbl_80351738[0x14] = 0;
-    __register_global_object(&lbl_80351738[0], &fn_80012384, &lbl_8035172C[0]);
+    sArtSetHolderObject[0x14] = 0;
+    __register_global_object(&sArtSetHolderObject[0], &fn_80012384, &lbl_8035172C[0]);
 }
 #pragma scheduling on
 

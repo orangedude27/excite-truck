@@ -103,7 +103,7 @@ extern UnkF22C *lbl_8055D4B8; /* Sound for "321high.sfx" ("GO!") */
   extern void releaseFontBlock();
   extern char gBigTextTextureName[];
 extern s32 loadFontTexture(s32);
-extern s32 lbl_80351738[0x54];
+extern s32 sArtSetHolderObject[0x54];
 extern s32 dashFont;
 extern char lbl_802FC518[];
 extern s32 lbl_80558AA4;
@@ -528,52 +528,52 @@ u32 __repair_phase_id;
     if (count > 1) {
         id = lbl_80558AA0;
         handle = ArtSetGet(id);
-        lbl_80351738[0x14] = handle;
+        sArtSetHolderObject[0x14] = handle;
         if (handle == 0) {
             Abend_Log(lbl_802FC5CC, id);
         } else if (countArtSetEntries(handle) < 4) {
             Abend_Log(lbl_802FC590, id);
-            releaseArtSet(lbl_80351738[0x14]);
+            releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
-            lbl_80351738[0x15] = 0x66000000;
-            handle = countArtSetEntries(lbl_80351738[0x14]);
+            sArtSetHolderObject[0x15] = 0x66000000;
+            handle = countArtSetEntries(sArtSetHolderObject[0x14]);
             n = 8;
             if (handle < 8) n = handle;
-            p = (u8 *)lbl_80351738 + n * 8;
+            p = (u8 *)sArtSetHolderObject + n * 8;
             while (p -= 8, n-- > 0) {
-                *(f32 *)(p + 0x10) = getPictureWidth(lbl_80351738[0x14], n);
-                *(f32 *)(p + 0x14) = getPictureHeight(lbl_80351738[0x14], n);
+                *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
+                *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
             }
             c = lbl_805602E8;
-            ((f32 *)lbl_80351738)[0] = c;
-            ((f32 *)lbl_80351738)[1] = c;
-            ((f32 *)lbl_80351738)[3] = c;
-            ((f32 *)lbl_80351738)[2] = c;
+            ((f32 *)sArtSetHolderObject)[0] = c;
+            ((f32 *)sArtSetHolderObject)[1] = c;
+            ((f32 *)sArtSetHolderObject)[3] = c;
+            ((f32 *)sArtSetHolderObject)[2] = c;
         }
     } else {
         __repair_phase_id = lbl_80558A9C;
         handle = ArtSetGet(__repair_phase_id);
-        lbl_80351738[0x14] = handle;
+        sArtSetHolderObject[0x14] = handle;
         if (handle == 0) {
             Abend_Log(lbl_802FC5CC, __repair_phase_id);
         } else if (countArtSetEntries(handle) < 4) {
             Abend_Log(lbl_802FC590, __repair_phase_id);
-            releaseArtSet(lbl_80351738[0x14]);
+            releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
-            lbl_80351738[0x15] = 0x66000000;
-            handle = countArtSetEntries(lbl_80351738[0x14]);
+            sArtSetHolderObject[0x15] = 0x66000000;
+            handle = countArtSetEntries(sArtSetHolderObject[0x14]);
             n = 8;
             if (handle < 8) n = handle;
-            p = (u8 *)lbl_80351738 + n * 8;
+            p = (u8 *)sArtSetHolderObject + n * 8;
             while (p -= 8, n-- > 0) {
-                *(f32 *)(p + 0x10) = getPictureWidth(lbl_80351738[0x14], n);
-                *(f32 *)(p + 0x14) = getPictureHeight(lbl_80351738[0x14], n);
+                *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
+                *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
             }
             c = lbl_805602EC;
-            ((f32 *)lbl_80351738)[0] = c;
-            ((f32 *)lbl_80351738)[1] = c;
-            ((f32 *)lbl_80351738)[3] = c;
-            ((f32 *)lbl_80351738)[2] = c;
+            ((f32 *)sArtSetHolderObject)[0] = c;
+            ((f32 *)sArtSetHolderObject)[1] = c;
+            ((f32 *)sArtSetHolderObject)[3] = c;
+            ((f32 *)sArtSetHolderObject)[2] = c;
         }
     }
     if (count > 2) {
@@ -605,12 +605,12 @@ extern "C" void shutdownUiModule(void) {
      * font texture, destroy the save-data object, then shut down the UI submodules
      * (cached art sets, interlude banner, arrow model, sound handles, 3-2-1
      * countdown and the UI frame art). */
-    artSetHandle = lbl_80351738[0x14];
+    artSetHandle = sArtSetHolderObject[0x14];
     if (artSetHandle != 0) {
         ((void (*)(s32))releaseArtSet)(artSetHandle);
     }
-    lbl_80351738[0x14] = 0;
-    releaseFontBlock(dashFont, lbl_80351738);
+    sArtSetHolderObject[0x14] = 0;
+    releaseFontBlock(dashFont, sArtSetHolderObject);
     dashFont = 0;
     if (saveDataObject != 0) {
         if (saveDataObject != 0) {
