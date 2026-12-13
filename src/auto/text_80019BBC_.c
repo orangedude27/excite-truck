@@ -849,7 +849,7 @@ void drawTrackMarkerPath(int arg0, float farg0) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int drawTrackMarkers(float arg0) {
+/* Draw every registered track marker: walk the scene callback's marker list with invoke(i) until it returns 0, drawing each path with drawTrackMarkerPath(id, markerWidth). */ extern "C" int drawTrackMarkers(float markerWidth) {
     class Callback {
     public:
         virtual void f0();
@@ -858,7 +858,7 @@ extern "C" int drawTrackMarkers(float arg0) {
     int i = 0;
     int result;
     while ((result = ((Callback *)getSceneCallbackSingleton())->invoke(i)) != 0) {
-        drawTrackMarkerPath(result, arg0);
+        drawTrackMarkerPath(result, markerWidth);
         i++;
     }
     return result;
