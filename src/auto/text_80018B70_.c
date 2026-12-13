@@ -1,6 +1,6 @@
 #include <types.h>
 
-s32 fn_80019430(void);
+s32 isResetPending(void);
 s32 CheckCarUnlockStatus(void);
 void *getUnlockableEntry(s32);
 s32 getUnlockableCount(void);
@@ -257,7 +257,7 @@ void fn_80018FA8(s32 itemName) {
 }
 
 #pragma dont_inline on
-s32 fn_80019430(void) {
+s32 isResetPending(void) {
     /* Stubbed reset check: always reports "no pending reset", so the exit/busy
      * tests that call it (fn_80019604, isUnlockSubsystemBusy) never trigger on it here. */
     return 0;
@@ -312,7 +312,7 @@ s32 fn_80019604(void) {
         shouldExit = 1;
     } else {
         shouldExit = 0;
-        if (((volatile s32)fn_80019430() != 0) || (fn_8027DE68(2) != 0)) {
+        if (((volatile s32)isResetPending() != 0) || (fn_8027DE68(2) != 0)) {
             shouldExit = 1;
         }
     }
@@ -539,7 +539,7 @@ s32 isUnlockSubsystemBusy(void) {
         result = 1;
     } else {
         result = 0;
-        if ((fn_80019430() != 0) || (isCarUnlockPending() != 0) || (fn_80019604() != 0)) {
+        if ((isResetPending() != 0) || (isCarUnlockPending() != 0) || (fn_80019604() != 0)) {
             result = 1;
         }
     }
