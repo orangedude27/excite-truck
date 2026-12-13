@@ -34,7 +34,7 @@ void selectVideoMode(int videoModeId) {
 }
 #pragma dont_inline reset
 
-void InitMenuVideoMode(void) {
+/* Menu video-mode setup: select mode 2, apply its pixel format, reset texture state, draw color and view-range flags, and initialize the joint/drawlist subsystems. */ void InitMenuVideoMode(void) {
 #define MenuVideoSelectMode selectVideoMode
 #define GetVideoModeInfo Vid_GetVideoModeInfo
 #define SetVideoParam setVideoParam
