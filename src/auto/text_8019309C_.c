@@ -1116,25 +1116,25 @@ extern float *fn_8013A604(void *aiExceptionConfig, float lon); /* AI params cove
 }
 
 /* Initializes per-run state from the linked context and resets runtime timers/flags. */
-void resetAndPlaceAIDriver(void *obj) {
+/* (Re)start an AI driver: reset its state machine, clear the active flag (+0x250), copy the follow rate from the truck context (+0x25D4) to +0x270, mark the AI tuning blend as starting now (+0x26C), place the driver on its path, restart the AI parameter blend, then clear +0x14 and zero the speed at +0x8. */ void resetAndPlaceAIDriver(void *driver) {
     extern void fn_801958D8();
     extern void fn_80195F6C(void *, void *);
     extern void updateAiTuningBlend(void *);
     extern float sCurrentGameTime;
     extern float lbl_80562144;
-    void *context;
-    float zero;
+    void *truckContext;
+    float zeroSpeed;
 
     fn_801958D8();
-    context = *(void **)((char *)obj + 0x294);
-    *(unsigned char *)((char *)obj + 0x250) = 0;
-    *(float *)((char *)obj + 0x270) = *(float *)((char *)context + 0x25D4);
-    *(float *)((char *)obj + 0x26C) = sCurrentGameTime;
-    fn_80195F6C(obj, context);
-    updateAiTuningBlend(obj);
-    zero = lbl_80562144;
-    *(unsigned char *)((char *)obj + 0x14) = 0;
-    *(float *)((char *)obj + 8) = zero;
+    truckContext = *(void **)((char *)driver + 0x294);
+    *(unsigned char *)((char *)driver + 0x250) = 0;
+    *(float *)((char *)driver + 0x270) = *(float *)((char *)truckContext + 0x25D4);
+    *(float *)((char *)driver + 0x26C) = sCurrentGameTime;
+    fn_80195F6C(driver, truckContext);
+    updateAiTuningBlend(driver);
+    zeroSpeed = lbl_80562144;
+    *(unsigned char *)((char *)driver + 0x14) = 0;
+    *(float *)((char *)driver + 8) = zeroSpeed;
 }
 
 extern float sampleAutomationEntry(int, float *);
