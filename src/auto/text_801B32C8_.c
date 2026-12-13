@@ -818,7 +818,7 @@ extern u8 lbl_80335D80[];
 /* qsort comparator for the 0x2B collision-pair nodes fn_801B4204 lays out at +0x48
    (one 16-byte node per colliding pair of objects, its packed pair key in the first
    word).  Orders two nodes by that key; buildCollisionTree then turns the sorted array into
-   a balanced binary search tree that fn_801B4528 searches by key, so two nodes may
+   a balanced binary search tree that findCollisionNode searches by key, so two nodes may
    not share one. */
 s32 fn_801B4428(u32 * __restrict nodeA, u32 * __restrict nodeB) {
 #define STR_SAME_KEY lbl_80335D80 /* "collide: tree nodes can't have the same key" */
@@ -844,18 +844,18 @@ void* buildCollisionTree(void* context, void* nodes, s32 count) {
     }
     return (u8*)nodes + mid * 16;
 }
-void *fn_801B4528(void *tree, u32 *node, u32 key) {
+void *findCollisionNode(void *tree, u32 *node, u32 key) {
     /* Search a balanced binary tree node for the given key; return the node or NULL. */
     if (key < *node) {
         node = (u32 *)node[2];
         if (node != NULL) {
-            return fn_801B4528(tree, node, key);
+            return findCollisionNode(tree, node, key);
         }
         return NULL;
     } else if (key > *node) {
         node = (u32 *)node[3];
         if (node != NULL) {
-            return fn_801B4528(tree, node, key);
+            return findCollisionNode(tree, node, key);
         }
         return NULL;
     }
@@ -877,7 +877,7 @@ void* pickCollisionRow(void* collide, u32 key) {
     s32 index;
     Row801B4570 *row;
     cursor = (Cursor801B4570*)collide;
-    found = fn_801B4528(collide, *(void**)((u8*)collide + 0x2F8), key);
+    found = findCollisionNode(collide, *(void**)((u8*)collide + 0x2F8), key);
     if (found != NULL) {
         cursor = *(Cursor801B4570**)((u8*)found + 4); /* the pair's own cursor */
     }
