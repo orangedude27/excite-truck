@@ -1130,8 +1130,8 @@ void fn_8023B21C(void) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* If isSecondaryEventListValid() is nonzero or this object's flag at +0x1C is set, disable UI slot 6; otherwise enable it. */
-void updateEventListWindowGroup(void *object) {
-    if ((isSecondaryEventListValid() != 0) || (*(unsigned char *)((char *)object + 0x1C) != 0)) {
+/* Show and enable window group 6 when the current player's secondary event list is valid or the widget's +0x1C flag is set; otherwise hide and disable it. */ void updateEventListWindowGroup(void *widget) {
+    if ((isSecondaryEventListValid() != 0) || (*(unsigned char *)((char *)widget + 0x1C) != 0)) {
         enableActiveWindowGroup(6);
         showActiveWindowGroup(6);
         return;
