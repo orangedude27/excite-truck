@@ -1936,12 +1936,12 @@ void fn_80119214(void) {
 /* Initializes the object's 0x30-byte parameter/state block at +0x14C: clears it,
  * stores arg2/arg3 as 16-bit values at +0x14C/+0x150, sets +0x1AC/+0x1AE and
  * mode/state at +0x144 to 3, and sets flags 0x212 in the bitfield at +0x1C. */
-void applyMixParams(void *object, s16 arg1, s16 arg2, s16 arg3) {
+/* Initialize a sub-object's 0x30-byte mix parameter block at +0x14C: clear it, store mixValue0/mixValue1 as 16-bit values at +0x14C/+0x150, store presetId at +0x1AC (with +0x1AE cleared), set mode/state at +0x144 to 3, and set flags 0x212 in the bitfield at +0x1C. */ void applyMixParams(void *object, s16 presetId, s16 mixValue0, s16 mixValue1) {
     void *stateBlock = (u8*)object + 0x14C;
     memset(stateBlock, 0, 0x30);
-    *(s16*)stateBlock = arg2;
-    *(s16*)((u8*)stateBlock + 4) = arg3;
-    *(s16*)((u8*)object + 0x1AC) = arg1;
+    *(s16*)stateBlock = mixValue0;
+    *(s16*)((u8*)stateBlock + 4) = mixValue1;
+    *(s16*)((u8*)object + 0x1AC) = presetId;
     *(s16*)((u8*)object + 0x1AE) = 0;
     *(s32*)((u8*)object + 0x144) = 3;
     *(s32*)((u8*)object + 0x1C) |= 0x212;
