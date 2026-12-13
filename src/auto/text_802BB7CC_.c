@@ -345,7 +345,7 @@ extern int lbl_8055CF20;
 extern int lbl_8055CF28;
 #pragma push
 #pragma scheduling invalid_target
-void fn_802BBEE4(void) {
+void setupMaterialMapImages(void) {
     /* Rebuild cached state, then run two setup passes bracketed by begin/end guards when not enabled. */
     register int savedState;
     register unsigned char isEnabled;

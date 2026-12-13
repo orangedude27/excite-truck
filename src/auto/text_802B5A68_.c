@@ -386,7 +386,7 @@ extern s32 fn_80128678(void);
 extern s32 fn_80128684(void);
 extern void *getSceneCallbackSingleton(void);
 extern s32 fn_802A7BDC(s32, s32);
-extern void fn_802BBEE4(void);
+extern void setupMaterialMapImages(void);
 extern void fn_802C21C0(void);
 #pragma push
 #pragma dont_inline on
@@ -471,7 +471,7 @@ void fn_802B618C(void) {
  * "Objects" and "Advanced" need no extra setup. */
 void fn_802B61B8(void) {
 #define viewMode gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
-#define setupMaterialMap fn_802BBEE4  /* rebuilds the "matmap"/"matmap2" images */
+#define setupMaterialMap setupMaterialMapImages  /* rebuilds the "matmap"/"matmap2" images */
 #define reloadRoadOpacity fn_802C21C0 /* reloads the "roadopac.tga" texture */
     if (viewMode == 3) {
         goto call_c;
