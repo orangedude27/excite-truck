@@ -1013,11 +1013,11 @@ void fn_802180E0(void *menu, int index) {
 
 /* Finds the index of the selected menu entry (+0x498) in the 8-byte entry table
  * starting at +0x4A0 (count at +0x494); logs and returns 0 if not found. */
-int findWindowMenuIndex(void *arg0) {
+/* Returns the index of the window's selected menu entry (+0x498) in its 8-byte entry table (+0x4A0, count at +0x494); logs and returns 0 if not found. */ int findWindowMenuIndex(void *window) {
     extern char getMenuIndexFailMsg[];
     extern void Abend_Log(const char *, ...);
-    char *base = (char *)arg0;
-    char *entry = (char *)arg0;
+    char *base = (char *)window;
+    char *entry = (char *)window;
     int i;
     int count = *(int *)(base + 0x494);
     for (i = 0; i < count; entry += 8, i++) {
