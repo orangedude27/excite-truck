@@ -891,7 +891,7 @@ extern int fn_8026A554(int *);
     extern void *sCheerSound;
     extern char STR_CRASH_VOL[], STR_CHEER3_SFX[];
     extern void fn_80276B8C(void), initCscriptMovieCapture(void), fn_80273354(void), fn_8027045C(void);
-    extern void Camera_ResetSlots(void), fn_80268D94(void), Camera_InitMode20Transform(void);
+    extern void Camera_ResetSlots(void), CameraInitSplineSampler(void), Camera_InitMode20Transform(void);
     extern int sound_volume_open(void *);
     extern void *sound_object_create(void *, int);
     extern void callback_install(void *, int);
@@ -986,7 +986,7 @@ extern int fn_8026A554(int *);
         cam->angle = angle;
     }
     fn_80276B8C();
-    fn_80268D94();
+    CameraInitSplineSampler();
     Camera_InitMode20Transform();
     initCscriptMovieCapture();
     fn_80273354();
@@ -1816,7 +1816,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
 #pragma pop
 /* Initialize a temporary object, apply fn_80268BD4 using lbl_80499920 and the context value at +0x1C
    with constant parameters lbl_80563C20/lbl_80563C98, then release its resource and destroy the object. */
-void fn_80268D94(void) {
+void CameraInitSplineSampler(void) {
     struct Object {
         char pad2c[0x2C];
         void *context;
