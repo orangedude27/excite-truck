@@ -787,7 +787,7 @@ check:
 #undef gCurrentMenuIndex
 }
 #pragma scheduling on
-s32 fn_802476FC(void) {
+s32 updateMultiplayerMenuItem(void) {
     /* Enable menu item 4 when multiplayer is allowed and a menu is selected; otherwise disable it. */
     register s32 hasMultiplayerMenu = 0;
     UnkFunc setItemState;
