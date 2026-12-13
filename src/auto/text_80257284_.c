@@ -11,7 +11,7 @@ void uiTableDestroy(int, int);
 int fn_80128668(int);
 extern int lbl_80563AB8;
 int getIdentSlotName(void);
-int fn_80012778(void);
+int loadMainMenuResources(void);
 int fn_80012780(void);
 int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
@@ -162,7 +162,7 @@ void fn_80257284(void)
     if (fn_80247624() & 0xFFFF)
     {
       unloadModeResources();
-      fn_80012778();
+      loadMainMenuResources();
     }
   }
   destroyProfileSelector((int) frame.object, -1);

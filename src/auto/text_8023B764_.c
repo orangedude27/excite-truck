@@ -326,7 +326,7 @@ check:
     }
     fn_8023BDEC();
     unloadModeResources();
-    fn_80012778();
+    loadMainMenuResources();
 }
 #pragma dont_inline reset
 

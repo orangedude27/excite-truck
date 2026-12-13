@@ -32,7 +32,7 @@ extern const char lbl_80558998[1];
 extern const char lbl_805589A0[1];
 extern const char lbl_805589A8[1];
 void fn_80279464(void);
-void fn_80012778(void);
+void loadMainMenuResources(void);
 void releaseValueFile(void*);
 void Abend_Panic(const char*, ...);
 
@@ -139,7 +139,7 @@ void fn_80007F04(void) {
 void fn_80007F40(void) {
     loadRaceEventTable();
     fn_80279464();
-    fn_80012778();
+    loadMainMenuResources();
 }
 
 #pragma dont_inline fn_80007F04
