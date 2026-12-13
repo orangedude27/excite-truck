@@ -2237,7 +2237,7 @@ void applyWhoNotList(void) {
 /* Resets the debug menu text-input/filter state: clears menu flags, sets the idle menu action, empties the "who" and "who-not" name lists, and closes the text entry field. */
 void resetDebugMenuState(void) {
     void (*callback)(void) = menu_action_idle;
-    lbl_8055E83D = 0;
+    sDebugMenuFlag = 0;
     sInterludeMenuFlag = 0;
     lbl_8055E83B = 0;
     sTextFieldFlag = 0;
