@@ -50,7 +50,6 @@ extern char lbl_803412EC[];
 void enterDemoMode(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
 #pragma scheduling on
 #pragma push
-#pragma scheduling invalid_target
 #pragma scheduling on
 /* E3 demo main mode: log entry, clear the model list, load setup 0x132,
    run the attract/demo selection flow, clear again, then load setup 0x12F.
