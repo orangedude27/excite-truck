@@ -514,7 +514,7 @@ float fn_801725C8(float arg0) {
 }
 
 /* Allocate and initialize a 0x12C-byte object with vtable, runtime value, and owner pointer. */
-void *fn_801726C4(void *owner) {
+void *createCarRecordSubtask(void *owner) {
     extern void *operatorNew(unsigned int, void *);
     extern char lbl_80330F48[];
     extern char lbl_80330FE8[];
