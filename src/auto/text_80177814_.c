@@ -1105,7 +1105,7 @@ extern void fn_801DE0A4(void);
 extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
 extern void fn_801E0710(void);
-extern void fn_801E1D38(void *, int);
+extern void loadWeatherSounds(void *, int);
 extern void fn_801E2188(void);
 extern void initCollisionSystem(void);
 extern void fn_801FA978(void);
@@ -1258,7 +1258,7 @@ void fn_80178DD4(int arg0)
   field[4] = var_r31;
   field[7] = var_r31;
   field[6] = var_r31;
-  fn_801E1D38(field, 1);
+  loadWeatherSounds(field, 1);
   fn_801D47F4();
   fn_801B5364(9, (void *) fn_80178C4C);
   field = (int *) (&lbl_8055E418);

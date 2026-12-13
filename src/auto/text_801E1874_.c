@@ -91,7 +91,7 @@ typedef struct Sound {
 } Sound;
 
 /* The level's rain-and-thunder sound state.  fn_801E1E30 starts it from the
- * weather's lightning flag, fn_801E1D38 loads the two sounds and releaseWeatherSounds
+ * weather's lightning flag, loadWeatherSounds loads the two sounds and releaseWeatherSounds
  * hands them back; stepWeatherSounds steps it once a frame while `mode` is up, and
  * applyWeatherCarFloats hands the rained-off loudness at +0x04 to the tracks. */
 typedef struct WeatherSound {
@@ -238,7 +238,7 @@ void fn_801E1D2C(void) {
     gWeatherLoaded = 0;
 }
 
-void fn_801E1D38(void) {
+void loadWeatherSounds(void) {
     /* If the weather parameters (getWeatherState) indicate precip type 1 (rain),
        load rain and thunder sound effects into lbl_804874B8 slots at +0x14/+0x18. */
     if (*getWeatherState() == 1) {
