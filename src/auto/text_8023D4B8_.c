@@ -156,7 +156,7 @@ extern long getPlayerEntryCount(void);
 extern unsigned long __AXGetStackHead_80137CFC(long);
 extern char gControlOptions[0x400];
 extern long gSavedStackHeadCount;
-extern long lbl_804987D0[];
+extern long gSavedStackHeads[];
 /* Set the currently selected control scheme (0..3), stored in lbl_8055F18C. */
 void fn_8023D704(long scheme) {
     lbl_8055F18C = (void *)scheme;
@@ -332,7 +332,7 @@ void fn_8023DB68(void) {
     long index;
 
     gSavedStackHeadCount = getPlayerEntryCount();
-    savedHead = &lbl_804987D0[0];
+    savedHead = &gSavedStackHeads[0];
     index = 0;
     while (index < gSavedStackHeadCount) {
         *savedHead = __AXGetStackHead_80137CFC(index);
@@ -344,7 +344,7 @@ void fn_8023DB68(void) {
 #pragma scheduling invalid_target
 void fn_8023DBCC(void) {
 #define g_savedHeadCount gSavedStackHeadCount
-#define g_savedHeads lbl_804987D0
+#define g_savedHeads gSavedStackHeads
 #define PrepareHeadRestore setBaseEntryCount
 #define RestoreHead initLeagueEntry
     long *dst;
