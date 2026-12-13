@@ -9082,19 +9082,19 @@ notReady:
     return 0;
 }
 #pragma dont_inline reset
-extern "C" s32 sendDeviceCommand(void *arg0, s32 arg1) {
+/* Run a control command on the volume's device; on status 21 cache the parsed device value (global context +0x44 and object +0x1F84) and return 0x1000, else -1 on error or 0. */ extern "C" s32 sendDeviceCommand(void *object, s32 command) {
 #define gParserContext vfManagerBlock
 #define ParserStep fn_800A7338
 #define GetParsedValue getDeviceValue
     /* Queries parser state for arg1; on command 21 caches the parsed value in the global context and object, returning 0x1000. */
-    s32 parseResult;
-    s32 parsedValue;
-    parseResult = ParserStep(*(void **)((u8 *)arg0 + 0x1FBC), arg1);
-    if (parseResult == 0) goto zero;
-    if (parseResult != 21) goto fail;
-    parsedValue = ((s32 (*)(void *))GetParsedValue)(*(void **)((u8 *)arg0 + 0x1FBC));
-    *(s32 *)((u8 *)gParserContext + 0x44) = parsedValue;
-    *(s32 *)((u8 *)arg0 + 0x1F84) = parsedValue;
+    s32 status;
+    s32 value;
+    status = ParserStep(*(void **)((u8 *)object + 0x1FBC), command);
+    if (status == 0) goto zero;
+    if (status != 21) goto fail;
+    value = ((s32 (*)(void *))GetParsedValue)(*(void **)((u8 *)object + 0x1FBC));
+    *(s32 *)((u8 *)gParserContext + 0x44) = value;
+    *(s32 *)((u8 *)object + 0x1F84) = value;
     return 0x1000;
 fail: return -1;
 zero: return 0;
