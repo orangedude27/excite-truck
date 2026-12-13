@@ -112,12 +112,14 @@ void *fn_802BC4D4(void *node) {
 }
 
 #pragma scheduling on
-int registerTreeModelTexture(void *__restrict node) {
-    /* Resolve a texture handle for node+4; warn if missing, then invoke callback loadTreeTextureByName with it. */
-    int texture = ResourceEntry_GetName(*(int *)((char *)node + 4));
+int registerTreeModelTexture(void *__restrict model) {
+    /* Register and return the texture handle of a tree model: take the name of
+     * the model's resource (its entry at model+4), panic if the resource system
+     * is not up, then load the texture by name. */
+    int textureName = ResourceEntry_GetName(*(int *)((char *)model + 4));
     if (fn_8012C33C() == 0)
-        Abend_Panic((const char *)&lbl_8034AB38, texture);
-    return callWithCallback(&loadTreeTextureByName, texture);
+        Abend_Panic((const char *)&lbl_8034AB38, textureName);
+    return callWithCallback(&loadTreeTextureByName, textureName);
 }
 double mslSqrt(float, float);
 #pragma push
