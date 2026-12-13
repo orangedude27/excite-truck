@@ -1325,7 +1325,7 @@ incEntry:;
 
 /* Returns a placement tier for a grid cell based on its distance from the grid edges:
  * 3 near the edge or corner, 2 for a middle ring, 1 for the interior. */
-s32 getEdgePlacementTier(s32 xIndex, s32 yIndex, s32 xCount, s32 yCount) {
+/* Returns a placement tier for a grid cell based on distance from the grid edges: 3 near the edge or corner, 2 for a middle ring, 1 for the interior. */ s32 getEdgePlacementTier(s32 xIndex, s32 yIndex, s32 xCount, s32 yCount) {
     s32 xDist, yDist, minDist;
     s32 edgeScore;
     s32 tier;
