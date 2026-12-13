@@ -69,7 +69,7 @@ extern s32 isReplayPlayback(void);
 extern int fn_80190D9C(float, float, float);
 extern void DBPrintf_801797A8(const char *, ...);
 extern int quantizeTo4BitLevel(float, float, float);
-extern int fn_80190D38(float, float, float);
+extern int quantizeToByteLevel(float, float, float);
 extern int fn_80190E00(void *);
 extern void *getArenaMaster(void);
 extern s32 fn_80190368(s32);
@@ -790,10 +790,10 @@ extern "C" void fn_80190388(void *arg0)
             ((unsigned short (*)(float, float, float))fn_80190D9C)(
                 driver->sub4->d0C(f30), gSteeringMin, lbl_80562088);
         ((StatusRecord *)fn_80190E00(driver))->b3 =
-            ((unsigned char (*)(float, float, float))fn_80190D38)(
+            ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d14(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->b2 =
-            ((unsigned char (*)(float, float, float))fn_80190D38)(
+            ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d10(), gConstFloatZero, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->nib.high =
             ((unsigned char (*)(float, float, float))quantizeTo4BitLevel)(
@@ -814,10 +814,10 @@ extern "C" void fn_80190388(void *arg0)
         ((StatusRecord *)fn_80190E00(driver))->flags.flag31 =
             (unsigned char)driver->sub4->d30();
         ((StatusRecord *)fn_80190E00(driver))->b4 =
-            ((unsigned char (*)(float, float, float))fn_80190D38)(
+            ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d44(), lbl_80562094, gConstFloatOne);
         ((StatusRecord *)fn_80190E00(driver))->b5 =
-            ((unsigned char (*)(float, float, float))fn_80190D38)(
+            ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d48(), lbl_80562094, gConstFloatOne);
     }
     if (isReplayPlayback() != 0 && idx >= driver->count - 1) {
@@ -1077,7 +1077,7 @@ extern "C" void fn_80190CBC(void *container) {
 }
 #pragma scheduling on
 /* Normalize a value from [rangeMin, rangeMax] to [0, 1], clamp it, then scale and round to a 0..255 integer. */
-int fn_80190D38(float value, float rangeMin, float rangeMax) {
+int quantizeToByteLevel(float value, float rangeMin, float rangeMax) {
     float clamped = 1.0f;
     float t = (value - rangeMin) / (rangeMax - rangeMin);
     if (clamped < t) { clamped = clamped; } else { clamped = t; }
