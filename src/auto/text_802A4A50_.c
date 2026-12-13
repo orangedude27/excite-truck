@@ -735,7 +735,7 @@ done:
 
 void *destroyMistItem(void *, s32);
 /* Destroys every registered effect object and resets the list count. */
-s32 destroyAllMistItems(void) {
+/* Destroy every registered mist item (delete flag 1) and reset the table count; called when weather shuts down. */ s32 destroyAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
