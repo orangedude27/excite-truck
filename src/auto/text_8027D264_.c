@@ -181,7 +181,7 @@ void *constructEffectGroupEntry(void *);
 /* Construct an object with vtable sEffectGroupListVtable and a 6-element inline array of
  * 0x1F4-byte entries at offset 0x14 (constructed with constructEffectGroupEntry, destroyed
  * with destroyEffectGroupEntry). */
-void *constructEffectGroupList(void *arg0) {
+/* Construct the effect group list: install its vtable, zero the counts, and initialize the 6-element inline entry array. */ void *constructEffectGroupList(void *list) {
     struct Object {
         void *vtable;
         int count;
@@ -189,14 +189,14 @@ void *constructEffectGroupList(void *arg0) {
         int arrayUsed;
         int arrayCapacity;
     };
-    struct Object *obj = (struct Object *)arg0;
+    struct Object *obj = (struct Object *)list;
     obj->vtable = sEffectGroupListVtable;
     obj->count = 0;
     obj->arrayUsed = 0;
-    obj->arrayBase = (char *)arg0 + (unsigned short)0x14;
+    obj->arrayBase = (char *)list + (unsigned short)0x14;
     obj->arrayCapacity = 6;
-    fn_8002F53C((char *)arg0 + 0x14, constructEffectGroupEntry, destroyEffectGroupEntry, 0x1F4, 6);
-    return arg0;
+    fn_8002F53C((char *)list + 0x14, constructEffectGroupEntry, destroyEffectGroupEntry, 0x1F4, 6);
+    return list;
 }
 
 int fn_8027D578(int object, int deleteFlag) {
