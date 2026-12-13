@@ -220,7 +220,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801EA390(void);
     extern void updateProgressMessage(const char *, float);
     extern void stopPhysicsModule(void);
-    extern void fn_802878A8(void);
+    extern void shutdownGameSubsystems(void);
     extern void shutdownAiCarInfo(void);
     extern void fn_80265D90(void);
     extern void fn_801F4D64(void);
@@ -275,7 +275,7 @@ void fn_801E7C1C(long sceneData) {
     updateProgressMessage(strings + MSG_PHYSICS_STOP, PROGRESS_STEP);
     stopPhysicsModule();
     updateProgressMessage(&MSG_EFX_END, PROGRESS_STEP);
-    fn_802878A8();
+    shutdownGameSubsystems();
     shutdownAiCarInfo();
     fn_80265D90();
     fn_801F4D64();

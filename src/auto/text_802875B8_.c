@@ -251,7 +251,7 @@ void initGameSubsystems(s32 initOptions) {
     setRandomSeed(0);
 }
 #pragma pop
-void fn_802878A8(void) {
+void shutdownGameSubsystems(void) {
     /* Shut down all game subsystems in order during teardown (counterpart to the init sequences
        in fn_80287914/fn_8028797C). */
     shutdownStuntCarEffects();
@@ -276,7 +276,7 @@ void fn_802878A8(void) {
     fn_802882A0();
 }
 
-// Initializes game subsystems in sequence (counterpart to shutdown in fn_802878A8),
+// Initializes game subsystems in sequence (counterpart to shutdown in shutdownGameSubsystems),
 // then passes 0 to setRandomSeed.
 void fn_80287914(void) {
     fn_802A86A4();
@@ -372,7 +372,7 @@ void fn_80287978(void) {
 #undef endParticlePass
 }
 
-/* Initializes game subsystems in order (counterpart to the shutdown sequence in fn_802878A8). */
+/* Initializes game subsystems in order (counterpart to the shutdown sequence in shutdownGameSubsystems). */
 void fn_8028797C(void) {
     CarSnapshotPool_rebuild(); updateModelGroupMovement(); updateRaceEffectSubsystems(); fn_80288A20(); fn_802A1794();
     updateEffectSystems(); fn_8028CF64(); fn_80297980(); fn_80294CC4(); WaterPool_StepAll();

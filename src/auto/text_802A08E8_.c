@@ -80,7 +80,7 @@ void fn_802A0AF8(void) {
 /* Chain-link fence module shutdown (suggested name ChainLink_Shutdown;
  * rename_symbol is refused here, so the name only lives in this comment).
  * Counterpart of fn_802A09B0 and called from the game's subsystem teardown
- * list fn_802878A8: drops the module's event handler, releases its fence
+ * list shutdownGameSubsystems: drops the module's event handler, releases its fence
  * texture and frees the record table the handler fills. */
 void fn_802A0AFC(void) {
     /* The module's globals: the 64 0x54-byte chain-link records fn_802A0944
