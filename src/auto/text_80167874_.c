@@ -1369,7 +1369,7 @@ s32 fn_80169928(s32 x, s32 y, s32 xSize, s32 ySize) {
 extern s32 sStarName;
 extern s32 sCoinName;
 /* Returns 1 if the given name matches "star" or "coin", 0 otherwise. */
-s32 isStarOrCoinName(s32 unused, s32 name) {
+/* Returns 1 if the given name matches "star" or "coin", 0 otherwise. */ s32 isStarOrCoinName(s32 unused, s32 name) {
     s32 matches = 0;
     if (strcollThunk(name, &sStarName, 4) == 0 || strcollThunk(name, &sCoinName, 4) == 0) {
         matches = 1;
