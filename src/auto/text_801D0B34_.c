@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055E8D8;
+extern int sEntryCount;
 extern int lbl_8055E8DC;
 struct Entry { int first; int second; int value; };
 extern struct Entry sEntryTable[];
@@ -36,9 +36,9 @@ void *fn_801D0B8C(void *object, int shouldDelete) {
     return object;
 }
 
-/* Reset the global key/value entry registry (table sEntryTable, live count lbl_8055E8D8) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
+/* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
 void fn_801D0BE4(void) {
-    lbl_8055E8D8 = 0;
+    sEntryCount = 0;
     lbl_8055E8DC = 0;
 }
 
@@ -52,7 +52,7 @@ void fn_801D0BF4(void) {
    matches, returning its value, or 0 if no entry matches. */
 int findEntryValue(int first, int second) {
     struct Entry *entry = sEntryTable;
-    int count = lbl_8055E8D8;
+    int count = sEntryCount;
     int i;
     for (i = 0; i < count; entry++, i++) {
         if (first == entry->first && second == entry->second)
@@ -63,10 +63,10 @@ int findEntryValue(int first, int second) {
 #pragma scheduling on
 void fn_801D0C58(int arg0, int arg1, int arg2)
 {
-    sEntryTable[lbl_8055E8D8].second = arg2;
-    sEntryTable[lbl_8055E8D8].first = arg1;
-    sEntryTable[lbl_8055E8D8].value = arg0;
-    lbl_8055E8D8++;
+    sEntryTable[sEntryCount].second = arg2;
+    sEntryTable[sEntryCount].first = arg1;
+    sEntryTable[sEntryCount].value = arg0;
+    sEntryCount++;
 }
 void fn_801D0C84(unsigned int arg0)
 {
@@ -74,13 +74,13 @@ void fn_801D0C84(unsigned int arg0)
   int count;
   struct Entry *entry = sEntryTable;
   struct Entry *base = entry;
-  for (i = 0; i < (count = lbl_8055E8D8);)
+  for (i = 0; i < (count = sEntryCount);)
   {
     if (((unsigned int) entry->value) == arg0)
     {
       int off = ((count & 0xFFFFFFFF) - 1) * 12;
       count--;
-      lbl_8055E8D8 = count;
+      sEntryCount = count;
       entry->first = *((int *) (((char *) base) + off));
       entry->second = *((int *) ((((char *) base) + off) + 4));
       entry->value = *((int *) ((((char *) base) + off) + 8));
