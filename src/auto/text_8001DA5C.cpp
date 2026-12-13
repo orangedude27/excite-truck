@@ -227,23 +227,23 @@ extern "C" void cleanupRaceOverlays(void) {
 }
 #pragma scheduling invalid_target
 /* Calls virtual method 2 on each of the 6 HUD overlay objects. */
-extern "C" void resetHudPaneStates(void) {
+/* Fire the update (virtual slot 2) on each of the six HUD overlay widgets. */ extern "C" void resetHudPaneStates(void) {
     class HudOverlay {
     public:
         virtual void v0();
         virtual void v1();
         virtual void update();
     };
-    void ***overlayPtr;
-    u32 index;
-    overlayPtr = (void ***)hudOverlays;
-    index = 0;
+    void ***slotPtr;
+    u32 panelIndex;
+    slotPtr = (void ***)hudOverlays;
+    panelIndex = 0;
     do {
-        HudOverlay *overlay = (HudOverlay *)overlayPtr[0];
+        HudOverlay *overlay = (HudOverlay *)slotPtr[0];
         overlay->update();
-        index++;
-        overlayPtr++;
-    } while (index < 6);
+        panelIndex++;
+        slotPtr++;
+    } while (panelIndex < 6);
 }
 #pragma scheduling on
 extern "C" void fn_8001DF04(void) {
