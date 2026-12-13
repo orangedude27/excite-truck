@@ -19,7 +19,7 @@ extern void *objectPoolConstruct(void *, void *, u32, u32); /* build an ObjectPo
 extern void *objectPoolAlloc(void **);     /* pop an element from a pool */
 extern void fn_8012A364(void **, void *); /* push an element back onto a pool */
 extern void allocAsyncResource(u32, void *);
-extern void fn_8012A5E8(void *);
+extern void releaseAsyncResource(void *);
 extern void Abend_Panic(const char *);
 extern void Abend_Log(char *);
 extern void removeTailNode(s32);

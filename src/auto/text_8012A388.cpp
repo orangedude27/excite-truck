@@ -252,7 +252,7 @@ extern "C" void *allocAsyncResource(u32 size, void *name) {
     return element;
 }
 #pragma pop
-extern "C" void fn_8012A5E8(void *element) {
+extern "C" void releaseAsyncResource(void *element) {
     /* Return an element to the shared pool and destroy the pool when the last user releases it. */
     fn_8012A364(sAsyncResourcePool, element);
     if (--sAsyncResourcePoolRefCount == 0) {
@@ -3653,7 +3653,7 @@ extern "C" void loadPoolReleaseObject(void *arg0) {
         *(s32 *)((u8 *)arg0 + 8) = 0;
         *(s32 *)((u8 *)arg0 + 0x14) = 0;
         *(u32 *)arg0 = 0x19AFEE2A;
-        fn_8012A5E8(arg0);
+        releaseAsyncResource(arg0);
     }
 }
 
