@@ -53,7 +53,7 @@ extern void *initRecordValue(void *, s32, s32, s32, s32);
 extern char gEmptyStatTableSentinel[];
 extern s32 getStatCounterValue(s32, s32, s32, s32, s32);
 extern s32 fn_8001CE34(s32, s32, s32, s32);
-extern s32 fn_8001CE74(s32, s32, s32, s32);
+extern s32 getContestSubEntry(s32, s32, s32, s32);
 extern s32 sStatWildcardName;
 
 /* --- the "Stat" memory-card section ---------------------------------------
@@ -252,10 +252,10 @@ void fn_8001BB0C(s32 arg0, s32 contestIdx, s32 arg2) {
     ((void (*)(s32, s32, s32))fn_8001CE34)(savedArg0, getContestName(contestIdx), savedArg2);
 }
 void getContestRecordEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    /* Fetch a contest name via getContestName(arg1) and return the indexed sub-entry from its record (fn_8001CE74). */
+    /* Fetch a contest name via getContestName(arg1) and return the indexed sub-entry from its record (getContestSubEntry). */
     register s32 a = arg3;
     register s32 b = arg2;
-    fn_8001CE74(arg0, getContestName(arg1), b, a);
+    getContestSubEntry(arg0, getContestName(arg1), b, a);
 }
 #pragma scheduling reset
 s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 sortKey, s32 value, f32 score) {
@@ -1110,7 +1110,7 @@ s32 fn_8001CE34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 fn_8001CE74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 getContestSubEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Return a pointer to the indexed sub-entry (0x14 bytes, at +8) in the named record, or 0 if missing/out of range. */
     void *record;
     if (arg1 != 0) {
