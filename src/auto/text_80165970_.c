@@ -146,7 +146,7 @@ void fn_801659C8(int subObject) {
 float computeContestTotalTime(int obj) {
     float value;
     value = getPathProgress(obj);
-    return value * (float)fn_800081F0(obj);
+    return value * (float)getContestLapCount(obj);
 }
 #pragma pop
 extern int strcmp(const char *, const char *);
@@ -467,7 +467,7 @@ extern "C" float GetRacerProgressTime(void *racer) {
 
 extern void fn_80128668(void *);
 extern void recordTutorialProgress(int);
-extern int fn_800081F0(int);
+extern int getContestLapCount(int);
 extern int getDeitySlot(void);
 extern void *getRegisteredObject(void);
 extern float lbl_805618D0;

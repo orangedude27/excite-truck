@@ -1368,7 +1368,7 @@ extern void fn_80204A1C(const char *, u8 *);
 extern s32 *fn_801769D8(u8);
 extern s32 operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, s32, s32);
-extern void *fn_800081F0(void);
+extern void *getContestLapCount(void);
 extern void *getArenaMaster(void);
 extern void *fn_8013C9F4(s32);
 #pragma cplusplus on
@@ -1416,7 +1416,7 @@ extern void *fn_8013C9F4(s32);
         ((void *(*)(s32, void *(*)(void *), void (*)(void), s32, s32))constructNewArray)(
             pool, constructDeitySlot, (void (*)(void))destroyDeitySlot, 0x80, slotCount);
     __AXFXGetLfoSinTable_801769CC();
-    sDeitySlotCutoff = fn_800081F0();
+    sDeitySlotCutoff = getContestLapCount();
     manager = ((InitObject *)getArenaMaster())->initialize();
     sSubtaskManager = manager;
     if (manager == 0) {
