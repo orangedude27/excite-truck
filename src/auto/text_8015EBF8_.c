@@ -1042,7 +1042,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
             t31 = t3 + 0x20;
             if (table[t31].x < lim) {
                 t26 = findNextHitAbove(table, t31, lim);
-                t27 = findPrevHitAbove((s32 *)table, t31, lim);
+                t27 = findPrevHitAbove(table, t31, lim);
                 if ((t26 >= 0) && ((t27 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) < t29)))) {
                     fv = (f32)t26;
                     fv = lbl_8055E2A4 * fv;
