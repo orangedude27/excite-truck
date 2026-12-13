@@ -632,7 +632,7 @@ extern int setDrawListColor(int);
 extern int setLightAmbientColor(int);
 extern int MRModel_SetInstanceTransform(void*, void*);
 extern int fn_80128668(void*);
-extern void fn_80293530(void*);
+extern void releaseEffectModels(void*);
 extern void loadCarChunkModels(void*, void*);
 extern char lbl_80349250[];
 extern void* initEffectCarColors(void*);
@@ -644,7 +644,7 @@ void *__dt__Q34nw4r2ef6EffectFv_802930BC(void *this, int shouldDelete) {
     /* Destructor for nw4r::ef::Effect: restore vtable, release owned resources, and optionally delete. */
     if (this) {
         *(void **)this = lbl_80349294;
-        fn_80293530(this);
+        releaseEffectModels(this);
         if (shouldDelete > 0) fn_80128668(this);
     }
     return this;
@@ -782,7 +782,7 @@ padding:
 #pragma push
 #pragma scheduling invalid_target
 /* Releases each loaded model handle in the object's model array (count at +0x28, handles starting at +0x08, stepped by 4) and marks each slot as -1. */
-void fn_80293530(void* arg0) {
+void releaseEffectModels(void* arg0) {
     u8 *entry = (u8*)arg0;
     s32 index = 0;
     while (index < *(s32*)((u8*)arg0 + 0x28)) {
