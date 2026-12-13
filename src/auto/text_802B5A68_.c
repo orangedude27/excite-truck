@@ -4,7 +4,7 @@ extern s32 refreshSkagbagFieldCache(s32);
 extern float lbl_8055FA10;
 extern s32 boundedSprintf(char *, s32, const char *, s32);
 extern s32 sscanf(const char *, const char *, ...);
-__declspec(section ".sdata") extern const char lbl_8055CE38[];
+__declspec(section ".sdata") extern const char tagScanfFormat[];
 
 #pragma small_data on
 __declspec(section ".sdata") extern const char lbl_8055CE40[];
@@ -73,7 +73,7 @@ extern char lbl_8055FA31;
 extern s32 lbl_8055FA3C;
 extern s32 debugSelectedObjectIndex;
 extern s32 parseTaggedInt(const char *, s32);
-__declspec(section ".sdata") extern const char lbl_8055CE38[];
+__declspec(section ".sdata") extern const char tagScanfFormat[];
 extern s32 getMaterialSetAt(s32);
 extern s32 getTweakers(s32, void **, s32, s32);
 extern s32 getContainerEntryCount(s32);
@@ -244,7 +244,7 @@ void fn_802B5CCC(void) {
 s32 parseTaggedInt(const char *name, s32 input) {
     char formatBuf[0x40];
     s32 value;
-    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(formatBuf, 0x40, lbl_8055CE38, name);
+    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(formatBuf, 0x40, tagScanfFormat, name);
     if (sscanf((const char *)input, formatBuf, &value) != 1) {
         value = -1;
     }
@@ -273,7 +273,7 @@ u32 fn_802B5DA0(void) {
 extern s32 boundedSprintf(char *, s32, const char *, s32);
 extern s32 fn_802B05DC(void);
 extern s32 parseTaggedInt(const char *, s32);
-__declspec(section ".sdata") extern const char lbl_8055CE38[];
+__declspec(section ".sdata") extern const char tagScanfFormat[];
 __declspec(section ".sdata") extern const char lbl_8055CE48[]; /* "layer" -- tag parsed by parseTaggedInt */
 __declspec(section ".sdata") extern const char lbl_8055CE50[];
 typedef struct {
