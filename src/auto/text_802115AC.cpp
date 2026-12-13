@@ -1998,7 +1998,7 @@ extern "C" void UIMoveGroup(s32 groupId, s32 deltaX, s32 deltaY) {
     }
 }
 
-/* Forward update-anime-context data to the active UI window, or report if none is active. */
+/* Forward update-anime-context data to the active UI window, or panic if none is active. */
 extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
