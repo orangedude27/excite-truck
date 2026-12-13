@@ -298,7 +298,7 @@ s32 viShutdownCallback(s32 final, s32 event)
         case 1:
         case 2:
         case 3:
-            fn_8005CC68();
+            viSetEncoderMode3();
             return 1;
         case 0:
         case 4:
