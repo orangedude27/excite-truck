@@ -936,9 +936,7 @@ void fn_801E8818(void* hook) {
 
 /* Unregister the per-frame shutdown/reset hook installed by fn_801E8818. */
 void clearShutdownHook(void) {
-#define gShutdownHook lbl_8055EB24
-    gShutdownHook = 0;
-#undef gShutdownHook
+    lbl_8055EB24 = 0;
 }
 
 extern char lbl_8055EB08;
