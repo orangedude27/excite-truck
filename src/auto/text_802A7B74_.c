@@ -14,12 +14,12 @@ extern void fn_8000D838(void *);
 extern double mslLog2(double);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float particleLog2Ten, particleLog2Two;
-extern double lbl_805648E0, lbl_805648E8;
+extern double doubleTen, lbl_805648E8;
 #pragma scheduling invalid_target
 void initWeatherParticleStatics(void) {
     /* Initialize module state, cache converted float constants, and register the callback table. */
     fn_8000D838(&gWeatherParticleDtorRecord);
-    particleLog2Ten = (float) mslLog2(lbl_805648E0);
+    particleLog2Ten = (float) mslLog2(doubleTen);
     particleLog2Two = (float) mslLog2(lbl_805648E8);
     fn_8002F53C(particleEffectEntryPool, unusedParticleEntryCtor, 0, 0xC4, 8);
 }
