@@ -5987,9 +5987,9 @@ extern "C" void fn_801A44C4(void* object) {
     fn_801CFF18(*(s32*)((u8*)object + 0x24), *(s32*)((u8*)object + 0xC));
 }
 
-extern "C" void notifySolidsInList(void* arg0) {
+/* List-notify callback: run notifySolid for every solid in the [count, arrayPtr] list (SOLB release path, fn_801A4538). */ extern "C" void notifySolidsInList(void* resourceList) {
     /* Call notifySolid for each object pointer in the list at [count, arrayPtr]. */
-    register s32* list = (s32*)arg0;
+    register s32* list = (s32*)resourceList;
     register s32 byteOffset = 0;
     register s32 index = 0;
     goto check;
