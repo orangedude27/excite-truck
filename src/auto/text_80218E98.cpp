@@ -8973,8 +8973,10 @@ extern "C" void fn_802272D4(void *arg0) {
     }
     *(f32 *)(p + 0x25C) = now;
 }
-extern "C" void drawBoxFill(s32 unused, f32 x, f32 y, f32 width, f32 height) {
-    /* Draw a filled rectangle (x,y)-(x+width,y-height) with two passes: light overlay then dark overlay. */
+extern "C" void drawBoxFill(s32 imageSet, f32 x, f32 y, f32 width, f32 height) {
+    /* Filled UI box: the (x,y)-(x+width,y-height) rect drawn twice - a light
+     * 0x40FFFFFF wash, then a 0x99000000 dark overlay.  imageSet (the widget's
+     * border art set, used by drawBoxBorder) is not needed for the fill. */
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
         0x40FFFFFF, x, y, x + width, y - height, zeroScalar);
     ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
