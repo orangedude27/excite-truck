@@ -316,9 +316,9 @@ void fn_801CB808(void) {
 #undef StatManager_InitBlock
 }
 
-extern void fn_801CE6F8(void);
+extern void updateAwardsResultPanel(void);
 /* Per-frame tick of the awards/stat manager while the awards screen sits in its
-   waiting step (drawAwardsScreen runs this for state 2): fn_801CE6F8 refreshes the
+   waiting step (drawAwardsScreen runs this for state 2): updateAwardsResultPanel refreshes the
    results panel hanging off the manager (stat rows, names, times, progress) and
    fires the screen's finish message once that panel reaches its done state.
    Nothing runs while a boot option (bit 0x400) or a live challenge sub-task
@@ -326,7 +326,7 @@ extern void fn_801CE6F8(void);
 void fn_801CB844(void) {
 #define BootOptionBit_400 isBootOption400Set /* lbl_8055D5A0 bit 10, set by a boot option */
 #define ChallengeSubTask_Active isChallengeTaskActive /* the manager's current sub-task, sCurrentContestEntry */
-#define StatManager_Update fn_801CE6F8 /* refresh the results panel; idle while the stat tables load */
+#define StatManager_Update updateAwardsResultPanel /* refresh the results panel; idle while the stat tables load */
     if (BootOptionBit_400() || ChallengeSubTask_Active()) return;
     StatManager_Update();
 #undef BootOptionBit_400
@@ -2050,7 +2050,7 @@ void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
     *out = node;
 }
 
-void fn_801CE6F8(void) {
+void updateAwardsResultPanel(void) {
     /* Update the active race/menu state each frame, skipping when unavailable. */
     s32 *state;
     if (statManagerIsUnavailable() != 0) return;
