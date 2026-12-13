@@ -126,7 +126,6 @@ void fn_8029F0D0(void) {
 #define triggerEmitters triggerEmittersById    /* event type 11: fire emitters by id */
 #define emitEffectBurst handleEffectEvent    /* event type 10: emit an effect record */
 #define resetEmitterTable fn_8029FDDC
-#define destroyTrackEffectObjects fn_8029FFBC
 
     if (screenRectTab) {
         ((int (*)(int))freeHeapBlock)(screenRectTab);
