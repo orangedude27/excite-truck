@@ -1122,7 +1122,7 @@ void fn_80136768(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801367E8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void startPathFollower(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1();
