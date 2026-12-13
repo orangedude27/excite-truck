@@ -274,7 +274,7 @@ extern "C" void fn_801B83A8(void) {
     #define gStatusFlag arenaEventActive
     #define gTimer modeTimer
     #define gZeroFloat zeroF32
-    #define RunGlobalUpdate fn_801619A8
+    #define RunGlobalUpdate updateSelectedContestEntry
 
     extern float gSharedFloats[];
     extern char gStatusFlag;

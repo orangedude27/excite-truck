@@ -915,7 +915,7 @@ extern "C" void teardownUiResources(void) {
 extern s32 sTutorialLevelName;
 extern s32 sTutorialLevelValue;
 #pragma cplusplus on
-extern "C" void fn_801619A8(void) {
+extern "C" void updateSelectedContestEntry(void) {
     // Select entry by index from the global list, call its virtual update (vfunc6), then clear active flag.
     #define SELECTED_INDEX lbl_8055E304
     #define ENTRY_LIST_PTR *((char **)sItemRegistry)
