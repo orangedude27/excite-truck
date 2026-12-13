@@ -1873,17 +1873,17 @@ extern "C" void updateDronePools(void* table, float dt) {
 extern "C" void drawDronePoolObjects(void*, void*);
 extern "C" void advanceActiveDrone(void*, float);
 void drawActiveDrone(void*);
-void drawDronePoolTable(void* container) {
-    void* entry;
-    int index;
+/* Draw every named DronePool in a drone pool table (count at +0x4C0, pools at stride 0x98) by drawing each pool's in-use drones. */ void drawDronePoolTable(void* table) {
+    void* pool;
+    int i;
 
     /* Calls drawDronePoolObjects for each 0x98-byte entry in the container (count at +0x4C0). */
-    index = 0;
-    entry = container;
-    while (index < *(int*)((char*)container + 0x4C0)) {
-        drawDronePoolObjects(container, entry);
-        entry = (char*)entry + 0x98;
-        index++;
+    i = 0;
+    pool = table;
+    while (i < *(int*)((char*)table + 0x4C0)) {
+        drawDronePoolObjects(table, pool);
+        pool = (char*)pool + 0x98;
+        i++;
     }
 }
 
