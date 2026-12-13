@@ -164,7 +164,7 @@ extern void fn_802BEB70(void);
 extern int Abend_Log(char *, char *, ...);
 extern void fn_802AE774(void);
 extern int gActiveMaterialSet;
-extern char lbl_8034A048[];
+extern char s_fanInfoTaskName[];
 extern char lbl_8034A064[];
 /* Release the wave-table workspace buffer: pass releaseBufferPointer the address of the
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
@@ -366,7 +366,7 @@ void initEnvironmentSystems(void) {
     int elapsedMs;
 
     fn_802C10B8();
-    startTime = KERNEL_GetTimeMs(name = lbl_8034A048);
+    startTime = KERNEL_GetTimeMs(name = s_fanInfoTaskName);
     fn_802BEB70();
     elapsedMs = KERNEL_GetTimeMs() - startTime;
     if (elapsedMs > 0x1F4)
