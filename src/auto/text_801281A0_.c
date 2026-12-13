@@ -923,7 +923,7 @@ void fn_801290CC(void *arena, void *block) {
 #undef ALLOC_BLOCK_FREE_TAG
 }
 
-s32 fn_801290DC(void *region, s32 size) {
+s32 allocLiteArenaBlockFromTop(void *region, s32 size) {
     /* Return an aligned address from the end of the region, or 0 if there is no room. */
     s32 alignedSize = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     s32 end = *(s32 *)((u8 *)region + 0xC);
