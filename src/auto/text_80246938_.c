@@ -943,11 +943,10 @@ static void fn_80247A0C_init(s32 a, s32 b) {
 }
 
 #pragma push
+#pragma processor 750
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_80247A0C(void) {
-#pragma opt_propagation off
-#pragma opt_lifetimes off
     s32 var_r31;
     s32 a;
     s32 b;
