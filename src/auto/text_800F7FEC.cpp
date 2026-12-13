@@ -2168,7 +2168,7 @@ extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete) {
 }
 #pragma pop
 /* nw4hbm::snd::SoundHeap::Create(): initialize the frame heap embedded at
- * +0x1C of this SoundHeap (paired with fn_800F83D0 / fn_800F83D8). */
+ * +0x1C of this SoundHeap (paired with fn_800F83D0 / soundHeapAlloc). */
 extern "C" void fn_800F83C8(void* self) {
     Create__Q46nw4hbm3snd6detail9FrameHeapFPvUl((u8*)self + 0x1C);
 }
@@ -2178,7 +2178,7 @@ extern "C" void fn_800F83D0(void* soundHeap) {
     Destroy__Q46nw4hbm3snd6detail9FrameHeapFv((u8*)soundHeap + 0x1C);
 }
 
-extern "C" void* fn_800F83D8(void* arg0, unsigned long arg1) {
+extern "C" void* soundHeapAlloc(void* arg0, unsigned long arg1) {
     /* Allocate `arg1` bytes from this SoundHeap's frame heap (at +0x1C) under
        the mutex (at +0x04), registering the SoundHeap dispose callback. */
     void* mutex = (u8*)arg0 + 4;
@@ -2190,7 +2190,7 @@ extern "C" void* fn_800F83D8(void* arg0, unsigned long arg1) {
 }
 
 /* nw4hbm::snd::SoundHeap::DisposeCallbackFunc(void*, u32, void*): the disposal callback
-   handed to FrameHeap::Alloc for every block taken from a SoundHeap (fn_800F83D8).  The
+   handed to FrameHeap::Alloc for every block taken from a SoundHeap (soundHeapAlloc).  The
    frame heap calls it with the block's data [start, start + size) as it drops the block;
    the two DisposeCallbackManager passes then tell every registered sound object that the
    range is going away -- once as a generic object, once as wave data. */
