@@ -6,7 +6,7 @@ extern int readFileExact(int, void *, int);
 extern void closeFileHandle(int *);
 extern void fn_80128658(void *);
 extern int checkTgaFile(void *, int *, int *);
-extern void *fn_802B51E4(int, int);
+extern void *allocSimpleTgaBuffer(int, int);
 extern int readTgaPixelData(int, int, int);
 extern void *fn_801284E8(void *, int);
 
@@ -116,7 +116,7 @@ out:
 
 #pragma dont_inline on
 /* Allocate a simple 2D buffer (e.g. TGA/image grid) with header: width, height, and pointer to data after header. */
-void *fn_802B51E4(int width, int height) {
+void *allocSimpleTgaBuffer(int width, int height) {
     int dataBytes = width * height * 4;
     char *buffer = fn_801284E8(lbl_8034A4E0, dataBytes + 0xC);
 
@@ -132,7 +132,7 @@ void *loadSimpleTga(void *path) {
     int height;
     void *image = 0;
     if (checkTgaFile(path, &width, &height) != 0) {
-        image = fn_802B51E4(width, height);
+        image = allocSimpleTgaBuffer(width, height);
         readTgaPixelData((int)path, *(int *)((char *)image + 8),
                     *(int *)image * *(int *)((char *)image + 4));
     }

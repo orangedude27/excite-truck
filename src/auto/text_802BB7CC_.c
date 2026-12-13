@@ -102,7 +102,7 @@ extern int writeTexelNibble(short, short, unsigned int);
     } while (i < 6);
 }
 
-extern void *fn_802B51E4(int, int);
+extern void *allocSimpleTgaBuffer(int, int);
 extern void fn_802B52B4(void *);
 extern int saveSimpleTga(int, void *);
 extern char *strchr(const char *, int);
@@ -130,7 +130,7 @@ int fn_802BBA08(void *arg0, int arg1) {
     int idx;
 
     name = (char *)arg0;
-    image = (struct Image *)fn_802B51E4(0x200, 0x200);
+    image = (struct Image *)allocSimpleTgaBuffer(0x200, 0x200);
     if (image != 0) {
         layers = &sMatMapLayerTextures[arg1];
         for (y = 0; y < 0x200; y++) {
