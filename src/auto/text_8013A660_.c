@@ -8,7 +8,7 @@ extern int stageRowFractions[];
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
 extern const float DEFAULT_ELEMENT_VALUE;
-extern float lbl_80561440;
+extern float aiDefaultSpeedBase;
 extern float lbl_80561448;
 extern float lbl_80561460;
 extern float aiSpeedFactor;
@@ -282,7 +282,7 @@ extern "C" void fn_8013AC2C(int *__restrict arg0) {
     void *entry = getContestSlotEntry(entryId);
     void *owner = getEveRecord(*(int *)((char *)entry + 4));
     Target *target = *(Target **)((char *)owner + 0x80);
-    target->f8(lbl_8032C264, lbl_80561440);
+    target->f8(lbl_8032C264, aiDefaultSpeedBase);
 }
 extern int *getSceneState(void);
 extern int fn_80135108(void);
@@ -359,7 +359,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         arg1++;
     }
     qsort(es, count, 12, fn_8013A6C4);
-    f31 = lbl_80561440;
+    f31 = aiDefaultSpeedBase;
     if ((float)(count - 1) > f31) f31 = (float)(count - 1);
     for (int k = 0; k < count; k++) {
         float d = (float)k / f31;
@@ -438,7 +438,7 @@ extern float defaultSkillRange;
         out++;
     }
     fn_8013AC78(0, entryValues);
-    aiSpeedFactor = lbl_80561440;
+    aiSpeedFactor = aiDefaultSpeedBase;
     fn_802049DC((int)(void *)lbl_8032C358, (int)(void *)&aiSpeedFactor,
                 lbl_80561450, lbl_80561454, defaultSkillRange);
     lbl_8055E160 = 1;
@@ -522,7 +522,7 @@ void fn_8013B6A4(int index, float value) {
 extern int stageRowFractions[];
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
-extern float lbl_80561440;
+extern float aiDefaultSpeedBase;
 extern float lbl_80561460;
 extern float aiSpeedFactor;
 extern char lbl_8055E161;
@@ -548,7 +548,7 @@ float getAiSpeedFactor(int index) {
     /* Return a per-index scale: if lbl_8055E161 is set, compute 1.0 - 0.01*index, otherwise read the table entry's value and scale it. */
     float value;
     if ((unsigned char)lbl_8055E161 != 0) {
-        return lbl_80561440 - lbl_80561460 * (float)index;
+        return aiDefaultSpeedBase - lbl_80561460 * (float)index;
     }
     value = *(float *)((char *)getAiSkillSpeedEntry(index) + 4);
     return value * aiSpeedFactor;
