@@ -267,39 +267,26 @@ void* getArenaMaster(void) {
 
 #pragma cplusplus on
 extern "C" void resetArenaEventState(void) {
-    /* Reset the global object's state via its vtable, clear the shared float array and status flag,
-     * run the global update step, and reset the associated timer to zero. */
-    #define gGlobalObject gArenaMaster
-    #define gSharedFloats sArenaSharedFloats
-    #define gStatusFlag arenaEventActive
-    #define gTimer modeTimer
-    #define gZeroFloat zeroF32
-    #define RunGlobalUpdate updateSelectedContestEntry
+    /* Reset the arena-event master (vtable slot f2), clear the shared float block and the
+       event-active flag, refresh the selected contest entry, then restart the mode timer. */
+    extern float sArenaSharedFloats[];
+    extern char arenaEventActive;
+    extern float modeTimer;
+    extern float zeroF32;
+    extern void updateSelectedContestEntry(void);
 
-    extern float gSharedFloats[];
-    extern char gStatusFlag;
-    extern float gTimer;
-    extern float gZeroFloat;
-    extern void RunGlobalUpdate(void);
-    ((Dummy_801B8318 *)gGlobalObject)->f2();
-    gSharedFloats[0] = gZeroFloat;
-    gStatusFlag = 0;
-    gSharedFloats[1] = gZeroFloat;
-    gSharedFloats[2] = gZeroFloat;
-    gSharedFloats[3] = gZeroFloat;
-    gSharedFloats[4] = gZeroFloat;
-    gSharedFloats[5] = gZeroFloat;
-    gSharedFloats[6] = gZeroFloat;
-    gSharedFloats[7] = gZeroFloat;
-    RunGlobalUpdate();
-    gTimer = gZeroFloat;
-
-    #undef gGlobalObject
-    #undef gSharedFloats
-    #undef gStatusFlag
-    #undef gTimer
-    #undef gZeroFloat
-    #undef RunGlobalUpdate
+    ((Dummy_801B8318 *)gArenaMaster)->f2();
+    sArenaSharedFloats[0] = zeroF32;
+    arenaEventActive = 0;
+    sArenaSharedFloats[1] = zeroF32;
+    sArenaSharedFloats[2] = zeroF32;
+    sArenaSharedFloats[3] = zeroF32;
+    sArenaSharedFloats[4] = zeroF32;
+    sArenaSharedFloats[5] = zeroF32;
+    sArenaSharedFloats[6] = zeroF32;
+    sArenaSharedFloats[7] = zeroF32;
+    updateSelectedContestEntry();
+    modeTimer = zeroF32;
 }
 #pragma cplusplus off
 /* No operation. */
