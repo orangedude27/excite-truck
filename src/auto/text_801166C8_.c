@@ -395,7 +395,7 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
 /* Fill `count` 16-bit samples at `dst` with `value`: two samples are written per word
  * (the pattern replicated into both halves), and an odd last sample with a halfword store.
  * The band decoder calls it to repeat one decoded sample (decodeBandBlock). */
-void fillSampleBuffer(s32 *dst, u16 value, u32 count) {
+/* Fills `count` 16-bit samples at `dst` with `value`: two replicated samples per word, halfword store for an odd last sample. */ void fillSampleBuffer(s32 *dst, u16 value, u32 count) {
     u32 words;
     u32 fill;
     words = count >> 1;
