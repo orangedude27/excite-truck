@@ -1144,7 +1144,7 @@ void fn_8023B220(void *object) {
 #pragma cplusplus on
 /* If the global UI/controller object reports mode 22 inactive, set this widget's
    enabled flag from the current menu state (active only in state 3). */
-extern "C" void fn_8023B284(void *widget) {
+extern "C" void refreshEraseDataWidgetEnabled(void *widget) {
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1();
