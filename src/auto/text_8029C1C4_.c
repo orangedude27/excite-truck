@@ -72,7 +72,7 @@ extern float GetPlayerSpeed(int);
 extern float DrawList_squaredDistanceToCamera(void *);
 extern int isPointInViewVolumeNoStatus(void *);
 
-void initWaterSubsystems(void) {
+/* Water subsystem init: reset per-frame state, load flat-water config, build 3D pools and shallow areas, then register waterSplashCallback if splashes or any pool/shallow entry is active. */ void initWaterSubsystems(void) {
     /* Reset per-frame water state, run water subsystem updates, and register the
        water callback if splashes or any pool/shallow-water entries are active. */
     lbl_8055F7FC = 0;
