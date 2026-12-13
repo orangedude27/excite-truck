@@ -1565,16 +1565,16 @@ void simulateFabricGroup(void *clothGroup) {
 #pragma pop
 
 #pragma dont_inline on
-void drawClothGroupMeshes(void *arg0) {
+/* Draw every cloth mesh in a fabric group: walk the 0x48-byte entries (count at +0x120) and drawClothMesh each. */ void drawClothGroupMeshes(void *group) {
     /* Call drawClothMesh for each 0x48-byte entry in the container (count at +0x120). */
-    void *entry;
-    int i;
-    i = 0;
-    entry = arg0;
-    while (i < *(int *)((char *)arg0 + 0x120)) {
-        drawClothMesh(entry);
-        entry = (char *)entry + 0x48;
-        i++;
+    void *cloth;
+    int index;
+    index = 0;
+    cloth = group;
+    while (index < *(int *)((char *)group + 0x120)) {
+        drawClothMesh(cloth);
+        cloth = (char *)cloth + 0x48;
+        index++;
     }
 }
 
