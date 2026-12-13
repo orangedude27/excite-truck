@@ -1,5 +1,5 @@
 // Symbol guide (the project cannot rename game symbols yet): closeTextureHandle
-// (fn_802B539C), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
+// (loadUMatTexture), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (fn_802B57B8), shutdownUMat, collectMaterialSets
@@ -49,7 +49,7 @@ __declspec(section ".data") extern struct UMatList lbl_804BE4AC;
 __declspec(section ".data") extern struct UMatList s_umatArchives;
 void* getMaterialSetAt(unsigned int);
 
-int fn_802B539C(int handle) {
+int loadUMatTexture(int handle) {
     // If the handle is non-null and the NAND subsystem is available, close it via the texture manager; otherwise return an error.
     int isValid = 0;
 
@@ -170,7 +170,7 @@ extern "C" void boundedSprintf(char *, int, const char *, ...);
 extern "C" int callWithCallback(int (*)(int), int);
 extern "C" int fn_802B2C34(void *, void *);
 extern "C" int mrModelCreateInstance(void *, int, int, int);
-extern "C" int fn_802B539C(int);
+extern "C" int loadUMatTexture(int);
 extern "C" void *MRModel_LoadModel(void *);
 extern const char lbl_8055CE20[];
 __declspec(section ".sdata") extern const char lbl_8055CE20[];
@@ -213,7 +213,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
         boundedSprintf(nameBuffer, 0x20, labelTable + 0x60, texIndex + 1);
         texItem = manager->getNamed(nameBuffer, texParent);
         *(void **)(texEntry + 0xC) = texItem;
-        lookupResult = callWithCallback((int (*)(int))fn_802B539C, (int)texItem);
+        lookupResult = callWithCallback((int (*)(int))loadUMatTexture, (int)texItem);
         *(int *)(texEntry + 0x10) = lookupResult;
         texIndex++;
         texEntry += 8;
