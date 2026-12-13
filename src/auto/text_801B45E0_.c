@@ -161,7 +161,7 @@ extern void fn_801B4720(int);
 #pragma push
 #pragma small_data off
 /* Initialize a FramePool: set frame count, allocate its frame records and backing buffer, then reset state. */
-void fn_801B46BC(void *framePool, int frameCount, int bufferSize) {
+void initFramePool(void *framePool, int frameCount, int bufferSize) {
     *(int *)((char *)framePool + 0x1C) = frameCount;
     *(int *)((char *)framePool + 0x18) = operatorNewArray(frameCount * 0xC, &lbl_80335DB8);
     *(int *)((char *)framePool + 4) = bufferSize;
@@ -285,7 +285,7 @@ int fn_801B4818(void) { return 0x100000; }
     ((void (*)(void *))fn_801B45E0)((void *)(self + 4));
     size = ((int (*)(int))fn_801B4818)(self);
     ((void (*)(int, int *, int *, int))logReplayAllocation)(self, &base, &offset, size);
-    ((void (*)(void *, int, int))fn_801B46BC)((void *)(self + 4), offset, base);
+    ((void (*)(void *, int, int))initFramePool)((void *)(self + 4), offset, base);
     *(char *)self = 0;
     return self;
 }
