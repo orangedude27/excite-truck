@@ -2680,13 +2680,15 @@ int stampGetWidth(int);
 int stampGetHeight(int);
 extern "C" char lbl_8033D504[];
 extern "C" s32 fn_802C2FC4(s32);
-extern "C" /* Deleting destructor: installs lbl_8033D504 vtable, releases the owned handle at +4 via fn_802C2FC4, and optionally frees the object. */
-void *destroyCanvasImage(void *object, s32 deleteFlag) {
-    s32 ownedHandle;
+/* Deleting destructor for a CanvasImage (makeImageFromPath's .cvs objects):
+ * reinstall the class vtable lbl_8033D504, release the loaded canvas handle
+ * at +4 via releaseResource, and free the object when deleteFlag is positive. */
+extern "C" void *destroyCanvasImage(void *object, s32 deleteFlag) {
+    s32 canvasHandle;
     if (object != 0) {
-        ownedHandle = *(s32 *)((char *)object + 4);
+        canvasHandle = *(s32 *)((char *)object + 4);
         *(char **)object = lbl_8033D504;
-        if (ownedHandle != 0) fn_802C2FC4(ownedHandle);
+        if (canvasHandle != 0) fn_802C2FC4(canvasHandle);
         if (deleteFlag > 0) ((s32 (*)(void *))fn_80128668)(object);
     }
     return object;
