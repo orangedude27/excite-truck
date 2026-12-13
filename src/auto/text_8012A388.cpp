@@ -134,7 +134,7 @@ extern "C" const char lbl_8032ADA0[];
 extern "C" const char lbl_8032ADDC[];
 
 extern "C" void *destroyResourceSet(void *, s32);
-extern "C" void fn_8012CA40(void *);
+extern "C" void releaseAsyncResourceSet(void *);
 extern "C" void waitForResourceLoad(s32, s32);
 extern "C" void removeNodeToFreeList(void *, void *);
 extern "C" void destroyMountRequest(void *);
@@ -2278,7 +2278,7 @@ extern "C" void fn_8012D8A8(s32 arg0) {
         freePhysBlock(*(s32 *)((char *)arg0 + 0xC8));
         *(s32 *)((char *)arg0 + 0xB8) = 0;
         destroyResourceSet((void *)(arg0 + 4), -1);
-        fn_8012CA40((void *)arg0);
+        releaseAsyncResourceSet((void *)arg0);
     }
 }
 
@@ -3682,7 +3682,7 @@ extern "C" void loadPoolReleaseObject(void *object) {
   extern "C" void **gAsyncResourceSetPool;
 /* Return one item to the shared pool tracked by gAsyncResourceSetPool and destroy the pool
  * when the last outstanding reference is released. */
-extern "C" void fn_8012CA40(void *arg0) {
+extern "C" void releaseAsyncResourceSet(void *arg0) {
     objectPoolFree(gAsyncResourceSetPool, arg0);
     if (--gAsyncResourceSetUseCount == 0) {
         delete (Unk8012A570 *)gAsyncResourceSetPool;
