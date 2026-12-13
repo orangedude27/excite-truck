@@ -65,7 +65,7 @@ extern s32 lbl_8055EF74;
 extern s32 destroyUiGroup(s32);
 extern s32 Abend_Panic(const char *, ...);
 extern char lbl_8033D7EC[];
-extern void fn_80218464();
+extern void updateUiGroup();
 extern u32 lbl_8055EF98;
 extern char lbl_8055EF99;
 __declspec(section ".data") extern f32 s_floatEpsilon;
@@ -259,7 +259,7 @@ void fn_80216194(void) {
 }
 
 #define sPrimaryGroup     sPrimaryUiGroup
-#define updateGroup       fn_80218464
+#define updateGroup       updateUiGroup
 #pragma dont_inline on
 /* Run the per-group update on every registered window group, skipping the primary group unless includePrimary is set and skipping empty slots. */ void updateAllUiGroups(s32 includePrimary) {
     /* Run the per-group update on every registered window group, skipping the
