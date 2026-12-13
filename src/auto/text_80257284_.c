@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void buildRecordValueTable();
-void *fn_80257470(void *);
+void *constructProfileSelector(void *);
 void *UITable_ReadCellText(void *, int, int, int);
 void UITable_WriteCell(void *, int, int, void *, int);
 void fn_80257A6C(int *, int, int);
@@ -90,7 +90,7 @@ void fn_80257284(void)
     unloadModeResources();
     fn_80012780();
   }
-  fn_80257470(frame.object);
+  constructProfileSelector(frame.object);
   p0 = &frame.object[0];
   p7 = &frame.object[7];
   p21 = &frame.object[21];
@@ -170,7 +170,7 @@ void fn_80257284(void)
 #pragma pop
 
 #pragma scheduling invalid_target
-void *fn_80257470(void *arg0) {
+void *constructProfileSelector(void *arg0) {
     /* Initialize the object's vtable and sub-tables at +0x1C, +0x54, and +0x18C. */
     #define kVTable lbl_80344CF0
     #define kSubTableSizesA lbl_80563AA8
@@ -200,7 +200,7 @@ void *fn_80257470(void *arg0) {
    itself only when the deleting flag is set (the caller above passes -1, it
    sits on the stack). */
 /* Destructor of the profile/record selector: destroys its three UITables (profile list, record list, record values) and frees the object when deletingFlag > 0. */ int destroyProfileSelector(int self, int deletingFlag) {
-    /* The object's three UITables, by offset; fn_80257470 builds them. */
+    /* The object's three UITables, by offset; constructProfileSelector builds them. */
     enum {
         PROFILE_TABLE = 0x1C, /* the profiles by name (buildProfileSelectorTable) */
         RECORD_TABLE = 0x54,  /* the records of the selected profile */
