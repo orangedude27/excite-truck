@@ -184,7 +184,7 @@ void fn_801E21B4(void *collisionGroup) {
 #undef CollisionSystem_commit
 }
 /* Clears collision-group readiness and tears down both active collision groups (vtable slot at +0x14), then clears their pointers. */
-void destroyCollisionGroups(void) {
+/* Clear collision-group readiness and destroy both active collision groups (vtable slot +0x14), then null their pointers. */ void destroyCollisionGroups(void) {
     collisionGroupsReady = 0;
     if (primaryCollisionGroup != 0) {
         ((void (*)(void))(*(void **)((char *)primaryCollisionGroup + 0x14)))();
