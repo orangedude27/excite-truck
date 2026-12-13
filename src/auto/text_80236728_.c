@@ -63,7 +63,7 @@ extern char lbl_80340970[];
 extern int lbl_8055F0B0;
 extern int lbl_8055F0B4;
 extern int lbl_8055F0B8;
-extern char *lbl_8055F0BC;
+extern char *uiAnimeQueueHead;
 extern char *lbl_8055F0C0;
 extern char lbl_8055F0C4;
 extern char lbl_8055F0C5;
@@ -78,7 +78,7 @@ extern char lbl_80340910[];
 #pragma push
 #pragma scheduling invalid_target
 void initUiAnime(void) {
-#define sUiAnimeHead lbl_8055F0BC
+#define sUiAnimeHead uiAnimeQueueHead
 #define sUiAnimeTail lbl_8055F0C0
 #define sUiAnimeStarted lbl_8055F0C4
 #define sUiAnimeStartedTwiceMsg lbl_80340910
@@ -107,7 +107,7 @@ void fn_80236774(void) {
 extern char *constructUiAnimeNode(void);
 #pragma scheduling priority
 /* Append a fresh AnimeSetStack node to the uiAnime queue: link it at the tail, snapshot the pending animation managers and force-active/mode flags into it, then reset those pending globals for the next node. */ void appendUiAnimeNode(void) {
-#define sUiAnimeHead        lbl_8055F0BC
+#define sUiAnimeHead        uiAnimeQueueHead
 #define sUiAnimeTail        lbl_8055F0C0
 #define sUiAnimeManager0    lbl_8055F0B0
 #define sUiAnimeManager1    lbl_8055F0B4
@@ -157,12 +157,12 @@ extern char *constructUiAnimeNode(void);
 extern void destroyUiAnimeNode(void *);
 void removeUiAnimeTailNode(void) {
     QueueNode_80236848 *end = (QueueNode_80236848 *)lbl_8055F0C0;
-    QueueNode_80236848 *node = (QueueNode_80236848 *)lbl_8055F0BC;
+    QueueNode_80236848 *node = (QueueNode_80236848 *)uiAnimeQueueHead;
 
     /* Remove and destroy the queue's tail node (or the only node), updating head/tail links. */
     if (node == end) {
         destroyUiAnimeNode(end);
-        lbl_8055F0BC = 0;
+        uiAnimeQueueHead = 0;
         lbl_8055F0C0 = 0;
         return;
     }
