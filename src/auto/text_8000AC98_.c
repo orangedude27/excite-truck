@@ -104,17 +104,18 @@ int activeModeNeedsStateSave(void) {
     }
 }
 
-/* Returns true when the current state-table entry is one of the special states (indices 1, 0x12, or 0x18). */
+/* True for the game modes that only react to a changed input nibble (repeat
+ * suppression): mode-table entries 1, 0x12 and 0x18 of the 0x14-byte table at gGameModeTable. */
 int modeIgnoresRepeatedInput(void) {
- int stateIndex = ((char *)sActiveGameState - gGameModeTable) / 0x14;
- switch (stateIndex) {
- case 0x12:
- case 1:
- case 0x18:
-  return 1;
- default:
-  return 0;
- }
+    int stateIndex = ((char *)sActiveGameState - gGameModeTable) / 0x14;
+    switch (stateIndex) {
+    case 0x12:
+    case 1:
+    case 0x18:
+        return 1;
+    default:
+        return 0;
+    }
 }
 
 /* sPlayerRecords: one record per player (4).  fn_8000AF1C fills `value` from the
