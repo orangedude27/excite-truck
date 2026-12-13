@@ -3244,24 +3244,24 @@ extern "C" s32 lbl_8055A05C[1];
 extern "C" s32 fn_8015C074(void) { return 0; }
 
 /* Destroys an object: clears its embedded list header fields and optionally frees it (operator delete). */
-extern "C" void* destroyListHolder(void* arg0, s32 arg1) {
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            if (arg0 != 0) {
-                if ((u32)arg0 + 8 != 0) {
-                    if ((u32)arg0 + 8 != 0) {
-                        if ((u32)arg0 + 8 != 0) {
-                            *(u32*)((u8*)arg0 + 8) = 0;
-                            *(u32*)((u8*)arg0 + 0xC) = 0;
-                            *(u32*)((u8*)arg0 + 0x10) = 0;
+/* Clears the embedded list header fields (+0x8/0xC/0x10), then frees the object through the ring allocator when deleteFlag > 0. */ extern "C" void* destroyListHolder(void* obj, s32 deleteFlag) {
+    if (obj != 0) {
+        if (obj != 0) {
+            if (obj != 0) {
+                if ((u32)obj + 8 != 0) {
+                    if ((u32)obj + 8 != 0) {
+                        if ((u32)obj + 8 != 0) {
+                            *(u32*)((u8*)obj + 8) = 0;
+                            *(u32*)((u8*)obj + 0xC) = 0;
+                            *(u32*)((u8*)obj + 0x10) = 0;
                         }
                     }
                 }
             }
         }
-        if (arg1 > 0) fn_80128668(arg0);
+        if (deleteFlag > 0) fn_80128668(obj);
     }
-    return arg0;
+    return obj;
 }
 
 #pragma scheduling on
