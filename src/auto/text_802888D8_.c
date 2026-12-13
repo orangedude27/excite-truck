@@ -72,7 +72,7 @@ extern int getTrackCount(void);
 extern int emitRadiatorSmokeTrack(int *, int);
 extern int destroyEffect(int);
 extern int fn_80128668(void *);
-extern void *fn_80288B88(void *, int);
+extern void *destroyEngineSmokeMgr(void *, int);
 extern void *destroySmokeEffectObject(void *, int);
 extern void *__dt__12PhysicsWorldFv_80289C20(void *, int);
 extern void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *, int);
@@ -114,7 +114,7 @@ void shutdownSmokeSystems(void) {
     sMiscSmokeMgr = 0;
     __dt__Q210JASDrumSet5TPercFv_802894F4((void *)sExhaustSmokeMgr, 1);
     sExhaustSmokeMgr = 0;
-    fn_80288B88((void *)sEngineSmokeMgr, 1);
+    destroyEngineSmokeMgr((void *)sEngineSmokeMgr, 1);
     sEngineSmokeMgr = 0;
 }
 
@@ -210,7 +210,7 @@ int getTrackCount(void);
 int destroyEffect(int);
 int fn_80128668(void *);
 /* Releases the three owned objects at +0x60/+0x64/+0x68 and optionally frees this object (arg1 > 0). */
-void *fn_80288B88(void *object, int shouldFree) {
+void *destroyEngineSmokeMgr(void *object, int shouldFree) {
     if (object != 0) {
         destroyEffect(*(int *)((char *)object + 0x68));
         destroyEffect(*(int *)((char *)object + 0x64));
