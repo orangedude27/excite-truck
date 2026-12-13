@@ -64,7 +64,7 @@ void unregisterManager(void) {
 }
 
 #pragma cplusplus on
-extern "C" void initAllManagers(void) {
+/* Run every registered boot-time manager's init virtual (vtable +0xC) at race start. */ extern "C" void initAllManagers(void) {
     /* Call the second virtual method on each registered object. */
     class Dummy_801D0E0C {
     public:
