@@ -129,7 +129,7 @@ void fn_801EA400(void) {
     fn_801EBCAC();
 }
 
-void stepSceneFrame(s32 arg0, s32 arg1) {
+/* Per-frame scene step: save the player's view value (config +0x34), refresh the camera projection, step the UI-only scene case (fn_801FC904), refresh projection again, draw the weather layer, refresh projection, then step the EB scene (fn_801FC908) with param. */ void stepSceneFrame(s32 drawList, s32 param) {
     /* Save the current entity's progress, reset/update scene state, then
        restore progress and advance the scene with the given parameter. */
     f32 savedProgress = fn_801E8738(-1);
@@ -138,7 +138,7 @@ void stepSceneFrame(s32 arg0, s32 arg1) {
     fn_801EA28C(-1, savedProgress);
     drawWeatherLayer();
     refreshCameraProjection(-1, savedProgress);
-    fn_801FC908(arg1);
+    fn_801FC908(param);
 }
 
 char isFixedViewMode(void) {
