@@ -36,7 +36,7 @@ int fn_801FC8DC(void) {
 /* Release the "track.grf" EB resource: the shutdown half of the pair whose init
  * is fn_801FC8A8 / fn_801FC8DC.  Tail-calls fn_801FC8D8 (-> shutdownEBSceneContext), which
  * releases the two resource handles gSoundModelHandle / gParamModelHandle, clears the
- * 24-entry cached subsystem table lbl_804885E8 and frees the EB context
+ * 24-entry cached subsystem table gEBCachedValues and frees the EB context
  * gEBSceneContext (or resets the UI subsystems when there is none).  The race's
  * WorldEndCommon (endWorldCommon) calls this while tearing the world down. */
 void fn_801FC900(void) {

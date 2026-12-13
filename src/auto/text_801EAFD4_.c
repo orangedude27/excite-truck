@@ -35,7 +35,7 @@ extern void initWorldGridWaterFallback(void);
 extern void fn_802AEAA8(void);
 extern s32 mrModelCreateFromPath(void *, s32, s32);
 extern s32 gEBGetterTable[];
-extern s32 lbl_804885E8[];
+extern s32 gEBCachedValues[];
 extern f32 lbl_80562E68;
 extern f32 gRenderScaleFactors[2];
 extern void fn_801EB9A4(s32 *);
@@ -112,7 +112,7 @@ s32 isKnownModelType(s32 modelType) {
 #pragma dont_inline on
 s32 getCachedModelSystem(void *node) {
     /* Look up the cached subsystem object for this node's model-type id (word 4) in the 24-entry cache table. */
-    return lbl_804885E8[((u32 *)node)[4]];
+    return gEBCachedValues[((u32 *)node)[4]];
 }
 #pragma dont_inline off
 
@@ -505,7 +505,7 @@ extern s32 fn_801EB96C(s32 *, s32);
 /* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
 void cacheEBValues(void) {
 #define descriptorTable gEBGetterTable
-#define cachedValues lbl_804885E8
+#define cachedValues gEBCachedValues
     s32 *descriptor = descriptorTable;
     s32 *cacheSlot = cachedValues;
     u32 index = 0;
@@ -518,7 +518,7 @@ void cacheEBValues(void) {
 
 /* Destroy all cached subsystem objects stored in the table. */
 void destroyCachedSubsystems(void) {
-#define sCachedSubsystemTable lbl_804885E8
+#define sCachedSubsystemTable gEBCachedValues
     s32 *entry = sCachedSubsystemTable;
     u32 index;
     for (index = 0; index < 0x18; index++, entry++) {
@@ -539,7 +539,7 @@ extern "C" void fn_801EB90C(void) {
         virtual void u3();
         virtual void f();
     };
-    void **entryPtr = (void **)lbl_804885E8;
+    void **entryPtr = (void **)gEBCachedValues;
     u32 index;
     for (index = 0; index < 0x18; index++, entryPtr++) {
         ((Entry *)*entryPtr)->f();
@@ -723,7 +723,7 @@ void fn_801EBC70(void) {
 }
 
 #pragma cplusplus on
-/* If the global subsystem object exists, invoke virtual method v5() on each of the 24 entries in lbl_804885E8. */
+/* If the global subsystem object exists, invoke virtual method v5() on each of the 24 entries in gEBCachedValues. */
 extern "C" void fn_801EBCAC(void) {
     class Entry {
     public:
@@ -735,7 +735,7 @@ extern "C" void fn_801EBCAC(void) {
         virtual void v5();
     };
     if (gEBSceneContext != 0) {
-        s32 *entryPtr = lbl_804885E8;
+        s32 *entryPtr = gEBCachedValues;
         u32 index = 0;
         for (; index < 0x18; index++, entryPtr++) {
             Entry *entry = (Entry *)*entryPtr;
@@ -884,7 +884,7 @@ extern double __fabs(double);
     f32 scale, sine, tmp, fade, magnitude, cosine;
     s32 scaled, intensity;
     if (gEBSceneContext != 0) {
-        ((EBF00Widget *)lbl_804885E8[3])->setVisible(0);
+        ((EBF00Widget *)gEBCachedValues[3])->setVisible(0);
         if (gParamModelHandle != -1) {
             DrawList_copyCurrentMatrix(l.modelMtx);
             scale = lbl_80562E68 - lbl_8055EBA4;
@@ -902,7 +902,7 @@ extern double __fabs(double);
             l.modelMtx[8] = lbl_80562E68;
             MRModel_SetInstanceTransform(gParamModelHandle, l.modelMtx);
         }
-        ((EBF00Widget *)lbl_804885E8[6])->setVisible(0);
+        ((EBF00Widget *)gEBCachedValues[6])->setVisible(0);
         entry = fn_801E7E34() + getCurrentPlayerIndex() * 0xE0;
         fade = *(f32 *)(entry + 0xD8);
         magnitude = (f32)__fabs((double)fade);
