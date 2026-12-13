@@ -28,7 +28,7 @@ extern "C" char gRingChallengeControllerVtbl[];
 extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
-extern "C" void removeFromList(void *, s32);
+extern "C" void unlinkAndFreeNode(void *, s32);
 extern "C" void *fn_8000AC38(void);
 extern "C" void *getQuietValueFile(void);
 extern "C" s32 countAvailableRingSets(void);
@@ -600,7 +600,7 @@ extern "C" void *createRingChallengeMaster(void *setup) {
         }
         /* the original tests the field's address, which is never null */
         if ((u32)object + 0x14 != 0) releaseValueFile((s32)self->obstacleTable);
-        removeFromList(object, 0); /* unlink from the dispatch list, keep the memory */
+        unlinkAndFreeNode(object, 0); /* unlink from the dispatch list, keep the memory */
         if (freeFlag > 0) fn_80128668(object);
     }
     return object;
@@ -1423,7 +1423,7 @@ extern "C" void shutdownModelSubsystem(void);
 extern "C" void freeNewArrayBlock(s32);
 extern "C" void releaseValueFile(s32);
 extern "C" void releaseArtSet(void *, char *);
-extern "C" void removeFromList(void *, s32);
+extern "C" void unlinkAndFreeNode(void *, s32);
 extern "C" void destroyEntrySetHolder(s32, s32);
 #pragma cplusplus on
 #pragma scheduling 603
@@ -1475,7 +1475,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
    object = *(VObj **)((u8 *)master + 0x4C);
    if (object != 0) { freeNewArrayBlock(*(s32 *)((u8 *)object + 0xC)); if (object != 0) { *(s32 *)object = 0; *(s32 *)((u8 *)object + 4) = 0; *(s32 *)((u8 *)object + 8) = 0; } fn_80128668(object); }
    if ((u8 *)master + 0x44 != 0) releaseValueFile(*(s32 *)((u8 *)master + 0x44));
-   removeFromList((u8 *)master + 0x30, 0);
+   unlinkAndFreeNode((u8 *)master + 0x30, 0);
   }
   /* Clear the master's name/handle fields, then optionally free the master itself. */
   if ((u8 *)master + 4 != 0) { if ((u8 *)master + 4 != 0) { *(s32 *)((u8 *)master + 4) = 0; *(s32 *)((u8 *)master + 8) = 0; *(s32 *)((u8 *)master + 0xC) = 0; } }

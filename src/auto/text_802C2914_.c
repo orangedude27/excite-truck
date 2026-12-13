@@ -17,7 +17,7 @@ void fn_802C2914(void *node) {
 
 /* Unlink `node` from the treeShadowNodeList list if present, optionally free it,
    and return the original pointer. */
-int removeFromList(void *node, int shouldFree) {
+int unlinkAndFreeNode(void *node, int shouldFree) {
     void *cur;
     void **link;
     if (node != 0) {
