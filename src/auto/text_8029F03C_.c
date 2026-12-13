@@ -145,20 +145,20 @@ void fn_8029F0D0(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void updateTrackEffectsAndClearScreenRects(void) {
+/* Update track effects, then clear the per-view screen-rect table (one u32 per racer). */ void updateTrackEffectsAndClearScreenRects(void) {
     /* Update track effects and clear all per-entry track-effect states. */
-    int clearValue;
-    int byteOffset;
-    int entryIndex;
+    int zero;
+    int offset;
+    int i;
 
     updateTrackEffects();
-    entryIndex = 0;
-    byteOffset = 0;
-    clearValue = 0;
-    while (entryIndex < GetRacerCount()) {
-        entryIndex++;
-        *(int *)((char *)gScreenRectTab + byteOffset) = clearValue;
-        byteOffset += 4;
+    i = 0;
+    offset = 0;
+    zero = 0;
+    while (i < GetRacerCount()) {
+        i++;
+        *(int *)((char *)gScreenRectTab + offset) = zero;
+        offset += 4;
     }
 }
 #pragma pop
