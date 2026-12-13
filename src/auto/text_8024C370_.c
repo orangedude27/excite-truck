@@ -467,7 +467,7 @@ int disableActiveWindowGroup(int);
 int setActiveWindowMenuIndex(void);
 // For each of the 4 per-slot flags in gPlayerSlotInUseFlags, if clear calls disableActiveWindowGroup(slot+1),
 // then calls getCurrentIdentSlot and setActiveWindowMenuIndex.
-void fn_8024CBF4(void) {
+void updatePlayerSlotGroups(void) {
     unsigned char *p = &gPlayerSlotInUseFlags;
     int i = 0;
     do {
@@ -512,7 +512,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
   args[37] = (int) arg1;
   args[8] = 0;
   args[9] = 0;
-  args[7] = (int) ((char *) (&fn_8024CBF4));
+  args[7] = (int) ((char *) (&updatePlayerSlotGroups));
   args[5] = (int) lbl_8055BAC0;
   args[6] = 8;
   args[10] = (int) lbl_8055C01C;
