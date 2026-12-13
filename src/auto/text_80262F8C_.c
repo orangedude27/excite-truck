@@ -676,7 +676,7 @@ void fn_80263BCC(void *setting) {
 #pragma scheduling on
 /* Sync this object's state with the current selection, updating its child and
  * selected flags when its id matches. */
-void fn_80263CA8(void *obj) {
+void updateControllerSpeakerMenuItemSelection(void *obj) {
     if (*((u8 *)obj + 0x2A) != 0) {
         void *child = *(void **)((u8 *)obj + 0x30);
         *((u8 *)obj + 0x2A) = 0;
