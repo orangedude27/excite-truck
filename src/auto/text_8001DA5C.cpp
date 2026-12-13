@@ -500,35 +500,35 @@ extern "C" f32 getSinePulse(s32);
 extern f32 gOverheatNotStartedTime;
 #pragma scheduling off
 /* Initializes eight 3-float overlay slots (indices 1-24) to (sentinel, zero, zero). */
-extern "C" void resetOverheatOverlaySlots(void* overlay) {
+/* Reset the eight players' overheat overlay slots (start time, level, warn level) to (-999 not-started, 0, 0). */ extern "C" void resetOverheatOverlaySlots(void* overlays) {
     f32 zeroValue;
     f32 sentinelValue;
     sentinelValue = gOverheatNotStartedTime;
     zeroValue = lbl_80560474;
-    ((f32*)overlay)[1] = sentinelValue;
-    ((f32*)overlay)[2] = zeroValue;
-    ((f32*)overlay)[3] = zeroValue;
-    ((f32*)overlay)[4] = sentinelValue;
-    ((f32*)overlay)[5] = zeroValue;
-    ((f32*)overlay)[6] = zeroValue;
-    ((f32*)overlay)[7] = sentinelValue;
-    ((f32*)overlay)[8] = zeroValue;
-    ((f32*)overlay)[9] = zeroValue;
-    ((f32*)overlay)[10] = sentinelValue;
-    ((f32*)overlay)[11] = zeroValue;
-    ((f32*)overlay)[12] = zeroValue;
-    ((f32*)overlay)[13] = sentinelValue;
-    ((f32*)overlay)[14] = zeroValue;
-    ((f32*)overlay)[15] = zeroValue;
-    ((f32*)overlay)[16] = sentinelValue;
-    ((f32*)overlay)[17] = zeroValue;
-    ((f32*)overlay)[18] = zeroValue;
-    ((f32*)overlay)[19] = sentinelValue;
-    ((f32*)overlay)[20] = zeroValue;
-    ((f32*)overlay)[21] = zeroValue;
-    ((f32*)overlay)[22] = sentinelValue;
-    ((f32*)overlay)[23] = zeroValue;
-    ((f32*)overlay)[24] = zeroValue;
+    ((f32*)overlays)[1] = sentinelValue;
+    ((f32*)overlays)[2] = zeroValue;
+    ((f32*)overlays)[3] = zeroValue;
+    ((f32*)overlays)[4] = sentinelValue;
+    ((f32*)overlays)[5] = zeroValue;
+    ((f32*)overlays)[6] = zeroValue;
+    ((f32*)overlays)[7] = sentinelValue;
+    ((f32*)overlays)[8] = zeroValue;
+    ((f32*)overlays)[9] = zeroValue;
+    ((f32*)overlays)[10] = sentinelValue;
+    ((f32*)overlays)[11] = zeroValue;
+    ((f32*)overlays)[12] = zeroValue;
+    ((f32*)overlays)[13] = sentinelValue;
+    ((f32*)overlays)[14] = zeroValue;
+    ((f32*)overlays)[15] = zeroValue;
+    ((f32*)overlays)[16] = sentinelValue;
+    ((f32*)overlays)[17] = zeroValue;
+    ((f32*)overlays)[18] = zeroValue;
+    ((f32*)overlays)[19] = sentinelValue;
+    ((f32*)overlays)[20] = zeroValue;
+    ((f32*)overlays)[21] = zeroValue;
+    ((f32*)overlays)[22] = sentinelValue;
+    ((f32*)overlays)[23] = zeroValue;
+    ((f32*)overlays)[24] = zeroValue;
 }
 #pragma scheduling on
 extern char overheatOverlayVTable[];
