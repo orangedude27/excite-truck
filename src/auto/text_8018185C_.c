@@ -111,7 +111,7 @@ extern char lbl_803325E8[];
 void fn_8018C510(void);
 void __AXDSPInitCallback_801AFC38(void);
 void destroyVehiclePools(void);
-extern float lbl_80434930[];
+extern float sDirtyTruckParams[];
 extern float lbl_80434908[];
 extern float lbl_80434950[];
 extern float gCarTable[];
@@ -289,7 +289,7 @@ void fn_801819A0(void *dst, const float * __restrict arg1, void *arg2, float sca
     fn_8018185C(dst, values);
 }
 float fn_80181A14(void *truck) {
-#define dirtyParams lbl_80434930
+#define dirtyParams sDirtyTruckParams
 #define normalParams lbl_80434908
     /* Scale the object's value at +0x2d8 by a tuning factor picked from the dirty or normal parameter table, based on the dirty flag at +0x259d. */
     float factor;
@@ -335,9 +335,9 @@ float fn_80181AC0(void) {
 
 #pragma dont_inline fn_80181AEC
 /* Return truck tuning parameter [3] from the shared "dirty"/interpolated
- * parameter table lbl_80434930; updateTruckDirtySpeed uses it as the base scale when
+ * parameter table sDirtyTruckParams; updateTruckDirtySpeed uses it as the base scale when
  * blending an object's value at +0x258C. */
-float fn_80181AEC(void) { return lbl_80434930[3]; }
+float fn_80181AEC(void) { return sDirtyTruckParams[3]; }
 
 static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
     p[0] = lbl_80561CD4;
@@ -2470,7 +2470,7 @@ void fn_8018A08C(void *object) {
 #pragma dont_inline on
 /* Mark this object dirty and update its scaled value at +0x258C by blending a base factor with the given interpolation factor. */
 void updateTruckDirtySpeed(void *object, float blendFactor) {
-#define interpolatedValue lbl_80434930
+#define interpolatedValue sDirtyTruckParams
     float baseValue;
     *((unsigned char *)object + 0x259d) = 1;
     baseValue = *(float *)((unsigned char *)object + 0x2cc) * fn_80181AEC();
@@ -2482,8 +2482,8 @@ void updateTruckDirtySpeed(void *object, float blendFactor) {
 #pragma dont_inline reset
 #pragma pop
 int fn_8018A100(void *truck) {
-    /* Return whether this truck's +0x2618 timer has exceeded the tuning threshold at lbl_80434930[1]. */
-    return *(float *)((unsigned char *)truck + 0x2618) > lbl_80434930[1];
+    /* Return whether this truck's +0x2618 timer has exceeded the tuning threshold at sDirtyTruckParams[1]. */
+    return *(float *)((unsigned char *)truck + 0x2618) > sDirtyTruckParams[1];
 }
 
 #pragma cplusplus on
