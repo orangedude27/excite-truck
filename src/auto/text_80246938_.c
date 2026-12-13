@@ -766,7 +766,7 @@ s32 fn_8024762C(void) {
 /* Selects the current menu entry's default item, enables each selectable child
  * item (count from the menu config table at gMenuConfigTable[menuIndex].count),
  * then moves focus to item 0x14. */
-void fn_8024768C(void) {
+void applyMenuDefaults(void) {
 #define gSelectedMenuItem lbl_8055BEAC
 #define gMenuConfigTable lbl_802FA3B4
 #define gCurrentMenuIndex lbl_8055F26C
@@ -1103,7 +1103,7 @@ int fn_80247C18() {
  if (lbl_8055BEC0 < 0 || lbl_8055BEC0 != v) lbl_8055BEAC = (void *)table[0];
  lbl_8055BEC0 = v;
  frame.items[0] = 0; frame.items[1] = 5; frame.items[2] = (s32)&frame.title; frame.items[4] = 0; frame.items[3] = 0;
- frame.items[5] = (s32)&lbl_8055BAC0; frame.items[6] = 8; frame.items[7] = (s32)fn_8024768C; frame.items[9] = 0; frame.items[8] = 0;
+ frame.items[5] = (s32)&lbl_8055BAC0; frame.items[6] = 8; frame.items[7] = (s32)applyMenuDefaults; frame.items[9] = 0; frame.items[8] = 0;
  frame.items[10] = (s32)&lbl_8055BABC; frame.items[11] = 8; frame.items[12] = (s32)fn_80247768; frame.items[13] = 1; frame.items[14] = 0;
  frame.items[16] = 6; frame.items[15] = (s32)&lbl_8055B860; frame.items[17] = 0; frame.items[18] = -1; frame.items[19] = 0x1b;
  frame.items[21] = 0; frame.items[20] = (s32)(base + 0x2ec); frame.items[22] = 0; frame.items[23] = 1; frame.items[24] = 0;
