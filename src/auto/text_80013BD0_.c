@@ -39,7 +39,7 @@ typedef struct { void *vtable; s32 field4; } VtblObj;
 extern f32 lbl_80560360, lbl_80560368, lbl_8056036C, lbl_80560370, lbl_80560374, lbl_80560398;
 extern f32 readFrameTime(void);
 extern f32 readFrameTime(void);
-extern f32 lbl_80560360, lbl_80560364, lbl_80560398;
+extern f32 lbl_80560360, gFadeDuration, lbl_80560398;
 extern u8 lbl_802FCB98[];
 extern u8 lbl_802FCE18[];
 extern void writeTextNumber(void *, s32, s32);
@@ -103,7 +103,7 @@ void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 void fn_80013C98(f32 *value) {
     f32 step;
     if (readFrameTime() > lbl_80560360) {
-        step = readFrameTime() / lbl_80560364;
+        step = readFrameTime() / gFadeDuration;
         step = *value + step;
         step = step < lbl_80560368 ? step : lbl_80560368;
         *value = step;
@@ -114,7 +114,7 @@ void fn_80013C98(f32 *value) {
 void fn_80013CFC(f32 *valuePtr) {
     f32 step;
     if (readFrameTime() > lbl_80560360) {
-        step = readFrameTime() / lbl_80560364;
+        step = readFrameTime() / gFadeDuration;
         step = *valuePtr - step;
         step = step > lbl_80560360 ? step : lbl_80560360;
         *valuePtr = step;
