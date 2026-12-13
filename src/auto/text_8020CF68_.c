@@ -50,7 +50,7 @@ extern void DrawList_resetAlpha(void);
 extern int lbl_8055EE74, lbl_8055EE78, lbl_8055EEA0;
 extern void *lbl_8055EE7C, *lbl_8055EE80;
 extern char lbl_8055EE94;
-extern float lbl_8055EE84, lbl_8055EE88, lbl_8055EE8C, lbl_8055EE90, lbl_8055EE98, lbl_8055EE9C;
+extern float lbl_8055EE84, lbl_8055EE88, sMusicVolume, lbl_8055EE90, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_8056331C, lbl_80563320;
 extern float lbl_8056332C;
 __declspec(section ".data") extern float s_floatEpsilon;
@@ -110,12 +110,12 @@ void fn_8020CF6C(int arg0) {
 
 case_zero: {
         float value = lbl_80563318;
-        value += lbl_8055EE8C;
+        value += sMusicVolume;
         if (value < lbl_8056331C)
-            lbl_8055EE8C = lbl_8056331C;
+            sMusicVolume = lbl_8056331C;
         else
-            lbl_8055EE8C = value;
-        setMusicMixerVolume(lbl_8055EE8C);
+            sMusicVolume = value;
+        setMusicMixerVolume(sMusicVolume);
         return;
     }
 
@@ -142,7 +142,7 @@ extern void applyEffectsVolume(void);
 extern void fn_8000C730(void);
 extern void fn_8020D0CC(int);
 extern int lbl_8055EE78;
-extern float lbl_8055EE8C, lbl_8055EE90, lbl_8055EE98, lbl_8055EE9C;
+extern float sMusicVolume, lbl_8055EE90, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_80563320;
 extern char lbl_8033C690[], lbl_8033C6A0[];
 extern void fn_8000C6E4(void);
@@ -160,13 +160,13 @@ check_four:
         goto call_four;
     return;
 case_zero:
-    value = lbl_8055EE8C;
+    value = sMusicVolume;
     value -= lbl_80563318;
     if (value > lbl_80563320)
-        lbl_8055EE8C = lbl_80563320;
+        sMusicVolume = lbl_80563320;
     else
-        lbl_8055EE8C = value;
-    setMusicMixerVolume(lbl_8055EE8C);
+        sMusicVolume = value;
+    setMusicMixerVolume(sMusicVolume);
     return;
 case_one:
     value = lbl_8055EE90 - lbl_80563318;
@@ -181,10 +181,10 @@ call_four:
 
 void applyVolumeSettings(void) {
     /* Apply current music/effects volume settings and refresh/persist them. */
-    setMusicVolumeSetting(lbl_8055EE8C);
-    setMusicMixerVolume(lbl_8055EE8C);
+    setMusicVolumeSetting(sMusicVolume);
+    setMusicMixerVolume(sMusicVolume);
     SetEffectsVolume(lbl_8055EE90);
-    setFloatOption(4, lbl_8033C690, lbl_8055EE8C);
+    setFloatOption(4, lbl_8033C690, sMusicVolume);
     setFloatOption(4, lbl_8033C6A0, lbl_8055EE90);
     applyEffectsVolume();
 }
@@ -263,7 +263,7 @@ extern "C" void fn_8020D1C8(void) {
 #define volMenuSelection  lbl_8055EE78
 #define volMusicSaved     lbl_8055EE84
 #define volEffectsSaved   lbl_8055EE88
-#define volMusic          lbl_8055EE8C
+#define volMusic          sMusicVolume
 #define volEffects        lbl_8055EE90
 #define volMenuActive     lbl_8055EE94
 #define volTimeVolumeDn   lbl_8055EE98
@@ -380,7 +380,7 @@ extern "C" void fn_8020D2D4(void)
           switch (i)
           {
             case 0:
-              boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * lbl_8055EE8C)));
+              boundedSprintf(buf110, 0x20, fmt + 0x78, name, (int) (f23 + (f22 * sMusicVolume)));
               break;
 
             case 1:
@@ -473,11 +473,11 @@ extern "C" void fn_8020D2D4(void)
             switch (i)
             {
               case 0:
-                if (((float) __fabs((double) lbl_8055EE8C)) <= s_floatEpsilon)
+                if (((float) __fabs((double) sMusicVolume)) <= s_floatEpsilon)
               {
                 a = 0;
               }
-                if (f25 == lbl_8055EE8C)
+                if (f25 == sMusicVolume)
               {
                 b = 0;
               }
@@ -603,11 +603,11 @@ extern "C" void fn_8020D2D4(void)
 
 #pragma dont_inline on
 /* Update the volume options menu each frame: apply the current music and SFX volume settings, run the menu's per-frame logic, and if the "Reset/Default" option (index 2) is selected but unavailable, move the selection off it.
- * RealName: unknown (rename_symbol disabled). lbl_8055EE78 = menu selection index, lbl_8055EE8C = music volume, lbl_8055EE90 = SFX/effects volume.
+ * RealName: unknown (rename_symbol disabled). lbl_8055EE78 = menu selection index, sMusicVolume = music volume, lbl_8055EE90 = SFX/effects volume.
  * Calls: setMusicMixerVolume set music mixer volume, SetEffectsVolume set SFX volume, applyEffectsVolume menu tick/commit, fn_8020CF68 reset-option-available check, fn_8020D0CC change selection. */
 void fn_8020DABC(void) {
 #define menuSelection lbl_8055EE78
-#define musicVolume lbl_8055EE8C
+#define musicVolume sMusicVolume
 #define sfxVolume lbl_8055EE90
     setMusicMixerVolume(musicVolume);
     SetEffectsVolume(sfxVolume);
@@ -625,7 +625,7 @@ void fn_8020DABC(void) {
    messages. Returns 1 if the message was consumed, 0 otherwise. */
 int volumeMenuHandleMessage(int msg) {
 #define menuSelection   lbl_8055EE78
-#define musicVolume     lbl_8055EE8C
+#define musicVolume     sMusicVolume
 #define sfxVolume       lbl_8055EE90
 #define volTimeVolumeDn lbl_8055EE98
 #define volTimeVolumeUp lbl_8055EE9C
