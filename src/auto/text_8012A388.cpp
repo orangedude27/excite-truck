@@ -252,7 +252,7 @@ extern "C" void *allocAsyncResource(u32 size, void *name) {
     return element;
 }
 #pragma pop
-extern "C" void releaseAsyncResource(void *element) {
+/* Release one element: poolFreeElement pushes it back onto the shared async-resource pool, and when the last user releases (refcount hits 0) the pool itself is deleted and cleared. */ extern "C" void releaseAsyncResource(void *element) {
     /* Return an element to the shared pool and destroy the pool when the last user releases it. */
     objectPoolFree(sAsyncResourcePool, element);
     if (--sAsyncResourcePoolRefCount == 0) {
