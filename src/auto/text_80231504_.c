@@ -356,7 +356,7 @@ s32 releaseFontBlockUse(s32 index) {
 }
 #pragma scheduling invalid_target
 /* Finds the texture/font block in the global texture block table by pointer and releases it (decrements its refcount), logging a warning if not found. */
-s32 releaseFontBlockByPointer(void *block) {
+/* Finds the texture/font block in the global texture block table by pointer and releases it (decrements its refcount), logging a warning if not found. */ s32 releaseFontBlockByPointer(void *block) {
     u8 *entry = gTexBlockCache;
     s32 index = 0;
     s32 count = *(s32 *)(gTexBlockCache + 0x168);
