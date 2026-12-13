@@ -240,22 +240,24 @@ extern "C" void *fn_80179EE8(void *obj, s32 shouldFree) {
 #pragma scheduling off
 #pragma cplusplus on
 extern "C" void appendMeasuredChild(void *container, void *child) {
-    /* Append a child to the container's list, call its measure callback (vslot 0x3C), and track the maximum result. */
-    s32 count;
+    /* Append child to the container's child list (array at +0x14, count at +0x24/+0x28),
+       ask the child for its fit value through vtable slot +0x3C, and keep the largest
+       value seen in the container's +0x2C max field. */
+    s32 childCount;
     void *slot;
-    f32 value;
-    f32 old;
+    f32 fitValue;
+    f32 maxValue;
 
-    count = *(s32 *)((u8 *)container + 0x24);
-    slot = (u8 *)container + count * 4;
+    childCount = *(s32 *)((u8 *)container + 0x24);
+    slot = (u8 *)container + childCount * 4;
     *(void **)((u8 *)slot + 0x14) = child;
-    count++;
-    *(s32 *)((u8 *)container + 0x24) = count;
-    *(s32 *)((u8 *)container + 0x28) = count;
-    value = ((Fn80179F94Dummy *)child)->m13(child, slot, count - 1);
-    old = *(f32 *)((u8 *)container + 0x2C);
-    old = old > value ? old : value;
-    *(f32 *)((u8 *)container + 0x2C) = old;
+    childCount++;
+    *(s32 *)((u8 *)container + 0x24) = childCount;
+    *(s32 *)((u8 *)container + 0x28) = childCount;
+    fitValue = ((Fn80179F94Dummy *)child)->m13(child, slot, childCount - 1);
+    maxValue = *(f32 *)((u8 *)container + 0x2C);
+    maxValue = maxValue > fitValue ? maxValue : fitValue;
+    *(f32 *)((u8 *)container + 0x2C) = maxValue;
 }
 #pragma cplusplus reset
 #pragma pop
