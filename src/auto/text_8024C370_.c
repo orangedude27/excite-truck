@@ -127,7 +127,7 @@ void clearIdentSlots(void);
 int showNameEnterDialog(void *, int);
 extern int gSelectedIdentSlotName;
 extern char lbl_80343F78[];
-extern char lbl_80343F68[];
+extern char profileTitleKey[];
 int getLocalizedText(const char *);
 int showConfirmBox(void *, void *, int);
 #pragma dont_inline on
@@ -219,7 +219,7 @@ extern int setActiveWindowMenuIndex();
 int confirmProfileCreate(void) {
     int confirmId;
     int needsCreate = 0;
-    if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))showConfirmBox)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
+    if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))showConfirmBox)(getLocalizedText(profileTitleKey), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
         needsCreate = 1;
     }
     return needsCreate;
