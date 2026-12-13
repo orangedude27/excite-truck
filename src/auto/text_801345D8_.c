@@ -22,7 +22,7 @@ extern char sBufferOverflowMsg[];
     buffer[bufferSize - 1] = 0;
 }
 #pragma pop
-void fn_801346B4(char *dst, int len, const char *src)
+void copyLookupName(char *dst, int len, const char *src)
 {
   char *out = dst;
   signed char c;

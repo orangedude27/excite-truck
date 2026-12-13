@@ -567,7 +567,7 @@ void fn_80287D70(void *arg0, int arg1, int arg2) {
 #pragma scheduling on
 
 #pragma scheduling on
-extern void fn_801346B4(void *, s32, s32);
+extern void copyLookupName(void *, s32, s32);
 extern s32 fn_8012C33C(const char *);
 extern s32 getValueFile(const char *);
 extern void fn_80287D70(void *, s32, s32);
@@ -585,7 +585,7 @@ extern "C" void fn_80287E80(void **objectPtr, s32 nameSource) {
     };
     char nameBuffer[0x40];
     Obj *obj;
-    fn_801346B4(nameBuffer, 0x40, nameSource);
+    copyLookupName(nameBuffer, 0x40, nameSource);
     obj = (Obj *)*objectPtr;
     obj->f(nameBuffer);
 }
@@ -1060,7 +1060,7 @@ unsigned int nextRandom(void) {
 extern "C" s32 fn_80287E20(void ***arg0, s32 arg1) {
     /* Look up the stored object and, if present, invoke its virtual method at
      * vtable slot 2 with a 0x40-byte name buffer copied from arg1 (via
-     * fn_801346B4). Returns the method's result, or 0 if no object is stored. */
+     * copyLookupName). Returns the method's result, or 0 if no object is stored. */
     class Obj {
     public:
         virtual void f0(void *);
@@ -1070,7 +1070,7 @@ extern "C" s32 fn_80287E20(void ***arg0, s32 arg1) {
     char name[0x40];
     Obj *obj;
 
-    fn_801346B4(name, 0x40, arg1);
+    copyLookupName(name, 0x40, arg1);
     obj = (Obj *)*arg0;
     if (obj != 0) return obj->f2(name);
     return 0;
