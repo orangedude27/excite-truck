@@ -93,7 +93,7 @@ int CpuLight_GetTevColorInput(int mode, int textureIndex) {
     return color;
 }
 
-void setupCpuLightTevReplace(void) {
+/* Configure a minimal two-stage TEV setup for CPU-light draws: both stages replace colour, stage 1 with APREV/ZERO alpha inputs. */ void setupCpuLightTevReplace(void) {
     /* Configure a minimal two-stage TEV setup for CPU-light draws: both stages replace colour, stage 1 with APREV/ZERO alpha inputs. */
     GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
     GXSetTevOp(GX_TEVSTAGE1, GX_REPLACE);
