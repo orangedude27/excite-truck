@@ -79,7 +79,7 @@ extern void *flushQueuedQuads(void *);
 extern void fn_802346C8(void);
 
 extern s32 lbl_8055D4D0;
-extern s32 lbl_8055D4C0;
+extern s32 gInterludeArtFile;
 extern s32 lbl_8055D4C4;
 extern s32 lbl_8055D4C8;
 extern s32 ArtSetGet();
@@ -240,7 +240,7 @@ void fn_8000F2EC(void) {
  * (rename_symbol is refused here, so the suggested name
  * DashHelper_LoadBannerResources only lives in this comment.) */
 void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
-#define INTERLUDE_ART lbl_8055D4C0 /* the "interlude.art" file handle */
+#define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
 #define VALUE_FONT lbl_8055D4C4 /* font of the value banner drawValueBanner */
 #define INTERLUDE_FONT lbl_8055D4C8 /* font of the interlude banner drawInterludeBanner */
     INTERLUDE_ART = ArtSetGet(artName);
@@ -253,9 +253,9 @@ void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
 
 /* Free the interlude banner resources (art set and two font objects) loaded by fn_8000F330. */
 void releaseInterludeBannerResources(void) {
-    if (lbl_8055D4C0 != 0) {
-        releaseArtSet(lbl_8055D4C0);
-        lbl_8055D4C0 = 0;
+    if (gInterludeArtFile != 0) {
+        releaseArtSet(gInterludeArtFile);
+        gInterludeArtFile = 0;
     }
     if (lbl_8055D4C4 != 0) {
         releaseFontBlock(lbl_8055D4C4);
@@ -692,13 +692,13 @@ void drawValueBanner(s32 value, s32 arg1) {
     textScale = lbl_80560300 / temp_f1;
     baseX = fn_80011E70();
     baseY = getScreenLayoutTop();
-    if (lbl_8055D4C0 != 0) {
-        iconWidth = getPictureWidth(lbl_8055D4C0, 0);
-        totalIconWidth = iconWidth + getPictureWidth(lbl_8055D4C0, 1);
+    if (gInterludeArtFile != 0) {
+        iconWidth = getPictureWidth(gInterludeArtFile, 0);
+        totalIconWidth = iconWidth + getPictureWidth(gInterludeArtFile, 1);
         iconX = baseX - (gFloatHalf * totalIconWidth);
-        iconY = (baseY - lbl_80560304) + (gFloatHalf * getPictureHeight(lbl_8055D4C0, 0));
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 0, iconX, iconY, gFloatZero, gFloatZero);
-        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4C0, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
+        iconY = (baseY - lbl_80560304) + (gFloatHalf * getPictureHeight(gInterludeArtFile, 0));
+        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gInterludeArtFile, 0, iconX, iconY, gFloatZero, gFloatZero);
+        ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(gInterludeArtFile, 1, iconX + iconWidth, iconY, gFloatZero, gFloatZero);
     }
     drawFormattedTextLine(lbl_805602B0 + baseX, lbl_8055D4C4, baseY - lbl_805602B0,
                 0xFF000000, gFloatZero, textScale, 0xC, gFloatOne,
@@ -714,7 +714,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
 
 /* Resources fn_8000F330 loads for the interlude banner (names from the string
  * table at lbl_802FC2A8: "interlude.art" and the "uifnt.gtx" UI font). */
-#define INTERLUDE_ART lbl_8055D4C0 /* "interlude.art" sprite sheet, 0 when absent */
+#define INTERLUDE_ART gInterludeArtFile /* "interlude.art" sprite sheet, 0 when absent */
 #define INTERLUDE_FONT lbl_8055D4C8 /* "uifnt.gtx" */
 #define INTERLUDE_END_CAP 2 /* its frame drawn at both ends of the banner */
 
