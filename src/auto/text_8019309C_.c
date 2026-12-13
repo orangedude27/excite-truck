@@ -1670,7 +1670,7 @@ extern "C" void computeAIDriverTargetPoint(AIDriver *driver, float *target, floa
 }
 #pragma cplusplus reset
 /* Compute a trajectory sample position and offset it by the object's local translation scaled by its current scale. */
-void fn_801955F0(void *obj, float *outPos) {
+void applyScaledTranslationToTargetPoint(void *obj, float *outPos) {
     float scale;
     ((void (*)(void *, float *))computeAIDriverTargetPoint)(obj, outPos);
     scale = *(float *)((unsigned char *)obj + 0x2B8);
@@ -1798,7 +1798,7 @@ void updateAIDriverTarget(void *self, void *out)
       *((struct IntPair *) (&scratch)) = *((struct IntPair *) out);
       scratch.z = ((float *) out)[2];
       scratch.w = ((float *) out)[3];
-      ((void (*)(void *, float *, float)) fn_801955F0)(self, (float *) (&scratch), interpolated);
+      ((void (*)(void *, float *, float)) applyScaledTranslationToTargetPoint)(self, (float *) (&scratch), interpolated);
       {
         float t = (driver->timeNow - driver->timeBase) / driver->rampLimit;
         t = t * t;
