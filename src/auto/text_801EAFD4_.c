@@ -503,7 +503,7 @@ void dispatchSceneNodes(s32 node) {
 
 extern s32 fn_801EB96C(s32 *, s32);
 /* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
-void cacheEBValues(void) {
+/* Call each of the 24 getters in gEBGetterTable and store the results in the gEBCachedValues slots. */ void cacheEBValues(void) {
 #define descriptorTable gEBGetterTable
 #define cachedValues gEBCachedValues
     s32 *descriptor = descriptorTable;
