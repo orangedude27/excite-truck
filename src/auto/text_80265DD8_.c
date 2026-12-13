@@ -174,7 +174,7 @@ extern int lbl_8055C4B8;
 extern float lbl_8055C4BC;
 extern float lbl_80563C30;
 extern void initLineSampler(void *, int, int);
-extern float fn_80134E34(float);
+extern float aiCountToDistance(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern float lbl_80563C28;
 extern float lbl_80563C9C;
@@ -1857,7 +1857,7 @@ void Camera_InitMode20Transform(void) {
     } sampler;
 
     initLineSampler(&sampler, 0, 0);
-    samplePathAtDistance((int *)&sample, &sampler, fn_80134E34(lbl_80563C28));
+    samplePathAtDistance((int *)&sample, &sampler, aiCountToDistance(lbl_80563C28));
     if (sample.node == 0) {
         sample.node = *(int *)((char *)sampler.path + 0x1C);
     }
@@ -2483,7 +2483,7 @@ void cameraSetWantedSubject(int subjectIndex, int cameraIndex) {
 }
 extern void fn_802735F4(int, int);
 extern void initLineSampler(void *, int, int);
-extern float fn_80134E34(float);
+extern float aiCountToDistance(float);
 extern void samplePathAtDistance(int *, void *, float);
 extern void freeNewArrayBlock(void);
 extern void fn_8013530C(void *, int);

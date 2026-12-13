@@ -377,7 +377,7 @@ extern "C" s32 getAiConfigString(s32 configKey, s32 fallback) {
   
 /* Returns the global AI rate scale in lbl_8055E0A8, computed from track data
  * during setup (fn_8013477C) and used as a multiplier in AI driver math
- * (fn_80134E34, computeAIDriverControls). */
+ * (aiCountToDistance, computeAIDriverControls). */
 f32 getAiRateScale(void) {
     return lbl_8055E0A8;
 }
@@ -426,7 +426,7 @@ s32 fn_80134CD4(s32 arg0, s32 arg1) {
     return arg1;
 }
 #pragma dont_inline reset
-/* Pick the AI-driver base amount consumed by fn_80134E34: the alternate value
+/* Pick the AI-driver base amount consumed by aiCountToDistance: the alternate value
  * when physics flag 0x800 is set, otherwise the normal value. Both floats are
  * computed in fn_8013477C when the driver is initialized. */
 f32 getAiBaseDistance(void) {
@@ -479,7 +479,7 @@ f32 getBaseAiListLength(void) {
 }
 #pragma dont_inline reset
 
-/* Pick the list length used by fn_80134E34: when the physics command's 0x100 flag is set,
+/* Pick the list length used by aiCountToDistance: when the physics command's 0x100 flag is set,
    use the computed fallback length (calcFallbackAiListLength), otherwise the fixed base (getBaseAiListLength). */
 f32 getAiListLength(void) {
     if ((fn_801769A8() >> 8) & 1) {
@@ -501,7 +501,7 @@ extern f64 lbl_80561310;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-f32 fn_80134E34(f32 value) {
+f32 aiCountToDistance(f32 value) {
     /* Compute a base amount minus value scaled by a rate; uses a fallback value when below zero. */
     f32 clampedValue;
     f32 rate;
