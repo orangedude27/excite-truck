@@ -1105,7 +1105,7 @@ extern s32 freeNewArrayBlock(s32);
 extern s32 releaseArtSet(s32);
 extern s32 releaseTextureRef(s32);
 extern s32 fn_80128668(void *);
-void *fn_8024FB64(void *this_, s32 shouldFree) {
+void *destroyMenuArtObject(void *this_, s32 shouldFree) {
     /* Destructor-like cleanup: reset vtable, release owned resources, optionally free storage. */
     if (this_ != 0) {
         *(void **)this_ = lbl_8034453C;
