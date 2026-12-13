@@ -5,7 +5,7 @@
 
 /* --- Named overlay quads -------------------------------------------
  * A list of 0xB4-byte textured quads hangs off lbl_8055F014: createOverlayQuad
- * creates one from a texture name, fn_8022F2FC finds it by name,
+ * creates one from a texture name, findOverlayQuadByName finds it by name,
  * addBackgroundQuad/removeBackgroundQuad add and remove list nodes, and drawOverlayQuad draws
  * one.  gCurrentQuad holds the "current" settings a quad is copied in and
  * out of (setCurrentOverlayQuad / copyCurrentOverlayQuad).
@@ -132,7 +132,7 @@ void deallocateRemainingBackgrounds(void) {
 /* Find and return the overlay-quad list node whose quad's texture name matches
    the given name (case-insensitive), or NULL if none is found.
    (Proposed name: FindOverlayQuadByName) */
-void *fn_8022F2FC(char *name) {
+void *findOverlayQuadByName(char *name) {
     void *node = lbl_8055F014;
     while (node != 0) {
         if (stricmp((char *)*(void **)node + 0x3c, name) == 0) return node;
@@ -288,7 +288,7 @@ void fn_8022FF90(void *);
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-#pragma dont_inline fn_8022F2FC
+#pragma dont_inline findOverlayQuadByName
 /* Create a named 0xB4-byte background-overlay quad: resolve the texture, record the
  * name, then either fill in a fresh 720x480 quad with the default layout or copy the
  * shared default record when the name matches it; finally register it in the gBack
@@ -299,7 +299,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
     float scrollLimit, scrollStep, driftLimit, driftStep, driftRange;
 
     if (textureName == 0) return 0;
-    ((void *(*)(void))fn_8022F2FC)();
+    ((void *(*)(void))findOverlayQuadByName)();
     quad = operatorNew(0xb4, &lbl_8055B98C);
     if (fn_8012C33C(textureName) != 0) {
         *(int *)((char *)quad + 0x30) = RegisterTextureByName(textureName, 0);
