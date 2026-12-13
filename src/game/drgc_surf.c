@@ -24,7 +24,7 @@ typedef struct CacheEntry {
 
 extern u8 gVertexFormatCache[];
 extern s32 gxRenderStateFlags;
-extern u8 lbl_8055FDE4;
+extern u8 s_cullModeSwap;
 extern f32 lbl_8055FDE0;
 /* Vertex-format display-list cache: a table of CacheEntry at gVertexFormatCache,
  * a 0x4000-byte recording buffer and the number of lists cached so far. */
@@ -901,11 +901,11 @@ void fn_802D5838(void *arg0)
       norm += 3; src += 3; dst += 3;
     }
     GXSetArray(9, base, 12);
-    cull = 1; if (lbl_8055FDE4) cull = 2;
+    cull = 1; if (s_cullModeSwap) cull = 2;
     GXSetCullMode(cull);
     GXSetBlendMode(1, 1, 1, 5);
     GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
-    cull = 2; if (lbl_8055FDE4) cull = 1;
+    cull = 2; if (s_cullModeSwap) cull = 1;
     GXSetCullMode(cull);
     GXSetBlendMode(3, 1, 1, 5);
     GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
@@ -1839,7 +1839,7 @@ void fn_802D6C78(void) {
 }
 /* Set the global flag that swaps the two GX cull modes used when drawing surf surfaces. */
 void drSetCullModeSwap(u8 value) {
-    lbl_8055FDE4 = value;
+    s_cullModeSwap = value;
 }
 
 extern u8 gUseReflectionTevPipeline;
