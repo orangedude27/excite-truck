@@ -119,7 +119,7 @@ __declspec(section ".data") extern unsigned char roleEntryTable;
 extern float lbl_8055E320;
 #pragma push
 #pragma small_data off
-void *fn_80165970(void *self, int shouldDelete) {
+void *destroyItemRegistryObject(void *self, int shouldDelete) {
     /* Scalar deleting destructor-like helper: clear three fields, then free the object when requested. */
     if (self == 0) goto done;
     if (self == 0) goto after_clear;

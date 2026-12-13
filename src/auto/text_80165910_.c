@@ -7,7 +7,7 @@ extern int lbl_8055E2D0;
 extern int lbl_8055E2D8;
 extern int sItemRegistry[];
 extern int lbl_8042FDE0[];
-extern void fn_80165970(void);
+extern void destroyItemRegistryObject(void);
 #pragma push
 #pragma scheduling invalid_target
 void initItemRegistry(void) {
@@ -17,7 +17,7 @@ void initItemRegistry(void) {
     *(void **)&sItemRegistry = (char *)&sItemRegistry + 12;
     *(int *)((char *)&sItemRegistry + 8) = 0x10;
     *(int *)((char *)&sItemRegistry + 4) = 0;
-    __register_global_object(&sItemRegistry, &fn_80165970, &lbl_8042FDE0);
+    __register_global_object(&sItemRegistry, &destroyItemRegistryObject, &lbl_8042FDE0);
 }
 #pragma pop
 
