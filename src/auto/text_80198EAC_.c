@@ -18,7 +18,7 @@ extern int lbl_8055E538;
 extern int lbl_8055E53C;
 
 #pragma scheduling invalid_target
-void fn_80198EAC(void) {
+void constructCategoryMgr(void) {
     /* Initializes global sound-table/category state and registers the CategoryMgr global object for destruction at shutdown. */
     fn_8000D838(&lbl_8055E530);
     lbl_8055E538 = 0xFFFF0000;
@@ -32,5 +32,5 @@ void fn_80198EAC(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80198EAC_0)(void) = fn_80198EAC;
+__declspec(section ".ctors") void (* const _ctor_fn_80198EAC_0)(void) = constructCategoryMgr;
 #pragma force_active reset
