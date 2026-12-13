@@ -176,7 +176,7 @@ void fn_80137C74(void) {
     getRecordEntryCount();
 }
 
-/* RealName: setBaseEntryCount. Forwards to fn_800167FC, which writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by fn_80137C74 (getBaseEntryCount). */
+/* Tail-call thunk: forwards to the setter (fn_800167FC) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by fn_80137C74. */
 void fn_80137C78(void) {
     fn_800167FC();
 }
