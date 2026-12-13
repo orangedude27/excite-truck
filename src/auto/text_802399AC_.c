@@ -938,7 +938,7 @@ void updateEraseDataPageFromMenu(void *row) {
     }
 }
 
-s32 fn_8023AF6C(void *context, s32 command) {
+s32 handleEraseDataCommand(void *context, s32 command) {
     /* Handles command 0xD by triggering an event action when context flag at
        offset 0x20 is set and confirmEraseData(0) allows it; returns 1 if handled. */
     switch (command) {
