@@ -974,18 +974,18 @@ extern float randFloatInRange(int, float, float);
 #pragma pop
 extern char lbl_80348F9C[];
 #pragma scheduling invalid_target
-int powerOf4Sqrt(int bitValue) {
+/* Return sqrt of a power-of-4 mask (1,4,16,64 -> 1,2,4,8); panic on bad input. */ int powerOf4Sqrt(int powerOf4) {
     /* Map a single-bit mask at position 0,2,4,6 to the corresponding 1,2,4,8 bit. */
-    int bitShift;
-    int index;
-    index = 0;
-    bitShift = 0;
-    for (; index < 4; bitShift += 2, index++) {
-        if (bitValue == (1 << bitShift)) {
-            return 1 << index;
+    int shift;
+    int result;
+    result = 0;
+    shift = 0;
+    for (; result < 4; shift += 2, result++) {
+        if (powerOf4 == (1 << shift)) {
+            return 1 << result;
         }
     }
-    Abend_Panic(lbl_80348F9C, bitValue);
+    Abend_Panic(lbl_80348F9C, powerOf4);
     return 0;
 }
 /* No-op post-creation hook: called with the caller's name/argument and the
