@@ -2724,7 +2724,6 @@ extern char sBaseShapeVtable[];
  
  
  
- #pragma scheduling invalid_target
 extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
     s32 copyFlag = arg2;
     void *self = arg0;
@@ -2778,7 +2777,6 @@ extern "C" void* fn_8019EDB8(void* arg0, void* arg1, s32 arg2) {
     *(f32 *)((u8 *)self + 0x50) = zero;
     return self;
 }
-#pragma scheduling on
 /* Add the translation vector held in source (+0x30) into the destination Vec,
  * component by component. */
 extern "C" void fn_8019EECC(void* source, Vec* vec) {
