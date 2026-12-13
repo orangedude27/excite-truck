@@ -72,7 +72,7 @@ extern void fn_8013072C(char *, int, int);
 #pragma inline off(fn_801305C4)
 extern int fn_801302E0(void *);
 
-__declspec(section ".sdata") extern char lbl_80559AF8;
+__declspec(section ".sdata") extern char ordinalFormatString;
 extern char localeKeyOutOfBoundsScore[];
 __declspec(section ".sdata") extern char lbl_80559B00[];
 
@@ -821,7 +821,7 @@ int getOrdinalText(int value) {
    the localized ordinal suffix getOrdinalText gives for it.  That function's
    strings carry the digit first ("21st"), so +1 skips down to the suffix. */
 void formatOrdinalText(char *buffer, int bufferSize, int number) {
-#define ordinalFormat (&lbl_80559AF8)
+#define ordinalFormat (&ordinalFormatString)
     char *suffix = (char *)getOrdinalText(number);
     boundedSprintf(buffer, bufferSize, ordinalFormat, number, suffix + 1);
 #undef ordinalFormat
