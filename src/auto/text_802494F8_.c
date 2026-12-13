@@ -925,7 +925,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     }
     return 0;
 }
-void *fn_8024AC54(void *object, int shouldDelete) {
+void *destroyArchiveList(void *object, int shouldDelete) {
     /* Destructor helper: clear embedded fields at offsets 0x18-0x20, then optionally free the object. */
     if (object != 0) {
         if ((unsigned int)object + 0x18 != 0) {
