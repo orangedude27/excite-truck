@@ -145,7 +145,7 @@ void fn_8029F0D0(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_8029F124(void) {
+void updateTrackEffectsAndClearScreenRects(void) {
     /* Update track effects and clear all per-entry track-effect states. */
     int clearValue;
     int byteOffset;
