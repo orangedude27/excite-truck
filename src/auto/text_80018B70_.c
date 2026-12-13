@@ -533,9 +533,10 @@ s32 CheckCarUnlockStatus(void) {
 #pragma pop
 
 s32 isUnlockSubsystemBusy(void) {
-    /* Returns nonzero if the subsystem is busy or a pending operation/state requires attention. */
+    /* Returns nonzero when a quit/reset is requested (sResetRequested) or a pending
+     * reset/car-unlock/quit check (isResetPending, isCarUnlockPending, isQuitOrResetRequested) requires attention. */
     s32 result;
-    if ((s32)(u8)lbl_8055D588 != 0) {
+    if ((s32)(u8)sResetRequested != 0) {
         result = 1;
     } else {
         result = 0;
