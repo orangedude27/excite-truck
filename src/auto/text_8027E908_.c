@@ -656,7 +656,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
     extern int getLocalizedText(int);
     extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
     extern void *fn_8027ED70();
-    extern int fn_802168E4();
+    extern int getPrimaryUiGroup();
     extern int hideActiveWindowGroup(int);
     extern int showActiveWindowGroup(int);
     extern char lbl_80347E50[];
@@ -700,7 +700,7 @@ extern "C" void fn_8027F288(Fn8027F288Obj *arg0, Fn8027F288Obj *arg1) {
         boundedSprintf(frame.buf84, 0x64, strings + 0x4B0,
                     ((GetName0)(*(void ***)arg0)[4])(arg0));
     }
-    rr = fn_802168E4();
+    rr = getPrimaryUiGroup();
     if (rr != 0) hideActiveWindowGroup(0x1F);
 
     cnt = lst->count;

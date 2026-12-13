@@ -244,7 +244,7 @@ extern void releaseValueFile(void *);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern void *hideActiveWindowGroup(int);
 extern void *showActiveWindowGroup(int);
-extern void *fn_802168E4(void);
+extern void *getPrimaryUiGroup(void);
 extern void *ArtSetGet(void *);
 extern int RegisterTextureByName(void *, int);
 extern void releaseTextureRef(int);
@@ -567,7 +567,7 @@ void fn_8025C204(int arg0, int arg1) {
     menu.footer = lbl_80498EB8;
     header = lbl_802FA664;
     header.v[1] = (int)menu.entries;
-    win = fn_802168E4();
+    win = getPrimaryUiGroup();
     if (win != 0) {
         hideActiveWindowGroup(0x1F);
     }

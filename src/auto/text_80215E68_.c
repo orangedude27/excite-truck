@@ -521,7 +521,7 @@ void fn_802168E0(void) {
 
 extern void *sPrimaryUiGroup;
 /* UIGetActiveWindow: return the currently active UI window (NULL when none). */
-void* fn_802168E4(void) {
+void* getPrimaryUiGroup(void) {
     return sPrimaryUiGroup;
 }
 

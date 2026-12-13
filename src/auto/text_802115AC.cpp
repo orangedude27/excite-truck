@@ -140,7 +140,7 @@ extern "C" char lbl_8033D268[];
 extern "C" char lbl_8055B810;
 #define TRANSITION_DIR_IN lbl_8055B810  // "transin": directory holding the enter-transition scripts
 
-extern "C" s32 fn_802168E4(void);
+extern "C" s32 getPrimaryUiGroup(void);
 extern "C" s32 fn_802168DC(s32, s32);
 extern "C" s32 fn_802168D4(s32);
 extern "C" s32 fn_802168CC(s32, float);
@@ -1886,7 +1886,7 @@ extern "C" void fn_802149FC(s32 fileName) {
 /* Return whether the given UI group is visible in the active window (0 if there is none). */ extern "C" s32 UIIsGroupVisible(s32 groupId) {
     /* Return whether the given UI group is visible in the active window, or 0 if there is none. */
     s32 isVisible = 0;
-    s32 window = fn_802168E4();
+    s32 window = getPrimaryUiGroup();
     if (window != 0)
         isVisible = ((s32 (*)(s32, s32))fn_802168D4)(window, groupId);
     else
@@ -1898,7 +1898,7 @@ extern "C" void updateWidgetBindings(void);
 extern "C" void fn_80219354(void);
 #pragma scheduling invalid_target
 /* UIHideGroup(groupId): hides one widget group of the currently active UI
- * window.  fn_802168E4 is the active-window getter and fn_802168CC the
+ * window.  getPrimaryUiGroup is the active-window getter and fn_802168CC the
  * window's hide-group method (it sets the group's bit in the window's
  * hidden-group mask at +0x464 and starts a fade-out on every slot the group
  * is set in, UIWindow_FadeOutSlot).  The fade time is 0.0f, so the group vanishes at
@@ -1907,7 +1907,7 @@ extern "C" void fn_80219354(void);
 #pragma push
 #pragma dont_inline on
 extern "C" void hideActiveWindowGroup(s32 groupId) {
-#define UIGetActiveWindow fn_802168E4
+#define UIGetActiveWindow getPrimaryUiGroup
 #define UIWindow_HideGroup fn_802168CC
 #define UIPanic Abend_Panic
 #define UIHideGroup_noWindowMsg lbl_8033D2A0
@@ -1928,14 +1928,14 @@ extern "C" void hideActiveWindowGroup(s32 groupId) {
 extern "C" s32 fn_802168D0(s32, s32, float);
 extern "C" char lbl_8033D2C0[];
 /* UIShowGroup(groupId): shows one widget group of the currently active UI
- * window.  fn_802168E4 is the active-window getter and fn_802168D0 the
+ * window.  getPrimaryUiGroup is the active-window getter and fn_802168D0 the
  * window's show-group method (it clears the group's bit in the window's
  * hidden-group mask at +0x464 and starts a fade-in on every slot the group
  * is set in, UIWindow_FadeInSlot).  The fade time is 0.0f, so the group appears at
  * once; with no active window the game panics with the message below.
  * UIHideGroup (hideActiveWindowGroup) is the way back. */
 extern "C" void showActiveWindowGroup(s32 groupId) {
-#define UIGetActiveWindow fn_802168E4
+#define UIGetActiveWindow getPrimaryUiGroup
 #define UIWindow_ShowGroup fn_802168D0
 #define UIPanic Abend_Panic
 #define UIShowGroup_noWindowMsg lbl_8033D2C0
@@ -1957,7 +1957,7 @@ extern "C" void showActiveWindowGroup(s32 groupId) {
 #pragma scheduling invalid_target
 /* RealName: UIDisableGroup — disable a UI group on the active window, or warn if none is active. */
 extern "C" void disableActiveWindowGroup(s32 groupId) {
-#define UIGetActiveWindow       fn_802168E4
+#define UIGetActiveWindow       getPrimaryUiGroup
 #define UIWindow_DisableGroup   fn_802168DC
 #define UIPanic                 Abend_Panic
 #define kNoActiveWindowMsg      lbl_8033D2E0
@@ -1978,7 +1978,7 @@ extern "C" char lbl_8033D304[];
 /* Enables a UI group on the active window, or logs an error if there is none. */
 extern "C" void enableActiveWindowGroup(s32 group) {
 #define sNoActiveWindowMsg lbl_8033D304
-    s32 window = fn_802168E4();
+    s32 window = getPrimaryUiGroup();
     if (window != 0) {
         ((s32 (*)(s32, s32))fn_802168D8)(window, group);
     } else {
@@ -1990,7 +1990,7 @@ extern "C" void enableActiveWindowGroup(s32 group) {
 extern "C" void UIMoveGroup(s32 groupId, s32 deltaX, s32 deltaY) {
     /* Move the given child group of the active UI window by (deltaX, deltaY),
      * or report when no window is active. */
-    s32 window = fn_802168E4();
+    s32 window = getPrimaryUiGroup();
     if (window != 0) {
         ((void (*)(s32, s32, s32, s32))fn_802168E0)(window, groupId, deltaX, deltaY);
     } else {
@@ -2000,7 +2000,7 @@ extern "C" void UIMoveGroup(s32 groupId, s32 deltaX, s32 deltaY) {
 
 /* Forward update-anime-context data to the active UI window, or report if none is active. */
 extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
-    s32 window = fn_802168E4();
+    s32 window = getPrimaryUiGroup();
     if (window != 0) {
         ((void (*)(s32, s32, s32))uiWindowSetNodeContext)(window, updateId, context);
     } else {
@@ -2011,7 +2011,7 @@ extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
 #pragma dont_inline on
 extern "C" void setActiveWindowMenuIndex(s32 arg0) {
     /* Set the active UI window's menu index, or report if no window is active. */
-    s32 window = fn_802168E4();
+    s32 window = getPrimaryUiGroup();
     if (window != 0) {
         ((s32 (*)(s32, s32))fn_802180E0)(window, arg0);
     } else {
@@ -2021,14 +2021,14 @@ extern "C" void setActiveWindowMenuIndex(s32 arg0) {
 #pragma dont_inline reset
 
 extern "C" s32 lbl_80490528[];
-extern "C" s32 fn_802168E4(void);
+extern "C" s32 getPrimaryUiGroup(void);
 extern "C" s32 findWindowMenuIndex(void);
 extern "C" s32 Abend_Panic(const char *);
 extern "C" char lbl_8033D3D4[];
 #pragma dont_inline on
 extern "C" s32 getActiveWindowMenuIndex(void) {
     /* Return the active UI window's menu index, or 0 and log if no window is active. */
-    if (fn_802168E4() != 0) {
+    if (getPrimaryUiGroup() != 0) {
         return findWindowMenuIndex();
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D3D4);
@@ -2096,7 +2096,7 @@ extern "C" s32 fn_80214E10(s32 arg0, s32 arg1, s32 arg2) {
 
     stack[0] = 2;
     labelD3F8 = (s32)lbl_8033D3F8;
-    state = fn_802168E4();
+    state = getPrimaryUiGroup();
     if (state != 0) {
         hideActiveWindowGroup(0x1F);
     }
@@ -2224,7 +2224,7 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 state;
     s32 result;
 
-    state = fn_802168E4();
+    state = getPrimaryUiGroup();
     if (state != 0) {
         hideActiveWindowGroup(0x1F);
     }
