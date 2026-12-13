@@ -26,7 +26,7 @@ typedef struct { Vec801EF x, y, z, pos; } Matrix801EF;
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Returns the span between the queried bounds' fourth and third values, or a default for invalid id. */
-float getBoundingBoxHeight(int boundsId) {
+/* Returns the bounding-box height (maxY - minY) of model boundsId; 0.1 for the invalid id -1. */ float getBoundingBoxHeight(int boundsId) {
     float out1, out3, out5, out2, out4, out6;
     if (boundsId == -1) {
         return lbl_80562EE0;
