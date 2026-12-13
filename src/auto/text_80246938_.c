@@ -944,9 +944,10 @@ static void fn_80247A0C_init(s32 a, s32 b) {
 
 #pragma push
 #pragma processor 750
-#pragma opt_pointer_aliasing reset
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+#pragma scheduling gekko
+#pragma opt_pointer_aliasing off
+#pragma opt_propagation on
+#pragma opt_lifetimes on
 void fn_80247A0C(void) {
     s32 var_r31;
     s32 a;
