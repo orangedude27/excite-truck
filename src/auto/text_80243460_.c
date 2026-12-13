@@ -205,7 +205,7 @@ s32 moveMenuCursor(s32 *entryIndex, volatile s32 *groupIndex, s32 entryDelta, s3
 }
 #pragma pop
 // Remove a trailing '_' marker from the end of a string, if present.
-void fn_802438EC(char *str) {
+void trimTrailingPlaceholder(char *str) {
     s32 len = strlen(str);
     if (len > 0) {
         u8 *end = (u8 *)((u32)len + (u32)str);
@@ -334,7 +334,7 @@ extern s32 releaseImageArt(char *);
  * Drops the '_' marker left on the text the player typed and gives back the
  * image handle and the gText font block the widget loaded, clearing both. */
 void fn_80243B84(void *arg0) {
-#define MenuList_TrimTrailingMarker fn_802438EC
+#define MenuList_TrimTrailingMarker trimTrailingPlaceholder
 #define Image_ReleaseHandle releaseImageArt
 #define GTex_ReleaseFont releaseFontBlock
     MenuListObject *menuList = (MenuListObject *)arg0;
@@ -579,7 +579,7 @@ extern float lbl_805637AC;
     case 2:
         if (MenuList_GetTextLength(menu) >= *(s32 *)((u8 *)menu+0x1c)-1) ((MenuListVtbl *)menu)->onAction();
         if (MenuList_GetTextLength(menu)+1 < *(s32 *)((u8 *)menu+0x1c)) {
-            fn_802438EC(*(char **)((u8 *)menu+0x18));
+            trimTrailingPlaceholder(*(char **)((u8 *)menu+0x18));
             charBuf[0]=0; charBuf[1]=0; charBuf[2]=0; charBuf[3]=0;
             charBuf[4]=0; charBuf[5]=0; charBuf[6]=0; charBuf[7]=0;
             if (entry[2] == 2) {
@@ -648,7 +648,7 @@ copy3_done:;
     case 5:
         if (strlen(*(char **)((u8 *)menu+0x18))>1) {
             *((u8 *)menu+0x28)=1;
-            fn_802438EC(*(char **)((u8 *)menu+0x18));
+            trimTrailingPlaceholder(*(char **)((u8 *)menu+0x18));
         }
         break;
     }
@@ -658,7 +658,7 @@ copy3_done:;
 extern void appendTextPlaceholder(char *, char *);
 /* Finalizes a menu text field: strips a trailing '_' marker, removes the last character, and appends the '_' placeholder suffix. */
 void fn_802443C0(void *arg0) {
-#define MenuList_TrimTrailingMarker fn_802438EC
+#define MenuList_TrimTrailingMarker trimTrailingPlaceholder
 #define MenuList_AppendPlaceholderSuffix appendTextPlaceholder
     char *text;
     MenuList_TrimTrailingMarker(*(char **)((char *)arg0 + 0x18));
