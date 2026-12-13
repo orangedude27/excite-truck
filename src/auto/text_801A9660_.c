@@ -2125,7 +2125,6 @@ extern float lbl_8056249C;
 extern float lbl_805624F4;
 #pragma push
 #pragma cplusplus on
-#pragma scheduling invalid_target
 extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
     class Obj {
     public:
