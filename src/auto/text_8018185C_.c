@@ -868,9 +868,9 @@ extern "C" void fn_80182DF4(void *arg0) {
         nodeB.x = -v[0];
         node = (PushNode *)fn_801AE180();
         node->values[0] = nodeB.x;
-        m = 2.0f * mass;
+        m = lbl_80561CD8 * mass;
         node->values[1] = nodeB.y;
-        half = 0.5f;
+        half = lbl_80561CDC;
         node->values[2] = nodeB.z;
         zero = 0.0f;
         node->values[3] = m;
