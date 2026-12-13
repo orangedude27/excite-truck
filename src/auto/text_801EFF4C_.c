@@ -1184,15 +1184,15 @@ void fn_801F17C8(int unused) {
 #pragma push
 #pragma scheduling invalid_target
 /* Panic if any of the 64 wheel-module slots in gWheelEntryTable are still allocated. */
-int assertWheelModsReleased(void *arg0) {
-    int *entry = gWheelEntryTable;
-    int i = 0;
+/* Shutdown assertion: panic if any of the 64 wheel-entry slots is still allocated. */ int assertWheelModsReleased(void *caller) {
+    int *slot = gWheelEntryTable;
+    int index = 0;
     do {
-        if (*entry != 0)
+        if (*slot != 0)
             Abend_Panic(sWheelModNotDeallocatedMsg);
-        i++;
-        entry++;
-    } while (i < 0x40);
+        index++;
+        slot++;
+    } while (index < 0x40);
 }
 #pragma pop
 extern int gWheelEntryTable[64];
