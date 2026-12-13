@@ -20,7 +20,7 @@ void fn_8023B5EC(void) {
 
 /* Run the memory-card save flow, then set up the per-slot control schemes
    and menu option defaults. */
-void fn_8023B618(void) {
+void prepareMenuSelection(void) {
     fn_8023B5EC();
     InitMenuSelectionState();
     PrepareMenuSelectionLookup();
@@ -72,7 +72,7 @@ void runMenuLoopFrame(void) {
     setActiveController(0);
     ClearKeyHistory();
     pumpAndResetPointerEvents();
-    fn_8023B618();
+    prepareMenuSelection();
     initPlayerGroupEventEntries();
     if (getGamePadState() != 0) {
         clearModeExitRequest();
