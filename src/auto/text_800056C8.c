@@ -1698,7 +1698,7 @@ s32 fn_800074C4(void) {
 }
 
 extern s32 handleGlobalKeyInput(void);
-s32 dispatchInputEvent(s32 eventCode) {
+/* Dispatch an input/event code: handled (1) via handleGlobalKeyInput/handlePopupEvent, else look up findContextLeagueIndex and send msg 0x3E8 to the player's HUD overlay handler. */ s32 dispatchInputEvent(s32 eventCode) {
     s32 result;
     /* Dispatch an input/event code: report it handled (1) when the global key
      * handler (handleGlobalKeyInput) or the UI popup handler (handlePopupEvent) consumes it;
