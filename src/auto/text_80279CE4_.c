@@ -399,7 +399,7 @@ void setMatrix3ToIdentity(float *matrix) {
 #pragma use_lmw_stmw off
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void applyCarSetupTweaks(float *arg0, const float *arg1) {
+/* Scales the car physics state's scalar fields and the four wheel offsets by the car setup tweak matrix coefficients. */ extern "C" void applyCarSetupTweaks(float *state, const float *tweaks) {
     struct Wheel {
         u8 pad0[4];
         f32 x;
@@ -433,8 +433,8 @@ extern "C" void applyCarSetupTweaks(float *arg0, const float *arg1) {
         f32 s1C;
         f32 s20;
     };
-    CarParams *a = (CarParams *)arg0;
-    const ScaleParams *b = (const ScaleParams *)arg1;
+    CarParams *a = (CarParams *)state;
+    const ScaleParams *b = (const ScaleParams *)tweaks;
     s32 i;
 
     a->f00 *= b->s00;
