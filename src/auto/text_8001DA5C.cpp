@@ -89,7 +89,7 @@ extern f64 lbl_80560468;
 
 /* ---- the overheat overlay (updateOverheatOverlay) ----
  * One slot per player in the array handed to it, three floats at playerIndex *
- * 3 (fn_8001E544 clears them): [1] the time the truck started overheating, [2]
+ * 3 (resetOverheatOverlaySlots clears them): [1] the time the truck started overheating, [2]
  * the 0..1 level of its OVERHEAT text and [3] the truck's own warning level.
  */
 #define OVERLAY_ONE       lbl_80560470  /* 1.0f: a full overheat, and the top of every clamp */
@@ -500,7 +500,7 @@ extern "C" f32 getSinePulse(s32);
 extern f32 lbl_80560490;
 #pragma scheduling off
 /* Initializes eight 3-float overlay slots (indices 1-24) to (sentinel, zero, zero). */
-extern "C" void fn_8001E544(void* overlay) {
+extern "C" void resetOverheatOverlaySlots(void* overlay) {
     f32 zeroValue;
     f32 sentinelValue;
     sentinelValue = lbl_80560490;
