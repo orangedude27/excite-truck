@@ -14,12 +14,14 @@ extern void destroyItemRegistryObject(void);
 #pragma push
 #pragma scheduling invalid_target
 void initItemRegistry(void) {
-    /* Initialize a global object (setting its storage pointer, capacity, and count) and register its destructor. */
+    /* ctor: link the static-destructor node, then initialize the global item-list object
+       (entries -> inline storage at +12, capacity 0x10 bytes, count 0) and register
+       destroyItemRegistryObject for global teardown. */
     fn_8000D838(&sItemRegistryDtorNode);
     lbl_8055E2D8 = 0x7F000000;
-    *(void **)&sItemRegistry = (char *)&sItemRegistry + 12;
-    *(int *)((char *)&sItemRegistry + 8) = 0x10;
-    *(int *)((char *)&sItemRegistry + 4) = 0;
+    sItemRegistry.entries = (char *)&sItemRegistry + 12;
+    sItemRegistry.capacity = 0x10;
+    sItemRegistry.count = 0;
     __register_global_object(&sItemRegistry, &destroyItemRegistryObject, &gItemRegistryDtorLink);
 }
 #pragma pop
