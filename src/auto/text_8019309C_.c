@@ -1032,7 +1032,7 @@ extern "C" void updateDriverActiveState(void *driver) {
 #pragma cplusplus reset
 #pragma dont_inline off
 /* Initializes the lateral direction scale once, using the driver type and a base offset. */
-void initLateralDirectionScale(void *driver) {
+/* Initialize the driver's lateral direction scale once, based on driver type and a base offset. */ void initLateralDirectionScale(void *driver) {
     int direction;
     if (*(int *)((char *)driver + 0x260) == 0) {
         direction = 1;
@@ -2167,6 +2167,7 @@ void fn_80195F6C(void *arg0, void *arg1)
   extern float lbl_8055A48C;
   extern float lbl_80562210;
   extern char lbl_8033332C[];
+  extern double mslSqrt(float);
   struct Trio
   {
     void *p;
@@ -2233,8 +2234,8 @@ void fn_80195F6C(void *arg0, void *arg1)
       char *b = *((char **) (a + 0x14));
       float v[4];
       float inv;
-      v[0] = (*((float *) (a + 8))) + (sp18.f * ((*((float *) (b + 8))) - (*((float *) (a + 8)))));
       v[1] = (*((float *) (a + 0xC))) + (sp18.f * ((*((float *) (b + 0xC))) - (*((float *) (a + 0xC)))));
+      v[0] = (*((float *) (a + 8))) + (sp18.f * ((*((float *) (b + 8))) - (*((float *) (a + 8)))));
       v[2] = (*((float *) (a + 0))) + (sp18.f * ((*((float *) (b + 0))) - (*((float *) (a + 0)))));
       v[3] = (*((float *) (a + 4))) + (sp18.f * ((*((float *) (b + 4))) - (*((float *) (a + 4)))));
       inv = 1.0f / ((float) mslSqrt((v[0] * v[0]) + (v[1] * v[1])));
