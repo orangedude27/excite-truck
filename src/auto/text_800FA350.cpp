@@ -2543,7 +2543,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *, s32);
 extern "C" s32 OSCreateThread(void *, void *, void *, void *, u32, s32, u32);
 extern "C" void OSInitThreadQueue(void *);
 extern "C" void OSResumeThread(void *);
-extern "C" s32 fn_800FA77C(s32);
+extern "C" s32 soundThreadRun(s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326464[];
 #pragma push
@@ -2664,7 +2664,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
                                  (void *)&lbl_80412CB8, listNode);
         lbl_8055DE68 = 1;
     }
-    created = OSCreateThread(threadObj, (void *)fn_800FA77C, (void *)lbl_80412CC8,
+    created = OSCreateThread(threadObj, (void *)soundThreadRun, (void *)lbl_80412CC8,
                             self + 0x2318, 0x2000, priority, 0);
     if (created != 0) {
         OSResumeThread(threadObj);
@@ -2712,7 +2712,7 @@ extern "C" const char lbl_80326488[];
 /* SoundThread's AX mix callback: lazily construct the SoundThread singleton once, wake its message loop, then refill the stream buffers of every WavePlayer and StrmPlayer. */ extern "C" void soundThreadAxCallback(void) {
     /* nw4hbm::snd::detail::SoundThread's AX mix callback.
      * Runs on every DSP sound-mix tick; the sound thread registers it with
-     * AxManager (list node at its +0x2378) in its entry fn_800FA77C.  It first
+     * AxManager (list node at its +0x2378) in its entry soundThreadRun.  It first
      * runs the singleton SoundThread's lazy construction -- the same inlined
      * Instance() body GetInstance(), Create__Q46nw4hbm3snd6detail11SoundThreadFl and Shutdown() carry: clear
      * the dummy-worker link list (count +0x2384, head/tail node +0x2388 /
@@ -2758,7 +2758,7 @@ already_built:
 #undef msgWakeSoundThread
 }
 
-extern "C" s32 fn_800FA77C(s32 arg0) {
+extern "C" s32 soundThreadRun(s32 arg0) {
     /* Sound thread entry: set up message queue and AX callback, run thread loop, then clean up. */
     OSInitMessageQueue((void*)(arg0 + 0x2338), (void*)(arg0 + 0x2358), 8);
     void* manager = Instance__15EmissionManagerFv();

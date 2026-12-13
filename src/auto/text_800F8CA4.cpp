@@ -2443,7 +2443,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *, s32);
 extern "C" s32 OSCreateThread(void *, void *, void *, void *, u32, s32, u32);
 extern "C" void OSInitThreadQueue(void *);
 extern "C" void OSResumeThread(void *);
-extern "C" s32 fn_800FA77C(s32);
+extern "C" s32 soundThreadRun(s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326464[];
 #pragma push
@@ -2503,7 +2503,7 @@ extern "C" const char lbl_80326488[];
 extern "C" void soundThreadAxCallback(void);
 
 
-extern "C" s32 fn_800FA77C(s32 arg0);
+extern "C" s32 soundThreadRun(s32 arg0);
 
 
 #pragma push
