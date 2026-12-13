@@ -674,25 +674,28 @@ void fn_80263BCC(void *setting) {
     return 0;
 }
 #pragma scheduling on
-/* Sync this object's state with the current selection, updating its child and
- * selected flags when its id matches. */
-void updateControllerSpeakerMenuItemSelection(void *obj) {
-    if (*((u8 *)obj + 0x2A) != 0) {
-        void *child = *(void **)((u8 *)obj + 0x30);
-        *((u8 *)obj + 0x2A) = 0;
-        *(s32 *)((u8 *)child + 0x14) = *(s32 *)((u8 *)obj + 0x2C);
-        *((u8 *)child + 0x4F) = 1;
-        child = *(void **)((u8 *)obj + 0x30);
-        *((u8 *)child + 0x49) = 1;
-        *((u8 *)child + 0x4B) = 0;
-        *((u8 *)child + 0x4A) = 0;
+/* Per-frame update of the controller/speaker toggle item: when its pending-sync
+ * flag (+0x2A) is set, push the controller bitmask (+0x2C) into the child display
+ * widget at +0x30 (value at +0x14, state bytes at +0x49/+0x4A/+0x4B) and clear the
+ * flag; then mirror the active menu page (item page id at +0x20) into this item's
+ * selected flags at +0x1C/+0x29. */
+void updateControllerSpeakerMenuItemSelection(void *item) {
+    if (*((u8 *)item + 0x2A) != 0) {
+        void *display = *(void **)((u8 *)item + 0x30);
+        *((u8 *)item + 0x2A) = 0;
+        *(s32 *)((u8 *)display + 0x14) = *(s32 *)((u8 *)item + 0x2C);
+        *((u8 *)display + 0x4F) = 1;
+        display = *(void **)((u8 *)item + 0x30);
+        *((u8 *)display + 0x49) = 1;
+        *((u8 *)display + 0x4B) = 0;
+        *((u8 *)display + 0x4A) = 0;
     }
-    if (activeMenuPage == *(s32 *)((u8 *)obj + 0x20)) {
-        *(s32 *)((u8 *)obj + 0x1C) = 1;
-        *((u8 *)obj + 0x29) = 1;
+    if (activeMenuPage == *(s32 *)((u8 *)item + 0x20)) {
+        *(s32 *)((u8 *)item + 0x1C) = 1;
+        *((u8 *)item + 0x29) = 1;
     } else {
-        *(s32 *)((u8 *)obj + 0x1C) = 0;
-        *((u8 *)obj + 0x29) = 0;
+        *(s32 *)((u8 *)item + 0x1C) = 0;
+        *((u8 *)item + 0x29) = 0;
     }
 }
 
