@@ -69,7 +69,7 @@ void checkPlayerGroupListValid(void);
 extern void *constructChassisList(int);
 extern void isCurrentPlayerGroupListValid(void);
 #pragma scheduling invalid_target
-void fn_8027D264(void) {
+void destroyEventPathGroups(void) {
     /* Tear down the array at gEventPathGroups: 4 player blocks of 0x3B10 bytes each, run through the per-block deleting destructor destroyPlayerGroup (MSL runtime array_delete). */
     __array_delete(gEventPathGroups, destroyPlayerGroup, 0x3B10, 4);
 }
