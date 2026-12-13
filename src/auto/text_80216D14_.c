@@ -78,7 +78,7 @@ struct UiMenuGroup {
     int originY;       /* 0x458 */
     unsigned char gap4[0x38];
     int entryCount;    /* 0x494: entries in the selection list below */
-    int selectedKey;   /* 0x498: key of the selected entry, -1 for none (fn_8021818C) */
+    int selectedKey;   /* 0x498: key of the selected entry, -1 for none (clearMenuGroupSelection) */
     unsigned char gap5[4];
     struct UiMenuEntry entries[1]; /* 0x4A0: entryCount (key, widget) pairs, sorted by key */
 };
@@ -1028,7 +1028,7 @@ void fn_802180E0(void *menu, int index) {
 }
 
 /* Clear the menu group's current selection index (field at 0x498) to -1 (none). */
-void fn_8021818C(void *group) {
+void clearMenuGroupSelection(void *group) {
     *(int *)((char *)group + 0x498) = -1;
 }
 

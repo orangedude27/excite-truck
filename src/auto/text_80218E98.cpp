@@ -1689,7 +1689,7 @@ extern "C" int lbl_8033F298[];
 #pragma dont_inline reset
 extern "C" void *initChoiceListWidget(void *, s32, s32, s32, const char *, s32, s32, s32, s32);
 extern "C" s32 UIStyle_allocate(void *);
-extern "C" void fn_8021818C(s32);
+extern "C" void clearMenuGroupSelection(s32);
 extern "C" void UiGroup_SetCurrentWidget(s32, void *);
 /* Notify this widget of a state change, clear its bound value, and if its cursor still selects it, mark this widget as the current selection. */
 extern "C" void resetWidgetSelection(void *widget) {
@@ -1704,7 +1704,7 @@ extern "C" void resetWidgetSelection(void *widget) {
         virtual void call(s32, s32);
     };
     ((Dispatch *)widget)->call(2, 0);
-    fn_8021818C(*(s32 *)((u8 *)widget + 0x2C));
+    clearMenuGroupSelection(*(s32 *)((u8 *)widget + 0x2C));
     if (*(s32 *)*(s32 **)((u8 *)widget + 0x254) == *(s32 *)((u8 *)widget + 0x258))
         UiGroup_SetCurrentWidget(*(s32 *)((u8 *)widget + 0x2C), widget);
 }
@@ -6884,7 +6884,7 @@ extern "C" void fn_80223880(void *obj) {
     };
     ((CallIface *)obj)->call(2, 0);
     fn_802237DC(obj);
-    fn_8021818C(*(s32 *)((u8 *)obj + 0x2C));
+    clearMenuGroupSelection(*(s32 *)((u8 *)obj + 0x2C));
 }
 
 // View of the sound-list class updateSoundListLevels belongs to: a menu whose rows each
