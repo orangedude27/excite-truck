@@ -503,7 +503,7 @@ void fn_8025CE78(void)
 
 /* Destructor-like cleanup: clears a global state, zeroes fields at +0x18..+0x20
  * when present, and optionally deletes the object. */
-void *fn_8025D96C(void *self, int shouldDelete)
+void *destroyRecordDisplay(void *self, int shouldDelete)
 {
   char *basePtr;
   unsigned int offset;
@@ -708,7 +708,7 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
-    packed = (packed & 0xFFFF00FF) | ((green & 255) << 8);
+    packed &= 0xFFFF00FF; packed = packed | ((green & 255) << 8);
     packed = (packed & 0xFFFFFF00) | (blue & 255);
     drawTexturedQuad(*(int *)(item + 0x24), packed,
         outC, out8, f25, f24, f26, f27, f28, f29);
