@@ -74,7 +74,7 @@ extern "C" int fn_8029C190(void*);
       extern "C" void* getNoteTrack(int);
 extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_80288A40(void*, float*);
-      extern "C" void fn_8028E398(void*);
+      extern "C" void destroyEffect(void*);
     extern "C" void* fn_8029A820(void*, int);
     extern "C" int fn_8029C024(int*);
     extern "C" int fn_80287E20(void *, const char *);
@@ -275,7 +275,7 @@ extern "C" void fn_80297ED4(void) {
 extern "C" void destroyRaceEffects(void) {
     /* Destroy every race visual/effect subsystem object created by createRaceEffects
        and clear the global pointers. */
-    if (gTorchFireEffect) { fn_8028E398(gTorchFireEffect); gTorchFireEffect = 0; }
+    if (gTorchFireEffect) { destroyEffect(gTorchFireEffect); gTorchFireEffect = 0; }
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
@@ -356,7 +356,7 @@ extern "C" void fn_802981F8(void* emitter) {
  * and, if shouldDelete is positive, frees this object. Returns this. */
 void *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(void *self, int shouldDelete) {
     if (self != 0) {
-        fn_8028E398(*(void **)((char *)self + 0xB0));
+        destroyEffect(*(void **)((char *)self + 0xB0));
         if (shouldDelete > 0) {
             fn_80128668(self);
         }
@@ -579,7 +579,7 @@ extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
             ((void (*)(void *))destroyFlipBookHolder)(owned[2]);
             owned[2] = 0;
         }
-        fn_8028E398(owned[1]);
+        destroyEffect(owned[1]);
         if (owned[0] != 0) freeNewArrayBlock((int)owned[0] - 0x10);
         owned[0] = 0;
         if (shouldDelete > 0) fn_80128668(self);
@@ -1339,7 +1339,7 @@ void initRingFire(void *arg0, void *out, unsigned int unused, float scale) {
 #pragma pop
 extern "C" void* destroyRingFire(void* container, void* entry) {
     /* Destroys the effect emitter held at the start of an owned entry and clears the slot. */
-    fn_8028E398(*(void**)entry);
+    destroyEffect(*(void**)entry);
     *(void**)entry = 0;
 }
 
@@ -1703,7 +1703,7 @@ extern "C" void* fn_8029A820(void *object, int shouldFree) {
     if (object != 0) {
         EventUnInstallHandler((void *)fn_8029C024);
         EventUnInstallHandler((void *)fn_8029C054);
-        fn_8028E398(*(void **)((char *)object + 0x160));
+        destroyEffect(*(void **)((char *)object + 0x160));
         if (shouldFree > 0) {
             fn_80128668(object);
         }
@@ -2618,7 +2618,7 @@ extern "C" void* fn_8029BD54(void* object, int deletingFlag) {
        child object at offset 0, and optionally free this object. */
     if (object != 0) {
         EventUnInstallHandler((void*)fn_8029C190);
-        fn_8028E398(*(void**)object);
+        destroyEffect(*(void**)object);
         if (deletingFlag > 0) fn_80128668(object);
     }
     return object;

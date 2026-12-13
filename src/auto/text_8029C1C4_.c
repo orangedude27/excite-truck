@@ -46,7 +46,7 @@ extern int waterSplashEmitter;
 extern int numWaterPools;
 extern int waterPools[];
 extern int waterModelHandle;
-extern void fn_8028E398(void);
+extern void destroyEffect(void);
 extern void MRModel_ReleaseModel(void);
 extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(int);
@@ -581,9 +581,9 @@ extern "C" void fn_8029CBA0(void) {
 #pragma pop
 void fn_8029CD14(void) {
     /* Water subsystem shutdown: if the cached water effect is still allocated,
-       destroy its emitter (fn_8028E398) and clear the handle. */
+       destroy its emitter (destroyEffect) and clear the handle. */
     if (waterSplashEmitter != 0) {
-        ((void (*)(int))fn_8028E398)(waterSplashEmitter);
+        ((void (*)(int))destroyEffect)(waterSplashEmitter);
         waterSplashEmitter = 0;
     }
 }

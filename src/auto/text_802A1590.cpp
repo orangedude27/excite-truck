@@ -74,7 +74,7 @@ extern "C" int lbl_80349B00[];
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" s32 fn_80128668(void);
-extern "C" void fn_8028E398(void*);
+extern "C" void destroyEffect(void*);
 extern "C" int lbl_80349B28[];
 extern "C" void* s_terrainTrailHandlers[];
 extern "C" int EventUnInstallHandler(void*);
@@ -599,7 +599,7 @@ extern "C" void fn_802A1CC4(void) {
  * createParticleEffect) if one is live, then clear the global so it is not freed twice. */
 extern "C" void destroyCachedTrailEffect(void) {
     if (lbl_8055F870 != 0) {
-        fn_8028E398((void *)lbl_8055F870);
+        destroyEffect((void *)lbl_8055F870);
         lbl_8055F870 = 0;
     }
 }
@@ -623,9 +623,9 @@ extern "C" void *initDustTrailHandler(void *trailObj, DummyReceiver_802A3314 *re
     if (self != 0) {
         *(volatile void**)self = &s_dustTrailHandlerVtable;
         destroyDustRamp(*(void**)((char*)self + 0x10), 1);
-        fn_8028E398(*(void**)((char*)self + 0xC));
-        fn_8028E398(*(void**)((char*)self + 8));
-        fn_8028E398(*(void**)((char*)self + 4));
+        destroyEffect(*(void**)((char*)self + 0xC));
+        destroyEffect(*(void**)((char*)self + 8));
+        destroyEffect(*(void**)((char*)self + 4));
         if (shouldFree > 0) ((s32 (*)(void*))fn_80128668)(self);
     }
     return self;
@@ -1162,8 +1162,8 @@ extern "C" void *fn_802A2EEC(void *effectGroup, DummyReceiver_802A3314 *receiver
 extern "C" void* __dt__8JUTVideoFv(void* thisPtr, s32 shouldDelete) {
     if (thisPtr != 0) {
         *(void**)thisPtr = lbl_80349B50;
-        fn_8028E398(*(void**)((char*)thisPtr + 8));
-        fn_8028E398(*(void**)((char*)thisPtr + 4));
+        destroyEffect(*(void**)((char*)thisPtr + 8));
+        destroyEffect(*(void**)((char*)thisPtr + 4));
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(thisPtr);
         }
@@ -1318,14 +1318,14 @@ extern "C" void* fn_802A3314(void* object, DummyReceiver_802A3314* terrainObject
     return object;
 }
 #pragma scheduling on
-extern "C" void fn_8028E398(void*);
+extern "C" void destroyEffect(void*);
 extern "C" int lbl_80349B28[];
 /* CollisionSpace destructor: restore vtable lbl_80349B28, release the owned
  * resource at +4, and optionally delete storage. */
 extern "C" void* __dt__14CollisionSpaceFv_802A3370(void* self, s32 shouldDelete) {
     if (self != 0) {
         *(void**)self = &lbl_80349B28;
-        fn_8028E398(((void**)self)[1]);
+        destroyEffect(((void**)self)[1]);
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(self);
         }
@@ -1445,7 +1445,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A366C(void* object, s32 deleting) {
     /* CollisionSpace destructor: install vtable, release owned resource, and optionally delete the object. */
     if (object != 0) {
         *(void**)object = &lbl_80349B00;
-        fn_8028E398(((void**)object)[1]);
+        destroyEffect(((void**)object)[1]);
         if (deleting > 0) {
             ((s32 (*)(void*))fn_80128668)(object);
         }
@@ -1582,7 +1582,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelet
     /* Destructor: restore vtable, release owned resource at +4, and optionally delete. */
     if (object != 0) {
         *(void**)object = lbl_80349AD8;
-        fn_8028E398(((void**)object)[1]);
+        destroyEffect(((void**)object)[1]);
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(object);
         }
@@ -1711,7 +1711,7 @@ extern "C" void *fn_802A3D3C(void *self, DummyReceiver_802A3314 *receiver) {
 extern "C" void* __dt__14CollisionSpaceFv_802A3D98(void* self, s32 shouldDelete) {
     if (self != 0) {
         *(void**)self = &lbl_80349AB0;
-        fn_8028E398(*(void**)((char*)self + 4));
+        destroyEffect(*(void**)((char*)self + 4));
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(self);
         }

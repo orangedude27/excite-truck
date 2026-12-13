@@ -89,7 +89,7 @@ s32 releaseTextureRef(s32);
 extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
 s32 fn_802A597C(void);
-s32 fn_8028E398(void);
+s32 destroyEffect(void);
 s32 destroySnowSystem(s32, s32);
 void *destroyRainSystem(void *, s32);
 s32 getRecordEntryCount(void);
@@ -224,7 +224,7 @@ extern "C" void initWeatherResources(void) {
     releaseTextureRef(snowQuadTexture);
     fn_802A597C();
     handle = weatherParticleEffect;
-    if (handle != 0) { ((s32 (*)(s32))fn_8028E398)(handle); weatherParticleEffect = 0; }
+    if (handle != 0) { ((s32 (*)(s32))destroyEffect)(handle); weatherParticleEffect = 0; }
     handle = gSnowSystem;
     if (handle != 0) { ((void (*)(s32, s32))destroySnowSystem)(handle, 1); gSnowSystem = 0; }
     handle = gRainSystem;

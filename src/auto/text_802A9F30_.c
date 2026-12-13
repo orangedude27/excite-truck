@@ -74,7 +74,7 @@ extern int lbl_804BD7B0[4];
 extern unsigned char lbl_8055F92D;
 extern float lbl_805649FC;
 extern float lbl_80564AAC;
-void fn_8028E398(int);
+void destroyEffect(int);
 void fn_80128668(void *);
 extern void *lbl_8055F924;
 extern int gCarEffectEntries;
@@ -916,8 +916,8 @@ void fn_802AB500(void) {}
 
     object = (int *)lbl_8055F924;
     if (object) {
-        fn_8028E398(object[0]);
-        fn_8028E398(object[1]);
+        destroyEffect(object[0]);
+        destroyEffect(object[1]);
         fn_80128668(object);
     }
     lbl_8055F924 = 0;
@@ -1222,15 +1222,15 @@ extern float lbl_8055CC80;
 #pragma pop
 /* Shutdown of the UI stun-part effect: destroy the two particle systems this
  * module created -- the invisible spark and the entry puff -- take them out of
- * the partman registries (fn_8028E398), free the handle block they were kept in
+ * the partman registries (destroyEffect), free the handle block they were kept in
  * (fn_80128668) and clear the global.  The original tests the handle twice, so
  * both null checks stay. */
 void fn_802ABC2C(void) {
     UiStunParts *parts = (UiStunParts *)lbl_8055F924;
     if (parts == 0) return;
     if (parts != 0) {
-        fn_8028E398(parts->spark);
-        fn_8028E398(parts->entryPuff);
+        destroyEffect(parts->spark);
+        destroyEffect(parts->entryPuff);
         fn_80128668(parts);
     }
     lbl_8055F924 = 0;

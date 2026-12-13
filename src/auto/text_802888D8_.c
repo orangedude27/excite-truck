@@ -70,7 +70,7 @@ extern int fn_80289F54(int);
 extern int randomIntBelow(void);
 extern int getTrackCount(void);
 extern int emitRadiatorSmokeTrack(int *, int);
-extern int fn_8028E398(int);
+extern int destroyEffect(int);
 extern int fn_80128668(void *);
 extern void *fn_80288B88(void *, int);
 extern void *fn_80289EE0(void *, int);
@@ -207,14 +207,14 @@ int initEngineSmokeMgr(int obj) {
 int randomIntBelow(void);
 int emitRadiatorSmokeTrack(int *, int);
 int getTrackCount(void);
-int fn_8028E398(int);
+int destroyEffect(int);
 int fn_80128668(void *);
 /* Releases the three owned objects at +0x60/+0x64/+0x68 and optionally frees this object (arg1 > 0). */
 void *fn_80288B88(void *object, int shouldFree) {
     if (object != 0) {
-        fn_8028E398(*(int *)((char *)object + 0x68));
-        fn_8028E398(*(int *)((char *)object + 0x64));
-        fn_8028E398(*(int *)((char *)object + 0x60));
+        destroyEffect(*(int *)((char *)object + 0x68));
+        destroyEffect(*(int *)((char *)object + 0x64));
+        destroyEffect(*(int *)((char *)object + 0x60));
         if (shouldFree > 0) fn_80128668(object);
     }
     return object;
@@ -704,8 +704,8 @@ int initExhaustSmokeMgr(int manager) {
 void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *self, int shouldDelete) {
     /* Destroy the owned objects at offsets 0xA4 and 0xA0, then optionally free this object. */
     if (self != 0) {
-        fn_8028E398(*(int *)((char *)self + 0xA4));
-        fn_8028E398(*(int *)((char *)self + 0xA0));
+        destroyEffect(*(int *)((char *)self + 0xA4));
+        destroyEffect(*(int *)((char *)self + 0xA0));
         if (shouldDelete > 0)
             fn_80128668(self);
     }
@@ -1003,8 +1003,8 @@ int initMiscSmokeMgr(int object) {
  * offsets 0x4 and 0x0, then optionally freeing the object storage. */
 void *__dt__12PhysicsWorldFv_80289C20(void *object, int shouldDelete) {
     if (object != 0) {
-        fn_8028E398(*(int *)((char *)object + 4));
-        fn_8028E398(*(int *)object);
+        destroyEffect(*(int *)((char *)object + 4));
+        destroyEffect(*(int *)object);
         if (shouldDelete > 0)
             fn_80128668(object);
     }
@@ -1199,7 +1199,7 @@ void *fn_80289EE0(void *arg0, int arg1) {
         if (temp != 0)
             freeNewArrayBlock(temp - 0x10);
         *(int *)arg0 = 0;
-        fn_8028E398(*(int *)((char *)arg0 + 4));
+        destroyEffect(*(int *)((char *)arg0 + 4));
         if (arg1 > 0)
             fn_80128668(arg0);
     }

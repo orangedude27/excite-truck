@@ -588,7 +588,6 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     s32 i;
     u8 *m;
     register s32 j;
-    register u8 *tbl_base;
     register u8 *ent;
     struct V3 *pv;
     u8 *t;
@@ -601,7 +600,6 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     n = arg1;
     if ((f32)__fabs(readFrameTime()) <= s_floatEpsilon[0]) return;
     pv = &a2;
-    tbl_base = (u8 *)sEffectGroupTable;
     k23 = lbl_80564334;
     k24 = lbl_80564344;
     k25 = lbl_80564348;
@@ -623,7 +621,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                 if (e[0x30] == 0) continue;
                 type = *(s32 *)(e + 0x38);
                 if (type < 0 || type >= 8) continue;
-                t = tbl_base + type * 16;
+                t = (u8 *)sEffectGroupTable + type * 16;
                 if (*(s32 *)t == 0) continue;
                 if (*(s32 *)(e + 0x2C) & 8) continue;
                 roll = randomIntBelow(0x64);
@@ -660,10 +658,34 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                     ((VCall *)*(void **)t)->call(a1, c1, *(s16 *)(m + 0x30), i);
                 } else if (FLD(e, 0x24) > k28 && roll < *(s32 *)(t + 0xC)) {
                     f32 r;
-                    a2.y = FLD(e, 4);
                     a2.x = FLD(e, 0);
+                    a2.y = FLD(e, 4);
                     a2.z = FLD(e, 8) - k29;
-                    XfmV3((f32 *)m, pv, (struct V3 *)&a2.x);
+                    {
+                        f32 *mf = (f32 *)m;
+                        struct V3 *src = pv;
+                        struct V3 *dst = (struct V3 *)&a2.x;
+                        if (src == dst) {
+                            f32 x = src->x, y = src->y, z = src->z;
+                            f32 t0 = y * mf[3];
+                            f32 o0 = x * mf[0] + t0;
+                            f32 o1 = x * mf[1] + y * mf[4];
+                            f32 o2 = x * mf[2] + y * mf[5];
+                            o0 = z * mf[6] + o0;
+                            o1 = z * mf[7] + o1;
+                            o2 = z * mf[8] + o2;
+                            dst->x = o0;
+                            dst->y = o1;
+                            dst->z = o2;
+                        } else {
+                            f32 t0 = src->y * mf[3];
+                            dst->x = src->z * mf[6] + (src->x * mf[0] + t0);
+                            f32 t1 = src->y * mf[4];
+                            dst->y = src->z * mf[7] + (dst->x * mf[1] + t1);
+                            f32 t2 = dst->y * mf[5];
+                            dst->z = src->z * mf[8] + (dst->x * mf[2] + t2);
+                        }
+                    }
                     a2.x += FLD(m, 0x24);
                     a2.y += FLD(m, 0x28);
                     a2.z += FLD(m, 0x2C);
@@ -745,11 +767,11 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
 }
 #pragma pop
 extern s32 gPaintSplatHandle;
-extern void fn_8028E398();
+extern void destroyEffect();
 void destroyPaintSplatEmitter(void) {
     /* Destroy the built-in paint-splat emitter if present, then clear its handle. */
 #define gPaintSplatEmitter gPaintSplatHandle
-#define destroyEmitter fn_8028E398
+#define destroyEmitter destroyEffect
     if (gPaintSplatEmitter != 0) {
         destroyEmitter(gPaintSplatEmitter);
         gPaintSplatEmitter = 0;
