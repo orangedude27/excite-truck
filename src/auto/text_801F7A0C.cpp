@@ -102,7 +102,7 @@ extern "C" void seqHeapInit(void *, void *, void *);
 extern "C" void registerWorldObject(void *);
 extern "C" void *fn_801FC12C(void *);
 extern "C" void fn_801FC048(void *);
-extern "C" void fn_801FBFE8(void *);
+extern "C" void spawnPolyvolEffect(void *);
 extern "C" void fn_801FBF48(void *);
 extern "C" void fn_801FBEA8(void *);
 extern "C" void *createStaticObject(void **, s32, s32, s32, s32, void *);
@@ -2906,7 +2906,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         switch (vv) {
         case 0: case 9: r24 = fn_801FC12C(self + 0x10c); break;
         case 8: r24 = ((FnPtr)fn_801FC048)(self + 0x10c); break;
-        case 4: r24 = ((FnPtr)fn_801FBFE8)(self + 0x10c); break;
+        case 4: r24 = ((FnPtr)spawnPolyvolEffect)(self + 0x10c); break;
         case 3: r24 = ((FnPtr)fn_801FBF48)(self + 0x10c); break;
         case 16: r24 = ((FnPtr)fn_801FBEA8)(self + 0x10c); break;
         default: Abend_Panic(base + 0x510); r24 = 0; break;
@@ -3174,7 +3174,7 @@ extern "C" void fn_801FBF48(void *arg0) {
 /* Spawn a "polyvol" special effect: allocate a 0xE0-byte object tagged "ewcv:polyvol"
  * and construct its POLY records from the tag list at spawn+0x58, passing 50000.0f
  * and the effect's +0x4C float to the constructor. */
-extern "C" void fn_801FBFE8(void* spawn) {
+extern "C" void spawnPolyvolEffect(void* spawn) {
     register f32 value = 50000.0f;
     void* effect = operatorNew(0xE0, lbl_8033B53C);
     if (effect != 0) fn_801A324C(effect, 0, (char*)spawn + 0x58, value, *(f32*)((char*)spawn + 0x4C));
