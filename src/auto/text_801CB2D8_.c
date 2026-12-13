@@ -2050,7 +2050,7 @@ void fn_801CE6D0(Struct_801CE670 *out, s32 value1, s32 value2) {
     *out = node;
 }
 
-void updateAwardsResultPanel(void) {
+/* Per-frame refresh of the awards stat manager: refill the results panel text, fire its finish timeline, and show the continue menu once the panel reaches state 3. */ void updateAwardsResultPanel(void) {
     /* Update the active race/menu state each frame, skipping when unavailable. */
     s32 *state;
     if (statManagerIsUnavailable() != 0) return;
