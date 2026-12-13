@@ -3,7 +3,7 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
-extern unsigned char lbl_80434A04[];
+extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
 extern unsigned char lbl_8055E530;
 extern int lbl_8055E538;
@@ -11,7 +11,7 @@ extern int lbl_8055E53C;
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void __dt__Q36PSGame10SoundTable11CategoryMgrFv(void);
-extern unsigned char lbl_80434A04[];
+extern unsigned char gCategoryMgrDtorLink[];
 extern unsigned char gCategoryMgr[];
 extern unsigned char lbl_8055E530;
 extern int lbl_8055E538;
@@ -27,7 +27,7 @@ void constructCategoryMgr(void) {
     *(void **)gCategoryMgr = gCategoryMgr + 0x10;
     *(int *)(gCategoryMgr + 8) = 0;
     *(int *)(gCategoryMgr + 0xC) = 0;
-    __register_global_object(gCategoryMgr, __dt__Q36PSGame10SoundTable11CategoryMgrFv, lbl_80434A04);
+    __register_global_object(gCategoryMgr, __dt__Q36PSGame10SoundTable11CategoryMgrFv, gCategoryMgrDtorLink);
 }
 #pragma scheduling on
 
