@@ -1870,18 +1870,18 @@ extern "C" void updateDronePools(void* table, float dt) {
     }
 }
 
-extern "C" void fn_801FF994(void*, void*);
+extern "C" void drawDronePoolObjects(void*, void*);
 extern "C" void advanceActiveDrone(void*, float);
 void fn_801FCAC0(void*);
 void drawDronePoolTable(void* container) {
     void* entry;
     int index;
 
-    /* Calls fn_801FF994 for each 0x98-byte entry in the container (count at +0x4C0). */
+    /* Calls drawDronePoolObjects for each 0x98-byte entry in the container (count at +0x4C0). */
     index = 0;
     entry = container;
     while (index < *(int*)((char*)container + 0x4C0)) {
-        fn_801FF994(container, entry);
+        drawDronePoolObjects(container, entry);
         entry = (char*)entry + 0x98;
         index++;
     }
@@ -1951,7 +1951,7 @@ check:
 }
 
 #pragma dont_inline on
-extern "C" void fn_801FF994(void* arg0, void* arg1) {
+extern "C" void drawDronePoolObjects(void* arg0, void* arg1) {
     /* For each pointer in the list at arg1+0x50 (count at arg1+0x94), invoke fn_801FCAC0. */
     void* entry;
     int index;
