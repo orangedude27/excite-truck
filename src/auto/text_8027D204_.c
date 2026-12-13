@@ -12,7 +12,7 @@ extern void *destroyPlayerGroup(void *, int);
 extern void destroyEventPathGroups(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_8027D204(void) {
+void initEventPathGroupStatics(void) {
     /* Static initializer: register the per-player/car state block table
      * (gEventPathGroups, 4 entries of 0x3B10 bytes) with ctor constructPlayerGroup and
      * dtor destroyPlayerGroup, and register its global destructor destroyEventPathGroups. */
@@ -23,5 +23,5 @@ void fn_8027D204(void) {
 #pragma pop
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8027D204_0)(void) = fn_8027D204;
+__declspec(section ".ctors") void (* const _ctor_fn_8027D204_0)(void) = initEventPathGroupStatics;
 #pragma force_active reset

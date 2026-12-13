@@ -160,7 +160,7 @@ void *__dt__Q34nw4r2ef6EffectFv_8027D434(void *this, int deleteFlag) {
      * +0 and its 2 secondary lists at +0x2370 -- five 0xBD0-byte lists in all.
      * Each list is built by constructEffectGroupList (a header plus 6 inline 0x1F4-byte
      * entries, each holding 6 items) and destroyed by destroyEffectGroupList.  The static
-     * initializer fn_8027D204 runs this over the 4 blocks through fn_8002F53C,
+     * initializer initEventPathGroupStatics runs this over the 4 blocks through fn_8002F53C,
      * the runtime's "construct an array of objects" helper; destroyPlayerGroup is this
      * block's matching destructor. */
 #define ConstructArray fn_8002F53C /* runtime/array.s: ctor(elem, 1) per element */
