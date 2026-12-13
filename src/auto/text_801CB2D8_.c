@@ -272,7 +272,7 @@ done:
 }
 
 /* If not blocked by isBootOption400Set, forwards the call to pushAwardsStatValue when isChallengeTaskActive() returns 0. */
-void pushAwardsStat(int arg0, int arg1, f32 farg0) {
+/* Gate-kept push of a float stat value: forward (statType, carIndex, value) to pushAwardsStatValue unless a boot option or an active challenge sub-task blocks awards. */ void pushAwardsStat(int statType, int carIndex, f32 value) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
@@ -281,7 +281,7 @@ void pushAwardsStat(int arg0, int arg1, f32 farg0) {
         goto done;
     }
 action:
-    pushAwardsStatValue(arg0, arg1, farg0);
+    pushAwardsStatValue(statType, carIndex, value);
 done:
     return;
 }
