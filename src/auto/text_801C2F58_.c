@@ -104,7 +104,7 @@ extern u8 sDebugTimelineFlag;
 extern u8 sSampleMusicFlag;
 extern u8 *sDebugMenuTable;
 extern s32 lbl_8055E870;
-extern char lbl_80337474[];
+extern char debugTypeTable[];
 extern char lbl_80438464[];
 extern char lbl_8043846C[];
 extern char lbl_80438478[];
@@ -3277,10 +3277,10 @@ int setDebugTextEntryActive(int enabled)
     u8 *table;
     if (enabled != 0) {
         strcpy(consoleLine, lbl_8055AA44);
-        table = (u8 *)lbl_80337474;
+        table = (u8 *)debugTypeTable;
         table[sSelectedSlot] = 0x1E;
     } else {
-        table = (u8 *)lbl_80337474;
+        table = (u8 *)debugTypeTable;
         table[sSelectedSlot] = 0xFF;
     }
     sConsoleTextActive = enabled;
@@ -3398,7 +3398,7 @@ extern void fn_801C855C(void);
     s32 slotIndex;
 
     fn_801C855C();
-    table = (u8 *)lbl_80337474;
+    table = (u8 *)debugTypeTable;
     slotIndex = 0;
     for (scan = 0; scan < 11; scan++) {
         if (table[0] == 0xFF) {
