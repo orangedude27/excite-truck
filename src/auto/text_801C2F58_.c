@@ -2448,7 +2448,7 @@ extern char lbl_8055A964[7];
 /* Copy the name list typed into the console input line into the AI-think
  * interlude "who" list, defaulting to "all" when left empty, and clear the
  * input line. */
-void fn_801C81B8(void) {
+void setInterludeWhoList(void) {
     strcpy(sInterludeWhoList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
     if (sInterludeWhoList[0] == 0) {
@@ -3030,7 +3030,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x180)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C81B8;
+  items[0].callback = (void *) setInterludeWhoList;
   items[0].id = 0x19;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x180)));
