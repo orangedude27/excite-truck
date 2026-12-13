@@ -1423,7 +1423,7 @@ static inline int mapBlockContains(void *p, char *block) {
     return found;
 }
 
-void *findMapObjectById(void *arg0) {
+void *findTreeVolumeForGroup(void *arg0) {
     int count = *(int *)((char *)&sTreeVolumeList + 4);
     int found;
     char *entry = *(char **)&sTreeVolumeList;
@@ -1448,7 +1448,7 @@ void *findMapObjectById(void *arg0) {
 }
 #pragma pop
 #pragma scheduling on
-extern void *findMapObjectById(void *);
+extern void *findTreeVolumeForGroup(void *);
 extern void *findGridCell(short, short, short);
 extern float worldToCellDivisor, halfExtentScale;
 #pragma push
@@ -1489,7 +1489,7 @@ void queryNearbyMapMeshes(void *position, float (*meshCallback)(int, int, int, s
       node = *((void **) (((char *) cell) + 4));
       while (node != 0)
       {
-        object = findMapObjectById(node);
+        object = findTreeVolumeForGroup(node);
         mapData = *((void **) (((char *) object) + 0x58));
         if ((mapData != 0) && ((*((int *) (((char *) object) + 0x24))) <= 10))
         {
