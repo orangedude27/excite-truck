@@ -66,7 +66,7 @@ extern void buildMutablePartObject(void);
 extern void fn_801E8F10(long);
 extern int Abend_Panic(const char *, ...);
 extern unsigned char sCarTypeMap[];
-extern char lbl_80339CFC[];
+extern char msgCantMapCarType[];
 extern void *memset(void *, int, unsigned long);
 extern float windDirection[];
 extern void fn_80297984(void);
@@ -1295,7 +1295,7 @@ load_sentinel:
     if (sentinel != 0) goto check_key;
 done:
     if (sentinel == 0) {
-        Abend_Panic(lbl_80339CFC, carType);
+        Abend_Panic(msgCantMapCarType, carType);
     }
     return entry;
 }
