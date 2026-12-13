@@ -291,21 +291,24 @@ void clearEntryList(void) {
 #pragma dont_inline reset
 
 #pragma opt_common_subs off
-void *destroyMaterialRow(void *object, int shouldDelete) {
-    /* Destructor helper: clear embedded fields at offsets +4, +8, +C, then optionally free the object. */
-    if (object != 0) {
-        if ((char *)object + 4 != 0) {
-            if ((char *)object + 4 != 0) {
-                ((int *)object)[1] = 0;
-                ((int *)object)[2] = 0;
-                ((int *)object)[3] = 0;
+void *destroyMaterialRow(void *row, int shouldDelete) {
+    /* Element destructor of one 0x80-byte material row of gMaterialEntryList:
+     * clear the row's embedded item list (pointer +0x04, count +0x08,
+     * capacity +0x0C), then free the row itself when shouldDelete is positive.
+     * The repeated "(char *)row + 4 != 0" guards are the compiler's form of the
+     * inlined list destructor's self-check and must stay. */
+    if (row != 0) {
+        if ((char *)row + 4 != 0) {
+            if ((char *)row + 4 != 0) {
+                ((int *)row)[1] = 0;
+                ((int *)row)[2] = 0;
+                ((int *)row)[3] = 0;
             }
         }
-        if (shouldDelete > 0) fn_80128668(object);
+        if (shouldDelete > 0) fn_80128668(row);
     }
-    return object;
+    return row;
 }
-
 void fn_802B0B20(void *arg0, void *arg1) {
     char *sbase = lbl_8034A078;
     if (((int *)&gMaterialEntryList)[1] + 1 <= ((int *)&gMaterialEntryList)[2]) {
