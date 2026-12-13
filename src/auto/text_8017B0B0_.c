@@ -14,7 +14,7 @@ extern void freeNewArrayBlock(void*);
 extern void operatorNewArray(void*, void*);
 extern int constructNewArray(void*, int, int, int);
 extern char lbl_80331CB8[16];
-extern void fn_8017D330(void);
+extern void noopPoolEntryCallback(void);
 extern void updateStreamObject(void*);
 extern void resetPhobState(void*);
 extern void initBodyStateBlock(void);
@@ -1187,11 +1187,11 @@ void initExtImpTabPool(int arg0) {
     gExtImpTabCapacity = arg0;
     gExtImpTabCount = 0;
     gExtImpTabPool = create(prepare((char *)(arg0 * 0x28 + 0x10), lbl_80331CB8),
-                          fn_8017D330, 0, 0x28, arg0);
+                          noopPoolEntryCallback, 0, 0x28, arg0);
 }
 
 /* No-op pool object destructor/constructor callback (empty). */
-void fn_8017D330(void) {
+void noopPoolEntryCallback(void) {
 }
 
 /**
