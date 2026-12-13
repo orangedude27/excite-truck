@@ -5973,7 +5973,7 @@ extern "C" void fn_801A442C(void* source, void* outFirst, void* outSecond) {
 }
 
 #pragma scheduling invalid_target
-extern "C" f32 fn_801A4460(s32 arg0) {
+extern "C" f32 getBasisScale(s32 arg0) {
     f32 firstSqLen = PSVECDotProduct((Vec *)(arg0 + 0x34), (Vec *)(arg0 + 0x34));
     f32 secondSqLen = PSVECDotProduct((Vec *)(arg0 + 0x28), (Vec *)(arg0 + 0x28));
     f32 maxSqLen = secondSqLen > firstSqLen ? secondSqLen : firstSqLen;
