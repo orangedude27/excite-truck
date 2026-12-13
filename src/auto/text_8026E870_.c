@@ -47,7 +47,7 @@ extern s32 fn_8026F408(s32);
 extern f32 QueryGroundHeightAtXZ(void *, f32, f32);
 extern s32 raycastGroundDown(Vec *, f32 *, s32, s32, s32, f32, f32);
 extern f32 fn_8026A520(s32);
-extern f32 lbl_8049A218[];
+extern f32 cameraPitchCurveTable[];
 extern f32 cameraPitchLimit;
 extern f32 pitchCosScaleQuarter;
 extern f32 lbl_80563E30;
@@ -352,7 +352,7 @@ extern f32 lbl_80563E7C;
 extern f32 lbl_80563E80;
 #pragma scheduling invalid_target
 void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
-    f32 *entry = lbl_8049A218 + (*arg0 * 4);
+    f32 *entry = cameraPitchCurveTable + (*arg0 * 4);
     f32 curve, curve2, t, blend, factor, dx, dy, dz, a, b;
     volatile Vec delta;
     curve = entry[3];
@@ -429,7 +429,7 @@ void fn_8026EF48(void *arg0, void *arg1, void *arg2, f32 farg0) {
     void *rec;
     f32 *entry;
     sub = *(void **)((char *)arg0 + 0x140);
-    entry = lbl_8049A218 + (*(s32 *)arg0 * 4);
+    entry = cameraPitchCurveTable + (*(s32 *)arg0 * 4);
     if (isPhysicsReady() == 0) {
         flag = *(s32 *)((char *)sub + 0x2620) > 0;
         sp48 = *(Vec *)((char *)sub + 0x60);
@@ -1055,10 +1055,10 @@ void fn_8027045C(void) {
     ((f32 *)&lbl_8049A208)[3] = lbl_80563F1C;
 }
 
-/* Reset the 16-float lbl_8049A218 array (4 entries x 4 floats) to zero (lbl_80563E78). */
+/* Reset the 16-float cameraPitchCurveTable array (4 entries x 4 floats) to zero (lbl_80563E78). */
 void fn_80270484(void) {
     f32 zero = lbl_80563E78;
-    f32 *p = lbl_8049A218 - 1;
+    f32 *p = cameraPitchCurveTable - 1;
     *++p = zero;
     p[1] = zero;
     p[3] = zero;
