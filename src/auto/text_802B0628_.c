@@ -309,7 +309,35 @@ void *destroyMaterialRow(void *row, int shouldDelete) {
     }
     return row;
 }
-void fn_802B0B20(void *arg0, void *arg1) {
+#pragma push
+#pragma opt_common_subs on
+#pragma cplusplus on
+extern "C" void fn_802B0B20(void *arg0, void *arg1) {
+    class VObj {
+    public:
+        virtual int v00();
+        virtual int v01(char *);
+        virtual void v02();
+        virtual void *v03(char *);
+        virtual int v04(char *, void *);
+        virtual void v05();
+        virtual int v06(char *, int);
+        virtual float v07(char *);
+        virtual void v08();
+        virtual void v09();
+        virtual void v10();
+        virtual void v11();
+        virtual void v12();
+        virtual void v13();
+        virtual void v14();
+        virtual void v15();
+        virtual void v16();
+        virtual void v17();
+        virtual void v18();
+        virtual void v19();
+        virtual void v20();
+        virtual VObj *v21(char *);
+    };
     char *sbase = lbl_8034A078;
     if (((int *)&gMaterialEntryList)[1] + 1 <= ((int *)&gMaterialEntryList)[2]) {
         char *obj = (char *)operatorNew(0xA40, sbase + 0x5C);
@@ -326,40 +354,35 @@ void fn_802B0B20(void *arg0, void *arg1) {
             *(char **)(obj + 0x324) = obj + 0x330;
             *(int *)(obj + 0x32C) = 0xC0;
             *(int *)(obj + 0x328) = 0;
-            *(int *)(obj + 0x934) = 0;
             {
-                int *p = (int *)(obj + 0x938);
-                if (p < (int *)(obj + 0xA38)) {
-                    do {
-                        *p = 0;
-                        p++;
-                    } while (p < (int *)(obj + 0xA38));
-                }
+                int *p = (int *)(obj + 0x934);
+                do {
+                    *p = 0;
+                    p++;
+                } while (p < (int *)(obj + 0xA38));
             }
             *obj = (((int (*)(void))isSoftWaterMapPresent)() == 0 && ((int (*)(void))fn_802B06D4)() == 0);
             idx = 1;
             while (1) {
-                void *mat;
+                VObj *mat;
                 boundedSprintf(buf, 0x10, lbl_8055CDA8, idx);
-                if ((((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf) ? 1 : 0) == 0) {
+                if ((((VObj *)arg0)->v21(buf) ? 1 : 0) == 0) {
                     break;
                 }
-                mat = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
-                if ((((void *(*)(void *, char *))((void **)*(void ***)mat)[23])(mat, lbl_8055CDA0) ? 1 : 0) != 0) {
-                    void *mat_g = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
-                    void *gr = ((void *(*)(void *, char *))((void **)*(void ***)mat_g)[23])(mat_g, lbl_8055CD98);
-                    void *mat2 = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[23])(arg0, buf);
-                    int id = ((int (*)(void *))((void **)*(void ***)mat2)[2])(mat2);
+                mat = ((VObj *)arg0)->v21(buf);
+                if ((mat->v21(lbl_8055CDA0) ? 1 : 0) != 0) {
+                    VObj *gr = ((VObj *)arg0)->v21(buf)->v21(lbl_8055CD98);
+                    int id = ((VObj *)arg0)->v21(buf)->v00();
                     char *row = *(char **)(obj + 0xC) + ((*(int *)(obj + 0x10))++ * 0x80);
                     float arrB[2] = { 0.2f, 0.05f };
                     float arrA[2] = { 0.2f, 0.05f };
                     if (arg1 != 0) {
-                        arrA[0] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x6C);
-                        arrA[1] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x78);
-                        arrB[0] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x84);
-                        arrB[1] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x90);
+                        arrA[0] = ((VObj *)arg1)->v07(sbase + 0x6C);
+                        arrA[1] = ((VObj *)arg1)->v07(sbase + 0x78);
+                        arrB[0] = ((VObj *)arg1)->v07(sbase + 0x84);
+                        arrB[1] = ((VObj *)arg1)->v07(sbase + 0x90);
                     }
-                    ((void (*)(void *, char *, char *))((void **)*(void ***)gr)[6])(gr, sbase + 0x9C, sbase + 0xA8);
+                    gr->v04(sbase + 0x9C, sbase + 0xA8);
                     *(int *)(row + 0x7C) = ((int (*)(void))loadTextureByName)();
                     {
                         int t = 1;
@@ -368,11 +391,11 @@ void fn_802B0B20(void *arg0, void *arg1) {
                         float *pb = &arrB[1];
                         while (1) {
                             boundedSprintf(tbuf, 0x10, lbl_8055CD90, t);
-                            if (((int (*)(void *, char *))((void **)*(void ***)gr)[3])(gr, tbuf) == 0) {
+                            if (gr->v01(tbuf) == 0) {
                                 break;
                             }
                             {
-                                void *tex = ((void *(*)(void *, char *))((void **)*(void ***)gr)[5])(gr, tbuf);
+                                void *tex = gr->v03(tbuf);
                                 int n = *(int *)(row + 8);
                                 char *base = *(char **)(row + 4);
                                 char *item = base + n * 0x10;
@@ -391,16 +414,16 @@ void fn_802B0B20(void *arg0, void *arg1) {
                                 if (t == 1 && *(int *)item != -2 && fn_802CAF8C() != 0 && ((int (*)(void))fn_802B06D4)() == 0) {
                                     Abend_Panic(sbase + 0xD8, tex);
                                 }
-                                pa++;
                                 pb++;
+                                pa++;
                                 t++;
                             }
                         }
                     }
                     *(int *)(row + 0x70) = id;
                     memset(row + 0x74, 0, 8);
-                    *(int *)(row + 0x78) = ((int (*)(void *, char *, int))((void **)*(void ***)gr)[8])(gr, sbase + 0x118, 2);
-                    *(int *)(row + 0x74) = ((int (*)(void *, char *, int))((void **)*(void ***)gr)[8])(gr, sbase + 0x130, 0);
+                    *(int *)(row + 0x78) = gr->v06(sbase + 0x118, 2);
+                    *(int *)(row + 0x74) = gr->v06(sbase + 0x130, 0);
                 } else {
                     Abend_Panic(lbl_8034A210, buf);
                 }
@@ -409,10 +432,10 @@ void fn_802B0B20(void *arg0, void *arg1) {
             if (*(int *)(obj + 0x10) == 0) {
                 Abend_Panic(lbl_8034A1F0, *(void **)(obj + 0xA3C));
             }
-            *(void **)(obj + 0xA3C) = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[5])(arg0, lbl_8055CDB0);
-            ((void (*)(void *, char *, void *))((void **)*(void ***)arg0)[6])(arg0, lbl_8034A264, 0);
+            *(void **)(obj + 0xA3C) = ((VObj *)arg0)->v03(lbl_8055CDB0);
+            ((VObj *)arg0)->v04(lbl_8034A264, 0);
             *(int *)(obj + 4) = ((int (*)(void))loadTextureByName)();
-            ((void (*)(void *, char *, char *))((void **)*(void ***)arg0)[6])(arg0, lbl_8034A258, lbl_8034A248);
+            ((VObj *)arg0)->v04(lbl_8034A258, lbl_8034A248);
             {
                 int v = ((int (*)(void))loadTextureByName)();
                 *(int *)(obj + 8) = v;
@@ -422,14 +445,14 @@ void fn_802B0B20(void *arg0, void *arg1) {
             }
         }
         {
-            int c = ((int *)&gMaterialEntryList)[1];
-            ((int *)&gMaterialEntryList)[1] = c + 1;
-            ((void **)gMaterialEntryList)[c] = obj;
+            void **list = *(void ***)&gMaterialEntryList;
+            int c = ((int *)&gMaterialEntryList)[1]++;
+            list[c] = obj;
         }
     }
 }
-
-extern void *gMaterialEntryList;
+#pragma cplusplus off
+#pragma pop
 extern char lbl_8055F980;
 char isSoftWaterMapPresent(void);
 char fn_802B05EC(void);
