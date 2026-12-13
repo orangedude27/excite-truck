@@ -54,7 +54,7 @@ extern unsigned char gEffectNameTable[];
 extern int binarySearchTable(int *, void *, int, int, void *);
 extern int stricmp(const char *, const char *);
   extern int fn_8029FDF0(int *, int *);
-  extern void fn_8028E528(void);
+  extern void destroyCachedEmitter(void);
   extern void fn_80292B48(void);
   extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 
@@ -796,7 +796,7 @@ extern "C" void registerTrackEffectObjects(void) {
     goto check;
 loop:
     object = *(int *)(entry + 0x64);
-    if (object != 0) ((void (*)(int))fn_8028E528)(object);
+    if (object != 0) ((void (*)(int))destroyCachedEmitter)(object);
     object = *(int *)(entry + 0x70);
     if (object != 0) ((void (*)(void *))fn_80292B48)((void *)object);
     entry += 0x78;

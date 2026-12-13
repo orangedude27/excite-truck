@@ -444,7 +444,7 @@ extern "C" int loadParticleEmitter(const char *tableName) {
 
 extern int releaseTableCacheRef(void *, unsigned int);
 extern int emitterCache[];
-void fn_8028E528(int emitter) {
+void destroyCachedEmitter(int emitter) {
     /* If the emitter is in the emitterCache pool, remove it from the global emitter list and destroy it. */
     if (releaseTableCacheRef(&emitterCache[0], (unsigned int)emitter) != 0) {
         releaseTableCacheRef(&gPrimaryEmitterList, (unsigned int)emitter);
