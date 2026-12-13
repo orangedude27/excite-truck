@@ -887,21 +887,21 @@ loop_test:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void setupAdvancedDebugView(void) {
+/* Build the two text-entry widgets of the "Advanced" debug view: each is created by the debug manager's factory method from a label string, then filled in by formatDebugTextEntry from a format string. */ extern "C" void setupAdvancedDebugView(void) {
     /* Configure two UI elements via the global manager using offsets from a string/data base. */
     class Dummy_802B69FC {
     public:
         virtual void m0();
         virtual Dummy_802B69FC *m1(void *);
     };
-    char *base = lbl_8034A598;
+    char *textBase = lbl_8034A598;
     Dummy_802B69FC *manager = (Dummy_802B69FC *)gDebugHandler;
 
-    manager = manager->m1(base + 0x134);
-    formatDebugTextEntry(manager, base + 0x244);
+    manager = manager->m1(textBase + 0x134);
+    formatDebugTextEntry(manager, textBase + 0x244);
     manager = (Dummy_802B69FC *)gDebugHandler;
-    manager = manager->m1(base + 0x160);
-    formatDebugTextEntry(manager, base + 0x258);
+    manager = manager->m1(textBase + 0x160);
+    formatDebugTextEntry(manager, textBase + 0x258);
 }
 #pragma cplusplus reset
 
