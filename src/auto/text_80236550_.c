@@ -84,7 +84,7 @@ void fn_8023660C(void) {
 
 int HomeMenu_isActive(void);
 void CheckGTimeFloatPrecision(void);
-extern int gTimerBaseMs, lbl_8055F098, gTimerSampleMs;
+extern int gTimerBaseMs, gTimerLastUpdateMs, gTimerSampleMs;
 /* Updates timer state while unpaused: clamps overflow, samples current time,
  * advances the base by elapsed time when timing is active, and stores the sample. */
 void fn_80236674(void) {
@@ -96,7 +96,7 @@ void fn_80236674(void) {
         if (HomeMenu_isActive() != 0) {
             gTimerBaseMs += currentTime - gTimerSampleMs;
         }
-        lbl_8055F098 = currentTime;
+        gTimerLastUpdateMs = currentTime;
         gTimerSampleMs = currentTime;
     }
 }
