@@ -98,17 +98,18 @@ extern "C" void fn_800F07E4(s32 derivedThis) {
     __dt__Q46nw4hbm3snd6detail9SeqPlayerFv(derivedThis - 8);
 }
 
-/* Construct a nw4r::snd::detail::SeqSound: initialize the base BasicSound,
+/* Construct a nw4hbm::snd::detail::SeqSound: initialize the base BasicSound,
  * install the SeqSound vtable, initialize the embedded SeqPlayer at +0xD8,
  * and set up the initial instance-manager/state fields. */
 extern "C" void *constructSeqSound(void *sound, s32 instanceManager) {
+    nw4hbm::snd::detail::SeqSound *seq = (nw4hbm::snd::detail::SeqSound *)sound;
     __ct__Q44nw4r3snd6detail10BasicSoundFv();
-    *(void **)sound = sSeqSoundVtable;
+    seq->vtable = sSeqSoundVtable;
     constructSeqPlayer((u8 *)sound + 0xD8, sSeqSoundVtable);
-    *(s32 *)((u8 *)sound + 0x1E4) = instanceManager;
+    seq->instanceManager = (nw4hbm::snd::detail::SoundInstanceManager *)instanceManager;
     *(s32 *)((u8 *)sound + 0x1E0) = 0;
-    *(u8 *)((u8 *)sound + 0x1E8) = 0;
-    *(s32 *)((u8 *)sound + 0x1EC) = 0;
+    seq->isAsyncLoading = 0;
+    seq->asyncCallback = 0;
     return sound;
 }
 
