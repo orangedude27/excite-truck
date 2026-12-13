@@ -60,7 +60,7 @@ extern u8 lbl_8055D3B5;
 extern char lbl_8034F4C8[];
 extern void WaitForNamedResource(void*);
 extern void unloadStreamBank(s32);
-extern void fn_80206518(void);
+extern void resetSelectedMixer(void);
 extern u32 lbl_8055D3B0;
 extern u32 sTrackRoot;
 extern u8 sOverlaysResName[];
@@ -527,7 +527,7 @@ void teardownTrackResources(void* arg0) {
     char* base = (char*)&lbl_8034F4C8;
     unloadStreamBank(lbl_8055D3B0);
     lbl_8055D3B0 = 0;
-    fn_80206518();
+    resetSelectedMixer();
     fn_8020CA38();
     sTrackRoot = 0;
     lbl_8055D3B4 = 0;

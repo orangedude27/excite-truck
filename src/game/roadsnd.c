@@ -81,7 +81,7 @@ void roadSoundTeardownStub(void) {
  * lifecycle stubs after the start-up hook fn_8020CA30 and the shutdown hook
  * roadSoundTeardownStub: teardownTrackResources calls it while tearing the sound/UI state down
  * (after releasing the sound block through unloadStreamBank and resetting the
- * mixer through fn_80206518).  Nothing to give back: each road-sound
+ * mixer through resetSelectedMixer).  Nothing to give back: each road-sound
  * container is destroyed by RoadSnd_destroyContainer through its own vtable, so the
  * module holds no global state to release. */
 void fn_8020CA38(void) {

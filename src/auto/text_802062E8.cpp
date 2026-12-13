@@ -241,7 +241,7 @@ extern "C" void fn_802064D0(int arg0) {
 extern "C" void fn_80206514(void) {
 }
 
-extern "C" void fn_80206518(void) {
+extern "C" void resetSelectedMixer(void) {
     extern void GetSelectedMixerDevice(void);
     extern void *GetMixerDevice(void);
     /* Select the current mixer, then invoke its f12 virtual callback. */
