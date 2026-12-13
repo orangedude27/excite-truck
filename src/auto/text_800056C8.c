@@ -1176,7 +1176,7 @@ void drawAwardsList(void *screen) {
 
 #pragma scheduling invalid_target
 /* If the "reset" input flag is set, draw "Press <button> to RESET" on screen. */
-void fn_80006D30(void) {
+void drawResetPrompt(void) {
     char message[0x48];
     if (((s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x2C) + 0x2C0))[0] & 0x10) {
         sprintf(message, (const char *)lbl_802FB2A0, lbl_80558928);
