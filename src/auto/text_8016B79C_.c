@@ -1602,8 +1602,8 @@ extern void fn_8016E15C();
 #pragma opt_loop_invariants on
 #pragma pop
 /* Returns the point value for a ring challenge spec (0->5, 1->10, 2->15); panics on unknown. */
-s32 ringChallengePointValue(void *arg0) {
-    s32 value = *(s32 *)((u8 *)arg0 + 0x44);
+/* Point value for a ring challenge spec (0->5, 1->10, 2->15); panics on unknown. */ s32 ringChallengePointValue(void *spec) {
+    s32 value = *(s32 *)((u8 *)spec + 0x44);
     switch (value) {
         case 0: return 5;
         case 1: return 0xA;
