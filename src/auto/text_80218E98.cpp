@@ -915,28 +915,28 @@ extern f32 fadeIdleLevel;
 extern f32 fadeOutTimerFloor;
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void UIWindow_FadeInSlot(void *obj, f32 value) {
+/* Fade a widget slot in: below the 0.1f idle level mark it visible (flag +0x1A, dirty +0x234) and stop; otherwise, if it was hidden and its fade-in timer +0x20 is fresh, reset that timer to oneScalar and set the decay rate +0x28 to oneScalar/max(value, idle level), then start the fade-in timer +0x1C at minusOneScalar. */ extern "C" void UIWindow_FadeInSlot(void *widget, f32 value) {
     /* Update fade flags/timers based on a threshold: mark active when below it, otherwise initialize/reset fade timing. */
     register f32 threshold = fadeIdleLevel;
     if (value < threshold) {
-        if (*(u8 *)((u8 *)obj + 0x1A) != 0)
+        if (*(u8 *)((u8 *)widget + 0x1A) != 0)
             return;
-        *(u8 *)((u8 *)obj + 0x1A) = 1;
-        *(u8 *)((u8 *)obj + 0x234) = 1;
+        *(u8 *)((u8 *)widget + 0x1A) = 1;
+        *(u8 *)((u8 *)widget + 0x234) = 1;
         return;
     }
-    if (*(u8 *)((u8 *)obj + 0x1A) == 0) {
-        if (*(f32 *)((u8 *)obj + 0x20) < fadeOutTimerFloor) {
-            f32 divisor;
-            *(f32 *)((u8 *)obj + 0x20) = oneScalar;
+    if (*(u8 *)((u8 *)widget + 0x1A) == 0) {
+        if (*(f32 *)((u8 *)widget + 0x20) < fadeOutTimerFloor) {
+            f32 fadeDivisor;
+            *(f32 *)((u8 *)widget + 0x20) = oneScalar;
             if (value > threshold)
-                divisor = value;
+                fadeDivisor = value;
             else
-                divisor = threshold;
-            *(f32 *)((u8 *)obj + 0x28) = oneScalar / divisor;
+                fadeDivisor = threshold;
+            *(f32 *)((u8 *)widget + 0x28) = oneScalar / fadeDivisor;
         }
     }
-    *(f32 *)((u8 *)obj + 0x1C) = minusOneScalar;
+    *(f32 *)((u8 *)widget + 0x1C) = minusOneScalar;
 }
 #pragma scheduling on
 #pragma pop
