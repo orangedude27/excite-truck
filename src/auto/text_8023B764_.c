@@ -331,7 +331,7 @@ void runTruckSelectionMode(int unused, int runMultiplayerLoop) {
 #pragma dont_inline reset
 
 #pragma scheduling off
-void fn_8023BEA8(void) {
+void launchHeadToHeadMode(void) {
     extern const char lbl_80341340[];
     /* Launch head-to-head (two-player versus) mode: run the truck-selection
      * flow with the multiplayer event loop, tagged with the "GameDoHeadToHead"

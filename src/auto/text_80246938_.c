@@ -562,7 +562,7 @@ extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
 extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
-extern void runCareerScreen(int), fn_80260954(int), fn_8023BEA8(void);
+extern void runCareerScreen(int), fn_80260954(int), launchHeadToHeadMode(void);
 extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
 extern void openMessageDialog(void *, void *), fn_80239F74(void);
 extern s32 getCurrentIdentSlot(void);
@@ -695,7 +695,7 @@ s32 fn_80246AE8(void) {
             case 5: fn_80260954(1); break;
             case 6: /* head-to-head, then the warning pop-up if a pad is missing */
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
-                fn_8023BEA8();
+                launchHeadToHeadMode();
                 if (MRollBothControllersReady() == 0) {
                     /* both lines of the pop-up are filled in lazily: ask for the
                      * text once, and re-resolve it whenever the message table has
