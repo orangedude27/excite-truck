@@ -73,7 +73,7 @@ extern f32 fixedFovRadians;
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-void resetViewToDefaults(s32 *idPtr) {
+/* Reset the view to defaults on reinit: store the 2250.0 default camera scale (into both the view-settings float and the camera-scale multiplier), derive the mode flag from the event-id query, apply the fixed near/far/fov projection, clear the fixed-view flag and mark the view active. */ void resetViewToDefaults(s32 *eventIdPtr) {
     /* Initialize the EB scene context when the view is reset: store the default
      * 2250.0 scale, derive a mode flag from the event-id query, configure the
      * projection (near/far/fov) and set the camera-mode/active flags. */
@@ -82,7 +82,7 @@ void resetViewToDefaults(s32 *idPtr) {
     s32 modeFlag;
     *(f32 *)gViewSettings = defaultScale;
     setCameraScaleMultiplier(defaultScale);
-    modeFlag = (unsigned int)__cntlzw(fn_80012954(*idPtr) - 2) >> 5;
+    modeFlag = (unsigned int)__cntlzw(fn_80012954(*eventIdPtr) - 2) >> 5;
     nearPlane = fixedNearPlane;
     farPlane = *(f32 *)gViewSettings;
     fovAngle = fixedFovRadians;
