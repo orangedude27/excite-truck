@@ -275,8 +275,8 @@ void applyExternalImpulse(void *phob, int sourceId, int mergeKey, const Vec *dir
         int owner;
     } *entry;
     if (*(int *)((char *)phob + 0x1E4) < 16) {
-        if (gExtImpTabCount < gExtImpTabCapacity) {
-            entry = (void *)((char *)gExtImpTabPool + (gExtImpTabCount++ * 0x28));
+        if (lbl_8055E488 < lbl_8055E48C) {
+            entry = (void *)((char *)lbl_8055E490 + (lbl_8055E488++ * 0x28));
         } else {
             entry = 0;
         }
