@@ -1101,12 +1101,12 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
 void fn_8028F854(void) {}
 
 /* Destroys an object: releases its subobject, frees its buffer, and optionally deletes it. */
-int destroyParticleSystem(int object, int shouldDelete) {
-    int buffer;
+/* Destroys a particle system: releases its texture ref (+0xA4), frees its buffer (+0x8C), and optionally frees the object. */ int destroyParticleSystem(int object, int shouldDelete) {
+    int particleBuffer;
     if (object != 0) {
         releaseTextureRef(*(int *)(object + 0xA4));
-        buffer = *(int *)(object + 0x8C);
-        if (buffer != 0) freeNewArrayBlock(buffer - 0x10);
+        particleBuffer = *(int *)(object + 0x8C);
+        if (particleBuffer != 0) freeNewArrayBlock(particleBuffer - 0x10);
         if (shouldDelete > 0) fn_80128668((void *)object);
     }
     return object;
