@@ -45,12 +45,6 @@ public:
     virtual int v7(const char *, int);
     virtual int v8(const char *, int);
 };
-class Dummy_80292B48 {
-public:
-          virtual void f0(int);
-          virtual void f1(int);
-    virtual void f2(int);
-};
 #pragma cplusplus off
 // Clear the global chunk cache (gChunkCache) by resetting its in-use entry count to zero.
 void fn_802924E8(void) {
