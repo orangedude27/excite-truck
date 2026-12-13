@@ -388,7 +388,7 @@ extern char lbl_802FE024[];
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 /* Identity callback: clear one profile's achievements statistics block when notified of event 0. */
-void fn_8001F4C4(s32 profileIndex, s32 event) {
+void clearAchievementProfileStats(s32 profileIndex, s32 event) {
     switch (event) {
     case 0:
         Abend_Log(lbl_802FE024, profileIndex);
@@ -405,7 +405,7 @@ void fn_8001F4C4(s32 profileIndex, s32 event) {
 void fn_8001F528(void) {
 #define ACHV_BLOCK_ID 0x41434856
     MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, fn_8001F490);
-    registerIdentCallback(fn_8001F4C4);
+    registerIdentCallback(clearAchievementProfileStats);
     fn_8001F578();
 #undef ACHV_BLOCK_ID
 }
