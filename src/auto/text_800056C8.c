@@ -161,7 +161,7 @@ void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
 #pragma push
 #pragma dont_inline on
 /* Set the active HUD overlay to `overlay` for every player slot in use. */
-void fn_800056E0(s32 overlay) {
+void setAllPlayerHudOverlays(s32 overlay) {
     s32 playerCount = SESSION->playerCount;
     s32 playerIndex = 0;
     for (; playerIndex < playerCount; playerIndex++) {
@@ -227,25 +227,25 @@ extern "C" void selectPlayerHudOverlays(void) {
     OverlayCursor *entryCursor;
     s32 playerCount, player;
     if (fn_801769A8() & 0x4000) { /* physics asks for an interlude */
-        fn_800056E0((s32)OVERLAY_MGR->interlude);
+        setAllPlayerHudOverlays((s32)OVERLAY_MGR->interlude);
         return;
     }
     if (OVERLAY_MGR->preRace != 0 &&
         ((Overlay *)OVERLAY_MGR->preRace)->isDone() == 0) {
-        fn_800056E0((s32)OVERLAY_MGR->preRace);
+        setAllPlayerHudOverlays((s32)OVERLAY_MGR->preRace);
         return;
     }
     if (fn_80005694() != 0) { /* the race has not gone green yet */
-        fn_800056E0((s32)OVERLAY_MGR->intro);
+        setAllPlayerHudOverlays((s32)OVERLAY_MGR->intro);
         return;
     }
     if (fn_80005678() != 0) { /* ClosureOverlay->isDone() */
         if (OVERLAY_MGR->postRace != 0 &&
             ((Overlay *)OVERLAY_MGR->postRace)->isDone() == 0) {
-            fn_800056E0((s32)OVERLAY_MGR->postRace);
+            setAllPlayerHudOverlays((s32)OVERLAY_MGR->postRace);
             return;
         }
-        fn_800056E0((s32)OVERLAY_MGR->results);
+        setAllPlayerHudOverlays((s32)OVERLAY_MGR->results);
         return;
     }
     playerCount = SESSION->playerCount;
