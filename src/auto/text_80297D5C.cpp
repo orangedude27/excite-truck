@@ -85,7 +85,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" int fn_8029C054(int*);
   extern "C" int EventUnInstallHandler(void*);
   extern "C" void* destroyRingFireSet(void*, int);
-  extern "C" void* fn_802992C4(void*, int);
+  extern "C" void* destroyEffectDrawObject(void*, int);
   extern "C" void* destroyEffectSystem(void*, int);
   extern "C" void* fn_8029BD54(void*, int);
   extern "C" void* fn_8029B9A4(void*, int);
@@ -279,7 +279,7 @@ extern "C" void destroyRaceEffects(void) {
     if (gBoostFireEffects) { fn_8029A820(gBoostFireEffects, 1); gBoostFireEffects = 0; }
     if (gVehicleShadowState) { if (gVehicleShadowState) fn_80128668(gVehicleShadowState); gVehicleShadowState = 0; }
     if (gRingFireEffects) { destroyRingFireSet(gRingFireEffects, 1); gRingFireEffects = 0; }
-    if (gEffectDraw) { fn_802992C4(gEffectDraw, 1); gEffectDraw = 0; }
+    if (gEffectDraw) { destroyEffectDrawObject(gEffectDraw, 1); gEffectDraw = 0; }
     if (gTexPatternSlots) { __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_80298250(gTexPatternSlots, 1); gTexPatternSlots = 0; }
     fn_8029BD54(gTorchFireMan, 1); gTorchFireMan = 0;
     fn_8029B9A4(gBackfireMan, 1); gBackfireMan = 0;
@@ -874,7 +874,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     *(void **)((char *)effectGroup + 4) = createParticleEffect(&effectDesc.type, lbl_803494C4, lbl_8055CA80);
 }
 
-extern "C" void* fn_802992C4(void* obj, int freeFlag) {
+extern "C" void* destroyEffectDrawObject(void* obj, int freeFlag) {
     if (obj != 0) {
         /* Clear four effect/state slots, release tracked resource, then optionally free the object. */
         *(int*)((char*)obj + 0x34) = 0;
