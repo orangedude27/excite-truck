@@ -135,7 +135,7 @@ extern "C" __declspec(section ".sdata") const char lbl_8055B738[], lbl_8055B73C[
 extern "C" s32 stampGetFrameCount(s32);
 extern "C" s32 gxCanvasDrawStamp(s32, s32, s32, s32, s32);
 extern "C" s32 fn_8021481C(void *);
-extern "C" char lbl_8033D388[];
+extern "C" char sNoActiveWindowMessage[];
 extern "C" char lbl_8033D268[];
 extern "C" char lbl_8055B810;
 #define TRANSITION_DIR_IN lbl_8055B810  // "transin": directory holding the enter-transition scripts
@@ -1866,7 +1866,7 @@ extern "C" void fn_802149C4(s32 name) {
 extern "C" s32 uiWindowSetNodeContext(s32, s32);
 extern "C" s32 buildPathInDir(const void*, s32, void*, s32);
 extern "C" s32 fn_8021481C(void*);
-extern "C" char lbl_8033D388[];
+extern "C" char sNoActiveWindowMessage[];
 extern "C" char lbl_8033D268[];
 #pragma push
 #pragma dont_inline on
@@ -2004,7 +2004,7 @@ extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
     if (window != 0) {
         ((void (*)(s32, s32, s32))uiWindowSetNodeContext)(window, updateId, context);
     } else {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D388);
+        ((s32 (*)(const char *, ...))Abend_Panic)(sNoActiveWindowMessage);
     }
 }
 
