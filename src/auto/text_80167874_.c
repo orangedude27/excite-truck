@@ -227,14 +227,14 @@ extern void Abend_Panic(const char *, ...);
 #pragma dont_inline on
 /* Look up the pickup type info entry for the given type id and return it.
    Logs an error and returns the first entry if the type is not found. */
-s32 *getPickupTypeInfo(s32 type) {
+/* Look up the pickup type info entry for the given type id and return it; log an error and return the first entry if the type is not found. */ s32 *getPickupTypeInfo(s32 typeId) {
     s32 *entry;
     s32 entryType;
     for (entry = (s32 *)sPickupTypeInfoTable; (entryType = *entry) != 6; entry += 8) {
-        if (entryType == type)
+        if (entryType == typeId)
             return entry;
     }
-    Abend_Panic(STR_INVALID_PICKUP_TYPE, type);
+    Abend_Panic(STR_INVALID_PICKUP_TYPE, typeId);
     return (s32 *)sPickupTypeInfoTable;
 }
 #pragma scheduling on
