@@ -1100,7 +1100,7 @@ extern void fn_801D21C0(void);
 extern void fn_801D4734(void);
 extern void fn_801D47F4(void);
 extern void initTerrainMorphData(void);
-extern void fn_801DA6EC(void);
+extern void pathmanCreate(void);
 extern void fn_801DE0A4(void);
 extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
@@ -1133,7 +1133,7 @@ void fn_80178DD4(int arg0)
   activeCarCount = *fn_801769D8();
   fn_80181FEC();
   fn_801DF6FC();
-  fn_801DA6EC();
+  pathmanCreate();
   fn_801D0E0C();
   PumpSystemTasks();
   fn_801CEFAC();

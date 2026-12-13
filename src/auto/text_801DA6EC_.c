@@ -35,7 +35,7 @@ extern void *gPathManInstance;
 #pragma scheduling invalid_target
 /* Allocates and initializes the global PathMan instance (0x580C bytes, "pathman" tag),
  * sets up nw4r effect/PathMan vtables, registers it, and clears its entry count. */
-void fn_801DA6EC(void) {
+void pathmanCreate(void) {
     void *pathMan;
     void **vtable;
     pathMan = operatorNew(0x580C, &lbl_8055AD98);
