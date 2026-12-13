@@ -363,15 +363,20 @@ extern float UIStyle_getFontScale(void *);
 extern float lbl_8056358C;
 #pragma push
 #pragma processor 750
-float UIStyle_getTextWidth(void *unused, char *text) {
-    /* Return the measured text width for the current style, scaled by that style's size factor, or 0 if no font is set. */
-    void *style = UIStyle_get();
-    if (*(int *)((char *)style + 8) != 0) {
-        float scale = UIStyle_getFontScale(style);
-        float width = ((float (*)(void *, char *, float))getTextWidth)(*(void **)((char *)style + 8), text, lbl_80563588);
+/* Return the width of `text` drawn with UI style styleIndex, scaled by the
+ * style's font-size factor (UIStyle_getFontScale), or 0 if the style has no
+ * outline font. */
+float UIStyle_getTextWidth(int styleIndex, char *text) {
+    struct UIStyle *style;
+    float scale;
+    float width;
+    style = UIStyle_get(styleIndex);
+    if (style->vectorFont != 0) {
+        scale = UIStyle_getFontScale(style);
+        width = ((float (*)(int, char *, float))getTextWidth)(style->vectorFont, text, UI_FONT_SIZE_MIN);
         return width * scale;
     }
-    return lbl_8056358C;
+    return UI_ZERO;
 }
 #pragma pop
 /* Return the UIStyle text-box padding (UIStyle_get) for the given axis (0 = horizontal: +0x44 padLeft / +0x4c padRight; 1 = vertical: +0x48 padTop / +0x50 padBottom) and side (2 = leading, other = trailing). */
