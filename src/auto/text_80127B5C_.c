@@ -93,26 +93,26 @@ void initBgTasks(void) {
 #pragma opt_propagation off
 void addBgCallback(int callback, int name) {
     /* Register a callback task in the bg task table if space is available; log overflow otherwise. */
-    int count;
-    int *base;
+    int taskCount;
+    int *table;
     int masked;
     int shifted;
     int value;
     unsigned int available;
-    char *entry;
-    base = gBgTaskTable;
-    count = base[1];
-    value = count ^ 10;
+    char *slot;
+    table = gBgTaskTable;
+    taskCount = table[1];
+    value = taskCount ^ 10;
     masked = value & 10;
     shifted = value >> 1;
     available = (unsigned int)(shifted - masked) >> 31;
     if (available != 0) {
-        base[1] = count + 1;
-        entry = (char *)base + count * 16;
-        *(int *)(entry + 8) = callback;
-        *(int *)(entry + 12) = 0;
-        *(int *)(entry + 16) = name;
-        entry[20] = 0;
+        table[1] = taskCount + 1;
+        slot = (char *)table + taskCount * 16;
+        *(int *)(slot + 8) = callback;
+        *(int *)(slot + 12) = 0;
+        *(int *)(slot + 16) = name;
+        slot[20] = 0;
     }
     if (available == 0)
         ((void (*)(const char *, ...))Abend_Panic)(lbl_80329FA0);
