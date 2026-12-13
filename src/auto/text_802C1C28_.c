@@ -222,19 +222,7 @@ int getTextureSlotForPath(void *path) {
     return -2;
 }
 
-static int fn_802C2074_noinline(void *arg0) {
-    int valid = 0;
-    if (arg0 != 0 && fn_8012C33C() != 0) valid = 1;
-    if (valid != 0) return RegisterTextureByName((int)arg0, 0);
-    return -2;
-}
 
-static int fn_802C2074_noinline2(void *arg0) {
-    int valid = 0;
-    if (arg0 != 0 && fn_8012C33C() != 0) valid = 1;
-    if (valid != 0) return RegisterTextureByName((int)arg0, 0);
-    return -2;
-}
 
 /* Closes/releases the handle stored at *handleSlot if it is valid (not -2), then marks the slot empty (-2). */
 void fn_802C20DC(int *handleSlot) {
