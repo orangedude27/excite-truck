@@ -339,13 +339,15 @@ s32 fn_8001F388(s32 arg) {
     return ((SrcCoef*)__AXFXGetSrcCoef(arg))->unk8;
 }
 
-/* Returns the second field of the (index - 1)'th 8-byte entry in the source-coefficient table for the given coef set, or 0 if missing/out of range. */
-s32 getCounterLevelModelName(s32 coefSet, s32 index) {
-    s32 *coefData = *(s32 **)((s32 *)__AXFXGetSrcCoef(coefSet) + 3);
-    if (coefData == 0) goto null_result;
-    if (index <= 0) goto bad_index;
-    if (index > coefData[1]) goto bad_index;
-    return ((s32 *)(coefData[0] + ((index - 1) * 8)))[1];
+/* Achievements_GetLevelModelName helper: return the model-name string of threshold
+ * `level` (1-based) of lifetime counter `coefSet`, or 0 when the counter has no
+ * threshold list or the level is out of range. */
+s32 getCounterLevelModelName(s32 coefSet, s32 level) {
+    AchThresholdList *list = ((SrcCoef *)__AXFXGetSrcCoef(coefSet))->unkC;
+    if (list == 0) goto null_result;
+    if (level <= 0) goto bad_index;
+    if (level > list->count) goto bad_index;
+    return ((s32 *)((char *)list->rows + (level - 1) * 8))[1];
 bad_index:
     return 0;
 null_result:
