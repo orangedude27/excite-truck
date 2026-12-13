@@ -52,7 +52,7 @@ extern void fn_80230B5C(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern f32 lbl_80560130;
-extern f32 lbl_80560124;
+extern f32 constFloat1000;
 extern f32 lbl_8056019C;
 extern void getGameTimeSeconds(void *, void *);
 extern void flushQueuedDrawing(void);
@@ -427,7 +427,7 @@ extern "C" void drawPaTimingHint(void) {
 }
 /* Hud_UpdateFrameDelta: sample the frame timer, compute delta seconds since the
  * last HUD tick (clamped to >= 0), store it in hudFrameDeltaSeconds, and save the
- * current tick in hudFrameTickMs. lbl_80560124 is 1000.0f (ticks-per-second). */
+ * current tick in hudFrameTickMs. constFloat1000 is 1000.0f (ticks-per-second). */
 void updateHudFrameDelta(void) {
     f32 deltaSeconds;
     f32 clampedDeltaSeconds;
@@ -435,7 +435,7 @@ void updateHudFrameDelta(void) {
 
     currentTickMs = KERNEL_GetTimeMs();
     clampedDeltaSeconds = lbl_8056011C;
-    deltaSeconds = (f32)(currentTickMs - hudFrameTickMs) / lbl_80560124;
+    deltaSeconds = (f32)(currentTickMs - hudFrameTickMs) / constFloat1000;
     clampedDeltaSeconds = (clampedDeltaSeconds > deltaSeconds) ? clampedDeltaSeconds : deltaSeconds;
     hudFrameDeltaSeconds = clampedDeltaSeconds;
     hudFrameTickMs = currentTickMs;
@@ -1584,7 +1584,7 @@ void runSceneUpdate(void) {
     fov = lbl_80560194;
     fovManyRacers = lbl_80560198;
     fov = (racerCount > 2) ? fovManyRacers : fov;
-    setCameraProjection(lbl_80560130, lbl_80560124, fov);
+    setCameraProjection(lbl_80560130, constFloat1000, fov);
 
     selectPlayerHudOverlays();
     fn_80161C18();
@@ -1629,7 +1629,7 @@ extern "C" void updateSessionCarInfo(void) {
     updateHudFrameDelta();
     fn_80230B5C(viewMatrix);
     DrawList_loadMatrix(viewMatrix);
-    setCameraProjection(lbl_80560130, lbl_80560124, lbl_8056019C);
+    setCameraProjection(lbl_80560130, constFloat1000, lbl_8056019C);
     session = (u32 *)gSessionState;
     session[SESSION_CUR_PLAYER_WORD] = 0;
     session[SESSION_CAR_SLOT_WORD] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
