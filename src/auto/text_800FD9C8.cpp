@@ -33,11 +33,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8(void *self, 
 }
 
 /* Initializes a stream sound instance: constructs its BasicSound base and embedded StrmPlayer, installs the stream-sound vtable, and stores the owning pool with the active flag cleared. */
-extern "C" void *constructStrmSound(void *sound, void *pool) {
+/* Construct a nw4hbm::snd::detail::StrmSound: initialize the BasicSound base, install the StrmSound vtable, construct the embedded StrmPlayer at +0xD8, and store the owning instance manager (+0x5F8) with the active flag (+0x5F4) cleared. */ extern "C" void *constructStrmSound(void *sound, void *instanceManager) {
     __ct__Q44nw4r3snd6detail10BasicSoundFv(sound);
     *(void **)sound = lbl_80326D00;
     __ct__Q46nw4hbm3snd6detail10StrmPlayerFv((u8 *)sound + 0xD8, lbl_80326D00);
-    *(void **)((u8 *)sound + 0x5F8) = pool;
+    *(void **)((u8 *)sound + 0x5F8) = instanceManager;
     *(u32 *)((u8 *)sound + 0x5F4) = 0;
     return sound;
 }
