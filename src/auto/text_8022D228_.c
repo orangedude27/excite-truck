@@ -168,7 +168,7 @@ void fn_8022D76C(void *table) {
 }
 
 /* Destroy table buffers and optionally free the table object. */
-void *fn_8022D7C4(void *table, int shouldFree) {
+void *uiTableDestroy(void *table, int shouldFree) {
     if (table != 0) {
         freeNewArrayBlock(*(int *)((char *)table + 0x18));
         freeNewArrayBlock(*(int *)((char *)table + 0x1C));

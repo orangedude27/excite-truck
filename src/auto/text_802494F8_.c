@@ -173,7 +173,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void LoadIntOptionValue(s32, s32, s32 *);
     extern s32 setIntOption(s32, s32, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
-    extern void fn_8022D7C4(void *, unsigned int);
+    extern void uiTableDestroy(void *, unsigned int);
     extern void constructDynoTexPool(void *, s32, s32);
     extern void addDynoTexEntry(void *, s32, s32);
     extern void fn_80236914(void);
@@ -494,7 +494,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     }
     soundEntryTable = 0;
     if (res == -1) {
-        fn_8022D7C4(sp58, 0);
+        uiTableDestroy(sp58, 0);
         destroyDynoTexPool(archiveBuf, 0);
         movieSel.index = 0;
         movieSel.items = 0;
@@ -518,7 +518,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         }
         return 0;
     }
-    fn_8022D7C4(sp58, 0);
+    uiTableDestroy(sp58, 0);
     destroyDynoTexPool(archiveBuf, 0);
     movieSel.index = 0;
     movieSel.items = 0;
@@ -544,12 +544,12 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
 }
 #pragma pop
 
-void fn_8022D7C4(void *, unsigned int);
+void uiTableDestroy(void *, unsigned int);
 /* Deleting destructor for nw4hbm::snd::detail::DisposeCallbackManager. */
 void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void *this_, s32 deletingFlag) {
     if (this_) {
         if (this_ != 0) {
-            fn_8022D7C4(this_, 0);
+            uiTableDestroy(this_, 0);
         }
         if (deletingFlag > 0) {
             fn_80128668(this_);

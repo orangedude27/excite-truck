@@ -7,7 +7,7 @@ void *UITable_ReadCellText(void *, int, int, int);
 void UITable_WriteCell(void *, int, int, void *, int);
 void fn_80257A6C(int *, int, int);
 void uiCreateTable(int, int, int *);
-void fn_8022D7C4(int, int);
+void uiTableDestroy(int, int);
 int fn_80128668(int);
 extern int lbl_80563AB8;
 int getIdentSlotName(void);
@@ -207,7 +207,7 @@ void fn_80257284(void)
         VALUE_TABLE = 0x18C   /* the selected record's seven values (buildRecordValueTable) */
     };
     int valueTable;
-    #define Table_dtor     fn_8022D7C4
+    #define Table_dtor     uiTableDestroy
     #define Mem_freeObject fn_80128668
 
     if (self != 0) {

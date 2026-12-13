@@ -65,7 +65,7 @@ extern void refreshControlBindings(void *);
 extern void fn_8022D76C();
 extern void initDriverSystem(void);
 extern void shutdownDriverInterfaces(void);
-extern void fn_8022D7C4(void *, int);
+extern void uiTableDestroy(void *, int);
 extern int fn_802E85B8(int, void *, int, int, void *, int, void *, int);
 extern int getCurrentIdentSlot(void);
 extern int getIdentSlotName(void);
@@ -140,7 +140,7 @@ void fn_8023D4B8(int arg0) {
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(tbl, -0x3E7, -0x3E7, 1);
     shutdownDriverInterfaces();
     restoreStackHeads();
-    fn_8022D7C4(ctx, 0);
+    uiTableDestroy(ctx, 0);
 }
 void* getControlScheme(void) {
 #define controlScheme lbl_8055F18C
