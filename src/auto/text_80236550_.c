@@ -3,7 +3,7 @@
 
 extern unsigned char gTimerPaused;
 extern char gTimerActive;
-extern int lbl_8055F094;
+extern int gTimerBaseMs;
 extern int lbl_8055F09C;
 extern float lbl_805636D0;
 extern double lbl_805636D8;
@@ -15,7 +15,7 @@ void initTimer(void);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ void CheckGTimeFloatPrecision(void) {
-    if (lbl_8055F09C - lbl_8055F094 > 0x989680) {
+    if (lbl_8055F09C - gTimerBaseMs > 0x989680) {
         Abend_Log(lbl_803408D8);
         initTimer();
     }
@@ -24,7 +24,7 @@ void initTimer(void);
 
 #pragma dont_inline off
 float getActiveTimeSeconds(void) {
-#define timeBase lbl_8055F094
+#define timeBase gTimerBaseMs
 #define pauseTime lbl_8055F09C
 #define msPerSecond lbl_805636D0
     /* Return the accumulated active time in seconds; the timer counts milliseconds. */
@@ -38,7 +38,7 @@ float getActiveTimeSeconds(void) {
  * count and refresh timing state (called when float precision is running out). */
 void initTimer(void) {
 #define GetCurrentTimeMs KERNEL_GetTimeMs
-#define timeBase lbl_8055F094
+#define timeBase gTimerBaseMs
 #define UpdateTimerState fn_80236674
     timeBase = GetCurrentTimeMs();
     UpdateTimerState();
@@ -58,7 +58,7 @@ void fn_80236600(void) {
 void fn_8023660C(void) {
 #define timerActiveFlag gTimerActive
 #define timerPausedFlag gTimerPaused
-#define timeBase lbl_8055F094
+#define timeBase gTimerBaseMs
 #define pauseTime lbl_8055F09C
 #define GetCurrentTimeMs KERNEL_GetTimeMs
 #define UpdateTimerState fn_80236674
@@ -84,7 +84,7 @@ void fn_8023660C(void) {
 
 int HomeMenu_isActive(void);
 void CheckGTimeFloatPrecision(void);
-extern int lbl_8055F094, lbl_8055F098, lbl_8055F09C;
+extern int gTimerBaseMs, lbl_8055F098, lbl_8055F09C;
 /* Updates timer state while unpaused: clamps overflow, samples current time,
  * advances the base by elapsed time when timing is active, and stores the sample. */
 void fn_80236674(void) {
@@ -94,7 +94,7 @@ void fn_80236674(void) {
         CheckGTimeFloatPrecision();
         currentTime = KERNEL_GetTimeMs();
         if (HomeMenu_isActive() != 0) {
-            lbl_8055F094 += currentTime - lbl_8055F09C;
+            gTimerBaseMs += currentTime - lbl_8055F09C;
         }
         lbl_8055F098 = currentTime;
         lbl_8055F09C = currentTime;
