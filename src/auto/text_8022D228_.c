@@ -444,7 +444,7 @@ void fn_8022DD9C(void *gauge, int *valuePtrOut, int *typeOut) {
     *typeOut = 4;
 }
 
-void fn_8022DDB0(void *gauge) {
+void snapGaugeValueUp(void *gauge) {
     /* Snap a float gauge's value up to a multiple of its step (rounding via
      * 0.5), then clamp it so it does not exceed the gauge's maximum at +0x10. */
     float *value = *(float **)((char *)gauge + 0x18);
