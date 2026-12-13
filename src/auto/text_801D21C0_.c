@@ -51,7 +51,7 @@ struct UnkObj { const Vt801D *vt; };
 typedef struct { void *pad[0x12]; void (*fn48)(void *, f32 *, void *, s32, s32); } Vt801E;
 
 #pragma dont_inline on
-void releaseSoeventClassModels(void) {
+/* Finalizes the soevent classes: releases each class's loaded model handle (+0x6C) unless it is MODEL_INVALID (-1). */ void releaseSoeventClassModels(void) {
     /* Finalize each soevent class: release its loaded resource handle if one was acquired. */
     u8 *entry = soeventClassTable;
     s32 index = 0;
