@@ -200,7 +200,7 @@ extern s32 fn_80128658(s32 *);
 extern void Abend_Log(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern unsigned long long fn_80139C5C(s32 *);
-extern s32 fn_801698B8(s32, s32, s32, s32);
+extern s32 getEdgePlacementTier(s32, s32, s32, s32);
 extern s32 fn_80169928(s32, s32, s32, s32);
 extern double mslSqrt(f32);
 
@@ -1222,7 +1222,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     outerRem_1 = total - (f32)outerCount * *arg3;
     selector = fn_80169928;
     if (stricmp(arg1->getName(), strBase + 0x3E0) == 0)
-        selector = fn_801698B8;
+        selector = getEdgePlacementTier;
 
     entry = &arg2->entries[arg2->entryCount++];
     if (values) {
@@ -1325,7 +1325,7 @@ incEntry:;
 
 /* Returns a placement tier for a grid cell based on its distance from the grid edges:
  * 3 near the edge or corner, 2 for a middle ring, 1 for the interior. */
-s32 fn_801698B8(s32 xIndex, s32 yIndex, s32 xCount, s32 yCount) {
+s32 getEdgePlacementTier(s32 xIndex, s32 yIndex, s32 xCount, s32 yCount) {
     s32 xDist, yDist, minDist;
     s32 edgeScore;
     s32 tier;
