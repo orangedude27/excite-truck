@@ -221,19 +221,19 @@ void fn_802B5CC4(void) {
 }
 
 extern int __cntlzw(unsigned int);
-void refreshSelectedMaterialSet(void) {
+/* Refresh the debug viewer's selected material set: mark the selected layer empty/non-empty, rebuild its layers' spawn lists, then refresh the skagbag field cache. */ void refreshSelectedMaterialSet(void) {
     /* Refresh the debug viewer's selected object: gather its tweakers, flag an empty layer, then run per-tweaker updates and refresh cached fields. */
     #define objectIndex debugSelectedObjectIndex
-    u8 *layerState;
-    u8 *matSet;
+    u8 *layerFlag;
+    u8 *materialSet;
 
-    matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
-    getTweakers(0, (void **)&layerState, *(s32 *)(matSet + 8), objectIndex);
-    *(signed char *)layerState = (unsigned int)__cntlzw(*layerState) >> 5;
-    matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
-    rebuildLayerSpawnLists(*(s32 *)(matSet + 8));
-    matSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
-    refreshSkagbagFieldCache(*(s32 *)(matSet + 8));
+    materialSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
+    getTweakers(0, (void **)&layerFlag, *(s32 *)(materialSet + 8), objectIndex);
+    *(signed char *)layerFlag = (unsigned int)__cntlzw(*layerFlag) >> 5;
+    materialSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
+    rebuildLayerSpawnLists(*(s32 *)(materialSet + 8));
+    materialSet = (u8 *)((void *(*)(void))getCurrentMaterialSet)();
+    refreshSkagbagFieldCache(*(s32 *)(materialSet + 8));
     #undef objectIndex
 }
 
