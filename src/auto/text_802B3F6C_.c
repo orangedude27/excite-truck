@@ -667,10 +667,10 @@ check_count:
     }
 }
 
-void destroySkagList(void *arg0) {
+/* Destroy the skagbag object stored at `slot`: free its owned buffer, clear its first three fields, delete it, and clear the slot. */ void destroySkagList(void *slot) {
     /* Destroys the object stored at *arg0: frees its owned buffer, clears its
        first three fields, frees the object, and clears the slot. */
-    void *object = *(void **)arg0;
+    void *object = *(void **)slot;
     if (object != NULL) {
         if (object != NULL) {
             freeNewArrayBlock(((int *)object)[3]);
@@ -681,7 +681,7 @@ void destroySkagList(void *arg0) {
             }
             fn_80128668(object);
         }
-        *(void **)arg0 = NULL;
+        *(void **)slot = NULL;
     }
 }
 
