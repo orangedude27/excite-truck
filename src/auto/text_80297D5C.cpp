@@ -874,7 +874,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     *(void **)((char *)effectGroup + 4) = createParticleEffect(&effectDesc.type, lbl_803494C4, lbl_8055CA80);
 }
 
-extern "C" void* destroyEffectDrawObject(void* obj, int freeFlag) {
+/* Effect-draw destructor: clear the four effect slots at 0x34/0x74/0xB4/0xF4, release the texture ref at 0x100 (set to -1), and free the object via the ring heap when freeFlag is set. */ extern "C" void* destroyEffectDrawObject(void* obj, int freeFlag) {
     if (obj != 0) {
         /* Clear four effect/state slots, release tracked resource, then optionally free the object. */
         *(int*)((char*)obj + 0x34) = 0;
