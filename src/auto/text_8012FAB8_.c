@@ -432,10 +432,10 @@ extern char *strchr(const char *, int);
 #pragma opt_propagation off
 #pragma opt_common_subs off
 /* Localize decimal points: replace every '.' in text with the active locale's decimal-separator character (gLocaleInfo[0]); no-op when that separator is '.'. */
-void localizeDecimalSeparator(char *text) {
-    char *base = text;
+/* Replace every '.' in `text` with the active locale's decimal-separator character (byte 0 of the locale record at gLocaleInfo); a no-op when that separator is '.' itself. */ void localizeDecimalSeparator(char *text) {
+    char *scanStart = text;
     if (*(char *)gLocaleInfo != '.') {
-        while ((text = strchr(base, '.')) != 0) {
+        while ((text = strchr(scanStart, '.')) != 0) {
             *text = *(char *)gLocaleInfo;
         }
     }
