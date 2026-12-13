@@ -255,7 +255,7 @@ void *getArtPicture(ArtSet *artSet, int index) {
 #pragma dont_inline reset
 
 extern const char lbl_803406FC[];
-extern const char lbl_80340724[];
+extern const char artCleanupLogMsg[];
 extern const char lbl_80340760[];
 extern int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
@@ -273,7 +273,7 @@ void checkArtListNotStarted(void) {
 void releaseAllArt(void) {
     /* Flush the remaining art-resource list, logging each removal and freeing the entries. */
     if (sArtList != 0)
-        Abend_Log(lbl_80340724);
+        Abend_Log(artCleanupLogMsg);
     while (sArtList != 0) {
         Abend_Log(lbl_80340760, *(unsigned int *)sArtList);
         releaseArtSet(*(void **)sArtList);
