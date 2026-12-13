@@ -490,7 +490,7 @@ s32 fn_80287B94(s32 min, s32 max) {
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
-f32 randFloatBetween(f32 min, f32 max) {
+/* Pseudo-random float in [min, max]: 17 bits of nextRandom scaled by randomMaxFloat (131071.0f), then lerped between the bounds. */ f32 randFloatBetween(f32 min, f32 max) {
     /* Return a pseudo-random float in [min, max]: take a 17-bit sample of the
      * global RNG, scale it to [0,1] with randomMaxFloat (131071.0f), and
      * interpolate between the two bounds. */
