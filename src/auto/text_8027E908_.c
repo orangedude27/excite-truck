@@ -3999,7 +3999,7 @@ extern "C" void fn_8028693C(void* plane) {
  * plane - v17 (vtable+0x4c) first, then v8 (vtable+0x28) - and reports whether
  * the first has come down to or below the second.  isPlaneSubBelowLimit13 is the same test
     * with v13 (vtable+0x3c) in place of v17. */
-extern "C" int TPlaneSub_isBelowLimit(ebi::title::TPlaneSub* plane) {
+/* Report whether TPlaneSub's v17 value has come down to or below its v8 value. */ extern "C" int TPlaneSub_isBelowLimit(ebi::title::TPlaneSub* plane) {
     int value17 = plane->v17();
     return value17 <= plane->v8();
 }
