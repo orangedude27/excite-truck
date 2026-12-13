@@ -1865,7 +1865,7 @@ void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
     extern void PSVECCrossProduct(float *, float *, float *);
     extern void PSVECNormalize(float *, float *);
     extern void DrawList_setGlobalDirection(float *);
-    extern int fn_802C9C8C(int);   /* begin an alpha-only overlay pass; 0 = setup failed */
+    extern int DrawList_BeginAlphaOverlay(int);   /* begin an alpha-only overlay pass; 0 = setup failed */
     extern void DrawList_EndAlphaOverlay(void); /* end the overlay pass and reset GX state */
     extern unsigned int kCarPreviewLightDirs[9];
 
@@ -1964,7 +1964,7 @@ void drawCarPreviewFourLightPasses(struct CarUIModelRec *model)
         }
 
         DrawList_setGlobalDirection(&worldDir.x);
-        if (fn_802C9C8C(0x14000000) != 0) {
+        if (DrawList_BeginAlphaOverlay(0x14000000) != 0) {
             void *vehicle = model->vehicle;
             if (*(unsigned char *)vehicle != 0) {
                 drawCarPreviewVehicle(vehicle);
@@ -2108,7 +2108,7 @@ extern void MRModel_SetInstanceTransform(s32, void *);    /* set a model's trans
 extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32); /* set a model's transform */
 extern void fn_802AEB3C(void *);
 extern void fn_802B016C(void);
-extern s32 fn_802C9C8C(s32);             /* start drawing to the screen */
+extern s32 DrawList_BeginAlphaOverlay(s32);             /* start drawing to the screen */
 extern void DrawList_EndAlphaOverlay(void);           /* and show it */
 extern u8 setViewRangeEnabled(u8);               /* global scale on/off, returns old */
 extern s32 setModelColor(s32);             /* model colour, returns old */
@@ -2198,7 +2198,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
     }
 
     if (model->mode == 0 &&
-        fn_802C9C8C(0x50000000) != 0) {
+        DrawList_BeginAlphaOverlay(0x50000000) != 0) {
         void *vehicle = model->vehicle;
         if (*(u8 *)vehicle != 0) drawCarPreviewVehicle(vehicle);
         DrawList_EndAlphaOverlay();

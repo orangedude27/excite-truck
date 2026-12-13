@@ -63,12 +63,12 @@ struct DrawListWrapper {
  * the state the function that set them left GX in: 1 the game's normal one
  * (DrawList_RestoreNormalMode puts it back), 2 the one texSelectSlot/endMeshPass set up,
  * 3 DrawList_BeginProjection's with the world matrix saved, 4 the alpha-only overlay pass
- * fn_802C9C8C begins, 6 the pass beginDrawListPass begins. */
+ * DrawList_BeginAlphaOverlay begins, 6 the pass beginDrawListPass begins. */
 #define sRenderMode  lbl_8055FC70
 #define sOverlayTint lbl_8055FC84 /* colour DrawList_EndAlphaOverlay blends the screen back with */
 extern void DrawList_beginOrthoProjection(int);
 
-#define RENDER_MODE_ALPHA_OVERLAY 4 /* GX writes alpha only, see fn_802C9C8C */
+#define RENDER_MODE_ALPHA_OVERLAY 4 /* GX writes alpha only, see DrawList_BeginAlphaOverlay */
 #define RENDER_MODE_NORMAL 1        /* the game's normal GX state */
 
 extern int lbl_8055FC98;
@@ -1340,7 +1340,7 @@ void* fn_802C9C50(void) {
  * 0x50 alpha.  The tint is kept for that second half, the module's render state
  * becomes the overlay pass, and 0 is returned when the state could not be set
  * up, so the caller skips its drawing. */
-/* Begin an alpha-only overlay pass: invalidate the texture cache, set up GX to write only alpha, save the tint and overlay render mode, and report whether setup succeeded. */ int fn_802C9C8C(unsigned int tintColor) {
+/* Begin an alpha-only overlay pass: invalidate the texture cache, set up GX to write only alpha, save the tint and overlay render mode, and report whether setup succeeded. */ int DrawList_BeginAlphaOverlay(unsigned int tintColor) {
     Texture_InvalidateLastBoundSlot();
     if (gxSetupAlphaOverlayState(1) != 0) {
         sOverlayTint = tintColor;

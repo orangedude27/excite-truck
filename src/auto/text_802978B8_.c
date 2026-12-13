@@ -10,7 +10,7 @@ void fn_80297998(void);
 extern unsigned char shadowVolumeFailLogged;
 extern void *lbl_8055CA60;
 extern const char lbl_803493D8[];
-extern int fn_802C9C8C(void *);
+extern int DrawList_BeginAlphaOverlay(void *);
 extern void fn_802C7ADC(int);
 extern void *getSceneState(void);
 extern void notifySceneListeners(void);
@@ -71,7 +71,7 @@ void fn_802978E4(void) {
 #pragma scheduling invalid_target
 /* If the shadow volume handle is ready, apply the current camera flag, draw the shadow volume records and notify listeners, then finish the alpha overlay; otherwise log the failure once. */
 void drawShadowVolumes(void) {
-    if (fn_802C9C8C(lbl_8055F7B0)) {
+    if (DrawList_BeginAlphaOverlay(lbl_8055F7B0)) {
         fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         drawShadowVolumeRecords();
         notifySceneListeners();
