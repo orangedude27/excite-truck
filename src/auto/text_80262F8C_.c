@@ -39,15 +39,15 @@ void fn_80262FCC(void *arg0) {
 
 /* If the current time is before the stored start time or more than gUiGroupTimeoutSeconds
  * seconds after it, marks this object expired (+0x1C) and signals event 0x1D. */
-void tickTimedUiGroup(void *arg0) {
-    f32 temp_f0;
-    f32 temp_f1;
-    temp_f1 = getActiveTimeSeconds();
-    temp_f0 = *(f32 *)((u8 *)arg0 + 0x18);
-    if ((temp_f1 < temp_f0) || ((temp_f1 - temp_f0) > gUiGroupTimeoutSeconds)) {
-        *((u8 *)arg0 + 0x1C) = 1;
+/* Expiry tick of the timed UI-group controller: mark the group expired (+0x1C) once the start time at +0x18 is older than gUiGroupTimeoutSeconds, then show window group 0x1D while expired. */ void tickTimedUiGroup(void *controller) {
+    f32 startTime;
+    f32 now;
+    now = getActiveTimeSeconds();
+    startTime = *(f32 *)((u8 *)controller + 0x18);
+    if ((now < startTime) || ((now - startTime) > gUiGroupTimeoutSeconds)) {
+        *((u8 *)controller + 0x1C) = 1;
     }
-    if (*((u8 *)arg0 + 0x1C) != 0) {
+    if (*((u8 *)controller + 0x1C) != 0) {
         showActiveWindowGroup(0x1D);
     }
 }
