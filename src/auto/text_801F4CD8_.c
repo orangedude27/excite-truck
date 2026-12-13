@@ -126,14 +126,15 @@ void drawClothEntries(void) {
 }
 
 #pragma scheduling invalid_target
-void addManualFabricEntry(void *arg0, void *arg1) {
-    /* Register the current mesh table (findParamObject) into gFabricGroup via addManualFabric; log if missing. */
-    void *temp_r3;
-    temp_r3 = findParamObject();
-    if (temp_r3 == 0) {
-        Abend_Panic(gMeshTableNotFoundMsg, arg0);
+void addManualFabricEntry(void *source, void *context) {
+    /* Register the parameter table of the source mesh (findParamObject) as a manual
+     * fabric of the global group gFabricGroup; a mesh without a table is fatal. */
+    void *table;
+    table = ((void *(*)(void *))findParamObject)(source);
+    if (table == 0) {
+        Abend_Panic(gMeshTableNotFoundMsg, source);
     }
-    addManualFabric(gFabricGroup, temp_r3, arg1);
+    addManualFabric(gFabricGroup, table, context);
 }
 #pragma scheduling on
 extern void *operatorNew(int, void *);
