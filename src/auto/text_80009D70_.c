@@ -528,7 +528,7 @@ void teardownTrackResources(void* arg0) {
     unloadStreamBank(lbl_8055D3B0);
     lbl_8055D3B0 = 0;
     resetSelectedMixer();
-    fn_8020CA38();
+    shutdownRoadSounds();
     sTrackRoot = 0;
     lbl_8055D3B4 = 0;
     lbl_8055D3B5 = 0;
