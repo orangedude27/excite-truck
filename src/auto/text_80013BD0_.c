@@ -111,7 +111,7 @@ void fn_80013C98(f32 *value) {
 }
 
 /* Decay a value toward 0 by delta-time (readFrameTime / 0.35), clamping at 0 when dt > 0. */
-void fn_80013CFC(f32 *valuePtr) {
+void fadeOutValue(f32 *valuePtr) {
     f32 step;
     if (readFrameTime() > lbl_80560360) {
         step = readFrameTime() / gFadeDuration;
@@ -692,7 +692,7 @@ s32 fn_80014AE4(void) {
 }
 
 extern void fn_80013C98(f32 *);
-extern void fn_80013CFC(f32 *);
+extern void fadeOutValue(f32 *);
 extern void buildLapInfoHudLine(void *);
 extern void buildTimedLapHudLine(void *);
 extern s32 isLapDisplayReversed(void);
@@ -719,7 +719,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
     if (state == 0) {
         if (reversed != 0 || showLapInfo != 0) {
             s32 newState;
-            fn_80013CFC(&obj->value);
+            fadeOutValue(&obj->value);
             if (reversed != 0) buildTimedLapHudLine(obj);
             else buildLapInfoHudLine(obj);
             if (lbl_80560360 == obj->value) {
@@ -732,7 +732,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
         }
     } else if (state == 2) {
         if (reversed != 0) {
-            if (obj->value > lbl_80560360) fn_80013CFC(&obj->value);
+            if (obj->value > lbl_80560360) fadeOutValue(&obj->value);
             buildTimedLapHudLine(obj);
         } else {
             fn_80013C98(&obj->value);
@@ -741,7 +741,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
         }
     } else {
         if (showLapInfo != 0) {
-            if (obj->value > lbl_80560360) fn_80013CFC(&obj->value);
+            if (obj->value > lbl_80560360) fadeOutValue(&obj->value);
             buildLapInfoHudLine(obj);
         } else {
             fn_80013C98(&obj->value);
