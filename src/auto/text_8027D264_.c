@@ -15,7 +15,7 @@ extern void getEventDisplayName(int);
 extern void registerIdentCallback(void *);
 extern char gCareerResults[];
 extern void fn_8027D96C(int);
-extern void fn_8027D9A4(int, int);
+extern void careerSlotClearedCallback(int, int);
 extern int fn_80128668(void);
 extern int fn_8002F53C(void*, void*, void*, int, int);
 extern void *__dt__Q34nw4r2ef6EffectFv_8027D434(void*, int);
@@ -503,7 +503,7 @@ void fn_8027D96C(int event) {
   extern char lbl_80347DF8[];
   extern void Abend_Log(char *, ...);
 /* Handles a per-slot career/path event; for event 0 logs the cleared slot and zeroes its 8-byte state entry. */
-void fn_8027D9A4(int slotIndex, int event) {
+void careerSlotClearedCallback(int slotIndex, int event) {
     switch (event) {
     case 0:
         Abend_Log(lbl_80347DF8, slotIndex);
@@ -561,11 +561,11 @@ extern void getEventDisplayName(int);
 extern void MemcardRegisterChunk(int, int, void *, int, void *);
 extern void registerIdentCallback(void *);
 extern void fn_8027D96C(int);
-extern void fn_8027D9A4(int, int);
+extern void careerSlotClearedCallback(int, int);
 /* Register the career-result save block (ID 'PCBR') and its load/slot-clear callback. */
 void fn_8027DAF4(void) {
     MemcardRegisterChunk(0x50435252, 1, &gCareerResults, 0x20, fn_8027D96C);
-    registerIdentCallback(fn_8027D9A4);
+    registerIdentCallback(careerSlotClearedCallback);
 }
 
 #pragma cplusplus on
