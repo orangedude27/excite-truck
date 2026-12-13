@@ -214,7 +214,6 @@ void trackMusicShufflePlayOrder(void)
 {
   long count = gTrackMusicPathList.m_count;
   long i;
-  long index;
   gTrackMusicPlayOrder.m_count = 0;
   if (count != 0)
   {
@@ -229,13 +228,12 @@ void trackMusicShufflePlayOrder(void)
     {
       long index = randomInt(6);
       long *e = gTrackMusicPlayOrder.m_entries;
-      long temp = (0, e[i]);
-      e[i] = e[(long long) index];
+      long temp = e[i];
+      e[i] = e[index];
       e[index] = temp;
     }
-
+    gTrackMusicOrderCursor = 0;
   }
-  gTrackMusicOrderCursor = 0;
 }
 #pragma use_lmw_stmw on
 /* Rebuild the track-music list from the dash's scanned music table - one
