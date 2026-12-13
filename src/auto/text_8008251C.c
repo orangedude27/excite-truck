@@ -2943,18 +2943,20 @@ typedef struct {
 } GapTraceStrings;
 extern void gap_connect_cfm(), gap_config_ind(u16, void *), gap_config_cfm(u32, u16 *), gap_disconnect_ind(u16, BOOLEAN), gap_data_ind(u16, void *), gap_congestion_ind(u16, u16);
 void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
-/* Registers GAP's L2CAP application callbacks in the GAP control block (lbl_803C3740). */
+/* BTE gap_conn_init (gap_conn.c): install GAP's L2CAP registration callbacks in
+ * the GAP control block gap_cb, +0x84..+0xA8 (connect ind/cfm, config ind/cfm,
+ * disconnect ind, data ind, congestion); the three unused slots are cleared. */
 void fn_800826D4(void) {
- *(void **)(lbl_803C3740+0x84)=gap_connect_ind;
- *(void **)(lbl_803C3740+0x88)=gap_connect_cfm;
- *(void **)(lbl_803C3740+0x8c)=0;
- *(void **)(lbl_803C3740+0x90)=gap_config_ind;
- *(void **)(lbl_803C3740+0x94)=gap_config_cfm;
- *(void **)(lbl_803C3740+0x98)=gap_disconnect_ind;
- *(void **)(lbl_803C3740+0x9c)=0;
- *(void **)(lbl_803C3740+0xa0)=0;
- *(void **)(lbl_803C3740+0xa4)=gap_data_ind;
- *(void **)(lbl_803C3740+0xa8)=gap_congestion_ind;
+ *(void **)(gap_cb+0x84)=gap_connect_ind;
+ *(void **)(gap_cb+0x88)=gap_connect_cfm;
+ *(void **)(gap_cb+0x8c)=0;
+ *(void **)(gap_cb+0x90)=gap_config_ind;
+ *(void **)(gap_cb+0x94)=gap_config_cfm;
+ *(void **)(gap_cb+0x98)=gap_disconnect_ind;
+ *(void **)(gap_cb+0x9c)=0;
+ *(void **)(gap_cb+0xa0)=0;
+ *(void **)(gap_cb+0xa4)=gap_data_ind;
+ *(void **)(gap_cb+0xa8)=gap_congestion_ind;
 }
 
 extern u8 lbl_80559078[],lbl_80317310[],lbl_80317354[];
