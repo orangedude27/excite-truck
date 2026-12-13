@@ -1496,7 +1496,7 @@ void fn_80294348(void* effect) {
 }
 
 #pragma scheduling invalid_target
-void fn_80294398(void *arg0) {
+void drawWoodChunks(void *arg0) {
     /* For each active record, dispatch it with MRModel_SetInstanceTransform using the per-record slot byte
      * to select the base object pointer from the container. */
     u8 *record = (u8 *)arg0 + 0x2C;
