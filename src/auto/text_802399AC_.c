@@ -679,15 +679,15 @@ void *__dt__Q28PSSystem7SeqHeapFv_8023A7D8(void *this_, s32 shouldDelete) {
 #pragma push
 #pragma small_data off
 /* Destructor-like cleanup: installs vtable, releases owned resources, optionally deletes the object. */
-void *destroyVideoListCustomObject(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        *(s32 **)arg0 = &sVideoListCustomVTable;
-        freeNewArrayBlock(*(s32 *)((char *)arg0 + 0x18));
-        releaseFontBlock(*(s32 *)((char *)arg0 + 0x24));
-        *(s32 *)((char *)arg0 + 0x24) = 0;
-        if (arg1 > 0) fn_80128668(arg0);
+/* Destructor-like cleanup: reinstall vtable, free owned array and font blocks, optionally delete the object. */ void *destroyVideoListCustomObject(void *obj, s32 deleteFlag) {
+    if (obj != 0) {
+        *(s32 **)obj = &sVideoListCustomVTable;
+        freeNewArrayBlock(*(s32 *)((char *)obj + 0x18));
+        releaseFontBlock(*(s32 *)((char *)obj + 0x24));
+        *(s32 *)((char *)obj + 0x24) = 0;
+        if (deleteFlag > 0) fn_80128668(obj);
     }
-    return arg0;
+    return obj;
 }
 #pragma pop
 s32 fn_8023A8B0(void) {
