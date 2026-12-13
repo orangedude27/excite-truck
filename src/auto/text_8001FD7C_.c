@@ -337,7 +337,7 @@ void fn_8002017C(void) {
     setAudioHooksEnabled(0);
 }
 
-int computeOverlayFade(void) {
+/* Returns the results-overlay alpha: 0xFF after a 0x12C-tick delay, fading to 0x00 over ~1000 ticks. */ int computeOverlayFade(void) {
     /* Return a fade alpha (0xFF down to 0x00) based on time since gTipsOverlayStartTimeMs,
        starting 0x12C ticks after it and ramping over ~1000 ticks. */
     s32 clamped;
