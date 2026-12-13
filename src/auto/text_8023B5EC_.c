@@ -56,7 +56,7 @@ void enterDemoMode(void) { Abend_Log(lbl_803412D8); runAttractMenu(); }
    run the attract/demo selection flow, clear again, then load setup 0x12F.
    (Abend_Log prints "mmain: e3 demo mode!"; unloadModeResources flushes models;
    fn_80012788 / fn_80012778 load modes 0x132 / 0x12F.) */
-void fn_8023B670(void) {
+void enterE3DemoMode(void) {
     Abend_Log(lbl_803412EC);
     unloadModeResources();
     fn_80012788();
@@ -78,7 +78,7 @@ void runMenuLoopFrame(void) {
         clearModeExitRequest();
     }
     if (isBootOption400Set() != 0) {
-        fn_8023B670();
+        enterE3DemoMode();
     } else {
         enterDemoMode();
     }
