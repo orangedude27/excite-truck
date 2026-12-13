@@ -268,7 +268,7 @@ extern void fn_801602B0(Vec2_801E0890 *);
 extern void fn_80160BBC(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void fn_80160BA0(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern void fn_80160B7C(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
-extern void fn_80160B18(Vec2_801E0890 *);
+extern void normalizeVector2(Vec2_801E0890 *);
 extern void fn_80160B14(void *);
 extern void fn_80160230(void *, Vec2_801E0890 *);
 extern f32 sampleBaseGroundHeight(f32, f32);
@@ -396,7 +396,7 @@ void fn_801E0890(void *arg0) {
                 fn_80160BA0(&sp10, &sp10, lbl_80562C80);
                 fn_801602B0(&sp18);
                 fn_80160B7C(&sp18, &sp8, &sp10);
-                fn_80160B18(&sp18);
+                normalizeVector2(&sp18);
                 fn_801602B0(&sp20);
                 fn_80160B7C(&sp20, a, &sp10);
                 fn_801E0F78((f32 *)&sp20, (f32 *)&sp20, (f32 *)&sp18, -fn_801E0FA4((f32 *)&sp18, (f32 *)&sp20));
@@ -430,7 +430,7 @@ void fn_801E0890(void *arg0) {
                         cell->v = w1;
                     }
                 }
-                fn_80160B18(&sp20);
+                normalizeVector2(&sp20);
                 fn_801E0F78((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp20, lbl_80562C8C);
                 fn_801E0F78((f32 *)&rec->quad->p[0], (f32 *)&rec->quad->p[0], (f32 *)&sp18, lbl_80562C90);
                 fn_801E0F78((f32 *)&rec->quad->p[1], (f32 *)&rec->quad->p[1], (f32 *)&sp20, lbl_80562C78);

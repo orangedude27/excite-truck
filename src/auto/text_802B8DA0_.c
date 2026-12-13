@@ -1330,7 +1330,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern int stricmp(const char *,const char *);
     extern void fn_801602B0(void *);
     extern void fn_8016029C(void *, void *);
-    extern void fn_80160B18(void *);
+    extern void normalizeVector2(void *);
     extern void fn_80160BA0(void *, void *, float);
     extern void fn_80144D64(void *, void *);
     extern void *DrawList_getGlobalDrawDirection(void);
@@ -1362,7 +1362,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     fn_80144D64(h,DrawList_getGlobalDrawDirection());
     fn_801602B0(e);
     fn_8016029C(e,h);
-    fn_80160B18(e);
+    normalizeVector2(e);
     fn_80160BA0(b,e,d[1]);
     fn_80160BA0(c,e,d[0]);
     fn_802BAA50(c);
@@ -1520,7 +1520,7 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     extern int stricmp(const char *,const char *);
     extern int callWithCallback(void *, char *);
     extern void fn_801602B0(void *);
-    extern void fn_80160B18(void *);
+    extern void normalizeVector2(void *);
     extern void fn_8016029C(void *, void *);
     extern void fn_80160BA0(void *, void *, float);
     extern void fn_801E0F78(void *, void *, void *, float);
@@ -1542,9 +1542,9 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
     result = (char *)pool->items + pool->usedCount++ * 0x44;
     fn_801602B0(a); fn_801602B0(b); fn_801602B0(c);
     fn_8016029C(b, arg1 + 0x18);
-    fn_80160B18(b);
+    normalizeVector2(b);
     fn_8016029C(c, arg1);
-    fn_80160B18(c);
+    normalizeVector2(c);
     fn_8016029C(a, arg1 + 0x24);
     value.bits = ((Object *)arg0)->value(&lbl_8055CF10);
     fn_80160288(e, &value);
