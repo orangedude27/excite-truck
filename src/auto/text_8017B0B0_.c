@@ -5,7 +5,7 @@ extern float lbl_80561BA8;
 extern void *memset(void *, int, unsigned int);
 extern void removeFromPhobList(unsigned int, void *);
 extern void fn_801AE158(void *);
-extern int lbl_8055E490;
+extern int gExtImpTabPool;
 extern int lbl_8055E488;
 extern int lbl_8055E48C;
 
@@ -273,7 +273,7 @@ void applyExternalImpulse(void *phob, int sourceId, int mergeKey, const Vec *dir
     } *entry;
     if (*(int *)((char *)phob + 0x1E4) < 16) {
         if (lbl_8055E488 < lbl_8055E48C) {
-            entry = (void *)((char *)lbl_8055E490 + (lbl_8055E488++ * 0x28));
+            entry = (void *)((char *)gExtImpTabPool + (lbl_8055E488++ * 0x28));
         } else {
             entry = 0;
         }
@@ -1186,7 +1186,7 @@ void fn_8017D2CC(int arg0) {
     void *(*prepare)(void *, void *) = (void *(*)(void *, void *))operatorNewArray;
     lbl_8055E48C = arg0;
     lbl_8055E488 = 0;
-    lbl_8055E490 = create(prepare((char *)(arg0 * 0x28 + 0x10), lbl_80331CB8),
+    gExtImpTabPool = create(prepare((char *)(arg0 * 0x28 + 0x10), lbl_80331CB8),
                           fn_8017D330, 0, 0x28, arg0);
 }
 
@@ -1200,7 +1200,7 @@ void fn_8017D330(void) {
  * heap header before the entry array).
  */
 void fn_8017D334(void) {
-    int storage = lbl_8055E490;
+    int storage = gExtImpTabPool;
     lbl_8055E488 = 0;
     lbl_8055E48C = 0;
     if (storage != 0) freeHeapBlock((char*)storage - 0x10);
