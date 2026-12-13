@@ -54,8 +54,8 @@ typedef struct StringList {
     char **entries;  /* 0x10 pointer table of `capacity` entry buffers */
 } StringList;
 
-/* fn_80128668 is the game's C++ operator delete (MemFreeRing(ptr, 3)). Its rename is
- * blocked: unconfigured src/game/iy_nw4r_snd.cpp still references the generated name. */
+/* fn_80128668 is the game's C++ operator delete (MemFreeRing(ptr, 3)); renaming it
+ * project-wide exceeds the 15-unit rebuild limit (260 units reference it). */
 #pragma scheduling invalid_target
 /* Initialize a StringList: store capacity (+0), entry size (+4) and count 0 (+8), allocate the pointer table and one (entrySize+1)-byte buffer per entry. */ void *stringListInit(void *list, int capacity, int entrySize, int reserved) {
     /* Initialize a fixed-capacity string list: store capacity/count/maxLen and allocate
