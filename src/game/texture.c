@@ -1880,6 +1880,38 @@ extern float lbl_80564F50;
 #pragma cplusplus reset
 #pragma processor 750
 #pragma use_lmw_stmw off
+typedef struct TexPriorityNode {
+    int f0;
+    int f4;
+    float f8;
+    int fC;
+    struct TexPriorityNode *f10;
+} TexPriorityNode;
+
+static void texUpdatePriorityNode(char *root, TexPriorityNode *node, float value, int updateFrame) {
+    node->f8 = value;
+    if (updateFrame && node->f4 == 2) {
+        node->fC = *(int *)(root + 0x2848);
+    }
+    if (node->f4 == 0 && value < 0.75f &&
+        (*(TexPriorityNode **)(root + 0x2844) == 0 ||
+         ((node->f8 < (*(TexPriorityNode **)(root + 0x2844))->f8) & 0xFFFFu))) {
+        *(TexPriorityNode **)(root + 0x2844) = node;
+    }
+    if (node->f4 == 2) {
+        TexPriorityNode *scan;
+        TexPriorityNode **link = (TexPriorityNode **)(root + 0x283C);
+        while ((scan = *link) != 0) {
+            if ((scan->f8 < node->f8) & 0xFFFFu) {
+                break;
+            }
+            link = &scan->f10;
+        }
+        node->f10 = scan;
+        *link = node;
+    }
+}
+
 void fn_802CC770(void)
 {
   typedef struct TexNode
@@ -1894,15 +1926,9 @@ void fn_802CC770(void)
   int slotOffset;
   int offset;
   int i;
-  float f4C;
-  float f40;
-  float f50;
   i = 0;
   offset = 0;
   slotOffset = 0;
-  f40 = lbl_80564F40;
-  f4C = lbl_80564F4C;
-  f50 = lbl_80564F50;
   do
   {
     entry = ((char *) gTextureSlotTable) + offset;
@@ -1918,23 +1944,23 @@ void fn_802CC770(void)
           ret = getTextureSlotLongestSide(i);
           convertedFloat = (float) (ret * 2);
           value = convertedFloat * (*((float *) (entry + 0x38)));
-          value = value - f40;
+          value = value - 1.0f;
           {
             char *root = *((char **) gTextureManager);
-            TexNode *node = &((TexNode *) (root + 0x3C))[i];
+            TexNode *node = (TexNode *) ((root + slotOffset) + 0x3C);
             node->f8 = value;
             if (node->f4 == 2)
             {
               node->fC = *((int *) (root + 0x2848));
             }
-            if (((node->f4 == 0) && (value < f4C)) && (((*((TexNode **) (root + 0x2844))) == 0) || ((node->f8 < (*((TexNode **) (root + 0x2844)))->f8) & 0xFFFFu)))
+            if (((node->f4 == 0) && (value < 0.75f)) && (((*((TexNode **) (root + 0x2844))) == 0) || ((node->f8 < (*((TexNode **) (root + 0x2844)))->f8) & 0xFFFFu)))
             {
               *((TexNode **) (root + 0x2844)) = node;
             }
             if (node->f4 == 2)
             {
-              TexNode **link = (TexNode **) (root + 0x283C);
               TexNode *scan;
+              TexNode **link = (TexNode **) (root + 0x283C);
               while ((scan = *link) != 0)
               {
                 if ((scan->f8 < node->f8) & 0xFFFFu)
@@ -1951,16 +1977,16 @@ void fn_802CC770(void)
         else
         {
           char *root = *((char **) gTextureManager);
-          TexNode *node = &((TexNode *) (root + 0x3C))[i];
-          node->f8 = f50;
-          if (((node->f4 == 0) && (f50 < f4C)) && (((*((TexNode **) (root + 0x2844))) == 0) || ((node->f8 < (*((TexNode **) (root + 0x2844)))->f8) & 0xFFFFu)))
+          TexNode *node = (TexNode *) ((root + slotOffset) + 0x3C);
+          node->f8 = 4.0f;
+          if (((node->f4 == 0) && (node->f8 < 0.75f)) && (((*((TexNode **) (root + 0x2844))) == 0) || ((node->f8 < (*((TexNode **) (root + 0x2844)))->f8) & 0xFFFFu)))
           {
             *((TexNode **) (root + 0x2844)) = node;
           }
           if (node->f4 == 2)
           {
-            TexNode **link = (TexNode **) (root + 0x283C);
             TexNode *scan;
+            TexNode **link = (TexNode **) (root + 0x283C);
             while ((scan = *link) != 0)
             {
               if ((scan->f8 < node->f8) & 0xFFFFu)
@@ -1969,14 +1995,15 @@ void fn_802CC770(void)
               }
               link = &scan->f10;
             }
-            *link = node;
             node->f10 = scan;
+            *link = node;
           }
         }
       }
     }
     i++;
     offset += 0x4C;
+    slotOffset += 0x14;
   }
   while (i < 0x200);
   if ((unsigned char) lbl_8055D07D == 0)
@@ -1990,9 +2017,10 @@ void fn_802CC770(void)
         char *head = *((char **) (root + 0x10));
         int flag = 0;
         int unk = (*((int *) (node + 0xC))) + 2;
+        int slot = *((int *) node);
         if (head != 0)
         {
-          char *entry2 = ((char *) gTextureSlotTable) + ((*((int *) node)) * 0x4C);
+          char *entry2 = ((char *) gTextureSlotTable) + (slot * 0x4C);
           *((int *) (head + 4)) = *((int *) (entry2 + 0x40));
           *((int *) (head + 8)) = unk;
           *((int *) (head + 0xC)) = 0;
@@ -2023,17 +2051,17 @@ void fn_802CC770(void)
             {
               char *other2;
               int pageSize;
-              int merged;
+              
               char **scanLink;
               do
               {
                 scanLink = (char **) (pool + 8);
-                merged = 0;
+                i = 0;
                 while ((other2 = *scanLink) != 0)
                 {
                   int canMerge;
                   pageSize = *((int *) (pool + 4));
-                  canMerge = (((((((char *) (*mergeLink)) + (*((int *) ((*mergeLink) + 4)))) + pageSize) + 1) == other2) || ((((((char *) other2) + pageSize) + (*((int *) (other2 + 4)))) + 1) == (*mergeLink)));
+                  canMerge = (((((((char *) (*mergeLink)) + pageSize) + (*((int *) ((*mergeLink) + 4)))) + 1) == other2) || ((((((char *) other2) + pageSize) + (*((int *) (other2 + 4)))) + 1) == (*mergeLink)));
                   if (canMerge)
                   {
                     link = mergeLink;
@@ -2043,7 +2071,7 @@ void fn_802CC770(void)
                       scanLink = mergeLink;
                     }
                     mergeLink = link;
-                    merged = 1;
+                    i = 1;
                     *((int *) ((*link) + 4)) = ((*((int *) ((*link) + 4))) + (*((int *) ((*scanLink) + 4)))) + ((pageSize + 0x10) & (~pageSize));
                     *scanLink = *((char **) ((*scanLink) + 8));
                     break;
@@ -2051,7 +2079,7 @@ void fn_802CC770(void)
                   scanLink = (char **) (other2 + 8);
                 }
               }
-              while (merged != 0);
+              while (i != 0);
             }
             *((int *) (entry2 + 0x44)) = 0;
             flag = 1;
