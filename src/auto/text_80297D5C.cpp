@@ -587,14 +587,14 @@ extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
     return self;
 }
 
-extern "C" void clearTrackNoteFlags(void* arg0) {
+/* Clear the per-entry active flag (byte 0x19) of every track-note entry in the effect system's 0x20-byte entry table. */ extern "C" void clearTrackNoteFlags(void* system) {
     /* Clear byte 0x19 in each 0x20-byte entry of the table pointed to by *arg0. */
     int offset = 0;
     int i = 0;
     while (i < getTrackCount()) {
         i++;
         {
-            char* base = (char*)*(void**)arg0;
+            char* base = (char*)*(void**)system;
             *(unsigned char*)(base + offset + 0x19) = 0;
             offset += 0x20;
         }
