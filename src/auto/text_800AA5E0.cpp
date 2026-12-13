@@ -581,7 +581,7 @@ extern "C" s32 detachDriveMasked(s8);
 extern "C" s32 releaseResourceSlotThunk(s32);
 extern "C" s32 releaseCacheHandle(s32);
 extern "C" s32 fn_800A71A0(s32 *);
-extern "C" void fn_800B7E18(u32);
+extern "C" void dispatchFirstStatusCallback(u32);
   extern "C" Unk800B7E18Callback sdCardStatusCallback1;
   extern "C" Unk800B7E18Callback sdCardStatusCallback2;
   extern "C" s32 fn_800BA3F4(Unk800B7E18Callback, Unk800B7E18Callback);
@@ -3753,7 +3753,7 @@ extern "C" s32 gResMgrInitialized;
 
 extern "C" void fn_800B7E38(u32);
 
-extern "C" void fn_800B7E18(u32 status);
+extern "C" void dispatchFirstStatusCallback(u32 status);
 
 
 extern "C" void fn_800B7E38(u32 status);
