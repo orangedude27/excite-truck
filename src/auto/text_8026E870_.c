@@ -237,7 +237,7 @@ f32 fn_8026EA8C(s32 arg0, void *arg1, f32 farg0) {
 
 #pragma push
 #pragma processor 750
-f32 fn_8026EAEC(f32 angle) {
+f32 adjustCameraPitchForSplitScreen(f32 angle) {
     f32 result;
     if (getActiveRacerCount() > 1) {
         result = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * lbl_80563E50));
@@ -253,7 +253,7 @@ extern f32 cameraPitchAngleA;
 extern f32 cameraPitchBlendBase;
 extern f32 lbl_80563E60;
 extern f32 lbl_80563E64;
-extern f32 fn_8026EAEC(f32);
+extern f32 adjustCameraPitchForSplitScreen(f32);
 extern int isPhysicsReady(void);
 extern int isTipsOverlayShown(void);
 extern void *fn_801B2ED0(s32);
@@ -263,7 +263,7 @@ extern void *fn_801B2ED0(s32);
 extern "C" f32 selectCameraPitch(void *__restrict camera) {
     /* Pick the camera pitch to use now: when the attached object's sub-object
      * angle (sub+0x258C) is insignificant use the stored angle A (cameraPitchAngleA),
-     * otherwise angle B (cameraPitchAngleB), and map it through fn_8026EAEC.  Also map
+     * otherwise angle B (cameraPitchAngleB), and map it through adjustCameraPitchForSplitScreen.  Also map
      * the interpolated angle cameraPitchBlendBase + t*(cameraPitchLimit-cameraPitchBlendBase) at
      * camera+0x13C.  A sub-object angle beyond half (0.5) sets an "elevated"
      * flag that biases the result back toward the stored value
@@ -288,12 +288,12 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
 
     char *attachedObj = *(char **)((char *)camera + 0x140);
     storedAngle = !(*(f32 *)(attachedObj + 0x258C) > 0.001f) ? cameraPitchAngleA : cameraPitchAngleB;
-    pitch = fn_8026EAEC(storedAngle);
+    pitch = adjustCameraPitchForSplitScreen(storedAngle);
 
     blendBase = cameraPitchBlendBase;
     angleDelta = cameraPitchLimit - blendBase;
     blend = *(f32 *)((char *)camera + 0x13C);
-    interpolatedPitch = fn_8026EAEC(blendBase + blend * angleDelta);
+    interpolatedPitch = adjustCameraPitchForSplitScreen(blendBase + blend * angleDelta);
 
     attachedObj = *(char **)((char *)camera + 0x140);
     elevated = 0;
