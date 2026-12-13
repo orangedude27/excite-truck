@@ -13,7 +13,7 @@ extern s32 operatorNewArray(s32 size, s32 *tag);       /* new[]    */
    their backing buffers are both tagged "MemStream". */
 extern char lbl_8032AFC4[]; /* "MemStreamPtr" */
 extern char memStreamTagName[]; /* "MemStream"    */
-extern char lbl_8032AFD4[]; /* "MemStream"    */
+extern char memStreamHeapTag[]; /* "MemStream"    */
 
 /* A byte buffer of the given size allocated off the heap (heap tag
    "MemStream"); it is the storage a MemStreamPtr cursor reads and writes. */
@@ -37,7 +37,7 @@ void *MemStream_create(s32 bufferSize) {
     MemStream *stream = operatorNew(8, memStreamTagName);
     if (stream != 0) {
         stream->size = bufferSize;
-        stream->buffer = (u8 *)operatorNewArray(bufferSize, (s32 *)lbl_8032AFD4);
+        stream->buffer = (u8 *)operatorNewArray(bufferSize, (s32 *)memStreamHeapTag);
     }
     return stream;
 }
