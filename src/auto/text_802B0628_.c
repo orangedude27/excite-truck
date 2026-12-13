@@ -220,7 +220,12 @@ void fn_802B0914(void) {
 }
 #pragma scheduling on
 extern void *destroyMaterialRow(void *, int);
-__declspec(section ".data") extern void *gMaterialEntryList;
+typedef struct {
+    void **items;
+    int count;
+    int capacity;
+} MaterialEntryList;
+__declspec(section ".data") extern MaterialEntryList gMaterialEntryList;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 #pragma opt_common_subs off
