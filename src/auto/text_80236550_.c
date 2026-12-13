@@ -78,17 +78,17 @@ void CheckGTimeFloatPrecision(void);
 extern int gTimerBaseMs, gTimerLastUpdateMs, gTimerSampleMs;
 /* Updates timer state while unpaused: clamps overflow, samples current time,
  * advances the base by elapsed time when timing is active, and stores the sample. */
-void updateTimerState(void) {
-    int currentTime;
+/* While unpaused: guard float precision, advance the accumulated time base by the elapsed sample when the Home Menu is active, and refresh the timer's last-update and sample stamps. */ void updateTimerState(void) {
+    int nowMs;
 
     if (gTimerPaused == 0) {
         CheckGTimeFloatPrecision();
-        currentTime = KERNEL_GetTimeMs();
+        nowMs = KERNEL_GetTimeMs();
         if (HomeMenu_isActive() != 0) {
-            gTimerBaseMs += currentTime - gTimerSampleMs;
+            gTimerBaseMs += nowMs - gTimerSampleMs;
         }
-        gTimerLastUpdateMs = currentTime;
-        gTimerSampleMs = currentTime;
+        gTimerLastUpdateMs = nowMs;
+        gTimerSampleMs = nowMs;
     }
 }
 
