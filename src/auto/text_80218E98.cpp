@@ -6819,17 +6819,17 @@ extern "C" void fn_80223728(void *menu) {
 extern "C" void notifySelectionChanged(void) {
 }
 
-extern "C" s32 rowListOnCursorKey(void *arg0, s32 arg1) {
-    /* Handles left/right key input for this menu item unless it is disabled;
-       returns 1 if the key was handled. */
-    if (*(u8 *)((u8 *)arg0 + 0x41C) != 0)
+extern "C" s32 rowListOnCursorKey(void *list, s32 key) {
+    /* Left/right cursor keys move the row list's selection to the previous/next
+     * enabled row, unless the list's input is disabled; 1 when the key was handled. */
+    if (*(u8 *)((u8 *)list + 0x41C) != 0)
         return 0;
-    switch (arg1) {
-    case 0x125:
-        selectPrevEnabledItem(arg0);
+    switch (key) {
+    case MENU_KEY_LEFT:
+        selectPrevEnabledItem(list);
         return 1;
-    case 0x127:
-        selectNextEnabledItem(arg0);
+    case MENU_KEY_RIGHT:
+        selectNextEnabledItem(list);
         return 1;
     default:
         return 0;
