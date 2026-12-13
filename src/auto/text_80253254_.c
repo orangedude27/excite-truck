@@ -206,7 +206,7 @@ void fn_802532BC(void *arg0) {
 }
 #pragma scheduling invalid_target
 /* Initializes a wheel buffer object: sets up base state, captures a timing value, and creates front/rear wheel buffers. */
-void *initCarWheelBufferObject(void *obj) {
+/* Initialize the car wheel-buffer object: set base state, capture the active time, and allocate its front/rear wheel-buffer blocks. */ void *initCarWheelBufferObject(void *obj) {
     extern void fn_802532BC(void *);
     extern float getActiveTimeSeconds(void);
     extern int fn_801F0008(void);
