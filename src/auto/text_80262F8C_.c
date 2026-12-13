@@ -422,7 +422,7 @@ extern s32 RjoySetRumbleLevel(s32, f32, f32);
 }
 
 /* Destroying destructor: reset vtable, release owned resource at +0x18, and optionally delete. */
-void *fn_802637B0(void *obj, s32 doDelete) {
+void *deleteBaseMenuWidget(void *obj, s32 doDelete) {
     if (obj != 0) {
         *(const u8 **)obj = baseMenuWidgetVtable;
         releaseFontBlock(*(s32 *)((u8 *)obj + 0x18));
