@@ -1348,7 +1348,7 @@ extern "C" void fn_801B60A8(void);
 extern "C" void fn_801B531C(void);
 extern "C" void fn_801CEFC4(void);
 extern "C" void fn_80206550(int);
-extern "C" void fn_801D0E70(void);
+extern "C" void exitAllManagers(void);
 extern "C" void destroyAllManagers(void);
 #pragma cplusplus on
 /* Global teardown: shuts down all subsystems, disables registered elements, frees the game state block and clears globals. */ extern "C" void globalShutdown(void) {
@@ -1387,7 +1387,7 @@ extern "C" void destroyAllManagers(void);
     fn_801A4E54(); fn_801B3B28(); fn_801B60A8(); fn_801B531C();
     if (lbl_8055E414 != 0) ((Owner *)lbl_8055E414)->destroy(1);
     lbl_8055E414 = 0;
-    fn_801CEFC4(); fn_80206550(1); fn_801D0E70();
+    fn_801CEFC4(); fn_80206550(1); exitAllManagers();
     activeCarCount = 0;
     destroyAllManagers();
 }

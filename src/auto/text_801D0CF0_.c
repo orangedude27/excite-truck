@@ -78,7 +78,7 @@ void unregisterManager(void) {
         obj->m1();
     }
 }
-extern "C" void fn_801D0E70(void) {
+extern "C" void exitAllManagers(void) {
     class CallbackObj {
     public:
         virtual void d0();
