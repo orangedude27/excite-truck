@@ -99,7 +99,7 @@ extern int fn_801B4B9C(int);
 extern int fn_801B47AC(int);
 extern int Abend_Log(int *, ...);
 extern int operatorNew(int, int *);
-extern int fn_801B4904();
+extern int constructReplayStateMachine();
 #pragma push
 #pragma small_data off
 extern int lbl_80335E10[];
@@ -278,7 +278,7 @@ int fn_801B4818(void) { return 0x100000; }
 
 #pragma push
 #pragma scheduling invalid_target
-int fn_801B4904(int self) {
+int constructReplayStateMachine(int self) {
     int base;
     int offset;
     int size;
@@ -599,14 +599,14 @@ void fn_801B5274(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* RealName: InitReplayRecording (tentative). Logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/fn_801B4904, and stores it in lbl_8055E6D8 (gReplayPacketQueue?). */
+/* RealName: InitReplayRecording (tentative). Logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/constructReplayStateMachine, and stores it in lbl_8055E6D8 (gReplayPacketQueue?). */
 void fn_801B52CC(void) {
     int replayQueue;
 
     Abend_Log((int *)&lbl_80335E10);
     replayQueue = operatorNew(0x2C, (int *)&lbl_80335E28);
     if (replayQueue != 0) {
-        replayQueue = ((int (*)(int))fn_801B4904)(replayQueue);
+        replayQueue = ((int (*)(int))constructReplayStateMachine)(replayQueue);
     }
     lbl_8055E6D8 = (void *)replayQueue;
 }
