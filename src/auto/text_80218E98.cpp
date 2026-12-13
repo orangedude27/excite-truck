@@ -10691,7 +10691,7 @@ extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
 
 extern "C" s32 fn_8012C33C(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
-extern "C" void fn_8022A19C(void *arg0, void *arg1) {
+extern "C" void modelViewReload(void *arg0, void *arg1) {
 #define MrModel_ReleaseHandle MRModel_ReleaseModel
 #define MrModel_LoadHandle mrModelCreateFromPath
 #define Resource_Exists fn_8012C33C
