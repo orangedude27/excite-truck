@@ -18,11 +18,11 @@ extern int lbl_8055E538;
 extern int lbl_8055E53C;
 
 #pragma scheduling invalid_target
+/* Global constructor for PSGame::SoundTable::CategoryMgr: registers a static
+ * destructor node, seeds two sound-table sentinels (0xFFFF0000), sets the
+ * singleton's storage pointer (self+0x10), capacity (0x80) and zeroed counts,
+ * then chains its destructor on the global destructor chain. */
 void constructCategoryMgr(void) {
-    /* Global constructor for PSGame::SoundTable::CategoryMgr: registers a static
-     * destructor node, seeds two sound-table sentinels (0xFFFF0000), sets the
-     * singleton's storage pointer (self+0x10), capacity (0x80) and zeroed counts,
-     * then chains its destructor on the global destructor chain. */
     fn_8000D838(&lbl_8055E530);
     lbl_8055E538 = 0xFFFF0000;
     lbl_8055E53C = 0xFFFF0000;
