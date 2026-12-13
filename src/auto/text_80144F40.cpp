@@ -68,7 +68,7 @@ extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void releaseBoxCmdTable(void *);
   extern "C" void releaseItemList1(void *);
-  extern "C" void fn_80148EDC(void *);
+  extern "C" void releaseItemList0(void *);
   extern "C" void releaseArtSet();
   extern "C" void fn_80128668(void *);
   extern "C" void deleteThreads__6SystemFv(void *);
@@ -2865,7 +2865,7 @@ extern "C" void fn_8014862C(void *arg0)
         *(void **)object = &lbl_8032D1D8;
         releaseBoxCmdTable((u8 *)object + 0x14);
         releaseItemList1((u8 *)object + 0x10);
-        fn_80148EDC((u8 *)object + 0xC);
+        releaseItemList0((u8 *)object + 0xC);
         if (*((u8 *)object + 4) != 0)
             deleteThreads__6SystemFv((u8 *)object + 8);
         if (deleting > 0)
@@ -2919,11 +2919,11 @@ extern "C" void releaseItemList1(void *arg0) {
     }
 }
 
-extern "C" void fn_80148EDC(void *);
+extern "C" void releaseItemList0(void *);
 /* Releases and destroys the heap-allocated object stored at *slot: frees its
  * owned buffer at field index 3, clears fields 0-2, frees the object itself,
  * then clears the slot to NULL. */
-extern "C" void fn_80148EDC(void *slot) {
+extern "C" void releaseItemList0(void *slot) {
     void *object = *(void **)slot;
     if (object != NULL) {
         if (object != NULL) {
