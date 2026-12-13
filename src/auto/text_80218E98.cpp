@@ -6156,15 +6156,15 @@ extern "C" void* __dt__14CollisionSpaceFv_80222584(void* self, s32 shouldDelete)
 }
 extern "C" void drawTextFormatted(s32, s32, s32, const char *, f32, f32, f32, ...);
 extern "C" char sGTextFormat[4];
-extern "C" void drawGTextItem(void *obj, s32 gridX, s32 gridY) {
+/* gText item draw method: draw item->text with item->font at the screen-centered position of the grid coordinates. */ extern "C" void drawGTextItem(void *item, s32 gridX, s32 gridY) {
     /* Convert grid coordinates to world position and draw the object's text at offset +4 with format "%s". */
     f32 worldX;
     f32 worldY;
 
     screenToCentered(&worldX, &worldY, gridX, gridY);
     f32 z = zeroScalar;
-    drawTextFormatted(*(s32 *)((u8 *)obj + 4), -1, 9, sGTextFormat, worldX, worldY, z,
-                *(s32 *)((u8 *)obj + 8));
+    drawTextFormatted(*(s32 *)((u8 *)item + 4), -1, 9, sGTextFormat, worldX, worldY, z,
+                *(s32 *)((u8 *)item + 8));
 }
 
 extern "C" void measureTextItemBounds(void *item, s32 gridX, s32 gridY, s32 *outLeft, s32 *outTop, s32 *outRight, s32 *outBottom) {
