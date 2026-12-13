@@ -66,7 +66,7 @@ extern "C" void drawBigTextf(s32, s32, s32, f32, f32, f32);
 extern "C" void drawUiFrameAlt(s32, f32, f32, f32, f32);
 extern "C" f32 sZeroDepth;
 extern "C" void drawScreenQuad(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" void fn_80148DFC(void *);
+extern "C" void releaseBoxCmdTable(void *);
   extern "C" void fn_80148E6C(void *);
   extern "C" void fn_80148EDC(void *);
   extern "C" void releaseArtSet();
@@ -2863,7 +2863,7 @@ extern "C" void fn_8014862C(void *arg0)
     /* Destroy this object: reset vtable, tear down subobjects, delete threads if owned, and optionally free. */
     if (object != 0) {
         *(void **)object = &lbl_8032D1D8;
-        fn_80148DFC((u8 *)object + 0x14);
+        releaseBoxCmdTable((u8 *)object + 0x14);
         fn_80148E6C((u8 *)object + 0x10);
         fn_80148EDC((u8 *)object + 0xC);
         if (*((u8 *)object + 4) != 0)
@@ -2874,8 +2874,8 @@ extern "C" void fn_8014862C(void *arg0)
     return object;
 }
 
-extern "C" void fn_80148DFC(void *);
-extern "C" void fn_80148DFC(void *slot) {
+extern "C" void releaseBoxCmdTable(void *);
+extern "C" void releaseBoxCmdTable(void *slot) {
     /* ReleaseItemTable: tears down the item table an object holds in the slot it
      * is given -- the member at +0x14 of the "baseline" object fn_80146C2C builds
      * (its "box_cmd" table), released by that object's destructor destroyBaseline.
