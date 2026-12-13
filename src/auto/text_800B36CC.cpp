@@ -11204,7 +11204,7 @@ extern "C" s32 readVolumeData(void *vol, u8 *dest, u32 sector, u32 offset, u32 l
 
 extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
-extern "C" s32 fn_800A5800(void *, s32);
+extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma opt_strength_reduction off
 extern "C" s32 fn_800B5988(void *arg0) {
     s32 sp8;
@@ -11268,7 +11268,7 @@ extern "C" s32 fn_800B5988(void *arg0) {
     }
 done:
     if (n == 0 && (*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x40)) {
-        n = fn_800A5800(arg0, *(s32 *)((u8 *)arg0 + 0x1FC4));
+        n = sendDeviceCommand(arg0, *(s32 *)((u8 *)arg0 + 0x1FC4));
         if (n == 0 && !(*(u16 *)((u8 *)arg0 + 0x1F8C) & 0x80)) {
             n = vfFormatFat(arg0);
             if (n == 0) n = vfFinishFormat(arg0);
@@ -26863,7 +26863,7 @@ notReady:
     return 0;
 }
 #pragma dont_inline reset
-extern "C" s32 fn_800A5800(void *arg0, s32 arg1) {
+extern "C" s32 sendDeviceCommand(void *arg0, s32 arg1) {
 #define gParserContext vfManagerBlock
 #define ParserStep fn_800A7338
 #define GetParsedValue getDeviceValue

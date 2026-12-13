@@ -3972,7 +3972,7 @@ extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
     u16 bits = *(u16 *)arg0;
     u32 offset = arg1 << 1;
     u8 shift = *((u8 *)arg0 + 0x20);
-    u32 indexValue = *(u32 *)((u8 *)arg0 + 0x28) + (offset >> shift);
+    u32 indexValue = (offset >> shift) + *(u32 *)((u8 *)arg0 + 0x28);
     u32 sectorValue = offset & (bits - 1);
     __sthbrx(arg2, &sp8, 0);
     u16 index = indexValue;
@@ -6079,7 +6079,7 @@ extern "C" s32 VFiPFCACHE_WriteData(s32 vol, void *src, s32 sector, u16 offset, 
 
 extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
-extern "C" s32 fn_800A5800(void *, s32);
+extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma opt_strength_reduction off
 extern "C" s32 fn_800B5988(void *arg0);
 
@@ -9413,7 +9413,7 @@ extern "C" s32 VFiPFMountVolume(void *object);
 extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg);
 
 #pragma dont_inline reset
-extern "C" s32 fn_800A5800(void *arg0, s32 arg1);
+extern "C" s32 sendDeviceCommand(void *arg0, s32 arg1);
 
 
 extern "C" s32 fn_800A71A0(s32 *);

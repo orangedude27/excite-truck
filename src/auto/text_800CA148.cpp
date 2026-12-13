@@ -2479,7 +2479,7 @@ extern "C" s32 VFiPFCACHE_WriteData(s32 vol, void *src, s32 sector, u16 offset, 
 
 extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
-extern "C" s32 fn_800A5800(void *, s32);
+extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma opt_strength_reduction off
 extern "C" s32 fn_800B5988(void *arg0);
 
@@ -6231,7 +6231,7 @@ extern "C" s32 VFiPFMountVolume(void *object);
 extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg);
 
 #pragma dont_inline reset
-extern "C" s32 fn_800A5800(void *arg0, s32 arg1);
+extern "C" s32 sendDeviceCommand(void *arg0, s32 arg1);
 
 
 extern "C" s32 fn_800A71A0(s32 *);

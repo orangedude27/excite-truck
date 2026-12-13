@@ -2494,7 +2494,7 @@ extern "C" s32 VFiPFCACHE_WriteData(s32 vol, void *src, s32 sector, u16 offset, 
 
 extern "C" s32 VFiPFMountVolume(void *);
 extern "C" s32 vfFormatFat(void *);
-extern "C" s32 fn_800A5800(void *, s32);
+extern "C" s32 sendDeviceCommand(void *, s32);
 #pragma opt_strength_reduction off
 extern "C" s32 fn_800B5988(void *arg0);
 
@@ -3987,47 +3987,41 @@ extern "C" s32 fn_800B94D4(void *object, s32 value) {
     return 0;
 }
 
+#pragma push
+#pragma opt_propagation off
 extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
-    register u8 *base = (u8 *)s_nandCurrentDir;
+    u8 *base = (u8 *)s_nandCurrentDir;
     u8 *entries;
-    u32 initCount;
     u32 i;
 
     if ((u32)strLenBytes(arg0) >= 0x4C)
         return -0x14;
     if (lbl_8055DD28 == 0) {
         vfMemset((const char *)(base + 0x40), 0, 0x1590);
-        volatile u32 *control = (volatile u32 *)(base + 0x15D0);
-        initCount = lbl_8055DD28 + 1;
-        *(volatile u32 *)&lbl_8055DD28 = initCount;
-        control[0] = 1;
+        u32 *control = (u32 *)(base + 0x15D0);
+        *(u32 *)(base + 0x15D0) = 1;
+        lbl_8055DD28++;
         control[1] = 1;
         control[2] = (u32)(base + 0x15DC);
-        typedef s32 (*InitFn)(void *, s32, s32);
-        unsigned long result = ((InitFn)pfkCreateSemaphore)((void *)control, 1, initCount);
-        sNandSlotLock = result;
-        if (result == 0)
+        sNandSlotLock = pfkCreateSemaphore(control);
+        if (sNandSlotLock == 0)
             return -0x15;
     }
 
     entries = base + 0x40;
-    i = 0;
-loop_6:
-    u8 *entry = entries + (u32)(u16)i * 0xF0;
-    if (strCmpBytes(entry + 4, (u8 *)arg0) == 0)
-        return 0;
-    if (*(s32 *)entry == 0) {
-        strCopyBytes((char *)(entry + 4), (char *)arg0);
-        *(s32 *)(entry + 0x54) = arg1;
-        goto block_11;
+    for (i = 0; i < 0x17; i++) {
+        u8 *entry = entries + (u32)(u16)i * 0xF0;
+        if (strCmpBytes(entry + 4, (u8 *)arg0) == 0)
+            return 0;
+        if (*(s32 *)entry == 0) {
+            strCopyBytes((char *)(entry + 4), (char *)arg0);
+            *(s32 *)(entry + 0x54) = arg1;
+            break;
+        }
     }
-    i++;
-    if (i < 0x17)
-        goto loop_6;
-block_11:
     return ((u16)i == 0x17) ? -0x16 : 0;
 }
-
+#pragma pop
 /* One entry of the prfile2 file-state table: 0x17 slots of 0xF0 bytes at
  * lbl_80405D58 (the table inside the prfile2 control block at s_nandCurrentDir,
  * which fn_800B94EC clears and puts its semaphore on).  Each slot holds one
@@ -13032,7 +13026,7 @@ extern "C" s32 VFiPFMountVolume(void *object);
 extern "C" s32 vfPollVolumeStatus(void *volume, s32 arg);
 
 #pragma dont_inline reset
-extern "C" s32 fn_800A5800(void *arg0, s32 arg1);
+extern "C" s32 sendDeviceCommand(void *arg0, s32 arg1);
 
 
 extern "C" s32 fn_800A71A0(s32 *);
