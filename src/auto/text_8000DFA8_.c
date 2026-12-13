@@ -250,7 +250,7 @@ void loadInterludeBannerResources(const char *artName, const char *fontName, s32
 }
 
 /* Free the interlude banner resources (art set and two font objects) loaded by loadInterludeBannerResources. */
-void releaseInterludeBannerResources(void) {
+/* Free the interlude banner resources (art set and two font references) loaded by loadInterludeBannerResources. */ void releaseInterludeBannerResources(void) {
     if (gInterludeArtFile != 0) {
         releaseArtSet(gInterludeArtFile);
         gInterludeArtFile = 0;
