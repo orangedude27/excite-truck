@@ -2256,7 +2256,7 @@ extern "C" void *destroyStyledTextWidget(void *widget, s32 shouldDelete) {
 #undef uiStyleRelease
 
 #pragma dont_inline reset
-extern "C" void fn_8021B944(void *arg0) {
+extern "C" void drawWidgetTextInLocalContext(void *arg0) {
     /* If this object has a local UI transform, push it onto the draw-context stack, draw, then restore. */
     u8 localContext[0x40];
     if (*(void **)((u8 *)arg0 + 0x370) != 0) {
