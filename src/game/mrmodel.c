@@ -164,7 +164,7 @@ void MRModel_LinkDisplayEntry(void *a, void *b, int x, int y, signed char z) {
 
 #pragma scheduling on
 /* qsort comparator for model display entries: sort by detail level (short at +6), breaking ties by case-insensitive texture name. */
-int mrModelCompareDisplayEntries(void **leftEntryPtr, void **__restrict rightEntryPtr) {
+/* qsort comparator: order display entries by detail level (short at +6), ties by case-insensitive texture name. */ int mrModelCompareDisplayEntries(void **leftEntryPtr, void **__restrict rightEntryPtr) {
     void *rightEntry = *rightEntryPtr;
     void *leftEntry = *leftEntryPtr;
     short rightDetail = *(short *)((char *)rightEntry + 6);
