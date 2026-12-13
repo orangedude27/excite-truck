@@ -167,13 +167,13 @@ void *getEventContestEntry(int eventId, int contestIndex) {
 #pragma scheduling on
 extern void *getContestSlotEntry();
 extern char *getEveRecord(int);
-extern const char *fn_80007FF0(int);
+extern const char *getRaceEventDisplayName(int);
 extern int fn_80012938(float);
 extern volatile float lbl_80560358;
 /* Look up the display name for the current contest record's event type
  * (field +0x8); the lookup logs a message for unknown IDs. */
 void getCurrentEventName(void) {
-    fn_80007FF0(*(int *)((char *)getContestSlotEntry() + 8));
+    getRaceEventDisplayName(*(int *)((char *)getContestSlotEntry() + 8));
 }
 
 #define kClassifyThreshold lbl_80560358
@@ -470,7 +470,7 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
         {
           Abend_Panic(base + 0x388, obj + 0x28, contestEntryCount + 1);
         }
-        sprintf(buf10, lbl_80558B48, obj + 0x28, fn_80007FF0(*((int *) (entry + 8))));
+        sprintf(buf10, lbl_80558B48, obj + 0x28, getRaceEventDisplayName(*((int *) (entry + 8))));
         *((int *) (entry + 0xC)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B24, 0);
         *((int *) (entry + 0x10)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, base + 0x25C, 8);
         if ((*((int *) (entry + 0x10))) > 8)

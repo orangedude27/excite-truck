@@ -422,7 +422,7 @@ struct EventRecord {
 struct ContestEntry {
     s32 index;    /* +0x00: its index in the table */
     s32 eventId;  /* +0x04: the event the contest belongs to */
-    s32 type;     /* +0x08: contest type word; fn_80007FF0 turns it into a name */
+    s32 type;     /* +0x08: contest type word; getRaceEventDisplayName turns it into a name */
     s32 unk_0C[5];
     void *table;  /* +0x20: the contest's parameter table object */
     s32 inUse;    /* +0x24: the entry holds a contest */
@@ -493,7 +493,7 @@ void fn_8023C210(Dst8023C210 *dst, Src8023C210 *src) {
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
 void fn_8023C268(void) {}
 #pragma cplusplus on
-extern "C" s32 fn_80007FF0(s32);
+extern "C" s32 getRaceEventDisplayName(s32);
 extern "C" s32 fn_80137C7C(s32, s32);
 extern "C" u32 lbl_8055BB34;
 extern const char lbl_8034137C[]; /* "GameDoEve: eve [%s] contest [%s] at %s" */
@@ -523,7 +523,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
 
     event = (struct EventRecord *)getEveRecord(eventId);
     contest = (struct ContestEntry *)getEventContestEntry(eventId, contestIdx);
-    typeName = (const char *)fn_80007FF0(contest->type);
+    typeName = (const char *)getRaceEventDisplayName(contest->type);
     contestName = ((struct ParamTable *)contest->table)->getName((const char *)&contest_name_key, typeName);
     Abend_Log(lbl_8034137C, event->name, contestName, event->track);
     players = player_count;

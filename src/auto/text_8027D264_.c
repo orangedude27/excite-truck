@@ -4,7 +4,7 @@
 extern void *lbl_8055C790;
 extern void findIndexWithinLimit(void *);
 extern void *getContestSlotEntry(int);
-extern void fn_80007FF0(int);
+extern void getRaceEventDisplayName(int);
 extern char lbl_80347DE8[];
 extern int getEventNameById(int);
 extern int lbl_8055C784;
@@ -315,7 +315,7 @@ extern "C" void fn_8027D7B8(const void *selection) {
 #pragma processor 750
 extern "C" void fn_8027D7E4(const void *arg0) {
     #define GetStateEntry getContestSlotEntry
-    #define LookupEventTypeName fn_80007FF0
+    #define LookupEventTypeName getRaceEventDisplayName
     /* Validate the event-type id stored at +8 of the per-slot state entry
      * selected by the id at arg0+0xC, by asking for its display name (logs if
      * unknown). */

@@ -83,7 +83,7 @@ extern char lbl_8032F760[];
 struct ContestEntry {
     /* 0x00 */ s32 index;    /* its index in the table */
     /* 0x04 */ s32 eventId;  /* the event the contest belongs to */
-    /* 0x08 */ s32 type;     /* contest type; fn_80007FF0 turns it into a name */
+    /* 0x08 */ s32 type;     /* contest type; getRaceEventDisplayName turns it into a name */
     /* 0x0C */ s32 unk_0C[5];
     /* 0x20 */ void *table;  /* the contest's parameter table object */
     /* 0x24 */ s32 inUse;    /* the entry holds a contest */
