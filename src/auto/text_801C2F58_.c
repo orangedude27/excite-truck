@@ -2234,7 +2234,7 @@ void applyWhoNotList(void) {
 #pragma small_data off
 #pragma pop
 /* Resets the debug menu text-input/filter state: clears menu flags, sets the idle menu action, empties the "who" and "who-not" name lists, and closes the text entry field. */
-void fn_801C7BA0(void) {
+void resetDebugMenuState(void) {
     void (*callback)(void) = menu_action_idle;
     lbl_8055E83D = 0;
     sInterludeMenuFlag = 0;
@@ -2303,7 +2303,7 @@ void fn_801C7C04(void) {
         break;
     }
     sprintf(base + 0x238, lbl_80336F88, *(f32 *)(base+0x6F8), sp[2], *(f32 *)obj);
-    fn_801C7BA0();
+    resetDebugMenuState();
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
 extern s32 lbl_8055E850;
@@ -2430,7 +2430,7 @@ extern s32 sInterludeIndex;
 extern char sInterludeWhoList[];
 extern char sInterludeWhoNotList[];
 extern char lbl_80336FDC[];
-extern void fn_801C7BA0(void);
+extern void resetDebugMenuState(void);
 void fn_801C819C(void) {
     /* Debug-menu callback: copy the debug reference position's x/z into the
      * AI-think interlude position, then enter debug menu mode. */
@@ -2475,7 +2475,7 @@ void clearInterludeState(void) {
     strcpy(sInterludeWhoList, STR_EMPTY);
     strcpy(sInterludeWhoNotList, STR_EMPTY);
     sInterludeIndex = 0;
-    fn_801C7BA0();
+    resetDebugMenuState();
 }
 #pragma scheduling on
 
@@ -2860,7 +2860,7 @@ void fn_801C855C(void)
   items[1].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x50)));
   items[2].name = (void *) (&lbl_8055AA80);
-  items[2].callback = (void *) fn_801C7BA0;
+  items[2].callback = (void *) resetDebugMenuState;
   items[2].id = 0x0;
   items[2].flags = 0x0;
   root = sDebugMenuTable;
@@ -2874,7 +2874,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xd0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2888,7 +2888,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xe0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2902,7 +2902,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xf0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2916,7 +2916,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x100)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2930,7 +2930,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x110)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2944,7 +2944,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x120)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2958,7 +2958,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x130)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -3090,7 +3090,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x140)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -3104,7 +3104,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x150)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -3118,7 +3118,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x160)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7BA0;
+  items[1].callback = (void *) resetDebugMenuState;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
