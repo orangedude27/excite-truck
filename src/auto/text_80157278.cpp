@@ -2609,7 +2609,7 @@ extern "C" s32 fn_8015ADA4(void) {
     return 10;
 }
 
-extern "C" void* fn_8015ADAC(void* arg0, s32 arg1) {
+extern "C" void* clearObjectFieldsAndFree(void* arg0, s32 arg1) {
     /* Clear the object's fields at +8/+C/+10 and, when requested, free it. */
     if (arg0 != 0) {
         if (arg0 != 0) {
