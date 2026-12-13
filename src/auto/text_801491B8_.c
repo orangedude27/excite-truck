@@ -3803,18 +3803,18 @@ void fn_80151914(void) {
 }
 
 /* Clears the indexed sub-object (at owner + index*0xC0 + 0x9E4) via advanceBetaraceOwner, and if the owner has the per-index flag table enabled at +0x8F4 clears that entry's byte (owner + index*0x1C + 0x8F8). The index is read from arg1 + 0x1EC. */
-void advanceBetaraceSlot(void *arg0, void *arg1) {
-    u32 index = *(u32*)((u8*)arg1 + 0x1EC);
-    u32 base = (u32)arg0 + index * 0xC0;
+/* Advance the indexed betarace sub-owner (owner + index*0xC0 + 0x9E4, index read from racer + 0x1EC) and clear that slot's flag byte (owner + index*0x1C + 0x8F8) when the owner's flag table at +0x8F4 is enabled. */ void advanceBetaraceSlot(void *owner, void *racer) {
+    u32 index = *(u32*)((u8*)racer + 0x1EC);
+    u32 base = (u32)owner + index * 0xC0;
     u32 address = base + 0x9E4;
-    volatile u32 *indexField = (volatile u32*)((u8*)arg1 + 0x1EC);
+    volatile u32 *indexField = (volatile u32*)((u8*)racer + 0x1EC);
     u32 clearIndex;
     if (address != 0) {
         advanceBetaraceOwner((void*)address);
     }
     clearIndex = *indexField;
-    if (*(u8*)((u8*)arg0 + 0x8F4) != 0) {
-        *(u8*)((u8*)arg0 + clearIndex * 0x1C + 0x8F8) = 0;
+    if (*(u8*)((u8*)owner + 0x8F4) != 0) {
+        *(u8*)((u8*)owner + clearIndex * 0x1C + 0x8F8) = 0;
     }
 }
 
