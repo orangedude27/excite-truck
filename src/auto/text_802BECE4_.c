@@ -872,6 +872,7 @@ extern void DrawList_beginMode2Draw(int, float *);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
 #pragma push
+#pragma scheduling gekko
 void fn_802BFE48(void *arg0, void *arg1, float arg2) {
     if (*(int *)((char *)arg0 + 0x18) != -2) {
         struct V { float x, y, z; int color; float u, v; } v[4];
@@ -909,6 +910,7 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
     }
 }
 #pragma pop
+#pragma scheduling 603
 void fn_802C0054(void *dst, const void *src) {
     /* Copy a 36-byte block (9 32-bit words) from src to dst. */
     struct Copy {
