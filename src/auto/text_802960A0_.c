@@ -401,23 +401,26 @@ int lerpScalar(unsigned int a, unsigned int b, float t) {
 
 #pragma push
 #pragma scheduling invalid_target
-void FlipBookFrame_initDefaults(void *arg0) {
-    /* Initialize a 0x30-byte record: zero it, then set default float/int fields. */
-    register float value68;
-    register float value64;
-    register float value60;
+/* Fill in a 0x30-byte FlipBook keyframe record with the defaults FlipBook_create
+ * starts from: zero the record, then duration 0.1, unit scale 1.0 in a[1]/a[3],
+ * "no color"/"no material" -1 ints at +0x14/+0x18, h 0.707214 and flags 10
+ * (lerp a[] and h/v[]). */
+void FlipBookFrame_initDefaults(void *frame) {
+    register float defaultH;
+    register float defaultDuration;
+    register float defaultUnit;
 
-    memset(arg0, 0, 0x30);
-    value60 = kDefaultFrameUnit;
-    value64 = kDefaultFrameDuration;
-    value68 = kDefaultFrameH;
-    *(float *)((char *)arg0 + 0x10) = value60;
-    *(float *)((char *)arg0 + 8) = value60;
-    *(float *)((char *)arg0 + 0) = value64;
-    *(float *)((char *)arg0 + 0x1C) = value68;
-    *(int *)((char *)arg0 + 0x18) = -1;
-    *(int *)((char *)arg0 + 0x2C) = 10;
-    *(int *)((char *)arg0 + 0x14) = -1;
+    memset(frame, 0, 0x30);
+    defaultUnit = kDefaultFrameUnit;
+    defaultDuration = kDefaultFrameDuration;
+    defaultH = kDefaultFrameH;
+    *(float *)((char *)frame + 0x10) = defaultUnit;
+    *(float *)((char *)frame + 8) = defaultUnit;
+    *(float *)((char *)frame + 0) = defaultDuration;
+    *(float *)((char *)frame + 0x1C) = defaultH;
+    *(int *)((char *)frame + 0x18) = -1;
+    *(int *)((char *)frame + 0x2C) = 10;
+    *(int *)((char *)frame + 0x14) = -1;
 }
 #pragma inline_depth(0)
 #pragma use_lmw_stmw off
