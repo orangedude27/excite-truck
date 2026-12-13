@@ -561,7 +561,7 @@ extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
 extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
-extern void fn_80129AEC(int), fn_8024CF60(void), fn_8024CFB4(void);
+extern void setActiveController(int), fn_8024CF60(void), fn_8024CFB4(void);
 extern void runCareerScreen(int), fn_80260954(int), launchHeadToHeadMode(void);
 extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
 extern void openMessageDialog(void *, void *), fn_80239F74(void);
@@ -682,7 +682,7 @@ s32 fn_80246AE8(void) {
         fn_80019708(); /* forget a quit/reset an action may have asked for */
         again = 1;
         do {
-            fn_80129AEC(0);
+            setActiveController(0);
             /* the attract menu's choice, from fn_80247C18's entry table */
             action = fn_80247C18();
             switch (action) {
@@ -716,7 +716,7 @@ s32 fn_80246AE8(void) {
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
                 setIdentSlotName(getIdentName(0), 0); setBaseEntryCount(1);
                 priorSlot = getCurrentIdentSlot(); initLeagueEntry(getInputNibble(), priorSlot);
-                fn_80129AEC(getInputNibble()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
+                setActiveController(getInputNibble()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;
             case 11: fn_8025C054(); break;
             case 12: fn_800196FC(); break;   /* ask for a quit/reset */

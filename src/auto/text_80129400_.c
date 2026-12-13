@@ -311,7 +311,7 @@ void* getActiveControllerIndex(void) {
     return gActiveController;
 }
 /* Set the active/focused controller index held in gActiveController (-1 means none). */
-void fn_80129AEC(void *controllerIndex) {
+void setActiveController(void *controllerIndex) {
     gActiveController = controllerIndex;
 }
 

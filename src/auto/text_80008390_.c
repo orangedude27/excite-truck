@@ -58,7 +58,7 @@ extern s32 getRecordEntryCount(void);
 extern void fn_801CEFD4(s32);
 extern void getPlayerEntryCount(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
-extern void fn_80129AEC(void);
+extern void setActiveController(void);
 extern void *getPlayerConfigLong(s32);
 extern void *createSaveObject(void *);
 extern s32 KERNEL_GetTimeMs(void);
@@ -805,7 +805,7 @@ void fn_80009534(void) {
     fn_801CEFD4(0);
     getPlayerEntryCount();
     __AXGetStackHead_80137CFC(0);
-    fn_80129AEC();
+    setActiveController();
     p14 = getPlayerConfigLong(0);
     gReplayOverlay = createSaveObject(p24 + 0x258);
     var15 = 1;

@@ -731,7 +731,7 @@ extern int fn_8000D764(void);
 extern int isTipsOverlayShown(void);
 extern int fn_80161C70(void);
 extern void fn_8000D048(void *, void *, int);
-extern void fn_80129AEC(int);
+extern void setActiveController(int);
 extern void updateAllPadStates(void);
 extern int fn_801769A8(void);
 extern int isInputPending(void);
@@ -785,7 +785,7 @@ void GameLoop_handleHomeAndKeys(void) {
         }
     }
 
-    fn_80129AEC(-1);
+    setActiveController(-1);
     updateAllPadStates();
     if ((fn_801769A8() & 0x4000) == 0) {
         pollPlayerInputEvents();

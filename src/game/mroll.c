@@ -102,7 +102,7 @@ void *MRollMenuItem_constructor(void *, int *, void *);
 void MRollMenuItem_addEntry(void *, s32);
 void fn_802E317C(char *, s32);
 void fn_802409A4(void *, s32);
-void fn_80129AEC(s32);
+void setActiveController(s32);
 s32 runDescriptorUiFlow(void *, s32, s32, s32);
 s32 getInputNibble(void);
 void fn_8023D4B8(void);
@@ -396,7 +396,7 @@ focus1_done:
         dialog.w[0] = (s32)title;
         ret = 1;
         dialog.w[1] = (s32)entries;
-        fn_80129AEC(-1);
+        setActiveController(-1);
         running = 1;
         while (running) {
             s32 res = runDescriptorUiFlow(&dialog, -0x3E7, -0x3E7, 1);
@@ -418,7 +418,7 @@ focus1_done:
                 break;
             }
         }
-        fn_80129AEC(0);
+        setActiveController(0);
         freeCarClassObjects();
         fn_80018B24();
         return ret;

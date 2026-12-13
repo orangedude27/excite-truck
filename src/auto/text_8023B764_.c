@@ -143,7 +143,7 @@ extern s32 fn_80204024(void);
 extern void fn_8012BF28(void);
 extern void fn_801E952C(void *);
 extern void Abend_Log(const char *, ...);
-extern void fn_80129AEC(s32);
+extern void setActiveController(s32);
 extern s32 isSingleMovieMode(void);
 extern void retireSingleMovie(void);
 extern void playUiSingleMovie(void);
@@ -196,7 +196,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         MSingle_RunEventFrame(&frame.context, (void *)resultBuffer, resetFlag);
         MSingle_EndEventFrame((s32)&frame.context);
     } while (fn_80204024() != 0);
-    fn_80129AEC(0);
+    setActiveController(0);
     if (wasEventActive != 0)
         playUiSingleMovie();
 }

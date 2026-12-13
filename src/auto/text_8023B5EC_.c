@@ -32,7 +32,7 @@ extern void unloadModeResources(void);
 extern void fn_80012788(void);
 extern void runKioskDemoSelection(void);
 extern void fn_80012778(void);
-extern void fn_80129AEC(int);
+extern void setActiveController(int);
 extern void ClearKeyHistory(void);
 extern void fn_80127A24(void);
 extern void initPlayerGroupEventEntries(void);
@@ -69,7 +69,7 @@ void fn_8023B670(void) {
    run either the E3 demo or the regular demo depending on the build, and finally
    tear the mode down. */
 void runMenuLoopFrame(void) {
-    fn_80129AEC(0);
+    setActiveController(0);
     ClearKeyHistory();
     fn_80127A24();
     fn_8023B618();
