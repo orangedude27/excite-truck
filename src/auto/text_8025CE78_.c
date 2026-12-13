@@ -6,7 +6,7 @@ extern char lbl_80345718[];
 #define sSeqHeapVtable lbl_80345718 /* PSSystem::SeqHeap virtual table (global rename blocked: stale index) */
 extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
-extern int lbl_8055F3C4;
+extern int gRecordUiDescriptor;
 extern void fn_80128668(void *);
 extern void hideActiveWindowGroup(int);
 extern void *ArtSetGet(void *, void *, void *);
@@ -56,7 +56,7 @@ extern void selectBestRecordDisplay(void *, void *);
 #define sp40 low.f40
 #define desc low.fd
 #define DS(off) desc[(((off) - 0xB8) >> 2)]
-#define APPEND(v) { int *_d=(int*)(long)lbl_8055F3C4; int _i=_d[7]; _d[7]=_i+1; ((int*)_d[6])[_i]=(v); }
+#define APPEND(v) { int *_d=(int*)(long)gRecordUiDescriptor; int _i=_d[7]; _d[7]=_i+1; ((int*)_d[6])[_i]=(v); }
 #pragma use_lmw_stmw off
 void fn_8025CE78(void)
 {
@@ -208,7 +208,7 @@ void fn_8025CE78(void)
   sp34 = (int) (&sp40[0]);
   sp3C = 0x1E;
   sp38 = 0;
-  lbl_8055F3C4 = (int) ((long) (&sp1C));
+  gRecordUiDescriptor = (int) ((long) (&sp1C));
   ((void (*)(void *, int, int, void *, void *, int, void *)) selectBestRecordDisplay)(buf0, 0x40901, 0x1E, &sp40[0], &lbl_803456B8, 0, lbl_8055F2E4);
   if ((*((int *) (buf0 + 0x408))) != 0)
   {
@@ -467,7 +467,7 @@ void fn_8025CE78(void)
     unloadModeResources();
     loadModeResourcesThunk(heapType);
   }
-  lbl_8055F3C4 = 0;
+  gRecordUiDescriptor = 0;
   sp34 = 0;
   sp38 = 0;
   sp3C = 0;
@@ -511,7 +511,7 @@ void *destroyRecordDisplay(void *self, int shouldDelete)
   {
     int zero = 0;
     basePtr = (char *) self;
-    lbl_8055F3C4 = 0;
+    gRecordUiDescriptor = 0;
     if (((basePtr + 0x18) != 0) && ((((char *) self) + 0x18) != 0))
     {
       offset = 0x18;
