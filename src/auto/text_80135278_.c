@@ -656,7 +656,7 @@ void fn_80135EA8(void *entry, s32 baseCount, s32 extraCount) {
 
 #pragma scheduling invalid_target
 /* Applies a resource to the follower; on success (res == 1) resets progress/counter fields and, if a path table is set, loads the initial step count from the resource (+0x18 >> 16). */
-s32 fn_80135EF0(void *arg0, s32 resourceId) {
+s32 applyPathFollowerResource(void *arg0, s32 resourceId) {
     Unk_80135278 *follower = (Unk_80135278 *)arg0;
     s32 res = setPathFollowerResource(follower, resourceId);
     if (res == 1) {
