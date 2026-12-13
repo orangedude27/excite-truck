@@ -399,10 +399,12 @@ Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
 }
 
 void Material::Init() {
+    // Default TEV colors: black in reg 0, white in regs 1-2.
     SetTevColor(TEVCOLOR_REG0, DefaultBlackColor);
     SetDefaultWhiteColor(&mTevCols[TEVCOLOR_REG1]);
     SetDefaultWhiteColor(&mTevCols[TEVCOLOR_REG2]);
 
+    // Reset both GX memory bit allocators.
     InitBitGXNums(&mGXMemCap);
     InitBitGXNums(&mGXMemNum);
 
