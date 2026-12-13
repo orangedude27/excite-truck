@@ -1456,7 +1456,7 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
     *(f32 *)((u8 *)outMatrix + 0x20) = cosine;
 }
 extern f32 lbl_805603F8,lbl_805603FC,lbl_80560408,lbl_8056040C,lbl_80560410,lbl_80560414;
-extern void fn_801478E0(void*,void*,s32,s32);
+extern void hudDrawWidgetWithArtSet(void*,void*,s32,s32);
 extern void drawScreenSpaceLines(s32,s32,s32,f32,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 extern void gameToScreenPosition(f32*,f32*,s32,f32,f32);
 #pragma push
@@ -1488,7 +1488,7 @@ extern "C" void fn_80015F30(void* arg0) {
  void* obj;
  struct Desc* desc;
  if(value>0.66f && positive) flag=1;
- fn_801478E0(*(void**)((u8*)arg0+0x50),base+0x228,*(s32*)((u8*)arg0+0x40),3);
+ hudDrawWidgetWithArtSet(*(void**)((u8*)arg0+0x50),base+0x228,*(s32*)((u8*)arg0+0x40),3);
  obj=*(void**)((u8*)arg0+0x50);
  desc=((Obj*)obj)->find(base+0x234);
  if(desc) {
@@ -1510,7 +1510,7 @@ extern "C" void fn_80015F30(void* arg0) {
    ((void(*)(f32,f32,f32,f32,s32,s32,s32,f32,f32,f32,f32,f32,f32))drawScreenSpaceLines)(desc->x,desc->y,desc->w,desc->h,desc->g,rounded,*(s32*)((u8*)arg0+0x44),low,scale,0.0f,0.0f,0.5859375f,0.5859375f);
   }
  }
- fn_801478E0(*(void**)((u8*)arg0+0x50),base+0x240,*(s32*)((u8*)arg0+0x40),0);
+ hudDrawWidgetWithArtSet(*(void**)((u8*)arg0+0x50),base+0x240,*(s32*)((u8*)arg0+0x40),0);
  obj=*(void**)((u8*)arg0+0x50);
  desc=((Obj*)obj)->find(base+0x24c);
  if(desc) {

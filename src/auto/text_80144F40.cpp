@@ -1983,7 +1983,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_801478E0(void *widget, s32 unused, s32 resource, s32 flags) {
+extern "C" void hudDrawWidgetWithArtSet(void *widget, s32 unused, s32 resource, s32 flags) {
     /* Look up a text entry via the widget's vtable (slot 3); if found and a resource is provided, draw it with drawArtEntry. */
     class V {
     public:
