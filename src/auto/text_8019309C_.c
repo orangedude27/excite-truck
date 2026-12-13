@@ -1241,7 +1241,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
 #pragma scheduling invalid_target
 /* Linearly interpolate between 3D points a and b by t, writing result to out. 
    X/Y are copied through a volatile double pair to preserve the original store/load pattern. */
-void lerpAIDriverPoint(void *unused, float *out, float *a, float *b, float t) {
+/* Lerp between driver target points a and b by t into out (x/y via a double round-trip, then z). */ void lerpAIDriverPoint(void *unused, float *out, float *a, float *b, float t) {
     volatile double xyPair;
     float xyTemp[2];
     float deltaY = b[1] - a[1];
