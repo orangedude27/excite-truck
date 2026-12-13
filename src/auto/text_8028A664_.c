@@ -1443,15 +1443,15 @@ extern char shardTexName[];
 extern f64 shardScaleLogBase;
 extern void shardNoOpConstructor(void);
 /* Destroys an owned effect object: releases its texture handle at +0xC, frees its owned buffer stored at +0 (allocated with a 0x10-byte header, so freed at pointer-0x10), and deletes the object itself when shouldDelete > 0. */
-void *destroyEffectObject(void *object, s32 shouldDelete) {
+/* Destroying-destructor for an effect object: release its texture ref, free its owned buffer, and optionally delete the object */ void *destroyEffectObject(void *self, s32 shouldDelete) {
     s32 ownedBuffer;
-    if (object != 0) {
-        releaseTextureRef(((s32 *)object)[3]);
-        ownedBuffer = *(s32 *)object;
+    if (self != 0) {
+        releaseTextureRef(((s32 *)self)[3]);
+        ownedBuffer = *(s32 *)self;
         if (ownedBuffer != 0) freeNewArrayBlock(ownedBuffer - 0x10);
-        if (shouldDelete > 0) ((s32 (*)(void *))fn_80128668)(object);
+        if (shouldDelete > 0) ((s32 (*)(void *))fn_80128668)(self);
     }
-    return object;
+    return self;
 }
 
 /* Drop every live glass shard: zero the shard list's entry count (+0x04) so the next
