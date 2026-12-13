@@ -1826,13 +1826,13 @@ void advancePoolDrones(void* table, void* pool, float dt) {
 }
 
 #pragma dont_inline on
-void drawDroneGroup(void* arg0, void* arg1) {
+/* Draw every in-use drone in a group: object pointers at +0x30 (stride 4), count at +0x54. */ void drawDroneGroup(void* unused, void* group) {
     /* Call drawDroneObject for each in-use entry's object pointer (entries at +0x30, stride 4, count at +0x54). */
     void* entry;
     int i;
     i = 0;
-    entry = arg1;
-    while (i < *(int*)((char*)arg1 + 0x54)) {
+    entry = group;
+    while (i < *(int*)((char*)group + 0x54)) {
         drawDroneObject(*(void**)((char*)entry + 0x30));
         entry = (char*)entry + 4;
         i++;
