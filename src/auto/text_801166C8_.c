@@ -3736,7 +3736,8 @@ void fn_8011BC48(void *block) {
 }
 
 s32 unlinkTickNode(void *list, void *node) {
-    /* Remove a node from a singly-linked list rooted at offset 0x30; return 1 if removed. */
+    /* Remove a node from a Bink tick's singly-linked listener list (head at list+0x30, next at node+0);
+     * returns 1 if the node was found and removed, 0 otherwise. */
     void *current;
     void *next;
 
