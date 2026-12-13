@@ -612,7 +612,7 @@ s32 fn_801B3DC0(void* owner, u32 object, u32 key) {
     return found;
 }
 
-extern void* fn_801B4570(void*, u32);
+extern void* pickCollisionRow(void*, u32);
 extern f32 lbl_8056264C;
 #pragma push
 #pragma processor 750
@@ -631,19 +631,18 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
     };
     s32 first = *(s32 *)((u8 *)arg2 + 0x20);
     u32 packed;
-    void *row;
+    s32 index;
     s32 selectedKey;
-    void *selected;
     void *item;
     Item *object;
     f32 z;
     f32 y;
     f32 x;
     f32 zero;
-    f32 product;
     f32 maximum;
-    s32 index;
+    f32 product;
     volatile f32 unused[3];
+    Row801B4570 *selected;
 
     if (first < 0 || arg4 < 0) {
         packed = 0xFFFFFFFF;
@@ -652,32 +651,31 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
     } else {
         packed = ((u32)arg4 << 16) | ((u32)first & 0xFFFF);
     }
-    selected = fn_801B4570(arg0, packed);
-    selectedKey = *(s32 *)selected;
+    selected = (Row801B4570 *)pickCollisionRow(arg0, packed);
     index = *(s32 *)((u8 *)arg0 + 0x5BC);
-    row = (u8 *)arg0 + index * 0x2C;
-    item = *(void **)((u8 *)row + 0x318);
+    item = *(void **)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x318);
+    selectedKey = selected->key;
     object = *(Item **)((u8 *)item + 0xC);
     if (object->getMode() != 3)
         object->reset();
     if (object->compare(selectedKey) != 0) {
-        *(volatile void **)((u8 *)row + 0x31C) = arg2;
+        *(volatile void **)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x31C) = arg2;
         maximum = lbl_8056264C;
-        *(volatile s32 *)((u8 *)row + 0x320) = arg3;
-        *(volatile f32 *)((u8 *)row + 0x324) = sCurrentGameTime;
-        product = farg0 * *(f32 *)((u8 *)selected + 4);
-        maximum = (product < maximum) ? product : maximum;
+        *(volatile s32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x320) = arg3;
+        *(volatile f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x324) = sCurrentGameTime;
+        product = farg0 * selected->value;
+        maximum = (maximum < product) ? maximum : product;
         zero = lbl_80562624;
         x = *(f32 *)arg1;
-        *(volatile f32 *)((u8 *)row + 0x30C) = zero;
+        *(volatile f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x30C) = zero;
         y = *(f32 *)((u8 *)arg1 + 4);
-        *(volatile f32 *)((u8 *)row + 0x310) = zero;
+        *(volatile f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x310) = zero;
         z = *(f32 *)((u8 *)arg1 + 8);
-        *(volatile f32 *)((u8 *)row + 0x314) = zero;
-        *(f32 *)((u8 *)row + 0x300) = x;
-        *(f32 *)((u8 *)row + 0x304) = y;
-        *(f32 *)((u8 *)row + 0x308) = z;
-        item = *(void **)((u8 *)row + 0x318);
+        *(volatile f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x314) = zero;
+        *(f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x300) = x;
+        *(f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x304) = y;
+        *(f32 *)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x308) = z;
+        item = *(void **)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x318);
         unused[0] = zero;
         unused[1] = zero;
         unused[2] = zero;
@@ -686,7 +684,7 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
                 *((u8 *)item + 0x4D) = 1;
                 *(f32 *)((u8 *)item + 8) = maximum;
             }
-            item = *(void **)((u8 *)row + 0x318);
+            item = *(void **)((u8 *)((u8 *)arg0 + index * 0x2C) + 0x318);
             *((u8 *)item + 0x49) = 1;
             *((u8 *)item + 0x4B) = 0;
             *((u8 *)item + 0x4A) = 0;
@@ -872,7 +870,7 @@ void *fn_801B4528(void *tree, u32 *node, u32 key) {
  * walk through the pair's rows.  With no node for the key the object's own
  * header cursor is used.  fn_801B3E24 scales the collision sound by the
  * returned row's value. */
-void* fn_801B4570(void* collide, u32 key) {
+void* pickCollisionRow(void* collide, u32 key) {
     Cursor801B4570 *cursor;
     void *found;
     Row801B4570 *rows;
