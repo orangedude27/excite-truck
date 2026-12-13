@@ -1398,7 +1398,7 @@ int fn_802C0CA8(void) {
 }
 
 /* Destructor-like cleanup: installs lbl_8034AE20 vtable, releases the ref-counted/owned handle at offset +4 when valid, and optionally frees the object. */
-void *fn_802C0CB0(void *object, int shouldDelete) {
+void *destroyTextureRefObject(void *object, int shouldDelete) {
     int ownedHandle;
 #define VTable_8034AE20 lbl_8034AE20
 #define ReleaseHandle releaseTextureRef
