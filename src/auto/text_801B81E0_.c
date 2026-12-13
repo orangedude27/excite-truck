@@ -299,7 +299,7 @@ extern "C" void updateArenaEventMode(void) {
     extern void advanceContestSubTask(void);
     extern float modeTimer;
     extern float zeroF32;
-    extern float lbl_80562748;
+    extern float frameTimeStep;
     struct Dummy {
         virtual void d0();
         virtual void d1();
@@ -315,7 +315,7 @@ extern "C" void updateArenaEventMode(void) {
     ((Dummy *)gArenaMaster)->d1();
     advanceContestSubTask();
     if (((Dummy *)gArenaMaster)->d7() != 0)
-        modeTimer += lbl_80562748;
+        modeTimer += frameTimeStep;
     else
         modeTimer = zeroF32;
 }
