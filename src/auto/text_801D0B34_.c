@@ -50,7 +50,7 @@ void fn_801D0BF4(void) {
 #pragma scheduling invalid_target
 /* Look up the global entry registry for an entry whose (first, second) key pair
    matches, returning its value, or 0 if no entry matches. */
-int findEntryValue(int first, int second) {
+/* Look up sEntryTable for an entry whose (first, second) key pair matches; return its value, or 0 if none. */ int findEntryValue(int first, int second) {
     struct Entry *entry = sEntryTable;
     int count = sEntryCount;
     int i;
