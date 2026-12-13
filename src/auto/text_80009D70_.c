@@ -56,7 +56,7 @@ extern void releaseResourceSet(void*);
 extern void fn_801DCDA0(void);
 extern void shutdownGround(void);
 extern u8 hasResourceVariant;
-extern u8 lbl_8055D3B5;
+extern u8 hasWeatherVariant;
 extern char lbl_8034F4C8[];
 extern void WaitForNamedResource(void*);
 extern void unloadStreamBank(s32);
@@ -394,14 +394,14 @@ u32 fn_8000AC38(void) {
 
 // Enters a track: queues the track effect sets whose names loadTrackResources built in
 // the block at lbl_8034F4C8 (+0x18 always, +0x58 while hasResourceVariant, +0x98 while
-// lbl_8055D3B5); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
+// hasWeatherVariant); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
 void fn_8000A7A8(void) {
     char* base = (char*)&lbl_8034F4C8;
     if (hasResourceVariant != 0) {
         queueResourceSetTocLoad(base + 0x58);
     }
     queueResourceSetTocLoad(base + 0x18);
-    if (lbl_8055D3B5 != 0) {
+    if (hasWeatherVariant != 0) {
         queueResourceSetTocLoad(base + 0x98);
     }
     fn_801DCDA0();
@@ -417,7 +417,7 @@ void fn_8000A808(void) {
         char unused_00[0x18];
         char trackName[0x40];    /* 0x18 "%s.trk" of the track name */
         char resourceName[0x40]; /* 0x58 "%s_%s.trk", set while hasResourceVariant */
-        char weatherName[0x40];  /* 0x98 "%s_%s.trk", set while lbl_8055D3B5 */
+        char weatherName[0x40];  /* 0x98 "%s_%s.trk", set while hasWeatherVariant */
     } TrackEffectNames;
     TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
 
@@ -426,13 +426,13 @@ void fn_8000A808(void) {
     if (hasResourceVariant != 0) {
         releaseResourceSet(names->resourceName);
     }
-    if (lbl_8055D3B5 != 0) {
+    if (hasWeatherVariant != 0) {
         releaseResourceSet(names->weatherName);
     }
 }
 
 void fn_8000A868(void) {
-    /* Wait until the track effect sets whose names are stored in lbl_8034F4C8 (+0x18 always, +0x58 when hasResourceVariant, +0x98 when lbl_8055D3B5) have finished loading. */
+    /* Wait until the track effect sets whose names are stored in lbl_8034F4C8 (+0x18 always, +0x58 when hasResourceVariant, +0x98 when hasWeatherVariant) have finished loading. */
     typedef struct TrackEffectNames {
         char unused_00[0x18];
         char trackName[0x40];    /* 0x18 */
@@ -445,7 +445,7 @@ void fn_8000A868(void) {
     if (hasResourceVariant != 0) {
         WaitForNamedResource(names->resourceName);
     }
-    if (lbl_8055D3B5 != 0) {
+    if (hasWeatherVariant != 0) {
         WaitForNamedResource(names->weatherName);
     }
 }
@@ -509,7 +509,7 @@ void loadTrackResources(void* track)
 #pragma cplusplus reset
     compareResult = stricmp(weatherName, (const char*)&sWeatherNone);
     differs = (u32)(-compareResult | compareResult) >> 31;
-    lbl_8055D3B5 = (u8)differs;
+    hasWeatherVariant = (u8)differs;
     if (differs != 0) {
         ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x98, 0x40, db + 0x4C, track, (s32)weatherName);
     } else {
@@ -531,7 +531,7 @@ void teardownTrackResources(void* arg0) {
     shutdownRoadSounds();
     sTrackRoot = 0;
     hasResourceVariant = 0;
-    lbl_8055D3B5 = 0;
+    hasWeatherVariant = 0;
     base[0x18] = 0;
     base[0x98] = 0;
     base[0x58] = 0;
