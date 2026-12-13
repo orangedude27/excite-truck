@@ -7445,13 +7445,13 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
     return self;
 }
 
-extern "C" void watchWidgetId(void *arg0) {
+/* Register the widget's tracked id (+0x254) in its owner's sorted table, save it as a watched old-data record, and kick the widget's change notify. */ extern "C" void watchWidgetId(void *widget) {
     /* Register the widget's notify slot (key 0x254) in its table and save its previous 4-byte value
        as a "WidgetNotify::old_data" record (tag 0) so the change can be observed/notified. */
-    void *result = (void *)insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x254), arg0);
-    *(void **)((u8 *)arg0 + 0x258) = result;
-    addWidgetNotifyData(arg0, 0, result, 4);
-    ((Dummy2455C *)arg0)->d27(0, 0);
+    void *tracker = (void *)insertSortedPair(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x254), widget);
+    *(void **)((u8 *)widget + 0x258) = tracker;
+    addWidgetNotifyData(widget, 0, tracker, 4);
+    ((Dummy2455C *)widget)->d27(0, 0);
 }
 
 extern "C" double sin(double);
