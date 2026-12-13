@@ -219,7 +219,7 @@ void fn_802B0914(void) {
     fn_802B0710();
 }
 #pragma scheduling on
-extern void *fn_802B0AC0(void *, int);
+extern void *destroyMaterialRow(void *, int);
 __declspec(section ".data") extern void *gMaterialEntryList;
 #pragma use_lmw_stmw off
 #pragma dont_inline on
@@ -276,7 +276,7 @@ void clearEntryList(void) {
                 }
             }
             if ((char *)entry + 0xc != 0) {
-                __array_delete((char *)entry + 0x18, fn_802B0AC0, 0x80, 6);
+                __array_delete((char *)entry + 0x18, destroyMaterialRow, 0x80, 6);
                 if ((char *)entry + 0xc != 0) {
                     *(int *)((char *)entry + 0xc) = 0;
                     *(int *)((char *)entry + 0x10) = 0;
@@ -291,7 +291,7 @@ void clearEntryList(void) {
 #pragma dont_inline reset
 
 #pragma opt_common_subs off
-void *fn_802B0AC0(void *object, int shouldDelete) {
+void *destroyMaterialRow(void *object, int shouldDelete) {
     /* Destructor helper: clear embedded fields at offsets +4, +8, +C, then optionally free the object. */
     if (object != 0) {
         if ((char *)object + 4 != 0) {
@@ -316,7 +316,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
             *(char **)(obj + 0xC) = obj + 0x18;
             *(int *)(obj + 0x14) = 6;
             *(int *)(obj + 0x10) = 0;
-            fn_8002F53C(obj + 0x18, (void *)fn_802B111C, (void *)fn_802B0AC0, 0x80, 6);
+            fn_8002F53C(obj + 0x18, (void *)fn_802B111C, (void *)destroyMaterialRow, 0x80, 6);
             *(int *)(obj + 0x318) = 0;
             *(int *)(obj + 0x320) = 0;
             *(int *)(obj + 0x31C) = 0;
