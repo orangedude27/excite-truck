@@ -162,7 +162,7 @@ extern "C" void boundedSprintf(void *, s32, const char *, s32);
 extern "C" void *createTerrainTrailHandler(void *);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *initDustTrailHandler(void *, DummyReceiver_802A3314 *);
-extern "C" void *fn_802A2EEC(void *, DummyReceiver_802A3314 *);
+extern "C" void *initTrailSmokeEffectGroup(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3314(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
@@ -410,7 +410,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     case 2:
         result = operatorNew(0x0C, nameStrings + 0x50);
         if (result != 0)
-            return fn_802A2EEC(result, (DummyReceiver_802A3314 *)terrainObj);
+            return initTrailSmokeEffectGroup(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 3:
         result = operatorNew(8, nameStrings + 0x68);
@@ -1149,7 +1149,7 @@ extern "C" void createLargeDustEffect(void *self, s32 value) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void *fn_802A2EEC(void *effectGroup, DummyReceiver_802A3314 *receiver) {
+extern "C" void *initTrailSmokeEffectGroup(void *effectGroup, DummyReceiver_802A3314 *receiver) {
     /* Initialize effect group vtable then create small/large trail smoke effects using receiver-provided resource. */
     *(void **)effectGroup = lbl_80349B50;
     s32 effectRes = receiver->v3(&s_textureKey);
@@ -2184,7 +2184,7 @@ extern "C" u32 fn_802A4A18(void) { return 1; }
 
 // getType() implementation for the type-2 terrain item handler (vtable lbl_80349B50):
 // returns its fixed type id, 2 (one of the ids 1-6 the createTerrainTrailHandler cache keys on;
-// id 2 selects the fn_802A2EEC handler).
+// id 2 selects the initTrailSmokeEffectGroup handler).
 extern "C" u8 fn_802A4A20(void) {
     return 2;
 }
