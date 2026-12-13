@@ -217,8 +217,8 @@ extern void resetAwardHandler(void);
 extern void fn_801CC470(void);
 extern void pushAward(int, int, int);
 #pragma scheduling invalid_target
-// fn_801CB5DC matches with invalid_target scheduling to preserve argument-copy order.
-void fn_801CB5DC(int arg0, int arg1, int arg2) {
+// pushAwardIfEnabled matches with invalid_target scheduling to preserve argument-copy order.
+void pushAwardIfEnabled(int arg0, int arg1, int arg2) {
     /* If not blocked and in state 0, forward (arg0, arg1, arg2) to pushAward. */
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {

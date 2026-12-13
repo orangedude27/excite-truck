@@ -560,7 +560,7 @@ extern int isChallengeTaskActive(void);
 extern int getVehicleSlotIndex(int);
 extern int getRecordPlayerCount(void);
 extern int isSceneActive(void);
-extern void fn_801CB5DC(int, int, int);
+extern void pushAwardIfEnabled(int, int, int);
 extern void pushAwardsRaceTimeIfEnabled(int, int, float);
 #pragma scheduling invalid_target
 /* Refresh the crush-mode results overlay and step the round's results
@@ -1267,7 +1267,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                             *(float *)(e + 0x18) = one;
                         }
                         if (*(unsigned char *)(e + 1) != 0) {
-                            fn_801CB5DC(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
+                            pushAwardIfEnabled(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
                                         getGradeRank(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
                             pushAwardsRaceTimeIfEnabled(i, 1, (float)*(int *)(e + 4));
                         }
@@ -1367,7 +1367,7 @@ extern "C" void fn_80173ACC(void *arg0) {
                         *(float *)(e + 0x18) = one;
                     }
                     if (*(unsigned char *)(e + 1) != 0) {
-                        fn_801CB5DC(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
+                        pushAwardIfEnabled(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
                                     getGradeRank(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
                         pushAwardsRaceTimeIfEnabled(i, 1, (float)*(int *)(e + 4));
                     }

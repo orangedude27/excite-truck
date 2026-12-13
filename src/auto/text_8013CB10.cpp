@@ -10,7 +10,7 @@ extern "C" void *memset(void *, s32, u32);
 extern "C" f32 fn_801B306C(void);
 extern "C" s32 isSceneActive(void);
 extern "C" s32 getVehicleSlotIndex(s32);
-extern "C" void fn_801CB5DC(s32, s32, s32);
+extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" f32 lbl_8056158C, lbl_80561590;
 extern "C" f32 s_floatEpsilon[];
@@ -3105,7 +3105,7 @@ extern "C" void fn_80141574(char *arg0) {
                         *(s32 *)(e + 0x114) = v;
                         s32 tot = *(s32 *)(e + 0x10C) + v;
                         *(s32 *)(e + 0x10C) = tot;
-                        fn_801CB5DC(i, tot, getGradeRank(tot));
+                        pushAwardIfEnabled(i, tot, getGradeRank(tot));
                         pushAwardsRaceTimeIfEnabled(i, 1, *(f32 *)(e + 0x108));
                         if (*(u8 *)(e + 0x118) != 0)
                             fn_80141C84(self, i);
