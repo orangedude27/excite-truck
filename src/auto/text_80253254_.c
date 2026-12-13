@@ -407,7 +407,7 @@ extern "C" void releaseUiCarObjectHandles(void *);
 extern "C" void resetUiCarObject(void *);
 #pragma dont_inline on
 /* If active, clear the object and release its resources/handles, then run teardown helpers. */
-extern "C" void destroyUiCarObject(void *object) {
+/* Deactivate a UI car object and release its models, wheel instances and resources, then reset it. */ extern "C" void destroyUiCarObject(void *object) {
     if (*(u8 *)object != 0) {
         *(u8 *)object = 0;
         MRModel_ReleaseModel(*(s32 *)((u8 *)object + 0x10));
