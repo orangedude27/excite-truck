@@ -2901,10 +2901,10 @@ extern "C" void releaseBoxCmdTable(void *slot) {
 }
 
 extern "C" void releaseItemList1(void *);
-extern "C" void releaseItemList1(void *arg0) {
+/* Release the list1 item table held at *slot: free its item block, clear the header, free the table and null the slot. */ extern "C" void releaseItemList1(void *slot) {
     /* Release the object stored at *arg0: free its resource handle, clear its
        header fields, free the object, and null the slot. */
-    void *object = *(void **)arg0;
+    void *object = *(void **)slot;
     if (object != NULL) {
         if (object != NULL) {
             freeNewArrayBlock(((s32 *)object)[3]);
@@ -2915,7 +2915,7 @@ extern "C" void releaseItemList1(void *arg0) {
             }
             fn_80128668(object);
         }
-        *(void **)arg0 = NULL;
+        *(void **)slot = NULL;
     }
 }
 
