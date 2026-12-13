@@ -1110,7 +1110,7 @@ extern int lerpPackedColor(int, int, float);
 extern void fn_802C8E70(void *, float *, float, float, float, float);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float lbl_80564E0C, lbl_80564E10, lbl_80564E14, lbl_80564E18;
-extern void fn_802DBE4C(float, float, float);
+extern void enableCpuLighting(float, float, float);
 extern float getGameTimeSeconds(int, int, int, int, int, int, int);
 extern int lbl_802FAC30[], lbl_802FAC50[];
 extern float lbl_8055CF74, lbl_80564DD8;
@@ -1298,7 +1298,7 @@ extern void fn_802C03F0(void *arg0)
   s[39] = s[93];
   s[7] = lbl_80564D90;
   s[11] = s[95];
-  fn_802DBE4C(s[93], s[95], lbl_80564D90);
+  enableCpuLighting(s[93], s[95], lbl_80564D90);
   for (i = 0; i < 8; i++)
   {
     ((int *) s)[64 + i] = lbl_802FAC30[i];

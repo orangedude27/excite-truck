@@ -29,7 +29,7 @@ extern s32 fn_802B0118(void *);
 extern s32 fn_802B0124(void *);
 extern s32 fn_802B0130(void *);
 extern float fn_801DCF48(int, float, float);
-extern void fn_802DBE4C(void);
+extern void enableCpuLighting(void);
 extern void fn_802BDD58(void);
 extern void fn_802DBECC(void);
 extern void fn_802B2D94(int);
@@ -1370,7 +1370,7 @@ void fn_802B0144(void) {
 void fn_802B016C(void) {
 #define matFieldData lbl_8055F974 /* active material set +0x4 */
 #define matCacheData lbl_8055F978 /* active material set +0x8 */
-#define BeginScene   fn_802DBE4C
+#define BeginScene   enableCpuLighting
 #define EndScene     fn_802DBECC
 
     BeginScene();
@@ -1393,7 +1393,7 @@ void fn_802B016C(void) {
 void drawFallbackScene(void) {
     long temp;
     long value;
-    fn_802DBE4C();
+    enableCpuLighting();
     value = *(unsigned long *)((char *)getSceneState() + 0x10);
     temp = 1;
     if ((value >> 1) & 1)
@@ -1413,7 +1413,7 @@ void drawFallbackScene(void) {
  * then restore GX state. */
 void fn_802B0218(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
-#define beginDebugDraw fn_802DBE4C
+#define beginDebugDraw enableCpuLighting
 #define drawDebugItems fn_802B2D94
 #define clearActiveLight fn_802B4E30
 #define endDebugDraw fn_802DBECC
@@ -1434,7 +1434,7 @@ void fn_802B0218(void) {
 #pragma dont_inline reset
 void fn_802B0254(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
-#define beginDebugDraw fn_802DBE4C
+#define beginDebugDraw enableCpuLighting
 #define drawEffectDebug fn_802BDD58
 #define endDebugDraw fn_802DBECC
     /* Debug overlay pass: when the debug-draw buffer is allocated, save GX state,

@@ -452,7 +452,7 @@ void fn_802DBDE8(int arg0, void *arg1) {
 
 #pragma push
 #pragma scheduling 603
-void fn_802DBE4C(void) {
+void enableCpuLighting(void) {
     gxApplyTransformRecord(0);
     drawFifoTriangles(0, 0, 0, 0);
     GXSetZMode(1, 3, 1);

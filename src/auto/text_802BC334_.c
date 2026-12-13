@@ -1160,7 +1160,7 @@ void fn_802BDD58(void) {
 extern int lbl_8055FAA8;
 extern int lbl_8055FAAC;
 extern float lbl_80564D4C;
-void fn_802DBE4C(void);
+void enableCpuLighting(void);
 int fn_8020403C(void);
 void fn_802C28C0(void);
 void DrawList_ResetAndBeginMode2(void);
@@ -1241,7 +1241,7 @@ struct TreeGroup {
 #pragma use_lmw_stmw off
 /* RealName: DrawTreeVolumeCpuLights (see the comment in the body). */
 /* Queue camera-facing CPU light sprites for tree-volume frame points within radius of the player, with alpha fading over the last 50 units. */ void DrawTreeVolumeCpuLights_802BDD8C(float radius) {
-#define BeginCpuLighting   fn_802DBE4C
+#define BeginCpuLighting   enableCpuLighting
 #define EndCpuLighting     fn_802DBECC
 #define isDebugDrawEnabled fn_8020403C
 #define GetSwlMapSlot      fn_802C28C0
