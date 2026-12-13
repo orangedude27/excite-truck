@@ -126,7 +126,7 @@ void* fn_802AE588(void* object, s32 shouldDelete) {
 }
 
 #pragma scheduling invalid_target
-void fn_802AE5E0(int arg0) {
+void allocWaveTableWorkspace(int arg0) {
     /* Build a bucket offset table and allocate a wave table buffer sized for it. */
     int *offsetPtr = &waveBucketOffsets[1];
     int totalSize = 0;
@@ -168,7 +168,7 @@ extern char s_fanInfoTaskName[];
 extern char lbl_8034A064[];
 /* Release the wave-table workspace buffer: pass releaseBufferPointer the address of the
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
- * fn_802AE5E0), so it frees the buffer and zeroes the slot.  Called from the
+ * allocWaveTableWorkspace), so it frees the buffer and zeroes the slot.  Called from the
  * subsystem shutdown sequence in runUIFallbackCleanup. */
 void releaseWaveTableWorkspace(void) { releaseBufferPointer(gWaveTableWorkspace); }
 
@@ -272,7 +272,7 @@ void fn_802AE7C0(void) {
 /* Default start-up of the world grid / water subsystems, used when the 'FRAG'
  * resource is missing (see loadEBResource).  It remembers whether the "swlmap.tex"
  * texture is in the archive (lbl_8055F980, read back by isSoftWaterMapPresent), builds the
- * grid pyramid's per-level offsets and allocates its buffer (fn_802AE5E0),
+ * grid pyramid's per-level offsets and allocates its buffer (allocWaveTableWorkspace),
  * starts the subsystems, then takes the "water_layer" handle from the game
  * config (gWaterLayerMode, -1 when there is none) and the "crystal_mode" flag
  * (lbl_8055F981).  Last it lays out lbl_804BE090[1..7]: the running sum of the
@@ -285,7 +285,7 @@ void fn_802AE7C0(void) {
     float start;
     int i;
     lbl_8055F980 = fn_8012C33C(lbl_8034A020); /* "swlmap.tex" present? */
-    fn_802AE5E0(0x400); /* grid pyramid over the 1024-unit world */
+    allocWaveTableWorkspace(0x400); /* grid pyramid over the 1024-unit world */
     fn_802BE7F8();
     fn_802B40F8();
     fn_802B0914();
