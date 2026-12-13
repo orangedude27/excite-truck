@@ -47,7 +47,7 @@ extern s32 menuVolumeHandle;
 
 void destroySoundObject(void*, u32);
 void fn_80128668(void*);
-s32 fn_8000CCB8(void);
+s32 findOpenPlayerIndex(void);
 void releaseMixerVolumeHandle(s32);
 
 // Externs for initPauseMenuUiResources
@@ -72,7 +72,7 @@ extern void resumeSoundManager(void);
 extern void Abend_Log(const char*, ...);
 extern void Sound_start(void);
 
-// Externs for fn_8000CCB8
+// Externs for findOpenPlayerIndex
 extern s32 fn_800075A0(s32);
 extern u32 __AXGetStackHead_80137CFC(s32);
 extern s32 RjoyIsPadConnected(void);
@@ -100,7 +100,7 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #define sAudioParamB menuFrameCallback
 #define sAudioParamC menuSelectedIndex
 #define sAudioSlot menuAudioSlot
-#define FindFreeAudioSlot fn_8000CCB8
+#define FindFreeAudioSlot findOpenPlayerIndex
     sAudioParamA = paramA;
     sAudioActiveFlag = 1;
     sAudioFlagB = 0;
@@ -238,7 +238,7 @@ void fn_8000D19C(void) {
     /* Update the cached audio slot while the audio flag is set; clear it if no slot is available. */
 #define sAudioFlagD audioFlagD
 #define sAudioSlot menuAudioSlot
-#define FindFreeAudioSlot fn_8000CCB8
+#define FindFreeAudioSlot findOpenPlayerIndex
     if (sAudioFlagD != 0) {
         sAudioSlot = FindFreeAudioSlot();
         if (sAudioSlot == -1) {
@@ -254,10 +254,9 @@ void fn_8000D19C(void) {
 __declspec(section ".sdata") extern const char lbl_80558A70[];
 __declspec(section ".sdata") extern const char lbl_80558A74[];
 __declspec(section ".sdata") extern char lbl_80558A7C[];
-#pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 extern "C" void fn_8000D1DC(void) {
@@ -269,9 +268,8 @@ extern "C" void fn_8000D1DC(void) {
     struct Info item;
     struct Update out;
     u8 alpha;
-    f32 temp_f0;
     f32 baseVal, scale, factor, selectedVal;
-    f32 temp_f1, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, temp_f7;
+    f32 temp_f0, temp_f1, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, temp_f7;
     s32 temp_r8;
     register s32 i, selected;
     register u8 *base = lbl_802FC058;
@@ -303,9 +301,7 @@ extern "C" void fn_8000D1DC(void) {
                 boundedSprintf(name1, 0x20, lbl_80558A74, i);
                 selected = (i == menuSelectedIndex);
                 obj = ((Dummy *)menuSaveObject)->get3(name1);
-                item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];
-                item.e = ((f32 *)obj)[4];
-                item.f = obj[5]; item.g = obj[6]; item.h = obj[7];
+                item = *(struct Info *)obj;
                 alpha = 0xFF;
                 selectedVal = factor;
                 if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
@@ -348,7 +344,6 @@ done:
     flushQueuedDrawing();
     DrawList_resetAlpha();
 }
-#pragma pop
 /* Handle menu/controller input: dispatch to the alternate handler when active, cycle/select the current slot for navigation keys, and run the confirm callback. */ extern "C" s32 handleMenuInput(s32 messageId) {
     /* Handle menu/controller input: dispatch to alternate handler when active,
        cycle/select the current slot for navigation keys, and run the confirm callback. */
@@ -413,7 +408,7 @@ s32 fn_8000D764(void) {
     if (audioActiveFlag != 0) {
         return -1;
     }
-    return fn_8000CCB8();
+    return findOpenPlayerIndex();
 }
 
 extern s32 isBootOption400Set(void);
@@ -597,7 +592,7 @@ DrawList_resetAlpha();
 }
 #pragma cplusplus reset
 /* Returns the index of the first active, unoccupied AX stack entry, or -1 if none is available. */
-s32 fn_8000CCB8(void) {
+s32 findOpenPlayerIndex(void) {
     s32 index = 0;
     goto compare;
 body:
