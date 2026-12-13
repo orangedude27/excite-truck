@@ -429,7 +429,7 @@ s32 fn_80134CD4(s32 arg0, s32 arg1) {
 /* Pick the AI-driver base amount consumed by fn_80134E34: the alternate value
  * when physics flag 0x800 is set, otherwise the normal value. Both floats are
  * computed in fn_8013477C when the driver is initialized. */
-f32 fn_80134D20(void) {
+f32 getAiBaseDistance(void) {
     extern f32 lbl_8055E0A0;
     extern f32 lbl_8055E0A4;
 #define AI_BASE_NORMAL lbl_8055E0A0
@@ -489,7 +489,7 @@ f32 getAiListLength(void) {
 }
 
 extern f32 getAiRateScale(void);
-extern f32 fn_80134D20(void);
+extern f32 getAiBaseDistance(void);
 extern f32 getAiListLength(void);
 #pragma dont_inline on
 extern void *aiCarCount;
@@ -511,7 +511,7 @@ f32 fn_80134E34(f32 value) {
         clampedValue = value;
     }
     rate = getAiRateScale();
-    return fn_80134D20() - clampedValue * rate;
+    return getAiBaseDistance() - clampedValue * rate;
 }
 #pragma scheduling on
 #pragma pop
