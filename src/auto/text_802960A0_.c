@@ -3,7 +3,7 @@
 
 
 extern float kDefaultFrameUnit;
-extern float lbl_80564564;
+extern float kDefaultFrameDuration;
 extern float lbl_80564568;
 extern float lbl_8056456C;
 extern void *gFlipBookList;
@@ -409,7 +409,7 @@ void FlipBookFrame_initDefaults(void *arg0) {
 
     memset(arg0, 0, 0x30);
     value60 = kDefaultFrameUnit;
-    value64 = lbl_80564564;
+    value64 = kDefaultFrameDuration;
     value68 = lbl_80564568;
     *(float *)((char *)arg0 + 0x10) = value60;
     *(float *)((char *)arg0 + 8) = value60;
