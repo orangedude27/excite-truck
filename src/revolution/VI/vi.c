@@ -291,7 +291,7 @@ static inline VITiming *getTiming(VITVMode mode)
 }
 
 /* VI shutdown callback: handle shutdown/power-off events, resetting VI state for reset transitions. */
-s32 viShutdownCallback(s32 final, s32 event)
+/* OSShutdown callback: for non-final events 1-3 reprograms the AVE encoder to signal mode 3, otherwise just acknowledges (unknown events return 0) */ s32 viShutdownCallback(s32 final, s32 event)
 {
     if (final == 0) {
         switch (event) {
