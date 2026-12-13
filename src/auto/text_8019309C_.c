@@ -2262,7 +2262,7 @@ void fn_801961F8(void) {
  * The car's current orbit speed factor -- the rubber-band multiplier the orbit
  * automation keeps per car (computeVehicleFactor; 1.0 while the automation is off, and
  * bounded by the value file's "max_sf") -- is folded into the driver's own
- * speed scalar at +0x28.  Once the game mode's timer (fn_801B841C steps it by
+ * speed scalar at +0x28.  Once the game mode's timer (updateArenaEventMode steps it by
  * one 1/60 s frame while the mode runs) has passed 4 s, the driver also forces
  * the drive word at +0x2D0 on: 0x1150 = 0x10 | 0x40 | 0x100 | 0x1000, the same
  * word computeAIDriverControls hands to the steering controller. */

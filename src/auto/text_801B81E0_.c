@@ -295,7 +295,7 @@ void fn_801B8418(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B841C(void) {
+extern "C" void updateArenaEventMode(void) {
     extern void fn_80161A18(void);
     extern float modeTimer;
     extern float zeroF32;

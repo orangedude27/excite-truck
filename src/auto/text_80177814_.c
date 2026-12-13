@@ -322,7 +322,7 @@ void fn_801EA1F0(void);
 int isReplayMode(void);
 void DispatchAlarmEvents(void);
 int fn_801C5B60(void);
-void fn_801B841C(void);
+void updateArenaEventMode(void);
 void fn_801C4CE8(void);
 void fn_801D47F8(void);
 void updateAIProximity(void);
@@ -419,7 +419,7 @@ void fn_80177F40(void)
     DispatchAlarmEvents();
     if (fn_801C5B60() == 0)
     {
-      fn_801B841C();
+      updateArenaEventMode();
     }
     fn_801C4CE8();
     fn_801D47F8();
