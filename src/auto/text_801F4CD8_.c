@@ -49,7 +49,7 @@ extern void *gNonUniformClothGroup;
 extern void *gUniformClothGroup;
 extern void *gUniformFabricDrawEntry;
 extern void *gNonUniformFabricDrawEntry;
-extern char lbl_8033ACE8[32];
+extern char gMeshTableNotFoundMsg[32];
 __declspec(section ".data") extern float s_floatEpsilon;
 extern void getWindVector(float *);
 extern void *operatorNew(int, void *);
@@ -131,7 +131,7 @@ void addManualFabricEntry(void *arg0, void *arg1) {
     void *temp_r3;
     temp_r3 = findParamObject();
     if (temp_r3 == 0) {
-        Abend_Panic(lbl_8033ACE8, arg0);
+        Abend_Panic(gMeshTableNotFoundMsg, arg0);
     }
     addManualFabric(gFabricGroup, temp_r3, arg1);
 }
