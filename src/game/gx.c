@@ -1285,7 +1285,7 @@ void gxSetFogColor(int red, int green, int blue)
     gGxFogState[0x1C] = 1;
 }
 /* Set up a float interpolation in the GX state block (start +8, step +0x10, per-step increment +0xC), active only when |delta| exceeds the jitter threshold. */
-void setupViewRangeInterpolation(float startValue, float endValue, float delta) {
+/* Set up the view-range float interpolation in the GX state block (start +0x08, per-step increment +0x0C, delta +0x10); interpolate only when |delta| exceeds the float-epsilon threshold, otherwise snap to the end value. */ void setupViewRangeInterpolation(float startValue, float endValue, float delta) {
     extern unsigned char gGxFogState[];
     extern char s_floatEpsilon[];
     float absDelta = (float)__fabs((double)delta);
