@@ -36,7 +36,7 @@ int *fn_802B320C(int *, int);
 int fn_802B2E08(int);
 int fn_802B3340(int);
 extern int gDebugObjectCount;
-extern int lbl_8055F9B0;
+extern int gDebugTriangleCount;
 extern float lbl_80564C00, lbl_80564C04, lbl_80564C08;
 typedef struct { float x, y, z; } ParticleVec3;
 extern float randFloatInRange(float, float);
@@ -153,7 +153,7 @@ extern "C" char fn_802B1E28(void)
   int i;
   s32 index;
   fn_802B8AE0(lbl_8034A288 + 0xC, &gDebugObjectCount);
-  fn_802B8AE0(lbl_8034A288 + 0x18, &lbl_8055F9B0);
+  fn_802B8AE0(lbl_8034A288 + 0x18, &gDebugTriangleCount);
   pool = (Pool *) operatorNew(0x14, lbl_8034A288 + 0x28);
   if (pool != 0)
   {
@@ -764,7 +764,7 @@ void fn_802B2D94(int *arg0) {
     int *container = arg0;
     int i;
     gDebugObjectCount = 0;
-    lbl_8055F9B0 = 0;
+    gDebugTriangleCount = 0;
     i = 0;
     goto check;
 loop:
@@ -1069,7 +1069,7 @@ int *fn_802B320C(int *, int);
 #pragma dont_inline reset
 int fn_802B2E08(int);
 extern int gDebugObjectCount;
-extern int lbl_8055F9B0;
+extern int gDebugTriangleCount;
 int fn_802B3340(int);
 #pragma dont_inline on
 #pragma dont_inline reset
