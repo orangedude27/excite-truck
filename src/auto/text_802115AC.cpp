@@ -19,7 +19,7 @@ extern "C" void stringListAppend(s32, const char *, s32);
 extern "C" void *uiCreateTable(void *, s32, s32, s32 *);
 extern "C" void UITable_WriteCell(s32, s32, s32, const char *, s32);
 extern "C" void *fn_8022DB50(void *, const char *, const char *, s32, s32);
-extern "C" void *fn_8022DCC4(void *, s32 *, s32, s32);
+extern "C" void *stringListInitNames(void *, s32 *, s32, s32);
 extern "C" s32 createSoundObject(const char *, s32);
 extern u8 lbl_8033CAE8[];
 extern "C" unsigned char gUiSoundGroups[];
@@ -382,7 +382,7 @@ extern "C" void fn_80211690(s32 arg0) {
         lbl_8055EF30 = (s32)p;
         w3 = lbl_802F9E98;
         p = operatorNew(0x48, base + 0x1C4);
-        if (p != 0) p = fn_8022DCC4(p, w3.w, 3, 0);
+        if (p != 0) p = stringListInitNames(p, w3.w, 3, 0);
         lbl_8055EF34 = (s32)p;
     } else {
         lbl_8055EF24 = 0;
