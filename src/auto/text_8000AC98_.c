@@ -67,12 +67,12 @@ void fn_8000ACB0(void) {
 int fn_802044E8(void);
 int runSceneUpdate();
 int handleTuneDashKey(void);
-int fn_800074EC(int);
+int dispatchInputEvent(int);
 /* RealName: unknown (rename_symbol unavailable). Returns 1 if handleTuneDashKey reports
- * a blocking condition, otherwise forwards to fn_800074EC. */
+ * a blocking condition, otherwise forwards to dispatchInputEvent. */
 int fn_8000ACDC(int arg0) {
 #define IsUiInputBlocked handleTuneDashKey
-#define ForwardMenuInput fn_800074EC
+#define ForwardMenuInput dispatchInputEvent
     if (IsUiInputBlocked() != 0) {
         return 1;
     }

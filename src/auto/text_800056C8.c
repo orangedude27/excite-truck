@@ -1698,7 +1698,7 @@ s32 fn_800074C4(void) {
 }
 
 extern s32 handleGlobalKeyInput(void);
-s32 fn_800074EC(s32 eventCode) {
+s32 dispatchInputEvent(s32 eventCode) {
     s32 result;
     /* Dispatch an input/event code: report it handled (1) when the global key
      * handler (handleGlobalKeyInput) or the UI popup handler (handlePopupEvent) consumes it;
