@@ -2920,22 +2920,23 @@ extern "C" void releaseItemList1(void *);
 }
 
 extern "C" void releaseItemList0(void *);
-/* Releases and destroys the heap-allocated object stored at *slot: frees its
- * owned buffer at field index 3, clears fields 0-2, frees the object itself,
- * then clears the slot to NULL. */
-extern "C" void releaseItemList0(void *slot) {
-    void *object = *(void **)slot;
-    if (object != NULL) {
-        if (object != NULL) {
-            freeNewArrayBlock(((s32 *)object)[3]);
-            if (object != NULL) {
-                ((s32 *)object)[0] = 0;
-                ((s32 *)object)[1] = 0;
-                ((s32 *)object)[2] = 0;
+/* Release the "list0" item table an object holds at the given slot (+0xC of the
+   baseline object): free its record array, clear the header, free the table block
+   and empty the slot. The redundant inner null check is the inlined destructor's
+   own guard, so it stays. */
+extern "C" void releaseItemList0(void *listSlot) {
+    NamedItemTable80145FEC *table = *(NamedItemTable80145FEC **)listSlot;
+    if (table != NULL) {
+        if (table != NULL) {
+            freeNewArrayBlock((s32)table->end);
+            if (table != NULL) {
+                table->data = NULL;
+                table->count = 0;
+                table->size = 0;
             }
-            fn_80128668(object);
+            fn_80128668(table);
         }
-        *(void **)slot = NULL;
+        *(void **)listSlot = NULL;
     }
 }
 
