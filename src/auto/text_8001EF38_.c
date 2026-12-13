@@ -384,14 +384,14 @@ reset:
     memset(&gAchievementProfileCounters, 0, 0x2080);
 }
 #pragma scheduling on
-extern char lbl_802FE024[];
+extern char sAchievementsClearedLog[];
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 /* Identity callback: clear one profile's achievements statistics block when notified of event 0. */
 void clearAchievementProfileStats(s32 profileIndex, s32 event) {
     switch (event) {
     case 0:
-        Abend_Log(lbl_802FE024, profileIndex);
+        Abend_Log(sAchievementsClearedLog, profileIndex);
         memset(gAchievementProfileCounters + profileIndex * ACH_BLOCK_SIZE, 0, ACH_BLOCK_SIZE);
         break;
     default:
