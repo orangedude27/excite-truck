@@ -665,7 +665,7 @@ void fn_8027B8C0(void* groupIndex) {
  * `groupIndex` (0-2) reports valid, else 0. The list address is resolved
  * against the *current* player, so this temporarily makes `player` current,
  * runs the check, and then restores the previously current player. */
-long isPlayerGroupValid(void *groupIndex, long player) {
+/* Return 1 when every entry of player's event-path group list (0-2) reports valid, restoring the previously current player afterwards. */ long isPlayerGroupValid(void *groupIndex, long player) {
 #define CurrentPlayer getCurrentIdentSlot
 #define SetCurrentPlayer selectIdentSlot
 #define CurrentPlayerGroupList getPlayerGroupSlot
