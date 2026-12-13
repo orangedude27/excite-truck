@@ -849,7 +849,7 @@ void fn_8001B478(int arg0, float farg0) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" int fn_8001B754(float arg0) {
+extern "C" int drawTrackMarkers(float arg0) {
     class Callback {
     public:
         virtual void f0();
@@ -902,7 +902,7 @@ extern void fn_802C88CC(int);
 extern int setViewRangeEnabled(int);
 extern void DrawList_loadMatrix(float *, float, float);
 extern void DrawList_ResetAndBeginMode2(int);
-extern int fn_8001B754(float);
+extern int drawTrackMarkers(float);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_restoreViewport(int *, int);
 extern void DrawList_restoreProjection(float *, int);
@@ -944,10 +944,10 @@ void bakeTrackMarkerTexture(void *obj) {
     frame.modelMtx[6] = MARKER_ZERO; frame.modelMtx[7] = MARKER_NEG_ONE; frame.modelMtx[8] = MARKER_ZERO;
     DrawList_loadMatrix(frame.modelMtx, MARKER_ONE, MARKER_ZERO);
     DrawList_ResetAndBeginMode2(*(int *)((char *)obj + 0xC));
-    fn_8001B754(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
+    drawTrackMarkers(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
     ((void (*)(int))fn_8001B7B8)(0);
     DrawList_ResetAndBeginMode2(*(int *)((char *)obj + 8));
-    fn_8001B754(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
+    drawTrackMarkers(*(float *)((char *)obj + 0x3C)); DrawList_RestoreNormalMode();
     ((void (*)(int))fn_8001B7B8)(1);
     setViewRangeEnabled(savedState); selectViewTexture(-2, 0);
     DrawList_restoreViewport(frame.viewport, -1); DrawList_restoreProjection(frame.projParams, -1);
