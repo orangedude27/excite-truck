@@ -157,7 +157,7 @@ __declspec(section ".data") extern int lbl_80335DB8;
 #pragma pop
 extern int operatorNewArray(int, int *);
 extern int fn_802E4CA4(int);
-extern void fn_801B4720(int);
+extern void resetFramePool(int);
 #pragma push
 #pragma small_data off
 /* Initialize a FramePool: set frame count, allocate its frame records and backing buffer, then reset state. */
@@ -166,12 +166,12 @@ void initFramePool(void *framePool, int frameCount, int bufferSize) {
     *(int *)((char *)framePool + 0x18) = operatorNewArray(frameCount * 0xC, &lbl_80335DB8);
     *(int *)((char *)framePool + 4) = bufferSize;
     *(int *)framePool = fn_802E4CA4(bufferSize);
-    fn_801B4720((int)framePool);
+    resetFramePool((int)framePool);
 }
 #pragma pop
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801B4720(int arg0) {
+extern "C" void resetFramePool(int arg0) {
 #pragma scheduling invalid_target
     int offset;
     unsigned int i;
