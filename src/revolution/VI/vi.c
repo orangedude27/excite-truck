@@ -56,7 +56,7 @@ static u8 lbl_80558FD0[8] = { 0xFF };
 // Forward declarations
 typedef struct VITiming VITiming;
 typedef struct SomeVIStruct SomeVIStruct;
-s32 fn_80058A00(s32 arg0, s32 arg1);
+s32 viShutdownCallback(s32 final, u32 event);
 extern u8 lbl_80311B50[];
 
 // --- .sbss (0x8055DB38 - 0x8055DBF8) ---
