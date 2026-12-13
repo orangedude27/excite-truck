@@ -69,25 +69,17 @@ void fn_802978E4(void) {
 
 #pragma push
 #pragma scheduling invalid_target
-/* If the shadow volume handle is ready, apply the current camera flag, draw shadow volumes and notify listeners, then finalize; otherwise log a failure once. */
+/* If the shadow volume handle is ready, apply the current camera flag, draw the shadow volume records and notify listeners, then finish the alpha overlay; otherwise log the failure once. */
 void drawShadowVolumes(void) {
-#define shadowVolumeHandle      lbl_8055F7B0
-#define shadowVolumeFailLogged  lbl_8055F7B4
-#define printfFormatString      lbl_8055CA60
-#define shadowVolumeFailMessage lbl_803493D8
-    if (fn_802C9C8C(shadowVolumeHandle)) {
+    if (fn_802C9C8C(lbl_8055F7B0)) {
         fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         drawShadowVolumeRecords();
         notifySceneListeners();
         DrawList_EndAlphaOverlay();
-    } else if (shadowVolumeFailLogged == 0) {
-        shadowVolumeFailLogged = 1;
-        Abend_Log(&printfFormatString, shadowVolumeFailMessage);
+    } else if (lbl_8055F7B4 == 0) {
+        lbl_8055F7B4 = 1;
+        Abend_Log(&lbl_8055CA60, lbl_803493D8);
     }
-#undef shadowVolumeFailMessage
-#undef printfFormatString
-#undef shadowVolumeFailLogged
-#undef shadowVolumeHandle
 }
 #pragma pop
 /* Intentionally empty no-op; placeholder hook in the static-shadow lifecycle sequence. */
