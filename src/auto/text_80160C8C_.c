@@ -1323,7 +1323,7 @@ int countTutorialContests(void) {
 extern s32 getIdentSlotName(void);
 extern void *getContestSlotEntry(void);
 extern void *getCarDef(s32);
-extern void *fn_800165DC(s32);
+extern void *findRecordById(s32);
 extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
 extern s32 fn_800169F8(s32);
@@ -1377,7 +1377,7 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
 
         ((void (*)(s32, s32))fn_80137C84)(getInputNibble(), i);
         manager = *(s32 **)((char *)getCarDef(i) + 4);
-        item = *(s32 **)((char *)fn_800165DC((s32)manager) + 4);
+        item = *(s32 **)((char *)findRecordById((s32)manager) + 4);
         if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(sPlayerCarParamName)) {
             item = *(s32 **)((char *)((void *(*)(void *, s32))findRecordByName)(
                 ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(sPlayerCarParamName), 0) + 4);
