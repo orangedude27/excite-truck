@@ -6187,24 +6187,24 @@ extern "C" void measureTextItemBounds(void *item, s32 gridX, s32 gridY, s32 *out
 }
 #pragma scheduling on
 extern "C" void *fn_802226D4(void *self, s32 resourceId) {
-    /* RealName: InitWithVTableAndResource_802226D4. Initialize object with vtable lbl_8033F9BC and store resource loaded from resourceId. */
-    extern char lbl_8033F9BC[];
+    /* RealName: InitWithVTableAndResource_802226D4. Initialize object with vtable pictureObjectVTable and store resource loaded from resourceId. */
+    extern char pictureObjectVTable[];
     extern s32 ArtSetGet(s32);
-    *(volatile char **)self = lbl_8033F9BC;
+    *(volatile char **)self = pictureObjectVTable;
     *(s32 *)((u8 *)self + 4) = ArtSetGet(resourceId);
     return self;
 }
 
 void releaseArtSet(int);
-extern "C" char lbl_8033F9BC[];
+extern "C" char pictureObjectVTable[];
 /* Destructor-like cleanup: saves the owned resource handle at +4, resets the
- * vtable to lbl_8033F9BC, releases the previous handle via releaseArtSet if set,
+ * vtable to pictureObjectVTable, releases the previous handle via releaseArtSet if set,
  * and optionally frees the object when deleting > 0. */
 extern "C" void *fn_80222718(void *object, s32 deleting) {
     s32 ownedHandle;
     if (object != 0) {
         ownedHandle = *(s32 *)((char *)object + 4);
-        *(char **)object = lbl_8033F9BC;
+        *(char **)object = pictureObjectVTable;
         if (ownedHandle != 0) releaseArtSet(ownedHandle);
         if (deleting > 0) ((s32 (*)(void *))fn_80128668)(object);
     }
