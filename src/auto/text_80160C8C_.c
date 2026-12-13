@@ -1353,7 +1353,8 @@ extern s32 lbl_8055A0BC;
 extern s32 lbl_8055A0C0;
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma pool_strings off
+#pragma readonly_strings off
 #pragma dont_inline on
 #pragma cplusplus on
 __declspec(section ".data") extern char lbl_8032F744[];
