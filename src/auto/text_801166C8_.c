@@ -2019,17 +2019,17 @@ void applyVoiceMix(void *player, f32 volume) {
     }
 }
 extern void AXSetVoiceState(void *, s32);
+/* Apply one AX voice state to both voices of a StreamPlayer's voice pair (the
+ * handles at +0x00 and +0x04), skipping any voice that is not open. */
 void setVoicePairState(void *voices, s32 state) {
-    /* SetVoicePairState: apply an AX voice state to both handles in a StreamPlayer's
-     * voice pair (voices+0 and voices+4), skipping any null handle. */
-    s32 voice0;
-    s32 voice1;
-    voice0 = *(s32 *)voices;
-    if (voice0 != 0) {
-        ((void (*)())AXSetVoiceState)(voice0, state);
+    void *leftVoice;
+    void *rightVoice;
+    leftVoice = *(void **)voices;
+    if (leftVoice != 0) {
+        AXSetVoiceState(leftVoice, state);
     }
-    if ((voice1 = *(s32 *)((u8 *)voices + 4)) != 0) {
-        ((void (*)())AXSetVoiceState)(voice1, state);
+    if ((rightVoice = *(void **)((u8 *)voices + 4)) != 0) {
+        AXSetVoiceState(rightVoice, state);
     }
 }
 
