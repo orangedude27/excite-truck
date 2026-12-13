@@ -65,7 +65,7 @@ typedef struct Unk0x18 {
     s32 unk_0x10;
     s32 unk_0x14;
 } Unk0x18;
-extern Unk0x18 lbl_8034F6B0[0x100];
+extern Unk0x18 gQueuedQuadEntries[0x100];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
 extern void beginQuadDrawBatch(void);
 extern void restoreNormalRenderMode(void);
@@ -1173,7 +1173,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
     spill_color_b = color;
     spill_color_a = color;
     if (index < 0x100) {
-        Unk0x18 *entry = &lbl_8034F6B0[index];
+        Unk0x18 *entry = &gQueuedQuadEntries[index];
         entry->unk_0x00 = (float)(double)left;
         entry->unk_0x04 = (float)(double)top;
         entry->unk_0x08 = (float)(double)width;
@@ -1194,7 +1194,7 @@ void queueColoredQuad(s32 color, float left, float top, float width, float heigh
 
     if (gQueuedQuadCount > 0) {
         beginQuadDrawBatch();
-        quad = lbl_8034F6B0;
+        quad = gQueuedQuadEntries;
         quadIndex = 0;
         while (quadIndex < gQueuedQuadCount) {
             drawGradientQuad(quad->unk_0x00, quad->unk_0x04, quad->unk_0x08,
@@ -1230,7 +1230,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
         temp = *(volatile s32 *)&sHudColorWhite64;
         value488 = *(volatile s32 *)&sHudColorBlack64;
         value484 = temp;
-        base = lbl_8034F6B0;
+        base = gQueuedQuadEntries;
         temp_f7 = (f32)(double)farg1;
         temp2 = (u32 *)&lbl_802ED758;
         configA = temp2;
@@ -1322,7 +1322,7 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
         word = configA[2];
         temp_f5 = (f32)farg1;
         value488 = *(volatile s32 *)&sHudColorBlack64;
-        base = lbl_8034F6B0;
+        base = gQueuedQuadEntries;
         temp_f6 = (f32)farg2;
         *(volatile u32 *)&sp28 = word;
         current = (Unk0x18 *)((u8 *)base + offset);
@@ -1822,7 +1822,7 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
 }
 #pragma scheduling invalid_target
 /* Draw everything queued for this frame: flushQueuedQuads replays the quads buffered in
- * lbl_8034F6B0 through drawGradientQuad and empties that queue, then fn_802346C8 draws
+ * gQueuedQuadEntries through drawGradientQuad and empties that queue, then fn_802346C8 draws
  * the text strings queued in the font object and empties its own.  Neither reads a
  * real argument: r3 only travels from the caller through the flush into the drawer,
  * which is why decompilers show one as the other's argument. */
@@ -1884,7 +1884,7 @@ void fn_80011A5C(s32 arg0)
   u8 *temp_r3_3;
   u8 *var_r4;
 
-  base = (u8 *) lbl_8034F6B0;
+  base = (u8 *) gQueuedQuadEntries;
   lbl_8055D4A0 = arg0;
   fn_80231094(&spC, &sp8, &sp14, &sp10);
   temp_f5 = (f32) sp14;
