@@ -133,7 +133,7 @@ extern void setMorphAudioWeight(int, float);
 extern char gActionSequenceEffect[];
   extern float f32Zero;
   __declspec(section ".rodata") extern float s_floatEpsilon;
-extern int fn_801D56C0(void*);
+extern int resetAllActionSequences(void*);
     extern float PSVECDotProduct(void *, void *);
     extern void PSVECNormalize(void *, void *);
     extern float randFloatInRange(int, float, float);
@@ -195,7 +195,7 @@ void fn_801D47F8(void *alarm) {
 }
 
 /* Zero the global effect manager's position (+0x14..0x1C) and timer (+0x4),
- * then flush every entry in the global action list via fn_801D56C0. */
+ * then flush every entry in the global action list via resetAllActionSequences. */
 int fn_801D481C(void) {
     char* mgr = gActionSequenceEffect;
     float zero = f32Zero;
@@ -203,7 +203,7 @@ int fn_801D481C(void) {
     *(float*)(mgr + 0x18) = zero;
     *(float*)(mgr + 0x1C) = zero;
     *(float*)(mgr + 0x4) = zero;
-    return fn_801D56C0(mgr);
+    return resetAllActionSequences(mgr);
 }
 
 #pragma cplusplus on
@@ -980,7 +980,7 @@ fetch:
 }
 extern void resetActionSequence();
 /* Calls resetActionSequence for each element in the global list at actionSequenceList. */
-int fn_801D56C0(void *alarm) {
+int resetAllActionSequences(void *alarm) {
     int offset;
     int index;
     offset = 0;
