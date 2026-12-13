@@ -276,15 +276,15 @@ loop_test:
 #pragma scheduling on
 extern char lbl_803315E8[];
 extern s32 releaseMixerVolumeHandle(s32 *);
-void stopPhysicsModule(void) {
+/* Stop physics: request state 7, pump the state machine until it reaches the stopped state 8 (panic after 10 spins), then release the physics mixer volume handle. */ void stopPhysicsModule(void) {
     /* Pump the physics/scene state machine until it reaches state 8, then release sPhysicsMixerHandle. */
-    s32 i = 0;
+    s32 spinCount = 0;
     sPhysicsState = 7;
     goto check_state;
 loop:
     stepPhysicsStateMachine();
-    i += 1;
-    if (i >= 10)
+    spinCount += 1;
+    if (spinCount >= 10)
         Abend_Panic(lbl_803315E8);
 check_state:
     if (sPhysicsState != 8)
