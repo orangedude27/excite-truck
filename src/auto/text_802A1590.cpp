@@ -281,26 +281,26 @@ extern "C" s32 fn_802A16EC(s32 object, s32 deleteFlag) {
 /* Empty no-op hook in the C++ dispatch table build; has no effect when called. */
 extern "C" void fn_802A1790(void) {}
 
-extern "C" void updateTerrainTrailHandlers(void) {
+/* Per-frame update: call virtual update() (vtable slot 0x14) on each non-null handler in the 8-entry terrain-trail table. */ extern "C" void updateTerrainTrailHandlers(void) {
     struct Dispatch {
         virtual void f0();
         virtual void f1();
         virtual void f2();
         virtual void call();
     };
-    void **entry = s_terrainTrailHandlers;
-    s32 index = 0;
+    void **handlerSlot = s_terrainTrailHandlers;
+    s32 terrainIndex = 0;
 
     /* Calls virtual method slot 0x14 on each non-null object in the 8-entry
      * table at s_terrainTrailHandlers. */
     do {
-        void *obj = *entry;
+        void *obj = *handlerSlot;
         if (obj != 0) {
             ((Dispatch *)obj)->call();
         }
-        index++;
-        entry++;
-    } while (index < 8);
+        terrainIndex++;
+        handlerSlot++;
+    } while (terrainIndex < 8);
 }
 
 /* No-op method stub among the dispatch helpers that fan virtual calls out over
