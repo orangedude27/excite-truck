@@ -301,6 +301,9 @@ void Layout::Animate(u32 option) {
     }
 }
 
+/* Return the layout's rectangle in layout coordinates: origin type 1 (origin at
+ * the centre) yields a rectangle centred on (0,0); otherwise the rectangle
+ * starts at (0,0) and spans the layout size. */
 const ut::Rect Layout::GetLayoutRect() const {
     if (mOriginType == 1) {
         return ut::Rect(-mLayoutSize.width / 2.0f, mLayoutSize.height / 2.0f, mLayoutSize.width / 2.0f,
