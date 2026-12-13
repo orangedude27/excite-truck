@@ -783,20 +783,20 @@ void carPostUpdate(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void queryWheelGroundContact(void *arg0, void *arg1, int arg2) {
+/* Query the ground under a wheel; if the raycast fails, default the normal to (0,1,0) and drop the wheel to y = -100. */ void queryWheelGroundContact(void *wheelPos, void *normal, int groundContext) {
     /* If fn_801E9E78 fails for arg2, output default vector (0,1,0) and set arg0 Y to -100. */
     float d;
     float b;
     float a;
 
-    if (fn_801E9E78(arg2, arg0, arg1) == 0) {
+    if (fn_801E9E78(groundContext, wheelPos, normal) == 0) {
         a = lbl_80562838;
         b = lbl_8056283C;
-        *(float *)arg1 = a;
+        *(float *)normal = a;
         d = lbl_805628A4;
-        *(float *)((char *)arg1 + 4) = b;
-        *(float *)((char *)arg1 + 8) = a;
-        *(float *)((char *)arg0 + 4) = d;
+        *(float *)((char *)normal + 4) = b;
+        *(float *)((char *)normal + 8) = a;
+        *(float *)((char *)wheelPos + 4) = d;
     }
 }
 #pragma scheduling on
