@@ -128,7 +128,7 @@ typedef struct UIContext {
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling invalid_target
-void initUIListRecord(void) {
+/* Create the global UI-context list record once: panic ("UIContextBegin called twice!") if it already exists, otherwise allocate the 8-byte {head, tail} record under the "UIContextTracker" heap tag and start it empty. */ void initUIListRecord(void) {
     /* Initialize the global list record: warn if one already exists, allocate an 8-byte {head, tail} block, and clear both links. */
     if (uiContextList != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_803402A0);
     uiContextList = (s32)operatorNew(8, lbl_803402F4);
