@@ -350,10 +350,10 @@ extern "C" s32 fn_801493C0(Dummy_80149274 *colorSource) {
 }
 #pragma cplusplus off
 /* Adjusts the byte field at offset 0x18 of an indexed sub-object by a delta and clamps it to [0, 255]. */
-/* Adds a float delta to the byte field at +0x18 of an indexed sub-object and clamps the result to [0, 255]. */ void adjustByteFieldClampedB(void *arg0, f32 *arg1, s32 arg2) {
-    u8 *obj = (u8 *)(arg2 + ((s32 *)arg0)[1]);
+/* Add *deltaPtr to the byte field at offset 0x18 of the indexed sub-object and clamp it to [0, 255]. */ /* Adds a float delta to the byte field at +0x18 of an indexed sub-object and clamps the result to [0, 255]. */ void adjustByteFieldClampedB(void *widget, f32 *deltaPtr, s32 index) {
+    u8 *obj = (u8 *)(index + ((s32 *)widget)[1]);
     f32 clampedValue = sByteClampMax;
-    f32 delta = *arg1;
+    f32 delta = *deltaPtr;
     f32 newValue = delta + (f32)obj[0x18];
     clampedValue = (clampedValue < newValue) ? clampedValue : newValue;
     clampedValue = (clampedValue > sZeroDepth) ? clampedValue : sZeroDepth;
