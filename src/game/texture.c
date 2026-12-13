@@ -1888,7 +1888,7 @@ typedef struct TexPriorityNode {
     struct TexPriorityNode *f10;
 } TexPriorityNode;
 
-static void texUpdatePriorityNode(char *root, TexPriorityNode *node, float value, int updateFrame) {
+static inline void texUpdatePriorityNode(char *root, TexPriorityNode *node, float value, int updateFrame) {
     node->f8 = value;
     if (updateFrame && node->f4 == 2) {
         node->fC = *(int *)(root + 0x2848);
@@ -1926,12 +1926,9 @@ void fn_802CC770(void)
   int slotOffset;
   int offset;
   int i;
-  i = 0;
-  offset = 0;
-  slotOffset = 0;
-  do
+  for (i = 0; i < 0x200; i++)
   {
-    entry = ((char *) gTextureSlotTable) + offset;
+    entry = ((char *) gTextureSlotTable) + i * 0x4C;
     {
       int has3C = (*((int *) (entry + 0x3C))) != 0;
       if (((*((int *) entry)) > 0) && has3C)
@@ -1947,7 +1944,7 @@ void fn_802CC770(void)
           value = value - 1.0f;
           {
             char *root = *((char **) gTextureManager);
-            TexNode *node = (TexNode *) ((root + slotOffset) + 0x3C);
+            TexNode *node = &((TexNode *) (root + 0x3C))[i];
             node->f8 = value;
             if (node->f4 == 2)
             {
@@ -1977,9 +1974,10 @@ void fn_802CC770(void)
         else
         {
           char *root = *((char **) gTextureManager);
-          TexNode *node = (TexNode *) ((root + slotOffset) + 0x3C);
-          node->f8 = 4.0f;
-          if (((node->f4 == 0) && (node->f8 < 0.75f)) && (((*((TexNode **) (root + 0x2844))) == 0) || ((node->f8 < (*((TexNode **) (root + 0x2844)))->f8) & 0xFFFFu)))
+          TexNode *node = &((TexNode *) (root + 0x3C))[i];
+          float value = 4.0f;
+          node->f8 = value;
+          if (((node->f4 == 0) && (value < 0.75f)) && (((*((TexNode **) (root + 0x2844))) == 0) || ((node->f8 < (*((TexNode **) (root + 0x2844)))->f8) & 0xFFFFu)))
           {
             *((TexNode **) (root + 0x2844)) = node;
           }
@@ -2001,11 +1999,7 @@ void fn_802CC770(void)
         }
       }
     }
-    i++;
-    offset += 0x4C;
-    slotOffset += 0x14;
   }
-  while (i < 0x200);
   if ((unsigned char) lbl_8055D07D == 0)
   {
     char *root = *((char **) gTextureManager);
