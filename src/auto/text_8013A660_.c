@@ -544,14 +544,14 @@ void getStageTableRow(int *arg0, float *arg1, int arg2) {
 }
 
 #pragma dont_inline on
-float getAiSpeedFactor(int index) {
+/* AI speed factor for a driver index: fallback 1 - 0.01*index when the table is unavailable, otherwise the table entry scaled by aiSpeedFactor */ float getAiSpeedFactor(int driverIndex) {
     /* Return a per-index scale: if aiSpeedUseFallback is set, compute 1.0 - 0.01*index, otherwise read the table entry's value and scale it. */
-    float value;
+    float speedFactor;
     if ((unsigned char)aiSpeedUseFallback != 0) {
-        return aiDefaultSpeedBase - aiDefaultSpeedStep * (float)index;
+        return aiDefaultSpeedBase - aiDefaultSpeedStep * (float)driverIndex;
     }
-    value = *(float *)((char *)getAiSkillSpeedEntry(index) + 4);
-    return value * aiSpeedFactor;
+    speedFactor = *(float *)((char *)getAiSkillSpeedEntry(driverIndex) + 4);
+    return speedFactor * aiSpeedFactor;
 }
 #pragma dont_inline reset
 
