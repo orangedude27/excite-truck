@@ -817,7 +817,7 @@ extern "C" void queryTruckOffset(void *truck, int inX, int inY, int *outX, int *
     *outY = baseY + childY;
 }
 #pragma use_lmw_stmw on
-extern "C" int fn_801A6024(void *arg0, int arg1) {
+extern "C" int queryTruckSize(void *arg0, int arg1) {
     class Obj {
     public:
         virtual void v0();
