@@ -613,7 +613,7 @@ void updateControllerSpeakerMenuItem(void *self) {
 extern const u8 lbl_80346280[];
 #pragma push
 #pragma scheduling invalid_target
-void fn_80263B68(void *object, s32 index) {
+void selectControllerSpeakerChannel(void *object, s32 index) {
     /* Stores controller/speaker selection index and updates related fields/bitmask. */
     s32 selectedIndex;
     *(s32 *)((u8 *)object + 0x24) = index;
