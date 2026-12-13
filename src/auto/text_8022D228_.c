@@ -294,7 +294,7 @@ float fn_8022DAB0(void *gauge) {
     return (**(float **)((char *)gauge + 0x18) - min) / (*(float *)((char *)gauge + 0x10) - min);
 }
 
-void fn_8022DAD0(void *params, float t) {
+void setFloatGaugeValueQuantized(void *params, float t) {
     /* Quantize an interpolated value (low + t*(high-low)) to step increments and store it. */
     float high = *(float *)((char *)params + 0x10);
     float low = *(float *)((char *)params + 0x0C);
