@@ -6,7 +6,7 @@ extern char lbl_80488228[];
 extern void fn_802DAC54(void);
 extern int fn_802C7A40(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
-extern u8 lbl_80339E18[];
+extern u8 gModelInstanceVTable[];
 extern void *memset(void *, int, unsigned int);
 
 extern void MRModel_ReleaseModel(s32);
@@ -153,12 +153,12 @@ void fn_801EAD5C(void* obj) {
 }
 
 #pragma dont_inline on
-/* Constructs an object: runs base initialization, installs vtable lbl_80339E18,
+/* Constructs an object: runs base initialization, installs vtable gModelInstanceVTable,
  * initializes the embedded subobject at +0x34, clears the 0x40-byte payload at
  * +0x3C, and marks the handle at +0x70 as invalid (-1). */
 void *initModelInstanceObject(void *arg0, s32 arg1) {
     fn_801EAB2C(arg0);
-    *(void **)arg0 = lbl_80339E18;
+    *(void **)arg0 = gModelInstanceVTable;
     fn_801EAB80(arg0, arg1);
     memset((u8 *)arg0 + 0x3C, 0, 0x40);
     *(s32 *)((u8 *)arg0 + 0x70) = -1;
