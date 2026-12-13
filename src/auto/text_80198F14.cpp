@@ -5973,9 +5973,9 @@ extern "C" void fn_801A442C(void* source, void* outFirst, void* outSecond) {
 }
 
 #pragma scheduling invalid_target
-extern "C" f32 getBasisScale(s32 arg0) {
-    f32 firstSqLen = PSVECDotProduct((Vec *)(arg0 + 0x34), (Vec *)(arg0 + 0x34));
-    f32 secondSqLen = PSVECDotProduct((Vec *)(arg0 + 0x28), (Vec *)(arg0 + 0x28));
+/* Returns the length of the larger of the two basis vectors at offsets 0x34 and 0x28. */ extern "C" f32 getBasisScale(s32 self) {
+    f32 firstSqLen = PSVECDotProduct((Vec *)(self + 0x34), (Vec *)(self + 0x34));
+    f32 secondSqLen = PSVECDotProduct((Vec *)(self + 0x28), (Vec *)(self + 0x28));
     f32 maxSqLen = secondSqLen > firstSqLen ? secondSqLen : firstSqLen;
     /* Returns the length of the larger of the two basis vectors at offsets 0x34 and 0x28. */
     return (f32)mslSqrt(maxSqLen);
