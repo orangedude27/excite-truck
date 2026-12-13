@@ -1816,7 +1816,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
 #pragma pop
 /* Initialize a temporary object, apply fn_80268BD4 using lbl_80499920 and the context value at +0x1C
    with constant parameters lbl_80563C20/lbl_80563C98, then release its resource and destroy the object. */
-void CameraInitSplineSampler(void) {
+/* Camera boot helper: init a temporary line sampler, build a spline frame basis with fn_80268BD4 from the path data and the sampler's +0x1C parameter, then release its resource and destroy it. */ void CameraInitSplineSampler(void) {
     struct Object {
         char pad2c[0x2C];
         void *context;
