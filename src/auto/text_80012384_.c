@@ -97,12 +97,12 @@ extern char sProgressMessagePending;
 
 #pragma push
 #pragma processor 750
-void updateProgressMessage(const char *arg0, float farg0) {
-    /* Update the progress message text and accumulated progress, and record time since it started. */
+/* Update the progress message text, accumulate its progress, and record time since it started. */
+void updateProgressMessage(const char *text, float delta) {
     register char *p = sProgressMessage;
-    float f = *(float *)(p + 0x84) + farg0;
-    strncpy(p + 1, arg0, 0x7f);
-    *(float *)(p + 0x84) = f;
+    float accumulated = *(float *)(p + 0x84) + delta;
+    strncpy(p + 1, text, 0x7f);
+    *(float *)(p + 0x84) = accumulated;
     p[0x80] = 0;
     *(int *)(p + 0x90) = KERNEL_GetTimeMs() - *(int *)(p + 0x8c);
 }
