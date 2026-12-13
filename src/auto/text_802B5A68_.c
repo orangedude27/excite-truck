@@ -1488,7 +1488,7 @@ void fn_802B773C(void) {
 #pragma pop
 extern s32 fn_802B6270(void);
 #pragma cplusplus on
-extern "C" void fn_802B7884(void *arg0) {
+extern "C" void buildSavePanelTextEntries(void *arg0) {
     class Dummy {
     public:
         virtual void v0();
@@ -1770,17 +1770,17 @@ s32 rebuildDebugWaterLayerList(void) {
 #pragma cplusplus reset
 
 extern void lbl_8034A898(void);
-void fn_802B7884(void *);
+void buildSavePanelTextEntries(void *);
 void setupBrushColumn(void);
 void fn_802B7CF0(void) {
     /* Build the "Save Road-Opacity Map" debug panel: wire the save control, then set up the record list. */
-    fn_802B7884(lbl_8034A898);
+    buildSavePanelTextEntries(lbl_8034A898);
     setupBrushColumn();
 }
 
 void fn_802B7D1C(void) {
     /* Build the "tedash.val" debug panel: wire the Save-Material-Maps control, then set up the brush and layer columns. */
-    fn_802B7884(lbl_8034A8B0);
+    buildSavePanelTextEntries(lbl_8034A8B0);
     setupBrushColumn();
     rebuildDebugWaterLayerList();
 }
