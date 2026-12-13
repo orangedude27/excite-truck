@@ -196,7 +196,7 @@ void pushUIContext(void) {
 }
 
 #pragma dont_inline on
-void removeTailNode(s32 arg0) {
+/* Detach the tail node's predecessor from the UI-context list (clearing the list if empty), then release the node to its pool. */ void removeTailNode(s32 node) {
     /* Detach the tail node's predecessor from the list in uiContextList, then release arg0. */
     void *prevNode;
 
@@ -208,7 +208,7 @@ void removeTailNode(s32 arg0) {
         ((s32 *)prevNode)[1] = 0;
         ((s32 *)uiContextList)[1] = (s32)prevNode;
     }
-    releaseCNode((void *)arg0);
+    releaseCNode((void *)node);
 }
 #pragma dont_inline reset
 
