@@ -4326,16 +4326,16 @@ extern "C" void resetArrayTracker(ArrayTracker* group) {
 }
 #pragma scheduling on
 #pragma use_lmw_stmw reset
-extern "C" void broadcastResetToTrackers(ArrayTracker *group) {
+/* ArrayTracker group method (vtable slot 0x10): call resetBonusTrackerProgress (tracker vtable slot 0x10) on every tracker in the group's array. */ extern "C" void broadcastResetToTrackers(ArrayTracker *group) {
     /* Forward the call to each tracker in the group's array (vtable slot 2). */
     struct Entry {
         virtual void v0();
         virtual void v1();
         virtual void v2();
     };
-    int i;
-    for (i = 0; i < *(int *)((char *)group + 0x8); i++) {
-        Entry *tracker = *(Entry **)((char *)*(void **)((char *)group + 0x4) + i * 0x4);
+    int index;
+    for (index = 0; index < *(int *)((char *)group + 0x8); index++) {
+        Entry *tracker = *(Entry **)((char *)*(void **)((char *)group + 0x4) + index * 0x4);
         tracker->v2();
     }
 }
