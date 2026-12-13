@@ -256,7 +256,7 @@ public:
 
 extern "C" void applyExternalImpulse(s32, s32, s32, s32, s32, s32, s32);
 extern "C" void hitSoeventTrigger(s32, s32, s32, s32 = 0);
-  extern "C" void fn_801A44D4(void*);
+  extern "C" void notifySolidsInList(void*);
 extern void* lbl_8055A508;
 extern void* lbl_8055A510;
 
@@ -5987,7 +5987,7 @@ extern "C" void fn_801A44C4(void* object) {
     fn_801CFF18(*(s32*)((u8*)object + 0x24), *(s32*)((u8*)object + 0xC));
 }
 
-extern "C" void fn_801A44D4(void* arg0) {
+extern "C" void notifySolidsInList(void* arg0) {
     /* Call fn_801A49FC for each object pointer in the list at [count, arrayPtr]. */
     register s32* list = (s32*)arg0;
     register s32 byteOffset = 0;
@@ -6003,8 +6003,8 @@ check:
 
 #pragma scheduling invalid_target
 extern "C" void fn_801A4538(void* resource) {
-    /* Release callback for a loaded SOLB resource: run the release path again with the list-notification callback (fn_801A44D4), which notifies every object in the resource's list. */
-    fn_8012C4E4(resource, &fn_801A44D4, 0);
+    /* Release callback for a loaded SOLB resource: run the release path again with the list-notification callback (notifySolidsInList), which notifies every object in the resource's list. */
+    fn_8012C4E4(resource, &notifySolidsInList, 0);
 }
 
 extern "C" s32 getResourceData(s32, s32*, s32, s32, s32, s32);
