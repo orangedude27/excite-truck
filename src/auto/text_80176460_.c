@@ -967,7 +967,7 @@ void fn_801775EC(void) {
 
 #pragma cplusplus on
 /* Physics-listener fan-out invoker: call `listener`'s first virtual method
- * (vtable slot 0). fn_80177790 passes this to fn_80177658 to run that slot on
+ * (vtable slot 0). fn_80177790 passes this to forEachPhysicsListener to run that slot on
  * every registered listener. */
 extern "C" void fn_80177608(void* listener) {
     struct Dummy {
@@ -978,7 +978,7 @@ extern "C" void fn_80177608(void* listener) {
 
 extern "C" void fn_80177618(int* listener) {
     /* Physics-listener fan-out invoker: call the listener's 2nd virtual method
-       (vtable +0xC). notifyPhysicsListeners passes this to fn_80177658 to run that slot
+       (vtable +0xC). notifyPhysicsListeners passes this to forEachPhysicsListener to run that slot
        on every registered listener. */
     struct Dummy {
         virtual void f0();
@@ -994,7 +994,7 @@ extern "C" void fn_80177628(void* obj) {
         virtual void f2();
     };
     /* Physics-listener fan-out invoker: call the listener's 3rd virtual method
-       (vtable +0x10). fn_801777A8 passes this to fn_80177658 to run that slot
+       (vtable +0x10). fn_801777A8 passes this to forEachPhysicsListener to run that slot
        on every registered listener. */
     ((Dummy*)obj)->f2();
 }
@@ -1007,7 +1007,7 @@ extern "C" void fn_80177638(int* obj) {
         virtual void f3();
     };
     /* Physics-listener fan-out invoker: call the listener's 4th virtual method
-     * (vtable +0x14). fn_801777B4 passes this to fn_80177658 to run that slot
+     * (vtable +0x14). fn_801777B4 passes this to forEachPhysicsListener to run that slot
      * on every registered listener. */
     ((Dummy*)obj)->f3();
 }
@@ -1021,14 +1021,14 @@ extern "C" void fn_80177648(int* obj) {
         virtual void f4();
     };
     /* Physics-listener fan-out invoker: call the listener's 5th virtual method
-     * (vtable +0x18). fn_801777C0 passes this to fn_80177658 to run that slot
+     * (vtable +0x18). fn_801777C0 passes this to forEachPhysicsListener to run that slot
      * on every registered listener. */
     ((Dummy*)obj)->f4();
 }
 #pragma cplusplus off
 extern s32 physicsListenerCount;
 extern s32 physicsListenerTable[];
-void fn_80177658(void *arg0) {
+void forEachPhysicsListener(void *arg0) {
     s32 i;
     /* Invoke the given callback for each registered handle in the list. */
     for (i = 0; i < physicsListenerCount; i++) {
@@ -1069,31 +1069,31 @@ void fn_801776C4(u32 listener) {
     Abend_Panic(msgUnregisterNotRegistered);
 }
 
-extern void fn_80177658(void *);
+extern void forEachPhysicsListener(void *);
 extern void fn_80177608(void *);
 extern void fn_80177618(int *);
 extern void fn_80177638(int *);
 /* Notify every registered physics listener through its slot-0 virtual method. */
-void fn_80177790(void) { fn_80177658((void *)fn_80177608); }
+void fn_80177790(void) { forEachPhysicsListener((void *)fn_80177608); }
 
 #pragma push
 #pragma small_data off
 /* Runs the slot-1 virtual method on every registered listener by handing the
    fan-out callback fn_80177618 to the per-listener iteration helper. */
-void notifyPhysicsListeners(void) { fn_80177658((void *)fn_80177618); }
+void notifyPhysicsListeners(void) { forEachPhysicsListener((void *)fn_80177618); }
 /* Runs the slot-2 virtual method on every registered listener by handing the
    fan-out callback fn_80177628 to the per-listener iteration helper. */
-void fn_801777A8(void) { fn_80177658(&fn_80177628); }
+void fn_801777A8(void) { forEachPhysicsListener(&fn_80177628); }
 
 /* Runs the slot-3 virtual method on every registered listener by handing the
    fan-out callback fn_80177638 to the per-listener iteration helper. */
-void fn_801777B4(void) { fn_80177658(&fn_80177638); }
+void fn_801777B4(void) { forEachPhysicsListener(&fn_80177638); }
 
 extern void fn_80177648(int *);
 /* Runs the 5th (vtable +0x18) virtual method on every registered listener by
    handing the fan-out callback fn_80177648 to the per-listener iteration helper. */
 void fn_801777C0(void) {
-    fn_80177658(fn_80177648);
+    forEachPhysicsListener(fn_80177648);
 }
 
 /* Register a physics state listener. */
