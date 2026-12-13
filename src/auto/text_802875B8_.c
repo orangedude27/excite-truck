@@ -181,7 +181,7 @@ s32 fn_8028774C(void *arg0) {
 }
 
 /* Callback wrapper: forward to handleTallyPanelControl with the pointer backed up to its enclosing structure (userData - 4). */
-void fn_8028775C(int userData) { handleTallyPanelControl(userData - 4); }
+void tallyPanelControlThunk(int userData) { handleTallyPanelControl(userData - 4); }
 
 /* Callback wrapper: forward to fn_80286A34 with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_80287764(int userData) { fn_80286A34(userData - 4); }
