@@ -328,7 +328,7 @@ void fn_80129AEC(void *controllerIndex) {
 
 /* Apply controller config table lbl_80422380 to all four 0x80-byte input state
  * entries. */
-void fn_80129B60(void) {
+void updateAllPadStates(void) {
     u8 *entry = sPadStateRecords;
     s32 index = 0;
     do {
