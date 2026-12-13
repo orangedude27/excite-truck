@@ -30,7 +30,7 @@ extern char lbl_8034AD78[];
 extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
-extern float lbl_80564D80, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
+extern float sOnePointZero, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
 extern float lbl_80564D90, sWaveRateRange;
 extern void releaseTextureRef(int);
 extern char lbl_8034AE20[];
@@ -50,7 +50,7 @@ extern int releaseValueFile(void *);
 #pragma dont_inline parseColorOrDefault
 extern int parseColorOrDefault(const char *, int);
 extern float sNormMinMag;
-extern float lbl_80564D80;
+extern float sOnePointZero;
 extern float PSVECMag(void *);
 extern char argbColorFormat[];
 extern unsigned char lbl_8055CF71;
@@ -85,7 +85,7 @@ void normalizeVector(float *vec) {
     float mag = PSVECMag(vec);
     float scale;
     mag = sNormMinMag > mag ? sNormMinMag : mag;
-    scale = lbl_80564D80 / mag;
+    scale = sOnePointZero / mag;
     vec[0] *= scale;
     vec[1] *= scale;
     vec[2] *= scale;
@@ -144,7 +144,7 @@ float getWaterWaveRate(void) {
     float result;
     GetPlayerCarIndex(-1);
     heightFraction = (*(float *)((char *)*(void **)((char *)getCarRecord() + 8) + 0x64) - sWaveHeightCenter) / sWaveHeightSpan;
-    limit = lbl_80564D80;
+    limit = sOnePointZero;
     limit = limit < heightFraction ? limit : heightFraction;
     limit = limit > lbl_80564D90 ? limit : lbl_80564D90;
     result = limit * sWaveRateRange;
@@ -182,7 +182,7 @@ float sampleAlphaCurve(float x, int reserved) {
     index = 1;
     for (; index <= 6; ++upper, ++index) {
         if (upper->x > x) {
-            fraction = lbl_80564D80;
+            fraction = sOnePointZero;
             nextX = curve[index].x;
             prevX = curve[index - 1].x;
             nextY = curve[index].y;
@@ -199,7 +199,7 @@ float sampleAlphaCurve(float x, int reserved) {
 }
 
 extern unsigned int lbl_802FABD8[], lbl_802FAC00[];
-extern float lbl_8055FAF8, lbl_80564D98, lbl_80564D80, lbl_80564D90, lbl_80564DA8, lbl_80564DAC;
+extern float lbl_8055FAF8, lbl_80564D98, sOnePointZero, lbl_80564D90, lbl_80564DA8, lbl_80564DAC;
 extern double lbl_80564DA0;
 extern float getWaterWaveRate(void);
 extern float readFrameTime(void);
@@ -256,7 +256,7 @@ void fn_802BF160(void)
   scratch[14] = *(src++); scratch[15] = *(src++); scratch[16] = *src;
   fn_802C9648(lbl_80564D98);
   fn_802D3D6C();
-  f31 = lbl_80564D80;
+  f31 = sOnePointZero;
   f30 = lbl_80564DA8;
   point = (volatile float *) (scratch + 8);
   table = lbl_802FAC00;
@@ -604,7 +604,7 @@ void *initWaterEnvMap(void *self) {
             } else {
                 ((struct EnvFaces *)table)->sunTexture = -2;
             }
-            oneConst = lbl_80564D80;  /* 1.0f */
+            oneConst = sOnePointZero;  /* 1.0f */
             targetPtr = (int *)table;
             zeroConst = lbl_80564D90; /* 0.0f */
             tailPtr = table;
@@ -779,7 +779,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
  * rendered into each face from the camera position, followed by the sun
  * billboard and the world and water-environment models. */
 /* Render the water reflection environment into its six shared cube faces each frame. */ extern "C" void WaterEnvMap_Render(void *arg0, float *worldMtx, float angle) {
-#define kOne lbl_80564D80       /* 1.0f */
+#define kOne sOnePointZero       /* 1.0f */
 #define kZero lbl_80564D90      /* 0.0f */
 #define kWideFovFactor lbl_80564DB4 /* 1.5f, two-player split screen */
 #define kHalf lbl_80564DAC      /* 0.5f */
@@ -890,17 +890,17 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
             p->x = (i & 1) ? x : -x;
             p->y = (i & 2) ? x : -x;
             p->z = lbl_80564DD0 * arg2;
-            p->u = (i & 1) ? lbl_80564D80 : lbl_80564D90;
-            p->v = (i & 2) ? lbl_80564D80 : lbl_80564D90;
+            p->u = (i & 1) ? sOnePointZero : lbl_80564D90;
+            p->v = (i & 2) ? sOnePointZero : lbl_80564D90;
             p->color = -1;
         }
         mat[9] = (((float *)arg1)[9]);
         m11 = ((float *)arg1)[11];
         mat[10] = (((float *)arg1)[10]);
         mat[11] = m11;
-        mat[0] = lbl_80564D80; mat[1] = lbl_80564D90; mat[2] = lbl_80564D90; mat[3] = lbl_80564D90;
-        mat[4] = lbl_80564D80; mat[5] = lbl_80564D90; mat[6] = lbl_80564D90; mat[7] = lbl_80564D90;
-        mat[8] = lbl_80564D80;
+        mat[0] = sOnePointZero; mat[1] = lbl_80564D90; mat[2] = lbl_80564D90; mat[3] = lbl_80564D90;
+        mat[4] = sOnePointZero; mat[5] = lbl_80564D90; mat[6] = lbl_80564D90; mat[7] = lbl_80564D90;
+        mat[8] = sOnePointZero;
         vec[0] = lbl_80564DD4; vec[1] = lbl_80564D90; vec[2] = lbl_80564D90;
         buildEulerRotationMatrix(rot, vec);
         mat33Mul(mat, rot, mat);
@@ -1209,9 +1209,9 @@ extern void fn_802C03F0(void *arg0)
   {
     f2 = f1;
   }
-  f5 = lbl_80564D80 / f2;
+  f5 = sOnePointZero / f2;
   s[15] = lbl_80564D90;
-  s[16] = lbl_80564D80;
+  s[16] = sOnePointZero;
   s[62] = s[62] * f5;
   s[61] = s[61] * f5;
   s[60] = s[60] * f5;
@@ -1223,7 +1223,7 @@ extern void fn_802C03F0(void *arg0)
   f26 = lbl_80564E18;
   f31 = lbl_80564E0C;
   f17 = lbl_80564E10;
-  f14 = lbl_80564D80;
+  f14 = sOnePointZero;
   f23 = f22 * (f21 - f16);
   f25 = f22 * (f24 - f15);
   d200 = (double) (f14 - s[127]);
@@ -1257,10 +1257,10 @@ extern void fn_802C03F0(void *arg0)
     s[49] = t2_2;
     s[50] = t1_4;
     normalizeVector(&s[48]);
-    v1 = lbl_80564D80 - (-s[49]);
-    if (lbl_80564D80 < v1)
+    v1 = sOnePointZero - (-s[49]);
+    if (sOnePointZero < v1)
     {
-      v1 = lbl_80564D80;
+      v1 = sOnePointZero;
     }
     if (v1 > dZero)
     {
@@ -1306,17 +1306,17 @@ extern void fn_802C03F0(void *arg0)
   s[67] = (float) fn_8002EFB4(lbl_80564DD8 * getGameTimeSeconds(lbl_802FAC30[6], lbl_802FAC30[5], lbl_802FAC30[4], lbl_802FAC30[3], lbl_802FAC30[2], lbl_802FAC30[1], lbl_802FAC30[0]), lbl_80564DE0);
   ((void (*)(int, void *)) gxLoadTexMtx)(2, &s[64]);
   f1 = lbl_80564E1C * s[94];
-  if (f1 <= lbl_80564D80)
+  if (f1 <= sOnePointZero)
   {
-    f1 = lbl_80564D80;
+    f1 = sOnePointZero;
   }
-  r25 = (unsigned char *) ((int) lerpPackedColor(0, lbl_8055FAEC, lbl_80564D80 / f1));
+  r25 = (unsigned char *) ((int) lerpPackedColor(0, lbl_8055FAEC, sOnePointZero / f1));
   vo = *((void ***) (((char *) arg0) + 0x2C58));
   ((void (*)(void **)) ((void **) vo[0])[4])(vo);
   DrawList_ResetAndBeginMode2(-1);
   vo = *((void ***) (((char *) arg0) + 0x2C58));
   vr = ((int (*)(void **)) ((void **) vo[0])[4])(vo);
-  CpuLight_BeginIndirectPass(vr, *((int *) (((char *) arg0) + 0x2C54)), *((int *) (((char *) arg0) + 0x2C50)), (int) r25, lbl_8055CF74, lbl_80564D80 / (lbl_80564E20 * lbl_80564D78));
+  CpuLight_BeginIndirectPass(vr, *((int *) (((char *) arg0) + 0x2C54)), *((int *) (((char *) arg0) + 0x2C50)), (int) r25, lbl_8055CF74, sOnePointZero / (lbl_80564E20 * lbl_80564D78));
   CpuLight_DrawIndexedTriangles(verts, 0x400, ((char *) arg0) + 4, 0x1626);
   CpuLight_EndIndirectPass();
   DrawList_RestoreNormalMode();
@@ -1347,7 +1347,7 @@ extern void fn_802C03F0(void *arg0)
   s[32] = s[80];
   s[31] = lbl_80564D90;
   s[12] = lbl_80564D90;
-  s[13] = lbl_80564D80;
+  s[13] = sOnePointZero;
   s[14] = lbl_80564D90;
   PSVECCrossProduct(&s[12], &s[30], &s[27]);
   for (i = 0; i < 6; i++)
@@ -1430,7 +1430,7 @@ int fn_802C0D24(void *object) {
     return *(int *)((char *)object + 4);
 }
 
-/* Constant getter: returns 1.0f (the original keeps it as a .sdata2 float, lbl_80564D80). */
+/* Constant getter: returns 1.0f (the original keeps it as a .sdata2 float, sOnePointZero). */
 float fn_802C0D2C(void) {
     return 1.0f;
 }
@@ -1456,5 +1456,5 @@ extern char lbl_8034AD78[];
 extern int sGenSurfModPath;
 extern void GetPlayerCarIndex(int);
 extern void *getCarRecord(void);
-extern float lbl_80564D80, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
+extern float sOnePointZero, sWaveRateBase, sWaveHeightCenter, sWaveHeightSpan;
 extern float lbl_80564D90, sWaveRateRange;
