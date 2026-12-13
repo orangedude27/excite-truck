@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned char lbl_8055F0A0;
+extern unsigned char gTimerPaused;
 extern char gTimerActive;
 extern int lbl_8055F094;
 extern int lbl_8055F09C;
@@ -49,7 +49,7 @@ void initTimer(void) {
 
 /* Pause the timer: set the paused flag so elapsed time stops accumulating. */
 void fn_80236600(void) {
-#define timerPausedFlag lbl_8055F0A0
+#define timerPausedFlag gTimerPaused
     timerPausedFlag = 1;
 #undef timerPausedFlag
 }
@@ -57,7 +57,7 @@ void fn_80236600(void) {
 /* Unpause/update the timer accumulator: when the paused flag is set, fold elapsed time since pause into the base and clamp it above 1, then refresh timing state. */
 void fn_8023660C(void) {
 #define timerActiveFlag gTimerActive
-#define timerPausedFlag lbl_8055F0A0
+#define timerPausedFlag gTimerPaused
 #define timeBase lbl_8055F094
 #define pauseTime lbl_8055F09C
 #define GetCurrentTimeMs KERNEL_GetTimeMs
@@ -90,7 +90,7 @@ extern int lbl_8055F094, lbl_8055F098, lbl_8055F09C;
 void fn_80236674(void) {
     int currentTime;
 
-    if (lbl_8055F0A0 == 0) {
+    if (gTimerPaused == 0) {
         CheckGTimeFloatPrecision();
         currentTime = KERNEL_GetTimeMs();
         if (HomeMenu_isActive() != 0) {
