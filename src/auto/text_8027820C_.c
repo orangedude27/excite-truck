@@ -14,7 +14,7 @@ extern void fn_80278284(void);
 extern char moviePlayingBack;
 extern char lbl_8055F5BB;
 extern char moviePlayPending;
-extern char lbl_8055F5C8;
+extern char moviePlayFlag;
 extern int gFrameCount;
 extern int lbl_8055F5B4;
 extern int playEndTick;
@@ -51,7 +51,7 @@ void fn_80278210(void) {}
 /* Initialize the cscript movie-capture subsystem: allocate the 2-slot keyframe list and reset the recording/playback/tick-range globals. */ void initCscriptMovieCapture(void) {
     /* Initialize the cscript movie-capture subsystem: allocate the empty 2-slot
      * keyframe list and reset the recording, playback and tick-range globals. */
-#define sPlayFlag     lbl_8055F5C8
+#define sPlayFlag     moviePlayFlag
 #define sDemoActive   lbl_8055F5BB
 #define sPlayingBack  moviePlayingBack
 #define sPlayPending  moviePlayPending
@@ -379,18 +379,18 @@ int fn_802787FC(void) {
 int checkScriptedMovieGate(void) {
     /* If the current scene/object from fn_802678E4(0) is type 0x19, flag moviePlayPending
        is set, and gFrameCount < playStartTick, return 1. Otherwise return 0 when
-       moviePlayingBack is set, else return flag lbl_8055F5C8. */
+       moviePlayingBack is set, else return flag moviePlayFlag. */
     if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)moviePlayPending != 0 && gFrameCount < playStartTick) {
         return 1;
     }
-    return (unsigned char)moviePlayingBack != 0 ? 0 : (unsigned char)lbl_8055F5C8;
+    return (unsigned char)moviePlayingBack != 0 ? 0 : (unsigned char)moviePlayFlag;
 }
 
 extern char lbl_8055F5BB;
 extern char moviePlayPending;
-extern char lbl_8055F5C8;
+extern char moviePlayFlag;
 extern int gFrameCount;
-extern char lbl_8055F5C8;
+extern char moviePlayFlag;
 extern int playStartTick;
 extern int gFrameCount;
 extern float lbl_805640A8;
@@ -448,7 +448,7 @@ void fn_802788E0(float seconds) {
 #pragma pop
 void fn_8027888C(char playFlag) {
     /* Set the global scripted-movie playback flag. */
-#define sPlayFlag lbl_8055F5C8
+#define sPlayFlag moviePlayFlag
     sPlayFlag = playFlag;
 #undef sPlayFlag
 }
