@@ -20,7 +20,7 @@ __declspec(section ".sdata") extern char lbl_8055A078[];
 #define ERASER_NAME lbl_8055A078 /* .sdata string "eraser" */
 extern int lbl_8055E29C;
 extern int lbl_8055E2A0;
-void fn_8015F584(int *arg0);
+void releaseParamObject(int *arg0);
 void releaseParamEntryRegistry(int *arg0);
 extern float lbl_805617D0;
 int stricmp(const char *, const char *);
@@ -555,11 +555,11 @@ void fn_8015F554(void) {
 void fn_8015F558(void) {
     // Releases the module's two global parameter structures: the derived item-pointer array at
     // lbl_8055E2A0 and the parameter-entry registry (gParamRegistry) at lbl_8055E29C.
-    fn_8015F584(&lbl_8055E2A0);
+    releaseParamObject(&lbl_8055E2A0);
     releaseParamEntryRegistry(&gParamRegistry);
 }
 
-void fn_8015F584(int *slot) {
+void releaseParamObject(int *slot) {
     /* Destroys the object stored at *slot: frees its owned array field,
        clears its first three words, frees the object, and clears the slot. */
     void *object = *(void **)slot;
