@@ -311,7 +311,7 @@ void axSetVoiceAdpcmLoop(void *paramBlock, void *loopState) {
 }
 
 /* Set the AX voice LPF state (on/yn1) and flag LPF sync. */
-void fn_80033B74(void *vpb, short on, short yn1) {
+void axSetVoiceLpfCoefs(void *vpb, short on, short yn1) {
     int state = OSDisableInterrupts();
     *(short *)((char *)vpb + 0x200) = on;
     *(short *)((char *)vpb + 0x202) = yn1;
