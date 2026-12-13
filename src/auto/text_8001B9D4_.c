@@ -1055,10 +1055,10 @@ extern void *gLocaleInfo;
 #pragma scheduling on
 #pragma dont_inline reset
 /* Ensures an entry exists for the given key: looks it up, and creates it if not found. */
-void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
+/* Take the stat lock hook, then make sure a record for (key, name) exists in stat slot slotIndex: find it, or create it if absent. */ void ensureStatRecord(s32 slotIndex, s32 key, s32 name) {
     statLockHookMiddle();
-    if (((s32 (*)(s32, s32, s32))findStatRecord)(arg0, arg1, arg2) == 0) {
-        createStatRecord(arg0, arg1, arg2);
+    if (((s32 (*)(s32, s32, s32))findStatRecord)(slotIndex, key, name) == 0) {
+        createStatRecord(slotIndex, key, name);
     }
 }
 
