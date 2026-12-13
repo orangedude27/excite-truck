@@ -2012,7 +2012,7 @@ check:
 // Initializes the freestyle system on `owner`: load its "freestyle.val" config
 // into +0x98, construct an ArtAnim manager into +0xB8, and initialize/reset the
 // embedded subobject at +0xAC.
-void createFreestyleSystem(void *owner) {
+/* Create the freestyle system on `owner`: load its "freestyle.val" config into +0x98, construct the ArtAnim manager into +0xB8, and initialize/reset the embedded round state at +0xAC. */ void createFreestyleSystem(void *owner) {
 #define freestyleConfig gFreestyleValName
 #define managerTag      gArtAnimManagerTag
 
