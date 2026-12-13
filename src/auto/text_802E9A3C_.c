@@ -1278,20 +1278,20 @@ void fn_802EC138(void) {
 
 /* Clear the sound/music state flags and reset each of the two sound handles to
    the default volume. */
-void muteTrackMusic(void) {
-    int *handle;
-    int index;
+/* Mute the track music: clear the sound-enabled and start-pending flags, then silence both SPU voice channels (rate and volume 0). */ void muteTrackMusic(void) {
+    int *voice;
+    int i;
 
     gSoundEnabled = 0;
     gSoundStartPending = 0;
-    handle = &spuChannelSlots;
-    index = 0;
+    voice = &spuChannelSlots;
+    i = 0;
     do {
-        spuSetVoiceRate(*handle, lbl_805651C4);
-        spuSetVoiceVolume(*handle, lbl_805651C4);
-        index++;
-        handle++;
-    } while (index < 2);
+        spuSetVoiceRate(*voice, lbl_805651C4);
+        spuSetVoiceVolume(*voice, lbl_805651C4);
+        i++;
+        voice++;
+    } while (i < 2);
 }
 
 #pragma push
