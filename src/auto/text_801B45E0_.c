@@ -433,7 +433,7 @@ void findReplayFrameIndex(int queue, int targetTick) {
 #pragma pop
 extern float lbl_80562660;
 extern float replayFrameTicks;
-float replayFrameFraction(int queue, int tick) {
+/* Interpolation fraction (0..1) of tick within the replay queue's current 6-tick frame. */ float replayFrameFraction(int queue, int tick) {
     /* Return the interpolation fraction (0..1) of tick within the replay
        queue's current 6-tick frame: ticks elapsed past the frame's base tick,
        modulo 6, divided by 6.0. */
