@@ -157,7 +157,7 @@ finish:
 
 #pragma scheduling invalid_target
 /* Release texture references for each entry in the list and mark slots as invalid. */
-void fn_802919AC(void *list) {
+void releaseFlareTable(void *list) {
     void *base = list;
     void *entry = base;
     int index = 0;
@@ -479,7 +479,7 @@ extern "C" void initLensFlareSystem(void) {
 void releaseLensFlareSystem(void) {
     /* If the lens-flare system is active, release its global effects and every effect held in the flare table. */
     #define ReleaseGlobal  fn_80291AC8
-    #define ReleaseTable   fn_802919AC
+    #define ReleaseTable   releaseFlareTable
     if (gLensFlareActive != 0) {
         ReleaseGlobal();
         ReleaseTable((int *)&gFlareTable);
