@@ -97,7 +97,7 @@ void fn_80253258(void)
   DrawList_setGlobalDirection(v2);
 }
 #pragma scheduling 603
-void fn_802532BC(void *arg0) {
+void resetUiCarObject(void *arg0) {
     struct Struct_802532BC_Offset28 {
         char pad[0x28];
         int val;
@@ -207,12 +207,12 @@ void fn_802532BC(void *arg0) {
 #pragma scheduling invalid_target
 /* Initializes a wheel buffer object: sets up base state, captures a timing value, and creates front/rear wheel buffers. */
 /* Initialize the car wheel-buffer object: set base state, capture the active time, and allocate its front/rear wheel-buffer blocks. */ void *initCarWheelBufferObject(void *obj) {
-    extern void fn_802532BC(void *);
+    extern void resetUiCarObject(void *);
     extern float getActiveTimeSeconds(void);
     extern int fn_801F0008(void);
     extern int fn_801284E8(char *, int);
     extern char gStringPool[], lbl_803447CC[];
-    fn_802532BC(obj);
+    resetUiCarObject(obj);
     *(float *)((u8 *)obj + 4) = getActiveTimeSeconds();
     *(s32 *)((u8 *)obj + 0xC) = 0;
     *(s32 *)((u8 *)obj + 8) = 0;
@@ -404,7 +404,7 @@ copy_done:
 extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void fn_801F0000(s32);
 extern "C" void fn_80253C48(void *);
-extern "C" void fn_802532BC(void *);
+extern "C" void resetUiCarObject(void *);
 #pragma dont_inline on
 /* If active, clear the object and release its resources/handles, then run teardown helpers. */
 extern "C" void destroyUiCarObject(void *object) {
@@ -415,7 +415,7 @@ extern "C" void destroyUiCarObject(void *object) {
         fn_801F0000(*(s32 *)((u8 *)object + 0x18));
         fn_801F0000(*(s32 *)((u8 *)object + 0x1C));
         fn_80253C48(object);
-        fn_802532BC(object);
+        resetUiCarObject(object);
     }
 }
 #pragma dont_inline reset
