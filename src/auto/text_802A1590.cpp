@@ -261,10 +261,10 @@ extern "C" s32 fn_802A16EC(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void resetTerrainTrailHandlers(void) {
+/* Call virtual slot 2 (reset/init) on each non-null handler in the 8-entry terrain-trail table. */ extern "C" void resetTerrainTrailHandlers(void) {
     /* Call the vtable slot 2 method on each non-null object in the 8-entry global object table. */
     void ***entry = (void ***)&s_terrainTrailHandlers;
-    s32 index = 0;
+    s32 terrainIndex = 0;
     struct Dispatch {
         virtual void f0();
         virtual void f1();
@@ -273,9 +273,9 @@ extern "C" void resetTerrainTrailHandlers(void) {
     do {
         void **obj = *entry;
         if (obj != 0) ((Dispatch *)obj)->call();
-        index++;
+        terrainIndex++;
         entry++;
-    } while (index < 8);
+    } while (terrainIndex < 8);
 }
 
 /* Empty no-op hook in the C++ dispatch table build; has no effect when called. */
