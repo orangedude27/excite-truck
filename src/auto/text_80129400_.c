@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern u8 lbl_80422180[0x200];
+extern u8 sPadStateRecords[0x200];
 extern u8 lbl_804223A0[0x20];
 void updatePadState(void *arg0, s32 arg1, void *arg2);
 s32 RjoyIsPadConnected(s32);
@@ -31,7 +31,7 @@ void fn_80129400(void) {
     s32 controllerIndex;
 
     rjoyPollControllers();
-    snapshot = lbl_80422180;
+    snapshot = sPadStateRecords;
     controllerIndex = 0;
     do {
         copyControllerInputSnapshot(snapshot + 0x1C, controllerIndex);
@@ -241,7 +241,7 @@ s32 fn_80129890(void) {
     return connectedCount;
 }
 
-/* Copy the 0x64-byte state record for pad `padIndex` from lbl_80422180 (stride 0x80) into `dst` when the pad is connected; zero `dst` otherwise. Returns nonzero when the pad was connected. */
+/* Copy the 0x64-byte state record for pad `padIndex` from sPadStateRecords (stride 0x80) into `dst` when the pad is connected; zero `dst` otherwise. Returns nonzero when the pad was connected. */
 void *copyPadStateRecord(void *dst, int padIndex) {
     s32 connected;
     volatile u8 *record;
@@ -250,7 +250,7 @@ void *copyPadStateRecord(void *dst, int padIndex) {
     u32 wordA, wordB;
     connected = RjoyIsPadConnected(padIndex);
     if (connected) {
-        record = lbl_80422180 + (padIndex << 7);
+        record = sPadStateRecords + (padIndex << 7);
         out = dst;
         *(f32 *)(out + 0x00) = *(f32 *)(record + 0x1C);
         *(f32 *)(out + 0x04) = *(f32 *)(record + 0x20);
@@ -317,7 +317,7 @@ void fn_80129AEC(void *controllerIndex) {
 
 void initPadStates(void) {
     /* Initialize 4 controller state entries using the default configuration template. */
-    u8 *entry = lbl_80422180;
+    u8 *entry = sPadStateRecords;
     s32 index = 0;
     do {
         updatePadState(entry, index, lbl_804223A0);
@@ -329,7 +329,7 @@ void initPadStates(void) {
 /* Apply controller config table lbl_80422380 to all four 0x80-byte input state
  * entries. */
 void fn_80129B60(void) {
-    u8 *entry = lbl_80422180;
+    u8 *entry = sPadStateRecords;
     s32 index = 0;
     do {
         updatePadState(entry, index, lbl_80422380);
