@@ -2214,7 +2214,7 @@ void fn_801C7A6C(void) {
 extern Vec lbl_8043848C;
 /* Save the current string buffer into the "who" buffer, clear the current buffer,
    and default the "who" buffer to "nobody" if it ended up empty. */
-void fn_801C7AC4(void) {
+void applyWhoList(void) {
     strcpy(lbl_80438280, consoleLine);
     strcpy(consoleLine, emptyLineString);
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A95C);
@@ -2883,7 +2883,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0xe0)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C7AC4;
+  items[0].callback = (void *) applyWhoList;
   items[0].id = 0xf;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xe0)));
