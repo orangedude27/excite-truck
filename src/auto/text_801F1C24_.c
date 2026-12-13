@@ -260,11 +260,11 @@ void fn_801F2020(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-void *createTurnSignalSpace(void) {
+/* Allocate an 8-byte CollisionSpace tagged "MultiFacing" and register its turn.tex texture slot. */ void *createTurnSignalSpace(void) {
     /* Allocate an 8-byte CollisionSpace object: set its vtable and load "turn.tex". */
-    void *object = operatorNew(8, &sMultiFacingClassName);
-    if (object) { *(void **)object = &gCollisionSpaceVtable; *(int *)((char *)object + 4) = RegisterTextureByName(&sTurnTextureName, 0); }
-    return object;
+    void *space = operatorNew(8, &sMultiFacingClassName);
+    if (space) { *(void **)space = &gCollisionSpaceVtable; *(int *)((char *)space + 4) = RegisterTextureByName(&sTurnTextureName, 0); }
+    return space;
 }
 #pragma pop
 extern const char lbl_8033A66C[];
