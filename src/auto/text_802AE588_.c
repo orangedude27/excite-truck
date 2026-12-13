@@ -1389,7 +1389,7 @@ void fn_802B016C(void) {
 #pragma dont_inline on
 /* Performs a timed/flagged scene/state transition sequence: brackets work with
  * begin/end helpers, chooses a mode from bit 1 of getSceneState()->+0x10, toggles
- * fn_802C9C58 around drawLitBillboardPass, then runs finalization/update calls. */
+ * setCachedCullMode around drawLitBillboardPass, then runs finalization/update calls. */
 void drawFallbackScene(void) {
     long temp;
     long value;
@@ -1398,9 +1398,9 @@ void drawFallbackScene(void) {
     temp = 1;
     if ((value >> 1) & 1)
         temp = 2;
-    temp = fn_802C9C58(temp);
+    temp = setCachedCullMode(temp);
     drawLitBillboardPass(lbl_8055F974);
-    fn_802C9C58(temp);
+    setCachedCullMode(temp);
     fn_802DBECC();
     fn_802AE728();
     fn_80202718();

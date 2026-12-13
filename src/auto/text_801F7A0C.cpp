@@ -118,7 +118,7 @@ void *fn_8013184C(void);
 void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
 void *getSceneState(void);
-s32 fn_802C9C58(s32);
+s32 setCachedCullMode(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);
 void fn_802C7AD4(void);
@@ -2313,7 +2313,7 @@ extern "C" u8 lbl_8055EC40;
  * state, as this file's draw passes use them. */
 #define GetRenderState      getSceneState  /* the game's render-state block */
 #define RENDER_FLAG_MIRROR  2            /* its +0x10 bit 1: the view is mirrored, so front and back culling swap */
-#define ModelSetCullMode    fn_802C9C58  /* GXSetCullMode for the next draws; returns the mode it replaced */
+#define ModelSetCullMode    setCachedCullMode  /* GXSetCullMode for the next draws; returns the mode it replaced */
 #define ModelBeginBatch     beginModelBatch  /* start a batched submit run */
 #define ModelFlushBatch     submitModelBatch  /* submit the 9 sort groups and end the run */
 #define ModelFinishBatch    fn_802C7AD4  /* ModelFlushGroup(9): the last group, then reset */
@@ -2508,7 +2508,7 @@ void *fn_8013184C(void);
 void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
 void *getSceneState(void);
-s32 fn_802C9C58(s32);
+s32 setCachedCullMode(s32);
 void beginModelBatch(void);
 void submitModelBatch(void);
 void fn_802C7AD4(void);

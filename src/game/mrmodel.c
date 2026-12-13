@@ -2128,7 +2128,7 @@ void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask,
 }
 #pragma pop
 extern signed char gModelBatchActive;
-extern int fn_802C9C58(int);
+extern int setCachedCullMode(int);
 extern void *DrawList_getCurrentMatrix(void);
 extern float PSQUATMultiply(void *, void *);
 #pragma push
@@ -2165,7 +2165,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
     unsigned long savedMask;
 
     r21 = ((void *(*)(float, float, float))fn_802C7A3C)(fa, fb, fc);
-    savedCull = fn_802C9C58(arg2);
+    savedCull = setCachedCullMode(arg2);
     savedMask = groupDrawMask;
     groupDrawMask = 8;
     instance2 = MRModel_GetInstance(arg0);
@@ -2327,7 +2327,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
         }
     }
     groupDrawMask = savedMask;
-    fn_802C9C58(savedCull);
+    setCachedCullMode(savedCull);
 }
 #pragma pop
 /* Sets gModelMode, the model manager's mode selector: 1 normally, 2 when

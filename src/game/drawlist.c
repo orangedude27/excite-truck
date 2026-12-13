@@ -11,7 +11,7 @@ extern float lbl_80564F08;
 extern void fn_802C5F48();
 extern void LoadIntOptionValue(int, void *, int *);
 extern int registerReloadCallback(int, int);
-extern int fn_802C9C58(int);
+extern int setCachedCullMode(int);
 extern void setCameraProjection(float, float, float);
 extern float lbl_8055FC6C;
 extern void gxCompositeAlphaOverlay(int);
@@ -242,7 +242,7 @@ void fn_802C83CC(void) {
     fn_802CFFAC(0xC9, 0xC9, 0xEB);
     ((void (*)(void))fn_802C7758)();
     setDisplayMode(0);
-    fn_802C9C58(0);
+    setCachedCullMode(0);
     if (fn_80133010() != 0) {
         LoadIntOptionValue(1, lbl_8034B498, (int *)&lbl_8055FC90);
         sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)fn_802C82C0);
@@ -1319,7 +1319,7 @@ void* fn_802C9C50(void) {
     return lbl_8055FC5C;
 }
 
-/* setCullMode: set the cached cull mode (lbl_8055FC30), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ /* setCullMode: set the cached cull mode (lbl_8055FC30), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ int fn_802C9C58(int cullMode) {
+/* setCullMode: set the cached cull mode (lbl_8055FC30), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ /* setCullMode: set the cached cull mode (lbl_8055FC30), reapply it through gxApplyCullMode, and return the mode it replaced; callers save the return and restore it afterwards. */ int setCachedCullMode(int cullMode) {
     /* Set the cached cull mode, apply it to GX, and return the previous value. */
     int previousCullMode = lbl_8055FC30;
     lbl_8055FC30 = cullMode;

@@ -30,7 +30,7 @@ extern int modPoolDestroy(int);
 extern int fn_802CE850(int);
 extern int freeNewArrayBlock(int);
 extern void *getSceneState(void);
-extern int fn_802C9C58(int);
+extern int setCachedCullMode(int);
 extern void beginModelBatch(void);
 extern int DrawModelInstance(int);
 extern void submitModelBatch(void);
@@ -274,11 +274,11 @@ test:
     unsigned int sceneFrameFlags = *(unsigned int *)((char *)getSceneState() + 16);
     int cullMode = 2;
     if ((sceneFrameFlags >> 1) & 1) cullMode = 1;
-    savedCullMode = fn_802C9C58(cullMode);
+    savedCullMode = setCachedCullMode(cullMode);
     if (sPrimaryModelHandle != -1) { beginModelBatch(); DrawModelInstance(sPrimaryModelHandle); submitModelBatch(); }
-    fn_802C9C58(0);
+    setCachedCullMode(0);
     if (sSecondaryModelHandle != -1) { beginModelBatch(); DrawModelInstance(sSecondaryModelHandle); submitModelBatch(); }
-    fn_802C9C58(savedCullMode);
+    setCachedCullMode(savedCullMode);
 }
 
 #pragma scheduling invalid_target
@@ -448,7 +448,7 @@ int modPoolDestroy(int);
 int freeNewArrayBlock(int);
 void releaseModelHandle(int *);
 void *getSceneState(void);
-int fn_802C9C58(int);
+int setCachedCullMode(int);
 void beginModelBatch(void);
 int DrawModelInstance(int);
 void submitModelBatch(void);
