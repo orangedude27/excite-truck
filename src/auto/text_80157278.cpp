@@ -853,20 +853,20 @@ extern "C" void* RingTracker_create(void* self, s32 config, s32 courseIndex) {
 #pragma dont_inline reset
 #pragma auto_inline reset
 /* Conditional destructor/cleanup helper: clears embedded fields and optionally frees the object. */
-extern "C" void* freeRingObject(void* object, s32 shouldFree) {
- if (object != 0) {
- if (object != 0) {
- if ((u32)object + 8 != 0) {
- if ((u32)object + 8 != 0) {
- if ((u32)object + 8 != 0) {
- *(u32*)((char*)object + 8) = 0;
- *(u32*)((char*)object + 0xC) = 0;
- *(u32*)((char*)object + 0x10) = 0;
+/* Clear embedded fields at 0x8/0xC/0x10, then free the ring-heap object when shouldDelete > 0. */ extern "C" void* freeRingObject(void* self, s32 shouldDelete) {
+ if (self != 0) {
+ if (self != 0) {
+ if ((u32)self + 8 != 0) {
+ if ((u32)self + 8 != 0) {
+ if ((u32)self + 8 != 0) {
+ *(u32*)((char*)self + 8) = 0;
+ *(u32*)((char*)self + 0xC) = 0;
+ *(u32*)((char*)self + 0x10) = 0;
  }}}
  }
- if (shouldFree > 0) fn_80128668(object);
+ if (shouldDelete > 0) fn_80128668(self);
  }
- return object;
+ return self;
 }
 
 /* Destroy/clear embedded fields at offsets 0x08, 0x0C, 0x10 when present, then optionally free the object. */
