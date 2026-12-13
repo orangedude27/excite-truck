@@ -221,7 +221,7 @@ void fn_802B5CC4(void) {
 }
 
 extern int __cntlzw(unsigned int);
-void fn_802B5CCC(void) {
+void refreshSelectedMaterialSet(void) {
     /* Refresh the debug viewer's selected object: gather its tweakers, flag an empty layer, then run per-tweaker updates and refresh cached fields. */
     #define objectIndex debugSelectedObjectIndex
     u8 *layerState;
