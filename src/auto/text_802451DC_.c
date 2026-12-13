@@ -816,7 +816,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
 #pragma small_data off
 /* Destructor for the UI object using vtable barWidgetVTable: installs the vtable,
  * releases the owned resource handle at +0x1C, and optionally frees the object. */
-void *destroyBarWidget(void *object, int shouldDelete) {
+/* Bar widget destructor: reinstall barWidgetVTable, release the owned image art set at +0x1C, and free the object when shouldDelete > 0. */ void *destroyBarWidget(void *object, int shouldDelete) {
 #define UIWidget_vtable barWidgetVTable
 #define UIWidget_releaseResource releaseArtSet
 #define Mem_freeObject fn_80128668
