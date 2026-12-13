@@ -93,7 +93,7 @@ extern int getOrCreateDriverInterface(void);
 extern int fn_80137C98(int);
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern void saveStackHeads(void);
-extern void fn_8023DBCC(void);
+extern void restoreStackHeads(void);
 extern void UITable_WriteCell(void *, int, int, long, int);
 #pragma scheduling invalid_target
 void fn_8023D4B8(int arg0) {
@@ -139,7 +139,7 @@ void fn_8023D4B8(int arg0) {
     ((void (*)(void *, int))UITable_SelectRow)(ctx, 0);
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(tbl, -0x3E7, -0x3E7, 1);
     shutdownDriverInterfaces();
-    fn_8023DBCC();
+    restoreStackHeads();
     fn_8022D7C4(ctx, 0);
 }
 void* getControlScheme(void) {
@@ -342,7 +342,7 @@ void saveStackHeads(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_8023DBCC(void) {
+void restoreStackHeads(void) {
 #define g_savedHeadCount gSavedStackHeadCount
 #define g_savedHeads gSavedStackHeads
 #define PrepareHeadRestore setBaseEntryCount
