@@ -144,7 +144,7 @@ extern void fn_8020D0CC(int);
 extern int lbl_8055EE78;
 extern float sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_80563320;
-extern char lbl_8033C690[], lbl_8033C6A0[];
+extern char sMusicVolumeOptionKey[], lbl_8033C6A0[];
 extern void fn_8000C6E4(void);
 void fn_8020CFEC(int arg0) {
     float value;
@@ -184,7 +184,7 @@ void applyVolumeSettings(void) {
     setMusicVolumeSetting(sMusicVolume);
     setMusicMixerVolume(sMusicVolume);
     SetEffectsVolume(sEffectsVolume);
-    setFloatOption(4, lbl_8033C690, sMusicVolume);
+    setFloatOption(4, sMusicVolumeOptionKey, sMusicVolume);
     setFloatOption(4, lbl_8033C6A0, sEffectsVolume);
     applyEffectsVolume();
 }
@@ -336,7 +336,7 @@ extern "C" void fn_8020D2D4(void)
   float f22;
   float f21;
   unsigned int i;
-  char *fmt = lbl_8033C690;
+  char *fmt = sMusicVolumeOptionKey;
   if (lbl_8055EE80 != 0)
   {
     ((void (*)(void)) lbl_8055EE80)();
