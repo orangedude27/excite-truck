@@ -823,11 +823,11 @@ void fn_800063A4(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void updateHudForCurrentPlayer(void) {
-    s32 *sessionState = (s32 *)lbl_8055D350;
-    s32 playerIndex = sessionState[7];
-    s32 *overlayEntry;
-    void *overlayObject;
-    struct Dummy {
+    /* Per-frame HUD tick for the session's bound player: re-queue the player-count HUD
+     * quad layout, run the per-frame update (vtable slot 0x24) of this player's racing
+     * overlay from the overlay manager's per-player table, then tell the arena master
+     * (its slot 0x4c) about the player. */
+    struct HudOverlay {
         virtual void v0();
         virtual void v1();
         virtual void v2();
@@ -835,14 +835,18 @@ extern "C" void updateHudForCurrentPlayer(void) {
         virtual void v4();
         virtual void v5();
         virtual void v6();
-        virtual void v7();
+        virtual void update(); /* vtable slot 0x24: this overlay's per-frame update */
     };
+    s32 *session = (s32 *)lbl_8055D350;
+    s32 playerIndex = session[7]; /* SessionState.currentPlayer */
+    s32 *overlayEntry;
+    void *overlayObject;
 
-    fn_80011A5C(sessionState[5]);
+    fn_80011A5C(session[5]); /* SessionState.playerCount: queue the HUD quads */
     overlayEntry = (s32 *)&lbl_8034EEB8;
-    overlayEntry += playerIndex * 4;
-    overlayObject = (void *)overlayEntry[6];
-    ((Dummy *)overlayObject)->v7();
+    overlayEntry += playerIndex * 4; /* this player's entry in the overlay manager */
+    overlayObject = (void *)overlayEntry[6]; /* the entry's racing overlay */
+    ((HudOverlay *)overlayObject)->update();
     fn_801B84A4(playerIndex);
 }
 
