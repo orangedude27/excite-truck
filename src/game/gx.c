@@ -1304,7 +1304,7 @@ void fn_802D0014(float startValue, float endValue, float delta) {
 #pragma small_data off
 extern __declspec(section ".data") char lbl_804C97D0[0x60];
 #pragma opt_deadstores off
-void gxSetGlobalAlpha(float arg0) {
+/* Sets the global TEV K1 alpha (opaque white) from a 0..1 float, clamped to 0..255, and marks the render state dirty. */ void gxSetGlobalAlpha(float alpha) {
     extern float lbl_80564FA8;
     extern float lbl_80564F88;
     extern char lbl_804C97D0[0x60];
@@ -1315,7 +1315,7 @@ void gxSetGlobalAlpha(float arg0) {
     unsigned char temp_r6;
     GXColor color;
 
-    temp_f0 = 255.5f * arg0;
+    temp_f0 = 255.5f * alpha;
     var_f3 = 255.0f;
     var_f3 = (var_f3 < (float)(int)temp_f0) ? var_f3 : (float)(int)temp_f0;
     var_f3 = (var_f3 > lbl_80564F88) ? var_f3 : lbl_80564F88;
