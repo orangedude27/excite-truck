@@ -1962,17 +1962,17 @@ int fn_801F45D4(int object, int deleteFlag) {
 
 #pragma push
 #pragma small_data off
-void *destroySpinList(void *object, int shouldDelete) {
+/* Deleting destructor of the spin list: restore the base vtable, free the owned entries buffer if present, and optionally delete the object. */ void *destroySpinList(void *object, int shouldDelete) {
     /* Destructor-like cleanup: restore the base vtable, free the owned buffer if present, and optionally delete the object. */
     extern int freeNewArrayBlock(int);
 #define vtable lbl_8033AA90
 #define FreeArray freeNewArrayBlock
 #define DeleteObject fn_80128668
-    int ownedBuffer;
+    int entriesBuffer;
     if (object != 0) {
-        ownedBuffer = *(int *)((char *)object + 4);
+        entriesBuffer = *(int *)((char *)object + 4);
         *(void **)object = &vtable;
-        if (ownedBuffer != 0) FreeArray(ownedBuffer - 0x10);
+        if (entriesBuffer != 0) FreeArray(entriesBuffer - 0x10);
         if (shouldDelete > 0) ((int (*)(void *))DeleteObject)(object);
     }
     return object;
