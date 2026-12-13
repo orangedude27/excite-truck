@@ -12,7 +12,7 @@ extern void drawSplitScreenCenterBands(void);
 extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void drawSplitScreenStartFinishText(void);
-extern void fn_802059C0(void);
+extern void drawSplitScreenRacerProgress(void);
 extern int fn_801B8570(void);
 extern void GetPlayerCarIndex(int);
 #pragma inline no anyRacerRacing
@@ -82,7 +82,7 @@ extern double lbl_805631B0;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-void fn_802059C0(void)
+void drawSplitScreenRacerProgress(void)
 {
   double sp20;
   double sp18;
@@ -392,7 +392,7 @@ void drawSplitScreenOverlay(void) {
             drawSplitScreenDivider();
             drawSplitScreenStartFinishText();
         }
-        fn_802059C0();
+        drawSplitScreenRacerProgress();
         setViewRangeEnabled(previousState);
     }
 }
@@ -407,6 +407,6 @@ extern void drawSplitScreenCenterBands(void);
 extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void drawSplitScreenStartFinishText(void);
-extern void fn_802059C0(void);
+extern void drawSplitScreenRacerProgress(void);
 extern int fn_801B8570(void);
 extern void GetPlayerCarIndex(int);
