@@ -6127,17 +6127,17 @@ check:
 }
 
 #pragma opt_tail_call on
-extern "C" void setSoeventInstanceActive(void* instance, u8 state) {
+/* Switch a soevent instance on/off: when its active byte changes, post EFX event 12 carrying the instance id and the new state, then store it. */ extern "C" void setSoeventInstanceActive(void* soevent, u8 active) {
     /* If the instance's active/state byte at +0x40 changes, post an event (id 12) carrying its value at +0x38 and the new state, then store it. */
-    if (*(u8*)((u8*)instance + 0x40) != state) {
+    if (*(u8*)((u8*)soevent + 0x40) != active) {
         struct Local {
             s32 value;
             u8 type;
         } local;
-        local.value = *(s32*)((u8*)instance + 0x38);
-        local.type = state;
+        local.value = *(s32*)((u8*)soevent + 0x38);
+        local.type = active;
         fn_801796EC(12, (s32*)&local.value, 8);
-        *(u8*)((u8*)instance + 0x40) = state;
+        *(u8*)((u8*)soevent + 0x40) = active;
     }
 }
 
