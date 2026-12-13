@@ -602,11 +602,11 @@ void fn_801D9A08(void) {
     morphUpdateFrozen = 0;
 }
 
-/* Finds the morph-group node in the lbl_8055E96C list whose name matches arg0. */
-void *findMorphGroupByName(const char *arg0) {
-    void *node = lbl_8055E96C;
+/* Finds the morph-group node in the morphGroupList whose name matches name. */
+void *findMorphGroupByName(const char *name) {
+    void *node = morphGroupList;
     while (node != 0) {
-        if (strcmp(arg0, (const char *)node) == 0)
+        if (strcmp(name, (const char *)node) == 0)
             return node;
         node = *(void **)((char *)node + 0x54);
     }
