@@ -42,12 +42,12 @@ void *fn_8017B0B0(void *arg0) {
 
 #pragma scheduling invalid_target
 /* Initializes this object: runs base init, clears state fields, applies config values at offsets +8/+C/+10/+14, then resets runtime data. */
-void initPhobBody(void *self, float *config) {
+/* Initialize a phob body: base state-block init, clear the node list head, build the scale matrix from config[2..5], clear the phob list link, then reset simulation state. */ void initPhobBody(void *phob, float *scale) {
     initBodyStateBlock();
-    *(int *)((char *)self + 0xD0) = 0;
-    fn_8017B2D0(self, config[2], config[3], config[4], config[5]);
-    *(int *)((char *)self + 0x184) = 0;
-    resetPhobState(self);
+    *(int *)((char *)phob + 0xD0) = 0;
+    fn_8017B2D0(phob, scale[2], scale[3], scale[4], scale[5]);
+    *(int *)((char *)phob + 0x184) = 0;
+    resetPhobState(phob);
 }
 #pragma scheduling on
 void resetObjectFully(void *object) {
