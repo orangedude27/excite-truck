@@ -19837,7 +19837,7 @@ extern "C" void fn_800C687C(void) {
 
 /* Updates the home button sound archive player and, for the first four slots,
  * advances controller sound state from the manager object. */
-extern "C" void fn_800C68B0(void) {
+extern "C" void HomeButton_updateSound(void) {
     s32 index;
     u8 *manager;
     manager = (u8 *)gHomeButton;

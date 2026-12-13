@@ -241,7 +241,7 @@ extern s32 fn_800C6768(void);
 extern void fn_800C675C(void);
 extern void fn_800C6774(s32, s32, s32);
 extern void fn_800C687C(void);
-extern void fn_800C68B0(void);
+extern void HomeButton_updateSound(void);
 extern s32 fn_802D9BF0(void);
 extern void KERNEL_GetTimeMs(void);
 extern void KERNEL_Reset(s32);
@@ -310,7 +310,7 @@ void HomeMenu_processRequest(void) {
         fn_800C687C();
         *(volatile u8 *)&HomeMenu_active = 0;
     }
-    if (*(volatile u8 *)&HomeMenu_active != 0) fn_800C68B0();
+    if (*(volatile u8 *)&HomeMenu_active != 0) HomeButton_updateSound();
 }
 
 extern void *getCurrentRenderMode(void);
