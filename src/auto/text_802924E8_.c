@@ -1232,12 +1232,12 @@ padding:
 
 #pragma push
 #pragma scheduling invalid_target
-void releaseTerEffectModels(void* arg0) {
+/* Ter chunk Effect destructor helper: release every model handle (count at +0x28) and reset each slot to -1. */ void releaseTerEffectModels(void* effect) {
     /* Releases every loaded model handle in the object's model table,
        setting each slot back to -1. */
-    u8 *cursor = (u8*)arg0;
+    u8 *cursor = (u8*)effect;
     s32 i = 0;
-    while (i < *(s32*)((u8*)arg0 + 0x28)) {
+    while (i < *(s32*)((u8*)effect + 0x28)) {
         MRModel_ReleaseModel(*(s32*)(cursor + 8));
         *(s32*)(cursor + 8) = -1;
         cursor += 4;
