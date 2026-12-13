@@ -463,7 +463,7 @@ void enableCpuLighting(void) {
 #pragma pop
 
 #pragma scheduling on
-void fn_802DBECC(void) {
+void disableCpuLighting(void) {
     /* Disable CPU lighting: reinitialize the GX/TEV render state, reset TEV stage 0's
      * constant-alpha selector, and clear the CPU-lighting enabled flag. */
 #define gCpuLightEnabled lbl_8055FEB8

@@ -1116,7 +1116,7 @@ extern int lbl_802FAC30[], lbl_802FAC50[];
 extern float lbl_8055CF74, lbl_80564DD8;
 extern double lbl_80564DE0;
 extern float lbl_80564E1C, lbl_80564E20, lbl_80564E24, lbl_80564E28, lbl_80564D78;
-extern void DrawList_ResetAndBeginMode2(int), fn_802DBECC(void);
+extern void DrawList_ResetAndBeginMode2(int), disableCpuLighting(void);
 extern int CpuLight_BeginIndirectPass(int, int, int, int, float, float);
 extern void CpuLight_DrawIndexedTriangles(void *, int, void *, int), CpuLight_EndIndirectPass(void);
 extern void fn_802C03F0(void *arg0);
@@ -1320,7 +1320,7 @@ extern void fn_802C03F0(void *arg0)
   CpuLight_DrawIndexedTriangles(verts, 0x400, ((char *) arg0) + 4, 0x1626);
   CpuLight_EndIndirectPass();
   DrawList_RestoreNormalMode();
-  fn_802DBECC();
+  disableCpuLighting();
   DrawList_copyCurrentMatrix(&s[72]);
   ((void (*)(float *, float *, float *, float *)) DrawList_getViewParams)(&s[0], &s[1], &s[0], &s[0]);
   f8 = lbl_80564D7C;

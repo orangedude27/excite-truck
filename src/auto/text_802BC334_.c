@@ -1171,7 +1171,7 @@ float PSVECSquareDistance(void *, void *);
 void fn_802DCAE4(int, float *, float);
 void fn_802DC8B4(void);
 void DrawList_RestoreNormalMode(void);
-void fn_802DBECC(void);
+void disableCpuLighting(void);
 
 /* One "tree-volume" entry of the list at sTreeVolumeList (fn_802BCBDC fills one in
  * per tree-volume item, fn_802BD210 hangs the treelist.trl wrapper on it at
@@ -1242,7 +1242,7 @@ struct TreeGroup {
 /* RealName: DrawTreeVolumeCpuLights (see the comment in the body). */
 /* Queue camera-facing CPU light sprites for tree-volume frame points within radius of the player, with alpha fading over the last 50 units. */ void DrawTreeVolumeCpuLights_802BDD8C(float radius) {
 #define BeginCpuLighting   enableCpuLighting
-#define EndCpuLighting     fn_802DBECC
+#define EndCpuLighting     disableCpuLighting
 #define isDebugDrawEnabled fn_8020403C
 #define GetSwlMapSlot      fn_802C28C0
 #define BeginDrawList      DrawList_ResetAndBeginMode2

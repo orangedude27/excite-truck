@@ -31,7 +31,7 @@ extern s32 fn_802B0130(void *);
 extern float fn_801DCF48(int, float, float);
 extern void enableCpuLighting(void);
 extern void fn_802BDD58(void);
-extern void fn_802DBECC(void);
+extern void disableCpuLighting(void);
 extern void fn_802B2D94(int);
 extern void fn_802B4E30(void);
 extern char lbl_8055F980;
@@ -1371,7 +1371,7 @@ void fn_802B016C(void) {
 #define matFieldData lbl_8055F974 /* active material set +0x4 */
 #define matCacheData lbl_8055F978 /* active material set +0x8 */
 #define BeginScene   enableCpuLighting
-#define EndScene     fn_802DBECC
+#define EndScene     disableCpuLighting
 
     BeginScene();
     drawLitBillboardPass(matFieldData);
@@ -1401,7 +1401,7 @@ void drawFallbackScene(void) {
     temp = setCachedCullMode(temp);
     drawLitBillboardPass(lbl_8055F974);
     setCachedCullMode(temp);
-    fn_802DBECC();
+    disableCpuLighting();
     fn_802AE728();
     fn_80202718();
     drawShadowVolumes(0);
@@ -1416,7 +1416,7 @@ void fn_802B0218(void) {
 #define beginDebugDraw enableCpuLighting
 #define drawDebugItems fn_802B2D94
 #define clearActiveLight fn_802B4E30
-#define endDebugDraw fn_802DBECC
+#define endDebugDraw disableCpuLighting
 #define gDebugItems lbl_8055F978
     if (isDebugDrawReady() != 0) {
         beginDebugDraw();
@@ -1436,7 +1436,7 @@ void fn_802B0254(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw enableCpuLighting
 #define drawEffectDebug fn_802BDD58
-#define endDebugDraw fn_802DBECC
+#define endDebugDraw disableCpuLighting
     /* Debug overlay pass: when the debug-draw buffer is allocated, save GX state,
      * update and draw the effect/particle debug entries, then restore GX state. */
     if (isDebugDrawReady() != 0) {
