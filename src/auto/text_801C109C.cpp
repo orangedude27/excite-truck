@@ -519,7 +519,7 @@ extern "C" int initParticleSim(int, int, int, int);
 extern "C" int initParticleSim(int, int, int, int, int);
 /* Allocates a 0x70-byte object from the "ppsys" heap and initializes it
  * using the four 32-bit values stored at offsets 0x10-0x1C of params. */
-extern "C" int createParticleSimFromParams(void *params) {
+/* Allocates a 0x70-byte ppsys object and initializes it with initParticleSim from the four counts at offsets 0x10-0x1C of params. */ extern "C" int createParticleSimFromParams(void *params) {
     int obj = operatorNew(0x70, &sPpsysTag);
     if (obj != 0) {
         initParticleSim(obj,
