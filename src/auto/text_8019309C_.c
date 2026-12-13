@@ -507,7 +507,7 @@ extern char lbl_80333198[];
  * error with the car index; otherwise marks it connected, copies the vehicle's
  * initial value at +0x5B0 into +0x24C, forces the vehicle enable state, and resets
  * driver state. */
-void connectAiDriver(void *driver) {
+/* AIDriver::Connect: log an error if the driver is already connected (+0x2A4), else mark it connected, copy the vehicle's initial value at +0x5B0 into +0x24C, force the vehicle enable state and reset driver state. */ void connectAiDriver(void *driver) {
     void *vehicle;
     if (*(unsigned char *)((unsigned char *)driver + 0x2A4)) {
         Abend_Log(lbl_80333198, *(int *)((unsigned char *)driver + 0x290));
