@@ -10,7 +10,7 @@ void *Vid_GetVideoModeInfo(int);
 void selectVideoMode(int);
 void fn_802CF5F8(int);
 void initTextureState(void);
-void fn_801E2F00(void);
+void initJointPool(void);
 void fn_802C83CC(void);
 void setModelColor(int);
 unsigned char setViewRangeEnabled(int);
@@ -40,7 +40,7 @@ void InitMenuVideoMode(void) {
 #define SetVideoParam fn_802CF5F8
 #define InitTextureState initTextureState
 #define gMenuSceneFlag lbl_8055FBA8
-#define InitSomeStateA fn_801E2F00
+#define InitSomeStateA initJointPool
 #define InitSomeStateB fn_802C83CC
 #define SetDrawColor setModelColor
 #define SetViewFloats fn_802C2B78

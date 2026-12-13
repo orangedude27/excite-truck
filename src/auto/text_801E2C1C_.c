@@ -161,7 +161,7 @@ extern const char sItemNameFormat[3];
 #pragma pop
 
 #pragma pop
-void fn_801E2F00(void) {
+void initJointPool(void) {
     /* Allocate and initialize the global "Joint Pool" object and store it in lbl_8055EA50. */
     void *jointPool = operatorNew(0x20, lbl_803398D8);
     if (jointPool != 0) {
