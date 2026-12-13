@@ -2610,9 +2610,9 @@ extern "C" void fn_80215504(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
   drawTextIntArgs(*((s32 *) (((u8 *) arg0) + 8)), arg1, arg2, 0, arg4, arg5, *((s32 *) (((u8 *) arg0) + 4)), arg6, 0, 1.0f);
 }
 #pragma pop
-extern "C" void getWidgetTextScreenRect(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+/* Widget hook: report where this widget's text (+4) lies on screen by asking screenToViewportRect for its rect with the widget's style (+8) at (screenX, screenY), returning the four edges. */ extern "C" void getWidgetTextScreenRect(void *widget, s32 screenX, s32 screenY, s32 outLeft, s32 outTop, s32 outRight, s32 outBottom) {
     /* Forward screen-space query args using the two context handles stored at +4 and +8. */
-    screenToViewportRect(*(s32 *)((char *)arg0 + 8), *(s32 *)((char *)arg0 + 4), arg1, arg2, arg3, arg4, arg5, arg6);
+    screenToViewportRect(*(s32 *)((char *)widget + 8), *(s32 *)((char *)widget + 4), screenX, screenY, outLeft, outTop, outRight, outBottom);
 }
 
 /* Fixed value 4 returned by this class's no-argument virtual getter. */
