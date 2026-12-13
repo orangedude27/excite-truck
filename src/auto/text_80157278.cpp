@@ -1454,7 +1454,7 @@ found:
     }
 }
 
-extern "C" void* fn_8015868C(void* self, s32 shouldDelete) {
+extern "C" void* destroyEmbeddedTracker(void* self, s32 shouldDelete) {
     // Destroy/clear an embedded object: zero its pointer/count fields, then optionally free it.
     if (self != 0) {
         if (self != 0) {
