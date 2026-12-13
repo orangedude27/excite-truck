@@ -1329,7 +1329,7 @@ extern s32 getVehicleByNumber(s32);
 extern s32 setIdentSlotName(s32);
 extern s32 applyDriverSelection(s32, s32, s32, s32);
 extern s32 ClearAchievementBlocksThunk(void);
-extern s32 fn_80137C78(s32);
+extern s32 setBaseEntryCount(s32);
 extern s32 fn_80137C80(s32);
 extern s32 initLeagueEntry(s32);
 extern s32 sumChallengeElements(s32);
@@ -1368,7 +1368,7 @@ __declspec(section ".data") extern char sPlayerColorParamName[];
     getTutorialLevel();
     contestIndex = findTutorialContest(tutorialId);
     contest = getContestSlotEntry();
-    fn_80137C78(1);
+    setBaseEntryCount(1);
     for (driverIndex = 0; driverIndex < 1; driverIndex++) {
         s32 *driverId;
         s32 *vehicleNumber;

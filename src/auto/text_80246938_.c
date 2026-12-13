@@ -567,7 +567,7 @@ extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
 extern void openMessageDialog(void *, void *), fn_80239F74(void);
 extern s32 getCurrentIdentSlot(void);
 extern int isIdentSlotEmpty(void);
-extern void writeMemCardSaveImage(void), fn_80137C78(int);
+extern void writeMemCardSaveImage(void), setBaseEntryCount(int);
 extern char *getIdentName(int);
 extern void setIdentSlotName(const char *, int);
 extern s32 getInputNibble(void);
@@ -714,7 +714,7 @@ s32 fn_80246AE8(void) {
             case 8: writeMemCardSaveImage(); break;    /* write the memory-card save */
             case 9: /* hand the current profile slot over to player 1 */
                 saved = gMenuFlag; menuFlag = saved & 1; gMenuFlag = saved | 1;
-                setIdentSlotName(getIdentName(0), 0); fn_80137C78(1);
+                setIdentSlotName(getIdentName(0), 0); setBaseEntryCount(1);
                 priorSlot = getCurrentIdentSlot(); initLeagueEntry(getInputNibble(), priorSlot);
                 fn_80129AEC(getInputNibble()); runSingleEventSelection(); gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;
             case 10: fn_8025812C(); break;

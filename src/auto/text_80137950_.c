@@ -177,7 +177,7 @@ void fn_80137C74(void) {
 }
 
 /* Tail-call thunk: forwards to the setter (fn_800167FC) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by fn_80137C74. */
-void fn_80137C78(void) {
+void setBaseEntryCount(void) {
     fn_800167FC();
 }
 

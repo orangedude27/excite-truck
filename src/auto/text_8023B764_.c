@@ -13,7 +13,7 @@ extern s32 getCarDef(s32);
 extern s32 getInputNibble(void);
 extern s32 initLeagueEntry(s32, s32);
 extern void fn_80137C80(s32);
-extern void fn_80137C78(s32);
+extern void setBaseEntryCount(s32);
 
 extern void MRoll_Reset(void);
 extern int MRoll_SelectTrucks(int);
@@ -277,7 +277,7 @@ extern u8 lbl_8055F291;
     s32 eventIndex;
     s32 mirrorMode;
     u8 resetFlag;
-    fn_80137C78(1);
+    setBaseEntryCount(1);
     initLeagueEntry(getInputNibble(), 0);
     driverId = *(s32 *)((u8 *)getCarDef(0) + 4);
     vehicleParam = *(s32 *)((u8 *)getVehicleByIndex(*(s32 *)((u8 *)getCarDef(0) + 0x4C)) + 4);
@@ -298,7 +298,7 @@ extern u8 lbl_8055F291;
 }
 #pragma opt_propagation reset
 extern int fn_80137C74(void);
-/* Call fn_80137C80 for each index from 0 up to (but not including) fn_80137C74(), then call fn_80137C78(1). */
+/* Call fn_80137C80 for each index from 0 up to (but not including) fn_80137C74(), then call setBaseEntryCount(1). */
 void fn_8023BDEC(void) {
     int index = 0;
     goto check;
@@ -307,7 +307,7 @@ body:
     index++;
 check:
     if (index < fn_80137C74()) goto body;
-    fn_80137C78(1);
+    setBaseEntryCount(1);
 }
 
 #pragma dont_inline on
@@ -529,7 +529,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
     players = player_count;
     sign = players >> 31;
     channelCount = (sign ^ players) - sign;
-    fn_80137C78(channelCount);
+    setBaseEntryCount(channelCount);
     {
         s32 i;
         for (i = 0; i < channelCount; i++) {
