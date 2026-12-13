@@ -517,10 +517,10 @@ float fn_801725C8(float arg0) {
 void *createCarRecordSubtask(void *owner) {
     extern void *operatorNew(unsigned int, void *);
     extern char sSubtaskMgrStrings[];
-    extern char lbl_80330FE8[];
+    extern char sCarRecordSubtaskVtable[];
     void *object = operatorNew(0x12C, sSubtaskMgrStrings);
     if (object != 0) {
-        *(void **)object = lbl_80330FE8;
+        *(void **)object = sCarRecordSubtaskVtable;
         *(int *)((char *)object + 0x124) = getRealCarRecordCount();
         *(void **)((char *)object + 0x128) = owner;
     }
