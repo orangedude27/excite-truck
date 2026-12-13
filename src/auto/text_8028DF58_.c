@@ -371,15 +371,15 @@ extern void appendToList(void *, int);
 extern void noopPostCreateHook(int, int);
 extern int partmanAllocTag;
 extern int gCreatedEffectList[];
-extern int fn_8028F858(int, int);
+extern int destroyParticleSystem(int, int);
 #pragma push
 #pragma small_data off
 void destroyEffect(int arg0) {
     /* Remove arg0 from the list at gCreatedEffectList (removeParticleSystemFromBucket); if found, also remove it
-     * from lbl_804B34B0_arr and destroy it via fn_8028F858(arg0, 1). */
+     * from lbl_804B34B0_arr and destroy it via destroyParticleSystem(arg0, 1). */
     if (removeParticleSystemFromBucket(&gCreatedEffectList[0], arg0) != 0) {
         removeParticleSystemFromBucket((unsigned int *)lbl_804B34B0_arr, arg0);
-        fn_8028F858(arg0, 1);
+        destroyParticleSystem(arg0, 1);
     }
 }
 
@@ -449,7 +449,7 @@ void destroyCachedEmitter(int emitter) {
     /* If the emitter is in the emitterCache pool, remove it from the global emitter list and destroy it. */
     if (releaseTableCacheRef(&emitterCache[0], (unsigned int)emitter) != 0) {
         releaseTableCacheRef(&gPrimaryEmitterList, (unsigned int)emitter);
-        fn_8028F858(emitter, 1);
+        destroyParticleSystem(emitter, 1);
     }
 }
 
@@ -1101,7 +1101,7 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
 void fn_8028F854(void) {}
 
 /* Destroys an object: releases its subobject, frees its buffer, and optionally deletes it. */
-int fn_8028F858(int object, int shouldDelete) {
+int destroyParticleSystem(int object, int shouldDelete) {
     int buffer;
     if (object != 0) {
         releaseTextureRef(*(int *)(object + 0xA4));
