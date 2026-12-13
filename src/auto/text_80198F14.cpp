@@ -2724,23 +2724,28 @@ extern char sBaseShapeVtable[];
  
  
  
+/* Sphere shape constructor: run the shared base-shape constructor and install
+ * sSphrShapeVtable; when the parameters came from a file (byteSwap) reverse the bytes
+ * of the packed radius word (+0x24) and of the three words at +0x28..+0x33, adding the
+ * 3.35 radius offset for shape id 0x3EB. Then clear the derived floats at
+ * +0x34..+0x48, the one at +0x50 and the flag byte at +0x4C. */
 extern "C" void* initSphereShape(void* shape, void* owner, s32 byteSwap) {
     ((void(*)(void*,s32,s32))initBaseShape)(shape, (s32)owner, byteSwap);
     *(void**)shape = &sSphrShapeVtable;
     if (byteSwap != 0) {
-        u8 *p = (u8 *)shape + 0x24;
-        u8 b0 = p[0];
-        u8 b1 = p[1];
-        p[0] = p[3];
-        p[3] = b0;
-        p[1] = p[2];
-        p[2] = b1;
+        u8 *params = (u8 *)shape + 0x24;
+        u8 first = params[0];
+        u8 second = params[1];
+        params[0] = params[3];
+        params[3] = first;
+        params[1] = params[2];
+        params[2] = second;
         for (s32 i = 0; i < 3; i++) {
-            u8 *q = (u8 *)shape + 0x28 + i * 4;
+            u8 *word = (u8 *)shape + 0x28 + i * 4;
             for (s32 j = 0; j < 2; j++) {
-                u8 t = q[j];
-                q[j] = q[3 - j];
-                q[3 - j] = t;
+                u8 t = word[j];
+                word[j] = word[3 - j];
+                word[3 - j] = t;
             }
         }
         if (*(s32*)((u8*)shape + 0x20) == 0x3EB)
