@@ -67,7 +67,7 @@ void *destroyFontObject(void *self, int freeSelf) {
     return self;
 }
 #pragma pop
-void *fn_8024C3FC(void *object, int deleteFlag) {
+void *destroyMessageWidget(void *object, int deleteFlag) {
     /* Deleting-destructor-like helper: releases the owned object at +0x34 when present, frees this object if requested, and returns it. */
     struct Local { char pad[0x34]; void *owned; } *obj = object;
     if (object != 0) {
