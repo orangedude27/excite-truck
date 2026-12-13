@@ -7,7 +7,7 @@ typedef int M2C_UNK;
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
 extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
-extern f32 lbl_80561648, lbl_8056164C, sTimerStep;
+extern f32 lbl_80561648, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
 extern f32 fn_80141C9C(f32);
@@ -53,7 +53,7 @@ extern u8 lbl_8032E1D8[];
 extern u8 lbl_8032E1CC[];
 extern u8 lbl_80559FB8[];
 extern s32 gFrameCount;
-extern f32 sCurrentGameTime, lbl_8056163C, lbl_8056164C;
+extern f32 sCurrentGameTime, lbl_8056163C, sOneScale;
 extern u8 lbl_80559F04;
 extern u8 lbl_80559F08;
 extern u8 lbl_80559F0C;
@@ -250,7 +250,7 @@ extern u8 lbl_8032D358[];
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, void *);
-extern f32 lbl_8056163C, lbl_8056164C, lbl_80561670, lbl_805616C8;
+extern f32 lbl_8056163C, sOneScale, lbl_80561670, lbl_805616C8;
 extern f64 lbl_805616A0;
 extern f64 fn_8002EFB4(f64, f64);
 extern s32 fn_80147940(void *, void *, void *, s32);
@@ -595,7 +595,7 @@ u32 updateTargetScorePanel(s32 selfAddr, void *aArg, void *listArg, s32 unused) 
     i = 0;
     if (startValue != 0 && *(f32 *)(self + 4) > lbl_80561648) {
         f32 now = sCurrentGameTime;
-        clampedSpan = lbl_8056164C;
+        clampedSpan = sOneScale;
         ratio = now - *(f32 *)(self + 4);
         ratio = (ratio - lbl_80561648) / clampedSpan;
         clampedSpan = (clampedSpan < ratio) ? clampedSpan : ratio;
@@ -1048,7 +1048,7 @@ f32 fn_8014AD6C(void *object) {
 
 extern s32 getGameFlowState(void);
 extern f32 getGlobalTimeScale(void);
-extern f32 lbl_8056164C;
+extern f32 sOneScale;
 extern f32 sTimerStep;
 extern void fn_8001DFF0(void);
 extern u32 updateTargetScorePanel(s32, void *, void *, s32);
@@ -1061,7 +1061,7 @@ void fn_8014AD74(void *obj) {
     if (((u32)__cntlzw((u32)state) >> 5) != 0) {
         step = getGlobalTimeScale();
     } else {
-        step = lbl_8056164C;
+        step = sOneScale;
     }
     *(f32 *)((u8 *)obj + 8) += sTimerStep * step;
 }
@@ -1167,7 +1167,7 @@ u8 fn_8014AEE8(void *object) {
     return ((u8 *)object)[4];
 }
 
-/* If active, advance the timer at offset 0xC by sTimerStep scaled by getGlobalTimeScale() when getGameFlowState() == 2, otherwise by lbl_8056164C. */
+/* If active, advance the timer at offset 0xC by sTimerStep scaled by getGlobalTimeScale() when getGameFlowState() == 2, otherwise by sOneScale. */
 void advanceActiveTimer(void *object) {
     f32 deltaScale;
     if (*((u8 *)object + 4) != 0) {
@@ -1175,7 +1175,7 @@ void advanceActiveTimer(void *object) {
         if (((u32)__cntlzw((u32)state) >> 5) != 0) {
             deltaScale = getGlobalTimeScale();
         } else {
-            deltaScale = lbl_8056164C;
+            deltaScale = sOneScale;
         }
         *(f32 *)((u8 *)object + 0xC) += sTimerStep * deltaScale;
     }
@@ -1399,7 +1399,7 @@ f32 fn_8014C8B4(f32 inMin, f32 inMax, f32 outMin, f32 outMax, f32 value) {
     /* Normalize value from [inMin, inMax] into [0, 1], clamp to that range,
      * then linearly interpolate between outMin and outMax. */
     f32 t = (value - inMin) / (inMax - inMin);
-    t = (lbl_8056164C < t) ? lbl_8056164C : t;
+    t = (sOneScale < t) ? sOneScale : t;
     t = (t > lbl_80561648) ? t : lbl_80561648;
     return outMin + t * (outMax - outMin);
 }
@@ -1582,7 +1582,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
 
     for (k = 0; k < 6; k++) shown[k] = 0;
     initTreeIterator(it, p8 + 0x124C, 0);
-    f24 = lbl_8056164C;
+    f24 = sOneScale;
     f26 = lbl_8056163C;
     f25 = lbl_80561680;
 
@@ -1606,12 +1606,12 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             drawEntryText(&t80);
                         }
                         for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
-                            f27 = fn_8014C8F8(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, lbl_8056164C);
+                            f27 = fn_8014C8F8(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
                             fn_8014C978(&r148, &r120);
-                            fn_80147EE0(&r148, fn_8014C8B4(lbl_80561648, lbl_8056164C, lbl_80561674, lbl_8056164C, f27));
+                            fn_80147EE0(&r148, fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
-                            if (fn_8014C88C(f27, lbl_8056164C) != 0) {
+                            if (fn_8014C88C(f27, sOneScale) != 0) {
                                 u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
                                 if (result != 0) c = (c & 0xFFFFFF) | 0x70000000;
                                 ((void (*)(void *, u32, s32))drawArtPanel)(&r148, c, bcVal);
@@ -1629,15 +1629,15 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     p8 = *(u8 **)(p8 + 0x1254);
     if (p8 != 0) {
         f25 = getGameTimeSeconds();
-        f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : lbl_8056164C;
+        f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : sOneScale;
         f25 = (f25 - fn_8014C838(p8)) * f24;
-        f27 = fn_8014C8B4(lbl_8056163C, lbl_80561684, lbl_80561648, lbl_8056164C, f25);
-        f30 = fn_8014C8B4(lbl_80561684, lbl_8056165C, lbl_80561648, lbl_8056164C, f25);
+        f27 = fn_8014C8B4(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
+        f30 = fn_8014C8B4(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
         count = fn_80144C90(fn_8014AED8(p8));
         if (fn_8014AD64(p8) > 0) {
             Rect *t;
-            f24 = fn_8014C8F8(f27, lbl_80561648, lbl_8056164C);
-            f28 = fn_8014C8B4(lbl_80561648, lbl_8056164C, lbl_8056164C, lbl_80561688, f24);
+            f24 = fn_8014C8F8(f27, lbl_80561648, sOneScale);
+            f28 = fn_8014C8B4(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
             names.c = (count >= 5) ? fn_8014C830((s32)p8) : fn_8014C828((s32)p8);
             if (count < 5) {
@@ -1648,24 +1648,24 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     hudPrintFormatted(ta, (s32)tb, &lbl_80559EC4, names.c, f24);
             } else {
                 s32 col;
-                f24 = fn_8014C8B4(lbl_80561648, lbl_80561684, lbl_80561648, lbl_8056164C, f25);
+                f24 = fn_8014C8B4(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
                 col = fn_80144C68(0xFF, 0xC1, 0, 0);
                 fn_80232928(fn_80144C68(0xFF, 0xFF, 0xFF, 0xFF));
                 if (f24 < lbl_8056168C) {
                     Text *tx;
-                    f24 = fn_8014C8B4(lbl_80561648, lbl_8056168C, lbl_80561648, lbl_8056164C, f24);
+                    f24 = fn_8014C8B4(lbl_80561648, lbl_8056168C, lbl_80561648, sOneScale, f24);
                     tx = (Text *)mgr->text(((Strings *)strings)->s0);
                     if (tx != 0) {
                         fn_8014C920(&tA0, tx);
-                        tA0.scale = fn_8014C8B4(lbl_80561648, lbl_8056164C, lbl_80561674 * tA0.scale, tA0.scale, f24);
-                        f24 = fn_80144C80(lbl_80561648, lbl_8056164C, f24);
+                        tA0.scale = fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
+                        f24 = fn_80144C80(lbl_80561648, sOneScale, f24);
                         tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         hudSetEntryText(&tA0, &lbl_80559EC4, fn_8014C830((s32)p8));
                     }
                 } else {
                     Text *ta, *tb;
-                    f24 = fn_8014C8B4(lbl_80561694, lbl_8056164C, lbl_80561648, lbl_8056164C, f24);
+                    f24 = fn_8014C8B4(lbl_80561694, sOneScale, lbl_80561648, sOneScale, f24);
                     ta = (Text *)mgr->text((void *)names.a);
                     tb = (Text *)mgr->text((void *)names.b);
                     if (ta != 0 && tb != 0) {
@@ -1685,7 +1685,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 fn_801460F4(&r170);
                 if (isNearlyZero(f30) != 0) {
                     Rect *found;
-                    f24 = fn_8014C8B4(lbl_80561648, lbl_80561658, lbl_80561648, lbl_8056164C, f25);
+                    f24 = fn_8014C8B4(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
                     found = 0;
                     for (k = 0; k < 6; k++) {
                         if (fn_8014C964(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0(p8)) != 0) {
@@ -1713,7 +1713,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 } else {
                     Rect *found2 = (Rect *)mgr->rect(strings + 0x20c);
                     if (found2 != 0) {
-                        f24 = fn_8014C8B4(lbl_80561648, lbl_8056164C, lbl_80561688, lbl_8056164C, f30);
+                        f24 = fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
                         fn_8014C978(&r1C0, t);
                         fn_8014C7B4(&r170, found2);
                         r170.w = f24 * fn_80144C80(r1C0.w, r170.w, f30);
@@ -1727,7 +1727,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 fn_8014C978(&r1E8, &r170);
                 {
                     u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
-                    f29 = lbl_8056164C;
+                    f29 = sOneScale;
                     f26 = f29 - f30;
                     f28 = lbl_8056169C;
                     f25 = lbl_8056163C;
@@ -1736,7 +1736,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         if (count >= 5) {
                             f32 alpha;
                             s32 col2;
-                            f24 = fn_8014C8B4(lbl_80561648, lbl_80561698, lbl_80561648, lbl_8056164C, f27);
+                            f24 = fn_8014C8B4(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
                             fn_8014C978(&r210, &r1E8);
                             fn_80147EE0(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)fn_8014C808(c);
@@ -1915,7 +1915,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
         f32 d = *(f32 *)((u8 *)obj + 0x8DC) - *(f32 *)((u8 *)obj + 0x8D4);
         t = (t > d) ? t : d;
     }
-    if (t < lbl_8056164C) return;
+    if (t < sOneScale) return;
     ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(storage, 0x64, strs + 0x384, arg2);
     a = (Rec *)((Acc *)arg1)->get(storage);
     ((s32 (*)(char *, s32, char *, ...))boundedSprintf)(storage, 0x64, strs + 0x398, arg2);
@@ -1926,16 +1926,16 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
         if (time < lbl_8056163C) {
             f32 x = (time - lbl_80561648) / lbl_805616C8;
             v = *a;
-            x = (lbl_8056164C < x) ? lbl_8056164C : x;
+            x = (sOneScale < x) ? sOneScale : x;
             x = (x > lbl_80561648) ? x : lbl_80561648;
-            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * lbl_8056164C);
+            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * sOneScale);
         } else {
             f32 *pa = (f32 *)a, *pb = (f32 *)b, *pv = (f32 *)&v;
-            f32 x = lbl_80561670 * time - lbl_8056164C;
-            f32 y = lbl_8056164C - x;
+            f32 x = lbl_80561670 * time - sOneScale;
+            f32 y = sOneScale - x;
             f32 w = x * x;
             f32 h = y * y;
-            h = lbl_8056164C - h;
+            h = sOneScale - h;
             v = *a;
             pv[1] = pa[1] + h * (pb[1] - pa[1]);
             pv[2] = pa[2] + w * (pb[2] - pa[2]);
@@ -3434,7 +3434,7 @@ static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
 #pragma dont_inline on
 void fn_80150BDC(void *arg0) {
     char *b = (char *)arg0;
-    f32 f29 = sTimerStep, f30 = lbl_8056164C, f31 = lbl_80561648;
+    f32 f29 = sTimerStep, f30 = sOneScale, f31 = lbl_80561648;
     f32 f28 = lbl_805616E0, f27 = lbl_80561638;
     s32 r30, r31, played;
     void *r25, *r23, *r26;
@@ -3553,7 +3553,7 @@ void fn_80150BDC(void *arg0) {
         }
     }
 
-    f31 = lbl_8056164C; f30 = lbl_80561648; f29 = lbl_805616E8;
+    f31 = sOneScale; f30 = lbl_80561648; f29 = lbl_805616E8;
     {
         s32 r22, r29;
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x330); r22++, r29 += 4) {
@@ -3579,7 +3579,7 @@ void fn_80150BDC(void *arg0) {
         }
     }
 
-    f29 = lbl_8056164C; f30 = lbl_80561648; f31 = lbl_805616E8;
+    f29 = sOneScale; f30 = lbl_80561648; f31 = lbl_805616E8;
     {
         s32 r22, r29;
         for (r22 = 0, r29 = 0; r22 < *(s32 *)(b + 0x3BC); r22++, r29 += 4) {
@@ -3954,7 +3954,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
  } else if (*(s32 *)(stateEntry + 4) == 1) {
      animateColors = 1;
  } else {
-     animateColors = (f32)__fabs((f64)(*(f32 *)(stateEntry + 0x1C) - lbl_8056164C)) <= s_floatEpsilon[0];
+     animateColors = (f32)__fabs((f64)(*(f32 *)(stateEntry + 0x1C) - sOneScale)) <= s_floatEpsilon[0];
  }
  entryIndex = 0;
  entryOffset = 0;
@@ -4027,7 +4027,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
         matrix[1] = lbl_80561648;
         matrix[2] = -s;
         matrix[3] = lbl_80561648;
-        matrix[4] = lbl_8056164C;
+        matrix[4] = sOneScale;
         matrix[5] = lbl_80561648;
         matrix[6] = s;
         matrix[7] = lbl_80561648;
@@ -4053,7 +4053,7 @@ extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
 extern s32 lbl_80559EDC, lbl_8055E254;
-extern f32 lbl_80561638,lbl_8056163C,lbl_8056164C,lbl_805616FC,lbl_80561700;
+extern f32 lbl_80561638,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
 extern f64 lbl_805616A0,lbl_80561708;
 #pragma push
 #pragma dont_inline off
@@ -4117,7 +4117,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     a[1] = lbl_80561648;
     a[3] = lbl_80561648;
     a[2] = -s;
-    a[4] = lbl_8056164C;
+    a[4] = sOneScale;
     a[5] = lbl_80561648;
     a[6] = s;
     a[7] = lbl_80561648;
@@ -4130,7 +4130,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     b[1] = lbl_80561648;
     b[3] = lbl_80561648;
     b[2] = -s;
-    b[4] = lbl_8056164C;
+    b[4] = sOneScale;
     b[5] = lbl_80561648;
     b[6] = s;
     b[7] = lbl_80561648;
@@ -4157,7 +4157,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     c = (f32)cos(val_f31);
     s = (f32)sin(val_f31);
 
-    a[0] = lbl_8056164C;
+    a[0] = sOneScale;
     a[1] = lbl_80561648;
     a[2] = lbl_80561648;
     a[3] = lbl_80561648;
@@ -4173,7 +4173,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
 
     val_f29 *= lbl_805616FC;
 
-    r30[0] = lbl_8056164C;
+    r30[0] = sOneScale;
     r30[1] = lbl_80561648;
     r30[2] = lbl_80561648;
     r30[3] = lbl_80561648;
@@ -4237,7 +4237,7 @@ void fn_80151E60(void *arg0, s32 arg1, s32 arg2) {
     r30[1] = lbl_80561648;
     r30[2] = -s;
     r30[3] = lbl_80561648;
-    r30[4] = lbl_8056164C;
+    r30[4] = sOneScale;
     r30[5] = lbl_80561648;
     r30[6] = s;
     r30[7] = lbl_80561648;
@@ -4305,7 +4305,7 @@ extern "C" void MRModel_SetInstanceTransform(s32, f32 *);
 extern "C" void *getSceneState(void);
 #pragma cplusplus off
 extern s32 lbl_80559ED4, lbl_80559ED8;
-extern f32 lbl_8056163C, lbl_80561648, lbl_8056164C, lbl_805616B8;
+extern f32 lbl_8056163C, lbl_80561648, sOneScale, lbl_805616B8;
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -4357,23 +4357,23 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     mat.m[10] = ((mat.m[10] + out[1]) + center[1]) + lbl_80561648;
     mat.m[11] = (mat.m[11] + out[2]) + center[2];
     values.m[10] += lbl_80561648;
-    mat.m[0] = mat.m[0] * (f32)lbl_8056164C;
-    mat.m[1] = mat.m[1] * (f32)lbl_8056164C;
-    mat.m[2] = mat.m[2] * (f32)lbl_8056164C;
-    mat.m[3] = mat.m[3] * (f32)lbl_8056164C;
-    mat.m[4] = mat.m[4] * (f32)lbl_8056164C;
-    mat.m[5] = mat.m[5] * (f32)lbl_8056164C;
-    mat.m[6] = mat.m[6] * (f32)lbl_8056164C;
-    mat.m[7] = mat.m[7] * (f32)lbl_8056164C;
-    mat.m[8] = mat.m[8] * (f32)lbl_8056164C;
-    t9 = values.m[0] * (f32)lbl_8056164C;
-    t10 = values.m[1] * (f32)lbl_8056164C;
-    t11 = values.m[2] * (f32)lbl_8056164C;
-    t12 = values.m[3] * (f32)lbl_8056164C;
-    t13 = values.m[4] * (f32)lbl_8056164C;
-    t14 = values.m[5] * (f32)lbl_8056164C;
-    t15 = values.m[6] * (f32)lbl_8056164C;
-    t16 = values.m[7] * (f32)lbl_8056164C;
+    mat.m[0] = mat.m[0] * (f32)sOneScale;
+    mat.m[1] = mat.m[1] * (f32)sOneScale;
+    mat.m[2] = mat.m[2] * (f32)sOneScale;
+    mat.m[3] = mat.m[3] * (f32)sOneScale;
+    mat.m[4] = mat.m[4] * (f32)sOneScale;
+    mat.m[5] = mat.m[5] * (f32)sOneScale;
+    mat.m[6] = mat.m[6] * (f32)sOneScale;
+    mat.m[7] = mat.m[7] * (f32)sOneScale;
+    mat.m[8] = mat.m[8] * (f32)sOneScale;
+    t9 = values.m[0] * (f32)sOneScale;
+    t10 = values.m[1] * (f32)sOneScale;
+    t11 = values.m[2] * (f32)sOneScale;
+    t12 = values.m[3] * (f32)sOneScale;
+    t13 = values.m[4] * (f32)sOneScale;
+    t14 = values.m[5] * (f32)sOneScale;
+    t15 = values.m[6] * (f32)sOneScale;
+    t16 = values.m[7] * (f32)sOneScale;
     values.m[0] = t9;
     values.m[1] = t10;
     values.m[2] = t11;
@@ -4382,7 +4382,7 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     values.m[5] = t14;
     values.m[6] = t15;
     values.m[7] = t16;
-    values.m[8] = values.m[8] * (f32)lbl_8056164C;
+    values.m[8] = values.m[8] * (f32)sOneScale;
     if ((*(u32 *)((u8 *)getSceneState() + 0x10) & 2) != 0) {
         values.m[0] = -values.m[0]; values.m[1] = -values.m[1]; values.m[2] = -values.m[2];
         mat.m[0] = -mat.m[0]; mat.m[1] = -mat.m[1]; mat.m[2] = -mat.m[2];
@@ -4659,7 +4659,7 @@ extern s32 findLapNumberElement(s32);
 extern void fn_80013EAC(s32, s32, s32);
 extern void writeTextNumber(void *, s32, s32);
 extern void *fn_80204CF0(void);
-extern f32 lbl_805616E4, lbl_80561694, lbl_8056168C, lbl_80561710, lbl_8056164C, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
+extern f32 lbl_805616E4, lbl_80561694, lbl_8056168C, lbl_80561710, sOneScale, lbl_80561648, lbl_805616B8, lbl_805616BC, lbl_80561674, lbl_8056163C;
 #pragma cplusplus off
 extern void hudDrawWidgetPair(s32, void *, void *, s32);
 #pragma cplusplus off
@@ -4709,17 +4709,17 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
     if (x < v9) drawCountdownTimer();
     if (isChallengeTaskActive() == 0) {
     if (x < smooth) {
-        clamped = lbl_8056164C;
+        clamped = sOneScale;
         u = (x - v1) / (v2 - v1);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
-        fv = clamped * lbl_8056164C;
+        fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
         { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r30 = ((Dummy *)obj)->method(strings + 0xC54); }
         { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r26 = ((Dummy *)obj)->method(strings + 0xC60); }
         notifyScoreOverlayUpdate(GetPlayerCarIndex(arg1), 0);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC74), smooth);
             formatGroupedInt(buf80, 0x14, fn_80160A90());
@@ -4733,7 +4733,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf60 + 0x1C) = *(s32 *)(r30 + 0x1C);
             GetRacerCount();
             *(f32 *)(buf60 + 4) -= lbl_8056163C * parseScaledTextNumber(buf60, buf80);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf60, r26, buf80, smooth);
         }
@@ -4748,11 +4748,11 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
         }
         { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } hudDrawWidgetPair(obj, strings + 0x334, strings + 0x228, r30); }
         { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } hudDrawWidgetPair(obj, strings + 0x350, strings + 0x360, 0); }
-        clamped = lbl_8056164C;
+        clamped = sOneScale;
         u = (x - v4) / (v5 - v4);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
-        fv = clamped * lbl_8056164C;
+        fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
         { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } r26 = ((Dummy *)obj)->method(strings + 0xC90); }
         { s32 obj; switch (GetRacerCount()) { default: obj = raceLayout1P; break; case 2: obj = raceLayout2P; break; } v344 = ((Dummy *)obj)->method(strings + 0x344); }
@@ -4760,25 +4760,25 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             diff = *(f32 *)(arg0 + 0x8DC) - *(f32 *)(arg0 + 0x8D4);
             maxv = lbl_80561648;
             maxv = (diff >= maxv) ? diff : maxv;
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             interpolateHudEntry(buf40, r26, v344, smooth);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
             ((void (*)(void *, f32))fn_80149588)(buf40, maxv);
         }
     }
     if (x < v6) {
-        clamped = lbl_8056164C;
+        clamped = sOneScale;
         u = (x - v7) / (v9 - v7);
         clamped = (clamped < u) ? clamped : u;
         clamped = (clamped > lbl_80561648) ? clamped : lbl_80561648;
-        fv = clamped * lbl_8056164C;
+        fv = clamped * sOneScale;
         v1 = lbl_80561648 + fv;
         r30 = (s32)fn_80013DF0(arg1, fv);
         r26 = findLapNumberElement(arg1);
         if (r28 != 0 && r27 != 0 && r30 != 0 && r26 != 0) {
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xCB8), smooth);
             r27 = *(s32 *)((u8 *)getGameStateSub() + 8);
@@ -4793,7 +4793,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             *(s32 *)(buf8 + 0x1C) = *(s32 *)(r30 + 0x1C);
             GetRacerCount();
             *(f32 *)(buf8 + 4) -= lbl_8056163C * parseScaledTextNumber(buf8, buf28);
-            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > lbl_8056164C) ? lbl_8056164C : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
+            smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted(buf8, r26, buf28, smooth);
             fn_80013EAC(arg1, 0, r27);
@@ -5229,7 +5229,7 @@ void fn_80154D30(char *p) {
     fallback=strings+0xd14; sound1=strings+0xd30; sound2=strings+0xd3c;
     entry=p;
     table=(void **)gCarTable;
-    zero=lbl_8056164C;
+    zero=sOneScale;
     for(;i<*(s32 *)(p+0xfe4);table++,entry+=0xc0,i++) {
         iscar=(*(s32 *)((char *)*table+0x10)==0x41434152);
         obj=(char *)operatorNew(0x126c, strings+0xd24);
@@ -5372,7 +5372,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
     u8 *entry,*flags,*owner,*node,*next,*prev,*obj;
     if(state==0)flag=0;
     else if(state==1)flag=1;
-    else flag=(f32)__fabs(*(const f32 *)((const u8 *)(p)-0x8c)-lbl_8056164C)<=s_floatEpsilon[0];
+    else flag=(f32)__fabs(*(const f32 *)((const u8 *)(p)-0x8c)-sOneScale)<=s_floatEpsilon[0];
     if(flag){
         i=0;
         while(i<*(const s32 *)((const u8 *)(arg0)+0x18)){
@@ -5516,7 +5516,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
     if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= s_floatEpsilon[0] &&
         ((VArg0 *)k.self)->v6(k.index) &&
         fn_80161BB8() == 0 && *(s32 *)(k.player+0x1F0) == 0x50) {
-        one=lbl_8056164C; zero=lbl_80561648; height=lbl_8056172C; duration=lbl_80561730; threshold=lbl_8056163C;
+        one=sOneScale; zero=lbl_80561648; height=lbl_8056172C; duration=lbl_80561730; threshold=lbl_8056163C;
         k.slot = k.self + k.index * 0xC0;
         first=mat1;
         for (i = 0; i < *(s32 *)(k.self+0x330); i++) {
@@ -5548,7 +5548,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
             }
         }
         {
-        f32 one2=lbl_8056164C, zero2=lbl_80561648, height2=lbl_8056172C, duration2=lbl_80561730;
+        f32 one2=sOneScale, zero2=lbl_80561648, height2=lbl_8056172C, duration2=lbl_80561730;
         second=mat2;
         for (i = 0; i < *(s32 *)(k.self+0x3BC); i++) {
             entry=(*(u8 ***)(k.self+0x3B8))[i];
@@ -6768,7 +6768,7 @@ extern unsigned long lbl_80559E94;
 extern unsigned long lbl_80559E9C;
 extern s32 getGameFlowState(void);
 extern f32 getGlobalTimeScale(void);
-extern f32 lbl_8056164C;
+extern f32 sOneScale;
 extern f32 sTimerStep;
 extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
