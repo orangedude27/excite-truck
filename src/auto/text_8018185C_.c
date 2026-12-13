@@ -954,9 +954,9 @@ extern "C" void fn_80182DF4(void *arg0) {
     d11.x = q11.x - self->pos.x; d11.y = q11.y - self->pos.y; d11.z = q11.z - self->pos.z;
     fn_801A0258(self->group, &d11, &sizeC, lbl_80561D88, mass, f30, f29, f28);
 
-    center.z = 0.5f * (maxZ + minZ);
-    center.y = 0.5f * (maxY + minY);
-    center.x = 0.5f * (maxX + minX);
+    center.z = lbl_80561CDC * (maxZ + minZ);
+    center.y = lbl_80561CDC * (maxY + minY);
+    center.x = lbl_80561CDC * (maxX + minX);
     obj2 = operatorNew(0x74, lbl_8055A3F0);
     if (obj2 != 0) {
         obj2 = initBoxShapeFromBounds(obj2, self->frame, &center, self, lbl_80561CF8 * mass, f30,
