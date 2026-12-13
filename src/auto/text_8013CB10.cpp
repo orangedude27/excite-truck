@@ -1794,7 +1794,7 @@ extern f32 lbl_805614A4;
 extern f32 lbl_805614AC;
 extern f32 lbl_80561530;
 extern f32 lbl_80561538;
-extern f32 lbl_8056153C;
+extern f32 kHudAlphaMax;
 extern f32 lbl_80561540;
 extern f32 lbl_80561498;
 extern f32 lbl_805614FC;
@@ -1964,9 +1964,9 @@ extern "C" void fn_8013F434(void) {
 
 extern "C" f32 lbl_80561530;
 extern "C" f32 lbl_80561538;
-extern "C" f32 lbl_8056153C;
+extern "C" f32 kHudAlphaMax;
 extern "C" f32 lbl_80561540;
-extern "C" f32 lbl_805614A4, lbl_805614AC, lbl_80561530, lbl_80561538, lbl_8056153C, lbl_80561540;
+extern "C" f32 lbl_805614A4, lbl_805614AC, lbl_80561530, lbl_80561538, kHudAlphaMax, lbl_80561540;
 #pragma push
 #pragma processor 750
 #pragma scheduling on
@@ -1976,7 +1976,7 @@ extern "C" s32 timerFractionToAlpha(f32 value) {
     f32 normalized = (value - 0.2f) / 0.6f;
     f32 clamped = (1.0f < normalized) ? 1.0f : normalized;
     clamped = (clamped > 0.0f) ? clamped : 0.0f;
-    return (s32)(lbl_8056153C + clamped * lbl_80561540);
+    return (s32)(kHudAlphaMax + clamped * lbl_80561540);
 }
 #pragma dont_inline reset
 #pragma pop
