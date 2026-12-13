@@ -1726,7 +1726,7 @@ extern "C" void updateCursorIconSelection(void *widget, s32 mode) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 fn_8021A9A4(void *arg0) {
+extern "C" s32 getCursorIconState(void *arg0) {
     unsigned char *base = (unsigned char *)arg0;
     unsigned int flag = *(unsigned char *)getUiModeFlag();
     s32 first, second;
