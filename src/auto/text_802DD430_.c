@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *, int, int);
-extern int lbl_8055FE90;
+extern int gCpuLightStaticDtor;
 extern short lbl_8055FE98;
 extern short lbl_8055FE9A;
 extern short lbl_8055FE9C;
@@ -17,10 +17,10 @@ DECL_SECTION(".ctors") funcptr_t D_802ED5DC = initCpuLightBillboardBatch;
 #pragma push
 #pragma scheduling invalid_target
 void initCpuLightBillboardBatch(void) {
-    /* Static initializer: register a destructor for lbl_8055FE90, initialize the
+    /* Static initializer: register a destructor for gCpuLightStaticDtor, initialize the
      * global object gCpuLightBillboardBatch (self pointer +12, capacity 10, count 0) and
      * register its destructor destroyCpuLightBillboardBatch. */
-    fn_8000D838(&lbl_8055FE90);
+    fn_8000D838(&gCpuLightStaticDtor);
     lbl_8055FE98 = 0x100;
     lbl_8055FE9A = 0x405;
     lbl_8055FE9C = 0x401;
