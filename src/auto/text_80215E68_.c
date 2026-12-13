@@ -550,7 +550,7 @@ extern void fn_802368D0(void);
 extern void exitUiGroup(void *);
 extern void fn_80217478(void *);
 extern void removeUiAnimeTailNode(void);
-extern void fn_80236600(void);
+extern void pauseTimer(void);
 extern f32 lbl_80563484, lbl_80563488;
 extern f32 s_floatEpsilon;
 extern double __fabs(double);
@@ -659,7 +659,7 @@ s32 fn_802168F0(void *arg0) {
         if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(sPrimaryUiGroup);
     }
     removeUiAnimeTailNode();
-    if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80236600();
+    if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) pauseTimer();
     return lbl_8055EF74;
 }
 #pragma pop

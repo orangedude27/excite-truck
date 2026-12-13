@@ -48,7 +48,7 @@ void initTimer(void) {
 }
 
 /* Pause the timer: set the paused flag so elapsed time stops accumulating. */
-void fn_80236600(void) {
+void pauseTimer(void) {
 #define timerPausedFlag gTimerPaused
     timerPausedFlag = 1;
 #undef timerPausedFlag
