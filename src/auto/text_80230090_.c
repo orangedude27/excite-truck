@@ -548,7 +548,7 @@ float computeMirroredPhase(float currentTime, float period) {
 }
 
 #pragma dont_inline on
-void updateUiAnimationClock(s32 useTickTime) {
+/* Refresh the shared animation-clock time base, using kernel tick milliseconds when requested, else the active-window time. */ void updateUiAnimationClock(s32 useTickTime) {
     /* Update timing state using the tick counter when requested, otherwise the frame timer. */
     if (useTickTime == 1) {
         s32 ticks = KERNEL_GetTimeMs();
