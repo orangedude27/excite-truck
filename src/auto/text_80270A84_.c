@@ -7,7 +7,7 @@ extern void zeroVec4(void);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 extern float cameraPitchBlendBase, cameraPitchLimit, cameraPitchAngleB, cameraPitchAngleA;
-extern float cameraPitchBlendBaseDefault, cameraPitchLimitDefault, lbl_80563F34, lbl_80563F38;
+extern float cameraPitchBlendBaseDefault, cameraPitchLimitDefault, cameraPitchAngleBDefault, lbl_80563F38;
 #pragma scheduling invalid_target
 /* Static initializer: resets gCameraPitchState state, copies default float
    parameters into cameraPitchBlendBase..cameraPitchAngleA, and constructs the 4-entry
@@ -16,7 +16,7 @@ void initCameraPitchStatics(void) {
     fn_8000D838(&gCameraPitchState);
     cameraPitchBlendBase = cameraPitchBlendBaseDefault;
     cameraPitchLimit = cameraPitchLimitDefault;
-    cameraPitchAngleB = lbl_80563F34;
+    cameraPitchAngleB = cameraPitchAngleBDefault;
     cameraPitchAngleA = lbl_80563F38;
     fn_8002F53C(lbl_8049A218, zeroVec4, 0, 0x10, 4);
 }
