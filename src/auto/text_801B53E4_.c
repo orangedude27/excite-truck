@@ -305,7 +305,7 @@ void quadTreeAddObject(void *object, s32 index, void *node, s32 depth, f32 x0, f
 extern s32 lbl_8055E6E8;
 extern s32 lbl_8055E6EC;
 extern u8 gBpxBuildWorkspace[];
-extern void fn_801A49FC(void *);
+extern void notifySolid(void *);
 extern void fn_80128658(void *);
 /* Init callback for constructNewArray: zero a quad-tree node's three words (nodes,
    count, children), bump the live-node counter lbl_8055E6E8, and return the node. */
@@ -447,7 +447,7 @@ extern "C" void destroyQuadNode(void *node) {
     while (i < *(s32 *)node) {
         link = *(void **)((unsigned char *)node + 4);
         link = *(void **)((unsigned char *)link + offset);
-        fn_801A49FC(link);
+        notifySolid(link);
         link = *(void **)((unsigned char *)node + 4);
         link = *(void **)((unsigned char *)link + offset);
         bpxObject = *(void **)((unsigned char *)link + 0x3C);

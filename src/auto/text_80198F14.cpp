@@ -145,7 +145,7 @@ extern void fn_801EA1E0(s32, s32, f32, f32);
 extern "C" void fn_8019EBC0(void*);
 extern "C" void fn_8019F3D0(void);
 extern "C" void fn_801A49E8(void*);
-extern "C" void fn_801A49FC(s32);
+extern "C" void notifySolid(s32);
 extern "C" void fn_801796EC(s32, s32*, s32);
 extern "C" s32 fn_8012C4E4(void*, void*, s32);
 extern "C" s32 fn_801CFF18(s32, s32);
@@ -5988,13 +5988,13 @@ extern "C" void fn_801A44C4(void* object) {
 }
 
 extern "C" void notifySolidsInList(void* arg0) {
-    /* Call fn_801A49FC for each object pointer in the list at [count, arrayPtr]. */
+    /* Call notifySolid for each object pointer in the list at [count, arrayPtr]. */
     register s32* list = (s32*)arg0;
     register s32 byteOffset = 0;
     register s32 index = 0;
     goto check;
 loop:
-    fn_801A49FC(*(s32*)((u8*)list[1] + byteOffset));
+    notifySolid(*(s32*)((u8*)list[1] + byteOffset));
     byteOffset += 4;
     index++;
 check:
@@ -6208,7 +6208,7 @@ extern f32 lbl_80562300;
 extern void fn_8019EECC(void*, void*);
 extern void transformInputToWorld(void*);
 extern void drawSphereAt(void*, s32, f32);
-void fn_801A49FC(s32 solid) {
+void notifySolid(s32 solid) {
     /* If the solid/instance has a notify interface at +0x48, dispatch it to every listener in the first dispatch list (notifySolidListeners). */
     if (*(s32*)((u8*)solid + 0x48) != 0) {
         notifySolidListeners();
