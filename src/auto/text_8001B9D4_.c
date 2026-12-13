@@ -700,7 +700,7 @@ extern const char s_invalidStatTypeMsg[];
 extern s32 Abend_Panic(const char *);
 #pragma scheduling invalid_target
 #pragma scheduling on
-s32 *getStatTypeInfo(s32 statType) {
+/* Returns the 3-word gStatTypeTable entry for a stat type id; panics with "invalid type" and returns NULL if absent. */ s32 *getStatTypeInfo(s32 statType) {
     /* Look up a stat type info entry by id; report and return NULL if not found. */
     s32 *entry = gStatTypeTable;
     s32 entryType;
