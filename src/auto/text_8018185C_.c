@@ -960,8 +960,8 @@ extern "C" void fn_80182DF4(void *arg0) {
     obj2 = operatorNew(0x74, lbl_8055A3F0);
     if (obj2 != 0) {
         obj2 = initBoxShapeFromBounds(obj2, self->frame, &center, self, lbl_80561CF8 * mass, f30,
-                           0.5f * (maxX - minX), 0.5f * (maxY - minY),
-                           0.5f * (maxZ - minZ));
+                           lbl_80561CDC * (maxX - minX), lbl_80561CDC * (maxY - minY),
+                           lbl_80561CDC * (maxZ - minZ));
     }
     fn_801A0444(self->group, obj2);
     appendMeasuredChild(self, self->group);
