@@ -2622,18 +2622,18 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
 }
 
 /* Sets the WUD HID-receive callback in wudCB+0x66C (see "WUDSetHidRecvCallback()\n") and returns the previous value. */
-s32 wudSetHidRecvCallback(s32 arg0)
+/* Install the WUD HID-receive callback (wudCB+0x66C) with interrupts disabled; return the previous callback. */ s32 wudSetHidRecvCallback(s32 hidRecvCallback)
 {
     extern void DBPrintf_8006CFA8(const char *, ...);
     extern const char lbl_80313584[];
     s32 previousCallback;
-    s32 enabled;
+    s32 interruptState;
 
     DBPrintf_8006CFA8(lbl_80313584);
-    enabled = OSDisableInterrupts();
+    interruptState = OSDisableInterrupts();
     previousCallback = *(s32 *)(wudCB + 0x66C);
-    *(s32 *)(wudCB + 0x66C) = arg0;
-    OSRestoreInterrupts(enabled);
+    *(s32 *)(wudCB + 0x66C) = hidRecvCallback;
+    OSRestoreInterrupts(interruptState);
     return previousCallback;
 }
 
