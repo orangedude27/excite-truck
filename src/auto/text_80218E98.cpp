@@ -2028,7 +2028,7 @@ extern "C" void updateIntValueStep(void *arg0) {
 #pragma scheduling on
 #pragma pop
 /* Initializes this widget with a base image widget, sets its vtable, and stores the range and output pointers. */
-extern "C" void *fn_8021B1C4(void *widget, s32 x, s32 y, s32 outputPtr, s32 rangeMin, s32 resourceId) {
+extern "C" void *constructArrowButtonWidget(void *widget, s32 x, s32 y, s32 outputPtr, s32 rangeMin, s32 resourceId) {
     void *vtable;
 
     constructAnimatedImageWidget(widget, x, y, resourceId, rangeMin);

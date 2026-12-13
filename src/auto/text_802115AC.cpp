@@ -777,7 +777,7 @@ extern "C" s32 constructUiWidgetBase(void *, s32, s32, s32, s32, s32);
 extern "C" s32 constructCircleListWidget(void *, void *, s32);
 extern "C" s32 constructListWidget(void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 initPanelWidget(void *, s32, s32, s32, s32, s32, s32);
-extern "C" s32 fn_8021B1C4(void *, s32, s32, s32, s32, s32);
+extern "C" s32 constructArrowButtonWidget(void *, s32, s32, s32, s32, s32);
 extern "C" char lbl_8055B7C0[];
 extern "C" char lbl_8055B7C8[8];
 extern "C" char lbl_8055B7D0[];
@@ -1316,12 +1316,12 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             *(s32 *)((char *)arg1 + 0x18) - 0x28, text, 0);
         results[0] = node;
         void *second = operatorNew(0x25C, strings + 0x4BC);
-        if (second != 0) second = (void *)fn_8021B1C4(second,
+        if (second != 0) second = (void *)constructArrowButtonWidget(second,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             text, -1, ((s32 (*)(s32, s32))fn_80215270)(2, 0));
         results[1] = second;
         void *third = operatorNew(0x25C, strings + 0x4BC);
-        if (third != 0) third = (void *)fn_8021B1C4(third,
+        if (third != 0) third = (void *)constructArrowButtonWidget(third,
             *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x18) - 0x12,
             *(s32 *)((char *)arg1 + 0xC) + 3, text, 1,
             ((s32 (*)(s32, s32))fn_80215270)(3, 0));
@@ -1340,12 +1340,12 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             *(s32 *)((char *)arg1 + 0x18), text, 1);
         results[0] = node;
         void *second = operatorNew(0x25C, strings + 0x4BC);
-        if (second != 0) second = (void *)fn_8021B1C4(second,
+        if (second != 0) second = (void *)constructArrowButtonWidget(second,
             *(s32 *)((char *)arg1 + 8), *(s32 *)((char *)arg1 + 0xC),
             text, -1, ((s32 (*)(s32, s32))fn_80215270)(0, 0));
         results[1] = second;
         void *third = operatorNew(0x25C, strings + 0x4BC);
-        if (third != 0) third = (void *)fn_8021B1C4(third,
+        if (third != 0) third = (void *)constructArrowButtonWidget(third,
             *(s32 *)((char *)arg1 + 8) + *(s32 *)((char *)arg1 + 0x14) - 0x12,
             *(s32 *)((char *)arg1 + 0xC) + 3, text, 1,
             ((s32 (*)(s32, s32))fn_80215270)(1, 0));
