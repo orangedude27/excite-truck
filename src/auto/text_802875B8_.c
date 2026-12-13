@@ -10,7 +10,7 @@ extern const char lbl_80348A40[];
 
 extern void setRandomSeed(void *);
 extern signed char gTwoPlayerMode;
-extern unsigned int fn_80288870(void);
+extern unsigned int nextRandom(void);
 extern void shutdownStuntCarEffects(void);
 extern void fn_8029F0D0(void);
 extern void fn_802A7C24(void);
@@ -467,11 +467,11 @@ void registerCarCallback(s32 callback) {
 extern u8 sCarSnapshotPool[12];
 extern s32 lbl_8055F6C0;
 extern s32 lbl_804B31E0[];
-/* Void-signature thunk that tail-calls the module's RNG step (fn_80288870).
+/* Void-signature thunk that tail-calls the module's RNG step (nextRandom).
  * The generated value stays in r3, so callers cast this to an unsigned-int
  * function pointer to read the random number despite the void signature. */
 void fn_80287B58(void) {
-    fn_80288870();
+    nextRandom();
 }
 
 #pragma dont_inline on
@@ -497,7 +497,7 @@ f32 randFloatBetween(f32 min, f32 max) {
     unsigned int random;
     f32 span;
     f32 fraction;
-    random = ((unsigned int (*)(void))fn_80288870)() & 0x1FFFF;
+    random = ((unsigned int (*)(void))nextRandom)() & 0x1FFFF;
     span = max - min;
     fraction = (f32)random / lbl_80564250;
     return min + span * fraction;
@@ -1033,7 +1033,7 @@ void fn_802887EC(void) {
         (callback[i])(base + 0x10, data[1]);
 }
 #pragma scheduling on
-/* Set the seed of the module's 31-bit LCG random generator (state lbl_8055F6C8, advanced by fn_80288870). */
+/* Set the seed of the module's 31-bit LCG random generator (state lbl_8055F6C8, advanced by nextRandom). */
 void setRandomSeed(void* seed) {
     lbl_8055F6C8 = seed;
 }
@@ -1048,7 +1048,7 @@ void setRandomSeed(void* seed) {
  * congruential state (lbl_8055F6C8) by state * RNG_MULTIPLIER + RNG_INCREMENT,
  * keep the low 31 bits as the new state and return it; callers mask the bits
  * they need (e.g. & 0x1FFFF for a random fraction). */
-unsigned int fn_80288870(void) {
+unsigned int nextRandom(void) {
     unsigned int next = (unsigned int)lbl_8055F6C8 * RNG_MULTIPLIER + RNG_INCREMENT;
     unsigned int value = next & RNG_MASK;
     lbl_8055F6C8 = (void *)value;
