@@ -1400,7 +1400,7 @@ void releaseEventPathOracle(void) {
 }
 #pragma cplusplus reset
 /* Return 1 if the looked-up event record exists and its status field at +8 is zero, otherwise 0. */
-long hasCareerContestRecord(void *event) {
+/* Return 1 if the current racer's contest record for this event exists and its status at +8 is zero, otherwise 0. */ long hasCareerContestRecord(void *event) {
     long contextValue;
     void *result;
     long flag;
