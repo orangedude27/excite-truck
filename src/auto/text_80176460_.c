@@ -1028,11 +1028,11 @@ extern "C" void fn_80177648(int* obj) {
 #pragma cplusplus off
 extern s32 physicsListenerCount;
 extern s32 physicsListenerTable[];
-void forEachPhysicsListener(void *arg0) {
+/* Fan a per-listener call out to every registered physics listener: invoke the callback on each handle in physicsListenerTable[0..physicsListenerCount). */ void forEachPhysicsListener(void *callback) {
     s32 i;
     /* Invoke the given callback for each registered handle in the list. */
     for (i = 0; i < physicsListenerCount; i++) {
-        ((void (*)(s32))arg0)(physicsListenerTable[i]);
+        ((void (*)(s32))callback)(physicsListenerTable[i]);
     }
 }
 
