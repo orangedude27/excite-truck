@@ -657,7 +657,7 @@ copy3_done:;
 
 extern void appendTextPlaceholder(char *, char *);
 /* Finalizes a menu text field: strips a trailing '_' marker, removes the last character, and appends the '_' placeholder suffix. */
-void fn_802443C0(void *arg0) {
+void backspaceMenuTextEntry(void *arg0) {
 #define MenuList_TrimTrailingMarker trimTrailingPlaceholder
 #define MenuList_AppendPlaceholderSuffix appendTextPlaceholder
     char *text;
