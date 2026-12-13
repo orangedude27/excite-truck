@@ -3,7 +3,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern char lbl_80560060;
 extern char gScannedSongTable[0x610];
 extern int spuChannelSlots;
-extern char lbl_805600D0;
+extern char gSoundEnabled;
 extern char lbl_805600D1;
 extern float lbl_805651C4;
 extern float lbl_8055D270;
@@ -406,7 +406,7 @@ void fn_802E9EB8(void) {
             for (i = 0; i < 2; i++) {
                 float vol;
                 int en = 0;
-                if ((unsigned char)lbl_805600D0 != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
+                if ((unsigned char)gSoundEnabled != 0 && (unsigned char)lbl_805600D1 == 0) en = 1;
                 vol = en ? lbl_8055D270 * f : lbl_805651C4;
                 spuSetVoiceVolume((&spuChannelSlots)[i], vol);
                 spuSetVoiceSurroundPan((&spuChannelSlots)[i], lbl_805651D0);
@@ -860,13 +860,13 @@ void fn_802EAB28(void) {
                             lbl_8055D268 = info[2];
                             if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != pcmChannelCount || (unsigned char)lbl_805600C9 != 0) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x504);
-                                while (*(int *)((char *)&pcmUnderrunCount + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
+                                while (*(int *)((char *)&pcmUnderrunCount + 4) < 4 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)gSoundEnabled != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 pcmChannelCount = lbl_8055D268;
                                 lbl_8055D264 = lbl_8055D25C;
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x528);
-                                while (lbl_8055D260 != lbl_8055D264 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)lbl_805600D0 != 0) {
+                                while (lbl_8055D260 != lbl_8055D264 && (unsigned char)lbl_805600D1 == 0 && (unsigned char)gSoundEnabled != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x54c);
@@ -1173,7 +1173,7 @@ void initMp3Music(void)
   }
   while (i < (1 + 1));
   off = 0;
-  lbl_805600D0 = 0;
+  gSoundEnabled = 0;
   OSInitMutex(&lbl_805584A0);
   fn_802E9CF0();
   InitSDFileSystemHandle();
@@ -1266,14 +1266,14 @@ void fn_802EC12C(void) {
 }
 
 #pragma dont_inline fn_802EC138
-/* Mark the sound/music state as enabled (lbl_805600D0). On the first enable,
+/* Mark the sound/music state as enabled (gSoundEnabled). On the first enable,
    while that flag was still clear, also set lbl_805600D1 — the pending-start
    flag the mixer uses to hold the volume at its default until it is cleared. */
 void fn_802EC138(void) {
-    if ((unsigned char)lbl_805600D0 == 0) {
+    if ((unsigned char)gSoundEnabled == 0) {
         lbl_805600D1 = 1;
     }
-    lbl_805600D0 = 1;
+    gSoundEnabled = 1;
 }
 
 /* Clear the sound/music state flags and reset each of the two sound handles to
@@ -1282,7 +1282,7 @@ void muteTrackMusic(void) {
     int *handle;
     int index;
 
-    lbl_805600D0 = 0;
+    gSoundEnabled = 0;
     lbl_805600D1 = 0;
     handle = &spuChannelSlots;
     index = 0;
@@ -1298,9 +1298,9 @@ void muteTrackMusic(void) {
 #pragma dont_inline on
 void fn_802EC1C0(float volume) {
     /* Store the master sound volume in lbl_8055D270. If sound/music is already
-       enabled (lbl_805600D0), re-run the enable helper so the new volume takes effect. */
+       enabled (gSoundEnabled), re-run the enable helper so the new volume takes effect. */
     lbl_8055D270 = volume;
-    if ((unsigned char)lbl_805600D0 != 0) {
+    if ((unsigned char)gSoundEnabled != 0) {
         fn_802EC138();
     }
 }
