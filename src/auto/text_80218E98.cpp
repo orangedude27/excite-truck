@@ -6123,7 +6123,7 @@ extern "C" s32 loadFontTexture(s32);
 #pragma scheduling invalid_target
 /* Constructs a gText display item: loads the font file named by fontName through
  * the gText loader, remembers the string to draw with it, and installs the text
- * item's vtable (draw fn_802225E8, measure measureTextItemBounds, dtor fn_80222584). */
+ * item's vtable (draw drawGTextItem, measure measureTextItemBounds, dtor fn_80222584). */
 extern "C" void *fn_80222530(void *self, const char *fontName, const char *text) {
     #define GTextItemVTable lbl_8033F9E0 /* this item's vtable */
     #define GTexLoadFont loadFontTexture     /* gText: load a font by archive file name */
@@ -6156,7 +6156,7 @@ extern "C" void* __dt__14CollisionSpaceFv_80222584(void* self, s32 shouldDelete)
 }
 extern "C" void drawTextFormatted(s32, s32, s32, const char *, f32, f32, f32, ...);
 extern "C" char lbl_8055B8A4[4];
-extern "C" void fn_802225E8(void *obj, s32 gridX, s32 gridY) {
+extern "C" void drawGTextItem(void *obj, s32 gridX, s32 gridY) {
     /* Convert grid coordinates to world position and draw the object's text at offset +4 with format "%s". */
     f32 worldX;
     f32 worldY;
