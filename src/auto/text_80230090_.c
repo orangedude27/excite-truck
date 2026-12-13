@@ -404,11 +404,11 @@ void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *out
 #pragma dont_inline reset
 
 /* Configure the 2D UI/camera state for the given display list index. */
-void beginUIFrame(s32 displayListIndex) {
+/* Start a UI draw pass on display list `displayListIndex`: full-screen viewport, restore the saved UI fade, begin the draw list frame, load that display list's matrix and set the camera projection. */ void beginUIFrame(s32 drawListIndex) {
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     HomeMenu_applySavedFade(3);
     DrawList_beginFrame();
-    DrawList_loadMatrix(displayListIndex);
+    DrawList_loadMatrix(drawListIndex);
     setCameraProjection(lbl_80563610, sMillisPerSecond, lbl_80563644);
 }
 
