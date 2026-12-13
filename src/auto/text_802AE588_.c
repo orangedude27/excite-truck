@@ -1390,17 +1390,17 @@ void fn_802B016C(void) {
 /* Performs a timed/flagged scene/state transition sequence: brackets work with
  * begin/end helpers, chooses a mode from bit 1 of getSceneState()->+0x10, toggles
  * setCachedCullMode around drawLitBillboardPass, then runs finalization/update calls. */
-void drawFallbackScene(void) {
-    long temp;
-    long value;
+/* stepEBScene's fallback when no EB scene context is loaded: draws a minimal scene with CPU lighting on, a cull mode picked from scene-state bit 1, then post-race UI state, mod-pool models, shadow volumes and GX colors. */ void drawFallbackScene(void) {
+    long savedCullMode;
+    long stateFlags;
     enableCpuLighting();
-    value = *(unsigned long *)((char *)getSceneState() + 0x10);
-    temp = 1;
-    if ((value >> 1) & 1)
-        temp = 2;
-    temp = setCachedCullMode(temp);
+    stateFlags = *(unsigned long *)((char *)getSceneState() + 0x10);
+    savedCullMode = 1;
+    if ((stateFlags >> 1) & 1)
+        savedCullMode = 2;
+    savedCullMode = setCachedCullMode(savedCullMode);
     drawLitBillboardPass(lbl_8055F974);
-    setCachedCullMode(temp);
+    setCachedCullMode(savedCullMode);
     disableCpuLighting();
     applyPostRaceUiState();
     fn_80202718();
