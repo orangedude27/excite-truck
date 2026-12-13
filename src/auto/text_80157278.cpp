@@ -976,7 +976,6 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
 extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2);
 #pragma opt_peephole off
 extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2) {
-    Fn80157CF0Obj* obj = (Fn80157CF0Obj*)arg0;
     u8* ptr = (u8*)arg0 + 0x14;
     *(void**)((u8*)arg0 + 8) = ptr;
     *(void**)arg0 = lbl_8032F2BC;
@@ -986,15 +985,15 @@ extern "C" void* fn_80157CF0(void* arg0, s32 arg1, s32 arg2) {
         memset(ptr, 0, 4);
         ptr += 0x38;
     } while (ptr < (u8*)arg0 + 0x244);
-    f32 value = lbl_8056175C;
-    obj->unk4 = arg2;
-    obj->unkC = 0;
-    obj->unk244 = arg1;
-    obj->unk258 = 0;
-    obj->value250 = value;
-    obj->unk268 = 0;
-    obj->unk248 = 0;
-    obj->vtable = lbl_8032EE68;
+    f32 initialLimit = 999.0f;
+    *(s32*)((u8*)arg0 + 0xC) = 0;
+    *(s32*)((u8*)arg0 + 4) = arg2;
+    ((Fn80157CF0Obj*)arg0)->unk244 = arg1;
+    *(s32*)((u8*)arg0 + 0x258) = 0;
+    *(f32*)((u8*)arg0 + 0x250) = initialLimit;
+    *(s32*)((u8*)arg0 + 0x268) = 0;
+    *(s32*)((u8*)arg0 + 0x248) = 0;
+    *(void**)arg0 = lbl_8032EE68;
     return arg0;
 }
 extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
