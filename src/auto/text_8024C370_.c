@@ -465,17 +465,19 @@ unsigned int fn_8024C768(void)
 extern unsigned char gPlayerSlotInUseFlags;
 int disableActiveWindowGroup(int);
 int setActiveWindowMenuIndex(void);
-// For each of the 4 per-slot flags in gPlayerSlotInUseFlags, if clear calls disableActiveWindowGroup(slot+1),
-// then calls getCurrentIdentSlot and setActiveWindowMenuIndex.
+/* Menu callback: hide the window group (slot + 1) of every player slot whose
+ * gPlayerSlotInUseFlags byte is clear, then point the active window's menu index
+ * at the current ident slot (getCurrentIdentSlot leaves it in the argument
+ * register that setActiveWindowMenuIndex reads). */
 void updatePlayerSlotGroups(void) {
-    unsigned char *p = &gPlayerSlotInUseFlags;
-    int i = 0;
+    unsigned char *flag = &gPlayerSlotInUseFlags;
+    int slot = 0;
     do {
-        if (*p == 0)
-            disableActiveWindowGroup(i + 1);
-        i++;
-        p++;
-    } while (i < 4);
+        if (*flag == 0)
+            disableActiveWindowGroup(slot + 1);
+        slot++;
+        flag++;
+    } while (slot < 4);
     getCurrentIdentSlot();
     setActiveWindowMenuIndex();
 }
