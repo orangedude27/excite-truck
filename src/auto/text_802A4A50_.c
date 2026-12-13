@@ -1300,17 +1300,17 @@ s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
     fn_802A6A44(object);
     return arg0;
 }
-void *destroyRainSystem(void *object, s32 deleteFlag) {
+/* Destroying-destructor for the rain system: release its texture ref, free its owned buffer, and optionally delete the object */ void *destroyRainSystem(void *self, s32 deleteFlag) {
     /* Destroying destructor: release the texture handle at +0xC, free the owned
      * buffer at +0 (allocated with a 0x10-byte header), and optionally delete the object. */
     s32 buffer;
-    if (object != 0) {
-        releaseTextureRef(((s32 *)object)[3]);
-        buffer = *(s32 *)object;
+    if (self != 0) {
+        releaseTextureRef(((s32 *)self)[3]);
+        buffer = *(s32 *)self;
         if (buffer != 0) freeNewArrayBlock(buffer - 0x10);
-        if (deleteFlag > 0) fn_80128668(object);
+        if (deleteFlag > 0) fn_80128668(self);
     }
-    return object;
+    return self;
 }
 
 extern f32 lbl_80564850;
