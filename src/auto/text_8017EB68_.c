@@ -1017,7 +1017,9 @@ void fn_8017F718(void *arg0) {
 }
 extern int fn_80128668(void);
 extern int isSupportedBindingType(void *);
-/* Return 1 if the object's flag at 0x340 is set or if either of the checked subobjects at offsets 0x6C or 0x7C reports active via isSupportedBindingType. */
+/* Returns 1 if the driver's steering is active: the game_pad ramp option
+ * (flag340 at +0x340) is set, or either steering binding (slot[0] at +0x6C,
+ * slot[1] at +0x7C) is a supported control type. */
 int isSteeringActive(void *object) {
     int isActive = 0;
     if (*(unsigned char *)((char *)object + 0x340) != 0 ||
