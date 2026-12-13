@@ -20,7 +20,7 @@ extern int fn_80128668(void);
 extern int fn_8002F53C(void*, void*, void*, int, int);
 extern void *__dt__Q34nw4r2ef6EffectFv_8027D434(void*, int);
 extern void *fn_8027D674(void*);
-extern void *fn_8027D504(void*);
+extern void *constructEffectGroupList(void*);
 extern void *destroyEffectGroupList(void*, int);
 extern void *destroyEffectGroupEntry(void *, int);
 extern void fn_8027AF94(void*);
@@ -158,13 +158,13 @@ void *fn_8027D494(void *playerBlock) {
      * gEventPathGroups (4 blocks; the selected player's is at
      * gEventPathGroups + getCurrentIdentSlot() * 0x3B10): builds the block's 3 main lists at
      * +0 and its 2 secondary lists at +0x2370 -- five 0xBD0-byte lists in all.
-     * Each list is built by fn_8027D504 (a header plus 6 inline 0x1F4-byte
+     * Each list is built by constructEffectGroupList (a header plus 6 inline 0x1F4-byte
      * entries, each holding 6 items) and destroyed by destroyEffectGroupList.  The static
      * initializer fn_8027D204 runs this over the 4 blocks through fn_8002F53C,
      * the runtime's "construct an array of objects" helper; destroyPlayerGroup is this
      * block's matching destructor. */
 #define ConstructArray fn_8002F53C /* runtime/array.s: ctor(elem, 1) per element */
-#define ListCtor fn_8027D504
+#define ListCtor constructEffectGroupList
 #define ListDtor destroyEffectGroupList
 #define LIST_SIZE 0xBD0 /* one list: header + 6 entries of 0x1F4 + tail */
     ConstructArray(playerBlock, ListCtor, ListDtor, LIST_SIZE, 3);
@@ -181,7 +181,7 @@ void *constructEffectGroupEntry(void *);
 /* Construct an object with vtable sEffectGroupListVtable and a 6-element inline array of
  * 0x1F4-byte entries at offset 0x14 (constructed with constructEffectGroupEntry, destroyed
  * with destroyEffectGroupEntry). */
-void *fn_8027D504(void *arg0) {
+void *constructEffectGroupList(void *arg0) {
     struct Object {
         void *vtable;
         int count;
