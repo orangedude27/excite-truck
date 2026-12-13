@@ -1464,12 +1464,12 @@ extern "C" void *initWoodChunkSys(void *object, void *effectArg, int modelBase, 
 #pragma pop
 
 extern unsigned char lbl_8034925C[];
-extern void fn_80294710(void *);
+extern void releaseWoodEffectModels(void *);
 /* Destructor for nw4r::ef::Effect: resets vtable, tears down resources, and conditionally frees memory. */
 void *__dt__Q34nw4r2ef6EffectFv_802942DC(void *arg0, int arg1) {
     if (arg0) {
         *(void **)arg0 = lbl_8034925C;
-        fn_80294710(arg0);
+        releaseWoodEffectModels(arg0);
         if (arg1 > 0) fn_80128668(arg0);
     }
     return arg0;
@@ -1616,7 +1616,7 @@ padding:
 #pragma scheduling invalid_target
 /* Releases every loaded model handle in the object's model table, setting each
  * slot back to -1. */
-void fn_80294710(void *object) {
+void releaseWoodEffectModels(void *object) {
 #define ModelTable_releaseHandle MRModel_ReleaseModel
     u8 *cursor = (u8 *)object;
     s32 index = 0;
