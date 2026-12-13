@@ -37,7 +37,7 @@ typedef struct AchThresholdList {
 /* Achievements module (registered as the 'ACHV' archive block).
  * Statistics live in ACH_BLOCK_SIZE-byte blocks: ACH_COUNTER_COUNT lifetime
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
- * lbl_80358698 holds one block per profile (4 of them, indexed by
+ * gAchievementProfileCounters holds one block per profile (4 of them, indexed by
  * getCurrentIdentSlot), gAchievementGlobalCounters the block in play and sPendingAchievementsBlock this
  * session's pending additions, merged into it by fn_8001F724/fn_8001F5BC. */
 #define ACH_BLOCK_SIZE 0x820  /* size of one statistics block */
@@ -65,7 +65,7 @@ s32 fn_8001F388();
 s32 getCounterLevelModelName();
 s32 stricmp(const char*, const char*);
 extern void* memset(void*, int, unsigned long);
-extern char lbl_80358698[0x2080];
+extern char gAchievementProfileCounters[0x2080];
 extern char sPendingAchievementsBlock[0x820];
 
 void fn_8001F578();
@@ -381,7 +381,7 @@ void fn_8001F490(s32 event) {
     }
     return;
 reset:
-    memset(&lbl_80358698, 0, 0x2080);
+    memset(&gAchievementProfileCounters, 0, 0x2080);
 }
 #pragma scheduling on
 extern char lbl_802FE024[];
@@ -392,7 +392,7 @@ void fn_8001F4C4(s32 profileIndex, s32 event) {
     switch (event) {
     case 0:
         Abend_Log(lbl_802FE024, profileIndex);
-        memset(lbl_80358698 + profileIndex * ACH_BLOCK_SIZE, 0, ACH_BLOCK_SIZE);
+        memset(gAchievementProfileCounters + profileIndex * ACH_BLOCK_SIZE, 0, ACH_BLOCK_SIZE);
         break;
     default:
         break;
@@ -404,7 +404,7 @@ void fn_8001F4C4(s32 profileIndex, s32 event) {
  * then initializes the achievements session/state. */
 void fn_8001F528(void) {
 #define ACHV_BLOCK_ID 0x41434856
-    MemcardRegisterChunk(ACHV_BLOCK_ID, 3, lbl_80358698, 0x2080, fn_8001F490);
+    MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, fn_8001F490);
     registerIdentCallback(fn_8001F4C4);
     fn_8001F578();
 #undef ACHV_BLOCK_ID
@@ -496,9 +496,9 @@ void fn_8001F76C(void) {
 
 extern void fn_8000DB18(void);
 void fn_8001F780(void) {
-    char *base = lbl_80358698;
+    char *base = gAchievementProfileCounters;
     char *p = base + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
-    ((void (*)())fn_8001F5BC)(p, lbl_80358698 + 0x2080);
+    ((void (*)())fn_8001F5BC)(p, gAchievementProfileCounters + 0x2080);
     ((void (*)())fn_8001F5BC)(p, base + 0x28a0);
     fn_8001F578();
     fn_8000DB18();
@@ -526,13 +526,13 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
 
 #pragma scheduling on
 extern char lbl_802FE0A0[];
-extern char lbl_80358698[];
+extern char gAchievementProfileCounters[];
 extern char gAchievementGlobalCounters[];
 s32 getAchievementCounterValue(s32 counterId, s32 profileIndex) {
     /* Return the stored achievements value for a counter in the given profile block. */
     if (profileIndex >= 0 && (u32)profileIndex < 4) {
         return *(s32 *)(gAchievementGlobalCounters + counterId * 4)
-             + *(s32 *)(lbl_80358698 + profileIndex * 0x820 + counterId * 4);
+             + *(s32 *)(gAchievementProfileCounters + profileIndex * 0x820 + counterId * 4);
     }
     Abend_Log(lbl_802FE0A0);
     return 0;
@@ -542,7 +542,7 @@ s32 getAchievementCounterValue(s32 counterId, s32 profileIndex) {
 void fn_8001F908(void *arg0)
 {
   int *p = (int *) arg0;
-  int *tbl = (int *) lbl_80358698;
+  int *tbl = (int *) gAchievementProfileCounters;
   int idx = getCurrentIdentSlot();
   if ((idx >= 0) && (((u32) idx) < 4U))
   {
@@ -632,7 +632,7 @@ extern void *resolveRecordName(const char *);
 int fn_8001FAC8(int arg0_in, const char *arg1) {
   int arg0;
 int __repair_phase_arg0;
-    register char *table = lbl_80358698;
+    register char *table = gAchievementProfileCounters;
     register char *name;
     register int total;
     register int offset;
