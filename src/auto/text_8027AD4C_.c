@@ -1332,15 +1332,15 @@ long fn_8027C4B4(long arg0, long arg1) {
     }
     return arg0;
 }
-/* Acquire the shared EventPathOracle (contest/event path table), creating and
- * initializing it on first use and tracking active users with a refcount. */
-void acquireEventPathOracle(long context) {
+/* Acquire the shared EventPathOracle (the career/challenge event path table):
+ * build and initialize it on first use, otherwise just add a user. */
+void acquireEventPathOracle(long contestContext) {
     long oracle;
 
     if (gEventPathOracle == 0) {
         oracle = operatorNew(0xB020, lbl_80347B68);
         if (oracle != 0)
-            oracle = ((long (*)(long, long))initEventPathRegistry)(oracle, context);
+            oracle = ((long (*)(long, long))initEventPathRegistry)(oracle, contestContext);
         gEventPathOracle = oracle;
         gEventPathOracleUsers = 1;
     } else {
