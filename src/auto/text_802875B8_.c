@@ -47,7 +47,7 @@ extern void fn_802A7C64(void);
 extern void initCarEffectEntries(void);
 extern void fn_802A9574(void);
 extern void CarSnapshotPool_rebuild(void);
-extern void *lbl_8055F6C8;
+extern void *randomState;
 typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned char u8;
@@ -1033,25 +1033,25 @@ void fn_802887EC(void) {
         (callback[i])(base + 0x10, data[1]);
 }
 #pragma scheduling on
-/* Set the seed of the module's 31-bit LCG random generator (state lbl_8055F6C8, advanced by nextRandom). */
+/* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */
 void setRandomSeed(void* seed) {
-    lbl_8055F6C8 = seed;
+    randomState = seed;
 }
 
 /* Constants of the module's random generator: a 31-bit linear congruential
- * generator whose state is lbl_8055F6C8. */
+ * generator whose state is randomState. */
 #define RNG_MULTIPLIER 0x12B9B0A1u
 #define RNG_INCREMENT 0x1CCE8AC1u
 #define RNG_MASK 0x7FFFFFFFu
 
 /* One step of the module's random generator: advance the 31-bit linear
- * congruential state (lbl_8055F6C8) by state * RNG_MULTIPLIER + RNG_INCREMENT,
+ * congruential state (randomState) by state * RNG_MULTIPLIER + RNG_INCREMENT,
  * keep the low 31 bits as the new state and return it; callers mask the bits
  * they need (e.g. & 0x1FFFF for a random fraction). */
 unsigned int nextRandom(void) {
-    unsigned int next = (unsigned int)lbl_8055F6C8 * RNG_MULTIPLIER + RNG_INCREMENT;
+    unsigned int next = (unsigned int)randomState * RNG_MULTIPLIER + RNG_INCREMENT;
     unsigned int value = next & RNG_MASK;
-    lbl_8055F6C8 = (void *)value;
+    randomState = (void *)value;
     return value;
 }
 
