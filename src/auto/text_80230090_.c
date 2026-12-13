@@ -67,7 +67,7 @@ void shutdownUIRenderer(void) {
 #define gUIContext          sUIContext
 #define ClearUiAnimeStarted fn_80236774
 #define FlushArtList        releaseAllArt
-#define FreeBackgroundQuads fn_8022F294
+#define FreeBackgroundQuads deallocateRemainingBackgrounds
 #define FreeFontCache       freeFontCache
 #define FreeUINodeList      shutdownUIContexts
     extern s32 gUIContext;
