@@ -72,7 +72,7 @@ void *fn_802B1CE0(void *this_, int deletingFlag) {
     return this_;
 }
 
-int fn_802B1D38(int handle) {
+int registerTextureSlotByName(int handle) {
     // If the handle is non-null and the NAND subsystem is available, close it via the texture manager; otherwise return an error.
     int isValid = 0;
 
@@ -704,7 +704,7 @@ extern "C" void *fn_802B2958(void *arg0, void *arg1) {
                 value = *(int *)((char *)child + 12);
                 valid = 0;
                 if (value != 0) {
-                    *(int *)(p + 8) = ((int (*)(void *, int))callWithCallback)((void *)fn_802B1D38, key);
+                    *(int *)(p + 8) = ((int (*)(void *, int))callWithCallback)((void *)registerTextureSlotByName, key);
                     if (*(int *)(p + 8) == -2)
                         Abend_Panic(base + 0x80, key);
                     *(int *)(p + 4) = value;
