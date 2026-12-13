@@ -85,7 +85,7 @@ extern int fn_8023DD80(void);
 extern int fn_8023DFB0(void);
 extern int fn_8023DFD4(void);
 extern int fn_8023E028(void);
-extern void *fn_8023E078(void *, int);
+extern void *createContextControlTable(void *, int);
 extern void *lbl_8055F198;
 extern int lbl_804987B8[];
 extern int lbl_8055B860;
@@ -110,7 +110,7 @@ void fn_8023D4B8(int arg0) {
     initDriverSystem();
     findContextLeagueIndex(arg0);
     lbl_8055F198 = (void *)getOrCreateDriverInterface();
-    fn_8023E078(ctx, arg0);
+    createContextControlTable(ctx, arg0);
     lbl_8055F190 = ctx;
     recs[0].name = &lbl_8055BC58; recs[0].type = 0xD; recs[0].arg = ctx; recs[0].x = 0; recs[0].id = 0;
     recs[1].name = &lbl_8055BC60; recs[1].type = 0xD; recs[1].arg = ctx; recs[1].x = 1; recs[1].id = 0;
@@ -624,7 +624,7 @@ extern int findContextLeagueIndex(int);
 extern int getOrCreateDriverInterface(void);
 extern void refreshControlBindings(void *);
 /* Initialize a request/context object: run the base initializer, store the parameter, cache the related object, and finish setup. */
-void *fn_8023E078(void *object, int param) {
+void *createContextControlTable(void *object, int param) {
     uiCreateTable(object, 0x12, 2, &lbl_80563748);
     *(int *)((char *)object + 0x30) = param;
     findContextLeagueIndex(param);
