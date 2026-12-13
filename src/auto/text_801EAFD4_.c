@@ -962,7 +962,7 @@ void fn_801EC11C(void) {
 #pragma cplusplus on
 extern "C" void mrModelUnregisterTextures(s32);
 extern "C" void releaseModelInstance(s32);
-extern "C" void fn_801EC130(s32 unused, void *arg1, s32 arg2) {
+extern "C" void releaseEBModelNode(s32 unused, void *arg1, s32 arg2) {
     /* If arg1 has a valid secondary id (offset +4 != -1), update it via
        mrModelUnregisterTextures(arg2) and releaseModelInstance(arg1[1]). If arg1's type (offset +0)
        is 1, look up its object via getCachedModelSystem and invoke virtual f3(arg1). */
