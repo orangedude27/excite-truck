@@ -264,7 +264,7 @@ s32 operatorNewDefault(s32 size) {
         void *tag;
         switch ((s32)gNewAllocLabel) {
         case 0:
-            tag = lbl_8032A068;
+            tag = lbl_8032A068; /* "<unknown>" */
             break;
         default:
             tag = (void *)gNewAllocLabel;
