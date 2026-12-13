@@ -947,8 +947,8 @@ extern int fn_80128668();
 /* Shut down the statistics subsystem: close the config, release the archive descriptor,
  * destroy the four slot objects, then free the stat buffer. */
 void shutdownStatSaveSystem(void) {
-    /* fn_80128668 is C++ operator delete (MemFreeRing(object, 3)); the symbol is used by
-     * 265 units, so it can't be renamed project-wide yet. */
+    /* fn_80128668 is C++ operator delete (MemFreeRing(object, 3)); renaming it
+     * project-wide exceeds the 15-unit rebuild limit (260 units reference it). */
 
     StatSlot **slotCursor;
     s32 slotIndex;
