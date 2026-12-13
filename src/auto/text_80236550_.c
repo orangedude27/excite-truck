@@ -55,7 +55,7 @@ void pauseTimer(void) {
 }
 
 /* Unpause/update the timer accumulator: when the paused flag is set, fold elapsed time since pause into the base and clamp it above 1, then refresh timing state. */
-void fn_8023660C(void) {
+void resumeTimer(void) {
 #define timerActiveFlag gTimerActive
 #define timerPausedFlag gTimerPaused
 #define timeBase gTimerBaseMs

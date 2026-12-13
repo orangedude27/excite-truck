@@ -535,7 +535,7 @@ void fn_802168EC(void *parent, void *child, int id) {
 
 extern s32 getGamePadState(void);
 extern void playUiSound(s32);
-extern void fn_8023660C(void);
+extern void resumeTimer(void);
 extern void gxResetFrameCopyState(s32);
 extern void fn_80127A84(void *, void *, void *);
 extern void fn_801282E8(void);
@@ -569,7 +569,7 @@ s32 fn_802168F0(void *arg0) {
     sUiFrameState = old + 1;
     if (getGamePadState() != 0) return -1;
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) playUiSound(5);
-    else fn_8023660C();
+    else resumeTimer();
     gxResetFrameCopyState(0);
     *(u8 *)&lbl_8055EF98 = 1;
     fn_80127A84(&sPointerScreenX, &sPointerScreenY, &sp8);
