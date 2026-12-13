@@ -223,7 +223,7 @@ void fn_801E7C1C(long sceneData) {
     extern void shutdownGameSubsystems(void);
     extern void shutdownAiCarInfo(void);
     extern void fn_80265D90(void);
-    extern void fn_801F4D64(void);
+    extern void destroyClothSystems(void);
     extern void fn_801E9BE4(void);
     extern void shutdownStaticGobSubsystem(void);
     extern void shutdownArenaMaster(void);
@@ -278,7 +278,7 @@ void fn_801E7C1C(long sceneData) {
     shutdownGameSubsystems();
     shutdownAiCarInfo();
     fn_80265D90();
-    fn_801F4D64();
+    destroyClothSystems();
     fn_801E9BE4();
     shutdownStaticGobSubsystem();
     shutdownArenaMaster();

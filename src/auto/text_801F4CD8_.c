@@ -103,7 +103,7 @@ void initClothSystems(void) {
     gNonUniformFabricDrawEntry = 0;
 }
 
-void fn_801F4D64(void) {
+void destroyClothSystems(void) {
     /* Destroy the cloth subsystem pools/buffers and clear their global pointers/state. */
     releaseFabricGroup(gFabricGroup, 1);
     gFabricGroup = 0;
