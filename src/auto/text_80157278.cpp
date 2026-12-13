@@ -54,24 +54,26 @@ extern "C" void* getRegisteredObject(s32);
 struct Item38 { u8 pad[0x14]; s32 val; u8 pad2[0x20]; };
 struct Word4 { s32 v; };
 
-struct Fn80157CF0Obj {
+struct JumpComboTracker {
     void* vtable;
-    s32 unk4;
-    u8* entries;
-    s32 unkC;
-    s32 count;
-    u8 entriesData[0x230];
-    s32 unk244;
-    s32 unk248;
-    f32 unk24C;
-    f32 value250;
-    f32 unk254;
-    s32 unk258;
-    s32 unk25C;
-    s32 unk260;
-    s32 unk264;
-    s32 unk268;
+    s32 courseIndex;      /* 0x04 */
+    u8* records;          /* 0x08: recordCount records, 0x38 bytes each */
+    s32 padC;
+    s32 recordCount;      /* 0x10: number of records */
+    u8 recordsData[0x230];
+    s32 config;           /* 0x244 */
+    s32 pad248;
+    f32 level24C;         /* progress the counters have to pass */
+    f32 valueGain;        /* 0x250: scales the value read for the current record */
+    f32 pad254;
+    s32 time258;          /* seconds since the last reset */
+    s32 pad25C;
+    s32 pad260;
+    s32 pad264;
+    s32 instance268;      /* 0x268: instance whose progress is counted, 0 for none */
 };
+#define Fn80157CF0Obj JumpComboTracker
+#define unk244 config
 
 // Frame-driven player over a list of 0x38-byte records (mRecords / mCount).
 // BonusTracker_updateFromPlayer and BonusTracker_updateFromInput advance the progress counters by
@@ -2696,9 +2698,10 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     }
     return result;
 }
+#pragma push
+#pragma processor gekko
+#pragma scheduling on
 extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
-char *__repair_addr;
-
     f32 f;
     s32 count = arg0->m260;
     arg0->m264 = 0;
@@ -2709,16 +2712,13 @@ char *__repair_addr;
         }
         arg0->m260 = 0;
         f32 a = F32_ZERO;
-        Unk801577F0* self = arg0;
         f = F32_ONE;
-        self->m254 = a;
-        self->m25c = f;
-        self->v31();
+        arg0->m254 = a;
+        arg0->m25c = f;
+        arg0->v31();
     }
     s32 zero = 0;
-__repair_addr = (char *)((u8*)arg0 + 0x278);
-
-    count = *(s32*)(__repair_addr);
+    count = *(s32*)((u8*)arg0 + 0x278);
     f = F32_ZERO;
     *(u8*)((u8*)arg0 + 0x26C) = zero;
     *(f32*)((u8*)arg0 + 0x270) = f;
@@ -2728,6 +2728,7 @@ __repair_addr = (char *)((u8*)arg0 + 0x278);
         *(s32*)((u8*)arg0 + 0x278) = zero;
     }
 }
+#pragma pop
 /* Resets per-entry state for this object and clears its aggregate/tail fields. */
 extern "C" void RingTracker_reset(Unk801577F0* tracker) {
     /* Reset the ring tracker: zero each record's three counters and value field,
@@ -3584,7 +3585,10 @@ extern "C" void* fn_8015CBBC(void* self, s32 shouldDelete) {
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
 extern "C" u32 fn_8015CC28(void) { return 1; }
 
-#pragma scheduling reset
+#pragma push
+#pragma opt_peephole on
+#pragma processor gekko
+#pragma scheduling on
 extern "C" s32 fn_8015CC30(void* arg0) {
     f32 val = *(f32*)((u8*)arg0 + 0x250);
     if (val < 0.0f) {
@@ -3594,6 +3598,7 @@ extern "C" s32 fn_8015CC30(void* arg0) {
     }
     return (s32)val;
 }
+#pragma pop
 /* Set the gain applied to a record's value (field at +0x250) on this record player. */
 extern "C" void fn_8015CC6C(void* player, f32 gain) {
     *(f32*)((char*)player + 0x250) = gain;
