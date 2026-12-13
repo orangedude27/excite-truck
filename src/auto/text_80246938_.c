@@ -9,7 +9,7 @@ extern char lbl_80343280[];
 extern char lbl_80343294[];
 extern char lbl_8055BE80;
 extern char lbl_8055BE88;
-extern s32 lbl_8055F26C;
+extern s32 currentMenuIndex;
 s32 MRollBothControllersReady(void);
 s32 disableActiveWindowGroup(s32);
 s32 enableActiveWindowGroup(s32);
@@ -769,7 +769,7 @@ s32 fn_8024762C(void) {
 void applyMenuDefaults(void) {
 #define gSelectedMenuItem lbl_8055BEAC
 #define gMenuConfigTable lbl_802FA3B4
-#define gCurrentMenuIndex lbl_8055F26C
+#define gCurrentMenuIndex currentMenuIndex
     s32 itemIndex;
 
     setActiveWindowMenuIndex((s32)gSelectedMenuItem);
@@ -791,7 +791,7 @@ s32 fn_802476FC(void) {
     /* Enable menu item 4 when multiplayer is allowed and a menu is selected; otherwise disable it. */
     register s32 hasMultiplayerMenu = 0;
     UnkFunc setItemState;
-    if (MRollBothControllersReady() != 0 && lbl_8055F26C > 0) hasMultiplayerMenu = 1;
+    if (MRollBothControllersReady() != 0 && currentMenuIndex > 0) hasMultiplayerMenu = 1;
     if (hasMultiplayerMenu) setItemState = disableActiveWindowGroup;
     else setItemState = enableActiveWindowGroup;
     return (setItemState(4), 0);
@@ -809,12 +809,12 @@ void fn_80247768(void) {
 
 extern void *lbl_8055BEB0;
 extern s32 lbl_8055BEB8;
-extern s32 lbl_8055F26C;
+extern s32 currentMenuIndex;
 #pragma scheduling on
 void fn_8024778C(void) {
     s32 var_r31;
     s32 current;
-    if (lbl_8055BEB8 != (current = lbl_8055F26C)) {
+    if (lbl_8055BEB8 != (current = currentMenuIndex)) {
         lbl_8055BEB8 = current;
         switch (current) {
         case 2:
@@ -829,7 +829,7 @@ void fn_8024778C(void) {
         }
     }
     setActiveWindowMenuIndex((s32)lbl_8055BEB0);
-    switch (lbl_8055F26C) {
+    switch (currentMenuIndex) {
     case 1:
         disableActiveWindowGroup(2);
         hideActiveWindowGroup(3);
@@ -1066,26 +1066,26 @@ int fn_80247C18() {
  struct Entry { s32 id; unsigned char enabled; char pad[3]; };
  struct Frame { s32 args[5]; s32 title; s32 pad[4]; s32 zero; struct Entry *entries; s32 count; s32 capacity; struct Entry data[10]; s32 items[75]; } frame;
  char *base = lbl_80343270; s32 a; s32 *table; s32 b, missing, v, result, flag; struct Entry *entry;
- lbl_8055F26C = 0;
+ currentMenuIndex = 0;
  a = countMandatoryChallengeGoals();
  b = getTutorialLevel();
  { s32 d = b ^ a; s32 half = d >> 1; s32 masked = d & b; s32 diff = half - masked; if ((unsigned long)diff >> 31) {
-   lbl_8055F26C = 1;
+   currentMenuIndex = 1;
    if (fn_8027DE68(0)) {
-     lbl_8055F26C = 2;
-     if (fn_8027DE68(1)) lbl_8055F26C = 3;
+     currentMenuIndex = 2;
+     if (fn_8027DE68(1)) currentMenuIndex = 3;
    }
  }
  }
  lbl_8055BEA8 = 4;
  if (fn_8027B9EC(0)) lbl_8055BEA8 = 5;
- if (fn_80019714()) { lbl_8055F26C = 3; lbl_8055BEA8 = 5; }
- table = lbl_802FA3B4 + lbl_8055F26C * 3;
+ if (fn_80019714()) { currentMenuIndex = 3; lbl_8055BEA8 = 5; }
+ table = lbl_802FA3B4 + currentMenuIndex * 3;
  frame.zero = 0; frame.count = 0; frame.title = (s32)lbl_803435A0;
  frame.entries = frame.data; frame.capacity = 10;
  b = fn_8027DE68(2); flag = 0;
- missing = (b == 0); if (missing && lbl_8055F26C >= 2) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 11; entry->enabled = flag;
- flag = 0; if (missing && lbl_8055F26C >= 3) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 12; entry->enabled = flag;
+ missing = (b == 0); if (missing && currentMenuIndex >= 2) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 11; entry->enabled = flag;
+ flag = 0; if (missing && currentMenuIndex >= 3) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 12; entry->enabled = flag;
  entry = &frame.entries[frame.count++]; entry->id = 13; entry->enabled = (int)b;
  b = fn_8027B9EC(1);
  flag = 0; if (b == 0 && lbl_8055BEA8 >= 5) flag = 1; entry = &frame.entries[frame.count++]; entry->id = 14; entry->enabled = flag;
