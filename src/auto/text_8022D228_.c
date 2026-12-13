@@ -5,7 +5,7 @@
 extern int sprintf(char *, const char *, ...);
 extern char lbl_8055B958[8];
 extern float lbl_805635D0;
-extern float lbl_805635D4;
+extern float sRoundingHalf;
 extern double lbl_805635C8;
 extern char floatGaugeVtable[];
 extern float lbl_805635C0;
@@ -299,7 +299,7 @@ void setFloatGaugeValueQuantized(void *params, float t) {
     float high = *(float *)((char *)params + 0x10);
     float low = *(float *)((char *)params + 0x0C);
     float step = *(float *)((char *)params + 0x14);
-    **(float **)((char *)params + 0x18) = step * (float)(int)(lbl_805635D4 + ((low + t * (high - low)) / step));
+    **(float **)((char *)params + 0x18) = step * (float)(int)(sRoundingHalf + ((low + t * (high - low)) / step));
 }
 
 #pragma push
