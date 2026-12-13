@@ -236,9 +236,7 @@ void fn_8000F2EC(void) {
  * gText font taken twice, once per banner, so each holds a reference of its own
  * (releaseFontBlock drops one).  The names come from the string table at
  * lbl_802FC2A8 -- "interlude.art" and, for both font slots, the "uifnt.gtx" UI
- * font; the caller fn_8000F884 passes that one name twice.
- * (rename_symbol is refused here, so the suggested name
- * DashHelper_LoadBannerResources only lives in this comment.) */
+ * font; the caller fn_8000F884 passes that one name twice. */
 void loadInterludeBannerResources(const char *artName, const char *fontName, s32 otherFontName) {
 #define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
 #define VALUE_FONT gValueBannerFont /* font of the value banner drawValueBanner */
