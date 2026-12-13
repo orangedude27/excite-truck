@@ -620,7 +620,7 @@ extern const char lbl_802FD750[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma scheduling on
-s32 fn_8001C35C(s32 arg0, s32 arg1, s32 arg2) {
+s32 createStatRecord(s32 arg0, s32 arg1, s32 arg2) {
     s32 room;
     char *p;
     char *out;
@@ -1058,7 +1058,7 @@ extern void *gLocaleInfo;
 void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
     fn_8001C4D8();
     if (((s32 (*)(s32, s32, s32))findStatRecord)(arg0, arg1, arg2) == 0) {
-        fn_8001C35C(arg0, arg1, arg2);
+        createStatRecord(arg0, arg1, arg2);
     }
 }
 
@@ -1067,7 +1067,7 @@ void ensureStatRecord(s32 arg0, s32 arg1, s32 arg2) {
  * stat slot's record list and returns that counter's saved value, or the caller's default when
  * the slot holds no such record or the counter has never been written. */
 /* Read one of a stat record's three counters by (key, name); defaultValue if no record or counter unset. */ s32 getStatCounterValue(s32 slot, s32 key, s32 name, s32 counterIdx, s32 defaultValue) {
-    /* One of the record's counters; the flag says the counter holds a value, and fn_8001C35C
+    /* One of the record's counters; the flag says the counter holds a value, and createStatRecord
      * clears all three when it adds a record. */
     struct StatCounter {
         s32 value; /* +0x08 + i * 0xC: the saved value */
