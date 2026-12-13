@@ -49,12 +49,14 @@ __declspec(section ".data") extern struct UMatList lbl_804BE4AC;
 __declspec(section ".data") extern struct UMatList s_umatArchives;
 void* getMaterialSetAt(unsigned int);
 
-int loadUMatTexture(int handle) {
-    // If the handle is non-null and the NAND subsystem is available, close it via the texture manager; otherwise return an error.
-    int isValid = 0;
+int loadUMatTexture(int textureItem) {
+    /* Texture-slot load callback for fillUMatSet: when the item handle is valid
+       and its resource resolves, register the texture by name (type 0) and
+       return its load handle; otherwise return -2 (no texture). */
+    int canLoad = 0;
 
-    if (handle != 0 && fn_8012C33C() != 0) isValid = 1;
-    if (isValid != 0) return RegisterTextureByName(handle, 0);
+    if (textureItem != 0 && fn_8012C33C() != 0) canLoad = 1;
+    if (canLoad != 0) return RegisterTextureByName(textureItem, 0);
     return -2;
 }
 
