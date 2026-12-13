@@ -590,7 +590,7 @@ void fn_801B3DBC(void* collisionManager) {
     resetCollisionSoundHistory(collisionManager);
 }
 
-/* hasRecentSoundSlot: TRUE if one of the manager's 16 sound slots is already
+/* isSoundSlotRecentlyPlayed: TRUE if one of the manager's 16 sound slots is already
    playing for (object, key) - that is, holds that pair and was started less than
    half a second (lbl_80562630) ago, sCurrentGameTime being the running game time.
    The impact handler uses this to keep one collision from retriggering its
