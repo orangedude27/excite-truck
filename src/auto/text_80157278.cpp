@@ -1149,7 +1149,7 @@ extern "C" char lbl_8032EC98[];
     zero = 0.0f;
     *(s32*)((u8*)self + 0xC) = 0;
     *(s32*)((u8*)self + 4) = courseIndex;
-    ((Fn80157CF0Obj*)self)->unk244 = config;
+    ((JumpComboTracker*)self)->config = config;
     *(s32*)((u8*)self + 0x258) = 0;
     *(f32*)((u8*)self + 0x250) = initialLimit;
     *(s32*)((u8*)self + 0x268) = 0;
