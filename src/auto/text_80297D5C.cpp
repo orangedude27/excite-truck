@@ -2444,15 +2444,15 @@ extern "C" void fn_8029B824(void *arg0)
 }
 #pragma pop
 /* Allocates and constructs the BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): initializes its ExhaustTorchMan, stores it, registers fn_8029BFF8 on event slot 4, resets per-track backfire state, and returns the BackfireMan. */
-extern "C" void* constructBackfireMan(void* arg0) {
-    int result = operatorNew(0x1FC, lbl_80349550);
-    if (result != 0) {
-        result = ExhaustTorchMan_init((void*)result);
+/* Construct a BackfireMan (0x1FC bytes, tagged "ExhaustTorchMan"): allocate and init it, store it at *self, register fn_8029BFF8 on event slot 4, reset per-track backfire state, return self. */ extern "C" void* constructBackfireMan(void* self) {
+    int backfireMan = operatorNew(0x1FC, lbl_80349550);
+    if (backfireMan != 0) {
+        backfireMan = ExhaustTorchMan_init((void*)backfireMan);
     }
-    *(int*)arg0 = result;
+    *(int*)self = backfireMan;
     Event_RegisterHandler((void*)fn_8029BFF8, 4);
-    resetBackfireMan(arg0);
-    return arg0;
+    resetBackfireMan(self);
+    return self;
 }
 
 extern "C" void createTorchFireEffect(void *);
