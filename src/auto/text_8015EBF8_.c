@@ -851,18 +851,22 @@ void expandSpectrumAroundMin(float *spectrum, float limit)
     return found;
 }
 #pragma scheduling on
-/* Finds the previous entry index < startIndex in an array of 8-byte records {f32 value, s32 type} whose value is > threshold, stopping at type 2 or returning a type-1 candidate; returns -1 if none. */
-s32 findPrevHitAbove(s32 *records, s32 startIndex, f32 threshold) {
-    s32 result = -1;
+/* Scan backwards from startIndex for the previous hit whose value exceeds threshold; a type-1 hit is kept as a fallback candidate and a type-2 hit ends the scan. Returns -1 if none. */
+s32 findPrevHitAbove(void *hits, s32 startIndex, f32 threshold) {
+    struct Hit *h = (struct Hit *)hits;
+    s32 found = -1;
     s32 i;
-    if (records[startIndex * 2 + 1] != 2) {
+    if (h[startIndex].y != 2) {
         for (i = startIndex - 1; i >= 0; i--) {
-            if (*(f32 *)&records[i * 2] > threshold) { result = i; break; }
-            if (records[i * 2 + 1] == 2) break;
-            if (records[i * 2 + 1] == 1) result = i;
+            if (h[i].x > threshold) {
+                found = i;
+                break;
+            }
+            if (h[i].y == 2) break;
+            if (h[i].y == 1) found = i;
         }
     }
-    return result;
+    return found;
 }
 #pragma dont_inline reset
 #pragma scheduling reset
