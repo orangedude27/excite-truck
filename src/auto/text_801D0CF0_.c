@@ -79,21 +79,20 @@ void unregisterManager(void) {
     }
 }
 extern "C" void exitAllManagers(void) {
-    class CallbackObj {
+    class Manager {
     public:
         virtual void d0();
         virtual void d1();
         virtual void d2();
         virtual void d3();
-        virtual void d4();
+        virtual void d4();  /* exit, vtable slot 0x18 */
     };
-    int i;
+    int managerIndex;
 
-    /* Notifies each registered callback object in lbl_80438818 (count
-     * lbl_8055E8E8) via virtual method d4. */
-    for (i = 0; i < gManagerCount; i++) {
-        CallbackObj *obj = (CallbackObj *)gManagerList[i];
-        obj->d4();
+    /* Call the exit virtual on every registered boot-time manager at shutdown. */
+    for (managerIndex = 0; managerIndex < gManagerCount; managerIndex++) {
+        Manager *managerObject = (Manager *)gManagerList[managerIndex];
+        managerObject->d4();
     }
 }
 #pragma cplusplus on
