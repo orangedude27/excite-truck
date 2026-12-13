@@ -432,7 +432,7 @@ extern s32 getResourceData(s32, s32 *, s32, s32, u8 *);
 extern void fn_801CFA48(void *);
 #pragma scheduling invalid_target
 /* Load a 'PMsh' mesh resource via getResourceData and byte-swap its header/arrays in place if a swap is requested. */
-void *loadTrackMesh(void *path) {
+/* Load the 'PMsh' track mesh via getResourceData and byte-swap its header and arrays in place when requested. */ void *loadTrackMesh(void *path) {
     s32 outValue;
     u8 needsSwap;
     void *mesh;
