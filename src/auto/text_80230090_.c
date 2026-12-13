@@ -495,7 +495,7 @@ void fn_80230DA0(void) {}
 #pragma push
 #pragma processor 750
 /* RealName: UpdateTimePhase */
-float fn_80230DA4(float currentTime, float period) {
+float updateTimePhase(float currentTime, float period) {
     /* Store the current time base and compute the remaining time offset within the period. */
 #define sTimeBase   lbl_8055F030
 #define sTimeOffset lbl_8055F02C
@@ -553,9 +553,9 @@ void updateUiAnimationClock(s32 useTickTime) {
     if (useTickTime == 1) {
         s32 ticks = KERNEL_GetTimeMs();
         f32 tickSeconds = ticks;
-        fn_80230DA4(tickSeconds / lbl_80563640, lbl_80563648);
+        updateTimePhase(tickSeconds / lbl_80563640, lbl_80563648);
     } else {
-        fn_80230DA4(getActiveTimeSeconds(), lbl_80563648);
+        updateTimePhase(getActiveTimeSeconds(), lbl_80563648);
     }
 }
 #pragma dont_inline on
