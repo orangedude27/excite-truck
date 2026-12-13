@@ -1047,7 +1047,7 @@ extern "C" int playNextDashSound(void);
 #pragma scheduling invalid_target
 /* If the current subtask exists and reports completion (f10), clear the active flag
    (triggering playNextDashSound once on the transition) and report that it is done. */
-extern "C" s32 fn_80161B0C(void) {
+extern "C" s32 checkContestSubTaskFinished(void) {
     if (sCurrentContestEntry != 0 &&
         ((Dummy_801638A0 *)sCurrentContestEntry)->f10() != 0) {
         if (lbl_8055E2DD == 0) {

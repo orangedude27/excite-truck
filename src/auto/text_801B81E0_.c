@@ -561,8 +561,8 @@ extern "C" int sendUiEventToArenaMaster(int arg0, int arg1) {
         virtual void d32();
         virtual int method(int, int);
     };
-    extern int fn_80161B0C(void);
-    if (fn_80161B0C() != 0) {
+    extern int checkContestSubTaskFinished(void);
+    if (checkContestSubTaskFinished() != 0) {
         return 1;
     }
     return ((UiObjectVTable_801B87A0 *)gArenaMaster)->method(arg0, arg1);
