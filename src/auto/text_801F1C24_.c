@@ -1373,7 +1373,7 @@ void sunIntensityByteSwap(void *self, int params) {
     tmp = data[13]; data[13] = data[14]; data[14] = tmp;
 }
 
-void fn_801F3A30(void *arg0, int arg1) {
+void loadSunFlareIntensity(void *arg0, int arg1) {
     extern int *fn_801F1CE8(int);
     unsigned char byte;
     float value;
