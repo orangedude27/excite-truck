@@ -9063,10 +9063,10 @@ extern "C" void drawBoxBorder(s32 imageSet, f32 x, f32 y, f32 width, f32 height)
     }
 }
 
-extern "C" void drawBoxBackground(s32 unused, f32 x, f32 y, f32 width, f32 height) {
+/* Draw the box background: a filled wash plus the tiled border art for the same rectangle. */ extern "C" void drawBoxBackground(s32 imageSet, f32 x, f32 y, f32 width, f32 height) {
     /* Draw a filled background and its border for the same rectangle. */
-    drawBoxFill(unused, x, y, width, height);
-    drawBoxBorder(unused, x, y, width, height);
+    drawBoxFill(imageSet, x, y, width, height);
+    drawBoxBorder(imageSet, x, y, width, height);
 }
 
 extern "C" void *constructTabItemBox(void *object) {
