@@ -69,7 +69,7 @@ void fn_801EA318(void) {
 
 extern s32 fn_80012954(s32);
 extern void setCameraScaleMultiplier(f32);
-extern f32 lbl_80562E54;
+extern f32 fixedFovRadians;
 #pragma push
 #pragma processor 750
 #pragma scheduling on
@@ -85,7 +85,7 @@ void resetViewToDefaults(s32 *idPtr) {
     modeFlag = (unsigned int)__cntlzw(fn_80012954(*idPtr) - 2) >> 5;
     nearPlane = fixedNearPlane;
     farPlane = *(f32 *)lbl_8055EB60;
-    fovAngle = lbl_80562E54;
+    fovAngle = fixedFovRadians;
     ((signed char *)lbl_8055EB60)[4] = (signed char)modeFlag;
     setCameraProjection(nearPlane, farPlane, fovAngle);
     gFixedViewMode = 0;
