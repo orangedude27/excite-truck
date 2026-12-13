@@ -1,18 +1,17 @@
 #include "types.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern int lbl_8055E348;
-extern int lbl_8055E350;
+extern int lbl_8055E348; /* static-destructor record of the unit's static object (tag 0x31 at +0, link at +4) */
+extern int lbl_8055E350; /* +0x8 word of that same static object */
 extern int gSpinMatrixTable[];
-extern int gObjectPrevPositions[];
+extern int gObjectPrevPositions[]; /* 8 entries of {s32 frame; f32 x, y, z}: last sampled position per tracked object */
 extern void fn_80144DC8(void);
 extern void fn_8016A0AC(void);
 extern void fn_8000D838(void *);
+/* MSL __construct_array: run ctor(elem, 1) over count elements of elemSize bytes, then
+   dtor(elem, -1) back down the constructed prefix when a destructor was supplied (arg 5
+   of this shared prototype is the destructor slot; 0 means none). */
 extern void fn_8002F53C(void *, void *, int, int, int);
-
-extern int lbl_8055E348;          /* static-destructor record of the unit's static object (tag 0x31 at +0, link at +4) */
-extern int lbl_8055E350;          /* +0x8 word of that static object */
-extern int gObjectPrevPositions[]; /* 8 entries of {s32 frame; f32 x, y, z}: last sampled position per tracked object */
 #pragma scheduling invalid_target
 void initSpinMatrixTables(void) {
     /* Unit static initializer (.ctors): register the unit's static destructor, set the
