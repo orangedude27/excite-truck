@@ -34,7 +34,7 @@ extern void Abend_Panic(const char *, ...);
 extern void initWorldGridWaterFallback(void);
 extern void fn_802AEAA8(void);
 extern s32 mrModelCreateFromPath(void *, s32, s32);
-extern s32 lbl_802F9A08[];
+extern s32 gEBGetterTable[];
 extern s32 lbl_804885E8[];
 extern f32 lbl_80562E68;
 extern f32 gRenderScaleFactors[2];
@@ -504,7 +504,7 @@ void dispatchSceneNodes(s32 node) {
 extern s32 fn_801EB96C(s32 *, s32);
 /* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
 void cacheEBValues(void) {
-#define descriptorTable lbl_802F9A08
+#define descriptorTable gEBGetterTable
 #define cachedValues lbl_804885E8
     s32 *descriptor = descriptorTable;
     s32 *cacheSlot = cachedValues;
@@ -991,7 +991,7 @@ extern "C" void releaseEBModelNode(s32 unused, void *node, s32 textureId) {
 void fn_801EC19C(void) {
 
 }
-extern s32 lbl_802F9A08[];
+extern s32 gEBGetterTable[];
 extern s32 fn_801EB96C(s32 *, s32);
 extern void fn_801EB634(void *, s32);
 #pragma dont_inline on
