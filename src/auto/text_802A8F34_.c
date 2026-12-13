@@ -3,8 +3,8 @@
 #include <types.h>
 #include <macros.h>
 
-void fn_802A8F34(void);
-DECL_SECTION(".ctors") funcptr_t D_802ED534 = fn_802A8F34;
+void initModelGroupRegistry(void);
+DECL_SECTION(".ctors") funcptr_t D_802ED534 = initModelGroupRegistry;
 
 #pragma push
 #pragma small_data off
@@ -18,7 +18,7 @@ extern void fn_802A8F94(void);
 extern void __register_global_object(void *, void (*)(void), void *, int);
 
 #pragma scheduling invalid_target
-void fn_802A8F34(void) {
+void initModelGroupRegistry(void) {
     /* Initialize a global object (storage pointer, capacity 10, count 0) and register its destructor. */
     fn_8000D838(&lbl_8055F8C8);
     lbl_8055F8D0 = 0xFFFF0000;
