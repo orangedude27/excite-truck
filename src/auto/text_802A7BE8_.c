@@ -134,7 +134,7 @@ extern void *lookupRegistryEntry(s32);
 extern s32 fn_8027AC50(void);
 extern s32 fn_8027AC64(void);
 extern s32 fn_8027AC80(void);
-extern s32 fn_800122B4(u32, void *);
+extern s32 formatOrdinalString(u32, void *);
 void qsort(void *, u32, u32, s32 (*)(s32 *, s32 *));
 void drawFontTextf(s32 a, f32 b, s32 c, f32 d, ...);
 
@@ -232,7 +232,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
    the car records farthest-first (CarMarkers_CompareByDistance), and for every car but the
    local player's own, one whose live object is not flagged and whose record is
    free, projects its position MARKER_LIFT above the ground and draws its place
-   in the race ("2nd", fn_800122B4) there in white whose alpha falls from full
+   in the race ("2nd", formatOrdinalString) there in white whose alpha falls from full
    at MARKER_NEAR_SQ to nothing at MARKER_FAR_SQ of squared distance from the
    camera.  In team play a car of the local player's own team also gets the
    team icon of DrawCarTeamMarker, style 3 when the team is the entry's 0xF8 and
@@ -319,7 +319,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
             alphaByte = alpha255 * alpha;
             value = ((unsigned int)(int)alphaByte << 24) | 0x00FFFFFF;
 
-            drawFontTextf(sRankFont, screen[0], value, screen[1], MARKER_MARGIN, MARKER_TEXT_SCALE, 0x44, MARKER_ONE, STR_PERCENT_S, fn_800122B4(car->rank, rankText));
+            drawFontTextf(sRankFont, screen[0], value, screen[1], MARKER_MARGIN, MARKER_TEXT_SCALE, 0x44, MARKER_ONE, STR_PERCENT_S, formatOrdinalString(car->rank, rankText));
         }
 
         if (fn_8027AA48() != 0) {

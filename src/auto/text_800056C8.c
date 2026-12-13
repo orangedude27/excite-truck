@@ -1072,7 +1072,7 @@ extern "C" void fn_800066B4(void *arg0) {
 extern s32 fn_80010E94(s32 artSet, s32 pictureIndex, f32 x, f32 y, f32 scaleX, f32 scaleY); /* queue a picture draw */
 extern f32 fn_80011E34(void); /* left edge of the whole-screen layout box */
 extern f32 getScreenLayoutTop(void); /* top edge of the whole-screen layout box */
-extern void *fn_800122B4(s32 number, void *buffer); /* write number as decimal text */
+extern void *formatOrdinalString(s32 number, void *buffer); /* write number as decimal text */
 extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
 extern s32 getRealCarRecordCount(void); /* number of real car records in the CarMgr table */
 extern void *fn_801EA9B0(s32 slot); /* CarMgr slot table -> car record, rank order */
@@ -1168,7 +1168,7 @@ void drawAwardsList(void *screen) {
         } else {
             drawScaledText(-0x100, 0x41, (void *)&percentSStr,
                         lbl_80560180, textX, (rowY - rowGap) - textLift,
-                        fn_800122B4(carSlot + 1, rankText));
+                        formatOrdinalString(carSlot + 1, rankText));
             textX += nameAdvance;
         }
         drawScaledText(-0x100, 0x21, (void *)&percentSStr,

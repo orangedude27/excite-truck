@@ -811,7 +811,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern int fn_801308E4();
     extern int getLocalizedText();
     extern int boundedSprintf();
-    extern int fn_800122B4();
+    extern int formatOrdinalString();
     extern s32 Abend_Panic(const char *);
     char *base = sRealStatInvalidCompareFmt;
     s32 a3 = arg3;
@@ -845,7 +845,7 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             break;
         }
         case 0x2000:
-            ((s32 (*)(s32, s32))fn_800122B4)(a1, a2);
+            ((s32 (*)(s32, s32))formatOrdinalString)(a1, a2);
             break;
         case 0x8000: {
             s32 v = ((s32 (*)(void *))getLocalizedText)(base + 0x260);

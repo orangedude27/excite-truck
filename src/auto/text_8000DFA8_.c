@@ -2317,7 +2317,7 @@ __declspec(section ".data") extern char lbl_802FC580[];
     }
 }
 // Formats the ordinal string for number into outBuffer and returns outBuffer.
-s32 fn_800122B4(s32 number, s32 outBuffer) {
+s32 formatOrdinalString(s32 number, s32 outBuffer) {
     struct { char sp8[0x14]; volatile s32 sp1C; } frame;
 
     formatOrdinalText(frame.sp8, 0x14, number);
@@ -2508,7 +2508,7 @@ int __repair_literal;
     extern s32 fn_8000E2D8(s32);
     extern s32 hudBarColorForPercent(s32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
-    extern s32 fn_800122B4(s32, s32);
+    extern s32 formatOrdinalString(s32, s32);
     extern void drawSolidQuad(s32, f32, f32, f32, f32);
     extern int sprintf(char *, const char *, ...);
     char buf[16];
@@ -2557,7 +2557,7 @@ __repair_literal = 1;
         case 3:
             sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry + 0x2c));
             switch (*(s32 *)(entry + 0x30)) {
-            case 5: fn_800122B4(*(s32 *)(entry + 0x2c), (s32)buf); break;
+            case 5: formatOrdinalString(*(s32 *)(entry + 0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c)); break;
             }
             drawShadowedText(fn_8000E2D8(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
@@ -2651,7 +2651,7 @@ void fn_8000E874(s32 arg0) {
         case 3:
             sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry+0x2c));
             switch (*(s32 *)(entry+0x30)) {
-            case 5: fn_800122B4(*(s32 *)(entry+0x2c), (s32)buf); break;
+            case 5: formatOrdinalString(*(s32 *)(entry+0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry+0x2c)); break;
             }
             drawScaledText(fn_8000E2D8(*(s32 *)(entry+0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
