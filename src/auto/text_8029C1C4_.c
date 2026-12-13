@@ -911,15 +911,17 @@ void *fn_8029D148(void *arg0, void *arg1, float *arg2, int arg3) {
     return arg0;
 }
 #pragma pop
-void *destroyWaterPool(void *self, int deleteSelf) {
-    /* Release owned allocations/buffers held by self (+0x74 via releaseTextureRef, +0x70 and +0x00 via freeNewArrayBlock); if deleteSelf > 0 also free self. */
-    if (self) {
-        releaseTextureRef(*(int *)((char *)self + 0x74));
-        freeNewArrayBlock(*(int *)((char *)self + 0x70));
-        freeNewArrayBlock(*(int *)self);
-        if (deleteSelf > 0) fn_80128668(self);
+void *destroyWaterPool(void *pool, int deleteSelf) {
+    /* Release the texture ref and owned buffers of one water pool; when deleteSelf > 0 also free the pool object itself. */
+#define freeCppObject fn_80128668  /* C++ "new" deallocator: MemFreeRing(obj, 3) */
+    if (pool) {
+        releaseTextureRef(*(int *)((char *)pool + 0x74));
+        freeNewArrayBlock(*(int *)((char *)pool + 0x70));
+        freeNewArrayBlock(*(int *)pool);
+        if (deleteSelf > 0) freeCppObject(pool);
     }
-    return self;
+#undef freeCppObject
+    return pool;
 }
 
 extern float GetPlayerSpeed(int);
