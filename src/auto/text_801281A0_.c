@@ -19,7 +19,7 @@ extern u32 lbl_80559968;
 extern char sMemVerifyAllFails[];
 extern char sMemBeginTag[];
 extern u8 lbl_8055DF80;
-extern s32 lbl_8055DF84;
+extern s32 gNewAllocLabel;
 extern s32 lbl_8055DF98;
 extern char gHeapRingPrimary[];
 extern s32 lbl_8041E140_s32[];
@@ -257,12 +257,12 @@ s32 fn_80128520(s32 arg0) {
         goto do_log;
     {
         void *tag;
-        switch ((s32)lbl_8055DF84) {
+        switch ((s32)gNewAllocLabel) {
         case 0:
             tag = lbl_8032A068;
             break;
         default:
-            tag = (void *)lbl_8055DF84;
+            tag = (void *)gNewAllocLabel;
             break;
         }
         return ((s32 (*)(void *, void *, s32))MemAllocRing)(tag, (void *)arg0, 3);
@@ -580,7 +580,9 @@ extern char lbl_8032A204[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" char *strcpy(char *, const char *);
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling on
+#pragma opt_common_subs off
+#pragma opt_propagation off
 #pragma cplusplus on
 extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     struct Ring {
@@ -598,59 +600,66 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
         virtual void m9();
         virtual void flush(s32);
     };
-    register char *name = arg2;
-    register void *ctx = arg0;
-    register s32 size = arg1;
-    register unsigned long request = size;
-    register long extra = arg3;
+    s32 request = arg1;
     void *found;
     void *record;
-    u8 *p;
     u8 *start;
+    u8 *p;
     s32 limit;
     s32 rounded;
-    size = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
-    found = ((void *(*)(void *, s32))fn_801288A4)(ctx, size);
+    u8 *beg;
+    u8 *end;
+    s32 peak;
+    s32 cur;
+    arg1 = ((s32 (*)(s32, s32))alignUp)(arg1, 0x40);
+    found = ((void *(*)(void *, s32))fn_801288A4)(arg0, arg1);
     if (found != NULL) {
-        sprintf((char *)found + 4, lbl_8032A1F8, name, size);
+        sprintf((char *)found + 4, lbl_8032A1F8, arg2, arg1);
         *((u8 *)found + 0x24) = 1;
         return (u8 *)found + 0x40;
     }
-    limit = size + *(s32 *)((u8 *)ctx + 4) + 0x40;
-    if (limit >= *(s32 *)((u8 *)ctx + 8)) {
-        ((Ring *)ctx)->flush(1);
-        ((s32 (*)(void *, ...))Abend_Panic)(lbl_8032A204, name, size);
+    limit = arg1 + *(s32 *)((u8 *)arg0 + 4) + 0x40;
+    if (limit >= *(s32 *)((u8 *)arg0 + 8)) {
+        ((Ring *)arg0)->flush(1);
+        ((s32 (*)(void *, ...))Abend_Panic)(lbl_8032A204, arg2, arg1);
     }
-    record = (void *)((u8 *)*(void **)((u8 *)ctx + 0xC)); record = (void *)((char *)record + (s32)(*(s32 *)((u8 *)ctx + 4)));
+    record = (void *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + *(s32 *)((u8 *)arg0 + 4));
     memset(record, 0, 0x40);
-    strcpy((char *)record + 4, name);
+    strcpy((char *)record + 4, arg2);
     *((u8 *)record + 0x24) = 1;
-    *(s32 *)((u8 *)record + 0x30) = extra;
-    *(s32 *)((u8 *)record + 0x28) = size;
+    *(s32 *)((u8 *)record + 0x30) = arg3;
+    *(s32 *)((u8 *)record + 0x28) = arg1;
     *(s32 *)((u8 *)record + 0x2C) = request;
     *(u32 *)record = 0x53544B41;
-    *(void **)((u8 *)record + 0x34) = *(void **)((u8 *)ctx + 0x10);
+    *(void **)((u8 *)record + 0x34) = *(void **)((u8 *)arg0 + 0x10);
     *(u32 *)((u8 *)record + 0x3C) = 0x53544B41;
-    *(void **)((u8 *)ctx + 0x10) = record;
-    memset(start, 0xE3, size);
+    *(void **)((u8 *)arg0 + 0x10) = record;
+    memset((u8 *)record + 0x40, 0xE3, arg1);
     start = (u8 *)record + 0x40;
     p = start + *(s32 *)((u8 *)record + 0x2C);
     while (p < start + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4))
         *p++ = 0xE3;
-    limit = size + *(s32 *)((u8 *)ctx + 4) + 0x40;
-    *(s32 *)((u8 *)ctx + 4) = limit;
-    if (limit < *(s32 *)((u8 *)ctx + 8)) {
+    limit = arg1 + *(s32 *)((u8 *)arg0 + 4) + 0x40;
+    *(s32 *)((u8 *)arg0 + 4) = limit;
+    if (limit < *(s32 *)((u8 *)arg0 + 8)) {
         rounded = ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4);
-        *(u32 *)(start + rounded) = 0x53544B41;
+        *(u32 *)((u8 *)record + rounded + 0x40) = 0x53544B41;
     }
-    if (*(s32 *)((u8 *)ctx + 0x14) < *(s32 *)((u8 *)ctx + 4))
-        *(s32 *)((u8 *)ctx + 0x14) = *(s32 *)((u8 *)ctx + 4);
-    if ((u8 *)record + size + 0x40 >= *(u8 **)((u8 *)ctx + 0x1C))
-        *(u8 **)((u8 *)ctx + 0x1C) = (u8 *)record + size + 0x40;
-    if ((u8 *)record + 0x40 < *(u8 **)((u8 *)ctx + 0x18))
-        *(u8 **)((u8 *)ctx + 0x18) = (u8 *)record + 0x40;
-    return start;
+    peak = *(s32 *)((u8 *)arg0 + 0x14);
+    cur = *(s32 *)((u8 *)arg0 + 4);
+    if (peak < cur)
+        peak = cur;
+    *(s32 *)((u8 *)arg0 + 0x14) = peak;
+    end = (u8 *)record + arg1 + 0x40;
+    beg = (u8 *)record + 0x40;
+    if (end >= *(u8 **)((u8 *)arg0 + 0x1C))
+        *(u8 **)((u8 *)arg0 + 0x1C) = end;
+    if (beg < *(u8 **)((u8 *)arg0 + 0x18))
+        *(u8 **)((u8 *)arg0 + 0x18) = beg;
+    return (u8 *)record + 0x40;
 }
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 #pragma scheduling on
 #pragma cplusplus off
 #pragma use_lmw_stmw on
