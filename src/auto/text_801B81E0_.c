@@ -435,14 +435,14 @@ extern "C" void fn_801B86A4(void *object) {
 }
 #pragma cplusplus on
 /* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call fn_8027DED8 with the original value. */
-extern "C" void amasterForwardAndScaleTuning(int arg0, void *arg1) {
+/* Forward (driverId, tuning) to arena-master vtable slot 0xB4, scale tuning coefficient float[20] (+0x50) by damageFactor, then call the empty stub fn_8027DED8 with the pre-scale value. */ extern "C" void amasterForwardAndScaleTuning(int driverId, void *tuning) {
     extern float damageFactor;
     extern void fn_8027DED8(int, void *, float);
     register float value;
-    ((Dummy_801B8318 *)gArenaMaster)->f43(arg0, arg1);
-    value = *(float *)((char *)arg1 + 0x50);
-    *(float *)((char *)arg1 + 0x50) = value * damageFactor;
-    fn_8027DED8(arg0, arg1, value);
+    ((Dummy_801B8318 *)gArenaMaster)->f43(driverId, tuning);
+    value = *(float *)((char *)tuning + 0x50);
+    *(float *)((char *)tuning + 0x50) = value * damageFactor;
+    fn_8027DED8(driverId, tuning, value);
 }
 #pragma cplusplus on
 extern "C" int fn_801B8728(int arg0) {
