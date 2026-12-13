@@ -523,7 +523,7 @@ extern "C" void fn_801B878C(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f47();
 }
 #pragma cplusplus on
-extern "C" int sendUiEventToArenaMaster(int arg0, int arg1) {
+/* Return 1 when the contest sub-task is finished (checkContestSubTaskFinished), else forward (playerIndex, param) to the arena master's vtable slot 0x8C. */ extern "C" int sendUiEventToArenaMaster(int playerIndex, int param) {
     /* Forward the call to the global UI object's vtable method at offset 0x8C, or return 1 if input is blocked. */
     struct UiObjectVTable_801B87A0 {
         virtual void d0();
@@ -565,7 +565,7 @@ extern "C" int sendUiEventToArenaMaster(int arg0, int arg1) {
     if (checkContestSubTaskFinished() != 0) {
         return 1;
     }
-    return ((UiObjectVTable_801B87A0 *)gArenaMaster)->method(arg0, arg1);
+    return ((UiObjectVTable_801B87A0 *)gArenaMaster)->method(playerIndex, param);
 }
 #pragma cplusplus off
 /* No-arg stub among the arena-event master wrappers: always reports 0 (false)
