@@ -1,7 +1,7 @@
 #include <types.h>
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern void fn_8000D838(void*);
-extern void fn_802A9680(void*, s32);
+extern void destroyModelRefObject(void*, s32);
 extern void __register_global_object(void*, void*, void*);
 extern s32 sZoneLiteTextureName;
 extern s32 lbl_804BD6F8;
@@ -19,7 +19,7 @@ void fn_802A95B4(int arg0) {
     s32 *objbase = &lbl_804BD6F8;
     s32 neg = -1;
     struct Rec *rec = (struct Rec *)(objbase + 0x12);
-    void (*dtor)(void*, s32) = &fn_802A9680;
+    void (*dtor)(void*, s32) = &destroyModelRefObject;
     fn_8000D838(&lbl_8055F8E0);
     lbl_8055F8E8 = 0xFFFF0000;
     lbl_8055F8EC = 0xFFFF0000;

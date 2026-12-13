@@ -18,7 +18,7 @@ extern const double lbl_805649E0;
 extern void MRModel_ReleaseModel(int);
 extern void fn_80128668(void*);
 #pragma scheduling invalid_target
-void* fn_802A9680(void* arg0, s32 arg1) {
+void* destroyModelRefObject(void* arg0, s32 arg1) {
     /* Destroy/cleanup helper: release the handle stored at +0x4 if set, then
        optionally free the object itself when arg1 > 0. Returns the object. */
     if (arg0 != 0) {
