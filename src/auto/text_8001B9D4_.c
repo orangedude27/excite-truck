@@ -41,7 +41,7 @@ extern void __array_delete(void *, void *, s32, s32);
 extern s32 fn_8001BA10(s32, s32);
 extern s32 compareStats(s32, s32, s32, s32);
 extern void *gStatSlots[];
-extern s32 lbl_802ED7B8[];
+extern s32 gStatTypeTable[];
 extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
 extern void initStatSaveSystem(void);
@@ -695,14 +695,14 @@ void statLockHook(void) {
 }
 
 extern void *gStatSlots[];
-extern s32 lbl_802ED7B8[];
+extern s32 gStatTypeTable[];
 extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
 #pragma scheduling invalid_target
 #pragma scheduling on
 s32 *fn_8001C4E0(s32 statType) {
     /* Look up a stat type info entry by id; report and return NULL if not found. */
-    s32 *entry = lbl_802ED7B8;
+    s32 *entry = gStatTypeTable;
     s32 entryType;
     for (; (entryType = *entry) != 0; entry += 3) {
         if (entryType == statType) {
@@ -873,12 +873,12 @@ s32 fn_8001C73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return a2;
 }
 extern const char lbl_802FD9E8[];
-/* Look up a record/stat entry by index in lbl_802ED7B8 (3-word entries, id in low byte), returning the entry's first word or 0 and reporting invalid indices. */
+/* Look up a record/stat entry by index in gStatTypeTable (3-word entries, id in low byte), returning the entry's first word or 0 and reporting invalid indices. */
 int fn_8001C960(u32 index) {
     volatile s32 *entry;
     s32 entryId;
 
-    entry = lbl_802ED7B8;
+    entry = gStatTypeTable;
     goto check;
 loop:
     if ((u8)entryId == index) {
