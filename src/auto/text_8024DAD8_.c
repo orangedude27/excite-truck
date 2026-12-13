@@ -2798,7 +2798,7 @@ static inline f32 fn_80252238_fabs(f32 x) {
     return (f32)__fabs((double)x);
 }
 #pragma scheduling on
-s32 fn_80252238(void *object, s32 inputCode) {
+s32 vehicleSelectOnConfirmKey(void *object, s32 inputCode) {
     /* On confirm input (13), close this selector with result 0 and report handled if either decaying value has settled to ~0. */
     #define valueA       (*(f32 *)((char *)object + 0x194))
     #define valueB       (*(f32 *)((char *)object + 0x198))
