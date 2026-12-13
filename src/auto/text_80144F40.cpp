@@ -1983,7 +1983,7 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline on
-extern "C" void hudDrawWidgetWithArtSet(void *widget, s32 unused, s32 resource, s32 flags) {
+/* Resolve the widget's art entry via its vtable (slot 3); if the entry and the given art set are both non-null, draw the widget art with drawArtEntry using pictureIndex. */ extern "C" void hudDrawWidgetWithArtSet(void *owner, s32 unused, s32 artSet, s32 pictureIndex) {
     /* Look up a text entry via the widget's vtable (slot 3); if found and a resource is provided, draw it with drawArtEntry. */
     class V {
     public:
@@ -1992,9 +1992,9 @@ extern "C" void hudDrawWidgetWithArtSet(void *widget, s32 unused, s32 resource, 
         virtual void f2();
         virtual s32 f3();
     };
-    s32 textEntry = ((V *)widget)->f3();
-    if (textEntry != 0 && resource != 0)
-        drawArtEntry((void *)textEntry, (void *)resource, (u32)flags);
+    s32 textEntry = ((V *)owner)->f3();
+    if (textEntry != 0 && artSet != 0)
+        drawArtEntry((void *)textEntry, (void *)artSet, (u32)pictureIndex);
 }
 #pragma pop
 #pragma dont_inline on
