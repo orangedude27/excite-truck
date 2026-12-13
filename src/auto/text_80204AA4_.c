@@ -369,7 +369,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
 }
 #pragma cplusplus reset
 /* Clear the active contest configuration and release its resources. */
-void fn_80205208(void) {
+void releaseDifficultyInfo(void) {
     int *contestConfig = sDifficultyInfo;
     sDifficultyReady = 0;
     if (contestConfig != 0) {
