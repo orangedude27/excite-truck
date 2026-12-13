@@ -7,7 +7,7 @@ extern float lbl_80564ED8;
 extern float lbl_80564EDC;
 extern unsigned char lbl_8055FBA8;
 void *Vid_GetVideoModeInfo(int);
-void fn_802C2A48(int);
+void selectVideoMode(int);
 void fn_802CF5F8(int);
 void initTextureState(void);
 void fn_801E2F00(void);
@@ -20,7 +20,7 @@ void initAnimBufferPool(void);
 extern unsigned char lbl_804C1328[];
 void fn_802C2B78(float, float, float);
 #pragma dont_inline on
-void fn_802C2A48(int videoModeId) {
+void selectVideoMode(int videoModeId) {
     /* Cache the selected video mode's dimensions/format and set the default viewport size. */
     unsigned int *videoMode;
     lbl_8055FBA4 = videoModeId;
@@ -35,7 +35,7 @@ void fn_802C2A48(int videoModeId) {
 #pragma dont_inline reset
 
 void InitMenuVideoMode(void) {
-#define MenuVideoSelectMode fn_802C2A48
+#define MenuVideoSelectMode selectVideoMode
 #define GetVideoModeInfo Vid_GetVideoModeInfo
 #define SetVideoParam fn_802CF5F8
 #define InitTextureState initTextureState
