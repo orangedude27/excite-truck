@@ -639,10 +639,11 @@ extern char couldNotFindSystemInBucketMsg[];
   #pragma push
   #pragma scheduling invalid_target
   #pragma scheduling on
-/* Remove the given emitter from the list by clearing its slot; warn and return 0 if not found. */
+/* Drop this emitter from an emitter bucket (EfList): clear its slot and return 1;
+ * panic and return 0 when the emitter is not in the list. */
 int removeParticleSystemFromBucket(unsigned int *list, unsigned int emitter) {
     unsigned int *entry = list;
-    int count = *(int *)((char *)list + 0x100);
+    int count = ((EfList *)list)->count;
     int index = 0;
     for (; index < count; entry++, index++) {
         if (*entry == emitter) {
