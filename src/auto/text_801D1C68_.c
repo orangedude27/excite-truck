@@ -312,6 +312,6 @@ void *loadCarMesh(void *path) {
     return mesh;
 }
 /* Tail-call trampoline into releaseResource. */
-void fn_801D21B4(void) {
+void releaseCarMeshResource(void) {
     releaseResource();
 }

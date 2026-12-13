@@ -527,7 +527,7 @@ void releaseUiCarObjectHandles(void *arg0) {
         *(s32 *)((u8 *)arg0 + 0x28) = -1;
     }
     if (*(s32 *)((u8 *)arg0 + 0x3FC) != 0) {
-        fn_801D21B4(*(s32 *)((u8 *)arg0 + 0x3FC));
+        releaseCarMeshResource(*(s32 *)((u8 *)arg0 + 0x3FC));
         *(s32 *)((u8 *)arg0 + 0x3FC) = 0;
     }
 }

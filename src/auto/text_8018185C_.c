@@ -77,7 +77,7 @@ extern int createParticleSim(int, int);
 extern int fn_801C1C1C();
 extern void *loadCarMesh(void *);
 extern int destroyTexPatternAnimation(int);
-extern void fn_801D21B4();
+extern void releaseCarMeshResource();
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void initializeVehiclePools(int, signed char);
 extern void fn_801AFC28(void);
@@ -2693,7 +2693,7 @@ void fn_8018A6F4(void *object) {
     int texPattern = *(int *)((unsigned char *)object + 0x26c8);
     if (texPattern != 0) destroyTexPatternAnimation(texPattern);
     if (*(int *)((unsigned char *)object + 0x26c4) != 0) destroyTexPatternAnimation(*(int *)((unsigned char *)object + 0x26c4));
-    if (*(int *)((unsigned char *)object + 0x26c0) != 0) fn_801D21B4(*(int *)((unsigned char *)object + 0x26c0));
+    if (*(int *)((unsigned char *)object + 0x26c0) != 0) releaseCarMeshResource(*(int *)((unsigned char *)object + 0x26c0));
 }
 
 extern void fn_801C1CBC(void *, int, void *, int, void *, int, void *);
