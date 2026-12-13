@@ -4363,7 +4363,7 @@ typedef struct TextField {
     char *text;   /* 0xA54 the editable string (0xA58 font, 0xA5C ibeam.img) */
 } TextField;
 
-extern "C" void fn_8021EFE0(void *self, s32 x, s32 y) {
+extern "C" void setTextFieldCaretFromPoint(void *self, s32 x, s32 y) {
     /* Set the text caret index (at +0x250) to the character position nearest the given point,
      * computed relative to this object's position, and mark it dirty if it is active. */
     s32 dx = x - *(s32 *)((u8 *)self + 4);
