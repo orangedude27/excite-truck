@@ -504,7 +504,7 @@ void fn_801B3B28(void) {
 
 #pragma scheduling invalid_target
 /* Initialize this object, including the pool at offset 0x2FC and its subsystems. */
-void *initCollisionManager(void *self) {
+/* Initialize the collision manager: build the collision-sound slot pool at +0x2FC, the sound pools, the collision-pair nodes and tree, and the 3D sound slots. */ void *initCollisionManager(void *self) {
     fn_8002F53C((u8 *)self + 0x2FC, fn_801B3C64, destroyCollisionSoundSlot, 0x2C, 0x10);
     buildSoundPools(self);
     fn_801B4204(self);
