@@ -1208,7 +1208,7 @@ int initRadiatorSmokeMgr(int manager) {
 
 #pragma push
 #pragma scheduling invalid_target
-int resetSmokeObjects(int arg0) {
+/* Clears the smoke-state field at +0x64 of every 0x68-byte object in the object pool (count from getTrackCount), used by the smoke systems at init. */ int resetSmokeObjects(int arg0) {
     /* Clears field 0x64 in each 0x68-byte entry of the table pointed to by
      * arg0, for the number of entries returned by getTrackCount(). */
     int offset = 0;
