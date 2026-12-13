@@ -1091,7 +1091,7 @@ extern void fn_801B8318(void);
 extern void InitAlarmEventQueue(void);
 extern void fn_801C1B9C(void);
 extern void fn_801C4AD0(void);
-extern void fn_801C4B10(void);
+extern void initDebugTimeline(void);
 extern void fn_801CB2D8(void);
 extern void fn_801CEC80(void);
 extern void fn_801CEFAC(void);
@@ -1252,7 +1252,7 @@ void fn_80178DD4(int arg0)
   fn_801AD5EC();
   PumpSystemTasks();
   fn_801B2320();
-  fn_801C4B10();
+  initDebugTimeline();
   field = (int *) (base + 0x2C0);
   *(((unsigned char *) field) + 0x14) = 1;
   field[4] = var_r31;

@@ -609,7 +609,7 @@ extern u32 fn_801769A8(void);
 extern s32 getVehicleSlotIndex(s32);
 extern void fn_8020C8FC(void);
 extern void fn_8020C8F8(void);
-void fn_801C4B10(void) {
+void initDebugTimeline(void) {
     /* Count active player slots, allocate the action list buffer, and initialize it. */
     for (lbl_8055E804 = 0; getRegisteredObject(lbl_8055E804); lbl_8055E804++) {
     }
