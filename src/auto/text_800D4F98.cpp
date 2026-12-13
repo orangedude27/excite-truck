@@ -2692,12 +2692,12 @@ extern "C" s32 gVfInitialized;
 extern "C" s32 gVfInitBusy;
 extern "C" s32 gResMgrInitialized;
 
-extern "C" void fn_800B7E38(u32);
+extern "C" void dispatchSecondStatusCallback(u32);
 
 extern "C" void dispatchFirstStatusCallback(u32 status);
 
 
-extern "C" void fn_800B7E38(u32 status);
+extern "C" void dispatchSecondStatusCallback(u32 status);
 
 
 #pragma dont_inline on

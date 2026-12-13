@@ -3064,7 +3064,7 @@ extern "C" s32 gResMgrInitialized;
     return 0;
 }
 
-extern "C" void fn_800B7E38(u32);
+extern "C" void dispatchSecondStatusCallback(u32);
 /* Install status callback handlers for the requested subsystem and return 0 on
  * success or -1 on failure; returns -2 for an unknown subsystem id. */
 extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback callback0, Unk800B7E18Callback callback1) {
@@ -3073,7 +3073,7 @@ extern "C" s32 registerStatusCallbacks(s32 subsystemId, Unk800B7E18Callback call
     case 0:
         sStatusCallbacks[0] = callback0;
         sStatusCallbacks[1] = callback1;
-        result = fn_800BA3F4((Unk800B7E18Callback)dispatchFirstStatusCallback, (Unk800B7E18Callback)fn_800B7E38);
+        result = fn_800BA3F4((Unk800B7E18Callback)dispatchFirstStatusCallback, (Unk800B7E18Callback)dispatchSecondStatusCallback);
         break;
     default:
         return -2;
@@ -3089,7 +3089,7 @@ extern "C" void dispatchFirstStatusCallback(u32 status) {
 
 /* Dispatch a status byte to the second installed status callback (slot 1 of
  * the sStatusCallbacks table) when one has been registered. */
-extern "C" void fn_800B7E38(u32 status) {
+extern "C" void dispatchSecondStatusCallback(u32 status) {
     if (sStatusCallbacks[1] != 0)
         sStatusCallbacks[1]((u8)status);
 }
