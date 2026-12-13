@@ -15,7 +15,7 @@ extern int __cntlzw(unsigned int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern int gWheelEntryTable[64];
 extern unsigned char lbl_80488798_u8[];
-extern char lbl_8033A51C[];
+extern char sWheelModNotDeallocatedMsg[];
 extern void Abend_Panic(const char *, ...);
 extern char sWheelEntryNotFoundMsg[];
 int wheelSlotOffset(int, int);
@@ -1189,7 +1189,7 @@ int fn_801F17DC(void *arg0) {
     int i = 0;
     do {
         if (*entry != 0)
-            Abend_Panic(lbl_8033A51C);
+            Abend_Panic(sWheelModNotDeallocatedMsg);
         i++;
         entry++;
     } while (i < 0x40);
