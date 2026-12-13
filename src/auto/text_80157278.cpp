@@ -1497,7 +1497,7 @@ extern "C" void* fn_801586F4(void* object, s32 shouldDelete) {
 }
 
 /* Destructor-like cleanup for an object with three u32 fields at offsets 0x8, 0xC, 0x10: clears them if present, and frees the object when shouldDelete > 0. */
-extern "C" void* fn_80158760(void* self, s32 shouldDelete) {
+extern "C" void* destroyEntryList(void* self, s32 shouldDelete) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
