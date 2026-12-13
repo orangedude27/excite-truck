@@ -56,7 +56,7 @@ extern "C" char lbl_8033DC20[];
 extern f32 lbl_805634C8;
 
 extern "C" s32 UIStyle_getPadding(s32, s32, s32);
-extern "C" f32 fn_8022AAA8(void *, char *);
+extern "C" f32 UIStyle_getTextWidth(void *, char *);
 extern "C" s32 fn_8022AA84(s32);
 extern "C" s32 fn_80211660(s32);
 extern "C" f32 lbl_80563508;
@@ -3732,7 +3732,7 @@ extern "C" void paintValueRows(u8 *self) {
     s32 textPad = UIStyle_getPadding(*(s32 *)(self + 0x268), 0, 3);
     f32 textPadF = (f32)textPad;
     arrow1X = originX + textPadF;
-    fn_8022AAA8(*(void **)(self + 0x268), (*(ValueSource **)(self + 0x254))->getText(textPadF));
+    UIStyle_getTextWidth(*(void **)(self + 0x268), (*(ValueSource **)(self + 0x254))->getText(textPadF));
     textPad = UIStyle_getPadding(*(s32 *)(self + 0x268), 1, 3);
     originY = originY - (f32)textPad;
     arrow0X = (arrow1X - getPictureWidth(row0Art, row0Style)) - slide0;

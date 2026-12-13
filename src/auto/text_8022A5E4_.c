@@ -324,7 +324,7 @@ extern float fn_8022CA40(void *);
 extern float lbl_8056358C;
 #pragma push
 #pragma processor 750
-float fn_8022AAA8(void *unused, char *text) {
+float UIStyle_getTextWidth(void *unused, char *text) {
     /* Return the measured text width for the current style, scaled by that style's size factor, or 0 if no font is set. */
     void *style = UIStyle_get();
     if (*(int *)((char *)style + 8) != 0) {
