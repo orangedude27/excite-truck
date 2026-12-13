@@ -1138,13 +1138,15 @@ extern "C" void fn_801367E8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
 #undef InitPathFollower
 }
 #pragma cplusplus on
-extern "C" void restartPathFollower(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void restartPathFollower(void *object, s32 unused, s32 point, s32 hint, s32 unused2) {
+    /* Redirect hook for objects whose virtual kind is 1: (re)start the object's path follower
+     * at `point`/`hint` with the restart flag set, leaving any existing state alone otherwise. */
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1();
     };
-    s32 type = ((Dummy *)arg0)->f1();
-    if (type == 1) {
-        fn_80135F64((int)arg0, arg2, arg3, 1, 0);
+    s32 objectType = ((Dummy *)object)->f1();
+    if (objectType == 1) {
+        fn_80135F64((int)object, point, hint, 1, 0);
     }
 }
