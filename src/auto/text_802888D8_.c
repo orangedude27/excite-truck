@@ -73,7 +73,7 @@ extern int emitRadiatorSmokeTrack(int *, int);
 extern int destroyEffect(int);
 extern int fn_80128668(void *);
 extern void *fn_80288B88(void *, int);
-extern void *fn_80289EE0(void *, int);
+extern void *destroySmokeEffectObject(void *, int);
 extern void *__dt__12PhysicsWorldFv_80289C20(void *, int);
 extern void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *, int);
 extern void buildEngineSmokeTracks();
@@ -108,7 +108,7 @@ extern void updateCarSmokeEffects(void **, int);
 
 void fn_80288988(void) {
     /* Destroy the global smoke/effect subsystem managers and clear their pointers. */
-    fn_80289EE0((void *)sRadiatorSmokeMgr, 1);
+    destroySmokeEffectObject((void *)sRadiatorSmokeMgr, 1);
     sRadiatorSmokeMgr = 0;
     __dt__12PhysicsWorldFv_80289C20(sMiscSmokeMgr, 1);
     sMiscSmokeMgr = 0;
@@ -1185,7 +1185,7 @@ int initRadiatorSmokeMgr(int manager) {
      * no argument but still builds it for the manager left in r3; buildRadiatorSmokeTracks
      * allocates the per-track table of emitter positions kept at +0; and
      * fn_80289F54 clears the +0x64 field of every entry of that table.
-     * fn_80289EE0 is the matching destructor. */
+     * destroySmokeEffectObject is the matching destructor. */
     createRadiatorSmoke();
     buildRadiatorSmokeTracks(manager);
     fn_80289F54(manager);
@@ -1193,7 +1193,7 @@ int initRadiatorSmokeMgr(int manager) {
 }
 
 /* Destroy a two-field object: free its buffer (stored as ptr+0x10), tear down the sub-object at +4, and optionally delete self. */
-void *fn_80289EE0(void *arg0, int arg1) {
+void *destroySmokeEffectObject(void *arg0, int arg1) {
     if (arg0 != 0) {
         int temp = *(int *)arg0;
         if (temp != 0)
