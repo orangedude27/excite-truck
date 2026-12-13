@@ -7,7 +7,7 @@ extern int fn_80128668(void *);
 extern int hideActiveWindowGroup(int);
 extern int showActiveWindowGroup(int);
 extern int disableActiveWindowGroup(int);
-extern void *lbl_803430E8[];
+extern void *barWidgetVTable[];
 extern void *gSaveInterface;
 extern int loadFontTexture(void *);
 extern int gxGetImageArt(void *);
@@ -766,7 +766,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
         return;
     }
     frame.state.value = *(float *)((char *)arg1 + 8);
-    frame.state.object = &lbl_803430E8;
+    frame.state.object = &barWidgetVTable;
     frame.state.zero = 0;
     frame.state.result = ArtSetGet(&lbl_803430CC);
 
@@ -805,7 +805,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
                 lbl_802FA350[0], lbl_802FA350, lbl_80498890[1],
                 lbl_80498890[0], 5);
     runDescriptorUiFlow((int *)frame.args, -0x3E7, -0x3E7, 1);
-    frame.state.object = &lbl_803430E8;
+    frame.state.object = &barWidgetVTable;
     if (frame.state.result != 0)
         releaseArtSet(frame.state.result);
 }
@@ -814,10 +814,10 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
 #pragma cplusplus reset
 
 #pragma small_data off
-/* Destructor for the UI object using vtable lbl_803430E8: installs the vtable,
+/* Destructor for the UI object using vtable barWidgetVTable: installs the vtable,
  * releases the owned resource handle at +0x1C, and optionally frees the object. */
 void *fn_80246428(void *object, int shouldDelete) {
-#define UIWidget_vtable lbl_803430E8
+#define UIWidget_vtable barWidgetVTable
 #define UIWidget_releaseResource releaseArtSet
 #define Mem_freeObject fn_80128668
     int ownedResource;
@@ -885,7 +885,7 @@ done:
 }
 
 /* Gauge widget: a horizontal progress bar whose Draw method is drawBarWidget
- * (vtable lbl_803430E8, dtor fn_80246428).  Only the fields the draw uses are
+ * (vtable barWidgetVTable, dtor fn_80246428).  Only the fields the draw uses are
  * named here. */
 struct BarWidget {
     void *vtable;  /* 0x00 */
