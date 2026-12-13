@@ -2317,7 +2317,7 @@ __declspec(section ".data") extern char lbl_802FC580[];
     }
 }
 // Formats the ordinal string for number into outBuffer and returns outBuffer.
-s32 formatOrdinalString(s32 number, s32 outBuffer) {
+/* Format number as an ordinal string ("21st") into outBuffer and return the buffer. */ s32 formatOrdinalString(s32 number, s32 outBuffer) {
     struct { char sp8[0x14]; volatile s32 sp1C; } frame;
 
     formatOrdinalText(frame.sp8, 0x14, number);
