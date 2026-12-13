@@ -965,7 +965,7 @@ fetch:
 
               extern int actionSequenceList[];
 #pragma scheduling invalid_target
-                int updateAllActionSequences(void *alarm) {
+/* Tick every action sequence in the global list (actionSequenceList). */                 int updateAllActionSequences(void *unused) {
     /* Tick every action sequence in the global list (actionSequenceList). */
     int offset;
     int i;
