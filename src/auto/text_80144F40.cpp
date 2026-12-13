@@ -1593,8 +1593,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         void *end;
     };
     extern s32 parseColorProp(void *, const char *);
-    register s32 i;
-    register s32 count;
+    s32 i;
+    s32 count;
     Object *object = (Object *)operatorNew(0x18, (char *)lbl_8032CEC8 + 0x26C);
     if (object != 0) {
         char *base = lbl_8032CEC8;
@@ -2369,7 +2369,7 @@ extern "C" void fn_80148100(void *pane) {
 }
 
 #pragma dont_inline on
-extern "C" void fn_80148134(f32 *outX, f32 *outY, s32 mode, f32 inputX, f32 inputY) {
+extern "C" void gameToScreenPosition(f32 *outX, f32 *outY, s32 mode, f32 inputX, f32 inputY) {
     /* Computes screen-space X/Y outputs into the provided pointers when non-null, using helpers for axis conversion. */
     if (outX == 0) goto computeY;
     *outX = ((f32 (*)(s32, f32))gameXToScreenX)(mode, inputX);

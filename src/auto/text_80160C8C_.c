@@ -667,7 +667,7 @@ s32 fn_801613E0(s32 eventId) {
 extern int strFormatS;
 extern f32 lbl_80561844;
 extern void drawUiFrameArtSet(void *, s32, s32);
-extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
+extern void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 extern void drawWordWrappedText(s32, s32, s32 *, s32, f32, f32, f32, f32, ...);
 extern void setUiText(void *, const char *, ...);
 #pragma scheduling invalid_target
@@ -703,7 +703,7 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         f32 value8 = *(f32 *)((u8 *)temp_r3_3 + 8);
         (void)0;
         s32 valueC = *(s32 *)((u8 *)temp_r3_3 + 0xC);
-        fn_80148134(&spC, &sp8, valueC, value4, value8);
+        gameToScreenPosition(&spC, &sp8, valueC, value4, value8);
         f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
         f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
         f32 delta = firstValue - lbl_80561844;
@@ -2218,7 +2218,7 @@ done:
         f32 x = *(f32 *)((u8 *)bodyTextElem + 4);
         f32 y = *(volatile f32 *)((u8 *)bodyTextElem + 8);
         s32 mode = *(s32 *)((u8 *)bodyTextElem + 0xC);
-        fn_80148134(&screenX, &screenY, mode, x, y); // element position -> screen
+        gameToScreenPosition(&screenX, &screenY, mode, x, y); // element position -> screen
         f32 barFill = *(f32 *)((u8 *)artworkBar + 0x10);
         f32 textScale = *(f32 *)((u8 *)bodyTextElem + 0x10);
         f32 fill = barFill - lbl_80561860; // 100.0f = a full bar
@@ -2604,7 +2604,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         s32 mode = *(s32 *)(textElem + 0xC);
         f32 fill;
         f32 scale;
-        fn_80148134(&screenX, &screenY, mode, x, y);
+        gameToScreenPosition(&screenX, &screenY, mode, x, y);
         fill = *(f32 *)(barElem + 0x10) - lbl_80561860;
         scale = *(f32 *)(textElem + 0x10);
         drawWordWrappedText(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&strFormatS, msgId, scale, screenX, screenY, fill);

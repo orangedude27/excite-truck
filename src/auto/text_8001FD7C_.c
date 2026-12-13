@@ -631,7 +631,7 @@ extern float lbl_80560508, lbl_8056050C, lbl_80560510, lbl_80560514, lbl_8056051
 extern float lbl_8056051C, lbl_80560520, lbl_80560524, lbl_80560528, lbl_8056052C;
 extern float lbl_80560530, lbl_80560534, lbl_80560538, lbl_8056053C, lbl_80560540;
 extern float lbl_80560544, lbl_80560548, lbl_8056054C, lbl_80560550;
-extern void fn_80148134(float, float, float *, float *, int);
+extern void gameToScreenPosition(float, float, float *, float *, int);
 extern void fn_80011280(int, int, float, float, float);
 extern void getTextWidth(int, int, float);
 extern void Text_drawWordWrapped(int, int, int, int, int, float, float, float, float, float, float);
@@ -698,8 +698,8 @@ void fn_800209A0(int arg0, float arg1)
   drawTexturedQuad(sTipsTex3, color2, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, (float) lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex0, color, f25, f27, f26 - f25, f27 - f28, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
   drawTexturedQuad(sTipsTex1, color, f25, f28, f26 - f25, f28 - f29, lbl_805604B4, lbl_805604B4, lbl_805604B8, lbl_805604B8);
-  fn_80148134(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
-  fn_80148134(lbl_80560508, lbl_80560510, &outC, &outD, 2);
+  gameToScreenPosition(lbl_80560508, lbl_8056050C, &outA, &outB, 2);
+  gameToScreenPosition(lbl_80560508, lbl_80560510, &outC, &outD, 2);
   drawTextLine(s_eventNameText, sTipsFontMain, color, 9, outA, outB, lbl_80560514, lbl_805604B4, lbl_805604B8);
   drawTextLine(s_eventSubtextId, sTipsFontMain, color, 9, outC, outD, lbl_80560518, lbl_805604B4, lbl_805604B8);
   if ((s_eventIsTutorial == 0) && (s_isNonExciteEvent != 0))

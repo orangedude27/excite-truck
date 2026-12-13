@@ -611,7 +611,7 @@ compare:
 }
 
 extern void drawUiFrameArtSet(void *, s32, s32);
-extern void fn_80148134(f32 *, f32 *, s32, f32, f32);
+extern void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 extern s32 getLocalizedText(s32);
 extern void drawEntryText(void);
 extern void drawWordWrappedText(s32, s32, f32, f32, f32, f32, const char *, ...);
@@ -622,7 +622,7 @@ extern s32 lbl_80560244;
 extern const char lbl_80558A70[];
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void fn_80148134(f32 *, f32 *, s32, f32, f32);
+extern "C" void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 struct ConfigService {
     virtual void slot0();
     virtual void *lookup(const char *);
@@ -661,7 +661,7 @@ extern "C" void fn_8000CD24(void) {
     if (temp == 0) return;
     names[0] = lbl_80560240;
     names[1] = lbl_80560244;
-    fn_80148134(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
+    gameToScreenPosition(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8));
     s32 name = getLocalizedText(names[menuAudioSlot]);
     f32 t10 = *(f32 *)((u8 *)temp + 0x10);
     ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))drawWordWrappedText)(

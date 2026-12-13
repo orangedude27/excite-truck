@@ -71,7 +71,7 @@ void drawRaceStandings(void);
 void drawCountsHud(void *);
 s32 fn_80016214(void);
 void fn_80015F30(void *);
-void fn_80148134(f32 *, f32 *, s32, f32, f32);
+void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw off
@@ -998,7 +998,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                         s32 mode = *(s32 *)((u8 *)obj + 0xC);
                         f32 elemX = *(f32 *)((u8 *)obj + 4);
                         f32 elemY = *(f32 *)((u8 *)obj + 8);
-                        fn_80148134(pOutX, pOutY, mode, elemX, elemY);
+                        gameToScreenPosition(pOutX, pOutY, mode, elemX, elemY);
                         fn_8001A1F4(overlay->mapFrame, mapX, mapY,
                                     *(f32 *)((u8 *)obj + 0x10), *(f32 *)((u8 *)obj + 0x14));
                     }
@@ -1458,7 +1458,7 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
 extern f32 lbl_805603F8,lbl_805603FC,lbl_80560408,lbl_8056040C,lbl_80560410,lbl_80560414;
 extern void fn_801478E0(void*,void*,s32,s32);
 extern void drawScreenSpaceLines(s32,s32,s32,f32,f32,f32,f32,f32,f32,f32,f32,f32,f32);
-extern void fn_80148134(f32*,f32*,s32,f32,f32);
+extern void gameToScreenPosition(f32*,f32*,s32,f32,f32);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -1515,7 +1515,7 @@ extern "C" void fn_80015F30(void* arg0) {
  desc=((Obj*)obj)->find(base+0x24c);
  if(desc) {
   high=low+value*(high-low);
-  fn_80148134(&x,&y,desc->d,desc->x,desc->y);
+  gameToScreenPosition(&x,&y,desc->d,desc->x,desc->y);
   fn_80015770(arg0,x,y,desc->w,desc->h,high);
  }
  obj=*(void**)((u8*)arg0+0x50);
