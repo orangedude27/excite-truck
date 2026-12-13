@@ -109,7 +109,7 @@ extern int defaultOptionsPath;
 extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
-extern const char lbl_8032B8B0[];
+extern const char sOptionsDefaultCantLoadFmt[];
 extern int reloadCallbackSlots[];
 extern const char optCallbackNeverRemovedMsg[];
 extern int fn_80128668(int);
@@ -158,7 +158,7 @@ extern void *memmove(void *, const void *, unsigned int);
 /* Load default options for a section, or report failure with the section name. */
 void fn_801330E8(int section) {
     if (!readOptionsFile(defaultOptionsPath, 0, section)) {
-        const char *fmt = lbl_8032B8B0;
+        const char *fmt = sOptionsDefaultCantLoadFmt;
         int sectionName = optionSectionName(section);
         Abend_Panic(fmt, sectionName);
     }
@@ -849,7 +849,7 @@ extern int defaultOptionsPath;
 extern int readOptionsFile(int, int, int);
 extern int optionSectionName(int);
 extern int Abend_Panic(const char *, ...);
-extern const char lbl_8032B8B0[];
+extern const char sOptionsDefaultCantLoadFmt[];
 extern int reloadCallbackSlots[];
 extern const char optCallbackNeverRemovedMsg[];
 extern int fn_80128668(int);
