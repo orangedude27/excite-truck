@@ -1365,57 +1365,60 @@ void drSwapSurfaceExt1A(void *arg0) {
 extern const char lbl_8034C3B4[];
 extern f32 lbl_80565010;
 extern f32 lbl_80565014;
+#pragma push
+#pragma scheduling 603
 void fn_802D65F8(s32 arg0, s32 arg1) {
-    volatile u8 *bytes=(volatile u8 *)arg0;
-    u8 a,b,c,d,e,f,g,h;
-    u32 i;
+    struct {
+        u8 pad0[8];
+        u8 type;
+        u8 pad9[0x13];
+        s32 count;
+        u8 *entries;
+        u8 pad24[8];
+        u8 b2c[4];
+        u8 b30[4];
+    } *surf = (void *)arg0;
+    volatile u8 *bytes = (volatile u8 *)arg0;
+    u8 a, b, c, d, e, f, g, h;
+    s32 i;
     u8 *entries;
-    extern void fn_802D63FC(void *,s32);
-    fn_802D63FC((void *)arg0,arg1);
-    a=bytes[0x2C]; b=bytes[0x2F]; c=bytes[0x2D]; d=bytes[0x2E];
-    e=bytes[0x30]; f=bytes[0x33]; g=bytes[0x31]; h=bytes[0x32];
-    bytes[0x2C]=b; bytes[0x2F]=a; bytes[0x2D]=d; bytes[0x2E]=c;
-    bytes[0x30]=f; bytes[0x33]=e; bytes[0x31]=h; bytes[0x32]=g;
-    ((void (*)(s32 *, s32, u8, u8, u8, u8, u8, u8))drRelocateSurfacePtr)((s32 *)(arg0 + 0x30),arg1,f,d,b,a,e,c);
-    if((s8)bytes[8]==0x1A) drSwapSurfaceExt1A((void *)bytes);
-    if(bytes[8]==0x13) {
-        entries=*(u8 **)(bytes+0x20);
-        for(i=0;i<*(s32 *)(bytes+0x1C);i++) {
-            if((entries[0xC]!=0x4C && entries[0xC]!=0x4D) || entries[0xD]!=0) goto done;
-            entries+=0x10;
+    extern void fn_802D63FC(void *, s32);
+    fn_802D63FC((void *)arg0, arg1);
+    a = bytes[0x2C]; b = bytes[0x2F]; c = bytes[0x2D]; d = bytes[0x2E];
+    e = bytes[0x30]; f = bytes[0x33]; g = bytes[0x31]; h = bytes[0x32];
+    bytes[0x2C] = b; bytes[0x2F] = a; bytes[0x2D] = d; bytes[0x2E] = c;
+    bytes[0x30] = f; bytes[0x33] = e; bytes[0x31] = h; bytes[0x32] = g;
+    ((void (*)(s32 *, s32, u8, u8, u8, u8, u8, u8))drRelocateSurfacePtr)((s32 *)(arg0 + 0x30), arg1, f, d, b, a, e, c);
+    if ((s8)surf->type == 0x1A) drSwapSurfaceExt1A((void *)surf);
+    if (surf->type == 0x13) {
+        entries = surf->entries;
+        for (i = 0; i < surf->count; i++) {
+            if ((entries[0xC] != 0x4C && entries[0xC] != 0x4D) || entries[0xD] != 0) goto done;
+            entries += 0x10;
         }
         Abend_Panic(lbl_8034C3B4);
-        bytes[8]=0x1A;
-        entries=*(u8 **)(bytes+0x20);
-        {
-            f32 factor = lbl_80565010;
-            f32 divisor = lbl_80565014;
-            for(i=0;i<*(s32 *)(bytes+0x1C);++i) {
-                f32 value=factor*(f32)entries[0xE]/divisor;
-                if (entries[0xC]==0x4C) *(f32 *)(entries+0xC)=value;
-                else *(f32 *)(entries+0xC)=-value;
-                entries+=0x10;
-            }
+        surf->type = 0x1A;
+        entries = surf->entries;
+        for (i = 0; i < surf->count; ++i) {
+            f32 value = 10.0f * (f32)entries[0xE] / 255.0f;
+            if (entries[0xC] == 0x4C) *(f32 *)(entries + 0xC) = value;
+            else *(f32 *)(entries + 0xC) = -value;
+            entries += 0x10;
         }
     }
-second:
-    if(bytes[8]==0x19) {
-        entries=*(u8 **)(bytes+0x20);
-        for(i=0;i<*(s32 *)(bytes+0x1C);i++) {
-            if((entries[0xC]!=0x4C && entries[0xC]!=0x4D) || entries[0xD]!=0) goto done;
-            entries+=0x18;
+    if (surf->type == 0x19) {
+        entries = surf->entries;
+        for (i = 0; i < surf->count; i++) {
+            if ((entries[0xC] != 0x4C && entries[0xC] != 0x4D) || entries[0xD] != 0) goto done;
+            entries += 0x18;
         }
-        bytes[8]=0x1B;
-        entries=*(u8 **)(bytes+0x20);
-        {
-            f32 factor = lbl_80565010;
-            f32 divisor = lbl_80565014;
-            for(i=0;i<*(s32 *)(bytes+0x1C);++i) {
-                f32 value=factor*(f32)entries[0xE]/divisor;
-                if (entries[0xC]==0x4C) *(f32 *)(entries+0xC)=value;
-                else *(f32 *)(entries+0xC)=-value;
-                entries+=0x18;
-            }
+        surf->type = 0x1B;
+        entries = surf->entries;
+        for (i = 0; i < surf->count; ++i) {
+            f32 value = 10.0f * (f32)entries[0xE] / 255.0f;
+            if (entries[0xC] == 0x4C) *(f32 *)(entries + 0xC) = value;
+            else *(f32 *)(entries + 0xC) = -value;
+            entries += 0x18;
         }
     }
 done: ;
