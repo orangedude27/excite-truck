@@ -154,7 +154,7 @@ extern "C" void *getEventContestEntry(s32, s32);
 extern "C" void fn_8023BF4C(void *);
 extern "C" void resetPlayerDriver(s32);
 extern "C" void ClearAchievementBlocksThunk(void);
-extern "C" void *fn_8027B878(s32);
+extern "C" void *getPlayerSecondaryListSlot(s32);
 extern "C" void *operatorNew(s32, void *);
 extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
@@ -255,7 +255,7 @@ closeWidgets:
     }
     resetPlayerDriver(0);
     ClearAchievementBlocksThunk();
-    lbl_8055F3E4 = fn_8027B878(parameter);
+    lbl_8055F3E4 = getPlayerSecondaryListSlot(parameter);
     sel = (char *)lbl_8055F420;
     *(s32 *)(sel + 8) = 0;
     *(s32 *)(sel + 0xC) = VC0(lbl_8055F3E4, 0x0C);
@@ -521,7 +521,7 @@ extern u8 lbl_80498F00[];
 extern s32 getGameMode(void);
 extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(s32);
-extern void *fn_8027B878(s32);
+extern void *getPlayerSecondaryListSlot(s32);
 extern void fn_8026003C(void);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
 extern s32 fn_80261948(s32 *);
@@ -596,7 +596,7 @@ extern "C" void fn_80260954(s32 arg0) {
               }
               loadModeResourcesThunk(0x130);
           }
-          lbl_8055F3E4 = fn_8027B878(arg0);
+          lbl_8055F3E4 = getPlayerSecondaryListSlot(arg0);
           header = frame.header;
           fn_8026213C(frame.bufA);
           fn_80262120(frame.bufB);
@@ -950,7 +950,7 @@ struct SelectorWidget {
 #endif
 
 /* --- the data the selector shows ---------------------------------------- */
-/* lbl_8055F3E4, the handle fn_8027B878 returns for the screen's argument.  Its
+/* lbl_8055F3E4, the handle getPlayerSecondaryListSlot returns for the screen's argument.  Its
    groups are the difficulties and each group's items are the choices listed
    under it; Selector_buildWidgetLists turns at most 3 groups and 6 items per group into the
    two widget lists. */
