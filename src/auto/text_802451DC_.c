@@ -816,7 +816,7 @@ extern "C" void fn_802462A0(register void *arg0, register void *arg1) {
 #pragma small_data off
 /* Destructor for the UI object using vtable barWidgetVTable: installs the vtable,
  * releases the owned resource handle at +0x1C, and optionally frees the object. */
-void *fn_80246428(void *object, int shouldDelete) {
+void *destroyBarWidget(void *object, int shouldDelete) {
 #define UIWidget_vtable barWidgetVTable
 #define UIWidget_releaseResource releaseArtSet
 #define Mem_freeObject fn_80128668
@@ -885,7 +885,7 @@ done:
 }
 
 /* Gauge widget: a horizontal progress bar whose Draw method is drawBarWidget
- * (vtable barWidgetVTable, dtor fn_80246428).  Only the fields the draw uses are
+ * (vtable barWidgetVTable, dtor destroyBarWidget).  Only the fields the draw uses are
  * named here. */
 struct BarWidget {
     void *vtable;  /* 0x00 */
