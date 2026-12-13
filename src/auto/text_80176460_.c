@@ -1026,12 +1026,12 @@ extern "C" void fn_80177648(int* obj) {
     ((Dummy*)obj)->f4();
 }
 #pragma cplusplus off
-extern s32 lbl_8055E400;
+extern s32 physicsListenerCount;
 extern s32 lbl_80430570[];
 void fn_80177658(void *arg0) {
     s32 i;
     /* Invoke the given callback for each registered handle in the list. */
-    for (i = 0; i < lbl_8055E400; i++) {
+    for (i = 0; i < physicsListenerCount; i++) {
         ((void (*)(s32))arg0)(lbl_80430570[i]);
     }
 }
@@ -1039,7 +1039,7 @@ void fn_80177658(void *arg0) {
 extern char lbl_80331850[];
 /* Register a physics state listener, panicking if it is already registered. */
 void fn_801776C4(u32 listener) {
-    s32 listenerCount = lbl_8055E400;
+    s32 listenerCount = physicsListenerCount;
     u32 *entry = (u32 *)lbl_80430570;
     s32 i;
     for (i = listenerCount; i > 0; --i) {
@@ -1049,8 +1049,8 @@ void fn_801776C4(u32 listener) {
         }
         entry++;
     }
-    lbl_80430570[lbl_8055E400] = listener;
-    lbl_8055E400++;
+    lbl_80430570[physicsListenerCount] = listener;
+    physicsListenerCount++;
 }
 
 void removePhysicsListener(u32 listener) {
@@ -1058,11 +1058,11 @@ void removePhysicsListener(u32 listener) {
     s32 i;
     u32 *entry = (u32 *)lbl_80430570;
     u32 *dest;
-    for (i = 0; i < lbl_8055E400; entry++, i++) {
+    for (i = 0; i < physicsListenerCount; entry++, i++) {
         if (listener == *entry) {
-            lbl_8055E400--;
+            physicsListenerCount--;
             dest = (u32 *)lbl_80430570 + i;
-            memmove(dest, dest + 1, (lbl_8055E400 - i) * 4);
+            memmove(dest, dest + 1, (physicsListenerCount - i) * 4);
             return;
         }
     }
