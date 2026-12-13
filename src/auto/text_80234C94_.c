@@ -3,7 +3,7 @@
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
 extern const char STR_ART_WIDTH_MISSING[];
-extern float s_zeroFloat;
+extern float sArtZeroFloat;
 extern int fn_8012C33C(const char *);
 extern int RegisterTextureByName(const char *, int);
 // split_file divides it into the game's real files (file_status shows its range).
@@ -494,19 +494,19 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
         float hi, lo, a3, a2, a1, a0;
         hi = *((float *)node + 3); lo = *((float *)node + 1);
         if (lbl_805636B0 < v1) a3 = lbl_805636B0; else a3 = v1;
-        a3 = (a3 > s_zeroFloat) ? a3 : s_zeroFloat;
+        a3 = (a3 > sArtZeroFloat) ? a3 : sArtZeroFloat;
         n3 = lo + a3 * (hi - lo);
         hi = *((float *)node + 2); lo = *(float *)node;
         if (lbl_805636B0 < u1) a2 = lbl_805636B0; else a2 = u1;
-        a2 = (a2 > s_zeroFloat) ? a2 : s_zeroFloat;
+        a2 = (a2 > sArtZeroFloat) ? a2 : sArtZeroFloat;
         n2 = lo + a2 * (hi - lo);
         hi = *((float *)node + 3); lo = *((float *)node + 1);
         if (lbl_805636B0 < v0) a1 = lbl_805636B0; else a1 = v0;
-        a1 = (a1 > s_zeroFloat) ? a1 : s_zeroFloat;
+        a1 = (a1 > sArtZeroFloat) ? a1 : sArtZeroFloat;
         n1 = lo + a1 * (hi - lo);
         lo = *(float *)node; hi = *((float *)node + 2);
         if (lbl_805636B0 < u0) a0 = lbl_805636B0; else a0 = u0;
-        a0 = (a0 > s_zeroFloat) ? a0 : s_zeroFloat;
+        a0 = (a0 > sArtZeroFloat) ? a0 : sArtZeroFloat;
         n0 = lo + a0 * (hi - lo);
     }
     sy = dy; sx = dx;
@@ -528,13 +528,13 @@ void fn_80235758(int arg0, int arg1, int arg2, float x, float y, float dx, float
         y -= lbl_805636B4 * (dy * (lbl_805636B0 - s));
     }
 
-    t0 = fn_80230A68(index, x, y, s_zeroFloat, n0, n1);
+    t0 = fn_80230A68(index, x, y, sArtZeroFloat, n0, n1);
     frame.v[0].a = t0.a; frame.v[0].b = t0.b; frame.v[0].c = t0.c; frame.v[0].d = t0.d; frame.v[0].e = t0.e;
-    t1 = fn_80230A68(index, x + sx, y, s_zeroFloat, n2, n1);
+    t1 = fn_80230A68(index, x + sx, y, sArtZeroFloat, n2, n1);
     frame.v[1].a = t1.a; frame.v[1].b = t1.b; frame.v[1].c = t1.c; frame.v[1].d = t1.d; frame.v[1].e = t1.e;
-    t2 = fn_80230A68(index, x, y - sy, s_zeroFloat, n0, n3);
+    t2 = fn_80230A68(index, x, y - sy, sArtZeroFloat, n0, n3);
     frame.v[2].a = t2.a; frame.v[2].b = t2.b; frame.v[2].c = t2.c; frame.v[2].d = t2.d; frame.v[2].e = t2.e;
-    t3 = fn_80230A68(index, x + sx, y - sy, s_zeroFloat, n2, n3);
+    t3 = fn_80230A68(index, x + sx, y - sy, sArtZeroFloat, n2, n3);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
 
     ids = *(Idx_80235CBC *)lbl_802FA008;
@@ -580,7 +580,7 @@ extern unsigned short lbl_802FA014[];
     matrix[11] = z;
     c = (float)cos(angle);
     s = (float)sin(angle);
-    zero = s_zeroFloat;
+    zero = sArtZeroFloat;
     matrix[0] = c;
     matrix[1] = s;
     matrix[2] = zero;
@@ -662,11 +662,11 @@ float getPictureWidth(int resourceSet, int index) {
     ArtPicture *picture;
 
     if (resourceSet == 0)
-        return s_zeroFloat;
+        return sArtZeroFloat;
     picture = (ArtPicture *)getArtPicture((ArtSet *)(void *)resourceSet, index);
     if (picture == 0) {
         Abend_Log(STR_ART_WIDTH_MISSING, resourceSet, index);
-        return s_zeroFloat;
+        return sArtZeroFloat;
     }
     return picture->width;
 }
@@ -678,11 +678,11 @@ float getPictureHeight(int resourceSet, int index) {
     void *node;
 
     if (resourceSet == 0)
-        return s_zeroFloat;
+        return sArtZeroFloat;
     node = getArtPicture((void *)resourceSet, index);
     if (node == 0) {
         Abend_Log(STR_ART_HEIGHT_MISSING, resourceSet, index);
-        return s_zeroFloat;
+        return sArtZeroFloat;
     }
     return *(float *)((char *)node + 0x10);
 }
@@ -774,7 +774,7 @@ void *destroyDynoTexPool(DynoTexPool *pool, int freeObject) {
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
 extern const char STR_ART_WIDTH_MISSING[];
-extern float s_zeroFloat;
+extern float sArtZeroFloat;
 extern int fn_8012C33C(const char *);
 extern int RegisterTextureByName(const char *, int);
 #pragma scheduling invalid_target
@@ -848,8 +848,8 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     }
     if (handle == -2) return;
     scale = fn_802C9A4C(lbl_805636C8);
-    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) n0 = s_zeroFloat; else n0 = lbl_805636B0;
-    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) n1 = lbl_805636B0; else n1 = s_zeroFloat;
+    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) n0 = sArtZeroFloat; else n0 = lbl_805636B0;
+    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) n1 = lbl_805636B0; else n1 = sArtZeroFloat;
     dy = (float)d;
     dx = (float)c;
     sy = (float)b;
@@ -869,13 +869,13 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
         dx *= s;
         dy *= s;
     }
-    t0 = fn_80230A68(renderIdx, sx, sy, s_zeroFloat, n1, s_zeroFloat);
+    t0 = fn_80230A68(renderIdx, sx, sy, sArtZeroFloat, n1, sArtZeroFloat);
     frame.v[0].a = t0.a; frame.v[0].b = t0.b; frame.v[0].c = t0.c; frame.v[0].d = t0.d; frame.v[0].e = t0.e;
-    t1 = fn_80230A68(renderIdx, sx + dx, sy, s_zeroFloat, n0, s_zeroFloat);
+    t1 = fn_80230A68(renderIdx, sx + dx, sy, sArtZeroFloat, n0, sArtZeroFloat);
     frame.v[1].a = t1.a; frame.v[1].b = t1.b; frame.v[1].c = t1.c; frame.v[1].d = t1.d; frame.v[1].e = t1.e;
-    t2 = fn_80230A68(renderIdx, sx, sy - dy, s_zeroFloat, n1, lbl_805636B0);
+    t2 = fn_80230A68(renderIdx, sx, sy - dy, sArtZeroFloat, n1, lbl_805636B0);
     frame.v[2].a = t2.a; frame.v[2].b = t2.b; frame.v[2].c = t2.c; frame.v[2].d = t2.d; frame.v[2].e = t2.e;
-    t3 = fn_80230A68(renderIdx, sx + dx, sy - dy, s_zeroFloat, n0, lbl_805636B0);
+    t3 = fn_80230A68(renderIdx, sx + dx, sy - dy, sArtZeroFloat, n0, lbl_805636B0);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
     ids = *(Idx_80235CBC *)lbl_802FA008;
     fn_802C8DB8(frame.v, 4, ids.i, 6);
@@ -888,6 +888,6 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
 extern const char STR_ART_WIDTH_MISSING[];
-extern float s_zeroFloat;
+extern float sArtZeroFloat;
 extern int fn_8012C33C(const char *);
 extern int RegisterTextureByName(const char *, int);
