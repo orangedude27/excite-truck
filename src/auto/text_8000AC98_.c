@@ -1114,7 +1114,7 @@ extern void runGameLoop(void *, int);
 
 /* Builds the camera/view matrices, applies the current camera position to the
  * renderer, draws the "DEMO" overlay text, updates UI state, and finalizes. */
-void drawDemoOverlayScreen(void) {
+/* Draw the "DEMO" overlay: default view matrix, load it, apply the demo camera projection, shadowed text, then flush queued drawing and reset alpha. */ void drawDemoOverlayScreen(void) {
     char viewMatrix[0x38];
 
     fn_80230B5C((int *)viewMatrix);
