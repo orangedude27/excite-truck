@@ -1,7 +1,7 @@
 #include <types.h>
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_8000A7A8(void);
+extern void queueTrackEffectSetLoads(void);
 extern void checkWeatherMatch(void) DECOMP_DONT_INLINE;
 extern void releaseTrackEffectResources(void);
 extern void fn_80128668(void*);
@@ -317,8 +317,8 @@ extern "C" void checkWeatherMatch(void) {
 #pragma cplusplus reset
 
 void queueTrackEffectResources(void* arg0) {
-    /* Tail-call thunk: queue this session's track effect resource sets for loading via fn_8000A7A8. */
-    fn_8000A7A8();
+    /* Tail-call thunk: queue this session's track effect resource sets for loading via queueTrackEffectSetLoads. */
+    queueTrackEffectSetLoads();
 }
 
 void fn_8000AAE0(void* arg0) {
@@ -395,7 +395,7 @@ u32 fn_8000AC38(void) {
 // Enters a track: queues the track effect sets whose names loadTrackResources built in
 // the block at gTrackEffectNames (+0x18 always, +0x58 while hasResourceVariant, +0x98 while
 // hasWeatherVariant); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
-void fn_8000A7A8(void) {
+void queueTrackEffectSetLoads(void) {
     char* base = (char*)&gTrackEffectNames;
     if (hasResourceVariant != 0) {
         queueResourceSetTocLoad(base + 0x58);
