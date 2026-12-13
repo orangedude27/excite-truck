@@ -65,7 +65,7 @@ extern s32 fn_801B8874(void);
 extern void drawAwardsList(void *);
 extern s32 drawShadowedText(s32, s32, void *, void *, f32, f32, f32);
 extern int sprintf(char *, const char *, ...);
-extern u8 lbl_802FB2A0[];
+extern u8 pressToResetText[];
 extern s32 lbl_80558928;
 extern s32 lbl_80558948;
 extern f32 lbl_80560134;
@@ -1179,7 +1179,7 @@ void drawAwardsList(void *screen) {
 void drawResetPrompt(void) {
     char message[0x48];
     if (((s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x2C) + 0x2C0))[0] & 0x10) {
-        sprintf(message, (const char *)lbl_802FB2A0, lbl_80558928);
+        sprintf(message, (const char *)pressToResetText, lbl_80558928);
         ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&lbl_80558948, message, lbl_80560134, lbl_8056011C, lbl_80560190);
     }
 }
