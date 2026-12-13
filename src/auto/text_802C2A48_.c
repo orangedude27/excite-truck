@@ -3,7 +3,7 @@
 
 extern unsigned int sScreenWidth, sScreenHeight, gFrameBufferStride, screenWidthPx, screenHeightPx, gSelectedVideoModeId;
 extern unsigned char gDefaultPixelFormat;
-extern float lbl_80564ED8;
+extern float sViewRangeZero;
 extern float lbl_80564EDC;
 extern unsigned char lbl_8055FBA8;
 void *Vid_GetVideoModeInfo(int);
@@ -55,7 +55,7 @@ void setViewScaleRange(float, float, float);
     InitSomeStateA();
     InitSomeStateB();
     SetDrawColor(0xFF00FF00);
-    SetViewFloats(lbl_80564ED8, gOneFloat, lbl_80564ED8);
+    SetViewFloats(sViewRangeZero, gOneFloat, sViewRangeZero);
     SetViewEnable(1);
     FinalizeSceneInit();
 #undef MenuVideoSelectMode
@@ -115,7 +115,7 @@ void setViewScaleRange(float startValue, float endValue, float steps) {
         stepsDouble = steps;
         delta = stepsDouble;
     } else {
-        delta = lbl_80564ED8;
+        delta = sViewRangeZero;
     }
     SetupFloatInterpolation(*(float *)gViewScaleRange, *(float *)(gViewScaleRange + 4), delta);
 #undef SetupFloatInterpolation
@@ -142,7 +142,7 @@ unsigned char setViewRangeEnabled(int enableFlag) {
     if ((enableFlag & 0xFF) != 0) {
         zValue = *(float *)(gViewScaleRange + 8);
     } else {
-        zValue = lbl_80564ED8;
+        zValue = sViewRangeZero;
     }
     setupViewRangeInterpolation(*(float *)gViewScaleRange, *(float *)(gViewScaleRange + 4), zValue);
     return previousFlag;
