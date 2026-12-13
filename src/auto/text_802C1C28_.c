@@ -6,7 +6,7 @@ extern float gRecentTreeHits[16];
 extern float lbl_8055FB38;
 extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, treeCutGroundY, lbl_80564E78, lbl_80564E7C, lbl_80564E80, lbl_80564E84, lbl_80564E88;
 extern void *findTreeClass(int);
-extern void *fn_802C120C(void);
+extern void *allocTreeHitRecord(void);
 extern float randFloatInRange(int, float, float);
 extern void *gRoadOpacityTexHandle;
 extern char sRoadOpacityTexName[];
@@ -79,7 +79,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
     if (index != recent[slot].index || lbl_8055FB38 - recent[slot].time > lbl_80564E78) {
         if (*((unsigned char *)info + 0x28)) {
             Vec3 tmp;
-            entry = (int *)fn_802C120C();
+            entry = (int *)allocTreeHitRecord();
             entry[1] = (int)data;
             list[index] = 0;
             entry[0] = index;

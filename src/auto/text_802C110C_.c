@@ -113,7 +113,7 @@ struct TreeHitRecord {
 }
 #pragma scheduling invalid_target
 /* Return the next tree hit record slot, initializing it before use. */
-void *fn_802C120C(void) {
+void *allocTreeHitRecord(void) {
     int slotIndex;
     void *record;
     slotIndex = lbl_8055FB34;
