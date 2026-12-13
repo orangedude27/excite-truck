@@ -108,7 +108,7 @@ void fn_802C2B48(void) {
 void setViewScaleRange(float startValue, float endValue, float steps) {
 #define gViewScaleRange lbl_804C1328
 #define gZeroFloat lbl_80564ED8
-#define SetupFloatInterpolation fn_802D0014
+#define SetupFloatInterpolation setupViewRangeInterpolation
     /* Stores the view scale range (start, end, steps) and starts interpolating from start to end over that many steps when range scrolling is enabled, otherwise snapping straight to end. */
     float delta;
     double stepsDouble;
@@ -150,7 +150,7 @@ unsigned char setViewRangeEnabled(int enableFlag) {
     } else {
         zValue = lbl_80564ED8;
     }
-    fn_802D0014(*(float *)lbl_804C1328, *(float *)(lbl_804C1328 + 4), zValue);
+    setupViewRangeInterpolation(*(float *)lbl_804C1328, *(float *)(lbl_804C1328 + 4), zValue);
     return previousFlag;
 }
 
