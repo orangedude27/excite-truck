@@ -213,21 +213,22 @@ void *resolveRecordName(const char *name) {
 }
 
 #pragma scheduling invalid_target
-/* Finds the nth table entry (0xA8 bytes each) whose flags at offset 0xA0 contain all bits set in mask, or returns the table base if not found. */
+/* Find the matchIndex-th 0xA8-byte vehicle record in gVehicleInfoList whose
+ * flags at +0xA0 contain every bit of `mask`; returns the table base on a miss. */
 void *findVehicleByFlags(unsigned int mask, int matchIndex) {
-    unsigned char *entry;
-    unsigned char *base;
-    int found = 0;
-    int i = 0;
-    entry = base = gVehicleInfoList;
-    for (i = 0; i < (int)gVehicleInfoCount; entry += 0xA8, i++) {
-        if (mask == (mask & *(unsigned int *)(entry + 0xA0))) {
-            if (found == matchIndex)
-                return base + i * 0xA8;
-            found++;
+    unsigned char *record;
+    unsigned char *tableBase;
+    int matchCount = 0;
+    int index = 0;
+    record = tableBase = gVehicleInfoList;
+    for (index = 0; index < (int)gVehicleInfoCount; record += 0xA8, index++) {
+        if (mask == (mask & *(unsigned int *)(record + 0xA0))) {
+            if (matchCount == matchIndex)
+                return tableBase + index * 0xA8;
+            matchCount++;
         }
     }
-    return base;
+    return tableBase;
 }
 #pragma scheduling on
 /* Return the DriverInfo at `index` in the fixed base-driver table. */
