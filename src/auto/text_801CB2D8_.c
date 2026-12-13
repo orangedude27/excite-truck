@@ -257,7 +257,7 @@ void fn_801CB6B4(void) {
 }
 
 /* Dispatches an event through pushAwardsStatInt when not in a blocked state. */
-void pushAwardStatEvent(int eventId, int contextId, int param) {
+/* When not blocked by a boot option or challenge task, forwards the award stat value (statType, carIndex, count) to pushAwardsStatInt. */ void pushAwardStatEvent(int statType, int carIndex, int count) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
@@ -266,7 +266,7 @@ void pushAwardStatEvent(int eventId, int contextId, int param) {
         goto done;
     }
 action:
-    pushAwardsStatInt(eventId, contextId, param);
+    pushAwardsStatInt(statType, carIndex, count);
 done:
     return;
 }
