@@ -369,7 +369,7 @@ void fn_8022F824(void *quad) {
 
 /* Copy/configure the transform/related block at +0x24 from src to dst using the
  * current context from getCurrentUIContext, then run the follow-up step mat33Mul. */
-void fn_8022F868(void *dst, void *src) {
+void composeQuadTransform(void *dst, void *src) {
     int context = getCurrentUIContext();
     transformPoint((char *)dst + 0x24, (char *)src + 0x24, context);
     mat33Mul(dst, src, (void *)context);
@@ -386,7 +386,7 @@ void fn_8022F868(void *dst, void *src) {
 /* Draw one overlay quad: build its four textured, colored corners at the given depth and size, compose its transform with the current one, and push it to the GX FIFO as two triangles. */ void drawOverlayQuad(OverlayQuad *quad) {
     extern void fn_80230A68(QuadVtx *, int, f32, f32, f32, f32, f32);
     extern int applyGlobalBrightness(int);
-    extern void fn_8022F868(void *, void *);
+    extern void composeQuadTransform(void *, void *);
     extern void DrawList_beginMode2Draw(int, QuadMtx *);
     extern void DrawList_SubmitTriangles(QuadVtx *, int, u16 *, int);
     extern void DrawList_RestoreNormalMode(void);
@@ -433,7 +433,7 @@ void fn_8022F868(void *dst, void *src) {
       idx[0] = *++p; idx[1] = *++p; idx[2] = *++p;
       idx[3] = *++p; idx[4] = *++p; idx[5] = *++p; }
     local = quad->mtx;
-    fn_8022F868(dst, src); }
+    composeQuadTransform(dst, src); }
     DrawList_beginMode2Draw(quad->texIndex, &world);
     DrawList_SubmitTriangles(vtx, 4, idx, 6);
     DrawList_RestoreNormalMode();
