@@ -112,7 +112,7 @@ void *fn_802BC4D4(void *node) {
 }
 
 #pragma scheduling on
-int fn_802BC4E0(void *__restrict node) {
+int registerTreeModelTexture(void *__restrict node) {
     /* Resolve a texture handle for node+4; warn if missing, then invoke callback loadTreeTextureByName with it. */
     int texture = ResourceEntry_GetName(*(int *)((char *)node + 4));
     if (fn_8012C33C() == 0)
@@ -421,7 +421,7 @@ extern void getQuietValueFile(void);
 extern void MRModel_LoadModel(void);
 extern void *callOneArgThunk(void *, const char *);
 extern void *fn_802B2C34(void *, int);
-extern int fn_802BC4E0(void *);
+extern int registerTreeModelTexture(void *);
 void releaseTreeListWrapper(int *);
 void releaseTextureRef(int);
 int MRModel_ReleaseResource(int);
@@ -492,12 +492,12 @@ extern "C" void fn_802BCBDC(void) {
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x44);
             *(void **)(entry + 0x18) = fn_802B2C34(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0x1C) = fn_802BC4D4(*(void **)(entry + 0x18));
-            *(int *)(entry + 0x20) = fn_802BC4E0(*(void **)(entry + 0x18));
+            *(int *)(entry + 0x20) = registerTreeModelTexture(*(void **)(entry + 0x18));
             *(int *)(entry + 0x24) = fn_802B1DA0(*(void **)(entry + 0x1C));
             value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x50);
             *(void **)(entry + 8) = fn_802B2C34(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0xC) = fn_802BC4D4(*(void **)(entry + 8));
-            *(int *)(entry + 0x10) = fn_802BC4E0(*(void **)(entry + 8));
+            *(int *)(entry + 0x10) = registerTreeModelTexture(*(void **)(entry + 8));
             *(int *)(entry + 0x14) = fn_802B1DA0(*(void **)(entry + 0xC));
             *(float *)(entry + 0x5C) = ((float (*)(void *, const char *, float))(*(void ***)item)[10])(item, rdata + 0x5C, lbl_80564D14);
             *(unsigned char *)(entry + 0x30) = ((int (*)(void *, const char *, int))(*(void ***)item)[12])(item, rdata + 0x68, 1);
@@ -1182,7 +1182,7 @@ struct TreeVolume {
     /* 0x00 */ const char *name;
              char pad04[0x18];
     /* 0x1C */ int lightModel;   /* fn_802BC4D4(far model) */
-    /* 0x20 */ int lightTexture; /* fn_802BC4E0(far model) */
+    /* 0x20 */ int lightTexture; /* registerTreeModelTexture(far model) */
     /* 0x24 */ int modelLevel;   /* fn_802B1DA0(lightModel); lights draw up to 10 */
              char pad28[0x30];
     /* 0x58 */ struct TreeLightObject *lightObject;
