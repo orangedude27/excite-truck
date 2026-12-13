@@ -13,7 +13,7 @@ extern float lbl_8055EAFC;
 extern int lbl_8055EB00;
 extern float lbl_80562E24;
 #pragma scheduling invalid_target
-void fn_801E9C18(void) {
+void initCarPreviewSubsystem(void) {
     /* Initializes the subsystem state: clears/reset state, sets default parameters, creates 4 fixed-size entries in the pool, and initializes the related object. */
     fn_8000D838(&lbl_8055EAF0);
     lbl_8055EAF8 = 0xFFFF0000;
@@ -25,5 +25,5 @@ void fn_801E9C18(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801E9C18_0)(void) = fn_801E9C18;
+__declspec(section ".ctors") void (* const _ctor_fn_801E9C18_0)(void) = initCarPreviewSubsystem;
 #pragma force_active reset
