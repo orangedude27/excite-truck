@@ -63,7 +63,7 @@ void callWithCallback(void (*)(void *), void *);
 extern char isSoftWaterMapPresent(void);
 void fn_802B8AE0(void *, void *);
 void fn_802B0710(void);
-int fn_802B0628(int arg0) {
+int loadTextureByName(int arg0) {
     /* If arg0 is non-null and fn_8012C33C() is active, load via RegisterTextureByName(arg0, 0);
        otherwise return -2. */
     int valid = 0;
@@ -357,7 +357,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
                         arrB[1] = ((float (*)(void *, char *))((void **)*(void ***)arg1)[9])(arg1, sbase + 0x90);
                     }
                     ((void (*)(void *, char *, char *))((void **)*(void ***)gr)[6])(gr, sbase + 0x9C, sbase + 0xA8);
-                    *(int *)(row + 0x7C) = ((int (*)(void))fn_802B0628)();
+                    *(int *)(row + 0x7C) = ((int (*)(void))loadTextureByName)();
                     {
                         int t = 1;
                         char tbuf[0x10];
@@ -380,7 +380,7 @@ void fn_802B0B20(void *arg0, void *arg1) {
                                 *(float *)(item + 4) = *(pa - 1);
                                 *(float *)(item + 8) = fb;
                                 *(int *)(item + 0xC) = t - 1;
-                                v = ((int (*)(void *, void *))callWithCallback)((void *)fn_802B0628, tex);
+                                v = ((int (*)(void *, void *))callWithCallback)((void *)loadTextureByName, tex);
                                 *(int *)item = v;
                                 if (*(int *)item == -2) {
                                     Abend_Panic(sbase + 0xB4, tex);
@@ -408,10 +408,10 @@ void fn_802B0B20(void *arg0, void *arg1) {
             }
             *(void **)(obj + 0xA3C) = ((void *(*)(void *, char *))((void **)*(void ***)arg0)[5])(arg0, lbl_8055CDB0);
             ((void (*)(void *, char *, void *))((void **)*(void ***)arg0)[6])(arg0, lbl_8034A264, 0);
-            *(int *)(obj + 4) = ((int (*)(void))fn_802B0628)();
+            *(int *)(obj + 4) = ((int (*)(void))loadTextureByName)();
             ((void (*)(void *, char *, char *))((void **)*(void ***)arg0)[6])(arg0, lbl_8034A258, lbl_8034A248);
             {
-                int v = ((int (*)(void))fn_802B0628)();
+                int v = ((int (*)(void))loadTextureByName)();
                 *(int *)(obj + 8) = v;
                 if (v == -2) {
                     *(int *)(obj + 8) = *(int *)(obj + 4);
