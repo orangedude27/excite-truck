@@ -11,16 +11,16 @@ extern float cameraPitchBlendBaseDefault, cameraPitchLimitDefault, cameraPitchAn
 #define pushStaticDtorRecord fn_8000D838
 #define constructArrayElements fn_8002F53C
 #pragma scheduling invalid_target
-/* Static initializer: resets gCameraPitchDtorRecord state, copies default float
-   parameters into cameraPitchBlendBase..cameraPitchAngleA, and constructs the 4-entry
-   cameraPitchCurveTable array (0x10 bytes each) using zeroVec4. */
+/* .ctors initializer for the camera-pitch module: register the module's static
+   dtor record, load the default pitch angles/limit, and zero-fill the 4-entry
+   cameraPitchCurveTable (0x10-byte entries) with zeroVec4. */
 void initCameraPitchStatics(void) {
-    fn_8000D838(&gCameraPitchDtorRecord);
+    pushStaticDtorRecord(&gCameraPitchDtorRecord);
     cameraPitchBlendBase = cameraPitchBlendBaseDefault;
     cameraPitchLimit = cameraPitchLimitDefault;
     cameraPitchAngleB = cameraPitchAngleBDefault;
     cameraPitchAngleA = cameraPitchAngleADefault;
-    fn_8002F53C(cameraPitchCurveTable, zeroVec4, 0, 0x10, 4);
+    constructArrayElements(cameraPitchCurveTable, zeroVec4, 0, 0x10, 4);
 }
 #pragma scheduling on
 #include <types.h>
