@@ -92,7 +92,7 @@ int randomIntInRange(int slot, int min, int max) {
 }
 #pragma dont_inline off
 int randomInt(int, int);
-extern float lbl_80561258;
+extern float s_ninetyNineThousand;
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
@@ -100,7 +100,7 @@ float randFloatInRange(int rngSlot, float minValue, float maxValue) {
     /* Returns a random float in [minValue, maxValue) using the given RNG slot. */
     float f = randomInt(rngSlot, 100000);
     float diff = maxValue - minValue;
-    return minValue + diff * (f / lbl_80561258);
+    return minValue + diff * (f / s_ninetyNineThousand);
 }
 #pragma dont_inline off
 #pragma pop
