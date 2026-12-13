@@ -120,9 +120,9 @@ void fn_80297998(void) {
 }
 
 #pragma cplusplus on
-/* Calls virtual method 5 on each registered object in the listener list. */
+/* Calls virtual method 5 on each registered shadow-listener object in the listener list. */
 extern "C" void notifySceneListeners(void) {
-    class Dummy_802979A4 {
+    class ShadowListener {
     public:
         virtual void m0();
         virtual void m1();
@@ -133,10 +133,14 @@ extern "C" void notifySceneListeners(void) {
     };
     int index;
 
-    for (index = 0; index < lbl_8055F7A4; index++) {
-        Dummy_802979A4 *listener = ((Dummy_802979A4 **)(void *)lbl_804B4F10)[index];
+#define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
+#define gListenerList  lbl_804B4F10 /* array of registered listener pointers */
+    for (index = 0; index < gListenerCount; index++) {
+        ShadowListener *listener = ((ShadowListener **)(void *)gListenerList)[index];
         listener->m5();
     }
+#undef gListenerCount
+#undef gListenerList
 }
 #pragma cplusplus off
 #define gListenerCount lbl_8055F7A4 /* number of registered shadow listeners */
