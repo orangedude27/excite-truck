@@ -6648,86 +6648,75 @@ extern "C" void notifySelectionChanged(void);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_805634F4;
 extern "C" f32 lbl_80563534;
+static inline void fn_80223280_screen_touch(f32, f32) {}
 #pragma push
 #pragma processor 750
 extern "C" void fn_80223280(void *arg0, s32 arg1)
 {
-  s32 temp_r4;
-  s32 var_r28;
-  s32 temp_r29;
-  char *temp_r30_2;
-  u32 scratch[4];
-  register f32 temp_f31;
-  register f32 temp_f30;
-  register f32 temp_f29;
-  register f32 temp_f28;
-  register f32 temp_f27;
-  register f32 temp_f2;
-  register f32 temp_f1;
-  register f32 temp_f30_2;
-  register f32 temp_f6;
-  register f32 temp_f28_2;
-  register f32 temp_f27_2;
-  temp_f30 = *((f32 *) (((u8 *) arg0) + 0x408));
-  temp_f29 = temp_f30;
-  var_r28 = 0;
-  temp_f27 = twoScalar;
-  temp_f28 = floatHalf;
-  temp_f31 = lbl_805634F4 - ((f32) (*((s32 *) (((u8 *) arg0) + 8))));
-  scratch[0] = 0x43300000;
-  scratch[2] = 0x43300000;
-  goto loop_test;
-  loop_body:
-  {
-    char *item = ((char *) arg0) + (var_r28 * 4);
-    if (var_r28 == (*(*((s32 **) (((u8 *) arg0) + 0x2CC)))))
-    {
-      temp_f29 = temp_f30;
-      temp_f30 += (*((f32 *) (((u8 *) arg0) + 0x400))) + ((*((f32 *) (item + 0x2F4))) * temp_f28);
-      if ((var_r28 + 1) < temp_r4)
-      {
-        temp_f30 += (*((f32 *) (item + 0x2F8))) * temp_f28;
-      }
-    }
-    else
-    {
-      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, temp_f27 + temp_f30, temp_f31 - temp_f27, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
-      drawTextLine((char *) (*((s32 **) (item + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, temp_f30, temp_f31, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
-      temp_f30 += (*((f32 *) (((u8 *) arg0) + 0x400))) + ((*((f32 *) (item + 0x2F4))) * temp_f28);
-      if ((var_r28 + 1) < (*((s32 *) (((u8 *) arg0) + 0x2C8))))
-      {
-        temp_f30 += (*((f32 *) (item + 0x2F8))) * temp_f28;
-      }
-    }
-  }
+    struct Menu {
+        u8 pad0[0x8];
+        s32 y;
+        u8 padC[0x238];
+        char *labels[0x21];
+        s32 count;
+        s32 *selPtr;
+        u8 pad2D0[0x24];
+        f32 widths[0x42];
+        s32 font;
+        f32 padX;
+        f32 scale;
+        f32 startX;
+    };
+    Menu *self = (Menu *)arg0;
+    f32 baseY = 240.0f - (f32)self->y;
+    f32 curX = self->startX;
+    f32 selX = curX;
+    s32 i = 0;
 
-  var_r28++;
-  loop_test:
-  temp_r4 = *((s32 *) (((u8 *) arg0) + 0x2C8));
+    for (; i < self->count; i++) {
+        if (i == *self->selPtr) {
+            selX = curX;
+            curX += self->padX + self->widths[i] / 2.0f;
+            if (i + 1 < self->count) {
+                curX += self->widths[i + 1] / 2.0f;
+            }
+        } else {
+            drawTextLine(self->labels[i], self->font, 0xFF000000, 0xC,
+                         curX + 2.0f, baseY - 2.0f, self->scale, 0.0f, 1.0f);
+            drawTextLine(self->labels[i], self->font, fn_802236C8(self, i), 0xC,
+                         curX, baseY, self->scale, 0.0f, 1.0f);
+            curX += self->padX + self->widths[i] / 2.0f;
+            if (i + 1 < self->count) {
+                curX += self->widths[i + 1] / 2.0f;
+            }
+        }
+    }
 
-  if (var_r28 < temp_r4)
-  {
-    goto loop_body;
-  }
-  var_r28 = *(*((s32 **) (((u8 *) arg0) + 0x2CC)));
-  temp_r29 = var_r28 * 4;
-  scratch[3] = screenWidthPx ^ 0x80000000;
-  temp_r30_2 = ((char *) arg0) + temp_r29;
-  scratch[1] = screenHeightPx ^ 0x80000000;
-  temp_f2 = temp_f29 - ((*((f32 *) (temp_r30_2 + 0x2F4))) * floatHalf);
-  temp_f1 = temp_f2 - ((*((f32 *) (((u8 *) arg0) + 0x400))) * floatHalf);
-  temp_f30_2 = lbl_80563534 + temp_f1;
-  scratch[3] = fn_80232B70(*((s32 *) (((u8 *) arg0) + 0x3FC))) ^ 0x80000000;
-  temp_f6 = (*((f32 *) (((u8 *) arg0) + 0x404))) * ((f32) ((*((f64 *) (&scratch[2]))) - lbl_805634B8));
-  temp_f28_2 = (*((f32 *) (((u8 *) arg0) + 0x400))) + (*((f32 *) (temp_r30_2 + 0x2F4)));
-  temp_f27_2 = twoScalar + temp_f6;
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96646464, temp_f30_2, temp_f31 - twoScalar, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - twoScalar, twoScalar + temp_f30_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96282828, temp_f30_2, temp_f31 - twoScalar, temp_f30_2 + temp_f28_2, temp_f31 - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, temp_f30_2, (temp_f31 - temp_f27_2) - twoScalar, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  ((void (*)(s32, f32, f32, f32, f32, f32)) drawSolidRect)(0x96AAAAAA, (temp_f30_2 + temp_f28_2) - twoScalar, temp_f31 - twoScalar, temp_f30_2 + temp_f28_2, (temp_f31 - temp_f27_2) - lbl_80563534, zeroScalar);
-  drawTextLine((char *) (*((s32 *) (((u8 *) arg0) + ((var_r28 * 4) + 0x244)))), *((s32 *) (((u8 *) arg0) + 0x3FC)), 0xFF000000, 0xC, lbl_80563534 + temp_f29, temp_f31 - lbl_80563534, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
-  drawTextLine((char *) (*((s32 *) (temp_r30_2 + 0x244))), *((s32 *) (((u8 *) arg0) + 0x3FC)), fn_802236C8(arg0, var_r28), 0xC, twoScalar + temp_f29, temp_f31 - twoScalar, *((f32 *) (((u8 *) arg0) + 0x404)), zeroScalar, oneScalar);
+    struct ScreenSize {
+        f32 w;
+        f32 h;
+    };
+    i = *self->selPtr;
+    ScreenSize ss = { (f32)screenWidthPx, (f32)screenHeightPx };
+    f32 left = selX - self->widths[i] / 2.0f - self->padX / 2.0f + 4.0f;
+    f32 boxH = self->scale * (f32)fontGlyphHeight((void *)self->font) + 2.0f;
+    f32 boxW = self->padX + self->widths[i];
+
+    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
+        0x96646464, left, baseY - 2.0f, left + boxW, (baseY - boxH) - 4.0f, 0.0f);
+    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
+        0x96282828, left, baseY - 2.0f, left + 2.0f, (baseY - boxH) - 4.0f, 0.0f);
+    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
+        0x96282828, left, baseY - 2.0f, left + boxW, baseY - 4.0f, 0.0f);
+    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
+        0x96AAAAAA, left, (baseY - boxH) - 2.0f, left + boxW, (baseY - boxH) - 4.0f, 0.0f);
+    ((void (*)(s32, f32, f32, f32, f32, f32))drawSolidRect)(
+        0x96AAAAAA, (left + boxW) - 2.0f, baseY - 2.0f, left + boxW, (baseY - boxH) - 4.0f, 0.0f);
+
+    drawTextLine(self->labels[i], self->font, 0xFF000000, 0xC,
+                 selX + 4.0f, baseY - 4.0f, self->scale, 0.0f, 1.0f);
+    drawTextLine(self->labels[i], self->font, fn_802236C8(self, i), 0xC,
+                 selX + 2.0f, baseY - 2.0f, self->scale, 0.0f, 1.0f);
 }
 #pragma pop
 extern "C" void selectNextEnabledItem(void *list) {
