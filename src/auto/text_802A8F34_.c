@@ -9,7 +9,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED534 = initModelGroupRegistry;
 #pragma push
 #pragma small_data off
 typedef struct { void *p; int a; int b; } GlobalObj;
-extern unsigned char lbl_8055F8C8;
+extern unsigned char sModelGroupDtorRecord;
 extern int lbl_8055F8D0;
 extern GlobalObj gModelGroupRegistry;
 extern unsigned char lbl_804BD6B8[];
@@ -20,7 +20,7 @@ extern void __register_global_object(void *, void (*)(void), void *, int);
 #pragma scheduling invalid_target
 void initModelGroupRegistry(void) {
     /* Initialize a global object (storage pointer, capacity 10, count 0) and register its destructor. */
-    fn_8000D838(&lbl_8055F8C8);
+    fn_8000D838(&sModelGroupDtorRecord);
     lbl_8055F8D0 = 0xFFFF0000;
     gModelGroupRegistry.p = (char *)&gModelGroupRegistry + 12;
     gModelGroupRegistry.b = 10;
