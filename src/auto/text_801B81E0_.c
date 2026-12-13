@@ -435,7 +435,7 @@ extern "C" void fn_801B86A4(void *object) {
 }
 #pragma cplusplus on
 /* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call fn_8027DED8 with the original value. */
-extern "C" void fn_801B86BC(int arg0, void *arg1) {
+extern "C" void amasterForwardAndScaleTuning(int arg0, void *arg1) {
     extern float damageFactor;
     extern void fn_8027DED8(int, void *, float);
     register float value;

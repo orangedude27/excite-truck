@@ -588,7 +588,7 @@ extern void fn_8027A8B4(void *, void *);
 extern void initPhobBody(void *, void *, float, float);
 extern void fn_801795D8(void *, int);
 extern int fn_801B2EDC(int, void *);
-extern void fn_801B86BC(int, void *);
+extern void amasterForwardAndScaleTuning(int, void *);
 extern void getDriverVehicleTuning(void *, int);
 extern void *getVehicleByNumber(int);
 extern void beginListenerContexts(int);
@@ -695,7 +695,7 @@ void fn_80182074(void *arg0, void *arg1) {
     else flag = 1;
     *(int *)(a + 0x5E8) = flag;
     getDriverVehicleTuning(a + 0x2C4, *(int *)(a + 0x25C));
-    fn_801B86BC(*(int *)(b + 0xE0), a + 0x2C4);
+    amasterForwardAndScaleTuning(*(int *)(b + 0xE0), a + 0x2C4);
     obj = getVehicleByNumber(*(int *)(a + 0x25C));
     *(unsigned char *)(a + 0x25C0) = (*(unsigned int *)((unsigned char *)obj + 0xA0) >> 2) & 1;
     fn_80279F58((void *)&state, cfg);
