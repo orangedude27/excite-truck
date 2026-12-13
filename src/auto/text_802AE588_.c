@@ -32,7 +32,7 @@ extern float fn_801DCF48(int, float, float);
 extern void enableCpuLighting(void);
 extern void fn_802BDD58(void);
 extern void disableCpuLighting(void);
-extern void fn_802B2D94(int);
+extern void drawMaterialSetGroups(int);
 extern void fn_802B4E30(void);
 extern char lbl_8055F980;
 extern char gWaveTableWorkspace[4];
@@ -1376,7 +1376,7 @@ void fn_802B016C(void) {
     BeginScene();
     drawLitBillboardPass(matFieldData);
     fn_802BDD54();
-    fn_802B2D94(matCacheData);
+    drawMaterialSetGroups(matCacheData);
     fn_802B4E30();
     EndScene();
 
@@ -1414,7 +1414,7 @@ void fn_802B016C(void) {
 void fn_802B0218(void) {
 #define isDebugDrawReady isWaveTableWorkspaceReady
 #define beginDebugDraw enableCpuLighting
-#define drawDebugItems fn_802B2D94
+#define drawDebugItems drawMaterialSetGroups
 #define clearActiveLight fn_802B4E30
 #define endDebugDraw disableCpuLighting
 #define gDebugItems lbl_8055F978

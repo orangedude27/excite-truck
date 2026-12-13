@@ -760,7 +760,7 @@ void fn_802B2C34(void (*callback)(void *), void *arg) {
     callback(arg);
 }
 #pragma scheduling invalid_target
-void fn_802B2D94(int *arg0) {
+void drawMaterialSetGroups(int *arg0) {
     int *container = arg0;
     int i;
     gDebugObjectCount = 0;
