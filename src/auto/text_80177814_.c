@@ -694,7 +694,7 @@ extern float lbl_80561B64;
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_801B5318(void *);
-extern "C" void fn_801785A4(void *object) {
+extern "C" void addRegisteredObject(void *object) {
     /* Append the object to the global registered-object list (registeredElements / registeredElementCount),
      * then, if its slot-0x40 isValid() virtual reports true, run its post-register hook. */
     struct RegisteredObject {
@@ -1225,7 +1225,7 @@ void fn_80178DD4(int arg0)
     {
       if (object != (4 * 0))
       {
-        fn_801785A4((void **) object);
+        addRegisteredObject((void **) object);
       }
     }
 

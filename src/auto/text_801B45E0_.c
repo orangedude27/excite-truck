@@ -45,9 +45,9 @@ struct F801B49D4 {
     virtual int f1(int, int) = 0; /* 0xC: data offset -> pointer in the buffer */
 };
 /* One of the sound objects of the global registered-object list (registeredElements,
- * count registeredElementCount; fn_801785A4 appends to it).  While a replay is playing,
+ * count registeredElementCount; addRegisteredObject appends to it).  While a replay is playing,
  * updateReplayAudio drives every entry through its last two slots each frame: 0x40,
- * the isValid() that fn_801785A4 calls too, says whether the object has
+ * the isValid() that addRegisteredObject calls too, says whether the object has
  * something to write, and 0x30 writes its audio for the frame from the current
  * and the next replay frame's recorded data, reporting through its two int*
  * arguments how many bytes of each stream it used. */
