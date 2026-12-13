@@ -755,7 +755,7 @@ char fn_80247624(void) {
     return lbl_8055F260;
 }
 
-s32 blinkWindowGroup1(void) {
+/* Blink window group 1 on a 1500 ms timer: hidden for the first 500 ms of each cycle, shown for the remaining 1000 ms. */ s32 blinkWindowGroup1(void) {
     /* Periodically toggles a UI state flag on/off based on the millisecond timer (on for 2/3 of each 1500ms cycle). */
     if (KERNEL_GetTimeMs() % 1500 > 500) showActiveWindowGroup(1);
     else hideActiveWindowGroup(1);
