@@ -974,7 +974,7 @@ extern float randFloatInRange(int, float, float);
 #pragma pop
 extern char lbl_80348F9C[];
 #pragma scheduling invalid_target
-int fn_8028F534(int bitValue) {
+int powerOf4Sqrt(int bitValue) {
     /* Map a single-bit mask at position 0,2,4,6 to the corresponding 1,2,4,8 bit. */
     int bitShift;
     int index;
@@ -1303,7 +1303,7 @@ extern float randFloatBetween(float, float);
 #pragma pop
 
 #pragma pop
-extern int fn_8028F534(int);
+extern int powerOf4Sqrt(int);
 extern double lbl_80564440;
 #pragma push
 #pragma processor 750
@@ -1436,7 +1436,7 @@ void initEffectFromArgs(void *effectOut, void *createArgs, int unused) {
     effect->invPeriod = invPeriod;
     switch (mode) {
     case 1:
-        sqrtCount = fn_8028F534(powerOf4);
+        sqrtCount = powerOf4Sqrt(powerOf4);
         effect->invSqrtCount = 1.0f / (float)sqrtCount;
         effect->sqrtCount = sqrtCount;
         break;
