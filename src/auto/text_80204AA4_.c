@@ -370,16 +370,22 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
 #pragma cplusplus reset
 /* Clear the active contest configuration and release its resources. */
 void releaseDifficultyInfo(void) {
-    int *contestConfig = sDifficultyInfo;
+#define FREE_CONTEST_INFO fn_80128668 /* operator delete: MemFreeRing(info, 3) */
+    /* The published difficulty info block (0x14 bytes, same layout as the DifficultyInfo
+       struct above): +0 scene type, +4 "difficulty.val" group, +8 scene difficulty set,
+       +0xC stage difficulty set, +0x10 contest name. */
+    int *info = sDifficultyInfo;
+
     sDifficultyReady = 0;
-    if (contestConfig != 0) {
-        contestConfig[4] = 0;
-        contestConfig[2] = 0;
-        contestConfig[3] = 0;
-        releaseValueFile(contestConfig[1]);
-        contestConfig[1] = 0;
-        fn_80128668(contestConfig);
+    if (info != 0) {
+        info[4] = 0;               /* forget the contest name */
+        info[2] = 0;               /* forget the scene's difficulty set */
+        info[3] = 0;               /* forget the stage's difficulty set */
+        releaseValueFile(info[1]); /* unload the "difficulty.val" group */
+        info[1] = 0;
+        FREE_CONTEST_INFO(info);
     }
+#undef FREE_CONTEST_INFO
 }
 
 extern const char sDifficultyValFile[];
