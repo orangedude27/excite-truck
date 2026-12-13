@@ -62,7 +62,7 @@ extern f32 kMaxPhysFrameDelta;
 extern f32 kMinPhysFrameDelta;
 s32 MemStreamPtr_writeWord(s32, s32);
 s32 MemStreamPtr_write(s32, void *, s32);
-s32 fn_80179658(s32);
+s32 getMessageDataSize(s32);
 __declspec(section ".data") extern u8 lbl_80430418;
 extern u32 jumptable_8033182C[];
 extern const char lbl_80331810[];
@@ -401,7 +401,7 @@ void writePhysicsDebugChunk(void *chunk, s32 *outOffset) {
     *outOffset = offset;
     MemStreamPtr_writeWord(sPhysicsDebugStream, offset);
     MemStreamPtr_write(sPhysicsDebugStream, chunk, *(s32 *)((char *)chunk + 4));
-    physicsDebugStreamOffset += fn_80179658(*(s32 *)chunk);
+    physicsDebugStreamOffset += getMessageDataSize(*(s32 *)chunk);
 }
 
 s32 fn_801769A8(void);

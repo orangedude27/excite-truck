@@ -1661,7 +1661,7 @@ void* getRecordPlayerCount(void) {
 }
 
 /* Get the message data size for a message type; logs an error and returns -1 if unknown. */
-s32 fn_80179658(long arg0) {
+s32 getMessageDataSize(long arg0) {
     char *entry;
 
     entry = findObjectProvider(arg0);
