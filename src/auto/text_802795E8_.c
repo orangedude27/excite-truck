@@ -154,11 +154,9 @@ void fn_80279848(void) {
 }
 
 #pragma scheduling invalid_target
-void *findCarStateEntry(s32 vehicleId) {
-    /* CarStateFind(): look a vehicle up in the carstate table (the "cs_block"
-       allocation of gCarStateCount entries at gCarStateTable) by its number and
-       return its entry, or NULL once the game has complained that the vehicle
-       is not in the table. */
+/* Return the carstate entry for this vehicle number, or NULL (after logging an
+ * abend) when the vehicle is not in the table. */
+CarStateEntry *findCarStateEntry(s32 vehicleId) {
     CarStateEntry *entry;
     CarStateEntry *base;
     s32 count;
@@ -172,7 +170,7 @@ void *findCarStateEntry(s32 vehicleId) {
         if (vehicleId == entry->vehicleId)
             return base + i;
     }
-    Abend_Log(lbl_80347824, vehicleId);   /* "carstate: can't find vehicle #%d" */
+    Abend_Log(lbl_80347824, vehicleId);
     return 0;
 }
 #pragma scheduling reset
