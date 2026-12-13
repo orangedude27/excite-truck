@@ -6,7 +6,7 @@ extern void __register_global_object(void *, void *, void *);
 extern s32 lbl_8055D478;
 extern s32 sHudColorGray;
 extern s32 sHudColorWhite64;
-extern s32 lbl_8055D480;
+extern s32 sHudColorBlack50;
 extern s32 sHudColorBlack64;
 extern s32 lbl_80351738[0x54];
 extern void fn_80012384(void);
@@ -20,7 +20,7 @@ void fn_80012314(void) {
     fn_8000D838(&lbl_8055D478);
     sHudColorWhite64 = 0x64FFFFFF;
     sHudColorGray = 0xFFA70000 - 0x4C4D;
-    lbl_8055D480 = 0x7F000000;
+    sHudColorBlack50 = 0x7F000000;
     sHudColorBlack64 = 0x64000000;
     lbl_80351738[0x14] = 0;
     __register_global_object(&lbl_80351738[0], &fn_80012384, &lbl_8035172C[0]);
