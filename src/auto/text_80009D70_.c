@@ -55,7 +55,7 @@ extern void queueResourceSetTocLoad(void*);
 extern void releaseResourceSet(void*);
 extern void fn_801DCDA0(void);
 extern void shutdownGround(void);
-extern u8 lbl_8055D3B4;
+extern u8 hasResourceVariant;
 extern u8 lbl_8055D3B5;
 extern char lbl_8034F4C8[];
 extern void WaitForNamedResource(void*);
@@ -393,11 +393,11 @@ u32 fn_8000AC38(void) {
 }
 
 // Enters a track: queues the track effect sets whose names loadTrackResources built in
-// the block at lbl_8034F4C8 (+0x18 always, +0x58 while lbl_8055D3B4, +0x98 while
+// the block at lbl_8034F4C8 (+0x18 always, +0x58 while hasResourceVariant, +0x98 while
 // lbl_8055D3B5); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
 void fn_8000A7A8(void) {
     char* base = (char*)&lbl_8034F4C8;
-    if (lbl_8055D3B4 != 0) {
+    if (hasResourceVariant != 0) {
         queueResourceSetTocLoad(base + 0x58);
     }
     queueResourceSetTocLoad(base + 0x18);
@@ -416,14 +416,14 @@ void fn_8000A808(void) {
     typedef struct TrackEffectNames {
         char unused_00[0x18];
         char trackName[0x40];    /* 0x18 "%s.trk" of the track name */
-        char resourceName[0x40]; /* 0x58 "%s_%s.trk", set while lbl_8055D3B4 */
+        char resourceName[0x40]; /* 0x58 "%s_%s.trk", set while hasResourceVariant */
         char weatherName[0x40];  /* 0x98 "%s_%s.trk", set while lbl_8055D3B5 */
     } TrackEffectNames;
     TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
 
     shutdownGround();
     releaseResourceSet(names->trackName);
-    if (lbl_8055D3B4 != 0) {
+    if (hasResourceVariant != 0) {
         releaseResourceSet(names->resourceName);
     }
     if (lbl_8055D3B5 != 0) {
@@ -432,7 +432,7 @@ void fn_8000A808(void) {
 }
 
 void fn_8000A868(void) {
-    /* Wait until the track effect sets whose names are stored in lbl_8034F4C8 (+0x18 always, +0x58 when lbl_8055D3B4, +0x98 when lbl_8055D3B5) have finished loading. */
+    /* Wait until the track effect sets whose names are stored in lbl_8034F4C8 (+0x18 always, +0x58 when hasResourceVariant, +0x98 when lbl_8055D3B5) have finished loading. */
     typedef struct TrackEffectNames {
         char unused_00[0x18];
         char trackName[0x40];    /* 0x18 */
@@ -442,7 +442,7 @@ void fn_8000A868(void) {
     TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
 
     WaitForNamedResource(names->trackName);
-    if (lbl_8055D3B4 != 0) {
+    if (hasResourceVariant != 0) {
         WaitForNamedResource(names->resourceName);
     }
     if (lbl_8055D3B5 != 0) {
@@ -491,10 +491,10 @@ void loadTrackResources(void* track)
     item = ((ResourceView*)manager)->getItem(db + 0x40, 0);
 #pragma cplusplus reset
     if (item != 0) {
-        lbl_8055D3B4 = 1;
+        hasResourceVariant = 1;
         ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, db + 0x4C, track, (s32)item);
     } else {
-        lbl_8055D3B4 = 0;
+        hasResourceVariant = 0;
         ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, &lbl_80558A34, track);
     }
     manager = *(void**)((u8*)sTrackRoot + 0x20);
@@ -530,7 +530,7 @@ void teardownTrackResources(void* arg0) {
     resetSelectedMixer();
     shutdownRoadSounds();
     sTrackRoot = 0;
-    lbl_8055D3B4 = 0;
+    hasResourceVariant = 0;
     lbl_8055D3B5 = 0;
     base[0x18] = 0;
     base[0x98] = 0;
