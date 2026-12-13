@@ -181,7 +181,7 @@ extern "C" void fn_801D4734(void) {
 }
 #pragma pop
 
-/* Thunk: forwards to fn_801D57F0, which invokes fn_801D4FA0 on every action
+/* Thunk: forwards to fn_801D57F0, which invokes resolveAseElementLinks on every action
  * sequence registered in the global list at actionSequenceList. */
 void fn_801D47F4(void) {
     fn_801D57F0();
@@ -558,7 +558,7 @@ void fn_801D4F9C(void) {
 #pragma dont_inline on
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_801D4FA0(void *arg0) {
+extern "C" void resolveAseElementLinks(void *arg0) {
     /* Call virtual method v8 on each entry in the object's pointer array at +0x30 (count at +0x34). */
     struct E {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1045,16 +1045,16 @@ check:
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void fn_801D4FA0(void *);
+extern "C" void resolveAseElementLinks(void *);
 #pragma cplusplus reset
 int fn_801D57F0(void *alarm) {
-    /* Call fn_801D4FA0 for each entry in the global object list at actionSequenceList. */
+    /* Call resolveAseElementLinks for each entry in the global object list at actionSequenceList. */
     int offset;
     int i;
     offset = 0;
     i = 0;
     while (i < actionSequenceList[1]) {
-        fn_801D4FA0(*(void **)((char *)actionSequenceList[0] + offset));
+        resolveAseElementLinks(*(void **)((char *)actionSequenceList[0] + offset));
         offset += 4;
         i += 1;
     }
