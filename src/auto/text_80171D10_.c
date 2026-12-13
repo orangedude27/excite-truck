@@ -1769,7 +1769,7 @@ void fn_80174918(void *arg0, int arg1)
   extern int GetPlayerCarIndex(int);
   extern int fn_80171D38(int);
   extern void fn_80139318(void *, int, int, float);
-  extern void fn_80147940(void *, void *, void *, int);
+  extern void hudDrawWidgetArt(void *, void *, void *, int);
   extern void formatTenthsTime(void *, int, float);
   extern void setUiTextRaw(void *, void *, void *, void *, ...);
   extern void hudDrawWidgetPair(void *, const char *, const char *, int);
@@ -1870,7 +1870,7 @@ void fn_80174918(void *arg0, int arg1)
         sp18 = (*((float *) (((unsigned char *) v1) + 8))) + (((float) i) * (*((float *) (((unsigned char *) v2) + 20))));
         if ((((unsigned int) ((xx >> 1) - ((e8 ^ i) & e8))) >> 31) == 0)
         {
-          fn_80147940(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
+          hudDrawWidgetArt(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
         }
         sp28 = 0x66FFFFFF;
         if (p[i + 0x10] != 0)
@@ -1881,7 +1881,7 @@ void fn_80174918(void *arg0, int arg1)
           spC = sp18;
           sp14 = t;
           sp18 = u;
-          fn_80147940(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
+          hudDrawWidgetArt(*((void **) (((unsigned char *) arg0) + 0x1A8)), &sp10, base + 0x4F4, 0);
           sp14 = sp8;
           sp18 = spC;
         }

@@ -253,7 +253,7 @@ extern void *operatorNewArray(s32, void *);
 extern f32 lbl_8056163C, sOneScale, lbl_80561670, lbl_805616C8;
 extern f64 lbl_805616A0;
 extern f64 fn_8002EFB4(f64, f64);
-extern s32 fn_80147940(void *, void *, void *, s32);
+extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
 extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
 typedef struct { s32 v[4]; } S4_80149234;
 extern s32 lbl_802F93D0[];
@@ -1943,7 +1943,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
             pv[5] = pa[5] + w * (pb[5] - pa[5]);
             v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(a->w6, b->w6, x);
         }
-        fn_80147940((void *)arg1, &v, strs + 0x27C, 0);
+        hudDrawWidgetArt((void *)arg1, &v, strs + 0x27C, 0);
     }
 }
 #pragma cplusplus off

@@ -12,7 +12,7 @@ extern "C" f32 smoothStepSigned(f32);
 extern "C" f32 fn_80144C80(f32, f32, f32);
 extern "C" void hudSetEntryText(void *, const void *, ...);
 extern "C" void drawEntryText(void *);
-extern "C" void fn_80147940(void *, void *, const void *, s32);
+extern "C" void hudDrawWidgetArt(void *, void *, const void *, s32);
 extern "C" void fn_8014C72C(void *, const void *);
 extern "C" f32 fn_8014C8B4(f32, f32, f32, f32, f32);
 extern "C" void fn_8014C920(void *, void *);
@@ -2311,7 +2311,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
         if (var_r25 > temp_r0) {
             s8.color = 0x66FFFFFF;
         }
-        fn_80147940(temp_r28, &s8, base + 0x684, 0);
+        hudDrawWidgetArt(temp_r28, &s8, base + 0x684, 0);
         if (var_r25 < M2C_FIELD(arg0, s32 *, 0x5C) || M2C_FIELD(arg0, u8 *, 0x78) != 0) {
             var_r26 = 0;
             if ((s32) *(u8 *)fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r25) != 0) {
@@ -2357,7 +2357,7 @@ s48.color |= ((s32) (temp_f21 * (temp_f20 - temp_f19)) << 0x18);
                                 s48.x = temp_f28 + ((f32) var_r27 * s48.width);
                             }
                         }
-                        fn_80147940(temp_r28, &s48, base + 0x684, 0);
+                        hudDrawWidgetArt(temp_r28, &s48, base + 0x684, 0);
                     }
                 }
                 if (temp_f23 < temp_f17) {
@@ -2378,7 +2378,7 @@ s28.color |= ((s32) (temp_f21 * temp_f1_3) << 0x18);
             temp_r7 = (s32) (temp_f21 * (temp_f20 - temp_f19));
             s64.color &= 0xFFFFFF;
 s64.color |= (temp_r7 << 0x18);
-            fn_80147940(temp_r28, &s64, base + 0x684, 0);
+            hudDrawWidgetArt(temp_r28, &s64, base + 0x684, 0);
         }
         if (temp_f23 < (f32) sp140) {
             temp_r27 = ((UiLayout8016 *)temp_r28)->lookup(base + 0x6A0);
@@ -2436,7 +2436,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
             sC0.y = fn_80144C80(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
         }
-        fn_80147940(temp_r28, &sC0, base + 0x6CC, 0);
+        hudDrawWidgetArt(temp_r28, &sC0, base + 0x6CC, 0);
     }
     if (isWidescreenMode() != 0) {
         var_r21 = ((UiLayout8016 *)temp_r28)->lookupDraw(base + 0x6D8);
@@ -2490,13 +2490,13 @@ sF8.color |= (temp_r3 << 0x18);
             temp_r0 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), M2C_FIELD(arg0, s32 *, 0x5C)), s32 *, 4);
             switch (temp_r0) {                      /* switch 1; irregular */
             case 15:                                /* switch 1 */
-                fn_80147940(temp_r28, &sF8, base + 0x6F4, 0);
+                hudDrawWidgetArt(temp_r28, &sF8, base + 0x6F4, 0);
                 break;
             case 10:                                /* switch 1 */
-                fn_80147940(temp_r28, &sF8, base + 0x700, 0);
+                hudDrawWidgetArt(temp_r28, &sF8, base + 0x700, 0);
                 break;
             case 5:                                 /* switch 1 */
-                fn_80147940(temp_r28, &sF8, base + 0x70C, 0);
+                hudDrawWidgetArt(temp_r28, &sF8, base + 0x70C, 0);
                 break;
             }
         }
@@ -2505,13 +2505,13 @@ sF8.color |= (temp_r3 << 0x18);
         temp_r0_2 = M2C_FIELD(fn_8016DE10(M2C_FIELD(arg0, s32 **, 0x4C), var_r20), s32 *, 4);
         switch (temp_r0_2) {                        /* switch 2; irregular */
         case 15:                                    /* switch 2 */
-            fn_80147940(temp_r28, &sDC, base + 0x6F4, 0);
+            hudDrawWidgetArt(temp_r28, &sDC, base + 0x6F4, 0);
             break;
         case 10:                                    /* switch 2 */
-            fn_80147940(temp_r28, &sDC, base + 0x700, 0);
+            hudDrawWidgetArt(temp_r28, &sDC, base + 0x700, 0);
             break;
         case 5:                                     /* switch 2 */
-            fn_80147940(temp_r28, &sDC, base + 0x70C, 0);
+            hudDrawWidgetArt(temp_r28, &sDC, base + 0x70C, 0);
             break;
         }
         fn_8014C72C(temp_r28, base + 0x718);

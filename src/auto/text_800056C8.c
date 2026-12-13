@@ -964,7 +964,7 @@ extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
 extern void updateUiAnimationClock(s32);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
-extern void fn_80147940(void *, void *, void *, s32, ...);
+extern void hudDrawWidgetArt(void *, void *, void *, s32, ...);
 extern void drawEntryText(void *);
 extern void showContinueMenu(void);
 #pragma push
@@ -1043,7 +1043,7 @@ extern "C" void fn_800066B4(void *arg0) {
                 f32 b = ((f32 *)obj)[5];
                 *(struct Out *)out = *(struct Out *)obj;
                 *(f32 *)&out[1] += *(f32 *)&entry[1];
-                ((void (*)(void *, void *, void *, s32))fn_80147940)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, mode);
+                ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, mode);
                 if (selected) {
                     register f32 h = *(f32 *)&out[4];
                     register f32 w = *(f32 *)&out[5];
@@ -1054,7 +1054,7 @@ extern "C" void fn_800066B4(void *arg0) {
                     *(f32 *)&out[1] = q;
                     *(f32 *)&out[4] = h * (one + val);
                     out[6] = ((u32)alpha << 24) | (out[6] & 0x00FFFF00);
-                    ((void (*)(void *, void *, void *, s32))fn_80147940)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, 1);
+                    ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, 1);
                 }
             }
         }

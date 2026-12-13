@@ -42,7 +42,7 @@ extern void setUiText(int, const char *, const char *, const char *, ...);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern char *fn_8000C69C(void);
 extern void computeHighlightPulse(unsigned char *, float *, unsigned int *, int);
-extern void fn_80147940(int, Item8020D2D4 *, const char *, int, ...);
+extern void hudDrawWidgetArt(int, Item8020D2D4 *, const char *, int, ...);
 extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
@@ -449,7 +449,7 @@ extern "C" void fn_8020D2D4(void)
               {
                 sp94.color = ((sp94.color & 0x00FF0000) | (0x7F000000 & (sp94.color >> 1))) | (((((((((((sp94.color & 0xFFFF) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu);
               }
-              fn_80147940(lbl_8055EEA0, &sp94, fmt + 0xA0, (((-isSel) | isSel) >> 31) + 2);
+              hudDrawWidgetArt(lbl_8055EEA0, &sp94, fmt + 0xA0, (((-isSel) | isSel) >> 31) + 2);
               if (isSel)
               {
                 sp78.h = it->h;
@@ -460,7 +460,7 @@ extern "C" void fn_8020D2D4(void)
                 sp78.e = sp78.e * (f25 + spC);
                 sp78.f = sp78.f * (f25 + spC);
                 sp78.color = ((it->color & 0x00FF0000) | (sp8 << 24)) | (it->color & 0xFFFF);
-                fn_80147940(lbl_8055EEA0, &sp78, fmt + 0xA0, 1, sp8);
+                hudDrawWidgetArt(lbl_8055EEA0, &sp78, fmt + 0xA0, 1, sp8);
               }
             }
           }
@@ -550,7 +550,7 @@ extern "C" void fn_8020D2D4(void)
                 }
                 sp38.color = c30;
                 sp38.h.b = sp38.h.b - (f24 + (f * f31));
-                fn_80147940(lbl_8055EEA0, &sp38, fmt + 0xBC, 1);
+                hudDrawWidgetArt(lbl_8055EEA0, &sp38, fmt + 0xBC, 1);
               }
             }
             boundedSprintf(buf58, 0x20, fmt + 0xCC, bufD0);
@@ -574,7 +574,7 @@ extern "C" void fn_8020D2D4(void)
                 }
                 sp1C.color = c24;
                 sp1C.h.b = sp1C.h.b + (f24 + (f * f31));
-                fn_80147940(lbl_8055EEA0, &sp1C, fmt + 0xE0, 1);
+                hudDrawWidgetArt(lbl_8055EEA0, &sp1C, fmt + 0xE0, 1);
               }
             }
           }

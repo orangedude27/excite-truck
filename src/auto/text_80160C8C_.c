@@ -3525,7 +3525,7 @@ void fn_80165248(void) {
 
 }
 
-extern void fn_80147940(void *, void *, const char *, s32);
+extern void hudDrawWidgetArt(void *, void *, const char *, s32);
 extern void computeHighlightPulse(void *, void *, void *, s32);
 extern void hudSetEntryText(void *, const char *, s32);
 extern int getOverlayFadeValue(void);
@@ -3570,7 +3570,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
      dx=FX(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.x; dy=FY(entry)-*(f32*)&((EntryIcon*)baseIcon)->pos.y;
      sel=*(SelIcon*)selectionSprite; dimmed=(level!=*(s32*)((u8*)menu+8));
      if(level>fn_80160CE4()&&level!=*(s32*)(subtask_list+4))sel.color=0x55FFFFFF;
-     FY(sel)+=dy; FX(sel)+=dx; fn_80147940(sUiManager,&sel,uiNames+0x6C8,dimmed);
+     FY(sel)+=dy; FX(sel)+=dx; hudDrawWidgetArt(sUiManager,&sel,uiNames+0x6C8,dimmed);
      if(level>fn_80160CE4()&&level<*(s32*)(subtask_list+4))entry.color=((EntryIcon*)altIcon)->color; else entry.color=((EntryIcon*)baseIcon)->color;
      pulseAlpha=0xFF; pulse=0.0f;
      if(level==*(s32*)((u8*)menu+8)){
@@ -3578,16 +3578,16 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
       FX(sel)-=0.5f*sel.scaleX*pulse; FY(sel)-=0.5f*sel.scaleY*pulse;
       sel.scaleX=sel.scaleX*(1.0f+pulse); sel.scaleY=sel.scaleY*(1.0f+pulse);
       sel.color=(sel.color&0x00FF0000)|((u32)pulseAlpha<<24)|(sel.color&0xFFFF);
-      fn_80147940(sUiManager,&sel,uiNames+0x6C8,dimmed);
+      hudDrawWidgetArt(sUiManager,&sel,uiNames+0x6C8,dimmed);
      }
       if(level!=*(s32*)(subtask_list+4)){
        if(level<fn_80160CE4()){
         markerUnlocked=*(SelIcon*)markerSprite; FY(markerUnlocked)+=dy; FX(markerUnlocked)+=dx;
-        fn_80147940(sUiManager,&markerUnlocked,uiNames+0x6D8,2);
+        hudDrawWidgetArt(sUiManager,&markerUnlocked,uiNames+0x6D8,2);
        }else{
         bool unlocked=(level<=fn_80160CE4()); markerLocked=*(SelIcon*)markerSprite; FY(markerLocked)+=dy; FX(markerLocked)+=dx;
         if(!unlocked)markerLocked.color=0x55FFFFFF;
-        fn_80147940(sUiManager,&markerLocked,uiNames+0x6D8,3);
+        hudDrawWidgetArt(sUiManager,&markerLocked,uiNames+0x6D8,3);
        }
       }
       if(level<*(s32*)(subtask_list+4)){

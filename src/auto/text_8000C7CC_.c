@@ -19,7 +19,7 @@ extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
-extern void fn_80147940(void *, void *, const char *, s32, ...);
+extern void hudDrawWidgetArt(void *, void *, const char *, s32, ...);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void DrawList_resetAlpha(void);
 extern const char lbl_80558A74[];
@@ -309,7 +309,7 @@ extern "C" void fn_8000D1DC(void) {
                 obj = ((Dummy *)menuSaveObject)->get5(name0);
                 if (obj != 0) {
                     if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
-                    ((void (*)(void *, void *, const char *, s32))fn_80147940)(menuSaveObject, obj, (const char *)base + 0xA4, ((-selected | selected) >> 31) + 2);
+                    ((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, obj, (const char *)base + 0xA4, ((-selected | selected) >> 31) + 2);
                     if (selected != 0) {
                         out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4]; out.w = ((f32 *)obj)[5];
                         temp_f0 = baseVal + selectedVal;
@@ -326,7 +326,7 @@ extern "C" void fn_8000D1DC(void) {
                         *(f32 *)&out.y = temp_f1_2;
                         out.w = temp_f7 * temp_f0;
                         out.color = (temp_r8 & 0x00FF0000) | ((u32)alpha << 24) | (temp_r8 & 0xFFFF);
-                        ((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(
+                        ((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))hudDrawWidgetArt)(
                             menuSaveObject, &out, (const char *)base + 0xA4, 1, alpha, temp_r8,
                             temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
                     }
@@ -500,7 +500,7 @@ extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void boundedSprintf(void *, s32, const char *, ...);
 extern void hudSetEntryText(void *, const char *, ...);
 extern void setUiText(void *, const char *, ...);
-extern void fn_80147940(void *, void *, const char *, s32, ...);
+extern void hudDrawWidgetArt(void *, void *, const char *, s32, ...);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
 extern void DrawList_resetAlpha(void);
 extern const char lbl_80558A74[];
@@ -557,7 +557,7 @@ obj = ((Dummy *)menuSaveObject)->get5(name0);
 if (obj != 0) {
 if (((s32 (*)(s32))fn_8000C840)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
 drawMode = ((-selected | selected) >> 31) + 2;
-((void (*)(void *, void *, const char *, s32))fn_80147940)(menuSaveObject, obj, (char *)(base + 0xA4), drawMode);
+((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, obj, (char *)(base + 0xA4), drawMode);
 if (selected != 0) {
 out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4];
 temp_f0 = baseVal + selectedVal;
@@ -576,7 +576,7 @@ temp_f1_2 = temp_f2 - temp_f3;
 *(f32 *)&out.y = temp_f1_2;
 out.w = temp_f7 * temp_f0;
 out.color = (temp_r8 & 0x00FF0000) | ((u32)alpha << 24) | (temp_r8 & 0xFFFF);
-((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))fn_80147940)(menuSaveObject, &out, (char *)(base + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
+((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))hudDrawWidgetArt)(menuSaveObject, &out, (char *)(base + 0xA4), 1, alpha, temp_r8, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
 }
 }
 hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*labelp));

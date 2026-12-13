@@ -1999,7 +1999,7 @@ extern "C" void fn_801478E0(void *widget, s32 unused, s32 resource, s32 flags) {
 #pragma pop
 #pragma dont_inline on
 #pragma push
-extern "C" void fn_80147940(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void hudDrawWidgetArt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Look up an object via arg0's vtable (slot f(arg2)); if arg1 and the result are non-null, forward them to drawArtEntry. */
     class V {
     public:

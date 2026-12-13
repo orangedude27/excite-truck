@@ -646,7 +646,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
 }
 
 extern float getPictureWidth(long, long);
-extern void fn_80147940(void *, void *, long, long);
+extern void hudDrawWidgetArt(void *, void *, long, long);
 #pragma cplusplus on
 struct Dummy_802101F8 {
     virtual void v0();
@@ -707,7 +707,7 @@ extern "C" void layoutThreePictureRow(Dummy_802101F8 *widget, long resource, lon
         } else {
             entry.scale = getPictureWidth(resourceSet, pictureIndex);
         }
-        fn_80147940(widget, &entry, resource, pictureIndex);
+        hudDrawWidgetArt(widget, &entry, resource, pictureIndex);
         step++;
         *(float *)&entry.x += entry.scale;
     } while (step < 3);
