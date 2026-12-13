@@ -3258,7 +3258,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 /* Advance game time by a short fixed step (lbl_805629AC seconds, ~0.1s) by
    running the simulation tick loop until the global time reaches the target,
    then fire the AX DSP init callback. (Proposed name: fast_forward_time) */
-void fastForwardTime(void) {
+/* Fast-forward game time by ~0.1s: run the physics tick loop until the clock advances, then fire the AX DSP init callback. */ void fastForwardTime(void) {
     f32 targetTime;
     f32 startTime;
     startTime = sCurrentGameTime;
