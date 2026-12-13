@@ -1271,7 +1271,7 @@ void setRequestedBlendMode(unsigned short blendMode) {
 }
 
 #pragma scheduling on
-void fn_802CFFAC(int arg0, int arg1, int arg2)
+void gxSetFogColor(int arg0, int arg1, int arg2)
 {
     typedef struct { unsigned char r, g, b, a; } Color4;
     extern unsigned long fn_802CE9FC(unsigned long);

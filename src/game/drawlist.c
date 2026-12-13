@@ -114,7 +114,7 @@ extern void fn_802CC770(void);
 extern void fn_802CC60C(void);
 extern void HomeMenu_beginFrame(void);
 extern int gCurrentModelColor;
-extern void fn_802CFFAC(unsigned char, unsigned char, unsigned char);
+extern void gxSetFogColor(unsigned char, unsigned char, unsigned char);
 extern float lbl_8055FC38;
 extern float lbl_8055FC3C;
 extern float lbl_8055FC40;
@@ -239,7 +239,7 @@ void fn_802C83CC(void) {
     lbl_8055FC34 = 0;
     setCameraProjection(lbl_80564EF8, lbl_80564F04, lbl_80564F08);
     lbl_8055FC70 = 0;
-    fn_802CFFAC(0xC9, 0xC9, 0xEB);
+    gxSetFogColor(0xC9, 0xC9, 0xEB);
     ((void (*)(void))fn_802C7758)();
     setDisplayMode(0);
     setCachedCullMode(0);
@@ -1124,7 +1124,7 @@ void DrawList_resetAlpha(void) {
      * GX color setter, and return the previous packed color. */
     int previousColor = gCurrentModelColor;
     gCurrentModelColor = packedColor;
-    fn_802CFFAC((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
+    gxSetFogColor((packedColor >> 16) & 0xFF, (packedColor >> 8) & 0xFF, packedColor & 0xFF);
     return previousColor;
 }
 
