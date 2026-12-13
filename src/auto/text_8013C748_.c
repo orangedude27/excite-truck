@@ -22,12 +22,12 @@ void resetCarClassEntries(void);
 #define ClearClassCache resetCarClassEntries    /* clear cached objects in the class registry */
 #define ReleaseLoaded   releaseValueFile    /* release a loaded resource */
 
-extern char lbl_8032C478[];
+extern char sCarClassRegistry[];
 void resetCarClassEntries(void) {
     #pragma scheduling invalid_target
     /* Clear the cached object pointer (+8) of every car-class registry entry in the
-     * table at lbl_8032C478, stopping at the terminator entry whose name is null. */
-    int *entry = (int *)&lbl_8032C478;
+     * table at sCarClassRegistry, stopping at the terminator entry whose name is null. */
+    int *entry = (int *)&sCarClassRegistry;
     while (*entry != 0) {
         entry[2] = 0;
         entry += 3;
@@ -36,11 +36,11 @@ void resetCarClassEntries(void) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Finds the 12-byte registry entry in lbl_8032C478 whose name matches (case-insensitive), returning a pointer to the entry (or the null terminator entry if not found). */
+/* Finds the 12-byte registry entry in sCarClassRegistry whose name matches (case-insensitive), returning a pointer to the entry (or the null terminator entry if not found). */
 void *findCarClassEntryByName(const char *name) {
     int *entry;
 
-    entry = (int *)&lbl_8032C478;
+    entry = (int *)&sCarClassRegistry;
     goto loop_test;
 loop_body:
     if (stricmp(name, (const char *)*entry) != 0) {
@@ -59,14 +59,14 @@ done:
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Find the car-class registry entry in lbl_8032C478 whose class-type field (+4)
+/* Find the car-class registry entry in sCarClassRegistry whose class-type field (+4)
  * equals classType. Returns a pointer to the matching 12-byte entry, or to the
  * zero-terminator entry when no type matches. */
 void *findCarClassEntryByType(classType)
 int classType;
 {
     int *classEntry;
-    classEntry = (int *)&lbl_8032C478;
+    classEntry = (int *)&sCarClassRegistry;
     goto loop_test;
 loop_body:
     if (classType == *(classEntry + 1)) {
