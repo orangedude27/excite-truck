@@ -4024,7 +4024,7 @@ extern "C" int showActiveWindowGroup(int);
 extern "C" int getLocalizedText(int);
 #pragma cplusplus off
 /* Handles control request 13 by storing the span length of the linked object as a float. */
-int fn_802869CC(void *obj, int request) {
+int handleTallyPanelControl(void *obj, int request) {
     void *span;
     int length;
     switch (request) {
