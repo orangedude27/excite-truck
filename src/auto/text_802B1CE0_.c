@@ -34,7 +34,7 @@ int getMaterialGroupCount(void *);
 int *getMaterialGroupAt(int *, int);
 #pragma dont_inline reset
 int drawMaterialGroup(int);
-int fn_802B3340(int);
+int buildLayerSpawnList(int);
 extern int gDebugObjectCount;
 extern int gDebugTriangleCount;
 extern float lbl_80564C00, lbl_80564C04, lbl_80564C08;
@@ -1070,16 +1070,16 @@ int *getMaterialGroupAt(int *, int);
 int drawMaterialGroup(int);
 extern int gDebugObjectCount;
 extern int gDebugTriangleCount;
-int fn_802B3340(int);
+int buildLayerSpawnList(int);
 #pragma dont_inline on
 #pragma dont_inline reset
-/* Applies fn_802B3340 to each element in the container. */
+/* Applies buildLayerSpawnList to each element in the container. */
 void fn_802B32E0(int *arg0) {
     int *container = arg0;
     int i = 0;
     goto check;
 loop:
-    fn_802B3340(*getMaterialGroupAt(container, i));
+    buildLayerSpawnList(*getMaterialGroupAt(container, i));
     i++;
 check:
     if (i < getMaterialGroupCount(container)) {
@@ -1093,7 +1093,7 @@ check:
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma scheduling invalid_target
-int fn_802B3340(int arg)
+int buildLayerSpawnList(int arg)
 {
   unsigned char *p = (unsigned char *) arg;
   int total;
