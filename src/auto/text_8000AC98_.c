@@ -105,7 +105,7 @@ int activeModeNeedsStateSave(void) {
 }
 
 /* Returns true when the current state-table entry is one of the special states (indices 1, 0x12, or 0x18). */
-int fn_8000AD84(void) {
+int modeIgnoresRepeatedInput(void) {
  int stateIndex = ((char *)sActiveGameState - gGameModeTable) / 0x14;
  switch (stateIndex) {
  case 0x12:
@@ -599,7 +599,7 @@ void dispatchGameLoopKey(int key, int inputNibble) {
     playerIndex = findContextLeagueIndex(inputNibble);
     if (playerIndex < 0) goto done;
     if (handlePopupEvent(key) != 0) goto done;
-    if (fn_8000AD84() != 0 && inputNibble != gLastInputNibble) goto done;
+    if (modeIgnoresRepeatedInput() != 0 && inputNibble != gLastInputNibble) goto done;
 
     eventFilter = *(int (**)(int))((char *)sActiveGameState + 4);
     if (eventFilter != 0 && eventFilter(key) != 0) goto done;
