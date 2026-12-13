@@ -35,12 +35,12 @@ extern const char lbl_8033AB3C[];
 extern const char lbl_8033AAE0[];
 extern const char lbl_8033AB80[];
 extern int Abend_Panic(const void *, ...);
-extern int *fn_801F1CE8(int);
+extern int *getTMHParamValueField(int);
 extern const char lbl_8033A9E8[];
 extern int lbl_8055B118;
 extern const char lbl_8033A740[];
 extern int lbl_8055B138;
-#pragma dont_inline fn_801F1CE8
+#pragma dont_inline getTMHParamValueField
 #pragma push
 #pragma small_data off
 #pragma pop
@@ -83,7 +83,7 @@ int buildCameraBasis(void *frame) {
     PSVECCrossProduct((float *)&basis->forward, (float *)&basis->right, (float *)&basis->up);
 }
 
-int *fn_801F1CE8(int params) {
+int *getTMHParamValueField(int params) {
     /* Return the address of the raw 16-byte value field (+0x2C) of a TMH render parameter block. */
     return (int *)(params + 0x2C);
 }
@@ -1132,10 +1132,10 @@ void updateSkyPlaneMask(struct Sky *sky) {
     }
 }
 #pragma pop
-/* Sun's byte-swap virtual: reverse each of the four words of the serialized param block's raw 16-byte value field (at +0x2C via fn_801F1CE8), big-endian resource to little-endian. */
+/* Sun's byte-swap virtual: reverse each of the four words of the serialized param block's raw 16-byte value field (at +0x2C via getTMHParamValueField), big-endian resource to little-endian. */
 void sunByteSwap(void *self, int source) {
-    extern int *fn_801F1CE8(int);
-    unsigned char *bytes = (unsigned char *)fn_801F1CE8(source);
+    extern int *getTMHParamValueField(int);
+    unsigned char *bytes = (unsigned char *)getTMHParamValueField(source);
     unsigned char tmp;
     tmp = bytes[0]; bytes[0] = bytes[3]; bytes[3] = tmp;
     tmp = bytes[1]; bytes[1] = bytes[2]; bytes[2] = tmp;
@@ -1162,8 +1162,8 @@ void *__dt__Q28PSSystem7SeqHeapFv_801F3460(void *this_, int shouldDelete) {
 #pragma small_data on
 /* Copies a transform record's id and x/y/z values from the indexed source data. */
 void fn_801F34C4(void *dest, int sourceIndex) {
-    extern int *fn_801F1CE8(int);
-    int *source = fn_801F1CE8(sourceIndex);
+    extern int *getTMHParamValueField(int);
+    int *source = getTMHParamValueField(sourceIndex);
     *(int *)((char *)dest + 0x10) = source[0];
     *(float *)((char *)dest + 4) = ((float *)source)[1];
     *(float *)((char *)dest + 8) = ((float *)source)[2];
@@ -1261,13 +1261,13 @@ int fn_801F3724(int object, int deleteFlag) {
     return object;
 }
 
-extern int *fn_801F1CE8(int);
+extern int *getTMHParamValueField(int);
 extern int fn_80128668(void);
 extern int *getWeatherState(void);
 extern int setDrawListColor(int);
 void fn_801F3764(void *self, int source) {
     /* Load method for a 4-byte TMH render parameter: copy the raw value word
-     * from the source parameter block (offset 0x2C, via fn_801F1CE8) into this
+     * from the source parameter block (offset 0x2C, via getTMHParamValueField) into this
      * parameter's value field and mark it loaded, so a later accessor uses the
      * value instead of a default. */
     struct TmhValueParam {
@@ -1276,7 +1276,7 @@ void fn_801F3764(void *self, int source) {
         int value;            /* 0x08 */
     } *param = (struct TmhValueParam *)self;
 
-    param->value = *fn_801F1CE8(source);
+    param->value = *getTMHParamValueField(source);
     param->loaded = 1;
 }
 
@@ -1306,20 +1306,20 @@ int fn_801F37FC(int object, int deleteFlag) {
 
 void fn_801F383C(void *dst, int src) {
     /* Copy the 4-byte value at offset 0x2C of src into dst+8 and mark dst as initialized. */
-    *(int *)((char *)dst + 8) = *fn_801F1CE8(src);
+    *(int *)((char *)dst + 8) = *getTMHParamValueField(src);
     *(char *)((char *)dst + 4) = 1;
 }
 
 /* One 4-byte word of a render parameter block's raw 16-byte value field (the
-   field at +0x2C that fn_801F1CE8 returns), addressed byte by byte so its byte
+   field at +0x2C that getTMHParamValueField returns), addressed byte by byte so its byte
    order can be flipped. */
 struct ValueWordBytes { unsigned char b[4]; };
 
 /* ShadowColorTMH's byte-swap method: reverse the byte order of each of the
    four words of the source parameter block's raw value field at +0x2C. */
 void shadowColorByteSwap(void *self, int source) {
-    extern int *fn_801F1CE8(int);
-    struct ValueWordBytes *words = (struct ValueWordBytes *)fn_801F1CE8(source);
+    extern int *getTMHParamValueField(int);
+    struct ValueWordBytes *words = (struct ValueWordBytes *)getTMHParamValueField(source);
     unsigned char tmp;
     tmp = words[0].b[0]; words[0].b[0] = words[0].b[3]; words[0].b[3] = tmp;
     tmp = words[0].b[1]; words[0].b[1] = words[0].b[2]; words[0].b[2] = tmp;
@@ -1360,8 +1360,8 @@ int fn_801F394C(int object, int deleteFlag) {
 
 void sunIntensityByteSwap(void *self, int params) {
     /* Byte-swap four 4-byte words at offset 0x2C of the given object. */
-    extern int *fn_801F1CE8(int);
-    unsigned char *data = (unsigned char *)fn_801F1CE8(params);
+    extern int *getTMHParamValueField(int);
+    unsigned char *data = (unsigned char *)getTMHParamValueField(params);
     unsigned char tmp;
     tmp = data[0]; data[0] = data[3]; data[3] = tmp;
     tmp = data[1]; data[1] = data[2]; data[2] = tmp;
@@ -1374,10 +1374,10 @@ void sunIntensityByteSwap(void *self, int params) {
 }
 
 void loadSunFlareIntensity(void *arg0, int arg1) {
-    extern int *fn_801F1CE8(int);
+    extern int *getTMHParamValueField(int);
     unsigned char byte;
     float value;
-    byte = (unsigned char)*fn_801F1CE8(arg1);
+    byte = (unsigned char)*getTMHParamValueField(arg1);
     value = (float)byte;
     *(unsigned char *)((char *)arg0 + 4) = 1;
     *(float *)((char *)arg0 + 8) = value / 255.0f;
@@ -1410,7 +1410,7 @@ int fn_801F3AC0(int object, int deleteFlag) {
 void fn_801F3B00(void *self, int source) {
     /* FogColorTMH's load method: take the colour word out of the source
      * parameter block's raw 16-byte value field (the one at +0x2C that
-     * fn_801F1CE8 points at), keep it as this parameter's colour and mark the
+     * getTMHParamValueField points at), keep it as this parameter's colour and mark the
      * value as loaded, so fn_801F3BE4 will hand it to the fog colour setter
      * instead of the default. */
     struct FogColorTmh {
@@ -1419,15 +1419,15 @@ void fn_801F3B00(void *self, int source) {
         int color;            /* 0x08 */
     } *fog = (struct FogColorTmh *)self;
 
-    fog->color = *fn_801F1CE8(source);
+    fog->color = *getTMHParamValueField(source);
     fog->loaded = 1;
 }
 
 /* FogColorTMH's byte-swap method: reverse the byte order of each of the four
    32-bit words of the source parameter block's raw value field at +0x2C. */
 void fogColorByteSwap(void *self, int source) {
-    extern int *fn_801F1CE8(int);
-    unsigned char *bytes = (unsigned char *)fn_801F1CE8(source);
+    extern int *getTMHParamValueField(int);
+    unsigned char *bytes = (unsigned char *)getTMHParamValueField(source);
     unsigned char temp;
     temp = bytes[0]; bytes[0] = bytes[3]; bytes[3] = temp;
     temp = bytes[1]; bytes[1] = bytes[2]; bytes[2] = temp;
