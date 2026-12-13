@@ -13,7 +13,7 @@ extern const char lbl_803493D8[];
 extern int fn_802C9C8C(void *);
 extern void fn_802C7ADC(int);
 extern void *getSceneState(void);
-extern void fn_802979A4(void);
+extern void notifySceneListeners(void);
 extern void drawShadowVolumeRecords(void);
 extern void DrawList_EndAlphaOverlay(void);
 extern void Abend_Log(void *, ...);
@@ -78,7 +78,7 @@ void drawShadowVolumes(void) {
     if (fn_802C9C8C(shadowVolumeHandle)) {
         fn_802C7ADC((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         drawShadowVolumeRecords();
-        fn_802979A4();
+        notifySceneListeners();
         DrawList_EndAlphaOverlay();
     } else if (shadowVolumeFailLogged == 0) {
         shadowVolumeFailLogged = 1;
@@ -129,7 +129,7 @@ void fn_80297998(void) {
 
 #pragma cplusplus on
 /* Calls virtual method 5 on each registered object in the listener list. */
-extern "C" void fn_802979A4(void) {
+extern "C" void notifySceneListeners(void) {
     class Dummy_802979A4 {
     public:
         virtual void m0();
