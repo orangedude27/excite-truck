@@ -2498,9 +2498,9 @@ typedef struct InitTail {
     u8 b19c;
 } InitTail;
 #pragma scheduling off
-/* Reset the tail of an object: forward its +0x20 handle through fn_80255904,
- * clear flag bytes at +0x28/+0x48/+0x88/+0x108 and +0x19C, set +0x190 to -1,
- * initialize +0x194/+0x198 to 0.0/20.0, and hide UI group 0x1F. */
+/* Reset the menu screen state: release the model holder at +0x20, clear the flag
+ * bytes at +0x28/+0x48/+0x88/+0x108/+0x19C, set the selection word at +0x190 to
+ * -1, the pair at +0x194/+0x198 to 0.0/20.0, and hide UI group 0x1F. */
 void resetMenuScreenState(void *__restrict object) {
 #pragma scheduling on
     float zeroValue;
