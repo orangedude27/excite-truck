@@ -1273,7 +1273,7 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
 #pragma ppc_psq_save reset
 extern char lbl_8034705C[];
 /* Log a debug sample: parameter value and the 2D point evaluated on the curve at that parameter. */
-void fn_8027264C(int label, void *curve, float param) {
+void debugPrintPathSample(int label, void *curve, float param) {
     float point;
     ((void (*)(void *, void *, float))samplePathPosition)(curve, &point, param);
     DBPrintf_80270B00(lbl_8034705C, label, param, point, *(float *)((char *)&point + 4));
@@ -1507,11 +1507,11 @@ __repair_addr = (char *)((char *)slot->def + 0xC);
     }
 
     DBPrintf_80270B00(base + 0x634, center.x, center.y);
-    fn_8027264C((int)(base + 0x65C), arg1, slot->vals[0]);
-    fn_8027264C((int)(base + 0x668), arg1, slot->vals[1]);
+    debugPrintPathSample((int)(base + 0x65C), arg1, slot->vals[0]);
+    debugPrintPathSample((int)(base + 0x668), arg1, slot->vals[1]);
     if (slot->hasFour != 0) {
-        fn_8027264C((int)(base + 0x674), arg1, slot->vals[2]);
-        fn_8027264C((int)(base + 0x684), arg1, slot->vals[3]);
+        debugPrintPathSample((int)(base + 0x674), arg1, slot->vals[2]);
+        debugPrintPathSample((int)(base + 0x684), arg1, slot->vals[3]);
     }
 }
 
