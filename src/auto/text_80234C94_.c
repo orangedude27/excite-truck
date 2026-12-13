@@ -656,18 +656,19 @@ extern unsigned short lbl_802FA014[];
     DrawList_RestoreNormalMode();
 }
 #pragma pop
+/* Return the width of the picture at index in an art set, or 0.0f when the set or
+ * the picture is missing (logged). */
 float getPictureWidth(int resourceSet, int index) {
-    /* Return the float value at +0x14 for the looked-up node, or 0.0f if missing. */
-    void *node;
+    ArtPicture *picture;
 
     if (resourceSet == 0)
         return s_zeroFloat;
-    node = getArtPicture((void *)resourceSet, index);
-    if (node == 0) {
+    picture = (ArtPicture *)getArtPicture((ArtSet *)(void *)resourceSet, index);
+    if (picture == 0) {
         Abend_Log(STR_ART_WIDTH_MISSING, resourceSet, index);
         return s_zeroFloat;
     }
-    return *(float *)((char *)node + 0x14);
+    return picture->width;
 }
 #pragma dont_inline reset
 extern const char lbl_80340878[];
