@@ -30,7 +30,7 @@ typedef struct { void *pad[8]; int (*m20)(void *, int); void *pad2[3]; void (*m3
  typedef struct { Fn80176040VT *vt; } Fn80176040Obj;
     typedef struct { Mat3f m; Vec3f pos; Vec3f v; int zero; short mark; } Fn8017431CFrame2;
    /* One entry of the effect table built by fn_8017353C: a count, a name in
-      lbl_80330F48 and an owner pointer into the object. */
+      sSubtaskMgrStrings and an owner pointer into the object. */
    typedef struct { int n; char *a; char *b; } Ent_8017353C;
 extern float PSQUATMultiply(void *, void *);
 
@@ -516,9 +516,9 @@ float fn_801725C8(float arg0) {
 /* Allocate and initialize a 0x12C-byte object with vtable, runtime value, and owner pointer. */
 void *createCarRecordSubtask(void *owner) {
     extern void *operatorNew(unsigned int, void *);
-    extern char lbl_80330F48[];
+    extern char sSubtaskMgrStrings[];
     extern char lbl_80330FE8[];
-    void *object = operatorNew(0x12C, lbl_80330F48);
+    void *object = operatorNew(0x12C, sSubtaskMgrStrings);
     if (object != 0) {
         *(void **)object = lbl_80330FE8;
         *(int *)((char *)object + 0x124) = getRealCarRecordCount();
@@ -815,11 +815,11 @@ void *createCrushMaster(void) {
     extern int RegisterTextureByName(void *, int);
     extern void Abend_Log(void *, ...);
     extern void *memset(void *, int, unsigned long);
-    extern char lbl_80330F48[];
+    extern char sSubtaskMgrStrings[];
     extern char lbl_80331018[];
     extern float lbl_80561A44, lbl_80561A80, lbl_80561A90, lbl_8055E3A8;
     extern int gBoundSetContainer;
-    char *strings = lbl_80330F48;
+    char *strings = sSubtaskMgrStrings;
     unsigned int zero = 0;
     void *master = operatorNew(0x2BC, strings + 0x2C);
     if (master != 0) {
@@ -1046,9 +1046,9 @@ void fn_8017353C(void *arg0)
     const char *name;
     void *ptr;
   };
-  extern char lbl_80330F48[];
+  extern char sSubtaskMgrStrings[];
   struct Obj *obj = (struct Obj *)arg0;
-  char *const base = lbl_80330F48;
+  char *const base = sSubtaskMgrStrings;
   union
   {
     struct ParamEntry table[16];
@@ -1213,14 +1213,14 @@ int fn_80173A84(void *arg0) {
 extern "C" void fn_80173ACC(void *arg0) {
     /* candidate: rebuilt via getRegisteredObject/updateCrushRoundResults */
     extern float lbl_8043038C[];
-    extern char lbl_80330F48[];
+    extern char sSubtaskMgrStrings[];
     extern unsigned char lbl_8055A2A4;
     extern float lbl_80561A44, lbl_80561AB8, lbl_80561ABC, sCurrentGameTime;
     extern float s_floatEpsilon[];
     struct Dummy { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual int f7(); };
     int i, n;
     char *e;
-    char *base = lbl_80330F48;
+    char *base = sSubtaskMgrStrings;
     const float one = sCurrentGameTime;
     float big, zero;
     float x;
@@ -1779,7 +1779,7 @@ void fn_80174918(void *arg0, int arg1)
   extern float getTimerFraction(void *);
   extern void notifyScoreOverlayUpdate(int, int);
   extern float getGameTimeSeconds();
-  extern char lbl_80330F48[];
+  extern char sSubtaskMgrStrings[];
   extern float lbl_8043038C[];
   extern int lbl_8055A2A0;
   extern const char lbl_8055A2EC[];
@@ -1792,7 +1792,7 @@ void fn_80174918(void *arg0, int arg1)
   extern float fltNegOne;
   extern float lbl_80561A3C;
   extern float lbl_80561ADC;
-  char * const base = lbl_80330F48;
+  char * const base = sSubtaskMgrStrings;
   int idx = GetPlayerCarIndex(arg1);
   int flag = 1;
   int k;
@@ -2144,7 +2144,7 @@ extern "C" void fn_80175228(void *obj) {
 
 #pragma cplusplus reset
 extern float lbl_80561A44, fltNegOne, lbl_80561A54, lbl_80561AB8, lbl_80561ADC, lbl_80561AE0, lbl_80561AE4, lbl_80561AE8;
-extern char lbl_80330F48[];
+extern char sSubtaskMgrStrings[];
 __declspec(section ".sdata") extern char lbl_8055A2E4[];
 extern void *getGameStateSub(void);
 extern int isChallengeTaskActive(void), getStatTableValue(void), GetPlayerCarIndex(int);
@@ -2175,7 +2175,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
  struct TextRect { int a; float b; int c,d; float e; int f,g,h; };
  struct SceneManager { virtual void *unused(); virtual void *get(const char *); };
  struct Frame { TextRect rect2; char text2[24]; TextRect rect1; char text1[20]; } frame;
- const char *labels = lbl_80330F48;
+ const char *labels = sSubtaskMgrStrings;
  struct SceneManager *manager; void *line1, *line2;
  float window1, startFade1, time, endFade1, window2, startFade2, endFade2, fade, ease, seconds;
  time = *(float *)((char *)getGameStateSub()+0x10);
@@ -2752,7 +2752,7 @@ extern void *operatorNew(unsigned int, void *);
 extern void *createAnimList(void *, int);
 extern void *memset(void *, int, unsigned long);
 extern void Abend_Log(void *, ...);
-extern char lbl_80330F48[];
+extern char sSubtaskMgrStrings[];
 __declspec(section ".sdata") extern char lbl_8055A2B0[], lbl_8055A2B8[], lbl_8055A2C0[];
 extern float lbl_8043038C[];
 extern float lbl_80561A94, lbl_80561A98, lbl_80561A9C, lbl_80561AA0;
@@ -2766,7 +2766,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
    the radar pair overrides, make the round's DSA player and reset the round. */
 /* Initialize a freshly allocated crushmaster from the config file: set up per-car radar records, load crush tuning values and radar overrides, then create the round's DSA player and reset the round. */ extern "C" void initCrushMaster(unsigned char *crush) {
     struct { const char *p; } labelsBox;
-    labelsBox.p = lbl_80330F48;
+    labelsBox.p = sSubtaskMgrStrings;
     const char *&labels = labelsBox.p;
     char key[0x20];
     register float initialTime;
