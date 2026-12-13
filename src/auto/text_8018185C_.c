@@ -3611,7 +3611,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
 /* Build an identity 3x4 transform (identity rotation, zero translation) and,
  * if the object has a debug-draw handle at +0x26C4, draw its wireframe through
  * that transform with drawMeshWireframe. */
-void drawTexturePatternWireframe(void *object) {
+/* Build an identity 3x4 transform and, if the object's texture-pattern handle at +0x26C4 is set, draw its wireframe with drawMeshWireframe. */ void drawTexturePatternWireframe(void *object) {
     f32 matrixData[12];
     f32 *matrix = matrixData;
     int debugHandle;
