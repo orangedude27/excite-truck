@@ -504,7 +504,7 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
     status->substickX -= 0x80;
     status->substickY -= 0x80;
 
-    if (((u32)(((u32*)(lbl_8038F080 + 0x30))[chan] & 0xffff0000)) == 0x09000000u &&
+    if ((Type[chan] & 0xffff0000u) == 0x09000000u &&
         ((status->button & 0x80) ^ 0x80) != 0) {
         sStickZeroedMask |= 0x80000000 >> chan;
         status->stickX = 0;
@@ -517,37 +517,35 @@ void fn_80056D5C(s32 chan, PADStatus* status, u32 data[2]) {
     sStickZeroedMask &= ~(0x80000000 >> chan);
 
     {
-        s32 off = chan * 12;
-        u8* base = lbl_8038F080 + off;
-        PADStatus* prev = (PADStatus*)(lbl_8038F080 + 0x50);
+        PADStatus* origin = &Origin[chan];
         u8 org;
         u8 v;
 
-        status->stickX = ClampS8(status->stickX, base[2]);
-        status->stickY = ClampS8(status->stickY, base[3]);
-        status->substickX = ClampS8(status->substickX, base[4]);
-        status->substickY = ClampS8(status->substickY, base[5]);
+        status->stickX = ClampS8(status->stickX, origin->stickX);
+        status->stickY = ClampS8(status->stickY, origin->stickY);
+        status->substickX = ClampS8(status->substickX, origin->substickX);
+        status->substickY = ClampS8(status->substickY, origin->substickY);
 
-        org = base[6];
+        org = origin->triggerLeft;
         v = status->triggerLeft;
         if (v < org) v = org;
         status->triggerLeft = v - org;
 
-        org = base[7];
+        org = origin->triggerRight;
         v = status->triggerRight;
         if (v < org) v = org;
         status->triggerRight = v - org;
 
-        if (sqabs((s32)status->stickX * status->stickX - (s32)prev[chan].stickX * prev[chan].stickX) >= 9 ||
-            sqabs((s32)status->stickY * status->stickY - (s32)prev[chan].stickY * prev[chan].stickY) >= 9 ||
-            sqabs((s32)status->substickX * status->substickX - (s32)prev[chan].substickX * prev[chan].substickX) >= 9 ||
-            sqabs((s32)status->substickY * status->substickY - (s32)prev[chan].substickY * prev[chan].substickY) >= 9 ||
-            sqabs(status->triggerLeft * status->triggerLeft - prev[chan].triggerLeft * prev[chan].triggerLeft) >= 9 ||
-            sqabs(status->triggerRight * status->triggerRight - prev[chan].triggerRight * prev[chan].triggerRight) >= 9 ||
-            status->button != prev[chan].button) {
+        if (sqabs((s32)status->stickX * status->stickX - (s32)Prev[chan].stickX * Prev[chan].stickX) >= 9 ||
+            sqabs((s32)status->stickY * status->stickY - (s32)Prev[chan].stickY * Prev[chan].stickY) >= 9 ||
+            sqabs((s32)status->substickX * status->substickX - (s32)Prev[chan].substickX * Prev[chan].substickX) >= 9 ||
+            sqabs((s32)status->substickY * status->substickY - (s32)Prev[chan].substickY * Prev[chan].substickY) >= 9 ||
+            sqabs(status->triggerLeft * status->triggerLeft - Prev[chan].triggerLeft * Prev[chan].triggerLeft) >= 9 ||
+            sqabs(status->triggerRight * status->triggerRight - Prev[chan].triggerRight * Prev[chan].triggerRight) >= 9 ||
+            status->button != Prev[chan].button) {
             fn_8005B01C();
         }
-        memcpy(&prev[chan], status, 0xc);
+        memcpy(&Prev[chan], status, 0xc);
     }
 }
 #pragma optimization_level 3
