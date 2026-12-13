@@ -65,7 +65,7 @@ void fn_800123EC(float arg0) {
 #pragma push
 #pragma scheduling on
 /* Reset the progress/update state block (sProgressMessage) to defaults and mark it active. */
-void ResetProgressMessageBlock(void) {
+/* Reset the progress/update message block (sProgressMessage) to defaults: clear its bytes, zero the two progress floats, and mark it dirty. */ void ResetProgressMessageBlock(void) {
     register char *progressState = sProgressMessage;
     register int zero = 0;
     progressState[0] = zero;
