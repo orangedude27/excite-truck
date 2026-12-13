@@ -215,7 +215,7 @@ extern float lbl_80565130;
 extern float lbl_80565134;
 #pragma dont_inline volumeToSample
 /* Convert a normalized value to an unsigned 16-bit sample value by scaling to 32768, rounding to nearest, and clamping to [0, 0x8000]. */
-unsigned short volumeToSample(float value) {
+/* Convert a normalized volume/amplitude to a 16-bit sample value by scaling to 32768, rounding to nearest, and clamping to [0, 0x8000]. */ unsigned short volumeToSample(float value) {
     float scaledValue = 32768.0f * value;
     float roundedValue;
     int truncatedValue;
