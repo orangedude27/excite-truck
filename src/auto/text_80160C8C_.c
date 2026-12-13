@@ -939,7 +939,7 @@ extern s32 sTutorialLevelValue;
     #undef ACTIVE_FLAG
 }
 #pragma cplusplus on
-extern "C" void fn_80161A18(void) {
+extern "C" void advanceContestSubTask(void) {
     /* Advance the active challenge sub-task (the level-select menu or a
      * StuntChallenge tutorial screen held in sCurrentContestEntry) one step via virtual
      * slot 0x1C; does nothing when no sub-task is active. */

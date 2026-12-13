@@ -296,7 +296,7 @@ void fn_801B8418(void) {
 
 #pragma cplusplus on
 extern "C" void updateArenaEventMode(void) {
-    extern void fn_80161A18(void);
+    extern void advanceContestSubTask(void);
     extern float modeTimer;
     extern float zeroF32;
     extern float lbl_80562748;
@@ -313,7 +313,7 @@ extern "C" void updateArenaEventMode(void) {
 
     /* Run the global object's per-frame update, then advance or reset its timer. */
     ((Dummy *)gArenaMaster)->d1();
-    fn_80161A18();
+    advanceContestSubTask();
     if (((Dummy *)gArenaMaster)->d7() != 0)
         modeTimer += lbl_80562748;
     else
