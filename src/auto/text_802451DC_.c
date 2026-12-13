@@ -493,7 +493,7 @@ extern int fn_8012C33C(void *, void *);
 extern int playUiSound(int);
 extern char lbl_8034308C[];
 #pragma cplusplus on
-extern "C" void fn_80245CC8(void *object) {
+extern "C" void initDialogLayout(void *object) {
     /* Initialize dialog/layout state: mark active, test/load mc_dialog.lyt, invoke subobject slot 0 if missing, then mark ready. */
     unsigned char layoutLoaded;
     struct Dummy {
