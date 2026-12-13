@@ -10688,18 +10688,18 @@ extern "C" void *destroySpinningModelView(void *self, s32 deletingFlag) {
 
 extern "C" s32 fn_8012C33C(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
-extern "C" void modelViewReload(void *arg0, void *arg1) {
+/* Release the model-view's mrModel handle, then reload it from a resource path when that resource exists. */ extern "C" void modelViewReload(void *view, void *path) {
 #define MrModel_ReleaseHandle MRModel_ReleaseModel
 #define MrModel_LoadHandle mrModelCreateFromPath
 #define Resource_Exists fn_8012C33C
     /* Reload the model-view's mrModel handle from a resource path when the resource exists. */
-    s32 modelHandle = *(s32 *)((u8 *)arg0 + 4);
+    s32 modelHandle = *(s32 *)((u8 *)view + 4);
     if (modelHandle != -1) {
         MrModel_ReleaseHandle(modelHandle);
-        *(s32 *)((u8 *)arg0 + 4) = -1;
+        *(s32 *)((u8 *)view + 4) = -1;
     }
-    if (Resource_Exists(arg1) != 0) {
-        *(s32 *)((u8 *)arg0 + 4) = MrModel_LoadHandle(arg1, 0, 0);
+    if (Resource_Exists(path) != 0) {
+        *(s32 *)((u8 *)view + 4) = MrModel_LoadHandle(path, 0, 0);
     }
 #undef MrModel_ReleaseHandle
 #undef MrModel_LoadHandle
