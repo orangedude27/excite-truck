@@ -2613,15 +2613,15 @@ extern "C" int fn_8029BD14(int object) {
     return object;
 }
 #pragma scheduling reset
-extern "C" void* destroyTorchFireMan(void* object, int deletingFlag) {
+/* Destructor for the TorchFireMan object: unregister its event handler, destroy its owned effect, and free the object when deleteSelf is set. */ extern "C" void* destroyTorchFireMan(void* torchFireMan, int deleteSelf) {
     /* Destructor-like cleanup: unregister callback torchFireManEventHandler, destroy the owned
        child object at offset 0, and optionally free this object. */
-    if (object != 0) {
+    if (torchFireMan != 0) {
         EventUnInstallHandler((void*)torchFireManEventHandler);
-        destroyEffect(*(void**)object);
-        if (deletingFlag > 0) fn_80128668(object);
+        destroyEffect(*(void**)torchFireMan);
+        if (deleteSelf > 0) fn_80128668(torchFireMan);
     }
-    return object;
+    return torchFireMan;
 }
 
 extern "C" void createTorchFireEffect(void *);
