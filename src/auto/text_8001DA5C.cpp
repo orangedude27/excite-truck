@@ -131,10 +131,10 @@ extern "C" f32 getGameElapsedSeconds(void) {
 }
 
 #pragma dont_inline on
-extern "C" f32 getTimerFraction(void *arg0) {
-    f32 value = (getGameElapsedSeconds() - *(f32 *)((u8 *)arg0 + 4)) / *(f32 *)arg0;
+/* Normalized progress: (elapsed seconds - timer.start) / timer.duration, clamped to [0, 1]. */ extern "C" f32 getTimerFraction(void *timer) {
+    f32 rawProgress = (getGameElapsedSeconds() - *(f32 *)((u8 *)timer + 4)) / *(f32 *)timer;
     f32 result = lbl_80560470;
-    result = result < value ? result : value;
+    result = result < rawProgress ? result : rawProgress;
     result = result > lbl_80560474 ? result : lbl_80560474;
     return result;
 }
