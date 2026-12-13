@@ -44,7 +44,6 @@ void setViewScaleRange(float, float, float);
 #define InitSomeStateB fn_802C83CC
 #define SetDrawColor setModelColor
 #define SetViewFloats setViewScaleRange
-#define gZeroFloat lbl_80564ED8
 #define gOneFloat lbl_80564EDC
 #define SetViewEnable setViewRangeEnabled
 #define FinalizeSceneInit initAnimBufferPool
@@ -56,7 +55,7 @@ void setViewScaleRange(float, float, float);
     InitSomeStateA();
     InitSomeStateB();
     SetDrawColor(0xFF00FF00);
-    SetViewFloats(gZeroFloat, gOneFloat, gZeroFloat);
+    SetViewFloats(lbl_80564ED8, gOneFloat, lbl_80564ED8);
     SetViewEnable(1);
     FinalizeSceneInit();
 #undef MenuVideoSelectMode
@@ -68,7 +67,6 @@ void setViewScaleRange(float, float, float);
 #undef InitSomeStateB
 #undef SetDrawColor
 #undef SetViewFloats
-#undef gZeroFloat
 #undef gOneFloat
 #undef SetViewEnable
 #undef FinalizeSceneInit
