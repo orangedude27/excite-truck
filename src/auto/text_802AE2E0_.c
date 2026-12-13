@@ -102,21 +102,15 @@ extern u8 valueFileListInitialized;
 extern u8 valueFileListResetFlag;
 extern void initValueFileObjectList(void);
 #pragma scheduling invalid_target
-/* Return the entry at the given index from the global object list, initializing the list on first use. */
+/* Return the tracked value-file object at the given index, initializing the global list on first use. */
 s32 getSceneObjectByIndex(s32 index) {
-#define objectListInitialized valueFileListInitialized
-#define objectList valueFileObjectList
-#define InitObjectList initValueFileObjectList
-    if ((s32)objectListInitialized == 0)
-        InitObjectList();
+    if ((s32)valueFileListInitialized == 0)
+        initValueFileObjectList();
     if (index >= 0) {
-        s32 count = objectList[1];
+        s32 count = valueFileObjectList[1];
         if (index < count)
-            return ((s32 *)objectList[0])[index];
+            return ((s32 *)valueFileObjectList[0])[index];
     }
     return 0;
-#undef objectListInitialized
-#undef objectList
-#undef InitObjectList
 }
 #pragma scheduling on
