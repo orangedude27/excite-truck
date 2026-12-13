@@ -37,7 +37,7 @@ typedef struct EffectEventParams {
     short unk_0x18;
     int unk_0x1C;
 } EffectEventParams;
-extern void fn_802A0794(void *);
+extern void dispatchEffectRecord(void *);
 extern void fn_802A042C(void *, EffectEventParams *);
 extern void emitEffectParticles(void *, EffectEventParams *);
 extern void spawnEffectObject(void *, EffectEventParams *);
@@ -188,7 +188,7 @@ void fn_8029F124(void) {
 #define gEffectAllocator gEmitterRecordAllocator
 
 #pragma use_lmw_stmw off
-/* Per-frame update of each 0x34-byte effect record: derive its velocity from the attached object's movement plus a base velocity and snap the record's position onto that object, then dispatch a spawn (fn_802A0794) for flagged records while physics is off. Warns at most once every five frames when particle adds are disabled. */ void updateEffectRecords(void) {
+/* Per-frame update of each 0x34-byte effect record: derive its velocity from the attached object's movement plus a base velocity and snap the record's position onto that object, then dispatch a spawn (dispatchEffectRecord) for flagged records while physics is off. Warns at most once every five frames when particle adds are disabled. */ void updateEffectRecords(void) {
     /* Refreshes each effect's velocity from its attached object and advances its position,
        then dispatches spawn requests for flagged effects when particle adds are enabled. */
     unsigned char *effect;
@@ -234,7 +234,7 @@ void fn_8029F124(void) {
             *(float *)(effect + EFFECT_VEL_Z) = *(float *)(effect + EFFECT_BASE_Z);
         }
         if (effect[EFFECT_SPAWN_FLAG] != 0 && isPhysicsReady() == 0) {
-            fn_802A0794(effect);
+            dispatchEffectRecord(effect);
         }
     }
 }
@@ -1086,7 +1086,7 @@ int handleEffectEvent(EffectEventParams *request) {
 
 #pragma push
 #pragma use_lmw_stmw off
-/* For each registered 0x34-byte entry whose id matches arg0[0], dispatch fn_802A0794 on it. */
+/* For each registered 0x34-byte entry whose id matches arg0[0], dispatch dispatchEffectRecord on it. */
 int triggerEmittersById(int *requestId, int unused) {
     int offset;
     int index;
@@ -1098,7 +1098,7 @@ loop:
         int *base = (int *)gEmitterRecordAllocator[0];
         unsigned char *entry = (unsigned char *)base + offset;
         if (*(int *)entry == *requestId)
-            fn_802A0794(entry);
+            dispatchEffectRecord(entry);
     }
     offset += 0x34;
     index++;
@@ -1112,7 +1112,7 @@ check:
 #pragma push
 #pragma inline off
 /* Dispatch an effect request: read its id and parameters, look up the effect record, run its base update plus any enabled handlers, and log a warning if the id is unknown. */
-void fn_802A0794(void *request) {
+void dispatchEffectRecord(void *request) {
     EffectEventParams params;
     unsigned char *pEffect;
     params.unk_0x18 = *(short *)((char *)request + 0x2C);
