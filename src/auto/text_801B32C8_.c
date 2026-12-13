@@ -65,7 +65,7 @@ typedef struct Cp38_801B34DC { f64 d0; s32 w0; f64 d1; s32 w1; f64 d2; s32 w2; f
 #pragma pack(pop)
 extern void* fn_801B3338(void*);
 extern s32 fn_801B32C8(void*, s32);
-extern s32 fn_801B3DC0(void*, u32, u32);
+extern s32 isSoundSlotRecentlyPlayed(void*, u32, u32);
 extern void fn_801B3E24(void *, void *, void *, s32, s32, f32);
 
 typedef struct SoundPoolEntry { s32 a; s32 group; f32 c; } SoundPoolEntry;
@@ -474,7 +474,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     sc.y = a.y;
     sc.z = a.z;
   }
-  if ((fn_801B3DC0((void *) lbl_8055E6C0, (u32) arg0, (u32) arg1) == 0) && ((((u32) (PSVECDotProduct(&sc, &sc) > lbl_8056263C)) & 1U) != 0))
+  if ((isSoundSlotRecentlyPlayed((void *) lbl_8055E6C0, (u32) arg0, (u32) arg1) == 0) && ((((u32) (PSVECDotProduct(&sc, &sc) > lbl_8056263C)) & 1U) != 0))
   {
     f32 mag = PSVECMag(&sc);
     f32 limit = lbl_80562640;
@@ -595,7 +595,7 @@ void fn_801B3DBC(void* collisionManager) {
    half a second (lbl_80562630) ago, sCurrentGameTime being the running game time.
    The impact handler uses this to keep one collision from retriggering its
    sound every frame. */
-s32 fn_801B3DC0(void* owner, u32 object, u32 key) {
+s32 isSoundSlotRecentlyPlayed(void* owner, u32 object, u32 key) {
     SoundSlot801B3DC0* slot = (SoundSlot801B3DC0*)((u8*)owner + 0x2FC);
     s32 found = 0;
     s32 i = 0;
