@@ -155,7 +155,7 @@ extern "C" void localizeDecimalSeparator(char *);
 
 #pragma push
 #pragma small_data off
-extern "C" char lbl_8033DC4C[];
+extern "C" char sTabBoxArtName[];
 extern "C" char lbl_8033DC58[];
 extern "C" void *gTabItemBoxVtable[];
 #pragma pop
@@ -9077,7 +9077,7 @@ extern "C" void *constructTabItemBox(void *object) {
     constructUiWidgetFromLayout();
     vtable = gTabItemBoxVtable;
     *(void **)object = vtable;
-    result = ((s32 (*)(void *, void *))ArtSetGet)(lbl_8033DC4C, gTabItemBoxVtable);
+    result = ((s32 (*)(void *, void *))ArtSetGet)(sTabBoxArtName, gTabItemBoxVtable);
     *(s32 *)((u8 *)object + 0x244) = result;
     if (result == 0)
         Abend_Log(lbl_8033DC58);
@@ -9281,7 +9281,7 @@ extern "C" void drawTabItemSlider(void *arg0)
 #pragma pop
 #pragma push
 #pragma small_data off
-extern "C" char lbl_8033DC4C[];
+extern "C" char sTabBoxArtName[];
 extern "C" char lbl_8033DC58[];
 extern "C" void *gTabItemBoxVtable[];
 #pragma pop
