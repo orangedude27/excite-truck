@@ -923,16 +923,16 @@ void fn_801290CC(void *arena, void *block) {
 #undef ALLOC_BLOCK_FREE_TAG
 }
 
-s32 allocLiteArenaBlockFromTop(void *region, s32 size) {
+/* Reserve a 64-byte-aligned block from the top (end) of a lite arena and return its address, or 0 when the arena's cursor leaves less than `size` bytes of room. */ s32 allocLiteArenaBlockFromTop(void *region, s32 size) {
     /* Return an aligned address from the end of the region, or 0 if there is no room. */
     s32 alignedSize = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
-    s32 end = *(s32 *)((u8 *)region + 0xC);
-    s32 result;
-    if (*(s32 *)((u8 *)region + 8) < end - alignedSize)
-        result = *(s32 *)((u8 *)region + 4) + end - alignedSize;
+    s32 regionSize = *(s32 *)((u8 *)region + 0xC);
+    s32 block;
+    if (*(s32 *)((u8 *)region + 8) < regionSize - alignedSize)
+        block = *(s32 *)((u8 *)region + 4) + regionSize - alignedSize;
     else
-        result = 0;
-    return result;
+        block = 0;
+    return block;
 }
 
 extern char lbl_8032A498[];
