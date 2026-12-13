@@ -787,7 +787,7 @@ check:
 #undef gCurrentMenuIndex
 }
 #pragma scheduling on
-s32 updateMultiplayerMenuItem(void) {
+/* Disable window group 4 when both controllers are ready and a menu is selected (currentMenuIndex > 0); otherwise enable it. */ s32 updateMultiplayerMenuItem(void) {
     /* Enable menu item 4 when multiplayer is allowed and a menu is selected; otherwise disable it. */
     register s32 hasMultiplayerMenu = 0;
     UnkFunc setItemState;
