@@ -709,7 +709,7 @@ s32 fn_8015F7A0(s32 arg0, void *arg1, void *arg2)
   return (s32) ((-scale) + (clamp * (scale - (-scale))));
 }
 #pragma pop
-extern f32 lbl_8055E2A4;
+extern f32 sSpectrumBinScale;
 extern f32 lbl_805617DC;
 extern f32 lbl_80561808;
 s32 fn_8015F848(f32 *arg0, f32 farg0)
@@ -730,7 +730,7 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
   var_r5 = arg0;
   var_r8 = -1;
   var_r9 = 0;
-  threshold = lbl_8055E2A4;
+  threshold = sSpectrumBinScale;
   multiplier = lbl_805617DC;
   spacing = lbl_80561808;
   do
@@ -1045,13 +1045,13 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                 t27 = findPrevHitAbove(table, t31, lim);
                 if ((t26 >= 0) && ((t27 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) < t29)))) {
                     fv = (f32)t26;
-                    fv = lbl_8055E2A4 * fv;
+                    fv = sSpectrumBinScale * fv;
                     fn_8016025C(sp18, &table, lbl_80561820 + (fv - lbl_80561800 * lbl_805617DC), table[t26 - 1].x, fv, fv);
                     ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561820, lbl_805617D4);
                     ret = 1;
                 } else if ((t27 >= 0) && ((t26 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) > t29)))) {
                     fv = (f32)t27;
-                    fv = lbl_8055E2A4 * fv;
+                    fv = sSpectrumBinScale * fv;
                     fn_8016025C(sp18, &table, (fv - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t27 + 1].x, fv, fv);
                     ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561824, lbl_805617D4);
                     ret = 1;
@@ -1068,7 +1068,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                         if (*fp < lim) {
                             t3 = t31 + j;
                             fv = (f32)(t3 - 1);
-                            f1 = lbl_8055E2A4 * fv;
+                            f1 = sSpectrumBinScale * fv;
                             fn_8016025C(sp18, &table, (f1 - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t3].x, f1, fv);
                             ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561824, lbl_805617D4);
                             ret = 1;
@@ -1076,8 +1076,8 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                             t3 = t31 - j;
                             if (table[t3].x < lim) {
                                 fv = (f32)(t3 + 1);
-                                f1 = lbl_8055E2A4 * fv;
-                                fn_8016025C(sp18, &table, lbl_80561820 + (f1 - lbl_80561800 * lbl_805617DC), f1, lbl_8055E2A4, fv);
+                                f1 = sSpectrumBinScale * fv;
+                                fn_8016025C(sp18, &table, lbl_80561820 + (f1 - lbl_80561800 * lbl_805617DC), f1, sSpectrumBinScale, fv);
                                 ((void (*)(void *, f32, f32))fn_8016025C)(sp20, lbl_80561820, lbl_805617D4);
                                 ret = 1;
                             } else {
@@ -1181,7 +1181,7 @@ s32 fn_801602CC(void *header) {
 
 extern float fn_80160588(void *, void *, void *);
 extern float fn_801605C8(void *, void *, void *);
-extern float lbl_8055E2A4, lbl_805617D4, lbl_805617DC, lbl_805617E8, lbl_80561800, lbl_80561828;
+extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, lbl_80561800, lbl_80561828;
 #pragma push
 #pragma processor 750
 #pragma opt_common_subs off
@@ -1231,7 +1231,7 @@ float __repair_t_1;
             __repair_t_1 = (__repair_t_1 > lbl_805617E8) ? (__repair_t_1) : (lbl_805617E8);
             __repair_t_1 = (__repair_t_1 < lbl_805617D4) ? (__repair_t_1) : (lbl_805617D4);
             first = (int) (lbl_805617D4 + (__repair_t_1 * lbl_80561828));
-            t = ((lbl_8055E2A4 + (pos + (*((float *) new_var2)))) - ((-lbl_80561800) * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - ((-lbl_80561800) * lbl_805617DC));
+            t = ((sSpectrumBinScale + (pos + (*((float *) new_var2)))) - ((-lbl_80561800) * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - ((-lbl_80561800) * lbl_805617DC));
             new_var = lbl_805617E8;
             t = (new_var < t) ? (t) : (lbl_805617E8);
             t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
@@ -1240,7 +1240,7 @@ float __repair_t_1;
 
           case 2:
             first = 0;
-            t = ((pos + lbl_8055E2A4) - low) / (high - low);
+            t = ((pos + sSpectrumBinScale) - low) / (high - low);
             t = (t > ((0, lbl_805617E8))) ? (t) : (lbl_805617E8);
             t = (t < lbl_805617D4) ? (t) : (lbl_805617D4);
             last = (int) (lbl_805617D4 + (t * lbl_80561828));
