@@ -1250,14 +1250,14 @@ void buildPanelObject(void) {
     initData[0] = 0x50616E6C;
     initData[1] = 8;
     panelObject = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4);
-    if (panelObject != 0) fn_801EAD6C(panelObject, (long)initData);
+    if (panelObject != 0) initModelInstanceObject(panelObject, (long)initData);
     ((void (*)(void))registerWorldObject)();
 }
 #pragma scheduling on
 void buildMutablePartObject(void) {
     /* Builds one of the track's 0x40 mutable parts: fills its 'MUTP' creation
      * record (tag, record size and four float parameters), allocates the
-     * 0x7C-byte object from the "MutableWob" pool and has fn_801EAD6C construct
+     * 0x7C-byte object from the "MutableWob" pool and has initModelInstanceObject construct
      * it from that record (which appends the record to the object's parameter
      * stream); the object then goes onto the world object list (registerWorldObject,
      * which takes it in r3, where the constructor call above leaves it). */
@@ -1278,7 +1278,7 @@ void buildMutablePartObject(void) {
     initRecord.p10 = 1000.0f;
     initRecord.p0C = 1000.0f;
     partObject = ((void *(*)(int, void *))operatorNew)(0x7C, &lbl_80339CB4 /* "MutableWob" pool */);
-    if (partObject != 0) fn_801EAD6C(partObject, (long)&initRecord);
+    if (partObject != 0) initModelInstanceObject(partObject, (long)&initRecord);
     ((void (*)(void))registerWorldObject)();
 }
 /* Find the mapping-table row whose CarType field matches carType; on a miss, log "world: Can't map CarType %d" and return the terminating (zero) row. */
