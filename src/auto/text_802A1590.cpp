@@ -309,7 +309,7 @@ extern "C" void updateTerrainTrailHandlers(void) {
 extern "C" void fn_802A17F8(void) {
 }
 
-extern "C" void fn_802A17FC(void) {
+extern "C" void drawTerrainTrailHandlers(void) {
     /* Call virtual slot 4 on each non-null object in the 8-entry s_terrainTrailHandlers table. */
     void ***entry = (void ***)&s_terrainTrailHandlers;
     s32 index = 0;

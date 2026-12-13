@@ -430,7 +430,7 @@ extern "C" void resetRaceSubsystems(void) {
     /* Dispatch a per-mode update/reset across subsystems; mode 1 is gated by gTwoPlayerMode. */
     if (mode == 1 && (u8)gTwoPlayerMode == 0) return;
     fn_80294CC8(mode); fn_801B8834(); fn_802A1584(); renderWater();
-    fn_8028A9BC(mode); drawEmittersByTexture(mode); fn_80288A1C(mode); fn_802A17FC(mode);
+    fn_8028A9BC(mode); drawEmittersByTexture(mode); fn_80288A1C(mode); drawTerrainTrailHandlers(mode);
     fn_80298124(mode); drawScreenFlashQuads(); fn_802A7C68(); drawCarEffects();
 }
 
