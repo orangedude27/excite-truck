@@ -153,7 +153,7 @@ void shutdownRaceEventSubsystem(void) {
     fn_80007F04();
 }
 #pragma scheduling invalid_target
-const char* getEventNameById(u32 eventId) {
+/* Look up an event ID's name string in gEventNameTable; panic if the table has no such ID. */ const char* getEventNameById(u32 eventId) {
     /* Look up the name string for an event ID in the event table, or return "?" if not found. */
     EventNameEntry *entry = gEventNameTable;
     while (entry->eventId) {
