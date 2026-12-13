@@ -639,9 +639,8 @@ extern "C" f32 fn_801321EC(void **valueNode) {
 }
 #pragma cplusplus on
 extern "C" s32 valueNodeGetBool(void **node) {
-    #define BOOL_YES_STR strYesKeyword
-    #define BOOL_TRUE_STR strTrueKeyword
-    /* Returns 1 when this value node's string is "yes" or "true" (case-insensitive), else 0. */
+    /* Read this value node's string and return 1 when it is "yes" or "true"
+     * (case-insensitive), else 0. */
     class ValueNode {
     public:
         virtual void v0();
@@ -652,10 +651,8 @@ extern "C" s32 valueNodeGetBool(void **node) {
     s32 isTrue;
     char *text = ((ValueNode *)node)->getValue();
     isTrue = 0;
-    if (stricmp(text, BOOL_YES_STR) == 0 || stricmp(text, BOOL_TRUE_STR) == 0)
+    if (stricmp(text, strYesKeyword) == 0 || stricmp(text, strTrueKeyword) == 0)
         isTrue = 1;
-    #undef BOOL_YES_STR
-    #undef BOOL_TRUE_STR
     return isTrue;
 }
 #pragma cplusplus reset
