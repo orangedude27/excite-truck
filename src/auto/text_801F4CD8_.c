@@ -59,7 +59,7 @@ extern char sInvalidAnchorStyleMsg[];
 extern int stricmp(const char *, const char *);
 extern void decodeBase64(void *, void *, void *);
 extern void simulateFabricGroup(void *);
-extern void fn_801F7220(void *);
+extern void drawClothGroupMeshes(void *);
 extern void *findParamObject(void);
 extern void Abend_Panic(const char *, ...);
 extern void addManualFabric(void *, void *, void *);
@@ -120,9 +120,9 @@ void fn_801F4DC4(void) {
     simulateFabricGroup(gFabricGroup);
 }
 
-/* Draw every 0x48-byte ClothEntry in the global cloth group (fn_801F7220 calls drawClothMesh on each). */
+/* Draw every 0x48-byte ClothEntry in the global cloth group (drawClothGroupMeshes calls drawClothMesh on each). */
 void drawClothEntries(void) {
-    fn_801F7220(gFabricGroup);
+    drawClothGroupMeshes(gFabricGroup);
 }
 
 #pragma scheduling invalid_target
@@ -1565,7 +1565,7 @@ void simulateFabricGroup(void *clothGroup) {
 #pragma pop
 
 #pragma dont_inline on
-void fn_801F7220(void *arg0) {
+void drawClothGroupMeshes(void *arg0) {
     /* Call drawClothMesh for each 0x48-byte entry in the container (count at +0x120). */
     void *entry;
     int i;
