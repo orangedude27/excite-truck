@@ -1251,7 +1251,7 @@ extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     return arg0;
 }
 #pragma pop
-extern "C" void* fn_80158218(void* self, s32 shouldDelete) {
+extern "C" void* clearRecordsAndFreeTracker(void* self, s32 shouldDelete) {
     // Destroy/clear an embedded object: zero its pointer/count fields, then optionally free it.
     if (self != 0) {
         if (self != 0) {
