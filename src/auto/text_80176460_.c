@@ -491,16 +491,16 @@ void startPhysicsFadeOut(void) {
     __AXDSPInitCallback_801769E0();
 }
 #pragma pop
-/* Initializes the fade/state block in lbl_80430558 for a fade-out using completeSceneChangeFade
- * as completion callback: sets callback/time/state fields, latches time values,
- * clears alpha, then marks fade active. */
+/* Arms the module's FadeState (sFadeState) for a fade-out that runs completeSceneChangeFade
+ * on completion: sets onDone/mode/timing fields, clears alpha, then runs the DSP init hook
+ * and Sound_start. */
 void startSceneChangeFadeOut(void) {
-    *(void **)(lbl_80430558 + 0x10) = completeSceneChangeFade;
-    *(s32 *)(lbl_80430558 + 0xC) = 2;
-    *(s32 *)(lbl_80430558 + 4) = KERNEL_GetTimeMs((void *)completeSceneChangeFade);
-    *(s32 *)lbl_80430558 = gFrameCount;
-    *(s32 *)(lbl_80430558 + 8) = 7;
-    *(u8 *)(lbl_80430558 + 0x14) = 0;
+    *(void **)(sFadeState + 0x10) = completeSceneChangeFade;
+    *(s32 *)(sFadeState + 0xC) = FADE_MODE_OUT;
+    *(s32 *)(sFadeState + 4) = KERNEL_GetTimeMs((void *)completeSceneChangeFade);
+    *(s32 *)sFadeState = gFrameCount;
+    *(s32 *)(sFadeState + 8) = 7;
+    *(u8 *)(sFadeState + 0x14) = 0;
     __AXDSPInitCallback_801769E0();
     Sound_start();
 }
