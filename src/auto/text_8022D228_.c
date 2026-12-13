@@ -399,7 +399,7 @@ int fn_8022DC68(void *arg0, int arg1) {
 #pragma use_lmw_stmw off
 /* Initializes a table of 0x10-byte string slots by copying `count` names from
  * `names`, then stores the count at +0x40 and `extra` at +0x44. Returns `dest`. */
-void *stringListInitNames(void *dest, char **names, int count, int extra) {
+/* Initialize a table of 0x10-byte string slots by copying count names, store the count at +0x40 and extra at +0x44, return dest. */ void *stringListInitNames(void *dest, char **names, int count, int extra) {
     char **namePtr = names;
     char *slot = (char *)dest;
     int index = 0;
