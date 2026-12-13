@@ -7,7 +7,7 @@ int freeNewArrayBlock(int);
 int loadPoolDestroy(int, int);
 char *strcpy(char *, const char *);
 void mrModelUnregisterTextures(int);
-void fn_802C703C(int);
+void releaseModelInstance(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
 extern void *loadPoolCreate(void *, int, int);
@@ -125,7 +125,7 @@ void modPoolEvictOldestModel(void *pool, int arg1) {
         if (victim != 0) {
             if (*(int *)((char *)victim + 0x38) == 2) {
                 mrModelUnregisterTextures(*(int *)((char *)victim + 0x30));
-                fn_802C703C(*(int *)((char *)victim + 0x34));
+                releaseModelInstance(*(int *)((char *)victim + 0x34));
                 *(int *)((char *)victim + 0x34) = -1;
                 *(int *)((char *)victim + 0x30) = 0;
                 *(int *)((char *)victim + 0x38) = 3;
@@ -182,7 +182,7 @@ done:
     /* Release a loaded modpool slot (state 2): destroy its model/handle, mark state 3, and clear the in-use flag. */
     if (*(int *)((char *)modelSlot + 0x38) == 2 && *(int *)((char *)modelSlot + 0x38) == 2) {
         mrModelUnregisterTextures(*(int *)((char *)modelSlot + 0x30));
-        fn_802C703C(*(int *)((char *)modelSlot + 0x34));
+        releaseModelInstance(*(int *)((char *)modelSlot + 0x34));
         *(volatile int *)((char *)modelSlot + 0x34) = -1;
         *(volatile int *)((char *)modelSlot + 0x30) = 0;
         *(volatile int *)((char *)modelSlot + 0x38) = 3;

@@ -961,14 +961,14 @@ void fn_801EC11C(void) {
 #pragma push
 #pragma cplusplus on
 extern "C" void mrModelUnregisterTextures(s32);
-extern "C" void fn_802C703C(s32);
+extern "C" void releaseModelInstance(s32);
 extern "C" void fn_801EC130(s32 unused, void *arg1, s32 arg2) {
     /* If arg1 has a valid secondary id (offset +4 != -1), update it via
-       mrModelUnregisterTextures(arg2) and fn_802C703C(arg1[1]). If arg1's type (offset +0)
+       mrModelUnregisterTextures(arg2) and releaseModelInstance(arg1[1]). If arg1's type (offset +0)
        is 1, look up its object via fn_801EB110 and invoke virtual f3(arg1). */
     if (((s32 *)arg1)[1] != -1) {
         mrModelUnregisterTextures(arg2);
-        fn_802C703C(((s32 *)arg1)[1]);
+        releaseModelInstance(((s32 *)arg1)[1]);
     }
     if (*(s32 *)arg1 == 1) {
         s32 (*lookup)(void *) = fn_801EB110;
