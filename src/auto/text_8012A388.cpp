@@ -590,7 +590,7 @@ extern "C" s32 openCheckedRst0File(const char *name, void *headerBuffer) {
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" s32 fn_8012AC28(s32 parser, s32 outSize) {
+extern "C" s32 getStreamStartSector(s32 parser, s32 outSize) {
     /* Copy the stream name out of the parser, then return the stream's start sector
      * (2048-byte units) or -1; optionally write its byte size to outSize. */
     u8 name[0x104];
@@ -609,9 +609,9 @@ extern "C" s32 fn_8012AC28(s32 parser, s32 outSize) {
 #pragma pop
 
 extern "C" void fn_8012AC98(s32 parser) {
-    /* Tail-call fn_8012AC28 with no output-size pointer: look up and return a
+    /* Tail-call getStreamStartSector with no output-size pointer: look up and return a
      * stream's start sector from its name without also fetching the byte size. */
-    fn_8012AC28(parser, 0);
+    getStreamStartSector(parser, 0);
 }
 
 #pragma push
@@ -1720,7 +1720,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
         if (!parser)
             goto func_exit;
         done = 0;
-        temp = ((s32 (*)(void *, s32 *))fn_8012AC28)(parser, &size);
+        temp = ((s32 (*)(void *, s32 *))getStreamStartSector)(parser, &size);
         if (temp != -1) {
             value = *(s32 *)(self + 0xCC);
             *(s32 *)(self + 0xC0) = value;
@@ -1819,7 +1819,7 @@ extern "C" s32 loadResourceFromNameList(void *request, s32 nameList, s32 arg2) {
         if (!parser)
             goto func_exit;
         loaded = 0;
-        startSector = ((s32 (*)(void *, s32 *))fn_8012AC28)(parser, &size);
+        startSector = ((s32 (*)(void *, s32 *))getStreamStartSector)(parser, &size);
         if (startSector != -1) {
             s32 timestamp = *(s32 *)(req + LOAD_REQ_TIMESTAMP);
             *(s32 *)(req + LOAD_REQ_LOADED_VALUE) = timestamp;
@@ -1905,8 +1905,8 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
         return;
     }
 
-    // Call fn_8012AC28 to parse the record
-    fn_8012AC28((s32)parser, (s32)sp8);
+    // Call getStreamStartSector to parse the record
+    getStreamStartSector((s32)parser, (s32)sp8);
     result = *(s32 *)sp8;
     if (result == -1) {
         return;
@@ -2193,7 +2193,7 @@ extern "C" void fn_8012D40C(s32 arg0) {
         if (!parser)
             return;
         done = 0;
-        temp = ((s32 (*)(void *, s32 *))fn_8012AC28)(parser, &size);
+        temp = ((s32 (*)(void *, s32 *))getStreamStartSector)(parser, &size);
         if (temp != -1) {
             value = object[0xCC / 4];
             object[0xC0 / 4] = value;
