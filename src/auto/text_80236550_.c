@@ -4,7 +4,7 @@
 extern unsigned char gTimerPaused;
 extern char gTimerActive;
 extern int gTimerBaseMs;
-extern int lbl_8055F09C;
+extern int gTimerSampleMs;
 extern float lbl_805636D0;
 extern double lbl_805636D8;
 extern char lbl_803408D8[];
@@ -15,7 +15,7 @@ void initTimer(void);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ void CheckGTimeFloatPrecision(void) {
-    if (lbl_8055F09C - gTimerBaseMs > 0x989680) {
+    if (gTimerSampleMs - gTimerBaseMs > 0x989680) {
         Abend_Log(lbl_803408D8);
         initTimer();
     }
@@ -25,7 +25,7 @@ void initTimer(void);
 #pragma dont_inline off
 float getActiveTimeSeconds(void) {
 #define timeBase gTimerBaseMs
-#define pauseTime lbl_8055F09C
+#define pauseTime gTimerSampleMs
 #define msPerSecond lbl_805636D0
     /* Return the accumulated active time in seconds; the timer counts milliseconds. */
     return (float)(pauseTime - timeBase) / msPerSecond;
@@ -59,7 +59,7 @@ void fn_8023660C(void) {
 #define timerActiveFlag gTimerActive
 #define timerPausedFlag gTimerPaused
 #define timeBase gTimerBaseMs
-#define pauseTime lbl_8055F09C
+#define pauseTime gTimerSampleMs
 #define GetCurrentTimeMs KERNEL_GetTimeMs
 #define UpdateTimerState fn_80236674
     int adjustedTime;
@@ -84,7 +84,7 @@ void fn_8023660C(void) {
 
 int HomeMenu_isActive(void);
 void CheckGTimeFloatPrecision(void);
-extern int gTimerBaseMs, lbl_8055F098, lbl_8055F09C;
+extern int gTimerBaseMs, lbl_8055F098, gTimerSampleMs;
 /* Updates timer state while unpaused: clamps overflow, samples current time,
  * advances the base by elapsed time when timing is active, and stores the sample. */
 void fn_80236674(void) {
@@ -94,10 +94,10 @@ void fn_80236674(void) {
         CheckGTimeFloatPrecision();
         currentTime = KERNEL_GetTimeMs();
         if (HomeMenu_isActive() != 0) {
-            gTimerBaseMs += currentTime - lbl_8055F09C;
+            gTimerBaseMs += currentTime - gTimerSampleMs;
         }
         lbl_8055F098 = currentTime;
-        lbl_8055F09C = currentTime;
+        gTimerSampleMs = currentTime;
     }
 }
 
