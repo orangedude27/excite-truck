@@ -160,7 +160,7 @@ extern void releaseMatMapLayerTextures(void);
 extern void freeAllFanGridCells(void);
 extern void fn_802C10B8(void);
 extern int KERNEL_GetTimeMs();
-extern void fn_802BEB70(void);
+extern void initFanInfoVisibilityMasks(void);
 extern int Abend_Log(char *, char *, ...);
 extern void fn_802AE774(void);
 extern int gActiveMaterialSet;
@@ -367,7 +367,7 @@ void initEnvironmentSystems(void) {
 
     fn_802C10B8();
     startTime = KERNEL_GetTimeMs(name = s_fanInfoTaskName);
-    fn_802BEB70();
+    initFanInfoVisibilityMasks();
     elapsedMs = KERNEL_GetTimeMs() - startTime;
     if (elapsedMs > 0x1F4)
         Abend_Log(s_tookMsFormat, name, elapsedMs);

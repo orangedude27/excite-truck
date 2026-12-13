@@ -361,7 +361,7 @@ extern f64 lbl_80564D60;
 extern f32 lbl_80564D68;
 #pragma push
 #pragma processor 750
-void fn_802BEB70(void)
+void initFanInfoVisibilityMasks(void)
 {
   s32 step;
   s32 start;
