@@ -300,23 +300,21 @@ unsigned char fn_8027B280(void *goal) {
     return *((unsigned char *)goal + 0x12);
 }
 
-/* Resets all entries in a container's object array and clears its count/state
- * fields. */
+/* Reset every entry in the container's object array (clearing each entry's active
+ * flag via resetEffectEntry) and clear its count and state fields. */
 void resetContainerEntries(void *container) {
-#define Entry_reset resetEffectEntry
     long entryOffset = 0;
     long entryIndex = 0;
 
     goto test;
 body:
-    Entry_reset((char *)*(void **)((char *)container + 0x18) + entryOffset);
+    resetEffectEntry((char *)*(void **)((char *)container + 0x18) + entryOffset);
     entryOffset += 0x3C;
     entryIndex++;
 test:
     if (entryIndex < *(long *)((char *)container + 0x1C)) goto body;
     *(long *)((char *)container + 0x1C) = 0;
     *(long *)((char *)container + 0x10) = 0;
-#undef Entry_reset
 }
 
 #pragma cplusplus on
