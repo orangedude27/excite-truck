@@ -4,7 +4,7 @@ extern s32 cnodeLiveCount;  /* cnodes handed out */
 extern void **cnodePool; /* the "cnode::pool" ObjectPool */
 extern s32 lbl_8055EFFC;  /* UIContexts handed out */
 extern void **lbl_8055F000; /* the "UIContext::pool" ObjectPool */
-extern s32 lbl_8055F004;  /* head/tail record of the UI-context list */
+extern s32 uiContextList;  /* head/tail record of the UI-context list */
 extern s32 lbl_8055B980;  /* "cnode" heap tag */
 extern char lbl_80340280[]; /* "cnode::pool" */
 extern char lbl_80340290[]; /* "UIContext::pool" */
@@ -47,7 +47,7 @@ typedef struct UIContext {
 #define sCNodeLiveCount     cnodeLiveCount /* cnodes handed out */
 #define sUIContextPool      lbl_8055F000 /* ObjectPool of 0x3c-byte UIContexts */
 #define sUIContextLiveCount lbl_8055EFFC /* UIContexts handed out */
-#define sUIContextList      lbl_8055F004 /* UI-context stack record: {head, tail} node links */
+#define sUIContextList      uiContextList /* UI-context stack record: {head, tail} node links */
 #define STR_UICONTEXT       lbl_80340344 /* "UIContext": the heap tag its contexts are allocated under */
 #define STR_UICONTEXT_NOT_POPPED lbl_80340308 /* warning logged when shutdownUIContexts finds contexts left on the stack */
 
@@ -130,10 +130,10 @@ extern "C" void fn_8022EB30(void *context) {
 #pragma scheduling invalid_target
 void initUIListRecord(void) {
     /* Initialize the global list record: warn if one already exists, allocate an 8-byte {head, tail} block, and clear both links. */
-    if (lbl_8055F004 != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_803402A0);
-    lbl_8055F004 = (s32)operatorNew(8, lbl_803402F4);
-    *(s32 *)lbl_8055F004 = 0;
-    ((s32 *)lbl_8055F004)[1] = *(s32 *)lbl_8055F004;
+    if (uiContextList != 0) ((void (*)(const char *, ...))Abend_Panic)(lbl_803402A0);
+    uiContextList = (s32)operatorNew(8, lbl_803402F4);
+    *(s32 *)uiContextList = 0;
+    ((s32 *)uiContextList)[1] = *(s32 *)uiContextList;
 }
 #pragma push
 #pragma scheduling invalid_target
@@ -165,7 +165,7 @@ test:
 /* RealName: GetTailPredecessorNode_8022EC7C */
 void *getTailPredecessorNode(void) {
     /* Return the node whose next link is the list tail, or 0 if the list is empty. */
-    u32 *list = (u32 *)lbl_8055F004;
+    u32 *list = (u32 *)uiContextList;
     u32 *node = (u32 *)list[0];
     u32 tail;
     if (!node) return 0;
@@ -186,27 +186,27 @@ void *fn_8022ECC0(s32 value) {
 /* Append a newly allocated UI context node to the global UI context list. */
 void pushUIContext(void) {
     s32 *node = (s32 *)((void *(*)(void))fn_8022ECC0)();
-    if (((s32 *)lbl_8055F004)[1] == 0) {
-        ((s32 *)lbl_8055F004)[0] = (s32)node;
-        ((s32 *)lbl_8055F004)[1] = ((s32 *)lbl_8055F004)[0];
+    if (((s32 *)uiContextList)[1] == 0) {
+        ((s32 *)uiContextList)[0] = (s32)node;
+        ((s32 *)uiContextList)[1] = ((s32 *)uiContextList)[0];
     } else {
-        ((s32 *)((s32 *)lbl_8055F004)[1])[1] = (s32)node;
-        ((s32 *)lbl_8055F004)[1] = (s32)node;
+        ((s32 *)((s32 *)uiContextList)[1])[1] = (s32)node;
+        ((s32 *)uiContextList)[1] = (s32)node;
     }
 }
 
 #pragma dont_inline on
 void removeTailNode(s32 arg0) {
-    /* Detach the tail node's predecessor from the list in lbl_8055F004, then release arg0. */
+    /* Detach the tail node's predecessor from the list in uiContextList, then release arg0. */
     void *prevNode;
 
     prevNode = getTailPredecessorNode();
     if (prevNode == 0) {
-        ((s32 *)lbl_8055F004)[1] = 0;
-        ((s32 *)lbl_8055F004)[0] = ((s32 *)lbl_8055F004)[1];
+        ((s32 *)uiContextList)[1] = 0;
+        ((s32 *)uiContextList)[0] = ((s32 *)uiContextList)[1];
     } else {
         ((s32 *)prevNode)[1] = 0;
-        ((s32 *)lbl_8055F004)[1] = (s32)prevNode;
+        ((s32 *)uiContextList)[1] = (s32)prevNode;
     }
     releaseCNode((void *)arg0);
 }
