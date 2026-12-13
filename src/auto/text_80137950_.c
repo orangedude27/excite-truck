@@ -141,17 +141,17 @@ void buildLeagueTables(void) {
     } while (league < 4);
     setSelectedLeague((void *)0);  // Dirt is the league to start on
 }
-void shutdownLeagueTables(void) {
+/* Delete the four per-league data blocks and mark the league tables uninitialized */ void shutdownLeagueTables(void) {
     // Free and clear a fixed table of four heap-allocated pointers, then mark it uninitialized.
-    void **slot = sLeagueTable;
-    int index = 0;
+    void **tableSlot = sLeagueTable;
+    int i = 0;
 
     do {
-        fn_80128668(*slot);
-        index++;
-        *slot = 0;
-        slot++;
-    } while (index < 4);
+        fn_80128668(*tableSlot);
+        i++;
+        *tableSlot = 0;
+        tableSlot++;
+    } while (i < 4);
 
     sLeagueTablesBuilt = 0;
 }
