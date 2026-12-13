@@ -72,8 +72,6 @@ struct JumpComboTracker {
     s32 pad264;
     s32 instance268;      /* 0x268: instance whose progress is counted, 0 for none */
 };
-#define Fn80157CF0Obj JumpComboTracker
-#define unk244 config
 
 // Frame-driven player over a list of 0x38-byte records (mRecords / mCount).
 // BonusTracker_updateFromPlayer and BonusTracker_updateFromInput advance the progress counters by
