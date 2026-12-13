@@ -107,18 +107,21 @@ void fn_8029261C(void) {
 #pragma scheduling invalid_target
 /* Calls virtual method 1 on the object stored in each 0x18-byte entry of the global object list. */
 extern "C" void resetAllChunkSystems(void) {
-    class EntryObject {
+    /* Each cached ChunkCacheEntry holds a chunk system whose vtable slot 0xC clears
+     * its chunk records (fn_8029311C zeroes the record count); call it for every
+     * system in gChunkCache. Part of the game reset sequence (fn_80287914). */
+    class ChunkSystem {
     public:
-        virtual void v0();
-        virtual void v1();
+        virtual void dtor();         /* vtable +0x08 */
+        virtual void clearRecords(); /* vtable +0x0C */
     };
     register unsigned char *entry;
     register s32 index;
     entry = gChunkCache;
     index = 0;
     for (; index < *(s32 *)(gChunkCache + 0x180); entry += 0x18, index++) {
-        EntryObject *object = *(EntryObject **)(entry + 0x10);
-        object->v1();
+        ChunkSystem *system = *(ChunkSystem **)(entry + 0x10);
+        system->clearRecords();
     }
 }
 
