@@ -1459,7 +1459,7 @@ void fn_802487A8(void *group) {
 #pragma push
 #pragma opt_propagation off
 void updateTextElementMotion(void *element) {
-    extern void fn_80214BE4(s32, s32, s32);
+    extern void UIMoveGroup(s32, s32, s32);
     extern float lbl_805638B8, lbl_805638BC, lbl_805638C0, lbl_805638C4;
     float progress, endX, startX, endY, startY, easing, cubicA, cubicB, cubicC;
     s32 y, x;
@@ -1479,7 +1479,7 @@ void updateTextElementMotion(void *element) {
         *(s32 *)((char *)element + 0x28) = x;
         *(s32 *)((char *)element + 0x34) = y;
         *(s32 *)((char *)element + 0x2C) = y;
-        fn_80214BE4(*(s32 *)((char *)element + 0x1C), x - *(s32 *)((char *)element + 0x4), y - *(s32 *)((char *)element + 0x8));
+        UIMoveGroup(*(s32 *)((char *)element + 0x1C), x - *(s32 *)((char *)element + 0x4), y - *(s32 *)((char *)element + 0x8));
         progress = lbl_805638BC;
         *(unsigned char *)((char *)element + 0x50) = 0;
         *(float *)((char *)element + 0x3C) = progress;
@@ -1516,7 +1516,7 @@ void updateTextElementMotion(void *element) {
     startY = (float)*(s32 *)((char *)element + 0x2C);
     x = (s32)(startX + easing * (endX - startX));
     y = (s32)(startY + easing * (endY - startY));
-    fn_80214BE4(*(s32 *)((char *)element + 0x1C), x - *(s32 *)((char *)element + 0x4), y - *(s32 *)((char *)element + 0x8));
+    UIMoveGroup(*(s32 *)((char *)element + 0x1C), x - *(s32 *)((char *)element + 0x4), y - *(s32 *)((char *)element + 0x8));
     if (*(unsigned char *)((char *)element + 0x44)) {
         s32 done = (*(float *)((char *)element + 0x3C) >= gFullMusicVolume);
         if (done) {

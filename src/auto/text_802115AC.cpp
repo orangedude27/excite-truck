@@ -1987,7 +1987,7 @@ extern "C" void enableActiveWindowGroup(s32 group) {
 #undef sNoActiveWindowMsg
 }
 
-extern "C" void fn_80214BE4(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void UIMoveGroup(s32 arg0, s32 arg1, s32 arg2) {
     /* Forwards (arg0,arg1,arg2) to the active UI window object via
      * fn_802168E0, or reports "no active window" if none is set. */
     s32 obj = fn_802168E4();
@@ -2244,10 +2244,10 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         register void *sEmpty = &lbl_8055B860;
         register s32 cKey = 0x1B;
 
-        obj.vtable = lbl_8033D420;
-        obj.unk14 = cZero;
-
         menu.entries[0].label = &lbl_8055B6A8;
+        obj.vtable = lbl_8033D420;
+
+        obj.unk14 = cZero;
         menu.entries[0].type = 5;
         menu.entries[0].value = &obj;
         menu.entries[0].flags = cZero;
@@ -2271,8 +2271,8 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         menu.entries[3].flags = cNeg2;
         menu.entries[3].id = cZero;
 
-        menu.entries[4].type = cZero;
         menu.entries[4].label = sNo;
+        menu.entries[4].type = cZero;
         menu.entries[4].value = (void *)cZero;
         menu.entries[4].flags = cNeg3;
         menu.entries[4].id = cZero;

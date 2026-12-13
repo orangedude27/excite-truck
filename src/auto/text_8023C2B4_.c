@@ -30,7 +30,7 @@ s32 fn_8023C2E4(void *context) {
 }
 
 s32 getActiveWindowMenuIndex(void);
-s32 fn_80214BE4(s32, s32);
+s32 UIMoveGroup(s32, s32);
 void Abend_Log(void *);
 void setDisplayMode(s32);
 void NullMixerSetSoundMode(void);
@@ -59,7 +59,7 @@ __declspec(section ".sdata") extern char lbl_8055BB48[];
         }
         delta = newValue - currentValue;
         settingsAdjustValue = settingsAdjustValue + delta;
-        if (delta) ((void (*)(s32, s32, s32))fn_80214BE4)(7, 0, delta);
+        if (delta) ((void (*)(s32, s32, s32))UIMoveGroup)(7, 0, delta);
     }
     {
         s32 displayMode = pendingDisplayMode;

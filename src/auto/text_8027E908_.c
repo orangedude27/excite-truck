@@ -3211,7 +3211,7 @@ extern "C" void addAnimToWaitFor(char *);
 extern "C" int fn_80019714(void);
 extern "C" int showActiveWindowGroup(int);
 extern "C" int hideActiveWindowGroup(int);
-extern "C" void fn_80214BE4(int, int, int);
+extern "C" void UIMoveGroup(int, int, int);
 extern "C" float getFrameDeltaTime(void);
 extern "C" void fn_80236958(char *);
 extern "C" void *lbl_8055F694;
@@ -3268,7 +3268,7 @@ extern "C" void fn_802849E8(void *arg0) {
             *(int *)(p + 0x28) = x48;
             *(int *)(p + 0x34) = x4c;
             *(int *)(p + 0x2c) = x4c;
-            ((BE4)fn_80214BE4)(*(int *)(p + 0x1c), x48 - *(int *)(p + 4), x4c - *(int *)(p + 8), x4c, x48);
+            ((BE4)UIMoveGroup)(*(int *)(p + 0x1c), x48 - *(int *)(p + 4), x4c - *(int *)(p + 8), x4c, x48);
             *(float *)(p + 0x3c) = lbl_8056420C;
             p[0x50] = 0;
         }
@@ -3304,7 +3304,7 @@ extern "C" void fn_802849E8(void *arg0) {
         f4 = (float)*(int *)(p + 0x30);
         f3 = (float)*(int *)(p + 0x2c);
         f5 = (float)*(int *)(p + 0x34);
-        ((BE4)fn_80214BE4)(*(int *)(p + 0x1c), (int)(f2 + shape * (f4 - f2)) - *(int *)(p + 4),
+        ((BE4)UIMoveGroup)(*(int *)(p + 0x1c), (int)(f2 + shape * (f4 - f2)) - *(int *)(p + 4),
                     (int)(f3 + shape * (f5 - f3)) - *(int *)(p + 8),
                     f2, f3);
         if (p[0x44] != 0) {
@@ -3668,7 +3668,7 @@ void fn_80285CB8(void *arg0) {
     extern int showActiveWindowGroup(int);
     extern int hideActiveWindowGroup(int);
     extern float getFrameDeltaTime(void);
-    extern void fn_80214BE4(int, int, int);
+    extern void UIMoveGroup(int, int, int);
     extern void formatGroupedInt(char *, int, const char *);
     extern void *fn_8027ED70(void);
     extern void *__AXGetStackHead(void);
@@ -3702,7 +3702,7 @@ void fn_80285CB8(void *arg0) {
         *(int *)(b + 0x28) = x48;
         *(int *)(b + 0x34) = x4C;
         *(int *)(b + 0x2C) = x4C;
-        fn_80214BE4(*(int *)(b + 0x1C), x48 - *(int *)(b + 0x04),
+        UIMoveGroup(*(int *)(b + 0x1C), x48 - *(int *)(b + 0x04),
                     x4C - *(int *)(b + 0x08));
         alpha = lbl_8056420C;
         b[0x50] = 0;
@@ -3740,7 +3740,7 @@ void fn_80285CB8(void *arg0) {
     f2 = (float)*(int *)(b + 0x28);
     f5 = (float)*(int *)(b + 0x34);
     f3 = (float)*(int *)(b + 0x2C);
-    fn_80214BE4(*(int *)(b + 0x1C), (int)(f2 + shape * (f4 - f2)) - *(int *)(b + 0x04),
+    UIMoveGroup(*(int *)(b + 0x1C), (int)(f2 + shape * (f4 - f2)) - *(int *)(b + 0x04),
                 (int)(f3 + shape * (f5 - f3)) - *(int *)(b + 0x08));
     if (b[0x44] != 0) {
         int done = *(float *)(b + 0x3C) >= lbl_805641FC;
@@ -3839,8 +3839,8 @@ void fn_80285CB8(void *arg0) {
         v7 = (int)(lbl_80564244 * (float)lim);
         *(int *)(b + 0x48) = *(int *)(b + 0x68) + v7;
         v28 = v7 - v28;
-        fn_80214BE4(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B, v28, 0);
-        fn_80214BE4(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15, v28, 0);
+        UIMoveGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B, v28, 0);
+        UIMoveGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x15, v28, 0);
         if (b[0x98] != 0)
             showActiveWindowGroup(fn_80283814_find((void **)ebiEntryList[0], b, ebiEntryList[1]) + 0x0B);
         else
