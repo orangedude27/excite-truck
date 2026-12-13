@@ -403,7 +403,7 @@ copy_done:
 #pragma pop
 extern "C" void MRModel_ReleaseModel(s32);
 extern "C" void destroyWheelInstanceKeepAllocated(s32);
-extern "C" void fn_80253C48(void *);
+extern "C" void releaseUiCarObjectHandles(void *);
 extern "C" void resetUiCarObject(void *);
 #pragma dont_inline on
 /* If active, clear the object and release its resources/handles, then run teardown helpers. */
@@ -414,7 +414,7 @@ extern "C" void destroyUiCarObject(void *object) {
         MRModel_ReleaseModel(*(s32 *)((u8 *)object + 0x14));
         destroyWheelInstanceKeepAllocated(*(s32 *)((u8 *)object + 0x18));
         destroyWheelInstanceKeepAllocated(*(s32 *)((u8 *)object + 0x1C));
-        fn_80253C48(object);
+        releaseUiCarObjectHandles(object);
         resetUiCarObject(object);
     }
 }
@@ -519,7 +519,7 @@ void fn_80253890(void *arg0, void *arg1) {
 #pragma cplusplus off
 
 /* Release handles/resources owned by this object (audio/model handle at +0x28, resource at +0x3FC). */
-void fn_80253C48(void *arg0) {
+void releaseUiCarObjectHandles(void *arg0) {
     s32 resourceHandle = *(s32 *)((u8 *)arg0 + 0x28);
 
     if (resourceHandle != -1) {
