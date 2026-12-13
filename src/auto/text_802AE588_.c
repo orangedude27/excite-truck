@@ -1390,7 +1390,7 @@ void fn_802B016C(void) {
 /* Performs a timed/flagged scene/state transition sequence: brackets work with
  * begin/end helpers, chooses a mode from bit 1 of getSceneState()->+0x10, toggles
  * fn_802C9C58 around drawLitBillboardPass, then runs finalization/update calls. */
-void fn_802B01A8(void) {
+void drawFallbackScene(void) {
     long temp;
     long value;
     fn_802DBE4C();

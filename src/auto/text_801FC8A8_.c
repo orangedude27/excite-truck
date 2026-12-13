@@ -61,7 +61,7 @@ void fn_801FC904(void) {
  * which runs the engine update sequence while the EB scene context
  * (gEBContext, gEBSceneContext) exists -- subsystem refresh, the projection
  * setup picked by the camera-mode flag (isFixedViewMode) and the scene object
- * tick -- or, with no context loaded, the menu-side update fn_802B01A8.
+ * tick -- or, with no context loaded, the menu-side update drawFallbackScene.
  * fn_801EA404 calls it after its sibling step for the empty case,
  * fn_801FC904. */
 void fn_801FC908(void) {

@@ -781,7 +781,7 @@ extern void fn_80202718(void);
 extern void fn_802879E4(s32);
 extern void resetRaceSubsystems(s32);
 extern void drawShadowVolumes(s32);
-extern void fn_802B01A8(void);
+extern void drawFallbackScene(void);
 extern void fn_802C7730(void *);
 extern void beginModelBatch(void);
 extern void submitModelBatch(void);
@@ -836,7 +836,7 @@ extern f32 gClipPlaneScale;
         fn_802C7AD4();
         MlistClearCurrentContext();
     } else {
-        fn_802B01A8();
+        drawFallbackScene();
     }
 }
 
