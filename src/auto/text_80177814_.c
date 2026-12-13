@@ -694,7 +694,7 @@ extern float lbl_80561B64;
 #pragma push
 #pragma cplusplus on
 extern "C" void noopPostRegisterHook(void *);
-extern "C" void addRegisteredObject(void *object) {
+/* Appends the object to registeredElements/registeredElementCount, then runs the empty post-register hook noopPostRegisterHook if its slot-0x40 isValid() reports true */ extern "C" void addRegisteredObject(void *object) {
     /* Append the object to the global registered-object list (registeredElements / registeredElementCount),
      * then, if its slot-0x40 isValid() virtual reports true, run its post-register hook. */
     struct RegisteredObject {
