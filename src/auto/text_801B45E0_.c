@@ -612,7 +612,7 @@ void fn_801B52CC(void) {
 }
 #pragma pop
 /* No operation. */
-void fn_801B5318(void) {
+void noopPostRegisterHook(void) {
 
 }
 

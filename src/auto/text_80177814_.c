@@ -693,7 +693,7 @@ extern float lbl_80561B64;
 }
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_801B5318(void *);
+extern "C" void noopPostRegisterHook(void *);
 extern "C" void addRegisteredObject(void *object) {
     /* Append the object to the global registered-object list (registeredElements / registeredElementCount),
      * then, if its slot-0x40 isValid() virtual reports true, run its post-register hook. */
@@ -716,7 +716,7 @@ extern "C" void addRegisteredObject(void *object) {
     };
     registeredElements[registeredElementCount++] = object;
     if (((RegisteredObject *)object)->isValid() != 0) {
-        fn_801B5318(object);
+        noopPostRegisterHook(object);
     }
 }
 #pragma pop
