@@ -51,7 +51,7 @@ struct UnkObj { const Vt801D *vt; };
 typedef struct { void *pad[0x12]; void (*fn48)(void *, f32 *, void *, s32, s32); } Vt801E;
 
 #pragma dont_inline on
-void fn_801D2B94(void) {
+void releaseSoeventClassModels(void) {
     /* Finalize each soevent class: release its loaded resource handle if one was acquired. */
     u8 *entry = soeventClassTable;
     s32 index = 0;
@@ -334,7 +334,7 @@ void fn_801D21C0(void) {
 #pragma pop
 /* Finalize the soevent system. */
 void fn_801D2210(void) {
-    fn_801D2B94();
+    releaseSoeventClassModels();
 }
 
 /* Scene object tags (object+0x10) of the vehicles that carry soevents. */
