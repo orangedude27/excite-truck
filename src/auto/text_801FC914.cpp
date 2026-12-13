@@ -1812,13 +1812,14 @@ extern "C" void initPathPool(void* unused, char* slot, const char* name) {
     *(int*)(slot + 0x54) = 0;
 }
 
-void advancePoolDrones(void* arg0, void* arg1, float farg0) {
-    /* Calls fn_801FCF74 for each in-use entry (count at arg1+0x54) in the
-     * array of object pointers starting at arg1+0x30, passing farg0. */
-    char *entry = (char *)arg1;
+void advancePoolDrones(void* table, void* pool, float dt) {
+    /* Advance every in-use drone of one path pool by dt: fn_801FCF74 walks each
+     * drone along its path.  table is the whole PathPoolTable, passed through
+     * unused; pool is the PathPool whose inUse[] list (count at +0x54) is walked. */
+    char *entry = (char *)pool;
     int i = 0;
-    while (i < *(int *)((char *)arg1 + 0x54)) {
-        ((void (*)(void*, float))fn_801FCF74)(*(void **)(entry + 0x30), farg0);
+    while (i < *(int *)((char *)pool + 0x54)) {
+        ((void (*)(void*, float))fn_801FCF74)(*(void **)(entry + 0x30), dt);
         entry += 4;
         i++;
     }
