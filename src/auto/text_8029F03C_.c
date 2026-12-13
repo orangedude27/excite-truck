@@ -806,7 +806,7 @@ check:
 }
 
 #pragma cplusplus on
-extern "C" void updateTrackEffects(void) {
+/* Update every active track-effect entry in gTrackEffectTable. */ extern "C" void updateTrackEffects(void) {
     /* Update each active track-effect entry by invoking virtual method 1 on the
      * object stored at offset 0x70 in the 0x78-byte entry table. */
 #define trackEffectTable gTrackEffectTable
