@@ -216,7 +216,7 @@ extern int setActiveWindowMenuIndex();
 }
 #pragma scheduling on
 /* Returns 1 if no slot is active or the user confirms profile creation (Profile:TITLE with Profile:CONFIRM_CREATE), 0 otherwise. */
-int confirmProfileCreate(void) {
+/* Returns 1 if no slot is active or the user confirms profile creation (Profile:TITLE with Profile:CONFIRM_CREATE), 0 otherwise. */ int confirmProfileCreate(void) {
     int confirmId;
     int needsCreate = 0;
     if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))showConfirmBox)(getLocalizedText(profileTitleKey), (confirmId = getLocalizedText(profileConfirmCreateKey)), 0) != 0) {
