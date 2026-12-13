@@ -454,7 +454,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
 #pragma scheduling on
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void fn_80190184(void *target, void *source) {
+extern "C" void setHybridSource(void *target, void *source) {
     struct Dummy0 {
         virtual void v0();
         virtual void v1();
