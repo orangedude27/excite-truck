@@ -153,7 +153,7 @@ extern void resetTreeShadowListCommitFlag(void);
 extern void shutdownUMat(void);
 extern void releaseRoadOpacityTexture(void);
 extern void destroyMaterialRegistry(void);
-extern void fn_802C2874(void);
+extern void releaseSwlMapTextureSlots(void);
 extern void clearEntryList(void);
 extern void freeSkagbagTables(void);
 extern void releaseMatMapLayerTextures(void);
@@ -351,7 +351,7 @@ void runUIFallbackCleanup(void) {
     shutdownUMat();
     releaseRoadOpacityTexture();
     destroyMaterialRegistry();
-    fn_802C2874();
+    releaseSwlMapTextureSlots();
     clearEntryList();
     freeSkagbagTables();
     releaseMatMapLayerTextures();
