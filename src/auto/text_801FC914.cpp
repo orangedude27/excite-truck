@@ -1295,14 +1295,14 @@ extern "C" void swapArchiveEndian(void *unused, unsigned char *p)
 #undef hermitePathLimitMsg
 }
 
-extern "C" void updateContinuousPathSpawns(void* container) {
-    /* Update unspawned path-spawn entries in a container by spawning their pool objects. */
-    char* entry = (char*)container + 4;
+extern "C" void updateContinuousPathSpawns(void *container) {
+    /* Spawn a prop from each path-spawn entry marked PATH_SPAWN_CONTINUOUS every frame. */
+    PathSpawnEntry *entry = (PathSpawnEntry *)((char *)container + 4);
     int index = 0;
-    while (index < *(int*)((char*)container + 0x94)) {
-        if (*(unsigned short*)(entry + 0x14) == 0)
+    while (index < *(int *)((char *)container + 0x94)) {
+        if (entry->mode == PATH_SPAWN_CONTINUOUS)
             spawnPathProp(entry);
-        entry += 0x24;
+        ++entry;
         ++index;
     }
 }
