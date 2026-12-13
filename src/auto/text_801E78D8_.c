@@ -1282,7 +1282,7 @@ void buildMutablePartObject(void) {
     ((void (*)(void))registerWorldObject)();
 }
 /* Find the mapping-table row whose CarType field matches carType; on a miss, log "world: Can't map CarType %d" and return the terminating (zero) row. */
-void *fn_801E8EA4(long carType) {
+void *getCarTypeMapEntry(long carType) {
     unsigned char *entry;
     long sentinel;
     entry = lbl_80339CC0;
@@ -1342,7 +1342,7 @@ void fn_801E8F10(long arg0) {
         loc.r.a74 = p->a74;
         X(44) X(45) X(46) X(47) X(48) X(49) X(4a) X(4b) X(4c) X(4d) X(4e) X(4f) Y5
         loc.idx = (int)i;
-        e = (long *)fn_801E8EA4(loc.r.tag);
+        e = (long *)getCarTypeMapEntry(loc.r.tag);
         ctx.w1 = e[2];
         ctx.w0 = e[0];
         memset((void *)ctx.pad, 0, 0x50);
