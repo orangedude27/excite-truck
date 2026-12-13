@@ -1973,7 +1973,7 @@ f32 fn_8016E878(void) {
 }
 
 extern char gFreestyleValName[];
-extern char lbl_80330BD8[];
+extern char gArtAnimManagerTag[];
 extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
 extern void *createAnimList(s32);
@@ -2014,7 +2014,7 @@ check:
 // embedded subobject at +0xAC.
 void createFreestyleSystem(void *owner) {
 #define freestyleConfig gFreestyleValName
-#define managerTag      lbl_80330BD8
+#define managerTag      gArtAnimManagerTag
 
     void *artAnimManager;
     *(void **)((u8 *)owner + 0x98) = createSaveObject(freestyleConfig);
@@ -3778,7 +3778,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     return result;
 }
 extern char gFreestyleValName[];
-extern char lbl_80330BD8[];
+extern char gArtAnimManagerTag[];
 extern void *createSaveObject(const char *);
 extern s32 operatorNew(s32, const char *);
 extern void *createAnimList(s32);
