@@ -972,9 +972,8 @@ void shutdownStatSaveSystem(void) {
         slotIndex++;
         slotCursor++;
     } while (slotIndex < 4);
-    operatorDelete(gStatBuffer);
+    fn_80128668(gStatBuffer);
     gStatBuffer = 0;
-#undef operatorDelete
 }
 
 extern s32 *fn_8001C4E0(s32);
