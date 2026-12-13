@@ -152,7 +152,7 @@ void *fn_801288AC(void *, s32, char *, s32);
     /* MemAlloc: allocate `size` bytes out of the debug heap ring, tagged with
      * `label` and the allocation source id (0 "new[]", 1 "MemAlloc",
      * 2 "MemAllocPhys", 3 "new" -- see fn_801281A0).  Called through the
-     * wrappers below, and with the "unknown" tag by fn_80128520.
+     * wrappers below, and with the "unknown" tag by the default-new wrapper.
      *
      * With the heap subsystem switched off nothing is allocated, the call is
      * only logged when the verbose flag is set.  When setHeapPendingSize parked an
