@@ -2042,7 +2042,7 @@ extern void fn_8018AE54(void *, f32);
 extern s32 fn_8018B06C();
 extern void fn_801B86A4(s32);
 extern s32 isReplayModeActive(void);
-extern void **fn_801D0BF8(s32, M2C_UNK);
+extern void **findEntryValue(s32, M2C_UNK);
 extern s32 s_optionFlags;
 extern f32 sCurrentGameTime;
 extern u8 lbl_8055E52B, lbl_8055E52C;
@@ -2419,7 +2419,7 @@ void fn_80191AB4(void *arg0) {
             var_r3 = 1;
         }
         if (var_r3 != 0) {
-            temp_r3_26 = fn_801D0BF8((*(s32 *)((char *)(arg0) + 0x3C)), 0);
+            temp_r3_26 = findEntryValue((*(s32 *)((char *)(arg0) + 0x3C)), 0);
             if (temp_r3_26 != NULL) {
                 sp8 = 0;
                 temp_r3_27 = (*(void ***)((char *)(arg0) + 0x38));

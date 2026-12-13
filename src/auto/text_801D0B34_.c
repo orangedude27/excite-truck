@@ -36,7 +36,7 @@ void *fn_801D0B8C(void *object, int shouldDelete) {
     return object;
 }
 
-/* Reset the global key/value entry registry (table lbl_80438758, live count lbl_8055E8D8) used by fn_801D0BF8/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
+/* Reset the global key/value entry registry (table lbl_80438758, live count lbl_8055E8D8) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
 void fn_801D0BE4(void) {
     lbl_8055E8D8 = 0;
     lbl_8055E8DC = 0;
@@ -50,7 +50,7 @@ void fn_801D0BF4(void) {
 #pragma scheduling invalid_target
 /* Look up the global entry registry for an entry whose (first, second) key pair
    matches, returning its value, or 0 if no entry matches. */
-int fn_801D0BF8(int first, int second) {
+int findEntryValue(int first, int second) {
     struct Entry *entry = lbl_80438758;
     int count = lbl_8055E8D8;
     int i;
@@ -68,24 +68,29 @@ void fn_801D0C58(int arg0, int arg1, int arg2)
     lbl_80438758[lbl_8055E8D8].value = arg0;
     lbl_8055E8D8++;
 }
-void fn_801D0C84(unsigned int arg0) {
-#pragma scheduling off
-    int count = lbl_8055E8D8;
-    struct Entry *entry = lbl_80438758;
-    struct Entry *base = entry;
-    int i;
-    for (i = 0; i < count; ) {
-        if ((unsigned int)entry->value == arg0) {
-            int off = (count - 1) * 12;
-            count--;
-            lbl_8055E8D8 = count;
-            entry->first = *(int *)((char *)base + off);
-            entry->second = *(int *)((char *)base + off + 4);
-            entry->value = *(int *)((char *)base + off + 8);
-        } else {
-            entry++;
-            i++;
-        }
+void fn_801D0C84(unsigned int arg0)
+{
+  int i;
+  int count;
+  struct Entry *entry = lbl_80438758;
+  struct Entry *base = entry;
+  for (i = 0; i < (count = lbl_8055E8D8);)
+  {
+    if (((unsigned int) entry->value) == arg0)
+    {
+      int off = ((count & 0xFFFFFFFF) - 1) * 12;
+      count--;
+      lbl_8055E8D8 = count;
+      entry->first = *((int *) (((char *) base) + off));
+      entry->second = *((int *) ((((char *) base) + off) + 4));
+      entry->value = *((int *) ((((char *) base) + off) + 8));
     }
+    else
+    {
+      entry++;
+      i++;
+    }
+  }
+
 }
 
