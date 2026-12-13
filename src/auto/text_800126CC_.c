@@ -286,7 +286,7 @@ extern int fn_80137C54(int arg0);
 extern int findRaceEventIndex(void *arg0);
 extern int fn_8013C9A4(void);
 extern int findChassisClassType(int arg0);
-extern void fn_800135AC(char *arg0, void *arg1, char *arg2);
+extern void assertEveFieldAbsent(char *arg0, void *arg1, char *arg2);
 extern int findEventIdByName(void);
 extern float lbl_8056035C;
 extern char lbl_80558B04[];
@@ -426,12 +426,12 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
     }
   }
   *((void **) (obj + 0x80)) = a2;
-  fn_800135AC(base + 0x244, a2, obj + 0x28);
-  fn_800135AC(lbl_80558B24, a2, obj + 0x28);
-  fn_800135AC(lbl_80558B30, a2, obj + 0x28);
-  fn_800135AC(base + 0x250, a2, obj + 0x28);
-  fn_800135AC(base + 0x25C, a2, obj + 0x28);
-  fn_800135AC(lbl_80558B38, a2, obj + 0x28);
+  assertEveFieldAbsent(base + 0x244, a2, obj + 0x28);
+  assertEveFieldAbsent(lbl_80558B24, a2, obj + 0x28);
+  assertEveFieldAbsent(lbl_80558B30, a2, obj + 0x28);
+  assertEveFieldAbsent(base + 0x250, a2, obj + 0x28);
+  assertEveFieldAbsent(base + 0x25C, a2, obj + 0x28);
+  assertEveFieldAbsent(lbl_80558B38, a2, obj + 0x28);
   if (((H2(a2, base + 0x268) != 0) || (H2(a2, base + 0x278) != 0)) && ((H2(a2, base + 0x268) == 0) || (H2(a2, base + 0x278) == 0)))
   {
     Abend_Panic(base + 0x284, obj + 0x28);
@@ -496,9 +496,9 @@ void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
         *((int *) (entry + 0x18)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B50, 1);
         *((int *) (entry + 0x1C)) = ((int (*)(void *, char *, int)) (*((void **) (((char *) (*((void **) ch))) + 0x20))))(ch, lbl_80558B38, 0x3E8);
         *((void **) (entry + 0x20)) = ch;
-        fn_800135AC(lbl_80558B04, ch, buf10);
-        fn_800135AC(lbl_80558B58, ch, buf10);
-        fn_800135AC(lbl_80558B60, ch, buf10);
+        assertEveFieldAbsent(lbl_80558B04, ch, buf10);
+        assertEveFieldAbsent(lbl_80558B58, ch, buf10);
+        assertEveFieldAbsent(lbl_80558B60, ch, buf10);
         if (((H2(ch, base + 0x268) != 0) || (H2(ch, base + 0x278) != 0)) && ((H2(ch, base + 0x268) == 0) || (H2(ch, base + 0x278) == 0)))
         {
           Abend_Panic(base + 0x3E8, buf10);
@@ -593,7 +593,7 @@ extern "C" void fn_8001335C(int a0, int arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_800135AC(char *fieldName, void *fieldChecker, char *ownerName) {
+extern "C" void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName) {
     /* Reports an error if the checker accepts fieldName: ownerName should not have that field. */
     struct FieldCheckerVTable {
         virtual int f0();
