@@ -259,7 +259,7 @@ typedef struct { s32 v[4]; } S4_80149234;
 extern s32 lbl_802F93D0[];
 extern f32 sZeroDepth;
 extern f64 lbl_805615D8;
-extern f32 lbl_80561628;
+extern f32 sByteClampMax;
 extern f32 lbl_8056162C;
 extern f32 lbl_80561630;
 extern f32 lbl_80561634;
@@ -313,7 +313,7 @@ extern "C" s32 fn_80149274(Dummy_80149274 *colorSource) {
 /* Adjusts the byte field at offset 0x18 of an indexed sub-object by a delta and clamps it to [0, 255]. */
 void fn_801492AC(void *arg0, f32 *arg1, s32 arg2) {
     u8 *obj = (u8 *)(arg2 + ((s32 *)arg0)[1]);
-    f32 clampedValue = lbl_80561628;
+    f32 clampedValue = sByteClampMax;
     f32 delta = *arg1;
     f32 newValue = delta + (f32)obj[0x18];
     clampedValue = (clampedValue < newValue) ? clampedValue : newValue;
@@ -352,7 +352,7 @@ extern "C" s32 fn_801493C0(Dummy_80149274 *colorSource) {
 /* Adjusts the byte field at offset 0x18 of an indexed sub-object by a delta and clamps it to [0, 255]. */
 void fn_801493F8(void *arg0, f32 *arg1, s32 arg2) {
     u8 *obj = (u8 *)(arg2 + ((s32 *)arg0)[1]);
-    f32 clampedValue = lbl_80561628;
+    f32 clampedValue = sByteClampMax;
     f32 delta = *arg1;
     f32 newValue = delta + (f32)obj[0x18];
     clampedValue = (clampedValue < newValue) ? clampedValue : newValue;
