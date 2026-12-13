@@ -566,7 +566,7 @@ extern void fn_801BD808(void *);
 extern char sCarBaseVTable[];
 extern int gCarCount;
 /* Construct/init an object: initialize base state, install vtable, initialize per-instance data, and register it in the global instance list. */
-void *constructCarBase(void *object) {
+/* Construct/init a car object: run base init, install the base vtable, clear its id field, initialize per-instance state, and register it in the global car list. */ void *constructCarBase(void *object) {
     unsigned char *objectBytes = (unsigned char *)object;
     fn_8017B0B0();
     *(int **)objectBytes = (int *)sCarBaseVTable;
