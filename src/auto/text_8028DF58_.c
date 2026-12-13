@@ -283,7 +283,7 @@ void fn_8028E1A4(void) {
 }
 
 #pragma scheduling invalid_target
-void fn_8028E1D0(void) {
+void finishParticleUpdatePass(void) {
     /* End a particle update pass: advance every effect in the primary list by the frame time, then disallow further adds. */
     struct Table { int entries[64]; int count; } *list;
     int *emitter;

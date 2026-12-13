@@ -366,7 +366,7 @@ void fn_80287974(void) {
 }
 
 void fn_80287978(void) {
-#define endParticlePass fn_8028E1D0
+#define endParticlePass finishParticleUpdatePass
     /* End a particle update pass: advance every emitter by the frame time and disallow further adds. */
     endParticlePass();
 #undef endParticlePass
