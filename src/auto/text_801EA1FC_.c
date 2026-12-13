@@ -68,7 +68,7 @@ void fn_801EA318(void) {
 }
 
 extern s32 fn_80012954(s32);
-extern void fn_8026A54C(f32);
+extern void setCameraScaleMultiplier(f32);
 extern f32 lbl_80562E54;
 #pragma push
 #pragma processor 750
@@ -81,7 +81,7 @@ void resetViewToDefaults(s32 *idPtr) {
     f32 nearPlane, farPlane, fovAngle;
     s32 modeFlag;
     *(f32 *)lbl_8055EB60 = defaultScale;
-    fn_8026A54C(defaultScale);
+    setCameraScaleMultiplier(defaultScale);
     modeFlag = (unsigned int)__cntlzw(fn_80012954(*idPtr) - 2) >> 5;
     nearPlane = fixedNearPlane;
     farPlane = *(f32 *)lbl_8055EB60;

@@ -2696,7 +2696,7 @@ float fn_8026A520(int cameraIndex) {
 }
 
 /* Set the global camera scale multiplier (cameraScaleMultiplier) used in camera value calculations. */
-void fn_8026A54C(float scale) {
+void setCameraScaleMultiplier(float scale) {
     cameraScaleMultiplier = scale;
 }
 
