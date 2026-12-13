@@ -1047,16 +1047,16 @@ check:
 #pragma cplusplus on
 extern "C" void resolveAseElementLinks(void *);
 #pragma cplusplus reset
-int resolveAllAseElementLinks(void *alarm) {
+/* Resolve the cross-element links of every action sequence in the global list (actionSequenceList). */ int resolveAllAseElementLinks(void *alarm) {
     /* Call resolveAseElementLinks for each entry in the global object list at actionSequenceList. */
-    int offset;
-    int i;
-    offset = 0;
-    i = 0;
-    while (i < actionSequenceList[1]) {
-        resolveAseElementLinks(*(void **)((char *)actionSequenceList[0] + offset));
-        offset += 4;
-        i += 1;
+    int byteOffset;
+    int index;
+    byteOffset = 0;
+    index = 0;
+    while (index < actionSequenceList[1]) {
+        resolveAseElementLinks(*(void **)((char *)actionSequenceList[0] + byteOffset));
+        byteOffset += 4;
+        index += 1;
     }
 }
 
