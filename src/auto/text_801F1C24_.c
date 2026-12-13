@@ -260,7 +260,7 @@ void fn_801F2020(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-void *fn_801F2064(void) {
+void *createTurnSignalSpace(void) {
     /* Allocate an 8-byte CollisionSpace object: set its vtable and load "turn.tex". */
     void *object = operatorNew(8, &lbl_8033A660);
     if (object) { *(void **)object = &gCollisionSpaceVtable; *(int *)((char *)object + 4) = RegisterTextureByName(&sTurnTextureName, 0); }
