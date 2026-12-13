@@ -2826,7 +2826,7 @@ extern "C" s32 fn_800B76E8(s8 drive) {
     return ((StatusFn)fn_800B73E4)();
 }
 
-extern "C" void initVolumeLock(void *state) {
+/* Lazily initializes a volume lock block on first use: creates a 1-permit semaphore at +0x10, stores it at +8, zeroes count fields, sets the +0 flag. */ extern "C" void initVolumeLock(void *state) {
     /* Lazily initialize a counter/semaphore state block on first use. */
     extern s32 pfkCreateSemaphore(void *);
     struct Args { s32 a; s32 b; void *c; } args;
