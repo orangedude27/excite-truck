@@ -297,7 +297,7 @@ void fn_80033AAC(void *paramBlock, void *values) {
 
 /* Copy four filter coefficient halfwords into the AX voice parameter block and
  * mark the filter coefficients for re-sync, with interrupts disabled. */
-void axUpdateLpfCoefficients(void *paramBlock, void *coeffs) {
+/* Copy four LPF coefficient halfwords into the AX voice parameter block and set its re-sync flag, with interrupts disabled. */ void axUpdateLpfCoefficients(void *paramBlock, void *coeffs) {
     int state = OSDisableInterrupts();
     *(unsigned short *)((char *)paramBlock + 0x1FC) = *(unsigned short *)coeffs;
     *(unsigned short *)((char *)paramBlock + 0x1FE) = *(unsigned short *)((char *)coeffs + 2);
