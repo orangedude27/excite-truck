@@ -192,7 +192,7 @@ extern int lbl_8033A628, lbl_8033A8C8, lbl_8033A660, lbl_8033AC58;
 __declspec(section ".data") extern int lbl_8033A660;
 __declspec(section ".data") extern int lbl_8033AC58;
 extern char lbl_8033A808[];
-__declspec(section ".data") extern int lbl_8033A958;
+__declspec(section ".data") extern int gCollisionSpaceVtable;
 extern int lbl_8055B128;
 extern float lbl_80562F40;
 #pragma push
@@ -263,7 +263,7 @@ void fn_801F2020(void) {
 void *fn_801F2064(void) {
     /* Allocate an 8-byte CollisionSpace object: set its vtable and load "turn.tex". */
     void *object = operatorNew(8, &lbl_8033A660);
-    if (object) { *(void **)object = &lbl_8033A958; *(int *)((char *)object + 4) = RegisterTextureByName(&lbl_8033AC58, 0); }
+    if (object) { *(void **)object = &gCollisionSpaceVtable; *(int *)((char *)object + 4) = RegisterTextureByName(&lbl_8033AC58, 0); }
     return object;
 }
 #pragma pop
@@ -894,7 +894,7 @@ check:
 void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
     /* Scalar-deleting destructor for CollisionSpace: reset vtable, destroy owned subobject, and optionally free. */
     if (arg0 != 0) {
-        *(void **)arg0 = &lbl_8033A958;
+        *(void **)arg0 = &gCollisionSpaceVtable;
         releaseTextureRef(*(void **)((char *)arg0 + 4));
         if (arg1 > 0)
             fn_80128668(arg0);
