@@ -11,7 +11,7 @@ extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 #pragma scheduling invalid_target
 /* Initialize a subsystem: reset its state and construct two fixed-size object arrays
  * (8 elements of 0x18 bytes, 0x20 elements of 0x4C4 bytes) using empty constructors. */
-void fn_801D3264(void) {
+void initSoeventSystem(void) {
     fn_8000D838(&lbl_8055E928);
     fn_8002F53C(lbl_80438898, fn_801D32CC, 0, 0x18, 8);
     fn_8002F53C(soeventClassTable, fn_801D32C8, 0, 0x4C4, 0x20);
@@ -19,5 +19,5 @@ void fn_801D3264(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801D3264_0)(void) = fn_801D3264;
+__declspec(section ".ctors") void (* const _ctor_fn_801D3264_0)(void) = initSoeventSystem;
 #pragma force_active reset
