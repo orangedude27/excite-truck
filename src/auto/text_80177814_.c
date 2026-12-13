@@ -1286,7 +1286,7 @@ extern int fn_801787B4(void *);
 extern void fn_80177F40(void);
 extern long lbl_80430850[];
 #pragma cplusplus on
-extern "C" void runPostRaceObjectUpdates(void) {
+/* Post-race physics step: run each registered object's vtable+0x14 hook. */ extern "C" void runPostRaceObjectUpdates(void) {
     /* Post-race physics step (flagged by sPostRacePhysicsPending, cleared by stepPhysicsStateMachine):
      * run each registered object's vtable+0x14 hook. */
     class Element {
