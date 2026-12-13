@@ -11,7 +11,7 @@ extern f32 lbl_8055F030;
 extern f32 lbl_80563610;
 extern f64 lbl_80563638;
 extern f32 sMillisPerSecond;
-extern f32 lbl_80563648;
+extern f32 sPhasePeriod;
 extern u32 screenWidthPx;
 extern u32 screenHeightPx;
 extern f32 lbl_80563614;
@@ -553,16 +553,16 @@ void updateUiAnimationClock(s32 useTickTime) {
     if (useTickTime == 1) {
         s32 ticks = KERNEL_GetTimeMs();
         f32 tickSeconds = ticks;
-        updateTimePhase(tickSeconds / sMillisPerSecond, lbl_80563648);
+        updateTimePhase(tickSeconds / sMillisPerSecond, sPhasePeriod);
     } else {
-        updateTimePhase(getActiveTimeSeconds(), lbl_80563648);
+        updateTimePhase(getActiveTimeSeconds(), sPhasePeriod);
     }
 }
 #pragma dont_inline on
 float getUiAnimPhase(long useTickTime) {
 #define kDisabledPhase lbl_80563610    /* 1.0f returned while the animation clock is off */
 #define kMillisPerSecond sMillisPerSecond  /* 1000.0f */
-#define kAnimPeriod lbl_80563648       /* 2.0f period passed to computeMirroredPhase */
+#define kAnimPeriod sPhasePeriod       /* 2.0f period passed to computeMirroredPhase */
     /* Sample the UI animation clock: 1.0 while disabled, otherwise the mirrored
      * [0,1] phase of a 2-second period, taken from tick time (mode 1) or the
      * accumulated frame timer. */
@@ -582,7 +582,7 @@ float getUiAnimPhase(long useTickTime) {
 #undef kAnimPeriod
 }
 #pragma dont_inline reset
-extern f32 lbl_80563610, sMillisPerSecond, lbl_80563648;
+extern f32 lbl_80563610, sMillisPerSecond, sPhasePeriod;
 extern u32 screenWidthPx, screenHeightPx;
 float computeMirroredPhase(float, float);
 /* Reset a selected-item color field to the default highlight color 0xFFFFCA44
