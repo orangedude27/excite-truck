@@ -28,7 +28,7 @@ extern void *operatorNew(int, void *);
 extern void registerManager(void *);
 extern int sNw4rEffectVTable[];
 extern int sPathManVTable[];
-extern void *lbl_8055AD98;
+extern void *sPathmanHeapTag;
 extern void *gPathManInstance;
 
 #pragma push
@@ -38,7 +38,7 @@ extern void *gPathManInstance;
 void pathmanCreate(void) {
     void *pathMan;
     void **vtable;
-    pathMan = operatorNew(0x580C, &lbl_8055AD98);
+    pathMan = operatorNew(0x580C, &sPathmanHeapTag);
     if (pathMan != 0) {
         *(void **)pathMan = sNw4rEffectVTable;
         registerManager(pathMan);
