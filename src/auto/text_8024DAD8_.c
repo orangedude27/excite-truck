@@ -2799,15 +2799,17 @@ static inline f32 fn_80252238_fabs(f32 x) {
 }
 #pragma scheduling on
 s32 vehicleSelectOnConfirmKey(void *object, s32 inputCode) {
-    /* On confirm input (13), close this selector with result 0 and report handled if either decaying value has settled to ~0. */
-    #define valueA       (*(f32 *)((char *)object + 0x194))
-    #define valueB       (*(f32 *)((char *)object + 0x198))
+    /* Confirm key (13) of the vehicle-select screen: once either of its fade timers
+       (+0x194/+0x198) has settled to zero, close the screen with result 0 and
+       report the key as handled. */
+    #define fadeTimerA   (*(f32 *)((char *)object + 0x194))
+    #define fadeTimerB   (*(f32 *)((char *)object + 0x198))
     #define restEpsilon  s_floatEpsilon
     #define requestClose requestFadeResult
 
     if (inputCode == 13 &&
-        (fn_80252238_fabs(valueA) <= restEpsilon ||
-         fn_80252238_fabs(valueB) <= restEpsilon)) {
+        (fn_80252238_fabs(fadeTimerA) <= restEpsilon ||
+         fn_80252238_fabs(fadeTimerB) <= restEpsilon)) {
         requestClose(object, 0);
         return 1;
     }
@@ -2815,8 +2817,8 @@ s32 vehicleSelectOnConfirmKey(void *object, s32 inputCode) {
 
     #undef requestClose
     #undef restEpsilon
-    #undef valueB
-    #undef valueA
+    #undef fadeTimerB
+    #undef fadeTimerA
 }
 
 #pragma push
