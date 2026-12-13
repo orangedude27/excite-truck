@@ -97,7 +97,7 @@ extern "C" void exitAllManagers(void) {
     }
 }
 #pragma cplusplus on
-extern "C" void updateAllManagers(void) {
+/* Run every registered boot-time manager's update virtual (vtable +0x14). */ extern "C" void updateAllManagers(void) {
     class Dummy_801D0ED4 {
     public:
         virtual void m0();
