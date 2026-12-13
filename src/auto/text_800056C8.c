@@ -67,7 +67,7 @@ extern s32 drawShadowedText(s32, s32, void *, void *, f32, f32, f32);
 extern int sprintf(char *, const char *, ...);
 extern u8 pressToResetText[];
 extern s32 resetButtonName;
-extern s32 lbl_80558948;
+extern s32 percentSStr;
 extern f32 resetTextSize;
 extern f32 resetTextY;
 extern u8 lbl_802FB0C8[];
@@ -1158,16 +1158,16 @@ void drawAwardsList(void *screen) {
                 centis = (s32)(hundred * bestTime) - seconds * 100;
                 boundedSprintf(timeText, 8, lbl_80558940, seconds, centis);
             }
-            drawScaledText(-0x100, 0x41, (void *)&lbl_80558948,
+            drawScaledText(-0x100, 0x41, (void *)&percentSStr,
                         lbl_80560180, textX, (rowY - rowGap) - textLift, timeText);
             textX += timeAdvance;
         } else {
-            drawScaledText(-0x100, 0x41, (void *)&lbl_80558948,
+            drawScaledText(-0x100, 0x41, (void *)&percentSStr,
                         lbl_80560180, textX, (rowY - rowGap) - textLift,
                         fn_800122B4(carSlot + 1, rankText));
             textX += nameAdvance;
         }
-        drawScaledText(-0x100, 0x21, (void *)&lbl_80558948,
+        drawScaledText(-0x100, 0x21, (void *)&percentSStr,
                     lbl_80560130, textX, (rowY - rowGap) - textLift,
                     awardCar->name);
     }
@@ -1180,7 +1180,7 @@ void drawResetPrompt(void) {
     char message[0x48];
     if (((s32 *)((u8 *)*(void **)((u8 *)lbl_8055D350 + 0x2C) + 0x2C0))[0] & 0x10) {
         sprintf(message, (const char *)pressToResetText, resetButtonName);
-        ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&lbl_80558948, message, resetTextSize, lbl_8056011C, resetTextY);
+        ((void (*)(s32, s32, const char *, char *, f32, f32, f32, ...))drawShadowedText)(-1, 0x14, (const char *)&percentSStr, message, resetTextSize, lbl_8056011C, resetTextY);
     }
 }
 #pragma scheduling on
