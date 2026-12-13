@@ -38,7 +38,7 @@ typedef struct AchThresholdList {
  * Statistics live in ACH_BLOCK_SIZE-byte blocks: ACH_COUNTER_COUNT lifetime
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
  * lbl_80358698 holds one block per profile (4 of them, indexed by
- * getCurrentIdentSlot), lbl_8035A718 the block in play and sPendingAchievementsBlock this
+ * getCurrentIdentSlot), gAchievementGlobalCounters the block in play and sPendingAchievementsBlock this
  * session's pending additions, merged into it by fn_8001F724/fn_8001F5BC. */
 #define ACH_BLOCK_SIZE 0x820  /* size of one statistics block */
 #define ACH_COUNTER_COUNT 0x14 /* lifetime counters, indexed by counter id */
@@ -411,12 +411,12 @@ void fn_8001F528(void) {
 }
 
 #pragma scheduling on
-extern char lbl_8035A718[0x820];
+extern char gAchievementGlobalCounters[0x820];
 #pragma scheduling on
 #pragma scheduling invalid_target
 /* Clear the active and pending achievements statistics blocks. */
 void fn_8001F578(void) {
-#define sActiveAchievementsBlock lbl_8035A718
+#define sActiveAchievementsBlock gAchievementGlobalCounters
     memset(sActiveAchievementsBlock, 0, 0x820);
     memset(sPendingAchievementsBlock, 0, 0x820);
 #undef sActiveAchievementsBlock
@@ -476,11 +476,11 @@ void fn_8001F5BC(const void *arg0, const void *arg1, int arg2)
 }
 /* RealName: Achievements_CommitPendingSessionStats (merge pending session stats into active block, then clear pending)
  * Merges sPendingAchievementsBlock (pending session achievements/statistics block) into
- * lbl_8035A718 (active achievements block) and resets the pending block.
+ * gAchievementGlobalCounters (active achievements block) and resets the pending block.
  */
 void fn_8001F724(void) {
 #define AchMergeBlocks fn_8001F5BC
-#define sActiveAchievementsBlock lbl_8035A718
+#define sActiveAchievementsBlock gAchievementGlobalCounters
     ((void (*)())AchMergeBlocks)(sActiveAchievementsBlock, sPendingAchievementsBlock);
     memset(sPendingAchievementsBlock, 0, 0x820);
 #undef AchMergeBlocks
@@ -527,11 +527,11 @@ void addAchievementCounterValue(s32 counterId, s32 amount) {
 #pragma scheduling on
 extern char lbl_802FE0A0[];
 extern char lbl_80358698[];
-extern char lbl_8035A718[];
+extern char gAchievementGlobalCounters[];
 s32 getAchievementCounterValue(s32 counterId, s32 profileIndex) {
     /* Return the stored achievements value for a counter in the given profile block. */
     if (profileIndex >= 0 && (u32)profileIndex < 4) {
-        return *(s32 *)(lbl_8035A718 + counterId * 4)
+        return *(s32 *)(gAchievementGlobalCounters + counterId * 4)
              + *(s32 *)(lbl_80358698 + profileIndex * 0x820 + counterId * 4);
     }
     Abend_Log(lbl_802FE0A0);
