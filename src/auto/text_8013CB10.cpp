@@ -774,7 +774,7 @@ extern "C" u32 fn_8013D148(u8 *arg0, f32 arg1) {
     #undef itemBase
 }
 
-extern "C" u32 fn_8013D18C(u32 arg0) {
+extern "C" u32 getZoneEffectColor(u32 arg0) {
     /* Return one of six constant values selected by the given index (modulo 6). */
     u32 index = arg0 % 6;
     s32 values[6];
@@ -3422,7 +3422,7 @@ extern "C" ZoneState28 fn_80142118(ZoneState28 state) {
     if (*(s32 *)((u8 *)mgr + 0x68) < *(s32 *)(*(s32 **)((u8 *)mgr + 0x64)) - 1) {
         *(s32 *)((u8 *)mgr + 0x68) += 1;
         *(f32 *)((u8 *)mgr + 0x70) = getGameElapsedSeconds((u8 *)mgr + 0x6C);
-        *(s32 *)((u8 *)mgr + 0x288) = fn_8013D18C(*(s32 *)((u8 *)mgr + 0x68));
+        *(s32 *)((u8 *)mgr + 0x288) = getZoneEffectColor(*(s32 *)((u8 *)mgr + 0x68));
         result = 1;
     }
     return result;
@@ -3969,7 +3969,7 @@ extern "C" void fn_80142D4C(void *arg0)
     *((f32 *) (self + 0x88)) = missing;
     *((f32 *) (self + 0x90)) = missing;
   }
-  *((s32 *) (self + 0x288)) = fn_8013D18C(0);
+  *((s32 *) (self + 0x288)) = getZoneEffectColor(0);
   {
     register f32 negative = 1.0f;
     register f32 defaultValue = -999.9f;
