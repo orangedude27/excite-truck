@@ -2321,7 +2321,7 @@ void fn_801C7EF4(void) {
 extern char lbl_8055A964[7];
 /* Saves the current string buffer (consoleLine) into lbl_80438280, clears the
  * current buffer, and defaults the saved buffer to "all" if it is empty. */
-void fn_801C7F00(void) {
+void applyWhoListAll(void) {
     strcpy(lbl_80438280, consoleLine);
     strcpy(consoleLine, emptyLineString);
     if (lbl_80438280[0] == 0) strcpy(lbl_80438280, lbl_8055A964);
@@ -3086,7 +3086,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0x140)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C7F00;
+  items[0].callback = (void *) applyWhoListAll;
   items[0, 0].id = 0x15;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x140)));
