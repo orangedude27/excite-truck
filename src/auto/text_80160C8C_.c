@@ -1338,6 +1338,9 @@ extern s32 MSingle_DoEventForTarget(s32, void *);
 extern s32 getInputNibble(void);
 extern s32 saveGameNow(void);
 #pragma cplusplus on
+/* A contest's parameter table (ContestEntry+0x20) seen through the slots the
+ * tutorial start needs: 0x0C "has element named X", 0x14 "string value of X",
+ * 0x1C "index of X" (both used for the "player_car"/"player_color" entries). */
 struct Obj_80161F10 {
     virtual void unused0();
     virtual s32 has(const char *);
