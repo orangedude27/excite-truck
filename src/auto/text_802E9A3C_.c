@@ -1259,7 +1259,7 @@ void* fn_802EC124(void) {
 
 /* Clear the pending track-music song request: reset the song index the audio
  * thread picks up (lbl_80560078, -1 = no request) back to -1. */
-void fn_802EC12C(void) {
+void clearTrackMusicRequest(void) {
 #define gPendingSong lbl_80560078
     gPendingSong = (void*)-1;
 #undef gPendingSong

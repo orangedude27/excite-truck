@@ -71,7 +71,7 @@ extern void requestMp3Abort(void);
 extern float lbl_80563400;
 extern void fn_802EC1C0();
 extern void fn_802EC1E4();
-extern long fn_802EC12C();
+extern long clearTrackMusicRequest();
 extern long getTrackMusicSongCount(void);
 // Returns the "no song" sentinel (-1). Callers sometimes pass a mode argument (0/1/2), but this stub ignores it and always reports no song.
 long trackMusicNoneSong(void) { return -1; }
@@ -496,7 +496,7 @@ void resolveTrackMusicSelection(void) {
 #define ROWS_PER_PAGE 10
     long track;
 
-    fn_802EC12C();
+    clearTrackMusicRequest();
     requestMp3Abort();
     if (SELECTION == OFF) {
         SONG = ((long (*)(long))trackMusicNoneSong)(0);
@@ -609,7 +609,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     void *audioContainer;
     struct Dummy_802113D8 *resourceObj;
 
-    fn_802EC12C();
+    clearTrackMusicRequest();
     request = SELECTION;
     if (request == -2) {
         audioContainer = getContestSlotEntry(*(long *)__AXFXGetLfoSinTable_801769CC());
@@ -731,7 +731,7 @@ void fn_8021031C(void) {
 }
  
 extern long createSoundObject(void *, long);
-extern long fn_802EC12C(void);
+extern long clearTrackMusicRequest(void);
 extern void trackMusicSelectSongForEvent(void);
 extern char lbl_8033C9AC[];
 extern long gGoallineSfx;
@@ -743,7 +743,7 @@ void fn_8021037C(void) {
 #define sGoallineSfx gGoallineSfx
     sGoallineSfx = createSoundObject(GOALLINE_SFX_NAME, 1);
     requestMp3Abort();
-    fn_802EC12C();
+    clearTrackMusicRequest();
     trackMusicSelectSongForEvent();
 #undef sGoallineSfx
 #undef GOALLINE_SFX_NAME
@@ -766,7 +766,7 @@ void fn_802103B8(void) {
 extern "C" void trackMusicShutdown(void) {
     class ReleaseableObject { public: virtual void release(long); };
     ((void (*)(float))fn_802EC1C0)(0.0f);
-    fn_802EC12C();
+    clearTrackMusicRequest();
     fn_802EC1E4();
     if (gTrackMusicResource != 0) {
         ((ReleaseableObject *)gTrackMusicResource)->release(1);
@@ -797,7 +797,7 @@ void stopTrackMusic(void) {
     if (isSceneActive() == 0 && fn_801B85CC() == 0 &&
         gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(1)) {
         gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
-        fn_802EC12C();
+        clearTrackMusicRequest();
         requestMp3Abort();
     }
 }
@@ -906,7 +906,7 @@ void trackMusicUpdate(unsigned char mute) {
     }
     songCount = getTrackMusicSongCount();
     if (songCount != gTrackMusicSongCount) {
-        fn_802EC12C();
+        clearTrackMusicRequest();
         trackMusicRebuildSongList();
         trackMusicSelectSongForEvent();
         gTrackMusicListChanged = 1;
@@ -925,15 +925,15 @@ void trackMusicUpdate(unsigned char mute) {
     if (gTrackMusicCurrentSong != -1) {
         if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(0) && overlayUp != 0) {
             gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(2);
-            fn_802EC12C();
+            clearTrackMusicRequest();
             requestMp3Abort();
         } else if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(2) && overlayUp == 0) {
             gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(0);
-            fn_802EC12C();
+            clearTrackMusicRequest();
             requestMp3Abort();
         } else if (gTrackMusicCurrentSong == ((long (*)(long))trackMusicNoneSong)(0) && sceneActive != 0) {
             gTrackMusicCurrentSong = ((long (*)(long))trackMusicNoneSong)(1);
-            fn_802EC12C();
+            clearTrackMusicRequest();
             requestMp3Abort();
         }
         holdSongChange = 0;
