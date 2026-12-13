@@ -1277,7 +1277,7 @@ extern char sWheelModInvalidStatePanic[];
 #pragma pop
 short fn_801EAC3C(void);
 int initBaseObject(void);
-int fn_801EAB80(void *, int);
+int appendInitRecord(void *, int);
 int fn_80297988(void *);
 int memset(void *, int, unsigned int);
 extern char gWorldObjectVTable[];
@@ -1287,7 +1287,7 @@ extern char gWorldObjectVTable[];
 void *initWorldObject(void *object, int initRecord) {
     initBaseObject();
     *(int **)object = (int *)gWorldObjectVTable;
-    fn_801EAB80(object, initRecord);
+    appendInitRecord(object, initRecord);
     memset((char *)object + 0x3C, 0, 0x44);
     *(int *)((char *)object + 0x80) = 0;
     fn_80297988(object);

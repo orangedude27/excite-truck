@@ -25,7 +25,7 @@ public:
 };
 #pragma cplusplus off
 extern void copyTransformFields(void *, void *);
-extern void fn_801EAB80(void*, s32);
+extern void appendInitRecord(void*, s32);
 extern u8 gSeqHeapVTable[];
 
 extern int fn_80128668();
@@ -64,7 +64,7 @@ void initBaseObject(void * __restrict object) {
 }
 
 /* Trampoline during SeqHeap setup: forward (id, object+0x34, object) to fn_80176948. */
-void fn_801EAB80(void *object, long id) {
+void appendInitRecord(void *object, long id) {
     fn_80176948(id, (long)object + 0x34, (long)object);
 }
 
@@ -120,7 +120,7 @@ void* seqHeapInit(void* object, s32 sequenceId, s32 heapSize) {
     initBaseObject(object);
     *(u32*)object = (u32)gSeqHeapVTable;
     *(s32*)((u8*)object + 0x3C) = mrModelCreateFromPath(heapSize, 0, 0);
-    fn_801EAB80(object, sequenceId);
+    appendInitRecord(object, sequenceId);
     return object;
 }
 #pragma scheduling on
@@ -159,7 +159,7 @@ void fn_801EAD5C(void* obj) {
 void *initModelInstanceObject(void *arg0, s32 arg1) {
     initBaseObject(arg0);
     *(void **)arg0 = gModelInstanceVTable;
-    fn_801EAB80(arg0, arg1);
+    appendInitRecord(arg0, arg1);
     memset((u8 *)arg0 + 0x3C, 0, 0x40);
     *(s32 *)((u8 *)arg0 + 0x70) = -1;
     return arg0;
@@ -259,5 +259,5 @@ extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void initBaseObject(void*);
-extern void fn_801EAB80(void*, s32);
+extern void appendInitRecord(void*, s32);
 extern u8 gSeqHeapVTable[];
