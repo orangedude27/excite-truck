@@ -378,7 +378,7 @@ extern "C" s32 getAiConfigString(s32 configKey, s32 fallback) {
 /* Returns the global AI rate scale in lbl_8055E0A8, computed from track data
  * during setup (fn_8013477C) and used as a multiplier in AI driver math
  * (fn_80134E34, computeAIDriverControls). */
-f32 fn_80134C1C(void) {
+f32 getAiRateScale(void) {
     return lbl_8055E0A8;
 }
   
@@ -488,7 +488,7 @@ f32 getAiListLength(void) {
     return getBaseAiListLength();
 }
 
-extern f32 fn_80134C1C(void);
+extern f32 getAiRateScale(void);
 extern f32 fn_80134D20(void);
 extern f32 getAiListLength(void);
 #pragma dont_inline on
@@ -510,7 +510,7 @@ f32 fn_80134E34(f32 value) {
     } else {
         clampedValue = value;
     }
-    rate = fn_80134C1C();
+    rate = getAiRateScale();
     return fn_80134D20() - clampedValue * rate;
 }
 #pragma scheduling on

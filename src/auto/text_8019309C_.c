@@ -1295,7 +1295,7 @@ float smoothPingPongInterp(float start, float end, float period, float phase) {
     }
     return start + eased * (end - start);
 }
-extern float fn_80134C1C(void);
+extern float getAiRateScale(void);
 extern int fn_801769A8(void);
 extern float fn_801B3064(void);
 extern void *getDeitySlot(int);
@@ -1337,7 +1337,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
     rateScale = *(float *)((char *)work + 0x34);
     out[0] += *(float *)(driver + 0x58) * rateScale;
     out[1] += *(float *)(driver + 0x5C) * rateScale;
-    rateScale = fn_80134C1C();
+    rateScale = getAiRateScale();
 
     if (fn_801769A8() & 0x400) {
         float endValue = sCurrentGameTime;

@@ -172,7 +172,7 @@ extern "C" unsigned int fn_801B3050(unsigned int);
 extern "C" float fn_80139048(void);
 extern "C" void *getSceneCallbackSingleton(float);
 extern "C" float fn_801B79AC(void);
-extern "C" float fn_80134C1C(void);
+extern "C" float getAiRateScale(void);
 extern "C" void applyPathSample(int, int, int, float, float, float);
 extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
 /* Set up an audio placement for start modes 1/2: derive the interpolation from
@@ -219,7 +219,7 @@ extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
     interp = ((int *)((char *)__AXFXGetLfoSinTable_801769CC() + 0x10))[0] & 1 ? interp : delta + interp;
     applyPathSample((int)placement, voiceSource, 0, side, interp, lbl_80562708);
     if (*(int *)((char *)placement + 0x44) == 1) {
-        float scale = fn_80134C1C();
+        float scale = getAiRateScale();
         *(float *)((char *)placement + 0x30) = *(float *)((char *)placement + 0x18) * scale;
         *(float *)((char *)placement + 0x34) = *(float *)((char *)placement + 0x1C) * scale;
         *(float *)((char *)placement + 0x38) = *(float *)((char *)placement + 0x20) * scale;
