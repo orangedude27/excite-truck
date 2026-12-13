@@ -2479,16 +2479,16 @@ int fn_801D7214(int self) {
 
 /* Reset this object's state: clear its timer data, mark it idle, clear the linked
    object's active flags if present, and clear the running flag. */
-void resetRingMasterASE(void *self) {
-    char *linked;
-    deactivateModelEntry((char *)self + 8);
-    linked = *(char **)((char *)self + 0x38);
-    *(volatile int *)((char *)self + 4) = 1;
-    if (linked != 0 && *(unsigned char *)(linked + 0x19) != 0) {
-        *(unsigned char *)(linked + 0x4A) = 1;
-        *(unsigned char *)(linked + 0x4C) = 0;
+/* Reset a RingMaster_ASE element: deactivate its model entry, return it to idle (state 1), clear its linked target's flags when active, and unlatch the trigger. */ void resetRingMasterASE(void *element) {
+    char *targetObject;
+    deactivateModelEntry((char *)element + 8);
+    targetObject = *(char **)((char *)element + 0x38);
+    *(volatile int *)((char *)element + 4) = 1;
+    if (targetObject != 0 && *(unsigned char *)(targetObject + 0x19) != 0) {
+        *(unsigned char *)(targetObject + 0x4A) = 1;
+        *(unsigned char *)(targetObject + 0x4C) = 0;
     }
-    *(unsigned char *)((char *)self + 0x34) = 0;
+    *(unsigned char *)((char *)element + 0x34) = 0;
 }
 
 extern void *operatorNew(int, void *);
