@@ -239,7 +239,7 @@ void fn_8000F2EC(void) {
  * font; the caller fn_8000F884 passes that one name twice.
  * (rename_symbol is refused here, so the suggested name
  * DashHelper_LoadBannerResources only lives in this comment.) */
-void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
+void loadInterludeBannerResources(const char *artName, const char *fontName, s32 otherFontName) {
 #define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
 #define VALUE_FONT gValueBannerFont /* font of the value banner drawValueBanner */
 #define INTERLUDE_FONT gInterludeBannerFont /* font of the interlude banner drawInterludeBanner */
@@ -251,7 +251,7 @@ void fn_8000F330(const char *artName, const char *fontName, s32 otherFontName) {
 #undef INTERLUDE_FONT
 }
 
-/* Free the interlude banner resources (art set and two font objects) loaded by fn_8000F330. */
+/* Free the interlude banner resources (art set and two font objects) loaded by loadInterludeBannerResources. */
 void releaseInterludeBannerResources(void) {
     if (gInterludeArtFile != 0) {
         releaseArtSet(gInterludeArtFile);
@@ -520,7 +520,7 @@ u32 __repair_phase_id;
     ((void (*)(s32))fn_8000F188)((s32)(base + 0x1D0));
     ((void (*)(s32, s32))fn_8000F2A8)((s32)(base + 0x1E0), (s32)(base + 0x1F0));
     ((void (*)(s32))fn_8000F1E0)((s32)(base + 0x200));
-    ((void (*)(s32, s32, s32))fn_8000F330)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
+    ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
     ((void (*)(s32))fn_8000F440)((s32)(base + 0x228));
     ((void (*)(s32))fn_8000F3E8)((s32)(base + 0x238));
     ((void (*)(s32))fn_8000F498)((s32)(base + 0x244));
@@ -712,7 +712,7 @@ extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern f32 lbl_80560308, lbl_8056030C, lbl_80560310, lbl_80560314;
 extern f32 lbl_805602B0, lbl_805602E8;
 
-/* Resources fn_8000F330 loads for the interlude banner (names from the string
+/* Resources loadInterludeBannerResources loads for the interlude banner (names from the string
  * table at lbl_802FC2A8: "interlude.art" and the "uifnt.gtx" UI font). */
 #define INTERLUDE_ART gInterludeArtFile /* "interlude.art" sprite sheet, 0 when absent */
 #define INTERLUDE_FONT gInterludeBannerFont /* "uifnt.gtx" */
