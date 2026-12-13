@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8000D838(void *);
-extern int lbl_8055E290;
+extern int sSpectrumStateNode;
 extern int lbl_8055E298;
 extern float sSpectrumBinScale;
 extern int sSpectrumBinCount;
@@ -12,7 +12,7 @@ extern float lbl_80561808;
 extern float lbl_80561828;
 void initSpectrumEffectState(void) {
     /* Initialize a small state node and precompute spatial bin/range parameters from configuration floats. */
-    fn_8000D838(&lbl_8055E290);
+    fn_8000D838(&sSpectrumStateNode);
     lbl_8055E298 = 0xFFFF0000;
     sSpectrumBinScale = lbl_80561800 * lbl_80561804;
     sSpectrumBinCount = (int)(lbl_80561828 * (lbl_80561808 / lbl_80561800)) + 1;
