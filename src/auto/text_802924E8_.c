@@ -1115,18 +1115,18 @@ void fn_80293AF4(ChunkSys *effect) {
 #undef ChunkSys_ter_update
 }
 
-void drawTerrainChunks(void *arg0) {
+/* Ter chunk effect's draw virtual: submit each terrain chunk record as a model instance via MRModel_SetInstanceTransform, picking the model handle by the record's slot byte. */ void drawTerrainChunks(void *effect) {
     /* For each active terrain-effect record, dispatch it with MRModel_SetInstanceTransform
      * using the per-record slot byte to select the base object pointer. */
-    u8 *record = (u8 *)arg0 + 0x2C;
+    u8 *record = (u8 *)effect + 0x2C;
     s32 i = 0;
     goto check;
 body:
-    MRModel_SetInstanceTransform(*(void **)((u8 *)arg0 + (*(u8 *)(record + 0x48) * 4) + 8), record);
+    MRModel_SetInstanceTransform(*(void **)((u8 *)effect + (*(u8 *)(record + 0x48) * 4) + 8), record);
     record += 0x4C;
     i++;
 check:
-    if (i < *(s32 *)((u8 *)arg0 + 0x4C2C)) goto body;
+    if (i < *(s32 *)((u8 *)effect + 0x4C2C)) goto body;
 }
 
 typedef struct { unsigned int first, second; } WordPair;
