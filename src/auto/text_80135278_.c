@@ -1122,7 +1122,7 @@ void fn_80136768(void) {
 }
 
 #pragma cplusplus on
-extern "C" void startPathFollower(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* For objects whose virtual kind (vtable +0xC) reports 1: initialize the object's path follower at point/hint with start node 0, like restartPathFollower but without the restart flag. */ extern "C" void startPathFollower(void *object, s32 unused, s32 point, s32 hint, s32 unused2) {
     struct Dummy {
         virtual s32 f0();
         virtual s32 f1();
@@ -1130,9 +1130,9 @@ extern "C" void startPathFollower(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
 #define GetObjectType f1
 #define InitPathFollower initPathFollower
     /* Calls a virtual type/getter on arg0; if it reports type 1, initializes the path follower state. */
-    s32 objectType = ((Dummy *)arg0)->GetObjectType();
+    s32 objectType = ((Dummy *)object)->GetObjectType();
     if (objectType == 1) {
-        InitPathFollower((Unk_80135278 *)arg0, arg2, arg3, 0);
+        InitPathFollower((Unk_80135278 *)object, point, hint, 0);
     }
 #undef GetObjectType
 #undef InitPathFollower
