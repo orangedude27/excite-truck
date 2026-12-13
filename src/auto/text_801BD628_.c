@@ -21,13 +21,13 @@ extern int freeNewArrayBlock(int);
 /* The per-vehicle simulation pools built by initializeVehiclePools (8 vehicles): one block
  * per list from the ring-buffer allocator, every list indexed by slot.  The
  * names are the game's own allocation tags ("masslist", "cslist", ...). */
-int isMassPositionValid(float *arg0) {
+/* Returns 1 when all three components of a mass position lie within +/-100000, else 0; carPostUpdate uses it to detect illegal mass positions. */ int isMassPositionValid(float *pos) {
     /* Return 1 if all three components are within the finite bounds
        [-100000, 100000], else 0. */
     int result = 0;
-    if (arg0[0] >= massPosBound && arg0[0] <= massPosBoundHi &&
-        arg0[1] >= massPosBound && arg0[1] <= massPosBoundHi &&
-        arg0[2] >= massPosBound && arg0[2] <= massPosBoundHi) {
+    if (pos[0] >= massPosBound && pos[0] <= massPosBoundHi &&
+        pos[1] >= massPosBound && pos[1] <= massPosBoundHi &&
+        pos[2] >= massPosBound && pos[2] <= massPosBoundHi) {
         result = 1;
     }
     return result;
