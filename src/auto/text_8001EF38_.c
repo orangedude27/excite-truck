@@ -73,7 +73,7 @@ void addPendingNamedValue();
 void fn_8001F724();
 void fn_8001F780();
 s32 computeAchievementLevel();
-s32 fn_8001FA20();
+s32 getCounterLevelValue();
 s32 fn_8001FA8C();
 
 extern void MemcardRegisterChunk(int, int, void *, int, void (*)(long));
@@ -150,7 +150,7 @@ s32 fn_8001EF9C(s32 coefIndex) {
 }
 
 /* Return the value needed to reach a given level of the achievement counter. */ s32 getAchievementLevelValue(s32 counter, s32 level) {
-#define GetAchLevelValue fn_8001FA20
+#define GetAchLevelValue getCounterLevelValue
     /* Thunk: return the threshold value needed to reach the given level for the given counter. */
     return GetAchLevelValue(counter, level);
 #undef GetAchLevelValue
@@ -585,7 +585,7 @@ no_coef:
 }
 #pragma scheduling on
 /* Get the threshold value for a lifetime counter level (1-based); returns -1 if invalid, 0 if counter unavailable. */
-s32 fn_8001FA20(s32 counter, s32 level) {
+s32 getCounterLevelValue(s32 counter, s32 level) {
     s32 *list;
     s32 rows;
     if (counter < 0) goto no_coef;
