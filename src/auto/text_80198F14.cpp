@@ -3065,8 +3065,8 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
   }
   *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
   *((s32 *) (((u8 *) arg0) + 4)) = arg3;
-  *((s32 *) (((u8 *) arg0) + 8)) = 0;
   *((s32 *) (((u8 *) arg0) + 0x18)) = 0x53504852;
+  *((s32 *) (((u8 *) arg0) + 8)) = 0;
   *((f32 *) (((u8 *) arg0) + 0x10)) = a;
   *((f32 *) (((u8 *) arg0) + 0x14)) = b;
   *((s32 *) (((u8 *) arg0) + 0x20)) = 100;
@@ -3080,7 +3080,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
     py = *((f32 *) (((u8 *) arg2) + 4));
     pz = *((f32 *) (((u8 *) arg2) + 8));
     rad = 0.5f * m;
-    *((void **) arg0) = sSphrShapeVtable;
+    *((void **) arg0) = &sSphrShapeVtable;
     *((f32 *) (((u8 *) arg0) + 0x24)) = rad;
     *((f32 *) (((u8 *) arg0) + 0x34)) = 0.0f;
     *((f32 *) (((u8 *) arg0) + 0x38)) = 0.0f;
@@ -4186,47 +4186,39 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
 {
   f32 t0 = s_floatZero;
   f32 t1 = s_floatZero;
-  f32 temp;
   Vec *mat = *((Vec **) (((u8 *) arg0) + 0xC));
   Vec *axis = (Vec *) (((u8 *) mat) + 0x18);
   Vec *center = (Vec *) (((u8 *) mat) + 0x24);
-  f32 temp2;
   if (fn_8019D484(arg1, arg2, center, axis, &t0, &t1) == 0)
   {
     goto fail;
   }
-  f32 neg_extent = -(*((f32 *) (((u8 *) arg0) + 0x28)));
   f32 extent = *((f32 *) (((u8 *) arg0) + 0x28));
-  extent = (extent < t1) ? (t1) : (extent);
-  extent = (extent > neg_extent) ? (neg_extent) : (extent);
-  t1 = extent;
+  f32 neg_extent = -extent;
+  f32 clamped = (extent < t1) ? extent : t1;
+  clamped = (clamped > neg_extent) ? clamped : neg_extent;
+  t1 = clamped;
   if (!((t0 > s_floatZero) && (t0 < (*arg3))))
   {
     goto fail;
   }
   Vec p;
   Vec q;
-  f32 by = arg2->y;
-  f32 bx = arg2->x;
-  f32 bz = arg2->z;
-  f32 t = (f32) ((f64) extent);
-  f32 px = bx * t0;
-  f32 pz = t0 * bz;
-  f32 py = by * t0;
-  f32 ax = arg1->x;
-  f32 ay = arg1->y;
-  f32 az = arg1->z;
-  temp2 = (px) + (ax);
-  p.x = temp2;
-  temp = ay + py;
-  p.y = temp;
-  p.z = az + pz;
+  f32 t = (f32) ((f64) clamped);
+  f32 rx = arg1->x + arg2->x * t0;
+  f32 ry = arg1->y + arg2->y * t0;
+  f32 rz = arg1->z + arg2->z * t0;
+  p.x = rx;
+  p.y = ry;
+  p.z = rz;
   q.x = center->x + (axis->x * t);
   q.y = center->y + (axis->y * t);
   q.z = center->z + (axis->z * t);
   if (PSVECSquareDistance(&p, &q) < ((*((f32 *) (((u8 *) arg0) + 0x24))) * (*((f32 *) (((u8 *) arg0) + 0x24)))))
   {
-    arg4->x = p.x - q.x;
+    f32 temp;
+    temp = p.x - q.x;
+    arg4->x = temp;
     arg4->y = p.y - q.y;
     arg4->z = p.z - q.z;
     f32 mag = PSVECMag(arg4);
@@ -4240,7 +4232,6 @@ extern "C" s32 fn_801A15CC(void *arg0, Vec *arg1, Vec *arg2, f32 *arg3, Vec *arg
   }
   fail:
   return 0;
-
 }
 /* Draw a solid yellow debug beam along a capsule collision shape's axis, from center - axis*extent to center + axis*extent; the beam width scales with the capsule radius. */
 extern "C" void debugDrawCapsule(void* capsule) {
@@ -6116,7 +6107,7 @@ extern "C" void fn_801A47C8(void* group) {
     }
 }
 #pragma pop
-extern "C" void fn_801A47FC(void* group) {
+extern "C" void prepareCollisionGroup(void* group) {
     /* Iterates a group's entries and calls fn_801A49E8 on each, if the group is non-null. */
     register s32* groupData = (s32*)group;
     if (groupData == 0) {

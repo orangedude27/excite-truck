@@ -38,7 +38,7 @@ void gatherPhobLists(void *, s32 *, f32 *);
 s32 rayCastTrackMesh(void *, f32 *, f32 *, s32, s32 *);
 void Abend_Log(const char *, ...);
 void fn_801A47C8(void);
-void fn_801A47FC(int);
+void prepareCollisionGroup(int);
 void buildObstacleParamRegistry(int *, int);
 #pragma use_lmw_stmw off
 #pragma push
@@ -160,7 +160,7 @@ void fn_801E21B4(void *collisionGroup) {
 #define gCollisionGroupsReady collisionGroupsReady
 #define gPrimaryCollisionGroup primaryCollisionGroup
 #define gSecondaryCollisionGroup secondaryCollisionGroup
-#define CollisionGroup_prepare fn_801A47FC
+#define CollisionGroup_prepare prepareCollisionGroup
 #define CollisionSystem_commit buildObstacleParamRegistry
     int resourceHandles[2];
     int *resourceCursor;
