@@ -10302,21 +10302,21 @@ extern "C" void fn_800C687C(void) {
 
 /* Updates the home button sound archive player and, for the first four slots,
  * advances controller sound state from the manager object. */
-extern "C" void HomeButton_updateSound(void) {
-    s32 index;
-    u8 *manager;
-    manager = (u8 *)gHomeButton;
-    if (*(void **)(manager + 0x5C0) != NULL) {
-        Update__Q36nw4hbm3snd18SoundArchivePlayerFv(*(void **)(manager + 0x5C0));
+/* Per-frame sound update: advance the HBM sound archive player at +0x5C0, then each of the four controllers' sound player (pointers at +0x254..+0x260). */ extern "C" void HomeButton_updateSound(void) {
+    s32 i;
+    u8 *homeButton;
+    homeButton = (u8 *)gHomeButton;
+    if (*(void **)(homeButton + 0x5C0) != NULL) {
+        Update__Q36nw4hbm3snd18SoundArchivePlayerFv(*(void **)(homeButton + 0x5C0));
     }
-    index = 0;
+    i = 0;
     do {
-        if (index < 4) {
-            updateSound__Q210homebutton10ControllerFv(*(void **)(manager + 0x254));
+        if (i < 4) {
+            updateSound__Q210homebutton10ControllerFv(*(void **)(homeButton + 0x254));
         }
-        index += 1;
-        manager += 4;
-    } while (index < 4);
+        i += 1;
+        homeButton += 4;
+    } while (i < 4);
 }
 
 extern "C" void *__ct__Q34nw4r3lyt8DrawInfoFv(void *);
