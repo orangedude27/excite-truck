@@ -6651,9 +6651,12 @@ extern "C" void notifySelectionChanged(void);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_805634F4;
 extern "C" f32 lbl_80563534;
-static inline void fn_80223280_screen_touch(f32, f32) {}
 #pragma push
 #pragma processor 750
+#pragma dont_inline off
+#pragma always_inline on
+static inline void fn_80223280_screen_touch(f32, f32) {}
+#pragma always_inline reset
 extern "C" void fn_80223280(void *arg0, s32 arg1)
 {
     struct Menu {
