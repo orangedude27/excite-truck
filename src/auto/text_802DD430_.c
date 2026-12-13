@@ -16,17 +16,18 @@ void initCpuLightBillboardBatch(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED5DC = initCpuLightBillboardBatch;
 #pragma push
 #pragma scheduling invalid_target
-/* cpulight module static constructor (.ctors): push this module's static-destructor record, seed the shared render defaults (0x100/0x405/0x401), then point the global billboard batch at its 10-record inline buffer (capacity 10, count 0) and register destroyCpuLightBillboardBatch for exit. */ void initCpuLightBillboardBatch(void) {
-    /* Static initializer: register a destructor for gCpuLightStaticDtor, initialize the
-     * global object gCpuLightBillboardBatch (self pointer +12, capacity 10, count 0) and
-     * register its destructor destroyCpuLightBillboardBatch. */
+void initCpuLightBillboardBatch(void) {
+    /* cpulight module static constructor (.ctors): push this module's static-destructor
+     * record, seed the shared render defaults, then point the global billboard batch at
+     * its inline record buffer (capacity 10, count 0) and register
+     * destroyCpuLightBillboardBatch to run for it at exit. */
     fn_8000D838(&gCpuLightStaticDtor);
-    lbl_8055FE98 = 0x100;
+    lbl_8055FE98 = 0x100; /* shared render defaults, same values the texture module seeds */
     lbl_8055FE9A = 0x405;
     lbl_8055FE9C = 0x401;
-    *(void **)&gCpuLightBillboardBatch = (char *)&gCpuLightBillboardBatch + 12;
-    gCpuLightBillboardBatch[2] = 0xA;
-    gCpuLightBillboardBatch[1] = 0;
+    *(void **)&gCpuLightBillboardBatch = (char *)&gCpuLightBillboardBatch + 12; /* records start past the header */
+    gCpuLightBillboardBatch[2] = 0xA; /* capacity */
+    gCpuLightBillboardBatch[1] = 0;   /* count */
     ((void (*)(void *, void *, void *))__register_global_object)(&gCpuLightBillboardBatch, &destroyCpuLightBillboardBatch, &gCpuLightBillboardBatchAtexitSlot);
 }
 #pragma pop
