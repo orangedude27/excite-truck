@@ -16,7 +16,7 @@ extern s32 sArtSetHolderDtorVtable[];
 
 #pragma scheduling invalid_target
 /* Initializes global UI color/state values and registers the associated global object. */
-void fn_80012314(void) {
+void initHudStaticState(void) {
     fn_8000D838(&sHudStaticDtorRecord);
     sHudColorWhite64 = 0x64FFFFFF;
     sHudColorGray = 0xFFA70000 - 0x4C4D;
@@ -28,5 +28,5 @@ void fn_80012314(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80012314_0)(void) = fn_80012314;
+__declspec(section ".ctors") void (* const _ctor_fn_80012314_0)(void) = initHudStaticState;
 #pragma force_active reset
