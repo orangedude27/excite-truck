@@ -261,7 +261,7 @@ extern "C" s32 fn_802A16EC(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" void fn_802A172C(void) {
+extern "C" void resetTerrainTrailHandlers(void) {
     /* Call the vtable slot 2 method on each non-null object in the 8-entry global object table. */
     void ***entry = (void ***)&s_terrainTrailHandlers;
     s32 index = 0;
