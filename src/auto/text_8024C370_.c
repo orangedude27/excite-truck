@@ -174,7 +174,7 @@ int fn_8024C550(void) {
 
 #pragma push
 #pragma use_lmw_stmw off
-int fn_8027B8E4(int, int);
+int isPlayerGroupValid(int, int);
 int fn_8027B984(int, int);
 int hideActiveWindowGroup(int);
 extern int setActiveWindowMenuIndex();
@@ -196,7 +196,7 @@ extern int setActiveWindowMenuIndex();
         {
             int groupIndex;
             for (groupIndex = 0; groupIndex < 3; ++groupIndex)
-                if (fn_8027B8E4(groupIndex, playerIndex) == 0)
+                if (isPlayerGroupValid(groupIndex, playerIndex) == 0)
                     allComplete = 0;
         }
         {

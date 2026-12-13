@@ -19,7 +19,7 @@ typedef struct EntryWordPair {
 typedef struct TailBlock {
     char b[0x64];
 } TailBlock;
-long fn_8027B8E4(void *, long);
+long isPlayerGroupValid(void *, long);
 void *getPlayerGroupSlot(void *);
 long fn_8027B984(void *, long);
 long areAllGroupEntriesValid(void *);
@@ -665,7 +665,7 @@ void fn_8027B8C0(void* groupIndex) {
  * `groupIndex` (0-2) reports valid, else 0. The list address is resolved
  * against the *current* player, so this temporarily makes `player` current,
  * runs the check, and then restores the previously current player. */
-long fn_8027B8E4(void *groupIndex, long player) {
+long isPlayerGroupValid(void *groupIndex, long player) {
 #define CurrentPlayer getCurrentIdentSlot
 #define SetCurrentPlayer selectIdentSlot
 #define CurrentPlayerGroupList getPlayerGroupSlot
@@ -686,7 +686,7 @@ long fn_8027B8E4(void *groupIndex, long player) {
 
 void fn_8027B94C(void *groupIndex) {
 #define CurrentPlayer getCurrentIdentSlot
-#define AreAllPlayerGroupEntriesValid fn_8027B8E4
+#define AreAllPlayerGroupEntriesValid isPlayerGroupValid
     /* Validate every entry of the current player's primary group list at groupIndex (result passes through r3 to callers). */
     AreAllPlayerGroupEntriesValid(groupIndex, CurrentPlayer());
 #undef AreAllPlayerGroupEntriesValid
