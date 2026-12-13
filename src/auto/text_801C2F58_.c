@@ -2448,7 +2448,7 @@ extern char lbl_8055A964[7];
 /* Copy the name list typed into the console input line into the AI-think
  * interlude "who" list, defaulting to "all" when left empty, and clear the
  * input line. */
-void setInterludeWhoList(void) {
+/* Debug-menu callback: copy the typed console line into the AI-think interlude who list (default "all" when empty), then clear the line. */ void setInterludeWhoList(void) {
     strcpy(sInterludeWhoList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
     if (sInterludeWhoList[0] == 0) {
