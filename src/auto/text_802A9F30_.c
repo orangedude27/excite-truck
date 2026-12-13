@@ -78,7 +78,7 @@ void destroyEffect(int);
 void fn_80128668(void *);
 extern void *lbl_8055F924;
 extern int gCarEffectEntries;
-void fn_8028E080(void);
+void endParticleUpdatePass(void);
 __declspec(section ".sdata") extern float sFloatZero;
 s32 fn_802A9F30(void *arg0)
 {
@@ -1095,8 +1095,8 @@ void fn_802AB994(void) {
 void fn_802AB9E0(float time) { fn_8028E070(time); }
 
 /* End a particle/effect update pass: advance every effect in the primary list
- * by the frame time and disallow further adds (delegates to fn_8028E080). */
-void fn_802AB9E4(void) { fn_8028E080(); }
+ * by the frame time and disallow further adds (delegates to endParticleUpdatePass). */
+void fn_802AB9E4(void) { endParticleUpdatePass(); }
 
 extern void fn_8028DFFC(void);
 extern void *operatorNew(int, const char *);
