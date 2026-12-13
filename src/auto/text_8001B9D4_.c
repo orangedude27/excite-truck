@@ -954,7 +954,7 @@ void shutdownStatSaveSystem(void) {
     s32 slotIndex;
 
     releaseValueFile(gStatConfigManager);
-    operatorDelete(gStatArchiveDesc);
+    fn_80128668(gStatArchiveDesc);
     slotCursor = (StatSlot **)gStatSlots;
     slotIndex = 0;
     do {
