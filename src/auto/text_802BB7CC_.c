@@ -346,20 +346,23 @@ extern int sMatMap2FileName;
 #pragma push
 #pragma scheduling invalid_target
 void setupMaterialMapImages(void) {
-    /* Rebuild cached state, then run two setup passes bracketed by begin/end guards when not enabled. */
-    register int savedState;
-    register unsigned char isEnabled;
+    /* Debug "Material-Map" view setup: check that the six matmap layer weights add
+     * up to 0xFF everywhere, then save the two composite images -- "matmap" from
+     * layers 0-2 and "matmap2" from layers 3-5. The heap-check flag is cleared
+     * around the dump and put back the way it was afterwards. */
+    register int checksOffBefore;
+    register unsigned char checksOff;
 
     verifyMatMapLayerWeights();
-    savedState = fn_80128690();
-    isEnabled = (unsigned char)savedState;
-    if (isEnabled == 0)
-        fn_80128684();
+    checksOffBefore = fn_80128690(); /* nonzero when the heap checks are already off */
+    checksOff = (unsigned char)checksOffBefore;
+    if (checksOff == 0)
+        fn_80128684(); /* turn the heap checks off while dumping */
     dumpMatMapLayers(&sMatMapFileName, 0);
     dumpMatMapLayers(&sMatMap2FileName, 3);
-    isEnabled = (unsigned char)savedState;
-    if (isEnabled == 0)
-        fn_80128678();
+    checksOff = (unsigned char)checksOffBefore;
+    if (checksOff == 0)
+        fn_80128678(); /* turn them back on */
 }
 #pragma pop
 extern const char lbl_8034AB00[];
