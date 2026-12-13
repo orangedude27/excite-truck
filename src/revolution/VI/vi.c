@@ -2076,7 +2076,7 @@ void __VISetRGBOverDrive(void)
 }
 
 #pragma dont_inline on
-void fn_8005CC68(void)
+void viSetEncoderMode3(void)
 {
     /* Set encoder mode 3 and send the corresponding I2C control packet. */
     u8 data[2];
