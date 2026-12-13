@@ -454,7 +454,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
 #pragma scheduling on
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void setHybridSource(void *target, void *source) {
+/* Store a source object on the Hybrid at +0x20, copy the source's cached word at +0x1EC, then notify the driver (+8) and session (+0xC) through vtable slot 0x10. */ extern "C" void setHybridSource(void *hybrid, void *source) {
     struct Dummy0 {
         virtual void v0();
         virtual void v1();
@@ -469,11 +469,11 @@ extern "C" void setHybridSource(void *target, void *source) {
     Dummy1 *childB;
 
     /* Stores the source on the target, copies its cached value, and notifies both children. */
-    *(void **)((char *)target + 0x20) = source;
-    *(s32 *)((char *)target + 0x1C) = *(s32 *)((char *)source + 0x1EC);
-    childA = *(Dummy0 **)((char *)target + 8);
+    *(void **)((char *)hybrid + 0x20) = source;
+    *(s32 *)((char *)hybrid + 0x1C) = *(s32 *)((char *)source + 0x1EC);
+    childA = *(Dummy0 **)((char *)hybrid + 8);
     childA->v2();
-    childB = *(Dummy1 **)((char *)target + 0xC);
+    childB = *(Dummy1 **)((char *)hybrid + 0xC);
     childB->v2(source);
 }
 
