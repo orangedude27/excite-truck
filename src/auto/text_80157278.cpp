@@ -920,7 +920,7 @@ extern "C" void* CrashTracker_create(void* self, s32 config, s32 courseIndex) {
 #pragma use_lmw_stmw reset
 #pragma small_data reset
 /* Clears three fields at +8/+C/+10 and optionally frees the object (arg1 > 0). */
-extern "C" void* destroyBonusTracker(void* object, s32 shouldFree) {
+/* Bonus-tracker destructor: clears the record fields at +8/+C/+10, then deletes the object via the C++ free path when shouldFree > 0. */ extern "C" void* destroyBonusTracker(void* object, s32 shouldFree) {
  if (object != 0) {
  if (object != 0) {
  if ((u32)object + 8 != 0) {
