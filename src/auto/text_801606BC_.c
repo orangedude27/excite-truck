@@ -11,7 +11,9 @@ extern float lbl_80561804;
 extern float lbl_80561808;
 extern float lbl_80561828;
 void initSpectrumEffectState(void) {
-    /* Initialize a small state node and precompute spatial bin/range parameters from configuration floats. */
+    /* .ctors constructor: register the module's static-destructor node, set the
+     * fixed-point mask, and precompute the spectrum bin scale (18 * 1/64) and
+     * bin count ((int)(64 * (3.289/18)) + 1) from configuration floats. */
     fn_8000D838(&sSpectrumStateNode);
     lbl_8055E298 = 0xFFFF0000;
     sSpectrumBinScale = lbl_80561800 * lbl_80561804;
