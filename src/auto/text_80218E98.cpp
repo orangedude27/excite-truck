@@ -7445,7 +7445,7 @@ extern "C" void *constructIntensityFade(u8 *self, s32 initial, u8 *resource,
     return self;
 }
 
-extern "C" void fn_8022455C(void *arg0) {
+extern "C" void watchWidgetId(void *arg0) {
     /* Register the widget's notify slot (key 0x254) in its table and save its previous 4-byte value
        as a "WidgetNotify::old_data" record (tag 0) so the change can be observed/notified. */
     void *result = (void *)insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x254), arg0);
@@ -7594,7 +7594,7 @@ after_state_update:
 // ---------------------------------------------------------------------------
 // One handler of the menu widget that tracks an entry of the list its owner
 // holds at +0x2C (insertSortedPair makes the tracking object for an id and
-// addWidgetNotifyData links it in; fn_8022455C is what stores it here).  Of the
+// addWidgetNotifyData links it in; watchWidgetId is what stores it here).  Of the
 // fields this handler touches:
 //
 //   +0x250 s32          the value handed to the confirm callback
