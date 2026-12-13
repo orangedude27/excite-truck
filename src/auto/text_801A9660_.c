@@ -1906,7 +1906,7 @@ typedef struct Spring {
 #pragma scheduling 750
 
 extern float lbl_8056250C;
-extern float lbl_80562514;
+extern float sSpringDampingBase;
 extern float sZeroF32;
 #pragma scheduling off
 #pragma opt_propagation off
@@ -1916,7 +1916,7 @@ extern float sZeroF32;
 void initSpring(void *spring, void *target, void *other, void *anchor, float strength, float range) {
     float damping, scaledStrength, anchorZ, anchorY, anchorX, targetZ, targetY, targetX, zeroFloat;
     int zeroInt;
-    damping = lbl_80562514;
+    damping = sSpringDampingBase;
     zeroInt = 0;
     zeroFloat = sZeroF32;
     scaledStrength = damping * strength;
