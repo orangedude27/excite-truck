@@ -20,7 +20,7 @@ extern s32 getLocalizedText(const u8 *name); /* resource/text lookup by name */
 extern void drawTextIntArgs(s32 style, s32 x, s32 y, s32 w, s32 h, s32 param5, s32 text, s32 index, s32 flags, f32 scale);
 extern s32 releaseFontBlock(s32);
 extern const u8 keyDecide[];
-extern const u8 lbl_80346120[];
+extern const u8 baseMenuWidgetVtable[];
 extern f32 oneFloat;
 s32 fn_80262F8C(s32 ptr, s32 count) {
     /* Free ptr via the mode-3 pool allocator when it is non-null and count is positive; return ptr unchanged. */
@@ -162,7 +162,7 @@ void fn_8026311C(void) {
 
     base45 = (char *)lbl_80345FD0;
     s.spB4 = 0;
-    s.spA0 = (s32 *)lbl_80346120;
+    s.spA0 = (s32 *)baseMenuWidgetVtable;
     s.spBC = 0;
     s.spC8 = 1;
     s.spC9 = 0;
@@ -170,7 +170,7 @@ void fn_8026311C(void) {
     s.spA0 = (s32 *)lbl_803460B4;
     s.spCC = lbl_80563BD0;
     s.spE4 = 0;
-    s.spD0 = (s32 *)lbl_80346120;
+    s.spD0 = (s32 *)baseMenuWidgetVtable;
     s.spEC = 0;
     s.spF8 = 1;
     s.spF9 = 0;
@@ -178,7 +178,7 @@ void fn_8026311C(void) {
     s.spD0 = (s32 *)lbl_803460B4;
     s.spFC = lbl_80563BD0;
     s.sp4C = 0;
-    s.sp38 = (s32 *)lbl_80346120;
+    s.sp38 = (s32 *)baseMenuWidgetVtable;
     s.sp54 = 0;
     s.sp60 = 1;
     s.sp61 = 0;
@@ -199,7 +199,7 @@ void fn_8026311C(void) {
     }
 
     s.sp80 = 0;
-    s.sp6C = (s32 *)lbl_80346120;
+    s.sp6C = (s32 *)baseMenuWidgetVtable;
     s.sp88 = 0;
     s.sp94 = 1;
     s.sp95 = 0;
@@ -341,7 +341,7 @@ void fn_8026311C(void) {
             ((void (**)(s32))(*(void **)s.sp9C))[2](1);
         }
     }
-    s.sp6C = (s32 *)lbl_80346120;
+    s.sp6C = (s32 *)baseMenuWidgetVtable;
     releaseFontBlock(s.sp84);
     s.sp84 = 0;
     s.sp38 = (s32 *)lbl_80346048;
@@ -350,13 +350,13 @@ void fn_8026311C(void) {
             ((void (**)(s32))(*(void **)s.sp68))[2](1);
         }
     }
-    s.sp38 = (s32 *)lbl_80346120;
+    s.sp38 = (s32 *)baseMenuWidgetVtable;
     releaseFontBlock(s.sp50);
-    s.spD0 = (s32 *)lbl_80346120;
+    s.spD0 = (s32 *)baseMenuWidgetVtable;
     s.sp50 = 0;
     releaseFontBlock(s.spE8);
     s.spE8 = 0;
-    s.spA0 = (s32 *)lbl_80346120;
+    s.spA0 = (s32 *)baseMenuWidgetVtable;
     releaseFontBlock(s.spB8);
     s.spB8 = 0;
 }
@@ -374,7 +374,7 @@ s32 fn_80263658(s32 object, s32 deleteFlag) {
 #pragma scheduling invalid_target
 /* Deleting destructor of the controller-speaker-toggle menu widget (its vtable is
  * lbl_80346048): destroy the child widget at +0x30, then run the base menu-widget
- * destructor body (vtable lbl_80346120: release the font block at +0x18 and clear
+ * destructor body (vtable baseMenuWidgetVtable: release the font block at +0x18 and clear
  * it), and free `self` when `shouldDelete` is set; return `self`. */
 extern "C" void *destroySpeakerToggleWidget(void *self, s32 shouldDelete) {
     struct WidgetVTable {
@@ -390,8 +390,8 @@ extern "C" void *destroySpeakerToggleWidget(void *self, s32 shouldDelete) {
         ((WidgetVTable *)childWidget)->destroy(1);
     cleanup:
         if (self != 0) {
-            *(void **)self = (void *)lbl_80346120;
-            ((s32 (*)(s32, const u8 *))releaseFontBlock)(*(s32 *)((char *)self + 0x18), lbl_80346120);
+            *(void **)self = (void *)baseMenuWidgetVtable;
+            ((s32 (*)(s32, const u8 *))releaseFontBlock)(*(s32 *)((char *)self + 0x18), baseMenuWidgetVtable);
             *(s32 *)((char *)self + 0x18) = 0;
         }
         if (shouldDelete > 0)
@@ -412,7 +412,7 @@ extern s32 RjoySetRumbleLevel(s32, f32, f32);
 void *destroyBaseMenuWidget(void *this, s32 deleting) {
     if (this != 0) {
         if (this != 0) {
-            *(const u8 **)this = lbl_80346120;
+            *(const u8 **)this = baseMenuWidgetVtable;
             releaseFontBlock(*(s32 *)((u8 *)this + 0x18));
             *(s32 *)((u8 *)this + 0x18) = 0;
         }
@@ -424,7 +424,7 @@ void *destroyBaseMenuWidget(void *this, s32 deleting) {
 /* Destroying destructor: reset vtable, release owned resource at +0x18, and optionally delete. */
 void *fn_802637B0(void *obj, s32 doDelete) {
     if (obj != 0) {
-        *(const u8 **)obj = lbl_80346120;
+        *(const u8 **)obj = baseMenuWidgetVtable;
         releaseFontBlock(*(s32 *)((u8 *)obj + 0x18));
         *(s32 *)((u8 *)obj + 0x18) = 0;
         if (doDelete > 0) ((s32 (*)(void *))fn_80128668)(obj);
@@ -469,7 +469,7 @@ void fn_80263820(void *widget) {
     drawTextIntArgs(0x12, x, y, 0, height, width, labelText, *(s32 *)((char *)p + 0x18), 0, 1.0f);
 }
 #pragma pop
-/* No-op virtual slot 0x64 of the menu-widget vtable lbl_80346120: this widget
+/* No-op virtual slot 0x64 of the menu-widget vtable baseMenuWidgetVtable: this widget
  * leaves this method as an empty stub. */
 void fn_802638C4(void) {}
 
@@ -696,11 +696,11 @@ void fn_80263CA8(void *obj) {
     }
 }
 
-/* No-op virtual slot 0x60 of the menu-widget vtables lbl_80346048 / lbl_80346120:
+/* No-op virtual slot 0x60 of the menu-widget vtables lbl_80346048 / baseMenuWidgetVtable:
  * those widgets leave this method as an empty stub. */
 void fn_80263D10(void) {}
 
-/* No-op virtual slot 0x10 of the menu-widget vtables lbl_80346048 / lbl_80346120:
+/* No-op virtual slot 0x10 of the menu-widget vtables lbl_80346048 / baseMenuWidgetVtable:
  * those widgets leave this method as an empty stub. */
 void fn_80263D14(void) {}
 
