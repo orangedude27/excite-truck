@@ -61,7 +61,7 @@ extern char lbl_8034F4C8[];
 extern void WaitForNamedResource(void*);
 extern void unloadStreamBank(s32);
 extern void resetSelectedMixer(void);
-extern u32 lbl_8055D3B0;
+extern u32 speechBankId;
 extern u32 sTrackRoot;
 extern u8 sOverlaysResName[];
 extern void loadTrackResources();
@@ -517,7 +517,7 @@ void loadTrackResources(void* track)
     }
     PostProgressMessage(db + 0x58, 1, 1, lbl_805601F4);
     fn_80206484(db + 0x68);
-    lbl_8055D3B0 = (u32)fn_801292CC((const char*)&lbl_80558A3C);
+    speechBankId = (u32)fn_801292CC((const char*)&lbl_80558A3C);
     advanceProgressMessage();
 }
 #pragma pop
@@ -525,8 +525,8 @@ void loadTrackResources(void* track)
 void teardownTrackResources(void* arg0) {
     /* Release and clear the sound/UI state block and its three string slots. */
     char* base = (char*)&lbl_8034F4C8;
-    unloadStreamBank(lbl_8055D3B0);
-    lbl_8055D3B0 = 0;
+    unloadStreamBank(speechBankId);
+    speechBankId = 0;
     resetSelectedMixer();
     shutdownRoadSounds();
     sTrackRoot = 0;
