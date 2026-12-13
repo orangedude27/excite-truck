@@ -217,7 +217,7 @@ extern void fn_801CC470(void);
 extern void pushAward(int, int, int);
 #pragma scheduling invalid_target
 // pushAwardIfEnabled matches with invalid_target scheduling to preserve argument-copy order.
-void pushAwardIfEnabled(int arg0, int arg1, int arg2) {
+/* Push an award (playerIndex, count, rank) for a player, unless a boot option or an active challenge sub-task blocks awards. */ void pushAwardIfEnabled(int playerIndex, int count, int rank) {
     /* If not blocked and in state 0, forward (arg0, arg1, arg2) to pushAward. */
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
@@ -227,7 +227,7 @@ void pushAwardIfEnabled(int arg0, int arg1, int arg2) {
         goto done;
     }
 action:
-    pushAward(arg0, arg1, arg2);
+    pushAward(playerIndex, count, rank);
 done:
     return;
 }
