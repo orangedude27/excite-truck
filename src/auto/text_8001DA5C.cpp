@@ -898,7 +898,7 @@ extern "C" char sDisqualifiedText[];
 extern "C" void** betaresLayout;
 extern "C" void** betares2Layout;
 // The array label, typed virtual call, and fixed-arity cleanup call preserve the target instructions.
-extern "C" void fn_8001EDB8(void) {
+extern "C" void showContinuePrompt(void) {
     /* Notify the active continue-prompt UI object with the "continue_prompt" data. */
     struct Obj { virtual void v0(); virtual void v1(void *); };
     void *data = lbl_802FDE38;
