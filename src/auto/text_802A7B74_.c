@@ -7,7 +7,7 @@
 void initWeatherParticleStatics(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED528 = initWeatherParticleStatics;
 
-extern unsigned char lbl_8055F878;
+extern unsigned char gWeatherParticleDtorRecord;
 extern unsigned char lbl_804BCFB8[];
 extern void fn_802A7BD8(void);
 extern void fn_8000D838(void *);
@@ -18,7 +18,7 @@ extern double lbl_805648E0, lbl_805648E8;
 #pragma scheduling invalid_target
 void initWeatherParticleStatics(void) {
     /* Initialize module state, cache converted float constants, and register the callback table. */
-    fn_8000D838(&lbl_8055F878);
+    fn_8000D838(&gWeatherParticleDtorRecord);
     lbl_8055F880 = (float) mslLog2(lbl_805648E0);
     lbl_8055F884 = (float) mslLog2(lbl_805648E8);
     fn_8002F53C(lbl_804BCFB8, fn_802A7BD8, 0, 0xC4, 8);
