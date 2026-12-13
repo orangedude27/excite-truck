@@ -70,7 +70,7 @@ extern void fn_802103B8(void*);
 void copyRaceEntryKeys(void* arg0, void* arg1) DECOMP_DONT_INLINE;
 void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
-void fn_8000AA38(void* arg0) DECOMP_DONT_INLINE;
+void teardownTrackResources(void* arg0) DECOMP_DONT_INLINE;
 void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AABC(void* arg0) DECOMP_DONT_INLINE;
 void fn_8000AAE4(void* arg0) DECOMP_DONT_INLINE;
@@ -371,7 +371,7 @@ void fn_8000ABE0(void *object) {
     releaseResourceSet(&sOverlaysResource);
     fn_8000AAE4(object);
     fn_8000AAE0(object);
-    fn_8000AA38(object);
+    teardownTrackResources(object);
 
 #undef sOverlaysResource
 }
@@ -522,7 +522,7 @@ void loadTrackResources(void* track)
 }
 #pragma pop
 
-void fn_8000AA38(void* arg0) {
+void teardownTrackResources(void* arg0) {
     /* Release and clear the sound/UI state block and its three string slots. */
     char* base = (char*)&lbl_8034F4C8;
     fn_80129324(lbl_8055D3B0);
