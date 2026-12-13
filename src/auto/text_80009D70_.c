@@ -57,7 +57,7 @@ extern void fn_801DCDA0(void);
 extern void shutdownGround(void);
 extern u8 hasResourceVariant;
 extern u8 hasWeatherVariant;
-extern char lbl_8034F4C8[];
+extern char gTrackEffectNames[];
 extern void WaitForNamedResource(void*);
 extern void unloadStreamBank(s32);
 extern void resetSelectedMixer(void);
@@ -393,10 +393,10 @@ u32 fn_8000AC38(void) {
 }
 
 // Enters a track: queues the track effect sets whose names loadTrackResources built in
-// the block at lbl_8034F4C8 (+0x18 always, +0x58 while hasResourceVariant, +0x98 while
+// the block at gTrackEffectNames (+0x18 always, +0x58 while hasResourceVariant, +0x98 while
 // hasWeatherVariant); queueResourceSetTocLoad loads one by name.  fn_801DCDA0 is an empty stub.
 void fn_8000A7A8(void) {
-    char* base = (char*)&lbl_8034F4C8;
+    char* base = (char*)&gTrackEffectNames;
     if (hasResourceVariant != 0) {
         queueResourceSetTocLoad(base + 0x58);
     }
@@ -408,7 +408,7 @@ void fn_8000A7A8(void) {
 }
 
 // Leaves a track: shuts the ground down and releases the three track effect
-// sets whose names loadTrackResources built in the block at lbl_8034F4C8.
+// sets whose names loadTrackResources built in the block at gTrackEffectNames.
 void fn_8000A808(void) {
     /* shutdownGround frees the ground heightmap block lbl_80446F08 and clears the
      * ground update callback; releaseResourceSet releases one effect set by name and
@@ -419,7 +419,7 @@ void fn_8000A808(void) {
         char resourceName[0x40]; /* 0x58 "%s_%s.trk", set while hasResourceVariant */
         char weatherName[0x40];  /* 0x98 "%s_%s.trk", set while hasWeatherVariant */
     } TrackEffectNames;
-    TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
+    TrackEffectNames* names = (TrackEffectNames*)&gTrackEffectNames;
 
     shutdownGround();
     releaseResourceSet(names->trackName);
@@ -432,14 +432,14 @@ void fn_8000A808(void) {
 }
 
 void fn_8000A868(void) {
-    /* Wait until the track effect sets whose names are stored in lbl_8034F4C8 (+0x18 always, +0x58 when hasResourceVariant, +0x98 when hasWeatherVariant) have finished loading. */
+    /* Wait until the track effect sets whose names are stored in gTrackEffectNames (+0x18 always, +0x58 when hasResourceVariant, +0x98 when hasWeatherVariant) have finished loading. */
     typedef struct TrackEffectNames {
         char unused_00[0x18];
         char trackName[0x40];    /* 0x18 */
         char resourceName[0x40]; /* 0x58 */
         char weatherName[0x40];  /* 0x98 */
     } TrackEffectNames;
-    TrackEffectNames* names = (TrackEffectNames*)&lbl_8034F4C8;
+    TrackEffectNames* names = (TrackEffectNames*)&gTrackEffectNames;
 
     WaitForNamedResource(names->trackName);
     if (hasResourceVariant != 0) {
@@ -466,7 +466,7 @@ void loadTrackResources(void* track)
     extern u8 lbl_80558A34;
     extern u8 lbl_80558A3C;
 
-    char* base = lbl_8034F4C8;
+    char* base = gTrackEffectNames;
     char* db = sWeatherValFile;
     void* resource;
     void* manager;
@@ -524,7 +524,7 @@ void loadTrackResources(void* track)
 
 /* Release and clear the sound/UI state block and its three string slots. */ void teardownTrackResources(void* arg0) {
     /* Release and clear the sound/UI state block and its three string slots. */
-    char* base = (char*)&lbl_8034F4C8;
+    char* base = (char*)&gTrackEffectNames;
     unloadStreamBank(speechBankId);
     speechBankId = 0;
     resetSelectedMixer();

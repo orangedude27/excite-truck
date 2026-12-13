@@ -6,7 +6,7 @@
 extern void *lbl_8055D3A0;
 extern s32 lbl_8055D3A8;
 extern s32 lbl_8055D3AC;
-extern s32 lbl_8034F4C8[];
+extern s32 gTrackEffectNames[];
 void fn_8000D838(void *);
 
 #pragma scheduling invalid_target
@@ -17,15 +17,15 @@ void fn_8000AC40(void) {
     int c;
     s32 *p;
     fn_8000D838(&lbl_8055D3A0);
-    p = lbl_8034F4C8 + 1;
-    lbl_8034F4C8[0] = 0;
+    p = gTrackEffectNames + 1;
+    gTrackEffectNames[0] = 0;
     v = 0x7B;
-    lbl_8034F4C8[1] = v;
+    gTrackEffectNames[1] = v;
     c = 0xFFFF0000;
     *(volatile int *)&lbl_8055D3A8 = c;
-    lbl_8034F4C8[2] = 0;
-    lbl_8034F4C8[3] = 0;
-    lbl_8034F4C8[4] = 0;
+    gTrackEffectNames[2] = 0;
+    gTrackEffectNames[3] = 0;
+    gTrackEffectNames[4] = 0;
     lbl_8055D3AC = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
