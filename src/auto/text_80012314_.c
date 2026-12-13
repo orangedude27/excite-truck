@@ -17,13 +17,28 @@ extern s32 sArtSetHolderDtorVtable[];
 #pragma scheduling invalid_target
 /* Initializes global UI color/state values and registers the associated global object. */
 void initHudStaticState(void) {
-    fn_8000D838(&sHudStaticDtorRecord);
-    sHudColorWhite64 = 0x64FFFFFF;
-    sHudColorGray = 0xFFA70000 - 0x4C4D;
-    sHudColorBlack50 = 0x7F000000;
-    sHudColorBlack64 = 0x64000000;
-    sArtSetHolderObject[0x14] = 0;
-    __register_global_object(&sArtSetHolderObject[0], &deleteArtSetHolder, &sArtSetHolderDtorVtable[0]);
+    /* HUD module static constructor (.ctors): register the static-destructor
+       record, seed the HUD row/marker colors, clear the global picture
+       object's art-set handle and register that object for shutdown cleanup. */
+#define s_staticDtorRecord sHudStaticDtorRecord
+#define s_hudColor80       sHudColorBlack50 /* 0x7F000000, no reader found yet */
+#define s_hudCurrentRowColor sHudColorWhite64 /* 0x64FFFFFF: current marker row */
+#define s_hudNextRowColor  sHudColorBlack64 /* 0x64000000: following marker row */
+#define s_hudBarMarkerColor sHudColorGray /* 0xFFA6B3B3: tick drawn on HUD bars */
+#define s_hudPicture       sArtSetHolderObject /* global picture object, art-set handle at 0x50 */
+    fn_8000D838(&s_staticDtorRecord);
+    s_hudCurrentRowColor = 0x64FFFFFF;
+    s_hudBarMarkerColor = 0xFFA70000 - 0x4C4D;
+    s_hudColor80 = 0x7F000000;
+    s_hudNextRowColor = 0x64000000;
+    s_hudPicture[0x14] = 0;
+    __register_global_object(&s_hudPicture[0], &deleteArtSetHolder, &sArtSetHolderDtorVtable[0]);
+#undef s_hudPicture
+#undef s_hudBarMarkerColor
+#undef s_hudNextRowColor
+#undef s_hudCurrentRowColor
+#undef s_hudColor80
+#undef s_staticDtorRecord
 }
 #pragma scheduling on
 
