@@ -13,15 +13,15 @@ void fn_80160B14(void) {
 }
 
 /* Normalize a 2D float vector in place (x = x / |v|, y = y / |v|). */
-void normalizeVector2(float *arg0) {
-    float temp_f0;
-    float temp_f1;
-    float temp_f2;
-    temp_f0 = arg0[1];
-    temp_f1 = arg0[0];
-    temp_f2 = sOneF32 / (float) mslSqrt((temp_f1 * temp_f1) + (temp_f0 * temp_f0));
-    arg0[0] = arg0[0] * temp_f2;
-    arg0[1] = arg0[1] * temp_f2;
+/* Normalize a 2D float vector in place (x = x / |v|, y = y / |v|). */ void normalizeVector2(float *vec) {
+    float y;
+    float x;
+    float scale;
+    y = vec[1];
+    x = vec[0];
+    scale = sOneF32 / (float) mslSqrt((x * x) + (y * y));
+    vec[0] = vec[0] * scale;
+    vec[1] = vec[1] * scale;
 }
 
 /* Store the 2D vector difference out = a - b. */
