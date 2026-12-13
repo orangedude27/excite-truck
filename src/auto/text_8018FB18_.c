@@ -1090,12 +1090,14 @@ int quantizeToByteLevel(float value, float rangeMin, float rangeMax) {
 extern float gHalfwordMax;
 #pragma scheduling reset
 /* Map a value within [start, end] to a 0-65535 range, clamped to [0, 1]. */
-int quantizeToHalfwordLevel(float value, float start, float end) {
-    float lower = 1.0f;
-    float t = (value - start) / (end - start);
-    if (lower < t) { lower = lower; } else { lower = t; }
-    if (lower > gConstFloatZero) { lower = lower; } else { lower = gConstFloatZero; }
-    return (int)(gConstFloatHalf + (gConstFloatZero + (lower * gHalfwordMax)));
+int quantizeToHalfwordLevel(float value, float rangeMin, float rangeMax) {
+    /* Map value within [rangeMin, rangeMax] to a 0-65535 halfword level,
+       clamped to [0, 1]; the 16-bit twin of quantizeToByteLevel. */
+    float upper = 1.0f;
+    float ratio = (value - rangeMin) / (rangeMax - rangeMin);
+    if (upper < ratio) { upper = upper; } else { upper = ratio; }
+    if (upper > gConstFloatZero) { upper = upper; } else { upper = gConstFloatZero; }
+    return (int)(gConstFloatHalf + (gConstFloatZero + (upper * gHalfwordMax)));
 }
 /* Return the record pointer kept at +0x8 of the audio object (base + index*8). */
 int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
