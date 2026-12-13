@@ -713,9 +713,9 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     drawTexturedQuad(*(int *)(item + 0x24), packed,
         outC, out8, f25, f24, f26, f27, f28, f29);
 }
-extern "C" void hideAllListedWindowGroups(void *arg0) {
+/* Hide every window group listed in the object's id array (0x18, count at 0x1C). */ extern "C" void hideAllListedWindowGroups(void *listObj) {
     /* Notify each entry in the object's list (array at offset 0x18, count at 0x1C). */
-    register long *object = (long *)arg0;
+    register long *object = (long *)listObj;
     register long byteOffset = 0;
     register long index = 0;
     goto check;
