@@ -214,7 +214,7 @@ void *resolveRecordName(const char *name) {
 
 #pragma scheduling invalid_target
 /* Finds the nth table entry (0xA8 bytes each) whose flags at offset 0xA0 contain all bits set in mask, or returns the table base if not found. */
-void *fn_8001675C(unsigned int mask, int matchIndex) {
+void *findVehicleByFlags(unsigned int mask, int matchIndex) {
     unsigned char *entry;
     unsigned char *base;
     int found = 0;

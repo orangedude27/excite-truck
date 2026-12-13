@@ -8,7 +8,7 @@ extern void fn_80128668(void*);
 extern void fn_80009DC8(void*);
 extern char *findCarDefById(s32);
 extern char *getVehicleByNumber(s32);
-extern s32 *fn_8001675C(s32, s32);
+extern s32 *findVehicleByFlags(s32, s32);
 extern s32 fn_80016804(s32, s32);
 extern s32 getPlayerEntryCount(void);
 extern char lbl_80558A08[8];
@@ -208,7 +208,7 @@ extern "C" void fn_80009DC8(void *arg0) {
         tmp.f74 = 0;
         for (j = 0; j < count; j++) {
             ListEntry_Cpp *e = &list->items[list->count++];
-            s32 r = fn_8001675C(1, j)[1];
+            s32 r = findVehicleByFlags(1, j)[1];
             *e = tmp;
             e->key2 = r;
             char *b2 = getVehicleByNumber(r);
