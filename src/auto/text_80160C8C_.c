@@ -1348,7 +1348,7 @@ struct Obj_80161F10 {
 };
 #pragma cplusplus off
 extern char sPlayerCarParamName[];
-extern char lbl_8032F750[];
+extern char sPlayerColorParamName[];
 extern s32 lbl_8055A0BC;
 extern s32 lbl_8055A0C0;
 #pragma push
@@ -1358,7 +1358,7 @@ extern s32 lbl_8055A0C0;
 #pragma dont_inline on
 #pragma cplusplus on
 __declspec(section ".data") extern char sPlayerCarParamName[];
-__declspec(section ".data") extern char lbl_8032F750[];
+__declspec(section ".data") extern char sPlayerColorParamName[];
 extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
     s32 pad[0x2e];
     s32 value;
@@ -1383,8 +1383,8 @@ extern "C" void fn_80161F10(s32 arg0, s32 arg1) {
                 ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->set(sPlayerCarParamName), 0) + 4);
         }
         selection = *(s32 *)((char *)getCarDef((s32)manager) + 0x50);
-        if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(lbl_8032F750)) {
-            index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(lbl_8032F750);
+        if (((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->has(sPlayerColorParamName)) {
+            index = ((Obj_80161F10 *)*(void **)((char *)obj + 0x20))->index(sPlayerColorParamName);
             selection = *(s32 *)((char *)getVehicleByNumber((s32)item) + index * 4 + 0x64);
         }
         getCurrentIdentSlot();
