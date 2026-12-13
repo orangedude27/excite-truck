@@ -915,7 +915,7 @@ extern "C" void teardownUiResources(void) {
 extern s32 sTutorialLevelName;
 extern s32 sTutorialLevelValue;
 #pragma cplusplus on
-extern "C" void updateSelectedContestEntry(void) {
+/* Pick the contest entry at the selected menu index (if in range) into sCurrentContestEntry, run its virtual update (slot 0x18), and clear the entry-active flag. */ extern "C" void updateSelectedContestEntry(void) {
     // Select entry by index from the global list, call its virtual update (vfunc6), then clear active flag.
     #define SELECTED_INDEX lbl_8055E304
     #define ENTRY_LIST_PTR *((char **)sItemRegistry)
@@ -923,9 +923,9 @@ extern "C" void updateSelectedContestEntry(void) {
     #define CURRENT_ENTRY sCurrentContestEntry
     #define ACTIVE_FLAG lbl_8055E2DD
 
-    s32 selectedIndex = SELECTED_INDEX;
-    if (selectedIndex >= 0 && selectedIndex < ENTRY_LIST_COUNT) {
-        CURRENT_ENTRY = *(s32 *)(ENTRY_LIST_PTR + selectedIndex * 4);
+    s32 index = SELECTED_INDEX;
+    if (index >= 0 && index < ENTRY_LIST_COUNT) {
+        CURRENT_ENTRY = *(s32 *)(ENTRY_LIST_PTR + index * 4);
     }
     if (CURRENT_ENTRY != 0) {
         ((Dummy_801619A8 *)CURRENT_ENTRY)->f6();
