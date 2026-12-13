@@ -2,7 +2,7 @@ struct Rec78 { long tag; unsigned char b04, b05, b06, b07, b08, b09, b0a, b0b, b
 struct Loc78 { struct Rec78 r; long idx; };
 struct Ctx68 { long w0, w1; unsigned char pad[0x60]; };
 extern char lbl_80339BA0[], lbl_8055AF14[4], lbl_8055AF18[4];
-extern unsigned long lbl_80487CE0[];
+extern unsigned long sSlotConfigIdCache[];
 extern char lbl_8055EB08, lbl_8055EB10, lbl_8055EB12, lbl_8055EB20;
 extern float *lbl_8055EB04;
 extern long lbl_8055EB0C;
@@ -129,7 +129,7 @@ void fn_801E7984(long arg0) {
     long start;
     unsigned sp8;
     long *p;
-    strings = lbl_80339BA0; base = (char *)lbl_80487CE0;
+    strings = lbl_80339BA0; base = (char *)sSlotConfigIdCache;
     buildSceneSoundGroupTable(arg0);
     start = KERNEL_GetTimeMs();
     WaitForNamedResource(strings);
@@ -784,7 +784,7 @@ extern long GetPlayerCarIndex(long);
 extern unsigned char *getCarRecord(long);
 extern long cameraSetWantedSubject(long, long);
 extern long fn_8026A2C8(void);
-extern unsigned long lbl_80487CE0[];
+extern unsigned long sSlotConfigIdCache[];
 /* Queue a backward (-1) track-selection delta for a player, using the current player when the index is negative. */
 void fn_801E85BC(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C
@@ -839,7 +839,7 @@ long pollSlotConfigChange(long index, unsigned long *outHi, unsigned long *outLo
     unsigned long id;
 
     entry = (volatile unsigned long *)((char *)lbl_8055EB04 + index * 0xE0);
-    cache = (volatile unsigned long *)lbl_80487CE0;
+    cache = (volatile unsigned long *)sSlotConfigIdCache;
     id = entry[0x70 / 4];
     if (id != cache[index]) {
         cache[index] = id;
@@ -1203,7 +1203,7 @@ void resetFrameSubsystems(void) {
     fn_80297984(); fn_802889F0();
     if (sShutdownHook != 0) ((void (*)(void))sShutdownHook)();
     fn_80287914(); activateStageAnimations(); fn_802C1A08();
-    memset(lbl_80487CE0, 0, 0x10);
+    memset(sSlotConfigIdCache, 0, 0x10);
     lbl_8055EB18 = lbl_80562DBC;
     lbl_8055EB14 = lbl_80562DBC;
 }
