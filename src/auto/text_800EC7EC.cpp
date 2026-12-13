@@ -1421,17 +1421,17 @@ extern "C" u32 Read__Q44nw4r3snd18MemorySoundArchive16MemoryFileStreamFPvUl(void
 
 extern u8 lbl_803231C0[];
 /* Adjust the stream/file offset (+0x1C) from a base (+0x18) by origin: 0=set, 1=add, 2=end-relative. */
-extern "C" void memoryFileStreamSeek(void *arg0, s32 arg1, s32 arg2) {
-    switch (arg2) {
+/* MemoryFileStream::Seek: origin 0 sets the offset (+0x1C), 1 adds to it, 2 sets it end-relative from the base (+0x18); any other origin panics with "Unsupported Seek origin". */ extern "C" void memoryFileStreamSeek(void *stream, s32 offset, s32 origin) {
+    switch (origin) {
     case 0:
-        *(s32 *)((u8 *)arg0 + 0x1C) = arg1;
+        *(s32 *)((u8 *)stream + 0x1C) = offset;
         break;
     case 1:
-        *(s32 *)((u8 *)arg0 + 0x1C) += arg1;
+        *(s32 *)((u8 *)stream + 0x1C) += offset;
         break;
     case 2:
-        *(s32 *)((u8 *)arg0 + 0x1C) =
-            *(s32 *)((u8 *)arg0 + 0x18) - arg1;
+        *(s32 *)((u8 *)stream + 0x1C) =
+            *(s32 *)((u8 *)stream + 0x18) - offset;
         break;
     default:
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803230E8, 0xEC,
