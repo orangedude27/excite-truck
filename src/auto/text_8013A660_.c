@@ -10,7 +10,7 @@ extern char lbl_8032C364[];
 extern const float DEFAULT_ELEMENT_VALUE;
 extern float aiDefaultSpeedBase;
 extern float lbl_80561448;
-extern float lbl_80561460;
+extern float aiDefaultSpeedStep;
 extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
@@ -523,7 +523,7 @@ extern int stageRowFractions[];
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
 extern float aiDefaultSpeedBase;
-extern float lbl_80561460;
+extern float aiDefaultSpeedStep;
 extern float aiSpeedFactor;
 extern char lbl_8055E161;
 extern float fn_80134B58(float *, float);
@@ -548,7 +548,7 @@ float getAiSpeedFactor(int index) {
     /* Return a per-index scale: if lbl_8055E161 is set, compute 1.0 - 0.01*index, otherwise read the table entry's value and scale it. */
     float value;
     if ((unsigned char)lbl_8055E161 != 0) {
-        return aiDefaultSpeedBase - lbl_80561460 * (float)index;
+        return aiDefaultSpeedBase - aiDefaultSpeedStep * (float)index;
     }
     value = *(float *)((char *)getAiSkillSpeedEntry(index) + 4);
     return value * aiSpeedFactor;
