@@ -251,8 +251,10 @@ void operatorNewArray(void *size, void *name) {
     MemAllocRing(name, size, 0);
 }
 
+/* Readability alias: renaming fn_80128520 is build-blocked (16 dependent units). */
+#define operatorNewUntagged fn_80128520
 #pragma opt_propagation off
-s32 fn_80128520(s32 arg0) {
+s32 operatorNewUntagged(s32 arg0) {
     if (lbl_8055DF80 == 0)
         goto do_log;
     {
