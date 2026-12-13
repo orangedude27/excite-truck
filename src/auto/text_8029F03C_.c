@@ -1087,23 +1087,23 @@ int handleEffectEvent(EffectEventParams *request) {
 #pragma push
 #pragma use_lmw_stmw off
 /* For each registered 0x34-byte entry whose id matches arg0[0], dispatch dispatchEffectRecord on it. */
-int triggerEmittersById(int *requestId, int unused) {
-    int offset;
-    int index;
-    index = 0;
-    offset = 0;
+/* Effect-system event handler (event 11): for every registered 0x34-byte effect record whose id equals *requestId, build its parameters and run its effect; returns 4 to say the event was handled. */ int triggerEmittersById(int *requestId, int eventValue) {
+    int byteOffset;
+    int entryIndex;
+    entryIndex = 0;
+    byteOffset = 0;
     goto check;
 loop:
     {
         int *base = (int *)gEmitterRecordAllocator[0];
-        unsigned char *entry = (unsigned char *)base + offset;
+        unsigned char *entry = (unsigned char *)base + byteOffset;
         if (*(int *)entry == *requestId)
             dispatchEffectRecord(entry);
     }
-    offset += 0x34;
-    index++;
+    byteOffset += 0x34;
+    entryIndex++;
 check:
-    if (index < gEmitterRecordAllocator[1])
+    if (entryIndex < gEmitterRecordAllocator[1])
         goto loop;
     return 4;
 }
