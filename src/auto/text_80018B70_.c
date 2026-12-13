@@ -259,7 +259,7 @@ void fn_80018FA8(s32 itemName) {
 #pragma dont_inline on
 s32 fn_80019430(void) {
     /* Stubbed reset check: always reports "no pending reset", so the exit/busy
-     * tests that call it (fn_80019604, fn_800194CC) never trigger on it here. */
+     * tests that call it (fn_80019604, isUnlockSubsystemBusy) never trigger on it here. */
     return 0;
 }
 
@@ -532,7 +532,7 @@ s32 CheckCarUnlockStatus(void) {
 }
 #pragma pop
 
-s32 fn_800194CC(void) {
+s32 isUnlockSubsystemBusy(void) {
     /* Returns nonzero if the subsystem is busy or a pending operation/state requires attention. */
     s32 result;
     if ((s32)(u8)lbl_8055D588 != 0) {

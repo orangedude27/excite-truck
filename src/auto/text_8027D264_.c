@@ -59,7 +59,7 @@ extern int countVehiclesByName(int);
 extern int *findRecordByName(int, int);
 extern int fn_80018FA8(int);
 extern int isUnlockableWithinLimits(int);
-extern int fn_800194CC(void);
+extern int isUnlockSubsystemBusy(void);
 extern int getAllExtremesChassisUnlocked(void);
 extern int fn_80019604(void);
 extern int getCareerCompletedChassisCount(void);
@@ -613,7 +613,7 @@ extern "C" void *createRecordCollection(int arg0)
     }
   }
 
-  if (fn_800194CC() != 0)
+  if (isUnlockSubsystemBusy() != 0)
   {
     cnt++;
   }
@@ -652,7 +652,7 @@ extern "C" void *createRecordCollection(int arg0)
     }
   }
 
-  if (fn_800194CC() != 0)
+  if (isUnlockSubsystemBusy() != 0)
   {
     obj->add(getAllExtremesChassisUnlocked(), 1, 0);
   }
@@ -971,7 +971,7 @@ int __repair_phase_bab1;
       {
         flag29 = 1;
       }
-      a194CC = fn_800194CC();
+      a194CC = isUnlockSubsystemBusy();
       a19604old = fn_80019604();
       fn_802840F8();
       applyDriverSelection(0, spE8, sp10, spC);
