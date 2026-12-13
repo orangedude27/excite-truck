@@ -198,21 +198,24 @@ extern "C" void fn_80292698(void) {
     }
 }
 extern "C" void drawAllChunkSystems(void) {
-    /* Call virtual method 3 on the object stored in each 0x18-byte entry of the global object list. */
-    class Dummy_80292864 {
+    /* Each cached ChunkCacheEntry holds a chunk effect (nw4r::ef::Effect) whose vtable
+     * slot 0x14 draws its chunk records (drawCarChunks for the car system, with the
+     * matching draw method in the ter/wood vtables); call it for every system in
+     * gChunkCache. Paired with drawEffectSystems in the frame's draw pass (fn_80287AF0). */
+    class ChunkEffect {
     public:
-        virtual void m0();
-        virtual void m1();
-        virtual void m2();
-        virtual void m3();
+        virtual void dtor();         /* vtable +0x08 */
+        virtual void clearRecords(); /* vtable +0x0C */
+        virtual void update();       /* vtable +0x10 */
+        virtual void draw();         /* vtable +0x14 */
     };
     register unsigned char *entry;
-    register s32 i;
+    register s32 index;
     entry = gChunkCache;
-    i = 0;
-    for (; i < *(s32 *)(gChunkCache + 0x180); entry += 0x18, i++) {
-        Dummy_80292864 *obj = *(Dummy_80292864 **)(entry + 0x10);
-        obj->m3();
+    index = 0;
+    for (; index < *(s32 *)(gChunkCache + 0x180); entry += 0x18, index++) {
+        ChunkEffect *effect = *(ChunkEffect **)(entry + 0x10);
+        effect->draw();
     }
 }
 #pragma scheduling on
