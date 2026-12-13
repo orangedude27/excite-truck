@@ -48,7 +48,7 @@ extern int NANDPrivateOpenAsync(const char *, void *, int, void *, void *);
 extern char lbl_8037B640[], lbl_80302368[];
 extern void cbForNandCloseFile(int);
 extern void cbForNandWriteFile(int);
-extern void fn_80039FC4(int);
+extern void cbForNandOpenFile(int);
 
 #define sNandDvderrorCmdBlock lbl_8037B6D0
 #define sNandErrorReportCallback lbl_8055D8D0
@@ -66,7 +66,7 @@ void cbForNandWriteFile(int result) {
     }
 }
 
-void fn_80039FC4(int arg0) {
+void cbForNandOpenFile(int arg0) {
  char *base = lbl_8037B640;
  if (arg0 == 0) {
   if (NANDWriteAsync(base, base+0x160, 0x80, cbForNandWriteFile, base+0x90) != 0 &&
@@ -77,7 +77,7 @@ void fn_80039FC4(int arg0) {
 /* NAND async step: open/create /shared2/test/dvderror.dat, or report failure via the registered callback. */
 /* Completion callback for NANDPrivateCreateAsync of /shared2/test/dvderror.dat: on success (0) or already-exists (-6), open the file for writing via NANDPrivateOpenAsync; report failure (2) through the registered callback if any step fails. */ void cbForNandCreateFile(int createResult) {
     if (createResult == 0 || createResult == -6) {
-        if (NANDPrivateOpenAsync(sDvderrorPath, sNandDvderrorFileInfo, 2, fn_80039FC4, sNandDvderrorCmdBlock) != 0 &&
+        if (NANDPrivateOpenAsync(sDvderrorPath, sNandDvderrorFileInfo, 2, cbForNandOpenFile, sNandDvderrorCmdBlock) != 0 &&
             sNandErrorReportCallback != 0) {
             sNandErrorReportCallback(2, 0);
         }
