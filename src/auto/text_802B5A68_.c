@@ -384,7 +384,7 @@ extern void fn_802C21C0(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void fn_802B5F24(s32 arg0) {
+extern "C" void exportSceneCallbackEntries(s32 arg0) {
     /* Collect up to 10 non-null items from the current source object and add each to arg0. */
     class V {
     public:
@@ -447,7 +447,7 @@ void fn_802B5F98(void) {
         }
     }
     File_writef(handle, lbl_8055CE60);
-    fn_802B5F24(handle);
+    exportSceneCallbackEntries(handle);
     File_writef(handle, lbl_8055CE60);
     closeFileHandle(&handle);
 }

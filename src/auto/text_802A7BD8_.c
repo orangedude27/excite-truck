@@ -7,7 +7,7 @@
 void fn_802A7BD8(void) {
 }
 
-/* No-op "add item to collection" hook called by fn_802B5F24 for each item it
+/* No-op "add item to collection" hook called by exportSceneCallbackEntries for each item it
  * collects; this build ignores both and returns the collection unchanged. */
 int fn_802A7BDC(int collection, int item) {
     return collection;
