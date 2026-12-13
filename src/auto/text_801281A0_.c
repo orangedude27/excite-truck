@@ -25,7 +25,7 @@ extern char gHeapRingPrimary[];
 extern s32 lbl_8041E140_s32[];
 extern char gMemDebugStrings[];
 extern char lbl_8032A068[];
-extern char lbl_8032A074[];
+extern char kNewNoNameMsg[];
 extern char gHeapRingSecondary[];
 extern s32 gHeapPendingSize;
 extern s32 gHeapReadyFlag;
@@ -268,7 +268,7 @@ s32 fn_80128520(s32 arg0) {
         return ((s32 (*)(void *, void *, s32))MemAllocRing)(tag, (void *)arg0, 3);
     }
 do_log:
-    ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8032A074, arg0);
+    ((s32 (*)(const char *, ...))Abend_Panic)(kNewNoNameMsg, arg0);
     return lbl_8055DF98;
 }
 #pragma opt_propagation reset
