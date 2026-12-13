@@ -311,7 +311,7 @@ check:
 }
 
 #pragma dont_inline on
-void fn_8023BE38(int unused, int runMultiplayerLoop) {
+void runTruckSelectionMode(int unused, int runMultiplayerLoop) {
     /* Run the truck-selection flow, then either the multiplayer event loop or a polling loop until selection completes. */
     unloadModeResources();
     loadModeResourcesThunk(0x130);
@@ -336,13 +336,13 @@ void fn_8023BEA8(void) {
     /* Launch head-to-head (two-player versus) mode: run the truck-selection
      * flow with the multiplayer event loop, tagged with the "GameDoHeadToHead"
      * mode name. */
-    fn_8023BE38((int)lbl_80341340, 1);
+    runTruckSelectionMode((int)lbl_80341340, 1);
 }
 #pragma scheduling reset
 extern void *getContestSlotEntry(void);
 extern void *getEveRecord(s32);
 extern s32 *getEventContestEntry(s32, s32);
-extern void fn_8023BE38(int, int);
+extern void runTruckSelectionMode(int, int);
 #pragma dont_inline on
 /* Run the context/frame sequence with the given context id, index and parameter,
  * leaving the two extra options of MSingle_DoEvent at their zero defaults. */
