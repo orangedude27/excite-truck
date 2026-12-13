@@ -190,7 +190,7 @@ void fn_801D47F4(void) {
 void tickGlobalEffectTimer(void);
 /* Periodic tick callback: advance all action sequences, then update the global effect timer. */
 void fn_801D47F8(void *alarm) {
-    updateAllActionSequences(alarm);
+    updateAllActionSequences();
     tickGlobalEffectTimer();
 }
 
