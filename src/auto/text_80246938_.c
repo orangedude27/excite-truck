@@ -1134,7 +1134,7 @@ int fn_80247C18() {
 #pragma pop
 
 #pragma pop
-void *fn_80248140(void *object, int shouldDelete) {
+void *destroyUiObject(void *object, int shouldDelete) {
     /* Destructor helper: clear embedded fields at offsets +0x18, +0x1C, +0x20, then optionally free the object. */
     if (object != 0) {
         if ((unsigned int)object + 0x18 != 0) {
