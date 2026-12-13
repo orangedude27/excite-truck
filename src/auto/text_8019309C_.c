@@ -25,7 +25,7 @@ extern const float lbl_80562208;
       extern void computeAIDriverTargetPoint(AIDriver *, float *, float);
 typedef struct { void *a; float b; int c; } Samp80194FD0;
 extern void *getRegisteredObject();
-extern int fn_80137788(void *, int, float *);
+extern int readProxPairDelta(void *, int, float *);
 extern float lbl_805621C0, lbl_805621F0, lbl_805621F4, lbl_805621F8, lbl_805621FC, lbl_80562200, lbl_80562160, lbl_8056216C;
 extern float carBoostMinDistSq, carBoostBase, carBoostScale, carBoostSide;
 extern unsigned int s_optionFlags;
@@ -1650,7 +1650,7 @@ extern "C" void computeAIDriverTargetPoint(AIDriver *driver, float *target, floa
       if (F80194FD0(ent, 0x18) < 2500.0f)
       {
         AIVehicle *veh = ((AIVehicle *(*)(int))getRegisteredObject)(driver->ignoreCarId);
-        fn_80137788(ent, driver->carIndex, proxInfo);
+        readProxPairDelta(ent, driver->carIndex, proxInfo);
         if (proxInfo[1] > 0.0f)
         {
           target[0] = veh->pos[0];
@@ -2876,7 +2876,7 @@ static inline int tickDriverShake_signbit(float x) { /* MSL float.h __signbitf()
 extern int considerDriverTargetCandidate(void *, void *);
 extern int considerMovingTruckTarget(void *, void *);
 extern int fn_80197FE4(void *, void *);
-extern int fn_80137788(void *, int, float *);
+extern int readProxPairDelta(void *, int, float *);
 extern int fn_801377EC(void *, int, float *);
 extern int lbl_802F9578[3];
 #pragma scheduling invalid_target
@@ -2978,7 +2978,7 @@ void fn_80196DC4(void *arg0)
     L.info.e = e;
     if (e != 0)
     {
-      fn_80137788(e, s, &L.info.f[0]);
+      readProxPairDelta(e, s, &L.info.f[0]);
       fn_801377EC(e, s, &L.info.f[2]);
       L.info.b = (s == e->w0C) ? (e->b8) : (e->b10);
       L.info.w = (s == e->w0C) ? (e->w14) : (e->w0C);

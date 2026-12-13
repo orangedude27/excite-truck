@@ -628,7 +628,7 @@ void fn_8013776C(void *arg0) {
     pair->distSq = dx * dx + dz * dz;
 }
 
-void fn_80137788(void *pair, s32 carIndex, void *out) {
+void readProxPairDelta(void *pair, s32 carIndex, void *out) {
     extern f32 lbl_8056136C;
     s32 proxer;
     s32 rowStride;
