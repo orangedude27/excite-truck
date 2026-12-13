@@ -446,7 +446,7 @@ extern "C" s32 readDropletSource(float *out, void *object) {
 extern f32 lbl_8056485C, lbl_80564868, lbl_8056486C, lbl_80564870, lbl_80564874;
 extern s32 weatherParticleEffect;
 extern unsigned char lbl_80349BF0[];
-extern unsigned char lbl_804BCFB8[];
+extern unsigned char particleEffectEntryPool[];
 extern s32 lbl_8055CBE8;
 s32 getTrackCount(void);
 void *getNoteTrack(s32);
@@ -502,7 +502,7 @@ extern "C" void fn_802A50F8(void) {
     u8 *p1c = base + 0x1c;
     u8 *p80 = base + 0x80;
     weatherParticleEffect = createParticleEffect(initPtr, p80, p1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
-    entry = lbl_804BCFB8;
+    entry = particleEffectEntryPool;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
         *(s32 *)(entry + 0xC0) = 0;
@@ -623,7 +623,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     sp38[2] = *(f32 *)(base + 0x34) * f1;
     for (i = 0; i < arg1; i++) {
         item = (u8 *)arg0 + i * 0x10;
-        entry = lbl_804BCFB8 + (*(s32 *)(item + 4) * 0xC4);
+        entry = particleEffectEntryPool + (*(s32 *)(item + 4) * 0xC4);
         if (*(f32 *)(item + 8) > f27) {
             continue;
         }
