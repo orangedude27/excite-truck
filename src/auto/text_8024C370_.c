@@ -216,7 +216,7 @@ extern int setActiveWindowMenuIndex();
 }
 #pragma scheduling on
 /* Returns 1 if no slot is active or the user confirms profile creation (Profile:TITLE with Profile:CONFIRM_CREATE), 0 otherwise. */
-int fn_8024C6F4(void) {
+int confirmProfileCreate(void) {
     int confirmId;
     int needsCreate = 0;
     if (((int (*)())isIdentSlotEmpty)() == 0 || ((int (*)(int, int, int))fn_80215214)(getLocalizedText(lbl_80343F68), (confirmId = getLocalizedText(lbl_80343F78)), 0) != 0) {
@@ -264,7 +264,7 @@ unsigned int fn_8024C768(void)
   args[14] = 0;
   args[15] = (int) lbl_8055C01C;
   args[16] = 0;
-  args[17] = (int) ((char *) (&fn_8024C6F4));
+  args[17] = (int) ((char *) (&confirmProfileCreate));
   args[18] = 0;
   args[19] = 0;
   args[21] = 2;
@@ -279,7 +279,7 @@ unsigned int fn_8024C768(void)
   args[29] = 0;
   args[31] = 0;
   args[30] = (int) lbl_8055C02C;
-  args[32] = (int) ((char *) (&fn_8024C6F4));
+  args[32] = (int) ((char *) (&confirmProfileCreate));
   args[33] = 1;
   args[34] = 0;
   args[36] = 2;
@@ -294,7 +294,7 @@ unsigned int fn_8024C768(void)
   args[44] = 0;
   args[46] = 0;
   args[45] = (int) lbl_8055C03C;
-  args[47] = (int) ((char *) (&fn_8024C6F4));
+  args[47] = (int) ((char *) (&confirmProfileCreate));
   args[50] = (int) lbl_8055C044;
   args[52] = (int) ((base + 0x60) + 8);
   args[(unsigned short) 48] = 2;
@@ -309,7 +309,7 @@ unsigned int fn_8024C768(void)
   args[59] = 0;
   args[61] = 0;
   args[60] = (int) lbl_8055C04C;
-  args[62] = (int) ((char *) (&fn_8024C6F4));
+  args[62] = (int) ((char *) (&confirmProfileCreate));
   args[63] = 3;
   args[64] = 0;
   args[66] = 2;
