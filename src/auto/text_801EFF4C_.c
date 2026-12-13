@@ -67,10 +67,10 @@ void createWheelObject(int arg0, int arg1, int arg2) {
 /* WheelInstance deleting destructor: unregister the wheel and free the object
  * via the destructor with doDelete = 1 (see fn_801F0000 for the keep-allocated form). */
 void fn_801EFFF8(int wheel) {
-    fn_801F0F18(wheel, 1);
+    destroyWheelInstance(wheel, 1);
 }
 
-int fn_801F0F18(int, int);
+int destroyWheelInstance(int, int);
 int initDetachedWheelInstance(int, int);
 int operatorNew(int, void *);
 int fn_801F0DC0(int, int, int, int);
@@ -80,7 +80,7 @@ extern int lbl_8055B0B8;
 void fn_801F0000(int wheel) {
 #define KEEP_ALLOCATED -1
     /* Unregister a WheelInstance via its destructor while keeping the object allocated (doDelete = -1 is not > 0). */
-    fn_801F0F18(wheel, KEEP_ALLOCATED);
+    destroyWheelInstance(wheel, KEEP_ALLOCATED);
 }
 
 /* Returns the fixed 0x4C-byte size of a wheel/buffer object, used when allocating the front/rear wheel buffers ("fwheelbuf"/"rwheelbuf"). */
@@ -814,7 +814,7 @@ int initDetachedWheelInstance(int arg0, int arg1) {
     wheel->matrix[11] = zero;
     return arg0;
 }
-int fn_801F0F18(int arg0, int arg1) {
+int destroyWheelInstance(int arg0, int arg1) {
     /* Destroy a WheelInstance: unregister it from the wheel slot table if
      * still registered (notRegistered == 0), then free the object when
      * doDelete > 0 (mode 3 via fn_80128668). Returns the instance pointer. */
