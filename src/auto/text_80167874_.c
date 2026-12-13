@@ -220,7 +220,7 @@ extern s32 gPickupManager;
 extern s32 gObjectPrevPositions[];
 extern s32 fn_80128668(void);
 extern char sPickupTypeInfoTable[];
-extern char lbl_803300E0[];
+extern char STR_INVALID_PICKUP_TYPE[];
 extern void Abend_Panic(const char *, ...);
 #pragma optimization_level 2
 #pragma scheduling invalid_target
@@ -234,7 +234,7 @@ s32 *fn_80167874(s32 type) {
         if (entryType == type)
             return entry;
     }
-    Abend_Panic(lbl_803300E0, type);
+    Abend_Panic(STR_INVALID_PICKUP_TYPE, type);
     return (s32 *)sPickupTypeInfoTable;
 }
 #pragma scheduling on
