@@ -2255,21 +2255,16 @@ done:
 
 #pragma cplusplus on
 /* Returns 1 if the object's virtual v7() reports nonzero and its enabled flag at offset 0x90 is set, otherwise 0. */
-extern "C" s32 isTutorialLevelOverAndConfirmed(void *arg0) {
-    class Obj {
+extern "C" s32 isTutorialLevelOverAndConfirmed(void *levelObj) {
+    class TutorialLevel {
     public:
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual s32 v7();
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5(); virtual void v6();
+        virtual s32 isLevelOver(); // vtable slot 0x24: goals done / level over
     };
-    s32 result = 0;
-    if (((Obj *)arg0)->v7() != 0 && *((u8 *)arg0 + 0x90) != 0) result = 1;
-    return result;
+    s32 confirmed = 0;
+    if (((TutorialLevel *)levelObj)->isLevelOver() != 0 && *((u8 *)levelObj + 0x90) != 0) confirmed = 1;
+    return confirmed;
 }
 
 /* Records tutorial goal progress for the player car: for each unmet goal whose event type matches (or maps via the paired-event rules), marks it met once the progress value reaches its target. */ extern "C" void recordTutorialProgress(TutorialLevel *level, s32 eventType, s32 carIndex, s32 progressValue) {
