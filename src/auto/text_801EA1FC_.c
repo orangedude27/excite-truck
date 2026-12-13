@@ -129,7 +129,7 @@ void fn_801EA400(void) {
     fn_801EBCAC();
 }
 
-void fn_801EA404(s32 arg0, s32 arg1) {
+void stepSceneFrame(s32 arg0, s32 arg1) {
     /* Save the current entity's progress, reset/update scene state, then
        restore progress and advance the scene with the given parameter. */
     f32 savedProgress = fn_801E8738(-1);

@@ -647,7 +647,7 @@ extern "C" void drawPlayerScene(void) {
     extern void ApplySurfaceAngleTable(void);
     extern void DrawSceneObjects(void);
     extern void drawCourseModel(void);
-    extern void fn_801EA404(void *, long);
+    extern void stepSceneFrame(void *, long);
     extern void DrawList_setViewport(long, long, long, long);
     extern void DrawList_loadMatrix(void *);
     extern void fn_802C2C64(long);
@@ -702,7 +702,7 @@ extern "C" void drawPlayerScene(void) {
     DrawList_loadMatrix(drawList);
     GetPlayerCameraFloat54(-1);
     fn_802C2C64((long)(*(void * volatile *)&CurrentPlayerIndex));
-    fn_801EA404(drawList, 0);
+    stepSceneFrame(drawList, 0);
     fn_80203EC0();
     beginModelBatch();
     ((void (*)(void))DrawSceneObjects)();

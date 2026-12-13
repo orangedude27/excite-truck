@@ -49,7 +49,7 @@ void fn_801FC900(void) {
  * gEBSceneContext) is loaded: tail-call fn_801EBD70, which ticks the UI
  * (fn_802B0144) and, when the UI flag lbl_8055EB2C is 1, hands the current
  * player's progress (player config +0x34, fn_801E8738) to the active screen
- * object (fn_802BF598).  The per-frame scene step fn_801EA404 calls it
+ * object (fn_802BF598).  The per-frame scene step stepSceneFrame calls it
  * before fn_801FC908, which does the same for the loaded-context case. */
 void fn_801FC904(void) {
 #define StepEBWithoutScene fn_801EBD70
@@ -62,7 +62,7 @@ void fn_801FC904(void) {
  * (gEBContext, gEBSceneContext) exists -- subsystem refresh, the projection
  * setup picked by the camera-mode flag (isFixedViewMode) and the scene object
  * tick -- or, with no context loaded, the menu-side update drawFallbackScene.
- * fn_801EA404 calls it after its sibling step for the empty case,
+ * stepSceneFrame calls it after its sibling step for the empty case,
  * fn_801FC904. */
 void fn_801FC908(void) {
 #define StepEBScene stepEBScene
