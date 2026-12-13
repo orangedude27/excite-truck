@@ -1423,6 +1423,7 @@ void fn_802D65F8(s32 arg0, s32 arg1) {
     }
 done: ;
 }
+#pragma pop
 
 #pragma push
 #pragma small_data off
