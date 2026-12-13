@@ -188,7 +188,7 @@ void fn_8001BA68(void *element) {
 void getStatTypeName(void) {
     /* Tail-call the handler that returns the localized display name of the current
      * stat type: it reads the message key from the current stat-type info entry
-     * (fn_8001C4E0) and resolves it through the locale message table (getLocalizedText). */
+     * (getStatTypeInfo) and resolves it through the locale message table (getLocalizedText). */
 #define getStatTypeDisplayName fn_8001C714
     getStatTypeDisplayName();
 #undef getStatTypeDisplayName
@@ -700,7 +700,7 @@ extern const char lbl_802FD85C[];
 extern s32 Abend_Panic(const char *);
 #pragma scheduling invalid_target
 #pragma scheduling on
-s32 *fn_8001C4E0(s32 statType) {
+s32 *getStatTypeInfo(s32 statType) {
     /* Look up a stat type info entry by id; report and return NULL if not found. */
     s32 *entry = gStatTypeTable;
     s32 entryType;
@@ -792,9 +792,9 @@ __repair_addr = (char *)(freeEntry + 4);
 }
 typedef s32 *(*StatTypeGetter)(void);
 /* Pass the message-pointer field (+8) of the stat-type entry returned by
- * fn_8001C4E0 to the message mapper getLocalizedText. */
+ * getStatTypeInfo to the message mapper getLocalizedText. */
 void fn_8001C714(void) {
-    getLocalizedText(*(s32 *)((u8 *)((StatTypeGetter)fn_8001C4E0)() + 8));
+    getLocalizedText(*(s32 *)((u8 *)((StatTypeGetter)getStatTypeInfo)() + 8));
 }
 
 #pragma processor 750
@@ -976,7 +976,7 @@ void shutdownStatSaveSystem(void) {
     gStatBuffer = 0;
 }
 
-extern s32 *fn_8001C4E0(s32);
+extern s32 *getStatTypeInfo(s32);
 extern int stricmp(const char *, const char *);
 extern char sRealStatInvalidCompareFmt[];
 extern char lbl_80558CD8;
@@ -1012,7 +1012,7 @@ extern void *gLocaleInfo;
         return 0;
     }
 
-    archive = fn_8001C4E0(flags);
+    archive = getStatTypeInfo(flags);
     if (archive[1] == 0) {
         return 0;
     }
