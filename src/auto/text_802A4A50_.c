@@ -733,14 +733,14 @@ done:
 #pragma cplusplus off
 #pragma pop
 
-void *fn_802A7614(void *, s32);
+void *destroyMistItem(void *, s32);
 /* Destroys every registered effect object and resets the list count. */
 s32 fn_802A597C(void) {
     s32 *objectSlot = lbl_804BCFA8;
     s32 index = 0;
     goto check;
 loop:
-    fn_802A7614((void *)*objectSlot, 1);
+    destroyMistItem((void *)*objectSlot, 1);
     objectSlot++;
     index++;
 check:
@@ -1795,7 +1795,7 @@ extern s32 releaseTextureRef(s32);
 extern s32 freeNewArrayBlock(s32);
 extern s32 fn_80128668(void *);
 /* Destructor-like cleanup: release texture ref at +0x2C, free array block at *obj-0x10 if set, and free object if doDelete > 0. */
-void *fn_802A7614(void *obj, s32 doDelete) {
+void *destroyMistItem(void *obj, s32 doDelete) {
     s32 allocPtr;
     if (obj != 0) {
         releaseTextureRef(*(s32 *)((u8 *)obj + 0x2C));
