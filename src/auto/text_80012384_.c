@@ -128,7 +128,7 @@ void fn_80012624(void) {
 #pragma push
 #pragma scheduling on
 void resetProgressStateBlock(void) {
-    /* Reset the progress state block to defaults and mark it inactive. */
+    /* Reset the progress message block (sProgressMessage) to defaults and mark it inactive (not dirty). */
     register char *progressState = sProgressMessage;
     register int zero = 0;
     progressState[0] = zero;
