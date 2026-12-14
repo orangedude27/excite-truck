@@ -6100,7 +6100,7 @@ extern "C" void fn_80222450(void *widget) {
 }
 
 /* Repositions the widget by delegating to the base move handler, then stores the requested origin coordinates. */
-extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
+extern "C" void moveGridMenuWidget(void *widget, s32 x, s32 y) {
     ((void (*)(void))moveWidgetTo)();
     *(s32 *)((u8 *)widget + 0x248) = x;
     *(s32 *)((u8 *)widget + 0x24C) = y;
