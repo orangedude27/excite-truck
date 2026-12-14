@@ -155,10 +155,10 @@ extern char sFanInfoAllocTag[];
 #pragma use_lmw_stmw on
 #pragma scheduling on
 #pragma dont_inline off
-extern void fn_802BE780(void *);
+extern void freeOwnedFanInfoGrid(void *);
 void freeFanInfoGrids(void) {
 #define fanInfoGrids gFanInfoGrids
-#define freeFanInfoGrid fn_802BE780
+#define freeFanInfoGrid freeOwnedFanInfoGrid
     /* Frees the FanInfo cell grid allocated for each cell size (4, 8, 16, 32, 64)
      * and clears the pointer to it. */
     u32 cellSize;
@@ -170,7 +170,7 @@ void freeFanInfoGrids(void) {
 #undef freeFanInfoGrid
 }
 
-void fn_802BE780(void *arg0) {
+void freeOwnedFanInfoGrid(void *arg0) {
     /* If a FanInfo grid buffer is owned at offset 0, free it and clear the pointer. */
     void *gridBuffer = *(void **)arg0;
     if (gridBuffer != NULL) {
