@@ -1852,6 +1852,8 @@ extern void DrawList_ResetAndBeginMode2(s32);
 #pragma cplusplus reset
 #pragma push
 #pragma inline_depth(8)
+#pragma inline_max_size(2000)
+#pragma auto_inline on
 #pragma always_inline on
 static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 height, s32 color, f32 *outAdvance)
 {
