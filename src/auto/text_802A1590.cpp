@@ -164,7 +164,7 @@ extern "C" void *operatorNew(u32, void *);
 extern "C" void *initDustTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *initTrailSmokeEffectGroup(void *, DummyReceiver_802A3314 *);
 extern "C" void *constructTrailGrassHandler(void *, DummyReceiver_802A3314 *);
-extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
+extern "C" void *constructSandTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
 extern "C" void *constructMudTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void registerCarCallback(void *);
@@ -421,7 +421,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     case 4:
         result = operatorNew(8, nameStrings + 0x78);
         if (result != 0)
-            return fn_802A3610(result, (DummyReceiver_802A3314 *)terrainObj);
+            return constructSandTrailHandler(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 5:
         result = operatorNew(8, nameStrings + 0x88);
@@ -1432,7 +1432,7 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 textureResource) {
 }
 
 extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void createSandTrailEffect(void*, s32); }
-extern "C" void* fn_802A3610(void* object, DummyReceiver_802A3314* terrainObject) {
+extern "C" void* constructSandTrailHandler(void* object, DummyReceiver_802A3314* terrainObject) {
     /* Initializes an object with vtable lbl_80349B00: queries the terrain object's
      * resource via s_textureKey, sets up its trail-sand effect, and returns the object. */
     *(void**)object = lbl_80349B00;
@@ -2195,7 +2195,7 @@ extern "C" u8 fn_802A4A20(void) {
 extern "C" u32 fn_802A4A28(void) { return 3; }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 4
-// (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 4 selects the fn_802A3610 handler).
+// (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 4 selects the constructSandTrailHandler handler).
 extern "C" u32 fn_802A4A30(void) { return 4; }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 5
