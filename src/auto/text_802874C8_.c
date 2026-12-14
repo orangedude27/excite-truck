@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern void fn_80287668(void);
-extern void fn_80287610(void);
+extern void resetAndFreeObjectCopy(void);
 extern void resetAndFreeObject(void);
 extern void __register_global_object(void *, void *, void *, ...);
 extern unsigned int lbl_804B2FF8[];
@@ -40,7 +40,7 @@ void fn_802874C8(void) {
     obj[0] = (unsigned int)(obj + 3);
     obj[2] = 5;
     ((void (*)(void *, void *, void *))__register_global_object)(
-        (void *)obj, fn_80287610, (void *)(base + 0x40));
+        (void *)obj, resetAndFreeObjectCopy, (void *)(base + 0x40));
 
     obj = (volatile unsigned int *)(base + 0xe0);
     obj[0] = (unsigned int)(obj + 3);

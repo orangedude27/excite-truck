@@ -119,7 +119,7 @@ typedef struct Obj { void **vtable; } Obj;
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *fn_80287610(void *object, s32 shouldFree) {
+void *resetAndFreeObjectCopy(void *object, s32 shouldFree) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
