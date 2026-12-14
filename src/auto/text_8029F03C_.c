@@ -724,18 +724,14 @@ void sortTrackEffectRecords(void) {
 
 #pragma push
 #pragma dont_inline on
-/* Look up a record in the gTrackEffectTable table (element size 0x78, count gTrackEffectCount) using compareEffectRecordId as comparator. Returns 0 for non-positive keys. */
-int findTrackEffectRecord(int arg0) {
-#define table gTrackEffectTable
-#define count gTrackEffectCount
-#define compare compareEffectRecordId
-    int key = arg0;
-    if (arg0 <= 0)
+/* Look up the track effect record with the given id in gTrackEffectTable (0x78-byte
+ * entries, gTrackEffectCount of them, sorted by id) and return a pointer to it.
+ * Non-positive ids and unknown ids yield 0. */
+int findTrackEffectRecord(int effectId) {
+    int key = effectId;
+    if (effectId <= 0)
         return 0;
-    return binarySearchTable(&key, table, count, 0x78, compare);
-#undef table
-#undef count
-#undef compare
+    return binarySearchTable(&key, gTrackEffectTable, gTrackEffectCount, 0x78, compareEffectRecordId);
 }
 
 #pragma pop
