@@ -536,7 +536,7 @@ s32 *fn_80149580(void) {
 /* Format the caller's time value (arriving in f1) as a level-3 time string
  * (hours:minutes:seconds.tenths) into a 0x20-byte buffer, then append it to the
  * text object through the printf-style text logger with a "%s" format. */
-void fn_80149588(s32 textObj) {
+void appendTimeToTextEntry(s32 textObj) {
     u8 timeStr[0x20];
     formatTime(timeStr, 0x20, 3);
     ((void (*)(s32, s32 *, void *, ...))hudSetEntryTextRaw)(textObj, &sTextFormatArg, timeStr);
@@ -4766,7 +4766,7 @@ extern "C" s32 fn_80153D00(s32 arg0, s32 arg1) {
             smooth = (v1 < lbl_805616B8) ? lbl_805616B8 : (v1 > sOneScale) ? sOneScale : (v1 > lbl_80561648) ? (v1 * (lbl_805616BC * v1 * v1) + (lbl_80561674 * v1) * v1) : (v1 * (lbl_805616BC * v1 * v1) - (lbl_80561674 * v1) * v1);
             GetRacerCount();
             hudPrintFormatted((void *)r28, r27, getLocalizedText(strings + 0xC9C), smooth);
-            ((void (*)(void *, f32))fn_80149588)(buf40, maxv);
+            ((void (*)(void *, f32))appendTimeToTextEntry)(buf40, maxv);
         }
     }
     if (x < v6) {
