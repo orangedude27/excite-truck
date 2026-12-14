@@ -35,7 +35,7 @@ void initValueFileObjectList(void) {
 
 #pragma push
 #pragma optimization_level 4
-void fn_802AE374(void) {
+void resetWorldObjectList(void) {
     /* Reset the global object list on subsystem startup: mark it uninitialized,
      * raise its reset flag and clear the recorded entry count. */
     valueFileListInitialized = 0;

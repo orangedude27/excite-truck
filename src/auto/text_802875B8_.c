@@ -200,7 +200,7 @@ void fn_8028777C(void) {
  * chunk cache, shadows, animation) during scene setup; counterpart to fn_802877D0's teardown. */
 void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
-    fn_802AE374();
+    resetWorldObjectList();
     fn_8028DF58();
     fn_802924E8();
     fn_802978B8(scene);
