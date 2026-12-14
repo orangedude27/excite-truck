@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void fn_8000D838(void *);
-extern void fn_80009D70(void);
+extern void destroyRegisteredGlobalObject(void);
 extern void __register_global_object(void *, void *, void *);
 extern int lbl_8034F3B0[];
 extern int lbl_8055D360;
@@ -21,5 +21,5 @@ void fn_80009CEC(void) {
     sub[0] = (int)(sub + 3);
     sub[1] = 0;
     sub[2] = 28;
-    __register_global_object(sub, fn_80009D70, base + 5);
+    __register_global_object(sub, destroyRegisteredGlobalObject, base + 5);
 }

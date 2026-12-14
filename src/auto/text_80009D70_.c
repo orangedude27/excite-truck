@@ -81,7 +81,7 @@ u32 fn_8000AC38(void);
 #pragma push
 #pragma processor 750
 /* Deleting-destructor style helper: clears three 32-bit fields and optionally frees the object. */
-void* fn_80009D70(void* object, s32 shouldDelete) {
+void* destroyRegisteredGlobalObject(void* object, s32 shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
