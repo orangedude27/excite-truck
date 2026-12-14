@@ -5669,7 +5669,7 @@ void fn_80071298(void *arg0, void *arg1, void *arg2) {
  * record the owning GKI task id, and cache the configured trace level. */
 void bta_sys_init(void) {
     memset(lbl_803C0AD8, 0, 0x8C);
-    fn_80071510(lbl_803C0AD8 + 0x68, 0x3E8, lbl_80559038[3]);
+    initBtaProtocolTimer(lbl_803C0AD8 + 0x68, 0x3E8, lbl_80559038[3]);
     lbl_803C0AD8[0x7D] = fn_8006EB80();
     lbl_8055DC80 = lbl_80559038[4];
 }
