@@ -5192,7 +5192,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
     return keyHandled;
 }
 
-extern "C" void registerValueSliderEntry(void *widget) {
+/* Registers the value slider in its parent's sorted widget table under its selection id, then caches and watches the returned table entry. */ extern "C" void registerValueSliderEntry(void *widget) {
     /* If enabled, register the current selection (+0x25C) with its id (+0x2C), store the returned table entry at +0x258, and notify (tag 1, size 4). */
     void *entry;
     if (isWidgetTrackingEnabled() != 0) {
