@@ -49,7 +49,7 @@ s32 fn_801E68D4(void) {
  * the slot holding `buffer`, and reports "anim: release_buffer: unknown buffer %p"
  * (lbl_80339A20) when no slot holds it.  fn_801E68D4 takes the next free slot;
  * freeAnimPlayer releases the one an animation player was streaming into. */
-void releaseAnimBuffer(s32 buffer) {
+/* Give a streaming buffer back to the anim buffer pool, clearing its in-use flag; panic if no slot holds it. */ void releaseAnimBuffer(s32 buffer) {
     s32* slot = sAnimBufferPool;
     s32 i;
 
