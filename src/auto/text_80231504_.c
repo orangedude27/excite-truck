@@ -239,18 +239,15 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
     }
     return 0;
 }
- static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 z, f32 w, f32 half) {
-         s32 i;
-    s32 eo;
+static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 z, f32 w, f32 half) {
+    s32 i;
     s32 flag;
     *adv = w;
     flag = gCurrentDrawColor;
     if (*text == '\\') {
-        i = 0;
-        eo = 0;
-        while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
-            Fn80231AF0_Entry *e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
-            if (strcollThunk(text + 1, e->name, strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo))) == 0) {
+        for (i = 0; i < ((Fn80231AF0_Table *)gArtSetRecords)->count; i++) {
+            Fn80231AF0_Entry *e = &((Fn80231AF0_Table *)gArtSetRecords)->entries[i];
+            if (strcollThunk(text + 1, e->name, strlen(e->name)) == 0) {
                 Fn80231D84_Rec *r;
                 f32 extra = lbl_8056368C;
                 r = &((Fn80231D84_Table *)lbl_8049846C)->recs[((Fn80231D84_Table *)lbl_8049846C)->count++];
@@ -273,8 +270,6 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
                 }
                 return strlen(e->name) + 1;
             }
-            eo += 0x1C;
-            ++i;
         }
     }
     return 0;
@@ -571,39 +566,36 @@ have:
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 void fn_80231D84(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
-int __repair_literal;
-
     f32 adv;
     f32 half;
     strlen(text);
     half = lbl_80563688;
     while (*text != 0) {
         s32 skip;
+        u32 code;
         u8 c;
-        u16 code;
         char *next;
         int off;
         u8 *g;
 
         skip = fn_80231D84_addEscape(&adv, text, x, y, z, w, half);
-__repair_literal = 0;
-
-        if (skip > __repair_literal) {
+        if (skip > 0) {
             text += skip;
             x += adv;
             continue;
         }
         c = *(u8 *)text;
         if ((c & 0xF0) == 0xE0) {
-            next = text + 3;
             code = ((c & 0xF) << 12) | ((((u8 *)text)[1] & 0x3F) << 6) | (((u8 *)text)[2] & 0x3F);
+            next = text + 3;
         } else if ((c & 0xE0) == 0xC0) {
-            next = text + 2;
             code = ((c & 0x1F) << 6) | (((u8 *)text)[1] & ~0xC0);
+            next = text + 2;
         } else {
             code = c & 0x7F;
             next = text + 1;
         }
+        code = (u16)code;
         off = code * 0x1C;
         text += next - text;
         g = (u8 *)((Fn80231AF0_Ctx *)ctx)->glyphs;
