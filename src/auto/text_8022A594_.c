@@ -10,14 +10,14 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void initStateBlock(void) {
-    s32 value;
+/* Static initializer: registers the state block's static-dtor node, resets the five value slots (slot 1 defaults to 0x7B) and sets the trailing flag to 0x7F000000. */ void initStateBlock(void) {
+    s32 defaultValue;
     s32 *state;
     fn_8000D838(&lbl_8055EFB0);
     state = lbl_80490920 + 1;
     lbl_80490920[0] = 0;
-    value = 0x7B;
-    lbl_80490920[1] = value;
+    defaultValue = 0x7B;
+    lbl_80490920[1] = defaultValue;
     lbl_80490920[2] = 0;
     lbl_80490920[3] = 0;
     lbl_80490920[4] = 0;
