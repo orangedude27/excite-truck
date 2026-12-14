@@ -3231,24 +3231,15 @@ void fn_801C94BC(void) {
     drawScreenRect();
 }
 
+/* Draw the console line the debug menu's actions report their result on at
+ * (x, y) of the debug overlay, in a text pass of its own: beginOverlayTextPass
+ * opens the overlay text renderer and endOverlayTextPass closes it, flushing the
+ * line. The cast on debug_draw_text is load-bearing -- without it the call to
+ * the fn_801C94B8 thunk above gets inlined and the code changes. */
 void drawDebugConsoleLine(s32 x, s32 y) {
-    /* Draw the console line the debug menu's actions report their result on at
-     * (x, y) of the debug overlay, in a text pass of its own: beginOverlayTextPass opens
-     * the overlay text renderer and endOverlayTextPass closes it, flushing the line.
-     * The cast on debug_draw_text is load-bearing -- without it the call to the
-     * fn_801C94B8 thunk above gets inlined and the code changes.
-     * Proposed name: draw_console_line. */
-    #define console_line    sDebugConsoleLine /* 304-byte line sprintf'd by the menu actions */
-    #define begin_text_pass beginOverlayTextPass  /* open the overlay text renderer */
-    #define end_text_pass   endOverlayTextPass  /* close it, flushing what was drawn */
-
-    begin_text_pass();
-    ((void (*)(s32, s32, char *, s32))debug_draw_text)(x, y, (char *)((u32)console_line | 0), -1);
-    end_text_pass();
-
-    #undef console_line
-    #undef begin_text_pass
-    #undef end_text_pass
+    beginOverlayTextPass();
+    ((void (*)(s32, s32, char *, s32))debug_draw_text)(x, y, (char *)((u32)sDebugConsoleLine | 0), -1);
+    endOverlayTextPass();
 }
 
 extern void Sound_start(void);
