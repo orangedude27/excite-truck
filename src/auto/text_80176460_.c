@@ -88,7 +88,7 @@ extern void fn_801B6614(void);
 extern void fn_801AE5AC(void);
 extern void shutdownDriverInterfaces(void);
 extern void fn_801E1D2C(void);
-extern void fn_801777C0(void);
+extern void shutdownPhysicsListeners(void);
 extern void notifyPhysicsListeners(void);
 extern void armPhysicsFadeIn(void);
 extern s32 allocMixerVolumeHandle(s32);
@@ -235,7 +235,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
 #pragma opt_common_subs reset
 /* Shuts down the physics module: unregisters its update callback, clears state, runs subsystem shutdown steps, frees the physics heap/work buffers, resets scene timing, and marks the module inactive. */
 void shutdownPhysicsModule(void) {
-    fn_801777C0();
+    shutdownPhysicsListeners();
     sPhysicsState = 0;
     fn_801D0BF4();
     fn_801B6614();
@@ -1025,7 +1025,7 @@ extern "C" void fn_80177648(int* obj) {
         virtual void f4();
     };
     /* Physics-listener fan-out invoker: call the listener's 5th virtual method
-     * (vtable +0x18). fn_801777C0 passes this to forEachPhysicsListener to run that slot
+     * (vtable +0x18). shutdownPhysicsListeners passes this to forEachPhysicsListener to run that slot
      * on every registered listener. */
     ((Dummy*)obj)->f4();
 }
@@ -1096,7 +1096,7 @@ void fn_801777B4(void) { forEachPhysicsListener(&fn_80177638); }
 extern void fn_80177648(int *);
 /* Runs the 5th (vtable +0x18) virtual method on every registered listener by
    handing the fan-out callback fn_80177648 to the per-listener iteration helper. */
-void fn_801777C0(void) {
+void shutdownPhysicsListeners(void) {
     forEachPhysicsListener(fn_80177648);
 }
 
