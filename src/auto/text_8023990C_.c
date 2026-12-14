@@ -11,7 +11,7 @@ extern int fn_8000D838(int *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 // Initializes the global state block and resets its associated counter array.
-void fn_8023990C(void) {
+void initStaticStateBlock3(void) {
     int count;
     unsigned int *nextEntry;
     fn_8000D838(&lbl_8055F0E0);
@@ -28,4 +28,4 @@ void fn_8023990C(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED3EC = fn_8023990C;
+DECL_SECTION(".ctors") funcptr_t D_802ED3EC = initStaticStateBlock3;
