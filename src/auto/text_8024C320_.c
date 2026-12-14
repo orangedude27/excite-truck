@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *gStaticDtorNode;
-extern s32 lbl_8055F2B0;
+extern s32 gModuleInitFlag;
 extern s32 gUiStateWords[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -24,7 +24,7 @@ void initModuleStatics(void) {
     gUiStateWords[2] = 0;
     gUiStateWords[3] = 0;
     gUiStateWords[4] = 0;
-    lbl_8055F2B0 = 0x7F000000;
+    gModuleInitFlag = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
