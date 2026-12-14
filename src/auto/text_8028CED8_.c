@@ -66,7 +66,7 @@ void fn_8028CF50(void) {
 }
 
 /* Tick this subsystem while active, but only when the frame delta is non-zero. */
-void updateSkidSystem(void) {
+/* Tick the skid-mark subsystem while active: refresh the skid totals, but only when the frame delta is meaningfully non-zero. */ void updateSkidSystem(void) {
     if (sSkidSystemActive != 0) {
         float frameDelta = readFrameTime();
         float absFrameDelta = (float)__fabs((double)frameDelta);
