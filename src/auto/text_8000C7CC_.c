@@ -78,7 +78,7 @@ extern u32 __AXGetStackHead_80137CFC(s32);
 extern s32 RjoyIsPadConnected(void);
 extern s32 getPlayerEntryCount(void);
 
-s32 fn_8000CFA8(s32 object, s32 shouldDelete) {
+s32 deleteSoundObject(s32 object, s32 shouldDelete) {
     /* Destroys an object and optionally deletes it. */
     if (object != 0) {
         destroySoundObject((void*)object, 0);
