@@ -1084,7 +1084,7 @@ void fn_802AB770(int arg0) {
 #pragma opt_lifetimes reset
 // Restore the draw state saved by fn_802AB770: model colour,
 // global scale parameters, and the global-scale-on flag.
-void endWaveDraw(void) {
+/* Restore the wave-draw state saved by fn_802AB770: model colour, global scale range (start/end/rate), and the scale-on flag. */ void endWaveDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
     setViewRangeEnabled(gSavedScaleOnFlag);
