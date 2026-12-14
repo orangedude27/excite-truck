@@ -1226,12 +1226,12 @@ extern float lbl_8055CC80;
  * (fn_80128668) and clear the global.  The original tests the handle twice, so
  * both null checks stay. */
 void shutdownUiStunPartEffect(void) {
-    UiStunParts *parts = (UiStunParts *)gUiStunParts;
-    if (parts == 0) return;
-    if (parts != 0) {
-        destroyEffect(parts->spark);
-        destroyEffect(parts->entryPuff);
-        fn_80128668(parts);
+    UiStunParts *stunParts = (UiStunParts *)gUiStunParts;
+    if (stunParts == 0) return;
+    if (stunParts != 0) {
+        destroyEffect(stunParts->spark);
+        destroyEffect(stunParts->entryPuff);
+        fn_80128668(stunParts);
     }
     gUiStunParts = 0;
 }
