@@ -15,7 +15,7 @@ __declspec(section ".data") extern int lbl_8033A710[2];
 #pragma push
 #pragma small_data off
 #pragma pop
-extern int sAmbientColorClassName, lbl_8033A8C8;
+extern int sAmbientColorClassName, vtbl_AmbientColor;
 __declspec(section ".data") extern int lbl_8033A610, lbl_8033A684;
 extern const char lbl_8033A988[];
 extern const char lbl_8033A6E0[];
@@ -188,7 +188,7 @@ void fn_801F1EA8(void) {
 #pragma pop
 extern int RegisterTextureByName(void *, int);
 extern void *DrawList_getCurrentMatrix(void);
-extern int sAmbientColorClassName, lbl_8033A8C8, sMultiFacingClassName, sTurnTextureName;
+extern int sAmbientColorClassName, vtbl_AmbientColor, sMultiFacingClassName, sTurnTextureName;
 __declspec(section ".data") extern int sMultiFacingClassName;
 __declspec(section ".data") extern int sTurnTextureName;
 extern char lbl_8033A808[];
@@ -198,15 +198,15 @@ extern float lbl_80562F40;
 #pragma push
 #pragma small_data off
 extern int sAmbientColorClassName;
-extern int lbl_8033A8C8;
+extern int vtbl_AmbientColor;
 #pragma pop
 __declspec(section ".data") extern int sAmbientColorClassName;
-__declspec(section ".data") extern int lbl_8033A8C8;
-/* Allocates a 12-byte AmbientColor object (sAmbientColorClassName tag) and initializes its vtable to lbl_8033A8C8 with fields cleared. */
+__declspec(section ".data") extern int vtbl_AmbientColor;
+/* Allocates a 12-byte AmbientColor object (sAmbientColorClassName tag) and initializes its vtable to vtbl_AmbientColor with fields cleared. */
 void fn_801F1EEC(void) {
     void *object = operatorNew(12, &sAmbientColorClassName);
     if (object != 0) {
-        *(void **)object = &lbl_8033A8C8;
+        *(void **)object = &vtbl_AmbientColor;
         *(int *)((char *)object + 8) = 0;
         *(char *)((char *)object + 4) = 0;
     }
