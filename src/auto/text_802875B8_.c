@@ -196,13 +196,14 @@ void fn_8028777C(void) {
     /* Empty placeholder invoked first in the main subsystem init sequence (initGameSubsystems); no work to do. */
 }
 
-/* Initializes this subsystem state by clearing its flag and running setup steps. */
-void initTransientWorldSystems(s32 state) {
+/* Resets the transient per-world subsystem state (car callbacks, value file list, emitters,
+ * chunk cache, shadows, animation) during scene setup; counterpart to fn_802877D0's teardown. */
+void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
     fn_802AE374();
     fn_8028DF58();
     fn_802924E8();
-    fn_802978B8(state);
+    fn_802978B8(scene);
     fn_80297ED4();
     fn_8029605C();
     fn_802AC458();
