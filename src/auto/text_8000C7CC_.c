@@ -9,7 +9,7 @@ extern s32 handleMenuInputAlternate(s32);
 
 extern void fn_8000C964(void);
 extern void fn_8000CD24(void);
-extern u32 fn_8000C7F4(s32);
+extern u32 isMenuSlotSelectable(s32);
 extern s32 fn_8000C840(void);
 extern char lbl_80558A7C[];
 extern void fn_80230B5C(void *);
@@ -296,7 +296,7 @@ extern "C" void fn_8000D1DC(void) {
         i = 0;
         baseVal = lbl_80560218;
         do {
-            if (fn_8000C7F4(i) != 0) {
+            if (isMenuSlotSelectable(i) != 0) {
                 boundedSprintf(name0, 0x20, (const char *)base + 0x94, i);
                 boundedSprintf(name1, 0x20, lbl_80558A74, i);
                 selected = (i == menuSelectedIndex);
@@ -362,14 +362,14 @@ done:
         break;
     case 0x126:
         menuSelectedIndex = (menuSelectedIndex + 3) % 4;
-        while (fn_8000C7F4(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
+        while (isMenuSlotSelectable(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
             menuSelectedIndex = (menuSelectedIndex + 3) % 4;
         }
         updateUiAnimationClock(1);
         break;
     case 0x128:
         menuSelectedIndex = (menuSelectedIndex + 1) % 4;
-        while (fn_8000C7F4(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
+        while (isMenuSlotSelectable(menuSelectedIndex) == 0 || ((s32 (*)(s32))fn_8000C840)(menuSelectedIndex) == 0) {
             menuSelectedIndex = (menuSelectedIndex + 1) % 4;
         }
         updateUiAnimationClock(1);
@@ -419,7 +419,7 @@ s32 isBootOption400Clear(void) {
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
-u32 fn_8000C7F4(s32 slot) {
+u32 isMenuSlotSelectable(s32 slot) {
     /* Whether the menu may offer the queried slot (the four slots are drawn and
      * cycled through with this test, and fn_8000C840's own check).  With the
      * usual boot option -- bit 0x400 clear, which isBootOption400Clear reports as 1 --
