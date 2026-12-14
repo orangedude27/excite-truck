@@ -771,7 +771,7 @@ void fn_800062E4(void) {
 }
 
 #pragma cplusplus on
-extern "C" void clearHudFlagsAndRefreshOverlay(void) {
+/* Clear HUD session flag bits 0x80|0x07 and 0x600 in the flag word at lbl_8034EE84+0x20, then invoke vfunc 7 on the current player's HUD overlay (entry in lbl_8034EEB8, indexed by sessionState[7]). */ extern "C" void clearHudFlagsAndRefreshOverlay(void) {
     /* Clear session flag bits 0x80|0x07 and 0x600, then dispatch vfunc 7 on the current player's overlay. */
     struct Dummy {
         virtual void v0();
