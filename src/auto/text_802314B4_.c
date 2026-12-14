@@ -3,7 +3,7 @@
 
 extern int fn_8000D838(int *);
 extern int gStateDtorRecord2;
-extern int lbl_8055F020;
+extern int gStateFlag2;
 extern int lbl_80497EF0[];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -11,7 +11,7 @@ extern int lbl_80497EF0[];
 void initStaticStateBlock2(void) {
     int initialValue;
     fn_8000D838(&gStateDtorRecord2);
-    *(volatile int *)&lbl_8055F020 = 0x7F000000;
+    *(volatile int *)&gStateFlag2 = 0x7F000000;
     ((volatile int *)lbl_80497EF0)[0] = 0;
     initialValue = 0x7B;
     ((volatile int *)lbl_80497EF0)[1] = initialValue;
