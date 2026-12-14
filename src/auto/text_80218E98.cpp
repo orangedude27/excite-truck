@@ -4707,7 +4707,7 @@ extern "C" char sliderFillImageName[];
 /* Initialize this object's cached handle (+0x274) from table entry +0x278
  * under key +0x2C when isWidgetTrackingEnabled() allows, then register it via addWidgetNotifyData
  * with tag 1 and size 4. */
-extern "C" void fn_8021F7EC(void *object) {
+extern "C" void initWidgetNotifyWatch(void *object) {
     void *handle;
 
     if (isWidgetTrackingEnabled() != 0) {
