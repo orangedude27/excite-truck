@@ -466,7 +466,7 @@ void *TRKInitializeMessageBuffers(u32 priority, s32 callback, s32 callbackArg, s
     /* AX voice-stack recycle: take a voice off the top of its priority stack (scanning the
        other per-priority stacks when empty), reset it, then push it onto `priority`'s stack
        with the supplied callback fields. */
-#define __AXSetPBDefault fn_80033148
+#define __AXSetPBDefault __AXSetPBDefault
 #define __AXStackHead    lbl_8035BEA0
 #define __AXStackTail    lbl_8035BF20
     extern s32 OSDisableInterrupts(void);
