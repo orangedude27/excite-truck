@@ -3,7 +3,7 @@
 extern void *operatorNew(u32, const void *);
 extern f32 lbl_8055E0A8;
 extern void *aiCarInfoSlots[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
-extern void *currentProxer;   // global "Proxer" object (fn_80137884/buildProxerTable): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
+extern void *currentProxer;   // global "Proxer" object (createProxer/buildProxerTable): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
 extern f32 lbl_80561304;
 extern void *aiCarCount;
 extern f32 lbl_80560108, lbl_8056010C;
@@ -104,7 +104,7 @@ extern f32 lbl_8055E0A0, lbl_8055E0A4;
 extern f32 fn_80134B58(s32, f32);
 extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
-extern void fn_80137884(s32);
+extern void createProxer(s32);
 extern void fn_80139044(void);
 extern void fn_8013BAE4(s32);
 extern void fn_801663C8(s32, void*, void*);
@@ -160,7 +160,7 @@ void fn_8013477C(void *arg0) {
     f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
     lbl_8055E0A4 = fn_80134B58((s32)(strings + 0x44), f0);
-    fn_80137884(*(s32 *)&aiCarCount);
+    createProxer(*(s32 *)&aiCarCount);
     getSceneState();
     fn_80139044();
     fn_8013BAE4(*(s32 *)&aiCarCount);

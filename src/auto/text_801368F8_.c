@@ -726,7 +726,7 @@ float predictTruckFutureX(void *candidate)
 }
 
 /* Allocate and initialize the global Proxer object for the given car count, storing it as the current and default instance. */
-void fn_80137884(s32 carCount) {
+void createProxer(s32 carCount) {
  s32 instance = operatorNew(0x18, &lbl_80559BF8);
  if (instance != 0) instance = ((s32 (*)(s32, s32))buildProxerTable)(instance, carCount);
  currentProxer = instance;
