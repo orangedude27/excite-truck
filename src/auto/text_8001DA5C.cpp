@@ -859,7 +859,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
     }
 }
 #pragma scheduling invalid_target
-extern "C" void fn_8001ED2C(void* arg0) {
+extern "C" void resetOverheatRecords(void* arg0) {
 #define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Initialize eight (int, float) pairs at offsets 0x04..0x40 to (0, -999.0f). */
     f32 value = INVALID_VALUE;
