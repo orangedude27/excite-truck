@@ -18,7 +18,7 @@ extern double lbl_805646F8;
 extern void probeGroundSurface(s32, float *);
 extern void fn_802CA09C(s32, u32, u32, float, float, float, float, float);
 extern void fn_802A9428(void);
-extern s32 lbl_8055F840;
+extern s32 sDecalDrawList;
 extern s32 sDecalTextureId;
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void fn_802CA0A0(s32);
@@ -85,7 +85,7 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
             probeGroundSurface(arg0, &sp10[2]);
             u = a != 0 ? lbl_805646F4 : lbl_805646F0;
             w = b != 0 ? lbl_805646F4 : lbl_805646F0;
-            fn_802CA09C(lbl_8055F840, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
+            fn_802CA09C(sDecalDrawList, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
         }
     }
 }
@@ -189,9 +189,9 @@ void *fn_802A1040(void *arg0, void *arg1, void *arg2)
 
 /* If a decal drawlist is active, set up its textured draw state, submit the list, and finish the pass. */
 void fn_802A1548(void) {
-    if (lbl_8055F840 != 0) {
+    if (sDecalDrawList != 0) {
         DrawList_ResetAndBeginMode2(sDecalTextureId);
-        fn_802CA0A0(lbl_8055F840);
+        fn_802CA0A0(sDecalDrawList);
         DrawList_RestoreNormalMode();
     }
 }
@@ -319,7 +319,7 @@ void fn_802A1290(void) {
         sDecalTextureId = RegisterTextureByName(lbl_80349914, 0);
         n = (s32)(lbl_80564704 / lbl_80564708) | 1;
         sz = lbl_80564708 * (float)n;
-        lbl_8055F840 = DrawListWrapper_create(n * 12 / 2);
+        sDecalDrawList = DrawListWrapper_create(n * 12 / 2);
         lbl_8055F848 = (float)mslLog2(lbl_80564710);
         findDecalTrackCrossing(lbl_8055F850, lbl_8055F858);
         lbl_8055F860[0] = lbl_8055F858[0];
@@ -351,7 +351,7 @@ void fn_802A1290(void) {
             }
         }
     } else {
-        lbl_8055F840 = 0;
+        sDecalDrawList = 0;
         sDecalTextureId = -2;
     }
 }
@@ -362,9 +362,9 @@ void fn_802A14F8(void) {
         releaseTextureRef(sDecalTextureId);
         sDecalTextureId = -2;
     }
-    if (lbl_8055F840 != 0) {
-        fn_802CA094(lbl_8055F840);
-        lbl_8055F840 = 0;
+    if (sDecalDrawList != 0) {
+        fn_802CA094(sDecalDrawList);
+        sDecalDrawList = 0;
     }
     destroyZoneLiteDisplay();
 }
