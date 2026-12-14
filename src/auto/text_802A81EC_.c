@@ -47,7 +47,7 @@ void updateModelGroupMovement(void);
 void emptyPoolEntryCtor(void);
 
 /* No-op constructor callback passed to the array-construction helper for each 0x1C-byte
-   pool entry in lbl_804BD5D8 (see initPoolState); the entries need no initialization. */
+   pool entry in sPoolEntries (see initPoolState); the entries need no initialization. */
 void emptyPoolEntryCtor(void) {
 
 }
