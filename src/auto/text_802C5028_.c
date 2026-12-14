@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern int lbl_8055FBB0;
 extern unsigned short lbl_8055FBB8, lbl_8055FBBA, lbl_8055FBBC;
 extern int gTextColorShadow, lbl_8055FBC4, lbl_8055FBC8, lbl_8055FBCC;
-extern int lbl_8055FBD0, lbl_8055FBD4, lbl_8055FBD8, lbl_8055FBDC;
+extern int lbl_8055FBD0, lbl_8055FBD4, lbl_8055FBD8, gxDefaultFillColor;
 extern int lbl_8055FBE0, lbl_8055FBE4, lbl_8055FBE8, lbl_8055FBEC;
 extern int lbl_8055FBF0, lbl_8055FBF4, lbl_8055FBF8, lbl_8055FBFC;
 #pragma use_lmw_stmw off
@@ -18,7 +18,7 @@ void fn_802C5028(void) {
     lbl_8055FBC4 = 0x001F001F;
     lbl_8055FBE4 = 0x001F001F;
     lbl_8055FBCC = cbcc;
-    lbl_8055FBDC = 0x7BEF3DEF;
+    gxDefaultFillColor = 0x7BEF3DEF;
     lbl_8055FBC8 = cbc8;
     lbl_8055FBD0 = cbd0;
     lbl_8055FBFC = 0xFFFF7FFF;

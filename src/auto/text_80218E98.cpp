@@ -613,7 +613,7 @@ extern f32 fadeIdleLevel;
 extern f32 fadeOutTimerFloor;
 extern s32 screenWidthPx;
 extern s32 screenHeightPx;
-extern "C" s32 lbl_8055FBDC;
+extern "C" s32 gxDefaultFillColor;
 extern f32 lbl_80563500;
 
 /* Save the drawing object's clip rectangle -- the four words left/top/right/bottom
@@ -3945,7 +3945,7 @@ extern "C" void drawListWidgetItems(void *widget, s32 canvasHandle) {
     gxCanvasSwitch(canvasHandle);
 
     /* Draw visible list items: highlight the selected row and draw each item's label/text with selection/scratch flags. */
-    highlightColor = lbl_8055FBDC;
+    highlightColor = gxDefaultFillColor;
     scratch = 0;
     visibleRow = 0;
     goto check_visible_rows;
@@ -4204,7 +4204,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8021E884(void *this_,
     y = *(s32 *)((u8 *)widget + 8);
     rightBound = ((Fn8021E8DCVTable *)widget)->Get();
     innerWidth = x + rightBound;
-    gxCanvasFillRect(x, y, innerWidth, *(s32 *)((u8 *)widget + 0x10), lbl_8055FBDC);
+    gxCanvasFillRect(x, y, innerWidth, *(s32 *)((u8 *)widget + 0x10), gxDefaultFillColor);
     labelText = ((char *(*)(s32, s32, s32))stringListGetEntry)(
         *(s32 *)((u8 *)widget + 0x244),
         **(s32 **)((u8 *)widget + 0x25C), 0);
@@ -5677,7 +5677,7 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
                     clipImageHalvesVertical(arg1, overlay, (self->x + 1) + ((diff + (diff < 0)) >> 1),
                                 y0, y1 - y0, 0);
                 } else {
-                    gxCanvasFillRect(left, y0, right, y1, lbl_8055FBDC);
+                    gxCanvasFillRect(left, y0, right, y1, gxDefaultFillColor);
                     s32 color = lbl_8055FBE0;
                     gxCanvasFillRect(left, y1 - 1, right, y1, color);
                     gxCanvasFillRect(right - 1, y0, right, y1, color);
@@ -5701,7 +5701,7 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
                     clipImageHalvesHorizontal(arg1, overlay, left, top + ((diff + (diff < 0)) >> 1),
                                 right - left, 0);
                 } else {
-                    gxCanvasFillRect(left, top, right, bottom, lbl_8055FBDC);
+                    gxCanvasFillRect(left, top, right, bottom, gxDefaultFillColor);
                     s32 color = lbl_8055FBE0;
                     gxCanvasFillRect(left, bottom - 1, right, bottom, color);
                     gxCanvasFillRect(right - 1, top, right, bottom, color);
@@ -5789,7 +5789,7 @@ extern "C" void fn_80221970(void *arg0)
         else
         {
           Abend_Log(lbl_8033D9F8);
-          gxCanvasFillRect(left, y0, right, y1, lbl_8055FBDC);
+          gxCanvasFillRect(left, y0, right, y1, gxDefaultFillColor);
           color = lbl_8055FBE0;
           gxCanvasFillRect(left, y1 - 1, right, y1, color);
           gxCanvasFillRect(right - 1, y0, right, y1, color);
@@ -5819,7 +5819,7 @@ extern "C" void fn_80221970(void *arg0)
         else
         {
           Abend_Log(lbl_8033D9F8);
-          gxCanvasFillRect(left, top, right, bottom, lbl_8055FBDC);
+          gxCanvasFillRect(left, top, right, bottom, gxDefaultFillColor);
           color = lbl_8055FBE0;
           gxCanvasFillRect(left, bottom - 1, right, bottom, color);
           gxCanvasFillRect(right - 1, top, right, bottom, color);
