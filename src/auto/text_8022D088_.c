@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void fn_8000D838(void *);
-extern void *lbl_8055EFC0;
+extern void *gCtorStateDtorRecord;
 extern s32 lbl_8055EFC8;
 extern s32 lbl_80490950[];
 
@@ -12,7 +12,7 @@ extern s32 lbl_80490950[];
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* RealName: Unknown_ctor_8022D088
- * Initializes the global object at lbl_8055EFC0 and sets up associated state:
+ * Initializes the global object at gCtorStateDtorRecord and sets up associated state:
  * clears/initializes lbl_80490950[0..4] to {0, 0x7B, 0, 0, 0} and sets
  * lbl_8055EFC8 to 0x7F000000. Registered as a static constructor. */
 void fn_8022D088(void) {
@@ -20,7 +20,7 @@ void fn_8022D088(void) {
 #define gStateValue lbl_8055EFC8
     s32 v;
     s32 *p;
-    fn_8000D838(&lbl_8055EFC0);
+    fn_8000D838(&gCtorStateDtorRecord);
     p = gStateArray + 1;
     gStateArray[0] = 0;
     v = 0x7B;
