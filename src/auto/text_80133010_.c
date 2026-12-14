@@ -733,25 +733,25 @@ check:
     return 0;
 }
 #pragma peephole on
-int removeOptionEntry(int arg0) {
-    int i = 0;
+int removeOptionEntry(int value) {
+    int idx = 0;
     int *p;
-    int offset;
+    int entryOffset;
     goto check;
 loop:
-    offset = i * 0x38;
-    if (arg0 == *(int *)((char *)p + offset + 0xC)) {
+    entryOffset = idx * 0x38;
+    if (value == *(int *)((char *)p + entryOffset + 0xC)) {
         p[1] = p[1] - 1;
         p = (int *)optionsTable;
-        memmove((char *)p + offset + 8,
-                (char *)p + offset + 0x40,
-                (unsigned int)((p[1] - i) * 0x38));
-        i--;
+        memmove((char *)p + entryOffset + 8,
+                (char *)p + entryOffset + 0x40,
+                (unsigned int)((p[1] - idx) * 0x38));
+        idx--;
     }
-    i++;
+    idx++;
 check:
     p = (int *)optionsTable;
-    if (i < p[1]) goto loop;
+    if (idx < p[1]) goto loop;
 }
 extern char lbl_8042F558[], lbl_8032BAC8[];
 #pragma scheduling invalid_target
