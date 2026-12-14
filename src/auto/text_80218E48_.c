@@ -3,7 +3,7 @@
 
 extern int gStateDtorNode;
 extern int gStateParams[5];
-extern int lbl_8055EFA8;
+extern int gStateFlags;
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -20,7 +20,7 @@ void initStaticStateRecord(void) {
     gStateParams[2] = 0;
     gStateParams[3] = 0;
     gStateParams[4] = 0;
-    lbl_8055EFA8 = 0x7f000000;
+    gStateFlags = 0x7f000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
