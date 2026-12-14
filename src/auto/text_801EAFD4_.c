@@ -761,7 +761,7 @@ void fn_801EBD18(s32 playerIndex) {
 
 /* When no active context exists and there is exactly one player, reset state
  * and apply the default player's stored value to the current slot object. */
-void fn_801EBD70(void) {
+void stepEBWithoutScene(void) {
     f32 value;
     if (gEBSceneContext == 0) {
         fn_802B0144();
