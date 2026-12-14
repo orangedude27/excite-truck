@@ -251,7 +251,7 @@ done:
 #undef kPlaceholderSuffix
 }
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* MenuList_Init: initialize a menu-list object: install the vtable
  * (sMenuListVTable), store the text buffer and its capacity (clamped to 0xB),
  * clear the cursor fields, and enable the two-label toggle (toggle=1, edited=0). */
