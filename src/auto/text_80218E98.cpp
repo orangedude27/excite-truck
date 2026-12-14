@@ -3260,7 +3260,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     return obj;
 }
 
-extern "C" void fn_8021D154(void *widget) {
+extern "C" void registerChoiceListEntry(void *widget) {
     void *entry;
 
     /* If enabled, register (+0x2C0, +0x2C) and cache the returned entry at +0x2BC, then notify (tag 1, size 4). */
@@ -3346,7 +3346,7 @@ extern "C" s32 OptionWidget_handleKey(void *widget, s32 key) {
 /* The option widget built by initChoiceListWidget (vtable lbl_8033EBA0): a base widget
  * (its box at +0x04/+0x08) holding the option strings and the index of the one
  * in use, plus the screen positions of the two "blinker" arrows that flank it.
- * fn_8021D154 links the widget to the screen with insertSortedPair, which returns
+ * registerChoiceListEntry links the widget to the screen with insertSortedPair, which returns
  * the slot holding the id the screen currently selects; the widget's own id is
  * packCellId(x, y), so the two are equal while this is the widget being
  * changed. */
