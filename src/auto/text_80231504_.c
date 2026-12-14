@@ -246,8 +246,8 @@ static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
     *adv = w;
     flag = gCurrentDrawColor;
     if (*text == '\\') {
-        eo = 0;
         i = 0;
+        eo = 0;
         while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
             Fn80231AF0_Entry *e = (Fn80231AF0_Entry *)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
             if (strcollThunk(text + 1, e->name, strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo))) == 0) {
@@ -571,7 +571,8 @@ have:
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_80231D84(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
-    u8 *g;
+int __repair_literal;
+
     f32 adv;
     f32 half;
     strlen(text);
@@ -585,7 +586,9 @@ void fn_80231D84(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 
         u8 *g;
 
         skip = fn_80231D84_addEscape(&adv, text, x, y, z, w, half);
-        if (skip > 0) {
+__repair_literal = 0;
+
+        if (skip > __repair_literal) {
             text += skip;
             x += adv;
             continue;
