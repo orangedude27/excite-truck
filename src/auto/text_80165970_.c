@@ -1308,10 +1308,9 @@ unsigned char getAutomationByte5E(int index) {
     return *((unsigned char *)((char *)*(void **)list + index * 0x88 + 0x5E));
 }
 
-/* RealName: Unknown_GetByte5F
- * If the global state is valid, returns the byte at offset +0x5F of the
- * arg0-th 0x88-byte entry in the array pointed to by gAutomationList->items;
- * otherwise returns 0. */
+/* Returns byte +0x5F of automation entry `index` -- the entry's "delta below
+ * the tree_destroy_lon tuning threshold" gate flag -- or 0 while the automation
+ * system is not ready. */
 unsigned char getAutomationEntryByte5F(int index) {
     void *state;
     if (!((int (*)(void))isSystemReady)()) {
