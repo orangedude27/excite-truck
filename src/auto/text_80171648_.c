@@ -16,18 +16,25 @@ extern int lbl_8055E370;
 extern int lbl_80430358[5];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
+/* Static constructor (.ctors) of this module: register its static-destructor
+ * record, then seed the module's state word and its five-entry parameter table. */
 void initModuleStaticState(void) {
+#define sStaticDtorRecord lbl_8055E368 /* this module's static-destructor record */
+#define sModuleState      lbl_8055E370 /* module state word, 0xFFFF0000 at startup */
+#define sModuleParams     lbl_80430358 /* five state parameters, {0, 0x7B, 0, 0, 0} */
     int value;
 
-    /* Initialize/reset this module's state and parameter slots. */
-    fn_8000D838(&lbl_8055E368);
-    *(volatile int *)&lbl_8055E370 = 0xFFFF0000;
-    ((volatile int *)lbl_80430358)[0] = 0;
+    fn_8000D838(&sStaticDtorRecord);
+    *(volatile int *)&sModuleState = 0xFFFF0000;
+    ((volatile int *)sModuleParams)[0] = 0;
     value = 0x7B;
-    ((volatile int *)lbl_80430358)[1] = value;
-    ((volatile int *)lbl_80430358)[2] = 0;
-    ((volatile int *)lbl_80430358)[3] = 0;
-    ((volatile int *)lbl_80430358)[4] = 0;
+    ((volatile int *)sModuleParams)[1] = value;
+    ((volatile int *)sModuleParams)[2] = 0;
+    ((volatile int *)sModuleParams)[3] = 0;
+    ((volatile int *)sModuleParams)[4] = 0;
+#undef sModuleParams
+#undef sModuleState
+#undef sStaticDtorRecord
 }
 #pragma opt_propagation reset
 #pragma scheduling on
