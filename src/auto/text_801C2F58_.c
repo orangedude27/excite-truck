@@ -97,7 +97,7 @@ extern char emptyLineString[4];
 
 extern char lbl_8055E839;
 extern s32 lbl_8055E828;
-extern s32 lbl_8055E81C;
+extern s32 gDebugMenuIndex;
 extern s32 lbl_8055E820;
 extern s32 sSelectedSlot;
 extern char sConsoleTextActive;
@@ -3198,7 +3198,7 @@ void fn_801C855C(void)
   items[1].callback = (void *) fn_801C7374;
   items[1].id = 0xb;
   items[1].flags = 0x0;
-  lbl_8055E81C = 0;
+  gDebugMenuIndex = 0;
   lbl_8055E820 = 0;
 }
 
@@ -3302,18 +3302,18 @@ void menuActivate(f32 arg0)
   s32 id;
   s32 prev;
   strcpy(sDebugConsoleLine, emptyLineString);
-  entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (lbl_8055E81C * 0x10))))[lbl_8055E820];
+  entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (gDebugMenuIndex * 0x10))))[lbl_8055E820];
   entry->callback(entry);
-  id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (lbl_8055E81C << 4)))) + (lbl_8055E820 << 4))) + 0x8));
+  id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (lbl_8055E820 << 4))) + 0x8));
   if (id == 0x22)
   {
-    lbl_8055E81C = lbl_8055E870;
+    gDebugMenuIndex = lbl_8055E870;
   }
   else
   {
-    prev = lbl_8055E81C;
+    prev = gDebugMenuIndex;
     lbl_8055E870 = (0, prev);
-    lbl_8055E81C = id;
+    gDebugMenuIndex = id;
     if (prev != id)
     {
       lbl_8055E820 = 0;
@@ -3326,10 +3326,10 @@ void menuMove(s32 delta) {
     s32 newSelection = lbl_8055E820 + delta;
     lbl_8055E820 = newSelection;
     if (newSelection < 0) {
-        lbl_8055E820 = *(s32 *)((u8 *)sDebugMenuTable + lbl_8055E81C * 0x10 + 8) - 1;
+        lbl_8055E820 = *(s32 *)((u8 *)sDebugMenuTable + gDebugMenuIndex * 0x10 + 8) - 1;
         return;
     }
-    if (newSelection >= *(s32 *)((u8 *)sDebugMenuTable + lbl_8055E81C * 0x10 + 8)) {
+    if (newSelection >= *(s32 *)((u8 *)sDebugMenuTable + gDebugMenuIndex * 0x10 + 8)) {
         lbl_8055E820 = 0;
     }
 }
@@ -3904,7 +3904,7 @@ void fn_801CA67C(void)
             x = LIMIT_X((s32) (lbl_80562974 + timeNow * scale) + 0xa);
             drawScreenRect(x, 0x5a, x + 1, 0x69, -0x100);
         }
-        panel = (u8 *) sDebugMenuTable + lbl_8055E81C * 0x10;
+        panel = (u8 *) sDebugMenuTable + gDebugMenuIndex * 0x10;
         drawScreenRect(0x18e, 8, 0x258, (lineHeight + 6) * (*(s32 *) (panel + 8) + 1) + 0xa, lbl_8055E7DC);
         drawScreenRect(0x18e, 8, 0x258, lineHeight + 0xa, 0x32000000);
         ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, 0xa, *(char **) (panel + 4), -1);
