@@ -5,19 +5,19 @@ extern float lbl_80563140;
 extern float lbl_80563144;
 
 extern void fn_80128668(void*);
-void* destroyTextureResourceList(void* object, int shouldDelete) {
+/* Free a texture-resource list: clear its three header words, then delete it when deleteFlag > 0 (deleting-destructor style helper). */ void* destroyTextureResourceList(void* texList, int deleteFlag) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
-    if (object != 0) {
-        if (object != 0) {
-            *(int *)object = 0;
-            *((int *)object + 1) = 0;
-            *((int *)object + 2) = 0;
+    if (texList != 0) {
+        if (texList != 0) {
+            *(int *)texList = 0;
+            *((int *)texList + 1) = 0;
+            *((int *)texList + 2) = 0;
         }
-        if (shouldDelete > 0)
-            fn_80128668(object);
+        if (deleteFlag > 0)
+            fn_80128668(texList);
     }
-    return object;
+    return texList;
 }
 
 /* Returns the constant 16.0f held in lbl_80563140; callers use it as a fixed
