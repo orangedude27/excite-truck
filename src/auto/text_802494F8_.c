@@ -1226,8 +1226,8 @@ mismatch:
 }
 #pragma pop
 /* RealName: CompareArchiveEntryByName (qsort comparator: flagged entries first, then case-insensitive name) */
-int fn_8024B214(char *arg0, char *arg1) {
-#define CompareArchiveEntryByName fn_8024B214
+int compareArchiveEntryByName(char *arg0, char *arg1) {
+#define CompareArchiveEntryByName compareArchiveEntryByName
 #define entryA arg0
 #define entryB arg1
     /* Compare 8-byte archive entries: sort flagged entries before unflagged, then by name (case-insensitive). */
@@ -1383,7 +1383,7 @@ extern void *memset(void *, int, unsigned int);
         outerIndex++;
     }
     qsortWrapper(*(void **)((char *)archiveList + 0x18),
-                *itemCount, 8, fn_8024B214);
+                *itemCount, 8, compareArchiveEntryByName);
     memset((char *)archiveList + 0x78, 0, 0x208);
     *(int *)((char *)archiveList + 0x280) = -1;
     return archiveList;
