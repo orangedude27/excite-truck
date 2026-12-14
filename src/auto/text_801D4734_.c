@@ -1694,17 +1694,18 @@ struct Dummy6320 {
     virtual void v20();
     virtual int getBool2(const char *);
 };
+#pragma push
+#pragma scheduling 603
 extern "C" int fn_801D6320(void *out, void *object) {
     extern char lbl_80338460;
     extern char sLengthKey, sDelayKey, lbl_8055ACC0, lbl_8055ACC8;
     extern float f32Zero, sHalfFloat, lbl_80562B0C;
-    extern int fn_801399FC(void);
-    extern void fn_802E30C8(const char *, const char *);
+    extern int readNumberedIntPairs(void);
+    extern void Abend_Log(const char *, const char *);
     char *messages = &lbl_80338460;
     float a;
-    double b;
     Dummy6320 *o = (Dummy6320 *)object;
-    #define LOG ((void (*)(const char *, ...))fn_802E30C8)
+    #define LOG ((void (*)(const char *, ...))Abend_Log)
     if (o->getBool(&sLengthKey) == 0) { LOG(messages + 0x210); return 0; }
     a = o->getFloat(&sLengthKey);
     if (a < f32Zero) { LOG(messages + 0x254, a); return 0; }
@@ -1714,15 +1715,15 @@ extern "C" int fn_801D6320(void *out, void *object) {
         *(int *)((char *)out + 8) = (int)(lbl_80562B0C * o->getFloatArg(&sDelayKey, threshold));
     }
     if (o->getBool(&lbl_8055ACC0) == 0) { LOG(messages + 0x2A4); return 0; }
-    b = o->getFloatArg(&lbl_8055ACC0, sHalfFloat);
-    *(float *)((char *)out + 0x10) = b;
-    if (b < (double)f32Zero) { LOG(messages + 0x2E8, (float)b); return 0; }
+    *(float *)((char *)out + 0x10) = o->getFloatArg(&lbl_8055ACC0, sHalfFloat);
+    if (*(float *)((char *)out + 0x10) < 0.0f) { LOG(messages + 0x2E8, *(float *)((char *)out + 0x10)); return 0; }
     *(int *)((char *)out + 0x14) = 0;
-    if (o->getBool2(&lbl_8055ACC8)) *(int *)((char *)out + 0x14) = fn_801399FC();
+    if (o->getBool2(&lbl_8055ACC8)) *(int *)((char *)out + 0x14) = readNumberedIntPairs();
     *(signed char *)((char *)out + 0x18) = o->getS8(messages + 0x338, 0);
     *(int *)((char *)out + 4) = 1;
     return 1;
 }
+#pragma pop
 #pragma cplusplus reset
 
 /* AX effect helper: return the address of the LFO sine table used by the FX. */
