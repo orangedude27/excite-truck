@@ -37,7 +37,7 @@ void loadResourceConfig(void *, void *, int, int);
 void *getSceneState(void);
 void refreshVehicleEffectState(void *, long);
 long fn_80179CB0(void);
-void fn_801EECAC(long, long);
+void setupVehicleDashboard(long, long);
 void MRModel_ReleaseModel(long);
 
 #pragma push
@@ -1529,7 +1529,7 @@ extern char lbl_8055B080;
 #pragma cplusplus reset
 void refreshVehicleEffectState(void *, long);
 long fn_80179CB0(void);
-void fn_801EECAC(long, long);
+void setupVehicleDashboard(long, long);
 void MRModel_ReleaseModel(long);
 /* Release the model handle stored at offset 0x488 of the given object. */
 void fn_801EEC68(void *object) {
@@ -1544,7 +1544,7 @@ void fn_801EEC68(void *object) {
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void fn_801EECAC(long arg0, long arg1) {
+extern "C" void setupVehicleDashboard(long arg0, long arg1) {
     extern void setCarMgrEntryValue(int, int);
     extern char lbl_8055B088;
     extern char lbl_8055B090;
@@ -1610,7 +1610,7 @@ long fn_801EEE38(void)
   i = 0;
   goto check;
   loop:
-  fn_801EECAC(value, context);
+  setupVehicleDashboard(value, context);
 
   { long *__fence_entries; do { __fence_entries = entries; } while (0); __fence_entries++; }
   i++;
