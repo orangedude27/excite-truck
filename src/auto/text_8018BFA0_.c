@@ -371,7 +371,7 @@ int findNearestEntryIndex(void *owner, void *target) {
 
 extern void *memset(void *, int, unsigned long);
 extern int findMRJTItemValue(int, void *, void *);
-extern void CarStateCopyOut();
+extern void CarStateCopyOut(int, void *);
 extern void fn_80279CD8(void *);
 extern void Abend_Panic(void *, ...);
 extern void *getContestSlotEntry(int);
@@ -415,7 +415,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
     if (findMRJTItemValue(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p19) + 4)), p20) != 0)
     {
       float *m = *((float **) (((char *) p20) + 0));
-      matVecAliasV_8018(&v, m, (Vec_8018 *) (p19 + 0x24));
+      matVecDotT_8018(&v, m, (float *) (p19 + 0x24));
       v.x += m[9];
       v.y += m[10];
       v.z += m[11];
@@ -424,7 +424,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
       zero.y = f31;
       zero.z = f31;
       m = *((float **) (((char *) p20) + 0));
-      matVecAliasV_8018(&v, m, &zero);
+      matVecDotT_8018(&v, m, (float *) &zero);
       v.x += m[9];
       v.y += m[10];
       v.z += m[11];
@@ -435,16 +435,14 @@ void fn_8018C5A0(char *arg0, char *arg1)
 
   *((int *) (((char *) arg0) + 0x5F8)) = *(*((int **) (((char *) arg0) + 0x26C)));
   {
-    float a = *((float *) (((char *) arg0) + 0x314));
-    float r = lbl_80561F7C / (lbl_80561F80 * (*((float *) (((char *) arg1) + 8))));
-    *((float *) (((char *) arg0) + 0x5F4)) = r;
-    if (a >= lbl_80561F84)
+    *((float *) (((char *) arg0) + 0x5F4)) = lbl_80561F7C / (lbl_80561F80 * (*((float *) (((char *) arg1) + 8))));
+    if (*((float *) (((char *) arg0) + 0x314)) >= lbl_80561F84)
     {
-      *((float *) (((char *) arg0) + 0x5F4)) = r * a;
+      *((float *) (((char *) arg0) + 0x5F4)) *= *((float *) (((char *) arg0) + 0x314));
     }
     else
     {
-      *((float *) (((char *) arg0) + 0x5F4)) = fabs(a);
+      *((float *) (((char *) arg0) + 0x5F4)) = fabs(*((float *) (((char *) arg0) + 0x314)));
     }
   }
   if ((*((int *) (((char *) arg0) + 0x1F0))) == 0x50)
@@ -509,7 +507,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
       }
       else
       {
-        fn_802E317C(base + 0x694);
+        Abend_Panic(base + 0x694);
       }
     }
     if (findMRJTItemValue(*((int *) (((char *) arg0) + 0x59C)), *((void **) (((char *) p30) + 0)), &sp8) != 0)
