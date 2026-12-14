@@ -3242,18 +3242,18 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     return 1;
 }
 
-f32 decodePackedFloat(s32 packedValue) {
-    /* Decode a packed magnitude/sign/index value into a scaled float coefficient. */
-#define scaleTable gPackedFloatScales
-    s32 magnitude;
+f32 decodePackedFloat(s32 packed) {
+    /* Decode a 29-bit packed float: bit 28 is the sign, bits 27..5 are a 23-bit
+     * mantissa, and bits 4..0 index gPackedFloatScales (2^(e-23)) for the scale;
+     * returns ±mantissa * scale. */
+    s32 mantissa;
     f32 result;
-    magnitude = (s32)(((u32)packedValue & ~0x10000000) >> 5);
-    result = (f32)magnitude * scaleTable[(u32)packedValue & 0x1F];
-    if (packedValue & 0x10000000) {
+    mantissa = (s32)(((u32)packed & ~0x10000000) >> 5);
+    result = (f32)mantissa * gPackedFloatScales[(u32)packed & 0x1F];
+    if (packed & 0x10000000) {
         result = -result;
     }
     return result;
-#undef scaleTable
 }
 
 void fn_8011AE68(volatile unsigned int out, f32 *in, u32 count, f32 scale)
