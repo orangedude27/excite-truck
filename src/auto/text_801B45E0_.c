@@ -239,7 +239,7 @@ int fn_801B47D4(int ring, int index) {
 }
 
 #pragma dont_inline on
-int fn_801B47F0(int pool) {
+int countUsedFrames(int pool) {
     /* Used frames in the ring buffer: distance from the read index (+0x20) to
        the write index (+0x24), wrapping around the frame count (+0x1C). */
     unsigned int readIndex;
@@ -373,7 +373,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
 int hasReplayFrames(char *object) {
     /* Return true if the object is marked active and its buffer at +4 is non-empty. */
     int result = 0;
-    if (fn_801B47F0((int)(object + 4)) != 0 && *(unsigned char *)object != 0) result = 1;
+    if (countUsedFrames((int)(object + 4)) != 0 && *(unsigned char *)object != 0) result = 1;
     return result;
 }
 
