@@ -3,8 +3,8 @@
 
 extern char unlockListVTable[];
 extern char lbl_80342E38[];
-extern char lbl_802FA338[];
-extern char lbl_80498878[];
+extern int lbl_802FA338[5];
+extern int lbl_80498878[5];
 extern char lbl_8055BE20, lbl_8055B860, lbl_8055BAB8;
 extern void fn_80236914(void);
 extern int loadFontTexture(void *);
