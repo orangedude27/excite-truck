@@ -165,7 +165,7 @@ extern "C" void *initDustTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *initTrailSmokeEffectGroup(void *, DummyReceiver_802A3314 *);
 extern "C" void *constructTrailGrassHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *constructSandTrailHandler(void *, DummyReceiver_802A3314 *);
-extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
+extern "C" void *constructWaterTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *constructMudTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void registerCarCallback(void *);
 extern "C" f32 readFrameTime(void);
@@ -426,7 +426,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     case 5:
         result = operatorNew(8, nameStrings + 0x88);
         if (result != 0)
-            return fn_802A38D0(result, (DummyReceiver_802A3314 *)terrainObj);
+            return constructWaterTrailHandler(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 6:
         result = operatorNew(0x28, nameStrings + 0x98);
@@ -1567,7 +1567,7 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
     *(s32*)((char*)self + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A74, effectSeed);
 }
 
-extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
+extern "C" void* constructWaterTrailHandler(void* self, DummyReceiver_802A3314* receiver) {
     /* Initialize self with vtable s_waterTrailHandlerVtable, query receiver for the value at s_textureKey, and set up via createWaterTrailEffect. */
     *(void**)self = s_waterTrailHandlerVtable;
     s32 value = receiver->v3(&s_textureKey);
