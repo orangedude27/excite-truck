@@ -78,7 +78,7 @@ char *buildDifficultyElementName(char *dest, int difficultyIndex, const char *el
     /* Write the difficulty prefix for difficultyIndex ("easy_", "medium_" or "hard_")
        followed by the element name into dest; return dest. */
     strcpy(dest, (char *)getDifficultyPrefix(difficultyIndex));
-    ((int (*)(char *, const char *))gameStrcat)(dest, elementName);
+    gameStrcat(dest, elementName);
     return dest;
 }
 #pragma pop
