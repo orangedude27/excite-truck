@@ -3931,7 +3931,7 @@ int getTitlePlaneValue(void *__restrict plane) {
 }
 
 /* Refresh this object: query its value (vtable slot 8) and apply it back (vtable slot 10). */
-void fn_80286834(void *arg0) {
+void refreshObjectValue(void *arg0) {
     void *obj = arg0;
     int value;
 #pragma cplusplus on
