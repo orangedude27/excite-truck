@@ -314,11 +314,11 @@ extern Fn802B83CCEntry lbl_8034A95C[];
  * when it is absent; getWaterLayerMode returns the "water_layer" index taken from the
  * game config (gWaterLayerMode, -1 when there is none).
  * Proposed name: IsLayerChangeRequested */
-s32 isLayerChangeRequested(s32 text) {
+/* Returns 1 when `tagText` carries a "layer:<n>" tag naming a water layer other than the configured gWaterLayerMode. */ s32 isLayerChangeRequested(s32 tagText) {
     s32 parsedLayer;
     s32 waterLayer;
     s32 result;
-    parsedLayer = parseTaggedInt(lbl_8055CE48 /* "layer" */, text);
+    parsedLayer = parseTaggedInt(lbl_8055CE48 /* "layer" */, tagText);
     waterLayer = getWaterLayerMode();
     result = 0;
     if ((parsedLayer != -1) && (parsedLayer != waterLayer)) {
