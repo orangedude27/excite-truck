@@ -3105,13 +3105,12 @@ extern int isReplayPlayback(void);
 extern void fn_801BEB30();
 extern int *getWeatherState(void);
 extern void resetSceneLights(void *);
-#pragma scheduling invalid_target
 extern void fn_801BEB30(int, int *);
 #pragma push
 #pragma opt_common_subs on
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" int fn_8018AF04(void *arg0) {
+extern "C" fn_8018AF04_ret_t fn_8018AF04(void *arg0) {
     struct Wheel_AF04 {
         unsigned char pad0[0x3C];
         float f3C;
