@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern void *sTuneDashStaticObject;
 extern int sTuneDashControlBlock[];
-extern int lbl_8055ED38;
+extern int sTuneDashDefaultValue;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
@@ -12,7 +12,7 @@ extern int lbl_8055ED38;
 void fn_80204A54(void) {
 #define stateObject sTuneDashStaticObject
 #define controlBlock sTuneDashControlBlock
-#define defaultValue lbl_8055ED38
+#define defaultValue sTuneDashDefaultValue
     int v;
     int *p;
     fn_8000D838(&stateObject);
