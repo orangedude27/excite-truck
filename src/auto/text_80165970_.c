@@ -1289,17 +1289,14 @@ typedef struct LfoEntry {
     return idleValue;
 }
 #pragma pop
-/* Returns the byte at offset 0x5D of the indexed 0x88-byte entry, or 0 if unavailable. */
+/* Returns byte +0x5D of automation entry `index`, or 0 while the automation
+ * system is not ready. */
 unsigned char getAutomationEntryByte5D(int index) {
-#define IsSystemReady fn_801667F0
-#define gSystemData gAutomationList
-    void *base;
-    if (!((int (*)(void))IsSystemReady)())
+    void *state;
+    if (!((int (*)(void))fn_801667F0)())
         return 0;
-    base = *(void **)&gSystemData;
-    return *((unsigned char *)((char *)*(void **)base + index * 0x88 + 0x5D));
-#undef IsSystemReady
-#undef gSystemData
+    state = *(void **)&gAutomationList;
+    return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5D));
 }
 
 /* Returns the byte at offset 0x5E of the indexed 0x88-byte entry, or 0 if unavailable. */
