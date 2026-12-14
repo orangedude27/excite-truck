@@ -12,7 +12,7 @@ extern s32 lbl_8055F1F0;
 #pragma opt_dead_assignments off
 /* Static initializer for this unit's menu/UI state: reset the control block
  * fields and set the default alpha/color value. */
-void fn_80243410(void) {
+void MRollStaticInit(void) {
     s32 defaultValue;
     s32 *entryPtr;
 
@@ -32,4 +32,4 @@ void fn_80243410(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED418 = fn_80243410;
+DECL_SECTION(".ctors") funcptr_t D_802ED418 = MRollStaticInit;
