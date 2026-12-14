@@ -97,7 +97,7 @@ extern void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 extern void PSVECNormalize(const Vec *, Vec *);
 #pragma push
 #pragma dont_inline on
-void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
+void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *arg3) {
     struct Output {
         unsigned char pad[0x58];
         Vec side;
@@ -111,29 +111,28 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     Vec forward;
     Vec side;
     f32 dot;
-    f32 x, z;
-    f32 a1y, a1z;
+    f32 px, py, pz;
+    f32 qx, qy, qz;
+    f32 dx;
     f32 sideX, sideY, sideZ;
     f32 upX, upY, upZ;
-    f32 temp;
-    f32 temp2;
 
-    x = arg0->x;
-    z = arg0->z;
-    out->position.x = x;
-    temp = arg0->y;
-    out->position.y = temp;
-    a1y = arg1->y;
-    a1z = arg1->z;
-    out->position.z = z;
-    temp2 = arg1->x;
-    delta.x = temp2 - x;
-    delta.y = a1y - out->position.y;
-    delta.z = a1z - out->position.z;
+    f32 eps;
+
+    out->position.x = arg0->x;
+    out->position.y = arg0->y;
+    out->position.z = arg0->z;
+    delta.x = arg1->x - out->position.x;
+    delta.y = arg1->y - out->position.y;
+    delta.z = arg1->z - out->position.z;
     dot = PSVECDotProduct(&delta, &delta);
     if (dot < lbl_80563E30) return;
-    if (lbl_80563E34 > (f32)__fabs((double)delta.x) &&
-        lbl_80563E34 > (f32)__fabs((double)delta.z)) return;
+    eps = lbl_80563E34;
+    if ((f32)__fabs((double)delta.x) < eps) {
+        if ((f32)__fabs((double)delta.z) < eps) {
+            return;
+        }
+    }
     out->forward.x = delta.x;
     out->forward.y = delta.y;
     out->forward.z = delta.z;
@@ -152,7 +151,7 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     up.y = upY;
     up.z = upZ;
     PSVECCrossProduct(&up, &side, &forward);
-    do { PSVECNormalize(&side, &side); } while (0);
+    PSVECNormalize(&side, &side);
     PSVECNormalize(&forward, &forward);
     PSVECCrossProduct(&side, &forward, &up);
     out->side.x = side.x;
@@ -165,6 +164,7 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     out->forward.y = up.y;
     out->forward.z = up.z;
 }
+#pragma processor reset
 #pragma scheduling invalid_target
 int fn_8026EA14(int mode) {
     /* Nonzero if mode is one of the supported values {4, 5, 6, 8, 23}:
