@@ -23,7 +23,7 @@ void *fn_8026A600(void *camera) {
  * plain 3-float vector before PSVECDotProduct; the camera code calls it with a
  * terrain ray hit, the ray's start and the ray's (normalised) direction to get
  * the distance the ray travelled (fn_8026A698). */
-float fn_8026A63C(const float *point, const float *origin, const float *direction) {
+float pointDistanceAlongDirection(const float *point, const float *origin, const float *direction) {
     float diff[3];
     float dx = point[0];
     dx -= origin[0];
@@ -166,8 +166,8 @@ int fn_8026A698(void *arg0, int arg1) {
         mtxEnd[1] = mtxStart[1] + a1 * f29;
         mtxEnd[2] = mtxStart[2] + a2 * f29;
         if (collisionRaycast(mtxStart, mtxEnd, rayHit, rayVal, &sp9C_, &sp8_, 0) != 0) {
-            if (i == 0) sp10 = fn_8026A63C(rayHit, mtxStart, spA8);
-            else sp14 = fn_8026A63C(rayHit, mtxStart, spA8);
+            if (i == 0) sp10 = pointDistanceAlongDirection(rayHit, mtxStart, spA8);
+            else sp14 = pointDistanceAlongDirection(rayHit, mtxStart, spA8);
         }
     }
     *(char *)(p + 0x138) = 1;
