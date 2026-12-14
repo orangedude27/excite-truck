@@ -1081,19 +1081,19 @@ void fn_801CC8FC(void *object) {
  * the handler keeps per player slot, at StatHandler+0x11+slot, where the slot is
  * the low two bits of the car record's +0xB4.  Nothing happens for a car that is
  * not in play.  setRacerFlag is the matching set. */
-void clearRacerFlag(int playerIndex) {
-    int slotIndex;
-    u8 *entry;
+/* Clear the racer flag (StatHandler+0x11+slot) for the car's player slot; no-op when the car record is not in play. Matching clear for setRacerFlag. */ void clearRacerFlag(int playerIndex) {
+    int racerIndex;
+    u8 *carRecord;
     StatHandler *handler;
     handler = (StatHandler *)sStatHandler;
-    entry = ((u8 *(*)(int))getCarRecord)(playerIndex);
-    if (entry[0] != 0) {
-        slotIndex = entry[0xB4] & 3;
+    carRecord = ((u8 *(*)(int))getCarRecord)(playerIndex);
+    if (carRecord[0] != 0) {
+        racerIndex = carRecord[0xB4] & 3;
     } else {
-        slotIndex = -1;
+        racerIndex = -1;
     }
-    if (slotIndex >= 0) {
-        handler->player[slotIndex] = 0;
+    if (racerIndex >= 0) {
+        handler->player[racerIndex] = 0;
     }
 }
 
