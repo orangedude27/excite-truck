@@ -11,7 +11,7 @@ extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055FB58;
 extern int boatModelList[];
 extern int lbl_804C1090[];
-extern void fn_802C2698(void);
+extern void destroyBoatModelList(void);
 void registerBoatModelList(void);
 
 DECL_SECTION(".ctors") funcptr_t D_802ED58C = registerBoatModelList;
@@ -26,7 +26,7 @@ void registerBoatModelList(void) {
     boatModelList[0] = (int)((char *)boatModelList + 12);
     boatModelList[2] = 0x20;
     boatModelList[1] = 0;
-    __register_global_object((void *)boatModelList, (void *)fn_802C2698, (void *)&lbl_804C1090[0]);
+    __register_global_object((void *)boatModelList, (void *)destroyBoatModelList, (void *)&lbl_804C1090[0]);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset

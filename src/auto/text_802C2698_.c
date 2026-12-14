@@ -24,7 +24,7 @@ extern s32 lbl_8055FB70;
 #define sSwlMapTargetSlot lbl_8055FB6C /* render target, NO_TEXTURE_SLOT when the file loaded */
 #define sSwlMapFileSlot lbl_8055FB70   /* swlmap.tex's slot, NO_TEXTURE_SLOT when absent */
 
-void *fn_802C2698(void *object, s32 shouldDelete) {
+void *destroyBoatModelList(void *object, s32 shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (object != 0) {
