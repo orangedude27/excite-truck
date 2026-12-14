@@ -379,7 +379,11 @@ void fn_801CB8FC(void) {
    +0x04, e.g. 0x22205 or 0x20507). The Awards code scans the array
    (sStatHandler + 0x18, count at +0x1C) with this and reports
    "Awards: can't find stat info for type %d!" when no slot matches. */
-/* Return 1 when a stat array slot's object carries the stat type being looked for. */
+/* Award_statMatches: 1 when the stat object a slot of the StatHandler's stat
+   array points to carries the stat type being looked for (its type word at
+   +0x04, e.g. 0x22205 or 0x20507). The Awards code scans the array
+   (sStatHandler + 0x18, count at +0x1C) with this and reports
+   "Awards: can't find stat info for type %d!" when no slot matches. */
 int awardStatMatches(int *statSlot, int statType) {
 #define Award_statGetType getStatTypeWord
     int result = 0;
