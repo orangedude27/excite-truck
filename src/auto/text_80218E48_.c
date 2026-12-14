@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_8055EFA0;
-extern int lbl_80490908[5];
+extern int gStateParams[5];
 extern int lbl_8055EFA8;
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
@@ -13,13 +13,13 @@ void initStaticStateRecord(void) {
     int initialValue;
     int *parameterBase;
     fn_8000D838(&lbl_8055EFA0);
-    parameterBase = lbl_80490908 + 1;
-    lbl_80490908[0] = 0;
+    parameterBase = gStateParams + 1;
+    gStateParams[0] = 0;
     initialValue = 0x7b;
-    lbl_80490908[1] = initialValue;
-    lbl_80490908[2] = 0;
-    lbl_80490908[3] = 0;
-    lbl_80490908[4] = 0;
+    gStateParams[1] = initialValue;
+    gStateParams[2] = 0;
+    gStateParams[3] = 0;
+    gStateParams[4] = 0;
     lbl_8055EFA8 = 0x7f000000;
 }
 #pragma opt_dead_assignments reset
