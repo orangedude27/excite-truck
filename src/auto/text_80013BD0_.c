@@ -1524,10 +1524,10 @@ extern "C" void fn_80015F30(void* arg0) {
 
 #pragma push
 #pragma scheduling on
-s32 showHybridRetryHint(void) {
-    f32 value = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)lbl_8055D350 + 0x10), 1.0);
-    s32 greater = value > 0.5f;
-    if (greater != 0 && hybridWarnIssued != 0) {
+/* If the fractional part of the session speed is above 0.5 and a hybrid warning has been issued, queue the 'Please try again' text item at region 0's base X and return 1; otherwise return 0. */ s32 showHybridRetryHint(void) {
+    f32 speedFraction = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)lbl_8055D350 + 0x10), 1.0);
+    s32 pastHalf = speedFraction > 0.5f;
+    if (pastHalf != 0 && hybridWarnIssued != 0) {
         fn_80011E04(0);
         fn_80010FDC(lbl_802FCE04, 0xC);
         return 1;
