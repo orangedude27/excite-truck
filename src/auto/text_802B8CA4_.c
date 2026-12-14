@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern void fn_802B8DF8(void);
+extern void destroyRenderGlobalObject(void);
 extern void destroyRenderEntryCache(void);
 extern void __register_global_object(void *, void *, void *, void *, void *, void *, void *, void *, float, float, float);
 __declspec(section ".sdata") extern unsigned char lbl_8055F9F0[];
@@ -42,7 +42,7 @@ void fn_802B8CA4(void) {
     q[0] = (unsigned int)(q + 3);
     q[2] = 0x10;
     q[1] = 0;
-    ((void (*)(void *, void *, void *, void *))__register_global_object)(q, fn_802B8DF8, (void *)(base + 5), q + 3);
+    ((void (*)(void *, void *, void *, void *))__register_global_object)(q, destroyRenderGlobalObject, (void *)(base + 5), q + 3);
     q = (unsigned int *)(lbl_804BE7B8 + 0x12b8);
     q[1] = 0;
     q[0] = (unsigned int)(q + 3);
