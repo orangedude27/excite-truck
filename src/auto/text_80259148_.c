@@ -354,13 +354,13 @@ int fn_80259700(int object, int deleteFlag) {
 }
 
 extern float lbl_80563AE4;
-extern float lbl_8055F3A4;
+extern float achievementCountLimit;
 extern signed char lbl_8055F3A0;
 extern int fn_80236914(void);
 void fn_80259740(int mode, float value) {
     /* set dialog/menu state: refresh, store value, set flag when mode == 2 */
     fn_80236914();
-    lbl_8055F3A4 = value;
+    achievementCountLimit = value;
     lbl_8055F3A0 = (mode - 2) == 0;
 }
 
@@ -1941,7 +1941,7 @@ shown_done:;
     row->timer += getFrameDeltaTime();
     if (row->done) {
         // Still counting: keep the banner filled to the shared progress.
-        float limit = lbl_8055F3A4;
+        float limit = achievementCountLimit;
         amount = lbl_80563AE0;
         amount = amount < limit ? amount : limit;
         ((AchievementBanner *)achievementBanner)->setProgress(ctx + 0x40, amount);
@@ -2204,6 +2204,6 @@ extern int lbl_80344DE0[];
 extern void *achievementBanner;
 extern int lbl_80345158;
 extern float lbl_80563AE4;
-extern float lbl_8055F3A4;
+extern float achievementCountLimit;
 extern signed char lbl_8055F3A0;
 extern int fn_80236914(void);
