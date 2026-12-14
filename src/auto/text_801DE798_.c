@@ -3,7 +3,7 @@
 
 extern int fooStateDtorRecord;
 extern int fooStateWords[5];
-extern int lbl_8055E9B8;
+extern int fooStateStatus;
 extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -14,7 +14,7 @@ void initFooState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle fooStateDtorRecord
 #define gStateWords fooStateWords
-#define gStateStatus lbl_8055E9B8
+#define gStateStatus fooStateStatus
     int v;
     int *p;
     InitStateSubsys(&gStateSubsysHandle);
