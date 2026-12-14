@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern s32 sModuleParameterBlock[];
-extern s32 lbl_8055F280;
+extern s32 sModuleParameterDtorRecord;
 extern s32 lbl_8055F288;
 void fn_8000D838(void*);
 
@@ -11,7 +11,7 @@ void fn_8000D838(void*);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void initModuleParameters(void) {
-    #define INIT_STATE lbl_8055F280
+    #define INIT_STATE sModuleParameterDtorRecord
     #define STATE_BLOCK sModuleParameterBlock
     #define INIT_FLAGS lbl_8055F288
 
