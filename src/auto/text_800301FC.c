@@ -18,7 +18,7 @@ extern void __AXSPBInit(void);
 extern void TRKGetInput(void);
 extern void fn_800320E8(s32);
 extern void fn_80031C68(void);
-extern void fn_800322E4(void);
+extern void AXOutQuit(void);
 extern void CircleBufferWriteBytes(void);
 extern void *lbl_8055D740;
 extern u8 lbl_8035E820[];
@@ -307,7 +307,7 @@ void TRKReadBuffer_ui32(void) {
     fn_80032778();
     usr_puts_serial();
     fn_80031C68();
-    fn_800322E4();
+    AXOutQuit();
 }
 
 extern int lbl_8035BEA0[4];
@@ -1648,7 +1648,7 @@ void fn_800320E8(s32 arg0) {
  * flags word, the SDK's DSP_TASK_CANCELED bit) so the DSP finishes it, sleeps
  * until that task's done callback __AXDSPDoneCallback wakes this thread, and then
  * stops the AI DMA. */
-void fn_800322E4(void) {
+void AXOutQuit(void) {
 #define s_aiDmaCallback lbl_8055D774 /* callback AIRegisterDMACallback registers */
 #define s_dspTask AXDspTask       /* the AX DSP task fn_80032004 set up */
 #define s_dspSleepQueue lbl_8055D760 /* queue __AXDSPDoneCallback wakes */
