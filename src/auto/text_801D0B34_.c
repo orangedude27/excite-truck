@@ -21,7 +21,7 @@ void *fn_801D0B34(void *object, int shouldDelete) {
     return object;
 }
 
-void *fn_801D0B8C(void *object, int shouldDelete) {
+void *destroyRegisteredGlobal(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (object != 0) {
