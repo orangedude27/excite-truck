@@ -1502,7 +1502,7 @@ incEntry:;
 #pragma pop
 
 extern char lbl_8055A1B8;
-s32 fn_80169D64(s32 unused, s32 name) {
+s32 isPoopObjectName(s32 unused, s32 name) {
     /* Returns nonzero if the given object name starts with the "poop" prefix,
      * the names of the "poop_%d" objects placePoopGroup places. */
     s32 prefix = (s32)&lbl_8055A1B8; /* "poop" */
@@ -1514,7 +1514,7 @@ s32 fn_80169D64(s32 unused, s32 name) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Place one "poop_<id>" object group: parse the id from the table's name, open one group entry, and add one coin-type pickup per item at ground height plus its hit radius; fn_80169D64 is the name check that selects this handler. */
+/* Place one "poop_<id>" object group: parse the id from the table's name, open one group entry, and add one coin-type pickup per item at ground height plus its hit radius; isPoopObjectName is the name check that selects this handler. */
 extern "C" s32 placePoopGroup(void *unused, DummyArg1 *table, DummyManager *manager) {
     s32 parsedId = -1;
     DummyItem *item = 0;
