@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055E9B0;
+extern int fooStateDtorRecord;
 extern int lbl_80486F18[5];
 extern int lbl_8055E9B8;
 extern void fn_8000D838(void *);
@@ -12,7 +12,7 @@ extern void fn_8000D838(void *);
  * and a companion status word, then registers the state with the subsystem initializer. */
 void initFooState(void) {
 #define InitStateSubsys fn_8000D838
-#define gStateSubsysHandle lbl_8055E9B0
+#define gStateSubsysHandle fooStateDtorRecord
 #define gStateWords lbl_80486F18
 #define gStateStatus lbl_8055E9B8
     int v;
