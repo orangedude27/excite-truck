@@ -49,7 +49,7 @@ extern struct {
     s32 value;
     s32 flags;
 } gFallbackFanCell;
-void* destroyTreeVolumeList(void* object, s32 shouldDelete) {
+/* Scalar deleting destructor for the sTreeVolumeList object: zeroes its items/count/capacity header and frees it when shouldDelete > 0. */ void* destroyTreeVolumeList(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
         if (object != 0) {
