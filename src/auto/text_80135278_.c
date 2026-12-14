@@ -116,19 +116,19 @@ float fn_80135278(float *a, float *b, float *c) {
 }
 #pragma scheduling invalid_target
 #pragma scheduling on
-void *constructPathFollower(Unk_80135278 *follower) {
+/* Constructs a PathFollower: installs its vtable, zeroes the embedded sample fields, then PathFollower_Reset via fn_80135390. */ void *constructPathFollower(Unk_80135278 *follower) {
     /* Construct a path follower: install the PathFollower vtable, initialise its
      * embedded sample (no node, zero fraction, "not found" tag), then reset state. */
-    Unk_80135278 *self;
-    float value = 0.0f;
+    Unk_80135278 *obj;
+    float zero = 0.0f;
 
     follower->unk_0 = (s32)&sPathFollowerVTable;
-    self = follower;
-    self->unk_4 = 0;
-    self->unk_c = PATH_SAMPLE_NOT_FOUND;
-    self->unk_8 = value;
-    fn_80135390(self);
-    return self;
+    obj = follower;
+    obj->unk_4 = 0;
+    obj->unk_c = PATH_SAMPLE_NOT_FOUND;
+    obj->unk_8 = zero;
+    fn_80135390(obj);
+    return obj;
 }
 #pragma scheduling on
 #pragma dont_inline on
