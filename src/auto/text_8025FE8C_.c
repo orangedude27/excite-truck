@@ -11,7 +11,7 @@ extern s32 fn_8025C204(s32);
 extern void showActiveWindowGroup(s32);
 extern void updateUiAnimationClock(s32);
 extern void fn_80236914(void);
-extern u8 lbl_8055F3E9;
+extern u8 sChallengeSelectActive;
 extern u8 lbl_8055F3EA;
 extern u8 lbl_8055F3EB;
 extern void fn_80230F6C(s32 *);
@@ -38,7 +38,7 @@ extern u8 lbl_8055F3EC;
 s32 fn_8025FE8C(void) {
     void *sound;
     /* On the challenge-select screen, start its sound handle playing once: set the play flag, clear loop and fade-out. */
-    if ((s32)lbl_8055F3E9 != 0 && (s32)lbl_8055F3EC == 0) {
+    if ((s32)sChallengeSelectActive != 0 && (s32)lbl_8055F3EC == 0) {
         sound = *(void **)(lbl_8055F420 + 0x14);
         *(u8 *)((u8 *)sound + 0x49) = 1;
         *(u8 *)((u8 *)sound + 0x4B) = 0;
@@ -1269,7 +1269,7 @@ void fn_80261A18(void *arg0, s32 arg1) {
 void fn_80261A40(s32 selection) {
     /* Menu callback: set the challenge-select flag when the selected index is 2. */
     fn_80236914();
-    *(signed char*)&lbl_8055F3E9 = (selection - 2) == 0;
+    *(signed char*)&sChallengeSelectActive = (selection - 2) == 0;
 }
 
 void fn_80261A7C(void *arg0, s32 arg1) {
@@ -1622,10 +1622,10 @@ s32 fn_80262160(void) {
 }
 
 /* Per-frame UI update: resets the animation clock and clears the widget's pending flag, then shows window group 0x1E or hides it. */ void updateUiWindowGroup(void *widget) {
-    /* If the object's flag at +0x1E is set while lbl_8055F3E9 is set and lbl_8055F3EA is clear,
+    /* If the object's flag at +0x1E is set while sChallengeSelectActive is set and lbl_8055F3EA is clear,
        clear that flag and call updateUiAnimationClock(0). Then enable UI element 0x1E with showActiveWindowGroup if
        lbl_8055F3EB is set and lbl_8055F3EA is clear, otherwise disable it with hideActiveWindowGroup. */
-    if (*(u8 *)((u8 *)widget + 0x1E) && lbl_8055F3E9 && !lbl_8055F3EA) {
+    if (*(u8 *)((u8 *)widget + 0x1E) && sChallengeSelectActive && !lbl_8055F3EA) {
         updateUiAnimationClock(0);
         *(u8 *)((u8 *)widget + 0x1E) = 0;
     }
@@ -1657,111 +1657,7 @@ extern float lbl_80563B98;
 extern float lbl_80563B9C;
 extern float lbl_80563BA0;
 #pragma cplusplus on
-extern "C" void fn_802621F0(void *arg0) {
-    struct Dummy {
-        virtual void m0() = 0;
-        virtual char *m1() = 0;
-        virtual void m2() = 0;
-        virtual char *m3() = 0;
-        virtual void m4() = 0;
-        virtual void m5() = 0;
-        virtual void m6() = 0;
-        virtual void m7() = 0;
-        virtual s32 m8() = 0;
-        virtual s32 m9() = 0;
-        virtual s32 m10() = 0;
-        virtual s32 m11() = 0;
-        virtual void m12() = 0;
-        virtual s32 m13() = 0;
-        virtual void m14() = 0;
-        virtual s32 m15() = 0;
-    };
-    char text2[0x1E];
-    char text1[0x1E];
-    u8 alpha;
-    float width;
-    float height;
-    s32 output;
-    float scale;
-    s32 mode;
-    s32 color2;
-    s32 marker;
-    Dummy *obj;
-    char *name;
-
-    if ((signed char)lbl_8055F3F4 == 0) {
-        s32 initial = *(s32 *)((u8 *)arg0 + 0x10);
-        float initialFloat = (float)initial;
-        lbl_8055F3F4 = 1;
-        lbl_8055F3F0 = -initialFloat * lbl_80563B8C;
-    }
-
-    screenToCentered(&width, &height, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
-
-    output = -1;
-    mode = 0;
-    marker = -1;
-    color2 = -1;
-    if (*(u8 *)((u8 *)arg0 + 0x1C) != 0) {
-        output = -1;
-        mode = 1;
-        marker = -1;
-        color2 = -1;
-    } else if (*(u8 *)((u8 *)arg0 + 0x1D) != 0) {
-        output = -1;
-        marker = -1;
-        color2 = -1;
-    }
-
-    drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, color2, width, height, lbl_80563B90, (float)*(s32 *)((u8 *)arg0 + 0xC), (float)*(s32 *)((u8 *)arg0 + 0x10));
-
-    if (*(u8 *)((u8 *)arg0 + 0x1C) != 0 && lbl_8055F3EA == 0) {
-        computeHighlightPulse(&alpha, &scale, (u32 *)&output, 0);
-        {
-            s32 xValue = *(s32 *)((u8 *)arg0 + 0xC);
-            s32 yValue = *(s32 *)((u8 *)arg0 + 0x10);
-            float xFloat = (float)xValue;
-            float yFloat = (float)yValue;
-            float xUnit = lbl_80563B8C * xFloat;
-            float yUnit = lbl_80563B8C * yFloat;
-            float xScaled = scale * xUnit;
-            float yScaled = scale * yUnit;
-            float ratio = lbl_80563B88 + scale;
-            float right = ratio * xFloat;
-            float bottom = ratio * yFloat;
-            u32 packedColor = ((u32)color2 & 0xFF00) | ((u32)alpha << 24) | ((u32)color2 & 0xFFFF);
-            drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, packedColor, width - xScaled, height + yScaled, lbl_80563B90, right, bottom);
-        }
-    }
-
-    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-    drawTextLine(obj->m1(), *(s32 *)((u8 *)arg0 + 0x24), output, 0x11, lbl_80563B94 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
-
-    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-    if (obj->m9() != -1) {
-        obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-        obj->m9();
-        name = (char *)__AXGetStackHead();
-    } else {
-        name = &lbl_8055C428;
-    }
-
-    drawTextLine(name, *(s32 *)((u8 *)arg0 + 0x24), marker, 0x14, lbl_80563B9C + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
-
-    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-    formatGroupedInt(text1, 0x1E, obj->m13());
-
-    obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-    if (obj->m8() <= 0) {
-        boundedSprintf(text2, 0x1E, &lbl_8055C42C, &text1[1]);
-    } else {
-        obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18);
-        formatGroupedInt(text2, 0x1E, obj->m8());
-        boundedSprintf(text2, 0x1E, &lbl_8055C434, text2, &text1[1]);
-    }
-
-    drawTextLine(text2, *(s32 *)((u8 *)arg0 + 0x24), output, 0x12, lbl_80563BA0 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88);
-}
+extern "C" void fn_802621F0(void *arg0) { struct Dummy { virtual void m0() = 0; virtual char *m1() = 0; virtual void m2() = 0; virtual char *m3() = 0; virtual void m4() = 0; virtual void m5() = 0; virtual void m6() = 0; virtual void m7() = 0; virtual s32 m8() = 0; virtual s32 m9() = 0; virtual s32 m10() = 0; virtual s32 m11() = 0; virtual void m12() = 0; virtual s32 m13() = 0; virtual void m14() = 0; virtual s32 m15() = 0; }; char text2[0x1E]; char text1[0x1E]; u8 alpha; float width; float height; s32 output; float scale; s32 mode; s32 color2; s32 marker; Dummy *obj; char *name; if ((signed char)lbl_8055F3F4 == 0) { s32 initial = *(s32 *)((u8 *)arg0 + 0x10); float initialFloat = (float)initial; lbl_8055F3F4 = 1; lbl_8055F3F0 = -initialFloat * lbl_80563B8C; } screenToCentered(&width, &height, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8)); output = -1; mode = 0; marker = -1; color2 = -1; if (*(u8 *)((u8 *)arg0 + 0x1C) != 0) { output = -1; mode = 1; marker = -1; color2 = -1; } else if (*(u8 *)((u8 *)arg0 + 0x1D) != 0) { output = -1; marker = -1; color2 = -1; } drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, color2, width, height, lbl_80563B90, (float)*(s32 *)((u8 *)arg0 + 0xC), (float)*(s32 *)((u8 *)arg0 + 0x10)); if (*(u8 *)((u8 *)arg0 + 0x1C) != 0 && lbl_8055F3EA == 0) { computeHighlightPulse(&alpha, &scale, (u32 *)&output, 0); { s32 xValue = *(s32 *)((u8 *)arg0 + 0xC); s32 yValue = *(s32 *)((u8 *)arg0 + 0x10); float xFloat = (float)xValue; float yFloat = (float)yValue; float xUnit = lbl_80563B8C * xFloat; float yUnit = lbl_80563B8C * yFloat; float xScaled = scale * xUnit; float yScaled = scale * yUnit; float ratio = lbl_80563B88 + scale; float right = ratio * xFloat; float bottom = ratio * yFloat; u32 packedColor = color2 & 0xFFFF; packedColor |= (u32)alpha << 24; packedColor |= color2 & 0xFF00; drawPictureScaled(*(void **)((u8 *)arg0 + 0x20), mode, packedColor, width - xScaled, height + yScaled, lbl_80563B90, right, bottom); } } obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); drawTextLine(obj->m1(), *(s32 *)((u8 *)arg0 + 0x24), output, 0x11, lbl_80563B94 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88); obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); if (obj->m9() != -1) { obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); obj->m9(); name = (char *)__AXGetStackHead(); } else { name = &lbl_8055C428; } drawTextLine(name, *(s32 *)((u8 *)arg0 + 0x24), marker, 0x14, lbl_80563B9C + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88); obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); formatGroupedInt(text1, 0x1E, obj->m13()); obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); if (obj->m8() <= 0) { boundedSprintf(text2, 0x1E, &lbl_8055C42C, &text1[1]); } else { obj = (Dummy *)*(void **)((u8 *)arg0 + 0x18); formatGroupedInt(text2, 0x1E, obj->m8()); boundedSprintf(text2, 0x1E, &lbl_8055C434, text2, &text1[1]); } drawTextLine(text2, *(s32 *)((u8 *)arg0 + 0x24), output, 0x12, lbl_80563BA0 + width, height + lbl_8055F3F0, lbl_80563B98, lbl_80563B90, lbl_80563B88); }
 #pragma cplusplus reset
 /* No-op handler stub, paired with fn_80262578 and the zero-returning
  * fn_8026257C; this build supplies no behaviour for it. */
@@ -1780,7 +1676,7 @@ s32 fn_8026257C(void) {
 
 /* Clear the object's pending flag at +0x1F and reset timing state when a global flag is set. */
 void fn_80262584(void *obj) {
-    if (*(u8 *)((u8 *)obj + 0x1F) && lbl_8055F3E9) {
+    if (*(u8 *)((u8 *)obj + 0x1F) && sChallengeSelectActive) {
         updateUiAnimationClock(0);
         *(u8 *)((u8 *)obj + 0x1F) = 0;
     }
@@ -1872,7 +1768,7 @@ void fn_802625D4(void *arg0, s32 arg_sp0)
     lbl_8055F418 = lbl_8055C40C * ((float) (*((s32 *) (((u8 *) arg0) + 0x10))));
     lbl_8055F41C = 1;
   }
-  if (((*((u8 *) (((u8 *) arg0) + 0x1E))) != 0) && (lbl_8055F3E9 != 0))
+  if (((*((u8 *) (((u8 *) arg0) + 0x1E))) != 0) && (sChallengeSelectActive != 0))
   {
     showActiveWindowGroup((*((s32 *) (((u8 *) arg0) + 0x20))) + 0xA);
   }
