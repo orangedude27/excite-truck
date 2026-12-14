@@ -33,25 +33,25 @@ void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
 extern f32 queryGroundHeight(f32, f32);
 #pragma scheduling invalid_target
 #pragma processor 750
-void projectPointToGround(const void *arg0, const void *arg1)
+/* Projects a 2D point (x, z) onto the terrain: writes (x, ground height, z) to out. */ void projectPointToGround(const void *out, const void *srcPoint)
 {
   f32 *dst;
-  f32 *src = (f32 *) arg1;
-  f32 y = src[1];
-  f32 r = queryGroundHeight(src[0], y);
-  f32 x2 = src[0];
+  f32 *src = (f32 *) srcPoint;
+  f32 z = src[1];
+  f32 groundY = queryGroundHeight(src[0], z);
+  f32 x = src[0];
   volatile unsigned short pad;
-  if (arg0 || y)
+  if (out || z)
   {
-    ((f32 *) arg0)[1] = r;
-    ((f32 *) arg0)[0] = x2;
-    ((f32 *) arg0)[2] = y;
+    ((f32 *) out)[1] = groundY;
+    ((f32 *) out)[0] = x;
+    ((f32 *) out)[2] = z;
   }
   else
   {
-    ((f32 *) arg0)[1] = r;
-    ((f32 *) arg0)[0] = x2;
-    ((f32 *) arg0)[2] = y;
+    ((f32 *) out)[1] = groundY;
+    ((f32 *) out)[0] = x;
+    ((f32 *) out)[2] = z;
   }
 }
 s32 isZoneLiteModeActive(void) {
