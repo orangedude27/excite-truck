@@ -5,7 +5,9 @@
 #include <macros.h>
 
 extern unsigned char lbl_8035BB58[];
+#define sHeapPool lbl_8035BB58
 extern const unsigned char lbl_8055D678;
+#define sPoolInitialized lbl_8055D678
 extern void *memset(void *, int, unsigned int);
 extern void deallocate_from_fixed_pools(void ***, unsigned char *, unsigned int);
 extern void Block_link(void *, void *);
