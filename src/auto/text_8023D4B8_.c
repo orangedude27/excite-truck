@@ -765,17 +765,21 @@ extern "C" void refreshControlBindings(void *controlTable) {
     writeControlBindingText((char *)entry + 0x14, 0x14, &nameInfo);
 }
 
+#pragma push
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 int fn_8023E3D8(int arg0, int arg1)
 {
-  s32 max = fn_801A902C();
+  s32 raw = fn_801A902C();
   s32 *p = (s32 *) arg0;
   s32 old = p[4];
-  max += 1;
-  old += 1;
-  p[4] = ((old + (max + arg1)) % (max & 0xFFFF)) - 1;
+  s32 max = raw + 1;
+  s32 delta = max + arg1;
+  s32 idx = old + 1;
+  p[4] = ((idx + delta) % max) - 1;
   setControlBindingEntryName(p);
 }
-
+#pragma pop
 /* Construct a control-binding UI entry: clear the flag bytes, set the id at +4 and the
    binding index at +0x10 to -1 (none), install the class vtable at +0xC, then scan every
    input binding (highest index down to 0) and remember the index whose name/type match
