@@ -100,7 +100,7 @@ typedef struct UnkF22CVtable {
 struct UnkF22C {
     UnkF22CVtable *vtable;
 };
-extern UnkF22C *lbl_8055D4B4; /* Sound for "321low.sfx" (each countdown step) */
+extern UnkF22C *gCountdownLowSound; /* Sound for "321low.sfx" (each countdown step) */
 extern UnkF22C *lbl_8055D4B8; /* Sound for "321high.sfx" ("GO!") */
   extern void releaseFontBlock();
   extern char gBigTextTextureName[];
@@ -175,7 +175,7 @@ void initCountdown(void) {
     s32 createFlag;
     createFlag = 1;
     gCountdownFileHandle = ArtSetGet();
-    lbl_8055D4B4 = (UnkF22C *)createSoundObject(lbl_802FC420, createFlag);
+    gCountdownLowSound = (UnkF22C *)createSoundObject(lbl_802FC420, createFlag);
     lbl_8055D4B8 = (UnkF22C *)createSoundObject(lbl_802FC42C, createFlag);
 }
 
@@ -189,7 +189,7 @@ void initCountdown(void) {
 /* Release the countdown file handle and destroy the two 3-2-1 Sound objects. */ extern "C" void shutdownCountdown(void) {
     struct Sound { virtual void destroy(int); };
 #define countdownFileHandle gCountdownFileHandle
-#define lowSound lbl_8055D4B4
+#define lowSound gCountdownLowSound
 #define highSound lbl_8055D4B8
     void *sound;
     if (countdownFileHandle != 0) {
@@ -392,7 +392,7 @@ extern "C" void fn_8000F4F0(void)
       number = (count = (s32) ((f32) ceil(time)));
       if (number != lbl_80558A98)
       {
-        u8 *obj = (u8 *) lbl_8055D4B4;
+        u8 *obj = (u8 *) gCountdownLowSound;
         obj[0x49] = 1;
         obj[0x4B] = 0;
         obj[0x4A] = 0;
