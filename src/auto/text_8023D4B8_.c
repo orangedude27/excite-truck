@@ -768,16 +768,16 @@ extern "C" void refreshControlBindings(void *controlTable) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-int cycleControlBindingEntry(int arg0, int arg1)
+/* Cyclically shift this binding entry's selected index (at +0x10) by shift within the binding count, then refresh its display name. */ int cycleControlBindingEntry(int entry, int shift)
 {
-  s32 raw = fn_801A902C();
-  s32 *p = (s32 *) arg0;
-  s32 old = p[4];
-  s32 max = raw + 1;
-  s32 delta = max + arg1;
-  s32 idx = old + 1;
-  p[4] = ((idx + delta) % max) - 1;
-  setControlBindingEntryName(p);
+  s32 maxBinding = fn_801A902C();
+  s32 *entryWords = (s32 *) entry;
+  s32 oldIndex = entryWords[4];
+  s32 wrap = maxBinding + 1;
+  s32 span = wrap + shift;
+  s32 next = oldIndex + 1;
+  entryWords[4] = ((next + span) % wrap) - 1;
+  setControlBindingEntryName(entryWords);
 }
 #pragma pop
 /* Construct a control-binding UI entry: clear the flag bytes, set the id at +4 and the
