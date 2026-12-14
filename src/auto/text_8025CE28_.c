@@ -11,12 +11,13 @@ extern int gMenuStatusWord;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* Static constructor: register the menu module's dtor record and reset the five saved menu values and the status word. */
+/* Static constructor (.ctors): register the menu module's destructor record on the runtime
+ * chain, reset the five saved menu values to their boot defaults, and arm the status word. */
 void initMenuState(void) {
     int defaultValue;
     int *stateEnd;
     fn_8000D838(&gMenuDtorNode);
-    stateEnd = gMenuSavedValues + 1;
+    stateEnd = gMenuSavedValues + 1;  /* dead: kept to mirror the original's register use */
     gMenuSavedValues[0] = 0;
     defaultValue = 0x7B;
     gMenuSavedValues[1] = defaultValue;
