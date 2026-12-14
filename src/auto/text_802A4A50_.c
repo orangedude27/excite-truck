@@ -761,14 +761,14 @@ check:
     if (index < mistItemCount) goto loop;
 }
 
-void fn_802A775C(void *);
-/* Calls fn_802A775C for each registered "spar" object handle in mistItemTable (count mistItemCount). */
+void updateMistItemFog(void *);
+/* Calls updateMistItemFog for each registered "spar" object handle in mistItemTable (count mistItemCount). */
 void updateAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
 loop:
-    fn_802A775C((void *)*objectSlot);
+    updateMistItemFog((void *)*objectSlot);
     objectSlot++;
     index++;
 check:
@@ -1848,7 +1848,7 @@ extern f32 lbl_805648CC;
 extern f32 lbl_805648D0;
 extern f32 lbl_805648D4;
 #pragma optimization_level 4
-void fn_802A775C(void *arg0)
+void updateMistItemFog(void *arg0)
 {
   Obj802A775C *obj = (Obj802A775C *) arg0;
   s32 offset;
