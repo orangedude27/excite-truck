@@ -504,7 +504,7 @@ s32 fn_802168D4(s32 window, s32 groupId) {
 
 /* UIWindow_EnableGroup: forward to the group-enable method (UiGroup_EnableSoundGroup), which
  * clears the group's disabled bit and re-marks its child widgets as active. */
-void fn_802168D8(void) {
+void uiWindowEnableGroup(void) {
     UiGroup_EnableSoundGroup();
 }
 

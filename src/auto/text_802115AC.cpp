@@ -1967,13 +1967,13 @@ extern "C" void disableActiveWindowGroup(s32 groupId) {
     }
 }
 #pragma scheduling on
-extern "C" s32 fn_802168D8(s32);
+extern "C" s32 uiWindowEnableGroup(s32);
 extern "C" char sNoActiveWindowMsg[];
 /* Enables a UI group on the active window, or logs an error if there is none. */
 extern "C" void enableActiveWindowGroup(s32 group) {
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
-        ((s32 (*)(s32, s32))fn_802168D8)(window, group);
+        ((s32 (*)(s32, s32))uiWindowEnableGroup)(window, group);
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(sNoActiveWindowMsg);
     }
