@@ -2143,12 +2143,12 @@ public:
     virtual int f8();
 };
 #pragma cplusplus on
-extern "C" void updateDebugUiInput(void) {
+/* Poll a pointer event and apply its UI config when the debug handler's f8 check passes. */ extern "C" void updateDebugUiInput(void) {
     /* Poll for an input event and apply its UI config when the active handler allows it. */
-    s32 event[6];
+    s32 pointerEvent[6];
     if (((Dummy_802B869C *)gDebugHandler)->f8() == 0) {
-        if (PumpAndPopPointerEvent(event) != 0) {
-            applyUiEventConfig(event);
+        if (PumpAndPopPointerEvent(pointerEvent) != 0) {
+            applyUiEventConfig(pointerEvent);
         } else {
             applyUiEventConfig(0);
         }
