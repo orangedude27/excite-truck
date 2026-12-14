@@ -839,6 +839,16 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
 
 extern "C" float getGameTimeSeconds(void);
 extern "C" void fn_802A2434(void *arg0, void *arg1);
+extern "C" f32 lbl_8056472C;
+extern "C" f32 lbl_80564730;
+extern "C" f32 lbl_80564734;
+extern "C" f32 lbl_80564744;
+extern "C" f32 lbl_80564774;
+extern "C" f32 lbl_80564778;
+extern "C" f32 lbl_8056477C;
+extern "C" f32 lbl_80564780;
+extern "C" f32 lbl_80564784;
+extern "C" f32 lbl_80564788;
 #pragma push
 #pragma cplusplus off
 void fn_802A2434(void *arg0, void *arg1) {
