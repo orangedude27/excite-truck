@@ -126,7 +126,7 @@ extern int findNextSharedEmitterTexture(int *, int, int);
 extern void groupEmittersByTexture(int *, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int gCurrentEmitter;
-extern unsigned char lbl_8055F744;
+extern unsigned char gEmitterCommitPending;
 extern int lbl_8055F748;
 extern int lbl_804B34B0_arr[];
 struct EmitterListPool {
@@ -142,12 +142,12 @@ typedef int lbl_804B34B0_t;
 void commitPrimaryEmitterList(void) {
     /* Commit the current emitter from the primary sort list (lbl_804B34B0_arr):
        if it has entries, finalize/sort the list and record its first item as
-       the current one (gCurrentEmitter), then clear the pending flag (lbl_8055F744). */
+       the current one (gCurrentEmitter), then clear the pending flag (gEmitterCommitPending). */
     if (*((int *)((char *)&lbl_804B34B0_arr[0] + 0x100)) > 0) {
         fn_8028F2EC();
         gCurrentEmitter = lbl_804B34B0_arr[0];
     }
-    lbl_8055F744 = 0;
+    gEmitterCommitPending = 0;
 }
 #pragma pop
 extern unsigned char lbl_8055F73D;
@@ -172,7 +172,7 @@ void fn_8028DFFC(void) {
 void commitPrimaryEmitter(void) {
 #define primaryList lbl_804B34B0_arr
 #define currentItem gCurrentEmitter
-#define hasPendingItem lbl_8055F744
+#define hasPendingItem gEmitterCommitPending
     /* If the primary list has items, finalize/sort it and remember its first item; clear pending flag. */
     if (*((int *)((char *)&primaryList[0] + 0x100)) > 0) {
         fn_8028F2EC();
@@ -230,7 +230,7 @@ void fn_8028DF58(void) {
     p += 0x104;
     fn_8028EE1C(p);
     gCurrentEmitter = 0;
-    lbl_8055F744 = 1;
+    gEmitterCommitPending = 1;
     lbl_8055F748 = 0;
 }
 void fn_8028E0F0(void) {
@@ -2166,4 +2166,4 @@ extern void advanceEmitterPlayback(int, float);
 extern void fn_8028F5A4(void);
 extern void fn_8028F2EC();
 extern int gCurrentEmitter;
-extern unsigned char lbl_8055F744;
+extern unsigned char gEmitterCommitPending;
