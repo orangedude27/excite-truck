@@ -3802,10 +3802,10 @@ extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *rb) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-extern "C" void *ringBufPushSlot(void *arg0) {
+extern "C" void *ringBufPushSlot(void *ringStruct) {
     /* Allocates the next 12-byte slot in a circular ring buffer (base/count/write/read at 0/4/8/C),
        advancing the write index and dropping the oldest entry if the buffer is full. */
-    s32 *ring = (s32 *)arg0;
+    s32 *ring = (s32 *)ringStruct;
     s32 capacity;
     u8 *buffer;
     s32 writeIndex;
