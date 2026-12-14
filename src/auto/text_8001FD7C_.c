@@ -578,18 +578,18 @@ extern float lbl_805604FC;
 extern int drawPictureScaled(int, int, s32, f32, f32, f32, f32, f32);
 #pragma push
 #pragma dont_inline on
-void drawLoadbackPicture(int arg0) {
-    f32 t4;
-    f32 t5;
+/* Draw the loadback picture scaled to a 4:3-corrected screen-sized quad, with alpha in the top byte of the tint (RGB forced white). */ void drawLoadbackPicture(int alpha) {
+    f32 width;
+    f32 height;
 
-    t4 = (16.0f / 9.0f) * (f32)sScreenWidth / (4.0f / 3.0f);
-    t5 = (f32)sScreenHeight;
-    drawPictureScaled(sTipsArtSetMain, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
-                -0.5f * t4,
-                0.5f * t5,
+    width = (16.0f / 9.0f) * (f32)sScreenWidth / (4.0f / 3.0f);
+    height = (f32)sScreenHeight;
+    drawPictureScaled(sTipsArtSetMain, 0, (alpha << 24) | 0xFF0000 | 0xFFFF,
+                -0.5f * width,
+                0.5f * height,
                 0.0f,
-                t4,
-                t5);
+                width,
+                height);
 }
 
 #pragma push
