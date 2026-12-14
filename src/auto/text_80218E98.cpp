@@ -2756,13 +2756,13 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
 /* If active (fn_80129BC4), inserts the pair (field +0x2C, field +0x2AC) for self
  * into the table via insertSortedPair, stores the result at +0x2A8, and notifies via
  * addWidgetNotifyData with tag 1 and size 4. */
-extern "C" void registerWidgetCellEntry(void *self) {
-    void *value;
+/* Registers the widget in its parent's sorted widget table under its grid cell id, then caches and watches the returned table entry. */ extern "C" void registerWidgetCellEntry(void *widget) {
+    void *entry;
     if (fn_80129BC4() != 0) {
-        value = insertSortedPair(*(s32 *)((u8 *)self + 0x2C),
-                            *(s32 *)((u8 *)self + 0x2AC), self);
-        *(void **)((u8 *)self + 0x2A8) = value;
-        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(self, 1, value, 4);
+        entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
+                            *(s32 *)((u8 *)widget + 0x2AC), widget);
+        *(void **)((u8 *)widget + 0x2A8) = entry;
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
 }
 
