@@ -27,19 +27,19 @@ int stricmp(const char *, const char *);
 void fn_80136594(int *, void *, void *);
 /* Deleting-destructor: clear the list header's items/count/capacity fields, then
    free the object through operator delete (MemFreeRing, pool 3) when shouldDelete > 0. */
-void* destroyBonusListenerList(void* list, s32 shouldDelete) {
+/* Clear the bonus-listener-list header's item/count/capacity fields, then free the object (MemFreeRing, pool 3) if shouldDelete > 0; returns the pointer. */ void* destroyBonusListenerList(void* listenerList, s32 shouldDelete) {
 #define freeCppObject fn_80128668  /* C++ "new" deallocator: MemFreeRing(obj, 3) */
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
-    if (list != 0) {
-        if (list != 0) {
-            *(s32 *)list = 0;
-            *((s32 *)list + 1) = 0;
-            *((s32 *)list + 2) = 0;
+    if (listenerList != 0) {
+        if (listenerList != 0) {
+            *(s32 *)listenerList = 0;
+            *((s32 *)listenerList + 1) = 0;
+            *((s32 *)listenerList + 2) = 0;
         }
         if (shouldDelete > 0)
-            freeCppObject(list);
+            freeCppObject(listenerList);
     }
-    return list;
+    return listenerList;
 #undef freeCppObject
 }
 
