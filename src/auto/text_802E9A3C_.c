@@ -490,7 +490,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
 /* Rebuild the list of playable songs: empty the song table's count and, while an
  * SD card is in, scan the directory the game was pointed at (no recursion).  If
  * that holds no .mp3 at all, search the default music folder 8 levels deep. */
-void rebuildSongList(void) {
+/* Rebuilds the playable-song table: clears its count, then scans the SD card's music directory (and the default folder if empty) for .mp3 files. */ void rebuildSongList(void) {
     #define songCount         lbl_8056007C /* songs in the table lbl_80508818 */
     #define sdCardPresent     lbl_80560061 /* set by the SD mount/attach callbacks */
     #define musicDirPath      lbl_8055D274 /* directory to look in first */
