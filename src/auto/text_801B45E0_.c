@@ -594,9 +594,9 @@ void resetReplayState(void) {
     memset((char *)&replayCommandBlock + 0x208, 0, tableBytes);
     *(int *)((char *)&replayCommandBlock + 0x200) = 0;
     *(int *)((char *)&replayCommandBlock + 0x204) = 0;
-    lbl_8055E6D8 = 0;
+    gReplayPacketQueue = 0;
     gReplayModeFlag = 0;
-    lbl_8055E6D4 = 3;
+    gReplayRate = 3;
 }
 #pragma push
 #pragma scheduling invalid_target
