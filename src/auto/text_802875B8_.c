@@ -101,7 +101,7 @@ extern void initLensFlareSystem(void);
 extern void fn_802A7BE8(void);
 extern void initEffectSystem(void);
 extern void fn_802AB21C(void);
-extern void fn_8028DFB0(void);
+extern void commitPrimaryEmitterList(void);
 typedef struct Obj { void **vtable; } Obj;
 /* Zero the 3-word object header and free the object (MemFreeRing id 3) when shouldDelete is set. */ void* resetAndFreeObject(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
@@ -248,7 +248,7 @@ void initGameSubsystems(s32 initOptions) {
     fn_802A7BE8();
     initEffectSystem();
     fn_802AB21C();
-    fn_8028DFB0();
+    commitPrimaryEmitterList();
     slotState = getPlayerSlotState(0);
     gTwoPlayerMode = (slotState > 1);
     setRandomSeed(0);
@@ -321,7 +321,7 @@ extern void initLensFlareSystem(void);
 extern void fn_802A7BE8(void);
 extern void initEffectSystem(void);
 extern void fn_802AB21C(void);
-extern void fn_8028DFB0(void);
+extern void commitPrimaryEmitterList(void);
 extern void setRandomSeed(void *);
 extern signed char gTwoPlayerMode;
 extern void shutdownStuntCarEffects(void);
