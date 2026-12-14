@@ -6099,9 +6099,10 @@ extern "C" void fn_80222450(void *widget) {
     }
 }
 
-/* Repositions the widget by delegating to the base move handler, then stores the requested origin coordinates. */
+/* Grid-menu widget move handler (grid-menu vtable slot +0x1C): reposition via the
+ * base moveWidgetTo, then remember the new origin at +0x248/+0x24C. */
 extern "C" void moveGridMenuWidget(void *widget, s32 x, s32 y) {
-    ((void (*)(void))moveWidgetTo)();
+    moveWidgetTo(widget, x, y);
     *(s32 *)((u8 *)widget + 0x248) = x;
     *(s32 *)((u8 *)widget + 0x24C) = y;
 }
