@@ -5,8 +5,7 @@
 // shutdownRaceEvents (shutdownRaceEventSubsystem), getEventName (getEventNameById), getEventTypeName
 // (getRaceEventDisplayName), getEventId (findEventIdByName), getRaceEventCount,
 // findRaceEventIndex, getRaceEventName,
-// getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName),
-// clearContestRef (fn_8000822C), initContestRef (fn_8000824C).
+// getRaceEventDisplayString (getEventDisplayName), getRaceEventEnviron (getEventEnvironName).
 #include <types.h>
 #include <macros.h>
 
