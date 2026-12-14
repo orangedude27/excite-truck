@@ -11,7 +11,7 @@ extern unsigned char lbl_804CA088[];
 extern void fn_802D3F30(void);
 #pragma push
 #pragma scheduling invalid_target
-void fn_802D3ED4(void) {
+void staticInitRenderState(void) {
     /* Static-init thunk: initialize lbl_8055FD00 block (fn_8000D838), set related globals
      * at gNoBlendMode/0A/0C, then construct 7 elements of 0x14 bytes at lbl_804CA088
      * via fn_8002F53C using fn_802D3F30 as ctor. */
@@ -26,5 +26,5 @@ void fn_802D3ED4(void) {
 #pragma pop
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802D3ED4_0)(void) = fn_802D3ED4;
+__declspec(section ".ctors") void (* const _ctor_fn_802D3ED4_0)(void) = staticInitRenderState;
 #pragma force_active reset
