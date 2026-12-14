@@ -83,7 +83,7 @@ struct TimedEffect {
 /* The element initRingMasterASE constructs and fn_801D707C reads parameters for is
  * the "RingMaster_ASE" (its name comes back from fn_801D7200) and its vtable
  * is lbl_80338B08: +0x8 fn_801D7034 (delete), +0xC fn_801D707C (read
- * parameters), +0x10 fn_801D71A8 (free the sound), +0x14 fn_801D7200 (class
+ * parameters), +0x10 releaseRingSound (free the sound), +0x14 fn_801D7200 (class
  * name), +0x18 fn_801D720C, +0x1C fn_801D8AA4.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
  * "delay", +0x2C a float kept at 0, +0x30 "length", +0x34 a flag byte and
@@ -2412,7 +2412,7 @@ copy_done:
  * call -- vtable +0x8 with the delete flag, as in createSoundObject's cleanup.
  * The original tests the pointer twice (both branches are in the code), so the
  * null check is written twice. */
-extern "C" void fn_801D71A8(void *self) {
+extern "C" void releaseRingSound(void *self) {
     struct Sound {
         virtual void destroy(int); /* the deleting destructor, vtable +0x8 */
     };
