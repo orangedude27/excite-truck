@@ -369,7 +369,7 @@ extern const char lbl_8034AB00[];
 #pragma push
 #pragma scheduling invalid_target
 /* Logs when the sum of six channel bytes is not 0xFF. */
-void fn_802BBF44(unsigned char *bytes, int channelIndex) {
+void logInvalidChannelChecksum(unsigned char *bytes, int channelIndex) {
 #define sInvalidChecksumFmt lbl_8034AB00
     register unsigned int byte5;
     register unsigned int byte4;
@@ -520,7 +520,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
                     else sp8[arg2] = sp8[arg2] - (base - old);
                 }
                 normalizeLayerWeights(sp8, arg2, cur);
-                fn_802BBF44(sp8, arg2);
+                logInvalidChannelChecksum(sp8, arg2);
                 updateMatMapLayerTexels(arg0, arg1, sp8, sp10);
                 result = 1;
             }
