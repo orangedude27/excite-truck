@@ -720,7 +720,7 @@ u32 multiplyDivide(s32, s32, s32);
 }
 
 #pragma opt_propagation off
-/* Check callback for the audio stream manager (paired with fn_801175C4): recover the
+/* Check callback for the audio stream manager (paired with binkTickRefill): recover the
  * manager base from the node pointer (mgr = node - 0x340), read the last tick stored at
  * mgr+0x33C, and return ~lastTick when it differs from the current tick, else 0. The
  * offset/base temporaries keep the compiler's addi/subf/subf base-recovery idiom. */
@@ -749,7 +749,7 @@ s32 fn_80117598(s32 node, s32 tickCount) {
  * any are open (mgr+0x2E8 entry count), then records the tick count at mgr+0x33C.
  * The offset/mgr temporaries reproduce the compiler's addi/subf/subf idiom for
  * the base recovery; folding them into one subtraction would not match. */
-void fn_801175C4(s32 node, s32 tickCount) {
+void binkTickRefill(s32 node, s32 tickCount) {
     register s32 offset;
     register s32 mgr;
     offset = node + 0x340;
@@ -1326,7 +1326,7 @@ err_free_alloc:
                 }
                 if (lbl_8055DED4 != 0)
                     registerTickListener((void *)(u32)lbl_8055DED4, allocated->field_340,
-                                (s32)fn_80117598, (s32)fn_801175C4);
+                                (s32)fn_80117598, (s32)binkTickRefill);
             }
         }
         if (allocated->field_E8 == 0 && !(arg1 & 0x200000)) {
