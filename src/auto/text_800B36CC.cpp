@@ -21457,7 +21457,7 @@ extern "C" void fn_800D1558(void) {
 }
 
 extern "C" s32 WPADControlMotor(s32, s32);
-extern "C" void fn_800D155C(void *controller) {
+extern "C" void HomeButton_startRumble(void *controller) {
     /* If this controller slot is valid and its sound/rumble player is idle,
      * mark motor rumble active and start the WPAD motor. */
     if (*(s32 *)controller >= 4) return;
@@ -24646,7 +24646,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((void *)(*(s32 *)(self + 0x5C0) + 0xC), (void *)*(s32 *)(self + 0x5D4), (unsigned long)(i + 0x11), 0, 0, 0);
                 }
                 ((void (*)(void *))fn_800D11F0)(*(void **)(s + 0x254));
-                ((void (*)(void *))fn_800D155C)(*(void **)(s + 0x254));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(s + 0x254));
                 OSSetAlarmUserData(alarmA, *(void **)(s + 0x254));
                 OSCancelAlarm(alarmA);
                 ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C, (OSAlarmHandler)fn_800CA148);
@@ -25224,7 +25224,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
         if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0) {
             if (*(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
                 *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
-                ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(self + 0x254 + (*data) * 4));
             }
         }
     }

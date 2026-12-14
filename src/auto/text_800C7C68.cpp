@@ -3887,7 +3887,7 @@ extern "C" void fn_800D1548(void *controller);
 
 
 extern "C" s32 WPADControlMotor(s32, s32);
-extern "C" void fn_800D155C(void *controller);
+extern "C" void HomeButton_startRumble(void *controller);
 
 
 #pragma dont_inline on
@@ -6382,7 +6382,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
         if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0) {
             if (*(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
                 *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
-                ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(self + 0x254 + (*data) * 4));
             }
         }
     }

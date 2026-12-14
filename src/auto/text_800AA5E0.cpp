@@ -4953,7 +4953,7 @@ extern "C" void fn_800D1548(void *controller);
 
 
 extern "C" s32 WPADControlMotor(s32, s32);
-extern "C" void fn_800D155C(void *controller);
+extern "C" void HomeButton_startRumble(void *controller);
 
 
 #pragma dont_inline on
@@ -6984,7 +6984,7 @@ found_entry_8:;
         if (*(u8 *)((u8 *)pane + 0x1C) == 0 &&
             *(f32 *)(((u8 *)arg0) + 0x1CC + i * 4) <= 0.0f) {
             *(f32 *)(((u8 *)arg0) + 0x1BC + i * 4) = lbl_80560E18;
-            fn_800D155C(pane);
+            HomeButton_startRumble(pane);
         }
     }
 }

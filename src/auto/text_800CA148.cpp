@@ -3893,7 +3893,7 @@ extern "C" void fn_800D1558(void);
 
 
 extern "C" s32 WPADControlMotor(s32, s32);
-extern "C" void fn_800D155C(void *controller);
+extern "C" void HomeButton_startRumble(void *controller);
 
 
 #pragma dont_inline on
@@ -5242,6 +5242,7 @@ extern "C" s32 lbl_80559718, lbl_80559724, lbl_80559730;
 extern "C" f32 lbl_80560E04, lbl_80560E08;
 extern "C" s32 lbl_8031E370[];
 extern "C" void fn_800D1054(void *arg0, void *arg1, s32 arg2);
+extern "C" void SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext(void);
 extern "C" void fn_800CA264(void *arg0, void *arg1) {
 #define V3P(o) (*(void **)((char *)*(void **)((u8 *)(o) + 0x1E4) + 0x10))
 #define V3(o, t, ...) ((t)((*(void ***)V3P(o))[15]))(V3P(o), __VA_ARGS__)
@@ -5335,13 +5336,13 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                     detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo((void *)(*(s32 *)(self + 0x5C0) + 0xC), (void *)*(s32 *)(self + 0x5D4), (unsigned long)(i + 0x11), 0, 0, 0);
                 }
                 ((void (*)(void *))fn_800D11F0)(*(void **)(s + 0x254));
-                ((void (*)(void *))fn_800D155C)(*(void **)(s + 0x254));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(s + 0x254));
                 OSSetAlarmUserData(alarmA, *(void **)(s + 0x254));
                 OSCancelAlarm(alarmA);
                 ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmA, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x12C, (OSAlarmHandler)fn_800CA148);
                 OSSetAlarmUserData(alarmB, (void *)(i << 16 | (i + 2)));
                 OSCancelAlarm(alarmB);
-                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmB, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x190, (OSAlarmHandler)fn_800CA064);
+                ((void (*)(OSAlarm *, u32, u32, u32, OSAlarmHandler))OSSetAlarm)(alarmB, 0x10624DD3, 0, ((*(volatile u32 *)0x800000F8 >> 2) / 1000U) * 0x190, (OSAlarmHandler)SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
             }
             if ((s8)((u8 *)(*(void **)ic))[0x85] == 0) {
                 volatile f32 q[3];
@@ -5913,7 +5914,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
         if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0) {
             if (*(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
                 *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
-                ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(self + 0x254 + (*data) * 4));
             }
         }
     }

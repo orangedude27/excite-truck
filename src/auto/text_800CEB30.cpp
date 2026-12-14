@@ -4802,7 +4802,7 @@ extern "C" void fn_800D1558(void) {
 }
 
 extern "C" s32 WPADControlMotor(s32, s32);
-extern "C" void fn_800D155C(void *controller) {
+extern "C" void HomeButton_startRumble(void *controller) {
     /* If this controller slot is valid and its sound/rumble player is idle,
      * mark motor rumble active and start the WPAD motor. */
     if (*(s32 *)controller >= 4) return;
@@ -6799,7 +6799,7 @@ extern "C" void fn_800CB820(void *arg0, const char *arg1, void *arg2) {
         if (*(u8 *)((u8 *)*(void **)(self + 0x254 + (*data) * 4) + 0x1C) == 0) {
             if (*(f32 *)(self + 0x1CC + (*data) * 4) <= 0.0f) {
                 *(f32 *)(self + 0x1BC + (*data) * 4) = 3.0f;
-                ((void (*)(void *))fn_800D155C)(*(void **)(self + 0x254 + (*data) * 4));
+                ((void (*)(void *))HomeButton_startRumble)(*(void **)(self + 0x254 + (*data) * 4));
             }
         }
     }
