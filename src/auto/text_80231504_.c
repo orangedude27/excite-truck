@@ -1509,10 +1509,10 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
     }
 }
 /* Set the current draw color and submit the object to the draw list. */
-void beginTextDrawWithColor(s32 *object, s32 color) {
-    s32 drawContext = getCurrentUIContext();
+/* Set the current text draw color from a brightness-adjusted RGBA value and submit the font object to the mode-2 draw list. */ void beginTextDrawWithColor(s32 *font, s32 color) {
+    s32 uiContext = getCurrentUIContext();
     gCurrentDrawColor = applyGlobalBrightness(color);
-    DrawList_beginMode2Draw(*object, (s32)drawContext);
+    DrawList_beginMode2Draw(*font, (s32)uiContext);
 }
 #pragma scheduling reset
 /* Set the current text/UI draw color from an RGBA value and apply it to the target's draw state. */
