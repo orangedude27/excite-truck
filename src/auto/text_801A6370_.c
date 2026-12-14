@@ -59,7 +59,7 @@ float fn_801A63C4(int endTick, int startTick) {
 #pragma dont_inline off
 
 /* Linearly interpolates three components from a to b by per-component factors in t (out = a + t*(b-a)). */
-void fn_801A63F4(void *outVec, void *aVec, void *bVec, void *tVec) {
+void lerpVec3(void *outVec, void *aVec, void *bVec, void *tVec) {
     float *out = (float *)outVec;
     float *a = (float *)aVec;
     float *b = (float *)bVec;
@@ -433,12 +433,12 @@ extern "C" void fn_801A69F4(void *arg0, float *arg1)
     data = *((char **) (p + 0x2700));
     out0[2] = (((*((float *) (data + 0xc0))) * y) + ((0, (*((float *) (data + 0x73))) * x))) + (z * (*((float *) (data + 0x26))));
   }
-  fn_801A63F4(outA, p + 0x60, t, arg1 + 1);
+  lerpVec3(outA, p + 0x60, t, arg1 + 1);
   *((float *) (p + 0x60)) = outA[0];
   *((float *) (p + 0x64)) = outA[1];
   *((float *) (p + 0x68)) = outA[2];
   updateNodeTransform(arg0);
-  fn_801A63F4(outB, p + 0x118, out0, arg1 + 1);
+  lerpVec3(outB, p + 0x118, out0, arg1 + 1);
   *((float *) (p + 0x118)) = outB[0];
   *((float *) (p + 0x11c)) = outB[1];
   *((float *) (p + 0x120)) = outB[2];
