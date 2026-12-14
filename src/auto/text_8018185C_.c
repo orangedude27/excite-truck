@@ -2493,7 +2493,7 @@ int fn_8018A100(void *truck) {
    +0x2584.  That call is vtable slot 0x38 of that class (CarSound_RequestInvulnerable, which sets
    CarSound+0x72); its per-frame update uses the flag to start or stop the
    "invulnerable.sfx" sound (fn_8020E598). */
-extern "C" void fn_8018A120(void *truck) {
+extern "C" void requestTruckInvulnerableSound(void *truck) {
     if (fn_801B2F2C(*(int *)((u8 *)truck + 0x1EC)) == 0) {
         /* The truck's CarSound (src/game/waterbounce.c).  MWCC keeps two reserved
            slots above the first declared virtual, so the flag setter is the 13th

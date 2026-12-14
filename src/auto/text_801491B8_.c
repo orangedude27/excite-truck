@@ -136,7 +136,7 @@ extern u8 lbl_80559FB8[1];
 extern f32 lbl_8056172C, lbl_80561730;
 extern s32 isSceneActive(void);
 extern void fn_801796EC(s32, void *, s32);
-extern void fn_8018A120(void *);
+extern void requestTruckInvulnerableSound(void *);
 extern void dispatchChallengeSubTask(s32, s32, s32);
 extern void Sound3D_setAuxGroup(void *, s32, s32);
 static inline void Transform801533E8(f32 *dst, const f32 *src, const f32 *m) {
@@ -5587,7 +5587,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
                     manager=*(u8 **)(k.self+0x448);
                     manager[0x49]=1; manager[0x4B]=0; manager[0x4A]=0;
                 }
-                fn_8018A120(k.player);
+                requestTruckInvulnerableSound(k.player);
                 dispatchChallengeSubTask(3,k.index,0);
             }
         }
