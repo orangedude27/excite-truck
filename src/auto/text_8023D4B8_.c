@@ -561,7 +561,7 @@ s32 fn_8023DFB0(void) {
 /* Input command 0x126 of the control-configuration screen: unhighlight the row of the
    control list the cursor is on, move the cursor to the previous control (wrapping from
    the first row back to the last one) and highlight that row. */
-int selectPreviousControl(void) {
+/* Control-config input 0x126: unhighlight the current row, move the cursor to the previous control (wrapping to the last), and highlight it. */ int selectPreviousControl(void) {
     /* The control list (a UITable, one row per configurable control) and the row the
        cursor is on; fn_8023D4B8 builds both, refreshControlBindings fills the rows. */
 #define gControlTable lbl_8055F190
