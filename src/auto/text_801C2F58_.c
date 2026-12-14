@@ -2567,7 +2567,7 @@ void fn_801C84E0(void) {
 extern char lbl_8033707C[];
 extern void fn_801C7374(void);
 /* Parse the text-field input as a time value, quantize it, store it as the new event time, show the confirmation text, and close the text field. */
-void setGlobalEventTime(void) {
+/* Confirm the text-field input as the new fixed global event time (two decimals), report it on the console line and close the entry. */ void setGlobalEventTime(void) {
     f32 eventTime = truncateToTwoDecimals((f32)atof(sInputLine));
     sFixedEventTime = eventTime;
     sEventTimeFixed = 1;
