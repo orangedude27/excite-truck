@@ -97,7 +97,8 @@ extern int isDeitySlotFinished(int);
 extern float gInvulnSoundTimers;
 extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
-extern int fn_8018AF04(void *);
+typedef int fn_8018AF04_ret_t;
+extern fn_8018AF04_ret_t fn_8018AF04(void *);
 extern void fn_8017A57C(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801BDA74(int, void *, float);
@@ -3106,109 +3107,59 @@ extern int *getWeatherState(void);
 extern void resetSceneLights(void *);
 #pragma scheduling invalid_target
 extern void fn_801BEB30(int, int *);
-#pragma opt_common_subs off
-int fn_8018AF04(void *arg0) {
+#pragma push
+#pragma opt_common_subs on
+#pragma scheduling on
+#pragma cplusplus on
+extern "C" int fn_8018AF04(void *arg0) {
+    struct Wheel_AF04 {
+        unsigned char pad0[0x3C];
+        float f3C;
+        unsigned char pad1[0x30];
+        int flags;
+    };
+    struct Vec4_AF04 {
+        float x, y, z, w;
+        Vec4_AF04() {}
+        Vec4_AF04(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    };
+    struct Node_AF04 {
+        unsigned char pad0[0x70];
+        Vec4_AF04 f70;
+        unsigned char pad1[0xB0];
+        Vec4_AF04 f130;
+        Vec4_AF04 f140;
+    };
     unsigned char *p = (unsigned char *)arg0;
     void *path;
-    register unsigned char *obj;
-    float zero;
-    float tailZero;
-    struct {
-        void *obj;
-        unsigned char pad[4];
-        float matrix0[8];
-        float values[4];
-        float x;
-        float y;
-        float z;
-        float w;
-    } frame;
-    int d;
-    int b;
-    int c;
-    int a;
-    int index;
-    float tx;
-    float tw;
-    float tz;
-    float ty;
-    float x;
-    float y;
-    float z;
-    float w;
-    int cond;
     if (isReplayPlayback() == 0)
         path = p + 0x1E44;
     else
         path = p + 0x20F8;
     fn_8018F2C0(arg0, path);
-    a = *(int *)(p + 0x241C);
-    d = *(int *)(p + 0x2578);
-    c = *(int *)(p + 0x2504);
-    ty = *(float *)(p + 0x245C);
-    tx = *(float *)(p + 0x23E8);
-    tz = *(float *)(p + 0x24D0);
-    tw = *(float *)(p + 0x2544);
-    a &= ~8;
-    b = *(int *)(p + 0x2490);
-    b &= ~8;
-    c &= ~8;
-    d &= ~8;
-    *(int *)(p + 0x241C) = a;
-    index = *(int *)(p + 0x1EC);
-    frame.x = tx;
-    *(int *)(p + 0x2490) = b;
-    frame.y = ty;
-    *(int *)(p + 0x2504) = c;
-    frame.z = tz;
-    *(int *)(p + 0x2578) = d;
-    frame.w = tw;
-    fn_801BEB30(index, (int *)&frame.obj);
-    x = frame.x;
-    obj = (unsigned char *)frame.obj;
-    y = frame.y;
-    *(float *)(obj + 0x70) = x;
-    z = frame.z;
-    *(float *)(obj + 0x74) = y;
-    w = frame.w;
-    *(float *)(obj + 0x78) = z;
-    zero = lbl_80561CAC;
-    *(float *)(obj + 0x7C) = w;
-    frame.values[0] = x;
-    obj = (unsigned char *)frame.obj;
-    *(float *)(obj + 0x130) = zero;
-    *(float *)(obj + 0x134) = zero;
-    *(float *)(obj + 0x138) = zero;
-    *(float *)(obj + 0x13C) = zero;
-    frame.values[1] = y;
-    obj = (unsigned char *)frame.obj;
-    *(float *)(obj + 0x140) = zero;
-    *(float *)(obj + 0x144) = zero;
-    *(float *)(obj + 0x148) = zero;
-    *(float *)(obj + 0x14C) = zero;
-    frame.values[2] = z;
-    cond = *(int *)(p + 0x26B0);
-    frame.values[3] = w;
-    frame.matrix0[4] = zero;
-    frame.matrix0[5] = zero;
-    frame.matrix0[6] = zero;
-    frame.matrix0[7] = zero;
-    frame.matrix0[0] = zero;
-    frame.matrix0[1] = zero;
-    frame.matrix0[2] = zero;
-    frame.matrix0[3] = zero;
-    if (cond >= 0) {
+    float radii[4];
+    Wheel_AF04 *wheels = (Wheel_AF04 *)(p + 0x23AC);
+    for (int i = 0; i < 4; i++) {
+        wheels[i].flags &= ~8;
+        radii[i] = wheels[i].f3C;
+    }
+    Node_AF04 *node;
+    fn_801BEB30(*(int *)(p + 0x1EC), (int *)&node);
+    node->f70 = Vec4_AF04(radii[0], radii[1], radii[2], radii[3]);
+    node->f130 = Vec4_AF04(0.0f, 0.0f, 0.0f, 0.0f);
+    node->f140 = Vec4_AF04(0.0f, 0.0f, 0.0f, 0.0f);
+    if (*(int *)(p + 0x26B0) >= 0) {
         *(int *)(p + 0x26B0) = -1;
         *(int *)(p + 0x1E40) = 0;
         if (*getWeatherState() == 1)
-            fn_8018F6F8(arg0);
-        tailZero = lbl_80561CAC;
-        *(float *)(p + 0x2650) = tailZero;
-        *(float *)(p + 0x264C) = tailZero;
-        *(float *)(p + 0x25C4) = tailZero;
+            resetSceneLights(arg0);
+        *(float *)(p + 0x2650) = 0.0f;
+        *(float *)(p + 0x264C) = 0.0f;
+        *(float *)(p + 0x25C4) = 0.0f;
     }
 }
-#pragma opt_common_subs reset
+#pragma cplusplus off
+#pragma pop
 int fn_8018B06C(void *car) {
     /* Returns field +0x14 of this car's 0x9C-byte state record in gCarStateRecords,
        indexed by the car's element index at +0x1EC. */
