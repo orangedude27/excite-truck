@@ -142,7 +142,7 @@ extern void fn_801D5A14(int);
 extern void fn_801D5A1C(int);
 extern int fn_801D59C8(int, int);
 extern char ActionSequenceVtable[];
-extern float fn_801D58DC();
+extern float getRegisteredSequenceResetTime();
 extern unsigned char fn_801D592C();
 extern void *lookupActionSequence();
 #pragma push
@@ -244,7 +244,7 @@ int fn_801D5A68(void *);
 /* Forwards to the action-sequence reset-time lookup (called with no sequence,
  * so it just returns the default value) and discards the result. */
 void fn_801D48F4(void) {
-    fn_801D58DC();
+    getRegisteredSequenceResetTime();
 }
 
 /* Forwards to the action-sequence lookup fn_801D592C (called with no sequence,
@@ -1087,7 +1087,7 @@ void *lookupActionSequence(const char *name) {
 }
 #pragma pop
 extern float lbl_80562B00;
-float fn_801D58DC(void *sequence) {
+float getRegisteredSequenceResetTime(void *sequence) {
 #define gActionSequenceList actionSequenceList
 #define kActionSequenceDefaultValue lbl_80562B00
     void **entries;
