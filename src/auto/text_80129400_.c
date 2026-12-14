@@ -229,16 +229,16 @@ void fn_80129864(void) {
 }
 
 /* Count how many of the 4 controller ports report connected/ready. */
-s32 countConnectedPads(void) {
-    s32 connectedCount = 0;
-    s32 controllerIndex = 0;
+/* Count how many of the 4 controller ports report connected/ready. */ s32 countConnectedPads(void) {
+    s32 count = 0;
+    s32 port = 0;
     do {
-        if (RjoyIsPadConnected(controllerIndex) != 0) {
-            connectedCount++;
+        if (RjoyIsPadConnected(port) != 0) {
+            count++;
         }
-        controllerIndex++;
-    } while (controllerIndex < 4);
-    return connectedCount;
+        port++;
+    } while (port < 4);
+    return count;
 }
 
 /* Copy the 0x64-byte state record for pad `padIndex` from sPadStateRecords (stride 0x80) into `dst` when the pad is connected; zero `dst` otherwise. Returns nonzero when the pad was connected. */
