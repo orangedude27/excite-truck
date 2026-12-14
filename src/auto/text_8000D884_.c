@@ -177,7 +177,7 @@ void fn_8000DB18(void) {
     currentSlot[1] = 2;
 }
 
-void *getIdentSlotName(int index) {
+/* Returns ident slot `index`'s name string (entry+8), or the localized "UIProfile:EMPTY_SLOT" text when the slot is unused; also polls the demo flag. */ void *getIdentSlotName(int index) {
     /* Return a 0x18-byte table entry's data, loading the fallback resource if not ready. */
     char *entry;
     isDemoRunning();
