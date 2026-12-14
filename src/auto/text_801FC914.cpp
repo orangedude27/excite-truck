@@ -1699,7 +1699,7 @@ extern double __fabs(double);
 #pragma push
 #pragma small_data off
 /* Applies the current non-zero input value to the object's sub-state at offset 0x1008. */
-extern "C" void fn_801FF260(void *obj) {
+extern "C" void updateLargeDronePools(void *obj) {
     float value = readFrameTime();
     if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
         updateDronePools((char *)obj + 0x1008, value);
