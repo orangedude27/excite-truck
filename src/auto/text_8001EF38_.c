@@ -474,17 +474,10 @@ void mergeAchievementStats(const void *arg0, const void *arg1, int arg2)
   }
 
 }
-/* RealName: Achievements_CommitPendingSessionStats (merge pending session stats into active block, then clear pending)
- * Merges sPendingAchievementsBlock (pending session achievements/statistics block) into
- * gAchievementGlobalCounters (active achievements block) and resets the pending block.
- */
+/* Merge the pending session's achievement stats into the active block, then clear the pending block. */
 void commitPendingAchievementStats(void) {
-#define AchMergeBlocks mergeAchievementStats
-#define sActiveAchievementsBlock gAchievementGlobalCounters
-    ((void (*)())AchMergeBlocks)(sActiveAchievementsBlock, sPendingAchievementsBlock);
+    ((void (*)())mergeAchievementStats)(gAchievementGlobalCounters, sPendingAchievementsBlock);
     memset(sPendingAchievementsBlock, 0, 0x820);
-#undef AchMergeBlocks
-#undef sActiveAchievementsBlock
 }
 #pragma scheduling on
 
