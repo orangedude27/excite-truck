@@ -121,7 +121,8 @@ void fn_80204460(void) {
 
 #pragma cplusplus on
 extern "C" void shutdownTuneDashGui(void) {
-    /* Destroys the shared GUI object and resets its state/count. */
+    /* Shut down the Tune Dash GUI: reset the object count, destroy the shared
+     * OverlayLayout object through its virtual destructor, and clear its pointer. */
 #define sGuiObjectCount lbl_8055ED3C
 #define sGuiObject lbl_8055ED44
     class Obj {
