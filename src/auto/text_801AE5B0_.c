@@ -8,20 +8,16 @@ extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void initStaticModuleState2(void) {
-    /* Initialize a small global state block and its associated flag word. */
-#define stateWord  sCtorStateWord
-#define stateBlock sCtorStateBlock
-    int v;
-    fn_8000D838(&sCtorDtorRecord);
-    *(volatile int *)&stateWord = 0x7F000000;
-    ((volatile int *)stateBlock)[0] = 0;
-    v = 0x7B;
-    ((volatile int *)stateBlock)[1] = v;
-    ((volatile int *)stateBlock)[2] = 0;
-    ((volatile int *)stateBlock)[3] = 0;
-    ((volatile int *)stateBlock)[4] = 0;
-#undef stateWord
-#undef stateBlock
+    /* Register this module's static-destructor record, then clear its state block (slot 1 = 123). */
+    int stateValue;
+    fn_8000D838(&sCtorDtorRecord); /* static-destructor record registrar */
+    *(volatile int *)&sCtorStateWord = 0x7F000000;
+    ((volatile int *)sCtorStateBlock)[0] = 0;
+    stateValue = 0x7B;
+    ((volatile int *)sCtorStateBlock)[1] = stateValue;
+    ((volatile int *)sCtorStateBlock)[2] = 0;
+    ((volatile int *)sCtorStateBlock)[3] = 0;
+    ((volatile int *)sCtorStateBlock)[4] = 0;
 }
 #pragma opt_propagation reset
 #pragma scheduling on
