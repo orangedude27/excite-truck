@@ -207,12 +207,12 @@ s32 handleReplayCollisionEvent(void *payload) {
 }
 #pragma push
 #pragma scheduling invalid_target
-void initCollisionSoundManager(void) {
-    void *check = (void *)operatorNew(0x5C0, &sCollisionSoundManTypeName);
-    if (check != 0) {
-        check = initCollisionManager(check);
+/* Allocate and initialize the global collision-sound manager, then register the replay handlers for collision events (1) and replay collision re-appends (0xF). */ void initCollisionSoundManager(void) {
+    void *manager = (void *)operatorNew(0x5C0, &sCollisionSoundManTypeName);
+    if (manager != 0) {
+        manager = initCollisionManager(manager);
     }
-    *(void **)&collisionSoundManager = check;
+    *(void **)&collisionSoundManager = manager;
     registerReplayEventHandler(1, getCollisionEventPayloadSize);
     registerReplayEventHandler(0xF, handleReplayCollisionEvent);
 }
