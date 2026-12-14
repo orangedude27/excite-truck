@@ -12,7 +12,7 @@ extern s32 lbl_8055F220;
 #pragma opt_dead_assignments off
 /* RealName: InitFooState (static constructor): initializes a 5-word global state block
  * and a companion status word, then registers the state with the subsystem initializer. */
-void fn_8024492C(void) {
+void initDescriptorState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle lbl_8055F218
 #define gStateWords lbl_80498860
@@ -37,5 +37,5 @@ void fn_8024492C(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED420 = fn_8024492C;
+DECL_SECTION(".ctors") funcptr_t D_802ED420 = initDescriptorState;
 
