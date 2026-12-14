@@ -1097,12 +1097,12 @@ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject
  * arg0-th 0x88-byte entry in the array pointed to by gAutomationList->items;
  * otherwise returns 0. */
 unsigned char getAutomationFlag5C(int index) {
-    void *state;
+    void *holder;
     if (!((int (*)(void))isSystemReady)()) {
         return 0;
     }
-    state = *(void **)&gAutomationList;
-    return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5C));
+    holder = *(void **)&gAutomationList;
+    return *((unsigned char *)((char *)*(void **)holder + index * 0x88 + 0x5C));
 }
 
 #pragma push
