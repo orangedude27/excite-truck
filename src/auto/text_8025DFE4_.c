@@ -11,7 +11,7 @@
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8025DFE4(void) {
+void initRecordUiState(void) {
     /* Initializes a 5-word global state block, its associated flag word, and registers lbl_8055F3B8. */
     s32 initValue;
     s32 *statePtr;
@@ -30,5 +30,5 @@ void fn_8025DFE4(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8025DFE4_0)(void) = fn_8025DFE4;
+__declspec(section ".ctors") void (* const _ctor_fn_8025DFE4_0)(void) = initRecordUiState;
 #pragma force_active reset
