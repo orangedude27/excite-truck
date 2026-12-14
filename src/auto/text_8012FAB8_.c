@@ -313,9 +313,9 @@ __declspec(section ".data") extern int sLocaleDataBlock;
 void releaseCurrentLocale(void) {
 #define sLocaleData (*(LocaleData *)&sLocaleDataBlock)
 #define sLocaleLanguages ((LocaleLanguage *)localeLanguages)
-    int index = sLocaleData.language;
-    if (index >= 0 && (unsigned int)index < 2) {
-        releaseResourceSetStub(sLocaleLanguages[index].resName);
+    int languageIndex = sLocaleData.language;
+    if (languageIndex >= 0 && (unsigned int)languageIndex < 2) {
+        releaseResourceSetStub(sLocaleLanguages[languageIndex].resName);
     }
     sLocaleData.language = -1;
 #undef sLocaleData
