@@ -413,7 +413,7 @@ s32 formatHashLabel(s32 value, char *dst)
 }
   
 #pragma dont_inline on
-s32 fn_80134CD4(s32 arg0, s32 arg1) {
+s32 formatDriverLabel(s32 arg0, s32 arg1) {
     /* Format a slot/index-based text value into arg1 buffer and return it. */
     extern s32 formatHashLabel(s32, char *);
     s32 result;

@@ -151,7 +151,7 @@ extern float lbl_80562184, lbl_80562188, lbl_8056218C, lbl_80562190;
 extern float lbl_80562194, lbl_80562198, lbl_8056219C;
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern void *fn_80137C54(int);
-extern void fn_80134CD4(int, void *);
+extern void formatDriverLabel(int, void *);
 extern float fn_80134B58(void *, float);
 
 #define __HI(x) *(int *)&x
@@ -577,7 +577,7 @@ public:
     *(unsigned char *)((char *)driver + 0x2A4) = zero;
     vehicleId = *(int *)((char *)vehicle + 0x1EC);
     *(int *)((char *)driver + 0x290) = vehicleId;
-    fn_80134CD4(vehicleId, (char *)driver + 0x2AC);
+    formatDriverLabel(vehicleId, (char *)driver + 0x2AC);
 
     *(void **)((char *)driver + 0x298) = (char *)*(void **)((char *)driver + 0x294) + 0x23AC;
     gAIDriverTable[*(int *)((char *)driver + 0x290)] = driver;
