@@ -330,7 +330,7 @@ s32 drawUiWindowGroups(void)
       vec[0] = x;
       vec[1] = (f32) (((((unsigned long long) ((s32) raw)) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFu);
       vec[2] = 0.0f;
-      fn_80216244_rotate(matrix, pos, vec);
+      drawUiWindowGroups_rotate(matrix, pos, vec);
       matrix[9] += pos[0];
       matrix[10] += pos[1];
       matrix[11] += pos[2];
