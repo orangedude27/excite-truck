@@ -549,7 +549,7 @@ void fn_801ECC70(void *vehicleRender) {
 #pragma pop
 
 #pragma scheduling invalid_target
-long fn_801ECC8C(unsigned int vehicleRender) {
+long getVehicleEffectPassGroup(unsigned int vehicleRender) {
     /* Which update group a vehicle render object (the pointers kept in the
      * gCarEffectIdTable[] table) belongs to: 1 for the ones that take the
      * per-player effect pass of drawVehiclesForPass (called there with key 0) - the
@@ -576,7 +576,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     unsigned vehicleGroup;
     if (*(int *)(renderObj + 0x40) != 0) return;
     for (i = 0; gCarEffectIdTable[i] != 0 && i < 8; i++) {
-        if ((unsigned)pass != fn_801ECC8C(gCarEffectIdTable[i])) updateVehicleLodIndex((void *)gCarEffectIdTable[i]);
+        if ((unsigned)pass != getVehicleEffectPassGroup(gCarEffectIdTable[i])) updateVehicleLodIndex((void *)gCarEffectIdTable[i]);
     }
     playerVehicleIndex = GetPlayerCarIndex(-1);
     playerVehicle = playerVehicleIndex < 8 ? (void *)gCarEffectIdTable[playerVehicleIndex] : 0;
@@ -595,7 +595,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
         int k;
         for (k = 0; k < count; k++) {
             void *vehicle = otherVehicles[k];
-            vehicleGroup = fn_801ECC8C((long)vehicle);
+            vehicleGroup = getVehicleEffectPassGroup((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
                 updateVehicleModel(vehicle);
@@ -608,7 +608,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
         int k;
         for (k = 0; k < count; k++) {
             void *vehicle = otherVehicles[k];
-            vehicleGroup = fn_801ECC8C((long)vehicle);
+            vehicleGroup = getVehicleEffectPassGroup((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
                 drawVehicleParts(vehicle);
@@ -621,7 +621,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
         int k;
         for (k = 0; k < count; k++) {
             void *vehicle = otherVehicles[k];
-            vehicleGroup = fn_801ECC8C((long)vehicle);
+            vehicleGroup = getVehicleEffectPassGroup((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
                 drawVehicleWheels(vehicle);
@@ -630,7 +630,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
         }
     }
     /* The player's vehicle: parts and wheels together. */
-    vehicleGroup = fn_801ECC8C((long)playerVehicle);
+    vehicleGroup = getVehicleEffectPassGroup((long)playerVehicle);
     if (vehicleGroup != (unsigned)pass) {
         if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)playerVehicle + 0x40));
         drawPlayerVehicle(playerVehicle);
