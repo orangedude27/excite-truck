@@ -5,7 +5,7 @@
 extern int __register_global_object(void *, void *, void *);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
-extern void fn_801DF678(void);
+extern void destroyRegisteredContainer(void);
 extern void fn_801DF6D0(void);
 struct Elem {
     s8 f0;
@@ -74,5 +74,5 @@ void fn_801DF3BC(void) {
         p++;
     } while (p < c->buf + 8);
 
-    __register_global_object(base + 0x108, (void *)&fn_801DF678, base + 0xFC);
+    __register_global_object(base + 0x108, (void *)&destroyRegisteredContainer, base + 0xFC);
 }
