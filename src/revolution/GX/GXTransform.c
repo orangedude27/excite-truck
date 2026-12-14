@@ -160,7 +160,7 @@ void GXLoadPosMtxIndx(u16 index, u32 id) {
     GX_FIFO_LOAD_INDX_A(id * 4 + GX_XF_MEM_POSMTX, 4 * 3 - 1, index);
 }
 
-void GXLoadNrmMtxImm(const Mtx mtx, u32 id) {
+/* Loads a 3x3 normal matrix from memory into the texture-stage matrix register id (GX SDK). */ void GXLoadNrmMtxImm(const Mtx mtx, u32 id) {
     // Normal matrices are 3x3
     GX_XF_LOAD_REGS(3 * 3 - 1, id * 3 + GX_XF_MEM_NRMMTX);
     WriteMTXPS3x3(&WGPIPE, mtx);
