@@ -12,7 +12,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_80263EE0(void) {
+void initSoundOptionState(void) {
     /* Initialize a state block and its associated word. */
 #define sStateBlock lbl_80498F40
 #define sStateWord  lbl_8055F430
@@ -36,4 +36,4 @@ void fn_80263EE0(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED474 = fn_80263EE0;
+DECL_SECTION(".ctors") funcptr_t D_802ED474 = initSoundOptionState;
