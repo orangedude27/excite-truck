@@ -1135,6 +1135,7 @@ AnimationLink* Material::FindAnimationLink(AnimTransform* animTrans) {
     return detail::FindAnimationLink(&mAnimList, animTrans);
 }
 
+/* Enable or disable this material's animation link for animTrans, if it has one. */
 void Material::SetAnimationEnable(AnimTransform* animTrans, bool bEnable) {
     if (AnimationLink* animLink = FindAnimationLink(animTrans)) {
         animLink->SetEnable(bEnable);
