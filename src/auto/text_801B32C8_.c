@@ -63,7 +63,7 @@ extern f32 lbl_80562620, lbl_80562628, lbl_8056262C, lbl_80562634, lbl_80562638,
 #pragma pack(push, 1)
 typedef struct Cp38_801B34DC { f64 d0; s32 w0; f64 d1; s32 w1; f64 d2; s32 w2; f64 d3; s32 w3; s32 w4; s32 w5; } Cp38_801B34DC;
 #pragma pack(pop)
-extern void* fn_801B3338(void*);
+extern void* getCarObjectFromContainer(void*);
 extern s32 fn_801B32C8(void*, s32);
 extern s32 isSoundSlotRecentlyPlayed(void*, u32, u32);
 extern void fn_801B3E24(void *, void *, void *, s32, s32, f32);
@@ -153,7 +153,7 @@ s32 fn_801B32C8(void *arg0, s32 arg1)
 #pragma scheduling on
 #pragma dont_inline on
 /* Returns the inner object if it carries a known vehicle/archive tag (CAR / PCAR / ACAR / NCAR), else NULL. */
-void *fn_801B3338(void *container) {
+void *getCarObjectFromContainer(void *container) {
     s32 *object = *(s32 **)((char *)container + 4);
     if (object != NULL) {
         s32 found = 0;
@@ -297,12 +297,12 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
       ok = 0;
     }
   }
-  r31 = fn_801B3338(arg0);
+  r31 = getCarObjectFromContainer(arg0);
   if ((((r31 != 0) && (ok != 0)) && ((d * d) > lbl_80562628)) && (PSVECDotProduct(&diff, &diff) > lbl_8056262C))
   {
     if (arg1 != 0)
     {
-      r26 = fn_801B3338(arg1);
+      r26 = getCarObjectFromContainer(arg1);
     }
     else
     {
@@ -458,7 +458,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
   }
   if ((r31 != (s->w4 * 0)) && (arg5 == 0x6D))
   {
-    r26 = fn_801B3338(arg1);
+    r26 = getCarObjectFromContainer(arg1);
     fn_801B85E0(r31, r26, pos, &a);
     fn_801B3084(r31, r26, pos, &a);
   }
