@@ -920,7 +920,7 @@ void fn_801688FC(s32 arg0) {
     }
 }
 
-s32 isCoinStripName(s32 unused, s32 name) {
+/* Nonzero if the object name starts with the "coin_strip" prefix; the name check for coin-strip path objects. */ s32 isCoinStripName(s32 unused, s32 name) {
     /* Returns nonzero if the given name starts with the "coin_strip" prefix. */
     s32 prefix = (s32)coinStripPrefix;
     s32 len = strlen((char *)prefix);
