@@ -30,7 +30,7 @@ extern unsigned char lbl_8055F9A8;
 /* Constructor of the global "umat-DLO-SetPlacer" list gMaterialSetRegistry: point its item
  * array at the inline entries, set capacity 16 and count 0, register this module's
  * static record and chain the list's destructor onto the runtime's global-object list. */
-void fn_802B3F14(void) {
+void initMaterialSetRegistry(void) {
     fn_8000D838(&lbl_8055F9A8);
     gMaterialSetRegistry.items = &gMaterialSetRegistry.entries[0];
     gMaterialSetRegistry.capacity = 16;
@@ -42,4 +42,4 @@ void fn_802B3F14(void) {
 # pragma scheduling reset
 
 #include <types.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED554 = fn_802B3F14;
+DECL_SECTION(".ctors") funcptr_t D_802ED554 = initMaterialSetRegistry;
