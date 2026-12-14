@@ -6,7 +6,7 @@
 extern void *sModuleStaticDtorRecord;
 extern s32 sModuleStaticFlags;
 extern s32 sModuleStaticBlock[];
-void fn_8000D838(void *);
+#define pushStaticDtorRecord fn_8000D838
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
