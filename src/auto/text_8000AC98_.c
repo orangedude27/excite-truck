@@ -21,7 +21,7 @@ extern char lbl_8034F5F8[], lbl_8034F604[];
 #pragma pop
 extern char gGameModeTable[];
 extern void *sActiveGameState;
-extern int stateLabelOff, lbl_80558A58, lbl_80558A60, lbl_80558A68;
+extern int stateLabelOff, stateLabelSpecial, lbl_80558A60, lbl_80558A68;
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -1156,7 +1156,7 @@ extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
 int *fn_8000C69C(void) {
     switch (gGameStateIndex) {
     case 0: return &stateLabelOff;
-    case 19: return &lbl_80558A58;
+    case 19: return &stateLabelSpecial;
     case 20: return &lbl_80558A60;
     default: return &lbl_80558A68;
     }
