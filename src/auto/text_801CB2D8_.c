@@ -131,7 +131,7 @@ void fn_801CB320(void) {
     refreshAllParticipantFlags();
 }
 
-void refreshParticipantFlag(int participantIndex) {
+/* Set the per-participant racer flag for one participant, unless a boot option (bit 10) or an active challenge task blocks it; see refreshAllParticipantFlags. */ void refreshParticipantFlag(int participantIndex) {
     /* Update one participant if awards/overlays are active and in the default mode. */
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
