@@ -805,7 +805,7 @@ void fn_802543FC(void *arg0)
 #pragma scheduling on
 
 /* Copies a 3-word value (e.g. a position) stored at offset 0x24 of the named MRJT archive entry (lbl_8055C178/180/188 "front_r"/"front_l"/"rear_c"). */
-void fn_80254568(void *outValue, s32 archiveCtx, const char *entryName) {
+void getMRJTItemPosition(void *outValue, s32 archiveCtx, const char *entryName) {
     struct Result {
         s32 x;
         s32 y;
@@ -852,7 +852,7 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
   extern float lbl_80563A34;
   extern float lbl_80563A38;
   extern float lbl_80563A3C;
-  extern void fn_80254568(void *, s32, const char *);
+  extern void getMRJTItemPosition(void *, s32, const char *);
   struct Stack
   {
     float sp8[3];
@@ -880,9 +880,9 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
   {
     float temp;
     float temp2;
-    fn_80254568(stack.sp2c, arg1, lbl_8055C178);
-    fn_80254568(stack.sp20, arg1, lbl_8055C180);
-    fn_80254568(stack.sp14, arg1, lbl_8055C188);
+    getMRJTItemPosition(stack.sp2c, arg1, lbl_8055C178);
+    getMRJTItemPosition(stack.sp20, arg1, lbl_8055C180);
+    getMRJTItemPosition(stack.sp14, arg1, lbl_8055C188);
     {
       float m1 = stack.sp20[1] + (lbl_80563A18 * (stack.sp2c[1] - stack.sp20[1]));
       float m0 = stack.sp20[0] + (lbl_80563A18 * (stack.sp2c[0] - stack.sp20[0]));
