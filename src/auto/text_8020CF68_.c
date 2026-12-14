@@ -230,7 +230,7 @@ void fn_8020D178(void) {
 
 #pragma cplusplus on
 /* Tear down the volume panel: destroy its object, release its mixer handle, and clear state. */
-extern "C" void fn_8020D1C8(void) {
+extern "C" void destroyVolumeOptionsPanel(void) {
     struct Dummy_8020D1C8_Local {
         virtual void d1(int);
     };
@@ -258,7 +258,7 @@ extern "C" void fn_8020D1C8(void) {
  * starts.
  */
 /* Opens the options-menu volume panel: snapshots the current music/effects volumes into its editing and saved slots, mutes the game (volume-dash handle to minimum, sound manager paused, voices rebuilt), resets the selection to the first slider and starts the panel transition. */ void openVolumeOptionsPanel(void) {
-    /* this panel's state, laid out in .sbss (see fn_8020D178/fn_8020D1C8) */
+    /* this panel's state, laid out in .sbss (see fn_8020D178/destroyVolumeOptionsPanel) */
 #define volMenuHandle     sVolMenuHandle
 #define volMenuSelection  sVolMenuSelection
 #define volMusicSaved     lbl_8055EE84
