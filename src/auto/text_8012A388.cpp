@@ -2856,15 +2856,15 @@ extern "C" void *popQueueFront(void *queue) {
  * (loadResourceFromNameList), which opens the first candidate that resolves.  The loader
  * calls this for a request whose status (getLoadState) is 0, i.e. one that never
  * got going. */
-extern "C" void restartQueuedResourceLoad(void *request, s32 nameList) {
+/* Restarts a never-started queued resource request: pumps its state machine, releases what it holds, and loads from the first candidate name again. */ extern "C" void restartQueuedResourceLoad(void *handle, s32 nameList) {
 #define REQ_NAME_INDEX 0xBC /* which candidate of the name list the request is on */
-    void *self = request;
-    pumpResourceSetLoad((s32)self);
-    fn_8012D1A8((s32)self);
-    *(s32 *)((u8 *)self + REQ_NAME_INDEX) = 0;
+    void *request = handle;
+    pumpResourceSetLoad((s32)request);
+    fn_8012D1A8((s32)request);
+    *(s32 *)((u8 *)request + REQ_NAME_INDEX) = 0;
     /* loadResourceFromNameList is prototyped with a third, unused argument; called with the
      * two it uses. */
-    ((void (*)(void *, s32))loadResourceFromNameList)(self, nameList);
+    ((void (*)(void *, s32))loadResourceFromNameList)(request, nameList);
 #undef REQ_NAME_INDEX
 }
 
