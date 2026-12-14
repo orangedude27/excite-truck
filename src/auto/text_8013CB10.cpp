@@ -4868,7 +4868,7 @@ struct EventChild433A8 {
 };
 struct EventReceiver433A8 { virtual void unused0(); virtual void unused1(); virtual void unused2(); virtual void unused3(); virtual void unused4(); virtual void unused5(); virtual void unused6(); virtual void unused7(); virtual void unused8(); virtual void unused9(); virtual void unused10(); virtual void unused11(); virtual void unused12(); virtual void unused13(); virtual void unused14(); virtual void unused15(); virtual void unused16(); virtual void unused17(); virtual void unused18(); virtual void unused19(); virtual void unused20(); virtual void unused21(); virtual void unused22(); virtual void unused23(); virtual int active(); };
 extern "C" void Abend_Log(const char *, ...);
-extern "C" void fn_802AE118(int);
+extern "C" void syncArtAnimTimes(int);
 extern "C" unsigned char *fn_8017960C(int);
 extern "C" int gFrameCount;
 extern "C" __declspec(section ".sdata") char lbl_80559D88[];
@@ -4956,7 +4956,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
           self[0x144] = 1;
           if (*((int *) (self + 0x140)))
           {
-            fn_802AE118(*((int *) (self + 0x140)));
+            syncArtAnimTimes(*((int *) (self + 0x140)));
           }
           unsigned char *child = *((unsigned char **) (self + 0x148));
           if (child)

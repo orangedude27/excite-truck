@@ -2294,7 +2294,7 @@ int fn_801758B8(CrushMaster *master) {
     return master->round.state == CRUSH_ROUND_ENDED;
 }
 
-extern void fn_802AE118(void);
+extern void syncArtAnimTimes(void);
 extern float sCurrentGameTime, fltOne, lbl_80561A44;
 #pragma push
 #pragma scheduling invalid_target
@@ -2326,7 +2326,7 @@ extern "C" int handleCrushMasterAction(void *master, int unused, int action) {
                 void *child;
                 int timerHandle = *(int *)((char *)master + 0x1B8);
                 *((unsigned char *)master + 0x1BC) = 1;
-                if (timerHandle != 0) fn_802AE118();
+                if (timerHandle != 0) syncArtAnimTimes();
                 child = *(void **)((char *)master + 0x1C0);
                 if (child) { *((unsigned char *)child + 0x4A) = 1; *((unsigned char *)child + 0x4C) = 0; }
                 child = *(void **)((char *)master + 0x1C4);

@@ -3522,7 +3522,7 @@ public:
 }
 #pragma cplusplus reset
 
-extern s32 fn_802AE118(void);
+extern s32 syncArtAnimTimes(void);
 #pragma cplusplus on
 extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
     /* Handles action 0x58 or advances the object's timed state: when a countdown in
@@ -3557,7 +3557,7 @@ extern "C" s32 handleTimedAction(void *obj, s32 unused, s32 actionId) {
                 timerHandle = *(void **)((u8 *)obj + 0xB8);
                 *(u8 *)((u8 *)obj + 0xBC) = 1;
                 if (timerHandle != 0)
-                    fn_802AE118();
+                    syncArtAnimTimes();
                 child = *(void **)((u8 *)obj + 0xC0);
                 if (child != 0) {
                     *(u8 *)((u8 *)child + 0x4A) = 1;

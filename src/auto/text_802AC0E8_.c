@@ -1136,7 +1136,7 @@ void resetAnimPlayer(void **manager) {
 
 /* For each active entry in the nested list, stores (arg0->baseValue - entry->ref->valueAt2C)
  * into entry->computedValue at +0x6C when entry->active (+0x68) is set. */
-void fn_802AE118(void *arg0) {
+void syncArtAnimTimes(void *arg0) {
     int off;
     int i;
     i = 0;
