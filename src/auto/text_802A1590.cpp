@@ -1722,7 +1722,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A3D98(void* self, s32 shouldDelete)
 }
 
 /* Clears the field at offset 8 for each active entry, advancing by 4 bytes per entry. */
-extern "C" void fn_802A3DFC(void *entries) {
+extern "C" void resetTrailHandler(void *entries) {
     register f32 zero = 0.0f;
     u8 *cursor = (u8 *)entries;
     s32 index = 0;
