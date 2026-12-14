@@ -569,11 +569,11 @@ int fn_8022DF9C(void *gauge) {
 }
 
 #pragma scheduling invalid_target
-float normalizeRangeValue(void *arg0) {
+/* Returns the normalized progress (value - min) / (max - min) of the value pointed to by range->valuePtr over [range->minValue, range->maxValue]. */ float normalizeRangeValue(void *range) {
     /* Return normalized progress of *arg0->value within [arg0->min, arg0->max] as (value - min) / (max - min). */
-    int offset = *(int *)((char *)arg0 + 8);
-    int denominator = *(int *)((char *)arg0 + 0xC) - offset;
-    int numerator = **(int **)((char *)arg0 + 4) - offset;
+    int minValue = *(int *)((char *)range + 8);
+    int denominator = *(int *)((char *)range + 0xC) - minValue;
+    int numerator = **(int **)((char *)range + 4) - minValue;
     float convertedNumerator = (float)numerator;
     float convertedDenominator = (float)denominator;
     return convertedNumerator / convertedDenominator;
