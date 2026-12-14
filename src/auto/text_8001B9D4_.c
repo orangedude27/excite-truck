@@ -579,7 +579,7 @@ s32 statsNameMatches(const char *nameA, const char *nameB) {
 }
 #pragma dont_inline on
 /* Stats_recordMatches: return 1 if the stat record's key equals key and its name matches name (case-insensitive or "*" wildcard, see Stats_nameMatches). */
-s32 statsRecordMatches(void *__restrict record, u32 key, const char *name) {
+/* Return 1 if the stat record's key equals key and its name matches name (case-insensitive or "*" wildcard, see statsNameMatches). */ s32 statsRecordMatches(void *__restrict record, u32 key, const char *name) {
     s32 matches = 0;
     u32 recordKey = *(u32 *)record;
     if (recordKey == key && statsNameMatches(*(const char **)((u8 *)record + 4), name) != 0) {
