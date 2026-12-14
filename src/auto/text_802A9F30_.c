@@ -71,7 +71,7 @@ int setModelColor(int);
 void fn_802C2BB8(int *, int *, int *);
 void setViewScaleRange(float, float, float);
 extern int gSavedTintDrawState[4];
-extern unsigned char lbl_8055F92D;
+extern unsigned char gSavedScaleOnFlag;
 extern float lbl_805649FC;
 extern float lbl_80564AAC;
 void destroyEffect(int);
@@ -1020,7 +1020,7 @@ void stuntCarEffectResetStub(void) {
 #pragma opt_lifetimes off
 void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
-    extern unsigned char lbl_8055F92C, lbl_8055F92D;
+    extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, lbl_805649F4, lbl_805649FC;
     extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
@@ -1076,7 +1076,7 @@ void fn_802AB770(int arg0) {
     result = sFloatZero;
     if (active != 0) result = lbl_80564AA8 * *(float *)(state + 0xE4) - wave;
     obj = *(int *)(state + 0xE8);
-    lbl_8055F92D = setViewRangeEnabled(1);
+    gSavedScaleOnFlag = setViewRangeEnabled(1);
     gSavedTintDrawState[0] = setModelColor(obj);
     fn_802C2BB8(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
     setViewScaleRange(result, lbl_80564AAC + result, lbl_805649FC);
@@ -1087,7 +1087,7 @@ void fn_802AB770(int arg0) {
 void endWaveDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
-    setViewRangeEnabled(lbl_8055F92D);
+    setViewRangeEnabled(gSavedScaleOnFlag);
 }
 
 /* Alias of fn_8028E070: record the given particle time in lbl_8055F738 and set
@@ -1338,7 +1338,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
  * endCarTintDraw, so only one tinted draw may be open at a time. */
 /* Begin a tinted draw of the vehicle: stash the state endCarTintDraw restores, tint the model with `tint` (0xRRGGBB), and ramp the global scale from `scale` to `scale` + 1000.0 at rate 1.0. */ void beginCarTintDraw(int tint, float scale) {
 #define savedDrawState gSavedTintDrawState   /* the single restore slot, see endCarTintDraw */
-#define savedScaleOn lbl_8055F92D     /* global-scale on/off flag that was set */
+#define savedScaleOn gSavedScaleOnFlag     /* global-scale on/off flag that was set */
 #define Scale_SetOn setViewRangeEnabled       /* turn the global scale on/off, old state */
 #define Color_Set setModelColor         /* model colour, old colour */
 #define Scale_Get fn_802C2BB8         /* reads back (start, end, rate) */
@@ -1366,7 +1366,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 /* Undo beginCarTintDraw: restore the saved model color, global view scale range and the scale-enabled flag. */ void endCarTintDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
-    setViewRangeEnabled(lbl_8055F92D);
+    setViewRangeEnabled(gSavedScaleOnFlag);
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
