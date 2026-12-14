@@ -1506,7 +1506,7 @@ void DrawListWrapper_create(int listCount) {
 
 /* Deleting-destructor thunk for J2DAnmTexPatternTIMGPointer: destroy `self`
  * and pass shouldDelete = 1 so the storage is freed too. */
-void fn_802CA094(int *self) {
+void DrawListWrapper_delete(int *self) {
     __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(self, 1);
 }
 

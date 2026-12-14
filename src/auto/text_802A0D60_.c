@@ -24,7 +24,7 @@ extern void DrawList_ResetAndBeginMode2(s32);
 extern void fn_802CA0A0(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void releaseTextureRef(s32);
-extern void fn_802CA094(s32);
+extern void DrawListWrapper_delete(s32);
 extern void destroyZoneLiteDisplay(void);
 extern void *fn_8000AC38(void);
 extern s32 isChallengeTaskActive(void);
@@ -363,7 +363,7 @@ void fn_802A14F8(void) {
         sDecalTextureId = -2;
     }
     if (sDecalDrawList != 0) {
-        fn_802CA094(sDecalDrawList);
+        DrawListWrapper_delete(sDecalDrawList);
         sDecalDrawList = 0;
     }
     destroyZoneLiteDisplay();
