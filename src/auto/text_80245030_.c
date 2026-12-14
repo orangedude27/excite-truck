@@ -14,7 +14,7 @@ void fn_8000D838(void *);
  * Initializes the global object at lbl_8055F228 and sets up associated state:
  * clears/initializes lbl_80498878[0..4] to {0, 0x7B, 0, 0, 0} and sets
  * lbl_8055F230 to 0x7F000000. */
-void fn_80245030(void) {
+void initGlobalStateStatics(void) {
 #define gStateArray lbl_80498878
 #define gStateValue lbl_8055F230
     s32 v;
