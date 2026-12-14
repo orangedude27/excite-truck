@@ -3545,7 +3545,7 @@ extern "C" void fn_8021D864(void *widget) {
     helper->v5();
 }
 
-extern "C" void registerMenuTextTrackingEntry(void *widget) {
+/* Register this widget's tracking entry (key +0x2C, cell id +0x25C) in the sorted table, cache it at +0x258 and add the watch entry (tag 1). */ extern "C" void registerMenuTextTrackingEntry(void *widget) {
     /* If enabled, register (+0x25C, +0x2C) and cache the returned entry at +0x258, then notify (tag 1, size 4). */
     void *entry;
     if (fn_80129BC4() != 0) {
