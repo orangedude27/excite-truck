@@ -4,17 +4,17 @@
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 /* Destroys/resets a 12-byte object, zeroing its three fields, and frees it when deleting > 0. */
-void *destroyGlobalRenderEntry(void *self, int deleting) {
-    if (self != 0) {
-        if (self != 0) {
-            *(int *)self = 0;
-            *((int *)self + 1) = 0;
-            *((int *)self + 2) = 0;
+/* Global-object destructor for the render entry: zeroes its three 32-bit fields and frees it (ring id 3) when shouldDelete > 0. */ void *destroyGlobalRenderEntry(void *entry, int shouldDelete) {
+    if (entry != 0) {
+        if (entry != 0) {
+            *(int *)entry = 0;
+            *((int *)entry + 1) = 0;
+            *((int *)entry + 2) = 0;
         }
-        if (deleting > 0)
-            fn_80128668(self);
+        if (shouldDelete > 0)
+            fn_80128668(entry);
     }
-    return self;
+    return entry;
 }
 
 void *fn_802BB824(void *object, int shouldDelete) {
