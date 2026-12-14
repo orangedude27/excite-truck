@@ -1696,31 +1696,33 @@ struct Dummy6320 {
 };
 #pragma push
 #pragma scheduling 603
-extern "C" int initTimedEffectFromConfig(void *out, void *object) {
+/* Parse length/delay/amount/bound/run_solo from the config into a timed effect record
+   (times to frames at 59.94 fps); returns 0 if a key is missing or negative. */
+extern "C" int initTimedEffectFromConfig(void *effectRecord, void *object) {
     extern char lbl_80338460;
     extern char sLengthKey, sDelayKey, sAmountKey, sBoundKey;
     extern float f32Zero, sHalfFloat, lbl_80562B0C;
     extern int readNumberedIntPairs(void);
     extern void Abend_Log(const char *, const char *);
-    char *messages = &lbl_80338460;
-    float a;
-    Dummy6320 *o = (Dummy6320 *)object;
+    char *logMessages = &lbl_80338460;
+    float lengthSeconds;
+    Dummy6320 *config = (Dummy6320 *)object;
     #define LOG ((void (*)(const char *, ...))Abend_Log)
-    if (o->getBool(&sLengthKey) == 0) { LOG(messages + 0x210); return 0; }
-    a = o->getFloat(&sLengthKey);
-    if (a < f32Zero) { LOG(messages + 0x254, a); return 0; }
+    if (config->getBool(&sLengthKey) == 0) { LOG(logMessages + 0x210); return 0; }
+    lengthSeconds = config->getFloat(&sLengthKey);
+    if (lengthSeconds < f32Zero) { LOG(logMessages + 0x254, lengthSeconds); return 0; }
     {
-        float threshold = f32Zero;
-        *(int *)((char *)out + 0xC) = (int)(lbl_80562B0C * a);
-        *(int *)((char *)out + 8) = (int)(lbl_80562B0C * o->getFloatArg(&sDelayKey, threshold));
+        float delayDefault = f32Zero;
+        *(int *)((char *)effectRecord + 0xC) = (int)(lbl_80562B0C * lengthSeconds);
+        *(int *)((char *)effectRecord + 8) = (int)(lbl_80562B0C * config->getFloatArg(&sDelayKey, delayDefault));
     }
-    if (o->getBool(&sAmountKey) == 0) { LOG(messages + 0x2A4); return 0; }
-    *(float *)((char *)out + 0x10) = o->getFloatArg(&sAmountKey, sHalfFloat);
-    if (*(float *)((char *)out + 0x10) < 0.0f) { LOG(messages + 0x2E8, *(float *)((char *)out + 0x10)); return 0; }
-    *(int *)((char *)out + 0x14) = 0;
-    if (o->getBool2(&sBoundKey)) *(int *)((char *)out + 0x14) = readNumberedIntPairs();
-    *(signed char *)((char *)out + 0x18) = o->getS8(messages + 0x338, 0);
-    *(int *)((char *)out + 4) = 1;
+    if (config->getBool(&sAmountKey) == 0) { LOG(logMessages + 0x2A4); return 0; }
+    *(float *)((char *)effectRecord + 0x10) = config->getFloatArg(&sAmountKey, sHalfFloat);
+    if (*(float *)((char *)effectRecord + 0x10) < 0.0f) { LOG(logMessages + 0x2E8, *(float *)((char *)effectRecord + 0x10)); return 0; }
+    *(int *)((char *)effectRecord + 0x14) = 0;
+    if (config->getBool2(&sBoundKey)) *(int *)((char *)effectRecord + 0x14) = readNumberedIntPairs();
+    *(signed char *)((char *)effectRecord + 0x18) = config->getS8(logMessages + 0x338, 0);
+    *(int *)((char *)effectRecord + 4) = 1;
     return 1;
 }
 #pragma pop
