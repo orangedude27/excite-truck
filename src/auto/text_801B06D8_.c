@@ -1,5 +1,5 @@
 #include <types.h>
-extern void fn_8018AF04(void *);
+extern void resetCarToDefaultAppearance(void *);
 extern char lbl_80335A94[];
 extern s32 gFrameCount;
 typedef s32 M2C_UNK;
@@ -300,7 +300,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
   }
   if (((*((s32 *) (((u8 *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x4000) == 0)
   {
-    fn_8018AF04(self->get20());
+    resetCarToDefaultAppearance(self->get20());
     self->d11();
   }
   *((s32 *) (((u8 *) self) + 0x64)) = 0;
@@ -577,7 +577,7 @@ u32 fn_801B0F48(u32 a, u32 b) {
         }
     }
     if (failed != 0) {
-        fn_8018AF04(result);
+        resetCarToDefaultAppearance(result);
         return;
     }
     request.marker = -1;

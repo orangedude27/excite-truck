@@ -960,7 +960,7 @@ extern "C" void fn_80194324(void *arg0) {
     }
 }
 #pragma cplusplus reset
-extern void fn_8018AF04(void *);
+extern void resetCarToDefaultAppearance(void *);
 extern void setDriverPendingAction(void *);
 extern unsigned int driverActionMode;
 extern float lbl_805621A4;
@@ -986,7 +986,7 @@ extern "C" void updateDriverActiveState(void *driver) {
             *(float *)((char *)driver + 0x1EC) = *(float *)((char *)driver + 0x26C);
         switch (driverActionMode) {
         case 2:
-            fn_8018AF04(*(void **)((char *)driver + 0x294));
+            resetCarToDefaultAppearance(*(void **)((char *)driver + 0x294));
             break;
         case 1:
             if ((*(int *)((char *)driver + 0x2D0) & 0x200) == 0)
@@ -3685,30 +3685,30 @@ int fn_80197FE4(void *arg0, void *arg1)
 #pragma push
 #pragma scheduling gekko
 void fn_8019813C(void *arg0, void *arg1, float arg2, float arg3) {
-    AIDriver *o = (AIDriver *)arg0;
-    int should_update = 1;
+    u8 should_update = 1;
     float event_time;
     float result;
     float weight;
     int index;
 
-    if (o->followActive != 0 && arg2 > o->unk124) {
+    if (*((u8 *)arg0 + 0x11C) != 0 && arg2 > *((float *)((char *)arg0 + 0x124))) {
         should_update = 0;
     }
     if (should_update == 0) {
         return;
     }
+    should_update = 1;
     event_time = *((float *)((char *)arg1 + 0x10));
     weight = *((volatile float *)((char *)arg1 + 4));
+    result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
     index = *((int *)((char *)arg1 + 0x18));
-    result = (o->speed + event_time) - *((volatile float *)&lbl_805621E4);
 
-    o->followActive = 1;
-    o->followDist = arg3;
-    o->unk124 = arg2;
-    o->followLateral = weight;
-    o->followTargetX = result;
-    o->followCarId = index;
+    *((u8 *)arg0 + 0x11C) = should_update;
+    *((float *)((char *)arg0 + 0x128)) = arg3;
+    *((float *)((char *)arg0 + 0x124)) = arg2;
+    *((float *)((char *)arg0 + 0x12C)) = weight;
+    *((float *)((char *)arg0 + 0x130)) = result;
+    *((int *)((char *)arg0 + 0x138)) = index;
 }
 #pragma pop
 extern float lbl_80562298, lbl_8056229C, lbl_805622A0, lbl_805622A4, lbl_8056227C, lbl_8056221C;

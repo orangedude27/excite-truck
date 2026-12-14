@@ -97,7 +97,7 @@ extern int isDeitySlotFinished(int);
 extern float gInvulnSoundTimers;
 extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
-extern void fn_8018AF04(void *);
+extern void resetCarToDefaultAppearance(void *);
 extern void fn_8017A57C(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801BDA74(int, void *, float);
@@ -2534,7 +2534,7 @@ extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, flo
             if (((Driver *)*(void **)((char *)arg0 + 0x270))->slot38() != 0) {
                 Abend_Log(lbl_803325E8, *(int *)((char *)arg0 + 0x1EC));
                 ((Driver *)*(void **)((char *)arg0 + 0x270))->slot34();
-                fn_8018AF04(arg0);
+                resetCarToDefaultAppearance(arg0);
             }
         }
     }
@@ -3109,7 +3109,7 @@ extern void fn_801BEB30(int, int *);
 #pragma opt_common_subs on
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_8018AF04(void *arg0) {
+extern "C" void resetCarToDefaultAppearance(void *arg0) {
     struct Wheel_AF04 {
         unsigned char pad0[0x3C];
         float f3C;

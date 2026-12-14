@@ -1521,7 +1521,7 @@ void fn_8017431C(int arg0, int arg1)
 {
   extern int fn_802B04D4(float *);
   extern float fn_801DCF48(void *, float, float);
-  extern void fn_8018AF04();
+  extern void resetCarToDefaultAppearance();
   extern void invalidateIndex(short *);
   extern void setupGroundCameraFrame(void *, void *, float *);
   extern void PSVECNormalize(float *, float *);
@@ -1551,7 +1551,7 @@ void fn_8017431C(int arg0, int arg1)
   if ((*((unsigned char *) ((arg0 + (arg1 * 0x1C)) + 0x90))) != 0)
   {
     obj = (char *) fn_8017960C(arg1);
-    fn_8018AF04();
+    resetCarToDefaultAppearance();
     cam.mark = -1;
     invalidateIndex(&cam.mark);
     cam.zero = 0;
