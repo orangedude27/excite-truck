@@ -49,7 +49,7 @@ extern struct {
     s32 value;
     s32 flags;
 } gFallbackFanCell;
-void* fn_802BE30C(void* object, s32 shouldDelete) {
+void* destroyTreeVolumeList(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
         if (object != 0) {
