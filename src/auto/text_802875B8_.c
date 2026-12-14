@@ -398,12 +398,20 @@ void startupGameSubsystems(void) {
     fn_802885C0();
 }
 
-/* Runs shutdown/cleanup steps for this subsystem; mode 1 only does a conditional part. */
+/* Draw the race-world geometry that sits between the race-subsystem reset and the model-batch
+ * submit: skid marks, chain-link fence, arena master, challenge sub-tasks and model-group
+ * instances. Mode 1 is the reduced pass, which only redraws skid marks in two-player mode. */
 void drawWorldGeometryPass(s32 mode) {
     if (mode == 1) {
-        if ((u8)gTwoPlayerMode != 0) drawSkidMarks();
+        if ((u8)gTwoPlayerMode != 0)
+            drawSkidMarks();
     } else {
-        drawSkidMarks(); drawChainLinkFence(); drawArenaMaster(); drawChallengeSubtasks(); updateModelGroupInstanceTransforms(); stuntCarEffectResetStub();
+        drawSkidMarks();
+        drawChainLinkFence();
+        drawArenaMaster();
+        drawChallengeSubtasks();
+        updateModelGroupInstanceTransforms();
+        stuntCarEffectResetStub();
     }
 }
 
