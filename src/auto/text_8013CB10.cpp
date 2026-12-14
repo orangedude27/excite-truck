@@ -4357,19 +4357,19 @@ extern "C" s32 createAnimList(s32);
 extern "C" void fn_80143DC8(void *);
 extern "C" void resetArtAnimState(void *);
 extern "C" char artAnimManagerTag[];
-extern "C" void createArtAnimManager(void *arg0) {
+/* Create the ArtAnim manager on `owner`: allocate an 8-byte handle tagged "ArtAnimManager", construct it with createAnimList(handle, 1), store it at +0x140, then initialize and reset the embedded ArtAnim state at +0x134. */ extern "C" void createArtAnimManager(void *owner) {
     /* Initialize the ArtAnim manager: allocate an 8-byte handle tagged "ArtAnimManager",
        construct it with createAnimList, store it at +0x140, then initialize and reset the
        embedded subobject at +0x134. */
-    void *check = operatorNew(8, artAnimManagerTag);
-    if (check != 0) {
-        check = (void *)((s32 (*)(void *, s32))createAnimList)(check, 1);
+    void *manager = operatorNew(8, artAnimManagerTag);
+    if (manager != 0) {
+        manager = (void *)((s32 (*)(void *, s32))createAnimList)(manager, 1);
     }
-    *(void **)((u8 *)arg0 + 0x140) = check;
+    *(void **)((u8 *)owner + 0x140) = manager;
 
-    volatile u8 *p = (volatile u8 *)arg0;
-    fn_80143DC8((void *)(p + 0x134));
-    resetArtAnimState((void *)(p + 0x134));
+    volatile u8 *stateBase = (volatile u8 *)owner;
+    fn_80143DC8((void *)(stateBase + 0x134));
+    resetArtAnimState((void *)(stateBase + 0x134));
 }
 
 extern "C" void resetAnimPlayer(int);
