@@ -234,7 +234,10 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
 }
 #pragma opt_propagation reset
 extern "C" void initUMat(void) {
-    /* Load the umat.val resource and ensure the global parameters singleton exists. */
+    /* UMat module entry point (counterpart of shutdownUMat): load the umat.val
+     * resource and the archive manager it pulls in, then make sure the
+     * "global_parameters" item exists, building the default one if the archive
+     * did not provide it. */
     int resourcePath;
     resourcePath = (int)s_umatValPath;
     ensureResourceLoaded((const char *)resourcePath);
