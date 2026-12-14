@@ -3473,9 +3473,10 @@ void formatRingSetStatusText(void *ringSet, void *buffer, s32 bufferSize) {
 
 #pragma cplusplus on
 extern "C" s32 isRingChallengeRoundEnded(void *object) {
-    /* Return true if the object is active (d7) and its state at +0xAC is 2. */
+    /* Returns nonzero if the ring-challenge object is active and its round state
+       at +0xAC (CrushRoundState8016B964) has ended (state == 2). */
     if (((TObj4C *)object)->d7() != 0) {
-        return *(s32 *)((u8 *)object + 0xAC) == 2;
+        return ((CrushRoundState8016B964 *)((u8 *)object + 0xAC))->state == 2;
     }
     return 0;
 }
