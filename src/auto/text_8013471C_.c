@@ -749,7 +749,7 @@ void fn_801351C4(void *driver, s32 truck) {
 extern void fn_8018ADBC(void *, f32);
 extern void fn_8018ADB4(void *, f32);
 extern void fn_8018ADA4(void *, f32);
-void fn_801351CC(void *arg0) {
+void parkBoundCar(void *arg0) {
     fn_8018ADBC(*(void **)((u8 *)arg0 + 8), 1.0f);
     fn_8018ADB4(*(void **)((u8 *)arg0 + 8), lbl_805612F4);
     fn_8018ADA4(*(void **)((u8 *)arg0 + 8), lbl_805612F4);
