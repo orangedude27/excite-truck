@@ -223,7 +223,7 @@ public:
     virtual void vf22();   // vtable 0x78
     virtual VfObj *vf23();   // vtable 0x60
 };
-// fn_800E9B28 variant: vf23 returns VfObj* (vtable 0x5C), vf12 takes a float (0x40).
+// forwardFloatToOwnedChild variant: vf23 returns VfObj* (vtable 0x5C), vf12 takes a float (0x40).
 class VfObjF {
 public:
     virtual ~VfObjF();
@@ -4874,7 +4874,7 @@ extern "C" void fn_800E9B20(void *sound, float value) {
     *(float *)((char *)sound + 0x94) = value;
 }
 
-extern "C" void fn_800E9B28(void *arg0, float arg1) {
+extern "C" void forwardFloatToOwnedChild(void *arg0, float arg1) {
     /* Get an owned object from the source and forward the float value to it. */
     VfObjF *owner = (VfObjF *)arg0;
     VfObjF *target = owner->vf22();
