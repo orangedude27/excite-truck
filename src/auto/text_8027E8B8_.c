@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055F660;
+extern void *sGlobalStateDtorRecord;
 extern s32 lbl_8055F668;
 extern s32 lbl_804B2FC0[];
 void fn_8000D838(void *);
@@ -17,7 +17,7 @@ void fn_8027E8B8(void) {
 #define stateWord  lbl_8055F668
     s32 v;
     s32 *p;
-    fn_8000D838(&lbl_8055F660);
+    fn_8000D838(&sGlobalStateDtorRecord);
     p = stateBlock + 1;
     stateBlock[0] = 0;
     v = 0x7B;
