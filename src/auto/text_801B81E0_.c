@@ -389,10 +389,10 @@ extern "C" int fn_801B851C(void *obj) {
     return ((ArenaMaster *)gArenaMaster)->d8(obj);
 }
 /* Return 1 if the global object accepts arg0 and isChallengeSubTaskClear reports clear. */
-extern "C" int isArenaSlotAvailable(int arg0) {
+/* Return 1 when the arena master accepts carIndex (vtable slot 0x24) and the challenge sub-task is clear (isChallengeSubTaskClear == 0). */ extern "C" int isArenaSlotAvailable(int carIndex) {
     extern int isChallengeSubTaskClear(void);
     int accepted = 0;
-    if (((Dummy_801B8570 *)gArenaMaster)->d9(arg0) != 0 && isChallengeSubTaskClear() == 0) accepted = 1;
+    if (((Dummy_801B8570 *)gArenaMaster)->d9(carIndex) != 0 && isChallengeSubTaskClear() == 0) accepted = 1;
     return accepted;
 }
 
