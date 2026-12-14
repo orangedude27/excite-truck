@@ -47,7 +47,7 @@ void zeroCarEntryValue(float *entry) {
 }
 
 #pragma scheduling invalid_target
-void fn_801D1250(float *arg0, int arg1) {
+void updateCarEngineSoundEntry(float *arg0, int arg1) {
     char *p = (char *)gCarTable[arg1];
     float f4 = *(float *)(p + 0x25d0);
     float f5 = *(float *)(p + 0x25f4);
@@ -100,20 +100,20 @@ void fn_801D139C(void) {
 
 extern int activeCarCount;
 extern char lbl_8055ABD0;
-void fn_801D1250(float*, int);
+void updateCarEngineSoundEntry(float*, int);
 void *operatorNewArray(int, void*);
 void* constructNewArray(void (*)(void*), int, int, int);
 void fn_801D14BC(void*);
 extern void *operatorNewArray();
 extern void *constructNewArray();
 #pragma inline_depth(0)
-/* Call fn_801D1250 for each 0x34-byte entry in the carEntryArray array
+/* Call updateCarEngineSoundEntry for each 0x34-byte entry in the carEntryArray array
  * (count activeCarCount). */
 void updateEngineSoundEntries(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < activeCarCount) {
-        fn_801D1250((float *)(carEntryArray + entryOffset), index);
+        updateCarEngineSoundEntry((float *)(carEntryArray + entryOffset), index);
         entryOffset += 0x34;
         index++;
     }
