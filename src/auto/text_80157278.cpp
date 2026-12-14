@@ -3937,7 +3937,7 @@ out:
     return i;
 }
 #pragma pop
-extern "C" void fn_8015D554(void *arg0) {
+extern "C" void copyBonusTrackerValue(void *arg0) {
     /* Query a value from slot v20, then apply it via slot v19 on the same object. */
     class Object {
     public:
