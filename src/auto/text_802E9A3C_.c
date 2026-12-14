@@ -490,7 +490,7 @@ int scanSongDirectory(void *dirPath, int maxDepth) {
 /* Rebuild the list of playable songs: empty the song table's count and, while an
  * SD card is in, scan the directory the game was pointed at (no recursion).  If
  * that holds no .mp3 at all, search the default music folder 8 levels deep. */
-void fn_802EA7E0(void) {
+void rebuildSongList(void) {
     #define songCount         lbl_8056007C /* songs in the table lbl_80508818 */
     #define sdCardPresent     lbl_80560061 /* set by the SD mount/attach callbacks */
     #define musicDirPath      lbl_8055D274 /* directory to look in first */
@@ -627,7 +627,7 @@ void fn_802EAB28(void) {
     extern void OSSleepTicks(unsigned long long);
     extern void OSLockMutex(void *);
     extern void OSUnlockMutex(void *);
-    extern void fn_802EA7E0(void);
+    extern void rebuildSongList(void);
     extern int KERNEL_GetTimeMs(void);
     extern void fn_802E9BCC(void *);
     extern void *mp3ErrorName(long);
@@ -684,7 +684,7 @@ void fn_802EAB28(void) {
         if (taken != 0) {
             if (lbl_80560098 != 0) { fn_800C3D9C(lbl_80560098); lbl_80560098 = zero; }
             if (curNode != 0) { fn_802E9BCC(curNode); curNode = 0; }
-            fn_802EA7E0();
+            rebuildSongList();
             lbl_80560070++;
             lbl_805600C9 = zero;
         }
