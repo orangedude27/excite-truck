@@ -2748,11 +2748,11 @@ typedef struct DvdStream {
 
 #pragma scheduling on
 #pragma dont_inline on
-void dvdStreamCancel(void *dvdStream) {
+/* Abort the stream's in-flight DVD read: flag the read callback to drop the result, DVDCancel the transfer, wait out the drive's BUSY/WAITING states, then clear the cancelling and reading flags. */ void dvdStreamCancel(void *streamPtr) {
     /* DvdStream_Cancel: abort a stream's in-flight DVD read.  Flag the read callback to
        ignore the result, DVDCancel the transfer, wait out the BUSY/WAITING drive states,
        then clear the cancelling and reading flags. */
-    DvdStream *stream = (DvdStream *)dvdStream;
+    DvdStream *stream = (DvdStream *)streamPtr;
     s32 driveState;
     *(volatile s32 *)&stream->cancelling = 1;
     DVDCancel((DVDCommandBlock *)&stream->fileInfo);
