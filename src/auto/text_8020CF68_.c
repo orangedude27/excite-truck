@@ -209,22 +209,14 @@ void fn_8020D0CC(int arg0) {
  * volume handle, set it to full volume, clear menu callbacks, and load the
  * "vollyt.val" layout object. */
 void fn_8020D178(void) {
-    #define s_volMenuHandle sVolMenuHandle
-    #define s_volMenuCallback sVolMenuCallback
-    #define s_volMenuDrawCallback sVolMenuDrawCallback
-    #define s_volMenuLayout sVolMenuLayout
     #define VOLUME_FULL lbl_8056331C
 
-    s_volMenuHandle = (int)allocMixerVolumeHandle(lbl_8033C6B0);
-    setSoundGroupVolume(s_volMenuHandle, VOLUME_FULL);
-    s_volMenuCallback = 0;
-    s_volMenuDrawCallback = 0;
-    s_volMenuLayout = (int)createSaveObject(lbl_8033C6BC);
+    sVolMenuHandle = (int)allocMixerVolumeHandle(lbl_8033C6B0);
+    setSoundGroupVolume(sVolMenuHandle, VOLUME_FULL);
+    sVolMenuCallback = 0;
+    sVolMenuDrawCallback = 0;
+    sVolMenuLayout = (int)createSaveObject(lbl_8033C6BC);
 
-    #undef s_volMenuHandle
-    #undef s_volMenuCallback
-    #undef s_volMenuDrawCallback
-    #undef s_volMenuLayout
     #undef VOLUME_FULL
 }
 
