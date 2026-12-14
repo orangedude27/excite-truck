@@ -733,7 +733,7 @@ check:
     return 0;
 }
 #pragma peephole on
-int fn_80133F3C(int arg0) {
+int removeOptionEntry(int arg0) {
     int i = 0;
     int *p;
     int offset;
@@ -829,7 +829,7 @@ extern const char lbl_8032BAE8[];
 extern const char strRemovingNonExistentCallback[];
 extern const char strCallbackMismatch[];
 extern const char strTooManyCallbacks[];
-extern int fn_80133F3C(int);
+extern int removeOptionEntry(int);
 extern void *memmove(void *, const void *, unsigned int);
 /* Callback invoked when an option identity is cleared; logs the cleared value and
  * removes the matching entry from the options table. */
@@ -837,7 +837,7 @@ void identClearedCallback(int optionValue, int event) {
     switch (event) {
     case 0:
         Abend_Log(lbl_8032BAE8, optionValue);
-        fn_80133F3C(optionValue + 0xC);
+        removeOptionEntry(optionValue + 0xC);
         break;
     default:
         break;
