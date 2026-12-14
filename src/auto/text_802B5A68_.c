@@ -1106,7 +1106,7 @@ s32 getDebugViewScale(void) {
 s32 getDebugViewScale(void);
 #pragma push
 #pragma scheduling on
-s16 fn_802B6E7C(s32 base, s32 index, u32 count) {
+s16 cellIndexToDebugCoord(s32 base, s32 index, u32 count) {
     /* Compute a 16-bit position: offset `base` by (index - count/2) scaled by getDebugViewScale(). */
     return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
 }
@@ -1170,11 +1170,11 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
     if (gDebugViewMode == 5)
     {
       f32 temp = lbl_80564C58 * ((f32) fn_802B6ED8(yBase, 0, height));
-      f32 raw = (f32) fn_802B6E7C(xBase, 0, width);
+      f32 raw = (f32) cellIndexToDebugCoord(xBase, 0, width);
       sp[2] = lbl_80564C58 * raw;
       sp[3] = temp;
       temp = lbl_80564C58 * ((f32) fn_802B6ED8(yBase, height - 1, height));
-      raw = (f32) fn_802B6E7C(xBase, width - 1, width);
+      raw = (f32) cellIndexToDebugCoord(xBase, width - 1, width);
       sp[1] = temp;
       sp[0] = lbl_80564C58 * raw;
       fn_80204048(&sp[2], &sp[0], raw);
@@ -1183,8 +1183,8 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
     {
       for (column = 0; column < height; column++)
       {
-        s16 xCoord = fn_802B6E7C(xBase, row, width);
-        s16 yCoord = fn_802B6E7C(yBase, column, height);
+        s16 xCoord = cellIndexToDebugCoord(xBase, row, width);
+        s16 yCoord = cellIndexToDebugCoord(yBase, column, height);
         if (fn_802B6E00(xCoord, yCoord) == 0)
         {
           u32 remX;
