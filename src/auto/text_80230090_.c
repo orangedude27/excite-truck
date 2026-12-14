@@ -528,18 +528,16 @@ float computeWrappedMirroredPhase(float time, float period) {
 float computeMirroredPhase(float currentTime, float period) {
 #define kMinPeriod lbl_80563660
 #define kHalf lbl_8056365C
-#define sTimeBase lbl_8055F030
 #define computeWrappedPhase computeWrappedMirroredPhase
     float phase;
 
     period = (period > kMinPeriod) ? period : kMinPeriod;
-    phase = (currentTime - sTimeBase) / period;
+    phase = (currentTime - lbl_8055F030) / period;
     if (phase < kHalf) {
         return phase;
     }
     return computeWrappedPhase(currentTime, period);
 #undef computeWrappedPhase
-#undef sTimeBase
 #undef kHalf
 #undef kMinPeriod
 }
