@@ -2,18 +2,18 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_80128668(void *);
-void *cleanupGlobalObject(void *object, int shouldDelete) {
+/* Clear the object's three header words, then free it when deleteFlag > 0 (deleting-destructor helper); returns the object pointer. */ void *cleanupGlobalObject(void *obj, int deleteFlag) {
     /* Clears a 3-word object and optionally deletes it. */
-    if (object != 0) {
-        if (object != 0) {
-            *(int *)object = 0;
-            *((int *)object + 1) = 0;
-            *((int *)object + 2) = 0;
+    if (obj != 0) {
+        if (obj != 0) {
+            *(int *)obj = 0;
+            *((int *)obj + 1) = 0;
+            *((int *)obj + 2) = 0;
         }
-        if (shouldDelete > 0)
-            fn_80128668(object);
+        if (deleteFlag > 0)
+            fn_80128668(obj);
     }
-    return object;
+    return obj;
 }
 
 /* No-op reset hook called from resetTruckFromSetup with the object and its +0x1EC
