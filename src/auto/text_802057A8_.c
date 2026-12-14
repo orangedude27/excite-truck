@@ -382,7 +382,7 @@ void releaseCarTextureCache(void) {
 }
 
 #pragma dont_inline reset
-void drawSplitScreenOverlay(void) {
+/* Draw the multiplayer split-screen overlay for one frame (with the view range disabled): marker pass, then the divider, UI text and per-racer progress bars when any racer is active. */ void drawSplitScreenOverlay(void) {
     /* Draw the two-player split-screen chrome: temporarily disable view-range culling, draw the
        center shading bands, and - while at least one racer is still in the race - the divider and
        the start/finish texts, then the per-racer progress markers, and restore the view ranges. */
