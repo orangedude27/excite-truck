@@ -285,7 +285,7 @@ extern char *strchr(char *, int);
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
-void drawRaceHudMessage(void) {
+/* Draws the race-HUD text box: fades its title color in over the first 0.25s and out near the end of the display window, copies up to 0x40 bytes of the message, then draws it line by line (split on '^') downward from y=100. */ void drawRaceHudMessage(void) {
     float width, right, x, t, edge, dy, y;
     float limit = sCurrentGameTime;
     char c;
