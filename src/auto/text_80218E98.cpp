@@ -689,7 +689,7 @@ extern "C" void restoreCanvasClipRect(void *drawObj, void *savedRect) {
 }
 
 #pragma dont_inline on
-extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
+/* Construct a UI widget base: install the widget vtable, initialize bounds/scales via initUiWidgetFields, cache the current item index at +0x23C and clear +0x240. */ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
     /* Construct a UI/widget object: install its vtable, initialize base fields, cache a shared object, and clear its state. */
     *(void **)object = sUiWidgetVtable;
     initUiWidgetFields(object, left, top, right, bottom, flags);
@@ -6439,8 +6439,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   var_r21 = 0;
   goto loop3_test;
   loop3_body:
-  temp_r3 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0);
-  temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)temp_r3, oneScalar);
+  temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)(temp_r3 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0)), oneScalar);
   var_r21++;
   loop3_test:
   if (var_r21 < temp_r31) goto loop3_body;
@@ -6453,16 +6452,15 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)( &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4), *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
   temp_r29 = (void *)getCurrentUIContext();
   temp_r28 = uiContextNewFromTransform(*(f32 *)((u8 *)temp_r29 + 0x30));
-  var_r22 = &stack.sp14;
-  var_r23 = &stack.sp2C;
   var_f28_2 = zeroScalar;
+  var_r23 = &stack.sp2C;
+  var_r22 = &stack.sp14;
   var_r30 = 0;
   var_r21 = 0;
   goto outer_test;
   outer_body:
-  temp_r3 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
-  temp_r27 = temp_r3;
-  temp_r24 = (char *)temp_r3;
+  temp_r27 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
+  temp_r24 = (char *)temp_r27;
   var_r26 = 0;
   goto inner_test;
   inner_body:
@@ -6497,7 +6495,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   *(volatile u32 *)&stack.sp34 = var_r21;
   *(volatile f32 *)&stack.sp2C = stack.sp10;
   *(volatile f32 *)&stack.sp30 = stack.spC;
-  if (var_r22 == var_r23)
+  if (var_r23 == var_r22)
   {
     f32 x = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
     f32 y = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
@@ -6524,11 +6522,12 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
   mat33Mul(temp_r28, &sp38, temp_r28);
   pushUIContext(temp_r28);
-  drawTextLine(stack.sp8, *(s32 *)((u8 *)temp_r25 + 0x248), *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
+  callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
+  drawTextLine(stack.sp8, callWidth, *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
   popUIContext();
   var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)stack.sp8, oneScalar);
-  temp_r24++;
   var_r26++;
+  temp_r24++;
   inner_test:
   if (var_r26 < strlen((char *)temp_r27)) goto inner_body;
   var_f28_2 += temp_f30;
@@ -6539,9 +6538,7 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma use_lmw_stmw off
-#pragma ppc_psq_save off
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     register s32 offset;
     register u8 *row;
@@ -6562,8 +6559,8 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     constructUiWidgetBase(obj, arg1, arg2, 0, 0, 0);
     count = *(s32 *)(input + 8);
     *(void **)obj = sTextWidgetVtable;
-    *(s32 *)(obj + 0x2CC) = data;
     *(s32 *)(obj + 0x2C8) = count;
+    *(s32 *)(obj + 0x2CC) = data;
     texture = ((s32 (*)(const char *, const char *))loadFontTexture)(
         (const char *)lbl_8033DA84, sTextWidgetVtable);
     scale = lbl_8056352C;
@@ -6579,7 +6576,7 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     i = 0;
 
 loop:
-    *(u8 *)(obj + i + 0x2D0) = zero;
+    *(u8 *)((obj + 0x2D0) + (i)) = zero;
     if (i >= *(s32 *)(obj + 0x2C8)) goto empty;
     scratch = 0;
     data = ((s32 (*)(void *, s32, s32 *))stringListGetEntry)(input, i, &scratch);
@@ -6613,7 +6610,6 @@ next:
     ((void (*)(void *))notifySelectionChanged)(obj);
     return obj;
 }
-
 /* Deleting destructor of the gText text widget built by fn_802230A4: releases
  * the "uifnt.gtx" font block the widget holds at +0x3FC, runs the widget base
  * destructor and frees the object when called through delete. */
