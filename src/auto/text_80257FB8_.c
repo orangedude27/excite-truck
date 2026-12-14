@@ -95,7 +95,7 @@ extern int getCurrentIdentSlot(void);
 extern int startTutorialChallenge(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern int lbl_8055F368;
-extern MenuHeader lbl_80498E68;
+extern MenuHeader gChallengeMenuHeader;
 extern MenuHeader lbl_802FA610;
 extern int lbl_8055B860, lbl_8055BAB8, lbl_8055BAC0;
 extern int lbl_8055C238, lbl_8055C240, lbl_8055C248, lbl_8055C250;
@@ -160,7 +160,7 @@ void fn_8025812C(void) {
     args.entries[6].flags = 2;
     args.entries[6].id = 0;
 
-    ftr = lbl_80498E68;
+    ftr = gChallengeMenuHeader;
     hdr = lbl_802FA610;
     args.footer = ftr;
     args.header = hdr;
