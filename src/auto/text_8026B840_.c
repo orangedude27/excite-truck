@@ -91,7 +91,7 @@ void fn_8026B840(void) {}
 
 #pragma dont_inline on
 /* Shapes an input value around 0 using a deadzone/linear ramp: positive side ramps from (f-deadzone)/0.8 clamped below 0, negative side ramps from (deadzone+f)/1.2 clamped above 0. */
-f32 applyStickDeadzone(f32 input) {
+/* Shapes a stick axis around zero: positive side ramps (input-0.2)/0.8, negative side ramps (0.2+input)/1.2, each clamped at 0. */ f32 applyStickDeadzone(f32 input) {
  f32 result = lbl_80563D78;
  if (input > result) {
   f32 ramp = (input - lbl_80563D7C) / lbl_80563D80;
