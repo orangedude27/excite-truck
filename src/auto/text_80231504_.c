@@ -1908,6 +1908,8 @@ static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 h
 #pragma pop
 #pragma push
 #pragma inline_depth(8)
+#pragma inline_max_size(2000)
+#pragma auto_inline on
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_802346C8(void)
