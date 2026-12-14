@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern unsigned char sBodyPartShutdownRecord;
 extern unsigned char gBodyPartDefs[];
 extern float lbl_80562058, lbl_8056205C, lbl_80562060, lbl_80562064;
-void fn_8018FACC(void) {
+void initBodyPartJoints(void) {
     /* Initialize state sBodyPartShutdownRecord and set four angle limits in table gBodyPartDefs
        (offsets 0x0C/0x4C/0x210/0x250: -40deg, +40deg, +70deg, -70deg in radians). */
     fn_8000D838(&sBodyPartShutdownRecord);
@@ -16,5 +16,5 @@ void fn_8018FACC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8018FACC_0)(void) = fn_8018FACC;
+__declspec(section ".ctors") void (* const _ctor_fn_8018FACC_0)(void) = initBodyPartJoints;
 #pragma force_active reset
