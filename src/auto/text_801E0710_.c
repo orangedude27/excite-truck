@@ -467,16 +467,14 @@ int fn_801E0ED4(int minValue, int value) {
 }
 
 #pragma scheduling on
+/* Return the 2D distance between two boost-area quad points (sqrt of dx^2 + dy^2). */
 float getVec2Distance(const void *pointA, const void *pointB) {
-    /* Return the 2D distance between two boost-area quad points (sqrt of dx^2 + dy^2). */
-#define Sqrt mslSqrt
     const Vec2_801E0890 *a = (const Vec2_801E0890 *)pointA;
     const Vec2_801E0890 *b = (const Vec2_801E0890 *)pointB;
     Vec2_801E0890 d;
     d.y = a->y - b->y;
     d.x = a->x - b->x;
-    return (float)((double (*)(double))Sqrt)(d.x * d.x + d.y * d.y);
-#undef Sqrt
+    return (float)((double (*)(double))mslSqrt)(d.x * d.x + d.y * d.y);
 }
 #pragma scheduling on
 /* Allocates a small block from the "arenabnd" arena sized for `count` 8-byte
