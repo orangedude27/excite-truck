@@ -201,15 +201,11 @@ void fn_8020D0CC(int arg0) {
  * volume handle, set it to full volume, clear menu callbacks, and load the
  * "vollyt.val" layout object. */
 void initVolumeOptionsMenu(void) {
-    #define VOLUME_FULL lbl_8056331C
-
     sVolMenuHandle = (int)allocMixerVolumeHandle(sVolumeDashMixerName);
-    setSoundGroupVolume(sVolMenuHandle, VOLUME_FULL);
+    setSoundGroupVolume(sVolMenuHandle, lbl_8056331C); /* full volume (1.0f) */
     sVolMenuCallback = 0;
     sVolMenuDrawCallback = 0;
     sVolMenuLayout = (int)createSaveObject(sVolLyoutSaveName);
-
-    #undef VOLUME_FULL
 }
 
 #pragma cplusplus on
