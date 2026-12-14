@@ -1056,7 +1056,7 @@ void fn_8027045C(void) {
 }
 
 /* Reset the 16-float cameraPitchCurveTable array (4 entries x 4 floats) to zero (lbl_80563E78). */
-void fn_80270484(void) {
+void zeroCameraPitchCurveTable(void) {
     f32 zero = lbl_80563E78;
     f32 *p = cameraPitchCurveTable - 1;
     *++p = zero;

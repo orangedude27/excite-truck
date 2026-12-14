@@ -1018,7 +1018,7 @@ void Camera_ResetSlots(void) {
     extern void invalidateIndex(int *);
     extern void setSoundGroupVolume(int, float);
     extern void fn_80268B94(int);
-    extern void fn_80270484(void);
+    extern void zeroCameraPitchCurveTable(void);
     PhysCam *cam;
     volatile float matrix[12];
     int slot;
@@ -1090,7 +1090,7 @@ void Camera_ResetSlots(void) {
     setSoundGroupVolume(lbl_8055F494, lbl_80563C2C);
     NoisePoints_Randomize();
     fn_80268B94(0);
-    fn_80270484();
+    zeroCameraPitchCurveTable();
     zero = lbl_80563C20;
     {
         float *out = lbl_80499980;
