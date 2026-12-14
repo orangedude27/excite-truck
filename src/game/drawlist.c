@@ -215,29 +215,30 @@ void* fn_802C83C4(void) {
 }
 
 void fn_802C83CC(void) {
+#pragma push
+#pragma scheduling 603
     int ten = 10;
-    float temp_f1 = (float)ten;
     float *dst = (float *)lbl_804C1410;
-    *dst++ = lbl_80564EF8;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564EF8;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564EF8;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564F00;
-    *dst++ = lbl_80564F00;
+    *dst++ = 1.0f;
+    *dst++ = 0.0f;
+    *dst++ = 0.0f;
+    *dst++ = 0.0f;
+    *dst++ = 1.0f;
+    *dst++ = 0.0f;
+    *dst++ = 0.0f;
+    *dst++ = 0.0f;
+    *dst++ = 1.0f;
+    *dst++ = 0.0f;
+    *dst++ = 0.0f;
+    *dst++ = 0.0f;
     lbl_8055FC5C = 0;
     lbl_8055FC60 = 0;
     lbl_8055FC64 = (void *)ten;
     lbl_8055FC68 = (void *)ten;
-    lbl_8055FC6C = temp_f1 / (float)ten;
-    fn_802C5F48(temp_f1, ten, (float *)lbl_804C1410, lbl_80564F00, lbl_80564EF8);
+    lbl_8055FC6C = (float)ten / (float)ten;
+    fn_802C5F48();
     lbl_8055FC34 = 0;
-    setCameraProjection(lbl_80564EF8, lbl_80564F04, lbl_80564F08);
+    setCameraProjection(1.0f, 100.0f, lbl_80564F08);
     lbl_8055FC70 = 0;
     gxSetFogColor(0xC9, 0xC9, 0xEB);
     ((void (*)(void))fn_802C7758)();
