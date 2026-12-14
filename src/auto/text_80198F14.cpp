@@ -119,7 +119,7 @@ extern "C" void fn_8019AC44(void*, void*, void*, f32);
 inline void fn_8019AC44_compat(f32* a, f32* b, f32 c) {}
 static inline void fn_8019AC44_3(f32* a, f32* b, f32 c) {}
 extern char lbl_803339B8[];
-extern void fn_8019F03C();
+extern void resetShapeContactCache();
 extern "C" s32 intersectRaySphere(s32, s32, s32, s32, void*, void*, f32);
 extern "C" f64 mslSqrt(f32);
 extern "C" void initBaseShape(void*, s32, s32);
@@ -2807,7 +2807,7 @@ extern "C" void transformInputToWorld(void* effect) {
 }
 
 #define gZeroFloat s_floatZero /* 0.0f, shared constant in .sdata2 */
-extern "C" void fn_8019F03C(void* sphereShape) {
+extern "C" void resetShapeContactCache(void* sphereShape) {
     /* Reset a collision shape's cached runtime state: zero the two stored
        contact vectors at +0x34..+0x48 and clear the active flag at +0x4C. */
     f32 zero = gZeroFloat;
@@ -3115,7 +3115,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
     /* Reset object fields by reinitializing its base state and zeroing the float block at +0x64..+0xC0. */
     f32 zero;
 
-    fn_8019F03C(shape);
+    resetShapeContactCache(shape);
     zero = s_floatZero;
     *(f32 *)((u8 *)shape + 0x64) = zero;
     *(f32 *)((u8 *)shape + 0x68) = zero;
@@ -3304,10 +3304,10 @@ extern "C" void fn_8019FF88(void* owner) {
 }
 
 extern "C" void resetShapeToBaseOffset(void* shape) {
-    /* Reset runtime state (fn_8019F03C clears +0x34..+0x4C) then copy the base
+    /* Reset runtime state (resetShapeContactCache clears +0x34..+0x4C) then copy the base
        offset at +0x54..+0x5C into the current offset at +0x28..+0x30 and clear
        the active flag at +0x78. */
-    fn_8019F03C();
+    resetShapeContactCache();
     *(f32*)((u8*)shape + 0x28) = *(f32*)((u8*)shape + 0x54);
     *(f32*)((u8*)shape + 0x2C) = *(f32*)((u8*)shape + 0x58);
     *(f32*)((u8*)shape + 0x30) = *(f32*)((u8*)shape + 0x5C);
