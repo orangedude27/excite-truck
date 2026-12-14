@@ -748,7 +748,7 @@ check:
     mistItemCount = 0;
 }
 
-void scatterAllMistItems(void) {
+/* Scatter the particles of every registered mist item. */ void scatterAllMistItems(void) {
     /* Call scatterWeatherParticles for each registered object handle in mistItemTable (count mistItemCount). */
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
