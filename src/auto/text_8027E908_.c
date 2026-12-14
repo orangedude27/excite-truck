@@ -371,7 +371,7 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
 #pragma scheduling invalid_target
 }
 /* Set the one-shot career level-up flag when `selection` is 2, then refresh
- * the menu; the flag drives fn_8027EE88's unlock sound. */
+ * the menu; the flag drives playCareerLevelUpSound's unlock sound. */
 void fn_8027EE74(int selection) {
     extern unsigned char selectionMode2Flag;
     extern int fn_80236914(void);
@@ -404,7 +404,7 @@ extern "C" unsigned char selectionMode2Flag, lbl_8055F685;
 extern "C" const char lbl_80348078[];
 extern "C" void *fn_8027ED70(void);
 /* One-shot trigger to play the career level-up unlock sound. */
-extern "C" int fn_8027EE88(void) {
+extern "C" int playCareerLevelUpSound(void) {
     if (lbl_8055F685 == 0 && selectionMode2Flag != 0) {
         lbl_8055F685 = 1;
         CareerObj_8027EE88 *careerObj = (CareerObj_8027EE88 *)fn_8027ED70();
