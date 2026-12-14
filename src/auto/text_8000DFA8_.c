@@ -2237,16 +2237,16 @@ extern "C" void shutdownDashSoundPlayer(void) {
 #pragma cplusplus reset
 /* Activates the current entry in gDashSoundPlayerBlock's primary slot table, sets its active/state flags, and advances/wraps the table index. */
 void activateDashSoundSlot(void) {
-    u8 *object;
-    s32 *state;
-    state = (s32 *)gDashSoundPlayerBlock;
-    object = *(u8 **)((u8 *)state + state[0] * 4 + 4);
-    if (object == 0) return;
-    object[0x49] = 1;
-    object[0x4B] = 0;
-    object[0x4A] = 0;
-    if (++state[0] < 3) return;
-    state[0] = 0;
+    u8 *dashSoundPlayer;
+    s32 *playerBlock;
+    playerBlock = (s32 *)gDashSoundPlayerBlock;
+    dashSoundPlayer = *(u8 **)((u8 *)playerBlock + playerBlock[0] * 4 + 4);
+    if (dashSoundPlayer == 0) return;
+    dashSoundPlayer[0x49] = 1;
+    dashSoundPlayer[0x4B] = 0;
+    dashSoundPlayer[0x4A] = 0;
+    if (++playerBlock[0] < 3) return;
+    playerBlock[0] = 0;
 }
 
 /* Activate the next queued object in slot group 2 of the state at gDashSoundPlayerBlock: set its flags (0x49=1, 0x4B=0, 0x4A=0) and advance the index, wrapping at 3. */
