@@ -1120,6 +1120,8 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   }
 }
 #pragma scheduling on
+#pragma push
+#pragma dont_inline off
 static inline u32 gxCanvasBlendPixel32(u32 src, u32 dst) {
     u32 alpha = src >> 24;
     if (alpha == 0) {
@@ -1131,14 +1133,18 @@ static inline u32 gxCanvasBlendPixel32(u32 src, u32 dst) {
     {
         s32 inv = 0xFF - alpha;
         s32 r = (u8)((inv * (u8)(dst >> 16) + alpha * (u8)(src >> 16)) >> 8);
-        s32 g = (u8)((inv * (u8)(dst >> 8) + alpha * (u8)(src >> 8)) >> 8);
-        s32 b = (u8)((inv * (u8)dst + alpha * (u8)src) >> 8);
+        s32 g, b;
+        u32 rg;
         r += r >> 7;
+        g = (u8)((inv * (u8)(dst >> 8) + alpha * (u8)(src >> 8)) >> 8);
         g += g >> 7;
+        b = (u8)((inv * (u8)dst + alpha * (u8)src) >> 8);
         b += b >> 7;
-        return ((dst & 0xFF000000) | (b & 0xFF)) | (((r & 0xFF) << 16) | ((g & 0xFF) << 8));
+        rg = ((r & 0xFF) << 16) | ((g & 0xFF) << 8);
+        return ((dst & 0xFF000000) | (b & 0xFF)) | rg;
     }
 }
+#pragma pop
 void fn_802C4610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
   s32 sp1C;
