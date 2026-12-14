@@ -781,7 +781,7 @@ void fn_8016C55C(void *arg0, void * __restrict arg1) {
 /* Initializes a 16-byte-entry array container: allocates storage for entryCount
  * entries, sets the buffer/capacity pointers and count, clears the size, and
  * returns the container. */
-void *initRingSetEntryArray(void *container, int entryCount, int allocTag) {
+/* Allocates and sets up a ring-set entry array container holding entryCount 16-byte entries. */ void *initRingSetEntryArray(void *container, int entryCount, int allocTag) {
     int buffer = operatorNewArray(entryCount * 16, allocTag);
     ((int *)container)[0] = buffer;
     ((int *)container)[3] = buffer;
