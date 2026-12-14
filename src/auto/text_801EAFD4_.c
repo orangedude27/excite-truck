@@ -530,7 +530,7 @@ void destroyCachedSubsystems(void) {
 
 #pragma cplusplus on
 /* Calls vtable slot 4 on each of the 24 cached subsystem entry objects. */
-extern "C" void fn_801EB90C(void) {
+extern "C" void initCachedSubsystems(void) {
     class Entry {
     public:
         virtual void u0();
@@ -611,7 +611,7 @@ extern "C" void fn_801EB9A4(s32 *arg0) {
         fn_802CDDC8((void *)gEBContext[2], gEBContext[2]);
     }
     fn_801EB6A8(*gEBContext);
-    ((void (*)(void))fn_801EB90C)();
+    ((void (*)(void))initCachedSubsystems)();
     goto common;
 
 bad_resource:
