@@ -365,14 +365,14 @@ void setupRaceEntryState(void* track, s32 entryData) {
     fn_802103B8(track);
 }
 #pragma pop
-void unloadTrackResources(void *object) {
+void unloadTrackResources(void *track) {
     /* Unload the overlays resource and tear down the object's state. */
 #define sOverlaysResource sOverlaysResName
 
     releaseResourceSet(&sOverlaysResource);
-    releaseTrackCarEffectSets(object);
-    fn_8000AAE0(object);
-    teardownTrackResources(object);
+    releaseTrackCarEffectSets(track);
+    fn_8000AAE0(track);
+    teardownTrackResources(track);
 
 #undef sOverlaysResource
 }
