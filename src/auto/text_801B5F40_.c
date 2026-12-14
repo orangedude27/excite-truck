@@ -92,7 +92,7 @@ void NWC24Data_Init_801B6098(s32 *data) {
 }
 
 /* Free the phob (physics object) pools: the big-phob list and the node/cell-grid buffers. */
-void fn_801B60A8(void) {
+void freePhobPools(void) {
     fn_80128668(bigPhobList);
     if (phobNodePool != 0) freeNewArrayBlock(phobNodePool - 0x10);
     if (phobGridLists != 0) freeNewArrayBlock(phobGridLists - 0x10);
