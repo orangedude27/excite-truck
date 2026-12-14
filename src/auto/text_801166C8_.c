@@ -749,16 +749,16 @@ s32 fn_80117598(s32 node, s32 tickCount) {
  * any are open (mgr+0x2E8 entry count), then records the tick count at mgr+0x33C.
  * The offset/mgr temporaries reproduce the compiler's addi/subf/subf idiom for
  * the base recovery; folding them into one subtraction would not match. */
-void binkTickRefill(s32 node, s32 tickCount) {
+/* Tick-listener finish callback for the Bink manager: refills active streams when open, then stores the tick count at mgr+0x33C. */ void binkTickRefill(s32 tickNode, s32 ticks) {
     register s32 offset;
     register s32 mgr;
-    offset = node + 0x340;
-    offset -= node;
-    mgr = node - offset;
+    offset = tickNode + 0x340;
+    offset -= tickNode;
+    mgr = tickNode - offset;
     if (*(s32 *)(mgr + 0x2E8) != 0) {
         BinkMgr_RefillStreams((void *)mgr);
     }
-    *(s32 *)(mgr + 0x33C) = tickCount;
+    *(s32 *)(mgr + 0x33C) = ticks;
 }
 
 /* Compute render/texture buffer layout parameters (sizes, strides, and flags) from
