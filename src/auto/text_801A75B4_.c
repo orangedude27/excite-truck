@@ -561,15 +561,17 @@ void findInputBindingByName(void *, const char *);
 /* Look up the input binding named by bindingName and store it in the given
  * config slot (groupId, valueId). */
 void saveControlBindingByName(int valueId, const char *bindingName, int groupId) {
+    /* Look up the input binding whose display name is bindingName, then store
+       the resolved key spec into the options entry (groupId, valueId). */
     struct {
-        int type;
-        int field4;
-        char field8[4];
-        char fieldC;
+        int type;    /* binding type, cleared to 0 when no entry matches */
+        int unk4;    /* zeroed; findInputBinding never compares it */
+        int value;   /* bound key code */
+        char unk12;  /* trailing byte kept zeroed */
     } binding;
 
-    binding.field4 = 0;
-    binding.fieldC = 0;
+    binding.unk4 = 0;
+    binding.unk12 = 0;
     findInputBindingByName(&binding, bindingName);
     saveControlBindingOption((const char *)&binding, valueId, groupId);
 }
