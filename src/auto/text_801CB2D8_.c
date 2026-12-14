@@ -147,7 +147,7 @@ done:
 }
 
 /* If not blocked and in the active mode, triggers the per-player handler clearRacerFlag for this index. */
-void fn_801CB3AC(int playerIndex) {
+void clearRacerFlagIfAllowed(int playerIndex) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:

@@ -1572,7 +1572,7 @@ extern char sDeityGreenFlagMsg[];
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)sDeitySlotCount; entryOffset += 0x80, entryIndex++) {
                 slot = (u8 *)sDeitySlotTable + entryOffset;
                 fn_8018B0D0(*(s32 *)((u8 *)slot + 0x5C), 2);
-                fn_801CB3AC(*(s32 *)((u8 *)slot + 0x60));
+                clearRacerFlagIfAllowed(*(s32 *)((u8 *)slot + 0x60));
             }
         }
         if (sRaceActiveFlag == 1 && isTipsOverlayShown() != 0) {
