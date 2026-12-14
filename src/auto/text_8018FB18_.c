@@ -1572,19 +1572,24 @@ extern "C" void fn_801914F8(void *wrapper) {
     sub->f8();
 }
 
-/* Forward virtual f7 to the sub-object at +4, then set the 3-bit field at the
- * top of state[7] (state buffer at +8) to index+1. */
-extern "C" void setReplayCarType(void *wrapper, int index) {
-    class VTable {
+/* Replay-driver hook: apply the car type to the live driver interface held at
+ * +4, then tag the replay frame at +8 with it (3-bit field, stored as
+ * carType + 1 so that 0 means "no car type"). */
+extern "C" void setReplayCarType(void *self, int carType) {
+    class DriverInterface {
     public:
-        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-        virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+        virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
+        virtual void i4(); virtual void i5(); virtual void i6();
+        virtual void setCarType(int carType);
     };
-    VTable *sub = *(VTable **)((char *)wrapper + 4);
-    sub->f7();
-    struct Bits { unsigned char a : 3; unsigned char b : 5; };
-    unsigned char *state = *(unsigned char **)((char *)wrapper + 8);
-    ((Bits *)&state[7])->a = (unsigned char)(index + 1);
+    struct FrameFlags { unsigned char carType : 3; unsigned char unused : 5; };
+    DriverInterface *driverInterface;
+    unsigned char *frame;
+
+    driverInterface = *(DriverInterface **)((char *)self + 4);
+    driverInterface->setCarType(carType);
+    frame = *(unsigned char **)((char *)self + 8);
+    ((FrameFlags *)&frame[7])->carType = (unsigned char)(carType + 1);
 }
 
 #pragma push
