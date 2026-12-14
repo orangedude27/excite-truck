@@ -77,7 +77,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_,
 
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 603
 void fn_801AFDCC(void *arg0, void *arg1)
 {
   struct Object
