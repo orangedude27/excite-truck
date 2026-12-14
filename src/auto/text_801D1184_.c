@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma small_data off
 extern char carelmgrNameStr[];
-extern char lbl_80338214[];
+extern char carelmgrVtable[];
 #pragma small_data on
 extern void *gCarTable[];
 extern const float lbl_80562A48;
@@ -17,7 +17,7 @@ void createCarelmgr(void) {
     object = operatorNew(4, (const char *)&carelmgrNameStr[0]);
     if (object != 0) {
         constructAudioListener();
-        *(void **)object = &lbl_80338214[0];
+        *(void **)object = &carelmgrVtable[0];
     }
 }
 /* Tail-call trampoline into fillCarEntry. */
