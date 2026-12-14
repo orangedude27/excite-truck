@@ -76,7 +76,7 @@ void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
     gxdt->gxDirtyFlags |= GX_DIRTY_PROJECTION;
 }
 
-void GXSetProjectionv(const f32 proj[GX_PROJECTION_SZ]) {
+/* GX API: set the projection from a 6-float array; first float selects perspective (0) vs orthographic, remaining six go to gxdt->proj. */ void GXSetProjectionv(const f32 proj[GX_PROJECTION_SZ]) {
     gxdt->projType = proj[0] == 0.0f ? GX_PERSPECTIVE : GX_ORTHOGRAPHIC;
     Copy6Floats(gxdt->proj, proj + 1);
     gxdt->gxDirtyFlags |= GX_DIRTY_PROJECTION;
