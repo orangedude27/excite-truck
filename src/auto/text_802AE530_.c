@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int gValueFileDtorNode;
 extern int valueFileObjectList[3];
-extern int gValueFileModuleName[];
+extern int gValueFileAtexitSlot[];
 extern void *destroyValueFileObjectList(void *, int);
 #pragma scheduling invalid_target
 /* Constructor: register this unit's static-destructor node, set up the valueFileObjectList
@@ -16,7 +16,7 @@ void registerValueFileObjectList(void) {
     valueFileObjectList[0] = (int)((char *)valueFileObjectList + 12);
     valueFileObjectList[2] = 4;
     valueFileObjectList[1] = 0;
-    __register_global_object((void *)valueFileObjectList, (void *)destroyValueFileObjectList, (void *)&gValueFileModuleName[0]);
+    __register_global_object((void *)valueFileObjectList, (void *)destroyValueFileObjectList, (void *)&gValueFileAtexitSlot[0]);
 }
 #pragma scheduling on
 
