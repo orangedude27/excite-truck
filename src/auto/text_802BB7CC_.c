@@ -368,9 +368,8 @@ void setupMaterialMapImages(void) {
 extern const char sInvalidChecksumMessage[];
 #pragma push
 #pragma scheduling invalid_target
-/* Logs when the sum of six channel bytes is not 0xFF. */
+/* Logs the six channel bytes and the index when their checksum is not 0xFF. */
 void logInvalidChannelChecksum(unsigned char *bytes, int channelIndex) {
-#define sInvalidChecksumFmt sInvalidChecksumMessage
     register unsigned int byte5;
     register unsigned int byte4;
     register unsigned int byte3;
@@ -391,10 +390,9 @@ void logInvalidChannelChecksum(unsigned char *bytes, int channelIndex) {
     sum += byte4;
     sum += byte5;
     if (sum != 0xFF) {
-        Abend_Log(sInvalidChecksumFmt, byte0, byte1, byte2,
+        Abend_Log(sInvalidChecksumMessage, byte0, byte1, byte2,
                     byte3, byte4, byte5, channelIndex);
     }
-#undef sInvalidChecksumFmt
 }
 #pragma pop
 int expandPackedNibble(unsigned char packedNibble) {
