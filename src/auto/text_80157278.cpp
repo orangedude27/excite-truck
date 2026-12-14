@@ -2790,7 +2790,7 @@ extern "C" void finalizeBonusIfPending(Unk8015A368C* bonus) {
 #pragma scheduling invalid_target
 /* Return the tracker's result: max int once a slot has finished (+0x294), else
    the best finished value (+0x290) if above zero, else the best active value (+0x28C). */
-extern "C" s32 fn_8015B2E0(void* __restrict tracker) {
+extern "C" s32 getCarHitBonusResult(void* __restrict tracker) {
 #define kZeroEpsilon s_floatEpsilon[0]
     if (*(u8*)((char*)tracker + 0x294)) return 0x7fffffff;
     f32 best = *(f32*)((char*)tracker + 0x290);
