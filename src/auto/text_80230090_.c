@@ -383,14 +383,15 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
 
 void packVertexXYZColorST(void *dst, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
     /* Pack position, color, and texture coordinates into a 24-byte vertex record. */
-    Pack6 vtx;
-    vtx.a = x;
-    vtx.b = y;
-    vtx.c = z;
-    vtx.d = color;
-    vtx.e = s;
-    vtx.f = t;
-    *(Pack6 *)dst = vtx;
+    typedef struct { f32 x, y, z; s32 color; f32 s, t; } Vertex24; /* same layout as the file's Pack6 */
+    Vertex24 vtx;
+    vtx.x = x;
+    vtx.y = y;
+    vtx.z = z;
+    vtx.color = color;
+    vtx.s = s;
+    vtx.t = t;
+    *(Vertex24 *)dst = vtx;
 }
 
 #pragma dont_inline on
