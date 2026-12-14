@@ -420,7 +420,7 @@ u32 *getUiModeFlag(void) {
 
 #pragma scheduling invalid_target
 /* Clears a 16-entry state array and related counters/flags to zero. */
-void resetUiWindowGroupState(void) {
+/* Clear the UI window-group state: zero the 16-entry group table, primary group, pending counters and frame callback. */ void resetUiWindowGroupState(void) {
     int index;
     sPrimaryUiGroup = 0;
     for (index = 0; index < 16; index++) {
