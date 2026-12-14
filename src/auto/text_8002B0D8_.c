@@ -95,7 +95,7 @@ extern int __ieee754_rem_pio2(double, double *);
 
 extern unsigned char __current_locale[];
 extern double lbl_805609D8, lbl_805609E0, lbl_805609E8, lbl_805609F0, lbl_805609F8, lbl_80560A00, lbl_80560A08;
-volatile char fn_8002B0D8(unsigned char *s)
+volatile char mapStringCharTable(unsigned char *s)
 {
   unsigned char *base = __current_locale;
   int c;

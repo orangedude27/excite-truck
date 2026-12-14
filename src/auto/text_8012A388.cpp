@@ -88,7 +88,7 @@ extern "C" const char sExtractedResNotFreedMsg[];
 extern "C" void freePhysBlock(s32);
 extern "C" s32 StreamRead(s32, s32, void *);
 extern "C" s32 KERNEL_GetTimeMs(void);
-extern "C" void fn_8002B0D8(char *);
+extern "C" void mapStringCharTable(char *);
 extern "C" char *gameStrrchr(char *, int);
 extern "C" s32 getResourceData(s32, s32, s32, s32, s32, s32);
 class Unk8012A570 { public: virtual ~Unk8012A570(); };
@@ -678,7 +678,7 @@ loop_15_copy:
     *var_r6_2++ = temp_r3_2;
     if ((s8)temp_r3_2 != 0) goto loop_15_limit;
 loop_10_done:
-    fn_8002B0D8(sp10);
+    mapStringCharTable(sp10);
     temp_r3_3 = (u8 *)getResourceData((s32)sp10, 0x45544F43, (s32)&spC, 0, 0, (s32)&sp8);
     if (temp_r3_3 != 0 && sp8 != 0) {
         temp_r4 = temp_r3_3[0]; temp_r3_3[0] = temp_r3_3[3]; temp_r3_3[3] = temp_r4;
@@ -1513,7 +1513,7 @@ limit_2:
 append_2:
                         ch1 = *src_a2++; *dst_s2++ = ch1; if ((s8)ch1 != 0) goto limit_2;
 suffix_done_2:
-                        fn_8002B0D8(name);
+                        mapStringCharTable(name);
                         data = (u8 *)getResourceData((s32)name, 0x45544F43, (s32)&size, 0, 0, (s32)&ok);
                         if (data != 0 && ok != 0) {
                             u8 t; u32 n; u8 *entry;
@@ -2397,7 +2397,7 @@ ext_copy:
     c2 = *extSrc++; *extDst++ = c2;
     if ((s8)c2 != 0) goto ext_limit;
 path_ready:
-    fn_8002B0D8(tocPath);  // map the path through the current character table
+    mapStringCharTable(tocPath);  // map the path through the current character table
     // Read the set's ETOC resource; startedLoad is set when this call had to
     // start the read, so the block that came in is still little-endian.
     toc = (u8 *)getResourceData((s32)tocPath, RES_TOC_FOURCC, (s32)&tocOffset, 0, 0, (s32)&startedLoad);
@@ -2747,7 +2747,7 @@ suffix_copy:
     suffixChar = *suffixSource++; *scan++ = suffixChar;
     if ((s8)suffixChar != 0) goto suffix_limit;
 path_all_done:
-    fn_8002B0D8(tocPath);
+    mapStringCharTable(tocPath);
     tocData = (void *)getResourceData((s32)tocPath, 0x45544F43, (s32)&dataSize, 0, 0, (s32)&needsByteSwap);
     if (tocData != 0 && needsByteSwap != 0) {
         u8 *bytes = (u8 *)tocData;
@@ -3171,7 +3171,7 @@ ext_copy:
     c2 = *extSrc++; *extDst++ = c2;
     if ((s8)c2 != 0) goto ext_limit;
 path_ready:
-    fn_8002B0D8(tocPath);  // map the path through the current character table
+    mapStringCharTable(tocPath);  // map the path through the current character table
     // Read the set's ETOC resource; startedLoad is set when this call had to
     // start the read, so the block that came in is still little-endian.
     toc = (u8 *)getResourceData((s32)tocPath, RES_TOC_FOURCC, (s32)&tocOffset, 0, 0, (s32)&startedLoad);
