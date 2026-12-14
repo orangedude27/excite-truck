@@ -399,7 +399,7 @@ void startupGameSubsystems(void) {
 }
 
 /* Runs shutdown/cleanup steps for this subsystem; mode 1 only does a conditional part. */
-void fn_802879E4(s32 mode) {
+void drawWorldGeometryPass(s32 mode) {
     if (mode == 1) {
         if ((u8)gTwoPlayerMode != 0) drawSkidMarks();
     } else {

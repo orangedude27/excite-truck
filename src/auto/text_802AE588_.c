@@ -214,7 +214,7 @@ extern float lbl_80564B3C;
 extern void fn_802C9648(float);
 extern void resetRaceSubsystems(int);
 extern void DrawList_reapplyProjection(void);
-extern void fn_802879E4(int);
+extern void drawWorldGeometryPass(int);
 extern void submitStaticGobModels(void);
 extern void submitModelBatch(void);
 extern void DrawList_resetAlpha(void);
@@ -226,7 +226,7 @@ void applyPostRaceUiState(void) {
     fn_802C9648(lbl_80564B3C);
     resetRaceSubsystems(0);
     DrawList_reapplyProjection();
-    fn_802879E4(0);
+    drawWorldGeometryPass(0);
     submitStaticGobModels();
     submitModelBatch();
     DrawList_resetAlpha();

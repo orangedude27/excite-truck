@@ -777,7 +777,7 @@ extern void buildCameraBasis(void *);
 extern void drawClothEntries(void);
 extern void submitStaticGobModels(void);
 extern void fn_80202718(void);
-extern void fn_802879E4(s32);
+extern void drawWorldGeometryPass(s32);
 extern void resetRaceSubsystems(s32);
 extern void drawShadowVolumes(s32);
 extern void drawFallbackScene(void);
@@ -820,7 +820,7 @@ extern f32 gClipPlaneScale;
             resetRaceSubsystems(0);
             DrawList_reapplyProjection();
             fn_802CDB5C(2);
-            fn_802879E4(0);
+            drawWorldGeometryPass(0);
             fn_802C7A94(4);
         }
         submitStaticGobModels();
