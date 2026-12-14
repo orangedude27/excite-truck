@@ -34,7 +34,7 @@ void *getContestSlotEntry(int);
 void *getRaceEventDisplayName(void *);
 void *getEventNameById(void *);
 void fn_80257BB8(void *, int);
-void fn_8022D76C(void);
+void uiTableClear(void);
 
 #pragma cplusplus on
 class MatchDispatch {
@@ -306,7 +306,7 @@ extern "C" void fn_802576EC(void *arg0) {
 
     if (*(unsigned char *)(self + 0x50) != 0) {
         key = (char *)UITable_ReadCellText(self + 0x1C, *(int *)(self + 0x4C), 1, 0);
-        ((void (*)(void *))fn_8022D76C)(self + 0x54);
+        ((void (*)(void *))uiTableClear)(self + 0x54);
         i = 0;
         while (i < getContestSlotCount()) {
             entry = (char *)getContestSlotEntry(i);
@@ -330,7 +330,7 @@ extern "C" void fn_802576EC(void *arg0) {
         if (*(int *)(self + 0x5C) > 0) {
             fn_80257BB8(self + 0x18C, *(int *)(self + *(int *)(self + 0x84) * 4 + 0x8C));
         } else {
-            ((void (*)(void *))fn_8022D76C)(self + 0x18C);
+            ((void (*)(void *))uiTableClear)(self + 0x18C);
         }
         *(unsigned char *)(self + 0x88) = 0;
     }
@@ -397,12 +397,12 @@ void *getStatTypeName(void);
 void initRecordValue(void *, int, int, int, int);
 int statValueIsSet(void *);
 void *fn_8001BD38(void *, void *, int);
-void fn_8022D76C(void);
+void uiTableClear(void);
 extern char notSetText[];
 
 /* A "UITB" text table: rows of strings packed into one character buffer, each
    row rowSize bytes and each column a fixed offset/size inside it.
-   Built by uiCreateTable, cleared by fn_8022D76C, cells written by UITable_WriteCell
+   Built by uiCreateTable, cleared by uiTableClear, cells written by UITable_WriteCell
    and read back by UITable_ReadCellText. */
 struct UITable {
     char *text;               /* 0x00 every cell's string */
@@ -443,7 +443,7 @@ struct RecordValue {
     int row;
     int statType;
 
-    ((void (*)(void *))fn_8022D76C)(table);
+    ((void (*)(void *))uiTableClear)(table);
     row = 0;
     do {
         statType = lookupStatTypeById(row + 1);

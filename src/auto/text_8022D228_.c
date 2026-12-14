@@ -125,7 +125,7 @@ char *stringListGetEntry(StringList *list, int index, int *tagOut) {
     return 0;
 }
 
-extern void fn_8022D76C(void *);
+extern void uiTableClear(void *);
 #pragma scheduling invalid_target
 /* Build a "UITB" text table in the caller's record: `rows` rows of `columns` strings,
  * every cell one tag byte followed by its text, all packed into a single buffer of
@@ -154,11 +154,11 @@ extern void fn_8022D76C(void *);
         table->rowSize += table->columnSizes[column] + 1;
     }
     table->text = operatorNewArray(rows * table->rowSize, tagStrings + UITAG_TEXT);
-    fn_8022D76C(table);
+    uiTableClear(table);
     return table;
 }
-/* Clears a UITable's text buffer and resets its used-row/cursor counters, then bumps its update count. (renames unavailable: fn_8022D76C->UITable_Clear) */
-void fn_8022D76C(void *table) {
+/* Clears a UITable's text buffer and resets its used-row/cursor counters, then bumps its update count. (renames unavailable: uiTableClear->UITable_Clear) */
+void uiTableClear(void *table) {
     memset(*(void **)table, 0, *(int *)((char *)table + 0xC) * *(int *)((char *)table + 0x14));
     *(int *)((char *)table + 8) = 0;
     *(int *)((char *)table + 0x20) = 0;

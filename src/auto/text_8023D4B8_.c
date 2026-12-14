@@ -62,7 +62,7 @@ extern void refreshControlBindings(void *);
   extern s32 Abend_Panic(const char *, ...);
   extern char *gNothingLabel;
   extern void writeControlBindingText(void *, s32, void *);
-extern void fn_8022D76C();
+extern void uiTableClear();
 extern void initDriverSystem(void);
 extern void shutdownDriverInterfaces(void);
 extern void uiTableDestroy(void *, int);
@@ -693,7 +693,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
     int row;
     DriverInterface *driverInterface;
 
-    fn_8022D76C();
+    uiTableClear();
     bindingState.contextId = *(int *)((char *)controlTable + 0x30);
     controlRow = &gDefaultControls[zero];
     bindingState.terminator = zero;
