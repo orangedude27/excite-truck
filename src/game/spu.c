@@ -1082,7 +1082,7 @@ void voiceMixerUpdate(void) {
     extern void AXSetVoiceAdpcmParams(void *, void *);
     extern void AXSetVoiceSrcParams(void *, void *);
     extern void AXSetVoiceTempo(void *, float);
-    extern void fn_80033C8C(void *, int);
+    extern void AXSetVoiceRemoteMixEnable(void *, int);
     extern void fn_80033CD8(void *, void *);
     extern int fn_802D9BF0(void);
     extern int HomeMenu_isActive(void);
@@ -1281,8 +1281,8 @@ void voiceMixerUpdate(void) {
                         fn_80033584(*(void **)(v + 4), &sp80[0]);
                         r16 = VI(0x18);
                         flags |= r16;
-                        if (r16 != 0) fn_80033C8C(*(void **)(v + 4), 1);
-                        else fn_80033C8C(*(void **)(v + 4), 0);
+                        if (r16 != 0) AXSetVoiceRemoteMixEnable(*(void **)(v + 4), 1);
+                        else AXSetVoiceRemoteMixEnable(*(void **)(v + 4), 0);
                         memset(&sp60[0], 0, 0x20);
                         if (r16 & 1) {
                             short t = ((unsigned short (*)(float))volumeToSample)(gRemoteSpeakerVolumes[0] * VF(8));

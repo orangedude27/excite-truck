@@ -331,7 +331,7 @@ void AXGetLpfCoefs(unsigned int arg0, short *arg1, short *arg2)
   *arg2 = coef;
   *arg1 = 0x7fff - ((unsigned short) coef);
 }
-void fn_80033C8C(void *arg0, short arg1) {
+void AXSetVoiceRemoteMixEnable(void *arg0, short arg1) {
 #define voiceParam arg0
 #define enable arg1
     /* Set the voice's remote-mix enable flag at +0x20C and mark remote-mix for reinit (0x01000000), with interrupts disabled. */
