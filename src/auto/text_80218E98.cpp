@@ -10169,18 +10169,18 @@ extern "C" void fn_80229998(void *widget) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 queryWidgetState(void *arg0) {
+/* Widget state query: returns -1 when the bound cursor (+0x254) holds this widget's id (+0x258) (selected), else 2 when the active flag (+0x18) is set, else 0. */ extern "C" s32 queryWidgetState(void *widget) {
     s32 result = 0;
     s32 *p;
     s32 value;
     u32 temp;
 
-    if (*(u8 *)((u8 *)arg0 + 0x18) != 0)
+    if (*(u8 *)((u8 *)widget + 0x18) != 0)
         result = 2;
     value = 0;
-    p = *(s32 **)((u8 *)arg0 + 0x254);
+    p = *(s32 **)((u8 *)widget + 0x254);
     if (p != 0) {
-        if (*p == *(s32 *)((u8 *)arg0 + 0x258))
+        if (*p == *(s32 *)((u8 *)widget + 0x258))
             value = 1;
     }
     temp = ((u32)(-value | value)) >> 31;
