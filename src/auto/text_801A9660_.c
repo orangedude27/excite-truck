@@ -36,7 +36,7 @@ extern void *operatorNew(int, ...);
 extern int sObstacleListHead;
 extern int sFencePostCount;
 extern int sFenceRope;
-extern char lbl_80335718[];
+extern char sDynamicObstacleName[];
 extern char sDynamicObstacleVtable[];
 extern char sFencePostVtable[];
 extern void *sFencePostTable[];
@@ -1369,7 +1369,7 @@ void fn_801AC254(void *obj) {
 
 /* Allocates and constructs a 0x244-byte DynamicObstacle instance with its primary and secondary vtables. */
 void *createDynamicObstacle(void) {
-    const char *name = lbl_80335718;
+    const char *name = sDynamicObstacleName;
     void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, name);
     if (obj != 0) {
         constructObstacleBase(obj);
