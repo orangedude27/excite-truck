@@ -2667,14 +2667,14 @@ outer_check:
 
 #pragma cplusplus reset
 void updateModelEntriesIfNoneActive(void *container) {
-    /* Call fn_8016A438 if none of the container's items have their flag set at +8. */
+    /* If none of the container's items has its in-use flag (byte at +8) set, run the model-entry update fn_8016A438. */
     s32 itemOffset;
     s32 foundActiveItem;
     s32 itemCount = *(s32 *)((u8 *)container + 8);
-    s32 i;
+    s32 index;
     foundActiveItem = 0;
     itemOffset = 0;
-    for (i = 0; i < itemCount; i++, itemOffset += 4) {
+    for (index = 0; index < itemCount; index++, itemOffset += 4) {
         void **items = *(void ***)((u8 *)container + 4);
         void *item = *(void **)((u8 *)items + itemOffset);
         if (*(u8 *)((u8 *)item + 8) != 0) {
