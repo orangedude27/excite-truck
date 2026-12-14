@@ -417,12 +417,19 @@ extern "C" void fillArtEntry(void *outEntry, void *propertySource) {
 #pragma push
 #pragma dont_inline on
 extern "C" s32 parseColorProp(void *propertySource, const char *propertyName) {
-    /* Parse a "#rrggbb" hex color property and return it, or -1 if missing/invalid. */
-    class V { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual const char *f3(const char *); };
-    extern int colorHexFormat;
+    /* Read a "#rrggbb" color property as a string and parse its hex digits; a
+     * missing or non-hex property yields -1. */
+    class PropertySource {
+    public:
+        virtual void f0();
+        virtual void f1();
+        virtual void f2();
+        virtual const char *getString(const char *name); /* vtable slot 0x14 */
+    };
+    extern int colorHexFormat; /* "#%x" */
     extern int sscanf(const char *, const char *, ...);
     s32 value;
-    const char *text = ((V *)propertySource)->f3(propertyName);
+    const char *text = ((PropertySource *)propertySource)->getString(propertyName);
     if (sscanf(text, (const char *)&colorHexFormat, &value) != 1)
         value = -1;
     return value;
