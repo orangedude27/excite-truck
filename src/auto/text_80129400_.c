@@ -229,7 +229,7 @@ void fn_80129864(void) {
 }
 
 /* Count how many of the 4 controller ports report connected/ready. */
-s32 fn_80129890(void) {
+s32 countConnectedPads(void) {
     s32 connectedCount = 0;
     s32 controllerIndex = 0;
     do {

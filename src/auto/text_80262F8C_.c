@@ -131,7 +131,7 @@ typedef struct {
 
 void fn_8026311C(void) {
 #pragma scheduling invalid_target
-    extern s32 fn_80129890(void);
+    extern s32 countConnectedPads(void);
     extern s32 setBoolOption(s32, const u8 *, u8, s32);
     extern void *createSoundObject(void *, s32);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
@@ -321,7 +321,7 @@ void fn_8026311C(void) {
             writeMemCardSaveImage();
         }
         i = 0;
-        while (i < fn_80129890()) {
+        while (i < countConnectedPads()) {
             fn_802E8518(i);
             i += 1;
         }
