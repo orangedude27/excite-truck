@@ -5,7 +5,7 @@ extern unsigned int lbl_80498F58[];
 extern unsigned int lbl_8055F438;
 extern unsigned int lbl_8055F440;
 extern void fn_8000D838(void *);
-extern void *fn_80265CE0(void *, int);
+extern void *cleanupGlobalObject(void *, int);
 extern void __register_global_object(void *, void *(*)(void *, int), void *);
 
 void fn_80265C5C(void) {
@@ -23,5 +23,5 @@ void fn_80265C5C(void) {
     *(unsigned int *)(object + 0x0) = (unsigned int)(object + 0xC);
     *(unsigned int *)(object + 0x4) = 0;
     *(unsigned int *)(object + 0x8) = 0x32;
-    __register_global_object(object, fn_80265CE0, base + 0x14);
+    __register_global_object(object, cleanupGlobalObject, base + 0x14);
 }
