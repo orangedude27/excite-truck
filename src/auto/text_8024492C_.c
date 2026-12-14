@@ -10,8 +10,8 @@ extern s32 lbl_8055F220;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* RealName: InitFooState (static constructor): initializes a 5-word global state block
- * and a companion status word, then registers the state with the subsystem initializer. */
+/* Static constructor (.ctors): give the descriptor/menu state block its boot defaults
+ * and register a destructor record so the subsystem tears it down at shutdown. */
 void initDescriptorState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle lbl_8055F218
@@ -20,7 +20,7 @@ void initDescriptorState(void) {
     s32 defaultCount;
     s32 *stateAfterFirst;
     InitStateSubsys(&gStateSubsysHandle);
-    stateAfterFirst = gStateWords + 1;
+    stateAfterFirst = gStateWords + 1;  /* dead: kept to mirror the original's register use */
     gStateWords[0] = 0;
     defaultCount = 0x7B;
     gStateWords[1] = defaultCount;
