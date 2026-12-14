@@ -2560,7 +2560,7 @@ extern "C" void refreshSelectorWidget(void *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void localizeDecimalSeparator(char *);
 /* When active, registers this widget's key/value pair and caches the resulting handle. */
-extern "C" void fn_8021BF90(void *widget) {
+extern "C" void registerSelectorWidgetEntry(void *widget) {
     void *handle;
     if (fn_80129BC4() != 0) {
         handle = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
