@@ -1851,65 +1851,6 @@ extern f32 getPictureHeight(s32, s32);
 extern void DrawList_ResetAndBeginMode2(s32);
 #pragma cplusplus reset
 #pragma push
-#pragma inline_depth(8)
-#pragma inline_max_size(2000)
-#pragma auto_inline on
-#pragma always_inline on
-static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 height, s32 color, f32 *outAdvance)
-{
-  s32 nameIndex;
-  s32 glyphOffset;
-  u8 *glyphDef;
-  s32 *queue;
-  s32 glyphIndex;
-  u8 *render;
-  f32 pad;
-
-  if (str[0] == '\\')
-  {
-    glyphOffset = 0;
-    for (nameIndex = 0; nameIndex < ((s32 *) gArtSetRecords)[1]; nameIndex++, glyphOffset += 0x1C)
-    {
-      glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
-      if (strcollThunk(str + 1, (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
-      {
-        queue = (s32 *) lbl_8049846C;
-        pad = lbl_8056368C;
-        glyphIndex = queue[1];
-        render = (*((u8 **) lbl_8049846C)) + (glyphIndex * 0x1C);
-        queue[1] = glyphIndex + 1;
-        *((s32 *) render) = nameIndex;
-        if ((*((s32 *) (glyphDef + 0x0C))) != 0)
-        {
-          pad = height / getPictureHeight(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
-          *((f32 *) (render + 0x10)) = height * (*((f32 *) (glyphDef + 4)));
-          *((f32 *) (render + 0x14)) = (pad * (*((f32 *) (glyphDef + 4)))) * getPictureWidth(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
-          pad = (*((f32 *) (glyphDef + 4))) * ((*((f32 *) (glyphDef + 0x18))) * pad);
-        }
-        else
-        {
-          *((f32 *) (render + 0x14)) = height * (*((f32 *) (glyphDef + 4)));
-          *((f32 *) (render + 0x10)) = height * (*((f32 *) (glyphDef + 4)));
-        }
-        *((f32 *) (render + 4)) = x;
-        *((f32 *) (render + 8)) = y + (lbl_80563688 * ((*((f32 *) (render + 0x10))) - height));
-        *((f32 *) (render + 0x0C)) = z;
-        *((s32 *) (render + 0x18)) = color;
-        if (outAdvance != 0)
-        {
-          *outAdvance = (*((f32 *) (render + 0x14))) + pad;
-        }
-        return ((s32) strlen((const char *) (*((u8 **) glyphDef)))) + 1;
-      }
-    }
-  }
-  return 0;
-}
-#pragma pop
-#pragma push
-#pragma inline_depth(8)
-#pragma inline_max_size(2000)
-#pragma auto_inline on
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_802346C8(void)
