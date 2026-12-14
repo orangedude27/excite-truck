@@ -307,7 +307,7 @@ void fn_8026B6D0(void) {
 #pragma scheduling on
 /* For each player/slot, refresh its per-frame state when this subsystem is active.
  * RealName: unknown (rename_symbol disabled). jumpCamCircleCount = active slot/player count (or >0 flag), getDeitySlotCount() = player count, updateJumpCamSlot(i) = update slot i. */
-void fn_8026B6E4(void) {
+void updateAllJumpCamSlots(void) {
 #define activeCount jumpCamCircleCount
 #define getPlayerCount getDeitySlotCount
 #define updateSlot updateJumpCamSlot
