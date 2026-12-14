@@ -626,7 +626,7 @@ void fn_80232024(u8 **textPtr) {
 #pragma scheduling invalid_target
 #pragma dont_inline on
 extern void applyTextAlignmentOffset(u8 *, u8 *, f32 *, f32 *, s32, f32, f32);
-extern void fn_80233DD8(s32 *, s32);
+extern void beginTextDrawWithColor(s32 *, s32);
 extern void fn_80233E34(s32 *, s32, s32);
 extern void fn_80233EBC(void);
 extern void drawGlyphQuad(void *, s32, f32, f32, f32, f32, f32, f32);
@@ -675,7 +675,7 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
     }
     else
     {
-      fn_80233DD8((s32 *) var_r29, var_r5 & 0xFFFF);
+      beginTextDrawWithColor((s32 *) var_r29, var_r5 & 0xFFFF);
     }
     rate = *((f32 *) (((u8 *) getCurrentUIContext()) + 0x38));
     {
@@ -1305,7 +1305,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
         base = *((u8 **) (ctx + 8));
         arg = fn_80231718(arg);
       }
-      fn_80233DD8((s32 *) base, arg);
+      beginTextDrawWithColor((s32 *) base, arg);
       while (((s8) text[pos]) != 0)
       {
         u8 *g;
@@ -1509,7 +1509,7 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
     }
 }
 /* Set the current draw color and submit the object to the draw list. */
-void fn_80233DD8(s32 *object, s32 color) {
+void beginTextDrawWithColor(s32 *object, s32 color) {
     s32 drawContext = getCurrentUIContext();
     gCurrentDrawColor = applyGlobalBrightness(color);
     DrawList_beginMode2Draw(*object, (s32)drawContext);
