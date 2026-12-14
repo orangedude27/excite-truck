@@ -7,7 +7,7 @@ extern s32 sModuleParameterDtorRecord;
 extern s32 sModuleParameterFlags;
 void fn_8000D838(void*);
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void initModuleParameters(void) {
