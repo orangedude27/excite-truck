@@ -147,16 +147,16 @@ extern "C" int initSoundSystem(void) {
 #undef sRegisterBackends
 }
 #pragma scheduling on
-extern "C" void shutdownMusicManager(void) {
+/* Shuts the sound system down: flush pending music, let the live manager dispose itself with the delete flag, clear gSoundManager and shut the mixer down (freeing the mixer backends unless another system owns them). */ extern "C" void shutdownMusicManager(void) {
     extern int gSoundManager;
     struct Callback { virtual void slot0(int); };
     /* Flush sound work, notify the active manager if present, then clear and shut it down. */
     shutdownMusic();
     if (gSoundManager)
         ((Callback *)gSoundManager)->slot0(1);
-    int value = lbl_8055ED84 == 0;
+    int freeBackends = lbl_8055ED84 == 0;
     gSoundManager = 0;
-    shutdownMixer(value);
+    shutdownMixer(freeBackends);
 }
 
 extern "C" int hasSoundManager(void) {
