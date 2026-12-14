@@ -354,7 +354,7 @@ void applyDriverSelection(int driverIndex, int driverId, int vehicleId, int over
 }
 #pragma pop
 /* Copy a string into the name field (+0x08) of entry `entryIndex` in sBaseDrivers, truncating to 0x40 bytes. */
-void setIdentSlotName(const char *source, int entryIndex) {
+/* Copy a string into the name field (+0x08) of entry `entryIndex` in sBaseDrivers, truncating to 0x40 bytes. */ void setIdentSlotName(const char *source, int entryIndex) {
     int remaining = 0x40;
     char *dest = (char *)(sBaseDrivers + entryIndex * 0x5C + 8);
     while ((*dest++ = *source++) != 0) {
