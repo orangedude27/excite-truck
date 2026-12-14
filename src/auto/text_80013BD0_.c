@@ -498,30 +498,15 @@ extern double __fabs(double);
 #pragma scheduling invalid_target
 void fn_80014820(void *arg0) {
     void *data;
-    f32 current;
-    f32 divisor;
-    f32 value34;
-    f32 scale;
     f32 factor;
-    f32 target;
-    f32 delta;
     f32 amount;
-    f32 cap;
-    data = lbl_8055D350;
-    current = *(f32 *)((u8 *)arg0 + 0x10);
-    data = *(void **)((u8 *)data + 0x2C);
-    scale = lbl_805603A8;
-    divisor = lbl_805603A0;
-    value34 = *(f32 *)((u8 *)data + 0x34);
-    factor = lbl_80560368;
-    *(f32 *)((u8 *)arg0 + 0xC) = value34;
+
+    *(f32 *)((u8 *)arg0 + 0xC) = *(f32 *)((u8 *)(*(void **)((u8 *)lbl_8055D350 + 0x2C)) + 0x34);
     data = *(void **)((u8 *)lbl_8055D350 + 0x2C);
-    target = *(f32 *)((u8 *)data + 0x4C);
-    delta = current - target;
-    amount = scale * ((f32)__fabs((f64)delta) / divisor);
-    factor = factor < amount ? amount : factor;
-    cap = lbl_805603AC;
-    factor = factor > cap ? cap : factor;
+    amount = (4.0f / 9.0f) * ((f32)__fabs((f64)(*(f32 *)((u8 *)arg0 + 0x10) - *(f32 *)((u8 *)data + 0x4C))) / 10.0f);
+    factor = 1.0f;
+    factor = (factor < amount) ? factor : amount;
+    factor = (factor > 0.05f) ? factor : 0.05f;
     *(f32 *)((u8 *)arg0 + 0x10) =
         *(f32 *)((u8 *)arg0 + 0x10) +
         factor * (*(f32 *)((u8 *)data + 0x4C) -
@@ -1370,28 +1355,31 @@ extern f64 sin(f32);
     *(f32 *)((u8 *)outMatrix + 0x1C) = zero;
     *(f32 *)((u8 *)outMatrix + 0x20) = one;
 }
+#pragma push
+#pragma scheduling 603
 void mat33Mul(void *arg0, void *arg1, void *arg2) {
     f32 *out = (f32 *)arg0;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
+    f32 temp;
 
     if ((arg0 == arg1) || (arg0 == arg2)) {
         f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
         f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
         f32 temp_f4, temp_f5, temp_f8;
 
-        temp_f10 = a[1]; temp_f1 = b[3]; temp_f19 = a[4]; temp_f12 = b[4];
-        temp_f3 = a[7]; temp_f9 = a[0]; temp_f0 = b[0]; temp_f20 = a[3];
+        temp_f10 = a[1]; temp_f1 = b[3]; temp_f12 = b[4]; temp_f3 = a[7];
+        temp_f19 = a[4]; temp_f0 = b[0]; temp = a[0]; temp_f9 = temp; temp_f20 = a[3];
         temp_f11 = b[1]; temp_f18 = a[6]; temp_f7 = b[5]; temp_f6 = b[2];
-        temp_f1_2 = a[2]; temp_f0_2 = b[6]; temp_f2 = a[5]; temp_f4 = a[8];
+        temp_f0_2 = b[6]; temp_f1_2 = a[2]; temp_f4 = a[8]; temp_f2 = a[5];
         temp_f5 = b[7]; temp_f8 = b[8];
 
         out[0] = (temp_f0_2 * temp_f1_2) + ((temp_f0 * temp_f9) + (temp_f1 * temp_f10));
-        out[3] = (temp_f0_2 * temp_f2) + ((temp_f0 * temp_f20) + (temp_f1 * temp_f19));
-        out[6] = (temp_f0_2 * temp_f4) + ((temp_f0 * temp_f18) + (temp_f1 * temp_f3));
+        out[3] = (temp_f0_2 * temp_f2) + ((temp_f20 * temp_f0) + (temp_f1 * temp_f19));
+        out[6] = (temp_f0_2 * temp_f4) + ((temp_f18 * temp_f0) + (temp_f1 * temp_f3));
         out[1] = (temp_f5 * temp_f1_2) + ((temp_f11 * temp_f9) + (temp_f12 * temp_f10));
-        out[4] = (temp_f5 * temp_f2) + ((temp_f11 * temp_f20) + (temp_f12 * temp_f19));
         out[7] = (temp_f5 * temp_f4) + ((temp_f11 * temp_f18) + (temp_f12 * temp_f3));
+        out[4] = (temp_f2 * temp_f5) + ((temp_f11 * temp_f20) + (temp_f12 * temp_f19));
         out[2] = (temp_f8 * temp_f1_2) + ((temp_f6 * temp_f9) + (temp_f7 * temp_f10));
         out[5] = (temp_f8 * temp_f2) + ((temp_f6 * temp_f20) + (temp_f7 * temp_f19));
         out[8] = (temp_f8 * temp_f4) + ((temp_f6 * temp_f18) + (temp_f7 * temp_f3));
@@ -1407,7 +1395,7 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
         { f32 a8, a6, a7; a7 = a[7]; a6 = a[6]; a8 = a[8]; out[8] = (b[8] * a8) + ((b[2] * a6) + (b[5] * a7)); }
     }
 }
-#pragma scheduling on
+#pragma pop
 /* Build the X-axis (pitch) step matrix used by buildEulerRotationMatrix: a column-major
  * 3x3 rotation [1 0 0; 0 c -s; 0 s c] with c = cos(angle), s = sin(angle). */
 /* Build the X-axis (pitch) step matrix used by buildEulerRotationMatrix: a column-major 3x3 rotation [1 0 0; 0 c -s; 0 s c] with c = cos(angle), s = sin(angle). */ void mat33SetRotationX(void *outMatrix, f32 angle) {
