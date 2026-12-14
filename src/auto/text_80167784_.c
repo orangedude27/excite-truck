@@ -8,7 +8,7 @@ extern int roleEntryTable[3];
 extern int roleEntryTableDtorChain[];
 extern void *destroyRoleEntryTable(void *, int);
 #pragma scheduling invalid_target
-void initRoleEntryTable(void) {
+/* Static initializer: points the global roleEntryTable at its 8 inline entry slots (+0xC), zeroes its count, and registers it with destroyRoleEntryTable as its static destructor. */ void initRoleEntryTable(void) {
     /* Initialize global state and register a global object destructor. */
     fn_8000D838(&lbl_8055E310);
     roleEntryTable[0] = (int)((char *)roleEntryTable + 12);
