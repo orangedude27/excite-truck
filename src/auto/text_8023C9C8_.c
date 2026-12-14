@@ -11,7 +11,7 @@ extern void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Initializes a control block and its associated state buffer. */
-void fn_8023C9C8(void) {
+void initSettingsState(void) {
     s32 initValue;
     s32 *state;
     fn_8000D838(&lbl_8055F138);
@@ -28,4 +28,4 @@ void fn_8023C9C8(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED404 = fn_8023C9C8;
+DECL_SECTION(".ctors") funcptr_t D_802ED404 = initSettingsState;
