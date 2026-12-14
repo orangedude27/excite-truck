@@ -168,7 +168,7 @@ void fn_80171D28(int userData) { loadTechDemoActZones(userData - 4); }
 void fn_80171D30(int userData) { fn_80171CE0(userData - 4); }
 
 /* Return nonzero if the indexed record has a nonzero flag at offset 0x20 + LFO table index (+0x30). */
-int fn_80171D38(int arg0) {
+int isPadAction12Pressed(int arg0) {
     unsigned char record[0x68];
     int lfoIndex;
     int result = 0;
@@ -1770,7 +1770,7 @@ __declspec(section ".sdata") extern char lbl_8055A2E4[];
 void fn_80174918(void *arg0, int arg1)
 {
   extern int GetPlayerCarIndex(int);
-  extern int fn_80171D38(int);
+  extern int isPadAction12Pressed(int);
   extern void fn_80139318(void *, int, int, float);
   extern void hudDrawWidgetArt(void *, void *, void *, int);
   extern void formatTenthsTime(void *, int, float);
@@ -1828,7 +1828,7 @@ void fn_80174918(void *arg0, int arg1)
   volatile int sp48;
   int sp4c;
   char tmpBuf[0x20];
-  if (((*((unsigned char *) (((unsigned char *) lbl_8043038C) + 0x10))) == 0) && (fn_80171D38(arg1) == 0))
+  if (((*((unsigned char *) (((unsigned char *) lbl_8043038C) + 0x10))) == 0) && (isPadAction12Pressed(arg1) == 0))
   {
     flag = 0;
   }
