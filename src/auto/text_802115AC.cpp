@@ -563,7 +563,7 @@ extern "C" int isUiModeInactive(void) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_80211FF0(void) {
+extern "C" void requestFadeFromResultCallback(void) {
 #define sResultCallback lbl_8055EF0C
 #define RequestResult requestFade
     /* Query an optional callback for a result value and, if provided, request it. */
@@ -1742,8 +1742,8 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     flowData = *(void **)descriptor;
     {
         register void *obj = window;
-        *(void **)((char *)obj + 0x434) = (void *)fn_80211FF0;
-        fn_80236918(flowData, obj, fn_80211FF0);
+        *(void **)((char *)obj + 0x434) = (void *)requestFadeFromResultCallback;
+        fn_80236918(flowData, obj, requestFadeFromResultCallback);
     }
     flowResult = fn_802168F0(window);
     if (lbl_8055EF40 != 0) fn_802E3D00();
