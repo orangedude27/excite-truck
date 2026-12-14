@@ -2212,7 +2212,7 @@ void fn_802B87F4(void) {
 #define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
 #define objectIndex debugSelectedObjectIndex /* which object it shows; 6 is "All Objects" */
-    extern void setActiveMaterialSet(void *matSet); /* fn_802AE588: switch to this material set */
+    extern void setActiveMaterialSet(void *matSet); /* destroyValueFileObjectList: switch to this material set */
     extern void fn_802B4E3C(s32 object);   /* fn_802B3F6C: object the skagbag tables answer for */
 
     if (uiFrame != 0) {

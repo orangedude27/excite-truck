@@ -111,7 +111,7 @@ public:
     virtual char status(char *, int) = 0;
 };
 #pragma cplusplus reset
-void* fn_802AE588(void* object, s32 shouldDelete) {
+void* destroyValueFileObjectList(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
         if (object != 0) {
