@@ -622,7 +622,7 @@ void fn_80232024(u8 **textPtr) {
 #pragma dont_inline on
 extern void applyTextAlignmentOffset(u8 *, u8 *, f32 *, f32 *, s32, f32, f32);
 extern void beginTextDrawWithColor(s32 *, s32);
-extern void fn_80233E34(s32 *, s32, s32);
+extern void beginTextDrawWithColorEx(s32 *, s32, s32);
 extern void fn_80233EBC(void);
 extern void drawGlyphQuad(void *, s32, f32, f32, f32, f32, f32, f32);
 #pragma opt_peephole off
@@ -666,7 +666,7 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
     }
     if (arg4 != 0)
     {
-      ((void (*)(s32 *, s32)) fn_80233E34)((s32 *) var_r29, arg4);
+      ((void (*)(s32 *, s32)) beginTextDrawWithColorEx)((s32 *) var_r29, arg4);
     }
     else
     {
@@ -1511,7 +1511,7 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
 }
 #pragma scheduling reset
 /* Set the current text/UI draw color from an RGBA value and apply it to the target's draw state. */
-void fn_80233E34(s32 *arg0, s32 arg1, s32 arg2) {
+void beginTextDrawWithColorEx(s32 *arg0, s32 arg1, s32 arg2) {
     gCurrentDrawColor = applyGlobalBrightness(arg2);
     DrawList_beginMode2Draw(*arg0, arg1);
 }
