@@ -23,7 +23,7 @@ extern int fn_8000D838(int *);
  * module's code works on -- the node entry lbl_80498638, written empty (no name,
  * type 0x7B, no handle), which is also where a table of such entries ends, and
  * lbl_8055F090, set to 0x7F000000. */
-void fn_802366D8(void) {
+void initLayoutNodeStatics(void) {
 #define NODE_TYPE_EMPTY 0x7B /* type of an empty node entry; findLayoutNode stops the
                               * table it is walking when it reads it */
     s32 type;
@@ -44,4 +44,4 @@ void fn_802366D8(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED3E0 = fn_802366D8;
+DECL_SECTION(".ctors") funcptr_t D_802ED3E0 = initLayoutNodeStatics;
