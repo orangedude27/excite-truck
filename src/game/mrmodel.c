@@ -648,7 +648,7 @@ s32 fn_802C5E7C(void *resource) {
     }
     return (s32)result;
 }
-void *MRModel_FindDisplayNode(int textureSlotId) {
+/* Find the display-node entry in the pool (gModelDisplayEntryPool) with refs != 0 and key0 == textureSlotId; NULL if none. */ void *MRModel_FindDisplayNode(int textureSlotId) {
     /* Find the active model display node (refs != 0) whose texture-slot key0 matches textureSlotId; return the node or NULL. */
     int count = gModelDisplayEntryPool[0];
     struct ModelDisplayNode *node = (struct ModelDisplayNode *)(unsigned long)gModelDisplayEntryPool[2];
