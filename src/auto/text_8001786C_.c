@@ -341,7 +341,7 @@ void fn_80017C18(void *arg0, s32 *arg1)
 #pragma scheduling on
 extern void buildNonExcludedDriverList(void *, s32);
 extern void addDriverVehiclePair(void *, s32, s32);
-extern void fn_80016928(s32, s32);
+extern void setDriverAlternateVehicle(s32, s32);
 #pragma scheduling invalid_target
 /* Populate pairList with numPairs driver/vehicle pairs, picking each entry
  * round-robin from shuffled lists of eligible drivers, vehicles and alternate
@@ -367,7 +367,7 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
             altVehicleNumber = altVehicles.items[pairIndex % altVehicles.count];
                 addDriverVehiclePair(pairList, driverNumber, vehicleNumber);
     if (isVehicleOverrideEnabled()) applyAlternateVehicle(driverNumber, vehicleNumber);
-            else fn_80016928(driverNumber, altVehicleNumber);
+            else setDriverAlternateVehicle(driverNumber, altVehicleNumber);
         }
         altVehicles.items = 0; altVehicles.count = 0; altVehicles.capacity = 0;
         vehicles.items = 0; vehicles.count = 0; vehicles.capacity = 0;

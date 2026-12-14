@@ -312,7 +312,7 @@ extern unsigned char *gVehicleInfoList;
 #pragma push
 #pragma scheduling invalid_target
 /* Set field 0x50 of the car definition entry matching `carDefId`. */
-void fn_80016928(int carDefId, int value) {
+void setDriverAlternateVehicle(int carDefId, int value) {
 #define sCarDefList  sDriverInfoList
 #define sCarDefCount sDriverInfoCount
 
