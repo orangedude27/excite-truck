@@ -129,7 +129,7 @@ extern void *sArtList;
 
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
-void *fn_80234CEC(void *object, int shouldDelete) {
+void *clearAndFreeStaticObject(void *object, int shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             *(int *)object = 0;
