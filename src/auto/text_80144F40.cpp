@@ -1228,7 +1228,7 @@ extern "C" void releaseGartItemTable(void *);
 extern "C" void destroyOverlayCacheTable(void *);
 extern "C" void freeArrayWithCallback(s32, void *);
 
-extern "C" void *releaseObjectIfNoConfig(void *obj) {
+/* Returns obj unless its +0x28 config pointer is zero, in which case it calls the destructor-like virtual v0(1) and returns NULL. */ extern "C" void *releaseObjectIfNoConfig(void *obj) {
     /* Returns obj if valid (flag at +0x28 nonzero); if the flag is zero,
        calls virtual destructor-like v0(1) and returns NULL. */
     struct Obj {
