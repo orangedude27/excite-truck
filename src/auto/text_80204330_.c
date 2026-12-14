@@ -120,7 +120,7 @@ void fn_80204460(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8020449C(void) {
+extern "C" void shutdownTuneDashGui(void) {
     /* Destroys the shared GUI object and resets its state/count. */
 #define sGuiObjectCount lbl_8055ED3C
 #define sGuiObject lbl_8055ED44

@@ -246,7 +246,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_801EA318(void);
     extern void fn_801EA1DC(void);
     extern void fn_8013A074(void);
-    extern void fn_8020449C(void);
+    extern void shutdownTuneDashGui(void);
     extern void fn_802E3D00(void);
     extern void fn_8000D878(void);
     extern char lbl_80339BA0[];
@@ -322,7 +322,7 @@ void fn_801E7C1C(long sceneData) {
     fn_801EA1DC();
     { int notReady = 0; worldReady = (char)notReady; }
     fn_8013A074();
-    fn_8020449C();
+    shutdownTuneDashGui();
     fn_802E3D00();
     fn_8000D878();
     #undef stageStrings
@@ -1513,7 +1513,7 @@ void fn_801E96D8(long arg0)
         node = ((void **(*)(void *, long))(*(void ***)valueFile)[3])(valueFile, 0);
         while (node != 0)
         {
-            isRight = strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF2C, 5) == 0;
+            tailres = strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF2C, 5) == 0;
             strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF34, 4);
             hasLine = strstr(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF3C) != 0;
             if (strcmp(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF44) != 0 &&
@@ -1523,11 +1523,12 @@ void fn_801E96D8(long arg0)
                 pointIdx = 1;
                 count = 0;
                 start2d = ((Vec2 (*)(void *, void *))(*(void ***)node)[15])(node, lbl_8055AF4C);
-                prevPos.y = 0.0f;
                 prevPos.x = start2d.x;
+                prevPos.y = 0.0f;
                 prevPos.z = start2d.y;
                 prevPos.y = fn_801DCF48(0, start2d.x, start2d.y);
-                __repair_rows: {
+                do
+                {
                     boundedSprintf(keyBuf, 16, lbl_8055AF58, pointIdx);
                     hasPoint = 1;
                     if (((long (*)(void *, void *))(*(void ***)node)[3])(node, keyBuf) != 0)
@@ -1572,7 +1573,7 @@ void fn_801E96D8(long arg0)
                         mtx.up.z = 0.0f;
                         PSVECCrossProduct((float *)&mtx.up, (float *)&mtx.dir, (float *)&mtx.right);
                         mtx.pos.y += 125.0f;
-                        if (isRight)
+                        if (tailres)
                         {
                             mtx.right.x *= -1.0f;
                             mtx.right.y *= -1.0f;
@@ -1608,8 +1609,7 @@ void fn_801E96D8(long arg0)
                         prevPos.z = curPos.z;
                     }
                     PumpSystemTasks();
-                }
-if (!done) goto __repair_rows;
+                } while (!done);
                 Abend_Log(sbase + 0x1E8, count, ((char *(*)(void *))(*(void ***)node)[2])(node));
             }
             idx += 1;
