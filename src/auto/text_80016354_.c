@@ -311,7 +311,7 @@ extern unsigned char *gVehicleInfoList;
 
 #pragma push
 #pragma scheduling invalid_target
-/* Set field 0x50 of the car definition entry matching `carDefId`. */
+/* Set the alternate-vehicle field (+0x50) of the driver-definition entry whose id (entry +4) equals carDefId. */
 void setDriverAlternateVehicle(int carDefId, int value) {
 #define sCarDefList  sDriverInfoList
 #define sCarDefCount sDriverInfoCount
