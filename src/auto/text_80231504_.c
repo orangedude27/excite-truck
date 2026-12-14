@@ -1906,9 +1906,6 @@ static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 h
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma small_data off
-#pragma scheduling invalid_target
-#pragma dont_inline on
 void fn_802346C8(void)
 {
   typedef struct TextEntry {
