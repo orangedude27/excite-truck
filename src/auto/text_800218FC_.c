@@ -10,7 +10,7 @@ extern void fn_8002F53C(void *array, void (*ctor)(void), int, int stride, int co
 #define constructArray fn_8002F53C
 
 /* This module's static-destructor record, in .sbss. */
-extern int lbl_8055D620;
+extern int sTipsCameraDtorRecord;
 
 /* Default token value for the tips-camera subsystem. */
 extern int lbl_8055D628;
@@ -27,7 +27,7 @@ extern char lbl_8035B758[];
 /* Initialize the tips-camera subsystem: register its destructor record, set the
    default token, and default-construct the eight camera slots. */
 void initTipsCameras(void) {
-    registerStaticDtor(&lbl_8055D620);
+    registerStaticDtor(&sTipsCameraDtorRecord);
     lbl_8055D628 = 0x7F000000;
     constructArray(lbl_8035B758, defaultTipsCameraCtor, 0, 0x70, 8);
 }
