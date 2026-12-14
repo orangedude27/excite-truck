@@ -81,7 +81,7 @@ struct Record74 {
 extern char *strstr(const char *, const char *);
 extern void fn_8022C9D0(void);
 extern int fontGlyphHeight(int);
-extern void fn_8022A8E4(int);
+extern void UIStyle_release(int);
 extern unsigned char lbl_80497D68[];
 extern void fn_801E4A2C(void *);
 extern void releaseFontBlock(void *);
@@ -248,7 +248,7 @@ void fn_8022A858(int styleIndex) {
     return -1;
 }
 #pragma scheduling invalid_target
-void fn_8022A8E4(int arg0) {
+void UIStyle_release(int arg0) {
     extern unsigned char lbl_80497D68[];
     extern void fn_801E4A2C(void *);
     extern void releaseFontBlock(void *);
@@ -1331,12 +1331,12 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
 #pragma cplusplus reset
 void fn_8022C9D0(void) {
     /* Iterate all 0x100 style entries in lbl_80490968 (0x74 bytes each) and destroy/reset
-     * any active one (byte 0 set) via fn_8022A8E4. */
+     * any active one (byte 0 set) via UIStyle_release. */
     unsigned char *p = (unsigned char *)lbl_80490968;
     int i = 0;
     do {
         if (*p != 0) {
-            fn_8022A8E4(i);
+            UIStyle_release(i);
         }
         i++;
         p += 0x74;

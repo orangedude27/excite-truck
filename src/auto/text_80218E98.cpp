@@ -135,7 +135,7 @@ extern "C" f32 lbl_805634DC;
 
 extern "C" u8 lbl_8033E140[];
 extern "C" void uiContextRelease(void *);
-extern "C" void fn_8022A8E4(s32);
+extern "C" void UIStyle_release(s32);
 extern "C" void *lbl_8033E1C4[];
 #pragma push
 #pragma small_data on
@@ -2229,10 +2229,10 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-/* fn_8022A8E4 releases one UI style record (counterpart of UIStyle_allocate); its
+/* UIStyle_release releases one UI style record (counterpart of UIStyle_allocate); its
  * rename to uiStyleRelease is blocked by the unconfigured leftover
  * src/game/iy_nw4r_snd.cpp (ninja: unknown target), so alias it locally. */
-#define uiStyleRelease fn_8022A8E4
+#define uiStyleRelease UIStyle_release
 /* Deleting destructor of the styled text widget: reset the vtable, release the owned
  * UI context (+0x370), free the UI style record (+0x368), run the base widget
  * cleanup, and free the widget itself when shouldDelete > 0. Returns the widget. */
@@ -2351,7 +2351,7 @@ extern "C" void initColumnWidget(void *column, s32 width, s32 areaHeight, s32 ta
 }
 
 #pragma pop
-extern "C" void fn_8022A8E4(s32);
+extern "C" void UIStyle_release(s32);
 extern "C" void initColumnWidget(void *, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 getCurrentUIContext(void);
 extern "C" void UIContext_combine(void *, s32, s32);
@@ -2365,7 +2365,7 @@ extern "C" void popUIContext(void);
 extern "C" void *destroyColumnWidget(void *column, s32 shouldDelete) {
     if (column != 0) {
         *(void **)column = columnWidgetVTable;
-        fn_8022A8E4(*(s32 *)((u8 *)column + 0x244)); /* uiStyleRelease: release the UI style record */
+        UIStyle_release(*(s32 *)((u8 *)column + 0x244)); /* uiStyleRelease: release the UI style record */
         {
             void *imageArt = *(void **)((u8 *)column + 0x258);
             if (imageArt != 0) {
@@ -3500,7 +3500,7 @@ extern "C" void *__dt__Q34Game10MemoryCard8ResourceFv(void *self, s32 shouldDele
     /* Deleting destructor: restore the vtable, release the resource slot at +0x2C4, run the base destructor, and optionally delete. */
     if (self != 0) {
         *(void **)self = memoryCardResourceVTable;
-        fn_8022A8E4(*(s32 *)((u8 *)self + 0x2C4));
+        UIStyle_release(*(s32 *)((u8 *)self + 0x2C4));
         destroyChoiceListWidget(self, 0);
         if (shouldDelete > 0) fn_80128668(self);
     }
