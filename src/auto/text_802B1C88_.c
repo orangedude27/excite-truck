@@ -24,7 +24,7 @@ DECL_SECTION(".ctors") funcptr_t _ctor_initMaterialEntryList = initMaterialEntry
  * destructor record, point the pool at the slots just past its 12-byte header
  * (capacity 0x20, count 0), and register resetAndFreeMaterialObject as its
  * global destructor. */
-void initMaterialEntryList(void) {
+/* Static initializer (.ctors): register the static-destructor record, point the pool past its 12-byte header (capacity 0x20, count 0), and register resetAndFreeMaterialObject as its global destructor. */ void initMaterialEntryList(void) {
     RegisterStaticDtor(&sMaterialEntryListDtorRecord);
     gMaterialEntryList.items = (void **)((char *)&gMaterialEntryList + 12);
     gMaterialEntryList.capacity = 0x20;
