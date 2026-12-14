@@ -12,7 +12,7 @@ typedef struct PtrTable {
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern void fn_802B3F6C(void);
+extern void destroyMaterialSetRegistry(void);
 #pragma push
 #pragma small_data off
 /* 12-byte link node __register_global_object chains this object's destructor with. */
@@ -35,7 +35,7 @@ void fn_802B3F14(void) {
     gMaterialSetRegistry.items = &gMaterialSetRegistry.entries[0];
     gMaterialSetRegistry.capacity = 16;
     gMaterialSetRegistry.count = 0;
-    __register_global_object((void *)&gMaterialSetRegistry, (void *)fn_802B3F6C, (void *)&lbl_804BE1F0[0]);
+    __register_global_object((void *)&gMaterialSetRegistry, (void *)destroyMaterialSetRegistry, (void *)&lbl_804BE1F0[0]);
 }
 # pragma opt_dead_assignments reset
 # pragma opt_propagation reset

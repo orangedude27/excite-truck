@@ -2213,7 +2213,7 @@ void fn_802B87F4(void) {
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
 #define objectIndex debugSelectedObjectIndex /* which object it shows; 6 is "All Objects" */
     extern void setActiveMaterialSet(void *matSet); /* switch to this material set */
-    extern void fn_802B4E3C(s32 object);   /* fn_802B3F6C: object the skagbag tables answer for */
+    extern void fn_802B4E3C(s32 object);   /* destroyMaterialSetRegistry: object the skagbag tables answer for */
 
     if (uiFrame != 0) {
         updateDebugUiInput();
