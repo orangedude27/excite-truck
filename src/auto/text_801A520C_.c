@@ -351,7 +351,7 @@ extern double __fabs(double);
 #pragma processor 750
 #pragma cplusplus on
 extern "C" void applyForceAtPoint(void *, float *, float *);
-extern "C" float fn_801A5A7C(void *, float *, float *);
+extern "C" float contactPlaneDistance(void *, float *, float *);
 #pragma opt_dead_assignments off
 extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *pointVelocity) {
     /* Apply one frame of a spring-wall contact impulse.  contactPtr is one of the
@@ -394,7 +394,7 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
         futurePoint[0] = *(float *)(car + 0x60) + relativeVel[0] * kFrameTime;
         futurePoint[1] = *(float *)(car + 0x64) + relativeVel[1] * kFrameTime;
         futurePoint[2] = *(float *)(car + 0x68) + relativeVel[2] * kFrameTime;
-        temp = fn_801A5A7C(contactPtr, futurePoint, (float *)((char *)*(void **)((char *)*(void **)(slot + 0x20) + 0xc) + 0x24));
+        temp = contactPlaneDistance(contactPtr, futurePoint, (float *)((char *)*(void **)((char *)*(void **)(slot + 0x20) + 0xc) + 0x24));
         signedDistance = *(float *)(slot + 0x14);
         beyondPlane = 0;
         if (kZero < signedDistance) {
@@ -473,7 +473,7 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
 /* Signed distance of a world point from a contact plane: dot(normal, point - origin).
    `contact` is a contact record whose first three floats are its world-space normal
    (see claimWallContact, which fills it at +0x00 and stores this result at +0x14). */
-extern "C" float fn_801A5A7C(void * __restrict contact, float * __restrict point, float * __restrict origin) {
+extern "C" float contactPlaneDistance(void * __restrict contact, float * __restrict point, float * __restrict origin) {
     float diff[3];
     diff[0] = point[0] - origin[0];
     diff[1] = point[1] - origin[1];
@@ -532,7 +532,7 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 #define slot        ((WallContact *)contactPtr)
 #define wallRec     ((WallRecord *)wallKey)
 #define heldContact ((WallContact *)heldPtr)
-#define signedPlaneDistance fn_801A5A7C
+#define signedPlaneDistance contactPlaneDistance
 #define kZero       lbl_805623C8 /* 0.0f */
 #define kSpeedMax   lbl_805623EC /* 17.7778: most of a closing speed that counts */
 #define kSpeedMin   lbl_80562400 /* 0.888889: least of it that counts */
