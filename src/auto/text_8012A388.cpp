@@ -3635,13 +3635,13 @@ extern "C" const char sAlreadyResidentMsg[];
 #pragma pop
 extern "C" void closeStreamHandle(s32);
 extern "C" u8 sAsyncResourceSetPoolName[];
-/* Cancels the active stream read on a stream request, if any, and clears its handle and data pointer. */
+/* Cancels the active stream read on an async request, if any, and clears its handle and data pointer. */
 extern "C" void cancelAsyncRequestStream(void *request) {
-    s32 handle = *(s32 *)((u8 *)request + 0xC);
+    s32 handle = *(s32 *)((u8 *)request + ASYNC_REQ_HANDLE * 4);
     if (handle != -1) {
         closeStreamHandle(handle);
-        *(s32 *)((u8 *)request + 0xC) = -1;
-        *(s32 *)((u8 *)request + 0x10) = 0;
+        *(s32 *)((u8 *)request + ASYNC_REQ_HANDLE * 4) = -1;
+        *(s32 *)((u8 *)request + ASYNC_REQ_DATA * 4) = 0;
     }
 }
 
