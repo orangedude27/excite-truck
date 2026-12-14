@@ -203,7 +203,7 @@ extern void Abend_Panic(const char *);
 extern void *operatorNew(s32, const char *);
 extern char fontNotFoundLogMsg[];
 extern char gFontSystemDoubleInitMsg[];
-extern char lbl_803404C0[];
+extern char gFontTrackerAllocTag[];
 extern s32 stricmp(const char *, const char *);
 extern void *operatorNewArray(s32, const char *);
 extern char *strcpy(char *, const char *);
@@ -695,9 +695,9 @@ void initTextFontTracker(void) {
     /* (Re)initialize the gText font-tracker cache: warn if a cache is already
        allocated, allocate a fresh 0x16C-byte tracker tagged "gtext:fontTracker",
        and clear it. (gTexBlockCache = cache, gFontSystemDoubleInitMsg = double-init message,
-       lbl_803404C0 = allocation tag; Abend_Panic reports and aborts.) */
+       gFontTrackerAllocTag = allocation tag; Abend_Panic reports and aborts.) */
     if (gTexBlockCache != 0) ((void (*)(const char *, ...))Abend_Panic)(gFontSystemDoubleInitMsg);
-    gTexBlockCache = operatorNew(0x16C, lbl_803404C0);
+    gTexBlockCache = operatorNew(0x16C, gFontTrackerAllocTag);
     memset(gTexBlockCache, 0, 0x16C);
 }
 
@@ -2070,6 +2070,6 @@ extern void Abend_Panic(const char *);
 extern void *operatorNew(s32, const char *);
 extern char fontNotFoundLogMsg[];
 extern char gFontSystemDoubleInitMsg[];
-extern char lbl_803404C0[];
+extern char gFontTrackerAllocTag[];
 typedef struct { const char *name; f32 scale; u8 pad[4]; s32 font; s32 glyph; f32 offset; } GlyphCommand;
 typedef struct { u8 pad[0x10]; GlyphCommand *glyphs; } DrawContext;
