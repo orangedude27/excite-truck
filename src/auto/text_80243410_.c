@@ -5,7 +5,7 @@
 
 extern void fn_8000D838(void *);
 extern s32 sMRollEndMenuEntry[];
-extern s32 lbl_8055F1E8;
+extern s32 sMRollDtorRecord;
 extern s32 lbl_8055F1F0;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -16,7 +16,7 @@ void fn_80243410(void) {
     s32 defaultValue;
     s32 *entryPtr;
 
-    fn_8000D838(&lbl_8055F1E8);
+    fn_8000D838(&sMRollDtorRecord);
 
     entryPtr = sMRollEndMenuEntry + 1;
     sMRollEndMenuEntry[0] = 0;
