@@ -606,14 +606,27 @@ u32 fn_80116F8C(void *arg0) {
 
 #pragma pop
 extern s32 binkGetTimeMs(void);
-/* Initialize decode timing for the current block if it has not been started yet. */
-void binkStartDecodeClock(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x268) == 0) {
+/* Start a movie's decode clock when it is not running yet: anchor the time base
+ * on the current tick, remember the decode block it starts at and drop any
+ * play time collected before the clock was stopped. */
+void binkStartDecodeClock(void *movie) {
+    struct MovieClock {
+        u8 pad00[0x258];
+        s32 decodedBlocks; /* +0x258: decode blocks produced so far */
+        u8 pad25C[0xC];
+        s32 timeBase;      /* +0x268: tick the clock was anchored on, 0 when stopped */
+        s32 baseBlock;     /* +0x26C: decodedBlocks-1 when the clock was anchored */
+        u8 pad270[0xC0];
+        s32 savedElapsed;  /* +0x330: play time kept while the clock was stopped */
+    } *clock = (struct MovieClock *)movie;
+
+    if (clock->timeBase == 0) {
         s32 startTick = binkGetTimeMs();
-        s32 blockCount = *(s32 *)((u8 *)arg0 + 0x258);
-        *(s32 *)((u8 *)arg0 + 0x268) = startTick;
-        *(s32 *)((u8 *)arg0 + 0x26C) = blockCount - 1;
-        *(s32 *)((u8 *)arg0 + 0x330) = 0;
+        s32 decodedBlocks = clock->decodedBlocks;
+
+        clock->timeBase = startTick;
+        clock->baseBlock = decodedBlocks - 1;
+        clock->savedElapsed = 0;
     }
 }
 
