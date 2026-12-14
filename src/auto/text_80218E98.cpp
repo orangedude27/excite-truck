@@ -8614,10 +8614,9 @@ extern "C" extern f64 lbl_805634B8;
 #pragma scheduling reset
 extern "C" void fn_80226B6C(void *arg0) {
     u8 *p = (u8 *)arg0;
-    u8 scratch[0x78];
-    f32 now = getActiveTimeSeconds();
-    f32 scale;
-    volatile f32 *matrix = (volatile f32 *)*(void **)(p + 0x248);
+    u8 scratch[0x70];
+    f32 scale = getActiveTimeSeconds() / 30.0f;
+    f32 *matrix = (f32 *)*(void **)(p + 0x248);
     f32 zero;
     f32 one;
     f32 x;
@@ -8626,10 +8625,9 @@ extern "C" void fn_80226B6C(void *arg0) {
     f32 y;
     f32 delta2;
 
-    one = oneScalar;
-    zero = zeroScalar;
+    one = 1.0f;
+    zero = 0.0f;
     matrix[0] = one;
-    scale = now / lbl_805634E4;
     matrix[1] = zero;
     matrix[2] = zero;
     matrix[3] = zero;
@@ -8642,13 +8640,10 @@ extern "C" void fn_80226B6C(void *arg0) {
     matrix[10] = zero;
     matrix[11] = zero;
 
-    *(u32 *)(scratch + 0x74) =
-        *(u32 *)(p + 0x25c) ^ 0x80000000;
-    *(u32 *)(scratch + 0x70) = 0x43300000;
+    f32 z = scale * (f32)(*(s32 *)(p + 0x25c));
     *(f32 *)(scratch + 0x00) = zero;
     *(f32 *)(scratch + 0x04) = zero;
-    *(f32 *)(scratch + 0x08) =
-        scale * (f32)(*(f64 *)(scratch + 0x70) - lbl_805634B8);
+    *(f32 *)(scratch + 0x08) = z;
 
     {
         void *obj = *(void **)(p + 0x248);
