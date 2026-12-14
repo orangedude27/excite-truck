@@ -11,17 +11,17 @@ extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void initModuleStatics(void) {
-    s32 value;
-    s32 *slotPtr;
+/* ctor: register the module's static-dtor record, reset the 5-word static block, set the module flags */ void initModuleStatics(void) {
+    s32 blockWord1;
+    s32 *unusedSlotPtr;
 
     /* Register sModuleStaticDtorRecord on the static-destructor list, reset the
        5-word sModuleStaticBlock block (word 1 = 0x7B) and set sModuleStaticFlags. */
     pushStaticDtorRecord(&sModuleStaticDtorRecord);
-    slotPtr = sModuleStaticBlock + 1;
+    unusedSlotPtr = sModuleStaticBlock + 1;
     sModuleStaticBlock[0] = 0;
-    value = 0x7B;
-    sModuleStaticBlock[1] = value;
+    blockWord1 = 0x7B;
+    sModuleStaticBlock[1] = blockWord1;
     sModuleStaticBlock[2] = 0;
     sModuleStaticBlock[3] = 0;
     sModuleStaticBlock[4] = 0;
