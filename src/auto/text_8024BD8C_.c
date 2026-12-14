@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern s32 sModuleParameterBlock[];
 extern s32 sModuleParameterDtorRecord;
-extern s32 lbl_8055F288;
+extern s32 sModuleParameterFlags;
 void fn_8000D838(void*);
 
 #pragma scheduling invalid_target
@@ -13,7 +13,7 @@ void fn_8000D838(void*);
 void initModuleParameters(void) {
     #define INIT_STATE sModuleParameterDtorRecord
     #define STATE_BLOCK sModuleParameterBlock
-    #define INIT_FLAGS lbl_8055F288
+    #define INIT_FLAGS sModuleParameterFlags
 
     /* Static initializer: sets up the state block and initializes the associated state object. */
     s32 value;
