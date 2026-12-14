@@ -1850,6 +1850,8 @@ extern f32 getPictureWidth(s32, s32);
 extern f32 getPictureHeight(s32, s32);
 extern void DrawList_ResetAndBeginMode2(s32);
 #pragma cplusplus reset
+#pragma push
+#pragma always_inline on
 static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 height, s32 color, f32 *outAdvance)
 {
   s32 nameIndex;
