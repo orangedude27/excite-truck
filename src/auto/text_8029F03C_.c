@@ -53,7 +53,7 @@ extern int gTrackEffectCount;
 extern unsigned char gEffectNameTable[];
 extern int binarySearchTable(int *, void *, int, int, void *);
 extern int stricmp(const char *, const char *);
-  extern int fn_8029FDF0(int *, int *);
+  extern int compareEffectRecordId(int *, int *);
   extern void destroyCachedEmitter(void);
   extern void releaseCachedChunk(void);
   extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
@@ -709,26 +709,26 @@ void fn_8029FDDC(void) {
 #pragma pop
 
 /* Ascending numeric comparator for qsort/bsearch over int-keyed tables. */
-int fn_8029FDF0(int *a, int *b) {
+int compareEffectRecordId(int *a, int *b) {
     return *a - *b;
 }
 
 void sortTrackEffectRecords(void) {
-    /* Sort the effect-record table (0x78-byte entries) in place by id, using fn_8029FDF0 as the comparator. */
+    /* Sort the effect-record table (0x78-byte entries) in place by id, using compareEffectRecordId as the comparator. */
     int count;
     int (*compare)(const void *, const void *);
     count = gTrackEffectCount;
-    compare = (int (*)(const void *, const void *))fn_8029FDF0;
+    compare = (int (*)(const void *, const void *))compareEffectRecordId;
     qsort(gTrackEffectTable, count, 0x78, compare);
 }
 
 #pragma push
 #pragma dont_inline on
-/* Look up a record in the gTrackEffectTable table (element size 0x78, count gTrackEffectCount) using fn_8029FDF0 as comparator. Returns 0 for non-positive keys. */
+/* Look up a record in the gTrackEffectTable table (element size 0x78, count gTrackEffectCount) using compareEffectRecordId as comparator. Returns 0 for non-positive keys. */
 int findTrackEffectRecord(int arg0) {
 #define table gTrackEffectTable
 #define count gTrackEffectCount
-#define compare fn_8029FDF0
+#define compare compareEffectRecordId
     int key = arg0;
     if (arg0 <= 0)
         return 0;
