@@ -2002,7 +2002,7 @@ extern "C" void fn_801FEFC4(void) {
 extern "C" const char sLinearDroneTmhVtable[];
   void fn_801FC94C(void);
 #pragma scheduling invalid_target
-extern "C" void *deleteLinearDroneTMH(void *object, int shouldDelete) {
+/* LinearDroneTMH scalar deleting destructor: reset the vptr to the class vtable and free the block when requested. */ extern "C" void *deleteLinearDroneTMH(void *object, int shouldDelete) {
     /* Scalar deleting destructor: reset the vtable; if requested, free the object. */
     if (object != 0) {
         *(void * volatile *)object = (void *)sLinearDroneTmhVtable;
