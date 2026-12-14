@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern void *lbl_8055ED30;
+extern void *sTuneDashStaticObject;
 extern int lbl_80488BB8[];
 extern int lbl_8055ED38;
 #pragma scheduling invalid_target
@@ -10,7 +10,7 @@ extern int lbl_8055ED38;
 #pragma opt_dead_assignments off
 /* Static initializer: set up this module's state object, clear its 5-word control block, and store the default value (0x7F000000). */
 void fn_80204A54(void) {
-#define stateObject lbl_8055ED30
+#define stateObject sTuneDashStaticObject
 #define controlBlock lbl_80488BB8
 #define defaultValue lbl_8055ED38
     int v;
