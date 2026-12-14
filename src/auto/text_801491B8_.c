@@ -504,7 +504,7 @@ extern unsigned long lbl_80559E9C;
 extern s32 lbl_80559EA4;
 extern void formatTime(void *arg0, s32 arg1, s32 arg2);
 extern void hudSetEntryTextRaw(s32 arg0, s32 *arg1, void *arg2);
-extern s32 lbl_80559EC4;
+extern s32 sTextFormatArg;
 extern void *getRegisteredObject(s32 arg0);
 extern void updateSoundDebugReadout(void *arg0, void *arg1, s32 arg2);
 extern f32 lbl_80561648;
@@ -539,7 +539,7 @@ s32 *fn_80149580(void) {
 void fn_80149588(s32 textObj) {
     u8 timeStr[0x20];
     formatTime(timeStr, 0x20, 3);
-    ((void (*)(s32, s32 *, void *, ...))hudSetEntryTextRaw)(textObj, &lbl_80559EC4, timeStr);
+    ((void (*)(s32, s32 *, void *, ...))hudSetEntryTextRaw)(textObj, &sTextFormatArg, timeStr);
 }
 #pragma pop
 extern s32 gFrameCount;
@@ -1646,7 +1646,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 ta = (Text *)mgr->text((void *)names.a);
                 tb = (Text *)mgr->text((void *)names.b);
                 if (ta != 0 && tb != 0)
-                    hudPrintFormatted(ta, (s32)tb, &lbl_80559EC4, names.c, f24);
+                    hudPrintFormatted(ta, (s32)tb, &sTextFormatArg, names.c, f24);
             } else {
                 s32 col;
                 f24 = fn_8014C8B4(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
@@ -1662,7 +1662,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         f24 = fn_80144C80(lbl_80561648, sOneScale, f24);
                         tA0.color = fn_80144C68((u8)(lbl_80561690 * f24),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
-                        hudSetEntryText(&tA0, &lbl_80559EC4, fn_8014C830((s32)p8));
+                        hudSetEntryText(&tA0, &sTextFormatArg, fn_8014C830((s32)p8));
                     }
                 } else {
                     Text *ta, *tb;
@@ -1676,7 +1676,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         tE0.color = fn_80144C68(fn_8014C808(tE0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
-                        hudPrintFormatted(&tC0, (s32)&tE0, &lbl_80559EC4, names.c, f24);
+                        hudPrintFormatted(&tC0, (s32)&tE0, &sTextFormatArg, names.c, f24);
                     }
                 }
                 fn_80232930();
