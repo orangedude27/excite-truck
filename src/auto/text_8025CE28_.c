@@ -13,7 +13,7 @@ extern int lbl_8055F3B0;
 #pragma opt_dead_assignments off
 /* RealName: InitFooState (static constructor): initializes a 5-word global state block
  * and a companion status word, then registers the state with the subsystem initializer. */
-void fn_8025CE28(void) {
+void initMenuState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle lbl_8055F3A8
 #define gStateWords lbl_80498EB8
@@ -38,4 +38,4 @@ void fn_8025CE28(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED464 = fn_8025CE28;
+DECL_SECTION(".ctors") funcptr_t D_802ED464 = initMenuState;
