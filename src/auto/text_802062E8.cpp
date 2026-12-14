@@ -444,14 +444,14 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void refreshSingleSound(void *object, void *context, int arg) {
+/* Re-activates a tracked sound whose enable flag is set and whose +0x08 value exceeds 0.05 (or whose list slot is free), then dispatches its slot-3 update handler. */ extern "C" void refreshSingleSound(void *sound, void *context, int updateArg) {
     struct Obj { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(void *, int); };
     /* If enabled and either active (field_08 > 0.0f) or its list slot is empty,
      * mark this object active and dispatch virtual slot f3. */
-    int slotEmpty = !*(int *)((u8 *)object + 0x44);
-    if ((*(u8 *)((u8 *)object + 0x18) = (*(u8 *)((u8 *)object + 0x19) != 0 &&
-        (*(float *)((u8 *)object + 8) > lbl_80563200 || slotEmpty)))) {
-        ((Obj *)object)->f3(context, arg);
+    int slotEmpty = !*(int *)((u8 *)sound + 0x44);
+    if ((*(u8 *)((u8 *)sound + 0x18) = (*(u8 *)((u8 *)sound + 0x19) != 0 &&
+        (*(float *)((u8 *)sound + 8) > lbl_80563200 || slotEmpty)))) {
+        ((Obj *)sound)->f3(context, updateArg);
     }
 }
 #pragma scheduling on
