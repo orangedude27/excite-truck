@@ -42,7 +42,7 @@ extern void *operatorNewArray(s32, void *);
 
 extern void fn_80128668(void*);
 extern void initFanInfoGrids(void);
-extern void fn_802BE72C(void);
+extern void freeFanInfoGrids(void);
 extern void *lbl_8055FAC8;
 extern struct {
     void *ptr;
@@ -156,7 +156,7 @@ extern char sFanInfoAllocTag[];
 #pragma scheduling on
 #pragma dont_inline off
 extern void fn_802BE780(void *);
-void fn_802BE72C(void) {
+void freeFanInfoGrids(void) {
 #define fanInfoGrids gFanInfoGrids
 #define freeFanInfoGrid fn_802BE780
     /* Frees the FanInfo cell grid allocated for each cell size (4, 8, 16, 32, 64)
@@ -207,8 +207,8 @@ void fn_802BE7F8(void) {
     p[1] = 0;
     gFallbackFanCell.flags |= 0x800000;
 }
-/* Thin shutdown wrapper for fn_802BE72C: frees every allocated FanInfo cell grid. */
-void freeAllFanGridCells(void) { fn_802BE72C(); }
+/* Thin shutdown wrapper for freeFanInfoGrids: frees every allocated FanInfo cell grid. */
+void freeAllFanGridCells(void) { freeFanInfoGrids(); }
 
 /* Returns a pointer to the cell entry for (x, y) in the grid for the given cell size, or a fallback entry if out of range. */
 /* Return the FanInfo cell entry for world position (x, y) in the grid of the given cell size, or the fallback entry when out of range. */ void *findGridCell(s32 x, s32 y, s32 cellSize) {
