@@ -206,7 +206,7 @@ finish:
 }
 #pragma pop
 /* Releases the texture and effect object held by the global sun/flare settings and clears their slots. */
-void releaseSunFlareEffect(void) {
+/* Release the sun-flare burst texture (gSunFlareEffect+0xC, reset to -1) and free its effect object (+0x10, reset to 0). */ void releaseSunFlareEffect(void) {
     int *settings = (int *)&gSunFlareEffect;
     releaseTextureRef(settings[3]);
     {
