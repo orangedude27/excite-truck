@@ -33,7 +33,7 @@ void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
 extern f32 fn_801EA0E8(f32, f32);
 #pragma scheduling invalid_target
 #pragma processor 750
-void fn_802A8FEC(const void *arg0, const void *arg1)
+void projectPointToGround(const void *arg0, const void *arg1)
 {
   f32 *dst;
   f32 *src = (f32 *) arg1;
@@ -123,11 +123,11 @@ void fn_802A9090(f32 *pos, f32 *dir)
   a[1] = p1 + t1;
   b[0] = p0 + (r[0] * s);
   b[1] = p1 + (r[1] * s);
-  fn_802A8FEC(c, a);
+  projectPointToGround(c, a);
   ((f32 *) lbl_804BD6F8)[0] = c[0];
   g[1] = c[1];
   g[2] = c[2];
-  fn_802A8FEC(d, b);
+  projectPointToGround(d, b);
   m = ((f32 *) lbl_804BD6F8) + (0x68 / 4);
   {
     f32 x = g[0] + d[0];
