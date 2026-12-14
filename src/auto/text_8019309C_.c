@@ -1422,7 +1422,7 @@ extern void getAiSpeedFactor(int);
 /* `axis` dotted with the vector from `origin` to `point`: the difference of the
  * two points is built on the stack and handed to PSVECDotProduct, which leaves
  * the product in f1 -- the caller reads it there, so this stays void-returning. */
-void dotAxisWithPointOffset(void * __restrict axis, float * __restrict point, float * __restrict origin) {
+/* Dot `axis` with the vector from `origin` to `point`, leaving the product in f1 for the caller. */ void dotAxisWithPointOffset(void * __restrict axis, float * __restrict point, float * __restrict origin) {
     float delta[3];
     delta[0] = point[0] - origin[0];
     delta[1] = point[1] - origin[1];
