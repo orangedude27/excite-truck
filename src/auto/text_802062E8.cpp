@@ -1131,12 +1131,12 @@ extern "C" void *createSound3D(int soundName, int soundClass, int position, int 
 }
 
 #pragma scheduling invalid_target
-extern "C" void *initSoundObjectChecked(int arg0, int arg1, void *object) {
+/* Initializes the caller-allocated Sound object (soundName/soundClass) via initSoundObject and returns it only if it got a voice handle at +0xC; returns NULL otherwise so the caller knows init failed. */ extern "C" void *initSoundObjectChecked(int soundName, int soundClass, void *sound) {
     /* Resolve object through initSoundObject when non-null, returning it only if its
      * handle at +0xC is set. */
-    void *result = object;
-    if (object != 0) {
-        result = initSoundObject(object, arg0, arg1);
+    void *result = sound;
+    if (sound != 0) {
+        result = initSoundObject(sound, soundName, soundClass);
     }
     return (*(int *)((u8 *)result + 0xC) != 0) ? result : 0;
 }
