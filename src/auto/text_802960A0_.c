@@ -379,7 +379,7 @@ void *arg0;
 }
 
 /* Linearly interpolates between unsigned values a and b by factor t, returning the result as int. */
-int lerpScalar(unsigned int a, unsigned int b, float t) {
+/* Linearly interpolates channel values a toward b by factor t (used per RGBA channel in lerpColorRGBA). */ int lerpScalar(unsigned int a, unsigned int b, float t) {
     return (int)((float)a + t * ((float)b - (float)a));
 }
 
@@ -565,12 +565,15 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     if (flags & 2) packed = lerpColorRGBA(kp[0]->col, kp[1]->col, ease); else packed = kp[0]->col;
     if (flags & 8) h = kp[0]->h + ease * (kp[1]->h - kp[0]->h); else h = kp[0]->h;
     if (flags & 8) {
-        float vz = kp[0]->v[2] + ease * (kp[1]->v[2] - kp[0]->v[2]);
-        float vy = kp[0]->v[1] + ease * (kp[1]->v[1] - kp[0]->v[1]);
-        float vx = kp[0]->v[0] + ease * (kp[1]->v[0] - kp[0]->v[0]);
-        vec.z = vz;
-        vec.y = vy;
-        vec.x = vx;
+        float k1z = kp[1]->v[2];
+        float k0z = kp[0]->v[2];
+        float k1y = kp[1]->v[1];
+        float k0y = kp[0]->v[1];
+        float k1x = kp[1]->v[0];
+        float k0x = kp[0]->v[0];
+        vec.z = k0z + ease * (k1z - k0z);
+        vec.y = k0y + ease * (k1y - k0y);
+        vec.x = k0x + ease * (k1x - k0x);
         vp = &vec;
     } else {
         vp = (const struct KFVec3 *)kp[0]->v;
@@ -580,8 +583,8 @@ int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
     sp[1] = v.y + arg1[1];
     sp[2] = v.z + arg1[2];
     if (flags & 4) {
-        int a = packed >> 24;
-        long a2 = lerpScalar(a, 0, ease) & 0xFF;
+        unsigned int a = packed >> 24;
+        unsigned int a2 = lerpScalar(a, 0, ease) & 0xFF;
         fn_802960A0(sp, (a2 << 24) | (packed & 0xFFFFFF), kp[0]->p18, h, x, y, z, w);
         fn_802960A0(sp, (packed & 0xFFFFFF) | ((a - a2) << 24), kp[1]->p18, h, x, y, z, w);
     } else {
