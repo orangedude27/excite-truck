@@ -644,8 +644,6 @@ s32 isLapDisplayReversed(void) { return 0; }
 
 s32 fn_80014AE4(void)
 {
-int __repair_literal;
-
   char var_r7;
   s32 var_r6;
   s32 result;
@@ -654,9 +652,7 @@ int __repair_literal;
   s32 *new_var;
   void *temp_r11;
   var_r6 = 0;
-__repair_literal = 0;
-
-  if (((*((s32 *) (((u8 *) lbl_8055D350) + 4))) == 1) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10))) > __repair_literal))
+  if (((*((s32 *) (((u8 *) lbl_8055D350) + 4))) == 1) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10))) > 0))
   {
     var_r6 = 1;
   }
@@ -1526,11 +1522,11 @@ extern "C" void fn_80015F30(void* arg0) {
 #pragma cplusplus reset
 #pragma pop
 
+#pragma push
+#pragma scheduling on
 s32 fn_80016214(void) {
-    register f64 scale = lbl_80560400;
-    f32 speed = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
-    f32 value = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(speed, scale);
-    s32 greater = value > lbl_805603BC;
+    f32 value = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)lbl_8055D350 + 0x10), 1.0);
+    s32 greater = value > 0.5f;
     if (greater != 0 && hybridWarnIssued != 0) {
         fn_80011E04(0);
         fn_80010FDC(lbl_802FCE04, 0xC);
@@ -1538,6 +1534,7 @@ s32 fn_80016214(void) {
     }
     return 0;
 }
+#pragma pop
 /* No-argument predicate (companion to the speed-based trigger check fn_80016214) that always reports false in this build. */
 s32 fn_80016288(void) { return 0; }
 
