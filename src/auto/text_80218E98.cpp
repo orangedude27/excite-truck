@@ -3260,7 +3260,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     return obj;
 }
 
-extern "C" void registerChoiceListEntry(void *widget) {
+/* Registers the option-list widget in its parent's sorted widget table under its grid cell id, then caches and watches the returned table entry. */ extern "C" void registerChoiceListEntry(void *widget) {
     void *entry;
 
     /* If enabled, register (+0x2C0, +0x2C) and cache the returned entry at +0x2BC, then notify (tag 1, size 4). */
