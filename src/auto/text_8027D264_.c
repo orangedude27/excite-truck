@@ -563,7 +563,7 @@ extern void registerIdentCallback(void *);
 extern void careerResultsChunkCallback(int);
 extern void careerSlotClearedCallback(int, int);
 /* Register the career-result save block (ID 'PCBR') and its load/slot-clear callback. */
-void fn_8027DAF4(void) {
+void registerCareerResultsChunk(void) {
     MemcardRegisterChunk(0x50435252, 1, &gCareerResults, 0x20, careerResultsChunkCallback);
     registerIdentCallback(careerSlotClearedCallback);
 }
