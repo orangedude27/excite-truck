@@ -10,7 +10,7 @@ void releaseAnimDataRef(void) {
     Resource_Release();
 }
 
-extern void fn_801E6924(s32);
+extern void releaseAnimBuffer(s32);
 extern void fn_801E598C(s32);
 extern void MRModel_ReleaseModel(s32);
 extern void fn_80128668(s32);
@@ -18,7 +18,7 @@ extern void destroyResourceStream(s32);
 extern s32 createResourceStream(s32);
 /* The anim streaming-buffer pool: the 8 buffers of 0x4000 bytes initAnimBufferPool asks
  * the allocator for, and the in-use flag of each (0 free, 1 taken).  fn_801E68D4
- * hands out the next free one and fn_801E6924 gives one back. */
+ * hands out the next free one and releaseAnimBuffer gives one back. */
 extern s8 sAnimBufferInUse[8];
 extern s32 sAnimBufferPool[8];
 
@@ -49,7 +49,7 @@ s32 fn_801E68D4(void) {
  * the slot holding `buffer`, and reports "anim: release_buffer: unknown buffer %p"
  * (lbl_80339A20) when no slot holds it.  fn_801E68D4 takes the next free slot;
  * freeAnimPlayer releases the one an animation player was streaming into. */
-void fn_801E6924(s32 buffer) {
+void releaseAnimBuffer(s32 buffer) {
     s32* slot = sAnimBufferPool;
     s32 i;
 
@@ -184,7 +184,7 @@ void freeAnimPlayer(void* object) {
     s32 stream = player->stream;
     if (stream != 0) {
         /* the cast keeps -ipa file from inlining this call */
-        ((void (*)(s32))fn_801E6924)(stream);
+        ((void (*)(s32))releaseAnimBuffer)(stream);
     }
     fn_801E598C((s32)player->res);
     MRModel_ReleaseModel(player->handle);
@@ -372,7 +372,7 @@ void startAnimPlayer(void *arg0, void *arg1, float farg0)
   else
     if ((*((s32 *) (((u8 *) arg0) + 0x14))) != 0)
   {
-    fn_801E6924(*((s32 *) (((u8 *) arg0) + 0x14)));
+    releaseAnimBuffer(*((s32 *) (((u8 *) arg0) + 0x14)));
     *((s32 *) (((u8 *) arg0) + 0x14)) = 0;
   }
 }
