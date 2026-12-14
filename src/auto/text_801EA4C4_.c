@@ -25,7 +25,7 @@ struct CarMgrEntry {
     u8 active;                /* 0x00 whether this car is in play at all */
     u8 pad1[3];
     s32 index;                /* 0x04 this record's number in the table */
-    s32 unk08;                /* 0x08 fn_801EAB10 writes it */
+    s32 unk08;                /* 0x08 setCarMgrEntryValue writes it */
     char live[0x44 - 0x0C];   /* 0x0C state refreshed by fn_801EA9DC */
     s32 carType;              /* 0x44 one of enum CarType */
     char definition[0xBC - 0x48]; /* 0x48 the car definition copied in */
@@ -292,7 +292,7 @@ void fn_801EA9DC(s32 arg0, void *arg1) {
 }
 
 /* Store value in the +0x08 field of CarMgr car record index. */
-void fn_801EAB10(s32 index, s32 value) {
+void setCarMgrEntryValue(s32 index, s32 value) {
     struct CarMgrEntry *entry = (struct CarMgrEntry *)(*(s32 *)&carMgrInfo + index * 0xBC);
     entry->unk08 = value;
 }

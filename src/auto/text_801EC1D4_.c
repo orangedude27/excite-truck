@@ -1545,7 +1545,7 @@ void fn_801EEC68(void *object) {
 #pragma opt_propagation off
 #pragma cplusplus on
 extern "C" void fn_801EECAC(long arg0, long arg1) {
-    extern void fn_801EAB10(int, int);
+    extern void setCarMgrEntryValue(int, int);
     extern char lbl_8055B088;
     extern char lbl_8055B090;
     extern float lbl_80562E90;
@@ -1563,7 +1563,7 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
 
     next = arg1 + *(long *)((char *)arg0 + 0x34);
     *(long *)((char *)arg0 + 0x3C) = next;
-    fn_801EAB10(*(int *)((char *)arg0 + 0x40), next);
+    setCarMgrEntryValue(*(int *)((char *)arg0 + 0x40), next);
 
     object = *(void **)((char *)*(void **)((char *)arg0 + 0x188) + 0x2134);
     value = ((Property *)object)->get((int)&lbl_8055B090);
