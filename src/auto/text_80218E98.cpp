@@ -5250,7 +5250,7 @@ extern "C" void *destroySliderBarWidget(void *self, s32 deletingFlag) {
     return self;
 }
 
-extern "C" void registerSliderBarEntry(void *widget) {
+/* Registers the slider bar widget in its menu group's sorted table under its cell id (+0x260), caches the entry at +0x25C and watches it (twin of registerWidgetCellEntry). */ extern "C" void registerSliderBarEntry(void *widget) {
     /* If enabled, register (+0x260, +0x2C) and cache the returned entry at +0x25C, then notify (tag 1, size 4). */
     void *entry;
     if (isWidgetTrackingEnabled() != 0) {
