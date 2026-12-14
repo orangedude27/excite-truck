@@ -386,7 +386,7 @@ void fn_8023BF4C(void *args) {
 }
 
 /* lbl_8055BB30: how many players the debug console asked the next race to run
- * with (fn_8023BF68 rejects 0 and anything past 4).  A negative count gives
+ * with (debugSetPlayerCount rejects 0 and anything past 4).  A negative count gives
  * every player its own index instead of the currently selected player. */
 #define player_count lbl_8055BB30
 /* Debug_SetPlayerCount: the debug console's player-count command.  The command
@@ -394,7 +394,7 @@ void fn_8023BF4C(void *args) {
  * run the next race with; 0 players or more than 4 of them (in absolute value,
  * a negative count being the "one index per player" form) is reported -- and
  * stays set all the same. */
-void fn_8023BF68(const char *countText) {
+void debugSetPlayerCount(const char *countText) {
     s32 playerCount = atoi(countText);
     player_count = playerCount;
     if (playerCount == 0 || (((playerCount >> 31) ^ playerCount) - (playerCount >> 31)) > 4) {
