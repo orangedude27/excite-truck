@@ -47,7 +47,7 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
     }
     setCameraProjection(fixedNearPlane, fixedFarPlane, gCachedFovRadians);
 }
-void fn_801EA28C(s32 playerIndex, f32 fov) {
+void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
     /* Refresh the projection/view parameters from the player's stored near/far
      * planes (config +0x4C/+0x50) and the supplied FOV value. */
@@ -135,7 +135,7 @@ void fn_801EA400(void) {
     f32 savedProgress = fn_801E8738(-1);
     refreshCameraProjection(-1, savedProgress);
     fn_801FC904();
-    fn_801EA28C(-1, savedProgress);
+    refreshCameraProjectionForPlayer(-1, savedProgress);
     drawWeatherLayer();
     refreshCameraProjection(-1, savedProgress);
     fn_801FC908(param);
