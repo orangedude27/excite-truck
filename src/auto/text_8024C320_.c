@@ -5,7 +5,7 @@
 
 extern void *gStaticDtorNode;
 extern s32 lbl_8055F2B0;
-extern s32 lbl_804989D0[];
+extern s32 gUiStateWords[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -17,13 +17,13 @@ void initModuleStatics(void) {
     /* Register this module's static-destructor node, then reset its 5-word
        state block (word 1 = 123) and the flag word after the node. */
     fn_8000D838(&gStaticDtorNode);
-    slotPtr = lbl_804989D0 + 1;
-    lbl_804989D0[0] = 0;
+    slotPtr = gUiStateWords + 1;
+    gUiStateWords[0] = 0;
     value = 0x7B;
-    lbl_804989D0[1] = value;
-    lbl_804989D0[2] = 0;
-    lbl_804989D0[3] = 0;
-    lbl_804989D0[4] = 0;
+    gUiStateWords[1] = value;
+    gUiStateWords[2] = 0;
+    gUiStateWords[3] = 0;
+    gUiStateWords[4] = 0;
     lbl_8055F2B0 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
