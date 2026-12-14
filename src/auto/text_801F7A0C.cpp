@@ -1719,7 +1719,7 @@ get_cur:
 /* Destroy the chain of objects linked through the +0x24 child link of `parent`,
  * starting with its first child; the chain itself is left linked, only its
  * members are destroyed. */
-extern "C" void destroyPlacedObjectChildren(F92Obj *parent) {
+/* Destroys every object on the child chain hanging off parent's +0x24 link, calling each object's destructor with the delete flag set; the chain links are left intact. */ extern "C" void destroyPlacedObjectChildren(F92Obj *parent) {
     /* The same dispatch table as in destroyPlacedObjectList: it is kept at +0x108, so a base
      * class of that size reaches it, and its first declared virtual is the table's
      * slot 8 - the destructor, called with the delete flag set. */
