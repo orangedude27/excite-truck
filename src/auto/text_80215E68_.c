@@ -34,7 +34,7 @@ extern void setSavedFadeColor(u32);
 extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void HomeMenu_applySavedFade(s32);
 extern void setCameraProjection(f32, f32, f32);
-extern s32 fn_802160AC(void);
+extern s32 drawUiPointerPicture(void);
 extern s32 fn_80211F54(void);
 extern s32 isBootOption400Set(void);
 extern s32 fn_80230DA0(void);
@@ -212,7 +212,7 @@ extern f32 lbl_80563478;
 #pragma push
 #pragma scheduling invalid_target
 #pragma fp_contract on
-s32 fn_802160AC(void)
+s32 drawUiPointerPicture(void)
 {
   u8 scratch[0x30];
   s32 temp_r31;
@@ -400,7 +400,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 void renderUiFrame(void) {
     DrawList_beginFrame();
     drawUiWindowGroups();
-    fn_802160AC();
+    drawUiPointerPicture();
     if (fn_80211F54() == 0) {
         isBootOption400Set();
     }
