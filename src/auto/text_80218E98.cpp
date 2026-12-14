@@ -6133,21 +6133,17 @@ extern "C" s32 loadFontTexture(s32);
 #pragma scheduling invalid_target
 /* Constructs a gText display item: loads the font file named by fontName through
  * the gText loader, remembers the string to draw with it, and installs the text
- * item's vtable (draw drawGTextItem, measure measureTextItemBounds, dtor fn_80222584). */
+ * item's vtable (draw drawGTextItem, measure measureTextItemBounds, dtor __dt__14CollisionSpaceFv_80222584). */
 extern "C" void *constructGTextItem(void *self, const char *fontName, const char *text) {
-    #define GTextItemVTable gTextItemVTable /* this item's vtable */
-    #define GTexLoadFont loadFontTexture     /* gText: load a font by archive file name */
     struct GTextItem {
         void *vtable;      /* 0x0 */
         void *font;        /* 0x4: the loaded gText font block */
         const char *text;  /* 0x8: the string to draw */
     };
 
-    ((GTextItem *)self)->vtable = &GTextItemVTable;
-    ((GTextItem *)self)->font = (void *)GTexLoadFont((s32)fontName);
+    ((GTextItem *)self)->vtable = &gTextItemVTable;
+    ((GTextItem *)self)->font = (void *)loadFontTexture((s32)fontName);
     ((GTextItem *)self)->text = text;
-    #undef GTextItemVTable
-    #undef GTexLoadFont
     return self;
 }
 #pragma scheduling invalid_target
