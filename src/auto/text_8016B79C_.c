@@ -2666,7 +2666,7 @@ outer_check:
 #pragma pop
 
 #pragma cplusplus reset
-void fn_8016FF98(void *container) {
+void updateModelEntriesIfNoneActive(void *container) {
     /* Call fn_8016A438 if none of the container's items have their flag set at +8. */
     s32 itemOffset;
     s32 foundActiveItem;
