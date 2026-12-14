@@ -12689,7 +12689,7 @@ void bta_dm_discover_next_device(void) {
 
 /* fn_800729C0: allocates a small BTA/BTU message buffer, sets event 0x0206
  * and stores arg0 at offset 0x08, then posts it via fn_80071450. */
-void fn_800729C0(s16 arg0) {
+void btaDmSdpCallback(s16 arg0) {
     void *p_msg = GKI_getbuf(0xA);
     if (p_msg != 0) {
         *(u16 *)p_msg = 0x206;
