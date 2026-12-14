@@ -18,11 +18,11 @@ extern void notifyIdentCallbacks(int);
 extern void *memset(void *, int, unsigned int);
 extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
-extern char lbl_802FC24C[];
+extern char sEmptySlotProfileKey[];
 extern int fn_80128658(int);
 extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
-extern char lbl_802FC24C[];
+extern char sEmptySlotProfileKey[];
 extern int fn_80128658(int);
 static inline void copyName(char *dst, const char *src) {
     char *d = dst;
@@ -183,7 +183,7 @@ void *getIdentSlotName(int index) {
     isDemoRunning();
     entry = (char *)identSlots + index * 0x18;
     if (*(int *)(entry + 4) == 0)
-        return getLocalizedText(lbl_802FC24C);
+        return getLocalizedText(sEmptySlotProfileKey);
     return entry + 8;
 }
 
