@@ -358,21 +358,15 @@ void fn_802A1290(void) {
 
 void fn_802A14F8(void) {
     /* Release the active decal/texture and drawlist resources, then clean up related state. */
-#define sDecalTextureId lbl_8055F844
-#define sDecalDrawList lbl_8055F840
-
-    if (sDecalTextureId != -2) {
-        releaseTextureRef(sDecalTextureId);
-        sDecalTextureId = -2;
+    if (lbl_8055F844 != -2) {
+        releaseTextureRef(lbl_8055F844);
+        lbl_8055F844 = -2;
     }
-    if (sDecalDrawList != 0) {
-        fn_802CA094(sDecalDrawList);
-        sDecalDrawList = 0;
+    if (lbl_8055F840 != 0) {
+        fn_802CA094(lbl_8055F840);
+        lbl_8055F840 = 0;
     }
     destroyZoneLiteDisplay();
-
-#undef sDecalTextureId
-#undef sDecalDrawList
 }
 
 #pragma pop
