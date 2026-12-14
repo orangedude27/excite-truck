@@ -8,7 +8,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8023B590(void) {
+void initStaticStateBlock4(void) {
     int value;
     int *slotPtr;
 
@@ -28,5 +28,5 @@ void fn_8023B590(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8023B590_0)(void) = fn_8023B590;
+__declspec(section ".ctors") void (* const _ctor_fn_8023B590_0)(void) = initStaticStateBlock4;
 #pragma force_active reset
