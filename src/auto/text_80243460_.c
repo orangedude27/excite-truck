@@ -257,15 +257,15 @@ done:
  * clear the cursor fields, and enable the two-label toggle (toggle=1, edited=0). */
 void initMenuList(MenuListObject *menuList, char *text, s32 textLimit) {
 #define kVTable_80342CEC sMenuListVTable
-    s32 value = 0xB;
-    volatile s32 *field = &menuList->textLimit;
+    s32 clampedLimit = 0xB;
+    volatile s32 *textLimitField = &menuList->textLimit;
     menuList->text = text;
     menuList->vtable = kVTable_80342CEC;
     menuList->field_14 = 0;
-    *field = textLimit;
+    *textLimitField = textLimit;
     if (textLimit <= 0xB)
-        value = textLimit;
-    *field = value;
+        clampedLimit = textLimit;
+    *textLimitField = clampedLimit;
     menuList->field_34 = 0;
     menuList->entryIndex = 0;
     menuList->groupIndex = 0;
