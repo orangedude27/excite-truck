@@ -204,7 +204,7 @@ s32 moveMenuCursor(s32 *entryIndex, volatile s32 *groupIndex, s32 entryDelta, s3
 }
 #pragma pop
 // Remove a trailing '_' marker from the end of a string, if present.
-void trimTrailingPlaceholder(char *str) {
+/* Remove a trailing '_' placeholder marker from the end of a string, if present. */ void trimTrailingPlaceholder(char *str) {
     s32 len = strlen(str);
     if (len > 0) {
         u8 *end = (u8 *)((u32)len + (u32)str);
