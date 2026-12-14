@@ -721,7 +721,7 @@ extern "C" s32 constructUiWidgetBase(void *object, s32 left, s32 top, s32 right,
 #define constructUiWidgetFromLayout() ((void (*)(void))constructUiWidgetFromLayout)()
 
 /* Initializes UI bounds/state fields: enables flags, sets default scales/extents, stores bounds/flags, and clears transient state. */
-extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
+/* Initialize a UI widget's bounds, default scales (-1/+1), visibility flags, and clear transient state. */ extern "C" void initUiWidgetFields(void *obj, s32 left, s32 top, s32 right, s32 bottom, s32 flags) {
     *(u8 *)((u8 *)obj + 0x1A) = 1;
     *(u8 *)((u8 *)obj + 0x1B) = 1;
     *(f32 *)((u8 *)obj + 0x1C) = -1.0f;
