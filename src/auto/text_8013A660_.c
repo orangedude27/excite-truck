@@ -74,10 +74,11 @@ int getDifficultyPrefix(int difficultyIndex) {
 
 #pragma push
 #pragma inline_depth(0)
-char *buildDifficultyElementName(char *dest, int prefixIndex, int suffix) {
-    /* Builds a name by copying the difficulty prefix for prefixIndex and appending the suffix. */
-    strcpy(dest, (char *)getDifficultyPrefix(prefixIndex));
-    gameStrcat(dest, suffix);
+char *buildDifficultyElementName(char *dest, int difficultyIndex, const char *elementName) {
+    /* Write the difficulty prefix for difficultyIndex ("easy_", "medium_" or "hard_")
+       followed by the element name into dest; return dest. */
+    strcpy(dest, (char *)getDifficultyPrefix(difficultyIndex));
+    ((int (*)(char *, const char *))gameStrcat)(dest, elementName);
     return dest;
 }
 #pragma pop
