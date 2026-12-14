@@ -202,7 +202,7 @@ void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
     resetWorldObjectList();
     fn_8028DF58();
-    fn_802924E8();
+    clearChunkCache();
     fn_802978B8(scene);
     fn_80297ED4();
     fn_8029605C();

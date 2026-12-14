@@ -47,7 +47,7 @@ public:
 };
 #pragma cplusplus off
 // Clear the global chunk cache (gChunkCache) by resetting its in-use entry count to zero.
-void fn_802924E8(void) {
+void clearChunkCache(void) {
     fn_80292EA8(gChunkCache);
 }
 
@@ -246,7 +246,7 @@ typedef struct ChunkCacheEntry {
 } ChunkCacheEntry;
 
 /* The cache: CHUNK_CACHE_SLOTS rows, then the number in use at +0x180
- * (fn_80292EA8/fn_80292EB4 clear it, fn_802924E8/fn_8029261C build and drop it). */
+ * (fn_80292EA8/fn_80292EB4 clear it, clearChunkCache/fn_8029261C build and drop it). */
 #define CHUNK_CACHE_SLOTS 16
 typedef struct ChunkCache {
     ChunkCacheEntry entry[CHUNK_CACHE_SLOTS];  /* +0x00 */
