@@ -753,15 +753,15 @@ s32 fn_8000624C(void) {
 }
 #pragma cplusplus reset
 void fn_800062E4(void) {
-    /* No-op stub in the HUD/race-timer callback cluster (beside fn_800062E8);
+    /* No-op stub in the HUD/race-timer callback cluster (beside checkCountdownTimerTrigger);
      * a reserved callback slot with no work to do in this build. */
     return;
 }
 
-/* fn_800062E8: when the current track/timer state is idle (fn_801B885C returns 0
+/* checkCountdownTimerTrigger: when the current track/timer state is idle (fn_801B885C returns 0
  * for state[+0x1C]) and the counters at +0x18 and +0x14 are equal, trigger the
  * transition handled by drawCountdownTimer. */
-void fn_800062E8(void) {
+void checkCountdownTimerTrigger(void) {
 #define s_gameState lbl_8055D350
     if (fn_801B885C(((s32 *)s_gameState)[7]) == 0 &&
         ((s32 *)s_gameState)[6] == ((s32 *)s_gameState)[5]) {
@@ -988,14 +988,17 @@ extern "C" void fn_800066B4(void *arg0) {
     struct Out { u32 first[4]; f32 four, five; u32 color; };
     u8 *base = lbl_802FB0C8;
     void *obj;
-    u32 table[12];
     f32 f;
+    u32 table[12];
     f32 t0, t1, t2;
     s32 now;
-    long i;
+    u32 i;
     register u8 alpha;
     s32 two;
     void *(*get)(void *, s32);
+    f32 temp;
+    f32 temp2;
+    f32 temp3;
     fn_8027AA48();
     void *(*get2)(void *, s32, s32);
     fn_80011E70();
@@ -1009,17 +1012,20 @@ extern "C" void fn_800066B4(void *arg0) {
     if (*(void **)((u8 *)arg0 + 0x1C) == 0) return;
     if (isSceneActive()) now = hudFrameTickMs;
     else now = KERNEL_GetTimeMs();
-    f = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
+    temp = lbl_80560154 * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
+    f = temp;
     if (f < lbl_8056015C) updateUiAnimationClock(1);
     t0 = (f - constFloatZero) / lbl_80560158;
     *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
     t0 = lbl_80560130 < t0 ? lbl_80560130 : t0;
     t0 = t0 > constFloatZero ? t0 : constFloatZero;
-    *(f32 *)&table[1] = lbl_80560160 + t0 * lbl_80560164;
+    temp2 = lbl_80560160 + t0 * lbl_80560164;
+    *(f32 *)&table[1] = temp2;
     t1 = (f - lbl_80560168) / lbl_80560158;
     t1 = lbl_80560130 < t1 ? lbl_80560130 : t1;
     t1 = t1 > constFloatZero ? t1 : constFloatZero;
-    *(f32 *)&table[5] = lbl_80560160 + t1 * lbl_80560164;
+    temp3 = lbl_80560160 + t1 * lbl_80560164;
+    *(f32 *)&table[5] = temp3;
     t2 = (f - lbl_8056016C) / lbl_80560158;
     t2 = lbl_80560130 < t2 ? lbl_80560130 : t2;
     t2 = t2 > constFloatZero ? t2 : constFloatZero;
@@ -1034,17 +1040,17 @@ extern "C" void fn_800066B4(void *arg0) {
         *(struct Item *)item = *(struct Item *)obj;
         *(f32 *)&item[1] += *(f32 *)&entry[1];
         {
-            unsigned int selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
-            f32 val = zero;
+            register s32 selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
             alpha = 0xFF;
+            f32 val = zero;
             if (selected) computeHighlightPulse(&alpha, &val, &item[6], 1);
             obj = *(void **)((u8 *)arg0 + 0x1C);
-            unsigned int mode = selected ? 1 : 2;
+            register unsigned int mode = selected ? 1 : 2;
             obj = ((Menu *)obj)->get2(entry[3], mode);
             {
                 u32 out[7];
-                f32 a = ((f32 *)obj)[1];
-                f32 b = ((f32 *)obj)[5];
+                register f32 a = ((f32 *)obj)[1];
+                register f32 b = ((f32 *)obj)[5];
                 *(struct Out *)out = *(struct Out *)obj;
                 *(f32 *)&out[1] += *(f32 *)&entry[1];
                 ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, mode);
@@ -1057,7 +1063,7 @@ extern "C" void fn_800066B4(void *arg0) {
                     *(f32 *)&out[2] = r;
                     *(f32 *)&out[1] = q;
                     *(f32 *)&out[4] = h * (one + val);
-                    out[6] = ((u32)alpha << 24) | (out[6] & 0x00FFFF00);
+                    out[6] = (alpha << 24) | (out[6] & 0x00FFFF00);
                     ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, 1);
                 }
             }
