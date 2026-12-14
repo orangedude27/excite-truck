@@ -1772,7 +1772,7 @@ extern void stopMusic(void);
 }
 #pragma scheduling on
 /* Initializes the object: clears the flag byte at +0x1C, records the current time at +0x18, and triggers action 1 or 2 depending on isWidescreenMode(). */
-void startScreenWaitState(void *obj) {
+/* Starts the screen wait state: clears the waited byte (+0x1C), stamps the current time at +0x18, and hides the active window group (action 1 in widescreen, else 2). */ void startScreenWaitState(void *obj) {
     unsigned char *objBytes = (unsigned char *)obj;
 
     *(objBytes + 0x1C) = 0;
