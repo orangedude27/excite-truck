@@ -5,7 +5,7 @@
 
 extern void *gStateDtorRecord;
 extern s32 gStateFlag;
-extern s32 lbl_80497E28[];
+extern s32 gStateBlock[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -15,13 +15,13 @@ void initStaticStateBlock(void) {
     s32 *state;
 
     fn_8000D838(&gStateDtorRecord);
-    state = lbl_80497E28 + 1;
-    lbl_80497E28[0] = 0;
+    state = gStateBlock + 1;
+    gStateBlock[0] = 0;
     trackId = 0x7B;
-    lbl_80497E28[1] = trackId;
-    lbl_80497E28[2] = 0;
-    lbl_80497E28[3] = 0;
-    lbl_80497E28[4] = 0;
+    gStateBlock[1] = trackId;
+    gStateBlock[2] = 0;
+    gStateBlock[3] = 0;
+    gStateBlock[4] = 0;
     gStateFlag = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
