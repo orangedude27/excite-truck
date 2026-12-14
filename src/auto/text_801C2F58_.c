@@ -3231,7 +3231,7 @@ void fn_801C94BC(void) {
     drawScreenRect();
 }
 
-void fn_801C94C0(s32 x, s32 y) {
+void drawDebugConsoleLine(s32 x, s32 y) {
     /* Draw the console line the debug menu's actions report their result on at
      * (x, y) of the debug overlay, in a text pass of its own: beginOverlayTextPass opens
      * the overlay text renderer and endOverlayTextPass closes it, flushing the line.
@@ -4016,7 +4016,7 @@ void fn_801CA67C(void)
             break;
         }
     }
-    fn_801C94C0(0xa, prod);
+    drawDebugConsoleLine(0xa, prod);
     #undef LIMIT_X
 }
 #pragma pop
