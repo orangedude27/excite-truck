@@ -4,7 +4,7 @@
 /* The "IdealLineRes" resource (magic 'ILIN', the "ideal:"/"idealres:" messages)
  * keeps a singly-linked list of typed extension records, first at +0x24.
  * byteSwapIdealResExt endian-swaps one record by type; deformIdealLineExtPoints, fn_80138B1C and
- * fn_80138B4C look records of a given type up in that list. */
+ * getNextRoadObjectExt look records of a given type up in that list. */
 struct IdealResExt {
     unsigned int type;         /* +0x00 enum IdealResExtType */
     struct IdealResExt *next;  /* +0x04 next record, 0 at the end of the list */
@@ -879,9 +879,9 @@ void *fn_80138B1C(void *res) {
 /* First road-object extension record (type 2) of the racing-line resource
  * `res`, or the next one after the record `prev` -- pass 0 to start at the
  * resource's own extension list.  Callers walk every one of them with
- * `for (ext = fn_80138B4C(res, 0); ext; ext = fn_80138B4C(res, ext))`.
+ * `for (ext = getNextRoadObjectExt(res, 0); ext; ext = getNextRoadObjectExt(res, ext))`.
  * Returns 0 when the list runs out. */
-void *fn_80138B4C(void *res, void *prev) {
+void *getNextRoadObjectExt(void *res, void *prev) {
     struct IdealResExt *result;
     struct IdealResExt *ext;
     ext = prev != 0 ? ((struct IdealResExt *)prev)->next : 0;

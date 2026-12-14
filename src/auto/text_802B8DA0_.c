@@ -1032,7 +1032,7 @@ extern "C" void constructPathFollower(void *);
 extern "C" void setPathFollowerResource(void *, void *);
 extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void *acquireRoadRecord(int);
-extern "C" void *fn_80138B4C(void *, void *);
+extern "C" void *getNextRoadObjectExt(void *, void *);
 extern "C" void *acquireRenderEntry(int, void *);
 extern "C" void fn_80136414(void *, void *, int);
 extern "C" void fn_8013530C(void *, int);
@@ -1049,7 +1049,7 @@ extern void constructPathFollower(void *);
 extern void setPathFollowerResource(void *, void *);
 extern void *getSceneCallbackSingleton(void);
 extern void *acquireRoadRecord(int);
-extern void *fn_80138B4C(void *, void *);
+extern void *getNextRoadObjectExt(void *, void *);
 extern void *acquireRenderEntry(int, void *);
 extern void fn_80136414(void *, void *, int);
 extern void fn_8013530C(void *, int);
@@ -1189,7 +1189,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     int index;
 
     buffer = (RoadRecord *)acquireRoadRecord(arg1);
-    current = (RoadLine *)fn_80138B4C(arg0, 0);
+    current = (RoadLine *)getNextRoadObjectExt(arg0, 0);
     if (current != 0) {
         float w = current->width;
         buffer->scaleU = 1.0f / w;
@@ -1229,7 +1229,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
                     ++*(int *)&lbl_8055FA84;
                 }
             }
-            current = (RoadLine *)fn_80138B4C(arg0, current);
+            current = (RoadLine *)getNextRoadObjectExt(arg0, current);
         } while (current != 0);
     }
 }
@@ -1272,11 +1272,11 @@ extern "C" void fn_802BA348(void) {
     total = 0;
     for (k = 0, off = 0; k < s.count; off = (void *)((int)off + 4), k++) {
         obj = *(int *)((char *)s.data + (int)off);
-        p = fn_80138B4C((void *)obj, 0);
+        p = getNextRoadObjectExt((void *)obj, 0);
         if (p != 0) {
             do {
                 total += *(int *)((char *)p + 8);
-                p = fn_80138B4C((void *)obj, p);
+                p = getNextRoadObjectExt((void *)obj, p);
             } while (p != 0);
         }
     }
