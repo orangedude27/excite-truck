@@ -32,8 +32,8 @@ typedef struct MemStreamPtr {
 
 /* MemStream_Create: allocate an 8-byte MemStream object tagged "MemStream":
    store the requested buffer size at +4 and allocate the backing buffer at +0.
-   Returns NULL on allocation failure. */
-/* Allocate an 8-byte MemStream tagged "MemStream", storing bufferSize at +4 and the backing buffer at +0; returns NULL on allocation failure. */ void *MemStream_create(s32 bufferSize) {
+        Returns NULL on allocation failure. */
+void *MemStream_create(s32 bufferSize) {
     MemStream *stream = operatorNew(8, memStreamTagName);
     if (stream != 0) {
         stream->size = bufferSize;
