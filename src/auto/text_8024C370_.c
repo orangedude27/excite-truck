@@ -646,7 +646,7 @@ void fn_8024CF54(void) {
 
 // Keep fn_8024CF38 as a call; inlining it substitutes fn_8024CC54 and changes the target sequence.
 #pragma dont_inline on
-void fn_8024CF60(void) {
+void createNewProfile(void) {
     /* "New profile" action of the player-select menu (runAttractMenu, code -1):
      * ask which slot to use (fn_8024CF38 confirms first if the slot already
      * holds a profile), make that slot the current identity, reset the save
