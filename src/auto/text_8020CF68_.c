@@ -48,7 +48,7 @@ extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
 extern int sVolMenuHandle, sVolMenuSelection, lbl_8055EEA0;
-extern void *lbl_8055EE7C, *lbl_8055EE80;
+extern void *sVolMenuCallback, *lbl_8055EE80;
 extern char lbl_8055EE94;
 extern float lbl_8055EE84, lbl_8055EE88, sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_8056331C, lbl_80563320;
@@ -210,7 +210,7 @@ void fn_8020D0CC(int arg0) {
  * "vollyt.val" layout object. */
 void fn_8020D178(void) {
     #define s_volMenuHandle sVolMenuHandle
-    #define s_volMenuCallback lbl_8055EE7C
+    #define s_volMenuCallback sVolMenuCallback
     #define s_volMenuDrawCallback lbl_8055EE80
     #define s_volMenuLayout lbl_8055EEA0
     #define VOLUME_FULL lbl_8056331C
@@ -242,7 +242,7 @@ extern "C" void fn_8020D1C8(void) {
         lbl_8055EEA0 = 0;
     }
     releaseMixerVolumeHandle(&sVolMenuHandle);
-    lbl_8055EE7C = 0;
+    sVolMenuCallback = 0;
     lbl_8055EE80 = 0;
 }
 #pragma cplusplus off
@@ -629,7 +629,7 @@ int volumeMenuHandleMessage(int msg) {
 #define sfxVolume       sEffectsVolume
 #define volTimeVolumeDn lbl_8055EE98
 #define volTimeVolumeUp lbl_8055EE9C
-#define menuCallback    lbl_8055EE7C
+#define menuCallback    sVolMenuCallback
 #define volumeEps       s_floatEpsilon
 #define volumeMax       lbl_8056331C
 #define volumeRateMs    lbl_8056332C
@@ -727,10 +727,10 @@ int volumeMenuHandleMessage(int msg) {
 #undef volumeMax
 #undef volumeRateMs
 }
-extern void *lbl_8055EE7C;
+extern void *sVolMenuCallback;
 extern void *lbl_8055EE80;
 void AXFXSetHooks_8020DE10(void *callback, void *drawCallback) {
-#define s_volMenuCallback lbl_8055EE7C
+#define s_volMenuCallback sVolMenuCallback
 #define s_volMenuDrawCallback lbl_8055EE80
     /* Install the volume-menu update and draw callbacks (state set up by fn_8020D178). */
     s_volMenuCallback = callback;
