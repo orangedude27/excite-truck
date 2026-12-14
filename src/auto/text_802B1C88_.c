@@ -25,7 +25,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED550 = initMaterialEntryList;
  * (capacity 0x20, count 0), and register resetAndFreeMaterialObject as its
  * global destructor. */
 void initMaterialEntryList(void) {
-    fn_8000D838(&sMaterialEntryListDtorRecord);
+    RegisterStaticDtor(&sMaterialEntryListDtorRecord);
     gMaterialEntryList.items = (void **)((char *)&gMaterialEntryList + 12);
     gMaterialEntryList.capacity = 0x20;
     gMaterialEntryList.count = 0;
