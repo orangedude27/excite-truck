@@ -139,7 +139,7 @@ struct EmitterListPool {
 typedef int lbl_804B34B0_t;
 #pragma push
 #pragma small_data off
-void commitPrimaryEmitterList(void) {
+/* Commits the pending primary emitter list: if the first of the nine EfList groups (gPrimaryEmitterList) has emitters, run the sorter/compactor fn_8028F2EC and make its first emitter current (gCurrentEmitter); always clears gEmitterCommitPending. */ void commitPrimaryEmitterList(void) {
     /* Commit the current emitter from the primary sort list (lbl_804B34B0_arr):
        if it has entries, finalize/sort the list and record its first item as
        the current one (gCurrentEmitter), then clear the pending flag (gEmitterCommitPending). */
