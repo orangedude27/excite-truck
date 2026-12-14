@@ -288,7 +288,7 @@ done:
 
 extern void fn_801CD970(int);
 /* If not blocked by isBootOption400Set and mode isChallengeTaskActive is 0, perform action fn_801CD970. */
-void fn_801CB7BC(int arg0) {
+void updateAwardEntryDisplay(int arg0) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:

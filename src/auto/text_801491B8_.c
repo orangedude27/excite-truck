@@ -172,7 +172,7 @@ extern s32 getPlayerConfigLong(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32, s32, s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
-extern s32 fn_801CB7BC(s32);
+extern s32 updateAwardEntryDisplay(s32);
 extern void *destroyEntrySetHolder(void **, int);
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -4454,7 +4454,7 @@ void *fn_801538E4(void *entry) {
     extern long GetRacerCount(void);
     extern long GetPlayerCarIndex(long);
     extern long fn_8014AFD4(void *, void *, long);
-    extern long fn_801CB7BC(long);
+    extern long updateAwardEntryDisplay(long);
     void *layout;
     long carBase;
     long entry;
@@ -4462,7 +4462,7 @@ void *fn_801538E4(void *entry) {
     /* If owner's flag at +0x9E0 is set, notify it (vtable slot 0x88) and stop;
        otherwise pick one of the two shared managers by game mode, call its
        prepare() hook, then draw the player's 0xC0-byte entry at +0x9E4 via
-       fn_8014AFD4 and run a fn_801CB7BC UI action. */
+       fn_8014AFD4 and run a updateAwardEntryDisplay UI action. */
     flag = *(unsigned char *)((char *)owner + 0x9E0);
     if (flag != 0) {
         ((FlagOwner *)owner)->onFlagSet();
@@ -4481,7 +4481,7 @@ void *fn_801538E4(void *entry) {
         else
             layout = (void *)*(volatile long *)&raceLayout1P;
         fn_8014AFD4((void *)entry, layout, playerIndex);
-        fn_801CB7BC(0);
+        updateAwardEntryDisplay(0);
     }
 }
 #pragma cplusplus reset
@@ -4506,7 +4506,7 @@ extern s32 getPlayerConfigLong(s32);
 extern s32 GetPlayerCarIndex(s32);
 extern s32 fn_8014CA48(s32,s32,s32);
 extern s32 fn_8014AFD4(void *, void *, s32);
-extern s32 fn_801CB7BC(s32);
+extern s32 updateAwardEntryDisplay(s32);
 extern s32 raceLayout1P;
 extern s32 raceLayout2P;
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
