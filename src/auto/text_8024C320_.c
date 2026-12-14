@@ -14,8 +14,8 @@ void initModuleStatics(void) {
     s32 value;
     s32 *slotPtr;
 
-    /* Register this module's static-destructor node, then reset its 5-word
-       state block (word 1 = 123) and the flag word after the node. */
+    /* Register gStaticDtorNode on the static-destructor list, reset the
+       5-word gUiStateWords block (word 1 = 0x7B) and set gModuleInitFlag. */
     fn_8000D838(&gStaticDtorNode);
     slotPtr = gUiStateWords + 1;
     gUiStateWords[0] = 0;
