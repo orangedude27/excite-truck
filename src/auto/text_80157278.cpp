@@ -1755,13 +1755,13 @@ extern "C" s32 getBonusTrackerRecordCount(void* tracker) {
  * counted for the award type at 0x268 (held in 0x260) has passed the level at
  * 0x24C, that award is given to this tracker's player through pushAwardsStat and
  * the progress is cleared.  tickBonusTrackerIdle takes the same step at a frame end. */
-extern "C" void stepBonusTrackerAward(void* arg0) {
-    if (((Fn8015889C*)arg0)->mProgress260 > ((Fn8015889C*)arg0)->mLevel24C) {
-        s32 instance = ((Fn8015889C*)arg0)->mInstance268;
+extern "C" void stepBonusTrackerAward(void* tracker) {
+    if (((Fn8015889C*)tracker)->mProgress260 > ((Fn8015889C*)tracker)->mLevel24C) {
+        s32 instance = ((Fn8015889C*)tracker)->mInstance268;
         if (instance != 0) {
-            pushAwardsStat(instance, ((Fn8015889C*)arg0)->m4);
+            pushAwardsStat(instance, ((Fn8015889C*)tracker)->m4);
         }
-        ((Fn8015889C*)arg0)->mProgress260 = BONUS_NONE;
+        ((Fn8015889C*)tracker)->mProgress260 = BONUS_NONE;
     }
 }
 
