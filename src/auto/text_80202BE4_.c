@@ -615,7 +615,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   s32 w8;
   s32 w9;
   s32 w10;
-  unsigned short w11;
+  s32 w11;
   lbl_8055ED1C = -1;
   DrawList_ResetAndBeginMode2(-1);
   w0 = arg1->w[0];
