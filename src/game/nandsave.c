@@ -156,7 +156,7 @@ void nandSaveLeave(void) {
 #undef nandSaveRefCount
 
 /* Enter the NAND-save subsystem, dispatch the 0x38-byte request-table entry at requestIndex, then leave the subsystem and return the result. */
-int dispatchNandRequest(int requestIndex) {
+/* Enter the NAND-save subsystem, dispatch the 0x38-byte nandRequestTable entry at requestIndex, leave the subsystem and return the result. */ int dispatchNandRequest(int requestIndex) {
     int result;
     ((void (*)(void))nandSaveEnter)();
     result = processNandRequestEntry(nandRequestTable + requestIndex * 0x38);
