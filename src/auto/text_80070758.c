@@ -11830,8 +11830,8 @@ void fn_80071508(u8 level) {
 /* Initializes a BTA protocol timer control block with its period (ms) and timer id. */
 void fn_80071510(void *p_cb, s32 period, u8 timer_id) {
     fn_8006E6E4(p_cb);
-    ((s32 *)p_cb)[3] = period;
-    ((u8 *)p_cb)[0x10] = timer_id;
+    ((tPTIM_CB *)p_cb)->period = period;
+    ((tPTIM_CB *)p_cb)->timer_id = timer_id;
 }
 
 /* GKI tick conversion, as in revolution/BTE/include/gki_target.h (a header this
