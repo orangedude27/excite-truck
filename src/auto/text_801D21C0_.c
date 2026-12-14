@@ -84,7 +84,7 @@ void fn_801D2C04(void) {
 #undef SoeventClassCompare
 }
 #pragma dont_inline on
-s32 fn_801D2C20(s32 arg0) {
+s32 searchSoeventClassById(s32 arg0) {
     /* Look up a soevent class entry by id in the sorted class table; returns 0 if the id is non-positive or not found. */
 #define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount soeventClassCount
@@ -522,7 +522,7 @@ typedef struct SoeventClass {
         isVehicle = 1;
     }
     if (isVehicle != 0) {
-        classEntry = (SoeventClass *)fn_801D2C20(instance->classId);
+        classEntry = (SoeventClass *)searchSoeventClassById(instance->classId);
         if (classEntry != 0) {
             register f32 speed = PSVECMag(&object->velocity);
             if (classEntry->spawnActive != 0 &&
