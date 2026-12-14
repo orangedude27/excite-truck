@@ -109,7 +109,7 @@ extern void *constructNewArray();
 #pragma inline_depth(0)
 /* Call fn_801D1250 for each 0x34-byte entry in the carEntryArray array
  * (count activeCarCount). */
-void fn_801D13A0(void) {
+void updateEngineSoundEntries(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < activeCarCount) {
