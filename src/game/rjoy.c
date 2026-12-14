@@ -173,7 +173,7 @@ void wpadAlloc(int size) {
 }
 #pragma scheduling on
 extern float lbl_805651A0, lbl_805651A4;
-extern int WPADTeardown(void), fn_8005EE20(void), wudGetStatusStub(void);
+extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
 extern int fn_80128684(void);
 extern int Abend_Log(const char *, ...);
 __declspec(section ".rodata") extern int lbl_8034D8B4, lbl_8034D8E8;
@@ -203,7 +203,7 @@ int wpadFree(unsigned int handle) {
     if (eventType == 1) {
         fn_80128684();
         if (shutdownMode != 2) {
-            fn_8005EE20();
+            wpadStopOnce();
         } else {
             WPADTeardown();
         }
@@ -857,7 +857,7 @@ void *RjoyGetKpadStatus(int controllerIndex) {
 extern int lbl_802FAE80[4];
 extern float lbl_805651A0, lbl_805651A4;
 extern unsigned char lbl_80505978[];
-extern int WPADTeardown(void), fn_8005EE20(void), wudGetStatusStub(void);
+extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
 extern int fn_80128684(void);
 extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int fn_80128658(int, int *);

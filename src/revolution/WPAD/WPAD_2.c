@@ -3684,7 +3684,7 @@ void WPADiInit(void) {
 
 // Tear down the active WPAD manager state once (alarm and HID callbacks)
 // without the device-list clear performed by the full WPAD reset path.
-void fn_8005EE20(void) {
+void wpadStopOnce(void) {
     if (wpadResetDone == 0) {
         wpadResetDone = 1;
         bta_dm_post_request();
