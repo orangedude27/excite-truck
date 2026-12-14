@@ -6248,7 +6248,7 @@ copy:
 
 /* strNCmpWide: compare up to count UTF-16 code units (u16) in two buffers.
    Returns the difference (left - right) at the first mismatch or NUL, else 0. */
-extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count) {
+/* Compare up to count UTF-16 code units in two buffers; return the difference at the first mismatch or NUL, else 0. */ extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count) {
     while (count != 0) {
         u16 rightCh;
         u16 leftCh = *left;
