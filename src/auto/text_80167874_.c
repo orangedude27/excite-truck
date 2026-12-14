@@ -1502,7 +1502,7 @@ incEntry:;
 #pragma pop
 
 extern char lbl_8055A1B8;
-s32 isPoopObjectName(s32 unused, s32 name) {
+/* Return nonzero if the object name starts with the "poop" prefix used by placePoopGroup. */ s32 isPoopObjectName(s32 unused, s32 name) {
     /* Returns nonzero if the given object name starts with the "poop" prefix,
      * the names of the "poop_%d" objects placePoopGroup places. */
     s32 prefix = (s32)&lbl_8055A1B8; /* "poop" */
