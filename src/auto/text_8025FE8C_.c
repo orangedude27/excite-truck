@@ -1675,7 +1675,7 @@ s32 fn_8026257C(void) {
 }
 
 /* Clear the object's pending flag at +0x1F and reset timing state when a global flag is set. */
-void fn_80262584(void *obj) {
+void restartWidgetAnimation(void *obj) {
     if (*(u8 *)((u8 *)obj + 0x1F) && sChallengeSelectActive) {
         updateUiAnimationClock(0);
         *(u8 *)((u8 *)obj + 0x1F) = 0;
