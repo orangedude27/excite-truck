@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *createSoundObject(int, int);
-extern float lbl_8055C4F8;
+extern float sFeedbackSfxVolume;
 extern void fn_8026B260(void);
 extern void LoadFloatOption(int, void *, float *);
 extern void createFeedbackSound(void **, void *);
@@ -31,13 +31,13 @@ void fn_8026B118(void) {}
 extern int lbl_8055F4D0, lbl_8055F4CC;
 #pragma dont_inline on
 /* Get a sound object by id (via createSoundObject) into *outObj and, if found, set
- * its float at +0x8 to lbl_8055C4F8 (marking +0x4D when it changes). */
+ * its float at +0x8 to sFeedbackSfxVolume (marking +0x4D when it changes). */
 void createFeedbackSound(void **outObj, void *soundId) {
     void *obj = createSoundObject((int)soundId, 0);
     float value;
     *outObj = obj;
     if (obj != 0) {
-        value = lbl_8055C4F8;
+        value = sFeedbackSfxVolume;
         if (value != *(float *)((unsigned char *)obj + 8)) {
             *((unsigned char *)obj + 0x4D) = 1;
             *(float *)((unsigned char *)obj + 8) = value;
@@ -278,7 +278,7 @@ void fn_8026B644(void) {
     /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
     T8026B644 *cfg = (T8026B644 *)lbl_80346988;
     fn_8026B260();
-    LoadFloatOption(4, cfg->b, &lbl_8055C4F8);
+    LoadFloatOption(4, cfg->b, &sFeedbackSfxVolume);
     createFeedbackSound((void **)&heartSfx, cfg->c);
     createFeedbackSound((void **)&whoshSfx, cfg->d);
 #undef heartSfx
