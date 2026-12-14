@@ -11,7 +11,7 @@ extern s32 lbl_8055F0F8;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8023995C(void) {
+void initStateBlockDefaults(void) {
     /* Initialize global UI/state block: reset slots, set default value 0x7B, set color 0x7F000000. */
     s32 value;
     s32 *state;
@@ -30,5 +30,5 @@ void fn_8023995C(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8023995C_0)(void) = fn_8023995C;
+__declspec(section ".ctors") void (* const _ctor_fn_8023995C_0)(void) = initStateBlockDefaults;
 #pragma force_active reset
