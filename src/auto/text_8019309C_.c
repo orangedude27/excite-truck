@@ -3825,7 +3825,7 @@ extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(const void *);
 extern void fn_801DCF48(float *, float, float);
-extern int getAutomationByte5E(int), fn_801675E4(int), getAutomationEntryByte60(int), fn_80167728(int);
+extern int getAutomationByte5E(int), getAutomationEntryByte5F(int), getAutomationEntryByte60(int), fn_80167728(int);
 extern int fn_80167758(void), fn_80167768(float);
 void fn_80198530(AIDriver *o)
 {
@@ -4070,7 +4070,7 @@ void fn_80198530(AIDriver *o)
     }
   }
   fn_8018AE24((int) o->vehicle, ((unsigned int) o->flags >> 10) & 1);
-  if (fn_801675E4(o->carIndex) != 0)
+  if (getAutomationEntryByte5F(o->carIndex) != 0)
   {
     o->vehicle->field24 = 0;
   }

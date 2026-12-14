@@ -1312,7 +1312,7 @@ unsigned char getAutomationByte5E(int index) {
  * If the global state is valid, returns the byte at offset +0x5F of the
  * arg0-th 0x88-byte entry in the array pointed to by gAutomationList->items;
  * otherwise returns 0. */
-unsigned char fn_801675E4(int index) {
+unsigned char getAutomationEntryByte5F(int index) {
     void *state;
     if (!((int (*)(void))isSystemReady)()) {
         return 0;
