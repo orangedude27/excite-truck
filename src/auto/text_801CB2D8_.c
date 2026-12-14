@@ -567,7 +567,7 @@ extern void formatTenthsTime(void *, s32, f32);
 extern void formatGroupedInt(void *, s32, s32);
 extern char *__AXGetStackHead(s32);
 extern f32 getStatCurrentValue(void *);
-extern void fn_8001BB0C(int, s32, s32);
+extern void getContestEntryCountByIndex(int, s32, s32);
 extern char *getIdentSlotName(int);
 extern void startArtAnim(s32, s32);
 extern void pauseArtAnim(s32, s32);
@@ -635,7 +635,7 @@ void fillResultPanelText(void *arg0, void *arg1) {
     } else {
         formatTenthsTime(obj + 0x174, 0x14, -lbl_80558DC0[0]);
     }
-    fn_8001BB0C(getCurrentIdentSlot(), key[0], key[1]);
+    getContestEntryCountByIndex(getCurrentIdentSlot(), key[0], key[1]);
     slot = obj + 0x20;
     for (i = 0; i < 5; i++, slot += 0x3C) {
         s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))getContestRecordEntry)(getCurrentIdentSlot(), key[0], key[1], i);

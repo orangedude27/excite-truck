@@ -245,7 +245,7 @@ void shutdownStatSystem(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-void fn_8001BB0C(s32 arg0, s32 contestIdx, s32 arg2) {
+void getContestEntryCountByIndex(s32 arg0, s32 contestIdx, s32 arg2) {
     /* Call getContestEntryCount with the contest's name looked up from its table entry. */
     s32 savedArg2 = arg2;
     s32 savedArg0 = arg0;
