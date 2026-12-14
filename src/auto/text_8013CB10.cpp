@@ -801,15 +801,15 @@ extern "C" s32 fn_8013D1F0(s32 index) {
     return *(s32 *)(info + 0x10);
 }
 
-extern "C" s32 compareFloatsWithEpsilon_2(f32 a, f32 b) {
+/* qsort-style three-way float compare: 0 when |a-b| is within the zero epsilon, else the sign of a-b (+1.0f/-1.0f from the shared .sdata2 constants). */ extern "C" s32 compareFloatsWithEpsilon_2(f32 a, f32 b) {
     /* Compare a and b: return 0 if nearly equal (within epsilon), 1 if a > b, -1 if a < b. */
     f32 diff;
-    f32 absDiff;
+    f32 magnitude;
     f32 signValue;
 
     diff = a - b;
-    absDiff = (f32)__fabs((f64)diff);
-    if (absDiff <= s_floatEpsilon[0]) {
+    magnitude = (f32)__fabs((f64)diff);
+    if (magnitude <= s_floatEpsilon[0]) {
         return 0;
     }
     if (diff > lbl_805614A4) {
