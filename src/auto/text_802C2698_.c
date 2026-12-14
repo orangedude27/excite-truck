@@ -140,7 +140,7 @@ extern f32 lbl_80564ED0; /* pi/2 */
     #undef SWL_HALF_PI
 }
 #pragma scheduling reset
-void releaseSwlMapTextureSlots(void) {
+/* Free the swlmap render-target and texture slots if allocated, resetting them to NO_TEXTURE_SLOT. */ void releaseSwlMapTextureSlots(void) {
     /* Release the swlmap render-target and texture slots when allocated. */
     if (sSwlMapTargetSlot != NO_TEXTURE_SLOT) {
         RenderTargetFree(sSwlMapTargetSlot);
