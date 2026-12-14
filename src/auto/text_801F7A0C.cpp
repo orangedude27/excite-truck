@@ -3269,7 +3269,7 @@ extern "C" void *fn_801FC12C(void *arg0) {
 }
 
 #pragma pop
-extern "C" void *fn_801FC228(void *object, s32 shouldDelete) {
+extern "C" void *deleteManagedObject(void *object, s32 shouldDelete) {
     /* Destructor-style helper: install the object's vtable and optionally free it. */
 #define vtable_801FC228 lbl_8033B418
 
