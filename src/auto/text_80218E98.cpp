@@ -2553,7 +2553,7 @@ extern "C" void *initSelectorWidget(void *widget, s32 x, s32 y, void *selector, 
     return widget;
 }
 
-extern "C" s32 fn_80129BC4(void);
+extern "C" s32 isWidgetTrackingEnabled(void);
 extern "C" void *insertSortedPair(s32, s32, void *);
 extern "C" void refreshTextReadout(void *);
 extern "C" void refreshSelectorWidget(void *);
@@ -2562,7 +2562,7 @@ extern "C" void localizeDecimalSeparator(char *);
 /* When active, registers this widget's key/value pair and caches the resulting handle. */
 /* Register this selector widget in its parent's sorted widget table under its grid cell id, then cache and watch the returned entry (twin of registerWidgetCellEntry). */ extern "C" void registerSelectorWidgetEntry(void *widget) {
     void *entry;
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                              *(s32 *)((u8 *)widget + 0x2AC), widget);
         *(void **)((u8 *)widget + 0x2A8) = entry;
@@ -2753,12 +2753,12 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
     return self;
 }
 
-/* If active (fn_80129BC4), inserts the pair (field +0x2C, field +0x2AC) for self
+/* If active (isWidgetTrackingEnabled), inserts the pair (field +0x2C, field +0x2AC) for self
  * into the table via insertSortedPair, stores the result at +0x2A8, and notifies via
  * addWidgetNotifyData with tag 1 and size 4. */
 /* Registers the widget in its parent's sorted widget table under its grid cell id, then caches and watches the returned table entry. */ extern "C" void registerWidgetCellEntry(void *widget) {
     void *entry;
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x2AC), widget);
         *(void **)((u8 *)widget + 0x2A8) = entry;
@@ -3264,7 +3264,7 @@ extern "C" void *initChoiceListWidget(void *obj, s32 left, s32 top, s32 selected
     void *entry;
 
     /* If enabled, register (+0x2C0, +0x2C) and cache the returned entry at +0x2BC, then notify (tag 1, size 4). */
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x2C0), widget);
         *(void **)((u8 *)widget + 0x2BC) = entry;
@@ -3548,7 +3548,7 @@ extern "C" void fn_8021D864(void *widget) {
 /* Register this widget's tracking entry (key +0x2C, cell id +0x25C) in the sorted table, cache it at +0x258 and add the watch entry (tag 1). */ extern "C" void registerMenuTextTrackingEntry(void *widget) {
     /* If enabled, register (+0x25C, +0x2C) and cache the returned entry at +0x258, then notify (tag 1, size 4). */
     void *entry;
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
         *(void **)((u8 *)widget + 0x258) = entry;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
@@ -4705,12 +4705,12 @@ extern "C" char sliderFillImageName[];
 }
 #pragma pop
 /* Initialize this object's cached handle (+0x274) from table entry +0x278
- * under key +0x2C when fn_80129BC4() allows, then register it via addWidgetNotifyData
+ * under key +0x2C when isWidgetTrackingEnabled() allows, then register it via addWidgetNotifyData
  * with tag 1 and size 4. */
 extern "C" void fn_8021F7EC(void *object) {
     void *handle;
 
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         handle = insertSortedPair(*(s32 *)((u8 *)object + 0x2C),
                              *(s32 *)((u8 *)object + 0x278), object);
         *(void **)((u8 *)object + 0x274) = handle;
@@ -5195,7 +5195,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
 extern "C" void registerValueSliderEntry(void *widget) {
     /* If enabled, register the current selection (+0x25C) with its id (+0x2C), store the returned table entry at +0x258, and notify (tag 1, size 4). */
     void *entry;
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x25C), widget);
         *(void **)((u8 *)widget + 0x258) = entry;
         ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
@@ -5253,7 +5253,7 @@ extern "C" void *destroySliderBarWidget(void *self, s32 deletingFlag) {
 extern "C" void registerSliderBarEntry(void *widget) {
     /* If enabled, register (+0x260, +0x2C) and cache the returned entry at +0x25C, then notify (tag 1, size 4). */
     void *entry;
-    if (fn_80129BC4() != 0) {
+    if (isWidgetTrackingEnabled() != 0) {
         entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                             *(s32 *)((u8 *)widget + 0x260), widget);
         *(void **)((u8 *)widget + 0x25C) = entry;

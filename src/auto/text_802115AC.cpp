@@ -728,7 +728,7 @@ extern "C" char lbl_8055B758[];
 extern "C" s32 constructColumnWidget(void *, void *, s32, s32);
 extern "C" s32 constructIntensityFade(void *, s32, void *, s32, s32);
 extern "C" s32 constructOverlayQuadWidget(void *, char *, s32, s32, s32, f32);
-extern "C" s32 fn_80129BC4(void);
+extern "C" s32 isWidgetTrackingEnabled(void);
 extern "C" char lbl_8055B770[];
 extern "C" char lbl_8055B760[];
 extern "C" char lbl_8055B780[];
@@ -916,7 +916,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             *(s32 *)((char *)inner + 8) = *(s32 *)((char *)arg1 + 4);
             *(s32 *)((char *)inner + 4) = value2;
         }
-        if (*(u32 *)((char *)arg1 + 0x9C) == 1 || fn_80129BC4() == 0) {
+        if (*(u32 *)((char *)arg1 + 0x9C) == 1 || isWidgetTrackingEnabled() == 0) {
             void *node = operatorNew(0x260, lbl_8055B778);
             if (node != 0) node = (void *)constructDerivedWidget(node, value1,
                 *(s32 *)((char *)arg1 + 0x9C), *(s32 *)((char *)arg1 + 8),

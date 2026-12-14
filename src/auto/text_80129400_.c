@@ -340,6 +340,6 @@ void setActiveController(void *controllerIndex) {
 
 /* Always-on feature flag: reports that control/widget key-to-value registration is enabled.
  * Callers gate inserting an entry into the global name/value table on this returning nonzero. */
-s32 fn_80129BC4(void) {
+s32 isWidgetTrackingEnabled(void) {
     return 1;
 }
