@@ -251,7 +251,7 @@ done:
 
 #pragma dont_inline on
 /* Reset a 0x14-byte contest reference record to its empty state: index -1 at offset 0, all other fields 0. */
-void fn_8000822C(void *record) {
+void resetContestRef(void *record) {
     *(s32 *)((u8 *)record + 0) = -1;
     *(u32 *)((u8 *)record + 4) = 0;
     *(u32 *)((u8 *)record + 0x10) = 0;
@@ -260,13 +260,13 @@ void fn_8000822C(void *record) {
 }
 #pragma dont_inline reset
 
-#pragma dont_inline fn_8000822C
+#pragma dont_inline resetContestRef
 /* Initialize a record from a looked-up source: reset the destination, then copy
  * its first field and the field at offset 8 from the looked-up object. */
 void fn_8000824C(void *dest, s32 index) {
     void *source;
 
-    fn_8000822C(dest);
+    resetContestRef(dest);
     source = (void *)getContestSlotEntry(index);
     *(u32 *)((u8 *)dest) = *(u32 *)((u8 *)source);
     *(u32 *)((u8 *)dest + 4) = *(u32 *)((u8 *)source + 8);
