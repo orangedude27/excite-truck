@@ -73,7 +73,7 @@ extern void* gForcedEntryCount;
 s32 atoi(void);
 #pragma scheduling invalid_target
 /* Warn on the debug console when a vehicle's name belongs to no car class. */
-void warnIfUnclassifiedVehicle(s32 vehicleNum) {
+/* Print the DAVMap warning on the debug console when the vehicle's name has no car class (findChassisClassType returns VEHICLE_CLASS_UNCLASSIFIED). */ void warnIfUnclassifiedVehicle(s32 vehicleNum) {
     void *vehicleName;
     vehicleName = (void *)((char *)GetVehicleByNumber(vehicleNum) + 0x2C);
     if (GetCarClass((s32)vehicleName) == VEHICLE_CLASS_UNCLASSIFIED) {
