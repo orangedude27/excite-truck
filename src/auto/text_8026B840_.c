@@ -91,7 +91,7 @@ void fn_8026B840(void) {}
 
 #pragma dont_inline on
 /* Shapes an input value around 0 using a deadzone/linear ramp: positive side ramps from (f-deadzone)/0.8 clamped below 0, negative side ramps from (deadzone+f)/1.2 clamped above 0. */
-f32 fn_8026B844(f32 input) {
+f32 applyStickDeadzone(f32 input) {
  f32 result = lbl_80563D78;
  if (input > result) {
   f32 ramp = (input - lbl_80563D7C) / lbl_80563D80;
@@ -149,7 +149,7 @@ void fn_8026B8A0(void) {
         s = s > lbl_80563D78 ? s : lbl_80563D78;
         s = lbl_80563D94 + s * lbl_80563DA0;
         u = lbl_80563D94 * (lbl_80563DA4 * s);
-        s = lbl_8055F4F4 + k * (dt * fn_8026B844(in[0]));
+        s = lbl_8055F4F4 + k * (dt * applyStickDeadzone(in[0]));
         lbl_8055F4F4 = s;
         if (s > lbl_80563DA8) {
             lbl_8055F4F4 = s - lbl_80563DA8;
@@ -157,12 +157,12 @@ void fn_8026B8A0(void) {
             lbl_8055F4F4 = s + lbl_80563DA8;
         }
         s = lbl_80563DB0;
-        t = lbl_8055F4F8 + k * (dt * fn_8026B844(in[1]));
+        t = lbl_8055F4F8 + k * (dt * applyStickDeadzone(in[1]));
         s = s < t ? s : t;
         s = s > lbl_80563DB4 ? s : lbl_80563DB4;
         lbl_8055F4F8 = s;
-        move.z = u * (dt * -fn_8026B844(in[2]));
-        move.x = u * (dt * fn_8026B844(in[3]));
+        move.z = u * (dt * -applyStickDeadzone(in[2]));
+        move.x = u * (dt * applyStickDeadzone(in[3]));
         move.y = lbl_80563D78;
         Mtx3MultVec((f32 *)sCurrentDebugMatrix, &move.x, &mv.x);
         ((f32 *)sCurrentDebugMatrix)[9] = ((f32 *)sCurrentDebugMatrix)[9] + mv.x;
@@ -932,8 +932,8 @@ void fn_8026C014(s32 arg0, void *arg1) {
                 switch ((s32) lbl_8055F4E0) {       /* switch 1; irregular */
                 case 4:                             /* switch 1 */
                 case 0:                             /* switch 1 */
-                    temp_f28_3 = temp_f30_2 * fn_8026B844((*(f32 *)(localFrame + (0x2a4 - 0x10))));
-                    temp_f1_5 = -fn_8026B844((*(f32 *)(localFrame + (0x2a8 - 0x10))));
+                    temp_f28_3 = temp_f30_2 * applyStickDeadzone((*(f32 *)(localFrame + (0x2a4 - 0x10))));
+                    temp_f1_5 = -applyStickDeadzone((*(f32 *)(localFrame + (0x2a8 - 0x10))));
                     (*(f32 *)(localFrame + (0xc0 - 0x10))) = temp_f28_3;
                     temp_f1_6 = temp_f30_2 * temp_f1_5;
                     (*(f32 *)(localFrame + (0xc4 - 0x10))) = var_f27 * temp_f30_2;
@@ -960,7 +960,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))) = (f32) ((*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))) + (*(f32 *)(localFrame + (0x58 - 0x10))));
                     break;
                 case 1:                             /* switch 1 */
-                    temp_f0_10 = -fn_8026B844((*(f32 *)(localFrame + (0x2a8 - 0x10))));
+                    temp_f0_10 = -applyStickDeadzone((*(f32 *)(localFrame + (0x2a8 - 0x10))));
                     (*(f32 *)(localFrame + (0xa4 - 0x10))) = lbl_80563D78;
                     temp_f0_11 = temp_f31_2 * temp_f0_10;
                     (*(f32 *)(localFrame + (0xac - 0x10))) = lbl_80563D78;
@@ -998,7 +998,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                     break;
                 case 3:                             /* switch 1 */
                     temp_r28 = (f32 *)(globalBase + 0x58);
-                    temp_f8 = temp_f31_2 * fn_8026B844((*(f32 *)(localFrame + (0x2b0 - 0x10))));
+                    temp_f8 = temp_f31_2 * applyStickDeadzone((*(f32 *)(localFrame + (0x2b0 - 0x10))));
                     temp_f7_7 = (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))) + ((*(f32 *)((u8 *)(globalBase) + (0x58))) * temp_f8);
                     temp_f6_4 = (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x28))) + ((*(f32 *)((u8 *)(temp_r28) + (4))) * temp_f8);
                     temp_f4_3 = lbl_80563DEC * (var_f29 * temp_f31_2);
@@ -1009,14 +1009,14 @@ void fn_8026C014(s32 arg0, void *arg1) {
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))) = temp_f3_4;
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x28))) = temp_f2_4;
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))) = (f32) (temp_f5_2 + ((*(f32 *)((u8 *)(temp_r28) + (0x14))) * temp_f4_3));
-                    temp_f6_5 = temp_f31_2 * -fn_8026B844((*(f32 *)(localFrame + (0x2ac - 0x10))));
+                    temp_f6_5 = temp_f31_2 * -applyStickDeadzone((*(f32 *)(localFrame + (0x2ac - 0x10))));
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))) = (f32) ((*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))) + ((*(f32 *)((u8 *)(temp_r28) + (0x18))) * temp_f6_5));
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x28))) = (f32) ((*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x28))) + ((*(f32 *)((u8 *)(temp_r28) + (0x1C))) * temp_f6_5));
                     (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))) = (f32) ((*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))) + ((*(f32 *)((u8 *)(temp_r28) + (0x20))) * temp_f6_5));
                     break;
                 case 2:                             /* switch 1 */
-                    temp_f28_4 = temp_f30_2 * fn_8026B844((*(f32 *)(localFrame + (0x2a4 - 0x10))));
-                    temp_f1_8 = -fn_8026B844((*(f32 *)(localFrame + (0x2a8 - 0x10))));
+                    temp_f28_4 = temp_f30_2 * applyStickDeadzone((*(f32 *)(localFrame + (0x2a4 - 0x10))));
+                    temp_f1_8 = -applyStickDeadzone((*(f32 *)(localFrame + (0x2a8 - 0x10))));
                     (*(f32 *)(localFrame + (0x90 - 0x10))) = temp_f28_4;
                     temp_f1_9 = temp_f30_2 * temp_f1_8;
                     (*(f32 *)(localFrame + (0x94 - 0x10))) = var_f27 * temp_f30_2;
