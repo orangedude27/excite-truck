@@ -318,19 +318,19 @@ void fn_8017EB78(void *child) {
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 int initDriverSystem(void) {
-    int zero;
-    int one;
+    int zeroValue;
+    int oneValue;
 
     /* Initialize global player/object state slots and run startup setup. */
-    zero = 0;
-    one = 1;
-    driverUpdateSuspended = zero;
-    driverSystemActive = one;
-    driverSmoothing = zero;
-    driverInterfaces[0] = (Unk8017Object *)zero;
-    driverInterfaces[1] = (Unk8017Object *)zero;
-    driverInterfaces[2] = (Unk8017Object *)zero;
-    driverInterfaces[3] = (Unk8017Object *)zero;
+    zeroValue = 0;
+    oneValue = 1;
+    driverUpdateSuspended = zeroValue;
+    driverSystemActive = oneValue;
+    driverSmoothing = zeroValue;
+    driverInterfaces[0] = (Unk8017Object *)zeroValue;
+    driverInterfaces[1] = (Unk8017Object *)zeroValue;
+    driverInterfaces[2] = (Unk8017Object *)zeroValue;
+    driverInterfaces[3] = (Unk8017Object *)zeroValue;
     applyDriverOptions();
     return 1;
 }
