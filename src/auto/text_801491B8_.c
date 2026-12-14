@@ -3415,7 +3415,7 @@ extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
 extern f32 fn_801B306C(void);
-extern s32 fn_801B2F2C(s32), getVehicleSlotIndex(s32), activateNearbyRecords(s32);
+extern s32 isDeitySlotFinished(s32), getVehicleSlotIndex(s32), activateNearbyRecords(s32);
 extern void updatePickupGroups(void), fn_80167840(void), warnPlayerCannotFinish(f32);
 extern void fn_801688B4(s32);
 extern void *getSceneState(void);
@@ -3510,7 +3510,7 @@ void fn_80150BDC(void *arg0) {
         f32 ff30 = lbl_80561648, ff29 = lbl_8056166C;
         for (r29 = 0; r29 < gCarCount; r29++, r28 += 0xC0, r31p += 0x1C) {
             fn_80149F2C(r28, b + 0x14, b + 0x220);
-            if (fn_801B2F2C(r29) == 0) {
+            if (isDeitySlotFinished(r29) == 0) {
                 s32 over = *(f32 *)(b + 0x8D4) > *(f32 *)(b + 0x8DC);
                 if (over) {
                     if (*(u8 *)(r28 + 0xA0) == 0) latchCarFinish(r28);

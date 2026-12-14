@@ -4341,7 +4341,7 @@ extern "C" void resetArrayTracker(ArrayTracker* group) {
     }
 }
 
-extern "C" s32 fn_801B2F2C(s32);
+extern "C" s32 isDeitySlotFinished(s32);
 extern "C" s32 isArenaSlotAvailable(s32);
 extern "C" s32 fn_80161BB8(void);
 extern "C" s32 fn_80161C4C(void);
@@ -4351,7 +4351,7 @@ extern "C" s32 fn_80161C4C(void);
 /* Sum the eligible bonus trackers' contributions for a racer while the group is active and the challenge is in progress, then advance the group's counter-sound indicator to its next state. */ extern "C" f32 BonusGroup_scoreRacer(void* manager, void* racer) {
     /* Sum the items' score contributions for a racer while its truck slot is eligible and the
      * challenge is active, then advance the manager's indicator subobject (+0x50) one state. */
-    #define TRUCK_SLOT_DONE   fn_801B2F2C
+    #define TRUCK_SLOT_DONE   isDeitySlotFinished
     #define TRUCK_SLOT_OK     isArenaSlotAvailable
     #define CHALLENGE_OVER    fn_80161BB8
     #define CHALLENGE_RUNNING fn_80161C4C

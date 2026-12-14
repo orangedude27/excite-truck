@@ -93,7 +93,7 @@ extern float lbl_80561CD8;
 extern float lbl_80561D34;
 extern char lbl_80332478[];
 extern int lbl_8055A3AC;
-extern int fn_801B2F2C(int);
+extern int isDeitySlotFinished(int);
 extern float lbl_8055E4E0;
 extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
@@ -2486,7 +2486,7 @@ int fn_8018A100(void *truck) {
 
 #pragma cplusplus on
 /* fn_80155700 calls this on a truck just after queueing the hit sound for it:
-   unless that truck's car slot has already finished the race -- fn_801B2F2C reads
+   unless that truck's car slot has already finished the race -- isDeitySlotFinished reads
    the "finished" byte at 0x79 of the slot's 0x80-byte record in the slot table
    sDeitySlotTable, and the truck keeps its slot index at +0x1EC -- it clears the
    truck's +0x25BC timer and raises the flag of the sound set the truck owns at
@@ -2494,7 +2494,7 @@ int fn_8018A100(void *truck) {
    CarSound+0x72); its per-frame update uses the flag to start or stop the
    "invulnerable.sfx" sound (fn_8020E598). */
 extern "C" void requestTruckInvulnerableSound(void *truck) {
-    if (fn_801B2F2C(*(int *)((u8 *)truck + 0x1EC)) == 0) {
+    if (isDeitySlotFinished(*(int *)((u8 *)truck + 0x1EC)) == 0) {
         /* The truck's CarSound (src/game/waterbounce.c).  MWCC keeps two reserved
            slots above the first declared virtual, so the flag setter is the 13th
            virtual declared here. */
