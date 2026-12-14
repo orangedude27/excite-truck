@@ -11,7 +11,6 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void initStateBlock(void) {
-    /* Initialize global UI/state block: reset slots, set default value 0x7B, set color 0x7F000000. */
     s32 value;
     s32 *state;
     fn_8000D838(&lbl_8055EFB0);
