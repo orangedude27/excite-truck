@@ -1742,6 +1742,8 @@ extern void fn_80070B54(void);
 #define btu_cb_timer_reg(i)     (btu_cb + (i) * 8)          /* tBTU_TIMER_REG  */
 #define btu_cb_event_reg(i)     (btu_cb + 0x10 + (i) * 8)   /* tBTU_EVENT_REG  */
 #define btu_cb_timer_queue      ((TIMER_LIST_Q *)(btu_cb + 0x40))
+#define btu_cb_acl_pkt_size     ((u16 *)(btu_cb + 0x7E))    /* hcit_acl_pkt_size */
+#define btu_cb_cmd_window       ((u16 *)(btu_cb + 0x80))    /* hci_cmd_cb[0].cmd_window */
 
 /* callback types of btu.h */
 typedef void (*tBTU_TIMER_CALLBACK)(TIMER_LIST_ENT *p_tle);
