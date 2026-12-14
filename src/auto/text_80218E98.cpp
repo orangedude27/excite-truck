@@ -2429,7 +2429,7 @@ extern f32 lbl_805634FC; /* 25.0f, icon width/height */
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void fn_8021BD48(void *widget, s32 textStyle) {
+extern "C" void drawWidgetLabel(void *widget, s32 textStyle) {
 #define SetTextStyle gxCanvasSwitch
 #define DrawFormattedText drawFormattedText
     /* Draws this widget's label/text using its font, position, and string id/data field. */
