@@ -1061,12 +1061,12 @@ extern s32 gUiTextScaleDivisor;
 #pragma processor 750
 #pragma paired_single off
 #pragma fp_contract off
-f32 scaledTextHeight(f32 value) {
+/* Scale a value by the UI text scale (gUITextScale) and the default font's glyph height. */ f32 scaledTextHeight(f32 value) {
     /* Scale a value by the UI text scale factor (gUITextScale) and a count
      * queried from the UI/font object (gDefaultUiFont). */
-    f32 count;
-    count = (f32)fontGlyphHeight(gDefaultUiFont);
-    return gUITextScale * (value * count);
+    f32 glyphHeight;
+    glyphHeight = (f32)fontGlyphHeight(gDefaultUiFont);
+    return gUITextScale * (value * glyphHeight);
 }
 #pragma pop
 /* Scale an integer value by the default UI font's metric using fixed point:
@@ -2608,13 +2608,13 @@ extern s32 sScreenWidth, sHudColorGray;
 extern f32 lbl_80560288, lbl_80560290, lbl_805602A0, lbl_805602A4, lbl_805602A8, lbl_805602AC, lbl_805602B0, lbl_805602B4;
 extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_common_subs on
 void fn_8000E874(s32 arg0) {
     char buf[16];
-    char *base;
     char *entry, *end;
     s32 i, a, b, color;
-    f32 width, y, h, inset, x, x1, x2, y1, aWidth, limit, half, twenty;
+    f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
     if (*(s32 *)((char *)&lbl_80351214 + 0x288) < 1) return;
     if (arg0 < 0) width = fn_80011E34();
     else width = fn_80011DEC(arg0);
@@ -2623,15 +2623,19 @@ void fn_8000E874(s32 arg0) {
     a = fn_8000DFA8(0);
     h = getPictureHeight(lbl_80351214, a);
     limit = fn_80011EC8(arg0) - h;
-    y = (limit > 0.0f ? limit : 0.0f) + y;
-    base = (char *)&lbl_80351214;
-    inset = *(u8 *)(base+4) ? 56.0f : 0.0f;
-    
-    half = gFloatHalf; twenty = lbl_805602B4;
-    entry = base + 8;
+    v = 0.0f;
+    v = v < limit ? v : limit;
+    y = v + y;
+    inset = *(u8 *)((char *)&lbl_80351214 + 4) ? 56.0f : 0.0f;
     end = (char *)&lbl_80351214;
+    entry = end + 8;
     limit = 0.0f;
+    color = sHudColorGray;
+    two = lbl_805602B0;
+    half = gFloatHalf;
+    twenty = lbl_805602B4;
     for (i = 0; i < *(s32 *)(end + 0x288); entry += 0x40, i++) {
+        f32 x1, x2;
         a = fn_8000DFA8(*(s32 *)(entry + 0x38));
         b = fn_8000DFC0(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(lbl_80351214, a) + inset;
@@ -2645,40 +2649,44 @@ void fn_8000E874(s32 arg0) {
         y1 = 1.0f + (y - h * half);
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry+0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.1f, x1, y1, entry);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.1f, x1, y1, entry);
             break;
         case 2:
-            drawScaledText(-1, 0x12, (const char *)&lbl_80558AC4, 1.4f, x1, y1, *(s32 *)(entry+0x2c), entry);
+            drawScaledText(-1, 0x12, (const char *)&lbl_80558AC4, 1.4f, x1, y1, *(s32 *)(entry + 0x2c), entry);
             break;
         case 3:
-            sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry+0x2c));
-            switch (*(s32 *)(entry+0x30)) {
-            case 5: formatOrdinalString(*(s32 *)(entry+0x2c), (s32)buf); break;
-            case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry+0x2c)); break;
+            sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry + 0x2c));
+            switch (*(s32 *)(entry + 0x30)) {
+            case 5:
+                formatOrdinalString(*(s32 *)(entry + 0x2c), (s32)buf);
+                break;
+            case 6:
+                sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c));
+                break;
             }
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry+0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry+0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x-4.0f, y1, buf);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x - 4.0f, y1, buf);
             break;
         case 4:
             drawScaledText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            drawScaledText(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
+            drawScaledText(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
             drawScaledText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > 0.1f)
-                drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x-4.0f, y1, *(s32 *)(entry+0x2c), *(s32 *)(entry+0x30));
+                drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
-            a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x2, y1);
             break;
         case 7:
-            a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x2, y1);
-            drawSolidQuad(sHudColorGray, x2 + ((f32)*(s32 *)(entry+0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f*half, 2.0f, 17.0f);
+            drawSolidQuad(color, x2 + ((f32)*(s32 *)(entry + 0x34) * 89.0f) / 100.0f - 1.0f, y1 + 17.0f * half, two, 17.0f);
             break;
         case 8:
-            a = hudBarColorForPercent(*(s32 *)(entry+0x2c));
+            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x2 + inset, y1);
             break;
         case 9:
@@ -2686,11 +2694,12 @@ void fn_8000E874(s32 arg0) {
             break;
         case 10:
             aWidth = y1 + half * twenty;
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry+0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            if (*(s32 *)(entry+0x30) >= 0) ((void (*)(s32,s32,f32,f32,f32,f32))fn_80010E94)(lbl_8055D4CC, *(s32 *)(entry+0x30), x1, aWidth, twenty, twenty);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            if (*(s32 *)(entry + 0x30) >= 0)
+                ((void (*)(s32, s32, f32, f32, f32, f32))fn_80010E94)(lbl_8055D4CC, *(s32 *)(entry + 0x30), x1, aWidth, twenty, twenty);
             break;
         }
-        limit = limit > *(f32 *)(entry+0x3c) ? limit : *(f32 *)(entry+0x3c);
+        limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
         y -= h - 1.0f;
     }
     a = fn_8000DFA8(0);
@@ -2698,8 +2707,9 @@ void fn_8000E874(s32 arg0) {
     getPictureWidth(lbl_80351214, a);
     getPictureWidth(lbl_80351214, b);
     getPictureHeight(lbl_80351214, a);
+    x = (f32)sScreenWidth;
 }
-#pragma opt_common_subs reset
+#pragma pop
 /* The draw scale of a DCIT center item of the given kind.
  * With more than two racers every center item draws at 1.0; kinds 12 and 14 use
  * 1.5, kind 13 uses 1.8 and kind 11 uses 1.0.  Any other kind is a fatal error. */
