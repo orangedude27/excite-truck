@@ -27,7 +27,7 @@ extern int sceneObjectMatchesName(int, int);
 extern void *fn_80287E80(int, int);
 int getTrackCount(void);
 int releaseTextureRef(int);
-extern int lbl_8055C990;
+extern int truckLightsTextureRef;
 extern int lbl_8055C994;
 #pragma scheduling off
 /* Trivial constructor registered for the RotationAxis object pool (see
@@ -56,7 +56,7 @@ void fn_80294970(void)
   extern char lbl_804B42F0[];
   extern char lbl_803492D0[];
   extern int lbl_8055C994;
-  extern int lbl_8055C990;
+  extern int truckLightsTextureRef;
   extern float lbl_80564518;
   extern float lbl_8056451C;
   extern float lbl_80564520;
@@ -78,7 +78,7 @@ void fn_80294970(void)
     obj += 0x184;
   }
 
-  lbl_8055C990 = RegisterTextureByName(base->lights, 0);
+  truckLightsTextureRef = RegisterTextureByName(base->lights, 0);
   lbl_8055C994 = RegisterTextureByName(base->glow, 0);
   if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
@@ -137,9 +137,9 @@ void fn_80294970(void)
 /* Releases the two cached truck effect handles and resets them; iterates truck slots. */
 void shutdownTruckEffectTextures(void) {
     int truckIndex;
-    releaseTextureRef(lbl_8055C990);
+    releaseTextureRef(truckLightsTextureRef);
     releaseTextureRef(lbl_8055C994);
-    lbl_8055C990 = -1;
+    truckLightsTextureRef = -1;
     truckIndex = 0;
     lbl_8055C994 = -1;
     while (truckIndex < getTrackCount()) {
@@ -410,7 +410,7 @@ void fn_80294ED4(void)
   temp_r3 = DrawList_getCurrentMatrix();
   spD4 = *((Vec80295 *) temp_r3);
   spC8 = *((Vec80295 *) (((unsigned char *) temp_r3) + 0xC));
-  DrawList_ResetAndBeginMode2(lbl_8055C990);
+  DrawList_ResetAndBeginMode2(truckLightsTextureRef);
   temp_f29 = lbl_80564518;
   temp_f30 = lbl_8056451C;
   temp_f31 = lbl_80564540;
