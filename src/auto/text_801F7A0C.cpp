@@ -3509,8 +3509,8 @@ extern "C" void *destroyBatchedGob(BatchedGob *node, s32 shouldDelete) {
 
 /* Draw pass for one batched-GOB node outside the batched run: if the node is not
  * claimed by the batched pass (batchDraw clear) and the model system's draw gate
- * (canSubmitStaticModels) allows it, submit its model instance at the world matrix the node
- * carries, keeping every draw group but the first four. */
+ * (canSubmitStaticModels) allows it, submit its model instance at the world matrix
+ * the node carries, keeping every draw group but the first four. */
 extern "C" void drawGobNode(BatchedGob *node) {
     if (node->batchDraw == 0 && canSubmitStaticModels() != 0) {
         ModelDraw(node->gobId, node->world, -1, GOB_GROUP_MASK);
