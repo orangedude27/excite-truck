@@ -2218,7 +2218,8 @@ void fn_8006A39C(u32 pAlarm, u32 pContext)
     switch (substate) {
     case 1:
         if (SCCheckStatus() == 0 && SCSetBtDeviceInfoArray(lbl_80393058) != 0) {
-            SCFlushAsync(fn_80068F28);
+            void wudShutFlushCallback(s32);
+    SCFlushAsync(wudShutFlushCallback);
             substate = 2;
         } else {
             substate = 1;
