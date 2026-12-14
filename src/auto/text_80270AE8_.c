@@ -721,281 +721,395 @@ extern "C" float PSVECDotProduct(const float *, const float *);
 struct W12 { int w[12]; };
 extern "C" void fn_80271624(int mode, void *arg1)
 {
-    struct Ent {
-        float cur[3];
-        float curB[3];
-        float curC;
-        unsigned char active;
-        unsigned char flags;
-        unsigned char pad1E[2];
-        float from[3];
-        float to[3];
-        float fromB[3];
-        float toB[3];
-        float fromC;
-        float toC;
-        int mode;
-        int pad5C;
-    };
-    struct Rec { char pad0[0x18]; int choice[16]; int count; int pad5C; };
-    struct Zone { int pad0; float a0, b0, a1, b1; int pad14[2]; };
-    struct Table {
-        struct { int f0, f4, f8, count; } hdr;
-        char pad10[0x60];
-        Ent ents[200];
-        Rec recs[32];
-        char pad5770[0x10];
-        Zone zones[1];
-    };
-    Table *tbl = (Table *)gRegionGroups;
-    char *cam;
-    Ent *e;
-    int arg;
-    int changed;
-    int idx;
-    char *o = (char *)arg1;
-
-    cam = (char *)(*(Manager **)(*(char **)(o + 0x140) + 0x270))->getCamera();
-    switch (*(char **)(cam + 4) != 0 ? *(unsigned char *)(*(char **)(cam + 4) + 0x34) : 3) {
+  void *s;
+  struct Ent
+  {
+    float cur[3];
+    float curB[3];
+    float curC;
+    unsigned char active;
+    unsigned char flags;
+    unsigned char pad1E[2];
+    float from[3];
+    float to[3];
+    float fromB[3];
+    float toB[3];
+    float fromC;
+    float toC;
+    int mode;
+    int pad5C;
+  };
+  struct Rec
+  {
+    char pad0[0x18];
+    int choice[16];
+    int count;
+    int pad5C;
+  };
+  struct Zone
+  {
+    int pad0;
+    float a0;
+    float b0;
+    float a1;
+    float b1;
+    int pad14[2];
+  };
+  struct Table
+  {
+    struct 
+    {
+      int f0;
+      int f4;
+      int f8;
+      int count;
+    } hdr;
+    char pad10[0x60];
+    Ent ents[200];
+    Rec recs[32];
+    char pad5770[0x10];
+    Zone zones[1];
+  };
+  Table *tbl = (Table *) gRegionGroups;
+  char *cam;
+  int arg;
+  int changed;
+  int idx;
+  Ent *e;
+  char *o = (char *) arg1;
+  float temp;
+  cam = (char *) (*((Manager **) ((*((char **) (o + 0x140))) + 0x270)))->getCamera();
+  switch (((*((char **) (cam + 4))) != 0) ? (*((unsigned char *) ((*((char **) (cam + 4))) + 0x34))) : (3))
+  {
     case 1:
-        arg = 0;
-        break;
+      arg = 0;
+      break;
+
     case 2:
-        arg = 1;
-        break;
+      arg = 1;
+      break;
+
     default:
-        if (lbl_8055F55C == 0) {
-            lbl_8055F55C = 1;
-            Abend_Log(lbl_8055C59C, lbl_80346E9C);
-        }
+      if (lbl_8055F55C == 0)
+    {
+      lbl_8055F55C = 1;
+      Abend_Log(lbl_8055C59C, lbl_80346E9C);
+    }
+
     case 0:
-        arg = tbl->hdr.count + 2;
-        break;
-    }
-    fn_80270B50();
-    if (lbl_8055F548 > 1) {
-        changed = 0;
-        if (mode == 11) {
-            idx = findBestRegion(*(void **)(o + 0x140), arg);
-            if (idx >= 0) {
-                *(int *)(o + 0x14C) = idx;
-                if (idx != *(int *)(o + 0x150)) {
-                    Rec *rec;
-                    *(int *)(o + 0x150) = idx;
-                    rec = &tbl->recs[idx];
-                    changed = 1;
-                    *(int *)(o + 0x148) = rec->choice[randomIntInRange(6, 0, rec->count)];
-                }
-            }
-        } else {
-            idx = -1;
+      arg = tbl->hdr.count + 2;
+      break;
+
+  }
+
+  fn_80270B50();
+  if (lbl_8055F548 > 1)
+  {
+    changed = 0;
+    if (mode == 11)
+    {
+      idx = findBestRegion(*((void **) (o + 0x140)), arg);
+      if (idx >= 0)
+      {
+        *((int *) (o + 0x14C)) = idx;
+        if (idx != (*((int *) (o + 0x150))))
+        {
+          Rec *rec;
+          *((int *) (o + 0x150)) = idx;
+          rec = &tbl->recs[idx];
+          *((int *) (o + 0x148)) = rec->choice[randomIntInRange(6, 0, rec->count)];
+          changed = 1;
         }
-        if (idx >= 0) {
-            e = &tbl->ents[*(int *)(o + 0x148)];
-            if (e->active != 0) {
-                if (cameraDebugFlag != 0) {
-                    Zone *z = &tbl->zones[idx];
-                    float a = z->a0;
-                    float b = z->b0;
-                    float t = lbl_80563F48;
-                    float v = cameraPeriod;
-                    float r;
-                    if (a >= b) {
-                        if (v >= a)
-                            b += ((float *)(*(char **)(cam + 0x2C) + 8))[*(char **)(cam + 4) != 0 ? *(unsigned char *)(*(char **)(cam + 4) + 0x34) : 3];
-                        else
-                            a -= ((float *)(*(char **)(cam + 0x2C) + 8))[*(char **)(cam + 4) != 0 ? *(unsigned char *)(*(char **)(cam + 4) + 0x34) : 3];
-                    }
-                    if (a <= v && v <= b) {
-                        t = (v - a) / (b - a);
-                    } else {
-                        a = z->a1;
-                        b = z->b1;
-                        if (a >= b) {
-                            if (v >= a)
-                                b += ((float *)(*(char **)(cam + 0x2C) + 8))[*(char **)(cam + 4) != 0 ? *(unsigned char *)(*(char **)(cam + 4) + 0x34) : 3];
-                            else
-                                a -= ((float *)(*(char **)(cam + 0x2C) + 8))[*(char **)(cam + 4) != 0 ? *(unsigned char *)(*(char **)(cam + 4) + 0x34) : 3];
-                        }
-                        if (a <= v && v <= b)
-                            t = (v - a) / (b - a);
-                    }
-                    if (t < lbl_80563F44) {
-                        r = lbl_80563F44;
-                    } else if (t > lbl_80563F50) {
-                        r = lbl_80563F50;
-                    } else if (t > lbl_80563F48) {
-                        r = t * (lbl_80563F54 * t * t) + lbl_80563F58 * t * t;
-                    } else {
-                        r = t * (lbl_80563F54 * t * t) - lbl_80563F58 * t * t;
-                    }
-                    {
-                        float p[3], q[3];
-                        p[0] = e->from[0] + r * (e->to[0] - e->from[0]);
-                        p[1] = e->from[1] + r * (e->to[1] - e->from[1]);
-                        p[2] = e->from[2] + r * (e->to[2] - e->from[2]);
-                        e->cur[0] = p[0];
-                        e->cur[1] = p[1];
-                        e->cur[2] = p[2];
-                        q[0] = e->fromB[0] + r * (e->toB[0] - e->fromB[0]);
-                        q[1] = e->fromB[1] + r * (e->toB[1] - e->fromB[1]);
-                        q[2] = e->fromB[2] + r * (e->toB[2] - e->fromB[2]);
-                        e->curB[0] = q[0];
-                        e->curB[1] = q[1];
-                        e->curB[2] = q[2];
-                        e->curC = e->fromC + r * (e->toC - e->fromC);
-                    }
-                } else {
-                    e->cur[0] = e->from[0];
-                    e->cur[1] = e->from[1];
-                    e->cur[2] = e->from[2];
-                    e->curB[0] = e->fromB[0];
-                    e->curB[1] = e->fromB[1];
-                    e->curB[2] = e->fromB[2];
-                    e->curC = e->fromC;
-                }
-            }
+      }
+    }
+    else
+    {
+      idx = -1;
+    }
+    if (idx >= 0)
+    {
+      e = &tbl->ents[*((int *) (o + 0x148))];
+      if (e->active != 0)
+      {
+        if (cameraDebugFlag != 0)
+        {
+          Zone *z = &tbl->zones[idx];
+          float a = z->a0;
+          float b = z->b0;
+          float t = lbl_80563F48;
+          float v = cameraPeriod;
+          float r;
+float __repair_r_1;
+          if (a >= b)
+          {
+            if (v >= a)
             {
-                float zero = lbl_80563F48;
-                *(float *)(o + 0x7C) = e->cur[0];
-                *(float *)(o + 0x80) = e->cur[1];
-                *(float *)(o + 0x84) = e->cur[2];
-                *(float *)(o + 0x120) = zero;
-                *(float *)(o + 0x124) = zero;
-                *(float *)(o + 0x128) = zero;
+              b += ((float *) ((*((char **) (cam + 0x2C))) + 8))[((*((char **) (cam + 4))) != 0) ? (*((unsigned char *) ((*((char **) (cam + 4))) + 0x34))) : (3)];
             }
-            if (lbl_8055F54C != e->mode)
-                invalidateIndex(o + 0x1EC);
-            if (e->flags & 2) {
-                void *s = isPhysicsReady();
-                NoiseWalk_Advance(o + 0x160, KERNEL_GetTimeMs(), s);
-                fn_80266070(o + 0x160, o + 0x4C, o + 0xE4, o + 0x12C);
-            } else {
-                *(float *)(o + 0x4C) = *(float *)(o + 0xE4);
-                *(float *)(o + 0x50) = *(float *)(o + 0xE8);
-                *(float *)(o + 0x54) = *(float *)(o + 0xEC);
+            else
+            {
+              a -= ((float *) ((*((char **) (cam + 0x2C))) + 8))[((*((char **) (cam + 4))) != 0) ? (*((unsigned char *) ((*((char **) (cam + 4))) + 0x34))) : (3)];
             }
-            if (e->flags & 1) {
-                void *s = isPhysicsReady();
-                float v;
-                SplineCursor_Advance(o + 0x178, KERNEL_GetTimeMs(), s, changed, *(float *)(o + 0xBC));
-                v = *(float *)(o + 0x180) + *(float *)(o + 0x184) * (*(float *)(o + 0xBC) - *(float *)(o + 0x180));
-                *(float *)(o + 0x194) = v;
-                *(float *)(o + 0xBC) = v;
+          }
+          if ((a <= v) && (v <= b))
+          {
+            t = (v - a) / (b - a);
+          }
+          else
+          {
+            a = z->a1;
+            b = z->b1;
+            if (a >= b)
+            {
+              if (v >= a)
+              {
+                b += ((float *) ((*((char **) (cam + 0x2C))) + 8))[((*((char **) (cam + 4))) != 0) ? (*((unsigned char *) ((*((char **) (cam + 4))) + 0x34))) : (3)];
+              }
+              else
+              {
+                a -= ((float *) ((*((char **) (cam + 0x2C))) + 8))[((*((char **) (cam + 4))) != 0) ? (*((unsigned char *) ((*((char **) (cam + 4))) + 0x34))) : (3)];
+              }
             }
-            switch (e->mode) {
-            case 1:
-                fn_80274730(o, lbl_80563F4C * e->curC, lbl_80563F44, lbl_80563F44, lbl_80563F48);
-                break;
-            case 5: {
-                float vec[3];
-                lbl_8055F480 = 1;
-                vec[0] = lbl_80563F5C;
-                vec[1] = lbl_80563F50;
-                vec[2] = lbl_80563F48;
-                fn_802749FC(o, vec);
-                break;
+            if ((a <= v) && (v <= b))
+            {
+              t = (v - a) / (b - a);
             }
-            case 4:
-                fn_802704D4(4, o);
-                break;
-            case 2:
-                fn_80274E94(o);
-                break;
-            case 3:
-                placeCameraMode3(o);
-                break;
-            case 12: {
-                float tmp[3];
-                float f = fn_802715F0(e);
-                fn_802715C4(tmp, e);
-                fn_80266A0C(o, tmp, e, f);
-                break;
-            }
-            case 0: {
-                float tmp[3];
-                float f = fn_802715F0(e);
-                fn_802715C4(tmp, e);
-                fn_80274F74(o, tmp, f);
-                break;
-            }
-            case 17:
-                updateLookAtDistance(o, e->curB[0], e->curB[1]);
-                break;
-            case 16:
-                fn_802751AC(o);
-                break;
-            case 7:
-                fn_80275410(o);
-                break;
-            case 8:
-                fn_802756A4(o);
-                break;
-            case 9:
-                fn_80275938(o);
-                break;
-            case 6:
-                fn_80275B9C(o, lbl_80563F60, lbl_80563F64, lbl_80563F50);
-                break;
-            case 10:
-                fn_80275D0C(o);
-                break;
-            default:
-                Abend_Panic(lbl_80346EC8);
-                break;
-            }
-            lbl_8055F54C = e->mode;
-            if (e->flags & 1)
-                adjustCameraPositionAlongDirection(o + 0x178, o + 0x7C, o + 0x7C, o + 0x70, o + 0x4C);
-            if (e->flags & 4)
-                fn_80266388(o + 0x188, isPhysicsReady(), o + 0x58, e, *(void **)(o + 0x140));
-            if (e->flags & 8) {
-                float d[3];
-                float dot;
-                d[0] = *(float *)(o + 0xE4) - *(float *)(o + 0x7C);
-                d[1] = *(float *)(o + 0xE8) - *(float *)(o + 0x80);
-                d[2] = *(float *)(o + 0xEC) - *(float *)(o + 0x84);
-                dot = PSVECDotProduct(d, (float *)(o + 0x70));
-                dot = (lbl_8055C598 < lbl_80563F48) ? dot : lbl_8055C598;
-                dot = (dot > lbl_80563F68) ? dot : lbl_80563F68;
-                *(float *)(o + 0x1A0) = dot;
-            }
-        } else if (idx != -10) {
-            float a[3];
-            float m[9];
-            int w;
-            a[0] = lbl_80563F48;
-            a[1] = lbl_80563F6C;
-            a[2] = lbl_80563F48;
-            m[0] = lbl_80563F50;
-            m[1] = lbl_80563F48;
-            m[2] = lbl_80563F48;
-            m[3] = lbl_80563F48;
-            m[4] = lbl_80563F48;
-            m[5] = lbl_80563F50;
-            m[6] = lbl_80563F48;
-            m[7] = lbl_80563F44;
-            m[8] = lbl_80563F48;
-            transformPoint(o + 0x7C, a, o + 0xC0);
-            mat33Mul(o + 0x58, m, o + 0xC0);
-            for (w = 0; w < 12; w++)
-                ((int *)sCurrentDebugMatrix)[w] = ((int *)(o + 0x58))[w];
+          }
+          if (t < lbl_80563F44)
+          {
+            r = lbl_80563F44;
+          }
+          else
+            if (t > lbl_80563F50)
+          {
+            __repair_r_1 = lbl_80563F50;
+          }
+          else
+            if (t > lbl_80563F48)
+          {
+            float temp2;
+            temp = lbl_80563F54 * t;
+            temp2 = lbl_80563F58 * t;
+            r = (t * (temp * t)) + (temp2 * t);
+          }
+          else
+          {
+            r = (t * ((lbl_80563F54 * t) * t)) - ((lbl_80563F58 * t) * t);
+          }
+          {
+            float p[3];
+            float q[3];
+            p[1] = e->from[1] + (r * (e->to[1] - e->from[1]));
+            p[2] = e->from[2] + (r * (e->to[2] - ((float) e->from[2])));
+            p[0] = e->from[0] + (r * (e->to[0] - e->from[0]));
+            e->cur[0] = p[0];
+            e->cur[1] = p[1];
+            e->cur[2] = p[2];
+            q[1] = e->fromB[1] + (r * (e->toB[1] - e->fromB[1]));
+            q[0] = e->fromB[0] + (r * (e->toB[0] - e->fromB[0]));
+            q[2] = e->fromB[2] + (r * (e->toB[2] - e->fromB[2]));
+            e->curB[0] = q[0];
+            e->curB[1] = q[1];
+            e->curB[2] = q[2];
+            e->curC = e->fromC + (r * (e->toC - e->fromC));
+          }
         }
-    } else {
-        float k = lbl_80563F70;
-        float h = lbl_80563F74;
-        float c = lbl_80563F40;
-        int w;
-        *(float *)(o + 0x7C) = k * ((float)(int)(c + (h + *(float *)(o + 0xE4) / k)) - h);
-        *(float *)(o + 0x84) = k * ((float)(int)(c + (h + *(float *)(o + 0xEC) / k)) - h);
+        else
+        {
+          e->cur[0] = e->from[0];
+          e->cur[1] = e->from[1];
+          e->cur[2] = e->from[2];
+          e->curB[0] = e->fromB[0];
+          e->curB[1] = e->fromB[1];
+          e->curB[2] = e->fromB[2];
+          e->curC = e->fromC;
+        }
+      }
+      {
+        float zero = lbl_80563F48;
+        *((float *) (o + 0x7C)) = e->cur[0];
+        *((float *) (o + 0x80)) = e->cur[1];
+        *((float *) (o + 0x84)) = e->cur[2];
+        *((float *) (o + 0x120)) = zero;
+        *((float *) (o + 0x124)) = zero;
+        *((float *) (o + 0x128)) = zero;
+      }
+      if (lbl_8055F54C != e->mode)
+      {
         invalidateIndex(o + 0x1EC);
-        if (probeGroundSurface(o + 0x1EC, o + 0x7C) == 0)
-            *(float *)(o + 0x80) = fn_801E9DDC(o + 0x1EC, *(float *)(o + 0xE4), *(float *)(o + 0xEC));
-        *(float *)(o + 0x80) += lbl_80563F78;
-        fn_80274E94(o);
-        for (w = 0; w < 12; w++)
-            ((int *)sCurrentDebugMatrix)[w] = ((int *)(o + 0x58))[w];
+      }
+      if ((e->flags & 2) != 0U)
+      {
+        s = isPhysicsReady();
+        NoiseWalk_Advance(o + 0x160, KERNEL_GetTimeMs(), s);
+        fn_80266070(o + 0x160, o + 0x4C, o + 0xE4, o + 0x12C);
+      }
+      else
+      {
+        *((float *) (o + 0x4C)) = *((float *) (o + 0xE4));
+        *((float *) (o + 0x50)) = *((float *) (o + 0xE8));
+        *((float *) (o + 0x54)) = *((float *) (o + 0xEC));
+      }
+      if (e->flags & 1)
+      {
+        s = isPhysicsReady();
+        float v;
+        SplineCursor_Advance(o + 0x178, KERNEL_GetTimeMs(), s, changed, *((float *) (o + 0xBC)));
+        v = (*((float *) (o + 0x180))) + ((*((float *) (o + 0x184))) * ((*((float *) (o + 0xBC))) - ((0, *((float *) (o + 0x180))))));
+        *((float *) (o + 0x194)) = v;
+        *((float *) (o + 0xBC)) = v;
+      }
+      switch (e->mode)
+      {
+        case 1:
+          fn_80274730(o, lbl_80563F4C * e->curC, lbl_80563F44, lbl_80563F44, lbl_80563F48);
+          break;
+
+        case 5:
+        {
+          float vec[3];
+          lbl_8055F480 = 1;
+          vec[0] = lbl_80563F5C;
+          vec[1] = lbl_80563F50;
+          vec[2] = lbl_80563F48;
+          fn_802749FC(o, vec);
+          break;
+        }
+
+        case 4:
+          fn_802704D4(4, o);
+          break;
+
+        case 2:
+          fn_80274E94(o);
+          break;
+
+        case 3:
+          placeCameraMode3(o);
+          break;
+
+        case 12:
+        {
+          float tmp[3];
+          float f = fn_802715F0(e);
+          fn_802715C4(tmp, e);
+          fn_80266A0C(o, tmp, e, f);
+          break;
+        }
+
+        case 0:
+        {
+          float tmp[3];
+          float f = fn_802715F0(e);
+          fn_802715C4(tmp, e);
+          fn_80274F74(o, tmp, f);
+          break;
+        }
+
+        case 17:
+          updateLookAtDistance(o, e->curB[0], e->curB[1]);
+          break;
+
+        case 16:
+          fn_802751AC(o);
+          break;
+
+        case 7:
+          fn_80275410(o);
+          break;
+
+        case 8:
+          fn_802756A4(o);
+          break;
+
+        case 9:
+          fn_80275938(o);
+          break;
+
+        case 6:
+          fn_80275B9C(o, lbl_80563F60, lbl_80563F64, lbl_80563F50);
+          break;
+
+        case 10:
+          fn_80275D0C(o);
+          break;
+
+        default:
+          Abend_Panic(lbl_80346EC8);
+          break;
+
+      }
+
+      lbl_8055F54C = e->mode;
+      if (e->flags & 1)
+      {
+        adjustCameraPositionAlongDirection(o + 0x178, o + 0x7C, o + 0x7C, o + 0x70, o + 0x4C);
+      }
+      if (e->flags & 4)
+      {
+        fn_80266388(o + 0x188, isPhysicsReady(), o + 0x58, e, *((void **) (o + 0x140)));
+      }
+      if (e->flags & 8)
+      {
+        float d[3];
+        float dot;
+        d[0] = (*((float *) (o + 0xE4))) - (*((float *) (o + 0x7C)));
+        d[1 ^ 0] = (*((float *) (o + 0xE8))) - (*((float *) (o + 0x80)));
+        d[2] = (*((float *) (o + 0xEC))) - (*((float *) (o + 0x84)));
+        dot = PSVECDotProduct(d, (float *) (o + 0x70));
+        dot = (lbl_8055C598 < lbl_80563F48) ? (dot) : (lbl_8055C598);
+        dot = (dot > lbl_80563F68) ? (dot) : (lbl_80563F68);
+        *((float *) (o + 0x1A0)) = dot;
+      }
     }
+    else
+      if (idx != (-10))
+    {
+      float a[3];
+      float m[9];
+      int w;
+      a[0] = lbl_80563F48;
+      a[1] = lbl_80563F6C;
+      a[2] = lbl_80563F48;
+      m[0] = lbl_80563F50;
+      m[1] = lbl_80563F48;
+      m[2] = lbl_80563F48;
+      m[3] = lbl_80563F48;
+      m[4] = lbl_80563F48;
+      m[5] = lbl_80563F50;
+      m[6] = lbl_80563F48;
+      m[7] = lbl_80563F44;
+      m[8] = lbl_80563F48;
+      transformPoint(o + 0x7C, a, o + 0xC0);
+      mat33Mul(o + 0x58, m, o + 0xC0);
+      for (w = 0; w < 12; w++)
+      {
+        ((int *) sCurrentDebugMatrix)[w] = ((int *) (o + 0x58))[w];
+      }
+
+    }
+  }
+  else
+  {
+    float k = lbl_80563F70;
+    float h = lbl_80563F74;
+    float c = lbl_80563F40;
+    int w;
+    *((float *) (o + 0x7C)) = k * (((float) ((int) (c + (h + ((*((float *) (o + 0xE4))) / k))))) - h);
+    *((float *) (o + 0x84)) = k * (((float) ((int) (c + (h + ((*((float *) (o + 0xEC))) / k))))) - h);
+    invalidateIndex(o + 0x1EC);
+    if (probeGroundSurface(o + 0x1EC, o + 0x7C) == 0)
+    {
+      *((float *) (o + 0x80)) = fn_801E9DDC(o + 0x1EC, *((float *) (o + 0xE4)), *((float *) (o + 0xEC)));
+    }
+    *((float *) (o + 0x80)) += lbl_80563F78;
+    fn_80274E94(o);
+    for (w = 0; w < 12; w++)
+    {
+      ((int *) sCurrentDebugMatrix)[w] = ((int *) (o + 0x58))[w];
+    }
+
+  }
 }
 #pragma cplusplus reset
 /* CameraType_fromName: look up a camera mode index by its name string, returning CAM_TYPE_MAX (11) if not found. */
@@ -1778,7 +1892,7 @@ void fn_80273490(int mode, void *obj) {
 
 #pragma dont_inline on
 /* Map an event type to its region-group index (0-4 for types 11-15), or 6 if it has no region group. */
-int eventTypeToRegionGroup(int eventType) {
+/* Map an event type to its region-group index (types 11-15 map to groups 0-4; anything else has no region group and returns 6). */ int eventTypeToRegionGroup(int eventType) {
     switch (eventType) {
     case 11: return 0;
     case 12: return 1;
