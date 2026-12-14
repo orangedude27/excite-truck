@@ -1422,7 +1422,7 @@ void AXOutAiCallback(void) {
 
 extern s32 lbl_8055D770;
 extern s32 lbl_8055D76C;
-extern s32 lbl_8055D760;
+extern s32 AXOutDspSleepQueue;
 extern volatile u32 AXOutFrameTimeHi;
 extern volatile u32 AXOutFrameTimeLo;
 extern volatile u32 AXOutDmaBufIndex;
@@ -1479,7 +1479,7 @@ void __AXDSPInitCallback_80031F90(void) {
  * sleeping on the DSP sleep queue. */
 void __AXDSPDoneCallback(void) {
 #define s_dspDoneFlag lbl_8055D76C
-#define s_dspSleepQueue lbl_8055D760 /* queue __AXDSPDoneCallback wakes */
+#define s_dspSleepQueue AXOutDspSleepQueue /* queue __AXDSPDoneCallback wakes */
     s_dspDoneFlag = 1;
     OSWakeupThread(&s_dspSleepQueue);
 #undef s_dspDoneFlag
@@ -1537,7 +1537,7 @@ void fn_80032004(void) {
     task->unk30 = __AXDSPDoneCallback;
     task->unk34 = fn_80032000;
     lbl_8055D76C = 0;
-    OSInitThreadQueue(&lbl_8055D760);
+    OSInitThreadQueue(&AXOutDspSleepQueue);
     if (DSPReset() == 0) DSPInit();
     DSPAssertInt(AXDspTask);
     while (lbl_8055D770 == 0) {}
@@ -1651,7 +1651,7 @@ void fn_800320E8(s32 arg0) {
 void AXOutQuit(void) {
 #define s_aiDmaCallback AXOutAiDmaCallback /* callback AIRegisterDMACallback registers */
 #define s_dspTask AXDspTask       /* the AX DSP task fn_80032004 set up */
-#define s_dspSleepQueue lbl_8055D760 /* queue __AXDSPDoneCallback wakes */
+#define s_dspSleepQueue AXOutDspSleepQueue /* queue __AXDSPDoneCallback wakes */
     s32 enabled = OSDisableInterrupts();
     s_aiDmaCallback = 0;
     __DSPHandler(s_dspTask);
