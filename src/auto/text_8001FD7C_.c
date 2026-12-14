@@ -573,12 +573,12 @@ void drawLoadbackPicture(int arg0) {
     f32 t4;
     f32 t5;
 
-    t4 = lbl_805604F0 * (f32)sScreenWidth / lbl_805604F4;
+    t4 = (16.0f / 9.0f) * (f32)sScreenWidth / (4.0f / 3.0f);
     t5 = (f32)sScreenHeight;
     drawPictureScaled(sTipsArtSetMain, 0, (arg0 << 24) | 0xFF0000 | 0xFFFF,
-                lbl_805604F8 * t4,
-                lbl_805604FC * t5,
-                lbl_805604B4,
+                -0.5f * t4,
+                0.5f * t5,
+                0.0f,
                 t4,
                 t5);
 }
