@@ -7,20 +7,20 @@ extern int lbl_8055F360;
 __declspec(section ".sdata") extern int gSavedMenuIndex;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void initChallengeMenuModule(void) {
+/* Module constructor: registers the static-destructor node lbl_8055F360, then initializes the challenge menu header (id 0x7B) and the saved-menu-index sentinel pair to -1. */ void initChallengeMenuModule(void) {
     /* Initialize this module's BSS state and small-data sentinel pair. */
-    int *state;
-    int *sentinels;
+    int *menuHeader;
+    int *sentinelPair;
     fn_8000D838(&lbl_8055F360);
-    state = gChallengeMenuHeader;
+    menuHeader = gChallengeMenuHeader;
     gChallengeMenuHeader[0] = 0;
-    state[1] = 0x7B;
-    state[2] = 0;
-    state[3] = 0;
-    state[4] = 0;
+    menuHeader[1] = 0x7B;
+    menuHeader[2] = 0;
+    menuHeader[3] = 0;
+    menuHeader[4] = 0;
     gSavedMenuIndex = -1;
-    sentinels = &gSavedMenuIndex;
-    sentinels[1] = -1;
+    sentinelPair = &gSavedMenuIndex;
+    sentinelPair[1] = -1;
 }
 
 #pragma force_active on
