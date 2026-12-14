@@ -139,7 +139,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt7PictureFv(void* this_, s32 deleteFlag) {
     }
     return this_;
 }
-extern "C" void fn_800DC918(void *picture, void *tplPalette) {
+extern "C" void pictureSetTextureFromTpl(void *picture, void *tplPalette) {
     /* Build a GX texture object from TPL image 0 and hand it to Picture::Set. */
     struct PictureVTable {
         virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
