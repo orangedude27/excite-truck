@@ -92,7 +92,7 @@ extern void fn_801777C0(void);
 extern void notifyPhysicsListeners(void);
 extern void armPhysicsFadeIn(void);
 extern s32 allocMixerVolumeHandle(s32);
-extern s32 lbl_8055E3DC;
+extern s32 sPhysicsWorkStream;
 extern s32 sPhysicsMixerHandle;
 extern s32 lbl_8055A2F8;
 extern char sPhysicsDebugStrings[];
@@ -223,7 +223,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   lbl_8055E3E4 = 1;
   lbl_8055A3A0 = lbl_80561B1C;
   physicsDebugStreamOffset = zero;
-  lbl_8055E3DC = MemStream_create(0x10000);
+  sPhysicsWorkStream = MemStream_create(0x10000);
   sPhysicsDebugStream = MemStreamPtr_create();
   MemStreamPtr_rewind();
   initDriverSystem();
@@ -242,7 +242,7 @@ void shutdownPhysicsModule(void) {
     fn_801AE5AC();
     shutdownDriverInterfaces();
     MemStreamPtr_destroy(sPhysicsDebugStream);
-    MemStream_destroy(lbl_8055E3DC);
+    MemStream_destroy(sPhysicsWorkStream);
     fn_801E1D2C();
     sPhysicsModuleActive = 0;
 }
@@ -847,7 +847,7 @@ void applyPendingPhysicsCommand(void) {
     }
     switch ((u32)sPhysicsState) {
         case 0:
-            ((void (*)(s32))fn_80178DD4)(lbl_8055E3DC);
+            ((void (*)(s32))fn_80178DD4)(sPhysicsWorkStream);
             sPhysicsState = 2;
             break;
         case 1:
