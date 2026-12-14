@@ -331,16 +331,12 @@ void AXGetLpfCoefs(unsigned int arg0, short *arg1, short *arg2)
   *arg2 = coef;
   *arg1 = 0x7fff - ((unsigned short) coef);
 }
-void AXSetVoiceRemoteMixEnable(void *arg0, short arg1) {
-#define voiceParam arg0
-#define enable arg1
+void AXSetVoiceRemoteMixEnable(void *voice, short enable) {
     /* Set the voice's remote-mix enable flag at +0x20C and mark remote-mix for reinit (0x01000000), with interrupts disabled. */
-    int state = OSDisableInterrupts();
-    *(short *)((char *)voiceParam + 0x20C) = enable;
-    *(unsigned int *)((char *)voiceParam + 0x1C) |= 0x01000000;
-    OSRestoreInterrupts(state);
-#undef voiceParam
-#undef enable
+    int savedInterruptState = OSDisableInterrupts();
+    *(short *)((char *)voice + 0x20C) = enable;
+    *(unsigned int *)((char *)voice + 0x1C) |= 0x01000000;
+    OSRestoreInterrupts(savedInterruptState);
 }
 
 #pragma opt_strength_reduction off
