@@ -1294,21 +1294,21 @@ int addTerrainGridPoint(int gridX, int gridZ) {
 #pragma pop
 /* Reset a bounded short list { short* items; u16 count; u16 capacity; },
  * seed element 0 when capacity allows, then append value if space remains. */
-void resetPointListAndAppend(void *list, short value) {
+/* Reset a bounded short-list record {short* items; u16 count; u16 capacity}, seed items[0]=0 when capacity allows, then append pointValue if space remains. */ void resetPointListAndAppend(void *pointList, short pointValue) {
     u32 count = 0;
     u32 temp;
     short *items;
-    *(unsigned short *)((char *)list + 4) = count;
-    if (count < *(unsigned short *)((char *)list + 6)) {
-        *(short *)*(void **)list = count;
-        *(unsigned short *)((char *)list + 4) = 1;
+    *(unsigned short *)((char *)pointList + 4) = count;
+    if (count < *(unsigned short *)((char *)pointList + 6)) {
+        *(short *)*(void **)pointList = count;
+        *(unsigned short *)((char *)pointList + 4) = 1;
     }
-    temp = *(unsigned short *)((char *)list + 4);
-    if (temp < *(unsigned short *)((char *)list + 6)) {
-        items = *(short **)list;
-        items[temp] = value;
+    temp = *(unsigned short *)((char *)pointList + 4);
+    if (temp < *(unsigned short *)((char *)pointList + 6)) {
+        items = *(short **)pointList;
+        items[temp] = pointValue;
         temp = temp + 1;
-        *(unsigned short *)((char *)list + 4) = temp;
+        *(unsigned short *)((char *)pointList + 4) = temp;
     }
 }
 
