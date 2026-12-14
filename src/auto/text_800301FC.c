@@ -30,7 +30,7 @@ extern s32 lbl_8055D748;
 extern s32 AXRmtCpuPtr;
 extern s32 AXRmtDspPtr;
 extern s32 AXRmtBuffLen;
-extern s32 lbl_8055D774;
+extern s32 AXOutAiDmaCallback;
 extern s32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(s32);
 extern void OSSleepThread(void *);
@@ -1339,8 +1339,8 @@ void AXOutNewFrame(u32 baseCycles) {
     profile->timeProcessAuxEnd = OSGetTime();
 
     profile->timeUserFrameBegin = OSGetTime();
-    if (lbl_8055D774 != 0) {
-        ((void (*)(void))lbl_8055D774)();
+    if (AXOutAiDmaCallback != 0) {
+        ((void (*)(void))AXOutAiDmaCallback)();
     }
     profile->timeUserFrameEnd = OSGetTime();
 
@@ -1629,7 +1629,7 @@ void fn_800320E8(s32 arg0) {
     }
 
     AXOutDspState = 1;
-    lbl_8055D774 = 0;
+    AXOutAiDmaCallback = 0;
     if (AXOutputRingMode == 1) {
         dma = base + 0x8E0;
         AIInitDMA(dma + AXOutDmaBufIndex * 0x180, 0x180);
@@ -1649,7 +1649,7 @@ void fn_800320E8(s32 arg0) {
  * until that task's done callback __AXDSPDoneCallback wakes this thread, and then
  * stops the AI DMA. */
 void AXOutQuit(void) {
-#define s_aiDmaCallback lbl_8055D774 /* callback AIRegisterDMACallback registers */
+#define s_aiDmaCallback AXOutAiDmaCallback /* callback AIRegisterDMACallback registers */
 #define s_dspTask AXDspTask       /* the AX DSP task fn_80032004 set up */
 #define s_dspSleepQueue lbl_8055D760 /* queue __AXDSPDoneCallback wakes */
     s32 enabled = OSDisableInterrupts();
@@ -1665,9 +1665,9 @@ void AXOutQuit(void) {
 
 /* Registers the AI DMA completion callback, returning the previously registered callback. */
 u32 AIRegisterDMACallback(u32 callback) {
-    u32 oldCallback = lbl_8055D774;
+    u32 oldCallback = AXOutAiDmaCallback;
     BOOL enabled = OSDisableInterrupts();
-    lbl_8055D774 = callback;
+    AXOutAiDmaCallback = callback;
     OSRestoreInterrupts(enabled);
     return oldCallback;
 }
