@@ -2386,7 +2386,7 @@ s32 fn_8006A460(s32 arg0) {
     lbl_8055DC30 = 1;
     return 1;
 }
-void fn_8006A7D0(s32 arg0, s32 arg1) {
+void setWudAllocatorCallbacks(s32 arg0, s32 arg1) {
     /* Set two s32 fields at +0x674/+0x678 of the global block wudCB
        with interrupts disabled. */
     s32 saved = OSDisableInterrupts();
