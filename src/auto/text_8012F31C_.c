@@ -55,7 +55,7 @@ void MemStream_destroy(MemStream *stream) {
 #pragma scheduling on
 /* MemStreamPtr_Create: allocate an 8-byte cursor tagged "MemStreamPtr" for the
    given stream, with its byte position set to 0. */
-void MemStreamPtr_create(MemStream *stream) {
+/* Allocates an 8-byte MemStreamPtr cursor tagged "MemStreamPtr" over stream, position 0. */ void MemStreamPtr_create(MemStream *stream) {
     MemStreamPtr *cursor = operatorNew(8, memStreamPtrTag);
     if (cursor != 0) { cursor->stream = stream; cursor->pos = 0; }
 }
