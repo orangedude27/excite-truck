@@ -113,16 +113,17 @@ extern const char lbl_8055CE48[];
    "Material-Map", "Road-Opacity". */
 __declspec(section ".data") extern const char *gDebugViewModeNames[4];
 extern const char gUnknownLabel; /* "<unk>" -- what an out-of-range mode shows */
-/* Display name of a debug view mode: the gDebugViewModeNames entry for `mode` (0 "Objects",
-   1 "Advanced", 2 "Material-Map", 3 "Road-Opacity"), or "<unk>" for anything else.
-   The string pointer comes back as a u32, which is how the callers pass it on. */
+/* Display name of a debug view mode: the gDebugViewModeNames entry for `mode`
+   (0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity"), or "<unk>"
+   for anything else.  The string pointer comes back as a u32, which is how the
+   callers pass it on. */
 u32 getDebugViewModeName(s32 mode) {
     const char *names[4];
-    const char **p = gDebugViewModeNames;
-    names[0] = *p++;
-    names[1] = *p++;
-    names[2] = *p++;
-    names[3] = *p;
+    const char **cursor = gDebugViewModeNames;
+    names[0] = *cursor++;
+    names[1] = *cursor++;
+    names[2] = *cursor++;
+    names[3] = *cursor;
     if (mode >= 0 && (u32)mode < 4) return (u32)names[mode];
     return (u32)&gUnknownLabel;
 }
