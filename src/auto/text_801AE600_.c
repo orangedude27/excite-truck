@@ -83,7 +83,7 @@ typedef struct {
     float b;
 } Pair8;
 
-int fn_801AE618(int arg0);
+int isFlagBitSet(int arg0);
 #pragma dont_inline on
 /* True for competitor id 0x50, the one racer the end-of-race tables keep lap
    times for: createRaceResultTables gives that competitor a CarLapTable slot and
@@ -102,16 +102,16 @@ short getPointsForPlacing(int context, short placing) {
 
 #pragma dont_inline on
 /* Returns bit 0 of `flags` (1 when the low bit is set); callers use it to test whether an entry's 16-bit flag field marks it active/valid. */
-int fn_801AE618(int flags) {
+int isFlagBitSet(int flags) {
     return flags & 1;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 /* Test bit 0 of the 16-bit flag field at offset +0xE of a 0x1C-byte entry:
- * fn_801AE618 masks off the low bit, so this marks the entry as active/valid. */
+ * isFlagBitSet masks off the low bit, so this marks the entry as active/valid. */
 int isRaceResultActive(void *entry) {
-    return fn_801AE618(*(unsigned short *)((char *)entry + 0xE));
+    return isFlagBitSet(*(unsigned short *)((char *)entry + 0xE));
 }
 
 #pragma use_lmw_stmw off
