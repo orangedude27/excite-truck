@@ -274,7 +274,7 @@ void fn_8028D49C(void) {
 
 extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
 extern int freeNewArrayBlock(int);
-void cleanupSkidMarksBuffers(void) {
+/* Frees the skid system's slot-state, group-record and element buffers (skipping the 0x10-byte allocator header of the element block) and clears the three globals. */ void cleanupSkidMarksBuffers(void) {
     /* Release the three buffers allocated by initSkidSystemBuffers (sSkidSlotStates, sSkidGroupRecords, and sSkidElements) and clear their pointers. */
     freeNewArrayBlock(sSkidSlotStates);
     sSkidSlotStates = 0;
