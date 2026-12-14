@@ -184,7 +184,7 @@ u32 fn_80216054(void) {
 }
 
 /* Draws the given rectangle on the current canvas using the global draw color. */
-void fn_8021605C(void *rect, s32 canvasState) {
+void fillRectOnCanvas(void *rect, s32 canvasState) {
     s32 top;
     s32 left;
 
