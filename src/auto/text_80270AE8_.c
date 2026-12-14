@@ -1633,16 +1633,16 @@ __repair_addr = (char *)((char *)slot->def + 0xC);
 
 #pragma dont_inline on
 /* Returns whether a value lies within an interval, adjusting a wrapped lower/upper bound by the period. */
-int valueInWrappedRange(float value, float lower, float upper, float period) {
-    int result;
+/* Returns whether a value lies within an interval, adjusting a wrapped lower/upper bound by the period. */ int valueInWrappedRange(float value, float lower, float upper, float period) {
+    int inRange;
     if (lower == upper) return 1;
     if (lower > upper) {
         if (lower > value) lower -= period;
         else upper += period;
     }
-    result = 0;
-    if ((value >= lower) && (value <= upper)) result = 1;
-    return result;
+    inRange = 0;
+    if ((value >= lower) && (value <= upper)) inRange = 1;
+    return inRange;
 }
 #pragma dont_inline reset
 
