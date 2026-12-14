@@ -306,7 +306,7 @@ extern s32 lbl_8055E6E8;
 extern s32 lbl_8055E6EC;
 extern u8 gBpxBuildWorkspace[];
 extern void notifySolid(void *);
-extern void fn_80128658(void *);
+extern void freeRingAllocBlock(void *);
 /* Init callback for constructNewArray: zero a quad-tree node's three words (nodes,
    count, children), bump the live-node counter lbl_8055E6E8, and return the node. */
 void *fn_801B5984(void *node) {
@@ -462,7 +462,7 @@ extern "C" void destroyQuadNode(void *node) {
         offset += 4;
         i++;
     }
-    fn_80128658(node);
+    freeRingAllocBlock(node);
 }
 #pragma pop
 /* Count the links in the object list headed by `link`, following each

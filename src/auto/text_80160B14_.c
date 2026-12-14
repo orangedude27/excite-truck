@@ -5,11 +5,11 @@ extern double mslSqrt(float);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80128658(void);
+void freeRingAllocBlock(void);
 
-/* Tail-call wrapper to fn_80128658. */
+/* Tail-call wrapper to freeRingAllocBlock. */
 void fn_80160B14(void) {
-	fn_80128658();
+	freeRingAllocBlock();
 }
 
 /* Normalize a 2D float vector in place (x = x / |v|, y = y / |v|). */

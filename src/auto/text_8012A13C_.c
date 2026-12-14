@@ -9,7 +9,7 @@ extern char lbl_8032A5D8[]; /* "Unable to allocate memory for pool" */
 #define sPanicPoolAlloc lbl_8032A5D8
 extern char objectPoolVtable[]; /* this class's vtable */
 int Abend_Panic(int *, ...);
-int fn_80128658(int);
+int freeRingAllocBlock(int);
 int fn_80128668(void *);
 #pragma scheduling 603
 /* Construct a fixed-size block pool: install its vtable and initialize it with no caller-supplied buffer. */
@@ -77,10 +77,10 @@ void *objectPoolDestroy(void *pool, s32 deleteFlag) {
         s32 usedCount;      /* +0x1C */
     };
     /* Callees still carry generated names (wide renames blocked):
-     * fn_80128658 frees a "MemAlloc" heap block (allocation source id 1),
+     * freeRingAllocBlock frees a "MemAlloc" heap block (allocation source id 1),
      * fn_80128668 frees a C++ "new" object (allocation source id 3);
      * both tail-call MemFreeRing. */
-#define freeAllocBlock fn_80128658
+#define freeAllocBlock freeRingAllocBlock
 #define freeCppObject fn_80128668
 
     if (pool != 0) {

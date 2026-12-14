@@ -115,7 +115,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
 
 /* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ void freeGxCanvas(void *canvas) {
     /* Free a canvas: release its pixel buffer (+0x4) then zero the whole GxCanvas block. */
-    fn_80128658((s32)((GxCanvas *)canvas)->pixels);
+    freeRingAllocBlock((s32)((GxCanvas *)canvas)->pixels);
     memset(canvas, 0, sizeof(GxCanvas));
 }
 

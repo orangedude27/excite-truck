@@ -17,7 +17,7 @@ extern int Abend_Log(const char *, ...);
 extern char memcardChunkLogFormat[];
 extern int lbl_8055D200;
 extern void *fn_801284E8(void *, int);
-extern void fn_80128658(void *);
+extern void freeRingAllocBlock(void *);
 extern unsigned int computeCRC32(void *, int);
 extern void *nandBeginWrite(int, void *, int);
 extern int getMemCardSaveImageSize(void);
@@ -225,7 +225,7 @@ int fn_802E6CA8(void)
       }
     }
   }
-  fn_80128658(allocation);
+  freeRingAllocBlock(allocation);
   if (success == 0)
   {
     int anyMissing = 0;
@@ -322,7 +322,7 @@ loop_check:
         computeCRC32(saveImage + 0x20D0, *(unsigned int *)(saveImage + 0x204C));
     Abend_Log(lbl_8034D784, (imageSize + 0x1FFF) / 0x2000, imageSize);
     writeResult = nandBeginWrite(lbl_8055D200, saveImage, imageSize);
-    fn_80128658(saveImage);
+    freeRingAllocBlock(saveImage);
     return writeResult;
 }
 #pragma pop

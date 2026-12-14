@@ -178,12 +178,12 @@ extern int fn_80128684(void);
 extern int Abend_Log(const char *, ...);
 __declspec(section ".rodata") extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int gWpadAllocHandles[], gWpadAllocCount;
-extern int fn_80128658(int, int *);
+extern int freeRingAllocBlock(int, int *);
 #pragma push
 #pragma scheduling invalid_target
 /* Callback on Wpad device disconnect: swap-removes `handle` from the
  * connected-device array (last element fills the gap), frees it via
- * fn_80128658, and always returns 1. */
+ * freeRingAllocBlock, and always returns 1. */
 int wpadFree(unsigned int handle) {
     int matchIndex;
     int *cursor;
@@ -194,7 +194,7 @@ int wpadFree(unsigned int handle) {
     gWpadAllocCount--;
     lastValue = gWpadAllocHandles[gWpadAllocCount];
     gWpadAllocHandles[matchIndex] = lastValue;
-    ((void (*)(unsigned int, int))fn_80128658)(handle, lastValue);
+    ((void (*)(unsigned int, int))freeRingAllocBlock)(handle, lastValue);
     return 1;
 }
 #pragma pop
@@ -338,7 +338,7 @@ void RjoyShutdown(void) {
     controllerHandles = gWpadAllocHandles;
     handleCount = 0;
     while (handleCount < gWpadAllocCount) {
-        ((int (*)(int))fn_80128658)(*controllerHandles);
+        ((int (*)(int))freeRingAllocBlock)(*controllerHandles);
         controllerHandles++;
         handleCount++;
     }
@@ -860,4 +860,4 @@ extern unsigned char lbl_80505978[];
 extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
 extern int fn_80128684(void);
 extern int lbl_8034D8B4, lbl_8034D8E8;
-extern int fn_80128658(int, int *);
+extern int freeRingAllocBlock(int, int *);

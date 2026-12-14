@@ -222,10 +222,10 @@ void resetUiCarObject(void *arg0) {
 }
 
 /* Destructor for JASDrumSet::TPerc: free the front/rear wheel buffers and, when deleteFlag > 0, the object itself. */ void *__dt__Q210JASDrumSet5TPercFv_802534B0(void *this_, s32 deleteFlag) {
-    extern void fn_80128658(s32);
+    extern void freeRingAllocBlock(s32);
     if (this_ != 0) {
-        fn_80128658(*(s32 *)((u8 *)this_ + 0x20));
-        fn_80128658(*(s32 *)((u8 *)this_ + 0x24));
+        freeRingAllocBlock(*(s32 *)((u8 *)this_ + 0x20));
+        freeRingAllocBlock(*(s32 *)((u8 *)this_ + 0x24));
         if (deleteFlag > 0) ((s32 (*)(void *))fn_80128668)(this_);
     }
     return this_;

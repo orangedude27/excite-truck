@@ -4,7 +4,7 @@
 
 extern void fn_80141558(void *, int, const char *);
 extern char drawInterludeBanner[];
-extern void fn_80128658(void *);
+extern void freeRingAllocBlock(void *);
 extern void fn_80128668(void *);
 extern void unregisterPhysicsListener(void *);
 extern void __dt__Q210JASDrumSet5TPercFv(void *, int);
@@ -123,7 +123,7 @@ void *fn_80171698(void) {
         zero = 0;
         while (i < obj->numItems) {
             item = obj->items + offset;
-            fn_80128658(*(void **)(item + 0x18));
+            freeRingAllocBlock(*(void **)(item + 0x18));
             *(void **)(item + 0x18) = (void *)zero;
             offset += 0x28;
             i++;

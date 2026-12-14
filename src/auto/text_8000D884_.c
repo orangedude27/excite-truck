@@ -19,11 +19,11 @@ extern void *memset(void *, int, unsigned int);
 extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
 extern char sEmptySlotProfileKey[];
-extern int fn_80128658(int);
+extern int freeRingAllocBlock(int);
 extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
 extern char sEmptySlotProfileKey[];
-extern int fn_80128658(int);
+extern int freeRingAllocBlock(int);
 static inline void copyName(char *dst, const char *src) {
     char *d = dst;
     int n = 0x12;
@@ -79,7 +79,7 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
 void shutdownIdentInfoSystem(void) {
 #define gIdentInfoBlock  identInfoBlock
 #define gIdentInfoSlots  identSlots
-#define MemFree          fn_80128658
+#define MemFree          freeRingAllocBlock
     /* Shut the IdentInfo subsystem down: drop its slot table, hand the block
      * it was allocated from (named "IdentInfo") back and forget its address. */
     int zero;

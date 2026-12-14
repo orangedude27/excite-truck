@@ -100,7 +100,7 @@ extern char lbl_80338BD0[];
  * heap.  The destructor helpers below call it with no argument because the
  * object is already in the argument register where they branch out to it. */
 extern int fn_80128668(void);
-extern void fn_80128658(int);
+extern void freeRingAllocBlock(int);
 typedef struct { char *name; int state; } UnkStruct_801D701C;
 /* The header every *_ASE action-sequence element shares: the type/vtable table its
  * constructor installs at +0 and the state its state()/start()/update() methods step
@@ -1658,7 +1658,7 @@ void initCameraShakeASE(void *object) {
 }
 
 /* Aliases for the shared heap free entry points (project-wide renames are blocked). */
-#define freeOwnedHeapBlock    fn_80128658
+#define freeOwnedHeapBlock    freeRingAllocBlock
 #define deleteCppObjectObj    fn_80128668
 
 #pragma push
@@ -1671,7 +1671,7 @@ void *destroyCameraShakeASE(void *object, int shouldDelete) {
         ownedBlock = *(s32 *)((char *)object + 0x14);
         *(char **)object = gCameraShakeASEVtable;
         *(s32 *)((char *)object + 4) = 0;
-        if (ownedBlock != 0) fn_80128658(ownedBlock);
+        if (ownedBlock != 0) freeRingAllocBlock(ownedBlock);
         if (shouldDelete > 0) ((void (*)(void *))fn_80128668)(object);
     }
     return object;
@@ -3115,7 +3115,7 @@ void restoreWorldMorphAse(struct WorldMorphAse *element) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80128658(int);
+extern "C" void freeRingAllocBlock(int);
 #pragma push
 #pragma scheduling 603
 /* Destructor for a PhysPathAse element: install the class vtable, clear its state, destroy the resolved target child, free the kill_bound value list, and free the object itself when the delete flag is set. */ extern "C" void *destroyPhysPathAse(void *self, s32 deleteFlag) {
@@ -3135,7 +3135,7 @@ extern "C" void fn_80128658(int);
         }
         killBound = *(int *)((u8 *)self + 0x3C);
         if (killBound != 0)
-            fn_80128658(killBound);
+            freeRingAllocBlock(killBound);
         if (deleteFlag > 0)
             ((void (*)(void *))fn_80128668)(self);
     }

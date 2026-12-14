@@ -551,7 +551,7 @@ void Spu_Shutdown(void) {
     extern void voiceSndTeardownHook(void);
     extern void TRKGetFreeBuffer(void *);
     extern void TRKConstructEvent(void);
-    extern void fn_80128658(void *);
+    extern void freeRingAllocBlock(void *);
     extern char lbl_8034D450[]; /* "Spu: channel %s still in use" */
     extern char lbl_8034D470[]; /* "Spu: sample %s still in use" */
     extern unsigned char lbl_804FC690[]; /* alarm for the speaker stream */
@@ -597,7 +597,7 @@ void Spu_Shutdown(void) {
     TRKConstructEvent();
     lbl_8055FF84 = 0;
     if (lbl_8055FFB0 != 0) {
-        fn_80128658(lbl_8055FFB0);
+        freeRingAllocBlock(lbl_8055FFB0);
         lbl_8055FFB0 = 0;
     }
 }

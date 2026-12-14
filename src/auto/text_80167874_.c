@@ -196,7 +196,7 @@ extern f32 lbl_80561950;
 extern double lbl_80561930;
 extern char lbl_80330000[];
 extern s32 *readNumberedIntPairs(DummyArg1 *);
-extern s32 fn_80128658(s32 *);
+extern s32 freeRingAllocBlock(s32 *);
 extern void Abend_Log(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern unsigned long long fn_80139C5C(s32 *);
@@ -995,7 +995,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     values = readNumberedIntPairs(arg1);
     if (*values < 2) {
         Abend_Log(strBase + 0x2D0, arg1->getName());
-        fn_80128658(values);
+        freeRingAllocBlock(values);
         return 0;
     }
     isRoad = stricmp(arg1->getName(), strBase + 0x314) == 0;
@@ -1145,7 +1145,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
         pos += step;
     }
     arg2->flag1E158 = 0;
-    fn_80128658(values);
+    freeRingAllocBlock(values);
     return 1;
 }
 #pragma cplusplus reset
@@ -1199,7 +1199,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
     values = (PickupPoly2D *)readNumberedIntPairs(arg1);
     if (values->count < 4 || values->count > 4) {
         Abend_Log(strBase + 0x3A4, arg1->getName(), values->count);
-        fn_80128658((s32 *)values);
+        freeRingAllocBlock((s32 *)values);
         return 0;
     }
     dist[0] = PickupVec2(values->pts[0].x - values->pts[1].x, values->pts[0].y - values->pts[1].y).Length();
@@ -1317,7 +1317,7 @@ incEntry:;
         }
     }
     arg2->flag1E158 = 0;
-    fn_80128658((s32 *)values);
+    freeRingAllocBlock((s32 *)values);
     return 1;
 }
 #pragma cplusplus reset
@@ -1383,7 +1383,7 @@ extern s32 sCoinName;
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" s32 *readNumberedIntPairs(DummyArg1 *);
-extern "C" s32 fn_80128658(s32 *);
+extern "C" s32 freeRingAllocBlock(s32 *);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" char lbl_8055A1A8, lbl_8055A1B0;
 extern "C" char lbl_803303EC[], lbl_80330420[];
@@ -1495,7 +1495,7 @@ incEntry:;
     }
 
     manager->flag1E158 = 0;
-    fn_80128658(placements);
+    freeRingAllocBlock(placements);
     return 1;
 }
 #pragma cplusplus reset

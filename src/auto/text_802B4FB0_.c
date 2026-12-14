@@ -4,7 +4,7 @@
 extern int FileLookupSecondary(void);
 extern int readFileExact(int, void *, int);
 extern void closeFileHandle(int *);
-extern void fn_80128658(void *);
+extern void freeRingAllocBlock(void *);
 extern int checkTgaFile(void *, int *, int *);
 extern void *allocSimpleTgaBuffer(int, int);
 extern int readTgaPixelData(int, int, int);
@@ -141,9 +141,9 @@ out:
 #pragma scheduling on
 void fn_802B52B4(void *image) {
     /* Destroy a 2D image buffer: clear its pixel-data pointer field at +8,
-       then release the buffer itself via fn_80128658. */
+       then release the buffer itself via freeRingAllocBlock. */
     *(int *)((char *)image + 8) = 0;
-    fn_80128658(image);
+    freeRingAllocBlock(image);
 }
 
 extern void *memset(void *, int, unsigned int);

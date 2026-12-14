@@ -5,7 +5,7 @@ extern int sprintf(char *, const char *, ...);
 extern int Abend_Log(const char *, ...);
 int fn_80128668();
 int releaseValueFile();
-int fn_80128658(int);
+int freeRingAllocBlock(int);
 int pointInPolygon(int, float, float);
 extern int lbl_8055E138; /* the resource table getQuietValueFile opened (fn_8013A074 closes it) */
 extern int lbl_8055E13C; /* the source that table was opened from (getResourceValue's fallback lookup) */
@@ -279,7 +279,7 @@ void destroyResourceContainer(void *container) {
     index = 0;
     offset = 0;
     while (index < *(int *)((char *)base + 8)) {
-        fn_80128658(*(int *)(*(int *)((char *)base + 4) + offset));
+        freeRingAllocBlock(*(int *)(*(int *)((char *)base + 4) + offset));
         offset += 4;
         index++;
     }

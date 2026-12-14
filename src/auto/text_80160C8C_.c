@@ -2809,7 +2809,7 @@ extern "C" void fn_80163F7C(void *arg0)
 #pragma cplusplus off
 /* Release the beam object's resources: free each entry's point table, destroy its sound sub-object, release its texture and model handles. */
 int releaseBeamObjectResources(void *beamObject) {
-    extern void fn_80128658(int);
+    extern void freeRingAllocBlock(int);
     extern void releaseTextureRef(int);
     extern void MRModel_ReleaseModel(int);
 #pragma cplusplus on
@@ -2827,7 +2827,7 @@ int releaseBeamObjectResources(void *beamObject) {
         entry = (int *)((char *)object + entryOffset);
         pointTable = entry[0x34 / 4];
         if (pointTable != 0) {
-            fn_80128658(pointTable);
+            freeRingAllocBlock(pointTable);
         }
         entryOffset += 0x48;
         entryIndex += 1;

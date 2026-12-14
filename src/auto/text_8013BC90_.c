@@ -400,7 +400,7 @@ typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
 }
 #pragma opt_common_subs on
 #pragma cplusplus off
-extern void fn_80128658(int);
+extern void freeRingAllocBlock(int);
 extern void fn_80128668(void *);
 extern void destroyNodeList(void *, int);
 extern unsigned char lineInfoCache[];
@@ -464,7 +464,7 @@ typedef struct CacheTable {
                     int tail;
                     unsigned char *dst;
                     volatile unsigned char *src;
-                    if (((CacheResource *)obj)->buffer != 0) fn_80128658(((CacheResource *)obj)->buffer);
+                    if (((CacheResource *)obj)->buffer != 0) freeRingAllocBlock(((CacheResource *)obj)->buffer);
                     if (obj != 0) {
                         destroyNodeList(&((CacheResource *)obj)->blocks, -1); // free the blocks, but not the list head
                         fn_80128668(obj);                                 // ... nor the resource itself, until now

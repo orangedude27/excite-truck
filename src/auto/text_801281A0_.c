@@ -459,7 +459,7 @@ void fn_80129218(void) {
 #pragma cplusplus off
 void MemFreeRing(s32, s32);
 
-void fn_80128658(s32 block) {
+void freeRingAllocBlock(s32 block) {
     /* Free a "MemAlloc" heap block (allocation source id 1) through the ring-buffer free routine. */
     MemFreeRing(block, 1);
 }

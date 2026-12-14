@@ -18,7 +18,7 @@ extern u8 lbl_8032E448[];
 
 namespace fn_c_linkage {
     extern "C" void fn_80138AD8(void *);
-    extern "C" void fn_80128658(void *);
+    extern "C" void freeRingAllocBlock(void *);
     extern "C" void fn_80128668(void *);
 }
 
@@ -599,7 +599,7 @@ extern "C" void fn_80156B50(void) {
 extern "C" void fn_80156B54(void) {
 }
 
-extern "C" void fn_80128658(void*);
+extern "C" void freeRingAllocBlock(void*);
 extern u8 lbl_8032E424[];
 /* Deleting destructor for the config container: releases entries and objects, clears the arrays, and frees the container when deleteFlag is positive. */ extern "C" void* deleteConfigContainer(void* config, s32 deleteFlag) {
     /* Deleting destructor for the config container: install the final vtable,
@@ -633,7 +633,7 @@ extern u8 lbl_8032E424[];
         objectIndex = 0;
         objectOffset = 0;
         while (objectIndex < self->objectCount) {
-            fn_c_linkage::fn_80128658(*(void **)((char *)self->objects + objectOffset));
+            fn_c_linkage::freeRingAllocBlock(*(void **)((char *)self->objects + objectOffset));
             objectOffset += 4;
             objectIndex++;
         }

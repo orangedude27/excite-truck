@@ -128,7 +128,7 @@ void constructProxPair(void *arg0) {
 
 #pragma dont_inline on
 s32 destroyProxerTable(s32 self, s32 deleteFlag) {
-#define freeMemAllocBlock fn_80128658   /* release a "MemAlloc"-source (id 1) block */
+#define freeMemAllocBlock freeRingAllocBlock   /* release a "MemAlloc"-source (id 1) block */
 #define freeCppObject     fn_80128668   /* release a C++ "new" object (operator delete) */
     /* Destroy a Proxer table: free its row block and its ProxPair array (which sits behind
      * a 0x10-byte array-pool header), clear defaultProxer, and delete the table itself when

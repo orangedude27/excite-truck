@@ -208,13 +208,13 @@ enum DrTexMap {
 #pragma dont_inline on
 /* Marks a drgc texture record slot free and releases its external resource handle, if any. */
 /* Free a drgc texture record slot: clear its inUse flag and release its owned MemAlloc texel buffer, if any. */ void drTexRecordFree(void *record) {
-    extern void fn_80128658(s32);
+    extern void freeRingAllocBlock(s32);
     s32 resourceHandle;
 
     resourceHandle = *(s32 *)((u8 *)record + 0xE8);
     *(s8 *)((u8 *)record + 0x20) = 0;
     if (resourceHandle != 0) {
-        fn_80128658(resourceHandle);
+        freeRingAllocBlock(resourceHandle);
         *(s32 *)((u8 *)record + 0xE8) = 0;
     }
 }
@@ -428,7 +428,7 @@ copied_name:
 
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
+#pragma scheduling reset
 void *drCreateColorTexture(void *arg0, void *arg1)
 {
   void *texture;
@@ -446,13 +446,12 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   char *buf;
   char *name = (char *) arg1;
   format = -1;
-  type = *((u32 *) obj);
-  if ((type == 0x47) || (type == 3))
+  if ((*((u32 *) obj) == 0x47) || (*((u32 *) obj) == 3))
   {
     format = 6;
   }
   else
-    if ((type == 0x45) || (type == 2))
+    if ((*((u32 *) obj) == 0x45) || (*((u32 *) obj) == 2))
   {
     format = 4;
   }
@@ -527,7 +526,7 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   *((int *) (((char *) texture) + 0xD4)) = mult;
   DCFlushRange(*((void **) (((char *) texture) + 0xD0)), mult);
   mult = *((int *) (((char *) obj) + 0x20));
-  lod = ((unsigned int) ((((char) (mult ^ 2)) >> 1) - (((long) (mult ^ 2)) & mult))) >> 31;
+  lod = (mult > 2);
   GXInitTexObj(((char *) texture) + 0x24, buf, (unsigned short) width, (unsigned short) height, format, 1, 1, lod);
   if (lod != 0)
   {
@@ -537,7 +536,6 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   drApplyTexDescState(texture, obj);
   return texture;
 }
-
 extern int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off

@@ -314,7 +314,7 @@ void fn_801E0710(void) {
         boostMan = obj;
     }
 }
-extern void fn_80128658();
+extern void freeRingAllocBlock();
 /* Destructor of one boost-area record (BoostMan keeps up to 100 of these
  * 0x1C-byte records in its area store at +0x88; constructBoostAreaList registers this
  * destructor with the store and destroyBoostMan runs it when BoostMan is torn
@@ -324,7 +324,7 @@ void *releaseBoostAreaRecord(void *self, s32 deleteFlag) {
     if (self != 0) {
         s32 outlineQuad = (s32)((Rec_801E0890 *)self)->quad;
         if (outlineQuad != 0) {
-            ((void (*)(s32))fn_80128658)(outlineQuad);
+            ((void (*)(s32))freeRingAllocBlock)(outlineQuad);
             ((Rec_801E0890 *)self)->quad = 0;
             freeNewArrayBlock((s32)((Rec_801E0890 *)self)->cells);
             ((Rec_801E0890 *)self)->cells = 0;
@@ -759,7 +759,7 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
         for (; i < *(int *)((char *)self + 0x80); offset += 0x1c, i++) {
             item = (void **)(*(char **)((char *)self + 0x7c) + offset);
             if (*item != 0) {
-                fn_80128658(*item);
+                freeRingAllocBlock(*item);
                 item[0] = (void *)zero;
                 freeNewArrayBlock(item[1]);
                 item[1] = (void *)zero;

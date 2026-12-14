@@ -4,7 +4,7 @@
 extern int gDebugFontTextBlock;
 extern int gDebugFontTexture;
 int drFreeTexture(int);
-int fn_80128658(int);
+int freeRingAllocBlock(int);
 unsigned short OSGetFontEncode(void);
 int OSInitFont(void);
 int setHeapPendingSize(int);
@@ -41,7 +41,7 @@ void fn_802DACD4(void) {
  if (OSGetFontEncode()==0x120F00) Abend_Log(message+0xC);
  if (font==0) {
   Abend_Log(message+0x30);
-  fn_80128658(gDebugFontTextBlock);
+  freeRingAllocBlock(gDebugFontTextBlock);
   gDebugFontTextBlock=0;
   return;
  }
@@ -74,7 +74,7 @@ void freeDebugFontResources(void) {
     if (gDebugFontTextBlock != 0) {
         drFreeTexture(gDebugFontTexture);
         gDebugFontTexture = 0;
-        fn_80128658(gDebugFontTextBlock);
+        freeRingAllocBlock(gDebugFontTextBlock);
         gDebugFontTextBlock = 0;
     }
 }
