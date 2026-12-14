@@ -12,7 +12,7 @@ extern "C" void dropProgressMessage(const char *, s32);
 extern "C" void startUIMusic(void);
 extern "C" void loadUiFont(void);
 extern "C" void fn_8022A5E4(void);
-extern "C" void fn_80216710(void);
+extern "C" void resetUiWindowGroupState(void);
 extern "C" s32 ArtSetGet(const char *);
 extern "C" void *stringListInit(void *, s32, s32);
 extern "C" void stringListAppend(s32, const char *, s32);
@@ -350,7 +350,7 @@ extern "C" void fn_80211690(s32 arg0) {
     }
     sFrameDeltaTime = lbl_80563434;
     fn_8022A5E4();
-    fn_80216710();
+    resetUiWindowGroupState();
     if (isZero == 0) {
         void *p = operatorNew(0x14, base + 0x158);
         if (p != 0) p = stringListInit(p, 0x20, 0x40);
@@ -480,7 +480,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF2C != 0) { uiTableDestroy(lbl_8055EF2C, 1); lbl_8055EF2C = 0; }
     if (lbl_8055EF30 != 0) { fn_8022DB94(lbl_8055EF30, 1); lbl_8055EF30 = 0; }
     if (lbl_8055EF34 != 0) { fn_8022DD38(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
-    /* Back down the three subsystems startUIMusic, fn_8022A5E4 and fn_80216710 started. */
+    /* Back down the three subsystems startUIMusic, fn_8022A5E4 and resetUiWindowGroupState started. */
     fn_8021676C();
     fn_8022A7D0();
     shutdownMusicSystem();
