@@ -5,7 +5,7 @@
 #pragma small_data off
 extern void fn_8000D838(void *);
 #define RegisterStaticDtor fn_8000D838
-extern void __register_global_object(void *, void *, void *);
+extern void __register_global_object(void *, void (*)(void), void *);
 extern int sMaterialEntryListDtorRecord;
 /* The material-entry pool header: items points just past this 12-byte header. */
 typedef struct { void **items; int count; int capacity; } MaterialEntryList;
