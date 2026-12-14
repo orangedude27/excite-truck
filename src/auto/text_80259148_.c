@@ -355,13 +355,13 @@ int fn_80259700(int object, int deleteFlag) {
 
 extern float lbl_80563AE4;
 extern float achievementCountLimit;
-extern signed char lbl_8055F3A0;
+extern signed char achievementCountActive;
 extern int fn_80236914(void);
 void fn_80259740(int mode, float value) {
     /* set dialog/menu state: refresh, store value, set flag when mode == 2 */
     fn_80236914();
     achievementCountLimit = value;
-    lbl_8055F3A0 = (mode - 2) == 0;
+    achievementCountActive = (mode - 2) == 0;
 }
 
 #pragma push
@@ -398,7 +398,7 @@ int fn_8025978C(void **arg0)
   unsigned long long c;
   void *sub;
   int *p30;
-  lbl_8055F3A0 = 0;
+  achievementCountActive = 0;
   *((void **) ((((char *) frame) + 0x1B4) - 8)) = (void *) (&lbl_80345158);
   *((int *) ((((char *) frame) + 0x204) - 8)) = -1;
   *((float *) ((((char *) frame) + 0x23C) - 8)) = lbl_80563AE4;
@@ -1930,7 +1930,7 @@ shown_copy:
 shown_done:;
     }
     // Once the pause is over, ease the shown value up by rate * dt, up to the goal.
-    if (*(unsigned char *)&lbl_8055F3A0 && row->timer >= lbl_80563B34) {
+    if (*(unsigned char *)&achievementCountActive && row->timer >= lbl_80563B34) {
         capped = row->progress + row->rate * getFrameDeltaTime();
         amount = (float)row->goal;
         amount = amount < capped ? amount : capped;
@@ -2205,5 +2205,5 @@ extern void *achievementBanner;
 extern int lbl_80345158;
 extern float lbl_80563AE4;
 extern float achievementCountLimit;
-extern signed char lbl_8055F3A0;
+extern signed char achievementCountActive;
 extern int fn_80236914(void);
