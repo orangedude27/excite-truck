@@ -12576,7 +12576,7 @@ void fn_80072728(void) {
 extern u16 lbl_80560D10;
 extern u16 lbl_80560D12;
 extern u16 lbl_802EE990[];
-extern void fn_800729C0(s16);
+extern void btaDmSdpCallback(s16);
 /* bta_dm_find_services (SDK bta_dm_act.c): start the next service search of a
  * device discovery.  service_index walks bta_service_id_to_uuid_lkup_tbl; for
  * the first service still flagged in services_to_search, an SDP discovery
