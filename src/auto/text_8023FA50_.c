@@ -36,7 +36,7 @@ extern int warnIfWirelessController(void);
 extern int menuListGetEdited(int);
 extern int gNameListMenu;
 #pragma scheduling invalid_target
-int fn_8023FA50(int *outStatus) {
+int checkNameListEdited(int *outStatus) {
     /* If gNameListMenu indicates an unavailable/invalid state (menuListGetEdited),
        set *outStatus to -2 and return 1; otherwise return 0. */
     if (menuListGetEdited(gNameListMenu) != 0) {
