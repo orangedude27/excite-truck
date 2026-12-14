@@ -85,8 +85,8 @@ s32 MemStreamPtr_tell(MemStreamPtr *cursor) {
 }
 
 /* MemStreamPtr_WriteWord: append one 32-bit word at the cursor and advance it. */
-void MemStreamPtr_writeWord(MemStreamPtr *cursor, s32 word) {
-    s32 data = word;
+/* MemStreamPtr_WriteWord: append one 32-bit word at the cursor and advance it. */ void MemStreamPtr_writeWord(MemStreamPtr *cursor, s32 value) {
+    s32 data = value;
     memcpy(cursor->stream->buffer + cursor->pos, &data, 4);
     cursor->pos += 4;
 }
