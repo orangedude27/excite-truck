@@ -152,6 +152,7 @@ extern "C" char lbl_8033D274[];
 
 extern "C" s32 setUiMenuIndex(s32, s32);
 extern "C" char lbl_8033D3B0[];
+#define STR_UI_SET_MENU_INDEX lbl_8033D3B0 /* "UISetMenuIndex: No active window" */
 
 extern "C" s32 fn_802168DC(s32, s32);
 extern "C" s32 fn_802168D4(s32);
