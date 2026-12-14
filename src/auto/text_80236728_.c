@@ -75,28 +75,16 @@ typedef struct QueueNode_80236848 {
 } QueueNode_80236848;
 extern void Abend_Panic(const char *);
 extern char uiAnimeStartedTwiceMsg[];
-#pragma push
 #pragma scheduling invalid_target
+/* Initialize the uiAnime system, panicking if it was already started. */
 void initUiAnime(void) {
-#define sUiAnimeHead uiAnimeQueueHead
-#define sUiAnimeTail uiAnimeQueueTail
-#define sUiAnimeStarted uiAnimeStarted
-#define sUiAnimeStartedTwiceMsg uiAnimeStartedTwiceMsg
-#define Panic_802E317C Abend_Panic
-    /* Initialize the uiAnime system, panicking if it was already started. */
-    if ((unsigned char)sUiAnimeStarted != 0) {
-        ((void (*)(const char *, ...))Panic_802E317C)(sUiAnimeStartedTwiceMsg);
+    if ((unsigned char)uiAnimeStarted != 0) {
+        ((void (*)(const char *, ...))Abend_Panic)(uiAnimeStartedTwiceMsg);
     }
-    sUiAnimeHead = 0;
-    sUiAnimeTail = 0;
-    sUiAnimeStarted = 1;
-#undef sUiAnimeHead
-#undef sUiAnimeTail
-#undef sUiAnimeStarted
-#undef sUiAnimeStartedTwiceMsg
-#undef Panic_802E317C
+    uiAnimeQueueHead = 0;
+    uiAnimeQueueTail = 0;
+    uiAnimeStarted = 1;
 }
-#pragma pop
 void fn_80236774(void) {
 #define sUiAnimeStarted uiAnimeStarted
     /* Mark the uiAnime system as stopped so it can be started again. */
