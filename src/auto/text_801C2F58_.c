@@ -2199,11 +2199,11 @@ void fn_801C7A28(void) {
 extern f64 atof(const char *);
 /* Parses the input line as a float, stores it as the menu position Z with X/Y zeroed,
  * and clears the input line. */
-void setMenuPositionZ(void) {
-    f32 value = (f32)atof(consoleLine);
+/* Parse the console input line as a float, store it as the menu position Z with X/Y zeroed, and clear the input line. */ void setMenuPositionZ(void) {
+    f32 zValue = (f32)atof(consoleLine);
     lbl_80438498.x = lbl_80562970;
     lbl_80438498.y = lbl_80562970;
-    lbl_80438498.z = value;
+    lbl_80438498.z = zValue;
     strcpy(consoleLine, emptyLineString);
 }
 
