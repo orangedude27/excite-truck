@@ -35,7 +35,7 @@ extern s32 handleReplayCollisionEvent(void*);
 extern void fn_801B3C64(void*);
 extern void* destroyCollisionSoundManager(void*, s32);
 extern void initSoundSlotPool(void*);
-extern s32 lbl_8055E6C0;
+extern s32 collisionSoundManager;
 extern u8 lbl_80335D3C[];
 extern s32 operatorNew(s32, void*);
 extern s32 fn_801B5364(s32, void*);
@@ -71,7 +71,7 @@ extern void fn_801B3E24(void *, void *, void *, s32, s32, f32);
 typedef struct SoundPoolEntry { s32 a; s32 group; f32 c; } SoundPoolEntry;
 typedef struct SoundPoolGroup { SoundPoolEntry* p; s32 n; s32 z; } SoundPoolGroup;
 
-/* One of the 16 sound slots the manager at lbl_8055E6C0 keeps at +0x2FC (its ring
+/* One of the 16 sound slots the manager at collisionSoundManager keeps at +0x2FC (its ring
    index is at +0x5BC).  initSoundSlotPool builds the slot's Sound3D on the two vectors
    and fn_801B3E24 fills in what it is playing: the object, that object's pair key
    and the game time it was started at (lbl_80562650 = never). */
@@ -212,17 +212,17 @@ void initCollisionSoundManager(void) {
     if (check != 0) {
         check = initCollisionManager(check);
     }
-    *(void **)&lbl_8055E6C0 = check;
+    *(void **)&collisionSoundManager = check;
     fn_801B5364(1, fn_801B3390);
     fn_801B5364(0xF, handleReplayCollisionEvent);
 }
 #pragma pop
 /* Reset all collision-sound history when the game state is restarted.
-   lbl_8055E6C0 is the global collision-sound manager; fn_801B3DBC clears its
+   collisionSoundManager is the global collision-sound manager; fn_801B3DBC clears its
    16 per-pair sound records (played object / key / time). lbl_80435C50 is the
    8-entry table of last-play times by sound id, zeroed so a sound can retrigger. */
 void fn_801B34A4(void) {
-    fn_801B3DBC((void*)lbl_8055E6C0);
+    fn_801B3DBC((void*)collisionSoundManager);
     memset(lbl_80435C50, 0, 0x20);
 }
 
@@ -474,7 +474,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     sc.y = a.y;
     sc.z = a.z;
   }
-  if ((isSoundSlotRecentlyPlayed((void *) lbl_8055E6C0, (u32) arg0, (u32) arg1) == 0) && ((((u32) (PSVECDotProduct(&sc, &sc) > lbl_8056263C)) & 1U) != 0))
+  if ((isSoundSlotRecentlyPlayed((void *) collisionSoundManager, (u32) arg0, (u32) arg1) == 0) && ((((u32) (PSVECDotProduct(&sc, &sc) > lbl_8056263C)) & 1U) != 0))
   {
     f32 mag = PSVECMag(&sc);
     f32 limit = lbl_80562640;
@@ -484,7 +484,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e14.w = f;
     e14.id = 0x4D2;
     fn_801B5360(1, &e14, 0x14);
-    fn_801B3E24((void *) lbl_8055E6C0, pos, arg0, (s32) arg1, arg5, f);
+    fn_801B3E24((void *) collisionSoundManager, pos, arg0, (s32) arg1, arg5, f);
   }
 }
 #pragma pop
@@ -495,11 +495,11 @@ void fn_801B3B24(void) {
 
 void fn_801B3B28(void) {
     /* Shut down this subsystem: unregister handlers fn_801B3390/handleReplayCollisionEvent, destroy the
-       global object at lbl_8055E6C0, and clear the global pointer. */
+       global object at collisionSoundManager, and clear the global pointer. */
     uninstallReplayEventHandler(fn_801B3390);
     uninstallReplayEventHandler(handleReplayCollisionEvent);
-    destroyCollisionSoundManager((void*)lbl_8055E6C0, 1);
-    lbl_8055E6C0 = 0;
+    destroyCollisionSoundManager((void*)collisionSoundManager, 1);
+    collisionSoundManager = 0;
 }
 
 #pragma scheduling invalid_target
@@ -565,7 +565,7 @@ typedef void (*Vfn2)(void*, s32);
 }
 #pragma cplusplus reset
 #pragma scheduling on
-/* Deleting destructor of the global collision-sound manager (lbl_8055E6C0): free the
+/* Deleting destructor of the global collision-sound manager (collisionSoundManager): free the
    six sound-pool arrays it grouped the sound table into, destroy its 16 recent-collision
    sound slots at +0x2FC, then free the manager itself when deleteFlag > 0. */
 void* destroyCollisionSoundManager(void* obj, s32 deleteFlag) {
