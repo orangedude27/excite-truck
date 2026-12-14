@@ -391,12 +391,15 @@ void fn_801303A8(void) {
 }
 #pragma scheduling on
 #pragma use_lmw_stmw on
+/* Shut the Locale module down: release the language resource archive, forget the
+ * message table and wipe every cached message string. */
 void shutdownLocaleData(void) {
-    /* Reset locale/resource state and clear the locale data buffer. */
+#define sLocaleData (*(LocaleData *)&sLocaleDataBlock)
     releaseCurrentLocale();
-    *(int *)((char *)&sLocaleDataBlock + 4) = 0;
-    memset((char *)&sLocaleDataBlock + 8, 0, 0xC350);
+    sLocaleData.msgTable = 0;
+    memset(sLocaleData.table, 0, sizeof(sLocaleData.table));
     sLocaleInitialized = 0;
+#undef sLocaleData
 }
 
 extern void *lbl_80559AA0;
