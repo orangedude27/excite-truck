@@ -92,9 +92,9 @@ int fn_8000AD24(void) { return 0; }
 
 /* Returns 0 for game modes that should not save/restore state on dispatch
  * (entries 0, 1, and 0x12 in the 0x14-byte mode table at gGameModeTable), 1 otherwise. */
-int activeModeNeedsStateSave(void) {
-    int index = ((char *)sActiveGameState - gGameModeTable) / 0x14;
-    switch (index) {
+/* Return 0 for game modes that skip state save/restore on dispatch (entries 0, 1, 0x12), else 1. */ int activeModeNeedsStateSave(void) {
+    int modeIndex = ((char *)sActiveGameState - gGameModeTable) / 0x14;
+    switch (modeIndex) {
     case 0:
     case 1:
     case 0x12:
