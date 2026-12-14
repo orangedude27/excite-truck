@@ -444,7 +444,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_802067C8(void *object, void *context, int arg) {
+extern "C" void refreshSingleSound(void *object, void *context, int arg) {
     struct Obj { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(void *, int); };
     /* If enabled and either active (field_08 > 0.0f) or its list slot is empty,
      * mark this object active and dispatch virtual slot f3. */
@@ -515,7 +515,7 @@ struct Sound3D {
     VoiceSnd *sound;             /* at 0x0C the sound played, 0 when none */
     int slot10;                  /* at 0x10 -100 until the sound is placed */
     int auxFlags;                /* at 0x14 -> VoiceSnd slot +0x50, flag 0x4F */
-    unsigned char audible;       /* at 0x18 fn_802067C8: playing, and audible this pass */
+    unsigned char audible;       /* at 0x18 refreshSingleSound: playing, and audible this pass */
     unsigned char playing;       /* at 0x19 Sound3D_update keeps it up while the sound runs */
     char pad1A[2];
     float field1C;               /* at 0x1C 1.0f at construction (initSoundBase) */
@@ -541,7 +541,7 @@ struct Sound3D {
 };
 
 /* Sound3D::update -- the pass the SoundManager runs over every sound it owns
- * (SoundMgr_refreshSounds, right after fn_802067C8 worked out whether each is audible).
+ * (SoundMgr_refreshSounds, right after refreshSingleSound worked out whether each is audible).
  * The game queues its wishes as the flags at Sound3D+0x48; here they are
  * carried out on the VoiceSnd being played, in step with the state that sound
  * reports: a playing sound gets its voices back or is muted, a stopped one

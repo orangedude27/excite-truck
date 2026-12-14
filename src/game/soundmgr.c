@@ -301,7 +301,7 @@ void SoundMgr_removeFinishedSounds(void* arg0);
 void fn_80207F34(void *arg0);
 typedef struct SlotLimits { signed long total; signed long lim[9]; signed long pad; } SlotLimits;
 
-/* SoundManager per-frame update: run the audibility pass (fn_802067C8) over
+/* SoundManager per-frame update: run the audibility pass (refreshSingleSound) over
  * every tracked sound, flush the queued mix values (SoundMgr_sortPositionalClasses/fn_80207F34),
  * run each sound's own update (Sound3D_update), then finish with
  * fn_8020815C/SoundMgr_removeFinishedSounds. */
@@ -324,7 +324,7 @@ void SoundMgr_refreshSounds(void *soundMgr) {
     byteOffset = 0;
     index = 0;
     while (index < mgr->soundCount) {
-        fn_802067C8(*(int *)((char *)mgr->soundIds + byteOffset), (void *)mgr->context, mgr->updateArg);
+        refreshSingleSound(*(int *)((char *)mgr->soundIds + byteOffset), (void *)mgr->context, mgr->updateArg);
         byteOffset += 4;
         ++index;
     }
