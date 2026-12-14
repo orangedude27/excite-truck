@@ -15,15 +15,19 @@ extern int lbl_80560068;
 extern int lbl_80560070;
 extern void fn_8000D838(void *);
 void initModuleCounters(void) {
-    /* .ctors init: set up the 8-byte record at lbl_80560058 (fn_8000D838 fills
-       and links it), then initialize the two 8-byte counter/sentinel pairs at
-       lbl_80560068 and lbl_80560070 by clearing their high word and setting the
-       low word to 1. */
-    fn_8000D838(&lbl_80560058);
-    *(volatile int *)((char *)&lbl_80560068 + 4) = 0;
-    *(volatile int *)&lbl_80560068 = 0;
-    (*(volatile int *)&lbl_80560068)++;
-    *(volatile int *)((char *)&lbl_80560070 + 4) = 0;
-    *(volatile int *)&lbl_80560070 = 0;
-    (*(volatile int *)&lbl_80560070)++;
+#define dtorRecord lbl_80560058
+#define counterA   lbl_80560068
+#define counterB   lbl_80560070
+    /* .ctors initializer: register a static-destructor node, then set two
+       8-byte counters to 1 (clear high word, zero low word, increment). */
+    fn_8000D838(&dtorRecord);
+    *(volatile int *)((char *)&counterA + 4) = 0;
+    *(volatile int *)&counterA = 0;
+    (*(volatile int *)&counterA)++;
+    *(volatile int *)((char *)&counterB + 4) = 0;
+    *(volatile int *)&counterB = 0;
+    (*(volatile int *)&counterB)++;
+#undef dtorRecord
+#undef counterA
+#undef counterB
 }
