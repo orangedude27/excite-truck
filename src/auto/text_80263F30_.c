@@ -281,7 +281,7 @@ extern unsigned char creditsItemList[];
 
 #pragma scheduling invalid_target
 /* Initialize an object: set its vtable-like base pointer, store an initial field value, then install a callback and mode. */
-void fn_802643B8(void *object) {
+void initCreditsCallbackItem(void *object) {
     *(void **)object = &lbl_8055C458;
     fn_80264098(object, 8);
     *(void (**)(void))((char *)object + 8) = fn_80236914;
@@ -1232,7 +1232,7 @@ extern "C" int showCreditsPage(void *valueList) {
         }
         fillIdx++;
     }
-    fn_802643B8((char *)pageItems + itemCount++ * 0x14);
+    initCreditsCallbackItem((char *)pageItems + itemCount++ * 0x14);
     fn_80264404((char *)pageItems + itemCount++ * 0x14);
     fn_80264444((char *)pageItems + itemCount++ * 0x14);
     initQuitHotkeyCreditsItem((char *)pageItems + itemCount * 0x14);
