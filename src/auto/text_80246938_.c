@@ -1394,44 +1394,61 @@ void* destroyUiGroupObject(void *object, s32 shouldDelete) {
 extern s32 fn_8020A640(void);
 extern s32 lbl_802FA498[5];
 extern void fn_8020A600(void);
-#pragma push
-#pragma scheduling on
-void fn_80248668(s32 arg0) {
-    s32 text[12];
-    s32 item[10];
-    s32 menu[6];
-    s32 taddr = (s32)text;
-    if (fn_8020A640() != 0)
-        return;
-    fn_8020A600();
-    text[0] = (s32)textElementVtable;
-    text[8] = 30000;
-    text[5] = 0;
-    text[9] = 1;
-    text[10] = 0;
-    text[7] = ((s32 (*)(void *))KERNEL_GetTimeMs)(textElementVtable);
-    text[6] = 1;
-    item[1] = 5;
-    item[0] = 0;
-    item[2] = taddr;
-    item[3] = 0;
-    item[4] = 0;
-    item[5] = gMenuFooter[0];
-    item[6] = gMenuFooter[1];
-    item[7] = gMenuFooter[2];
-    item[8] = gMenuFooter[3];
-    item[9] = gMenuFooter[4];
-    menu[1] = lbl_802FA498[1];
-    menu[0] = lbl_802FA498[0];
-    menu[2] = lbl_802FA498[2];
-    menu[3] = lbl_802FA498[3];
-    menu[4] = lbl_802FA498[4];
-    menu[1] = (s32)item;
-    ((void (*)(s32 *, s32, s32, s32, s32, s32, s32, s32))runDescriptorUiFlow)(
-        menu, -0x3E7, -0x3E7, 1,
-        lbl_802FA498[4], lbl_802FA498[3], lbl_802FA498[2], lbl_802FA498[0]);
+#pragma opt_propagation off
+#pragma cplusplus on
+extern "C" char lbl_803432B4[];
+extern "C" void fn_80248668(s32 arg0) {
+    struct TextObj {
+        void *vt;
+        s32 pad[4];
+        s32 f14;
+        s32 f18;
+        s32 startTime;
+        s32 durationMs;
+        s32 showOnce;
+        s32 f28;
+        s32 pad2C;
+    };
+    struct MenuEntry {
+        void *label;
+        s32 type;
+        void *value;
+        s32 flags;
+        s32 id;
+    };
+    struct MenuHeader {
+        void *layout;
+        struct MenuEntry *entries;
+        void *callback;
+        s32 a;
+        s32 b;
+    };
+    struct TextObj text;
+    void *tp;
+    if (fn_8020A640() == 0) {
+        fn_8020A600();
+    }
+    text.f14 = 0;
+    text.vt = textElementVtable;
+    tp = &text;
+    text.durationMs = 30000;
+    text.showOnce = 1;
+    text.f28 = 0;
+    text.startTime = KERNEL_GetTimeMs();
+    text.f18 = 1;
+
+    struct MenuEntry items[2];
+    items[0].type = 5;
+    items[0].label = 0;
+    items[0].value = tp;
+    items[0].flags = 0;
+    items[0].id = 0;
+    items[1] = *(struct MenuEntry *)gMenuFooter;
+
+    struct MenuHeader menu = { lbl_803432B4, items, (void *)checkSecretKeyCodes, 0, 0 };
+    runDescriptorUiFlow(&menu, -999, -999, 1);
 }
-#pragma pop
+#pragma cplusplus off
 
 void fn_80248770(void *group) {
     /* Activate a UI window group: mark it enabled and allocate a group id from
