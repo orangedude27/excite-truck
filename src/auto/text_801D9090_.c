@@ -541,7 +541,7 @@ int freeMorphGroupList(int *listHead) {
 }
 
 /* Frees every node in a singly-linked list (next pointer at offset 0xC) and clears the list head. */
-void freeLinkedList(void **listHead) {
+/* Free every node of a singly-linked list (next pointer at +0xC) and clear the list head. */ void freeLinkedList(void **listHead) {
     void *node = *listHead;
     while (node != 0) {
         void *next = *(void **)((char *)node + 0xC);
