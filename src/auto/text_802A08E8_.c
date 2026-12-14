@@ -50,7 +50,7 @@ extern char lbl_803498E0[];
 extern char lbl_803498EC[];
 #pragma push
 #pragma scheduling off
-void fn_802A09B0(void) {
+void initChainLinkFence(void) {
     s32 i;
     chainLinkRecords = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
         (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
@@ -72,12 +72,12 @@ void fn_802A09B0(void) {
 #pragma pop
 void fn_802A0AF8(void) {
     /* Empty per-element initializer callback passed to constructNewArray when
-       fn_802A09B0 allocates the 64-element array of 0x54-byte chain-link
+       initChainLinkFence allocates the 64-element array of 0x54-byte chain-link
        records (chainLinkRecords).  Invoked once per element, it does nothing;
        compiles to a bare 'blr'. */
 }
 
-/* Chain-link fence module shutdown (counterpart of fn_802A09B0, called from the
+/* Chain-link fence module shutdown (counterpart of initChainLinkFence, called from the
  * game's subsystem teardown list shutdownGameSubsystems): uninstalls the module's
  * event handler chainLinkEventHandler, releases its "fencepol.tex" texture and frees the
  * 64-record table that handler fills (the heap block carries a 0x10-byte header). */
