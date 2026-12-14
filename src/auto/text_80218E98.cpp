@@ -8469,7 +8469,7 @@ extern "C" void fn_80226758(void *self) {
     *tracked = value;
 }
 
-extern "C" void requestGridWidgetFade(void *self) {
+/* If this grid-menu widget is active (+0x18) and its optional confirm callback (+0x258) allows the value at +0x25C, request a fade with that value. */ extern "C" void requestGridWidgetFade(void *self) {
     /* If active (+0x18) and the optional callback at +0x258 allows it, notify via requestFade with the value at +0x25C. */
     s32 (*callback)(s32);
     if (*(u8 *)((u8 *)self + 0x18) != 0) {
