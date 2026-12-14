@@ -497,7 +497,7 @@ call_c:
 
 extern char lbl_8034A980[];
 __declspec(section ".data") extern s32 lbl_804BE7D8;
-extern s32 lbl_8055FA00;
+extern s32 gPrevCameraValidityCallback;
 extern s32 gDebugModelHandle;
 extern s32 createSaveObject(char *);
 extern s32 setCameraValidityCallback(void *, void *);
@@ -2182,18 +2182,18 @@ void fn_802B8744(void)
 {
   gDebugHandler = (void **) (createSaveObject(lbl_8034A980) & 0xFFu);
   debugSelectedObjectIndex = 6;
- do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; lbl_8055FA00 = setCameraValidityCallback((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
+ do { *((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4)) = 0; gPrevCameraValidityCallback = setCameraValidityCallback((void *) fn_802B8728, &lbl_804BE7D8); } while (0);
   gDebugModelHandle = -1;
 }
 #pragma pop
 /* Clears the state of this menu/UI system, as run from the startup reset path:
  * hands the camera's update-check callback back to whatever was installed
- * before fn_802B8744() (lbl_8055FA00 holds the one setCameraValidityCallback() returned for
+ * before fn_802B8744() (gPrevCameraValidityCallback holds the one setCameraValidityCallback() returned for
  * us), destroys the UI handler object and its thread (gDebugHandler), releases
  * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
  * the named-record list at lbl_804BFA70 by zeroing its entry count at +4. */
 void destroyDebugResources(void) {
-    ((s32 (*)(void *))setCameraValidityCallback)((void *)lbl_8055FA00);
+    ((s32 (*)(void *))setCameraValidityCallback)((void *)gPrevCameraValidityCallback);
     deleteThreads__6SystemFv((void *)&gDebugHandler);
     if (gDebugModelHandle != -1) {
         ((void (*)(s32))MRModel_ReleaseModel)(gDebugModelHandle);
