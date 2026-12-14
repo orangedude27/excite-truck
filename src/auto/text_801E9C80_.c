@@ -82,7 +82,7 @@ void fn_801E9DD8(void) {
    outGroundIndex is the caller's optional 16-bit ground-info field, which the
    lookup clears before sampling (invalidateIndex resets the same field to -1);
    queryGroundHeight is this query with no field to clear. */
-f32 getGroundHeightAt(void *outGroundIndex, f32 x, f32 z) {
+/* Return ground height (Y) at world (x,z) via resolveGroundSurface, clearing the caller's ground-index field; 0.0f on failure. */ f32 getGroundHeightAt(void *outGroundIndex, f32 x, f32 z) {
     f32 queryPos[3];
     f32 resultPos[3];
     queryPos[0] = x;
