@@ -35,7 +35,7 @@ extern void rmemcardWriteStep(void *);
 extern unsigned int rmemcardWriteStopped(int *);
 extern int rmemcardWriteIsIdle(int *);
 extern void NandBeginWrite(void *, const char *, int, int);
-extern void fn_802E9160(void *);
+extern void nandSaveAbort(void *);
 extern void fn_802E9118(void *);
 extern char lbl_80560028;
 extern int lbl_80560030;
@@ -569,7 +569,7 @@ void rmemcardPumpAsync(void) {
 #define writeIdle       rmemcardWriteStopped
 #define writeDone       rmemcardWriteIsIdle
 #define finishSave      fn_802E9118
-#define abortSave       fn_802E9160
+#define abortSave       nandSaveAbort
     char *saveState;
 
     /* Pump the rmemcard save once per call: step the low-level async NAND
@@ -629,7 +629,7 @@ void fn_802E9118(void *saveState) {
 #undef ReleaseHandle
 }
 
-/* Abort the async NAND save: release the stored handle, clear the request fields, and set the state word to 1 (idle). */ void fn_802E9160(void *saveState) {
+/* Abort the async NAND save: release the stored handle, clear the request fields, and set the state word to 1 (idle). */ void nandSaveAbort(void *saveState) {
     /* Abort/fail the async NAND save: release its buffer, clear state fields, and mark state 1. */
     releaseResource(*(int*)((char*)saveState+0x260));
     *(int*)((char*)saveState+0x260)=0;
