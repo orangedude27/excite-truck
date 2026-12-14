@@ -2941,12 +2941,13 @@ extern "C" const char sResNodeStillInFifoMsg[];
 #pragma pop
 #pragma scheduling reset
 
-/* RealName: ListRemoveNodeToFreeList (tentative). Removes targetNode from a singly-linked list whose head pointer is at list+0x8; if found, pushes it onto a free list whose head pointer is at list+0xC. */
+/* Unlink targetNode from the in-use list whose head sits at list+0x8 and push it
+ * onto the free-list head at list+0xC; does nothing when the node is not linked. */
 extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
     void *node;
     s32 found;
     void **link;
-    link = (void **)((u8 *)list + 8);
+    link = (void **)((u8 *)list + LIST_IN_USE_HEAD);
     found = 0;
     while ((node = *link) != 0) {
         if (node == targetNode) {
@@ -2957,8 +2958,8 @@ extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
         link = (void **)node;
     }
     if (found == 0) return;
-    *(void **)targetNode = *(void **)((u8 *)list + 0xC);
-    *(void **)((u8 *)list + 0xC) = targetNode;
+    *(void **)targetNode = *(void **)((u8 *)list + LIST_FREE_HEAD);
+    *(void **)((u8 *)list + LIST_FREE_HEAD) = targetNode;
 }
 
 /* Tear down the resource handle at +0x4C and clear the node's handle/state fields. */
