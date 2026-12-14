@@ -1165,7 +1165,7 @@ void *__dt__Q28PSSystem7SeqHeapFv_801F3460(void *this_, int shouldDelete) {
 }
 #pragma small_data on
 /* Copies a transform record's id and x/y/z values from the indexed source data. */
-void fn_801F34C4(void *dest, int sourceIndex) {
+void copyTransformFromParam(void *dest, int sourceIndex) {
     extern int *getTMHParamValueField(int);
     int *source = getTMHParamValueField(sourceIndex);
     *(int *)((char *)dest + 0x10) = source[0];
