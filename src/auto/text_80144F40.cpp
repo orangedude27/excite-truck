@@ -27,7 +27,7 @@ extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 extern "C" {
 __declspec(section ".sdata") extern char dsaBufHeapName[];
 }
-extern "C" void *fn_80146490(void *);
+extern "C" void *releaseObjectIfNoConfig(void *);
 extern "C" void OVEditPushLayout(void *);
 
 extern "C" f32 lbl_805615D0;
@@ -975,7 +975,7 @@ extern "C" void createSaveObject(s32 arg0) {
         fn_80146824(object);
     }
     OVEditPushLayout(object);
-    fn_80146490(object);
+    releaseObjectIfNoConfig(object);
 }
 #pragma small_data on
 #pragma scheduling on
@@ -1228,7 +1228,7 @@ extern "C" void releaseGartItemTable(void *);
 extern "C" void destroyOverlayCacheTable(void *);
 extern "C" void freeArrayWithCallback(s32, void *);
 
-extern "C" void *fn_80146490(void *obj) {
+extern "C" void *releaseObjectIfNoConfig(void *obj) {
     /* Returns obj if valid (flag at +0x28 nonzero); if the flag is zero,
        calls virtual destructor-like v0(1) and returns NULL. */
     struct Obj {
