@@ -1819,7 +1819,7 @@ extern "C" s32 drawTutorialTimer(void *arg0) {
     return 0;
 }
 #pragma cplusplus on
-extern char lbl_8032F698[];
+extern char strContinue[];
 extern void *sUiManager;
 extern int drawEntryText(void);
 #pragma scheduling invalid_target
@@ -1831,7 +1831,7 @@ extern "C" s32 drawContinueText(void *state) {
         virtual void call(char *);
     };
     if (*(f32 *)((u8 *)state + 0x8C) > 0.5f) {
-        ((Dummy *)sUiManager)->call(lbl_8032F698);
+        ((Dummy *)sUiManager)->call(strContinue);
         drawEntryText();
     }
     return 1;
