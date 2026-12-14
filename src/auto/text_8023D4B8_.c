@@ -87,7 +87,7 @@ extern int selectPreviousControl(void);
 extern int fn_8023E028(void);
 extern void *createContextControlTable(void *, int);
 extern void *lbl_8055F198;
-extern int lbl_804987B8[];
+extern int sParameterBlock[];
 extern int lbl_8055B860;
 extern int getOrCreateDriverInterface(void);
 extern int findContextLeagueIndex(int);
@@ -124,11 +124,11 @@ void fn_8023D4B8(int arg0) {
     getCurrentIdentSlot();
     i = getIdentSlotName();
     recs[8].type = 3; recs[8].name = lbl_80341A00; recs[8].arg = (void *)i; recs[8].x = 0; recs[8].id = 0;
-    recs[9].name = (void *)lbl_804987B8[0];
-    recs[9].type = lbl_804987B8[1];
-    recs[9].arg = (void *)lbl_804987B8[2];
-    recs[9].x = lbl_804987B8[3];
-    recs[9].id = lbl_804987B8[4];
+    recs[9].name = (void *)sParameterBlock[0];
+    recs[9].type = sParameterBlock[1];
+    recs[9].arg = (void *)sParameterBlock[2];
+    recs[9].x = sParameterBlock[3];
+    recs[9].id = sParameterBlock[4];
     tbl[1] = lbl_802FA258[1];
     tbl[2] = lbl_802FA258[2];
     tbl[3] = lbl_802FA258[3];
@@ -411,7 +411,7 @@ int fn_8023DD4C() {
 
 extern void *lbl_8055F198;
 extern int lbl_802FA26C[];
-extern int lbl_804987B8[];
+extern int sParameterBlock[];
 extern int lbl_8055BC88;
 extern int lbl_8055BC90;
 extern int lbl_8055B860;
@@ -476,7 +476,7 @@ extern "C" int fn_8023DD80(void) {
 
     options = (volatile int *)lbl_802FA26C;
     arg0 = *options += 1;
-    defaults = (volatile int *)lbl_804987B8;
+    defaults = (volatile int *)sParameterBlock;
     value0 = defaults[0];
     query = defaults[3];
     value2 = defaults[2];

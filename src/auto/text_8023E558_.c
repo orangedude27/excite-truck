@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern int lbl_8055F180;
-extern int lbl_804987B8[];
+extern int sParameterBlock[];
 extern int lbl_8055F188;
 extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -15,13 +15,13 @@ void initParameterDefaults(void) {
     int initialValue;
     int *paramArray;
     fn_8000D838(&lbl_8055F180);
-    paramArray = lbl_804987B8 + 1;
-    lbl_804987B8[0] = 0;
+    paramArray = sParameterBlock + 1;
+    sParameterBlock[0] = 0;
     initialValue = 0x7B;
-    lbl_804987B8[1] = initialValue;
-    lbl_804987B8[2] = 0;
-    lbl_804987B8[3] = 0;
-    lbl_804987B8[4] = 0;
+    sParameterBlock[1] = initialValue;
+    sParameterBlock[2] = 0;
+    sParameterBlock[3] = 0;
+    sParameterBlock[4] = 0;
     lbl_8055F188 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
