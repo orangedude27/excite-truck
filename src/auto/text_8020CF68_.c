@@ -48,7 +48,7 @@ extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
 extern int sVolMenuHandle, sVolMenuSelection, lbl_8055EEA0;
-extern void *sVolMenuCallback, *lbl_8055EE80;
+extern void *sVolMenuCallback, *sVolMenuDrawCallback;
 extern char lbl_8055EE94;
 extern float lbl_8055EE84, lbl_8055EE88, sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_8056331C, lbl_80563320;
@@ -211,7 +211,7 @@ void fn_8020D0CC(int arg0) {
 void fn_8020D178(void) {
     #define s_volMenuHandle sVolMenuHandle
     #define s_volMenuCallback sVolMenuCallback
-    #define s_volMenuDrawCallback lbl_8055EE80
+    #define s_volMenuDrawCallback sVolMenuDrawCallback
     #define s_volMenuLayout lbl_8055EEA0
     #define VOLUME_FULL lbl_8056331C
 
@@ -243,7 +243,7 @@ extern "C" void fn_8020D1C8(void) {
     }
     releaseMixerVolumeHandle(&sVolMenuHandle);
     sVolMenuCallback = 0;
-    lbl_8055EE80 = 0;
+    sVolMenuDrawCallback = 0;
 }
 #pragma cplusplus off
 /* Open the volume panel of the options menu (the "volume-dash" one set up by
@@ -337,9 +337,9 @@ extern "C" void fn_8020D2D4(void)
   float f21;
   unsigned int i;
   char *fmt = sMusicVolumeOptionKey;
-  if (lbl_8055EE80 != 0)
+  if (sVolMenuDrawCallback != 0)
   {
-    ((void (*)(void)) lbl_8055EE80)();
+    ((void (*)(void)) sVolMenuDrawCallback)();
   }
   fn_80230B5C(buf130);
   DrawList_loadMatrix(buf130);
@@ -728,10 +728,10 @@ int volumeMenuHandleMessage(int msg) {
 #undef volumeRateMs
 }
 extern void *sVolMenuCallback;
-extern void *lbl_8055EE80;
+extern void *sVolMenuDrawCallback;
 void AXFXSetHooks_8020DE10(void *callback, void *drawCallback) {
 #define s_volMenuCallback sVolMenuCallback
-#define s_volMenuDrawCallback lbl_8055EE80
+#define s_volMenuDrawCallback sVolMenuDrawCallback
     /* Install the volume-menu update and draw callbacks (state set up by fn_8020D178). */
     s_volMenuCallback = callback;
     s_volMenuDrawCallback = drawCallback;
