@@ -412,6 +412,7 @@ extern "C" void *fn_8027ED70(void);
     }
     return 0;
 }
+#pragma dont_inline reset
 
 #pragma push
 #pragma use_lmw_stmw off
