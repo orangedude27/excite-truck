@@ -1958,7 +1958,7 @@ extern "C" char lbl_8033D2C0[];
 
 #pragma scheduling invalid_target
 /* RealName: UIDisableGroup — disable a UI group on the active window, or warn if none is active. */
-extern "C" void disableActiveWindowGroup(s32 groupId) {
+/* Disable a UI group on the active window, or panic if no window is active. */ extern "C" void disableActiveWindowGroup(s32 groupId) {
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
         ((s32 (*)(s32, s32))fn_802168DC)(window, groupId);
