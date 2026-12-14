@@ -1473,7 +1473,7 @@ extern char lbl_803467E8[];
 extern float sCurrentGameTime;
 extern float lbl_8055C4F0;
 extern float lbl_8055C4F4;
-extern void fn_801E9E78(void *, void *, void *, void *);
+extern void queryGroundFromPoint(void *, void *, void *, void *);
 extern void buildLookAtMatrix(void *, void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
@@ -1618,7 +1618,7 @@ void fn_80268358(void *arg0) {
             frame.sp8.zero = 0;
             frame.sp8.x = x;
             frame.sp8.y = y;
-            fn_801E9E78(&lbl_8055F4A8, frame.pos, frame.v6C, &frame.sp8);
+            queryGroundFromPoint(&lbl_8055F4A8, frame.pos, frame.v6C, &frame.sp8);
             matPtr[6] = frame.obj.f10;
             matPtr[7] = zeroF;
             matPtr[8] = frame.obj.f14;

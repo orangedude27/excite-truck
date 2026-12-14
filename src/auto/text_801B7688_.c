@@ -265,7 +265,7 @@ void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
 }
 void invalidateIndex(void *, float *, float *);
 int probeGroundSurface(void *, float *);
-void fn_801E9E78(void *, float *, float *, int *);
+void queryGroundFromPoint(void *, float *, float *, int *);
 void fn_801B7BA8(float *, float *, float *);
 extern float lbl_80562710, lbl_80562724, lbl_80562728, lbl_8056272C;
 #pragma push
@@ -355,7 +355,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
 
   if (failed == 0)
   {
-    fn_801E9E78(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
+    queryGroundFromPoint(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
     delta1[0] = pts[3] - pts[0];
     delta1[1] = pts[4] - pts[1];
     delta1[2] = pts[5] - pts[2];
@@ -368,7 +368,7 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   else
   {
     ((void (*)(void *)) invalidateIndex)(((char *) arg0) + 0x40);
-    fn_801E9E78(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
+    queryGroundFromPoint(((char *) arg0) + 0x40, &xf.p.x, normal, &sp8);
   }
   fn_801B7BA8(xf.m.m, normal, arg2);
   xf.p.x += xf.m.m[3] * lbl_8056272C;

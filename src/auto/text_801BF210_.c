@@ -880,7 +880,7 @@ int fn_801C0454(void *arg0) {
     extern void vec3Copy(float *, float *);
     extern void fn_80144DC8(void *);
     extern void fn_8017C7C8(void *, void *, void *);
-    extern int fn_801E9E78(void *, float *, float *, void *, int);
+    extern int queryGroundFromPoint(void *, float *, float *, void *, int);
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
     extern float fn_80144CC8(float);
     extern void concatTransform34(void *, void *, void *, int);
@@ -917,7 +917,7 @@ int fn_801C0454(void *arg0) {
             *(int *)&frame.spDC[0] = *(int *)((char *)arg0 + 0x60);
             *(int *)&frame.spDC[1] = *(int *)((char *)arg0 + 0x64);
             *(int *)&frame.spDC[2] = *(int *)((char *)arg0 + 0x68);
-            if (fn_801E9E78((char *)arg0 + 0x6C, frame.spDC, frame.spD0, &frame.sp8, *(int *)((char *)arg0 + 0x60)) != 0) {
+            if (queryGroundFromPoint((char *)arg0 + 0x6C, frame.spDC, frame.spD0, &frame.sp8, *(int *)((char *)arg0 + 0x60)) != 0) {
                 frame.spDC[0] = frame.spDC[0] + (frame.spD0[0] * lbl_805628C8);
                 frame.spDC[1] = frame.spDC[1] + (frame.spD0[1] * lbl_805628C8);
                 frame.spDC[2] = frame.spDC[2] + (frame.spD0[2] * lbl_805628C8);

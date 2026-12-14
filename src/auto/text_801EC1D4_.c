@@ -1171,7 +1171,7 @@ extern float lbl_80562E88, lbl_80562E90, lbl_80562E9C, lbl_80562EC8;
 float DrawList_squaredDistanceToCamera(void*);
 long fn_801E89A4(long);
 short fn_801EAC3C(void*, long);
-long fn_801E9E78(void*, void*, float*, long*, float);
+long queryGroundFromPoint(void*, void*, float*, long*, float);
 float PSVECDotProduct(float*, void*);
 void* DrawList_getGlobalDrawDirection(void);
 void mrModelDrawIfVisible(long, void*, long, float);
@@ -1208,7 +1208,7 @@ process:
     vector[1] = lbl_80562E90;
     vector[2] = lbl_80562E88;
     result = 0;
-    if (fn_801E9E78(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
+    if (queryGroundFromPoint(&entry, &settings, vector, &result, lbl_80562E88) != 0) {
         dot = -PSVECDotProduct(vector, DrawList_getGlobalDrawDirection());
         limit = lbl_80562E9C;
         var_f29 = *(float*)((char*)arg0 + 0x2C) - settings.second.value;

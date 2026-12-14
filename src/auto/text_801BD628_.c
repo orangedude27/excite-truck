@@ -682,7 +682,7 @@ void fn_801BEB44(int i, int j, const float *target, const float *velocity)
 extern float lbl_80562838;
 extern float lbl_8056283C;
 extern float lbl_805628A4;
-extern int fn_801E9E78(int, void *, void *);
+extern int queryGroundFromPoint(int, void *, void *);
 extern int massRecords;
 extern int csRecords;
 extern int ccRecords;
@@ -784,12 +784,12 @@ void carPostUpdate(void) {
 #pragma processor 750
 #pragma scheduling invalid_target
 /* Query the ground under a wheel; if the raycast fails, default the normal to (0,1,0) and drop the wheel to y = -100. */ void queryWheelGroundContact(void *wheelPos, void *normal, int groundContext) {
-    /* If fn_801E9E78 fails for arg2, output default vector (0,1,0) and set arg0 Y to -100. */
+    /* If queryGroundFromPoint fails for arg2, output default vector (0,1,0) and set arg0 Y to -100. */
     float d;
     float b;
     float a;
 
-    if (fn_801E9E78(groundContext, wheelPos, normal) == 0) {
+    if (queryGroundFromPoint(groundContext, wheelPos, normal) == 0) {
         a = lbl_80562838;
         b = lbl_8056283C;
         *(float *)normal = a;
@@ -873,7 +873,7 @@ void fn_801BF1B8(int slot, char flag) {
 extern float lbl_80562838;
 extern float lbl_8056283C;
 extern float lbl_805628A4;
-extern int fn_801E9E78(int, void *, void *);
+extern int queryGroundFromPoint(int, void *, void *);
 extern int massRecords;
 extern int csRecords;
 extern int ccRecords;

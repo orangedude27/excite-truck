@@ -948,7 +948,7 @@ void updateCarChunks(void *arg0)
       par[1] = oneF;
       par[2] = zeroF;
       zeroI = 0;
-      if (fn_801E9E78(&entry, tmp, (unsigned) par, &zeroI) != 0)
+      if (queryGroundFromPoint(&entry, tmp, (unsigned) par, &zeroI) != 0)
       {
         if (fn_80292BA8(tmp + 3, tmp + 6, tmp, par) != 0)
         {
@@ -1248,7 +1248,7 @@ padding:
  * 1 - 0.2*dt and the effect's grav_f (+0x04) pulls vy down.  Chunks aged in
  * [0,5) are integrated and compacted to the front of the record list; the new
  * count lands at +0x4C2C.  Mode-2 chunks fly and probe the ground
- * (fn_801E9E78), get pushed back by the hit plane (fn_80292BA8), pick a new
+ * (queryGroundFromPoint), get pushed back by the hit plane (fn_80292BA8), pick a new
  * template at random, and land (mode 1, age reset) when barely moving; mode-3
  * chunks fly straight; anything else (landed) sinks slowly for two seconds and
  * then expires. */
@@ -1346,7 +1346,7 @@ void updateTerrainChunks(void *effect)
             par[1] = 1.0f;
             par[2] = 0.0f;
             zeroI = 0;
-            if (fn_801E9E78(&entry, &nextPos, par, &zeroI) != 0)
+            if (queryGroundFromPoint(&entry, &nextPos, par, &zeroI) != 0)
             {
                 if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
                 {
