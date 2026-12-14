@@ -356,7 +356,7 @@ struct Arg2 {
     struct CurveData curve;
 };
 extern void fn_802BC588();
-extern int fn_802C1500(void *, int);
+extern int addTreeToClass(void *, int);
 extern void *createStaticObjectInstance(void *, void *, int);
 extern int lbl_8055FAB0;
 extern float lbl_80564D14, lbl_80564D24, lbl_80564D28;
@@ -370,10 +370,12 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   float scale;
   int flag;
   fn_802BC588(((char *) arg0) + 0xC, sp28, arg0, arg1, arg2);
-  value = fn_802C1500(((char *) arg0) + 0xC, arg2->val28);
+  value = addTreeToClass(((char *) arg0) + 0xC, arg2->val28);
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
   {
-    scale = *((volatile float *) (((char *) arg1) + 0x10));
+    float temp;
+    temp = *((volatile float *) (((char *) arg1) + 0x10));
+    scale = temp;
     result = createStaticObjectInstance(createTreeVolumeTube(&arg2->curve, arg2->type2c, scale), sp28, value);
     *((void **) (((char *) arg0) + 0x3C)) = result;
     flag = *((volatile unsigned char *) (&arg2->flag30));

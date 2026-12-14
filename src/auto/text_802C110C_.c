@@ -297,7 +297,7 @@ extern int gTreeClassCount;
     return classIndex;
 }
 #pragma cplusplus off
-int fn_802C1500(int tree, int classIndex) {
+int addTreeToClass(int tree, int classIndex) {
 #pragma scheduling invalid_target
 #define treeClassTable gTreeClasses /* the TreeClass table */
 #define treeList       gTreeList /* the "treehittree" heap block */
@@ -568,7 +568,7 @@ void treeHitResetHook(void) {}
  *               fn_802C1550 fills them in from the object's parameters,
  *               count gTreeClassCount, looked up by tree index in findTreeClass)
  * gTreeList  the tree list (heap block "treehittree", lbl_8034AEF8),
- *               count gTreeCount; fn_802C1500 appends a tree to it
+ *               count gTreeCount; addTreeToClass appends a tree to it
  * lbl_8055CFA0  base of the tree handles fn_801500 hands out: handle - base is
  *               the index in the tree list, which is what the level objects
  *               report when something hits them
