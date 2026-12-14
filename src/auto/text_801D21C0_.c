@@ -73,7 +73,7 @@ s32 compareSoeventClassIds(s32 *lhsId, s32 *rhsId) {
 }
 
 #pragma scheduling invalid_target
-void fn_801D2C04(void) {
+void sortSoeventClassTable(void) {
     /* Sort the soevent class table by id so id lookups can binary-search it. */
 #define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount soeventClassCount
@@ -311,7 +311,7 @@ extern "C" void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
 #pragma cplusplus off
 #pragma pop
 extern void readSoeventValueFile(void *);
-extern void fn_801D2C04(void);
+extern void sortSoeventClassTable(void);
 /* The three static buffers initialized here live back to back in one block. */
 typedef struct { u8 first[0x14]; u8 second[0x10]; u8 third[4]; } Blk801D21C0;
 #pragma push
@@ -323,7 +323,7 @@ void fn_801D21C0(void) {
     readSoeventValueFile(base + 0x14 - 0x14);
     readSoeventValueFile(base + 0x14);
     readSoeventValueFile(base + 0x24);
-    fn_801D2C04();
+    sortSoeventClassTable();
 }
 #pragma pop
 /* Finalize the soevent system. */
