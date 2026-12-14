@@ -851,7 +851,7 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
 }
 #pragma pop
 /* Free the texture-coordinate buffer at +0xC and the paired position buffer block at +0x0 (cookie at -0x10). */
-void fn_801F6358(void *entry) {
+void freeClothBuffers(void *entry) {
     int positionBlock;
     freeNewArrayBlock(*(int *)((char *)entry + 0xC));
     positionBlock = *(int *)entry;
@@ -863,7 +863,7 @@ void fn_801F6358(void *entry) {
 #pragma dont_inline on
 /* Release one cloth entry: the vertices pinned in the world (+0x1C, a C++ array
  * whose 0x10-byte cookie sits just before it) and its edge table (+0x14), then
- * its position and texture-coordinate buffers (fn_801F6358) and finally the
+ * its position and texture-coordinate buffers (freeClothBuffers) and finally the
  * texture it was given (+0x24), which is freed once nothing else uses it. */
 void releaseClothEntry(void *arg0) {
     ClothEntry *entry = (ClothEntry *)arg0;
@@ -873,7 +873,7 @@ void releaseClothEntry(void *arg0) {
         freeNewArrayBlock((int)pins - 0x10);
     }
     freeNewArrayBlock((int)entry->edges);
-    fn_801F6358(entry);
+    freeClothBuffers(entry);
     releaseTextureRef(entry->textureId);
 }
 
