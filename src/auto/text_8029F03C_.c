@@ -102,7 +102,7 @@ void initEffectSystem(void) {
     /* Initialize the particle / track-effect system: clear the record counts and name tables,
      * build, sort and register the track-effect records, register the part emitters, install
      * the two effect event handlers (types 10 and 11), and allocate the per-view screen-rect
-     * table ("fsrecttab"). Counterpart of the shutdown fn_8029F0D0. */
+     * table ("fsrecttab"). Counterpart of the shutdown shutdownEffectSystem. */
     gTrackEffectCount = 0;
     gEmitterNameCount = 0;
     memset(gEmitterNameTable, 0, 0x2400);
@@ -115,7 +115,7 @@ void initEffectSystem(void) {
     gScreenRectTab = operatorNewArray(getSceneEntryCount() * 4, &kFsRectTabName);
 }
 #pragma pop
-void fn_8029F0D0(void) {
+void shutdownEffectSystem(void) {
     /* Shuts the particle / track-effect system down (counterpart of the init initEffectSystem):
      * releases the per-view screen-rect table, unregisters the two effect event handlers
      * from the world/event registry, empties the emitter-record table and destroys the

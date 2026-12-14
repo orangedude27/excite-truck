@@ -12,7 +12,7 @@ extern void setRandomSeed(void *);
 extern signed char gTwoPlayerMode;
 extern unsigned int nextRandom(void);
 extern void shutdownStuntCarEffects(void);
-extern void fn_8029F0D0(void);
+extern void shutdownEffectSystem(void);
 extern void fn_802A7C24(void);
 extern void releaseLensFlareSystem(void);
 extern void shutdownWeatherResources(void);
@@ -255,7 +255,7 @@ void initGameSubsystems(s32 initOptions) {
     /* Shut down all game subsystems in order during teardown (counterpart to the init sequences
        in resetAllEffectSystems/startupGameSubsystems). */
     shutdownStuntCarEffects();
-    fn_8029F0D0();
+    shutdownEffectSystem();
     fn_802A7C24();
     releaseLensFlareSystem();
     shutdownWeatherResources();
@@ -322,7 +322,7 @@ extern void fn_8028DFB0(void);
 extern void setRandomSeed(void *);
 extern signed char gTwoPlayerMode;
 extern void shutdownStuntCarEffects(void);
-extern void fn_8029F0D0(void);
+extern void shutdownEffectSystem(void);
 extern void fn_802A7C24(void);
 extern void releaseLensFlareSystem(void);
 extern void shutdownWeatherResources(void);
