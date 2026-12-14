@@ -22,7 +22,7 @@ extern int gGroundMinZ;
 extern unsigned short gGroundTileIndex[];
 extern float terrainWeights[];
 extern double lbl_80562B78;
-extern int fn_801DB348();
+extern int sampleFlatHeightmap();
 extern float fn_801DB398(float grid[4][4], float, float);
 extern void *memset(void *, int, unsigned int);
 extern char sGroundGridLogMsg[];
@@ -38,7 +38,7 @@ typedef struct GroundDesc {
     /* 0x04 */ float offsetZ;   /* world Z added before scaling to grid cells */
     /* 0x08 */ float scaleX;    /* grid cells per world unit, X */
     /* 0x0C */ float scaleZ;    /* grid cells per world unit, Z */
-    /* 0x10 */ int tiled;       /* 0: flat heightmap only, see fn_801DB348 */
+    /* 0x10 */ int tiled;       /* 0: flat heightmap only, see sampleFlatHeightmap */
     /* 0x14 */ int nodeCount;   /* height tiles at nodes, 0x894 bytes each */
     /* 0x18 */ void *nodes;
     /* 0x1C */ int layerCount;  /* overlay layers at layers, 0x810 bytes each */
@@ -88,7 +88,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
         return 0;
     }
     if (*(int *)((char *)gGroundDesc + 0x10) == 0) {
-        return fn_801DB348(x, y, out_h, out_type, arg4);
+        return sampleFlatHeightmap(x, y, out_h, out_type, arg4);
     }
     divX = x / 32;
     divY = y / 32;
@@ -149,7 +149,7 @@ void fn_801DB340(int userData) { fn_801DB13C(userData - 4); }
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Sample the flat heightmap at grid cell (x, y) with power-of-two wrapping: write the height to *outHeight and 0 to *outType, returning 1. */
-int fn_801DB348(int x, int y, float *outHeight, int *outType, void *unused) {
+int sampleFlatHeightmap(int x, int y, float *outHeight, int *outType, void *unused) {
     int width, height;
     float *data;
     (void)unused;
@@ -282,7 +282,7 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   ((float *) out)[2] = normal[2];
   return height;
 }
-extern int fn_801DB348(int, int, float *, int *, void *);
+extern int sampleFlatHeightmap(int, int, float *, int *, void *);
 #pragma opt_common_subs on
 #pragma use_lmw_stmw off
 int interpolateGroundCells(int arg0, int arg1, float *arg2, int *arg3, void *arg4, void *arg5, float farg0, float farg1) {
