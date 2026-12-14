@@ -272,7 +272,7 @@ extern "C" void primeAsyncResourcePool(void) {
 #pragma dont_inline reset
 #pragma scheduling reset
 #pragma dont_inline on
-extern "C" void destroySharedPool(void) {
+/* Release the shared async-resource pool: zero its refcount, delete the object, clear the pointer. */ extern "C" void destroySharedPool(void) {
 #define poolRefCount sAsyncResourcePoolRefCount
 #define poolObject sAsyncResourcePool
     /* Clear the shared pool's reference count and destroy/release its object. */
