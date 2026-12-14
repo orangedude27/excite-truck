@@ -820,7 +820,11 @@ extern u8 lbl_80335D80[];
    word).  Orders two nodes by that key; buildCollisionTree then turns the sorted array into
    a balanced binary search tree that findCollisionNode searches by key, so two nodes may
    not share one. */
-/* qsort comparator ordering collision-tree nodes by their packed pair key; panics on duplicate keys. */
+/* qsort comparator for the 0x2B collision-pair nodes fn_801B4204 lays out at +0x48
+   (one 16-byte node per colliding pair of objects, its packed pair key in the first
+   word).  Orders two nodes by that key; buildCollisionTree then turns the sorted array into
+   a balanced binary search tree that findCollisionNode searches by key, so two nodes may
+   not share one. */
 s32 compareCollisionNodes(u32 * __restrict nodeA, u32 * __restrict nodeB) {
 #define STR_SAME_KEY lbl_80335D80 /* "collide: tree nodes can't have the same key" */
     if (*nodeA < *nodeB) return -1;
