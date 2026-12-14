@@ -2595,7 +2595,7 @@ extern void fn_80198530(AIDriver *);
 }
 
 /* Resets a transient counter and updates a clamped value based on a state flag. */
-void fn_801967FC(void *object) {
+void easeAIDriverBlendValue(void *object) {
     float incrementedValue;
     float clampedValue;
     *(int *)((char *)object + 0x300) = 0;
@@ -2651,7 +2651,7 @@ extern "C" void fn_8019684C(void) {
     for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196418(active.entry[i]);
     for (i = 0; i < active.count; i++) dispatchAIDriverState(active.entry[i]);
-    for (i = 0; i < active.count; i++) fn_801967FC(active.entry[i]);
+    for (i = 0; i < active.count; i++) easeAIDriverBlendValue(active.entry[i]);
     iter = (Controller **)lbl_804349E0;
     controllers = (Controllers *)iter;
     for (i = 0; i < controllers->count; i++) {
