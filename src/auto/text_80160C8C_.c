@@ -1824,7 +1824,7 @@ extern void *sUiManager;
 extern int drawEntryText(void);
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" s32 fn_801628E8(void *state) {
+extern "C" s32 drawContinueText(void *state) {
     /* If the timer at offset 0x8C exceeds 0.5, trigger "continue" and notify the handler. */
     struct Dummy {
         virtual void v0();
