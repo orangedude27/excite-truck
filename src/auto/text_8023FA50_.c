@@ -34,12 +34,12 @@ extern int warnIfWirelessController(void);
 #define UI_GROUP_MAIN_MENU 0xC
 #define UI_GROUP_WARNING   0x1F
 extern int menuListGetEdited(int);
-extern int lbl_8055F1E0;
+extern int gNameListMenu;
 #pragma scheduling invalid_target
 int fn_8023FA50(int *outStatus) {
-    /* If lbl_8055F1E0 indicates an unavailable/invalid state (menuListGetEdited),
+    /* If gNameListMenu indicates an unavailable/invalid state (menuListGetEdited),
        set *outStatus to -2 and return 1; otherwise return 0. */
-    if (menuListGetEdited(lbl_8055F1E0) != 0) {
+    if (menuListGetEdited(gNameListMenu) != 0) {
         *outStatus = -2;
         return 1;
     }
@@ -84,7 +84,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     if (obj != 0) {
         obj = initMenuList(obj, arg0, arg1);
     }
-    *(void **)&lbl_8055F1E0 = obj;
+    *(void **)&gNameListMenu = obj;
     stringListInit(buf, 10, 0x20);
     i = 0;
     do {
@@ -103,7 +103,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     menu.entries[1].id = 0;
     menu.entries[2].type = 5;
     menu.entries[2].label = s + 0x2c;
-    menu.entries[2].value = (void *)lbl_8055F1E0;
+    menu.entries[2].value = (void *)gNameListMenu;
     menu.entries[2].flags = 0;
     menu.entries[2].id = 0;
     menu.entries[3].type = 10;
@@ -129,11 +129,11 @@ int showNameEnterDialog(char *arg0, int arg1) {
     header = *(struct Header *)lbl_802FA2E8;
     header.v[1] = (int)&menu;
     r = runDescriptorUiFlow(header.v, -999, -999, 1) != -1;
-    if (*(void **)&lbl_8055F1E0 != 0) {
-        void *o = *(void **)&lbl_8055F1E0;
+    if (*(void **)&gNameListMenu != 0) {
+        void *o = *(void **)&gNameListMenu;
         (*(void (**)(void *, int))(*(char **)o + 8))(o, 1);
     }
-    *(void **)&lbl_8055F1E0 = 0;
+    *(void **)&gNameListMenu = 0;
     stringListDestroy(buf, -1);
     return r;
 }
