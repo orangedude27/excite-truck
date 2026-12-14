@@ -1301,7 +1301,7 @@ extern float fn_801B3064(void);
 extern void *getDeitySlot(int);
 extern float fn_80139048(void);
 extern float PSQUATMultiply(void *, void *);
-extern void fn_80194F70(void *, float *, float *);
+extern void dotAxisWithPointOffset(void *, float *, float *);
 extern float lbl_8055A48C, lbl_80562140, lbl_80562144, lbl_80562160;
 extern float lbl_80562174, lbl_80562184, lbl_805621D8, lbl_805621DC;
 extern double lbl_805621C8;
@@ -1361,7 +1361,7 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
                     void *track = ((OtherObj *)other)->getTrack();
                     void *ownerAgain = *(void * volatile *)(driver + 0x294);
                     float (*distance)(void *, float *, float *) =
-                        (float (*)(void *, float *, float *))fn_80194F70;
+                        (float (*)(void *, float *, float *))dotAxisWithPointOffset;
                     out[2] += distance((char *)ownerAgain + 0x54,
                                         (float *)((char *)track + 0x60),
                                         (float *)((char *)ownerTruck + 0x60));
@@ -1422,7 +1422,7 @@ extern void getAiSpeedFactor(int);
 /* `axis` dotted with the vector from `origin` to `point`: the difference of the
  * two points is built on the stack and handed to PSVECDotProduct, which leaves
  * the product in f1 -- the caller reads it there, so this stays void-returning. */
-void fn_80194F70(void * __restrict axis, float * __restrict point, float * __restrict origin) {
+void dotAxisWithPointOffset(void * __restrict axis, float * __restrict point, float * __restrict origin) {
     float delta[3];
     delta[0] = point[0] - origin[0];
     delta[1] = point[1] - origin[1];
