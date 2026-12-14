@@ -19,7 +19,7 @@ typedef struct MoviePlayInfo {
 
 /* One entry of the "single_movie_info" list: the movie record plus the link into
  * that list, whose head sSingleMovieInfoList answers every movie request with.
- * playSingleMovie pushes an entry, fn_802ECDF4 pops the head again. */
+ * playSingleMovie pushes an entry, popSingleMovie pops the head again. */
 typedef struct SingleMovieInfo {
     MoviePlayInfo info;           /* 0x00 the movie's name and its opened handle */
     struct SingleMovieInfo *next; /* 0x44 the entry this one pushes off the head */
@@ -36,7 +36,7 @@ extern char sMoviePlayInfoHeapTag[]; /* "MoviePlayInfo": heap tag of the 0x44-by
 extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted one is not there */
 #pragma dont_inline copyMovieBaseName
 #pragma dont_inline initMovieRecord
-#pragma dont_inline fn_802ECDF4
+#pragma dont_inline popSingleMovie
 #pragma dont_inline playSingleMovie
 #pragma dont_inline retireSingleMovie
 #pragma dont_inline fn_802ECF04
@@ -44,7 +44,7 @@ extern void copyMovieBaseName(char *, void *, s32);
 extern s32 stricmp(const char *, const char *);
 extern s32 isSingleMovieMode(void);
 // playSingleMovie declared at its definition below
-extern s32 fn_802ECDF4(void);
+extern s32 popSingleMovie(void);
 // retireSingleMovie declared at its definition below
 extern char *lbl_8055D300; /* points at "uisingle": the movie to play when none was asked for */
 extern void *operatorNew(s32, const char *);
@@ -83,7 +83,7 @@ extern void strncpy(unsigned char *, const unsigned char *, int);
 }
 
 #pragma dont_inline on
-s32 fn_802ECDF4(void) {
+s32 popSingleMovie(void) {
     /* Retire the movie at the head of the single-movie list: close the movie it
      * opened, free the node and let the entry behind it take its place. 0 when the
      * list is empty; playUiSingleMovie pops one and then queues the "uisingle" movie. */
@@ -120,10 +120,10 @@ s32 fn_802ECDF4(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-/* Retire the current single movie: tail-call fn_802ECDF4 to pop the list head,
+/* Retire the current single movie: tail-call popSingleMovie to pop the list head,
  * returning nonzero when a movie was removed. */
 s32 retireSingleMovie(void) {
-    return fn_802ECDF4();
+    return popSingleMovie();
 }
 #pragma dont_inline reset
 
@@ -147,10 +147,10 @@ void fn_802ECF00(char *movieName) {
 }
 
 #pragma dont_inline on
-/* Pop the head of the single-movie list via fn_802ECDF4, returning nonzero if a
+/* Pop the head of the single-movie list via popSingleMovie, returning nonzero if a
  * movie was removed. The dont_inline pragma keeps this a real tail-call wrapper. */
 s32 fn_802ECF04(void) {
-    return fn_802ECDF4();
+    return popSingleMovie();
 }
 #pragma dont_inline reset
 
