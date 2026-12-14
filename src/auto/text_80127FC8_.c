@@ -24,8 +24,7 @@ struct BgTaskEntry {
 struct BgTaskTable {
     unsigned char flag;
     int field4;
-    BgTaskEntry first;
-    BgTaskEntry list[9];
+    BgTaskEntry list[10];
     BgTaskTable() {
         flag = 0;
         field4 = 0;
