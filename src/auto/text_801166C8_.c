@@ -436,13 +436,16 @@ s32 binkGetTimeMs(void) {
 extern void* axfxGetPendingSize(void);
 extern void *axfxAllocBufferBlock(s32);
 /* Add (size + current pending allocation base) to the state's pending-size field and commit a block of `size`. */
-void BinkMgr_AllocMem(void* state, s32 size) {
-    void* pendingBase = axfxGetPendingSize();
-    s32* stateWords = (s32*)state;
-    s32 pendingTotal = stateWords[0x290 / 4];
-    s32 newPendingTotal = size + (s32)pendingBase + pendingTotal;
-    stateWords[0x290 / 4] = newPendingTotal;
-    axfxAllocBufferBlock(size);
+void *BinkMgr_AllocMem(void *bink, s32 size) {
+    /* Allocate a `size`-byte sub-buffer from the movie's pending AX allocation pool:
+       the byte count (plus the pool's current pending base) is added to the movie's
+       total-allocated field +0x290, then the pool is committed and the new sub-buffer
+       pointer returned (NULL on failure). */
+    s32 *movieWords = (s32 *)bink;
+    s32 pendingBase = (s32)axfxGetPendingSize();
+    s32 totalAllocated = movieWords[0x290 / 4];
+    movieWords[0x290 / 4] = size + pendingBase + totalAllocated;
+    return axfxAllocBufferBlock(size);
 }
 
 // Copies a null-terminated error message into the global last-error buffer.
