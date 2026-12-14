@@ -494,14 +494,14 @@ void fn_8001F76C(void) {
     memset(sPendingAchievementsBlock, 0, ACH_BLOCK_SIZE);
 }
 
-extern void fn_8000DB18(void);
+extern void activateSelectedIdentSlot(void);
 void fn_8001F780(void) {
     char *base = gAchievementProfileCounters;
     char *p = base + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
     ((void (*)())fn_8001F5BC)(p, gAchievementProfileCounters + 0x2080);
     ((void (*)())fn_8001F5BC)(p, base + 0x28a0);
     clearAchievementsBlocks();
-    fn_8000DB18();
+    activateSelectedIdentSlot();
 }
 
 /* RealName: Achievements_AddPendingCounterValue. Add `amount` to lifetime counter

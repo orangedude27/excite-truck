@@ -1304,7 +1304,7 @@ void finalizeInContext(s32 contextIndex) {
     s32 savedContextIndex;
     savedContextIndex = getCurrentIdentSlot();
     selectIdentSlot(contextIndex);
-    fn_8000DB18();
+    activateSelectedIdentSlot();
     selectIdentSlot(savedContextIndex);
 }
 
