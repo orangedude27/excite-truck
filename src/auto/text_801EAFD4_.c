@@ -518,13 +518,11 @@ extern s32 fn_801EB96C(s32 *, s32);
 
 /* Destroy all cached subsystem objects stored in the table. */
 void destroyCachedSubsystems(void) {
-#define sCachedSubsystemTable gEBCachedValues
-    s32 *entry = sCachedSubsystemTable;
+    s32 *entry = gEBCachedValues;
     u32 index;
     for (index = 0; index < 0x18; index++, entry++) {
         destroyCachedSubsystem(entry);
     }
-#undef sCachedSubsystemTable
 }
 #pragma dont_inline off
 
