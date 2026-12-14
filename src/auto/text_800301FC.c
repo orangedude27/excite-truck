@@ -1543,7 +1543,7 @@ void fn_80032004(void) {
     while (lbl_8055D770 == 0) {}
 }
 
-extern u32 fn_8003010C(u32);
+extern u32 setCallbackIntDisabled(u32);
 extern void AIStartDMA(void);
 extern s32 lbl_8055D768;
 /* Initialize the AX output engine: reset frame/ring state, zero the three DSP output buffers and flush them, init the DSP task, register the AI callback, set the remote buffer pointers and start the AI DMA. */ void AXOutInit(s32 ringMode) {
@@ -1577,7 +1577,7 @@ extern s32 lbl_8055D768;
     DCFlushRange(__AXRmtOutBuffer, sizeof(__AXRmtOutBuffer));
 
     fn_80032004();
-    fn_8003010C((u32)AXOutAiCallback);
+    setCallbackIntDisabled((u32)AXOutAiCallback);
 
     buffers[0] = __AXRmtOutBuffer[0];
     buffers[1] = __AXRmtOutBuffer[1];
