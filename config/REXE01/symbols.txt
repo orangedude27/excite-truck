@@ -3959,7 +3959,7 @@ AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6detail7ChannelQ56
 fn_800EAD00 = .text:0x800EAD00; // type:function size:0x18
 UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv = .text:0x800EAD18; // type:function size:0x140
 initSndChannelPool = .text:0x800EAE58; // type:function size:0x58
-fn_800EAEB0 = .text:0x800EAEB0; // type:function size:0x1C
+destroySndChannelPool = .text:0x800EAEB0; // type:function size:0x1C
 GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv = .text:0x800EAECC; // type:function size:0x88
 __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_800EAF54 = .text:0x800EAF54; // type:function size:0x5C
 RegisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase = .text:0x800EAFB0; // type:function size:0x90
