@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055F2A8;
+extern void *gStaticDtorNode;
 extern s32 lbl_8055F2B0;
 extern s32 lbl_804989D0[];
 void fn_8000D838(void *);
@@ -15,7 +15,7 @@ void initModuleStatics(void) {
     s32 *slotPtr;
 
     /* Initialize/reset this module's state and its parameter block. */
-    fn_8000D838(&lbl_8055F2A8);
+    fn_8000D838(&gStaticDtorNode);
     slotPtr = lbl_804989D0 + 1;
     lbl_804989D0[0] = 0;
     value = 0x7B;
