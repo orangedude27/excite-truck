@@ -52,6 +52,30 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
         dst[2] = z * *(f32 *)(m + 0x20) + (dst[0] * *(f32 *)(m + 8) + dst[1] * *(f32 *)(m + 0x14));
     }
 }
+static inline void MtxMultVecAdd_802A3E58(const f32 *m, const f32 *src, f32 *dst) {
+    f32 x = src[0], y = src[1], z = src[2];
+    if (src == dst) {
+        f32 m10 = m[3], m11 = m[4], m12 = m[5];
+        f32 m00 = m[0], m01 = m[1], m02 = m[2];
+        f32 m20 = m[6], m21 = m[7], m22 = m[8];
+        f32 rx = (z * m20) + ((x * m00) + (y * m10));
+        f32 ry = (z * m21) + ((x * m01) + (y * m11));
+        f32 rz = (z * m22) + ((x * m02) + (y * m12));
+        dst[0] = rx;
+        dst[1] = ry;
+        dst[2] = rz;
+    } else {
+        f32 m10 = m[3], m00 = m[0], m20 = m[6];
+        dst[0] = (z * m20) + ((x * m00) + (y * m10));
+        f32 m11 = m[4], m01 = m[1], m21 = m[7];
+        dst[1] = (z * m21) + ((dst[0] * m01) + (y * m11));
+        f32 m12 = m[5], m02 = m[2], m22 = m[8];
+        dst[2] = (z * m22) + ((dst[0] * m02) + (dst[1] * m12));
+    }
+    dst[0] += m[9];
+    dst[1] += m[10];
+    dst[2] += m[11];
+}
 extern "C" f32 fn_802C9A4C(f32);
 extern "C" void DrawList_ResetAndBeginMode2(void*);
 extern "C" void DrawList_RestoreNormalMode(void);
