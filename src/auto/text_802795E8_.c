@@ -106,20 +106,20 @@ void *arg0;
     p[14] = 0x80;
 }
 #pragma opt_propagation reset
-void initCarStateEntries(void) {
+/* Initialize every CarStateEntry in gCarStateTable by clearing and filling its fields (skipping the vehicleId word at offset 0). */ void initCarStateEntries(void) {
     /* Call initCarStateEntryFields for each 0x2B8-byte entry in the array at gCarStateTable
      * (count gCarStateCount), passing a pointer 4 bytes into each entry. */
-    s32 entryOffset;
-    s32 index;
-    entryOffset = 0;
-    index = 0;
+    s32 byteOffset;
+    s32 i;
+    byteOffset = 0;
+    i = 0;
     goto check;
 loop:
-    initCarStateEntryFields((char *)gCarStateTable + entryOffset + 4);
-    entryOffset += 0x2B8;
-    index++;
+    initCarStateEntryFields((char *)gCarStateTable + byteOffset + 4);
+    byteOffset += 0x2B8;
+    i++;
 check:
-    if (index < gCarStateCount) goto loop;
+    if (i < gCarStateCount) goto loop;
 }
 
 #pragma push
