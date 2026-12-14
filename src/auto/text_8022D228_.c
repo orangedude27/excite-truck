@@ -502,7 +502,7 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
 /* An int gauge: +0x04 int *value it owns, +0x08 min, +0x0C max, +0x10 a printf
  * format for the value (fn_8022DB34).  fn_8022DF14 / fn_8022DF48 step it up and
  * down inside [min, max], fn_8022DF7C / fn_8022DF9C test value != max / min,
- * normalizeRangeValue normalizes it and fn_8022E014 interpolates into it.
+ * normalizeRangeValue normalizes it and interpolateGaugeValue interpolates into it.
  * (The float gauges next door keep their value pointer at +0x18 instead.) */
 void fn_8022DF14(void *gauge) {
     /* Step an int gauge's value up by one, held inside its [min, max] range. */
@@ -581,7 +581,7 @@ int fn_8022DF9C(void *gauge) {
 }
 #pragma scheduling on
 /* Set the pointed-to value by interpolating from base (+8) toward max (+0xC) by t. */
-void fn_8022E014(void *obj, float t) {
+void interpolateGaugeValue(void *obj, float t) {
     int base = *(int *)((char *)obj + 8);
     *(int *)*(int **)((char *)obj + 4) = base + (int)(t * (float)(*(int *)((char *)obj + 0xC) - base));
 }
