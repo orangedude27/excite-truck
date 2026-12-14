@@ -555,16 +555,16 @@ int deformIdealLineAtPoint(void *, float, float, float);
 void applyIdealLineExtPoint(void *, float *);
 #pragma dont_inline deformIdealLineExtPoints
 #pragma dont_inline computeIdealLineWeight
-void deformIdealLineExtPoints(void *object) {
+/* Apply every deformation listed by an IdealLineRes: walk the entry list at object+0x24 and pass each type-1 (IDEAL_EXT_POINT) entry's vec3 at entry+8 to deformIdealLineAtPoint. */ void deformIdealLineExtPoints(void *idealLine) {
     /* Walk the object's entry list at +0x24; for each type-1 entry, apply its vec3 at +0x8 via applyIdealLineExtPoint. */
-    void *entry;
+    void *extPoint;
 
-    entry = *(void **)((char *)object + 0x24);
-    while (entry != 0) {
-        if (*(unsigned int *)entry == 1) {
-            applyIdealLineExtPoint(object, (float *)((char *)entry + 8));
+    extPoint = *(void **)((char *)idealLine + 0x24);
+    while (extPoint != 0) {
+        if (*(unsigned int *)extPoint == 1) {
+            applyIdealLineExtPoint(idealLine, (float *)((char *)extPoint + 8));
         }
-        entry = *(void **)((char *)entry + 4);
+        extPoint = *(void **)((char *)extPoint + 4);
     }
 }
 
