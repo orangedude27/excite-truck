@@ -471,7 +471,7 @@ void *TRKInitializeMessageBuffers(u32 priority, s32 callback, s32 callbackArg, s
 #define __AXStackTail    lbl_8035BF20
     extern s32 OSDisableInterrupts(void);
     extern void OSRestoreInterrupts(s32);
-    extern void __AXSetPBDefault(void *);
+    extern void fn_80033148(void *);
     s32 level = OSDisableInterrupts();
     u32 index;
     void *voice = (void *)__AXStackHead[0];
