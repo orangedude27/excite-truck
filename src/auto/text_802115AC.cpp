@@ -260,7 +260,7 @@ extern "C" void *fn_802115AC(void *arg0, s32 arg1) {
 
 /* Reset a three-word header and, when requested, free the object (deleting-
  * destructor helper). Returns the object pointer. */
-extern "C" void *fn_80211604(void *object, s32 shouldDelete) {
+extern "C" void *destroyRegisteredObject(void *object, s32 shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
