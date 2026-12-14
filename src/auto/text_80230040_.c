@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void *gStateDtorRecord;
-extern s32 lbl_8055F010;
+extern s32 gStateFlag;
 extern s32 lbl_80497E28[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -22,7 +22,7 @@ void initStaticStateBlock(void) {
     lbl_80497E28[2] = 0;
     lbl_80497E28[3] = 0;
     lbl_80497E28[4] = 0;
-    lbl_8055F010 = 0x7F000000;
+    gStateFlag = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
