@@ -543,7 +543,7 @@ void fn_80178290(void) {
         fn_801AFD20(manager);
     }
 }
-extern char lbl_80331944[];
+extern char mutablePhobClassName[];
 extern char lbl_80338400[];
 void *fn_8017B0B0(void *);
 #pragma scheduling invalid_target
@@ -557,7 +557,7 @@ void *fn_801782C8(void) {
     };
 #define heapAlloc       operatorNew
 #define phobCtor        fn_8017B0B0
-#define mutablePhobName lbl_80331944
+#define mutablePhobName mutablePhobClassName
 #define mutablePhobVtbl lbl_80338400
 
     struct MutablePhob *object =
