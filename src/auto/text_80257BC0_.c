@@ -11,23 +11,21 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+/* Static constructor for the record-table UI state: registers the destructor record
+ * sRecordTableDtorRecord, resets the sRecordTableEndEntry menu-entry sentinel to
+ * {label=0, type=0x7B, value=0, flags=0, id=0} and sets lbl_8055F350 to 0x7F000000. */
 void ctorInitRecordTableState(void) {
-    /* Initialize a small global state block and its associated flag word. */
-#define stateBlock sRecordTableEndEntry
-#define stateWord  lbl_8055F350
-    s32 v;
-    s32 *p;
+    s32 entryType;
+    s32 *unusedBase;
     fn_8000D838(&sRecordTableDtorRecord);
-    p = stateBlock + 1;
-    stateBlock[0] = 0;
-    v = 0x7B;
-    stateBlock[1] = v;
-    stateBlock[2] = 0;
-    stateBlock[3] = 0;
-    stateBlock[4] = 0;
-    stateWord = 0x7F000000;
-#undef stateBlock
-#undef stateWord
+    unusedBase = sRecordTableEndEntry + 1;
+    sRecordTableEndEntry[0] = 0;
+    entryType = 0x7B;
+    sRecordTableEndEntry[1] = entryType;
+    sRecordTableEndEntry[2] = 0;
+    sRecordTableEndEntry[3] = 0;
+    sRecordTableEndEntry[4] = 0;
+    lbl_8055F350 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
