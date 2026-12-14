@@ -533,7 +533,7 @@ float optionStringToFloat(const char *arg0)
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma push
 #pragma optimize_for_size on
-int optionSectionName(int sectionIndex) {
+/* Copy the 17-entry sOptionSectionNames table to a local buffer and return the section-name string (address) at sectionIndex. */ int optionSectionName(int sectionIndex) {
     /* Returns the section name string at sectionIndex from the 17-entry options
        name table sOptionSectionNames, copied to a local buffer before indexing. */
     int sectionNames[17];
