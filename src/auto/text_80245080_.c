@@ -31,17 +31,17 @@ void fn_80236900(void);
 #define refreshSaveInterface fn_80236900
 
 #pragma optimization_level 1
-s32 saveInterfaceAcceptsObject(s32 object) {
-    /* Ask the active save/dialog interface, via its vtable callback, about this object;
+s32 saveInterfaceAcceptsObject(s32 objectIndex) {
+    /* Ask the active save interface, via its vtable callback, about this object;
        return 1 only if the callback reports 1. */
     void *vtable;
-    s32 (*callback)();
-    s32 accepted;
-    accepted = 0;
+    s32 (*acceptCb)();
+    s32 ok;
+    ok = 0;
     vtable = *(void **)((char *)gActiveSaveInterface + 0x20);
-    callback = *(s32 (**)())((char *)vtable + 0xC);
-    if (callback != 0 && ((s32 (*)(s32))callback)(object) == 1) accepted = 1;
-    return accepted;
+    acceptCb = *(s32 (**)())((char *)vtable + 0xC);
+    if (acceptCb != 0 && ((s32 (*)(s32))acceptCb)(objectIndex) == 1) ok = 1;
+    return ok;
 }
 #pragma scheduling off
 /* Refresh the save interface, then return 1 if its slot count is past 7 (full); otherwise increment the count and return 0. */
