@@ -36,7 +36,7 @@ extern void drawMaterialSetGroups(int);
 extern void fn_802B4E30(void);
 extern char lbl_8055F980;
 extern char gWaveTableWorkspace[4];
-extern int lbl_8055F988;
+extern int gWaveCellCornerOrder;
 extern float lbl_80564B38;
 extern int waveBucketOffsets[8];
 extern int lbl_8055CD7C;
@@ -181,19 +181,19 @@ void releaseBufferPointer(void *arg0) {
     }
 }
 
-/* Classify the sign of obj's Y values (at +0x18, +0x20) and store a quadrant/state code in lbl_8055F988. */
+/* Classify the sign of obj's Y values (at +0x18, +0x20) and store a quadrant/state code in gWaveCellCornerOrder. */
 void classifyWaveCellOrientation(void *obj) {
     float y = *(float *)((char *)obj + 0x18);
     int state;
     if (y * *(float *)((char *)obj + 0x20) > lbl_80564B38) {
         if (y > lbl_80564B38) state = 3;
         else state = 0;
-        lbl_8055F988 = state;
+        gWaveCellCornerOrder = state;
         return;
     }
     if (y > lbl_80564B38) state = 1;
     else state = 2;
-    lbl_8055F988 = state;
+    gWaveCellCornerOrder = state;
 }
 
 #pragma scheduling invalid_target
@@ -1134,7 +1134,7 @@ loop_119:
                     temp_r17_2 = temp_r3_12 + temp_r6_6;
                     temp_r18 = temp_r3_12 + temp_r5_8;
                     fn_802AFEA4((int *)&sp10, (s16) -temp_r15);
-                    switch ((s32) lbl_8055F988) {   /* switch 2; irregular */
+                    switch ((s32) gWaveCellCornerOrder) {   /* switch 2; irregular */
                     case 3:                         /* switch 2 */
                         temp_r25 = spD4 - temp_r14_6;
                         temp_r23 = spD6 - temp_r14_6;
