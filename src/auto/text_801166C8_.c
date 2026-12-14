@@ -57,7 +57,7 @@ extern void* HomeMenu_drainHandover(void*);
 extern void *axfxAllocBlock(s32);
 extern f32 lbl_80329D48[];
 extern const f64 lbl_805611D8;
-extern void fn_8011A330(void *);
+extern void dvdStreamCancel(void *);
 void AXFXSetHooks_8011FFB8();
 void axfxFreeBlock();
 extern void *gAxfxAllocHook;
@@ -2748,7 +2748,7 @@ typedef struct DvdStream {
 
 #pragma scheduling on
 #pragma dont_inline on
-void fn_8011A330(void *dvdStream) {
+void dvdStreamCancel(void *dvdStream) {
     /* DvdStream_Cancel: abort a stream's in-flight DVD read.  Flag the read callback to
        ignore the result, DVDCancel the transfer, wait out the BUSY/WAITING drive states,
        then clear the cancelling and reading flags. */
@@ -2766,7 +2766,7 @@ void fn_8011A330(void *dvdStream) {
 
 u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern u32 dvdReadSync(void *, u32, s32, u32);
-    extern void fn_8011A330(void *);
+    extern void dvdStreamCancel(void *);
     volatile u32 *offset = (volatile u32 *)((u8 *)arg0 + 0x90);
     volatile u32 *base = (volatile u32 *)((u8 *)arg0 + 0xB4);
     volatile u32 *capacityPtr = (volatile u32 *)((u8 *)arg0 + 0x40);
@@ -2783,7 +2783,7 @@ u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
         result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
         if (result != arg3) {
             *(s32 *)((u8 *)arg0 + 0x20) = 1;
-            fn_8011A330(arg0);
+            dvdStreamCancel(arg0);
         }
         current = *offset;
         newPosition = current + result;
@@ -3031,7 +3031,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
             OSRestoreInterrupts(en);
         } else {
             BOOL en;
-            fn_8011A330(arg0);
+            dvdStreamCancel(arg0);
             en = OSDisableInterrupts();
             {
                 volatile DvdStream *locked = stream;
@@ -3053,7 +3053,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
         total = dvdReadSync(&stream->fileInfo, (u32)stream->readOffset, (s32)arg3, arg4);
         if (total < arg4) {
             stream->error = 1;
-            fn_8011A330(arg0);
+            dvdStreamCancel(arg0);
         }
         rd = &stream->consumerOffset;
         {
@@ -3158,11 +3158,11 @@ s32 fn_8011AC04(s32 stream, s32 size) {
 }
 
 extern f32 lbl_80329D48[];
-extern void fn_8011A330(void *);
+extern void dvdStreamCancel(void *);
 /* Close a DVD stream: cancel any in-flight read, then DVDClose the file unless the caller supplied it (keepOpen). */
 void fn_8011AC84(void *arg0) {
     DvdStream *stream = (DvdStream *)arg0;
-    fn_8011A330(stream);
+    dvdStreamCancel(stream);
     if (stream->keepOpen == 0) {
         DVDClose(&stream->fileInfo);
     }
@@ -9594,26 +9594,31 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
         var_r27 = var_r27 - 1; \
     } \
 } while (0)
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma opt_common_subs on
+#pragma opt_lifetimes on
 #pragma scheduling 750
-void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
+extern "C" void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u8 buf[0xC0];
+    s32 temp_r7_2;
+    s32 var_r8;
+    u8 *var_r9;
+    u8 *var_r10;
+    u8 *var_r11_2;
+    s32 var_r12;
     s32 var_r31;
     u32 var_r30;
     const u8 *var_r29;
     u32 var_r28;
     u32 var_r27;
-    u8 *var_r26;
-    u32 var_r24;
-    s32 var_r25;
-    s32 var_r12;
-    s32 var_r8;
-    u8 *var_r9;
-    u8 *var_r10;
-    u32 var_r11;
-    u8 temp_r25;
-    u32 temp_r7, temp_shift;
     u32 temp_r26;
-    s32 temp_r7_2;
+    u8 *var_r26;
+    u8 temp_r25;
+    u32 var_r24;
+    u32 var_r11;
+    u32 temp_r7, temp_shift;
     s32 var_ctr;
 
     var_r30 = 0;
@@ -9634,30 +9639,27 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     }
     var_r9 = &buf[0x84];
     buf[0x84] = 0x10;
+    buf[0x85] = 0x60;
+    buf[0x86] = 0xb0;
+    buf[0x87] = 2;
     var_r12 = 1 << var_r24;
     var_r10 = var_r9 + 4;
     var_r8 = var_r24 + 1;
-    buf[0x85] = 0x60;
     var_r31 = 0;
-    buf[0x86] = 0xb0;
-    buf[0x87] = 2;
     while (var_r8 != 0) {
-        u8 *var_r11_2;
         temp_r7_2 = -var_r12;
         var_r26 = buf;
         for (var_ctr = 0; var_ctr < var_r31; var_ctr++) {
             RB8011(var_r11);
             if (var_r11 & 1) {
                 temp_r25 = *var_r26;
-                var_r25 = var_r12;
-                if ((s8)*(arg0 + temp_r25) < 0) var_r25 = temp_r7_2;
-                *(arg0 + temp_r25) += var_r25;
+                arg0[temp_r25] += (arg0[temp_r25] < 0) ? temp_r7_2 : var_r12;
                 if (var_r30++ == arg2) goto done;
             }
             var_r26 += 1;
         }
         var_r11_2 = var_r9;
-        while (var_r11_2 < var_r10) {
+        while (var_r10 > var_r11_2) {
             temp_r26 = *var_r11_2;
             if ((s32)temp_r26 != 0) {
                 RB8011(var_r24);
@@ -9688,9 +9690,7 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
                             buf[var_r31] = temp_r26;
                             var_r31 += 1;
                             RB8011(var_r24);
-                            var_r25 = var_r12;
-                            if (var_r24 & 1) var_r25 = temp_r7_2;
-                            *(arg0 + temp_r26) = var_r25;
+                            arg0[temp_r26] = (var_r24 & 1) ? temp_r7_2 : var_r12;
                             if (var_r30++ == arg2) goto done;
                         }
                         RB8011(var_r24);
@@ -9701,9 +9701,7 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
                             buf[var_r31] = temp_r26 + 1;
                             var_r31 += 1;
                             RB8011(var_r24);
-                            var_r25 = var_r12;
-                            if (var_r24 & 1) var_r25 = temp_r7_2;
-                            *(arg0 + temp_r26 + 1) = var_r25;
+                            arg0[temp_r26 + 1] = (var_r24 & 1) ? temp_r7_2 : var_r12;
                             if (var_r30++ == arg2) goto done;
                         }
                         RB8011(var_r24);
@@ -9714,33 +9712,28 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
                             buf[var_r31] = temp_r26 + 2;
                             var_r31 += 1;
                             RB8011(var_r24);
-                            var_r25 = var_r12;
-                            if (var_r24 & 1) var_r25 = temp_r7_2;
-                            *(arg0 + temp_r26 + 2) = var_r25;
+                            arg0[temp_r26 + 2] = (var_r24 & 1) ? temp_r7_2 : var_r12;
                             if (var_r30++ == arg2) goto done;
                         }
                         RB8011(var_r24);
                         if (var_r24 & 1) {
                             var_r9--;
                             *var_r9 = ((temp_r26 + 3) * 4) + 3;
-                            continue;
+                        } else {
+                            buf[var_r31] = temp_r26 + 3;
+                            var_r31 += 1;
+                            RB8011(var_r24);
+                            arg0[temp_r26 + 3] = (var_r24 & 1) ? temp_r7_2 : var_r12;
+                            if (var_r30++ != arg2) continue;
+                            goto done;
                         }
-                        buf[var_r31] = temp_r26 + 3;
-                        var_r31 += 1;
-                        RB8011(var_r24);
-                        var_r25 = var_r12;
-                        if (var_r24 & 1) var_r25 = temp_r7_2;
-                        *(arg0 + temp_r26 + 3) = var_r25;
-                        if (var_r30++ == arg2) goto done;
                         continue;
                     case 3:
                         temp_r26 >>= 2U;
                         buf[var_r31] = temp_r26;
                         var_r31 += 1;
                         RB8011(var_r24);
-                        var_r25 = var_r12;
-                        if (var_r24 & 1) var_r25 = temp_r7_2;
-                        *(arg0 + temp_r26) = var_r25;
+                        arg0[temp_r26] = (var_r24 & 1) ? temp_r7_2 : var_r12;
                         if (var_r30++ == arg2) goto done;
                         *var_r11_2 = 0;
                         break;
@@ -9757,6 +9750,7 @@ done:
     ((BitReader8011 *)arg1)->value = var_r28;
     ((BitReader8011 *)arg1)->count = var_r27;
 }
+#pragma pop
 extern void fn_80126A10(s8 *, void *, u32);
 void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 maxCoeffs, u8 *srcBlock, s32 srcPitch) {
     // Decodes one 8x8 block of signed 8-bit residuals from the bit stream at
