@@ -230,7 +230,7 @@ extern char *getEveRecord(int);
 extern void *getContestSlotEntry(int);
 extern char *getVehicleByIndex(int);
 extern void *getContestRecordEntry(int, int, int, int);
-extern void fn_8001BBBC(EntryRef_8025C204 *, int);
+extern void decodeEntryRef(EntryRef_8025C204 *, int);
 extern int statValueIsSet(void *);
 extern void *fn_8001BE94(void *, int, int, int, int);
 extern float getStatCurrentValue(void *);
@@ -406,7 +406,7 @@ void fn_8025C204(int arg0, int arg1) {
             }
             bestTime = *(float *)((char *)recEntry + 0xC);
             objs[i].f20 = 1;
-            fn_8001BBBC(&ref1, *(int *)((char *)recEntry + 0x10));
+            decodeEntryRef(&ref1, *(int *)((char *)recEntry + 0x10));
             ref2 = ref1;
             objs[i].f2C = ref2.c;
             details = getVehicleByIndex(ref2.a);

@@ -23,7 +23,7 @@ extern void finalizeInContext(s32);
 
 extern void fn_8001C714(void);
 
-/* A ranking table entry's packed word (packEntryRef) taken apart by fn_8001BBBC:
+/* A ranking table entry's packed word (packEntryRef) taken apart by decodeEntryRef:
  * which entry of the game's data table (getVehicleByIndex, 0xA8 stride) the record
  * belongs to, which of that entry's values at +0x64 it is, and the flag byte
  * stored with it. */
@@ -279,7 +279,7 @@ extern void fn_8001D234(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag)
    entry of the game's data table set the record, byte 1 which of that entry's
    values it is and byte 2 whether the flag byte was set (fn_8001D234 splits
    the three bytes out). */
-void fn_8001BBBC(EntryRef *out, s32 encoded) {
+void decodeEntryRef(EntryRef *out, s32 encoded) {
     EntryRef value;
     fn_8001D234(encoded, &value.entryIndex, &value.valueIndex, &value.flag);
     *out = value;
@@ -367,7 +367,7 @@ void fn_8001BD38(void *entry, s32 dest, s32 param) {
 void fn_8001BD54(EntryRef *out, void *record) {
     /* Decode the packed word at +0xC of this record's selected backing-data entry
      * (entries at +0x18, index at +0xC, stride 0xC) into out. */
-    fn_8001BBBC(out, *(s32 *)((u8 *)*(void **)((u8 *)record + 0x18) + *(s32 *)((u8 *)record + 0xC) * 0xC + 0xC));
+    decodeEntryRef(out, *(s32 *)((u8 *)*(void **)((u8 *)record + 0x18) + *(s32 *)((u8 *)record + 0xC) * 0xC + 0xC));
 }
 #pragma scheduling invalid_target
 u32 fn_8001BD6C(const void *recordA, const void *recordB) {
