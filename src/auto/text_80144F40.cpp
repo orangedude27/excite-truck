@@ -92,7 +92,7 @@ extern OverlayLayoutQueue sOverlayLayoutQueue;
 extern char lbl_8032CEC8[];
 __declspec(section ".sdata") extern char lbl_80559E14[6];
 void Abend_Log(const char *);
-extern char lbl_8032D0D0[];
+extern char sOVEditLayoutsFullMsg[];
 void drawScaledText(s32, s32, s32, f32, f32, f32);
 extern char sPropResourceName[];
 extern __declspec(section ".sdata") char sPropName[];
@@ -889,7 +889,7 @@ extern "C" void OVEditPushLayout(void *layout) {
         items[slotIndex] = layout;
         return;
     }
-    ((void (*)(const char *, ...))Abend_Log)(lbl_8032D0D0);
+    ((void (*)(const char *, ...))Abend_Log)(sOVEditLayoutsFullMsg);
 }
 
 /* Index of `obj` in the overlay layout queue, or -1 when it is not queued. */
