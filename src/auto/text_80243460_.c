@@ -725,7 +725,7 @@ handled:
 }
 #pragma cplusplus off
 /* MenuList_GetEdited: returns the edited flag (MenuListObject.edited at +0x28), set when the text field is finalized. */
-u8 fn_80244550(void *menu) {
+u8 menuListGetEdited(void *menu) {
     return ((MenuListObject *)menu)->edited;
 }
 

@@ -33,13 +33,13 @@ extern int warnIfWirelessController(void);
 /* UI groups toggled around the wireless warning. */
 #define UI_GROUP_MAIN_MENU 0xC
 #define UI_GROUP_WARNING   0x1F
-extern int fn_80244550(int);
+extern int menuListGetEdited(int);
 extern int lbl_8055F1E0;
 #pragma scheduling invalid_target
 int fn_8023FA50(int *outStatus) {
-    /* If lbl_8055F1E0 indicates an unavailable/invalid state (fn_80244550),
+    /* If lbl_8055F1E0 indicates an unavailable/invalid state (menuListGetEdited),
        set *outStatus to -2 and return 1; otherwise return 0. */
-    if (fn_80244550(lbl_8055F1E0) != 0) {
+    if (menuListGetEdited(lbl_8055F1E0) != 0) {
         *outStatus = -2;
         return 1;
     }
