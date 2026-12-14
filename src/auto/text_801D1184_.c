@@ -103,7 +103,7 @@ extern char lbl_8055ABD0;
 void updateCarEngineSoundEntry(float*, int);
 void *operatorNewArray(int, void*);
 void* constructNewArray(void (*)(void*), int, int, int);
-void fn_801D14BC(void*);
+void initCarEntry(void*);
 extern void *operatorNewArray();
 extern void *constructNewArray();
 #pragma inline_depth(0)
@@ -140,15 +140,15 @@ void fn_801D1458(void *arg0, int entryIndex) {
 }
 
 /* Allocates and initializes the carEntryArray array with activeCarCount entries of 0x34 bytes,
- * using fn_801D14BC to initialize each element. */
+ * using initCarEntry to initialize each element. */
 void allocateCarEntryArray(void) {
     int count = activeCarCount;
     int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
-    carEntryArray = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, fn_801D14BC, 0, 0x34, count);
+    carEntryArray = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, initCarEntry, 0, 0x34, count);
 }
 
 // Zeroes the eight float fields of one 0x34-byte entry (element-init callback).
-void fn_801D14BC(void* entry) {
+void initCarEntry(void* entry) {
     float zero = lbl_80562A4C;
     *(float*)((char*)entry+0x18)=zero; *(float*)((char*)entry+0x14)=zero;
     *(float*)((char*)entry+0x10)=zero; *(float*)((char*)entry+0xc)=zero;
