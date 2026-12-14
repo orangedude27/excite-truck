@@ -3958,7 +3958,7 @@ VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4h
 AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl = .text:0x800EAA9C; // type:function size:0x264
 fn_800EAD00 = .text:0x800EAD00; // type:function size:0x18
 UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv = .text:0x800EAD18; // type:function size:0x140
-fn_800EAE58 = .text:0x800EAE58; // type:function size:0x58
+initSndChannelPool = .text:0x800EAE58; // type:function size:0x58
 fn_800EAEB0 = .text:0x800EAEB0; // type:function size:0x1C
 GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv = .text:0x800EAECC; // type:function size:0x88
 __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_800EAF54 = .text:0x800EAF54; // type:function size:0x5C

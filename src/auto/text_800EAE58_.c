@@ -8,12 +8,12 @@ extern void __dt__Q46nw4hbm3snd6detail7ChannelFv(void);
 extern void fn_800EAEB0(void);
 extern void fn_8002F53C(void *, void (*)(void), void (*)(void), int, int);
 extern void __register_global_object(void *, void (*)(void), void *);
-void fn_800EAE58(void) {
+void initSndChannelPool(void) {
     /* Construct the global nw4hbm sound channel pool and register its cleanup. */
     fn_8002F53C(lbl_8040EC90, __ct__Q46nw4hbm3snd6detail7ChannelFv, __dt__Q46nw4hbm3snd6detail7ChannelFv, 0xE8, 0x41);
     __register_global_object(0, fn_800EAEB0, lbl_8040EC84);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800EAE58_0)(void) = fn_800EAE58;
+__declspec(section ".ctors") void (* const _ctor_fn_800EAE58_0)(void) = initSndChannelPool;
 #pragma force_active reset
