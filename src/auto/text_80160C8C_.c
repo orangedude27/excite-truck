@@ -1647,7 +1647,7 @@ extern "C" void fn_801625E0(const void *arg0) {
     extern float lbl_8056184C;
     extern void fn_80161438(void);
     extern void pushPopup(void *, s32, void (*)(void), s32);
-    extern void fn_801EA140(void *);
+    extern void snapPointToGround(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
     s32 i;
@@ -1685,13 +1685,13 @@ extern "C" void fn_801625E0(const void *arg0) {
             char *obj = (char *)*(void **)((char *)arg0 + 0xE0) + offset2;
             char *child;
             u32 j;
-            fn_801EA140(obj);
+            snapPointToGround(obj);
             *(float *)(obj + 4) += *(float *)(obj + 0x38);
             if (*(s32 *)(obj + 0x34) != 0) {
                 child = obj + 0xC;
                 j = 0;
                 do {
-                    fn_801EA140(child);
+                    snapPointToGround(child);
                     j++;
                     child += 0xC;
                 } while (j < 2);
@@ -1886,7 +1886,7 @@ extern "C" s32 drawContinueText(void *hud) {
     /* The parameter node at +4: a named-attribute tree node. */
     struct ChallengeParamNode { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void *attrString(s32 *, s32 *); };
     extern void pushPopup(void *, s32, void (*)(void), s32);
-    extern void fn_801EA140(void *);
+    extern void snapPointToGround(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
     s32 index;
@@ -1932,11 +1932,11 @@ extern "C" s32 drawContinueText(void *hud) {
     *(u8 *)(self + 0x9C) = 1;
     while (index < *(s32 *)(self + 0xE4)) {
         gate = (char *)*(void **)(self + 0xE0) + gateOffset;
-        fn_801EA140(gate);
+        snapPointToGround(gate);
         *(float *)(gate + 4) += *(float *)(gate + 0x38);
         if (*(s32 *)(gate + 0x34) != 0) {
             for (pointIndex = 0, gatePoint = gate + 0xC; pointIndex < 2; pointIndex++, gatePoint += 0xC)
-                fn_801EA140(gatePoint);
+                snapPointToGround(gatePoint);
         }
         *(u8 *)(gate + 0x3C) = 1;
         if (*(s32 *)(gate + 0x34) != 0) {
@@ -2350,7 +2350,7 @@ extern "C" void fn_801636E0(void *arg0) {
     extern float lbl_80561848;
     extern float lbl_8056184C;
     extern void pushPopup(void *, s32, void (*)(void), s32);
-    extern void fn_801EA140(void *);
+    extern void snapPointToGround(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void fn_802A95AC(s32);
     extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
@@ -2390,12 +2390,12 @@ extern "C" void fn_801636E0(void *arg0) {
     *(u8 *)(self + 0x9C) = 1;
     while (i < *(s32 *)(self + 0xE4)) {
         obj2 = (char *)*(void **)(self + 0xE0) + secondOffset;
-        fn_801EA140(obj2);
+        snapPointToGround(obj2);
         *(float *)(obj2 + 4) += *(float *)(obj2 + 0x38);
         if (*(s32 *)(obj2 + 0x34) != 0) {
             char *child;
             for (j = 0, child = obj2 + 0xC; j < 2; j++, child += 0xC)
-                fn_801EA140(child);
+                snapPointToGround(child);
         }
         *(u8 *)(obj2 + 0x3C) = 1;
         if (*(s32 *)(obj2 + 0x34) != 0) {

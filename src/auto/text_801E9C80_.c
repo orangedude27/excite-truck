@@ -197,7 +197,7 @@ void queryGroundPosAtXZ(s16 *indexPtr, void *position, s32 outPosition, s32 outI
 }
 #pragma scheduling on
 /* Forwards a 3-word point through resolveGroundSurface with a null context, using a stack copy of the point. */
-void fn_801EA140(void *point) {
+void snapPointToGround(void *point) {
     struct Vec3i {
         s32 x;
         s32 y;

@@ -1758,7 +1758,7 @@ done:
 
 extern float lbl_80563C20, lbl_80563C2C, lbl_80563C8C, lbl_80563C90, lbl_80563C94;
 extern float mslSqrt(void*, float, float, float, float, float, float, float, float);
-extern void fn_801EA140(void*, float, float, float, float, float, float, float);
+extern void snapPointToGround(void*, float, float, float, float, float, float, float);
 extern void PSVECCrossProduct(void*, void*, void*);
 extern double cos(float);
 extern double sin(float);
@@ -1798,7 +1798,7 @@ void fn_80268BD4(void *out, int arg1, float t, float angle)
   rot[1] = vec[3] + (vec[1] * rotation);
   *((float *) (((char *) out) + 0x24)) = rot[0];
   *((float *) (((char *) out) + 0x2C)) = rot[1];
-  ((void (*)(void *)) fn_801EA140)(((char *) out) + 0x24);
+  ((void (*)(void *)) snapPointToGround)(((char *) out) + 0x24);
   *((float *) (((char *) out) + 0x28)) += lbl_80563C94;
   vx = vec[0];
   cosine = (float) cos(angle);

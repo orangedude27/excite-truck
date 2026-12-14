@@ -897,6 +897,7 @@ extern void generateParticlePoints(void *);
 #pragma scheduling invalid_target
 void fn_802A5CA4(void *arg0)
 {
+  f32 out2;
   struct Obj
   {
     u8 pad0[0x1C];
@@ -952,13 +953,14 @@ void fn_802A5CA4(void *arg0)
     else
     {
       obj->base[0] = (w.input[2] * m[2]) + ((w.input[1] * m[1]) + (w.input[0] * m[0]));
-      obj->base[1] = (m[5] * w.input[2]) + ((w.input[0] * m[3]) + (w.input[1] * m[4]));
-      obj->base[2] = (m[8] * w.input[2]) + ((w.input[0] * m[6]) + (w.input[1] * m[7]));
+      obj->base[1] = (m[5] * w.input[2]) + ((m[4] * w.input[1]) + (m[3] * w.input[0]));
+      obj->base[2] = (m[8] * w.input[2]) + ((m[7] * w.input[1]) + (m[6] * w.input[0]));
     }
   }
   {
+    f32 b0 = obj->base[0];
     f32 scale = kScalarPoint05;
-    obj->scaled[0] = obj->base[0] * scale;
+    obj->scaled[0] = b0 * scale;
     obj->scaled[1] = obj->base[1] * scale;
     obj->scaled[2] = obj->base[2] * scale;
   }
@@ -972,16 +974,15 @@ void fn_802A5CA4(void *arg0)
       f32 x = w.transformed[0];
       f32 y = w.transformed[1];
       f32 z = w.transformed[2];
-      f32 out1 = ((x * m[3]) + (y * m[4])) + (m[5] * z);
       f32 out0 = ((x * m[0]) + (y * m[1])) + (m[2] * z);
-      f32 out2 = ((y * m[7]) + (x * m[6])) + (z * m[8]);
+      f32 out1 = ((x * m[3]) + (y * m[4])) + (m[5] * z);
+      out2 = ((y * m[7]) + (x * m[6])) + (z * m[8]);
       w.transformed[0] = out0; w.transformed[1] = out1; w.transformed[2] = out2;
     }
     {
-      f32 posScale = lbl_8056488C;
-      obj->scaled[0] += posScale * w.transformed[0];
-      obj->scaled[1] += w.transformed[1] * posScale;
-      obj->scaled[2] += w.transformed[2] * posScale;
+      obj->scaled[0] += (out2 = lbl_8056488C) * w.transformed[0];
+      obj->scaled[1] += w.transformed[1] * out2;
+      obj->scaled[2] += w.transformed[2] * out2;
     }
     PSVECCrossProduct((f32 *) (&w.matrix[6]), obj->axis, w.cross);
     fn_802A6470(obj, m, w.transformed, PSVECDotProduct((f32 *) (&w.matrix[3]), w.cross));
@@ -992,10 +993,10 @@ void fn_802A5CA4(void *arg0)
   {
     generateParticlePoints(obj);
   }
-  obj->pos[0] = ((f32 *)w.matrix)[9]; obj->pos[1] = ((f32 *)w.matrix)[10]; obj->pos[2] = ((f32 *)w.matrix)[11];
-  obj->axis[0] = ((f32 *)w.matrix)[6];
-  ((struct Obj *) arg0)->axis[1] = ((f32 *)w.matrix)[7];
-  ((struct Obj *) arg0)->axis[2] = ((f32 *)w.matrix)[8];
+  obj->pos[0] = ((f32 *) w.matrix)[9]; obj->pos[1] = ((f32 *) w.matrix)[10]; obj->pos[2] = ((f32 *) w.matrix)[11];
+  obj->axis[0] = ((f32 *) w.matrix)[6];
+  ((struct Obj *) arg0)->axis[1] = ((f32 *) w.matrix)[7];
+  ((struct Obj *) arg0)->axis[2] = ((f32 *) w.matrix)[8];
 }
 
 #pragma push
@@ -1380,7 +1381,7 @@ void fn_802A6A7C(void *arg0)
     {
       obj->axis[0] = (in[2] * m[2]) + ((in[1] * m[1]) + (in[0] * m[0]));
       obj->axis[1] = (m[5] * in[2]) + ((in[0] * ((float) m[3])) + (((0, m[0, 4])) * in[1]));
-      obj->axis[2] = (m[8] * in[2]) + ((m[6] * in[0]) + (m[7] * in[1]));
+      obj->axis[2] = (m[8] * in[2]) + ((in[0] * ((float) m[6])) + (((0, m[0, 7])) * in[1]));
     }
   }
   if (!fn_801E8758(obj->model))
@@ -1395,19 +1396,22 @@ void fn_802A6A7C(void *arg0)
     dz = obj->pos[2] - m[11];
     disp[2] = dz;
     {
-      f32 p1 = dy * m[1];
-      f32 p0 = dx * m[0];
-      f32 p3 = dx * m[3];
-      f32 p7 = dy * m[7];
-      f32 p4 = dy * m[4];
-      f32 o0 = (dz * m[2]) + (p0 + p1);
-      f32 p6 = dx * m[6];
-      f32 o1 = (dz * m[5]) + (p3 + p4);
-      f32 o2 = (dz * m[8]) + (p6 + p7);
+      f32 m1 = m[1];
+      f32 m0 = m[0];
+      f32 m4 = m[4];
+      f32 m3 = m[3];
+      f32 m7 = m[7];
+      f32 m6 = m[6];
+      f32 m2 = m[2];
+      f32 m5 = m[5];
+      f32 m8 = m[8];
+      f32 o0 = (dz * m2) + ((dx * m0) + (dy * m1));
+      f32 o1 = (dz * m5) + ((dx * m3) + (dy * m4));
+      f32 o2 = (dz * m8) + ((dx * m6) + (dy * m7));
       disp[0] = o0; disp[1] = o1; disp[2] = o2;
     }
     s = lbl_805648A4;
-    obj->vel[0] = obj->axis[0] + (s * disp[0]);
+    obj->vel[0] = obj->axis[0] + (disp[0] * s);
     obj->vel[1] = obj->axis[1] + (disp[1] * s);
     obj->vel[2] = obj->axis[2] + (disp[2] * s);
     s = lbl_805648B0 * (lbl_8056485C / ((f32) mslSqrt(PSVECDotProduct(obj->vel, obj->vel))));
@@ -1419,8 +1423,9 @@ void fn_802A6A7C(void *arg0)
   }
   else
   {
+    f32 ax0 = obj->axis[0];
     f32 s = lbl_805648B0;
-    f32 vx = obj->axis[0] * s;
+    f32 vx = ax0 * s;
     f32 vy = obj->axis[1] * s;
     obj->vel[0] = vx;
     obj->vel[1] = vy;
@@ -1712,7 +1717,7 @@ extern char lbl_80349CB8[];
 extern char lbl_80349CC8[];
 extern char lbl_8055CBF8, lbl_8055CBFC, lbl_8055CC04, lbl_8055CC0C, lbl_8055CC10, lbl_8055CC14, lbl_8055CC18, lbl_8055CC20, lbl_8055CC28;
 extern double mslLog2(float);
-extern s32 fn_801EA140(void *);
+extern s32 snapPointToGround(void *);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -1780,7 +1785,7 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
         *(s32 *)(arg0 + 0x34) = r | ((g << 8) | ((b << 16) | 0xFF000000));
     }
     *(f32 *)(arg0 + 0x38) = obj->v7(&lbl_8055CC28);
-    if (fn_801EA140((void *)(arg0 + 0xC)) == 0) {
+    if (snapPointToGround((void *)(arg0 + 0xC)) == 0) {
         Abend_Panic(lbl_80349CC8, obj->v0());
     }
     return arg0;

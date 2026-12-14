@@ -3009,7 +3009,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern void mrModelRegisterNameOverrides(void *, s32);
     extern void MRModel_ReleaseResource(void *);
     extern s32 mrModelCreateFromPath(void *, s32, s32);
-    extern void fn_801EA140(void *);
+    extern void snapPointToGround(void *);
     extern void fn_801EA1E0(void *, s32, f32, f32);
     extern void invalidateIndex(void *);
     extern void probeGroundSurface(void *, void *);
@@ -3217,7 +3217,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         *(f32 *)(self + 0x0) = sum.x;
         *(f32 *)(self + 0x4) = 0.0f;
         *(f32 *)(self + 0x8) = sum.y;
-        fn_801EA140(self);
+        snapPointToGround(self);
         fn_801EA1E0(self + 4, 1, *(f32 *)(self + 0x0), *(f32 *)(self + 0x8));
         *(f32 *)(self + 0x24) = sum.x;
         *(f32 *)(self + 0x28) = 0.0f;
