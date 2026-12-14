@@ -398,7 +398,7 @@ int creditsGateIsOpen(void) {
     return (float)absGate <= s_floatEpsilon[0];
 }
 
-void fn_802645EC(void) {
+void syncCreditsObjectTimer(void) {
     extern float lbl_8055C454;
     /* Copy the shared timer global into the current credits object's timer field (+0x1C). */
 #define sCurrentObject lbl_8055F444
@@ -1045,7 +1045,7 @@ typedef struct FireText {
     if (done) {
         index = length;
     } else {
-        fn_802645EC(); /* keep the credits clock from running on */
+        syncCreditsObjectTimer(); /* keep the credits clock from running on */
     }
     cut = (char *)item + index; /* text[index]: the character the typing has reached */
     saved = cut[0x1C];          /* the line starts 0x1C bytes into the item */
@@ -1155,7 +1155,7 @@ void fn_80265618(void *timer) {
 void updateCreditsCountdownItem(void *item) {
     extern float s_floatEpsilon[];
     extern float getFrameDeltaTime();
-    fn_802645EC();
+    syncCreditsObjectTimer();
     if (*(float *)((char *)item + 0x18) > s_floatEpsilon[0]) {
         *(float *)((char *)item + 0x18) -= getFrameDeltaTime();
     } else {
