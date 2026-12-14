@@ -1310,22 +1310,22 @@ void fn_8025AA90(void *arg0, float farg0) {
 }
 #pragma pop
 /* Linearly interpolate two 3D vectors component-wise: out = a + t*(b-a). */
-void lerpVector3(float *out, float *a, float *b, float t) {
-    float endZ;
-    float endY;
-    float startX;
-    float endX;
-    float startY;
-    float startZ;
-    endZ = b[2];
-    startZ = a[2];
-    endY = b[1];
-    startY = a[1];
-    endX = b[0];
-    startX = a[0];
-    out[2] = startZ + t * (endZ - startZ);
-    out[1] = startY + t * (endY - startY);
-    out[0] = startX + t * (endX - startX);
+/* Linearly interpolate two 3D vectors component-wise: out = from + t*(to - from). */ void lerpVector3(float *out, float *from, float *to, float t) {
+    float toZ;
+    float toY;
+    float fromX;
+    float toX;
+    float fromY;
+    float fromZ;
+    toZ = to[2];
+    fromZ = from[2];
+    toY = to[1];
+    fromY = from[1];
+    toX = to[0];
+    fromX = from[0];
+    out[2] = fromZ + t * (toZ - fromZ);
+    out[1] = fromY + t * (toY - fromY);
+    out[0] = fromX + t * (toX - fromX);
 }
 
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */
