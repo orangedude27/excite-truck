@@ -1544,7 +1544,7 @@ void fn_801EEC68(void *object) {
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void setupVehicleDashboard(long arg0, long arg1) {
+/* Sets up the vehicle dashboard: stores a car-manager value, reads the "Chassis" property, then builds seven gauges and the slope record from the gauge-name string pool. */ extern "C" void setupVehicleDashboard(long vehicle, long baseValue) {
     extern void setCarMgrEntryValue(int, int);
     extern char lbl_8055B088;
     extern char lbl_8055B090;
@@ -1556,43 +1556,43 @@ extern "C" void setupVehicleDashboard(long arg0, long arg1) {
     struct Property {
         virtual int get(int);
     };
-    char *base = lbl_8033A060;
-    int value;
-    void *object;
-    long next;
+    char *gaugeNames = lbl_8033A060;
+    int chassisId;
+    void *chassisProps;
+    long carValue;
 
-    next = arg1 + *(long *)((char *)arg0 + 0x34);
-    *(long *)((char *)arg0 + 0x3C) = next;
-    setCarMgrEntryValue(*(int *)((char *)arg0 + 0x40), next);
+    carValue = baseValue + *(long *)((char *)vehicle + 0x34);
+    *(long *)((char *)vehicle + 0x3C) = carValue;
+    setCarMgrEntryValue(*(int *)((char *)vehicle + 0x40), carValue);
 
-    object = *(void **)((char *)*(void **)((char *)arg0 + 0x188) + 0x2134);
-    value = ((Property *)object)->get((int)&lbl_8055B090);
+    chassisProps = *(void **)((char *)*(void **)((char *)vehicle + 0x188) + 0x2134);
+    chassisId = ((Property *)chassisProps)->get((int)&lbl_8055B090);
 
-    setupGaugeFromConfig((void *)(arg0 + 0x384), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x1E4,
+    setupGaugeFromConfig((void *)(vehicle + 0x384), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1E4,
                 (int)&lbl_8055B088, lbl_80562E90, lbl_80562E88);
-    setupGaugeFromConfig((void *)(arg0 + 0x18C), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x1F0,
-                *(int *)((char *)arg0 + 0x3C) + 0x4C, lbl_80562ECC, lbl_80562E88);
-    setupSlopeFromPoints((void *)(arg0 + 0x3D8), (void *)value,
-                (int)(base + 0x1FC),
-                *(int *)((char *)arg0 + 0x3C) + 0x4C,
+    setupGaugeFromConfig((void *)(vehicle + 0x18C), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x1F0,
+                *(int *)((char *)vehicle + 0x3C) + 0x4C, lbl_80562ECC, lbl_80562E88);
+    setupSlopeFromPoints((void *)(vehicle + 0x3D8), (void *)chassisId,
+                (int)(gaugeNames + 0x1FC),
+                *(int *)((char *)vehicle + 0x3C) + 0x4C,
                 lbl_80562ECC, lbl_80562E88);
-    setupGaugeFromConfig((void *)(arg0 + 0x1E0), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x20C,
-                *(int *)((char *)arg0 + 0x3C) + 0x34, lbl_80562E90, lbl_80562E88);
-    setupGaugeFromConfig((void *)(arg0 + 0x234), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x218,
-                *(int *)((char *)arg0 + 0x3C) + 0x2B0, lbl_80562E90, lbl_80562E88);
-    setupGaugeFromConfig((void *)(arg0 + 0x288), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x22C,
-                *(int *)((char *)arg0 + 0x3C) + 0x2AC, lbl_80562ED0, lbl_80562ED4);
-    setupGaugeFromConfig((void *)(arg0 + 0x2DC), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x23C,
-                *(int *)((char *)arg0 + 0x3C) + 0x2A0, lbl_80562ED0, lbl_80562ED4);
-    setupGaugeFromConfig((void *)(arg0 + 0x330), (void *)value,
-                *(int *)((char *)arg0 + 0x178), base + 0x250,
-                *(int *)((char *)arg0 + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
+    setupGaugeFromConfig((void *)(vehicle + 0x1E0), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x20C,
+                *(int *)((char *)vehicle + 0x3C) + 0x34, lbl_80562E90, lbl_80562E88);
+    setupGaugeFromConfig((void *)(vehicle + 0x234), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x218,
+                *(int *)((char *)vehicle + 0x3C) + 0x2B0, lbl_80562E90, lbl_80562E88);
+    setupGaugeFromConfig((void *)(vehicle + 0x288), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x22C,
+                *(int *)((char *)vehicle + 0x3C) + 0x2AC, lbl_80562ED0, lbl_80562ED4);
+    setupGaugeFromConfig((void *)(vehicle + 0x2DC), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x23C,
+                *(int *)((char *)vehicle + 0x3C) + 0x2A0, lbl_80562ED0, lbl_80562ED4);
+    setupGaugeFromConfig((void *)(vehicle + 0x330), (void *)chassisId,
+                *(int *)((char *)vehicle + 0x178), gaugeNames + 0x250,
+                *(int *)((char *)vehicle + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
 }
 #pragma cplusplus reset
 #pragma pop
