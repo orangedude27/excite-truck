@@ -112,7 +112,7 @@ extern void *getEveRecord(s32);
 extern void fn_8020C91C(s32);
 extern void gameDoEvent(s32, s32);
 extern void startLogoMover(void);
-extern void fn_80248668(s32);
+extern void showKioskText(s32);
 extern void Abend_Panic(const char *, ...);
 #pragma push
 #pragma use_lmw_stmw off
@@ -487,7 +487,7 @@ extern "C" void runKioskDemoSelection(void) {
             fn_80246DF4();
             fn_80246E00();
         }
-        selectResult = ((s32 (*)(void))fn_80248668)();
+        selectResult = ((s32 (*)(void))showKioskText)();
         if (selectResult == -0xEA) {
             if (fn_80278A1C(attractMovieName) == 0) {
                 demoIndex = 1;
@@ -584,6 +584,8 @@ extern s32 lbl_8055B860;
 extern s32 ArtSetGet(void *);
 extern s32 fn_80246938(void);
 
+#pragma push
+#pragma opt_propagation off
 s32 fn_80246AE8(void) {
     struct Header {
         s32 v[5];
@@ -616,20 +618,21 @@ s32 fn_80246AE8(void) {
     lbl_8055F25C = KERNEL_GetTimeMs();
     frame.text.vtable = (s32)lbl_80343780;
     frame.text.unk14 = 0;
+    textPtr = &frame.text;
     frame.text.artSet = ArtSetGet(lbl_80343970);
     lbl_80498908[0] = 0;
     frame.menu.entries[0].type = 5;
     frame.menu.entries[0].label = lbl_803432C0;
     frame.menu.entries[0].value = textPtr;
-    frame.menu.entries[0].id = 0;
     frame.menu.entries[0].flags = 0;
+    frame.menu.entries[0].id = 0;
     frame.menu.entries[1].type = 3;
     frame.menu.entries[1].label = &lbl_8055BE90;
     frame.menu.entries[1].value = lbl_80498908;
     frame.menu.entries[1].flags = 0x40;
     frame.menu.entries[1].id = 0;
-    frame.menu.entries[2].label = &lbl_8055B860;
     frame.menu.entries[2].type = 6;
+    frame.menu.entries[2].label = &lbl_8055B860;
     frame.menu.entries[2].value = (void *)fn_80246938;
     frame.menu.entries[2].flags = -2;
     frame.menu.entries[2].id = 0xD;
@@ -645,7 +648,7 @@ s32 fn_80246AE8(void) {
     releaseArtSet(frame.text.artSet);
     return 1;
 }
-
+#pragma pop
 /* The attract/demo main loop, which enterDemoMode runs when the game comes up in
  * demo main mode: it turns the music on, puts the "uisingle" movie on screen and
  * then keeps asking fn_80247C18 -- which shows the attract menu and waits for the
@@ -1397,7 +1400,7 @@ extern void fn_8020A600(void);
 #pragma opt_propagation off
 #pragma cplusplus on
 extern "C" char lbl_803432B4[];
-extern "C" void fn_80248668(s32 arg0) {
+extern "C" void showKioskText(s32 arg0) {
     struct TextObj {
         void *vt;
         s32 pad[4];
