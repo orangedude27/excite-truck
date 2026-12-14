@@ -46,7 +46,7 @@ extern char lbl_8034DE94[];
 extern void Abend_Log(const char *, ...);
 extern void rmemcardDeleteFile(const char *);
 extern int dispatchNandRequest(int);
-extern char lbl_8034DB28[];
+extern char nandRequestTable[];
 extern void fn_802E86D4(void);
 extern void fn_802E870C(void);
 extern int processNandRequestEntry(void *);
@@ -159,7 +159,7 @@ void nandSaveLeave(void) {
 int dispatchNandRequest(int requestIndex) {
     int result;
     ((void (*)(void))nandSaveEnter)();
-    result = processNandRequestEntry(lbl_8034DB28 + requestIndex * 0x38);
+    result = processNandRequestEntry(nandRequestTable + requestIndex * 0x38);
     ((void (*)(void))nandSaveLeave)();
     return result;
 }
