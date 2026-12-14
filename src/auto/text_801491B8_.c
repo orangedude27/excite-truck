@@ -5335,25 +5335,29 @@ extern f32 lbl_8056171C;
 /* Initialize a race-state object: set its vtable (lbl_8032E1A0), clear
    pointers/flags, set initial time/value fields (1000.0f, 0.0f), and store -1
    in the index/status field at +0x10C. */
-void initTextEntryNode(void *arg0) {
-    f32 f0 = 0.0f;
-    f32 f1 = 1000.0f;
-    s32 zero = 0;
+void initTextEntryNode(void *node) {
+    /* Constructor of a 0x124-byte UI text node (vtable lbl_8032E1A0): install the
+     * vtable, clear the flag bytes (+4, +5, +0x64, +0xB4) and the owner/prev/next
+     * list links (+0x118, +0x11C, +0x120), set +8 to 1000.0f and +0xC/+0x10 to
+     * 0.0f, and mark the +0x10C index field -1 (unassigned). */
+    f32 zeroFloat = 0.0f;
+    f32 startValue = 1000.0f;
+    s32 zeroInt = 0;
     long *vtable = lbl_8032E1A0;
-    s32 neg1 = -1;
-    *(s32 **)arg0 = (s32 *)vtable;
-    *(s32 *)((u8 *)arg0 + 0x120) = zero;
-    *(s32 *)((u8 *)arg0 + 0x11C) = zero;
-    *((u8 *)arg0 + 4) = (u8)zero;
-    *(f32 *)((u8 *)arg0 + 8) = f1;
-    *(f32 *)((u8 *)arg0 + 0xC) = f0;
-    *(f32 *)((u8 *)arg0 + 0x10) = f0;
-    *(s32 *)((u8 *)arg0 + 0x118) = zero;
-    *(s32 *)((u8 *)arg0 + 0x10C) = neg1;
-    *((u8 *)arg0 + 5) = (u8)zero;
-    *((u8 *)arg0 + 0x14) = (u8)zero;
-    *((u8 *)arg0 + 0x64) = (u8)zero;
-    *((u8 *)arg0 + 0xB4) = (u8)zero;
+    s32 minusOne = -1;
+    *(s32 **)node = (s32 *)vtable;
+    *(s32 *)((u8 *)node + 0x120) = zeroInt;
+    *(s32 *)((u8 *)node + 0x11C) = zeroInt;
+    *((u8 *)node + 4) = (u8)zeroInt;
+    *(f32 *)((u8 *)node + 8) = startValue;
+    *(f32 *)((u8 *)node + 0xC) = zeroFloat;
+    *(f32 *)((u8 *)node + 0x10) = zeroFloat;
+    *(s32 *)((u8 *)node + 0x118) = zeroInt;
+    *(s32 *)((u8 *)node + 0x10C) = minusOne;
+    *((u8 *)node + 5) = (u8)zeroInt;
+    *((u8 *)node + 0x14) = (u8)zeroInt;
+    *((u8 *)node + 0x64) = (u8)zeroInt;
+    *((u8 *)node + 0xB4) = (u8)zeroInt;
 }
 /* Empty default handler: does nothing.  It follows the node constructor initTextEntryNode and is
  * taken only by function pointer (no source calls it), like the stubs at 0x80154744-0x80154750. */
