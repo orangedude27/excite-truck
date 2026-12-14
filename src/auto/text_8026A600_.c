@@ -25,9 +25,9 @@ void *fn_8026A600(void *camera) {
  * the distance the ray travelled (fn_8026A698). */
 float pointDistanceAlongDirection(const float *point, const float *origin, const float *direction) {
     float diff[3];
-    float dx = point[0];
-    dx -= origin[0];
-    diff[0] = dx;
+    float xOffset = point[0];
+    xOffset -= origin[0];
+    diff[0] = xOffset;
     diff[1] = point[1] - origin[1];
     diff[2] = point[2] - origin[2];
     return PSVECDotProduct(diff, direction);
