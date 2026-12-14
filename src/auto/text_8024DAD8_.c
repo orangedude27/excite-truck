@@ -524,13 +524,13 @@ void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2) {
         *(f32 *)((char *)arg0 + 0x28) = (f32)arg1;
     }
 }
-s32 getSelectedTruckIndex(s32 self) {
+/* Return the saved truck-selection index for the vehicle named at menu+0x60: field [0] or [1] of its slot-0 Drvr record, picked by the selection-mode flag at lbl_80498C48+4. */ s32 getSelectedTruckIndex(s32 menu) {
     /* Look up a paired entry for this object and return one of its two values based on a global mode flag. */
-    s32 value = findRecordByName(self + 0x60, 0);
+    s32 vehicleInfo = findRecordByName(menu + 0x60, 0);
     if (lbl_80498C48[4] != 0) {
-        return ((s32 *(*)(s32, s32))getVehicleSlotRecord)(value, 0)[0];
+        return ((s32 *(*)(s32, s32))getVehicleSlotRecord)(vehicleInfo, 0)[0];
     }
-    return ((s32 *(*)(s32, s32))getVehicleSlotRecord)(value, 0)[1];
+    return ((s32 *(*)(s32, s32))getVehicleSlotRecord)(vehicleInfo, 0)[1];
 }
 
 #pragma cplusplus on
