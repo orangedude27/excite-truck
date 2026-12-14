@@ -564,18 +564,18 @@ s32 fn_801EB96C(s32 *cacheSlot, s32 getter) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void destroyCachedSubsystem(s32 *arg0) {
+/* Destroy the cached subsystem object in this slot with the virtual deleting destructor, then clear the slot. */ extern "C" void destroyCachedSubsystem(s32 *slot) {
     /* Destroy the cached subsystem object stored in this slot, if any, and clear the slot. */
     class ThreadObject {
     public:
         virtual void destroy(int);
     };
-    ThreadObject *object = *(ThreadObject **)arg0;
+    ThreadObject *object = *(ThreadObject **)slot;
     if (object) {
         if (object)
             object->destroy(1);
     }
-    *(ThreadObject **)arg0 = 0;
+    *(ThreadObject **)slot = 0;
 }
 /* Load the Simple Model EB (FRAG) resource through the resource manager, build its object/material lists and optional extra setup, then open its parameter and sound archives and record their handles and default scale. */ extern "C" s32 loadEBResource(void *resourceMgr) {
     /* Load the "Simple Model" EB resource (FARG, version 0x15), build its object
