@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma small_data off
-extern char lbl_80338208[];
+extern char carelmgrNameStr[];
 extern char lbl_80338214[];
 #pragma small_data on
 extern void *gCarTable[];
@@ -14,7 +14,7 @@ void createCarelmgr(void) {
     extern void *operatorNew(int, const char *);
     extern void constructAudioListener(void);
     void *object;
-    object = operatorNew(4, (const char *)&lbl_80338208[0]);
+    object = operatorNew(4, (const char *)&carelmgrNameStr[0]);
     if (object != 0) {
         constructAudioListener();
         *(void **)object = &lbl_80338214[0];
