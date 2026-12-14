@@ -116,7 +116,7 @@ extern const char lbl_8055CE30; /* "<unk>" -- what an out-of-range mode shows */
 /* Display name of a debug view mode: the lbl_802FAB30 entry for `mode` (0 "Objects",
    1 "Advanced", 2 "Material-Map", 3 "Road-Opacity"), or "<unk>" for anything else.
    The string pointer comes back as a u32, which is how the callers pass it on. */
-u32 fn_802B5B18(s32 mode) {
+u32 getDebugViewModeName(s32 mode) {
     const char *names[4];
     const char **p = lbl_802FAB30;
     names[0] = *p++;
@@ -2262,7 +2262,7 @@ extern "C" void updateDebugViewer(void) {
         fn_802B86F8(); updateCurrentMaterialLabel();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
         switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: fn_802B7D1C(); break; case 3: fn_802B7CF0(); break; }
-        modeName = fn_802B5B18(viewMode % 4);
+        modeName = getDebugViewModeName(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
         ((UiFrame *)uiFrame)->finishFrame();
         fn_8001123C(0); flushQueuedDrawing();
