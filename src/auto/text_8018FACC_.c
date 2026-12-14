@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern unsigned char sBodyPartShutdownRecord;
 extern unsigned char gBodyPartDefs[];
-extern float kHoodHingeAngle, kDecklidHingeAngle, kBodyPartAnglePlus70, lbl_80562064;
+extern float kHoodHingeAngle, kDecklidHingeAngle, kBodyPartAnglePlus70, kBodyPartAngleMinus70;
 void initBodyPartJoints(void) {
     /* Initialize state sBodyPartShutdownRecord and set four angle limits in table gBodyPartDefs
        (offsets 0x0C/0x4C/0x210/0x250: -40deg, +40deg, +70deg, -70deg in radians). */
@@ -12,7 +12,7 @@ void initBodyPartJoints(void) {
     *(float *)(gBodyPartDefs + 0xC) = kHoodHingeAngle;
     *(float *)(gBodyPartDefs + 0x4C) = kDecklidHingeAngle;
     *(float *)(gBodyPartDefs + 0x210) = kBodyPartAnglePlus70;
-    *(float *)(gBodyPartDefs + 0x250) = lbl_80562064;
+    *(float *)(gBodyPartDefs + 0x250) = kBodyPartAngleMinus70;
 }
 
 #pragma force_active on
