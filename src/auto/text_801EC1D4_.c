@@ -54,11 +54,11 @@ void fn_801ECC70(void *);
 float GetWheelTireRadius(long);
 long fn_80201018(long, void *, long);
 long fn_801ECB60();
-extern unsigned int lbl_8055EBC8;
+extern unsigned int gPlayerCarRender;
 void drawWheelInstanceIfVisible(void *, long, void *, float);
 void fn_801EFC90(long, long, void *);
 extern float sSavedRenderState[3]; /* saved render state; [2] = draw scale */
-extern unsigned int lbl_8055EBC8;
+extern unsigned int gPlayerCarRender;
 long fn_801ECB60();
 extern float s_floatEpsilon[];
 /* UI default light colours (packed RGB): muted blue-gray diffuse and warm
@@ -431,7 +431,7 @@ void *fn_801EC750(char *a0, char *a1, char *a2)
   }
   if ((((unsigned) ((*((int *) a1)) - 0x50430000)) == 0x4152) && (((unsigned) ((*((int *) (((char *) getSceneState()) + 4))) - 0x180000)) == 0x304))
   {
-    lbl_8055EBC8 = (unsigned int) a0;
+    gPlayerCarRender = (unsigned int) a0;
   }
   return a0;
 }
@@ -483,7 +483,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
         destroyXrayContext(*(long *)((char *)renderObject + 0x3F0), 1);
         releaseCarResource(*(long *)((char *)renderObject + 0x188));
         *(long *)((char *)renderObject + 0x188) = 0;
-        if (lbl_8055EBC8 == (unsigned int)renderObject) lbl_8055EBC8 = 0;
+        if (gPlayerCarRender == (unsigned int)renderObject) gPlayerCarRender = 0;
 
         __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448((long)((char *)renderObject + 0x384), -1);
         __dt__24J3DUMtxAnmCacheTableBaseFv_801EC448((long)((char *)renderObject + 0x330), -1);
@@ -553,12 +553,12 @@ long fn_801ECC8C(unsigned int vehicleRender) {
     /* Which update group a vehicle render object (the pointers kept in the
      * gCarEffectIdTable[] table) belongs to: 1 for the ones that take the
      * per-player effect pass of drawVehiclesForPass (called there with key 0) - the
-     * player's own car, remembered in lbl_8055EBC8 when the 'PCAR' object is
+     * player's own car, remembered in gPlayerCarRender when the 'PCAR' object is
      * created, plus any vehicle whose owner data (+0x3C) still has the float
      * at +0x2D4 above the global threshold s_floatEpsilon - and 0 for the plain
      * ones (key 1). */
     long usesEffect = 0;
-    if (fn_801ECB60((void *)vehicleRender) != 0 || vehicleRender == lbl_8055EBC8)
+    if (fn_801ECB60((void *)vehicleRender) != 0 || vehicleRender == gPlayerCarRender)
         usesEffect = 1;
     return usesEffect;
 }
