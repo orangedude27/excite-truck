@@ -12691,7 +12691,7 @@ void bta_dm_discover_next_device(void) {
  * status sdp_status.  Post a tBTA_DM_SDP_RESULT to the BTA DM task: a 10-byte
  * message whose BT_HDR event is BTA_DM_SDP_RESULT_EVT and whose status word
  * sits past the header at +0x08. */
-void btaDmSdpCallback(s16 sdp_status) {
+void fn_800729C0(s16 sdp_status) {
     void *p_msg = GKI_getbuf(0xA);
     if (p_msg != 0) {
         DM_MSG_EVENT(p_msg) = BTA_DM_SDP_RESULT_EVT;
