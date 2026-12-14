@@ -11,7 +11,7 @@ extern void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
-void fn_8023E558(void) {
+void initParameterDefaults(void) {
     int initialValue;
     int *paramArray;
     fn_8000D838(&lbl_8055F180);
@@ -28,5 +28,5 @@ void fn_8023E558(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED40C = fn_8023E558;
+DECL_SECTION(".ctors") funcptr_t D_802ED40C = initParameterDefaults;
 
