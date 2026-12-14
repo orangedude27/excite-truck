@@ -17,7 +17,7 @@ extern void fn_80128668(s32);
 extern void destroyResourceStream(s32);
 extern s32 createResourceStream(s32);
 /* The anim streaming-buffer pool: the 8 buffers of 0x4000 bytes initAnimBufferPool asks
- * the allocator for, and the in-use flag of each (0 free, 1 taken).  fn_801E68D4
+ * the allocator for, and the in-use flag of each (0 free, 1 taken).  acquireAnimBuffer
  * hands out the next free one and releaseAnimBuffer gives one back. */
 extern s8 sAnimBufferInUse[8];
 extern s32 sAnimBufferPool[8];
@@ -30,7 +30,7 @@ extern void Abend_Panic(const char*, ...);
 extern char lbl_80339A20[]; /* "anim: release_buffer: unknown buffer %p" */
 #pragma scheduling invalid_target
 /* RealName: AnimBufferPool_Acquire — return the next free anim streaming buffer, or 0 if all 8 slots are in use. */
-s32 fn_801E68D4(void) {
+s32 acquireAnimBuffer(void) {
     s32 i;
     s32 buffer;
     u8 *inUsePtr;
@@ -47,7 +47,7 @@ s32 fn_801E68D4(void) {
 #pragma scheduling invalid_target
 /* Give a streaming buffer back to the anim buffer pool: clears the in-use flag of
  * the slot holding `buffer`, and reports "anim: release_buffer: unknown buffer %p"
- * (lbl_80339A20) when no slot holds it.  fn_801E68D4 takes the next free slot;
+ * (lbl_80339A20) when no slot holds it.  acquireAnimBuffer takes the next free slot;
  * freeAnimPlayer releases the one an animation player was streaming into. */
 /* Give a streaming buffer back to the anim buffer pool, clearing its in-use flag; panic if no slot holds it. */ void releaseAnimBuffer(s32 buffer) {
     s32* slot = sAnimBufferPool;
@@ -355,7 +355,7 @@ void startAnimPlayer(void *arg0, void *arg1, float farg0)
     }
     if ((*((s32 *) (((u8 *) arg0) + 0x14))) == 0)
     {
-      *((s32 *) (((u8 *) arg0) + 0x14)) = fn_801E68D4();
+      *((s32 *) (((u8 *) arg0) + 0x14)) = acquireAnimBuffer();
     }
     if ((*((s32 *) (((u8 *) arg0) + 0x14))) == 0)
     {
