@@ -661,6 +661,7 @@ void createNewProfile(void) {
             saveGameNow();
     }
 }
+#pragma dont_inline reset
 void fn_8024CFB4(void) {
     /* "Use existing profile": ask which slot to use, then make that slot the current identity. */
     int slot;
