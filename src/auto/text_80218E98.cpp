@@ -5942,12 +5942,12 @@ outer_check:
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void requestWidgetUpdate(void *self) {
+/* Mark the widget update pending (+0x248), run its refresh virtual, and flag it dirty (+0x234) when visible (+0x1A). */ extern "C" void requestWidgetUpdate(void *widget) {
     /* Marks selection pending, refreshes, and flags redraw when active. */
-    *(u8 *)((u8 *)self + 0x248) = 1;
-    ((VfObj *)self)->vf17();
-    if (*(u8 *)((u8 *)self + 0x1A) != 0)
-        *(u8 *)((u8 *)self + 0x234) = 1;
+    *(u8 *)((u8 *)widget + 0x248) = 1;
+    ((VfObj *)widget)->vf17();
+    if (*(u8 *)((u8 *)widget + 0x1A) != 0)
+        *(u8 *)((u8 *)widget + 0x234) = 1;
 }
 
 extern "C" void confirmGridMenuSelection(void *widget) {
