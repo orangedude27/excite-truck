@@ -90,7 +90,7 @@ unsigned char *strcat(unsigned char *dst, const unsigned char *src) {
 
 /* gameStrncat: bounded string concatenation (strncat). Finds the end of dst,
    appends at most n bytes from src, and always writes a terminating NUL. */
-unsigned char *gameStrncat(unsigned char *dst, const unsigned char *src, int n) {
+/* strncat: appends at most n bytes of src to the end of dst, always NUL-terminating, returns dst. */ unsigned char *gameStrncat(unsigned char *dst, const unsigned char *src, int n) {
     const unsigned char *srcPtr = src - 1;
     unsigned char *dstEnd = dst - 1;
     unsigned char ch;
