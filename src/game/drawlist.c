@@ -1327,20 +1327,10 @@ void* fn_802C9C50(void) {
     return previousCullMode;
 }
 
-/* Begin the alpha-only overlay pass that DrawList_EndAlphaOverlay finishes.  The texture
- * module's "texture last bound" cache is dropped first (Texture_InvalidateLastBoundSlot, the pass
- * replaces the TEV and blend state behind its back) and gxSetupAlphaOverlayState then puts
- * GX into the state that writes alpha only: colour updates off, one TEV stage
- * producing a constant alpha, that alpha blended into the frame buffer.  (It
- * takes no real argument; the 1 is what the original left in r3.)  Whatever the
- * caller draws up to DrawList_EndAlphaOverlay therefore only paints an alpha mask, which
- * that function copies off the frame buffer and blends back over the screen
- * tinted with `tintColor` -- a packed RGBA word, read as a colour by
- * gxArgbToRgba; drawShadowVolumes passes 0x50000000 for its shadow volumes, black at
- * 0x50 alpha.  The tint is kept for that second half, the module's render state
- * becomes the overlay pass, and 0 is returned when the state could not be set
- * up, so the caller skips its drawing. */
-/* Begin an alpha-only overlay pass: invalidate the texture cache, set up GX to write only alpha, save the tint and overlay render mode, and report whether setup succeeded. */ int DrawList_BeginAlphaOverlay(unsigned int tintColor) {
+/* Begin an alpha-only overlay pass: invalidate the texture cache, set up GX to
+ * write only alpha, save the tint and overlay render mode, and report whether
+ * setup succeeded. */
+int DrawList_BeginAlphaOverlay(unsigned int tintColor) {
     Texture_InvalidateLastBoundSlot();
     if (gxSetupAlphaOverlayState(1) != 0) {
         sOverlayTint = tintColor;
