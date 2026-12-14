@@ -422,23 +422,16 @@ static inline void Rot3Vec(f32 *m, f32 *src, f32 *dst) {
 struct RotV3 { f32 x, y, z; };
 static inline void Rot3Vec(f32 *m, RotV3 *src, RotV3 *dst) {
     if (dst == src) {
-        f32 x, y, z;
-        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m11 = m[4]; m12 = m[5];
-        m00 = m[0]; m01 = m[1]; m02 = m[2];
-        m20 = m[6]; m21 = m[7]; m22 = m[8];
-        x = src->x; y = src->y; z = src->z;
-        dst->x = z * m20 + (x * m00 + y * m10);
-        dst->y = z * m21 + (x * m01 + y * m11);
-        dst->z = z * m22 + (x * m02 + y * m12);
+        f32 rx = src->z * m[6] + (src->x * m[0] + src->y * m[3]);
+        f32 ry = src->z * m[7] + (src->x * m[1] + src->y * m[4]);
+        f32 rz = src->z * m[8] + (src->x * m[2] + src->y * m[5]);
+        dst->x = rx;
+        dst->y = ry;
+        dst->z = rz;
     } else {
-        f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
-        m10 = m[3]; m00 = m[0]; m20 = m[6];
-        dst->x = src->z * m20 + (src->x * m00 + src->y * m10);
-        m11 = m[4]; m01 = m[1]; m21 = m[7];
-        dst->y = src->z * m21 + (src->x * m01 + src->y * m11);
-        m12 = m[5]; m02 = m[2]; m22 = m[8];
-        dst->z = src->z * m22 + (src->x * m02 + src->y * m12);
+        dst->x = src->z * m[6] + (src->x * m[0] + src->y * m[3]);
+        dst->y = src->z * m[7] + (src->x * m[1] + src->y * m[4]);
+        dst->z = src->z * m[8] + (src->x * m[2] + src->y * m[5]);
     }
 }
 #pragma always_inline reset
@@ -8928,8 +8921,8 @@ extern "C" void fn_802272D4(void *arg0) {
         f32 *m = *(f32 **)(p + 0x260);
         m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f; m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f; m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
         v.z = 0.0f;
-        v.x = (f32)-screenWidthPx / 2.0f;
-        v.y = (f32)-screenHeightPx / 2.0f;
+        v.x = (f32)-screenWidthPx * 0.5f;
+        v.y = (f32)-screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
         Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&r);
         m[9] += r.x; m[10] += r.y; m[11] += r.z;
@@ -8943,8 +8936,8 @@ extern "C" void fn_802272D4(void *arg0) {
         ((void (*)(void *, f32 *))buildEulerRotationMatrix)(sp2C, &v.x);
         mat33Mul(h, sp2C, h);
         v.z = 0.0f;
-        v.x = (f32)screenWidthPx / 2.0f;
-        v.y = (f32)screenHeightPx / 2.0f;
+        v.x = (f32)screenWidthPx * 0.5f;
+        v.y = (f32)screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
         Rot3Vec(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&t);
         m[9] += t.x; m[10] += t.y; m[11] += t.z;
