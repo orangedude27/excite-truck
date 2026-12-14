@@ -10,7 +10,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_80230040(void) {
+void initStaticStateBlock(void) {
     s32 trackId;
     s32 *state;
 
@@ -28,4 +28,4 @@ void fn_80230040(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED3D0 = fn_80230040;
+DECL_SECTION(".ctors") funcptr_t D_802ED3D0 = initStaticStateBlock;
