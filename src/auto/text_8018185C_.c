@@ -3137,10 +3137,19 @@ extern "C" void fn_8018AF04(void *arg0) {
     fn_8018F2C0(arg0, path);
     float radii[4];
     Wheel_AF04 *wheels = (Wheel_AF04 *)(p + 0x23AC);
-    for (int i = 0; i < 4; i++) {
-        wheels[i].flags &= ~8;
-        radii[i] = wheels[i].f3C;
-    }
+    float tx, tw, tz, ty;
+    wheels[0].flags &= ~8;
+    tx = wheels[0].f3C;
+    radii[0] = tx;
+    wheels[1].flags &= ~8;
+    ty = wheels[1].f3C;
+    radii[1] = ty;
+    wheels[2].flags &= ~8;
+    tz = wheels[2].f3C;
+    radii[2] = tz;
+    wheels[3].flags &= ~8;
+    tw = wheels[3].f3C;
+    radii[3] = tw;
     Node_AF04 *node;
     fn_801BEB30(*(int *)(p + 0x1EC), (int *)&node);
     node->f70 = Vec4_AF04(radii[0], radii[1], radii[2], radii[3]);
@@ -3148,13 +3157,13 @@ extern "C" void fn_8018AF04(void *arg0) {
     node->f140 = Vec4_AF04(0.0f, 0.0f, 0.0f, 0.0f);
     if (*(int *)(p + 0x26B0) >= 0) {
         *(int *)(p + 0x26B0) = -1;
-        *(int *)(p + 0x1E40) = 0;
-        if (*getWeatherState() == 1)
-            resetSceneLights(arg0);
-        *(float *)(p + 0x2650) = 0.0f;
-        *(float *)(p + 0x264C) = 0.0f;
-        *(float *)(p + 0x25C4) = 0.0f;
     }
+    *(int *)(p + 0x1E40) = 0;
+    if (*getWeatherState() == 1)
+        resetSceneLights(arg0);
+    *(float *)(p + 0x2650) = 0.0f;
+    *(float *)(p + 0x264C) = 0.0f;
+    *(float *)(p + 0x25C4) = 0.0f;
 }
 #pragma cplusplus off
 #pragma pop
