@@ -150,7 +150,7 @@ extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
 extern "C" char lbl_8033D274[];
 
-extern "C" s32 fn_802180E0(s32, s32);
+extern "C" s32 setUiMenuIndex(s32, s32);
 extern "C" char lbl_8033D3B0[];
 
 extern "C" s32 fn_802168DC(s32, s32);
@@ -2014,7 +2014,7 @@ extern "C" void setActiveWindowMenuIndex(s32 arg0) {
     /* Set the active UI window's menu index, or report if no window is active. */
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
-        ((s32 (*)(s32, s32))fn_802180E0)(window, arg0);
+        ((s32 (*)(s32, s32))setUiMenuIndex)(window, arg0);
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D3B0);
     }
