@@ -167,30 +167,30 @@ extern "C" int singleBitIndex(void *out, int value) {
     return 0;
 }
 
-extern "C" void fillTorchFireEffectArgs(void *arg0) {
+/* Fill the spawn-argument block (emitter size 0xC0, colors, velocities, lifetimes) used to create the torch-fire particle effect. */ extern "C" void fillTorchFireEffectArgs(void *args) {
     struct Vec3 {
         float x, y, z;
         Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     };
-    *(int *)((char *)arg0 + 0x04) = 0xC0;
-    *(float *)((char *)arg0 + 0x08) = 1.0f;
-    *(float *)((char *)arg0 + 0x0C) = 0.25f;
-    *(int *)((char *)arg0 + 0x00) = 1;
-    *(Vec3 *)((char *)arg0 + 0x10) = Vec3(0.5f, 0.25f, 0.5f);
-    *(Vec3 *)((char *)arg0 + 0x1C) = Vec3(1.0f, 1.0f, 1.0f);
-    *(float *)((char *)arg0 + 0x28) = 0.0f;
-    *(float *)((char *)arg0 + 0x30) = -0.05f;
-    *(float *)((char *)arg0 + 0x50) = 1.0f;
-    *(float *)((char *)arg0 + 0x54) = 1.25f;
-    *(float *)((char *)arg0 + 0x58) = -3.0f;
-    *(float *)((char *)arg0 + 0x5C) = 3.0f;
-    *(float *)((char *)arg0 + 0x60) = *(float *)((char *)arg0 + 0x68) = *(float *)((char *)arg0 + 0x70) = -0.4f;
-    *(float *)((char *)arg0 + 0x64) = *(float *)((char *)arg0 + 0x6C) = *(float *)((char *)arg0 + 0x74) = 0.6f;
-    *(float *)((char *)arg0 + 0x80) = 1.0f;
-    *(int *)((char *)arg0 + 0x84) = 0x40;
-    *(unsigned char *)((char *)arg0 + 0x88) = 1;
-    *(int *)((char *)arg0 + 0x44) = 2;
-    *(unsigned char *)((char *)arg0 + 0x89) = 1;
+    *(int *)((char *)args + 0x04) = 0xC0;
+    *(float *)((char *)args + 0x08) = 1.0f;
+    *(float *)((char *)args + 0x0C) = 0.25f;
+    *(int *)((char *)args + 0x00) = 1;
+    *(Vec3 *)((char *)args + 0x10) = Vec3(0.5f, 0.25f, 0.5f);
+    *(Vec3 *)((char *)args + 0x1C) = Vec3(1.0f, 1.0f, 1.0f);
+    *(float *)((char *)args + 0x28) = 0.0f;
+    *(float *)((char *)args + 0x30) = -0.05f;
+    *(float *)((char *)args + 0x50) = 1.0f;
+    *(float *)((char *)args + 0x54) = 1.25f;
+    *(float *)((char *)args + 0x58) = -3.0f;
+    *(float *)((char *)args + 0x5C) = 3.0f;
+    *(float *)((char *)args + 0x60) = *(float *)((char *)args + 0x68) = *(float *)((char *)args + 0x70) = -0.4f;
+    *(float *)((char *)args + 0x64) = *(float *)((char *)args + 0x6C) = *(float *)((char *)args + 0x74) = 0.6f;
+    *(float *)((char *)args + 0x80) = 1.0f;
+    *(int *)((char *)args + 0x84) = 0x40;
+    *(unsigned char *)((char *)args + 0x88) = 1;
+    *(int *)((char *)args + 0x44) = 2;
+    *(unsigned char *)((char *)args + 0x89) = 1;
 }
 
     extern "C" void* clearEffectArgs(void*);
