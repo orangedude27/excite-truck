@@ -764,17 +764,17 @@ s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *destroyRenderEntryRecord(void *object, s32 shouldFree) {
-    if (object != 0) {
-        if (object != 0) {
-            *(s32 *)object = 0;
-            *((s32 *)object + 1) = 0;
-            *((s32 *)object + 2) = 0;
+/* Element destructor for the render-entry cache: zeroes the record's three header words and frees it (ring id 3) when shouldFree > 0. */ void *destroyRenderEntryRecord(void *record, s32 shouldFree) {
+    if (record != 0) {
+        if (record != 0) {
+            *(s32 *)record = 0;
+            *((s32 *)record + 1) = 0;
+            *((s32 *)record + 2) = 0;
         }
         if (shouldFree > 0)
-            fn_80128668(object);
+            fn_80128668(record);
     }
-    return object;
+    return record;
 }
 
 /* Zeroes the three 32-bit fields of a record; used as the clear callback when
