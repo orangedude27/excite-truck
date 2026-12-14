@@ -99,7 +99,7 @@ void probeGroundSurface(void *arg0, void *point) {
     ((s32 (*)(void *, void *, s32, s32, s32))resolveGroundSurface)(arg0, &pointCopy, (s32)point, 0, 0);
 }
 /* RealName: QueryRaycastFromPoint (tentative). Copies the 3-s32/vec point from srcPoint into a temp, then forwards to resolveGroundSurface with casted srcPoint and copied first component as extra arg. */
-void queryGroundFromPoint(void *context, void *srcPoint, s32 outPos, s32 outInfo) {
+/* Ground probe: copy the point at srcPoint, then resolve the ground surface under it via resolveGroundSurface. */ void queryGroundFromPoint(void *context, void *srcPoint, s32 outPos, s32 outInfo) {
     struct { s32 a, b, c; } pointCopy;
     s32 x = *(s32 *)srcPoint;
     s32 y = *((s32 *)srcPoint + 1);
