@@ -5758,15 +5758,17 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma pop
 extern "C" void swapMeshBytes(void*);
 __declspec(section ".data") extern s32 sMeshShapeVtable;
-/* Initialize a SeqHeap object: set its vtable and, when requested, set up the embedded heap at +0x40. */
-extern "C" void* initInlineMeshShape(void* thisPtr, s32 arg1, s32 initEmbeddedHeap) {
-    ((void(*)(void*,s32,s32))initBaseShape)(thisPtr, arg1, initEmbeddedHeap);
-    *(void**)thisPtr = &sMeshShapeVtable;
-    if (initEmbeddedHeap != 0) {
-        *(void**)((u8*)thisPtr + 0x24) = (u8*)thisPtr + 0x40;
-        swapMeshBytes((u8*)thisPtr + 0x40);
+/* Construct a 'PMSH' mesh shape whose mesh header sits inline at +0x40: run the
+ * shared base-shape constructor, install sMeshShapeVtable and, when the source
+ * data is still big-endian, aim +0x24 at the inline mesh and byte-swap it. */
+extern "C" void* initInlineMeshShape(void* shape, s32 owner, s32 byteSwap) {
+    ((void(*)(void*,s32,s32))initBaseShape)(shape, owner, byteSwap);
+    *(void**)shape = &sMeshShapeVtable;
+    if (byteSwap != 0) {
+        *(void**)((u8*)shape + 0x24) = (u8*)shape + 0x40;
+        swapMeshBytes((u8*)shape + 0x40);
     }
-    return thisPtr;
+    return shape;
 }
 
 #pragma push
