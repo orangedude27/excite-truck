@@ -248,14 +248,15 @@ void copyRaceEntryKeys(void* owner, void* data) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* RealName: FormatCarPathAndCallback */
-/* Build a ".car" path from an index into a temp buffer, then pass it to a callback. */
-void formatCarPathAndCallback(void (*callback)(void *), s32 carIndex) DECOMP_DONT_INLINE {
-#define sCarPathFmt lbl_80558A14 /* "%s.car" */
+/* Build a "<carName>.car" resource path in a stack buffer, then pass it to
+ * the resource callback (queueResourceSetTocLoad on load, releaseResourceSet
+ * on release).  `carName` is a string pointer the callers pass as s32. */
+void formatCarPathAndCallback(void (*resourceCallback)(void *), s32 carName) DECOMP_DONT_INLINE {
+#define CAR_PATH_FMT lbl_80558A14 /* "%s.car" */
     char pathBuffer[0x20];
-    ((void (*)(void *, s32, void *, s32, ...))boundedSprintf)(pathBuffer, 0x20, &sCarPathFmt, carIndex);
-    callback(pathBuffer);
-#undef sCarPathFmt
+    ((void (*)(void *, s32, void *, s32, ...))boundedSprintf)(pathBuffer, 0x20, &CAR_PATH_FMT, carName);
+    resourceCallback(pathBuffer);
+#undef CAR_PATH_FMT
 }
 #pragma pop
 extern void *getQuietValueFile(const char *);
