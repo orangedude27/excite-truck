@@ -65,11 +65,13 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
 
 #pragma dont_inline
 int anyRacerRacing(void) {
-    /* Check all players/entries: select each by index and return 1 if any passes isArenaSlotAvailable. */
+    /* Report whether any racer currently in the race would accept an arena slot:
+       walk the racer list, select each racer's car and ask isArenaSlotAvailable
+       about that car (the file declares the callee as taking no argument, so the
+       index has to be passed through a cast). */
     int index = 0;
     while (index < GetRacerCount()) {
-        GetPlayerCarIndex(index);
-        if (isArenaSlotAvailable() != 0) return 1;
+        if (((int (*)(int))isArenaSlotAvailable)(GetPlayerCarIndex(index)) != 0) return 1;
         ++index;
     }
     return 0;
