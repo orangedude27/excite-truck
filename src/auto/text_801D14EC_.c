@@ -432,7 +432,7 @@ void fn_801D1C00(void *unused, int carIndex) {
 
 /* Allocates and initializes an array of 0x9C-byte car elements using global count (activeCarCount),
  * storing the initialized array pointer in gCarStateRecords. Allocation tag string: "carelem". */
-void fn_801D1C10(void) {
+void allocateCarElemArray(void) {
 #define gCarElemCount activeCarCount
 #define gCarElemArray gCarStateRecords
 #define sCarelemTag lbl_8055ABD8
