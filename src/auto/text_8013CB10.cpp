@@ -563,7 +563,7 @@ extern "C" f32 getCurrentGameTime(void) {
 }
 
 /* Return 1 if the object's virtual name equals the given name, 0 otherwise. */
-extern "C" s32 elementHasName(const char *name, TObj10 *obj) {
+/* Return 1 if obj's virtual name (vtable slot 0x8) equals name, else 0. */ extern "C" s32 elementHasName(const char *name, TObj10 *obj) {
     return strcmp((const char *)obj->v10(), name) == 0;
 }
 
