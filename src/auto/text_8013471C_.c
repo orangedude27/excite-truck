@@ -23,7 +23,7 @@ extern void *getCurrentModeObject(void);
       /* getAiDriver takes bits arg; see definition */
   extern void *allocNullDriver(void);
   extern void *fn_801350C0(void);
-  extern void *fn_801A520C(void *, void *);
+  extern void *constructLocalCar(void *, void *);
   extern void *getArenaMaster(void);
   extern void *constructAIDriver(void *);
   extern void Abend_Log(const char *, ...);
@@ -630,7 +630,7 @@ s32 fn_80134F40(void) {
         register u32 id = 0x2844;
         car = operatorNew(id, name);
     }
-    if (car != 0) car = fn_801A520C(car, driver);
+    if (car != 0) car = constructLocalCar(car, driver);
     return car;
 }
 #pragma scheduling invalid_target

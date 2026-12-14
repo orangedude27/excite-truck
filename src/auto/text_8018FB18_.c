@@ -114,7 +114,7 @@ extern "C" void *createHybrid(void *, s32, s32);
 extern "C" void *allocAIDriver(void);
 extern "C" void *getAiDriver(int);
 extern "C" void *fn_80135078(void);
-extern "C" void *fn_801A520C(void *, void *);
+extern "C" void *constructLocalCar(void *, void *);
 extern "C" char lbl_80332E70[];
 extern "C" char lbl_80332E80[];
 extern "C" char lbl_8055A470[7];
@@ -126,7 +126,7 @@ extern "C" char lbl_8055A470[7];
  * otherwise a park driver ("ParkDriver", fn_80135078).
  * Then, in order: the player's input driver ("PlayerDriver", fn_801912B4), the
  * "Hybrid" that ties the driver to that input driver (createHybrid) and finally the
- * car itself ("LocalCar (player)", fn_801A520C) built on top of the hybrid.
+ * car itself ("LocalCar (player)", constructLocalCar) built on top of the hybrid.
  * Also latches bit 8 of the mode word into lbl_8055E522, which the 0x180304 mode
  * always clears. */
 extern "C" void createLocalPlayerCar(void) {
@@ -211,7 +211,7 @@ extern "C" void createLocalPlayerCar(void) {
     if (hybrid != 0) hybrid = createHybrid(hybrid, (s32)driver, (s32)session);
     {
         void *car = operatorNew(0x2844, lbl_80332E80);
-        if (car != 0) fn_801A520C(car, hybrid);
+        if (car != 0) constructLocalCar(car, hybrid);
     }
 }
 #pragma cplusplus reset

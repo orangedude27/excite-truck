@@ -35,7 +35,7 @@ extern float PSVECDotProduct(float *, float *);
 #pragma scheduling invalid_target
 /* Constructor for the object whose vtable is lbl_80333C48: run the base constructor,
  * bind the subobject at +0x270C, then install the derived vtable and return self. */
-void *fn_801A520C(void *self, void *subobject) {
+void *constructLocalCar(void *self, void *subobject) {
     constructCarBase();
     *(void **)((char *)self + 0x270C) = subobject;
     *(void **)self = lbl_80333C48;
