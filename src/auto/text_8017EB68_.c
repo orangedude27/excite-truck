@@ -2080,7 +2080,7 @@ int isBrakingActive(void *object) {
 }
 
 /* RealName: IsSubobjectActiveAt8C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x8C is active per isSupportedBindingType, else 0. */
-int fn_80181800(void *object) {
+int isThrottleActive(void *object) {
     int isActive = 0;
 
     if (*(unsigned char *)((char *)object + 0x340) != 0 || isSupportedBindingType((char *)object + 0x8C) != 0) {
