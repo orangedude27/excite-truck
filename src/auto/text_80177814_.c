@@ -1705,14 +1705,8 @@ long fn_801796EC(long eventType, long payload, long size) {
 }
 
 float getScaledFrameCountdown(void) {
-    /* Return the global object's counter value scaled to a time-like float. */
-#define sGlobalObject sFrameStepTimer
-#define sCounterToTimeScale animLerpScale
-
-    return sCounterToTimeScale * (float)getCountdownWholeUnits((long *)sGlobalObject);
-
-#undef sGlobalObject
-#undef sCounterToTimeScale
+    /* Return the frame-step-timer's countdown in whole units, scaled by animLerpScale. */
+    return animLerpScale * (float)getCountdownWholeUnits((long *)sFrameStepTimer);
 }
 
 #pragma dont_inline off
