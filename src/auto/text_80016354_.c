@@ -424,7 +424,7 @@ void setIdentSlotName(const char *source, int entryIndex) {
  * vehicle `entry` in slot group `slot` (0..3).  A vehicle that borrows another
  * one's data (+0xA0 flag bit 2) answers with the record of the vehicle whose
  * number is at +8. */
-void *getVehicleSlotRecord(void *arg0, int slot) {
+void *getVehicleSlotRecord(void *vehicleEntry, int slot) {
     /* A vehicle as the driver tables keep it (0xA8 bytes, built by
      * registerDriverFromNode); only the fields this look-up reads are named. */
     struct VehicleInfo {
@@ -447,7 +447,7 @@ void *getVehicleSlotRecord(void *arg0, int slot) {
     struct VehicleInfo *entry;
     struct VehicleSlot *record;
 
-    entry = (struct VehicleInfo *)arg0;
+    entry = (struct VehicleInfo *)vehicleEntry;
     if (entry->flags & VEHICLE_BORROWS) {
         entry = (struct VehicleInfo *)FindVehicleByNumber(entry->borrowNumber);
     }
