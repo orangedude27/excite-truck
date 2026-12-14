@@ -417,10 +417,10 @@ extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, voi
     return slotIndex;
 }
 
-extern "C" void retireEffectSlot(void *owner, int index) {
+/* Retires a 0x2C-byte pool slot: resets its gEffectDraw entry and clears the slot's in-use flag at +0x28. */ extern "C" void retireEffectSlot(void *slotPool, int slotIndex) {
     /* Clear the given indexed slot entry and reset its associated record in the shared state. */
-    initEffectEntry(gEffectDraw, index);
-    *(char *)((char *)owner + index * 0x2c + 0x28) = 0;
+    initEffectEntry(gEffectDraw, slotIndex);
+    *(char *)((char *)slotPool + slotIndex * 0x2c + 0x28) = 0;
 }
 
 #pragma pop
