@@ -1650,7 +1650,7 @@ extern "C" void fn_801FF118(void) {
 
 extern "C" const char lbl_8033B700[];
 #pragma scheduling invalid_target
-extern "C" void *fn_801FF11C(void *object, int shouldDelete) {
+extern "C" void *deleteHermiteDroneTMH(void *object, int shouldDelete) {
     /* Scalar deleting destructor: reset the vtable; if requested, free the object. */
     if (object != 0) {
         *(void * volatile *)object = (void *)&lbl_8033B700[0];
