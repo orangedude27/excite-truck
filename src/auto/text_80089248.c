@@ -2893,7 +2893,6 @@ typedef struct {
 } GapTraceStrings;
 extern void gap_connect_cfm(), gap_config_ind(u16, void *), gap_config_cfm(u32, u16 *), gap_disconnect_ind(u16, BOOLEAN), gap_data_ind(u16, void *), gap_congestion_ind(u16, u16);
 void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
-extern void fn_800826D4(void);
 
 
 extern u8 lbl_80559078[],lbl_80317310[],lbl_80317354[];
