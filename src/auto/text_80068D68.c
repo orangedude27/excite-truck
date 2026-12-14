@@ -1237,12 +1237,12 @@ void WPADDbgPrint(const char *fmt, ...) {
 }
 
 extern char lbl_803131A4[];
-/* Logs and dispatches an application memory allocation through the WUD callback table. */
+/* src/revolution/WUD/WUD.c's App_MEMalloc() (this unit's copy): log the
+   allocation, then hand the size to the WUD control block's allocFunc callback
+   (offset 0x674 in this build's _wcb) and return its block. */
 s32 fn_80068DB8(void *size) {
-#define sAppMemAllocLog lbl_803131A4
-    DBPrintf_8006CFA8(sAppMemAllocLog);
+    DBPrintf_8006CFA8(lbl_803131A4 /* "App_MEMalloc\n" */);
     return (*(s32 (**)(void *))(wudCB + 0x674))(size);
-#undef sAppMemAllocLog
 }
 
 extern char lbl_803131B4[];
