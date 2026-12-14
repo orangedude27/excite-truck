@@ -2468,9 +2468,10 @@ void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
     *outf = r.fbc;
 }
 
-/* Sets field 0x14 on the indexed object (0x228 stride) and updates its state via fn_802735F4. */
+/* Request a camera mode: record the wanted mode on the indexed camera,
+ * then apply the state through the region-gate helper. */
 void requestCameraMode(int value, int objectIndex, int state) {
-    *(int *)((char *)((void *(*)(int))getCameraRecord)(objectIndex) + 0x14) = value;
+    ((Camera *)getCameraRecord(objectIndex))->wantedMode = value;
     fn_802735F4(objectIndex, state);
 }
 
