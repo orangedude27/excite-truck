@@ -17,7 +17,6 @@ extern char phobListStrings[];
 extern void Abend_Panic(const char *, ...);
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Pop a node from the global free list (freePhobListHead), or log "PhobList: out of nodes" and return NULL. */
 /* Pop one node from the PhobList free list, panicking when empty. */ void *popFromPhobList(void) {
 #define sFreeNodeHead freePhobListHead
 #define sOutOfNodesMsg phobListStrings
