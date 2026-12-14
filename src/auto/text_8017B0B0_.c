@@ -1164,7 +1164,7 @@ extern void fn_8017A804();
    size: fn_8017A804 stores the rotation as three s16 angles at record+0x00 and
    the object position (self+0x60) at +0x08, and the object's current position
    (self+0x118, the vector fn_8017D160 interpolates) goes in at +0x14. */
-int fn_8017D274(void *self, void *record) {
+int writeTransformKeyRecord(void *self, void *record) {
     fn_8017A804(self, record);
     *(float *)((char *)record + 0x14) = *(float *)((char *)self + 0x118);
     *(float *)((char *)record + 0x18) = *(float *)((char *)self + 0x11C);
@@ -1214,7 +1214,7 @@ void fn_8017D358(void) {
 }
 
 /* Vtable accessor: returns the fixed 0x20-byte size of the transform key record
- * written by the sibling fn_8017D160/fn_8017D274 record writers. */
+ * written by the sibling fn_8017D160/writeTransformKeyRecord record writers. */
 int fn_8017D35C(void) {
     return 0x20;
 }

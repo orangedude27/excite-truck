@@ -3466,7 +3466,7 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
     }
     fn_801E9DD0((char *)arg0 + 0x6C, spC, sp8);
 }
-extern void fn_8017D274(void);
+extern void writeTransformKeyRecord(void);
 extern int samplePathNodeValue(int);
 extern float lbl_80561F54, lbl_80561F58, lbl_80561F5C, lbl_80561F60;
 extern float lbl_80561F64, lbl_80561F68, lbl_80561F6C;
@@ -3518,7 +3518,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   unsigned char *var_r4;
   void *obj;
   void *ret;
-  fn_8017D274();
+  writeTransformKeyRecord();
   var_f2 = lbl_80561CD0;
   temp_f0 = ((*((float *) (((char *) arg0) + 0x25D0))) - lbl_80561F58) / lbl_80561F5C;
   var_f2 = (var_f2 < temp_f0) ? (var_f2) : (temp_f0);

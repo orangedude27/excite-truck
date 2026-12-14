@@ -25,7 +25,7 @@ extern f32 lbl_80562598;
 extern f32 lbl_80562588;
 extern void resetObjectFully(void);
 extern void updateNodeTransform(void *, f32);
-extern s32 fn_8017D274(u8 *);
+extern s32 writeTransformKeyRecord(u8 *);
 extern f32 lbl_8056257C, lbl_80562580, lbl_80562584;
 extern char lbl_803359F0[], sSphrShapeVtable[];
 extern void *operatorNew(s32, char *);
@@ -283,7 +283,7 @@ void updateEffectActivation(void *effect) {
     *(s32 *)((u8 *)effect + 0x24) = slot;
 }
 
-extern s32 fn_8017D274(u8 *);
+extern s32 writeTransformKeyRecord(u8 *);
 extern void resetObjectFully(void);
 extern void updateNodeTransform(void *, f32);
 extern f32 lbl_80562598;
@@ -513,11 +513,11 @@ s32 fn_801B0588(void *self, u8 *flag) {
     return 1;
 }
 
-/* Serialize the optional extra payload: write the presence flag at +0x1F8 and, if set, append fn_8017D274's data. Returns bytes written. */
+/* Serialize the optional extra payload: write the presence flag at +0x1F8 and, if set, append writeTransformKeyRecord's data. Returns bytes written. */
 s32 fn_801B05A0(void *object, u8 *outBuffer) {
     *outBuffer = *(u8 *)((u8 *)object + 0x1F8);
     if (*(u8 *)((u8 *)object + 0x1F8) != 0)
-        return (s32)(((u8 *(*)(void *, u8 *))fn_8017D274)(object, outBuffer + 1) + 1);
+        return (s32)(((u8 *(*)(void *, u8 *))writeTransformKeyRecord)(object, outBuffer + 1) + 1);
     return 1;
 }
 
