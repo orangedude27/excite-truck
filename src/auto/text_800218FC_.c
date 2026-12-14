@@ -11,11 +11,9 @@ extern void fn_8002F53C(void *array, void (*ctor)(void), int, int stride, int co
 
 /* This module's static-destructor record, in .sbss. */
 extern int lbl_8055D620;
-#define sStaticDtorRecord lbl_8055D620
 
 /* Default token value for the tips-camera subsystem. */
 extern int lbl_8055D628;
-#define sDefaultToken lbl_8055D628
 
 /* No-op default constructor for each camera slot. */
 extern void fn_80021948(void);
@@ -23,17 +21,17 @@ extern void fn_80021948(void);
 
 /* Tips-camera sequence: up to eight 0x70-byte entries. */
 extern char lbl_8035B758[];
-#define sTipsCameras lbl_8035B758
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 /* Initialize the tips-camera subsystem: register its destructor record, set the
    default token, and default-construct the eight camera slots. */
 void initTipsCameras(void) {
-    registerStaticDtor(&sStaticDtorRecord);
-    sDefaultToken = 0x7F000000;
-    constructArray(sTipsCameras, defaultTipsCameraCtor, 0, 0x70, 8);
+    registerStaticDtor(&lbl_8055D620);
+    lbl_8055D628 = 0x7F000000;
+    constructArray(lbl_8035B758, defaultTipsCameraCtor, 0, 0x70, 8);
 }
-#pragma scheduling on
+#pragma pop
 
 #pragma force_active on
 __declspec(section ".ctors") void (* const _ctor_fn_800218FC_0)(void) = initTipsCameras;
