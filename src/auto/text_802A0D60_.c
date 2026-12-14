@@ -356,7 +356,7 @@ void fn_802A1290(void) {
     }
 }
 
-void fn_802A14F8(void) {
+void releaseDecalDisplay(void) {
     /* Release the active decal/texture and drawlist resources, then clean up related state. */
     if (sDecalTextureId != -2) {
         releaseTextureRef(sDecalTextureId);
