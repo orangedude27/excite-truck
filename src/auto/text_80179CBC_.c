@@ -9,7 +9,7 @@ extern int sFrameStepTimer[7];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize the global state node and reset the associated object fields. */
-void fn_80179CBC(void) {
+void initFrameStepTimerState(void) {
 #define sStateNode lbl_8055E408
 #define sStateMagic lbl_8055E410
 #define sTrackedObject sFrameStepTimer
@@ -36,4 +36,4 @@ void fn_80179CBC(void) {
 #pragma pop
 
 #include "types.h"
-DECL_SECTION(".ctors") funcptr_t D_802ED204 = fn_80179CBC;
+DECL_SECTION(".ctors") funcptr_t D_802ED204 = initFrameStepTimerState;
