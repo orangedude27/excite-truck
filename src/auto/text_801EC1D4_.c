@@ -599,7 +599,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
                 updateVehicleModel(vehicle);
-                if (vehicleGroup != 0) fn_802AB994();
+                if (vehicleGroup != 0) endWaveDraw();
             }
         }
     }
@@ -612,7 +612,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
                 drawVehicleParts(vehicle);
-                if (vehicleGroup != 0) fn_802AB994();
+                if (vehicleGroup != 0) endWaveDraw();
             }
         }
     }
@@ -625,7 +625,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             if (vehicleGroup != (unsigned)pass) {
                 if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
                 drawVehicleWheels(vehicle);
-                if (vehicleGroup != 0) fn_802AB994();
+                if (vehicleGroup != 0) endWaveDraw();
             }
         }
     }
@@ -634,7 +634,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     if (vehicleGroup != (unsigned)pass) {
         if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)playerVehicle + 0x40));
         drawPlayerVehicle(playerVehicle);
-        if (vehicleGroup != 0) fn_802AB994();
+        if (vehicleGroup != 0) endWaveDraw();
     }
     ((float (*)(float))setGlobalDrawScalar)(sSavedRenderState[2]);
     setLightAmbientColor(savedAmbientColor);
