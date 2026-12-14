@@ -356,8 +356,10 @@ void fn_802A1290(void) {
     }
 }
 
+/* Teardown counterpart of the decal display setup (fn_802A1290): release the
+ * decal texture reference, delete the decal DrawListWrapper, and destroy the
+ * zone-lite display. */
 void releaseDecalDisplay(void) {
-    /* Release the active decal/texture and drawlist resources, then clean up related state. */
     if (sDecalTextureId != -2) {
         releaseTextureRef(sDecalTextureId);
         sDecalTextureId = -2;
