@@ -48,7 +48,7 @@ extern float gConstFloatOne;
 extern float gByteMax;
 extern float gConstFloatHalf;
 extern int gFrameCount;
-extern int lbl_8055E524;
+extern int gReplayFrameCount;
 extern f32 sCurrentGameTime;
 extern f32 gSteeringMin;
 extern f32 lbl_80562088;
@@ -243,7 +243,7 @@ void allocReplayBuffers(void) {
 int isFrameLimitReached(void) {
     /* Return 1 if the next frame/index would reach/exceed the limit, or if fn_801B89E0 is true. */
     int result = 0;
-    if (gFrameCount + 1 >= lbl_8055E524 || fn_801B89E0() != 0) result = 1;
+    if (gFrameCount + 1 >= gReplayFrameCount || fn_801B89E0() != 0) result = 1;
     return result;
 }
 
@@ -417,7 +417,7 @@ extern "C" void createReplayDriver(void *self, void *car, void *options) {
         *(s32 *)((u8 *)replDi + 8) = replayPkt;
         *(void **)((u8 *)replDi + 4) = getOrCreateDriverInterface(mode);
         *(s32 *)((u8 *)replDi + 0xC) = 0;
-        lbl_8055E524 = 0;
+        gReplayFrameCount = 0;
         if (isReplayModeActive() != 0) {
             driver = *(DriverInterface **)((u8 *)replDi + 4);
             *(u8 *)((u8 *)replDi + 0x11) = driver->get5c();
@@ -784,7 +784,7 @@ extern "C" void fn_80190388(void *arg0)
         if (idx >= driver->count) {
             int nw = idx + 1;
             driver->count = nw;
-            lbl_8055E524 = nw;
+            gReplayFrameCount = nw;
         }
         ((StatusRecord *)fn_80190E00(driver))->value =
             ((unsigned short (*)(float, float, float))quantizeToHalfwordLevel)(
@@ -1201,7 +1201,7 @@ extern "C" void fn_80190E70(void *owner) {
     subObject = *(void **)((s8 *)hybrid + 4);
     if (isReplayModeActive() != 0) {
         *(s32 *)((s8 *)subObject + 0xC) = zero;
-        lbl_8055E524 = zero;
+        gReplayFrameCount = zero;
     }
     *(s32 *)((s8 *)subObject + 8) = *(s32 *)((s8 *)subObject + 0x18);
     (*(VTable **)((s8 *)hybrid + 8))->f10();
