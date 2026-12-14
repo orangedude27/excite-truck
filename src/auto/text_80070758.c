@@ -434,7 +434,7 @@ extern void rfc_port_sm_disc_wait_ua(void *, s32, void *);
 extern void GAP_Init(void);
 extern void bta_sys_init(void);
 extern void fn_80071510(void *, s32, u8);
-#define initBtaProtocolTimer fn_80071510
+
 extern u8 *lbl_80559018;
 extern u8 lbl_803C0D18[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
