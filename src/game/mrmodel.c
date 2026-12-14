@@ -30,7 +30,7 @@ struct Entry16 {
     char data[16];
 };
 extern int gModelInstances[];
-extern int lbl_804C13A8[];
+extern int gModelDisplayEntryPool[];
 extern int gModelNameOverrideTable[];
 extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
@@ -183,7 +183,7 @@ unsigned char fn_802C54CC(unsigned int value) { return (unsigned char)(value >> 
 #pragma use_lmw_stmw off
 void mrModelSortDisplayEntries(void) {
     extern int lbl_804C1390[];
-    extern int lbl_804C13A8[];
+    extern int gModelDisplayEntryPool[];
     extern s8 gModelDisplayDirty;
     extern void qsort(void *, unsigned int, unsigned int, int (*)(void *, void *));
     int level;
@@ -199,9 +199,9 @@ void mrModelSortDisplayEntries(void) {
         return;
     lbl_804C1390[0] = 0;
     for (sourceIndex = 0, sourceOffset = 0;
-         sourceIndex < *(volatile int *)lbl_804C13A8;
+         sourceIndex < *(volatile int *)gModelDisplayEntryPool;
          sourceOffset += 0x10, sourceIndex++) {
-        void *entry = (char *)(void *)(unsigned long)*(volatile int *)((char *)lbl_804C13A8 + 8) + sourceOffset;
+        void *entry = (char *)(void *)(unsigned long)*(volatile int *)((char *)gModelDisplayEntryPool + 8) + sourceOffset;
         if (*(unsigned short *)((char *)entry + 4) != 0) {
             void **slot;
             if (lbl_804C1390[0] < lbl_804C1390[1]) {
@@ -451,7 +451,7 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
     };
     struct Entry *entry;
     register s32 savedArg0 = arg0;
-    s32 count = lbl_804C13A8[0];
+    s32 count = gModelDisplayEntryPool[0];
     struct Entry *match = 0;
     struct Entry *freeEntry = 0;
     int one = 1;
@@ -460,7 +460,7 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
     s32 next;
     s32 i;
 
-    entry = (struct Entry *)(unsigned long)lbl_804C13A8[2];
+    entry = (struct Entry *)(unsigned long)gModelDisplayEntryPool[2];
     for (i = count; i > 0; i--, entry++) {
         if (entry->refs != 0) {
             if (entry->key1 == arg1 && entry->key2 == arg2 && entry->key0 == arg0) {
@@ -474,10 +474,10 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
 
     if (match == 0) {
         if (freeEntry == 0) {
-            if (count < lbl_804C13A8[1]) {
-                next = *(volatile int *)&lbl_804C13A8[0];
-                base = *(struct Entry * volatile *)&lbl_804C13A8[2];
-                lbl_804C13A8[0] = next + 1;
+            if (count < gModelDisplayEntryPool[1]) {
+                next = *(volatile int *)&gModelDisplayEntryPool[0];
+                base = *(struct Entry * volatile *)&gModelDisplayEntryPool[2];
+                gModelDisplayEntryPool[0] = next + 1;
                 freeEntry = base + next;
             } else {
                 freeEntry = 0;
@@ -498,7 +498,7 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
     match->refs++;
     return match;
 }
-/* One model display-node entry from the pool at lbl_804C13A8: key0 is the
+/* One model display-node entry from the pool at gModelDisplayEntryPool: key0 is the
  * texture slot whose reference the node holds, refs counts its users and key2
  * is the detail level; the level-sorted display lists are rebuilt when refs
  * drops to zero. */
@@ -650,8 +650,8 @@ s32 fn_802C5E7C(void *resource) {
 }
 void *MRModel_FindDisplayNode(int textureSlotId) {
     /* Find the active model display node (refs != 0) whose texture-slot key0 matches textureSlotId; return the node or NULL. */
-    int count = lbl_804C13A8[0];
-    struct ModelDisplayNode *node = (struct ModelDisplayNode *)(unsigned long)lbl_804C13A8[2];
+    int count = gModelDisplayEntryPool[0];
+    struct ModelDisplayNode *node = (struct ModelDisplayNode *)(unsigned long)gModelDisplayEntryPool[2];
     int i;
     for (i = 0; i < count; i++, node++) {
         if (node->refs != 0 && node->key0 == textureSlotId) {
