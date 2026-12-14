@@ -2001,16 +2001,16 @@ extern "C" void fn_8013F498(void *arg0, void *arg1, f32 farg0_in) {
         }
     };
     f32 farg0 = farg0_in;
-    f32 var_f3 = lbl_805614AC;
-    f32 temp_f0 = (farg0 - kZeroScalar) / var_f3;
+    f32 z0 = 0.0f;
+    f32 var_f3 = 1.0f;
+    f32 temp_f0 = (farg0 - z0) / var_f3;
     var_f3 = var_f3 < temp_f0 ? var_f3 : temp_f0;
     var_f3 = var_f3 > kZeroScalar ? var_f3 : kZeroScalar;
-    farg0 = farg0 * farg0;
-    f32 var_f4 = lbl_805614AC;
     f32 temp_f6 = lbl_80561544 + var_f3 * lbl_805614F8;
     f32 temp_f7;
     f32 temp_f8 = temp_f6 * lbl_80561518;
-    f32 temp_f0_2 = (farg0 - kZeroScalar) / var_f4;
+    f32 var_f4 = lbl_805614AC;
+    f32 temp_f0_2 = (farg0 * farg0 - kZeroScalar) / var_f4;
     var_f4 = var_f4 < temp_f0_2 ? var_f4 : temp_f0_2;
     var_f4 = var_f4 > kZeroScalar ? var_f4 : kZeroScalar;
     temp_f7 = kZeroScalar + var_f4 * lbl_80561548;
