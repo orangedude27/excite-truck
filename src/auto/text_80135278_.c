@@ -175,7 +175,7 @@ void fn_80135390(Unk_80135278 *follower) {
 #pragma scheduling invalid_target
 /* InitPathFollower: start the follower at startNode with fraction 0, resolve the
  * initial sample through the point/hint, then sample the follower once. */
-void initPathFollower(Unk_80135278 *follower, s32 point, s32 hint, s32 startNode) {
+/* Start the path follower at startNode with fraction 0, resolve the initial sample, then sample the follower once. */ void initPathFollower(Unk_80135278 *follower, s32 point, s32 hint, s32 startNode) {
     float fraction = 0.0f;
     follower->unk_4 = startNode;
     follower->unk_8 = fraction;
