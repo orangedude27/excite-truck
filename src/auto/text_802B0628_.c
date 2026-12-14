@@ -31,7 +31,7 @@ extern void *gBlockPoolManager;
 void destroyBlockPoolManager(void **arg0);
 void releaseBufferPointer(void *);
 void freeArrayWithCallback(int, void (*)(void));
-void *fn_802B0808(void *, int);
+void *resetAndFreeBlockObject(void *, int);
 void fn_80128668(void *);
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
@@ -124,7 +124,7 @@ void fn_802B0710(void)
   obj = operatorNew(0x14, lbl_8034A0A8);
   if (obj != 0)
   {
-    fields = (int *) constructNewArray(operatorNewArray(0x550, &lbl_8055CD88), fn_802B0860, fn_802B0808, 0x10, n);
+    fields = (int *) constructNewArray(operatorNewArray(0x550, &lbl_8055CD88), fn_802B0860, resetAndFreeBlockObject, 0x10, n);
     ((int **) obj)[1] = fields;
     ((int *) obj)[3] = n;
     ((int *) obj)[2] = 0;
@@ -150,7 +150,7 @@ void fn_802B0710(void)
 }
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
-void *fn_802B0808(void *object, int shouldDelete) {
+void *resetAndFreeBlockObject(void *object, int shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             ((int *)object)[0] = 0;
@@ -163,7 +163,7 @@ void *fn_802B0808(void *object, int shouldDelete) {
 }
 
 /* Zero the three 32-bit fields of a record; used as the element initializer
- * callback passed to constructNewArray (paired with the fn_802B0808 destructor). */
+ * callback passed to constructNewArray (paired with the resetAndFreeBlockObject destructor). */
 void fn_802B0860(void *record) {
     ((int *)record)[0] = 0;
     ((int *)record)[2] = 0;
@@ -180,14 +180,14 @@ void fn_802B0874(void) {
 /* Destroy the block-pool manager singleton: release its block buffer and entry array, clear its bookkeeping fields, free it and null the caller's pointer. */ void destroyBlockPoolManager(void **managerPtr) {
     /* Destructor for the pool-manager singleton (gBlockPoolManager): free its data buffer
      * (field[0], via releaseBufferPointer), run __vec_delete over the entry array (field[4])
-     * using element destructor fn_802B0808, clear the bookkeeping fields [1..3],
+     * using element destructor resetAndFreeBlockObject, clear the bookkeeping fields [1..3],
      * delete the object itself (__delete), and null the caller's pointer. */
     void *pool = *managerPtr;
     if (pool != 0) {
         if (pool != 0) {
             releaseBufferPointer(pool);
             if ((char *)pool + 4 != 0) {
-                freeArrayWithCallback(((int *)pool)[4], (void (*)(void))fn_802B0808);
+                freeArrayWithCallback(((int *)pool)[4], (void (*)(void))resetAndFreeBlockObject);
                 if ((char *)pool + 4 != 0) {
                     ((int *)pool)[1] = 0;
                     ((int *)pool)[2] = 0;
@@ -344,10 +344,10 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
         virtual VObj *v21(char *);
     };
     char *sbase = lbl_8034A078;
-    if (((int *)&gMaterialEntryList)[1] + 1 <= ((int *)&gMaterialEntryList)[2]) {
+    if (gMaterialEntryList.count + 1 <= gMaterialEntryList.capacity) {
         char *obj = (char *)operatorNew(0xA40, sbase + 0x5C);
         if (obj != 0) {
-            int idx;
+            unsigned int idx;
             char buf[0x10];
             *(char **)(obj + 0xC) = obj + 0x18;
             *(int *)(obj + 0x14) = 6;
@@ -392,8 +392,8 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
                     {
                         int t = 1;
                         char tbuf[0x10];
-                        float *pa = &arrA[1];
                         float *pb = &arrB[1];
+                        float *pa = &arrA[1];
                         while (1) {
                             boundedSprintf(tbuf, 0x10, lbl_8055CD90, t);
                             if (gr->v01(tbuf) == 0) {
@@ -401,12 +401,9 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
                             }
                             {
                                 void *tex = gr->v03(tbuf);
-                                int n = *(int *)(row + 8);
-                                char *base = *(char **)(row + 4);
-                                char *item = base + n * 0x10;
+                                char *item = *(char **)(row + 4) + ((*(int *)(row + 8))++ * 0x10);
                                 int v;
                                 float fb;
-                                *(int *)(row + 8) = n + 1;
                                 fb = *(pb - 1);
                                 *(float *)(item + 4) = *(pa - 1);
                                 *(float *)(item + 8) = fb;
@@ -450,8 +447,8 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
             }
         }
         {
-            void **list = *(void ***)&gMaterialEntryList;
-            int c = ((int *)&gMaterialEntryList)[1]++;
+            void **list = gMaterialEntryList.items;
+            int c = gMaterialEntryList.count++;
             list[c] = obj;
         }
     }
