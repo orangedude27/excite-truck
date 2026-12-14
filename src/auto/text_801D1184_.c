@@ -120,13 +120,13 @@ void fn_801D13A0(void) {
 }
 /* Iterates over the array at carEntryArray (0x34 bytes per element, count activeCarCount)
  * and calls zeroCarEntryValue to reset each element's first float. */
-void resetCarEntries(void) {
-    int offset = 0;
-    int i = 0;
-    while (i < activeCarCount) {
-        ((void (*)(float *, int))zeroCarEntryValue)((float *)(carEntryArray + offset), i);
-        offset += 0x34;
-        i++;
+/* Zero the first float of every per-car entry in carEntryArray (activeCarCount entries). */ void resetCarEntries(void) {
+    int entryOffset = 0;
+    int index = 0;
+    while (index < activeCarCount) {
+        ((void (*)(float *, int))zeroCarEntryValue)((float *)(carEntryArray + entryOffset), index);
+        entryOffset += 0x34;
+        index++;
     }
 }
 void fn_801D1458(void *arg0, int entryIndex) {
