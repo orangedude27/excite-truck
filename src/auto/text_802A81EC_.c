@@ -44,11 +44,11 @@ extern f32 sDefaultFrameDelta;
 s32 getRecordArrayCount(void* ptr);
 s32 getRecordArrayElement(s32 *arg0, s32 arg1);
 void updateModelGroupMovement(void);
-void fn_802A81EC(void);
+void emptyPoolEntryCtor(void);
 
 /* No-op constructor callback passed to the array-construction helper for each 0x1C-byte
    pool entry in lbl_804BD5D8 (see initPoolState); the entries need no initialization. */
-void fn_802A81EC(void) {
+void emptyPoolEntryCtor(void) {
 
 }
 
