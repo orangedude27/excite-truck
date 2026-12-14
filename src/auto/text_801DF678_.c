@@ -360,7 +360,7 @@ int fn_801DFF08(int index) { return gCarTable[index]; }
 
 /* One slip/skid instance: how far one vehicle's tyres have been sliding, and
  * the sound zone and screen effect that slip has reached.  resetSlipRecord sets one
- * up, fn_801E02B0 clears them all and updateSlipSkidEffects runs them once a frame. */
+ * up, clearAllSlipRecords clears them all and updateSlipSkidEffects runs them once a frame. */
 struct SlipRecord {
     float charge;           /* 0x00: 0.15..1.0, how strong the effect is */
     float timer;            /* 0x04: when it was raised; < 0 while waiting */
@@ -565,7 +565,7 @@ void fn_801E02AC(void) {
 
 }
 
-void fn_801E02B0(void *manager) {
+void clearAllSlipRecords(void *manager) {
     /* Clear every vehicle's slip/skid record: zero the charge, elapsed time and
        slip, clear the two flags, put the activation timer far in the past and
        set the sound zone to -1 (none). */
