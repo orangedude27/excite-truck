@@ -792,7 +792,7 @@ extern void *ColorBackgroundCtor(void *, void *);
 extern void *constructTopTabDisplay(void *, s32, void *, s32);
 extern void *constructTabItemBox(void *, void *);
 extern void *initMovieWidget(void *, void *, s32);
-extern void *fn_8022855C(void *, void *, s32, s32);
+extern void *initSwfElement(void *, void *, s32, s32);
 extern void *constructKeyBindingWidget(void *, s32, s32, s32, s32, s32);
 extern void *fn_802230A4(void *, s32, s32, s32, s32);
 extern void *ImageWidget_construct(void *, void *, s32);
@@ -1483,7 +1483,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 0x12);
         void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         void *node = operatorNew(0x24C, strings + 0x594);
-        if (node != 0) node = (void *)fn_8022855C(node, arg1,
+        if (node != 0) node = (void *)initSwfElement(node, arg1,
             first != 0 ? *(s32 *)((char *)first + 8) : 0,
             second != 0 ? *(s32 *)((char *)second + 8) : 0);
         results[0] = node; count = 1; break;

@@ -9330,7 +9330,7 @@ extern "C" void advanceAnimationFrame(s32);
 // Advance the SWF animation this UI element owns (state handle at +0x244) to its next frame.
 extern "C" void fn_80228554(void *obj){advanceAnimationFrame(*(s32*)((u8*)obj+0x244));}
 
-extern "C" void *fn_8022855C(void *obj, void *config, s32 value244, s32 value248)
+extern "C" void *initSwfElement(void *obj, void *config, s32 value244, s32 value248)
 {
     /* Constructor/init: runs base constructUiWidgetFromLayout(obj, config) via the file's no-arg macro,
      * stores value244 at +0x244, installs vtable lbl_8033DDA4, stores value248 at +0x248. */
