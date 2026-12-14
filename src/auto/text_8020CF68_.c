@@ -251,12 +251,8 @@ extern "C" void destroyVolumeOptionsPanel(void) {
  */
 /* Opens the options-menu volume panel: snapshots the current music/effects volumes into its editing and saved slots, mutes the game (volume-dash handle to minimum, sound manager paused, voices rebuilt), resets the selection to the first slider and starts the panel transition. */ void openVolumeOptionsPanel(void) {
     /* this panel's state, laid out in .sbss (see fn_8020D178/destroyVolumeOptionsPanel) */
-#define volMenuHandle     sVolMenuHandle
-#define volMenuSelection  sVolMenuSelection
 #define volMusicSaved     lbl_8055EE84
 #define volEffectsSaved   lbl_8055EE88
-#define volMusic          sMusicVolume
-#define volEffects        sEffectsVolume
 #define volMenuActive     lbl_8055EE94
 #define volTimeVolumeDn   lbl_8055EE98
 #define volTimeVolumeUp   lbl_8055EE9C
@@ -265,25 +261,21 @@ extern "C" void destroyVolumeOptionsPanel(void) {
 
     volMenuActive = 1;
     value = getEffectiveMasterVolume(); /* mixer: the volume the effects play at */
-    volEffects = value;
+    sEffectsVolume = value;
     volEffectsSaved = value;
     value = getMusicVolumeSetting(); /* music: the volume the music plays at */
-    volMusic = value;
+    sMusicVolume = value;
     volMusicSaved = value;
     if (fn_80265D64() == 0)
         __AXDSPInitCallback_801769E0(); /* ask the sound system to rebuild */
     pauseSoundManager();                      /* sound manager: pause */
-    setSoundGroupVolume(volMenuHandle, VOLUME_MIN); /* mute through "volume-dash" */
-    volMenuSelection = 0;
+    setSoundGroupVolume(sVolMenuHandle, VOLUME_MIN); /* mute through "volume-dash" */
+    sVolMenuSelection = 0;
     volTimeVolumeUp = VOLUME_MIN;
     volTimeVolumeDn = VOLUME_MIN;
     updateUiAnimationClock(1); /* start the panel's transition (records the start time) */
-#undef volMenuHandle
-#undef volMenuSelection
 #undef volMusicSaved
 #undef volEffectsSaved
-#undef volMusic
-#undef volEffects
 #undef volMenuActive
 #undef volTimeVolumeDn
 #undef volTimeVolumeUp
