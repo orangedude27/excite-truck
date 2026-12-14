@@ -1792,10 +1792,10 @@ void applyViewBasisToRenderState(const float *transform) { fn_802DABA4(transform
     gxApplyTransformRecord(fn_802D0514(transform));
 }
 
-void fn_802C7758(void);
-#pragma dont_inline fn_802C7758
+void applyNullTransformRecord(void);
+#pragma dont_inline applyNullTransformRecord
 /* Select the default GX material/vertex state (null record handle) instead of a transform record. */
-void fn_802C7758(void) {
+void applyNullTransformRecord(void) {
     gxApplyTransformRecord(0);
 }
 
@@ -2019,7 +2019,7 @@ void beginModelBatch(void) {
 
 /* Restore the default GX material state, then release the model display entries for the given sort group; for the extra group 9 also empty the display-entry pool. */
 void fn_802C7A94(int groupId) {
-    fn_802C7758();
+    applyNullTransformRecord();
     MRModel_SubmitDisplayEntries(groupId);
     if (groupId == 9) {
         mrModelResetDisplayEntries();

@@ -95,7 +95,7 @@ extern unsigned int sSavedDrawListMatrix[];
 extern char sDrawListMatrixSaved;
 struct DlMtx34 { unsigned int w[12]; };
 extern float lbl_80564EF8, lbl_80564F00;
-extern void fn_802C7758(int);
+extern void applyNullTransformRecord(int);
 extern void fn_802C89E8(float *);
 extern void DrawList_loadMatrix(unsigned int *);
 extern void PSVECNormalize(void *, void *);
@@ -241,7 +241,7 @@ void DrawList_init(void) {
     setCameraProjection(1.0f, 100.0f, lbl_80564F08);
     lbl_8055FC70 = 0;
     gxSetFogColor(0xC9, 0xC9, 0xEB);
-    ((void (*)(void))fn_802C7758)();
+    ((void (*)(void))applyNullTransformRecord)();
     setDisplayMode(0);
     setCachedCullMode(0);
     if (fn_80133010() != 0) {
@@ -281,7 +281,7 @@ void DrawList_shutdown(void) {
 #undef RENDER_MODE_SHUTDOWN
 }
 
-extern void fn_802C7758(int);
+extern void applyNullTransformRecord(int);
 extern unsigned int sSavedDrawListMatrix[];
 extern char sDrawListMatrixSaved;
 extern void fn_802C89E8(float *);
@@ -559,12 +559,12 @@ void DrawList_setupMode2(void) {
     ((void (*)(int))DrawList_setupMode2)(handle);
 }
 #pragma dont_inline reset
-/* Reset the current GX material/vertex state to its default (fn_802C7758),
+/* Reset the current GX material/vertex state to its default (applyNullTransformRecord),
  * then run the mode-2 draw-list setup: select texture slot `texSlot` and set
  * the draw mode to 2. Like DrawList_beginMode2Draw, but resets to the default instead of
  * applying a queued draw record first. */
-/* Resets GX material/vertex state to its default (fn_802C7758), then runs mode-2 draw-list setup on texSlot. Like DrawList_beginMode2Draw, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
-    fn_802C7758(texSlot);
+/* Resets GX material/vertex state to its default (applyNullTransformRecord), then runs mode-2 draw-list setup on texSlot. Like DrawList_beginMode2Draw, but resets to the default instead of applying a queued draw record first. */ void DrawList_ResetAndBeginMode2(int texSlot) {
+    applyNullTransformRecord(texSlot);
     ((void (*)(int))DrawList_setupMode2)(texSlot);
 }
 #pragma dont_inline off
