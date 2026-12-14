@@ -8,7 +8,7 @@ extern int roleEntryTable[3];
 extern int lbl_8042FEA4[];
 extern void *destroyRoleEntryTable(void *, int);
 #pragma scheduling invalid_target
-void fn_80167784(void) {
+void initRoleEntryTable(void) {
     /* Initialize global state and register a global object destructor. */
     fn_8000D838(&lbl_8055E310);
     roleEntryTable[0] = (int)((char *)roleEntryTable + 12);
@@ -19,5 +19,5 @@ void fn_80167784(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80167784_0)(void) = fn_80167784;
+__declspec(section ".ctors") void (* const _ctor_fn_80167784_0)(void) = initRoleEntryTable;
 #pragma force_active reset
