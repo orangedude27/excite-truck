@@ -128,7 +128,7 @@ struct Obj8028D084 {
 #pragma scheduling 603
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void fn_8028D084(void *arg0, void *arg1) {
+extern "C" void initSkidHandler(void *arg0, void *arg1) {
     extern char lbl_8055C8C8[8];
     int value;
     *(int *)arg0 = RegisterTextureByName(((Obj8028D084 *)arg1)->f5(lbl_8055C8C8), 0);
@@ -146,7 +146,7 @@ extern char lbl_80348CA0[];
 extern int lbl_8055C8D0;
 extern "C" int boundedSprintf(void *, int, const void *, ...);
 extern "C" void *findParamObject(void *);
-extern void fn_8028D084(void *, void *);
+extern void initSkidHandler(void *, void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -154,7 +154,7 @@ extern void fn_8028D084(void *, void *);
 int prepareSkidSystemData(void) {
     /* Initialize the 8 terrain skid-handler slots: for each "terrain_%d", look up
        its object, fetch the "skid" sub-object through virtual get(), build a
-       0x1C-byte handler with fn_8028D084 and record its index, or store -1 when
+       0x1C-byte handler with initSkidHandler and record its index, or store -1 when
        the terrain has no skid data.  Returns nonzero if any handler was built. */
     struct TerrainObject {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -181,7 +181,7 @@ int prepareSkidSystemData(void) {
             obj = ((TerrainObject *)obj)->get(&lbl_8055C8D0 /* "skid" */);
         }
         if (obj != 0) {
-            fn_8028D084((char *)&sSkidHandlers + sSkidHandlerCount * 0x1C, obj);
+            initSkidHandler((char *)&sSkidHandlers + sSkidHandlerCount * 0x1C, obj);
             *terrainSlot = sSkidHandlerCount;
             sSkidHandlerCount++;
         } else {
