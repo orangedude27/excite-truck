@@ -311,7 +311,7 @@ static inline u8 *NextPathNode(u8 *self, u8 *item) {
     return (PathNode *)item == last ? (u8 *)PathGroupAt(self)->nodes : item + 0x24;
 }
 extern "C" f32 readFrameTime(void);
-extern "C" void fn_802981F8(void *);
+extern "C" void spawnTorchFireEffect(void *);
 extern "C" f32 *DrawList_getCurrentMatrix(void);
 extern "C" s32 GetPlayerCarIndex(s32);
 extern "C" void fn_80140D1C(void *, void *, void *);
@@ -1771,7 +1771,7 @@ extern "C" void fn_8013ED74(void *arg0) {
                 if (it[0x1E] == 0) {
                     w = 0;
                     do {
-                        fn_802981F8(it);
+                        spawnTorchFireEffect(it);
                         w++;
                         it += 0xC;
                     } while (w < 2);

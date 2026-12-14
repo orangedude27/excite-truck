@@ -338,7 +338,7 @@ extern "C" void* fn_802981EC(unsigned int transform, float scale) {
     return (void*)addRingFire(gRingFireEffects, transform, scale);
 }
 
-extern "C" void fn_802981F8(void* emitter) {
+extern "C" void spawnTorchFireEffect(void* emitter) {
     /* Spawn a torch-fire effect at emitter using the up-vector {0,1,0} as its base
      * position, then pass the same vector to the secondary effect emitter. */
     #pragma scheduling invalid_target
