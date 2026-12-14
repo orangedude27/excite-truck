@@ -2087,7 +2087,7 @@ void *fn_80007C04(void) {
 }
 
 extern int __cntlzw(unsigned int);
-void fn_80007C10(void *obj) {
+void refreshPhysicsModeFlag(void *obj) {
     /* Normalize the mode query fn_801769B8 to a 0/1 boolean (two count-leading-
      * zeros) into this overlay object's flag byte at +4, and clear byte +5. */
     s32 state = fn_801769B8();
@@ -2104,7 +2104,7 @@ s32 fn_80007C58(void) {
     return queuePlayerGameOverride(0xb, -1);
 }
 
-/* Returns the boolean flag at byte 4 of the overlay object (as set/cleared by fn_80007C10/fn_80007CD0). */
+/* Returns the boolean flag at byte 4 of the overlay object (as set/cleared by refreshPhysicsModeFlag/fn_80007CD0). */
 u8 fn_80007C64(void *obj) {
     return ((u8 *)obj)[4];
 }
