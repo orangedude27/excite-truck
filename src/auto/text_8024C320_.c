@@ -14,7 +14,8 @@ void initModuleStatics(void) {
     s32 value;
     s32 *slotPtr;
 
-    /* Initialize/reset this module's state and its parameter block. */
+    /* Register this module's static-destructor node, then reset its 5-word
+       state block (word 1 = 123) and the flag word after the node. */
     fn_8000D838(&gStaticDtorNode);
     slotPtr = lbl_804989D0 + 1;
     lbl_804989D0[0] = 0;
