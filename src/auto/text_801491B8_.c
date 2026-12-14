@@ -1119,15 +1119,15 @@ void fn_8014AE54(void *node) {
 }
 
 /* Removes a node from the doubly-linked list referenced by the iterator/unlink context. */
-void removeNodeFromList(void *context) {
+/* Unlinks the iterator's current node from its doubly-linked list, splicing it out of first/last as needed and clearing the node's prev/next links. */ void removeNodeFromList(void *iter) {
     struct Node8014AE60 { u8 pad[0x11C]; struct Node8014AE60 *prev; struct Node8014AE60 *next; };
     struct Head8014AE60 { struct Node8014AE60 *first; struct Node8014AE60 *last; };
     struct Head8014AE60 *list;
     struct Node8014AE60 *node;
     struct Node8014AE60 *nextNode;
     struct Node8014AE60 *prevNode;
-    list = *(struct Head8014AE60 **)context;
-    node = *((struct Node8014AE60 **)context + 1);
+    list = *(struct Head8014AE60 **)iter;
+    node = *((struct Node8014AE60 **)iter + 1);
     nextNode = node->next;
     if (nextNode != 0) nextNode->prev = node->prev;
     else list->first = node->prev;
