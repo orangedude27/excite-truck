@@ -569,23 +569,23 @@ void clearAllSlipRecords(void *manager) {
     /* Clear every vehicle's slip/skid record: zero the charge, elapsed time and
        slip, clear the two flags, put the activation timer far in the past and
        set the sound zone to -1 (none). */
-    float zero;
-    float longAgo;
+    float zeroValue;
+    float inactiveTimer;
     struct SlipRecord *record;
     int i;
-    longAgo = sSlipTimerInactive;
-    zero = sSlipZero;
+    inactiveTimer = sSlipTimerInactive;
+    zeroValue = sSlipZero;
     record = (struct SlipRecord *)((char *)manager + 4);
     i = 0;
     while (i < gCarCount) {
         record->active = 0;
         i++;
-        record->timer = longAgo;
-        record->elapsed = zero;
-        record->slip = zero;
+        record->timer = inactiveTimer;
+        record->elapsed = zeroValue;
+        record->slip = zeroValue;
         record->started = 0;
         record->zone = -1;
-        record->charge = zero;
+        record->charge = zeroValue;
         record++;
     }
 }
