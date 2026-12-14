@@ -166,7 +166,7 @@ float Anim_GetRelativeStartTime(void *segment, void *root, float *baseTime) {
 }
 
 /* Initialize the animation state globals (count/index/timestamps and playback flag). */
-void fn_802AC458(void) {
+void initAnimationState(void) {
     sAnimViewerCount = 0;
     sAnimViewerTimerStart = KERNEL_GetTimeMs();
     sAnimViewerTimerFrozen = 0;

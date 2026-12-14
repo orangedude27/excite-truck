@@ -206,7 +206,7 @@ void initTransientWorldSystems(s32 scene) {
     initStaticShadows(scene);
     emptyInitStub();
     emptySubsystemInit();
-    fn_802AC458();
+    initAnimationState();
 }
 
 /* Clears the transient per-world state of the effect, shadow, render and object-list
