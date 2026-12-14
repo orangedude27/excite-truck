@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern u8 *lbl_8055F834;
+extern u8 *chainLinkRecords;
 typedef struct Rec54 { u32 w[21]; } Rec54;
 typedef struct Rec48 { u32 w[18]; } Rec48;
 extern int lbl_8055CB68;
@@ -32,7 +32,7 @@ void fn_802A0940(void) {
 
 s32 fn_802A0944(void *arg0) {
     s32 index;
-    Rec54 *table = (Rec54 *)lbl_8055F834;
+    Rec54 *table = (Rec54 *)chainLinkRecords;
     if (*(s32 *)arg0 != 1)
         index = *((s32 *)arg0 + 1);
     else
@@ -52,19 +52,19 @@ extern char lbl_803498EC[];
 #pragma scheduling off
 void fn_802A09B0(void) {
     s32 i;
-    lbl_8055F834 = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
+    chainLinkRecords = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
         (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
         fn_802A0AF8, 0, 0x54, 0x40);
     for (i = 0; i < 8; i++) {
-        u8 *p = *(u8 * volatile *)&lbl_8055F834 + i * 0x2A0;
+        u8 *p = *(u8 * volatile *)&chainLinkRecords + i * 0x2A0;
         *(s32 *)(p + 8) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x5C) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0xB0) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x104) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x158) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x1AC) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x200) = 0;
-        *(s32 *)(*(u8 * volatile *)&lbl_8055F834 + i * 0x2A0 + 0x254) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x5C) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0xB0) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x104) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x158) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x1AC) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x200) = 0;
+        *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x254) = 0;
     }
     lbl_8055CB68 = RegisterTextureByName(lbl_803498EC, 0);
     Event_RegisterHandler((int)fn_802A0944, 6);
@@ -73,7 +73,7 @@ void fn_802A09B0(void) {
 void fn_802A0AF8(void) {
     /* Empty per-element initializer callback passed to constructNewArray when
        fn_802A09B0 allocates the 64-element array of 0x54-byte chain-link
-       records (lbl_8055F834).  Invoked once per element, it does nothing;
+       records (chainLinkRecords).  Invoked once per element, it does nothing;
        compiles to a bare 'blr'. */
 }
 
@@ -85,10 +85,10 @@ void shutdownChainLinkFence(void) {
     EventUnInstallHandler(fn_802A0944);
     releaseTextureRef(lbl_8055CB68);
     {
-        int tableAddress = (int)lbl_8055F834;
+        int tableAddress = (int)chainLinkRecords;
         lbl_8055CB68 = -2; /* RegisterTextureByName's "no texture" handle value */
         if (tableAddress != 0) freeNewArrayBlock(tableAddress - 0x10);
-        lbl_8055F834 = 0;
+        chainLinkRecords = 0;
     }
 }
 
@@ -159,7 +159,7 @@ void fn_802A0B54(void) {
     base = lbl_805646D4;
     offset = 0;
     do {
-        record = lbl_8055F834 + offset;
+        record = chainLinkRecords + offset;
         count = *(int *)(record + 8);
         
         if (count > 1) {
