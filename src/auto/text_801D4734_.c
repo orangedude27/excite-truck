@@ -143,7 +143,7 @@ extern void fn_801D5A1C(int);
 extern int fn_801D59C8(int, int);
 extern char ActionSequenceVtable[];
 extern float getRegisteredSequenceResetTime();
-extern unsigned char fn_801D592C();
+extern unsigned char getSequenceTriggerResets();
 extern void *lookupActionSequence();
 #pragma push
 #pragma use_lmw_stmw off
@@ -247,10 +247,10 @@ void fn_801D48F4(void) {
     getRegisteredSequenceResetTime();
 }
 
-/* Forwards to the action-sequence lookup fn_801D592C (called with no sequence,
+/* Forwards to the action-sequence lookup getSequenceTriggerResets (called with no sequence,
  * so it just returns the default value) and discards the result. */
 void fn_801D48F8(void) {
-    fn_801D592C();
+    getSequenceTriggerResets();
 }
 
 /* Passes the action-sequence handle through to fn_801D5A14, which switches the
@@ -1108,7 +1108,7 @@ float getRegisteredSequenceResetTime(void *seq) {
 }
 
 /* Return the byte flag at offset 0x21 for obj if it is registered in actionSequenceList, else 0. */
-unsigned char fn_801D592C(void *obj) {
+unsigned char getSequenceTriggerResets(void *obj) {
     void **entries;
     int count;
     if (obj == 0) {
