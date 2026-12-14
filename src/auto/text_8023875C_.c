@@ -136,7 +136,7 @@ void endOverlayTextPass(void) {
  * It comes out 0 while no UI font is loaded: loadUiFont picks the font at
  * start-up and fn_80238920 hands it back.
  */
-int getTextLineHeight(void) {
+/* Return the overlay text line height (uiTextScale * UI font glyph height); 0 while no UI font is loaded. */ int getTextLineHeight(void) {
     #define uiFont      uiFontHandle /* the UI font handle, 0 until loaded */
     #define uiTextScale lbl_805636F0 /* 0.4f */
     #define fontHeight  fontGlyphHeight  /* a font's height byte */
