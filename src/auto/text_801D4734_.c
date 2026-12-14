@@ -1127,22 +1127,22 @@ unsigned char getSequenceTriggerResets(void *sequence) {
     return 0;
 }
 
-void startOrStopActionSequence(void *actionSequence, int startNow) {
+/* Find sequence in the loaded actionSequenceList and start (flag 1) or stop (flag 0) it via its start twins. */ void startOrStopActionSequence(void *sequence, int start) {
     /* Run a registered action sequence now, either starting or stopping it. */
     void **entries;
     int count;
     int i;
-    if (actionSequence == 0) {
+    if (sequence == 0) {
         return;
     }
     entries = (void **)actionSequenceList[0];
     count = actionSequenceList[1];
     for (i = 0; i < count; i++) {
-        if (entries[i] == actionSequence) {
-            if (startNow != 0) {
-                fn_801D50A8((int)actionSequence);
+        if (entries[i] == sequence) {
+            if (start != 0) {
+                fn_801D50A8((int)sequence);
             } else {
-                fn_801D50B0((int)actionSequence);
+                fn_801D50B0((int)sequence);
             }
             return;
         }
