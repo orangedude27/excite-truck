@@ -12,13 +12,13 @@ extern void fn_8000D838(void *);
 #pragma opt_dead_assignments off
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
 void initParameterDefaults(void) {
-    int initialValue;
-    int *paramArray;
+    int defaultValue;
+    int *fields;
     fn_8000D838(&sParameterDtorRecord);
-    paramArray = sParameterBlock + 1;
+    fields = sParameterBlock + 1;
     sParameterBlock[0] = 0;
-    initialValue = 0x7B;
-    sParameterBlock[1] = initialValue;
+    defaultValue = 0x7B;
+    sParameterBlock[1] = defaultValue;
     sParameterBlock[2] = 0;
     sParameterBlock[3] = 0;
     sParameterBlock[4] = 0;
