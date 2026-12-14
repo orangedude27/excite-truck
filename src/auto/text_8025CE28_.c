@@ -11,28 +11,19 @@ extern int lbl_8055F3B0;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* RealName: InitFooState (static constructor): initializes a 5-word global state block
- * and a companion status word, then registers the state with the subsystem initializer. */
+/* Static constructor: register the menu module's dtor record and reset the five saved menu values and the status word. */
 void initMenuState(void) {
-#define InitStateSubsys fn_8000D838
-#define gStateSubsysHandle gMenuDtorNode
-#define gStateWords gMenuSavedValues
-#define gStateStatus lbl_8055F3B0
-    int v;
-    int *p;
-    InitStateSubsys(&gStateSubsysHandle);
-    p = gStateWords + 1;
-    gStateWords[0] = 0;
-    v = 0x7B;
-    gStateWords[1] = v;
-    gStateWords[2] = 0;
-    gStateWords[3] = 0;
-    gStateWords[4] = 0;
-    gStateStatus = 0x7F000000;
-#undef InitStateSubsys
-#undef gStateSubsysHandle
-#undef gStateWords
-#undef gStateStatus
+    int defaultValue;
+    int *stateEnd;
+    fn_8000D838(&gMenuDtorNode);
+    stateEnd = gMenuSavedValues + 1;
+    gMenuSavedValues[0] = 0;
+    defaultValue = 0x7B;
+    gMenuSavedValues[1] = defaultValue;
+    gMenuSavedValues[2] = 0;
+    gMenuSavedValues[3] = 0;
+    gMenuSavedValues[4] = 0;
+    lbl_8055F3B0 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
