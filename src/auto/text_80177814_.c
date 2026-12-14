@@ -1653,7 +1653,7 @@ int getVehicleSlotIndex(int playerSlot) {
 extern void *lbl_8055E430;
 extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
-extern const char lbl_80331B40[];
+extern const char sUnknownMessageTypeMsg[];
 extern unsigned char *fourCCToString(long);
 /* Return the cached snapshot of the registered-record count (captured from getPlayerEntryCount at init), used as the race's record/player count. */
 void* getRecordPlayerCount(void) {
@@ -1668,7 +1668,7 @@ s32 getMessageDataSize(long arg0) {
     if (entry != 0) {
         return *(s32 *)(entry + 4);
     }
-    Abend_Panic(lbl_80331B40, (long)fourCCToString(arg0));
+    Abend_Panic(sUnknownMessageTypeMsg, (long)fourCCToString(arg0));
     return -1;
 }
 
@@ -1991,6 +1991,6 @@ extern float animLerpScale;
 extern double lbl_80561B70;
 extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
-extern const char lbl_80331B40[];
+extern const char sUnknownMessageTypeMsg[];
 #include <revolution/MTX/vec.h>
 extern int gRotationSweepIndex;
