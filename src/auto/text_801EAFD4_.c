@@ -781,7 +781,7 @@ extern void fn_802879E4(s32);
 extern void resetRaceSubsystems(s32);
 extern void drawShadowVolumes(s32);
 extern void drawFallbackScene(void);
-extern void fn_802C7730(void *);
+extern void applyViewBasisToRenderState(void *);
 extern void beginModelBatch(void);
 extern void submitModelBatch(void);
 extern void fn_802C7A94(s32);
@@ -802,7 +802,7 @@ extern f32 gClipPlaneScale;
         beginModelBatch();
         fn_80202718();
         buildCameraBasis(&cameraBasis[0]);
-        fn_802C7730(&cameraBasis[0]);
+        applyViewBasisToRenderState(&cameraBasis[0]);
         isFixedView = isFixedViewMode();
         if (isFixedView) {
             materialList = gEBSceneContext[2];
@@ -824,7 +824,7 @@ extern f32 gClipPlaneScale;
             fn_802C7A94(4);
         }
         submitStaticGobModels();
-        fn_802C7730(&cameraBasis[0]);
+        applyViewBasisToRenderState(&cameraBasis[0]);
         fn_802CDB5C(3);
         submitModelBatch();
         if (!isFixedView) {

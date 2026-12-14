@@ -448,14 +448,14 @@ void fn_801F24D4(void *unused, void *head) {
 }
 
 /* Draw the model instances of a cached model-instance tree: build the camera
- * basis and load the view volume from it (buildCameraBasis + fn_802C7730), then
+ * basis and load the view volume from it (buildCameraBasis + applyViewBasisToRenderState), then
  * walk the node's left subtree, the node's own instance and its right subtree.
  * Tree node layout: +0 model handle (its +4 is the instance id), +4 left child,
  * +8 right child. */
 void drawModelInstanceTree(void *arg0, void *root) {
     int basis[12];
     buildCameraBasis(&basis[0]);
-    fn_802C7730(&basis[0]);
+    applyViewBasisToRenderState(&basis[0]);
     if (root != 0) {
         fn_801F2570(*(int *)((char *)root + 4));
         DrawModelInstance(*(int *)((char *)*(void **)root + 4));
@@ -853,16 +853,16 @@ void fn_801F2570(int node) {
 #pragma pop
 
 /* AxisFacing's Draw method (vtable lbl_8033A9B8 slot +0x20): builds a camera-facing
- * basis, applies it to the render state via fn_802C7730, then draws every draw node
+ * basis, applies it to the render state via applyViewBasisToRenderState, then draws every draw node
  * in the list rooted at node (model instance id at +4, next node at +0xC). */
 void drawAxisFacing(void *unused, void *node) {
     extern int buildCameraBasis(void *);
-    extern int fn_802C7730(void *);
+    extern int applyViewBasisToRenderState(void *);
     int stack[12];
     void *p = node;
 
     buildCameraBasis(&stack[0]);
-    fn_802C7730(&stack[0]);
+    applyViewBasisToRenderState(&stack[0]);
     goto check;
 
 body:
@@ -878,11 +878,11 @@ check:
 void drawPointFacing(void *unused, void *node) {
     /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
     extern int buildCameraBasis(void *);
-    extern int fn_802C7730(void *);
+    extern int applyViewBasisToRenderState(void *);
     int stack[12];
     void *p = node;
     buildCameraBasis(&stack[0]);
-    fn_802C7730(&stack[0]);
+    applyViewBasisToRenderState(&stack[0]);
     goto check;
 body:
     DrawModelInstance(*(int *)((char *)p + 4));

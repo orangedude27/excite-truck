@@ -1783,7 +1783,7 @@ void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, i
 /* Forward the caller's six-float model transform to fn_802DABA4, which
  * scales it into a 12-float array and queues it as a draw record.  It is a
  * tail call, so the transform pointer simply stays in r3. */
-void fn_802C7730(const float *transform) { fn_802DABA4(transform); }
+void applyViewBasisToRenderState(const float *transform) { fn_802DABA4(transform); }
 
 /* Queue the caller's 12-float model transform as a draw record, then select it
  * as the current GX state: fn_802D0514 returns the new record's handle and

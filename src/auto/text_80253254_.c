@@ -2117,7 +2117,7 @@ extern void setGlobalDrawScalar(float);          /* light intensity */
 extern void setDrawListColor(s32);            /* light diffuse colour */
 extern void setLightAmbientColor(s32);            /* light ambient colour */
 extern void buildCameraBasis(void *);         /* camera-relative orthonormal basis */
-extern void fn_802C7730(void *);
+extern void applyViewBasisToRenderState(void *);
 extern void fn_802ABE58(void *, float *, s32 *, float); /* level -> scale + colour */
 extern void fn_80253CA4(void *, void *, float *, void *); /* the four wheels */
 extern void drawCarPreviewMode1(void *, s32, float);
@@ -2172,7 +2172,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
         setDrawListColor(UI_LIGHT_DIFFUSE_MODE0);
     setLightAmbientColor(UI_LIGHT_AMBIENT);
     buildCameraBasis(frame + 0x80);
-    fn_802C7730(frame + 0x80);
+    applyViewBasisToRenderState(frame + 0x80);
     fn_802ABE58(&model->level, (float *)(frame + 0x4),
                 (s32 *)frame, lbl_8055F334);
 
