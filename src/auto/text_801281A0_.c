@@ -45,18 +45,18 @@ extern void *memset(void *, int, unsigned long);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-u32 getAllocSourceName(s32 allocSource) {
+/* Returns the allocation-routine name string for a heap block's source id, "unknown" when out of range. */ u32 getAllocSourceName(s32 sourceId) {
     /* Name of the routine a heap block was allocated through, looked up by the
      * source id stored at block header +0x30 (0 "new[]", 1 "MemAlloc",
      * 2 "MemAllocPhys", 3 "new"); "unknown" when the id is out of range.
      * The four pointers are copied off the table first, then indexed. */
     const char *names[4];
-    const char **p = (const char **)&lbl_802F8E40;
-    names[0] = *p++;
-    names[1] = *p++;
-    names[2] = *p++;
-    names[3] = *p;
-    if (allocSource >= 0 && (u32)allocSource < 4) return (u32)names[allocSource];
+    const char **cursor = (const char **)&lbl_802F8E40;
+    names[0] = *cursor++;
+    names[1] = *cursor++;
+    names[2] = *cursor++;
+    names[3] = *cursor;
+    if (sourceId >= 0 && (u32)sourceId < 4) return (u32)names[sourceId];
     return (u32)&lbl_80559968; /* "unknown" */
 }
 #pragma scheduling off
