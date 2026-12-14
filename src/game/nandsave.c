@@ -629,14 +629,14 @@ void fn_802E9118(void *saveState) {
 #undef ReleaseHandle
 }
 
-/* Abort the async NAND save: release the stored handle, clear the request fields, and set the state word to 1 (idle). */ void nandSaveAbort(void *saveState) {
+/* Abort the async NAND save: release the buffer handle (+0x260), clear the request fields (+0x264..+0x26C), and set the state word (+0) to 1 (idle). */ /* Abort the async NAND save: release the stored handle, clear the request fields, and set the state word to 1 (idle). */ void nandSaveAbort(void *state) {
     /* Abort/fail the async NAND save: release its buffer, clear state fields, and mark state 1. */
-    releaseResource(*(int*)((char*)saveState+0x260));
-    *(int*)((char*)saveState+0x260)=0;
-    *(int*)((char*)saveState+0x264)=0;
-    *(int*)((char*)saveState+0x268)=0;
-    *(int*)((char*)saveState+0x26c)=0;
-    *(int*)saveState=1;
+    releaseResource(*(int*)((char*)state+0x260));
+    *(int*)((char*)state+0x260)=0;
+    *(int*)((char*)state+0x264)=0;
+    *(int*)((char*)state+0x268)=0;
+    *(int*)((char*)state+0x26c)=0;
+    *(int*)state=1;
 }
 
 /* True when the rmemcard async NAND write state word is exactly IDLE (0);
