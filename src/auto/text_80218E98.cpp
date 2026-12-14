@@ -8612,7 +8612,7 @@ extern "C" extern f64 lbl_805634B8;
 #pragma push
 #pragma processor reset
 #pragma scheduling reset
-extern "C" void fn_80226B6C(void *arg0) {
+extern "C" void updateRotImage(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 scratch[0x70];
     f32 scale = getActiveTimeSeconds() / 30.0f;
