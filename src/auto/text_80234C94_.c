@@ -129,17 +129,17 @@ extern void *sArtList;
 
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
-void *clearAndFreeStaticObject(void *object, int shouldDelete) {
-    if (object != 0) {
-        if (object != 0) {
-            *(int *)object = 0;
-            *((int *)object + 1) = 0;
-            *((int *)object + 2) = 0;
+/* Clears the object's three header words, then frees it when deleteFlag > 0 (deleting-destructor helper); returns the object pointer. */ void *clearAndFreeStaticObject(void *obj, int deleteFlag) {
+    if (obj != 0) {
+        if (obj != 0) {
+            *(int *)obj = 0;
+            *((int *)obj + 1) = 0;
+            *((int *)obj + 2) = 0;
         }
-        if (shouldDelete > 0)
-            fn_80128668(object);
+        if (deleteFlag > 0)
+            fn_80128668(obj);
     }
-    return object;
+    return obj;
 }
 
 #pragma scheduling invalid_target
