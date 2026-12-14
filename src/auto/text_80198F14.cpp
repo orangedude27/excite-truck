@@ -5675,7 +5675,7 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
 
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern s32 lbl_80333728;
+__declspec(section ".data") extern s32 sMeshShapeVtable;
 extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct Vec { f32 x, y, z; };
     void *object;
@@ -5699,7 +5699,7 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(volatile f32 *)((u8 *)arg0 + 0x14) = init;
     *(volatile s32 *)((u8 *)arg0 + 0x20) = 100;
     *(volatile s32 *)((u8 *)arg0 + 0x1C) = 0;
-    *(volatile void **)arg0 = &lbl_80333728;
+    *(volatile void **)arg0 = &sMeshShapeVtable;
     object = (void *)loadTrackMesh((void *)arg2);
     *(volatile void **)((u8 *)arg0 + 0x24) = object;
     vectors = (Vec *)*(void **)((u8 *)object + 0x08);
@@ -5757,11 +5757,11 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma pop
 extern "C" void swapMeshBytes(void*);
-__declspec(section ".data") extern s32 lbl_80333728;
+__declspec(section ".data") extern s32 sMeshShapeVtable;
 /* Initialize a SeqHeap object: set its vtable and, when requested, set up the embedded heap at +0x40. */
 extern "C" void* fn_801A3F5C(void* thisPtr, s32 arg1, s32 initEmbeddedHeap) {
     ((void(*)(void*,s32,s32))initBaseShape)(thisPtr, arg1, initEmbeddedHeap);
-    *(void**)thisPtr = &lbl_80333728;
+    *(void**)thisPtr = &sMeshShapeVtable;
     if (initEmbeddedHeap != 0) {
         *(void**)((u8*)thisPtr + 0x24) = (u8*)thisPtr + 0x40;
         swapMeshBytes((u8*)thisPtr + 0x40);
@@ -5774,7 +5774,7 @@ extern "C" void* fn_801A3F5C(void* thisPtr, s32 arg1, s32 initEmbeddedHeap) {
 extern "C" void *__dt__Q28PSSystem7SeqHeapFv_801A3FB8(void *thisPtr, s32 deleteFlag) {
     /* PSSystem::SeqHeap destructor: install vtable, destroy owned heap object, then optionally free. */
     if (thisPtr != 0) {
-        *(void **)thisPtr = &lbl_80333728;
+        *(void **)thisPtr = &sMeshShapeVtable;
         ((void (*)(void *))fn_801CFF14)(*(void **)((u8 *)thisPtr + 0x24));
         if (deleteFlag > 0)
             ((void (*)(void *))fn_80128668)(thisPtr);
