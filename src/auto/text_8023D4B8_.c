@@ -83,7 +83,7 @@ typedef struct Rec_8023D4B8 {
 } Rec_8023D4B8;
 extern int fn_8023DD80(void);
 extern int fn_8023DFB0(void);
-extern int fn_8023DFD4(void);
+extern int selectPreviousControl(void);
 extern int fn_8023E028(void);
 extern void *createContextControlTable(void *, int);
 extern void *lbl_8055F198;
@@ -115,7 +115,7 @@ void fn_8023D4B8(int arg0) {
     recs[0].name = &lbl_8055BC58; recs[0].type = 0xD; recs[0].arg = ctx; recs[0].x = 0; recs[0].id = 0;
     recs[1].name = &lbl_8055BC60; recs[1].type = 0xD; recs[1].arg = ctx; recs[1].x = 1; recs[1].id = 0;
     recs[2].type = 6; recs[2].name = &lbl_8055B860; recs[2].arg = (void *)fn_8023E028; recs[2].x = 0; recs[2].id = 0x128;
-    recs[3].type = 6; recs[3].name = &lbl_8055B860; recs[3].arg = (void *)fn_8023DFD4; recs[3].x = 0; recs[3].id = 0x126;
+    recs[3].type = 6; recs[3].name = &lbl_8055B860; recs[3].arg = (void *)selectPreviousControl; recs[3].x = 0; recs[3].id = 0x126;
     recs[4].type = 6; recs[4].name = &lbl_8055B860; recs[4].arg = (void *)fn_8023DD80; recs[4].x = 0; recs[4].id = 0xD;
     recs[5].type = 6; recs[5].name = &lbl_8055B860; recs[5].arg = 0; recs[5].x = -1; recs[5].id = 0x1B;
     recs[6].type = 6; recs[6].name = &lbl_8055B860; recs[6].arg = (void *)fn_8023DFB0; recs[6].x = 0; recs[6].id = 0x6F;
@@ -561,7 +561,7 @@ s32 fn_8023DFB0(void) {
 /* Input command 0x126 of the control-configuration screen: unhighlight the row of the
    control list the cursor is on, move the cursor to the previous control (wrapping from
    the first row back to the last one) and highlight that row. */
-int fn_8023DFD4(void) {
+int selectPreviousControl(void) {
     /* The control list (a UITable, one row per configurable control) and the row the
        cursor is on; fn_8023D4B8 builds both, refreshControlBindings fills the rows. */
 #define gControlTable lbl_8055F190
