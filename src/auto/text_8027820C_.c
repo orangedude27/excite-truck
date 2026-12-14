@@ -19,7 +19,7 @@ extern int gFrameCount;
 extern int gCapturedKeyCount;
 extern int playEndTick;
 extern int playStartTick;
-extern char lbl_8055F5B8;
+extern char cscriptRecording;
 extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
@@ -34,7 +34,7 @@ extern char sPendingMovieName[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055F5B8;
+extern char cscriptRecording;
 /* No-op element constructor: fn_8002F53C calls it once per element while
  * fn_80278168 builds the 0x48-byte record array at cameraBlendRecords+0x188; the
  * elements need no per-element initialization. */
@@ -57,7 +57,7 @@ void fn_80278210(void) {}
 #define sPlayPending  moviePlayPending
 #define sPlayEndTick  playEndTick
 #define sLastPlayTick lbl_8055F5C4
-#define sRecording    lbl_8055F5B8
+#define sRecording    cscriptRecording
 #define cscriptNodeTag lbl_80347580
     int zero = 0;
     int minus = -1;
@@ -99,7 +99,7 @@ void fn_80278288(void) {
    tick recording began on (the script's "begin recording" command). */
 #pragma scheduling invalid_target
 void fn_802782C4(void) {
-#define sRecording       lbl_8055F5B8 /* 1 while keyframes are being captured */
+#define sRecording       cscriptRecording /* 1 while keyframes are being captured */
 #define sKeyCount        gCapturedKeyCount /* keyframes captured so far */
 #define sPlayPending     moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack     moviePlayingBack /* 1 while the captured movie plays */
@@ -129,7 +129,7 @@ void fn_802782C4(void) {
 
 #pragma scheduling invalid_target
 void fn_80278318(void) {
-#define sRecording       lbl_8055F5B8 /* 1 while keyframes are being captured */
+#define sRecording       cscriptRecording /* 1 while keyframes are being captured */
 #define sPlayPending     moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack     moviePlayingBack /* 1 while the captured movie plays */
 #define sCurrentTick     gFrameCount /* global tick/frame counter */
@@ -148,10 +148,10 @@ void fn_80278318(void) {
 #undef sMsgEndRecord
 }
 #pragma scheduling on
-/* Returns lbl_8055F5B8 (sRecording): nonzero while replay keyframes are being
+/* Returns cscriptRecording (sRecording): nonzero while replay keyframes are being
  * captured. */
 char fn_80278358(void) {
-    return lbl_8055F5B8;
+    return cscriptRecording;
 }
 
 extern char lbl_8055F5C9;
@@ -177,7 +177,7 @@ void fn_80278360(const void *arg0)
   int offset;
   float f;
   unsigned char temp;
-  state = *((volatile unsigned char *) (&lbl_8055F5B8));
+  state = *((volatile unsigned char *) (&cscriptRecording));
   if (state == 0)
   {
     goto record;
@@ -327,7 +327,7 @@ void fn_8027847C(void *arg0) {
  * still active, otherwise copy the movie name into the pending buffer (0x100 bytes)
  * and raise the play-pending flag. */
 void queueMoviePlayback(char *name) {
-#define sRecording   lbl_8055F5B8 /* 1 while keyframes are being captured */
+#define sRecording   cscriptRecording /* 1 while keyframes are being captured */
 #define sPlayPending moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack moviePlayingBack /* 1 while the captured movie plays */
     int remaining;
@@ -460,7 +460,7 @@ void fn_80278894(char demoActive) {
 #undef sDemoActive
 }
 extern int gCapturedKeyCount;
-extern char lbl_8055F5B8;
+extern char cscriptRecording;
 extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
 extern const char lbl_803475B4[];
