@@ -55,7 +55,7 @@ void feedStreamVoices();
 
 extern void* HomeMenu_drainHandover(void*);
 extern void *axfxAllocBlock(s32);
-extern f32 lbl_80329D48[];
+extern f32 gPackedFloatScales[];
 extern const f64 lbl_805611D8;
 extern void dvdStreamCancel(void *);
 void AXFXSetHooks_8011FFB8();
@@ -3173,7 +3173,7 @@ s32 fn_8011AC04(s32 stream, s32 size) {
     OSRestoreInterrupts(interruptState);
 }
 
-extern f32 lbl_80329D48[];
+extern f32 gPackedFloatScales[];
 extern void dvdStreamCancel(void *);
 /* Close a DVD stream: cancel any in-flight read, then DVDClose the file unless the caller supplied it (keepOpen). */
 void fn_8011AC84(void *arg0) {
@@ -3244,7 +3244,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
 
 f32 fn_8011AE18(s32 packedValue) {
     /* Decode a packed magnitude/sign/index value into a scaled float coefficient. */
-#define scaleTable lbl_80329D48
+#define scaleTable gPackedFloatScales
     s32 magnitude;
     f32 result;
     magnitude = (s32)(((u32)packedValue & ~0x10000000) >> 5);
