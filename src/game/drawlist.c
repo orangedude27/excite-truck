@@ -214,7 +214,7 @@ void* fn_802C83C4(void) {
     return lbl_8055FC90;
 }
 
-void fn_802C83CC(void) {
+void DrawList_init(void) {
 #pragma push
 #pragma scheduling 603
     int ten = 10;

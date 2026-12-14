@@ -11,7 +11,7 @@ void selectVideoMode(int);
 void setVideoParam(int);
 void initTextureState(void);
 void initJointPool(void);
-void fn_802C83CC(void);
+void DrawList_init(void);
 void setModelColor(int);
 unsigned char setViewRangeEnabled(int);
 void initAnimBufferPool(void);
@@ -41,7 +41,7 @@ void setViewScaleRange(float, float, float);
 #define InitTextureState initTextureState
 #define gMenuSceneFlag lbl_8055FBA8
 #define InitSomeStateA initJointPool
-#define InitSomeStateB fn_802C83CC
+#define InitSomeStateB DrawList_init
 #define SetDrawColor setModelColor
 #define SetViewFloats setViewScaleRange
 #define gOneFloat lbl_80564EDC
