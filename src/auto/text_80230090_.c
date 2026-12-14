@@ -498,17 +498,11 @@ void uiFrameNoopHook(void) {}
 /* RealName: UpdateTimePhase */
 float updateTimePhase(float currentTime, float period) {
     /* Store the current time base and compute the remaining time offset within the period. */
-#define sTimeBase   lbl_8055F030
-#define sTimeOffset lbl_8055F02C
-#define kZero       lbl_80563614
-    float value;
-    sTimeBase = currentTime;
-    value = (float)fn_8002EFB4();
-    if (value < kZero) value += period;
-    return sTimeOffset = period - (float)(double)value;
-#undef sTimeBase
-#undef sTimeOffset
-#undef kZero
+    float remainder;
+    lbl_8055F030 = currentTime;
+    remainder = (float)fn_8002EFB4();
+    if (remainder < lbl_80563614) remainder += period;
+    return lbl_8055F02C = period - (float)(double)remainder;
 }
 #pragma pop
 
