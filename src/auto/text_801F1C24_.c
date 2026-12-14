@@ -23,7 +23,7 @@ extern const char lbl_8033A6E0[];
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033A8F8;
 #pragma pop
-__declspec(section ".data") extern int sunIntensityNameStr, lbl_8033A868, skyVtable;
+__declspec(section ".data") extern int sunIntensityNameStr, sunIntensityVtable, skyVtable;
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90;
@@ -225,12 +225,12 @@ void fn_801F1F38(void) {
     }
 }
 
-/* Allocate and initialize a 12-byte object with vtable lbl_8033A868. */
+/* Allocate and initialize a 12-byte object with vtable sunIntensityVtable. */
 void createSunIntensity(void) {
     void *obj = operatorNew(0xC, &sunIntensityNameStr);
     if (obj != 0) {
         float zero = lbl_80562F40;
-        *(void **)obj = &lbl_8033A868;
+        *(void **)obj = &sunIntensityVtable;
         *(float *)((char *)obj + 8) = zero;
         *(char *)((char *)obj + 4) = 0;
     }
