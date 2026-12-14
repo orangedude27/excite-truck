@@ -4,7 +4,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 extern void fn_8000D838(void *);
-extern s32 lbl_804986E0[];
+extern s32 sGlobalStateBlock[];
 extern s32 lbl_8055F0F0;
 extern s32 lbl_8055F0F8;
 
@@ -16,13 +16,13 @@ void initStateBlockDefaults(void) {
     s32 value;
     s32 *state;
     fn_8000D838(&lbl_8055F0F0);
-    state = lbl_804986E0 + 1;
-    lbl_804986E0[0] = 0;
+    state = sGlobalStateBlock + 1;
+    sGlobalStateBlock[0] = 0;
     value = 0x7B;
-    lbl_804986E0[1] = value;
-    lbl_804986E0[2] = 0;
-    lbl_804986E0[3] = 0;
-    lbl_804986E0[4] = 0;
+    sGlobalStateBlock[1] = value;
+    sGlobalStateBlock[2] = 0;
+    sGlobalStateBlock[3] = 0;
+    sGlobalStateBlock[4] = 0;
     lbl_8055F0F8 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
