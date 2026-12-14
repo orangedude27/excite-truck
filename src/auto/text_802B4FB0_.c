@@ -116,14 +116,14 @@ out:
 
 #pragma dont_inline on
 /* Allocate a simple 2D buffer (e.g. TGA/image grid) with header: width, height, and pointer to data after header. */
-void *allocSimpleTgaBuffer(int width, int height) {
-    int dataBytes = width * height * 4;
-    char *buffer = fn_801284E8(lbl_8034A4E0, dataBytes + 0xC);
+/* Allocate a 32-bit TGA image buffer: a 12-byte header (width, height, data pointer) followed by width*height RGBA pixels. */ void *allocSimpleTgaBuffer(int width, int height) {
+    int pixelBytes = width * height * 4;
+    char *image = fn_801284E8(lbl_8034A4E0, pixelBytes + 0xC);
 
-    *(int *)buffer = width;
-    *(int *)(buffer + 4) = height;
-    *(void **)(buffer + 8) = buffer + 0xC;
-    return buffer;
+    *(int *)image = width;
+    *(int *)(image + 4) = height;
+    *(void **)(image + 8) = image + 0xC;
+    return image;
 }
 /* Load the TGA at `path` into a simple image buffer (width/height header + pixel data), or NULL on failure. */ void *loadSimpleTga(void *path) {
     /* Open a 2D image (TGA-like) at path, allocate a width/height/pixels buffer,
