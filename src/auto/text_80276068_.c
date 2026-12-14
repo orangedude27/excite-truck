@@ -448,7 +448,7 @@ struct CameraBlend {
 }
 #pragma cplusplus reset
 /* Clears all camera blend records (4 entries of 0x50 bytes at cameraBlendRecords). */
-void clearCameraBlendRecords(void) {
+/* Zero the 4 camera blend records (0x50 bytes each). */ void clearCameraBlendRecords(void) {
     unsigned char *blend = cameraBlendRecords;
     int index = 0;
     do {
