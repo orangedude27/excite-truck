@@ -6,7 +6,7 @@ extern void *createSoundObject(int, int);
 extern float lbl_8055C4F8;
 extern void fn_8026B260(void);
 extern void LoadFloatOption(int, void *, float *);
-extern void fn_8026B11C(void **, void *);
+extern void createFeedbackSound(void **, void *);
 extern unsigned char lbl_80346988[];
 /* JumpCam config table at lbl_80346988: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
@@ -32,7 +32,7 @@ extern int lbl_8055F4D0, lbl_8055F4CC;
 #pragma dont_inline on
 /* Get a sound object by id (via createSoundObject) into *outObj and, if found, set
  * its float at +0x8 to lbl_8055C4F8 (marking +0x4D when it changes). */
-void fn_8026B11C(void **outObj, void *soundId) {
+void createFeedbackSound(void **outObj, void *soundId) {
     void *obj = createSoundObject((int)soundId, 0);
     float value;
     *outObj = obj;
@@ -279,8 +279,8 @@ void fn_8026B644(void) {
     T8026B644 *cfg = (T8026B644 *)lbl_80346988;
     fn_8026B260();
     LoadFloatOption(4, cfg->b, &lbl_8055C4F8);
-    fn_8026B11C((void **)&heartSfx, cfg->c);
-    fn_8026B11C((void **)&whoshSfx, cfg->d);
+    createFeedbackSound((void **)&heartSfx, cfg->c);
+    createFeedbackSound((void **)&whoshSfx, cfg->d);
 #undef heartSfx
 #undef whoshSfx
 }
