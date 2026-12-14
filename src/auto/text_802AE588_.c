@@ -181,19 +181,21 @@ void releaseBufferPointer(void *arg0) {
     }
 }
 
-/* Classify the sign of obj's Y values (at +0x18, +0x20) and store a quadrant/state code in gWaveCellCornerOrder. */
-void classifyWaveCellOrientation(void *obj) {
-    float y = *(float *)((char *)obj + 0x18);
-    int state;
-    if (y * *(float *)((char *)obj + 0x20) > lbl_80564B38) {
-        if (y > lbl_80564B38) state = 3;
-        else state = 0;
-        gWaveCellCornerOrder = state;
+/* Pick the order in which fn_802AEB3C emits the four corners of a wave grid cell,
+ * from the X and Z components of row 2 of the view model matrix: the 2-bit code
+ * (0..3) combines sign(row2.x) with whether row2.x and row2.z share a sign. */
+void classifyWaveCellOrientation(void *modelMatrix) {
+    float row2X = *(float *)((char *)modelMatrix + 0x18);
+    int cornerOrder;
+    if (row2X * *(float *)((char *)modelMatrix + 0x20) > lbl_80564B38) {
+        if (row2X > lbl_80564B38) cornerOrder = 3;
+        else cornerOrder = 0;
+        gWaveCellCornerOrder = cornerOrder;
         return;
     }
-    if (y > lbl_80564B38) state = 1;
-    else state = 2;
-    gWaveCellCornerOrder = state;
+    if (row2X > lbl_80564B38) cornerOrder = 1;
+    else cornerOrder = 2;
+    gWaveCellCornerOrder = cornerOrder;
 }
 
 #pragma scheduling invalid_target
