@@ -2186,12 +2186,13 @@ void initDebugResources(void)
   gDebugModelHandle = -1;
 }
 #pragma pop
-/* Clears the state of this menu/UI system, as run from the startup reset path:
- * hands the camera's update-check callback back to whatever was installed
- * before initDebugResources() (gPrevCameraValidityCallback holds the one setCameraValidityCallback() returned for
- * us), destroys the UI handler object and its thread (gDebugHandler), releases
- * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
- * the named-record list at gDebugRecordList by zeroing its entry count at +4. */
+/* Teardown of the debug viewer, paired with initDebugResources(): hands the
+ * camera's validity callback back to whatever was installed before us
+ * (gPrevCameraValidityCallback holds the one setCameraValidityCallback()
+ * returned), destroys the UI handler object and its thread (gDebugHandler),
+ * releases the model we still hold a handle to (gDebugModelHandle, -1 when
+ * none) and empties the debug record list (gDebugRecordList) by zeroing its
+ * entry count at +4. */
 void destroyDebugResources(void) {
     ((s32 (*)(void *))setCameraValidityCallback)((void *)gPrevCameraValidityCallback);
     deleteThreads__6SystemFv((void *)&gDebugHandler);
