@@ -56,7 +56,6 @@ void fn_802A81EC(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-#pragma scheduling invalid_target
 extern "C" void fn_802A81F0(void) {
     struct Mgr {
         virtual void m0(); virtual void *child(int);
