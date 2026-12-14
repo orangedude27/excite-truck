@@ -62,7 +62,7 @@ enum AsyncRequestField {
 };
 #define ASYNC_RESOURCE_MAGIC 0x19AFEE2A
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" s32 lbl_80559984;
+extern "C" s32 sPathPrefix;
 extern "C" char lbl_805599AC[];
 extern "C" void selectHeapRing(void);
 extern "C" void fn_801284F0(void *, void *);
@@ -844,7 +844,7 @@ done2:
 
 __declspec(section ".sdata") extern char lbl_805599AC[];
 extern "C" s32 sprintfPrefixedPath(s32 buffer, s32 str, s32 flag) {
-#define kStringPrefix lbl_80559984
+#define kStringPrefix sPathPrefix
 #define kConcatFormat lbl_805599AC
     /* If flag is zero, write the fixed prefix followed by str into buffer and return buffer; otherwise return 0. */
     s32 result = 0;
@@ -859,7 +859,7 @@ extern "C" s32 sprintfPrefixedPath(s32 buffer, s32 str, s32 flag) {
 
 #pragma pop
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" s32 lbl_80559984;
+extern "C" s32 sPathPrefix;
 extern "C" char lbl_805599AC[];
 extern "C" s32 sprintfPrefixedPath(s32, s32, s32);
 /* Argument-swapping shim: calls sprintfPrefixedPath(buffer, value, flag) -- which formats value into
