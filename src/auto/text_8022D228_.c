@@ -501,7 +501,7 @@ void fn_8022DF00(void *gauge, int *valuePtrOut, int *typeOut) {
 /* An int gauge: +0x04 int *value it owns, +0x08 min, +0x0C max, +0x10 a printf
  * format for the value (fn_8022DB34).  fn_8022DF14 / fn_8022DF48 step it up and
  * down inside [min, max], fn_8022DF7C / fn_8022DF9C test value != max / min,
- * fn_8022DFBC normalizes it and fn_8022E014 interpolates into it.
+ * normalizeRangeValue normalizes it and fn_8022E014 interpolates into it.
  * (The float gauges next door keep their value pointer at +0x18 instead.) */
 void fn_8022DF14(void *gauge) {
     /* Step an int gauge's value up by one, held inside its [min, max] range. */
@@ -569,7 +569,7 @@ int fn_8022DF9C(void *gauge) {
 }
 
 #pragma scheduling invalid_target
-float fn_8022DFBC(void *arg0) {
+float normalizeRangeValue(void *arg0) {
     /* Return normalized progress of *arg0->value within [arg0->min, arg0->max] as (value - min) / (max - min). */
     int offset = *(int *)((char *)arg0 + 8);
     int denominator = *(int *)((char *)arg0 + 0xC) - offset;
