@@ -75,7 +75,7 @@ void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void releaseCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void releaseTrackCarEffectSets(void* arg0) DECOMP_DONT_INLINE;
 void setupRaceEntryState(void* arg0, s32 arg1);
-void fn_8000ABE0(void* arg0);
+void unloadTrackResources(void* arg0);
 u32 fn_8000AC38(void);
 
 #pragma push
@@ -365,7 +365,7 @@ void setupRaceEntryState(void* track, s32 entryData) {
     fn_802103B8(track);
 }
 #pragma pop
-void fn_8000ABE0(void *object) {
+void unloadTrackResources(void *object) {
     /* Unload the overlays resource and tear down the object's state. */
 #define sOverlaysResource sOverlaysResName
 
