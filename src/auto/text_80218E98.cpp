@@ -2947,15 +2947,16 @@ extern "C" f32 fabsf(f32);
    key; this stub is the zero-returning default. */
 extern "C" s32 fn_8021C974(void) { return 0; }
 
-extern "C" void *constructSliderTabArrowWidget(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 value258, s32 value254)
+extern "C" void *constructSliderTabArrowWidget(void *widget, s32 x, s32 y, s32 imageId, s32 direction, s32 tabImage)
 {
-    /* Constructor/init: initializes base via constructAnimatedImageWidget, stores value258 at +0x258,
-     * installs vtable lbl_8033EDC8, stores value254 at +0x254, and returns obj. */
-    constructAnimatedImageWidget(obj, arg1, arg2, arg3, value258);
-    *(s32 *)((u8 *)obj + 0x258) = value258;
-    *(void **)obj = lbl_8033EDC8;
-    *(s32 *)((u8 *)obj + 0x254) = value254;
-    return (void *)((char *)obj + 0);
+    /* Construct a slider tab arrow widget: initialize the animated-image widget base,
+     * store the arrow direction at +0x258, install the derived vtable, and store the
+     * tab image at +0x254. */
+    constructAnimatedImageWidget(widget, x, y, imageId, direction);
+    *(s32 *)((u8 *)widget + 0x258) = direction;
+    *(void **)widget = lbl_8033EDC8;
+    *(s32 *)((u8 *)widget + 0x254) = tabImage;
+    return (void *)((char *)widget + 0);
 }
 
 extern "C" void fn_8021C9D8(void *item) {
