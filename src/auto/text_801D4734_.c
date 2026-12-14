@@ -2412,15 +2412,15 @@ copy_done:
  * call -- vtable +0x8 with the delete flag, as in createSoundObject's cleanup.
  * The original tests the pointer twice (both branches are in the code), so the
  * null check is written twice. */
-extern "C" void releaseRingSound(void *self) {
+/* Free the element's "ringon.sfx" Sound (+0x38) with the deleting destructor and clear the field. */ extern "C" void releaseRingSound(void *element) {
     struct Sound {
         virtual void destroy(int); /* the deleting destructor, vtable +0x8 */
     };
-    Sound *sound = *(Sound **)((char *)self + 0x38);
+    Sound *sound = *(Sound **)((char *)element + 0x38);
     if (sound != 0 && sound != 0) {
         sound->destroy(1);
     }
-    *(Sound **)((char *)self + 0x38) = 0;
+    *(Sound **)((char *)element + 0x38) = 0;
 }
 #pragma pop
 #pragma cplusplus reset
