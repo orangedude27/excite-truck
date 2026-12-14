@@ -653,7 +653,7 @@ s32 fn_801613A0(s32 object, s32 deleteFlag) {
 
 #pragma dont_inline on
 /* Handles simple system events when available; event 3 clears a flag and runs cleanup, returning success. */
-s32 handleChallengeSystemEvent(s32 eventId) {
+/* Handles system event 3 for an active challenge task: clears the selected subtask index (lbl_8055E304) and restarts the physics fade via fn_80176734, returning 1 if handled. */ s32 handleChallengeSystemEvent(s32 eventId) {
     if (isChallengeTaskActive() != 0) {
         switch (eventId) {
         case 3:
