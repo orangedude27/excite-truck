@@ -1608,7 +1608,7 @@ extern "C" void fn_8021A6A8(void *arg0) {
 }
 
 /* Initialize this object's display/state fields and create its drawable handle. */
-extern "C" void fn_8021A6EC(void *object) {
+extern "C" void createOverlayQuadDisplay(void *object) {
     u8 *p = (u8 *)object;
     *(u8 *)(p + 0x250) = 1;
     *(u8 *)(p + 0x251) = 1;
