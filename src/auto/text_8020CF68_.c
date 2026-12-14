@@ -214,7 +214,7 @@ void fn_8020D178(void) {
 
 #pragma cplusplus on
 /* Tear down the volume panel: destroy its object, release its mixer handle, and clear state. */
-extern "C" void destroyVolumeOptionsPanel(void) {
+/* Tear down the options volume panel: detach its layout object, release the volume-dash mixer handle, and clear the panel callbacks. */ extern "C" void destroyVolumeOptionsPanel(void) {
     struct VolumePanelWidget {
         virtual void d1(int);
     };
