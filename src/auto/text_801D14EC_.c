@@ -26,11 +26,11 @@ extern char lbl_80338244[];
 void createCarelemgrSecond(void) {
     extern void *operatorNew(int, const char *);
     extern void constructAudioListener(void);
-    void *object;
-    object = operatorNew(4, (const char *)&lbl_80338238[0]);
-    if (object != 0) {
+    void *carelemgr;
+    carelemgr = operatorNew(4, (const char *)&lbl_80338238[0]);
+    if (carelemgr != 0) {
         constructAudioListener();
-        *(void **)object = &lbl_80338244[0];
+        *(void **)carelemgr = &lbl_80338244[0];
     }
 }
 #pragma scheduling on
