@@ -4,7 +4,7 @@ struct Ctx68 { long w0, w1; unsigned char pad[0x60]; };
 extern char lbl_80339BA0[], lbl_8055AF14[4], lbl_8055AF18[4];
 extern unsigned long sSlotConfigIdCache[];
 extern char lbl_8055EB08, lbl_8055EB10, lbl_8055EB12, lbl_8055EB20;
-extern float *lbl_8055EB04;
+extern float *playerFrameData;
 extern long lbl_8055EB0C;
 extern void *lbl_8055EB30;
 extern float lbl_80562DA4;
@@ -139,7 +139,7 @@ void fn_801E7984(long arg0) {
     lbl_8055EB2C = (void *)-1;
     updateProgressMessage(lbl_8055AF14, lbl_80562DA0);
     fn_80204460(); PumpSystemTasks();
-    lbl_8055EB0C = -1; lbl_8055EB04 = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
+    lbl_8055EB0C = -1; playerFrameData = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
     memset(base, 0, 0x10);
     *(long *)(base + 0x10) = 0;
     p[1] = 0; p[2] = 0; p[3] = 0;
@@ -199,7 +199,7 @@ void fn_801E7C1C(long sceneData) {
     #define objectCount         lbl_8055EB34  /*   entries in use */
     #define wobjectTable        lbl_8055EB40  /* world:wobjects[], appended by registerWorldObject */
     #define wobjectCount        lbl_8055EB38  /*   entries in use */
-    #define frameData           lbl_8055EB04  /* current frame's per-player array */
+    #define frameData           playerFrameData  /* current frame's per-player array */
     #define worldReady          lbl_8055EB10  /* the world is usable */
     #define sceneOwnedElsewhere lbl_8055EB11  /* set by fn_801E7C1C: scene is not ours to free */
     #define worldStarted        lbl_8055EB12
@@ -254,7 +254,7 @@ void fn_801E7C1C(long sceneData) {
     extern float lbl_80562DA0;
     extern float lbl_80562DAC;
     extern float lbl_80562DB0;
-    extern float *lbl_8055EB04;
+    extern float *playerFrameData;
     extern char lbl_8055EB10;
     extern char lbl_8055EB11;
     extern char lbl_8055EB12;
@@ -371,9 +371,9 @@ void setPlayerSlotState(long slot, long value) {
 }
 
 float getGameTimeSeconds(void) {
-    extern float *lbl_8055EB04;
+    extern float *playerFrameData;
     /* Return the current game time in seconds, stored as the first float of the frame data. */
-    return *lbl_8055EB04;
+    return *playerFrameData;
 }
 
 /* Returns the current frame's delta time in seconds (fw::Frame::getFrameTime / getDeltaTime),
@@ -385,16 +385,16 @@ long fn_801E7E2C(void) {
     return -1;
 }
 
-extern float *lbl_8055EB04;
+extern float *playerFrameData;
 /* Get the base of the current frame's per-player data array (frameData). */
 void* fn_801E7E34(void) {
-    return lbl_8055EB04;
+    return playerFrameData;
 }
 
 long getGameStateSub(void) {
     /* Return (as a long) a pointer to the game-state sub-object stored at
-     * offset 0x560 of the global base lbl_8055EB04. */
-    return (long)lbl_8055EB04 + 0x560;
+     * offset 0x560 of the global base playerFrameData. */
+    return (long)playerFrameData + 0x560;
 }
 
 extern void *waitForPhysicsInit(void);
@@ -442,7 +442,7 @@ void updateFrameData(void) {
     sDeltaTimeSeconds = h;
     temp2 = (float *)obj;
     sLastFrameTime = *temp2;
-    lbl_8055EB04 = temp2;
+    playerFrameData = temp2;
     if ((long)lbl_8055EB2C != *(long *)(obj + 0x394)) {
         fn_802C2C60();
         lbl_8055EB2C = (void *)*(long *)(obj + 0x394);
@@ -452,7 +452,7 @@ void updateFrameData(void) {
     scale = lbl_80562DC0;
     i = 0; j = 0;
     while (i < (long)lbl_8055EB2C) {
-        src = (char *)lbl_8055EB04 + j;
+        src = (char *)playerFrameData + j;
         if (*(long *)((char *)getSceneState() + 0x10) & 2) {
             *(float *)(src + 4) *= scale;
             *(float *)(src + 8) *= scale;
@@ -467,14 +467,14 @@ void updateFrameData(void) {
         *(long *)(dst + 48) = *(long *)(src + 108);
         dst += 0x38;
     }
-    if (lbl_8055EB0C != *(long *)((char *)lbl_8055EB04 + 0x398)) {
-        lbl_8055EB0C = *(long *)((char *)lbl_8055EB04 + 0x398);
+    if (lbl_8055EB0C != *(long *)((char *)playerFrameData + 0x398)) {
+        lbl_8055EB0C = *(long *)((char *)playerFrameData + 0x398);
         resetFrameSubsystems();
     }
     for (i = 0; i < lbl_8055EB38; i++)
         fn_801EAB90(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
     for (i = 0, j = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
-        fn_801EA9DC(i, (char *)lbl_8055EB04 + j + 0x3a0);
+        fn_801EA9DC(i, (char *)playerFrameData + j + 0x3a0);
     fn_80176BA8();
     fn_80287974();
     startupGameSubsystems();
@@ -536,7 +536,7 @@ extern "C" void drawSceneObjects(void) {
 #pragma scheduling invalid_target
 /* Core per-frame game step: advances frame state, runs two update passes over all players, handles single/multi-player viewports, then invokes the optional per-frame callback. */ extern "C" void updateGameFrame(int unused, void (*callback)(void)) {
     extern void *lbl_8055AF0C;
-    extern float *lbl_8055EB04;
+    extern float *playerFrameData;
     unsigned long carSlot;
     void *carEntry;
     long playerIndex;
@@ -590,7 +590,7 @@ second_check:
         if (isPaHintOptionSet() != 0)
             value = lbl_80562DB4;
         else
-            value = *(float *)((char *)lbl_8055EB04 + 0x58);
+            value = *(float *)((char *)playerFrameData + 0x58);
         if (value > lbl_80562DD0)
             fn_802DB2A4();
         fn_802DD754();
@@ -607,8 +607,8 @@ extern "C" void fn_801E837C(void) {
     long byteOffset = 0;
     long index = 0;
     do {
-        drSetSurfAngleTableEntry(index, (char *)lbl_8055EB04 + byteOffset,
-                    *(float *)((char *)lbl_8055EB04 + byteOffset + 0xDB4));
+        drSetSurfAngleTableEntry(index, (char *)playerFrameData + byteOffset,
+                    *(float *)((char *)playerFrameData + byteOffset + 0xDB4));
         index++;
         byteOffset += 4;
     } while (index < 0x4B);
@@ -821,7 +821,7 @@ loop:
 }
 
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
 long GetPlayerCarIndex(long playerIndex) {
     /* Return the car-manager entry index at +0x64 of the given player's config (negative index means current player). */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
@@ -838,7 +838,7 @@ long pollSlotConfigChange(long index, unsigned long *outHi, unsigned long *outLo
     volatile unsigned long *cache;
     unsigned long id;
 
-    entry = (volatile unsigned long *)((char *)lbl_8055EB04 + index * 0xE0);
+    entry = (volatile unsigned long *)((char *)playerFrameData + index * 0xE0);
     cache = (volatile unsigned long *)sSlotConfigIdCache;
     id = entry[0x70 / 4];
     if (id != cache[index]) {
@@ -861,7 +861,7 @@ void fn_801E86E8(long subjectIndex, long playerIndex) {
 
 long getPlayerConfigLong(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     /* Return the per-player long at +0x384 of the config block (negative index means current player). */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(long *)((char *)sPlayerConfigs + playerIndex * 4 + 0x384);
@@ -880,7 +880,7 @@ void *fn_801E8718(long playerIndex) {
  * index selects the current player. */
 float fn_801E8738(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x34);
 #undef sPlayerConfigs
@@ -947,7 +947,7 @@ void fn_801E882C(void) {
 #undef sGameInitialized
 }
 
-#define sPlayerConfigs lbl_8055EB04
+#define sPlayerConfigs playerFrameData
 
 /* Returns the 0..255 overlay fade value stored at +0xDB0 of the player-config
    block, or 255 when that block is not allocated. */
@@ -963,7 +963,7 @@ int getOverlayFadeValue(void) {
 float fn_801E8854(long playerIndex) {
     /* Return the float field at offset 0x54 of the indexed player's camera/viewport config; a negative index selects the current player. */
     #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-    #define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+    #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x54);
     #undef sPlayerConfigs
@@ -971,7 +971,7 @@ float fn_801E8854(long playerIndex) {
 }
 
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
 float getPlayerNearPlane(long playerIndex) {
     /* Return the float at +0x4C of the given player's config entry (negative index means current player). */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
@@ -984,7 +984,7 @@ float getPlayerNearPlane(long playerIndex) {
  * index selects the current player. */
 float getPlayerFarPlane(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return *(float *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x50);
 #undef CurrentPlayerIndex
@@ -995,7 +995,7 @@ float getPlayerFarPlane(long playerIndex) {
    per-player camera config table; a negative index means the current player. */
 void getPlayerViewportRect(long *outLeft, long *outTop, long *outRight, long *outBottom, long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C /* -1 sentinel: use the current player */
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
     long index = playerIndex;
     char *playerBase;
     if (index < 0) index = (long)CurrentPlayerIndex;
@@ -1015,7 +1015,7 @@ float GetPlayerSpeed(long playerIndex) {
        index selects the current player) by a scale factor from {1,1,2,2} chosen by
        racer count - 1. */
 #define CurrentPlayerIndex lbl_8055AF0C
-#define sPlayerConfigs lbl_8055EB04 /* array of 0xE0-byte per-player camera/viewport configs */
+#define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
 #define sRacerCount lbl_8055EB2C /* racer count cached from the active race object at +0x394 */
 #define sSpeedScaleTable lbl_802F99F8 /* per-racer-count speed scales: 1, 1, 2, 2 */
     long index = playerIndex;
@@ -1049,7 +1049,7 @@ long fn_801E897C(long playerIndex) {
    negative index selects the current player). */
 long fn_801E89A4(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C
-#define sPlayerConfigs lbl_8055EB04
+#define sPlayerConfigs playerFrameData
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return (*(unsigned long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x6C) >> 2) & 1;
 #undef CurrentPlayerIndex
@@ -1060,7 +1060,7 @@ long fn_801E89A4(long playerIndex) {
    entry at +0x6C (a negative index selects the current player). */
 long fn_801E89C8(long playerIndex) {
 #define CurrentPlayerIndex lbl_8055AF0C
-#define sPlayerConfigs     lbl_8055EB04
+#define sPlayerConfigs     playerFrameData
     if (playerIndex < 0) playerIndex = (long)CurrentPlayerIndex;
     return (*(unsigned long *)((char *)sPlayerConfigs + playerIndex * 0xE0 + 0x6C) >> 3) & 1;
 #undef CurrentPlayerIndex
