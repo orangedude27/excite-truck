@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8000D838(int *);
-extern int lbl_8055F018;
+extern int gStateDtorRecord2;
 extern int lbl_8055F020;
 extern int lbl_80497EF0[];
 #pragma scheduling invalid_target
@@ -10,7 +10,7 @@ extern int lbl_80497EF0[];
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
 void initStaticStateBlock2(void) {
     int initialValue;
-    fn_8000D838(&lbl_8055F018);
+    fn_8000D838(&gStateDtorRecord2);
     *(volatile int *)&lbl_8055F020 = 0x7F000000;
     ((volatile int *)lbl_80497EF0)[0] = 0;
     initialValue = 0x7B;
