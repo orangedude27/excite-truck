@@ -95,25 +95,25 @@ extern int __ieee754_rem_pio2(double, double *);
 
 extern unsigned char __current_locale[];
 extern double lbl_805609D8, lbl_805609E0, lbl_805609E8, lbl_805609F0, lbl_805609F8, lbl_80560A00, lbl_80560A08;
-volatile char mapStringCharTable(unsigned char *s)
+/* Map each byte of the NUL-terminated string s in place through the current locale's character table (ASCII 0-127 mapped, high bytes unchanged); used on filenames/paths. */ volatile char mapStringCharTable(unsigned char *s)
 {
-  unsigned char *base = __current_locale;
+  unsigned char *locale = __current_locale;
   int c;
-  unsigned char *p = s;
-  unsigned skip;
+  unsigned char *cursor = s;
+  unsigned passthrough;
   goto check;
   loop:
-  c = (signed char) (*p);
+  c = (signed char) (*cursor);
 
-  skip = 0;
+  passthrough = 0;
   if ((c < 0) || (c >= 256))
   {
-    skip = 1;
+    passthrough = 1;
   }
-  *p = ((c < 0) || (c >= 256)) ? (c) : (((unsigned char *) (*((unsigned int *) ((*((unsigned int *) (base + 0x38))) + 0x10))))[c]);
-  p++;
+  *cursor = ((c < 0) || (c >= 256)) ? (c) : (((unsigned char *) (*((unsigned int *) ((*((unsigned int *) (locale + 0x38))) + 0x10))))[c]);
+  cursor++;
   check:
-  c = (signed char) (*p);
+  c = (signed char) (*cursor);
 
   if (c != 0)
   {
