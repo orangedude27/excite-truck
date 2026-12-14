@@ -1290,7 +1290,7 @@ typedef struct LfoEntry {
 }
 #pragma pop
 /* Returns the byte at offset 0x5D of the indexed 0x88-byte entry, or 0 if unavailable. */
-unsigned char fn_80167544(int index) {
+unsigned char getAutomationEntryByte5D(int index) {
 #define IsSystemReady fn_801667F0
 #define gSystemData gAutomationList
     void *base;

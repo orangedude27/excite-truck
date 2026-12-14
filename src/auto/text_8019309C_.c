@@ -656,11 +656,13 @@ extern char lbl_80333284[], lbl_80333294[];
 extern "C" int fn_801769A8(void);
 extern "C" void fn_80193D30(void *arg0)
 {
+int __repair_literal;
+
   char *p = (char *) arg0;
   int temp2;
   int temp;
   float limit;
-  sAccumulatedDriverSpeed = lbl_80562144;
+  sAccumulatedDriverSpeed = 0.0f;
   limit = sCurrentGameTime;
   {
     int eq = (fn_801769B8() == 2);
@@ -676,48 +678,34 @@ extern "C" void fn_80193D30(void *arg0)
   memset(p + 0x220, 0, 0x1C);
   memset(p + 0x23C, 0, 0xC);
   memset(p + 0x2D4, 0, 0x28);
-  {
-    float zero = lbl_80562144;
-    temp = 0;
-    *((int *) (p + 0x260)) = temp;
-    *((int *) (p + 0x2C4)) = -1;
-    *((float *) (p + 0x2B8)) = zero;
-    *((float *) (p + 0x2C0)) = zero;
-    *((float *) (p + 0x264)) = zero;
-    *((int *) (p + 0x2D0)) = temp;
-    *((unsigned char *) (p + 0x2A7)) = temp;
-    memset(p + 0x218, 0, 4);
-    *((int *) (p + 0x210)) = temp;
-  }
-  {
-    int ident = gFrameCount;
-    float factor = lbl_805621A4;
-    *((int *) (p + 0x2B4)) = ident;
-    float unit = lbl_805621A0;
-    *((float *) (p + 0x1D4)) = unit;
-    *((float *) (p + 0x1F0)) = unit;
-    *((float *) (p + 0x1E8)) = unit;
-    *((float *) (p + 0x1E0)) = unit;
-    *((float *) (p + 0x1E4)) = unit;
-    *((float *) (p + 0x1EC)) = factor;
-    *((float *) (p + 0x1F4)) = unit;
-    *((float *) (p + 0x1F8)) = unit;
-    *((float *) (p + 0x1FC)) = unit;
-    *((float *) (p + 0x204)) = unit;
-    {
-      float value = fn_80193D20();
-      float zero = lbl_80562144;
-      *((float *) (p + 0x200)) = value;
-      *((float *) (p + 0x20C)) = zero;
-    }
-  }
+  *((int *) (p + 0x260)) = 0;
+  *((int *) (p + 0x2C4)) = -1;
+  *((float *) (p + 0x2B8)) = 0.0f;
+  *((float *) (p + 0x2C0)) = 0.0f;
+  *((float *) (p + 0x264)) = 0.0f;
+  *((int *) (p + 0x2D0)) = 0;
+  *((unsigned char *) (p + 0x2A7)) = 0;
+  memset(p + 0x218, 0, 4);
+  *((int *) (p + 0x210)) = 0;
+  *((int *) (p + 0x2B4)) = gFrameCount;
+  *((float *) (p + 0x1D4)) = -1000.0f;
+  *((float *) (p + 0x1F0)) = -1000.0f;
+  *((float *) (p + 0x1E8)) = -1000.0f;
+  *((float *) (p + 0x1E0)) = -1000.0f;
+  *((float *) (p + 0x1E4)) = -1000.0f;
+  *((float *) (p + 0x1EC)) = -1.0f;
+  *((float *) (p + 0x1F4)) = -1000.0f;
+  *((float *) (p + 0x1F8)) = -1000.0f;
+  *((float *) (p + 0x1FC)) = -1000.0f;
+  *((float *) (p + 0x204)) = -1000.0f;
+  *((float *) (p + 0x200)) = fn_80193D20();
+  *((float *) (p + 0x20C)) = 0.0f;
   if (fn_801769A8() & 0x800)
   {
     void *vehicle = *((void **) (p + 0x294));
     if ((*((int *) (((char *) vehicle) + 0x1F0))) != 0x50)
     {
-      temp = 1;
-      *((unsigned char *) (p + 0x2A5)) = temp;
+      *((unsigned char *) (p + 0x2A5)) = 1;
       temp2 = 0;
       *((unsigned char *) (p + 0x208)) = temp2;
       memset(p + 0x26C, 0, 0x20);
@@ -727,20 +715,14 @@ extern "C" void fn_80193D30(void *arg0)
     void *sub = *((void **) (p + 0x28C));
     *((int *) (p + 0x288)) = ((DummyVt_80193D30_A *) sub)->d2();
   }
-  {
-    float speed = lbl_80562160;
-    float minimum = lbl_80562140;
-    float scale = lbl_805621A8;
-    float zero = lbl_80562144;
-    *((float *) (p + 0x25C)) = zero;
-    *((float *) (p + 0x144)) = zero;
-    *((float *) (p + 0x148)) = zero;
-    *((float *) (p + 0x14C)) = minimum;
-    *((float *) (p + 0x150)) = zero;
-    *((int *) (p + 0x140)) = temp2;
-    *((float *) (p + 0x2BC)) = scale;
-    *((float *) (p + 0x1C)) = speed;
-  }
+  *((float *) (p + 0x25C)) = 0.0f;
+  *((float *) (p + 0x144)) = 0.0f;
+  *((float *) (p + 0x148)) = 0.0f;
+  *((float *) (p + 0x14C)) = 1.0f;
+  *((float *) (p + 0x150)) = 0.0f;
+  *((int *) (p + 0x140)) = temp2;
+  *((float *) (p + 0x1C)) = 4.44444465637207f;
+  *((float *) (p + 0x2BC)) = 6.0f;
   {
     void *vehicle = *((void **) (p + 0x294));
     void *callback = *((void **) (((char *) vehicle) + 0x2C0));
@@ -753,55 +735,46 @@ extern "C" void fn_80193D30(void *arg0)
   *((int *) (p + 0x29C)) = getAiSkillSpeedEntry(*((int *) (p + 0x290)));
   if (fn_801667F0() != 0)
   {
-    ((void (*)(int, float)) fn_8013B6A4)(*((int *) (p + 0x290)), lbl_80562140);
+    ((void (*)(int, float)) fn_8013B6A4)(*((int *) (p + 0x290)), 1.0f);
   }
-  {
-    float zero = lbl_80562144;
-    *((float *) (p + 0x254)) = zero;
-    float maximum = lbl_8056215C;
-    *((float *) (p + 0x2A8)) = zero;
-    *((float *) (p + 0x258)) = maximum;
-    *((float *) (p + 0x2A0)) = zero;
-  }
+  *((float *) (p + 0x254)) = 0.0f;
+  *((float *) (p + 0x258)) = 0.5f;
+  *((float *) (p + 0x2A8)) = 0.0f;
+  *((float *) (p + 0x2A0)) = 0.0f;
   memset(p + 0x2FC, 0, 0xC);
-  *((unsigned char *) (p + 0x250)) = 0;
   *((unsigned char *) (p + 0x74)) = 0;
-  {
-    float extra = lbl_805621AC;
-    float unit = lbl_805621A0;
-    float zero = lbl_80562144;
-    *((float *) (p + 0xE8)) = zero;
-    *((float *) (p + 0xE0)) = zero;
-    *((float *) (p + 0xF0)) = zero;
-    *((float *) (p + 0xF4)) = zero;
-    *((int *) (p + 0x118)) = -1;
-    *((int *) (p + 0x114)) = -1;
-    *((float *) (p + 0x248)) = zero;
-    *((float *) (p + 0x234)) = unit;
-    *((float *) (p + 0x22C)) = unit;
-    *((float *) (p + 0x224)) = zero;
-    *((float *) (p + 0x228)) = zero;
-    *((float *) (p + 0x220)) = zero;
-    *((float *) (p + 0x244)) = zero;
-    *((float *) (p + 0x240)) = zero;
-    *((float *) (p + 0x23C)) = zero;
-    *((int *) (p + 0x13C)) = -1;
-    *((unsigned char *) (p + 0x11C)) = 0;
-    *((float *) (p + 0x120)) = zero;
-    *((int *) (p + 0x98)) = 0;
-    *((float *) (p + 0x94)) = unit;
-    *((int *) (p + 0xC0)) = 0;
-    *((float *) (p + 0xBC)) = extra;
-    *((unsigned char *) (p + 0x9C)) = 0;
-    *((unsigned char *) (p + 0x74)) = 0;
-    *((float *) (p + 0xC4)) = zero;
-    *((float *) (p + 0xD0)) = zero;
-    *((float *) (p + 0xC8)) = zero;
-    *((float *) (p + 0xD4)) = zero;
-    *((unsigned char *) (p + 0xFC)) = 0;
-    *((int *) (p + 0x100)) = 0;
-    *((int *) (((char *) (*((void **) (p + 0x164)))) + 0xC)) = 0;
-  }
+  *((unsigned char *) (p + 0x250)) = 0;
+  *((float *) (p + 0xE8)) = 0.0f;
+  *((float *) (p + 0xE0)) = 0.0f;
+  *((float *) (p + 0xF0)) = 0.0f;
+  *((float *) (p + 0xF4)) = 0.0f;
+  *((int *) (p + 0x118)) = -1;
+  *((int *) (p + 0x114)) = -1;
+  *((float *) (p + 0x248)) = 0.0f;
+  *((float *) (p + 0x234)) = -1000.0f;
+  *((float *) (p + 0x22C)) = -1000.0f;
+  *((float *) (p + 0x224)) = 0.0f;
+  *((float *) (p + 0x228)) = 0.0f;
+  *((float *) (p + 0x220)) = 0.0f;
+  *((float *) (p + 0x244)) = 0.0f;
+  *((float *) (p + 0x240)) = 0.0f;
+  *((float *) (p + 0x23C)) = 0.0f;
+  *((int *) (p + 0x13C)) = -1;
+  *((unsigned char *) (p + 0x11C)) = 0;
+  *((float *) (p + 0x120)) = 0.0f;
+  *((int *) (p + 0x98)) = 0;
+  *((float *) (p + 0x94)) = -1000.0f;
+  *((int *) (p + 0xC0)) = 0;
+  *((float *) (p + 0xBC)) = 1000.0f;
+  *((unsigned char *) (p + 0x9C)) = 0;
+  *((unsigned char *) (p + 0x74)) = 0;
+  *((float *) (p + 0xC4)) = 0.0f;
+  *((float *) (p + 0xD0)) = 0.0f;
+  *((float *) (p + 0xC8)) = 0.0f;
+  *((float *) (p + 0xD4)) = 0.0f;
+  *((unsigned char *) (p + 0xFC)) = 0;
+  *((int *) (p + 0x100)) = 0;
+  *((int *) (((char *) (*((void **) (p + 0x164)))) + 0xC)) = 0;
   if ((*((int *) (((char *) (*((void **) (p + 0x294)))) + 0x1F0))) == 0x50)
   {
     fn_801B30D0(*((int *) (p + 0x290)));
@@ -820,16 +793,15 @@ extern "C" void fn_80193D30(void *arg0)
       Deity_startPathFollow(*((int *) (p + 0x290)));
     }
   }
-  *((float *) (p + 0x1D0)) = lbl_80562180;
+  *((float *) (p + 0x1D0)) = -999.0f;
   ((DummyVt_80193D30_C *) (p + 0x19C))->d1(0);
   ((DummyVt_80193D30_C *) (p + 0x168))->d1(0);
   fn_80195D80(arg0, limit);
   *((int *) (p + 0x268)) = 6;
-  *((unsigned char *) (p + 0x2A6)) = 0;
-  *((float *) (p + 0x21C)) = lbl_80562140;
   {
     float *src = (float *) (*((void **) (p + 0x2C8)));
-    int slot = (*((int *) (p + 0x290))) * 4;
+    *((unsigned char *) (p + 0x2A6)) = 0;
+    *((float *) (p + 0x21C)) = 1.0f;
     *((float *) (p + 0x2E0)) = src[0x44 / 4];
     *((float *) (p + 0x2E4)) = src[0x48 / 4];
     *((float *) (p + 0x2E8)) = src[0x4C / 4];
@@ -840,7 +812,9 @@ extern "C" void fn_80193D30(void *arg0)
     *((void **) (p + 0x2D4)) = p + 0x2E0;
     *((void **) (p + 0x2D8)) = p + 0x2E0;
     *((float *) (p + 0x2DC)) = limit;
-    *((int *) (p + 4)) = slot;
+__repair_literal = 4;
+
+    *((int *) (p + 4)) = (*((int *) (p + 0x290))) * __repair_literal;
   }
 }
 #pragma pop
@@ -1682,7 +1656,7 @@ extern void fn_801981A0(void *, void *);
 extern void fn_8019743C(AIDriver *, void *);
 extern void fn_80197BD0(AIDriver *, AIDriverControlOut *);
 extern void steerAIDriverOutputVector(void *, float *);
-extern unsigned char fn_80167544(int);
+extern unsigned char getAutomationEntryByte5D(int);
 /* Compute the AI driver's target position by blending the path waypoint values at +0x24 of the
  * two cursors (cursorA / cursorB), then run the driver smoothing, steering and output update passes. */
 void updateAIDriverTarget(void *self, void *out)
@@ -1811,7 +1785,7 @@ void updateAIDriverTarget(void *self, void *out)
   fn_8019743C(self, out);
   fn_80197BD0(self, out);
   steerAIDriverOutputVector(self, out);
-  flags = ((int (*)(int)) fn_80167544)(driver->deityIndex);
+  flags = ((int (*)(int)) getAutomationEntryByte5D)(driver->deityIndex);
   if (flags != 0)
   {
     driver->flags |= 0x50;
