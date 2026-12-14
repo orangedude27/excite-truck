@@ -112,7 +112,7 @@ void destroyRoadObjectPool(void *);
 void destroyRenderEntry(void *);
 void destroyRecordManager(void **);
 int releaseTextureRef(void);
-void* fn_802B8DA0(void* arg0, s32 arg1) {
+void* destroyRenderEntryCache(void* arg0, s32 arg1) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
     if (arg0 != 0) {
         if (arg0 != 0) {
@@ -798,57 +798,58 @@ int fn_802B9B50(int **lhs, int **rhs) {
 }
 
 #pragma scheduling invalid_target
-void fn_802B9B68(void) {
-    struct Manager {
-        void *pool;
-        void *records;
-        int index;
-        int count;
-        void *allocation;
-    };
-    struct Manager *manager;
-    char *base = lbl_8034A990;
-    void *memory;
+void fn_802B9B68(void)
+{
+  struct Manager
+  {
     void *pool;
     void *records;
-    void *entry;
-    int i;
-    int offset;
     int index;
-
-    fn_802B8AE0(base + 0xC, &lbl_8055FA6C);
-    fn_802B8AE0(base + 0x18, &lbl_8055FA70);
-    memset(sRenderEntryCache, 0, 0x10);
-    manager = operatorNew(0x14, base + 0x24);
-    if (manager != 0) {
-        memory = ((void *(*)(int, void *))operatorNewArray)(0x5010, &lbl_8055CEF0);
-        manager->records = ((void *(*)(void *, void (*)(void *),
-                          void *(*)(void *, s32), int, int))constructNewArray)(
-            memory, fn_802B9CF4, fn_802B9C9C, 0x10, 0x500);
-        manager->count = 0x500;
-        manager->index = 0;
-        manager->allocation = manager->records;
-        manager->pool = ((void *(*)(int, void *))operatorNewArray)(
-            manager->count << 4, lbl_8034AA1C);
-        i = 0;
-        offset = 0;
-        while (i < manager->count) {
-            index = manager->index;
-            i++;
-            pool = manager->pool;
-            records = manager->records;
-            manager->index = index + 1;
-            ((void **)records)[index] = (char *)pool + offset;
-            offset += 0x10;
-            entry = (char *)records + index * 0x10;
-            *(int *)((char *)entry + 8) = 4;
-            *(int *)((char *)entry + 4) = 0;
-        }
-        manager->index = 0;
+    int count;
+    void *allocation;
+  };
+  char *base = lbl_8034A990;
+  struct Manager *manager;
+  void *memory;
+  void *pool;
+  void *records;
+  void *entry;
+  int offset;
+  int i;
+  int index;
+  fn_802B8AE0(base + 0xC, &lbl_8055FA6C);
+  fn_802B8AE0(base + 0x18, &lbl_8055FA70);
+  memset(sRenderEntryCache, 0, 0x10);
+  manager = (0, operatorNew(0x14, base + 0x24));
+  if (manager != 0)
+  {
+    memory = ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0);
+    manager->records = ((void *(*)(void *, void (*)(void *), void *(*)(void *, s32), int, int)) constructNewArray)(memory, fn_802B9CF4, fn_802B9C9C, 0x10, 0x500);
+    manager->count = 0x500;
+    manager->index = 0;
+    manager->allocation = manager->records;
+    manager->pool = ((void *(*)(int, void *)) operatorNewArray)(0x500 << 4, lbl_8034AA1C);
+    i = 0;
+    offset = 0;
+    while (i < manager->count)
+    {
+      index = (0, manager->index);
+      i++;
+      pool = manager->pool;
+      records = manager->records;
+      manager->index = index + 1;
+      ((void **) records)[index] = ((char *) pool) + offset;
+      offset += 0x10;
+      entry = ((char *) records) + (index * 0x10);
+      *((int *) (((char *) entry) + 8)) = 4;
+      *((int *) (((char *) entry) + 4)) = 0;
     }
-    lbl_8055FA74 = manager;
-    gTreeShadowListPool = 0;
-    lbl_8055FA78 = 0;
+
+    manager->index = (double) 0;
+  }
+  lbl_8055FA74 = manager;
+  gTreeShadowListPool = 0;
+  lbl_8055FA78 = 0;
 }
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */

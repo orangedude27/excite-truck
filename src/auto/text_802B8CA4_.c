@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern void fn_802B8DF8(void);
-extern void fn_802B8DA0(void);
+extern void destroyRenderEntryCache(void);
 extern void __register_global_object(void *, void *, void *, void *, void *, void *, void *, void *, float, float, float);
 __declspec(section ".sdata") extern unsigned char lbl_8055F9F0[];
 __declspec(section ".sdata") extern int lbl_8055F9F8;
@@ -47,5 +47,5 @@ void fn_802B8CA4(void) {
     q[1] = 0;
     q[0] = (unsigned int)(q + 3);
     q[2] = 0x20;
-    ((void (*)(void *, void *, void *))__register_global_object)(q, fn_802B8DA0, (void *)(base + 0x12ac / 4));
+    ((void (*)(void *, void *, void *))__register_global_object)(q, destroyRenderEntryCache, (void *)(base + 0x12ac / 4));
 }
