@@ -3931,17 +3931,18 @@ int getTitlePlaneValue(void *__restrict plane) {
 }
 
 /* Refresh this object: query its value (vtable slot 8) and apply it back (vtable slot 10). */
-void refreshObjectValue(void *arg0) {
-    void *obj = arg0;
+void refreshObjectValue(void *self) {
+    void *obj = self;
     int value;
 #pragma cplusplus on
-    struct Object {
+    struct ValueObject {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual int getValue(); virtual void v9(); virtual void applyValue(int);
     };
-    value = ((struct Object *)obj)->getValue();
-    ((struct Object *)obj)->applyValue(value);
+    /* Query the object's current value and write it straight back. */
+    value = ((struct ValueObject *)obj)->getValue();
+    ((struct ValueObject *)obj)->applyValue(value);
 #pragma cplusplus reset
 }
 
