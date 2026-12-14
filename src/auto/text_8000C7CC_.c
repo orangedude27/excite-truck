@@ -413,7 +413,7 @@ s32 fn_8000D764(void) {
 
 extern s32 isBootOption400Set(void);
 /* Return 1 when boot option bit 0x400 (lbl_8055D5A0 bit 10) is clear. */
-s32 fn_8000C7CC(void) {
+s32 isBootOption400Clear(void) {
     return isBootOption400Set() == 0;
 }
 
@@ -422,11 +422,11 @@ s32 fn_8000C7CC(void) {
 u32 fn_8000C7F4(s32 slot) {
     /* Whether the menu may offer the queried slot (the four slots are drawn and
      * cycled through with this test, and fn_8000C840's own check).  With the
-     * usual boot option -- bit 0x400 clear, which fn_8000C7CC reports as 1 --
+     * usual boot option -- bit 0x400 clear, which isBootOption400Clear reports as 1 --
      * every slot is offered.  With that option set, slot 2 is hidden: the
      * (2-slot)|(slot-2) pair is zero only for slot 2, so its sign bit shifted
      * down gives 0 there and 1 for every other slot. */
-#define BootOptionOffersAllSlots fn_8000C7CC /* 1 when boot option bit 0x400 is clear */
+#define BootOptionOffersAllSlots isBootOption400Clear /* 1 when boot option bit 0x400 is clear */
 #define HiddenSlot 2
 
     switch (BootOptionOffersAllSlots()) {
