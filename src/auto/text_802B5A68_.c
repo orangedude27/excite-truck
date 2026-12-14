@@ -81,7 +81,7 @@ extern void fn_80128668(void*);
 extern const char lbl_8055CE48[];
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *destroyDebugGlobalObject(void *object, s32 shouldFree) {
+/* Global-object destructor: zero the 3-word object header and free the object when shouldFree is set. */ void *destroyDebugGlobalObject(void *object, s32 shouldFree) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
