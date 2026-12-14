@@ -2,14 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int sCtorDtorRecord;
-extern int lbl_8055E610;
+extern int sCtorStateWord;
 extern int lbl_80435728[];
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_801AE5B0(void) {
     /* Initialize a small global state block and its associated flag word. */
-#define stateWord  lbl_8055E610
+#define stateWord  sCtorStateWord
 #define stateBlock lbl_80435728
     int v;
     fn_8000D838(&sCtorDtorRecord);
