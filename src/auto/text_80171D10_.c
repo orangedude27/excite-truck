@@ -195,7 +195,7 @@ void fn_80171D94(int unused) {
 }
 
 #pragma dont_inline on
-int isPointInBoundSet(void *point) {
+/* Returns 1 if the 2D point (x, z) is inside the global bound-set area container. */ int isPointInBoundSet(void *point) {
     extern int pointInContainer(int, float, float);
     extern int gBoundSetContainer;
 
