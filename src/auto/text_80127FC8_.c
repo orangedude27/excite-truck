@@ -4,6 +4,38 @@
 extern void fn_8000D838(void *);
 extern unsigned char gBgTaskTable[];
 extern unsigned char lbl_8055DF68;
+
+#pragma cplusplus on
+extern "C" void fn_8000D838(void *);
+
+struct BgTaskEntry {
+    int a;
+    int b;
+    int c;
+    unsigned char d;
+    BgTaskEntry() {
+        c = 0;
+        a = 0;
+        b = 0;
+        d = 0;
+    }
+};
+
+struct BgTaskTable {
+    unsigned char flag;
+    int field4;
+    BgTaskEntry first;
+    BgTaskEntry list[9];
+    BgTaskTable() {
+        flag = 0;
+        field4 = 0;
+    }
+};
+
+inline void *operator new(unsigned long, void *p) {
+    return p;
+}
+#pragma cplusplus reset
 void fn_80127FC8(void) {
     unsigned char *end;
     unsigned char *p;
