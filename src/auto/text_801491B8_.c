@@ -18,7 +18,7 @@ extern s32 fn_8014ADD0(void *);
 extern s32 fn_8014ADD8(void *);
 extern void fn_8014AE1C(void *, void *);
 extern void fn_8014AE54(void *);
-extern void fn_8014AE60(void *);
+extern void removeNodeFromList(void *);
 extern s32 fn_8014AEB8(void *);
 extern s32 fn_8014AEC0(void *);
 extern f32 fn_8014AEC8(void *);
@@ -902,7 +902,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
                   {
                     fn_80142B60((void *) 1);
                   }
-                  fn_8014AE60(it);
+                  removeNodeFromList(it);
                   fn_8014AE54(*((void **) (r24 + 0x1254)));
                 }
               }
@@ -911,7 +911,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
         }
         else
         {
-          fn_8014AE60(it);
+          removeNodeFromList(it);
           fn_8014AE1C(r24 + 0x1244, (void *) fn_8014AEB8(it));
         }
       }
@@ -1119,7 +1119,7 @@ void fn_8014AE54(void *node) {
 }
 
 /* Removes a node from the doubly-linked list referenced by the iterator/unlink context. */
-void fn_8014AE60(void *context) {
+void removeNodeFromList(void *context) {
     struct Node8014AE60 { u8 pad[0x11C]; struct Node8014AE60 *prev; struct Node8014AE60 *next; };
     struct Head8014AE60 { struct Node8014AE60 *first; struct Node8014AE60 *last; };
     struct Head8014AE60 *list;
