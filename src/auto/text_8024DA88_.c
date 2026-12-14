@@ -12,7 +12,7 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Initialize a small global state block and its associated flag word. */
-void fn_8024DA88(void) {
+void initEventPathMenuState(void) {
 #define sInitArg lbl_8055F2B8
 #define sStateBlock lbl_804989E8
 #define sStateWord lbl_8055F2C0
@@ -37,5 +37,5 @@ void fn_8024DA88(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8024DA88_0)(void) = fn_8024DA88;
+__declspec(section ".ctors") void (* const _ctor_fn_8024DA88_0)(void) = initEventPathMenuState;
 #pragma force_active reset
