@@ -1284,7 +1284,7 @@ void fn_80179110(void) {
 extern int fn_802E4C18(int);
 extern int fn_801787B4(void *);
 extern void fn_80177F40(void);
-extern long lbl_80430850[];
+extern long sFrameStepTimer[];
 #pragma cplusplus on
 /* Post-race physics step: run each registered object's vtable+0x14 hook. */ extern "C" void runPostRaceObjectUpdates(void) {
     /* Post-race physics step (flagged by sPostRacePhysicsPending, cleared by stepPhysicsStateMachine):
@@ -1578,13 +1578,13 @@ extern "C" void fn_80179320(void)
   fn_801777A8();
 }
 #pragma cplusplus off
-/* Enable a flag via fn_802E4C18, query iteration count for lbl_80430850 via fn_801787B4, then run fn_80177F40 that many times. */
+/* Enable a flag via fn_802E4C18, query iteration count for sFrameStepTimer via fn_801787B4, then run fn_80177F40 that many times. */
 void runCatchUpFrameUpdates(void) {
     long iterationCount;
     long i;
 
     fn_802E4C18(1);
-    iterationCount = fn_801787B4(&lbl_80430850);
+    iterationCount = fn_801787B4(&sFrameStepTimer);
     i = 0;
     while (i < iterationCount) {
         fn_80177F40();
@@ -1715,7 +1715,7 @@ long fn_801796EC(long eventType, long payload, long size) {
 
 float fn_8017970C(void) {
     /* Return the global object's counter value scaled to a time-like float. */
-#define sGlobalObject lbl_80430850
+#define sGlobalObject sFrameStepTimer
 #define sCounterToTimeScale animLerpScale
 
     return sCounterToTimeScale * (float)getCountdownWholeUnits((long *)sGlobalObject);
@@ -1985,7 +1985,7 @@ extern long operatorNew(long, void *);
 extern long constructNetCar(void);
 extern unsigned char lbl_8055E45E;
 extern long appendTaggedRecord(long *, long, long, long, long);
-extern long lbl_80430850[];
+extern long sFrameStepTimer[];
 extern long getCountdownWholeUnits(long *);
 extern float animLerpScale;
 extern double lbl_80561B70;

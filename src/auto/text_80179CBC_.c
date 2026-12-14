@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern int lbl_8055E408;
 extern int lbl_8055E410;
-extern int lbl_80430850[7];
+extern int sFrameStepTimer[7];
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -12,7 +12,7 @@ extern int lbl_80430850[7];
 void fn_80179CBC(void) {
 #define sStateNode lbl_8055E408
 #define sStateMagic lbl_8055E410
-#define sTrackedObject lbl_80430850
+#define sTrackedObject sFrameStepTimer
     register int zeroValue asm("r0");
     volatile char *objectBase;
     int flagValue;
