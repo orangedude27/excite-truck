@@ -407,23 +407,22 @@ int textCountChar(const char *str, char ch) {
 #pragma pop
 
 #pragma scheduling invalid_target
-void measureTextWidthN(void *font, const char *text, int length) {
+float measureTextWidthN(void *vectorFont, const char *text, int length) {
     /* Measure the width of the first `length` bytes of `text` with a UI
      * style's outline font (UIStyle.vectorFont, UIStyle+8).
      *
      * The measurer getTextWidth only takes a NUL-terminated string, so the run
      * is copied into a 2 KiB stack buffer and closed with a NUL before it is
-     * measured with no extra line spacing.  Its width is not used here but is
-     * left in f1, which is how the callers read it back -- they reach this
-     * function through a float (*)(void *, char *, int) cast.
-     * Proposed name: MeasureTextWidthN */
+     * measured with no extra line spacing.  The width is left in f1, which is
+     * how the callers read it back -- they reach this function through a
+     * float (*)(void *, char *, int) cast. */
     #define NO_EXTRA_SPACING lbl_80563588 /* 1.0f: the font's own line height */
 
     char line[0x800];
 
     strncpy(line, text, length);
     line[length] = 0;
-    getTextWidth(font, line, NO_EXTRA_SPACING);
+    getTextWidth(vectorFont, line, NO_EXTRA_SPACING);
     #undef NO_EXTRA_SPACING
 }
 #pragma scheduling on
