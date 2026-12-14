@@ -146,7 +146,7 @@ extern void getGameTimeSeconds(void);
 extern char centerItemColorPanicMsg[];
 extern s32 Abend_Panic(void *, ...);
 extern char sCountdownLowSoundName[];
-extern char lbl_802FC42C[];
+extern char sCountdownHighSoundName[];
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
@@ -176,7 +176,7 @@ void initCountdown(void) {
     createFlag = 1;
     gCountdownFileHandle = ArtSetGet();
     gCountdownLowSound = (UnkF22C *)createSoundObject(sCountdownLowSoundName, createFlag);
-    gCountdownHighSound = (UnkF22C *)createSoundObject(lbl_802FC42C, createFlag);
+    gCountdownHighSound = (UnkF22C *)createSoundObject(sCountdownHighSoundName, createFlag);
 }
 
 #pragma push
