@@ -1040,7 +1040,7 @@ extern s32 physicsListenerTable[];
     }
 }
 
-extern char lbl_80331850[];
+extern char sDuplicatePhysicsListenerMsg[];
 /* Register a physics state listener, panicking if it is already registered. */
 void registerPhysicsStateListener(u32 listener) {
     s32 listenerCount = physicsListenerCount;
@@ -1048,7 +1048,7 @@ void registerPhysicsStateListener(u32 listener) {
     s32 i;
     for (i = listenerCount; i > 0; --i) {
         if (listener == *entry) {
-            Abend_Panic(lbl_80331850);
+            Abend_Panic(sDuplicatePhysicsListenerMsg);
             return;
         }
         entry++;
