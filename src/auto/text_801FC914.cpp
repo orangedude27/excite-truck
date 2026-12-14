@@ -1670,8 +1670,9 @@ extern "C" void fn_801FF168(void) {
 }
 
 #pragma small_data off
+/* Small drone manager per-frame tick: when the frame delta is not (nearly) zero,
+ * advance the drone pool table (PathPoolTable) at +0xE08 by it. */
 extern "C" void updateSmallDronePools(void *obj) {
-    /* Apply the current delta (if nonzero) to the subobject at offset 0xE08. */
     float value = readFrameTime();
     if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
         updatePathPools((char *)obj + 0xE08, value);
