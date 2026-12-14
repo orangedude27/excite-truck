@@ -1517,7 +1517,7 @@ extern "C" s32 stricmp(const char *, const char *);
     return self;
 }
 
-extern "C" void fn_801587CC(void *container) {
+extern "C" void resetRecordCounters(void *container) {
     /* Clear the first four fields of each 0x38-byte record in the container's data array. */
     f32 zeroFloat = F32_ZERO;
     s32 index = 0;
