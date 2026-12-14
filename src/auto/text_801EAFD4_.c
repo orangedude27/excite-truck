@@ -750,13 +750,13 @@ void fn_801EBD14(void) {
 
 }
 
-void updatePlayerWaterReflection(s32 playerIndex) {
-    f32 value;
+/* In multiplayer (racer count > 1), read the player's config value and refresh the water-surface reflection for it. */ void updatePlayerWaterReflection(s32 playerIndex) {
+    f32 waterValue;
     /* In multiplayer, notify the player's race slot of its current value. */
     if (GetRacerCount() > 1) {
-        value = fn_801E8738(playerIndex);
+        waterValue = fn_801E8738(playerIndex);
         fn_801E8718(playerIndex);
-        renderWaterReflection(value);
+        renderWaterReflection(waterValue);
     }
 }
 
