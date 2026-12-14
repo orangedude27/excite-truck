@@ -126,7 +126,7 @@ int releaseTextureRef(void);
     return object;
 }
 
-void* destroyRenderGlobalObject(void* arg0, s32 arg1) {
+/* Global-object destructor: zero the 3-word object-list header and free the list when shouldDelete is set. */ void* destroyRenderGlobalObject(void* arg0, s32 arg1) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
     if (arg0 != 0) {
         if (arg0 != 0) {
