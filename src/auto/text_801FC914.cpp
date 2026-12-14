@@ -218,7 +218,7 @@ void* fn_801FCA14(void* object, int deleteFlag) {
     return object;
 }
 
-extern "C" void initDronePathSegment(void* arg0, int arg1, int arg2) {
+/* Initialize a DronePath segment from a spawn record: store the pool name and source object, clear state, install an identity transform (lbl_80563030=1.0, lbl_80563034=0.0), and mark it unplaced (index -1). */ extern "C" void initDronePathSegment(void* segment, int spawnRecord, int poolName) {
     /* Initialize a DronePath segment from a spawn record: set its pool name and
      * source object, clear state, install an identity transform, and mark it
      * unplaced (index -1). */
@@ -226,23 +226,23 @@ extern "C" void initDronePathSegment(void* arg0, int arg1, int arg2) {
     float one;
     zero = lbl_80563034;
     one = lbl_80563030;
-    int source = *(int*)((char*)arg1 + 4);
-    *(int*)((char*)arg0 + 0) = arg2;
-    *(int*)((char*)arg0 + 4) = 0;
-    *(int*)((char*)arg0 + 8) = source;
-    *(float*)((char*)arg0 + 0xc) = one;
-    *(float*)((char*)arg0 + 0x10) = zero;
-    *(float*)((char*)arg0 + 0x14) = zero;
-    *(float*)((char*)arg0 + 0x18) = zero;
-    *(float*)((char*)arg0 + 0x1c) = one;
-    *(float*)((char*)arg0 + 0x20) = zero;
-    *(float*)((char*)arg0 + 0x24) = zero;
-    *(float*)((char*)arg0 + 0x28) = zero;
-    *(float*)((char*)arg0 + 0x2c) = one;
-    *(float*)((char*)arg0 + 0x30) = zero;
-    *(float*)((char*)arg0 + 0x34) = zero;
-    *(float*)((char*)arg0 + 0x38) = zero;
-    *(int*)((char*)arg0 + 0x3C) = -1;
+    int source = *(int*)((char*)spawnRecord + 4);
+    *(int*)((char*)segment + 0) = poolName;
+    *(int*)((char*)segment + 4) = 0;
+    *(int*)((char*)segment + 8) = source;
+    *(float*)((char*)segment + 0xc) = one;
+    *(float*)((char*)segment + 0x10) = zero;
+    *(float*)((char*)segment + 0x14) = zero;
+    *(float*)((char*)segment + 0x18) = zero;
+    *(float*)((char*)segment + 0x1c) = one;
+    *(float*)((char*)segment + 0x20) = zero;
+    *(float*)((char*)segment + 0x24) = zero;
+    *(float*)((char*)segment + 0x28) = zero;
+    *(float*)((char*)segment + 0x2c) = one;
+    *(float*)((char*)segment + 0x30) = zero;
+    *(float*)((char*)segment + 0x34) = zero;
+    *(float*)((char*)segment + 0x38) = zero;
+    *(int*)((char*)segment + 0x3C) = -1;
 }
 
 extern "C" void fn_801FCB40(void*, float);
