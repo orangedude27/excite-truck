@@ -1616,19 +1616,20 @@ void fn_801F3EA0(void) {
 }
 extern int mlistSetEntryFlag(int, int, int);
 extern int lbl_8033A7A0_arr[];
-void *destroyXFader(void *arg0, int arg1) {
+void *destroyXFader(void *fader, int deleteFlag) {
     extern int lbl_8033A7A0[];
-#define vtable_801F3EF8 lbl_8033A7A0
+#define XFader_vtable lbl_8033A7A0
 #define DeleteObject fn_80128668
-    /* Construct/destroy helper: set vtable, optionally delete the object, and return it. */
-    if (arg0 != 0) {
-        *(void * volatile *)arg0 = (void *)&vtable_801F3EF8[0];
-        if (arg1 > 0) {
+    /* XFader virtual destructor: reinstall the XFader vtable, release the object
+     * when the deleting flag is positive, and return the object either way. */
+    if (fader != 0) {
+        *(void * volatile *)fader = (void *)&XFader_vtable[0];
+        if (deleteFlag > 0) {
             DeleteObject();
         }
     }
-    return arg0;
-#undef vtable_801F3EF8
+    return fader;
+#undef XFader_vtable
 #undef DeleteObject
 }
 /* RealName: SwapTwoDwordByteOrder_801F3F44 */
