@@ -342,9 +342,6 @@ extern "C" void *createTreeVolumeTube(const void *curve, int shapeType, float sc
 }
 #pragma cplusplus reset
 
-struct CurveSub {
-    int w[6];
-};
 struct CurveData {
     int w0, w1, w2, w3, w4, w5;
     float f6;
