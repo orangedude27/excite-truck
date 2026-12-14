@@ -505,7 +505,7 @@ s32 fn_80287B94(s32 min, s32 max) {
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
 /* Construct a per-car effect-table entry: zero its 0x28-byte record and return it. */
-void *fn_80287C30(void *arg0) {
+void *constructCarEffectEntry(void *arg0) {
     typedef struct { s32 handle; u8 values[0x20]; s32 tail; } EffectEntry;
     EffectEntry *entry = (EffectEntry *)arg0;
     entry->handle = 0;
@@ -707,7 +707,7 @@ void initCarEffectTable(void) {
     extern char lbl_80348A74[]; /* "efx car tab": the array's name for the allocator */
     int entryCount = getRealCarRecordCount();
     int tableBuffer = operatorNewArray(entryCount * 0x28 + 0x10, lbl_80348A74, entryCount * 0x28);
-    gCarEffectTable = constructNewArray(tableBuffer, fn_80287C30, destroyCarEffectEntry, 0x28, entryCount);
+    gCarEffectTable = constructNewArray(tableBuffer, constructCarEffectEntry, destroyCarEffectEntry, 0x28, entryCount);
     {
         int *slotCursor = gCarEffectIdTable;
         int entryOffset;
