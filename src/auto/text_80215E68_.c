@@ -23,7 +23,7 @@ extern u8 sUiFadeActive;
 extern u8 lbl_8055F024;
 extern u32 sWindowGroupTable[16];
 extern s32 DrawList_beginFrame(void);
-extern s32 fn_80216244(void);
+extern s32 drawUiWindowGroups(void);
 extern s32 sScreenWidth, sScreenHeight;
 extern void updateActiveUiWidgets(void);
 extern void UiMenu_RenderChildren(void *);
@@ -281,7 +281,7 @@ void fn_80216194(void) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline reset
-s32 fn_80216244(void)
+s32 drawUiWindowGroups(void)
 {
   s32 i;
   u32 *p;
@@ -399,7 +399,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 // Renders one UI frame: run render/update steps, optionally the frame callback and extra update pass.
 void renderUiFrame(void) {
     DrawList_beginFrame();
-    fn_80216244();
+    drawUiWindowGroups();
     fn_802160AC();
     if (fn_80211F54() == 0) {
         isBootOption400Set();
