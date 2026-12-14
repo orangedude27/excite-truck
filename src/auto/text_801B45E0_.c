@@ -490,7 +490,7 @@ void *__AXGetStudio_80178C90(void);
 int fn_801B4D80(void *, int, int, float);
 #pragma push
 #pragma scheduling invalid_target
-void audioBlendReplayParams(int fromFrame, int toFrame, float fraction) {
+void audioBlendReplayParams(int frameA, int frameB, float fraction) {
     /* Blends the sound parameters of two replay frames and leaves the result in
      * the 20-byte parameter block __AXGetStudio_80178C90() returns.  The frames
      * are 12-byte records: a word at +0 and a byte at +4 are copied from the
@@ -498,10 +498,9 @@ void audioBlendReplayParams(int fromFrame, int toFrame, float fraction) {
      * pan (-300..300) and two -4..4 mix values, clamped to 0..1 first, and
      * linearly blended by fraction.  updateReplayAudio calls this with the pointers
      * getReplayFrameData fetched for the current and the next frame of the replay
-     * queue, and the part of the 6-tick frame already played.
-     * Proposed name: AudioBlendReplayParams. */
+     * queue, and the part of the 6-tick frame already played. */
     void *params = __AXGetStudio_80178C90();
-    fn_801B4D80(params, fromFrame, toFrame, fraction);
+    fn_801B4D80(params, frameA, frameB, fraction);
 }
 #pragma pop
 
