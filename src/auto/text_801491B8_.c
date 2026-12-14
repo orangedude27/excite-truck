@@ -1313,7 +1313,7 @@ s64 fn_8014C770(const f32 *start, const f32 *end, f32 t) {
  * them.  copyDrawRectDescriptor is the same copy.  Reading the source through a volatile
  * pointer is what keeps the compiler from folding the ten loads into an
  * lmw/stmw pair. */
-void fn_8014C7B4(void *dst, void *srcObj) {
+void copyDrawDesc(void *dst, void *srcObj) {
     typedef struct {
         s32 tag;    /* 0x00 which descriptor this is */
         s32 x;      /* 0x04 */
@@ -1694,7 +1694,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             break;
                         }
                     }
-                    fn_8014C7B4(&r170, t);
+                    copyDrawDesc(&r170, t);
                     if (found != 0) {
                         copyDrawRectDescriptor(&r198, found);
                         r198.x = r198.x - r198.w * lbl_8056163C - lbl_80561680 * r198.w * lbl_8056163C;
@@ -1715,7 +1715,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     if (found2 != 0) {
                         f24 = fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
                         copyDrawRectDescriptor(&r1C0, t);
-                        fn_8014C7B4(&r170, found2);
+                        copyDrawDesc(&r170, found2);
                         r170.w = f24 * fn_80144C80(r1C0.w, r170.w, f30);
                         r170.h = f24 * fn_80144C80(r1C0.h, r170.h, f30);
                         r1C0.y = r1C0.y - lbl_8056163C * r170.h;

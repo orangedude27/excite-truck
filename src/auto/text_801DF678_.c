@@ -158,7 +158,7 @@ extern "C" void fn_801DFE44(int, int);
 extern "C" int fn_801DFF08(int);
 extern "C" float fn_8014C8B4(float, float, float, float, float);
 extern "C" void copyDrawRectDescriptor(void *, void *);
-extern "C" void fn_8014C7B4(void *, void *);
+extern "C" void copyDrawDesc(void *, void *);
 extern "C" float smoothStepSigned(float);
 extern "C" float fn_801DFE94(double, double);
 extern "C" long long fn_8014C770(const float *, const float *, float);
@@ -253,7 +253,7 @@ extern "C" int fn_801DF93C(int arg0)
       m.w *= r1;
       m.h *= r1;
       ((void (*)(void *, int, int, float)) drawArtPanel)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
-      fn_8014C7B4(&m, obj2);
+      copyDrawDesc(&m, obj2);
       m.w *= r2;
       m.h *= r2;
       ((void (*)(void *, int, int, float)) drawArtPanel)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
