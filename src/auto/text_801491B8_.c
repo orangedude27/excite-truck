@@ -5202,7 +5202,7 @@ extern "C" void fn_80154754(u8 *self) {
 #pragma use_lmw_stmw off
 extern u8 lbl_8032E150[];
 extern f32 sBonusScoreValue, lbl_80561724, lbl_80561728;
-extern void fn_801552C8(void **), fn_80155318(void *);
+extern void fn_801552C8(void **), initTextEntryNode(void *);
 extern s32 deleteTextEntryRecord(s32,s32);
 extern void *createSoundDash(void *,s32,s32,s32);
 extern s32 RegisterTextureByName(void *,s32);
@@ -5236,7 +5236,7 @@ void fn_80154D30(char *p) {
         obj=(char *)operatorNew(0x126c, strings+0xd24);
         if(obj) {
             *(void **)obj=lbl_8032E190;
-            ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+4,(void *)fn_80155318,(void *)fn_8014EFC0,0x124,16);
+            ((void (*)(void *,void *,void *,s32,s32))fn_8002F53C)(obj+4,(void *)initTextEntryNode,(void *)fn_8014EFC0,0x124,16);
             *(void **)(obj+0x1248)=0; *(void **)(obj+0x1244)=0;
             *(s32 *)(obj+0x1250)=0; *(s32 *)(obj+0x124c)=0;
             node=obj+4;
@@ -5335,7 +5335,7 @@ extern f32 lbl_8056171C;
 /* Initialize a race-state object: set its vtable (lbl_8032E1A0), clear
    pointers/flags, set initial time/value fields (1000.0f, 0.0f), and store -1
    in the index/status field at +0x10C. */
-void fn_80155318(void *arg0) {
+void initTextEntryNode(void *arg0) {
     f32 f0 = 0.0f;
     f32 f1 = 1000.0f;
     s32 zero = 0;
@@ -5355,7 +5355,7 @@ void fn_80155318(void *arg0) {
     *((u8 *)arg0 + 0x64) = (u8)zero;
     *((u8 *)arg0 + 0xB4) = (u8)zero;
 }
-/* Empty default handler: does nothing.  It follows the node constructor fn_80155318 and is
+/* Empty default handler: does nothing.  It follows the node constructor initTextEntryNode and is
  * taken only by function pointer (no source calls it), like the stubs at 0x80154744-0x80154750. */
 void fn_80155368(void) {
 
