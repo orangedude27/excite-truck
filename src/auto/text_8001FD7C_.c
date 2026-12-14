@@ -182,16 +182,25 @@ extern void startTipsOverlay(void);
 
 #pragma scheduling invalid_target
 void fn_8001FD7C(void) {
-    struct cfg_t* p = (struct cfg_t*) s_tipsConfig;
-    WaitForNamedResource(p);
-    sTipsFontMain = loadFontTexture(p->f1);
-    sTipsFontAlt = loadFontTexture(p->f2);
-    sTipsArtSetMain = ArtSetGet(p->f3);
-    sTipsArtSetAlt = ArtSetGet(p->f4);
-    sTipsTex0 = RegisterTextureByName(p->f5, 0);
-    sTipsTex1 = RegisterTextureByName(p->f6, 0);
-    sTipsTex2 = RegisterTextureByName(p->f7, 0);
-    sTipsTex3 = RegisterTextureByName(&p->f7[0x10], 0);
+    static char sRaceRes[] = "race.res";
+    static char sUifnt[] = "uifnt_o.gtx";
+    static char sDigiface[] = "digiface.gtx";
+    static char sLoadback[] = "loadback.img";
+    static char sTipsBox[] = "tips_box.art";
+    static char sBar1Top[] = "bar1_top.tex";
+    static char sBar1Bot[] = "bar1_bot.tex";
+    static char sBar1BkTop[] = "bar1bktop.tex";
+    static char sBar1BkBot[] = "bar1bkbot.tex";
+
+    WaitForNamedResource(sRaceRes);
+    sTipsFontMain = loadFontTexture(sUifnt);
+    sTipsFontAlt = loadFontTexture(sDigiface);
+    sTipsArtSetMain = ArtSetGet(sLoadback);
+    sTipsArtSetAlt = ArtSetGet(sTipsBox);
+    sTipsTex0 = RegisterTextureByName(sBar1Top, 0);
+    sTipsTex1 = RegisterTextureByName(sBar1Bot, 0);
+    sTipsTex2 = RegisterTextureByName(sBar1BkTop, 0);
+    sTipsTex3 = RegisterTextureByName(sBar1BkBot, 0);
 }
 #pragma scheduling on
 
