@@ -83,7 +83,7 @@ extern unsigned char *getCarRecord();
 extern int getRealCarRecordCount(void);
 extern void fn_801CCBA4(void);
 extern void setRacerFlag(int);
-extern void fn_801CCB48(int);
+extern void clearRacerFlag(int);
 extern void destroyStatHandler(void);
 extern int fn_801CE874(int);
 extern void pushAwardsStatInt(int, int, int);
@@ -146,7 +146,7 @@ done:
     return;
 }
 
-/* If not blocked and in the active mode, triggers the per-player handler fn_801CCB48 for this index. */
+/* If not blocked and in the active mode, triggers the per-player handler clearRacerFlag for this index. */
 void fn_801CB3AC(int playerIndex) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
@@ -156,7 +156,7 @@ void fn_801CB3AC(int playerIndex) {
         goto done;
     }
 action:
-    fn_801CCB48(playerIndex);
+    clearRacerFlag(playerIndex);
 done:
     return;
 }
@@ -1081,7 +1081,7 @@ void setRacerFlag(int arg0) {
  * the handler keeps per player slot, at StatHandler+0x11+slot, where the slot is
  * the low two bits of the car record's +0xB4.  Nothing happens for a car that is
  * not in play.  setRacerFlag is the matching set. */
-void fn_801CCB48(int playerIndex) {
+void clearRacerFlag(int playerIndex) {
     int slotIndex;
     u8 *entry;
     StatHandler *handler;
