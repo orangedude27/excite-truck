@@ -221,16 +221,21 @@ void fn_80004AB8(u32 initId) DECOMP_DONT_INLINE {
     }
 }
 
+/* Queue a TOC load for every resource set named in the null-terminated startup
+ * table at lbl_802FAFA0 (genesis.res, common.res, race.res, uibig.res,
+ * ghostcar.res, hobbyset.res, part.res, mcbanner.res), giving each entry to the
+ * per-entry hook first. */
 void LoadInitTableResources(void) DECOMP_DONT_INLINE {
-    /* Walk the null-terminated init-id table, handling each non-zero id and queueing its resource TOC load. */
 #define sInitTable lbl_802FAFA0
-    u32 *initEntry;
+#define handleStartupEntry fn_80004AB8
+    u32 *resourceName;
 
-    for (initEntry = sInitTable; *initEntry != 0; initEntry++) {
-        fn_80004AB8(*initEntry);
+    for (resourceName = sInitTable; *resourceName != 0; resourceName++) {
+        handleStartupEntry(*resourceName);
         queueResourceSetTocLoad();
     }
 
+#undef handleStartupEntry
 #undef sInitTable
 }
 
