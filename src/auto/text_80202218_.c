@@ -71,7 +71,7 @@ int fn_80202218(void) {
 #pragma pop
 
 /* Load a model by path if the model system is available. Returns the model handle, or -1 on failure. */
-int fn_80202248(int modelPath) {
+int loadModelIfRegistered(int modelPath) {
     int modelHandle = -1;
     if (fn_8012C33C() != 0) {
         modelHandle = mrModelCreateFromPath(modelPath, 0, 0);
@@ -199,9 +199,9 @@ void fn_802023D4(void) {
         gModelPool = 0;
     }
     releaseValueFile(manager);
-    lbl_8055ECCC = fn_80202248((int)(config + 0x34));
+    lbl_8055ECCC = loadModelIfRegistered((int)(config + 0x34));
     if (lbl_8055ECCC != -1) Abend_Log(config + 0x44);
-    lbl_8055ECD0 = fn_80202248((int)(config + 0x5C));
+    lbl_8055ECD0 = loadModelIfRegistered((int)(config + 0x5C));
     if (lbl_8055ECD0 != -1) Abend_Log(config + 0x6C);
     position_defaults = (f32 *)(state + 0xAC);
     flags = (s32 *)(state + 0x18);
