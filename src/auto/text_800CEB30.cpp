@@ -4982,16 +4982,16 @@ extern "C" void fn_800D16C4() {
 /* Destructor-like cleanup for the remote-speaker manager: installs its vtable,
  * clears the global instance pointer and active flag, and optionally frees
  * this object (delete-mode 3). Returns this. */
-extern "C" void *__dt__Q210homebutton9RemoteSpkFv(void *self, s32 shouldDelete) {
-    if (self != 0) {
-        *(u32 *)((u8 *)self + 0x1F0) = (u32)&lbl_8031E9C0;
+/* homebutton::RemoteSpk scalar deleting destructor: restores the base vtable, clears the instance pointer and the available flag, and frees the object when delete mode is set. */ extern "C" void *__dt__Q210homebutton9RemoteSpkFv(void *remoteSpk, s32 deleteMode) {
+    if (remoteSpk != 0) {
+        *(u32 *)((u8 *)remoteSpk + 0x1F0) = (u32)&lbl_8031E9C0;
         lbl_8055DDB0 = 0;
-        ((u8 *)self)[0x1EC] = 0;
-        if (shouldDelete > 0) {
+        ((u8 *)remoteSpk)[0x1EC] = 0;
+        if (deleteMode > 0) {
             fn_80128668();
         }
     }
-    return self;
+    return remoteSpk;
 }
 
 /* Start the remote-speaker updater: once the speaker object is initialized, create its
