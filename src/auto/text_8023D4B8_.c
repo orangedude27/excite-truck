@@ -768,7 +768,7 @@ extern "C" void refreshControlBindings(void *controlTable) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-int fn_8023E3D8(int arg0, int arg1)
+int cycleControlBindingEntry(int arg0, int arg1)
 {
   s32 raw = fn_801A902C();
   s32 *p = (s32 *) arg0;
@@ -840,15 +840,15 @@ s32 fn_8023E540(s32 record) {
     return record + 0x14;
 }
 
-/* Wrapper: step the record's +0x10 counter up by one (with wraparound) via fn_8023E3D8. */
+/* Wrapper: step the record's +0x10 counter up by one (with wraparound) via cycleControlBindingEntry. */
 void fn_8023E548(s32 record) {
-    fn_8023E3D8(record, 1);
+    cycleControlBindingEntry(record, 1);
 }
 
-int fn_8023E3D8(int, int);
-/* Wrapper: step the record's +0x10 counter down by one (with wraparound) via fn_8023E3D8. */
+int cycleControlBindingEntry(int, int);
+/* Wrapper: step the record's +0x10 counter down by one (with wraparound) via cycleControlBindingEntry. */
 void fn_8023E550(int record) {
-    fn_8023E3D8(record, -1);
+    cycleControlBindingEntry(record, -1);
 }
 
   extern s32 fn_8023DD4C(void);
