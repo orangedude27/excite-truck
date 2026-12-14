@@ -399,7 +399,7 @@ struct CameraEntry {
 };
 
 /* One running blend between two cameras, of the four at lbl_8049FD58 (0x50
- * bytes each, all cleared by fn_80276B8C and started by setupCameraBlendRecord). The
+ * bytes each, all cleared by clearCameraBlendRecords and started by setupCameraBlendRecord). The
  * camera setters here only ever use the first one. */
 struct CameraBlend {
     unsigned char active;  /* setupCameraBlendRecord sets it; a snap-to-camera clears it */
@@ -448,7 +448,7 @@ struct CameraBlend {
 }
 #pragma cplusplus reset
 /* Clears all camera blend records (4 entries of 0x50 bytes at lbl_8049FD58). */
-void fn_80276B8C(void) {
+void clearCameraBlendRecords(void) {
     unsigned char *blend = lbl_8049FD58;
     int index = 0;
     do {

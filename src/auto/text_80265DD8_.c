@@ -890,7 +890,7 @@ extern int fn_8026A554(int *);
     extern int sCrashVolume;
     extern void *sCheerSound;
     extern char STR_CRASH_VOL[], STR_CHEER3_SFX[];
-    extern void fn_80276B8C(void), initCscriptMovieCapture(void), fn_80273354(void), fn_8027045C(void);
+    extern void clearCameraBlendRecords(void), initCscriptMovieCapture(void), fn_80273354(void), fn_8027045C(void);
     extern void Camera_ResetSlots(void), CameraInitSplineSampler(void), Camera_InitMode20Transform(void);
     extern int sound_volume_open(void *);
     extern void *sound_object_create(void *, int);
@@ -985,7 +985,7 @@ extern int fn_8026A554(int *);
         cam->viewMatrix[11] = zero;
         cam->angle = angle;
     }
-    fn_80276B8C();
+    clearCameraBlendRecords();
     CameraInitSplineSampler();
     Camera_InitMode20Transform();
     initCscriptMovieCapture();
