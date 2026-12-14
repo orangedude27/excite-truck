@@ -278,7 +278,7 @@ extern void Abend_Log(const char *, ...);
 extern void *fn_801E0F34(int);
 extern void fn_801E0F78(f32 *, f32 *, f32 *, f32);
 extern f32 fn_801E0FA4(f32 *, f32 *);
-extern float fn_801E0EE4();
+extern float getVec2Distance();
 extern int fn_801E0ED4(int, int);
 extern f32 lbl_80562C8C;
 extern f32 lbl_80562C80, lbl_80562C84, lbl_80562C88, lbl_80562C90, lbl_80562C94;
@@ -406,8 +406,8 @@ void fn_801E0890(void *arg0) {
                 fn_801E0F78((f32 *)&rec->quad->p[2], (f32 *)&sp8, (f32 *)&sp20, lbl_80562C78);
                 fn_80160BBC(&rec->quad->p[3], &sp8, &sp20);
                 rec->quad->n = 4;
-                rec->nu = fn_801E0ED4(2, (s32)((k2 + fn_801E0EE4(&rec->quad->p[0], &rec->quad->p[1])) / k3));
-                rec->nv = fn_801E0ED4(2, (s32)((k2 + fn_801E0EE4(&rec->quad->p[1], &rec->quad->p[2])) / k3));
+                rec->nu = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[0], &rec->quad->p[1])) / k3));
+                rec->nv = fn_801E0ED4(2, (s32)((k2 + getVec2Distance(&rec->quad->p[1], &rec->quad->p[2])) / k3));
                 rec->cells = operatorNewArray(rec->nu * rec->nv * 0x18, ref + 0x4C);
                 for (i = 0; i < rec->nv; i++) {
                     temp = (f32)i / (f32)(rec->nv - 1);
@@ -467,7 +467,7 @@ int fn_801E0ED4(int minValue, int value) {
 }
 
 #pragma scheduling on
-float fn_801E0EE4(const void *pointA, const void *pointB) {
+float getVec2Distance(const void *pointA, const void *pointB) {
     /* Return the 2D distance between two boost-area quad points (sqrt of dx^2 + dy^2). */
 #define Sqrt mslSqrt
     const Vec2_801E0890 *a = (const Vec2_801E0890 *)pointA;
