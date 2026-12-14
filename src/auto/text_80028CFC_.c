@@ -196,21 +196,21 @@ char *strchr(const char *str, int chr) {
     return (want ? 0 : (char *)p);
 }
 
-unsigned char *gameStrrchr(const unsigned char *s, int c) {
+/* strrchr: scan s once from a virtual start, remember the last byte equal to (unsigned char)c, then return it (or s's terminator when c == 0, else 0). */ unsigned char *gameStrrchr(const unsigned char *s, int c) {
     /* Return a pointer to the last occurrence of (unsigned char)c in s, or 0 if not found (like strrchr). */
-    const unsigned char *p = s - 1;
+    const unsigned char *scan = s - 1;
     unsigned long ch = (c & 0xff);
-    unsigned long cur;
+    unsigned long curByte;
     unsigned char *last = 0;
 
-    while (cur = *++p) {
-        if (cur == ch) {
-            last = (unsigned char *)p;
+    while (curByte = *++scan) {
+        if (curByte == ch) {
+            last = (unsigned char *)scan;
         }
     }
     if (last != 0)
         return last;
-    return (ch ? 0 : (unsigned char *)p);
+    return (ch ? 0 : (unsigned char *)scan);
 }
 
 unsigned char *strstr(const unsigned char *haystack, const unsigned char *needle) {
