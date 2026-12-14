@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fooStateDtorRecord;
-extern int lbl_80486F18[5];
+extern int fooStateWords[5];
 extern int lbl_8055E9B8;
 extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -13,7 +13,7 @@ extern void fn_8000D838(void *);
 void initFooState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle fooStateDtorRecord
-#define gStateWords lbl_80486F18
+#define gStateWords fooStateWords
 #define gStateStatus lbl_8055E9B8
     int v;
     int *p;
