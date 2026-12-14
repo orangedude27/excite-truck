@@ -62,7 +62,7 @@ extern double fabs(double);
 extern char sVolumeDashMixerName[], sVolLyoutSaveName[];
 extern float lbl_80563318;
 extern void setMusicMixerVolume(float);
-extern void fn_8000C6E4(void);
+extern void advanceGameState(void);
 extern void setSoundGroupVolume(int, float);
 extern void resumeSoundManager(void);
 extern void Sound_start(void);
@@ -121,7 +121,7 @@ case_one: {
     }
 
 case_four:
-    fn_8000C6E4();
+    advanceGameState();
     return;
 }
 #pragma pop
@@ -137,7 +137,7 @@ extern int sVolMenuSelection;
 extern float sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_80563320;
 extern char sMusicVolumeOptionKey[], sEffectsVolumeOptionKey[];
-extern void fn_8000C6E4(void);
+extern void advanceGameState(void);
 void fn_8020CFEC(int arg0) {
     float value;
     if (arg0 == 1)
