@@ -1329,15 +1329,15 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
         result = lbl_80564AA8 * *arg0 - wave;
     *arg1 = result;
 }
-/* Begin a tinted draw of the vehicle: stash the state fn_802AC070 has to put
+/* Begin a tinted draw of the vehicle: stash the state endCarTintDraw has to put
  * back, then tint the model with `tint` (0xRRGGBB) and switch the global scale
  * on, ramping it from `scale` up to `scale` + 1000.0 at rate 1.0.
  *   savedDrawState[0]    model colour that was in effect
  *   savedDrawState[1..3] global scale (start, end, rate) in effect
  * The same slot is used by fn_802AB770 (the wave draw) and restored by
- * fn_802AC070, so only one tinted draw may be open at a time. */
-/* Begin a tinted draw of the vehicle: stash the state fn_802AC070 restores, tint the model with `tint` (0xRRGGBB), and ramp the global scale from `scale` to `scale` + 1000.0 at rate 1.0. */ void beginCarTintDraw(int tint, float scale) {
-#define savedDrawState lbl_804BD7B0   /* the single restore slot, see fn_802AC070 */
+ * endCarTintDraw, so only one tinted draw may be open at a time. */
+/* Begin a tinted draw of the vehicle: stash the state endCarTintDraw restores, tint the model with `tint` (0xRRGGBB), and ramp the global scale from `scale` to `scale` + 1000.0 at rate 1.0. */ void beginCarTintDraw(int tint, float scale) {
+#define savedDrawState lbl_804BD7B0   /* the single restore slot, see endCarTintDraw */
 #define savedScaleOn lbl_8055F92D     /* global-scale on/off flag that was set */
 #define Scale_SetOn setViewRangeEnabled       /* turn the global scale on/off, old state */
 #define Color_Set setModelColor         /* model colour, old colour */
@@ -1363,7 +1363,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 
 /* Restore the draw state saved by beginCarTintDraw/fn_802AB770: model colour,
  * global scale parameters, and the global-scale-on flag. */
-void fn_802AC070(void) {
+void endCarTintDraw(void) {
     setModelColor(lbl_804BD7B0[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
     setViewRangeEnabled(lbl_8055F92D);

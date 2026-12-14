@@ -1994,7 +1994,7 @@ void drawCarPreviewMode1(void *arg0, int tint, float scale) {
     extern float GetWheelTireRadius(int);
     extern void beginCarTintDraw(int, float);
     extern void fn_802ABE50(void);
-    extern void fn_802AC070(void);
+    extern void endCarTintDraw(void);
     extern void DrawList_ResetAndBeginMode2(int);
     extern void DrawList_SubmitTriangles(void *, int, void *, int);
     extern void DrawList_RestoreNormalMode(void);
@@ -2034,7 +2034,7 @@ void drawCarPreviewMode1(void *arg0, int tint, float scale) {
     if (**(unsigned char **)((char *)model + 8)) {
         if (model->tinted) beginCarTintDraw(tint, scale);
         UpdateMenuPreviewDrawState(model->vehicle);
-        if (model->tinted) { fn_802AC070(); fn_802ABE50(); }
+        if (model->tinted) { endCarTintDraw(); fn_802ABE50(); }
     }
     DrawList_loadMatrix(&original);
     drawFullscreenQuad(0x40ffffff);
@@ -2132,7 +2132,7 @@ extern s32 setModelColor(s32);             /* model colour, returns old */
 extern void fn_802C2BB8(float *, float *, float *); /* get global scale */
 extern void setViewScaleRange(float, float, float);       /* set global scale */
 extern void beginCarTintDraw(s32, float);     /* draw tinted and scaled */
-extern void fn_802AC070(void);           /* undo beginCarTintDraw */
+extern void endCarTintDraw(void);           /* undo beginCarTintDraw */
 extern void fn_802ABE50(void);
 extern void *memset(void *, int, unsigned long);
 extern u8 sCurrentUiView;      /* which view is being drawn (0 = plain UI) */
@@ -2247,7 +2247,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 
     if (model->tinted != 0 &&
         model->stretch == 0)
-        fn_802AC070();
+        endCarTintDraw();
 
     if (model->stretch != 0) {
         setModelColor(*(s32 *)(frame + 0x8));
