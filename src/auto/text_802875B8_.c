@@ -196,15 +196,17 @@ void fn_8028777C(void) {
     /* Empty placeholder invoked first in the main subsystem init sequence (initGameSubsystems); no work to do. */
 }
 
-/* Resets the transient per-world subsystem state (car callbacks, value file list, emitters,
- * chunk cache, shadows, animation) during scene setup; counterpart to teardownTransientWorldSystems. */
+/* Scene setup: (re)initialize the per-world transient subsystems - the counterpart of
+ * teardownTransientWorldSystems. Clears the car callback list, resets the value-file
+ * object list and the emitter slots, empties the chunk cache, sets up the static
+ * shadows for this scene and resets the animation state. */
 void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
-    resetWorldObjectList();
-    fn_8028DF58();
+    resetWorldObjectList();  /* value-file object list back to "uninitialized" */
+    fn_8028DF58();           /* clear the current emitter and its slot state */
     clearChunkCache();
     initStaticShadows(scene);
-    emptyInitStub();
+    emptyInitStub();         /* placeholder steps: no work in this build */
     emptySubsystemInit();
     initAnimationState();
 }
