@@ -8,7 +8,7 @@ extern int lbl_80497EF0[];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
-void fn_802314B4(void) {
+void initStaticStateBlock2(void) {
     int initialValue;
     fn_8000D838(&lbl_8055F018);
     *(volatile int *)&lbl_8055F020 = 0x7F000000;
@@ -23,5 +23,5 @@ void fn_802314B4(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802314B4_0)(void) = fn_802314B4;
+__declspec(section ".ctors") void (* const _ctor_fn_802314B4_0)(void) = initStaticStateBlock2;
 #pragma force_active reset
