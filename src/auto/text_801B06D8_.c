@@ -1000,8 +1000,6 @@ void Deity_launchPathFollow(void *slot, s32 stampNodes, s32 startNode) {
     initPathFollower(*(s32 *)((u8 *)slot + 0x3C), positionData, offsetData, 0);
 }
 
-#pragma push
-#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
     struct Manager {
