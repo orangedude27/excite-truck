@@ -342,6 +342,9 @@ extern "C" void *createTreeVolumeTube(const void *curve, int shapeType, float sc
 }
 #pragma cplusplus reset
 
+struct CurveSub {
+    int w[6];
+};
 struct CurveData {
     int w0, w1, w2, w3, w4, w5;
     float f6;
@@ -360,9 +363,8 @@ extern int fn_802C1500(void *, int);
 extern void *createStaticObjectInstance(void *, void *, int);
 extern int lbl_8055FAB0;
 extern float lbl_80564D14, lbl_80564D24, lbl_80564D28;
-#pragma cplusplus on
 #pragma opt_common_subs off
-extern "C" void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
+void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
 {
   struct CurveData curveData;
   char sp28[0x38];
@@ -370,7 +372,7 @@ extern "C" void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   void *result;
   float scale;
   int flag;
-  fn_802BC588((float *)(((char *) arg0) + 0xC), (float *)sp28, (float *)arg0, (const float *)arg1, (const float *)arg2);
+  fn_802BC588(((char *) arg0) + 0xC, sp28, arg0, arg1, arg2);
   value = fn_802C1500(((char *) arg0) + 0xC, arg2->val28);
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
   {
@@ -420,7 +422,6 @@ extern "C" void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   *((int *) (((char *) arg0) + 4)) = 0;
 }
 #pragma opt_common_subs reset
-#pragma cplusplus reset
 extern void getQuietValueFile(void);
 extern void MRModel_LoadModel(void);
 extern void *callOneArgThunk(void *, const char *);
