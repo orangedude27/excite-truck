@@ -1060,11 +1060,11 @@ void fn_801CC8FC(void *object) {
 }
 #pragma scheduling on
 // Enables a per-racer flag byte (offset +0x11) in the race UI/state block for the current racer slot.
-void setRacerFlag(int arg0) {
+/* Set the per-racer flag byte (+0x11) in the race UI state block for the current racer slot; the flag argument is unused. */ void setRacerFlag(int flag) {
     int racerIndex;
     unsigned char *raceMgr;
     char *uiStateBase;
-    (void)arg0;
+    (void)flag;
     uiStateBase = (char *)sStatHandler;
     raceMgr = getCarRecord();
     if (*raceMgr != 0) {
