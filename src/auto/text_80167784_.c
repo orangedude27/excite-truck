@@ -6,7 +6,7 @@ extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055E310;
 extern int roleEntryTable[3];
 extern int lbl_8042FEA4[];
-extern void *fn_801677DC(void *, int);
+extern void *destroyRoleEntryTable(void *, int);
 #pragma scheduling invalid_target
 void fn_80167784(void) {
     /* Initialize global state and register a global object destructor. */
@@ -14,7 +14,7 @@ void fn_80167784(void) {
     roleEntryTable[0] = (int)((char *)roleEntryTable + 12);
     roleEntryTable[2] = 8;
     roleEntryTable[1] = 0;
-    __register_global_object((void *)roleEntryTable, (void *)fn_801677DC, (void *)&lbl_8042FEA4[0]);
+    __register_global_object((void *)roleEntryTable, (void *)destroyRoleEntryTable, (void *)&lbl_8042FEA4[0]);
 }
 #pragma scheduling on
 
