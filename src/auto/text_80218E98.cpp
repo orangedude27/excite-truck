@@ -8612,18 +8612,32 @@ extern "C" extern f64 lbl_805634B8;
 #pragma push
 #pragma processor reset
 #pragma scheduling reset
-extern "C" void updateRotImage(void *arg0) {
-    u8 *p = (u8 *)arg0;
+/* Update a "RotImage" widget each frame: reset its UI region (+0x248) to an identity
+ * matrix, spin it about Z by (elapsed/30) * count, re-centre it from centredX/Y with
+ * half-scale drifts of startTime (+0x258) and heightDiff (+0x254), then draw the image
+ * art (+0x244) into a context combined with the current one. */
+extern "C" void updateRotImage(void *obj) {
+    class RotImage { public:
+        virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
+        virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
+        virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14();
+        virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+        virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24();
+        virtual void f25(); virtual void f26(); virtual void f27(); virtual s32 f28();
+        s32 left; s32 top; s32 right; s32 bottom; u8 pad14[0x230];
+        s32 imageHandle; void *region; f32 centredX; f32 centredY; f32 heightDiff; f32 startTime; s32 count;
+    };
+    register RotImage *image = (RotImage *)obj;
     u8 scratch[0x70];
-    f32 scale = getActiveTimeSeconds() / 30.0f;
-    f32 *matrix = (f32 *)*(void **)(p + 0x248);
+    f32 timeScale = getActiveTimeSeconds() / 30.0f;
+    f32 *matrix = (f32 *)image->region;
     f32 zero;
     f32 one;
     f32 x;
-    f32 delta;
-    f32 factor;
+    f32 drift;
+    f32 half;
     f32 y;
-    f32 delta2;
+    f32 heightDrift;
 
     one = 1.0f;
     zero = 0.0f;
@@ -8640,39 +8654,37 @@ extern "C" void updateRotImage(void *arg0) {
     matrix[10] = zero;
     matrix[11] = zero;
 
-    f32 z = scale * (f32)(*(s32 *)(p + 0x25c));
+    f32 spin = timeScale * (f32)image->count;
     *(f32 *)(scratch + 0x00) = zero;
     *(f32 *)(scratch + 0x04) = zero;
-    *(f32 *)(scratch + 0x08) = z;
+    *(f32 *)(scratch + 0x08) = spin;
 
     {
-        void *obj = *(void **)(p + 0x248);
+        void *region = image->region;
         ((void (*)(void *, void *))buildEulerRotationMatrix)(scratch + 0x0c, scratch);
-        mat33Mul(obj, scratch + 0x0c, obj);
+        mat33Mul(region, scratch + 0x0c, region);
     }
 
-    delta = *(f32 *)(p + 0x258);
-    factor = floatHalf;
-    x = *(f32 *)(p + 0x24c);
-    delta *= factor;
-    x += delta;
-    *(f32 *)((u8 *)*(void **)(p + 0x248) + 0x24) = x;
+    drift = image->startTime;
+    half = floatHalf;
+    x = image->centredX;
+    drift *= half;
+    x += drift;
+    *(f32 *)((u8 *)image->region + 0x24) = x;
 
-    delta2 = *(f32 *)(p + 0x254);
-    y = *(f32 *)(p + 0x250);
-    delta2 *= factor;
-    y -= delta2;
-    *(f32 *)((u8 *)*(void **)(p + 0x248) + 0x28) = y;
+    heightDrift = image->heightDiff;
+    y = image->centredY;
+    heightDrift *= half;
+    y -= heightDrift;
+    *(f32 *)((u8 *)image->region + 0x28) = y;
 
-    if (*(s32 *)(p + 0x244) != 0) {
+    if (image->imageHandle != 0) {
         s32 value = getCurrentUIContext();
-        UIContext_combine(scratch + 0x30,
-                    (s32)*(void **)(p + 0x248), value);
+        UIContext_combine(scratch + 0x30, (s32)image->region, value);
         pushUIContext(scratch + 0x30);
-        f32 a = *(f32 *)(p + 0x258);
-        f32 b = *(f32 *)(p + 0x254);
-        gxDrawPicture(*(s32 *)(p + 0x244), 0, -a * floatHalf,
-                    b * floatHalf, zeroScalar, a, b);
+        f32 a = image->startTime;
+        f32 b = image->heightDiff;
+        gxDrawPicture(image->imageHandle, 0, -a * floatHalf, b * floatHalf, zeroScalar, a, b);
         popUIContext();
     }
 }
