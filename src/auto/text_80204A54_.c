@@ -8,25 +8,21 @@ extern int sTuneDashDefaultValue;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* Static initializer: set up this module's state object, clear its 5-word control block, and store the default value (0x7F000000). */
+/* Static constructor of the tune-dash (tunable parameter screen) module: registers
+ * the module state with the static-destructor chain, clears its control block with
+ * its initial word (0x7B) and stores the default value. */
 void initTuneDashStaticState(void) {
-#define stateObject sTuneDashStaticObject
-#define controlBlock sTuneDashControlBlock
-#define defaultValue sTuneDashDefaultValue
-    int v;
+    int initialValue;
     int *p;
-    fn_8000D838(&stateObject);
-    p = controlBlock + 1;
-    controlBlock[0] = 0;
-    v = 0x7B;
-    controlBlock[1] = v;
-    controlBlock[2] = 0;
-    controlBlock[3] = 0;
-    controlBlock[4] = 0;
-    defaultValue = 0x7F000000;
-#undef stateObject
-#undef controlBlock
-#undef defaultValue
+    fn_8000D838(&sTuneDashStaticObject);
+    p = sTuneDashControlBlock + 1;
+    sTuneDashControlBlock[0] = 0;
+    initialValue = 0x7B;
+    sTuneDashControlBlock[1] = initialValue;
+    sTuneDashControlBlock[2] = 0;
+    sTuneDashControlBlock[3] = 0;
+    sTuneDashControlBlock[4] = 0;
+    sTuneDashDefaultValue = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
