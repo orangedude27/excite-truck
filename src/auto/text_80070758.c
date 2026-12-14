@@ -12618,7 +12618,7 @@ void bta_dm_find_services(u8 *bd_addr) {
                                     num_attrs, attr_list);
                 if (SDP_ServiceSearchAttributeRequest(
                         bd_addr, DM_SCB_P_SDP_DB,
-                        (tSDP_DISC_CMPL_CB *)bta_dm_sdp_callback) == FALSE) {
+                        (tSDP_DISC_CMPL_CB *)fn_800729C0) == FALSE) {
                     /* the search could not start: move on to the next device */
                     GKI_freebuf(DM_SCB_P_SDP_DB);
                     DM_SCB_P_SDP_DB = 0;
