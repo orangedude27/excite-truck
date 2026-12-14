@@ -12,13 +12,13 @@ extern int fn_8000D838(int *);
 #pragma opt_dead_assignments off
 // Initializes the global state block and resets its associated counter array.
 void initStaticStateBlock3(void) {
-    int count;
-    unsigned int *nextEntry;
+    int paramValue;
+    unsigned int *parameterBase;
     fn_8000D838(&gStateDtorRecord3);
-    nextEntry = gStateWords3 + 1;
+    parameterBase = gStateWords3 + 1;
     gStateWords3[0] = 0;
-    count = 0x7B;
-    gStateWords3[1] = count;
+    paramValue = 0x7B;
+    gStateWords3[1] = paramValue;
     gStateWords3[2] = 0;
     gStateWords3[3] = 0;
     gStateWords3[4] = 0;
