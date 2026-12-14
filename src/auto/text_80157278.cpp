@@ -4039,7 +4039,7 @@ extern "C" s32 fn_8015D7CC(void* list) {
     return 0;
 }
 
-extern "C" void fn_8015D814(void* self) {
+extern "C" void cacheSoundHandle(void* self) {
     /* Lazily cache a sound handle at +0x248 from the sound object at +0x244:
        if the cached handle is null, fetch it via virtual get() (vtable +0x0C). */
     if (*(s32*)((u8*)self + 0x248) == 0) {
