@@ -608,7 +608,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(long this_, long deletin
 #pragma scheduling reset
 /* Deleting-destructor helper: reset fields at +0x10, +0x18, and +0x1C, then free the
  * object when deleteFlag > 0. */
-void *listRecordDeletingDestructor(void *self, s32 deleteFlag) {
+/* Deleting destructor: reset the list record fields (+0x10, +0x18=-1, +0x1C), free the object when deleteFlag > 0, return self. */ void *listRecordDeletingDestructor(void *self, s32 deleteFlag) {
     if (self != 0) {
         *(s32 *)((char *)self + 0x18) = -1;
         *(s32 *)((char *)self + 0x1C) = *(s32 *)((char *)self + 0x10) = 0;
