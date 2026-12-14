@@ -1087,26 +1087,24 @@ void *lookupActionSequence(const char *name) {
 }
 #pragma pop
 extern float lbl_80562B00;
-float getRegisteredSequenceResetTime(void *sequence) {
-#define gActionSequenceList actionSequenceList
-#define kActionSequenceDefaultValue lbl_80562B00
+/* Returns the reset time (resetTime, +0x1C) of an action sequence registered in
+ * actionSequenceList, or the default 10.0f (lbl_80562B00) if it is not registered. */
+float getRegisteredSequenceResetTime(void *seq) {
     void **entries;
     int count;
-    if (sequence == 0) {
-        return kActionSequenceDefaultValue;
+    if (seq == 0) {
+        return lbl_80562B00;
     }
-    entries = (void **)gActionSequenceList[0];
-    count = gActionSequenceList[1];
+    entries = (void **)actionSequenceList[0];
+    count = actionSequenceList[1];
     while (count > 0) {
-        if (entries[0] == sequence) {
-            return *(float *)((char *)sequence + 0x1C);
+        if (entries[0] == seq) {
+            return ((struct ActionSequence *)seq)->resetTime;
         }
         entries++;
         count--;
     }
-    return kActionSequenceDefaultValue;
-#undef gActionSequenceList
-#undef kActionSequenceDefaultValue
+    return lbl_80562B00;
 }
 
 /* Return the byte flag at offset 0x21 for obj if it is registered in actionSequenceList, else 0. */
