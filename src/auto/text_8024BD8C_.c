@@ -10,7 +10,7 @@ void fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8024BD8C(void) {
+void initModuleParameters(void) {
     #define INIT_STATE lbl_8055F280
     #define STATE_BLOCK lbl_80498998
     #define INIT_FLAGS lbl_8055F288
@@ -37,4 +37,4 @@ void fn_8024BD8C(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED434 = fn_8024BD8C;
+DECL_SECTION(".ctors") funcptr_t D_802ED434 = initModuleParameters;
