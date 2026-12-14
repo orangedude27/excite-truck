@@ -72,7 +72,7 @@ extern int sprintf(char *, const char *, ...);
 extern const char carPhysicsPathFormat[];
 extern const char carSetupMissingMsg[];
 extern const float lbl_80564120;
-/* Clear the 32-entry race-event name/data table (sCarSetupTweakTable, 0x44 bytes per entry). */
+/* Clear all 32 entries of the car-setup tweak table (sCarSetupTweakTable, 0x44 bytes per entry) with zeros. */
 void clearCarSetupTweakTable(void) {
     #pragma scheduling invalid_target
     unsigned char *entry = sCarSetupTweakTable;
