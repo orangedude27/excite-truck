@@ -245,11 +245,12 @@ void shutdownStatSystem(void) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma scheduling on
-void getContestEntryCountByIndex(s32 arg0, s32 contestIdx, s32 arg2) {
-    /* Call getContestEntryCount with the contest's name looked up from its table entry. */
-    s32 savedArg2 = arg2;
-    s32 savedArg0 = arg0;
-    ((void (*)(s32, s32, s32))getContestEntryCount)(savedArg0, getContestName(contestIdx), savedArg2);
+/* Query how many ranked entries the contest record for contestIdx holds:
+ * look the contest's name up from its table entry, then getContestEntryCount. */
+void getContestEntryCountByIndex(s32 slot, s32 contestIdx, s32 recordId) {
+    s32 savedSlot = slot;
+    s32 savedRecordId = recordId;
+    ((void (*)(s32, s32, s32))getContestEntryCount)(savedSlot, getContestName(contestIdx), savedRecordId);
 }
 /* Return the indexed sub-entry of the contest record named by contestIdx, or 0 when the record is absent. */
 void *getContestRecordEntry(s32 identSlot, s32 contestIdx, s32 recordValue, s32 subIndex) {
