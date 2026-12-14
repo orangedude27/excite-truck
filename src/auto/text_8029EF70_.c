@@ -9,7 +9,7 @@ extern int sLineTextureHandle;
 extern char sLineTextureName[];
 extern char sLineTextureError[];
 #pragma scheduling invalid_target
-void loadLineTexture(void) {
+/* Load the line-effect texture handle; log an error if the handle is invalid. */ void loadLineTexture(void) {
     /* Load the line-effect texture handle; log an error if the handle is invalid. */
     sLineTextureHandle = RegisterTextureByName(sLineTextureName, 0);
     if (isResourceHandleValid(sLineTextureHandle) == 0) {
