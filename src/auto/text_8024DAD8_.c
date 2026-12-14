@@ -13,7 +13,7 @@ extern char sChassisListName[], sChassisListVtable[], strEventPathCongratulation
 extern unsigned char emptyString;
 extern unsigned int cacheGeneration;
 extern unsigned char *getUnlockableValue(unsigned char *);
-extern int fn_80131318(void *);
+extern int resolveLocalizedMessage(void *);
 extern u8 *getLocalizedText(void *);
 extern unsigned char lbl_8034287C[];
 extern char *strncpy(char *, const char *, unsigned int);
@@ -2908,7 +2908,7 @@ copied1:
         ;
     }
     if (*(u32 *)((char *)list + 0x1C) != cacheGeneration)
-        fn_80131318((char *)list + 0x14);
+        resolveLocalizedMessage((char *)list + 0x14);
     record->value = *(s32 *)((char *)list + 0x18);
 }
 

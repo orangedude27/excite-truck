@@ -126,7 +126,7 @@ extern void orthonormalizeBasis(float*);
 extern double lbl_805604E8;
 void fn_80176734(void);
 int initLocalizedMessage(void*, void*);
-void fn_80131318();
+void resolveLocalizedMessage();
 int drawTextLine(int, int, int, int, float, float, float, float, float);
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
@@ -745,7 +745,7 @@ void fn_800209A0(int arg0, float arg1)
     }
     if (lbl_8035BAF0.f8 != cacheGeneration)
     {
-      fn_80131318();
+      resolveLocalizedMessage();
     }
     getTextWidth(sTipsFontMain, lbl_8035BAF0.f4, lbl_805604B8);
     Text_drawWordWrapped(s_tipTextId, sTipsFontMain, -1, 0x11, 0, lbl_805604C8 + f26b, f25b - lbl_80560530, lbl_80560534, lbl_80560538, lbl_805604B4, lbl_805604B8);
@@ -954,7 +954,7 @@ extern int computeOverlayFade(void);
 extern int getOverlayFadeValue(void);
 extern int fn_8020DE1C(void);
 /* One of the module's lazily-created UI text objects.  initLocalizedMessage starts one
-   from a "Page:Element" path, fn_80131318 resolves that path against the font
+   from a "Page:Element" path, resolveLocalizedMessage resolves that path against the font
    set currently loaded (cacheGeneration) and records its id, so the object is
    resolved again whenever the game switches font.  gTipsLoadingText, the
    "Tips:LOADING" text drawn by drawTipsLoadingText, has the same layout. */
@@ -1016,12 +1016,12 @@ int updateResultsOverlay(void) {
         }
         /* re-resolve each text when the font set changed, then draw it */
         fontSetId = lbl_8035BB08.resolvedFor;
-        if (fontSetId != FONT_SET) fn_80131318(&lbl_8035BB08, fontSetId);
+        if (fontSetId != FONT_SET) resolveLocalizedMessage(&lbl_8035BB08, fontSetId);
         drawTextLine(lbl_8035BB08.text, UI_FONT, -1 /* opaque white */, PROMPT_LAYOUT,
                     PROMPT_LEFT_X, PROMPT_Y, PROMPT_SCALE,
                     lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
         fontSetId = lbl_8035BAFC.resolvedFor;
-        if (fontSetId != FONT_SET) fn_80131318(&lbl_8035BAFC, fontSetId);
+        if (fontSetId != FONT_SET) resolveLocalizedMessage(&lbl_8035BAFC, fontSetId);
         drawTextLine(lbl_8035BAFC.text, UI_FONT, -1 /* opaque white */, PROMPT_LAYOUT,
                     PROMPT_RIGHT_X, PROMPT_Y, PROMPT_SCALE,
                     lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
@@ -1280,7 +1280,7 @@ void drawTipsLoadingText(int color) {
         gLoadingTextMade = 1;
     }
     if (gTipsLoadingText.resolvedFor != cacheGeneration) {
-        fn_80131318(&gTipsLoadingText);
+        resolveLocalizedMessage(&gTipsLoadingText);
     }
     drawTextLine(gTipsLoadingText.text, sTipsFontMain /* UI_FONT */, color, 0x12, lbl_805604A8 /* 230.0f */, lbl_805604AC /* -194.0f */, lbl_805604B0 /* 0.7333333f */, lbl_805604B4 /* 0.0f */, lbl_805604B8 /* 1.0f */);
 }

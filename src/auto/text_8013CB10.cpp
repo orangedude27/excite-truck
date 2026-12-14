@@ -531,7 +531,7 @@ extern "C" void boundedSprintf(void *, s32, const char *, ...);
 extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
-extern "C" void fn_80131318(void *);
+extern "C" void resolveLocalizedMessage(void *);
 extern "C" int getGradeRank(s32);
 extern "C" char *__AXGetStackHead(void);
 extern "C" void startArtAnim(s32, s32);
@@ -2680,7 +2680,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define formatScore formatGroupedInt
 #define formatTimeMMSS formatTime
 #define loadMessage initLocalizedMessage
-#define refreshMessage fn_80131318
+#define refreshMessage resolveLocalizedMessage
 #define rankIndexForScore getGradeRank
 #define animStart startArtAnim
 #define animPause pauseArtAnim

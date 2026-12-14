@@ -323,7 +323,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern void fn_802C88FC();
 extern void DrawList_loadMatrix(void *);
 extern void initLocalizedMessage(void *, void *);
-extern void fn_80131318(void);
+extern void resolveLocalizedMessage(void);
 extern void drawUITextf(int, int, int, ...);
 typedef struct { float m[12]; } Mtx48;
 typedef struct { int w[8]; } Blk32;
@@ -356,10 +356,10 @@ void drawSplitScreenStartFinishText(void) {
         initLocalizedMessage(lbl_804891DC, lbl_8033BC2C);
         lbl_8055ED71 = 1;
     }
-    if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891DC);
+    if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891DC);
     drawUITextf(-1, 0xC, ((int *)lbl_804891DC)[1], lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
     f31 = lbl_805631A0 * (float)sScreenHeight + lbl_805631F4;
-    if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_804891D0);
+    if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891D0);
     drawUITextf(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
 }

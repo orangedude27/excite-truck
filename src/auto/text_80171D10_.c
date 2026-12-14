@@ -55,7 +55,7 @@ typedef struct Sound {
 } Sound;
 
 /* A message key with the text it resolved to, cached until the message table
-   changes (cacheGeneration): initLocalizedMessage stores the key, fn_80131318 resolves it
+   changes (cacheGeneration): initLocalizedMessage stores the key, resolveLocalizedMessage resolves it
    and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage {
     const char *key;            /* +0x00 */
@@ -531,7 +531,7 @@ unsigned char *__AXGetStackHead();                             /* extern */
 void formatGroupedInt(void *, int, int);          /* extern */
 void formatTime(void *, int, int, float); /* extern */
 void initLocalizedMessage(void *, void *);      /* extern */
-int fn_80131318();                              /* extern */
+int resolveLocalizedMessage();                              /* extern */
 void boundedSprintf(void *, int, void *, float); /* extern */
 void buildMessageEntry(void **, int, int, char *, double, ...);
 void hudSetEntryText(void *, const char *, ...);
@@ -671,7 +671,7 @@ extern void pushAwardsRaceTimeIfEnabled(int, int, float);
             formatTime(round->timeText, 0x14, 2, (float) left);
             stamp = ((CachedMessage *) &lbl_804303B8)->tag;
             if (stamp != cacheGeneration) {
-                fn_80131318((CachedMessage *) &lbl_804303B8);
+                resolveLocalizedMessage((CachedMessage *) &lbl_804303B8);
             }
             captionMsg = (unsigned char *) ((CachedMessage *) &lbl_804303B8)->text;
             captionDst2 = (unsigned char *) round->captionText;

@@ -126,42 +126,41 @@ s32 fn_80246938(void) {
     register s32 zero asm("r22");
     struct {
         volatile s32 args[5];
-        long text;
+        unsigned long text;
         s32 pad0[4];
         unsigned long zero;
         long itemIndex;
         s32 pad1[2];
         s32 values[20];
     } frame;
-    s32 *args_src = lbl_802FA378;
 
     index = getInputNibble();
     if (index >= 0 && index < 4) {
         hideActiveWindowGroup(0x1F);
-        zero = 0;
-        z18 = 0;
-        z14 = 0;
+        z18 = zero = z14 = 0;
         while (((s32 (*)(s32))RjoyIsReady)(index) != 0) {
+            s32 temp;
+            s32 temp2;
+            s32 temp3;
+            frame.zero = (temp2 = (s32)zero);
             frame.text = (s32)lbl_80343720;
-            frame.zero = (s32)zero;
             frame.itemIndex = (int)index;
             frame.values[1] = 5;
             frame.values[0] = zero;
             frame.values[2] = (s32)&frame.text;
-            frame.values[3] = zero;
+            do {
+                frame.values[3] = zero;
+            } while (0);
             frame.values[4] = zero;
             frame.values[7] = getLocalizedText((s32 *)lbl_80343280);
-            frame.values[6] = 3;
-            frame.values[8] = z14;
-            frame.values[5] = (s32)&lbl_8055BE80;
+            temp = (s32)&lbl_8055BE80; frame.values[8] = z14; frame.values[6] = 3;
+            frame.values[5] = temp;
             frame.values[9] = zero;
             frame.values[12] = getLocalizedText((s32 *)lbl_80343294);
             frame.values[11] = 3;
-            frame.values[10] = (s32)&lbl_8055BE88;
-            frame.values[13] = z18;
-            frame.values[14] = zero;
-            frame.values[16] = gMenuFooter[1];
-            frame.values[15] = gMenuFooter[0];
+            frame.values[16] = gMenuFooter[1]; frame.values[14] = zero; frame.values[13] = z18; frame.values[10] = (s32)&lbl_8055BE88;
+            temp3 = gMenuFooter[0];
+            frame.values[15] = temp3;
             frame.values[19] = gMenuFooter[4];
             frame.values[18] = gMenuFooter[3];
             frame.values[17] = gMenuFooter[2];
@@ -170,7 +169,7 @@ s32 fn_80246938(void) {
             frame.args[3] = lbl_802FA378[3];
             frame.args[2] = lbl_802FA378[2];
             frame.args[4] = lbl_802FA378[4];
-            frame.args[1] = (s32)&frame.values[0];
+            { __typeof__(frame.values[0]) __load_first = frame.values[0]; frame.args[1] = (s32) & __load_first; }
             runDescriptorUiFlow((s32 *)frame.args, -0x3E7, -0x3E7, 1);
         }
         showActiveWindowGroup(0x1F);
@@ -563,7 +562,7 @@ extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void fn_8020A600(void), playUiSingleMovie(void), fn_80019708(void);
 extern void setActiveController(int), createNewProfile(void), fn_8024CFB4(void);
 extern void runCareerScreen(int), fn_80260954(int), launchHeadToHeadMode(void);
-extern void initLocalizedMessage(void *, const char *), fn_80131318(void *);
+extern void initLocalizedMessage(void *, const char *), resolveLocalizedMessage(void *);
 extern void openMessageDialog(void *, void *), fn_80239F74(void);
 extern s32 getCurrentIdentSlot(void);
 extern int isIdentSlotEmpty(void);
@@ -702,8 +701,8 @@ s32 fn_80246AE8(void) {
                      * moved on since it was last read */
                     if (!gWarnLine1Shown) { initLocalizedMessage(gWarnLine1, messages + 0x114); gWarnLine1Shown = 1; }
                     if (!gWarnLine2Shown) { initLocalizedMessage(gWarnLine2, messages + 0x13c); gWarnLine2Shown = 1; }
-                    if (*(unsigned int *)(gWarnLine1 + 8) != gMessageStamp) fn_80131318(gWarnLine1);
-                    if (*(unsigned int *)(gWarnLine2 + 8) != gMessageStamp) fn_80131318(gWarnLine2);
+                    if (*(unsigned int *)(gWarnLine1 + 8) != gMessageStamp) resolveLocalizedMessage(gWarnLine1);
+                    if (*(unsigned int *)(gWarnLine2 + 8) != gMessageStamp) resolveLocalizedMessage(gWarnLine2);
                     openMessageDialog(*(void **)(gWarnLine1 + 4), *(void **)(gWarnLine2 + 4));
                 }
                 gMenuFlag = (gMenuFlag & ~1) | menuFlag; break;

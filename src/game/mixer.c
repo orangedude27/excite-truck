@@ -496,9 +496,9 @@ int fn_8020921C(void) {
     struct Config { int pad; int value; unsigned int version; };
     extern struct Config lbl_8048929C;
     extern unsigned int cacheGeneration;
-    extern void fn_80131318(void);
+    extern void resolveLocalizedMessage(void);
     if (lbl_8048929C.version != cacheGeneration)
-        fn_80131318();
+        resolveLocalizedMessage();
     return lbl_8048929C.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */

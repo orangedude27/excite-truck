@@ -248,7 +248,7 @@ extern "C" s32 strlen(const char *);
 extern "C" void formatGroupedInt(void *, s32, s32);
 extern "C" void formatTime(void *, s32, s32, f32);
 extern "C" void initLocalizedMessage(void *, void *);
-extern "C" void fn_80131318();
+extern "C" void resolveLocalizedMessage();
 extern "C" void startArtAnim(s32, s32);
 extern "C" void pauseArtAnim(s32, s32);
 extern "C" void resumeArtAnim(s32, s32);
@@ -276,7 +276,7 @@ typedef struct Sound8016B964 {
 } Sound8016B964;
 
 /* A message key with the text it resolved to, cached until the message table
-   changes (cacheGeneration): initLocalizedMessage stores the key, fn_80131318 resolves it
+   changes (cacheGeneration): initLocalizedMessage stores the key, resolveLocalizedMessage resolves it
    and stamps the current table, getLocalizedText looks a key up. */
 typedef struct CachedMessage8016B964 {
     const char *key;          /* +0x00 */
@@ -389,7 +389,7 @@ typedef struct CrushRoundState8016B964 {
         formatTime(round->timeText, 0x14, 2, (f32)left);
         /* the caption is the text a message key resolved to, re-resolved when the
            message table changed under the cache */
-        if (((CachedMessage8016B964 *)lbl_8043036C)->tag != cacheGeneration) ((void (*)(void *))fn_80131318)(lbl_8043036C);
+        if (((CachedMessage8016B964 *)lbl_8043036C)->tag != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_8043036C);
         captionMsg = (u8 *)((CachedMessage8016B964 *)lbl_8043036C)->text;
         captionDst2 = (u8 *)round->captionText; captionRoom2 = 0x14;
         goto copyCaption;

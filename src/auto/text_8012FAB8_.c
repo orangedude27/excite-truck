@@ -65,7 +65,7 @@ typedef struct {
 } Obj;
 extern Obj *getValueFile(void *arg);
 extern void releaseValueFile(Obj *arg);
-extern void fn_80131318(int *arg);
+extern void resolveLocalizedMessage(int *arg);
 extern void *getLocalizedText();
 extern void fn_8013072C(char *, int, int);
 #pragma inline off(fn_801302E0)
@@ -103,7 +103,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) ((lbl_80423040 + 0x10000) - 0x3C18);
     if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0xA0)) = (char *) e[1];
   }
@@ -111,7 +111,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3C0C);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0xB0)) = (char *) ((int *) (srcBase - 0x3C0C))[1];
   }
@@ -119,7 +119,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3C00);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0xC0)) = (char *) e[1];
   }
@@ -127,7 +127,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BF4);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0xD0)) = (char *) e[1];
   }
@@ -135,7 +135,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BE8);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0xE0)) = (char *) e[1];
   }
@@ -143,7 +143,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BDC);
     if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0xF0)) = (char *) e[1];
   }
@@ -151,7 +151,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BD0);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0x124)) = (char *) e[1];
   }
@@ -159,7 +159,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BC4);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0x134)) = (char *) e[1];
   }
@@ -167,7 +167,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BB8);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0x144)) = (char *) e[1];
   }
@@ -175,7 +175,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BAC);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0x154)) = (char *) e[1];
   }
@@ -183,7 +183,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3BA0);
     if (((unsigned int) e[2]) != ((unsigned int) cacheGeneration))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0x164)) = (char *) e[1];
   }
@@ -191,7 +191,7 @@ void refreshMessageCache(void *arg0)
     int *e = (int *) (srcBase - 0x3B94);
     if (((unsigned int) cacheGeneration) != ((unsigned int) e[2]))
     {
-      fn_80131318(e);
+      resolveLocalizedMessage(e);
     }
     *((char **) (dstBase + 0x174)) = (char *) e[1];
   }
@@ -911,14 +911,14 @@ void bumpCacheGeneration(void) {
 void initLocalizedMessage(int *msg, int key) {
     /* Start a lazy message-cache entry: remember the table key, clear the
      * resolved text, and mark it unresolved with ~the message-table stamp
-     * (cacheGeneration); fn_80131318 fills in the text and stamp on resolution. */
+     * (cacheGeneration); resolveLocalizedMessage fills in the text and stamp on resolution. */
     msg[0] = key;
     msg[1] = 0;
     msg[2] = ~cacheGeneration;
 }
 
 // Resolves a handle to its object; stores the resolved value and, on success, records the associated state.
-void fn_80131318(int *arg0) {
+void resolveLocalizedMessage(int *arg0) {
     int temp_r3;
     temp_r3 = fn_801302E0((void *)arg0[0]);
     arg0[1] = temp_r3;
