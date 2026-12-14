@@ -3242,7 +3242,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     return 1;
 }
 
-f32 fn_8011AE18(s32 packedValue) {
+f32 decodePackedFloat(s32 packedValue) {
     /* Decode a packed magnitude/sign/index value into a scaled float coefficient. */
 #define scaleTable gPackedFloatScales
     s32 magnitude;
@@ -3527,7 +3527,7 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
                 bits.value >>= 29;
             }
         }
-        p[0] = fn_8011AE18(index);
+        p[0] = decodePackedFloat(index);
         {
             u32 value;
             if (bits.count < 29) {
@@ -3544,7 +3544,7 @@ s32 fn_8011B2AC(s32 size, u32 channels, s32 flags, s32 arg3, s32 arg4, s32 outpu
                 bits.value >>= 29;
             }
         }
-        p[1] = fn_8011AE18(index);
+        p[1] = decodePackedFloat(index);
         for (j = 0; j < bands; j++) {
             {
             u32 value;
