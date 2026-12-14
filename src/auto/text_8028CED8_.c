@@ -128,17 +128,17 @@ struct Obj8028D084 {
 #pragma scheduling 603
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void initSkidHandler(void *arg0, void *arg1) {
+/* Fill a 0x1C-byte skid handler from the terrain's "skid" parameter object: texture slot, alpha bias/slope, skid threshold and buffer size (must be 8..36). */ extern "C" void initSkidHandler(void *handler, void *params) {
     extern char lbl_8055C8C8[8];
-    int value;
-    *(int *)arg0 = RegisterTextureByName(((Obj8028D084 *)arg1)->f5(lbl_8055C8C8), 0);
-    *(float *)((char *)arg0 + 4) = ((Obj8028D084 *)arg1)->f9((char *)"alpha_bias");
-    *(float *)((char *)arg0 + 8) = ((Obj8028D084 *)arg1)->f9((char *)"alpha_slope");
-    *(float *)((char *)arg0 + 0xC) = ((Obj8028D084 *)arg1)->f9((char *)"skid_thresh");
-    value = ((Obj8028D084 *)arg1)->f7((char *)"buffer_size");
-    *(int *)((char *)arg0 + 0x10) = value;
-    if (value < 8 || value > 0x24)
-        Abend_Panic((char *)"skid: invalid buffer size %d", value);
+    int bufferSize;
+    *(int *)handler = RegisterTextureByName(((Obj8028D084 *)params)->f5(lbl_8055C8C8), 0);
+    *(float *)((char *)handler + 4) = ((Obj8028D084 *)params)->f9((char *)"alpha_bias");
+    *(float *)((char *)handler + 8) = ((Obj8028D084 *)params)->f9((char *)"alpha_slope");
+    *(float *)((char *)handler + 0xC) = ((Obj8028D084 *)params)->f9((char *)"skid_thresh");
+    bufferSize = ((Obj8028D084 *)params)->f7((char *)"buffer_size");
+    *(int *)((char *)handler + 0x10) = bufferSize;
+    if (bufferSize < 8 || bufferSize > 0x24)
+        Abend_Panic((char *)"skid: invalid buffer size %d", bufferSize);
 }
 #pragma pop
 extern char sSkidTerrainSlots[];
