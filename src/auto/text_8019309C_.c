@@ -3825,7 +3825,7 @@ extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(const void *);
 extern void fn_801DCF48(float *, float, float);
-extern int fn_80167594(int), fn_801675E4(int), fn_80167634(int), fn_80167728(int);
+extern int getAutomationByte5E(int), fn_801675E4(int), fn_80167634(int), fn_80167728(int);
 extern int fn_80167758(void), fn_80167768(float);
 void fn_80198530(AIDriver *o)
 {
@@ -4023,7 +4023,7 @@ void fn_80198530(AIDriver *o)
     float f29;
     int r28;
     int r4;
-    if (fn_80167594(o->carIndex) != 0)
+    if (getAutomationByte5E(o->carIndex) != 0)
     {
       o->vehicle->turboMeter25A0 = 0.0f;
     }

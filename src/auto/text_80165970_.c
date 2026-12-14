@@ -1303,7 +1303,7 @@ unsigned char getAutomationEntryByte5D(int index) {
 }
 
 /* Returns the byte at offset 0x5E of the indexed 0x88-byte entry, or 0 if unavailable. */
-unsigned char fn_80167594(int index) {
+unsigned char getAutomationByte5E(int index) {
     void *systemData;
     if (!((int (*)(void))fn_801667F0)())
         return 0;
