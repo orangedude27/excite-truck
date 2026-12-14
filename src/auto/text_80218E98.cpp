@@ -2560,13 +2560,13 @@ extern "C" void refreshSelectorWidget(void *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void localizeDecimalSeparator(char *);
 /* When active, registers this widget's key/value pair and caches the resulting handle. */
-extern "C" void registerSelectorWidgetEntry(void *widget) {
-    void *handle;
+/* Register this selector widget in its parent's sorted widget table under its grid cell id, then cache and watch the returned entry (twin of registerWidgetCellEntry). */ extern "C" void registerSelectorWidgetEntry(void *widget) {
+    void *entry;
     if (fn_80129BC4() != 0) {
-        handle = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
+        entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
                              *(s32 *)((u8 *)widget + 0x2AC), widget);
-        *(void **)((u8 *)widget + 0x2A8) = handle;
-        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, handle, 4);
+        *(void **)((u8 *)widget + 0x2A8) = entry;
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, entry, 4);
     }
 }
 
