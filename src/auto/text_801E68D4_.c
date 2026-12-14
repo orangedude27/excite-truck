@@ -164,12 +164,13 @@ void *fn_801E6A3C(s32 arg0, s32 arg1, s32 arg2) {
     }
     return result;
 }
-/* Free an animation player object (the 0x73C-byte AnimPlayer fn_801E6A3C builds):
- * hand its streaming buffer slot back to the 8-slot pool, release its resource
- * entry and model handle, then return the object's memory to the allocator. */
-void freeAnimPlayer(void* object) {
-    /* Head of the animation player object built by fn_801E6A3C; the file's
-       AnimPlayer typedef (further down) describes the whole 0x73C bytes. */
+/* Free an animation player object (the 0x73C-byte AnimPlayer that fn_801E6A3C
+ * builds): hand its streaming buffer slot back to the 8-slot pool, release its
+ * resource entry and model handle, then return the object's memory to the
+ * allocator. */
+void freeAnimPlayer(void* playerObj) {
+    /* Head of the animation player object; the file's AnimPlayer typedef
+       (further down) describes the whole 0x73C bytes. */
     struct AnimPlayerHead {
         s32 handle;     /* 0x00 model handle */
         void* res;      /* 0x04 MRBN resource entry */
@@ -180,15 +181,16 @@ void freeAnimPlayer(void* object) {
         void* data;     /* 0x10 animation data */
         s32 stream;     /* 0x14 streaming buffer slot */
     };
-    struct AnimPlayerHead* player = (struct AnimPlayerHead*)object;
+    struct AnimPlayerHead* player = (struct AnimPlayerHead*)playerObj;
     s32 stream = player->stream;
+
     if (stream != 0) {
         /* the cast keeps -ipa file from inlining this call */
         ((void (*)(s32))releaseAnimBuffer)(stream);
     }
     fn_801E598C((s32)player->res);
     MRModel_ReleaseModel(player->handle);
-    fn_80128668((s32)object);
+    fn_80128668((s32)playerObj);
 }
 
 extern void *getResourceData(const char *, unsigned int, int *, int *, unsigned char *, unsigned char *);
