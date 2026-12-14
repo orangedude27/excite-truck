@@ -134,8 +134,9 @@ void fn_80294970(void)
 #pragma pop
 
 #pragma scheduling invalid_target
-/* Releases the two cached truck effect handles and resets them; iterates truck slots. */
-/* Releases the cached truck effect textures (lights and glow) and invalidates their handles, then walks the track list (the per-track cleanup loop is a no-op). */ void shutdownTruckEffectTextures(void) {
+/* Releases the cached truck effect textures (lights and glow) and invalidates their
+ * handles, then walks the track list (the per-track cleanup loop is a no-op). */
+void shutdownTruckEffectTextures(void) {
     int i;
     releaseTextureRef(truckLightsTextureRef);
     releaseTextureRef(truckGlowTextureRef);
