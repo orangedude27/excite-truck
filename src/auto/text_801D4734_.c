@@ -229,13 +229,13 @@ void *findActionSequenceByName(const char *name) {
 }
 
 void fn_801D5454(void *, void *);
-void fn_801D597C(void *, int);
+void startOrStopActionSequence(void *, int);
 int fn_801D5A68(void *);
 #pragma push
 #pragma scheduling invalid_target
 /* Applies a state change to a registered handle and, when requested and active, updates its position. */
 /* Apply a state change to a registered action sequence and, when requested and it has rumble, update the effect position. */ void applyActionSequenceState(int handle, int state, int updatePosition, float *position) {
-    fn_801D597C((void *)handle, state);
+    startOrStopActionSequence((void *)handle, state);
     if (updatePosition != 0 && fn_801D5A68((void *)handle) != 0) {
         fn_801D5454((void *)handle, (void *)position);
     }
@@ -1127,7 +1127,7 @@ unsigned char getSequenceTriggerResets(void *sequence) {
     return 0;
 }
 
-void fn_801D597C(void *actionSequence, int startNow) {
+void startOrStopActionSequence(void *actionSequence, int startNow) {
     /* Run a registered action sequence now, either starting or stopping it. */
     void **entries;
     int count;
