@@ -212,7 +212,7 @@ float fn_802AE6E0(const void *pointA, const void *pointB) {
 #undef Sqrt
 }
 extern void beginModelBatch(void);
-extern float lbl_80564B3C;
+extern float gPostRaceClipScale;
 extern void scaleClipPlanes(float);
 extern void resetRaceSubsystems(int);
 extern void DrawList_reapplyProjection(void);
@@ -223,9 +223,9 @@ extern void DrawList_resetAlpha(void);
 extern void drawBatchedStaticGobs(void);
 void applyPostRaceUiState(void) {
     /* Apply post-race/reset UI/view state: enable drawlist, scale camera by 1.1
-       (lbl_80564B3C), toggle HUD/input modes, and run finalizers. */
+       (gPostRaceClipScale), toggle HUD/input modes, and run finalizers. */
     beginModelBatch();
-    scaleClipPlanes(lbl_80564B3C);
+    scaleClipPlanes(gPostRaceClipScale);
     resetRaceSubsystems(0);
     DrawList_reapplyProjection();
     drawWorldGeometryPass(0);
