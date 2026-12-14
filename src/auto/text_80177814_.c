@@ -1579,7 +1579,7 @@ extern "C" void fn_80179320(void)
 }
 #pragma cplusplus off
 /* Enable a flag via fn_802E4C18, query iteration count for lbl_80430850 via fn_801787B4, then run fn_80177F40 that many times. */
-void fn_8017952C(void) {
+void runCatchUpFrameUpdates(void) {
     long iterationCount;
     long i;
 
