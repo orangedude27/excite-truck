@@ -15,9 +15,8 @@ extern float lbl_80560AF0;
 extern float lbl_80560AF4;
 extern float lbl_80560AF8;
 extern float lbl_80560AFC;
-/* Set an SPU voice's type word (+0x14A) and raise the parameter-block update flag (sync bit 0x8), with interrupts masked. */ void spuSetVoiceType(void *voice, short type) {
-    /* Set the voice's type/field at 0x14A and flag the parameter block for update (bit 0x8),
-       with interrupts disabled. */
+/* Set an SPU voice's type word (+0x14A) and raise the parameter-block update flag (sync bit 0x8), with interrupts masked. */
+void spuSetVoiceType(void *voice, short type) {
     int irqState;
     irqState = OSDisableInterrupts();
     *(short *)((char *)voice + 0x14A) = type;
