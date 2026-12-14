@@ -212,14 +212,14 @@ void snapPointToGround(void *point) {
 
 #pragma scheduling invalid_target
 /* Copies a 3-word point and passes it with the original pointer to resolveGroundSurface (query id 0). */
-void queryGroundFromPointNoContext(void *point, s32 arg1, s32 arg2) {
+/* Ground probe with no query context: copy the point, then resolve the ground surface under it via resolveGroundSurface. */ void queryGroundFromPointNoContext(void *point, s32 outPos, s32 outInfo) {
     struct { s32 a, b, c; } pointCopy;
-    s32 temp = *(s32 *)point;
-    s32 temp1 = *((s32 *)point + 1);
-    pointCopy.a = temp;
-    pointCopy.b = temp1;
+    s32 firstWord = *(s32 *)point;
+    s32 secondWord = *((s32 *)point + 1);
+    pointCopy.a = firstWord;
+    pointCopy.b = secondWord;
     pointCopy.c = *((s32 *)point + 2);
-    resolveGroundSurface(0, &pointCopy, (s32)point, arg1, arg2, temp);
+    resolveGroundSurface(0, &pointCopy, (s32)point, outPos, outInfo, firstWord);
 }
 #pragma scheduling on
 /* Thunk: reset the active-entry count via fn_801DCEF4, emptying the pending
