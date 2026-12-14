@@ -3095,17 +3095,17 @@ extern "C" void dispatchSecondStatusCallback(u32 status) {
 }
 
 #pragma dont_inline on
-extern "C" s32 checkCardUnmountFail(s8 slot) {
+/* Unmount drive slot, then normalize the result status to -1, 0 or 1. */ extern "C" s32 checkCardUnmountFail(s8 slot) {
     /* Normalize the slot status to -1, 0, or 1. */
-    s32 temp_r3 = fn_800B76E8(slot);
+    s32 status = fn_800B76E8(slot);
     s32 result;
-    if (temp_r3 == -1) {
+    if (status == -1) {
         result = -1;
-    } else if (temp_r3 == 1) {
+    } else if (status == 1) {
         result = 1;
     } else {
-        s32 normalized = -temp_r3;
-        normalized |= temp_r3;
+        s32 normalized = -status;
+        normalized |= status;
         result = normalized >> 31;
     }
     return result;
