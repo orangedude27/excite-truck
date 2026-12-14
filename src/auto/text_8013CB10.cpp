@@ -2953,7 +2953,7 @@ extern "C" void fn_80142B60(void *);
 extern "C" void fn_80142B78(void *, f32);
 extern "C" s32 fn_80142B94(s32, s32, s32);
 extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *);
-extern "C" void *fn_80142BD8(void *);
+extern "C" void *ringBufPushSlot(void *);
 extern "C" void *fn_80142C28(void *, void *);
 extern "C" void fn_80142C5C(void *, u8 *);
 extern "C" u8 *fn_80142C9C(u8 *, s32);
@@ -3004,7 +3004,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(void **)(e + 0x104) = fn_80142C28(self, *(void **)(e + 0x104));
                                 break;
                             case 2: {
-                                void *r = fn_80142BD8(self + 0xC0);
+                                void *r = ringBufPushSlot(self + 0xC0);
                                 *(f32 *)((u8 *)r + 4) = *(f32 *)(cfg + 0x38);
                                 *(f32 *)((u8 *)r + 0) = f30;
                                 *(void **)((u8 *)r + 8) = *(void **)(e + 0x104);
@@ -3802,7 +3802,7 @@ extern "C" s32 fn_80142BB4(RingBuf8013D2C4 *rb) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-extern "C" void *fn_80142BD8(void *arg0) {
+extern "C" void *ringBufPushSlot(void *arg0) {
     /* Allocates the next 12-byte slot in a circular ring buffer (base/count/write/read at 0/4/8/C),
        advancing the write index and dropping the oldest entry if the buffer is full. */
     s32 *ring = (s32 *)arg0;
