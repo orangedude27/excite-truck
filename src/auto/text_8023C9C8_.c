@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern s32 lbl_8055F138;
+extern s32 gSettingsDtorNode;
 extern s32 gSettingsSavedValues[];
 extern s32 lbl_8055F140;
 extern void fn_8000D838(void *);
@@ -14,7 +14,7 @@ extern void fn_8000D838(void *);
 void initSettingsState(void) {
     s32 initValue;
     s32 *state;
-    fn_8000D838(&lbl_8055F138);
+    fn_8000D838(&gSettingsDtorNode);
     state = gSettingsSavedValues + 1;
     gSettingsSavedValues[0] = 0;
     initValue = 0x7B;
