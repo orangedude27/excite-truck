@@ -1783,14 +1783,16 @@ extern void stopMusic(void);
     }
 }
 
-void checkScreenWaitTimeout15s(void *arg0) {
+/* Screen wait timeout (15 s): while the object's "waited" byte (+0x1C) is still clear
+ * 15000 ms after the start stamp at +0x18, ask the screen loop to exit with code -2. */
+void checkScreenWaitTimeout15s(void *obj) {
     /* The wait state startScreenWaitState sets up in this object. */
     struct WaitTimer {
         char pad[0x18];
         s32 startTime;        /* +0x18 KERNEL_GetTimeMs() millisecond stamp */
         unsigned char waited; /* +0x1C cleared on start, set to stop the timeout */
     };
-    struct WaitTimer *wait = (struct WaitTimer *)arg0;
+    struct WaitTimer *wait = (struct WaitTimer *)obj;
 
     if (wait->waited == 0 && KERNEL_GetTimeMs() - wait->startTime >= 15000) {
         requestFade(-2);
