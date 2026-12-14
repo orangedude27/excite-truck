@@ -153,7 +153,7 @@ s32 fn_801B32C8(void *arg0, s32 arg1)
 #pragma scheduling on
 #pragma dont_inline on
 /* Returns the inner object if it carries a known vehicle/archive tag (CAR / PCAR / ACAR / NCAR), else NULL. */
-void *getCarObjectFromContainer(void *container) {
+/* Return the container's inner object (+4) if its magic at +0x10 is a car-archive tag ('CAR '/'PCAR'/'ACAR'/'NCAR'), else NULL. */ void *getCarObjectFromContainer(void *container) {
     s32 *object = *(s32 **)((char *)container + 4);
     if (object != NULL) {
         s32 found = 0;
