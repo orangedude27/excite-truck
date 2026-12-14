@@ -71,7 +71,7 @@ int fn_80202218(void) {
 #pragma pop
 
 /* Load a model by path if the model system is available. Returns the model handle, or -1 on failure. */
-int loadModelIfRegistered(int modelPath) {
+/* Creates a model instance from a registered resource path, or returns -1 if the path is not registered. */ int loadModelIfRegistered(int modelPath) {
     int modelHandle = -1;
     if (fn_8012C33C() != 0) {
         modelHandle = mrModelCreateFromPath(modelPath, 0, 0);
