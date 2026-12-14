@@ -2045,7 +2045,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* Destroy the thread object stored at +0x30, if any, and clear the slot. */
-extern "C" void fn_801D6BD0(void *owner) {
+extern "C" void destroyThreadObject(void *owner) {
     class ThreadObject {
     public:
         virtual void destroy(int);
