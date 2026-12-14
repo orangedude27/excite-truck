@@ -13,7 +13,7 @@ extern void fn_8002F53C(void *array, void (*ctor)(void), int, int stride, int co
 extern int sTipsCameraDtorRecord;
 
 /* Default token value for the tips-camera subsystem. */
-extern int lbl_8055D628;
+extern int sTipsCameraToken;
 
 /* No-op default constructor for each camera slot. */
 extern void fn_80021948(void);
@@ -28,7 +28,7 @@ extern char lbl_8035B758[];
    default token, and default-construct the eight camera slots. */
 void initTipsCameras(void) {
     registerStaticDtor(&sTipsCameraDtorRecord);
-    lbl_8055D628 = 0x7F000000;
+    sTipsCameraToken = 0x7F000000;
     constructArray(lbl_8035B758, defaultTipsCameraCtor, 0, 0x70, 8);
 }
 #pragma pop
