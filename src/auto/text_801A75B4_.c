@@ -223,7 +223,7 @@ extern int setStringOption(int, int, char *);
 /* Save a control's binding in the options: resolve the input binding the key
  * spec (an InputKeySpec, see findInputBinding) describes to its display name, then
  * write that name as the string value of option (groupId, valueId). */
-void saveControlBindingOption(const char *keySpec, int valueId, int groupId) {
+/* Store a key spec's display name into the string option (groupId, valueId). */ void saveControlBindingOption(const char *keySpec, int valueId, int groupId) {
     char bindingName[0x20];
 
     getInputBindingName(bindingName, 0x20, keySpec);
