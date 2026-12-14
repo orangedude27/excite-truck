@@ -6134,7 +6134,7 @@ extern "C" s32 loadFontTexture(s32);
 /* Constructs a gText display item: loads the font file named by fontName through
  * the gText loader, remembers the string to draw with it, and installs the text
  * item's vtable (draw drawGTextItem, measure measureTextItemBounds, dtor fn_80222584). */
-extern "C" void *fn_80222530(void *self, const char *fontName, const char *text) {
+extern "C" void *constructGTextItem(void *self, const char *fontName, const char *text) {
     #define GTextItemVTable gTextItemVTable /* this item's vtable */
     #define GTexLoadFont loadFontTexture     /* gText: load a font by archive file name */
     struct GTextItem {
