@@ -382,10 +382,10 @@ char isArenaEventActive(void) {
  * 0x28: ZoneMaster's fn_801B8A20 runs obj's own slot 0x1C while the master is
  * active (arenaEventActive), and the "null_amaster" answer is a plain 1.  Nothing is
  * handed on, and 0 comes back, while the screen's challenge sub-task reports
- * itself finished (fn_80161BB8, that object's vtable slot 0x24). */
+ * itself finished (isSubTaskChallengeOver, that object's vtable slot 0x24). */
 /* Forward obj to the arena master's vtable slot 0x28, or return 0 if the challenge sub-task is finished. */ extern "C" int forwardObjectToArenaMaster(void *obj) {
-    extern int fn_80161BB8(void);
-    if (fn_80161BB8() != 0) return 0;
+    extern int isSubTaskChallengeOver(void);
+    if (isSubTaskChallengeOver() != 0) return 0;
     return ((ArenaMaster *)gArenaMaster)->d8(obj);
 }
 /* Return 1 if the global object accepts arg0 and isChallengeSubTaskClear reports clear. */

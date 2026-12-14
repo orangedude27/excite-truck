@@ -187,7 +187,7 @@ extern int drawEntryText(void);
 extern float sFadeHalf;
 extern float sCurrentGameTime;
 extern float kTipsViewDelay;
-extern int fn_80161BB8(void);
+extern int isSubTaskChallengeOver(void);
 extern unsigned char lbl_8032FCB0[];
 extern int gCarTable[];
 extern float lbl_80561848;
@@ -1118,7 +1118,7 @@ extern "C" s32 isChallengeSubTaskClear(void) {
 #pragma cplusplus on
 /* Return whether the active challenge sub-task reports its challenge over (its
  * finish delay elapsed), via virtual slot 0x24; 0 when no sub-task is active. */
-extern "C" int fn_80161BB8(void) {
+extern "C" int isSubTaskChallengeOver(void) {
     struct ChallengeSubTask {
         virtual void v0();
         virtual void v1();
@@ -3654,8 +3654,8 @@ int fn_80165840(void) {
 
 #pragma dont_inline on
 int fn_80165848(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags) {
-    /* Sets status flags and reports handled when fn_80161BB8 indicates active. */
-    if (fn_80161BB8() != 0) {
+    /* Sets status flags and reports handled when isSubTaskChallengeOver indicates active. */
+    if (isSubTaskChallengeOver() != 0) {
         *outFlags |= 0x1150;
         return 1;
     }

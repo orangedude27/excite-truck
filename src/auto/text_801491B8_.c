@@ -5365,7 +5365,7 @@ void fn_80155368(void) {
 
 }
 
-extern s32 fn_80161BB8(void);
+extern s32 isSubTaskChallengeOver(void);
 extern s32 lbl_80559EC0;
 #pragma push
 #pragma use_lmw_stmw off
@@ -5386,7 +5386,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
             if(id==((s32(*)(void*,void*))(*(void***)arg1)[9])(arg1,entry)){
                 entry=(*(u8***)((const u8*)arg0+0x14))[i];
                 if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(entry)+0x34))){
-                    if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(gCarTable[index])+0x2690)) && fn_80161BB8()==0)
+                    if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(gCarTable[index])+0x2690)) && isSubTaskChallengeOver()==0)
                         entry[index+0xC4]=1;
                 }
             }
@@ -5520,7 +5520,7 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
     k.player = (u8 *)getRegisteredObject(k.index);
     if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= s_floatEpsilon[0] &&
         ((VArg0 *)k.self)->v6(k.index) &&
-        fn_80161BB8() == 0 && *(s32 *)(k.player+0x1F0) == 0x50) {
+        isSubTaskChallengeOver() == 0 && *(s32 *)(k.player+0x1F0) == 0x50) {
         one=sOneScale; zero=lbl_80561648; height=lbl_8056172C; duration=lbl_80561730; threshold=lbl_8056163C;
         k.slot = k.self + k.index * 0xC0;
         first=mat1;
