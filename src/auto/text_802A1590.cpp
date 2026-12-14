@@ -1722,14 +1722,14 @@ extern "C" void* __dt__14CollisionSpaceFv_802A3D98(void* self, s32 shouldDelete)
 }
 
 /* Clears the field at offset 8 for each active entry, advancing by 4 bytes per entry. */
-extern "C" void resetTrailHandler(void *entries) {
+/* Reset virtual: zero one word per track (global track count) starting at handler+8. */ extern "C" void resetTrailHandler(void *handler) {
     register f32 zero = 0.0f;
-    u8 *cursor = (u8 *)entries;
-    s32 index = 0;
-    while (index < ((s32 (*)(void))getTrackCount)()) {
-        *(f32 *)(cursor + 8) = zero;
-        cursor += 4;
-        ++index;
+    u8 *slot = (u8 *)handler;
+    s32 trackIndex = 0;
+    while (trackIndex < ((s32 (*)(void))getTrackCount)()) {
+        *(f32 *)(slot + 8) = zero;
+        slot += 4;
+        ++trackIndex;
     }
 }
 
