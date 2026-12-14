@@ -6960,7 +6960,7 @@ fallback:
  * left/right cursor input while the UI mode byte behind getUiModeFlag() is set,
  * so this clears the list's input-disabled flag when it is and sets it when
  * clear, then runs the base class's row drawer. */
-/* Sound-list row-draw override: enable list input in cursor UI mode, else disable; then draw rows. */ extern "C" void drawSoundListRows(MenuSoundList *list) {
+extern "C" void drawSoundListRows(MenuSoundList *list) {
 #define uiModeFlag  getUiModeFlag
 #define enableList  fn_802237DC
 #define disableList fn_802237D0
