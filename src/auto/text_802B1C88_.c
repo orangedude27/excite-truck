@@ -16,7 +16,7 @@ void initMaterialEntryList(void);
 
 #include <macros.h>
 
-DECL_SECTION(".ctors") funcptr_t _ctor_initMaterialEntryList = initMaterialEntryList;
+DECL_SECTION(".ctors") funcptr_t D_802ED550 = initMaterialEntryList;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
