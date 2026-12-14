@@ -1233,7 +1233,7 @@ extern void fn_801F3198(void *);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
 extern void fn_801C0E4C(void *, void *, void *);
 extern float fn_8014C8B4(float, float, float, float, float);
-extern void fn_8025AD3C(float *, float *, float *, float);
+extern void lerpVector3(float *, float *, float *, float);
 extern void mat33SetRotationY(void *, float);
 extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
@@ -1293,7 +1293,7 @@ void fn_8025AA90(void *arg0, float farg0) {
                 fn_801C0E4C(v2C, (char *)arg0 + 0x90, v44);
                 fn_801C0E4C(v38, (char *)arg0 + 0x90, v20);
                 d1 = fn_8014C8B4(lbl_80563B0C, lbl_80563B10, lbl_80563AE4, lbl_80563AE0, d1);
-                fn_8025AD3C(v50, v2C, v38, d1);
+                lerpVector3(v50, v2C, v38, d1);
                 fn_801C0E4C((char *)arg0 + 0x9C, v50, (char *)arg0 + 0x90);
                 fn_801F3198((char *)arg0 + 0x9C);
                 fn_801C0E4C((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
@@ -1310,7 +1310,7 @@ void fn_8025AA90(void *arg0, float farg0) {
 }
 #pragma pop
 /* Linearly interpolate two 3D vectors component-wise: out = a + t*(b-a). */
-void fn_8025AD3C(float *out, float *a, float *b, float t) {
+void lerpVector3(float *out, float *a, float *b, float t) {
     float endZ;
     float endY;
     float startX;

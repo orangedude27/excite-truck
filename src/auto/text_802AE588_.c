@@ -944,7 +944,7 @@ block_22:
                             } else {
                                 fn_802B1BF0(lbl_8055F974, &sp74);
                             }
-                            fn_8025AD3C(&sp80, &sp74, &sp68, temp_f21);
+                            lerpVector3(&sp80, &sp74, &sp68, temp_f21);
                             var_r0_5 = fn_802B0070((int)&sp80);
                         } else {
                             var_r0_5 = fn_802B0070((int)&sp68);
@@ -1011,7 +1011,7 @@ block_22:
                                     }
                                     fn_8001BA68(&sp98);
                                     fn_802B009C(&sp98, 0, temp_r4_10, sp148);
-                                    fn_8025AD3C(&spA4, &sp8C, &sp98, temp_f21);
+                                    lerpVector3(&spA4, &sp8C, &sp98, temp_f21);
                                     *(var_r15 + temp_r31) = fn_802B0070((int)&spA4);
                                 }
                             }
