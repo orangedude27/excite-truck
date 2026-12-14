@@ -11,7 +11,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8001EEE8(void) {
+void initStaticModuleState(void) {
     /* Static-initialization thunk: register the module's destructor record, clear its
        5-word state block and set the associated sentinel flag word. */
 #define sDtorRecord lbl_8055D5E8
@@ -37,5 +37,5 @@ void fn_8001EEE8(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8001EEE8_0)(void) = fn_8001EEE8;
+__declspec(section ".ctors") void (* const _ctor_fn_8001EEE8_0)(void) = initStaticModuleState;
 #pragma force_active reset
