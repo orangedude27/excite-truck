@@ -18,7 +18,7 @@ typedef struct B59D4Group {
 extern unsigned char lbl_804BE448[];
 __declspec(section ".sdata") extern unsigned char lbl_8055F9E0[];
 extern void fn_8000D838(void *);
-extern void fn_802B5AC0(void *, int);
+extern void destroyFirstDebugArray(void *, int);
 extern void destroyDebugGlobalObject(void *, int);
 extern void __register_global_object(void *, void (*)(void *, int), void *);
 static inline InitArrayB59D4 *initArrayB59D4(InitArrayB59D4 *a) {
@@ -43,7 +43,7 @@ extern "C" void fn_802B59D4(void)
   first->data = first->storage;
   first->capacity = 16;
   first->count = 0;
-  __register_global_object(first, fn_802B5AC0, (&((B59D4Group *) base)[0].array1) - 0xC);
+  __register_global_object(first, destroyFirstDebugArray, (&((B59D4Group *) base)[0].array1) - 0xC);
   (second = (InitArrayB59D4 *) (base + 0x64))->data = ((InitArrayB59D4 *) (base + 0x64))->storage;
   temp = base + 0x58;
   ((InitArrayB59D4 *) (base + 0x64))->capacity = 16;

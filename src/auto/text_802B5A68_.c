@@ -96,7 +96,7 @@ extern const char lbl_8055CE48[];
 
 /* Destroys a 3-word container: clears its first three fields and, if shouldDelete
  * is positive, frees the container itself (delete-mode 3). Returns the container. */
-void *fn_802B5AC0(void *object, s32 shouldDelete) {
+void *destroyFirstDebugArray(void *object, s32 shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
