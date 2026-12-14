@@ -1151,7 +1151,7 @@ void *fn_8027C258(void *container, long index) {
 }
 
 /* Look up a named entry in the object's table and return a pointer to that 0xC-byte record, or 0 if not found. */
-long *getEventPathRecord(void *container, const char *name) {
+/* Looks up a named entry in the registry's event-path table (+0xAF0C) and returns a pointer to its 0xC-byte record, or 0 if not found. */ long *getEventPathRecord(void *container, const char *name) {
     long index = findEventPathRecordByName(container, name);
     if (index < 0)
         return 0;
