@@ -100,7 +100,7 @@ extern s32 freeNewArrayBlock(s32);
 extern s32 fn_802090CC(void);
 extern s32 getLocalizedText(char *);
 extern void *constructStringMultiSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
-extern s32 lbl_80498788[];
+extern s32 gSettingsSavedValues[];
 extern s32 lbl_8055B860;
 extern s32 lbl_8055BAB8;
 extern s32 lbl_8055BAC0;
@@ -128,11 +128,11 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     };
     struct Menu menu;
     struct Header header;
-    register s32 f0 = lbl_80498788[0];
-    register s32 f1 = lbl_80498788[1];
-    register s32 f2 = lbl_80498788[2];
-    register s32 f3 = lbl_80498788[3];
-    register s32 f4 = lbl_80498788[4];
+    register s32 f0 = gSettingsSavedValues[0];
+    register s32 f1 = gSettingsSavedValues[1];
+    register s32 f2 = gSettingsSavedValues[2];
+    register s32 f3 = gSettingsSavedValues[3];
+    register s32 f4 = gSettingsSavedValues[4];
 
     menu.entries[0].type = 6;
     menu.entries[0].label = &lbl_8055B860;
@@ -192,7 +192,7 @@ void fn_8023C55C(void *arg0) {
     char obj2[0x1C];
     s32 hdr[5];
     s32 data[35];
-    s32 *s = lbl_80498788;
+    s32 *s = gSettingsSavedValues;
     register s32 *v = lbl_802FA07C;
 
     pendingDisplayMode = fn_802C83C4();

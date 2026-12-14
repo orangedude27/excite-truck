@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern s32 lbl_8055F138;
-extern s32 lbl_80498788[];
+extern s32 gSettingsSavedValues[];
 extern s32 lbl_8055F140;
 extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -15,13 +15,13 @@ void initSettingsState(void) {
     s32 initValue;
     s32 *state;
     fn_8000D838(&lbl_8055F138);
-    state = lbl_80498788 + 1;
-    lbl_80498788[0] = 0;
+    state = gSettingsSavedValues + 1;
+    gSettingsSavedValues[0] = 0;
     initValue = 0x7B;
-    lbl_80498788[1] = initValue;
-    lbl_80498788[2] = 0;
-    lbl_80498788[3] = 0;
-    lbl_80498788[4] = 0;
+    gSettingsSavedValues[1] = initValue;
+    gSettingsSavedValues[2] = 0;
+    gSettingsSavedValues[3] = 0;
+    gSettingsSavedValues[4] = 0;
     lbl_8055F140 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
