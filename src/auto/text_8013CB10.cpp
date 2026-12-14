@@ -353,7 +353,7 @@ extern "C" int strcmp(const char *, const char *);
 extern "C" f32 lbl_80561584;
 
 extern "C" u8 lbl_8032CAC0;
-extern "C" s32 fn_8013D224(f32, f32);
+extern "C" s32 compareFloatsWithEpsilon_2(f32, f32);
 extern "C" u8 *getDeitySlot(s32);
 extern "C" f32 __fabsf(f32);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -801,7 +801,7 @@ extern "C" s32 fn_8013D1F0(s32 index) {
     return *(s32 *)(info + 0x10);
 }
 
-extern "C" s32 fn_8013D224(f32 a, f32 b) {
+extern "C" s32 compareFloatsWithEpsilon_2(f32 a, f32 b) {
     /* Compare a and b: return 0 if nearly equal (within epsilon), 1 if a > b, -1 if a < b. */
     f32 diff;
     f32 absDiff;
@@ -822,7 +822,7 @@ extern "C" s32 fn_8013D224(f32 a, f32 b) {
 
 /* qsort-style comparator: order two entries by the float score at offset 0x18 of each. */
 extern "C" void fn_8013D27C(void *lhs, void *rhs) {
-    fn_8013D224(*(f32 *)((u8 *)lhs + 0x18), *(f32 *)((u8 *)rhs + 0x18));
+    compareFloatsWithEpsilon_2(*(f32 *)((u8 *)lhs + 0x18), *(f32 *)((u8 *)rhs + 0x18));
 }
 
 extern "C" u8 lbl_8032CAC0_vt[48];
@@ -1620,10 +1620,13 @@ extern "C" void fn_8013EB0C(void *owner, s32 index) {
 #pragma processor 750
 #pragma opt_common_subs off
 extern "C" void fn_8013EB30(void *arg0) {
+char *__repair_addr;
+
     union Vec3 { u32 w[3]; f32 f[3]; };
     u8 *self = (u8 *)arg0;
     f32 elapsed = getCurrentGameTime() - *(f32 *)(self + 0x290);
-    u8 *obj = *(u8 **)(self + 0xB8) + GetPlayerCarIndex(0) * 0x12C;
+    s32 carIdx = GetPlayerCarIndex(0);
+    u8 *obj = *(u8 **)(self + 0xB8) + carIdx * 0x12C;
     Vec3 b;
     u8 *item = *(u8 **)(obj + 0x104);
     if (item != 0) {
@@ -1631,10 +1634,12 @@ extern "C" void fn_8013EB30(void *arg0) {
         s32 total = *(s32 *)(lbl_8042FB3C + 4);
         if (total - idx < 3) {
             Vec3 a;
-            while (item[0x1E] != 0) {
+            if (item[0x1E] != 0) {
                 PathNode *nodes = PathGroupAt(self)->nodes;
-                PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
-                item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
+                while (item[0x1E] != 0) {
+                    PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
+                    item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
+                }
             }
             {
                 s32 j;
@@ -1650,19 +1655,23 @@ extern "C" void fn_8013EB30(void *arg0) {
                 PSVECSquareDistance(item, (0, (u8 *)DrawList_getCurrentMatrix() + 0x24)) < lbl_80561504) {
                 s32 r7, r9;
                 f32 y;
+                s32 groupIdx;
                 if (*(u8 **)(self + 0x28C) != item) {
                     *(u8 **)(self + 0x28C) = item;
-                    *(f32 *)(self + 0x290) = getCurrentGameTime();
+__repair_addr = (char *)(self + 0x290);
+
+                    *(f32 *)(__repair_addr) = getCurrentGameTime();
                 }
                 a = *(Vec3 *)item;
                 b = *(Vec3 *)(item + 0xC);
                 y = a.f[1] > b.f[1] ? a.f[1] : b.f[1];
+                groupIdx = *(s32 *)(self + 0x68);
                 y = lbl_80561508 + y;
                 b.f[1] = y;
                 a.f[1] = y;
                 r7 = 0;
                 r9 = 0x48;
-                if (*(s32 *)(self + 0x68) == *(s32 *)(lbl_8042FB3C + 0x14) - 1) {
+                if (groupIdx == *(s32 *)(lbl_8042FB3C + 0x14) - 1) {
                     r7 = 0x48;
                     r9 = 0x72;
                 }
