@@ -423,7 +423,7 @@ void TRKReleaseBuffer(void *buffer) {
     }
 }
 
-extern void fn_80033148(void *);
+extern void AXSetPBDefault(void *);
 #pragma push
 #pragma scheduling on
 /* Really AX's AXFreeVoice (AXAlloc.c): takes a voice off its priority stack,
@@ -431,7 +431,7 @@ extern void fn_80033148(void *);
  * pushes it onto the free stack (priority 0). */
 void TRKGetFreeBuffer(void *voice) {
 #define __AXRemoveFromStack TRKReleaseBuffer
-#define __AXSetPBDefault    fn_80033148
+#define __AXSetPBDefault    AXSetPBDefault
 #define __AXStackHead       lbl_8035BEA0 /* AXVPB *[32], one list per priority */
     struct AXVPB {
         struct AXVPB *next;  /* 0x00 */
@@ -466,12 +466,12 @@ void *TRKInitializeMessageBuffers(u32 priority, s32 callback, s32 callbackArg, s
     /* AX voice-stack recycle: take a voice off the top of its priority stack (scanning the
        other per-priority stacks when empty), reset it, then push it onto `priority`'s stack
        with the supplied callback fields. */
-#define __AXSetPBDefault fn_80033148
+#define __AXSetPBDefault AXSetPBDefault
 #define __AXStackHead    lbl_8035BEA0
 #define __AXStackTail    lbl_8035BF20
     extern s32 OSDisableInterrupts(void);
     extern void OSRestoreInterrupts(s32);
-    extern void fn_80033148(void *);
+    extern void AXSetPBDefault(void *);
     s32 level = OSDisableInterrupts();
     u32 index;
     void *voice = (void *)__AXStackHead[0];

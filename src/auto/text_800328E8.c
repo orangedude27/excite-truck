@@ -328,7 +328,7 @@ void fn_800328F0(void *arg0) {
  * pointer in the command list; this AX build uses the same buffer as the AXPB array. */
 void *__AXFXGetLfoSinTable_8003313C(void) { return lbl_80363C60; }
 
-void fn_80033148(void *arg0) {
+void AXSetPBDefault(void *arg0) {
     /* Reset an AX voice parameter block to default state. */
     unsigned char *voiceParam = (unsigned char *)arg0;
 
