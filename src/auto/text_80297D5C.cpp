@@ -123,7 +123,7 @@ extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void fn_8029BA8C(void*);
       extern "C" void drawEffectSlots(void*);
   extern "C" void updateEmitterSlot(void*, void*, float);
-    extern "C" void fn_8029840C(void*, int);
+    extern "C" void retireEffectSlot(void*, int);
     extern "C" double mslSqrt(float);
   extern "C" float randFloatInRange(int, float, float);
     extern "C" void initEffectEntry(void*, unsigned int);
@@ -417,7 +417,7 @@ extern "C" int allocateShadowSlot(void *slotPool, void *centre, void *xEdge, voi
     return slotIndex;
 }
 
-extern "C" void fn_8029840C(void *owner, int index) {
+extern "C" void retireEffectSlot(void *owner, int index) {
     /* Clear the given indexed slot entry and reset its associated record in the shared state. */
     initEffectEntry(gEffectDraw, index);
     *(char *)((char *)owner + index * 0x2c + 0x28) = 0;
@@ -510,7 +510,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
     float timeLeft = *(float *)(slotRec + 0x24);
     if (deltaTime > timeLeft) {
         int slotIndex = ((int)slot - (int)slotPool) / 0x2C;
-        ((void (*)(void *, int))fn_8029840C)(slotPool, slotIndex);
+        ((void (*)(void *, int))retireEffectSlot)(slotPool, slotIndex);
         return;
     }
     *(float *)(slotRec + 0x24) = timeLeft - deltaTime;
@@ -1463,7 +1463,7 @@ extern "C" void attachVehicleShadow(void*, int);
         if (activeSlot != -1) {
             entry = (unsigned char *)gTexPatternSlots + activeSlot * 0x2C;
             if (entry[0x28] != 0)
-                ((void (*)(void *, int))fn_8029840C)(gTexPatternSlots, activeSlot);
+                ((void (*)(void *, int))retireEffectSlot)(gTexPatternSlots, activeSlot);
             *(int *)((char *)vehicle + 0x40) = -1;
         }
     }
