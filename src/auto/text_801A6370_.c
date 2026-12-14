@@ -59,7 +59,7 @@ float fn_801A63C4(int endTick, int startTick) {
 #pragma dont_inline off
 
 /* Linearly interpolates three components from a to b by per-component factors in t (out = a + t*(b-a)). */
-void lerpVec3(void *outVec, void *aVec, void *bVec, void *tVec) {
+/* Linearly interpolates three components: out = a + t*(b-a) per component. */ void lerpVec3(void *outVec, void *aVec, void *bVec, void *tVec) {
     float *out = (float *)outVec;
     float *a = (float *)aVec;
     float *b = (float *)bVec;
