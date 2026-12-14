@@ -3236,12 +3236,19 @@ void fn_8018B0D0(void *object, int value) {
     *(int *)((unsigned char *)object + 0x2610) = value;
 }
 
+/* MWCC int->float bias idiom: target reuses the named 2^52 double at lbl_80561ED8. */
+static inline float fn_8018B0D8_i2f(unsigned int value) {
+    union { double d; unsigned int w[2]; } cvt;
+    cvt.w[0] = 0x43300000;
+    cvt.w[1] = value;
+    return (float)(cvt.d - *(double *)&lbl_80561ED8);
+}
+
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma inline_depth(0)
 #pragma scheduling 603
-void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float farg0) {
+void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int *arg4, float farg0) {
     float mag;
     float v1, v2, t;
     int bit;
@@ -3253,8 +3260,12 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
     signed char b17;
     unsigned char *src, *dst;
     float spC, sp8;
+    int temp;
+    int temp2;
 
-    bit = ((*(unsigned short *)((char *)arg2 + 0x3A) >> 9) & 1);
+    temp2 = (*(unsigned short *)((char *)arg2 + 0x3A) >> 9) & 1;
+    temp = temp2;
+    bit = temp;
     if (bit != 0) {
         fn_8017D160(arg0, (unsigned char *)arg1, (unsigned char *)arg1, arg3, arg4, farg0);
     } else {
@@ -3267,9 +3278,7 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
         float z = lbl_80561CAC;
         float sc = lbl_80561F54;
         float one = lbl_80561CD0;
-        *(float *)((char *)arg0 + 0x25D8) = mag;
-        *(float *)((char *)arg0 + 0x25CC) = mag;
-        *(float *)((char *)arg0 + 0x25D4) = mag;
+        *(float *)((char *)arg0 + 0x25D4) = *(float *)((char *)arg0 + 0x25CC) = *(float *)((char *)arg0 + 0x25D8) = mag;
         t = (one < (((float)x - z) / sc)) ? one : (((float)x - z) / sc);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v1 = lbl_80561F58 + t * lbl_80561F5C;
@@ -3295,8 +3304,7 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
         v2 = lbl_80561F64 + t * lbl_80561E60;
     }
     v1 = v2 + farg0 * (v1 - v2);
-    *(float *)((char *)arg0 + 0x25F0) = v1;
-    *(float *)((char *)arg0 + 0x25DC) = v1;
+    *(float *)((char *)arg0 + 0x25DC) = *(float *)((char *)arg0 + 0x25F0) = v1;
 
     tc = *(unsigned char *)((char *)arg1 + 0x3C);
     if (tc != 0) {
@@ -3317,12 +3325,9 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
         float one = lbl_80561CD0;
         float prod = (*(float *)((char *)arg0 + 0x25F0)) * (*(float *)((char *)arg0 + 0x5B0));
         unsigned char x = *(unsigned char *)((char *)arg2 + 0x23);
-        *(float *)((char *)arg0 + 0x24A8) = z;
-        *(float *)((char *)arg0 + 0x251C) = z;
-        *(float *)((char *)arg0 + 0x25F8) = one;
-        *(float *)((char *)arg0 + 0x23C0) = prod;
-        *(float *)((char *)arg0 + 0x2434) = prod;
-        *(float *)((char *)arg0 + 0x25E8) = one;
+        *(float *)((char *)arg0 + 0x251C) = *(float *)((char *)arg0 + 0x24A8) = z;
+        *(float *)((char *)arg0 + 0x25E8) = *(float *)((char *)arg0 + 0x25F8) = one;
+        *(float *)((char *)arg0 + 0x2434) = *(float *)((char *)arg0 + 0x23C0) = prod;
         t = (one < (((float)x - z) / lbl_80561F60)) ? one : (((float)x - z) / lbl_80561F60);
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v1 = lbl_80561CAC + t * lbl_80561CD0;
@@ -3369,7 +3374,7 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
         float c1 = lbl_80561CD0;
         float c10 = lbl_80561D34;
         for (i = 0; i < 4; i++) {
-            unsigned char u4;
+            
             {
                 unsigned char x = *(p7 + 2);
                 t = (c1 < (((float)x - c0) / c255)) ? c1 : (((float)x - c0) / c255);
@@ -3398,10 +3403,12 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
                 t = (t > c0) ? t : c0;
                 v1 = cn2pi + t * c4pi;
             }
-            if (v1 > v2) {
-                if ((v1 - v2) > cpi) v2 += c2pi;
-            } else if ((v2 - v1) > cpi) {
+            if (v1 <= v2) {
+                if ((v2 - v1) > cpi) {
                 v1 += c2pi;
+            }
+            } else {
+                if ((v1 - v2) > cpi) v2 += c2pi;
             }
             *(float *)(p5 + 8) = v2 + farg0 * (v1 - v2);
 
@@ -3433,10 +3440,10 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
             }
             *(float *)(p5 + 0x68) = v2 + farg0 * (v1 - v2);
 
-            u4 = *(p6 + 4);
-            *(int *)(p5 + 0x70) = (int)u4;
+            tc = *(p6 + 4);
+            *(int *)(p5 + 0x70) = (int)tc;
             *(signed char *)(p5 + 0x6C) = 1;
-            *(signed char *)(p5 + 0x20) = (signed char)(u4 & 1);
+            *(signed char *)(p5 + 0x20) = (signed char)(tc & 1);
             p5 += 0x74;
             p6 += 5;
             p7 += 5;
