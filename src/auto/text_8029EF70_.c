@@ -18,7 +18,7 @@ void loadLineTexture(void) {
 }
 #pragma scheduling on
 
-void fn_8029EFBC(void) {
+void releaseLineTexture(void) {
     /* Release the line-effect texture, if its handle is still valid. */
     if (fn_8029EFF0(lbl_8055CAE0) != 0) {
         releaseTextureRef(lbl_8055CAE0);
