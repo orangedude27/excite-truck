@@ -413,17 +413,18 @@ s32 formatHashLabel(s32 value, char *dst)
 }
   
 #pragma dont_inline on
-s32 formatDriverLabel(s32 arg0, s32 arg1) {
-    /* Format a slot/index-based text value into arg1 buffer and return it. */
+s32 formatDriverLabel(s32 slot, s32 dst) {
     extern s32 formatHashLabel(s32, char *);
-    s32 result;
-    if (arg0 >= 0) {
-        result = getSlotLabelValue(arg0);
-        formatHashLabel(result, (char *)arg1);
+    s32 value;
+    /* Format the driver-number label for slot into dst: slot's label value via
+     * formatHashLabel, or the "#---" placeholder (-0x28) when slot < 0. */
+    if (slot >= 0) {
+        value = getSlotLabelValue(slot);
+        formatHashLabel(value, (char *)dst);
     } else {
-        formatHashLabel(-0x28, (char *)arg1);
+        formatHashLabel(-0x28, (char *)dst);
     }
-    return arg1;
+    return dst;
 }
 #pragma dont_inline reset
 /* Pick the AI-driver base amount consumed by aiCountToDistance: the alternate value
