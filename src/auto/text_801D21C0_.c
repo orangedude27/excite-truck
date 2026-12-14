@@ -84,20 +84,14 @@ void fn_801D2C04(void) {
 #undef SoeventClassCompare
 }
 #pragma dont_inline on
-s32 searchSoeventClassById(s32 arg0) {
+s32 searchSoeventClassById(s32 classId) {
     /* Look up a soevent class entry by id in the sorted class table; returns 0 if the id is non-positive or not found. */
-#define sSoeventClassTable soeventClassTable
-#define sSoeventClassCount soeventClassCount
-#define SoeventClassCompare compareSoeventClassIds
-    s32 sp8;
-    sp8 = arg0;
-    if (arg0 <= 0) {
+    s32 key;
+    key = classId;
+    if (classId <= 0) {
         return 0;
     }
-    return binarySearchTable(&sp8, sSoeventClassTable, sSoeventClassCount, 0x4C4, SoeventClassCompare);
-#undef sSoeventClassTable
-#undef sSoeventClassCount
-#undef SoeventClassCompare
+    return binarySearchTable(&key, soeventClassTable, soeventClassCount, 0x4C4, compareSoeventClassIds);
 }
 #pragma dont_inline off
 
