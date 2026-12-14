@@ -146,14 +146,14 @@ void fn_80238FCC(u32 arg0, u32 arg1) {
 
 #pragma dont_inline on
 /* Initializes an SWF/animation state: clears data/frame fields, enables playback/loop flags, and records the current time. */
-void initAnimState(void *state) {
-    *(int *)((char *)state + 0x14) = 0;
-    *(int *)((char *)state + 8) = 0;
-    *(char *)((char *)state + 4) = 1;
-    *(char *)((char *)state + 5) = 1;
-    *(int *)state = KERNEL_GetTimeMs();
-    *(int *)((char *)state + 0x10) = 0;
-    *(int *)((char *)state + 0xC) = 0;
+/* Initialize an SWF/animation state: clear data/frame fields, enable playback/loop flags, and record the current time. */ void initAnimState(void *animState) {
+    *(int *)((char *)animState + 0x14) = 0;
+    *(int *)((char *)animState + 8) = 0;
+    *(char *)((char *)animState + 4) = 1;
+    *(char *)((char *)animState + 5) = 1;
+    *(int *)animState = KERNEL_GetTimeMs();
+    *(int *)((char *)animState + 0x10) = 0;
+    *(int *)((char *)animState + 0xC) = 0;
 }
 #pragma push
 #pragma scheduling on
