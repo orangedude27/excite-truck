@@ -2393,15 +2393,18 @@ extern "C" void *findElementByName(const char *, void *);
 extern "C" f32 sScreenOriginX;
 extern "C" f32 sScreenOriginY;
 // Captures the first two floats from an object and optionally finalizes it when the flag is positive.
-extern "C" void *popScreenOffset(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        sScreenOriginX = *(f32 *)arg0;
-        sScreenOriginY = *(f32 *)((u8 *)arg0 + 4);
-        if (arg1 > 0) {
-            fn_80128668(arg0);
+extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
+    /* Restore the screen-space origin saved by pushScreenOffset (the first two floats of
+     * `saved` into sScreenOriginX/Y); when freeFlag is positive, free the saved buffer
+     * through the ring allocator (fn_80128668 = MemFreeRing(saved, 3)). Returns saved. */
+    if (saved != NULL) {
+        sScreenOriginX = *(f32 *)saved;
+        sScreenOriginY = *(f32 *)((u8 *)saved + 4);
+        if (freeFlag > 0) {
+            fn_80128668(saved);
         }
     }
-    return arg0;
+    return saved;
 }
 
 /* Does nothing: the first of the five default (unimplemented) virtuals of this
