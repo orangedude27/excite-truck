@@ -4874,11 +4874,11 @@ extern "C" void fn_800E9B20(void *sound, float value) {
     *(float *)((char *)sound + 0x94) = value;
 }
 
-extern "C" void forwardFloatToOwnedChild(void *arg0, float arg1) {
+/* Forward a float value to the child object (voice) owned by this sound. */ extern "C" void forwardFloatToOwnedChild(void *sound, float value) {
     /* Get an owned object from the source and forward the float value to it. */
-    VfObjF *owner = (VfObjF *)arg0;
+    VfObjF *owner = (VfObjF *)sound;
     VfObjF *target = owner->vf22();
-    target->vf15(arg1);
+    target->vf15(value);
 }
 
 extern "C" void fn_800E9B74(void *sound, int argInfo, int argValue, int argCallback, int argSize) {
