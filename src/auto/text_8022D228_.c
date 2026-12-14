@@ -157,12 +157,13 @@ extern void uiTableClear();
     uiTableClear(table);
     return table;
 }
-/* Clears a UITable's text buffer and resets its used-row/cursor counters, then bumps its update count. (renames unavailable: uiTableClear->UITable_Clear) */
-void uiTableClear(void *table) {
-    memset(*(void **)table, 0, *(int *)((char *)table + 0xC) * *(int *)((char *)table + 0x14));
-    *(int *)((char *)table + 8) = 0;
-    *(int *)((char *)table + 0x20) = 0;
-    *(int *)((char *)table + 0x24) += 1;
+/* Clears a UITable's cell buffer and its used-row/cursor counters, then bumps its
+ * update counter so readers refresh. */
+void uiTableClear(UITable *table) {
+    memset(table->text, 0, table->rows * table->rowSize);
+    table->rowsUsed = 0;
+    table->cursor = 0;
+    table->updates += 1;
 }
 
 /* Destroy table buffers and optionally free the table object. */
