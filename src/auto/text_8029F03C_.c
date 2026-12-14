@@ -115,7 +115,7 @@ void initEffectSystem(void) {
     gScreenRectTab = operatorNewArray(getSceneEntryCount() * 4, &kFsRectTabName);
 }
 #pragma pop
-/* Shut down the effect system: free the screen-rect table, unregister both effect event handlers, reset the emitter table and destroy track-effect objects. */ void shutdownEffectSystem(void) {
+void shutdownEffectSystem(void) {
     /* Shuts the particle / track-effect system down (counterpart of the init initEffectSystem):
      * releases the per-view screen-rect table, unregisters the two effect event handlers
      * from the world/event registry, empties the emitter-record table and destroys the
