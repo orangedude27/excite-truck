@@ -1136,19 +1136,19 @@ void resetAnimPlayer(void **manager) {
 
 /* For each active entry in the nested list, stores (arg0->baseValue - entry->ref->valueAt2C)
  * into entry->computedValue at +0x6C when entry->active (+0x68) is set. */
-void syncArtAnimTimes(void *arg0) {
-    int off;
-    int i;
-    i = 0;
-    off = 0;
-    while (i < *(int *)(*(char **)arg0 + 4)) {
-        if (*(unsigned char *)((unsigned char *)*(char **)*(char **)arg0 + off + 0x68) != 0) {
-            *(float *)((unsigned char *)*(char **)*(char **)arg0 + off + 0x6C) =
-                *(float *)((char *)arg0 + 4) -
-                *(float *)(*(char **)((unsigned char *)*(char **)*(char **)arg0 + off + 0x64) + 0x2C);
+/* For each running entry of the ArtAnimManager, set its accumulated time (+0x6C) to the manager's cached time (+4) minus the float at +0x2C of its anim record. */ void syncArtAnimTimes(void *manager) {
+    int offset;
+    int index;
+    index = 0;
+    offset = 0;
+    while (index < *(int *)(*(char **)manager + 4)) {
+        if (*(unsigned char *)((unsigned char *)*(char **)*(char **)manager + offset + 0x68) != 0) {
+            *(float *)((unsigned char *)*(char **)*(char **)manager + offset + 0x6C) =
+                *(float *)((char *)manager + 4) -
+                *(float *)(*(char **)((unsigned char *)*(char **)*(char **)manager + offset + 0x64) + 0x2C);
         }
-        off += 0x74;
-        i++;
+        offset += 0x74;
+        index++;
     }
 }
 
