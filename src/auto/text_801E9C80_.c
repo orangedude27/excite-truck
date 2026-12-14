@@ -184,7 +184,7 @@ void fn_801EA098(s16 *indexPtr, void *position, s32 outPosition, s32 outIndex, f
     ((s32 (*)(s16 *, f32 *, void *, s32, s32))QueryGroundHeight)(&index, queryPos, position, outPosition, outIndex);
 #undef QueryGroundHeight
 }
-f32 queryGroundHeight(f32 x, f32 z) {
+/* Ground height at world X/Z: query point (x, 0, z) through resolveGroundSurface and return the resolved Y, or 0.0f if the query fails. */ f32 queryGroundHeight(f32 x, f32 z) {
     /* Query the ground height at world X/Z: build a 3D query point (x, 0, z), run it
      * through the ground-height lookup resolveGroundSurface and return the resolved Y coordinate;
      * returns 0.0f when the query fails. */
