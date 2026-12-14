@@ -545,7 +545,7 @@ void fn_80181FC4(void) {
 
 void fn_80181FEC(void* alarm) {
     /* Alarm callback: allocate the two "carelmgr" objects and install their vtables. */
-    createCarelemgrSecond(createCarelmgr(alarm));
+    createCarelemgrSecond(fn_801D1184(alarm));
 }
 
 extern int fn_80128668(void);
