@@ -210,6 +210,7 @@ void linkProxerRows(void *g)
 
 #pragma push
 #pragma cplusplus on
+#pragma scheduling 603
 extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
     struct Dummy {
         virtual void v0();
