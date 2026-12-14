@@ -35,7 +35,7 @@ extern void DrawList_setViewport(s32, s32, s32, s32);
 extern void HomeMenu_applySavedFade(s32);
 extern void setCameraProjection(f32, f32, f32);
 extern s32 drawUiPointerPicture(void);
-extern s32 fn_80211F54(void);
+extern s32 isUiModeInactive(void);
 extern s32 isBootOption400Set(void);
 extern s32 fn_80230DA0(void);
 extern s32 DrawList_shutdown(void);
@@ -401,7 +401,7 @@ void renderUiFrame(void) {
     DrawList_beginFrame();
     drawUiWindowGroups();
     drawUiPointerPicture();
-    if (fn_80211F54() == 0) {
+    if (isUiModeInactive() == 0) {
         isBootOption400Set();
     }
     if (lbl_8055F024 != 0) {
