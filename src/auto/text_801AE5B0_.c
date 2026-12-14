@@ -3,14 +3,14 @@
 
 extern int sCtorDtorRecord;
 extern int sCtorStateWord;
-extern int lbl_80435728[];
+extern int sCtorStateBlock[];
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_801AE5B0(void) {
     /* Initialize a small global state block and its associated flag word. */
 #define stateWord  sCtorStateWord
-#define stateBlock lbl_80435728
+#define stateBlock sCtorStateBlock
     int v;
     fn_8000D838(&sCtorDtorRecord);
     *(volatile int *)&stateWord = 0x7F000000;
