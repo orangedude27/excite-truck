@@ -9,7 +9,7 @@ extern int leagueNameCup;           /* "Cup" */
 extern int leagueNameTruck;           /* "Truck" */
 extern int leagueNameDirt;           /* "Dirt" */
 extern char leagueNameModified[];        /* "Modified" */
-extern char lbl_8032BEE4[];        /* "AIDriver: league not set!" */
+extern char sLeagueNotSetMsg[];        /* "AIDriver: league not set!" */
 extern char badLeaguePanicMsg[];        /* "driver: bad league %d" */
 extern void fn_80128668(void*);    /* free */
 extern void Abend_Panic(const char *, ...); /* debug/log print */
@@ -52,7 +52,7 @@ char *leagueNameForId(int league) {
 /* Returns the data for the currently selected AI driver league, warning if none is set. */
 int getCurrentLeagueData(void) {
     if ((int)sSelectedLeague == -1) {
-        Abend_Panic(lbl_8032BEE4);
+        Abend_Panic(sLeagueNotSetMsg);
     }
     return (int)sLeagueTable[(int)sSelectedLeague];
 }
