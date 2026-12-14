@@ -78,17 +78,17 @@ typedef struct SkagTable_802B4BDC {
 /* Scalar deleting destructor helper: clears the object's three-word header
  * {+0x00,+0x04,+0x08} to zero, and frees the object when deletingFlag > 0.
  * The redundant null check is intentional (matches the original). */
-void *destroyMaterialSetRegistry(void *this_, int deletingFlag) {
-    if (this_ != NULL) {
-        if (this_ != NULL) {
-            *(int *)this_ = 0;
-            *((int *)this_ + 1) = 0;
-            *((int *)this_ + 2) = 0;
+/* Scalar deleting destructor for gMaterialSetRegistry: zeroes the registry's first three words, and frees the object when deletingFlag > 0. */ void *destroyMaterialSetRegistry(void *registry, int deletingFlag) {
+    if (registry != NULL) {
+        if (registry != NULL) {
+            *(int *)registry = 0;
+            *((int *)registry + 1) = 0;
+            *((int *)registry + 2) = 0;
         }
         if (deletingFlag > 0)
-            fn_80128668(this_);
+            fn_80128668(registry);
     }
-    return this_;
+    return registry;
 }
 
 int stricmp(const char *, const char *);
