@@ -169,7 +169,7 @@ void fn_8028DFFC(void) {
 }
 
 /* RealName: commitPrimaryEmitter (commit current item from primary list) */
-void commitPrimaryEmitter(void) {
+/* Commit the pending primary emitter list: if it holds emitters, run the effect sorter/compactor and make its first emitter current; always clear the pending flag (identical twin of commitPrimaryEmitterList). */ void commitPrimaryEmitter(void) {
 #define primaryList lbl_804B34B0_arr
 #define currentItem gCurrentEmitter
 #define hasPendingItem gEmitterCommitPending
