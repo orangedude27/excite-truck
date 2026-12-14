@@ -102,7 +102,7 @@ extern int runDescriptorUiFlow(int *, int, int, int);
 extern void fn_802368E0(void);
 extern void requestSpeakerRefreshSkip(void);
 extern int fn_8025921C(void);
-extern void fn_80259740(int, float);
+extern void onAchievementScriptValue(int, float);
 extern char lbl_803450F8[];
 extern int lbl_80498E98[5];
 extern int lbl_802FA63C[5];
@@ -133,7 +133,7 @@ extern "C" int fn_80259224(void **arg0) {
     extern int boundedSprintf(char *, int, const char *, int);
     extern int getAchievementLevelValue(int, int);
     extern int fn_8001EF9C(int, int, int, const void *, const void *);
-    extern void fn_80259740(int, float);
+    extern void onAchievementScriptValue(int, float);
     extern char lbl_803450F8[];
     extern int lbl_80498E98[5];
     extern int lbl_802FA63C[5];
@@ -234,7 +234,7 @@ extern "C" int fn_80259224(void **arg0) {
     }
 
     *(void **)(((char *)frame + 0x188 - 8)) = button;
-    *(void **)(((char *)frame + 0x174 - 8)) = fn_80259740;
+    *(void **)(((char *)frame + 0x174 - 8)) = onAchievementScriptValue;
     *(int *)(((char *)frame + 0x170 - 8)) = 8;
     *(void **)(((char *)frame + 0x16C - 8)) = lbl_8055BAB8;
     *(int *)(((char *)frame + 0x178 - 8)) = 2;
@@ -357,7 +357,7 @@ extern float lbl_80563AE4;
 extern float achievementCountLimit;
 extern signed char achievementCountActive;
 extern int fn_80236914(void);
-void fn_80259740(int mode, float value) {
+void onAchievementScriptValue(int mode, float value) {
     /* set dialog/menu state: refresh, store value, set flag when mode == 2 */
     fn_80236914();
     achievementCountLimit = value;
@@ -546,7 +546,7 @@ int fn_8025978C(void **arg0)
   sub = ((char *) lbl_80344DE0) + 0x19C;
   *((int *) ((((char *) frame) + 0x270) - 8)) = 0;
   *((int *) ((((char *) frame) + 0x278) - 8)) = 5;
-  *((void **) ((((char *) frame) + 0x268) - 8)) = (void *) fn_80259740;
+  *((void **) ((((char *) frame) + 0x268) - 8)) = (void *) onAchievementScriptValue;
   *((void **) ((((char *) frame) + 0x264) - 8)) = ((char *) arg0) + 0x60;
   *((int *) ((((char *) frame) + 0x260) - 8)) = 8;
   *((void **) ((((char *) frame) + 0x25C) - 8)) = (void *) lbl_8055BAB8;
