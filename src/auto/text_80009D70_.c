@@ -467,7 +467,7 @@ void loadTrackResources(void* track)
     extern void PostProgressMessage(void*, s32, s32, f32);
     extern void advanceProgressMessage(void);
     extern void fn_80206484(void*);
-    extern s32 fn_801292CC(const char*);
+    extern s32 loadStreamBankById(const char*);
     extern f32 lbl_805601F4;
     extern u8 lbl_80558A34;
     extern u8 lbl_80558A3C;
@@ -523,7 +523,7 @@ void loadTrackResources(void* track)
     }
     PostProgressMessage(db + 0x58, 1, 1, lbl_805601F4);
     fn_80206484(db + 0x68);
-    speechBankId = (u32)fn_801292CC((const char*)&lbl_80558A3C);
+    speechBankId = (u32)loadStreamBankById((const char*)&lbl_80558A3C);
     advanceProgressMessage();
 }
 #pragma pop
