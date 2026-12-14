@@ -10,7 +10,7 @@ extern void fn_8000D838(void *);
 #pragma opt_dead_assignments off
 /* RealName: InitFooState (static constructor): initializes a 5-word global state block
  * and a companion status word, then registers the state with the subsystem initializer. */
-void fn_801DE798(void) {
+void initFooState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle lbl_8055E9B0
 #define gStateWords lbl_80486F18
@@ -35,4 +35,4 @@ void fn_801DE798(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 #include <types.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED2E0 = fn_801DE798;
+DECL_SECTION(".ctors") funcptr_t D_802ED2E0 = initFooState;
