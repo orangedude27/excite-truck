@@ -2485,7 +2485,7 @@ int fn_8018A100(void *truck) {
 }
 
 #pragma cplusplus on
-/* fn_80155700 calls this on a truck just after queueing the hit sound for it:
+/* Called on a truck just after its hit sound is queued (see the hit handler):
    unless that truck's car slot has already finished the race -- isDeitySlotFinished reads
    the "finished" byte at 0x79 of the slot's 0x80-byte record in the slot table
    sDeitySlotTable, and the truck keeps its slot index at +0x1EC -- it clears the
