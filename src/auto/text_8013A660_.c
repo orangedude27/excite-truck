@@ -266,7 +266,7 @@ extern char sRttSpeedFactorParam[];
 float getStageElementDelta(void *, void *, void *, void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_8013AC2C(int *__restrict arg0) {
+extern "C" void setDriverSpeedFactor(int *__restrict arg0) {
     /* Set the "rtt_speed_factor" parameter to 1.0 on the target object for the given entry id. */
     struct Target {
         virtual void f0();
@@ -333,7 +333,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
         sp8[0] = ((float *)arg0)[0];
         sp8[1] = ((float *)arg0)[1];
     }
-    *(float *)(lbl_8042F858 + 0x48) = ((float (*)(int *))fn_8013AC2C)(a);
+    *(float *)(lbl_8042F858 + 0x48) = ((float (*)(int *))setDriverSpeedFactor)(a);
     *(float *)lbl_8042F858 = sp8[1];
     n = getCarDefCount(lbl_8042F858);
     pp = pr;
