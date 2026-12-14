@@ -1579,16 +1579,16 @@ extern "C" void fn_80179320(void)
 }
 #pragma cplusplus off
 /* Enable a flag via fn_802E4C18, query iteration count for sFrameStepTimer via fn_801787B4, then run fn_80177F40 that many times. */
-void runCatchUpFrameUpdates(void) {
-    long iterationCount;
-    long i;
+/* Enable the vmem hook, ask the frame-step timer for the number of simulation updates that are due, and run the main per-frame update (fn_80177F40) that many times. */ void runCatchUpFrameUpdates(void) {
+    long stepCount;
+    long step;
 
     fn_802E4C18(1);
-    iterationCount = fn_801787B4(&sFrameStepTimer);
-    i = 0;
-    while (i < iterationCount) {
+    stepCount = fn_801787B4(&sFrameStepTimer);
+    step = 0;
+    while (step < stepCount) {
         fn_80177F40();
-        i++;
+        step++;
     }
 }
 
