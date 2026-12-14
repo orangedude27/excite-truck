@@ -63,12 +63,12 @@ void resetGradeDefaults(void) {
 }
 
 #pragma dont_inline on
-void releaseGradeHandler(void) {
+/* Releases the grade handler: deletes the audio instance at activeGradeHandler if set, clears it, and resets the five gradeBounds slots to -1. */ void releaseGradeHandler(void) {
     /* Frees the audio instance at activeGradeHandler if set, then resets the five bound slots to -1. */
-    void *instance = activeGradeHandler;
-    if (instance != 0) {
-        if (instance != 0) {
-            ((int (*)(void *))fn_80128668)(instance);
+    void *handlerInstance = activeGradeHandler;
+    if (handlerInstance != 0) {
+        if (handlerInstance != 0) {
+            ((int (*)(void *))fn_80128668)(handlerInstance);
         }
         activeGradeHandler = 0;
     }
