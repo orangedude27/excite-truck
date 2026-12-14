@@ -1817,7 +1817,6 @@ void *fn_801916AC(void *obj, int doDestroy) {
 }
 
 #pragma cplusplus on
-#pragma scheduling off
 extern "C" void fn_801916F4(void *arg0) {
     struct Obj {
         virtual void f0();
@@ -1830,8 +1829,10 @@ extern "C" void fn_801916F4(void *arg0) {
         virtual void f7(int);
     };
     Obj *obj = *(Obj **)((u8 *)arg0 + 0x38);
+    s32 temp;
     obj->f7(0);
-    if (*(s32 *)((u8 *)arg0 + 0x30) != 0) {
+    temp = *(s32 *)((u8 *)arg0 + 0x30);
+    if (temp != 0) {
         *(s32 *)((u8 *)arg0 + 0x30) = 4;
         f32 value = gConstFloatZero;
         s32 invalid = -1;
