@@ -11,7 +11,7 @@ extern s32 operatorNewArray(s32 size, s32 *tag);       /* new[]    */
 
 /* Heap tag strings: cursors are tagged "MemStreamPtr"; stream objects and
    their backing buffers are both tagged "MemStream". */
-extern char lbl_8032AFC4[]; /* "MemStreamPtr" */
+extern char memStreamPtrTag[]; /* "MemStreamPtr" */
 extern char memStreamTagName[]; /* "MemStream"    */
 extern char memStreamHeapTag[]; /* "MemStream"    */
 
@@ -56,7 +56,7 @@ void MemStream_destroy(MemStream *stream) {
 /* MemStreamPtr_Create: allocate an 8-byte cursor tagged "MemStreamPtr" for the
    given stream, with its byte position set to 0. */
 void MemStreamPtr_create(MemStream *stream) {
-    MemStreamPtr *cursor = operatorNew(8, lbl_8032AFC4);
+    MemStreamPtr *cursor = operatorNew(8, memStreamPtrTag);
     if (cursor != 0) { cursor->stream = stream; cursor->pos = 0; }
 }
 /* MemStreamPtr_Destroy: release a cursor block -- clear its stream pointer,
