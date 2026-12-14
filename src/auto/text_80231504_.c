@@ -384,12 +384,12 @@ extern s32 loadFontTexture(const char *);
 extern char lbl_8055B9A0;
 #pragma push
 #pragma scheduling invalid_target
-s32 loadOutlineFontTexture(s32 name) {
+s32 loadOutlineFontTexture(s32 fontName) {
     /* Build "_ol_<name>" and, if that file exists, load/return its outline texture block. */
 #define kOutlineNameFmt lbl_8055B9A0 /* "_ol_%s" */
-    char buffer[0x18];
-    sprintf(buffer, &kOutlineNameFmt, name);
-    if (fn_8012C33C(buffer) != 0) return loadFontTexture(buffer);
+    char outlineName[0x18];
+    sprintf(outlineName, &kOutlineNameFmt, fontName);
+    if (fn_8012C33C(outlineName) != 0) return loadFontTexture(outlineName);
     return 0;
 #undef kOutlineNameFmt
 }
