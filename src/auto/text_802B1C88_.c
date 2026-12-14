@@ -5,7 +5,7 @@
 #pragma small_data off
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8055F990;
+extern int sMaterialEntryListDtorRecord;
 extern int gMaterialEntryList[];
 extern int lbl_804BE0F8[];
 extern void resetAndFreeMaterialObject(void);
@@ -19,7 +19,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED550 = initMaterialEntryList;
 #pragma opt_dead_assignments off
 /* Initializes this module's global object record and registers its static destructor. */
 void initMaterialEntryList(void) {
-    fn_8000D838(&lbl_8055F990);
+    fn_8000D838(&sMaterialEntryListDtorRecord);
     gMaterialEntryList[0] = (int)((char *)gMaterialEntryList + 12);
     gMaterialEntryList[2] = 0x20;
     gMaterialEntryList[1] = 0;
