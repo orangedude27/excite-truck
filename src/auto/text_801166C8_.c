@@ -607,7 +607,7 @@ u32 fn_80116F8C(void *arg0) {
 #pragma pop
 extern s32 binkGetTimeMs(void);
 /* Initialize decode timing for the current block if it has not been started yet. */
-void fn_80117330(void *arg0) {
+void binkStartDecodeClock(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x268) == 0) {
         s32 startTick = binkGetTimeMs();
         s32 blockCount = *(s32 *)((u8 *)arg0 + 0x258);
@@ -1346,7 +1346,7 @@ err_free_alloc:
 extern signed long BinkMgr_SetStreamsPlaying(void*, signed long);
 extern signed long binkGetTimeMs(void);
 extern unsigned long multiplyDivide(signed long, signed long, signed long);
-extern void fn_80117330(void*);
+extern void binkStartDecodeClock(void*);
 extern void fn_8011B94C(void*, signed long*, signed long*, signed long, signed long*, signed long, unsigned long*, unsigned long, float, signed long);
 extern unsigned long decodeCompressedFrameBands(void*, signed long, signed long, signed long*, signed long, signed long, signed long, signed long);
 extern void binkTickLock(signed long, void*);
@@ -1496,7 +1496,7 @@ signed long fn_801186B8(void* arg0) {
             tmp2 = *(signed long*)(m + 0x258);
             *(signed long*)(m + 0xB4) = -1;
             *(signed long*)(m + 0x258) = tmp2 + 1;
-            fn_80117330(m);
+            binkStartDecodeClock(m);
             {
                 signed long t2;
                 signed long c;
