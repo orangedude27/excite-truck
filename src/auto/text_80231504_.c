@@ -1511,9 +1511,11 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
 }
 #pragma scheduling reset
 /* Set the current text/UI draw color from an RGBA value and apply it to the target's draw state. */
-void beginTextDrawWithColorEx(s32 *arg0, s32 arg1, s32 arg2) {
-    gCurrentDrawColor = applyGlobalBrightness(arg2);
-    DrawList_beginMode2Draw(*arg0, arg1);
+void beginTextDrawWithColorEx(s32 *font, s32 uiContext, s32 color) {
+    /* Like beginTextDrawWithColor, but the draw context is passed in rather than taken
+       from getCurrentUIContext(). */
+    gCurrentDrawColor = applyGlobalBrightness(color);
+    DrawList_beginMode2Draw(*font, uiContext);
 }
 
 extern void DrawList_beginOrthoProjection(s32);
