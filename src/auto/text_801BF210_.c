@@ -16,7 +16,7 @@ extern void updateNodeTransform(int, int, int, int, int, int);
 extern void fn_8017A57C(float, float);
 
 /* No operation. */
-void fn_801BF210(void) {
+void vehicleWorkElemCtor(void) {
 
 }
 
