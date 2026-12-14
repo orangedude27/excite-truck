@@ -694,7 +694,7 @@ void calcCarChunkEffect(void *effect) {
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-void fn_80293230(void *arg0, const float *arg1, const float *arg2, short arg3, signed char arg4) {
+void spawnCarChunk(void *arg0, const float *arg1, const float *arg2, short arg3, signed char arg4) {
     typedef struct { unsigned int a, b; } Pair_80293230;
     int count;
     int index;
