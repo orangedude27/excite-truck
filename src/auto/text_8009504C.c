@@ -25272,20 +25272,22 @@ u8 fn_8009504C(u16 length, u8 *buffer) {
 
 #pragma push
 #pragma scheduling on
-u8 fn_80095084(arg0, arg1, arg2)
-u16 arg0;
-u8 *arg1;
-u8 arg2;
+/* rfc_int.h's rfc_check_fcs() for this build: continue the RFCOMM CRC-8
+   (lbl_802EEC40, seeded 0xFF) over `len` bytes at `buffer` and then over the
+   received FCS byte; a valid frame leaves the 0xCF residue. */
+u8 fn_80095084(len, buffer, receivedFcs)
+u16 len;
+u8 *buffer;
+u8 receivedFcs;
 {
-    /* Check that the CRC-8 of arg1[arg0] bytes plus arg2 yields 0xCF. */
     u32 crc = 0xFF;
-    u8 *ptr = arg1;
-    u16 length = arg0;
+    u8 *ptr = buffer;
+    u16 length = len;
     while (length-- != 0) {
         crc = lbl_802EEC40[crc ^ *ptr];
         ptr++;
     }
-    crc = lbl_802EEC40[crc ^ arg2];
+    crc = lbl_802EEC40[crc ^ receivedFcs];
     return crc == 0xCF;
 }
 #pragma pop
