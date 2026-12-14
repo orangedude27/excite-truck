@@ -1696,7 +1696,7 @@ struct Dummy6320 {
 };
 #pragma push
 #pragma scheduling 603
-extern "C" int fn_801D6320(void *out, void *object) {
+extern "C" int initTimedEffectFromConfig(void *out, void *object) {
     extern char lbl_80338460;
     extern char sLengthKey, sDelayKey, lbl_8055ACC0, lbl_8055ACC8;
     extern float f32Zero, sHalfFloat, lbl_80562B0C;
