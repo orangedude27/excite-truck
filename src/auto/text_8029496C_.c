@@ -28,7 +28,7 @@ extern void *fn_80287E80(int, int);
 int getTrackCount(void);
 int releaseTextureRef(int);
 extern int truckLightsTextureRef;
-extern int lbl_8055C994;
+extern int truckGlowTextureRef;
 #pragma scheduling off
 /* Trivial constructor registered for the RotationAxis object pool (see
  * text_80294918_.c): the pooled type needs no initialization, so this does
@@ -55,7 +55,7 @@ void fn_80294970(void)
   };
   extern char lbl_804B42F0[];
   extern char lbl_803492D0[];
-  extern int lbl_8055C994;
+  extern int truckGlowTextureRef;
   extern int truckLightsTextureRef;
   extern float lbl_80564518;
   extern float lbl_8056451C;
@@ -79,7 +79,7 @@ void fn_80294970(void)
   }
 
   truckLightsTextureRef = RegisterTextureByName(base->lights, 0);
-  lbl_8055C994 = RegisterTextureByName(base->glow, 0);
+  truckGlowTextureRef = RegisterTextureByName(base->glow, 0);
   if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
     int i_a1;
@@ -138,10 +138,10 @@ void fn_80294970(void)
 void shutdownTruckEffectTextures(void) {
     int truckIndex;
     releaseTextureRef(truckLightsTextureRef);
-    releaseTextureRef(lbl_8055C994);
+    releaseTextureRef(truckGlowTextureRef);
     truckLightsTextureRef = -1;
     truckIndex = 0;
-    lbl_8055C994 = -1;
+    truckGlowTextureRef = -1;
     while (truckIndex < getTrackCount()) {
         truckIndex++;
     }
@@ -611,7 +611,7 @@ void fn_80294ED4(void)
   }
   while (spF0 < getTrackCount());
   DrawList_RestoreNormalMode();
-  DrawList_ResetAndBeginMode2(lbl_8055C994);
+  DrawList_ResetAndBeginMode2(truckGlowTextureRef);
   temp_f29_2 = lbl_80564518;
   temp_f28_2 = lbl_8056451C;
   var_r14 = (unsigned char *) lbl_804B42F0;
