@@ -944,7 +944,7 @@ int createRenderTargetTexture(int width, int height, int unused, int flagsMask) 
 }
 #pragma pop
 /* Release a texture slot: destroy its GPU texture object, free its resource handle, and clear the slot. */
-/* Release a texture slot: destroy its GPU texture handle (+0x28), free its resource handle (+0x2C), then clear both handles and the refcount (+0) to empty the slot. */ void freeTextureSlot(int slotIndex) {
+/* Release a texture slot: destroy its GPU texture handle (+0x28), free its resource handle (+0x2C) via freeCppObject (fn_80128668), then clear both handles and the refcount (+0) to empty the slot. */ /* Release a texture slot: destroy its GPU texture handle (+0x28), free its resource handle (+0x2C), then clear both handles and the refcount (+0) to empty the slot. */ void freeTextureSlot(int slotIndex) {
     int *slot = (int *)(gTextureSlotTable + slotIndex * 0x4C);
     ((void (*)(int))drFreeTexture)(slot[0x28 / 4]);
     fn_80128668(slot[0x2C / 4]);
