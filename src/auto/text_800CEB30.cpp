@@ -5303,7 +5303,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
 extern "C" const char lbl_8031EA40[];
-extern "C" const char lbl_8031EA4C[];
+extern "C" const char sPointerMustNotBeNullConsole[];
 extern "C" void fillDebugRect(s32, s32, s32, s32);
 extern "C" void Console_DrawDirectLines(void*, s32);
 extern "C" { DECL_SECTION(".sdata") extern const char sLineFormat[]; }

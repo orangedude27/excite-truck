@@ -4004,7 +4004,7 @@ extern "C" void OSUnlockMutex(void*);
 extern "C" const char sConsoleSourceFile[];
 extern "C" const char lbl_8031EA90[];
 extern "C" const char lbl_8031EA40[];
-extern "C" const char lbl_8031EA4C[];
+extern "C" const char sPointerMustNotBeNullConsole[];
 extern "C" void fillDebugRect(s32, s32, s32, s32);
 extern "C" void Console_DrawDirectLines(void*, s32);
 extern "C" { DECL_SECTION(".sdata") extern const char sLineFormat[]; }
@@ -6384,11 +6384,11 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
    Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead checks before
    drawing. This is console.h's inline show/hide helper at line 0x1F1 -- the same
    check nw4hbm::db::Warning uses when it sets visible to 1. debugConsoleHead is the
-   console head; lbl_8031EA40 / lbl_8031EA4C are "console.h" and
+   console head; lbl_8031EA40 / sPointerMustNotBeNullConsole are "console.h" and
    "Pointer must not be NULL (console)". */
 extern "C" void hideDebugConsole(void) {
     if (debugConsoleHead == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031EA40, 0x1F1, lbl_8031EA4C);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031EA40, 0x1F1, sPointerMustNotBeNullConsole);
     }
     ((nw4hbm::db::detail::ConsoleHead *)debugConsoleHead)->visible = 0;
 }
