@@ -12,7 +12,7 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* RealName: __sinit_ (C++ static initializer for one of this file's global objects) */
-void fn_802590F8(void) {
+void initGlobalObjectState(void) {
     /* Static init: hang this file's init node on the runtime's global-destructor chain
        (fn_8000D838 pushes it, marking it 0x31 and linking it at lbl_8055D450), then
        clear the object's state block, leaving its fragment number 0x7B, and arm the
@@ -40,5 +40,5 @@ void fn_802590F8(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802590F8_0)(void) = fn_802590F8;
+__declspec(section ".ctors") void (* const _ctor_fn_802590F8_0)(void) = initGlobalObjectState;
 #pragma force_active reset
