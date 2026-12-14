@@ -109,7 +109,7 @@ extern void *constructNewArray();
 #pragma inline_depth(0)
 /* Call updateCarEngineSoundEntry for each 0x34-byte entry in the carEntryArray array
  * (count activeCarCount). */
-void updateEngineSoundEntries(void) {
+/* Call updateCarEngineSoundEntry for each 0x34-byte car sound entry (count activeCarCount). */ void updateEngineSoundEntries(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < activeCarCount) {
