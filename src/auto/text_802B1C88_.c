@@ -6,7 +6,9 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int sMaterialEntryListDtorRecord;
-extern int gMaterialEntryList[];
+/* The material-entry pool header: items points just past this 12-byte header. */
+typedef struct { void **items; int count; int capacity; } MaterialEntryList;
+extern MaterialEntryList gMaterialEntryList;
 extern int sMaterialEntryListDtorLink[];
 extern void resetAndFreeMaterialObject(void);
 void initMaterialEntryList(void);
@@ -17,13 +19,16 @@ DECL_SECTION(".ctors") funcptr_t D_802ED550 = initMaterialEntryList;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* Initializes this module's global object record and registers its static destructor. */
+/* Static initializer (.ctors) for the global material-entry pool: register the static
+ * destructor record, point the pool at the slots just past its 12-byte header
+ * (capacity 0x20, count 0), and register resetAndFreeMaterialObject as its
+ * global destructor. */
 void initMaterialEntryList(void) {
     fn_8000D838(&sMaterialEntryListDtorRecord);
-    gMaterialEntryList[0] = (int)((char *)gMaterialEntryList + 12);
-    gMaterialEntryList[2] = 0x20;
-    gMaterialEntryList[1] = 0;
-    __register_global_object((void *)gMaterialEntryList, (void *)resetAndFreeMaterialObject, (void *)&sMaterialEntryListDtorLink[0]);
+    gMaterialEntryList.items = (void **)((char *)&gMaterialEntryList + 12);
+    gMaterialEntryList.capacity = 0x20;
+    gMaterialEntryList.count = 0;
+    __register_global_object((void *)&gMaterialEntryList, (void *)resetAndFreeMaterialObject, (void *)&sMaterialEntryListDtorLink[0]);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
