@@ -1152,7 +1152,7 @@ extern float lbl_805601F8, lbl_80560200, lbl_80560208, lbl_8056020C;
     *(int *)((char *)&sPlayerRecords + playerIndex * 8 + 4) = value;
 }
 
-/* Return the label string for the current UI/menu state: "Off", "Special", "Garage", or "Unknown". */
+/* Return the label string for the current menu state (gGameStateIndex: 0=Off, 19=Special, 20=Garage). */
 int *getMenuStateLabel(void) {
     switch (gGameStateIndex) {
     case 0: return &stateLabelOff;
