@@ -653,7 +653,7 @@ s32 fn_801613A0(s32 object, s32 deleteFlag) {
 
 #pragma dont_inline on
 /* Handles simple system events when available; event 3 clears a flag and runs cleanup, returning success. */
-s32 fn_801613E0(s32 eventId) {
+s32 handleChallengeSystemEvent(s32 eventId) {
     if (isChallengeTaskActive() != 0) {
         switch (eventId) {
         case 3:
@@ -1456,9 +1456,9 @@ done:
     return challengeCount;
 }
 #pragma pop
-/* Tail-call wrapper that forwards to fn_801613E0. */
+/* Tail-call wrapper that forwards to handleChallengeSystemEvent. */
 s32 fn_8016212C(s32 eventId) {
-    return fn_801613E0(eventId);
+    return handleChallengeSystemEvent(eventId);
 }
 
 int fn_80162130(int object, int deleteFlag) {
