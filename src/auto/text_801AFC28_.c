@@ -44,23 +44,19 @@ void fn_801AFC28(void) {
 }
 
 #pragma scheduling invalid_target
-/* Initializes nw4hbm::snd::detail::DisposeCallbackManager subobject:
- * calls base init, installs vtable, and clears callback/time fields. */
+/* WheelPhob constructor: runs the base Phob constructor, installs the WheelPhob
+ * vtable, then clears the callback/time fields at +0x1EC..+0x1F4. */
 void *constructWheelPhob(void *self) {
-#define kZeroFloat lbl_80562578
-#define sDisposeCallbackManagerVTable lbl_80335A00
     f32 initValue;
     void *vtable;
 
     constructPhob();
-    initValue = kZeroFloat;
-    vtable = sDisposeCallbackManagerVTable;
+    initValue = lbl_80562578;
+    vtable = lbl_80335A00;
     *(s32 *)((u8 *)self + 0x1F4) = 0;
     *(void **)self = vtable;
     *(s32 *)((u8 *)self + 0x1F0) = 0;
     *(f32 *)((u8 *)self + 0x1EC) = initValue;
-#undef kZeroFloat
-#undef sDisposeCallbackManagerVTable
     return self;
 }
 #pragma scheduling on
