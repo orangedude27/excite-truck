@@ -1443,7 +1443,7 @@ void __AXDSPInitCallback_80031F90(void) {
 #undef s_dspInitDone
 }
 
-void fn_80031F9C(void) {
+void AXOutDspResumeCallback(void) {
     /* AXOut.c's DSP-task resume callback: fn_80032004 stores it at
      * __AXDSPTask + 0x2C, between __AXDSPInitCallback_80031F90 and
      * __AXDSPDoneCallback, and the DSP interrupt runs it when the audio task
@@ -1533,7 +1533,7 @@ void fn_80032004(void) {
     task->unk24 = lbl_80558DE0;
     task->unk26 = lbl_80558DE2;
     task->unk28 = __AXDSPInitCallback_80031F90;
-    task->unk2C = fn_80031F9C;
+    task->unk2C = AXOutDspResumeCallback;
     task->unk30 = __AXDSPDoneCallback;
     task->unk34 = fn_80032000;
     lbl_8055D76C = 0;
