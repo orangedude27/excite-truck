@@ -750,7 +750,7 @@ void fn_801EBD14(void) {
 
 }
 
-void fn_801EBD18(s32 playerIndex) {
+void updatePlayerWaterReflection(s32 playerIndex) {
     f32 value;
     /* In multiplayer, notify the player's race slot of its current value. */
     if (GetRacerCount() > 1) {

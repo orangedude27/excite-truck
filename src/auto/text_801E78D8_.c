@@ -617,10 +617,10 @@ second_check:
 void fn_801E83D4(void) {
     extern int modeTimerPastIntro(void);
     extern void *lbl_8055AF0C;
-    extern void fn_801EBD18(void *);
+    extern void updatePlayerWaterReflection(void *);
 #define ModeTimerPastIntro modeTimerPastIntro
 #define CurrentPlayerIndex lbl_8055AF0C
-#define NotifyPlayerRaceValue fn_801EBD18
+#define NotifyPlayerRaceValue updatePlayerWaterReflection
     /* Notify the current player's race slot of its value during intro or for player 0. */
     if (ModeTimerPastIntro() == 0 || CurrentPlayerIndex == 0) NotifyPlayerRaceValue(CurrentPlayerIndex);
 #undef NotifyPlayerRaceValue
