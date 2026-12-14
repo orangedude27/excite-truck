@@ -98,7 +98,7 @@ void fn_80278288(void) {
    keyframe list, the playback flags and the playback tick range, then logs the
    tick recording began on (the script's "begin recording" command). */
 #pragma scheduling invalid_target
-void fn_802782C4(void) {
+void beginCscriptMovieRecording(void) {
 #define sRecording       cscriptRecording /* 1 while keyframes are being captured */
 #define sKeyCount        gCapturedKeyCount /* keyframes captured so far */
 #define sPlayPending     moviePlayPending /* a movie is queued to play back */

@@ -134,7 +134,7 @@ extern float lbl_805601BC;
 extern float lbl_805601DC;
 extern float lbl_805601E0;
 extern float lbl_805601E4;
-extern void fn_802782C4(void);
+extern void beginCscriptMovieRecording(void);
 extern void fn_80278318(void);
 extern int fn_80278358(void);
 extern void queueMoviePlayback(char *);
@@ -563,7 +563,7 @@ void fn_80008F98(void)
   var_r26 = 0;
   __AXDSPInitCallback_801769E0();
   fn_80176734();
-  fn_802782C4();
+  beginCscriptMovieRecording();
   var_r25 = isPhysicsReady() == 0;
   var_f27 = lbl_805601BC;
   var_r24 = 0;
@@ -687,7 +687,7 @@ void fn_80008F98(void)
         case 0x72:
           __AXDSPInitCallback_801769E0();
           fn_80176734();
-          fn_802782C4();
+          beginCscriptMovieRecording();
           break;
 
         case 0x70:
