@@ -67,8 +67,7 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
 int anyRacerRacing(void) {
     /* Report whether any racer currently in the race would accept an arena slot:
        walk the racer list, select each racer's car and ask isArenaSlotAvailable
-       about that car (the file declares the callee as taking no argument, so the
-       index has to be passed through a cast). */
+       about that car. */
     int index = 0;
     while (index < GetRacerCount()) {
         if (isArenaSlotAvailable(GetPlayerCarIndex(index)) != 0) return 1;
