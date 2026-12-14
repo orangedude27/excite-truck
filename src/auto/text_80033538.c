@@ -15,14 +15,14 @@ extern float lbl_80560AF0;
 extern float lbl_80560AF4;
 extern float lbl_80560AF8;
 extern float lbl_80560AFC;
-void spuSetVoiceType(void *arg0, short arg1) {
+/* Set an SPU voice's type word (+0x14A) and raise the parameter-block update flag (sync bit 0x8), with interrupts masked. */ void spuSetVoiceType(void *voice, short type) {
     /* Set the voice's type/field at 0x14A and flag the parameter block for update (bit 0x8),
        with interrupts disabled. */
-    int savedInterruptState;
-    savedInterruptState = OSDisableInterrupts();
-    *(short *)((char *)arg0 + 0x14A) = arg1;
-    *(unsigned int *)((char *)arg0 + 0x1C) |= 8;
-    OSRestoreInterrupts(savedInterruptState);
+    int irqState;
+    irqState = OSDisableInterrupts();
+    *(short *)((char *)voice + 0x14A) = type;
+    *(unsigned int *)((char *)voice + 0x1C) |= 8;
+    OSRestoreInterrupts(irqState);
 }
 
 #pragma opt_strength_reduction on
