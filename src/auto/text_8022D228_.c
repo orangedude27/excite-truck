@@ -581,9 +581,9 @@ int fn_8022DF9C(void *gauge) {
 }
 #pragma scheduling on
 /* Set the pointed-to value by interpolating from base (+8) toward max (+0xC) by t. */
-void interpolateGaugeValue(void *obj, float t) {
-    int base = *(int *)((char *)obj + 8);
-    *(int *)*(int **)((char *)obj + 4) = base + (int)(t * (float)(*(int *)((char *)obj + 0xC) - base));
+void interpolateGaugeValue(void *gauge, float t) {
+    int base = *(int *)((char *)gauge + 8);
+    *(int *)*(int **)((char *)gauge + 4) = base + (int)(t * (float)(*(int *)((char *)gauge + 0xC) - base));
 }
 
 int fn_8022E064(int object, int deleteFlag) {
