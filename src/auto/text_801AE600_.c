@@ -8,7 +8,7 @@ extern void *getRaceResultByIndex(int);
 extern void recordPlacingCallback();
 extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
-extern int fn_801B8728(void);
+extern int queryArenaMasterState(void);
 extern int buildCompetitorResultTable(void *);
 extern int operatorNew(int, const char *);
 extern void fn_801AFA64(int *);
@@ -871,7 +871,7 @@ void fn_801AF6FC(void)
     register int zero;
     register int missingPlacing;
 
-    if (fn_801B8728() != 0)
+    if (queryArenaMasterState() != 0)
         goto done;
     if (buildCompetitorResultTable(summary) != 0)
         goto done;
@@ -980,5 +980,5 @@ extern const char lbl_803359A0[];
 extern float lbl_80435740[];
 extern int *gRaceResultTable;
 extern unsigned char *getCarRecord(int);
-extern int fn_801B8728(void);
+extern int queryArenaMasterState(void);
 extern int buildCompetitorResultTable(void *);
