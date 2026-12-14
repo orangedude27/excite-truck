@@ -168,8 +168,8 @@ void fn_8028DFFC(void) {
 #undef initEffectEmitters
 }
 
-/* RealName: fn_8028E024 (commit current item from primary list) */
-void fn_8028E024(void) {
+/* RealName: commitPrimaryEmitter (commit current item from primary list) */
+void commitPrimaryEmitter(void) {
 #define primaryList lbl_804B34B0_arr
 #define currentItem gCurrentEmitter
 #define hasPendingItem lbl_8055F744

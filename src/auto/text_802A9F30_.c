@@ -1101,7 +1101,7 @@ void fn_802AB9E4(void) { endParticleUpdatePass(); }
 extern void fn_8028DFFC(void);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
-extern void fn_8028E024(void);
+extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
@@ -1126,7 +1126,7 @@ extern float lbl_8055CC80;
     extern void fn_8028DFFC(void);
     extern void *operatorNew(int, const char *);
     extern void clearEffectArgs(void *);
-    extern void fn_8028E024(void);
+    extern void commitPrimaryEmitter(void);
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
@@ -1217,7 +1217,7 @@ extern float lbl_8055CC80;
         parts->entryPuff = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.puffDef, &lbl_8055CC80, lbl_80349E08);
     }
     gUiStunParts = parts;
-    fn_8028E024();
+    commitPrimaryEmitter();
 }
 #pragma pop
 /* Shutdown of the UI stun-part effect: destroy the two particle systems this
