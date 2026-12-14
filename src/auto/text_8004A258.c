@@ -401,8 +401,15 @@ void ReportOSInfo_8004AA40(void) {
     }
 
     OSReport(base + 0x1A8, (OSGetConsoleSimulatedMem1Size() + OSGetConsoleSimulatedMem2Size()) >> 20);
-    OSReport(base + 0x1B8, OSGetMEM1ArenaLo(), OSGetMEM1ArenaHi());
-    OSReport(base + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
+    {
+        void *lo, *hi;
+        hi = OSGetMEM1ArenaHi();
+        lo = OSGetMEM1ArenaLo();
+        OSReport(base + 0x1B8, lo, hi);
+        hi = OSGetMEM2ArenaHi();
+        lo = OSGetMEM2ArenaLo();
+        OSReport(base + 0x1D4, lo, hi);
+    }
 }
 #pragma pool_strings on
 extern BOOL AreWeInitialized_8055D9CC;
@@ -773,24 +780,24 @@ extern void __OSUnhandledException(u8, void *, u32, u32);
 
 asm void OSDefaultExceptionHandler(u8 exception, void *context) {
     nofralloc
-    stw r0, 0x0(r4)
-    stw r1, 0x4(r4)
-    stw r2, 0x8(r4)
-    stmw r6, 0x18(r4)
+    stw r0, OSContext.gprs[0](r4)
+    stw r1, OSContext.gprs[1](r4)
+    stw r2, OSContext.gprs[2](r4)
+    stmw r6, OSContext.gprs[6](r4)
     mfspr r0, GQR1
-    stw r0, 0x1a8(r4)
+    stw r0, OSContext.gqrs[1](r4)
     mfspr r0, GQR2
-    stw r0, 0x1ac(r4)
+    stw r0, OSContext.gqrs[2](r4)
     mfspr r0, GQR3
-    stw r0, 0x1b0(r4)
+    stw r0, OSContext.gqrs[3](r4)
     mfspr r0, GQR4
-    stw r0, 0x1b4(r4)
+    stw r0, OSContext.gqrs[4](r4)
     mfspr r0, GQR5
-    stw r0, 0x1b8(r4)
+    stw r0, OSContext.gqrs[5](r4)
     mfspr r0, GQR6
-    stw r0, 0x1bc(r4)
+    stw r0, OSContext.gqrs[6](r4)
     mfspr r0, GQR7
-    stw r0, 0x1c0(r4)
+    stw r0, OSContext.gqrs[7](r4)
     mfdsisr r5
     mfdar r6
     stwu r1, -0x8(r1)
