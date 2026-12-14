@@ -8,10 +8,11 @@ extern int vehicleWorkBuf[4];
 extern int vehicleWorkDtorNode;
 extern int vehicleWorkState;
 #pragma scheduling invalid_target
+/* Static ctor (.ctors): registers a static-dtor node for the vehicle work pool,
+ * sets its state word to 0xFFFF0000, and builds the static 256-element x 16-byte
+ * array (the scratch area carPostUpdate uses as workBuf) with the runtime array
+ * builder and an empty element ctor. */
 void initVehicleWorkPool(void) {
-    /* Initialize the object pool at vehicleWorkBuf (0x100 entries of 0x10 bytes,
-       constructed by vehicleWorkElemCtor) and its lock/state globals vehicleWorkDtorNode/
-       vehicleWorkState. */
     fn_8000D838(&vehicleWorkDtorNode);
     vehicleWorkState = 0xFFFF0000;
     fn_8002F53C(vehicleWorkBuf, vehicleWorkElemCtor, 0, 0x10, 0x100);
