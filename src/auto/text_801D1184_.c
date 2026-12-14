@@ -120,7 +120,7 @@ void fn_801D13A0(void) {
 }
 /* Iterates over the array at carEntryArray (0x34 bytes per element, count activeCarCount)
  * and calls zeroCarEntryValue to reset each element's first float. */
-void fn_801D13FC(void) {
+void resetCarEntries(void) {
     int offset = 0;
     int i = 0;
     while (i < activeCarCount) {
