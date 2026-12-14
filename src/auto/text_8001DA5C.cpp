@@ -859,26 +859,26 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
     }
 }
 #pragma scheduling invalid_target
-extern "C" void resetOverheatRecords(void* arg0) {
+/* Resets eight per-player overheat records (offsets 0x04..0x40) to (0, -999.0f not-started). */ extern "C" void resetOverheatRecords(void* records) {
 #define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Initialize eight (int, float) pairs at offsets 0x04..0x40 to (0, -999.0f). */
-    f32 value = INVALID_VALUE;
-    *(s32*)((u8*)arg0 + 0x04) = 0;
-    *(f32*)((u8*)arg0 + 0x08) = value;
-    *(s32*)((u8*)arg0 + 0x0C) = 0;
-    *(f32*)((u8*)arg0 + 0x10) = value;
-    *(s32*)((u8*)arg0 + 0x14) = 0;
-    *(f32*)((u8*)arg0 + 0x18) = value;
-    *(s32*)((u8*)arg0 + 0x1C) = 0;
-    *(f32*)((u8*)arg0 + 0x20) = value;
-    *(s32*)((u8*)arg0 + 0x24) = 0;
-    *(f32*)((u8*)arg0 + 0x28) = value;
-    *(s32*)((u8*)arg0 + 0x2C) = 0;
-    *(f32*)((u8*)arg0 + 0x30) = value;
-    *(s32*)((u8*)arg0 + 0x34) = 0;
-    *(f32*)((u8*)arg0 + 0x38) = value;
-    *(s32*)((u8*)arg0 + 0x3C) = 0;
-    *(f32*)((u8*)arg0 + 0x40) = value;
+    f32 notStartedTime = INVALID_VALUE;
+    *(s32*)((u8*)records + 0x04) = 0;
+    *(f32*)((u8*)records + 0x08) = notStartedTime;
+    *(s32*)((u8*)records + 0x0C) = 0;
+    *(f32*)((u8*)records + 0x10) = notStartedTime;
+    *(s32*)((u8*)records + 0x14) = 0;
+    *(f32*)((u8*)records + 0x18) = notStartedTime;
+    *(s32*)((u8*)records + 0x1C) = 0;
+    *(f32*)((u8*)records + 0x20) = notStartedTime;
+    *(s32*)((u8*)records + 0x24) = 0;
+    *(f32*)((u8*)records + 0x28) = notStartedTime;
+    *(s32*)((u8*)records + 0x2C) = 0;
+    *(f32*)((u8*)records + 0x30) = notStartedTime;
+    *(s32*)((u8*)records + 0x34) = 0;
+    *(f32*)((u8*)records + 0x38) = notStartedTime;
+    *(s32*)((u8*)records + 0x3C) = 0;
+    *(f32*)((u8*)records + 0x40) = notStartedTime;
 #undef INVALID_VALUE
 }
 
