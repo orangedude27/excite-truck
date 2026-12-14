@@ -59,7 +59,7 @@ extern int fn_8012C33C(void);
 extern int mrModelCreateFromPath(int, int, int);
 #pragma push
 #pragma dont_inline on
-/* Selects the modpool index-search radius passed as the base to fn_80202378:
+/* Selects the modpool index-search radius passed as the base to computeWrappedModPoolSlotIndex:
  * the single-racer radius when there is exactly one racer, else the default. */
 int fn_80202218(void) {
     int racerCount = GetRacerCount();
@@ -125,7 +125,7 @@ test:
 #pragma push
 #pragma dont_inline on
 // Computes a wrapped index offset from a center by step and range, or -1 if out of bounds.
-int fn_80202378(int arg0, int arg1, int arg2, int arg3) {
+int computeWrappedModPoolSlotIndex(int arg0, int arg1, int arg2, int arg3) {
     if (arg3 >= gModpoolEntryCount) return -1;
     if (arg3 >= (arg1 * 2) + 1) return -1;
     return ((arg2 * (arg3 - arg1)) + ((gModpoolEntryCount * 0x64) + arg0)) % gModpoolEntryCount;
@@ -331,7 +331,7 @@ void fn_80202718(int arg0) {
         center = count;
     }
     i = 0;
-    while ((result = fn_80202378(center, base, dir, i)) >= 0) {
+    while ((result = computeWrappedModPoolSlotIndex(center, base, dir, i)) >= 0) {
         data = (int *)(gModpoolEntryTable + result * 16);
         modPoolRequestModelLoad(data[3], 0);
         result = modPoolGetLoadedModelId(data[3]);
@@ -353,7 +353,7 @@ extern int fn_802023E4(void);
 extern int fn_80202218(void);
 extern void *fn_802023C8(void);
 extern int findNearestModPoolIndex(const Vec *);
-extern int fn_80202378(int, int, int, int);
+extern int computeWrappedModPoolSlotIndex(int, int, int, int);
 extern int modPoolRequestModelLoad(int, int);
 extern int modPoolEvictOldestModel(int);
 #pragma push
@@ -380,7 +380,7 @@ loop:
         modPoolRequestModelLoad(entry[3], 0);
         step++;
 test:
-        slotIndex = fn_80202378(nearestIndex, searchRadius, 1, step);
+        slotIndex = computeWrappedModPoolSlotIndex(nearestIndex, searchRadius, 1, step);
         if (slotIndex >= 0)
             goto loop;
     }
