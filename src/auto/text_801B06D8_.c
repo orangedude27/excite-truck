@@ -734,14 +734,14 @@ extern "C" void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
 #pragma dont_inline on
 /* Applies any pending track-selection delta for each of the four player slots. */
 void applyTrackSelectionDeltas(void) {
-    s32 slotIndex = 0;
+    s32 playerSlot = 0;
     do {
-        s32 pendingDelta = takePendingTrackDelta(slotIndex);
-        if (pendingDelta != 0) {
-            applyTrackSelectionDelta(slotIndex, pendingDelta);
+        s32 pending = takePendingTrackDelta(playerSlot);
+        if (pending != 0) {
+            applyTrackSelectionDelta(playerSlot, pending);
         }
-        slotIndex++;
-    } while (slotIndex < 4);
+        playerSlot++;
+    } while (playerSlot < 4);
 }
 #pragma dont_inline reset
 // Sets the bits in mask in a flags word when enable is true, else clears them.
