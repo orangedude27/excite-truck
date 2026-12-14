@@ -96,7 +96,7 @@ __declspec(section ".sdata") extern const char lbl_8055A398[];
 extern void LoadFloatOption(int, const char *, void *);
 extern void LoadBoolOptionValue(int, const char *, void *);
 extern void loadControlBinding(void *, const char *, int);
-extern void fn_801A7DFC(int, int, int);
+extern void saveControlBindingByName(int, int, int);
 extern void findInputBindingByName(void *, const char *);
 extern int sprintf(char *, const char *, ...);
 /* One of a driver's 42 input bindings (object +0x6C).  fn_8017F718 fills one
@@ -902,7 +902,7 @@ void fn_8017F718(void *arg0) {
     }
     slot = (int *)((char *)v + 0x2CC);
     for (i = 0; i < 4; i++, slot += 4) {
-        fn_801A7DFC(keys1[i], keys2[i], v->soundId);
+        saveControlBindingByName(keys1[i], keys2[i], v->soundId);
         loadControlBinding((char *)slot, (const char *)keys1[i], v->soundId);
     }
     loadControlBinding((char *)v + 0x6C, lbl_803321AC, v->soundId);
@@ -1443,7 +1443,7 @@ __declspec(section ".sdata") extern const char lbl_8055A398[];
 extern void LoadFloatOption(int, const char *, void *);
 extern void LoadBoolOptionValue(int, const char *, void *);
 extern void loadControlBinding(void *, const char *, int);
-extern void fn_801A7DFC(int, int, int);
+extern void saveControlBindingByName(int, int, int);
 extern void findInputBindingByName(void *, const char *);
 extern int sprintf(char *, const char *, ...);
 #pragma push
@@ -1555,7 +1555,7 @@ void fn_801808DC(void) {
         readKey1 = keys1;
         slot = (int *)((char *)v + 0x2CC);
         for (i = 0; i < 4; i++, readKey2++, readKey1++, slot += 4) {
-            fn_801A7DFC(*readKey1, *readKey2, v->soundId);
+            saveControlBindingByName(*readKey1, *readKey2, v->soundId);
             loadControlBinding((char *)slot, (const char *)*readKey1, v->soundId);
         }
         loadControlBinding((char *)v + 0x6C, lbl_803321AC, v->soundId);

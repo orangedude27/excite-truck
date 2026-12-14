@@ -560,7 +560,7 @@ void findInputBindingByName(void *, const char *);
 #pragma dont_inline on
 /* Look up the input binding named by bindingName and store it in the given
  * config slot (groupId, valueId). */
-void fn_801A7DFC(int valueId, const char *bindingName, int groupId) {
+void saveControlBindingByName(int valueId, const char *bindingName, int groupId) {
     struct {
         int type;
         int field4;
