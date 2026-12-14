@@ -19,11 +19,11 @@ extern int sprintf(char *, const char *, ...);
 #define gLoadedBankId lbl_8055DFA8
 #pragma scheduling invalid_target
 /* Loads a sound bank by id: logs the operation, formats "<id>.bnk", and stores the loaded bank handle. */
-void loadStreamBankById(int bankId) {
-    char sp8[24];
+/* Load a streamed sound bank by id: log the request, format the bank's "<id>.bnk" file name, and store the bank handle strmLoadBank returns. */ void loadStreamBankById(int bankId) {
+    char fileName[24];
     spuLogPrint((const char *)(void *)&gLoadBankLog);
-    sprintf(sp8, (const char *)(void *)&sBankFileNameFmt, bankId);
-    gLoadedBankId = strmLoadBank(sp8);
+    sprintf(fileName, (const char *)(void *)&sBankFileNameFmt, bankId);
+    gLoadedBankId = strmLoadBank(fileName);
 }
 #pragma scheduling on
 
