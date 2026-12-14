@@ -11828,7 +11828,7 @@ void fn_80071508(u8 level) {
 }
 
 /* Initializes a BTA protocol timer control block with its period (ms) and timer id. */
-void fn_80071510(void *p_cb, s32 period, u8 timer_id) {
+void initBtaProtocolTimer(void *p_cb, s32 period, u8 timer_id) {
     fn_8006E6E4(p_cb);
     ((s32 *)p_cb)[3] = period;
     ((u8 *)p_cb)[0x10] = timer_id;
