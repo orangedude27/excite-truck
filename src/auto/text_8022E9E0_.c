@@ -26,7 +26,7 @@ extern void removeTailNode(s32);
 extern f32 dotProduct3(f32, f32, f32, f32, f32, f32); /* matrix multiply-accumulate */
 extern void fn_80128668(void *);  /* free */
 extern void *getTailPredecessorNode(void);
-extern void *fn_8022ECC0(s32);
+extern void *allocateUIContextNode(s32);
 
 /* One entry of the UI draw-context stack (pushed by pushUIContext, popped by
  * popUIContext, current one from getCurrentUIContext); the game names the 0x3c-byte
@@ -175,7 +175,7 @@ void *getTailPredecessorNode(void) {
     return node;
 }
 
-void *fn_8022ECC0(s32 value) {
+void *allocateUIContextNode(s32 value) {
     /* Allocate a cnode for the UI context list, storing value with a null next link. */
     void *node = ((void *(*)(s32, void *))acquireCNode)(8, &lbl_8055B980);
     ((s32 *)node)[0] = value;
@@ -185,7 +185,7 @@ void *fn_8022ECC0(s32 value) {
 
 /* Append a newly allocated UI context node to the global UI context list. */
 void pushUIContext(void) {
-    s32 *node = (s32 *)((void *(*)(void))fn_8022ECC0)();
+    s32 *node = (s32 *)((void *(*)(void))allocateUIContextNode)();
     if (((s32 *)uiContextList)[1] == 0) {
         ((s32 *)uiContextList)[0] = (s32)node;
         ((s32 *)uiContextList)[1] = ((s32 *)uiContextList)[0];
