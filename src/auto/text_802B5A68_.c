@@ -1092,7 +1092,7 @@ s32 fn_802B6E00(s32 x, s32 y) {
     return outOfBounds;
 }
 
-s32 getDebugViewScale(void) {
+/* Return the debug-view cell step for the current view mode: 2->2, 3->4, 5->1, otherwise 0. */ s32 getDebugViewScale(void) {
     /* Return a scale/step value based on gDebugViewMode (view mode): 2->2, 3->4,
        5->1, 4 or any other value -> 0. */
     switch (gDebugViewMode) {
