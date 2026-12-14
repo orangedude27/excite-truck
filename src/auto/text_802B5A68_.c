@@ -1111,10 +1111,10 @@ s32 getDebugViewScale(void);
     return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
 }
 
-s16 cellIndexToDebugCoord2(s32 base, s32 index, u32 count) {
+/* Map cell `index` of `count` to a debug-view coordinate: `base` shifted by (index - count/2) * getDebugViewScale(), truncated to 16 bits. */ s16 cellIndexToDebugCoord2(s32 baseCoord, s32 cellIndex, u32 cellCount) {
     /* Compute a signed 16-bit offset position: center by half the count (>> 1),
      * scale the index delta by getDebugViewScale(), and add to base. */
-    return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
+    return (s16)(baseCoord + ((cellIndex - (cellCount >> 1)) * (s16)getDebugViewScale()));
 }
 
 extern void fn_80204048();
