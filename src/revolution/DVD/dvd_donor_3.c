@@ -1717,7 +1717,7 @@ BOOL DVDSetAutoInvalidation(BOOL autoInval) {
     return prev;
 }
 
-void DVDResume(void) {
+/* Resume after a pause: clear the pause flags and re-enter the ready state. */ void DVDResume(void) {
     BOOL enabled = OSDisableInterrupts();
 
     PauseFlag = FALSE;
