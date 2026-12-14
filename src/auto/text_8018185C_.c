@@ -97,7 +97,7 @@ extern int isDeitySlotFinished(int);
 extern float gInvulnSoundTimers;
 extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
-typedef int fn_8018AF04_ret_t;
+typedef void fn_8018AF04_ret_t;
 extern fn_8018AF04_ret_t fn_8018AF04(void *);
 extern void fn_8017A57C(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
