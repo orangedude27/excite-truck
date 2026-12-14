@@ -577,7 +577,7 @@ extern "C" void fn_8020D2D4(void)
 /* Update the volume options menu each frame: apply the current music and SFX volume settings, run the menu's per-frame logic, and if the "Reset/Default" option (index 2) is selected but unavailable, move the selection off it.
  * RealName: unknown (rename_symbol disabled). sVolMenuSelection = menu selection index, sMusicVolume = music volume, sEffectsVolume = SFX/effects volume.
  * Calls: setMusicMixerVolume set music mixer volume, SetEffectsVolume set SFX volume, applyEffectsVolume menu tick/commit, fn_8020CF68 reset-option-available check, fn_8020D0CC change selection. */
-void fn_8020DABC(void) {
+void updateVolumeOptionsMenu(void) {
 #define menuSelection sVolMenuSelection
 #define musicVolume sMusicVolume
 #define sfxVolume sEffectsVolume
