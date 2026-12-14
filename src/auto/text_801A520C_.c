@@ -471,14 +471,15 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
 #pragma pop
 
 /* Signed distance of a world point from a contact plane: dot(normal, point - origin).
-   `contact` is a contact record whose first three floats are its world-space normal
-   (see claimWallContact, which fills it at +0x00 and stores this result at +0x14). */
-extern "C" float contactPlaneDistance(void * __restrict contact, float * __restrict point, float * __restrict origin) {
-    float diff[3];
-    diff[0] = point[0] - origin[0];
-    diff[1] = point[1] - origin[1];
-    diff[2] = point[2] - origin[2];
-    return PSVECDotProduct((float *)contact, diff);
+   `contactNormal` points at the first three floats of a contact record, its
+   world-space normal (see claimWallContact, which fills it at +0x00 and stores
+   this result in WallContact.planeDistance at +0x14). */
+extern "C" float contactPlaneDistance(void * __restrict contactNormal, float * __restrict point, float * __restrict origin) {
+    float offset[3];
+    offset[0] = point[0] - origin[0];
+    offset[1] = point[1] - origin[1];
+    offset[2] = point[2] - origin[2];
+    return PSVECDotProduct((float *)contactNormal, offset);
 }
 
 /* One of the eight spring-wall contacts a car carries from +0x2724, 0x24 apart.
