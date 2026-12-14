@@ -12,16 +12,16 @@ extern int lbl_8055FB58;
 extern int boatModelList[];
 extern int lbl_804C1090[];
 extern void fn_802C2698(void);
-void fn_802C2640(void);
+void registerBoatModelList(void);
 
-DECL_SECTION(".ctors") funcptr_t D_802ED58C = fn_802C2640;
+DECL_SECTION(".ctors") funcptr_t D_802ED58C = registerBoatModelList;
 
 #pragma small_data off
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Register static/global initialization record for this module. */
-void fn_802C2640(void) {
+void registerBoatModelList(void) {
     fn_8000D838(&lbl_8055FB58);
     boatModelList[0] = (int)((char *)boatModelList + 12);
     boatModelList[2] = 0x20;
