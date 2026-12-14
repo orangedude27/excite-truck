@@ -141,7 +141,7 @@ void drawSplitScreenRacerProgress(void)
   for (; i < n; i++)
   {
     col = ((int (*)(int)) GetPlayerCarIndex)(i);
-    if (isArenaSlotAvailable() == 0)
+          if (((int (*)(int))isArenaSlotAvailable)(col) == 0)
     {
       continue;
     }
