@@ -1073,20 +1073,20 @@ check:
 #pragma pop
 
 #pragma dont_inline on
-void applyClothPins(void *cloth) {
+/* Copy each pin record's 16-bit vertex index and 3 floats into the cloth vertex buffer at vertexIndex * 0xC. */ void applyClothPins(void *cloth) {
     /* Copy pinned vertex positions from pin records into the cloth's vertex buffer. */
     int recordOffset;
-    int i;
+    int pinIndex;
     unsigned short vertexIndex;
     char *pinRecords;
     char *pinRecord;
     char *vertexBuffer;
 
-    i = 0;
+    pinIndex = 0;
     recordOffset = 0;
-    while (i < *(int *)((char *)cloth + 0x20)) {
+    while (pinIndex < *(int *)((char *)cloth + 0x20)) {
         pinRecords = *(char * volatile *)((char *)cloth + 0x1C);
-        i++;
+        pinIndex++;
         vertexBuffer = *(char * volatile *)((char *)cloth + 4);
         pinRecord = pinRecords + recordOffset;
         vertexIndex = *(unsigned short *)pinRecord;
