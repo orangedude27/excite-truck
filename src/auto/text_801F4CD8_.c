@@ -865,8 +865,8 @@ void freeClothBuffers(void *entry) {
  * whose 0x10-byte cookie sits just before it) and its edge table (+0x14), then
  * its position and texture-coordinate buffers (freeClothBuffers) and finally the
  * texture it was given (+0x24), which is freed once nothing else uses it. */
-void releaseClothEntry(void *arg0) {
-    ClothEntry *entry = (ClothEntry *)arg0;
+/* Releases one cloth entry: its world pins, edge table, buffers and texture. */ void releaseClothEntry(void *clothEntry) {
+    ClothEntry *entry = (ClothEntry *)clothEntry;
     ClothPin *pins = entry->pins;
 
     if (pins != 0) {
