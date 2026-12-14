@@ -181,7 +181,7 @@ void fn_80171D30(int userData) { fn_80171CE0(userData - 4); }
 }
 
 /* Calls fn_8018F76C for indices 0..3 on the object/context returned by getRegisteredObject. */
-void fn_80171D94(int unused) {
+void updateTruckEffectSlots(int unused) {
 #define GetContext getRegisteredObject
 #define ApplySlot fn_8018F76C
     void *context = GetContext();
@@ -2629,7 +2629,7 @@ void fn_80176040(char *self, int a, int b)
       *((float *) (o + 0x188)) = zero;
       p = (char *) getDeitySlot(c);
       ((Fn80176040Obj *) p)->vt->m30(p, a);
-      fn_80171D94(c);
+      updateTruckEffectSlots(c);
       f31 = sCurrentGameTime;
       ent = o + (c * 0x1C);
       *((unsigned char *) (ent + 0x90)) = 0;
