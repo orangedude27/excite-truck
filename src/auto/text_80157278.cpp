@@ -4002,7 +4002,7 @@ extern "C" void fn_8015D73C(Unk8015A368C* object) {
     getLocalizedText(lbl_8032E9E0[object->GetType()]);
 }
 
-extern "C" s32 fn_8015D77C(void* list) {
+extern "C" s32 getFirstValidTrackerTime(void* list) {
     /* Return the first entry's +0x14 value (0x38-byte stride, count at +0xC, base at +8)
      * whose +0x14 is non-negative; returns 0 if none found. */
 #define ENTRY_STRIDE 0x38
