@@ -601,7 +601,7 @@ second_check:
         callback();
 }
 #pragma scheduling invalid_target
-extern "C" void applySurfaceAngleTable(void) {
+/* Fill surface-angle LUT entries 0..0x4A from the per-entry values at +0xDB4 of the global frame data. */ extern "C" void applySurfaceAngleTable(void) {
     /* Applies per-entry DB4 values from the global table to entries 0..0x4A via drSetSurfAngleTableEntry. */
     extern void drSetSurfAngleTableEntry(long, void *, float);
     long byteOffset = 0;
