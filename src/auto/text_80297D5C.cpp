@@ -51,7 +51,7 @@ extern "C" u32 attrEngine;
 extern "C" u32 lbl_8055CA98;
 extern "C" u32 lbl_8055CA9C;
 extern "C" float zeroConstantFloat;
-extern "C" float lbl_805645B8;
+extern "C" float minusOneConstant;
 extern "C" void createEngineFireEffect(void*);
 extern "C" void* createFXSequence(char*);
 extern "C" int Event_RegisterHandler(void*, int);
@@ -129,7 +129,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" void initEffectEntry(void*, unsigned int);
     extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
     extern float onePointZero;
-    extern float lbl_805645B8;
+    extern float minusOneConstant;
     extern float lbl_805645BC;
     extern float zeroConstantFloat;
     extern float lbl_80564594;
@@ -669,7 +669,7 @@ extern "C" void fn_80298BBC(void *arg0) {
     int offset;
     int i;
     now = getGameTimeSeconds();
-    reset = lbl_805645B8;
+    reset = minusOneConstant;
     i = 0;
     threshold = zeroConstantFloat;
     offset = 0;
@@ -859,7 +859,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     effectDesc.drag = zeroConstantFloat;
     effectDesc.sizeSpeed = lbl_80564594;
     effectDesc.size = lbl_80564598;
-    effectDesc.alphaFade = lbl_805645B8;
+    effectDesc.alphaFade = minusOneConstant;
     effectDesc.alpha = onePointZero;
     effectDesc.redFade = lbl_805645B0;
     effectDesc.greenFade = lbl_805645B0;
@@ -1672,16 +1672,16 @@ extern float lbl_8056460C; /* 2.0f */
     *(float *)(args.desc + 0x1C) = onePointZero;
     *(float *)(args.desc + 0x20) = onePointZero;
     *(float *)(args.desc + 0x24) = onePointZero;
-    *(float *)(args.desc + 0x30) = lbl_805645B8;
+    *(float *)(args.desc + 0x30) = minusOneConstant;
     *(float *)(args.desc + 0x34) = lbl_805645C0;
     *(int *)(args.desc + 0x44) = 2;
     *(float *)(args.desc + 0x50) = onePointZero;
     *(float *)(args.desc + 0x54) = onePointZero;
-    *(float *)(args.desc + 0x58) = lbl_805645B8;
+    *(float *)(args.desc + 0x58) = minusOneConstant;
     *(float *)(args.desc + 0x5C) = onePointZero;
-    *(float *)(args.desc + 0x70) = lbl_805645B8;
-    *(float *)(args.desc + 0x68) = lbl_805645B8;
-    *(float *)(args.desc + 0x60) = lbl_805645B8;
+    *(float *)(args.desc + 0x70) = minusOneConstant;
+    *(float *)(args.desc + 0x68) = minusOneConstant;
+    *(float *)(args.desc + 0x60) = minusOneConstant;
     *(float *)(args.desc + 0x74) = onePointZero;
     *(float *)(args.desc + 0x6C) = onePointZero;
     *(float *)(args.desc + 0x64) = onePointZero;
@@ -1724,7 +1724,7 @@ extern "C" void fn_8029A8A4(void *slots, void *slotIndex) {
 
 /* Resets eight 0x2C-byte slots (float at +0x24, flag byte at +0x28) to their default value and cleared state. */
 extern "C" void resetBoostFireSlots(void *state) {
-    float value = lbl_805645B8;
+    float value = minusOneConstant;
     *(unsigned char *)((char *)state + 0x28) = 0;
     *(float *)((char *)state + 0x24) = value;
     *(float *)((char *)state + 0x50) = value;
@@ -2663,7 +2663,7 @@ extern "C" void spawnTorchFireEffects(void* torchFireMan) {
 }
 #pragma scheduling on
 extern "C" void releaseTextureRef(int);
-extern float lbl_805645B8;
+extern float minusOneConstant;
 extern "C" void fn_8029A890(void*, void*);
 extern "C" void fn_8029BA94(void*, void*);
 extern "C" int fn_8029C024(int*);
@@ -2902,7 +2902,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
     *(void**)arg0 = constructNewArray(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
     f30v = zeroConstantFloat;
-    f31v = lbl_805645B8;
+    f31v = minusOneConstant;
     srcPtr = (int*)(void*)&frame.sp14;
     for (off = 0, i = 0; i < count; i++, off += 0x20) {
         int tSp10;
