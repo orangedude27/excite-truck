@@ -241,7 +241,7 @@ void heapNoopHook(void) {
 }
 
 /* Accumulates elapsed time into the running total and updates the last-sampled timestamp. */
-void Profiler_Update(void) {
+/* Adds the elapsed time since the last sample to the profiler's running total and records the new sample time. */ void Profiler_Update(void) {
     u64 currentTime = KERNEL_GetTimeUs();
     gProfilerTotalUs += currentTime - gProfilerLastSampleUs;
     gProfilerLastSampleUs = currentTime;
