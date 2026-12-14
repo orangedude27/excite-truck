@@ -123,7 +123,7 @@ extern void fn_8017B6A8(void *);
 extern void fn_8018A750(void *, int);
 extern void fn_801B30C0(int, int, int);
 extern void fn_801BE400(int, float *, float);
-extern void fn_801D1810(int, int);
+extern void resetCarEngineSoundState(int, int);
 extern void fn_801E9DD0(void *, float, float);
 extern void resetCameraFollowState(void *, int, int);
 extern void applyWaveAnimationOffsets();
@@ -2421,7 +2421,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((short *)((char *)arg0 + 0x6C)) = *((short *)((char *)arg1 + 0x40));
     fn_801E9DD0((char *)arg0 + 0x6C, ((float *)&matrix)[9], ((float *)&matrix)[11]);
     index = *((int *)((char *)arg0 + 0x1EC));
-    fn_801D1810(gCarStateRecords + (index * 0x9C), index);
+    resetCarEngineSoundState(gCarStateRecords + (index * 0x9C), index);
     fn_801BE400(*((int *)((char *)arg0 + 0x1EC)), (float *)&matrix, *((float *)((char *)arg0 + 0x25CC)));
     fn_801B30C0(*((int *)((char *)arg0 + 0x1EC)), 0, *((int *)((char *)arg1 + 0x3C)));
 

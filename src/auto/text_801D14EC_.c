@@ -194,7 +194,7 @@ void fn_801D1540(Obj801D *p, int idx)
 #pragma dont_inline on
 /* Resets the dynamic state of a car-engine sound object (the Obj801D header
  * at offsets 0x00-0x1C) to zero/zero-float, leaving its curve tables intact. */
-void fn_801D1810(int obj, int idx) {
+void resetCarEngineSoundState(int obj, int idx) {
     float zero = lbl_80562A58;
     *(int *)((char *)obj + 0x10) = 0;
     *(float *)obj = zero;
@@ -412,12 +412,12 @@ void updateActiveCarStates(void) {
 }
 
 /* Initializes each element in the gCarStateRecords object table by calling
- * fn_801D1810 on every entry (0x9C bytes each) up to activeCarCount. */
+ * resetCarEngineSoundState on every entry (0x9C bytes each) up to activeCarCount. */
 void resetAllCarEngineSounds(void) {
     int offset = 0;
     int index = 0;
     while (index < activeCarCount) {
-        fn_801D1810(gCarStateRecords + offset, index);
+        resetCarEngineSoundState(gCarStateRecords + offset, index);
         offset += 0x9c;
         index++;
     }
