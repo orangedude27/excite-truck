@@ -75,12 +75,12 @@ extern const float lbl_80564120;
 /* Clear all 32 entries of the car-setup tweak table (sCarSetupTweakTable, 0x44 bytes per entry) with zeros. */
 void clearCarSetupTweakTable(void) {
     #pragma scheduling invalid_target
-    unsigned char *entry = sCarSetupTweakTable;
+    unsigned char *tableEntry = sCarSetupTweakTable;
     int index = 0;
     do {
-        memset(entry, 0, 0x44);
+        memset(tableEntry, 0, 0x44);
         index++;
-        entry += 0x44;
+        tableEntry += 0x44;
     } while (index < 0x20);
 }
 
