@@ -974,7 +974,7 @@ s32 evtHdlSplat(s32 payload) {
      * 20 paint splats are dropped into the built-in splat emitter
      * gPaintSplatHandle (created by createPaintSplatEffect) at that spot, each one getting its
      * own random jitter from the emitter's spawn box.  Returns the number of
-     * payload bytes the dispatcher steps over.  Proposed name: EvtHdlSplat. */
+     * payload bytes the dispatcher steps over. */
     struct SplatEvent {
         f32 position[3]; /* +0x00 splat start position */
         f32 velocity[3]; /* +0x0C throw direction, jittered per splat */
