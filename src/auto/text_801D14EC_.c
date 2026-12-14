@@ -413,7 +413,7 @@ void fn_801D1B48(void) {
 
 /* Initializes each element in the gCarStateRecords object table by calling
  * fn_801D1810 on every entry (0x9C bytes each) up to activeCarCount. */
-void fn_801D1BA4(void) {
+void resetAllCarEngineSounds(void) {
     int offset = 0;
     int index = 0;
     while (index < activeCarCount) {
