@@ -763,7 +763,7 @@ check:
 
 void updateMistItemFog(void *);
 /* Calls updateMistItemFog for each registered "spar" object handle in mistItemTable (count mistItemCount). */
-void updateAllMistItems(void) {
+/* Update the fog of every registered mist item. */ void updateAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
