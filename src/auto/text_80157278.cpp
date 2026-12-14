@@ -3937,21 +3937,22 @@ out:
     return i;
 }
 #pragma pop
-extern "C" void copyBonusTrackerValue(void *arg0) {
-    /* Query a value from slot v20, then apply it via slot v19 on the same object. */
-    class Object {
+extern "C" void copyBonusTrackerValue(void *trackerAddress) {
+    /* Read a bonus tracker's current value through vtable slot 0x58 and hand it
+     * straight back to the tracker through its setter at slot 0x54. */
+    class BonusTrackerValue {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
         virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual void v16(); virtual void v17(); virtual void v18();
-        virtual void v19(void *value);
-        virtual void *v20();
+        virtual void setValue(void *value);  /* 0x54 */
+        virtual void *getValue();            /* 0x58 */
     };
-    Object *obj = (Object *)arg0;
-    void *value = obj->v20();
-    obj->v19(value);
+    BonusTrackerValue *tracker = (BonusTrackerValue *)trackerAddress;
+    void *value = tracker->getValue();
+    tracker->setValue(value);
 }
 
 #pragma push
