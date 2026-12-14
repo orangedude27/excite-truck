@@ -24,8 +24,8 @@ extern char sTipsCameras[];
 
 #pragma push
 #pragma scheduling 603
-/* Initialize the tips-camera subsystem: register its destructor record, set the
-   default token, and default-construct the eight camera slots. */
+/* Initializes the tips-camera subsystem: registers its static-destructor record,
+   sets the default token, and default-constructs the eight camera slots. */
 void initTipsCameras(void) {
     registerStaticDtor(&sTipsCameraDtorRecord);
     sTipsCameraToken = 0x7F000000;
