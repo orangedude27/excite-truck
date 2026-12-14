@@ -238,7 +238,7 @@ void createSunIntensity(void) {
 
 __declspec(section ".data") extern int fogColorNameStr;
 __declspec(section ".data") extern int fogColorVtable;
-/* Allocates and initializes a fog-color object (vtable fogColorVtable). */
+/* Allocate a 12-byte FogColor object (fogColorNameStr tag) with fogColorVtable and its fields cleared; twin of createShadowColor. */
 void createFogColor(void) {
     void *object = operatorNew(12, &fogColorNameStr);
     if (object != 0) {
