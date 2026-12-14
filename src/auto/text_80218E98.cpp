@@ -5942,7 +5942,7 @@ outer_check:
 }
 #pragma scheduling on
 #pragma pop
-extern "C" void fn_80222120(void *self) {
+extern "C" void requestWidgetUpdate(void *self) {
     /* Marks selection pending, refreshes, and flags redraw when active. */
     *(u8 *)((u8 *)self + 0x248) = 1;
     ((VfObj *)self)->vf17();
