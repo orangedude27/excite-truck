@@ -21,7 +21,7 @@ extern float readFrameTime(void);
 extern void refreshSkidTotals(void);
 extern void resetSkidSystem(void);
 extern void cleanupSkidMarksBuffers(void);
-extern void fn_8028D25C(void);
+extern void releaseSkidHandlerTextures(void);
 extern int prepareSkidSystemData(void);
 extern void initSkidSystemBuffers(void);
 extern void fn_8028DDF0(void *, int);
@@ -46,7 +46,7 @@ void fn_8028CED8(void) {
 /* RealName: SkidSystem_Shutdown (guess). When active, release the skid system's buffers and entries, then mark it inactive. */
 void fn_8028CF18(void) {
 #define SkidSystem_ReleaseBuffers cleanupSkidMarksBuffers
-#define SkidSystem_ReleaseEntries fn_8028D25C
+#define SkidSystem_ReleaseEntries releaseSkidHandlerTextures
     if (sSkidSystemActive != 0) {
         SkidSystem_ReleaseBuffers();
         SkidSystem_ReleaseEntries();
@@ -199,7 +199,7 @@ extern int sSkidHandlerCount;
 extern void releaseTextureRef(int);
 /* Releases the texture handle in each registered 0x1C-byte entry
  * at sSkidHandlers (count sSkidHandlerCount). */
-void fn_8028D25C(void) {
+void releaseSkidHandlerTextures(void) {
     int *entry = (int *)(void *)&sSkidHandlers;
     int index = 0;
     while (index < sSkidHandlerCount) {
