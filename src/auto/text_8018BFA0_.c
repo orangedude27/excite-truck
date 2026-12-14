@@ -300,7 +300,7 @@ void fn_8018C50C(void) {
 void fn_8018C510(void) {
 }
 
-extern float lbl_80332840[16];
+extern float gBodyPartDefs[16];
 extern float lbl_80561F74;
 extern float lbl_80562050;
 extern float lbl_80561F8C;
@@ -389,10 +389,9 @@ static inline void transform_8018(Vec_8018 *dest, const float *m, const Vec_8018
         dest->z = src->z * m[8] + (src->x * m[2] + src->y * m[5]);
     }
 }
-#pragma push
-#pragma processor 750
+#pragma cplusplus on
 #pragma use_lmw_stmw off
-void fn_8018C5A0(char *arg0, char *arg1)
+extern "C" void fn_8018C5A0(char *arg0, char *arg1)
 {
   char *base = lbl_80332758;
   char *p19;
@@ -435,7 +434,8 @@ void fn_8018C5A0(char *arg0, char *arg1)
 
   *((int *) (((char *) arg0) + 0x5F8)) = *(*((int **) (((char *) arg0) + 0x26C)));
   {
-    *((float *) (((char *) arg0) + 0x5F4)) = lbl_80561F7C / (lbl_80561F80 * (*((float *) (((char *) arg1) + 8))));
+    float d = lbl_80561F80 * (*((float *) (((char *) arg1) + 8)));
+    *((float *) (((char *) arg0) + 0x5F4)) = lbl_80561F7C / d;
     if (*((float *) (((char *) arg0) + 0x314)) >= lbl_80561F84)
     {
       *((float *) (((char *) arg0) + 0x5F4)) *= *((float *) (((char *) arg0) + 0x314));
@@ -447,9 +447,13 @@ void fn_8018C5A0(char *arg0, char *arg1)
   }
   if ((*((int *) (((char *) arg0) + 0x1F0))) == 0x50)
   {
-    void *o = *((void **) (((char *) getContestSlotEntry(*((int *) __AXFXGetLfoSinTable_801769CC()))) + 0x20));
-    float (*fp)(void *, void *, float) = *((float (**)(void *, void *, float)) ((*((char **) o)) + 0x28));
-    float t = fp(o, base + 0x680, lbl_80561F88);
+    struct VCall_8018 {
+      virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+      virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+      virtual float f8(void *, float);
+    };
+    VCall_8018 *o = *((VCall_8018 **) (((char *) getContestSlotEntry(*((int *) __AXFXGetLfoSinTable_801769CC()))) + 0x20));
+    float t = o->f8(base + 0x680, lbl_80561F88);
     *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * t;
   }
   *((float *) (((char *) arg0) + 0x5F4)) = (*((float *) (((char *) arg0) + 0x5F4))) * lbl_80561F8C;
@@ -517,8 +521,7 @@ void fn_8018C5A0(char *arg0, char *arg1)
   }
 
 }
-#pragma pop
-#pragma use_lmw_stmw off
+#pragma cplusplus reset
 typedef struct { int x, y; } Pair8018;
 static void matVecS_8018(Vec_8018 *dest, const float *m, const Vec_8018 *v) {
     if (dest == v) {
@@ -609,7 +612,7 @@ void fn_8018CB3C(char *arg0) {
     float scaled4[3];
     float rotated4[3];
     register char *var_r20 = arg0 + 0x152C;
-    register const Entry8018 *var_r19 = (const Entry8018 *)&lbl_80332840;
+    register const Entry8018 *var_r19 = (const Entry8018 *)&gBodyPartDefs;
     register int var_r18 = 0;
     float var_f1_2;
     float var_f1;
@@ -873,7 +876,7 @@ void fn_8018DA5C(char *arg0, char *arg1)
     typedef struct { Mtx33_8018 rot; Vec_8018 pos; } Transform8018;
     float blend = animLerpFraction;
     float one = 1.0f;
-    char *table = (char *) lbl_80332840;
+    char *table = (char *) gBodyPartDefs;
     char *entry = arg0 + 0x152c;
     int i;
     *((int *) (((char *) arg1) + 0xa78)) = 0;
@@ -1977,7 +1980,7 @@ void resetSceneLights(void *sceneState) {
 
     slotsLeft = 0x11;
     zero = lbl_80561F74;
-    lightDef = (char *)&lbl_80332840;
+    lightDef = (char *)&gBodyPartDefs;
     lightSlot = (char *)sceneState + 0x152C;
     rangeScale = lbl_80562050;
     for (; slotsLeft != 0; slotsLeft--) {
@@ -2045,13 +2048,13 @@ extern float lbl_80561FE4;
 #pragma push
 #pragma use_lmw_stmw off
 /* For each of the 17 scene light slots that is active and waiting (status 0 or
- * 2), build a light from the matching 0x40-byte definition in lbl_80332840:
+ * 2), build a light from the matching 0x40-byte definition in gBodyPartDefs:
  * the scaled midpoint of its two position vectors, plus the attached data and
  * pool index, is handed to fn_801BF2A4, then the slot is marked done. */
 /* For each of the 17 scene light slots that is active and waiting (status 0 or 2), builds a light from its 0x40-byte definition: the scaled midpoint of its two position vectors plus the attached data goes to fn_801BF2A4, then the slot is marked done. */ void buildSceneLights(void *sceneState) {
     unsigned char *base = (unsigned char *)sceneState;
     char *lightSlot = (char *)sceneState + 0x152C;
-    char *lightDef = (char *)&lbl_80332840;
+    char *lightDef = (char *)&gBodyPartDefs;
     float scale = lbl_80561FE4;
     int i = 0;
     int one = 1;
