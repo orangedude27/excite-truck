@@ -3653,7 +3653,7 @@ int fn_80165840(void) {
 }
 
 #pragma dont_inline on
-int fn_80165848(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags) {
+int reportChallengeOver(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags) {
     /* Sets status flags and reports handled when isSubTaskChallengeOver indicates active. */
     if (isSubTaskChallengeOver() != 0) {
         *outFlags |= 0x1150;
