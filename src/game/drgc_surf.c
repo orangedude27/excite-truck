@@ -1086,7 +1086,7 @@ void fn_802D5F88(s32 arg0) {
 #pragma pop
 extern void drSetPassAlphaZState(int);
 /* Draw a CPU-lit surface: set transparent draw state, rebuild its vertex format, switch to opaque state, then submit its prebuilt display list. */
-void fn_802D6170(struct SurfDraw *surface) {
+void drDrawSurfCpuLit(struct SurfDraw *surface) {
     drSetPassAlphaZState(0);
     drDrawSurfByLayout(surface);
     drSetPassAlphaZState(1);
@@ -1464,7 +1464,7 @@ void drVertexFormatCacheShutdown(void) {
 void drRenderSurface(void *surface) {
     drApplySurfStateCommand(surface);
     if (gxRenderStateFlags & 8) {
-        fn_802D6170(surface);
+        drDrawSurfCpuLit(surface);
         return;
     }
     drDrawSurfByLayout(surface);
@@ -1486,10 +1486,10 @@ void fn_802D6B78(void *surface) {
     drDrawSurfByLayout(surface);
 }
 
-/* CPU-lighting callback thunk: forwards to fn_802D6170 to rebuild and draw
+/* CPU-lighting callback thunk: forwards to drDrawSurfCpuLit to rebuild and draw
  * this light-map surface's display list. */
 void fn_802D6B7C(void *surface) {
-    fn_802D6170(surface);
+    drDrawSurfCpuLit(surface);
 }
 
 extern void fn_802D65F8(s32, s32);
