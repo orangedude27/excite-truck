@@ -449,7 +449,7 @@ extern "C" void fn_801B86A4(void *object) {
     fn_8027DED8(driverId, tuning, value);
 }
 #pragma cplusplus on
-extern "C" int queryArenaMasterState(int arg0) {
+extern "C" int queryArenaMasterState(int request) {
     /* Sends arg0 to the arena-event master (vtable slot 0xB8 / call1) and returns
        nonzero when its follow-up query (slot 0xE4 / call2) returns 0. */
     struct Dummy_801B8728 {
@@ -510,7 +510,7 @@ extern "C" int queryArenaMasterState(int arg0) {
         virtual void d54();
         virtual int call2();
     };
-    ((Dummy_801B8728 *)gArenaMaster)->call1(arg0);
+    ((Dummy_801B8728 *)gArenaMaster)->call1(request);
     return ((Dummy_801B8728 *)gArenaMaster)->call2() == 0;
 }
 extern "C" void fn_801B8778(void) {
