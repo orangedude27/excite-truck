@@ -60,7 +60,7 @@ extern f32 gSteeringSpan;
 extern f32 lbl_805620A8;
 extern u8 lbl_8055E529;
 extern f32 getFramePlayerSpeed(void *);
-extern s32 fn_801B851C(s32);
+extern s32 forwardObjectToArenaMaster(s32);
 extern s32 fn_8026B7B4(s32);
 extern s32 isPaHintOptionSet(void);
 extern s32 setGameFrameCount(s32);
@@ -842,7 +842,7 @@ extern "C" void fn_80190388(void *arg0)
             }
         } else if (*(int *)((char *)unit + 0x24) == 1) {
             setHybridActiveDriver((int)arg0, *(int *)(self + 8));
-        } else if (fn_801B851C(*(int *)(self + 0x1C)) != 0 &&
+        } else if (forwardObjectToArenaMaster(*(int *)(self + 0x1C)) != 0 &&
                    fn_8026B7B4(*(int *)(self + 0x1C)) != 0) {
             setHybridActiveDriver((int)arg0, *(int *)(self + 8));
         } else {
