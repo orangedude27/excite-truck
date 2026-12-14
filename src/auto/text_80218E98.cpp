@@ -2756,7 +2756,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
 /* If active (fn_80129BC4), inserts the pair (field +0x2C, field +0x2AC) for self
  * into the table via insertSortedPair, stores the result at +0x2A8, and notifies via
  * addWidgetNotifyData with tag 1 and size 4. */
-extern "C" void fn_8021C478(void *self) {
+extern "C" void registerWidgetCellEntry(void *self) {
     void *value;
     if (fn_80129BC4() != 0) {
         value = insertSortedPair(*(s32 *)((u8 *)self + 0x2C),
