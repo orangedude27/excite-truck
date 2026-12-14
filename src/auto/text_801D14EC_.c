@@ -377,15 +377,15 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D1AB4(long self, long shouldDe
     return self;
 }
 
-extern int lbl_8055E918;
+extern int gCarStateRecords;
 extern float lbl_80562A58;
 extern int freeNewArrayBlock(int);
 /* Free the car-element array (allocated with a 0x10-byte header before the pointer) and clear its global. */
 void fn_801D1B0C(void) {
-    if (lbl_8055E918 != 0) {
-        freeNewArrayBlock(lbl_8055E918 - 0x10);
+    if (gCarStateRecords != 0) {
+        freeNewArrayBlock(gCarStateRecords - 0x10);
     }
-    lbl_8055E918 = 0;
+    gCarStateRecords = 0;
 }
 
 /* No-op stub. */
@@ -401,40 +401,40 @@ void fn_801D153C(void);
 int operatorNewArray(int, int *);
 int constructNewArray(int, int, int, int);
 void fn_801D1B48(void) {
-    /* Call fn_801D183C on each 0x9C-byte entry in the table at lbl_8055E918. */
+    /* Call fn_801D183C on each 0x9C-byte entry in the table at gCarStateRecords. */
     int offset = 0;
     int index = 0;
     while (index < activeCarCount) {
-        fn_801D183C(lbl_8055E918 + offset, index);
+        fn_801D183C(gCarStateRecords + offset, index);
         offset += 0x9c;
         index++;
     }
 }
 
-/* Initializes each element in the lbl_8055E918 object table by calling
+/* Initializes each element in the gCarStateRecords object table by calling
  * fn_801D1810 on every entry (0x9C bytes each) up to activeCarCount. */
 void fn_801D1BA4(void) {
     int offset = 0;
     int index = 0;
     while (index < activeCarCount) {
-        fn_801D1810(lbl_8055E918 + offset, index);
+        fn_801D1810(gCarStateRecords + offset, index);
         offset += 0x9c;
         index++;
     }
 }
 
 /* Iterator callback: call fn_801D153C (the per-car carelem initializer) on the
- * 0x9C-byte "carelem" record for car index carIndex in the table at lbl_8055E918.
+ * 0x9C-byte "carelem" record for car index carIndex in the table at gCarStateRecords.
  * unused is the callback's context argument. */
 void fn_801D1C00(void *unused, int carIndex) {
-    ((void (*)(int))fn_801D153C)(lbl_8055E918 + carIndex * 0x9C);
+    ((void (*)(int))fn_801D153C)(gCarStateRecords + carIndex * 0x9C);
 }
 
 /* Allocates and initializes an array of 0x9C-byte car elements using global count (activeCarCount),
- * storing the initialized array pointer in lbl_8055E918. Allocation tag string: "carelem". */
+ * storing the initialized array pointer in gCarStateRecords. Allocation tag string: "carelem". */
 void fn_801D1C10(void) {
 #define gCarElemCount activeCarCount
-#define gCarElemArray lbl_8055E918
+#define gCarElemArray gCarStateRecords
 #define sCarelemTag lbl_8055ABD8
 #define AllocTagged operatorNewArray
 #define InitObjectArray constructNewArray

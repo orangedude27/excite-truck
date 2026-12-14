@@ -104,7 +104,7 @@ extern void fn_801BDA74(int, void *, float);
 extern void fillCarEntry();
 extern void fn_801D1540();
 extern void Abend_Log(const char *, ...);
-extern int lbl_8055E908, lbl_8055E918;
+extern int lbl_8055E908, gCarStateRecords;
 extern float lbl_80561CD0, lbl_80561D54, lbl_80561D58;
 extern char lbl_803325E8[];
 
@@ -2321,7 +2321,7 @@ struct ArenaMaster {
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-extern int lbl_8055E918;
+extern int gCarStateRecords;
 extern f32 lbl_80561CD0;
 int drawMeshWireframe(int, f32 *);
 void **getArenaMaster(void);
@@ -2421,7 +2421,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((short *)((char *)arg0 + 0x6C)) = *((short *)((char *)arg1 + 0x40));
     fn_801E9DD0((char *)arg0 + 0x6C, ((float *)&matrix)[9], ((float *)&matrix)[11]);
     index = *((int *)((char *)arg0 + 0x1EC));
-    fn_801D1810(lbl_8055E918 + (index * 0x9C), index);
+    fn_801D1810(gCarStateRecords + (index * 0x9C), index);
     fn_801BE400(*((int *)((char *)arg0 + 0x1EC)), (float *)&matrix, *((float *)((char *)arg0 + 0x25CC)));
     fn_801B30C0(*((int *)((char *)arg0 + 0x1EC)), 0, *((int *)((char *)arg1 + 0x3C)));
 
@@ -2557,7 +2557,7 @@ extern "C" void applyVehicleTuning(void *arg0, float a1, float a2, float a3, flo
     *(float *)((char *)arg0 + 0xE4) = lbl_80561CD0 / (*(float *)((char *)arg0 + 0xD4) = x);
     fn_801BDA74(*(int *)((char *)arg0 + 0x1EC), (void *)((unsigned int)arg0 + 0x32C), x);
     fillCarEntry((char *)lbl_8055E908 + *(int *)((char *)arg0 + 0x1EC) * 0x34, *(int *)((char *)arg0 + 0x1EC));
-    fn_801D1540((char *)lbl_8055E918 + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
+    fn_801D1540((char *)gCarStateRecords + *(int *)((char *)arg0 + 0x1EC) * 0x9C, *(int *)((char *)arg0 + 0x1EC));
 }
 #pragma cplusplus reset
 /* Empty stub (no operation). */
@@ -3023,21 +3023,21 @@ void fn_8018ADCC(void *car, float value) {
     *(float *)((unsigned char *)car + 0x25EC) = value;
 }
 
-/* Set field +8 of this car's 0x9C-byte record in lbl_8055E918 to value,
+/* Set field +8 of this car's 0x9C-byte record in gCarStateRecords to value,
  * indexing by the car's element index at +0x1EC. */
 void fn_8018ADD4(void *car, int value) {
-    *(int *)((unsigned char *)(lbl_8055E918 + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = value;
+    *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = value;
 }
 
-extern int lbl_8055E918;
+extern int gCarStateRecords;
 void fn_8018ADEC(void *car) {
-    /* Reset field +8 of this car's 0x9C-byte state record in lbl_8055E918 to -10. */
-    *(int *)((unsigned char *)(lbl_8055E918 + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = -10;
+    /* Reset field +8 of this car's 0x9C-byte state record in gCarStateRecords to -10. */
+    *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 8) = -10;
 }
 
 /* Set this object's car-element +8 field to -10, indexing the 0x9C-byte entry set by the object's element index at +0x1EC. */
 void fn_8018AE08(void *object) {
-    *(int *)((unsigned char *)(lbl_8055E918 + *(int *)((unsigned char *)object + 0x1EC) * 0x9C) + 8) = -10;
+    *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)object + 0x1EC) * 0x9C) + 8) = -10;
 }
 
 /* Set the signed-byte state flag at offset 0x260D of the given object. */
@@ -3214,15 +3214,15 @@ int fn_8018AF04(void *arg0) {
 }
 #pragma opt_common_subs reset
 int fn_8018B06C(void *car) {
-    /* Returns field +0x14 of this car's 0x9C-byte state record in lbl_8055E918,
+    /* Returns field +0x14 of this car's 0x9C-byte state record in gCarStateRecords,
        indexed by the car's element index at +0x1EC. */
-    return *(int *)((unsigned char *)(lbl_8055E918 + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x14);
+    return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x14);
 }
 
 int fn_8018B084(void *car) {
-    /* Returns field +0x20 of this car's 0x9C-byte state record in lbl_8055E918,
+    /* Returns field +0x20 of this car's 0x9C-byte state record in gCarStateRecords,
        indexed by the car's element index at +0x1EC. */
-    return *(int *)((unsigned char *)(lbl_8055E918 + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x20);
+    return *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)car + 0x1EC) * 0x9C) + 0x20);
 }
 
 void stampCarPhysicsTime(void *object) {
@@ -3445,7 +3445,7 @@ void fn_8018B0D8(void *arg0, void *arg1, void *arg2, int *arg3, int *arg4, float
 
     b17 = *(signed char *)((char *)arg1 + 0x25);
     idx = *(int *)((char *)arg0 + 0x1EC);
-    tbl = lbl_8055E918;
+    tbl = gCarStateRecords;
     *(int *)(tbl + idx * 0x9C + 0x14) = (int)b17;
     *(int *)(tbl + idx * 0x9C + 8) = (int)b17;
     *(int *)((char *)arg0 + 0x2678) = *(int *)((char *)arg1 + 0x40);
@@ -3564,7 +3564,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   var_r4 = ((unsigned char *) arg1) + 0x26;
   {
     int idx = *((int *) (((char *) arg0) + 0x1EC));
-    int table = lbl_8055E918;
+    int table = gCarStateRecords;
     *((unsigned char *) (((char *) arg1) + 0x25)) = *((int *) ((((((table + (idx * 0x9C)) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) + 0x14));
   }
   loop_scale = lbl_80561F60;
