@@ -30,7 +30,7 @@ extern s32 fn_8014AF58(void *);
 extern void initChildListIterator(void *, void *, s32);
 extern s32 fn_8014AD64(void *);
 extern f32 fn_8014AD6C(void *);
-extern void fn_8014AD74(void *);
+extern void advanceScaledTimer(void *);
 extern s32 isNearlyZero(f32);
 extern int drawEntryText();
 extern u8 *__AXGetStackHead();
@@ -920,7 +920,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
 
     if ((*((s32 *) (r24 + 0x1254))) != 0)
     {
-      fn_8014AD74(r24);
+      advanceScaledTimer(r24);
       if (((*((u8 *) (r24 + 0x1260))) == 0) && (fn_8014AD6C(r24) > lbl_80561658))
       {
         *((u8 *) (r24 + 0x1260)) = 1;
@@ -1041,7 +1041,7 @@ extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
 /* Returns the 32-bit integer field at offset 0x108 of the given object. */
 s32 fn_8014AD64(void *object) { return *(s32 *)((u8 *)object + 0x108); }
 
-/* Getter: return the float timer at +0x8 of the object (advanced by fn_8014AD74). */
+/* Getter: return the float timer at +0x8 of the object (advanced by advanceScaledTimer). */
 f32 fn_8014AD6C(void *object) {
     return *(f32 *)((u8 *)object + 8);
 }
@@ -1053,7 +1053,7 @@ extern f32 sTimerStep;
 extern void fn_8001DFF0(void);
 extern u32 updateTargetScorePanel(s32, void *, void *, s32);
 extern unsigned long lbl_80559E94;
-void fn_8014AD74(void *obj) {
+void advanceScaledTimer(void *obj) {
     /* Advance the float timer at +0x8 by a fixed rate, scaled by the frame step
      * when getGameFlowState() reports state 2. */
     f32 step;
