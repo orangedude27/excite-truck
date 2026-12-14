@@ -2899,15 +2899,15 @@ extern s32 sTitleAttrKey;
 extern s32 sNoAttrDefault;
 extern u8 gTutorialSkipSound;
 /* Handle special key/button inputs (0x58, 0x1B) when a timer/value at +0x8C is above threshold; sets flags and returns nonzero on handled input. */
-s32 handleTutorialLevelInput(void *arg0, s32 arg1) {
-    if (*(float *)((char *)arg0 + 0x8C) > sFadeHalf) {
-        if (arg1 == 0x58) {
-            if (*(u8 *)((char *)arg0 + 0x90) != 0)
+/* Handle tutorial-level confirm/skip input once the level has faded in past half (sFadeHalf): button 0x58 marks the level confirmed (+0x90) and button 0x1B suppresses the completion dash sound; returns 1 when the input was handled. */ s32 handleTutorialLevelInput(void *level, s32 button) {
+    if (*(float *)((char *)level + 0x8C) > sFadeHalf) {
+        if (button == 0x58) {
+            if (*(u8 *)((char *)level + 0x90) != 0)
                 gTutorialSkipSound = 1;
-            *(u8 *)((char *)arg0 + 0x90) = 1;
+            *(u8 *)((char *)level + 0x90) = 1;
             return 1;
         }
-        if ((u32)arg1 == 0x1B)
+        if ((u32)button == 0x1B)
             return (gTutorialSkipSound = 1, 1);
     }
     return 0;
