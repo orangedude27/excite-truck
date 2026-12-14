@@ -5,7 +5,7 @@
 
 extern int sParameterDtorRecord;
 extern int sParameterBlock[];
-extern int lbl_8055F188;
+extern int sParameterFlags;
 extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -22,7 +22,7 @@ void initParameterDefaults(void) {
     sParameterBlock[2] = 0;
     sParameterBlock[3] = 0;
     sParameterBlock[4] = 0;
-    lbl_8055F188 = 0x7F000000;
+    sParameterFlags = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
