@@ -1816,9 +1816,8 @@ void *fn_801916AC(void *obj, int doDestroy) {
     return obj;
 }
 
-#pragma push
-#pragma processor 750
 #pragma cplusplus on
+#pragma scheduling off
 extern "C" void fn_801916F4(void *arg0) {
     struct Obj {
         virtual void f0();
@@ -1842,7 +1841,7 @@ extern "C" void fn_801916F4(void *arg0) {
         *(f32 *)((u8 *)arg0 + 0x40) = value;
     }
 }
-#pragma pop
+#pragma cplusplus off
 extern char *strcpy(char *, const char *);
 extern unsigned char gCarRecordTable[];
 /* Global table of 0xA0-byte car records this function fills from a car. */
