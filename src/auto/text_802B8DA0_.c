@@ -92,7 +92,7 @@ extern void fn_802B9CF4(void *);
 extern void *destroyRecordManagerRecord(void *, s32);
 extern void *gTreeShadowListPool;
 extern char sRenderEntryList[];
-extern int lbl_8055FA6C, lbl_8055FA70;
+extern int gRenderedTriangleCount, lbl_8055FA70;
 extern void *lbl_8055FA74;
 int RegisterTextureByName(int, int);
 void fn_802B9FC0(void *);
@@ -817,7 +817,7 @@ void fn_802B9B68(void)
   int offset;
   int i;
   int index;
-  fn_802B8AE0(base + 0xC, &lbl_8055FA6C);
+  fn_802B8AE0(base + 0xC, &gRenderedTriangleCount);
   fn_802B8AE0(base + 0x18, &lbl_8055FA70);
   memset(sRenderEntryCache, 0, 0x10);
   manager = (0, operatorNew(0x14, base + 0x24));
@@ -1719,13 +1719,13 @@ void setPooledObjectFlag(void* object, s8 value) {
 #pragma push
 #pragma scheduling invalid_target
 void fn_802BAFA0(void) {
-    /* Reset global counters (lbl_8055FA6C/lbl_8055FA70) and walk each entry in
+    /* Reset global counters (gRenderedTriangleCount/lbl_8055FA70) and walk each entry in
        the table at sRenderEntryList ([0] = pointer to entries, [1] = count): for
        each entry chase the linked list at (*entry)+0xC via next at +0x10 to its
        end. Finally clear the field at lbl_8055FA74+8. */
     void **entries = *(void ** volatile *)sRenderEntryList;
     int count = *(volatile int *)(sRenderEntryList + 4);
-    lbl_8055FA6C = 0;
+    gRenderedTriangleCount = 0;
     lbl_8055FA70 = 0;
     while (count > 0) {
         void *p = *(void **)((char *)*entries + 12);
@@ -1841,7 +1841,7 @@ unsigned int fn_802BB0FC(int a, int b)
                 {
                   items = batch->items;
                   drawCpuLightIndexedMode0(a, b, items[j], (*items[j]) + 1);
-                  i_arm = (v = (*items[j]) - 1) & (~(v >> 31)); lbl_8055FA6C += i_arm;
+                  i_arm = (v = (*items[j]) - 1) & (~(v >> 31)); gRenderedTriangleCount += i_arm;
                 }
 
                 batch = batch->next;
@@ -1881,7 +1881,7 @@ unsigned int fn_802BB0FC(int a, int b)
               {
                 items = batch->items;
                 drawCpuLightIndexedMode1(a, b, items[j], (*items[j]) + 1);
-                lbl_8055FA6C += (0, (v = (*items[j]) - 1) & (~(v >> 31)));
+                gRenderedTriangleCount += (0, (v = (*items[j]) - 1) & (~(v >> 31)));
               }
 
               batch = batch->next;
@@ -1946,7 +1946,7 @@ void fn_802BB3B8(int a, int b) {
                                 items = batch->items;
                                 drawCpuLightIndexedMode0(a,b,items[j],*items[j]+1);
                                 v = *items[j] - 1;
-                                lbl_8055FA6C += v & ~(v >> 31);
+                                gRenderedTriangleCount += v & ~(v >> 31);
                             }
                             batch = batch->next;
                         } while (batch);
@@ -1972,7 +1972,7 @@ void fn_802BB3B8(int a, int b) {
                             items = batch->items;
                             drawCpuLightIndexedMode1(a,b,items[j],*items[j]+1);
                             v = *items[j] - 1;
-                            lbl_8055FA6C += v & ~(v >> 31);
+                            gRenderedTriangleCount += v & ~(v >> 31);
                         }
                         batch = batch->next;
                     } while (batch);
