@@ -225,7 +225,7 @@ void fn_801F1F38(void) {
     }
 }
 
-/* Allocate and initialize a 12-byte object with vtable sunIntensityVtable. */
+/* Allocate and initialize a 12-byte SunIntensity object with vtable sunIntensityVtable. */
 void createSunIntensity(void) {
     void *obj = operatorNew(0xC, &sunIntensityNameStr);
     if (obj != 0) {
