@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int fn_8029EFF0(int);
+extern int isResourceHandleValid(int);
 extern int releaseTextureRef(int);
 extern int RegisterTextureByName(const char *, int);
 extern int Abend_Log(const char *, ...);
@@ -12,7 +12,7 @@ extern char lbl_803497E8[];
 void loadLineTexture(void) {
     /* Load the line-effect texture handle; log an error if the handle is invalid. */
     lbl_8055CAE0 = RegisterTextureByName(lbl_803497D8, 0);
-    if (fn_8029EFF0(lbl_8055CAE0) == 0) {
+    if (isResourceHandleValid(lbl_8055CAE0) == 0) {
         Abend_Log(lbl_803497E8);
     }
 }
@@ -20,12 +20,12 @@ void loadLineTexture(void) {
 
 void releaseLineTexture(void) {
     /* Release the line-effect texture, if its handle is still valid. */
-    if (fn_8029EFF0(lbl_8055CAE0) != 0) {
+    if (isResourceHandleValid(lbl_8055CAE0) != 0) {
         releaseTextureRef(lbl_8055CAE0);
     }
 }
 
-int fn_8029EFF0(int handle) {
+int isResourceHandleValid(int handle) {
     /* Return 0 for the invalid resource-handle sentinels -1/-2, 1 otherwise. */
     if (handle == -1)
         goto invalid;
