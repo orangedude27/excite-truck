@@ -212,14 +212,14 @@ extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Contain
 /* Returns the AI driving parameters that apply at longitudinal track position `lon`: those of
    the first AIException entry whose [onLon, offLon] section covers it, or, when no entry does,
    the defaults held in the config itself. */
-AiParams *getAiParamsAtPosition(AiExceptionConfig *config, f32 lon) {
-    AiException *node = config->list;
-    s32 found;
-    while (node != 0) {
-        found = 0;
-        if (lon >= node->onLon && lon <= node->offLon) found = 1;
-        if (found) return &node->params;
-        node = node->next;
+/* Returns the AiParams whose exception section covers track position lon, or the config's defaults. */ AiParams *getAiParamsAtPosition(AiExceptionConfig *config, f32 lon) {
+    AiException *entry = config->list;
+    s32 covers;
+    while (entry != 0) {
+        covers = 0;
+        if (lon >= entry->onLon && lon <= entry->offLon) covers = 1;
+        if (covers) return &entry->params;
+        entry = entry->next;
     }
     return &config->params;
 }
