@@ -9,7 +9,7 @@ extern int sTuneDashDefaultValue;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Static initializer: set up this module's state object, clear its 5-word control block, and store the default value (0x7F000000). */
-void fn_80204A54(void) {
+void initTuneDashStaticState(void) {
 #define stateObject sTuneDashStaticObject
 #define controlBlock sTuneDashControlBlock
 #define defaultValue sTuneDashDefaultValue
@@ -32,4 +32,4 @@ void fn_80204A54(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 #include <types.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED36C = fn_80204A54;
+DECL_SECTION(".ctors") funcptr_t D_802ED36C = initTuneDashStaticState;
