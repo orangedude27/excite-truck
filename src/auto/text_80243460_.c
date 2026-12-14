@@ -333,18 +333,12 @@ extern s32 releaseImageArt(char *);
  * Drops the '_' marker left on the text the player typed and gives back the
  * image handle and the gText font block the widget loaded, clearing both. */
 void menuListReleaseResources(void *arg0) {
-#define MenuList_TrimTrailingMarker trimTrailingPlaceholder
-#define Image_ReleaseHandle releaseImageArt
-#define GTex_ReleaseFont releaseFontBlock
     MenuListObject *menuList = (MenuListObject *)arg0;
-    MenuList_TrimTrailingMarker(menuList->text);
-    Image_ReleaseHandle(menuList->image);
+    trimTrailingPlaceholder(menuList->text);
+    releaseImageArt(menuList->image);
     menuList->image = 0;
-    GTex_ReleaseFont(menuList->font);
+    releaseFontBlock(menuList->font);
     menuList->font = 0;
-#undef MenuList_TrimTrailingMarker
-#undef Image_ReleaseHandle
-#undef GTex_ReleaseFont
 }
 
 extern s32 fn_80128668(void);
