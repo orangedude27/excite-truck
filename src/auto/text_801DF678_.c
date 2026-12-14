@@ -152,7 +152,7 @@ extern "C" float getGameTimeSeconds(void);
 extern "C" float fn_801429D0(float, float);
 extern "C" int fn_80144C68(unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" void lerpPackedColor(int, int, float);
-extern "C" void fn_801DFEB8(void *, int, int, int);
+extern "C" void drawArtPanelThroughObject(void *, int, int, int);
 extern "C" void fn_801DFE50(void *, int, int);
 extern "C" void fn_801DFE44(int, int);
 extern "C" int fn_801DFF08(int);
@@ -239,8 +239,8 @@ extern "C" int fn_801DF93C(int arg0)
     c1 = fn_80144C68(0xFF, 0x1E, 0x64, 0xF0);
     c2 = fn_80144C68(0xFF, 0xF0, 0x32, 0);
     lerpPackedColor(c1, c2, opacity);
-    fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xAC), -1, *((int *) (mgr + 0xF0)));
-    fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xB8), -1, *((int *) (mgr + 0xF0)));
+    drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xAC), -1, *((int *) (mgr + 0xF0)));
+    drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xB8), -1, *((int *) (mgr + 0xF0)));
     obj1 = (*((Pane **) (mgr + 0xE4)))->get(base + 0xC4);
     obj2 = (*((Pane **) (mgr + 0xE4)))->get(base + 0xD4);
     if ((obj1 != 0) && (obj2 != 0))
@@ -275,8 +275,8 @@ extern "C" int fn_801DF93C(int arg0)
         v = fn_8014C8B4(lbl_80562C30, lbl_80562C20, lbl_80562C20, lbl_80562C1C, rem);
       }
       c3 = fn_80144C68((unsigned char) ((int) (lbl_80562C28 * v)), 0xFF, 0xFF, 0xFF);
-      fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xF0), c3, *((int *) (mgr + 0xEC)));
-      fn_801DFEB8(*((void **) (mgr + 0xE4)), (int) (base + 0xFC), c3, *((int *) (mgr + 0xEC)));
+      drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xF0), c3, *((int *) (mgr + 0xEC)));
+      drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xFC), c3, *((int *) (mgr + 0xEC)));
       if ((rem > lbl_80562C34) && (rem < lbl_80562C38))
       {
         fn_801DFE50(*((void **) (mgr + 0xE4)), (int) (base + 0x10C), *((int *) (mgr + 0xEC)));
@@ -344,7 +344,7 @@ float fn_801DFE94(double x, double y) {
 
 typedef void (*Fn)(void *);
 #pragma cplusplus on
-extern "C" void fn_801DFEB8(void *arg0, int arg1, int arg2, int arg3) {
+extern "C" void drawArtPanelThroughObject(void *arg0, int arg1, int arg2, int arg3) {
     /* Forward helper: fetch an object from arg0's vtable (slot 2) and pass it with (arg2, arg3) to drawArtPanel. arg1 is unused. */
     struct VTableSlot2 {
         virtual void d0();
