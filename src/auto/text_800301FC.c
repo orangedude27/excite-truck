@@ -16,7 +16,7 @@ extern void usr_puts_serial(void);
 extern void fn_800331A0(void);
 extern void __AXSPBInit(void);
 extern void TRKGetInput(void);
-extern void fn_800320E8(s32);
+extern void AXOutInit(s32);
 extern void fn_80031C68(void);
 extern void AXOutQuit(void);
 extern void CircleBufferWriteBytes(void);
@@ -288,7 +288,7 @@ void TRKMessageSend(void) {
  * each AX subsystem in order: allocator, voice pool (VPB), SPB, aux, CL and
  * output/DMA (TRKAppendBuffer_ui32=__AXAllocInit, fn_800331A0=__AXVPBInit,
  * TRKGetInput=__AXAuxInit, CircleBufferWriteBytes=__AXClInit,
- * fn_800320E8=__AXOutInit). */
+ * AXOutInit=__AXOutInit). */
 #define __AXVersion_4200 lbl_80558DD8
     OSRegisterVersion(__AXVersion_4200);
     TRKAppendBuffer_ui32();
@@ -296,7 +296,7 @@ void TRKMessageSend(void) {
     __AXSPBInit();
     TRKGetInput();
     CircleBufferWriteBytes();
-    fn_800320E8(0);
+    AXOutInit(0);
 #undef __AXVersion_4200
 }
 
@@ -936,7 +936,7 @@ enum {
  * II), the four sound ring lists and the AI DMA buffer that is about to be
  * filled.  lbl_8055D73C keeps a running total of the items written, which
  * fn_80031248 hands back, and the buffer is flushed to memory at the end.
- * Called by AXOutNewFrame and by the audio start-up fn_800320E8. */
+ * Called by AXOutNewFrame and by the audio start-up AXOutInit. */
 void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
 #define ccWritePtr  lbl_8055D744 /* write position in the current CC buffer */
 #define ccMessageId lbl_8055D73C /* running total of the items written */
@@ -1546,7 +1546,7 @@ void fn_80032004(void) {
 extern u32 fn_8003010C(u32);
 extern void AIStartDMA(void);
 extern s32 lbl_8055D768;
-void fn_800320E8(s32 arg0) {
+void AXOutInit(s32 arg0) {
     u32 i;
     void *buffers[4];
     u32 *p1;
