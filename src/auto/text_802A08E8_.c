@@ -128,11 +128,6 @@ typedef struct {
     short indices[0x20];
     Fn802A0B54Vertex vertices[6];
 } Fn802A0B54Work;
-#pragma push
-#pragma processor 750
-#pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-#pragma ppc_psq_save off
 void drawChainLinkFence(void) {
     typedef struct {
         f32 x, y, z;
@@ -206,4 +201,3 @@ void drawChainLinkFence(void) {
     } while (outer < 0x40);
     fn_802C8D74();
 }
-#pragma pop
