@@ -9,7 +9,7 @@ extern const float lbl_80562A48;
 extern void fn_801819A0(void *, void *, void *, float, float, float);
 
 #pragma scheduling invalid_target
-void fn_801D1184(void) {
+void createCarelmgr(void) {
     /* Allocate a 4-byte "carelmgr" object and install its vtable on success. */
     extern void *operatorNew(int, const char *);
     extern void constructAudioListener(void);
