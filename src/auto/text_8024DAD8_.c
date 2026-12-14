@@ -83,7 +83,7 @@ extern void updateMenuEntrySelection(s32 arg0);
 extern s32 fn_8024EB94(void *object);
 extern s32 fn_8024EB9C(void *obj, s32 index);
 extern void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2);
-extern s32 fn_8024EBE4(s32 self);
+extern s32 getSelectedTruckIndex(s32 self);
 extern s32 checkMenuActionAllowed(void);
 extern s32 updateEntryInfo(void);
 extern void *constructChassisList(s32 count);
@@ -257,7 +257,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             *(void **)(sub + 0xd8) = m.work;
             *(void ***)(sub + 0xd4) = list;
             *(s32 *)(sub + 0xdc) = arg1;
-            fn_8024EBAC(sub, fn_8024EBE4((s32)sub), 1);
+            fn_8024EBAC(sub, getSelectedTruckIndex((s32)sub), 1);
             fn_8024EB9C(sub, 0);
             for (i = 0, off = 0; i < fn_8024EB94(sub); i++, off += 4) {
                 e = (u8 *)fn_8024EB9C(sub, i);
@@ -524,7 +524,7 @@ void fn_8024EBAC(void *arg0, s32 arg1, s32 arg2) {
         *(f32 *)((char *)arg0 + 0x28) = (f32)arg1;
     }
 }
-s32 fn_8024EBE4(s32 self) {
+s32 getSelectedTruckIndex(s32 self) {
     /* Look up a paired entry for this object and return one of its two values based on a global mode flag. */
     s32 value = findRecordByName(self + 0x60, 0);
     if (lbl_80498C48[4] != 0) {
