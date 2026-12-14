@@ -83,7 +83,7 @@ extern void strncpy(unsigned char *, const unsigned char *, int);
 }
 
 #pragma dont_inline on
-s32 popSingleMovie(void) {
+/* Close and free the head movie of the single-movie list; return 1, or 0 if the list is empty. */ s32 popSingleMovie(void) {
     /* Retire the movie at the head of the single-movie list: close the movie it
      * opened, free the node and let the entry behind it take its place. 0 when the
      * list is empty; playUiSingleMovie pops one and then queues the "uisingle" movie. */
