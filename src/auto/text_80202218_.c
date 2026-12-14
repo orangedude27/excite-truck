@@ -125,10 +125,10 @@ test:
 #pragma push
 #pragma dont_inline on
 // Computes a wrapped index offset from a center by step and range, or -1 if out of bounds.
-int computeWrappedModPoolSlotIndex(int arg0, int arg1, int arg2, int arg3) {
-    if (arg3 >= gModpoolEntryCount) return -1;
-    if (arg3 >= (arg1 * 2) + 1) return -1;
-    return ((arg2 * (arg3 - arg1)) + ((gModpoolEntryCount * 0x64) + arg0)) % gModpoolEntryCount;
+/* Wrapped slot index at stride*(step - radius) around centerIndex, or -1 when step is out of range. */ int computeWrappedModPoolSlotIndex(int centerIndex, int radius, int stride, int step) {
+    if (step >= gModpoolEntryCount) return -1;
+    if (step >= (radius * 2) + 1) return -1;
+    return ((stride * (step - radius)) + ((gModpoolEntryCount * 0x64) + centerIndex)) % gModpoolEntryCount;
 }
 
 #pragma pop
