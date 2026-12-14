@@ -49,8 +49,8 @@ void refreshCameraProjection(s32 playerIndex, f32 fov) {
 }
 void refreshCameraProjectionForPlayer(s32 playerIndex, f32 fov) {
     #pragma scheduling invalid_target
-    /* Refresh the projection/view parameters from the player's stored near/far
-     * planes (config +0x4C/+0x50) and the supplied FOV value. */
+    /* Refresh the camera projection from the player's stored near/far planes
+     * (config +0x4C/+0x50) and the supplied FOV. */
     f32 nearPlane = getPlayerNearPlane();
     f32 farPlane = getPlayerFarPlane(playerIndex);
     setCameraProjection(nearPlane, farPlane, fov);
