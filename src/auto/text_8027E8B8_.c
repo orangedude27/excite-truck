@@ -11,23 +11,20 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+/* Static constructor: registers the destructor record sGlobalStateDtorRecord, resets the
+ * lbl_804B2FC0 state block to {0, 0x7B, 0, 0, 0} and sets lbl_8055F668 to 0x7F000000. */
 void ctorInitGlobalStateBlock(void) {
-    /* Initialize a small global state block and its associated flag word. */
-#define stateBlock lbl_804B2FC0
-#define stateWord  lbl_8055F668
-    s32 v;
-    s32 *p;
+    s32 stateValue;
+    s32 *unusedBase;
     fn_8000D838(&sGlobalStateDtorRecord);
-    p = stateBlock + 1;
-    stateBlock[0] = 0;
-    v = 0x7B;
-    stateBlock[1] = v;
-    stateBlock[2] = 0;
-    stateBlock[3] = 0;
-    stateBlock[4] = 0;
-    stateWord = 0x7F000000;
-#undef stateBlock
-#undef stateWord
+    unusedBase = lbl_804B2FC0 + 1;
+    lbl_804B2FC0[0] = 0;
+    stateValue = 0x7B;
+    lbl_804B2FC0[1] = stateValue;
+    lbl_804B2FC0[2] = 0;
+    lbl_804B2FC0[3] = 0;
+    lbl_804B2FC0[4] = 0;
+    lbl_8055F668 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
