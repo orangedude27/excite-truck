@@ -10,7 +10,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8022A594(void) {
+void initStateBlock(void) {
     /* Initialize global UI/state block: reset slots, set default value 0x7B, set color 0x7F000000. */
     s32 value;
     s32 *state;
@@ -28,4 +28,4 @@ void fn_8022A594(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED3B8 = fn_8022A594;
+DECL_SECTION(".ctors") funcptr_t D_802ED3B8 = initStateBlock;
