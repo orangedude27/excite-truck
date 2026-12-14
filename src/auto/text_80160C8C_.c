@@ -3653,10 +3653,10 @@ int fn_80165840(void) {
 }
 
 #pragma dont_inline on
-int reportChallengeOver(int arg0, int arg1, int arg2, int arg3, int arg4, int *outFlags) {
+/* If the active challenge sub-task reports its challenge over, ORs flags 0x1150 into statusFlags and returns handled (1); else 0. */ int reportChallengeOver(int unused0, int unused1, int unused2, int unused3, int unused4, int *statusFlags) {
     /* Sets status flags and reports handled when isSubTaskChallengeOver indicates active. */
     if (isSubTaskChallengeOver() != 0) {
-        *outFlags |= 0x1150;
+        *statusFlags |= 0x1150;
         return 1;
     }
     return 0;
