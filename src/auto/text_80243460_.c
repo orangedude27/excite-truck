@@ -132,13 +132,12 @@ s32 getMenuTableEntryOffset(s32 entryIndex, s32 group) {
 }
 #pragma unroll reset
 
-/* MenuTable_IsEntryIndexValid: whether entryIndex names an entry of the menu
- * table's group -- 0 through the group's entry count inclusive, so the index
- * one past the group's last entry passes as well. */
+/* Whether entryIndex names an entry of the menu table's group -- 0 through
+ * the group's entry count inclusive, so one past the last entry passes too. */
 s32 isMenuTableEntryIndexValid(s32 entryIndex, s32 group) {
-    s32 result = 0;
-    if (entryIndex >= 0 && entryIndex <= getMenuTableEntryCount(group)) result = 1;
-    return result;
+    s32 valid = 0;
+    if (entryIndex >= 0 && entryIndex <= getMenuTableEntryCount(group)) valid = 1;
+    return valid;
 }
 
 /* Menu cursor hold: the group/entry the cursor rested on when it last moved,
