@@ -806,16 +806,18 @@ void fn_802543FC(void *arg0)
 
 /* Copies a 3-word value (e.g. a position) stored at offset 0x24 of the named MRJT archive entry (lbl_8055C178/180/188 "front_r"/"front_l"/"rear_c"). */
 void getMRJTItemPosition(void *outValue, s32 archiveCtx, const char *entryName) {
-    struct Result {
-        s32 x;
-        s32 y;
-        s32 z;
+    /* Copy the 3-float position stored at +0x24 of the named MRJT archive item's
+     * value (e.g. "front_r", "front_l", "rear_c") into outValue. */
+    struct Vec3 {
+        float x;
+        float y;
+        float z;
     };
     void *entry = 0;
-    struct Result *result;
+    struct Vec3 *position;
     findMRJTItemValue(archiveCtx, entryName, &entry);
-    result = (struct Result *)((u8 *)entry + 0x24);
-    *(struct Result *)outValue = *result;
+    position = (struct Vec3 *)((u8 *)entry + 0x24);
+    *(struct Vec3 *)outValue = *position;
 }
 
 #pragma dont_inline on
