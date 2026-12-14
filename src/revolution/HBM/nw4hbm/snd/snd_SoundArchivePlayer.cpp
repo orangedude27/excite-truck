@@ -810,6 +810,8 @@ bool SoundArchivePlayer::LoadGroup(const char* label, SoundMemoryAllocatable* al
     return LoadGroup(id, allocatable, loadBlockSize);
 }
 
+/* Invalidate cached stream data in [start, end]: NULL out any group address
+ * that falls inside the range so the next read refetches it. */
 void SoundArchivePlayer::InvalidateData(const void* start, const void* end) {
     if (mGroupTable == NULL) {
         return;
