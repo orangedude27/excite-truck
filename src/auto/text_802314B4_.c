@@ -4,7 +4,7 @@
 extern int fn_8000D838(int *);
 extern int gStateDtorRecord2;
 extern int gStateFlag2;
-extern int lbl_80497EF0[];
+extern int gStateWords2[];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
@@ -12,12 +12,12 @@ void initStaticStateBlock2(void) {
     int initialValue;
     fn_8000D838(&gStateDtorRecord2);
     *(volatile int *)&gStateFlag2 = 0x7F000000;
-    ((volatile int *)lbl_80497EF0)[0] = 0;
+    ((volatile int *)gStateWords2)[0] = 0;
     initialValue = 0x7B;
-    ((volatile int *)lbl_80497EF0)[1] = initialValue;
-    ((volatile int *)lbl_80497EF0)[2] = 0;
-    ((volatile int *)lbl_80497EF0)[3] = 0;
-    ((volatile int *)lbl_80497EF0)[4] = 0;
+    ((volatile int *)gStateWords2)[1] = initialValue;
+    ((volatile int *)gStateWords2)[2] = 0;
+    ((volatile int *)gStateWords2)[3] = 0;
+    ((volatile int *)gStateWords2)[4] = 0;
 }
 #pragma opt_propagation reset
 #pragma scheduling on
