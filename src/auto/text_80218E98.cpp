@@ -8143,7 +8143,7 @@ extern "C" f32 lbl_80563554;
 extern "C" f32 lbl_80563558;
 extern "C" f32 lbl_8056355C;
 extern "C" f64 lbl_80563520;
-extern "C" int fn_8022DC68(void *, int);
+extern "C" int peekSelectorElementAt(void *, int);
 extern "C" void drawText(u8 *, s32, s32, s32, f32, f32, f32);
 extern "C" void updateScrollListTween(void *);
 #pragma push
@@ -8333,13 +8333,13 @@ extern "C" void fn_80225B6C(void *arg0)
             packed |= shade << 16;
             packed |= shade;
             packed |= (s32)(k255 * b) << 24;
-            drawText((u8 *)fn_8022DC68(list->rowTable, row), (s32)list->fontRes, packed, 0xC,
+            drawText((u8 *)peekSelectorElementAt(list->rowTable, row), (s32)list->fontRes, packed, 0xC,
                         k15 + list->x, v - k15, zero);
             s32 packed2 = color << 24;
             packed2 |= color << 16;
             packed2 |= color;
             packed2 |= (s32)(k255 * b) << 24;
-            drawText((u8 *)fn_8022DC68(list->rowTable, row), (s32)list->fontRes, packed2, 0xC,
+            drawText((u8 *)peekSelectorElementAt(list->rowTable, row), (s32)list->fontRes, packed2, 0xC,
                         list->x, v, zero);
         }
     }
