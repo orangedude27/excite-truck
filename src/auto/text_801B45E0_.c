@@ -78,7 +78,7 @@ extern char lbl_80335E48[];
 extern int gFrameCount;
 extern char *lbl_8055E6DC;
 /* Replay playback, the globals the per-frame driver updateReplayAudio works on: the
- * packet queue being played (created by fn_801B52CC, dropped by resetReplayState),
+ * packet queue being played (created by initReplayRecording, dropped by resetReplayState),
  * the rate index its command handlers are given (3 by default), the recorded
  * data of the replay frame whose commands were parsed last, and the tick the
  * audio is currently built for. */
@@ -600,7 +600,7 @@ void resetReplayState(void) {
 #pragma push
 #pragma scheduling invalid_target
 /* Initialize replay recording: logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/constructReplayStateMachine, and stores it in gReplayPacketQueue (lbl_8055E6D8). */
-void fn_801B52CC(void) {
+void initReplayRecording(void) {
     int replayQueue;
 
     Abend_Log((int *)&lbl_80335E10);

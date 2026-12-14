@@ -1075,7 +1075,7 @@ extern void initDeitySlots(void);
 extern void fn_801B2320(void);
 extern void initCollisionSoundManager(void);
 extern void resetReplayState(void);
-extern void fn_801B52CC(void);
+extern void initReplayRecording(void);
 extern void registerReplayEventHandler(int, void *);
 extern void initPhobPools(void);
 extern void fn_801B8318(void);
@@ -1225,7 +1225,7 @@ void fn_80178DD4(int arg0)
   while (var_r27_2 < 3);
   PumpSystemTasks();
   MemStreamPtr_destroy((void *) var_r26_2);
-  fn_801B52CC();
+  initReplayRecording();
   initCollisionSystem();
   PumpSystemTasks();
   initExtImpTabPool(0x200);
