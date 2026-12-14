@@ -825,7 +825,7 @@ void optionsRecordCallback(long stage, long unused) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma scheduling on
-extern const char lbl_8032BAE8[];
+extern const char sOptIdentClearedMsg[];
 extern const char strRemovingNonExistentCallback[];
 extern const char strCallbackMismatch[];
 extern const char strTooManyCallbacks[];
@@ -836,7 +836,7 @@ extern void *memmove(void *, const void *, unsigned int);
 void identClearedCallback(int optionValue, int event) {
     switch (event) {
     case 0:
-        Abend_Log(lbl_8032BAE8, optionValue);
+        Abend_Log(sOptIdentClearedMsg, optionValue);
         removeOptionEntry(optionValue + 0xC);
         break;
     default:
