@@ -394,7 +394,7 @@ void fn_8023BF4C(void *args) {
  * run the next race with; 0 players or more than 4 of them (in absolute value,
  * a negative count being the "one index per player" form) is reported -- and
  * stays set all the same. */
-void debugSetPlayerCount(const char *countText) {
+/* Debug console command: parse and set the player count. */ void debugSetPlayerCount(const char *countText) {
     s32 playerCount = atoi(countText);
     player_count = playerCount;
     if (playerCount == 0 || (((playerCount >> 31) ^ playerCount) - (playerCount >> 31)) > 4) {
