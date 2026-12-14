@@ -551,7 +551,7 @@ void *fn_8017B0B0(void *);
  * 0x29C bytes under the tag "MutablePhob", runs the Phob constructor over the
  * storage and installs the MutablePhob vtable. Returns the new object, or 0 if
  * the allocation failed. */
-void *fn_801782C8(void) {
+void *createMutablePhob(void) {
     struct MutablePhob {
         void *vtable;
     };
