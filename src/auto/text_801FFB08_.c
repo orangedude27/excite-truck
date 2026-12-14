@@ -23,7 +23,7 @@ extern int findMRBNGroup(void);
 extern void getNodeWorldTranslation(float *, int);
 extern char lbl_8055B3E0, lbl_8055B3E8, lbl_8055B3F0, lbl_8055B3F8, lbl_8055B400;
 extern float lbl_80563050, lbl_80563054;
-extern void fn_801E33E4(float *, int);
+extern void computeNodeWorldTransform(float *, int);
 extern void fn_801E5998(void *, void *, void *);
 extern int createParticleSim();
 extern void fn_801C1CBC();
@@ -175,7 +175,7 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
     ((int *) o)[37 + i] = ((int *) o)[13 + i];
   }
 
-  fn_801E33E4(o + 25, ((int *) o)[7]);
+  computeNodeWorldTransform(o + 25, ((int *) o)[7]);
   bufA[0].v[0] = vA[0]; bufA[0].v[1] = vA[1]; bufA[0].v[2] = vA[2];
   bufA[1].v[0] = vC[0]; bufA[1].v[1] = vC[1]; bufA[1].v[2] = (0, vC[2]);
   bufA[2].v[0] = vE[0]; bufA[2].v[1] = vE[1]; bufA[2].v[2] = vE[2];
@@ -238,7 +238,7 @@ extern double atan2Thunk(float, float);
 extern char lbl_8055B408;
 extern float lbl_80563060, lbl_80563064;
 extern float lbl_80563050, lbl_80563060, lbl_80563054, lbl_80563064;
-extern void fn_801E33E4(float *, int);
+extern void computeNodeWorldTransform(float *, int);
 extern void fn_801E5998(void *, void *, void *);
 extern int createParticleSim();
 extern void fn_801C1CBC();
@@ -308,7 +308,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     o[24] += sp8.r.z;
 
     *(struct Mtx34 *)(o + 37) = *(struct Mtx34 *)(o + 13);
-    fn_801E33E4(o + 25, ((int *)o)[7]);
+    computeNodeWorldTransform(o + 25, ((int *)o)[7]);
 
     bufA[0].v = v60;
     bufA[0].pad[0] = 1.0f; bufA[0].pad[1] = 1.0f;

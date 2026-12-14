@@ -352,7 +352,7 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
     ((struct Transform *)out)->v = local.result.v;
 }
 #pragma pop
-void fn_801E33E4(void *outTransform, void *node) {
+void computeNodeWorldTransform(void *outTransform, void *node) {
     /* Compute a node's world transform from the identity matrix (3x3 rotation + translation). */
     f32 identity[12];
     identity[0] = 1.0f;
