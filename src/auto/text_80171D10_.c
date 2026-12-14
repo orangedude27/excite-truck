@@ -475,7 +475,7 @@ extern float lbl_80561A70, lbl_80561A74;
   pos[1] += bob;
   fn_801720FC(pos, -0x100, scale);
 }
-float remapCrushEffectTime(float arg0) {
+/* Remap `timeValue` from the crush config's input range [sCrushConfig[2], sCrushConfig[3]] to its effect range [sCrushConfig[0], sCrushConfig[1]], clamping the normalized fraction to [0,1]; used to turn game time into a crush-effect lifetime/offset. */ float remapCrushEffectTime(float timeValue) {
     /* Remap arg0 from the range [sCrushConfig[2], sCrushConfig[3]] to
        [sCrushConfig[0], sCrushConfig[1]], clamping the normalized value to [0, 1]. */
     extern float sCrushConfig[];
@@ -485,7 +485,7 @@ float remapCrushEffectTime(float arg0) {
     float rangeEnd = sCrushConfig[3];
     float outStart = sCrushConfig[0];
     float outEnd = sCrushConfig[1];
-    float normalized = (arg0 - rangeStart) / (rangeEnd - rangeStart);
+    float normalized = (timeValue - rangeStart) / (rangeEnd - rangeStart);
     float t = fltOne;
     t = (t < normalized) ? t : normalized;
     t = (t > lbl_80561A44) ? t : lbl_80561A44;
