@@ -212,17 +212,17 @@ extern "C" void drawPopupExtras(int arg0) {
 
 #pragma dont_inline on
 /* Finalizes popup state 8: clears queued popup state, resets current popup to 0, sets seen-flag bit 0, and records the current time. */
-void closePopup(void) {
-    unsigned long long result;
+/* Dismiss the on-screen popup: if the queued popup (row 8) is up, reset the queue index and count; clear the current popup, mark the seen bit, and record the close time in the sound start-time pair. */ void closePopup(void) {
+    unsigned long long start;
     if (gPopupId == 8) {
         gPopupQueueIndex = 0;
         *(int *)(gPopupQueue + 4) = 0;
     }
     gPopupId = 0;
     gPopupsSeen |= 1;
-    result = ((unsigned long long (*)(void))KERNEL_GetTimeUs)();
-    gSoundStartTimeLo = (unsigned int)result;
-    gSoundStartTimeHi = result >> 32;
+    start = ((unsigned long long (*)(void))KERNEL_GetTimeUs)();
+    gSoundStartTimeLo = (unsigned int)start;
+    gSoundStartTimeHi = start >> 32;
 }
 #pragma dont_inline off
 
