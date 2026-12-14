@@ -669,7 +669,7 @@ extern void MRModel_InitDisplayEntryRefCount(s32 *);
 #pragma push
 #pragma scheduling on
 #pragma optimize_for_size on
-void fn_802C5F48(void) {
+void MRModel_initEntryPools(void) {
     struct SubList {
         int count;
         int capacity;

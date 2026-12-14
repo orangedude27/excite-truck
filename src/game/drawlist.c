@@ -8,7 +8,7 @@ extern int sDrawlistCallbackId;
 extern int lbl_8055D02C;
 extern float lbl_80564F04;
 extern float lbl_80564F08;
-extern void fn_802C5F48();
+extern void MRModel_initEntryPools();
 extern void LoadIntOptionValue(int, void *, int *);
 extern int registerReloadCallback(int, int);
 extern int setCachedCullMode(int);
@@ -236,7 +236,7 @@ void DrawList_init(void) {
     lbl_8055FC64 = (void *)ten;
     lbl_8055FC68 = (void *)ten;
     lbl_8055FC6C = (float)ten / (float)ten;
-    fn_802C5F48();
+    MRModel_initEntryPools();
     lbl_8055FC34 = 0;
     setCameraProjection(1.0f, 100.0f, lbl_80564F08);
     lbl_8055FC70 = 0;
