@@ -141,7 +141,7 @@ void fn_801D1458(void *arg0, int entryIndex) {
 
 /* Allocates and initializes the carEntryArray array with activeCarCount entries of 0x34 bytes,
  * using initCarEntry to initialize each element. */
-void allocateCarEntryArray(void) {
+/* Allocates activeCarCount 0x34-byte car entries and initializes each via initCarEntry. */ void allocateCarEntryArray(void) {
     int count = activeCarCount;
     int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
     carEntryArray = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, initCarEntry, 0, 0x34, count);
