@@ -54,7 +54,7 @@ long isEventPathCleared(void *);
 extern long gEventPathOracle;
 long findEventPathRecordByName(void *, const char *);
 void *fn_8027C258(void *, long);
-long *fn_8027C26C(void *, const char *);
+long *getEventPathRecord(void *, const char *);
 long isCareerPathCleared(void *);
 long *findContestEvent(long, long);
 long careerEventPathHandler(void);
@@ -1014,7 +1014,7 @@ struct ContestEntry {
 
 /* One entry of the goal table the manager keeps at +0xAF0C (count +0xAF10, stride 0xC):
  * registerEventPathFile fills it from an "event_path" object of the "ep_career.val" (type 0) or
- * "ep_chal.val" (type 1) list, fn_8027C26C finds it again by name. */
+ * "ep_chal.val" (type 1) list, getEventPathRecord finds it again by name. */
 struct EventPathRecord {
     /* 0x00 */ long goalType;    /* 0 = career, 1 = challenge: which checks to run */
     /* 0x04 */ long bracketId;   /* the path object's "bracket_name" attribute */
@@ -1151,7 +1151,7 @@ void *fn_8027C258(void *container, long index) {
 }
 
 /* Look up a named entry in the object's table and return a pointer to that 0xC-byte record, or 0 if not found. */
-long *fn_8027C26C(void *container, const char *name) {
+long *getEventPathRecord(void *container, const char *name) {
     long index = findEventPathRecordByName(container, name);
     if (index < 0)
         return 0;
@@ -1469,7 +1469,7 @@ long careerBracketReachedHandler(void *arg0) {
     index = findEventPathRecordByName((void *)*(volatile long *)&gEventPathOracle, name);
     if (index == 0)
         return 1;
-    return isCareerPathCleared(fn_8027C26C((void *)gEventPathOracle,
+    return isCareerPathCleared(getEventPathRecord((void *)gEventPathOracle,
         *(char **)((char *)fn_8027C258((void *)gEventPathOracle, index - 1) + 4)));
 }
 #pragma pop
@@ -1597,7 +1597,7 @@ long challengeEventPathHandler(void) { return 1; }
 
 #pragma cplusplus on
 extern "C" long isContestGradePassing(void *arg0);
-/* Challenge-mode goal check for one "event_path" (the record fn_8027C26C finds by name):
+/* Challenge-mode goal check for one "event_path" (the record getEventPathRecord finds by name):
  * walks the path object's child nodes and, for every "event_goal" among them, looks the
  * contest named by its "contest_name" attribute up in the contest-event table (gEventPathOracle)
  * and asks isContestGradePassing whether the saved grade for that contest reaches the goal's
@@ -1849,7 +1849,7 @@ extern "C" long getContestGrade(long contestName) {
  * handler is called, which is why the call is written as taking no argument. */
 extern "C" long isEventPathBracketReached(long bracketName) {
     struct EventPathRecord *record =
-        (struct EventPathRecord *)fn_8027C26C((void *)gEventPathOracle, (const char *)bracketName);
+        (struct EventPathRecord *)getEventPathRecord((void *)gEventPathOracle, (const char *)bracketName);
     long pathType = record->goalType;
     switch (pathType) {
     case 0:
@@ -1872,7 +1872,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
  * called, which is why the call is written as taking no argument. */
 /* EventPath query for a bracket: finds the bracket's record in the manager's goal table and asks the career/challenge handler (isCareerPathCleared / isEventPathCleared) whether every "event_goal" contest of the bracket passes that mode's unlock check; 0 as soon as one goal fails, 1 when the bracket is through, unknown type panics and counts as passed. */ extern "C" long isEventPathBracketCleared(long bracketName) {
     struct EventPathRecord *record =
-        (struct EventPathRecord *)fn_8027C26C((void *)gEventPathOracle, (const char *)bracketName);
+        (struct EventPathRecord *)getEventPathRecord((void *)gEventPathOracle, (const char *)bracketName);
     long pathType = record->goalType;
     switch (pathType) {
     case 0:
@@ -1889,7 +1889,7 @@ extern "C" long isEventPathBracketReached(long bracketName) {
  * Dispatches on the entry's type (0: formatted goal status, 1: completion/challenge string);
  * panics on an unknown type. */
 /* Look up the named event-path entry in gEventPathOracle and copy its display text into outText: dispatches on the entry's goal type (0: formatted goal status, 1: completion/challenge string) and panics on an unknown type. */ extern "C" void getEventPathStatusText(long contestName, char *outText, long maxLen) {
-    long *entry = fn_8027C26C((void *)gEventPathOracle, (const char *)contestName);
+    long *entry = getEventPathRecord((void *)gEventPathOracle, (const char *)contestName);
     long pathType = *entry;
     switch (pathType) {
     case 0:
