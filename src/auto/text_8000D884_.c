@@ -223,26 +223,23 @@ extern void Abend_Log();
     }
     identCallbackTable[identCallbackCount++] = callback;
 }
-/* CopyPlayerNameSlot: copies a player name string into the given slot's name
- * buffer (0x12 bytes at playerNameBase + slotIndex * 0x12 + 0x64), stopping at
- * a NUL terminator and forcing NUL-termination if the source is truncated. */
+/* Copy a player name into ident slot `slotIndex`: the name field is 0x12 bytes
+ * at identSlots + slotIndex * 0x12 + 0x64, and it is force-terminated with a NUL
+ * when the source is long enough to fill it. */
 void setIdentName(const char *source, int slotIndex) {
-#define playerNameBase identSlots
     int remaining = 0x12;
     char *slotPtr;
     volatile char *dst;
 
-    slotPtr = (char *)playerNameBase;
+    slotPtr = (char *)identSlots;
     slotPtr += slotIndex * 0x12;
     dst = (volatile char *)(slotPtr + 0x64);
     while ((*dst++ = *source++) != '\0') {
         if (--remaining > 0)
             continue;
         dst[-1] = '\0';
-#undef playerNameBase
         return;
     }
-#undef playerNameBase
 }
 int getIdentName(int identIndex) {
     // Address of the 0x12-byte name string for this identifier in the IdentInfo block.
