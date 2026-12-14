@@ -19,7 +19,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED58C = registerBoatModelList;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Register static/global initialization record for this module. */
-void registerBoatModelList(void) {
+/* Constructor: register this unit's static-destructor node, point boatModelList past its 12-byte header (capacity 0x20, count 0), and register destroyBoatModelList as its global destructor. */ void registerBoatModelList(void) {
     fn_8000D838(&gBoatModelDtorNode);
     boatModelList[0] = (int)((char *)boatModelList + 12);
     boatModelList[2] = 0x20;
