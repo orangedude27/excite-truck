@@ -112,7 +112,7 @@ extern const char lbl_8055CE48[];
 /* Display name of each debug view mode, indexed by mode: "Objects", "Advanced",
    "Material-Map", "Road-Opacity". */
 __declspec(section ".data") extern const char *gDebugViewModeNames[4];
-extern const char lbl_8055CE30; /* "<unk>" -- what an out-of-range mode shows */
+extern const char gUnknownLabel; /* "<unk>" -- what an out-of-range mode shows */
 /* Display name of a debug view mode: the gDebugViewModeNames entry for `mode` (0 "Objects",
    1 "Advanced", 2 "Material-Map", 3 "Road-Opacity"), or "<unk>" for anything else.
    The string pointer comes back as a u32, which is how the callers pass it on. */
@@ -124,7 +124,7 @@ u32 getDebugViewModeName(s32 mode) {
     names[2] = *p++;
     names[3] = *p;
     if (mode >= 0 && (u32)mode < 4) return (u32)names[mode];
-    return (u32)&lbl_8055CE30;
+    return (u32)&gUnknownLabel;
 }
 
 /* Return the material set the debug viewer is currently on: the UMatSet entry
