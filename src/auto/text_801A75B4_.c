@@ -223,7 +223,7 @@ extern int setStringOption(int, int, char *);
 /* Save a control's binding in the options: resolve the input binding the key
  * spec (an InputKeySpec, see findInputBinding) describes to its display name, then
  * write that name as the string value of option (groupId, valueId). */
-void fn_801A7A08(const char *keySpec, int valueId, int groupId) {
+void saveControlBindingOption(const char *keySpec, int valueId, int groupId) {
     char bindingName[0x20];
 
     getInputBindingName(bindingName, 0x20, keySpec);
@@ -571,7 +571,7 @@ void saveControlBindingByName(int valueId, const char *bindingName, int groupId)
     binding.field4 = 0;
     binding.fieldC = 0;
     findInputBindingByName(&binding, bindingName);
-    fn_801A7A08((const char *)&binding, valueId, groupId);
+    saveControlBindingOption((const char *)&binding, valueId, groupId);
 }
 #pragma dont_inline reset
 

@@ -417,7 +417,7 @@ extern int lbl_8055BC90;
 extern int lbl_8055B860;
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern long UITable_ReadCellText(void *, int, int, int *);
-extern void fn_801A7A08(const char *, int, int);
+extern void saveControlBindingOption(const char *, int, int);
 extern void fn_801808DC(void);
 extern void *initControlBindingEntry(void *, void *);
 extern void fn_8023E504(void *, int *);
@@ -532,7 +532,7 @@ extern "C" int fn_8023DD80(void) {
         *(volatile int *)((char *)local + 0x04) = (int)lbl_8055F19C;
         fn_8023E504(((char *)local + 0x38), (int *)local);
         object = (Interface *)lbl_8055F198;
-        fn_801A7A08((char *)local, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
+        saveControlBindingOption((char *)local, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
             (int)object->query());
         refreshControlBindings(lbl_8055F190);
         fn_801808DC();
