@@ -79,7 +79,7 @@ __declspec(section ".sdata") extern char lbl_80559B00[];
 extern int sLocaleDataBlock;
 extern char lbl_80423054[];
 extern char lbl_8042F4B8[];
-extern char lbl_8055E048;
+extern char sLocaleInitialized;
 extern void loadLanguageResource();
 
 typedef struct {
@@ -348,7 +348,7 @@ int fn_80130390(void) {
 
 extern char lbl_80423054[];
 extern char lbl_8042F4B8[];
-extern char lbl_8055E048;
+extern char sLocaleInitialized;
 extern void loadLanguageResource();
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
@@ -360,7 +360,7 @@ void fn_801303A8(void) {
     register int *s;
     register int *d;
 
-    lbl_8055E048 = 1;
+    sLocaleInitialized = 1;
     sLocaleDataBlock = -1;
     loadLanguageResource(lbl_8055E04C);
     s = (int *)lbl_8042F4B8;
@@ -396,7 +396,7 @@ void shutdownLocaleData(void) {
     releaseCurrentLocale();
     *(int *)((char *)&sLocaleDataBlock + 4) = 0;
     memset((char *)&sLocaleDataBlock + 8, 0, 0xC350);
-    lbl_8055E048 = 0;
+    sLocaleInitialized = 0;
 }
 
 extern void *lbl_80559AA0;
