@@ -344,28 +344,28 @@ extern "C" void loadTuningParams(void **arg0) {
 #pragma scheduling invalid_target
 /* Finds the first free slot (0x14-byte entries at roleEntryTable, field +0x10 == -1),
  * marks it with the given id, and returns a pointer to that slot, or NULL if none. */
-void *claimFreeRoleEntry(int id) {
-    void *base;
-    void *cur;
-    void *found;
-    int count;
+/* Finds the first free role entry (field +0x10 == -1), stamps it with id, and returns it, or NULL if none. */ void *claimFreeRoleEntry(int id) {
+    void *table;
+    void *entry;
+    void *slot;
+    int entryCount;
     int i;
-    base = *(void **)&roleEntryTable;
-    count = *(int *)((char *)&roleEntryTable + 4);
-    cur = base;
-    found = 0;
+    table = *(void **)&roleEntryTable;
+    entryCount = *(int *)((char *)&roleEntryTable + 4);
+    entry = table;
+    slot = 0;
     i = 0;
-    while (count > 0) {
-        if (*(int *)((char *)cur + 0x10) == -1) {
-            found = (char *)base + i * 0x14;
-            *(int *)((char *)found + 0x10) = id;
+    while (entryCount > 0) {
+        if (*(int *)((char *)entry + 0x10) == -1) {
+            slot = (char *)table + i * 0x14;
+            *(int *)((char *)slot + 0x10) = id;
             break;
         }
-        cur = (char *)cur + 0x14;
+        entry = (char *)entry + 0x14;
         i++;
-        count--;
+        entryCount--;
     }
-    return found;
+    return slot;
 }
 #pragma scheduling on
 #pragma dont_inline reset
