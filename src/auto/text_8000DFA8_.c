@@ -88,7 +88,7 @@ __declspec(section ".data") extern s32 lbl_80350F88;
 __declspec(section ".data") extern s32 lbl_80351214;
 /* 3-2-1 countdown state: file handle opened by initCountdown and released by
  * shutdownCountdown (releaseArtSet drops one reference to it). */
-extern s32 lbl_8055D4BC;
+extern s32 gCountdownFileHandle;
 /* Any object whose vtable begins with the two destructor slots; the first
  * declared method therefore sits at vtable+0x8. */
 typedef struct UnkF22C UnkF22C;
@@ -174,7 +174,7 @@ void fn_8000F1B4(void) {
 void initCountdown(void) {
     s32 createFlag;
     createFlag = 1;
-    lbl_8055D4BC = ArtSetGet();
+    gCountdownFileHandle = ArtSetGet();
     lbl_8055D4B4 = (UnkF22C *)createSoundObject(lbl_802FC420, createFlag);
     lbl_8055D4B8 = (UnkF22C *)createSoundObject(lbl_802FC42C, createFlag);
 }
@@ -188,7 +188,7 @@ void initCountdown(void) {
  * the usual double null check. */
 /* Release the countdown file handle and destroy the two 3-2-1 Sound objects. */ extern "C" void shutdownCountdown(void) {
     struct Sound { virtual void destroy(int); };
-#define countdownFileHandle lbl_8055D4BC
+#define countdownFileHandle gCountdownFileHandle
 #define lowSound lbl_8055D4B4
 #define highSound lbl_8055D4B8
     void *sound;
