@@ -784,9 +784,10 @@ extern void initCarSnapshotPool(int);
  * are zeroed by memset afterwards and need no per-element initialization. */
 void carSnapshotNoOpConstructor(void) {}
 
+/* Tear down the global car snapshot pool built by initCarSnapshotPool: free the
+   allocation (its storage block starts 0x10 bytes before the record base), then clear
+   the pool pointer (+0), the record count (+4) and the dirty flag (+8). */
 void destroyCarSnapshotPool(void) {
-    /* Free the object pool at sCarSnapshotPool (storage at pool-0x10) and clear
-       its pointer, count, and flag fields. */
     if (*(s32 *)sCarSnapshotPool)
         freeNewArrayBlock(*(s32 *)sCarSnapshotPool - 0x10);
     *(s32 *)sCarSnapshotPool = 0;
