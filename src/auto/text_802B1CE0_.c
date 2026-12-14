@@ -1350,23 +1350,26 @@ int buildLayerSpawnList(int arg)
   return arg;
 }
 #pragma pop
-void *getSkagbagFieldData(void *container, int slot, int index) {
-    /* Look up a field data pointer by index within a slot; returns 0 if out of range or uninitialized. */
-    void *result = 0;
-    if (index >= 0 && index < ((int *)container)[1]) {
-        void *items = *(void **)container;
-        void *entry = (char *)((void **)items)[index] + ((slot & 0x7F) * 4);
-        void *obj = *(void **)((char *)entry + 0x208);
-        result = 0;
-        if (obj != 0) {
-            void *inner = *(void **)((char *)obj + 0xC);
-            result = 0;
-            if (*(int *)inner != 0) {
-                result = (char *)obj + 0x10;
+void *getSkagbagFieldData(void *skagbag, int fieldSlot, int recordIndex) {
+    /* Look up record recordIndex's cached field data for field slot (fieldSlot & 0x7F)
+     * in the skagbag: each record holds a 128-entry table of field blocks at +0x208;
+     * return the block's data at +0x10, or 0 when the index is out of range, the slot
+     * is empty, or the block has no data yet. */
+    void *fieldData = 0;
+    if (recordIndex >= 0 && recordIndex < ((int *)skagbag)[1]) {
+        void *records = *(void **)skagbag;
+        void *slotEntry = (char *)((void **)records)[recordIndex] + ((fieldSlot & 0x7F) * 4);
+        void *fieldBlock = *(void **)((char *)slotEntry + 0x208);
+        fieldData = 0;
+        if (fieldBlock != 0) {
+            void *blockState = *(void **)((char *)fieldBlock + 0xC);
+            fieldData = 0;
+            if (*(int *)blockState != 0) {
+                fieldData = (char *)fieldBlock + 0x10;
             }
         }
     }
-    return result;
+    return fieldData;
 }
 
 #pragma opt_propagation off
