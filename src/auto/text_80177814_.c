@@ -291,7 +291,7 @@ extern "C" void updateSoundAndEffects(void) {
 #pragma cplusplus off
 #pragma dont_inline on
 /* If the pending player reset flag is set, run reset handling for each active player slot (0-7) and clear the flag. */
-void fn_80177EE4(void) {
+void applyPendingTuningReset(void) {
     int playerIndex;
     if (lbl_8055E44C != 0) {
         for (playerIndex = 0; playerIndex < 8; playerIndex++) {
@@ -328,7 +328,7 @@ void fn_801D47F8(void);
 void updateAIProximity(void);
 void fn_80134B50(void);
 void refreshNextObjectBasis(void);
-void fn_80177EE4(void);
+void applyPendingTuningReset(void);
 void fn_8017FF4C(float);
 void rebuildActiveObjectList(void);
 void fn_801E22D0(void *, int);
@@ -437,7 +437,7 @@ void fn_80177F40(void)
     }
     refreshNextObjectBasis();
     *((int *) (base + 0x22E8)) = 0;
-    fn_80177EE4();
+    applyPendingTuningReset();
     fn_8017FF4C(animLerpScale);
     rebuildActiveObjectList();
     if (!other)
