@@ -701,7 +701,7 @@ void sortDeitySlotsByRank(void) {
 extern s32 isReplayMode(void);
 extern s32 getCameraSubject(void);
 extern void cameraSetWantedSubject(s32, s32);
-extern s32 fn_8026A27C(s32);
+extern s32 takePendingTrackDelta(s32);
 #pragma cplusplus on
 #pragma scheduling 603
 /* Sets camera cameraIndex's wanted subject to the deity slot `offset` positions away
@@ -736,7 +736,7 @@ extern "C" void applyTrackSelectionDelta(s32 trackIndex, s32 offset) {
 void applyTrackSelectionDeltas(void) {
     s32 slotIndex = 0;
     do {
-        s32 pendingDelta = fn_8026A27C(slotIndex);
+        s32 pendingDelta = takePendingTrackDelta(slotIndex);
         if (pendingDelta != 0) {
             applyTrackSelectionDelta(slotIndex, pendingDelta);
         }
@@ -758,7 +758,7 @@ extern double lbl_805625E8;
 extern f32 sWrongWayFrameLimit;
 extern s32 vecPointsBackwardsAlongPath(s32,s32,f32);
 extern void setFlagBits(s32*,s32,s32);
-extern s32 fn_8026A27C(s32);
+extern s32 takePendingTrackDelta(s32);
 extern void applyTrackSelectionDelta(s32, s32);
 #pragma scheduling on
 #pragma dont_inline on
