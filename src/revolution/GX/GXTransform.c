@@ -149,6 +149,8 @@ inline void WriteMTXPS4x2(register volatile void* dst, register const Mtx src) {
     // clang-format on
 }
 
+/* GX SDK: load a 4x3 position matrix from memory into position-matrix slot id of
+ * XF memory (12 floats, written to the graphics pipe). */
 void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     // Position matrices are 4x3
     GX_XF_LOAD_REGS(4 * 3 - 1, id * 4 + GX_XF_MEM_POSMTX);
