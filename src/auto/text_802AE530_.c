@@ -21,5 +21,5 @@ void registerValueFileObjectList(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802AE530_0)(void) = registerValueFileObjectList;
+__declspec(section ".ctors") void (* const _ctor_registerValueFileObjectList)(void) = registerValueFileObjectList;
 #pragma force_active reset
