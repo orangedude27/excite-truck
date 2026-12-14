@@ -422,7 +422,6 @@ extern void applyDriverOptions(void);
 extern void *initControlBindingEntry(void *, void *);
 extern void fn_8023E504(void *, int *);
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" int fn_8023DD80(void) {
     struct Interface {
