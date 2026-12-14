@@ -114,17 +114,17 @@ extern void *sArtList;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
  * its three 32-bit fields to 0 and, if deleteFlags > 0, frees the storage.
  * Returns this. (The redundant inner null check is intentional.) */
-void *destroyStaticObject(void *this_, int deleteFlags) {
-    if (this_ != 0) {
-        if (this_ != 0) {
-            *(int *)this_ = 0;
-            *((int *)this_ + 1) = 0;
-            *((int *)this_ + 2) = 0;
+/* Clear the object's three header words, then free it when deleteFlag > 0 (deleting-destructor helper); returns the object pointer. */ void *destroyStaticObject(void *obj, int deleteFlag) {
+    if (obj != 0) {
+        if (obj != 0) {
+            *(int *)obj = 0;
+            *((int *)obj + 1) = 0;
+            *((int *)obj + 2) = 0;
         }
-        if (deleteFlags > 0)
-            fn_80128668(this_);
+        if (deleteFlag > 0)
+            fn_80128668(obj);
     }
-    return this_;
+    return obj;
 }
 
 /* Reset the object's three 32-bit fields to 0, then free it when
