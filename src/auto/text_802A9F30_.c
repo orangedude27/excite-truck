@@ -1363,7 +1363,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 
 /* Restore the draw state saved by beginCarTintDraw/fn_802AB770: model colour,
  * global scale parameters, and the global-scale-on flag. */
-void endCarTintDraw(void) {
+/* Undo beginCarTintDraw: restore the saved model color, global view scale range and the scale-enabled flag. */ void endCarTintDraw(void) {
     setModelColor(lbl_804BD7B0[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
     setViewRangeEnabled(lbl_8055F92D);
