@@ -93,7 +93,7 @@ s32 MemStreamPtr_tell(MemStreamPtr *cursor) {
 
 /* MemStreamPtr_Write: copy size bytes from src into the stream at the cursor
    and advance it -- the block-write twin of the word write above. */
-void MemStreamPtr_write(MemStreamPtr *cursor, const void *src, s32 size) {
+/* MemStreamPtr_Write: copy size bytes from src into the stream at the cursor and advance it. */ void MemStreamPtr_write(MemStreamPtr *cursor, const void *src, s32 size) {
     memcpy(cursor->stream->buffer + cursor->pos, src, size);
     cursor->pos += size;
 }
