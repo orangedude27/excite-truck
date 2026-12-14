@@ -88,7 +88,7 @@ extern void boundedSprintf(void*, ...);
   extern void fn_80230B38(void*);
   extern void fn_80230B5C(void*);
   extern void fn_800209A0(int, float);
-void fn_8001FD7C(void);
+void loadTipsOverlayResources(void);
 void drawTipsLoadingText(int);
 struct cfg_t {
     char f0[0xc];
@@ -181,7 +181,7 @@ struct VObj_800201F0 {
 extern void startTipsOverlay(void);
 
 #pragma scheduling invalid_target
-void fn_8001FD7C(void) {
+void loadTipsOverlayResources(void) {
     static char sRaceRes[] = "race.res";
     static char sUifnt[] = "uifnt_o.gtx";
     static char sDigiface[] = "digiface.gtx";
@@ -990,7 +990,7 @@ extern char lbl_802FE374[], lbl_802FE398[]; /* those two prompts' "Page:Element"
 #define OVERLAY_ACTIVE  lbl_8055D644 /* the tips/results overlay is being shown */
 #define CONTINUE_MADE   lbl_8055D672 /* the "PRESS_TO_CONTINUE" text was built */
 #define OPTIONS_MADE    lbl_8055D673 /* the "PRESS_FOR_OPTIONS" text was built */
-#define UI_FONT         sTipsFontMain /* the "uifnt_o.gtx" font fn_8001FD7C opened */
+#define UI_FONT         sTipsFontMain /* the "uifnt_o.gtx" font loadTipsOverlayResources opened */
 #define FONT_SET        cacheGeneration /* id of the font set loaded right now */
 extern unsigned char lbl_8055D672, lbl_8055D673;
 extern float lbl_80560554, lbl_80560500, lbl_80560558, lbl_8056055C;
@@ -1270,7 +1270,7 @@ void updateTipsOverlayFade(void) {
 }
 
 void fn_800218F4(void) {
-    #define InitOverlayConfig fn_8001FD7C
+    #define InitOverlayConfig loadTipsOverlayResources
     /* Initialize the tips/results overlay config from the game's config block. */
     InitOverlayConfig();
     #undef InitOverlayConfig
