@@ -1700,11 +1700,11 @@ extern "C" void createWaterTrailEffect(void *effectGroup, s32 textureResource) {
 #pragma scheduling on
 /* Construct a terrain effect object: set its vtable, read its texture resource
  * key, and initialize the effect using that resource. */
-extern "C" void *constructMudTrailHandler(void *self, DummyReceiver_802A3314 *receiver) {
-    *(void **)self = lbl_80349AB0;
+/* Constructs a mud-trail effect handler: sets its vtable, fetches the mud texture resource via the receiver, and initializes the effect from it. */ extern "C" void *constructMudTrailHandler(void *handler, DummyReceiver_802A3314 *receiver) {
+    *(void **)handler = lbl_80349AB0;
     s32 textureResource = receiver->v3(&s_textureKey);
-    createMudTrailEffect(self, textureResource);
-    return self;
+    createMudTrailEffect(handler, textureResource);
+    return handler;
 }
 
 /* Destructor for CollisionSpace: restores its vtable, releases the owned
