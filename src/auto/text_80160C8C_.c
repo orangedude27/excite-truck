@@ -1296,12 +1296,12 @@ extern const char sTutorialParamName[];
 
 #pragma dont_inline on
 /* Compute the total data size for all valid tutorial levels and store it in the "tutorial_level" setting. */
-void updateTutorialLevelSize(void) {
-    s32 dataSize;
-    dataSize = sumChallengeElements(countTutorialContests() - 1);
+/* Store the total size of the current profile's tutorial levels into the "tutorial_level" integer option of the current ident slot. */ void updateTutorialLevelSize(void) {
+    s32 tutorialSize;
+    tutorialSize = sumChallengeElements(countTutorialContests() - 1);
     findTutorialContest(countTutorialContests() - 1);
-    dataSize = (s32)((char *)countChallengeElements() + dataSize);
-    setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, dataSize + 1);
+    tutorialSize = (s32)((char *)countChallengeElements() + tutorialSize);
+    setIntOption(getCurrentIdentSlot() + 0xC, sTutorialLevelName, tutorialSize + 1);
 }
 
 /* Return the index of the first contest whose parameter table reads the
