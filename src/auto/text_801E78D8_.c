@@ -601,7 +601,7 @@ second_check:
         callback();
 }
 #pragma scheduling invalid_target
-extern "C" void fn_801E837C(void) {
+extern "C" void applySurfaceAngleTable(void) {
     /* Applies per-entry DB4 values from the global table to entries 0..0x4A via drSetSurfAngleTableEntry. */
     extern void drSetSurfAngleTableEntry(long, void *, float);
     long byteOffset = 0;
@@ -635,7 +635,7 @@ extern "C" void drawPlayerScene(void) {
 #define CurrentPlayerIndex lbl_8055AF0C      /* player this pass draws, set by updateGameFrame */
 #define ReadPlayerViewportRect getPlayerViewportRect  /* per-player viewport rect out of the camera configs */
 #define GetPlayerCameraFloat54 fn_801E8854 /* float field 0x54 of a player's camera config */
-#define ApplySurfaceAngleTable fn_801E837C /* per-entry surface-angle table setup */
+#define ApplySurfaceAngleTable applySurfaceAngleTable /* per-entry surface-angle table setup */
 #define DrawSceneObjects drawSceneObjects       /* virtual method 2 on every scene object */
 #define sDrawListBase lbl_80487D00         /* 0x38-byte draw-list block, one per player slot */
 #define sCarEntries gCarEffectIdTable          /* 8 car-manager slots */
