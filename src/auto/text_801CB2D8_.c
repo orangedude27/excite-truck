@@ -757,11 +757,7 @@ extern void resetStatHandler(void *);
 extern void *createSoundObject(void *, int);
 extern void *ArtSetGet(void *);
 extern float lbl_80562A04;
-#pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
 void fn_801CC470(void) {
-    #pragma scheduling reset
     register void *object;
     register int i;
     register s32 *table;
