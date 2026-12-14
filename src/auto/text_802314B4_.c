@@ -9,12 +9,12 @@ extern int gStateWords2[];
 #pragma opt_propagation off
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
 void initStaticStateBlock2(void) {
-    int initialValue;
+    int paramValue;
     fn_8000D838(&gStateDtorRecord2);
     *(volatile int *)&gStateFlag2 = 0x7F000000;
     ((volatile int *)gStateWords2)[0] = 0;
-    initialValue = 0x7B;
-    ((volatile int *)gStateWords2)[1] = initialValue;
+    paramValue = 0x7B;
+    ((volatile int *)gStateWords2)[1] = paramValue;
     ((volatile int *)gStateWords2)[2] = 0;
     ((volatile int *)gStateWords2)[3] = 0;
     ((volatile int *)gStateWords2)[4] = 0;
