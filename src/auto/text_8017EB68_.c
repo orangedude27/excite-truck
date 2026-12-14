@@ -2082,11 +2082,14 @@ int isBrakingActive(void *driver) {
     return isActive;
 }
 
-/* RealName: IsSubobjectActiveAt8C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x8C is active per isSupportedBindingType, else 0. */
-int isThrottleActive(void *object) {
+/* Returns 1 if the driver's throttle is active: the game_pad ramp option
+ * (flag340) is set, or the throttle binding (slot[BIND_THROTTLE] at +0x8C)
+ * is a supported control type. */
+int isThrottleActive(void *driver) {
+    struct Di718 *d = (struct Di718 *)driver;
     int isActive = 0;
 
-    if (*(unsigned char *)((char *)object + 0x340) != 0 || isSupportedBindingType((char *)object + 0x8C) != 0) {
+    if (d->flag340 != 0 || isSupportedBindingType(&d->slot[BIND_THROTTLE]) != 0) {
         isActive = 1;
     }
 
