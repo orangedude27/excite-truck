@@ -16,7 +16,7 @@ int fn_80012780(void);
 int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
 int isDemoRunning(void);
-extern char lbl_802FA5E0[], lbl_80498E38[];
+extern char lbl_802FA5E0[], sRecordTableEndEntry[];
 extern char lbl_80344CD4[];
 extern char lbl_80344CF0[];
 extern int lbl_80563AA8, lbl_80563AB0;
@@ -152,11 +152,11 @@ void fn_80257284(void)
   frame.entries[7].value = handler;
   frame.entries[7].flags = 2;
   frame.entries[7].id = zero;
-  frame.entries[8].label = *((int *) (&lbl_80498E38));
-  frame.entries[8].type = *((int *) (((char *) (&lbl_80498E38)) + 4));
-  frame.entries[8].value = *((int *) (((char *) (&lbl_80498E38)) + 8));
-  frame.entries[8].flags = *((int *) (((char *) (&lbl_80498E38)) + 12));
-  frame.entries[8].id = *((int *) (((char *) (&lbl_80498E38)) + 16));
+  frame.entries[8].label = *((int *) (&sRecordTableEndEntry));
+  frame.entries[8].type = *((int *) (((char *) (&sRecordTableEndEntry)) + 4));
+  frame.entries[8].value = *((int *) (((char *) (&sRecordTableEndEntry)) + 8));
+  frame.entries[8].flags = *((int *) (((char *) (&sRecordTableEndEntry)) + 12));
+  frame.entries[8].id = *((int *) (((char *) (&sRecordTableEndEntry)) + 16));
   if (runDescriptorUiFlow((int *) (&frame.header), -999, -999, 1) == (-1))
   {
     if (isDemoRunning() & 0xFFFF)
