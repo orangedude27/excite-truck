@@ -12,23 +12,24 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+/* Static constructor (.ctors): give the sound/controller-options descriptor UI state block
+ * its boot defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initSoundOptionState(void) {
-    /* Initialize a state block and its associated word. */
+#define sInitNode   lbl_8055F428
 #define sStateBlock lbl_80498F40
 #define sStateWord  lbl_8055F430
-
-    s32 v;
-    s32 *p;
-    fn_8000D838(&lbl_8055F428);
-    p = sStateBlock + 1;
+    s32 initValue;
+    s32 *statePtr;
+    fn_8000D838(&sInitNode);
+    statePtr = sStateBlock + 1;  /* dead: kept to mirror the original's register use */
     sStateBlock[0] = 0;
-    v = 0x7B;
-    sStateBlock[1] = v;
+    initValue = 0x7B;
+    sStateBlock[1] = initValue;
     sStateBlock[2] = 0;
     sStateBlock[3] = 0;
     sStateBlock[4] = 0;
     sStateWord = 0x7F000000;
-
+#undef sInitNode
 #undef sStateBlock
 #undef sStateWord
 }
