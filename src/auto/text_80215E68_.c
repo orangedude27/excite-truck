@@ -20,7 +20,7 @@ extern u32 lbl_8055EF7C;
 extern u32 lbl_8055EF8C;
 extern void (*sUiFrameCallback)(void);
 extern u8 sUiFadeActive;
-extern u8 lbl_8055F024;
+extern u8 sUiFrameHookFlag;
 extern u32 sWindowGroupTable[16];
 extern s32 DrawList_beginFrame(void);
 extern s32 drawUiWindowGroups(void);
@@ -404,7 +404,7 @@ void renderUiFrame(void) {
     if (isUiModeInactive() == 0) {
         isBootOption400Set();
     }
-    if (lbl_8055F024 != 0) {
+    if (sUiFrameHookFlag != 0) {
         uiFrameNoopHook();
     }
     DrawList_shutdown();

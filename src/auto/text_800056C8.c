@@ -40,7 +40,7 @@ extern s32 uiFrameNoopHook(void);
 extern void releaseArtSet(s32);
 extern u8 resultsOverlayVTable[];
 extern u8 lbl_8034EE84[0x100];
-extern u8 lbl_8055F024;
+extern u8 sUiFrameHookFlag;
 
 extern s32 lbl_8034EEB8[0x100];
 extern void resetHudOverlays(void);
@@ -190,9 +190,9 @@ void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
 }
 #pragma push
 #pragma dont_inline on
-/* Calls uiFrameNoopHook() only while the flag byte lbl_8055F024 is nonzero. */
+/* Calls uiFrameNoopHook() only while the flag byte sUiFrameHookFlag is nonzero. */
 void fn_800057BC(void) {
-    if (lbl_8055F024 == 0) {
+    if (sUiFrameHookFlag == 0) {
         return;
     }
     uiFrameNoopHook();
