@@ -8,7 +8,7 @@
 #pragma small_data off
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8055FB58;
+extern int gBoatModelDtorNode;
 extern int boatModelList[];
 extern int lbl_804C1090[];
 extern void destroyBoatModelList(void);
@@ -22,7 +22,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED58C = registerBoatModelList;
 #pragma opt_dead_assignments off
 /* Register static/global initialization record for this module. */
 void registerBoatModelList(void) {
-    fn_8000D838(&lbl_8055FB58);
+    fn_8000D838(&gBoatModelDtorNode);
     boatModelList[0] = (int)((char *)boatModelList + 12);
     boatModelList[2] = 0x20;
     boatModelList[1] = 0;
