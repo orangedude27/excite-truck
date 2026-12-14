@@ -1567,11 +1567,11 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
     *(s32*)((char*)self + 4) = ((s32 (*)(void*, void*, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A74, effectSeed);
 }
 
-extern "C" void* constructWaterTrailHandler(void* self, DummyReceiver_802A3314* receiver) {
+/* Terrain trail type 5 (water): sets the water-trail vtable, fetches the water texture resource from the terrain object, and creates the water trail effect; returns the handler. */ extern "C" void* constructWaterTrailHandler(void* self, DummyReceiver_802A3314* receiver) {
     /* Initialize self with vtable s_waterTrailHandlerVtable, query receiver for the value at s_textureKey, and set up via createWaterTrailEffect. */
     *(void**)self = s_waterTrailHandlerVtable;
-    s32 value = receiver->v3(&s_textureKey);
-    createWaterTrailEffect(self, value);
+    s32 textureResource = receiver->v3(&s_textureKey);
+    createWaterTrailEffect(self, textureResource);
     return self;
 }
 
