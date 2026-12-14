@@ -162,14 +162,14 @@ void fn_80033584(void *arg0, void *arg1)
   *((unsigned int *) (((char *) arg0) + 0x1C)) |= 0x12;
   OSRestoreInterrupts(state);
 }
-void AXSetVoiceVolumeDelta(void *object, void *value) {
-    int enabled;
+/* Sets a voice's volume delta (u16) and pitch delta (s16 at +0x1AE) and marks the voice for update, with interrupts masked. */ void AXSetVoiceVolumeDelta(void *voice, void *delta) {
+    int savedIrq;
     /* Copies a 4-byte value into object fields 0x1AC/0x1AE and sets the update flag, with interrupts disabled. */
-    enabled = OSDisableInterrupts();
-    *(unsigned short *)((char *)object + 0x1AC) = *(unsigned short *)value;
-    *(short *)((char *)object + 0x1AE) = *(short *)((char *)value + 2);
-    *(unsigned int *)((char *)object + 0x1C) |= 0x200;
-    OSRestoreInterrupts(enabled);
+    savedIrq = OSDisableInterrupts();
+    *(unsigned short *)((char *)voice + 0x1AC) = *(unsigned short *)delta;
+    *(short *)((char *)voice + 0x1AE) = *(short *)((char *)delta + 2);
+    *(unsigned int *)((char *)voice + 0x1C) |= 0x200;
+    OSRestoreInterrupts(savedIrq);
 }
 
 /* AXPBADDR.format values that select the ADPCM coefficient block of a voice. */
