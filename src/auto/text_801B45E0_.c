@@ -309,7 +309,7 @@ void fn_801B49C8(void *stateMachine) {
 }
 #pragma dont_inline reset
 
-extern int fn_801B4B44(char *);
+extern int hasReplayFrames(char *);
 extern void findReplayFrameIndex(int, int);
 extern void getReplayFrameAt();
 extern void getNextReplayFrame();
@@ -335,7 +335,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
     /* Replay playback: for the frame covering tick, fetch its recorded data and
        the next frame's (reusing the current one on the last frame) from the
        queue's VirtualMemory pool, and output the interpolation fraction. */
-    if (fn_801B4B44((char *)queue) == 0)
+    if (hasReplayFrames((char *)queue) == 0)
         return 0;
     frameIndex = ((int (*)(void *, int))findReplayFrameIndex)(queue, tick);
     frame = ((volatile ReplayFrame *(*)(void *, int))getReplayFrameAt)(queue, frameIndex);
@@ -370,7 +370,7 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
     memory->f3(dataOffset);
 }
 #pragma cplusplus off
-int fn_801B4B44(char *object) {
+int hasReplayFrames(char *object) {
     /* Return true if the object is marked active and its buffer at +4 is non-empty. */
     int result = 0;
     if (fn_801B47F0((int)(object + 4)) != 0 && *(unsigned char *)object != 0) result = 1;
@@ -523,7 +523,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
     float fraction;
     int i;
 
-    if (queue == 0 || !fn_801B4B44((char *)queue))
+    if (queue == 0 || !hasReplayFrames((char *)queue))
         return;
 
     if (getReplayFrameData(gReplayPacketQueue, (void **)&data, (void **)&nextData, &fraction, gCurrentTick) != 0) {
