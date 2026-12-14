@@ -100,10 +100,10 @@ s32 isVehicleOverrideEnabled(void) { return 0; }
 
 /* Apply the currently selected alternate vehicle for a vehicle number to the given driver. */
 void applyAlternateVehicle(s32 driverNum, s32 vehicleNum) {
-    void *vehicleInfo = GetVehicleByNumber(vehicleNum);
-    volatile s32 *pAltIndex = (volatile s32 *)((char *)vehicleInfo + 0x94);
+    VehicleInfo *info = (VehicleInfo *)getVehicleByNumber(vehicleNum);
+    volatile s32 *pAltIndex = (volatile s32 *)&info->altIndex;
     s32 altIndex = *pAltIndex;
-    SetDriverVehicleOverride(driverNum, *(s32 *)((char *)vehicleInfo + altIndex * 4 + 0x64));
+    setDriverVehicleOverride(driverNum, info->altVehicles[altIndex]);
 }
 
 #pragma use_lmw_stmw off
