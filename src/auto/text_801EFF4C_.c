@@ -1199,14 +1199,13 @@ void fn_801F1AB0(void *object) {
     }
 }
 
-/* RealName: drawWorldObjectModel (update object's subobject using its stored handle and current id) */
-void drawWorldObjectModel(void *arg0) {
-#define obj arg0
-    /* If this object has a handle at offset 0x80, update it against object data at +4 using fn_801EAC3C(). */
-    if (*(int *)((char *)obj + 0x80) != 0) {
-        fn_801F1494(*(int *)((char *)obj + 0x80), (char *)obj + 4, fn_801EAC3C());
+/* If this world object holds a model handle at +0x80, draw the model at its
+ * embedded transform at +4, passing the 16-bit field at +0x38 (fn_801EAC3C)
+ * as the ground index for fn_801F1494's distance-culled draw. */
+void drawWorldObjectModel(void *object) {
+    if (*(int *)((char *)object + 0x80) != 0) {
+        fn_801F1494(*(int *)((char *)object + 0x80), (char *)object + 4, fn_801EAC3C());
     }
-#undef obj
 }
 
 #pragma dont_inline off
