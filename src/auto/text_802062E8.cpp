@@ -723,7 +723,7 @@ extern "C" void fn_80208620(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
 /* Returns an object to the Sound3D pool and destroys the pool when its use count reaches zero. */
-extern "C" void freeSound3DPoolObject(void *object) {
+/* Return an object to the Sound3D pool (counterpart of allocSound3DPoolObject); when the use count reaches zero, destroy the pool via its first virtual and clear gSound3DPool. */ extern "C" void freeSound3DPoolObject(void *object) {
     /* The pool's first virtual (vtable slot 0x8) releases the pool itself. */
     struct PoolOwner {
         virtual void destroy(int deleting);
