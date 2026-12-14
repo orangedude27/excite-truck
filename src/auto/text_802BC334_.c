@@ -1093,12 +1093,12 @@ void unlinkAndFreeNode(void*, unsigned int);
 /* Release the pointer list stored at *slot (an owner's +4 / +8 subobject slot, see
  * releaseTreeListWrapper): clear its { item array, count, capacity } header, free it with
  * fn_80128668 and set the slot to null. */
-void releasePointerTable(void *slot) {
+/* Releases the pointer list at *ownerSlot: clears its {items, count, capacity} header, frees it via the ring allocator (id 3) and nulls the slot. */ void releasePointerTable(void *ownerSlot) {
     struct PtrTable {
         /* 0x0 */ void **items;
         /* 0x4 */ int count;
         /* 0x8 */ int capacity;
-    } *table = *(void **)slot;
+    } *table = *(void **)ownerSlot;
 
     if (table) {
         if (table) {
@@ -1107,7 +1107,7 @@ void releasePointerTable(void *slot) {
             table->capacity = 0;
             fn_80128668(table);
         }
-        *(void **)slot = 0;
+        *(void **)ownerSlot = 0;
     }
 }
 
