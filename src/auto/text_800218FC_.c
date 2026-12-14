@@ -28,7 +28,7 @@ extern char lbl_8035B758[];
 #pragma scheduling invalid_target
 /* Initialize the tips-camera subsystem: register its destructor record, set the
    default token, and default-construct the eight camera slots. */
-void fn_800218FC(void) {
+void initTipsCameras(void) {
     registerStaticDtor(&sStaticDtorRecord);
     sDefaultToken = 0x7F000000;
     constructArray(sTipsCameras, defaultTipsCameraCtor, 0, 0x70, 8);
@@ -36,5 +36,5 @@ void fn_800218FC(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_800218FC_0)(void) = fn_800218FC;
+__declspec(section ".ctors") void (* const _ctor_fn_800218FC_0)(void) = initTipsCameras;
 #pragma force_active reset

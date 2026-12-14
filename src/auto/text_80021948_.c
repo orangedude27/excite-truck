@@ -18,10 +18,10 @@ struct SubBlock {
     SubBlock *next;
 };
 
-/* No-op default constructor registered by fn_800218FC for the 8-element array of 0x70-byte records at lbl_8035B758; leaves each element untouched. */
+/* No-op default constructor registered by initTipsCameras for the 8-element array of 0x70-byte records at lbl_8035B758; leaves each element untouched. */
 void fn_80021948(void) {
     /* Empty default callback registered as the handler in the 8-slot, 0x70-byte
-       task table set up by fn_800218FC; reserved, with no work in this build. */
+       task table set up by initTipsCameras; reserved, with no work in this build. */
 }
 
 void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
