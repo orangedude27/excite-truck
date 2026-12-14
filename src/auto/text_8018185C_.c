@@ -2687,11 +2687,11 @@ void fn_8018A654(void *arg0, void *arg1) {
 }
 #pragma pop
 /* Release texture-pattern/animation resources owned by this object, if present. */
-void releaseCarRenderResources(void *object) {
-    int texPattern = *(int *)((unsigned char *)object + 0x26c8);
-    if (texPattern != 0) destroyTexPatternAnimation(texPattern);
-    if (*(int *)((unsigned char *)object + 0x26c4) != 0) destroyTexPatternAnimation(*(int *)((unsigned char *)object + 0x26c4));
-    if (*(int *)((unsigned char *)object + 0x26c0) != 0) releaseCarMeshResource(*(int *)((unsigned char *)object + 0x26c0));
+/* Destroy the car's texture-pattern animations (+0x26C8 and +0x26C4) and release its mesh resource (+0x26C0); called from destroyCarObject. */ void releaseCarRenderResources(void *car) {
+    int texPatternAnim = *(int *)((unsigned char *)car + 0x26c8);
+    if (texPatternAnim != 0) destroyTexPatternAnimation(texPatternAnim);
+    if (*(int *)((unsigned char *)car + 0x26c4) != 0) destroyTexPatternAnimation(*(int *)((unsigned char *)car + 0x26c4));
+    if (*(int *)((unsigned char *)car + 0x26c0) != 0) releaseCarMeshResource(*(int *)((unsigned char *)car + 0x26c0));
 }
 
 extern void fn_801C1CBC(void *, int, void *, int, void *, int, void *);
