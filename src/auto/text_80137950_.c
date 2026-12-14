@@ -50,7 +50,7 @@ char *leagueNameForId(int league) {
 #pragma push
 #pragma scheduling invalid_target
 /* Returns the data for the currently selected AI driver league, warning if none is set. */
-int getCurrentLeagueData(void) {
+/* Return the data block for the selected AI league, panicking with sLeagueNotSetMsg if none is set. */ int getCurrentLeagueData(void) {
     if ((int)sSelectedLeague == -1) {
         Abend_Panic(sLeagueNotSetMsg);
     }
