@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern void *sTuneDashStaticObject;
-extern int lbl_80488BB8[];
+extern int sTuneDashControlBlock[];
 extern int lbl_8055ED38;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -11,7 +11,7 @@ extern int lbl_8055ED38;
 /* Static initializer: set up this module's state object, clear its 5-word control block, and store the default value (0x7F000000). */
 void fn_80204A54(void) {
 #define stateObject sTuneDashStaticObject
-#define controlBlock lbl_80488BB8
+#define controlBlock sTuneDashControlBlock
 #define defaultValue lbl_8055ED38
     int v;
     int *p;
