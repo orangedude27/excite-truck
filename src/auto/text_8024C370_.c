@@ -625,7 +625,7 @@ int fn_8024CEF0(void) {
         return 1;
     return ((int (*)(void *, void *, int))showConfirmBox)(lbl_80343FF0 + 0, lbl_80343FC4 + 0, 0);
 }
-int fn_8024CF38(int *selectedSlot) {
+int pickNewProfileSlot(int *selectedSlot) {
     /* "New profile" action of the player-select menu: run the slot-select
      * dialog with the overwrite-confirmation prompt (fn_8024CEF0, "Do you
      * really want overwrite this profile?") and store the chosen slot in
@@ -644,16 +644,16 @@ void fn_8024CF54(void) {
     fn_8024C768();
 }
 
-// Keep fn_8024CF38 as a call; inlining it substitutes fn_8024CC54 and changes the target sequence.
+// Keep pickNewProfileSlot as a call; inlining it substitutes fn_8024CC54 and changes the target sequence.
 #pragma dont_inline on
 void createNewProfile(void) {
     /* "New profile" action of the player-select menu (runAttractMenu, code -1):
-     * ask which slot to use (fn_8024CF38 confirms first if the slot already
+     * ask which slot to use (pickNewProfileSlot confirms first if the slot already
      * holds a profile), make that slot the current identity, reset the save
      * blocks registered for it, name it after the slot's default name and
      * write the memory-card save back. */
     int slot;
-    if (fn_8024CF38(&slot) != 0) {
+    if (pickNewProfileSlot(&slot) != 0) {
         selectIdentSlot(slot);              /* make this identity the current one */
         clearIdentSlots();                  /* clear its registered save blocks */
         nameCurrentIdentSlot(getIdentName(slot)); /* mark it in use, named after the slot */
