@@ -329,7 +329,7 @@ extern "C" void setFloatField(void *, f32);
 extern "C" f32 lbl_805614FC;
 extern "C" f32 lbl_80561500;
 extern "C" f32 s_floatEpsilon[];
-extern "C" f32 lbl_805614A4;
+extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 lbl_805614BC;
 extern "C" s32 freeNewArrayBlock(s32);
@@ -340,7 +340,7 @@ extern "C" s32 gZoneEffectColors[6];
 struct S6_8013D18C { s32 v[6]; };
 extern "C" void **operatorNew(s32, void *);
 extern "C" f32 lbl_80561498;
-extern "C" f32 lbl_805614A4;
+extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 s_floatEpsilon[];
 extern "C" u8 lbl_8055E1BC; /* sudden-death mode is active */
@@ -640,8 +640,8 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
     dir.y = end0.y - end1.y;
 
     bool closerTo0 = (d0.x * d0.x + d0.y * d0.y) < (d1.x * d1.x + d1.y * d1.y);
-    f32 ext0 = closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : lbl_805614A4;
-    f32 ext1 = !closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : lbl_805614A4;
+    f32 ext0 = closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
+    f32 ext1 = !closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
 
     f32 len = (f32)((f64 (*)(f64))mslSqrt)(dir.x * dir.x + dir.y * dir.y);
     f32 minLen = (lbl_805614A8 > len) ? lbl_805614A8 : len;
@@ -673,18 +673,18 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
     f32 dot0 = perp.x * v0.x + perp.y * v0.y;
     f32 dot1 = perp.x * v1.x + perp.y * v1.y;
 
-    if (dot0 * dot1 <= lbl_805614A4) {
+    if (dot0 * dot1 <= kZeroScalar) {
         f32 nx = py;
         f32 ny = -px;
         res = 1;
-        if ((nx * v0.x + ny * v0.y) > lbl_805614A4 || (nx * v1.x + ny * v1.y) > lbl_805614A4) {
+        if ((nx * v0.x + ny * v0.y) > kZeroScalar || (nx * v1.x + ny * v1.y) > kZeroScalar) {
             w0.x = pt0.x - end1.x;
             w0.y = pt0.y - end1.y;
 
             w1.x = pt1.x - end1.x;
             w1.y = pt1.y - end1.y;
 
-            if ((w0.y * perp.x + (-w0.x) * perp.y) > lbl_805614A4 || (w1.y * perp.x + (-w1.x) * perp.y) > lbl_805614A4) {
+            if ((w0.y * perp.x + (-w0.x) * perp.y) > kZeroScalar || (w1.y * perp.x + (-w1.x) * perp.y) > kZeroScalar) {
                 res = 2;
             }
         }
@@ -812,7 +812,7 @@ extern "C" s32 fn_8013D1F0(s32 index) {
     if (magnitude <= s_floatEpsilon[0]) {
         return 0;
     }
-    if (diff > lbl_805614A4) {
+    if (diff > kZeroScalar) {
         signValue = lbl_805614AC;
     } else {
         signValue = lbl_805614BC;
@@ -1233,8 +1233,8 @@ extern "C" void fn_8013E054(void *outPtr, void *objPtr, f32 angle) {
     f32 temp;
     f32 temp2;
     do { temp = nc * negAngle; } while (0);
-    *(f32 *)(out + 4) = lbl_805614A4;
-    *(f32 *)(out + 0x10) = lbl_805614A4;
+    *(f32 *)(out + 4) = kZeroScalar;
+    *(f32 *)(out + 0x10) = kZeroScalar;
     *(f32 *)(out + 0xC) = a + d * angle;
     *(f32 *)(out + 0x8) = b + temp;
     temp2 = negAngle * d;
@@ -1259,14 +1259,14 @@ extern "C" void PSQUATMultiply_v(const Quaternion* a, const Quaternion* b, Quate
 static inline f32 PSQUATMultiply_f32(void *a, void *b) {
     return PSQUATMultiply(a, b);
 }
-extern "C" f32 lbl_80561498, lbl_805614A4;
+extern "C" f32 lbl_80561498, kZeroScalar;
 #pragma push
 #pragma processor 750
 extern "C" void fn_8013E19C(void *arg0, float arg1)
 {
   int s[9];
   float *p = (float *) arg0;
-  float unit = lbl_805614A4;
+  float unit = kZeroScalar;
   void *other;
   p[4] = unit;
   p[1] = unit;
@@ -1310,7 +1310,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
    copies with fn_8013E19C. */
 extern "C" void copyPathNode(void *destPtr, void *srcPtr) {
     /* A path node as fn_8013E054 builds it: the two 3D points of the road's edges at
-       this node (their y is the constant at lbl_805614A4), a short written through
+       this node (their y is the constant at kZeroScalar), a short written through
        invalidateIndex, a flag byte read off the node's source element and, when that flag
        is set, the element's value. */
     struct Node {
@@ -1799,7 +1799,7 @@ extern f32 lbl_80561514;
 extern f32 lbl_80561510;
 extern void applyEffectTimeline(int);
 extern int showContinueMenu(void);
-extern f32 lbl_805614A4;
+extern f32 kZeroScalar;
 extern f32 lbl_805614AC;
 extern f32 lbl_80561530;
 extern f32 lbl_80561538;
@@ -1918,24 +1918,24 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
     labels = (char *)zoneHudLayout;
     if (enabled != 0) {
         delta = getGameElapsedSeconds(dataObj + 0xC8) - *(f32 *)(dataObj + 0xCC);
-        scale = lbl_805614A4;
+        scale = kZeroScalar;
         active = 0;
-        if (delta >= lbl_805614A4) {
+        if (delta >= kZeroScalar) {
             if (delta < *(f32 *)(dataObj + 0xC8)) active = 1;
         }
         if (active != 0) {
             delta = (getTimerFraction((f32 *)(dataObj + 0xC8)) - lbl_80561498) / lbl_80561498;
             factor = lbl_805614AC;
             factor = factor < delta ? factor : delta;
-            factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
-            scale = lbl_805614A4 + factor * lbl_805614AC;
+            factor = factor > kZeroScalar ? kZeroScalar : factor;
+            scale = kZeroScalar + factor * lbl_805614AC;
         } else scale = lbl_805614AC;
         delta = getCurrentGameTime() - *(f32 *)(dataObj + 0x84);
         temp = *(f32 *)(lbl_8042FB3C + 0x24);
-        delta = (delta - temp - lbl_805614A4) / (*(f32 *)(lbl_8042FB3C + 0x20) - lbl_805614A4);
+        delta = (delta - temp - kZeroScalar) / (*(f32 *)(lbl_8042FB3C + 0x20) - kZeroScalar);
         normalized = lbl_805614AC;
         normalized = normalized < delta ? delta : normalized;
-        normalized = normalized > lbl_805614A4 ? lbl_805614A4 : normalized;
+        normalized = normalized > kZeroScalar ? kZeroScalar : normalized;
         factor = normalized * lbl_805614BC;
         progress = lbl_805614AC + factor;
         firstResult = ((VStringFloat *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x394, factor);
@@ -1944,9 +1944,9 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         f29 = *(f32 *)((u8 *)firstResult + 8);
         drawCount = (s32)(lbl_80561520 * progress);
         if (drawCount > 0) {
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_80561528, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
-            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, lbl_805614A4, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, lbl_805614A4, lbl_805614A4, lbl_805614AC, lbl_805614AC);
+            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, kZeroScalar, lbl_80561524, lbl_80561528, kZeroScalar, kZeroScalar, lbl_805614AC, lbl_805614AC);
+            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, kZeroScalar, lbl_80561524, lbl_8056152C, kZeroScalar, kZeroScalar, lbl_805614AC, lbl_805614AC);
+            ((void (*)(unsigned long, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))drawScreenSpaceLines)((unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0), f27, f29, f28, kZeroScalar, lbl_80561524 + lbl_80561528 * (f32)drawCount, lbl_8056152C, kZeroScalar, kZeroScalar, lbl_805614AC, lbl_805614AC);
         }
         ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
         result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
@@ -1958,7 +1958,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         delta = (progress - lbl_80561530) / lbl_80561534;
         factor = lbl_805614AC;
         factor = factor < delta ? delta : factor;
-        factor = factor > lbl_805614A4 ? lbl_805614A4 : factor;
+        factor = factor > kZeroScalar ? kZeroScalar : factor;
         drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, lbl_805614AC + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
     }
 }
@@ -1975,7 +1975,7 @@ extern "C" f32 lbl_80561530;
 extern "C" f32 lbl_80561538;
 extern "C" f32 kHudAlphaMax;
 extern "C" f32 kHudAlphaSlope;
-extern "C" f32 lbl_805614A4, lbl_805614AC, lbl_80561530, lbl_80561538, kHudAlphaMax, kHudAlphaSlope;
+extern "C" f32 kZeroScalar, lbl_805614AC, lbl_80561530, lbl_80561538, kHudAlphaMax, kHudAlphaSlope;
 #pragma push
 #pragma processor 750
 #pragma scheduling on
@@ -1989,7 +1989,7 @@ extern "C" s32 timerFractionToAlpha(f32 fraction) {
 }
 #pragma dont_inline reset
 #pragma pop
-extern float lbl_805614A4, lbl_805614AC, lbl_805614F8, lbl_80561518, lbl_80561544, lbl_80561548;
+extern float kZeroScalar, lbl_805614AC, lbl_805614F8, lbl_80561518, lbl_80561544, lbl_80561548;
 #pragma scheduling on
 extern "C" void fn_8013F498(void *arg0, void *arg1, f32 farg0_in) {
     struct Vec2 {
@@ -2002,19 +2002,19 @@ extern "C" void fn_8013F498(void *arg0, void *arg1, f32 farg0_in) {
     };
     f32 farg0 = farg0_in;
     f32 var_f3 = lbl_805614AC;
-    f32 temp_f0 = (farg0 - lbl_805614A4) / var_f3;
+    f32 temp_f0 = (farg0 - kZeroScalar) / var_f3;
     var_f3 = var_f3 < temp_f0 ? var_f3 : temp_f0;
-    var_f3 = var_f3 > lbl_805614A4 ? var_f3 : lbl_805614A4;
+    var_f3 = var_f3 > kZeroScalar ? var_f3 : kZeroScalar;
     farg0 = farg0 * farg0;
     f32 var_f4 = lbl_805614AC;
     f32 temp_f6 = lbl_80561544 + var_f3 * lbl_805614F8;
     f32 temp_f7;
     f32 temp_f8 = temp_f6 * lbl_80561518;
-    f32 temp_f0_2 = (farg0 - lbl_805614A4) / var_f4;
+    f32 temp_f0_2 = (farg0 - kZeroScalar) / var_f4;
     var_f4 = var_f4 < temp_f0_2 ? var_f4 : temp_f0_2;
-    var_f4 = var_f4 > lbl_805614A4 ? var_f4 : lbl_805614A4;
-    temp_f7 = lbl_805614A4 + var_f4 * lbl_80561548;
-    Vec2 center(lbl_805614A4, temp_f7);
+    var_f4 = var_f4 > kZeroScalar ? var_f4 : kZeroScalar;
+    temp_f7 = kZeroScalar + var_f4 * lbl_80561548;
+    Vec2 center(kZeroScalar, temp_f7);
     center.addTo((Vec2 *)arg0, Vec2((f32)(-temp_f6), temp_f8));
     center.addTo((Vec2 *)arg1, Vec2(temp_f6, (f32)(-temp_f8)));
 }
@@ -2040,12 +2040,12 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
     if (*(s32 *)(self + 0x68) > 0) {
         diff = getGameElapsedSeconds(self + 0x74) - *(f32 *)(self + 0x78);
         active = 0;
-        if (diff >= lbl_805614A4 && diff < *(f32 *)(self + 0x74)) active = 1;
+        if (diff >= kZeroScalar && diff < *(f32 *)(self + 0x74)) active = 1;
         if (active) {
             ratio = (getTimerFraction((f32 *)(self + 0x74)) - lbl_80561538) / lbl_8056154C;
             ratio = lbl_805614AC < ratio ? lbl_805614AC : ratio;
-            ratio = ratio > lbl_805614A4 ? ratio : lbl_805614A4;
-            opacity = lbl_805614A4 + ratio * lbl_805614AC;
+            ratio = ratio > kZeroScalar ? ratio : kZeroScalar;
+            opacity = kZeroScalar + ratio * lbl_805614AC;
             lookup = *(Lookup **)(self + 0x54);
             item = lookup->find(labels + 0x3FC);
             if (item) {
@@ -2069,12 +2069,12 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
         } else {
             diff = getGameElapsedSeconds(self + 0x6C) - *(f32 *)(self + 0x70);
             active = 0;
-            if (diff >= lbl_805614A4 && diff < *(f32 *)(self + 0x6C)) active = 1;
+            if (diff >= kZeroScalar && diff < *(f32 *)(self + 0x6C)) active = 1;
             if (active) {
                 ratio = (getTimerFraction((f32 *)(self + 0x6C)) - lbl_80561538) / lbl_8056154C;
                 ratio = lbl_805614AC < ratio ? lbl_805614AC : ratio;
-                ratio = ratio > lbl_805614A4 ? ratio : lbl_805614A4;
-                opacity = lbl_805614A4 + ratio * lbl_805614AC;
+                ratio = ratio > kZeroScalar ? ratio : kZeroScalar;
+                opacity = kZeroScalar + ratio * lbl_805614AC;
                 item = (*(Lookup **)(self + 0x54))->find(labels + 0x3FC);
                 if (item) {
                     s32 nextIndex = *(s32 *)(self + 0x68) + 1;
@@ -2101,7 +2101,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   f32 outB[2];
   f32 tmp = getGameElapsedSeconds(b + 0xA8) - (*((f32 *) (b + 0xAC)));
   s32 flag = 0;
-  if ((tmp >= lbl_805614A4) && (tmp < (*((f32 *) (b + 0xA8)))))
+  if ((tmp >= kZeroScalar) && (tmp < (*((f32 *) (b + 0xA8)))))
   {
     flag = 1;
   }
@@ -2114,9 +2114,9 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f32 t = (v - lbl_805614E4) / lbl_80561554;
     f32 f = lbl_805614AC;
     f = (f < t) ? (f) : (t);
-    f = (f > lbl_805614A4) ? (f) : (lbl_805614A4);
+    f = (f > kZeroScalar) ? (f) : (kZeroScalar);
     f32 res = lbl_80561558 + (f * lbl_8056155C);
-    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, lbl_805614A4, fn_8013EFBC(outA[1]));
+    ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, kZeroScalar, fn_8013EFBC(outA[1]));
   }
   f32 x = *((f32 *) (b + 0x94));
   if (x < (*((f32 *) (lbl_8042FB3C + 8))))
@@ -2124,7 +2124,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
     f32 one = lbl_805614AC;
     f32 diff = one - q;
-    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) (lbl_8056151C * diff)) << 24) | 0xFFFFFF, (s32) (lbl_80561568 * (one - diff)), *((s32 *) (a0 + 0xA8)), lbl_80561510, lbl_80561560, lbl_80561548, lbl_805614A4, lbl_80561524, lbl_80561564, lbl_805614A4, lbl_805614A4, one, one);
+    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) (lbl_8056151C * diff)) << 24) | 0xFFFFFF, (s32) (lbl_80561568 * (one - diff)), *((s32 *) (a0 + 0xA8)), lbl_80561510, lbl_80561560, lbl_80561548, kZeroScalar, lbl_80561524, lbl_80561564, kZeroScalar, kZeroScalar, one, one);
   }
 }
 #pragma pop
@@ -2168,7 +2168,7 @@ extern "C" s32 zoneEntryNotExpired(const void *zoneMaster, s32 entryIndex) {
     if (*(const s32 *)(entry + 0x11C) != 0) {
         f32 elapsed = getGameElapsedSeconds((void *)(self + 0x74)) - *(const f32 *)(self + 0x78);
         s32 timerRunning = 0;
-        if (elapsed >= lbl_805614A4 /* 0.0f */ && elapsed < *(const f32 *)(self + 0x74)) {
+        if (elapsed >= kZeroScalar /* 0.0f */ && elapsed < *(const f32 *)(self + 0x74)) {
             timerRunning = 1;
         }
         if (timerRunning == 0) {
@@ -2190,7 +2190,7 @@ extern "C" s32 lbl_8055E1C4;
 extern "C" f32 lbl_8056156C, lbl_80561570, lbl_80561574, lbl_80561578, lbl_8056157C, lbl_80561580;
 extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline on
-#define DRAW(tex, mode, x, y, c1, c2) fn_802C8E00(tex, mode, x, y, lbl_805614A4, c1, c2)
+#define DRAW(tex, mode, x, y, c1, c2) fn_802C8E00(tex, mode, x, y, kZeroScalar, c1, c2)
     extern f32 lbl_80559D68, lbl_80559D70, lbl_80559D78;
     extern void *lbl_802F93C4[];
     extern void setUiTextRaw(void *, const char *, void *, ...);
@@ -2245,12 +2245,12 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         {
             d1 = getGameElapsedSeconds(a + 0x7C) - *(f32 *)(a + 0x80);
             s32 flag = 0;
-            if ((d1 >= lbl_805614A4) && (d1 < *(f32 *)(a + 0x7C))) flag = 1;
+            if ((d1 >= kZeroScalar) && (d1 < *(f32 *)(a + 0x7C))) flag = 1;
             if (flag) {
                 d2 = getTimerFraction((f32 *)(a + 0x7C));
                 if (d2 < lbl_805614BC) v26 = lbl_805614BC;
                 else if (d2 > lbl_805614AC) v26 = lbl_805614AC;
-                else if (d2 > lbl_805614A4) v26 = d2 * (-2.0f * d2 * d2) + 3.0f * d2 * d2;
+                else if (d2 > kZeroScalar) v26 = d2 * (-2.0f * d2 * d2) + 3.0f * d2 * d2;
                 else v26 = d2 * (-2.0f * d2 * d2) - 3.0f * d2 * d2;
                 {
                     s32 r1 = (s32)((VStr2 *)*(void **)(a + 0x54))->lookup(base + 0x4A0);
@@ -2263,12 +2263,12 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
         {
             d1 = getGameElapsedSeconds(a + 0x84) - *(f32 *)(a + 0x88);
             s32 flag = 0;
-            if ((d1 >= lbl_805614A4) && (d1 < *(f32 *)(a + 0x84))) flag = 1;
+            if ((d1 >= kZeroScalar) && (d1 < *(f32 *)(a + 0x84))) flag = 1;
             if (flag) {
                 d2 = getTimerFraction((f32 *)(a + 0x84));
                 if (d2 < lbl_805614BC) v26 = lbl_805614BC;
                 else if (d2 > lbl_805614AC) v26 = lbl_805614AC;
-                else if (d2 > lbl_805614A4) v26 = d2 * (-2.0f * d2 * d2) + 3.0f * d2 * d2;
+                else if (d2 > kZeroScalar) v26 = d2 * (-2.0f * d2 * d2) + 3.0f * d2 * d2;
                 else v26 = d2 * (-2.0f * d2 * d2) - 3.0f * d2 * d2;
                 {
                     s32 r1 = (s32)((VStr2 *)*(void **)(a + 0x54))->lookup(base + 0x4C8);
@@ -2282,7 +2282,7 @@ extern "C" void fn_8013FDB0(void *arg0, void *arg1, void *arg2) {
             f32 f30 = getCurrentGameTime();
             register const s32 *tbl = (const s32 *)lbl_802F93C4;
             register f32 f31 = lbl_805614AC;
-            f32 f26 = lbl_805614A4;
+            f32 f26 = kZeroScalar;
             s32 k = 0;
             s32 count, head, cap;
             goto loop_cond;
@@ -2342,7 +2342,7 @@ extern "C" f64 lbl_805614D8;
     s32 shownScore = *(s32 *)(record + 0x10C) - *(s32 *)(record + 0x114);
     f32 sinceLastAdd = getGameElapsedSeconds((void *)(record + 0x98)) - *(f32 *)(record + 0x9C);
     s32 freshAdd = 0;
-    if (sinceLastAdd >= lbl_805614A4 && sinceLastAdd < *(f32 *)(record + 0x98))
+    if (sinceLastAdd >= kZeroScalar && sinceLastAdd < *(f32 *)(record + 0x98))
         freshAdd = 1;
     if (freshAdd != 0 && *(s32 *)(record + 0x80) > 0x32) {
         f32 remainingFrac = lbl_805614AC - getTimerFraction((f32 *)(record + 0x98));
@@ -2374,14 +2374,14 @@ extern "C" char lbl_8032CA58[];
     Bounds *bounds = (Bounds *)boundsPtr;
     f32 axis1Delta = getGameElapsedSeconds((void *)&bounds->low1) - bounds->high1;
     s32 missed = 0;
-    if (axis1Delta >= lbl_805614A4) {
+    if (axis1Delta >= kZeroScalar) {
         if (axis1Delta < bounds->low1)
             missed = 1;
     }
     if (missed == 0) {
         f32 axis0Delta = getGameElapsedSeconds((void *)&bounds->low0) - bounds->high0;
         missed = 0;
-        if (axis0Delta >= lbl_805614A4) {
+        if (axis0Delta >= kZeroScalar) {
             if (axis0Delta < bounds->low0)
                 missed = 1;
         }
@@ -2418,7 +2418,7 @@ extern f32 getCurrentGameTime(void);
     void *temp_r29;
     register void *temp_r28;
     void *temp_r3;
-    if ((temp_f1 >= lbl_805614A4) && (temp_f1 < *(f32 *)((u8 *)item + 0xD8))) {
+    if ((temp_f1 >= kZeroScalar) && (temp_f1 < *(f32 *)((u8 *)item + 0xD8))) {
         var_r0 = 1;
     }
     if (var_r0) {
@@ -2473,24 +2473,24 @@ extern f32 getCurrentGameTime(void);
                 f32 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 f32 x = *(f32 *)((u8 *)item + 0xD8);
                 f32 scaled = x * lbl_80561498;
-                f32 ratio = ((delta - lbl_805614A4)) / (scaled - lbl_805614A4);
+                f32 ratio = ((delta - kZeroScalar)) / (scaled - kZeroScalar);
                 f32 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
-                v = (v > lbl_805614A4) ? v : lbl_805614A4;
-                drawLerpedIcon((s32)sp58, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
+                v = (v > kZeroScalar) ? v : kZeroScalar;
+                drawLerpedIcon((s32)sp58, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), kZeroScalar + (v * lbl_805614AC));
                 delta = getCurrentGameTime() - *(f32 *)((u8 *)item + 0xDC);
                 x = *(f32 *)((u8 *)item + 0xD8);
                 scaled = x * lbl_80561498;
                 ratio = (delta - scaled) / (x - scaled);
                 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
-                v = (v > lbl_805614A4) ? v : lbl_805614A4;
-                drawLerpedIcon((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), lbl_805614A4 + (v * lbl_805614AC));
+                v = (v > kZeroScalar) ? v : kZeroScalar;
+                drawLerpedIcon((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), kZeroScalar + (v * lbl_805614AC));
             } else {
                 f32 ratio = lbl_805614C4 * getTimerFraction((f32 *)((u8 *)item + 0xD8));
                 f32 v = lbl_805614AC;
                 v = (v < ratio) ? v : ratio;
-                v = (v > lbl_805614A4) ? v : lbl_805614A4;
+                v = (v > kZeroScalar) ? v : kZeroScalar;
                 drawLerpedIcon((s32)sp30, (s32)sp8, -1, 0xFFFFFF, *(s32 *)((u8 *)obj + 0xAC), v);
             }
         }
@@ -2551,9 +2551,9 @@ extern "C" void fn_80140B98(void *arg0, void *arg1, s32 arg2) {
     m[0].y = y0 - y1;
     m[0].z = z0 - z1;
     PSVECNormalize(&m[0], &m[0]);
-    m[1].x = lbl_805614A4;
+    m[1].x = kZeroScalar;
     m[1].y = lbl_805614AC;
-    m[1].z = lbl_805614A4;
+    m[1].z = kZeroScalar;
     PSVECCrossProduct(&m[0], &m[1], &m[2]);
     f32 denom = lbl_80561584;
     f32 scale = PSQUATMultiply(arg1, (u8*)arg1 + 0xC) / denom;
@@ -2689,7 +2689,7 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
 #define fmtInt lbl_80559D6C
 #define emptyStr lbl_80559D80
 #define dashStr lbl_80559D84
-#define zeroF lbl_805614A4
+#define zeroF kZeroScalar
 #define oneF lbl_805614AC
 #define bonusBaseF lbl_80561498
 #define gameTimeNow sCurrentGameTime
@@ -2958,7 +2958,7 @@ extern "C" void *fn_80142C28(void *, void *);
 extern "C" void fn_80142C5C(void *, u8 *);
 extern "C" u8 *fn_80142C9C(u8 *, s32);
 extern "C" f32 getCurrentGameTime(void);
-extern "C" f32 lbl_805614A4, lbl_80561498, lbl_805614FC, lbl_80561588;
+extern "C" f32 kZeroScalar, lbl_80561498, lbl_805614FC, lbl_80561588;
 extern "C" u8 lbl_8055E1BC;
 extern "C" u8 lbl_8042FB3C[];
 #pragma scheduling on
@@ -2980,7 +2980,7 @@ extern "C" void fn_80141574(char *arg0) {
         }
     }
     if (((ZoneV9_80141574 *)self)->v9() == 0) {
-        f32 f31 = lbl_805614A4;
+        f32 f31 = kZeroScalar;
         f32 f30;
         f32 f29 = lbl_8056158C;
         cfg = lbl_8042FB3C;
@@ -3078,7 +3078,7 @@ extern "C" void fn_80141574(char *arg0) {
                             }
                         }
                         getRegisteredObject(i);
-                        f32 vf = fn_801420D4(e) != 0 ? lbl_80561498 : lbl_805614A4;
+                        f32 vf = fn_801420D4(e) != 0 ? lbl_80561498 : kZeroScalar;
                         *(f32 *)(e + 0x108) = fn_801429D0(vf, *(f32 *)(e + 0x108) - f29);
                         if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
                             fn_80142B60((void *)*(s32 *)(self + 0x27C));
@@ -3125,7 +3125,7 @@ extern "C" void fn_80141574(char *arg0) {
         }
     } else {
         f32 f0 = *(f32 *)(self + 0x250) - lbl_8056158C;
-        f32 v = lbl_805614A4;
+        f32 v = kZeroScalar;
         v = v < f0 ? f0 : v;
         *(f32 *)(self + 0x250) = v;
         if ((f32)__fabs((f64)v) <= s_floatEpsilon[0]) {
@@ -3356,7 +3356,7 @@ extern "C" u8 fn_80141FA0(void *object) {
 
 extern "C" u8 lbl_8055E1BC;
 extern "C" f32 lbl_8056149C;
-extern "C" f32 lbl_805614A4;
+extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805614AC;
 extern "C" u8 lbl_8055E1BC;
 extern "C" f32 getGameElapsedSeconds(void *);
@@ -3374,7 +3374,7 @@ extern "C" s32 suddenDeathAdjustLevel(void *zone, f32 delta) {
         f32 oldLevel = *(f32 *)(base + 0x94);
         f32 newLevel = lbl_805614AC;
         newLevel = (newLevel < (oldLevel + delta / lbl_8056149C)) ? newLevel : (oldLevel + delta / lbl_8056149C);
-        newLevel = (newLevel > lbl_805614A4) ? newLevel : lbl_805614A4;
+        newLevel = (newLevel > kZeroScalar) ? newLevel : kZeroScalar;
         *(f32 *)(base + 0x94) = newLevel;
         if (oldLevel < (f32)(f64)newLevel) {
             *(f32 *)(base + 0xEC) = (f32)(f64)newLevel - oldLevel;
@@ -3457,19 +3457,19 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     *(f32 *)(b + 0xB4) = getGameElapsedSeconds(b + 0xB0);
     f32 time = getCurrentGameTime() - *(f32 *)(b + 0x84);
     time -= *(f32 *)(lbl_8042FB3C + 0x24);
-    f32 one = lbl_805614A4;
+    f32 one = kZeroScalar;
     f32 span = *(f32 *)(lbl_8042FB3C + 0x20);
     f32 value = lbl_805614AC;
     f32 position = *(f32 *)(lbl_8042FB3C + 0x1C);
     time -= one;
     f32 ratio = time / (span - one);
     value = value < ratio ? value : ratio;
-    value = value > lbl_805614A4 ? value : lbl_805614A4;
-    f32 result = position + value * (lbl_805614A4 - position);
-    if (result > lbl_805614A4) {
+    value = value > kZeroScalar ? value : kZeroScalar;
+    f32 result = position + value * (kZeroScalar - position);
+    if (result > kZeroScalar) {
         f32 current = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 rounded;
-        if (!(current < lbl_805614A4)) {
+        if (!(current < kZeroScalar)) {
             rounded = lbl_80561498 + current;
         } else {
             rounded = current - lbl_80561498;
@@ -3485,7 +3485,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
         f32 second = (f32)*(s32 *)(row + 0xC);
         f32 scaled = first * scale * second;
         f32 adj;
-        if (scaled < lbl_805614A4) {
+        if (scaled < kZeroScalar) {
             adj = scaled - lbl_80561498;
         } else {
             adj = lbl_80561498 + scaled;
@@ -3505,19 +3505,19 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     *(s32 *)(b + 0x54) = *(s32 *)b;
     time = getCurrentGameTime() - *(f32 *)(b + 0x84);
     time -= *(f32 *)(lbl_8042FB3C + 0x24);
-    one = lbl_805614A4;
+    one = kZeroScalar;
     span = *(f32 *)(lbl_8042FB3C + 0x20);
     value = lbl_805614AC;
     position = *(f32 *)(lbl_8042FB3C + 0x1C);
     time -= one;
     ratio = time / (span - one);
     value = value < ratio ? value : ratio;
-    value = value > lbl_805614A4 ? value : lbl_805614A4;
-    result = position + value * (lbl_805614A4 - position);
-    if (result > lbl_805614A4) {
+    value = value > kZeroScalar ? value : kZeroScalar;
+    result = position + value * (kZeroScalar - position);
+    if (result > kZeroScalar) {
         f32 current = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 rounded;
-        if (!(current < lbl_805614A4)) {
+        if (!(current < kZeroScalar)) {
             rounded = lbl_80561498 + current;
         } else {
             rounded = current - lbl_80561498;
@@ -3538,7 +3538,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
         f32 x = *(f32 *)(b + 0x94);
         f32 f = x + *(f32 *)(row + 8) / lbl_8056149C;
         f = f < lbl_805614AC ? f : lbl_805614AC;
-        f = f > lbl_805614A4 ? f : lbl_805614A4;
+        f = f > kZeroScalar ? f : kZeroScalar;
         f64 r = f;
         *(f32 *)(b + 0x94) = f;
         if (x < (f32)r) {
@@ -3587,7 +3587,7 @@ extern "C" void fn_80142650(void *arg0)
       f32 progress = lbl_805614AC;
       f32 f = x + (lbl_8056149C / lbl_8056149C);
       progress = (progress < f) ? (progress) : (f);
-      progress = (progress > lbl_805614A4) ? (progress) : (lbl_805614A4);
+      progress = (progress > kZeroScalar) ? (progress) : (kZeroScalar);
       f64 r = progress;
       *((f32 *) (base + 0x94)) = progress;
       if (x < ((f32) r))
@@ -3650,7 +3650,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
   do { item = items + (arg1 * 0x14); } while (0);
   do { do { do { first = (f32) (*((s32 *) (item + 0x10))); } while (0); } while (0); } while (0);
   value = ((0, first * scale)) * (second = (f32) (*((s32 *) (item + 0xC))));
-  if (value < lbl_805614A4)
+  if (value < kZeroScalar)
   {
  do { out = value - lbl_80561498; } while (0);
   }
@@ -3669,7 +3669,7 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
      * fade has run out it scores nothing.  arg0 is the ZoneMaster and is unused. */
     f32 elapsed = getCurrentGameTime() - *(f32 *)((u8 *)itemEntry + 0x84);
     elapsed -= gTimeBonus.bonusFreeze;
-    f32 zero = lbl_805614A4;         /* 0.0f */
+    f32 zero = kZeroScalar;         /* 0.0f */
     f32 fadeout = gTimeBonus.bonusFadeout;
     f32 progress = lbl_805614AC;     /* 1.0f */
     f32 bonusX = gTimeBonus.bonusX;
@@ -3677,13 +3677,13 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
     f32 fraction = elapsed / (fadeout - zero);
 
     progress = progress < fraction ? progress : fraction;
-    progress = progress > lbl_805614A4 ? progress : lbl_805614A4;
+    progress = progress > kZeroScalar ? progress : kZeroScalar;
 
-    f32 remaining = bonusX + progress * (lbl_805614A4 - bonusX);
-    if (remaining > lbl_805614A4) {
+    f32 remaining = bonusX + progress * (kZeroScalar - bonusX);
+    if (remaining > kZeroScalar) {
         f32 current = gTimeBonus.bonusX;
         f32 rounded;
-        if (!(current < lbl_805614A4)) {
+        if (!(current < kZeroScalar)) {
             rounded = lbl_80561498 + current;   /* 0.5f: round to nearest */
         } else {
             rounded = current - lbl_80561498;
@@ -3703,7 +3703,7 @@ extern "C" s32 isTimerRunning(void *timer) {
     /* Returns true if the elapsed time since the timer's start (offset +4)
      * is in [0, duration) where duration is at offset +0. */
     f32 elapsed = getGameElapsedSeconds(timer) - *(f32 *)((u8 *)timer + 4);
-    return elapsed >= lbl_805614A4 && elapsed < *(f32 *)timer;
+    return elapsed >= kZeroScalar && elapsed < *(f32 *)timer;
 }
 
 extern "C" f32 fn_801429D0(f32 a, f32 b) {
@@ -3740,7 +3740,7 @@ extern "C" void fn_801429F0(void *arg0) {
     f32 var_f2 = lbl_805614AC;
     old = *(f32 *)(p + 0x94);
     var_f2 = (var_f2 < (old + lbl_8056149C / lbl_8056149C)) ? var_f2 : (old + lbl_8056149C / lbl_8056149C);
-    var_f2 = (var_f2 > lbl_805614A4) ? var_f2 : lbl_805614A4;
+    var_f2 = (var_f2 > kZeroScalar) ? var_f2 : kZeroScalar;
     *(f32 *)(p + 0x94) = var_f2;
     if (old < (f32)(f64)var_f2) {
         *(f32 *)(p + 0xEC) = (f32)(f64)var_f2 - old;
@@ -4192,7 +4192,7 @@ extern "C" void setPathFollowerResource(void *, s32);
 extern "C" s32 getSceneCallbackSingleton(void);
 extern "C" void fn_801B8048(void *, void *, void *, f32, f32);
 extern "C" void fn_8013530C(void *, s32, f32, f32, f32);
-extern "C" f32 lbl_805614A4;
+extern "C" f32 kZeroScalar;
 extern "C" f32 lbl_805615A0;
 extern "C" f32 lbl_805615A4;
 extern "C" f32 lbl_805615A8;
@@ -4207,7 +4207,7 @@ extern "C" f32 lbl_805615A8;
     constructPathFollower(transformCtx);
     setPathFollowerResource(transformCtx, ((TObjC *)getSceneCallbackSingleton())->vC(0));
     u8 *linked = *(u8 **)(transformCtx + 0x2C);
-    fn_801B8048(obj, transformCtx, linked, lbl_805614A4,
+    fn_801B8048(obj, transformCtx, linked, kZeroScalar,
                 (*(f32 *)(linked + 8) - lbl_805615A0) - lbl_805615A4);
 
     scaledX = inputPos[0];
@@ -4272,7 +4272,7 @@ extern "C" void fn_80143398(void *obj) {
 static inline float HudEase(float t) {
     if (t < lbl_805614BC) return lbl_805614BC;
     if (t > lbl_805614AC) return lbl_805614AC;
-    if (t > lbl_805614A4) return t * (-2.0f * t * t) + 3.0f * t * t;
+    if (t > kZeroScalar) return t * (-2.0f * t * t) + 3.0f * t * t;
     return t * (-2.0f * t * t) - 3.0f * t * t;
 }
 
@@ -4303,8 +4303,8 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
         if(elapsed<tTotal) {
             f32 fade=(elapsed-tFadeOut1)/(tFadeIn1-tFadeOut1);
             fade=lbl_805614AC<fade ? lbl_805614AC : fade;
-            fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
-            fade=lbl_805614A4+fade*lbl_805614AC;
+            fade=fade>kZeroScalar ? fade : kZeroScalar;
+            fade=kZeroScalar+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7c8));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
             notifyScoreOverlayUpdate(GetPlayerCarIndex(playerIndex),0);
@@ -4327,8 +4327,8 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
             hudDrawWidgetPair(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
             f32 fade=(elapsed-tFadeIn2)/(tFadeStart-tFadeIn2);
             fade=lbl_805614AC<fade ? lbl_805614AC : fade;
-            fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
-            fade=lbl_805614A4+fade*lbl_805614AC;
+            fade=fade>kZeroScalar ? fade : kZeroScalar;
+            fade=kZeroScalar+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7fc));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
             if(bgHandle && fgHandle && style && detailHandle) {
@@ -4829,7 +4829,7 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
     if (result != 0) return;
     elapsed = getGameElapsedSeconds(gate + 0xC8) - *(f32 *)(gate + 0xCC);
     inWindow = 0;
-    if (elapsed >= lbl_805614A4) { /* 0.0 */
+    if (elapsed >= kZeroScalar) { /* 0.0 */
         if (elapsed < *(f32 *)(gate + 0xC8)) inWindow = 1;
     }
     if (inWindow != 0) {
@@ -4837,8 +4837,8 @@ extern "C" void drawLerpedIcon(s32, s32, s32, s32, s32, f32);
         elapsed = (getTimerFraction((f32 *)(gate + 0xC8)) - lbl_80561498) / lbl_80561498; /* 0.5 */
         growth = lbl_805614AC; /* 1.0 */
         growth = growth < elapsed ? growth : elapsed;
-        growth = growth > lbl_805614A4 ? growth : lbl_805614A4;
-        scale = lbl_805614A4 + growth * lbl_805614AC;
+        growth = growth > kZeroScalar ? growth : kZeroScalar;
+        scale = kZeroScalar + growth * lbl_805614AC;
     } else scale = lbl_805614AC;
     {
         void *scene = *(void **)((u8 *)hud + 0x54);
@@ -4951,7 +4951,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
       if (((*((volatile int *) (self + 0x134))) == 1) && (self[0x144] == 0))
       {
         float time = *((float *) (self + 0x138));
-        if ((time > lbl_805614A4) && ((now - time) < lbl_805614AC))
+        if ((time > kZeroScalar) && ((now - time) < lbl_805614AC))
         {
           self[0x144] = 1;
           if (*((int *) (self + 0x140)))
@@ -5018,8 +5018,8 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
         if(elapsed<tTotal) {
             f32 fade=(elapsed-tFadeOut1)/(tFadeIn1-tFadeOut1);
             fade=lbl_805614AC<fade ? lbl_805614AC : fade;
-            fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
-            fade=lbl_805614A4+fade*lbl_805614AC;
+            fade=fade>kZeroScalar ? fade : kZeroScalar;
+            fade=kZeroScalar+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7c8));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7d4));
             notifyScoreOverlayUpdate(GetPlayerCarIndex(playerIndex),0);
@@ -5042,8 +5042,8 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
             hudDrawWidgetPair(*(void **)(hud+0x54),base+0x47c,base+0x48c,0);
             f32 fade=(elapsed-tFadeIn2)/(tFadeStart-tFadeIn2);
             fade=lbl_805614AC<fade ? lbl_805614AC : fade;
-            fade=fade>lbl_805614A4 ? fade : lbl_805614A4;
-            fade=lbl_805614A4+fade*lbl_805614AC;
+            fade=fade>kZeroScalar ? fade : kZeroScalar;
+            fade=kZeroScalar+fade*lbl_805614AC;
             style=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x7fc));
             void *detailHandle=(void *)((TObjC *)*(void **)(hud+0x54))->vC((s32)(base+0x470));
             if(bgHandle && fgHandle && style && detailHandle) {
