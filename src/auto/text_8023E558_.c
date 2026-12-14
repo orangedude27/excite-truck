@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern int lbl_8055F180;
+extern int sParameterDtorRecord;
 extern int sParameterBlock[];
 extern int lbl_8055F188;
 extern void fn_8000D838(void *);
@@ -14,7 +14,7 @@ extern void fn_8000D838(void *);
 void initParameterDefaults(void) {
     int initialValue;
     int *paramArray;
-    fn_8000D838(&lbl_8055F180);
+    fn_8000D838(&sParameterDtorRecord);
     paramArray = sParameterBlock + 1;
     sParameterBlock[0] = 0;
     initialValue = 0x7B;
