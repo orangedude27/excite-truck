@@ -119,18 +119,23 @@ __declspec(section ".data") extern unsigned char roleEntryTable;
 extern float lbl_8055E320;
 #pragma push
 #pragma small_data off
-void *destroyItemRegistryObject(void *self, int shouldDelete) {
-    /* Scalar deleting destructor-like helper: clear three fields, then free the object when requested. */
-    if (self == 0) goto done;
-    if (self == 0) goto after_clear;
-    *(int *)self = 0;
-    *((int *)self + 1) = 0;
-    *((int *)self + 2) = 0;
+/* fn_80128668 = C++ "new" deallocator: MemFreeRing(object, 3); project-wide name freeCppObject
+   is blocked (rename would rebuild 260 units), so alias it locally as elsewhere. */
+#define freeCppObject fn_80128668
+void *destroyItemRegistryObject(void *entry, int deleteEntry) {
+    /* Scalar deleting destructor-like helper: clear the entry's three word fields, then free
+       the object through the ring allocator when deleteEntry is positive; returns the entry. */
+    if (entry == 0) goto done;
+    if (entry == 0) goto after_clear;
+    *(int *)entry = 0;
+    *((int *)entry + 1) = 0;
+    *((int *)entry + 2) = 0;
 after_clear:
-    if (shouldDelete > 0) fn_80128668(self);
+    if (deleteEntry > 0) freeCppObject(entry);
 done:
-    return self;
+    return entry;
 }
+#undef freeCppObject
 
 void fn_801659C8(int subObject) {
     /* Adjust a +0x56C subobject pointer back to its owning TutorialLevel and forward the tutorial-event arguments. */
