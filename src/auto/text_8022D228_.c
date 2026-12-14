@@ -381,14 +381,14 @@ check:
 }
 #pragma dont_inline off
 
-int peekSelectorElementAt(void *arg0, int arg1) {
+/* Read the IndexSelector's element at `index` without keeping the change: wrap the index in, fetch values[index], restore the saved index. */ int peekSelectorElementAt(void *selector, int index) {
     /* Temporarily set the index at +0xC to arg1 via fn_8022DC40, fetch the element
      * at that index with fn_8022DBD4, then restore the saved index and return it. */
-    int saved = *(int *)((char *)arg0 + 0xC);
+    int saved = *(int *)((char *)selector + 0xC);
     int value;
-    fn_8022DC40(arg0, arg1);
-    value = fn_8022DBD4(arg0);
-    fn_8022DC40(arg0, saved);
+    fn_8022DC40(selector, index);
+    value = fn_8022DBD4(selector);
+    fn_8022DC40(selector, saved);
     return value;
 }
 
