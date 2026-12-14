@@ -6,7 +6,7 @@
 
 extern u8 soeventClassTable[];
 extern s32 soeventClassCount;
-extern s32 fn_801D2BF4(s32 *, s32 *);
+extern s32 compareSoeventClassIds(s32 *, s32 *);
 extern void MRModel_ReleaseModel(s32);
 extern s32 binarySearchTable(s32 *, u8 *, s32, s32, s32 (*)(s32 *, s32 *));
 extern void qsort(void *, s32, s32, void *);
@@ -68,7 +68,7 @@ typedef struct { void *pad[0x12]; void (*fn48)(void *, f32 *, void *, s32, s32);
 #pragma dont_inline off
 
 /* qsort/bsearch comparator: order soevent class entries by their id field. */
-s32 fn_801D2BF4(s32 *lhsId, s32 *rhsId) {
+s32 compareSoeventClassIds(s32 *lhsId, s32 *rhsId) {
     return *lhsId - *rhsId;
 }
 
@@ -77,7 +77,7 @@ void fn_801D2C04(void) {
     /* Sort the soevent class table by id so id lookups can binary-search it. */
 #define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount soeventClassCount
-#define SoeventClassCompare fn_801D2BF4
+#define SoeventClassCompare compareSoeventClassIds
     qsort(sSoeventClassTable, sSoeventClassCount, 0x4C4, SoeventClassCompare);
 #undef sSoeventClassTable
 #undef sSoeventClassCount
@@ -88,7 +88,7 @@ s32 searchSoeventClassById(s32 arg0) {
     /* Look up a soevent class entry by id in the sorted class table; returns 0 if the id is non-positive or not found. */
 #define sSoeventClassTable soeventClassTable
 #define sSoeventClassCount soeventClassCount
-#define SoeventClassCompare fn_801D2BF4
+#define SoeventClassCompare compareSoeventClassIds
     s32 sp8;
     sp8 = arg0;
     if (arg0 <= 0) {
