@@ -6302,12 +6302,14 @@ extern "C" void drawCollisionSpace(void *space, s32 x, s32 y, s32 unused, s32 fr
     }
 }
 #pragma pop
-extern "C" void getCollisionSpaceBounds(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
-    /* Compute an axis-aligned bounding box at (arg1,arg2) with size from arg0+8/+C (floats). */
-    *arg3 = arg1;
-    *arg4 = arg2;
-    *arg5 = *arg3 + (s32) *(f32 *)((u8 *)arg0 + 8);
-    *arg6 = *arg4 + (s32) *(f32 *)((u8 *)arg0 + 0xC);
+extern "C" void getCollisionSpaceBounds(void *space, s32 x, s32 y, s32 *outLeft, s32 *outTop,
+                                        s32 *outRight, s32 *outBottom) {
+    /* CollisionSpace vtable slot 3 (the bounds query): store the box origin (x,y), then
+       widen it by the space's float width (+8) and height (+0xC) into right/bottom. */
+    *outLeft = x;
+    *outTop = y;
+    *outRight = *outLeft + (s32) *(f32 *)((u8 *)space + 8);
+    *outBottom = *outTop + (s32) *(f32 *)((u8 *)space + 0xC);
 }
 
 extern "C" s32 isPointInsidePictureBounds(void *self, s32 param1, s32 param2, s32 x, s32 y) {
