@@ -288,7 +288,7 @@ done:
 
 extern void fn_801CD970(int);
 /* If not blocked by isBootOption400Set and mode isChallengeTaskActive is 0, perform action fn_801CD970. */
-void updateAwardEntryDisplay(int arg0) {
+/* Run the award-entry overlay update (fn_801CD970) for one player, unless boot option bit 10 is set or a challenge task is active. */ void updateAwardEntryDisplay(int arg0) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
