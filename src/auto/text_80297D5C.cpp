@@ -167,7 +167,7 @@ extern "C" int singleBitIndex(void *out, int value) {
     return 0;
 }
 
-extern "C" void fn_80297DC8(void *arg0) {
+extern "C" void fillTorchFireEffectArgs(void *arg0) {
     struct Vec3 {
         float x, y, z;
         Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -194,7 +194,7 @@ extern "C" void fn_80297DC8(void *arg0) {
 }
 
     extern "C" void* clearEffectArgs(void*);
-    extern "C" void fn_80297DC8(void*);
+    extern "C" void fillTorchFireEffectArgs(void*);
     extern "C" void* createParticleEffect(void*, void*, void*);
     extern "C" char lbl_80349450[];
     extern void* lbl_8055CA80;
@@ -202,7 +202,7 @@ extern "C" void fn_80297DC8(void *arg0) {
 extern "C" void fn_80297E90(void) {
     char effectInitData[0x98];
     clearEffectArgs(effectInitData);
-    fn_80297DC8(effectInitData);
+    fillTorchFireEffectArgs(effectInitData);
     gTorchFireEffect = createParticleEffect(effectInitData, lbl_80349450, lbl_8055CA80);
 }
 
