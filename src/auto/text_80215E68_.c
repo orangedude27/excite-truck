@@ -37,7 +37,7 @@ extern void setCameraProjection(f32, f32, f32);
 extern s32 drawUiPointerPicture(void);
 extern s32 isUiModeInactive(void);
 extern s32 isBootOption400Set(void);
-extern s32 fn_80230DA0(void);
+extern s32 uiFrameNoopHook(void);
 extern s32 DrawList_shutdown(void);
 extern s32 fn_802C2B48(void);
 extern s32 updateFrameDeltaTime(void);
@@ -405,7 +405,7 @@ void renderUiFrame(void) {
         isBootOption400Set();
     }
     if (lbl_8055F024 != 0) {
-        fn_80230DA0();
+        uiFrameNoopHook();
     }
     DrawList_shutdown();
     fn_802C2B48();

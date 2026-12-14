@@ -36,7 +36,7 @@ extern u8 lbl_8034EEB8_arr[]; /* arena overlay object table, indexed by player *
 extern u8 lbl_802FB69C[]; /* "Your car is impaired." */
 extern s32 fn_80011A5C(s32);
 extern s32 fn_801B84A4(s32);
-extern s32 fn_80230DA0(void);
+extern s32 uiFrameNoopHook(void);
 extern void releaseArtSet(s32);
 extern u8 resultsOverlayVTable[];
 extern u8 lbl_8034EE84[0x100];
@@ -190,12 +190,12 @@ void setPlayerHudOverlay(s32 playerIndex, s32 overlay) {
 }
 #pragma push
 #pragma dont_inline on
-/* Calls fn_80230DA0() only while the flag byte lbl_8055F024 is nonzero. */
+/* Calls uiFrameNoopHook() only while the flag byte lbl_8055F024 is nonzero. */
 void fn_800057BC(void) {
     if (lbl_8055F024 == 0) {
         return;
     }
-    fn_80230DA0();
+    uiFrameNoopHook();
 }
 #pragma pop
 
