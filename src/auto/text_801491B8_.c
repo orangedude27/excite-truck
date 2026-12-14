@@ -1053,17 +1053,17 @@ extern f32 sTimerStep;
 extern void fn_8001DFF0(void);
 extern u32 updateTargetScorePanel(s32, void *, void *, s32);
 extern unsigned long lbl_80559E94;
-void advanceScaledTimer(void *obj) {
+/* Advance the object's +0x8 float timer by sTimerStep, scaled by getGlobalTimeScale() when the game-flow state is 2, otherwise by sOneScale. */ void advanceScaledTimer(void *owner) {
     /* Advance the float timer at +0x8 by a fixed rate, scaled by the frame step
      * when getGameFlowState() reports state 2. */
-    f32 step;
-    s32 state = getGameFlowState() - 2;
-    if (((u32)__cntlzw((u32)state) >> 5) != 0) {
-        step = getGlobalTimeScale();
+    f32 timeScale;
+    s32 flowStateDelta = getGameFlowState() - 2;
+    if (((u32)__cntlzw((u32)flowStateDelta) >> 5) != 0) {
+        timeScale = getGlobalTimeScale();
     } else {
-        step = sOneScale;
+        timeScale = sOneScale;
     }
-    *(f32 *)((u8 *)obj + 8) += sTimerStep * step;
+    *(f32 *)((u8 *)owner + 8) += sTimerStep * timeScale;
 }
 
 s32 fn_8014ADD0(void *arg0) {
