@@ -399,17 +399,3 @@ void releaseCarTextureCache(void) {
         setViewRangeEnabled(viewRangesWereEnabled);
     }
 }
-
-extern int lbl_8055ED6C;
-extern void releaseTextureRef(void);
-extern int RegisterTextureByName(const char *, int);
-extern char lbl_8033BC40[];
-extern int GetRacerCount(void);
-extern unsigned char setViewRangeEnabled(unsigned char);
-extern void drawSplitScreenCenterBands(void);
-extern int anyRacerRacing(void);
-extern void drawSplitScreenDivider(void);
-extern void drawSplitScreenStartFinishText(void);
-extern void drawSplitScreenRacerProgress(void);
-extern int isArenaSlotAvailable(void);
-extern void GetPlayerCarIndex(int);
