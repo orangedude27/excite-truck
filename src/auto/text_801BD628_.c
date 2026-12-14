@@ -697,7 +697,7 @@ void fn_801BEDA8(int *outStates, int *outAngles, int *outWheels, int *outExtra, 
     *outCount = vehicleSlotIndex;
 }
 
-extern char lbl_80436D48[];
+extern char vehicleWorkBuf[];
 extern char lbl_80336A60[];
 extern int lbl_8055A920;
 extern float lbl_805628B4;
@@ -718,7 +718,7 @@ void queryWheelGroundContact(void *arg0, void *arg1, int arg2);
  * resetting the light fields when it is illegal) and refresh the four wheels'
  * ground-contact status, normal and position records. */
 void carPostUpdate(void) {
-#define workBuf       lbl_80436D48  /* scratch copy of one car's mass/cs/cc records */
+#define workBuf       vehicleWorkBuf  /* scratch copy of one car's mass/cs/cc records */
 #define simSlot       lbl_8055A920  /* slot currently handed to the physics step */
 #define illegalPosFmt lbl_80336A60  /* "CarPostUpdate: illegal mass position (%f %f %f)" */
 #define zeroF         lbl_80562838  /* 0.0f */
