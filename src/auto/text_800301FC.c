@@ -1443,7 +1443,7 @@ void __AXDSPInitCallback_80031F90(void) {
 #undef s_dspInitDone
 }
 
-void AXOutDspResumeCallback(void) {
+/* AXOut DSP-task resume callback: if waiting on the assert, run the audio frame here; otherwise just mark the task up. */ void AXOutDspResumeCallback(void) {
     /* AXOut.c's DSP-task resume callback: fn_80032004 stores it at
      * __AXDSPTask + 0x2C, between __AXDSPInitCallback_80031F90 and
      * __AXDSPDoneCallback, and the DSP interrupt runs it when the audio task
