@@ -239,7 +239,7 @@ static inline Vec3 fn_801EC59C_getv(void *property, char *label) {
 }
 }
 #pragma cplusplus reset
-void fn_801EC59C(void *out, void *parent, int index, int value, float scale, float bias) {
+void setupSlopeFromPoints(void *out, void *parent, int index, int value, float scale, float bias) {
     extern char lbl_8055AFDC, lbl_8055AFE4;
     extern float lbl_80562E8C;
     register void *result;
@@ -1574,7 +1574,7 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
     setupGaugeFromConfig((void *)(arg0 + 0x18C), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x1F0,
                 *(int *)((char *)arg0 + 0x3C) + 0x4C, lbl_80562ECC, lbl_80562E88);
-    fn_801EC59C((void *)(arg0 + 0x3D8), (void *)value,
+    setupSlopeFromPoints((void *)(arg0 + 0x3D8), (void *)value,
                 (int)(base + 0x1FC),
                 *(int *)((char *)arg0 + 0x3C) + 0x4C,
                 lbl_80562ECC, lbl_80562E88);
