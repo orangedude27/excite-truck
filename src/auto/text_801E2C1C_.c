@@ -445,11 +445,11 @@ void setTransformZRotation(s32 transformObj, f32 angle) {
 }
 #pragma pop
 /* Copy 9 words from src to dst+0x8..0x28 and set dst+0x2C..0x34 to zero (f32Zero3). */
-void setTransformMatrix(void *arg0, void *arg1) {
+/* Copy a Mat3x3 into the transform object's matrix at +0x08 and clear its translation at +0x2C. */ void setTransformMatrix(void *dst, void *src) {
     f32 zero = f32Zero3;
-    s32 *srcWords = (s32 *)arg1;
-    s32 *dstWords = (s32 *)arg0;
-    f32 *dstFloats = (f32 *)((u8 *)arg0 + 0x2C);
+    s32 *srcWords = (s32 *)src;
+    s32 *dstWords = (s32 *)dst;
+    f32 *dstFloats = (f32 *)((u8 *)dst + 0x2C);
     s32 word8, word7, word6, word5, word4, word3, word2, word1, word0;
     word0 = srcWords[0];
     word1 = srcWords[1];
