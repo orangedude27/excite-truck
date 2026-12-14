@@ -2001,13 +2001,13 @@ extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
 }
 
 #pragma dont_inline on
-extern "C" void setActiveWindowMenuIndex(s32 arg0) {
+extern "C" void setActiveWindowMenuIndex(s32 menuIndex) {
     /* Set the active UI window's menu index, or report if no window is active. */
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
-        ((s32 (*)(s32, s32))setUiMenuIndex)(window, arg0);
+        ((s32 (*)(s32, s32))setUiMenuIndex)(window, menuIndex);
     } else {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D3B0);
+        ((s32 (*)(const char *, ...))Abend_Panic)(STR_UI_SET_MENU_INDEX);
     }
 }
 #pragma dont_inline reset
