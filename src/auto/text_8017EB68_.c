@@ -2068,11 +2068,14 @@ float fn_801817A4(void *object) { return *(float *)((char *)object + 0x334); }
 /* Return the unsigned control-flag byte flag338 (offset 0x338) of this audio-driver object. */
 unsigned char fn_801817AC(void *object) { return ((struct Di718 *)object)->flag338; }
 
-/* RealName: IsSubobjectActiveAt9C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x9C is active per isSupportedBindingType, else 0. */
-int isBrakingActive(void *object) {
+/* Returns 1 if the driver's braking input is active: the game_pad ramp option
+ * (flag340 at +0x340) is set, or the braking binding (slot[3] at +0x9C) is a
+ * supported control type. */
+int isBrakingActive(void *driver) {
+    struct Di718 *d = (struct Di718 *)driver;
     int isActive = 0;
 
-    if (*(unsigned char *)((char *)object + 0x340) != 0 || isSupportedBindingType((char *)object + 0x9C) != 0) {
+    if (d->flag340 || isSupportedBindingType(&d->slot[3]) != 0) {
         isActive = 1;
     }
 
