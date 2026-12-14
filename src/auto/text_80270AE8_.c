@@ -1394,7 +1394,7 @@ void debugPrintPathSample(int label, void *follower, float param) {
 /* RealName: IsFloatStrictlyBetween_802726AC - 1 when value lies strictly between
    the two bounds, whichever order they are given in. isFloatInRangeInclusive adds the two
    endpoints; kept out of line so that caller shares this half. */
-s32 isFloatStrictlyBetween(f32 value, f32 boundA, f32 boundB) {
+/* Return 1 when value lies strictly between the two bounds, whichever order they are given in; isFloatInRangeInclusive adds the two endpoints. */ s32 isFloatStrictlyBetween(f32 value, f32 boundA, f32 boundB) {
     /* Return 1 when value lies strictly between boundA and boundB, whichever order they are given. */
     if (boundA < boundB) {
         return (boundA < value) && (value < boundB);
