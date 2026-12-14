@@ -467,7 +467,7 @@ void callGameStateHandler(void) {
         callback();
 }
 
-void setAudioHooksEnabled(unsigned char enabled) {
+/* Store the enable flag in gAudioHooksEnabled, switch to audio game state 0x12, then install (or remove) the AXFX volume-menu hooks. */ void setAudioHooksEnabled(unsigned char enabled) {
     extern unsigned char gAudioHooksEnabled;
     extern void callGameStateHandler(void);
     extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
