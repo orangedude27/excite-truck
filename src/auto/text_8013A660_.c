@@ -266,8 +266,9 @@ extern char sRttSpeedFactorParam[];
 float getStageElementDelta(void *, void *, void *, void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void setDriverSpeedFactor(int *__restrict arg0) {
-    /* Set the "rtt_speed_factor" parameter to 1.0 on the target object for the given entry id. */
+extern "C" void setDriverSpeedFactor(int *__restrict params) {
+    /* Look up the contest entry in params[0] and set its AI driver target's
+       "rtt_speed_factor" parameter to aiDefaultSpeedBase. */
     struct Target {
         virtual void f0();
         virtual void f1();
@@ -279,7 +280,7 @@ extern "C" void setDriverSpeedFactor(int *__restrict arg0) {
         virtual void f7();
         virtual void f8(char *, float);
     };
-    int entryId = *arg0;
+    int entryId = *params;
     void *entry = getContestSlotEntry(entryId);
     void *owner = getEveRecord(*(int *)((char *)entry + 4));
     Target *target = *(Target **)((char *)owner + 0x80);
