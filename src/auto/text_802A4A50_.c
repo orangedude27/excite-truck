@@ -778,7 +778,7 @@ check:
 void drawAllMistItems(void);
 s32 drawSnowQuadBillboards(s32);
 /* Calls drawSnowQuadBillboards for each registered "spar" object handle in mistItemTable (count mistItemCount). */
-void drawAllMistItems(void) {
+/* Draw each registered mist item's snow quad billboards (iterate mistItemTable up to mistItemCount). */ void drawAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
