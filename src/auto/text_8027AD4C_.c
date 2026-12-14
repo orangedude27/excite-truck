@@ -1068,7 +1068,7 @@ extern char lbl_80347B30[];
 #pragma dont_inline on
 #pragma cplusplus on
 /* Initializes a record with an id and target object, then stores the object's bracket-name string. */
-extern "C" void fn_8027C0D0(void *record, long id, void *obj) {
+extern "C" void initEventPathRecord(void *record, long id, void *obj) {
 #define sBracketName lbl_80347B30
     struct Dummy {
         virtual long m0(char **);
@@ -1237,7 +1237,7 @@ outer_loop:
         tableArray = ctx->innerArray;
         ctx->tableCount = tableCount + 1;
         record = (char *)tableArray + tableCount * 0xC;
-        fn_8027C0D0(record, arg1, outerItem);
+        initEventPathRecord(record, arg1, outerItem);
         innerIndex = 0;
         goto fetch_inner;
 inner_loop:
