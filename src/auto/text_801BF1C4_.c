@@ -8,7 +8,7 @@ extern int lbl_80436D48[4];
 extern int lbl_8055E780;
 extern int lbl_8055E788;
 #pragma scheduling invalid_target
-void fn_801BF1C4(void) {
+void initVehicleWorkPool(void) {
     /* Initialize the object pool at lbl_80436D48 (0x100 entries of 0x10 bytes,
        constructed by fn_801BF210) and its lock/state globals lbl_8055E780/
        lbl_8055E788. */
@@ -19,5 +19,5 @@ void fn_801BF1C4(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801BF1C4_0)(void) = fn_801BF1C4;
+__declspec(section ".ctors") void (* const _ctor_fn_801BF1C4_0)(void) = initVehicleWorkPool;
 #pragma force_active reset
