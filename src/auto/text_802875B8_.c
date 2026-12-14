@@ -403,7 +403,7 @@ void drawWorldGeometryPass(s32 mode) {
     if (mode == 1) {
         if ((u8)gTwoPlayerMode != 0) drawSkidMarks();
     } else {
-        drawSkidMarks(); drawChainLinkFence(); drawArenaMaster(); drawChallengeSubtasks(); fn_802A8DE8(); fn_802AB6D0();
+        drawSkidMarks(); drawChainLinkFence(); drawArenaMaster(); drawChallengeSubtasks(); fn_802A8DE8(); stuntCarEffectResetStub();
     }
 }
 
