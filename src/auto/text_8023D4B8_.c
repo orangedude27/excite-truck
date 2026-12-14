@@ -418,7 +418,7 @@ extern int lbl_8055B860;
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern long UITable_ReadCellText(void *, int, int, int *);
 extern void saveControlBindingOption(const char *, int, int);
-extern void fn_801808DC(void);
+extern void applyDriverOptions(void);
 extern void *initControlBindingEntry(void *, void *);
 extern void fn_8023E504(void *, int *);
 #pragma use_lmw_stmw off
@@ -535,7 +535,7 @@ extern "C" int fn_8023DD80(void) {
         saveControlBindingOption((char *)local, (int)((char **)gDefaultControls)[lbl_8055F194 * 2],
             (int)object->query());
         refreshControlBindings(lbl_8055F190);
-        fn_801808DC();
+        applyDriverOptions();
     }
     return 0;
 }

@@ -272,7 +272,7 @@ extern Unk8017Object *driverInterfaces[4];
 extern signed char lbl_8055E4B8;
 extern signed char lbl_8055E4B9;
 extern signed char driverSystemActive;
-extern void fn_801808DC();
+extern void applyDriverOptions();
 extern void fn_802E8524(int, int);
 
 /* Ball-body vtable method: `child` points 0x1EC into the owning object, so recover
@@ -331,7 +331,7 @@ int initDriverSystem(void) {
     driverInterfaces[1] = (Unk8017Object *)zero;
     driverInterfaces[2] = (Unk8017Object *)zero;
     driverInterfaces[3] = (Unk8017Object *)zero;
-    fn_801808DC();
+    applyDriverOptions();
     return 1;
 }
 #pragma scheduling on
@@ -1449,7 +1449,7 @@ extern int sprintf(char *, const char *, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801808DC(void) {
+void applyDriverOptions(void) {
     char name[64];
     unsigned char flag;
     int keys2[4];
