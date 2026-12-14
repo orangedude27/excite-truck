@@ -624,8 +624,8 @@ typedef signed int s32;
 typedef unsigned char u8;
 void *getSessionOwner(void);
 s32 fn_80270EC4(void *, s32);
-/* RealName: fn_80271578 (reinitialize current object state while preserving a field) */
-void fn_80271578(void) {
+/* RealName: refreshCameraSlotTable (reinitialize current object state while preserving a field) */
+void refreshCameraSlotTable(void) {
 #define savedField temp_r31
 #define obj temp_r30
 #define getCurrentObject getSessionOwner
@@ -1840,9 +1840,9 @@ extern int lbl_8055F54C;
  * entry's mode and re-applies the camera setup when it differs, then stores it back.
  * Writing CAM_TYPE_COUNT (out of range of every real mode) invalidates the cache. */
 #define sLastCamType lbl_8055F54C
-/* fn_80271578: reinitialize the current object (rebuilding its camera record table)
+/* refreshCameraSlotTable: reinitialize the current object (rebuilding its camera record table)
  * while preserving the field at offset 0xC. */
-#define reinitCurrentObject fn_80271578
+#define reinitCurrentObject refreshCameraSlotTable
 #pragma dont_inline on
 void fn_802733C8(void) {
     /* Reinitialize the current object's camera state and invalidate the cached camera
