@@ -145,7 +145,7 @@ extern "C" s32 fn_802168DC(s32, s32);
 extern "C" s32 fn_802168D4(s32);
 extern "C" s32 fn_802168CC(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
-extern "C" char lbl_8033D2E0[];
+extern "C" char gNoActiveWindowMsg[];
 extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
 extern "C" char lbl_8033D274[];
@@ -158,7 +158,7 @@ extern "C" s32 fn_802168DC(s32, s32);
 extern "C" s32 fn_802168D4(s32);
 extern "C" s32 fn_802168CC(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
-extern "C" char lbl_8033D2E0[];
+extern "C" char gNoActiveWindowMsg[];
 extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
 extern "C" char lbl_8033D274[];
@@ -1963,7 +1963,7 @@ extern "C" void disableActiveWindowGroup(s32 groupId) {
     if (window != 0) {
         ((s32 (*)(s32, s32))fn_802168DC)(window, groupId);
     } else {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D2E0);
+        ((s32 (*)(const char *, ...))Abend_Panic)(gNoActiveWindowMsg);
     }
 }
 #pragma scheduling on
