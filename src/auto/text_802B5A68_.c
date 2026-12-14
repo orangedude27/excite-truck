@@ -748,16 +748,16 @@ extern void hudSetEntryText(void *, const char *, ...);
 
 #pragma cplusplus on
 extern "C" void updateCurrentMaterialLabel(void) {
-    /* Show the current material name in the debug UI entry. */
-    class Dummy_802B676C {
+    /* Refresh the "cur_material" debug entry: find the control in the debug UI and show the current material set's name. */
+    class UiFrame {
     public:
-        virtual void m0();
-        virtual Dummy_802B676C *m1(void *);
+        virtual void v0();
+        virtual void *getControl(const char *name);  /* +0x0C: the control's text object */
     };
-    s32 *state = ((s32 *(*)())getCurrentMaterialSet)();
-    Dummy_802B676C *uiRoot = (Dummy_802B676C *)gDebugHandler;
-    uiRoot = uiRoot->m1(strCurMaterialControl);
-    formatDebugTextEntry(uiRoot, strMaterialFormat, *state);
+    s32 *materialSet = ((s32 *(*)())getCurrentMaterialSet)();
+    UiFrame *uiFrame = (UiFrame *)gDebugHandler;
+    uiFrame = (UiFrame *)uiFrame->getControl(strCurMaterialControl);
+    formatDebugTextEntry(uiFrame, strMaterialFormat, *materialSet);
 }
 #pragma cplusplus reset
 
