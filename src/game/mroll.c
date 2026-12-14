@@ -113,7 +113,7 @@ void *MRollStatLabel_deletingDestructor(void *, s32);
 s32 releaseArtSet(s32, s32);
 void *fn_80255758(void *, s32);
 extern char lbl_803425B8[];
-extern s32 lbl_80498810[];
+extern s32 sMRollEndMenuEntry[];
 extern s32 lbl_802FA30C[];
 extern u8 lbl_8055FC8C;
 extern char sMRollRecordOptionVtable[];
@@ -345,7 +345,7 @@ focus0_done:
     Abend_Panic(strings + 0x50, 2);
 focus1_done:
     {
-        const MRollMenuEntry endEntry = *(const MRollMenuEntry *)lbl_80498810;
+        const MRollMenuEntry endEntry = *(const MRollMenuEntry *)sMRollEndMenuEntry;
         MRollMenuEntry entries[38] = {
             MRollMenuEntry(0, 5, &widget),
             MRollMenuEntry(0, 5, &players.p0.menuItem),

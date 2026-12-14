@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern void fn_8000D838(void *);
-extern s32 lbl_80498810[];
+extern s32 sMRollEndMenuEntry[];
 extern s32 lbl_8055F1E8;
 extern s32 lbl_8055F1F0;
 #pragma scheduling invalid_target
@@ -18,13 +18,13 @@ void fn_80243410(void) {
 
     fn_8000D838(&lbl_8055F1E8);
 
-    entryPtr = lbl_80498810 + 1;
-    lbl_80498810[0] = 0;
+    entryPtr = sMRollEndMenuEntry + 1;
+    sMRollEndMenuEntry[0] = 0;
     defaultValue = 0x7B;
-    lbl_80498810[1] = defaultValue;
-    lbl_80498810[2] = 0;
-    lbl_80498810[3] = 0;
-    lbl_80498810[4] = 0;
+    sMRollEndMenuEntry[1] = defaultValue;
+    sMRollEndMenuEntry[2] = 0;
+    sMRollEndMenuEntry[3] = 0;
+    sMRollEndMenuEntry[4] = 0;
 
     lbl_8055F1F0 = 0x7F000000;
 }
