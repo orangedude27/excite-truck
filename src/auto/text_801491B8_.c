@@ -1313,7 +1313,8 @@ s64 fn_8014C770(const f32 *start, const f32 *end, f32 t) {
  * them.  copyDrawRectDescriptor is the same copy.  Reading the source through a volatile
  * pointer is what keeps the compiler from folding the ten loads into an
  * lmw/stmw pair. */
-/* Copy a 0x28-byte 2D draw descriptor field by field (volatile loads keep the ten loads unfolded). */ void copyDrawDesc(void *dst, void *srcObj) {
+/* Copy a 0x28-byte 2D draw descriptor field by field (volatile loads keep the ten loads unfolded). */
+void copyDrawDesc(void *dst, void *srcObj) {
     typedef struct {
         s32 tag;    /* 0x00 which descriptor this is */
         s32 x;      /* 0x04 */
