@@ -16,7 +16,7 @@ void initModuleStatics(void) {
 
     /* Register sModuleStaticDtorRecord on the static-destructor list, reset the
        5-word sModuleStaticBlock block (word 1 = 0x7B) and set sModuleStaticFlags. */
-    fn_8000D838(&sModuleStaticDtorRecord);
+    pushStaticDtorRecord(&sModuleStaticDtorRecord);
     slotPtr = sModuleStaticBlock + 1;
     sModuleStaticBlock[0] = 0;
     value = 0x7B;
