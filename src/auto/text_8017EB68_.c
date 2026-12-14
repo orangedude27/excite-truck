@@ -2069,7 +2069,7 @@ float fn_801817A4(void *object) { return *(float *)((char *)object + 0x334); }
 unsigned char fn_801817AC(void *object) { return ((struct Di718 *)object)->flag338; }
 
 /* RealName: IsSubobjectActiveAt9C (tentative). Returns 1 if object has flag set at 0x340 or the subobject at offset 0x9C is active per isSupportedBindingType, else 0. */
-int fn_801817B4(void *object) {
+int isBrakingActive(void *object) {
     int isActive = 0;
 
     if (*(unsigned char *)((char *)object + 0x340) != 0 || isSupportedBindingType((char *)object + 0x9C) != 0) {
