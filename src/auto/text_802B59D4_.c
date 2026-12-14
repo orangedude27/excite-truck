@@ -19,7 +19,7 @@ extern unsigned char lbl_804BE448[];
 __declspec(section ".sdata") extern unsigned char lbl_8055F9E0[];
 extern void fn_8000D838(void *);
 extern void destroyFirstDebugArray(void *, int);
-extern void destroyDebugGlobalObject(void *, int);
+extern void destroySecondDebugArray(void *, int);
 extern void __register_global_object(void *, void (*)(void *, int), void *);
 static inline InitArrayB59D4 *initArrayB59D4(InitArrayB59D4 *a) {
     a->data = a->storage;
@@ -48,7 +48,7 @@ extern "C" void fn_802B59D4(void)
   temp = base + 0x58;
   ((InitArrayB59D4 *) (base + 0x64))->capacity = 16;
   second->count = 0;
-  __register_global_object((InitArrayB59D4 *) (base + 0x64), destroyDebugGlobalObject, temp);
+  __register_global_object((InitArrayB59D4 *) (base + 0x64), destroySecondDebugArray, temp);
 }
 #pragma pop
 
