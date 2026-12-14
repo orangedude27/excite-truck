@@ -1383,14 +1383,14 @@ void fn_8025567C(void) {
 }
 
 /* Initialize a UI car-model object: store param at +0x120, install vtables, clear state, and run base init. */
-void *CarUIModel_construct(void *obj, s32 param_120) {
-    *(s32 *)((u8 *)obj + 0x120) = param_120;
-    *(void **)obj = lbl_80344B98;
-    *(void **)((u8 *)obj + 0xFC) = lbl_80344BC0;
-    *(s32 *)((u8 *)obj + 0x110) = 0;
-    *(u8 *)((u8 *)obj + 0x114) = 0;
-    setupUICarObject(obj, 0);
-    return obj;
+void *CarUIModel_construct(void *model, s32 screenMode) {
+    *(s32 *)((u8 *)model + 0x120) = screenMode;
+    *(void **)model = lbl_80344B98;
+    *(void **)((u8 *)model + 0xFC) = lbl_80344BC0;
+    *(s32 *)((u8 *)model + 0x110) = 0;
+    *(u8 *)((u8 *)model + 0x114) = 0;
+    setupUICarObject(model, 0);
+    return model;
 }
 
 s32 fn_80255718(s32 ptr, s32 count) {
