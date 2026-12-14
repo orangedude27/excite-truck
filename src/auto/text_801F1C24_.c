@@ -447,15 +447,19 @@ void fn_801F24D4(void *unused, void *head) {
     }
 }
 
-/* Tear down a tree node: release its left/right subtrees and the node's own model. */
-void drawModelInstanceTree(void *arg0, void *arg1) {
-    int stack[12];
-    buildCameraBasis(&stack[0]);
-    fn_802C7730(&stack[0]);
-    if (arg1 != 0) {
-        fn_801F2570(*(int *)((char *)arg1 + 4));
-        DrawModelInstance(*(int *)((char *)*(void **)arg1 + 4));
-        fn_801F2570(*(int *)((char *)arg1 + 8));
+/* Draw the model instances of a cached model-instance tree: build the camera
+ * basis and load the view volume from it (buildCameraBasis + fn_802C7730), then
+ * walk the node's left subtree, the node's own instance and its right subtree.
+ * Tree node layout: +0 model handle (its +4 is the instance id), +4 left child,
+ * +8 right child. */
+void drawModelInstanceTree(void *arg0, void *root) {
+    int basis[12];
+    buildCameraBasis(&basis[0]);
+    fn_802C7730(&basis[0]);
+    if (root != 0) {
+        fn_801F2570(*(int *)((char *)root + 4));
+        DrawModelInstance(*(int *)((char *)*(void **)root + 4));
+        fn_801F2570(*(int *)((char *)root + 8));
     }
 }
 
