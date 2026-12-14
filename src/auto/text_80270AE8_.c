@@ -1398,7 +1398,7 @@ void debugPrintPathSample(int label, void *follower, float param) {
 /* RealName: IsFloatStrictlyBetween_802726AC - 1 when value lies strictly between
    the two bounds, whichever order they are given in. fn_802726EC adds the two
    endpoints; kept out of line so that caller shares this half. */
-s32 fn_802726AC(f32 value, f32 boundA, f32 boundB) {
+s32 isFloatStrictlyBetween(f32 value, f32 boundA, f32 boundB) {
     /* Return 1 when value lies strictly between boundA and boundB, whichever order they are given. */
     if (boundA < boundB) {
         return (boundA < value) && (value < boundB);
@@ -1407,15 +1407,15 @@ s32 fn_802726AC(f32 value, f32 boundA, f32 boundB) {
 }
 #pragma dont_inline reset
 
-extern int fn_802726AC(float, float, float);
+extern int isFloatStrictlyBetween(float, float, float);
 /* RealName: IsFloatInRangeInclusive_802726EC - 1 when value is either bound or
    lies strictly between them (the bounds may come in either order); the strict
-   middle is fn_802726AC. The curve intersection code calls it with
+   middle is isFloatStrictlyBetween. The curve intersection code calls it with
    0.0f..1.0f (lbl_80563F48..lbl_80563F50) so that only quadratic roots falling
    on the segment being tested are kept. */
 int fn_802726EC(float value, float boundA, float boundB) {
     int inRange = 0;
-    if (value == boundA || value == boundB || fn_802726AC(value, boundA, boundB) != 0) {
+    if (value == boundA || value == boundB || isFloatStrictlyBetween(value, boundA, boundB) != 0) {
         inRange = 1;
     }
     return inRange;
