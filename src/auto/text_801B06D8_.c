@@ -429,7 +429,7 @@ s32 fn_801B0DE0(void *obj) {
 s32 fn_801B0DE8(s32 ptr) { return ptr + 4; }
 
 #pragma cplusplus on
-extern "C" s32 fn_801B0DF0(s32 arg0) {
+extern "C" s32 isDeitySlotPcarRecord(s32 arg0) {
     /* Returns nonzero if the deity/AI-truck slot's resource is a PCAR record (magic 0x50434152 at +0x10). */
     struct Dummy {
         virtual void *d0(void *);
@@ -446,7 +446,7 @@ extern "C" s32 fn_801B0DF0(s32 arg0) {
 }
 #pragma cplusplus reset
 extern s32 getDeitySlotForRank(s32);
-extern s32 fn_801B0DF0(s32);
+extern s32 isDeitySlotPcarRecord(s32);
 #pragma cplusplus on
 /* Reserve a deity slot's rank: fail if a player car blocks from this rank up, otherwise lower the request rank past the first player-car slot and succeed. */ extern "C" s32 reserveDeityRank(s32 slotIndex, s32 *minRank) {
     struct DeitySlot {
@@ -464,7 +464,7 @@ extern s32 fn_801B0DF0(s32);
      * (player car) object. Otherwise walk down from the rank below to *minRank
      * and, at the first player-car slot, push *minRank just past it; succeed
      * with 1. getDeitySlotForRank(rank - 1) reads the order table (sDeitySlotOrderTable) and its
-     * result stays in r3 as fn_801B0DF0's slot index -- the cast-call keeps that
+     * result stays in r3 as isDeitySlotPcarRecord's slot index -- the cast-call keeps that
      * (a normal call would let the compiler inline the test). */
     void *slotTable = sDeitySlotTable;
     DeitySlot *slot = (DeitySlot *)((u8 *)slotTable + (slotIndex << 7));
@@ -475,7 +475,7 @@ extern s32 fn_801B0DF0(s32);
     forwardRank = rank;
     while (forwardRank <= (s32)sDeitySlotCount) {
         getDeitySlotForRank(forwardRank - 1);
-        if (((s32 (*)(void))fn_801B0DF0)() != 0) return 0;
+        if (((s32 (*)(void))isDeitySlotPcarRecord)() != 0) return 0;
         forwardRank++;
     }
     requestedRank = *minRank;
@@ -485,7 +485,7 @@ extern s32 fn_801B0DF0(s32);
         floorRank = requestedRank;
     while (backRank >= floorRank) {
         getDeitySlotForRank(backRank - 1);
-        if (((s32 (*)(void))fn_801B0DF0)() != 0) {
+        if (((s32 (*)(void))isDeitySlotPcarRecord)() != 0) {
             *minRank = backRank + 1;
             break;
         }
