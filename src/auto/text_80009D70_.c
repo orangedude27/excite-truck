@@ -81,17 +81,17 @@ u32 fn_8000AC38(void);
 #pragma push
 #pragma processor 750
 /* Deleting-destructor style helper: clears three 32-bit fields and optionally frees the object. */
-void* destroyRegisteredGlobalObject(void* object, s32 shouldDelete) {
-    if (object != 0) {
-        if (object != 0) {
-            *(s32 *)object = 0;
-            *((s32 *)object + 1) = 0;
-            *((s32 *)object + 2) = 0;
+/* Global-object destructor registered by fn_80009CEC: zeroes the object's three header words and, when shouldDelete > 0, frees the block. */ void* destroyRegisteredGlobalObject(void* globalObject, s32 shouldDelete) {
+    if (globalObject != 0) {
+        if (globalObject != 0) {
+            *(s32 *)globalObject = 0;
+            *((s32 *)globalObject + 1) = 0;
+            *((s32 *)globalObject + 2) = 0;
         }
         if (shouldDelete > 0)
-            fn_80128668(object);
+            fn_80128668(globalObject);
     }
-    return object;
+    return globalObject;
 }
 
 #pragma push
