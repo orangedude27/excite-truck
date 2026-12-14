@@ -15,7 +15,7 @@ extern float aiSpeedFactor;
 extern char aiSpeedUseFallback;
 extern float fn_80134B58(float *, float);
 extern float getJitteredElementTime(int, int);
-extern int gameStrcat(char *, int);
+extern int gameStrcat(char *, const char *);
 extern int getDifficultyPrefix(int);
 extern int Abend_Panic(char *, ...);
 extern char STR_AI_TABLE_MISSING_ELEMENT[];
