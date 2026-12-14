@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void fn_802BB824(void);
-extern void fn_802BB7CC(void);
+extern void destroyGlobalRenderEntry(void);
 extern char lbl_8055FA60;
 extern int lbl_8055FA68;
 extern char lbl_804BFFE8[];
@@ -36,6 +36,6 @@ void fn_802BB734(void)
   object->next = ((char *) object) + 0xC;
   object->zero = 0;
   object->size = 4;
-  __register_global_object((void *) object, fn_802BB7CC, base + 0x58);
+  __register_global_object((void *) object, destroyGlobalRenderEntry, base + 0x58);
 }
 #pragma scheduling on

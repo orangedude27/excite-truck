@@ -4,7 +4,7 @@
 int fn_8012C33C(void);
 int RegisterTextureByName(int, int);
 /* Destroys/resets a 12-byte object, zeroing its three fields, and frees it when deleting > 0. */
-void *fn_802BB7CC(void *self, int deleting) {
+void *destroyGlobalRenderEntry(void *self, int deleting) {
     if (self != 0) {
         if (self != 0) {
             *(int *)self = 0;
