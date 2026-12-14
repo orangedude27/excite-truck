@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055F008;
+extern void *gStateDtorRecord;
 extern s32 lbl_8055F010;
 extern s32 lbl_80497E28[];
 void fn_8000D838(void *);
@@ -14,7 +14,7 @@ void initStaticStateBlock(void) {
     s32 trackId;
     s32 *state;
 
-    fn_8000D838(&lbl_8055F008);
+    fn_8000D838(&gStateDtorRecord);
     state = lbl_80497E28 + 1;
     lbl_80497E28[0] = 0;
     trackId = 0x7B;
