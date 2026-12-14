@@ -1171,7 +1171,7 @@ extern int vsprintf(char *s, const char *format, va_list arg);
 extern int sprintf(char *s, const char *format, ...);
 extern void OSReport(const char *msg, ...);
 
-extern void OSReport(const char *msg, ...);
+                                           
 
 extern const char lbl_80313BB0[];
 extern const char lbl_80313BCC[];
@@ -1283,7 +1283,7 @@ extern void fn_80069408(void);
 
 
 extern u8 lbl_80393680[];
-extern void fn_80069408(void);
+                              
 extern void deleteAllDevicesFiber(void);
 
 /* --- WUD paired-device database -------------------------------------------------
@@ -1341,7 +1341,7 @@ extern void fn_80069FE8(void);
 
 extern u8 wudCB[];
 extern u8 lbl_80393058[];
-extern void fn_80069FE8(void);
+                              
 extern u8 fn_8006A1DC(void);
 extern void fn_8006BAD8(u32, u8 *);
 extern s32 SCCheckStatus(void);
@@ -1688,7 +1688,7 @@ extern void fn_8007079C(u16 *p_buf, u16 event);
 
 
 extern u32 fn_8009B0E0(void);
-extern void fn_80070820(void);
+                              
 
 
 extern void fn_80070844(void *p_msg);
@@ -2052,9 +2052,9 @@ extern BOOLEAN bta_hh_tod_spt(void *p_dev_cb, UINT8 sub_class);
 extern void bta_hh_trace_dev_db(void);
 
 
-extern u8 *pBtaHhCfg;
-extern u8 lbl_80315A64[];
-extern void fn_800716F0(void *);
+                     
+                         
+                                
 extern void fn_80076E70(void);
 
 
@@ -3398,7 +3398,7 @@ extern void hidd_proc_repage_timeout(void);
 extern char lbl_803176D0[];
 extern char lbl_803176E8[];
 
-extern void hidd_proc_repage_timeout(void);
+                                           
 
 
 #pragma opt_common_subs off
@@ -3650,7 +3650,7 @@ extern void l2cu_send_peer_connect_rsp(void *, u16, u16);
 extern void l2c_csm_closed(void *, u16, void *);
 extern void l2c_csm_orig_w4_sec_comp(void *, u16, void *);
 extern void l2c_csm_w4_l2ca_connect_rsp(void *, u16, void *);
-extern void l2c_csm_config(void *, L2C_CSM_EVT, void *);
+                                                        
 extern void l2c_csm_term_w4_sec_comp(void *p_ccb, s32 event, void *p_data);
 
 
@@ -3757,7 +3757,7 @@ extern char lbl_8031912C[];
 extern char lbl_80319140[];
 extern void l2c_process_held_packets(u8 timed_out);
 
-extern void l2c_process_held_packets(u8 timed_out);
+                                                   
 
 
 /* One entry of l2cb's LCB pool (l2c_int.h's tL2C_LCB, as this older stack lays it
@@ -4426,7 +4426,7 @@ extern u8 fn_80096670(u8 level);
 
 extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_len, int nest_level);
 
-extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_len, int nest_level);
+                                                                                                          
 
 
 extern void *fn_80096904(void *record, u32 firstId, u32 lastId);
@@ -4450,8 +4450,8 @@ extern void sdp_snd_service_search_req(tCONN_CB *, u8, u8 *);
 
 extern void process_service_search_rsp(void *, UINT8 *, UINT16);
 extern char lbl_8031A028[];
-extern void process_service_search_rsp(void *, UINT8 *, UINT16);
-extern char lbl_8031A028[];
+                                                                
+                           
 
 extern char lbl_8031A050[];
 extern void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len);
