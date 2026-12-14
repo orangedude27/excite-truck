@@ -195,7 +195,7 @@ extern unsigned char sItemRegistry[0x10];
 extern int lbl_8055E304;
 extern s32 sTitleAttrKey;
 extern s32 sNoAttrDefault;
-extern u8 lbl_8055E2DD;
+extern u8 gTutorialSkipSound;
 
 #pragma cplusplus on
 struct Dummy_801619A8 {
@@ -748,7 +748,7 @@ void initContestEntryList(void) {
     LoadIntOptionValue(identSlot + 0xC, sTutorialLevelName, &sTutorialLevelValue);
     lbl_8055E2DC = 0;
     lbl_8055A0B4 = sTutorialLevelValue;
-    lbl_8055E2DD = 0;
+    gTutorialSkipSound = 0;
     buildContestEntries();
     if (*(s32 *)(sItemRegistry + 4) > 1) {
         lbl_8055E304 = 0;
@@ -923,7 +923,7 @@ extern s32 sTutorialLevelValue;
     #define ENTRY_LIST_PTR *((char **)sItemRegistry)
     #define ENTRY_LIST_COUNT *(s32 *)(sItemRegistry + 4)
     #define CURRENT_ENTRY sCurrentContestEntry
-    #define ACTIVE_FLAG lbl_8055E2DD
+    #define ACTIVE_FLAG gTutorialSkipSound
 
     s32 index = SELECTED_INDEX;
     if (index >= 0 && index < ENTRY_LIST_COUNT) {
@@ -1051,7 +1051,7 @@ extern "C" int playNextDashSound(void);
    (triggering playNextDashSound once on the transition) and report that it is done. */
 extern "C" s32 checkContestSubTaskFinished(void) {
     /* If the active challenge sub-task exists and reports completion (virtual slot
-       0x30), play the next dash sound once (while flag lbl_8055E2DD is clear),
+       0x30), play the next dash sound once (while flag gTutorialSkipSound is clear),
        clear that flag and report it is done; otherwise report 0. */
     struct ChallengeSubTask {
         virtual void v0();
@@ -1068,10 +1068,10 @@ extern "C" s32 checkContestSubTaskFinished(void) {
     };
     if (sCurrentContestEntry != 0 &&
         ((ChallengeSubTask *)sCurrentContestEntry)->isFinished() != 0) {
-        if (lbl_8055E2DD == 0) {
+        if (gTutorialSkipSound == 0) {
             playNextDashSound();
         }
-        lbl_8055E2DD = 0;
+        gTutorialSkipSound = 0;
         return 1;
     }
     return 0;
@@ -2897,18 +2897,18 @@ extern s32 setLightAmbientColor(s32);
 #pragma use_lmw_stmw reset
 extern s32 sTitleAttrKey;
 extern s32 sNoAttrDefault;
-extern u8 lbl_8055E2DD;
+extern u8 gTutorialSkipSound;
 /* Handle special key/button inputs (0x58, 0x1B) when a timer/value at +0x8C is above threshold; sets flags and returns nonzero on handled input. */
 s32 handleTutorialLevelInput(void *arg0, s32 arg1) {
     if (*(float *)((char *)arg0 + 0x8C) > lbl_8056185C) {
         if (arg1 == 0x58) {
             if (*(u8 *)((char *)arg0 + 0x90) != 0)
-                lbl_8055E2DD = 1;
+                gTutorialSkipSound = 1;
             *(u8 *)((char *)arg0 + 0x90) = 1;
             return 1;
         }
         if ((u32)arg1 == 0x1B)
-            return (lbl_8055E2DD = 1, 1);
+            return (gTutorialSkipSound = 1, 1);
     }
     return 0;
 }
@@ -3510,7 +3510,7 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
                 updateUiAnimationClock(1);
                 return 1;
             case 0x58: *(u8 *)((u8 *)menu + 4) = 1; return 1;
-            case 0x1B: lbl_8055E2DD = 1; return 1;
+            case 0x1B: gTutorialSkipSound = 1; return 1;
             }
         } else {
             switch (button) {
