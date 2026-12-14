@@ -3269,7 +3269,7 @@ extern "C" void *fn_801FC12C(void *arg0) {
 }
 
 #pragma pop
-extern "C" void *deleteManagedObject(void *object, s32 shouldDelete) {
+/* Deleting destructor for a managed object (createManagedObject): reset the vtable at +0x108 to lbl_8033B418, then free the object via fn_80128668 when shouldDelete is positive. */ extern "C" void *deleteManagedObject(void *object, s32 shouldDelete) {
     /* Destructor-style helper: install the object's vtable and optionally free it. */
 #define vtable_801FC228 lbl_8033B418
 
