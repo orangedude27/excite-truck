@@ -2329,13 +2329,13 @@ int fn_801BF1B8(int, int);
 extern f32 lbl_80561CAC;
 #pragma dont_inline clearTrailerCarPendingFlag
 /* Clears the pending flag and notifies its handler, then resets the object's timer. */
-void clearTrailerCarPendingFlag(void *object) {
+void clearTrailerCarPendingFlag(void *car) {
 #define sZero lbl_80561CAC
-    if (*(unsigned char *)((char *)object + 0x26AC) != 0) {
-        *(unsigned char *)((char *)object + 0x26AC) = 0;
-        fn_801BF1B8(*(int *)((char *)object + 0x1EC), *(unsigned char *)((char *)object + 0x26AC));
+    if (*(unsigned char *)((char *)car + 0x26AC) != 0) {
+        *(unsigned char *)((char *)car + 0x26AC) = 0;
+        fn_801BF1B8(*(int *)((char *)car + 0x1EC), *(unsigned char *)((char *)car + 0x26AC));
     }
-    *(float *)((char *)object + 0x26A8) = sZero;
+    *(float *)((char *)car + 0x26A8) = sZero;
 #undef sZero
 }
 
