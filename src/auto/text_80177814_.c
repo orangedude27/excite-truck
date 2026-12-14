@@ -1085,7 +1085,7 @@ extern void fn_801B2320(void);
 extern void initCollisionSoundManager(void);
 extern void fn_801B5274(void);
 extern void fn_801B52CC(void);
-extern void fn_801B5364(int, void *);
+extern void registerReplayEventHandler(int, void *);
 extern void initPhobPools(void);
 extern void fn_801B8318(void);
 extern void InitAlarmEventQueue(void);
@@ -1260,7 +1260,7 @@ void fn_80178DD4(int arg0)
   field[6] = var_r31;
   loadWeatherSounds(field, 1);
   fn_801D47F4();
-  fn_801B5364(9, (void *) fn_80178C4C);
+  registerReplayEventHandler(9, (void *) fn_80178C4C);
   field = (int *) (&lbl_8055E418);
   seedRngSlot(4, lbl_8055E418, field[1]);
   field = (int *) (&lbl_8055E420);

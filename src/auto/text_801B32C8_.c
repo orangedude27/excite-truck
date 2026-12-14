@@ -38,7 +38,7 @@ extern void initSoundSlotPool(void*);
 extern s32 collisionSoundManager;
 extern u8 lbl_80335D3C[];
 extern s32 operatorNew(s32, void*);
-extern s32 fn_801B5364(s32, void*);
+extern s32 registerReplayEventHandler(s32, void*);
 extern s32 handleReplayCollisionEvent(void*);
 void* initCollisionManager(void*);
 extern void* memset(void*, s32, u32);
@@ -213,8 +213,8 @@ void initCollisionSoundManager(void) {
         check = initCollisionManager(check);
     }
     *(void **)&collisionSoundManager = check;
-    fn_801B5364(1, fn_801B3390);
-    fn_801B5364(0xF, handleReplayCollisionEvent);
+    registerReplayEventHandler(1, fn_801B3390);
+    registerReplayEventHandler(0xF, handleReplayCollisionEvent);
 }
 #pragma pop
 /* Reset all collision-sound history when the game state is restarted.
