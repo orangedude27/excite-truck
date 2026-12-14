@@ -1,7 +1,7 @@
 extern void __AXDSPInitCallback_801769E0(void);
 #pragma dont_inline setAudioHooksEnabled
 #pragma dont_inline setActiveGameState
-extern void fn_8000D000(void *, void *, int);
+extern void applyGameLoopMenuState(void *, void *, int);
 extern void AXFXSetHooks_80210950(void *, int);
 extern float lbl_805601FC, lbl_80560204;
 extern unsigned char gAudioHooksEnabled;
@@ -488,7 +488,7 @@ extern char lbl_802FBF80[];
 #pragma push
 #pragma dont_inline on
 /* Confirm callback of the four-entry game-loop menu (registered with the menu by
- * fn_8000D000(handleGameLoopMenuConfirm, callGameStateHandler, entry); handleMenuInput/handleMenuInputAlternate call it
+ * applyGameLoopMenuState(handleGameLoopMenuConfirm, callGameStateHandler, entry); handleMenuInput/handleMenuInputAlternate call it
  * with the highlighted entry, or with 0 when the menu is cancelled).
  *
  * Entry 1 restarts the run -- physics first, then the participant flags and the
@@ -570,7 +570,7 @@ extern char lbl_802FBF80[];
     }
     if (gAudioHooksEnabled != 0) {
         ((void (*)(int))setActiveGameState)(1);
-        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 2);
+        applyGameLoopMenuState((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 2);
     } else {
         ((void (*)(int))setActiveGameState)(gGameStateIndex);
     }
@@ -583,7 +583,7 @@ extern int isGameplayOverlayActive(int);
 extern int fn_80265D64(void);
 extern int isPhysicsReady(void);
 extern int fn_801E86E8(int, int);
-extern void fn_8000D000(void *, void *, int);
+extern void applyGameLoopMenuState(void *, void *, int);
 extern void Sound_start(void);
 extern void resumeSoundManager(void);
 extern void pauseSoundManager(void);
@@ -635,7 +635,7 @@ event_1b:
     if (Sound_isActive() == 0 &&
         getOverlayFadeValue() == 0 &&
         isGameplayOverlayActive(playerIndex) != 0) {
-        fn_8000D000((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
+        applyGameLoopMenuState((void *)handleGameLoopMenuConfirm, (void *)callGameStateHandler, 0);
         setActiveGameState(1);
     }
     goto done;

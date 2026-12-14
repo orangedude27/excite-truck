@@ -90,7 +90,7 @@ extern s32 getPlayerEntryCount(void);
 }
 
 #pragma scheduling invalid_target
-void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
+void applyGameLoopMenuState(s32 paramA, s32 paramB, s32 paramC) {
     /* InitAudioState: store initial audio params, set active flags, and cache free audio slot. */
 #define sAudioParamA menuConfirmCallback
 #define sAudioActiveFlag audioActiveFlag
@@ -119,11 +119,11 @@ void fn_8000D000(s32 paramA, s32 paramB, s32 paramC) {
 #undef sAudioSlot
 #undef FindFreeAudioSlot
 }
-void fn_8000D000(s32, s32, s32);
+void applyGameLoopMenuState(s32, s32, s32);
 #define sAudioFlagD audioFlagD
 void fn_8000D048(void) {
     /* Initialize the audio state, then set audio flag D active. */
-    ((void (*)(void))fn_8000D000)();
+    ((void (*)(void))applyGameLoopMenuState)();
     sAudioFlagD = 1;
 }
 #undef sAudioFlagD
