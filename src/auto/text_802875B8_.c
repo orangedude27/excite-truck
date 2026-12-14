@@ -204,7 +204,7 @@ void initTransientWorldSystems(s32 scene) {
     fn_8028DF58();
     clearChunkCache();
     initStaticShadows(scene);
-    fn_80297ED4();
+    emptyInitStub();
     fn_8029605C();
     fn_802AC458();
 }

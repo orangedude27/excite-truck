@@ -229,7 +229,7 @@ extern "C" void fn_80297E90(void) {
     gTorchFireEffect = createParticleEffect(effectInitData, lbl_80349450, lbl_8055CA80);
 }
 
-extern "C" void fn_80297ED4(void) {
+extern "C" void emptyInitStub(void) {
     /* Empty placeholder in the subsystem init sequence (initTransientWorldSystems); no work to do. */
 }
 
