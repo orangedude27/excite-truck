@@ -281,7 +281,7 @@ extern unsigned char creditsItemList[];
 
 #pragma scheduling invalid_target
 /* Initialize an object: set its vtable-like base pointer, store an initial field value, then install a callback and mode. */
-void initCreditsCallbackItem(void *object) {
+/* Initializes a type-8 credits page item (callback entry): default name, the uiAnime script get/set callback at +8, flags 2 (update phase). */ void initCreditsCallbackItem(void *object) {
     *(void **)object = &lbl_8055C458;
     fn_80264098(object, 8);
     *(void (**)(void))((char *)object + 8) = fn_80236914;
