@@ -20,13 +20,13 @@ void initGlobalObjectState(void) {
 #define initNode   lbl_8055F378
 #define stateWord  lbl_8055F380
 #define stateBlock lbl_80498E80
-    s32 v;
-    s32 *p;
+    s32 value;
+    s32 *cursor;
     fn_8000D838(&initNode);
-    p = stateBlock + 1;
+    cursor = stateBlock + 1;
     stateBlock[0] = 0;
-    v = 0x7B;
-    stateBlock[1] = v;
+    value = 0x7B;
+    stateBlock[1] = value;
     stateBlock[2] = 0;
     stateBlock[3] = 0;
     stateBlock[4] = 0;
