@@ -20,7 +20,7 @@ extern void fn_80021948(void);
 #define defaultTipsCameraCtor fn_80021948
 
 /* Tips-camera sequence: up to eight 0x70-byte entries. */
-extern char lbl_8035B758[];
+extern char sTipsCameras[];
 
 #pragma push
 #pragma scheduling 603
@@ -29,7 +29,7 @@ extern char lbl_8035B758[];
 void initTipsCameras(void) {
     registerStaticDtor(&sTipsCameraDtorRecord);
     sTipsCameraToken = 0x7F000000;
-    constructArray(lbl_8035B758, defaultTipsCameraCtor, 0, 0x70, 8);
+    constructArray(sTipsCameras, defaultTipsCameraCtor, 0, 0x70, 8);
 }
 #pragma pop
 

@@ -107,7 +107,7 @@ extern char gLoadingTextPath[0x100];
 int KERNEL_GetTimeMs(void);
 extern int lbl_8055D630;
 extern int lbl_8055D634;
-extern char lbl_8035B758[];
+extern char sTipsCameras[];
 extern float lbl_805604BC;
 extern float lbl_805604C0;
 extern float lbl_805604C4;
@@ -364,7 +364,7 @@ void fn_8002017C(void) {
 #define TIPS_PROP_HERMITE (&lbl_80558D98) /* "hermite" */
 
 /* One "camera" entry of the tips sequence (0x70 bytes; up to 8 of them live in
-   the array at lbl_8035B758, their count is lbl_8055D630 and the one being
+   the array at sTipsCameras, their count is lbl_8055D630 and the one being
    shown lbl_8055D634).  getCameraEntryTransform fills the two camera records by name, each
    with the extra float its lookup returns. */
 struct TipsCamera_8035B758 {
@@ -403,7 +403,7 @@ struct TipsCamera_8035B758 {
                     void *startName = item->f14(TIPS_PROP_START);
                     void *endName = item->f14(TIPS_PROP_END);
                     struct TipsCamera_8035B758 *entry =
-                        (struct TipsCamera_8035B758 *)(lbl_8035B758 + lbl_8055D630 * 0x70);
+                        (struct TipsCamera_8035B758 *)(sTipsCameras + lbl_8055D630 * 0x70);
                     lbl_8055D630 += 1;
                     if (getCameraEntryTransform(startName, entry->startCamera, &entry->startCameraParam) == 0) {
                         Abend_Panic(TIPS_MSG_NO_CAM1, startName);
@@ -500,7 +500,7 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
     mat[10] = lbl_805604CC + queryGroundHeight(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6, temp_f7);
     var_f1 = lbl_805604D0;
     if (lbl_8055D630 > 0) {
-        temp_r28 = &lbl_8035B758[lbl_8055D634 * 0x70];
+        temp_r28 = &sTipsCameras[lbl_8055D634 * 0x70];
         var_f31 = lbl_805604D4 * (float)(KERNEL_GetTimeMs() - lbl_8055D638);
         if (var_f31 > *(float*)&((char*)temp_r28)[0x68]) {
             lbl_8055D634 = (lbl_8055D634 + 1) % lbl_8055D630;
