@@ -11,7 +11,7 @@ typedef struct {
 extern f32 f32One2;
 extern f32 f32Zero3;
 extern void setTransformMatrix(void *dst, void *src);
-extern void fn_801E3284(void *out, void *in, s32 arg2);
+extern void computeWorldTransform(void *out, void *in, s32 arg2);
 extern void MRModel_SetInstanceTransform(s32 arg0, void *out);
 extern int sscanf(const char *, const char *, ...);
 extern int stricmp(const char *, const char *);
@@ -308,7 +308,7 @@ void fn_801E323C(s32 *handle) {
 
 #pragma push
 #pragma opt_propagation off
-void fn_801E3284(void *out, void *in, s32 arg2) {
+void computeWorldTransform(void *out, void *in, s32 arg2) {
     struct Matrix { s32 m[9]; };
     struct Vector { s32 v[3]; };
     struct Transform { struct Matrix m; struct Vector v; };
@@ -320,7 +320,7 @@ void fn_801E3284(void *out, void *in, s32 arg2) {
     } local;
     void *next = ((void **)in)[1];
     if (next != 0) {
-        fn_801E3284(&local.parent, next, arg2);
+        computeWorldTransform(&local.parent, next, arg2);
     } else {
         s32 *src = (s32 *)arg2;
         register s32 a11;
@@ -367,12 +367,12 @@ void fn_801E33E4(void *outTransform, void *node) {
     identity[9] = 0.0f;
     identity[10] = 0.0f;
     identity[11] = 0.0f;
-    fn_801E3284(outTransform, node, (s32)identity);
+    computeWorldTransform(outTransform, node, (s32)identity);
 }
 void fn_801E3440(void *outTranslation) {
-    /* Get the world translation from fn_801E3284 and copy its XYZ components. */
+    /* Get the world translation from computeWorldTransform and copy its XYZ components. */
     f32 sp[12];
-    ((void (*)(void *))fn_801E3284)(sp);
+    ((void (*)(void *))computeWorldTransform)(sp);
     *(f32 *)((u8 *)outTranslation + 0) = sp[9];
     *(f32 *)((u8 *)outTranslation + 4) = sp[10];
     *(f32 *)((u8 *)outTranslation + 8) = sp[11];
@@ -406,7 +406,7 @@ void setInstanceWorldTransform(const s32 *modelTransform, s32 baseTransform) {
     s32 worldTransform[12];
 
     if (*modelTransform != -1) {
-        fn_801E3284(&worldTransform[0], (s32 *)modelTransform, baseTransform);
+        computeWorldTransform(&worldTransform[0], (s32 *)modelTransform, baseTransform);
         MRModel_SetInstanceTransform(*modelTransform, &worldTransform[0]);
     }
 }

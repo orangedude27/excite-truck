@@ -508,7 +508,7 @@ extern float PSVECMag(float *);
 extern double sin(double), cos(double);
 extern float dotProduct3(float, float, float, float, float, float);
 extern float lbl_80563070, lbl_80563074, lbl_80563078, lbl_80563080, lbl_80563084;
-extern void fn_801E3284(void *, void *, int);
+extern void computeWorldTransform(void *, void *, int);
 extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void fn_801E5998(void *, void *, void *);
 #pragma scheduling invalid_target
@@ -747,7 +747,7 @@ void fn_80201018(void *object, const float *input, int enabled)
   obj[0xB8 / 4] = obj[0x58 / 4];
   obj[0xBC / 4] = obj[0x5C / 4];
   obj[0xC0 / 4] = obj[0x60 / 4];
-  fn_801E3284(((unsigned char *) object) + 0x64, *((void **) (((unsigned char *) object) + 0x1C)), (int) ((unsigned int *) (scratch + 0x240)));
+  computeWorldTransform(((unsigned char *) object) + 0x64, *((void **) (((unsigned char *) object) + 0x1C)), (int) ((unsigned int *) (scratch + 0x240)));
   {
     float *base = (float *) (scratch + 0x38);
     *((int *) (scratch + 4)) = 0x20;
