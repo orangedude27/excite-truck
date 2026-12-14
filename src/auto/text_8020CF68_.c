@@ -47,7 +47,7 @@ extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
-extern int sVolMenuHandle, lbl_8055EE78, lbl_8055EEA0;
+extern int sVolMenuHandle, sVolMenuSelection, lbl_8055EEA0;
 extern void *lbl_8055EE7C, *lbl_8055EE80;
 extern char lbl_8055EE94;
 extern float lbl_8055EE84, lbl_8055EE88, sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
@@ -141,7 +141,7 @@ extern void setFloatOption(int, char *, float);
 extern void applyEffectsVolume(void);
 extern void fn_8000C730(void);
 extern void fn_8020D0CC(int);
-extern int lbl_8055EE78;
+extern int sVolMenuSelection;
 extern float sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
 extern float lbl_80563320;
 extern char sMusicVolumeOptionKey[], sEffectsVolumeOptionKey[];
@@ -193,12 +193,12 @@ call_four:
 void fn_8020D0CC(int arg0) {
     struct { int sum; int num; } t;
     int r;
-    t.sum = arg0 + lbl_8055EE78;
+    t.sum = arg0 + sVolMenuSelection;
     t.num = t.sum + 3;
     r = t.num % 3;
-    lbl_8055EE78 = r;
+    sVolMenuSelection = r;
     if (r == 2 && (((int (*)(void))fn_8020CF68)() == 0)) {
-        lbl_8055EE78 = (arg0 + lbl_8055EE78 + 3) % 3;
+        sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
     }
     updateUiAnimationClock(1);
     lbl_8055EE9C = lbl_80563320;
@@ -260,7 +260,7 @@ extern "C" void fn_8020D1C8(void) {
 /* Opens the options-menu volume panel: snapshots the current music/effects volumes into its editing and saved slots, mutes the game (volume-dash handle to minimum, sound manager paused, voices rebuilt), resets the selection to the first slider and starts the panel transition. */ void openVolumeOptionsPanel(void) {
     /* this panel's state, laid out in .sbss (see fn_8020D178/fn_8020D1C8) */
 #define volMenuHandle     sVolMenuHandle
-#define volMenuSelection  lbl_8055EE78
+#define volMenuSelection  sVolMenuSelection
 #define volMusicSaved     lbl_8055EE84
 #define volEffectsSaved   lbl_8055EE88
 #define volMusic          sMusicVolume
@@ -423,7 +423,7 @@ extern "C" void fn_8020D2D4(void)
 
           boundedSprintf(bufF0, 0x20, fmt + 0x90, i & 0xFFFFu);
           boundedSprintf(bufD0, 0x20, lbl_8055B63C, i);
-          isSel = i == lbl_8055EE78;
+          isSel = i == sVolMenuSelection;
           {
             Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(bufD0);
             spB0.h = it->h;
@@ -589,7 +589,7 @@ extern "C" void fn_8020D2D4(void)
 
     ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0xF0);
     drawEntryText();
-    if (lbl_8055EE78 == 2)
+    if (sVolMenuSelection == 2)
     {
       ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0x100);
       drawEntryText();
@@ -603,10 +603,10 @@ extern "C" void fn_8020D2D4(void)
 
 #pragma dont_inline on
 /* Update the volume options menu each frame: apply the current music and SFX volume settings, run the menu's per-frame logic, and if the "Reset/Default" option (index 2) is selected but unavailable, move the selection off it.
- * RealName: unknown (rename_symbol disabled). lbl_8055EE78 = menu selection index, sMusicVolume = music volume, sEffectsVolume = SFX/effects volume.
+ * RealName: unknown (rename_symbol disabled). sVolMenuSelection = menu selection index, sMusicVolume = music volume, sEffectsVolume = SFX/effects volume.
  * Calls: setMusicMixerVolume set music mixer volume, SetEffectsVolume set SFX volume, applyEffectsVolume menu tick/commit, fn_8020CF68 reset-option-available check, fn_8020D0CC change selection. */
 void fn_8020DABC(void) {
-#define menuSelection lbl_8055EE78
+#define menuSelection sVolMenuSelection
 #define musicVolume sMusicVolume
 #define sfxVolume sEffectsVolume
     setMusicMixerVolume(musicVolume);
@@ -624,7 +624,7 @@ void fn_8020DABC(void) {
    exit/back (0x58/0xD), re-apply settings (0x53), and ignores unhandled
    messages. Returns 1 if the message was consumed, 0 otherwise. */
 int volumeMenuHandleMessage(int msg) {
-#define menuSelection   lbl_8055EE78
+#define menuSelection   sVolMenuSelection
 #define musicVolume     sMusicVolume
 #define sfxVolume       sEffectsVolume
 #define volTimeVolumeDn lbl_8055EE98
