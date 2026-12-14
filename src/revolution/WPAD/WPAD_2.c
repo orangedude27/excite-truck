@@ -3684,7 +3684,7 @@ void WPADiInit(void) {
 
 // Tear down the active WPAD manager state once (alarm and HID callbacks)
 // without the device-list clear performed by the full WPAD reset path.
-void wpadStopOnce(void) {
+/* Tears WPAD down once (wpadResetDone guard): stop BT device manager, cancel manager alarm, clear HID callback, shut WUD. */ void wpadStopOnce(void) {
     if (wpadResetDone == 0) {
         wpadResetDone = 1;
         bta_dm_post_request();
