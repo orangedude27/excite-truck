@@ -9,16 +9,16 @@ extern int lbl_8055F990;
 extern int gMaterialEntryList[];
 extern int lbl_804BE0F8[];
 extern void resetAndFreeMaterialObject(void);
-void fn_802B1C88(void);
+void initMaterialEntryList(void);
 
 #include <macros.h>
 
-DECL_SECTION(".ctors") funcptr_t D_802ED550 = fn_802B1C88;
+DECL_SECTION(".ctors") funcptr_t D_802ED550 = initMaterialEntryList;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Initializes this module's global object record and registers its static destructor. */
-void fn_802B1C88(void) {
+void initMaterialEntryList(void) {
     fn_8000D838(&lbl_8055F990);
     gMaterialEntryList[0] = (int)((char *)gMaterialEntryList + 12);
     gMaterialEntryList[2] = 0x20;
