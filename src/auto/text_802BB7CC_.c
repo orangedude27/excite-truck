@@ -466,7 +466,7 @@ void normalizeLayerWeights(unsigned char *weights, int changedIndex, int skipInd
     }
 }
 #pragma pop
-extern int fn_802B05DC(void);
+extern int getWaterLayerMode(void);
 extern void *memset(void *, int, unsigned long);
 extern float lbl_80564D00;
 extern float lbl_80564D04;
@@ -486,7 +486,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
     unsigned char *w;
     int result;
     result = 0;
-    cur = fn_802B05DC();
+    cur = getWaterLayerMode();
     if (arg2 != cur) {
         x = fn_802BB928(arg0);
         y = fn_802BB93C(arg1);

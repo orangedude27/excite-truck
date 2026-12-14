@@ -272,7 +272,7 @@ u32 fn_802B5DA0(void) {
 #pragma pop
 
 extern s32 boundedSprintf(char *, s32, const char *, s32);
-extern s32 fn_802B05DC(void);
+extern s32 getWaterLayerMode(void);
 extern s32 parseTaggedInt(const char *, s32);
 __declspec(section ".sdata") extern const char tagScanfFormat[];
 __declspec(section ".sdata") extern const char lbl_8055CE48[]; /* "layer" -- tag parsed by parseTaggedInt */
@@ -311,7 +311,7 @@ extern Fn802B83CCEntry lbl_8034A95C[];
 /* Predicate for the "layer" tag: true when `text` (a string passed as a number,
  * the way these tag helpers take it) carries a "layer:<n>" value naming a water
  * layer other than the one in use.  parseTaggedInt parses the tag and answers -1
- * when it is absent; fn_802B05DC returns the "water_layer" index taken from the
+ * when it is absent; getWaterLayerMode returns the "water_layer" index taken from the
  * game config (gWaterLayerMode, -1 when there is none).
  * Proposed name: IsLayerChangeRequested */
 s32 isLayerChangeRequested(s32 text) {
@@ -319,7 +319,7 @@ s32 isLayerChangeRequested(s32 text) {
     s32 waterLayer;
     s32 result;
     parsedLayer = parseTaggedInt(lbl_8055CE48 /* "layer" */, text);
-    waterLayer = fn_802B05DC();
+    waterLayer = getWaterLayerMode();
     result = 0;
     if ((parsedLayer != -1) && (parsedLayer != waterLayer)) {
         result = 1;
