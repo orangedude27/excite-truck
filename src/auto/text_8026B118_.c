@@ -13,7 +13,7 @@ typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0
 extern int lbl_8055F4D0, lbl_8055F4CC, jumpCamCircleCount;
 extern float lbl_80563D68;
 extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
-extern unsigned char lbl_8049A0E8[];
+extern unsigned char jumpCamSlotStates[];
 extern void *getRegisteredObject(void);
 extern int getActiveRacerCount(void);
 extern void fn_8020C900(int);
@@ -182,7 +182,7 @@ extern "C" void loadJumpCamCircles(void) {
 /* Update one JumpCam slot: toggle or refresh it from the shared per-player table when JumpCam mode is active, otherwise detect the player's circle and enable the slot when close enough to the centre. */ void updateJumpCamSlot(int arg0) {
     /* JumpCam per-slot update.  When the JumpCam mode is active (getActiveRacerCount()==1)
      * and the local player is in JumpCam state (truck +0x1F0 == 0x50), refresh
-     * this slot's state from the shared per-player table lbl_8049A0E8 (eight
+     * this slot's state from the shared per-player table jumpCamSlotStates (eight
      * 16-byte entries).  If the slot is already on, either turn it off when the
      * truck has changed state enough or the slot's timer has expired, or refresh
      * its sound/visual state; if it is off, look up the player's current position
@@ -194,10 +194,10 @@ extern "C" void loadJumpCamCircles(void) {
     unsigned char *p = (unsigned char *)getRegisteredObject();
     if (getActiveRacerCount() == 1 && *(int *)(p + 0x1F0) == 0x50) {
         int off = arg0 << 4;
-        struct Ent *e = (struct Ent *)((char *)lbl_8049A0E8 + off);
+        struct Ent *e = (struct Ent *)((char *)jumpCamSlotStates + off);
         if (e->on != 0) {
             if ((*(int *)(p + 0x2620) >= 2 && t - e->t > lbl_80563D68) ||
-                t - ((struct Ent *)((char *)lbl_8049A0E8 + off))->t > lbl_80563D6C) {
+                t - ((struct Ent *)((char *)jumpCamSlotStates + off))->t > lbl_80563D6C) {
                 unsigned char *o;
                 e->on = 0;
                 o = (unsigned char *)lbl_8055F4D0;
@@ -217,7 +217,7 @@ extern "C" void loadJumpCamCircles(void) {
                 }
                 fn_802C2C68(0, 1);
                 fn_80176A00(2);
-                ((struct Ent *)((char *)lbl_8049A0E8 + off))->v = lbl_80563D70;
+                ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D70;
             }
         } else {
             float pos[2];
@@ -246,7 +246,7 @@ extern "C" void loadJumpCamCircles(void) {
                 tab += 3;
                 j++;
             }
-            if (t - ((struct Ent *)((char *)lbl_8049A0E8 + off))->t < lbl_80563D68 && *(int *)(p + 0x2620) == 0) {
+            if (t - ((struct Ent *)((char *)jumpCamSlotStates + off))->t < lbl_80563D68 && *(int *)(p + 0x2620) == 0) {
                 if (*(float *)(p + 0x64) - QueryGroundHeightAtXZ(p + 0x6C, *(float *)(p + 0x60), *(float *)(p + 0x68)) > lbl_80563D68) {
                     unsigned char *o;
                     e->on = 1;
@@ -262,7 +262,7 @@ extern "C" void loadJumpCamCircles(void) {
                 resumeSoundManager();
                 fn_80176A00(1);
                 fn_8020C900(0);
-                ((struct Ent *)((char *)lbl_8049A0E8 + off))->v = lbl_80563D74;
+                ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D74;
             }
         }
     }
@@ -291,7 +291,7 @@ void fn_8026B69C(void) {
     deleteThreads__6SystemFv_8026B178(&lbl_8055F4D0);
 }
 
-extern unsigned char lbl_8049A0E8[];
+extern unsigned char jumpCamSlotStates[];
 extern int jumpCamCircleCount;
 extern int lbl_8055F4CC, lbl_8055F4D0;
 extern void *memset(void *, int, unsigned int);
@@ -300,8 +300,8 @@ extern void updateJumpCamSlot(int);
 extern void deleteThreads__6SystemFv_8026B178(void *);
 #pragma scheduling invalid_target
 void fn_8026B6D0(void) {
-    /* Clear the per-player state table (lbl_8049A0E8): eight 16-byte entries. */
-    void *stateTable = lbl_8049A0E8;
+    /* Clear the per-player state table (jumpCamSlotStates): eight 16-byte entries. */
+    void *stateTable = jumpCamSlotStates;
     memset(stateTable, 0, 0x80);
 }
 #pragma scheduling on
@@ -319,7 +319,7 @@ void updateAllJumpCamSlots(void) {
  * (Ent.v at +8) into *outValue and return 1; otherwise return 0. */
 int fn_8026B734(int slotIndex, float *outValue) {
     int offset = slotIndex << 4;
-    volatile unsigned char *table = lbl_8049A0E8;
+    volatile unsigned char *table = jumpCamSlotStates;
     if (table[offset] != 0) {
         *outValue = *(float *)(table + offset + 8);
         return 1;
@@ -329,7 +329,7 @@ int fn_8026B734(int slotIndex, float *outValue) {
 
 /* If the given slot is active, apply action 0xB to the specified object and return 1. */
 int fn_8026B768(int slotIndex, int objectIndex) {
-    if (lbl_8049A0E8[slotIndex * 0x10] != 0) {
+    if (jumpCamSlotStates[slotIndex * 0x10] != 0) {
         requestCameraMode(0xB, objectIndex, 0);
         return 1;
     }
@@ -338,6 +338,6 @@ int fn_8026B768(int slotIndex, int objectIndex) {
 
 unsigned char fn_8026B7B4(int slotIndex) {
     // Nonzero if this slot's per-frame state record has its 'on' (active) flag set.
-    return lbl_8049A0E8[slotIndex * 0x10];
+    return jumpCamSlotStates[slotIndex * 0x10];
 }
 
