@@ -2267,7 +2267,7 @@ void fn_801961F8(void) {
  * one 1/60 s frame while the mode runs) has passed 4 s, the driver also forces
  * the drive word at +0x2D0 on: 0x1150 = 0x10 | 0x40 | 0x100 | 0x1000, the same
  * word computeAIDriverControls hands to the steering controller. */
-void fn_801961FC(void *driver) {
+void applyAIDriverOrbitScaling(void *driver) {
     #define DRV_SPEED_SCALAR(driver) (*(float *)((char *)(driver) + 0x28))
     #define DRV_CAR_INDEX(driver) (*(int *)((char *)(driver) + 0x290))
     #define DRV_DRIVE_FLAGS(driver) (*(int *)((char *)(driver) + 0x2D0))
@@ -3917,7 +3917,7 @@ void fn_80198530(AIDriver *o)
     }
     o->flags |= 0x800;
   }
-  fn_801961FC(o);
+  applyAIDriverOrbitScaling(o);
   if (0.0f != o->followBlendX)
   {
     float v = o->input28;
