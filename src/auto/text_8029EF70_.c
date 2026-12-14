@@ -5,14 +5,14 @@ extern int isResourceHandleValid(int);
 extern int releaseTextureRef(int);
 extern int RegisterTextureByName(const char *, int);
 extern int Abend_Log(const char *, ...);
-extern int lbl_8055CAE0;
+extern int sLineTextureHandle;
 extern char lbl_803497D8[];
 extern char lbl_803497E8[];
 #pragma scheduling invalid_target
 void loadLineTexture(void) {
     /* Load the line-effect texture handle; log an error if the handle is invalid. */
-    lbl_8055CAE0 = RegisterTextureByName(lbl_803497D8, 0);
-    if (isResourceHandleValid(lbl_8055CAE0) == 0) {
+    sLineTextureHandle = RegisterTextureByName(lbl_803497D8, 0);
+    if (isResourceHandleValid(sLineTextureHandle) == 0) {
         Abend_Log(lbl_803497E8);
     }
 }
@@ -20,8 +20,8 @@ void loadLineTexture(void) {
 
 void releaseLineTexture(void) {
     /* Release the line-effect texture, if its handle is still valid. */
-    if (isResourceHandleValid(lbl_8055CAE0) != 0) {
-        releaseTextureRef(lbl_8055CAE0);
+    if (isResourceHandleValid(sLineTextureHandle) != 0) {
+        releaseTextureRef(sLineTextureHandle);
     }
 }
 
