@@ -26344,7 +26344,7 @@ finish:
 
 #pragma scheduling off
 /* Compares up to count bytes of two strings; returns the difference of the first differing bytes, or 0 if equal within count. */
-extern "C" s32 fn_800A4B08(u8 *left, u8 *right, s32 count) {
+extern "C" s32 strNCmpBytes(u8 *left, u8 *right, s32 count) {
     while (count != 0) {
         u8 rightByte;
         u8 leftByte = *left;
@@ -26599,7 +26599,7 @@ extern "C" s32 VFiPFSTR_StrNCmp(s32 arg0_, const void *arg1_, s32 arg2_, s32 arg
         if (arg2 == 1) base = *(u8 **)arg0 + arg3;
         else if (arg2 == 2) base = *(u8 **)((u8 *)arg0 + 4) + arg3;
         else base = *(u8 **)((u8 *)arg0 + 8) + arg3;
-        return fn_800A4B08(base, arg1, count);
+        return strNCmpBytes(base, arg1, count);
     }
     if (arg2 == 1) p = (u16 *)(*(u8 **)arg0 + arg3 * 2);
     else p = (u16 *)(*(u8 **)((u8 *)arg0 + 4) + arg3 * 2);

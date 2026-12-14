@@ -7,7 +7,7 @@
 #define VFipf_memset vfMemset
 #define VFipf_strcpy strCopyBytes
 #define VFipf_strcmp strCmpBytes
-#define VFipf_strncmp fn_800A4B08
+#define VFipf_strncmp strNCmpBytes
 #define VFipf_w_strncmp fn_800A4B9C
 #define VFiPFCODE_Divide_Width fn_800A4BF4
 #define VFiPF_GET_LE_U16 fn_800A4C04
