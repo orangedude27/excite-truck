@@ -10259,13 +10259,13 @@ extern "C" void fn_80229AE4(void *self, s32 value1, s32 value2) {
         value2);
 }
 
-extern "C" void moveWidgetBy(void *arg0, s32 arg1, s32 arg2) {
+/* Move this widget relatively by (dx,dy): notify through fn_80219264's virtual Call at the offset position, then shift the stored position pair (+0x248/+0x24C) by the same delta. */ extern "C" void moveWidgetBy(void *widget, s32 dx, s32 dy) {
     /* Forward (arg1,arg2) via fn_80219264, then add them to the object's fields at +0x248 and +0x24C. */
-    ((void (*)(void *, s32, s32))fn_80219264)(arg0, arg1, arg2);
-    s32 temp_r3 = *(s32 *)((u8 *)arg0 + 0x248) + arg1;
-    s32 temp_r0 = *(s32 *)((u8 *)arg0 + 0x24C) + arg2;
-    *(s32 *)((u8 *)arg0 + 0x24C) = temp_r0;
-    *(s32 *)((u8 *)arg0 + 0x248) = temp_r3;
+    ((void (*)(void *, s32, s32))fn_80219264)(widget, dx, dy);
+    s32 newLeft = *(s32 *)((u8 *)widget + 0x248) + dx;
+    s32 newTop = *(s32 *)((u8 *)widget + 0x24C) + dy;
+    *(s32 *)((u8 *)widget + 0x24C) = newTop;
+    *(s32 *)((u8 *)widget + 0x248) = newLeft;
 }
 
 /* Default no-op virtual for this UI widget: returns 0 (unimplemented query). */
