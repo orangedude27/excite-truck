@@ -243,7 +243,7 @@ extern "C" unsigned char gUiSoundGroups[];
 extern "C" char *lbl_8055B6B0;
 
 extern "C" s32 fn_80128668(void);
-extern "C" s32 (*lbl_8055EF0C)(s32 *);
+extern "C" s32 (*sUiFlowResultCallback)(s32 *);
 extern "C" s32 requestFade(s32);
 /* Deleting-destructor thunk for the UI global object at lbl_80489C88+0x6630: clears its three header words, frees it through the ring allocator when deleteFlag > 0, and returns the object. */ extern "C" void *destroyUiGlobalObject(void *obj, s32 deleteFlag) {
     /* Reset the object's three 32-bit fields to 0, then free it when arg1 > 0 (deleting-destructor helper). */
@@ -564,7 +564,7 @@ extern "C" int isUiModeInactive(void) {
 
 #pragma scheduling invalid_target
 extern "C" void requestFadeFromResultCallback(void) {
-#define sResultCallback lbl_8055EF0C
+#define sResultCallback sUiFlowResultCallback
 #define RequestResult requestFade
     /* Query an optional callback for a result value and, if provided, request it. */
     s32 result;
@@ -649,7 +649,7 @@ extern "C" s32 fn_802121D4(s32 ptr, s32 count) {
     return ptr;
 }
 
-extern s32 (*lbl_8055EF0C)(s32 *);
+extern s32 (*sUiFlowResultCallback)(s32 *);
 extern "C" s32 fn_80212214(s32 bits) {
     /* Bit-preserving cast: copy the argument's 32 bits into the s32 result via memcpy. */
     s32 value;
@@ -1736,9 +1736,9 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     fn_802141A0(&window, descriptor, arg1, arg2, arg3, 0);
     pumpAndResetPointerEvents();
     ClearKeyHistory();
-    savedResultCallback = lbl_8055EF0C;
+    savedResultCallback = sUiFlowResultCallback;
     UiGroup_SelectWidgetById(window, 0);
-    lbl_8055EF0C = *(s32 (**)(s32 *))((char *)descriptor + 8);
+    sUiFlowResultCallback = *(s32 (**)(s32 *))((char *)descriptor + 8);
     flowData = *(void **)descriptor;
     {
         register void *obj = window;
@@ -1749,7 +1749,7 @@ extern "C" s32 runDescriptorUiFlow(void *descriptor, s32 arg1, s32 arg2, s32 arg
     if (lbl_8055EF40 != 0) fn_802E3D00();
     fn_80236950();
     destroyWidgetWindow(window);
-    lbl_8055EF0C = savedResultCallback;
+    sUiFlowResultCallback = savedResultCallback;
     destroyLayoutBuilder(descriptor);
     heapAfter = fn_80128314(0);
     if (heapAfter != heapBefore) {
