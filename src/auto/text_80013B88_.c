@@ -8,7 +8,7 @@ extern int fn_8000D838(void*);
 #pragma opt_propagation off
 /* Initialize a small state block: chain this unit's static-destructor record
  * onto the global list, zero the five state words, and set the second to 123. */
-void fn_80013B88(void) {
+void initStateBlockFields(void) {
     int initialValue;
     fn_8000D838(&gUnitStaticDtorRecord);
     gStateWords[0] = 0;
