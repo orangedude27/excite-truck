@@ -1043,12 +1043,12 @@ extern "C" float randFloatInRange(int, void*, float, float);
 extern "C" float readFrameTime(void);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" const char lbl_8033B790[];
-extern "C" void* initLinearPathTMH(void* obj) {
+extern "C" void* initLinearPathTMH(void* self) {
     /* Initialize a LinearPathTMH object: install its vtable, clear fields, reset entry count. */
-    *(const char**)obj = lbl_8033B790;
-    memset((char*)obj + 4, 0, 0x30);
-    *(int*)((char*)obj + 0x34) = 0;
-    return obj;
+    *(const char**)self = lbl_8033B790;
+    memset((char*)self + 4, 0, 0x30);
+    *(int*)((char*)self + 0x34) = 0;
+    return self;
 }
 
 static inline void SwapEndianRecords_801FE1D8(unsigned char *b, int count) {
