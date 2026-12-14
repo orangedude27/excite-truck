@@ -436,7 +436,7 @@ s32 binkGetTimeMs(void) {
 extern void* fn_8011FF24(void);
 extern void *axfxAllocBufferBlock(s32);
 /* Add (size + current pending allocation base) to the state's pending-size field and commit a block of `size`. */
-void fn_80116DDC(void* state, s32 size) {
+void BinkMgr_AllocMem(void* state, s32 size) {
     void* pendingBase = fn_8011FF24();
     s32* stateWords = (s32*)state;
     s32 pendingTotal = stateWords[0x290 / 4];
@@ -1028,7 +1028,7 @@ err_close:
         fn_8011FE20((u32 **)(local.state + 0x250), *(u32 *)(local.state + 0xD0) * 4);
     }
     {
-        allocated = ((struct BinkObj *(*)(void *, s32))fn_80116DDC)(local.state, 0x388);
+        allocated = ((struct BinkObj *(*)(void *, s32))BinkMgr_AllocMem)(local.state, 0x388);
         if (allocated == 0) {
 err_oom:
             fn_80116E2C((const u8 *)(lbl_802F6528 + 0x59));
@@ -1122,7 +1122,7 @@ err_oom:
                 *(u32 *)(record + 0x1C) = 0;
             }
             if (needsCopy) {
-                copiedMetadata = ((void *(*)(void *, s32))fn_80116DDC)(allocated, 0x78);
+                copiedMetadata = ((void *(*)(void *, s32))BinkMgr_AllocMem)(allocated, 0x78);
                 allocated->field_384 = copiedMetadata;
                 if (copiedMetadata == 0) {
 err_free_alloc:
@@ -1171,7 +1171,7 @@ err_free_alloc:
             }
             if (arg1 & 0x2000) {
                 begin = (allocated->field_28 + 8) - (allocated->field_EC[0] & ~1);
-                buffer = ((void *(*)(void *, s32))fn_80116DDC)(allocated, begin);
+                buffer = ((void *(*)(void *, s32))BinkMgr_AllocMem)(allocated, begin);
                 allocated->field_E8 = buffer;
                 if (buffer == 0) {
                     oldBuffer = allocated->field_B8;
@@ -1189,7 +1189,7 @@ err_free_alloc:
             } else {
                 fn_8011FE20(&allocated->field_E4,
                             allocated->field_C8);
-                buffer = ((void *(*)(void *, s32))fn_80116DDC)(
+                buffer = ((void *(*)(void *, s32))BinkMgr_AllocMem)(
                     allocated, allocated->field_238);
                 allocated->field_234 = buffer;
                 if (buffer == 0)
@@ -1256,7 +1256,7 @@ err_free_alloc:
                         *(u32 *)((u8 *)allocated->field_244 + tableOffset)];
                     *(u32 *)((allocated->field_2F0 + dstOffset) + 0x28) = (size + 0xFF) & ~0xFF;
                     *(void **)((allocated->field_2F0 + dstOffset) + 0x2C) =
-                        ((void *(*)(void *, s32))fn_80116DDC)(
+                        ((void *(*)(void *, s32))BinkMgr_AllocMem)(
                             allocated, *(s32 *)((allocated->field_2F0 + dstOffset) + 0x28));
                     if (*(u32 *)((allocated->field_2F0 + dstOffset) + 0x2C) == 0) {
                         ((void (*)(void *))*(void **)((allocated->field_2F0 + dstOffset) + 0x1C))((allocated->field_2F0 + dstOffset));
