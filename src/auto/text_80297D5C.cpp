@@ -1723,24 +1723,24 @@ extern "C" void fn_8029A8A4(void *slots, void *slotIndex) {
 }
 
 /* Resets eight 0x2C-byte slots (float at +0x24, flag byte at +0x28) to their default value and cleared state. */
-extern "C" void resetBoostFireSlots(void *state) {
-    float value = minusOneConstant;
-    *(unsigned char *)((char *)state + 0x28) = 0;
-    *(float *)((char *)state + 0x24) = value;
-    *(float *)((char *)state + 0x50) = value;
-    *(unsigned char *)((char *)state + 0x54) = 0;
-    *(float *)((char *)state + 0x7C) = value;
-    *(unsigned char *)((char *)state + 0x80) = 0;
-    *(float *)((char *)state + 0xA8) = value;
-    *(unsigned char *)((char *)state + 0xAC) = 0;
-    *(float *)((char *)state + 0xD4) = value;
-    *(unsigned char *)((char *)state + 0xD8) = 0;
-    *(float *)((char *)state + 0x100) = value;
-    *(unsigned char *)((char *)state + 0x104) = 0;
-    *(float *)((char *)state + 0x12C) = value;
-    *(unsigned char *)((char *)state + 0x130) = 0;
-    *(float *)((char *)state + 0x158) = value;
-    *(unsigned char *)((char *)state + 0x15C) = 0;
+/* Resets the boost-fire manager's eight 0x2C-byte slots: float at +0x24 back to the default -1.0f and its flag byte at +0x28 cleared. */ extern "C" void resetBoostFireSlots(void *manager) {
+    float defaultValue = minusOneConstant;
+    *(unsigned char *)((char *)manager + 0x28) = 0;
+    *(float *)((char *)manager + 0x24) = defaultValue;
+    *(float *)((char *)manager + 0x50) = defaultValue;
+    *(unsigned char *)((char *)manager + 0x54) = 0;
+    *(float *)((char *)manager + 0x7C) = defaultValue;
+    *(unsigned char *)((char *)manager + 0x80) = 0;
+    *(float *)((char *)manager + 0xA8) = defaultValue;
+    *(unsigned char *)((char *)manager + 0xAC) = 0;
+    *(float *)((char *)manager + 0xD4) = defaultValue;
+    *(unsigned char *)((char *)manager + 0xD8) = 0;
+    *(float *)((char *)manager + 0x100) = defaultValue;
+    *(unsigned char *)((char *)manager + 0x104) = 0;
+    *(float *)((char *)manager + 0x12C) = defaultValue;
+    *(unsigned char *)((char *)manager + 0x130) = 0;
+    *(float *)((char *)manager + 0x158) = defaultValue;
+    *(unsigned char *)((char *)manager + 0x15C) = 0;
 }
 
 extern float s_floatEpsilon;
