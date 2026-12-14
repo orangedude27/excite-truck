@@ -1152,7 +1152,7 @@ void fn_80265618(void *timer) {
 
 #pragma dont_inline on
 /* Advance a countdown timer and mark it complete when it expires. */
-void fn_8026562C(void *timer) {
+void updateCreditsCountdownItem(void *timer) {
     extern float s_floatEpsilon[];
     extern float getFrameDeltaTime();
     fn_802645EC();
