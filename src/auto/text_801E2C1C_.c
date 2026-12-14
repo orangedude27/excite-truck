@@ -353,7 +353,9 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
 }
 #pragma pop
 void computeNodeWorldTransform(void *outTransform, void *node) {
-    /* Compute a node's world transform from the identity matrix (3x3 rotation + translation). */
+    /* World transform of a model node when there is no extra base transform: compose
+     * the node's local 3x3 matrix + translation with its parent chain starting from
+     * the identity matrix, and write the 12-word result to outTransform. */
     f32 identity[12];
     identity[0] = 1.0f;
     identity[1] = 0.0f;
