@@ -344,15 +344,15 @@ float fn_801DFE94(double x, double y) {
 
 typedef void (*Fn)(void *);
 #pragma cplusplus on
-extern "C" void drawArtPanelThroughObject(void *arg0, int arg1, int arg2, int arg3) {
-    /* Forward helper: fetch an object from arg0's vtable (slot 2) and pass it with (arg2, arg3) to drawArtPanel. arg1 is unused. */
-    struct VTableSlot2 {
+extern "C" void drawArtPanelThroughObject(void *object, int unused, int color, int drawList) {
+    /* Draw the art that the object's vtable returns (slot 2) with the given colour index and draw list. */
+    struct ObjectVTable {
         virtual void d0();
         virtual void d1();
         virtual void *getTarget();
     };
-    void *target = ((VTableSlot2 *)arg0)->getTarget();
-    ((void (*)(void *, int, int))drawArtPanel)(target, arg2, arg3);
+    void *target = ((ObjectVTable *)object)->getTarget();
+    ((void (*)(void *, int, int))drawArtPanel)(target, color, drawList);
 }
 #pragma cplusplus reset
 /* Return the vehicle stored in the car table (gCarTable) at the given slot index. */
