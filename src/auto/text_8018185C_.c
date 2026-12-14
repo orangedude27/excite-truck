@@ -3107,7 +3107,7 @@ extern void resetSceneLights(void *);
 extern void fn_801BEB30(int, int *);
 #pragma push
 #pragma opt_common_subs on
-#pragma scheduling on
+#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_8018AF04(void *arg0) {
     struct Wheel_AF04 {
