@@ -4500,9 +4500,9 @@ extern "C" s32 fn_800BA204(s32 handle) {
 }
 
 /* Clears SD/device state flags and resets related fields in the global state block. */
-extern "C" s32 detachSdCardDevice(s32 arg0) {
+/* Releases an SD card device: validates the handle, clears the driver's initialized and attached flags, then resets the stored device id and card status byte. */ extern "C" s32 detachSdCardDevice(s32 handle) {
     u32 flags;
-    if (arg0 == 0) return 1;
+    if (handle == 0) return 1;
     flags = *(volatile u32 *)VFiPFSD_state;
     if (flags & 2) *(volatile u32 *)VFiPFSD_state &= 0xFFFFFFFD;
     (void)*(volatile u32 *)VFiPFSD_state;
