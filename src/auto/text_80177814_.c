@@ -544,7 +544,7 @@ void fn_80178290(void) {
     }
 }
 extern char mutablePhobClassName[];
-extern char lbl_80338400[];
+extern char mutablePhobVtable[];
 void *fn_8017B0B0(void *);
 #pragma scheduling invalid_target
 /* Creates a new MutablePhob (a movable physics object): asks the heap for its
@@ -558,7 +558,7 @@ void *fn_801782C8(void) {
 #define heapAlloc       operatorNew
 #define phobCtor        fn_8017B0B0
 #define mutablePhobName mutablePhobClassName
-#define mutablePhobVtbl lbl_80338400
+#define mutablePhobVtbl mutablePhobVtable
 
     struct MutablePhob *object =
         (struct MutablePhob *)heapAlloc(0x29C, (void *)&mutablePhobName[0]);

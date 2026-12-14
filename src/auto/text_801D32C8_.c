@@ -80,7 +80,7 @@ extern "C" void Abend_Panic(const char *, ...);
 
 extern int fn_80128668(void *);
 extern int fn_80179EE8(int);
-extern char lbl_80338400[16];
+extern char mutablePhobVtable[16];
 extern float lbl_80562AAC;
 extern float lbl_80562AB8;
 extern float lbl_80562ABC;
@@ -307,14 +307,14 @@ int phobTypeFromName(const char *typeName) {
 }
 
 #pragma scheduling invalid_target
-/* Destructor for a mut_phob physics object (vtable lbl_80338400): resets its
+/* Destructor for a mut_phob physics object (vtable mutablePhobVtable): resets its
    child count (+0x28) and fields at +0x24/+0x2C, invokes the base destructor
    fn_80179EE8, and optionally frees the object. */
 /* Destroy a mut_phob physics object: reset its child count and fields, run the base (stream-object) destructor, and free it via the ring heap when shouldFree > 0. */ void *destroyPhobObject(void *thisPtr, int shouldFree) {
     if (thisPtr != 0) {
         float zero = lbl_80562AB8;
         *(int *)((char *)thisPtr + 0x28) = 0;
-        *(char **)thisPtr = (char *)lbl_80338400;
+        *(char **)thisPtr = (char *)mutablePhobVtable;
         *(int *)((char *)thisPtr + 0x24) = 0;
         *(float *)((char *)thisPtr + 0x2C) = zero;
         if (thisPtr != 0)
