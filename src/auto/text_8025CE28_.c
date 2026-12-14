@@ -5,7 +5,7 @@
 
 extern void fn_8000D838(void *);
 extern int lbl_8055F3A8;
-extern int lbl_80498EB8[];
+extern int gMenuSavedValues[];
 extern int lbl_8055F3B0;
 
 #pragma scheduling invalid_target
@@ -16,7 +16,7 @@ extern int lbl_8055F3B0;
 void initMenuState(void) {
 #define InitStateSubsys fn_8000D838
 #define gStateSubsysHandle lbl_8055F3A8
-#define gStateWords lbl_80498EB8
+#define gStateWords gMenuSavedValues
 #define gStateStatus lbl_8055F3B0
     int v;
     int *p;

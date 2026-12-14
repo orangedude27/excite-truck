@@ -21,7 +21,7 @@ typedef struct {
 
 extern int lbl_8055BAC0, lbl_8055BABC, lbl_8055C394, lbl_8055C39C, lbl_8055B860;
 extern char lbl_80345264[];
-extern MenuHeader lbl_80498EB8, lbl_802FA650;
+extern MenuHeader gMenuSavedValues, lbl_802FA650;
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
 
@@ -144,11 +144,11 @@ void fn_8025C054(void)
   menu.entries[5].value = 0;
   menu.entries[5].flags = -1;
   menu.entries[5].id = 0x1B;
-  menu.footer.v[0] = lbl_80498EB8.v[0];
-  menu.footer.v[1] = lbl_80498EB8.v[1];
-  menu.footer.v[2] = lbl_80498EB8.v[2];
-  menu.footer.v[3] = lbl_80498EB8.v[3];
-  menu.footer.v[4] = lbl_80498EB8.v[4];
+  menu.footer.v[0] = gMenuSavedValues.v[0];
+  menu.footer.v[1] = gMenuSavedValues.v[1];
+  menu.footer.v[2] = gMenuSavedValues.v[2];
+  menu.footer.v[3] = gMenuSavedValues.v[3];
+  menu.footer.v[4] = gMenuSavedValues.v[4];
   menu.header = lbl_802FA650;
   menu.header.v[1] = (int) menu.entries;
   running = 1;
@@ -564,7 +564,7 @@ void fn_8025C204(int arg0, int arg1) {
     menu.entries[23].value = 0;
     menu.entries[23].flags = -2;
     menu.entries[23].id = 0x1B;
-    menu.footer = lbl_80498EB8;
+    menu.footer = gMenuSavedValues;
     header = lbl_802FA664;
     header.v[1] = (int)menu.entries;
     win = getPrimaryUiGroup();
