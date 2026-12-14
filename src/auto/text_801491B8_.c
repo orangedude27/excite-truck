@@ -1310,7 +1310,7 @@ s64 fn_8014C770(const f32 *start, const f32 *end, f32 t) {
 #pragma scheduling on
 /* Copy a 0x28-byte 2D draw descriptor - the block drawArtPanel draws a rectangle
  * from - field by field: its four leading words and the six floats that follow
- * them.  fn_8014C978 is the same copy.  Reading the source through a volatile
+ * them.  copyDrawRectDescriptor is the same copy.  Reading the source through a volatile
  * pointer is what keeps the compiler from folding the ten loads into an
  * lmw/stmw pair. */
 void fn_8014C7B4(void *dst, void *srcObj) {
@@ -1457,7 +1457,7 @@ int fn_8014C964(int *entryId, int id) {
  * from): its four leading words and the six floats that follow them, one by one.
  * Reading the source through volatile pointers is what keeps the compiler from
  * folding the ten loads into an lmw/stmw pair. */
-void fn_8014C978(void *dst, void *srcObj) {
+void copyDrawRectDescriptor(void *dst, void *srcObj) {
     s32 mode, y, x, tag;
     f32 y1, x1, y0, x0, height, width;
     volatile s32 *src = (volatile s32 *)srcObj;
@@ -1594,7 +1594,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 boundedSprintf(name40, 0x20, lbl_80559F10, slot->num);
                 src = (Rect *)mgr->rect(name40);
                 if (src != 0) {
-                    fn_8014C978(&r120, src);
+                    copyDrawRectDescriptor(&r120, src);
                     r120.x = r120.x - r120.w * f26 - f25 * r120.w * f26;
                     if (fn_8014C964(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0((void *)fn_8014C9CC(it))) != 0 && shown[k] == 0) {
                         Text *t;
@@ -1607,7 +1607,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         }
                         for (f28 = lbl_80561648; f28 <= fn_8014AED8((void *)fn_8014C9CC(it)); f28 += f24) {
                             f27 = fn_8014C8F8(fn_8014AED8((void *)fn_8014C9CC(it)) - f28, lbl_80561648, sOneScale);
-                            fn_8014C978(&r148, &r120);
+                            copyDrawRectDescriptor(&r148, &r120);
                             fn_80147EE0(&r148, fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561674, sOneScale, f27));
                             r148.mode = 2;
                             ((s32 (*)(s32, s32, f32))lerpPackedColor)(0xFFFFFF, 0x7FFFFFFF, f27);
@@ -1696,7 +1696,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     }
                     fn_8014C7B4(&r170, t);
                     if (found != 0) {
-                        fn_8014C978(&r198, found);
+                        copyDrawRectDescriptor(&r198, found);
                         r198.x = r198.x - r198.w * lbl_8056163C - lbl_80561680 * r198.w * lbl_8056163C;
                         r170.w = f28 * fn_80144C80(r198.w, r170.w, f24);
                         r170.h = f28 * fn_80144C80(r198.h, r170.h, f24);
@@ -1714,7 +1714,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     Rect *found2 = (Rect *)mgr->rect(strings + 0x20c);
                     if (found2 != 0) {
                         f24 = fn_8014C8B4(lbl_80561648, sOneScale, lbl_80561688, sOneScale, f30);
-                        fn_8014C978(&r1C0, t);
+                        copyDrawRectDescriptor(&r1C0, t);
                         fn_8014C7B4(&r170, found2);
                         r170.w = f24 * fn_80144C80(r1C0.w, r170.w, f30);
                         r170.h = f24 * fn_80144C80(r1C0.h, r170.h, f30);
@@ -1724,7 +1724,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         fn_8014C75C(&r170.x, (f32 *)&lerp18);
                     }
                 }
-                fn_8014C978(&r1E8, &r170);
+                copyDrawRectDescriptor(&r1E8, &r170);
                 {
                     u32 c = ((Text *)mgr->text(strings + 0x1ec))->color;
                     f29 = sOneScale;
@@ -1737,7 +1737,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             f32 alpha;
                             s32 col2;
                             f24 = fn_8014C8B4(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
-                            fn_8014C978(&r210, &r1E8);
+                            copyDrawRectDescriptor(&r210, &r1E8);
                             fn_80147EE0(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)fn_8014C808(c);
                             col2 = fn_80144C68((u8)alpha,

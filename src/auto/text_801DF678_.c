@@ -157,7 +157,7 @@ extern "C" void fn_801DFE50(void *, int, int);
 extern "C" void fn_801DFE44(int, int);
 extern "C" int fn_801DFF08(int);
 extern "C" float fn_8014C8B4(float, float, float, float, float);
-extern "C" void fn_8014C978(void *, void *);
+extern "C" void copyDrawRectDescriptor(void *, void *);
 extern "C" void fn_8014C7B4(void *, void *);
 extern "C" float smoothStepSigned(float);
 extern "C" float fn_801DFE94(double, double);
@@ -249,7 +249,7 @@ extern "C" int fn_801DF93C(int arg0)
       ratio = w / (w + (*((float *) (((char *) obj2) + 0x10))));
       r1 = fn_8014C8B4(lbl_80562C1C, ratio, lbl_80562C1C, lbl_80562C20, opacity);
       r2 = fn_8014C8B4(ratio, lbl_80562C20, lbl_80562C1C, lbl_80562C20, opacity);
-      fn_8014C978(&m, obj1);
+      copyDrawRectDescriptor(&m, obj1);
       m.w *= r1;
       m.h *= r1;
       ((void (*)(void *, int, int, float)) drawArtPanel)(&m, -1, *((int *) (mgr + 0xF0)), m.w);
@@ -290,7 +290,7 @@ extern "C" int fn_801DF93C(int arg0)
       obj4 = (*((Pane **) (mgr + 0xE4)))->get(base + 0x130);
       if ((obj3 != 0) && (obj4 != 0))
       {
-        fn_8014C978(&m2, obj3);
+        copyDrawRectDescriptor(&m2, obj3);
         pair = fn_8014C770((const float *) (((char *) obj3) + 4), (const float *) (((char *) obj4) + 4), ease);
         fn_8014C75C((float *) (((char *) &m2) + 4), (const float *) (&pair));
         fn_801DFE44((int) &m2, *((int *) (mgr + 0xEC)));
