@@ -244,18 +244,18 @@ extern "C" char *lbl_8055B6B0;
 extern "C" s32 fn_80128668(void);
 extern "C" s32 (*lbl_8055EF0C)(s32 *);
 extern "C" s32 requestFade(s32);
-extern "C" void *destroyUiGlobalObject(void *arg0, s32 arg1) {
+/* Deleting-destructor thunk for the UI global object at lbl_80489C88+0x6630: clears its three header words, frees it through the ring allocator when deleteFlag > 0, and returns the object. */ extern "C" void *destroyUiGlobalObject(void *obj, s32 deleteFlag) {
     /* Reset the object's three 32-bit fields to 0, then free it when arg1 > 0 (deleting-destructor helper). */
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            *(s32 *)arg0 = 0;
-            *((s32 *)arg0 + 1) = 0;
-            *((s32 *)arg0 + 2) = 0;
+    if (obj != 0) {
+        if (obj != 0) {
+            *(s32 *)obj = 0;
+            *((s32 *)obj + 1) = 0;
+            *((s32 *)obj + 2) = 0;
         }
-        if (arg1 > 0)
-            ((void (*)(void *))fn_80128668)(arg0);
+        if (deleteFlag > 0)
+            ((void (*)(void *))fn_80128668)(obj);
     }
-    return arg0;
+    return obj;
 }
 
 /* Reset a three-word header and, when requested, free the object (deleting-
