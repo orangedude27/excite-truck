@@ -1704,7 +1704,7 @@ long fn_801796EC(long eventType, long payload, long size) {
     #undef AppendEvent
 }
 
-float fn_8017970C(void) {
+float getScaledFrameCountdown(void) {
     /* Return the global object's counter value scaled to a time-like float. */
 #define sGlobalObject sFrameStepTimer
 #define sCounterToTimeScale animLerpScale

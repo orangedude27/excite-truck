@@ -100,7 +100,7 @@ extern char lbl_803315C8[];
 extern u8 sPhysicsModuleActive;
 extern u64 KERNEL_GetTimeUs(void);
 extern void KERNEL_WaitMilliseconds(s32);
-extern f32 fn_8017970C(void);
+extern f32 getScaledFrameCountdown(void);
 extern f32 int64ToFloat(u32, u32);
 extern void *updateRaceStateBuffer(void);
 extern s32 stepFaderAndApplyVolume(void);
@@ -771,7 +771,7 @@ loop:
     }
     KERNEL_WaitMilliseconds(0);
     if (KERNEL_GetTimeMs() - startTimeMs > 0x2710) {
-        Abend_Log(base + 0x190, fn_8017970C());
+        Abend_Log(base + 0x190, getScaledFrameCountdown());
         Abend_Panic(base + 0x1C8, 10);
     }
     spinCount++;
