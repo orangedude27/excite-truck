@@ -6386,7 +6386,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
    check nw4hbm::db::Warning uses when it sets visible to 1. debugConsoleHead is the
    console head; lbl_8031EA40 / sPointerMustNotBeNullConsole are "console.h" and
    "Pointer must not be NULL (console)". */
-extern "C" void hideDebugConsole(void) {
+/* Alarm callback that hides the shared debug console: panics if no head, then clears ConsoleHead::visible (console.h's inline hide helper, line 0x1F1). */ extern "C" void hideDebugConsole(void) {
     if (debugConsoleHead == NULL) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031EA40, 0x1F1, sPointerMustNotBeNullConsole);
     }
