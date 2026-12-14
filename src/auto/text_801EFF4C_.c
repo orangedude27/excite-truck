@@ -988,7 +988,7 @@ void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float sca
 #pragma pop
 /* Draw one detached wheel instance: pick its LOD (nearest by default, or LOD 0
  * when forced) and submit it to the model manager, unless its draw state is 3. */
-void fn_801F131C(int instance, int forceNearestLod) {
+void drawWheelInstanceIfVisible(int instance, int forceNearestLod) {
     if (*(unsigned int *)(instance + 4) != 3) {
         int lodIndex;
         if (forceNearestLod != 0) lodIndex = 0;

@@ -55,7 +55,7 @@ float GetWheelTireRadius(long);
 long fn_80201018(long, void *, long);
 long fn_801ECB60();
 extern unsigned int lbl_8055EBC8;
-void fn_801F131C(void *, long, void *, float);
+void drawWheelInstanceIfVisible(void *, long, void *, float);
 void fn_801EFC90(long, long, void *);
 extern float sSavedRenderState[3]; /* saved render state; [2] = draw scale */
 extern unsigned int lbl_8055EBC8;
@@ -787,7 +787,7 @@ void drawVehicleParts(void *vehicleRender) {
     recordOffset = 0;
     do {
         record = (char *)*(void **)((char *)vehicle + 0x3C) + recordOffset;
-        fn_801F131C(*(void **)(wheelHandlePtr + 0x4D4), isPlayerCar, record,
+        drawWheelInstanceIfVisible(*(void **)(wheelHandlePtr + 0x4D4), isPlayerCar, record,
                     *(float *)(record + 0xB0));
         i++;
         recordOffset += 0x6C;
@@ -825,7 +825,7 @@ extern unsigned char lbl_8055EBC4;
             recordOffset = 0;
             do {
                 record = (char *)*(void **)((char *)vehicleRender + 0x3C) + recordOffset;
-                fn_801F131C(*(void **)(slotBase + 0x4D4), 1, record, *(float *)(record + 0xB0));
+                drawWheelInstanceIfVisible(*(void **)(slotBase + 0x4D4), 1, record, *(float *)(record + 0xB0));
                 wheel++;
                 recordOffset += 0x6C;
                 slotBase += 4;
