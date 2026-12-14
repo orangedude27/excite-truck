@@ -2947,7 +2947,7 @@ extern "C" f32 fabsf(f32);
    key; this stub is the zero-returning default. */
 extern "C" s32 fn_8021C974(void) { return 0; }
 
-extern "C" void *fn_8021C97C(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 value258, s32 value254)
+extern "C" void *constructSliderTabArrowWidget(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 value258, s32 value254)
 {
     /* Constructor/init: initializes base via constructAnimatedImageWidget, stores value258 at +0x258,
      * installs vtable lbl_8033EDC8, stores value254 at +0x254, and returns obj. */
