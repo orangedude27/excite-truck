@@ -496,21 +496,21 @@ void fn_8001480C(void *state) {
 extern float __fabsf(float);
 extern double __fabs(double);
 #pragma scheduling invalid_target
-void updateSpeedAndBoostGauges(void *arg0) {
-    void *data;
+/* Copy the truck's boost value (+0x34) into the overlay's gauge at +0xC, then ease the overlay's displayed speed (+0x10) toward the truck's real speed (+0x4C) by a step clamped to [0.05, 1.0]. */ void updateSpeedAndBoostGauges(void *overlay) {
+    void *truck;
     f32 factor;
     f32 amount;
 
-    *(f32 *)((u8 *)arg0 + 0xC) = *(f32 *)((u8 *)(*(void **)((u8 *)lbl_8055D350 + 0x2C)) + 0x34);
-    data = *(void **)((u8 *)lbl_8055D350 + 0x2C);
-    amount = (4.0f / 9.0f) * ((f32)__fabs((f64)(*(f32 *)((u8 *)arg0 + 0x10) - *(f32 *)((u8 *)data + 0x4C))) / 10.0f);
+    *(f32 *)((u8 *)overlay + 0xC) = *(f32 *)((u8 *)(*(void **)((u8 *)lbl_8055D350 + 0x2C)) + 0x34);
+    truck = *(void **)((u8 *)lbl_8055D350 + 0x2C);
+    amount = (4.0f / 9.0f) * ((f32)__fabs((f64)(*(f32 *)((u8 *)overlay + 0x10) - *(f32 *)((u8 *)truck + 0x4C))) / 10.0f);
     factor = 1.0f;
     factor = (factor < amount) ? factor : amount;
     factor = (factor > 0.05f) ? factor : 0.05f;
-    *(f32 *)((u8 *)arg0 + 0x10) =
-        *(f32 *)((u8 *)arg0 + 0x10) +
-        factor * (*(f32 *)((u8 *)data + 0x4C) -
-                  *(f32 *)((u8 *)arg0 + 0x10));
+    *(f32 *)((u8 *)overlay + 0x10) =
+        *(f32 *)((u8 *)overlay + 0x10) +
+        factor * (*(f32 *)((u8 *)truck + 0x4C) -
+                  *(f32 *)((u8 *)overlay + 0x10));
 }
 
 extern char *strcpy(char *, const char *);
