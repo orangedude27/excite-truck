@@ -8,7 +8,9 @@ extern int valueFileObjectList[3];
 extern int gValueFileModuleName[];
 extern void *destroyValueFileObjectList(void *, int);
 #pragma scheduling invalid_target
-/* Initialize and register this translation unit's global object-list record. */
+/* Constructor: register this unit's static-destructor node, set up the valueFileObjectList
+ * header (items pointer past the header, count 0, capacity 4), and register the list with
+ * the global-destructor system under destroyValueFileObjectList. */
 void registerValueFileObjectList(void) {
     fn_8000D838(&gValueFileDtorNode);
     valueFileObjectList[0] = (int)((char *)valueFileObjectList + 12);
