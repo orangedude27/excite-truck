@@ -593,11 +593,11 @@ int freeMorphGroupList(int *listHead) {
 #pragma use_lmw_stmw on
 // Reset every morph-group blend weight to the default (zero) value,
 // then clear the frozen-update flag so morph weights can be updated again.
-void resetMorphGroups(void) {
-    void *node = morphGroupList;
-    while (node != 0) {
-        applyMorphGroupWeight(node, dtbZeroWeight);
-        node = *(void **)((char *)node + 0x54);
+/* Reset every morph group's blend weight to zero, then unfreeze morph updates. */ void resetMorphGroups(void) {
+    void *group = morphGroupList;
+    while (group != 0) {
+        applyMorphGroupWeight(group, dtbZeroWeight);
+        group = *(void **)((char *)group + 0x54);
     }
     morphUpdateFrozen = 0;
 }
