@@ -36,7 +36,7 @@ extern void fn_801B3C64(void*);
 extern void* destroyCollisionSoundManager(void*, s32);
 extern void initSoundSlotPool(void*);
 extern s32 collisionSoundManager;
-extern u8 lbl_80335D3C[];
+extern u8 sCollisionSoundManTypeName[];
 extern s32 operatorNew(s32, void*);
 extern s32 registerReplayEventHandler(s32, void*);
 extern s32 handleReplayCollisionEvent(void*);
@@ -208,7 +208,7 @@ s32 handleReplayCollisionEvent(void *payload) {
 #pragma push
 #pragma scheduling invalid_target
 void initCollisionSoundManager(void) {
-    void *check = (void *)operatorNew(0x5C0, &lbl_80335D3C);
+    void *check = (void *)operatorNew(0x5C0, &sCollisionSoundManTypeName);
     if (check != 0) {
         check = initCollisionManager(check);
     }
