@@ -357,8 +357,12 @@ extern float lbl_80563AE4;
 extern float achievementCountLimit;
 extern signed char achievementCountActive;
 extern int fn_80236914(void);
+/* Achievement-dialog uiAnime script callback: forward to the animation get/set
+ * handler, remember the animated value as the banner progress limit
+ * (achievementCountLimit) and enable counting (achievementCountActive) when
+ * the script mode is 2. fn_80236914 takes (channel, valuesOut, valueIn) but
+ * here the caller's registers pass through untouched. */
 void onAchievementScriptValue(int mode, float value) {
-    /* set dialog/menu state: refresh, store value, set flag when mode == 2 */
     fn_80236914();
     achievementCountLimit = value;
     achievementCountActive = (mode - 2) == 0;
