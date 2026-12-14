@@ -140,7 +140,7 @@ extern int resetAllActionSequences(void*);
 extern void startActionSequence(int, int);
 extern void fn_801D5A14(int);
 extern void fn_801D5A1C(int);
-extern int fn_801D59C8(int, int);
+extern int isActionSequenceInState(int, int);
 extern char ActionSequenceVtable[];
 extern float getRegisteredSequenceResetTime();
 extern unsigned char getSequenceTriggerResets();
@@ -1151,7 +1151,7 @@ unsigned char getSequenceTriggerResets(void *sequence) {
 
 #pragma dont_inline on
 /* Return nonzero if the given object is in actionSequenceList and its field at +4 matches arg1. */
-int fn_801D59C8(int arg0, int arg1) {
+int isActionSequenceInState(int arg0, int arg1) {
     void **entries;
     int count;
     entries = (void **)actionSequenceList[0];
@@ -1169,21 +1169,21 @@ int fn_801D59C8(int arg0, int arg1) {
 
 #pragma scheduling reset
 /* Test (result discarded) whether the registered action sequence's state field
- * (+0x4) is ACTION_SEQ_PLAYING (2); fn_801D59C8 performs the list lookup. */
+ * (+0x4) is ACTION_SEQ_PLAYING (2); isActionSequenceInState performs the list lookup. */
 void fn_801D5A14(int sequence) {
-    (void)fn_801D59C8(sequence, ACTION_SEQ_PLAYING);
+    (void)isActionSequenceInState(sequence, ACTION_SEQ_PLAYING);
 }
 
 /* Return nonzero when the registered action sequence's state field (+0x4) is
  * ACTION_SEQ_READY (1), or 0 when the sequence is not in the global list. */
 void fn_801D5A1C(int sequence) {
-    (void)fn_801D59C8(sequence, ACTION_SEQ_READY);
+    (void)isActionSequenceInState(sequence, ACTION_SEQ_READY);
 }
 
 /* Return nonzero when the registered action sequence's state field (+0x4) equals 4
  * (ACTION_SEQ_LAP_GAP), or 0 when the sequence is not in the global list. */
 int fn_801D5A24(int sequence) {
-    return fn_801D59C8(sequence, 4);
+    return isActionSequenceInState(sequence, 4);
 }
 
 #pragma scheduling invalid_target
