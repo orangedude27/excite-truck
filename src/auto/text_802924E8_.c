@@ -1476,7 +1476,7 @@ extern void stepEmitterParticles(void*);
  * frame time sitting at zero within the game's float epsilon s_floatEpsilon
  * (0x34000000, 2^-23) - the update is skipped and the effect keeps its place.
  */
-void fn_80294348(void* effect) {
+void calcEmitterParticles(void* effect) {
     float frameTime = readFrameTime(effect); /* fw::Frame::getFrameTime(); the
                                             * getter takes no argument */
     float absTime = (float)__fabs((double)frameTime);
