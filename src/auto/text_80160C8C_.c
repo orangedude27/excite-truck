@@ -381,18 +381,18 @@ extern unsigned char sUiNamePool[];
 extern void *createSaveObject(void *);
 extern void *RegisterTextureByName(void *, int);
 extern void *ArtSetGet(void *);
-void* destroyGlobalBufferObject(void* arg0, s32 arg1) {
+/* Static destructor for the global inline-buffer object: zeroes its data/count/capacity header, then operator-deletes it when shouldDelete > 0. */ void* destroyGlobalBufferObject(void* obj, s32 shouldDelete) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            *(s32 *)arg0 = 0;
-            *((s32 *)arg0 + 1) = 0;
-            *((s32 *)arg0 + 2) = 0;
+    if (obj != 0) {
+        if (obj != 0) {
+            *(s32 *)obj = 0;
+            *((s32 *)obj + 1) = 0;
+            *((s32 *)obj + 2) = 0;
         }
-        if (arg1 > 0)
-            fn_80128668(arg0);
+        if (shouldDelete > 0)
+            fn_80128668(obj);
     }
-    return arg0;
+    return obj;
 }
 
 #pragma push
