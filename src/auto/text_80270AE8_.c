@@ -1409,7 +1409,7 @@ extern int isFloatStrictlyBetween(float, float, float);
    middle is isFloatStrictlyBetween. The curve intersection code calls it with
    0.0f..1.0f (lbl_80563F48..lbl_80563F50) so that only quadratic roots falling
    on the segment being tested are kept. */
-int isFloatInRangeInclusive(float value, float boundA, float boundB) {
+/* Return 1 when value equals either bound or lies strictly between them (bounds in either order); the curve intersection code calls it with 0.0f..1.0f so only quadratic roots on the tested segment are kept. */ int isFloatInRangeInclusive(float value, float boundA, float boundB) {
     int inRange = 0;
     if (value == boundA || value == boundB || isFloatStrictlyBetween(value, boundA, boundB) != 0) {
         inRange = 1;
