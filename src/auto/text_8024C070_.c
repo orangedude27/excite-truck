@@ -7,7 +7,7 @@ extern int setBoolOption(int, const char *, unsigned char);
 extern int runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
 extern int fn_80236914;
 extern int lbl_802FA520[];
-extern int gUiStateWords[];
+extern int sModuleStaticBlock[];
 extern int lbl_80563920, lbl_80563924, lbl_80563928, lbl_8056392C;
 extern const char lbl_8055C010, lbl_8055BAB8, lbl_8055B860;
 extern char lbl_80343ECC[];
@@ -87,11 +87,11 @@ void fn_8024C070(void) {
     frame.args[12] = 0;
     frame.args[13] = -2;
     frame.args[14] = 0x1B;
-    frame.args[15] = gUiStateWords[0];
-    frame.args[16] = gUiStateWords[1];
-    frame.args[17] = gUiStateWords[2];
-    frame.args[18] = gUiStateWords[3];
-    frame.args[19] = gUiStateWords[4];
+    frame.args[15] = sModuleStaticBlock[0];
+    frame.args[16] = sModuleStaticBlock[1];
+    frame.args[17] = sModuleStaticBlock[2];
+    frame.args[18] = sModuleStaticBlock[3];
+    frame.args[19] = sModuleStaticBlock[4];
 
     frame.config[0] = lbl_802FA520[0];
     frame.config[1] = (int)frame.args;
