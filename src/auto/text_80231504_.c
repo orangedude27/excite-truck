@@ -384,7 +384,7 @@ extern s32 loadFontTexture(const char *);
 extern char lbl_8055B9A0;
 #pragma push
 #pragma scheduling invalid_target
-s32 fn_80231730(s32 name) {
+s32 loadOutlineFontTexture(s32 name) {
     /* Build "_ol_<name>" and, if that file exists, load/return its outline texture block. */
 #define kOutlineNameFmt lbl_8055B9A0 /* "_ol_%s" */
     char buffer[0x18];
@@ -832,7 +832,7 @@ extern u32 lbl_8055B9D4;
         data = gTexBlockCache + offset;
         value = *(u32 *)(data + 8);
         *(u32 *)(data + 8) = value + 1;
-        value = (u32)fn_80231730((s32)name);
+        value = (u32)loadOutlineFontTexture((s32)name);
         *(u32 *)((u8 *)*(u32 *)data + 8) = value;
         return *(s32 *)data;
     }
@@ -909,7 +909,7 @@ extern u32 lbl_8055B9D4;
         return 0;
     }
     ((GTexBlock *)data)->resourceIndex = index;
-    ((GTexBlock *)data)->outline = (GTexBlock *)fn_80231730((s32)name);
+    ((GTexBlock *)data)->outline = (GTexBlock *)loadOutlineFontTexture((s32)name);
     addFontBlockToCache((GTexBlock *)data, name);
     return (s32)data;
 }
