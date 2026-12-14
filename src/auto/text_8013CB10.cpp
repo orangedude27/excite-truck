@@ -120,7 +120,7 @@ struct Sub134_8013D2C4 {
     }
 };
 extern "C" void setFloatField(void *, f32);
-extern "C" void *fn_801414A4(void *);
+extern "C" void *loadZoneEffectTextures(void *);
 extern "C" f32 lbl_805614C0;
 extern "C" f32 lbl_805614AC;
 extern "C" f32 lbl_805614C4;
@@ -129,13 +129,13 @@ struct Timer8013D2C4 {
     inline Timer8013D2C4(f32 v) { setFloatField(this, v); }
     inline void init(f32 v) { setFloatField(this, v); }
 };
-/* The zone system's two effect textures, loaded by name by fn_801414A4
+/* The zone system's two effect textures, loaded by name by loadZoneEffectTextures
  * ("zonelite.tex" and "zoneglow.tex"); each holds a texture-table slot. */
 struct ZoneTextures {
     void *liteTex;
     void *glowTex;
-    inline ZoneTextures() { fn_801414A4(this); }
-    inline void init() { fn_801414A4(this); }
+    inline ZoneTextures() { loadZoneEffectTextures(this); }
+    inline void init() { loadZoneEffectTextures(this); }
 };
 extern "C" u8 lbl_8032CAF0[];
 /* ZoneMaster - the zone system's owner object (vtable lbl_8032CAF0).
@@ -262,7 +262,7 @@ extern "C" f32 lbl_805614D4;
 extern "C" void *fn_8007DF60(void *);
 extern "C" void fn_8001DA84(void *);
 extern "C" s32 createSoundObject(void *, s32);
-extern "C" void *fn_801414A4(void *);
+extern "C" void *loadZoneEffectTextures(void *);
 extern "C" void fn_80141748(void *);
 extern "C" void fn_80141890(void *, void *, const char *, const char *, const char *, s32);
 extern "C" void *RegisterTextureByName(const char *, s32);
@@ -982,7 +982,7 @@ extern "C" f32 lbl_805614D4;
 extern "C" void *fn_8007DF60(void *);
 extern "C" void fn_8001DA84(void *);
 extern "C" s32 createSoundObject(void *, s32);
-extern "C" void *fn_801414A4(void *);
+extern "C" void *loadZoneEffectTextures(void *);
 extern "C" void fn_80141748(void *);
 extern "C" void fn_80141890(void *, void *, const char *, const char *, const char *, s32);
 extern "C" void *RegisterTextureByName(const char *, s32);
@@ -2884,7 +2884,7 @@ extern "C" void *RegisterTextureByName(const char *, s32);
  * through the texture manager (RegisterTextureByName(path, type) opens a ".tex" in the
  * 0x200-entry texture table) and keep the slots it hands back; returns the
  * pair. ZoneMaster owns one at +0x280, fn_80171698's object one at +0xA14. */
-extern "C" void *fn_801414A4(void *arg0) {
+extern "C" void *loadZoneEffectTextures(void *arg0) {
     #define LoadTexture RegisterTextureByName
     #define zoneLiteTexName lbl_8032CAA0
     #define zoneGlowTexName lbl_8032CAB0

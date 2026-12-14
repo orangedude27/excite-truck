@@ -12,14 +12,14 @@ extern char lbl_80330ED8[];
 #pragma push
 #pragma cplusplus on
 extern "C" void *operatorNew(int, void *);
-extern "C" void fn_801414A4(void *);
+extern "C" void loadZoneEffectTextures(void *);
 extern "C" void fn_801777CC(void *);
 extern "C" char lbl_80330EC8[];
 extern "C" char lbl_80330ED8[];
 void *fn_80171698(void) {
 #pragma scheduling invalid_target
     extern void *operatorNew(int, void *);
-    extern void fn_801414A4(void *);
+    extern void loadZoneEffectTextures(void *);
     extern void fn_801777CC(void *);
     extern char lbl_80330EC8[];
     extern char lbl_80330ED8[];
@@ -74,7 +74,7 @@ void *fn_80171698(void) {
                     if (n == 0 && n != (m & (s32)0x80000000))
                         flag = 0;
                     if (flag != 0)
-                        fn_801414A4((char *)obj + 0xA14);
+                        loadZoneEffectTextures((char *)obj + 0xA14);
                 }
             }
         }
