@@ -556,7 +556,7 @@ extern "C" s32 fn_80128668(void *);
 extern "C" s32 operatorNew(s32, const char *);
 extern "C" s32 resetAnimState(void);
 extern "C" void loadSw2Animation(s32, void *);
-extern char lbl_8033DDA4[];
+extern char sSwfElementVtable[];
 extern char gMovieWidgetVTable[];
 extern char kSw2MovieClassName[];
 
@@ -9333,10 +9333,10 @@ extern "C" void fn_80228554(void *obj){advanceAnimationFrame(*(s32*)((u8*)obj+0x
 extern "C" void *initSwfElement(void *obj, void *config, s32 value244, s32 value248)
 {
     /* Constructor/init: runs base constructUiWidgetFromLayout(obj, config) via the file's no-arg macro,
-     * stores value244 at +0x244, installs vtable lbl_8033DDA4, stores value248 at +0x248. */
+     * stores value244 at +0x244, installs vtable sSwfElementVtable, stores value248 at +0x248. */
     constructUiWidgetFromLayout();
     *(s32 *)((u8 *)obj + 0x244) = value244;
-    *(void **)obj = lbl_8033DDA4;
+    *(void **)obj = sSwfElementVtable;
     *(s32 *)((u8 *)obj + 0x248) = value248;
     return (void *)((char *)obj + 0);
 }
