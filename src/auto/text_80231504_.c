@@ -691,7 +691,7 @@ void drawTextLineCore(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg
 
 }
 
-void initTextFontTracker(void) {
+/* Allocate and clear the 0x16C-byte gText font-tracker cache (gTexBlockCache); panic with the double-init message if one is already allocated. */ void initTextFontTracker(void) {
     /* (Re)initialize the gText font-tracker cache: warn if a cache is already
        allocated, allocate a fresh 0x16C-byte tracker tagged "gtext:fontTracker",
        and clear it. (gTexBlockCache = cache, gFontSystemDoubleInitMsg = double-init message,
