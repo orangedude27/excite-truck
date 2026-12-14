@@ -3,14 +3,14 @@
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern int lbl_8055F950;
+extern int gValueFileDtorNode;
 extern int valueFileObjectList[3];
 extern int lbl_804BD8C0[];
 extern void *destroyValueFileObjectList(void *, int);
 #pragma scheduling invalid_target
 /* Initialize and register this translation unit's global object-list record. */
 void registerValueFileObjectList(void) {
-    fn_8000D838(&lbl_8055F950);
+    fn_8000D838(&gValueFileDtorNode);
     valueFileObjectList[0] = (int)((char *)valueFileObjectList + 12);
     valueFileObjectList[2] = 4;
     valueFileObjectList[1] = 0;
