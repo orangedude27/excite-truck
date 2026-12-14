@@ -16,7 +16,8 @@ int fn_80024BD4(short *pwc, const char *s, int n) {
     return ((struct Locale *)__current_locale)->ctypeCmpts->mbtowc(pwc, s, n);
 }
 #pragma scheduling on
-/* __mbtowc_noconv: convert a single byte to a wide char without charset conversion. */
+/* mbtowc for the no-conversion locale: store the byte as a wide char and
+ * return 1; 0 if s is null or the byte is NUL, -1 if n is 0. */
 int mbtowcNoconv(short *pwc, unsigned char *s, int n) {
     if (s == 0) return 0;
     if (n == 0) return -1;
