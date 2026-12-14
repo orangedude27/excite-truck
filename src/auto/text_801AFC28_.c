@@ -43,7 +43,7 @@ void fn_801AFC28(void) {
     sEffectCursor = 0;
 }
 
-#pragma scheduling invalid_target
+#pragma scheduling 603
 /* WheelPhob constructor: runs the base Phob constructor, installs the WheelPhob
  * vtable, then clears the callback/time fields at +0x1EC..+0x1F4. */
 void *constructWheelPhob(void *self) {
