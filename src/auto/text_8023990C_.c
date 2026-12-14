@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern int lbl_8055F0E0;
+extern int gStateDtorRecord3;
 extern unsigned int lbl_804986C8[];
 extern unsigned int lbl_8055F0E8;
 extern int fn_8000D838(int *);
@@ -14,7 +14,7 @@ extern int fn_8000D838(int *);
 void initStaticStateBlock3(void) {
     int count;
     unsigned int *nextEntry;
-    fn_8000D838(&lbl_8055F0E0);
+    fn_8000D838(&gStateDtorRecord3);
     nextEntry = lbl_804986C8 + 1;
     lbl_804986C8[0] = 0;
     count = 0x7B;
