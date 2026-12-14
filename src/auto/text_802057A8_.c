@@ -13,7 +13,7 @@ extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void drawSplitScreenStartFinishText(void);
 extern void drawSplitScreenRacerProgress(void);
-extern int isArenaSlotAvailable(void);
+extern int isArenaSlotAvailable(int);
 extern int GetPlayerCarIndex(int);
 #pragma inline no anyRacerRacing
 extern void DrawList_beginProjection(int);
