@@ -395,15 +395,15 @@ extern "C" void* fn_801FCED8(void* object, int deleteFlag) {
     return object;
 }
 
-extern "C" void initSmallDronePathSegment(void* arg0, int arg1, int arg2) {
+/* Initialize one small-manager path segment from a spawn record: pool name, source id, identity transform, index -1, and the extra zero word at +0x40. */ extern "C" void initSmallDronePathSegment(void* segment, int record, int name) {
     /* Initialize a DronePath with the given pool name and source id and an identity transform. */
     float zero;
     float one;
-    struct DronePath* path = (struct DronePath*)arg0;
+    struct DronePath* path = (struct DronePath*)segment;
     zero = lbl_80563034;
     one = lbl_80563030;
-    int sourceId = *(int*)(arg1 + 4);
-    *(int*)((char*)path + 0) = arg2;
+    int sourceId = *(int*)(record + 4);
+    *(int*)((char*)path + 0) = name;
     *(int*)((char*)path + 4) = 0;
     *(int*)((char*)path + 8) = sourceId;
     *(float*)((char*)path + 0xc) = one;
