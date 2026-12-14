@@ -1541,7 +1541,8 @@ void fn_801EEC68(void *object) {
     }
 }
 
-#pragma scheduling on
+#pragma push
+#pragma opt_propagation off
 #pragma cplusplus on
 extern "C" void fn_801EECAC(long arg0, long arg1) {
     extern void fn_801EAB10(int, int);
@@ -1555,7 +1556,8 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
     struct Property {
         virtual int get(int);
     };
-    register int value;
+    char *base = lbl_8033A060;
+    int value;
     void *object;
     long next;
 
@@ -1567,33 +1569,33 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
     value = ((Property *)object)->get((int)&lbl_8055B090);
 
     fn_801EC214((void *)(arg0 + 0x384), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x1E4,
+                *(int *)((char *)arg0 + 0x178), base + 0x1E4,
                 (int)&lbl_8055B088, lbl_80562E90, lbl_80562E88);
     fn_801EC214((void *)(arg0 + 0x18C), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x1F0,
+                *(int *)((char *)arg0 + 0x178), base + 0x1F0,
                 *(int *)((char *)arg0 + 0x3C) + 0x4C, lbl_80562ECC, lbl_80562E88);
     fn_801EC59C((void *)(arg0 + 0x3D8), (void *)value,
-                (int)(lbl_8033A060 + 0x1FC),
+                (int)(base + 0x1FC),
                 *(int *)((char *)arg0 + 0x3C) + 0x4C,
                 lbl_80562ECC, lbl_80562E88);
     fn_801EC214((void *)(arg0 + 0x1E0), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x20C,
+                *(int *)((char *)arg0 + 0x178), base + 0x20C,
                 *(int *)((char *)arg0 + 0x3C) + 0x34, lbl_80562E90, lbl_80562E88);
     fn_801EC214((void *)(arg0 + 0x234), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x218,
+                *(int *)((char *)arg0 + 0x178), base + 0x218,
                 *(int *)((char *)arg0 + 0x3C) + 0x2B0, lbl_80562E90, lbl_80562E88);
     fn_801EC214((void *)(arg0 + 0x288), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x22C,
+                *(int *)((char *)arg0 + 0x178), base + 0x22C,
                 *(int *)((char *)arg0 + 0x3C) + 0x2AC, lbl_80562ED0, lbl_80562ED4);
     fn_801EC214((void *)(arg0 + 0x2DC), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x23C,
+                *(int *)((char *)arg0 + 0x178), base + 0x23C,
                 *(int *)((char *)arg0 + 0x3C) + 0x2A0, lbl_80562ED0, lbl_80562ED4);
     fn_801EC214((void *)(arg0 + 0x330), (void *)value,
-                *(int *)((char *)arg0 + 0x178), lbl_8033A060 + 0x250,
+                *(int *)((char *)arg0 + 0x178), base + 0x250,
                 *(int *)((char *)arg0 + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
 }
 #pragma cplusplus reset
-#pragma scheduling on
+#pragma pop
 
 #pragma push
 #pragma scheduling 603
