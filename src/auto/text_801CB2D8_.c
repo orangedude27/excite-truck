@@ -801,7 +801,6 @@ void fn_801CC470(void) {
     }
     sStatHandler = (s32 *)object;
 }
-#pragma pop
 /* Prepares a freshly created award stat handler for its first race: hands every
  * entry of the current stat set back to its record, empties the node pool and
  * the free list that hands its nodes out, and returns the handler's counters,
