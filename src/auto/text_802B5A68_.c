@@ -70,7 +70,7 @@ extern s32 isSoftWaterMapPresent(void);
 extern s32 rebuildDebugWaterLayerList(void);
 
 extern char lbl_8055FA31;
-extern s32 lbl_8055FA3C;
+extern s32 debugMaterialSetIndex;
 extern s32 debugSelectedObjectIndex;
 extern s32 parseTaggedInt(const char *, s32);
 __declspec(section ".sdata") extern const char tagScanfFormat[];
@@ -131,7 +131,7 @@ u32 getDebugViewModeName(s32 mode) {
 /* Return the material set the debug viewer is currently on: the UMatSet entry
  * at the global material-set index (callers use the tail-call's return value). */
 void getCurrentMaterialSet(void) {
-#define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
+#define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
 #undef matSetIndex
 }
@@ -210,7 +210,7 @@ void fn_802B5CAC(void) {
 #pragma dont_inline on
 /* Advance the "tedash.val" debug viewer's current material set by `delta`. */
 void fn_802B5CB4(s32 delta) {
-#define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
+#define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     matSetIndex += delta;
 #undef matSetIndex
 }
@@ -460,7 +460,7 @@ void fn_802B5F98(void) {
 /* Re-selects the material set the "tedash.val" debug viewer is on, then toggles
  * the memory-allocation subsystem's disable flag (clears it, then sets it). */
 void fn_802B618C(void) {
-#define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
+#define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
     getMaterialSetAt(matSetIndex);
     fn_80128684();
     fn_80128678();
@@ -2211,7 +2211,7 @@ void destroyDebugResources(void) {
 void updateDebugViewerFrame(void) {
 #define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
-#define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
+#define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
 #define objectIndex debugSelectedObjectIndex /* which object it shows; 6 is "All Objects" */
     extern void setActiveMaterialSet(void *matSet); /* switch to this material set */
     extern void fn_802B4E3C(s32 object);   /* destroyMaterialSetRegistry: object the skagbag tables answer for */
