@@ -576,7 +576,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(arg0, arg0, stepMatrix);
 }
-void initOverlayQuad(void *quad) {
+/* Resets an overlay quad to identity-like defaults: identity basis matrix, white/opaque color, and zeroed scroll state. */ void initOverlayQuad(void *quad) {
     float zero = lbl_805635FC;
     float one = lbl_8056360C;
     /* Initializes an overlay quad to identity-like defaults (matrix, white/opaque colors, and zeroed scroll state). */
