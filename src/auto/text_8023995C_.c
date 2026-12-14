@@ -6,7 +6,7 @@ typedef unsigned int u32;
 extern void fn_8000D838(void *);
 extern s32 sGlobalStateBlock[];
 extern s32 sStateDtorRecord;
-extern s32 lbl_8055F0F8;
+extern s32 sStateFlags;
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -23,7 +23,7 @@ void initStateBlockDefaults(void) {
     sGlobalStateBlock[2] = 0;
     sGlobalStateBlock[3] = 0;
     sGlobalStateBlock[4] = 0;
-    lbl_8055F0F8 = 0x7F000000;
+    sStateFlags = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
