@@ -32,7 +32,7 @@ extern int lbl_8055F4D0, lbl_8055F4CC;
 #pragma dont_inline on
 /* Get a sound object by id (via createSoundObject) into *outObj and, if found, set
  * its float at +0x8 to sFeedbackSfxVolume (marking +0x4D when it changes). */
-void createFeedbackSound(void **outObj, void *soundId) {
+/* Create the feedback SFX with this id via createSoundObject into *outObj; if its volume field (+8 float) differs from sFeedbackSfxVolume, raise the changed flag (+0x4D) and update the field. */ void createFeedbackSound(void **outObj, void *soundId) {
     void *obj = createSoundObject((int)soundId, 0);
     float value;
     *outObj = obj;
