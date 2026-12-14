@@ -1042,16 +1042,16 @@ extern s32 physicsListenerTable[];
 
 extern char sDuplicatePhysicsListenerMsg[];
 /* Register a physics state listener, panicking if it is already registered. */
-void registerPhysicsStateListener(u32 listener) {
-    s32 listenerCount = physicsListenerCount;
-    u32 *entry = (u32 *)physicsListenerTable;
-    s32 i;
-    for (i = listenerCount; i > 0; --i) {
-        if (listener == *entry) {
+/* Register a physics state listener handle at the end of physicsListenerTable; a duplicate registration is fatal (Abend_Panic with sDuplicatePhysicsListenerMsg). */ void registerPhysicsStateListener(u32 listener) {
+    s32 registeredCount = physicsListenerCount;
+    u32 *slot = (u32 *)physicsListenerTable;
+    s32 remaining;
+    for (remaining = registeredCount; remaining > 0; --remaining) {
+        if (listener == *slot) {
             Abend_Panic(sDuplicatePhysicsListenerMsg);
             return;
         }
-        entry++;
+        slot++;
     }
     physicsListenerTable[physicsListenerCount] = listener;
     physicsListenerCount++;
