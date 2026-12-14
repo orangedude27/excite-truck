@@ -445,11 +445,11 @@ extern "C" int loadParticleEmitter(const char *tableName) {
 
 extern int releaseTableCacheRef(void *, unsigned int);
 extern int emitterCache[];
-void destroyCachedEmitter(int emitter) {
+/* Destroys a cached emitter: when its effect-table cache reference drops to zero, removes it from the primary emitter list and destroys the particle system. */ void destroyCachedEmitter(int emitterId) {
     /* If the emitter is in the emitterCache pool, remove it from the global emitter list and destroy it. */
-    if (releaseTableCacheRef(&emitterCache[0], (unsigned int)emitter) != 0) {
-        releaseTableCacheRef(&gPrimaryEmitterList, (unsigned int)emitter);
-        destroyParticleSystem(emitter, 1);
+    if (releaseTableCacheRef(&emitterCache[0], (unsigned int)emitterId) != 0) {
+        releaseTableCacheRef(&gPrimaryEmitterList, (unsigned int)emitterId);
+        destroyParticleSystem(emitterId, 1);
     }
 }
 
