@@ -1850,6 +1850,56 @@ extern f32 getPictureWidth(s32, s32);
 extern f32 getPictureHeight(s32, s32);
 extern void DrawList_ResetAndBeginMode2(s32);
 #pragma cplusplus reset
+static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 height, s32 color, f32 *outAdvance)
+{
+  s32 nameIndex;
+  s32 glyphOffset;
+  u8 *glyphDef;
+  s32 *queue;
+  s32 glyphIndex;
+  u8 *render;
+  f32 pad;
+
+  if (str[0] == '\\')
+  {
+    glyphOffset = 0;
+    for (nameIndex = 0; nameIndex < ((s32 *) gArtSetRecords)[1]; nameIndex++, glyphOffset += 0x1C)
+    {
+      glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
+      if (strcollThunk(str + 1, (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
+      {
+        queue = (s32 *) lbl_8049846C;
+        pad = lbl_8056368C;
+        glyphIndex = queue[1];
+        render = (*((u8 **) lbl_8049846C)) + (glyphIndex * 0x1C);
+        queue[1] = glyphIndex + 1;
+        *((s32 *) render) = nameIndex;
+        if ((*((s32 *) (glyphDef + 0x0C))) != 0)
+        {
+          pad = height / getPictureHeight(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
+          *((f32 *) (render + 0x10)) = height * (*((f32 *) (glyphDef + 4)));
+          *((f32 *) (render + 0x14)) = (pad * (*((f32 *) (glyphDef + 4)))) * getPictureWidth(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
+          pad = (*((f32 *) (glyphDef + 4))) * ((*((f32 *) (glyphDef + 0x18))) * pad);
+        }
+        else
+        {
+          *((f32 *) (render + 0x14)) = height * (*((f32 *) (glyphDef + 4)));
+          *((f32 *) (render + 0x10)) = height * (*((f32 *) (glyphDef + 4)));
+        }
+        *((f32 *) (render + 4)) = x;
+        *((f32 *) (render + 8)) = y + (lbl_80563688 * ((*((f32 *) (render + 0x10))) - height));
+        *((f32 *) (render + 0x0C)) = z;
+        *((s32 *) (render + 0x18)) = color;
+        if (outAdvance != 0)
+        {
+          *outAdvance = (*((f32 *) (render + 0x14))) + pad;
+        }
+        return ((s32) strlen((const char *) (*((u8 **) glyphDef)))) + 1;
+      }
+    }
+  }
+  return 0;
+}
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -1858,6 +1908,15 @@ extern void DrawList_ResetAndBeginMode2(s32);
 #pragma dont_inline on
 void fn_802346C8(void)
 {
+  typedef struct TextEntry {
+    char text[0x40];
+    f32 x;
+    f32 y;
+    s32 color;
+    s32 shadowColor;
+    f32 scale;
+    f32 kerning;
+  } TextEntry;
   f32 f30 = lbl_80563688;
   f32 f31 = lbl_8056368C;
   f32 f28;
@@ -1870,7 +1929,7 @@ void fn_802346C8(void)
   s32 i;
   s32 charIndex;
   s32 nameIndex;
-  u8 *record;
+  TextEntry *record;
   s32 *colorPtr;
   u8 *object;
   s32 glyphOffset;
@@ -1884,180 +1943,147 @@ void fn_802346C8(void)
   s32 code;
   s32 *queue;
   u8 *render;
-  s32 textOffset;
   u8 *glyphs;
   u8 *end;
   u8 c;
+
   object = (u8 *) lbl_8055F058;
-  mode = ((*((u8 **) (object + 8))) != 0) + 1;
-  goto outer_test;
-  outer_body:
-  if (mode == 2)
+  for (mode = ((*((u8 **) (object + 8))) != 0) + 1; mode > 0; mode--)
   {
-    object = *((u8 **) (lbl_8055F058 + 8));
-  }
-  else
-  {
-    object = (u8 *) lbl_8055F058;
-  }
-
-  DrawList_ResetAndBeginMode2(*((s32 *) object));
-  totalChars = getQueuedTextTotalLength();
-  totalChars <<= 2;
-  if ((totalChars > 0) && (beginDrawListPass(totalChars) != 0))
-  {
-    i = 0;
-    textOffset = 0;
-    goto record_test;
-    record_body:
-    record = ((u8 *) lbl_8055F06C) + textOffset;
-
-    f26 = *((f32 *) (record + 0x44));
-    f28 = ((f32) object[4]) * (*((f32 *) (record + 0x50)));
-    f27 = f28 + f26;
     if (mode == 2)
     {
-      colorPtr = (s32 *) (record + 0x4C);
+      object = *((u8 **) (lbl_8055F058 + 8));
     }
     else
     {
-      colorPtr = (s32 *) (record + 0x48);
+      object = (u8 *) lbl_8055F058;
     }
-    f25 = *((f32 *) (record + 0x40));
-    strlen((const char *) (((u8 *) (*(volatile s32 *)&lbl_8055F06C)) + textOffset));
-    charIndex = 0;
-    goto char_test;
-    char_body:
-    sp8 = f28;
 
-    fontColor = *colorPtr;
-    if (((s32) (((u8 *) lbl_8055F06C) + textOffset)[charIndex]) == '\\')
+    DrawList_ResetAndBeginMode2(*((s32 *) object));
+    totalChars = getQueuedTextTotalLength();
+    totalChars <<= 2;
+    if ((totalChars > 0) && (beginDrawListPass(totalChars) != 0))
     {
-      start = ((u8 *) lbl_8055F06C) + textOffset + charIndex;
-      nameIndex = 0;
-      glyphOffset = 0;
-      goto name_test;
-      name_body:
-      glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
-
-      if (strcollThunk((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
+      for (i = 0; i < (*((s32 *) (((u8 *) (&lbl_8055F058)) + 4))); i++)
       {
-        queue = (s32 *) lbl_8049846C;
-        f24 = lbl_8056368C;
-        glyphIndex = queue[1];
-        render = (*((u8 **) queue)) + ((14 * glyphIndex) * 2);
-        queue[1] = glyphIndex + 1;
-        *((s32 *) render) = nameIndex;
-        if ((*((s32 *) (glyphDef + 0x0C))) != 0)
+        record = &((TextEntry *) lbl_8055F06C)[i];
+
+        f26 = record->y;
+        f28 = ((f32) object[4]) * record->scale;
+        f27 = f28 + f26;
+        if (mode == 2)
         {
-          f24 = f28 / getPictureHeight(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
-          *((f32 *) (render + 0x10)) = f28 * (*((f32 *) (glyphDef + 4)));
-          *((f32 *) (render + 0x14)) = (f24 * (*((f32 *) (glyphDef + 4)))) * getPictureWidth(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
-          f24 = (*((f32 *) (glyphDef + 4))) * ((*((f32 *) (glyphDef + 0x18))) * f24);
+          colorPtr = &record->shadowColor;
         }
         else
         {
-          *((f32 *) (render + 0x14)) = f28 * (*((f32 *) (glyphDef + 4)));
-          *((f32 *) (render + 0x10)) = f28 * (*((f32 *) (glyphDef + 4)));
+          colorPtr = &record->color;
         }
-        *((f32 *) (render + 4)) = f25;
-        *((f32 *) (render + 8)) = f27 + (f30 * ((*((f32 *) (render + 0x10))) - f28));
-        *((f32 *) (render + 0x0C)) = f31;
-        *((s32 *) (render + 0x18)) = fontColor;
-        if ((&sp8) != 0)
+        f25 = record->x;
+        strlen(((TextEntry *) (*(volatile s32 *)&lbl_8055F06C))[i].text);
+        charIndex = 0;
+        while (((TextEntry *) lbl_8055F06C)[i].text[charIndex] != 0)
         {
-          sp8 = (*((f32 *) (render + 0x14))) + f24;
-          charStep = ((s32) strlen((const char *) (*((u8 **) glyphDef)))) + 1;
+          sp8 = f28;
+          fontColor = *colorPtr;
+          charStep = 0;
+          if (((TextEntry *) lbl_8055F06C)[i].text[charIndex] == '\\')
+          {
+            start = (u8 *)&((TextEntry *) lbl_8055F06C)[i].text[charIndex];
+            glyphOffset = 0;
+            for (nameIndex = 0; nameIndex < ((s32 *) gArtSetRecords)[1]; nameIndex++, glyphOffset += 0x1C)
+            {
+              glyphDef = (*((u8 **) gArtSetRecords)) + glyphOffset;
+              if (strcollThunk((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
+              {
+                queue = (s32 *) lbl_8049846C;
+                f24 = lbl_8056368C;
+                glyphIndex = queue[1];
+                render = (*((u8 **) lbl_8049846C)) + (glyphIndex * 0x1C);
+                queue[1] = glyphIndex + 1;
+                *((s32 *) render) = nameIndex;
+                if ((*((s32 *) (glyphDef + 0x0C))) != 0)
+                {
+                  f24 = f28 / getPictureHeight(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
+                  *((f32 *) (render + 0x10)) = f28 * (*((f32 *) (glyphDef + 4)));
+                  *((f32 *) (render + 0x14)) = (f24 * (*((f32 *) (glyphDef + 4)))) * getPictureWidth(*((s32 *) (glyphDef + 0x0C)), *((s32 *) (glyphDef + 0x10)));
+                  f24 = (*((f32 *) (glyphDef + 4))) * ((*((f32 *) (glyphDef + 0x18))) * f24);
+                }
+                else
+                {
+                  *((f32 *) (render + 0x14)) = f28 * (*((f32 *) (glyphDef + 4)));
+                  *((f32 *) (render + 0x10)) = f28 * (*((f32 *) (glyphDef + 4)));
+                }
+                *((f32 *) (render + 4)) = f25;
+                *((f32 *) (render + 8)) = f27 + (f30 * ((*((f32 *) (render + 0x10))) - f28));
+                *((f32 *) (render + 0x0C)) = f31;
+                *((s32 *) (render + 0x18)) = fontColor;
+                if ((&sp8) != 0)
+                {
+                  sp8 = (*((f32 *) (render + 0x14))) + f24;
+                }
+                charStep = ((s32) strlen((const char *) (*((u8 **) glyphDef)))) + 1;
+                break;
+              }
+            }
+          }
+          if (charStep > 0)
+          {
+            charIndex += charStep;
+            f25 += sp8;
+            continue;
+          }
+          start = (u8 *)&((TextEntry *) lbl_8055F06C)[i].text[charIndex];
+          c = start[0];
+          if ((c & 0xF0) == 0xE0)
+          {
+            decoded = (((c & 0x0F) << 12) | ((start[1] & 0x3F) << 6)) | (start[2] & 0x3F);
+            end = start + 3;
+          }
+          else if ((c & 0xE0) == 0xC0)
+          {
+            decoded = ((c & 0x1F) << 6) | (start[1] & ~0xC0);
+            end = start + 2;
+          }
+          else
+          {
+            decoded = c & 0x7F;
+            end = start + 1;
+          }
+          code = decoded;
+          glyphOffset = code * 0x1C;
+          glyphs = *((u8 **) (object + 0x10));
+          f25 += record->kerning * (*((f32 *) (glyphs += glyphOffset)));
+          f24 = f25 + (record->scale * (*((f32 *) (glyphs + 4))));
+          charStep = end - start;
+          if (code != 0x20)
+          {
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f25, f27, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
+            glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f24, f27, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
+            glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f25, f26, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
+            glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))fn_802C8E00)(f24, f26, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
+          }
+          charIndex += charStep;
+          glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
+          f25 += record->scale * (*((f32 *) (glyphs + 4)));
+          f25 += record->kerning * (*((f32 *) (glyphs + 8)));
         }
-        goto icon_found;
       }
-      else
-      {
-        glyphOffset += 0x1C;
-        nameIndex++;
-        goto name_test;
-      }
-      name_test:
-      if (nameIndex < ((s32 *) gArtSetRecords)[1])
-      {
-        goto name_body;
-      }
-
+      DrawList_endMeshPass();
     }
-    charStep = 0;
-    icon_found:
-    if (charStep > 0)
+    DrawList_RestoreNormalMode();
+    if (mode == 2)
     {
-      charIndex += charStep;
-      f25 += sp8;
-      goto char_test;
-    }
-    start = ((u8 *) lbl_8055F06C) + textOffset + charIndex;
-    c = start[0];
-    if ((c & 0xF0) == 0xE0)
-    {
-      decoded = (((c & 0x0F) << 12) | ((start[1] & 0x3F) << 6)) | (start[2] & 0x3F);
-      end = start + 3;
-    }
-    else if ((c & 0xE0) == 0xC0)
-    {
-      decoded = ((c & 0x1F) << 6) | (start[1] & ~0xC0);
-      end = start + 2;
+      fn_80231ADC();
     }
     else
     {
-      decoded = c & 0x7F;
-      end = start + 1;
+      fn_80231780(0);
     }
-    code = decoded;
-    glyphOffset = code * 0x1C;
-    glyphs = *((u8 **) (object + 0x10));
-    f25 += (*((f32 *) (record + 0x54))) * (*((f32 *) (glyphs += glyphOffset)));
-    f24 = f25 + ((*((f32 *) (record + 0x50))) * (*((f32 *) (glyphs + 4))));
-    charStep = end - start;
-    if (code != 0x20)
-    {
-      fn_802C8E00(*colorPtr, 0, f25, f27, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)));
-      fn_802C8E00(*colorPtr, 0, f24, f27, lbl_8056368C, *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x14)), *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x10)));
-      fn_802C8E00(*colorPtr, 1, f25, f26, lbl_8056368C, *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x0C)), *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x18)));
-      fn_802C8E00(*colorPtr, 1, f24, f26, lbl_8056368C, *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x14)), *((f32 *) ((*((u8 **) (object + 0x10)) + glyphOffset) + 0x18)));
-    }
-    charIndex += charStep;
-    glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-    f25 += (*((f32 *) (record + 0x50))) * (*((f32 *) (glyphs + 4)));
-    f25 += (*((f32 *) (glyphs + 8))) * (*((f32 *) (record + 0x54)));
-    char_test:
-    if (((s8) (((u8 *) lbl_8055F06C) + textOffset)[charIndex]) != 0)
-    {
-      goto char_body;
-    }
-
-    textOffset += 0x58;
-    i++;
-    record_test:
-    if (i < (*((s32 *) (((u8 *) (&lbl_8055F058)) + 4))))
-    {
-      goto record_body;
-    }
-
-    DrawList_endMeshPass();
   }
-  DrawList_RestoreNormalMode();
-  if (mode == 2)
-  {
-    fn_80231ADC();
-  }
-  else
-  {
-    fn_80231780(0);
-  }
-  mode--;
-  outer_test:
-  if (mode > 0)
-  {
-    goto outer_body;
-  }
-
   *((s32 *) (((u8 *) (&lbl_8055F058)) + 4)) = 0;
 }
 #pragma dont_inline off
