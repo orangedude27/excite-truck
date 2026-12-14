@@ -370,10 +370,11 @@ extern "C" int getReplayFrameData(void *queue, void **outCurrent, void **outNext
     memory->f3(dataOffset);
 }
 #pragma cplusplus off
-int hasReplayFrames(char *object) {
-    /* Return true if the object is marked active and its buffer at +4 is non-empty. */
+int hasReplayFrames(char *queue) {
+    /* Returns nonzero if the replay queue is enabled (flag byte at +0) and its
+       frame pool at +4 holds at least one unread frame. */
     int result = 0;
-    if (countUsedFrames((int)(object + 4)) != 0 && *(unsigned char *)object != 0) result = 1;
+    if (countUsedFrames((int)(queue + 4)) != 0 && *(unsigned char *)queue != 0) result = 1;
     return result;
 }
 
