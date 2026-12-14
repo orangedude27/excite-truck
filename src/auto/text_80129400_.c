@@ -25,19 +25,19 @@ void RjoyShutdown(void);
 extern u8 gPadConfig[0x20];
 extern void *gActiveController;
 #pragma scheduling invalid_target
-void pollControllerSnapshots(void) {
+/* Refresh controller input, then copy each of the 4 controllers' state into its 0x80-byte snapshot slot in sPadStateRecords (input snapshot at slot +0x1C). */ void pollControllerSnapshots(void) {
     /* Refresh controller input and copy each controller's state into its 0x80-byte snapshot slot (state stored at +0x1C). */
-    u8 *snapshot;
-    s32 controllerIndex;
+    u8 *slot;
+    s32 chan;
 
     rjoyPollControllers();
-    snapshot = sPadStateRecords;
-    controllerIndex = 0;
+    slot = sPadStateRecords;
+    chan = 0;
     do {
-        copyControllerInputSnapshot(snapshot + 0x1C, controllerIndex);
-        controllerIndex += 1;
-        snapshot += 0x80;
-    } while (controllerIndex < 4);
+        copyControllerInputSnapshot(slot + 0x1C, chan);
+        chan += 1;
+        slot += 0x80;
+    } while (chan < 4);
 }
 #pragma push
 #pragma scheduling 603
