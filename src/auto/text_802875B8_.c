@@ -203,7 +203,7 @@ void initTransientWorldSystems(s32 scene) {
     resetWorldObjectList();
     fn_8028DF58();
     clearChunkCache();
-    fn_802978B8(scene);
+    initStaticShadows(scene);
     fn_80297ED4();
     fn_8029605C();
     fn_802AC458();

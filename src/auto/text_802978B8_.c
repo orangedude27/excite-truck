@@ -51,7 +51,7 @@ extern void *s_shadowVolumeTint;
 void destroyStaticShadows(void);
 extern void allocStaticShadowRecords(void);
 /* Initialize the static-shadow module: clear the listener list, allocate the shadow record array, and seed the shadow-volume handle with its sentinel. */
-void fn_802978B8(void) {
+void initStaticShadows(void) {
 #define shadowVolumeHandle s_shadowVolumeTint
     fn_80297998();
     allocStaticShadowRecords();
