@@ -68,7 +68,7 @@ extern void fn_801376A8(s32, s32 *, s32, s32, s32 *);
 extern void updateProxerCarEntry(void *, s32);
 extern s32 getRegisteredObject(s32);
 extern s32 mrModelGetInstanceGroupList(s32);
-extern void *fn_801B2ED0(s32);
+extern void *getDeitySlotThunk(s32);
 #pragma push
 #pragma scheduling invalid_target
 extern const char lbl_8032BE98[];   /* allocation tag: "proxer delta." */
@@ -222,7 +222,7 @@ extern "C" void updateProxerCarEntry(void *arg0, s32 arg1) {
     int stride = *(int*)((char*)arg0 + 0xC);
     void *base = *(void**)((char*)arg0 + 0x10);
     void *entry = (char*)base + arg1 * stride;
-    void *obj = ((Dummy*)fn_801B2ED0(arg1))->v4();
+    void *obj = ((Dummy*)getDeitySlotThunk(arg1))->v4();
     if (*(unsigned char*)((char*)entry + 0x15) != 0) {
         int c = (*(unsigned char*)((char*)entry + 0x15) == 0);
         void *r4, *r5;
@@ -299,15 +299,15 @@ void fn_80136EA4(void *arg0, s32 arg1) {
     destination += 0x18;
     fn_801376A8((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
 }
-extern void *fn_801B2ED0(int);
+extern void *getDeitySlotThunk(int);
 extern void fn_8013776C(void*);
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void *fn_801B2ED0(int);
+extern "C" void *getDeitySlotThunk(int);
 extern "C" void fn_8013776C(void*);
 extern "C" void refreshProxerTable(Proxer *proxer) {
-    /* A car's deity slot (fn_801B2ED0 -> getDeitySlot) exposes its car object
+    /* A car's deity slot (getDeitySlotThunk -> getDeitySlot) exposes its car object
      * through vtable slot 6; that object carries x/z at +0x60/+0x68 and vx/vz at
      * +0x118/+0x120. */
     struct DeitySlot {
@@ -333,7 +333,7 @@ extern "C" void refreshProxerTable(Proxer *proxer) {
     while (carIndex < proxer->carCount) {
         s32 rowStride = proxer->rowStride;
         row = (ProxRow *)((char *)proxer->rows + carIndex * rowStride);
-        void *carObject = ((DeitySlot *)fn_801B2ED0(carIndex))->getCarObject();
+        void *carObject = ((DeitySlot *)getDeitySlotThunk(carIndex))->getCarObject();
         row->x = *(f32 *)((char *)carObject + 0x60);
         row->z = *(f32 *)((char *)carObject + 0x68);
         row->speed = *(f32 *)((char *)carObject + 0x118);

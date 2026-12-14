@@ -176,7 +176,7 @@ extern s32 fn_801CB7BC(s32);
 extern void *destroyEntrySetHolder(void **, int);
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *fn_801B2ED0(s32);
+extern void *getDeitySlotThunk(s32);
 typedef struct {
     void *pad[4];
     s32 (*fn)(void);
@@ -1024,7 +1024,7 @@ extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
         s32 state;                /* +0x24: 3 = finished/retired */
         u8 flags;                 /* +0x28: 0 = still active */
     };
-    Obj *racer = (Obj *)fn_801B2ED0(carIndex);
+    Obj *racer = (Obj *)getDeitySlotThunk(carIndex);
     racer = (Obj *)racer->getRacer();
     register s32 result = 0;
     register s32 isActive = 0;

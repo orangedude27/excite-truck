@@ -83,7 +83,7 @@ error:
 extern "C" int getVehicleSlotIndex(int);
 extern "C" int getDeitySlotCount(void);
 extern "C" int getDeitySlotForRank(int);
-extern "C" void *fn_801B2ED0(int);
+extern "C" void *getDeitySlotThunk(int);
 extern "C" double fn_801B2F90(int, int);
 extern "C" u8 fn_8013BC70(float *);
 extern "C" void fn_8013B950(void);
@@ -113,13 +113,13 @@ void fn_8013B950(void) {
         index = getDeitySlotCount() - 1;
         while (index >= 0) {
             bestIndex = getDeitySlotForRank(index);
-            bestItem = ((struct Dummy *)fn_801B2ED0(bestIndex))->get();
+            bestItem = ((struct Dummy *)getDeitySlotThunk(bestIndex))->get();
             remaining--;
             if (remaining <= 0) break;
             index--;
         }
         if (bestItem != 0) {
-            if (*(int *)((char *)((struct Dummy *)fn_801B2ED0(selected))->get() + 4) >
+            if (*(int *)((char *)((struct Dummy *)getDeitySlotThunk(selected))->get() + 4) >
                 *(int *)((char *)bestItem + 4)) {
                 score = fn_801B2F90(selected, bestIndex);
                 rounded = score;

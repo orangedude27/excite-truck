@@ -737,7 +737,7 @@ extern void dispatchStartPlacement(void *, s32, s32);
 extern void fn_801B8048(void *, s32, f32, f32);
 extern s32 carTypeIsReal(s32, s32);
 extern void updateTrailerCar(s32);
-extern void *fn_801B2ED0(s32);
+extern void *getDeitySlotThunk(s32);
 __declspec(section ".sdata") extern char lbl_8055AA48[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -940,7 +940,7 @@ __repair_literal = 4;
                     } else if (__AXFXGetLfoSinTable_801769CC()[1] & 0x100) {
                         u8 *obj;
                         lift = liftBase + (*(f32 *)(fn_80137C54(-1) + 4) + fn_80139048());
-                        obj = (u8 *)fn_801B2ED0(j);
+                        obj = (u8 *)getDeitySlotThunk(j);
                         fn_801B8048(pl, (*(s32 (**)(void *))(*(u8 **)obj + 0x18))(obj), lbl_80562970,
                                     xz[1] + -lift * (f32)n);
                     } else {
@@ -1017,7 +1017,7 @@ void fn_8018ADEC(void *);
 void setTruckSteerValue(void *, float);
 void fn_8018ADB4(void *, float);
 void fn_8018ADBC(void *, float);
-void *fn_801B2ED0(s32);
+void *getDeitySlotThunk(s32);
 void fn_801353C4(void *, float *);
 void advancePathFollower(void *, float *, float *, void *, void *, float);
 float fn_80139030(float *, float, float);
@@ -1074,7 +1074,7 @@ void fn_801C56AC(void)
     fn_8018ADC4(obj, sOneFloat);
     fn_8018ADEC(obj);
     setTruckSteerValue(obj, lbl_80562970);
-    vobj = ((void *(*)()) (*((void ***) fn_801B2ED0(i)))[6])();
+    vobj = ((void *(*)()) (*((void ***) getDeitySlotThunk(i)))[6])();
     buf[6] = *((float *) (((u8 *) obj) + 0x60));
     buf[7] = *((float *) (((u8 *) obj) + 0x68));
     fn_801353C4(vobj, &buf[6]);

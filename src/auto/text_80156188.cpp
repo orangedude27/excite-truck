@@ -814,7 +814,7 @@ extern "C" void fn_80156E74(void *arg0, s32 arg1, void *arg2) {
 #pragma pop
 
 extern "C" s32 getDeitySlotCount(void);
-extern "C" void *fn_801B2ED0(s32);
+extern "C" void *getDeitySlotThunk(s32);
 extern "C" f32 sCurrentGameTime;
 #pragma push
 #pragma processor 750
@@ -846,7 +846,7 @@ extern "C" void fn_80156F6C(void *arg0) {
         values = entries;
         max = 8;
         count = 0;
-        Object *obj = (Object *)fn_801B2ED0(i);
+        Object *obj = (Object *)getDeitySlotThunk(i);
         obj = obj->call();
         s32 category;
         if (*(f32 *)((u8 *)obj + 0x34) > threshold) {

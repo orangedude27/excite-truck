@@ -167,7 +167,7 @@ float fn_801B79AC(void) {
 #pragma cplusplus on
 extern "C" float lbl_80562700, lbl_80562708, lbl_8056270C, lbl_80562710, lbl_80562714;
 extern "C" double lbl_80562718;
-extern "C" void *fn_801B2ED0(unsigned int);
+extern "C" void *getDeitySlotThunk(unsigned int);
 extern "C" unsigned int fn_801B3050(unsigned int);
 extern "C" float fn_80139048(void);
 extern "C" void *getSceneCallbackSingleton(float);
@@ -195,7 +195,7 @@ extern "C" void *__AXFXGetLfoSinTable_801769CC(void);
         float value;
     };
     unsigned int slotIndex = slot;
-    unsigned voiceSource = ((V1 *)fn_801B2ED0(slotIndex))->v5();
+    unsigned voiceSource = ((V1 *)getDeitySlotThunk(slotIndex))->v5();
     float interp = fn_80139048();
     float carLength = fn_801B79AC();
     interp = lbl_8056270C + (carLength + interp);

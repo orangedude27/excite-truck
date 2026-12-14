@@ -3397,7 +3397,7 @@ int considerMovingTruckTarget(void *driver, void *candidate) {
 
 typedef struct Obj Obj;
 extern void *getRegisteredObject(int);
-extern Obj *fn_801B2ED0(int);
+extern Obj *getDeitySlotThunk(int);
 extern float lbl_80562194;
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -3433,7 +3433,7 @@ extern "C" void recordTruckTargetHit(void *arg0, int arg1, float farg0, float fa
         obj = getRegisteredObject(arg1);
         vals[0] = *(float *)((char *)obj + 0x88);
         vals[1] = *(float *)((char *)obj + 0x90);
-        obj = fn_801B2ED0(arg1);
+        obj = getDeitySlotThunk(arg1);
         result = ((VObj *)obj)->call();
         if (result) {
             float v0, v1, k;

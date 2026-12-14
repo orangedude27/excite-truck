@@ -2013,7 +2013,7 @@ void *getDeitySlot(s32 slotIndex) {
 
 #pragma dont_inline on
 /* Tail-call wrapper that returns the deity slot for the given slot index. */
-void *fn_801B2ED0(s32 slotIndex) {
+void *getDeitySlotThunk(s32 slotIndex) {
     return getDeitySlot(slotIndex);
 }
 #pragma dont_inline reset

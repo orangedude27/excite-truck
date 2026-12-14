@@ -460,7 +460,7 @@ void *getAiSkillSpeedEntry(int index) {
     return lbl_8042F858 + 8 + index * 8;
 }
 #pragma scheduling on
-extern void **fn_801B2ED0(void);
+extern void **getDeitySlotThunk(void);
 extern void *fn_80138B1C(int);
 extern float lbl_80561430;
 #pragma cplusplus on
@@ -475,7 +475,7 @@ extern "C" float getIdealExtTiming(void) {
         virtual void v4() {}
         virtual int getValue() { return 0; }
     };
-    Obj *accessor = (Obj *)fn_801B2ED0();
+    Obj *accessor = (Obj *)getDeitySlotThunk();
     int entry = accessor->getValue();
     void *timingExt = fn_80138B1C(*(int *)((char *)entry + 0x2C));
     if (timingExt != 0) {

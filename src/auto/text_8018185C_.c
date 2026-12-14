@@ -1079,7 +1079,7 @@ extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
 extern void updateVehicleScale(void *, float), clearTrailerCarPendingFlag(void *), fn_8018B0D0(void *, int);
 extern int fn_801BF1B8(int, int), isReplayPlayback(void);
 extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), fn_8013605C(void *);
-extern void *fn_801B2ED0(int);
+extern void *getDeitySlotThunk(int);
 extern void *memset(void *, int, unsigned long);
 #pragma push
 #pragma processor 750
@@ -1292,7 +1292,7 @@ extern "C" void resetVehicleState(void *veh) {
         s->i70 = 0;
     }
 
-    Obj18 *obj = (Obj18 *)fn_801B2ED0(*(int *)(p + 0x1ec));
+    Obj18 *obj = (Obj18 *)getDeitySlotThunk(*(int *)(p + 0x1ec));
     void *v = obj->v18();
     *(int *)((char *)v + 0xc) = 0;
     dispatchStartPlacement(p + 0x274, *(int *)(p + 0x1ec), *(int *)(p + 0x1f0));

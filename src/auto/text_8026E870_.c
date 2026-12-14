@@ -118,8 +118,6 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     f32 sideX, sideY, sideZ;
     f32 upX, upY, upZ;
 
-    f32 eps;
-
     out->position.x = arg0->x;
     out->position.y = arg0->y;
     out->position.z = arg0->z;
@@ -128,11 +126,9 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     delta.z = arg1->z - out->position.z;
     dot = PSVECDotProduct(&delta, &delta);
     if (dot < lbl_80563E30) return;
-    eps = lbl_80563E34;
-    if ((f32)__fabs((double)delta.x) < eps) {
-        if ((f32)__fabs((double)delta.z) < eps) {
-            return;
-        }
+    if ((f32)__fabs((double)delta.x) < 0.01f &&
+        (f32)__fabs((double)delta.z) < 0.01f) {
+        return;
     }
     out->forward.x = delta.x;
     out->forward.y = delta.y;
@@ -141,8 +137,7 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     PSVECCrossProduct(&out->forward, &out->side, &out->up);
     sideZ = out->side.z;
     sideY = out->side.y;
-    sideX = out->side.x;
-    side.x = sideX;
+    side.x = (out->side.x);
     side.y = sideY;
     side.z = sideZ;
     upZ = out->forward.z;
@@ -261,7 +256,7 @@ extern f32 lbl_80563E64;
 extern f32 adjustCameraPitchForSplitScreen(f32);
 extern int isPhysicsReady(void);
 extern int isTipsOverlayShown(void);
-extern void *fn_801B2ED0(s32);
+extern void *getDeitySlotThunk(s32);
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
@@ -320,7 +315,7 @@ extern "C" f32 selectCameraPitch(void *__restrict camera) {
         pitch = *(f32 *)((char *)camera + 0x194);
     } else {
         if (elevated) {
-            void *obj = fn_801B2ED0(*(s32 *)(*(char **)((char *)camera + 0x140) + 0x1EC));
+            void *obj = getDeitySlotThunk(*(s32 *)(*(char **)((char *)camera + 0x140) + 0x1EC));
             void *res = ((Obj *)obj)->getMethod();
             if (*(s32 *)((char *)res + 0x24) != 1) {
                 blendBase = *(f32 *)((char *)camera + 0x194);
