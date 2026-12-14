@@ -6857,7 +6857,7 @@ extern "C" int lbl_8033E458[];
 }
 
 extern "C" void fn_802237DC(void *);
-extern "C" void fn_80223880(void *obj) {
+extern "C" void resetMenuSoundListWidget(void *obj) {
     /* Invoke vtable action 2, clear pending flag, and reset linked object. */
     class CallIface { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
