@@ -1823,7 +1823,6 @@ fallback:
 }
 
 /* Animated-image widget handler: set the current canvas (text style), then re-query the image's frame count; query again only if frames exist. */ extern "C" void switchCanvasAndCheckImageFrames(void *widget, s32 canvas) {
-    /* Stores a value and queries the widget's image/resource handle count. */
     gxCanvasSwitch(canvas);
     gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x250));
     if (gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x250)) > 0)
