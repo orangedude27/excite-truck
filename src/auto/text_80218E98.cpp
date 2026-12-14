@@ -10166,7 +10166,7 @@ extern "C" void fn_80229998(void *widget) {
 }
 
 #pragma scheduling invalid_target
-extern "C" s32 fn_802299B0(void *arg0) {
+extern "C" s32 queryWidgetState(void *arg0) {
     s32 result = 0;
     s32 *p;
     s32 value;
