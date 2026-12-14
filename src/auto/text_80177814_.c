@@ -44,7 +44,7 @@ extern int raceStepCount;
 extern unsigned char gPendingTuningReset;
 __declspec(section ".data") extern long lbl_80331938;
 __declspec(section ".data") extern long lbl_8033192C;
-extern void fn_801AFD20(void *);
+extern void constructWheelPhob(void *);
 extern void fn_8017ACCC(void);
 extern void applyVehicleTuning(void);
 int KERNEL_GetTimeMs(void);
@@ -536,11 +536,11 @@ void fn_80178258(void) {
 }
 #pragma scheduling on
 /* Allocate the 0x1FC-byte "WheelPhob" DisposeCallbackManager and construct it
-   through fn_801AFD20 (the new object stays in r3 for the constructor call). */
+   through constructWheelPhob (the new object stays in r3 for the constructor call). */
 void fn_80178290(void) {
     void *manager = (void *)operatorNew(0x1FC, &lbl_80331938);
     if (manager != 0) {
-        fn_801AFD20(manager);
+        constructWheelPhob(manager);
     }
 }
 extern char mutablePhobClassName[];

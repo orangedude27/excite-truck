@@ -46,7 +46,7 @@ void fn_801AFC28(void) {
 #pragma scheduling invalid_target
 /* Initializes nw4hbm::snd::detail::DisposeCallbackManager subobject:
  * calls base init, installs vtable, and clears callback/time fields. */
-void *fn_801AFD20(void *self) {
+void *constructWheelPhob(void *self) {
 #define kZeroFloat lbl_80562578
 #define sDisposeCallbackManagerVTable lbl_80335A00
     f32 initValue;
