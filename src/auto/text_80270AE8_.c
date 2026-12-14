@@ -626,20 +626,16 @@ void *getSessionOwner(void);
 s32 fn_80270EC4(void *, s32);
 /* RealName: refreshCameraSlotTable (reinitialize current object state while preserving a field) */
 void refreshCameraSlotTable(void) {
-#define savedField ownerField0C
-#define obj owner
     /* Rebuild the camera slot table for the currently selected camera type (fn_80270EC4
        rebuilds the owner's camera records), keeping the owner's field at +0xC intact. */
-    s32 savedField;
-    void *obj;
+    s32 ownerField0C;
+    void *owner;
     void *ownerSingleton;
     ownerSingleton = getSessionOwner();
-    savedField = *(s32 *)((u8 *)ownerSingleton + 0xC);
-    obj = ownerSingleton;
-    fn_80270EC4(obj, getCurrentCameraType());
-    *(s32 *)((u8 *)obj + 0xC) = savedField;
-#undef savedField
-#undef obj
+    ownerField0C = *(s32 *)((u8 *)ownerSingleton + 0xC);
+    owner = ownerSingleton;
+    fn_80270EC4(owner, getCurrentCameraType());
+    *(s32 *)((u8 *)owner + 0xC) = ownerField0C;
 }
 
 typedef float f32;
