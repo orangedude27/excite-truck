@@ -2143,7 +2143,7 @@ public:
     virtual int f8();
 };
 #pragma cplusplus on
-extern "C" void fn_802B869C(void) {
+extern "C" void updateDebugUiInput(void) {
     /* Poll for an input event and apply its UI config when the active handler allows it. */
     s32 event[6];
     if (((Dummy_802B869C *)gDebugHandler)->f8() == 0) {
@@ -2216,7 +2216,7 @@ void fn_802B87F4(void) {
     extern void fn_802B4E3C(s32 object);   /* fn_802B3F6C: object the skagbag tables answer for */
 
     if (uiFrame != 0) {
-        fn_802B869C();
+        updateDebugUiInput();
         setActiveMaterialSet((void *)getMaterialSetAt(matSetIndex));
         if (viewMode != 1) {
             if (objectIndex != 6) {
