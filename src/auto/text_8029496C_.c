@@ -133,7 +133,8 @@ void fn_80294970(void)
 }
 #pragma pop
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling 603
 /* Releases the cached truck effect textures (lights and glow) and invalidates their
  * handles, then walks the track list (the per-track cleanup loop is a no-op). */
 void shutdownTruckEffectTextures(void) {
