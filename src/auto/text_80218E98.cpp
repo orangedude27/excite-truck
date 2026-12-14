@@ -3545,7 +3545,7 @@ extern "C" void fn_8021D864(void *widget) {
     helper->v5();
 }
 
-extern "C" void fn_8021D878(void *widget) {
+extern "C" void registerMenuTextTrackingEntry(void *widget) {
     /* If enabled, register (+0x25C, +0x2C) and cache the returned entry at +0x258, then notify (tag 1, size 4). */
     void *entry;
     if (fn_80129BC4() != 0) {
