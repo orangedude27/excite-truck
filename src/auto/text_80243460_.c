@@ -332,7 +332,7 @@ extern s32 releaseImageArt(char *);
  * lbl_80342CEC slot +0x10, the counterpart of the load in fn_80243A38).
  * Drops the '_' marker left on the text the player typed and gives back the
  * image handle and the gText font block the widget loaded, clearing both. */
-void fn_80243B84(void *arg0) {
+void menuListReleaseResources(void *arg0) {
 #define MenuList_TrimTrailingMarker trimTrailingPlaceholder
 #define Image_ReleaseHandle releaseImageArt
 #define GTex_ReleaseFont releaseFontBlock
