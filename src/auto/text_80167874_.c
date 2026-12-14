@@ -883,7 +883,7 @@ void fn_801683F4(void *arg0, s32 arg1) {
 #pragma processor reset
 #pragma pop
 extern s32 strcollThunk(s32, s32 *, s32);
-extern char lbl_803301B8[];
+extern char coinStripPrefix[];
 extern s32 gPickupManager;
 extern s32 gObjectPrevPositions[];
 void fn_801688B4(s32 groupId) {
@@ -922,7 +922,7 @@ void fn_801688FC(s32 arg0) {
 
 s32 isCoinStripName(s32 unused, s32 name) {
     /* Returns nonzero if the given name starts with the "coin_strip" prefix. */
-    s32 prefix = (s32)lbl_803301B8;
+    s32 prefix = (s32)coinStripPrefix;
     s32 len = strlen((char *)prefix);
     s32 cmp = strcollThunk(name, (s32 *)prefix, len);
     return (u32)__cntlzw(cmp) >> 5;
