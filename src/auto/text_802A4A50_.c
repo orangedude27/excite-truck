@@ -71,7 +71,7 @@ void fn_802A6F70(void *, void *);
 void fn_802A71C4(void *);
 s32 generateEffectSamples(void *, f32, f32, f32);
 void fn_802A5CA4();
-void fn_802A5A38(void);
+void updateAllMistItems(void);
 void generateParticlePoints(void *);
 extern s32 gSnowSystem;
 extern s32 gRainSystem;
@@ -244,7 +244,7 @@ void fn_802A4C60(void) {
     sWeatherDeltaTime = updateWeatherDeltaTime();
     if (gRainSystem != 0) fn_802A6A7C(gRainSystem);
     if (gSnowSystem != 0) fn_802A5CA4(gSnowSystem);
-    fn_802A5A38();
+    updateAllMistItems();
 }
 #pragma dont_inline reset
 /* Apply the level's fog parameters (model color, view range, scale range) when the weather state has fog active. */ void applyWeatherFog(void) {
@@ -763,7 +763,7 @@ check:
 
 void fn_802A775C(void *);
 /* Calls fn_802A775C for each registered "spar" object handle in mistItemTable (count mistItemCount). */
-void fn_802A5A38(void) {
+void updateAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
