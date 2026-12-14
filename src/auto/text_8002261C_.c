@@ -1,12 +1,29 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#include <types.h>
+#include <macros.h>
+
 extern unsigned char lbl_8035BB58[];
 extern const unsigned char lbl_8055D678;
 extern void *memset(void *, int, unsigned int);
 extern void deallocate_from_fixed_pools(void ***, unsigned char *, unsigned int);
 extern void Block_link(void *, void *);
 extern void __sys_free(void *);
+void free(void *arg0);
+
+typedef struct {
+    void (*function)(void *);
+    unsigned int size;
+    const unsigned long long *extab;
+} FreeExtabIndex;
+
+#pragma section ".extab"
+DECL_SECTION(".extab") const unsigned long long etb_80004550 = 0x1008000000000000ULL;
+#pragma section ".extabindex"
+DECL_SECTION(".extabindex") const FreeExtabIndex eti_80004748 = {
+    free, 0x130, &etb_80004550
+};
 void free(void *arg0) {
     void ***pool;
     unsigned int size;
