@@ -2204,31 +2204,23 @@ void destroyDebugResources(void) {
 #pragma push
 #pragma dont_inline on
 /* One frame of the "tedash.val" debug viewer while its UI object is up: polls the
- * UI's input events, makes the material set picked by matSetIndex the active one
- * (setActiveMaterialSet() reloads the skagbag field caches when the set changes) and, in
- * every view but "Advanced", narrows the skagbag tables to the object selected in
+ * UI's input events, makes the material set picked by debugMaterialSetIndex the active
+ * one (setActiveMaterialSet reloads the skagbag field caches when the set changes) and,
+ * in every view but "Advanced", narrows the skagbag tables to the object selected in
  * the viewer (skipped while it is on "All Objects"). */
 void updateDebugViewerFrame(void) {
-#define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
-#define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
-#define matSetIndex debugMaterialSetIndex /* which UMatSet (material set) the viewer is on */
-#define objectIndex debugSelectedObjectIndex /* which object it shows; 6 is "All Objects" */
-    extern void setActiveMaterialSet(void *matSet); /* switch to this material set */
-    extern void setSkagTableSelectionFilter(s32 object);   /* destroyMaterialSetRegistry: object the skagbag tables answer for */
+    extern void setActiveMaterialSet(void *matSet);
+    extern void setSkagTableSelectionFilter(s32 object);
 
-    if (uiFrame != 0) {
+    if (gDebugHandler != 0) {
         updateDebugUiInput();
-        setActiveMaterialSet((void *)getMaterialSetAt(matSetIndex));
-        if (viewMode != 1) {
-            if (objectIndex != 6) {
-                setSkagTableSelectionFilter(objectIndex);
+        setActiveMaterialSet((void *)getMaterialSetAt(debugMaterialSetIndex));
+        if (gDebugViewMode != 1) {
+            if (debugSelectedObjectIndex != 6) {
+                setSkagTableSelectionFilter(debugSelectedObjectIndex);
             }
         }
     }
-#undef uiFrame
-#undef viewMode
-#undef matSetIndex
-#undef objectIndex
 }
 #pragma pop
 extern char gDrawModelFlag;
