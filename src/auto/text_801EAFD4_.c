@@ -529,20 +529,21 @@ void destroyCachedSubsystems(void) {
 #pragma dont_inline off
 
 #pragma cplusplus on
-/* Calls vtable slot 4 on each of the 24 cached subsystem entry objects. */
+/* Run the setup hook (vtable slot 4) of each of the 24 cached EB subsystem
+ * objects; loadEBResource calls this once the EB scene resource is loaded. */
 extern "C" void initCachedSubsystems(void) {
     class Entry {
     public:
-        virtual void u0();
-        virtual void u1();
-        virtual void u2();
-        virtual void u3();
-        virtual void f();
+        virtual void p0();
+        virtual void p1();
+        virtual void p2();
+        virtual void p3();
+        virtual void init();
     };
     void **entryPtr = (void **)gEBCachedValues;
     u32 index;
     for (index = 0; index < 0x18; index++, entryPtr++) {
-        ((Entry *)*entryPtr)->f();
+        ((Entry *)*entryPtr)->init();
     }
 }
 #pragma cplusplus reset
