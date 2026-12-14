@@ -21,7 +21,7 @@ extern int playEndTick;
 extern int playStartTick;
 extern char cscriptRecording;
 extern int Abend_Log(const char *, ...);
-extern const char lbl_80347590[];
+extern const char cscriptMsgBeginRecord[];
 extern const char lbl_803475B4[];
 extern const char strCantMakeMovieWhileRecording[];
 extern char sPendingMovieName[];
@@ -106,7 +106,7 @@ void beginCscriptMovieRecording(void) {
 #define sPlayEndTick     playEndTick /* playback range end, -1 = unset */
 #define sPlayStartTick   playStartTick /* playback range start, -1 = unset */
 #define sCurrentTick     gFrameCount /* global tick/frame counter */
-#define sMsgBeginRecord  lbl_80347590 /* "script: begin recording on tick %d" */
+#define sMsgBeginRecord  cscriptMsgBeginRecord /* "script: begin recording on tick %d" */
 
     sRecording = 1;
     sKeyCount = 0;
@@ -462,7 +462,7 @@ void fn_80278894(char demoActive) {
 extern int gCapturedKeyCount;
 extern char cscriptRecording;
 extern int Abend_Log(const char *, ...);
-extern const char lbl_80347590[];
+extern const char cscriptMsgBeginRecord[];
 extern const char lbl_803475B4[];
 extern const char strCantMakeMovieWhileRecording[];
 extern char sPendingMovieName[];
