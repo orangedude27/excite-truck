@@ -6195,7 +6195,7 @@ finish:
 
 #pragma scheduling off
 /* Compares up to count bytes of two strings; returns the difference of the first differing bytes, or 0 if equal within count. */
-extern "C" s32 strNCmpBytes(u8 *left, u8 *right, s32 count) {
+/* Null-terminated byte-string comparison: returns the difference of the first differing bytes, or 0 if equal within count. */ extern "C" s32 strNCmpBytes(u8 *left, u8 *right, s32 count) {
     while (count != 0) {
         u8 rightByte;
         u8 leftByte = *left;
