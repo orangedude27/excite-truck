@@ -13,7 +13,7 @@ extern int lbl_80498860[];
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" char lbl_80342DB8[];
-extern "C" void fn_802445FC(int arg0, int arg1, int arg2) {
+extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
     struct TextObj {
         void *vt;
         int pad[4];

@@ -31,7 +31,7 @@ extern const char lbl_80341354[]; /* "Can't set %d players.  That's crazy." */
 extern s32 lbl_8055BB30;
 extern s32 Difficulty_ReadBool(s32, s32, s32);
 extern void HomeMenu_setMode(s32);
-extern void fn_802445FC(s32, s32, s32);
+extern void showContestEntryScreen(s32, s32, s32);
 extern void stopMusic(void);
 extern void clearEventPathGroups(void);
 extern void shutdownUiCompletely(void);
@@ -73,7 +73,7 @@ s32 isMirrorModeEnabled(s32 key, s32 index) {
 /* Prepare one event frame: reset home-menu mode, run the entry-selection UI flow, set the screen rect, stop music, clear event-path slots, fully shut down the UI, then copy the contest track name, build the entry selection/vehicle lists and load race resources. */ void MSingle_BeginEventFrame(void *context, s32 cupIndex, s32 eventIndex, s32 mirrorMode) {
     s32 tempBuf[16];
     HomeMenu_setMode(0);
-    fn_802445FC(cupIndex, eventIndex, mirrorMode);
+    showContestEntryScreen(cupIndex, eventIndex, mirrorMode);
     submitEventScreenRect();
     stopMusic();
     clearEventPathGroups();
