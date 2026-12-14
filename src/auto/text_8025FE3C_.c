@@ -3,7 +3,7 @@
 #include <types.h>
 #include <macros.h>
 
-extern void *lbl_8055F3C8;
+extern void *sDbgTimesDtorRecord;
 extern s32 lbl_8055F3D0;
 extern s32 sDbgTimesEndMenuItem[];
 void fn_8000D838(void *);
@@ -17,7 +17,7 @@ void fn_8025FE3C(void) {
 #define stateWord  lbl_8055F3D0
     s32 v;
     s32 *p;
-    fn_8000D838(&lbl_8055F3C8);
+    fn_8000D838(&sDbgTimesDtorRecord);
     p = stateBlock + 1;
     stateBlock[0] = 0;
     v = 0x7B;
