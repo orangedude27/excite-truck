@@ -12,8 +12,8 @@ extern s32 sStateFlags;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void initStateBlockDefaults(void) {
-    /* Static constructor: register this module's destructor record, then reset the
-       global state block to defaults (count 0, size 0x7B, three cleared words, flags 0x7F000000). */
+    /* Static constructor: register this module's destructor record, then reset the global
+       state block to defaults (index 1 = 0x7B, all other words zero) and flags to 0x7F000000. */
     s32 defaultValue;
     s32 *fields;
     fn_8000D838(&sStateDtorRecord);
