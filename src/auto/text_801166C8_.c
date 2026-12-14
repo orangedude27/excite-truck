@@ -4056,16 +4056,16 @@ void binkTickFree(s32 obj) {
 /* Initialize a compressed-stream band/state: store the buffer, clear the
  * cursor/count, set the element bit-width and optional initial mask, and
  * compute the index bit-width from the band size (arg3>>3)*arg5 elements. */
-void initBandState(s32 buffer, void *state, s32 baseCount, u32 width, s32 elemBits, s32 scale, s32 useMask) {
-    *(s32 *)((u8 *)state + 0x28) = 0x20 - __cntlzw((u16)(baseCount + ((width >> 3) * scale) - 1));
-    *(s32 *)((u8 *)state + 0) = 0;
-    *(s32 *)((u8 *)state + 4) = 0;
-    *(s32 *)((u8 *)state + 8) = elemBits;
-    if (useMask)
-        *(s32 *)((u8 *)state + 0xC) = 1 << (elemBits - 1);
+/* Initialize one compressed-stream band (BandState8011): store the decode output pointer, clear the published sample range, set the sample bit width and sign mask, and derive the block sample-count bit width from baseCount + (width/8)*scale samples. */ void initBandState(s32 output, void *band, s32 baseCount, u32 blockWidth, s32 sampleBits, s32 scale, s32 hasSignBit) {
+    *(s32 *)((u8 *)band + 0x28) = 0x20 - __cntlzw((u16)(baseCount + ((blockWidth >> 3) * scale) - 1));
+    *(s32 *)((u8 *)band + 0) = 0;
+    *(s32 *)((u8 *)band + 4) = 0;
+    *(s32 *)((u8 *)band + 8) = sampleBits;
+    if (hasSignBit)
+        *(s32 *)((u8 *)band + 0xC) = 1 << (sampleBits - 1);
     else
-        *(s32 *)((u8 *)state + 0xC) = 0;
-    *(s32 *)((u8 *)state + 0x2C) = buffer;
+        *(s32 *)((u8 *)band + 0xC) = 0;
+    *(s32 *)((u8 *)band + 0x2C) = output;
 }
 
 /* Merge the two halves of a permutation chunk into the output.
