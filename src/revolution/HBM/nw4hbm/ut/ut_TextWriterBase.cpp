@@ -23,6 +23,8 @@ TextWriterBase<charT>::TextWriterBase() :
     mDrawFlag(0),
     mTagProcessor(&mDefaultTagProcessor) {}
 
+// Destructor: nothing to release here, the base StreamWriterBase and the shared
+// format buffer/tag processor are owned elsewhere.
 template <typename charT> TextWriterBase<charT>::~TextWriterBase() {}
 
 template <typename charT> void TextWriterBase<charT>::SetLineHeight(f32 lineHeight) {
