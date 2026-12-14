@@ -4,7 +4,7 @@
 #include <macros.h>
 
 extern void fn_8000D838(void *);
-extern int lbl_8055F3A8;
+extern int gMenuDtorNode;
 extern int gMenuSavedValues[];
 extern int lbl_8055F3B0;
 
@@ -15,7 +15,7 @@ extern int lbl_8055F3B0;
  * and a companion status word, then registers the state with the subsystem initializer. */
 void initMenuState(void) {
 #define InitStateSubsys fn_8000D838
-#define gStateSubsysHandle lbl_8055F3A8
+#define gStateSubsysHandle gMenuDtorNode
 #define gStateWords gMenuSavedValues
 #define gStateStatus lbl_8055F3B0
     int v;
