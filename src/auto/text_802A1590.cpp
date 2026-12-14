@@ -89,7 +89,7 @@ extern "C" f32 lbl_80564730, lbl_80564734, lbl_80564740, lbl_80564744, lbl_80564
 extern "C" int lbl_80349A00[], mediumTrailDustEffectName[];
 extern "C" f32 lbl_805647AC, lbl_805647B0;
 extern "C" int lbl_80349B50[];
-extern "C" int lbl_80349AD8[];
+extern "C" int s_waterTrailHandlerVtable[];
 class DummyReceiver_802A3314 {
 public:
     virtual void v0();
@@ -1568,22 +1568,22 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
 }
 
 extern "C" void* fn_802A38D0(void* self, DummyReceiver_802A3314* receiver) {
-    /* Initialize self with vtable lbl_80349AD8, query receiver for the value at s_textureKey, and set up via createWaterTrailEffect. */
-    *(void**)self = lbl_80349AD8;
+    /* Initialize self with vtable s_waterTrailHandlerVtable, query receiver for the value at s_textureKey, and set up via createWaterTrailEffect. */
+    *(void**)self = s_waterTrailHandlerVtable;
     s32 value = receiver->v3(&s_textureKey);
     createWaterTrailEffect(self, value);
     return self;
 }
 
 extern "C" int lbl_80349B50[];
-extern "C" int lbl_80349AD8[];
+extern "C" int s_waterTrailHandlerVtable[];
 extern "C" void createTrailGrassEffect(void*, s32);
 extern "C" void createSmallTrailSmokeEffect(void*, s32);
 extern "C" void createLargeTrailSmokeEffect(void*, s32);
 extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelete) {
     /* Destructor: restore vtable, release owned resource at +4, and optionally delete. */
     if (object != 0) {
-        *(void**)object = lbl_80349AD8;
+        *(void**)object = s_waterTrailHandlerVtable;
         destroyEffect(((void**)object)[1]);
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(object);
