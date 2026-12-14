@@ -273,16 +273,14 @@ extern "C" void fn_8026B260(void) {
 #pragma pop
 
 void fn_8026B644(void) {
-#define effectsVolume lbl_8055C4F8
 #define heartSfx lbl_8055F4D0
 #define whoshSfx lbl_8055F4CC
-    /* JumpCam startup: load the jump file, read the effects-volume option and load the two feedback SFX. */
+    /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
     T8026B644 *cfg = (T8026B644 *)lbl_80346988;
     fn_8026B260();
-    LoadFloatOption(4, cfg->b, &effectsVolume);
+    LoadFloatOption(4, cfg->b, &lbl_8055C4F8);
     fn_8026B11C((void **)&heartSfx, cfg->c);
     fn_8026B11C((void **)&whoshSfx, cfg->d);
-#undef effectsVolume
 #undef heartSfx
 #undef whoshSfx
 }
