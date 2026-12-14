@@ -833,7 +833,7 @@ long GetPlayerCarIndex(long playerIndex) {
 #pragma scheduling invalid_target
 /* If this 0xE0-byte entry's id at +0x70 changed since last seen, cache it and
  * return the packed value at +0x74 split into high/low 16-bit parts. */
-long pollSlotConfigChange(long index, unsigned long *outHi, unsigned long *outLo) {
+/* If this player slot's config id (+0x70 of its 0xE0-byte frame-data entry) changed since last seen, cache it and return the packed config word (+0x74) split into high/low 16-bit parts. */ long pollSlotConfigChange(long index, unsigned long *outHi, unsigned long *outLo) {
     volatile unsigned long *entry;
     volatile unsigned long *cache;
     unsigned long id;
