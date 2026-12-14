@@ -599,16 +599,16 @@ void resetReplayState(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* Initialize replay recording: logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/constructReplayStateMachine, and stores it in gReplayPacketQueue (lbl_8055E6D8). */
+/* Initialize replay recording: logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/constructReplayStateMachine, and stores it in gReplayPacketQueue. */
 void initReplayRecording(void) {
-    int replayQueue;
+    int queue;
 
     Abend_Log((int *)&lbl_80335E10);
-    replayQueue = operatorNew(0x2C, (int *)&lbl_80335E28);
-    if (replayQueue != 0) {
-        replayQueue = ((int (*)(int))constructReplayStateMachine)(replayQueue);
+    queue = operatorNew(0x2C, (int *)&lbl_80335E28);
+    if (queue != 0) {
+        queue = ((int (*)(int))constructReplayStateMachine)(queue);
     }
-    lbl_8055E6D8 = (void *)replayQueue;
+    gReplayPacketQueue = (void *)queue;
 }
 #pragma pop
 /* No operation. */
