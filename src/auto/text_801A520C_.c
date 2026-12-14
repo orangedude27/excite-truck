@@ -841,7 +841,7 @@ extern "C" int queryTruckSize(void *truck, int baseOffset) {
   int fn_8018BA54(void);
   void fn_8018956C(void);
 #pragma cplusplus on
-extern "C" void fn_801A6088(void *owner, int indexOffset) {
+extern "C" void storeChildQueryIntoTruckSlot(void *owner, int indexOffset) {
     /* Stores a queried value from the child object at +0x270C into the indexed slot at +0x2C0. */
     void *child;
     int slotBase;
