@@ -68,7 +68,7 @@ extern void* memset(void*, int, unsigned long);
 extern char gAchievementProfileCounters[0x2080];
 extern char sPendingAchievementsBlock[0x820];
 
-void fn_8001F578();
+void clearAchievementsBlocks();
 void addPendingNamedValue();
 void fn_8001F724();
 void fn_8001F780();
@@ -221,14 +221,14 @@ void fn_8001EFC4(s32 stat, const char *objectName, s32 amount) {
 }
 
 void ClearAchievementBlocksThunk(void) {
-#define ClearAchievementBlocks fn_8001F578
+#define ClearAchievementBlocks clearAchievementsBlocks
     /* Tail-call thunk: zero the active and pending achievement statistics blocks. */
     ClearAchievementBlocks();
 #undef ClearAchievementBlocks
 }
 
 void shutdownAchievementSystem(void* alarm) {
-#define clearAchievementBlocks fn_8001F578
+#define clearAchievementBlocks clearAchievementsBlocks
     /* Alarm callback: release the achievement attachment slots, then zero the active and pending achievement blocks. */
     clearAchievementBlocks(releaseAchievementAttachments(alarm));
 #undef clearAchievementBlocks
@@ -406,7 +406,7 @@ void initAchievements(void) {
 #define ACHV_BLOCK_ID 0x41434856
     MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, fn_8001F490);
     registerIdentCallback(clearAchievementProfileStats);
-    fn_8001F578();
+    clearAchievementsBlocks();
 #undef ACHV_BLOCK_ID
 }
 
@@ -415,7 +415,7 @@ extern char gAchievementGlobalCounters[0x820];
 #pragma scheduling on
 #pragma scheduling invalid_target
 /* Clear the active and pending achievements statistics blocks. */
-void fn_8001F578(void) {
+void clearAchievementsBlocks(void) {
 #define sActiveAchievementsBlock gAchievementGlobalCounters
     memset(sActiveAchievementsBlock, 0, 0x820);
     memset(sPendingAchievementsBlock, 0, 0x820);
@@ -500,7 +500,7 @@ void fn_8001F780(void) {
     char *p = base + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
     ((void (*)())fn_8001F5BC)(p, gAchievementProfileCounters + 0x2080);
     ((void (*)())fn_8001F5BC)(p, base + 0x28a0);
-    fn_8001F578();
+    clearAchievementsBlocks();
     fn_8000DB18();
 }
 
