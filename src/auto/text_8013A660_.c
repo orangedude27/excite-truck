@@ -482,7 +482,7 @@ extern "C" float getIdealExtTiming(void) {
     if (timingExt != 0) {
         return *(float *)((char *)timingExt + 0xC);
     }
-    return lbl_80561430;
+    return lbl_80561430; /* 60.0f default */
 }
 
 extern "C" float randFloatInRange(int, float, float);
