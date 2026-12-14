@@ -651,7 +651,6 @@ extern float sAccumulatedDriverSpeed;
 extern char lbl_80333284[], lbl_80333294[];
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" int fn_801769A8(void);
@@ -659,7 +658,6 @@ extern "C" void fn_80193D30(void *arg0)
 {
   char *p = (char *) arg0;
   int temp2;
-  int flag = 0;
   int temp;
   float limit;
   sAccumulatedDriverSpeed = lbl_80562144;
@@ -680,21 +678,22 @@ extern "C" void fn_80193D30(void *arg0)
   memset(p + 0x2D4, 0, 0x28);
   {
     float zero = lbl_80562144;
-    *((int *) (p + 0x260)) = 0;
+    temp = 0;
+    *((int *) (p + 0x260)) = temp;
     *((int *) (p + 0x2C4)) = -1;
     *((float *) (p + 0x2B8)) = zero;
     *((float *) (p + 0x2C0)) = zero;
     *((float *) (p + 0x264)) = zero;
-    *((int *) (p + 0x2D0)) = 0;
-    *((unsigned char *) (p + 0x2A7)) = 0;
+    *((int *) (p + 0x2D0)) = temp;
+    *((unsigned char *) (p + 0x2A7)) = temp;
     memset(p + 0x218, 0, 4);
-    *((int *) (p + 0x210)) = 0;
+    *((int *) (p + 0x210)) = temp;
   }
   {
     int ident = gFrameCount;
     float factor = lbl_805621A4;
-    float unit = lbl_805621A0;
     *((int *) (p + 0x2B4)) = ident;
+    float unit = lbl_805621A0;
     *((float *) (p + 0x1D4)) = unit;
     *((float *) (p + 0x1F0)) = unit;
     *((float *) (p + 0x1E8)) = unit;
@@ -717,8 +716,8 @@ extern "C" void fn_80193D30(void *arg0)
     void *vehicle = *((void **) (p + 0x294));
     if ((*((int *) (((char *) vehicle) + 0x1F0))) != 0x50)
     {
-      flag = 1;
-      *((unsigned char *) (p + 0x2A5)) = flag;
+      temp = 1;
+      *((unsigned char *) (p + 0x2A5)) = temp;
       temp2 = 0;
       *((unsigned char *) (p + 0x208)) = temp2;
       memset(p + 0x26C, 0, 0x20);
@@ -739,8 +738,8 @@ extern "C" void fn_80193D30(void *arg0)
     *((float *) (p + 0x14C)) = minimum;
     *((float *) (p + 0x150)) = zero;
     *((int *) (p + 0x140)) = temp2;
-    *((float *) (p + 0x1C)) = speed;
     *((float *) (p + 0x2BC)) = scale;
+    *((float *) (p + 0x1C)) = speed;
   }
   {
     void *vehicle = *((void **) (p + 0x294));
@@ -758,15 +757,15 @@ extern "C" void fn_80193D30(void *arg0)
   }
   {
     float zero = lbl_80562144;
-    float maximum = lbl_8056215C;
     *((float *) (p + 0x254)) = zero;
-    *((float *) (p + 0x258)) = maximum;
+    float maximum = lbl_8056215C;
     *((float *) (p + 0x2A8)) = zero;
+    *((float *) (p + 0x258)) = maximum;
     *((float *) (p + 0x2A0)) = zero;
   }
   memset(p + 0x2FC, 0, 0xC);
-  *((unsigned char *) (p + 0x74)) = 0;
   *((unsigned char *) (p + 0x250)) = 0;
+  *((unsigned char *) (p + 0x74)) = 0;
   {
     float extra = lbl_805621AC;
     float unit = lbl_805621A0;
@@ -829,8 +828,8 @@ extern "C" void fn_80193D30(void *arg0)
   *((unsigned char *) (p + 0x2A6)) = 0;
   *((float *) (p + 0x21C)) = lbl_80562140;
   {
-    int slot = (*((int *) (p + 0x290))) * 4;
     float *src = (float *) (*((void **) (p + 0x2C8)));
+    int slot = (*((int *) (p + 0x290))) * 4;
     *((float *) (p + 0x2E0)) = src[0x44 / 4];
     *((float *) (p + 0x2E4)) = src[0x48 / 4];
     *((float *) (p + 0x2E8)) = src[0x4C / 4];
