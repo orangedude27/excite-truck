@@ -2921,7 +2921,7 @@ extern "C" void moveWidgetTo(void);
  * arguments are already in r3-r5, so it moves the wrapper and recomputes its
  * right and bottom edges.  The wrapper then hands the new position to the
  * widget it wraps at +0x244, which keeps its own left and top. */
-extern "C" void widgetWrapperMoveTo(void *wrapper, s32 left, s32 top) {
+/* Widget-wrapper vtable slot 0x1C move: move the wrapper to (left, top) and update the wrapped widget's left/top. */ extern "C" void widgetWrapperMoveTo(void *wrapper, s32 left, s32 top) {
 #define Widget_move moveWidgetTo /* move(widget, left, top) in text_80218E98.cpp */
     Widget_move();
     ((WidgetRect *)*(void **)((char *)wrapper + 0x244))->left = left;
