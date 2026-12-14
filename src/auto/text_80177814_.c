@@ -1111,7 +1111,7 @@ extern void initCollisionSystem(void);
 extern void fn_801FA978(void);
 extern void fn_8020C41C(void);
 extern void Camera_Init(void);
-extern void fn_8026B644(void);
+extern void loadFeedbackSfx(void);
  #pragma push
  #pragma use_lmw_stmw off
 void fn_80178DD4(int arg0)
@@ -1183,7 +1183,7 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   fn_801C4AD0();
   fn_8020C41C();
-  fn_8026B644();
+  loadFeedbackSfx();
   fn_801C1B9C();
   fn_801D21C0();
   __AXDSPInitCallback_801D32D0();

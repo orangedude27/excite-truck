@@ -272,7 +272,7 @@ extern "C" void fn_8026B260(void) {
 #pragma cplusplus reset
 #pragma pop
 
-void fn_8026B644(void) {
+void loadFeedbackSfx(void) {
 #define heartSfx lbl_8055F4D0
 #define whoshSfx lbl_8055F4CC
     /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
