@@ -103,7 +103,7 @@ extern void initEffectSystem(void);
 extern void fn_802AB21C(void);
 extern void fn_8028DFB0(void);
 typedef struct Obj { void **vtable; } Obj;
-void* resetAndFreeObject(void* object, s32 shouldDelete) {
+/* Zero the 3-word object header and free the object (MemFreeRing id 3) when shouldDelete is set. */ void* resetAndFreeObject(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
         if (object != 0) {
