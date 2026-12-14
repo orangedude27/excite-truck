@@ -4,8 +4,8 @@
 #include <types.h>
 #include <macros.h>
 
-void fn_802EC464(void);
-DECL_SECTION(".ctors") funcptr_t D_802ED624 = fn_802EC464;
+void initModuleCounters(void);
+DECL_SECTION(".ctors") funcptr_t D_802ED624 = initModuleCounters;
 
 /* lbl_80560058: 8-byte (.sbss) record zeroed/linked by fn_8000D838. */
 extern int lbl_80560058;
@@ -14,7 +14,7 @@ extern int lbl_80560058;
 extern int lbl_80560068;
 extern int lbl_80560070;
 extern void fn_8000D838(void *);
-void fn_802EC464(void) {
+void initModuleCounters(void) {
     /* .ctors init: set up the 8-byte record at lbl_80560058 (fn_8000D838 fills
        and links it), then initialize the two 8-byte counter/sentinel pairs at
        lbl_80560068 and lbl_80560070 by clearing their high word and setting the
