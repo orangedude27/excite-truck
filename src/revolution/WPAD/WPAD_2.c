@@ -4490,11 +4490,11 @@ void* fn_80060784(void) {
 }
 
 /* Returns the data format for the given WPAD channel (field at +0x7F0), clamping -1 to 0. */
-u32 WPADiGetDataFormat(s32 chan) {
+/* Return the data format for WPAD channel chan (field +0x7F0 of its control block), read with interrupts disabled; -1 clamps to 0. */ u32 WPADiGetDataFormat(s32 chan) {
     BOOL enabled = OSDisableInterrupts();
-    u32 val = *(u32*)((u8*)gWPADCBs[chan] + 0x7F0);
+    u32 format = *(u32*)((u8*)gWPADCBs[chan] + 0x7F0);
     OSRestoreInterrupts(enabled);
-    return (val == (u32)-1) ? 0 : val;
+    return (format == (u32)-1) ? 0 : format;
 }
 
 /* Returns the connection state for the given WPAD channel (field at +0x77C). */
