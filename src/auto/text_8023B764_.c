@@ -299,7 +299,7 @@ extern u8 lbl_8055F291;
 #pragma opt_propagation reset
 extern int getPlayerEntryCount(void);
 /* Call resetDriverSlot for each index from 0 up to (but not including) getPlayerEntryCount(), then call setBaseEntryCount(1). */
-void fn_8023BDEC(void) {
+void resetAllDriverSlots(void) {
     int index = 0;
     goto check;
 body:
@@ -324,7 +324,7 @@ check:
             fn_8023B5E0();
         }
     }
-    fn_8023BDEC();
+    resetAllDriverSlots();
     unloadModeResources();
     loadMainMenuResources();
 }
