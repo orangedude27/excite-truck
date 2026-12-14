@@ -39,7 +39,7 @@ typedef struct AchThresholdList {
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
  * gAchievementProfileCounters holds one block per profile (4 of them, indexed by
  * getCurrentIdentSlot), gAchievementGlobalCounters the block in play and sPendingAchievementsBlock this
- * session's pending additions, merged into it by fn_8001F724/mergeAchievementStats. */
+ * session's pending additions, merged into it by commitPendingAchievementStats/mergeAchievementStats. */
 #define ACH_BLOCK_SIZE 0x820  /* size of one statistics block */
 #define ACH_COUNTER_COUNT 0x14 /* lifetime counters, indexed by counter id */
 #define ACH_NAME_OFFSET 0x50  /* first entry's name, from the block start */
@@ -70,7 +70,7 @@ extern char sPendingAchievementsBlock[0x820];
 
 void clearAchievementsBlocks();
 void addPendingNamedValue();
-void fn_8001F724();
+void commitPendingAchievementStats();
 void fn_8001F780();
 s32 computeAchievementLevel();
 s32 getCounterLevelValue();
@@ -184,7 +184,7 @@ void fn_8001EFB0(void *arg0) {
 }
 
 void fn_8001EFB4(void) {
-#define MergePendingAchievements fn_8001F724
+#define MergePendingAchievements commitPendingAchievementStats
     /* Thunk: merge this session's pending achievement statistics into the active block. */
     MergePendingAchievements();
 #undef MergePendingAchievements
@@ -478,7 +478,7 @@ void mergeAchievementStats(const void *arg0, const void *arg1, int arg2)
  * Merges sPendingAchievementsBlock (pending session achievements/statistics block) into
  * gAchievementGlobalCounters (active achievements block) and resets the pending block.
  */
-void fn_8001F724(void) {
+void commitPendingAchievementStats(void) {
 #define AchMergeBlocks mergeAchievementStats
 #define sActiveAchievementsBlock gAchievementGlobalCounters
     ((void (*)())AchMergeBlocks)(sActiveAchievementsBlock, sPendingAchievementsBlock);
