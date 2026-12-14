@@ -7,7 +7,7 @@ extern unsigned char lbl_80489C88[];
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void destroyRegisteredObject(void);
-extern void fn_802115AC(void);
+extern void destroyUiGlobalObject(void);
 struct Object_802114F4 { void *next; unsigned int zero; unsigned int size; };
 struct Root_802114F4 {
     unsigned int a, b, c, d, e;
@@ -38,5 +38,5 @@ void fn_802114F4(void) {
     *(void **)(base + 0x663c) = (char *)obj + 0xc;
     obj->size = 0x80;
     obj->zero = 0;
-    __register_global_object((void *)obj, fn_802115AC, base + 0x6630);
+    __register_global_object((void *)obj, destroyUiGlobalObject, base + 0x6630);
 }
