@@ -1042,7 +1042,7 @@ extern s32 physicsListenerTable[];
 
 extern char lbl_80331850[];
 /* Register a physics state listener, panicking if it is already registered. */
-void fn_801776C4(u32 listener) {
+void registerPhysicsStateListener(u32 listener) {
     s32 listenerCount = physicsListenerCount;
     u32 *entry = (u32 *)physicsListenerTable;
     s32 i;
@@ -1102,7 +1102,7 @@ void fn_801777C0(void) {
 
 /* Register a physics state listener. */
 void fn_801777CC(u32 listener) {
-    fn_801776C4(listener);
+    registerPhysicsStateListener(listener);
 }
 
 extern char msgUnregisterNotRegistered[];
