@@ -314,7 +314,7 @@ extern Fn802B83CCEntry lbl_8034A95C[];
  * when it is absent; fn_802B05DC returns the "water_layer" index taken from the
  * game config (gWaterLayerMode, -1 when there is none).
  * Proposed name: IsLayerChangeRequested */
-s32 fn_802B5DD0(s32 text) {
+s32 isLayerChangeRequested(s32 text) {
     s32 parsedLayer;
     s32 waterLayer;
     s32 result;
@@ -546,7 +546,7 @@ extern int strcmp(const char *, const char *);
 /* Run the action of the track-editor debug view's dropdown control named *name.
  *
  * sDropdownTable is 4 ControlEntry records covering the two dropdowns:
- *   "layer_dropdown" (fn_802B61E0) and a nameless entry whose test fn_802B5DD0
+ *   "layer_dropdown" (fn_802B61E0) and a nameless entry whose test isLayerChangeRequested
  *   accepts any "layer:<n>" text, then "brush_dropdown" (fn_802B6228) and its
  *   nameless "brush:<n>" test fn_802B5E8C.  An entry matches when its own name
  *   equals *name, or when it has no name and its test function accepts *name;
