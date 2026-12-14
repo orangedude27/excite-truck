@@ -212,12 +212,12 @@ void fn_801F1EEC(void) {
     }
 }
 
-__declspec(section ".data") extern int lbl_8033A638;
+__declspec(section ".data") extern int shadowColorNameStr;
 __declspec(section ".data") extern int shadowColorVtable;
 // Allocate and initialize a 12-byte object: install shadowColorVtable at +0,
 // clear the byte flag at +4 and the field at +8.
 void createShadowColor(void) {
-    void *p = operatorNew(12, &lbl_8033A638);
+    void *p = operatorNew(12, &shadowColorNameStr);
     if (p != 0) {
         *(void **)p = &shadowColorVtable;
         *(int *)((char *)p + 8) = 0;
