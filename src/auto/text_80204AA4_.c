@@ -369,7 +369,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
 }
 #pragma cplusplus reset
 /* Clear the active contest configuration and release its resources. */
-void releaseDifficultyInfo(void) {
+/* Clear the published difficulty info block's contest fields, release its value-file group, and free it. */ void releaseDifficultyInfo(void) {
 #define FREE_CONTEST_INFO fn_80128668 /* operator delete: MemFreeRing(info, 3) */
     /* The published difficulty info block (0x14 bytes, same layout as the DifficultyInfo
        struct above): +0 scene type, +4 "difficulty.val" group, +8 scene difficulty set,
