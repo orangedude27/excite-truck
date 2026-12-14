@@ -216,12 +216,12 @@ __declspec(section ".data") extern int shadowColorNameStr;
 __declspec(section ".data") extern int shadowColorVtable;
 // Allocate and initialize a 12-byte object: install shadowColorVtable at +0,
 // clear the byte flag at +4 and the field at +8.
-void createShadowColor(void) {
-    void *p = operatorNew(12, &shadowColorNameStr);
-    if (p != 0) {
-        *(void **)p = &shadowColorVtable;
-        *(int *)((char *)p + 8) = 0;
-        *(char *)((char *)p + 4) = 0;
+/* Allocate a 12-byte ShadowColor object (shadowColorNameStr tag) with shadowColorVtable and its fields cleared; twin of createSunIntensity. */ void createShadowColor(void) {
+    void *object = operatorNew(12, &shadowColorNameStr);
+    if (object != 0) {
+        *(void **)object = &shadowColorVtable;
+        *(int *)((char *)object + 8) = 0;
+        *(char *)((char *)object + 4) = 0;
     }
 }
 
