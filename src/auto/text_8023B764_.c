@@ -299,7 +299,7 @@ extern u8 lbl_8055F291;
 #pragma opt_propagation reset
 extern int getPlayerEntryCount(void);
 /* Call resetDriverSlot for each index from 0 up to (but not including) getPlayerEntryCount(), then call setBaseEntryCount(1). */
-void resetAllDriverSlots(void) {
+/* After the truck-selection flow: reset every base-table driver slot (resetDriverSlot 0..getPlayerEntryCount()-1) and shrink the base table back to 1 entry. */ void resetAllDriverSlots(void) {
     int index = 0;
     goto check;
 body:
