@@ -77,40 +77,19 @@ void fn_802A0AF8(void) {
        compiles to a bare 'blr'. */
 }
 
-/* Chain-link fence module shutdown (suggested name ChainLink_Shutdown;
- * rename_symbol is refused here, so the name only lives in this comment).
- * Counterpart of fn_802A09B0 and called from the game's subsystem teardown
- * list shutdownGameSubsystems: drops the module's event handler, releases its fence
- * texture and frees the record table the handler fills. */
+/* Chain-link fence module shutdown (counterpart of fn_802A09B0, called from the
+ * game's subsystem teardown list shutdownGameSubsystems): uninstalls the module's
+ * event handler fn_802A0944, releases its "fencepol.tex" texture and frees the
+ * 64-record table that handler fills (the heap block carries a 0x10-byte header). */
 void shutdownChainLinkFence(void) {
-    /* The module's globals: the 64 0x54-byte chain-link records fn_802A0944
-     * stores from event type 6 (heap block named "chainlink"), and the
-     * "fencepol.tex" texture handle fn_802A0B54 draws those records with. */
-#define chainLinkRecords lbl_8055F834
-#define fenceTextureHandle lbl_8055CB68
-#define ChainLinkEventHandler fn_802A0944 /* event type 6 handler set by fn_802A09B0 */
-#define UnregisterEventHandler EventUnInstallHandler
-#define ReleaseTexture releaseTextureRef
-#define FreeBlock freeNewArrayBlock
-#define TEXTURE_HANDLE_FREE (-2) /* RegisterTextureByName's "no texture" handle value */
-#define BLOCK_HEADER 0x10        /* header operatorNewArray puts before the block it returns */
-
-    UnregisterEventHandler(ChainLinkEventHandler);
-    ReleaseTexture(fenceTextureHandle);
+    EventUnInstallHandler(fn_802A0944);
+    releaseTextureRef(lbl_8055CB68);
     {
-        int tableAddress = (int)chainLinkRecords;
-        fenceTextureHandle = TEXTURE_HANDLE_FREE;
-        if (tableAddress != 0) FreeBlock(tableAddress - BLOCK_HEADER);
-        chainLinkRecords = 0;
+        int tableAddress = (int)lbl_8055F834;
+        lbl_8055CB68 = -2; /* RegisterTextureByName's "no texture" handle value */
+        if (tableAddress != 0) freeNewArrayBlock(tableAddress - 0x10);
+        lbl_8055F834 = 0;
     }
-#undef chainLinkRecords
-#undef fenceTextureHandle
-#undef ChainLinkEventHandler
-#undef UnregisterEventHandler
-#undef ReleaseTexture
-#undef FreeBlock
-#undef TEXTURE_HANDLE_FREE
-#undef BLOCK_HEADER
 }
 
 /* No-op subsystem initialization step in startupGameSubsystems; this build leaves it empty. */
