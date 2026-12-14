@@ -1312,12 +1312,12 @@ unsigned char getAutomationByte5E(int index) {
  * the tree_destroy_lon tuning threshold" gate flag -- or 0 while the automation
  * system is not ready. */
 unsigned char getAutomationEntryByte5F(int index) {
-    void *state;
+    void *entry;
     if (!((int (*)(void))isSystemReady)()) {
         return 0;
     }
-    state = *(void **)&gAutomationList;
-    return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5F));
+    entry = *(void **)&gAutomationList;
+    return *((unsigned char *)((char *)*(void **)entry + index * 0x88 + 0x5F));
 }
 
 /* Returns byte +0x60 of automation entry `index` -- the entry's fifth "below
