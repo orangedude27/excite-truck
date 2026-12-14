@@ -2430,11 +2430,9 @@ extern f32 lbl_805634FC; /* 25.0f, icon width/height */
 #pragma scheduling on
 #pragma pop
 extern "C" void drawWidgetLabel(void *widget, s32 textStyle) {
-#define SetTextStyle gxCanvasSwitch
-#define DrawFormattedText drawFormattedText
     /* Draws this widget's label/text using its font, position, and string id/data field. */
-    SetTextStyle(textStyle);
-    ((void (*)(s32, ...))DrawFormattedText)(
+    gxCanvasSwitch(textStyle);
+    ((void (*)(s32, ...))drawFormattedText)(
         *(s32 *)((u8 *)widget + 0x348),
         0,
         9,
@@ -2442,8 +2440,6 @@ extern "C" void drawWidgetLabel(void *widget, s32 textStyle) {
         *(s32 *)((u8 *)widget + 8),
         *(s32 *)((u8 *)widget + 0x244)
     );
-#undef SetTextStyle
-#undef DrawFormattedText
 }
 
 /* Text readout widget (0x2B4 bytes), built by constructIntTextReadout (vtable lbl_8033ECB8,
