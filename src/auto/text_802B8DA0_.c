@@ -1719,18 +1719,17 @@ void setPooledObjectFlag(void* object, s8 value) {
 #pragma push
 #pragma scheduling invalid_target
 void resetRenderStatistics(void) {
-    /* Reset global counters (gRenderedTriangleCount/gRenderRecordCount) and walk each entry in
-       the table at sRenderEntryList ([0] = pointer to entries, [1] = count): for
-       each entry chase the linked list at (*entry)+0xC via next at +0x10 to its
-       end. Finally clear the field at gRecordManager+8. */
+    /* Clear the frame's triangle/record counters, walk every render entry's node
+     * chain, and restart the record manager's next-record index. */
     void **entries = *(void ** volatile *)sRenderEntryList;
     int count = *(volatile int *)(sRenderEntryList + 4);
+    RenderNode *node;
     gRenderedTriangleCount = 0;
     gRenderRecordCount = 0;
     while (count > 0) {
-        void *p = *(void **)((char *)*entries + 12);
-        while (p != 0)
-            p = *(void **)((char *)p + 16);
+        node = ((RenderEntry *)*entries)->nodes;
+        while (node != 0)
+            node = node->next;
         entries++;
         count--;
     }
