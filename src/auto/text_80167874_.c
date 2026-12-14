@@ -1151,10 +1151,10 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
 #pragma cplusplus reset
 #pragma pop
 
-extern char lbl_80330364[];
-/* Returns nonzero if name starts with "coin_box" (lbl_80330364). */
+extern char kCoinBoxPrefix[];
+/* Returns nonzero if name starts with "coin_box" (kCoinBoxPrefix). */
 s32 isCoinBoxName(s32 unused, s32 name) {
-    s32 prefix = (s32)lbl_80330364;
+    s32 prefix = (s32)kCoinBoxPrefix;
     s32 len = strlen((char *)prefix);
     s32 cmp = strcollThunk(name, (s32 *)prefix, len);
     return (u32)__cntlzw(cmp) >> 5;
