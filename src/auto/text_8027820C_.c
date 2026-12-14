@@ -28,7 +28,7 @@ extern char sPendingMovieName[];
 
 // Script-movie keyframe capture: the captured key list (0x38-byte records) and its length.
 #define gKeyframeList  lbl_8055F5B0
-extern int gKeyframeCount;
+#define gKeyframeCount gCapturedKeyCount
 #define Mem_Free       freeNewArrayBlock
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
