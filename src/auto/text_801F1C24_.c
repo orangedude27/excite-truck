@@ -226,7 +226,7 @@ void fn_801F1F38(void) {
 }
 
 /* Allocate and initialize a 12-byte object with vtable lbl_8033A868. */
-void fn_801F1F84(void) {
+void createSunIntensity(void) {
     void *obj = operatorNew(0xC, &lbl_8033A644);
     if (obj != 0) {
         float zero = lbl_80562F40;
