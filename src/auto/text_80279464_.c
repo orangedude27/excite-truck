@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Race-event bootstrap reset: clear the four controller entries (fn_80279370),
- * then zero the event table (fn_80279CE4). The callback argument is unused. */
+ * then zero the event table (clearCarSetupTweakTable). The callback argument is unused. */
 void fn_80279464(void* unused) {
-    fn_80279CE4(fn_80279370(unused));
+    clearCarSetupTweakTable(fn_80279370(unused));
 }
 
 extern void* fn_80279D3C(void*);
