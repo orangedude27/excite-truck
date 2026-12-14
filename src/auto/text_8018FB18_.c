@@ -240,7 +240,7 @@ void allocReplayBuffers(void) {
     }
 }
 #pragma scheduling on
-int isFrameLimitReached(void) {
+/* Non-zero once the live frame counter has run past the recorded replay length (or the intro timer elapsed). */ int isFrameLimitReached(void) {
     /* Return 1 if the next frame/index would reach/exceed the limit, or if fn_801B89E0 is true. */
     int result = 0;
     if (gFrameCount + 1 >= gReplayFrameCount || fn_801B89E0() != 0) result = 1;
