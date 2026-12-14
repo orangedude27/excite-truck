@@ -9,7 +9,7 @@ extern u32 lbl_8055F128;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8023B714(void) {
+void initModuleStateBlock(void) {
     u32 trackId;
     u32 *state;
 
@@ -27,4 +27,4 @@ void fn_8023B714(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED3FC = fn_8023B714;
+DECL_SECTION(".ctors") funcptr_t D_802ED3FC = initModuleStateBlock;
