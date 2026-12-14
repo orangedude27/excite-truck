@@ -122,7 +122,7 @@ extern float lbl_8055E320;
 /* fn_80128668 = C++ "new" deallocator: MemFreeRing(object, 3); project-wide name freeCppObject
    is blocked (rename would rebuild 260 units), so alias it locally as elsewhere. */
 #define freeCppObject fn_80128668
-void *destroyItemRegistryObject(void *entry, int deleteEntry) {
+/* Scalar deleting-destructor helper: clears the entry's three word fields, frees it via the ring allocator when deleteEntry > 0, and returns the entry. */ void *destroyItemRegistryObject(void *entry, int deleteEntry) {
     /* Scalar deleting destructor-like helper: clear the entry's three word fields, then free
        the object through the ring allocator when deleteEntry is positive; returns the entry. */
     if (entry == 0) goto done;
