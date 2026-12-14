@@ -1231,7 +1231,7 @@ extern void fn_80070854(void);
 extern void fn_8008251C(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
-/* Debug printf stub for this unit/build: discards formatted output. */
+/* Debug printf stub for this unit/build: discards the formatted output. */
 void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
@@ -2272,7 +2272,7 @@ s32 fn_8006A460(s32 arg0) {
     void *var_r0_4;
     u32 ready;
     u8 *base;
-    u8 *setup;
+    register u8 *setup;
     register u32 *words;
     register u16 *shorts1;
     register u16 *shorts2;
@@ -2307,13 +2307,13 @@ s32 fn_8006A460(s32 arg0) {
         if (var_r10 == 0) {
             var_r0 = 0;
         } else {
-            var_r0 = setup + (var_r10 - 1) * 0xC + 0x1C;
+            var_r0 = (void *)((u32)((var_r10 - 1) * 0xC + 0x1C) + (u32)setup);
         }
         *(u8 **)(var_r6 + 0x20) = var_r0;
         if (var_r10 == 5) {
             var_r0_2 = 0;
         } else {
-            var_r0_2 = setup + (var_r10 + 1) * 0xC + 0x1C;
+            var_r0_2 = (void *)((u32)((var_r10 + 1) * 0xC + 0x1C) + (u32)setup);
         }
         temp_r10 = var_r10 + 1;
         *(u8 **)(var_r6 + 0x24) = var_r0_2;
