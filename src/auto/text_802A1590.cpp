@@ -163,7 +163,7 @@ extern "C" void *createTerrainTrailHandler(void *);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *initDustTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *initTrailSmokeEffectGroup(void *, DummyReceiver_802A3314 *);
-extern "C" void *fn_802A3314(void *, DummyReceiver_802A3314 *);
+extern "C" void *constructTrailGrassHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3D3C(void *, DummyReceiver_802A3314 *);
@@ -416,7 +416,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     case 3:
         result = operatorNew(8, nameStrings + 0x68);
         if (result != 0)
-            return fn_802A3314(result, (DummyReceiver_802A3314 *)terrainObj);
+            return constructTrailGrassHandler(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     case 4:
         result = operatorNew(8, nameStrings + 0x78);
@@ -1310,7 +1310,7 @@ extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-extern "C" void* fn_802A3314(void* object, DummyReceiver_802A3314* terrainObject) {
+extern "C" void* constructTrailGrassHandler(void* object, DummyReceiver_802A3314* terrainObject) {
     /* Initializes an object with vtable lbl_80349B28: queries the terrain object's
      * resource via s_textureKey, sets up its effect, and returns the object. */
     *(void**)object = lbl_80349B28;
@@ -2191,7 +2191,7 @@ extern "C" u8 fn_802A4A20(void) {
 }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 3
-// (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 3 selects the fn_802A3314 handler).
+// (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 3 selects the constructTrailGrassHandler handler).
 extern "C" u32 fn_802A4A28(void) { return 3; }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 4
