@@ -25,7 +25,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define sTimelineTypeNames lbl_80562950 /* '\\0'-separated name per event type */
 #define STR_TIMELINE_TYPE  lbl_80337944 /* "type: %s" */
 #define STR_TIMELINE_TIME  lbl_8055AB10 /* "t: %.2f" */
-#define text_line_height   fn_80238A20  /* overlay line advance: (int)(0.4f * font height) */
+#define text_line_height   getTextLineHeight  /* overlay line advance: (int)(0.4f * font height) */
 #define debug_draw_text    fn_801C94B8  /* x, y, text, color (-1 = default) */
 #define nth_string         fn_801C98F4  /* string blob, index -> index-th string */
 #define draw_entry_details drawEntryDetails  /* entry, x, y, line advance */
@@ -3751,7 +3751,7 @@ extern void drawEntryDetails(void *, s32, s32, s32);
 extern char lbl_80337944[];
 extern s32 lbl_8055AB10;
 extern s32 lbl_80562950;
-extern int fn_80238A20(void);
+extern int getTextLineHeight(void);
 #pragma scheduling invalid_target
 /* Details panel of the debug overlay for the timeline entry the player has
  * selected (sTimelineSelection).  With the timeline non-empty it prints the
@@ -3844,7 +3844,7 @@ void fn_801CA67C(void)
     u8 *panel;
     u8 *item;
     #define LIMIT_X(v) ((v) <= 0x104 ? (v) : 0x104)
-    lineHeight = fn_80238A20();
+    lineHeight = getTextLineHeight();
     prod = (0x1b2 / lineHeight) * lineHeight;
     mtx_to_quat((float (*)[3]) sCurrentDebugMatrix, quat);
     angle = (f32) fn_8002EFA8(quat[3]);
