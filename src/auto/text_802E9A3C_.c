@@ -591,9 +591,10 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
 #pragma push
 #pragma scheduling invalid_target
 /* Stream-buffer compaction: once the write cursor (pcmWritePos) reaches the
- * high-water mark (pcmBufferSize), slide the unconsumed tail from the mark down
- * to the front of the buffer (pcmSampleBuffer) and rewind the cursor by that mark.
- * The volatile read forces a fresh cursor load for the byte count. */
+ * high-water mark (pcmBufferSize), slide the unconsumed tail -- from the mark to
+ * the end of the buffer -- down to the front of pcmSampleBuffer and rewind the
+ * cursor by that mark.  The volatile read forces a fresh cursor load for the
+ * byte count. */
 void compactPcmWriteBuffer(void) {
     if (pcmWritePos >= pcmBufferSize) {
         int tailBytes = *(volatile int *)&pcmWritePos - pcmBufferSize;
