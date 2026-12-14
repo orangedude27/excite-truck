@@ -1991,7 +1991,10 @@ extern "C" s32 timerFractionToAlpha(f32 fraction) {
 #pragma pop
 extern float kZeroScalar, lbl_805614AC, lbl_805614F8, lbl_80561518, lbl_80561544, lbl_80561548;
 #pragma scheduling on
-extern "C" void computeHudTimerPoints(void *arg0, void *arg1, f32 farg0_in) {
+extern "C" void computeHudTimerPoints(void *pointA, void *pointB, f32 fractionIn) {
+    /* Zone HUD: from the timer fraction (t clamped to 0..1) compute two screen-space
+       points at mid-height 50t^2 (t^2 clamped to 0..1) with half-width 150-100t,
+       each offset +-width/4 (lbl_80561544=150, lbl_805614F8=-100, lbl_80561518=0.25, lbl_80561548=50). */
     struct Vec2 {
         f32 x, y;
         Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
@@ -2000,23 +2003,23 @@ extern "C" void computeHudTimerPoints(void *arg0, void *arg1, f32 farg0_in) {
             out->y = y + o.y;
         }
     };
-    f32 farg0 = farg0_in;
-    f32 z0 = 0.0f;
-    f32 var_f3 = 1.0f;
-    f32 temp_f0 = (farg0 - z0) / var_f3;
-    var_f3 = var_f3 < temp_f0 ? var_f3 : temp_f0;
-    var_f3 = var_f3 > kZeroScalar ? var_f3 : kZeroScalar;
-    f32 temp_f6 = lbl_80561544 + var_f3 * lbl_805614F8;
-    f32 temp_f7;
-    f32 temp_f8 = temp_f6 * lbl_80561518;
-    f32 var_f4 = lbl_805614AC;
-    f32 temp_f0_2 = (farg0 * farg0 - kZeroScalar) / var_f4;
-    var_f4 = var_f4 < temp_f0_2 ? var_f4 : temp_f0_2;
-    var_f4 = var_f4 > kZeroScalar ? var_f4 : kZeroScalar;
-    temp_f7 = kZeroScalar + var_f4 * lbl_80561548;
-    Vec2 center(kZeroScalar, temp_f7);
-    center.addTo((Vec2 *)arg0, Vec2((f32)(-temp_f6), temp_f8));
-    center.addTo((Vec2 *)arg1, Vec2(temp_f6, (f32)(-temp_f8)));
+    f32 fraction = fractionIn;
+    f32 zero = 0.0f;
+    f32 clampedT = 1.0f;
+    f32 remapped = (fraction - zero) / clampedT;
+    clampedT = clampedT < remapped ? clampedT : remapped;
+    clampedT = clampedT > kZeroScalar ? clampedT : kZeroScalar;
+    f32 halfWidth = lbl_80561544 + clampedT * lbl_805614F8;
+    f32 midY;
+    f32 quarterWidth = halfWidth * lbl_80561518;
+    f32 one = lbl_805614AC;
+    f32 tSquared = (fraction * fraction - kZeroScalar) / one;
+    one = one < tSquared ? one : tSquared;
+    one = one > kZeroScalar ? one : kZeroScalar;
+    midY = kZeroScalar + one * lbl_80561548;
+    Vec2 center(kZeroScalar, midY);
+    center.addTo((Vec2 *)pointA, Vec2((f32)(-halfWidth), quarterWidth));
+    center.addTo((Vec2 *)pointB, Vec2(halfWidth, (f32)(-quarterWidth)));
 }
 #pragma use_lmw_stmw off
 extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
