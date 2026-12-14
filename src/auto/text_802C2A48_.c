@@ -75,7 +75,7 @@ void setViewScaleRange(float, float, float);
 /* Tears down the animation streaming buffers, drawlists, joint pool and texture
  * system during global shutdown (paired with the init sequence in InitMenuVideoMode). */
 void shutdownDrawAndTextureState(void) {
-    fn_801E69EC();
+    freeAnimBufferPool();
     DrawList_UnregisterCallbackAndShutdown();
     fn_801E2F68();
     shutdownTextureState();

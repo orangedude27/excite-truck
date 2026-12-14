@@ -82,7 +82,7 @@ extern char lbl_80339A20[0x40];
 }
 
 #pragma scheduling invalid_target
-void fn_801E69EC(void) {
+void freeAnimBufferPool(void) {
     /* Free every buffer in the anim streaming-buffer pool. */
     s32* var_r31 = sAnimBufferPool;
     s32 var_r30 = 0;
