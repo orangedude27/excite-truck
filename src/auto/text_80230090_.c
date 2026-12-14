@@ -7,7 +7,7 @@ typedef struct { f32 a, b, c; s32 d; f32 e, f; } Pack6;
 
 extern u8 sUiAnimEnabled;
 extern f32 lbl_8055F02C;
-extern f32 lbl_8055F030;
+extern f32 sAnimTimeBase;
 extern f32 lbl_80563610;
 extern f64 lbl_80563638;
 extern f32 sMillisPerSecond;
@@ -499,7 +499,7 @@ void uiFrameNoopHook(void) {}
 float updateTimePhase(float currentTime, float period) {
     /* Store the current time base and compute the remaining time offset within the period. */
     float remainder;
-    lbl_8055F030 = currentTime;
+    sAnimTimeBase = currentTime;
     remainder = (float)fn_8002EFB4();
     if (remainder < lbl_80563614) remainder += period;
     return lbl_8055F02C = period - (float)(double)remainder;
@@ -532,7 +532,7 @@ float computeMirroredPhase(float currentTime, float period) {
     float phase;
 
     period = (period > kMinPeriod) ? period : kMinPeriod;
-    phase = (currentTime - lbl_8055F030) / period;
+    phase = (currentTime - sAnimTimeBase) / period;
     if (phase < kHalf) {
         return phase;
     }
