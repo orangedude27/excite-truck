@@ -402,7 +402,7 @@ void fn_8023BF4C(void *args) {
     }
 }
 
-extern void fn_8000824C(void *, s32);
+extern void initContestRef(void *, s32);
 extern u32 sTrackElementName; /* the string "track": the table element a contest's track is read from */
 
 /* One event (a cup) of the event table at eveRecordTable, 0x84 bytes each;
@@ -469,7 +469,7 @@ void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
         }
     }
     /* which contest of which event this setup was built for */
-    fn_8000824C((char *)setup + 0x3e4, contest->index);
+    initContestRef((char *)setup + 0x3e4, contest->index);
 }
 #pragma cplusplus reset
 

@@ -263,7 +263,7 @@ void resetContestRef(void *record) {
 #pragma dont_inline resetContestRef
 /* Initialize a record from a looked-up source: reset the destination, then copy
  * its first field and the field at offset 8 from the looked-up object. */
-void fn_8000824C(void *dest, s32 index) {
+void initContestRef(void *dest, s32 index) {
     void *source;
 
     resetContestRef(dest);
