@@ -1288,16 +1288,16 @@ void DeleteFlushCallback(s32 status) {
     if (wudCB[0xD] != 0) wudCB[0xD] = 8;
 }
 
-/* Shutdown flush callback: logs the callback with the shutdown state, cancels
- * the pending shutdown alarm, sets the shutdown state to 3, and posts the
- * shutdown work message. */
-void fn_80068F28(s32 result) {
+/* WUD shutdown SC flush callback (SDK WUD.c: ShutFlushCallback): log the status
+ * and the shutdown state (_wcb.shutdownState), cancel the pending shutdown alarm,
+ * mark shutdown done (state 3) and post the BTA-disable work message. */
+void fn_80068F28(s32 status) {
     extern void DBPrintf_8006CFA8(const char *, ...);
     extern char lbl_80313210[];
     extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
     extern void fn_80073AF8(void);
-    DBPrintf_8006CFA8(lbl_80313210, result, wudCB[0x11]);
+    DBPrintf_8006CFA8(lbl_80313210, status, wudCB[0x11]);
     OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
     wudCB[0x11] = 3;
     fn_80073AF8();
