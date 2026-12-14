@@ -20,7 +20,7 @@ extern float s_floatEpsilon[];
 extern float readFrameTime(void);
 extern void refreshSkidTotals(void);
 extern void resetSkidSystem(void);
-extern void fn_8028D4A0(void);
+extern void cleanupSkidMarksBuffers(void);
 extern void fn_8028D25C(void);
 extern int prepareSkidSystemData(void);
 extern void initSkidSystemBuffers(void);
@@ -45,7 +45,7 @@ void fn_8028CED8(void) {
 
 /* RealName: SkidSystem_Shutdown (guess). When active, release the skid system's buffers and entries, then mark it inactive. */
 void fn_8028CF18(void) {
-#define SkidSystem_ReleaseBuffers fn_8028D4A0
+#define SkidSystem_ReleaseBuffers cleanupSkidMarksBuffers
 #define SkidSystem_ReleaseEntries fn_8028D25C
     if (sSkidSystemActive != 0) {
         SkidSystem_ReleaseBuffers();
@@ -274,7 +274,7 @@ void fn_8028D49C(void) {
 
 extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
 extern int freeNewArrayBlock(int);
-void fn_8028D4A0(void) {
+void cleanupSkidMarksBuffers(void) {
     /* Release the three buffers allocated by initSkidSystemBuffers (sSkidSlotStates, sSkidGroupRecords, and sSkidElements) and clear their pointers. */
     freeNewArrayBlock(sSkidSlotStates);
     sSkidSlotStates = 0;
