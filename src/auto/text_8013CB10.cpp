@@ -2160,7 +2160,7 @@ extern "C" s32 zoneEntryNotExpired(const void *zoneMaster, s32 entryIndex) {
      * 0x12C bytes, base at +0xB8) is flagged timed (+0x11C) while the object's
      * timer is not running.  The timer counts a duration in seconds (+0x74) from
      * the start stamp taken from the game clock (+0x78), the same pair
-     * fn_80142978 measures; getGameElapsedSeconds reads that clock and ignores its
+     * isTimerRunning measures; getGameElapsedSeconds reads that clock and ignores its
      * argument. */
     const u8 *self = (const u8 *)zoneMaster;
     const u8 *entry = *(u8 *const *)(self + 0xB8) + entryIndex * 0x12C;
@@ -2922,7 +2922,7 @@ extern "C" u8 *fn_80142D3C(void *, s32);
 extern "C" s32 fn_80142D34(void);
 extern "C" s32 fn_80141F28(RingBuf8013D2C4 *, s32);
 extern "C" void fn_80142948(void *);
-extern "C" s32 fn_80142978(void *);
+extern "C" s32 isTimerRunning(void *);
 extern "C" u8 *fn_801421C0(u8 *);
 extern "C" void fn_801421C84(void *, s32);
 extern "C" f32 fn_801429D0(f32, f32);
@@ -3025,9 +3025,9 @@ extern "C" void fn_80141574(char *arg0) {
                                 *(void **)(e + 0x104) = fn_80142C28(self, *(void **)(e + 0x104));
                                 s32 c = *(s32 *)(e + 0xC);
                                 *(s32 *)(e + 0xC) = c + 1;
-                                if (fn_80142978(e + 0xA8) == 0)
+                                if (isTimerRunning(e + 0xA8) == 0)
                                     fn_80142B60((void *)*(s32 *)(self + 0x27C));
-                                if (fn_80142978(self + 0x84) != 0)
+                                if (isTimerRunning(self + 0x84) != 0)
                                     *(f32 *)(self + 0x9C) = *(f32 *)(self + 0x9C) + *(f32 *)(cfg + 0x34);
                                 else {
                                     fn_80142948(self + 0x84);
@@ -3067,7 +3067,7 @@ extern "C" void fn_80141574(char *arg0) {
                                 f32 f2 = *(f32 *)(fn_801421C0(self) + 8);
                                 f32 f28 = *(f32 *)(cfg + 0x28) * f2;
                                 *(f32 *)(e + 0x108) = *(f32 *)(e + 0x108) + f28;
-                                if (fn_80142978(self + 0x7C) != 0)
+                                if (isTimerRunning(self + 0x7C) != 0)
                                     *(f32 *)(self + 0x98) = *(f32 *)(self + 0x98) + f28;
                                 else {
                                     fn_80142948(self + 0x7C);
@@ -3096,11 +3096,11 @@ extern "C" void fn_80141574(char *arg0) {
                             }
                             if (*(f32 *)(self + 0x94) > f31)
                                 fn_80142948(self + 0x8C);
-                        } else if (fn_80142978(self + 0x8C) == 0) {
+                        } else if (isTimerRunning(self + 0x8C) == 0) {
                             *(f32 *)(self + 0x94) = f31;
                         }
                     }
-                    if (fn_80142978(self + 0x74) != 0 && fn_80142978(self + 0x6C) != 0)
+                    if (isTimerRunning(self + 0x74) != 0 && isTimerRunning(self + 0x6C) != 0)
                         fn_80142948(self + 0x6C);
                     if (flag != 0 || isNearlyZero(*(f32 *)(e + 0x94)) != 0 ||
                         *(s32 *)(cfg + 0x14) == *(s32 *)(self + 0x68) || *(s32 *)(e + 0x124) < 0) {
@@ -3695,11 +3695,11 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
 
 extern "C" void fn_80142948(void *timer) {
     /* Record the current game time (getGameElapsedSeconds) as this timer's start stamp at
-       offset +4; fn_80142978 measures elapsed time against the duration at +0. */
+       offset +4; isTimerRunning measures elapsed time against the duration at +0. */
     *(f32 *)((u8 *)timer + 4) = getGameElapsedSeconds(timer);
 }
 
-extern "C" s32 fn_80142978(void *timer) {
+extern "C" s32 isTimerRunning(void *timer) {
     /* Returns true if the elapsed time since the timer's start (offset +4)
      * is in [0, duration) where duration is at offset +0. */
     f32 elapsed = getGameElapsedSeconds(timer) - *(f32 *)((u8 *)timer + 4);
