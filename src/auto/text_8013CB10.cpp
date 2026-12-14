@@ -821,7 +821,7 @@ extern "C" s32 compareFloatsWithEpsilon_2(f32 a, f32 b) {
 }
 
 /* qsort-style comparator: order two entries by the float score at offset 0x18 of each. */
-extern "C" void fn_8013D27C(void *lhs, void *rhs) {
+extern "C" void compareRecordsByWeight(void *lhs, void *rhs) {
     compareFloatsWithEpsilon_2(*(f32 *)((u8 *)lhs + 0x18), *(f32 *)((u8 *)rhs + 0x18));
 }
 
@@ -3965,7 +3965,7 @@ extern "C" void fn_80142D4C(void *arg0)
         }
       }
 
-      qsort(*((u8 **) (group + 4)), *((u32 *) group), 0x24, (int (*)(const void *, const void *)) fn_8013D27C);
+      qsort(*((u8 **) (group + 4)), *((u32 *) group), 0x24, (int (*)(const void *, const void *)) compareRecordsByWeight);
     }
 
   }
