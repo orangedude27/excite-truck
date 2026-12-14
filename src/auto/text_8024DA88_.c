@@ -11,7 +11,8 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* Initialize a small global state block and its associated flag word. */
+/* Static constructor (.ctors): give the event-path menu's descriptor state block its boot
+ * defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initEventPathMenuState(void) {
 #define sInitArg lbl_8055F2B8
 #define sStateBlock lbl_804989E8
@@ -20,7 +21,7 @@ void initEventPathMenuState(void) {
     s32 *cursor;
 
     fn_8000D838(&sInitArg);
-    cursor = sStateBlock + 1;
+    cursor = sStateBlock + 1;  /* dead: kept to mirror the original's register use */
     sStateBlock[0] = 0;
     value = 0x7B;
     sStateBlock[1] = value;
