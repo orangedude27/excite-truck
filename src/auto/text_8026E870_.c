@@ -97,7 +97,7 @@ extern void PSVECCrossProduct(const Vec *, const Vec *, Vec *);
 extern void PSVECNormalize(const Vec *, Vec *);
 #pragma push
 #pragma dont_inline on
-#pragma scheduling on
+#pragma scheduling 750
 void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     struct Output {
         unsigned char pad[0x58];
