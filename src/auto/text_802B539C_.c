@@ -2,7 +2,7 @@
 // (loadUMatTexture), releaseTextureSlot (fn_802B5404), isIncludeItem (itemIsInclude),
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (fn_802B54CC), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
-// loadUMat (fn_802B57B8), shutdownUMat, collectMaterialSets
+// loadUMat (initUMat), shutdownUMat, collectMaterialSets
 // (collectUMatSets), getMaterialSet (getMaterialSetAt), getGlobalParameters (fn_802B59CC).
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -233,7 +233,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
     }
 }
 #pragma opt_propagation reset
-extern "C" void fn_802B57B8(void) {
+extern "C" void initUMat(void) {
     /* Load the umat.val resource and ensure the global parameters singleton exists. */
     int resourcePath;
     resourcePath = (int)lbl_8034A588;

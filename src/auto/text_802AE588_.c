@@ -85,7 +85,7 @@ extern void fn_802B40F8(void);
 extern void fn_802B0914(void);
 extern void setupSwlMapLightmap(void);
 extern void fn_802B1E28(void);
-extern void fn_802B57B8(void);
+extern void initUMat(void);
 extern void loadMatMapLayers(void);
 extern void fn_802C2138(void);
 extern void fn_802B9B68(void);
@@ -293,7 +293,7 @@ void fn_802AE7C0(void) {
     fn_802B0914();
     setupSwlMapLightmap();
     fn_802B1E28();
-    fn_802B57B8();
+    initUMat();
     loadMatMapLayers();
     fn_802C2138();
     fn_802B9B68();
