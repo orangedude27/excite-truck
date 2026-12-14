@@ -109,7 +109,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern char lbl_8055B860;
     extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
-    extern void fn_802556BC(void *, s32);
+    extern void CarUIModel_construct(void *, s32);
     extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
@@ -177,7 +177,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     loadCarClassObjects();
     fn_8001880C();
     result = -1;
-    fn_802556BC(m.work, 0);
+    CarUIModel_construct(m.work, 0);
     *(s32 *)(m.work + 0xd8) = getInputNibble();
     fn_8002F53C(m.res, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);
     memset(m.opts, 0, 0x2c);
@@ -1131,7 +1131,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     };
     extern void loadCarClassObjects(void);
     extern void fn_8001880C(void);
-    extern void fn_802556BC(void *, s32);
+    extern void CarUIModel_construct(void *, s32);
     extern s32 getInputNibble(void);
     extern void fn_8002F53C(void *, void *, void *, s32, s32);
     extern void __array_delete(void *, void *, s32, s32);
@@ -1158,7 +1158,7 @@ extern "C" void fn_8024FBD8(void *arg0, s32 arg1) {
     void *object;
     fn_8001880C();
     loadCarClassObjects();
-    fn_802556BC(stack+0x320, 1);
+    CarUIModel_construct(stack+0x320, 1);
     *(s32 *)(stack+0x3f8) = getInputNibble();
     fn_8002F53C(stack+0x470, MRollStatLabel_init, MRollStatLabel_deletingDestructor, 0x28, 5);
     memset(stack+0x444, 0, 0x2c);

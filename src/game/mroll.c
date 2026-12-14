@@ -94,7 +94,7 @@ void MRoll_getPlayerInfo(s32 playerIndex, s32 *outField2, s32 *outField3, s32 *o
 extern "C" {
 void fn_8001880C(void);
 void loadCarClassObjects(void);
-void fn_802556BC(void *, s32);
+void CarUIModel_construct(void *, s32);
 void *MRollCarIcon_init(void *, s32, s32 *, s32);
 void *MRollContainer_init(void *);
 void *MRollRecordOption_constructor(void *, s32, void *, void *, void *, void *);
@@ -129,7 +129,7 @@ struct MRollBaseObj {
     void *sub;
     u8 tail[0x24];
     MRollBaseObj() {
-        fn_802556BC(this, 0);
+        CarUIModel_construct(this, 0);
     }
     ~MRollBaseObj() {
         fn_80255758(this, -1);
@@ -210,7 +210,7 @@ struct MRollPlayerData {
         fn_802409A4(&container, arg0);
     }
     inline void setup(char *slot, s32 arg0) {
-        fn_802556BC(&base, 0);
+        CarUIModel_construct(&base, 0);
         MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
         MRollContainer_init(&container);
         MRollRecordOption_constructor(&recordOpt, (s32)(slot + 4), slot + 8, &carIcon, &container, this);

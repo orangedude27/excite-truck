@@ -1158,7 +1158,7 @@ loop_27:
 
 #pragma push
 #pragma scheduling invalid_target
-/* Second-stage setup of a UI car object (its constructor fn_802556BC calls it
+/* Second-stage setup of a UI car object (its constructor CarUIModel_construct calls it
  * with reloadParams 0).  Clears the object's state and installs its defaults:
  * opaque black at +0xC, the 1.5 wheel scale at +0x98, an identity rotation
  * with a zero translation at +0xA8 and no linked part (+0xD8 = -1), the 6.0
@@ -1381,7 +1381,7 @@ void fn_8025567C(void) {
 }
 
 /* Initialize a UI car-model object: store param at +0x120, install vtables, clear state, and run base init. */
-void *fn_802556BC(void *obj, s32 param_120) {
+void *CarUIModel_construct(void *obj, s32 param_120) {
     *(s32 *)((u8 *)obj + 0x120) = param_120;
     *(void **)obj = lbl_80344B98;
     *(void **)((u8 *)obj + 0xFC) = lbl_80344BC0;
@@ -1764,7 +1764,7 @@ void fn_80255D3C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, float farg0
 
 #pragma dont_inline reset
 
-/* The car shown in the UI ("caruimod"; fn_802556BC builds it, its methods
+/* The car shown in the UI ("caruimod"; CarUIModel_construct builds it, its methods
  * run from the two tables below lbl_80344B98 and lbl_80344BC0). */
 struct CarUIModelRec {
     void *vtable;          /* 0x00: lbl_80344B98 */
