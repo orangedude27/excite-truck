@@ -166,6 +166,7 @@ void fn_8026E870(Vec *arg0, Vec *arg1, void *arg2, Vec *arg3) {
     out->forward.y = up.y;
     out->forward.z = up.z;
 }
+#pragma scheduling invalid_target
 int fn_8026EA14(int mode) {
     /* Nonzero if mode is one of the supported values {4, 5, 6, 8, 23}:
        the bit at index mode-4 is set in the mask 0x80017. */
