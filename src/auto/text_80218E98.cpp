@@ -4519,7 +4519,7 @@ typedef struct KeyPrompt {
 }
 #pragma pop
 /* Refreshes the key-binding field's display name from its stored control id and marks it changed when active. */
-extern "C" void fn_8021F42C(void *obj) {
+extern "C" void refreshKeyBindingText(void *obj) {
     writeControlBindingText((u8 *)obj + 0x254, 0x18, *(s32 *)((u8 *)obj + 0x270));
     if (*(u8 *)((u8 *)obj + 0x1A) != 0)
         *(u8 *)((u8 *)obj + 0x234) = 1;
