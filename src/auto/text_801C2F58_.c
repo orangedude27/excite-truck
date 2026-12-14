@@ -98,7 +98,7 @@ extern char emptyLineString[4];
 extern char lbl_8055E839;
 extern s32 lbl_8055E828;
 extern s32 gDebugMenuIndex;
-extern s32 lbl_8055E820;
+extern s32 gDebugMenuItem;
 extern s32 sSelectedSlot;
 extern char sConsoleTextActive;
 extern u8 sDebugTimelineFlag;
@@ -3199,7 +3199,7 @@ void fn_801C855C(void)
   items[1].id = 0xb;
   items[1].flags = 0x0;
   gDebugMenuIndex = 0;
-  lbl_8055E820 = 0;
+  gDebugMenuItem = 0;
 }
 
 /* Free every debug-menu category's item array from sDebugMenuTable, clear the slots, then free and null the root table. */ void shutdownDebugMenuTable(void) {
@@ -3302,9 +3302,9 @@ void menuActivate(f32 arg0)
   s32 id;
   s32 prev;
   strcpy(sDebugConsoleLine, emptyLineString);
-  entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (gDebugMenuIndex * 0x10))))[lbl_8055E820];
+  entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (gDebugMenuIndex * 0x10))))[gDebugMenuItem];
   entry->callback(entry);
-  id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (lbl_8055E820 << 4))) + 0x8));
+  id = *((s32 *) (((int) ((*((u32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (gDebugMenuItem << 4))) + 0x8));
   if (id == 0x22)
   {
     gDebugMenuIndex = lbl_8055E870;
@@ -3316,21 +3316,21 @@ void menuActivate(f32 arg0)
     gDebugMenuIndex = id;
     if (prev != id)
     {
-      lbl_8055E820 = 0;
+      gDebugMenuItem = 0;
     }
   }
 }
 
 /* Moves the current menu item selection by delta, wrapping within the active menu's item count. */
 void menuMove(s32 delta) {
-    s32 newSelection = lbl_8055E820 + delta;
-    lbl_8055E820 = newSelection;
+    s32 newSelection = gDebugMenuItem + delta;
+    gDebugMenuItem = newSelection;
     if (newSelection < 0) {
-        lbl_8055E820 = *(s32 *)((u8 *)sDebugMenuTable + gDebugMenuIndex * 0x10 + 8) - 1;
+        gDebugMenuItem = *(s32 *)((u8 *)sDebugMenuTable + gDebugMenuIndex * 0x10 + 8) - 1;
         return;
     }
     if (newSelection >= *(s32 *)((u8 *)sDebugMenuTable + gDebugMenuIndex * 0x10 + 8)) {
-        lbl_8055E820 = 0;
+        gDebugMenuItem = 0;
     }
 }
 
@@ -3917,7 +3917,7 @@ void fn_801CA67C(void)
             } else {
                 strcpy(itemText, *(char **) item);
             }
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, y, itemText, lbl_8055E820 == i ? -0x100 : -1);
+            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, y, itemText, gDebugMenuItem == i ? -0x100 : -1);
             y += lineHeight + 6;
         }
         if ((u8) sConsoleTextActive != 0) {
