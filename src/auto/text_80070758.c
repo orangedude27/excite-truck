@@ -12687,14 +12687,16 @@ void bta_dm_discover_next_device(void) {
     }
 }
 
-/* fn_800729C0: allocates a small BTA/BTU message buffer, sets event 0x0206
- * and stores arg0 at offset 0x08, then posts it via fn_80071450. */
-void btaDmSdpCallback(s16 arg0) {
+/* bta_dm_sdp_callback (SDK bta_dm_act.c): the SDP service search ended with
+ * status sdp_status.  Post a tBTA_DM_SDP_RESULT to the BTA DM task: a 10-byte
+ * message whose BT_HDR event is BTA_DM_SDP_RESULT_EVT and whose status word
+ * sits past the header at +0x08. */
+void btaDmSdpCallback(s16 sdp_status) {
     void *p_msg = GKI_getbuf(0xA);
     if (p_msg != 0) {
-        *(u16 *)p_msg = 0x206;
-        *(u16 *)((u8 *)p_msg + 8) = arg0;
-        fn_80071450(p_msg);
+        DM_MSG_EVENT(p_msg) = BTA_DM_SDP_RESULT_EVT;
+        *(u16 *)((u8 *)p_msg + 8) = sdp_status;   /* tBTA_DM_SDP_RESULT.sdp_result */
+        bta_sys_sendmsg(p_msg);
     }
 }
 
