@@ -8028,13 +8028,13 @@ typedef struct MenuDesc {
     return self;
 }
 
-extern "C" void registerScrollListEntry(void *arg0) {
+extern "C" void registerScrollListEntry(void *list) {
     /* Register the object at +0x280 in the table at +0x2C and append a copy of it to the entry list. */
     void *entry;
 
-    entry = insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x280), arg0);
-    *(void **)((u8 *)arg0 + 0x27C) = entry;
-    addWidgetNotifyData(arg0, 1, entry, 4);
+    entry = insertSortedPair(*(s32 *)((u8 *)list + 0x2C), *(s32 *)((u8 *)list + 0x280), list);
+    *(void **)((u8 *)list + 0x27C) = entry;
+    addWidgetNotifyData(list, 1, entry, 4);
 }
 
 #pragma pop
