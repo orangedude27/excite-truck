@@ -6,7 +6,7 @@
 typedef struct { f32 a, b, c; s32 d; f32 e, f; } Pack6;
 
 extern u8 sUiAnimEnabled;
-extern f32 lbl_8055F02C;
+extern f32 sAnimTimeOffset;
 extern f32 sAnimTimeBase;
 extern f32 lbl_80563610;
 extern f64 lbl_80563638;
@@ -502,7 +502,7 @@ float updateTimePhase(float currentTime, float period) {
     sAnimTimeBase = currentTime;
     remainder = (float)fn_8002EFB4();
     if (remainder < lbl_80563614) remainder += period;
-    return lbl_8055F02C = period - (float)(double)remainder;
+    return sAnimTimeOffset = period - (float)(double)remainder;
 }
 #pragma pop
 
@@ -513,7 +513,7 @@ float updateTimePhase(float currentTime, float period) {
  * plus the global phase base, bias a negative remainder up into [0,period), normalize
  * by the period and mirror around 0.5 (the first half returns 1 - value). */
 float computeWrappedMirroredPhase(float time, float period) {
-    float value = (float)fn_8002EFB4(time + lbl_8055F02C);
+    float value = (float)fn_8002EFB4(time + sAnimTimeOffset);
     if (value < lbl_80563614) value += period;
     value /= period;
     if (value < lbl_8056365C) value = lbl_80563610 - value;
