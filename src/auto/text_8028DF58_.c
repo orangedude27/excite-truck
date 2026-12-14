@@ -374,12 +374,12 @@ extern int gCreatedEffectList[];
 extern int destroyParticleSystem(int, int);
 #pragma push
 #pragma small_data off
-void destroyEffect(int arg0) {
+/* Destroys a particle emitter: removes it from its created-list bucket, then from the secondary bucket and destroys the system. */ void destroyEffect(int emitter) {
     /* Remove arg0 from the list at gCreatedEffectList (removeParticleSystemFromBucket); if found, also remove it
      * from lbl_804B34B0_arr and destroy it via destroyParticleSystem(arg0, 1). */
-    if (removeParticleSystemFromBucket(&gCreatedEffectList[0], arg0) != 0) {
-        removeParticleSystemFromBucket((unsigned int *)lbl_804B34B0_arr, arg0);
-        destroyParticleSystem(arg0, 1);
+    if (removeParticleSystemFromBucket(&gCreatedEffectList[0], emitter) != 0) {
+        removeParticleSystemFromBucket((unsigned int *)lbl_804B34B0_arr, emitter);
+        destroyParticleSystem(emitter, 1);
     }
 }
 
