@@ -582,6 +582,8 @@ BlendMode* Material::GetBlendModePtr() {
 }
 
 const IndirectStage* Material::GetIndirectStageAry() const {
+    // Array of indirect stages inside this material's GX memory block; its offset
+    // follows the earlier GX data blocks counted by mGXMemCap.
     return detail::ConvertOffsToPtr<IndirectStage>(mpGXMem, CalcOffsetIndirectStageAry(mGXMemCap));
 }
 
