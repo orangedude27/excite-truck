@@ -2001,7 +2001,7 @@ extern "C" void uiNodeSetContext(s32 updateId, s32 context) {
 }
 
 #pragma dont_inline on
-extern "C" void setActiveWindowMenuIndex(s32 menuIndex) {
+/* Set the active UI window's menu index, or report if no window is active. */ extern "C" void setActiveWindowMenuIndex(s32 menuIndex) {
     /* Set the active UI window's menu index, or report if no window is active. */
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
