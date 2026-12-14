@@ -982,7 +982,7 @@ void fn_801836DC(void) {
 }
 
 extern void endListenerContext(); /* tells every registered object that this one dies */
-extern void fn_8018A6F4(void *);
+extern void releaseCarRenderResources(void *);
 extern void fn_80179EE8(void *, int);
 extern void releaseCarResource(int);
 #pragma push
@@ -993,7 +993,7 @@ extern void releaseCarResource(int);
    back to this class, every registered listener is told the +0x1EC object is
    going away (endListenerContext), the three sub-objects owned at +0x257C..+0x2584
    are deleted through their own virtual destructors, the sound/effect objects
-   fn_8018A6F4 knows are released, the shared node at +0x26C loses one
+   releaseCarRenderResources knows are released, the shared node at +0x26C loses one
    reference, the instance count drops, the base-class destructor fn_80179EE8
    runs and the memory itself is freed (fn_80128668, operator delete) when
    deleteFlag is positive. */
@@ -1023,7 +1023,7 @@ extern void releaseCarResource(int);
         if (child2 != 0) {
             child2->deleteNow(1);
         }
-        fn_8018A6F4(object);
+        releaseCarRenderResources(object);
         releaseCarResource(*(int *)((char *)object + 0x26C));
         gCarCount--;
         if (object != 0) {
@@ -2687,7 +2687,7 @@ void fn_8018A654(void *arg0, void *arg1) {
 }
 #pragma pop
 /* Release texture-pattern/animation resources owned by this object, if present. */
-void fn_8018A6F4(void *object) {
+void releaseCarRenderResources(void *object) {
     int texPattern = *(int *)((unsigned char *)object + 0x26c8);
     if (texPattern != 0) destroyTexPatternAnimation(texPattern);
     if (*(int *)((unsigned char *)object + 0x26c4) != 0) destroyTexPatternAnimation(*(int *)((unsigned char *)object + 0x26c4));
