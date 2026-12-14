@@ -5,7 +5,7 @@
 extern void fn_80128668(void *); /* free(): release an allocation back to the heap */
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
-void *destroyRoleEntryTable(void *object, s32 shouldDelete) {
+/* Global-destructor stub for roleEntryTable: zeroes its three int fields, then frees it via free() when shouldDelete > 0. */ void *destroyRoleEntryTable(void *object, s32 shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
