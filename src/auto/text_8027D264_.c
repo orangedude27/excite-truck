@@ -14,7 +14,7 @@ extern int getEveRecord(int);
 extern void getEventDisplayName(int);
 extern void registerIdentCallback(void *);
 extern char gCareerResults[];
-extern void fn_8027D96C(int);
+extern void careerResultsChunkCallback(int);
 extern void careerSlotClearedCallback(int, int);
 extern int fn_80128668(void);
 extern int fn_8002F53C(void*, void*, void*, int, int);
@@ -483,7 +483,7 @@ int fn_8027D954(void *container, int index) {
 /* Getter: return the byte flag at offset 0xBCC of the object. */
 unsigned char fn_8027D964(void *object) { return ((unsigned char *)object)[0xBCC]; }
 
-void fn_8027D96C(int event) {
+void careerResultsChunkCallback(int event) {
     /* Career-result save-block callback: on events 0 or 2, clear the whole 4-player score block. */
     if (event == 1) {
         return;
@@ -560,11 +560,11 @@ extern int getEveRecord(int);
 extern void getEventDisplayName(int);
 extern void MemcardRegisterChunk(int, int, void *, int, void *);
 extern void registerIdentCallback(void *);
-extern void fn_8027D96C(int);
+extern void careerResultsChunkCallback(int);
 extern void careerSlotClearedCallback(int, int);
 /* Register the career-result save block (ID 'PCBR') and its load/slot-clear callback. */
 void fn_8027DAF4(void) {
-    MemcardRegisterChunk(0x50435252, 1, &gCareerResults, 0x20, fn_8027D96C);
+    MemcardRegisterChunk(0x50435252, 1, &gCareerResults, 0x20, careerResultsChunkCallback);
     registerIdentCallback(careerSlotClearedCallback);
 }
 
