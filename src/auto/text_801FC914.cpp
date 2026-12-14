@@ -180,12 +180,12 @@ extern "C" void fn_801FC9CC(void) {
 }
 #pragma push
 #pragma small_data off
-extern "C" void* fn_801FE188(void*);
+extern "C" void* initLinearPathTMH(void*);
 extern "C" void fn_801FC914(void) {
-    /* Allocate a 0x38-byte LinearPathTMH object and install its vtable through fn_801FE188. */
+    /* Allocate a 0x38-byte LinearPathTMH object and install its vtable through initLinearPathTMH. */
     void *path = operatorNew(0x38, sLinearPathTMHName);
     if (path != 0) {
-        fn_801FE188(path);
+        initLinearPathTMH(path);
     }
 }
 
@@ -1043,7 +1043,7 @@ extern "C" float randFloatInRange(int, void*, float, float);
 extern "C" float readFrameTime(void);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" const char lbl_8033B790[];
-extern "C" void* fn_801FE188(void* obj) {
+extern "C" void* initLinearPathTMH(void* obj) {
     /* Initialize a LinearPathTMH object: install its vtable, clear fields, reset entry count. */
     *(const char**)obj = lbl_8033B790;
     memset((char*)obj + 4, 0, 0x30);
