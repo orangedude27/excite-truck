@@ -71,7 +71,7 @@ int anyRacerRacing(void) {
        index has to be passed through a cast). */
     int index = 0;
     while (index < GetRacerCount()) {
-        if (((int (*)(int))isArenaSlotAvailable)(GetPlayerCarIndex(index)) != 0) return 1;
+        if (isArenaSlotAvailable(GetPlayerCarIndex(index)) != 0) return 1;
         ++index;
     }
     return 0;
