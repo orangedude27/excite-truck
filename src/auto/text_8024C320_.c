@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *sModuleStaticDtorRecord;
-extern s32 gModuleInitFlag;
+extern s32 sModuleStaticFlags;
 extern s32 sModuleStaticBlock[];
 void fn_8000D838(void *);
 #pragma scheduling invalid_target
@@ -15,7 +15,7 @@ void initModuleStatics(void) {
     s32 *slotPtr;
 
     /* Register sModuleStaticDtorRecord on the static-destructor list, reset the
-       5-word sModuleStaticBlock block (word 1 = 0x7B) and set gModuleInitFlag. */
+       5-word sModuleStaticBlock block (word 1 = 0x7B) and set sModuleStaticFlags. */
     fn_8000D838(&sModuleStaticDtorRecord);
     slotPtr = sModuleStaticBlock + 1;
     sModuleStaticBlock[0] = 0;
@@ -24,7 +24,7 @@ void initModuleStatics(void) {
     sModuleStaticBlock[2] = 0;
     sModuleStaticBlock[3] = 0;
     sModuleStaticBlock[4] = 0;
-    gModuleInitFlag = 0x7F000000;
+    sModuleStaticFlags = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
