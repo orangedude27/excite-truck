@@ -131,7 +131,7 @@ void fn_801CB320(void) {
     refreshAllParticipantFlags();
 }
 
-void fn_801CB360(int participantIndex) {
+void refreshParticipantFlag(int participantIndex) {
     /* Update one participant if awards/overlays are active and in the default mode. */
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {

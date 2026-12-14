@@ -806,7 +806,7 @@ void fn_801B157C(void *state, s32 eventId) {
 extern void fn_8000D7F8(s32, f32);
 extern void fn_8018B0D0(s32, s32);
 extern void queuePlayerAward(s32, s32);
-extern void fn_801CB360(s32);
+extern void refreshParticipantFlag(s32);
 #pragma cplusplus off
 #pragma cplusplus on
 #pragma push
@@ -880,7 +880,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                     *(s32 *)(state + 0x5C), *(s32 *)(state + 8));
 
                 queuePlayerAward(*(s32 *)(state + 0x60), *(s32 *)(state + 8));
-                fn_801CB360(*(s32 *)(state + 0x60));
+                refreshParticipantFlag(*(s32 *)(state + 0x60));
 
                 if (*(s32 *)((u8 *)*(void **)(state + 0x5C) + 0x10) == 0x50434152) {
                     lbl_8055E69C += 1;
@@ -1866,7 +1866,7 @@ extern "C" void fn_801B2910(void) {
     *(s32 *)((char *)slot + 0x7C) = 0;
     *(s32 *)((char *)slot + 0x64) = 0;
     fn_8018B0D0(resource, 0);
-    fn_801CB360(*(s32 *)((char *)slot + 0x60));
+    refreshParticipantFlag(*(s32 *)((char *)slot + 0x60));
     *(s32 *)((char *)slot + 0x28) = 1;
 }
 #pragma scheduling on
