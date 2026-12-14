@@ -50,7 +50,7 @@ typedef struct MenuRenderCopy {
 #pragma pack(pop)
 
 extern char lbl_8034A598[];
-extern char lbl_8034A6A0[];
+extern char strCurMaterialControl[];
 extern char lbl_8034A790[];
 __declspec(section ".sdata") extern const char lbl_8055CEA8[];
 __declspec(section ".sdata") extern const char lbl_8055CE58[];
@@ -756,7 +756,7 @@ extern "C" void fn_802B676C(void) {
     };
     s32 *state = ((s32 *(*)())getCurrentMaterialSet)();
     Dummy_802B676C *uiRoot = (Dummy_802B676C *)gDebugHandler;
-    uiRoot = uiRoot->m1(lbl_8034A6A0);
+    uiRoot = uiRoot->m1(strCurMaterialControl);
     formatDebugTextEntry(uiRoot, lbl_8034A790, *state);
 }
 #pragma cplusplus reset
