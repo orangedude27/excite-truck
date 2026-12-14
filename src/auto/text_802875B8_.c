@@ -584,17 +584,19 @@ extern const char lbl_80348A30[];
 extern const char kCarEffectPathFormat[];
 #pragma push
 #pragma cplusplus on
-extern "C" void getSceneObjectByName(void **objectPtr, s32 nameSource) {
-    /* Build a sanitized 64-byte name and pass it to the object's first virtual method. */
-    class Obj {
+/* Look up a named scene object in a car-effect slot: copyLookupName sanitizes the
+ * name (' ' -> '_') into a 64-byte buffer, then the slot's first virtual returns
+ * the object that answers to it. */
+extern "C" void *getSceneObjectByName(void **slot, s32 name) {
+    class Slot {
     public:
-        virtual void f(void *);
+        virtual void *byName(const char *);
     };
     char nameBuffer[0x40];
-    Obj *obj;
-    copyLookupName(nameBuffer, 0x40, nameSource);
-    obj = (Obj *)*objectPtr;
-    obj->f(nameBuffer);
+    Slot *obj;
+    copyLookupName(nameBuffer, 0x40, name);
+    obj = (Slot *)*slot;
+    return obj->byName(nameBuffer);
 }
 #pragma cplusplus reset
 #pragma pop
