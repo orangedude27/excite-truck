@@ -4002,18 +4002,18 @@ extern "C" void fn_8015D73C(Unk8015A368C* object) {
     getLocalizedText(lbl_8032E9E0[object->GetType()]);
 }
 
-extern "C" s32 getFirstValidTrackerTime(void* list) {
+extern "C" s32 getFirstValidTrackerTime(void* tracker) {
     /* Return the first entry's +0x14 value (0x38-byte stride, count at +0xC, base at +8)
      * whose +0x14 is non-negative; returns 0 if none found. */
 #define ENTRY_STRIDE 0x38
 #define ENTRY_VALUE_OFFSET 0x14
-    s32 count = *(s32*)((unsigned char*)list + 0xC);
+    s32 count = *(s32*)((unsigned char*)tracker + 0xC);
     unsigned char* base;
     s32 index = 0;
     s32 byteOffset = 0;
 
     for (; count > 0; count--) {
-        base = *(unsigned char**)((unsigned char*)list + 8);
+        base = *(unsigned char**)((unsigned char*)tracker + 8);
         if (*(s32*)(base + byteOffset + ENTRY_VALUE_OFFSET) >= 0)
             return *(s32*)(base + index * ENTRY_STRIDE + ENTRY_VALUE_OFFSET);
         byteOffset += ENTRY_STRIDE;
