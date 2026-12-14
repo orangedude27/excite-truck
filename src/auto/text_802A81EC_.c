@@ -47,7 +47,7 @@ void updateModelGroupMovement(void);
 void fn_802A81EC(void);
 
 /* No-op constructor callback passed to the array-construction helper for each 0x1C-byte
-   pool entry in lbl_804BD5D8 (see fn_802A81A0); the entries need no initialization. */
+   pool entry in lbl_804BD5D8 (see initPoolState); the entries need no initialization. */
 void fn_802A81EC(void) {
 
 }

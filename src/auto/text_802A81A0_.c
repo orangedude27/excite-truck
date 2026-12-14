@@ -10,7 +10,7 @@ extern void fn_802A81EC(void);
 #pragma scheduling invalid_target
 /* Initializes the pool state at lbl_8055F8B0/lbl_8055F8B8 and constructs 8 entries
  * of 0x1C bytes in lbl_804BD5D8 using fn_802A81EC as the constructor. */
-void fn_802A81A0(void) {
+void initPoolState(void) {
 #define poolState lbl_8055F8B0
 #define poolFlags lbl_8055F8B8
 #define poolStorage lbl_804BD5D8
@@ -28,5 +28,5 @@ void fn_802A81A0(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802A81A0_0)(void) = fn_802A81A0;
+__declspec(section ".ctors") void (* const _ctor_fn_802A81A0_0)(void) = initPoolState;
 #pragma force_active reset
