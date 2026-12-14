@@ -3236,17 +3236,10 @@ void fn_8018B0D0(void *object, int value) {
     *(int *)((unsigned char *)object + 0x2610) = value;
 }
 
-/* MWCC int->float bias idiom: target reuses the named 2^52 double at lbl_80561ED8. */
-static inline float fn_8018B0D8_i2f(unsigned int value) {
-    union { double d; unsigned int w[2]; } cvt;
-    cvt.w[0] = 0x43300000;
-    cvt.w[1] = value;
-    return (float)(cvt.d - *(double *)&lbl_80561ED8);
-}
-
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma inline_depth(0)
 #pragma scheduling 603
 void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int *arg4, float farg0) {
     float mag;
