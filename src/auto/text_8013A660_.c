@@ -502,7 +502,7 @@ extern float timingJitterMax;
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
-float fn_8013B650(int entryIndex) {
+float getAiQualifyTime(int entryIndex) {
     #define qualifyBiasKey lbl_8032C364 /* config key "qualify_bias" */
     /* Return an AI racer's qualifying time: its randomized scaled skill value
        plus the configurable "qualify_bias" offset (default 0.0). */

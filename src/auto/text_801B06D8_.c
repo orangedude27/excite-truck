@@ -1702,7 +1702,7 @@ check_second:
 #pragma cplusplus off
 extern void *__AXFXGetLfoSinTable_801769CC(void);
 extern int isDirectToTrackOptionSet(void);
-extern f32 fn_8013B650(int);
+extern f32 getAiQualifyTime(int);
 extern void updateDeitySlot(void *);
 extern f32 fn_801B88BC(void);
 extern u8 lbl_8055E698;
@@ -1764,7 +1764,7 @@ extern "C" void fn_801B265C(void) {
                 f32 other;
                 f32 mag;
                 if (*(s32 *)(*(u8 **)(obj + 0x5C) + 0x1F0) == 0x51) {
-                    value = fn_8013B650(*(s32 *)(obj + 0x60));
+                    value = getAiQualifyTime(*(s32 *)(obj + 0x60));
                 }
                 other = *(f32 *)(*(u8 **)(obj + 0x5C) + 0x254);
                 mag = (f32)(double)__fabsf(other);
