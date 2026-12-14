@@ -70,7 +70,7 @@ int setViewRangeEnabled(int);
 int setModelColor(int);
 void fn_802C2BB8(int *, int *, int *);
 void setViewScaleRange(float, float, float);
-extern int lbl_804BD7B0[4];
+extern int gSavedTintDrawState[4];
 extern unsigned char lbl_8055F92D;
 extern float lbl_805649FC;
 extern float lbl_80564AAC;
@@ -1025,7 +1025,7 @@ void fn_802AB770(int arg0) {
     extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
-    extern int lbl_804BD7B0[4];
+    extern int gSavedTintDrawState[4];
     extern double __fabs(double);
     extern float readFrameTime(void);
     extern float randFloatBetween(float, float);
@@ -1077,16 +1077,16 @@ void fn_802AB770(int arg0) {
     if (active != 0) result = lbl_80564AA8 * *(float *)(state + 0xE4) - wave;
     obj = *(int *)(state + 0xE8);
     lbl_8055F92D = setViewRangeEnabled(1);
-    lbl_804BD7B0[0] = setModelColor(obj);
-    fn_802C2BB8(&lbl_804BD7B0[1], &lbl_804BD7B0[2], &lbl_804BD7B0[3]);
+    gSavedTintDrawState[0] = setModelColor(obj);
+    fn_802C2BB8(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
     setViewScaleRange(result, lbl_80564AAC + result, lbl_805649FC);
 }
 #pragma opt_lifetimes reset
 // Restore the draw state saved by fn_802AB770: model colour,
 // global scale parameters, and the global-scale-on flag.
 void endWaveDraw(void) {
-    setModelColor(lbl_804BD7B0[0]);
-    ((void (*)(void *, float, float, float))setViewScaleRange)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
+    setModelColor(gSavedTintDrawState[0]);
+    ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
     setViewRangeEnabled(lbl_8055F92D);
 }
 
@@ -1337,7 +1337,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
  * The same slot is used by fn_802AB770 (the wave draw) and restored by
  * endCarTintDraw, so only one tinted draw may be open at a time. */
 /* Begin a tinted draw of the vehicle: stash the state endCarTintDraw restores, tint the model with `tint` (0xRRGGBB), and ramp the global scale from `scale` to `scale` + 1000.0 at rate 1.0. */ void beginCarTintDraw(int tint, float scale) {
-#define savedDrawState lbl_804BD7B0   /* the single restore slot, see endCarTintDraw */
+#define savedDrawState gSavedTintDrawState   /* the single restore slot, see endCarTintDraw */
 #define savedScaleOn lbl_8055F92D     /* global-scale on/off flag that was set */
 #define Scale_SetOn setViewRangeEnabled       /* turn the global scale on/off, old state */
 #define Color_Set setModelColor         /* model colour, old colour */
@@ -1364,8 +1364,8 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
 /* Restore the draw state saved by beginCarTintDraw/fn_802AB770: model colour,
  * global scale parameters, and the global-scale-on flag. */
 /* Undo beginCarTintDraw: restore the saved model color, global view scale range and the scale-enabled flag. */ void endCarTintDraw(void) {
-    setModelColor(lbl_804BD7B0[0]);
-    ((void (*)(void *, float, float, float))setViewScaleRange)((void *)lbl_804BD7B0, *(float *)&lbl_804BD7B0[1], *(float *)&lbl_804BD7B0[2], *(float *)&lbl_804BD7B0[3]);
+    setModelColor(gSavedTintDrawState[0]);
+    ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
     setViewRangeEnabled(lbl_8055F92D);
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
