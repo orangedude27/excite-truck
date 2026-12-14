@@ -260,17 +260,17 @@ extern "C" void *fn_802115AC(void *arg0, s32 arg1) {
 
 /* Reset a three-word header and, when requested, free the object (deleting-
  * destructor helper). Returns the object pointer. */
-extern "C" void *destroyRegisteredObject(void *object, s32 shouldDelete) {
-    if (object != 0) {
-        if (object != 0) {
-            *(s32 *)object = 0;
-            *((s32 *)object + 1) = 0;
-            *((s32 *)object + 2) = 0;
+/* Clear the object's three header words, then free it when deleteFlag > 0 (deleting-destructor helper); returns the object pointer. */ extern "C" void *destroyRegisteredObject(void *obj, s32 deleteFlag) {
+    if (obj != 0) {
+        if (obj != 0) {
+            *(s32 *)obj = 0;
+            *((s32 *)obj + 1) = 0;
+            *((s32 *)obj + 2) = 0;
         }
-        if (shouldDelete > 0)
-            ((void (*)(void *))fn_80128668)(object);
+        if (deleteFlag > 0)
+            ((void (*)(void *))fn_80128668)(obj);
     }
-    return object;
+    return obj;
 }
 
 /* Tail-call forwarder to fn_80215270: reads a value out of gWidgetControlTable
