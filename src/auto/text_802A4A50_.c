@@ -78,7 +78,7 @@ extern s32 gRainSystem;
 extern f32 sWeatherDeltaTime;
 s32 fn_802A6A44(s32 *);
 void initSnowEmitter();
-void fn_802A59E0(void);
+void scatterAllMistItems(void);
 extern s32 mistItemTable[];
 extern s32 mistItemCount;
 void scatterWeatherParticles(s32);
@@ -232,10 +232,10 @@ extern "C" void initWeatherResources(void) {
 }
 
 void fn_802A4C20(void) {
-    /* Reinitialize the two active effect handles (gRainSystem / gSnowSystem) via their reset helpers, then refresh every registered object through fn_802A59E0. */
+    /* Reinitialize the two active effect handles (gRainSystem / gSnowSystem) via their reset helpers, then refresh every registered object through scatterAllMistItems. */
     if (gRainSystem != 0) fn_802A6A44((s32 *)gRainSystem);
     if (gSnowSystem != 0) ((void (*)(void *))initSnowEmitter)((void *)gSnowSystem);
-    fn_802A59E0();
+    scatterAllMistItems();
 }
 
 #pragma dont_inline on
@@ -748,7 +748,7 @@ check:
     mistItemCount = 0;
 }
 
-void fn_802A59E0(void) {
+void scatterAllMistItems(void) {
     /* Call scatterWeatherParticles for each registered object handle in mistItemTable (count mistItemCount). */
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
