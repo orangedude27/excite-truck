@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-f32 fn_801E9DDC(void *, f32, f32);
+f32 getGroundHeightAt(void *, f32, f32);
 
 void fn_801DCEF4(void);
 
@@ -60,10 +60,10 @@ extern f32 lbl_80562E2C;
 void invalidateIndex(s16 *index) { *index = -1; }
 
 /* Alternate tail-call entry point for the ground-height query: branches straight
- * to fn_801E9DDC with the caller's registers untouched, so callers pass the same
+ * to getGroundHeightAt with the caller's registers untouched, so callers pass the same
  * outGroundIndex / x / z arguments as the real query. */
 f32 fn_801E9DD0(void) {
-    return ((f32 (*)(void))fn_801E9DDC)();
+    return ((f32 (*)(void))getGroundHeightAt)();
 }
 
 /* No-op stub. */
@@ -82,7 +82,7 @@ void fn_801E9DD8(void) {
    outGroundIndex is the caller's optional 16-bit ground-info field, which the
    lookup clears before sampling (invalidateIndex resets the same field to -1);
    queryGroundHeight is this query with no field to clear. */
-f32 fn_801E9DDC(void *outGroundIndex, f32 x, f32 z) {
+f32 getGroundHeightAt(void *outGroundIndex, f32 x, f32 z) {
     f32 queryPos[3];
     f32 resultPos[3];
     queryPos[0] = x;

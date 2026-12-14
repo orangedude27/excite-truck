@@ -698,7 +698,7 @@ extern "C" void adjustCameraPositionAlongDirection(void *, void *, void *, void 
 extern "C" void fn_80266388(void *, void *, void *, void *, void *);
 extern "C" void invalidateIndex(void *);
 extern "C" int probeGroundSurface(void *, void *);
-extern "C" float fn_801E9DDC(void *, float, float);
+extern "C" float getGroundHeightAt(void *, float, float);
 extern "C" int randomIntInRange(int, int, int);
 extern "C" void fn_80274730(void *, float, float, float, float);
 extern "C" void fn_802749FC(void *, float *);
@@ -1100,7 +1100,7 @@ float __repair_r_1;
     invalidateIndex(o + 0x1EC);
     if (probeGroundSurface(o + 0x1EC, o + 0x7C) == 0)
     {
-      *((float *) (o + 0x80)) = fn_801E9DDC(o + 0x1EC, *((float *) (o + 0xE4)), *((float *) (o + 0xEC)));
+      *((float *) (o + 0x80)) = getGroundHeightAt(o + 0x1EC, *((float *) (o + 0xE4)), *((float *) (o + 0xEC)));
     }
     *((float *) (o + 0x80)) += lbl_80563F78;
     fn_80274E94(o);

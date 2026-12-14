@@ -4,7 +4,7 @@ extern s32 getCameraSubject(s32);
 extern void *getRegisteredObject(s32);
 extern void transformPoint(void *, void *, void *);
 extern void fn_8012F57C(f32 *, f32 *, f32 *, f32);
-extern f32 fn_801E9DDC(f32 *, f32, f32);
+extern f32 getGroundHeightAt(f32 *, f32, f32);
 extern f64 mslSqrt(f64);
 extern void Abend_Panic(const char *, ...);
 
@@ -1238,7 +1238,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                         mat33Mul(sCurrentDebugMatrix, globalBase, &(*(f32 *)(localFrame + (0x210 - 0x10))));
                         if ((s32)lbl_8055F4E4 & 1) {
                             var_f2_2 = (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x28)));
-                            temp_f0_15 = lbl_80563D94 + fn_801E9DDC((f32 *)(globalBase + 0x4C), (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))), (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))));
+                            temp_f0_15 = lbl_80563D94 + getGroundHeightAt((f32 *)(globalBase + 0x4C), (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x24))), (*(f32 *)((u8 *)(sCurrentDebugMatrix) + (0x2C))));
                             if (var_f2_2 > temp_f0_15) {
 
                             } else {
@@ -1383,7 +1383,7 @@ void fn_8026DDD8(s32 arg0) {
         if (lbl_8055F4F0 == r23) {
             if (getRegisteredObject(++lbl_8055F4F0) == 0) lbl_8055F4F0 = 0;
         }
-        Abend_Log(lbl_80346A70, lbl_8055F4F0, r23);
+        Abend_Log(lbl_80346A70, lbl_8055F4F0);
     }
     if ((s32)lbl_8055F4E0 != arg0) {
         if (arg0 == 2) {

@@ -3802,7 +3802,7 @@ extern void DrawList_loadMatrix(void *);
 extern void fn_801EA478(s32);
 extern void drawSphereAt(void *, s32, f32);
 extern void invalidateIndex(void *);
-extern f32 fn_801E9DDC(void *, f32, f32);
+extern f32 getGroundHeightAt(void *, f32, f32);
 typedef struct DebugTimelineEntry {
     f32 time; /* +0x0 */
     s32 rank; /* +0x4 */
@@ -3986,7 +3986,7 @@ void fn_801CA67C(void)
                 vecA[0] = copy.field21C;
                 vecA[1] = lbl_80562970;
                 vecA[2] = copy.field220;
-                vecA[1] = fn_801E9DDC(&groundIndex0, vecA[0], vecA[2]);
+                vecA[1] = getGroundHeightAt(&groundIndex0, vecA[0], vecA[2]);
                 drawSphereAt(vecA, 0xff0000ff, lbl_805629BC);
             }
             break;
@@ -3997,7 +3997,7 @@ void fn_801CA67C(void)
                 vecB[0] = copy.field220;
                 vecB[1] = lbl_80562970;
                 vecB[2] = copy.field224;
-                vecB[1] = fn_801E9DDC(&groundIndex1, vecB[0], vecB[2]);
+                vecB[1] = getGroundHeightAt(&groundIndex1, vecB[0], vecB[2]);
                 drawSphereAt(vecB, 0xff00ff00, lbl_805629BC);
             }
             break;

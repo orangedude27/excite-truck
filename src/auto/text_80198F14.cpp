@@ -3143,7 +3143,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
     *(f32 *)((u8 *)shape + 0xC0) = zero;
 }
 
-extern "C" f64 fn_801E9DDC(void*, f32, f32);
+extern "C" f64 getGroundHeightAt(void*, f32, f32);
 extern "C" void fn_801B3B24(void*, Vec*, Vec*);
 extern "C" void applyForceAtPoint(s32, Vec*, s32);
 extern "C" f64 fn_8002EFB4(f32, f64);
@@ -3195,7 +3195,7 @@ extern "C" void fn_8019F780(void *arg0) {
                 w.z += m[11];
                 g.x = w.x;
                 g.z = w.z;
-                g.y = (f32)fn_801E9DDC(body + 0x6c, w.x, w.z);
+                g.y = (f32)getGroundHeightAt(body + 0x6c, w.x, w.z);
                 delta.x = g.x - w.x;
                 delta.y = g.y - w.y;
                 delta.z = g.z - w.z;
