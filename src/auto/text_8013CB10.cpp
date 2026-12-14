@@ -35,7 +35,7 @@ struct SubArray8013D2C4 {
 };
 /* Circular queue of 12-byte records (ZoneMaster::rb, ZoneMaster+0xC0): the
  * read index is `tail`, the write index `head`, and both wrap at `cap`.
- * ringBufPop pops the oldest record, fn_80141F28 looks `n` records ahead. */
+ * ringBufPop pops the oldest record, ringBufPeek looks `n` records ahead. */
 struct RingBuf8013D2C4 {
     void *ptr;
     s32 cap;
@@ -2920,7 +2920,7 @@ extern "C" void fn_80141558(void *params, s32 points, s32 count, s32 color) {
 
 extern "C" u8 *fn_80142D3C(void *, s32);
 extern "C" s32 fn_80142D34(void);
-extern "C" s32 fn_80141F28(RingBuf8013D2C4 *, s32);
+extern "C" s32 ringBufPeek(RingBuf8013D2C4 *, s32);
 extern "C" void fn_80142948(void *);
 extern "C" s32 isTimerRunning(void *);
 extern "C" u8 *fn_801421C0(u8 *);
@@ -3084,7 +3084,7 @@ extern "C" void fn_80141574(char *arg0) {
                             fn_80142B60((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
                             *(f32 *)(e + 0x94) = f31;
-                        u32 rr = (u32)fn_80141F28((RingBuf8013D2C4 *)(self + 0xC0), 0);
+                        u32 rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
                         if (rr != 0) {
                             while (rr != 0) {
                                 if (fn_80141E90((f32 *)rr, f30) != 0) {
@@ -3092,7 +3092,7 @@ extern "C" void fn_80141574(char *arg0) {
                                     *(f32 *)(self + 0x94) = *(f32 *)(self + 0x94) + add;
                                     ringBufPop((RingBuf8013D2C4 *)(self + 0xC0));
                                 }
-                                rr = (u32)fn_80141F28((RingBuf8013D2C4 *)(self + 0xC0), 0);
+                                rr = (u32)ringBufPeek((RingBuf8013D2C4 *)(self + 0xC0), 0);
                             }
                             if (*(f32 *)(self + 0x94) > f31)
                                 fn_80142948(self + 0x8C);
@@ -3329,7 +3329,7 @@ extern "C" s32 fn_80141E90(f32 *baseline, f32 value) {
  * wrapping at `cap`, or 0 once n reaches the number of queued records
  * ((cap + head - tail) % cap).  Unlike ringBufPop it does not step the read
  * index, so a caller can look at the oldest queued record without consuming it. */
-extern "C" s32 fn_80141F28(RingBuf8013D2C4 *rb, s32 n) {
+extern "C" s32 ringBufPeek(RingBuf8013D2C4 *rb, s32 n) {
     s32 tail = rb->tail;
     s32 capacity = rb->cap;
     s32 count = capacity + (rb->head - tail);
