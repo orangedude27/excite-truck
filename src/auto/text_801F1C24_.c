@@ -875,18 +875,23 @@ check:
     }
 }
 
+/* PointFacing's Draw method (vtable lbl_8033A988 slot +0x20): builds a camera-facing
+ * basis, applies it to the render state via applyViewBasisToRenderState, then draws
+ * every draw node in the list rooted at node (model instance id at +4, next at +0xC). */
 void drawPointFacing(void *unused, void *node) {
-    /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
     extern int buildCameraBasis(void *);
     extern int applyViewBasisToRenderState(void *);
     int stack[12];
     void *p = node;
+
     buildCameraBasis(&stack[0]);
     applyViewBasisToRenderState(&stack[0]);
     goto check;
+
 body:
     DrawModelInstance(*(int *)((char *)p + 4));
     p = *(void **)((char *)p + 0xC);
+
 check:
     if (p != 0) {
         goto body;
