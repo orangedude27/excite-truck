@@ -2884,17 +2884,17 @@ extern "C" void *RegisterTextureByName(const char *, s32);
  * through the texture manager (RegisterTextureByName(path, type) opens a ".tex" in the
  * 0x200-entry texture table) and keep the slots it hands back; returns the
  * pair. ZoneMaster owns one at +0x280, fn_80171698's object one at +0xA14. */
-extern "C" void *loadZoneEffectTextures(void *arg0) {
+extern "C" void *loadZoneEffectTextures(void *self) {
     #define LoadTexture RegisterTextureByName
     #define zoneLiteTexName lbl_8032CAA0
     #define zoneGlowTexName lbl_8032CAB0
-    ZoneTextures *textures = (ZoneTextures *)arg0;
+    ZoneTextures *textures = (ZoneTextures *)self;
     textures->liteTex = LoadTexture(zoneLiteTexName, 0);
     textures->glowTex = LoadTexture(zoneGlowTexName, 0);
     #undef LoadTexture
     #undef zoneLiteTexName
     #undef zoneGlowTexName
-    return arg0;
+    return self;
 }
 
 extern "C" void *__dt__Q210JASDrumSet5TPercFv(void *arg0, s32 arg1) {
