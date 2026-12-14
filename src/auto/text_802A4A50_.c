@@ -247,7 +247,7 @@ void fn_802A4C60(void) {
     fn_802A5A38();
 }
 #pragma dont_inline reset
-void applyWeatherFog(void) {
+/* Apply the level's fog parameters (model color, view range, scale range) when the weather state has fog active. */ void applyWeatherFog(void) {
     /* Apply the level's fog parameters when the weather state has fog active. */
     u8 *weather = (u8 *)getWeatherState();
     if (weather[0x18] != 0) {
