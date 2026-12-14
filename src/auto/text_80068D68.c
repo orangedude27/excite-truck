@@ -1239,10 +1239,7 @@ void WPADDbgPrint(const char *fmt, ...) {
 extern char lbl_803131A4[];
 /* WUD's App_MEMalloc (this unit's copy of src/revolution/WUD/WUD.c): log the
    request, then call the WUD control block's alloc hook (_wcb + 0x674) with the
-   size and return the block it produced.  Intended symbol name:
-   wudAppMemAlloc (see App_MEMalloc in WUD.c); the name cannot be applied
-   because this function is duplicated in unconfigured src/auto/text_*.c
-   overlay copies that rename_symbol tries to rebuild. */
+   size and return the block it produced. */
 s32 fn_80068DB8(void *size) {
     DBPrintf_8006CFA8(lbl_803131A4 /* "App_MEMalloc\n" */);
     return (*(s32 (**)(void *))(wudCB + 0x674))(size);
