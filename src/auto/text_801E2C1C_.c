@@ -381,7 +381,7 @@ void fn_801E3440(void *outTranslation) {
 #pragma push
 #pragma small_data off
 /* Compute a node's world-space translation from an identity local transform. */
-void getNodeWorldTranslation(void *outTranslation, void *node) {
+/* Compute the node's world-space translation by transforming with an identity local matrix. */ void getNodeWorldTranslation(void *outTranslation, void *node) {
     f32 identity[12];
     identity[0] = 1.0f;
     identity[1] = 0.0f;
