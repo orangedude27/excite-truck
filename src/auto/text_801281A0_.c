@@ -45,7 +45,7 @@ extern void *memset(void *, int, unsigned long);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-u32 fn_801281A0(s32 allocSource) {
+u32 getAllocSourceName(s32 allocSource) {
     /* Name of the routine a heap block was allocated through, looked up by the
      * source id stored at block header +0x30 (0 "new[]", 1 "MemAlloc",
      * 2 "MemAllocPhys", 3 "new"); "unknown" when the id is out of range.
@@ -151,7 +151,7 @@ void *fn_801288AC(void *, s32, char *, s32);
 /* MemAllocRing: allocate `size` bytes from a debug heap ring, tagged with `label` and the allocation source id. */ extern "C" void MemAllocRing(void *label, void *size, s32 allocSource) {
     /* MemAlloc: allocate `size` bytes out of the debug heap ring, tagged with
      * `label` and the allocation source id (0 "new[]", 1 "MemAlloc",
-     * 2 "MemAllocPhys", 3 "new" -- see fn_801281A0).  Called through the
+     * 2 "MemAllocPhys", 3 "new" -- see getAllocSourceName).  Called through the
      * wrappers below, and with the "unknown" tag by the default-new wrapper.
      *
      * With the heap subsystem switched off nothing is allocated, the call is
@@ -478,7 +478,7 @@ void fn_80128668(s32 object) {
 }
 
 /* Free a block that was allocated through new[]: the allocator source id 0
-   ("new[]" in the fn_801281A0 name table) is passed on to MemFreeRing, which
+   ("new[]" in the getAllocSourceName name table) is passed on to MemFreeRing, which
    frees it and reports any mismatch with the id recorded in the block header.
    The siblings pick the other sources: 1 MemAlloc, 2 MemAllocPhys, 3 new. */
 void freeNewArrayBlock(s32 block) {
@@ -666,7 +666,7 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
 #pragma scheduling on
 #pragma cplusplus off
 #pragma use_lmw_stmw on
-u32 fn_801281A0(s32);
+u32 getAllocSourceName(s32);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
@@ -699,8 +699,8 @@ void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
     if (header[0x24] == 0)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x304, header + 4);
     if (*(s32 *)(header + 0x30) != allocSource) {
-        u32 newname = ((u32 (*)(s32))fn_801281A0)(allocSource);
-        u32 oldname = ((u32 (*)(s32))fn_801281A0)(*(s32 *)(header + 0x30));
+        u32 newname = ((u32 (*)(s32))getAllocSourceName)(allocSource);
+        u32 oldname = ((u32 (*)(s32))getAllocSourceName)(*(s32 *)(header + 0x30));
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x31C, header + 4, oldname, newname);
     }
     header[0x24] = 0;
