@@ -183,8 +183,10 @@ void *allocateUIContextNode(s32 value) {
     return node;
 }
 
-/* Append a newly allocated UI context node to the global UI context list. */
-void pushUIContext(void) {
+/* Push a UI context onto the global UI-context stack: allocate a cnode whose
+ * value is the caller's context pointer (forwarded through r4) and append it
+ * to the {head, tail} list record in uiContextList. */
+void pushUIContext(void *context) {
     s32 *node = (s32 *)((void *(*)(void))allocateUIContextNode)();
     if (((s32 *)uiContextList)[1] == 0) {
         ((s32 *)uiContextList)[0] = (s32)node;
