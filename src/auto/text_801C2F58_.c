@@ -85,7 +85,7 @@ extern void moveTimelineSelectionDown(void);
 extern void confirmTimelineTimeEdit(void);
 extern void applyTimelineTimeOffset(void);
 extern void fn_801C84E0(void);
-extern void fn_801C8500(void);
+extern void setGlobalEventTime(void);
 #include <internal/printf.h>
 #include <revolution/MTX/vec.h>
 extern Vec lbl_80438498;
@@ -2567,7 +2567,7 @@ void fn_801C84E0(void) {
 extern char lbl_8033707C[];
 extern void fn_801C7374(void);
 /* Parse the text-field input as a time value, quantize it, store it as the new event time, show the confirmation text, and close the text field. */
-void fn_801C8500(void) {
+void setGlobalEventTime(void) {
     f32 eventTime = truncateToTwoDecimals((f32)atof(sInputLine));
     sFixedEventTime = eventTime;
     sEventTimeFixed = 1;
@@ -2700,7 +2700,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0xa0)) = items;
   items[0].name = (void *) (&lbl_8055AA7C);
-  items[0].callback = (void *) fn_801C8500;
+  items[0].callback = (void *) setGlobalEventTime;
   items[0].flags = 0x0;
   items[0].id = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xa0)));
