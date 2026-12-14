@@ -23,7 +23,7 @@ extern int getAbs(int);
 extern char lbl_80338238[];
 extern char lbl_80338244[];
 // Allocates and initializes the "carelmgr" object, assigning its vtable when allocation succeeds.
-void fn_801D14EC(void) {
+void createCarelemgrSecond(void) {
     extern void *operatorNew(int, const char *);
     extern void constructAudioListener(void);
     void *object;
