@@ -47,7 +47,7 @@ extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
-extern int sVolMenuHandle, sVolMenuSelection, lbl_8055EEA0;
+extern int sVolMenuHandle, sVolMenuSelection, sVolMenuLayout;
 extern void *sVolMenuCallback, *sVolMenuDrawCallback;
 extern char lbl_8055EE94;
 extern float lbl_8055EE84, lbl_8055EE88, sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
@@ -212,7 +212,7 @@ void fn_8020D178(void) {
     #define s_volMenuHandle sVolMenuHandle
     #define s_volMenuCallback sVolMenuCallback
     #define s_volMenuDrawCallback sVolMenuDrawCallback
-    #define s_volMenuLayout lbl_8055EEA0
+    #define s_volMenuLayout sVolMenuLayout
     #define VOLUME_FULL lbl_8056331C
 
     s_volMenuHandle = (int)allocMixerVolumeHandle(lbl_8033C6B0);
@@ -234,12 +234,12 @@ extern "C" void fn_8020D1C8(void) {
     struct Dummy_8020D1C8_Local {
         virtual void d1(int);
     };
-    Dummy_8020D1C8_Local *panelObject = (Dummy_8020D1C8_Local *)lbl_8055EEA0;
+    Dummy_8020D1C8_Local *panelObject = (Dummy_8020D1C8_Local *)sVolMenuLayout;
     if (panelObject != 0) {
         if (panelObject != 0) {
             panelObject->d1(1);
         }
-        lbl_8055EEA0 = 0;
+        sVolMenuLayout = 0;
     }
     releaseMixerVolumeHandle(&sVolMenuHandle);
     sVolMenuCallback = 0;
@@ -346,12 +346,12 @@ extern "C" void fn_8020D2D4(void)
   setCameraProjection(lbl_8056331C, lbl_80563324, lbl_80563328);
   f21 = lbl_8056332C * ((float) KERNEL_GetTimeMs());
   drawSolidQuad(0x7F000000 & 0xFFu, lbl_80563330, lbl_80563334, lbl_80563338, lbl_8056333C);
-  if (lbl_8055EEA0 != 0)
+  if (sVolMenuLayout != 0)
   {
-    setUiText(lbl_8055EEA0, lbl_8055B630, lbl_8055B638, getLocalizedText(fmt + 0x68));
+    setUiText(sVolMenuLayout, lbl_8055B630, lbl_8055B638, getLocalizedText(fmt + 0x68));
   }
   Names8020D2D4 names = lbl_802F9E58;
-  if (lbl_8055EEA0 != 0)
+  if (sVolMenuLayout != 0)
   {
     f24 = lbl_80563320;
     f25 = lbl_8056331C;
@@ -425,7 +425,7 @@ extern "C" void fn_8020D2D4(void)
           boundedSprintf(bufD0, 0x20, lbl_8055B63C, i);
           isSel = i == sVolMenuSelection;
           {
-            Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(bufD0);
+            Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(bufD0);
             spB0.h = it->h;
             spB0.e = it->e;
             spB0.f = it->f;
@@ -438,7 +438,7 @@ extern "C" void fn_8020D2D4(void)
             computeHighlightPulse(&sp8, &spC, &spB0.color, 1);
           }
           {
-            Item8020D2D4 *it = ((Dummy_8020D2D4 *) (lbl_8055EEA0 & 0xFF))->m3(bufF0);
+            Item8020D2D4 *it = ((Dummy_8020D2D4 *) (sVolMenuLayout & 0xFF))->m3(bufF0);
             if (it != 0)
             {
               sp94.h = it->h;
@@ -449,7 +449,7 @@ extern "C" void fn_8020D2D4(void)
               {
                 sp94.color = ((sp94.color & 0x00FF0000) | (0x7F000000 & (sp94.color >> 1))) | (((((((((((sp94.color & 0xFFFF) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu);
               }
-              hudDrawWidgetArt(lbl_8055EEA0, &sp94, fmt + 0xA0, (((-isSel) | isSel) >> 31) + 2);
+              hudDrawWidgetArt(sVolMenuLayout, &sp94, fmt + 0xA0, (((-isSel) | isSel) >> 31) + 2);
               if (isSel)
               {
                 sp78.h = it->h;
@@ -460,7 +460,7 @@ extern "C" void fn_8020D2D4(void)
                 sp78.e = sp78.e * (f25 + spC);
                 sp78.f = sp78.f * (f25 + spC);
                 sp78.color = ((it->color & 0x00FF0000) | (sp8 << 24)) | (it->color & 0xFFFF);
-                hudDrawWidgetArt(lbl_8055EEA0, &sp78, fmt + 0xA0, 1, sp8);
+                hudDrawWidgetArt(sVolMenuLayout, &sp78, fmt + 0xA0, 1, sp8);
               }
             }
           }
@@ -531,7 +531,7 @@ extern "C" void fn_8020D2D4(void)
             }
             boundedSprintf(buf58, 0x20, fmt - (-0xAC), bufD0);
             {
-              Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(buf58);
+              Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
               if (it != 0)
               {
                 float f;
@@ -550,12 +550,12 @@ extern "C" void fn_8020D2D4(void)
                 }
                 sp38.color = c30;
                 sp38.h.b = sp38.h.b - (f24 + (f * f31));
-                hudDrawWidgetArt(lbl_8055EEA0, &sp38, fmt + 0xBC, 1);
+                hudDrawWidgetArt(sVolMenuLayout, &sp38, fmt + 0xBC, 1);
               }
             }
             boundedSprintf(buf58, 0x20, fmt + 0xCC, bufD0);
             {
-              Item8020D2D4 *it = ((Dummy_8020D2D4 *) lbl_8055EEA0)->m3(buf58);
+              Item8020D2D4 *it = ((Dummy_8020D2D4 *) sVolMenuLayout)->m3(buf58);
               if (it != 0)
               {
                 float f;
@@ -574,7 +574,7 @@ extern "C" void fn_8020D2D4(void)
                 }
                 sp1C.color = c24;
                 sp1C.h.b = sp1C.h.b + (f24 + (f * f31));
-                hudDrawWidgetArt(lbl_8055EEA0, &sp1C, fmt + 0xE0, 1);
+                hudDrawWidgetArt(sVolMenuLayout, &sp1C, fmt + 0xE0, 1);
               }
             }
           }
@@ -587,11 +587,11 @@ extern "C" void fn_8020D2D4(void)
         } while (i < 3);
     }
 
-    ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0xF0);
+    ((Dummy_8020D2D4 *) sVolMenuLayout)->m1(fmt + 0xF0);
     drawEntryText();
     if (sVolMenuSelection == 2)
     {
-      ((Dummy_8020D2D4 *) lbl_8055EEA0)->m1(fmt + 0x100);
+      ((Dummy_8020D2D4 *) sVolMenuLayout)->m1(fmt + 0x100);
       drawEntryText();
     }
   }
