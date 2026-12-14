@@ -504,14 +504,14 @@ s32 fn_80287B94(s32 min, s32 max) {
 #pragma pop
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling invalid_target
-/* Construct a per-car effect-table entry: zero its 0x28-byte record and return it. */
-void *constructCarEffectEntry(void *arg0) {
-    typedef struct { s32 handle; u8 values[0x20]; s32 tail; } EffectEntry;
-    EffectEntry *entry = (EffectEntry *)arg0;
+/* Car-effect-table entry constructor: zero the entry's 0x28-byte record and return it. */
+void *constructCarEffectEntry(void *entryBuf) {
+    typedef struct { s32 handle; u8 values[0x20]; s32 tail; } CarEffectEntry;
+    CarEffectEntry *entry = (CarEffectEntry *)entryBuf;
     entry->handle = 0;
     memset(entry->values, 0, sizeof(entry->values));
     entry->tail = 0;
-    return arg0;
+    return entryBuf;
 }
 /* If the object is non-null, release its owned resource handle at offset 0, clear it, and optionally free the object when arg1 > 0. */
 /* Car-effect-table entry destructor: release the entry's parsed effect-file table (offset 0), clear it, and delete the entry when freeEntry > 0. */ void *destroyCarEffectEntry(void *entry, s32 freeEntry) {
