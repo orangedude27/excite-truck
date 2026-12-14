@@ -1574,7 +1574,7 @@ extern "C" void fn_801914F8(void *wrapper) {
 
 /* Forward virtual f7 to the sub-object at +4, then set the 3-bit field at the
  * top of state[7] (state buffer at +8) to index+1. */
-extern "C" void fn_8019150C(void *wrapper, int index) {
+extern "C" void setReplayCarType(void *wrapper, int index) {
     class VTable {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
