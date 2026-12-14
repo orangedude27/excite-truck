@@ -84,7 +84,7 @@ extern s32 MemStreamPtr_tell(s32);
 extern s32 MemStream_destroy(s32);
 extern s32 MemStreamPtr_destroy(s32);
 extern void fn_801D0BF4(void);
-extern void fn_801B6614(void);
+extern void unregisterWorldEventHandler(void);
 extern void fn_801AE5AC(void);
 extern void shutdownDriverInterfaces(void);
 extern void markWeatherParametersStale(void);
@@ -238,7 +238,7 @@ void shutdownPhysicsModule(void) {
     shutdownPhysicsListeners();
     sPhysicsState = 0;
     fn_801D0BF4();
-    fn_801B6614();
+    unregisterWorldEventHandler();
     fn_801AE5AC();
     shutdownDriverInterfaces();
     MemStreamPtr_destroy(sPhysicsDebugStream);
