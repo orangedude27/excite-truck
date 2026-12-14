@@ -12,7 +12,7 @@ extern int lbl_8055EE70;
  * Initializes the global object at lbl_8055EE68 and sets up associated state:
  * clears/initializes lbl_80489C70[0..4] to {0, 0x7B, 0, 0, 0} and sets
  * lbl_8055EE70 to 0x7F000000. Registered as a static constructor. */
-void fn_8020DE24(void) {
+void initVolumeMenuStatics(void) {
 #define gStateArray lbl_80489C70
 #define gStateValue lbl_8055EE70
     int v;
@@ -33,4 +33,4 @@ void fn_8020DE24(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 #include <types.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED3A0 = fn_8020DE24;
+DECL_SECTION(".ctors") funcptr_t D_802ED3A0 = initVolumeMenuStatics;
