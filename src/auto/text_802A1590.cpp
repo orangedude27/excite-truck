@@ -53,24 +53,21 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
     }
 }
 static inline void MtxMultVecAdd_802A3E58(const f32 *m, const f32 *src, f32 *dst) {
-    f32 x = src[0], y = src[1], z = src[2];
     if (src == dst) {
-        f32 m10 = m[3], m00 = m[0];
-        f32 m11 = m[4], m01 = m[1];
-        f32 m12 = m[5], m02 = m[2];
-        f32 rx = (z * m[6]) + ((x * m00) + (y * m10));
-        f32 ry = (z * m[7]) + ((x * m01) + (y * m11));
-        f32 rz = (z * m[8]) + ((x * m02) + (y * m12));
-        dst[0] = rx;
-        dst[1] = ry;
-        dst[2] = rz;
+        f32 m10 = m[3], m11 = m[4], m12 = m[5];
+        f32 m00 = m[0], m01 = m[1], m02 = m[2];
+        f32 m20 = m[6], m21 = m[7], m22 = m[8];
+        f32 x = src[0], y = src[1], z = src[2];
+        dst[0] = (z * m20) + ((x * m00) + (y * m10));
+        dst[1] = (z * m21) + ((x * m01) + (y * m11));
+        dst[2] = (z * m22) + ((x * m02) + (y * m12));
     } else {
         f32 m10 = m[3], m00 = m[0], m20 = m[6];
-        dst[0] = (z * m20) + ((x * m00) + (y * m10));
+        dst[0] = (src[2] * m20) + ((src[0] * m00) + (src[1] * m10));
         f32 m11 = m[4], m01 = m[1], m21 = m[7];
-        dst[1] = (z * m21) + ((dst[0] * m01) + (y * m11));
+        dst[1] = (src[2] * m21) + ((src[0] * m01) + (src[1] * m11));
         f32 m12 = m[5], m02 = m[2], m22 = m[8];
-        dst[2] = (z * m22) + ((dst[0] * m02) + (dst[1] * m12));
+        dst[2] = (src[2] * m22) + ((src[0] * m02) + (src[1] * m12));
     }
     dst[0] += m[9];
     dst[1] += m[10];
@@ -852,6 +849,8 @@ extern "C" f32 lbl_80564788;
 #pragma push
 #pragma cplusplus off
 void fn_802A2434(void *arg0, void *arg1) {
+    f32 __repair_pin_0;
+    f32 __repair_pin_1;
     struct Vec3 { f32 x, y, z; };
     f32 now;
     s32 count;
@@ -906,21 +905,23 @@ void fn_802A2434(void *arg0, void *arg1) {
         pos = *(struct Vec3 *)arg1;
         pos.y += 0.35f;
 
-        for (i = 0; i < count; i++) {
+        i = 0;
+if (i < count) {
+do {
             v1[0] = vel[0] + mat[0] * spread;
             v1[1] = vel[1] + mat[1] * spread;
             v1[2] = vel[2] + mat[2] * spread;
             v2[0] = vel[0] + mat[0] * (-spread);
             v2[1] = vel[1] + mat[1] * (-spread);
             v2[2] = vel[2] + mat[2] * (-spread);
-            p[0] = pos.x + mat[0] * 0.15f;
-            p[1] = pos.y + mat[1] * 0.15f;
-            p[2] = pos.z + mat[2] * 0.15f;
+            p[0] = pos.x + mat[0] * (__repair_pin_0 = 0.15f);
+            p[1] = pos.y + mat[1] * (__repair_pin_0 = 0.15f);
+            p[2] = pos.z + mat[2] * (__repair_pin_0 = 0.15f);
             ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v1);
 
-            p[0] = pos.x + mat[0] / 2.0f;
-            p[1] = pos.y + mat[1] / 2.0f;
-            p[2] = pos.z + mat[2] / 2.0f;
+            p[0] = pos.x + mat[0] / (__repair_pin_1 = 2.0f);
+            p[1] = pos.y + mat[1] / (__repair_pin_1 = 2.0f);
+            p[2] = pos.z + mat[2] / (__repair_pin_1 = 2.0f);
             ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v1);
 
             p[0] = pos.x + mat[0] * (-0.15f);
@@ -934,7 +935,9 @@ void fn_802A2434(void *arg0, void *arg1) {
             ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v2);
 
             mulMat33_802A2434(mat, mat, rot);
-        }
+i++;
+} while (i < count);
+}
         *(f32 *)((char *)arg0 + (*(s32 *)((char *)arg1 + 0x28) << 4) + 0x1C) = now;
     }
 }
@@ -1629,8 +1632,9 @@ extern "C" void* __dt__14CollisionSpaceFv_802A392C(void* object, s32 shouldDelet
 extern "C" float randFloatBetween(float, float);
 extern "C" void emitEffectEntryJittered(int, float *, float *, float);
 extern "C" float lbl_80564730, lbl_80564740, lbl_80564744, lbl_80564758, lbl_8056475C, lbl_80564760, lbl_80564764, lbl_8056476C, lbl_8056477C, lbl_805647A4, lbl_8056481C, lbl_8056482C;
-#pragma scheduling invalid_target
-extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg2)
+#pragma push
+#pragma scheduling on
+extern "C" void fn_802A3990(const void *arg0, const void *arg1, int arg2)
 {
   f32 v[3];
   f32 w[3];
@@ -1639,60 +1643,52 @@ extern "C" unsigned char fn_802A3990(const void *arg0, const void *arg1, int arg
   f32 k;
   unsigned char *obj = *((unsigned char **) arg1);
   unsigned char *p = obj + (arg2 * 0x3C);
-  f32 temp2;
-  temp2 = *((f32 *) (((char *) arg1) + 8));
-  if (temp2 > lbl_8056476C)
+  if ((*((f32 *) (((char *) arg1) + 8))) > 2500.0f)
   {
     return;
   }
-  if (((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) < lbl_80564758)
-  {
-    return;
-  }
+  if (((*((f32 *) (p + 0x94))) * (*((f32 *) (p + 0x94)))) >= 100.0f)
   {
     f32 sx;
     f32 sz;
-    f32 temp;
-    if ((*((f32 *) (p + 0x70))) > lbl_80564744)
+    if ((*((f32 *) (p + 0x70))) > 0.0f)
     {
-      sx = lbl_80564730;
+      sx = 1.0f;
     }
     else
     {
-      sx = lbl_8056475C;
+      sx = -1.0f;
     }
-    if ((*((f32 *) (p + 0x94))) > lbl_80564744)
+    if ((*((f32 *) (p + 0x94))) > 0.0f)
     {
-      sz = lbl_80564730;
+      sz = 1.0f;
     }
     else
     {
-      sz = lbl_8056475C;
+      sz = -1.0f;
     }
-    f32 z = (*((f32 *) (p + 0x78))) - (lbl_80564760 * sz);
-    f32 y = lbl_80564740 + (*((f32 *) (p + 0x74)));
+    f32 z = (*((f32 *) (p + 0x78))) - (0.4f * sz);
+    f32 y = 0.25f + (*((f32 *) (p + 0x74)));
     f32 x = *((f32 *) (p + 0x70));
     v[0] = x;
     v[1] = y;
     v[2] = z;
-    MtxMultVecLocal(*((unsigned char **) arg1), v, v);
-    v[0] += *((f32 *) (obj + 0x24));
-    v[1] += *((f32 *) (obj + 0x28));
-    v[2] += *((f32 *) (obj + 0x2C));
+    MtxMultVecAdd_802A3E58((const f32 *) (*((unsigned char **) arg1)), v, v);
     obj = *((unsigned char **) arg1);
-    k = lbl_805647A4;
-    s = lbl_80564764 + (lbl_8056481C * (sx * (*((f32 *) (obj + 0x50)))));
+    k = 2.5f;
+    s = 0.2f + (0.05f * (sx * (*((f32 *) (obj + 0x50)))));
     w[0] = (*((f32 *) (obj + 0x34))) + ((*((f32 *) obj)) * s);
     w[1] = (*((f32 *) (obj + 0x38))) + ((*((f32 *) (obj + 4))) * s);
     w[2] = (*((f32 *) (obj + 0x3C))) + ((*((f32 *) (obj + 8))) * s);
-    t = lbl_80564764 + (lbl_8056482C * (*((f32 *) (obj + 0x50))));
+    t = 0.2f + (0.09f * (*((f32 *) (obj + 0x50))));
     k = (k < t) ? (k) : (t);
     w[0] += (*((f32 *) (obj + 0xC))) * k;
     w[1] += (*((f32 *) (obj + 0x10))) * k;
     w[2] += (*((f32 *) (obj + 0x14))) * k;
-    emitEffectEntryJittered(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * randFloatBetween(lbl_80564744, lbl_8056477C));
+    emitEffectEntryJittered(*((int *) (((char *) arg0) + 4)), v, w, (-sx) * randFloatBetween(0.0f, 3.1415927f));
   }
 }
+#pragma pop
 extern "C" s32 createParticleEffect(void*, void*, s32, s32);
 extern "C" void clearEffectArgs(void*);
 extern "C" int lbl_80349A80[];
