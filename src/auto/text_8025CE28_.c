@@ -6,7 +6,7 @@
 extern void fn_8000D838(void *);
 extern int gMenuDtorNode;
 extern int gMenuSavedValues[];
-extern int lbl_8055F3B0;
+extern int gMenuStatusWord;
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -23,7 +23,7 @@ void initMenuState(void) {
     gMenuSavedValues[2] = 0;
     gMenuSavedValues[3] = 0;
     gMenuSavedValues[4] = 0;
-    lbl_8055F3B0 = 0x7F000000;
+    gMenuStatusWord = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
