@@ -418,7 +418,7 @@ void queueTrackEffectSetLoads(void) {
 // Leaves a track: shuts the ground down and releases the three track effect
 // sets whose names loadTrackResources built in the block at gTrackEffectNames.
 /* Leave-a-track cleanup: shutdownGround, then release the track/resource/weather effect sets whose names loadTrackResources built at gTrackEffectNames. */ void releaseTrackEffectResources(void) {
-    /* shutdownGround frees the ground heightmap block lbl_80446F08 and clears the
+    /* shutdownGround frees the ground heightmap block gFlatHeightmap and clears the
      * ground update callback; releaseResourceSet releases one effect set by name and
      * frees its resource once nothing uses it any more. */
     typedef struct TrackEffectNames {

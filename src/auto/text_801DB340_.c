@@ -8,7 +8,7 @@ extern void initGroundData(int);
 
 extern float lbl_80562B70;
 extern float lbl_80562BB8;
-extern int lbl_80446F08[];
+extern int gFlatHeightmap[];
 extern int gGroundDesc;
 extern void (*gGroundCleanupCallback)(int);
 extern char gGroundActive;
@@ -32,7 +32,7 @@ extern void Abend_Panic(const char *, ...);
 /* The ground descriptor block gGroundDesc points at (0x34 bytes).  It comes
  * from the "track.gnd" resource, byte-swapped and rebased by byteswapGroundResource, or
  * is built procedurally by buildProceduralGround (which leaves the tile tables empty,
- * so only the flat heightmap at lbl_80446F08 is used). */
+ * so only the flat heightmap at gFlatHeightmap is used). */
 typedef struct GroundDesc {
     /* 0x00 */ float offsetX;   /* world X added before scaling to grid cells */
     /* 0x04 */ float offsetZ;   /* world Z added before scaling to grid cells */
@@ -156,9 +156,9 @@ int sampleFlatHeightmap(int x, int y, float *outHeight, int *outType, void *unus
     if (outType != 0) {
         *outType = 0;
     }
-    width = lbl_80446F08[0];
-    height = lbl_80446F08[1];
-    data = (float *)lbl_80446F08[2];
+    width = gFlatHeightmap[0];
+    height = gFlatHeightmap[1];
+    data = (float *)gFlatHeightmap[2];
     x &= width - 1;
     y &= height - 1;
     y *= width;
@@ -540,28 +540,28 @@ int buildProceduralGround(void)
   int dx;
   int dz;
   int octave;
-  lbl_80446F08[1] = 256;
-  lbl_80446F08[0] = 256;
+  gFlatHeightmap[1] = 256;
+  gFlatHeightmap[0] = 256;
   object = (float *) operatorNew(0x34, lbl_80339444);
   memset(object, 0, 0x34);
   scale = lbl_80562B80 * lbl_80562B60;
   size = scale * lbl_80562B64;
   object[0] = size;
   object[1] = size;
-  size = ((float) ((0, lbl_80446F08))[0]) / scale;
+  size = ((float) ((0, gFlatHeightmap))[0]) / scale;
   object[3] = size;
   object[2] = size;
   do
   {
-    lbl_80446F08[2] = (int) operatorNewArray((lbl_80446F08[0] * lbl_80446F08[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = lbl_80562B70; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
+    gFlatHeightmap[2] = (int) operatorNewArray((gFlatHeightmap[0] * gFlatHeightmap[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = lbl_80562B70; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
   }
   while (0);
   row2 = 0; offsetRow = 0;
-  while (row < lbl_80446F08[0])
+  while (row < gFlatHeightmap[0])
   { pi = lbl_80562BA4;
     dz = row - 128;
     col2 = 0; col = 0;
-    while (col < lbl_80446F08[1])
+    while (col < gFlatHeightmap[1])
     {
       dx = col - 128;
       val = lbl_80562B84;
@@ -585,7 +585,7 @@ int buildProceduralGround(void)
         radius = (radius > zero) ? (radius) : (zero);
         factor = one + (radius * amplitude);
       }
-      dx = lbl_80446F08[0];
+      dx = gFlatHeightmap[0];
       amp = lbl_80562BA0;
       octave = dx / 2;
       power = falloff * factor;
@@ -600,7 +600,7 @@ int buildProceduralGround(void)
       }
 
       col2 += 2;
-      ((float *) lbl_80446F08[2])[(col * dx) + row] = (double) val;
+      ((float *) gFlatHeightmap[2])[(col * dx) + row] = (double) val;
       col++;
     }
 
@@ -640,7 +640,7 @@ void fn_801DCDA0(void) {
 
 /* Free the ground heightmap block, run the descriptor's cleanup callback, and clear the ground state. */ void shutdownGround(void) {
     /* Shut down the ground: free the heightmap pixel block, run the descriptor's cleanup callback, then clear the ground state. */
-    #define heightmapData   lbl_80446F08[2]
+    #define heightmapData   gFlatHeightmap[2]
     #define cleanupCallback gGroundCleanupCallback
     #define groundDesc      gGroundDesc
     #define groundActive    gGroundActive
@@ -1336,7 +1336,7 @@ extern float lbl_80562B70;
 extern float lbl_80562BB8;
 extern int freeNewArrayBlock(void);
 extern int fn_801D049C(void);
-extern int lbl_80446F08[];
+extern int gFlatHeightmap[];
 extern int gGroundDesc;
 extern void (*gGroundCleanupCallback)(int);
 extern char gGroundActive;
