@@ -5759,7 +5759,7 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" void swapMeshBytes(void*);
 __declspec(section ".data") extern s32 sMeshShapeVtable;
 /* Initialize a SeqHeap object: set its vtable and, when requested, set up the embedded heap at +0x40. */
-extern "C" void* fn_801A3F5C(void* thisPtr, s32 arg1, s32 initEmbeddedHeap) {
+extern "C" void* initInlineMeshShape(void* thisPtr, s32 arg1, s32 initEmbeddedHeap) {
     ((void(*)(void*,s32,s32))initBaseShape)(thisPtr, arg1, initEmbeddedHeap);
     *(void**)thisPtr = &sMeshShapeVtable;
     if (initEmbeddedHeap != 0) {
@@ -6292,7 +6292,7 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
         *(void**)(p + 0x3C) = arg2;
         break;
     case 0x504D5348:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))fn_801A3F5C)(arg2, arg0, arg1);
+        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initInlineMeshShape)(arg2, arg0, arg1);
         *(void**)(p + 0x3C) = arg2;
         break;
     default:
