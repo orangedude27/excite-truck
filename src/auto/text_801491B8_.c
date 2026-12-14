@@ -536,10 +536,10 @@ s32 *fn_80149580(void) {
 /* Format the caller's time value (arriving in f1) as a level-3 time string
  * (hours:minutes:seconds.tenths) into a 0x20-byte buffer, then append it to the
  * text object through the printf-style text logger with a "%s" format. */
-void appendTimeToTextEntry(s32 textObj) {
+/* Format the incoming time as hours:minutes:seconds.tenths and append it to a HUD text entry with a "%s" printf pass. */ void appendTimeToTextEntry(s32 textEntry) {
     u8 timeStr[0x20];
     formatTime(timeStr, 0x20, 3);
-    ((void (*)(s32, s32 *, void *, ...))hudSetEntryTextRaw)(textObj, &sTextFormatArg, timeStr);
+    ((void (*)(s32, s32 *, void *, ...))hudSetEntryTextRaw)(textEntry, &sTextFormatArg, timeStr);
 }
 #pragma pop
 extern s32 gFrameCount;
