@@ -371,7 +371,7 @@ s32 fn_8001F41C(const char* arg) {
 #pragma scheduling off
 /* ACHV archive-block callback: when notified with event 0 or 2, clear the whole
    achievements statistics array (all four per-profile blocks). */
-void fn_8001F490(s32 event) {
+void achievementsBlockCallback(s32 event) {
     if (event == 2)
         goto reset;
     if (event < 2) {
@@ -404,7 +404,7 @@ extern void Abend_Log(const char *, ...);
  * then initializes the achievements session/state. */
 void initAchievements(void) {
 #define ACHV_BLOCK_ID 0x41434856
-    MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, fn_8001F490);
+    MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, achievementsBlockCallback);
     registerIdentCallback(clearAchievementProfileStats);
     clearAchievementsBlocks();
 #undef ACHV_BLOCK_ID
