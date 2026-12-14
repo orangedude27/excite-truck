@@ -98,7 +98,7 @@ struct StatEntry {
     s32 value1;  /* +0x08 */
     f32 score;   /* +0x0C: the ranked value, a time on "excite" contests and a
                   *         score on the others */
-    u32 encoded; /* +0x10: three packed bytes, see packEntryRef and fn_8001D234 */
+    u32 encoded; /* +0x10: three packed bytes, see packEntryRef and splitEntryRefWord */
 };
 
 /* One contest's statistics record: 0xF0 of them per slot from +0x6E04 (stride
@@ -274,14 +274,14 @@ void fn_8001BBB8(void) {
 #undef rankContestScore
 }
 
-extern void fn_8001D234(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag);
+extern void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag);
 /* Decode one ranking entry's packed word into an EntryRef: byte 0 says which
    entry of the game's data table set the record, byte 1 which of that entry's
-   values it is and byte 2 whether the flag byte was set (fn_8001D234 splits
+   values it is and byte 2 whether the flag byte was set (splitEntryRefWord splits
    the three bytes out). */
 void decodeEntryRef(EntryRef *out, s32 encoded) {
     EntryRef value;
-    fn_8001D234(encoded, &value.entryIndex, &value.valueIndex, &value.flag);
+    splitEntryRefWord(encoded, &value.entryIndex, &value.valueIndex, &value.flag);
     *out = value;
 }
 
@@ -1258,7 +1258,7 @@ s32 fn_8001D020(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 ar
 }
 u32 packEntryRef(u32 entryIndex, u32 valueIndex, u32 flag) {
     /* Pack an EntryRef (entry index, value index, flag) into the low three bytes
-       of one word; fn_8001D234 decodes it. */
+       of one word; splitEntryRefWord decodes it. */
     u32 packed = entryIndex | (flag << 16);
     packed |= valueIndex << 8;
     return packed;
@@ -1267,7 +1267,7 @@ u32 packEntryRef(u32 entryIndex, u32 valueIndex, u32 flag) {
 #pragma scheduling invalid_target
 /* Decode a packed ranking word: byte 0 -> entryIndex, byte 1 -> valueIndex,
  * byte 2 non-zero -> flag (stored as a signed byte). */
-void fn_8001D234(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) {
+void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 *flag) {
     u32 word = packed;
     u32 flagByte = (word >> 16) & 0xFF;
     u32 valueByte = (word >> 8) & 0xFF;
