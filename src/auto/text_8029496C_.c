@@ -135,7 +135,7 @@ void fn_80294970(void)
 
 #pragma scheduling invalid_target
 /* Releases the two cached truck effect handles and resets them; iterates truck slots. */
-void fn_80294C68(void) {
+void shutdownTruckEffectTextures(void) {
     int truckIndex;
     releaseTextureRef(lbl_8055C990);
     releaseTextureRef(lbl_8055C994);
