@@ -20,7 +20,7 @@ extern int createModelHandle(int, void *, int);
 extern int fn_801E31D8(int, void *, int);
 extern int mrModelCreateFromPath(void *, int, int);
 extern int findMRBNGroup(void);
-extern void fn_801E3488(float *, int);
+extern void getNodeWorldTranslation(float *, int);
 extern char lbl_8055B3E0, lbl_8055B3E8, lbl_8055B3F0, lbl_8055B3F8, lbl_8055B400;
 extern float lbl_80563050, lbl_80563054;
 extern void fn_801E33E4(float *, int);
@@ -127,9 +127,9 @@ void *fn_801FFB74(int arg0, int arg1, int arg2)
     ((int *) o)[10] = createModelHandle(arg1, &lbl_8055B400, -1);
     ((int *) o)[2] = mrModelCreateFromPath(base + 0x4C, 0, 0);
     ((int *) o)[3] = findMRBNGroup();
-    fn_801E3488(v94, ((int *) o)[8]);
+    getNodeWorldTranslation(v94, ((int *) o)[8]);
     vE[0] = v94[0]; vE[1] = v94[1]; vE[2] = v94[2];
-    fn_801E3488(v7C, ((int *) o)[9]);
+    getNodeWorldTranslation(v7C, ((int *) o)[9]);
   }
   vG[0] = v7C[0]; vG[1] = v7C[1]; vG[2] = v7C[2];
   spC = 0x20;
@@ -231,7 +231,7 @@ extern int createModelHandle(int, void *, int);
 extern int fn_801E31D8(int, void *, int);
 extern int mrModelCreateFromPath(void *, int, int);
 extern int findMRBNGroup(void);
-extern void fn_801E3488(float *, int);
+extern void getNodeWorldTranslation(float *, int);
 extern void *fn_801FFB74(int, int, int);
 extern int Abend_Panic(const char *, ...);
 extern double atan2Thunk(float, float);
@@ -278,13 +278,13 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
     ((int *)o)[3] = findMRBNGroup();
 
     v60 = *(struct Vec3 *)getDrivmodHelper(arg1, (int)(base + 0x84));
-    fn_801E3488((float *)&v54, ((int *)o)[8]);
+    getNodeWorldTranslation((float *)&v54, ((int *)o)[8]);
     v48.x = v54.x / 2.0f + v60.x / 2.0f;
     v48.z = v54.z / 2.0f + v60.z / 2.0f;
     v48.y = v54.y / 2.0f + v60.y / 2.0f - 0.2032f;
 
     v3C = *(struct Vec3 *)getDrivmodHelper(arg1, (int)(base + 0x90));
-    fn_801E3488((float *)&v30, ((int *)o)[9]);
+    getNodeWorldTranslation((float *)&v30, ((int *)o)[9]);
     sp8.Q.x = v30.x / 2.0f + v3C.x / 2.0f;
     sp8.Q.z = v30.z / 2.0f + v3C.z / 2.0f;
     sp8.Q.y = v30.y / 2.0f + v3C.y / 2.0f - 0.2032f;
