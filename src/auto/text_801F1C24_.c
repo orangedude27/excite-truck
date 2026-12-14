@@ -1898,17 +1898,17 @@ void fn_801F447C(void) {
 /* For each node in a linked list starting at head: if the object at node+0x2C passes
  * isObjectFacingAwayFromCamera (camera-facing / dot-product test), call DrawModelInstance on the node's
  * value at +4. Node layout used: +4 value, +0xC next, +0x2C test object. */
-void drawNodesFacingAwayFromCamera(int unused, void *head)
+/* Walks a linked list; draws each node's model instance when the object at node+0x2C faces away from the camera. */ void drawNodesFacingAwayFromCamera(int unused, void *firstNode)
 {
-    int value;
+    int instanceId;
     void *node;
 
-    node = head;
+    node = firstNode;
     goto check;
 loop:
-    value = *(int *)((char *)node + 4);
+    instanceId = *(int *)((char *)node + 4);
     if (isObjectFacingAwayFromCamera((int)((char *)node + 0x2C))) {
-        DrawModelInstance(value);
+        DrawModelInstance(instanceId);
     }
     node = *(void **)((char *)node + 0xC);
 check:
