@@ -78,15 +78,15 @@ extern u32 __AXGetStackHead_80137CFC(s32);
 extern s32 RjoyIsPadConnected(void);
 extern s32 getPlayerEntryCount(void);
 
-s32 deleteSoundObject(s32 object, s32 shouldDelete) {
+/* Deleting-destructor wrapper for a sound object: destroys it (without freeing) and, when deleteFlag > 0, frees the block; returns the object pointer. */ s32 deleteSoundObject(s32 soundObject, s32 deleteFlag) {
     /* Destroys an object and optionally deletes it. */
-    if (object != 0) {
-        destroySoundObject((void*)object, 0);
-        if (shouldDelete > 0) {
-            fn_80128668((void*)object);
+    if (soundObject != 0) {
+        destroySoundObject((void*)soundObject, 0);
+        if (deleteFlag > 0) {
+            fn_80128668((void*)soundObject);
         }
     }
-    return object;
+    return soundObject;
 }
 
 #pragma scheduling invalid_target
