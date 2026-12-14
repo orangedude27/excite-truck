@@ -328,27 +328,28 @@ void fn_800328F0(void *arg0) {
  * pointer in the command list; this AX build uses the same buffer as the AXPB array. */
 void *__AXFXGetLfoSinTable_8003313C(void) { return lbl_80363C60; }
 
-void AXSetPBDefault(void *arg0) {
-    /* Reset an AX voice parameter block to default state. */
-    unsigned char *voiceParam = (unsigned char *)arg0;
+void AXSetPBDefault(void *voice) {
+    /* Reset a voice's AXVPB to the SDK's default state: default sync mask 0x115000A4,
+     * auxData back to the inline auxDataBuffer, and the state/aux fields cleared. */
+    unsigned char *vpb = (unsigned char *)voice;
 
-    *(short *)(voiceParam + 0x148) = 0;
-    *(short *)(voiceParam + 0x17C) = 0;
-    *(int *)(voiceParam + 0x1C) = 0x115000A4;
-    *(int *)(voiceParam + 0x28) = 0;
-    *(int *)(voiceParam + 0x24) = 0;
-    *(int *)(voiceParam + 0x30) = (int)(voiceParam + 0x34);
-    *(short *)(voiceParam + 0x18E) = 0;
-    *(short *)(voiceParam + 0x18C) = 0;
-    *(short *)(voiceParam + 0x18A) = 0;
-    *(short *)(voiceParam + 0x1FC) = 0;
-    *(short *)(voiceParam + 0x204) = 0;
-    *(short *)(voiceParam + 0x20C) = 0;
-    *(short *)(voiceParam + 0x240) = 0;
-    *(short *)(voiceParam + 0x242) = 0;
-    *(short *)(voiceParam + 0x244) = 0;
-    *(short *)(voiceParam + 0x246) = 0;
-    *(short *)(voiceParam + 0x248) = 0;
+    *(short *)(vpb + 0x148) = 0;
+    *(short *)(vpb + 0x17C) = 0;
+    *(int *)(vpb + 0x1C) = 0x115000A4;
+    *(int *)(vpb + 0x28) = 0;
+    *(int *)(vpb + 0x24) = 0;
+    *(int *)(vpb + 0x30) = (int)(vpb + 0x34);
+    *(short *)(vpb + 0x18E) = 0;
+    *(short *)(vpb + 0x18C) = 0;
+    *(short *)(vpb + 0x18A) = 0;
+    *(short *)(vpb + 0x1FC) = 0;
+    *(short *)(vpb + 0x204) = 0;
+    *(short *)(vpb + 0x20C) = 0;
+    *(short *)(vpb + 0x240) = 0;
+    *(short *)(vpb + 0x242) = 0;
+    *(short *)(vpb + 0x244) = 0;
+    *(short *)(vpb + 0x246) = 0;
+    *(short *)(vpb + 0x248) = 0;
 }
 
 extern unsigned char lbl_80368460[];
