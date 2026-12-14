@@ -1427,7 +1427,7 @@ void* fn_80179318(void) {
 
 extern int isReplayModeActive(void);
 #pragma cplusplus on
-extern "C" void fn_801D9A08(void);
+extern "C" void resetMorphGroups(void);
 extern "C" void __AXDSPInitCallback_801B8BE8(void);
 extern "C" void fn_801DEF98(void);
 extern "C" void resetArenaEventState(void);
@@ -1493,7 +1493,7 @@ extern "C" void fn_80179320(void)
   seedRngSlot(3, lbl_8055E420, *((int *) (((char *) (&lbl_8055E420)) + 4)));
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
   setGameFrameCount(0);
-  fn_801D9A08();
+  resetMorphGroups();
   __AXDSPInitCallback_801B8BE8();
   fn_801DEF98();
   resetArenaEventState();
