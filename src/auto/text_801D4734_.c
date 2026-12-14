@@ -1107,18 +1107,19 @@ float getRegisteredSequenceResetTime(void *seq) {
     return lbl_80562B00;
 }
 
-/* Return the byte flag at offset 0x21 for obj if it is registered in actionSequenceList, else 0. */
-unsigned char getSequenceTriggerResets(void *obj) {
+/* Return the "trigger_resets" flag (+0x21) of an action sequence if it is
+ * registered in the global ActionSequence list (actionSequenceList), else 0. */
+unsigned char getSequenceTriggerResets(void *sequence) {
     void **entries;
     int count;
-    if (obj == 0) {
+    if (sequence == 0) {
         return 0;
     }
     entries = (void **)actionSequenceList[0];
     count = actionSequenceList[1];
     while (count > 0) {
-        if (entries[0] == obj) {
-            return *(unsigned char *)((char *)obj + 0x21);
+        if (entries[0] == sequence) {
+            return ((struct ActionSequence *)sequence)->triggerResets;
         }
         entries++;
         count--;
