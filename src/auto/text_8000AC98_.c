@@ -1163,7 +1163,7 @@ int *fn_8000C69C(void) {
 }
 
 /* Advances the global UI/menu state (gGameStateIndex) through states 0 -> 20 -> 19 -> 0. */
-void advanceGameState(void) {
+/* Cycles the global game state index through 0 -> 20 -> 19 -> 0. */ void advanceGameState(void) {
     switch ((int)gGameStateIndex) {
     case 0: gGameStateIndex = 0x14; return;
     case 20: gGameStateIndex = 0x13; return;
