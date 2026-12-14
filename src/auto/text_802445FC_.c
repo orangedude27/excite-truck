@@ -14,15 +14,22 @@ extern int lbl_80498860[];
 #pragma cplusplus on
 extern "C" char lbl_80342DB8[];
 extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
+#define kskLayoutName lbl_80342DB8   /* "loadksk_gc.lyt" */
+#define textElementVtable lbl_80342DC8
+#define gStateWords lbl_80498860
+    /* Show the contest-entry screen: build a type-5 text element (vtable at 0,
+     * contest entry at +0x18, arg2 at +0x1C, 1000 ms duration at +0x24, current
+     * music volume at +0x28), append the five gStateWords, and run the
+     * "loadksk_gc.lyt" descriptor UI flow with it. */
     struct TextObj {
         void *vt;
         int pad[4];
-        int f14;
-        int f18;
-        int f1c;
-        int f20;
-        int f24;
-        float f28;
+        int pad14;
+        int contestEntry;
+        int param;
+        int pad20;
+        int durationMs;
+        float musicVolume;
     };
     struct MenuEntry {
         void *label;
@@ -40,14 +47,14 @@ extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
     };
     struct TextObj text;
     void *tp;
-    text.f18 = getEventContestEntry();
-    text.f14 = 0;
-    text.vt = lbl_80342DC8;
+    text.contestEntry = getEventContestEntry();
+    text.pad14 = 0;
+    text.vt = textElementVtable;
     tp = &text;
-    text.f1c = arg2;
-    text.f20 = 0;
-    text.f24 = 1000;
-    text.f28 = getMusicVolumeSetting();
+    text.param = arg2;
+    text.pad20 = 0;
+    text.durationMs = 1000;
+    text.musicVolume = getMusicVolumeSetting();
 
     struct MenuEntry items[2];
     items[0].type = 5;
@@ -55,10 +62,13 @@ extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
     items[0].value = tp;
     items[0].flags = 0;
     items[0].id = 0;
-    items[1] = *(struct MenuEntry *)lbl_80498860;
+    items[1] = *(struct MenuEntry *)gStateWords;
 
-    struct MenuHeader menu = { lbl_80342DB8, items, 0, 0, 0 };
+    struct MenuHeader menu = { kskLayoutName, items, 0, 0, 0 };
     ((void (*)(void *, int, int, int))runDescriptorUiFlow)(&menu, -999, -999, 1);
+#undef gStateWords
+#undef textElementVtable
+#undef kskLayoutName
 }
 #pragma cplusplus off
 
