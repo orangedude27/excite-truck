@@ -1367,10 +1367,12 @@ void fn_801AC254(void *obj) {
     }
 }
 
-/* Allocates and constructs a 0x244-byte DynamicObstacle instance with its primary and secondary vtables. */
+/* Allocate and construct a DynamicObstacle: run the shared obstacle base
+ * constructor, then install the primary vtable at +0 and the secondary
+ * (trailing) vtable at +0x23C. The allocation is tagged "DynamicObstacle". */
 void *createDynamicObstacle(void) {
-    const char *name = sDynamicObstacleName;
-    void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, name);
+    const char *allocTag = sDynamicObstacleName;
+    void *obj = ((void *(*)(int, const char *))operatorNew)(0x244, allocTag);
     if (obj != 0) {
         constructObstacleBase(obj);
         *(void **)obj = &sDynamicObstacleVtable;
