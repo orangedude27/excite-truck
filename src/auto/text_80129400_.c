@@ -14,7 +14,7 @@ extern u8 lbl_8032A5B0[];
 extern u8 lbl_8055DFD0;
 extern f32 lbl_80561248;
 extern f32 lbl_8056124C;
-extern void fn_80129400(void);
+extern void pollControllerSnapshots(void);
 void RjoyInit(void);
 void addBgCallback(void *, void *);
 void fn_80129458(void);
@@ -25,7 +25,7 @@ void RjoyShutdown(void);
 extern u8 gPadConfig[0x20];
 extern void *gActiveController;
 #pragma scheduling invalid_target
-void fn_80129400(void) {
+void pollControllerSnapshots(void) {
     /* Refresh controller input and copy each controller's state into its 0x80-byte snapshot slot (state stored at +0x1C). */
     u8 *snapshot;
     s32 controllerIndex;
@@ -196,11 +196,11 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
   while (fieldIndex < 0xE);
   ((void (*)(void *)) updateAutoRepeat)((u8 *) state);
 }
-/* Initializes audio/session state, registers fn_80129400, resets the 0x38-byte
+/* Initializes audio/session state, registers pollControllerSnapshots, resets the 0x38-byte
  * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
 /* Initialize controller input: RjoyInit, register the per-frame JoyUpdate bg callback, load default pad state, set the analog-input-enabled flag, and fill the pad field-offset table. */ void initPadSystem(void) {
     RjoyInit();
-    addBgCallback(fn_80129400, lbl_8032A5B0);
+    addBgCallback(pollControllerSnapshots, lbl_8032A5B0);
     fn_80129458();
     lbl_8055DFD0 = 1;
     memset(gPadFieldOffsets, -1, 0x38);
@@ -222,9 +222,9 @@ void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
     return 0;
 }
 
-/* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (fn_80129400), then reset/close the WPAD controllers (RjoyShutdown). */
+/* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (pollControllerSnapshots), then reset/close the WPAD controllers (RjoyShutdown). */
 void fn_80129864(void) {
-    removeBgCallback(fn_80129400);
+    removeBgCallback(pollControllerSnapshots);
     RjoyShutdown();
 }
 
