@@ -210,7 +210,7 @@ void fn_801EA140(void *point) {
 
 #pragma scheduling invalid_target
 /* Copies a 3-word point and passes it with the original pointer to resolveGroundSurface (query id 0). */
-void fn_801EA18C(void *point, s32 arg1, s32 arg2) {
+void queryGroundFromPointNoContext(void *point, s32 arg1, s32 arg2) {
     struct { s32 a, b, c; } pointCopy;
     s32 temp = *(s32 *)point;
     s32 temp1 = *((s32 *)point + 1);

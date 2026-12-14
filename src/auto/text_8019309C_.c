@@ -2456,7 +2456,7 @@ extern "C" void applyRandomSpinToVehicle(void *driver) {
 #pragma cplusplus reset
 extern float lbl_80562140, lbl_80562144, lbl_80562184, lbl_805621A4;
 extern float lbl_805621EC, lbl_80562244, lbl_80562248;
-extern void fn_801EA18C(void *, void *, int, int, void *, float);
+extern void queryGroundFromPointNoContext(void *, void *, int, int, void *, float);
 extern void fn_8018AE2C(void *, float);
 extern void fn_8018AE34(void *, float);
 
@@ -2472,11 +2472,11 @@ typedef struct TruckXf {
 } TruckXf;
 #define TRUCK_XF(vehicle) ((TruckXf *)((char *)(vehicle) + 0x3C))
 
-/* fn_801EA18C is handed the point to drop to the terrain as whole words (the
+/* queryGroundFromPointNoContext is handed the point to drop to the terrain as whole words (the
  * truck's position) and writes the ground point back as floats: x, the terrain
  * height there, z.  Its second argument comes back as the terrain's surface
  * normal, so it is seeded with the world up for the case where the query finds
- * nothing (fn_801EA18C -> resolveGroundSurface -> interpolateGroundCells -> fn_801DB514). */
+ * nothing (queryGroundFromPointNoContext -> resolveGroundSurface -> interpolateGroundCells -> fn_801DB514). */
 typedef union GroundPoint {
     int word[3];
     float f[3];
@@ -2538,7 +2538,7 @@ typedef union GroundPoint {
     ground.word[0] = positionX;
     ground.word[1] = positionY;
     ground.word[2] = *(int *)(truck + 0x68);
-    fn_801EA18C(&ground, normal, 0, ground.word[0], truck, F_ZERO);
+    queryGroundFromPointNoContext(&ground, normal, 0, ground.word[0], truck, F_ZERO);
 
     truck = (char *)CTRL_TRUCK(controller);
     airHeight = F_ZERO;

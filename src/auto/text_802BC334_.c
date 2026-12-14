@@ -137,7 +137,7 @@ float fn_802BC540(void *vec, float scale) {
 #pragma pop
 void PSVECCrossProduct(Vec *, Vec *, Vec *);
 void PSVECNormalize(const Vec *, Vec *);
-void fn_801EA18C(void *, s32, s32);
+void queryGroundFromPointNoContext(void *, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
 void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
@@ -172,7 +172,7 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
   sp14[0] = 0.0f;
   sp14[1] = lbl_80564D18;
   sp14[2] = 0.0f;
-  fn_801EA18C(9 + arg0, (s32) sp14, 0);
+  queryGroundFromPointNoContext(9 + arg0, (s32) sp14, 0);
   arg2[0] = sp14[0];
   arg2[1] = sp14[1];
   arg2[2] = sp14[2];
