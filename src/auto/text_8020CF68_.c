@@ -75,14 +75,6 @@ extern void updateUiAnimationClock(int);
 extern void *allocMixerVolumeHandle(void *);
 extern void *createSaveObject(void *);
 extern void releaseMixerVolumeHandle(void *);
-#pragma cplusplus on
-class Dummy_8020D1C8 {
-public:
-    virtual void d0();
-    virtual void d1();
-    virtual void d2(int);
-};
-#pragma cplusplus off
 
 extern long hasTrackMusicSongs(void); /* trackmusic.c: true when at least one track-music song was found */
 
