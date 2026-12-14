@@ -2386,13 +2386,14 @@ s32 fn_8006A460(s32 arg0) {
     lbl_8055DC30 = 1;
     return 1;
 }
-void fn_8006A7D0(s32 arg0, s32 arg1) {
-    /* Set two s32 fields at +0x674/+0x678 of the global block wudCB
-       with interrupts disabled. */
-    s32 saved = OSDisableInterrupts();
-    *(s32 *)(wudCB + 0x674) = arg0;
-    *(s32 *)(wudCB + 0x678) = arg1;
-    OSRestoreInterrupts(saved);
+/* WUD equivalent of WPADRegisterAllocator: records the allocator and
+   deallocator callbacks used for WUD transfer buffers (wudCB+0x674 and
+   wudCB+0x678), with interrupts disabled so the pair is swapped atomically. */
+void fn_8006A7D0(s32 allocFunc, s32 freeFunc) {
+    s32 oldState = OSDisableInterrupts();
+    *(s32 *)(wudCB + 0x674) = allocFunc;
+    *(s32 *)(wudCB + 0x678) = freeFunc;
+    OSRestoreInterrupts(oldState);
 }
 
 void wudShutdown(void) {
