@@ -912,14 +912,14 @@ loop_test:
 
 #pragma push
 #pragma small_data off
-/* Returns the brush/resource folder path string for a given mode:
- * 2="brush\\", 3="roadbrush\\", 5="excavate\\", 4/default="". */
-s32 getDebugTextureFolder(s32 mode) {
+/* Returns the texture folder path prefix for a debug view mode:
+ * 2="brush\", 3="roadbrush\", 5="excavate\", 4/default="" (used with "%s*.tga"). */
+s32 getDebugTextureFolder(s32 viewMode) {
 #define kBrushPath lbl_8055CE78
 #define kRoadBrushPath lbl_8034A808
 #define kExcavatePath lbl_8034A814
 #define kEmptyPath lbl_8055CE80
-    switch (mode) {
+    switch (viewMode) {
     case 2:
         return (s32)&kBrushPath;
     case 3:
