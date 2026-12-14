@@ -24,7 +24,7 @@ typedef struct { f32 x, y, z; } Vec3_8022FF10;
 typedef struct OverlayQuad {
     QuadMtx mtx;      /* 0x00: transform, composed with the current one on draw */
     s32 texIndex;     /* 0x30: texture table entry (RegisterTextureByName), -1 if unknown */
-    u32 color;        /* 0x34: RGBA color; fn_8022FF90 starts it at white */
+    u32 color;        /* 0x34: RGBA color; initOverlayQuad starts it at white */
     s32 colorIndex;   /* 0x38: palette entry applyGlobalBrightness turns into a color */
     char name[0x40];  /* 0x3C: texture name, compared case-insensitively */
     f32 z;            /* 0x7C: depth the corners are drawn at */
@@ -283,7 +283,7 @@ extern char lbl_8055B98C;
 extern float lbl_805635E8, lbl_805635EC, lbl_805635F0, lbl_805635F4, lbl_805635F8; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
 extern int fn_8012C33C(void *);
 extern int RegisterTextureByName(void *, int);
-void fn_8022FF90(void *);
+void initOverlayQuad(void *);
 #pragma push
 #pragma processor 750
 #pragma scheduling on
@@ -311,7 +311,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
     }
     strcpy((char *)quad + 0x3c, textureName);
     if (strcmp(textureName, gCurrentQuad + 0x3c) != 0) {
-        fn_8022FF90(quad);
+        initOverlayQuad(quad);
         *((unsigned char *)quad + 0x9d) = driftOn;
         width = 0x2d0;
         driftRange = 30.0f;
@@ -576,7 +576,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(arg0, arg0, stepMatrix);
 }
-void fn_8022FF90(void *quad) {
+void initOverlayQuad(void *quad) {
     float zero = lbl_805635FC;
     float one = lbl_8056360C;
     /* Initializes an overlay quad to identity-like defaults (matrix, white/opaque colors, and zeroed scroll state). */
