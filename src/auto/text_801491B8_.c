@@ -276,17 +276,17 @@ extern u8 lbl_8032E190[];
 extern s32 fn_8014EFC0(s32, s32);
 extern void fn_80128668(void *);
 /* Clearing/deleting destructor-style helper: zeros the first three 32-bit fields of the object, frees it via fn_80128668 when deletingFlag > 0, and returns the object. (renames unavailable: destroyStringObject) */
-void *destroyStringObject(void *object, s32 deletingFlag) {
-    if (object != 0) {
-        if (object != 0) {
-            *(s32 *)object = 0;
-            *((s32 *)object + 1) = 0;
-            *((s32 *)object + 2) = 0;
+/* Global-object destructor for the inline-buffer string: zeroes its buf/len/cap header, then operator-deletes it when shouldDelete > 0. */ void *destroyStringObject(void *str, s32 shouldDelete) {
+    if (str != 0) {
+        if (str != 0) {
+            *(s32 *)str = 0;
+            *((s32 *)str + 1) = 0;
+            *((s32 *)str + 2) = 0;
         }
-        if (deletingFlag > 0)
-            fn_80128668(object);
+        if (shouldDelete > 0)
+            fn_80128668(str);
     }
-    return object;
+    return str;
 }
 
 void fn_80149210(int *object) {
