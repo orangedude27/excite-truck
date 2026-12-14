@@ -1098,24 +1098,13 @@ void fn_80293AE8(void *effect) {
 }
 
 extern void updateTerrainChunks(void*);
-/* ChunkSys_ter_calc: the "ter" chunk effect's calc virtual, slot +0x10 of its
- * vtable lbl_80349278.  Advances the terrain-debris chunks one frame, but only
- * when time actually passed: every chunk is moved by the frame time, so with
- * the frame time at zero the update would just rewrite every record in place. */
+/* calc virtual of the "ter" chunk effect: advances the terrain-debris chunks one
+ * frame, but only when time actually passed -- with the frame time at zero the
+ * update would just rewrite every record in place. */
 void calcTerrainChunks(ChunkSys *effect) {
-#define Frame_getFrameTime readFrameTime /* fw::Frame::getFrameTime(): this frame's
-                                        * delta time, clamped by updateFrameData; the
-                                        * getter itself takes no argument */
-#define FRAME_EPSILON s_floatEpsilon     /* 0x34000000, 2^-23: a span at or below
-                                        * this is taken for no time at all */
-#define ChunkSys_ter_update updateTerrainChunks /* integrates every chunk record of the
-                                         * "ter" system (count at +0x4C2C) */
-    float frameTime = Frame_getFrameTime((void *)effect);
+    float frameTime = readFrameTime((void *)effect);
     float absTime = (float)__fabs((double)frameTime);
-    if (!(absTime <= FRAME_EPSILON)) ChunkSys_ter_update((void *)effect);
-#undef Frame_getFrameTime
-#undef FRAME_EPSILON
-#undef ChunkSys_ter_update
+    if (!(absTime <= s_floatEpsilon)) updateTerrainChunks((void *)effect);
 }
 
 /* Ter chunk effect's draw virtual: submit each terrain chunk record as a model instance via MRModel_SetInstanceTransform, picking the model handle by the record's slot byte. */ void drawTerrainChunks(void *effect) {
