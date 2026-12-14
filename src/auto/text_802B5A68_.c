@@ -2178,7 +2178,7 @@ s32 fn_802B8728(void) {
 
 #pragma push
 #pragma scheduling on
-void fn_802B8744(void)
+void initDebugResources(void)
 {
   gDebugHandler = (void **) (createSaveObject(lbl_8034A980) & 0xFFu);
   debugSelectedObjectIndex = 6;
@@ -2188,7 +2188,7 @@ void fn_802B8744(void)
 #pragma pop
 /* Clears the state of this menu/UI system, as run from the startup reset path:
  * hands the camera's update-check callback back to whatever was installed
- * before fn_802B8744() (gPrevCameraValidityCallback holds the one setCameraValidityCallback() returned for
+ * before initDebugResources() (gPrevCameraValidityCallback holds the one setCameraValidityCallback() returned for
  * us), destroys the UI handler object and its thread (gDebugHandler), releases
  * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
  * the named-record list at gDebugRecordList by zeroing its entry count at +4. */
@@ -2233,7 +2233,7 @@ extern void fn_8001123C(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
     // One per-frame update of the "tedash.val" debug viewer: mode input, panel refresh and the mode label.
-#define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
+#define uiFrame     gDebugHandler /* the "tedash.val" UI object initDebugResources() creates */
 #define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define modelFlag   gDrawModelFlag   /* toggle for drawing the model overlay */
 #define modelHandle gDebugModelHandle /* the viewer's model instance, -1 when none */
