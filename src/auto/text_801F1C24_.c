@@ -1599,7 +1599,7 @@ void fn_801F3EA0(void) {
 #pragma push
 #pragma small_data off
 #pragma pop
-void fn_801F3EA4(int arg0, int arg1, void *listA, int entryA, void *listB, int entryB) {
+void enableMaterialEntryFlag(int arg0, int arg1, void *listA, int entryA, void *listB, int entryB) {
     /* Turn on the 0x40 flag of two material-list (mlist) entries.
      * Each list keeps an array of 32-byte entries at +0x24; mlistSetEntryFlag(list, index, 0)
      * sets bit 0x40 of the entry's u16 flags at +0x12.  arg0/arg1 arrive in r3/r4
