@@ -279,10 +279,10 @@ extern void splitEntryRefWord(s32 packed, s32 *entryIndex, s32 *valueIndex, s32 
    entry of the game's data table set the record, byte 1 which of that entry's
    values it is and byte 2 whether the flag byte was set (splitEntryRefWord splits
    the three bytes out). */
-void decodeEntryRef(EntryRef *out, s32 encoded) {
-    EntryRef value;
-    splitEntryRefWord(encoded, &value.entryIndex, &value.valueIndex, &value.flag);
-    *out = value;
+/* Decodes one packed ranking word into an EntryRef via splitEntryRefWord. */ void decodeEntryRef(EntryRef *entry, s32 packed) {
+    EntryRef ref;
+    splitEntryRefWord(packed, &ref.entryIndex, &ref.valueIndex, &ref.flag);
+    *entry = ref;
 }
 
 /* Return the start offset (the s32 at +0x8) of the ARC info record. */
