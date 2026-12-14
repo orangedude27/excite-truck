@@ -47,7 +47,7 @@ extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
 extern void drawEntryText(void);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
-extern int lbl_8055EE74, lbl_8055EE78, lbl_8055EEA0;
+extern int sVolMenuHandle, lbl_8055EE78, lbl_8055EEA0;
 extern void *lbl_8055EE7C, *lbl_8055EE80;
 extern char lbl_8055EE94;
 extern float lbl_8055EE84, lbl_8055EE88, sMusicVolume, sEffectsVolume, lbl_8055EE98, lbl_8055EE9C;
@@ -209,7 +209,7 @@ void fn_8020D0CC(int arg0) {
  * volume handle, set it to full volume, clear menu callbacks, and load the
  * "vollyt.val" layout object. */
 void fn_8020D178(void) {
-    #define s_volMenuHandle lbl_8055EE74
+    #define s_volMenuHandle sVolMenuHandle
     #define s_volMenuCallback lbl_8055EE7C
     #define s_volMenuDrawCallback lbl_8055EE80
     #define s_volMenuLayout lbl_8055EEA0
@@ -241,7 +241,7 @@ extern "C" void fn_8020D1C8(void) {
         }
         lbl_8055EEA0 = 0;
     }
-    releaseMixerVolumeHandle(&lbl_8055EE74);
+    releaseMixerVolumeHandle(&sVolMenuHandle);
     lbl_8055EE7C = 0;
     lbl_8055EE80 = 0;
 }
@@ -259,7 +259,7 @@ extern "C" void fn_8020D1C8(void) {
  */
 /* Opens the options-menu volume panel: snapshots the current music/effects volumes into its editing and saved slots, mutes the game (volume-dash handle to minimum, sound manager paused, voices rebuilt), resets the selection to the first slider and starts the panel transition. */ void openVolumeOptionsPanel(void) {
     /* this panel's state, laid out in .sbss (see fn_8020D178/fn_8020D1C8) */
-#define volMenuHandle     lbl_8055EE74
+#define volMenuHandle     sVolMenuHandle
 #define volMenuSelection  lbl_8055EE78
 #define volMusicSaved     lbl_8055EE84
 #define volEffectsSaved   lbl_8055EE88
@@ -299,7 +299,7 @@ extern "C" void fn_8020D1C8(void) {
 }
 void fn_8020D29C(void) {
     float volume = 1.0f;
-    int id = lbl_8055EE74;
+    int id = sVolMenuHandle;
     lbl_8055EE94 = 0;
     setSoundGroupVolume(id, volume);
     resumeSoundManager();
