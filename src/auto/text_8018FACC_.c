@@ -4,13 +4,13 @@
 extern void fn_8000D838(void *);
 extern unsigned char sBodyPartShutdownRecord;
 extern unsigned char gBodyPartDefs[];
-extern float kHoodHingeAngle, lbl_8056205C, lbl_80562060, lbl_80562064;
+extern float kHoodHingeAngle, kDecklidHingeAngle, lbl_80562060, lbl_80562064;
 void initBodyPartJoints(void) {
     /* Initialize state sBodyPartShutdownRecord and set four angle limits in table gBodyPartDefs
        (offsets 0x0C/0x4C/0x210/0x250: -40deg, +40deg, +70deg, -70deg in radians). */
     fn_8000D838(&sBodyPartShutdownRecord);
     *(float *)(gBodyPartDefs + 0xC) = kHoodHingeAngle;
-    *(float *)(gBodyPartDefs + 0x4C) = lbl_8056205C;
+    *(float *)(gBodyPartDefs + 0x4C) = kDecklidHingeAngle;
     *(float *)(gBodyPartDefs + 0x210) = lbl_80562060;
     *(float *)(gBodyPartDefs + 0x250) = lbl_80562064;
 }
