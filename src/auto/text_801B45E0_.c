@@ -5,7 +5,7 @@
 #pragma small_data off
 __declspec(section ".data") extern int lbl_80335DCC;
 #pragma pop
-extern char lbl_8055E6D0;
+extern char gReplayModeFlag;
 extern int memset(void *, int, unsigned int);
 extern int lbl_8055E6D4;
 extern void freeNewArrayBlock(int);
@@ -576,11 +576,11 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
 #pragma pop
 
 char isReplayMode(void) {
-    /* Returns the replay-state flag byte lbl_8055E6D0 (grouped with the replay
+    /* Returns the replay-state flag byte gReplayModeFlag (grouped with the replay
      * packet queue globals and cleared by the replay reset resetReplayState).
      * Callers test it as a boolean mode flag to gate driving effects and to
      * bypass the track-order remap. */
-    return lbl_8055E6D0;
+    return gReplayModeFlag;
 }
 
 extern int memset(void *, int, unsigned int);
@@ -595,7 +595,7 @@ void resetReplayState(void) {
     *(int *)((char *)&replayCommandBlock + 0x200) = 0;
     *(int *)((char *)&replayCommandBlock + 0x204) = 0;
     lbl_8055E6D8 = 0;
-    lbl_8055E6D0 = 0;
+    gReplayModeFlag = 0;
     lbl_8055E6D4 = 3;
 }
 #pragma push
