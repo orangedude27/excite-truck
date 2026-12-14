@@ -59,7 +59,7 @@ extern void fn_80128668(void *);
 /* Scalar deleting destructor helper: clears the object's three-word header
  * {+0x00,+0x04,+0x08} to zero, and frees the object when deletingFlag > 0.
  * The redundant null check is intentional (matches the original). */
-void *resetAndFreeMaterialObject(void *this_, int deletingFlag) {
+/* Zero the 3-word object header and free the material-pool object (MemFreeRing id 3) when deletingFlag is set. */ void *resetAndFreeMaterialObject(void *this_, int deletingFlag) {
     if (this_ != 0) {
         if (this_ != 0) {
             *(int *)this_ = 0;
