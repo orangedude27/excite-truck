@@ -69,7 +69,7 @@ extern void musicPreRaceSetup(void*);
 extern void fn_802103B8(void*);
 void copyRaceEntryKeys(void* arg0, void* arg1) DECOMP_DONT_INLINE;
 void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
-void fn_8000AAE0(void* arg0) DECOMP_DONT_INLINE;
+void leaveTrack(void* arg0) DECOMP_DONT_INLINE;
 void teardownTrackResources(void* arg0) DECOMP_DONT_INLINE;
 void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
 void releaseCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
@@ -322,7 +322,7 @@ void queueTrackEffectResources(void* arg0) {
     queueTrackEffectSetLoads();
 }
 
-void fn_8000AAE0(void* arg0) {
+void leaveTrack(void* arg0) {
     /* Tail-call thunk: leave the track, releasing the effect sets that queueTrackEffectResources's
      * load pass queued (releaseTrackEffectResources does the work; the object pointer is unused). */
     releaseTrackEffectResources();
@@ -371,7 +371,7 @@ void unloadTrackResources(void *track) {
 
     releaseResourceSet(&sOverlaysResource);
     releaseTrackCarEffectSets(track);
-    fn_8000AAE0(track);
+    leaveTrack(track);
     teardownTrackResources(track);
 
 #undef sOverlaysResource
