@@ -5,10 +5,6 @@ extern void fn_8000D838(void *);
 extern int gChallengeMenuHeader[];
 extern int lbl_8055F360;
 __declspec(section ".sdata") extern int gSavedMenuIndex;
-extern void fn_8000D838(void *);
-extern int lbl_8055F360;
-extern int gChallengeMenuHeader[];
-__declspec(section ".sdata") extern int gSavedMenuIndex;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void initChallengeMenuModule(void) {
