@@ -307,14 +307,14 @@ int addTreeToClass(int tree, int classIndex) {
        [firstTree, lastTree] range, and return its tree handle. */
     int index = treeCount;
     struct TreeClass *table = (struct TreeClass *)treeClassTable;
-    int off = classIndex * 0x60;
+    int classOffset = classIndex * 0x60;
     treeCount = index + 1;
     ((int *)treeList)[index] = tree;
-    if (((struct TreeClass *)((char *)table + off))->firstTree < 0) {
-        ((struct TreeClass *)((char *)table + off))->firstTree = index;
-        ((struct TreeClass *)((char *)table + off))->lastTree = index;
+    if (((struct TreeClass *)((char *)table + classOffset))->firstTree < 0) {
+        ((struct TreeClass *)((char *)table + classOffset))->firstTree = index;
+        ((struct TreeClass *)((char *)table + classOffset))->lastTree = index;
     } else {
-        ((struct TreeClass *)((char *)table + off))->lastTree = index;
+        ((struct TreeClass *)((char *)table + classOffset))->lastTree = index;
     }
     return treeHandleBase + index;
 #undef treeClassTable
