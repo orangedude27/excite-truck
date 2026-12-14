@@ -61,6 +61,12 @@ enum AsyncRequestField {
     ASYNC_REQ_UNUSED = 5   /* 0x14 */
 };
 #define ASYNC_RESOURCE_MAGIC 0x19AFEE2A
+/* Offsets in the pair of intrusive singly-linked node lists a loader/manager keeps:
+ * the active (in-use) list head and the recycled (free) list head. */
+enum NodeListSlot {
+    LIST_IN_USE_HEAD = 0x8,
+    LIST_FREE_HEAD = 0xC
+};
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" s32 sPathPrefix;
 extern "C" char sConcatFormat[];
