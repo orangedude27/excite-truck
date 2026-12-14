@@ -30,7 +30,7 @@ extern void shutdownTerrainTrailHandlers(void);
 extern void shutdownSmokeSystems(void);
 extern void releaseAllModelGroups(void);
 extern void fn_802881D4(void);
-extern void fn_802882A0(void);
+extern void destroyCarSnapshotPool(void);
 extern void fn_802A86A4(void);
 extern void resetPrimaryEmitterPlayback(void);
 extern void updateEffectSubsystems(void);
@@ -276,7 +276,7 @@ void initGameSubsystems(s32 initOptions) {
     shutdownSmokeSystems();
     releaseAllModelGroups();
     fn_802881D4();
-    fn_802882A0();
+    destroyCarSnapshotPool();
 }
 
 // Initializes game subsystems in sequence (counterpart to shutdown in shutdownGameSubsystems),
@@ -343,7 +343,7 @@ extern void shutdownTerrainTrailHandlers(void);
 extern void shutdownSmokeSystems(void);
 extern void releaseAllModelGroups(void);
 extern void fn_802881D4(void);
-extern void fn_802882A0(void);
+extern void destroyCarSnapshotPool(void);
 extern void fn_802A86A4(void);
 extern void resetPrimaryEmitterPlayback(void);
 extern void updateEffectSubsystems(void);
@@ -784,7 +784,7 @@ extern void initCarSnapshotPool(int);
  * are zeroed by memset afterwards and need no per-element initialization. */
 void carSnapshotNoOpConstructor(void) {}
 
-void fn_802882A0(void) {
+void destroyCarSnapshotPool(void) {
     /* Free the object pool at sCarSnapshotPool (storage at pool-0x10) and clear
        its pointer, count, and flag fields. */
     if (*(s32 *)sCarSnapshotPool)
