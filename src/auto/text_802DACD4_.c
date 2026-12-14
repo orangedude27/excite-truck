@@ -70,7 +70,7 @@ void fn_802DACD4(void) {
 #pragma scheduling on
 
 /* Free debug font/text resources initialized by fn_802DACD4, if present. */
-void freeDebugFontResources(void) {
+/* Free the debug font/text resources allocated at init, if present. */ void freeDebugFontResources(void) {
     if (gDebugFontTextBlock != 0) {
         drFreeTexture(gDebugFontTexture);
         gDebugFontTexture = 0;
