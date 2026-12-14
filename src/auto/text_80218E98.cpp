@@ -6128,14 +6128,14 @@ extern "C" void fn_80222468(void *widget, s32 x, s32 y) {
 }
 #pragma scheduling invalid_target
 extern "C" void releaseFontBlock(void*);
-extern "C" s32 lbl_8033F9E0[];
+extern "C" s32 gTextItemVTable[];
 extern "C" s32 loadFontTexture(s32);
 #pragma scheduling invalid_target
 /* Constructs a gText display item: loads the font file named by fontName through
  * the gText loader, remembers the string to draw with it, and installs the text
  * item's vtable (draw drawGTextItem, measure measureTextItemBounds, dtor fn_80222584). */
 extern "C" void *fn_80222530(void *self, const char *fontName, const char *text) {
-    #define GTextItemVTable lbl_8033F9E0 /* this item's vtable */
+    #define GTextItemVTable gTextItemVTable /* this item's vtable */
     #define GTexLoadFont loadFontTexture     /* gText: load a font by archive file name */
     struct GTextItem {
         void *vtable;      /* 0x0 */
@@ -6156,7 +6156,7 @@ extern "C" void *fn_80222530(void *self, const char *fontName, const char *text)
  * resource at offset +4, and deletes the object when shouldDelete > 0. */
 extern "C" void* __dt__14CollisionSpaceFv_80222584(void* self, s32 shouldDelete) {
     if (self != 0) {
-        *(void**)self = &lbl_8033F9E0;
+        *(void**)self = &gTextItemVTable;
         releaseFontBlock(((void**)self)[1]);
         if (shouldDelete > 0) {
             ((s32 (*)(void*))fn_80128668)(self);
