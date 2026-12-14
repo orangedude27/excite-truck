@@ -455,13 +455,12 @@ s32 GetCarSnapshot(s32 objectIndex) {
 }
 #pragma dont_inline reset
 
-#define gCallbackCount gCarCallbackCount /* number of registered per-car callbacks */
 #define gCallbackList  lbl_804B31E0 /* array of registered callback pointers */
 /* Register a per-car callback: append its pointer to the global callback list. */
 void registerCarCallback(s32 callback) {
-    s32 index = gCallbackCount;
+    s32 index = gCarCallbackCount;
     ((s32 *)gCallbackList)[index] = callback;
-    gCallbackCount = index + 1;
+    gCarCallbackCount = index + 1;
 }
 
 extern u8 sCarSnapshotPool[12];
