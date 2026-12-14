@@ -38,7 +38,7 @@ extern s32 gEBGetterTable[];
 extern s32 gEBCachedValues[];
 extern f32 lbl_80562E68;
 extern f32 gRenderScaleFactors[2];
-extern void fn_801EB9A4(s32 *);
+extern void destroyCachedSubsystem(s32 *);
 extern void fn_801EBB7C(void *, s32);
 #pragma dont_inline on
 /* Returns the type-specific field of a scene-graph node: field 7 for a type-0x103
@@ -522,7 +522,7 @@ void destroyCachedSubsystems(void) {
     s32 *entry = sCachedSubsystemTable;
     u32 index;
     for (index = 0; index < 0x18; index++, entry++) {
-        fn_801EB9A4(entry);
+        destroyCachedSubsystem(entry);
     }
 #undef sCachedSubsystemTable
 }
@@ -564,7 +564,7 @@ s32 fn_801EB96C(s32 *cacheSlot, s32 getter) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void fn_801EB9A4(s32 *arg0) {
+extern "C" void destroyCachedSubsystem(s32 *arg0) {
     /* Destroy the cached subsystem object stored in this slot, if any, and clear the slot. */
     class ThreadObject {
     public:
