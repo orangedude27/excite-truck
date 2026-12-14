@@ -166,7 +166,7 @@ extern "C" void *initTrailSmokeEffectGroup(void *, DummyReceiver_802A3314 *);
 extern "C" void *constructTrailGrassHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A3610(void *, DummyReceiver_802A3314 *);
 extern "C" void *fn_802A38D0(void *, DummyReceiver_802A3314 *);
-extern "C" void *fn_802A3D3C(void *, DummyReceiver_802A3314 *);
+extern "C" void *constructMudTrailHandler(void *, DummyReceiver_802A3314 *);
 extern "C" void registerCarCallback(void *);
 extern "C" f32 readFrameTime(void);
 extern "C" int isSplashSystemActive(void);
@@ -431,7 +431,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
     case 6:
         result = operatorNew(0x28, nameStrings + 0x98);
         if (result != 0)
-            return fn_802A3D3C(result, (DummyReceiver_802A3314 *)terrainObj);
+            return constructMudTrailHandler(result, (DummyReceiver_802A3314 *)terrainObj);
         return result;
     default:
         ((void (*)(const char *, ...))Abend_Panic)(nameStrings + 0xA8, trailType);
@@ -1700,7 +1700,7 @@ extern "C" void createWaterTrailEffect(void *effectGroup, s32 textureResource) {
 #pragma scheduling on
 /* Construct a terrain effect object: set its vtable, read its texture resource
  * key, and initialize the effect using that resource. */
-extern "C" void *fn_802A3D3C(void *self, DummyReceiver_802A3314 *receiver) {
+extern "C" void *constructMudTrailHandler(void *self, DummyReceiver_802A3314 *receiver) {
     *(void **)self = lbl_80349AB0;
     s32 textureResource = receiver->v3(&s_textureKey);
     createMudTrailEffect(self, textureResource);
