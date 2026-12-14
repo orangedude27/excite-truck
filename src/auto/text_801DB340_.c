@@ -148,7 +148,9 @@ void fn_801DB340(int userData) { fn_801DB13C(userData - 4); }
 #pragma auto_inline off
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Sample the flat heightmap at grid cell (x, y) with power-of-two wrapping: write the height to *outHeight and 0 to *outType, returning 1. */
+/* Sample the flat heightmap (gFlatHeightmap: width, height, data) at grid cell
+ * (x, y) with power-of-two wrapping: write the height to *outHeight, 0 to *outType
+ * (no surface types in the flat map) and return 1. */
 int sampleFlatHeightmap(int x, int y, float *outHeight, int *outType, void *unused) {
     int width, height;
     float *data;
