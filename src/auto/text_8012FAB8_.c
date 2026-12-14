@@ -917,16 +917,18 @@ void initLocalizedMessage(int *msg, int key) {
     msg[2] = ~cacheGeneration;
 }
 
-// Resolves a handle to its object; stores the resolved value and, on success, records the associated state.
-void resolveLocalizedMessage(int *arg0) {
-    int temp_r3;
-    temp_r3 = fn_801302E0((void *)arg0[0]);
-    arg0[1] = temp_r3;
-    if (temp_r3 == 0) {
-        arg0[1] = arg0[0];
+/* Resolve a lazy message-cache entry (see initLocalizedMessage): look the key up in the
+ * loaded message table; on a hit store the resolved text and stamp the entry with the
+ * current message-table generation, on a miss fall back to the raw key as text. */
+void resolveLocalizedMessage(int *msg) {
+    int resolved;
+    resolved = fn_801302E0((void *)msg[0]);
+    msg[1] = resolved;
+    if (resolved == 0) {
+        msg[1] = msg[0];
         return;
     }
-    arg0[2] = cacheGeneration;
+    msg[2] = cacheGeneration;
 }
 
 __declspec(section ".data") extern int __current_locale;
