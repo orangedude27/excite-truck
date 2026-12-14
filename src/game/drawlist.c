@@ -249,6 +249,7 @@ void fn_802C83CC(void) {
         sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)fn_802C82C0);
     }
 }
+#pragma pop
 extern int fn_80133010(void);
 extern void releaseCallbackSlot(int, void (*)(void));
 extern void fn_802C6080(void);
