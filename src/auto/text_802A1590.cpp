@@ -1432,13 +1432,14 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 textureResource) {
 }
 
 extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void createSandTrailEffect(void*, s32); }
-extern "C" void* constructSandTrailHandler(void* object, DummyReceiver_802A3314* terrainObject) {
-    /* Initializes an object with vtable s_sandTrailHandlerVtable: queries the terrain object's
-     * resource via s_textureKey, sets up its trail-sand effect, and returns the object. */
-    *(void**)object = s_sandTrailHandlerVtable;
-    s32 result = terrainObject->v3(&s_textureKey);
-    createSandTrailEffect(object, result);
-    return object;
+/* Construct a sand-track trail handler: install the sand handler vtable, resolve the
+ * terrain's sand texture resource through the terrain object, build its trail-sand
+ * effect with that resource, and return the handler. */
+extern "C" void* constructSandTrailHandler(void* handler, DummyReceiver_802A3314* terrainObject) {
+    *(void**)handler = s_sandTrailHandlerVtable;
+    s32 textureResource = terrainObject->v3(&s_textureKey);
+    createSandTrailEffect(handler, textureResource);
+    return handler;
 }
 
 extern "C" int s_sandTrailHandlerVtable[];
