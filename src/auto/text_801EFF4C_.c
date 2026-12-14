@@ -590,139 +590,26 @@ extern int operatorNewArray(int, void *);
 extern char lbl_8033A4D4[];
 extern float lbl_80562F2C;
 #pragma scheduling on
-int fn_801F0AA0(void)
-{
-  int *p;
-  int off1;
-  int off2;
-  int count;
-  int i;
-  float value;
-  wheelModTable = fn_8012850C(0x9C0, lbl_8033A4D4);
-  wheelModCount = 0;
-  value = lbl_80562F2C;
-  off1 = 0;
-  for (i = 0; i < 4; i++)
-  {
-    count = i * 2;
-    if (1)
-    {
-      p = (int *) (wheelModTable + off1);
-      *((char *) p) = 0;
-      off2 = off1; off2 += 0x138;
-      p[5] = count + 1;
-      p[4] = count;
-      p[10] = -1;
-      p[12] = -1;
-      p[11] = -1;
-      p[13] = -1;
-      *((float *) (((char *) p) + 0x38)) = value;
-      *((char *) (((char *) p) + 0x3C)) = 0;
-      p[16] = -1;
-      p[18] = -1;
-      p[17] = -1;
-      p[19] = -1;
-      *((float *) (((char *) p) + 0x50)) = value;
-      *((char *) (((char *) p) + 0x54)) = 0;
-      p[22] = -1;
-      p[24] = -1;
-      p[23] = -1;
-      p[25] = -1;
-      *((float *) (((char *) p) + 0x68)) = value;
-      if (1)
-      {
-        *((char *) (((char *) p) + 0x6C)) = 0;
-        p[28] = -1;
-        p[30] = -1;
-        p[29] = -1;
-        p[31] = -1;
-        *((float *) (((char *) p) + 0x80)) = value;
-        *((char *) (((char *) p) + 0x84)) = 0;
-        p[34] = -1;
-        p[36] = -1;
-        p[35] = -1;
-        p[37] = -1;
-        *((float *) (((char *) p) + 0x98)) = value;
-        *((char *) (((char *) p) + 0x9C)) = 0;
-        p[40] = -1;
-        p[42] = -1;
-        p[41] = -1;
-        p[43] = -1;
-        *((float *) (((char *) p) + 0xB0)) = value;
-        *((char *) (((char *) p) + 0xB4)) = 0;
-        p[46] = -1;
-        p[48] = -1;
-        p[47] = -1;
-        p[49] = -1;
-        *((float *) (((char *) p) + 0xC8)) = value;
-        *((char *) (((char *) p) + 0xCC)) = 0;
-        p[52] = -1;
-        p[54] = -1;
-        p[53] = -1;
-        p[55] = -1;
-        *((float *) (((char *) p) + 0xE0)) = value;
-        *((char *) (((char *) p) + 0xE4)) = 0;
-        p[58] = 0;
-        p[75] = 0;
-        *((char *) (p = (int *) (wheelModTable + off2))) = 0;
-        off1 = off2 + 0x138;
-        p[4] = count + 2;
-        p[12] = -1;
-        p[11] = -1;
-        p[13] = -1;
-        p[5] = count + 3;
-        p[10] = -1;
-        *((float *) (((char *) p) + 0x38)) = value;
-        *((char *) (((char *) p) + 0x3C)) = 0;
-        p[16] = -1;
-        p[18] = -1;
-        p[17] = -1;
-        p[19] = (-1) & 0xFFu;
-        *((float *) (((char *) p) + 0x50)) = value;
-        *((char *) (((char *) p) + 0x54)) = 0;
-        p[22] = -1;
-        p[24] = (-1) & 0xFF;
-        p[23] = -1;
-        p[25] = -1;
-        *((float *) (((char *) p) + 0x68)) = value;
-        *((char *) (((char *) p) + 0x6C)) = 0;
-        p[28] = -1;
-        p[30] = (-1) & 0xFFu;
-        p[29] = -1;
-        p[31] = -1;
-        *((float *) (((char *) p) + 0x80)) = value;
-        *((char *) (((char *) p) + 0x84)) = 0;
-        p[34] = -1;
-        p[36] = -1;
-        p[35] = -1;
-        p[37] = -1;
-        *((float *) (((char *) p) + 0x98)) = value;
-        *((char *) (((char *) p) + 0x9C)) = 0;
-        p[40] = -1;
-        p[42] = -1;
-        p[41] = -1;
-        p[43] = -1;
-        *((float *) (((char *) p) + 0xB0)) = value;
-        *((char *) (((char *) p) + 0xB4)) = 0;
-        p[46] = -1;
-        p[48] = (-1) & 0xFF;
-      }
-      p[47] = -1;
-      p[49] = -1;
-      *((float *) (((char *) p) + 0xC8)) = value;
-      *((char *) (((char *) p) + 0xCC)) = 0;
-      p[52] = -1;
-      p[54] = -1;
+int fn_801F0AA0(void) {
+    int i, j, k;
+    wheelModTable = operatorNewArray(8 * sizeof(WheelModRecord), lbl_8033A4D4);
+    wheelModCount = 0;
+    for (i = 0; i < 8; i++) {
+        WheelModRecord *rec = &((WheelModRecord *)wheelModTable)[i];
+        rec->mod.name[0] = '\0';
+        rec->mod.slowRemapGroup = i * 2;
+        rec->mod.fastRemapGroup = i * 2 + 1;
+        for (j = 0; j < WHEELMOD_MAX_LODS; j++) {
+            for (k = 0; k < WHEELMOD_SIDES; k++) {
+                rec->mod.lods[j].slowRemap[k] = -1;
+                rec->mod.lods[j].fastRemap[k] = -1;
+            }
+            rec->mod.lods[j].distSq = -1.0f;
+            rec->mod.lods[j].yesFlag = 0;
+        }
+        rec->mod.lodCount = 0;
+        rec->shadowLods.count = 0;
     }
-    p[53] = -1;
-    p[55] = -1;
-    *((float *) (((char *) p) + 0xE0)) = value;
-    *((char *) (((char *) p) + 0xE4)) = 0;
-    p[58] = 0;
-    p[75] = 0;
-  }
-
-  return (int) p;
 }
 int freeNewArrayBlock(int);
 void MRModel_ReleaseModel(int);
@@ -1312,8 +1199,8 @@ void fn_801F1AB0(void *object) {
     }
 }
 
-/* RealName: fn_801F1AD0 (update object's subobject using its stored handle and current id) */
-void fn_801F1AD0(void *arg0) {
+/* RealName: drawWorldObjectModel (update object's subobject using its stored handle and current id) */
+void drawWorldObjectModel(void *arg0) {
 #define obj arg0
     /* If this object has a handle at offset 0x80, update it against object data at +4 using fn_801EAC3C(). */
     if (*(int *)((char *)obj + 0x80) != 0) {
