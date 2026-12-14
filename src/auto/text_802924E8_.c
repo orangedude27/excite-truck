@@ -663,7 +663,7 @@ void fn_8029311C(void *effect) {
 #pragma pop
 __declspec(section ".data") extern float s_floatEpsilon;
 /* Update this effect when the frame delta time is non-zero (above epsilon). */
-void fn_80293128(void* effect) {
+void calcCarChunkEffect(void* effect) {
 #define Frame_GetDeltaTime readFrameTime
 #define Effect_Update      fn_802936C4
 #define kFloatEpsilon      s_floatEpsilon
