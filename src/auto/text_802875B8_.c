@@ -197,7 +197,7 @@ void fn_8028777C(void) {
 }
 
 /* Initializes this subsystem state by clearing its flag and running setup steps. */
-void fn_80287780(s32 state) {
+void initTransientWorldSystems(s32 state) {
     gCarCallbackCount = 0;
     fn_802AE374();
     fn_8028DF58();
@@ -209,7 +209,7 @@ void fn_80287780(s32 state) {
 }
 
 /* Clears the transient per-world state of the effect, shadow, render and object-list
- * subsystems (counterpart to the setup in fn_80287780); called during teardown. */
+ * subsystems (counterpart to the setup in initTransientWorldSystems); called during teardown. */
 void fn_802877D0(void) {
     fn_802AC49C();
     fn_802978E4();
