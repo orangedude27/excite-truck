@@ -1310,7 +1310,7 @@ extern "C" void createLargeTrailSmokeEffect(void *effectGroup, s32 effectRes) {
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-extern "C" void* constructTrailGrassHandler(void* object, DummyReceiver_802A3314* terrainObject) {
+/* Constructs a trail-grass handler: installs its vtable, looks up the terrain texture resource through the terrain object, and creates the trail-grass particle effect. */ extern "C" void* constructTrailGrassHandler(void* object, DummyReceiver_802A3314* terrainObject) {
     /* Initializes an object with vtable lbl_80349B28: queries the terrain object's
      * resource via s_textureKey, sets up its effect, and returns the object. */
     *(void**)object = lbl_80349B28;
