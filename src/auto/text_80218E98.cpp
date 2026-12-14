@@ -8444,11 +8444,11 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802266B0(void *self, 
     return self;
 }
 
-extern "C" void registerGridCellEntry(void *arg0) {
-    void *result;
-    result = insertSortedPair(*(s32 *)((u8 *)arg0 + 0x2C), *(s32 *)((u8 *)arg0 + 0x260), arg0);
-    *(void **)((u8 *)arg0 + 0x264) = result;
-    addWidgetNotifyData(arg0, 1, result, 4);
+/* Register this grid-menu cell widget in its owner's sorted table under its cell id (+0x260), cache the returned entry at +0x264 and watch it (tag 1, size 4). */ extern "C" void registerGridCellEntry(void *widget) {
+    void *entry;
+    entry = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C), *(s32 *)((u8 *)widget + 0x260), widget);
+    *(void **)((u8 *)widget + 0x264) = entry;
+    addWidgetNotifyData(widget, 1, entry, 4);
 }
 
 extern "C" void fn_80226758(void *self) {
