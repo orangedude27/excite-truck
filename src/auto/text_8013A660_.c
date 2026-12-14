@@ -262,7 +262,7 @@ extern int hasDifficultyElement(unkVtable **, int);
 extern void reportMissingDifficultyElements(unkVtable **, char *, char *);
 extern float getInterpolatedElement(void *, int, int, float);
 extern void getStageTableRow(int *, float *, int);
-extern char lbl_8032C264[];
+extern char sRttSpeedFactorParam[];
 float getStageElementDelta(void *, void *, void *, void *);
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -283,7 +283,7 @@ extern "C" void fn_8013AC2C(int *__restrict arg0) {
     void *entry = getContestSlotEntry(entryId);
     void *owner = getEveRecord(*(int *)((char *)entry + 4));
     Target *target = *(Target **)((char *)owner + 0x80);
-    target->f8(lbl_8032C264, aiDefaultSpeedBase);
+    target->f8(sRttSpeedFactorParam, aiDefaultSpeedBase);
 }
 extern int *getSceneState(void);
 extern int fn_80135108(void);
