@@ -3109,61 +3109,61 @@ extern void fn_801BEB30(int, int *);
 #pragma opt_common_subs on
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void resetCarToDefaultAppearance(void *arg0) {
-    struct Wheel_AF04 {
+extern "C" void resetCarToDefaultAppearance(void *car) {
+    struct Wheel {
         unsigned char pad0[0x3C];
-        float f3C;
+        float radius;
         unsigned char pad1[0x30];
         int flags;
     };
-    struct Vec4_AF04 {
+    struct Vec4 {
         float x, y, z, w;
-        Vec4_AF04() {}
-        Vec4_AF04(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+        Vec4() {}
+        Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     };
-    struct Node_AF04 {
+    struct CarRecord {
         unsigned char pad0[0x70];
-        Vec4_AF04 f70;
+        Vec4 wheelRadii;
         unsigned char pad1[0xB0];
-        Vec4_AF04 f130;
-        Vec4_AF04 f140;
+        Vec4 f130;
+        Vec4 f140;
     };
-    unsigned char *p = (unsigned char *)arg0;
-    void *path;
+    unsigned char *bytes = (unsigned char *)car;
+    void *configPath;
     if (isReplayPlayback() == 0)
-        path = p + 0x1E44;
+        configPath = bytes + 0x1E44;
     else
-        path = p + 0x20F8;
-    fn_8018F2C0(arg0, path);
+        configPath = bytes + 0x20F8;
+    fn_8018F2C0(car, configPath);
     float radii[4];
-    Wheel_AF04 *wheels = (Wheel_AF04 *)(p + 0x23AC);
-    float tx, tw, tz, ty;
+    Wheel *wheels = (Wheel *)(bytes + 0x23AC);
+    float radius0, radius3, radius2, radius1;
     wheels[0].flags &= ~8;
-    tx = wheels[0].f3C;
-    radii[0] = tx;
+    radius0 = wheels[0].radius;
+    radii[0] = radius0;
     wheels[1].flags &= ~8;
-    ty = wheels[1].f3C;
-    radii[1] = ty;
+    radius1 = wheels[1].radius;
+    radii[1] = radius1;
     wheels[2].flags &= ~8;
-    tz = wheels[2].f3C;
-    radii[2] = tz;
+    radius2 = wheels[2].radius;
+    radii[2] = radius2;
     wheels[3].flags &= ~8;
-    tw = wheels[3].f3C;
-    radii[3] = tw;
-    Node_AF04 *node;
-    fn_801BEB30(*(int *)(p + 0x1EC), (int *)&node);
-    node->f70 = Vec4_AF04(radii[0], radii[1], radii[2], radii[3]);
-    node->f130 = Vec4_AF04(0.0f, 0.0f, 0.0f, 0.0f);
-    node->f140 = Vec4_AF04(0.0f, 0.0f, 0.0f, 0.0f);
-    if (*(int *)(p + 0x26B0) >= 0) {
-        *(int *)(p + 0x26B0) = -1;
+    radius3 = wheels[3].radius;
+    radii[3] = radius3;
+    CarRecord *record;
+    fn_801BEB30(*(int *)(bytes + 0x1EC), (int *)&record);
+    record->wheelRadii = Vec4(radii[0], radii[1], radii[2], radii[3]);
+    record->f130 = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    record->f140 = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    if (*(int *)(bytes + 0x26B0) >= 0) {
+        *(int *)(bytes + 0x26B0) = -1;
     }
-    *(int *)(p + 0x1E40) = 0;
+    *(int *)(bytes + 0x1E40) = 0;
     if (*getWeatherState() == 1)
-        resetSceneLights(arg0);
-    *(float *)(p + 0x2650) = 0.0f;
-    *(float *)(p + 0x264C) = 0.0f;
-    *(float *)(p + 0x25C4) = 0.0f;
+        resetSceneLights(car);
+    *(float *)(bytes + 0x2650) = 0.0f;
+    *(float *)(bytes + 0x264C) = 0.0f;
+    *(float *)(bytes + 0x25C4) = 0.0f;
 }
 #pragma cplusplus off
 #pragma pop
