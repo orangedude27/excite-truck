@@ -2850,11 +2850,14 @@ void fn_8008251C(void) {
     btm_discovery_db_init();
 }
 
+/* btu_init (btu_init.c): clear the BTU control block, give the single HCI
+ * command window one outstanding command, and set the default ACL packet size
+ * (BTU_DEFAULT_DATA_SIZE + HCI_DATA_PREAMBLE_SIZE = 0x2A4).  Called once from
+ * bteInitStack before the HCI transport is opened. */
 void fn_80082548(void) {
-    /* Initialize the HCI command buffer/control block (clear, max packet 0x2A4, count 1). */
- memset(&lbl_803C0A50, 0, 0x84);
- *(u16 *)((u8 *)&lbl_803C0A50 + 0x7e)=0x2a4;
- *(u16 *)((u8 *)&lbl_803C0A50 + 0x80)=1;
+ memset(&btu_cb, 0, 0x84);
+ *btu_cb_acl_pkt_size=0x2a4;
+ *btu_cb_cmd_window=1;
 }
 
 BOOLEAN WBT_ExtCreateRecord(void) {
