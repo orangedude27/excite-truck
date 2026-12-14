@@ -1723,7 +1723,7 @@ extern s32 handleGlobalKeyInput(void);
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" s32 dispatchPlayerOverlayHandler(s32 playerIndex, s32 param, s32 context) {
+/* Calls the per-player HUD overlay handler (vtable slot 0x30) for playerIndex, if one is registered; returns 0 when none is set. */ extern "C" s32 dispatchPlayerOverlayHandler(s32 playerIndex, s32 param, s32 context) {
     /* Dispatch a per-player overlay handler (vtable slot 0x30) from the HUD overlay manager, if present. */
     struct OverlayHandler {
         virtual void v0();
