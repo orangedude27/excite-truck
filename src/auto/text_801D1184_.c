@@ -27,7 +27,7 @@ void fn_801D11D4(void) {
 
 #pragma scheduling on
 /* Fill one 0x34-byte entry from gCarTable[carIndex]: scaled 6-float bundle via fn_801819A0 plus the source float at +0x390. */ int fillCarEntry(void *entry, int carIndex) {
-    /* Fill one 0x34-byte entry of lbl_8055E908 from the object pointed to by
+    /* Fill one 0x34-byte entry of carEntryArray from the object pointed to by
      * gCarTable[index]: build the entry's embedded 6-float bundle with
      * fn_801819A0 using a 1.25x-scaled value (lbl_80562A48) and two more floats
      * from the source, then copy the float at source+0x390 into the entry's +0x30. */
@@ -83,14 +83,14 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D130C(long self, long shouldDe
     return self;
 }
 
-extern int lbl_8055E908;
+extern int carEntryArray;
 extern int freeNewArrayBlock(int);
-/* Frees the lbl_8055E908 array buffer (allocated with 0x10-byte header) and clears the pointer. */
+/* Frees the carEntryArray array buffer (allocated with 0x10-byte header) and clears the pointer. */
 void fn_801D1364(void) {
-    if (lbl_8055E908 != 0) {
-        freeNewArrayBlock(lbl_8055E908 - 0x10);
+    if (carEntryArray != 0) {
+        freeNewArrayBlock(carEntryArray - 0x10);
     }
-    lbl_8055E908 = 0;
+    carEntryArray = 0;
 }
 
 /* No-op stub. */
@@ -107,30 +107,30 @@ void fn_801D14BC(void*);
 extern void *operatorNewArray();
 extern void *constructNewArray();
 #pragma inline_depth(0)
-/* Call fn_801D1250 for each 0x34-byte entry in the lbl_8055E908 array
+/* Call fn_801D1250 for each 0x34-byte entry in the carEntryArray array
  * (count activeCarCount). */
 void fn_801D13A0(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < activeCarCount) {
-        fn_801D1250((float *)(lbl_8055E908 + entryOffset), index);
+        fn_801D1250((float *)(carEntryArray + entryOffset), index);
         entryOffset += 0x34;
         index++;
     }
 }
-/* Iterates over the array at lbl_8055E908 (0x34 bytes per element, count activeCarCount)
+/* Iterates over the array at carEntryArray (0x34 bytes per element, count activeCarCount)
  * and calls fn_801D1244 to reset each element's first float. */
 void fn_801D13FC(void) {
     int offset = 0;
     int i = 0;
     while (i < activeCarCount) {
-        ((void (*)(float *, int))fn_801D1244)((float *)(lbl_8055E908 + offset), i);
+        ((void (*)(float *, int))fn_801D1244)((float *)(carEntryArray + offset), i);
         offset += 0x34;
         i++;
     }
 }
 void fn_801D1458(void *arg0, int entryIndex) {
-#define sEntries lbl_8055E908
+#define sEntries carEntryArray
 #define processEntry fn_801D11D4
     /* Process the 0x34-byte entry at entryIndex in the entry array through the
        per-entry trampoline (which tail-calls into fillCarEntry). */
@@ -139,12 +139,12 @@ void fn_801D1458(void *arg0, int entryIndex) {
 #undef sEntries
 }
 
-/* Allocates and initializes the lbl_8055E908 array with activeCarCount entries of 0x34 bytes,
+/* Allocates and initializes the carEntryArray array with activeCarCount entries of 0x34 bytes,
  * using fn_801D14BC to initialize each element. */
 void fn_801D1468(void) {
     int count = activeCarCount;
     int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
-    lbl_8055E908 = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, fn_801D14BC, 0, 0x34, count);
+    carEntryArray = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, fn_801D14BC, 0, 0x34, count);
 }
 
 // Zeroes the eight float fields of one 0x34-byte entry (element-init callback).

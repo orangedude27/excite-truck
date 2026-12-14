@@ -43,7 +43,7 @@ void fn_801D153C(void) {
 }
 
 extern void *memset(void *, int, unsigned long);
-extern unsigned char *lbl_8055E908;
+extern unsigned char *carEntryArray;
 extern float lbl_80562A50, lbl_80562A54, lbl_80562A5C, lbl_80562A60, lbl_80562A64, lbl_80562A68;
 #pragma push
 #pragma processor 750
@@ -52,7 +52,7 @@ void fn_801D1540(Obj801D *p, int idx)
 {
   float new_var2;
   unsigned char *cfg = gCarTable[idx];
-  float *curve = (float *) (lbl_8055E908 + (idx * 0x34));
+  float *curve = (float *) (carEntryArray + (idx * 0x34));
   unsigned char *ratios = cfg + 0x32c;
   float new_var;
   float limit;
