@@ -827,6 +827,8 @@ void SoundArchivePlayer::InvalidateData(const void* start, const void* end) {
 }
 
 void SoundArchivePlayer::InvalidateWaveData(const void* start, const void* end) {
+    /* Drop cached wave-data addresses: any group whose waveDataAddress lies
+       inside [start, end] is set to NULL so it gets re-resolved on next use. */
     if (mGroupTable == NULL) {
         return;
     }
