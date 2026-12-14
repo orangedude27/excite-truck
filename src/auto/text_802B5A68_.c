@@ -1106,7 +1106,7 @@ s32 getDebugViewScale(void) {
 s32 getDebugViewScale(void);
 #pragma push
 #pragma scheduling on
-s16 cellIndexToDebugCoord(s32 base, s32 index, u32 count) {
+/* Maps cell `index` within `count` to a debug-view coordinate: base offset by (index - count/2) scaled by getDebugViewScale(). */ s16 cellIndexToDebugCoord(s32 base, s32 index, u32 count) {
     /* Compute a 16-bit position: offset `base` by (index - count/2) scaled by getDebugViewScale(). */
     return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
 }
