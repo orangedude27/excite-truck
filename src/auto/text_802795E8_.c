@@ -9,7 +9,7 @@ extern s32 gCarStateCount;
 extern void freeNewArrayBlock(s32);
 extern void *operatorNewArray(s32, const char *);
 extern void initCarStateEntries(void);
-extern void fn_802795E8();
+extern void initCarStateEntryFields();
 extern void Abend_Log(const char *, ...);
 extern char lbl_80347818[];
 extern char lbl_80347824[];
@@ -17,13 +17,13 @@ extern void *memset(void *, int, u32);
 
 /* One vehicle's entry in the carstate table (the "cs_block" allocation this file
    keeps in gCarStateTable, gCarStateCount entries): the vehicle number it belongs to
-   and the state block that follows it, which fn_802795E8() initializes. */
+   and the state block that follows it, which initCarStateEntryFields() initializes. */
 typedef struct {
     s32             vehicleId;      /* 0x000: vehicle number */
     unsigned char   state[0x2B4];   /* 0x004: the state block */
 } CarStateEntry;                    /* 0x2B8 */
 #pragma opt_propagation off
-void fn_802795E8(arg0)
+void initCarStateEntryFields(arg0)
 void *arg0;
 {
     extern f32 lbl_805640F0;
@@ -107,7 +107,7 @@ void *arg0;
 }
 #pragma opt_propagation reset
 void initCarStateEntries(void) {
-    /* Call fn_802795E8 for each 0x2B8-byte entry in the array at gCarStateTable
+    /* Call initCarStateEntryFields for each 0x2B8-byte entry in the array at gCarStateTable
      * (count gCarStateCount), passing a pointer 4 bytes into each entry. */
     s32 entryOffset;
     s32 index;
@@ -115,7 +115,7 @@ void initCarStateEntries(void) {
     index = 0;
     goto check;
 loop:
-    fn_802795E8((char *)gCarStateTable + entryOffset + 4);
+    initCarStateEntryFields((char *)gCarStateTable + entryOffset + 4);
     entryOffset += 0x2B8;
     index++;
 check:
@@ -425,8 +425,8 @@ void CarStateCopyIn(unsigned char *entry, unsigned char *buffer) {
     entry[0x2B4] = buffer[0x2B0];
     entry[0x2B5] = buffer[0x2B1];
 }
-/* Tail-call wrapper: forwards its buffer pointer (left in r3) to fn_802795E8,
+/* Tail-call wrapper: forwards its buffer pointer (left in r3) to initCarStateEntryFields,
    which clears and initializes the 0x2B4-byte colour-table blob held at +0x1E44
    of the parent object. */
-void fn_80279CD8(void) { fn_802795E8(); }
+void fn_80279CD8(void) { initCarStateEntryFields(); }
 
