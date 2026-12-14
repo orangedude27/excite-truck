@@ -662,17 +662,13 @@ void fn_8029311C(void *effect) {
 #pragma small_data off
 #pragma pop
 __declspec(section ".data") extern float s_floatEpsilon;
-/* Update this effect when the frame delta time is non-zero (above epsilon). */
-void calcCarChunkEffect(void* effect) {
-#define Frame_GetDeltaTime readFrameTime
-#define Effect_Update      updateCarChunks
-#define kFloatEpsilon      s_floatEpsilon
-    float dt = Frame_GetDeltaTime(effect);
-    float absDt = (float)__fabs((double)dt);
-    if (!(absDt <= kFloatEpsilon)) Effect_Update(effect);
-#undef kFloatEpsilon
-#undef Effect_Update
-#undef Frame_GetDeltaTime
+/* Car chunk effect's calc virtual: advance the effect by this frame's delta time, skipping
+ * frames whose delta is zero (at or below s_floatEpsilon). */
+void calcCarChunkEffect(void *effect) {
+    float frameDelta = readFrameTime(effect);
+    float absDelta = (float)__fabs((double)frameDelta);
+    if (!(absDelta <= s_floatEpsilon))
+        updateCarChunks(effect);
 }
 
 #pragma use_lmw_stmw off
