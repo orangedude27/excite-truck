@@ -5,7 +5,7 @@
 
 extern int gStateDtorRecord3;
 extern unsigned int gStateWords3[];
-extern unsigned int lbl_8055F0E8;
+extern unsigned int gStateFlag3;
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
@@ -22,7 +22,7 @@ void initStaticStateBlock3(void) {
     gStateWords3[2] = 0;
     gStateWords3[3] = 0;
     gStateWords3[4] = 0;
-    lbl_8055F0E8 = 0x7F000000;
+    gStateFlag3 = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
