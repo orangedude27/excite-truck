@@ -360,7 +360,6 @@ extern unsigned int lbl_8055D7E8;
 extern void TRKReadBuffer(void);
 extern void DCFlushRange(void *, unsigned int);
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 void fn_800331A0(void)
 {
@@ -368,7 +367,9 @@ void fn_800331A0(void)
   int j;
   s32 *p;
   s32 ctr;
-  lbl_8055D7E8 = (*((unsigned int *) 0x800000F8)) / 667;
+  unsigned int hw = *((unsigned int *) 0x800000F8);
+  unsigned int hi = (unsigned int)(((unsigned long long)hw * 0x8904FD51u) >> 32);
+  lbl_8055D7E8 = (s32)(((((hw - hi) >> 1u) + hi) >> 9u));
   lbl_8055D7E4 = 0;
   p = (s32 *) lbl_80363C60;
   for (ctr = 0; ctr < 0x200; ctr++)
@@ -393,16 +394,16 @@ void fn_800331A0(void)
   }
   for (i = 0; i < 0x40; i++)
   {
+    unsigned char *vpb = (0, lbl_8036D460 + (i * 0x258));
     unsigned char *buf = (i * 0x120) + lbl_80363C60;
     unsigned char *b2 = lbl_8036C460 + (i * 0x40);
     unsigned char *b3 = lbl_80368460 + (i * 0x100);
-    unsigned char *vpb = (0, lbl_8036D460 + (i * 0x258));
     *((unsigned int *) (vpb + 0x18)) = i;
     *((void **) (vpb + 0x134)) = b2;
     *((short *) (vpb + 0x148)) = 0;
     *((short *) (vpb + 0x17C)) = 0;
-    *((int *) (vpb + 0x28)) = 0;
     *((int *) (vpb + 0x1C)) = 0x115000A4;
+    *((int *) (vpb + 0x28)) = 0;
     *((int *) (vpb + 0x24)) = 0;
     *((int *) (vpb + 0x30)) = (int) (vpb + 0x34);
     *((short *) (vpb + 0x18E)) = 0;
