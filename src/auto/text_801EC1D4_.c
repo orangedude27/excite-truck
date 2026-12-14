@@ -53,13 +53,13 @@ void drawVehicleInteriorView(void *);
 void fn_801ECC70(void *);
 float GetWheelTireRadius(long);
 long fn_80201018(long, void *, long);
-long fn_801ECB60();
+long isVehicleOwnerEffectPending();
 extern unsigned int gPlayerCarRender;
 void drawWheelInstanceIfVisible(void *, long, void *, float);
 void fn_801EFC90(long, long, void *);
 extern float sSavedRenderState[3]; /* saved render state; [2] = draw scale */
 extern unsigned int gPlayerCarRender;
-long fn_801ECB60();
+long isVehicleOwnerEffectPending();
 extern float s_floatEpsilon[];
 /* UI default light colours (packed RGB): muted blue-gray diffuse and warm
  * cream ambient, used as the saved render state for the vehicle effect pass. */
@@ -501,7 +501,7 @@ void *destroyVehicleRenderObject(void *renderObject, int shouldDelete) {
 /* 1 when the vehicle render object's owner data (+0x3C) still has its +0x2D4
  * float above the global threshold s_floatEpsilon (0x34 in .sdata, so any
  * positive value passes). */
-long fn_801ECB60(void *vehicleRender) {
+long isVehicleOwnerEffectPending(void *vehicleRender) {
     return *(float *)(*(char **)((char *)vehicleRender + 0x3C) + 0x2D4) > *(float *)&s_floatEpsilon;
 }
 
@@ -558,7 +558,7 @@ long fn_801ECC8C(unsigned int vehicleRender) {
      * at +0x2D4 above the global threshold s_floatEpsilon - and 0 for the plain
      * ones (key 1). */
     long usesEffect = 0;
-    if (fn_801ECB60((void *)vehicleRender) != 0 || vehicleRender == gPlayerCarRender)
+    if (isVehicleOwnerEffectPending((void *)vehicleRender) != 0 || vehicleRender == gPlayerCarRender)
         usesEffect = 1;
     return usesEffect;
 }
