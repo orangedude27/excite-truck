@@ -1329,18 +1329,18 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     }
 }
 #pragma cplusplus reset
-void UIStyle_releaseAll(void) {
+/* Release every active UI style record (active byte set) in the 0x100-entry gUIStyleRecords table. */ void UIStyle_releaseAll(void) {
     /* Iterate all 0x100 style entries in gUIStyleRecords (0x74 bytes each) and destroy/reset
      * any active one (byte 0 set) via UIStyle_release. */
-    unsigned char *p = (unsigned char *)gUIStyleRecords;
-    int i = 0;
+    unsigned char *entry = (unsigned char *)gUIStyleRecords;
+    int index = 0;
     do {
-        if (*p != 0) {
-            UIStyle_release(i);
+        if (*entry != 0) {
+            UIStyle_release(index);
         }
-        i++;
-        p += 0x74;
-    } while (i < 0x100);
+        index++;
+        entry += 0x74;
+    } while (index < 0x100);
 }
 
 /* Return a pointer to the 0x74-byte UI text style record at the given index in gUIStyleRecords. */
