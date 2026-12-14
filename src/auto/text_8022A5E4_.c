@@ -82,7 +82,7 @@ extern char *strstr(const char *, const char *);
 extern void UIStyle_releaseAll(void);
 extern int fontGlyphHeight(int);
 extern void UIStyle_release(int);
-extern unsigned char lbl_80497D68[];
+extern unsigned char gUIStyleDefaultRecord[];
 extern void fn_801E4A2C(void *);
 extern void releaseFontBlock(void *);
 extern void releaseStamp(void *);
@@ -112,7 +112,7 @@ extern void getTextWidth(void *, char *, float);
 extern int getAbs(int);
 void fn_8022A5E4(void) {
 #pragma scheduling invalid_target
-    extern unsigned char lbl_80497D68[];
+    extern unsigned char gUIStyleDefaultRecord[];
     extern void *memset(void *, int, unsigned int);
     extern void loadTextStyleOverrides(void);
     struct Record74 *out;
@@ -124,28 +124,28 @@ void fn_8022A5E4(void) {
     float v60, v5C, v34;
     int i;
 
-    memset(lbl_80497D68, 0, 0x74);
-    b0 = lbl_80497D68[0];
-    sC = *(int *)(lbl_80497D68 + 0xC); s10 = *(int *)(lbl_80497D68 + 0x10);
-    s14 = *(int *)(lbl_80497D68 + 0x14); s18 = *(int *)(lbl_80497D68 + 0x18);
-    s1C = *(int *)(lbl_80497D68 + 0x1C); s20 = *(int *)(lbl_80497D68 + 0x20);
-    s24 = *(int *)(lbl_80497D68 + 0x24); s28 = *(int *)(lbl_80497D68 + 0x28);
-    s2C = *(int *)(lbl_80497D68 + 0x2C); s30 = *(int *)(lbl_80497D68 + 0x30);
-    *(int *)(lbl_80497D68 + 0x38) = 9;
-    vC = *(int *)(lbl_80497D68 + 0xC); v10 = *(int *)(lbl_80497D68 + 0x10);
-    v14 = *(int *)(lbl_80497D68 + 0x14); v18 = *(int *)(lbl_80497D68 + 0x18);
-    v1C = *(int *)(lbl_80497D68 + 0x1C); v20 = *(int *)(lbl_80497D68 + 0x20);
-    v24 = *(int *)(lbl_80497D68 + 0x24); v28 = *(int *)(lbl_80497D68 + 0x28);
-    v2C = *(int *)(lbl_80497D68 + 0x2C); v30 = *(int *)(lbl_80497D68 + 0x30);
-    v4 = *(int *)(lbl_80497D68 + 4); v8 = *(int *)(lbl_80497D68 + 8);
-    v3C = *(int *)(lbl_80497D68 + 0x3C); v40 = *(int *)(lbl_80497D68 + 0x40);
-    v44 = *(int *)(lbl_80497D68 + 0x44); v48 = *(int *)(lbl_80497D68 + 0x48);
-    v4C = *(int *)(lbl_80497D68 + 0x4C); v50 = *(int *)(lbl_80497D68 + 0x50);
-    v54 = *(int *)(lbl_80497D68 + 0x54); v58 = *(int *)(lbl_80497D68 + 0x58);
-    v64 = *(int *)(lbl_80497D68 + 0x64); v68 = *(int *)(lbl_80497D68 + 0x68);
-    v6C = *(int *)(lbl_80497D68 + 0x6C); v70 = *(int *)(lbl_80497D68 + 0x70);
-    v34 = *(float *)(lbl_80497D68 + 0x34); v5C = *(float *)(lbl_80497D68 + 0x5C);
-    v60 = *(float *)(lbl_80497D68 + 0x60);
+    memset(gUIStyleDefaultRecord, 0, 0x74);
+    b0 = gUIStyleDefaultRecord[0];
+    sC = *(int *)(gUIStyleDefaultRecord + 0xC); s10 = *(int *)(gUIStyleDefaultRecord + 0x10);
+    s14 = *(int *)(gUIStyleDefaultRecord + 0x14); s18 = *(int *)(gUIStyleDefaultRecord + 0x18);
+    s1C = *(int *)(gUIStyleDefaultRecord + 0x1C); s20 = *(int *)(gUIStyleDefaultRecord + 0x20);
+    s24 = *(int *)(gUIStyleDefaultRecord + 0x24); s28 = *(int *)(gUIStyleDefaultRecord + 0x28);
+    s2C = *(int *)(gUIStyleDefaultRecord + 0x2C); s30 = *(int *)(gUIStyleDefaultRecord + 0x30);
+    *(int *)(gUIStyleDefaultRecord + 0x38) = 9;
+    vC = *(int *)(gUIStyleDefaultRecord + 0xC); v10 = *(int *)(gUIStyleDefaultRecord + 0x10);
+    v14 = *(int *)(gUIStyleDefaultRecord + 0x14); v18 = *(int *)(gUIStyleDefaultRecord + 0x18);
+    v1C = *(int *)(gUIStyleDefaultRecord + 0x1C); v20 = *(int *)(gUIStyleDefaultRecord + 0x20);
+    v24 = *(int *)(gUIStyleDefaultRecord + 0x24); v28 = *(int *)(gUIStyleDefaultRecord + 0x28);
+    v2C = *(int *)(gUIStyleDefaultRecord + 0x2C); v30 = *(int *)(gUIStyleDefaultRecord + 0x30);
+    v4 = *(int *)(gUIStyleDefaultRecord + 4); v8 = *(int *)(gUIStyleDefaultRecord + 8);
+    v3C = *(int *)(gUIStyleDefaultRecord + 0x3C); v40 = *(int *)(gUIStyleDefaultRecord + 0x40);
+    v44 = *(int *)(gUIStyleDefaultRecord + 0x44); v48 = *(int *)(gUIStyleDefaultRecord + 0x48);
+    v4C = *(int *)(gUIStyleDefaultRecord + 0x4C); v50 = *(int *)(gUIStyleDefaultRecord + 0x50);
+    v54 = *(int *)(gUIStyleDefaultRecord + 0x54); v58 = *(int *)(gUIStyleDefaultRecord + 0x58);
+    v64 = *(int *)(gUIStyleDefaultRecord + 0x64); v68 = *(int *)(gUIStyleDefaultRecord + 0x68);
+    v6C = *(int *)(gUIStyleDefaultRecord + 0x6C); v70 = *(int *)(gUIStyleDefaultRecord + 0x70);
+    v34 = *(float *)(gUIStyleDefaultRecord + 0x34); v5C = *(float *)(gUIStyleDefaultRecord + 0x5C);
+    v60 = *(float *)(gUIStyleDefaultRecord + 0x60);
     out = (struct Record74 *)gUIStyleRecords;
     for (i = 0; i < 0x80; i++) {
         out[0].b0 = b0;
@@ -249,7 +249,7 @@ void fn_8022A858(int styleIndex) {
 }
 #pragma scheduling invalid_target
 void UIStyle_release(int arg0) {
-    extern unsigned char lbl_80497D68[];
+    extern unsigned char gUIStyleDefaultRecord[];
     extern void fn_801E4A2C(void *);
     extern void releaseFontBlock(void *);
     extern void releaseStamp(void *);
@@ -271,8 +271,8 @@ void UIStyle_release(int arg0) {
     if (*(void **)(entry + 0x6c) != 0) releaseArtSet(*(void **)(entry + 0x6c));
     if (*(void **)(entry + 0x70) != 0) releaseArtSet(*(void **)(entry + 0x70));
 
-    entry[0] = *(unsigned char *)lbl_80497D68;
-    source = (const unsigned int *)lbl_80497D68;
+    entry[0] = *(unsigned char *)gUIStyleDefaultRecord;
+    source = (const unsigned int *)gUIStyleDefaultRecord;
     destination = (unsigned int *)((unsigned char *)gUIStyleRecords + arg0 * 0x74);
     a = source[1];
     b = source[2];
