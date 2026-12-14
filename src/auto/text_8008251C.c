@@ -2943,22 +2943,6 @@ typedef struct {
 } GapTraceStrings;
 extern void gap_connect_cfm(), gap_config_ind(u16, void *), gap_config_cfm(u32, u16 *), gap_disconnect_ind(u16, BOOLEAN), gap_data_ind(u16, void *), gap_congestion_ind(u16, u16);
 void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
-/* The L2CAP registration block of the GAP control block (+0x84): gap_int.h's
-   tGAP_CB.reg_info, a tL2CAP_APPL_INFO.  GAP leaves the optional callbacks
-   (connect-pending, disconnect-confirm, QoS violation) NULL. */
-typedef struct {
-    void *pL2CA_ConnectInd_Cb;       /* +0x00 */
-    void *pL2CA_ConnectCfm_Cb;       /* +0x04 */
-    void *pL2CA_ConnectPnd_Cb;       /* +0x08 */
-    void *pL2CA_ConfigInd_Cb;        /* +0x0C */
-    void *pL2CA_ConfigCfm_Cb;        /* +0x10 */
-    void *pL2CA_DisconnectInd_Cb;    /* +0x14 */
-    void *pL2CA_DisconnectCfm_Cb;    /* +0x18 */
-    void *pL2CA_QoSViolationInd_Cb;  /* +0x1C */
-    void *pL2CA_DataInd_Cb;          /* +0x20 */
-    void *pL2CA_CongestionStatus_Cb; /* +0x24 */
-} tGAP_REG_INFO;                     /* 0x28, ending at +0xAC where the connections start */
-#define gap_cb_reg_info(cb) (*(tGAP_REG_INFO *)((u8 *)(cb) + 0x84))
 /* BTE gap_conn_init (gap_conn.c): install GAP's L2CAP registration callbacks in
  * the GAP control block gap_cb, +0x84..+0xA8 (connect ind/cfm, config ind/cfm,
  * disconnect ind, data ind, congestion); the three unused slots are cleared. */
