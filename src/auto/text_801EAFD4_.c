@@ -762,14 +762,14 @@ void fn_801EBD18(s32 playerIndex) {
 
 /* When no active context exists and there is exactly one player, reset state
  * and apply the default player's stored value to the current slot object. */
-void stepEBWithoutScene(void) {
-    f32 value;
+/* Step the EB effect when no scene context is active: rebuild state and, for a single player, apply the player's stored water-reflection value. */ void stepEBWithoutScene(void) {
+    f32 reflectionValue;
     if (gEBSceneContext == 0) {
         fn_802B0144();
         if (GetRacerCount() == 1) {
-            value = fn_801E8738(-1);
+            reflectionValue = fn_801E8738(-1);
             fn_801E8718(-1);
-            renderWaterReflection(value);
+            renderWaterReflection(reflectionValue);
         }
     }
 }
