@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern void *sTuneDashStaticObject;
 extern int sTuneDashControlBlock[];
 extern int sTuneDashDefaultValue;
-#pragma scheduling invalid_target
+#pragma scheduling 603
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Static constructor of the tune-dash (tunable parameter screen) module: registers
