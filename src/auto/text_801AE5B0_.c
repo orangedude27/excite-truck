@@ -7,7 +7,7 @@ extern int sCtorStateBlock[];
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_801AE5B0(void) {
+void initStaticModuleState2(void) {
     /* Initialize a small global state block and its associated flag word. */
 #define stateWord  sCtorStateWord
 #define stateBlock sCtorStateBlock
@@ -27,5 +27,5 @@ void fn_801AE5B0(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801AE5B0_0)(void) = fn_801AE5B0;
+__declspec(section ".ctors") void (* const _ctor_fn_801AE5B0_0)(void) = initStaticModuleState2;
 #pragma force_active reset
