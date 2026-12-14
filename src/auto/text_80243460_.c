@@ -44,7 +44,7 @@ typedef struct MenuListObject {
     /* 0x30 */ s32 entryIndex; /* entry of that group the cursor is on */
     /* 0x34 */ s32 field_34;
 } MenuListObject;
-extern char lbl_80342CEC[];
+extern char sMenuListVTable[];
 s32 getMenuTableEntryCount(s32);
 extern s32 MenuList_GetTextLength(void *);
 extern void screenToCentered(float *, float *, int, int);
@@ -253,10 +253,10 @@ done:
 
 #pragma scheduling invalid_target
 /* MenuList_Init: initialize a menu-list object: install the vtable
- * (lbl_80342CEC), store the text buffer and its capacity (clamped to 0xB),
+ * (sMenuListVTable), store the text buffer and its capacity (clamped to 0xB),
  * clear the cursor fields, and enable the two-label toggle (toggle=1, edited=0). */
 void initMenuList(MenuListObject *menuList, char *text, s32 textLimit) {
-#define kVTable_80342CEC lbl_80342CEC
+#define kVTable_80342CEC sMenuListVTable
     s32 value = 0xB;
     volatile s32 *field = &menuList->textLimit;
     menuList->text = text;
@@ -329,7 +329,7 @@ void fn_80243A38(void *arg0) {
 extern s32 releaseFontBlock(char *);
 extern s32 releaseImageArt(char *);
 /* MenuList_ReleaseResources: the menu list widget's release method (vtable
- * lbl_80342CEC slot +0x10, the counterpart of the load in fn_80243A38).
+ * sMenuListVTable slot +0x10, the counterpart of the load in fn_80243A38).
  * Drops the '_' marker left on the text the player typed and gives back the
  * image handle and the gText font block the widget loaded, clearing both. */
 void menuListReleaseResources(void *arg0) {
@@ -345,7 +345,7 @@ extern s32 fn_80128668(void);
 extern void fn_80221E7C(void);
 extern s32 releaseFontBlock(char*);
 extern s32 releaseImageArt(char*);
-extern char lbl_80342CEC[];
+extern char sMenuListVTable[];
 s32 fn_80243BD8(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
