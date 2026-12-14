@@ -42,14 +42,14 @@ extern "C" void createMudTrailEffect(void *arg0, s32 arg1);
 static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *dst) {
     f32 x = src[0], y = src[1], z = src[2];
     if (src == dst) {
-        f32 rx = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
-        f32 ry = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + x * *(f32 *)(m + 4));
-        f32 rz = z * *(f32 *)(m + 0x20) + (y * *(f32 *)(m + 0x14) + x * *(f32 *)(m + 8));
+        f32 rx = z * *(f32 *)(m + 0x18) + (x * *(f32 *)m + y * *(f32 *)(m + 0xC));
+        f32 ry = z * *(f32 *)(m + 0x1C) + (x * *(f32 *)(m + 4) + y * *(f32 *)(m + 0x10));
+        f32 rz = z * *(f32 *)(m + 0x20) + (x * *(f32 *)(m + 8) + y * *(f32 *)(m + 0x14));
         dst[0] = rx; dst[1] = ry; dst[2] = rz;
     } else {
-        dst[0] = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
-        dst[1] = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + dst[0] * *(f32 *)(m + 4));
-        dst[2] = z * *(f32 *)(m + 0x20) + (dst[1] * *(f32 *)(m + 0x14) + dst[0] * *(f32 *)(m + 8));
+        dst[0] = z * *(f32 *)(m + 0x18) + (x * *(f32 *)m + y * *(f32 *)(m + 0xC));
+        dst[1] = z * *(f32 *)(m + 0x1C) + (dst[0] * *(f32 *)(m + 4) + y * *(f32 *)(m + 0x10));
+        dst[2] = z * *(f32 *)(m + 0x20) + (dst[0] * *(f32 *)(m + 8) + dst[1] * *(f32 *)(m + 0x14));
     }
 }
 extern "C" f32 fn_802C9A4C(f32);
