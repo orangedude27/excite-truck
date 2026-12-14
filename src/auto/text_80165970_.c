@@ -1301,11 +1301,11 @@ unsigned char getAutomationEntryByte5D(int index) {
 
 /* Returns the byte at offset 0x5E of the indexed 0x88-byte entry, or 0 if unavailable. */
 unsigned char getAutomationByte5E(int index) {
-    void *systemData;
+    void *list;
     if (!((int (*)(void))isSystemReady)())
         return 0;
-    systemData = *(void **)&gAutomationList;
-    return *((unsigned char *)((char *)*(void **)systemData + index * 0x88 + 0x5E));
+    list = *(void **)&gAutomationList;
+    return *((unsigned char *)((char *)*(void **)list + index * 0x88 + 0x5E));
 }
 
 /* RealName: Unknown_GetByte5F
