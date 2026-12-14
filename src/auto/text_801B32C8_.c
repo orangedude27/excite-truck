@@ -172,7 +172,7 @@ void *fn_801B3338(void *container) {
 }
 #pragma dont_inline off
 
-int fn_801B3390(void) {
+int getCollisionEventPayloadSize(void) {
     /* Handler registered for replay event 1: reports its fixed payload size, 0x14 bytes. */
     return 0x14;
 }
@@ -213,7 +213,7 @@ void initCollisionSoundManager(void) {
         check = initCollisionManager(check);
     }
     *(void **)&collisionSoundManager = check;
-    registerReplayEventHandler(1, fn_801B3390);
+    registerReplayEventHandler(1, getCollisionEventPayloadSize);
     registerReplayEventHandler(0xF, handleReplayCollisionEvent);
 }
 #pragma pop
@@ -494,9 +494,9 @@ void fn_801B3B24(void) {
 }
 
 void fn_801B3B28(void) {
-    /* Shut down this subsystem: unregister handlers fn_801B3390/handleReplayCollisionEvent, destroy the
+    /* Shut down this subsystem: unregister handlers getCollisionEventPayloadSize/handleReplayCollisionEvent, destroy the
        global object at collisionSoundManager, and clear the global pointer. */
-    uninstallReplayEventHandler(fn_801B3390);
+    uninstallReplayEventHandler(getCollisionEventPayloadSize);
     uninstallReplayEventHandler(handleReplayCollisionEvent);
     destroyCollisionSoundManager((void*)collisionSoundManager, 1);
     collisionSoundManager = 0;
