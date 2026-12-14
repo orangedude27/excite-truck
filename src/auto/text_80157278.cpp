@@ -3826,14 +3826,14 @@ extern "C" void endRingsBonus(void* tracker, void* player) {
     }
 }
 
-/* RealName: AccumulateFloatToM26CWhenMode5 (tentative). When arg2==5, converts arg1 to s32 with +/-0.5 rounding and adds it to m26c (accumulated counter at +0x26C). */
-extern "C" void accumulateFloatToPendingCount(Unk801577F0* object, f32 value, s32 unused, s32 mode) {
+/* If the event mode is 5, add the float value (rounded by +/-0.5) to the tracker's pending event count (m26c). */
+extern "C" void accumulateFloatToPendingCount(Unk801577F0* tracker, f32 value, s32 unused, s32 mode) {
     if (mode == 5) {
         f32 roundedValue;
         if (value < F32_ZERO) roundedValue = value - F32_HALF;
         else roundedValue = F32_HALF + value;
         s32 delta = (s32)roundedValue;
-        *(volatile s32*)&object->m26c += delta;
+        *(volatile s32*)&tracker->m26c += delta;
     }
 }
 
