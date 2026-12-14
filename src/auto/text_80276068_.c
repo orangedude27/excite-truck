@@ -4,11 +4,11 @@
 extern volatile int rddefaultCameraEntry, houseCameraEntry, cameraEntryCount;
 __declspec(section ".data") extern unsigned char cameraEntryTable;
 extern int stricmp(const char *, const char *);
-__declspec(section ".data") extern unsigned char lbl_8049FD58[];
+__declspec(section ".data") extern unsigned char cameraBlendRecords[];
 extern float sCurrentGameTime, lbl_80564054, lbl_80564060;
 extern float lbl_8049FD58_float_dummy;
 // Four 0x50-byte camera-blend records, and the blend elapsed-time / no-blend (-1.0f) result.
-#define gCameraBlends lbl_8049FD58
+#define gCameraBlends cameraBlendRecords
 #define gBlendTime    sCurrentGameTime
 #define BLEND_NONE    lbl_80564054
 extern void *findCameraEntryByName();
@@ -81,8 +81,8 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
   }
   off = arg5 * 0x50;
   trace = a[2][2] + (a[0][0] + a[1][1]);
-  *((float *) (&lbl_8049FD58[off + 0x44])) = arg4;
-  *((float *) (&lbl_8049FD58[off + 0x48])) = sCurrentGameTime;
+  *((float *) (&cameraBlendRecords[off + 0x44])) = arg4;
+  *((float *) (&cameraBlendRecords[off + 0x48])) = sCurrentGameTime;
   if (trace > lbl_80564048)
   {
     float d0;
@@ -94,14 +94,14 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
     inv = lbl_80564050 / root;
     d0 = a[1][2] - a[2][1]; temp = inv * d0; w = lbl_80564050 * root;
     d1 = a[2][0] - a[0][2]; d2 = a[0][1] - a[1][0];
-    *((float *) (&lbl_8049FD58[off + 0x10])) = w;
-    *((float *) (&lbl_8049FD58[off + 0x4])) = temp;
-    *((float *) (&lbl_8049FD58[off + 0x8])) = inv * d1;
-    *((float *) (&lbl_8049FD58[off + 0xc])) = inv * d2;
+    *((float *) (&cameraBlendRecords[off + 0x10])) = w;
+    *((float *) (&cameraBlendRecords[off + 0x4])) = temp;
+    *((float *) (&cameraBlendRecords[off + 0x8])) = inv * d1;
+    *((float *) (&cameraBlendRecords[off + 0xc])) = inv * d2;
   }
   else
   {
-    float *o = (float *) (&lbl_8049FD58[off + 4]);
+    float *o = (float *) (&cameraBlendRecords[off + 4]);
     float t0;
     float t1;
     float t2;
@@ -136,11 +136,11 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
     float ay = a[3][1];
     float az = a[3][2];
     trace = b[2][2] + (b[0][0] + b[1][1]);
-    *((float *) (&lbl_8049FD58[off + 0x24])) = ax;
-    *((float *) (&lbl_8049FD58[off + 0x28])) = ay;
-    *((float *) (&lbl_8049FD58[off + 0x2C])) = az;
+    *((float *) (&cameraBlendRecords[off + 0x24])) = ax;
+    *((float *) (&cameraBlendRecords[off + 0x28])) = ay;
+    *((float *) (&cameraBlendRecords[off + 0x2C])) = az;
   }
-  *((float *) (&lbl_8049FD58[off + 0x3C])) = arg2;
+  *((float *) (&cameraBlendRecords[off + 0x3C])) = arg2;
   if (trace > lbl_80564048)
   {
     float d0;
@@ -154,14 +154,14 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
     temp = inv * d0;
     w = lbl_80564050 * root;
     d1 = b[2][0] - b[0][2]; d2 = b[0][1] - b[1][0];
-    *((float *) (&lbl_8049FD58[off + 0x20])) = w;
-    *((float *) (&lbl_8049FD58[off + 0x14])) = temp;
-    *((float *) (&lbl_8049FD58[off + 0x18])) = inv * d1;
-    *((float *) (&lbl_8049FD58[off + 0x1c])) = inv * d2;
+    *((float *) (&cameraBlendRecords[off + 0x20])) = w;
+    *((float *) (&cameraBlendRecords[off + 0x14])) = temp;
+    *((float *) (&cameraBlendRecords[off + 0x18])) = inv * d1;
+    *((float *) (&cameraBlendRecords[off + 0x1c])) = inv * d2;
   }
   else
   {
-    float *o = (float *) (&lbl_8049FD58[off + 0x14]);
+    float *o = (float *) (&cameraBlendRecords[off + 0x14]);
     float t0;
     float t1;
     float t2;
@@ -191,13 +191,13 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
   {
     float bx = b[3][0];
     float by = b[3][1];
-    *((float *) (&lbl_8049FD58[off + 0x30])) = bx;
-    *((float *) (&lbl_8049FD58[off + 0x34])) = by;
-    *((float *) (&lbl_8049FD58[off + 0x38])) = b[3][2];
+    *((float *) (&cameraBlendRecords[off + 0x30])) = bx;
+    *((float *) (&cameraBlendRecords[off + 0x34])) = by;
+    *((float *) (&cameraBlendRecords[off + 0x38])) = b[3][2];
   }
-  *((float *) (&lbl_8049FD58[off + 0x40])) = arg3;
-  *((int *) (&lbl_8049FD58[off + 0x4C])) = arg6;
-  lbl_8049FD58[off] = 1;
+  *((float *) (&cameraBlendRecords[off + 0x40])) = arg3;
+  *((int *) (&cameraBlendRecords[off + 0x4C])) = arg6;
+  cameraBlendRecords[off] = 1;
 }
 #pragma pop
 extern float lbl_80564054, lbl_80564058, lbl_8056405C;
@@ -243,24 +243,24 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
   float *outm;
   t = fn_80277704(arg2);
   off = arg2 * 0x50;
-  if ((*((int *) (&lbl_8049FD58[off + 0x4C]))) != 0x22)
+  if ((*((int *) (&cameraBlendRecords[off + 0x4C]))) != 0x22)
   {
     float (*m)[3];
-    fn_8026A49C(arg2, *((int *) (&lbl_8049FD58[off + 0x4C])), (float *) mat, &scalar);
+    fn_8026A49C(arg2, *((int *) (&cameraBlendRecords[off + 0x4C])), (float *) mat, &scalar);
     m = mat;
     trace = (m[0][0] + m[1][1]) + m[2][2];
     if (trace > lbl_80564048)
     {
       root = (float) mslSqrt(lbl_8056404C + trace);
       inv = lbl_80564050 / root;
-      *((float *) (&lbl_8049FD58[off + 0x20])) = lbl_80564050 * root;
-      *((float *) (&lbl_8049FD58[off + 0x14])) = inv * (m[1][2] - m[2][1]);
-      *((float *) (&lbl_8049FD58[off + 0x18])) = inv * (m[2][0] - m[0][2]);
-      *((float *) (&lbl_8049FD58[off + 0x1C])) = inv * (m[0][1] - m[1][0]);
+      *((float *) (&cameraBlendRecords[off + 0x20])) = lbl_80564050 * root;
+      *((float *) (&cameraBlendRecords[off + 0x14])) = inv * (m[1][2] - m[2][1]);
+      *((float *) (&cameraBlendRecords[off + 0x18])) = inv * (m[2][0] - m[0][2]);
+      *((float *) (&cameraBlendRecords[off + 0x1C])) = inv * (m[0][1] - m[1][0]);
     }
     else
     {
-      float *q = (float *) (&lbl_8049FD58[off + 0x14]);
+      float *q = (float *) (&cameraBlendRecords[off + 0x14]);
       i = 0;
       if (m[1][1] > m[0][0])
       {
@@ -279,10 +279,10 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
       q[j] = __repair_phase_inv * (m[i][j] + m[j][i]);
       q[k] = __repair_phase_inv * (m[i][k] + m[k][i]);
     }
-    *((float *) (&lbl_8049FD58[off + 0x30])) = m[3][0];
-    *((float *) (&lbl_8049FD58[off + 0x34])) = m[3][1];
-    *((float *) (&lbl_8049FD58[off + 0x38])) = m[3][2];
-    *((float *) (&lbl_8049FD58[off + 0x40])) = scalar;
+    *((float *) (&cameraBlendRecords[off + 0x30])) = m[3][0];
+    *((float *) (&cameraBlendRecords[off + 0x34])) = m[3][1];
+    *((float *) (&cameraBlendRecords[off + 0x38])) = m[3][2];
+    *((float *) (&cameraBlendRecords[off + 0x40])) = scalar;
   }
   if ((t >= lbl_8056404C) || (t < lbl_80564048))
   {
@@ -296,9 +296,9 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     {
       Abend_Log(lbl_80347384);
     }
-    temp = *((float *) (&lbl_8049FD58[off + 0x14]));
-    x = temp; z = *((float *) (&lbl_8049FD58[off + 0x1C]));
-    __repair_phase_inv = *((float *) (&lbl_8049FD58[off + 0x20])); y = *((float *) (&lbl_8049FD58[off + 0x18]));
+    temp = *((float *) (&cameraBlendRecords[off + 0x14]));
+    x = temp; z = *((float *) (&cameraBlendRecords[off + 0x1C]));
+    __repair_phase_inv = *((float *) (&cameraBlendRecords[off + 0x20])); y = *((float *) (&cameraBlendRecords[off + 0x18]));
     z2 = z + z;
     y2 = y + y;
     yy_a1 = y * y2;
@@ -317,11 +317,11 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     outm_a1[7] = yz_a1 - wx_a1;
     outm_a1[5] = yz_a1 + wx_a1;
     outm_a1[6] = (x * z2) + (__repair_phase_inv * y2);
-    outm_a1[9] = *((float *) (&lbl_8049FD58[off + 0x30]));
-    outm_a1[10] = *((float *) (&lbl_8049FD58[off + 0x34]));
-    outm_a1[11] = *((float *) (&lbl_8049FD58[off + 0x38]));
-    *((float *) arg1) = *((float *) (&lbl_8049FD58[off + 0x40]));
-    lbl_8049FD58[off] = 0;
+    outm_a1[9] = *((float *) (&cameraBlendRecords[off + 0x30]));
+    outm_a1[10] = *((float *) (&cameraBlendRecords[off + 0x34]));
+    outm_a1[11] = *((float *) (&cameraBlendRecords[off + 0x38]));
+    *((float *) arg1) = *((float *) (&cameraBlendRecords[off + 0x40]));
+    cameraBlendRecords[off] = 0;
   }
   else
   {
@@ -343,7 +343,7 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     {
       s = (((lbl_80564058 * t) * t) * t) - ((lbl_8056405C * t) * t);
     }
-    fn_8012F57C(quat, (float *) (&lbl_8049FD58[off + 4]), (float *) (&lbl_8049FD58[off + 0x14]), s);
+    fn_8012F57C(quat, (float *) (&cameraBlendRecords[off + 4]), (float *) (&cameraBlendRecords[off + 0x14]), s);
     __repair_phase_x = quat[0]; __repair_phase_y = quat[1]; __repair_phase_z = quat[2]; __repair_phase_w = quat[3];
     x2 = __repair_phase_x + __repair_phase_x; y2 = __repair_phase_y + __repair_phase_y; z2 = __repair_phase_z + __repair_phase_z;
     __repair_phase_xx = __repair_phase_x * x2; yy = __repair_phase_y * y2; t = __repair_phase_z * z2; wx = __repair_phase_w * x2; yz = __repair_phase_y * z2;
@@ -354,11 +354,11 @@ unsigned int fn_8027656C(void *arg0, void *arg1, unsigned int arg2)
     outm[7] = yz - wx; outm[5] = yz + wx;
     outm[6] = (__repair_phase_x * z2) + (__repair_phase_w * y2); outm[3] = (__repair_phase_x * y2) - (__repair_phase_w * z2);
     outm[2] = (__repair_phase_x * z2) - (__repair_phase_w * y2); outm[1] = (__repair_phase_x * y2) + (__repair_phase_w * z2);
-    tmp[2] = (*((float *) (&lbl_8049FD58[off + 0x2C]))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x38]))) - (*((float *) (&lbl_8049FD58[off + 0x2C])))));
-    tmp[1] = (*((float *) (&lbl_8049FD58[off + 0x28]))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x34]))) - (*((float *) (&lbl_8049FD58[off + 0x28])))));
-    tmp[0] = (*((float *) (&lbl_8049FD58[off + 0x24]))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x30]))) - (*((float *) (&lbl_8049FD58[off + 0x24])))));
+    tmp[2] = (*((float *) (&cameraBlendRecords[off + 0x2C]))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x38]))) - (*((float *) (&cameraBlendRecords[off + 0x2C])))));
+    tmp[1] = (*((float *) (&cameraBlendRecords[off + 0x28]))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x34]))) - (*((float *) (&cameraBlendRecords[off + 0x28])))));
+    tmp[0] = (*((float *) (&cameraBlendRecords[off + 0x24]))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x30]))) - (*((float *) (&cameraBlendRecords[off + 0x24])))));
     outm[11] = tmp[2]; outm[10] = tmp[1]; outm[9] = tmp[0];
-    *((float *) arg1) = ((float) (*((float *) (&lbl_8049FD58[off + 0x3C])))) + (s * ((*((float *) (&lbl_8049FD58[off + 0x40]))) - ((float) (*((float *) (&lbl_8049FD58[off + 0x3C]))))));
+    *((float *) arg1) = ((float) (*((float *) (&cameraBlendRecords[off + 0x3C])))) + (s * ((*((float *) (&cameraBlendRecords[off + 0x40]))) - ((float) (*((float *) (&cameraBlendRecords[off + 0x3C]))))));
   }
 }
 
@@ -398,7 +398,7 @@ struct CameraEntry {
     char name[16];         /* findCameraEntryByName looks records up by this name */
 };
 
-/* One running blend between two cameras, of the four at lbl_8049FD58 (0x50
+/* One running blend between two cameras, of the four at cameraBlendRecords (0x50
  * bytes each, all cleared by clearCameraBlendRecords and started by setupCameraBlendRecord). The
  * camera setters here only ever use the first one. */
 struct CameraBlend {
@@ -415,7 +415,7 @@ struct CameraBlend {
 };
 
 #define currentCamera (*(struct CameraEntry *)&lbl_8049FE98) /* camera in use */
-#define blendRecord0 (*(struct CameraBlend *)&lbl_8049FD58)  /* the one blend */
+#define blendRecord0 (*(struct CameraBlend *)&cameraBlendRecords)  /* the one blend */
 #define pDefaultCamera rddefaultCameraEntry /* the record of the camera "rddefault" */
 
 #pragma cplusplus on
@@ -447,9 +447,9 @@ struct CameraBlend {
         rddefaultCameraEntry = (int)entry;
 }
 #pragma cplusplus reset
-/* Clears all camera blend records (4 entries of 0x50 bytes at lbl_8049FD58). */
+/* Clears all camera blend records (4 entries of 0x50 bytes at cameraBlendRecords). */
 void clearCameraBlendRecords(void) {
-    unsigned char *blend = lbl_8049FD58;
+    unsigned char *blend = cameraBlendRecords;
     int index = 0;
     do {
         memset(blend, 0, 0x50);
@@ -576,7 +576,7 @@ void setCurrentCameraByName(char *name, int blend) {
         setupCameraBlendRecord(camera0Transform, entry + 4, camera0Fov, *(float *)(entry + 0x34), lbl_80564060, 0, 0x22);
     } else {
         memcpy(lbl_8049FE98, entry, 0x48);
-        *(unsigned char *)&lbl_8049FD58 = 0;
+        *(unsigned char *)&cameraBlendRecords = 0;
     }
 }
 
@@ -599,7 +599,7 @@ void fn_80276DC8(int arg0)
   float mag;
   volatile int *first;
   src = (struct TruckState *) fn_802678E4(arg0);
-  base = (char *) (&lbl_8049FD58);
+  base = (char *) (&cameraBlendRecords);
   dst = (struct TruckState *) ((base + 0xF08) + (arg0 * 0x228));
   first = (volatile int *) (base + 0xF08);
   first[arg0 * ((long) 0x8A)] = src->unk_00;

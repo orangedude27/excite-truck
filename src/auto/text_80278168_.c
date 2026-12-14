@@ -6,13 +6,13 @@ extern void fn_80278210(void);
 extern void fn_8027820C(void);
 extern void fn_8026A600(void);
 extern void fn_80144DC8(void);
-extern char lbl_8049FD58[];
+extern char cameraBlendRecords[];
 __declspec(section ".sdata") extern char lbl_8055F590[];
 
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 void fn_80278168(void) {
-    char *const base = lbl_8049FD58;
+    char *const base = cameraBlendRecords;
     fn_8000D838(lbl_8055F590);
     fn_8002F53C(base, fn_80278210, 0, 0x50, 4);
     fn_8002F53C(base + 0x188, fn_8027820C, 0, 0x48, 0x30);
