@@ -11,7 +11,7 @@ extern int lbl_80498E68[];
 __declspec(section ".sdata") extern int gSavedMenuIndex;
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_802582FC(void) {
+void initChallengeMenuModule(void) {
     /* Initialize this module's BSS state and small-data sentinel pair. */
     int *state;
     int *sentinels;
@@ -28,5 +28,5 @@ void fn_802582FC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802582FC_0)(void) = fn_802582FC;
+__declspec(section ".ctors") void (* const _ctor_fn_802582FC_0)(void) = initChallengeMenuModule;
 #pragma force_active reset
