@@ -397,7 +397,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 }
 
 // Renders one UI frame: run render/update steps, optionally the frame callback and extra update pass.
-void renderUiFrame(void) {
+/* Render one UI frame: draw window groups and pointer, run the optional frame hook, then flush. */ void renderUiFrame(void) {
     DrawList_beginFrame();
     drawUiWindowGroups();
     drawUiPointerPicture();
