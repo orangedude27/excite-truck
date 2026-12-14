@@ -210,7 +210,7 @@ int fn_801D481C(void) {
 extern "C" signed char gActionSequenceEffectActive;
 extern "C" char gActionSequenceEffect[];
 extern "C" void destroyAllActionSequences(void);
-extern "C" void fn_801D483C(void) {
+extern "C" void shutdownActionSequenceEffect(void) {
     /* Clears the active flag, releases the global object at gActionSequenceEffect (virtual slot 2, arg 1) if present, and runs cleanup. */
     struct TObjD1Arg { virtual void d0(int); };
     gActionSequenceEffectActive = 0;
