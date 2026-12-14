@@ -100,7 +100,7 @@ extern char cameraSlotTable[];
 extern int cameraSlotCount;
 extern int lbl_8055F54C;
 extern signed char gRegionGate;
-extern float lbl_80563E78;
+extern float floatZeroConst;
 extern float lbl_80563F44;
 extern unsigned char cameraDebugFlag;
 extern float cameraPeriod;
@@ -116,9 +116,9 @@ extern int samplePathNodeValue(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern int scoreCameraRegion(void *, void *, float *, int);
 extern int findBestRegion(void *, int);
-/* Zero all four components of vec (a 4-float vector). lbl_80563E78 is 0.0f. */
+/* Zero all four components of vec (a 4-float vector). floatZeroConst is 0.0f. */
 void zeroVec4(void *vec) {
-    float zero = lbl_80563E78;
+    float zero = floatZeroConst;
     ((float *)vec)[0] = zero;
     ((float *)vec)[1] = zero;
     ((float *)vec)[3] = zero;
@@ -2163,7 +2163,7 @@ extern char cameraSlotTable[];
 extern unsigned char gRegionGroups[];
 #pragma pop
 extern int cameraSlotCount;
-extern f32 lbl_80563E78;
+extern f32 floatZeroConst;
 extern int stricmp(const char *, const char *);
 extern char *camTypeNames[];
 extern float lbl_80563F48;
