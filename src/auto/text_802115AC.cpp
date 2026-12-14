@@ -1934,7 +1934,7 @@ extern "C" char lbl_8033D2C0[];
  * is set in, UIWindow_FadeInSlot).  The fade time is 0.0f, so the group appears at
  * once; with no active window the game panics with the message below.
  * UIHideGroup (hideActiveWindowGroup) is the way back. */
-extern "C" void showActiveWindowGroup(s32 groupId) {
+/* Show one widget group of the active UI window (fade time 0), or panic if no window is active. */ extern "C" void showActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow getPrimaryUiGroup
 #define UIWindow_ShowGroup fn_802168D0
 #define UIPanic Abend_Panic
