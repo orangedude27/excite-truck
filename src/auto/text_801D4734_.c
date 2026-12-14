@@ -1698,7 +1698,7 @@ struct Dummy6320 {
 #pragma scheduling 603
 extern "C" int initTimedEffectFromConfig(void *out, void *object) {
     extern char lbl_80338460;
-    extern char sLengthKey, sDelayKey, sAmountKey, lbl_8055ACC8;
+    extern char sLengthKey, sDelayKey, sAmountKey, sBoundKey;
     extern float f32Zero, sHalfFloat, lbl_80562B0C;
     extern int readNumberedIntPairs(void);
     extern void Abend_Log(const char *, const char *);
@@ -1718,7 +1718,7 @@ extern "C" int initTimedEffectFromConfig(void *out, void *object) {
     *(float *)((char *)out + 0x10) = o->getFloatArg(&sAmountKey, sHalfFloat);
     if (*(float *)((char *)out + 0x10) < 0.0f) { LOG(messages + 0x2E8, *(float *)((char *)out + 0x10)); return 0; }
     *(int *)((char *)out + 0x14) = 0;
-    if (o->getBool2(&lbl_8055ACC8)) *(int *)((char *)out + 0x14) = readNumberedIntPairs();
+    if (o->getBool2(&sBoundKey)) *(int *)((char *)out + 0x14) = readNumberedIntPairs();
     *(signed char *)((char *)out + 0x18) = o->getS8(messages + 0x338, 0);
     *(int *)((char *)out + 4) = 1;
     return 1;
