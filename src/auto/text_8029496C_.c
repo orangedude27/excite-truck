@@ -24,7 +24,7 @@ extern char lbl_8055C998[8], lbl_8055C9A0[4], lbl_8055C9A4[8], lbl_8055C9AC[4];
 extern float lbl_8056451C, lbl_80564520, lbl_80564544;
 extern int queryCarEffectItemValue(int, int, int *);
 extern int sceneObjectMatchesName(int, int);
-extern void *fn_80287E80(int, int);
+extern void *getSceneObjectByName(int, int);
 int getTrackCount(void);
 int releaseTextureRef(int);
 extern int truckLightsTextureRef;
@@ -778,7 +778,7 @@ extern "C" void fn_80295CC4(void *self, int a, int b, const Vec80295 *input, int
             Vec80295 result;
             unsigned char r,g,bl;
             int t;
-            obj = (Props *)fn_80287E80(a,b);
+            obj = (Props *)getSceneObjectByName(a,b);
             result = obj->getVec(lbl_8055C998,col);
             t=(int)(lbl_80564544*result.z); t=t>0?t:0; bl=(t<255?t:255);
             t=(int)(lbl_80564544*result.y); t=t>0?t:0; g=(t<255?t:255);

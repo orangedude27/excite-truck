@@ -1947,7 +1947,7 @@ extern "C" int ExhaustTorchMan_init(void *arg0);
 extern "C" void initBackfireTextures(void *);
 extern "C" void *getNoteTrack(int);
 extern "C" int sceneObjectMatchesName(void *, const char *);
-extern "C" void *fn_80287E80(void *, const char *);
+extern "C" void *getSceneObjectByName(void *, const char *);
 extern "C" char attrExhaustTorchSize[];
 #pragma push
 #pragma processor 750
@@ -1984,7 +1984,7 @@ extern "C" int ExhaustTorchMan_init(void *torches) {
         trackObj = getNoteTrack(trackIndex);
         *(float *)((char *)sizeSlot + 0x1C0) = defaultSize;
         if (sceneObjectMatchesName(trackObj, (const char *)&attrEngine) != 0) {
-            trackObj = fn_80287E80(trackObj, (const char *)&attrEngine);
+            trackObj = getSceneObjectByName(trackObj, (const char *)&attrEngine);
             *(float *)((char *)sizeSlot + 0x1C0) = ((EngineObject *)trackObj)->apply(attrExhaustTorchSize, *(float *)((char *)sizeSlot + 0x1C0));
         }
         sizeSlot = (char *)sizeSlot + 4;

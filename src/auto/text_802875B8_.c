@@ -576,7 +576,7 @@ extern const char lbl_80348A30[];
 extern const char kCarEffectPathFormat[];
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80287E80(void **objectPtr, s32 nameSource) {
+extern "C" void getSceneObjectByName(void **objectPtr, s32 nameSource) {
     /* Build a sanitized 64-byte name and pass it to the object's first virtual method. */
     class Obj {
     public:
