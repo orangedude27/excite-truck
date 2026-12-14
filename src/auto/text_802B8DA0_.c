@@ -853,7 +853,7 @@ void fn_802B9B68(void)
 }
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *destroyRecordManagerRecord(void *object, s32 shouldFree) {
+/* Record destructor for the record manager: zero the record's 3-word header and free the record when shouldFree is set. */ void *destroyRecordManagerRecord(void *object, s32 shouldFree) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
