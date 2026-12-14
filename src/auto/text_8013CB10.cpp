@@ -3699,7 +3699,7 @@ extern "C" void fn_80142948(void *timer) {
     *(f32 *)((u8 *)timer + 4) = getGameElapsedSeconds(timer);
 }
 
-extern "C" s32 isTimerRunning(void *timer) {
+/* True if time since the timer's start point is still within its duration. */ extern "C" s32 isTimerRunning(void *timer) {
     /* Returns true if the elapsed time since the timer's start (offset +4)
      * is in [0, duration) where duration is at offset +0. */
     f32 elapsed = getGameElapsedSeconds(timer) - *(f32 *)((u8 *)timer + 4);
