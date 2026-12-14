@@ -12175,6 +12175,7 @@ void bta_dm_discover(void *data) {
 /* bta_dm_sdp_callback (SDK bta_dm_act.c): what the SDP search calls when it
  * ends; it posts BTA_DM_SDP_RESULT_EVT with the SDP status. */
 #define bta_dm_sdp_callback                     fn_800729C0
+#define btaDmSdpCallback fn_800729C0
 
 /* This BTE revision's service table holds 0x17 entries -- its
  * BTA_MAX_SERVICE_ID, which the SDK headers raise to 30/31 -- and one search
