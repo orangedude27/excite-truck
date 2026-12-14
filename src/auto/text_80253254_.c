@@ -519,16 +519,16 @@ void fn_80253890(void *arg0, void *arg1) {
 #pragma cplusplus off
 
 /* Release handles/resources owned by this object (audio/model handle at +0x28, resource at +0x3FC). */
-void releaseUiCarObjectHandles(void *arg0) {
-    s32 resourceHandle = *(s32 *)((u8 *)arg0 + 0x28);
+/* Release the UI car object's model instance (+0x28) and mesh resource (+0x3FC) handles, clearing both. */ void releaseUiCarObjectHandles(void *object) {
+    s32 modelHandle = *(s32 *)((u8 *)object + 0x28);
 
-    if (resourceHandle != -1) {
-        MRModel_ReleaseModel(resourceHandle);
-        *(s32 *)((u8 *)arg0 + 0x28) = -1;
+    if (modelHandle != -1) {
+        MRModel_ReleaseModel(modelHandle);
+        *(s32 *)((u8 *)object + 0x28) = -1;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x3FC) != 0) {
-        releaseCarMeshResource(*(s32 *)((u8 *)arg0 + 0x3FC));
-        *(s32 *)((u8 *)arg0 + 0x3FC) = 0;
+    if (*(s32 *)((u8 *)object + 0x3FC) != 0) {
+        releaseCarMeshResource(*(s32 *)((u8 *)object + 0x3FC));
+        *(s32 *)((u8 *)object + 0x3FC) = 0;
     }
 }
 
