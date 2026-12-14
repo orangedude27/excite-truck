@@ -52,7 +52,7 @@ extern s32 getConfigValue(s32, const char *, void *);
 extern void *initRecordValue(void *, s32, s32, s32, s32);
 extern char gEmptyStatTableSentinel[];
 extern s32 getStatCounterValue(s32, s32, s32, s32, s32);
-extern s32 fn_8001CE34(s32, s32, s32, s32);
+extern s32 getContestEntryCount(s32, s32, s32, s32);
 extern s32 getContestSubEntry(s32, s32, s32, s32);
 extern s32 sStatWildcardName;
 
@@ -246,10 +246,10 @@ void shutdownStatSystem(void) {
 #pragma scheduling invalid_target
 #pragma scheduling on
 void fn_8001BB0C(s32 arg0, s32 contestIdx, s32 arg2) {
-    /* Call fn_8001CE34 with the contest's name looked up from its table entry. */
+    /* Call getContestEntryCount with the contest's name looked up from its table entry. */
     s32 savedArg2 = arg2;
     s32 savedArg0 = arg0;
-    ((void (*)(s32, s32, s32))fn_8001CE34)(savedArg0, getContestName(contestIdx), savedArg2);
+    ((void (*)(s32, s32, s32))getContestEntryCount)(savedArg0, getContestName(contestIdx), savedArg2);
 }
 /* Return the indexed sub-entry of the contest record named by contestIdx, or 0 when the record is absent. */
 void *getContestRecordEntry(s32 identSlot, s32 contestIdx, s32 recordValue, s32 subIndex) {
@@ -1098,7 +1098,7 @@ result:
     return counter->value;
 }
 #pragma use_lmw_stmw reset
-s32 fn_8001CE34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 getContestEntryCount(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Find the named contest's stat record (without creating it) and return its ranked-entry count, or 0. */
     struct StatRecord *record;
     if (arg1 != 0) {
