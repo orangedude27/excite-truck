@@ -599,7 +599,7 @@ void resetReplayState(void) {
 }
 #pragma push
 #pragma scheduling invalid_target
-/* RealName: InitReplayRecording (tentative). Logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/constructReplayStateMachine, and stores it in lbl_8055E6D8 (gReplayPacketQueue?). */
+/* Initialize replay recording: logs "replay: done creating", allocates/creates the replay packet queue (tag 0x2C, "ReplayPacketQueue::recording") via operatorNew/constructReplayStateMachine, and stores it in gReplayPacketQueue (lbl_8055E6D8). */
 void fn_801B52CC(void) {
     int replayQueue;
 
