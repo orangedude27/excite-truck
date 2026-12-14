@@ -15,7 +15,7 @@ int loadMainMenuResources(void);
 int fn_80012780(void);
 int unloadModeResources(void);
 int runDescriptorUiFlow(int *, int, int, int);
-int fn_80247624(void);
+int isDemoRunning(void);
 extern char lbl_802FA5E0[], lbl_80498E38[];
 extern char lbl_80344CD4[];
 extern char lbl_80344CF0[];
@@ -85,7 +85,7 @@ void fn_80257284(void)
   int *p7;
   int *p21;
   int *p99;
-  if (fn_80247624())
+  if (isDemoRunning())
   {
     unloadModeResources();
     fn_80012780();
@@ -159,7 +159,7 @@ void fn_80257284(void)
   frame.entries[8].id = *((int *) (((char *) (&lbl_80498E38)) + 16));
   if (runDescriptorUiFlow((int *) (&frame.header), -999, -999, 1) == (-1))
   {
-    if (fn_80247624() & 0xFFFF)
+    if (isDemoRunning() & 0xFFFF)
     {
       unloadModeResources();
       loadMainMenuResources();

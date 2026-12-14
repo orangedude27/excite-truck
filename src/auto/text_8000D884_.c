@@ -16,11 +16,11 @@ extern int identInfoBlock;  /* IdentInfo: the allocated block the slot table liv
 extern unsigned char identRecordTable[];
 extern void notifyIdentCallbacks(int);
 extern void *memset(void *, int, unsigned int);
-extern void fn_80247624(void);
+extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
 extern char lbl_802FC24C[];
 extern int fn_80128658(int);
-extern void fn_80247624(void);
+extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
 extern char lbl_802FC24C[];
 extern int fn_80128658(int);
@@ -180,7 +180,7 @@ void fn_8000DB18(void) {
 void *getIdentSlotName(int index) {
     /* Return a 0x18-byte table entry's data, loading the fallback resource if not ready. */
     char *entry;
-    fn_80247624();
+    isDemoRunning();
     entry = (char *)identSlots + index * 0x18;
     if (*(int *)(entry + 4) == 0)
         return getLocalizedText(lbl_802FC24C);

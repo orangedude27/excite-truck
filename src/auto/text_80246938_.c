@@ -656,12 +656,12 @@ s32 fn_80246AE8(void) {
  * memory-card save, handing the profile to player 1, the other menus, and the
  * requests to reset or to drop back to the attract screen.  Only the profile
  * dialog leaves this stretch, and it sends the loop back to the menu at the top;
- * while it runs fn_80247624 reports the demo-mode flag this sets. */
+ * while it runs isDemoRunning reports the demo-mode flag this sets. */
 #pragma push
 #pragma use_lmw_stmw off
 /* Run the attract/demo menu: play its music and movie, dispatch the chosen menu action, lazily resolve the missing-controller warning text, and loop until the menu asks to return. */ void runAttractMenu(void) {
 #define gMessages       lbl_80343270 /* this file's strings, "pop_warn.lyt" first */
-#define gDemoRunning    lbl_8055F260 /* fn_80247624 reports it */
+#define gDemoRunning    lbl_8055F260 /* isDemoRunning reports it */
 #define gMenuFlag       s_optionFlags /* bit 0: the menu owns the screens */
 #define gWarnLine1      lbl_80498980 /* the warning pop-up's two message entries */
 #define gWarnLine2      lbl_8049898C
@@ -748,7 +748,7 @@ s32 fn_80246AE8(void) {
 #undef gMessageStamp
 }
 #pragma pop
-char fn_80247624(void) {
+char isDemoRunning(void) {
     /* Returns lbl_8055F260, the flag raised by the attract/demo (kiosk)
      * selection flow runKioskDemoSelection while it runs; callers test it to take
      * demo-specific paths. */
