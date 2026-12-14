@@ -365,12 +365,12 @@ void setupMaterialMapImages(void) {
         fn_80128678(); /* turn them back on */
 }
 #pragma pop
-extern const char lbl_8034AB00[];
+extern const char sInvalidChecksumMessage[];
 #pragma push
 #pragma scheduling invalid_target
 /* Logs when the sum of six channel bytes is not 0xFF. */
 void logInvalidChannelChecksum(unsigned char *bytes, int channelIndex) {
-#define sInvalidChecksumFmt lbl_8034AB00
+#define sInvalidChecksumFmt sInvalidChecksumMessage
     register unsigned int byte5;
     register unsigned int byte4;
     register unsigned int byte3;
