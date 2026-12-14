@@ -1041,16 +1041,16 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
 }
 #pragma pop
 /* Whether the world vector `vec` points backwards along a path follower's
- * direction by more than `backAmount`: dot(dir, vec) < -backAmount, over the
+ * direction by more than `backThreshold`: dot(dir, vec) < -backThreshold, over the
  * vector's x and z (the path is flat).  The direction is the follower's
  * normalized one along the path (unk_10/unk_14, kept unit length by the
  * samplers).  Returns 0 when the follower has no current path (unk_4) or that
  * path has no node array (+0x1C).  updateWrongWayFlag calls it every frame with a
  * vehicle's vector and 4.44444 to count how long it is driven the wrong way. */
-s32 vecPointsBackwardsAlongPath(Unk_80135278 *follower, WorldVec *vec, float backAmount) {
+s32 vecPointsBackwardsAlongPath(Unk_80135278 *follower, WorldVec *vec, float backThreshold) {
     if (follower->unk_4 == 0 || *(s32 *)(follower->unk_2c + 0x1C) == 0)
         return 0;
-    return (vec->x * follower->unk_10 + vec->z * follower->unk_14) < -backAmount;
+    return (vec->x * follower->unk_10 + vec->z * follower->unk_14) < -backThreshold;
 }
 
 /* Compute the right-hand perpendicular of the 2D direction stored at +0x10/+0x14
