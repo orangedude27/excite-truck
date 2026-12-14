@@ -68,10 +68,10 @@ extern "C" void fn_802A81F0(void) {
         virtual void m12(); virtual long long get2(const char *);
     };
     struct Cfg { char unk0[0x68]; char unk68[4]; };
-    int off;
+    unsigned int off;
     int *tbl;
-    char *entry;
     Cfg *cfg = (Cfg *)lbl_80349D08;
+    char *entry;
     int i;
     Mgr *mgr;
     int index;
@@ -88,7 +88,7 @@ extern "C" void fn_802A81F0(void) {
     if (!mgr) return;
     index = 1;
     obj = (Obj *)mgr->child(0);
-    base = lbl_80564928;
+    base = 0.0f;
     found = 0;
     while (obj) {
         if (stricmp(obj->name(), lbl_8055CC38) == 0) {
@@ -106,9 +106,12 @@ extern "C" void fn_802A81F0(void) {
                     boundedSprintf(name, 0x40, lbl_8055CC40, i);
                     if (obj->has(name)) {
                         j = mrModelCreateFromPath((int)obj->get(name), 0, 0);
-                        k = *(int *)(entry + 0x2c);
-                        *(int *)(entry + 0x2c) = k + 1;
-                        (*(int **)(entry + 0x28))[k] = j;
+                        {
+                            int idx = *(int *)(entry + 0x2c);
+                            int *arr = *(int **)(entry + 0x28);
+                            *(int *)(entry + 0x2c) = idx + 1;
+                            arr[idx] = j;
+                        }
                     }
                 }
                 *(int *)(entry + 0x70) = 0;
@@ -124,13 +127,13 @@ extern "C" void fn_802A81F0(void) {
                 invalidateIndex(tmp);
                 probeGroundSurface(tmp, entry + 0x60);
                 *(float *)(entry + 0x64) += ofs;
-                *(float *)(entry + 0x44) = obj->getd(cfg->unk0 + 0xc, lbl_8056492C);
-                *(float *)(entry + 0x48) = obj->getd(cfg->unk0 + 0x18, lbl_80564930);
-                *(float *)(entry + 0x4c) = obj->getd(cfg->unk0 + 0x24, lbl_80564934);
-                *(float *)(entry + 0x50) = obj->getd(cfg->unk0 + 0x30, lbl_80564930);
-                *(float *)(entry + 0x54) = obj->getd(cfg->unk0 + 0x40, lbl_80564938);
-                *(float *)(entry + 0x58) = obj->getd(cfg->unk0 + 0x50, lbl_8056493C);
-                *(float *)(entry + 0x5c) = obj->getd(cfg->unk0 + 0x5c, lbl_80564940);
+                *(float *)(entry + 0x44) = obj->getd(cfg->unk0 + 0xc, 100.0f);
+                *(float *)(entry + 0x48) = obj->getd(cfg->unk0 + 0x18, 30.0f);
+                *(float *)(entry + 0x4c) = obj->getd(cfg->unk0 + 0x24, 20.0f);
+                *(float *)(entry + 0x50) = obj->getd(cfg->unk0 + 0x30, 30.0f);
+                *(float *)(entry + 0x54) = obj->getd(cfg->unk0 + 0x40, 70.0f);
+                *(float *)(entry + 0x58) = obj->getd(cfg->unk0 + 0x50, 45.0f);
+                *(float *)(entry + 0x5c) = obj->getd(cfg->unk0 + 0x5c, 180.0f);
             }
             *(int *)((char *)tbl + off) = (int)entry;
             found++;
@@ -447,7 +450,7 @@ __declspec(section ".data") extern f32 s_floatEpsilon;
 #pragma paired off
 #pragma paired_single off
 #pragma use_lmw_stmw off
-void fn_802A8DE8(void) {
+void updateModelGroupInstanceTransforms(void) {
     f32 vecData[6];
     f32 crossIn[3];
     f32 crossOut[3];
