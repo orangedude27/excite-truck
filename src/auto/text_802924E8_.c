@@ -694,59 +694,66 @@ void calcCarChunkEffect(void *effect) {
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-void spawnCarChunk(void *arg0, const float *arg1, const float *arg2, short arg3, signed char arg4) {
-    typedef struct { unsigned int a, b; } Pair_80293230;
-    int count;
-    int index;
-    int offset;
-    int rngArg;
-    u8 *object;
-    u8 *record;
+/* Spawn a car-debris chunk in the "car" ChunkSys effect: pick one of the six
+ * rotation-axis rows at rotationAxisTable at random, copy its 3x3 rotation matrix
+ * into the next free chunk record (stride 0x4C), then fill in the position,
+ * velocity, age, mode and kind from the arguments and advance the record count at
+ * +0x2FAC.  Returns without spawning when all 0xA0 records are in use or the
+ * effect found no models. */
+void spawnCarChunk(void *effect, const float *position, const float *velocity, short entry, signed char kind) {
+    typedef struct { unsigned int first, second; } Pair_80293230;
+    int chunkCount;
+    int templateIndex;
+    int templateOffset;
+    int modeRange;
+    u8 *effectBytes;
+    u8 *chunk;
     u8 *tpl;
-    float x, y, z, c, b, a;
+    float px, py, pz, vz, vy, vx;
     unsigned int secondWord, firstWord;
-    object = (u8 *)arg0;
-    count = *(s32 *)(object + 0x2FAC);
-    if (count >= 0xA0 || *(s32 *)(object + 0x28) == 0) return;
-    record = object + count * 0x4C;
-    index = randomInt(0, 6);
-    offset = index * 0x34;
-    x = arg1[0];
-    y = arg1[1];
-    z = arg1[2];
-    *(float *)(record + 0x50) = x;
-    *(float *)(record + 0x54) = y;
-    arg1 = (const float *)index;
-    c = arg2[2];
-    b = arg2[1];
-    a = arg2[0];
-    *(float *)(record + 0x58) = z;
-    tpl = rotationAxisTable + offset;
+    effectBytes = (u8 *)effect;
+    chunkCount = *(s32 *)(effectBytes + 0x2FAC);
+    if (chunkCount >= 0xA0 || *(s32 *)(effectBytes + 0x28) == 0) return;
+    chunk = effectBytes + chunkCount * 0x4C;
+    templateIndex = randomInt(0, 6);
+    templateOffset = templateIndex * 0x34;
+    px = position[0];
+    py = position[1];
+    pz = position[2];
+    *(float *)(chunk + 0x50) = px;
+    *(float *)(chunk + 0x54) = py;
+    position = (const float *)templateIndex; /* the parameter slot carries the template index on */
+    vz = velocity[2];
+    vy = velocity[1];
+    vx = velocity[0];
+    *(float *)(chunk + 0x58) = pz;
+    tpl = rotationAxisTable + templateOffset;
     firstWord = *(unsigned int *)(tpl + 0x10);
-    rngArg = 3;
+    modeRange = 3;
     secondWord = *(unsigned int *)(tpl + 0x14);
-    *(Pair_80293230 *)(record + 0x2C) = *(Pair_80293230 *)(tpl + 0x10);
-    *(unsigned int *)(record + 0x34) = *(unsigned int *)(tpl + 0x18);
-    *(Pair_80293230 *)(record + 0x38) = *(Pair_80293230 *)(tpl + 0x1C);
-    *(unsigned int *)(record + 0x40) = *(unsigned int *)(tpl + 0x24);
-    *(Pair_80293230 *)(record + 0x44) = *(Pair_80293230 *)(tpl + 0x28);
-    *(unsigned int *)(record + 0x4C) = *(unsigned int *)(tpl + 0x30);
-    *(float *)(record + 0x5C) = a;
-    *(float *)(record + 0x60) = b;
-    *(float *)(record + 0x64) = c;
-    *(float *)(record + 0x68) = 0.0f;
-    *(short *)(record + 0x6C) = arg3;
+    /* the template's 3x3 rotation matrix (RotationAxis +0x10) into chunk +0x2C */
+    *(Pair_80293230 *)(chunk + 0x2C) = *(Pair_80293230 *)(tpl + 0x10);
+    *(unsigned int *)(chunk + 0x34) = *(unsigned int *)(tpl + 0x18);
+    *(Pair_80293230 *)(chunk + 0x38) = *(Pair_80293230 *)(tpl + 0x1C);
+    *(unsigned int *)(chunk + 0x40) = *(unsigned int *)(tpl + 0x24);
+    *(Pair_80293230 *)(chunk + 0x44) = *(Pair_80293230 *)(tpl + 0x28);
+    *(unsigned int *)(chunk + 0x4C) = *(unsigned int *)(tpl + 0x30);
+    *(float *)(chunk + 0x5C) = vx;
+    *(float *)(chunk + 0x60) = vy;
+    *(float *)(chunk + 0x64) = vz;
+    *(float *)(chunk + 0x68) = 0.0f;
+    *(short *)(chunk + 0x6C) = entry;
     {
-        int res = ((int (*)(int))randomIntBelow)(rngArg);
+        int roll = ((int (*)(int))randomIntBelow)(modeRange); /* 0..2 */
         int mode = 3;
-        if (res != 0) mode = 2;
-        *(int *)(record + 0x70) = mode;
+        if (roll != 0) mode = 2;
+        *(int *)(chunk + 0x70) = mode;
     }
-    *(unsigned char *)(record + 0x74) = ((int (*)(int))randomIntBelow)(*(int *)(object + 0x28));
-    *(unsigned char *)(record + 0x75) = (unsigned char)arg1;
-    *(unsigned char *)(record + 0x76) = (unsigned char)arg4;
-    count = *(int *)(object + 0x2FAC);
-    *(int *)(object + 0x2FAC) = count + 1;
+    *(unsigned char *)(chunk + 0x74) = ((int (*)(int))randomIntBelow)(*(int *)(effectBytes + 0x28)); /* random model slot */
+    *(unsigned char *)(chunk + 0x75) = (unsigned char)position; /* the template index */
+    *(unsigned char *)(chunk + 0x76) = (unsigned char)kind;
+    chunkCount = *(int *)(effectBytes + 0x2FAC);
+    *(int *)(effectBytes + 0x2FAC) = chunkCount + 1;
 }
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
