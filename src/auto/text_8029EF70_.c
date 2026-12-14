@@ -19,16 +19,10 @@ void fn_8029EF70(void) {
 #pragma scheduling on
 
 void fn_8029EFBC(void) {
-#define sLineTextureHandle    lbl_8055CAE0
-#define releaseTexture        releaseTextureRef
-#define isResourceHandleValid fn_8029EFF0
     /* Release the line-effect texture, if its handle is still valid. */
-    if (isResourceHandleValid(sLineTextureHandle) != 0) {
-        releaseTexture(sLineTextureHandle);
+    if (fn_8029EFF0(lbl_8055CAE0) != 0) {
+        releaseTextureRef(lbl_8055CAE0);
     }
-#undef isResourceHandleValid
-#undef releaseTexture
-#undef sLineTextureHandle
 }
 
 int fn_8029EFF0(int handle) {
