@@ -93,7 +93,7 @@ extern void *destroyRecordManagerRecord(void *, s32);
 extern void *gTreeShadowListPool;
 extern char sRenderEntryList[];
 extern int gRenderedTriangleCount, gRenderRecordCount;
-extern void *lbl_8055FA74;
+extern void *gRecordManager;
 int RegisterTextureByName(int, int);
 void fn_802B9FC0(void *);
 int fn_80128668(void *);
@@ -847,7 +847,7 @@ void fn_802B9B68(void)
 
     manager->index = (double) 0;
   }
-  lbl_8055FA74 = manager;
+  gRecordManager = manager;
   gTreeShadowListPool = 0;
   lbl_8055FA78 = 0;
 }
@@ -911,7 +911,7 @@ void fn_802B9D08(void) {
 clear = 0;
     }
     memset(base + 0xA0, 0, 0x10);
-    destroyRecordManager(&lbl_8055FA74);
+    destroyRecordManager(&gRecordManager);
 }
 #pragma pop
 /* Destroy the tree-shadow-list entry pool (*poolSlot), freeing its
@@ -977,7 +977,7 @@ clear = 0;
 #pragma push
 #pragma opt_common_subs off
 /* Shuts the record manager down: frees its slot pool, destroys the record array with freeArrayWithCallback (running the record destructor over every record and freeing the block), clears the bookkeeping, deletes the manager and leaves *managerSlot NULL. */ void destroyRecordManager(void **managerSlot) {
-    /* Record manager built by fn_802B9B68 (the global at lbl_8055FA74). */
+    /* Record manager built by fn_802B9B68 (the global at gRecordManager). */
     struct RecordManager {
         void *dataPool;    /* 0x00: 0x10 slot words per record */
         void *records;     /* 0x04: array of 0x10-byte records */
@@ -990,7 +990,7 @@ clear = 0;
      * array with the MSL array helper freeArrayWithCallback (__vec_delete), which runs the
      * record destructor destroyRecordManagerRecord over every record and frees the block, then
      * clears the bookkeeping, frees the manager itself and leaves *managerSlot
-     * NULL.  fn_802B9D08 calls it with &lbl_8055FA74. */
+     * NULL.  fn_802B9D08 calls it with &gRecordManager. */
     if (recordManager != 0) {
         if (recordManager != 0) {
             fn_802B9FC0(recordManager);
@@ -1722,7 +1722,7 @@ void fn_802BAFA0(void) {
     /* Reset global counters (gRenderedTriangleCount/gRenderRecordCount) and walk each entry in
        the table at sRenderEntryList ([0] = pointer to entries, [1] = count): for
        each entry chase the linked list at (*entry)+0xC via next at +0x10 to its
-       end. Finally clear the field at lbl_8055FA74+8. */
+       end. Finally clear the field at gRecordManager+8. */
     void **entries = *(void ** volatile *)sRenderEntryList;
     int count = *(volatile int *)(sRenderEntryList + 4);
     gRenderedTriangleCount = 0;
@@ -1734,7 +1734,7 @@ void fn_802BAFA0(void) {
         entries++;
         count--;
     }
-    *(int *)((char *)lbl_8055FA74 + 8) = 0;
+    *(int *)((char *)gRecordManager + 8) = 0;
 }
 #pragma scheduling on
 #pragma pop
@@ -1745,7 +1745,7 @@ void fn_802BAFF8(void ***arg0, int *arg1) {
     while ((entry = *(void **)arg0) != 0) {
         void *queue = *(void **)((char *)entry + 4);
         int *slot = 0;
-        void *pool = *(void * volatile *)&lbl_8055FA74;
+        void *pool = *(void * volatile *)&gRecordManager;
         int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;
