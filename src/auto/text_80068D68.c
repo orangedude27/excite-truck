@@ -12543,7 +12543,7 @@ void fn_80072570(void) {
     }
 }
 
-void btaDmQueueSearch(void *record) {
+void fn_800725B4(void *record) {
     /* Allocate a 0x1C-byte BTE buffer and copy the record into bta_dm_search_cb. */
     *(void **)(lbl_803C0B98 + 0x74) = GKI_getbuf(0x1C);
     memcpy(*(void **)(lbl_803C0B98 + 0x74), record, 0x1C);
