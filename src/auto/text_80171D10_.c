@@ -475,7 +475,7 @@ extern float lbl_80561A70, lbl_80561A74;
   pos[1] += bob;
   fn_801720FC(pos, -0x100, scale);
 }
-float fn_801725C8(float arg0) {
+float remapCrushEffectTime(float arg0) {
     /* Remap arg0 from the range [lbl_8043038C[2], lbl_8043038C[3]] to
        [lbl_8043038C[0], lbl_8043038C[1]], clamping the normalized value to [0, 1]. */
     extern float lbl_8043038C[];
@@ -2392,7 +2392,7 @@ int fn_80175A68(void *unused, float *arg0, float *arg1, int arg2, void *unused2,
   return 1;
 }
 extern int fn_801B3050(int);
-extern float fn_801725C8(float);
+extern float remapCrushEffectTime(float);
 #pragma paired_single off
 void fn_80175B0C(char *arg0) {
     float k = lbl_80561B04;
@@ -2418,7 +2418,7 @@ void fn_80175B0C(char *arg0) {
             a = lbl_80561A44;
             b = lbl_80561AFC;
         }
-        f25 = fn_801725C8(sCurrentGameTime);
+        f25 = remapCrushEffectTime(sCurrentGameTime);
         f26 = lbl_80561A38;
         f24 = lbl_80561B00;
         n = 0x13;
@@ -2502,7 +2502,7 @@ extern "C" void fn_80175D40(void *arg0) {
    if(isPositionClear(base)) {
     a=lbl_80561AF8;
     b=lbl_80561AFC;
-    f25=fn_801725C8(sCurrentGameTime);
+    f25=remapCrushEffectTime(sCurrentGameTime);
     f26=lbl_80561A38;
     f24=lbl_80561B00;
     n=0x13;
