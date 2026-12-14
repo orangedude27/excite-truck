@@ -11,25 +11,17 @@ extern void fn_8000D838(void *);
 /* RealName: InitFooState (static constructor): initializes a 5-word global state block
  * and a companion status word, then registers the state with the subsystem initializer. */
 void initFooState(void) {
-#define InitStateSubsys fn_8000D838
-#define gStateSubsysHandle fooStateDtorRecord
-#define gStateWords fooStateWords
-#define gStateStatus fooStateStatus
-    int v;
-    int *p;
-    InitStateSubsys(&gStateSubsysHandle);
-    p = gStateWords + 1;
-    gStateWords[0] = 0;
-    v = 0x7B;
-    gStateWords[1] = v;
-    gStateWords[2] = 0;
-    gStateWords[3] = 0;
-    gStateWords[4] = 0;
-    gStateStatus = 0x7F000000;
-#undef InitStateSubsys
-#undef gStateSubsysHandle
-#undef gStateWords
-#undef gStateStatus
+    int stateValue;
+    int *p; /* dead pointer kept only for codegen (opt_dead_assignments off) */
+    fn_8000D838(&fooStateDtorRecord); /* static-destructor record registrar */
+    p = fooStateWords + 1;
+    fooStateWords[0] = 0;
+    stateValue = 0x7B;
+    fooStateWords[1] = stateValue;
+    fooStateWords[2] = 0;
+    fooStateWords[3] = 0;
+    fooStateWords[4] = 0;
+    fooStateStatus = 0x7F000000;
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
