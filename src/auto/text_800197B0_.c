@@ -24,17 +24,17 @@ void *fn_80128668(void *);
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *destroyStaticGlobalObject1(void *object, s32 shouldFree) {
-    if (object != 0) {
-        if (object != 0) {
-            *(s32 *)object = 0;
-            *((s32 *)object + 1) = 0;
-            *((s32 *)object + 2) = 0;
+/* Destructor of the first global object registered by fn_8001971C: zeroes its three header words and, when shouldFree > 0, frees the block. */ void *destroyStaticGlobalObject1(void *globalObject, s32 shouldFree) {
+    if (globalObject != 0) {
+        if (globalObject != 0) {
+            *(s32 *)globalObject = 0;
+            *((s32 *)globalObject + 1) = 0;
+            *((s32 *)globalObject + 2) = 0;
         }
         if (shouldFree > 0)
-            fn_80128668(object);
+            fn_80128668(globalObject);
     }
-    return object;
+    return globalObject;
 }
 
 #pragma scheduling on
