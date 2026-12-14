@@ -1750,7 +1750,7 @@ s32 fn_8024BB7C(void *obj) {
 
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" void refreshContestValueTable(void *arg0) {
+/* Refresh a contest value table: ask the contest source object (+0x4C) through vtable slot 12 for the active entry's (event id, contest index), look that entry up and point the value table's rows at it. */ extern "C" void refreshContestValueTable(void *valueTable) {
     class Base {
     public:
         char pad[0xC];
@@ -1771,13 +1771,13 @@ extern "C" void refreshContestValueTable(void *arg0) {
         virtual void v11();
         virtual void v12(s32 *, s32 *);
     };
-    s32 out0;
-    s32 out1;
-    void *child = *(void **)((char *)arg0 + 0x4C);
+    s32 eventId;
+    s32 contestIndex;
+    void *contestSource = *(void **)((char *)valueTable + 0x4C);
 
     /* Query the child object for two ids via vtable slot 12, then apply the looked-up value to this object. */
-    ((Dummy *)child)->v12(&out0, &out1);
-    fn_80257BB8(arg0, *(s32 *)getEventContestEntry(out0, out1));
+    ((Dummy *)contestSource)->v12(&eventId, &contestIndex);
+    fn_80257BB8(valueTable, *(s32 *)getEventContestEntry(eventId, contestIndex));
 }
 #pragma scheduling on
 #pragma cplusplus off
