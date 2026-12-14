@@ -21,19 +21,19 @@ void *fn_801D0B34(void *object, int shouldDelete) {
     return object;
 }
 
-void *destroyRegisteredGlobal(void *object, int shouldDelete) {
+/* Deleting destructor for the global object registered at lbl_804386A8+0x0C by fn_801D0AA0: clears the object's three words and, when shouldDelete > 0, releases it through the C++ delete entry (MemFreeRing(ptr, 3)). */ void *destroyRegisteredGlobal(void *self, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
-    if (object != 0) {
-        if (object != 0) {
-            ((int *)object)[0] = 0;
-            ((int *)object)[1] = 0;
-            ((int *)object)[2] = 0;
+    if (self != 0) {
+        if (self != 0) {
+            ((int *)self)[0] = 0;
+            ((int *)self)[1] = 0;
+            ((int *)self)[2] = 0;
         }
         if (shouldDelete > 0)
-            fn_80128668(object);
+            fn_80128668(self);
     }
-    return object;
+    return self;
 }
 
 /* Reset the global key/value entry registry (table sEntryTable, live count sEntryCount) used by findEntryValue/fn_801D0C58/fn_801D0C84: zero the entry count and its companion counter lbl_8055E8DC. Called once while initializing the physics module. */
