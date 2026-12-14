@@ -2208,7 +2208,7 @@ void destroyDebugResources(void) {
  * (setActiveMaterialSet() reloads the skagbag field caches when the set changes) and, in
  * every view but "Advanced", narrows the skagbag tables to the object selected in
  * the viewer (skipped while it is on "All Objects"). */
-void fn_802B87F4(void) {
+void updateDebugViewerFrame(void) {
 #define uiFrame     gDebugHandler /* the "tedash.val" UI object fn_802B8744() creates */
 #define viewMode    gDebugViewMode /* 0 "Objects", 1 "Advanced", 2 "Material-Map", 3 "Road-Opacity" */
 #define matSetIndex lbl_8055FA3C /* which UMatSet (material set) the viewer is on */
