@@ -1263,18 +1263,18 @@ extern "C" f32 GetValue__Q46nw4hbm3snd6detail3LfoCFv(void *__restrict lfo) {
     return value;
 }
 
-extern "C" void *memorySoundArchiveCtor(void *arg0) {
+/* Construct a MemorySoundArchive: run base init, clear the +0x108 field, install its vtable, and init the embedded object at +0x10C. */ extern "C" void *memorySoundArchiveCtor(void *self) {
     /* Initialize this sound-archive object: run base init, clear +0x108,
      * install vtable lbl_80323238, and init the embedded object at +0x10C. */
     extern void fn_800F26D8(void *);
     extern void fn_800F2D28(void *, void *);
     extern u8 lbl_80323238[];
 
-    fn_800F26D8(arg0);
-    *(s32 *)((u8 *)arg0 + 0x108) = 0;
-    *(u8 **)arg0 = lbl_80323238;
-    fn_800F2D28((u8 *)arg0 + 0x10C, lbl_80323238);
-    return arg0;
+    fn_800F26D8(self);
+    *(s32 *)((u8 *)self + 0x108) = 0;
+    *(u8 **)self = lbl_80323238;
+    fn_800F2D28((u8 *)self + 0x10C, lbl_80323238);
+    return self;
 }
 
 extern "C" void *fn_800F26FC(void *, unsigned int);
