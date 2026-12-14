@@ -1661,14 +1661,14 @@ void* getRecordPlayerCount(void) {
 }
 
 /* Get the message data size for a message type; logs an error and returns -1 if unknown. */
-s32 getMessageDataSize(long arg0) {
-    char *entry;
+/* Return the byte size (+4 of the provider record) registered for a message fourCC type; unknown types panic with sUnknownMessageTypeMsg and return -1. */ s32 getMessageDataSize(long messageType) {
+    char *provider;
 
-    entry = findObjectProvider(arg0);
-    if (entry != 0) {
-        return *(s32 *)(entry + 4);
+    provider = findObjectProvider(messageType);
+    if (provider != 0) {
+        return *(s32 *)(provider + 4);
     }
-    Abend_Panic(sUnknownMessageTypeMsg, (long)fourCCToString(arg0));
+    Abend_Panic(sUnknownMessageTypeMsg, (long)fourCCToString(messageType));
     return -1;
 }
 
