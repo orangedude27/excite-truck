@@ -2187,7 +2187,7 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
     }
     return obstacle;
 }
-void fn_801AD750(void *arg0, void *arg1) {
+void constructDynamicObstacle(void *arg0, void *arg1) {
     fn_801A9AB0(arg0, arg1);
     *(int *)((char *)arg0 + 0x240) = *(int *)((char *)arg1 + 0x80);
     if (arg0 != 0) {
