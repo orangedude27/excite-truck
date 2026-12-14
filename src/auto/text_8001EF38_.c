@@ -39,7 +39,7 @@ typedef struct AchThresholdList {
  * counters at the head, then ACH_ENTRY_COUNT named per-object entries.
  * gAchievementProfileCounters holds one block per profile (4 of them, indexed by
  * getCurrentIdentSlot), gAchievementGlobalCounters the block in play and sPendingAchievementsBlock this
- * session's pending additions, merged into it by fn_8001F724/fn_8001F5BC. */
+ * session's pending additions, merged into it by fn_8001F724/mergeAchievementStats. */
 #define ACH_BLOCK_SIZE 0x820  /* size of one statistics block */
 #define ACH_COUNTER_COUNT 0x14 /* lifetime counters, indexed by counter id */
 #define ACH_NAME_OFFSET 0x50  /* first entry's name, from the block start */
@@ -424,7 +424,7 @@ void clearAchievementsBlocks(void) {
 #pragma scheduling on
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma opt_propagation off
-void fn_8001F5BC(const void *arg0, const void *arg1, int arg2)
+void mergeAchievementStats(const void *arg0, const void *arg1, int arg2)
 {
   int *a = (int *) arg0;
   int *b = (int *) arg1;
@@ -479,7 +479,7 @@ void fn_8001F5BC(const void *arg0, const void *arg1, int arg2)
  * gAchievementGlobalCounters (active achievements block) and resets the pending block.
  */
 void fn_8001F724(void) {
-#define AchMergeBlocks fn_8001F5BC
+#define AchMergeBlocks mergeAchievementStats
 #define sActiveAchievementsBlock gAchievementGlobalCounters
     ((void (*)())AchMergeBlocks)(sActiveAchievementsBlock, sPendingAchievementsBlock);
     memset(sPendingAchievementsBlock, 0, 0x820);
@@ -498,8 +498,8 @@ extern void activateSelectedIdentSlot(void);
 void fn_8001F780(void) {
     char *base = gAchievementProfileCounters;
     char *p = base + getCurrentIdentSlot() * ACH_BLOCK_SIZE;
-    ((void (*)())fn_8001F5BC)(p, gAchievementProfileCounters + 0x2080);
-    ((void (*)())fn_8001F5BC)(p, base + 0x28a0);
+    ((void (*)())mergeAchievementStats)(p, gAchievementProfileCounters + 0x2080);
+    ((void (*)())mergeAchievementStats)(p, base + 0x28a0);
     clearAchievementsBlocks();
     activateSelectedIdentSlot();
 }
