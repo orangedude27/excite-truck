@@ -5,7 +5,7 @@
 extern u8 *chainLinkRecords;
 typedef struct Rec54 { u32 w[21]; } Rec54;
 typedef struct Rec48 { u32 w[18]; } Rec48;
-extern int lbl_8055CB68;
+extern int fenceTextureHandle;
 extern int freeNewArrayBlock(int);
 extern long EventUnInstallHandler(long (*)(void *));
 extern void releaseTextureRef(int);
@@ -66,7 +66,7 @@ void fn_802A09B0(void) {
         *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x200) = 0;
         *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x254) = 0;
     }
-    lbl_8055CB68 = RegisterTextureByName(lbl_803498EC, 0);
+    fenceTextureHandle = RegisterTextureByName(lbl_803498EC, 0);
     Event_RegisterHandler((int)fn_802A0944, 6);
 }
 #pragma pop
@@ -83,10 +83,10 @@ void fn_802A0AF8(void) {
  * 64-record table that handler fills (the heap block carries a 0x10-byte header). */
 void shutdownChainLinkFence(void) {
     EventUnInstallHandler(fn_802A0944);
-    releaseTextureRef(lbl_8055CB68);
+    releaseTextureRef(fenceTextureHandle);
     {
         int tableAddress = (int)chainLinkRecords;
-        lbl_8055CB68 = -2; /* RegisterTextureByName's "no texture" handle value */
+        fenceTextureHandle = -2; /* RegisterTextureByName's "no texture" handle value */
         if (tableAddress != 0) freeNewArrayBlock(tableAddress - 0x10);
         chainLinkRecords = 0;
     }
@@ -151,7 +151,7 @@ void fn_802A0B54(void) {
     float f4;
     u8 *record;
     int temp;
-    DrawList_ResetAndBeginMode2(lbl_8055CB68);
+    DrawList_ResetAndBeginMode2(fenceTextureHandle);
     scale = lbl_805646D8;
     add = lbl_805646DC;
     outer = 0;
