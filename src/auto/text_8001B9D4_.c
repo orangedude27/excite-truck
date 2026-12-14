@@ -1299,7 +1299,7 @@ extern "C" s32 getContestName(s32 contestIdx) {
 #pragma cplusplus off
 
 #pragma scheduling on
-void finalizeInContext(s32 contextIndex) {
+/* Save the current context index, switch to contextIndex, run its finalize step, then restore the previous context. */ void finalizeInContext(s32 contextIndex) {
     /* Save the current context index, switch to contextIndex, run its finalize step,
        then restore the previous context. */
     s32 savedContextIndex;
