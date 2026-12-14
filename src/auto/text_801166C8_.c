@@ -3853,13 +3853,13 @@ s32 unlinkTickNode(void *list, void *node) {
 #pragma pop
 /* OS alarm handler: recovers the owner object (alarm at +8), and if it has an
  * active work flag at +0x30, runs tickWorkManager on it with interrupts disabled. */
-void workManagerAlarmHandler(s32 alarmPtr) {
-    s32 owner;
+/* Bink tick alarm handler: recovers the tick object from its embedded OSAlarm (+8) and, when the tick is running its listener list (+0x30 non-NULL), advances it via tickWorkManager with interrupts enabled. */ void workManagerAlarmHandler(s32 alarm) {
+    s32 tick;
     s32 savedInterrupts;
-    owner = alarmPtr - 8;
-    if (owner != 0 && *(s32 *)(owner + 0x30) != 0) {
+    tick = alarm - 8;
+    if (tick != 0 && *(s32 *)(tick + 0x30) != 0) {
         savedInterrupts = OSEnableInterrupts();
-        tickWorkManager(owner);
+        tickWorkManager(tick);
         OSRestoreInterrupts(savedInterrupts);
     }
 }
