@@ -2027,7 +2027,7 @@ void fn_80181700(void *self, int flag) {
 }
 
 /* Stop the sound/event on a slot when it is valid and its owner is not type 0x11. */
-void fn_80181720(void *arg0) {
+void updateTiltHistoryForPad(void *arg0) {
     if (*(int *)((char *)arg0 + 8) >= 0 && getCameraMode(*(int *)((char *)arg0 + 4)) != 0x11) {
         RjoyUpdateTiltHistory(*(int *)((char *)arg0 + 8));
     }
