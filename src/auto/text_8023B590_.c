@@ -9,15 +9,15 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void initStaticStateBlock4(void) {
-    int value;
-    int *slotPtr;
+    int paramValue;
+    int *parameterBase;
 
     /* Initialize/reset this module's state and its parameter block. */
     fn_8000D838(&gStateDtorRecord4);
-    slotPtr = gStateWords4 + 1;
+    parameterBase = gStateWords4 + 1;
     gStateWords4[0] = 0;
-    value = 0x7B;
-    gStateWords4[1] = value;
+    paramValue = 0x7B;
+    gStateWords4[1] = paramValue;
     gStateWords4[2] = 0;
     gStateWords4[3] = 0;
     gStateWords4[4] = 0;
