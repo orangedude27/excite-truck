@@ -291,11 +291,11 @@ extern "C" void updateSoundAndEffects(void) {
 #pragma cplusplus off
 #pragma dont_inline on
 /* If the pending player reset flag is set, run reset handling for each active player slot (0-7) and clear the flag. */
-void applyPendingTuningReset(void) {
-    int playerIndex;
+/* If a tuning reset is pending (gPendingTuningReset), re-apply vehicle tuning for every active player slot 0-7 and clear the flag. */ void applyPendingTuningReset(void) {
+    int carIndex;
     if (gPendingTuningReset != 0) {
-        for (playerIndex = 0; playerIndex < 8; playerIndex++) {
-            if (getRegisteredObject(playerIndex) != 0) {
+        for (carIndex = 0; carIndex < 8; carIndex++) {
+            if (getRegisteredObject(carIndex) != 0) {
                 applyVehicleTuning();
             }
         }
