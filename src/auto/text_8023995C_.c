@@ -5,7 +5,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 extern void fn_8000D838(void *);
 extern s32 sGlobalStateBlock[];
-extern s32 lbl_8055F0F0;
+extern s32 sStateDtorRecord;
 extern s32 lbl_8055F0F8;
 
 #pragma scheduling invalid_target
@@ -15,7 +15,7 @@ void initStateBlockDefaults(void) {
     /* Initialize global UI/state block: reset slots, set default value 0x7B, set color 0x7F000000. */
     s32 value;
     s32 *state;
-    fn_8000D838(&lbl_8055F0F0);
+    fn_8000D838(&sStateDtorRecord);
     state = sGlobalStateBlock + 1;
     sGlobalStateBlock[0] = 0;
     value = 0x7B;
