@@ -305,21 +305,14 @@ void fn_8026B6D0(void) {
     memset(stateTable, 0, 0x80);
 }
 #pragma scheduling on
-/* For each player/slot, refresh its per-frame state when this subsystem is active.
- * RealName: unknown (rename_symbol disabled). jumpCamCircleCount = active slot/player count (or >0 flag), getDeitySlotCount() = player count, updateJumpCamSlot(i) = update slot i. */
+/* Refresh every JumpCam slot for the current player count when the circle table is non-empty. */
 void updateAllJumpCamSlots(void) {
-#define activeCount jumpCamCircleCount
-#define getPlayerCount getDeitySlotCount
-#define updateSlot updateJumpCamSlot
-    int i;
-    if (activeCount > 0) {
-        for (i = 0; i < getPlayerCount(); i++) {
-            updateSlot(i);
+    int slot;
+    if (jumpCamCircleCount > 0) {
+        for (slot = 0; slot < getDeitySlotCount(); slot++) {
+            updateJumpCamSlot(slot);
         }
     }
-#undef activeCount
-#undef getPlayerCount
-#undef updateSlot
 }
 
 /* If slot slotIndex is active (its 'on' byte set), copy that slot's float value
