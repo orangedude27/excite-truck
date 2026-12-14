@@ -445,7 +445,7 @@ extern "C" void advanceDroneAlongPath(void *drone, float dt) {
 
 #pragma push
 #pragma processor 750
-extern "C" void drawDroneObject(void *obj) {
+/* If the drone object is active, save its draw scalar, apply its model transform, then restore the scalar. */ extern "C" void drawDroneObject(void *obj) {
     /* If the object is active, save its float field, apply its transform, then restore it. */
     if (*(int *)((char *)obj + 4) != 0) {
         float savedValue = setGlobalDrawScalar(*(float *)((char *)obj + 0x6C));
