@@ -2199,7 +2199,7 @@ void fn_801C7A28(void) {
 extern f64 atof(const char *);
 /* Parses the input line as a float, stores it as the menu position Z with X/Y zeroed,
  * and clears the input line. */
-void fn_801C7A6C(void) {
+void setMenuPositionZ(void) {
     f32 value = (f32)atof(consoleLine);
     lbl_80438498.x = lbl_80562970;
     lbl_80438498.y = lbl_80562970;
@@ -2870,7 +2870,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0xd0)) = items;
   items[0].name = (void *) (base + 0x7f8);
-  items[0].callback = (void *) fn_801C7A6C;
+  items[0].callback = (void *) setMenuPositionZ;
   items[0].id = 0xe;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xd0)));
