@@ -33,10 +33,10 @@ extern char lbl_80339A20[]; /* "anim: release_buffer: unknown buffer %p" */
 s32 acquireAnimBuffer(void) {
     s32 i;
     s32 buffer;
-    u8 *inUsePtr;
+    u8 *slotFlag;
 
-    for (i = 0, inUsePtr = (u8 *)sAnimBufferInUse; i < 8; ++inUsePtr, ++i) {
-        if (*inUsePtr == 0) {
+    for (i = 0, slotFlag = (u8 *)sAnimBufferInUse; i < 8; ++slotFlag, ++i) {
+        if (*slotFlag == 0) {
             buffer = sAnimBufferPool[i];
             sAnimBufferInUse[i] = 1;
             return buffer;
