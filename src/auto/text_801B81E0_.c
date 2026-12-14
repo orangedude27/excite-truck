@@ -579,7 +579,7 @@ extern "C" void fn_801B880C(void) {
 }
 #pragma cplusplus on
 /* Forward to the arena-event master (gArenaMaster) via its f14 vtable slot. */
-extern "C" void fn_801B8820(void) {
+extern "C" void drawArenaMaster(void) {
     ((Dummy_801B8318 *)gArenaMaster)->f14();
 }
 #pragma cplusplus on
