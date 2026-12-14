@@ -30,15 +30,15 @@ void constructCarBase(void);
 void fn_80182074(void);
 void stampCarPhysicsTime(void);
 int fn_80265D38(void *, int);
-extern char lbl_80333C48[];
+extern char gLocalCarVTable[];
 extern float PSVECDotProduct(float *, float *);
 #pragma scheduling invalid_target
-/* Constructor for the object whose vtable is lbl_80333C48: run the base constructor,
+/* Constructor for the object whose vtable is gLocalCarVTable: run the base constructor,
  * bind the subobject at +0x270C, then install the derived vtable and return self. */
 void *constructLocalCar(void *self, void *subobject) {
     constructCarBase();
     *(void **)((char *)self + 0x270C) = subobject;
-    *(void **)self = lbl_80333C48;
+    *(void **)self = gLocalCarVTable;
     return (void *)((char *)self + 0);
 }
 
@@ -163,7 +163,7 @@ extern "C" void setTruckSubobject(void *truck, void **newSubobject) {
     };
     void *sub;
     if (truck != 0) {
-        *(void **)truck = &lbl_80333C48;
+        *(void **)truck = &gLocalCarVTable;
         fn_80265D3C(truck);
         sub = *(void **)((char *)truck + 0x270C);
         ((Obj *)sub)->f8();
