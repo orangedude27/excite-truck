@@ -549,7 +549,7 @@ void fn_801ECC70(void *vehicleRender) {
 #pragma pop
 
 #pragma scheduling invalid_target
-long getVehicleEffectPassGroup(unsigned int vehicleRender) {
+/* Return the update group (1/0) a vehicle render object belongs to: the player's own car or one with a pending owner effect uses the per-player effect pass. */ long getVehicleEffectPassGroup(unsigned int vehicleRender) {
     /* Which update group a vehicle render object (the pointers kept in the
      * gCarEffectIdTable[] table) belongs to: 1 for the ones that take the
      * per-player effect pass of drawVehiclesForPass (called there with key 0) - the
