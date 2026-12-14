@@ -1096,7 +1096,7 @@ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject
  * If the global state is valid, returns the byte at offset +0x5C of the
  * arg0-th 0x88-byte entry in the array pointed to by gAutomationList->items;
  * otherwise returns 0. */
-unsigned char fn_801671AC(int index) {
+unsigned char getAutomationFlag5C(int index) {
     void *state;
     if (!((int (*)(void))isSystemReady)()) {
         return 0;

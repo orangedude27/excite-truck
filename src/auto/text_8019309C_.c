@@ -3127,7 +3127,7 @@ void easeAIDriverOutputPoint(void *driver, void *out) {
     outPt[1] = *((float *)&lerped64 + 1);
 }
 
-extern int fn_801671AC(int);
+extern int getAutomationFlag5C(int);
 extern int fn_8015FBCC(void *, float *, int, int, float, float);
 extern float fn_801973FC(float *, float *, void *);
 typedef struct { float x, y; } Vec2_801973FC;
@@ -3162,7 +3162,7 @@ void steerAIDriverOutputVector(void *state, float *out) {
      * the entry threshold: normalize, project onto the driver's path, blend in the
      * projected direction and set the steering/active state flags. */
     if (driverSpeed > SPEED_ENTRY_THRESHOLD) {
-        settingIndex = fn_801671AC(driverSetting);
+        settingIndex = getAutomationFlag5C(driverSetting);
         obj = driverObject;
         dir[0] = *(float *)((char *)obj + 0x70);
         dir[1] = *(float *)((char *)obj + 0x78);
