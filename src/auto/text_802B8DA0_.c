@@ -89,7 +89,7 @@ extern char lbl_8034A990[];
 extern char lbl_8034AA1C[];
 extern void fn_802B8AE0(void *, void *);
 extern void fn_802B9CF4(void *);
-extern void *fn_802B9C9C(void *, s32);
+extern void *destroyRecordManagerRecord(void *, s32);
 extern void *gTreeShadowListPool;
 extern char sRenderEntryList[];
 extern int lbl_8055FA6C, lbl_8055FA70;
@@ -824,7 +824,7 @@ void fn_802B9B68(void)
   if (manager != 0)
   {
     memory = ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0);
-    manager->records = ((void *(*)(void *, void (*)(void *), void *(*)(void *, s32), int, int)) constructNewArray)(memory, fn_802B9CF4, fn_802B9C9C, 0x10, 0x500);
+    manager->records = ((void *(*)(void *, void (*)(void *), void *(*)(void *, s32), int, int)) constructNewArray)(memory, fn_802B9CF4, destroyRecordManagerRecord, 0x10, 0x500);
     manager->count = 0x500;
     manager->index = 0;
     manager->allocation = manager->records;
@@ -853,7 +853,7 @@ void fn_802B9B68(void)
 }
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *fn_802B9C9C(void *object, s32 shouldFree) {
+void *destroyRecordManagerRecord(void *object, s32 shouldFree) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
@@ -988,14 +988,14 @@ clear = 0;
     struct RecordManager *recordManager = (struct RecordManager *)*managerSlot;
     /* Shuts the record manager down: frees its slot pool, destroys the record
      * array with the MSL array helper freeArrayWithCallback (__vec_delete), which runs the
-     * record destructor fn_802B9C9C over every record and frees the block, then
+     * record destructor destroyRecordManagerRecord over every record and frees the block, then
      * clears the bookkeeping, frees the manager itself and leaves *managerSlot
      * NULL.  fn_802B9D08 calls it with &lbl_8055FA74. */
     if (recordManager != 0) {
         if (recordManager != 0) {
             fn_802B9FC0(recordManager);
             if ((char *)recordManager + 4 != 0) {
-                freeArrayWithCallback((int)recordManager->recordArray, (void (*)(void))fn_802B9C9C);
+                freeArrayWithCallback((int)recordManager->recordArray, (void (*)(void))destroyRecordManagerRecord);
                 if ((char *)recordManager + 4 != 0) {
                     recordManager->records = 0;
                     recordManager->nextRecord = 0;
