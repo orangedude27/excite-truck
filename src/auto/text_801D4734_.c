@@ -154,7 +154,7 @@ extern "C" void fn_801D4734(void) {
     struct Mgr { virtual void v0(); virtual int v1(void *); virtual void v2(); virtual char *v3(void *); };
     extern char lbl_80338460;
     extern char gActionSequenceEffect[];
-    extern signed char lbl_8055E954;
+    extern signed char gActionSequenceEffectActive;
     extern float lbl_80562AD8;
     extern void *createSound3D(void *, int, void *, void *);
     extern void loadActionSequences(char *);
@@ -165,7 +165,7 @@ extern "C" void fn_801D4734(void) {
     void *manager;
     Mgr *m;
     int zero = 0;
-    lbl_8055E954 = 1;
+    gActionSequenceEffectActive = 1;
     obj = createSound3D(&base[zero], 5, gActionSequenceEffect + 8, gActionSequenceEffect + 0x14);
     *(void **)gActionSequenceEffect = obj;
     if (obj != 0) {
@@ -207,13 +207,13 @@ int fn_801D481C(void) {
 }
 
 #pragma cplusplus on
-extern "C" signed char lbl_8055E954;
+extern "C" signed char gActionSequenceEffectActive;
 extern "C" char gActionSequenceEffect[];
 extern "C" void destroyAllActionSequences(void);
 extern "C" void fn_801D483C(void) {
     /* Clears the active flag, releases the global object at gActionSequenceEffect (virtual slot 2, arg 1) if present, and runs cleanup. */
     struct TObjD1Arg { virtual void d0(int); };
-    lbl_8055E954 = 0;
+    gActionSequenceEffectActive = 0;
     TObjD1Arg *obj = *(TObjD1Arg **)gActionSequenceEffect;
     if (obj != 0) {
         obj->d0(1);
