@@ -272,7 +272,7 @@ extern "C" void loadJumpCamCircles(void) {
 #pragma cplusplus reset
 #pragma pop
 
-void loadFeedbackSfx(void) {
+/* Load the feedback-SFX value file, read the effects-volume option and create the two feedback sounds. */ void loadFeedbackSfx(void) {
 #define heartSfx lbl_8055F4D0
 #define whoshSfx lbl_8055F4CC
     /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
