@@ -15,6 +15,8 @@ template <typename charT> u32 TextWriterBase<charT>::mFormatBufferSize = 0x100;
 template <typename charT> charT* TextWriterBase<charT>::mFormatBuffer;
 template <typename charT> TagProcessorBase<charT> TextWriterBase<charT>::mDefaultTagProcessor;
 
+/* Default TextWriterBase constructor: zero char/line spacing, tab width 4,
+ * drawing off, and the shared default tag processor. */
 template <typename charT>
 TextWriterBase<charT>::TextWriterBase() :
     mCharSpace(0.0f),
