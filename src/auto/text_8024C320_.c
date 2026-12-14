@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *gStaticDtorNode;
+extern void *sModuleStaticDtorRecord;
 extern s32 gModuleInitFlag;
 extern s32 gUiStateWords[];
 void fn_8000D838(void *);
@@ -14,9 +14,9 @@ void initModuleStatics(void) {
     s32 value;
     s32 *slotPtr;
 
-    /* Register gStaticDtorNode on the static-destructor list, reset the
+    /* Register sModuleStaticDtorRecord on the static-destructor list, reset the
        5-word gUiStateWords block (word 1 = 0x7B) and set gModuleInitFlag. */
-    fn_8000D838(&gStaticDtorNode);
+    fn_8000D838(&sModuleStaticDtorRecord);
     slotPtr = gUiStateWords + 1;
     gUiStateWords[0] = 0;
     value = 0x7B;
