@@ -217,20 +217,24 @@ void* fn_802C83C4(void) {
 void DrawList_init(void) {
 #pragma push
 #pragma scheduling 603
+    /* Drawlist module init: reset the view matrix to identity, clear the camera
+     * state (aspect 10/10 = 1), allocate the model display entry pools, apply
+     * the default projection/fog/transform/display/cull state, and load the
+     * "display_type" option with its reload callback when options are active. */
     int ten = 10;
-    float *dst = (float *)lbl_804C1410;
-    *dst++ = 1.0f;
-    *dst++ = 0.0f;
-    *dst++ = 0.0f;
-    *dst++ = 0.0f;
-    *dst++ = 1.0f;
-    *dst++ = 0.0f;
-    *dst++ = 0.0f;
-    *dst++ = 0.0f;
-    *dst++ = 1.0f;
-    *dst++ = 0.0f;
-    *dst++ = 0.0f;
-    *dst++ = 0.0f;
+    float *viewMatrix = (float *)lbl_804C1410;
+    *viewMatrix++ = 1.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 1.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 1.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 0.0f;
+    *viewMatrix++ = 0.0f;
     lbl_8055FC5C = 0;
     lbl_8055FC60 = 0;
     lbl_8055FC64 = (void *)ten;
