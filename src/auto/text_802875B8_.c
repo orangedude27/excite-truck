@@ -103,7 +103,7 @@ extern void initEffectSystem(void);
 extern void fn_802AB21C(void);
 extern void fn_8028DFB0(void);
 typedef struct Obj { void **vtable; } Obj;
-void* fn_802875B8(void* object, s32 shouldDelete) {
+void* resetAndFreeObject(void* object, s32 shouldDelete) {
     /* Clears a 3-word object header and frees it when requested (global destructor). */
     if (object != 0) {
         if (object != 0) {

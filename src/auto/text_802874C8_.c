@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern void fn_80287668(void);
 extern void fn_80287610(void);
-extern void fn_802875B8(void);
+extern void resetAndFreeObject(void);
 extern void __register_global_object(void *, void *, void *, ...);
 extern unsigned int lbl_804B2FF8[];
 extern int lbl_8055F678;
@@ -47,5 +47,5 @@ void fn_802874C8(void) {
     obj[2] = 5;
     obj[1] = 0;
     ((void (*)(void *, void *, void *))__register_global_object)(
-        (void *)obj, fn_802875B8, (void *)(base + 0xd4));
+        (void *)obj, resetAndFreeObject, (void *)(base + 0xd4));
 }
