@@ -18,7 +18,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Pop a node from the global free list (freePhobListHead), or log "PhobList: out of nodes" and return NULL. */
-void *fn_801B5F40(void) {
+void *popFromPhobList(void) {
 #define sFreeNodeHead freePhobListHead
 #define sOutOfNodesMsg phobListStrings
     void *node = sFreeNodeHead;
@@ -163,12 +163,12 @@ static inline s32 GridCell(f32 v) {
     }
 }
 #pragma sym on
-extern void *fn_801B5F40(void);
+extern void *popFromPhobList(void);
 extern void __AXPushCallbackStack(void *);
 extern char lbl_80335F20[];
 void pushOntoPhobList(void **head, s32 value) {
     /* Allocate a node, store the value, and push it onto the front of the list. */
-    void *node = fn_801B5F40();
+    void *node = popFromPhobList();
     *(s32 *)node = value;
     *(void **)((u8 *)node + 4) = *head;
     *head = node;
