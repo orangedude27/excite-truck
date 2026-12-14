@@ -40,7 +40,7 @@ extern void drawSolidQuad(int, float, float, float, float);
 extern char *getLocalizedText(const char *);
 extern void setUiText(int, const char *, const char *, const char *, ...);
 extern void boundedSprintf(char *, int, const char *, ...);
-extern char *fn_8000C69C(void);
+extern char *getMenuStateLabel(void);
 extern void computeHighlightPulse(unsigned char *, float *, unsigned int *, int);
 extern void hudDrawWidgetArt(int, Item8020D2D4 *, const char *, int, ...);
 extern void hudSetEntryText(Item8020D2D4 *, const char *, const char *);
@@ -360,7 +360,7 @@ extern "C" void fn_8020D2D4(void)
               break;
 
             case 4:
-              boundedSprintf(buf110, 0x20, fmt + 0x84, fn_8000C69C());
+              boundedSprintf(buf110, 0x20, fmt + 0x84, getMenuStateLabel());
               break;
 
             default:
