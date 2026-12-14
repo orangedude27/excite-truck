@@ -1111,7 +1111,7 @@ s32 getDebugViewScale(void);
     return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
 }
 
-s16 fn_802B6ED8(s32 base, s32 index, u32 count) {
+s16 cellIndexToDebugCoord2(s32 base, s32 index, u32 count) {
     /* Compute a signed 16-bit offset position: center by half the count (>> 1),
      * scale the index delta by getDebugViewScale(), and add to base. */
     return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
@@ -1169,11 +1169,11 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
     width = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x20)));
     if (gDebugViewMode == 5)
     {
-      f32 temp = lbl_80564C58 * ((f32) fn_802B6ED8(yBase, 0, height));
+      f32 temp = lbl_80564C58 * ((f32) cellIndexToDebugCoord2(yBase, 0, height));
       f32 raw = (f32) cellIndexToDebugCoord(xBase, 0, width);
       sp[2] = lbl_80564C58 * raw;
       sp[3] = temp;
-      temp = lbl_80564C58 * ((f32) fn_802B6ED8(yBase, height - 1, height));
+      temp = lbl_80564C58 * ((f32) cellIndexToDebugCoord2(yBase, height - 1, height));
       raw = (f32) cellIndexToDebugCoord(xBase, width - 1, width);
       sp[1] = temp;
       sp[0] = lbl_80564C58 * raw;
