@@ -25,18 +25,22 @@ void releaseParamEntryRegistry(int *arg0);
 extern float lbl_805617D0;
 int stricmp(const char *, const char *);
 void fn_80136594(int *, void *, void *);
-void* destroyBonusListenerList(void* arg0, s32 arg1) {
+/* Deleting-destructor: clear the list header's items/count/capacity fields, then
+   free the object through operator delete (MemFreeRing, pool 3) when shouldDelete > 0. */
+void* destroyBonusListenerList(void* list, s32 shouldDelete) {
+#define freeCppObject fn_80128668  /* C++ "new" deallocator: MemFreeRing(obj, 3) */
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            *(s32 *)arg0 = 0;
-            *((s32 *)arg0 + 1) = 0;
-            *((s32 *)arg0 + 2) = 0;
+    if (list != 0) {
+        if (list != 0) {
+            *(s32 *)list = 0;
+            *((s32 *)list + 1) = 0;
+            *((s32 *)list + 2) = 0;
         }
-        if (arg1 > 0)
-            fn_80128668(arg0);
+        if (shouldDelete > 0)
+            freeCppObject(list);
     }
-    return arg0;
+    return list;
+#undef freeCppObject
 }
 
 #pragma dont_inline on
