@@ -1546,7 +1546,7 @@ void fn_80032004(void) {
 extern u32 fn_8003010C(u32);
 extern void AIStartDMA(void);
 extern s32 lbl_8055D768;
-void AXOutInit(s32 arg0) {
+/* Initialize the AX output engine: reset frame/ring state, zero the three DSP output buffers and flush them, init the DSP task, register the AI callback, set the remote buffer pointers and start the AI DMA. */ void AXOutInit(s32 ringMode) {
     u32 i;
     void *buffers[4];
     u32 *p1;
@@ -1555,7 +1555,7 @@ void AXOutInit(s32 arg0) {
 
     AXOutFrame = 0;
     AXOutDmaBufIndex = 0;
-    AXOutputRingMode = arg0;
+    AXOutputRingMode = ringMode;
     lbl_8055D768 = 0;
 
     p1 = (u32 *)__AXOutBuffer;
