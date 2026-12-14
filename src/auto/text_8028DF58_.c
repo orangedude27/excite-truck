@@ -798,7 +798,7 @@ inner_check:
  * EF_NO_TEXTURE when no later group holds an emitter.  `lists` is the base of the
  * nine EfList groups (0x104 bytes each); nextList walks them for the count test
  * while the call recomputes each group's address from `lists`. */
-int findNextSharedEmitterTexture(int *lists, int index, int excludeTexId) {
+/* First texture shared with the next non-empty priority group's emitter list. */ int findNextSharedEmitterTexture(int *lists, int index, int excludeTexId) {
     int next;
     int *nextList;
     next = index + 1;
