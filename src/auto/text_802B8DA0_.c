@@ -112,18 +112,18 @@ void destroyRoadObjectPool(void *);
 void destroyRenderEntry(void *);
 void destroyRecordManager(void **);
 int releaseTextureRef(void);
-void* destroyRenderEntryCache(void* arg0, s32 arg1) {
+/* Scalar deleting destructor for the render-entry cache list: zeroes its header and frees it when deletingFlag > 0. */ void* destroyRenderEntryCache(void* object, s32 deletingFlag) {
     /* Destroy a small struct by clearing its three fields and optionally freeing it. */
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            *(s32 *)arg0 = 0;
-            *((s32 *)arg0 + 1) = 0;
-            *((s32 *)arg0 + 2) = 0;
+    if (object != 0) {
+        if (object != 0) {
+            *(s32 *)object = 0;
+            *((s32 *)object + 1) = 0;
+            *((s32 *)object + 2) = 0;
         }
-        if (arg1 > 0)
-            fn_80128668(arg0);
+        if (deletingFlag > 0)
+            fn_80128668(object);
     }
-    return arg0;
+    return object;
 }
 
 void* fn_802B8DF8(void* arg0, s32 arg1) {
