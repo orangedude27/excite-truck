@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055E608;
+extern int sCtorDtorRecord;
 extern int lbl_8055E610;
 extern int lbl_80435728[];
 extern int fn_8000D838(int *);
@@ -12,7 +12,7 @@ void fn_801AE5B0(void) {
 #define stateWord  lbl_8055E610
 #define stateBlock lbl_80435728
     int v;
-    fn_8000D838(&lbl_8055E608);
+    fn_8000D838(&sCtorDtorRecord);
     *(volatile int *)&stateWord = 0x7F000000;
     ((volatile int *)stateBlock)[0] = 0;
     v = 0x7B;
