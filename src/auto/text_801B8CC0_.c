@@ -26,7 +26,7 @@ extern void Abend_Log(const char *, ...);
 extern long appendEventRecord(long, long, long);
 extern float PSVECDotProduct(const float *, const float *);
 extern void resetCarToSavedPose(void *);
-extern void fn_80189C64(void *, void **);
+extern void clearTrailerCarPendingFlag(void *, void **);
 extern void fn_8018A08C(void *);
 extern void fn_801AD148(void *, float *, void *, float, float, float);
 extern void fn_801AD28C(void *, float *, void *, void *, float, float, float);
@@ -373,7 +373,7 @@ extern "C" void *createTrailerCar(void) {
     f32 anchorZ;
     f32 forwardSpeed;
     struct TrlrCar *car = (struct TrlrCar *)trailerCarList[playerIndex];
-    ((void (*)(void *))fn_80189C64)(car); /* drop its pending flag and zero +0x26A8 */
+    ((void (*)(void *))clearTrailerCarPendingFlag)(car); /* drop its pending flag and zero +0x26A8 */
     offset[0] = car->carPos.x - car->anchorPos.x;
     offset[1] = car->carPos.y - car->anchorPos.y;
     offset[2] = car->carPos.z - car->anchorPos.z;
@@ -820,8 +820,8 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
         event.p[4] = carWorld.y;
         event.p[5] = carWorld.z;
         appendEventRecord(6, (long)&event, 0x54);
-        ((void (*)(void *))fn_80189C64)(car);
-        ((void (*)(void *))fn_80189C64)(car->player);
+        ((void (*)(void *))clearTrailerCarPendingFlag)(car);
+        ((void (*)(void *))clearTrailerCarPendingFlag)(car->player);
     }
 }
 #pragma scheduling on

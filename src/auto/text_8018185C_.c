@@ -1080,7 +1080,7 @@ void resetCarToSavedPose(void *object) {
 }
 
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
-extern void updateVehicleScale(void *, float), fn_80189C64(void *), fn_8018B0D0(void *, int);
+extern void updateVehicleScale(void *, float), clearTrailerCarPendingFlag(void *), fn_8018B0D0(void *, int);
 extern int fn_801BF1B8(int, int), isReplayPlayback(void);
 extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), fn_8013605C(void *);
 extern void *fn_801B2ED0(int);
@@ -1156,7 +1156,7 @@ extern "C" void resetVehicleState(void *veh) {
     *(float *)(p + 0x26f4) = 0.0f;
     *(float *)(p + 0x26f8) = 0.0f;
     *(float *)(p + 0x26fc) = 0.0f;
-    fn_80189C64(p);
+    clearTrailerCarPendingFlag(p);
     *(int *)(p + 0x24) = *(int *)(p + 0x28);
     fn_8018B0D0(p, 0);
 
@@ -2179,7 +2179,7 @@ void fn_8018956C(void *arg0, float *arg1, float *arg2, int mode, void *obj, int 
     V3 *msrc;
     int *src = (int *)arg1;
 
-    fn_80189C64(arg0);
+    clearTrailerCarPendingFlag(arg0);
     mag = PSVECMag(arg1);
     flag = 0;
     if (obj != 0 && mode == 0x6d) {
@@ -2327,9 +2327,9 @@ int drawMeshWireframe(int, f32 *);
 void **getArenaMaster(void);
 int fn_801BF1B8(int, int);
 extern f32 lbl_80561CAC;
-#pragma dont_inline fn_80189C64
+#pragma dont_inline clearTrailerCarPendingFlag
 /* Clears the pending flag and notifies its handler, then resets the object's timer. */
-void fn_80189C64(void *object) {
+void clearTrailerCarPendingFlag(void *object) {
 #define sZero lbl_80561CAC
     if (*(unsigned char *)((char *)object + 0x26AC) != 0) {
         *(unsigned char *)((char *)object + 0x26AC) = 0;
@@ -2360,7 +2360,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((float *)((char *)arg0 + 0x144)) = 0.0f;
 
     fn_8017B6A8(arg0);
-    fn_80189C64(arg0);
+    clearTrailerCarPendingFlag(arg0);
 
     matrix = *(const Mtx48_89CB4 *)arg1;
 
