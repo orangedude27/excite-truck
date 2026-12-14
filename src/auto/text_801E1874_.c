@@ -113,7 +113,7 @@ typedef struct WeatherSound {
  * weather state block with it: what precipitation falls, whether lightning
  * flashes with it, whether it is night, and the "fog" group's colour, start,
  * stop and density.  getWeatherState calls it the first time the weather is asked
- * for, and fn_801E1D20/fn_801E1D2C clear gWeatherLoaded to make it run again. */
+ * for, and fn_801E1D20/markWeatherParametersStale clear gWeatherLoaded to make it run again. */
 extern "C" int loadWeatherState(void) {
  struct Vec3 { float x,y,z; };
  /* A named group of values inside the parameter object.  This ABI keeps the
@@ -233,7 +233,7 @@ void fn_801E1D20(void) {
     gWeatherLoaded = 0;
 }
 
-void fn_801E1D2C(void) {
+void markWeatherParametersStale(void) {
     /* Mark the weather parameters stale so they are reloaded on the next pass. */
     gWeatherLoaded = 0;
 }

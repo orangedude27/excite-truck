@@ -87,7 +87,7 @@ extern void fn_801D0BF4(void);
 extern void fn_801B6614(void);
 extern void fn_801AE5AC(void);
 extern void shutdownDriverInterfaces(void);
-extern void fn_801E1D2C(void);
+extern void markWeatherParametersStale(void);
 extern void shutdownPhysicsListeners(void);
 extern void notifyPhysicsListeners(void);
 extern void armPhysicsFadeIn(void);
@@ -243,7 +243,7 @@ void shutdownPhysicsModule(void) {
     shutdownDriverInterfaces();
     MemStreamPtr_destroy(sPhysicsDebugStream);
     MemStream_destroy(sPhysicsWorkStream);
-    fn_801E1D2C();
+    markWeatherParametersStale();
     sPhysicsModuleActive = 0;
 }
 
