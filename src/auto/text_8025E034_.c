@@ -72,7 +72,7 @@ extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(void *);
 extern void *fn_8025FA18(void);
 extern void populateTimesScreen(void *);
-extern void *fn_8025F9C0(void *);
+extern void *initTimesRowObject(void *);
 extern void fn_8025F9B8(void *, int);
 extern int fn_8025E678(void);
 extern int fn_8025ECBC(void);
@@ -123,7 +123,7 @@ void fn_8025E034(void)
         for (i = 0; i < 6; i++) {
             void *obj = operatorNew(0x30, str + 0xC);
             if (obj != 0)
-                obj = fn_8025F9C0(obj);
+                obj = initTimesRowObject(obj);
             ctx.objs[i] = obj;
             fn_8025F9B8(obj, (int)ctx.heap);
         }
@@ -1015,7 +1015,7 @@ void fn_8025F9B8(void* seqObj, int heap) {
     *(int*)((char*)seqObj + 0x18) = heap;
 }
 
-void* fn_8025F9C0(void* self) {
+void* initTimesRowObject(void* self) {
     /* Initialize this object: clear fields, install vtable lbl_80345A30, and open the resource named by lbl_80345A1C. */
     *(int*)((char*)self + 0x14) = 0;
     *(void**)self = lbl_80345A30;
