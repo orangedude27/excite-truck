@@ -459,7 +459,7 @@ extern char lbl_8055F980;
 char isSoftWaterMapPresent(void);
 char fn_802B05EC(void);
 void fn_802B0904(void);
-void fn_802BAFA0(void);
+void resetRenderStatistics(void);
 int fn_802CFFA0(void);
 int stricmp(const char *, const char *);
 extern float lbl_80564BD0;
@@ -514,7 +514,7 @@ void fn_802B111C(void *object) {
     ((int *)materialState)[0x318 / 4] = ((int (*)(int))fn_802CFFA0)(0x24000);
     ((int *)materialState)[0x320 / 4] = 0x3000;
     ((int *)materialState)[0x31c / 4] = 0;
-    fn_802BAFA0();
+    resetRenderStatistics();
     fn_802B0904();
 
     batchTable = (int *)materialState;

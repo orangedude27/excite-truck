@@ -1718,7 +1718,7 @@ void setPooledObjectFlag(void* object, s8 value) {
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_802BAFA0(void) {
+void resetRenderStatistics(void) {
     /* Reset global counters (gRenderedTriangleCount/gRenderRecordCount) and walk each entry in
        the table at sRenderEntryList ([0] = pointer to entries, [1] = count): for
        each entry chase the linked list at (*entry)+0xC via next at +0x10 to its
