@@ -433,11 +433,11 @@ s32 binkGetTimeMs(void) {
     return (s32)(quotient + (u32)((remainder * 0x8A15866BULL) >> 47));
 }
 
-extern void* fn_8011FF24(void);
+extern void* axfxGetPendingSize(void);
 extern void *axfxAllocBufferBlock(s32);
 /* Add (size + current pending allocation base) to the state's pending-size field and commit a block of `size`. */
 void BinkMgr_AllocMem(void* state, s32 size) {
-    void* pendingBase = fn_8011FF24();
+    void* pendingBase = axfxGetPendingSize();
     s32* stateWords = (s32*)state;
     s32 pendingTotal = stateWords[0x290 / 4];
     s32 newPendingTotal = size + (s32)pendingBase + pendingTotal;
@@ -5486,7 +5486,7 @@ extern u32 gAxfxBufferCount;
 extern void **gAxfxBufferPtrs;
 extern u32 *gAxfxBufferSizes;
 extern void *axfxAllocBlock(s32);
-void* fn_8011FF24(void) {
+void* axfxGetPendingSize(void) {
     /* Return the current pending allocation base (global gAxfxPendingSize): the
      * running byte offset into the next 32-byte-aligned sub-allocation block. */
     return gAxfxPendingSize;
