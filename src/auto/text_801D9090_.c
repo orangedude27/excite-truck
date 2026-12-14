@@ -513,7 +513,7 @@ void teardownWlModelSystem(void) {
     freeOmlModelSetList((int *)&omlList);
 }
 
-extern void fn_801D98F0(void **);
+extern void freeLinkedList(void **);
 int freeMorphGroupList(int *listHead) {
     register s32 zero = 0;
     register void *group = *(void **)listHead;
@@ -525,7 +525,7 @@ int freeMorphGroupList(int *listHead) {
     while (group != 0) {
         nextGroup = *(void **)((char *)group + 0x54);
         if (group != 0) {
-            fn_801D98F0((void **)((char *)group + 0x24));
+            freeLinkedList((void **)((char *)group + 0x24));
             if ((char *)group + 0x28 != 0) {
                 if ((char *)group + 0x28 != 0) {
                     ((s32 *)group)[10] = zero;
@@ -541,7 +541,7 @@ int freeMorphGroupList(int *listHead) {
 }
 
 /* Frees every node in a singly-linked list (next pointer at offset 0xC) and clears the list head. */
-void fn_801D98F0(void **listHead) {
+void freeLinkedList(void **listHead) {
     void *node = *listHead;
     while (node != 0) {
         void *next = *(void **)((char *)node + 0xC);
