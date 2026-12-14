@@ -402,7 +402,7 @@ extern void Abend_Log(const char *, ...);
 /* RealName: Achievements_Init
  * Registers the achievements ('ACHV') archive block and profile callback,
  * then initializes the achievements session/state. */
-void initAchievements(void) {
+/* Register the achievements ('ACHV') memcard block and profile callback, register the identity callback, and clear the achievements session blocks. */ void initAchievements(void) {
 #define ACHV_BLOCK_ID 0x41434856
     MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, achievementsBlockCallback);
     registerIdentCallback(clearAchievementProfileStats);
