@@ -285,7 +285,7 @@ extern char *strchr(char *, int);
 #pragma push
 #pragma processor 750
 #pragma scheduling 603
-void fn_801D490C(void) {
+void drawRaceHudMessage(void) {
     float width, right, x, t, edge, dy, y;
     float limit = sCurrentGameTime;
     char c;

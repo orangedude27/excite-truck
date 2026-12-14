@@ -819,7 +819,7 @@ extern void fn_8001DF84(s32);
 extern s32 getOrdinalText(s32);
 extern s32 fn_80144F2C(void);
 extern void *getArenaMaster(void);
-extern void fn_801D490C(void);
+extern void drawRaceHudMessage(void);
 extern void fn_801DF93C(s32);
 extern s32 fn_801E7E34(void);
 extern s32 GetPlayerCarIndex(s32);
@@ -1006,7 +1006,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                     drawCarProgressBars(overlay);
                 }
             }
-            fn_801D490C();
+            drawRaceHudMessage();
         }
     }
 }
