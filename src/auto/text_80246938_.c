@@ -1783,7 +1783,7 @@ extern void stopMusic(void);
     }
 }
 
-void fn_80249104(void *arg0) {
+void checkScreenWaitTimeout15s(void *arg0) {
     /* The wait state startScreenWaitState sets up in this object. */
     struct WaitTimer {
         char pad[0x18];
