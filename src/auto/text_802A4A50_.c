@@ -148,7 +148,7 @@ extern f32 __fabsf(f32);
 extern char s_floatEpsilon[];
 extern f32 lbl_80564854;
 extern s32 sScreenWidth, sScreenHeight;
-void fn_802A5A90(void);
+void drawAllMistItems(void);
 void drawRainParticles(void *);
 void gxDisableFog(void);
 void fn_802A5FE4(void *);
@@ -272,7 +272,7 @@ void drawWeatherEffects(void) {
     s32 nonnegativeAlpha;
     s32 alpha;
 
-    fn_802A5A90();
+    drawAllMistItems();
     if (weather[0x18] != 0)
         gxDisableFog();
 
@@ -775,10 +775,10 @@ check:
     if (index < mistItemCount) goto loop;
 }
 
-void fn_802A5A90(void);
+void drawAllMistItems(void);
 s32 drawSnowQuadBillboards(s32);
 /* Calls drawSnowQuadBillboards for each registered "spar" object handle in mistItemTable (count mistItemCount). */
-void fn_802A5A90(void) {
+void drawAllMistItems(void) {
     s32 *objectSlot = mistItemTable;
     s32 index = 0;
     goto check;
