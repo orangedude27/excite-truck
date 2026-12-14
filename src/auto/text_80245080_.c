@@ -31,7 +31,7 @@ void fn_80236900(void);
 #define refreshSaveInterface fn_80236900
 
 #pragma optimization_level 1
-s32 fn_80245080(s32 object) {
+s32 saveInterfaceAcceptsObject(s32 object) {
     /* Ask the active save/dialog interface, via its vtable callback, about this object;
        return 1 only if the callback reports 1. */
     void *vtable;
