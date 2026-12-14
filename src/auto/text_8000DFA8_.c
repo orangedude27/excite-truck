@@ -86,7 +86,7 @@ extern s32 ArtSetGet();
 extern void releaseArtSet();
 __declspec(section ".data") extern s32 lbl_80350F88;
 __declspec(section ".data") extern s32 lbl_80351214;
-/* 3-2-1 countdown state: file handle opened by fn_8000F1E0 and released by
+/* 3-2-1 countdown state: file handle opened by initCountdown and released by
  * shutdownCountdown (releaseArtSet drops one reference to it). */
 extern s32 lbl_8055D4BC;
 /* Any object whose vtable begins with the two destructor slots; the first
@@ -171,7 +171,7 @@ void fn_8000F1B4(void) {
 }
 
 /* Initializes the 3-2-1 countdown assets: caches the handle from ArtSetGet and loads the two sound objects. */
-void fn_8000F1E0(void) {
+void initCountdown(void) {
     s32 createFlag;
     createFlag = 1;
     lbl_8055D4BC = ArtSetGet();
@@ -181,7 +181,7 @@ void fn_8000F1E0(void) {
 
 #pragma push
 #pragma cplusplus on
-/* Shut the 3-2-1 countdown down: drop the file handle fn_8000F1E0 opened
+/* Shut the 3-2-1 countdown down: drop the file handle initCountdown opened
  * (releaseArtSet releases a refcounted file handle) and destroy the two Sound
  * objects it made from "321low.sfx" and "321high.sfx".  Each destroy is the
  * virtual destructor (vtable slot 0x8) called with the delete flag, behind
@@ -514,7 +514,7 @@ u32 __repair_phase_id;
 
     ((void (*)(s32))fn_8000F188)((s32)(base + 0x1D0));
     ((void (*)(s32, s32))fn_8000F2A8)((s32)(base + 0x1E0), (s32)(base + 0x1F0));
-    ((void (*)(s32))fn_8000F1E0)((s32)(base + 0x200));
+    ((void (*)(s32))initCountdown)((s32)(base + 0x200));
     ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)(base + 0x20C), (s32)(base + 0x21C), (s32)(base + 0x21C));
     ((void (*)(s32))fn_8000F440)((s32)(base + 0x228));
     ((void (*)(s32))fn_8000F3E8)((s32)(base + 0x238));
