@@ -852,7 +852,7 @@ void fn_801F2570(int node) {
 #pragma use_lmw_stmw reset
 #pragma pop
 
-void fn_801F2D84(void *unused, void *node) {
+void drawAxisFacing(void *unused, void *node) {
     /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
     extern int buildCameraBasis(void *);
     extern int fn_802C7730(void *);
