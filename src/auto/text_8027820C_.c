@@ -16,7 +16,7 @@ extern char lbl_8055F5BB;
 extern char moviePlayPending;
 extern char moviePlayFlag;
 extern int gFrameCount;
-extern int lbl_8055F5B4;
+extern int gCapturedKeyCount;
 extern int playEndTick;
 extern int playStartTick;
 extern char lbl_8055F5B8;
@@ -100,7 +100,7 @@ void fn_80278288(void) {
 #pragma scheduling invalid_target
 void fn_802782C4(void) {
 #define sRecording       lbl_8055F5B8 /* 1 while keyframes are being captured */
-#define sKeyCount        lbl_8055F5B4 /* keyframes captured so far */
+#define sKeyCount        gCapturedKeyCount /* keyframes captured so far */
 #define sPlayPending     moviePlayPending /* a movie is queued to play back */
 #define sPlayingBack     moviePlayingBack /* 1 while the captured movie plays */
 #define sPlayEndTick     playEndTick /* playback range end, -1 = unset */
@@ -182,7 +182,7 @@ void fn_80278360(const void *arg0)
   {
     goto record;
   }
-  first_1 = *((volatile int *) (&lbl_8055F5B4));
+  first_1 = *((volatile int *) (&gCapturedKeyCount));
   if (first_1 != 0)
   {
     goto record;
@@ -196,7 +196,7 @@ void fn_80278360(const void *arg0)
   {
     goto report_once;
   }
-  count = *((volatile int *) (&lbl_8055F5B4));
+  count = *((volatile int *) (&gCapturedKeyCount));
   if (count >= 2)
   {
     goto report_once;
@@ -215,13 +215,13 @@ void fn_80278360(const void *arg0)
   record:
   src = (volatile int *) arg0;
 
-  count = *((volatile int *) (&lbl_8055F5B4));
+  count = *((volatile int *) (&gCapturedKeyCount));
   base = (int *) (*((volatile int *) (&lbl_8055F5B0)));
   offset = count * (0x38 & 0xFFFFFFFFFFFFFFFFu);
   now = *((volatile int *) (&gFrameCount));
   second = src[0x17];
   first_1 = src[0x16];
-  *((volatile int *) (&lbl_8055F5B4)) = count + 1;
+  *((volatile int *) (&gCapturedKeyCount)) = count + 1;
   dst = (volatile int *) (((char *) base) + offset);
   offset = src[0x18];
   dst[13] = now;
@@ -268,7 +268,7 @@ void fn_8027847C(void *arg0) {
     register struct Key *first, *next;
     struct Key *p=(struct Key *)lbl_8055F5B0;
     int now=gFrameCount;
-    int count=lbl_8055F5B4;
+    int count=gCapturedKeyCount;
     int i=0;
     float fraction, denominator, v, nextvalue;
     int delta, keybase;
@@ -295,7 +295,7 @@ void fn_8027847C(void *arg0) {
         if (*(unsigned char *)&moviePlayPending && !*(unsigned char *)&moviePlayingBack && gFrameCount>=playStartTick && gFrameCount<playStartTick+10) {
             moviePlayPending=0; moviePlayingBack=1; lbl_8055F5C4=-1;
             Abend_Log(base+0x70,playStartTick,playEndTick);
-        } else if (*(unsigned char *)&moviePlayingBack && gFrameCount>((struct Key *)lbl_8055F5B0)[lbl_8055F5B4-1].frame) {
+        } else if (*(unsigned char *)&moviePlayingBack && gFrameCount>((struct Key *)lbl_8055F5B0)[gCapturedKeyCount-1].frame) {
             moviePlayingBack=0;
             Abend_Log(base+0x90);
         }
@@ -459,7 +459,7 @@ void fn_80278894(char demoActive) {
     sDemoActive = demoActive;
 #undef sDemoActive
 }
-extern int lbl_8055F5B4;
+extern int gCapturedKeyCount;
 extern char lbl_8055F5B8;
 extern int Abend_Log(const char *, ...);
 extern const char lbl_80347590[];
