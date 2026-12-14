@@ -145,7 +145,7 @@ extern f64 fn_8002EFB4(f64);
 extern void getGameTimeSeconds(void);
 extern char centerItemColorPanicMsg[];
 extern s32 Abend_Panic(void *, ...);
-extern char lbl_802FC420[];
+extern char sCountdownLowSoundName[];
 extern char lbl_802FC42C[];
 #pragma push
 #pragma scheduling invalid_target
@@ -175,7 +175,7 @@ void initCountdown(void) {
     s32 createFlag;
     createFlag = 1;
     gCountdownFileHandle = ArtSetGet();
-    gCountdownLowSound = (UnkF22C *)createSoundObject(lbl_802FC420, createFlag);
+    gCountdownLowSound = (UnkF22C *)createSoundObject(sCountdownLowSoundName, createFlag);
     gCountdownHighSound = (UnkF22C *)createSoundObject(lbl_802FC42C, createFlag);
 }
 
