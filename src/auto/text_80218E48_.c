@@ -9,7 +9,7 @@ extern int fn_8000D838(int *);
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 /* Initializes a state record and resets its associated parameter block. */
-void fn_80218E48(void) {
+void initStaticStateRecord(void) {
     int initialValue;
     int *parameterBase;
     fn_8000D838(&lbl_8055EFA0);
@@ -26,4 +26,4 @@ void fn_80218E48(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 #include <types.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED3B4 = fn_80218E48;
+DECL_SECTION(".ctors") funcptr_t D_802ED3B4 = initStaticStateRecord;
