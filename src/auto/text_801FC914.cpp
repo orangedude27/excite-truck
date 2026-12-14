@@ -153,7 +153,7 @@ void updatePathPools(void*, float);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern "C" const char lbl_8033B700[];
+extern "C" const char vtbl_HermiteDroneTMH[];
 extern "C" float lbl_80563030;
 extern "C" float lbl_80563034;
 extern "C" float lbl_80563038;
@@ -174,7 +174,7 @@ extern "C" void MRModel_SetInstanceTransform(void*, void*);
 extern "C" void fn_801FC9CC(void) {
     void *object = operatorNew(8, (const char *)&lbl_8033B608);
     if (object != 0) {
-        *(void **)object = (void *)&lbl_8033B700[0];
+        *(void **)object = (void *)&vtbl_HermiteDroneTMH[0];
         *(int *)((char *)object + 4) = 0;
     }
 }
@@ -1620,7 +1620,7 @@ extern "C" void fn_801FEFB4(void* object) {
 
 /* No-op virtual method (vtable sLinearDroneTmhVtable, slot 0x1C) of the drone-holder class
  * that owns the DroneManager entry point addLargeDronePathEntry; the sibling class at
- * vtable lbl_8033B700 leaves its slot 0x1C (fn_801FF110) empty as well. */
+ * vtable vtbl_HermiteDroneTMH leaves its slot 0x1C (fn_801FF110) empty as well. */
 extern "C" void fn_801FEFBC(void *self) {
 
 }
@@ -1635,25 +1635,25 @@ extern "C" void fn_801FEFC0(void) {
 
 }
 
-/* No-op virtual method (vtable lbl_8033B700, slot 0x10: the first one after the
+/* No-op virtual method (vtable vtbl_HermiteDroneTMH, slot 0x10: the first one after the
  * deleting/complete destructors) of the holder class that owns the DroneManager
  * entry point addSmallDronePathEntry; this class leaves the handler empty. */
 extern "C" void fn_801FF114(void *self) {
 
 }
 
-/* No-op virtual method (vtable lbl_8033B700, slot 0xC) of the menu/holder class
+/* No-op virtual method (vtable vtbl_HermiteDroneTMH, slot 0xC) of the menu/holder class
  * that also owns the DroneManager entry point addSmallDronePathEntry; does nothing here. */
 extern "C" void fn_801FF118(void) {
 
 }
 
-extern "C" const char lbl_8033B700[];
+extern "C" const char vtbl_HermiteDroneTMH[];
 #pragma scheduling invalid_target
 extern "C" void *deleteHermiteDroneTMH(void *object, int shouldDelete) {
     /* Scalar deleting destructor: reset the vtable; if requested, free the object. */
     if (object != 0) {
-        *(void * volatile *)object = (void *)&lbl_8033B700[0];
+        *(void * volatile *)object = (void *)&vtbl_HermiteDroneTMH[0];
         if (shouldDelete > 0) {
             fn_80128668(object);
         }
@@ -1990,7 +1990,7 @@ extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) 
 /* LinearDroneTMH's empty implementation of the virtual stored at vtable
  * sLinearDroneTmhVtable + 0xC, the slot just after the class's deleting destructor
  * deleteLinearDroneTMH (the object is the 8-byte "LinearDroneTMH" built by fn_801FC94C).
- * The sibling HermiteDroneTMH leaves the same slot of its vtable lbl_8033B700
+ * The sibling HermiteDroneTMH leaves the same slot of its vtable vtbl_HermiteDroneTMH
  * empty as well (fn_801FF118), so neither drone path type does anything here. */
 /* Empty complete destructor (vtable sLinearDroneTmhVtable, slot 0xC) of the drone-holder
  * class: nothing to tear down; the deleting destructor deleteLinearDroneTMH (slot 0x8)
