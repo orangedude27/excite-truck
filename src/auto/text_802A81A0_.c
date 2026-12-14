@@ -4,15 +4,15 @@
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, unsigned long, unsigned long);
 extern char sPoolDtorRecord;
-extern int lbl_8055F8B8;
+extern int sPoolFlags;
 extern char lbl_804BD5D8[];
 extern void emptyPoolEntryCtor(void);
 #pragma scheduling invalid_target
-/* Initializes the pool state at sPoolDtorRecord/lbl_8055F8B8 and constructs 8 entries
+/* Initializes the pool state at sPoolDtorRecord/sPoolFlags and constructs 8 entries
  * of 0x1C bytes in lbl_804BD5D8 using emptyPoolEntryCtor as the constructor. */
 void initPoolState(void) {
 #define poolState sPoolDtorRecord
-#define poolFlags lbl_8055F8B8
+#define poolFlags sPoolFlags
 #define poolStorage lbl_804BD5D8
 #define poolCtor emptyPoolEntryCtor
 
