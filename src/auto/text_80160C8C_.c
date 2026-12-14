@@ -1101,7 +1101,7 @@ extern "C" f32 fn_80161B70(void) {
     return lbl_80561848;
 }
 #pragma cplusplus on
-extern "C" s32 fn_80161B94(void) {
+extern "C" s32 isChallengeSubTaskClear(void) {
     /* Ask the active challenge sub-task for the value at vtable slot 0x2c (zero means clear/idle); default to 0 when none is active. */
     struct ChallengeSubTask {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

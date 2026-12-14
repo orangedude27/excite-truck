@@ -388,11 +388,11 @@ extern "C" int fn_801B851C(void *obj) {
     if (fn_80161BB8() != 0) return 0;
     return ((ArenaMaster *)gArenaMaster)->d8(obj);
 }
-/* Return 1 if the global object accepts arg0 and fn_80161B94 reports clear. */
+/* Return 1 if the global object accepts arg0 and isChallengeSubTaskClear reports clear. */
 extern "C" int isArenaSlotAvailable(int arg0) {
-    extern int fn_80161B94(void);
+    extern int isChallengeSubTaskClear(void);
     int accepted = 0;
-    if (((Dummy_801B8570 *)gArenaMaster)->d9(arg0) != 0 && fn_80161B94() == 0) accepted = 1;
+    if (((Dummy_801B8570 *)gArenaMaster)->d9(arg0) != 0 && isChallengeSubTaskClear() == 0) accepted = 1;
     return accepted;
 }
 
