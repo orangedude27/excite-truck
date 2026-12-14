@@ -1991,7 +1991,7 @@ extern "C" s32 timerFractionToAlpha(f32 fraction) {
 #pragma pop
 extern float kZeroScalar, lbl_805614AC, lbl_805614F8, lbl_80561518, lbl_80561544, lbl_80561548;
 #pragma scheduling on
-extern "C" void fn_8013F498(void *arg0, void *arg1, f32 farg0_in) {
+extern "C" void computeHudTimerPoints(void *arg0, void *arg1, f32 farg0_in) {
     struct Vec2 {
         f32 x, y;
         Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
@@ -2088,7 +2088,7 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
     }
 }
 extern "C" s32 timerFractionToAlpha(f32);
-extern "C" void fn_8013F498(void *, void *, f32);
+extern "C" void computeHudTimerPoints(void *, void *, f32);
 extern "C" f32 fn_8013EFBC(f32);
 extern "C" void drawScaledText(s32, s32, void *, f32, f32, f32);
 #pragma push
@@ -2110,7 +2110,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f32 v = getTimerFraction((f32 *) (b + 0xA8));
     s32 c = timerFractionToAlpha(v);
     s32 col = (c << 24) | 0xFF7F00;
-    fn_8013F498(outA, outB, v);
+    computeHudTimerPoints(outA, outB, v);
     f32 t = (v - lbl_805614E4) / lbl_80561554;
     f32 f = lbl_805614AC;
     f = (f < t) ? (f) : (t);
