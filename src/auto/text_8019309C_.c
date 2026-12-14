@@ -638,7 +638,7 @@ extern int fn_801769B8(void);
 extern void fn_8013B6A4();
 extern int getAiSkillSpeedEntry(int);
 extern int fn_801667F0(void);
-extern int fn_801B8570(int);
+extern int isArenaSlotAvailable(int);
 extern float fn_801B306C(void);
 extern void fn_801B30D0(int);
 extern void Deity_startPathFollow(int);
@@ -807,7 +807,7 @@ extern "C" void fn_80193D30(void *arg0)
   {
     fn_801B30D0(*((int *) (p + 0x290)));
     temp = 0;
-    if (fn_801B8570(*((int *) (p + 0x290))) == 0)
+    if (isArenaSlotAvailable(*((int *) (p + 0x290))) == 0)
     {
       float threshold = sCurrentGameTime;
       if (fn_801B306C() < threshold)

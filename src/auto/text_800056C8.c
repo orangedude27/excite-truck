@@ -31,7 +31,7 @@ extern f32 constFloatZero; /* zero, pooled as a read-only float constant */
 extern s32 GetPlayerCarIndex(void);
 extern void *getCarRecord(void);
 extern s32 fn_801B84D8(s32, s32);
-extern s32 fn_801B8570(s32);
+extern s32 isArenaSlotAvailable(s32);
 extern u8 lbl_8034EEB8_arr[]; /* arena overlay object table, indexed by player */
 extern u8 lbl_802FB69C[]; /* "Your car is impaired." */
 extern s32 fn_80011A5C(s32);
@@ -133,7 +133,7 @@ typedef struct SessionState { /* lbl_8034EE84, what lbl_8055D350 points at */
 #define Car_getEntry getCarRecord
 #define Hud_queryPlayerFlags fn_801B84D8
 #define OverlayMgr_hasArenaOverlay hasArenaOverlay
-#define Hud_checkArenaCar fn_801B8570
+#define Hud_checkArenaCar isArenaSlotAvailable
 
 enum {
     SESSION_GAME_STATE_WORD   = 0x0C / 4,  /* getGameStateSub() result, updated each frame */

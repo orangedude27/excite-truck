@@ -389,7 +389,7 @@ extern "C" int fn_801B851C(void *obj) {
     return ((ArenaMaster *)gArenaMaster)->d8(obj);
 }
 /* Return 1 if the global object accepts arg0 and fn_80161B94 reports clear. */
-extern "C" int fn_801B8570(int arg0) {
+extern "C" int isArenaSlotAvailable(int arg0) {
     extern int fn_80161B94(void);
     int accepted = 0;
     if (((Dummy_801B8570 *)gArenaMaster)->d9(arg0) != 0 && fn_80161B94() == 0) accepted = 1;

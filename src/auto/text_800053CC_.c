@@ -22,7 +22,7 @@ extern u8 *lbl_8055D350;
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void); /* called with the car index already in r3 (returned there by getPlayerConfigLong) */
-extern s32 fn_801B8570(s32);       /* arena master: nonzero when the car's slot is accepted */
+extern s32 isArenaSlotAvailable(s32);       /* arena master: nonzero when the car's slot is accepted */
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);
 
@@ -98,12 +98,12 @@ s32 hasArenaOverlay(void) {
 }
 
 #pragma dont_inline on
-/* Returns nonzero when the player's car is out of the race: the arena master does not accept its slot (fn_801B8570 == 0), or mode flag 0x100 is set and the car's live state (+0x30) is 3 or its +0x34 flag is set. */ s32 isPlayerOutOfRace(s32 playerIndex) {
+/* Returns nonzero when the player's car is out of the race: the arena master does not accept its slot (isArenaSlotAvailable == 0), or mode flag 0x100 is set and the car's live state (+0x30) is 3 or its +0x34 flag is set. */ s32 isPlayerOutOfRace(s32 playerIndex) {
     s32 modeFlags = ((s32 *)getSceneState())[1];
     s32 carIndex = getPlayerConfigLong(playerIndex);
     u8 *car = (u8 *)getCarMgrEntry();
 
-    if (fn_801B8570(carIndex) == 0) {
+    if (isArenaSlotAvailable(carIndex) == 0) {
         return 1;
     }
     if (modeFlags & 0x100) {
@@ -120,7 +120,7 @@ extern u32 lbl_8034EEB8[];
 extern void *getSceneState(void);
 extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void);
-extern s32 fn_801B8570(s32);
+extern s32 isArenaSlotAvailable(s32);
 extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
 extern s32 KERNEL_GetTimeMs(void);

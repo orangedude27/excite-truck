@@ -85,7 +85,7 @@ extern int fn_801392F8(void *);
 extern void *fn_801E8718(long);
 extern double mslSqrt(float x);
 extern float PSVECMag(void *);
-extern int fn_801B8570(int);
+extern int isArenaSlotAvailable(int);
 extern void DrawList_ResetAndBeginMode2(int);
 extern int beginDrawListPass(int);
 extern void DrawList_endMeshPass(void);
@@ -153,7 +153,7 @@ void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
             f25 = lbl_805613E0;
             for (n = gCarCount - 1; n >= 0; n--) {
                 cur = (char *)getRegisteredObject(n);
-                if (fn_801B8570(n) != 0) {
+                if (isArenaSlotAvailable(n) != 0) {
                     if ((float *)&v[15] == (float *)((char *)cur + 0x54)) {
                         float c54 = *(float *)(cur + 0x54);
                         float c58 = *(float *)(cur + 0x58);

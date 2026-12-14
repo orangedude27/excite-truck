@@ -4342,7 +4342,7 @@ extern "C" void resetArrayTracker(ArrayTracker* group) {
 }
 
 extern "C" s32 fn_801B2F2C(s32);
-extern "C" s32 fn_801B8570(s32);
+extern "C" s32 isArenaSlotAvailable(s32);
 extern "C" s32 fn_80161BB8(void);
 extern "C" s32 fn_80161C4C(void);
 #pragma push
@@ -4352,7 +4352,7 @@ extern "C" s32 fn_80161C4C(void);
     /* Sum the items' score contributions for a racer while its truck slot is eligible and the
      * challenge is active, then advance the manager's indicator subobject (+0x50) one state. */
     #define TRUCK_SLOT_DONE   fn_801B2F2C
-    #define TRUCK_SLOT_OK     fn_801B8570
+    #define TRUCK_SLOT_OK     isArenaSlotAvailable
     #define CHALLENGE_OVER    fn_80161BB8
     #define CHALLENGE_RUNNING fn_80161C4C
     #define SPEED_EPSILON     s_floatEpsilon[0]

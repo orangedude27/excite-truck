@@ -419,7 +419,7 @@ extern int sScreenWidth;
 extern char lbl_80339738[];
 extern int GetPlayerCarIndex(int);
 extern int getRecordPlayerCount(void);
-extern int fn_801B8570(int);
+extern int isArenaSlotAvailable(int);
 extern int isPhysicsReady(void);
 extern int fn_80161BB8(void);
 extern float getGameTimeSeconds(void);
@@ -458,7 +458,7 @@ extern "C" void drawWhiteoutFlash(void) {
 
     manager = gEffectManager;
     subjectIndex = GetPlayerCarIndex(0);
-    if (getRecordPlayerCount() == 1 && fn_801B8570(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
+    if (getRecordPlayerCount() == 1 && isArenaSlotAvailable(subjectIndex) && !isPhysicsReady() && !fn_80161BB8()) {
         halfWindow = WO_DURATION / WO_DURATION_DIV;
         temp = getGameTimeSeconds() - *(float *)((char *)manager + subjectIndex * 0x1C + 8);
         temp = halfWindow - temp;

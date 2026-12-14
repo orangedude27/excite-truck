@@ -13,7 +13,7 @@ extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void drawSplitScreenStartFinishText(void);
 extern void drawSplitScreenRacerProgress(void);
-extern int fn_801B8570(void);
+extern int isArenaSlotAvailable(void);
 extern void GetPlayerCarIndex(int);
 #pragma inline no anyRacerRacing
 extern void DrawList_beginProjection(int);
@@ -65,11 +65,11 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
 
 #pragma dont_inline
 int anyRacerRacing(void) {
-    /* Check all players/entries: select each by index and return 1 if any passes fn_801B8570. */
+    /* Check all players/entries: select each by index and return 1 if any passes isArenaSlotAvailable. */
     int index = 0;
     while (index < GetRacerCount()) {
         GetPlayerCarIndex(index);
-        if (fn_801B8570() != 0) return 1;
+        if (isArenaSlotAvailable() != 0) return 1;
         ++index;
     }
     return 0;
@@ -139,7 +139,7 @@ void drawSplitScreenRacerProgress(void)
   for (; i < n; i++)
   {
     col = ((int (*)(int)) GetPlayerCarIndex)(i);
-    if (fn_801B8570() == 0)
+    if (isArenaSlotAvailable() == 0)
     {
       continue;
     }
@@ -411,5 +411,5 @@ extern int anyRacerRacing(void);
 extern void drawSplitScreenDivider(void);
 extern void drawSplitScreenStartFinishText(void);
 extern void drawSplitScreenRacerProgress(void);
-extern int fn_801B8570(void);
+extern int isArenaSlotAvailable(void);
 extern void GetPlayerCarIndex(int);

@@ -1025,7 +1025,7 @@ float samplePingPongLfo(float * __restrict params) {
 
 #pragma push
 #pragma cplusplus on
-extern int fn_801B8570(void);
+extern int isArenaSlotAvailable(void);
 extern void *claimFreeRoleEntry(int);
 extern float lbl_805618A0, lbl_805618DC, lbl_805618E0, lbl_805618E4;
 extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject) {
@@ -1045,7 +1045,7 @@ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject
     }
 
     getVehicleSlotIndex(-1);
-    if (fn_801B8570() == 0) {
+    if (isArenaSlotAvailable() == 0) {
         slot = entry->unk58;
         if (slot != 0) {
             *(int *)((char *)slot + 0x10) = -1;
