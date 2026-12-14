@@ -8611,7 +8611,7 @@ extern "C" f32 oneScalar;
 extern "C" extern f64 lbl_805634B8;
 #pragma push
 #pragma processor 750
-#pragma scheduling on
+#pragma scheduling 603
 extern "C" void fn_80226B6C(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 scratch[0x78];
