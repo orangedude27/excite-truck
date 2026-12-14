@@ -339,8 +339,8 @@ extern "C" void* fn_802981EC(unsigned int transform, float scale) {
 }
 
 extern "C" void spawnTorchFireEffect(void* emitter) {
-    /* Spawn a torch-fire effect at emitter using the up-vector {0,1,0} as its base
-     * position, then pass the same vector to the secondary effect emitter. */
+    /* Spawn the torch-fire effect (gTorchFireEffect) at the emitter around base
+     * position {0,1,0}, and pass the same vector to the secondary effect emitter. */
     #pragma scheduling invalid_target
     float zero = 0.0f;
     float one = 1.0f;
