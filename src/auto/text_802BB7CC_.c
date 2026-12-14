@@ -17,7 +17,7 @@ int RegisterTextureByName(int, int);
     return entry;
 }
 
-void *destroyGlobalRenderEntryList(void *object, int shouldDelete) {
+/* Global-object destructor: zero the 3-word list header and free the 16-slot list when shouldDelete is set. */ void *destroyGlobalRenderEntryList(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when shouldDelete > 0 (deleting-destructor helper). */
     if (object != 0) {
         if (object != 0) {
