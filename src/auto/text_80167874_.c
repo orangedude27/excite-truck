@@ -201,7 +201,7 @@ extern void Abend_Log(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern unsigned long long fn_80139C5C(s32 *);
 extern s32 getEdgePlacementTier(s32, s32, s32, s32);
-extern s32 fn_80169928(s32, s32, s32, s32);
+extern s32 getPlacementTier(s32, s32, s32, s32);
 extern double mslSqrt(f32);
 
 int sscanf(const char *, const char *, ...);
@@ -1220,7 +1220,7 @@ extern "C" s32 fn_80169160(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
             outerCount = tmp;
     }
     outerRem_1 = total - (f32)outerCount * *arg3;
-    selector = fn_80169928;
+    selector = getPlacementTier;
     if (stricmp(arg1->getName(), strBase + 0x3E0) == 0)
         selector = getEdgePlacementTier;
 
@@ -1349,7 +1349,7 @@ incEntry:;
 
 /* Returns a tier (1-3) based on the nearest distance of (x, y) to the edges
  * of an xSize by ySize area: 3 if within 2, 2 if exactly 2, otherwise 1. */
-s32 fn_80169928(s32 x, s32 y, s32 xSize, s32 ySize) {
+s32 getPlacementTier(s32 x, s32 y, s32 xSize, s32 ySize) {
     s32 tier;
 
     if (y > ySize - y)
