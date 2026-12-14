@@ -195,7 +195,7 @@ void fn_80171D94(int unused) {
 }
 
 #pragma dont_inline on
-int fn_80171DE4(void *point) {
+int isPointInBoundSet(void *point) {
     extern int pointInContainer(int, float, float);
     extern int gBoundSetContainer;
 
@@ -1574,7 +1574,7 @@ void fn_8017431C(int arg0, int arg1)
       tgt[2] = pv.b;
       tgt[1] = fn_801DCF48(0, tgt[0], tgt[2]);
       inside = 0;
-      if ((fn_802B04D4(p) != 0) && (fn_80171DE4(sp38) == 0))
+      if ((fn_802B04D4(p) != 0) && (isPointInBoundSet(sp38) == 0))
       {
         inside = 1;
       }
