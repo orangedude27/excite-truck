@@ -125,7 +125,7 @@ void initDronePathSegment(void*, int, int);
 void addDroneToPool(void*, void*);
 void initDronePool(void*, void*, int);
 void Abend_Panic(const char*, ...);
-void fn_801FCF18(void*, int, int);
+void initSmallDronePathSegment(void*, int, int);
 void addPathObjectToPool(void*, void*);
 float readFrameTime(void);
 extern float s_floatEpsilon;
@@ -395,7 +395,7 @@ extern "C" void* fn_801FCED8(void* object, int deleteFlag) {
     return object;
 }
 
-extern "C" void fn_801FCF18(void* arg0, int arg1, int arg2) {
+extern "C" void initSmallDronePathSegment(void* arg0, int arg1, int arg2) {
     /* Initialize a DronePath with the given pool name and source id and an identity transform. */
     float zero;
     float one;
@@ -1689,7 +1689,7 @@ extern "C" void addSmallDronePathSegment(void* manager, int record, int name) {
     if (*(int*)(mgr + 0xE04) >= 0x20) {
         Abend_Panic(STR_PATH_DRONE_LIMIT);
     }
-    fn_801FCF18(mgr + *(int*)(mgr + 0xE04) * 0x70 + 4, record, name);
+    initSmallDronePathSegment(mgr + *(int*)(mgr + 0xE04) * 0x70 + 4, record, name);
     addPathObjectToPool(mgr + 0xE08, mgr + *(int*)(mgr + 0xE04) * 0x70 + 4);
     ++*(int*)(mgr + 0xE04);
 }
