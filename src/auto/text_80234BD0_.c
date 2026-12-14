@@ -16,7 +16,7 @@ extern __declspec(section ".sdata") unsigned int lbl_8055F04C;
 extern __declspec(section ".sdata") unsigned int lbl_8055F060;
 void fn_8000D838(char *);
 void fn_80234CEC(void);
-void fn_80234C94(void);
+void destroyStaticObject(void);
 void __register_global_object(void *, void (*)(void), void *);
 #pragma scheduling invalid_target
 void fn_80234BD0(void)
@@ -38,7 +38,7 @@ void fn_80234BD0(void)
   obj->unk4 = 0;
   obj->next = ((char *) ((StaticObj *) (base + 0x159))) + 0xC;
   ((StaticObj *) (base + 0x159))->unk8 = 0x10;
-  __register_global_object((StaticObj *) (base + 0x159), fn_80234C94, base + 0x156);
+  __register_global_object((StaticObj *) (base + 0x159), destroyStaticObject, base + 0x156);
   lbl_8055F060 = 0xFF000000;
 }
 #pragma scheduling on
