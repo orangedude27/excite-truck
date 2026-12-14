@@ -167,7 +167,7 @@ extern "C" void advanceLinearPathTMH(void*, float);
 extern "C" void restockPathObject(void*);
 extern "C" void Abend_Panic(const char*, ...);
 extern "C" const char lbl_8033B618[];
-extern "C" float fn_802C99E8(float);
+extern "C" float setGlobalDrawScalar(float);
 extern "C" void MRModel_SetInstanceTransform(void*, void*);
   #pragma scheduling invalid_target
 /* Allocate and construct an 8-byte HermiteDroneTMH object with its vtable and a zeroed field at +4. */
@@ -448,9 +448,9 @@ extern "C" void advanceDroneAlongPath(void *drone, float dt) {
 extern "C" void drawDroneObject(void *obj) {
     /* If the object is active, save its float field, apply its transform, then restore it. */
     if (*(int *)((char *)obj + 4) != 0) {
-        float savedValue = fn_802C99E8(*(float *)((char *)obj + 0x6C));
+        float savedValue = setGlobalDrawScalar(*(float *)((char *)obj + 0x6C));
         MRModel_SetInstanceTransform(*(void **)((char *)obj + 8), (char *)obj + 0xC);
-        fn_802C99E8(savedValue);
+        setGlobalDrawScalar(savedValue);
     }
 }
 extern float lbl_80563030;

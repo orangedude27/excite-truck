@@ -48,7 +48,7 @@ void fn_801E323C(void);
 void drawVehiclesForPass(long, long);
 long GetPlayerCarIndex(long);
 long fn_801E89C8(long);
-float fn_802C99E8(void *, float);
+float setGlobalDrawScalar(void *, float);
 void drawVehicleInteriorView(void *);
 void fn_801ECC70(void *);
 float GetWheelTireRadius(long);
@@ -539,10 +539,10 @@ void updateVehicleLodIndex(void *vehicleRender) {
     }
 }
 /* Apply the vehicle owner's draw scale, scaled by the saved global draw scale,
- * through fn_802C99E8; vehicleRender+0x3C points to that owner. */
+ * through setGlobalDrawScalar; vehicleRender+0x3C points to that owner. */
 void fn_801ECC70(void *vehicleRender) {
     void *owner = *(void **)((char *)vehicleRender + 0x3C);
-    fn_802C99E8(owner, sSavedRenderState[2] * *(float *)((char *)owner + 0x2CC));
+    setGlobalDrawScalar(owner, sSavedRenderState[2] * *(float *)((char *)owner + 0x2CC));
 }
 #pragma dont_inline reset
 
@@ -587,7 +587,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             count++;
         }
     }
-    sSavedRenderState[2] = ((float (*)(float))fn_802C99E8)(lbl_80562E90);
+    sSavedRenderState[2] = ((float (*)(float))setGlobalDrawScalar)(lbl_80562E90);
     savedDrawColor = setDrawListColor(((int *)sSavedRenderState)[0]);
     savedAmbientColor = setLightAmbientColor(((int *)sSavedRenderState)[1]);
     /* Attached effect objects of the other vehicles. */
@@ -636,7 +636,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
         drawPlayerVehicle(playerVehicle);
         if (vehicleGroup != 0) fn_802AB994();
     }
-    ((float (*)(float))fn_802C99E8)(sSavedRenderState[2]);
+    ((float (*)(float))setGlobalDrawScalar)(sSavedRenderState[2]);
     setLightAmbientColor(savedAmbientColor);
     setDrawListColor(savedDrawColor);
 }
@@ -934,8 +934,8 @@ void fn_801ED694(long renderObj) {
     if (*(long *)((char *)vehicleRender + 0x40) == GetPlayerCarIndex(-1) &&
         fn_801E89C8(-1) != 0) {
         vehicleModel = *(void **)((char *)vehicleRender + 0x3C);
-        sSavedRenderState[2] = fn_802C99E8(vehicleModel, *(float *)((char *)vehicleModel + 0x2CC));
-        fn_802C99E8(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), sSavedRenderState[2]);
+        sSavedRenderState[2] = setGlobalDrawScalar(vehicleModel, *(float *)((char *)vehicleModel + 0x2CC));
+        setGlobalDrawScalar(((void *(*)(void *))drawVehicleInteriorView)(vehicleRender), sSavedRenderState[2]);
     }
 }
 

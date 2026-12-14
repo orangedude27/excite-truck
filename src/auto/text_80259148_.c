@@ -1388,7 +1388,7 @@ extern void fn_801C0E60(void *, void *, void *);
 extern void fn_801BFE7C(void *, void *, void *);
 extern int setDrawListColor(int);
 extern int setLightAmbientColor(int);
-extern float fn_802C99E8(float);
+extern float setGlobalDrawScalar(float);
 extern void *DrawList_getGlobalDrawDirection(void);
 extern void DrawList_setGlobalDirection(void *);
 extern void fn_802D7554(int);
@@ -1443,7 +1443,7 @@ void fn_8025AE18(void *arg0) {
     color[0] = lbl_80563B24; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;
     a = setDrawListColor(0xFF646464);
     b = setLightAmbientColor(0xFFB4B4B4);
-    old = fn_802C99E8(lbl_80563AE0);
+    old = setGlobalDrawScalar(lbl_80563AE0);
     *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)DrawList_getGlobalDrawDirection();
     DrawList_setGlobalDirection(color);
     fn_802D7554(1);
@@ -1453,7 +1453,7 @@ void fn_8025AE18(void *arg0) {
     MRModel_SetInstanceTransform(*(int *)(obj + 0x50), obj + 0x54);
     fn_802D7554(0);
     DrawList_setGlobalDirection(oldcolor);
-    fn_802C99E8(old);
+    setGlobalDrawScalar(old);
     setLightAmbientColor(b);
     setDrawListColor(a);
     DrawList_restoreProjection(state, -1);
