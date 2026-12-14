@@ -9,7 +9,7 @@ typedef struct Obj801D8FF8 {
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern void fn_801D9090(void);
+extern void destroyGlobalObject(void);
 extern unsigned char lbl_804422D8[];
 extern int lbl_8055E948;
 extern int lbl_8055E950;
@@ -34,5 +34,5 @@ void fn_801D8FF8(void)
   obj->link = (unsigned char *)obj + 0x0C;
   obj->unk_08 = 0x40;
   obj->unk_04 = 0;
-  __register_global_object(obj, fn_801D9090, (unsigned char *)base + 0xC0);
+  __register_global_object(obj, destroyGlobalObject, (unsigned char *)base + 0xC0);
 }

@@ -103,7 +103,7 @@ extern void addCollectableToEvent(s32);
 extern void fn_80128668(void*);
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *fn_801D9090(void *object, s32 shouldFree) {
+void *destroyGlobalObject(void *object, s32 shouldFree) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
