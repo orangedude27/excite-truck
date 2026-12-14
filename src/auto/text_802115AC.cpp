@@ -563,7 +563,7 @@ extern "C" int isUiModeInactive(void) {
 }
 
 #pragma scheduling invalid_target
-extern "C" void requestFadeFromResultCallback(void) {
+/* UI-flow window callback: query the active result callback (default -2) and requestFade to its result when it approves. */ extern "C" void requestFadeFromResultCallback(void) {
 #define sResultCallback sUiFlowResultCallback
 #define RequestResult requestFade
     /* Query an optional callback for a result value and, if provided, request it. */
