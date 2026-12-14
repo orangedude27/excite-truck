@@ -1102,7 +1102,7 @@ extern void updateTerrainChunks(void*);
  * vtable lbl_80349278.  Advances the terrain-debris chunks one frame, but only
  * when time actually passed: every chunk is moved by the frame time, so with
  * the frame time at zero the update would just rewrite every record in place. */
-void fn_80293AF4(ChunkSys *effect) {
+void calcTerrainChunks(ChunkSys *effect) {
 #define Frame_getFrameTime readFrameTime /* fw::Frame::getFrameTime(): this frame's
                                         * delta time, clamped by updateFrameData; the
                                         * getter itself takes no argument */
@@ -1249,7 +1249,7 @@ padding:
 }
 
 /* Advances every chunk record of the "ter" chunk system one frame (called by
- * fn_80293AF4, the "ter" effect's calc virtual): drag scales velocities by
+ * calcTerrainChunks, the "ter" effect's calc virtual): drag scales velocities by
  * 1 - 0.2*dt and the effect's grav_f (+0x04) pulls vy down.  Chunks aged in
  * [0,5) are integrated and compacted to the front of the record list; the new
  * count lands at +0x4C2C.  Mode-2 chunks fly and probe the ground
