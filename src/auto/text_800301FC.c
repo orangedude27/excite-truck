@@ -431,7 +431,7 @@ extern void fn_80033148(void *);
  * pushes it onto the free stack (priority 0). */
 void TRKGetFreeBuffer(void *voice) {
 #define __AXRemoveFromStack TRKReleaseBuffer
-#define __AXSetPBDefault    fn_80033148
+#define __AXSetPBDefault    __AXSetPBDefault
 #define __AXStackHead       lbl_8035BEA0 /* AXVPB *[32], one list per priority */
     struct AXVPB {
         struct AXVPB *next;  /* 0x00 */
