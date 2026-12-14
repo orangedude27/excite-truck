@@ -590,6 +590,7 @@ IndirectStage* Material::GetIndirectStageAry() {
 }
 
 const TexSRT* Material::GetIndTexSRTAry() const {
+    // Array of indirect-texture SRT entries inside this material's GX memory block.
     return detail::ConvertOffsToPtr<TexSRT>(mpGXMem, CalcOffsetIndTexSRTAry(mGXMemCap));
 }
 
