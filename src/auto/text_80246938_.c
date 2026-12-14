@@ -1801,7 +1801,7 @@ void fn_80249104(void *arg0) {
 /* Screen wait timeout (1.5 s): while the object's "waited" byte (+0x1C) is still clear
  * 1500 ms after the start stamp taken at +0x18, ask the screen loop to exit with code -2.
  * Returns 1 so the caller keeps the wait running. */
-s32 checkScreenWaitTimeout(void *arg0) {
+/* Screen wait timeout: exit with -2 if the wait ran 1500 ms; return 1 to keep waiting. */ s32 checkScreenWaitTimeout(void *arg0) {
     /* The wait state startScreenWaitState sets up in this object. */
     struct WaitTimer {
         char pad[0x18];
