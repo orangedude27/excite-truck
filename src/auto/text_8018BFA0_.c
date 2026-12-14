@@ -375,10 +375,20 @@ extern void CarStateCopyOut();
 extern void fn_80279CD8(void *);
 extern void Abend_Panic(void *, ...);
 extern void *getContestSlotEntry(int);
+static inline void transform_8018(Vec_8018 *dest, const float *m, const Vec_8018 *src) {
+    if (dest == src) {
+        float x = dest->x, y = dest->y, z = dest->z;
+        dest->x = z * m[6] + (x * m[0] + y * m[3]);
+        dest->y = z * m[7] + (x * m[1] + y * m[4]);
+        dest->z = z * m[8] + (x * m[2] + y * m[5]);
+    } else {
+        dest->x = src->z * m[6] + (src->x * m[0] + src->y * m[3]);
+        dest->y = src->z * m[7] + (src->x * m[1] + src->y * m[4]);
+        dest->z = src->z * m[8] + (src->x * m[2] + src->y * m[5]);
+    }
+}
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling 603
 void fn_8018C5A0(char *arg0, char *arg1)
 {
   char *base = lbl_80332758;
