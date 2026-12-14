@@ -1643,24 +1643,19 @@ void fn_800320E8(s32 arg0) {
 }
 
 #pragma scheduling reset
-/* Stops the audio output path, with interrupts kept off throughout: drops the AI
- * DMA callback so no more samples are asked for, flags the AX DSP task (its 0x8
- * flags word, the SDK's DSP_TASK_CANCELED bit) so the DSP finishes it, sleeps
- * until that task's done callback __AXDSPDoneCallback wakes this thread, and then
- * stops the AI DMA. */
+/* Stops the AX audio output with interrupts kept off throughout: drops the AI
+ * DMA callback so no more samples are requested, cancels the AX DSP task (its
+ * 0x8 flags word, the SDK's DSP_TASK_CANCELED bit) so the DSP finishes it,
+ * sleeps until that task's done callback __AXDSPDoneCallback wakes this thread,
+ * and then stops the AI DMA. */
 void AXOutQuit(void) {
-#define s_aiDmaCallback AXOutAiDmaCallback /* callback AIRegisterDMACallback registers */
-#define s_dspTask AXDspTask       /* the AX DSP task fn_80032004 set up */
-#define s_dspSleepQueue AXOutDspSleepQueue /* queue __AXDSPDoneCallback wakes */
     s32 enabled = OSDisableInterrupts();
-    s_aiDmaCallback = 0;
-    __DSPHandler(s_dspTask);
-    OSSleepThread(&s_dspSleepQueue);
+
+    AXOutAiDmaCallback = 0;
+    __DSPHandler(AXDspTask);
+    OSSleepThread(&AXOutDspSleepQueue);
     AIStopDMA();
     OSRestoreInterrupts(enabled);
-#undef s_aiDmaCallback
-#undef s_dspTask
-#undef s_dspSleepQueue
 }
 
 /* Registers the AI DMA completion callback, returning the previously registered callback. */
