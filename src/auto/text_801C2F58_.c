@@ -2517,9 +2517,9 @@ void parseInterludeDuration(void) {
 #define sInterludeDurationFmt   lbl_80336FDC
 #define sInterludeDuration      lbl_8055A958
 
-    f32 value = (f32)atof(sInterludeDurationText);
-    sInterludeDuration = value;
-    sprintf(sInterludeDurationLabel, sInterludeDurationFmt, value);
+    f32 duration = (f32)atof(sInterludeDurationText);
+    sInterludeDuration = duration;
+    sprintf(sInterludeDurationLabel, sInterludeDurationFmt, duration);
     setDebugTextEntryActive(0);
 
 #undef sInterludeDurationText
