@@ -100,7 +100,7 @@ void MSingle_EndEventFrame(s32 context) {
 
 #pragma scheduling invalid_target
 /* Run one game-loop frame through the result callback: install the lbl_803413A8
- * vtable (whose submit() slot fn_8023C210 copies the frame result into
+ * vtable (whose submit() slot copyEventResultRecord copies the frame result into
  * `callback`), then copy the submitted record into `result`; when `reset` is
  * nonzero, restart the frame context through restartGameFromContext instead. */
 void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
@@ -480,7 +480,7 @@ void fn_8023C20C(void) {}
 /* Copies a source record (three s32 header fields, three bytes, and a 0xA0-byte tail)
  * into a destination record that has a 4-byte leading pad, field-by-field so the
  * compiler emits the same bytewise tail copy as the original. */
-void fn_8023C210(Dst8023C210 *dst, Src8023C210 *src) {
+void copyEventResultRecord(Dst8023C210 *dst, Src8023C210 *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->c = src->c;
