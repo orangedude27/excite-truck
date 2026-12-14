@@ -240,7 +240,7 @@ void fn_801E7C1C(long sceneData) {
     extern void fn_802877D0(void);
     extern void fn_8000D7F4(void *);
     extern void fn_80136768(void);
-    extern void fn_801765B8(void);
+    extern void shutdownPhysicsModule(void);
     extern void releaseDifficultyInfo(void);
     extern void fn_801EF184(void);
     extern void fn_801EA318(void);
@@ -314,7 +314,7 @@ void fn_801E7C1C(long sceneData) {
     }
     fn_80136768();
     updateProgressMessage(strings + MSG_PHYSICS_END_AGAIN, PROGRESS_STEP);
-    fn_801765B8();
+    shutdownPhysicsModule();
     releaseDifficultyInfo();
     updateProgressMessage(strings + MSG_PHYSICS_END, PHYSICS_END_TARGET);
     fn_801EF184();
