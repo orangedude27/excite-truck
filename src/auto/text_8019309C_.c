@@ -2594,7 +2594,9 @@ extern void fn_80198530(AIDriver *);
     }
 }
 
-/* Resets a transient counter and updates a clamped value based on a state flag. */
+/* Ease an active AIDriver's blend value (+0x254) per frame: ramp it toward
+ * 1.0 by 0.01, capped at 1.0, or scale it by 0.9604 while the decay flag
+ * (+0x250) is set. Also resets the driver's counter at +0x300. */
 void easeAIDriverBlendValue(void *driver) {
     float ramped;
     float capped;
