@@ -17,7 +17,7 @@ int RegisterTextureByName(int, int);
     return entry;
 }
 
-void *fn_802BB824(void *object, int shouldDelete) {
+void *destroyGlobalRenderEntryList(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when shouldDelete > 0 (deleting-destructor helper). */
     if (object != 0) {
         if (object != 0) {

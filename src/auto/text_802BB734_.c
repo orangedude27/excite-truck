@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
-extern void fn_802BB824(void);
+extern void destroyGlobalRenderEntryList(void);
 extern void destroyGlobalRenderEntry(void);
 extern char lbl_8055FA60;
 extern int lbl_8055FA68;
@@ -31,7 +31,7 @@ void fn_802BB734(void)
   object->size = 0x10;
   lbl_8055FA68 = 0xFFFF0000 & 0xFFFFu;
   object->zero = 0;
-  __register_global_object((void *) object, fn_802BB824, base);
+  __register_global_object((void *) object, destroyGlobalRenderEntryList, base);
   object = (volatile struct Object *) (base + 0x64);
   object->next = ((char *) object) + 0xC;
   object->zero = 0;
