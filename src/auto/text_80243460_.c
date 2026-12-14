@@ -256,11 +256,11 @@ done:
  * (sMenuListVTable), store the text buffer and its capacity (clamped to 0xB),
  * clear the cursor fields, and enable the two-label toggle (toggle=1, edited=0). */
 void initMenuList(MenuListObject *menuList, char *text, s32 textLimit) {
-#define kVTable_80342CEC sMenuListVTable
+#define kMenuListVTable sMenuListVTable
     s32 clampedLimit = 0xB;
     volatile s32 *textLimitField = &menuList->textLimit;
     menuList->text = text;
-    menuList->vtable = kVTable_80342CEC;
+    menuList->vtable = kMenuListVTable;
     menuList->field_14 = 0;
     *textLimitField = textLimit;
     if (textLimit <= 0xB)
@@ -271,7 +271,7 @@ void initMenuList(MenuListObject *menuList, char *text, s32 textLimit) {
     menuList->groupIndex = 0;
     menuList->toggle = 1;
     menuList->edited = 0;
-#undef kVTable_80342CEC
+#undef kMenuListVTable
 }
 #pragma scheduling on
 
