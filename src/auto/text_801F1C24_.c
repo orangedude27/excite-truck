@@ -1616,7 +1616,7 @@ void fn_801F3EA0(void) {
 }
 extern int mlistSetEntryFlag(int, int, int);
 extern int lbl_8033A7A0_arr[];
-void *fn_801F3EF8(void *arg0, int arg1) {
+void *destroyXFader(void *arg0, int arg1) {
     extern int lbl_8033A7A0[];
 #define vtable_801F3EF8 lbl_8033A7A0
 #define DeleteObject fn_80128668
