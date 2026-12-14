@@ -69,7 +69,7 @@ void updateLapInfoHudDisplay(void *);
 s32 drawRaceWarnings(void *);
 void drawRaceStandings(void);
 void drawCountsHud(void *);
-s32 fn_80016214(void);
+s32 showHybridRetryHint(void);
 void fn_80015F30(void *);
 void gameToScreenPosition(f32 *, f32 *, s32, f32, f32);
 #pragma push
@@ -960,14 +960,14 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 updateLapInfoHudDisplay(overlay);
             }
             {
-                /* The speed warning of fn_80016214 only runs while no lap or reset
+                /* The speed warning of showHybridRetryHint only runs while no lap or reset
                  * warning is on screen. */
                 s32 warning = 0;
                 if ((gSession->hudMask & (HUD_WRONGWAY | HUD_RESETWARN)) && drawRaceWarnings(overlay) != 0) {
                     warning = 1;
                 }
                 if (getRacePhase() == 1 && warning == 0) {
-                    ((s32 (*)(void *))fn_80016214)(overlay);
+                    ((s32 (*)(void *))showHybridRetryHint)(overlay);
                 }
             }
             if ((gSession->hudMask & HUD_STANDINGS) && gSession->mode == 1) {
@@ -1524,7 +1524,7 @@ extern "C" void fn_80015F30(void* arg0) {
 
 #pragma push
 #pragma scheduling on
-s32 fn_80016214(void) {
+s32 showHybridRetryHint(void) {
     f32 value = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)lbl_8055D350 + 0x10), 1.0);
     s32 greater = value > 0.5f;
     if (greater != 0 && hybridWarnIssued != 0) {
@@ -1535,7 +1535,7 @@ s32 fn_80016214(void) {
     return 0;
 }
 #pragma pop
-/* No-argument predicate (companion to the speed-based trigger check fn_80016214) that always reports false in this build. */
+/* No-argument predicate (companion to the speed-based trigger check showHybridRetryHint) that always reports false in this build. */
 s32 fn_80016288(void) { return 0; }
 
 extern f32 fn_8002EFB4(void *, f32, f64);
