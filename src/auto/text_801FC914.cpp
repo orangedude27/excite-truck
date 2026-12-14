@@ -1699,7 +1699,7 @@ extern double __fabs(double);
 #pragma push
 #pragma small_data off
 /* Applies the current non-zero input value to the object's sub-state at offset 0x1008. */
-extern "C" void updateLargeDronePools(void *obj) {
+/* Large drone manager per-frame tick: advance the drone pool table at +0x1008 by the frame delta when it is not (nearly) zero. */ extern "C" void updateLargeDronePools(void *obj) {
     float value = readFrameTime();
     if (!((float)__fabs((double)value) <= s_floatEpsilon)) {
         updateDronePools((char *)obj + 0x1008, value);
