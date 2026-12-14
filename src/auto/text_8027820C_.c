@@ -98,32 +98,17 @@ void fn_80278288(void) {
    keyframe list, the playback flags and the playback tick range, then logs the
    tick recording began on (the script's "begin recording" command). */
 #pragma scheduling invalid_target
+/* Script movie "begin recording" command: turns capture on, clears the keyframe
+ * count and both playback flags, logs the tick recording began on, and resets
+ * the playback tick range to unset (-1). */
 void beginCscriptMovieRecording(void) {
-#define sRecording       cscriptRecording /* 1 while keyframes are being captured */
-#define sKeyCount        gCapturedKeyCount /* keyframes captured so far */
-#define sPlayPending     moviePlayPending /* a movie is queued to play back */
-#define sPlayingBack     moviePlayingBack /* 1 while the captured movie plays */
-#define sPlayEndTick     playEndTick /* playback range end, -1 = unset */
-#define sPlayStartTick   playStartTick /* playback range start, -1 = unset */
-#define sCurrentTick     gFrameCount /* global tick/frame counter */
-#define sMsgBeginRecord  cscriptMsgBeginRecord /* "script: begin recording on tick %d" */
-
-    sRecording = 1;
-    sKeyCount = 0;
-    sPlayingBack = 0;
-    sPlayPending = 0;
-    Abend_Log(sMsgBeginRecord, sCurrentTick);
-    sPlayEndTick = -1;
-    sPlayStartTick = -1;
-
-#undef sRecording
-#undef sKeyCount
-#undef sPlayPending
-#undef sPlayingBack
-#undef sPlayEndTick
-#undef sPlayStartTick
-#undef sCurrentTick
-#undef sMsgBeginRecord
+    cscriptRecording = 1;
+    gCapturedKeyCount = 0;
+    moviePlayingBack = 0;
+    moviePlayPending = 0;
+    Abend_Log(cscriptMsgBeginRecord, gFrameCount);
+    playEndTick = -1;
+    playStartTick = -1;
 }
 #pragma scheduling on
 
