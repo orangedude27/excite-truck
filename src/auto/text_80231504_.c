@@ -919,8 +919,8 @@ extern u32 lbl_8055B9D4;
  * outline variant linked at +8, dropping that link once the cache has really
  * released it, then the block itself (releaseFontBlockByPointer releases one block and
  * answers 0 when it is not filed in the cache). */
-void releaseFontBlock(s32 arg0) {
-    GTexBlock *block = (GTexBlock *)arg0;
+void releaseFontBlock(s32 blockAddress) {
+    GTexBlock *block = (GTexBlock *)blockAddress;
     GTexBlock *outline = block->outline;
     if (outline != 0 && releaseFontBlockByPointer(outline) != 0) {
         block->outline = 0;
