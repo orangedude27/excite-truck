@@ -2595,22 +2595,22 @@ extern void fn_80198530(AIDriver *);
 }
 
 /* Resets a transient counter and updates a clamped value based on a state flag. */
-void easeAIDriverBlendValue(void *object) {
-    float incrementedValue;
-    float clampedValue;
-    *(int *)((char *)object + 0x300) = 0;
-    if ((int)*(u8 *)((char *)object + 0x250) != 0) {
-        *(float *)((char *)object + 0x254) *= lbl_8056224C;
+void easeAIDriverBlendValue(void *driver) {
+    float ramped;
+    float capped;
+    *(int *)((char *)driver + 0x300) = 0;
+    if ((int)*(u8 *)((char *)driver + 0x250) != 0) {
+        *(float *)((char *)driver + 0x254) *= lbl_8056224C;
         return;
     }
-    clampedValue = lbl_80562140;
-    incrementedValue = lbl_80562148 + *(float *)((char *)object + 0x254);
-    if (clampedValue < incrementedValue) {
-        clampedValue = clampedValue;
+    capped = lbl_80562140;
+    ramped = lbl_80562148 + *(float *)((char *)driver + 0x254);
+    if (capped < ramped) {
+        capped = capped;
     } else {
-        clampedValue = incrementedValue;
+        capped = ramped;
     }
-    *(float *)((char *)object + 0x254) = clampedValue;
+    *(float *)((char *)driver + 0x254) = capped;
 }
 
 extern int fn_801796B4(void);
