@@ -1153,7 +1153,7 @@ extern "C" s32 fn_8016899C(void *arg0, DummyArg1 *arg1, DummyManager *arg2, f32 
 
 extern char kCoinBoxPrefix[];
 /* Returns nonzero if name starts with "coin_box" (kCoinBoxPrefix). */
-s32 isCoinBoxName(s32 unused, s32 name) {
+/* Returns nonzero if name starts with the "coin_box" prefix. */ s32 isCoinBoxName(s32 unused, s32 name) {
     s32 prefix = (s32)kCoinBoxPrefix;
     s32 len = strlen((char *)prefix);
     s32 cmp = strcollThunk(name, (s32 *)prefix, len);
