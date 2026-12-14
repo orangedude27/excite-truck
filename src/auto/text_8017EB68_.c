@@ -269,7 +269,7 @@ struct Unk8017Object {
     Unk8017VTable *vtable;
 };
 extern Unk8017Object *driverInterfaces[4];
-extern signed char lbl_8055E4B8;
+extern signed char driverUpdateSuspended;
 extern signed char lbl_8055E4B9;
 extern signed char driverSystemActive;
 extern void applyDriverOptions();
@@ -324,7 +324,7 @@ int initDriverSystem(void) {
     /* Initialize global player/object state slots and run startup setup. */
     zero = 0;
     one = 1;
-    lbl_8055E4B8 = zero;
+    driverUpdateSuspended = zero;
     driverSystemActive = one;
     lbl_8055E4B9 = zero;
     driverInterfaces[0] = (Unk8017Object *)zero;
@@ -413,7 +413,7 @@ void updateDriverControls(f32 dt) {
 #define ResetDriverLevels fn_8017F718
 #define GetStackHead      __AXGetStackHead_80137CFC
 #define sDrivers          driverInterfaces
-#define sUpdateSuspended  lbl_8055E4B8
+#define sUpdateSuspended  driverUpdateSuspended
 #define sSmoothing        lbl_8055E4B9  /* option "smoothing" */
 #define sUnexpectedUseMsg lbl_80331E28  /* "I don't expect PhysDriverUpdate (fg) to be used" */
 #define sControllerMsg    lbl_80332280  /* "driver: controller changed for player %d" */
@@ -1051,7 +1051,7 @@ void fn_8017FF4C(f32 dt) {
     struct Di718 *player;
     s32 playerIdx;
 
-    if ((u8)lbl_8055E4B8 == 0) {
+    if ((u8)driverUpdateSuspended == 0) {
         return;
     }
     if (isPhysicsReady() == 0 && isReplayMode() == 0) {
@@ -1474,7 +1474,7 @@ void applyDriverOptions(void) {
     struct Di718 *v;
     int count;
     LoadBoolOptionValue(8, lbl_80331E58, &lbl_8055E4B9);
-    lbl_8055E4B8 = 1;
+    driverUpdateSuspended = 1;
     f48 = lbl_80561C48;
     f7C = lbl_80561C7C;
     f80 = lbl_80561C80;
