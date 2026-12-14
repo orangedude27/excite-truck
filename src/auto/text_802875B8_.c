@@ -119,14 +119,14 @@ typedef struct Obj { void **vtable; } Obj;
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *resetAndFreeObjectCopy(void *object, s32 shouldFree) {
+/* Zero the 3-word object header and free the object (MemFreeRing id 3) when shouldDelete is set (global destructor, second copy). */ void *resetAndFreeObjectCopy(void *object, s32 shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
             *((s32 *)object + 1) = 0;
             *((s32 *)object + 2) = 0;
         }
-        if (shouldFree > 0)
+        if (shouldDelete > 0)
             fn_80128668(object);
     }
     return object;
