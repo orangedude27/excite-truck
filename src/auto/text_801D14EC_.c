@@ -400,7 +400,7 @@ void fn_801D183C(int, int);
 void fn_801D153C(void);
 int operatorNewArray(int, int *);
 int constructNewArray(int, int, int, int);
-void updateActiveCarStates(void) {
+/* Update every active car's 0x9C-byte state record in gCarStateRecords via fn_801D183C. */ void updateActiveCarStates(void) {
     /* Call fn_801D183C on each 0x9C-byte entry in the table at gCarStateRecords. */
     int offset = 0;
     int index = 0;
