@@ -9,7 +9,7 @@ extern int lbl_804BD8C0[];
 extern void *destroyValueFileObjectList(void *, int);
 #pragma scheduling invalid_target
 /* Initialize and register this translation unit's global object-list record. */
-void fn_802AE530(void) {
+void registerValueFileObjectList(void) {
     fn_8000D838(&lbl_8055F950);
     valueFileObjectList[0] = (int)((char *)valueFileObjectList + 12);
     valueFileObjectList[2] = 4;
@@ -19,5 +19,5 @@ void fn_802AE530(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802AE530_0)(void) = fn_802AE530;
+__declspec(section ".ctors") void (* const _ctor_fn_802AE530_0)(void) = registerValueFileObjectList;
 #pragma force_active reset
