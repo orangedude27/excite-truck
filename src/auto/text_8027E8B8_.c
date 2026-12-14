@@ -11,7 +11,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8027E8B8(void) {
+void ctorInitGlobalStateBlock(void) {
     /* Initialize a small global state block and its associated flag word. */
 #define stateBlock lbl_804B2FC0
 #define stateWord  lbl_8055F668
