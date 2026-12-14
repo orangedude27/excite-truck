@@ -94,7 +94,7 @@ extern float lbl_80561D34;
 extern char lbl_80332478[];
 extern int lbl_8055A3AC;
 extern int isDeitySlotFinished(int);
-extern float lbl_8055E4E0;
+extern float gInvulnSoundTimers;
 extern void CarStateCopyOut(int, void *);
 extern void fn_8018F2C0(void *, void *);
 extern int fn_8018AF04(void *);
@@ -525,8 +525,8 @@ extern void carStateFadeColors(int, float);
     fn_80181AFC();
 
     if (lbl_8055A3B6 != 0) {
-        *(float *)&lbl_8055E4E0 = lbl_80561D34;
-        *((float *)&lbl_8055E4E0 + 1) = lbl_80561CD8;
+        *(float *)&gInvulnSoundTimers = lbl_80561D34;
+        *((float *)&gInvulnSoundTimers + 1) = lbl_80561CD8;
     }
 
     lbl_8055A3B6 = 0;
@@ -1341,7 +1341,7 @@ extern int isTipsOverlayShown(void);
 extern void fn_801BEB1C(int, int *);
 extern float PSVECDotProduct(const void *, const void *);
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C;
-extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C, lbl_8055E4E0;
+extern float lbl_80561CAC, lbl_80561CD0, lbl_80561D9C, gInvulnSoundTimers;
 extern void fn_8017B4AC(void *, void *);
 extern float lbl_80561DA0, lbl_80561CDC, lbl_80561CD8;
 extern float lbl_80561DA4, lbl_80561DA8, lbl_80561CE4, lbl_80561D98, lbl_80561DAC;
@@ -1363,7 +1363,7 @@ void fn_80183E7C(void *arg0) {
         *(float *)(self + 0x25e4) = lbl_80561CD0;
         self[0x260d] = 0;
         if (self[0x25c0] != 0) {
-            *(float *)(self + 0x25bc) = lbl_8055E4E0;
+            *(float *)(self + 0x25bc) = gInvulnSoundTimers;
             fn_801BEB1C(*(int *)(self + 0x1ec), (int *)&stack_space[4]);
             for (i = 0; i < 2; i++) {
                 unsigned char *src = (unsigned char *)*(int *)&stack_space[4] + i * 0x20;
@@ -2505,7 +2505,7 @@ extern "C" void requestTruckInvulnerableSound(void *truck) {
             virtual int raiseSoundFlag();
         };
         CarSound *sounds = *(CarSound **)((u8 *)truck + 0x2584);
-        *(float *)((u8 *)truck + 0x25BC) = lbl_8055E4E0;
+        *(float *)((u8 *)truck + 0x25BC) = gInvulnSoundTimers;
         sounds->raiseSoundFlag();
     }
 }
