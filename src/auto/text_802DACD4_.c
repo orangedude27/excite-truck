@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055FE78;
+extern int gDebugFontTextBlock;
 extern int lbl_8055FE80;
 int drFreeTexture(int);
 int fn_80128658(int);
@@ -16,7 +16,7 @@ void *memset(void *, int, unsigned int);
 extern char lbl_8034C918[];
 __declspec(section ".sdata") extern char lbl_8055D130[];
 __declspec(section ".sdata") extern char lbl_8055D138[];
-extern int lbl_8055FE78, lbl_8055FE7C, lbl_8055FE80;
+extern int gDebugFontTextBlock, lbl_8055FE7C, lbl_8055FE80;
 /* lbl_8034C918: the debug font's name string followed by its log messages. */
 typedef struct {
     char name[0xC];
@@ -36,13 +36,13 @@ void fn_802DACD4(void) {
  } else {
   font=0x120F00;
  }
- lbl_8055FE78=fn_801284E8((void *)message,font);
+ gDebugFontTextBlock=fn_801284E8((void *)message,font);
  font=OSInitFont();
  if (OSGetFontEncode()==0x120F00) Abend_Log(message+0xC);
  if (font==0) {
   Abend_Log(message+0x30);
-  fn_80128658(lbl_8055FE78);
-  lbl_8055FE78=0;
+  fn_80128658(gDebugFontTextBlock);
+  gDebugFontTextBlock=0;
   return;
  }
  b=0;
@@ -71,11 +71,11 @@ void fn_802DACD4(void) {
 
 /* Free debug font/text resources initialized by fn_802DACD4, if present. */
 void freeDebugFontResources(void) {
-    if (lbl_8055FE78 != 0) {
+    if (gDebugFontTextBlock != 0) {
         drFreeTexture(lbl_8055FE80);
         lbl_8055FE80 = 0;
-        fn_80128658(lbl_8055FE78);
-        lbl_8055FE78 = 0;
+        fn_80128658(gDebugFontTextBlock);
+        gDebugFontTextBlock = 0;
     }
 }
 
