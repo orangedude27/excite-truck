@@ -42,7 +42,7 @@ extern void *gCarTable[];
 extern void fn_801819A0(void *, void *, void *, float, float, float);
 extern float lbl_80562A4C;
 /* Sets the first float field of an entry to lbl_80562A4C (0.0f). */
-void fn_801D1244(float *entry) {
+void zeroCarEntryValue(float *entry) {
     *entry = lbl_80562A4C;
 }
 
@@ -119,12 +119,12 @@ void fn_801D13A0(void) {
     }
 }
 /* Iterates over the array at carEntryArray (0x34 bytes per element, count activeCarCount)
- * and calls fn_801D1244 to reset each element's first float. */
+ * and calls zeroCarEntryValue to reset each element's first float. */
 void fn_801D13FC(void) {
     int offset = 0;
     int i = 0;
     while (i < activeCarCount) {
-        ((void (*)(float *, int))fn_801D1244)((float *)(carEntryArray + offset), i);
+        ((void (*)(float *, int))zeroCarEntryValue)((float *)(carEntryArray + offset), i);
         offset += 0x34;
         i++;
     }
