@@ -107,7 +107,7 @@ extern void drawFullscreenQuad(s32);
 extern void DrawList_shutdown(void);
 extern void updateFrameDeltaTime(void);
 extern void initPadStates(void);
-extern void fn_802C2B48(void);
+extern void endFrameFlush(void);
 extern void fn_801795B0(void);
 extern void fn_801E86E8(void *, s32);
 extern char lbl_8055D378;
@@ -630,7 +630,7 @@ void fn_80008F98(void)
     fn_802C855C();
     updateFrameDeltaTime();
     initPadStates();
-    fn_802C2B48();
+    endFrameFlush();
     if (var_r24 != 0)
     {
       var_r24 = 0;
@@ -1080,7 +1080,7 @@ skip16:
         DrawList_shutdown();
         updateFrameDeltaTime();
         initPadStates();
-        fn_802C2B48();
+        endFrameFlush();
     }
     pauseSoundManager();
     fn_801795B0();

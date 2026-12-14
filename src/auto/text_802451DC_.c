@@ -121,7 +121,7 @@ extern void gameStrcat(char *, char *);
 extern void fn_802335F0(char *, int, float, float);
 extern void DrawList_drawLetterboxBars(int);
 extern void DrawList_shutdown(void);
-extern void fn_802C2B48(void);
+extern void endFrameFlush(void);
 extern char *strcpy(char *, const char *);
 
 struct MenuItem {
@@ -304,7 +304,7 @@ extern "C" int fn_80245360(int *a, struct Menu *b)
     }
     DrawList_drawLetterboxBars(1);
     DrawList_shutdown();
-    fn_802C2B48();
+    endFrameFlush();
     initPadStates();
     if (isInputPending())
     {
@@ -485,7 +485,7 @@ void fn_8024590C(int *a, int *b)
   }
   DrawList_drawLetterboxBars(1);
   DrawList_shutdown();
-  fn_802C2B48();
+  endFrameFlush();
 }
 #pragma pop
 

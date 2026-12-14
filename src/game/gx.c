@@ -1722,7 +1722,7 @@ int FileOpenSecondary(unsigned char *);
 #undef tileModeFlag
 }
 
-/* GX render-enable flag: cleared just before the end-of-frame flush (fn_802C2B48) and set again after. */
+/* GX render-enable flag: cleared just before the end-of-frame flush (endFrameFlush) and set again after. */
 void fn_802D08C4(unsigned char enabled) {
 #define renderEnabled lbl_8055FD78
     renderEnabled = enabled;

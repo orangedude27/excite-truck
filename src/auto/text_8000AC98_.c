@@ -415,7 +415,7 @@ extern int fn_800217AC(void);
 extern void drawFullscreenQuad(int);
 extern void DrawList_shutdown(void);
 extern void fn_802D08C4(int);
-extern void fn_802C2B48(void);
+extern void endFrameFlush(void);
 /* Render and advance one game frame: begin the draw list, update the game with the popup callback (fn_8000B288) when a popup is open or the normal state callback (dispatchActiveGameState), draw the whiteout flash, letterbox bars and fade overlay, end the draw list, then run the post-frame hooks. */ void renderGameFrame(void) {
     /* Main per-frame render/update step: prepares draw state, runs player updates with mode-specific callback, then finalizes rendering. */
     DrawList_beginFrame();
@@ -430,7 +430,7 @@ extern void fn_802C2B48(void);
     DrawList_shutdown();
     GetRacerCount();
     fn_802D08C4(0);
-    fn_802C2B48();
+    endFrameFlush();
     fn_802D08C4(1);
 }
 

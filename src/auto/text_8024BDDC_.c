@@ -10,7 +10,7 @@ typedef struct { VtxXY xy; float z; int color; float u, v; } VtxU;
 typedef union { double d; float f[2]; } VtxPair;
 typedef union { int i; float f; } VtxWord;
 extern void initPadStates(void);
-extern void fn_802C2B48(void);
+extern void endFrameFlush(void);
 extern void DrawList_beginFrame(void);
 extern void DrawList_shutdown(void);
 extern void DrawList_loadMatrix(float*);
@@ -133,7 +133,7 @@ void fn_8024BE04(void) {
         DrawList_SubmitTriangles((float*)v, 4, idx, 6);
         DrawList_RestoreNormalMode();
         DrawList_shutdown();
-        fn_802C2B48();
+        endFrameFlush();
         if ((i & 0x3f) == 0) Abend_Log(base + 0x18, i);
         initPadStates();
         if (isInputPending() != 0 && readLatestKey() == 0x1b) break;

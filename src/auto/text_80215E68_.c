@@ -39,7 +39,7 @@ extern s32 isUiModeInactive(void);
 extern s32 isBootOption400Set(void);
 extern s32 uiFrameNoopHook(void);
 extern s32 DrawList_shutdown(void);
-extern s32 fn_802C2B48(void);
+extern s32 endFrameFlush(void);
 extern s32 updateFrameDeltaTime(void);
 extern s32 processUiInput(void);
 extern s32 initPadStates(void);
@@ -408,7 +408,7 @@ void renderUiFrame(void) {
         uiFrameNoopHook();
     }
     DrawList_shutdown();
-    fn_802C2B48();
+    endFrameFlush();
 }
 
 extern u32 lbl_8055EF98;

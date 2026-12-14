@@ -414,7 +414,7 @@ void unpackColor(u32 packedColor, u8 *outRed, u8 *outGreen, u8 *outBlue, u8 *out
 
 void fn_80230B38(void* alarm) {
 #define ShutdownRenderMode DrawList_shutdown
-#define FlushFrame         fn_802C2B48
+#define FlushFrame         endFrameFlush
     /* Finalize callback: shut down the current render mode, then flush the
        pending frame. The alarm argument is unused. */
     FlushFrame(ShutdownRenderMode(alarm));

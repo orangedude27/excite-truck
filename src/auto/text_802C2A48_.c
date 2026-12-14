@@ -86,7 +86,7 @@ void HomeMenu_endFrame(void);
 void fn_80127468(void);
 void fn_801279B8(void);
 void fn_802E4C18(int);
-void fn_802C2B48(void) {
+void endFrameFlush(void) {
 #define ResetGxState HomeMenu_endFrame
 #define ResumeWaitingThread fn_80127468
 #define TickFrameCounter fn_801279B8
