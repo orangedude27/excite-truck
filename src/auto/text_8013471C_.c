@@ -382,7 +382,7 @@ f32 getAiRateScale(void) {
     return lbl_8055E0A8;
 }
   
-s32 fn_80134C24(s32 playerIndex) {
+s32 getSlotLabelValue(s32 playerIndex) {
     extern void *getRegisteredObject(void);
     /* Return the label value from player slot 0-7, or -1 when the slot is out of range. */
     if (playerIndex >= 0 && playerIndex < 8)
@@ -418,7 +418,7 @@ s32 formatDriverLabel(s32 arg0, s32 arg1) {
     extern s32 formatHashLabel(s32, char *);
     s32 result;
     if (arg0 >= 0) {
-        result = fn_80134C24(arg0);
+        result = getSlotLabelValue(arg0);
         formatHashLabel(result, (char *)arg1);
     } else {
         formatHashLabel(-0x28, (char *)arg1);
