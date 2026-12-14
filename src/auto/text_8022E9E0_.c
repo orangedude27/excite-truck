@@ -276,22 +276,22 @@ void uiContextRelease(void *context) {
     releaseUIContext(context);
 }
 
-void pushIdentityUIContext(void) {
+/* Push a new UI draw context: build the 12-float template of an identity 3x3 matrix followed by a zero translation and hand it to uiContextNewFromTransform with full brightness. */ void pushIdentityUIContext(void) {
     /* Build an identity 3x3 rotation/translation matrix and install it as the current UI context. */
-    f32 identityMatrix[12];
-    identityMatrix[0] = 1.0f;
-    identityMatrix[1] = 0.0f;
-    identityMatrix[2] = 0.0f;
-    identityMatrix[3] = 0.0f;
-    identityMatrix[4] = 1.0f;
-    identityMatrix[5] = 0.0f;
-    identityMatrix[6] = 0.0f;
-    identityMatrix[7] = 0.0f;
-    identityMatrix[8] = 1.0f;
-    identityMatrix[9] = 0.0f;
-    identityMatrix[10] = 0.0f;
-    identityMatrix[11] = 0.0f;
-    uiContextNewFromTransform(identityMatrix, 1.0f);
+    f32 identityTemplate[12];
+    identityTemplate[0] = 1.0f;
+    identityTemplate[1] = 0.0f;
+    identityTemplate[2] = 0.0f;
+    identityTemplate[3] = 0.0f;
+    identityTemplate[4] = 1.0f;
+    identityTemplate[5] = 0.0f;
+    identityTemplate[6] = 0.0f;
+    identityTemplate[7] = 0.0f;
+    identityTemplate[8] = 1.0f;
+    identityTemplate[9] = 0.0f;
+    identityTemplate[10] = 0.0f;
+    identityTemplate[11] = 0.0f;
+    uiContextNewFromTransform(identityTemplate, 1.0f);
 }
 
 #pragma push
