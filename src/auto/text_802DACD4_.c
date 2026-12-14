@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int gDebugFontTextBlock;
-extern int lbl_8055FE80;
+extern int gDebugFontTexture;
 int drFreeTexture(int);
 int fn_80128658(int);
 unsigned short OSGetFontEncode(void);
@@ -16,7 +16,7 @@ void *memset(void *, int, unsigned int);
 extern char lbl_8034C918[];
 __declspec(section ".sdata") extern char lbl_8055D130[];
 __declspec(section ".sdata") extern char lbl_8055D138[];
-extern int gDebugFontTextBlock, lbl_8055FE7C, lbl_8055FE80;
+extern int gDebugFontTextBlock, lbl_8055FE7C, gDebugFontTexture;
 /* lbl_8034C918: the debug font's name string followed by its log messages. */
 typedef struct {
     char name[0xC];
@@ -63,7 +63,7 @@ void fn_802DACD4(void) {
   *(int *)cfg2=0;
   *(int *)(cfg2+4)=lbl_8055FE7C;
   *(void **)(config+0x2c)=cfg2;
-  lbl_8055FE80=drCreateTexture(config,lbl_8055D138);
+  gDebugFontTexture=drCreateTexture(config,lbl_8055D138);
  }
 }
 #pragma pop
@@ -72,8 +72,8 @@ void fn_802DACD4(void) {
 /* Free debug font/text resources initialized by fn_802DACD4, if present. */
 void freeDebugFontResources(void) {
     if (gDebugFontTextBlock != 0) {
-        drFreeTexture(lbl_8055FE80);
-        lbl_8055FE80 = 0;
+        drFreeTexture(gDebugFontTexture);
+        gDebugFontTexture = 0;
         fn_80128658(gDebugFontTextBlock);
         gDebugFontTextBlock = 0;
     }
