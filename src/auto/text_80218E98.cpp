@@ -5250,7 +5250,7 @@ extern "C" void *destroySliderBarWidget(void *self, s32 deletingFlag) {
     return self;
 }
 
-extern "C" void fn_802208EC(void *widget) {
+extern "C" void registerSliderBarEntry(void *widget) {
     /* If enabled, register (+0x260, +0x2C) and cache the returned entry at +0x25C, then notify (tag 1, size 4). */
     void *entry;
     if (fn_80129BC4() != 0) {
