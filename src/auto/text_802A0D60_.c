@@ -19,7 +19,7 @@ extern void probeGroundSurface(s32, float *);
 extern void fn_802CA09C(s32, u32, u32, float, float, float, float, float);
 extern void fn_802A9428(void);
 extern s32 lbl_8055F840;
-extern s32 lbl_8055F844;
+extern s32 sDecalTextureId;
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void fn_802CA0A0(s32);
 extern void DrawList_RestoreNormalMode(void);
@@ -190,7 +190,7 @@ void *fn_802A1040(void *arg0, void *arg1, void *arg2)
 /* If a decal drawlist is active, set up its textured draw state, submit the list, and finish the pass. */
 void fn_802A1548(void) {
     if (lbl_8055F840 != 0) {
-        DrawList_ResetAndBeginMode2(lbl_8055F844);
+        DrawList_ResetAndBeginMode2(sDecalTextureId);
         fn_802CA0A0(lbl_8055F840);
         DrawList_RestoreNormalMode();
     }
@@ -316,7 +316,7 @@ void fn_802A1290(void) {
     float t, offsetX, offsetY;
     initZoneLiteDisplay();
     if (shouldShowGroundSflineDebug() != 0) {
-        lbl_8055F844 = RegisterTextureByName(lbl_80349914, 0);
+        sDecalTextureId = RegisterTextureByName(lbl_80349914, 0);
         n = (s32)(lbl_80564704 / lbl_80564708) | 1;
         sz = lbl_80564708 * (float)n;
         lbl_8055F840 = DrawListWrapper_create(n * 12 / 2);
@@ -352,15 +352,15 @@ void fn_802A1290(void) {
         }
     } else {
         lbl_8055F840 = 0;
-        lbl_8055F844 = -2;
+        sDecalTextureId = -2;
     }
 }
 
 void fn_802A14F8(void) {
     /* Release the active decal/texture and drawlist resources, then clean up related state. */
-    if (lbl_8055F844 != -2) {
-        releaseTextureRef(lbl_8055F844);
-        lbl_8055F844 = -2;
+    if (sDecalTextureId != -2) {
+        releaseTextureRef(sDecalTextureId);
+        sDecalTextureId = -2;
     }
     if (lbl_8055F840 != 0) {
         fn_802CA094(lbl_8055F840);
