@@ -1469,16 +1469,12 @@ void fn_8029433C(void *effect) {
 }
 
 extern void stepEmitterParticles(void*);
-/**
- * @brief nw4r::ef::Effect::calc(): advance this effect's particles one frame.
- *
- * Every particle is moved by the frame time, so when no time has passed - the
- * frame time sitting at zero within the game's float epsilon s_floatEpsilon
- * (0x34000000, 2^-23) - the update is skipped and the effect keeps its place.
- */
-void calcEmitterParticles(void* effect) {
-    float frameTime = readFrameTime(effect); /* fw::Frame::getFrameTime(); the
-                                            * getter takes no argument */
+/* nw4r::ef::Effect::calc(): advance this effect's particles one frame.
+ * Every particle is moved by the frame time, so when no time has passed -- the
+ * frame time within the game's float epsilon s_floatEpsilon (0x34000000, 2^-23)
+ * of zero -- the update is skipped and the effect keeps its place. */
+void calcEmitterParticles(void *effect) {
+    float frameTime = readFrameTime(effect);
     float absTime = (float)__fabs((double)frameTime);
     if (!(absTime <= s_floatEpsilon)) stepEmitterParticles(effect);
 }
