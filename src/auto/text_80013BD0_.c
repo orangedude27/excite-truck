@@ -487,7 +487,7 @@ extern int __cntlzw(unsigned int);
 }
 
 /* Seed the smoothed value at +0x10 of `state` from the game manager's target
- * value (gameManager +0x2C -> +0x4C), as used by fn_80014820. */
+ * value (gameManager +0x2C -> +0x4C), as used by updateSpeedAndBoostGauges. */
 void fn_8001480C(void *state) {
  *(f32 *)((u8 *)state+0x10)=*(f32 *)((u8 *)*(void **)((u8 *)lbl_8055D350+0x2C)+0x4C);
 }
@@ -496,7 +496,7 @@ void fn_8001480C(void *state) {
 extern float __fabsf(float);
 extern double __fabs(double);
 #pragma scheduling invalid_target
-void fn_80014820(void *arg0) {
+void updateSpeedAndBoostGauges(void *arg0) {
     void *data;
     f32 factor;
     f32 amount;
@@ -642,38 +642,46 @@ void buildTimedLapHudLine(void *obj) {
 /* Reverse-direction condition check for the timer/progress display: this build never runs in reverse, so it always reports false (0). */
 s32 isLapDisplayReversed(void) { return 0; }
 
-s32 fn_80014AE4(void) {
-    s32 var_r6;
-    s32 result;
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r9;
-    void *base;
-    void *temp_r11;
+s32 fn_80014AE4(void)
+{
+int __repair_literal;
 
-    var_r6 = 0;
-    base = lbl_8055D350;
-    if (*(s32 *)((u8 *)base + 4) == 1 && *(s32 *)((u8 *)*(void **)((u8 *)base + 0x30) + 0x10) > 0) {
-        var_r6 = 1;
-    }
-    temp_r11 = *(void **)((u8 *)base + 0x30);
-    result = 1;
-    var_r7 = 0;
-    var_r8 = 1;
-    var_r9 = 1;
-    if (!(*(f32 *)((u8 *)temp_r11 + 0x1C) > lbl_80560368) && *(s32 *)((u8 *)temp_r11 + 0x10) != *(s32 *)((u8 *)*(void **)((u8 *)base + 0xC) + 8)) {
-        var_r9 = 0;
-    }
-    if (var_r9 == 0 && var_r6 == 0) {
-        var_r8 = 0;
-    }
-    if (var_r8 != 0 && *(f32 *)((u8 *)temp_r11 + 0x14) < lbl_805603B4) {
-        var_r7 = 1;
-    }
-    if (var_r7 == 0 && !(*(s32 *)((u8 *)temp_r11 + 0x10) > *(s32 *)((u8 *)*(void **)((u8 *)base + 0xC) + 8))) {
-        result = 0;
-    }
-    return result;
+  char var_r7;
+  s32 var_r6;
+  s32 result;
+  s32 var_r9;
+  s32 var_r8;
+  s32 *new_var;
+  void *temp_r11;
+  var_r6 = 0;
+__repair_literal = 0;
+
+  if (((*((s32 *) (((u8 *) lbl_8055D350) + 4))) == 1) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0x30)))) + 0x10))) > __repair_literal))
+  {
+    var_r6 = 1;
+  }
+  temp_r11 = *((void **) (((u8 *) lbl_8055D350) + 0x30));
+  result = 1;
+  var_r7 = 0;
+  var_r9 = (var_r8 = 1);
+  if ((!((*((f32 *) (((u8 *) temp_r11) + 0x1C))) > lbl_80560368)) && ((*((s32 *) (((u8 *) temp_r11) + 0x10))) != (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8)))))
+  {
+    var_r9 = 0;
+  }
+  if ((var_r9 == 0) && (var_r6 == 0))
+  {
+    var_r8 = 0;
+  }
+  if ((var_r8 != 0) && ((*((f32 *) (((u8 *) temp_r11) + 0x14))) < lbl_805603B4))
+  {
+    var_r7 = 1;
+  }
+  new_var = (s32 *) (((u8 *) temp_r11) + 0x10);
+  if ((var_r7 == 0) && (!((*new_var) > (*((s32 *) (((u8 *) (*((void **) (((u8 *) lbl_8055D350) + 0xC)))) + 8))))))
+  {
+    result = 0;
+  }
+  return result;
 }
 
 extern void fadeInLapInfoHudValue(f32 *);
@@ -773,7 +781,7 @@ typedef struct RaceOverlay {
     void *vtable;      /* 0x00: lbl_802FCE18 */
     s32 screen;        /* 0x04: index into sRaceOverlays */
     u8 pad08[0x08];
-    f32 speed;         /* 0x10: smoothed speed, kept up to date by fn_80014820 */
+    f32 speed;         /* 0x10: smoothed speed, kept up to date by updateSpeedAndBoostGauges */
     u8 pad14[0x04];
     s32 racerIndex;    /* 0x18: racer the readouts were last built for */
     u8 pad1C[0x2C];
@@ -797,7 +805,7 @@ extern s32 Sound_isActive(void);
 extern void drawCountdownTimer(void);
 extern void fn_80010F38(void *, s32, s32, s32, f32);
 extern void fn_800111A4(void *, s32, s32, s32, s32, f32);
-extern void fn_80014820(void *);
+extern void updateSpeedAndBoostGauges(void *);
 extern void drawCarProgressBars(void *);
 extern void fn_8001A1F4(s32, f32, f32, f32, f32);
 extern void fn_8001DF84(s32);
@@ -890,7 +898,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
             getSceneState();
             if (skipGauge == 0 && (gSession->hudMask & HUD_SPEED)) {
                 if (Sound_isActive() == 0) {
-                    fn_80014820(overlay);
+                    updateSpeedAndBoostGauges(overlay);
                 }
                 if (*(u32 *)((u8 *)gSession->app + 0x4) & 0x80000) {
                     fn_80015F30(overlay);
