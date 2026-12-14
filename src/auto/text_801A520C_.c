@@ -35,11 +35,11 @@ extern float PSVECDotProduct(float *, float *);
 #pragma scheduling invalid_target
 /* Constructor for the object whose vtable is gLocalCarVTable: run the base constructor,
  * bind the subobject at +0x270C, then install the derived vtable and return self. */
-void *constructLocalCar(void *self, void *subobject) {
+void *constructLocalCar(void *car, void *driverObject) {
     constructCarBase();
-    *(void **)((char *)self + 0x270C) = subobject;
-    *(void **)self = gLocalCarVTable;
-    return (void *)((char *)self + 0);
+    *(void **)((char *)car + 0x270C) = driverObject;
+    *(void **)car = gLocalCarVTable;
+    return (void *)((char *)car + 0);
 }
 
 #pragma cplusplus on
