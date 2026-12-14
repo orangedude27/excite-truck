@@ -61,7 +61,7 @@ extern int mrModelCreateFromPath(int, int, int);
 #pragma dont_inline on
 /* Selects the modpool index-search radius passed as the base to computeWrappedModPoolSlotIndex:
  * the single-racer radius when there is exactly one racer, else the default. */
-int fn_80202218(void) {
+int getModPoolSearchRadius(void) {
     int racerCount = GetRacerCount();
     if (racerCount == 1) {
         return lbl_8055ECD4;
@@ -324,7 +324,7 @@ void fn_80202718(int arg0) {
     local.y = z * o[5] + (x * o[3] + y * o[4]);
     local.z = z * o[8] + (x * o[6] + y * o[7]);
     if (local.z < lbl_805630A4) dir = -1;
-    base = fn_80202218();
+    base = getModPoolSearchRadius();
     count = lbl_8055B414;
     if (count >= 0) {
         base = 0;
@@ -350,7 +350,7 @@ void fn_80202718(int arg0) {
 #pragma scheduling on
 extern int gModpoolNearestIndex;
 extern int fn_802023E4(void);
-extern int fn_80202218(void);
+extern int getModPoolSearchRadius(void);
 extern void *fn_802023C8(void);
 extern int findNearestModPoolIndex(const Vec *);
 extern int computeWrappedModPoolSlotIndex(int, int, int, int);
@@ -372,7 +372,7 @@ void refreshModPoolAroundRequestedPos(void) {
         requestedPos = *(Vec *)fn_802023C8();
         nearestIndex = findNearestModPoolIndex(&requestedPos);
         gModpoolNearestIndex = nearestIndex;
-        searchRadius = fn_80202218();
+        searchRadius = getModPoolSearchRadius();
         step = 0;
         goto test;
 loop:
