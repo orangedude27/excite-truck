@@ -1067,18 +1067,22 @@ check:
 extern char lbl_80347B30[];
 #pragma dont_inline on
 #pragma cplusplus on
-/* Initializes a record with an id and target object, then stores the object's bracket-name string. */
+/* Fill one event-path table record (stride 0xC) from a value-file item: store the event id
+ * at +0, resolve the item's "bracket_name" string field via its vtable and store the pointer
+ * at +4, and keep the source item pointer at +8. */
 extern "C" void initEventPathRecord(void *record, long id, void *obj) {
-#define sBracketName lbl_80347B30
-    struct Dummy {
-        virtual long m0(char **);
-        virtual long m1(char **);
-        virtual long m2(char **);
-        virtual long m3(char **);
+#define sBracketName lbl_80347B30  /* "bracket_name" */
+    /* Value-file item vtable; the game's vtables carry 2 hidden entries, so the 4th declared
+     * virtual (index 3) lives at slot 0x14, which is the get-string-field-by-key call. */
+    struct EventPathItem {
+        virtual long queryField0(char **);
+        virtual long queryField1(char **);
+        virtual long queryField2(char **);
+        virtual long getBracketName(char **);  /* slot 0x14 */
     };
     *(long *)record = id;
     *(long *)((char *)record + 8) = (long)obj;
-    *(long *)((char *)record + 4) = ((Dummy *)obj)->m3((char **)&sBracketName);
+    *(long *)((char *)record + 4) = ((EventPathItem *)obj)->getBracketName((char **)&sBracketName);
 #undef sBracketName
 }
 #pragma cplusplus reset
