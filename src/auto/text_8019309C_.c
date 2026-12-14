@@ -2267,17 +2267,17 @@ void fn_801961F8(void) {
  * one 1/60 s frame while the mode runs) has passed 4 s, the driver also forces
  * the drive word at +0x2D0 on: 0x1150 = 0x10 | 0x40 | 0x100 | 0x1000, the same
  * word computeAIDriverControls hands to the steering controller. */
-void applyAIDriverOrbitScaling(void *driver) {
-    #define DRV_SPEED_SCALAR(driver) (*(float *)((char *)(driver) + 0x28))
-    #define DRV_CAR_INDEX(driver) (*(int *)((char *)(driver) + 0x290))
-    #define DRV_DRIVE_FLAGS(driver) (*(int *)((char *)(driver) + 0x2D0))
+void applyAIDriverOrbitScaling(void *aiDriver) {
+    #define DRV_SPEED_SCALAR(d) (*(float *)((char *)(d) + 0x28))
+    #define DRV_CAR_INDEX(d) (*(int *)((char *)(d) + 0x290))
+    #define DRV_DRIVE_FLAGS(d) (*(int *)((char *)(d) + 0x2D0))
     #define Orbit_GetSpeedFactor computeVehicleFactor
     #define ModeTimerPastIntro modeTimerPastIntro
     extern float Orbit_GetSpeedFactor(int);
     extern int ModeTimerPastIntro(void);
-    DRV_SPEED_SCALAR(driver) *= Orbit_GetSpeedFactor(DRV_CAR_INDEX(driver));
+    DRV_SPEED_SCALAR(aiDriver) *= Orbit_GetSpeedFactor(DRV_CAR_INDEX(aiDriver));
     if (ModeTimerPastIntro() != 0) {
-        DRV_DRIVE_FLAGS(driver) |= 0x1150;
+        DRV_DRIVE_FLAGS(aiDriver) |= 0x1150;
     }
     #undef DRV_SPEED_SCALAR
     #undef DRV_CAR_INDEX
