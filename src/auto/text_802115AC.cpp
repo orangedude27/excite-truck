@@ -1958,20 +1958,12 @@ extern "C" char lbl_8033D2C0[];
 #pragma scheduling invalid_target
 /* RealName: UIDisableGroup — disable a UI group on the active window, or warn if none is active. */
 extern "C" void disableActiveWindowGroup(s32 groupId) {
-#define UIGetActiveWindow       getPrimaryUiGroup
-#define UIWindow_DisableGroup   fn_802168DC
-#define UIPanic                 Abend_Panic
-#define kNoActiveWindowMsg      lbl_8033D2E0
-    s32 window = UIGetActiveWindow();
+    s32 window = getPrimaryUiGroup();
     if (window != 0) {
-        ((s32 (*)(s32, s32))UIWindow_DisableGroup)(window, groupId);
+        ((s32 (*)(s32, s32))fn_802168DC)(window, groupId);
     } else {
-        ((s32 (*)(const char *, ...))UIPanic)(kNoActiveWindowMsg);
+        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_8033D2E0);
     }
-#undef kNoActiveWindowMsg
-#undef UIPanic
-#undef UIWindow_DisableGroup
-#undef UIGetActiveWindow
 }
 #pragma scheduling on
 extern "C" s32 fn_802168D8(s32);
