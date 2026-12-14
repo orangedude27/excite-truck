@@ -124,20 +124,23 @@ struct Obj8028D084 {
     virtual void f8();
     virtual void f3();
 };
-#pragma cplusplus on
+#pragma push
+#pragma scheduling 603
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_8028D084(void *arg0, void *arg1) {
     extern char lbl_8055C8C8[8];
-    char *base = (char *)&lbl_80348C50;
     int value;
     *(int *)arg0 = RegisterTextureByName(((Obj8028D084 *)arg1)->f5(lbl_8055C8C8), 0);
-    *(float *)((char *)arg0 + 4) = ((Obj8028D084 *)arg1)->f9(base + 0);
-    *(float *)((char *)arg0 + 8) = ((Obj8028D084 *)arg1)->f9(base + 0xC);
-    *(float *)((char *)arg0 + 0xC) = ((Obj8028D084 *)arg1)->f9(base + 0x18);
-    value = ((Obj8028D084 *)arg1)->f7(base + 0x24);
+    *(float *)((char *)arg0 + 4) = ((Obj8028D084 *)arg1)->f9((char *)"alpha_bias");
+    *(float *)((char *)arg0 + 8) = ((Obj8028D084 *)arg1)->f9((char *)"alpha_slope");
+    *(float *)((char *)arg0 + 0xC) = ((Obj8028D084 *)arg1)->f9((char *)"skid_thresh");
+    value = ((Obj8028D084 *)arg1)->f7((char *)"buffer_size");
     *(int *)((char *)arg0 + 0x10) = value;
     if (value < 8 || value > 0x24)
-        Abend_Panic(base + 0x30, value);
+        Abend_Panic((char *)"skid: invalid buffer size %d", value);
 }
+#pragma pop
 extern char sSkidTerrainSlots[];
 extern char lbl_80348CA0[];
 extern int lbl_8055C8D0;
