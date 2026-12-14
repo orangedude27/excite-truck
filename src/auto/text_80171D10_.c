@@ -476,15 +476,15 @@ extern float lbl_80561A70, lbl_80561A74;
   fn_801720FC(pos, -0x100, scale);
 }
 float remapCrushEffectTime(float arg0) {
-    /* Remap arg0 from the range [lbl_8043038C[2], lbl_8043038C[3]] to
-       [lbl_8043038C[0], lbl_8043038C[1]], clamping the normalized value to [0, 1]. */
-    extern float lbl_8043038C[];
+    /* Remap arg0 from the range [sCrushConfig[2], sCrushConfig[3]] to
+       [sCrushConfig[0], sCrushConfig[1]], clamping the normalized value to [0, 1]. */
+    extern float sCrushConfig[];
     extern float fltOne;
     extern float lbl_80561A44;
-    float rangeStart = lbl_8043038C[2];
-    float rangeEnd = lbl_8043038C[3];
-    float outStart = lbl_8043038C[0];
-    float outEnd = lbl_8043038C[1];
+    float rangeStart = sCrushConfig[2];
+    float rangeEnd = sCrushConfig[3];
+    float outStart = sCrushConfig[0];
+    float outEnd = sCrushConfig[1];
     float normalized = (arg0 - rangeStart) / (rangeEnd - rangeStart);
     float t = fltOne;
     t = (t < normalized) ? t : normalized;
@@ -493,22 +493,22 @@ float remapCrushEffectTime(float arg0) {
 }
 #pragma dont_inline reset
 
-/* Compare two objects by dot product of their vectors at +0x118, weighted with object A's threshold at +0x25D4 and lbl_8043038C coefficients, returning 2/1/0 by threshold bands. */
-/* Score how well truck `arg0` faces truck `arg1`: dot of their +0x118 vectors weighted by lbl_8043038C[9]/[10] plus arg0's +0x25D4 threshold, banded to 2/1/0 by lbl_8043038C[8]/[7]. */ int rateTruckDirectionMatch(void *arg0, int arg1) {
+/* Compare two objects by dot product of their vectors at +0x118, weighted with object A's threshold at +0x25D4 and sCrushConfig coefficients, returning 2/1/0 by threshold bands. */
+/* Score how well truck `arg0` faces truck `arg1`: dot of their +0x118 vectors weighted by sCrushConfig[9]/[10] plus arg0's +0x25D4 threshold, banded to 2/1/0 by sCrushConfig[8]/[7]. */ int rateTruckDirectionMatch(void *arg0, int arg1) {
       extern void *getRegisteredObject();
   extern float PSQUATMultiply(void *, void *);
-    extern float lbl_8043038C[];
+    extern float sCrushConfig[];
     void *objectA = getRegisteredObject((int)arg0);
     void *objectB = getRegisteredObject(arg1);
     float dot = PSQUATMultiply((char *)objectA + 0x118, (char *)objectB + 0x118);
     float objectAThreshold = *(float *)((char *)objectA + 0x25D4);
-    float upperWeight = lbl_8043038C[9];
+    float upperWeight = sCrushConfig[9];
     int result;
-    float score = upperWeight * dot + lbl_8043038C[10] * objectAThreshold;
+    float score = upperWeight * dot + sCrushConfig[10] * objectAThreshold;
     result = 0;
-    if (score >= lbl_8043038C[8])
+    if (score >= sCrushConfig[8])
         return 2;
-    if (score >= lbl_8043038C[7])
+    if (score >= sCrushConfig[7])
         result = 1;
     return result;
 }
@@ -1212,7 +1212,7 @@ int fn_80173A84(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80173ACC(void *arg0) {
     /* candidate: rebuilt via getRegisteredObject/updateCrushRoundResults */
-    extern float lbl_8043038C[];
+    extern float sCrushConfig[];
     extern char sSubtaskMgrStrings[];
     extern unsigned char lbl_8055A2A4;
     extern float lbl_80561A44, lbl_80561AB8, lbl_80561ABC, sCurrentGameTime;
@@ -1241,7 +1241,7 @@ extern "C" void fn_80173ACC(void *arg0) {
     big = lbl_80561ABC;
     e = p;
     for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
-        if (*(unsigned char *)(e + 0x91) != 0 && *(unsigned char *)((char *)lbl_8043038C + 0x11) != 0) {
+        if (*(unsigned char *)(e + 0x91) != 0 && *(unsigned char *)((char *)sCrushConfig + 0x11) != 0) {
             *(float *)((char *)getRegisteredObject(i) + 0x25A0) = zero;
         }
         if (*(unsigned char *)(e + 0x91) == 0 && *(unsigned char *)(e + 0x90) == 0) {
@@ -1267,8 +1267,8 @@ extern "C" void fn_80173ACC(void *arg0) {
                             *(float *)(e + 0x18) = one;
                         }
                         if (*(unsigned char *)(e + 1) != 0) {
-                            pushAwardIfEnabled(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
-                                        getGradeRank(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
+                            pushAwardIfEnabled(i, *(int *)(e + 4) + *(int *)((char *)sCrushConfig + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
+                                        getGradeRank(*(int *)(e + 4) + *(int *)((char *)sCrushConfig + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
                             pushAwardsRaceTimeIfEnabled(i, 1, (float)*(int *)(e + 4));
                         }
                     }
@@ -1367,8 +1367,8 @@ extern "C" void fn_80173ACC(void *arg0) {
                         *(float *)(e + 0x18) = one;
                     }
                     if (*(unsigned char *)(e + 1) != 0) {
-                        pushAwardIfEnabled(i, *(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
-                                    getGradeRank(*(int *)(e + 4) + *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
+                        pushAwardIfEnabled(i, *(int *)(e + 4) + *(int *)((char *)sCrushConfig + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8)),
+                                    getGradeRank(*(int *)(e + 4) + *(int *)((char *)sCrushConfig + 0x14) * (*(int *)(e + 0xC) + *(int *)(e + 8))));
                         pushAwardsRaceTimeIfEnabled(i, 1, (float)*(int *)(e + 4));
                     }
                 }
@@ -1382,8 +1382,8 @@ extern "C" void fn_80173ACC(void *arg0) {
         if (ok == 0) {
             char *r = p + getVehicleSlotIndex(0) * 0x1C;
             int a = *(int *)(r + 0x94);
-            int b = *(int *)((char *)lbl_8043038C + 0x14) * (*(int *)(r + 0x98) + *(int *)(r + 0x9C));
-            updateCrushRoundResults((CrushRoundState *)(p + 0x1AC), a + b, b, a, *(int *)((char *)lbl_8043038C + 0x14));
+            int b = *(int *)((char *)sCrushConfig + 0x14) * (*(int *)(r + 0x98) + *(int *)(r + 0x9C));
+            updateCrushRoundResults((CrushRoundState *)(p + 0x1AC), a + b, b, a, *(int *)((char *)sCrushConfig + 0x14));
         }
     }
 }
@@ -1659,8 +1659,8 @@ extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
      * flag from carList's vtable slot 0x24), then one 0x14-byte record per entry:
      * a byte saying the slot is NOT the player's truck, the slot index, and a
      * scaled offset carList +0x94 + (carList +0x98 + carList +0x9C) * config[5],
-     * where config is the race settings table lbl_8043038C. */
-    extern float lbl_8043038C[];
+     * where config is the race settings table sCrushConfig. */
+    extern float sCrushConfig[];
     register int *car;
     register int *config;
     register int *entry;
@@ -1674,7 +1674,7 @@ extern "C" void fillCarEntryList(int *carList, int *entryList, int unused) {
     *(unsigned char *)((unsigned char *)list + 0xD) = (unsigned char)((T746D0 *)car)->v9();
     entry = (int *)((unsigned char *)list + 0x10);
     *(unsigned char *)((unsigned char *)list + 0xC) = 0;
-    config = (int *)lbl_8043038C;
+    config = (int *)sCrushConfig;
     index = 0;
     while (index < list[0]) {
         notPlayer = !((int (*)(int))isPlayerTruck)(index);
@@ -1783,7 +1783,7 @@ void fn_80174918(void *arg0, int arg1)
   extern void notifyScoreOverlayUpdate(int, int);
   extern float getGameTimeSeconds();
   extern char sSubtaskMgrStrings[];
-  extern float lbl_8043038C[];
+  extern float sCrushConfig[];
   extern int lbl_8055A2A0;
   extern const char lbl_8055A2EC[];
   extern float lbl_80561AD8;
@@ -1828,7 +1828,7 @@ void fn_80174918(void *arg0, int arg1)
   volatile int sp48;
   int sp4c;
   char tmpBuf[0x20];
-  if (((*((unsigned char *) (((unsigned char *) lbl_8043038C) + 0x10))) == 0) && (isPadAction12Pressed(arg1) == 0))
+  if (((*((unsigned char *) (((unsigned char *) sCrushConfig) + 0x10))) == 0) && (isPadAction12Pressed(arg1) == 0))
   {
     flag = 0;
   }
@@ -1890,7 +1890,7 @@ void fn_80174918(void *arg0, int arg1)
         }
         if (neg != 0)
         {
-          m = (*((int *) (((unsigned char *) lbl_8043038C) + 0x14))) * (p[i + 0x10] + 1);
+          m = (*((int *) (((unsigned char *) sCrushConfig) + 0x14))) * (p[i + 0x10] + 1);
         }
         else
         {
@@ -1918,7 +1918,7 @@ void fn_80174918(void *arg0, int arg1)
       }
 
     }
-    if ((*((unsigned char *) (((unsigned char *) lbl_8043038C) + 0x18))) != 0)
+    if ((*((unsigned char *) (((unsigned char *) sCrushConfig) + 0x18))) != 0)
     {
       x = (*((float *) (((unsigned char *) arg0) + 0x19C))) - getGameTimeSeconds();
       x = (lbl_80561A44 > x) ? (lbl_80561A44) : (x);
@@ -2076,7 +2076,7 @@ void fn_80174918(void *arg0, int arg1)
     }
   }
   GetPlayerCarIndex(arg1);
-  notifyScoreOverlayUpdate(idx, (*((int *) (((unsigned char *) lbl_8043038C) + 0x14))) * ((*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x9C))) + (*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x98)))));
+  notifyScoreOverlayUpdate(idx, (*((int *) (((unsigned char *) sCrushConfig) + 0x14))) * ((*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x9C))) + (*((int *) ((((unsigned char *) arg0) + (idx * 0x1C)) + 0x98)))));
 }
 #pragma pop
 
@@ -2757,7 +2757,7 @@ extern void *memset(void *, int, unsigned long);
 extern void Abend_Log(void *, ...);
 extern char sSubtaskMgrStrings[];
 __declspec(section ".sdata") extern char lbl_8055A2B0[], lbl_8055A2B8[], lbl_8055A2C0[];
-extern float lbl_8043038C[];
+extern float sCrushConfig[];
 extern float lbl_80561A94, lbl_80561A98, lbl_80561A9C, lbl_80561AA0;
 extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
 #pragma push
@@ -2765,7 +2765,7 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
 #pragma processor 750
 #pragma cplusplus on
 /* Initialise a freshly allocated crushmaster from the config file: set up the
-   per-car radar records, load the crush tuning values into lbl_8043038C, read
+   per-car radar records, load the crush tuning values into sCrushConfig, read
    the radar pair overrides, make the round's DSA player and reset the round. */
 /* Initialize a freshly allocated crushmaster from the config file: set up per-car radar records, load crush tuning values and radar overrides, then create the round's DSA player and reset the round. */ extern "C" void initCrushMaster(unsigned char *crush) {
     struct { const char *p; } labelsBox;
@@ -2798,18 +2798,18 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     root = *(Config73058 **)((unsigned char *)fn_8000AC38() + 0x20);
     config = root->section( sectionName);
     *(float *)(crush + 0x1A4) = config->number( lbl_8055A2B0, lbl_80561A94);
-    lbl_8043038C[0] = lbl_80561A98 * config->number( labels + 0x218, 160.0f);
-    lbl_8043038C[1] = lbl_80561A98 * config->number( labels + 0x224, lbl_80561AA0);
-    lbl_8043038C[2] = config->number( labels + 0x230, lbl_80561AA4);
-    lbl_8043038C[3] = config->number( labels + 0x240, lbl_80561AA8);
-    ((unsigned char *)lbl_8043038C)[0x10] = config->boolean( labels + 0x250, 0);
-    ((unsigned char *)lbl_8043038C)[0x11] = config->boolean( labels + 0x264, 0);
-    *(int *)((unsigned char *)lbl_8043038C + 0x14) = config->integer( labels + 0x278, 10);
-    ((unsigned char *)lbl_8043038C)[0x18] = config->boolean( labels + 0x288, 0);
-    lbl_8043038C[7] = config->number( labels + 0x2A0, lbl_80561A38);
-    lbl_8043038C[8] = config->number( labels + 0x2AC, lbl_80561AAC);
-    lbl_8043038C[9] = config->number( labels + 0x2B8, fltOne);
-    lbl_8043038C[10] = config->number( labels + 0x2C8, lbl_80561AB0);
+    sCrushConfig[0] = lbl_80561A98 * config->number( labels + 0x218, 160.0f);
+    sCrushConfig[1] = lbl_80561A98 * config->number( labels + 0x224, lbl_80561AA0);
+    sCrushConfig[2] = config->number( labels + 0x230, lbl_80561AA4);
+    sCrushConfig[3] = config->number( labels + 0x240, lbl_80561AA8);
+    ((unsigned char *)sCrushConfig)[0x10] = config->boolean( labels + 0x250, 0);
+    ((unsigned char *)sCrushConfig)[0x11] = config->boolean( labels + 0x264, 0);
+    *(int *)((unsigned char *)sCrushConfig + 0x14) = config->integer( labels + 0x278, 10);
+    ((unsigned char *)sCrushConfig)[0x18] = config->boolean( labels + 0x288, 0);
+    sCrushConfig[7] = config->number( labels + 0x2A0, lbl_80561A38);
+    sCrushConfig[8] = config->number( labels + 0x2AC, lbl_80561AAC);
+    sCrushConfig[9] = config->number( labels + 0x2B8, fltOne);
+    sCrushConfig[10] = config->number( labels + 0x2C8, lbl_80561AB0);
     *(int *)(crush + 8) = 0;
     root = *(Config73058 **)((unsigned char *)fn_8000AC38() + 0x20);
     {
@@ -2837,8 +2837,8 @@ extern float lbl_80561AA4, lbl_80561AA8, lbl_80561AAC, lbl_80561AB0;
     ((void (*)(void *))fn_8017353C)(crush + 0x1AC);
     ((void (*)(void *))resetCrushRound)(crush + 0x1AC);
     Abend_Log((void *)(labels + 0x2F0), *(float *)(crush + 0x1A4),
-        lbl_8043038C[0] / lbl_80561A98, lbl_8043038C[1] / lbl_80561A98,
-        lbl_8043038C[2], lbl_8043038C[3]);
+        sCrushConfig[0] / lbl_80561A98, sCrushConfig[1] / lbl_80561A98,
+        sCrushConfig[2], sCrushConfig[3]);
 }
 #pragma pop
 
