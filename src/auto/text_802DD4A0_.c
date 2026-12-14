@@ -12,19 +12,19 @@ extern void *cachedBlurTexture;
 extern float splitRegionTable[];
 /* Scalar deleting-style helper: zero the first three fields when non-null,
  * then free storage via fn_80128668 (operator delete, mode 3) if deletingFlag > 0. */
-void *destroyCpuLightBillboardBatch(void *object, int deletingFlag) {
-    void *result = object;
-    if (object != (void *)0) {
-        if ((object != (void *)0) && (object != (void *)0)) {
-            *(int *)object = 0;
-            *(int *)((char *)object + 4) = 0;
-            *(int *)((char *)object + 8) = 0;
+/* atexit destructor for the CPU-light billboard batch: zero its first three fields, then free it via MemFreeRing when deletingFlag > 0. */ void *destroyCpuLightBillboardBatch(void *batch, int deletingFlag) {
+    void *self = batch;
+    if (batch != (void *)0) {
+        if ((batch != (void *)0) && (batch != (void *)0)) {
+            *(int *)batch = 0;
+            *(int *)((char *)batch + 4) = 0;
+            *(int *)((char *)batch + 8) = 0;
         }
         if (deletingFlag > 0) {
-            fn_80128668(result);
+            fn_80128668(self);
         }
     }
-    return result;
+    return self;
 }
 
 extern int gEfbWidth;
