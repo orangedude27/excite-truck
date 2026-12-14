@@ -873,7 +873,7 @@ check:
     }
 }
 
-void fn_801F2DD4(void *unused, void *node) {
+void drawPointFacing(void *unused, void *node) {
     /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
     extern int buildCameraBasis(void *);
     extern int fn_802C7730(void *);
@@ -1771,7 +1771,7 @@ void fn_801F4270(void) {
 
 /* FlareSource::Draw -- slot +0x20 of the FlareSource vtable (lbl_8033A770), the
  * per-frame draw method the other scene objects implement (Sky's is
- * updateSkyPlaneMask, PointFacing's fn_801F2DD4).  Flares draw nothing at all:
+ * updateSkyPlaneMask, PointFacing's drawPointFacing).  Flares draw nothing at all:
  * trackmod has no support for local flare sources, which the class's
  * +0x10 method (fn_801F4270) reports by panicking. */
 void fn_801F4280(void) {
