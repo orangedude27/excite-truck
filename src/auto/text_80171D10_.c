@@ -168,16 +168,16 @@ void fn_80171D28(int userData) { loadTechDemoActZones(userData - 4); }
 void fn_80171D30(int userData) { fn_80171CE0(userData - 4); }
 
 /* Return nonzero if the indexed record has a nonzero flag at offset 0x20 + LFO table index (+0x30). */
-int isPadAction12Pressed(int arg0) {
-    unsigned char record[0x68];
-    int lfoIndex;
-    int result = 0;
-    if (copyPadStateRecord(record, arg0) != 0) {
-        lfoIndex = *(int *)(__AXFXGetLfoSinTable_801297F4() + 0x30);
-        if (*(record + 0x20 + lfoIndex) != 0)
-            result = 1;
+/* Report whether the controller mapped to the given pad index currently has pressed the button whose offset is field-offset table entry 12 (0 when the pad is unavailable or the button is up). */ int isPadAction12Pressed(int padIndex) {
+    unsigned char padRecord[0x68];
+    int fieldOffset;
+    int pressed = 0;
+    if (copyPadStateRecord(padRecord, padIndex) != 0) {
+        fieldOffset = *(int *)(__AXFXGetLfoSinTable_801297F4() + 0x30);
+        if (*(padRecord + 0x20 + fieldOffset) != 0)
+            pressed = 1;
     }
-    return result;
+    return pressed;
 }
 
 /* Calls fn_8018F76C for indices 0..3 on the object/context returned by getRegisteredObject. */
