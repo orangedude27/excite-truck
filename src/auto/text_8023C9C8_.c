@@ -10,8 +10,8 @@ extern void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-/* Initializes a control block and its associated state buffer. */
-/* Static constructor: register the module's dtor record and reset the five saved settings values and the state flag. */ void initSettingsState(void) {
+/* Static constructor: register the module's dtor record and reset the five saved settings values and the state flag. */
+void initSettingsState(void) {
     s32 defaultValue;
     s32 *stateEnd;
     fn_8000D838(&gSettingsDtorNode);
