@@ -21,7 +21,7 @@ extern int fn_802AFF54(void *);
 extern int fn_802AFF5C(int *, int);
 extern void fn_802AFF6C(void *);
 extern void fn_802AFF80(void *, short);
-extern void fn_802B0024(void *, short);
+extern void resetPointListAndAppend(void *, short);
 extern unsigned short fn_802B0070(int);
 extern void fn_802B009C(void *, int, int, int);
 extern void fn_802B0114(void);
@@ -949,7 +949,7 @@ block_22:
                         } else {
                             var_r0_5 = fn_802B0070((int)&sp68);
                         }
-                        fn_802B0024(&sp20, var_r0_5);
+                        resetPointListAndAppend(&sp20, var_r0_5);
                         var_r21 = &spF0;
                         sp144 = temp_r26;
                         var_r20 = var_r21;
@@ -1294,7 +1294,7 @@ int addTerrainGridPoint(int gridX, int gridZ) {
 #pragma pop
 /* Reset a bounded short list { short* items; u16 count; u16 capacity; },
  * seed element 0 when capacity allows, then append value if space remains. */
-void fn_802B0024(void *list, short value) {
+void resetPointListAndAppend(void *list, short value) {
     u32 count = 0;
     u32 temp;
     short *items;
