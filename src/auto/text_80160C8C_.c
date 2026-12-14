@@ -1296,7 +1296,7 @@ extern const char sTutorialParamName[];
 
 #pragma dont_inline on
 /* Compute the total data size for all valid tutorial levels and store it in the "tutorial_level" setting. */
-void fn_80161DE4(void) {
+void updateTutorialLevelSize(void) {
     s32 dataSize;
     dataSize = sumChallengeElements(countTutorialContests() - 1);
     findTutorialContest(countTutorialContests() - 1);
