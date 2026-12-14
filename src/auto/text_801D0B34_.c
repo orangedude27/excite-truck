@@ -6,7 +6,7 @@ extern int lbl_8055E8DC;
 struct Entry { int first; int second; int value; };
 extern struct Entry sEntryTable[];
 extern void fn_80128668(void *);
-void *deleteEntryObject(void *object, int shouldDelete) {
+/* Deleting destructor for the global entry object: zeroes its three words, frees it through the ring allocator when shouldDelete > 0, and returns the object. */ void *deleteEntryObject(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (object != 0) {
