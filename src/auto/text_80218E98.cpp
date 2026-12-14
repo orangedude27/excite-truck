@@ -8609,6 +8609,9 @@ extern "C" void mat33Mul(void *, void *, void *);
 extern "C" f32 lbl_805634E4;
 extern "C" f32 oneScalar;
 extern "C" extern f64 lbl_805634B8;
+#pragma push
+#pragma processor 750
+#pragma scheduling on
 extern "C" void fn_80226B6C(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 scratch[0x78];
