@@ -16,7 +16,7 @@ extern unsigned char lbl_8055FAA0;
 /* Static initializer: constructs lbl_8055FAA0, initializes the global object
  * record at sTreeVolumeList, and registers its destroying destructor destroyTreeVolumeList
  * with the global destructor chain (lbl_804C00C8). */
-void fn_802BE2B4(void) {
+void initTreeVolumeList(void) {
     fn_8000D838(&lbl_8055FAA0);
     sTreeVolumeList[0] = (int)((char *)sTreeVolumeList + 12);
     sTreeVolumeList[2] = 0x10;
@@ -29,4 +29,4 @@ void fn_802BE2B4(void) {
 
 #include <types.h>
 #include <macros.h>
-DECL_SECTION(".ctors") funcptr_t D_802ED574 = fn_802BE2B4;
+DECL_SECTION(".ctors") funcptr_t D_802ED574 = initTreeVolumeList;
