@@ -41,7 +41,7 @@ extern void **registeredElements;
 extern int registeredElementCount;
 extern int activeObjectCount;
 extern int raceStepCount;
-extern unsigned char lbl_8055E44C;
+extern unsigned char gPendingTuningReset;
 __declspec(section ".data") extern long lbl_80331938;
 __declspec(section ".data") extern long lbl_8033192C;
 extern void fn_801AFD20(void *);
@@ -293,13 +293,13 @@ extern "C" void updateSoundAndEffects(void) {
 /* If the pending player reset flag is set, run reset handling for each active player slot (0-7) and clear the flag. */
 void applyPendingTuningReset(void) {
     int playerIndex;
-    if (lbl_8055E44C != 0) {
+    if (gPendingTuningReset != 0) {
         for (playerIndex = 0; playerIndex < 8; playerIndex++) {
             if (getRegisteredObject(playerIndex) != 0) {
                 applyVehicleTuning();
             }
         }
-        lbl_8055E44C = 0;
+        gPendingTuningReset = 0;
     }
 }
 #pragma dont_inline off
@@ -1489,7 +1489,7 @@ extern "C" void fn_80179320(void)
   char *bytes;
   gRotationSweepIndex = 0;
   animLerpFraction = initial;
-  lbl_8055E44C = 0;
+  gPendingTuningReset = 0;
   lbl_8055E458 = 0;
   resetTerrainWeights();
   if (isReplayModeActive() != 0)
