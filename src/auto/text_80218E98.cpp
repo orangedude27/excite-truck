@@ -4707,14 +4707,14 @@ extern "C" char sliderFillImageName[];
 /* Initialize this object's cached handle (+0x274) from table entry +0x278
  * under key +0x2C when isWidgetTrackingEnabled() allows, then register it via addWidgetNotifyData
  * with tag 1 and size 4. */
-extern "C" void initWidgetNotifyWatch(void *object) {
-    void *handle;
+/* When tracking is enabled, registers this widget's key (+0x2C)/value (+0x278) pair in the sorted table, caches the handle at +0x274, and adds a 4-byte notify watch (tag 1) for it. */ extern "C" void initWidgetNotifyWatch(void *widget) {
+    void *watchHandle;
 
     if (isWidgetTrackingEnabled() != 0) {
-        handle = insertSortedPair(*(s32 *)((u8 *)object + 0x2C),
-                             *(s32 *)((u8 *)object + 0x278), object);
-        *(void **)((u8 *)object + 0x274) = handle;
-        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(object, 1, handle, 4);
+        watchHandle = insertSortedPair(*(s32 *)((u8 *)widget + 0x2C),
+                             *(s32 *)((u8 *)widget + 0x278), widget);
+        *(void **)((u8 *)widget + 0x274) = watchHandle;
+        ((void (*)(void *, s32, void *, s32))addWidgetNotifyData)(widget, 1, watchHandle, 4);
     }
 }
 
