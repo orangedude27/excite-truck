@@ -1321,13 +1321,15 @@ unsigned char fn_801675E4(int index) {
     return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5F));
 }
 
+/* Returns byte +0x60 of automation entry `index` -- the entry's fifth "below
+ * gate" flag, set by initAutomationEntries when delta < tuning param +0x44 -- or 0
+ * while the automation system is not ready. */
 unsigned char getAutomationEntryByte60(int index) {
-    /* Returns the byte at offset 0x60 of the indexed 0x88-byte entry, or 0 if unavailable. */
-    void *base;
+    void *state;
     if (!((int (*)(void))isSystemReady)())
         return 0;
-    base = *(void **)&gAutomationList;
-    return *((unsigned char *)((char *)*(void **)base + index * 0x88 + 0x60));
+    state = *(void **)&gAutomationList;
+    return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x60));
 }
 
 extern float lbl_8055E324;
