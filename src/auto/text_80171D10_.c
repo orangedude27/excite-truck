@@ -181,7 +181,7 @@ void fn_80171D30(int userData) { fn_80171CE0(userData - 4); }
 }
 
 /* Calls fn_8018F76C for indices 0..3 on the object/context returned by getRegisteredObject. */
-void updateTruckEffectSlots(int unused) {
+void updateTruckEffectSlots(int truckIndex) {
 #define GetContext getRegisteredObject
 #define ApplySlot fn_8018F76C
     void *context = GetContext();
