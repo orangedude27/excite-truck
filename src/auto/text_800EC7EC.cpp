@@ -1263,7 +1263,7 @@ extern "C" f32 GetValue__Q46nw4hbm3snd6detail3LfoCFv(void *__restrict lfo) {
     return value;
 }
 
-extern "C" void *fn_800ECAEC(void *arg0) {
+extern "C" void *memorySoundArchiveCtor(void *arg0) {
     /* Initialize this sound-archive object: run base init, clear +0x108,
      * install vtable lbl_80323238, and init the embedded object at +0x10C. */
     extern void fn_800F26D8(void *);
