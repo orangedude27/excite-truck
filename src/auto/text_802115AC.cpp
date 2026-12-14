@@ -1906,7 +1906,8 @@ extern "C" void fn_80219354(void);
  * UIShowGroup (showActiveWindowGroup) is the way back. */
 #pragma push
 #pragma dont_inline on
-/* Hide the active UI window group with a fade; panic if no window is active. */ extern "C" void hideActiveWindowGroup(s32 groupId) {
+/* Hide the active UI window group with a fade; panic if no window is active. */
+extern "C" void hideActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow getPrimaryUiGroup
 #define UIWindow_HideGroup fn_802168CC
 #define UIPanic Abend_Panic
