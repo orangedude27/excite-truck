@@ -1349,19 +1349,19 @@ incEntry:;
 
 /* Returns a placement tier (1-3) for a cell based on its minimum distance to the
  * edges of an xSize by ySize area: 3 if farther than 2 from the edges, 2 if exactly
- * 2, otherwise 1. */ s32 getPlacementTier(s32 x, s32 y, s32 xSize, s32 ySize) {
+ * 2, otherwise 1. */ s32 getPlacementTier(s32 xIndex, s32 yIndex, s32 xCount, s32 yCount) {
     s32 tier;
 
-    if (y > ySize - y)
-        y = ySize - y;
-    if (x > xSize - x)
-        x = xSize - x;
-    if (y < x)
-        x = y;
-    if (x > 2)
+    if (yIndex > yCount - yIndex)
+        yIndex = yCount - yIndex;
+    if (xIndex > xCount - xIndex)
+        xIndex = xCount - xIndex;
+    if (yIndex < xIndex)
+        xIndex = yIndex;
+    if (xIndex > 2)
         return 3;
     tier = 1;
-    if (x > 1)
+    if (xIndex > 1)
         tier = 2;
     return tier;
 }
