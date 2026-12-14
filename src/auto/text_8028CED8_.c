@@ -66,7 +66,7 @@ void fn_8028CF50(void) {
 }
 
 /* Tick this subsystem while active, but only when the frame delta is non-zero. */
-void fn_8028CF64(void) {
+void updateSkidSystem(void) {
     if (sSkidSystemActive != 0) {
         float frameDelta = readFrameTime();
         float absFrameDelta = (float)__fabs((double)frameDelta);

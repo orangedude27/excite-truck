@@ -386,7 +386,7 @@ void startupGameSubsystems(void) {
     fn_80288A20();
     updateTerrainTrailHandlers();
     updateEffectSystems();
-    fn_8028CF64();
+    updateSkidSystem();
     fn_80297980();
     fn_80294CC4();
     WaterPool_StepAll();
