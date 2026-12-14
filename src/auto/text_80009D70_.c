@@ -250,7 +250,7 @@ void copyRaceEntryKeys(void* owner, void* data) {
 #pragma scheduling invalid_target
 /* RealName: FormatCarPathAndCallback */
 /* Build a ".car" path from an index into a temp buffer, then pass it to a callback. */
-void fn_8000A688(void (*callback)(void *), s32 carIndex) DECOMP_DONT_INLINE {
+void formatCarPathAndCallback(void (*callback)(void *), s32 carIndex) DECOMP_DONT_INLINE {
 #define sCarPathFmt lbl_80558A14 /* "%s.car" */
     char pathBuffer[0x20];
     ((void (*)(void *, s32, void *, s32, ...))boundedSprintf)(pathBuffer, 0x20, &sCarPathFmt, carIndex);
@@ -550,7 +550,7 @@ void loadCarEffectSet(void* carName) {
     if (firstChar == 0) {
         return;
     }
-    fn_8000A688(queueResourceSetTocLoad, (s32)carName);
+    formatCarPathAndCallback(queueResourceSetTocLoad, (s32)carName);
 }
 
 /* If carName is a non-empty car-name string, release the effect loaded under
@@ -560,6 +560,6 @@ void releaseCarEffectSet(void* carName) {
     if (firstChar == 0) {
         return;
     }
-    fn_8000A688((void (*)(void*))releaseResourceSet, (s32)carName);
+    formatCarPathAndCallback((void (*)(void*))releaseResourceSet, (s32)carName);
 }
 
