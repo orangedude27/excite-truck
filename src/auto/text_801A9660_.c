@@ -2187,13 +2187,18 @@ void *destroyDynamicObstacle(void *obstacle, int shouldFree) {
     }
     return obstacle;
 }
-void constructDynamicObstacle(void *arg0, void *arg1) {
-    fn_801A9AB0(arg0, arg1);
-    *(int *)((char *)arg0 + 0x240) = *(int *)((char *)arg1 + 0x80);
-    if (arg0 != 0) {
-        arg0 = (unsigned char *)arg0 + 0x23C;
+/* In-place constructor for a DynamicObstacle: runs the shared obstacle
+ * construction from the mode config fn_801A9AB0, keeps the config's +0x80
+ * interface in the object's +0x240 field, and notifies the second dispatch list
+ * of the new object's notifier sub-object at +0x23C. Pairs with
+ * destroyDynamicObstacle. */
+void constructDynamicObstacle(void *obstacle, void *cfg) {
+    fn_801A9AB0(obstacle, cfg);
+    *(int *)((char *)obstacle + 0x240) = *(int *)((char *)cfg + 0x80);
+    if (obstacle != 0) {
+        obstacle = (unsigned char *)obstacle + 0x23C;
     }
-    notifySecondDispatchListeners(arg0);
+    notifySecondDispatchListeners(obstacle);
 }
 #pragma pop
 extern void notifyEventListenersList2(void *arg0, void *arg1);
