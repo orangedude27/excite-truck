@@ -53,7 +53,7 @@ extern double lbl_80560F98, lbl_80560FA0;
 extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *);
 extern "C" void fn_800E6A44(void *, int, int, void *);
 extern "C" void axSetVoiceAdpcmLoop(void *, void *);
-extern "C" void fn_80033538(unsigned short);
+extern "C" void spuSetVoiceType(unsigned short);
 extern "C" void *AIRegisterDMACallback(void *);
 extern "C" void AXRegisterAuxACallback(int, int);
 extern "C" void AXRegisterAuxBCallback(int, int);
@@ -2270,7 +2270,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
             slot = base; outIndex2 = 0;
             while (outIndex2 < voice->voiceOutCount) {
                 void *axVoice = *(void **)(slot + 0xC);
-                if (axVoice != 0) ((void (*)(void *, int))fn_80033538)(axVoice, 0);   /* AX voice type 0 */
+                if (axVoice != 0) ((void (*)(void *, int))spuSetVoiceType)(axVoice, 0);   /* AX voice type 0 */
                 slot += 4; outIndex2++;
             }
             base += 0x10; channel2++;
@@ -2714,7 +2714,7 @@ extern "C" void fn_800E5A8C(void *arg0, int arg1, int arg2, void *arg3) {
     fn_800E6A44(arg0, arg1, arg2, arg3);
 }
 
-extern "C" void fn_80033538(unsigned short);
+extern "C" void spuSetVoiceType(unsigned short);
 /* nw4hbm::snd::detail::AxVoice::SetBaseAddress(int, const void*): point one of
  * this voice's channels at new sample data.  Interrupts stay off across the
  * store so the AX mixers never read a half-updated address. */
@@ -3181,7 +3181,7 @@ extern "C" void SetVoiceType__Q46nw4hbm3snd6detail7AxVoiceFQ56nw4hbm3snd6detail7
             while (channelIndex < *(int *)((unsigned char *)self + 0x108)) {
                 void *voice = *(void **)(slotPtr + 0xC);
                 if (voice != 0)
-                    ((void (*)(void *, int))fn_80033538)(voice, (unsigned short)type);
+                    ((void (*)(void *, int))spuSetVoiceType)(voice, (unsigned short)type);
                 slotPtr += 4;
                 channelIndex++;
             }

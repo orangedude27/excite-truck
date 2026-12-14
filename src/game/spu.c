@@ -426,7 +426,7 @@ void Spu_Init(void) {
     extern void fn_80031C6C(int);
     extern int TRKInitializeMessageBuffers(int, int, int);
     extern void AXSetVoiceState(int, int);
-    extern void fn_80033538(int, int);
+    extern void spuSetVoiceType(int, int);
     extern void AIRegisterDMACallback(void *);
     extern void fn_802E6B04(void);
     extern void OSCreateAlarm(void *);
@@ -468,7 +468,7 @@ void Spu_Init(void) {
         voice = TRKInitializeMessageBuffers(0x1F, 0, 0);
         if (voice == 0) Abend_Panic(sNoVoiceFmt, chan);
         AXSetVoiceState(voice, 0);
-        fn_80033538(voice, 0);
+        spuSetVoiceType(voice, 0);
         *(int *)(gSpuChannels + off) = chan;
         chan++;
         *(int *)(gSpuChannels + off + 4) = voice;
@@ -1075,7 +1075,7 @@ void voiceMixerUpdate(void) {
     extern int OSRestoreInterrupts(int);
     extern void fn_80031C6C(int);
     extern void SetVoiceMixMode(void *, int);
-    extern void fn_80033538(int, int);
+    extern void spuSetVoiceType(int, int);
     extern void fn_80033584(void *, void *);
     extern void AXSetVoiceVolumeDelta(void *, void *);
     extern void AXSetVoiceSampleAddress(void *, void *);
@@ -1153,7 +1153,7 @@ void voiceMixerUpdate(void) {
                         s = *(unsigned char **)(v + 0x1C);
                         if (SI(0x20) == 0 && s[0x24] == 0) {
                             unsigned int u;
-                            fn_80033538(VI(4), 0);
+                            spuSetVoiceType(VI(4), 0);
                             r16 = (int)SU(0x9C) / 2;
                             memset(&sp50[0], 0, 0x10);
                             sp50[0] = VU8(0x25);
@@ -1174,7 +1174,7 @@ void voiceMixerUpdate(void) {
                             AXSetVoiceSampleAddress(*(void **)(v + 4), &sp50[0]);
                         } else if (SI(0x20) == 0 && s[0x24] != 0) {
                             unsigned int u;
-                            fn_80033538(VI(4), 0);
+                            spuSetVoiceType(VI(4), 0);
                             r16 = SU(0x9C) * 2 + 2;
                             memset(&sp40[0], 0, 0x10);
                             sp40[0] = VU8(0x25);
@@ -1203,7 +1203,7 @@ void voiceMixerUpdate(void) {
                             AXSetVoiceAdpcmParams(*(void **)(v + 4), &spD8[0]);
                         } else if (SI(0x20) == 1 && s[0x24] == 0) {
                             unsigned int u;
-                            fn_80033538(VI(4), 0);
+                            spuSetVoiceType(VI(4), 0);
                             r16 = (int)SU(0x9C) / 2;
                             memset(&sp30[0], 0, 0x10);
                             sp30[0] = 1;
@@ -1219,7 +1219,7 @@ void voiceMixerUpdate(void) {
                             *(float *)(s + 0xA8) = 2.0f;
                         } else if (SI(0x20) == 1) {
                             unsigned int u;
-                            fn_80033538(VI(4), 1);
+                            spuSetVoiceType(VI(4), 1);
                             r16 = SU(0x9C) * 2 + 2;
                             memset(&sp20[0], 0, 0x10);
                             sp20[0] = 1;

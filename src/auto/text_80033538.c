@@ -15,7 +15,7 @@ extern float lbl_80560AF0;
 extern float lbl_80560AF4;
 extern float lbl_80560AF8;
 extern float lbl_80560AFC;
-void fn_80033538(void *arg0, short arg1) {
+void spuSetVoiceType(void *arg0, short arg1) {
     /* Set the voice's type/field at 0x14A and flag the parameter block for update (bit 0x8),
        with interrupts disabled. */
     int savedInterruptState;
