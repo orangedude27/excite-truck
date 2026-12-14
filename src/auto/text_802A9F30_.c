@@ -43,7 +43,7 @@ typedef struct InitStruct {
 
 /* The handle block the UI stun-part effect keeps: an 8-byte block allocated
  * under the name "uistuntpart", holding the two "partman" particle systems
- * createParticleEffect made for it (global lbl_8055F924). */
+ * createParticleEffect made for it (global gUiStunParts). */
 typedef struct {
     int spark;     /* "invcblespark", drawn with spark.tex */
     int entryPuff; /* the entry puff, drawn with entrypuff.tex */
@@ -76,7 +76,7 @@ extern float lbl_805649FC;
 extern float lbl_80564AAC;
 void destroyEffect(int);
 void fn_80128668(void *);
-extern void *lbl_8055F924;
+extern void *gUiStunParts;
 extern int gCarEffectEntries;
 void endParticleUpdatePass(void);
 __declspec(section ".sdata") extern float sFloatZero;
@@ -396,7 +396,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                             mid.z += *(float *)((char *)arg1 + 0x14) * -1.0f;
                             calldir = *(Vec *)((char *)arg1 + 0x34);
                             callpos = mid;
-                            ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)lbl_8055F924 + 4), &callpos, &calldir);
+                            ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)gUiStunParts + 4), &callpos, &calldir);
                         }
                     }
                     offset += 0x18;
@@ -462,7 +462,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     if (*(float *)((char *)arg1 + 0x4C) >= lbl_80564A50 - *(float *)s_floatEpsilon) {
         calldir = dir;
         callpos = pos;
-        emitEffectEntryJittered(*(int *)lbl_8055F924, &callpos, &calldir, lbl_805649FC);
+        emitEffectEntryJittered(*(int *)gUiStunParts, &callpos, &calldir, lbl_805649FC);
     }
 }
 #pragma pop
@@ -879,7 +879,7 @@ void fn_802AB21C(void) {
         frame.s2.field_7C = lbl_805649FC;
         r29[1] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
     }
-    lbl_8055F924 = r29;
+    gUiStunParts = r29;
     initCarEffectEntries();
     lbl_8055CC60 = fn_802CAC28(base->name3, 0);
     lbl_8055CC64 = fn_802CAC28(base->name4, 0);
@@ -904,7 +904,7 @@ void fn_802AB500(void) {}
     extern s32 fn_802A9F30(void *), fn_802A9F90(s32 *);
     extern s32 fn_802A9FB0(void *);
     extern unsigned char lbl_8055F92C;
-    extern void *lbl_8055F924;
+    extern void *gUiStunParts;
     extern int gCarEffectEntries, lbl_8055CC60, lbl_8055CC64;
     int *object;
     int *buffer;
@@ -914,13 +914,13 @@ void fn_802AB500(void) {}
     EventUnInstallHandler((void (*)(void))fn_802A9F90);
     EventUnInstallHandler((void (*)(void))fn_802A9FB0);
 
-    object = (int *)lbl_8055F924;
+    object = (int *)gUiStunParts;
     if (object) {
         destroyEffect(object[0]);
         destroyEffect(object[1]);
         fn_80128668(object);
     }
-    lbl_8055F924 = 0;
+    gUiStunParts = 0;
 
     buffer = (int *)gCarEffectEntries;
     if (buffer) {
@@ -1110,7 +1110,7 @@ extern float lbl_8055CC80;
 #pragma processor 750
 /* Build the two "partman" particle emitters for the UI stun-part effect (the invincible-car
  * spark and the entry puff) from their tuning constants, register each with createParticleEffect,
- * and store the resulting handle pair in lbl_8055F924. */
+ * and store the resulting handle pair in gUiStunParts. */
 /* Builds the invincible-car spark and entry-puff particle emitters for the UI stun effect and stores their handles. */ void initUiStunParts(void) {
     struct {
         Vec v[4];
@@ -1131,7 +1131,7 @@ extern float lbl_8055CC80;
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
     extern float sFloatZero, lbl_805649F4, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, lbl_80564A8C, lbl_80564A90, lbl_80564A94;
-    extern void *lbl_8055F924;
+    extern void *gUiStunParts;
     fn_8028DFFC();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
     if (parts != NULL) {
@@ -1216,7 +1216,7 @@ extern float lbl_8055CC80;
         defs.puffDef.field_7C = lbl_805649FC;
         parts->entryPuff = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.puffDef, &lbl_8055CC80, lbl_80349E08);
     }
-    lbl_8055F924 = parts;
+    gUiStunParts = parts;
     fn_8028E024();
 }
 #pragma pop
@@ -1226,14 +1226,14 @@ extern float lbl_8055CC80;
  * (fn_80128668) and clear the global.  The original tests the handle twice, so
  * both null checks stay. */
 void shutdownUiStunPartEffect(void) {
-    UiStunParts *parts = (UiStunParts *)lbl_8055F924;
+    UiStunParts *parts = (UiStunParts *)gUiStunParts;
     if (parts == 0) return;
     if (parts != 0) {
         destroyEffect(parts->spark);
         destroyEffect(parts->entryPuff);
         fn_80128668(parts);
     }
-    lbl_8055F924 = 0;
+    gUiStunParts = 0;
 }
 
 #pragma processor 750
@@ -1241,7 +1241,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, sFloatZero, lbl_805649FC;
-    extern void *lbl_8055F924;
+    extern void *gUiStunParts;
     extern double cos(double), sin(double);
     Vec pos, emitPos, dirVec, sideAxis, forwardAxis;
     float angle, scale;
@@ -1265,7 +1265,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     pos.z += ((float *)((char *)object + 0xC))[2] * scale;
     dirVec = *(Vec *)direction;
     emitPos = pos;
-    emitEffectEntryJittered(*(int *)lbl_8055F924, &emitPos, &dirVec, lbl_805649FC);
+    emitEffectEntryJittered(*(int *)gUiStunParts, &emitPos, &dirVec, lbl_805649FC);
 }
 
 /* Draw the primary particle-emitter list (mode 0) via the particle draw routine. */
