@@ -1969,7 +1969,6 @@ extern "C" char lbl_8033D2C0[];
 #pragma scheduling on
 extern "C" s32 uiWindowEnableGroup(s32);
 extern "C" char sNoActiveWindowMsg[];
-/* Enables a UI group on the active window, or logs an error if there is none. */
 /* Enables a UI group on the active window, or panics if none is active. */ extern "C" void enableActiveWindowGroup(s32 group) {
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
