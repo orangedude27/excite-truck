@@ -68,7 +68,7 @@ struct XmlObj2 { XmlVTab2 *vt; };
 // UIStyle_getTextBounds (0x8022ACFC) lives below; fn_8022CA2C is UIStyle_get.
 
 __declspec(section ".sdata") extern char lbl_8055B8B0[];
-extern char lbl_80490968[];
+extern char gUIStyleRecords[];
 struct Record74 {
     unsigned char b0;
     unsigned char pad[3];
@@ -146,7 +146,7 @@ void fn_8022A5E4(void) {
     v6C = *(int *)(lbl_80497D68 + 0x6C); v70 = *(int *)(lbl_80497D68 + 0x70);
     v34 = *(float *)(lbl_80497D68 + 0x34); v5C = *(float *)(lbl_80497D68 + 0x5C);
     v60 = *(float *)(lbl_80497D68 + 0x60);
-    out = (struct Record74 *)lbl_80490968;
+    out = (struct Record74 *)gUIStyleRecords;
     for (i = 0; i < 0x80; i++) {
         out[0].b0 = b0;
         out[0].w4 = v4; out[0].w8 = v8; out[0].wC = vC; out[0].w10 = v10;
@@ -172,7 +172,7 @@ void fn_8022A5E4(void) {
 }
 
 /* Shut down the style/config subsystem started by fn_8022A5E4: tail-call the sweep
-   that destroys and clears every active 0x74-byte record in lbl_80490968. */
+   that destroys and clears every active 0x74-byte record in gUIStyleRecords. */
 void fn_8022A7D0(void) {
     UIStyle_releaseAll();
 }
@@ -208,7 +208,7 @@ unsigned int fn_8022A834(unsigned int color) {
 /* Initialize the UI text style at styleIndex in the style table; the caller's
  * descriptor block (arriving in r4) is forwarded to initTextRecordFromDescriptor unchanged. */
 void fn_8022A858(int styleIndex) {
-#define StyleTable lbl_80490968
+#define StyleTable gUIStyleRecords
     initTextRecordFromDescriptor(StyleTable + styleIndex * 0x74);
 #undef StyleTable
 }
@@ -225,7 +225,7 @@ void fn_8022A858(int styleIndex) {
  * slot taken it reports "UIStyle: too many styles" and returns -1. */
 /* Allocate a UI text style: take the first free 0x74-byte record of the 0x100-entry style table, initialize it from the caller's descriptor block and return its index, or panic with "UIStyle: too many styles" and return -1. */ int UIStyle_allocate(void *params) {
     extern int Abend_Panic(const char *, ...);
-    #define StyleTable      lbl_80490968 /* the 0x100 UI text styles */
+    #define StyleTable      gUIStyleRecords /* the 0x100 UI text styles */
     #define UI_STYLE_COUNT  0x100
     #define TooManyStyles   lbl_8033FBE8 /* "UIStyle: too many styles" */
 
@@ -263,7 +263,7 @@ void UIStyle_release(int arg0) {
     float f0, f1;
 
     offset = arg0 * 0x74;
-    entry = (unsigned char *)lbl_80490968 + offset;
+    entry = (unsigned char *)gUIStyleRecords + offset;
     if (*(void **)(entry + 4) != 0) fn_801E4A2C(*(void **)(entry + 4));
     if (*(void **)(entry + 8) != 0) releaseFontBlock(*(void **)(entry + 8));
     if (*(void **)(entry + 0x64) != 0) releaseStamp(*(void **)(entry + 0x64));
@@ -273,7 +273,7 @@ void UIStyle_release(int arg0) {
 
     entry[0] = *(unsigned char *)lbl_80497D68;
     source = (const unsigned int *)lbl_80497D68;
-    destination = (unsigned int *)((unsigned char *)lbl_80490968 + arg0 * 0x74);
+    destination = (unsigned int *)((unsigned char *)gUIStyleRecords + arg0 * 0x74);
     a = source[1];
     b = source[2];
     destination[1] = a; a = source[3];
@@ -312,7 +312,7 @@ void UIStyle_release(int arg0) {
     entry[0] = 0;
 }
 #pragma scheduling reset
-extern void *UIStyle_get();   /* the 0x74-byte style record for the given index (lbl_80490968 + index * 0x74) */
+extern void *UIStyle_get();   /* the 0x74-byte style record for the given index (gUIStyleRecords + index * 0x74) */
 #define UI_STYLE_ALIGN 0x38 /* byte offset of the align field in a UIStyle record */
 
 int fn_8022AA84(int styleIndex) {
@@ -322,7 +322,7 @@ int fn_8022AA84(int styleIndex) {
 
 #ifndef UI_STYLE_TYPES_MOVED_UP
 #define UI_STYLE_TYPES_MOVED_UP
-/* One of the 0x100 UI text styles of lbl_80490968, read from styles.val;
+/* One of the 0x100 UI text styles of gUIStyleRecords, read from styles.val;
  * UIStyle_get(index) is the address of one.  Only the fields the text
  * measuring code uses are named here. */
 struct UIStyle {
@@ -1330,9 +1330,9 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
 }
 #pragma cplusplus reset
 void UIStyle_releaseAll(void) {
-    /* Iterate all 0x100 style entries in lbl_80490968 (0x74 bytes each) and destroy/reset
+    /* Iterate all 0x100 style entries in gUIStyleRecords (0x74 bytes each) and destroy/reset
      * any active one (byte 0 set) via UIStyle_release. */
-    unsigned char *p = (unsigned char *)lbl_80490968;
+    unsigned char *p = (unsigned char *)gUIStyleRecords;
     int i = 0;
     do {
         if (*p != 0) {
@@ -1343,9 +1343,9 @@ void UIStyle_releaseAll(void) {
     } while (i < 0x100);
 }
 
-/* Return a pointer to the 0x74-byte UI text style record at the given index in lbl_80490968. */
+/* Return a pointer to the 0x74-byte UI text style record at the given index in gUIStyleRecords. */
 void *UIStyle_get(int styleIndex) {
-    return lbl_80490968 + styleIndex * 0x74;
+    return gUIStyleRecords + styleIndex * 0x74;
 }
 
 /* Returns 1.0 if the stored value is below 1.0, otherwise scales it by the byte count from the related object. */
