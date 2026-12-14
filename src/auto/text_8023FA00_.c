@@ -8,7 +8,7 @@ extern int lbl_804987E0[5];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 /* Initializes a state record and resets its associated parameter block. */
-void fn_8023FA00(void) {
+void initStateRecordStatics(void) {
     int initialValue;
     fn_8000D838(&lbl_8055F1A0);
     *(volatile int *)&lbl_8055F1A8 = 0x7F000000;
@@ -23,5 +23,5 @@ void fn_8023FA00(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8023FA00_0)(void) = fn_8023FA00;
+__declspec(section ".ctors") void (* const _ctor_fn_8023FA00_0)(void) = initStateRecordStatics;
 #pragma force_active reset
