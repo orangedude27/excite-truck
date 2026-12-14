@@ -169,7 +169,7 @@ u8 fn_80215FF4(u8 *pValue) {
 
 #define getCurrentInputNibble getInputNibble
 #pragma scheduling invalid_target
-s32 fn_80215FFC(const void *entry) {
+s32 isOptionActiveForCurrentInput(const void *entry) {
     /* True when the option entry is active (byte +0) and its input-type id (s32 +4)
      * equals the high nibble of the current input word. */
     s32 matches = 0;
