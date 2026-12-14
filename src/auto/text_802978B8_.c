@@ -154,7 +154,7 @@ void fn_80297A08(int listener) {
 }
 
 #pragma scheduling invalid_target
-/* Allocate the static-shadow record array (0x80 entries of 0x40 bytes) and clear the count. */
+/* Allocate the static-shadow record array (0x80 StaticShadow entries of 0x40 bytes) and clear the count. */
 void allocStaticShadowRecords(void) {
     gStaticShadowRecords = ((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(operatorNewArray(0x2010, lbl_803493F8), fn_80297A80, 0, 0x40, 0x80);
     gStaticShadowCount = 0;
