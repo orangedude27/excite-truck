@@ -629,7 +629,7 @@ extern "C" void *createCarChunkSys(void *effect, void *effectArg, int modelBase)
 #pragma scheduling on
 #pragma pop
 extern float readFrameTime(void*);
-extern void fn_802936C4(void*);
+extern void updateCarChunks(void*);
 extern float s_floatEpsilon;
 extern int setDrawListColor(int);
 extern int setLightAmbientColor(int);
@@ -665,7 +665,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
 /* Update this effect when the frame delta time is non-zero (above epsilon). */
 void calcCarChunkEffect(void* effect) {
 #define Frame_GetDeltaTime readFrameTime
-#define Effect_Update      fn_802936C4
+#define Effect_Update      updateCarChunks
 #define kFloatEpsilon      s_floatEpsilon
     float dt = Frame_GetDeltaTime(effect);
     float absDt = (float)__fabs((double)dt);
@@ -824,7 +824,7 @@ void *initEffectCarColors(void *effect) {
     return dst;
 }
 #pragma cplusplus off
-void fn_802936C4(void *arg0)
+void updateCarChunks(void *arg0)
 {
   struct Rec
   {
