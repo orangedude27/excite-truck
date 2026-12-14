@@ -94,7 +94,7 @@ __declspec(section ".sdata") extern char lbl_8055AFD4[];
 extern int sscanf(const char *,...);
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void fn_801EC214(void *outp, void *obj, int arg2, char *name, int arg4, float f1, float f2) {
+extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name, int arg4, float f1, float f2) {
     struct GaugePoint {
         float pos;
         float angle;
@@ -1568,29 +1568,29 @@ extern "C" void fn_801EECAC(long arg0, long arg1) {
     object = *(void **)((char *)*(void **)((char *)arg0 + 0x188) + 0x2134);
     value = ((Property *)object)->get((int)&lbl_8055B090);
 
-    fn_801EC214((void *)(arg0 + 0x384), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x384), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x1E4,
                 (int)&lbl_8055B088, lbl_80562E90, lbl_80562E88);
-    fn_801EC214((void *)(arg0 + 0x18C), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x18C), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x1F0,
                 *(int *)((char *)arg0 + 0x3C) + 0x4C, lbl_80562ECC, lbl_80562E88);
     fn_801EC59C((void *)(arg0 + 0x3D8), (void *)value,
                 (int)(base + 0x1FC),
                 *(int *)((char *)arg0 + 0x3C) + 0x4C,
                 lbl_80562ECC, lbl_80562E88);
-    fn_801EC214((void *)(arg0 + 0x1E0), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x1E0), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x20C,
                 *(int *)((char *)arg0 + 0x3C) + 0x34, lbl_80562E90, lbl_80562E88);
-    fn_801EC214((void *)(arg0 + 0x234), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x234), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x218,
                 *(int *)((char *)arg0 + 0x3C) + 0x2B0, lbl_80562E90, lbl_80562E88);
-    fn_801EC214((void *)(arg0 + 0x288), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x288), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x22C,
                 *(int *)((char *)arg0 + 0x3C) + 0x2AC, lbl_80562ED0, lbl_80562ED4);
-    fn_801EC214((void *)(arg0 + 0x2DC), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x2DC), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x23C,
                 *(int *)((char *)arg0 + 0x3C) + 0x2A0, lbl_80562ED0, lbl_80562ED4);
-    fn_801EC214((void *)(arg0 + 0x330), (void *)value,
+    setupGaugeFromConfig((void *)(arg0 + 0x330), (void *)value,
                 *(int *)((char *)arg0 + 0x178), base + 0x250,
                 *(int *)((char *)arg0 + 0x3C) + 0x2B8, lbl_80562E90, lbl_80562E88);
 }
