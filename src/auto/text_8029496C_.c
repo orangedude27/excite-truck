@@ -719,7 +719,7 @@ void fn_80294ED4(void)
  * "left headlight", "right taillight", "acc light %d", ...), and fn_80294ED4
  * walks the queue to draw each one as a billboard in the lights.tex/glowz.tex
  * page.  The colour arrives packed as RGBA and is split into its bytes. */
-void fn_80295C70(void *arg0, int light, const float *pos, unsigned int rgba, int lightType, float width, float height) {
+void addTruckLight(void *arg0, int light, const float *pos, unsigned int rgba, int lightType, float width, float height) {
     /* One queued light: the light object, the point it hangs at on the truck,
        its height and width, its colour and type. */
     struct Light { void *object; float x, y, z; float height, width; unsigned char rgb[3]; int type; };
@@ -799,7 +799,7 @@ extern "C" void fn_80295CC4(void *self, int a, int b, const Vec80295 *input, int
             packed=bl | ((g << 8) | (0xFF000000U | (r << 16)));
             sx=size; sy=size; extra=0;
         }
-        fn_80295C70(self,id,pos,packed,extra,sx,sy);
+        addTruckLight(self,id,pos,packed,extra,sx,sy);
     }
 }
 #pragma pop
