@@ -221,7 +221,7 @@ extern void submitStaticGobModels(void);
 extern void submitModelBatch(void);
 extern void DrawList_resetAlpha(void);
 extern void drawBatchedStaticGobs(void);
-void applyPostRaceUiState(void) {
+/* Apply post-race/reset UI state: scale clip planes by 1.1 (with backup), reset race subsystems, and re-run the world draw passes. */ void applyPostRaceUiState(void) {
     /* Apply post-race/reset UI/view state: enable drawlist, scale camera by 1.1
        (gPostRaceClipScale), toggle HUD/input modes, and run finalizers. */
     beginModelBatch();
