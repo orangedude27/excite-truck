@@ -590,13 +590,15 @@ static inline void fn_801E1250_check(u8 *p, s32 arg0, s8 arg1) {
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
 }
 
-void setBoostSlotOnAreaFlag(s32 arg0, s8 arg1) {
+/* Set the on-area flag of every BoostMan player slot whose current area id
+ * matches areaId (the flag says the player is on that boost area). */
+void setBoostSlotOnAreaFlag(s32 areaId, s8 onArea) {
     BoostMan_801E0710 *boost = (BoostMan_801E0710 *)boostMan;
     s32 i;
     if (boost != 0) {
         for (i = 0; i < 4; i++) {
-            if (arg0 == boost->slots[i].areaId) {
-                boost->slots[i].pad04 = arg1;
+            if (areaId == boost->slots[i].areaId) {
+                boost->slots[i].pad04 = onArea;
             }
         }
     }
