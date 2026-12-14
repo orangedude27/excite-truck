@@ -760,7 +760,7 @@ s32 KPADRead(s32 chan, KPADStatus *pSamples, s32 numSamples) {
     extern void read_kpad_acc(void *, void *, s32, s32);
     extern void read_kpad_dpd(void *, void *, s32);
     extern void calc_acc_horizon(void *, void *, s32);
-    extern s32 fn_800609E0(s32);              /* WPADGetLatestIndexInBuf */
+    extern s32 WPADiGetDataFormat(s32);              /* WPADGetLatestIndexInBuf */
     register s32 chanCopy=chan;
     register KPADReadPrivate *kp=(KPADReadPrivate *)(lbl_8037C808+(chan<<10));
     register u8 *coreStatus;
@@ -785,8 +785,8 @@ init_samples:
     if(out>=sampleBuf) goto init_samples;
     if (((s32 (*)(s32,void *))read_kpad_stick)(chanCopy,kp)!=0) return 0;
     if(*(u32 *)&kp->status.status.dev_type==0xFD) return 0;  /* WPAD_DEV_NOT_FOUND */
-    if(kp->active_chan>=0) latestIndex=fn_800609E0(kp->active_chan);
-    else latestIndex=fn_800609E0(kp->active_chan+4);
+    if(kp->active_chan>=0) latestIndex=WPADiGetDataFormat(kp->active_chan);
+    else latestIndex=WPADiGetDataFormat(kp->active_chan+4);
     ringIndex=kp->last_index;
     if(ringIndex<0) { ringIndex=latestIndex-1; if(ringIndex<0) ringIndex=0xB; }
     available=latestIndex-ringIndex;

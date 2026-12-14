@@ -4482,7 +4482,7 @@ void* fn_80060784(void) {
 }
 
 /* Returns the data format for the given WPAD channel (field at +0x7F0), clamping -1 to 0. */
-u32 fn_800609E0(s32 chan) {
+u32 WPADiGetDataFormat(s32 chan) {
     BOOL enabled = OSDisableInterrupts();
     u32 val = *(u32*)((u8*)gWPADCBs[chan] + 0x7F0);
     OSRestoreInterrupts(enabled);
@@ -7012,10 +7012,8 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
     u8 *temp_r4;
     u8 *temp_r4_2;
     u8 *temp_r4_3;
-    s16 sensorHi;
 
-    temp_r31 = gWPADCBs[(u8)channel];
-    temp_r5 = (u8*)temp_r31 + ((*(u8 *)((s8*)(temp_r31) + (0x806))) * 0x60);
+    temp_r5 = (u8*)(temp_r31 = gWPADCBs[(u8)channel]) + ((*(u8 *)((s8*)(temp_r31) + (0x806))) * 0x60);
     temp_r30 = (volatile s8*)(temp_r5 + 0xA0);
     for (offset = 0; offset < 96; offset++) {
         temp_r30[offset] = 0;
@@ -7028,12 +7026,11 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
     }
     (*(u8 *)((s8*)(temp_r30) + (0x28))) = (u8) (*(u8 *)((s8*)(temp_r31) + (0x801)));
     (*(s32 *)((s8*)(temp_r31) + (0x788))) = (s32) ((s32) ((*(u8 *)((s8*)(arg1) + (1))) & 0x80) >> 7);
-    (*(s16 *)((s8*)(temp_r30) + (2))) = (s16) ((s16) ((s16) ((s16) ((*(u8 *)((s8*)(arg1) + (3))) * 4) & 0xFFFFFFFC) | (((s8) (*(u8 *)((s8*)(arg1) + (1))) >> 5) & 3)) - (*(s16 *)((s8*)(temp_r31) + (0x7B4))));
+    (*(s16 *)((s8*)(temp_r30) + (2))) = (s16) ((s16) ((s16) ((s16) ((*(u8 *)((s8*)(arg1) + (3))) * 4) & 0xFFFFFFFC) | (s32)(((s8) (*(u8 *)((s8*)(arg1) + (1))) >> 5) & 3)) - (*(s16 *)((s8*)(temp_r31) + (0x7B4))));
     (*(s16 *)((s8*)(temp_r30) + (4))) = (s16) ((s16) ((s16) ((s16) ((*(u8 *)((s8*)(arg1) + (4))) * 4) & 0xFFFFFFFC) | (s16) (((s8) (*(u8 *)((s8*)(arg1) + (2))) >> 4) & 2)) - (*(s16 *)((s8*)(temp_r31) + (0x7B6))));
     (*(s16 *)((s8*)(temp_r30) + (6))) = (s16) ((s16) ((s16) ((s16) ((*(u8 *)((s8*)(arg1) + (5))) * 4) & 0xFFFFFFFC) | (s16) (((s8) (*(u8 *)((s8*)(arg1) + (2))) >> 5) & 2)) - (*(s16 *)((s8*)(temp_r31) + (0x7B8))));
-
-    sensorHi = (s16)arg1[6];
-    temp_r0 = sensorHi | (s16)((arg1[8] << 4) & 0x300);
+    
+    temp_r0 = (s16)((arg1[8] << 4) & 0x300) | (s16)arg1[6];
     (*(s16 *)((s8*)(temp_r30) + (8))) = temp_r0;
     (*(s16 *)((s8*)(temp_r30) + (0xA))) = (s16) (0x2FF - (s16) ((s16)arg1[7] | (s16)((arg1[8] << 2) & 0x300)));
     if ((temp_r0 == 0x3FF) || ((s16) (*(s16 *)((s8*)(temp_r30) + (0xA))) == 0x2FF)) {
@@ -7057,7 +7054,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
     }
     (*(s8 *)((s8*)(temp_r30) + (0x16))) = 1;
 
-    temp_r0_3 = (s16)arg1[11] | (s16)((arg1[13] << 4) & 0x300);
+    temp_r0_3 = (s16)((arg1[13] << 4) & 0x300) | (s16)arg1[11];
     (*(s16 *)((s8*)(temp_r30) + (0x18))) = temp_r0_3;
     (*(s16 *)((s8*)(temp_r30) + (0x1A))) = (s16) (0x2FF - (s16) ((s16)arg1[12] | (s16)((arg1[13] << 2) & 0x300)));
     if ((temp_r0_3 == 0x3FF) || ((s16) (*(s16 *)((s8*)(temp_r30) + (0x1A))) == 0x2FF)) {
@@ -7069,7 +7066,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
     }
     (*(s8 *)((s8*)(temp_r30) + (0x1E))) = 2;
 
-    temp_r0_4 = (s16)arg1[14] | (s16)((arg1[13] << 8) & 0xC00);
+    temp_r0_4 = (s16)((arg1[13] << 8) & 0xC00) | (s16)arg1[14];
     (*(s16 *)((s8*)(temp_r30) + (0x20))) = temp_r0_4;
     (*(s16 *)((s8*)(temp_r30) + (0x22))) = (s16) (0x2FF - (s16) ((s16)arg1[15] | (s16)((arg1[13] << 6) & 0x300)));
     if ((temp_r0_4 == 0x3FF) || ((s16) (*(s16 *)((s8*)(temp_r30) + (0x22))) == 0x2FF)) {
