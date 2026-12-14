@@ -694,15 +694,17 @@ void calcCarChunkEffect(void *effect) {
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
-void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char arg4) {
+void fn_80293230(void *arg0, const float *arg1, const float *arg2, short arg3, signed char arg4) {
     typedef struct { unsigned int a, b; } Pair_80293230;
     int count;
     int index;
     int offset;
+    int rngArg;
     u8 *object;
     u8 *record;
     u8 *tpl;
-    float x, y, z, d, c, b, a;
+    float x, y, z, c, b, a;
+    unsigned int secondWord, firstWord;
     object = (u8 *)arg0;
     count = *(s32 *)(object + 0x2FAC);
     if (count >= 0xA0 || *(s32 *)(object + 0x28) == 0) return;
@@ -711,18 +713,19 @@ void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char a
     offset = index * 0x34;
     x = arg1[0];
     y = arg1[1];
-    *(float *)(record + 0x50) = x;
     z = arg1[2];
+    *(float *)(record + 0x50) = x;
     *(float *)(record + 0x54) = y;
+    arg1 = (const float *)index;
+    c = arg2[2];
+    b = arg2[1];
     a = arg2[0];
     *(float *)(record + 0x58) = z;
-    arg1 = (float *)index;
-    b = arg2[1];
     tpl = rotationAxisTable + offset;
-    *(unsigned int *)(record + 0x2C) = *(unsigned int *)(tpl + 0x10);
-    *(unsigned int *)(record + 0x30) = *(unsigned int *)(tpl + 0x14);
-    c = arg2[2];
-    d = lbl_805644D8;
+    firstWord = *(unsigned int *)(tpl + 0x10);
+    rngArg = 3;
+    secondWord = *(unsigned int *)(tpl + 0x14);
+    *(Pair_80293230 *)(record + 0x2C) = *(Pair_80293230 *)(tpl + 0x10);
     *(unsigned int *)(record + 0x34) = *(unsigned int *)(tpl + 0x18);
     *(Pair_80293230 *)(record + 0x38) = *(Pair_80293230 *)(tpl + 0x1C);
     *(unsigned int *)(record + 0x40) = *(unsigned int *)(tpl + 0x24);
@@ -731,10 +734,10 @@ void fn_80293230(void *arg0, float *arg1, float *arg2, short arg3, signed char a
     *(float *)(record + 0x5C) = a;
     *(float *)(record + 0x60) = b;
     *(float *)(record + 0x64) = c;
-    *(float *)(record + 0x68) = d;
+    *(float *)(record + 0x68) = 0.0f;
     *(short *)(record + 0x6C) = arg3;
     {
-        int res = ((int (*)(int))randomIntBelow)(3);
+        int res = ((int (*)(int))randomIntBelow)(rngArg);
         int mode = 3;
         if (res != 0) mode = 2;
         *(int *)(record + 0x70) = mode;
