@@ -147,7 +147,7 @@ done:
 }
 
 /* If not blocked and in the active mode, triggers the per-player handler clearRacerFlag for this index. */
-void clearRacerFlagIfAllowed(int playerIndex) {
+/* Clear the racer flag for playerIndex's car unless the boot option bit is set or a challenge task is active. */ void clearRacerFlagIfAllowed(int playerIndex) {
     if (isBootOption400Set() != 0) goto done;
     switch (isChallengeTaskActive()) {
     case 0:
