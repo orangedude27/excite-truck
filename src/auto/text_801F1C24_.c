@@ -236,11 +236,11 @@ void createSunIntensity(void) {
     }
 }
 
-__declspec(section ".data") extern int lbl_8033A654;
+__declspec(section ".data") extern int fogColorNameStr;
 __declspec(section ".data") extern int lbl_8033A838;
 /* Allocates and initializes a fog-color object (vtable lbl_8033A838). */
 void createFogColor(void) {
-    void *object = operatorNew(12, &lbl_8033A654);
+    void *object = operatorNew(12, &fogColorNameStr);
     if (object != 0) {
         *(void **)object = &lbl_8033A838;
         *(int *)((char *)object + 8) = 0;
