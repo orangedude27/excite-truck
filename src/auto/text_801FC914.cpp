@@ -426,7 +426,7 @@ extern "C" void* fn_801FCED8(void* object, int deleteFlag) {
  * entry asked for: 0 loops back to the first node, 1 runs the node list
  * backwards, 2 walks off the end and hands the prop back to its pool. A null
  * entry is a drone that already retired, so it is skipped. */
-extern "C" void advanceDroneAlongPath(void *drone, float dt) {
+/* Advance one path drone along its path by dt using its end behavior. */ extern "C" void advanceDroneAlongPath(void *drone, float dt) {
     PathSpawnEntry *entry = *(PathSpawnEntry **)((char *)drone + 4);
     if (entry == 0)
         return;
