@@ -2510,7 +2510,7 @@ void appendAiThinkEntry(void) {
 
 #pragma dont_inline off
 #pragma pop
-void fn_801C83D0(void) {
+void parseInterludeDuration(void) {
     /* Set interlude duration from a text buffer and refresh the display string. */
 #define sInterludeDurationText  consoleLine
 #define sInterludeDurationLabel sDebugConsoleLine
@@ -2728,7 +2728,7 @@ void fn_801C855C(void)
   items = (struct Entry *) operatorNewArray(0x20, &lbl_8055AA78);
   *((struct Entry **) (((char *) root) + 0xc0)) = items;
   items[0].name = (void *) (base + 0x6dc);
-  items[0].callback = (void *) fn_801C83D0;
+  items[0].callback = (void *) parseInterludeDuration;
   items[0].id = 0x0;
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xc0)));
