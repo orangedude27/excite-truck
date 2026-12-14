@@ -88,9 +88,9 @@ unsigned char *strcat(unsigned char *dst, const unsigned char *src) {
     return dst;
 }
 
-/* fn_80028E2C: bounded string concatenation (strncat). Finds the end of dst,
+/* gameStrncat: bounded string concatenation (strncat). Finds the end of dst,
    appends at most n bytes from src, and always writes a terminating NUL. */
-unsigned char *fn_80028E2C(unsigned char *dst, const unsigned char *src, int n) {
+unsigned char *gameStrncat(unsigned char *dst, const unsigned char *src, int n) {
     const unsigned char *srcPtr = src - 1;
     unsigned char *dstEnd = dst - 1;
     unsigned char ch;

@@ -113,7 +113,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern "C" unsigned long strlen(const char *);
 extern "C" char *strncpy(char *, const char *, unsigned long);
-extern "C" void fn_80028E2C(char *, const char *, s32);
+extern "C" void gameStrncat(char *, const char *, s32);
 extern "C" const char lbl_80324828[];
 #pragma cplusplus on
 struct DummySoundArchiveLookup2 { virtual s32 f0(u32); virtual s32 f1(); };
@@ -741,7 +741,7 @@ extern "C" void *detail_OpenFileStream__Q36nw4hbm3snd12SoundArchiveCFUlPvi(void 
 extern "C" s32 ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo(void *, u32, void *);
 extern "C" unsigned long strlen(const char *);
 extern "C" char *strncpy(char *, const char *, unsigned long);
-extern "C" void fn_80028E2C(char *, const char *, s32);
+extern "C" void gameStrncat(char *, const char *, s32);
 extern "C" const char lbl_80324828[];
 #pragma push
 #pragma use_lmw_stmw off

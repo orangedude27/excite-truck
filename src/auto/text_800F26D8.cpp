@@ -113,7 +113,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern "C" unsigned long strlen(const char *);
 extern "C" char *strncpy(char *, const char *, unsigned long);
-extern "C" void fn_80028E2C(char *, const char *, s32);
+extern "C" void gameStrncat(char *, const char *, s32);
 extern "C" const char lbl_80324828[];
 #pragma cplusplus on
 struct DummySoundArchiveLookup2 { virtual s32 f0(u32); virtual s32 f1(); };
@@ -811,7 +811,7 @@ struct SndArchiveInterface {
  * a loose file is opened by path with that offset and length; anything else
  * goes to the archive's OpenStream-by-offset. */
 extern "C" void *detail_OpenFileStream__Q36nw4hbm3snd12SoundArchiveCFUlPvi(void *self, u32 file, void *buffer, int size) {
-#define strncat fn_80028E2C
+#define strncat gameStrncat
 #define kWarningSourceFile lbl_803247E0
 #define kMsgTooLongFilePath lbl_80324828
     SndArchiveFileInfo info;
@@ -900,7 +900,7 @@ extern "C" s32 detail_OpenGroupStream__Q36nw4hbm3snd12SoundArchiveCFUlPvi(void *
             }
             char buf[0x100];
             strncpy(buf, (const char *)soundArchive + 8, prefixLen + 1);
-            fn_80028E2C(buf, path, pathLen + 1);
+            gameStrncat(buf, path, pathLen + 1);
             openPath = buf;
         }
         return ((Archive *)soundArchive)->openFileStream(stream, streamParam, openPath, meta10, meta14);
@@ -912,7 +912,7 @@ extern "C" s32 detail_OpenGroupStream__Q36nw4hbm3snd12SoundArchiveCFUlPvi(void *
 extern "C" s32 ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo(void *, u32, void *);
 extern "C" unsigned long strlen(const char *);
 extern "C" char *strncpy(char *, const char *, unsigned long);
-extern "C" void fn_80028E2C(char *, const char *, s32);
+extern "C" void gameStrncat(char *, const char *, s32);
 extern "C" const char lbl_80324828[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -944,7 +944,7 @@ extern "C" s32 detail_OpenGroupWaveDataStream__Q36nw4hbm3snd12SoundArchiveCFUlPv
             }
             char buf[0x100];
             strncpy(buf, (const char *)((char *)soundArchive + 8), prefixLen + 1);
-            fn_80028E2C(buf, path, pathLen + 1);
+            gameStrncat(buf, path, pathLen + 1);
             openPath = buf;
         }
         return archive->openFileStream(stream, streamParam, openPath, meta10, meta14);
