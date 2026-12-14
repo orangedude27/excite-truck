@@ -10,7 +10,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8024C320(void) {
+void initModuleStatics(void) {
     s32 value;
     s32 *slotPtr;
 
