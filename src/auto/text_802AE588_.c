@@ -182,7 +182,7 @@ void releaseBufferPointer(void *arg0) {
 }
 
 /* Classify the sign of obj's Y values (at +0x18, +0x20) and store a quadrant/state code in lbl_8055F988. */
-void fn_802AE690(void *obj) {
+void classifyWaveCellOrientation(void *obj) {
     float y = *(float *)((char *)obj + 0x18);
     int state;
     if (y * *(float *)((char *)obj + 0x20) > lbl_80564B38) {
@@ -719,7 +719,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     *(volatile s32 *)((u8 *)(temp_r14) + (0x24)) = temp_r5;
     *(volatile s32 *)((u8 *)(temp_r14) + (0x28)) = temp_r4;
     *(volatile s32 *)((u8 *)(temp_r14) + (0x2C)) = input2C;
-    fn_802AE690(temp_r14);
+    classifyWaveCellOrientation(temp_r14);
     var_f17 = lbl_80564B38;
     temp_f0 = (lbl_80564B78 + *(f32 *)((u8 *)(temp_r14) + (0x28))) - queryGroundHeight(*(f32 *)((u8 *)(temp_r14) + (0x24)), *(f32 *)((u8 *)(temp_r14) + (0x2C)));
     if (var_f17 <= temp_f0) {
