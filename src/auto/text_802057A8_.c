@@ -139,8 +139,8 @@ void drawSplitScreenRacerProgress(void)
   kD0 = lbl_805631D0; kD8 = lbl_805631D8; kDC = lbl_805631DC; kE0 = lbl_805631E0;
   for (; i < n; i++)
   {
-    col = ((int (*)(int)) GetPlayerCarIndex)(i);
-          if (((int (*)(int))isArenaSlotAvailable)(col) == 0)
+          col = GetPlayerCarIndex(i);
+      if (isArenaSlotAvailable(col) == 0)
     {
       continue;
     }
