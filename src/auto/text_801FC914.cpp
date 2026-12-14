@@ -147,7 +147,7 @@ void updatePathPools(void*, float);
       extern const char lbl_8033B86C[];
     extern const char lbl_8033B898[];
       extern const char lbl_8033B880[];
-    extern const char lbl_8033B730[];
+    extern const char sLinearDroneTmhVtable[];
   extern const char lbl_8033B5E8[];
         }
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -193,7 +193,7 @@ extern "C" void fn_801FC94C(void) {
     /* Allocate and construct an 8-byte LinearDroneTMH object with its vtable and a zeroed field at +4. */
     void *p;
     if ((p = operatorNew(8, (const char *)&lbl_8033B5E8)) != 0) {
-        *(void **)p = (void *)&lbl_8033B730;
+        *(void **)p = (void *)&sLinearDroneTmhVtable;
         *(int *)((char *)p + 4) = 0;
     }
 }
@@ -1618,14 +1618,14 @@ extern "C" void fn_801FEFB4(void* object) {
     drawDronePoolTable((char*)object + 0x1008);
 }
 
-/* No-op virtual method (vtable lbl_8033B730, slot 0x1C) of the drone-holder class
+/* No-op virtual method (vtable sLinearDroneTmhVtable, slot 0x1C) of the drone-holder class
  * that owns the DroneManager entry point addLargeDronePathEntry; the sibling class at
  * vtable lbl_8033B700 leaves its slot 0x1C (fn_801FF110) empty as well. */
 extern "C" void fn_801FEFBC(void *self) {
 
 }
 
-/* No-op virtual method (vtable lbl_8033B730, slot 0x10: the first virtual after
+/* No-op virtual method (vtable sLinearDroneTmhVtable, slot 0x10: the first virtual after
  * the deleting destructor deleteLinearDroneTMH and the empty complete destructor
  * fn_801FEFC4) of the drone-holder class that owns the DroneManager entry point
  * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
@@ -1988,24 +1988,24 @@ extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) 
 }
 #pragma dont_inline reset
 /* LinearDroneTMH's empty implementation of the virtual stored at vtable
- * lbl_8033B730 + 0xC, the slot just after the class's deleting destructor
+ * sLinearDroneTmhVtable + 0xC, the slot just after the class's deleting destructor
  * deleteLinearDroneTMH (the object is the 8-byte "LinearDroneTMH" built by fn_801FC94C).
  * The sibling HermiteDroneTMH leaves the same slot of its vtable lbl_8033B700
  * empty as well (fn_801FF118), so neither drone path type does anything here. */
-/* Empty complete destructor (vtable lbl_8033B730, slot 0xC) of the drone-holder
+/* Empty complete destructor (vtable sLinearDroneTmhVtable, slot 0xC) of the drone-holder
  * class: nothing to tear down; the deleting destructor deleteLinearDroneTMH (slot 0x8)
  * resets the vptr and frees the block. */
 extern "C" void fn_801FEFC4(void) {
 
 }
 
-extern "C" const char lbl_8033B730[];
+extern "C" const char sLinearDroneTmhVtable[];
   void fn_801FC94C(void);
 #pragma scheduling invalid_target
 extern "C" void *deleteLinearDroneTMH(void *object, int shouldDelete) {
     /* Scalar deleting destructor: reset the vtable; if requested, free the object. */
     if (object != 0) {
-        *(void * volatile *)object = (void *)lbl_8033B730;
+        *(void * volatile *)object = (void *)sLinearDroneTmhVtable;
         if (shouldDelete > 0) {
             fn_80128668(object);
         }
