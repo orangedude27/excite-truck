@@ -213,7 +213,7 @@ float fn_802AE6E0(const void *pointA, const void *pointB) {
 }
 extern void beginModelBatch(void);
 extern float lbl_80564B3C;
-extern void fn_802C9648(float);
+extern void scaleClipPlanes(float);
 extern void resetRaceSubsystems(int);
 extern void DrawList_reapplyProjection(void);
 extern void drawWorldGeometryPass(int);
@@ -225,7 +225,7 @@ void applyPostRaceUiState(void) {
     /* Apply post-race/reset UI/view state: enable drawlist, scale camera by 1.1
        (lbl_80564B3C), toggle HUD/input modes, and run finalizers. */
     beginModelBatch();
-    fn_802C9648(lbl_80564B3C);
+    scaleClipPlanes(lbl_80564B3C);
     resetRaceSubsystems(0);
     DrawList_reapplyProjection();
     drawWorldGeometryPass(0);

@@ -9,7 +9,7 @@ extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
 extern float lbl_8055F710, sSkidClipScale, sSkidWidthScale;
 extern float GetPlayerSpeed(int);
 extern float fn_802C9A4C(float);
-extern void fn_802C9648(float);
+extern void scaleClipPlanes(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern int fn_801E5370(int, int, float);
 extern void fn_8028D7C0(int);
@@ -87,7 +87,7 @@ void fn_8028CF50(void) {
     float savedLodBias;
     if (sSkidSystemActive != 0) {
         savedLodBias = fn_802C9A4C(lbl_8055F710);
-        fn_802C9648(sSkidClipScale);
+        scaleClipPlanes(sSkidClipScale);
         skidDef = &sSkidHandlers;
         widthScale = sSkidWidthScale;
         for (defIndex = 0; defIndex < *(volatile int *)&sSkidHandlerCount; defIndex++) {

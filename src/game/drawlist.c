@@ -933,7 +933,7 @@ extern double sin(double);
 extern double cos(double);
 extern void gxSetProjectionParams(float, float, float, float);
 #pragma scheduling invalid_target
-void fn_802C9648(float scale) {
+void scaleClipPlanes(float scale) {
 #define gViewBackup lbl_804C144C
 #define gNearClip   lbl_8055FC38
 #define gFarClip    lbl_8055FC3C

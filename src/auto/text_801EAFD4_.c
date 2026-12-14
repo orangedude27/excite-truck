@@ -786,7 +786,7 @@ extern void beginModelBatch(void);
 extern void submitModelBatch(void);
 extern void fn_802C7A94(s32);
 extern void fn_802C7AD4(void);
-extern void fn_802C9648(f32);
+extern void scaleClipPlanes(f32);
 extern void DrawList_reapplyProjection(void);
 extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
@@ -813,7 +813,7 @@ extern f32 gClipPlaneScale;
         fn_802CDB5C(0);
         fn_802C7A94(1);
         if (!isFixedView) {
-            fn_802C9648(gClipPlaneScale);
+            scaleClipPlanes(gClipPlaneScale);
             fn_802CDB5C(1);
             fn_802C7A94(2);
             fn_802C7A94(3);

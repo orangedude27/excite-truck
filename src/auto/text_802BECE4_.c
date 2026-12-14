@@ -205,7 +205,7 @@ extern float getWaterWaveRate(void);
 extern float readFrameTime(void);
 extern double fn_8002EFB4(double, double);
 extern double cos(double);
-extern void fn_802C9648(float);
+extern void scaleClipPlanes(float);
 extern void gxSetTexCoordMtxFlag(void);
 extern float sampleAlphaCurve(float, int);
 extern void DrawList_setAlpha(float);
@@ -254,7 +254,7 @@ void fn_802BF160(void)
   scratch[8] = *(src++); scratch[9] = *(src++); scratch[10] = *(src++);
   scratch[11] = *(src++); scratch[12] = *(src++); scratch[13] = *(src++);
   scratch[14] = *(src++); scratch[15] = *(src++); scratch[16] = *src;
-  fn_802C9648(lbl_80564D98);
+  scaleClipPlanes(lbl_80564D98);
   fn_802D3D6C();
   f31 = sOnePointZero;
   f30 = lbl_80564DA8;
