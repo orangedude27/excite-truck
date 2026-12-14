@@ -754,7 +754,7 @@ void Camera_updatePitchScales(void *camera) {
 #pragma opt_propagation reset
 extern float lbl_8055D020;
 extern double lbl_80563C38;
-extern float fn_801EA0E8(float, float);
+extern float queryGroundHeight(float, float);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -854,7 +854,7 @@ void fn_802671CC(PhysCamFrame *frame, int arg1)
     out[0] += matrix[9];
     out[1] += matrix[10];
     out[2] += matrix[11];
-    heightDiff = fn_801EA0E8(out[0], out[2]) - out[1];
+    heightDiff = queryGroundHeight(out[0], out[2]) - out[1];
     best = (best > heightDiff) ? best : heightDiff;
   }
 

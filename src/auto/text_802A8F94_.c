@@ -30,7 +30,7 @@ void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
     return obj;
 }
 
-extern f32 fn_801EA0E8(f32, f32);
+extern f32 queryGroundHeight(f32, f32);
 #pragma scheduling invalid_target
 #pragma processor 750
 void projectPointToGround(const void *arg0, const void *arg1)
@@ -38,7 +38,7 @@ void projectPointToGround(const void *arg0, const void *arg1)
   f32 *dst;
   f32 *src = (f32 *) arg1;
   f32 y = src[1];
-  f32 r = fn_801EA0E8(src[0], y);
+  f32 r = queryGroundHeight(src[0], y);
   f32 x2 = src[0];
   volatile unsigned short pad;
   if (arg0 || y)

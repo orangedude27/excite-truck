@@ -937,14 +937,15 @@ void fn_80277828(void)
     entry->inUse = one;
     sprintf(entry->name, fmt);
   }
-  if (houseCameraEntry == 0)
+  entry = (struct CameraEntry *) houseCameraEntry;
+  if (entry == 0)
   {
     i = cameraEntryCount;
-    entry = ((struct CameraEntry *) (&cameraEntryTable)) - (-i);
+    entry = ((struct CameraEntry *) (&cameraEntryTable)) + i;
     houseCameraEntry = (int) entry;
     cameraEntryCount = i + 1;
     *(volatile unsigned char *)&entry->inUse = 1;
-    entry->fov = *(volatile float *)&lbl_80564074;
+    *(volatile float *)&entry->fov = *(volatile float *)&lbl_80564074;
     strcpy(((struct CameraEntry *) houseCameraEntry)->name, &houseCameraName);
   }
 }
@@ -999,7 +1000,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern int getActiveRacerCount(void);
     extern void *getRegisteredObject(int);
     extern int modeTimerPastIntro(void);
-    extern float fn_801EA0E8(float, float);
+    extern float queryGroundHeight(float, float);
     extern void fn_8026A51C(void *, signed char *, int);
     extern void fn_8026E22C(void *, void *, void *, float);
     extern void fn_8026E688(void *, void *, void *, void *, float);
@@ -1052,7 +1053,11 @@ void fn_80277A14(void *arg0, int arg1) {
     spB4[1] = cam[0x3A];
     spB4[2] = cam[0x3B];
 
-    f30 = (float)atan2Thunk(cam[0x36], cam[0x38]);
+    {
+    float z = cam[0x38];
+    float x = cam[0x36];
+    f30 = (float)atan2Thunk(x, z);
+    }
     {
     float *rot = sp90;
     float c = (float)cos(f30);
@@ -1126,7 +1131,7 @@ void fn_80277A14(void *arg0, int arg1) {
     pitch = vel[1] / f0;
     truck = *(void **)((char *)arg0 + 0x140);
     if (*(int *)((char *)truck + 0x2620) == 0 && vel[1] < 0.0f) {
-        f0 = ((-(cam[0x3A] - fn_801EA0E8(cam[0x39], cam[0x3B])) / vel[1]) - pitch) / (lbl_80564048 - pitch);
+        f0 = ((-(cam[0x3A] - queryGroundHeight(cam[0x39], cam[0x3B])) / vel[1]) - pitch) / (lbl_80564048 - pitch);
         f3 = 1.0f;
         f3 = (f3 < f0) ? f3 : f0;
         f3 = (f3 > 0.0f) ? f3 : 0.0f;
@@ -1140,7 +1145,7 @@ void fn_80277A14(void *arg0, int arg1) {
     lbl_804A15C0[arg1] = f5;
     f3 = 0.65f * f4;
     spB4[1] += f3;
-    f0 = 4.0f + fn_801EA0E8(spB4[0], spB4[2]);
+    f0 = 4.0f + queryGroundHeight(spB4[0], spB4[2]);
     spB4[1] = (spB4[1] > f0) ? spB4[1] : f0;
 
     sp18[0] = 0.0f;

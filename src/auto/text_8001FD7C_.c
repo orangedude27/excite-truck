@@ -120,7 +120,7 @@ extern float lbl_805604DC;
 extern float lbl_805604E0;
 extern void findDecalTrackCrossing(float*, float*, float);
 extern double cos(double);
-extern float fn_801EA0E8(float, float, float, float, float, float, float);
+extern float queryGroundHeight(float, float, float, float, float, float, float);
 extern void fn_8026E22C(float*, void*, void*, float);
 extern void orthonormalizeBasis(float*);
 extern double lbl_805604E8;
@@ -497,7 +497,7 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
     temp = temp_f3 + temp_f4;
     mat[10] = temp;
     mat[11] = temp_f2;
-    mat[10] = lbl_805604CC + fn_801EA0E8(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6, temp_f7);
+    mat[10] = lbl_805604CC + queryGroundHeight(temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6, temp_f7);
     var_f1 = lbl_805604D0;
     if (lbl_8055D630 > 0) {
         temp_r28 = &lbl_8035B758[lbl_8055D634 * 0x70];

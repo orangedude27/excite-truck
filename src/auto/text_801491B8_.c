@@ -6610,7 +6610,7 @@ extern "C" void getResourceValue(void **, void *, void *);
 extern "C" void fn_8013A198(void **, s32);
 extern "C" void *fn_80204CF0(void);
 extern "C" void *fn_80204BB4(void);
-extern "C" f32 fn_801EA0E8(f32, f32);
+extern "C" f32 queryGroundHeight(f32, f32);
 extern "C" f64 mslSqrt(void);
 extern "C" int sprintf(void *, void *, s32);
 #pragma push
@@ -6740,7 +6740,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
                 f32 z;
                 f32 rad = (f32)((f64 (*)(f64))mslSqrt)(maxDistSq);
                 z = sum.y;
-                puddlePos.y = fn_801EA0E8(sum.x, z);
+                puddlePos.y = queryGroundHeight(sum.x, z);
                 puddlePos.x = sum.x;
                 puddlePos.z = z;
                 void *alloc = (void *)operatorNew(0x14, &sPuddleTag);

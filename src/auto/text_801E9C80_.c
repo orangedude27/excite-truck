@@ -81,7 +81,7 @@ void fn_801E9DD8(void) {
    interpolates its height) and returns the resulting Y; 0.0f when the query fails.
    outGroundIndex is the caller's optional 16-bit ground-info field, which the
    lookup clears before sampling (invalidateIndex resets the same field to -1);
-   fn_801EA0E8 is this query with no field to clear. */
+   queryGroundHeight is this query with no field to clear. */
 f32 fn_801E9DDC(void *outGroundIndex, f32 x, f32 z) {
     f32 queryPos[3];
     f32 resultPos[3];
@@ -184,7 +184,7 @@ void fn_801EA098(s16 *indexPtr, void *position, s32 outPosition, s32 outIndex, f
     ((s32 (*)(s16 *, f32 *, void *, s32, s32))QueryGroundHeight)(&index, queryPos, position, outPosition, outIndex);
 #undef QueryGroundHeight
 }
-f32 fn_801EA0E8(f32 x, f32 z) {
+f32 queryGroundHeight(f32 x, f32 z) {
     /* Query the ground height at world X/Z: build a 3D query point (x, 0, z), run it
      * through the ground-height lookup resolveGroundSurface and return the resolved Y coordinate;
      * returns 0.0f when the query fails. */

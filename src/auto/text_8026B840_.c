@@ -62,7 +62,7 @@ extern f32 lbl_8055F4F8;
 extern s32 lbl_8055F4FC;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
-extern f32 fn_801EA0E8(f32, f32);
+extern f32 queryGroundHeight(f32, f32);
 extern void fn_80127A84(s32 *, s32 *, s32 *);
 
 typedef struct V3 { f32 x, y, z; } V3;
@@ -187,7 +187,7 @@ void fn_8026B8A0(void) {
         ((f32 *)sCurrentDebugMatrix)[10] = ((f32 *)sCurrentDebugMatrix)[10] + fv.y;
         ((f32 *)sCurrentDebugMatrix)[11] = ((f32 *)sCurrentDebugMatrix)[11] + fv.z;
     }
-    temp2 = ((f32 *)sCurrentDebugMatrix)[10] - fn_801EA0E8(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11]);
+    temp2 = ((f32 *)sCurrentDebugMatrix)[10] - queryGroundHeight(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11]);
     if (ok != 0) {
         f32 t, s, p, q, f4, f5;
         s = lbl_80563D94;
@@ -221,7 +221,7 @@ void fn_8026B8A0(void) {
     }
     {
         f32 y = ((f32 *)sCurrentDebugMatrix)[10];
-        ((f32 *)sCurrentDebugMatrix)[10] = y + (temp2 - ((((f32 *)sCurrentDebugMatrix)[10]) - fn_801EA0E8(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11])));
+        ((f32 *)sCurrentDebugMatrix)[10] = y + (temp2 - ((((f32 *)sCurrentDebugMatrix)[10]) - queryGroundHeight(((f32 *)sCurrentDebugMatrix)[9], ((f32 *)sCurrentDebugMatrix)[11])));
     }
     ((f32 *)sCurrentDebugMatrix)[1] = lbl_80563D78;
     ((f32 *)sCurrentDebugMatrix)[0] = lbl_80563D94;

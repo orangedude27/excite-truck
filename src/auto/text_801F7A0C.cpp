@@ -2811,7 +2811,7 @@ extern "C" s32 fn_801FB244(s32 object, s32 deleteFlag) {
     return object;
 }
 
-extern "C" f32 fn_801EA0E8(f32 x, f32 z);
+extern "C" f32 queryGroundHeight(f32 x, f32 z);
 extern "C" void buildFloatFrame(void *, void *, void *);
 extern "C" void reflectPlacementOnLoad(void *obj, void *placement, void *source) {
     /* Build the object's float frame from the source node, then, when the obstacle's
@@ -2827,7 +2827,7 @@ extern "C" void reflectPlacementOnLoad(void *obj, void *placement, void *source)
         *(f32 *)((u8 *)placement + 0x24) = x;
         *(f32 *)((u8 *)placement + 0x28) = y;
         *(f32 *)((u8 *)placement + 0x2C) = z;
-        *(f32 *)((u8 *)placement + 0x28) = fn_801EA0E8(x, z);
+        *(f32 *)((u8 *)placement + 0x28) = queryGroundHeight(x, z);
         drop = *(f32 *)((u8 *)obj + 0x28);
         *(f32 *)((u8 *)placement + 0x24) += *(f32 *)((u8 *)placement + 0x0C) * drop;
         *(f32 *)((u8 *)placement + 0x28) += *(f32 *)((u8 *)placement + 0x10) * drop;

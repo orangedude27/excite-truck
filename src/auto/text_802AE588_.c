@@ -50,7 +50,7 @@ extern const float gridCellSize;
 extern float f32Half;
 extern float playAreaHalfExtent;
 extern float lbl_80564BB0;
-extern float fn_801EA0E8(float, float);
+extern float queryGroundHeight(float, float);
 extern unsigned int fn_802BBD38(short, short);
 struct ETConfigPaths;
 static char lbl_8034A020[] = "swlmap.tex";
@@ -721,7 +721,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     *(volatile s32 *)((u8 *)(temp_r14) + (0x2C)) = input2C;
     fn_802AE690(temp_r14);
     var_f17 = lbl_80564B38;
-    temp_f0 = (lbl_80564B78 + *(f32 *)((u8 *)(temp_r14) + (0x28))) - fn_801EA0E8(*(f32 *)((u8 *)(temp_r14) + (0x24)), *(f32 *)((u8 *)(temp_r14) + (0x2C)));
+    temp_f0 = (lbl_80564B78 + *(f32 *)((u8 *)(temp_r14) + (0x28))) - queryGroundHeight(*(f32 *)((u8 *)(temp_r14) + (0x24)), *(f32 *)((u8 *)(temp_r14) + (0x2C)));
     if (var_f17 <= temp_f0) {
         var_f17 = temp_f0;
     }
@@ -1575,7 +1575,7 @@ s32 fn_802B04D4(void *arg0) {
     s16 intZ;
 
     if ((u8)lbl_8055F981 != 0) {
-        return fn_801EA0E8(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
+        return queryGroundHeight(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
     }
     modePtr = gWaterLayerMode;
     if ((s32)modePtr >= 0) {

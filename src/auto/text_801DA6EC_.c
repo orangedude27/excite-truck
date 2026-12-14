@@ -372,7 +372,7 @@ extern char lbl_80339318[];
 extern void advancePathCursor(int, float);
 extern int fn_801DA294(int, void *, float *, float *);
 extern void setNodeTransformAndVectors(int, void *, float *, float *);
-extern float fn_801EA0E8(float, float);
+extern float queryGroundHeight(float, float);
 extern int fn_801DA648(int);
 extern int fn_801DA688(int);
 #pragma push
@@ -408,7 +408,7 @@ extern int fn_801DA688(int);
             second.y *= extent;
             second.z *= extent;
             if (slot[0x10] != 0)
-                transform[2][2] = *(float *)(slot + 0x14) + fn_801EA0E8(transform[2][1], transform[2][3]);
+                transform[2][2] = *(float *)(slot + 0x14) + queryGroundHeight(transform[2][1], transform[2][3]);
             setNodeTransformAndVectors(*(int *)(slot + 0x20), transform, &first.x, &second.x);
         } else if (lbl_8055E980 == 0) {
             lbl_8055E980 = 1;
