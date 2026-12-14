@@ -12,7 +12,7 @@ extern int gBoatModelModuleName[];
 extern void destroyBoatModelList(void);
 void registerBoatModelList(void);
 
-DECL_SECTION(".ctors") funcptr_t D_802ED58C = registerBoatModelList;
+DECL_SECTION(".ctors") funcptr_t _ctor_registerBoatModelList = registerBoatModelList;
 
 #pragma small_data off
 #pragma scheduling invalid_target
