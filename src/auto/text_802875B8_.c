@@ -197,7 +197,7 @@ void fn_8028777C(void) {
 }
 
 /* Resets the transient per-world subsystem state (car callbacks, value file list, emitters,
- * chunk cache, shadows, animation) during scene setup; counterpart to fn_802877D0's teardown. */
+ * chunk cache, shadows, animation) during scene setup; counterpart to teardownTransientWorldSystems's teardown. */
 void initTransientWorldSystems(s32 scene) {
     gCarCallbackCount = 0;
     resetWorldObjectList();
@@ -211,7 +211,7 @@ void initTransientWorldSystems(s32 scene) {
 
 /* Clears the transient per-world state of the effect, shadow, render and object-list
  * subsystems (counterpart to the setup in initTransientWorldSystems); called during teardown. */
-void fn_802877D0(void) {
+void teardownTransientWorldSystems(void) {
     fn_802AC49C();
     fn_802978E4();
     fn_8029261C();
