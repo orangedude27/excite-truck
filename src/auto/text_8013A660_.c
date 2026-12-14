@@ -506,10 +506,10 @@ float getAiQualifyTime(int entryIndex) {
     #define qualifyBiasKey lbl_8032C364 /* config key "qualify_bias" */
     /* Return an AI racer's qualifying time: its randomized scaled skill value
        plus the configurable "qualify_bias" offset (default 0.0). */
-    float bias = fn_80134B58((float *)qualifyBiasKey, DEFAULT_ELEMENT_VALUE);
+    float configBias = fn_80134B58((float *)qualifyBiasKey, DEFAULT_ELEMENT_VALUE);
     float score = getJitteredElementTime(entryIndex, 3);
     #undef qualifyBiasKey
-    return score + bias;
+    return score + configBias;
 }
 #pragma pop
 
