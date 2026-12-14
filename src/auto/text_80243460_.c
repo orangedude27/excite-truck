@@ -255,7 +255,7 @@ done:
 /* MenuList_Init: initialize a menu-list object: install the vtable
  * (lbl_80342CEC), store the text buffer and its capacity (clamped to 0xB),
  * clear the cursor fields, and enable the two-label toggle (toggle=1, edited=0). */
-void fn_802439E8(MenuListObject *menuList, char *text, s32 textLimit) {
+void initMenuList(MenuListObject *menuList, char *text, s32 textLimit) {
 #define kVTable_80342CEC lbl_80342CEC
     s32 value = 0xB;
     volatile s32 *field = &menuList->textLimit;

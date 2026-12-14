@@ -13,7 +13,7 @@ __declspec(section ".sdata") extern char lbl_8055B860[];
 __declspec(section ".sdata") extern char sBlankName[];
 extern void gameStrcat(void *);
 extern void *operatorNew(int, void *);
-extern void *fn_802439E8(void *, char *, int);
+extern void *initMenuList(void *, char *, int);
 extern void stringListInit(void *, int, int);
 extern void stringListAppend(void *, void *, int);
 extern void stringListDestroy(void *, int);
@@ -82,7 +82,7 @@ int showNameEnterDialog(char *arg0, int arg1) {
     ((void (*)(char *, char *))gameStrcat)(arg0, sUnderscore);
     obj = operatorNew(0x38, s + 0x10);
     if (obj != 0) {
-        obj = fn_802439E8(obj, arg0, arg1);
+        obj = initMenuList(obj, arg0, arg1);
     }
     *(void **)&lbl_8055F1E0 = obj;
     stringListInit(buf, 10, 0x20);
