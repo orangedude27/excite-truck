@@ -881,7 +881,7 @@ void *fn_80138B1C(void *res) {
  * resource's own extension list.  Callers walk every one of them with
  * `for (ext = getNextRoadObjectExt(res, 0); ext; ext = getNextRoadObjectExt(res, ext))`.
  * Returns 0 when the list runs out. */
-void *getNextRoadObjectExt(void *res, void *prev) {
+/* Return the next road-object (type 2) extension record after `prev` in the IdealLineRes list, or 0 when it runs out. */ void *getNextRoadObjectExt(void *res, void *prev) {
     struct IdealResExt *result;
     struct IdealResExt *ext;
     ext = prev != 0 ? ((struct IdealResExt *)prev)->next : 0;
