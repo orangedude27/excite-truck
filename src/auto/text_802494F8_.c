@@ -1226,7 +1226,7 @@ mismatch:
 }
 #pragma pop
 /* RealName: CompareArchiveEntryByName (qsort comparator: flagged entries first, then case-insensitive name) */
-int compareArchiveEntryByName(char *arg0, char *arg1) {
+/* qsort comparator for 8-byte archive entries: flagged entries (byte 4) sort first, then case-insensitive name via stricmp. */ int compareArchiveEntryByName(char *arg0, char *arg1) {
 #define CompareArchiveEntryByName compareArchiveEntryByName
 #define entryA arg0
 #define entryB arg1
