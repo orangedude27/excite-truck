@@ -181,7 +181,7 @@ struct VObj_800201F0 {
 extern void startTipsOverlay(void);
 
 #pragma scheduling invalid_target
-void loadTipsOverlayResources(void) {
+/* Load the tips-overlay resources: wait for race.res, load the two font textures and art sets, and register the four bar textures into the sTips* globals. */ void loadTipsOverlayResources(void) {
     static char sRaceRes[] = "race.res";
     static char sUifnt[] = "uifnt_o.gtx";
     static char sDigiface[] = "digiface.gtx";
