@@ -1360,7 +1360,7 @@ __repair_addr = (char *)((char *)arg0 + 0xEC);
 void fn_8025567C(void) {
     #define resetUiSubsystems  runUIFallbackCleanup
     #define resetViewState     fn_80252BC8
-    #define freeStunParts      fn_802ABC2C
+    #define freeStunParts      shutdownUiStunPartEffect
     #define releaseAlarmObject fn_801EFF70
     #define releaseCachedRes   releaseCachedResources
     #define resetCarModelFlag  mrModelClearNameOverrides

@@ -1225,7 +1225,7 @@ extern float lbl_8055CC80;
  * the partman registries (destroyEffect), free the handle block they were kept in
  * (fn_80128668) and clear the global.  The original tests the handle twice, so
  * both null checks stay. */
-void fn_802ABC2C(void) {
+void shutdownUiStunPartEffect(void) {
     UiStunParts *parts = (UiStunParts *)lbl_8055F924;
     if (parts == 0) return;
     if (parts != 0) {
