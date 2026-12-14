@@ -172,11 +172,11 @@ void fn_8000F1B4(void) {
 
 /* Initializes the 3-2-1 countdown assets: caches the handle from ArtSetGet and loads the two sound objects. */
 void initCountdown(void) {
-    s32 createFlag;
-    createFlag = 1;
+    s32 createSoundFlag;
+    createSoundFlag = 1;
     gCountdownFileHandle = ArtSetGet();
-    gCountdownLowSound = (UnkF22C *)createSoundObject(sCountdownLowSoundName, createFlag);
-    gCountdownHighSound = (UnkF22C *)createSoundObject(sCountdownHighSoundName, createFlag);
+    gCountdownLowSound = (UnkF22C *)createSoundObject(sCountdownLowSoundName, createSoundFlag);
+    gCountdownHighSound = (UnkF22C *)createSoundObject(sCountdownHighSoundName, createSoundFlag);
 }
 
 #pragma push
