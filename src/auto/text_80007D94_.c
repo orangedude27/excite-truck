@@ -261,13 +261,13 @@ void resetContestRef(void *record) {
 #pragma dont_inline reset
 
 #pragma dont_inline resetContestRef
-/* Initialize a record from a looked-up source: reset the destination, then copy
- * its first field and the field at offset 8 from the looked-up object. */
-void initContestRef(void *dest, s32 index) {
-    void *source;
+/* Reset a 0x14-byte contest reference record, then fill it from contestEntryTable[index]:
+ * the contest's index overwrites the reset -1 at +0 and its type word lands at +4. */
+void initContestRef(void *ref, s32 index) {
+    void *entry;
 
-    resetContestRef(dest);
-    source = (void *)getContestSlotEntry(index);
-    *(u32 *)((u8 *)dest) = *(u32 *)((u8 *)source);
-    *(u32 *)((u8 *)dest + 4) = *(u32 *)((u8 *)source + 8);
+    resetContestRef(ref);
+    entry = (void *)getContestSlotEntry(index);
+    *(u32 *)((u8 *)ref) = *(u32 *)((u8 *)entry);
+    *(u32 *)((u8 *)ref + 4) = *(u32 *)((u8 *)entry + 8);
 }
