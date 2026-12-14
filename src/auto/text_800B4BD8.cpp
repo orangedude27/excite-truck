@@ -21633,7 +21633,7 @@ extern "C" void *createRemoteSpk(void *arg0, s32 arg1) {
 /* Destructor-like cleanup for the remote-speaker manager: installs its vtable,
  * clears the global instance pointer and active flag, and optionally frees
  * this object (delete-mode 3). Returns this. */
-extern "C" void *fn_800D19F8(void *self, s32 shouldDelete) {
+extern "C" void *__dt__Q210homebutton9RemoteSpkFv(void *self, s32 shouldDelete) {
     if (self != 0) {
         *(u32 *)((u8 *)self + 0x1F0) = (u32)&lbl_8031E9C0;
         lbl_8055DDB0 = 0;
