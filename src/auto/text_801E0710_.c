@@ -590,7 +590,7 @@ static inline void fn_801E1250_check(u8 *p, s32 arg0, s8 arg1) {
     if (arg0 == *(s32 *)(p + 0x24)) *(p + 0x28) = arg1;
 }
 
-void fn_801E1250(s32 arg0, s8 arg1) {
+void setBoostSlotOnAreaFlag(s32 arg0, s8 arg1) {
     BoostMan_801E0710 *boost = (BoostMan_801E0710 *)boostMan;
     s32 i;
     if (boost != 0) {
