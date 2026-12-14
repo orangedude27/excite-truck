@@ -150,7 +150,7 @@ void fn_802B0710(void)
 }
 /* Reset the object's three 32-bit fields to 0, then free it when
  * shouldDelete > 0 (deleting-destructor style helper). */
-void *resetAndFreeBlockObject(void *object, int shouldDelete) {
+/* Zero the 3-word object header and free the block-pool object (MemFreeRing id 3) when shouldDelete is set. */ void *resetAndFreeBlockObject(void *object, int shouldDelete) {
     if (object != 0) {
         if (object != 0) {
             ((int *)object)[0] = 0;
