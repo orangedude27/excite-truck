@@ -12,14 +12,15 @@ extern s32 sStateFlags;
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void initStateBlockDefaults(void) {
-    /* Initialize global UI/state block: reset slots, set default value 0x7B, set color 0x7F000000. */
-    s32 value;
-    s32 *state;
+    /* Static constructor: register this module's destructor record, then reset the
+       global state block to defaults (count 0, size 0x7B, three cleared words, flags 0x7F000000). */
+    s32 defaultValue;
+    s32 *fields;
     fn_8000D838(&sStateDtorRecord);
-    state = sGlobalStateBlock + 1;
+    fields = sGlobalStateBlock + 1;
     sGlobalStateBlock[0] = 0;
-    value = 0x7B;
-    sGlobalStateBlock[1] = value;
+    defaultValue = 0x7B;
+    sGlobalStateBlock[1] = defaultValue;
     sGlobalStateBlock[2] = 0;
     sGlobalStateBlock[3] = 0;
     sGlobalStateBlock[4] = 0;
