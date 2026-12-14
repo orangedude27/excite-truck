@@ -16,7 +16,7 @@ extern int lbl_8055E370;
 extern int lbl_80430358[5];
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-void fn_80171648(void) {
+void initModuleStaticState(void) {
     int value;
 
     /* Initialize/reset this module's state and parameter slots. */
@@ -33,5 +33,5 @@ void fn_80171648(void) {
 #pragma scheduling on
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80171648_0)(void) = fn_80171648;
+__declspec(section ".ctors") void (* const _ctor_fn_80171648_0)(void) = initModuleStaticState;
 #pragma force_active reset
