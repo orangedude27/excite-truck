@@ -381,7 +381,7 @@ void drawSolidRect(u32 color, f32 left, f32 top, f32 right, f32 bottom, f32 dept
 #pragma ppc_psq_save reset
 #pragma cplusplus reset
 
-void fn_80230A68(void *dst, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
+void packVertexXYZColorST(void *dst, s32 color, f32 x, f32 y, f32 z, f32 s, f32 t) {
     /* Pack position, color, and texture coordinates into a 24-byte vertex record. */
     Pack6 vtx;
     vtx.a = x;

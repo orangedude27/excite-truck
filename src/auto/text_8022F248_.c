@@ -384,7 +384,7 @@ void fn_8022F824(void *quad) {
  * points the texture matrix at the quad's transform composed with the current
  * one, then pushes the quad as two triangles through the GX FIFO. */
 /* Draw one overlay quad: build its four textured, colored corners at the given depth and size, compose its transform with the current one, and push it to the GX FIFO as two triangles. */ void drawOverlayQuad(OverlayQuad *quad) {
-    extern void fn_80230A68(QuadVtx *, int, f32, f32, f32, f32, f32);
+    extern void packVertexXYZColorST(QuadVtx *, int, f32, f32, f32, f32, f32);
     extern int applyGlobalBrightness(int);
     extern void composeQuadTransform(void *, void *);
     extern void DrawList_beginMode2Draw(int, QuadMtx *);
@@ -404,25 +404,25 @@ void fn_8022F824(void *quad) {
     x = quad->width;
     y = quad->height;
 
-    fn_80230A68(&v0, color, -x, y, z, FLOAT_ZERO, FLOAT_ZERO);
+    packVertexXYZColorST(&v0, color, -x, y, z, FLOAT_ZERO, FLOAT_ZERO);
     vtx[0].xy = v0.xy;
     vtx[0].z = v0.z;
     vtx[0].color = v0.color;
     vtx[0].s = v0.s;
     vtx[0].t = v0.t;
-    fn_80230A68(&v1, color, x, y, z, texScale, FLOAT_ZERO);
+    packVertexXYZColorST(&v1, color, x, y, z, texScale, FLOAT_ZERO);
     vtx[1].xy = v1.xy;
     vtx[1].z = v1.z;
     vtx[1].color = v1.color;
     vtx[1].s = v1.s;
     vtx[1].t = v1.t;
-    fn_80230A68(&v2, color, -x, -y, z, FLOAT_ZERO, texScale);
+    packVertexXYZColorST(&v2, color, -x, -y, z, FLOAT_ZERO, texScale);
     vtx[2].xy = v2.xy;
     vtx[2].z = v2.z;
     vtx[2].color = v2.color;
     vtx[2].s = v2.s;
     vtx[2].t = v2.t;
-    fn_80230A68(&v3, color, x, -y, z, texScale, texScale);
+    packVertexXYZColorST(&v3, color, x, -y, z, texScale, texScale);
     vtx[3].xy = v3.xy;
     vtx[3].z = v3.z;
     vtx[3].color = v3.color;
