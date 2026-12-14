@@ -1547,97 +1547,60 @@ extern u32 fn_8003010C(u32);
 extern void AIStartDMA(void);
 extern s32 lbl_8055D768;
 void fn_800320E8(s32 arg0) {
-    u8 *base;
-    u8 *ring;
-    u8 *dma;
-    s32 *p;
     u32 i;
     void *buffers[4];
+    u32 *p1;
+    u32 *p2;
+    u32 *p3;
 
     AXOutFrame = 0;
     AXOutDmaBufIndex = 0;
     AXOutputRingMode = arg0;
     lbl_8055D768 = 0;
 
-    base = (u8 *)AXLocalProfile;
-    p = (s32 *)(base + 0x8E0);
-    i = 0x20;
-    do {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        p[4] = 0;
-        p[5] = 0;
-        p[6] = 0;
-        p[7] = 0;
-        p[8] = 0;
-        p += 9;
-    } while (--i > 0);
-    DCFlushRange(base + 0x8E0, 0x480);
+    p1 = (u32 *)__AXOutBuffer;
+    for (i = 0; i < sizeof(__AXOutBuffer) / sizeof(u32); i++) {
+        *p1++ = 0;
+    }
+    DCFlushRange(__AXOutBuffer, sizeof(__AXOutBuffer));
 
-    p = (s32 *)(base + 0x5E0);
-    i = 0x18;
-    do {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        p[4] = 0;
-        p[5] = 0;
-        p[6] = 0;
-        p[7] = 0;
-        p += 8;
-    } while (--i != 0);
-    DCFlushRange(base + 0x5E0, 0x300);
+    p2 = (u32 *)__AXOutSBuffer;
+    for (i = 0; i < sizeof(__AXOutSBuffer) / sizeof(u32); i++) {
+        *p2++ = 0;
+    }
+    DCFlushRange(__AXOutSBuffer, sizeof(__AXOutSBuffer));
 
-    p = (s32 *)(base + 0x40);
-    i = 0x24;
-    do {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        p[4] = 0;
-        p[5] = 0;
-        p[6] = 0;
-        p[7] = 0;
-        p[8] = 0;
-        p[9] = 0;
-        p += 10;
-    } while (--i != 0);
-    DCFlushRange(base + 0x40, 0x5A0);
+    p3 = (u32 *)__AXRmtOutBuffer;
+    for (i = 0; i < sizeof(__AXRmtOutBuffer) / sizeof(u32); i++) {
+        *p3++ = 0;
+    }
+    DCFlushRange(__AXRmtOutBuffer, sizeof(__AXRmtOutBuffer));
 
     fn_80032004();
     fn_8003010C((u32)AXOutAiCallback);
 
-    ring = base + 0x40;
-    buffers[0] = ring;
-    buffers[1] = ring + 0x168;
-    buffers[2] = ring + 0x2D0;
-    buffers[3] = ring + 0x438;
+    buffers[0] = __AXRmtOutBuffer[0];
+    buffers[1] = __AXRmtOutBuffer[1];
+    buffers[2] = __AXRmtOutBuffer[2];
+    buffers[3] = __AXRmtOutBuffer[3];
     AXRmtCpuPtr = 0x12;
     AXRmtDspPtr = 0x12;
     AXRmtBuffLen = 0xB4;
 
     if (AXOutputRingMode == 1) {
-        dma = base + 0x8E0;
-        CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x300), buffers);
+        CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[2], buffers);
     } else {
-        dma = base + 0x8E0;
-        CircleBufferReadBytes((u32)(base + 0x5E0), (u32)(dma + 0x180), buffers);
+        CircleBufferReadBytes((u32)__AXOutSBuffer, (u32)__AXOutBuffer[1], buffers);
     }
 
     AXOutDspState = 1;
     AXOutAiDmaCallback = 0;
     if (AXOutputRingMode == 1) {
-        dma = base + 0x8E0;
-        AIInitDMA(dma + AXOutDmaBufIndex * 0x180, 0x180);
+        AIInitDMA(__AXOutBuffer[AXOutDmaBufIndex], sizeof(__AXOutBuffer[0]));
         AXOutDmaBufIndex++;
         AXOutDmaBufIndex &= 1;
     } else {
-        dma = base + 0x8E0;
-        AIInitDMA(dma + AXOutFrame * 0x180, 0x180);
+        AIInitDMA(__AXOutBuffer[AXOutFrame], sizeof(__AXOutBuffer[0]));
     }
     AIStartDMA();
 }
