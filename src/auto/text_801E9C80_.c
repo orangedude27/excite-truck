@@ -173,7 +173,7 @@ void fn_801EA03C(s16 *arg0, void *arg1) {
 /* RealName: QueryGroundPosAtXZ
  * Builds an XZ query position using the caller's X/Z and the input position's Y,
  * copies the index from *indexPtr, and queries ground/height info via resolveGroundSurface. */
-void fn_801EA098(s16 *indexPtr, void *position, s32 outPosition, s32 outIndex, f32 queryX, f32 queryZ) {
+void queryGroundPosAtXZ(s16 *indexPtr, void *position, s32 outPosition, s32 outIndex, f32 queryX, f32 queryZ) {
 #define QueryGroundHeight resolveGroundSurface
     s16 index = *indexPtr;
     f32 posY = *(f32 *)((char *)position + 4);

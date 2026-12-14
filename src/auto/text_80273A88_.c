@@ -16,7 +16,7 @@ extern double lbl_80563FB8;
 extern float lbl_80563FC0, lbl_80563FC4, lbl_80563FC8, lbl_80563FCC, lbl_80563FD0, lbl_80563FD4, lbl_80563FD8, lbl_80563FDC, lbl_80563FE0;
 extern float lbl_8055F578;
 extern unsigned char lbl_8055F57C;
-extern int fn_801EA098(void *, void *, float *, int *, float, float);
+extern int queryGroundPosAtXZ(void *, void *, float *, int *, float, float);
 extern float PSVECDotProduct(float *, float *);
 extern double fn_8018AE3C(void *), fn_8018AE44(void *), fn_8018AE4C(void *);
 extern void buildEulerRotationMatrix(void *, float *, float, float);
@@ -164,7 +164,7 @@ void fn_80273BD0(void *arg0) {
         lbl_8055F57C = 1;
         lbl_8055F578 = f;
     }
-    if (fn_801EA098(*(char **)((char *)arg0 + 0x140) + 0x6C, local.sp60, local.sp6C, &local.sp8, *(float *)((char *)arg0 + 0xE4), *(float *)((char *)arg0 + 0xEC)) == 0) {
+    if (queryGroundPosAtXZ(*(char **)((char *)arg0 + 0x140) + 0x6C, local.sp60, local.sp6C, &local.sp8, *(float *)((char *)arg0 + 0xE4), *(float *)((char *)arg0 + 0xEC)) == 0) {
         local.sp6C[0] = *(float *)((char *)arg0 + 0xCC);
         local.sp6C[1] = *(float *)((char *)arg0 + 0xD0);
         local.sp6C[2] = *(float *)((char *)arg0 + 0xD4);
@@ -538,7 +538,7 @@ int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
     v=lbl_80563FB0; (*(float *)(p+0x120))=v; (*(float *)(p+0x124))=v; (*(float *)(p+0x128))=v;
 }
 
-extern int fn_801EA098(void *, void *, float *, int *, float, float);
+extern int queryGroundPosAtXZ(void *, void *, float *, int *, float, float);
 extern float lbl_8055F580;
 extern float lbl_80563FDC;
 extern unsigned char lbl_8055F584;
@@ -654,7 +654,7 @@ void fn_802749FC(void *arg0, void *arg1)
     lbl_8055F584 = 1;
     lbl_8055F580 = temp_f0_2;
   }
-  if (fn_801EA098(((char *) (*((void **) (((char *) arg0) + 0x140)))) + 0x6C, &local.sp3C, &local.sp48[0], &local.sp8, *((float *) ((char *) (((char *) arg0) + 0xE4))), *((float *) ((char *) (((char *) arg0) + 0xEC)))) == 0)
+  if (queryGroundPosAtXZ(((char *) (*((void **) (((char *) arg0) + 0x140)))) + 0x6C, &local.sp3C, &local.sp48[0], &local.sp8, *((float *) ((char *) (((char *) arg0) + 0xE4))), *((float *) ((char *) (((char *) arg0) + 0xEC)))) == 0)
   {
     local.sp48[0] = *((float *) (((char *) arg0) + 0xCC));
     local.sp48[1] = *((float *) (((char *) arg0) + 0xD0));
