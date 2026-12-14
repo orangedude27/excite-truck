@@ -547,29 +547,20 @@ extern char mutablePhobClassName[];
 extern char mutablePhobVtable[];
 void *fn_8017B0B0(void *);
 #pragma scheduling invalid_target
-/* Creates a new MutablePhob (a movable physics object): asks the heap for its
- * 0x29C bytes under the tag "MutablePhob", runs the Phob constructor over the
- * storage and installs the MutablePhob vtable. Returns the new object, or 0 if
- * the allocation failed. */
+/* Creates a new MutablePhob (a movable phob physics body): allocates its 0x29C
+ * bytes from the heap under the tag "MutablePhob", runs the Phob constructor
+ * over the storage and installs the MutablePhob vtable. Returns the new object,
+ * or 0 if the allocation failed. */
 void *createMutablePhob(void) {
     struct MutablePhob {
         void *vtable;
     };
-#define heapAlloc       operatorNew
-#define phobCtor        fn_8017B0B0
-#define mutablePhobName mutablePhobClassName
-#define mutablePhobVtbl mutablePhobVtable
-
     struct MutablePhob *object =
-        (struct MutablePhob *)heapAlloc(0x29C, (void *)&mutablePhobName[0]);
+        (struct MutablePhob *)operatorNew(0x29C, (void *)&mutablePhobClassName[0]);
     if (object != 0) {
-        phobCtor((void *)object);
-        object->vtable = &mutablePhobVtbl[0];
+        fn_8017B0B0((void *)object);   /* Phob constructor: base state and vtable */
+        object->vtable = &mutablePhobVtable[0];
     }
-#undef heapAlloc
-#undef phobCtor
-#undef mutablePhobName
-#undef mutablePhobVtbl
     return (void *)object;
 }
 #pragma scheduling on
