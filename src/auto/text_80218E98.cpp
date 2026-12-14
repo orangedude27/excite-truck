@@ -1822,7 +1822,7 @@ fallback:
     return widget;
 }
 
-extern "C" void fn_8021ACC0(void *widget, s32 value) {
+extern "C" void switchCanvasAndCheckImageFrames(void *widget, s32 value) {
     /* Stores a value and queries the widget's image/resource handle count. */
     gxCanvasSwitch(value);
     gxGetImageFrameCount(*(s32 *)((u8 *)widget + 0x250));
