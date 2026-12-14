@@ -24,9 +24,10 @@ extern s32 lbl_8055FB70;
 #define sSwlMapTargetSlot lbl_8055FB6C /* render target, NO_TEXTURE_SLOT when the file loaded */
 #define sSwlMapFileSlot lbl_8055FB70   /* swlmap.tex's slot, NO_TEXTURE_SLOT when absent */
 
+/* Boat-model list destructor: zero the object's three 32-bit header fields,
+ * then free it through operator delete when shouldDelete > 0. */
 void *destroyBoatModelList(void *object, s32 shouldDelete) {
-    /* Reset the object's three 32-bit fields to 0, then free it when
-     * shouldDelete > 0 (deleting-destructor style helper). */
+    #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
@@ -34,8 +35,9 @@ void *destroyBoatModelList(void *object, s32 shouldDelete) {
             *((s32 *)object + 2) = 0;
         }
         if (shouldDelete > 0)
-            fn_80128668(object);
+            freeCppObject(object);
     }
+    #undef freeCppObject
     return object;
 }
 
