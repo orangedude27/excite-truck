@@ -8,7 +8,7 @@ extern void __register_global_object(void *, void *, void *);
 extern int lbl_8055F990;
 extern int gMaterialEntryList[];
 extern int lbl_804BE0F8[];
-extern void fn_802B1CE0(void);
+extern void resetAndFreeMaterialObject(void);
 void fn_802B1C88(void);
 
 #include <macros.h>
@@ -23,7 +23,7 @@ void fn_802B1C88(void) {
     gMaterialEntryList[0] = (int)((char *)gMaterialEntryList + 12);
     gMaterialEntryList[2] = 0x20;
     gMaterialEntryList[1] = 0;
-    __register_global_object((void *)gMaterialEntryList, (void *)fn_802B1CE0, (void *)&lbl_804BE0F8[0]);
+    __register_global_object((void *)gMaterialEntryList, (void *)resetAndFreeMaterialObject, (void *)&lbl_804BE0F8[0]);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
