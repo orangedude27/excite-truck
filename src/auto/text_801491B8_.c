@@ -1457,11 +1457,11 @@ int fn_8014C964(int *entryId, int id) {
  * from): its four leading words and the six floats that follow them, one by one.
  * Reading the source through volatile pointers is what keeps the compiler from
  * folding the ten loads into an lmw/stmw pair. */
-void copyDrawRectDescriptor(void *dst, void *srcObj) {
+void copyDrawRectDescriptor(void *dst, void *drawDesc) {
     s32 mode, y, x, tag;
     f32 y1, x1, y0, x0, height, width;
-    volatile s32 *src = (volatile s32 *)srcObj;
-    volatile f32 *fsrc = (volatile f32 *)((u8 *)srcObj + 0x10);
+    volatile s32 *src = (volatile s32 *)drawDesc;
+    volatile f32 *fsrc = (volatile f32 *)((u8 *)drawDesc + 0x10);
     tag = src[0]; x = src[1]; y = src[2]; mode = src[3];
     width = fsrc[0]; height = fsrc[1]; x0 = fsrc[2]; y0 = fsrc[3]; x1 = fsrc[4]; y1 = fsrc[5];
     *(s32 *)dst = tag;
