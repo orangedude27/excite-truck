@@ -3,7 +3,7 @@
 
 /* The "IdealLineRes" resource (magic 'ILIN', the "ideal:"/"idealres:" messages)
  * keeps a singly-linked list of typed extension records, first at +0x24.
- * byteSwapIdealResExt endian-swaps one record by type; deformIdealLineExtPoints, fn_80138B1C and
+ * byteSwapIdealResExt endian-swaps one record by type; deformIdealLineExtPoints, findIdealExtTimingExt and
  * getNextRoadObjectExt look records of a given type up in that list. */
 struct IdealResExt {
     unsigned int type;         /* +0x00 enum IdealResExtType */
@@ -863,7 +863,7 @@ void fn_80138AD8(void **objectSlot) {
 }
 
 /* Find the first IDEAL_EXT_TIMING extension record in the racing-line resource's list. */
-void *fn_80138B1C(void *res) {
+void *findIdealExtTimingExt(void *res) {
     struct IdealResExt *ext = *(struct IdealResExt **)((char *)res + IDEAL_RES_EXT_LIST);
     void *result = 0;
     while (ext) {
