@@ -374,7 +374,6 @@ s32 readFileExact(s32 fileId, s32 buffer, s32 count) {
 /* Seek an open file's stream to a byte offset: validate the handle, fetch its
    stream object and invoke the stream's virtual Seek method. */
 extern "C" void fileStreamSeek(s32 fileHandle, s32 offset) {
-#define kFileSourceFile kFileSourceName
     class FileStream {
     public:
         virtual void v0();
@@ -387,10 +386,9 @@ extern "C" void fileStreamSeek(s32 fileHandle, s32 offset) {
         virtual void v7();
         virtual void v6();
     };
-    register int fileObject = validateFileHandle(fileHandle, kFileSourceFile, 0x1ab);
+    register int fileObject = validateFileHandle(fileHandle, kFileSourceName, 0x1ab);
     s32 stream = *(s32 *)(fileObject + 0x24);
     ((FileStream *)stream)->Seek(offset);
-#undef kFileSourceFile
 }
 #pragma cplusplus on
 /* Write exactly `size` bytes from `buffer` to the open file `fileHandle`; return 1 only when all bytes were written. */
