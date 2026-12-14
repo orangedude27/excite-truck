@@ -198,9 +198,11 @@ extern "C" char fn_802B1E28(void)
 void releaseMaterialDataBlock(void) {
 }
 
+/* Deleting destructor for a material node-pool element: zeroes the node's three
+ * 32-bit fields (owned array, count, capacity) and, when shouldDelete > 0, also
+ * frees the node through C++ operator delete. */
 void *destroyMaterialPoolElement(void *object, int shouldDelete) {
-    /* Reset the object's three 32-bit fields to 0, then free it when
-     * shouldDelete > 0 (deleting-destructor style helper). */
+    #define freeCppObject fn_80128668   /* operator delete: MemFreeRing(object, 3) */
     if (object != 0) {
         if (object != 0) {
             *(int *)object = 0;
@@ -208,9 +210,10 @@ void *destroyMaterialPoolElement(void *object, int shouldDelete) {
             *((int *)object + 2) = 0;
         }
         if (shouldDelete > 0)
-            fn_80128668(object);
+            freeCppObject(object);
     }
     return object;
+    #undef freeCppObject
 }
 
 /* Zero the three 32-bit fields of a pool node; used as the element initializer
