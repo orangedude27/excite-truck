@@ -270,7 +270,7 @@ struct Unk8017Object {
 };
 extern Unk8017Object *driverInterfaces[4];
 extern signed char driverUpdateSuspended;
-extern signed char lbl_8055E4B9;
+extern signed char driverSmoothing;
 extern signed char driverSystemActive;
 extern void applyDriverOptions();
 extern void fn_802E8524(int, int);
@@ -326,7 +326,7 @@ int initDriverSystem(void) {
     one = 1;
     driverUpdateSuspended = zero;
     driverSystemActive = one;
-    lbl_8055E4B9 = zero;
+    driverSmoothing = zero;
     driverInterfaces[0] = (Unk8017Object *)zero;
     driverInterfaces[1] = (Unk8017Object *)zero;
     driverInterfaces[2] = (Unk8017Object *)zero;
@@ -414,7 +414,7 @@ void updateDriverControls(f32 dt) {
 #define GetStackHead      __AXGetStackHead_80137CFC
 #define sDrivers          driverInterfaces
 #define sUpdateSuspended  driverUpdateSuspended
-#define sSmoothing        lbl_8055E4B9  /* option "smoothing" */
+#define sSmoothing        driverSmoothing  /* option "smoothing" */
 #define sUnexpectedUseMsg lbl_80331E28  /* "I don't expect PhysDriverUpdate (fg) to be used" */
 #define sControllerMsg    lbl_80332280  /* "driver: controller changed for player %d" */
 #define K_ONE             lbl_80561C48  /* 1.0f */
@@ -1155,7 +1155,7 @@ void fn_8017FF4C(f32 dt) {
                         player->pad0C[0] *= k5C;
                     }
                 }
-                if ((u8)lbl_8055E4B9 != 0) {
+                if ((u8)driverSmoothing != 0) {
                     player->pad0C[0] = fn_80144C80(player->pad0C[0], prevSteer, lbl_80561C60);
                 }
             }
@@ -1473,7 +1473,7 @@ void applyDriverOptions(void) {
     int *slot;
     struct Di718 *v;
     int count;
-    LoadBoolOptionValue(8, lbl_80331E58, &lbl_8055E4B9);
+    LoadBoolOptionValue(8, lbl_80331E58, &driverSmoothing);
     driverUpdateSuspended = 1;
     f48 = lbl_80561C48;
     f7C = lbl_80561C7C;
