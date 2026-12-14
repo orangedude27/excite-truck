@@ -26,7 +26,7 @@ extern float PSVECDotProduct(const void *, const void *);
 extern float s_floatEpsilon[];
 typedef struct Vec { float x, y, z; } Vec;
 
-void *fn_8017B0B0(void *arg0) {
+void *constructPhob(void *arg0) {
     /* Initialize the object: run base setup, clear state fields, and set its vtable. */
 #define vtable lbl_80331CC4
     initStreamObject();

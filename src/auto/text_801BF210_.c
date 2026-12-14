@@ -22,13 +22,13 @@ void fn_801BF210(void) {
 
 #pragma scheduling invalid_target
 /* Allocate a 0x278-byte panel tagged "panel", run the shared base constructor
-   (fn_8017B0B0), install the panel vtable, clear the fields at +0x1EC and +0x1F0,
+   (constructPhob), install the panel vtable, clear the fields at +0x1EC and +0x1F0,
    append the panel to the global sPanelList, and attach a "ppsys" sub-object
    (createParticleSim) at +0x214.  Returns NULL if the allocation fails. */
 void *createPanel(void)
 {
   extern void *operatorNew(int, void *);
-  extern void fn_8017B0B0(void);
+  extern void constructPhob(void);
   extern int createParticleSim(int, int, int, void *, int);
   extern int sPanelTag;
   extern char sPanelVtable[];
@@ -38,7 +38,7 @@ void *createPanel(void)
   if (panel != 0)
   {
     unsigned int index;
-    fn_8017B0B0();
+    constructPhob();
     *((char **) panel) = sPanelVtable;
     *((int *) (((char *) panel) + 0x1EC)) = 0;
     *((int *) (((char *) panel) + 0x1F0)) = -1;
@@ -1159,18 +1159,20 @@ void fn_801C0E94(void *arg0, int arg1)
       float b0 = b[0];
       float a2 = a[2];
       float a3 = a[3];
+      float b1 = b[1];
       float a4 = a[4];
       float a5 = a[5];
-      float b1 = b[1];
       float b2 = b[2];
       float b3 = b[3];
       float b4 = b[4];
       float b5 = b[5];
-      tmp[i].v[0] = b0 + (animLerpFraction * (a0 - b0));
+      float temp;
+      temp = b0 + (animLerpFraction * (a0 - b0));
+      tmp[i].v[0] = temp;
       tmp[i].v[1] = b1 + (animLerpFraction * (a1 - b1));
       tmp[i].v[2] = b2 + (animLerpFraction * (a2 - b2));
-      tmp[i].v[3] = b3 + (animLerpFraction * (a3 - b3));
       tmp[i].v[4] = b4 + (animLerpFraction * (a4 - b4));
+      tmp[i].v[3] = b3 + (animLerpFraction * (a3 - b3));
       tmp[i].v[5] = b5 + (animLerpFraction * (a5 - b5));
       a += 6;
       b += 6;

@@ -561,14 +561,14 @@ extern void updateCarColorFade(int);
 extern void fn_8018F538();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
-extern void fn_8017B0B0(void);
+extern void constructPhob(void);
 extern void fn_801BD808(void *);
 extern char sCarBaseVTable[];
 extern int gCarCount;
 /* Construct/init an object: initialize base state, install vtable, initialize per-instance data, and register it in the global instance list. */
 /* Construct/init a car object: run base init, install the base vtable, clear its id field, initialize per-instance state, and register it in the global car list. */ void *constructCarBase(void *object) {
     unsigned char *objectBytes = (unsigned char *)object;
-    fn_8017B0B0();
+    constructPhob();
     *(int **)objectBytes = (int *)sCarBaseVTable;
     *(short *)(objectBytes + 0x2B4) = -1;
     fn_801BD808(sCarBaseVTable);
@@ -3681,6 +3681,6 @@ extern void updateCarColorFade(int);
 extern void fn_8018F538();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
-extern void fn_8017B0B0(void);
+extern void constructPhob(void);
 extern void fn_801BD808(void *);
 extern int gCarCount;

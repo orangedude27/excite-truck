@@ -545,7 +545,7 @@ void fn_80178290(void) {
 }
 extern char mutablePhobClassName[];
 extern char mutablePhobVtable[];
-void *fn_8017B0B0(void *);
+void *constructPhob(void *);
 #pragma scheduling invalid_target
 /* Creates a new MutablePhob (a movable phob physics body): allocates its 0x29C
  * bytes from the heap under the tag "MutablePhob", runs the Phob constructor
@@ -558,7 +558,7 @@ void *createMutablePhob(void) {
     struct MutablePhob *object =
         (struct MutablePhob *)operatorNew(0x29C, (void *)&mutablePhobClassName[0]);
     if (object != 0) {
-        fn_8017B0B0((void *)object);   /* Phob constructor: base state and vtable */
+        constructPhob((void *)object);   /* Phob constructor: base state and vtable */
         object->vtable = &mutablePhobVtable[0];
     }
     return (void *)object;

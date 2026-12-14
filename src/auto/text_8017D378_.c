@@ -205,11 +205,11 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
  * returning it with the primary and secondary (+0x1EC) vtable pointers set. */
 /* Factory: allocates a 0x230-byte Ball body, runs the base constructor, then installs sBallBodyVtable (and its +0x54 secondary vtable at +0x1EC); returns NULL if allocation failed. */ void *createBallBody(void) {
     extern void *operatorNew(int, void *);
-    extern void fn_8017B0B0(void);
+    extern void constructPhob(void);
     extern int lbl_8055A310;
     void *obj = operatorNew(0x230, &lbl_8055A310);
     if (obj != 0) {
-        fn_8017B0B0();
+        constructPhob();
         *(void **)obj = sBallBodyVtable;
         *(void **)((char *)obj + 0x1EC) = sBallBodyVtable + 0x54;
     }
@@ -364,7 +364,7 @@ extern float lbl_80561BE0;
 extern float lbl_80561BE4;
 extern double lbl_80561BE8;
 extern void *operatorNew(int, void *);
-extern void fn_8017B0B0(void);
+extern void constructPhob(void);
 extern int lbl_8055A310;
 extern char sBallBodyVtable[];
 extern void resetObjectFully(void);
@@ -765,6 +765,7 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   float bd2[2];
   float a;
   float e;
+float __repair_e_1;
   float jitter;
   float amp10;
   double r1;
@@ -780,16 +781,18 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     sp3C[1] = q[25] + (q[71] * lbl_80561C30);
     sp3C[2] = q[26] + (q[72] * lbl_80561C30);
     amp10 = lbl_80561C34;
-    r1 = randFloatInRange(4, -amp10, amp10);
     {
-      double r3 = randFloatInRange(4, -amp10, amp10);
-      jr[0] = r3;
+      float j2 = randFloatInRange(4, -amp10, amp10);
+      float j0 = randFloatInRange(4, -amp10, amp10);
+      double r3 = j0;
+      double r1 = j2;
+      jr[0] = j0;
       jr[1] = lbl_80561BE0;
-      jr[2] = r1;
+      jr[2] = j2;
+      sp3C[0] = (float) r3 + sp3C[0];
+      sp3C[1] += jr[1];
+      sp3C[2] = (float) r1 + sp3C[2];
     }
-    sp3C[0] += jr[0];
-    sp3C[1] += jr[1];
-    sp3C[2] += jr[2];
     out[0] = sp3C[0];
     out[1] = sp3C[2];
     invalidateIndex(arg2);
@@ -809,21 +812,24 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
 
   a = kc.q[10] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[10] - kc.q[10]));
   jitter = randFloatInRange(4, (-a) * lbl_80561C40, a * lbl_80561C40);
-  out[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
-  out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
+  ((float *) arg1)[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
+  ((float *) arg1)[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
   bd[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
-  bd[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-  e = floatOnePointZero / (float) mslSqrt((bd[0] * bd[0]) + (bd[1] * bd[1]));
+  bd[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - ((0, kc.q[3]))));
+  e = floatOnePointZero / ((float) mslSqrt((bd[0] * bd[0]) + (bd[1] * bd[1])));
   {
-    float z = bd[0];
+    float z = (0, bd[0]);
     bd[0] = bd[1] * e;
     bd[1] = -(z * e);
   }
-  out[0] += bd[0] * jitter;
-  out[1] += bd[1] * jitter;
-  query[0] = out[0];
-  query[1] = lbl_80561BE0;
-  query[2] = out[1];
+  {
+    float zq = lbl_80561BE0;
+    ((float *) arg1)[0] += bd[0] * jitter;
+    ((float *) arg1)[1] += bd[1] * jitter;
+    query[0] = ((float *) arg1)[0];
+    query[1] = zq;
+    query[2] = out[1];
+  }
   invalidateIndex(arg2);
   if (probeGroundSurface(arg2, query) == 0)
   {
@@ -832,14 +838,17 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
     bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-    e = floatOnePointZero / (float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1]));
+    __repair_e_1 = floatOnePointZero / ((float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1])));
     {
       float z2 = bd2[0];
-      bd2[0] = bd2[1] * e;
-      bd2[1] = -(z2 * e);
+      bd2[0] = bd2[1] * __repair_e_1;
+      bd2[1] = -(z2 * __repair_e_1);
     }
-    out[0] += bd2[0] * z0;
-    out[1] += bd2[1] * z0;
+    {
+      float z0b = lbl_80561BE0;
+      out[0] += bd2[0] * z0b;
+      out[1] += bd2[1] * z0b;
+    }
     invalidateIndex(arg2);
   }
 }

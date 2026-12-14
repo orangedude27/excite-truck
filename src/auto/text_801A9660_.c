@@ -26,7 +26,7 @@ extern void activateObstacleWithEvent(void *, int **);
 extern char lbl_80335940[];
 extern float lbl_805624D0;
 
-extern void fn_8017B0B0(void *);
+extern void constructPhob(void *);
 extern int lbl_8033585C[64];
 extern float sCurrentGameTime;
 extern void fn_80179EE8(void *, unsigned int);
@@ -83,7 +83,7 @@ void *createModeObstacle(void) {
 }
 #pragma scheduling on
 void** constructObstacleBase(void** object) {
-#define ObstacleBaseCtor fn_8017B0B0
+#define ObstacleBaseCtor constructPhob
 #define ObstacleVtable lbl_8033585C
     /* Construct the base obstacle: run shared base-object setup and install the obstacle vtable. */
     ObstacleBaseCtor(object);

@@ -12,7 +12,7 @@ extern f32 PSVECDotProduct(void *, void *);
 extern void *sEffectCount;
 extern void *sEffectCursor;
 extern u8 lbl_80335A00[];
-extern void fn_8017B0B0(void);
+extern void constructPhob(void);
 extern void fn_8017A57C(void *);
 extern void fn_80179EE8(void *, u32);
 extern void fn_80128668(void *);
@@ -52,7 +52,7 @@ void *fn_801AFD20(void *self) {
     f32 initValue;
     void *vtable;
 
-    fn_8017B0B0();
+    constructPhob();
     initValue = kZeroFloat;
     vtable = sDisposeCallbackManagerVTable;
     *(s32 *)((u8 *)self + 0x1F4) = 0;
