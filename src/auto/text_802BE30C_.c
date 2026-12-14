@@ -156,18 +156,13 @@ extern char sFanInfoAllocTag[];
 #pragma scheduling on
 #pragma dont_inline off
 extern void freeOwnedFanInfoGrid(void *);
+/* Frees the FanInfo cell grids allocated for each cell size (4, 8, 16, 32, 64)
+ * and clears the pointers to them. */
 void freeFanInfoGrids(void) {
-#define fanInfoGrids gFanInfoGrids
-#define freeFanInfoGrid freeOwnedFanInfoGrid
-    /* Frees the FanInfo cell grid allocated for each cell size (4, 8, 16, 32, 64)
-     * and clears the pointer to it. */
     u32 cellSize;
-
     for (cellSize = FAN_INFO_MIN_CELL_SIZE; cellSize < FAN_INFO_CELL_SIZE_LIMIT; cellSize <<= 1) {
-        freeFanInfoGrid(&fanInfoGrids[cellSize]);
+        freeOwnedFanInfoGrid(&gFanInfoGrids[cellSize]);
     }
-#undef fanInfoGrids
-#undef freeFanInfoGrid
 }
 
 void freeOwnedFanInfoGrid(void *arg0) {
