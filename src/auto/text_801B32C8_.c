@@ -207,7 +207,7 @@ s32 handleReplayCollisionEvent(void *payload) {
 }
 #pragma push
 #pragma scheduling invalid_target
-void fn_801B3448(void) {
+void initCollisionSoundManager(void) {
     void *check = (void *)operatorNew(0x5C0, &lbl_80335D3C);
     if (check != 0) {
         check = initCollisionManager(check);

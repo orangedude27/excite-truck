@@ -1082,7 +1082,7 @@ extern void fn_801AFAC8(void);
 extern void fn_801B06C8(void);
 extern void initDeitySlots(void);
 extern void fn_801B2320(void);
-extern void fn_801B3448(void);
+extern void initCollisionSoundManager(void);
 extern void fn_801B5274(void);
 extern void fn_801B52CC(void);
 extern void fn_801B5364(int, void *);
@@ -1170,7 +1170,7 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   fn_801B5274();
   initPhobPools();
-  fn_801B3448();
+  initCollisionSoundManager();
   fn_801A4E28();
   fn_801AFAC8();
   fn_801B06C8();
