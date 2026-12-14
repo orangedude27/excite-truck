@@ -51,7 +51,7 @@ s32 fontStringWidth(s32 *fontTable, const u8 *text) {
  * is non-null, sums per-character widths from the 16-bit table at
  * fontTable[byte + 0x102]; if null, falls back to canvas string width.
  * (Original name Font_MeasureStringN.) */
-s32 fontStringWidthN(s32 *fontTable, const u8 *text, s32 count) {
+/* Returns the total width of up to count characters from text, using per-character widths from the font's 16-bit table when fontTable is non-null, else canvas string width. */ s32 fontStringWidthN(s32 *fontTable, const u8 *text, s32 count) {
     if (fontTable != 0) {
         s32 sum = 0;
         const s16 *widthTable = (const s16 *)fontTable;
