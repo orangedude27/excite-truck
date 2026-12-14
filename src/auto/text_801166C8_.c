@@ -4056,7 +4056,7 @@ void binkTickFree(s32 obj) {
 /* Initialize a compressed-stream band/state: store the buffer, clear the
  * cursor/count, set the element bit-width and optional initial mask, and
  * compute the index bit-width from the band size (arg3>>3)*arg5 elements. */
-void fn_8011C3A8(s32 buffer, void *state, s32 baseCount, u32 width, s32 elemBits, s32 scale, s32 useMask) {
+void initBandState(s32 buffer, void *state, s32 baseCount, u32 width, s32 elemBits, s32 scale, s32 useMask) {
     *(s32 *)((u8 *)state + 0x28) = 0x20 - __cntlzw((u16)(baseCount + ((width >> 3) * scale) - 1));
     *(s32 *)((u8 *)state + 0) = 0;
     *(s32 *)((u8 *)state + 4) = 0;
@@ -5169,7 +5169,7 @@ void decodeHuffmanBandBlock(void* state, BitReader8011 *reader) {
     reader->value = value; reader->count = bitCount;
 }
 
-/* One band of the compressed stream that fn_8011C3A8 sets up (see the table of
+/* One band of the compressed stream that initBandState sets up (see the table of
    bands fn_8011E0B4 builds): [start, end) is the range of samples the last call
    published, output is where the next block is decoded to, and the tables at
    0x10..0x27 turn coded symbols back into values.  0x30 bytes. */
@@ -5363,15 +5363,15 @@ s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buf
     *(s32 *)(base + 0x414) = rowBytes;
     decode = (format & 0x8000) ? fn_8011D0E8 : fn_8011D378;
     *(void **)(base + 0x408) = (void *)decode;
-    fn_8011C3A8(buffers[0], base + 0x1D0, 0x200, width, 4, 1, 0);
-    fn_8011C3A8(buffers[1], base + 0x1A0, 0x200, (u32)width >> 1, 4, 1, 0);
-    fn_8011C3A8(buffers[2], base + 0x170, 0x200, width, 8, 0x40, 0);
-    fn_8011C3A8(buffers[3], base + 0x140, 0x200, width, 8, 8, 0);
-    fn_8011C3A8(buffers[4], base + 0x110, 0x200, width, 5, 1, 1);
-    fn_8011C3A8(buffers[5], base + 0xE0, 0x200, width, 5, 1, 1);
-    fn_8011C3A8(buffers[6], base + 0xB0, 0x200, width, 0xB, 1, 0);
-    fn_8011C3A8(buffers[7], base + 0x80, 0x200, width, 0xB, 1, 1);
-    fn_8011C3A8(buffers[8], base + 0x50, 0x200, width, 4, 0x30, 0);
+    initBandState(buffers[0], base + 0x1D0, 0x200, width, 4, 1, 0);
+    initBandState(buffers[1], base + 0x1A0, 0x200, (u32)width >> 1, 4, 1, 0);
+    initBandState(buffers[2], base + 0x170, 0x200, width, 8, 0x40, 0);
+    initBandState(buffers[3], base + 0x140, 0x200, width, 8, 8, 0);
+    initBandState(buffers[4], base + 0x110, 0x200, width, 5, 1, 1);
+    initBandState(buffers[5], base + 0xE0, 0x200, width, 5, 1, 1);
+    initBandState(buffers[6], base + 0xB0, 0x200, width, 0xB, 1, 0);
+    initBandState(buffers[7], base + 0x80, 0x200, width, 0xB, 1, 1);
+    initBandState(buffers[8], base + 0x50, 0x200, width, 4, 0x30, 0);
     fn_8011CD78(base + 0x1D0, base);
     fn_8011CD78(base + 0x1A0, base);
     binkDecodePermTables((s32)(base + 0x170), (s32)base, (s32)(base + 0x280));
