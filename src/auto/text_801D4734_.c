@@ -4174,16 +4174,14 @@ int fn_801D8CA4(void *object) {
 }
 
 #pragma cplusplus on
-extern "C" s32 startTimedEffect(void *obj) {
-    /* Start one timed cue of an action sequence (a TimedEffect element).
-
-       A cue that is ready is put into its running state, stamps the moment it
-       started from the frame clock sCurrentGameTime -- stepTimedEffect subtracts that
-       from the clock every frame to pick the step to run -- and runs its start
-       step, the virtual at vtable+0x38, just before the waiting, running and
-       finished steps.  Answering whether the cue started makes a trigger that
-       fires the same cue twice start it only once. */
-    TimedEffect *effect = (TimedEffect *)obj;
+/* Start one timed cue of an action sequence (a TimedEffect element): move a
+ * ready cue to its running state, stamp its start time from the frame clock
+ * sCurrentGameTime -- stepTimedEffect subtracts it from the clock every frame to
+ * pick the step to run -- and run its start step (the virtual at vtable+0x38)
+ * just before the waiting, running and finished steps.  Answering whether the
+ * cue started makes a trigger that fires the same cue twice start it only once. */
+extern "C" s32 startTimedEffect(void *effectPtr) {
+    TimedEffect *effect = (TimedEffect *)effectPtr;
     if (effect->state == TIMED_EFFECT_READY) {
         effect->state = TIMED_EFFECT_RUNNING;
         effect->startTime = sCurrentGameTime;
@@ -4192,9 +4190,6 @@ extern "C" s32 startTimedEffect(void *obj) {
     }
     return 0;
 }
-
-#pragma use_lmw_stmw off
-#pragma cplusplus on
 extern "C" void stepTimedEffect(void *effectPtr) {
     /* Frame update of a running timed cue: dispatch to the waiting step while the
      * delay has not run out, to the running step (given the seconds past the delay)
