@@ -1111,17 +1111,17 @@ void unlinkAndFreeNode(void*, unsigned int);
     }
 }
 
-int releaseEntryObject(void *slot) {
+/* Clears the 3-word object at *ownerSlot, frees it via the ring allocator (id 3) and nulls the slot. */ int releaseEntryObject(void *ownerSlot) {
     /* Clear the 3-word object stored at *slot, free it (mode 3), and clear the slot. */
-    void *obj = *(void **)slot;
-    if (obj) {
-        if (obj) {
-            *(int *)obj = 0;
-            ((int *)obj)[1] = 0;
-            ((int *)obj)[2] = 0;
-            fn_80128668(obj);
+    void *object = *(void **)ownerSlot;
+    if (object) {
+        if (object) {
+            *(int *)object = 0;
+            ((int *)object)[1] = 0;
+            ((int *)object)[2] = 0;
+            fn_80128668(object);
         }
-        *(void **)slot = 0;
+        *(void **)ownerSlot = 0;
     }
 }
 
