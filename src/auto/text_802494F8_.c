@@ -202,7 +202,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern s32 lbl_80343D18[];
     extern s32 lbl_80343D48[];
     extern s32 lbl_80343D78[];
-    extern s32 lbl_80498998[];
+    extern s32 sModuleParameterBlock[];
     extern int lbl_8055B860;
     extern s32 lbl_8055BAB8;
     extern s32 lbl_8055BABC;
@@ -463,7 +463,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     entries[70] = (s32)&lbl_8055BF60; entries[71] = 0xD; entries[72] = (s32)sp58; entries[73] = 1; entries[74] = 0;
     entries[75] = 0; entries[76] = 5; entries[77] = (s32)(sp58 + 0x34); entries[78] = 0; entries[79] = 0;
     entries[80] = (s32)&lbl_8055BAB8; entries[81] = 8; entries[82] = (s32)fn_80236914; entries[83] = 2; entries[84] = 0;
-    entries[85] = lbl_80498998[0]; entries[86] = lbl_80498998[1]; entries[87] = lbl_80498998[2]; entries[88] = lbl_80498998[3]; entries[89] = lbl_80498998[4];
+    entries[85] = sModuleParameterBlock[0]; entries[86] = sModuleParameterBlock[1]; entries[87] = sModuleParameterBlock[2]; entries[88] = sModuleParameterBlock[3]; entries[89] = sModuleParameterBlock[4];
 
     {
         const char *label = strBase + 0xF8;
@@ -867,7 +867,7 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern s32 runDescriptorUiFlow(s32*, s32, s32, s32, s32, s32, s32, s32);
     extern char lbl_80343998[];
     extern s32 lbl_802FA4E8[];
-    extern s32 lbl_80498998[];
+    extern s32 sModuleParameterBlock[];
     extern int lbl_8055BF68, lbl_8055BF70, lbl_8055BF78, lbl_8055BF80;
     extern int lbl_8055BF88, lbl_8055BF90, lbl_8055BF98, lbl_8055BFA0;
     extern int lbl_8055BFA8, lbl_8055BFB0, lbl_8055BFB8;
@@ -914,9 +914,9 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     cfg[148] = fn_8024B5F8(temp, 4); cfg[147] = three; cfg[146] = (s32)(base + 0x19C); cfg[149] = 0; cfg[150] = 0;
     cfg[153] = fn_8024B618(temp, 4);
     cfg[151] = (s32)&lbl_8055BFB8; cfg[152] = 2; cfg[154] = 0; cfg[155] = 0; cfg[156] = (s32)&lbl_8055B860;
-    cfg[161] = lbl_80498998[0]; cfg[162] = lbl_80498998[1]; cfg[163] = lbl_80498998[2];
+    cfg[161] = sModuleParameterBlock[0]; cfg[162] = sModuleParameterBlock[1]; cfg[163] = sModuleParameterBlock[2];
     cfg[157] = 0; cfg[158] = 0; cfg[159] = -1; cfg[160] = 0x1b;
-    cfg[164] = lbl_80498998[3]; cfg[165] = lbl_80498998[4];
+    cfg[164] = sModuleParameterBlock[3]; cfg[165] = sModuleParameterBlock[4];
     cfg[0] = lbl_802FA4E8[0]; cfg[1] = (s32)&cfg[6]; cfg[2] = lbl_802FA4E8[2]; cfg[3] = lbl_802FA4E8[3]; cfg[4] = lbl_802FA4E8[4];
     r = runDescriptorUiFlow(cfg, -0x3E7, -0x3E7, 1, lbl_802FA4E8[4], lbl_802FA4E8[3], lbl_802FA4E8[2], lbl_802FA4E8[0]);
     if (r != -1) {
@@ -963,7 +963,7 @@ extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern void destroyDynoTexPool(void *, unsigned int);
 extern s32 lbl_802FA4FC[];
 extern char lbl_80343998[];
-extern s32 lbl_80498998[];
+extern s32 sModuleParameterBlock[];
 extern int lbl_8055B860;
 extern int lbl_8055BF68;
 #pragma opt_common_subs off
@@ -1077,12 +1077,12 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[116] = (s32)&lbl_8055B860;
     config.words[118] = zero;
     config.words[119] = minusOne;
-    config.words[121] = lbl_80498998[0];
+    config.words[121] = sModuleParameterBlock[0];
     config.words[120] = 0x1B;
-    config.words[122] = lbl_80498998[1];
-    config.words[123] = lbl_80498998[2];
-    config.words[124] = lbl_80498998[3];
-    config.words[125] = lbl_80498998[4];
+    config.words[122] = sModuleParameterBlock[1];
+    config.words[123] = sModuleParameterBlock[2];
+    config.words[124] = sModuleParameterBlock[3];
+    config.words[125] = sModuleParameterBlock[4];
     config.parts.header = *(const ConfigTemplate *)lbl_802FA4FC;
     config.words[1] = (s32)&config.words[46];
 
