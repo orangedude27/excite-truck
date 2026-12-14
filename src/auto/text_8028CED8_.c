@@ -199,7 +199,7 @@ extern int sSkidHandlerCount;
 extern void releaseTextureRef(int);
 /* Releases the texture handle in each registered 0x1C-byte entry
  * at sSkidHandlers (count sSkidHandlerCount). */
-void releaseSkidHandlerTextures(void) {
+/* Release the texture handle stored in each registered skid-handler entry. */ void releaseSkidHandlerTextures(void) {
     int *entry = (int *)(void *)&sSkidHandlers;
     int index = 0;
     while (index < sSkidHandlerCount) {
