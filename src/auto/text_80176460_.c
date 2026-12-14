@@ -97,7 +97,7 @@ extern s32 sPhysicsMixerHandle;
 extern s32 lbl_8055A2F8;
 extern char sPhysicsDebugStrings[];
 extern char lbl_803315C8[];
-extern u8 lbl_8055E3BC;
+extern u8 sPhysicsModuleActive;
 extern u64 KERNEL_GetTimeUs(void);
 extern void KERNEL_WaitMilliseconds(s32);
 extern f32 fn_8017970C(void);
@@ -185,7 +185,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   long long zero = 0;
   u32 *blk;
   u32 *part;
-  lbl_8055E3BC = one;
+  sPhysicsModuleActive = one;
   lbl_8055E3F8 = v0;
   *((u32 *) (base + 0x18)) = p0;
   f[1] = (float) p1;
@@ -244,7 +244,7 @@ void shutdownPhysicsModule(void) {
     MemStreamPtr_destroy(sPhysicsDebugStream);
     MemStream_destroy(lbl_8055E3DC);
     fn_801E1D2C();
-    lbl_8055E3BC = 0;
+    sPhysicsModuleActive = 0;
 }
 
 #pragma dont_inline on
