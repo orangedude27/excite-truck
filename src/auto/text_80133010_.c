@@ -833,11 +833,11 @@ extern int removeOptionEntry(int);
 extern void *memmove(void *, const void *, unsigned int);
 /* Callback invoked when an option identity is cleared; logs the cleared value and
  * removes the matching entry from the options table. */
-void identClearedCallback(int optionValue, int event) {
-    switch (event) {
+void identClearedCallback(int value, int eventType) {
+    switch (eventType) {
     case 0:
-        Abend_Log(sOptIdentClearedMsg, optionValue);
-        removeOptionEntry(optionValue + 0xC);
+        Abend_Log(sOptIdentClearedMsg, value);
+        removeOptionEntry(value + 0xC);
         break;
     default:
         break;
