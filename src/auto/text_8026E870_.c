@@ -1056,25 +1056,25 @@ void fn_8027045C(void) {
 }
 
 /* Reset the 16-float cameraPitchCurveTable array (4 entries x 4 floats) to zero (floatZeroConst). */
-void zeroCameraPitchCurveTable(void) {
-    f32 zero = floatZeroConst;
+/* Clears the 16-float cameraPitchCurveTable to zero (Camera_ResetSlots calls it); stores are paired so MWCC keeps the target's schedule. */ void zeroCameraPitchCurveTable(void) {
+    f32 zeroValue = floatZeroConst;
     f32 *p = cameraPitchCurveTable - 1;
-    *++p = zero;
-    p[1] = zero;
-    p[3] = zero;
-    p[2] = zero;
-    p[4] = zero;
-    p[5] = zero;
-    p[7] = zero;
-    p[6] = zero;
-    p[8] = zero;
-    p[9] = zero;
-    p[11] = zero;
-    p[10] = zero;
-    p[12] = zero;
-    p[13] = zero;
-    p[15] = zero;
-    p[14] = zero;
+    *++p = zeroValue;
+    p[1] = zeroValue;
+    p[3] = zeroValue;
+    p[2] = zeroValue;
+    p[4] = zeroValue;
+    p[5] = zeroValue;
+    p[7] = zeroValue;
+    p[6] = zeroValue;
+    p[8] = zeroValue;
+    p[9] = zeroValue;
+    p[11] = zeroValue;
+    p[10] = zeroValue;
+    p[12] = zeroValue;
+    p[13] = zeroValue;
+    p[15] = zeroValue;
+    p[14] = zeroValue;
 }
 
 /* Tail-call thunk: forwards its arguments unchanged to fn_8026FCFC, the car
