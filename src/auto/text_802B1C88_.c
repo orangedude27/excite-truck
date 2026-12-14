@@ -7,7 +7,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int sMaterialEntryListDtorRecord;
 extern int gMaterialEntryList[];
-extern int lbl_804BE0F8[];
+extern int sMaterialEntryListDtorLink[];
 extern void resetAndFreeMaterialObject(void);
 void initMaterialEntryList(void);
 
@@ -23,7 +23,7 @@ void initMaterialEntryList(void) {
     gMaterialEntryList[0] = (int)((char *)gMaterialEntryList + 12);
     gMaterialEntryList[2] = 0x20;
     gMaterialEntryList[1] = 0;
-    __register_global_object((void *)gMaterialEntryList, (void *)resetAndFreeMaterialObject, (void *)&lbl_804BE0F8[0]);
+    __register_global_object((void *)gMaterialEntryList, (void *)resetAndFreeMaterialObject, (void *)&sMaterialEntryListDtorLink[0]);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
