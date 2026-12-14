@@ -27,17 +27,17 @@ extern char lbl_8055AE2C;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
  * its three 32-bit fields to 0 and, if deleteFlags > 0, frees the storage.
  * Returns this. (The redundant inner null check is intentional.) */
-void* destroyRegisteredContainer(void* this_, int deleteFlags) {
-    if (this_ != 0) {
-        if (this_ != 0) {
-            *(int*)this_ = 0;
-            *((int*)this_ + 1) = 0;
-            *((int*)this_ + 2) = 0;
+/* Deleting destructor for the global Container at gPopupTable+0x108 (registered by fn_801DF3BC): clears its elems/count/capacity words and, when deleteFlags > 0, frees it via the C++ delete entry MemFreeRing(ptr, 3). Returns this_. */ void* destroyRegisteredContainer(void* self, int shouldDelete) {
+    if (self != 0) {
+        if (self != 0) {
+            *(int*)self = 0;
+            *((int*)self + 1) = 0;
+            *((int*)self + 2) = 0;
         }
-        if (deleteFlags > 0)
-            fn_80128668(this_);
+        if (shouldDelete > 0)
+            fn_80128668(self);
     }
-    return this_;
+    return self;
 }
 
 #pragma scheduling invalid_target
