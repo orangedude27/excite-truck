@@ -328,7 +328,7 @@ int fn_8026B734(int slotIndex, float *outValue) {
 }
 
 /* If the given slot is active, apply action 0xB to the specified object and return 1. */
-int fn_8026B768(int slotIndex, int objectIndex) {
+int requestJumpCamCameraMode(int slotIndex, int objectIndex) {
     if (jumpCamSlotStates[slotIndex * 0x10] != 0) {
         requestCameraMode(0xB, objectIndex, 0);
         return 1;

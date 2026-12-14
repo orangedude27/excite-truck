@@ -1155,7 +1155,7 @@ void *fn_802678E4(int index) {
 
 extern void fn_80267EE0(void);
 extern int fn_801C5B68(void *, int);
-extern void fn_8026B768(int, int), fn_80268E94(void *, int), fn_8020655C(void *, int);
+extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), fn_8020655C(void *, int);
 extern void *getRegisteredObject(int);
 extern int isPhysicsReady(void), fn_8026B734(int, float *);
 extern float fn_801B8950(int), PSVECDotProduct(void *, void *);
@@ -1200,7 +1200,7 @@ void fn_802678E8(void *arg0, int arg1)
   }
   p = getCameraRecord(arg1);
   *((float *) (p + 0x1a0)) = -1.0f;
-  fn_8026B768(*((int *) (p + 0x20)), arg1);
+  requestJumpCamCameraMode(*((int *) (p + 0x20)), arg1);
   if (gFrameCount != (*((int *) (p + 0xb8))))
   {
     *((R9_80267EF8 *) (p + 0x88)) = *((R9_80267EF8 *) (p + 0x58));
