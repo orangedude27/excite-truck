@@ -1772,7 +1772,7 @@ extern void stopMusic(void);
 }
 #pragma scheduling on
 /* Initializes the object: clears the flag byte at +0x1C, records the current time at +0x18, and triggers action 1 or 2 depending on isWidescreenMode(). */
-void fn_802490AC(void *obj) {
+void startScreenWaitState(void *obj) {
     unsigned char *objBytes = (unsigned char *)obj;
 
     *(objBytes + 0x1C) = 0;
@@ -1785,7 +1785,7 @@ void fn_802490AC(void *obj) {
 }
 
 void fn_80249104(void *arg0) {
-    /* The wait state fn_802490AC sets up in this object. */
+    /* The wait state startScreenWaitState sets up in this object. */
     struct WaitTimer {
         char pad[0x18];
         s32 startTime;        /* +0x18 KERNEL_GetTimeMs() millisecond stamp */
@@ -1802,7 +1802,7 @@ void fn_80249104(void *arg0) {
  * 1500 ms after the start stamp taken at +0x18, ask the screen loop to exit with code -2.
  * Returns 1 so the caller keeps the wait running. */
 s32 fn_80249154(void *arg0) {
-    /* The wait state fn_802490AC sets up in this object. */
+    /* The wait state startScreenWaitState sets up in this object. */
     struct WaitTimer {
         char pad[0x18];
         s32 startTime;        /* +0x18 KERNEL_GetTimeMs() millisecond stamp */
