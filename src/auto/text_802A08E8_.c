@@ -82,7 +82,7 @@ void fn_802A0AF8(void) {
  * Counterpart of fn_802A09B0 and called from the game's subsystem teardown
  * list shutdownGameSubsystems: drops the module's event handler, releases its fence
  * texture and frees the record table the handler fills. */
-void fn_802A0AFC(void) {
+void shutdownChainLinkFence(void) {
     /* The module's globals: the 64 0x54-byte chain-link records fn_802A0944
      * stores from event type 6 (heap block named "chainlink"), and the
      * "fencepol.tex" texture handle fn_802A0B54 draws those records with. */
