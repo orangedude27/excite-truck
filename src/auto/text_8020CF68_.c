@@ -59,7 +59,7 @@ extern int KERNEL_GetTimeMs(void);
 extern void activateDashSoundSlot(void);
 extern void fn_8020CF6C(int);
 extern double fabs(double);
-extern char sVolumeDashMixerName[], lbl_8033C6BC[];
+extern char sVolumeDashMixerName[], sVolLyoutSaveName[];
 extern float lbl_80563318;
 extern void setMusicMixerVolume(float);
 extern void fn_8000C6E4(void);
@@ -207,7 +207,7 @@ void initVolumeOptionsMenu(void) {
     setSoundGroupVolume(sVolMenuHandle, VOLUME_FULL);
     sVolMenuCallback = 0;
     sVolMenuDrawCallback = 0;
-    sVolMenuLayout = (int)createSaveObject(lbl_8033C6BC);
+    sVolMenuLayout = (int)createSaveObject(sVolLyoutSaveName);
 
     #undef VOLUME_FULL
 }
