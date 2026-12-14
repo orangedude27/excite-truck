@@ -1308,7 +1308,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
    0x18, the short at 0x1C, the flag byte at 0x1E and the value at 0x20. loadPathGroups
    starts a new path group by copying the previous group's nodes and then scaling the
    copies with fn_8013E19C. */
-extern "C" void copyPathNode(void *destPtr, void *srcPtr) {
+/* Copies one path node over another: edge points, field_18, the short, the flag byte and the value. */ extern "C" void copyPathNode(void *destPtr, void *srcPtr) {
     /* A path node as fn_8013E054 builds it: the two 3D points of the road's edges at
        this node (their y is the constant at kZeroScalar), a short written through
        invalidateIndex, a flag byte read off the node's source element and, when that flag
