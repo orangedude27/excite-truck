@@ -448,7 +448,7 @@ void fn_801F24D4(void *unused, void *head) {
 }
 
 /* Tear down a tree node: release its left/right subtrees and the node's own model. */
-void fn_801F2514(void *arg0, void *arg1) {
+void drawModelInstanceTree(void *arg0, void *arg1) {
     int stack[12];
     buildCameraBasis(&stack[0]);
     fn_802C7730(&stack[0]);
