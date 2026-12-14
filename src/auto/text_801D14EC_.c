@@ -430,21 +430,11 @@ void fn_801D1C00(void *unused, int carIndex) {
     ((void (*)(int))fn_801D153C)(gCarStateRecords + carIndex * 0x9C);
 }
 
-/* Allocates and initializes an array of 0x9C-byte car elements using global count (activeCarCount),
- * storing the initialized array pointer in gCarStateRecords. Allocation tag string: "carelem". */
+/* Allocates activeCarCount 0x9C-byte "carelem" records (tag lbl_8055ABD8),
+ * initializes them, and stores the array pointer in gCarStateRecords. */
 void allocateCarElemArray(void) {
-#define gCarElemCount activeCarCount
-#define gCarElemArray gCarStateRecords
-#define sCarelemTag lbl_8055ABD8
-#define AllocTagged operatorNewArray
-#define InitObjectArray constructNewArray
-    int count = gCarElemCount;
-    int result = AllocTagged(count * 0x9c + 0x10, &sCarelemTag);
-    gCarElemArray = ((int (*)(int, int, int, int, int))InitObjectArray)(result, 0, 0, 0x9c, count);
-#undef gCarElemCount
-#undef gCarElemArray
-#undef sCarelemTag
-#undef AllocTagged
-#undef InitObjectArray
+    int count = activeCarCount;
+    int buffer = operatorNewArray(count * 0x9C + 0x10, &lbl_8055ABD8);
+    gCarStateRecords = ((int (*)(int, int, int, int, int))constructNewArray)(buffer, 0, 0, 0x9C, count);
 }
 
