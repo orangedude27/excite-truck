@@ -18,7 +18,7 @@ extern void* gEffectManager;
 extern float f32Two;
 extern float lbl_80562C1C;
 extern float lbl_80562C3C;
-extern float lbl_80562C40;
+extern float sSlipTimerInactive;
 extern float f32Twenty;
 extern float f32SeedLimit;
 extern int gCarCount;
@@ -573,7 +573,7 @@ void fn_801E02B0(void *manager) {
     float longAgo;
     struct SlipRecord *record;
     int i;
-    longAgo = lbl_80562C40;
+    longAgo = sSlipTimerInactive;
     zero = lbl_80562C1C;
     record = (struct SlipRecord *)((char *)manager + 4);
     i = 0;
