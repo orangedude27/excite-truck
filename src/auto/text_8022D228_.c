@@ -125,7 +125,7 @@ char *stringListGetEntry(StringList *list, int index, int *tagOut) {
     return 0;
 }
 
-extern void uiTableClear(void *);
+extern void uiTableClear();
 #pragma scheduling invalid_target
 /* Build a "UITB" text table in the caller's record: `rows` rows of `columns` strings,
  * every cell one tag byte followed by its text, all packed into a single buffer of
