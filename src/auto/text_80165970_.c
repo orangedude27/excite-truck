@@ -1321,7 +1321,7 @@ unsigned char fn_801675E4(int index) {
     return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5F));
 }
 
-unsigned char fn_80167634(int index) {
+unsigned char getAutomationEntryByte60(int index) {
     /* Returns the byte at offset 0x60 of the indexed 0x88-byte entry, or 0 if unavailable. */
     void *base;
     if (!((int (*)(void))isSystemReady)())
