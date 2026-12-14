@@ -16,7 +16,7 @@ extern void drawArtPanel(int, int);
 extern void fn_80128668(void*);
 extern void* gEffectManager;
 extern float f32Two;
-extern float lbl_80562C1C;
+extern float sSlipZero;
 extern float lbl_80562C3C;
 extern float sSlipTimerInactive;
 extern float f32Twenty;
@@ -229,11 +229,11 @@ extern "C" int fn_801DF93C(int arg0)
   }
   entry = mgr + (subject * 0x1C);
   (*((Pane **) (mgr + 0xE4)))->update();
-  opacity = fn_8014C8F8(*((float *) (entry + 4)), lbl_80562C1C, lbl_80562C20);
+  opacity = fn_8014C8F8(*((float *) (entry + 4)), sSlipZero, lbl_80562C20);
   f27 = lbl_8055AE40 / getGlobalTimeScale();
   f30 = f27 / lbl_80562C24;
   now = getGameTimeSeconds();
-  f31 = fn_801429D0(lbl_80562C1C, f27 - (now - (*((float *) (entry + 8)))));
+  f31 = fn_801429D0(sSlipZero, f27 - (now - (*((float *) (entry + 8)))));
   if ((f31 > (f27 - f30)) || ((*((unsigned char *) (entry + 0xC))) == 0))
   {
     c1 = fn_80144C68(0xFF, 0x1E, 0x64, 0xF0);
@@ -247,8 +247,8 @@ extern "C" int fn_801DF93C(int arg0)
     {
       w = *((float *) (((char *) obj1) + 0x10));
       ratio = w / (w + (*((float *) (((char *) obj2) + 0x10))));
-      r1 = fn_8014C8B4(lbl_80562C1C, ratio, lbl_80562C1C, lbl_80562C20, opacity);
-      r2 = fn_8014C8B4(ratio, lbl_80562C20, lbl_80562C1C, lbl_80562C20, opacity);
+      r1 = fn_8014C8B4(sSlipZero, ratio, sSlipZero, lbl_80562C20, opacity);
+      r2 = fn_8014C8B4(ratio, lbl_80562C20, sSlipZero, lbl_80562C20, opacity);
       copyDrawRectDescriptor(&m, obj1);
       m.w *= r1;
       m.h *= r1;
@@ -268,11 +268,11 @@ extern "C" int fn_801DF93C(int arg0)
       rem = fn_801DFE94((lbl_80562C2C * getGameTimeSeconds()) * getGlobalTimeScale(), lbl_80562C20);
       if (rem < lbl_80562C30)
       {
-        v = fn_8014C8B4(lbl_80562C1C, lbl_80562C30, lbl_80562C1C, lbl_80562C20, rem);
+        v = fn_8014C8B4(sSlipZero, lbl_80562C30, sSlipZero, lbl_80562C20, rem);
       }
       else
       {
-        v = fn_8014C8B4(lbl_80562C30, lbl_80562C20, lbl_80562C20, lbl_80562C1C, rem);
+        v = fn_8014C8B4(lbl_80562C30, lbl_80562C20, lbl_80562C20, sSlipZero, rem);
       }
       c3 = fn_80144C68((unsigned char) ((int) (lbl_80562C28 * v)), 0xFF, 0xFF, 0xFF);
       drawArtPanelThroughObject(*((void **) (mgr + 0xE4)), (int) (base + 0xF0), c3, *((int *) (mgr + 0xEC)));
@@ -301,7 +301,7 @@ extern "C" int fn_801DF93C(int arg0)
   if ((isNearlyZero(f31) == 0) && ((*((unsigned char *) (entry + 0xC))) != 0))
   {
     t = lbl_8055AE40 / getGlobalTimeScale();
-    interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), lbl_80562C1C, lbl_80562C20, f31);
+    interp = fn_8014C8B4(t - f30, t - (t * lbl_80562C30), sSlipZero, lbl_80562C20, f31);
     ease = smoothStepSigned(interp);
     obj5 = (*((Pane **) (mgr + 0xE4)))->find(base + 0xE4);
     obj6 = (*((Pane **) (mgr + 0xE4)))->find(base + 0x148);
@@ -410,7 +410,7 @@ void resetSlipRecord(int carIndex) {
     #undef SLIP_SEED_LIMIT
 }
 
-extern float lbl_8055AE40, lbl_80562C18, lbl_80562C4C, lbl_80562C1C;
+extern float lbl_8055AE40, lbl_80562C18, lbl_80562C4C, sSlipZero;
 extern double __fabs(double);
 __declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_80562C30, lbl_80562C20, lbl_80562C28;
@@ -437,7 +437,7 @@ extern "C" void drawWhiteoutFlash(void) {
      *   WO_FADE_SCALE = 0.5, WO_TIME_OFFSET = 0.1, WO_REF_WIDTH = 640. */
     #define WO_DURATION      lbl_8055AE40
     #define WO_DURATION_DIV  lbl_80562C18
-    #define WO_MIN_ALPHA     lbl_80562C1C
+    #define WO_MIN_ALPHA     sSlipZero
     #define WO_MAX_ALPHA     lbl_80562C20
     #define WO_ALPHA_SCALE   lbl_80562C28
     #define WO_FADE_SCALE    lbl_80562C30
@@ -574,7 +574,7 @@ void fn_801E02B0(void *manager) {
     struct SlipRecord *record;
     int i;
     longAgo = sSlipTimerInactive;
-    zero = lbl_80562C1C;
+    zero = sSlipZero;
     record = (struct SlipRecord *)((char *)manager + 4);
     i = 0;
     while (i < gCarCount) {
@@ -648,7 +648,7 @@ extern float lbl_80562C58, lbl_80562C5C, lbl_80562C60, lbl_80562C64, lbl_80562C6
           timerValue, timeDiv;
     if ((((int *)__AXFXGetLfoSinTable_801769CC())[1] & 0x4000) != 0) return;   /* session flags */
     vehicles = gCarTable;
-    zero = lbl_80562C1C; chargeStep = lbl_80562C4C; chargeMax = lbl_80562C68;
+    zero = sSlipZero; chargeStep = lbl_80562C4C; chargeMax = lbl_80562C68;
     entry = (struct SlipRecord *)((char *)manager + 4);
     chargeDecay = lbl_80562C6C; chargeMin = lbl_80562C3C;
     i = 0;
