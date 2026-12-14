@@ -11,7 +11,7 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void fn_8025FE3C(void) {
+void ctorInitDbgTimesScreenState(void) {
     /* Initialize a small global state block and its associated flag word. */
 #define stateBlock sDbgTimesEndMenuItem
 #define stateWord  lbl_8055F3D0
