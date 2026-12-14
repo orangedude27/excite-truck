@@ -10,7 +10,7 @@ extern int freeNewArrayBlock(int);
 extern long EventUnInstallHandler(long (*)(void *));
 extern void releaseTextureRef(int);
 extern void fn_80128668(void*);
-void *fn_802A08E8(void *object, s32 shouldDelete) {
+void *resetAndFreeGlobalObject(void *object, s32 shouldDelete) {
     /* Clear three word fields and optionally free the object (destructor helper). */
     if (object != 0) {
         if (object != 0) {
