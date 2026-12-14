@@ -616,8 +616,8 @@ s32 fn_80246AE8(void) {
     void *textPtr;
 
     lbl_8055F25C = KERNEL_GetTimeMs();
-    frame.text.vtable = (s32)lbl_80343780;
     frame.text.unk14 = 0;
+    frame.text.vtable = (s32)lbl_80343780;
     textPtr = &frame.text;
     frame.text.artSet = ArtSetGet(lbl_80343970);
     lbl_80498908[0] = 0;
@@ -1400,7 +1400,7 @@ extern void fn_8020A600(void);
 #pragma opt_propagation off
 #pragma cplusplus on
 extern "C" char lbl_803432B4[];
-extern "C" void showKioskText(s32 arg0) {
+/* Ensure music is on, then show the kiosk text screen: a one-shot 30 s text element plus the footer entry, run through the kiosk.lyt descriptor flow. */ extern "C" void showKioskText(s32 unused) {
     struct TextObj {
         void *vt;
         s32 pad[4];
@@ -1426,24 +1426,24 @@ extern "C" void showKioskText(s32 arg0) {
         s32 a;
         s32 b;
     };
-    struct TextObj text;
-    void *tp;
+    struct TextObj textElement;
+    void *textPtr;
     if (fn_8020A640() == 0) {
         fn_8020A600();
     }
-    text.f14 = 0;
-    text.vt = textElementVtable;
-    tp = &text;
-    text.durationMs = 30000;
-    text.showOnce = 1;
-    text.f28 = 0;
-    text.startTime = KERNEL_GetTimeMs();
-    text.f18 = 1;
+    textElement.f14 = 0;
+    textElement.vt = textElementVtable;
+    textPtr = &textElement;
+    textElement.durationMs = 30000;
+    textElement.showOnce = 1;
+    textElement.f28 = 0;
+    textElement.startTime = KERNEL_GetTimeMs();
+    textElement.f18 = 1;
 
     struct MenuEntry items[2];
     items[0].type = 5;
     items[0].label = 0;
-    items[0].value = tp;
+    items[0].value = textPtr;
     items[0].flags = 0;
     items[0].id = 0;
     items[1] = *(struct MenuEntry *)gMenuFooter;
