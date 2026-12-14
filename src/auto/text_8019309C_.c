@@ -2258,7 +2258,7 @@ void fn_801961F8(void) {
 }
 
 /* Per-frame orbit (race-director) scaling for one AI driver, run first in the
- * driver's state-0 tick (fn_80198530, from fn_801967A4 case 0).
+ * driver's state-0 tick (fn_80198530, from dispatchAIDriverState case 0).
  *
  * The car's current orbit speed factor -- the rubber-band multiplier the orbit
  * automation keeps per car (computeVehicleFactor; 1.0 while the automation is off, and
@@ -2527,7 +2527,7 @@ typedef union GroundPoint {
 #define PITCH_CUTOFF lbl_805621EC /* 0.7f: nose-up wanted when off the ground */
 #define PITCH_CUTOFF_SWEEP lbl_80562248 /* -1.1f: how far that cut-off falls */
 /* On each grounded tick, drop the truck onto the terrain and set its pitch and roll from the surface normal (near the ground) or from a falling nose-up target (higher up). */ void updateGroundedBodyTilt(void *controller) {
-    /* Body tilt tick for a truck controller in its grounded state (fn_801967A4
+    /* Body tilt tick for a truck controller in its grounded state (dispatchAIDriverState
      * case 0).  The truck's position is dropped onto the terrain, which hands
      * back the ground point and the surface normal there (normal keeps the
      * world up it is seeded with if the query finds nothing).  Close enough to
@@ -2607,7 +2607,7 @@ typedef union GroundPoint {
 
 extern void fn_80196AA0(void *);
 extern void fn_80198530(AIDriver *);
-void fn_801967A4(void *controller) {
+void dispatchAIDriverState(void *controller) {
     /* Dispatch the controller's per-tick update based on its current state. */
     int state = *(int *)((char *)controller + 0x210);
     switch (state) {
@@ -2677,7 +2677,7 @@ extern "C" void fn_8019684C(void) {
     for (i = 0; i < active.count; i++) updateActiveAIDriver(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_80196418(active.entry[i]);
-    for (i = 0; i < active.count; i++) fn_801967A4(active.entry[i]);
+    for (i = 0; i < active.count; i++) dispatchAIDriverState(active.entry[i]);
     for (i = 0; i < active.count; i++) fn_801967FC(active.entry[i]);
     iter = (Controller **)lbl_804349E0;
     controllers = (Controllers *)iter;
