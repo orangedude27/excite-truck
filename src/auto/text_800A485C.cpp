@@ -6699,7 +6699,7 @@ s32 nw4hbm::db::Console_GetTotalLines(nw4hbm::db::detail::ConsoleHead *console) 
 
 #pragma pop
 
-extern "C" void fn_800D2480(void);
+extern "C" void hideDebugConsole(void);
 
 
 /* Prints the debug console's stored lines from its scroll position on: through the
@@ -6776,7 +6776,7 @@ extern OSAlarm lbl_80407790;
 extern const char lbl_8031E9D0[];
 extern "C" const char lbl_805597DC[2];
 extern u32 lbl_8055DDB8;
-extern "C" void fn_800D2480(void);
+extern "C" void hideDebugConsole(void);
 namespace nw4hbm {
 namespace db {
 void Warning(const char* file, int line, const char* msg, ...);
@@ -6830,7 +6830,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
     if (lbl_8055DDB8 != 0) {
         OSAlarm* alarm = &lbl_80407790;
         OSCancelAlarm(alarm);
-        OSSetAlarm(alarm, (u64)lbl_8055DDB8, (OSAlarmHandler)fn_800D2480);
+        OSSetAlarm(alarm, (u64)lbl_8055DDB8, (OSAlarmHandler)hideDebugConsole);
     }
 }
 
