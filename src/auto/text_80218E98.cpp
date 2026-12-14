@@ -1608,8 +1608,8 @@ extern "C" void fn_8021A6A8(void *arg0) {
 }
 
 /* Initialize this object's display/state fields and create its drawable handle. */
-extern "C" void createOverlayQuadDisplay(void *object) {
-    u8 *p = (u8 *)object;
+/* Initialize the label widget's display state (both enable bytes, 30.0 height, value 1) and create its cached overlay-quad display from the label key at +0x248. */ extern "C" void createOverlayQuadDisplay(void *widget) {
+    u8 *p = (u8 *)widget;
     *(u8 *)(p + 0x250) = 1;
     *(u8 *)(p + 0x251) = 1;
     *(f32 *)(p + 0x24C) = 30.0f;
