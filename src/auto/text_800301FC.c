@@ -423,7 +423,7 @@ void TRKReleaseBuffer(void *buffer) {
     }
 }
 
-extern void __AXSetPBDefault(void *);
+extern void fn_80033148(void *);
 #pragma push
 #pragma scheduling on
 /* Really AX's AXFreeVoice (AXAlloc.c): takes a voice off its priority stack,
