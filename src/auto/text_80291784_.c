@@ -206,7 +206,7 @@ finish:
 }
 #pragma pop
 /* Releases the texture and effect object held by the global sun/flare settings and clears their slots. */
-void fn_80291AC8(void) {
+void releaseSunFlareEffect(void) {
     int *settings = (int *)&gSunFlareEffect;
     releaseTextureRef(settings[3]);
     {
@@ -478,7 +478,7 @@ extern "C" void initLensFlareSystem(void) {
 #pragma cplusplus reset
 void releaseLensFlareSystem(void) {
     /* If the lens-flare system is active, release its global effects and every effect held in the flare table. */
-    #define ReleaseGlobal  fn_80291AC8
+    #define ReleaseGlobal  releaseSunFlareEffect
     #define ReleaseTable   releaseFlareTable
     if (gLensFlareActive != 0) {
         ReleaseGlobal();
