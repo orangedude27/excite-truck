@@ -586,16 +586,33 @@ s32 fn_8023DFB0(void) {
     return 0;
 }
 
-/* Advance the current table row selection to the next row, wrapping at the row count. */
+/* Input command 0x128 of the control-configuration screen: unhighlight the row of the
+   control list the cursor is on, move the cursor to the next control (wrapping from the
+   last row back to the first) and highlight that row. */
 int selectNextControl(void) {
-    int nextRow;
-    int incrementedRow;
+    /* The control list (a UITable, one row per configurable control) and the row the
+       cursor is on; fn_8023D4B8 builds both, refreshControlBindings fills the rows. */
+#define gControlTable lbl_8055F190
+#define gCursorRow lbl_8055F194
+#define UITable_ClearRow clearUITableRow  /* writes tag 0 into every cell of a row */
+    struct UITable {
+        char *text;   /* 0x00 every cell's string */
+        int columns;  /* 0x04 */
+        int rowsUsed; /* 0x08 rows written so far */
+    };
+    int rowsUsed;
+    int incremented;
+    int next;
 
-    clearUITableRow(lbl_8055F190, lbl_8055F194);
-    incrementedRow = lbl_8055F194 + 1;
-    nextRow = incrementedRow % *(int *)((char *)lbl_8055F190 + 8);
-    lbl_8055F194 = nextRow;
-    UITable_SelectRow(lbl_8055F190, nextRow, incrementedRow);
+    UITable_ClearRow(gControlTable, gCursorRow);
+    rowsUsed = ((struct UITable *)gControlTable)->rowsUsed;
+    incremented = gCursorRow + 1;
+    next = incremented % rowsUsed;
+    gCursorRow = next;
+    UITable_SelectRow(gControlTable, next, incremented);
+#undef gControlTable
+#undef gCursorRow
+#undef UITable_ClearRow
     return 0;
 }
 
