@@ -90,34 +90,16 @@ extern s32 getPlayerEntryCount(void);
 }
 
 #pragma scheduling invalid_target
-void applyGameLoopMenuState(s32 paramA, s32 paramB, s32 paramC) {
-    /* InitAudioState: store initial audio params, set active flags, and cache free audio slot. */
-#define sAudioParamA menuConfirmCallback
-#define sAudioActiveFlag audioActiveFlag
-#define sAudioFlagB audioFlagB
-#define sAudioFlagC lbl_8055D406
-#define sAudioFlagD audioFlagD
-#define sAudioParamB menuFrameCallback
-#define sAudioParamC menuSelectedIndex
-#define sAudioSlot menuAudioSlot
-#define FindFreeAudioSlot findOpenPlayerIndex
-    sAudioParamA = paramA;
-    sAudioActiveFlag = 1;
-    sAudioFlagB = 0;
-    sAudioFlagC = 0;
-    sAudioFlagD = 0;
-    sAudioParamB = paramB;
-    sAudioParamC = paramC;
-    sAudioSlot = FindFreeAudioSlot();
-#undef sAudioParamA
-#undef sAudioActiveFlag
-#undef sAudioFlagB
-#undef sAudioFlagC
-#undef sAudioFlagD
-#undef sAudioParamB
-#undef sAudioParamC
-#undef sAudioSlot
-#undef FindFreeAudioSlot
+/* Install the game-loop menu state: confirm/frame callbacks and selection into the menu state globals, mark the state active, clear its aux flags, and cache the first open player slot (findOpenPlayerIndex). Called by handleVolumeMenuEvent when audio hooks are enabled. */
+void applyGameLoopMenuState(s32 confirmCallback, s32 frameHandler, s32 selection) {
+    menuConfirmCallback = confirmCallback;
+    audioActiveFlag = 1;
+    audioFlagB = 0;
+    lbl_8055D406 = 0;
+    audioFlagD = 0;
+    menuFrameCallback = frameHandler;
+    menuSelectedIndex = selection;
+    menuAudioSlot = findOpenPlayerIndex();
 }
 void applyGameLoopMenuState(s32, s32, s32);
 #define sAudioFlagD audioFlagD
