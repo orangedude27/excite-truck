@@ -1091,7 +1091,7 @@ s32 fn_802B6E00(s32 x, s32 y) {
     return outOfBounds;
 }
 
-s32 fn_802B6E30(void) {
+s32 getDebugViewScale(void) {
     /* Return a scale/step value based on gDebugViewMode (view mode): 2->2, 3->4,
        5->1, 4 or any other value -> 0. */
     switch (gDebugViewMode) {
@@ -1103,18 +1103,18 @@ s32 fn_802B6E30(void) {
     }
 }
 
-s32 fn_802B6E30(void);
+s32 getDebugViewScale(void);
 #pragma push
 #pragma scheduling on
 s16 fn_802B6E7C(s32 base, s32 index, u32 count) {
-    /* Compute a 16-bit position: offset `base` by (index - count/2) scaled by fn_802B6E30(). */
-    return (s16)(base + ((index - (count >> 1)) * (s16)fn_802B6E30()));
+    /* Compute a 16-bit position: offset `base` by (index - count/2) scaled by getDebugViewScale(). */
+    return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
 }
 
 s16 fn_802B6ED8(s32 base, s32 index, u32 count) {
     /* Compute a signed 16-bit offset position: center by half the count (>> 1),
-     * scale the index delta by fn_802B6E30(), and add to base. */
-    return (s16)(base + ((index - (count >> 1)) * (s16)fn_802B6E30()));
+     * scale the index delta by getDebugViewScale(), and add to base. */
+    return (s16)(base + ((index - (count >> 1)) * (s16)getDebugViewScale()));
 }
 
 extern void fn_80204048();
@@ -1151,7 +1151,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
       adjusted = lbl_80564C78 + x;
     }
     rounded = (s32) adjusted;
-    scale = fn_802B6E30() - 1;
+    scale = getDebugViewScale() - 1;
     xBase = ((s16) rounded) & (~scale);
     y = (*((f32 *) (((u8 *) arg0) + 8))) / lbl_80564C58;
     if (y < lbl_80564C74)
@@ -1163,7 +1163,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
       adjusted = lbl_80564C78 + y;
     }
     rounded = (s32) adjusted;
-    scale = fn_802B6E30() - 1;
+    scale = getDebugViewScale() - 1;
     height = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x24)));
     yBase = ((s16) rounded) & (~scale);
     width = lbl_8055CEA0 * (*((u32 *) (((u8 *) arg1) + 0x20)));
@@ -1283,7 +1283,7 @@ s32 drawTerrainMarker(s16 x, s16 y, s32 arg2, s32 arg3, f32 farg0) {
     *(u32 *)&points[2] = *(u32 *)&points[5];
     points[4] = height + farg0;
 
-    scaleValue = (s16)fn_802B6E30();
+    scaleValue = (s16)getDebugViewScale();
     scale = lbl_80564C88 * (f32)scaleValue;
 
     color = arg2;
