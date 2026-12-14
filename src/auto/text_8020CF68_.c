@@ -200,7 +200,7 @@ void fn_8020D0CC(int arg0) {
 /* Initialize the volume options menu: allocate the "volume-dash" mixer
  * volume handle, set it to full volume, clear menu callbacks, and load the
  * "vollyt.val" layout object. */
-void fn_8020D178(void) {
+void initVolumeOptionsMenu(void) {
     #define VOLUME_FULL lbl_8056331C
 
     sVolMenuHandle = (int)allocMixerVolumeHandle(lbl_8033C6B0);
@@ -231,7 +231,7 @@ void fn_8020D178(void) {
 }
 #pragma cplusplus off
 /* Open the volume panel of the options menu (the "volume-dash" one set up by
- * fn_8020D178; fn_8020D29C closes it again).
+ * initVolumeOptionsMenu; fn_8020D29C closes it again).
  *
  * The panel edits the two volumes itself, so it first copies the values the
  * mixer and the music system are using into its editing slots and into a
@@ -242,7 +242,7 @@ void fn_8020D178(void) {
  * starts.
  */
 /* Opens the options-menu volume panel: snapshots the current music/effects volumes into its editing and saved slots, mutes the game (volume-dash handle to minimum, sound manager paused, voices rebuilt), resets the selection to the first slider and starts the panel transition. */ void openVolumeOptionsPanel(void) {
-    /* this panel's state, laid out in .sbss (see fn_8020D178/destroyVolumeOptionsPanel) */
+    /* this panel's state, laid out in .sbss (see initVolumeOptionsMenu/destroyVolumeOptionsPanel) */
 #define volMusicSaved     lbl_8055EE84
 #define volEffectsSaved   lbl_8055EE88
 #define volMenuActive     lbl_8055EE94
@@ -708,7 +708,7 @@ extern void *sVolMenuDrawCallback;
 void AXFXSetHooks_8020DE10(void *callback, void *drawCallback) {
 #define s_volMenuCallback sVolMenuCallback
 #define s_volMenuDrawCallback sVolMenuDrawCallback
-    /* Install the volume-menu update and draw callbacks (state set up by fn_8020D178). */
+    /* Install the volume-menu update and draw callbacks (state set up by initVolumeOptionsMenu). */
     s_volMenuCallback = callback;
     s_volMenuDrawCallback = drawCallback;
 #undef s_volMenuCallback
