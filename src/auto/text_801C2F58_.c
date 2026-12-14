@@ -3322,7 +3322,7 @@ void menuActivate(f32 arg0)
 }
 
 /* Moves the current menu item selection by delta, wrapping within the active menu's item count. */
-void menuMove(s32 delta) {
+/* Step the debug-menu item selection by delta, wrapping within the active menu's item count (count at +8 of the 0x10-byte category entry). */ void menuMove(s32 delta) {
     s32 newSelection = gDebugMenuItem + delta;
     gDebugMenuItem = newSelection;
     if (newSelection < 0) {
