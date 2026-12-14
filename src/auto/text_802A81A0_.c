@@ -7,25 +7,17 @@ extern char sPoolDtorRecord;
 extern int sPoolFlags;
 extern char sPoolEntries[];
 extern void emptyPoolEntryCtor(void);
-#pragma scheduling invalid_target
-/* Initializes the pool state at sPoolDtorRecord/sPoolFlags and constructs 8 entries
- * of 0x1C bytes in sPoolEntries using emptyPoolEntryCtor as the constructor. */
+#pragma push
+#pragma scheduling 603
+/* Static initializer for the 8-entry object pool: registers the pool's destructor
+ * record, sets the pool flags to 0x7F000000 and constructs 8 entries of 0x1C bytes
+ * each with a no-op constructor. */
 void initPoolState(void) {
-#define poolState sPoolDtorRecord
-#define poolFlags sPoolFlags
-#define poolStorage sPoolEntries
-#define poolCtor emptyPoolEntryCtor
-
-    fn_8000D838(&poolState);
-    poolFlags = 0x7F000000;
-    fn_8002F53C(poolStorage, poolCtor, 0, 0x1C, 8);
-
-#undef poolState
-#undef poolFlags
-#undef poolStorage
-#undef poolCtor
+    fn_8000D838(&sPoolDtorRecord);
+    sPoolFlags = 0x7F000000;
+    fn_8002F53C(sPoolEntries, emptyPoolEntryCtor, 0, 0x1C, 8);
 }
-#pragma scheduling on
+#pragma pop
 
 #pragma force_active on
 __declspec(section ".ctors") void (* const _ctor_fn_802A81A0_0)(void) = initPoolState;
