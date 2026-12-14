@@ -184,7 +184,7 @@ extern s32 findTutorialContest(s32);
 
 extern void *sUiManager;
 extern int drawEntryText(void);
-extern float lbl_8056185C;
+extern float sFadeHalf;
 extern float sCurrentGameTime;
 extern float kTipsViewDelay;
 extern int fn_80161BB8(void);
@@ -2244,7 +2244,7 @@ done:
             *(s32 *)((u8 *)bodyTextElem + 0x14), (s32 *)&strFormatS /* "%s" */, bodyStr,
             textScale, screenX, screenY, fill);
     }
-    if (*(f32 *)((u8 *)hudBanner + 0x8C) > lbl_8056185C) { // faded in past 0.5
+    if (*(f32 *)((u8 *)hudBanner + 0x8C) > sFadeHalf) { // faded in past 0.5
         ((UiManager *)sUiManager)->getText(namePool + UI_CONTINUE);
         drawEntryText(); // draws it; takes the element above in r3
     }
@@ -2622,7 +2622,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         scale = *(f32 *)(textElem + 0x10);
         drawWordWrappedText(*(s32 *)(textElem + 0x18), *(s32 *)(textElem + 0x14), (s32 *)&strFormatS, msgId, scale, screenX, screenY, fill);
     }
-    if (*(f32 *)((u8 *)hud + 0x8C) > lbl_8056185C) {
+    if (*(f32 *)((u8 *)hud + 0x8C) > sFadeHalf) {
         ((UiManager *)sUiManager)->getText(uiNames + 0x110);
         drawEntryText();
     }
@@ -2839,9 +2839,9 @@ int releaseBeamObjectResources(void *beamObject) {
     releaseTextureRef(*((int *)((char *)beamObject + 0xD0)));
     MRModel_ReleaseModel(*((int *)((char *)beamObject + 0xA0)));
 }
-/* True while the fade/elapsed value at +0x8C is below the halfway point (lbl_8056185C = 0.5). */
+/* True while the fade/elapsed value at +0x8C is below the halfway point (sFadeHalf = 0.5). */
 int fn_80164468(void *object) {
-    return *((float *)((char *)object + 0x8C)) < lbl_8056185C;
+    return *((float *)((char *)object + 0x8C)) < sFadeHalf;
 }
 
 #pragma cplusplus on
@@ -2900,7 +2900,7 @@ extern s32 sNoAttrDefault;
 extern u8 gTutorialSkipSound;
 /* Handle special key/button inputs (0x58, 0x1B) when a timer/value at +0x8C is above threshold; sets flags and returns nonzero on handled input. */
 s32 handleTutorialLevelInput(void *arg0, s32 arg1) {
-    if (*(float *)((char *)arg0 + 0x8C) > lbl_8056185C) {
+    if (*(float *)((char *)arg0 + 0x8C) > sFadeHalf) {
         if (arg1 == 0x58) {
             if (*(u8 *)((char *)arg0 + 0x90) != 0)
                 gTutorialSkipSound = 1;
