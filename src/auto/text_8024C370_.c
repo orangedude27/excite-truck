@@ -646,22 +646,21 @@ void fn_8024CF54(void) {
 
 // Keep pickNewProfileSlot as a call; inlining it substitutes fn_8024CC54 and changes the target sequence.
 #pragma dont_inline on
+/* "New profile" action of the player-select menu (runAttractMenu, code -1): ask
+ * which slot to use (pickNewProfileSlot confirms first if the slot already holds a
+ * profile), make that slot the current identity, reset the save blocks registered
+ * for it, name it after the slot's default name and write the memory-card save. */
 void createNewProfile(void) {
-    /* "New profile" action of the player-select menu (runAttractMenu, code -1):
-     * ask which slot to use (pickNewProfileSlot confirms first if the slot already
-     * holds a profile), make that slot the current identity, reset the save
-     * blocks registered for it, name it after the slot's default name and
-     * write the memory-card save back. */
     int slot;
+
     if (pickNewProfileSlot(&slot) != 0) {
-        selectIdentSlot(slot);              /* make this identity the current one */
-        clearIdentSlots();                  /* clear its registered save blocks */
-        nameCurrentIdentSlot(getIdentName(slot)); /* mark it in use, named after the slot */
+        selectIdentSlot(slot);
+        clearIdentSlots();
+        nameCurrentIdentSlot(getIdentName(slot));
         if (fn_802E8D84() != 0)
-            saveGameNow();              /* build and write the memory-card image */
+            saveGameNow();
     }
 }
-#pragma dont_inline reset
 void fn_8024CFB4(void) {
     /* "Use existing profile": ask which slot to use, then make that slot the current identity. */
     int slot;
