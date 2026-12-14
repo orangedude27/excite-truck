@@ -1150,15 +1150,17 @@ unsigned char getSequenceTriggerResets(void *sequence) {
 }
 
 #pragma dont_inline on
-/* Return nonzero if the given object is in actionSequenceList and its field at +4 matches arg1. */
-int isActionSequenceInState(int arg0, int arg1) {
+/* Return nonzero if the registered action sequence `sequence` is in
+ * actionSequenceList and its state field (+0x4) equals `state`
+ * (see ACTION_SEQ_*); 0 when the sequence is not in the list. */
+int isActionSequenceInState(int sequence, int state) {
     void **entries;
     int count;
     entries = (void **)actionSequenceList[0];
     count = actionSequenceList[1];
     while (count > 0) {
-        if (entries[0] == (void *)arg0) {
-            return arg1 == *(int *)((char *)arg0 + 4);
+        if (entries[0] == (void *)sequence) {
+            return state == *(int *)((char *)sequence + 4);
         }
         entries++;
         count--;
