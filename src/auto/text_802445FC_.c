@@ -4,7 +4,7 @@
 extern int getEventContestEntry();
 extern float getMusicVolumeSetting(void);
 extern void runDescriptorUiFlow(int *, int, int, int, int, int, int, int);
-extern int lbl_802FA320[];
+
 extern char lbl_80342DC8[];
 extern int lbl_80498860[];
 #pragma scheduling 603
