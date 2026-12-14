@@ -6,7 +6,7 @@ extern int lbl_8055E8DC;
 struct Entry { int first; int second; int value; };
 extern struct Entry sEntryTable[];
 extern void fn_80128668(void *);
-void *fn_801D0B34(void *object, int shouldDelete) {
+void *deleteEntryObject(void *object, int shouldDelete) {
     /* Reset the object's three 32-bit fields to 0, then free it when
      * shouldDelete > 0 (deleting-destructor style helper). */
     if (object != 0) {

@@ -10,7 +10,7 @@ extern u8 lbl_804386A8[];
 #pragma pop
 extern u8 lbl_8055E8C8;
 extern void destroyRegisteredGlobal(void);
-extern void fn_801D0B34(void);
+extern void deleteEntryObject(void);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
@@ -27,7 +27,7 @@ void fn_801D0AA0(void) {
     o[2] = 0x10;
     o[0] = (u32)(o + 3);
     o[1] = 0;
-    __register_global_object(o, (void*)fn_801D0B34, base + 0x58);
+    __register_global_object(o, (void*)deleteEntryObject, base + 0x58);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
