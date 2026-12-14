@@ -203,7 +203,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
 #pragma scheduling on
 /* Allocate and initialize a 0x230-byte Ball body (vtable sBallBodyVtable),
  * returning it with the primary and secondary (+0x1EC) vtable pointers set. */
-void *createBallBody(void) {
+/* Factory: allocates a 0x230-byte Ball body, runs the base constructor, then installs sBallBodyVtable (and its +0x54 secondary vtable at +0x1EC); returns NULL if allocation failed. */ void *createBallBody(void) {
     extern void *operatorNew(int, void *);
     extern void fn_8017B0B0(void);
     extern int lbl_8055A310;
