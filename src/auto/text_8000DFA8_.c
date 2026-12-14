@@ -229,21 +229,18 @@ void fn_8000F2EC(void) {
     if (lbl_80351214 != 0) releaseArtSet(lbl_80351214);
 }
 
-/* Load the resources the two bottom-of-screen banners are drawn from, the same
- * ones releaseInterludeBannerResources releases again: the sprite sheet drawValueBanner and drawInterludeBanner
- * draw as their end caps, opened as a refcounted archive file handle
- * (ArtSetGet; getPictureWidth / getPictureHeight give one of its frames' size), and the
- * gText font taken twice, once per banner, so each holds a reference of its own
- * (releaseFontBlock drops one).  The names come from the string table at
- * lbl_802FC2A8 -- "interlude.art" and, for both font slots, the "uifnt.gtx" UI
- * font; the caller fn_8000F884 passes that one name twice. */
-void loadInterludeBannerResources(const char *artName, const char *fontName, s32 otherFontName) {
+/* Load the resources the two bottom-of-screen banners are drawn from: the
+ * "interlude.art" sprite sheet (drawValueBanner / drawInterludeBanner draw it),
+ * the value banner's font, and the interlude banner's font. The caller
+ * fn_8000F884 passes the same "uifnt.gtx" name twice (second arg as pointer,
+ * third as s32). */
+void loadInterludeBannerResources(const char *artName, const char *valueFontName, s32 interludeFontName) {
 #define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
 #define VALUE_FONT gValueBannerFont /* font of the value banner drawValueBanner */
 #define INTERLUDE_FONT gInterludeBannerFont /* font of the interlude banner drawInterludeBanner */
     INTERLUDE_ART = ArtSetGet(artName);
-    VALUE_FONT = loadFontTexture((s32)fontName);
-    INTERLUDE_FONT = loadFontTexture(otherFontName);
+    VALUE_FONT = loadFontTexture((s32)valueFontName);
+    INTERLUDE_FONT = loadFontTexture(interludeFontName);
 #undef INTERLUDE_ART
 #undef VALUE_FONT
 #undef INTERLUDE_FONT
