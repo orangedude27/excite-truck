@@ -843,18 +843,14 @@ done2:
 }
 
 __declspec(section ".sdata") extern char sConcatFormat[];
+/* If flag is zero, write the fixed prefix followed by str into buffer and return buffer; otherwise return 0. */
 extern "C" s32 sprintfPrefixedPath(s32 buffer, s32 str, s32 flag) {
-#define kStringPrefix sPathPrefix
-#define kConcatFormat sConcatFormat
-    /* If flag is zero, write the fixed prefix followed by str into buffer and return buffer; otherwise return 0. */
     s32 result = 0;
     if (flag == 0) {
-        sprintf((char *)buffer, kConcatFormat, kStringPrefix, str);
+        sprintf((char *)buffer, sConcatFormat, sPathPrefix, str);
         result = buffer;
     }
     return result;
-#undef kConcatFormat
-#undef kStringPrefix
 }
 
 #pragma pop
