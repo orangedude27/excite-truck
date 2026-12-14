@@ -122,7 +122,7 @@ extern void fn_8028F5A4(void);
 extern void fn_8028EE28(void *);
 extern void fn_8028ED80(void *);
 extern void fn_8028F2EC();
-extern int fn_8028F0C0(int *, int, int);
+extern int findNextSharedEmitterTexture(int *, int, int);
 extern void groupEmittersByTexture(int *, int, int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern int gCurrentEmitter;
@@ -754,7 +754,7 @@ test:
 /* The first texture the two emitter lists have in common: for every emitter of
  * `listA` whose texture is not `excludeTexId` (the one the previous list
  * already carried over), look for an emitter of `listB` drawn with the same
- * texture.  fn_8028F0C0 calls it on a list and the next non-empty one, and
+ * texture.  findNextSharedEmitterTexture calls it on a list and the next non-empty one, and
  * fn_8028F2EC uses the handle it returns to keep that texture together across
  * the two runs; EF_NO_TEXTURE means the lists share no texture. */
 /* First texture the two priority-group emitter lists have in common: for every emitter of listA whose texture is not excludeTexId (the one the previous group already carried over), look for an emitter of listB drawn with the same texture and return that handle; EF_NO_TEXTURE means they share none. */ int findSharedEmitterTexture(int *listA, int *listB, int excludeTexId) {
@@ -798,7 +798,7 @@ inner_check:
  * EF_NO_TEXTURE when no later group holds an emitter.  `lists` is the base of the
  * nine EfList groups (0x104 bytes each); nextList walks them for the count test
  * while the call recomputes each group's address from `lists`. */
-int fn_8028F0C0(int *lists, int index, int excludeTexId) {
+int findNextSharedEmitterTexture(int *lists, int index, int excludeTexId) {
     int next;
     int *nextList;
     next = index + 1;
@@ -949,7 +949,7 @@ void fn_8028F2EC(int *arg0)
   i = 0;
   do
   {
-    result = fn_8028F0C0(records[0], i, last);
+    result = findNextSharedEmitterTexture(records[0], i, last);
     groupEmittersByTexture(block, last, result);
     size = block[64];
     memcpy(((char *) arg0) + (index * 4), block, size * 4);
