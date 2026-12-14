@@ -29,7 +29,7 @@ void initMaterialEntryList(void) {
     gMaterialEntryList.items = (void **)((char *)&gMaterialEntryList + 12);
     gMaterialEntryList.capacity = 0x20;
     gMaterialEntryList.count = 0;
-    __register_global_object((void *)&gMaterialEntryList, (void *)resetAndFreeMaterialObject, (void *)&sMaterialEntryListDtorLink[0]);
+    __register_global_object(&gMaterialEntryList, resetAndFreeMaterialObject, &sMaterialEntryListDtorLink);
 }
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
