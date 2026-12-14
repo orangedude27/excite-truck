@@ -846,7 +846,7 @@ void fn_801AF6FC(void)
 
 #pragma scheduling on
 /* Return the result-table entry at the given index, or NULL if out of range or invalid. */
-void *getRaceResultByIndex(int index) {
+/* Return the race-result entry at `index`, or NULL when out of range or the entry is not active. */ void *getRaceResultByIndex(int index) {
     void *entry = 0;
 
     if (index < gRaceResultTable[1]) {
