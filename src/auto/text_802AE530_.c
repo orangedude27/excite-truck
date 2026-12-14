@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int gValueFileDtorNode;
 extern int valueFileObjectList[3];
-extern int lbl_804BD8C0[];
+extern int gValueFileModuleName[];
 extern void *destroyValueFileObjectList(void *, int);
 #pragma scheduling invalid_target
 /* Initialize and register this translation unit's global object-list record. */
@@ -14,7 +14,7 @@ void registerValueFileObjectList(void) {
     valueFileObjectList[0] = (int)((char *)valueFileObjectList + 12);
     valueFileObjectList[2] = 4;
     valueFileObjectList[1] = 0;
-    __register_global_object((void *)valueFileObjectList, (void *)destroyValueFileObjectList, (void *)&lbl_804BD8C0[0]);
+    __register_global_object((void *)valueFileObjectList, (void *)destroyValueFileObjectList, (void *)&gValueFileModuleName[0]);
 }
 #pragma scheduling on
 
