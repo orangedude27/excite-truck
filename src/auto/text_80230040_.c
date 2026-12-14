@@ -10,15 +10,15 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void initStaticStateBlock(void) {
-    s32 trackId;
-    s32 *state;
+/* Constructor: register the static-dtor record, reset the 5-int state block and set the flag word. */ void initStaticStateBlock(void) {
+    s32 paramValue;
+    s32 *parameterBase;
 
     fn_8000D838(&gStateDtorRecord);
-    state = gStateBlock + 1;
+    parameterBase = gStateBlock + 1;
     gStateBlock[0] = 0;
-    trackId = 0x7B;
-    gStateBlock[1] = trackId;
+    paramValue = 0x7B;
+    gStateBlock[1] = paramValue;
     gStateBlock[2] = 0;
     gStateBlock[3] = 0;
     gStateBlock[4] = 0;
