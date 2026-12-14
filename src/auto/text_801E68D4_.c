@@ -84,13 +84,13 @@ extern char lbl_80339A20[0x40];
 #pragma scheduling invalid_target
 void freeAnimBufferPool(void) {
     /* Free every buffer in the anim streaming-buffer pool. */
-    s32* var_r31 = sAnimBufferPool;
-    s32 var_r30 = 0;
+    s32 *slotPtr = sAnimBufferPool;
+    s32 index = 0;
     do {
-        destroyResourceStream(*var_r31);
-        var_r30 += 1;
-        var_r31 += 1;
-    } while (var_r30 < 8);
+        destroyResourceStream(*slotPtr);
+        index += 1;
+        slotPtr += 1;
+    } while (index < 8);
 }
 extern s32 *findMRBNGroup(void);
 extern s32 fn_801E5990(void *);
