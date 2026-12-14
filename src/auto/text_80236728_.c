@@ -74,14 +74,14 @@ typedef struct QueueNode_80236848 {
     struct QueueNode_80236848 *next;
 } QueueNode_80236848;
 extern void Abend_Panic(const char *);
-extern char lbl_80340910[];
+extern char uiAnimeStartedTwiceMsg[];
 #pragma push
 #pragma scheduling invalid_target
 void initUiAnime(void) {
 #define sUiAnimeHead uiAnimeQueueHead
 #define sUiAnimeTail uiAnimeQueueTail
 #define sUiAnimeStarted uiAnimeStarted
-#define sUiAnimeStartedTwiceMsg lbl_80340910
+#define sUiAnimeStartedTwiceMsg uiAnimeStartedTwiceMsg
 #define Panic_802E317C Abend_Panic
     /* Initialize the uiAnime system, panicking if it was already started. */
     if ((unsigned char)sUiAnimeStarted != 0) {
