@@ -1396,7 +1396,7 @@ void debugPrintPathSample(int label, void *follower, float param) {
 
 #pragma dont_inline on
 /* RealName: IsFloatStrictlyBetween_802726AC - 1 when value lies strictly between
-   the two bounds, whichever order they are given in. fn_802726EC adds the two
+   the two bounds, whichever order they are given in. isFloatInRangeInclusive adds the two
    endpoints; kept out of line so that caller shares this half. */
 s32 isFloatStrictlyBetween(f32 value, f32 boundA, f32 boundB) {
     /* Return 1 when value lies strictly between boundA and boundB, whichever order they are given. */
@@ -1413,7 +1413,7 @@ extern int isFloatStrictlyBetween(float, float, float);
    middle is isFloatStrictlyBetween. The curve intersection code calls it with
    0.0f..1.0f (lbl_80563F48..lbl_80563F50) so that only quadratic roots falling
    on the segment being tested are kept. */
-int fn_802726EC(float value, float boundA, float boundB) {
+int isFloatInRangeInclusive(float value, float boundA, float boundB) {
     int inRange = 0;
     if (value == boundA || value == boundB || isFloatStrictlyBetween(value, boundA, boundB) != 0) {
         inRange = 1;
@@ -1533,7 +1533,7 @@ __repair_addr = (char *)((char *)slot->def + 0xC);
         }
 
         for (i = 0; i < numRoots; i++) {
-            if (fn_802726EC(roots[i], lbl_80563F48, lbl_80563F50) != 0) {
+            if (isFloatInRangeInclusive(roots[i], lbl_80563F48, lbl_80563F50) != 0) {
                 float dist = cur->segOffset + cur->segLen * roots[i];
                 if (count < 4) {
                     slot->vals[count++] = dist;
