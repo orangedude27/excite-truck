@@ -1083,7 +1083,7 @@ extern void fn_801B06C8(void);
 extern void initDeitySlots(void);
 extern void fn_801B2320(void);
 extern void initCollisionSoundManager(void);
-extern void fn_801B5274(void);
+extern void resetReplayState(void);
 extern void fn_801B52CC(void);
 extern void registerReplayEventHandler(int, void *);
 extern void initPhobPools(void);
@@ -1168,7 +1168,7 @@ void fn_80178DD4(int arg0)
   var_r31 = 0;
   gRotationSweepIndex = var_r31;
   PumpSystemTasks();
-  fn_801B5274();
+  resetReplayState();
   initPhobPools();
   initCollisionSoundManager();
   fn_801A4E28();

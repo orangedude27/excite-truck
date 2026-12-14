@@ -78,7 +78,7 @@ extern char lbl_80335E48[];
 extern int gFrameCount;
 extern char *lbl_8055E6DC;
 /* Replay playback, the globals the per-frame driver updateReplayAudio works on: the
- * packet queue being played (created by fn_801B52CC, dropped by fn_801B5274),
+ * packet queue being played (created by fn_801B52CC, dropped by resetReplayState),
  * the rate index its command handlers are given (3 by default), the recorded
  * data of the replay frame whose commands were parsed last, and the tick the
  * audio is currently built for. */
@@ -577,7 +577,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
 
 char isReplayMode(void) {
     /* Returns the replay-state flag byte lbl_8055E6D0 (grouped with the replay
-     * packet queue globals and cleared by the replay reset fn_801B5274).
+     * packet queue globals and cleared by the replay reset resetReplayState).
      * Callers test it as a boolean mode flag to gate driving effects and to
      * bypass the track-order remap. */
     return lbl_8055E6D0;
@@ -588,7 +588,7 @@ extern int lbl_8055E6D4;
 #pragma push
 #pragma small_data off
 /* Reset replay state: clear the 16-entry command callback table (replayCommandBlock+0x208) and its two header words, drop the replay packet queue and mode flag, and restore the default replay rate. */
-void fn_801B5274(void) {
+void resetReplayState(void) {
     #pragma scheduling invalid_target
     int tableBytes = 0x40;
     memset((char *)&replayCommandBlock + 0x208, 0, tableBytes);
@@ -634,7 +634,7 @@ void fn_801B531C(void) {
 
 void fn_801B5354(void) {
     /* Mark the replay state-machine singleton as active: set the byte-0 step flag
-     * of gReplayQueue to 1 (the flag the replay reset fn_801B5274 clears). */
+     * of gReplayQueue to 1 (the flag the replay reset resetReplayState clears). */
     #define gReplayQueue  lbl_8055E6D8
     #define SetStepFlag   fn_801B49C8
     SetStepFlag(gReplayQueue);
