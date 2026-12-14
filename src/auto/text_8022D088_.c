@@ -15,7 +15,7 @@ extern s32 lbl_80490950[];
  * Initializes the global object at gCtorStateDtorRecord and sets up associated state:
  * clears/initializes lbl_80490950[0..4] to {0, 0x7B, 0, 0, 0} and sets
  * lbl_8055EFC8 to 0x7F000000. Registered as a static constructor. */
-void fn_8022D088(void) {
+void ctorInitGlobalState(void) {
 #define gStateArray lbl_80490950
 #define gStateValue lbl_8055EFC8
     s32 v;
@@ -36,4 +36,4 @@ void fn_8022D088(void) {
 #pragma opt_propagation reset
 #pragma scheduling on
 
-DECL_SECTION(".ctors") funcptr_t D_802ED3BC = fn_8022D088;
+DECL_SECTION(".ctors") funcptr_t D_802ED3BC = ctorInitGlobalState;
