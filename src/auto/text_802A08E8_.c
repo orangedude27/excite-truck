@@ -133,7 +133,7 @@ typedef struct {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma ppc_psq_save off
-void fn_802A0B54(void) {
+void drawChainLinkFence(void) {
     typedef struct {
         f32 x, y, z;
     } Vec3Tmp;

@@ -403,7 +403,7 @@ void fn_802879E4(s32 mode) {
     if (mode == 1) {
         if ((u8)gTwoPlayerMode != 0) drawSkidMarks();
     } else {
-        drawSkidMarks(); fn_802A0B54(); fn_801B8820(); fn_80161AEC(); fn_802A8DE8(); fn_802AB6D0();
+        drawSkidMarks(); drawChainLinkFence(); fn_801B8820(); fn_80161AEC(); fn_802A8DE8(); fn_802AB6D0();
     }
 }
 
