@@ -33,7 +33,7 @@ extern "C" void *fn_8000AC38(void);
 extern "C" void *getQuietValueFile(void);
 extern "C" s32 countAvailableRingSets(void);
 extern "C" void fn_8016C55C(void *, void *);
-extern "C" void *fn_8016C598(void *, int, int);
+extern "C" void *initRingSetEntryArray(void *, int, int);
 extern "C" s8 fn_8016C768(void *, void *, void *);
 extern "C" s32 nextObjectFileEntry(void *);
 extern "C" void *initObjectFileList(void *, s32, s32);
@@ -741,7 +741,7 @@ get:
     *(s32 *)((u8 *)arg0 + 0x38) = ((s32 (*)(void *))countAvailableRingSets)(arg0);
     obj = (void *)operatorNew(0x10, base + 0xE8);
     if (obj) {
-        obj = fn_8016C598(obj, *(s32 *)((u8 *)arg0 + 0x38), (int)(base + 0xE8));
+        obj = initRingSetEntryArray(obj, *(s32 *)((u8 *)arg0 + 0x38), (int)(base + 0xE8));
     }
     *(void **)((u8 *)arg0 + 0x1C) = obj;
     {
@@ -781,7 +781,7 @@ void fn_8016C55C(void *arg0, void * __restrict arg1) {
 /* Initializes a 16-byte-entry array container: allocates storage for entryCount
  * entries, sets the buffer/capacity pointers and count, clears the size, and
  * returns the container. */
-void *fn_8016C598(void *container, int entryCount, int allocTag) {
+void *initRingSetEntryArray(void *container, int entryCount, int allocTag) {
     int buffer = operatorNewArray(entryCount * 16, allocTag);
     ((int *)container)[0] = buffer;
     ((int *)container)[3] = buffer;
