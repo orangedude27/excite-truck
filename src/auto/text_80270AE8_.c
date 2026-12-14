@@ -131,7 +131,7 @@ void DBPrintf_80270B00(const char *format, ...) {
 }
 
 #pragma dont_inline on
-int fn_80270B50(void) {
+int getCurrentCameraType(void) {
     /* Return the mode/type (a CamType) at +4 of the current camera object from getSceneState. */
     return *(int *)((char *)getSceneState() + 4);
 }
@@ -629,14 +629,14 @@ void refreshCameraSlotTable(void) {
 #define savedField temp_r31
 #define obj temp_r30
 #define getCurrentObject getSessionOwner
-    /* Reinitialize the current object via fn_80270EC4/fn_80270B50, preserving its field at offset 0xC. */
+    /* Reinitialize the current object via fn_80270EC4/getCurrentCameraType, preserving its field at offset 0xC. */
     s32 savedField;
     void *obj;
     void *temp_r3;
     temp_r3 = getCurrentObject();
     savedField = *(s32 *)((u8 *)temp_r3 + 0xC);
     obj = temp_r3;
-    fn_80270EC4(obj, fn_80270B50());
+    fn_80270EC4(obj, getCurrentCameraType());
     *(s32 *)((u8 *)obj + 0xC) = savedField;
 #undef savedField
 #undef obj
@@ -802,7 +802,7 @@ extern "C" void fn_80271624(int mode, void *arg1)
 
   }
 
-  fn_80270B50();
+  getCurrentCameraType();
   if (lbl_8055F548 > 1)
   {
     changed = 0;
