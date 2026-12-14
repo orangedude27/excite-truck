@@ -719,18 +719,18 @@ void fn_80294ED4(void)
  * "left headlight", "right taillight", "acc light %d", ...), and fn_80294ED4
  * walks the queue to draw each one as a billboard in the lights.tex/glowz.tex
  * page.  The colour arrives packed as RGBA and is split into its bytes. */
-void addTruckLight(void *arg0, int light, const float *pos, unsigned int rgba, int lightType, float width, float height) {
+void addTruckLight(void *queue, int light, const float *pos, unsigned int rgba, int lightType, float width, float height) {
     /* One queued light: the light object, the point it hangs at on the truck,
        its height and width, its colour and type. */
     struct Light { void *object; float x, y, z; float height, width; unsigned char rgb[3]; int type; };
     /* A truck's lights and how many of the twelve slots are in use. */
     struct LightQueue { struct Light lights[12]; int count; };
-    struct LightQueue *queue = (struct LightQueue *)arg0;
+    struct LightQueue *q = (struct LightQueue *)queue;
     float z, y, x;
     unsigned char red = rgba >> 16;
     unsigned char green = rgba >> 8;
     struct Light *entry;
-    entry = &queue->lights[queue->count];
+    entry = &q->lights[q->count];
     entry->object = (void *)light;
     x = pos[0];
     y = pos[1];
@@ -744,7 +744,7 @@ void addTruckLight(void *arg0, int light, const float *pos, unsigned int rgba, i
     entry->rgb[1] = green;
     entry->rgb[2] = rgba;
     entry->type = lightType;
-    queue->count++;
+    q->count++;
 }
 #pragma push
 #pragma processor 750
