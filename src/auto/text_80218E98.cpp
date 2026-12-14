@@ -6827,7 +6827,7 @@ extern "C" void fn_802237D0(void *list) {
     *(u8 *)((u8 *)list + 0x41C) = 1;
 }
 
-extern "C" void fn_802237DC(void *list) {
+extern "C" void clearMenuSoundListInputFlag(void *list) {
     /* Clear the sound-list's input-disabled flag (MenuSoundList.disabled at 0x41C). */
     *(u8 *)((u8 *)list + 0x41C) = 0;
 }
@@ -6855,7 +6855,7 @@ extern "C" int lbl_8033E458[];
     return widget;
 }
 
-extern "C" void fn_802237DC(void *);
+extern "C" void clearMenuSoundListInputFlag(void *);
 extern "C" void resetMenuSoundListWidget(void *obj) {
     /* Invoke vtable action 2, clear pending flag, and reset linked object. */
     class CallIface { public:
@@ -6869,7 +6869,7 @@ extern "C" void resetMenuSoundListWidget(void *obj) {
         virtual void call(s32, s32);
     };
     ((CallIface *)obj)->call(2, 0);
-    fn_802237DC(obj);
+    clearMenuSoundListInputFlag(obj);
     clearMenuGroupSelection(*(s32 *)((u8 *)obj + 0x2C));
 }
 
@@ -6888,7 +6888,7 @@ struct MenuSoundList {
     u8 pad_0x2CC[0x378 - 0x2CC];
     s32 soundIds[1];             // 0x378 sound id of each row (fn_802237F0)
     u8 pad_0x37C[0x41C - 0x37C];
-    u8 disabled;                 // 0x41C cursor keys ignored while set (fn_802237D0/fn_802237DC)
+    u8 disabled;                 // 0x41C cursor keys ignored while set (fn_802237D0/clearMenuSoundListInputFlag)
     u8 pad_0x41D[0x420 - 0x41D];
     s32 *selected;               // 0x420 -> row the cursor is on
 };
@@ -6952,7 +6952,7 @@ fallback:
  * clear, then runs the base class's row drawer. */
 extern "C" void drawSoundListRows(MenuSoundList *list) {
 #define uiModeFlag  getUiModeFlag
-#define enableList  fn_802237DC
+#define enableList  clearMenuSoundListInputFlag
 #define disableList fn_802237D0
 #define drawRows    fn_80223280
 
