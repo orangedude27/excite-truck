@@ -36,11 +36,11 @@ extern int warnIfWirelessController(void);
 extern int menuListGetEdited(int);
 extern int gNameListMenu;
 #pragma scheduling invalid_target
-int checkNameListEdited(int *outStatus) {
+/* Reports the name-entry dialog's value as changed (-2) when its MenuList (gNameListMenu) was edited; returns 1 then, else 0. */ int checkNameListEdited(int *status) {
     /* If gNameListMenu indicates an unavailable/invalid state (menuListGetEdited),
        set *outStatus to -2 and return 1; otherwise return 0. */
     if (menuListGetEdited(gNameListMenu) != 0) {
-        *outStatus = -2;
+        *status = -2;
         return 1;
     }
     return 0;
