@@ -65,7 +65,7 @@ extern int lbl_8055F0B4;
 extern int lbl_8055F0B8;
 extern char *uiAnimeQueueHead;
 extern char *uiAnimeQueueTail;
-extern char lbl_8055F0C4;
+extern char uiAnimeStarted;
 extern char lbl_8055F0C5;
 extern char lbl_8055F0C6;
 extern char lbl_8055F0C7;
@@ -80,7 +80,7 @@ extern char lbl_80340910[];
 void initUiAnime(void) {
 #define sUiAnimeHead uiAnimeQueueHead
 #define sUiAnimeTail uiAnimeQueueTail
-#define sUiAnimeStarted lbl_8055F0C4
+#define sUiAnimeStarted uiAnimeStarted
 #define sUiAnimeStartedTwiceMsg lbl_80340910
 #define Panic_802E317C Abend_Panic
     /* Initialize the uiAnime system, panicking if it was already started. */
@@ -98,7 +98,7 @@ void initUiAnime(void) {
 }
 #pragma pop
 void fn_80236774(void) {
-#define sUiAnimeStarted lbl_8055F0C4
+#define sUiAnimeStarted uiAnimeStarted
     /* Mark the uiAnime system as stopped so it can be started again. */
     sUiAnimeStarted = 0;
 #undef sUiAnimeStarted
