@@ -68,7 +68,7 @@ extern "C" s32 createParticleEffect(void *, void *, s32, s32);
 
 extern "C" void createWaterTrailEffect(void* arg0, s32 arg1);
 
-extern "C" int lbl_80349B00[];
+extern "C" int s_sandTrailHandlerVtable[];
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -1433,19 +1433,19 @@ extern "C" void createTrailGrassEffect(void *effectGroup, s32 textureResource) {
 
 extern "C" { extern f32 lbl_80564730, lbl_80564734, lbl_80564738, lbl_8056479C, lbl_805647A0, lbl_805647B8, lbl_805647C4, lbl_805647F0; extern f32 lbl_80564820, lbl_80564824, lbl_80564828; extern int lbl_80349A74[]; void createSandTrailEffect(void*, s32); }
 extern "C" void* constructSandTrailHandler(void* object, DummyReceiver_802A3314* terrainObject) {
-    /* Initializes an object with vtable lbl_80349B00: queries the terrain object's
+    /* Initializes an object with vtable s_sandTrailHandlerVtable: queries the terrain object's
      * resource via s_textureKey, sets up its trail-sand effect, and returns the object. */
-    *(void**)object = lbl_80349B00;
+    *(void**)object = s_sandTrailHandlerVtable;
     s32 result = terrainObject->v3(&s_textureKey);
     createSandTrailEffect(object, result);
     return object;
 }
 
-extern "C" int lbl_80349B00[];
+extern "C" int s_sandTrailHandlerVtable[];
 extern "C" void* __dt__14CollisionSpaceFv_802A366C(void* object, s32 deleting) {
     /* CollisionSpace destructor: install vtable, release owned resource, and optionally delete the object. */
     if (object != 0) {
-        *(void**)object = &lbl_80349B00;
+        *(void**)object = &s_sandTrailHandlerVtable;
         destroyEffect(((void**)object)[1]);
         if (deleting > 0) {
             ((s32 (*)(void*))fn_80128668)(object);
