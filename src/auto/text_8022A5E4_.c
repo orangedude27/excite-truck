@@ -79,7 +79,7 @@ struct Record74 {
     unsigned int w64, w68, w6C, w70;
 };
 extern char *strstr(const char *, const char *);
-extern void fn_8022C9D0(void);
+extern void UIStyle_releaseAll(void);
 extern int fontGlyphHeight(int);
 extern void UIStyle_release(int);
 extern unsigned char lbl_80497D68[];
@@ -174,7 +174,7 @@ void fn_8022A5E4(void) {
 /* Shut down the style/config subsystem started by fn_8022A5E4: tail-call the sweep
    that destroys and clears every active 0x74-byte record in lbl_80490968. */
 void fn_8022A7D0(void) {
-    fn_8022C9D0();
+    UIStyle_releaseAll();
 }
 
 #pragma push
@@ -1329,7 +1329,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     }
 }
 #pragma cplusplus reset
-void fn_8022C9D0(void) {
+void UIStyle_releaseAll(void) {
     /* Iterate all 0x100 style entries in lbl_80490968 (0x74 bytes each) and destroy/reset
      * any active one (byte 0 set) via UIStyle_release. */
     unsigned char *p = (unsigned char *)lbl_80490968;
