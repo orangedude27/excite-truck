@@ -503,7 +503,7 @@ extern s32 createSaveObject(char *);
 extern s32 setCameraValidityCallback(void *, void *);
 extern void deleteThreads__6SystemFv(void *);
 extern s32 MRModel_ReleaseModel(void);
-extern char lbl_804BFA70[];
+extern char gDebugRecordList[];
 #pragma push
 #pragma processor 750
 #pragma scheduling 750
@@ -838,7 +838,7 @@ extern "C" void fn_802B6804(void) {
     offset = 0;
     goto loop_test;
 loop_body:
-    item = (Item *)((u8 *)*(u32 *)&lbl_804BFA70 + offset);
+    item = (Item *)((u8 *)*(u32 *)&gDebugRecordList + offset);
     best = *item->currentPtr;
     if ((u32)item->current < (u32)best)
         item->current = best;
@@ -885,7 +885,7 @@ loop_body:
     offset += 0x28;
     i++;
 loop_test:
-    if (((s32 *)&lbl_804BFA70)[1] > i)
+    if (((s32 *)&gDebugRecordList)[1] > i)
         goto loop_body;
 }
 #pragma use_lmw_stmw reset
@@ -2191,7 +2191,7 @@ void fn_802B8744(void)
  * before fn_802B8744() (gPrevCameraValidityCallback holds the one setCameraValidityCallback() returned for
  * us), destroys the UI handler object and its thread (gDebugHandler), releases
  * the model we still hold a handle to (gDebugModelHandle, -1 when none) and empties
- * the named-record list at lbl_804BFA70 by zeroing its entry count at +4. */
+ * the named-record list at gDebugRecordList by zeroing its entry count at +4. */
 void destroyDebugResources(void) {
     ((s32 (*)(void *))setCameraValidityCallback)((void *)gPrevCameraValidityCallback);
     deleteThreads__6SystemFv((void *)&gDebugHandler);
@@ -2199,7 +2199,7 @@ void destroyDebugResources(void) {
         ((void (*)(s32))MRModel_ReleaseModel)(gDebugModelHandle);
         gDebugModelHandle = -1;
     }
-    *(s32 *)((u8 *)&lbl_804BFA70 + 4) = 0;
+    *(s32 *)((u8 *)&gDebugRecordList + 4) = 0;
 }
 #pragma push
 #pragma dont_inline on
@@ -2395,13 +2395,13 @@ void fn_802B8AE0(const char *arg0, s32 arg1)
   src = (volatile u8 *) local.name;
 
   b0 = src[0];
-  base = *(char * volatile *) (&lbl_804BFA70);
-  count = *(volatile s32 *) (((u8 *) (&lbl_804BFA70)) + 4);
+  base = *(char * volatile *) (&gDebugRecordList);
+  count = *(volatile s32 *) (((u8 *) (&gDebugRecordList)) + 4);
   b1 = src[1];
   b2 = src[2];
   b3 = src[3];
   b4 = src[4];
-  *(volatile s32 *) (((u8 *) (&lbl_804BFA70)) + 4) = count + 1;
+  *(volatile s32 *) (((u8 *) (&gDebugRecordList)) + 4) = count + 1;
   b5 = src[5];
   dst = (char *)((count * 0x28) + (s32)base);
   dst[0] = b0;
