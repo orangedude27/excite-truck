@@ -12647,7 +12647,7 @@ extern "C" void dispatchSecondStatusCallback(u32 status) {
 }
 
 #pragma dont_inline on
-extern "C" s32 fn_800B7E5C(s8 slot) {
+extern "C" s32 checkCardUnmountFail(s8 slot) {
     /* Normalize the slot status to -1, 0, or 1. */
     s32 temp_r3 = fn_800B76E8(slot);
     s32 result;
