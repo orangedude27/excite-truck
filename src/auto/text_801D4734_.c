@@ -3442,7 +3442,7 @@ void fn_801D832C(void *self) {
 
 #pragma cplusplus on
 /* Resets to state 1 and, if a target object at +0x2C is present, invokes its virtual method v5. */
-extern "C" void fn_801D8344(void *self) {
+extern "C" void resetPhysPathAse(void *self) {
     struct Dummy {
         virtual void v0();
         virtual void v1();
