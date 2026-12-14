@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055F348;
+extern void *sRecordTableDtorRecord;
 extern s32 lbl_8055F350;
 extern s32 sRecordTableEndEntry[];
 void fn_8000D838(void *);
@@ -17,7 +17,7 @@ void fn_80257BC0(void) {
 #define stateWord  lbl_8055F350
     s32 v;
     s32 *p;
-    fn_8000D838(&lbl_8055F348);
+    fn_8000D838(&sRecordTableDtorRecord);
     p = stateBlock + 1;
     stateBlock[0] = 0;
     v = 0x7B;
