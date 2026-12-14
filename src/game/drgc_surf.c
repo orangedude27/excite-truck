@@ -1086,7 +1086,7 @@ void fn_802D5F88(s32 arg0) {
 #pragma pop
 extern void drSetPassAlphaZState(int);
 /* Draw a CPU-lit surface: set transparent draw state, rebuild its vertex format, switch to opaque state, then submit its prebuilt display list. */
-void drDrawSurfCpuLit(struct SurfDraw *surface) {
+/* Draw a surface lit by the CPU-side light tables: first rebuild its vertex arrays with the transparent pass state, then flip to the opaque pass state and replay the display list built from those arrays. */ void drDrawSurfCpuLit(struct SurfDraw *surface) {
     drSetPassAlphaZState(0);
     drDrawSurfByLayout(surface);
     drSetPassAlphaZState(1);
