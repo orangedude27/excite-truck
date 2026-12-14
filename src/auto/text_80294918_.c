@@ -30,7 +30,7 @@ extern unsigned char gChunkCache[]; /* the chunk cache; entries in use at +0x180
  * text_802924E8_.c: registers this module's static record with the runtime, runs
  * the default constructor over the six rotation-axis rows and clears the chunk
  * cache's entry count. */
-void initChunkStatics(void) {
+/* Static initializer of the chunk-system module: register its static record, construct the six RotationAxis rows and clear the chunk cache's entry count. */ void initChunkStatics(void) {
     fn_8000D838(&lbl_8055F760);
     fn_8002F53C(rotationAxisTable, fn_8029496C, 0, sizeof(RotationAxis), ROTATION_AXIS_COUNT);
     *(s32 *)(gChunkCache + 0x180) = 0;
