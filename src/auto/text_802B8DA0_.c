@@ -15,7 +15,7 @@ extern char lbl_8034AA90[];
 extern char lbl_8055CF00[];
 void fn_802B9B40(void *);
 void fn_802B9B2C(void *);
-void *fn_802B9AD4(void *, s32);
+void *destroyRenderEntryRecord(void *, s32);
 void insertRoadObjectIntoGrid(void *, s32, s32, s32);
 float fn_802B9A80(float);
 void *findGridCell(s32, s32, s32);
@@ -409,7 +409,7 @@ frame . gridCount = gridCount ;
 frame . grid = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( gridCount * 8 + 0x10 , lbl_8055CF00 ) , fn_802B9B40 , 0 , 8 , gridCount ) ;
 mgr = operatorNew ( 0x14 , lbl_8034AA84 ) ;
 if ( mgr ) {
-recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( gy = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) fn_802B9AD4 , 0x10 , gy ) ;
+recs = ( ( void * ( * ) ( void * , void * , int , int , int ) ) constructNewArray ) ( ( ( void * ( * ) ( int , void * ) ) operatorNewArray ) ( ( gy = ( gridCount * 6 ) / 4 ) * 0x10 + 0x10 , & lbl_8055CEF0 ) , fn_802B9B2C , ( int ) destroyRenderEntryRecord , 0x10 , gy ) ;
 ( ( void * * ) mgr ) [ 1 ] = recs ;
 ( ( s32 * ) mgr ) [ 3 ] = gy ;
 ( ( s32 * ) mgr ) [ 2 ] = 0 ;
@@ -600,7 +600,7 @@ gc = ( ( s32 * ) glist ) [ 1 ] ;
 if ( mgr ) {
 fn_802B98D0 ( mgr ) ;
 if ( ( char * ) mgr + 4 != 0 ) {
-freeArrayWithCallback ( ( ( s32 * ) mgr ) [ 4 ] , ( void ( * ) ( void ) ) fn_802B9AD4 ) ;
+freeArrayWithCallback ( ( ( s32 * ) mgr ) [ 4 ] , ( void ( * ) ( void ) ) destroyRenderEntryRecord ) ;
 if ( ( char * ) mgr + 4 != 0 ) {
 ( ( s32 * ) mgr ) [ 2 ] = 0 ;
 ( ( s32 * ) mgr ) [ 1 ] = 0 ;
@@ -764,7 +764,7 @@ s32 fn_802B9ACC(void *node) { return ((s32 *)node)[2]; }
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
  * is positive, frees the container itself. */
-void *fn_802B9AD4(void *object, s32 shouldFree) {
+void *destroyRenderEntryRecord(void *object, s32 shouldFree) {
     if (object != 0) {
         if (object != 0) {
             *(s32 *)object = 0;
