@@ -19,7 +19,7 @@ extern void HomeMenu_setMode(long);
 extern void randomizeWindDirection(void);
 extern void buildScenePhysicsObjects(long);
 extern void KERNEL_GetTimeUs(void);
-extern void fn_802A4CA8(void);
+extern void applyWeatherFog(void);
 extern void renderSwlMapFallback(void);
 extern long GetPlayerCarIndex(long);
 extern void setupCarPreviewScreen(void *, long, long);
@@ -548,7 +548,7 @@ extern "C" void drawSceneObjects(void) {
     (void)unused;
     KERNEL_GetTimeUs();
     lbl_8055EB1C = lbl_8055EB1C + 1;
-    fn_802A4CA8();
+    applyWeatherFog();
     renderSwlMapFallback();
     carSlot = (unsigned long)GetPlayerCarIndex(0);
     if (carSlot < 8)
