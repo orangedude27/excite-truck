@@ -1067,7 +1067,6 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
     *(s32 *)((u8 *)self + 0x54) = *(s32 *)((u8 *)object + 0xC);
 }
 #pragma cplusplus reset
-#pragma pop
 
 #pragma dont_inline reset
 
