@@ -16,7 +16,7 @@ extern void MRModel_GetBoundingBoxArray(void *, f32 *);
 extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern void PSVECNormalize(f32 *, f32 *);
 extern void fn_80128668(void*);
-void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
+/* Global destructor for the model-group registry: clear its groups pointer, count and capacity, and free the storage when shouldFree > 0. */ void *destroyModelGroupRegistry(void *obj, s32 shouldFree) {
     /* Clear a 3-word object and optionally free it. */
     if (obj != 0) {
         if (obj != 0) {
@@ -259,53 +259,76 @@ extern void *getGameStateSub(void *);
 extern void MRModel_SetInstanceTransform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802A9428(void) {
-    typedef struct {
-        u8 unk00[0x48];
-        s32 unk48[4][2];
-        u8 unk68[0x30];
-        Unk804BD790 unk98[2];
-    } Unk804BD6F8;
-    Unk804BD6F8 *base = (Unk804BD6F8 *)lbl_804BD6F8;
-    s32 index, kind, value, selected;
-    s32 *current;
-    f32 elapsed;
-    if (gZoneLiteActive == 0)
-        return;
-    selected = -1;
-    index = getCurrentPlayerIndex();
-    kind = GetPlayerCarIndex(-1);
-    value = *(s32 *)((u8 *)getCarRecord() + 0x1C);
-    if (kind != ((Unk804BD790 *)((u32)base + 0x98))[index].a ||
-        value < base->unk98[index].c) {
-        base->unk98[index].d = lbl_80564978;
-        base->unk98[index].a = kind;
-        base->unk98[index].b = value;
-        base->unk98[index].c = value;
-    } else if (value != base->unk98[index].c) {
-        base->unk98[index].b = base->unk98[index].c;
-        base->unk98[index].c = value;
-        base->unk98[index].d = lbl_80564984;
-    } else if (base->unk98[index].d < lbl_80564988) {
-        base->unk98[index].b = base->unk98[index].c;
-    } else {
-        elapsed = readFrameTime();
-        base->unk98[index].d -= elapsed;
-    }
-    kind = base->unk98[index].b;
-    current = (s32 *)getGameStateSub(&base->unk98[index].a);
+void fn_802A9428(void)
+{
+  typedef struct 
+  {
+    u8 unk00[0x48];
+    s32 unk48[4][2];
+    u8 unk68[0x30];
+    Unk804BD790 unk98[2];
+  } Unk804BD6F8;
+  s32 index;
+  s32 kind;
+  s32 value;
+  s32 selected;
+  s32 *current;
+  f32 elapsed;
+  Unk804BD6F8 *base = (Unk804BD6F8 *) lbl_804BD6F8;
+  if (gZoneLiteActive == 0)
+  {
+    return;
+  }
+  selected = -1;
+  index = getCurrentPlayerIndex();
+  kind = GetPlayerCarIndex(-1);
+  value = *((s32 *) (((u8 *) getCarRecord()) + 0x1C));
+  if ((kind != ((Unk804BD790 *) (((u32) base) + 0x98))[index].a) || (value < base->unk98[index].c))
+  {
+    base->unk98[index].d = lbl_80564978;
+    base->unk98[index].a = kind;
+    base->unk98[index].b = value;
+    base->unk98[index].c = value;
+  }
+  else
+    if (value != base->unk98[index].c)
+  {
+    base->unk98[index].b = base->unk98[index].c;
+    base->unk98[index].c = value;
+    base->unk98[index].d = lbl_80564984;
+  }
+  else
+    if (base->unk98[index].d < lbl_80564988)
+  {
+    base->unk98[index].b = base->unk98[index].c;
+  }
+  else
+  {
+    elapsed = readFrameTime();
+    base->unk98[index].d -= elapsed;
+  }
+  kind = base->unk98[index].b;
+  current = (s32 *) getGameStateSub(&base->unk98[index].a);
+  {
+    s32 limit = current[2];
+    if ((gZoneLiteForceSlot != 0) || (kind >= limit))
     {
-        s32 limit = current[2];
-        if (gZoneLiteForceSlot != 0 || kind >= limit)
-            selected = 3;
-        else if ((u32)(kind + 1) < 4U)
-            selected = kind;
+      selected = 3;
     }
-    if (selected >= 0) {
-        s32 *slot = base->unk48[selected];
-        if (slot[1] != -1)
-            MRModel_SetInstanceTransform(slot[1], base->unk68);
+    else
+      if (((u32) (kind + 1)) < 4U)
+    {
+      selected = kind;
     }
+  }
+  if (selected >= 0)
+  {
+    s32 *slot = base->unk48[selected];
+    if (slot[1] != (-1))
+    {
+      MRModel_SetInstanceTransform(slot[1], base->unk68);
+    }
+  }
 }
 #pragma pop
 void fn_802A9574(void)
