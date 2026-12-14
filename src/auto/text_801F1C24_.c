@@ -852,8 +852,10 @@ void fn_801F2570(int node) {
 #pragma use_lmw_stmw reset
 #pragma pop
 
+/* AxisFacing's Draw method (vtable lbl_8033A9B8 slot +0x20): builds a camera-facing
+ * basis, applies it to the render state via fn_802C7730, then draws every draw node
+ * in the list rooted at node (model instance id at +4, next node at +0xC). */
 void drawAxisFacing(void *unused, void *node) {
-    /* Builds camera basis, updates render state, then applies DrawModelInstance to each node in a linked list. */
     extern int buildCameraBasis(void *);
     extern int fn_802C7730(void *);
     int stack[12];
