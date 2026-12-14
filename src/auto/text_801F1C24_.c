@@ -203,7 +203,7 @@ extern int vtbl_AmbientColor;
 __declspec(section ".data") extern int sAmbientColorClassName;
 __declspec(section ".data") extern int vtbl_AmbientColor;
 /* Allocates a 12-byte AmbientColor object (sAmbientColorClassName tag) and initializes its vtable to vtbl_AmbientColor with fields cleared. */
-void fn_801F1EEC(void) {
+void createAmbientColor(void) {
     void *object = operatorNew(12, &sAmbientColorClassName);
     if (object != 0) {
         *(void **)object = &vtbl_AmbientColor;
