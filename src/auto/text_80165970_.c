@@ -639,7 +639,7 @@ void *initAutomationEntry(void *entry)
 #pragma processor gekko
 /* IsSystemReady gate: returns 1 when the config-driven enable flag is set and
  * the one-shot status latch is still clear, 0 otherwise. */
-int fn_801667F0(void) {
+int isSystemReady(void) {
     int ready = 0;
     if (lbl_8055E32A) {
         if (!lbl_8055E32B) ready = 1;
@@ -783,7 +783,7 @@ extern "C" void fn_80166A24(void)
   float amount;
   float stateValue;
   unsigned char active;
-  if (!((int (*)(void)) fn_801667F0)())
+  if (!((int (*)(void)) isSystemReady)())
   {
     return;
   }
@@ -1098,7 +1098,7 @@ extern "C" void updateEffectEntry(void *effectEntry, register void **racerObject
  * otherwise returns 0. */
 unsigned char fn_801671AC(int index) {
     void *state;
-    if (!((int (*)(void))fn_801667F0)()) {
+    if (!((int (*)(void))isSystemReady)()) {
         return 0;
     }
     state = *(void **)&gAutomationList;
@@ -1143,7 +1143,7 @@ unsigned char fn_801671AC(int index) {
     float f0;
     float delta;
 
-    if (((int (*)(void))fn_801667F0)() != 0) {
+    if (((int (*)(void))isSystemReady)() != 0) {
         record = *(void **)&gAutomationList;
         threshold = *(float *)((char *)&gTuningParams + 0x0c) - lbl_80561900;
         offset = arg0 * 0x88;
@@ -1222,7 +1222,7 @@ typedef struct LfoEntry {
     float ramp, shape, cycleFactor, fadeStart, fadeEnd, fadeFrom, fadeTo;
     float mix, elapsed, phaseStart, period2, clock, term1, term2, lfoFrom, lfoTo, idleValue;
 
-    if (((int (*)(void))fn_801667F0)()) {
+    if (((int (*)(void))isSystemReady)()) {
         holder = *(void **)&gAutomationList;
         entry = (LfoEntry *)((char *)*(void **)holder + entryIndex * 0x88);
         cycleFactor = CYCLE_FACTOR;
@@ -1293,7 +1293,7 @@ typedef struct LfoEntry {
  * system is not ready. */
 unsigned char getAutomationEntryByte5D(int index) {
     void *state;
-    if (!((int (*)(void))fn_801667F0)())
+    if (!((int (*)(void))isSystemReady)())
         return 0;
     state = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x5D));
@@ -1302,7 +1302,7 @@ unsigned char getAutomationEntryByte5D(int index) {
 /* Returns the byte at offset 0x5E of the indexed 0x88-byte entry, or 0 if unavailable. */
 unsigned char getAutomationByte5E(int index) {
     void *systemData;
-    if (!((int (*)(void))fn_801667F0)())
+    if (!((int (*)(void))isSystemReady)())
         return 0;
     systemData = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)systemData + index * 0x88 + 0x5E));
@@ -1314,7 +1314,7 @@ unsigned char getAutomationByte5E(int index) {
  * otherwise returns 0. */
 unsigned char fn_801675E4(int index) {
     void *state;
-    if (!((int (*)(void))fn_801667F0)()) {
+    if (!((int (*)(void))isSystemReady)()) {
         return 0;
     }
     state = *(void **)&gAutomationList;
@@ -1324,7 +1324,7 @@ unsigned char fn_801675E4(int index) {
 unsigned char fn_80167634(int index) {
     /* Returns the byte at offset 0x60 of the indexed 0x88-byte entry, or 0 if unavailable. */
     void *base;
-    if (!((int (*)(void))fn_801667F0)())
+    if (!((int (*)(void))isSystemReady)())
         return 0;
     base = *(void **)&gAutomationList;
     return *((unsigned char *)((char *)*(void **)base + index * 0x88 + 0x60));

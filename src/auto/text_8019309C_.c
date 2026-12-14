@@ -637,7 +637,7 @@ extern void *memset(void *, int, unsigned int);
 extern int fn_801769B8(void);
 extern void fn_8013B6A4();
 extern int getAiSkillSpeedEntry(int);
-extern int fn_801667F0(void);
+extern int isSystemReady(void);
 extern int isArenaSlotAvailable(int);
 extern float fn_801B306C(void);
 extern void fn_801B30D0(int);
@@ -733,7 +733,7 @@ int __repair_literal;
     }
   }
   *((int *) (p + 0x29C)) = getAiSkillSpeedEntry(*((int *) (p + 0x290)));
-  if (fn_801667F0() != 0)
+  if (isSystemReady() != 0)
   {
     ((void (*)(int, float)) fn_8013B6A4)(*((int *) (p + 0x290)), 1.0f);
   }
