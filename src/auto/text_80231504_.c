@@ -1902,6 +1902,7 @@ static inline s32 tryQueueArtSetIcon(const char *str, f32 x, f32 y, f32 z, f32 h
   }
   return 0;
 }
+#pragma pop
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
