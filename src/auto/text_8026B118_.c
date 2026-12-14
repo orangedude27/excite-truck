@@ -4,7 +4,7 @@
 
 extern void *createSoundObject(int, int);
 extern float sFeedbackSfxVolume;
-extern void fn_8026B260(void);
+extern void loadJumpCamCircles(void);
 extern void LoadFloatOption(int, void *, float *);
 extern void createFeedbackSound(void **, void *);
 extern unsigned char lbl_80346988[];
@@ -112,7 +112,7 @@ extern int stricmp(const char *, const char *);
 extern char lbl_8055C504, lbl_8055C50C;
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_8026B260(void) {
+extern "C" void loadJumpCamCircles(void) {
     class FileName {
     public:
         virtual void v00();
@@ -277,7 +277,7 @@ void loadFeedbackSfx(void) {
 #define whoshSfx lbl_8055F4CC
     /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
     T8026B644 *cfg = (T8026B644 *)lbl_80346988;
-    fn_8026B260();
+    loadJumpCamCircles();
     LoadFloatOption(4, cfg->b, &sFeedbackSfxVolume);
     createFeedbackSound((void **)&heartSfx, cfg->c);
     createFeedbackSound((void **)&whoshSfx, cfg->d);
