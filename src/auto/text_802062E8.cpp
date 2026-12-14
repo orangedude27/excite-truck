@@ -1131,7 +1131,7 @@ extern "C" void *createSound3D(int soundName, int soundClass, int position, int 
 }
 
 #pragma scheduling invalid_target
-extern "C" void *fn_802078CC(int arg0, int arg1, void *object) {
+extern "C" void *initSoundObjectChecked(int arg0, int arg1, void *object) {
     /* Resolve object through initSoundObject when non-null, returning it only if its
      * handle at +0xC is set. */
     void *result = object;

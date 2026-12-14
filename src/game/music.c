@@ -65,7 +65,7 @@ void stopMusicSound();
 int sprintf(char*, const char*, ...);
 void updateMusicPlayback(void);
 extern void WaitForNamedResource(void*);
-extern void *fn_802078CC(char*, s32, s32, s32);
+extern void *initSoundObjectChecked(char*, s32, s32, s32);
 extern s32 fn_8012E938(char*);
 extern char lbl_8055B570;
 extern char lbl_8055B574;
@@ -191,7 +191,7 @@ void updateMusicPlayback(void) {
                 if (fn_8012E938(buf) != 0) {
                     WaitForNamedResource(buf);
                     sprintf(buf, lbl_8033C2A8, *name, zero == 1 ? &lbl_8055B570 : &lbl_8055B574);
-                    slot[0] = (s32)fn_802078CC(buf, 0, slot[1], 0x70);
+                    slot[0] = (s32)initSoundObjectChecked(buf, 0, slot[1], 0x70);
                     Abend_Log(lbl_8033C2B4, i, 0, buf, slot[0]);
                     *flag = 1;
                 }
