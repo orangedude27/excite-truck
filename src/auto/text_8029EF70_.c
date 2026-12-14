@@ -7,13 +7,13 @@ extern int RegisterTextureByName(const char *, int);
 extern int Abend_Log(const char *, ...);
 extern int sLineTextureHandle;
 extern char sLineTextureName[];
-extern char lbl_803497E8[];
+extern char sLineTextureError[];
 #pragma scheduling invalid_target
 void loadLineTexture(void) {
     /* Load the line-effect texture handle; log an error if the handle is invalid. */
     sLineTextureHandle = RegisterTextureByName(sLineTextureName, 0);
     if (isResourceHandleValid(sLineTextureHandle) == 0) {
-        Abend_Log(lbl_803497E8);
+        Abend_Log(sLineTextureError);
     }
 }
 #pragma scheduling on
