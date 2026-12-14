@@ -95,14 +95,14 @@ char *stricmp(const char *, const char *);
 void Abend_Panic();
 extern char gBackDoubleStartMsg[];
 extern char gCurrentQuad[];
-extern char lbl_8055B988;
+extern char emptyNameString;
 #pragma scheduling invalid_target
 /* gBack init: warn if started twice, then reset the current quad's name to empty. */
 void initBackgroundQuad(void) {
     if (gBackQuadList != 0) {
         ((void (*)(const char *, ...))Abend_Panic)(gBackDoubleStartMsg);
     }
-    strcpy(gCurrentQuad + 0x3c, &lbl_8055B988);
+    strcpy(gCurrentQuad + 0x3c, &emptyNameString);
 }
 /* Background-quad (gBack) shutdown cleanup: if the list still holds quads when
  * the overlay system is torn down, report the leak and deallocate them -
