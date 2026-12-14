@@ -8,7 +8,7 @@
 #define VFipf_strcpy strCopyBytes
 #define VFipf_strcmp strCmpBytes
 #define VFipf_strncmp strNCmpBytes
-#define VFipf_w_strncmp fn_800A4B9C
+#define VFipf_w_strncmp strNCmpWide
 #define VFiPFCODE_Divide_Width fn_800A4BF4
 #define VFiPF_GET_LE_U16 fn_800A4C04
 #define VFiPFSTR_GetCodeMode getStrPosCode

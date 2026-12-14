@@ -237,7 +237,7 @@ extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 extern "C" u8 lowBitMasks[];
 extern "C" void getCalendarDateTime(void *, void *);
 extern "C" s32 WPADSetSamplingCallback(s32, void *);
-extern "C" s32 fn_800A4B9C(u16 *, u16 *, s32);
+extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
 extern "C" void recordRequestResult(void *, s32);
 namespace homebutton { namespace gui { class PaneManager { public: ~PaneManager(); static void operator delete(void *); void setAllBoundingBoxComponentTriggerTarget(bool); }; } }
 namespace homebutton {
@@ -605,7 +605,7 @@ extern "C" s32 VFiPFSD_lread(s32, s32, s32, s32, s32 *);
 extern "C" const char lbl_8031B190[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" s32 fn_800B76E8(s8);
-extern "C" s32 fn_800A4B9C(u16 *, u16 *, s32);
+extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
 extern "C" s32 fn_800A4BF4(s32, u16 *, s16 *);
 
 struct NandEntry {
@@ -2268,7 +2268,7 @@ typedef s32 (*UnicodeLengthCallback)(const u16 *, void *);
 extern "C" s32 VFiPFPATH_GetLengthFromUnicode(const u16 *text);
 
 
-#define fn_800A4B9C_CALL fn_800A4B9C
+#define fn_800A4B9C_CALL strNCmpWide
 extern "C" int VFiPFPATH_transformFromUnicodeToNormal(u16 *normalName, u16 *unicodeName);
 
 
@@ -6246,9 +6246,9 @@ copy:
     return dest;
 }
 
-/* fn_800A4B9C: compare up to count UTF-16 code units (u16) in two buffers.
+/* strNCmpWide: compare up to count UTF-16 code units (u16) in two buffers.
    Returns the difference (left - right) at the first mismatch or NUL, else 0. */
-extern "C" s32 fn_800A4B9C(u16 *left, u16 *right, s32 count) {
+extern "C" s32 strNCmpWide(u16 *left, u16 *right, s32 count) {
     while (count != 0) {
         u16 rightCh;
         u16 leftCh = *left;
