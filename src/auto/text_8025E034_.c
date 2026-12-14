@@ -1015,14 +1015,14 @@ void fn_8025F9B8(void* seqObj, int heap) {
     *(int*)((char*)seqObj + 0x18) = heap;
 }
 
-void* initTimesRowObject(void* self) {
+/* Constructor for a times-screen row object: installs its vtable lbl_80345A30, clears the counters at +0x14/+0x18 and the flag at +0x25, and opens the "caricona.art" art set into +0x2C. */ void* initTimesRowObject(void* row) {
     /* Initialize this object: clear fields, install vtable lbl_80345A30, and open the resource named by lbl_80345A1C. */
-    *(int*)((char*)self + 0x14) = 0;
-    *(void**)self = lbl_80345A30;
-    *(int*)((char*)self + 0x18) = 0;
-    *((char*)self + 0x25) = 0;
-    *(void**)((char*)self + 0x2C) = ArtSetGet(lbl_80345A1C);
-    return self;
+    *(int*)((char*)row + 0x14) = 0;
+    *(void**)row = lbl_80345A30;
+    *(int*)((char*)row + 0x18) = 0;
+    *((char*)row + 0x25) = 0;
+    *(void**)((char*)row + 0x2C) = ArtSetGet(lbl_80345A1C);
+    return row;
 }
 
 #pragma cplusplus on
