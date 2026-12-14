@@ -1526,9 +1526,6 @@ extern "C" void fn_80015F30(void* arg0) {
 #pragma cplusplus reset
 #pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma processor 750
 s32 fn_80016214(void) {
     register f64 scale = lbl_80560400;
     f32 speed = *(f32 *)((u8 *)lbl_8055D350 + 0x10);
@@ -1541,7 +1538,6 @@ s32 fn_80016214(void) {
     }
     return 0;
 }
-#pragma pop
 /* No-argument predicate (companion to the speed-based trigger check fn_80016214) that always reports false in this build. */
 s32 fn_80016288(void) { return 0; }
 
