@@ -211,7 +211,7 @@ extern "C" signed char gActionSequenceEffectActive;
 extern "C" char gActionSequenceEffect[];
 extern "C" void destroyAllActionSequences(void);
 extern "C" void shutdownActionSequenceEffect(void) {
-    /* Clears the active flag, releases the global object at gActionSequenceEffect (virtual slot 2, arg 1) if present, and runs cleanup. */
+    /* Clears the active flag, releases the global effect object (virtual slot 2, arg 1) if present, and destroys all action sequences. */
     struct TObjD1Arg { virtual void d0(int); };
     gActionSequenceEffectActive = 0;
     TObjD1Arg *obj = *(TObjD1Arg **)gActionSequenceEffect;
