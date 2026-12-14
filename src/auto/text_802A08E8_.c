@@ -30,7 +30,7 @@ extern void fn_80128668(void*);
 void fn_802A0940(void) {
 }
 
-s32 fn_802A0944(void *arg0) {
+s32 chainLinkEventHandler(void *arg0) {
     s32 index;
     Rec54 *table = (Rec54 *)chainLinkRecords;
     if (*(s32 *)arg0 != 1)
@@ -67,7 +67,7 @@ void fn_802A09B0(void) {
         *(s32 *)(*(u8 * volatile *)&chainLinkRecords + i * 0x2A0 + 0x254) = 0;
     }
     fenceTextureHandle = RegisterTextureByName(lbl_803498EC, 0);
-    Event_RegisterHandler((int)fn_802A0944, 6);
+    Event_RegisterHandler((int)chainLinkEventHandler, 6);
 }
 #pragma pop
 void fn_802A0AF8(void) {
@@ -79,10 +79,10 @@ void fn_802A0AF8(void) {
 
 /* Chain-link fence module shutdown (counterpart of fn_802A09B0, called from the
  * game's subsystem teardown list shutdownGameSubsystems): uninstalls the module's
- * event handler fn_802A0944, releases its "fencepol.tex" texture and frees the
+ * event handler chainLinkEventHandler, releases its "fencepol.tex" texture and frees the
  * 64-record table that handler fills (the heap block carries a 0x10-byte header). */
 void shutdownChainLinkFence(void) {
-    EventUnInstallHandler(fn_802A0944);
+    EventUnInstallHandler(chainLinkEventHandler);
     releaseTextureRef(fenceTextureHandle);
     {
         int tableAddress = (int)chainLinkRecords;
