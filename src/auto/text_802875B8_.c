@@ -63,7 +63,7 @@ extern f32 randomMaxFloat;
 extern double lbl_80564258;
 extern u8 sCarSnapshotPool[12];
 extern s32 lbl_804B31E0[];
-extern s32 lbl_8055F6C0;
+extern s32 gCarCallbackCount;
 extern f32 getActiveTimeSeconds(void);
 extern s32 showActiveWindowGroup(s32);
 extern s32 gCarEffectTable;
@@ -198,7 +198,7 @@ void fn_8028777C(void) {
 
 /* Initializes this subsystem state by clearing its flag and running setup steps. */
 void fn_80287780(s32 state) {
-    lbl_8055F6C0 = 0;
+    gCarCallbackCount = 0;
     fn_802AE374();
     fn_8028DF58();
     fn_802924E8();
@@ -455,7 +455,7 @@ s32 GetCarSnapshot(s32 objectIndex) {
 }
 #pragma dont_inline reset
 
-#define gCallbackCount lbl_8055F6C0 /* number of registered per-car callbacks */
+#define gCallbackCount gCarCallbackCount /* number of registered per-car callbacks */
 #define gCallbackList  lbl_804B31E0 /* array of registered callback pointers */
 /* Register a per-car callback: append its pointer to the global callback list. */
 void registerCarCallback(s32 callback) {
@@ -465,7 +465,7 @@ void registerCarCallback(s32 callback) {
 }
 
 extern u8 sCarSnapshotPool[12];
-extern s32 lbl_8055F6C0;
+extern s32 gCarCallbackCount;
 extern s32 lbl_804B31E0[];
 /* Void-signature thunk that tail-calls the module's RNG step (nextRandom).
  * The generated value stays in r3, so callers cast this to an unsigned-int
@@ -749,7 +749,7 @@ void fn_802881D4(void) {
 
 s32 getNoteTrack(s32 index) {
     /* Return the address of the 0x28-byte per-car effect table entry at index. */
-    return lbl_8055F6C0+index*0x28;
+    return gCarCallbackCount+index*0x28;
 }
 
 extern char carInfoAllocTag[];
@@ -1029,7 +1029,7 @@ void fn_802887EC(void) {
     void (**callback)(void *, s32) = (void (**)(void *, s32))(base + 0x90);
     s32 *data = (s32 *)((u8 *)callback - 0x90);
     s32 i;
-    for (i = 0; i < lbl_8055F6C0; i++)
+    for (i = 0; i < gCarCallbackCount; i++)
         (callback[i])(base + 0x10, data[1]);
 }
 #pragma scheduling on
