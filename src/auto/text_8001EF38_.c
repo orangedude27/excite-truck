@@ -78,7 +78,7 @@ s32 fn_8001FA8C();
 
 extern void MemcardRegisterChunk(int, int, void *, int, void (*)(long));
 extern void registerIdentCallback(void (*)(long, long));
-void fn_8001F528(void);
+void initAchievements(void);
 void fn_8001EFF0(void);
 extern char lbl_802FDE68[];
 extern char lbl_802FE0D4[], lbl_802FE0E0[], lbl_802FE0EC[], lbl_802FE0FC[];
@@ -108,7 +108,7 @@ struct VObj { VTbl* vt; };
 /* Initialize the achievements module: register the ACHV archive block and build
  * the lifetime-counter coefficient table from it. */
 void fn_8001EF38(void) {
-    fn_8001F528();
+    initAchievements();
     fn_8001EFF0();
 }
 
@@ -402,7 +402,7 @@ extern void Abend_Log(const char *, ...);
 /* RealName: Achievements_Init
  * Registers the achievements ('ACHV') archive block and profile callback,
  * then initializes the achievements session/state. */
-void fn_8001F528(void) {
+void initAchievements(void) {
 #define ACHV_BLOCK_ID 0x41434856
     MemcardRegisterChunk(ACHV_BLOCK_ID, 3, gAchievementProfileCounters, 0x2080, fn_8001F490);
     registerIdentCallback(clearAchievementProfileStats);
