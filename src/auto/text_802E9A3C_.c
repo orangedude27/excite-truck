@@ -594,7 +594,7 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
  * high-water mark (pcmBufferSize), slide the unconsumed tail from the mark down
  * to the front of the buffer (pcmSampleBuffer) and rewind the cursor by that mark.
  * The volatile read forces a fresh cursor load for the byte count. */
-void fn_802EAA08(void) {
+void compactPcmWriteBuffer(void) {
     if (pcmWritePos >= pcmBufferSize) {
         int tailBytes = *(volatile int *)&pcmWritePos - pcmBufferSize;
         memcpy((void *)pcmSampleBuffer, (void *)(pcmSampleBuffer + pcmBufferSize), (unsigned int)tailBytes);
@@ -631,7 +631,7 @@ void fn_802EAB28(void) {
     extern int KERNEL_GetTimeMs(void);
     extern void fn_802E9BCC(void *);
     extern void *mp3ErrorName(long);
-    extern void fn_802EAA08(void);
+    extern void compactPcmWriteBuffer(void);
     extern int validateMp3StreamInfo(int *, int);
     extern void fn_800C3D9C(long);
     extern long Abend_Log(char *, long);
@@ -904,7 +904,7 @@ void fn_802EAB28(void) {
                                             off += sp8;
                                             r21 += sp8;
                                             flag = 1;
-                                            fn_802EAA08();
+                                            compactPcmWriteBuffer();
                                             continue;
                                         }
                                         retries++;
@@ -916,7 +916,7 @@ void fn_802EAB28(void) {
                                             r21 += sp8;
                                             pcmWritePos += info[4];
                                             flag = 1;
-                                            fn_802EAA08();
+                                            compactPcmWriteBuffer();
                                             continue;
                                         }
                                     } else {
