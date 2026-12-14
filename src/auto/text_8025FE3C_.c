@@ -5,7 +5,7 @@
 
 extern void *lbl_8055F3C8;
 extern s32 lbl_8055F3D0;
-extern s32 lbl_80498EE8[];
+extern s32 sDbgTimesEndMenuItem[];
 void fn_8000D838(void *);
 
 #pragma scheduling invalid_target
@@ -13,7 +13,7 @@ void fn_8000D838(void *);
 #pragma opt_dead_assignments off
 void fn_8025FE3C(void) {
     /* Initialize a small global state block and its associated flag word. */
-#define stateBlock lbl_80498EE8
+#define stateBlock sDbgTimesEndMenuItem
 #define stateWord  lbl_8055F3D0
     s32 v;
     s32 *p;

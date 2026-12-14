@@ -81,7 +81,7 @@ extern char lbl_80345828[];
 extern char lbl_8055BAC0[];
 extern char lbl_8055B860[];
 extern int lbl_802FA690[5];
-extern int lbl_80498EE8[5];
+extern int sDbgTimesEndMenuItem[5];
 __declspec(section ".sdata") extern char lbl_8055BAC0[];
 __declspec(section ".sdata") extern char lbl_8055B860[];
 #pragma push
@@ -166,7 +166,7 @@ void fn_8025E034(void)
     DbgMenuItemSet(&items[31], lbl_8055B860, 6, (void *)fn_8025ECBC, 0, 0x125);
     DbgMenuItemSet(&items[32], lbl_8055B860, 6, (void *)fn_8025E678, 0, 0x127);
     DbgMenuItemSet(&items[33], lbl_8055B860, 6, 0, -1, 0x1B);
-    items[34] = *(DbgMenuItem *)lbl_80498EE8;
+    items[34] = *(DbgMenuItem *)sDbgTimesEndMenuItem;
     menu = *(struct DbgMenu *)lbl_802FA690;
     menu.items = items;
     runDescriptorUiFlow(&menu, -999, -999, 1);
