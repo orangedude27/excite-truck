@@ -6856,7 +6856,7 @@ extern "C" int lbl_8033E458[];
 }
 
 extern "C" void clearMenuSoundListInputFlag(void *);
-extern "C" void resetMenuSoundListWidget(void *obj) {
+/* Run the widget's vtable action 2, clear its input-disabled flag, and reset its menu group selection. */ extern "C" void resetMenuSoundListWidget(void *obj) {
     /* Invoke vtable action 2, clear pending flag, and reset linked object. */
     class CallIface { public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
