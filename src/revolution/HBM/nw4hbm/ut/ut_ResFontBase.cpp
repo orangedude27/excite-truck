@@ -128,6 +128,7 @@ void ResFontBase::SetLineFeed(int linefeed) {
     mFontInfo->linefeed = linefeed;
 }
 
+/* Advance width of character c: nw4hbm ResFontBase::GetCharWidth delegates to GetCharWidths. */
 int ResFontBase::GetCharWidth(u16 c) const { return GetCharWidths(c).charWidth; }
 
 CharWidths ResFontBase::GetCharWidths(u16 c) const {
