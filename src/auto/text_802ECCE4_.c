@@ -182,14 +182,14 @@ void *movieOpen(void *movieName, s32 mode) {
  * and including the first '.', are the same ignoring case. While one
  * "single_movie_info" record stands in for every movie (sSingleMovieInfoList), every name
  * matches, so the caller keeps the record it has. */
-s32 movieMatchesName(char *record, void *movieName) {
+/* True if the record's stored movie name matches movieName's base name ignoring case; always true in single-movie mode. */ s32 movieMatchesName(char *recordName, void *movieName) {
     char baseName[64];
 
     if (sSingleMovieInfoList != 0) {
         return 1;
     }
     copyMovieBaseName(baseName, movieName, 64);
-    return stricmp(baseName, record) == 0;
+    return stricmp(baseName, recordName) == 0;
 }
 /* Advance/play, for this frame, the movie whose handle the MoviePlayInfo record holds. */
 void moviePlay(MoviePlayInfo *record) {
