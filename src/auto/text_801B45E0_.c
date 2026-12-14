@@ -490,7 +490,7 @@ void *__AXGetStudio_80178C90(void);
 int fn_801B4D80(void *, int, int, float);
 #pragma push
 #pragma scheduling invalid_target
-void fn_801B5060(int fromFrame, int toFrame, float fraction) {
+void audioBlendReplayParams(int fromFrame, int toFrame, float fraction) {
     /* Blends the sound parameters of two replay frames and leaves the result in
      * the 20-byte parameter block __AXGetStudio_80178C90() returns.  The frames
      * are 12-byte records: a word at +0 and a byte at +4 are copied from the
@@ -532,7 +532,7 @@ extern "C" void updateReplayAudio(void **objects, int objectCount) {
         int nextUsed;
 
         frameData = data;
-        fn_801B5060((int)data, nextData, fraction); /* the 12-byte parameter record */
+        audioBlendReplayParams((int)data, nextData, fraction); /* the 12-byte parameter record */
         data += 0xC;
         nextData += 0xC;
 
