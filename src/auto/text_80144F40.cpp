@@ -877,7 +877,7 @@ extern "C" void drawArtEntry(void *__restrict arg0, void *artSet, u32 pictureInd
 #pragma scheduling on
 #pragma dont_inline reset
 #pragma processor reset
-extern "C" void OVEditPushLayout(void *layout) {
+/* Append a layout pointer to sOverlayLayoutQueue, or log sOVEditLayoutsFullMsg when the queue is full. */ extern "C" void OVEditPushLayout(void *layout) {
     /* OVEdit_PushLayout: append a layout pointer to sOVEditLayoutQueue
        (sOverlayLayoutQueue), or log sOVEditTooManyLayoutsMsg when full. */
     volatile OverlayLayoutQueue *queue = &sOverlayLayoutQueue;
