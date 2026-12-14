@@ -11,7 +11,7 @@ extern void *s_globalParametersItem;
 extern int ensureResourceLoaded(const char *);
 extern int loadUMatArchives(const char *);
 extern int fn_8013184C(void);
-extern const char lbl_8034A588[];
+extern const char s_umatValPath[];
 extern int stricmp(const char *, const char *);
 #pragma cplusplus on
 extern "C" void getQuietValueFile(int);
@@ -236,7 +236,7 @@ __declspec(section ".sdata") extern const char lbl_8055CE20[];
 extern "C" void initUMat(void) {
     /* Load the umat.val resource and ensure the global parameters singleton exists. */
     int resourcePath;
-    resourcePath = (int)lbl_8034A588;
+    resourcePath = (int)s_umatValPath;
     ensureResourceLoaded((const char *)resourcePath);
     loadUMatArchives((const char *)resourcePath);
     if (s_globalParametersItem == 0) {
