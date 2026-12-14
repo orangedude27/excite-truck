@@ -692,7 +692,7 @@ void fn_802B4E30(void) {
 
 /* Set the skag-table selection filter (see fn_802B40B0): -1 accepts every
    entry, otherwise only entries whose selector matches this value. */
-void fn_802B4E3C(void* selector) {
+void setSkagTableSelectionFilter(void* selector) {
     lbl_8055F9C8 = selector;
 }
 
