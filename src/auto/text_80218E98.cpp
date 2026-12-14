@@ -7900,7 +7900,7 @@ typedef struct ScrollList {
     f32            time;       /* 0x270 */
     s32            scrollDir;  /* 0x274: 0 settled, 1 rows moving down, 2 up */
     ScrollRow     *rows;       /* 0x278: rowCount of them */
-    void          *entry;      /* 0x27C: entry-list handle, see fn_802258C8 */
+    void          *entry;      /* 0x27C: entry-list handle, see registerScrollListEntry */
     s32            elementId;  /* 0x280: grid id, see packCellId */
 } ScrollList;
 
@@ -8028,7 +8028,7 @@ typedef struct MenuDesc {
     return self;
 }
 
-extern "C" void fn_802258C8(void *arg0) {
+extern "C" void registerScrollListEntry(void *arg0) {
     /* Register the object at +0x280 in the table at +0x2C and append a copy of it to the entry list. */
     void *entry;
 
