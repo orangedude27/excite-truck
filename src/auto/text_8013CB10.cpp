@@ -4356,12 +4356,12 @@ extern "C" u32 fn_80143C4C(void) { return 1; }
 extern "C" s32 createAnimList(s32);
 extern "C" void fn_80143DC8(void *);
 extern "C" void resetArtAnimState(void *);
-extern "C" char lbl_8032CD54[];
+extern "C" char artAnimManagerTag[];
 extern "C" void createArtAnimManager(void *arg0) {
     /* Initialize the ArtAnim manager: allocate an 8-byte handle tagged "ArtAnimManager",
        construct it with createAnimList, store it at +0x140, then initialize and reset the
        embedded subobject at +0x134. */
-    void *check = operatorNew(8, lbl_8032CD54);
+    void *check = operatorNew(8, artAnimManagerTag);
     if (check != 0) {
         check = (void *)((s32 (*)(void *, s32))createAnimList)(check, 1);
     }
