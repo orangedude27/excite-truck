@@ -8681,6 +8681,7 @@ extern "C" void fn_80226B6C(void *arg0) {
         popUIContext();
     }
 }
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
