@@ -10,7 +10,7 @@ extern int freeNewArrayBlock(int);
 extern long EventUnInstallHandler(long (*)(void *));
 extern void releaseTextureRef(int);
 extern void fn_80128668(void*);
-void *resetAndFreeGlobalObject(void *object, s32 shouldDelete) {
+/* Zero the 3-word object header and free the global object (MemFreeRing id 3) when shouldDelete is set. */ void *resetAndFreeGlobalObject(void *object, s32 shouldDelete) {
     /* Clear three word fields and optionally free the object (destructor helper). */
     if (object != 0) {
         if (object != 0) {
