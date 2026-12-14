@@ -1164,11 +1164,11 @@ extern void fn_8017A804();
    size: fn_8017A804 stores the rotation as three s16 angles at record+0x00 and
    the object position (self+0x60) at +0x08, and the object's current position
    (self+0x118, the vector fn_8017D160 interpolates) goes in at +0x14. */
-int writeTransformKeyRecord(void *self, void *record) {
-    fn_8017A804(self, record);
-    *(float *)((char *)record + 0x14) = *(float *)((char *)self + 0x118);
-    *(float *)((char *)record + 0x18) = *(float *)((char *)self + 0x11C);
-    *(float *)((char *)record + 0x1C) = *(float *)((char *)self + 0x120);
+int writeTransformKeyRecord(void *object, void *record) {
+    fn_8017A804(object, record);
+    *(float *)((char *)record + 0x14) = *(float *)((char *)object + 0x118);
+    *(float *)((char *)record + 0x18) = *(float *)((char *)object + 0x11C);
+    *(float *)((char *)record + 0x1C) = *(float *)((char *)object + 0x120);
     return 0x20;
 }
 
