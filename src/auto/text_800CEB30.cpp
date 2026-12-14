@@ -4802,7 +4802,7 @@ extern "C" void fn_800D1558(void) {
 }
 
 extern "C" s32 WPADControlMotor(s32, s32);
-extern "C" void HomeButton_startRumble(void *controller) {
+/* Start rumble on a HomeButton controller: skip when the channel number is out of range or the controller's remote speaker is still playing, otherwise flag the controller as rumbling and turn on the WPAD motor. */ extern "C" void HomeButton_startRumble(void *controller) {
     /* If this controller slot is valid and its sound/rumble player is idle,
      * mark motor rumble active and start the WPAD motor. */
     if (*(s32 *)controller >= 4) return;
