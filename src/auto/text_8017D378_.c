@@ -573,7 +573,7 @@ done:
 #pragma scheduling on
 #pragma dont_inline on
 #pragma ppc_psq_save off
-void fn_8017DEE0(void *arg0, long arg1, long arg2, short arg3, float farg0)
+void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short arg3, float farg0)
 {
     extern int s_optionFlags;
     typedef struct Mtx12 {
