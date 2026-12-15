@@ -15,7 +15,7 @@ extern s32 fn_80144C90(f32);
 extern void fn_80142B60(void *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern s32 fn_8014ADD0(void *);
-extern s32 fn_8014ADD8(void *);
+extern s32 advanceListIterator(void *);
 extern void fn_8014AE1C(void *, void *);
 extern void fn_8014AE54(void *);
 extern void removeNodeFromList(void *);
@@ -915,7 +915,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
           fn_8014AE1C(r24 + 0x1244, (void *) fn_8014AEB8(it));
         }
       }
-      fn_8014ADD8(it);
+      advanceListIterator(it);
     }
 
     if ((*((s32 *) (r24 + 0x1254))) != 0)
@@ -1071,7 +1071,7 @@ s32 fn_8014ADD0(void *arg0) {
 }
 
 /* Advance an iterator: promote next to current, load the following node/key, and report if current is valid. */
-s32 fn_8014ADD8(void *arg0) {
+s32 advanceListIterator(void *arg0) {
     void *next = ((void **)arg0)[2];
     ((void **)arg0)[1] = next;
     if (next != 0) {
