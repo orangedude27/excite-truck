@@ -3854,10 +3854,12 @@ extern "C" void *fn_80142C28(void *manager, void *current) {
 }
 
 #pragma dont_inline off
+/* The car's model instance group list: two floats at +0x2C/+0x30 (a size pair, e.g. bounds). */
+struct ModelGroupList { u8 pad0[0x2C]; f32 lo; f32 hi; };
 extern "C" void initCarEntryFromModel(void *out, u8 *car) {
-    /* Store (model->0x30 - model->0x2C) into out+0x128, using the model looked up from the car's id at +0x59C. */
-    void *model = mrModelGetInstanceGroupList(*(s32 *)(car + 0x59C));
-    *(f32 *)((u8 *)out + 0x128) = *(f32 *)((u8 *)model + 0x30) - *(f32 *)((u8 *)model + 0x2C);
+    /* Store the model group-list's hi-lo size pair into out+0x128, looking the model up by the car's id at +0x59C. */
+    struct ModelGroupList *model = (struct ModelGroupList *)mrModelGetInstanceGroupList(*(s32 *)(car + 0x59C));
+    *(f32 *)((u8 *)out + 0x128) = model->hi - model->lo;
 }
 
 extern "C" u8 *getRegisteredObject(s32);
