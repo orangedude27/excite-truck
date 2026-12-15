@@ -510,7 +510,7 @@ s32 fn_801B0588(void *self, u8 *flag) {
 }
 
 /* Serialize the optional extra payload: write the presence flag at +0x1F8 and, if set, append writeTransformKeyRecord's data. Returns bytes written. */
-s32 fn_801B05A0(void *object, u8 *outBuffer) {
+s32 writeTransformKeyField(void *object, u8 *outBuffer) {
     *outBuffer = *(u8 *)((u8 *)object + 0x1F8);
     if (*(u8 *)((u8 *)object + 0x1F8) != 0)
         return (s32)(((u8 *(*)(void *, u8 *))writeTransformKeyRecord)(object, outBuffer + 1) + 1);
