@@ -114,6 +114,8 @@ extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, gDefaultEffectsVolume;
 extern char strBetalytVal[], gPopupTable[];
 #pragma cplusplus on
+#pragma push
+#pragma scheduling gekko
 extern "C" void drawPopupExtras(int arg0) {
     struct Dummy {
         virtual void v0();
@@ -161,6 +163,7 @@ extern "C" void drawPopupExtras(int arg0) {
         break;
     }
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma small_data off
