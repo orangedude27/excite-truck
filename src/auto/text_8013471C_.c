@@ -22,7 +22,7 @@ extern void *getCurrentModeObject(void);
   extern void *allocAIDriver(void);
       /* getAiDriver takes bits arg; see definition */
   extern void *allocNullDriver(void);
-  extern void *fn_801350C0(void);
+  extern void *createActiveParkDriver(void);
   extern void *constructLocalCar(void *, void *);
   extern void *getArenaMaster(void);
   extern void *constructAIDriver(void *);
@@ -618,7 +618,7 @@ s32 fn_80134F40(void) {
     void *car;
     u32 driverBits;
     if (*((u8*)getCurrentModeObject() + 0xD8) & 4) useParkDriver = 1;
-    if (useParkDriver) driver = fn_801350C0();
+    if (useParkDriver) driver = createActiveParkDriver();
     else {
         driverBits = *((u32*)driver + 1);
         if (driverBits & 0x100) driver = allocAIDriver();
@@ -665,7 +665,7 @@ void *createParkDriver(void) {
 #undef kParkDriverVTable
 }
 
-void *fn_801350C0(void) {
+void *createActiveParkDriver(void) {
     /* Construct a 0xC-byte ParkDriver object: allocate, set vtable ParkDriverVtable, set flag at +4. */
 #define kParkDriverClassName sParkDriverName /* "ParkDriver" */
 #define kParkDriverVTable ParkDriverVtable
