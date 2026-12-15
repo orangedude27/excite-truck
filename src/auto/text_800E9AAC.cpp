@@ -4903,7 +4903,7 @@ extern "C" void fn_800E9B9C(void *sound) {
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" void setSoundId(void *sound, int soundId) {
+/* Stores the archive sound id on the BasicSound (+0x78) and on the player returned by GetPlayer (+0x04). */ extern "C" void setSoundId(void *sound, int soundId) {
     /* Store the archive sound id on the sound and on the player that plays it. */
     ((nw4hbm::snd::detail::BasicSound *)sound)->soundId = soundId;
     sound = ((BasicSoundVt *)sound)->GetPlayer();
